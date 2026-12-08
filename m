@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752714;
-	b=uzoAyOL4zwU+4+MHzTaplj0gDVz4TkTDOzxqYn/JZMNXRk+FcYTiOoKPFdBPb1axbgMS
-	 PyPjtFLysf285P9z+nWstTpCzlWFObuqlS1ICvKcoLtCoGpuY/CxIB1Y9HLs4Nd2TSZtQ
-	 BqiEcxfwsQfEG0i/dT3DIBLsKWBQdAkajYm6cj/D2JiGgaK+aE1J3q4ceVCd5hpIvk4Fb
-	 7SqxATTDk2+vHPjxRT+p6vVRTv9WybMqvCpfhPphM1SJ2NYlLbWaAkXHCdDJH5+Wg5th1
-	 TOKyKiW40UDOk/t5A5IpXBEC7Ll54rMwUDL+wSftxUYuNb1UbY/BYc7fylrDkkx8g3Q==
+	t=1796752710;
+	b=z/ZYubrO4cX7i+/+SVOQnn8M80DoIzwSE0IflsRoH/td7VsPfEjm+MVwomxn4A/Cy49D
+	 NPs//WtFk+bAA8szVhnWnxP0P1AG/dNoqk47NaviW1GIL3wP+6QwinzueRf3/zIpXPClk
+	 G9yfJQo3zgQKyqsyHzA+AgVow9F2JQO5vB3f6GBxpHovKx4STrf9oLzKd6EB72QBerdGR
+	 xwdFS5uW3q7bK2nNcU67NqsBFSmgjRzwzbcUkKiFY2EJ7tDprjrem/y4G/WKk9SygSLIS
+	 TKrBTNOirRL+3w92vTuIQRamMmyzyD1vqkGZ55mjWneCV3QYEkAhH7/Fkxek12i28jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752710;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Y4xFyo7DaYAB35mQ+H6bNXEAkIcw5wUlhwzXCH4+gfs=;
-	b=YTwGu7gtksbW/vT0D3EBI5UGVxXMVfaCmgBEhtxr0kNzeZmAO9LgSW32WQbzshXV2+fv
-	 lmVf235Ohog9AF81FT6Hh24PHifw7eraiS1CHY6KRCbKnm6R9uhmCPyEtktUmzNEbUwsE
-	 5vKhoroGWbNHXeRSclcya8sANsDfBIyfcnfUrCwg2JLWGb29TSbKRqtVFPYEencEqpPdA
-	 KgQfWO9557BoNgbk6bicgEzrSEVssfScs/P7slcHpienSzp/nXGlpUpBIKHRcYben223D
-	 pj+fJANwHTrHH7yqRZfW6gZFVLpjVEYuPzObfwZL4ovTEridoEjLWJytzN46L1GTaRw==
+	bh=jGU+xCwoNZ+et2FK9RJEsNjbMQ+VxIs36oDwe1hA/QQ=;
+	b=N8v7TgwFEtvV4kVVvlruCq6w3V6YJzRxDd0PfhoN3N/NqyE6n5umpQDbYII1XnfljFfE
+	 bikPeDfgD+aRwSWf95sx3v/mzv8v52RqynqHKE77Ucy/KJDXmaOXpVQQ2wnJdLBLw4z6o
+	 17bUDwkPRaoN3YQGsa+8OU/owAX2HEUBpZ5C79xCib92i9l0HAgx3zgZV9N9Ge9+GASD+
+	 pa0UYFrwk4+9aU/5D6x4189PdmlhkJboCadfhg7AIqFk9VjYKUVwOylGeyYPTs9GSlyeu
+	 gffoy8vVRkupGOKM2O4hb6xuer+JshsEhxV6za36DAwiW0OoqJouRr8qah7dfY20ctA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KjH5+g83;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iy930pIT;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54C0A60A2606;
-	Tue,  8 Dec 2026 17:58:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54C0A60A2606
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D3B9606A31D;
+	Tue,  8 Dec 2026 17:58:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3B9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KjH5+g83
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iy930pIT
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 32E041477;
-	Tue,  8 Dec 2026 09:58:30 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 286111576;
+	Tue,  8 Dec 2026 09:58:26 -0800 (PST)
 Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 389163F86F;
-	Tue,  8 Dec 2026 09:58:31 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2E7D13F86F;
+	Tue,  8 Dec 2026 09:58:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796752712; bh=9k2fsYHR/SV5ECUw+rIrBreJE2+z51ZEDRwlDioUYRg=;
+	t=1796752708; bh=EJ5n0kNl7GdmoO4ubJxZucSqikk890XT7DR6Sjpwx8g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=KjH5+g83B0qhjXlg1rrqXDXcEnbMm8kzoLfuYj5b6HVrXYuQkMYfYz2xF2K0KhH7t
-	 D9JfwBS4NsBEPfNhXtAmsyXZQURaek0ZPGPqNHqgGHMyTtu3GLtOp7AxkY9U7a60Gg
-	 CHCVR6KRYDqdS3L1OplruMSOpAS0en78OtoUm448=
+	b=iy930pIT2xFg9qAFSt6x7fVmK7YTF5TlslAfe435e3I9uDwzjkgqBK/8GYiegz7H2
+	 vC1MRxHUhdH/toVMLryaSkjDa4N0KkARrDtXfTETLLAR5CCNGpHh7H37/ByR5cjEcW
+	 +5tYFKsZXJ+tHjHbaS/SjjxUWJdDXzPre19X0cVw=
 From: Charvi Mehta <charvi.mehta@arm.com>
 To: linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -56,9 +56,9 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
 	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: [PATCH v2 12/27] media: mali-vpu: prepare firmware address space
-Date: Tue,  8 Dec 2026 17:57:25 +0000
-Message-ID: <20261208175752.2626037-13-charvi.mehta@arm.com>
+Subject: [PATCH v2 10/27] media: mali-vpu: add firmware cache infrastructure
+Date: Tue,  8 Dec 2026 17:57:23 +0000
+Message-ID: <20261208175752.2626037-11-charvi.mehta@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208175752.2626037-1-charvi.mehta@arm.com>
 References: <20261208175752.2626037-1-charvi.mehta@arm.com>
@@ -73,434 +73,214 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a per-session firmware object containing the memory required to
-communicate with and execute the firmware.
+Add a per-device cache for VPU firmware binaries and wire its lifetime
+into probe and remove paths. Key cache entries by codec and session role,
+and load new entries asynchronously through the firmware loader.
 
-Define the fixed firmware virtual-address layout and allocate the host
-communication pages. Allocate firmware text pages shared by each core
-instance, private BSS pages for each core and shared BSS pages mapped
-across all instances. Copy the loaded firmware text into the executable
-mapping.
+Validate the firmware and host protocol versions from the firmware
+header and derive the number of text, private BSS and shared BSS pages.
+Notify registered waiters when loading completes while retaining each
+binary through cache, loader and caller references. Failed entries are
+evicted immediately.
 
-Allocate backing memory in whole Linux pages and map only the 4 KiB
-VPU pages occupied by the firmware text. This keeps the text mappings
-clear of BSS and within the validated core region on 16 KiB and 64 KiB
-kernels.
+Reject new lookups during teardown and wait for submitted loader
+callbacks before releasing cache entries.
 
-Construct the firmware address space when the firmware binary
-finishes loading, using the number of cores reported by the hardware.
-Release all the firmware mappings and backing pages during session
-teardown.
+For now, keep the cache policy deliberately simple: a background thread
+periodically prunes entries that are only held by the cache itself.
+This is intentional for initial upstreaming, so lifetime and
+concurrency behavior stays easy to reason about before adding a
+smarter eviction policy.
 
 Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
 ---
  drivers/media/platform/arm/mali-vpu/Makefile  |   3 +-
- .../arm/mali-vpu/mali-vpu-firmware-cache.c    |  55 ++-
- .../arm/mali-vpu/mali-vpu-firmware-cache.h    |   6 +
- .../platform/arm/mali-vpu/mali-vpu-firmware.c | 390 ++++++++++++++++++
- .../platform/arm/mali-vpu/mali-vpu-firmware.h | 108 +++++
- .../platform/arm/mali-vpu/mali-vpu-probe.c    |   6 -
- .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   |  94 +++++
- .../arm/mali-vpu/mali-vpu-registers.h         |   9 +
- .../platform/arm/mali-vpu/mali-vpu-session.c  |  20 +
- .../platform/arm/mali-vpu/mali-vpu-session.h  |   8 +-
- 10 files changed, 684 insertions(+), 15 deletions(-)
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
+ .../platform/arm/mali-vpu/mali-vpu-device.h   |   3 +
+ .../arm/mali-vpu/mali-vpu-firmware-cache.c    | 475 ++++++++++++++++++
+ .../arm/mali-vpu/mali-vpu-firmware-cache.h    | 185 +++++++
+ .../platform/arm/mali-vpu/mali-vpu-probe.c    |  16 +-
+ .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   |   3 +
+ 6 files changed, 683 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h
 
 diff --git a/drivers/media/platform/arm/mali-vpu/Makefile b/drivers/media/platform/arm/mali-vpu/Makefile
-index 290a82d4ae3f7..59ae1e7d5a77e 100644
+index b3920568634e8..290a82d4ae3f7 100644
 --- a/drivers/media/platform/arm/mali-vpu/Makefile
 +++ b/drivers/media/platform/arm/mali-vpu/Makefile
-@@ -10,6 +10,7 @@ mali-vpu-objs := mali-vpu-probe.o \
+@@ -9,6 +9,7 @@ mali-vpu-objs := mali-vpu-probe.o \
+ 		mali-vpu-vb2.o \
  		mali-vpu-formats.o \
  		mali-vpu-controls.o \
- 		mali-vpu-mmu.o \
--		mali-vpu-firmware-cache.o
-+		mali-vpu-firmware-cache.o \
-+		mali-vpu-firmware.o
+-		mali-vpu-mmu.o
++		mali-vpu-mmu.o \
++		mali-vpu-firmware-cache.o
  
  obj-$(CONFIG_VIDEO_MALI_VPU) += mali-vpu.o
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
+index 20361df05bdcd..a35c1b901aa3f 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
+@@ -14,6 +14,7 @@
+ struct clk_bulk_data;
+ struct v4l2_m2m_dev;
+ struct mali_vpu_variant;
++struct mali_vpu_fw_cache;
+ struct reset_control_bulk_data;
+ 
+ /**
+@@ -38,6 +39,7 @@ enum mali_vpu_session_role {
+  * @v4l2_dev: V4L2 device structure for mali vpu.
+  * @vdev_dec: Video device structure for decoder.
+  * @m2m_dev: V4L2 mem2mem device structure for mali vpu.
++ * @fw_cache: Firmware cache for sharing or reusing firmware blobs.
+  */
+ struct mali_vpu_dev {
+ 	struct device			*dev;
+@@ -53,6 +55,7 @@ struct mali_vpu_dev {
+ 	struct v4l2_device		v4l2_dev;
+ 	struct video_device		*vdev_dec;
+ 	struct v4l2_m2m_dev		*m2m_dev;
++	struct mali_vpu_fw_cache	*fw_cache;
+ };
+ 
+ #endif /* __MALI_VPU_DEVICE_H__ */
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
-index 01f1b4d2fd8d8..995059f8be0e1 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
-@@ -7,6 +7,7 @@
- #include <linux/kthread.h>
- 
- #include "mali-vpu-device.h"
-+#include "mali-vpu-firmware.h"
- #include "mali-vpu-firmware-cache.h"
- #include "mali-vpu-mmu.h"
- #include "mali-vpu-protocol-def-v3.h"
-@@ -14,11 +15,6 @@
- 
- #define MALI_VPU_FW_CACHE_CLEANUP_INTERVAL_MS 30000
- 
--static inline bool mali_vpu_test_bit_le32(u32 bit, const __le32 *addr)
--{
--	return !!(le32_to_cpu(addr[bit >> 5]) & BIT(bit & 0x1F));
--}
--
- static void mali_vpu_fw_bin_release(struct kref *ref)
- {
- 	struct mali_vpu_fw_bin *bin = container_of(ref, struct mali_vpu_fw_bin, refcount);
-@@ -68,9 +64,13 @@ static int mali_vpu_fw_parse_header(const struct firmware *fw,
- 	const struct mali_vpu_fw_header *header;
- 	u32 text_length, bss_start, bss_bitmap_size;
- 	u32 master_rw_start, master_rw_size;
-+	u64 text_end, bss_end, master_rw_end;
- 	mali_vpu_mmu_va va;
- 	u32 i;
- 
-+	u32 region_size = MVE_MEM_REGION_FW_INSTANCE0_ADDR_END -
-+				MVE_MEM_REGION_FW_INSTANCE0_ADDR_BEGIN;
-+
- 	/* Validate the fw binary */
- 	if (fw->size < sizeof(*header)) {
- 		dev_err(vpu_fw_bin->cache->dev,
-@@ -87,8 +87,15 @@ static int mali_vpu_fw_parse_header(const struct firmware *fw,
- 	master_rw_start	= le32_to_cpu(header->master_rw_start_address);
- 	master_rw_size	= le32_to_cpu(header->master_rw_size);
- 
-+	/*
-+	 * text_length includes header and is measured from file offset zero.
-+	 * The image is mapped at MALI_VPU_FW_TEXT_BASE_ADDR.
-+	 */
-+	text_end = (u64)MALI_VPU_FW_TEXT_BASE_ADDR + text_length;
-+
- 	if (text_length < sizeof(*header) ||
--	    text_length > fw->size) {
-+	    text_length > fw->size ||
-+	    text_end > region_size) {
- 		dev_err(vpu_fw_bin->cache->dev,
- 			"invalid firmware text length: %u\n",
- 			text_length);
-@@ -102,6 +109,42 @@ static int mali_vpu_fw_parse_header(const struct firmware *fw,
- 		return -EBADMSG;
- 	}
- 
-+	/*
-+	 * BSS addresses are relative to a firmware instance's base, not offsets
-+	 * into the file. Each bitmap bit describes one VPU page,
-+	 *
-+	 * The BSS span must fit within the instance and must not overlap the
-+	 * text mapping. Since bss_start is page-aligned, comparing it against
-+	 * text_end also prevents overlap with the final text page.
-+	 */
-+	bss_end = (u64)bss_start +
-+		(u64)bss_bitmap_size * MALI_VPU_PAGE_SIZE;
-+
-+	if ((bss_start & MALI_VPU_PAGE_MASK) ||
-+	    bss_start < text_end ||
-+	    bss_end > region_size) {
-+		dev_err(vpu_fw_bin->cache->dev,
-+			"invalid firmware BSS layout: start=%#x, pages=%u\n",
-+			bss_start, bss_bitmap_size);
-+		return -EBADMSG;
-+	}
-+
-+	/*
-+	 * The shared region must lie within the BSS span. Its start must be
-+	 * page-aligned, but its size need not be: the final page may be only
-+	 * partially used.
-+	 */
-+	master_rw_end = (u64)master_rw_start + master_rw_size;
-+
-+	if ((master_rw_start & MALI_VPU_PAGE_MASK) ||
-+	    master_rw_start < bss_start ||
-+	    master_rw_end > bss_end) {
-+		dev_err(vpu_fw_bin->cache->dev,
-+			"invalid firmware shared region: start=%#x, size=%#x\n",
-+			master_rw_start, master_rw_size);
-+		return -EBADMSG;
-+	}
-+
- 	/* Match host<->firmware communication protocol version */
- 	if (header->protocol_major != MALI_VPU_HOST_PROTOCOL_MAJOR ||
- 	    header->protocol_minor > MALI_VPU_HOST_PROTOCOL_MINOR) {
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h
-index 0bfb190c33a11..4d3f5131175f9 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h
-@@ -7,6 +7,7 @@
- #define __MALI_VPU_FIRMWARE_CACHE_H__
- 
- #include <asm/byteorder.h>
-+#include <linux/bits.h>
- #include <linux/completion.h>
- #include <linux/firmware.h>
- #include <linux/kref.h>
-@@ -184,4 +185,9 @@ void mali_vpu_fw_cache_put(struct mali_vpu_fw_bin *bin);
- bool mali_vpu_fw_cache_cancel_waiter(struct mali_vpu_fw_cache *cache,
- 				     struct mali_vpu_fw_event *event);
- 
-+static inline bool mali_vpu_test_bit_le32(u32 bit, const __le32 *addr)
-+{
-+	return !!(le32_to_cpu(addr[bit >> 5]) & BIT(bit & 0x1F));
-+}
-+
- #endif /* __MALI_VPU_FIRMWARE_CACHE_H__ */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
 new file mode 100644
-index 0000000000000..23fb4eb24d8f7
+index 0000000000000..d8c1ba168a6a4
 --- /dev/null
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-@@ -0,0 +1,390 @@
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
+@@ -0,0 +1,475 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (C) 2026 ARM Limited.
 + */
 +
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/string.h>
++#include <linux/delay.h>
++#include <linux/kthread.h>
 +
-+#include "mali-vpu-firmware.h"
++#include "mali-vpu-device.h"
 +#include "mali-vpu-firmware-cache.h"
 +#include "mali-vpu-mmu.h"
 +#include "mali-vpu-protocol-def-v3.h"
++#include "mali-vpu-variant.h"
 +
-+#define MALI_VPU_FW_MAX_CORES 8
++#define MALI_VPU_FW_CACHE_CLEANUP_INTERVAL_MS 30000
 +
-+static int mali_vpu_fw_get_region(enum mali_vpu_fw_region region,
-+				  mali_vpu_mmu_va *begin, mali_vpu_mmu_va *end)
++static inline bool mali_vpu_test_bit_le32(u32 bit, const __le32 *addr)
 +{
-+	switch (region) {
-+	case MALI_VPU_FW_REGION_MSG_HOST:
-+		*begin = MVE_COMM_MSG_INQ_ADDR;
-+		*end = MVE_COMM_MSG_INQ_ADDR + MALI_VPU_PAGE_SIZE;
-+		break;
-+	case MALI_VPU_FW_REGION_MSG_MVE:
-+		*begin = MVE_COMM_MSG_OUTQ_ADDR;
-+		*end = MVE_COMM_MSG_OUTQ_ADDR + MALI_VPU_PAGE_SIZE;
-+		break;
-+	case MALI_VPU_FW_REGION_BUF_IN_HOST:
-+		*begin = MVE_COMM_BUF_INQ_ADDR;
-+		*end = MVE_COMM_BUF_INQ_ADDR + MALI_VPU_PAGE_SIZE;
-+		break;
-+	case MALI_VPU_FW_REGION_BUF_IN_MVE:
-+		*begin = MVE_COMM_BUF_INRQ_ADDR;
-+		*end = MVE_COMM_BUF_INRQ_ADDR + MALI_VPU_PAGE_SIZE;
-+		break;
-+	case MALI_VPU_FW_REGION_BUF_OUT_HOST:
-+		*begin = MVE_COMM_BUF_OUTQ_ADDR;
-+		*end = MVE_COMM_BUF_OUTQ_ADDR + MALI_VPU_PAGE_SIZE;
-+		break;
-+	case MALI_VPU_FW_REGION_BUF_OUT_MVE:
-+		*begin = MVE_COMM_BUF_OUTRQ_ADDR;
-+		*end = MVE_COMM_BUF_OUTRQ_ADDR + MALI_VPU_PAGE_SIZE;
-+		break;
-+	case MALI_VPU_FW_REGION_RPC:
-+		*begin = MVE_COMM_RPC_ADDR;
-+		*end = MVE_COMM_RPC_ADDR + MALI_VPU_PAGE_SIZE;
-+		break;
-+	case MALI_VPU_FW_REGION_CORE_0:
-+		*begin = MVE_MEM_REGION_FW_INSTANCE0_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FW_INSTANCE0_ADDR_END;
-+		break;
-+	case MALI_VPU_FW_REGION_CORE_1:
-+		*begin = MVE_MEM_REGION_FW_INSTANCE1_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FW_INSTANCE1_ADDR_END;
-+		break;
-+	case MALI_VPU_FW_REGION_CORE_2:
-+		*begin = MVE_MEM_REGION_FW_INSTANCE2_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FW_INSTANCE2_ADDR_END;
-+		break;
-+	case MALI_VPU_FW_REGION_CORE_3:
-+		*begin = MVE_MEM_REGION_FW_INSTANCE3_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FW_INSTANCE3_ADDR_END;
-+		break;
-+	case MALI_VPU_FW_REGION_CORE_4:
-+		*begin = MVE_MEM_REGION_FW_INSTANCE4_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FW_INSTANCE4_ADDR_END;
-+		break;
-+	case MALI_VPU_FW_REGION_CORE_5:
-+		*begin = MVE_MEM_REGION_FW_INSTANCE5_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FW_INSTANCE5_ADDR_END;
-+		break;
-+	case MALI_VPU_FW_REGION_CORE_6:
-+		*begin = MVE_MEM_REGION_FW_INSTANCE6_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FW_INSTANCE6_ADDR_END;
-+		break;
-+	case MALI_VPU_FW_REGION_CORE_7:
-+		*begin = MVE_MEM_REGION_FW_INSTANCE7_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FW_INSTANCE7_ADDR_END;
-+		break;
-+	default:
++	return !!(le32_to_cpu(addr[bit >> 5]) & BIT(bit & 0x1F));
++}
++
++static void mali_vpu_fw_bin_release(struct kref *ref)
++{
++	struct mali_vpu_fw_bin *bin = container_of(ref, struct mali_vpu_fw_bin, refcount);
++
++	/* cache_link must already be detached before final put */
++	WARN_ON_ONCE(!list_empty(&bin->cache_link));
++
++	if (bin->fw)
++		release_firmware(bin->fw);
++
++	kfree(bin);
++}
++
++static int mali_vpu_fw_build_name(char *name, size_t name_sz, const char *subdir,
++				  const struct mali_vpu_fw_key *key)
++{
++	const char *role_str = NULL;
++	const char *codec = NULL;
++	int n;
++
++	if (!name || !name_sz || !key)
++		return -EINVAL;
++
++	if (key->session_role != MALI_VPU_DECODER)
++		return -EINVAL;
++
++	role_str = "dec";
++
++	if (key->codec_fourcc == V4L2_PIX_FMT_H264)
++		codec = "h264";
++
++	if (!codec)
++		return -ENOENT;
++
++	n = snprintf(name, name_sz, "arm/mali-vpu/%s/%s%s.fwb", subdir, codec, role_str);
++	if (n < 0)
++		return n;
++	if ((size_t)n >= name_sz)
++		return -ENAMETOOLONG;
++
++	return 0;
++}
++
++static int mali_vpu_fw_parse_header(const struct firmware *fw,
++				    struct mali_vpu_fw_bin *vpu_fw_bin)
++{
++	const struct mali_vpu_fw_header *header;
++	u32 text_length, bss_start, bss_bitmap_size;
++	u32 master_rw_start, master_rw_size;
++	mali_vpu_mmu_va va;
++	u32 i;
++
++	/* Validate the fw binary */
++	if (fw->size < sizeof(*header)) {
++		dev_err(vpu_fw_bin->cache->dev,
++			"firmware bin too small: %zu bytes, need at least %zu\n",
++			fw->size, sizeof(*header));
 +		return -EINVAL;
 +	}
 +
-+	return 0;
-+}
++	header = (const struct mali_vpu_fw_header *)fw->data;
 +
-+static int mali_vpu_fw_map_region(struct mali_vpu_fw *fw, struct mali_vpu_fw_proto_page *proto_page,
-+				  enum mali_vpu_fw_region region)
-+{
-+	mali_vpu_mmu_va begin, end;
-+	dma_addr_t dma;
-+	int ret;
++	text_length	= le32_to_cpu(header->text_length);
++	bss_start	= le32_to_cpu(header->bss_start_address);
++	bss_bitmap_size	= le32_to_cpu(header->bss_bitmap_size);
++	master_rw_start	= le32_to_cpu(header->master_rw_start_address);
++	master_rw_size	= le32_to_cpu(header->master_rw_size);
 +
-+	/* Get virtual address where the message queue is to be mapped. */
-+	ret = mali_vpu_fw_get_region(region, &begin, &end);
-+	if (ret)
-+		return ret;
-+
-+	/* Allocate backing memory and retain the original page. */
-+	dma = mali_vpu_mmu_alloc_page(fw->dev, &proto_page->linux_page, DMA_BIDIRECTIONAL);
-+	if (!proto_page->linux_page)
-+		return -ENOMEM;
-+
-+	/* Memory map region. */
-+	ret = mali_vpu_map_page(fw->mmu, begin, dma, MALI_VPU_ATTR_SHARED_RW,
-+				MALI_VPU_ACCESS_READ_WRITE);
-+	if (ret) {
-+		mali_vpu_mmu_free_page(fw->dev, dma, proto_page->linux_page, DMA_BIDIRECTIONAL);
-+		proto_page->linux_page = NULL;
-+		return ret;
++	if (text_length < sizeof(*header) ||
++	    text_length > fw->size) {
++		dev_err(vpu_fw_bin->cache->dev,
++			"invalid firmware text length: %u\n",
++			text_length);
++		return -EBADMSG;
 +	}
 +
-+	proto_page->cpu = page_address(proto_page->linux_page);
-+	proto_page->dma = dma;
-+	proto_page->va = begin;
++	if (bss_bitmap_size > ARRAY_SIZE(header->bss_bitmap) * 32) {
++		dev_err(vpu_fw_bin->cache->dev,
++			"invalid firmware BSS bitmap size: %u (max %zu)\n",
++			bss_bitmap_size, ARRAY_SIZE(header->bss_bitmap) * 32);
++		return -EBADMSG;
++	}
 +
-+	return 0;
-+}
-+
-+static void mali_vpu_fw_unmap_region(struct mali_vpu_fw *fw,
-+				     struct mali_vpu_fw_proto_page *proto_page)
-+{
-+	if (!fw || !proto_page || !proto_page->linux_page)
-+		return;
-+
-+	mali_vpu_mmu_unmap_va(fw->mmu, proto_page->va, MALI_VPU_PAGE_SIZE);
-+	mali_vpu_mmu_free_page(fw->dev, proto_page->dma, proto_page->linux_page,
-+			       DMA_BIDIRECTIONAL);
-+	memset(proto_page, 0, sizeof(*proto_page));
-+}
-+
-+static void mali_vpu_fw_unmap_protocol(struct mali_vpu_fw *fw)
-+{
-+	if (!fw)
-+		return;
-+
-+	mali_vpu_fw_unmap_region(fw, &fw->rpc);
-+	mali_vpu_fw_unmap_region(fw, &fw->buf_out_mve);
-+	mali_vpu_fw_unmap_region(fw, &fw->buf_out_host);
-+	mali_vpu_fw_unmap_region(fw, &fw->buf_in_mve);
-+	mali_vpu_fw_unmap_region(fw, &fw->buf_in_host);
-+	mali_vpu_fw_unmap_region(fw, &fw->msg_mve);
-+	mali_vpu_fw_unmap_region(fw, &fw->msg_host);
-+}
-+
-+static int mali_vpu_fw_map_protocol(struct mali_vpu_fw *fw)
-+{
-+	int ret = 0;
-+
-+	if (!fw)
++	/* Match host<->firmware communication protocol version */
++	if (header->protocol_major != MALI_VPU_HOST_PROTOCOL_MAJOR ||
++	    header->protocol_minor > MALI_VPU_HOST_PROTOCOL_MINOR) {
++		dev_err(vpu_fw_bin->cache->dev,
++			"firmware protocol version mismatch: expected %u.%u, got %u.%u\n",
++			MALI_VPU_HOST_PROTOCOL_MAJOR, MALI_VPU_HOST_PROTOCOL_MINOR,
++			header->protocol_major, header->protocol_minor);
 +		return -EINVAL;
-+
-+	ret = mali_vpu_fw_map_region(fw, &fw->msg_host, MALI_VPU_FW_REGION_MSG_HOST);
-+	if (ret)
-+		return ret;
-+
-+	ret = mali_vpu_fw_map_region(fw, &fw->msg_mve, MALI_VPU_FW_REGION_MSG_MVE);
-+	if (ret)
-+		goto err_unmap_protocol;
-+
-+	ret = mali_vpu_fw_map_region(fw, &fw->buf_in_host, MALI_VPU_FW_REGION_BUF_IN_HOST);
-+	if (ret)
-+		goto err_unmap_protocol;
-+
-+	ret = mali_vpu_fw_map_region(fw, &fw->buf_in_mve, MALI_VPU_FW_REGION_BUF_IN_MVE);
-+	if (ret)
-+		goto err_unmap_protocol;
-+
-+	ret = mali_vpu_fw_map_region(fw, &fw->buf_out_host, MALI_VPU_FW_REGION_BUF_OUT_HOST);
-+	if (ret)
-+		goto err_unmap_protocol;
-+
-+	ret = mali_vpu_fw_map_region(fw, &fw->buf_out_mve, MALI_VPU_FW_REGION_BUF_OUT_MVE);
-+	if (ret)
-+		goto err_unmap_protocol;
-+
-+	ret = mali_vpu_fw_map_region(fw, &fw->rpc, MALI_VPU_FW_REGION_RPC);
-+	if (ret)
-+		goto err_unmap_protocol;
-+
-+	return 0;
-+
-+err_unmap_protocol:
-+	mali_vpu_fw_unmap_protocol(fw);
-+
-+	return ret;
-+}
-+
-+static int mali_vpu_fw_map_one_core(struct mali_vpu_fw *fw,
-+				    const struct mali_vpu_fw_bin *fw_bin,
-+				    u32 core)
-+{
-+	/* Map pages for the text and BSS segments for one core. */
-+	enum mali_vpu_fw_region region = MALI_VPU_FW_REGION_CORE_0 + core;
-+	mali_vpu_mmu_va begin, end, va;
-+	const struct mali_vpu_fw_header *hdr = fw_bin->header;
-+	u32 bss_count = core * fw_bin->bss_page_count;
-+	u32 shared_bss_count = 0;
-+	u32 master_rw_start, master_rw_size, bss_bitmap_size, i;
-+	bool is_shared;
-+	int ret;
-+
-+	/*
-+	 * Get the base address where the pages for this core should be
-+	 * mapped.
-+	 */
-+	ret = mali_vpu_fw_get_region(region, &begin, &end);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Map only the VPU pages occupied by the firmware text, not the
-+	 * whole Linux page.
-+	 */
-+	va = begin + MALI_VPU_FW_TEXT_BASE_ADDR;
-+	for (i = 0; i < fw_bin->text_page_count; i++) {
-+		ret = mali_vpu_map_page(fw->mmu, va,
-+					fw->text_pages->pages[i].dma,
-+					MALI_VPU_ATTR_PRIVATE,
-+					MALI_VPU_ACCESS_EXECUTABLE);
-+		if (ret)
-+			return ret;
-+
-+		va += MALI_VPU_PAGE_SIZE;
 +	}
 +
-+	bss_bitmap_size = le32_to_cpu(hdr->bss_bitmap_size);
-+	master_rw_start = le32_to_cpu(hdr->master_rw_start_address);
-+	master_rw_size = le32_to_cpu(hdr->master_rw_size);
++	vpu_fw_bin->header = header;
 +
-+	/* Map bss shared and private pages. */
-+	va = le32_to_cpu(hdr->bss_start_address);
++	/* Calculate number of pages needed for the text segment. */
++	vpu_fw_bin->text_page_count = DIV_ROUND_UP(text_length, MALI_VPU_PAGE_SIZE);
++
++	/* Calculate number of pages needed for the BSS segments. */
++	vpu_fw_bin->bss_page_count = 0;
++	vpu_fw_bin->shared_bss_page_count = 0;
++
++	va = bss_start;
 +	for (i = 0; i < bss_bitmap_size; i++) {
-+		dma_addr_t dma;
-+
-+		is_shared = (va >= master_rw_start &&
-+			     va < (master_rw_start + master_rw_size));
-+
-+		if (is_shared) {
-+			dma = fw->shared_bss_pages->pages[shared_bss_count++].dma;
-+		} else if (mali_vpu_test_bit_le32(i, hdr->bss_bitmap)) {
-+			dma = fw->bss_pages->pages[bss_count++].dma;
-+		} else {
-+			va += MALI_VPU_PAGE_SIZE;
-+			continue;
-+		}
-+
-+		ret = mali_vpu_map_page(fw->mmu, begin + va, dma,
-+					MALI_VPU_ATTR_PRIVATE,
-+					MALI_VPU_ACCESS_READ_WRITE);
-+		if (ret)
-+			return ret;
++		if (va >= master_rw_start &&
++		    va < (master_rw_start + master_rw_size))
++			vpu_fw_bin->shared_bss_page_count++;
++		else if (mali_vpu_test_bit_le32(i, header->bss_bitmap))
++			vpu_fw_bin->bss_page_count++;
 +
 +		va += MALI_VPU_PAGE_SIZE;
 +	}
@@ -508,497 +288,597 @@ index 0000000000000..23fb4eb24d8f7
 +	return 0;
 +}
 +
-+static void mali_vpu_fw_unmap_core_regions(struct mali_vpu_fw *fw)
++static void mali_vpu_fw_notify_event_list(struct list_head *event_list,
++					  struct mali_vpu_fw_bin *bin,
++					  bool same_thread)
 +{
-+	enum mali_vpu_fw_region region;
-+	mali_vpu_mmu_va begin, end;
-+	u32 core;
-+	int ret;
++	struct mali_vpu_fw_event *event, *tmp;
 +
-+	if (!fw)
-+		return;
-+
-+	for (core = 0; core < fw->ncores; core++) {
-+		region = MALI_VPU_FW_REGION_CORE_0 + core;
-+		ret = mali_vpu_fw_get_region(region, &begin, &end);
-+		if (!ret)
-+			mali_vpu_mmu_unmap_va(fw->mmu, begin, end - begin);
++	list_for_each_entry_safe(event, tmp, event_list, link) {
++		list_del_init(&event->link);
++		event->fw_bin_ready(bin, event->arg, same_thread);
 +	}
-+
-+	if (!IS_ERR_OR_NULL(fw->text_pages))
-+		mali_vpu_mmu_free_pages(fw->text_pages);
-+	fw->text_pages = NULL;
-+
-+	if (!IS_ERR_OR_NULL(fw->bss_pages))
-+		mali_vpu_mmu_free_pages(fw->bss_pages);
-+	fw->bss_pages = NULL;
-+
-+	if (!IS_ERR_OR_NULL(fw->shared_bss_pages))
-+		mali_vpu_mmu_free_pages(fw->shared_bss_pages);
-+	fw->shared_bss_pages = NULL;
 +}
 +
-+static int mali_vpu_fw_map_core_regions(struct mali_vpu_fw *fw,
-+					const struct mali_vpu_fw_bin *fw_bin)
++static void mali_vpu_fw_request_done(const struct firmware *fw, void *context)
 +{
++	struct mali_vpu_fw_bin *vpu_fw_bin = context;
++	struct mali_vpu_fw_cache *cache = vpu_fw_bin->cache;
 +	const struct mali_vpu_fw_header *hdr;
++	LIST_HEAD(local_event_list);
 +	int ret = 0;
-+	u32 core;
 +
-+	if (!fw || !fw_bin || !fw_bin->header || !fw_bin->fw)
++	mutex_lock(&vpu_fw_bin->cache->lock);
++	mutex_lock(&vpu_fw_bin->lock);
++
++	if (!fw) {
++		ret = -ENOENT;
++		vpu_fw_bin->fw = NULL;
++	} else {
++		ret = mali_vpu_fw_parse_header(fw, vpu_fw_bin);
++		if (ret) {
++			release_firmware(fw);
++			vpu_fw_bin->fw = NULL;
++		} else {
++			vpu_fw_bin->fw = fw;
++		}
++	}
++
++	/* We have to notify waiters in failure or success case */
++	vpu_fw_bin->load_status = ret;
++	vpu_fw_bin->state = ret ? MALI_VPU_FW_BIN_FAILED : MALI_VPU_FW_BIN_READY;
++
++	/*
++	 * Take a local copy of events/waiters
++	 * so that notify callback can be called outside vpu_fw_bin->lock
++	 */
++	list_splice_init(&vpu_fw_bin->event_list, &local_event_list);
++
++	if (ret) {
++		/* Firmware load failed, remove cached entry */
++		list_del_init(&vpu_fw_bin->cache_link);
++		kref_put(&vpu_fw_bin->refcount, mali_vpu_fw_bin_release); /* Drop cache-ref */
++	}
++
++	mutex_unlock(&vpu_fw_bin->lock);
++	mutex_unlock(&vpu_fw_bin->cache->lock);
++
++	/*
++	 * Keep the loader-owned reference until all waiters have been notified
++	 * and completion logging has finished. Callbacks may release their
++	 * caller-owned reference to vpu_fw_bin; on a load failure, the cache
++	 * reference has also already been dropped.
++	 */
++	mali_vpu_fw_notify_event_list(&local_event_list, vpu_fw_bin, false);
++
++	if (ret) {
++		dev_warn(vpu_fw_bin->cache->dev, "firmware load failed: %s (status=%d)\n",
++			 vpu_fw_bin->filename, ret);
++	} else {
++		hdr = vpu_fw_bin->header;
++		dev_info(vpu_fw_bin->cache->dev, "firmware loaded: %s\n", vpu_fw_bin->filename);
++
++		dev_dbg(vpu_fw_bin->cache->dev,
++			"firmware info: Version %.*s, MVE Protocol Version %u.%u,\n",
++			(int)sizeof(hdr->fw_version_str), (const char *)hdr->fw_version_str,
++			hdr->protocol_major, hdr->protocol_minor);
++		dev_dbg(vpu_fw_bin->cache->dev,
++			"firmware info: \"%.*s\", Rasc jmp = %#x, text_length=%u, bss=%#x\n",
++			(int)sizeof(hdr->info_string), (const char *)hdr->info_string,
++			le32_to_cpu(hdr->rasc_jmp),
++			le32_to_cpu(hdr->text_length),
++			le32_to_cpu(hdr->bss_start_address));
++		dev_dbg(vpu_fw_bin->cache->dev,
++			"firmware info: text pages=%u, shared bss=%u, bss pages=%u\n",
++			vpu_fw_bin->text_page_count, vpu_fw_bin->shared_bss_page_count,
++			vpu_fw_bin->bss_page_count);
++	}
++
++	/* Notification and logging are complete; drop loader-owned reference */
++	kref_put(&vpu_fw_bin->refcount, mali_vpu_fw_bin_release);
++
++	/*
++	 * Cleanup drops the cache's own reference before waiting.
++	 * The last loader to finish then takes the count to zero
++	 * and wakes cleanup.
++	 */
++	if (refcount_dec_and_test(&cache->pending_loads))
++		complete(&cache->all_loads_done);
++}
++
++static struct mali_vpu_fw_bin *
++mali_vpu_fw_bin_create(struct mali_vpu_fw_cache *cache,
++		       const struct mali_vpu_fw_key *key,
++		       struct mali_vpu_fw_event *event,
++		       bool *call_now)
++{
++	struct mali_vpu_fw_bin *vpu_fw_bin;
++	int ret;
++
++	vpu_fw_bin = kzalloc_obj(*vpu_fw_bin);
++	if (!vpu_fw_bin)
++		return ERR_PTR(-ENOMEM);
++
++	/* One cache-owned reference while binary is in cache->fw_bins */
++	kref_init(&vpu_fw_bin->refcount);
++	/* One caller-owned reference returned by this get(). */
++	kref_get(&vpu_fw_bin->refcount);
++
++	vpu_fw_bin->cache = cache;
++	vpu_fw_bin->key = *key;
++	vpu_fw_bin->state = MALI_VPU_FW_BIN_LOADING;
++	vpu_fw_bin->load_status = -EINPROGRESS;
++	mutex_init(&vpu_fw_bin->lock);
++	INIT_LIST_HEAD(&vpu_fw_bin->cache_link);
++	INIT_LIST_HEAD(&vpu_fw_bin->event_list);
++
++	ret = mali_vpu_fw_build_name(vpu_fw_bin->filename,
++				     sizeof(vpu_fw_bin->filename), cache->fw_subdir, key);
++	if (ret) {
++		dev_err(vpu_fw_bin->cache->dev,
++			"could not build fw name: fourcc=%#x, role=%d\n",
++			key->codec_fourcc, key->session_role);
++		goto err_put_caller_cache;
++	}
++
++	list_add(&vpu_fw_bin->cache_link, &cache->fw_bins);
++
++	/* One loader-owned reference while firmware is being loaded */
++	kref_get(&vpu_fw_bin->refcount);
++	/* Increase cache's pending loads ref count */
++	refcount_inc(&cache->pending_loads);
++
++	ret = request_firmware_nowait(THIS_MODULE, true, vpu_fw_bin->filename,
++				      cache->dev, GFP_KERNEL, vpu_fw_bin,
++				      mali_vpu_fw_request_done);
++	if (ret)
++		goto err_put_loader_caller_cache;
++
++	/*
++	 * Serialise adding event to the event_list and firmware load completion.
++	 * For fast callback where firmware load is completed before this thread can
++	 * queue the event to the event_list for notification.
++	 */
++	mutex_lock(&vpu_fw_bin->lock);
++	if (vpu_fw_bin->state == MALI_VPU_FW_BIN_LOADING)
++		list_add(&event->link, &vpu_fw_bin->event_list);
++	else
++		*call_now = true;
++	mutex_unlock(&vpu_fw_bin->lock);
++
++	return vpu_fw_bin;
++
++err_put_loader_caller_cache:
++	refcount_dec(&cache->pending_loads);
++	kref_put(&vpu_fw_bin->refcount, mali_vpu_fw_bin_release); /* Loader ref */
++	list_del_init(&vpu_fw_bin->cache_link);
++
++err_put_caller_cache:
++	kref_put(&vpu_fw_bin->refcount, mali_vpu_fw_bin_release); /* Caller ref */
++	kref_put(&vpu_fw_bin->refcount, mali_vpu_fw_bin_release); /* Cache ref */
++	/* Binary freed in release callback */
++	return ERR_PTR(ret);
++}
++
++static bool mali_vpu_fw_key_match(const struct mali_vpu_fw_key *a,
++				  const struct mali_vpu_fw_key *b)
++{
++	return a->codec_fourcc == b->codec_fourcc &&
++	       a->session_role == b->session_role;
++}
++
++static struct mali_vpu_fw_bin *mali_vpu_fw_find_locked(struct mali_vpu_fw_cache *cache,
++						       const struct mali_vpu_fw_key *key)
++{
++	struct mali_vpu_fw_bin *bin;
++
++	list_for_each_entry(bin, &cache->fw_bins, cache_link) {
++		if (!mali_vpu_fw_key_match(&bin->key, key))
++			continue;
++		if (!kref_get_unless_zero(&bin->refcount))
++			continue;
++
++		return bin;
++	}
++
++	return NULL;
++}
++
++int mali_vpu_fw_cache_get(struct mali_vpu_fw_cache *cache,
++			  const struct mali_vpu_fw_key *key,
++			  struct mali_vpu_fw_event *event)
++{
++	struct mali_vpu_fw_bin *bin;
++	bool call_now = false;
++	int ret = 0;
++
++	if (!cache || !key || !event || !event->fw_bin_ready)
 +		return -EINVAL;
 +
-+	hdr = fw_bin->header;
++	/*
++	 * The callback may run synchronously before this function returns if
++	 * firmware loading has already completed. In that case, same_thread is
++	 * true. Otherwise, the firmware loader invokes it asynchronously with
++	 * same_thread set to false.
++	 *
++	 * The event must remain valid until the callback runs. Every call that
++	 * returns 0 owns one reference to the binary supplied to the callback;
++	 * the caller must release it with mali_vpu_fw_cache_put()
++	 */
++	INIT_LIST_HEAD(&event->link);
 +
-+	fw->text_pages = mali_vpu_mmu_alloc_pages(fw->dev, fw_bin->text_page_count, 0);
-+	if (IS_ERR(fw->text_pages)) {
-+		ret = PTR_ERR(fw->text_pages);
-+		goto err_unmap;
++	mutex_lock(&cache->lock);
++	if (cache->shutting_down) {
++		ret = -ENODEV;
++		goto unlock_cache;
 +	}
 +
-+	if (fw_bin->bss_page_count) {
-+		fw->bss_pages = mali_vpu_mmu_alloc_pages(fw->dev,
-+							 fw_bin->bss_page_count * fw->ncores, 0);
-+		if (IS_ERR(fw->bss_pages)) {
-+			ret = PTR_ERR(fw->bss_pages);
-+			goto err_unmap;
++	bin = mali_vpu_fw_find_locked(cache, key);
++	if (!bin) {
++		bin = mali_vpu_fw_bin_create(cache, key, event, &call_now);
++		if (IS_ERR(bin)) {
++			ret = PTR_ERR(bin);
++			goto unlock_cache;
 +		}
++	} else {
++		mutex_lock(&bin->lock);
++		if (bin->state == MALI_VPU_FW_BIN_LOADING)
++			list_add(&event->link, &bin->event_list);
++		else
++			call_now = true;
++		mutex_unlock(&bin->lock);
 +	}
 +
-+	if (fw_bin->shared_bss_page_count) {
-+		fw->shared_bss_pages = mali_vpu_mmu_alloc_pages(fw->dev,
-+								fw_bin->shared_bss_page_count, 0);
-+		if (IS_ERR(fw->shared_bss_pages)) {
-+			ret = PTR_ERR(fw->shared_bss_pages);
-+			goto err_unmap;
-+		}
-+	}
++unlock_cache:
++	mutex_unlock(&cache->lock);
 +
-+	for (core = 0; core < fw->ncores; core++) {
-+		ret = mali_vpu_fw_map_one_core(fw, fw_bin, core);
-+		if (ret)
-+			goto err_unmap;
-+	}
-+
-+	ret = mali_vpu_mmu_write(fw->text_pages, fw_bin->fw->data,
-+				 le32_to_cpu(hdr->text_length));
 +	if (ret)
-+		goto err_unmap;
++		return ret;
++
++	if (call_now)
++		event->fw_bin_ready(bin, event->arg, true);
 +
 +	return 0;
-+
-+err_unmap:
-+	mali_vpu_fw_unmap_core_regions(fw);
-+	return ret;
 +}
 +
-+int mali_vpu_fw_construct(struct mali_vpu_fw *fw, const struct mali_vpu_fw_bin *fw_bin,
-+			  struct device *dev, struct mali_vpu_mmu *mmu, u32 ncores)
++void mali_vpu_fw_cache_put(struct mali_vpu_fw_bin *bin)
++{
++	kref_put(&bin->refcount, mali_vpu_fw_bin_release);
++}
++
++static void mali_vpu_fw_cache_prune(struct mali_vpu_fw_cache *cache)
++{
++	LIST_HEAD(prune_list);
++	struct mali_vpu_fw_bin *bin, *temp;
++
++	mutex_lock(&cache->lock);
++	list_for_each_entry_safe(bin, temp, &cache->fw_bins, cache_link) {
++		if (kref_read(&bin->refcount) != 1) /* If only cache holds ref */
++			continue;
++
++		list_del_init(&bin->cache_link);
++		list_add(&bin->cache_link, &prune_list);
++	}
++	mutex_unlock(&cache->lock);
++
++	list_for_each_entry_safe(bin, temp, &prune_list, cache_link) {
++		list_del_init(&bin->cache_link);
++		kref_put(&bin->refcount, mali_vpu_fw_bin_release);
++	}
++}
++
++static int mali_vpu_fw_cache_thread_fn(void *data)
++{
++	struct mali_vpu_fw_cache *cache = data;
++
++	while (!kthread_should_stop()) {
++		mali_vpu_fw_cache_prune(cache);
++		msleep_interruptible(MALI_VPU_FW_CACHE_CLEANUP_INTERVAL_MS);
++	}
++
++	return 0;
++}
++
++int mali_vpu_fw_cache_init(struct mali_vpu_fw_cache *cache, struct mali_vpu_dev *vpu_dev)
 +{
 +	int ret;
 +
-+	if (!fw || !fw_bin || !dev || !mmu)
-+		return -EINVAL;
++	cache->dev = vpu_dev->dev;
++	cache->fw_subdir = vpu_dev->variant->fw_subdir;
++	mutex_init(&cache->lock);
++	INIT_LIST_HEAD(&cache->fw_bins);
++	cache->shutting_down = false;
++	refcount_set(&cache->pending_loads, 1);
++	init_completion(&cache->all_loads_done);
 +
-+	if (ncores == 0 || ncores > MALI_VPU_FW_MAX_CORES)
-+		return -EINVAL;
-+
-+	memset(fw, 0, sizeof(*fw));
-+	fw->dev = dev;
-+	fw->mmu = mmu;
-+	fw->ncores = ncores;
-+
-+	/* Initialise firmware core and protocol regions */
-+	ret = mali_vpu_fw_map_core_regions(fw, fw_bin);
-+	if (ret) {
-+		dev_err(fw->dev, "failed to map firmware core regions: %d\n", ret);
++	cache->cache_thread = kthread_run(mali_vpu_fw_cache_thread_fn, cache, "mali_vpu_fw_cache");
++	if (IS_ERR(cache->cache_thread)) {
++		ret = PTR_ERR(cache->cache_thread);
++		cache->cache_thread = NULL;
 +		return ret;
 +	}
 +
-+	ret = mali_vpu_fw_map_protocol(fw);
-+	if (ret) {
-+		dev_err(fw->dev, "failed to map firmware protocol regions: %d\n", ret);
-+		goto err_unmap_core;
-+	}
-+
 +	return 0;
-+
-+err_unmap_core:
-+	mali_vpu_fw_unmap_core_regions(fw);
-+	return ret;
 +}
 +
-+void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw)
++void mali_vpu_fw_cache_cleanup(struct mali_vpu_fw_cache *cache)
 +{
-+	if (!fw)
-+		return;
++	struct mali_vpu_fw_bin *bin, *temp;
++	LIST_HEAD(local);
 +
-+	mali_vpu_fw_unmap_protocol(fw);
-+	mali_vpu_fw_unmap_core_regions(fw);
-+	memset(fw, 0, sizeof(*fw));
++	mutex_lock(&cache->lock);
++	cache->shutting_down = true;
++	mutex_unlock(&cache->lock);
++
++	if (cache->cache_thread)
++		kthread_stop(cache->cache_thread);
++
++	/* Drop the cache's ref count and wait for any outstanding loads. */
++	if (!refcount_dec_and_test(&cache->pending_loads))
++		wait_for_completion(&cache->all_loads_done);
++
++	mutex_lock(&cache->lock);
++	list_splice_init(&cache->fw_bins, &local);
++	mutex_unlock(&cache->lock);
++
++	list_for_each_entry_safe(bin, temp, &local, cache_link) {
++		list_del_init(&bin->cache_link);
++		kref_put(&bin->refcount, mali_vpu_fw_bin_release);
++	}
 +}
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h
 new file mode 100644
-index 0000000000000..a40928db774f0
+index 0000000000000..ef4e1d3fa5eaa
 --- /dev/null
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-@@ -0,0 +1,108 @@
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h
+@@ -0,0 +1,185 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (C) 2026 ARM Limited.
 + */
 +
-+#ifndef __MALI_VPU_FIRMWARE_H__
-+#define __MALI_VPU_FIRMWARE_H__
++#ifndef __MALI_VPU_FIRMWARE_CACHE_H__
++#define __MALI_VPU_FIRMWARE_CACHE_H__
 +
++#include <asm/byteorder.h>
++#include <linux/completion.h>
++#include <linux/firmware.h>
++#include <linux/kref.h>
++#include <linux/list.h>
++#include <linux/mutex.h>
++#include <linux/refcount.h>
 +#include <linux/types.h>
 +
-+#define MALI_VPU_FW_TEXT_BASE_ADDR 0x1000u
-+
 +struct device;
-+struct mali_vpu_mmu;
-+struct mali_vpu_fw_bin;
-+struct mali_vpu_mmu_pages;
++struct mali_vpu_dev;
++struct task_struct;
 +
 +/**
-+ * enum mali_vpu_fw_region - Regions in the firmware virtual address space.
-+ * @MALI_VPU_FW_REGION_MSG_HOST: Host-to-firmware message queue.
-+ * @MALI_VPU_FW_REGION_MSG_MVE: Firmware-to-host message queue.
-+ * @MALI_VPU_FW_REGION_BUF_IN_HOST: Host input-buffer queue.
-+ * @MALI_VPU_FW_REGION_BUF_IN_MVE: Returned input-buffer queue.
-+ * @MALI_VPU_FW_REGION_BUF_OUT_HOST: Host output-buffer queue.
-+ * @MALI_VPU_FW_REGION_BUF_OUT_MVE: Returned output-buffer queue.
-+ * @MALI_VPU_FW_REGION_RPC: Firmware RPC communication area.
-+ * @MALI_VPU_FW_REGION_CORE_0: Firmware instance region for core 0.
-+ * @MALI_VPU_FW_REGION_CORE_1: Firmware instance region for core 1.
-+ * @MALI_VPU_FW_REGION_CORE_2: Firmware instance region for core 2.
-+ * @MALI_VPU_FW_REGION_CORE_3: Firmware instance region for core 3.
-+ * @MALI_VPU_FW_REGION_CORE_4: Firmware instance region for core 4.
-+ * @MALI_VPU_FW_REGION_CORE_5: Firmware instance region for core 5.
-+ * @MALI_VPU_FW_REGION_CORE_6: Firmware instance region for core 6.
-+ * @MALI_VPU_FW_REGION_CORE_7: Firmware instance region for core 7.
++ * struct mali_vpu_fw_cache - Per-device firmware cache context.
++ * @dev: Device used for firmware requests and logging.
++ * @fw_subdir: Firmware subdirectory for this device.
++ * @lock: Serializes access to @fw_bins and cache-global state.
++ * @fw_bins: List of cached firmware binaries (linked by struct mali_vpu_fw_bin::cache_link).
++ * @cache_thread: Background thread that periodically prunes bins as per cache policy.
++ * @shutting_down: Reject new lookups once set. Protected by @lock.
++ * @pending_loads: One reference per submitted load until its callback
++ *                 finishes using the cache, plus one held by the cache.
++ *                 The cache drops its reference at shutdown so the count
++ *                 can reach zero only after submissions have been closed.
++ * @all_loads_done: Signalled when the last outstanding firmware load
++ *                  callback finishes using the cache during shutdown.
++ *
++ * One cache context exists per VPU device.
 + */
-+enum mali_vpu_fw_region {
-+	MALI_VPU_FW_REGION_MSG_HOST,
-+	MALI_VPU_FW_REGION_MSG_MVE,
-+	MALI_VPU_FW_REGION_BUF_IN_HOST,
-+	MALI_VPU_FW_REGION_BUF_IN_MVE,
-+	MALI_VPU_FW_REGION_BUF_OUT_HOST,
-+	MALI_VPU_FW_REGION_BUF_OUT_MVE,
-+	MALI_VPU_FW_REGION_RPC,
 +
-+	/* Firmware instance regions (one per core) */
-+	MALI_VPU_FW_REGION_CORE_0,
-+	MALI_VPU_FW_REGION_CORE_1,
-+	MALI_VPU_FW_REGION_CORE_2,
-+	MALI_VPU_FW_REGION_CORE_3,
-+	MALI_VPU_FW_REGION_CORE_4,
-+	MALI_VPU_FW_REGION_CORE_5,
-+	MALI_VPU_FW_REGION_CORE_6,
-+	MALI_VPU_FW_REGION_CORE_7,
-+};
-+
-+/**
-+ * struct mali_vpu_fw_proto_page - Backing memory and mappings for a protocol page.
-+ * @linux_page: Original allocated page backing the queue/RPC area.
-+ * @cpu: Kernel CPU mapping used by host-side queue/RPC access.
-+ * @dma: DMA address of the queue/RPC page, mapped into the VPU address space.
-+ * @va: Firmware-visible virtual address used by firmware-side queue/RPC access.
-+ */
-+struct mali_vpu_fw_proto_page {
-+	struct page *linux_page;
-+	void *cpu;
-+	dma_addr_t dma;
-+	u32 va;
-+};
-+
-+/**
-+ * struct mali_vpu_fw - Firmware object
-+ * @dev: Pointer to device.
-+ * @mmu: Pointer to MMU object.
-+ * @msg_host: Host message queue.
-+ * @msg_mve: MVE message queue.
-+ * @buf_in_host: Input buffer queue. Host enqueue filled buffers.
-+ * @buf_in_mve: Input buffer queue. MVE return empty buffers.
-+ * @buf_out_host: Output buffer queue. Host enqueue empty buffers.
-+ * @buf_out_mve: Output buffer queue. MVE return filled buffers.
-+ * @rpc: RPC communication area.
-+ * @text_pages: Firmware text pages shared by all mapped core instances.
-+ * @bss_pages: Private BSS pages allocated separately for each core instance.
-+ * @shared_bss_pages: Shared BSS pages mapped into every core instance.
-+ * @ncores: Number of firmware core-instance regions constructed.
-+ */
-+struct mali_vpu_fw {
++struct mali_vpu_fw_cache {
 +	struct device *dev;
-+	struct mali_vpu_mmu *mmu;
-+
-+	struct mali_vpu_fw_proto_page msg_host;
-+	struct mali_vpu_fw_proto_page msg_mve;
-+	struct mali_vpu_fw_proto_page buf_in_host;
-+	struct mali_vpu_fw_proto_page buf_in_mve;
-+	struct mali_vpu_fw_proto_page buf_out_host;
-+	struct mali_vpu_fw_proto_page buf_out_mve;
-+	struct mali_vpu_fw_proto_page rpc;
-+
-+	struct mali_vpu_mmu_pages *text_pages;
-+	struct mali_vpu_mmu_pages *bss_pages;
-+	struct mali_vpu_mmu_pages *shared_bss_pages;
-+	u32 ncores;
++	const char *fw_subdir;
++	struct mutex lock;		/* Protects fw_bins and shutdown state. */
++	struct list_head fw_bins;
++	struct task_struct *cache_thread;
++	bool shutting_down;
++	refcount_t pending_loads;
++	struct completion all_loads_done;
 +};
 +
-+int mali_vpu_fw_construct(struct mali_vpu_fw *fw, const struct mali_vpu_fw_bin *fw_bin,
-+			  struct device *dev, struct mali_vpu_mmu *mmu, u32 ncores);
-+void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw);
++/**
++ * struct mali_vpu_fw_header - Firmware binary header.
++ * @rasc_jmp: Start address.
++ * @protocol_minor: Host interface protocol minor version.
++ * @protocol_major: Host interface protocol major version.
++ * @reserved: Reserved for future use. Always 0.
++ * @mve_version: MVE version string.
++ * @info_string: Human readable codec information.
++ * @part_number: Part number.
++ * @git_hash: Short git hash of the firmware source.
++ * @fw_version: Semantic firmware version encoded as 0x00MMmmpp where MM = major,
++ *		mm = minor, pp = patch.
++ * @fw_version_str: Semantic firmware version as a string.
++ * @text_length: Length in bytes of the read-only part of the firmware.
++ * @bss_start_address: Start address for BSS segment. This is always page-aligned.
++ * @bss_bitmap_size: The number of bits used in 'bss_bitmap'.
++ * @bss_bitmap: Bitmap which pages that shall be allocated and MMU mapped.
++ *		If bit N is set, then a page shall be allocated and MMU mapped to VA address
++ *		FW_BASE + bss_start_address + N * MVE_PAGE_SIZE.
++ * @master_rw_start_address: Defines a region of shared pages.
++ * @master_rw_size: Defines a region of shared pages.
++ *
++ * This structure is read directly from the firmware binary and describes the layout
++ * of the firmware in memory. All multibyte integer fields are little-endian.
++ */
++struct mali_vpu_fw_header {
++	__le32 rasc_jmp;
++	u8 protocol_minor;
++	u8 protocol_major;
++	u8 reserved[2];
 +
-+#endif /* __MALI_VPU_FIRMWARE_H__ */
++	u8 mve_version[8];
++	u8 info_string[48];
++
++	u8 part_number[8];
++	u8 git_hash[8];
++
++	__le32 fw_version;
++	u8 fw_version_str[16];
++
++	__le32 text_length;
++	__le32 bss_start_address;
++	__le32 bss_bitmap_size;
++	__le32 bss_bitmap[16];
++
++	__le32 master_rw_start_address;
++	__le32 master_rw_size;
++};
++
++/**
++ * struct mali_vpu_fw_key - Structure describing the key fields to identify a firmware binary.
++ * @codec_fourcc: Fourcc code of the codec.
++ * @session_role: Role of the session (encoder/decoder).
++ *
++ * The key uniquely identifies the firmware variant expected by a session.
++ */
++struct mali_vpu_fw_key {
++	u32 codec_fourcc;
++	u32 session_role;
++};
++
++enum mali_vpu_fw_bin_state {
++	MALI_VPU_FW_BIN_LOADING = 0,
++	MALI_VPU_FW_BIN_READY,
++	MALI_VPU_FW_BIN_FAILED,
++};
++
++/**
++ * struct mali_vpu_fw_bin - Structure describing a loaded firmware binary.
++ * @refcount: Lifetime reference count (cache/session/loader references).
++ * @cache: Owning firmware cache context.
++ * @cache_link: Node in mali_vpu_fw_cache::fw_bins list.
++ * @event_list: List of waiters (mali_vpu_fw_event) waiting for this firmware to load.
++ * @lock: Protects load, status, header pointers and @event_list.
++ * @key: Identity key for cache match and filename generation.
++ * @filename: Firmware filename derived from @key.
++ * @state: Current load state of the firmware binary (loading/ready/failed).
++ * @load_status: Final load result (0 on success, negative errno on failure).
++ * @fw: Firmware object returned by firmware loader.
++ * @header: Parsed firmware header within @fw->data.
++ * @text_page_count: Derived page count for firmware text segment.
++ * @bss_page_count: Derived page count for firmware BSS segment.
++ * @shared_bss_page_count: Derived page count for shared BSS area.
++ *
++ * A bin remains in the cache while referenced and may be shared by many sessions
++ * requesting the same @key.
++ */
++struct mali_vpu_fw_bin {
++	struct kref refcount;
++	struct mali_vpu_fw_cache *cache;
++
++	struct list_head cache_link;
++	struct list_head event_list;
++	struct mutex lock;      /* protects state/load_status/header/waiters */
++
++	struct mali_vpu_fw_key key;
++	char filename[128];
++
++	enum mali_vpu_fw_bin_state state;
++	int load_status;
++
++	const struct firmware *fw;
++	const struct mali_vpu_fw_header *header;
++
++	/* Derived fields from mali_vpu_fw_header */
++	u32 text_page_count;
++	u32 bss_page_count;
++	u32 shared_bss_page_count;
++};
++
++/**
++ * struct mali_vpu_fw_event - Completion callback registration for firmware loads.
++ * @link: Internal list node used while in queued in a bin's waiter list.
++ * @fw_bin_ready: Callback routine invoked when firmware load finishes. Its same_thread
++ *		argument is true when called synchronously from mali_vpu_fw_cache_get(),
++ *		and false when called from the asynchronous firmware-loader callback.
++ * @arg: Opaque client context passed to @fw_bin_ready.
++ *
++ * Callback is invoked for both success and failure. The client checks fw_bin->load_status
++ * to determine result.
++ */
++struct mali_vpu_fw_event {
++	struct list_head link;
++	void (*fw_bin_ready)(struct mali_vpu_fw_bin *fw_bin, void *arg, bool same_thread);
++	void *arg;
++};
++
++int mali_vpu_fw_cache_init(struct mali_vpu_fw_cache *cache, struct mali_vpu_dev *vpu_dev);
++void mali_vpu_fw_cache_cleanup(struct mali_vpu_fw_cache *cache);
++int mali_vpu_fw_cache_get(struct mali_vpu_fw_cache *cache,
++			  const struct mali_vpu_fw_key *key,
++			  struct mali_vpu_fw_event *event);
++void mali_vpu_fw_cache_put(struct mali_vpu_fw_bin *bin);
++
++#endif /* __MALI_VPU_FIRMWARE_CACHE_H__ */
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-index 3a9db89ffe1c2..f5766de68e2ff 100644
+index 5c61edebd69fc..3a9db89ffe1c2 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-@@ -25,12 +25,6 @@
+@@ -20,6 +20,7 @@
+ #include <media/v4l2-mem2mem.h>
+ 
+ #include "mali-vpu-device.h"
++#include "mali-vpu-firmware-cache.h"
+ #include "mali-vpu-registers.h"
  #include "mali-vpu-variant.h"
  #include "mali-vpu-v4l2.h"
+@@ -221,14 +222,26 @@ static int mali_vpu_probe(struct platform_device *pdev)
+ 		goto err_unreg_v4l2;
+ 	}
  
--/* VPU register access helpers */
--static u32 mali_vpu_read_reg(struct mali_vpu_dev *vpu_dev, u32 off)
--{
--	return readl(vpu_dev->regs_base + off);
--}
--
- static void mali_vpu_read_version(struct mali_vpu_dev *vpu_dev, u32 *product_id, u32 *rev,
- 				  u32 *patch)
- {
+-	ret = mali_vpu_register_video_device(vpu_dev, MALI_VPU_DECODER);
++	vpu_dev->fw_cache = devm_kzalloc(&pdev->dev, sizeof(*vpu_dev->fw_cache), GFP_KERNEL);
++	if (!vpu_dev->fw_cache) {
++		ret = -ENOMEM;
++		goto err_release_m2m;
++	}
++
++	ret = mali_vpu_fw_cache_init(vpu_dev->fw_cache, vpu_dev);
+ 	if (ret)
+ 		goto err_release_m2m;
+ 
++	ret = mali_vpu_register_video_device(vpu_dev, MALI_VPU_DECODER);
++	if (ret)
++		goto err_cleanup_fw_cache;
++
+ 	platform_set_drvdata(pdev, vpu_dev);
+ 
+ 	return 0;
+ 
++err_cleanup_fw_cache:
++	mali_vpu_fw_cache_cleanup(vpu_dev->fw_cache);
+ err_release_m2m:
+ 	v4l2_m2m_release(vpu_dev->m2m_dev);
+ err_unreg_v4l2:
+@@ -246,6 +259,7 @@ static void mali_vpu_remove(struct platform_device *pdev)
+ 	struct mali_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
+ 
+ 	video_unregister_device(vpu_dev->vdev_dec);
++	mali_vpu_fw_cache_cleanup(vpu_dev->fw_cache);
+ 	v4l2_m2m_release(vpu_dev->m2m_dev);
+ 	v4l2_device_unregister(&vpu_dev->v4l2_dev);
+ 
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-index f3a61731191bc..b6d46f91287c4 100644
+index aed51eec6ca9c..f3a61731191bc 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-@@ -28,6 +28,100 @@
- #define MALI_VPU_HOST_PROTOCOL_MAJOR 3
- #define MALI_VPU_HOST_PROTOCOL_MINOR 1
+@@ -25,6 +25,9 @@
+  *
+  ****************************************************************************/
  
-+/*****************************************************************************
-+ *
-+ * Virtual memory regions
-+ *
-+ * ..._ADDR_BEGIN gives the starting virtual address of the region,
-+ * and ..._ADDR_END the (non-inclusive) ending address, such that
-+ * the size of the region is obtained with the subtraction
-+ * (..._ADDR_END - ..._ADDR_BEGIN).
-+ *
-+ ****************************************************************************/
-+
-+/* Memory region for first firmware instance */
-+#define MVE_MEM_REGION_FW_INSTANCE0_ADDR_BEGIN	(0x00000000u)
-+#define MVE_MEM_REGION_FW_INSTANCE0_ADDR_END	(0x000FFFFFu + 1)
-+
-+/* Memory regions for other firmware instances */
-+#define MVE_MEM_REGION_FW_INSTANCE1_ADDR_BEGIN	(0x01000000u)
-+#define MVE_MEM_REGION_FW_INSTANCE1_ADDR_END \
-+	(MVE_MEM_REGION_FW_INSTANCE1_ADDR_BEGIN + MVE_MEM_REGION_FW_INSTANCE0_ADDR_END)
-+
-+#define MVE_MEM_REGION_FW_INSTANCE2_ADDR_BEGIN (0x02000000u)
-+#define MVE_MEM_REGION_FW_INSTANCE2_ADDR_END \
-+	(MVE_MEM_REGION_FW_INSTANCE2_ADDR_BEGIN + MVE_MEM_REGION_FW_INSTANCE0_ADDR_END)
-+
-+#define MVE_MEM_REGION_FW_INSTANCE3_ADDR_BEGIN (0x03000000u)
-+#define MVE_MEM_REGION_FW_INSTANCE3_ADDR_END \
-+	(MVE_MEM_REGION_FW_INSTANCE3_ADDR_BEGIN + MVE_MEM_REGION_FW_INSTANCE0_ADDR_END)
-+
-+#define MVE_MEM_REGION_FW_INSTANCE4_ADDR_BEGIN (0x04000000u)
-+#define MVE_MEM_REGION_FW_INSTANCE4_ADDR_END \
-+	(MVE_MEM_REGION_FW_INSTANCE4_ADDR_BEGIN + MVE_MEM_REGION_FW_INSTANCE0_ADDR_END)
-+
-+#define MVE_MEM_REGION_FW_INSTANCE5_ADDR_BEGIN (0x05000000u)
-+#define MVE_MEM_REGION_FW_INSTANCE5_ADDR_END \
-+	(MVE_MEM_REGION_FW_INSTANCE5_ADDR_BEGIN + MVE_MEM_REGION_FW_INSTANCE0_ADDR_END)
-+
-+#define MVE_MEM_REGION_FW_INSTANCE6_ADDR_BEGIN (0x06000000u)
-+#define MVE_MEM_REGION_FW_INSTANCE6_ADDR_END \
-+	(MVE_MEM_REGION_FW_INSTANCE6_ADDR_BEGIN + MVE_MEM_REGION_FW_INSTANCE0_ADDR_END)
-+
-+#define MVE_MEM_REGION_FW_INSTANCE7_ADDR_BEGIN (0x07000000u)
-+#define MVE_MEM_REGION_FW_INSTANCE7_ADDR_END \
-+	(MVE_MEM_REGION_FW_INSTANCE7_ADDR_BEGIN + MVE_MEM_REGION_FW_INSTANCE0_ADDR_END)
-+
-+/*
-+ * Areas for communication between host and MVE are placed in the interval
-+ * 0x10079000 - 0x1007FFFF, see special defines further down.
-+ */
-+
-+/*****************************************************************************
-+ *
-+ * Communication queues between HOST/DRIVER and MVE
-+ *
-+ ****************************************************************************/
-+
-+/*
-+ * Address for queue for messages in to MVE,
-+ * one struct mve_comm_area_host located here
-+ */
-+#define MVE_COMM_MSG_INQ_ADDR	(0x10079000u)
-+
-+/*
-+ * Address for queue for messages out from MVE,
-+ * one struct mve_comm_area_mve located here
-+ */
-+#define MVE_COMM_MSG_OUTQ_ADDR	(0x1007A000u)
-+
-+/*
-+ * Address for queue for input buffers in to MVE,
-+ * one struct mve_comm_area_host located here
-+ */
-+#define MVE_COMM_BUF_INQ_ADDR	(0x1007B000u)
-+
-+/*
-+ * Address for queue for input buffers returned from MVE,
-+ * one struct mve_comm_area_mve located here
-+ */
-+#define MVE_COMM_BUF_INRQ_ADDR	(0x1007C000u)
-+
-+/*
-+ * Address for queue for output buffers in to MVE,
-+ * one struct mve_comm_area_host located here
-+ */
-+#define MVE_COMM_BUF_OUTQ_ADDR	(0x1007D000u)
-+
-+/*
-+ * Address for queue for output buffers returned from MVE,
-+ * one struct mve_comm_area_mve located here
-+ */
-+#define MVE_COMM_BUF_OUTRQ_ADDR	(0x1007E000u)
-+
-+/* One struct mve_rpc_communication_area located here */
-+#define MVE_COMM_RPC_ADDR	(0x1007F000u)
++#define MALI_VPU_HOST_PROTOCOL_MAJOR 3
++#define MALI_VPU_HOST_PROTOCOL_MINOR 1
 +
   #define MVE_CHROMA_FORMAT_420 (0x1)
  
  /* format bitfield: */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
-index 471a1f2412a7a..96433e5867f73 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
-@@ -7,6 +7,9 @@
- #define __MALI_VPU_REGISTERS_H__
- 
- #include <linux/bits.h>
-+#include <linux/io.h>
-+
-+#include "mali-vpu-device.h"
- 
- /*
-  * Mali VPU register offsets and bitfield definitions.
-@@ -14,6 +17,7 @@
-  * Offsets are relative to the VPU MMIO base.
-  */
- #define MALI_VPU_REG_VERSION 0x00000
-+#define MALI_VPU_REG_NCORES  0x00008
- 
- /* Version register fields */
- #define MALI_VPU_VERSION_PRODUCT_ID_MASK GENMASK(31, 16)
-@@ -21,4 +25,9 @@
- #define MALI_VPU_VERSION_PATCH_MASK      GENMASK(7, 0)
- #define MALI_VPU_PID_SUFFIX_MASK         GENMASK(15, 12)
- 
-+static inline u32 mali_vpu_read_reg(struct mali_vpu_dev *vpu_dev, u32 off)
-+{
-+	return readl(vpu_dev->regs_base + off);
-+}
-+
- #endif /* __MALI_VPU_REGISTERS_H__ */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-index 7676723f22f93..451f2232dbcdb 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-@@ -13,8 +13,10 @@
- #include "mali-vpu-session.h"
- #include "mali-vpu-controls.h"
- #include "mali-vpu-dec.h"
-+#include "mali-vpu-firmware.h"
- #include "mali-vpu-firmware-cache.h"
- #include "mali-vpu-formats.h"
-+#include "mali-vpu-registers.h"
- #include "mali-vpu-variant.h"
- #include "mali-vpu-vb2.h"
- 
-@@ -144,6 +146,7 @@ static void mali_vpu_session_release_fw_bin(struct mali_vpu_session *sess)
- 	lockdep_assert_held(&sess->lock);
- 
- 	if (sess->fw_bin_state == MALI_VPU_SESSION_FW_BIN_READY) {
-+		mali_vpu_fw_cleanup(&sess->fw);
- 		mali_vpu_fw_cache_put(sess->fw_bin);
- 		sess->fw_bin = NULL;
- 		sess->fw_bin_state = MALI_VPU_SESSION_FW_BIN_UNINITIALIZED;
-@@ -224,6 +227,8 @@ static void mali_vpu_session_fw_bin_ready(struct mali_vpu_fw_bin *vpu_fw_bin,
- 					  bool same_thread)
- {
- 	struct mali_vpu_session *sess = arg;
-+	u32 ncores;
-+	int ret;
- 
- 	/* A synchronous cache hit runs with both locks already held. */
- 	if (!same_thread) {
-@@ -250,6 +255,21 @@ static void mali_vpu_session_fw_bin_ready(struct mali_vpu_fw_bin *vpu_fw_bin,
- 
- 	sess->fw_bin = vpu_fw_bin;
- 
-+	/*
-+	 * Get total number of cores on VPU element.
-+	 * This will be scheduler decision in subsequent patches.
-+	 */
-+	ncores = mali_vpu_read_reg(sess->vpu_dev, MALI_VPU_REG_NCORES);
-+
-+	ret = mali_vpu_fw_construct(&sess->fw, sess->fw_bin, sess->vpu_dev->dev,
-+				    &sess->mmu, ncores);
-+	if (ret) {
-+		dev_err(sess->vpu_dev->dev,
-+			"failed to initialise firmware: %d\n", ret);
-+		sess->fw_bin_state = MALI_VPU_SESSION_FW_BIN_FAILED;
-+		goto err_cache_put;
-+	}
-+
- 	sess->fw_bin_state = MALI_VPU_SESSION_FW_BIN_READY;
- 
- 	goto out_complete;
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
-index 053d284156fa2..b9f7ea82bf2ac 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
-@@ -13,6 +13,7 @@
- #include <media/v4l2-fh.h>
- 
- #include "mali-vpu-device.h"
-+#include "mali-vpu-firmware.h"
- #include "mali-vpu-formats.h"
- #include "mali-vpu-mmu.h"
- 
-@@ -41,8 +42,9 @@ struct mali_vpu_port {
-  * loading to complete. READY and LOADING requests are reused.
-  *
-  * A cache hit may invoke the callback synchronously. An asynchronous callback
-- * discards its result if neither port requests streaming. A successfully
-- * loaded binary is retained until session cleanup.
-+ * discards its result if neither port requests streaming. Successful callbacks
-+ * construct the firmware address space before making the binary READY. The
-+ * session retains its binary reference until cleanup.
-  *
-  * Session cleanup waits for an in-flight callback before releasing the
-  * session-owned binary reference and callback event. On timeout, it cancels
-@@ -77,6 +79,7 @@ enum mali_vpu_session_fw_bin_state {
-  * @ctrl_handler: V4L2 control handler bound to this session.
-  * @fh: V4L2 file handle for this session.
-  * @m2m_ctx: V4L2 mem2mem context for this session.
-+ * @fw: Per-session firmware address space object.
-  * @fw_bin: Pointer to firmware binary loaded for this session.
-  * @fw_event: Firmware binary load event callback structure for this session.
-  * @fw_bin_state: Session firmware binary status.
-@@ -98,6 +101,7 @@ struct mali_vpu_session {
- 	struct v4l2_fh		fh;
- 	struct v4l2_m2m_ctx	*m2m_ctx;
- 
-+	struct mali_vpu_fw			fw;
- 	struct mali_vpu_fw_bin			*fw_bin;
- 	struct mali_vpu_fw_event		*fw_event;
- 	enum mali_vpu_session_fw_bin_state	fw_bin_state;
 -- 
 2.43.0
 
