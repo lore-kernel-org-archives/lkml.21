@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734795;
-	b=XpdcmWZhsbU392UmaS3uoBF2BVGR33oOFRBlM0sHYp6X4le/ldmVnTvsZl1uiVzAmIoW
-	 N37vVhOQs88R4q5K+oA4ajWKCS+fAXNH7WTI6i+JaKX2yZjuojrJY7WRiHTJkvVIPTF/o
-	 j8/xBJaUYWxCybI+bgvocjRYQwuTP8hcC+m9aia4NoKVbuAuzbIIeOOpIRu0SZt/RRg1R
-	 FSMc5wJK+s1/N2426y6rxCrQjBTutlEPeyXcjnUNwTskv+R1pSHVgjTlOXXxfeTc3t76I
-	 sF38u38DOWj0KR++ZEaO7TUHa4Y1hPgobEPxMoFey8K9SKTIX3MGNQaYNaFV4UVrQ2A==
+	t=1796734808;
+	b=z/UVuwwKsQmQR4MGBlwW/w2Ljw7IQ+Ho3nHb/j6kfSxm6RSDFbhiLYE3Eucm1a6YhLiw
+	 6X0FkrF+CKQs2RBir+JM1k8GkQ6Ywtws6uPoli+NBmwaoPAReqY+BSSRtublzO1lTjpDx
+	 7SiHelyEZyOuWt+MdNbsZZKdZJeNGtW/TcP03RwdHqzIf3+XM9UYLNSqaf8EsEDVlMweQ
+	 I5vSR6EV6F3rIRLkML2g6G5I8JGX/7+KZxwAtMS+KjW7M8jhcNN1XR9OUdxYGLZGGQjkF
+	 xOZE3KRsQ8h6nf8z1Uz0MgAAJ0xICN2wcr7PAuFW4HYr4Sm5kcE7D08IThQIhiPJJMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734795;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=YuClPoKFndvtYmCgXZl+kQrr+cRoinIBwXMzJrjCwtQ=;
-	b=y4sgWaMpwWzUuMMDjwXlLQ60m88EFghFdwEAARmJF+ESOVDZDZwghNmYAQK5sKeMKudp
-	 4Z9H4TH7wLx7n9GDyZBK27P70tUlA4C+n1VhpEn6p6mDuc7X7x/UcmWTINkm/I+Xhsd+G
-	 np8smx/3/+viKmcvuivGJ+92Z5hz17l+A5VUe2OPh3G3uZ8RbYL/ijxFX6ygvwWnbj2OX
-	 UQswX2ZKq1zOA17GDKNhQFj59u6tJWwtKYOslb24bNgpSjhWzM7nugbgOFQAVE91WnSTe
-	 EsSYBU1rLXhbSnMMm+d0AkmymxfiCSavq3v7nli0o/RornGjoancjUp+BqpKgMJXRoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734808;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
+	b=mUZIJc7SAqFE268lLoXoNvbbX0pV5Fumy8DJvZEdPVXQGbdAP2bpkgY7olRJnVhFnoPk
+	 vb9R4ZxI4QM7BYFEO+qrRhkyhQ7sNW8FFKlD6WzQtLw2oP1c1kXxSpzewQmXMCmR4XVpi
+	 VTi67nn1HOL9njTWN1Z+y4WMXmkOgleJxiEkU0nW5o/Yzpn3rF1jM3OZbNhixiAlBwksT
+	 ocgne7qLUaDtkIkdb5bu7YzvU4JVT3NM2fXB+IMbpt/aXCBnOkyrLsBbuqEHPjwXKG6+n
+	 FzKQtW2c4TCeNyEjkRoRTI46AG270u0RxUfj8pzeLR8MAAWHfRFQ/l5fa/24KZAYxhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G9miT1iC;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mhka+12P;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87969606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87969606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816F1606A33A
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816F1606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G9miT1iC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 00F144E41909;
-	Tue,  8 Dec 2026 12:59:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B539660259;
-	Tue,  8 Dec 2026 12:59:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AE0A911EA161D;
-	Tue, 08 Dec 2026 13:59:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796734792; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=YuClPoKFndvtYmCgXZl+kQrr+cRoinIBwXMzJrjCwtQ=;
-	b=G9miT1iCNlsDbVmYASox8lJGmQ9s93c1SDl8jAREdGpXjtO414knG3B6iM9nmPHe1HhZmK
-	GpLb5M7lXTdgqcagNMEgrP45drhIS/CRla59HKmDHKTFmrLw0qrx5Z3h8AEtzTfei66AA7
-	tq/GRSruomnNTEamSE1xjMuYegySKhNGqtOKUiby5tut3CdZeLS59LSWHSHzoFv6yNH/Dy
-	TP9ZNCQB/aQbdEYQz/p9ctebOtIgcxcq5IqwLTe3ntymawNtPDxj8Qa6Ey/NQdRm50XRlZ
-	95AHbi7ryUwk79R9OSp1tCVmJGZ8y19gTitvODhahX7B1+QNdwb7/lEne3ikaw==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mhka+12P
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386c336eab8so967448eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:00:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796734808; x=1797339608; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
+        b=Mhka+12PLz2wvWTpS5HadoqrIaHv+So/mNsv/GhYJRgXRwgDMGrIUT2UJfaE4Zpss6
+         mciCijt1xMahbJCpxnkeagH+tx5bXilkVMrH3JYsWLy+EgoAN+vOzcc9Nz/I2gv7ur6q
+         1hOKvvaLEhGlv+4EN/lnM2dp+eBUNYe+/t6CYEKiT5IPChxXSoNbElBJuHIV92OWalPn
+         rKqINzBAKbbe2HKfHYjh7XWEBDpj9GTYUBxjOaiUGMswBB3b0hrBEZPNuDjwVisnlmwC
+         4Vabu3jFIniu2dLoBZdg7Tw8JU+kdSsjIHWFSREE5GOkMaxEB5x3NmtIiIj+6Ol3NCMO
+         x5bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796734808; x=1797339608;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
+        b=g1RdBZf/RyBjQBLyYrmW1Jyqxf3NNLxNv9YR1zKBvjQE7utegEs0dcJvZnNwBPqkh3
+         q56w7TcSUUazppfyHsITGf33GxzvYdfqmdqtxQ/9LU9fTJ1Wyhwn6TGDRjUDtFzu4Cnh
+         UHR1ymQjTIkZiCDqy7/Ve5umecjPJJT6yyYqHCIe4GamvZpV4uKiJ4sgUNEfcJamXPSZ
+         +7EzrlM8iZ1YGVhK/C4vsgIiuFrjBv58lHRL/ZB59LrcyW5fyED1BT6QhNUsv2LEwUip
+         FUMYhsuAIrOeUaPs/eYdGDq1Rj4lkkbizgkAI4cYDxLHksqB0YpCKs9mToj8zIS59emz
+         9AGA==
+X-Gm-Message-State: AB4q+uGIuovTebOCTnoCbIsaXW14gZqGglUIhC2FhItG1yVe8IrK76pI
+	a6XzW0bXC//4E8IIV27u43gVzjX6ALXA7uBhF3vSefnEa1p360iO7xV2
+X-Gm-Gg: AZFdTZeLc1A3s1RzcocO1oNkZrZn9bJCkHF8J3zbUjyP9JuExbT/jlyoe4d8xgnmNZE
+	8NPk1QNYZVExVUTB++qZ1HX0tpa0+iaHkM1zmsf8CTQw9k/dy3wYm8khl1EIsvLRDFPgYlzppSj
+	+NB6hcHgRE/bkzkg6vsU/4/w5W18OisgjtIFzGwT5OCyIeFhtnVKmpvxgsgffU54/sk6ZDNHw2b
+	is1ErkI4RvW04vONR1S/zxXhrx2aTdx503kzcEYlShUTweoMM15MbgHoOqTfPKZARLld54pC5xo
+	cvcF9JRYpSsy7MWdEB/1z6OPLG+P6BrmsHSR+KPZ2zZyBC5enPBzCQfgYw6wNSGwYa9/u0u5LOV
+	q1Jr6w3Vu6vezkb3MsoLlqeZz6Z/19Nq5WNUhEOG+uzA/OQm/5J4+XlSyacAcVAKzUHYKxn/0WL
+	+eVLdp7e01rcLUtt/P+uJiQR6VZnIsnYcTgwoTDCDmTxcciJFc6ALvk4Rx8lyghLa0hu1HsubnS
+	0gwek4ll9eq2JKQJqAMqdTO0IcLGTie5lYw6ehhhayO2pSx3cye6/1xP8br69ilyNdQYphrxT7e
+	1d9wWCk2HIRnBtrBoXeMfiymvk/qg9QKj4ktVd0EDaTPu4IbCLQk
+X-Received: by 2002:a05:693c:87d0:20b0:36a:79cd:12df with SMTP id 5a478bee46e88-389abd73f7amr2510427eec.9.1796734806141;
+        Tue, 08 Dec 2026 05:00:06 -0800 (PST)
+Received: from localhost.localdomain ([103.178.205.185])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm50778531eec.9.2026.12.08.05.00.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:00:05 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: tiwai@suse.de
+Cc: linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	perex@perex.cz,
+	sreekuttan2156239@gmail.com
+Subject: Re: [PATCH v2] ALSA: hda: Reset jack_detect on failure
+Date: Tue,  8 Dec 2026 12:59:41 +0000
+Message-ID: <20261208125941.2657-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <87tskpqxdr.wl-tiwai@suse.de>
+References: <87tskpqxdr.wl-tiwai@suse.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +97,12 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 13:59:47 +0100
-Message-Id: <DNFDBQOO6W8Q.6R9P78TV2YHW@bootlin.com>
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <conor.dooley@microchip.com>,
- <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-To: "Harry Bit" <idleassetsd@gmail.com>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: Re: [PATCH net] net: macb: subtract TX ring DMA base when computing
- TBQP index
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261207155916.60538-1-idleassetsd@gmail.com>
- <DNF9OEO3JZFT.2XAXAWLHF2SR1@bootlin.com>
- <20261208113742.39658-1-idleassetsd@gmail.com>
-In-Reply-To: <20261208113742.39658-1-idleassetsd@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue Dec 8, 2026 at 12:37 PM CET, Harry Bit wrote:
-> On Tue, Dec 08, 2026 at 11:08:16AM +0100, Th=C3=A9o Lebrun wrote:
->> Actually, re-reading macb_tx_restart(), I wonder if we couldn't simplify
->> it greatly! The whole computation you are fixing could be avoided by
->> setting TSTART in all cases.
->>
->> I'll send a patch and CC you.
->
-> Thanks for taking a look and explaining. I'd be glad to test your patch
-> on Phytium PE2204 once you send it.
+Hi,
 
-Actually my initial idea is ending up more complex than expected;
-do iterate on your fix which we should get merged.
+Thanks for applying the patch!
 
-For the commit message, you could have sent a rework so we can review
-before V2. Or you send V2 and then I review again.
-
-Thanks,
-
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+Best regards,
+Sreeraj
