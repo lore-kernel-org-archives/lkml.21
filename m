@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744769;
-	b=1jjOOg3nmAC9lX3DRL463OFBnkiCvcPLitPNrKhr41WqX6qXNep3pNV107oQL9zCWKaq
-	 3Qq0ay8ajbxqV7DUw9dDlJvTCJdt6/r0P6h7HI16yjEfsUlJwxy3OryTrxvJPOOkWchiw
-	 GekvLjQ9HohLH1XEde/FsEoRf2ckROulylkSkoKMmVldjpXQu6ub2J9Stw+Fx1dI06Xec
-	 9XkiWRvoVZlQls7NCgTFt8wPMGLAuIPNP3XARPJA45LQI7p9cXfPLfFxWxnbxAjkWziKr
-	 7BhuAw8RUpKnO/WrXqU10OJ1eKnUKlFyJ95VCpx1I6x6oM/I5DqFtMyIKd/X34j+iMw==
+	t=1796744766;
+	b=Z8eOyfd1GxaL/QqBnirjqoMYnYbhqucvowMS7Rb0n0Rnmcq+g86dUsdAp7KopYKqylG0
+	 DxHUaqu2HtVj2NO2fJ/Pod5nXjB6gjmQCaF1SSKUKCk5opRg7GPLq64mg8c+u3KKLsLOS
+	 4zlfLskJDJnRMRJp9aqRumdBz8H6ONBK1c4sYyrUt9Bm0pW79PbS9juwv/zihjloYD9gj
+	 1MNFDWdoshZVdzEgSTIIUiv1qsW3Pqu8tjfkXE/BrhSdFLtZ0puNaoSmobTqVw41a/Zdw
+	 KOxebrkyfEuNojBXIS/s129/EqOFd7GVLXwm8u3iJhMcm0soeHefV8bgITaSd7dKrTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744766;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=9jzOkNM7VLoOIo5+ETM68ZbY5DbD9U8DV4JN7Mx0U/M=;
-	b=fZTgH9wERm2TPuS+RLije1KONrosjLi3uN+3B6E3lxD8lk4qHlCpzCtrFHra16pOaVSQ
-	 pwib0YEFvMt1RcWY/xq3OKVyh3j3El485zQZ04uwGPUEs+U+rtybuNlCQfiAG/rgdtKDs
-	 Ix3hHAjgZvmh0JESOl/C14GoViDtU2mNHyxg3KV5HBea1HQUfVx6DDO2glVgPQdXrrBag
-	 76uqyC3tPxUtoZ5+ML7CFkGLEheyEQv4PfgjBOCNRlkUWt0IR8qmdudquUfklF6rFkmGM
-	 I8aSv9falT4urvnIiQO0w6O3KSkH2fmj7IMk4kNj48pRIGTKxHjw3hRwxHGUXTkD/yQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ftStfNgM4sVa6DESX7IyJxvcbal6fXgVIxUHwazyix0=;
+	b=LjJQcqaMb4rE/rcUctDD1Lwq23EsM85tAQ1enH3xri4uIHjwB8gKW8FMsPA0e0otpUKL
+	 bzWHb/Zo+SbRAy+MrA6cSXYPHIGLxnEIIiT7PuM/HPmh8L8Pii2OGRckY3Iu/2Az24eVK
+	 WnHRQ+MiZAOWlqDin9NT97sCc3cmFsv1jtOKzYtsq6d6C235iFlDVPLvMzAY2idqFStX0
+	 AAzYZu0ih2pKOAhEeUfc3qUemzDiu2KW3jVOh0WtNHY4RYqeDjYIOFiFfBp1zvZagKSdm
+	 e/+okRdfqOYSxYX0ExCEEVXcC9DUKH5z2835pBRLZOLUMPhAWrHS6/ugkC9luuFU+xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GJIicXPZ;
-	arc=none smtp.remote-ip=209.85.208.71
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XdmSq2Do;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91942606A68C
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:46:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91942606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D70606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:46:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59D70606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GJIicXPZ
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6b9095eeb5bso1094424a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:46:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XdmSq2Do
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c554524041eso226831866b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:46:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796744767; x=1797349567; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9jzOkNM7VLoOIo5+ETM68ZbY5DbD9U8DV4JN7Mx0U/M=;
-        b=GJIicXPZCXYdWRfTy2m4w0MpMWO+dEIIp00CsgfbGH6KH2s4PZ4ZR6DcDLXIg4Qw2Z
-         mp4fkP8NyZOwS1ssXponI+p1Tj0MlW9z2nNDoJRRyf2ABsxRKFmGBSq1QFv+B3vgh25p
-         KkWM7k/HoLw5CnktU91JgdhyMdNF9WG6MfQHlK8gwTFE2ZTS3deEPpgDfMDqsoLXL01/
-         /k/f9cMGiWYhSADiEyRWhjGMgNcjk7FQNswtIe1zE/pjIIkH9wzsw9liFk1DArYcsrwY
-         mYluTlqXkACLt+pDoc4jQW4PqBvm0joz2xxm8YWYnYCyxJpMSrzdPuqgFq7AbJS+lsKc
-         gbgA==
+        d=google.com; s=20260707; t=1796744765; x=1797349565; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ftStfNgM4sVa6DESX7IyJxvcbal6fXgVIxUHwazyix0=;
+        b=XdmSq2DolrWVEEu8mOryeDMyc02QNgUK6K5rvhnw8SvlJA1yEFOKWBvWWPM95rjxJ2
+         9hack9WOe5OikQbeKS5JcYeg3gI/boB/CpAy6R81+n8foYoOEhifhcl+FHnm5P6bjSJs
+         bDofa8JJG9QipGTGplS42H0MtiyaUW8kEvvvpU6Tb7EEovhdKJ90YCfpdEENwUt7v6Bw
+         g1EgfCfdI+CVKfoD4V2w70SdXeBRD4LFgcZHYvx4pYFJAyl3srLIZQpY+u7W/35+FurL
+         Sdbl+7ZJlhqnE89Da5m6wxaOYqabM1Rx/0/w/PhvTKqww/lGuA/FtlN24pwjcbFvTb8y
+         EsNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744767; x=1797349567;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9jzOkNM7VLoOIo5+ETM68ZbY5DbD9U8DV4JN7Mx0U/M=;
-        b=x/qFR7gXJU9wwOzsR4+EY29P5ik8ktPneSB4QGhDYBlWXrtXKhB8cwLCH4FftrvDId
-         +yxg6PY43Rq5eJBRfrLKxcdFVzjJC7J+sNOfhy+QoEh4QddMEmPwtbRNsQ2r5Bo+jDAF
-         0f0O0P1IZwCFlK4L/Q2z5GaVBpl9CL6H91cUmtRY4AV7oRQCnydKn/roouiDyT1J+xmQ
-         HWlHAOwoWM1lhgyn7N1RJEbFmTL+CYJIiVq/N442A4hpFjjJ+oNuh9ViGMSTarZHbkkq
-         mcQiYEND1pz9+mNLE0SXsggpixmCN+TzK7jHhtR52SO/mI/1d67dAXu6a/Whb8dzQ2wB
-         2SZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGsOCx2eotuyqW2NHVnl7u+M6Rfe97BXMO59Go0KtOBbs386MH7jmJvGJebEtCwnWiHvD+xraQoyp0nVAE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YCQIgZjfgchgr0DCtg+bYyGrHqqAYUXCCrrSWZ2yQ+wGvfAci
-	Bl07UHHYJ1QYiw59tPjXfx3N+/bIDgyfZR2vEIj78QsI0ceKP6CABKKL1mTJOgu8VCF8KuUx2N0
-	ZEf9sw3Nkua2f2VaMKrPUrQ==
-X-Received: from ejzg9.prod.google.com ([2002:a17:906:c189:b0:c54:58b9:3ce4])
+        d=1e100.net; s=20260707; t=1796744765; x=1797349565;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ftStfNgM4sVa6DESX7IyJxvcbal6fXgVIxUHwazyix0=;
+        b=M8x0Z5Bpci41vWQzK8xJTzADcx8jv7pcScuetGX80hZtbYlpB2fQgAhSWF++kO7+LX
+         q0OOlWIL1yxaJJnHw/eE6sdSR5RwCz+XsH/IjqOkZ1LohZqdw1eMRmbHF7KOkHJ8KPf5
+         X+LaPomL7kEp3MnpY6xu0p6ZPxUTLjt/izGZq3EH+iDD1QXTe0PmSTHQCsMpN+2MgDE1
+         ml0M3JMmeAAHplJispmFrTdlOCexW4HLwkvMzuP1Ixf0YYjCJVSNE9BTP70pHUJSMx69
+         GOUl17t7ABXNmx4tcoxVxWpm+UeQnZfUG0Dlr4izIUc1l2LXAZZ7D2C/dvMmGBJb20Un
+         qh8w==
+X-Forwarded-Encrypted: i=1; AL+hErF9qPn8gHr5aKCjE1RcdfoS/BIE1htTHxTtH/Rgi6ydmSwJwf/HOtb9iINN5gLOAe54sGKxoyYnFBQpnjU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jkH5v+Er0DWZdr9216Uyo7C6ZGLy936tBksIx1Iq05ir1QRsE
+	rM45RkcdDf5J+zxs6Lep7nXUU7h+BTbYc2R9hMfbKNTXmUDl5HKyrYSiYiD7vphstjEUnNPulny
+	4PeISTDH/RfJQYC7wP/pL3w==
+X-Received: from ejzb17.prod.google.com ([2002:a17:906:d111:b0:c50:71f3:425b])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:3e96:b0:c51:5589:31dd with SMTP id a640c23a62f3a-c557702c461mr235608766b.22.1796744766655;
- Tue, 08 Dec 2026 07:46:06 -0800 (PST)
-Date: Tue,  8 Dec 2026 15:46:02 +0000
-In-Reply-To: <20261208154602.828769-1-vdonnefort@google.com>
+ 2002:a17:907:3d86:b0:c55:78a0:cf5 with SMTP id a640c23a62f3a-c5578a00f31mr221314066b.36.1796744764348;
+ Tue, 08 Dec 2026 07:46:04 -0800 (PST)
+Date: Tue,  8 Dec 2026 15:46:00 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,10 +76,9 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261208154602.828769-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208154602.828769-3-vdonnefort@google.com>
-Subject: [PATCH v2 2/2] rv: Add rb_head tracing monitor
+Message-ID: <20261208154602.828769-1-vdonnefort@google.com>
+Subject: [PATCH v2 0/2] ring-buffer: Fix reader swap race on head page update
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -91,23 +87,82 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add a per-CPU hybrid automaton monitor under a new tracing container to
-verify ring-buffer head page flag transitions in rb_handle_head_page().
+Here's my take on the race reported by Breno [1]. It introduces a new
+HEAD_UPDATE link which will let the reader spin until the outer writer
+switches it back to HEAD.
 
-Each transition of the model corresponds to a modification of a single
-link of the ring buffer. Additionally, it tracks the nesting depth, the
-number of update and head_update links. The stable state (head) must
-have no update link, no head_update link and no nested writer.
+As suggested by Steven, the second patch adds a runtime verification
+(RV) automaton (tracing:rb_head) to verify the head-page flag
+transitions, link counts, and nesting.
 
-To model accurately the transitions, the tracepoint must be called
-alongside the link modification. If an NMI or nested tracing comes in
-between, the tracking is reset.
+In this model, each state transition corresponds to modifying a single
+link in the ring buffer. The update_head_update state represents the
+intermediate phase where the ring buffer contains at least one
+RB_PAGE_UPDATE link and at least one RB_PAGE_HEAD_UPDATE link. Only the
+outer writer can reset the state back to "head".
 
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
+                                            |
+                                            v
+                                 #======================#
+ +------------------------------>H         head         H
+ |                               #======================#
+ |                                          | set_update
+ |                                          | (base=c; u=1, h=0)
+ |                                          v
+ |                               +----------------------+
+ |            +----------------->|        update        |
+ |            |                  +----------------------+
+ |            ^                             | set_head_update
+ |            | set_update_nested           | (c >= base; h++)
+ |            | (c > base && h >= 1;        v
+ |            |  u++, h--)       +----------------------+
+ |            +------------------|  update_head_update  |---+
+ |            |                  +----------------------+   |
+ |            |                             |     ^         | *
+ |            |                             |     +---------+
+ | set_head   |                             |
+ | (c == base,|                             | clear_last_update
+ |  u == 0,   |                             | (c >= base, u == 1,
+ |  h == 1;   ^                             |  h == 1; u--)
+ |  h--)      |                             v
+ |            |                  +----------------------+
+ |            +------------------|     head_update      |
+ |                               +----------------------+
+ |                                          |
+ +------------------------------------------+
+
+* update_head_update self-loop (all require c >= base):
+  - set_head_update   (h++)
+  - clear_head_update (h > 1; h--)
+  - clear_update      (u > 0; u--)
+
+  c    = current cpu_buffer->committing depth
+  base = outer writer's committing depth (latched on head -> update)
+  u    = live RB_PAGE_UPDATE links (nr_update)
+  h    = live RB_PAGE_HEAD_UPDATE links (nr_head_update)
+
+For testing, I used a small buffer to maximize the number of times the
+head page wraps and traced irq to nest as much as possible.
+
+  $ echo printk > /sys/kernel/tracing/rv/monitors/tracing/rb_head/reactors
+  $ echo tracing:rb_head > /sys/kernel/tracing/rv/enabled_monitors
+  $ trace-cmd record -b 8 -e sched -e irq -e timer -e kmem \
+      -- hackbench -l 2000
+
+[1] https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org
+
+Changelog:
+
+v2:
+  * Avoid using ->list.prev in rb_handle_head_page() (Sashiko).
+  * Add the tracing:rb_head RV monitor (Steven).
+
+Vincent Donnefort (2):
+  ring-buffer: Let the reader spin on head page update
+  rv: Add rb_head tracing monitor
+
  include/trace/events/ring_buffer.h            |  21 ++
- kernel/trace/ring_buffer.c                    |  33 ++-
+ kernel/trace/ring_buffer.c                    | 100 ++++++--
  kernel/trace/rv/Kconfig                       |   4 +
  kernel/trace/rv/Makefile                      |   2 +
  kernel/trace/rv/monitors/rb_head/Kconfig      |  16 ++
@@ -119,7 +174,7 @@ Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
  kernel/trace/rv/monitors/tracing/tracing.h    |   3 +
  kernel/trace/rv/rv_trace.h                    |   1 +
  tools/verification/models/tracing/rb_head.dot |  15 ++
- 13 files changed, 481 insertions(+), 2 deletions(-)
+ 13 files changed, 530 insertions(+), 20 deletions(-)
  create mode 100644 include/trace/events/ring_buffer.h
  create mode 100644 kernel/trace/rv/monitors/rb_head/Kconfig
  create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head.c
@@ -130,601 +185,8 @@ Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
  create mode 100644 kernel/trace/rv/monitors/tracing/tracing.h
  create mode 100644 tools/verification/models/tracing/rb_head.dot
 
-diff --git a/include/trace/events/ring_buffer.h b/include/trace/events/ring_buffer.h
-new file mode 100644
-index 000000000000..30f38ecf97ed
---- /dev/null
-+++ b/include/trace/events/ring_buffer.h
-@@ -0,0 +1,21 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM ring_buffer
-+
-+#if !defined(_TRACE_RING_BUFFER_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_RING_BUFFER_H
-+
-+#include <linux/tracepoint.h>
-+
-+struct ring_buffer_per_cpu;
-+
-+DECLARE_TRACE(rb_head_page_set,
-+	      TP_PROTO(struct ring_buffer_per_cpu *cpu_buffer,
-+		       int old_flag, int new_flag,
-+		       unsigned long committing, bool interrupted),
-+	      TP_ARGS(cpu_buffer, old_flag, new_flag, committing, interrupted));
-+
-+#endif /* _TRACE_RING_BUFFER_H */
-+
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index f9283aca2468..44fcb5e0618a 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -39,6 +39,10 @@
- 
- #include "trace.h"
- 
-+#define CREATE_TRACE_POINTS
-+#include <trace/events/ring_buffer.h>
-+#undef CREATE_TRACE_POINTS
-+
- /*
-  * The "absolute" timestamp in the buffer is only 59 bits.
-  * If a clock has the 5 MSBs set, it needs to be saved and
-@@ -1415,6 +1419,8 @@ rb_head_page_deactivate(struct ring_buffer_per_cpu *cpu_buffer)
- 		rb_list_head_clear(hd);
- }
- 
-+static DEFINE_PER_CPU(local_t, rb_head_set_active);
-+
- static int rb_head_page_set(struct ring_buffer_per_cpu *cpu_buffer,
- 			    struct buffer_page *head,
- 			    struct buffer_page *prev,
-@@ -1428,8 +1434,31 @@ static int rb_head_page_set(struct ring_buffer_per_cpu *cpu_buffer,
- 
- 	val &= ~RB_FLAG_MASK;
- 
--	ret = cmpxchg((unsigned long *)&list->next,
--		      val | old_flag, val | new_flag);
-+	if (unlikely(__trace_rb_head_page_set_tp_enabled())) {
-+		bool interrupted;
-+		local_t *active;
-+
-+		/*
-+		 * The tracepoint must always be paired with the cmpxchg.
-+		 * Disable interrupts and mitigate NMIs and recursive tracing
-+		 * with a counter.
-+		 */
-+		guard(irqsave)();
-+		active = this_cpu_ptr(&rb_head_set_active);
-+		interrupted = local_inc_return(active) > 1;
-+
-+		ret = cmpxchg((unsigned long *)&list->next,
-+			      val | old_flag, val | new_flag);
-+		if (ret == (val | old_flag))
-+			trace_rb_head_page_set_tp(cpu_buffer, old_flag, new_flag,
-+						  local_read(&cpu_buffer->committing),
-+						  interrupted);
-+		barrier();
-+		local_dec(active);
-+	} else {
-+		ret = cmpxchg((unsigned long *)&list->next,
-+			      val | old_flag, val | new_flag);
-+	}
- 
- 	/* check if the reader took the page */
- 	if ((ret & ~RB_FLAG_MASK) != val)
-diff --git a/kernel/trace/rv/Kconfig b/kernel/trace/rv/Kconfig
-index 9bfd429ffdea..123d03b41ee3 100644
---- a/kernel/trace/rv/Kconfig
-+++ b/kernel/trace/rv/Kconfig
-@@ -84,6 +84,10 @@ source "kernel/trace/rv/monitors/deadline/Kconfig"
- source "kernel/trace/rv/monitors/nomiss/Kconfig"
- # Add new deadline monitors here
- 
-+source "kernel/trace/rv/monitors/tracing/Kconfig"
-+source "kernel/trace/rv/monitors/rb_head/Kconfig"
-+# Add new tracing monitors here
-+
- # Add new monitors here
- 
- config RV_REACTORS
-diff --git a/kernel/trace/rv/Makefile b/kernel/trace/rv/Makefile
-index c895d81dfdad..cdc1c3eb6367 100644
---- a/kernel/trace/rv/Makefile
-+++ b/kernel/trace/rv/Makefile
-@@ -21,6 +21,8 @@ obj-$(CONFIG_RV_MON_STALL) += monitors/stall/stall.o
- obj-$(CONFIG_RV_MON_DEADLINE) += monitors/deadline/deadline.o
- obj-$(CONFIG_RV_MON_NOMISS) += monitors/nomiss/nomiss.o
- obj-$(CONFIG_RV_MON_WAKEUP) += monitors/wakeup/wakeup.o
-+obj-$(CONFIG_RV_MON_TRACING) += monitors/tracing/tracing.o
-+obj-$(CONFIG_RV_MON_RB_HEAD) += monitors/rb_head/rb_head.o
- # Add new monitors here
- obj-$(CONFIG_RV_REACTORS) += rv_reactors.o
- obj-$(CONFIG_RV_REACT_PRINTK) += reactor_printk.o
-diff --git a/kernel/trace/rv/monitors/rb_head/Kconfig b/kernel/trace/rv/monitors/rb_head/Kconfig
-new file mode 100644
-index 000000000000..0b11dde9df2f
---- /dev/null
-+++ b/kernel/trace/rv/monitors/rb_head/Kconfig
-@@ -0,0 +1,16 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+config RV_MON_RB_HEAD
-+	depends on RV
-+	depends on RV_MON_TRACING
-+	depends on RING_BUFFER
-+	default y
-+	select HA_MON_EVENTS_IMPLICIT
-+	bool "rb_head monitor"
-+	help
-+	  Monitor to verify ring buffer head page transitions during
-+	  rb_handle_head_page() updates.
-+	  This monitor is part of the tracing monitors collection.
-+
-+	  For further information, see:
-+	    Documentation/trace/rv/runtime-verification.rst
-diff --git a/kernel/trace/rv/monitors/rb_head/rb_head.c b/kernel/trace/rv/monitors/rb_head/rb_head.c
-new file mode 100644
-index 000000000000..681b1bd962ad
---- /dev/null
-+++ b/kernel/trace/rv/monitors/rb_head/rb_head.c
-@@ -0,0 +1,214 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/ftrace.h>
-+#include <linux/tracepoint.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/init.h>
-+#include <linux/percpu.h>
-+#include <linux/rv.h>
-+#include <rv/instrumentation.h>
-+
-+#define MODULE_NAME "rb_head"
-+
-+#include <trace/events/ring_buffer.h>
-+#include <rv_trace.h>
-+#include <monitors/tracing/tracing.h>
-+
-+#define RV_MON_TYPE RV_MON_PER_CPU
-+/* rb_head_page_set() already disables IRQs and preemption, and can run in NMI */
-+#define da_implicit_guard()
-+#include "rb_head.h"
-+#include <rv/ha_monitor.h>
-+
-+/* Must match kernel/trace/ring_buffer.c */
-+#define RB_PAGE_NORMAL		0UL
-+#define RB_PAGE_HEAD		1UL
-+#define RB_PAGE_UPDATE		2UL
-+#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
-+
-+/*
-+ * Per-CPU state for the monitored head-page update cycle:
-+ * @cpu_buffer:		currently monitored ring_buffer_per_cpu
-+ * @base_committing:	committing depth of the outer writer
-+ * @committing:		committing depth of the current transition
-+ * @nr_update:		number of live RB_PAGE_UPDATE links
-+ * @nr_head_update:	number of live RB_PAGE_HEAD_UPDATE links
-+ */
-+struct rb_head_cpu {
-+	struct ring_buffer_per_cpu *cpu_buffer;
-+	unsigned long base_committing;
-+	unsigned long committing;
-+	unsigned int nr_update;
-+	unsigned int nr_head_update;
-+};
-+
-+static DEFINE_PER_CPU(struct rb_head_cpu, rb_head_cpu);
-+
-+static u64 ha_get_env(struct ha_monitor *ha_mon, enum envs_rb_head env, u64 time_ns)
-+{
-+	struct rb_head_cpu *cpu = this_cpu_ptr(&rb_head_cpu);
-+
-+	switch (env) {
-+	case committing_rb_head:
-+		return cpu->committing;
-+	case nr_head_update_rb_head:
-+		return cpu->nr_head_update;
-+	case nr_update_rb_head:
-+		return cpu->nr_update;
-+	default:
-+		return ENV_INVALID_VALUE;
-+	}
-+}
-+
-+static bool ha_verify_constraint(struct ha_monitor *ha_mon,
-+				 enum states curr_state, enum events event,
-+				 enum states next_state, u64 time_ns)
-+{
-+	struct rb_head_cpu *cpu = this_cpu_ptr(&rb_head_cpu);
-+
-+	if (event == set_update_rb_head) {
-+		cpu->base_committing = cpu->committing;
-+		cpu->nr_update = 1;
-+		cpu->nr_head_update = 0;
-+		return true;
-+	}
-+
-+	if (cpu->committing < cpu->base_committing)
-+		return false;
-+
-+	switch (event) {
-+	case set_update_nested_rb_head:
-+		if (cpu->committing <= cpu->base_committing)
-+			return false;
-+		if (!cpu->nr_head_update)
-+			return false;
-+		cpu->nr_update++;
-+		cpu->nr_head_update--;
-+		return true;
-+	case set_head_update_rb_head:
-+		cpu->nr_head_update++;
-+		return true;
-+	case clear_head_update_rb_head:
-+		if (cpu->nr_head_update <= 1)
-+			return false;
-+		cpu->nr_head_update--;
-+		return true;
-+	case clear_update_rb_head:
-+		if (!cpu->nr_update)
-+			return false;
-+		cpu->nr_update--;
-+		return true;
-+	case clear_last_update_rb_head:
-+		if (cpu->nr_update != 1 || cpu->nr_head_update != 1)
-+			return false;
-+		cpu->nr_update--;
-+		return true;
-+	case set_head_rb_head:
-+		if (cpu->committing != cpu->base_committing)
-+			return false;
-+		if (cpu->nr_update || cpu->nr_head_update != 1)
-+			return false;
-+		cpu->nr_head_update--;
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static void handle_rb_head_page_set(void *data,
-+				    struct ring_buffer_per_cpu *cpu_buffer,
-+				    int old_flag, int new_flag,
-+				    unsigned long committing, bool interrupted)
-+{
-+	struct rb_head_cpu *cpu = this_cpu_ptr(&rb_head_cpu);
-+
-+	if (!da_monitor_enabled())
-+		return;
-+
-+	/*
-+	 * An NMI or recursive tracing re-entered rb_head_page_set().
-+	 * Ignore it, and reset if it hit the monitored cpu_buffer.
-+	 */
-+	if (unlikely(interrupted)) {
-+		if (cpu->cpu_buffer == cpu_buffer)
-+			da_monitor_reset(da_get_monitor());
-+		return;
-+	}
-+
-+	if (cpu->cpu_buffer != cpu_buffer) {
-+		da_monitor_reset(da_get_monitor());
-+		cpu->cpu_buffer = cpu_buffer;
-+	}
-+
-+	cpu->committing = committing;
-+
-+	switch (new_flag) {
-+	case RB_PAGE_UPDATE:
-+		if (old_flag == RB_PAGE_HEAD)
-+			da_handle_event(set_update_rb_head);
-+		else
-+			da_handle_event(set_update_nested_rb_head);
-+		break;
-+	case RB_PAGE_HEAD_UPDATE:
-+		da_handle_event(set_head_update_rb_head);
-+		break;
-+	case RB_PAGE_NORMAL:
-+		if (old_flag == RB_PAGE_HEAD_UPDATE)
-+			da_handle_event(clear_head_update_rb_head);
-+		else if (cpu->nr_update == 1 && cpu->nr_head_update == 1)
-+			da_handle_event(clear_last_update_rb_head);
-+		else
-+			da_handle_event(clear_update_rb_head);
-+		break;
-+	case RB_PAGE_HEAD:
-+		da_handle_start_event(set_head_rb_head);
-+		break;
-+	}
-+}
-+
-+static int enable_rb_head(void)
-+{
-+	int retval;
-+
-+	retval = ha_monitor_init();
-+	if (retval)
-+		return retval;
-+
-+	rv_attach_trace_probe("rb_head", rb_head_page_set_tp, handle_rb_head_page_set);
-+
-+	return 0;
-+}
-+
-+static void disable_rb_head(void)
-+{
-+	rv_this.enabled = 0;
-+
-+	rv_detach_trace_probe("rb_head", rb_head_page_set_tp, handle_rb_head_page_set);
-+
-+	ha_monitor_destroy();
-+}
-+
-+static struct rv_monitor rv_this = {
-+	.name = "rb_head",
-+	.description = "ring-buffer head page update state machine.",
-+	.enable = enable_rb_head,
-+	.disable = disable_rb_head,
-+	.reset = da_monitor_reset_all,
-+	.enabled = 0,
-+};
-+
-+static int __init register_rb_head(void)
-+{
-+	return rv_register_monitor(&rv_this, &rv_tracing);
-+}
-+
-+static void __exit unregister_rb_head(void)
-+{
-+	rv_unregister_monitor(&rv_this);
-+}
-+
-+module_init(register_rb_head);
-+module_exit(unregister_rb_head);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("rb_head: ring-buffer head page update state machine.");
-diff --git a/kernel/trace/rv/monitors/rb_head/rb_head.h b/kernel/trace/rv/monitors/rb_head/rb_head.h
-new file mode 100644
-index 000000000000..9d1bf6628ec1
---- /dev/null
-+++ b/kernel/trace/rv/monitors/rb_head/rb_head.h
-@@ -0,0 +1,111 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Automatically generated C representation of rb_head automaton
-+ * For further information about this format, see kernel documentation:
-+ *   Documentation/trace/rv/deterministic_automata.rst
-+ */
-+
-+#define MONITOR_NAME rb_head
-+
-+enum states_rb_head {
-+	head_rb_head,
-+	head_update_rb_head,
-+	update_rb_head,
-+	update_head_update_rb_head,
-+	state_max_rb_head,
-+};
-+
-+#define INVALID_STATE state_max_rb_head
-+
-+enum events_rb_head {
-+	clear_head_update_rb_head,
-+	clear_last_update_rb_head,
-+	clear_update_rb_head,
-+	set_head_rb_head,
-+	set_head_update_rb_head,
-+	set_update_rb_head,
-+	set_update_nested_rb_head,
-+	event_max_rb_head,
-+};
-+
-+enum envs_rb_head {
-+	committing_rb_head,
-+	nr_head_update_rb_head,
-+	nr_update_rb_head,
-+	env_max_rb_head,
-+	env_max_stored_rb_head = committing_rb_head,
-+};
-+
-+_Static_assert(env_max_stored_rb_head <= MAX_HA_ENV_LEN, "Not enough slots");
-+
-+struct automaton_rb_head {
-+	char *state_names[state_max_rb_head];
-+	char *event_names[event_max_rb_head];
-+	char *env_names[env_max_rb_head];
-+	unsigned char function[state_max_rb_head][event_max_rb_head];
-+	unsigned char initial_state;
-+	bool final_states[state_max_rb_head];
-+};
-+
-+static const struct automaton_rb_head automaton_rb_head = {
-+	.state_names = {
-+		"head",
-+		"head_update",
-+		"update",
-+		"update_head_update",
-+	},
-+	.event_names = {
-+		"clear_head_update",
-+		"clear_last_update",
-+		"clear_update",
-+		"set_head",
-+		"set_head_update",
-+		"set_update",
-+		"set_update_nested",
-+	},
-+	.env_names = {
-+		"committing",
-+		"nr_head_update",
-+		"nr_update",
-+	},
-+	.function = {
-+		{
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			update_rb_head,
-+			INVALID_STATE,
-+		},
-+		{
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			head_rb_head,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			update_rb_head,
-+		},
-+		{
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			update_head_update_rb_head,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+		},
-+		{
-+			update_head_update_rb_head,
-+			head_update_rb_head,
-+			update_head_update_rb_head,
-+			INVALID_STATE,
-+			update_head_update_rb_head,
-+			INVALID_STATE,
-+			update_rb_head,
-+		},
-+	},
-+	.initial_state = head_rb_head,
-+	.final_states = { 1, 0, 0, 0 },
-+};
-diff --git a/kernel/trace/rv/monitors/rb_head/rb_head_trace.h b/kernel/trace/rv/monitors/rb_head/rb_head_trace.h
-new file mode 100644
-index 000000000000..50d838e4c574
---- /dev/null
-+++ b/kernel/trace/rv/monitors/rb_head/rb_head_trace.h
-@@ -0,0 +1,19 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+/*
-+ * Snippet to be included in rv_trace.h
-+ */
-+
-+#ifdef CONFIG_RV_MON_RB_HEAD
-+DEFINE_EVENT(event_da_monitor, event_rb_head,
-+	     TP_PROTO(char *state, char *event, char *next_state, bool final_state),
-+	     TP_ARGS(state, event, next_state, final_state));
-+
-+DEFINE_EVENT(error_da_monitor, error_rb_head,
-+	     TP_PROTO(char *state, char *event),
-+	     TP_ARGS(state, event));
-+
-+DEFINE_EVENT(error_env_da_monitor, error_env_rb_head,
-+	     TP_PROTO(char *state, char *event, char *env),
-+	     TP_ARGS(state, event, env));
-+#endif /* CONFIG_RV_MON_RB_HEAD */
-diff --git a/kernel/trace/rv/monitors/tracing/Kconfig b/kernel/trace/rv/monitors/tracing/Kconfig
-new file mode 100644
-index 000000000000..124516fa19fe
---- /dev/null
-+++ b/kernel/trace/rv/monitors/tracing/Kconfig
-@@ -0,0 +1,10 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+config RV_MON_TRACING
-+	depends on RV
-+	bool "tracing monitor"
-+	help
-+	  Collection of monitors to check that the tracing subsystem behaves
-+	  according to its specifications. Enable this container to enable
-+	  tracing runtime verification monitors supported by the current
-+	  kernel configuration.
-diff --git a/kernel/trace/rv/monitors/tracing/tracing.c b/kernel/trace/rv/monitors/tracing/tracing.c
-new file mode 100644
-index 000000000000..22f9c4615e56
---- /dev/null
-+++ b/kernel/trace/rv/monitors/tracing/tracing.c
-@@ -0,0 +1,34 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/init.h>
-+#include <linux/rv.h>
-+
-+#define MODULE_NAME "tracing"
-+
-+#include "tracing.h"
-+
-+struct rv_monitor rv_tracing = {
-+	.name = "tracing",
-+	.description = "container for tracing subsystem monitor specifications.",
-+	.enable = NULL,
-+	.disable = NULL,
-+	.reset = NULL,
-+	.enabled = 0,
-+};
-+
-+static int __init register_tracing(void)
-+{
-+	return rv_register_monitor(&rv_tracing, NULL);
-+}
-+
-+static void __exit unregister_tracing(void)
-+{
-+	rv_unregister_monitor(&rv_tracing);
-+}
-+
-+module_init(register_tracing);
-+module_exit(unregister_tracing);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("tracing: container for tracing subsystem monitor specifications.");
-diff --git a/kernel/trace/rv/monitors/tracing/tracing.h b/kernel/trace/rv/monitors/tracing/tracing.h
-new file mode 100644
-index 000000000000..e42c95a81504
---- /dev/null
-+++ b/kernel/trace/rv/monitors/tracing/tracing.h
-@@ -0,0 +1,3 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+extern struct rv_monitor rv_tracing;
-diff --git a/kernel/trace/rv/rv_trace.h b/kernel/trace/rv/rv_trace.h
-index 2f8a932432c9..e4a7a17dfaca 100644
---- a/kernel/trace/rv/rv_trace.h
-+++ b/kernel/trace/rv/rv_trace.h
-@@ -91,6 +91,7 @@ DECLARE_EVENT_CLASS(error_env_da_monitor,
- );
- 
- #include <monitors/opid/opid_trace.h>
-+#include <monitors/rb_head/rb_head_trace.h>
- // Add new monitors based on CONFIG_HA_MON_EVENTS_IMPLICIT here
- 
- #endif
-diff --git a/tools/verification/models/tracing/rb_head.dot b/tools/verification/models/tracing/rb_head.dot
-new file mode 100644
-index 000000000000..8b54b9b450e4
---- /dev/null
-+++ b/tools/verification/models/tracing/rb_head.dot
-@@ -0,0 +1,15 @@
-+digraph state_automaton {
-+	"__init_head" [label = ""];
-+	"__init_head" -> "head";
-+	"head" [label = "head"];
-+	"head" -> "update" [ label = "set_update" ];
-+	"head_update" [label = "head_update"];
-+	"head_update" -> "head" [ label = "set_head;committing == BASE && nr_update == 0 && nr_head_update == 1" ];
-+	"head_update" -> "update" [ label = "set_update_nested;committing > BASE" ];
-+	"update" [label = "update"];
-+	"update" -> "update_head_update" [ label = "set_head_update" ];
-+	"update_head_update" [label = "update_head_update"];
-+	"update_head_update" -> "head_update" [ label = "clear_last_update;nr_update == 1 && nr_head_update == 1" ];
-+	"update_head_update" -> "update" [ label = "set_update_nested;committing > BASE && nr_head_update >= 1" ];
-+	"update_head_update" -> "update_head_update" [ label = "clear_head_update;nr_head_update > 1\nclear_update;nr_update > 0\nset_head_update" ];
-+}
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
