@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765259;
-	b=luqv72w8bSvT8XTHcMAW+8h1kHxDztohS3zZaAx95nb6DhqxR90S4Bc0EuaHmlgiQn05
-	 YjhpPVZqnovV8meXb+7QHro+78JXrL94JrTil48X8q4tF0VhWwPo3CSRTHu5GLXURx8or
-	 vGq8qeheZxH8DhrL2fMnl2rsQ1leH7GK/YGi4xW8AZp6lKR0VFKTHn+BN3x8bEY1Evb59
-	 n48uuyWnNydfC9Qw6xYrmzCVKLyOtOUnPwSrjxt0AhzDeYDO92s6kNulYPGkMqx9nOHP6
-	 T0j6bOOjfa+u+ctAXUBSKK2VgdTa5gV6msIoSRPJFKhVWVh2vS4PPVuToNFSaUlerfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765259;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-	b=Z/SLwdteTkmHCDSYyVQMN34N3YodkUsDtFizEXC94SLZmRxxQQzqlHOa+zKM2O5pIFtd
-	 l2qZxdltPOzuvvCnRw/+dlH4jnIhRITQWleOr+BfHtM0nK2T//4yiONUKfndWMbpOM1n0
-	 aBRBuxObaQ1SjGrAv52iJBMHElpM4AVYDoID2mLkkr7fjj8UlUdsV2kCDa/pZ6bjqBow8
-	 EdJc1p/n3agjQpjRwYH1UbbpI4SuqZ0P9iMnpo4peodXclYGTadCOWdXqrcMj6LcdUrCM
-	 bcY9s6xdLVUvSbBesH9HZzn6hCYQkn3rDjQg0T5mxKPJETCwI9GJQevWe3FalmJvRlQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MN2rY5M6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796765292;
+	b=dp5ogrM1oq/JmijyJ6xzHq9TD5EJjWXs4Ale2OVuP9GmIZIy+uS1r7yyOoz2EihKc6ob
+	 3GjzD1LrNJokqVwzZQzIQQWmNq21UDenBqZexknk4hxudPiJNc94aoaEw8+2JrLn5d0ef
+	 umR9ZKTLfiz0HJlZaRTjXXr3GCiAVF9OpYLBGqg/yPm6ev2G+XKMPCyBaHbheXHYap5sH
+	 40EGO1NV6pI8EpGBlCZ5AtOazJQHO1PDdcE7yrPukwuOf6fVXS/XX/m14Rt6ZSme6rS9r
+	 Gru9nc4pzkldffK+3uuBkzLbLWQarZCTG924/BKEXGr1fuxE4/T77PwiRKZFEomqFOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765292;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7rslHSPU8HRSR1W3Ac+vKRcqvpCELSztC5v5YqtaSEg=;
+	b=XpV1Onp0q4bXULiyyUE8lYi+EOrDDzbwUPmoPTmW1OsrmhJLzQqRUkjSJAtCofoy+Xs6
+	 SVszvOtgM3JC1rlgwCsAac3vdriQEDy5nOYEYXLvK0mupsnz2d+YMmIDoYIpk+YjAXgLF
+	 aiMd4ZyN0Pn+9pUTCiFt06FiFnI4C4hqaMfRtElQUYQb670uCeH6zQ4pI5MbM6e/YWrRN
+	 HlUvRGvQP949KtIfrgmvLpS9XYMeKozghva80RD/Rq6hlWsPn6P6j3uRZwpgsipBTz8p1
+	 M9sO26VuQlbaJYTBznuJN0ge4qTOUwafCU+07hC8tV9S1SmQKM1lsxR8HUJ3g1VotAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NksND1cb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E69606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41E69606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B49606A32D;
+	Tue,  8 Dec 2026 21:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MN2rY5M6
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0918f9e6cso1297935ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:27:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796765257; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ozXJazGMasMRFEzt4WKNTMlER0yhJPcIvpEBC8oJzT8hW1WVnifhaVTl2vSA/ObmEb
-         tXotcpjD9CpchUedT5ZXKPKfL434+VOduOcfWB4Lv98qzsPvTWDzDWOm6iP+Bfq3a9Kt
-         oLmtd8QH/OxMLDSk5YJ0jy6oNBBC3SexEMz3k7h6vkRTs6wYAtRNHFMhOfWU15t+OkHT
-         nvh+Cs/MnDyj4emuU2vkEtBLMQvyjcGh9KOXDqv86Kloc+iQ2+y8RfoI5SzIAMdj5+a+
-         +FKkHqTtak/NMTKWteHYuWenUwfvK74MIy9fjgVQ9ndYbXoCRgj2GGf94Bxkw2CLjBkf
-         0CwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        fh=dC9qClU/0378CxTIxuKPr/mnKDCLIX6aL7d321aPfaE=;
-        b=SAKEh84QC3tiFamxs7jqq65TiHkZHknLQ5EyduDDesKFEUtyYRmXwhm0XSELLkY15I
-         RaEZCxtFGsANPSV32Ajt3V+Zo8WFhm7Y2ZHdoBseazKAwk2flGmSift1t8rSO3yMpqgj
-         KTCVDyujpdvSK0hl9r+NZ1CZS0NupPnmG/L6eQwYBLJA5L2DjaQhzmw0EDTmLPLQ36SR
-         /qTzWyEWA5tRuscndkz9FuPxONQDUMuzbMy0ouQiREM6VwrxStZAmcRmArsf3lAWsLV4
-         mAau1TIDafzXRJFlPOABWO9ALQ7o9qlRjpy4SXzKtCedBp1arBiPyXtOLimD0lvZwuh+
-         3H/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796765257; x=1797370057; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        b=MN2rY5M623mwPqfm4jsfMjnZfC089gonUFCxgbmYEcxeoQnQJg6xEOnKKwdUhJkAFc
-         R/KKCNnxdpi9EKKzzd5uJq2arBfcz/P0V9x3Nj43gZXlRCXONV+paULgG9pX1syLKFOY
-         pr4QvHWDqrqxVWDaXKwIpmr57UMbSuK0IN5WXQKbifQD+zNampGbOiwr4Y0mY6qaQtDW
-         gMN4ZB51tQlYX2x4MHsqrIkuqDOyDT+GBeaQ1z9YMgCuiZSsGTrff70evFniwoXg+bQ5
-         55d3nEHTKEh0KkIOL0oIlTKbBHvv7TFzXaVtn+yuO+pdudIsJ2T9+vbXe1pPH8hkTRHI
-         ITjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765257; x=1797370057;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        b=TS0y5bBYF1mGU7pVQCrlS7AnTcZFiv2zdXunWgSJDI/NE2P9usyTTCuMFEk3il9r/w
-         8b1gDsk4uJ8Pk/7Go2L9+HZEKs8WkYt29nufUOla6bcHtFUsMCKSCjzasTfmxUsTxx6K
-         jFp0A7QbbzyuBY4MOmmhmvnZvywXzsjHxIsv71DSyPFZJWyupZTYjoAp+nl5DhJeO90O
-         KnjU2uUcIOdXL9LIvnKPWvR4vYq0t1Y/0/ZepYVZ2B/LCNI+AWUnxXWHK9yi/hnzBc+4
-         cCMnCB7c6Y4MgPXGaKju8/+9AGcp9Uo5PxHBxrFv6nq+LOvofnatpkpdowyxjag8xEN2
-         JVJg==
-X-Forwarded-Encrypted: i=1; AL+hErEHiitKAOymANKXMb68LP/KpwaCuji+3RgWG6dbH/9+5uKxnxNMEqgs0HofbB5m62F/W8hHa/efEzDwiOU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNJ027fMIC7v/BBqoSqmMllm3nzOSE7igVDEbwjpGN0bhxszmG
-	DwSYkHfcnaetAkafjoiFpkB06cg/fiA6dx9sd5QCMw3ZGoXCy1fwJl5vuGSAsJXBdUKEAZ+H8Dd
-	yongZY72/iWOCQdyU19T6Mg29oWTAlBAaqX6ReY9P
-X-Gm-Gg: AZFdTZdDaI8K+9UUEtOE5PJwkQYJ5cevp+SOJGT6DJJuldInUVBzkoGdnWoLZQcBPtg
-	lTPtqQkF/Dks9FqVXZvnQHUgOybEQ4AJ5HxgkG3Sgz5jleNPrSCiJUEzdD1oGFm3Nf8/8N7wDl1
-	bWA49gvEwV3658PNkfGjwM7OkgK/70YedATcn97ARSr7x5tHmsODpsBuu3DvQ8cqeuMZoxTByIT
-	gBrh7Ijl+lBuLHAyFXb6vF2SM6maAGsfHG5/EmYWUz+/hZCNRyZ4/QJQhLU84QRlRYuBZU5hI2w
-	xbA21ZtwLPKMrVUYB8kDzbXqw8uLiCQt7qkOfjuzmLwFqm2KqsqZ5hmF+FGja5wQIUAmEnUEhxK
-	E0JaZU7fDM+O+/60mkMq9g9Asju3P2b0An42VbTo3wxnM3/dLYdaa/gDaku4Y2JUhxz5f
-X-Received: by 2002:a17:902:da90:b0:2ef:fb5c:36d8 with SMTP id
- d9443c01a7336-2f42c5373b3mr5643315ad.29.1796765257618; Tue, 08 Dec 2026
- 13:27:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NksND1cb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210F31F00936;
+	Tue,  8 Dec 2026 21:28:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796765291;
+	bh=7rslHSPU8HRSR1W3Ac+vKRcqvpCELSztC5v5YqtaSEg=;
+	h=Date:From:To:Cc:Subject;
+	b=NksND1cb8Iyf5oueJuS+hubB9HadeHIUGRFoCQpUcpepviDVXyeJ0M9clOZSxFa7E
+	 QCBnrcaX3dHUzeHUDXr1OY/kCZyrtdWpJeKZh26Myf3VSa0QvGuQ8+VnmiFk4a5mCf
+	 VCn6zfDRjdmYlZX4V719ort8WcZ3CJUjFz9+58dIorD4mDa4ASNq28o8JdvGv4wqdM
+	 J43NcKGNxa5FSA7QYDpFWOz1PE2hzlZXJedRqAar29ZiSE0UrKA0RKDMJE/G/RCHbd
+	 a7avIfLXDuduTeXvx8WqBfxyc4FpQN2yQNG+j/R0J9kBviYJELws2/Rp0JCGAshYxq
+	 L8bGAUVO7npbw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 7E036780043;
+	Tue,  8 Dec 2026 16:28:10 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:10 -0500
+X-ME-Sender: <xms:anYYaz4Tc_dGgJFrDfCeWqb-dzCi9MBc4-x-akBddf7ex_UqJY222Q>
+    <xme:anYYazu5_xv3Km53NsB_BE1Qq8UAWdBqFkgm0d-_26_8XPLcPjRkOOWPTCTUToxX1
+    JJy8OeXT-qWgATbYQyIX8KdHRMTyU6Sfr3zi_p246WXJgCZySv9aOc>
+X-ME-Proxy-Cause: dmFkZTGzurEzPZ4zrXfwtSWlCVXoQSJ+TVty/3+natl1dUkxhYIbIT/EurMTgzePAynTKA
+    /LB+DXn/i53t7WBHzrx5JSbNaSRV7GFOyat9NftqGkjfsw8rvzIKal3+VN8qkX2x3pvilB
+    KV/28hAeAfxYRoVxnfnEiACPQBqjy7KhiA0DoNaA1xL5ODOJi8MUbMQhPQdRmXQBl60LYi
+    vWtQddfwOSv3JcvQU9KUXcOu6xz3OESyTBQvznSRmLjoZdNyI9240e+U5pH4Pln5kzl1BB
+    xOxAwDfUytBizF5EtD18I+QJdtX4CGblH/wybN6OFW1KgxRRdeYKgtIBr7siebVImAaYJM
+    f2KfKdx6JYGActcIVjDVwUKsd2wNiI7QBuLQ8JAppQBFWdxZIFFEE13nl0OkOCyc0kMJjd
+    OrWuC4QDDi6Bd6VjCZkpfFkjvOkEjslletpOvH1fevTDEbXDzIQhRVNpyXu37g+zIny0m7
+    HCCeyiswOVdMwUI0mjrHE/JSJR6JMehzCSwLV+bbhFFATTm4zeaM5/1WnOnhXpZXoYP8si
+    iiMyoMN8Yg+Fqvw6F/M1AkNOMUVuwMsB2rlQewIf85P6tm2hA5aZ662lgjEZ+kdDxbIcMI
+    xEPjalBLgMPbSLNcbiW37Fc/wZgmVgThmujA3jvaoreXb99/XyEmFNC0jBxA
+X-ME-Proxy: <xmx:anYYa6FWK0zQ0LwVn69SrYXke2i524X2SBUX4KYBVQo9iZ2eHL1LQg>
+    <xmx:anYYa8GRJxoWtzvH8pCxB2kGoK5uzbsf3S6qtEM8avpMxm0cqxO7mQ>
+    <xmx:anYYa9CkfZnFdTD1oAVNKXWTepVjj4VaY5GhQ7POqgnPImQq7XZswg>
+    <xmx:anYYa7-i8NGYK4R9VvZd7zVc-RQutbZOy7Vndfdb_49lqLLP7-VapA>
+    <xmx:anYYa_cnkxoZsAzX9fjKx6jNUvba-J57xqUd7KmW1y8sgr1B8vcDtgVU>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 1614BF60088; Tue,  8 Dec 2026 16:28:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,61 +77,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127092325.3563681-1-xiaolinkui@126.com> <20261127092325.3563681-2-xiaolinkui@126.com>
-In-Reply-To: <20261127092325.3563681-2-xiaolinkui@126.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 8 Dec 2026 16:27:23 -0500
-X-Gm-Features: Aa3M54o2kGFoSh-YK7Px5ZgqaeEMJjqSrsxSP6bNjO44FBXA5y7ftxu5ZztCF78
-Message-ID: <CAHC9VhQqFM0cu0hXbSaxXbn2LgWWefkc0m-1ymhmc-+=A2YvOQ@mail.gmail.com>
-Subject: Re: [PATCH net] netlabel: fix duplicate IPv4 entries in the
- staticlist dump
-To: Linkui Xiao <xiaolinkui@126.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, James Morris <jmorris@namei.org>, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Linkui Xiao <xiaolinkui@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: A62GmMU3vmcs
+Date: Tue, 08 Dec 2026 16:27:49 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
+ "Rik van Riel" <riel@surriel.com>, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
+ memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
+ song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
+ sched-ext@lists.linux.dev, linux-mm@kvack.org
+Message-Id: <20261208195337.14861-1-mason@kernel.org>
+Subject: [PATCH bpf-next v4 0/7] bpf, fork: fix use-after-frees on task pointers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 4:24=E2=80=AFAM Linkui Xiao <xiaolinkui@126.com> wr=
-ote:
->
-> From: Linkui Xiao <xiaolinkui@kylinos.cn>
->
-> netlbl_unlabel_staticlist() keeps its dump progress in cb->args[]: the
-> bucket, the offset of the interface in that bucket, and the IPv4 and IPv6
-> offsets in that interface.  It clears iter_addr4 once the whole IPv4 list
-> of an interface has been walked, so if the skb fills up while the IPv6
-> list of the same interface is being dumped, cb->args[2] is saved as zero.
-> The next round resumes on that interface and dumps its IPv4 entries a
-> second time, which shows up as duplicated lines in "netlbl_unlabel -l".
->
-> This needs an interface that carries both IPv4 and IPv6 static entries an=
-d
-> a configuration large enough for the dump to span more than one netlink
-> message, but once it does the duplication is reproducible on every dump.
->
-> Clear both address counters when an interface is started instead of when
-> it is finished.  The skip counters still have to be cleared only after
-> their own list has been walked in full, otherwise the offset saved for th=
-e
-> interface where the previous dump stopped would also be applied to the
-> interfaces that follow it.
->
-> netlbl_unlabel_staticlistdef() dumps a single interface and never resets
-> these counters, so it is not affected.
->
-> Fixes: 866358ec331f ("netlabel: fix our progress tracking in netlbl_unlab=
-el_staticlist()")
-> Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
-> ---
->  net/netlabel/netlabel_unlabeled.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+Hi everyone,
 
-This also looks good, thanks!
+This is v4 of the AI generated fixes for stale pointers in task_struct.
 
-Acked-by: Paul Moore <paul@paul-moore.com>
+Once a task has been released, its pointers to other tasks can be stale, and so
+can some of them while it's still being forked.  Patches 1-5 fix the kernel code
+that trips over that, and patch 6 gives BPF programs a safe way to get a task's
+parent.
 
---=20
-paul-moore.com
+The short version is that I'm giving up on fully fixing this, I'll let the bpf crowd
+work on the other changes Alexei mentioned were already in flight.
+
+- Patch 1: BPF thread walks.
+- Patch 2: idle tasks, which never get a new parent.
+- Patches 3-5: taskstats, amdkfd and kdb.  Patch 4 isn't tested on hardware.
+- Patch 6: bpf_task_real_parent().  For idle tasks, it needs patch 2.
+- Patch 7: a selftest for patch 6.
+
+Changes since v3:
+
+- Patch 1: refuse tasks that have been reaped or are still being forked, and leave
+  fork.c alone.
+- Patch 5: use rcu_dereference() (Doug).
+- Patch 6: add bpf_task_real_parent() in place of bpf_task_from_pid_rcu(), and
+  drop untrusted_task_ptrs (Alexei).  pid_alive() is also true while a task is
+  being forked, so the kfunc checks rcu_users as well.
+- real_parent and group_leader stay in BTF_TYPE_SAFE_RCU for now, so programs that
+  read them can still get a freed task.  Taking them out would swap that for another
+  use-after-free until legacy pointers are gone, because helpers accept those even
+  after the RCU section has ended.  And with clang, real_parent would stay trusted
+  because of its __rcu tag.
+- Patch 7: test the new kfunc.
+- Patches 2-4: no code changes.
+
+v3: https://lore.kernel.org/all/20261207195925.14861-1-mason@kernel.org/
+v2: https://lore.kernel.org/all/20261204233428.14861-1-mason@kernel.org/
+v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
+
+This is on top of bpf-next.
+
+Chris Mason (7):
+  bpf: don't let the task iterator reach freed tasks
+  fork: make init_task the parent of idle tasks
+  tsacct: don't read the leader of a reaped thread
+  drm/amdkfd: fix exit races in kfd_create_process()
+  kdb: don't read the parent of a reaped task
+  bpf: add bpf_task_real_parent()
+  selftests/bpf: test bpf_task_real_parent()
+
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++++++++++-------
+ kernel/bpf/helpers.c                          | 18 ++++++++++
+ kernel/bpf/task_iter.c                        |  3 ++
+ kernel/debug/kdb/kdb_main.c                   |  3 +-
+ kernel/fork.c                                 |  6 +++-
+ kernel/tsacct.c                               |  6 ++--
+ .../selftests/bpf/prog_tests/task_kfunc.c     |  1 +
+ .../selftests/bpf/progs/task_kfunc_common.h   |  1 +
+ .../selftests/bpf/progs/task_kfunc_success.c  | 23 +++++++++++++
+ 11 files changed, 81 insertions(+), 18 deletions(-)
+
+
+base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
