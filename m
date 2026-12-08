@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752720;
-	b=2dnC/f9pdrxl+huscKGB/u5ZLUfS8NJsF839bORDEQVRyGXZacRmitfeG/OQvppnHgIz
-	 CbRWRlCe+yNiiSKLVAxz8etxWSjFEQ1UGCUnkeCQAT86l8fQsAEbnFeceUNo3nQzHAGFw
-	 XMUA0JZFgZVBH7xTbNfQ7MUVHaoq140/1pXFBP4K9gAfgR7LwrySRc5PCEJ/GDURxXlCF
-	 TVmzL9E4gikFJePQIn04dbIUX0S4ol0MDw+ewYgisvFDSoH800enro7G88o5XnmB1fLTS
-	 eex7Ts8TgPZ2hUcca/6Qwmvm8s388R3IAC0n818mzDZjUuqUl6DmClYk9aZqlusiDeQ==
+	t=1796752726;
+	b=R3J+MDTXexiRERqzrbPqemyaFZC50mS6OyvX3SzAXrMzEsu/u03Ki88HjSn/P8rR+JZ+
+	 0qMaaHXRACwFZxaC0SE5aog89I7e8TnyZ3645lIPf+5x0crYgjHg2NW5Q6IwnrqV9k3fR
+	 JzxtDwdd6KXuFn/tfQmPvLg76Fi51+fL60Daeg5W8CPfYleax97c0he/LrThh7ndv9B8I
+	 d8lJaw3aXmDkmbrVLygb/m4fOhYUR/yCmDupI3Jha75BRna4CMkq3akqnmOdYD3JNdow/
+	 NcGTv7T1kxUMCRSdRdezitKholpTtjf1jwTjITy9JQm2qLddGXr3b3iz7dZrWvSJvag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752726;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Sx9fmk2XnSa36q7zgSsyxrgt9rSJjs1+JRdCrk2BQWg=;
-	b=m5SpI6vQvPi95DLGD0EntvisxikW/0Ds0On3pAqBG0nJ3bfqHCalTC6khfgdUJtmdDmF
-	 1bC7C5qSfJDInFD+hE1DZnI3a7Z/prKhtAULV37TKwUIv4X+5AnhfkH9gypox5TDDXDKD
-	 CmAFaDA2U7fb2iNII2q8A2+Y1eQujOknCPl4IS3mu1bJVl1Q4FGGzpVpkx2APzARQPjjv
-	 A5wWGJe19FrqAYyU+oiHY1RX9MpuGQM5uRnQznFio8SYCIzdpU6y0RL6Wt7fQtvI5lGNb
-	 ZRE+pwHn85hW6iKblii1fTMjNPd7EkoiG9K6MvBJKNH9o++u8EhF4YngfH4VKbnfJgQ==
+	bh=sm9ZaIrlkcbZiEU6XtG736DufCL6inZ76emPxFIsUZE=;
+	b=U9QbzV6f+UPzVqhQ1mBSACfbxTX4n/85EQWuB9ViNwD2sd/XmD9VQZVEY/XYDM4PaSAR
+	 4tyQLQosQlVlgov9B8WNaQ7qP7GjWSjkD+hvgX35kcIqh0rl8xrmeJnfGrqdcScxRU5zQ
+	 Om/p6NXFgbS0b1SWhTks4XBwAejgxSs+/IYhU0+JWAyDjQptwIkdgPuBP17wXqqyq9B3n
+	 KExSrDMEBuKw0g7KBQT8WGhZWx0imDHNwhfv8T4N9e6L/HkhN5pAzx1jTlEcdnbPlDjNl
+	 +2Mgee/ipukoI0vUy7TfS4Nb9irLIAqpmFVLACY0LqphHmnqbR6AU2/76h+M4iOomAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pDZCI5MW;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Lr69g4mG;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8632C606A6BB;
-	Tue,  8 Dec 2026 17:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8632C606A6BB
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8ACE4606A685;
+	Tue,  8 Dec 2026 17:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ACE4606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pDZCI5MW
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Lr69g4mG
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3D31B1477;
-	Tue,  8 Dec 2026 09:58:36 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4E8E41477;
+	Tue,  8 Dec 2026 09:58:42 -0800 (PST)
 Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4720E3F86F;
-	Tue,  8 Dec 2026 09:58:37 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 56C5D3F86F;
+	Tue,  8 Dec 2026 09:58:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796752719; bh=5vAlybauoCc4f5tj9n5AWJjSNrFTBo2nEjuvPth9WI0=;
+	t=1796752725; bh=NJzelWZHRaY3GLx7jYCdsFL4FqSgsz3OiOi3X0St68g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pDZCI5MWYVe4xPVvW0Wq3dbRWE5Vd6FabetchPT4+Qk+u7kuxfHetRoVhUO/zD9RN
-	 O/v+QTLW2wktei2CJ0wr++D2NCroGXAh/E5nJyo1euA+AqqkVQx4RM1GTDF5VB03P3
-	 5aW1Im7QIdKLA1DNU9Uc2bc+d80qF75xqSrx1Ulc=
+	b=Lr69g4mGdyOs44UA+7DZRqkPYye4fGr4wpL859f8Zm2X7BMv3nFz16scVSZKHmAyz
+	 HJ+QlYgo360wVL2EjAmEHERXYBZqLyloZKh1el52xfgaRbJu6sagEbxe1WYwpML0Aa
+	 0V1XY4HHHy0QddtzA4BuH0R82Ss3uoJ1soR6Ja/8=
 From: Charvi Mehta <charvi.mehta@arm.com>
 To: linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -56,9 +56,9 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
 	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: [PATCH v2 15/27] media: mali-vpu: add LSID hardware support
-Date: Tue,  8 Dec 2026 17:57:28 +0000
-Message-ID: <20261208175752.2626037-16-charvi.mehta@arm.com>
+Subject: [PATCH v2 18/27] media: mali-vpu: start decoder firmware through LSID scheduling
+Date: Tue,  8 Dec 2026 17:57:31 +0000
+Message-ID: <20261208175752.2626037-19-charvi.mehta@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208175752.2626037-1-charvi.mehta@arm.com>
 References: <20261208175752.2626037-1-charvi.mehta@arm.com>
@@ -73,445 +73,563 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add low-level support for managing the VPU local session IDs (LSIDs).
-Define the per-LSID and job queue registers and provide helpers to map and
-unmap sessions, manage the job queue, signal firmware, flush the session
-MMU and terminate execution.
+Connect decoder firmware execution to queue preparation and asynchronous
+firmware loading. Start the decoder when OUTPUT requests streaming,
+without requiring CAPTURE to be streaming.
 
-These operations provide the hardware interface for the scheduler added
-in a subsequent patch.
+Activate the LSID and wait for pending firmware responses before requesting
+the firmware running state. Track requested and confirmed firmware states
+and coordinate shutdown with firmware responses and interrupt processing.
+
+Keep the VB2 queue mutex held across firmware response waits in the
+streaming callbacks. Release the session mutex while waiting so the
+interrupt worker can process replies.
 
 Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
 ---
- drivers/media/platform/arm/mali-vpu/Makefile  |   3 +-
- .../platform/arm/mali-vpu/mali-vpu-lsid.c     | 275 ++++++++++++++++++
- .../platform/arm/mali-vpu/mali-vpu-lsid.h     |  55 ++++
- .../arm/mali-vpu/mali-vpu-registers.h         |  45 ++-
- 4 files changed, 375 insertions(+), 3 deletions(-)
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h
+ .../platform/arm/mali-vpu/mali-vpu-formats.c  |   7 +
+ .../platform/arm/mali-vpu/mali-vpu-formats.h  |   1 +
+ .../platform/arm/mali-vpu/mali-vpu-session.c  | 277 +++++++++++++++++-
+ .../platform/arm/mali-vpu/mali-vpu-session.h  |  15 +-
+ .../platform/arm/mali-vpu/mali-vpu-v4l2.c     |   2 +
+ .../platform/arm/mali-vpu/mali-vpu-vb2.c      |  48 ++-
+ 6 files changed, 341 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/media/platform/arm/mali-vpu/Makefile b/drivers/media/platform/arm/mali-vpu/Makefile
-index 59ae1e7d5a77e..e1eadf1a15007 100644
---- a/drivers/media/platform/arm/mali-vpu/Makefile
-+++ b/drivers/media/platform/arm/mali-vpu/Makefile
-@@ -11,6 +11,7 @@ mali-vpu-objs := mali-vpu-probe.o \
- 		mali-vpu-controls.o \
- 		mali-vpu-mmu.o \
- 		mali-vpu-firmware-cache.o \
--		mali-vpu-firmware.o
-+		mali-vpu-firmware.o \
-+		mali-vpu-lsid.o
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c
+index 27c2654c184c4..4f60eb4d1ae6b 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c
+@@ -18,6 +18,13 @@ bool mali_vpu_is_coded_q(const struct mali_vpu_session *sess, enum v4l2_buf_type
+ 	return V4L2_TYPE_IS_CAPTURE(type);
+ }
  
- obj-$(CONFIG_VIDEO_MALI_VPU) += mali-vpu.o
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.c
-new file mode 100644
-index 0000000000000..2bf7ab2ee30a1
---- /dev/null
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.c
-@@ -0,0 +1,275 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 ARM Limited.
-+ */
-+
-+#include <linux/iopoll.h>
-+
-+#include "mali-vpu-device.h"
-+#include "mali-vpu-lsid.h"
-+#include "mali-vpu-registers.h"
-+
-+#define MALI_VPU_TERMINATE_READ_TIMEOUT_US  10000000
-+#define MALI_VPU_TERMINATE_POLL_INTERVAL_US 10
-+
-+static u32 mali_vpu_lsid_reg(u32 lsid, u32 off)
++bool mali_vpu_is_raw_q(const struct mali_vpu_session *sess, enum v4l2_buf_type type)
 +{
-+	return MALI_VPU_LSID_BASE + (MALI_VPU_LSID_STRIDE * lsid) + off;
++	if (sess->role == MALI_VPU_DECODER)
++		return V4L2_TYPE_IS_CAPTURE(type);
++	return V4L2_TYPE_IS_OUTPUT(type);
 +}
 +
-+static u32 mali_vpu_read_lsid(struct mali_vpu_dev *vpu_dev, u32 lsid,
-+			      u32 off)
+ const struct mali_vpu_format_desc *
+ mali_vpu_find_format(struct mali_vpu_session *sess, u32 pixfmt,
+ 		     enum v4l2_buf_type type)
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
+index 37198325ee481..6901e295d7c33 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
+@@ -34,5 +34,6 @@ int mali_vpu_fill_pixmp_fmt(const struct mali_vpu_format_desc *fmt,
+ 			    u32 width, u32 height,
+ 			    struct v4l2_pix_format_mplane *pix_mp);
+ bool mali_vpu_is_coded_q(const struct mali_vpu_session *sess, enum v4l2_buf_type type);
++bool mali_vpu_is_raw_q(const struct mali_vpu_session *sess, enum v4l2_buf_type type);
+ 
+ #endif /* __MALI_VPU_FORMATS_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+index 20da0db556624..2289b777016da 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+@@ -19,8 +19,15 @@
+ #include "mali-vpu-variant.h"
+ #include "mali-vpu-vb2.h"
+ 
++static const unsigned int mali_vpu_fw_response_timeout_ms = 10000;
+ static const unsigned int mali_vpu_fw_load_timeout_ms     = 10000;
+ 
++static struct mali_vpu_port *
++mali_vpu_session_get_port(struct mali_vpu_session *sess, enum v4l2_buf_type type)
 +{
-+	return mali_vpu_read_reg(vpu_dev,
-+				 mali_vpu_lsid_reg(lsid, off));
++	return V4L2_TYPE_IS_OUTPUT(type) ? &sess->src_port : &sess->dst_port;
 +}
 +
-+static void mali_vpu_write_lsid(struct mali_vpu_dev *vpu_dev, u32 lsid,
-+				u32 off, u32 val)
+ static int mali_vpu_set_default_port_fmt(struct mali_vpu_port *port,
+ 					 enum v4l2_buf_type type,
+ 					 u32 width, u32 height)
+@@ -72,6 +79,80 @@ mali_vpu_both_ports_unrequested(struct mali_vpu_session *sess)
+ 	       !sess->dst_port.stream_requested;
+ }
+ 
++static bool mali_vpu_session_can_stream(const struct mali_vpu_session *sess)
 +{
-+	mali_vpu_write_reg(vpu_dev,
-+			   mali_vpu_lsid_reg(lsid, off), val);
++	/*
++	 * Start a decoder with OUTPUT/src port only, so firmware can
++	 * parse the bitstream and report its decoded format.
++	 * An encoder requires both ports.
++	 *
++	 * Use the driver's preparation state because VB2 sets its streaming
++	 * flag only after prepare_streaming() and initial buffer handoff.
++	 */
++	if (sess->role == MALI_VPU_DECODER)
++		return sess->src_port.stream_requested;
++
++	return sess->src_port.stream_requested &&
++	       sess->dst_port.stream_requested;
 +}
 +
-+static bool mali_vpu_is_lsid_allocated(struct mali_vpu_lsid *lsid)
++static int mali_vpu_session_fw_send_job(struct mali_vpu_session *sess, u16 frames)
 +{
-+	u32 alloc = mali_vpu_read_lsid(lsid->vpu_dev, lsid->id,
-+				       MALI_VPU_REG_LSID_ALLOC);
-+
-+	return alloc != MALI_VPU_ALLOC_FREE;
-+}
-+
-+static u32 mali_vpu_jobqueue_get_lsid(u32 jobqueue, u32 job)
-+{
-+	u32 shift = MALI_VPU_JOBQUEUE_JOB_STRIDE * job;
-+	u32 lsid_mask = (1 << MALI_VPU_JOBQUEUE_LSID_BITS) - 1;
-+
-+	return (jobqueue >> shift) & lsid_mask;
-+}
-+
-+static u32 mali_vpu_jobqueue_get_ncores_minus1(u32 jobqueue, u32 job)
-+{
-+	u32 shift = (MALI_VPU_JOBQUEUE_JOB_STRIDE * job) + MALI_VPU_JOBQUEUE_LSID_BITS;
-+	u32 ncores_mask = (1 << MALI_VPU_JOBQUEUE_NCORES_BITS) - 1;
-+
-+	return (jobqueue >> shift) & ncores_mask;
-+}
-+
-+static u32 mali_vpu_jobqueue_set_job(u32 jobqueue, u32 job_id, u32 lsid,
-+				     u32 ncores_minus1)
-+{
-+	u32 shift = MALI_VPU_JOBQUEUE_JOB_STRIDE * job_id;
-+	u32 job_mask = ((1u << MALI_VPU_JOBQUEUE_JOB_STRIDE) - 1) << shift;
-+	u32 job_val, lsid_mask, ncores_mask;
-+
-+	lsid_mask = ((1u << MALI_VPU_JOBQUEUE_LSID_BITS) - 1);
-+	ncores_mask = ((1u << MALI_VPU_JOBQUEUE_NCORES_BITS) - 1);
-+
-+	job_val = lsid & lsid_mask;
-+	job_val |= (ncores_minus1 & ncores_mask) << MALI_VPU_JOBQUEUE_LSID_BITS;
-+
-+	return (jobqueue & ~job_mask) | (job_val << shift);
-+}
-+
-+int mali_vpu_lsid_terminate(struct mali_vpu_lsid *lsid)
-+{
-+	struct mali_vpu_dev *vpu_dev = lsid->vpu_dev;
-+	u32 val;
-+
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_TERMINATE, 1);
-+
-+	return read_poll_timeout(mali_vpu_read_lsid, val, val == 0,
-+				MALI_VPU_TERMINATE_POLL_INTERVAL_US,
-+				MALI_VPU_TERMINATE_READ_TIMEOUT_US, false,
-+				vpu_dev, lsid->id,
-+				MALI_VPU_REG_LSID_TERMINATE);
-+}
-+
-+void mali_vpu_lsid_init(struct mali_vpu_lsid *lsid, struct mali_vpu_dev *dev, u32 id)
-+{
-+	lsid->vpu_dev = dev;
-+	lsid->id = id;
-+}
-+
-+int mali_vpu_lsid_map(struct mali_vpu_lsid *lsid, struct mali_vpu_lsid_pcb *pcb)
-+{
-+	struct mali_vpu_dev *vpu_dev = lsid->vpu_dev;
-+	u32 alloc;
 +	int ret;
 +
-+	/* Check that the LSID is not already allocated. */
-+	if (mali_vpu_is_lsid_allocated(lsid)) {
-+		dev_err(vpu_dev->dev,
-+			"failed to map session to LSID. LSID already allocated. lsid=%u\n",
-+			lsid->id);
-+		return -EBUSY;
-+	}
-+
-+	/* Allocate LSID. */
-+	alloc = pcb->nprot == 0 ? MALI_VPU_ALLOC_PROTECTED : MALI_VPU_ALLOC_NON_PROTECTED;
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_ALLOC, alloc);
-+
-+	if (mali_vpu_read_lsid(vpu_dev, lsid->id,
-+			       MALI_VPU_REG_LSID_NPROT) != pcb->nprot) {
-+		dev_err(vpu_dev->dev,
-+			"unexpected protection state for LSID %u\n", lsid->id);
-+		mali_vpu_write_lsid(vpu_dev, lsid->id,
-+				    MALI_VPU_REG_LSID_ALLOC, MALI_VPU_ALLOC_FREE);
-+		return -EIO;
-+	}
-+
-+	/* Ensure that the cores have stopped executing any session previously mapped. */
-+	ret = mali_vpu_lsid_terminate(lsid);
-+	if (ret) {
-+		dev_err(vpu_dev->dev, "failed to terminate LSID %u: %d\n",
-+			lsid->id, ret);
-+		/*
-+		 * The caller must reset the VPU on termination timeout. The
-+		 * LSID cannot safely be marked free while hardware activity
-+		 * is uncertain.
-+		 */
++	ret = mali_vpu_fw_send_job(&sess->fw, sess->ncores, frames);
++	if (ret)
 +		return ret;
-+	}
 +
-+	/* Configure number of cores to use and which cores to disable. */
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_CTRL, pcb->ctrl);
++	mali_vpu_sched_send_irq(&sess->sched_sess, &sess->vpu_dev->sched);
++	return 0;
++}
 +
-+	/* Configure MMU L0 entry and flush MMU tables. */
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_MMU_CTRL,
-+			    pcb->mmu_ctrl);
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_FLUSH_ALL, 0);
++static int mali_vpu_session_fw_send_ping(struct mali_vpu_session *sess)
++{
++	int ret;
 +
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_BUSATTR_0, 0x0);
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_BUSATTR_1, 0x0);
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_BUSATTR_2, 0x33);
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_BUSATTR_3, 0x33);
++	ret = mali_vpu_fw_send_ping(&sess->fw);
++	if (ret)
++		return ret;
 +
-+	/* Restore interrupt registers. */
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_IRQVE, 0);
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_IRQHOST, pcb->irqhost);
++	mali_vpu_sched_send_irq(&sess->sched_sess, &sess->vpu_dev->sched);
++	return 0;
++}
 +
-+	/*
-+	 * Order the configuration writes before enabling scheduling.
-+	 */
-+	wmb();
++static int mali_vpu_session_fw_send_state(struct mali_vpu_session *sess,
++					  enum mali_vpu_fw_state new_state)
++{
++	int ret;
 +
-+	/* Enable LSID for scheduling. */
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_SCHED, 1);
++	if (sess->fw_requested_state != sess->fw_state)
++		/* There is a pending request: is this one duplicate? */
++		return sess->fw_requested_state == new_state ? 0 : -EBUSY;
++
++	if (sess->fw_state == new_state)
++		return 0;
++
++	ret = mali_vpu_fw_send_state_change(&sess->fw, new_state);
++	if (ret)
++		return ret;
++
++	sess->fw_requested_state = new_state;
++	mali_vpu_sched_send_irq(&sess->sched_sess, &sess->vpu_dev->sched);
 +
 +	return 0;
 +}
 +
-+/*
-+ * An LSID must not be unmapped if it is present in the job queue or core LSID.
-+ * It is the responsibility of the scheduler to guarantee that the LSID is idle
-+ * before it is unmapped.
-+ */
-+void mali_vpu_lsid_unmap(struct mali_vpu_lsid *lsid, struct mali_vpu_lsid_pcb *pcb)
++static int mali_vpu_session_sched_activate(struct mali_vpu_session *sess)
 +{
-+	struct mali_vpu_dev *vpu_dev = lsid->vpu_dev;
++	lockdep_assert_held(&sess->lock);
 +
-+	if (!mali_vpu_is_lsid_allocated(lsid)) {
-+		dev_dbg(vpu_dev->dev, "no session mapped to LSID %u\n", lsid->id);
-+		return;
-+	}
++	if (sess->sched_sess.lsid)
++		return 0;
 +
-+	/* Prevent the LSID from being scheduled. */
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_SCHED, 0);
-+
-+	/* Store registers in process control block. */
-+	pcb->ctrl = mali_vpu_read_lsid(vpu_dev, lsid->id,
-+				       MALI_VPU_REG_LSID_CTRL);
-+	pcb->mmu_ctrl = mali_vpu_read_lsid(vpu_dev, lsid->id,
-+					   MALI_VPU_REG_LSID_MMU_CTRL);
-+	pcb->irqhost = mali_vpu_read_lsid(vpu_dev, lsid->id,
-+					  MALI_VPU_REG_LSID_IRQHOST);
-+	pcb->nprot = mali_vpu_read_lsid(vpu_dev, lsid->id,
-+					MALI_VPU_REG_LSID_NPROT);
-+
-+	/* Deallocate LSID. */
-+	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_ALLOC,
-+			    MALI_VPU_ALLOC_FREE);
++	/* This maps LSID 0 and makes any staged IRQHOST visible. */
++	return mali_vpu_sched_switch_in(&sess->sched_sess, &sess->vpu_dev->sched);
 +}
 +
-+int mali_vpu_lsid_jobqueue_add(struct mali_vpu_lsid *lsid, u32 ncores)
+ static int mali_vpu_session_handle_fw_msg(struct mali_vpu_session *sess,
+ 					  const struct mali_vpu_fw_msg *fw_msg)
+ {
+@@ -110,6 +191,97 @@ static int mali_vpu_session_handle_fw_msg(struct mali_vpu_session *sess,
+ 	}
+ }
+ 
++static int mali_vpu_session_wait_pending(struct mali_vpu_session *sess)
 +{
-+	struct mali_vpu_dev *vpu_dev = lsid->vpu_dev;
-+	u32 jobqueue;
-+	int job, ret = -EAGAIN;
++	long timeout;
 +
-+	if (!ncores || ncores > BIT(MALI_VPU_JOBQUEUE_NCORES_BITS))
-+		return -EINVAL;
++	lockdep_assert_held(&sess->lock);
 +
-+	/* Stop the hardware scheduler while updating the jobqueue. */
-+	mali_vpu_write_reg(vpu_dev, MALI_VPU_REG_ENABLE, 0);
++	while (sess->fw_bin_state == MALI_VPU_SESSION_FW_BIN_READY &&
++	       sess->fw.pending_response_count) {
++		/*
++		 * Let IRQ work process responses and update pending_response_count.
++		 * Queue callers retain vq_lock while waiting.
++		 */
++		mutex_unlock(&sess->lock);
 +
-+	jobqueue = mali_vpu_read_reg(vpu_dev, MALI_VPU_REG_JOBQUEUE);
++		timeout = wait_event_timeout(sess->fw_waitq,
++					     READ_ONCE(sess->fw_bin_state) !=
++					     MALI_VPU_SESSION_FW_BIN_READY ||
++					     !READ_ONCE(sess->fw.pending_response_count),
++					     msecs_to_jiffies(mali_vpu_fw_response_timeout_ms));
 +
-+	/* Search if the LSID is already in the job queue. */
-+	for (job = 0; job < MALI_VPU_JOBQUEUE_NJOBS; job++)
-+		if (mali_vpu_jobqueue_get_lsid(jobqueue, job) == lsid->id) {
-+			ret = 0;
-+			goto enable_hw_scheduler;
-+		}
++		mutex_lock(&sess->lock);
 +
-+	/* Search for a free slot in the job queue. */
-+	for (job = 0; job < MALI_VPU_JOBQUEUE_NJOBS; job++) {
-+		if (mali_vpu_jobqueue_get_lsid(jobqueue, job) != MALI_VPU_JOBQUEUE_JOB_INVALID)
-+			continue;
-+
-+		jobqueue = mali_vpu_jobqueue_set_job(jobqueue, job, lsid->id, ncores - 1);
-+		mali_vpu_write_reg(vpu_dev, MALI_VPU_REG_JOBQUEUE, jobqueue);
-+		ret = 0;
-+		break;
++		if (!timeout && sess->fw.pending_response_count)
++			return -ETIMEDOUT;
 +	}
 +
-+enable_hw_scheduler:
-+	mali_vpu_write_reg(vpu_dev, MALI_VPU_REG_ENABLE, 1);
++	return 0;
++}
++
++static int mali_vpu_session_fw_init(struct mali_vpu_session *sess)
++{
++	int ret;
++
++	lockdep_assert_held(&sess->vq_lock);
++	lockdep_assert_held(&sess->lock);
++
++	if (sess->fw_requested_state != sess->fw_state) {
++		if (sess->fw_requested_state != MALI_VPU_FW_STATE_RUNNING)
++			return -EBUSY;
++
++		return mali_vpu_session_sched_activate(sess);
++	}
++
++	if (sess->fw_state == MALI_VPU_FW_STATE_RUNNING)
++		return 0;
++
++	ret = mali_vpu_session_fw_send_job(sess, 0);
++	if (ret)
++		return ret;
++
++	/* Map the LSID so the stopped firmware can process queued requests. */
++	ret = mali_vpu_session_sched_activate(sess);
++	if (ret)
++		return ret;
++
++	ret = mali_vpu_session_fw_send_ping(sess);
++	if (ret)
++		return ret;
++
++	/* Wait for pending firmware responses before requesting RUNNING. */
++	ret = mali_vpu_session_wait_pending(sess);
++	if (ret)
++		return ret;
++
++	/* File close can withdraw streaming while we wait with vq_lock held. */
++	if (!mali_vpu_session_can_stream(sess))
++		return 0;
++
++	return mali_vpu_session_fw_send_state(sess, MALI_VPU_FW_STATE_RUNNING);
++}
++
++static int mali_vpu_session_fw_stop(struct mali_vpu_session *sess)
++{
++	int ret;
++
++	lockdep_assert_held(&sess->lock);
++
++	ret = mali_vpu_session_wait_pending(sess);
++	if (ret)
++		return ret;
++
++	if (sess->fw_state == MALI_VPU_FW_STATE_STOPPED)
++		return 0;
++
++	ret = mali_vpu_session_fw_send_state(sess, MALI_VPU_FW_STATE_STOPPED);
++	if (ret)
++		return ret;
++
++	return mali_vpu_session_wait_pending(sess);
++}
++
+ int mali_vpu_session_init(struct mali_vpu_session *sess)
+ {
+ 	int ret;
+@@ -160,7 +332,9 @@ int mali_vpu_session_init(struct mali_vpu_session *sess)
+ 	sess->src_port.stream_requested = false;
+ 	sess->dst_port.stream_requested = false;
+ 	init_completion(&sess->fw_load_done);
++	init_waitqueue_head(&sess->fw_waitq);
+ 	sess->fw_state = MALI_VPU_FW_STATE_STOPPED;
++	sess->fw_requested_state = MALI_VPU_FW_STATE_STOPPED;
+ 
+ 	return 0;
+ 
+@@ -199,6 +373,8 @@ int mali_vpu_session_cleanup(struct mali_vpu_session *sess)
+ {
+ 	struct mali_vpu_dev *vpu_dev = sess->vpu_dev;
+ 	int fw_load_ret = 0;
++	int fw_stop_ret = 0;
++	int terminate_ret;
+ 	bool waiter_cancelled = false;
+ 
+ 	mutex_lock(&sess->lock);
+@@ -206,7 +382,9 @@ int mali_vpu_session_cleanup(struct mali_vpu_session *sess)
+ 	sess->src_port.stream_requested = false;
+ 	sess->dst_port.stream_requested = false;
+ 
+-	if (sess->fw_bin_state == MALI_VPU_SESSION_FW_BIN_LOADING) {
++	if (sess->fw_bin_state == MALI_VPU_SESSION_FW_BIN_LOADING ||
++	    (sess->fw_bin_state == MALI_VPU_SESSION_FW_BIN_READY &&
++	     !completion_done(&sess->fw_load_done))) {
+ 		mutex_unlock(&sess->lock);
+ 
+ 		if (!wait_for_completion_timeout(&sess->fw_load_done,
+@@ -234,8 +412,19 @@ int mali_vpu_session_cleanup(struct mali_vpu_session *sess)
+ 			sess->fw_bin_state = MALI_VPU_SESSION_FW_BIN_FAILED;
+ 	}
+ 
++	if (sess->fw_bin_state == MALI_VPU_SESSION_FW_BIN_READY)
++		fw_stop_ret = mali_vpu_session_fw_stop(sess);
++
++	terminate_ret = mali_vpu_sched_session_terminate(&sess->sched_sess,
++							 &vpu_dev->sched);
+ 	mutex_unlock(&sess->lock);
+ 
++	/*
++	 * The LSID is no longer routed to this session. Drain a worker that
++	 * may have resolved sess before it was detached.
++	 */
++	flush_work(&vpu_dev->irq_work);
++
+ 	mutex_lock(&sess->vq_lock);
+ 
+ 	mutex_lock(&sess->lock);
+@@ -257,7 +446,70 @@ int mali_vpu_session_cleanup(struct mali_vpu_session *sess)
+ 	mutex_destroy(&sess->lock);
+ 	mutex_destroy(&sess->vq_lock);
+ 
+-	return fw_load_ret;
++	if (fw_load_ret)
++		return fw_load_ret;
++
++	if (fw_stop_ret)
++		return fw_stop_ret;
++
++	return terminate_ret;
++}
++
++int mali_vpu_session_prepare_streaming(struct mali_vpu_session *sess,
++				       enum v4l2_buf_type type)
++{
++	struct mali_vpu_port *port = mali_vpu_session_get_port(sess, type);
++	int ret;
++
++	lockdep_assert_held(&sess->lock);
++
++	if (sess->fw_bin_state == MALI_VPU_SESSION_FW_BIN_READY &&
++	    sess->fw_requested_state != sess->fw_state &&
++	    sess->fw_requested_state != MALI_VPU_FW_STATE_RUNNING)
++		return -EBUSY;
++
++	port->stream_requested = true;
++
++	if (sess->fw_bin_state == MALI_VPU_SESSION_FW_BIN_READY &&
++	    mali_vpu_session_can_stream(sess)) {
++		ret = mali_vpu_session_fw_init(sess);
++		if (ret)
++			goto err_rollback;
++	}
++
++	return 0;
++
++err_rollback:
++	port->stream_requested = false;
++
 +	return ret;
 +}
 +
-+void mali_vpu_lsid_jobqueue_remove(struct mali_vpu_lsid *lsid)
++int mali_vpu_session_streamoff(struct mali_vpu_session *sess, enum v4l2_buf_type type)
 +{
-+	struct mali_vpu_dev *vpu_dev = lsid->vpu_dev;
-+	u32 old_jobqueue, new_jobqueue = 0;
-+	u32 old_job_id, new_job_id, old_lsid, old_ncores_minus1;
++	struct mali_vpu_port *port = mali_vpu_session_get_port(sess, type);
++	int ret;
 +
-+	/* Disable scheduling. */
-+	mali_vpu_write_reg(vpu_dev, MALI_VPU_REG_ENABLE, 0);
++	lockdep_assert_held(&sess->vq_lock);
++	lockdep_assert_held(&sess->lock);
 +
-+	old_jobqueue = mali_vpu_read_reg(vpu_dev, MALI_VPU_REG_JOBQUEUE);
++	if (!port->stream_requested)
++		return 0;
 +
-+	/* Copy job entries that do not match the LSID to be removed. */
-+	for (old_job_id = 0, new_job_id = 0; old_job_id < MALI_VPU_JOBQUEUE_NJOBS; old_job_id++) {
-+		old_lsid          = mali_vpu_jobqueue_get_lsid(old_jobqueue, old_job_id);
-+		old_ncores_minus1 = mali_vpu_jobqueue_get_ncores_minus1(old_jobqueue, old_job_id);
++	port->stream_requested = false;
 +
-+		if (old_lsid == MALI_VPU_JOBQUEUE_JOB_INVALID ||
-+		    old_lsid == lsid->id)
-+			continue;
++	if (sess->fw_bin_state != MALI_VPU_SESSION_FW_BIN_READY ||
++	    !sess->sched_sess.lsid)
++		return 0;
 +
-+		new_jobqueue = mali_vpu_jobqueue_set_job(new_jobqueue, new_job_id,
-+							 old_lsid,
-+							 old_ncores_minus1);
-+		new_job_id++;
-+	}
++	if (mali_vpu_is_raw_q(sess, type))
++		return mali_vpu_session_wait_pending(sess);
 +
-+	while (new_job_id < MALI_VPU_JOBQUEUE_NJOBS) {
-+		new_jobqueue = mali_vpu_jobqueue_set_job(new_jobqueue, new_job_id,
-+							 MALI_VPU_JOBQUEUE_JOB_INVALID, 0);
-+		new_job_id++;
-+	}
++	ret = mali_vpu_session_fw_stop(sess);
++	if (ret)
++		return ret;
 +
-+	mali_vpu_write_reg(vpu_dev, MALI_VPU_REG_JOBQUEUE, new_jobqueue);
-+	mali_vpu_write_reg(vpu_dev, MALI_VPU_REG_ENABLE, 1);
-+}
-+
-+void mali_vpu_lsid_send_irq(struct mali_vpu_lsid *lsid)
-+{
-+	mali_vpu_write_lsid(lsid->vpu_dev, lsid->id, MALI_VPU_REG_LSID_IRQHOST, 1);
-+}
-+
-+void mali_vpu_lsid_flush_mmu(struct mali_vpu_lsid *lsid)
-+{
-+	mali_vpu_write_lsid(lsid->vpu_dev, lsid->id, MALI_VPU_REG_LSID_FLUSH_ALL, 0);
-+}
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h
-new file mode 100644
-index 0000000000000..97c32f9ac9aa0
---- /dev/null
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h
-@@ -0,0 +1,55 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2026 ARM Limited.
-+ */
-+
-+#ifndef __MALI_VPU_LSID_H__
-+#define __MALI_VPU_LSID_H__
-+
-+#include <linux/types.h>
-+
-+struct mali_vpu_dev;
-+
-+/*
-+ * A local session identifier (LSID) represents a hardware execution
-+ * context. A firmware session must be mapped to an LSID before it can be
-+ * scheduled on the VPU cores.
-+ */
-+
-+/**
-+ * struct mali_vpu_lsid_pcb - LSID process control block.
-+ * @ctrl: Saved LSID control register value.
-+ * @mmu_ctrl: Saved LSID MMU control register value.
-+ * @irqhost: Saved pending host IRQ state.
-+ * @nprot: Saved non-protected/protected allocation state.
-+ *
-+ * This structure is used to store the register map when a session is unmapped
-+ * from a LSID, so it can be restored again when the session is remapped.
-+ */
-+struct mali_vpu_lsid_pcb {
-+	u32 ctrl;
-+	u32 mmu_ctrl;
-+	u32 irqhost;
-+	u32 nprot;
-+};
-+
-+/**
-+ * struct mali_vpu_lsid - Hardware LSID instance.
-+ * @vpu_dev: Back pointer to parent Mali VPU device.
-+ * @id: Hardware LSID instance.
-+ */
-+struct mali_vpu_lsid {
-+	struct mali_vpu_dev *vpu_dev;
-+	u32 id;
-+};
-+
-+void mali_vpu_lsid_init(struct mali_vpu_lsid *lsid, struct mali_vpu_dev *vpu_dev, u32 id);
-+int mali_vpu_lsid_map(struct mali_vpu_lsid *lsid, struct mali_vpu_lsid_pcb *pcb);
-+void mali_vpu_lsid_unmap(struct mali_vpu_lsid *lsid, struct mali_vpu_lsid_pcb *pcb);
-+int mali_vpu_lsid_jobqueue_add(struct mali_vpu_lsid *lsid, u32 ncores);
-+void mali_vpu_lsid_jobqueue_remove(struct mali_vpu_lsid *lsid);
-+void mali_vpu_lsid_send_irq(struct mali_vpu_lsid *lsid);
-+void mali_vpu_lsid_flush_mmu(struct mali_vpu_lsid *lsid);
-+int mali_vpu_lsid_terminate(struct mali_vpu_lsid *lsid);
-+
-+#endif /* __MALI_VPU_LSID_H__ */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
-index 96433e5867f73..7fc4dcbdda436 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
-@@ -16,8 +16,32 @@
-  *
-  * Offsets are relative to the VPU MMIO base.
-  */
--#define MALI_VPU_REG_VERSION 0x00000
--#define MALI_VPU_REG_NCORES  0x00008
-+#define MALI_VPU_REG_VERSION  0x00000
-+#define MALI_VPU_REG_ENABLE   0x00004
-+#define MALI_VPU_REG_NCORES   0x00008
-+#define MALI_VPU_REG_JOBQUEUE 0x00014
-+
-+#define MALI_VPU_LSID_BASE    0x00200
-+#define MALI_VPU_LSID_STRIDE  0x40
-+
-+/*
-+ * Per-LSID registers.
-+ * Address = MALI_VPU_LSID_BASE + (MALI_VPU_LSID_STRIDE * lsid) + per-LSID offset
-+ * Each LSID has its own set of these registers, which are identical in layout.
-+ */
-+#define MALI_VPU_REG_LSID_CTRL      0x00
-+#define MALI_VPU_REG_LSID_MMU_CTRL  0x04
-+#define MALI_VPU_REG_LSID_NPROT     0x08
-+#define MALI_VPU_REG_LSID_ALLOC     0x0C
-+#define MALI_VPU_REG_LSID_FLUSH_ALL 0x10
-+#define MALI_VPU_REG_LSID_SCHED     0x14
-+#define MALI_VPU_REG_LSID_TERMINATE 0x18
-+#define MALI_VPU_REG_LSID_IRQVE     0x1C
-+#define MALI_VPU_REG_LSID_IRQHOST   0x20
-+#define MALI_VPU_REG_LSID_BUSATTR_0 0x30
-+#define MALI_VPU_REG_LSID_BUSATTR_1 0x34
-+#define MALI_VPU_REG_LSID_BUSATTR_2 0x38
-+#define MALI_VPU_REG_LSID_BUSATTR_3 0x3C
- 
- /* Version register fields */
- #define MALI_VPU_VERSION_PRODUCT_ID_MASK GENMASK(31, 16)
-@@ -25,9 +49,26 @@
- #define MALI_VPU_VERSION_PATCH_MASK      GENMASK(7, 0)
- #define MALI_VPU_PID_SUFFIX_MASK         GENMASK(15, 12)
- 
-+/* JOBQUEUE register: 4 entries x 8 bits (LSID[3:0], NCORES-1[7:4]) */
-+#define MALI_VPU_JOBQUEUE_LSID_BITS   4
-+#define MALI_VPU_JOBQUEUE_NCORES_BITS 4
-+#define MALI_VPU_JOBQUEUE_JOB_STRIDE  8
-+#define MALI_VPU_JOBQUEUE_JOB_INVALID 0xf
-+#define MALI_VPU_JOBQUEUE_NJOBS       4
-+
-+#define MALI_VPU_ALLOC_FREE          0
-+#define MALI_VPU_ALLOC_NON_PROTECTED 1
-+#define MALI_VPU_ALLOC_PROTECTED     2
-+
- static inline u32 mali_vpu_read_reg(struct mali_vpu_dev *vpu_dev, u32 off)
- {
- 	return readl(vpu_dev->regs_base + off);
++	return mali_vpu_session_wait_pending(sess);
  }
  
-+static inline void mali_vpu_write_reg(struct mali_vpu_dev *vpu_dev,
-+				      u32 off, u32 val)
-+{
-+	writel(val, vpu_dev->regs_base + off);
+ static void mali_vpu_session_fw_bin_ready(struct mali_vpu_fw_bin *vpu_fw_bin,
+@@ -313,8 +565,27 @@ static void mali_vpu_session_fw_bin_ready(struct mali_vpu_fw_bin *vpu_fw_bin,
+ 
+ 	sess->fw_bin_state = MALI_VPU_SESSION_FW_BIN_READY;
+ 
++	/*
++	 * A synchronous callback leaves startup to session preparation.
++	 * A delayed callback completes startup itself.
++	 */
++	if (!same_thread && mali_vpu_session_can_stream(sess)) {
++		ret = mali_vpu_session_fw_init(sess);
++		if (ret) {
++			dev_err(sess->vpu_dev->dev,
++				"failed to start streaming: %d\n", ret);
++			sess->fw_bin_state = MALI_VPU_SESSION_FW_BIN_UNINITIALIZED;
++			goto err_fw_cleanup;
++		}
++	}
++
+ 	goto out_complete;
+ 
++err_fw_cleanup:
++	mali_vpu_fw_cleanup(&sess->fw);
++	sess->fw_state = MALI_VPU_FW_STATE_STOPPED;
++	sess->fw_requested_state = MALI_VPU_FW_STATE_STOPPED;
++
+ err_cache_put:
+ 	mali_vpu_fw_cache_put(vpu_fw_bin);
+ 
+@@ -411,5 +682,7 @@ void mali_vpu_session_irq(struct mali_vpu_session *sess)
+ 	} while (ret >= 0);
+ 
+ unlock_mutex:
++	wake_up(&sess->fw_waitq);
++
+ 	mutex_unlock(&sess->lock);
+ }
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+index 4043c447f9e15..5455731ecf598 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+@@ -47,6 +47,11 @@ struct mali_vpu_port {
+  * construct the firmware address space before making the binary READY. The
+  * session retains its binary reference until cleanup.
+  *
++ * A synchronous callback leaves firmware startup to session preparation.
++ * An asynchronous callback starts firmware if the required ports still request
++ * streaming: OUTPUT for a decoder, both ports for an encoder.
++ * Binary READY and firmware RUNNING are separate states.
++ *
+  * Session cleanup waits for an in-flight callback before releasing the
+  * session-owned binary reference and callback event. On timeout, it cancels
+  * the pending cache waiter or waits for an already claimed callback.
+@@ -74,7 +79,8 @@ enum mali_vpu_session_fw_bin_state {
+  *           both are needed.
+  * @lock: Protects session state, including formats, shared with firmware
+  *        IRQ work and the control handler. G_FMT and TRY_FMT acquire it
+- *        explicitly.
++ *        explicitly. Firmware response waits release it so the IRQ worker
++ *        can process replies.
+  * @min_buffers_required: Latest CAPTURE buffer minimum, protected by
+  *                        @lock.
+  * @ctrl_handler: V4L2 control handler bound to this session.
+@@ -85,7 +91,9 @@ enum mali_vpu_session_fw_bin_state {
+  * @fw_event: Firmware binary load event callback structure for this session.
+  * @fw_bin_state: Session firmware binary status.
+  * @fw_load_done: Completion used to synchronize teardown with an in-flight firmware load.
++ * @fw_waitq: Wait queue used while waiting for firmware responses.
+  * @fw_state: Last state confirmed by the firmware.
++ * @fw_requested_state: Last firmware state requested by the driver.
+  * @sched_sess: Scheduler state used to map this session to an LSID.
+  * @ncores: Number of cores assigned to this session by scheduler.
+  */
+@@ -110,7 +118,9 @@ struct mali_vpu_session {
+ 	struct mali_vpu_fw_event		*fw_event;
+ 	enum mali_vpu_session_fw_bin_state	fw_bin_state;
+ 	struct completion			fw_load_done;
++	wait_queue_head_t			fw_waitq;
+ 	enum mali_vpu_fw_state			fw_state;
++	enum mali_vpu_fw_state			fw_requested_state;
+ 
+ 	struct mali_vpu_sched_session	sched_sess;
+ 	u32				ncores;
+@@ -119,6 +129,9 @@ struct mali_vpu_session {
+ int mali_vpu_session_init(struct mali_vpu_session *sess);
+ int mali_vpu_session_cleanup(struct mali_vpu_session *sess);
+ int mali_vpu_session_request_fw_load(struct mali_vpu_session *sess);
++int mali_vpu_session_prepare_streaming(struct mali_vpu_session *sess,
++				       enum v4l2_buf_type type);
++int mali_vpu_session_streamoff(struct mali_vpu_session *sess, enum v4l2_buf_type type);
+ void mali_vpu_session_irq(struct mali_vpu_session *sess);
+ 
+ static inline struct mali_vpu_session *mali_vpu_get_session(struct file *filp)
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
+index fcc9df50a12b2..f69de33da799d 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
+@@ -376,4 +376,6 @@ const struct v4l2_ioctl_ops mali_vpu_ioctl_ops_dec = {
+ 	.vidioc_enum_framesizes		= mali_vpu_enum_framesizes,
+ 	.vidioc_subscribe_event		= mali_vpu_subscribe_event,
+ 	.vidioc_unsubscribe_event	= v4l2_event_unsubscribe,
++	.vidioc_streamon		= v4l2_m2m_ioctl_streamon,
++	.vidioc_streamoff		= v4l2_m2m_ioctl_streamoff,
+ };
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+index ae77fe68a50a1..252fb351aa4e7 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+@@ -66,8 +66,6 @@ static void mali_vpu_vb2_buffer_queue(struct vb2_buffer *vb2_buf)
+ static int mali_vpu_vb2_prepare_streaming(struct vb2_queue *q)
+ {
+ 	struct mali_vpu_session *sess = vb2_get_drv_priv(q);
+-	struct mali_vpu_port *port = V4L2_TYPE_IS_OUTPUT(q->type) ?
+-					&sess->src_port : &sess->dst_port;
+ 	int ret;
+ 
+ 	lockdep_assert_held(&sess->vq_lock);
+@@ -79,19 +77,55 @@ static int mali_vpu_vb2_prepare_streaming(struct vb2_queue *q)
+ 			return ret;
+ 	}
+ 
+-	port->stream_requested = true;
++	return mali_vpu_session_prepare_streaming(sess, q->type);
 +}
 +
- #endif /* __MALI_VPU_REGISTERS_H__ */
++static int mali_vpu_vb2_start_streaming(struct vb2_queue *q,
++					unsigned int count __always_unused)
++{
++	struct mali_vpu_session *sess = vb2_get_drv_priv(q);
++
++	v4l2_m2m_update_start_streaming_state(sess->m2m_ctx, q);
+ 	return 0;
+ }
+ 
++static void mali_vpu_vb2_stop_streaming(struct vb2_queue *q)
++{
++	struct mali_vpu_session *sess = vb2_get_drv_priv(q);
++	struct vb2_v4l2_buffer *v4l2_buf;
++	int ret;
++
++	guard(mutex)(&sess->lock);
++
++	ret = mali_vpu_session_streamoff(sess, q->type);
++	if (ret)
++		dev_warn(sess->vpu_dev->dev, "failed to stop streaming: %d\n", ret);
++
++	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
++		while ((v4l2_buf = v4l2_m2m_src_buf_remove(sess->m2m_ctx)))
++			v4l2_m2m_buf_done(v4l2_buf, VB2_BUF_STATE_ERROR);
++	} else {
++		while ((v4l2_buf = v4l2_m2m_dst_buf_remove(sess->m2m_ctx)))
++			v4l2_m2m_buf_done(v4l2_buf, VB2_BUF_STATE_ERROR);
++	}
++
++	v4l2_m2m_update_stop_streaming_state(sess->m2m_ctx, q);
++}
++
+ static void mali_vpu_vb2_unprepare_streaming(struct vb2_queue *q)
+ {
+ 	struct mali_vpu_session *sess = vb2_get_drv_priv(q);
+-	struct mali_vpu_port *port = V4L2_TYPE_IS_OUTPUT(q->type) ?
+-					&sess->src_port : &sess->dst_port;
++	int ret;
+ 
+ 	guard(mutex)(&sess->lock);
+ 
+-	port->stream_requested = false;
++	ret = mali_vpu_session_streamoff(sess, q->type);
++	if (ret)
++		dev_warn(sess->vpu_dev->dev,
++			 "failed to unprepare streaming: %d\n", ret);
++
++	if (!vb2_start_streaming_called(q))
++		v4l2_m2m_update_stop_streaming_state(sess->m2m_ctx, q);
+ }
+ 
+ static const struct vb2_ops mali_vpu_vb2_ops = {
+@@ -101,6 +135,8 @@ static const struct vb2_ops mali_vpu_vb2_ops = {
+ 	.buf_prepare		= mali_vpu_vb2_buffer_prepare,
+ 	.buf_queue		= mali_vpu_vb2_buffer_queue,
+ 	.prepare_streaming	= mali_vpu_vb2_prepare_streaming,
++	.start_streaming	= mali_vpu_vb2_start_streaming,
++	.stop_streaming		= mali_vpu_vb2_stop_streaming,
+ 	.unprepare_streaming	= mali_vpu_vb2_unprepare_streaming,
+ };
+ 
 -- 
 2.43.0
 
