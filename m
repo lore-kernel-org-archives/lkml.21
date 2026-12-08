@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756840;
-	b=YrC6AThdwzfioqMhZLo246GrwmdDWsjZh0q4HFMPTUqenrv2Q3jU4Re7G6AtJ3zTOLK3
-	 A5RaovaLR68JmNC4ez6wALWSgtrTjopfU4qYsbT4p/Dn+zSkHnx1zUNwOfm1guOwYj8Wi
-	 p92QPJEhOm4T+IjtOcqnuPCccbptgdVKD9WZLAM4xG7zSF5CvqOeiQpRU65k+r4WUaoOy
-	 ZS1XJnllWAnqOOgpxcZGZVUuqciCcPB3sSQ6Ak1O6NpF8vACeUkt/oOlvjdsGiDfvZmjS
-	 mRtbrwu9TlGemY1RltfyXFDgpPVC45k5KhTuMoOE6H9tCa1CLQBFXCqu2CS+HzMlA5Q==
+	t=1796756836;
+	b=24y7zylu5iiHJr1AvKaTJShShKRX43ENpYtdSQFKdp1YMiAanHuLPCSfsM5HesZiWFOh
+	 vCyE7lcRe2J6IWYTqGdqhVAOr5GGVF0MCcCaKdsB/NKxnjoRPeHuoUc8ftJ80HcM43mtb
+	 MlfEMQUJF/NZ2dRDuzCRC7vJwIIoWlXQqukl0k6b+GgfPcytcPkGMPDmvovDf7pPJq15E
+	 EY6nNlI+H6szehJV8btlsPYFOCS1LVlR33+9jKT83csJSjRvYdbcu3tjQOFlu7sEFDbNx
+	 nqoTZLmFzXy7+gsHsbgw/3R1eo5cfZT0dKzBRyHiq7SaYpindvNaV77fFRlZLnQm9ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756836;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=hMlTygbPRnuY3c9YD7m1vWMMPZGu5oOBMMG49Yfwdsw=;
-	b=Tq4ZutVBvnzwZLAk3ZncV0ofHnz9ssEgK896wJPeWd8/MfRXQKDbOAWv04qCecjUEPxM
-	 SPt4wjnvuRiGtK9rAvSaeqIbyPJBZuSKxRS+HrB0SiLTBgumtiBXdLlxvm1ArI4OUzbp0
-	 pXDDDLdPlZcS8W3QQJryD2RWahvFTB6Ns40Ky2e2HcYcS75GffJJE1QvegOyqrLRcgsX/
-	 yDdkJL2aaKfarU91d9kyCzDXBpza+whXjDk7ZCAP82zeESIDHG6eWN4WxVToHOOkLBO3l
-	 p0p+pMKpDZ/P7nq2yFtxp4DmNZ7S5Xs0Fu75qCVgxy7Wk2litZExtUtkDbiGolzkO3w==
+	 Content-Transfer-Encoding;
+	bh=EqQOrrgVosQ8VkU5mKjG5aVrBxR7aF/ftphDXWoNeUk=;
+	b=HnOANwNBQBa+MEV9nuKSyGCfAWElBaSYiLeZ7OTUQz8A6aYEyfiE7kY3sIkrjmdxEWgG
+	 E3QzryPAnehcnMtNuZGotZkKRAUzfkuWZtvcmnJ6y8EXzSOXGCMg55KbhcVnrCqK1Lx7C
+	 +bKqczuEpNZSSb6a0fBHc7qmfOLs6nshWyfVNTYLqRdId91JtcD+KxoVwuudE9wUOAFoB
+	 XgP6eLDlHrUoqGd1rOGF/ycpUaTOdfcEIEk6H63XIKtyTH2L2N7l9s7mS/l+fLP44/RgO
+	 ZjCuFQkhfaE5J2dSyjpc/SErTQhp7mrZW+lQCqTKq5llshD97fvlC4c9Iz5apoE2QJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLRfewrA;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4Z2jDhn;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A8560A2601
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:07:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A8560A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1054C606A691
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:07:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1054C606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLRfewrA
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so163762a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:07:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4Z2jDhn
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c52748f6330so9727666b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:07:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796756838; x=1797361638; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hMlTygbPRnuY3c9YD7m1vWMMPZGu5oOBMMG49Yfwdsw=;
-        b=LLRfewrAy5ha9m7Ql3O9/Lc92+/SWHvCWTJVNxY0BN0wUI9nmbMTMTnbnDKbsAkSbH
-         rNYK2ygMnjoUofjpMRRlu2qFLTkvmy8uak5ISRVbug16CE/fjTumeXsTEJjw+QR0r4on
-         tCfgmuzBK4VwOOHVj9QncgL7vApaxzxxYl1ozaRvSZBXCVxaD5jOE1ycd5HOX4eFr0tk
-         rMMHiZWJRvnCQWvngZj2Qn9BZ++DWZVCLpbiJUj0QO0h+dFQCuEXdADsaHos4Q+QlXZH
-         TZqRNik5BLf1RHfVK7fZGl7nzb7nh6zvjILO1kKNOKK0Z6rmDGNz8HYxeMgiHmFAjCpZ
-         h/vw==
+        d=gmail.com; s=20260707; t=1796756834; x=1797361634; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EqQOrrgVosQ8VkU5mKjG5aVrBxR7aF/ftphDXWoNeUk=;
+        b=r4Z2jDhnzsWRaIee9rxLSblAocwCLj+Z+81xZBcRLPQXZQjWYbJLQM/TQ0ZpZsYtYR
+         dh025ogEQD47gC5L/n1JMlv1vBjsnBkyNWEAO47FYPi9YARoz+M7zopAatLa3byM2y14
+         SDhQlXsnqY7UHc/aTVmFDhFrcO+NlZLXsMhgSVnD9Lr0XnechkP+Zyz5CIxF0lTZNUtO
+         2qgWMeP4YNKRcpzjtkJlXJuR4PHl1k0k4ZKnLg4X6UcEj4vPQjEv8IAk32ftmPm6hVIv
+         tTeMgpJHs37msDC17PghccxV5YhD1ADSZcaNYCRclXyKsvvS5oWZDRni3KnL8jJvbkbp
+         NkxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796756838; x=1797361638;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hMlTygbPRnuY3c9YD7m1vWMMPZGu5oOBMMG49Yfwdsw=;
-        b=lo0COsw9l48LJWH8xbG4hM28wfcZyTRImI1UmbrRmymRrV32kp+zjuaO3Ou9vrQVql
-         Pq5oCFi+75n9EBVWQ4lm7Z4Lgtw9GI8GjWD6KA0E7znUE4o0ffjMWygRLmLQ/JhgAXjA
-         H0k5Qh1Mr1Yv0F3MBcYbTSh1o87A6XxYO7W9/9ayZ8VM9Rxuhtap/oWuWTxhjQWBZwCJ
-         ABV0z8rnlRsAxHzhewmHSvDyKq11tUGvWOTjwP33JYvPP712NtWYCRACw4HvqUemLzy5
-         JCZDpD9a/Zj95MUCSHxkrWrZFOwhtouRi9p2oj7LJt2IiWIbbF/mW9ltuRbnJPvTNeKJ
-         tSxg==
-X-Gm-Message-State: AB4q+uGgFtUdamUF4WucJqIXXG+5GucMQdud/Nb2pZy4c9N1445gvQ36
-	hsuu5rOqzSdcbGVqtPUJBbwzdYJFgtzXFpVJrr69F1ShPPU3NPOyYgxd
-X-Gm-Gg: AZFdTZfu4+4JOp3ZDydwzkWU321fbttWaitOfdf+VaPVAjt4Y7D8rovt1quEYkGu4D/
-	P9Wd8BD7OFNhIkryVZxS1g2T343Ietb2vq5ev90r73GHD7HvbJvWT6V+9boLyRGyJrZun+V5p07
-	QsVJDQgDcIWzgL1+eSR6hJ0VZUn6Gw0MhDZBRVYASG0ji9BwADXu8Z5bMk75bFdW8VL4Z6acxrx
-	I+jkqZgcgU8lVIWC/+0TDKmBYIsVZer5/FitbZbVnVGXymxFgVLBwANTYTZ/nJdHdmdCuutkPDm
-	fD/LroCjfZDedOo4aUQhdxbPO3zN9LFi7TyE+QDlyVO64UHFl8wQzgcyjY1RGqbNohZneK4oYaQ
-	VFYI8Gj3gacXIuyP2t9hy7jtfqJrb4TI3+oyws1duwSi3DtztnDmYDC232a7dMWIQgHqDG6fu2g
-	baX72n9whYh8yCvxrWIbRs7zmp1Gnf60tpPgGTN44nHwmhVJ3UYiwWyd5Dsmh0bVpfy0QEu1Ufd
-	dAQiBu5s3RnmhMw7hdSGJdumQjB8Ggtlc7kF4n9CoEjdoU9wG4ZKW6b0pYK1TlgT2nLY09IkQeQ
-	lajToqt+qP76nQbJlckAnT6lLf8J2qPkf6W7OmZn5Gn8nLGhIS4sms65ZnladsKrWBc/G0pGlj5
-	RyF35DVN60g==
-X-Received: by 2002:a05:6402:4598:b0:6bd:817d:a840 with SMTP id 4fb4d7f45d1cf-6be65df1669mr60040a12.22.1796756838258;
-        Tue, 08 Dec 2026 11:07:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796756834; x=1797361634;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EqQOrrgVosQ8VkU5mKjG5aVrBxR7aF/ftphDXWoNeUk=;
+        b=AXnugx0M7D5+B6r1WXw3Ct2KCtGktdhl42z9REcao9J1J+9Csusw4JPnpA4seTmyUM
+         jMjlL4jkHWgJnBiAhyeJMu/g8qxqSz4Vg/t/jtaxpDYhXvWlUebHnAJIApRhZmGuqRr/
+         +7VTN/5iZjiVOMVouLUIDwRgTyUGmh0z8nsLe+foqeIOCnuFYNWrIl4dtOeIEVEPNmIe
+         WY2h2TbaRVzbYs2URyBX+GyOlxqkbW/JUchZmK1loxkQjD2ydeuhm7zkOrqk7j09n+7q
+         Jex9RXmV/ojT8PbgBFC4XwgFc6exzeaeIzljCaeWgN5wOjn6hIX4j1q3pzvPDR0gH0pQ
+         r8iA==
+X-Gm-Message-State: APuU4Z9gNRP6ydT+HMjKeKrqlbAeNPi0itQsJt+8OKLkwMSTKdSkTYFb
+	TZznIycAaOUhtPk12869v7OD7Zv2ZXKydIoX+Vs4txu0O+71HwA2Y/Px
+X-Gm-Gg: AZFdTZe138mezerEF53cVql4l8hB7RotbUQjZ5otidtt1zEBYVKJ6P10OGaptxDfHEU
+	LBAPztoYcfewSujmZ/jYWlYeufF6PPwlz/DrFOykWZUfobj1sfNoLskqx8ESiXoFuvySI11p28i
+	oz50dcnnYM3X4sedB/5ZannpFxRaQmnHLCJGs1uE8DzfKy5tn1xSk20rYLOiw5mJhByZLBK0XQ8
+	n4OXfIoiev2wYRQB4GdyUZIgLVewyhQjkFutrbhLshHyVG0YaSWzfHKq6dRQMQwJBwPfyo4Ur92
+	VnCVnoqqvxHA1Pnc4wmI2uOqhiOmoLDsNte/eUGgmYVwqTED1Rku6+wsLW3H1tBHANH+cRvANmh
+	VMgaEntZ2LTWz8Up9Q0dTY8c5r0pXNQf6KoFM5Dnb6K2/D5TAjTzpfWf7NdNiBfv7EsxW7aw6uq
+	NitlE4yIlMSCd4SWmThdNXV7DNMb93+fmfbUEdmKAde1e3Z7/op9tVabeZVlo0vR44b42dvfngA
+	frJV/MIYgqRRPwW7qJ1xPjdLEJDIt05EQ1NjlO6vxp/JUjRJvmaeUJxg8ufOzdIUnVOJiR+nFrY
+	LrLv5ErlP5weytQnnLjAbVJITtZQFU5pTxJaKYKCGkjn5HFXvTHZH/sTH2uKBlK3NisGrx7+YL0
+	bxQSRZlFlAg==
+X-Received: by 2002:a17:906:ef02:b0:c52:6623:b565 with SMTP id a640c23a62f3a-c55962ad5e9mr39647366b.49.1796756834196;
+        Tue, 08 Dec 2026 11:07:14 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm3514266b.87.2026.12.08.11.07.17
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm3514266b.87.2026.12.08.11.07.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:07:17 -0800 (PST)
+        Tue, 08 Dec 2026 11:07:13 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Thierry Reding <thierry.reding@kernel.org>,
@@ -93,9 +92,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-staging@lists.linux.dev
-Subject: [PATCH v3 07/16] media: tegra-video: vi: Match fourcc against channel format bitmap
-Date: Tue,  8 Dec 2026 21:06:36 +0200
-Message-ID: <20261208190645.69219-8-clamor95@gmail.com>
+Subject: [PATCH v3 04/16] media: tegra-video: vi: Drop subdevice passthrough ioctls
+Date: Tue,  8 Dec 2026 21:06:33 +0200
+Message-ID: <20261208190645.69219-5-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208190645.69219-1-clamor95@gmail.com>
 References: <20261208190645.69219-1-clamor95@gmail.com>
@@ -108,93 +107,338 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jonas Schwöbel <jonasschwoebel@yahoo.de>
+Drop V4L2 video device ioctl callbacks in tegra_channel_ioctl_ops that
+simply proxy stream parameters, frame intervals, selection, EDID, or DV
+timings to the remote source subdevice, as part of moving the driver to a
+media-controller pipeline model.
 
-Update tegra_get_format_by_fourcc() to accept a struct tegra_vi_channel
-pointer and match fourcc values against the channel's TPG or subdevice
-format bitmap, updating callers in vi.c accordingly.
-
-This is required because VI supports different media bus formats with the
-same pixel format, so only the first matching instance would be returned
-without checking whether the index is among the supported formats.
-
-Co-developed-by: Svyatoslav Ryhel <clamor95@gmail.com>
-Signed-off-by: Jonas Schwöbel <jonasschwoebel@yahoo.de>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../media/platform/nvidia/tegra-video/vi.c    | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ .../media/platform/nvidia/tegra-video/vi.c    | 269 +-----------------
+ 1 file changed, 1 insertion(+), 268 deletions(-)
 
 diff --git a/drivers/media/platform/nvidia/tegra-video/vi.c b/drivers/media/platform/nvidia/tegra-video/vi.c
-index 1abb05518c536..ec4729ff3159a 100644
+index 1df4700ab35d6..af66002541f0c 100644
 --- a/drivers/media/platform/nvidia/tegra-video/vi.c
 +++ b/drivers/media/platform/nvidia/tegra-video/vi.c
-@@ -88,16 +88,24 @@ static u32 tegra_get_format_fourcc_by_idx(struct tegra_vi *vi,
+@@ -308,26 +308,6 @@ static int tegra_channel_querycap(struct file *file, void *fh,
+ 	return 0;
  }
  
- static const struct tegra_video_format *
--tegra_get_format_by_fourcc(struct tegra_vi *vi, u32 fourcc)
-+tegra_get_format_by_fourcc(struct tegra_vi_channel *chan, u32 fourcc)
+-static int tegra_channel_g_parm(struct file *file, void *fh,
+-				struct v4l2_streamparm *a)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	return v4l2_g_parm_cap(&chan->video, subdev, a);
+-}
+-
+-static int tegra_channel_s_parm(struct file *file, void *fh,
+-				struct v4l2_streamparm *a)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	return v4l2_s_parm_cap(&chan->video, subdev, a);
+-}
+-
+ static int tegra_channel_enum_framesizes(struct file *file, void *fh,
+ 					 struct v4l2_frmsizeenum *sizes)
  {
-+	unsigned long *fmts_bitmap = chan->tpg_fmts_bitmap;
-+	struct tegra_vi *vi = chan->vi;
- 	unsigned int i;
- 
--	for (i = 0; i < vi->soc->nformats; ++i) {
-+	if (!IS_ENABLED(CONFIG_VIDEO_TEGRA_TPG))
-+		fmts_bitmap = chan->fmts_bitmap;
-+
-+	for (i = 0; i < vi->soc->nformats; ++i)
- 		if (vi->soc->video_formats[i].fourcc == fourcc)
--			return &vi->soc->video_formats[i];
--	}
-+			if (test_bit(i, fmts_bitmap))
-+				break;
- 
--	return NULL;
-+	if (i >= vi->soc->nformats)
-+		return NULL;
-+
-+	return &vi->soc->video_formats[i];
+@@ -358,38 +338,6 @@ static int tegra_channel_enum_framesizes(struct file *file, void *fh,
+ 	return 0;
  }
  
- /*
-@@ -320,7 +328,7 @@ static int tegra_channel_enum_framesizes(struct file *file, void *fh,
- 		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
- 	};
+-static int tegra_channel_enum_frameintervals(struct file *file, void *fh,
+-					     struct v4l2_frmivalenum *ivals)
+-{
+-	int ret;
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-	const struct tegra_video_format *fmtinfo;
+-	struct v4l2_subdev_frame_interval_enum fie = {
+-		.index = ivals->index,
+-		.width = ivals->width,
+-		.height = ivals->height,
+-		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
+-	};
+-
+-	fmtinfo = tegra_get_format_by_fourcc(chan->vi, ivals->pixel_format);
+-	if (!fmtinfo)
+-		return -EINVAL;
+-
+-	fie.code = fmtinfo->code;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	ret = v4l2_subdev_call(subdev, pad, enum_frame_interval, NULL, &fie);
+-	if (ret)
+-		return ret;
+-
+-	ivals->type = V4L2_FRMIVAL_TYPE_DISCRETE;
+-	ivals->discrete.numerator = fie.interval.numerator;
+-	ivals->discrete.denominator = fie.interval.denominator;
+-
+-	return 0;
+-}
+-
+ static int tegra_channel_enum_format(struct file *file, void *fh,
+ 				     struct v4l2_fmtdesc *f)
+ {
+@@ -601,203 +549,6 @@ tegra_channel_subscribe_event(struct v4l2_fh *fh,
+ 	return v4l2_ctrl_subscribe_event(fh, sub);
+ }
  
--	fmtinfo = tegra_get_format_by_fourcc(chan->vi, sizes->pixel_format);
-+	fmtinfo = tegra_get_format_by_fourcc(chan, sizes->pixel_format);
- 	if (!fmtinfo)
+-static int tegra_channel_g_selection(struct file *file, void *priv,
+-				     struct v4l2_selection *sel)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-	struct v4l2_subdev_format fmt = {
+-		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
+-	};
+-	struct v4l2_subdev_selection sdsel = {
+-		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
+-		.target = sel->target,
+-	};
+-	int ret;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, get_selection))
+-		return -ENOTTY;
+-
+-	if (sel->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
+-		return -EINVAL;
+-	/*
+-	 * Try the get selection operation and fallback to get format if not
+-	 * implemented.
+-	 */
+-	ret = v4l2_subdev_call(subdev, pad, get_selection, NULL, NULL, &sdsel);
+-	if (!ret)
+-		sel->r = sdsel.r;
+-	if (ret != -ENOIOCTLCMD)
+-		return ret;
+-
+-	ret = v4l2_subdev_call(subdev, pad, get_fmt, NULL, &fmt);
+-	if (ret < 0)
+-		return ret;
+-
+-	sel->r.left = 0;
+-	sel->r.top = 0;
+-	sel->r.width = fmt.format.width;
+-	sel->r.height = fmt.format.height;
+-
+-	return 0;
+-}
+-
+-static int tegra_channel_s_selection(struct file *file, void *fh,
+-				     struct v4l2_selection *sel)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-	int ret;
+-	struct v4l2_subdev_selection sdsel = {
+-		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
+-		.target = sel->target,
+-		.flags = sel->flags,
+-		.r = sel->r,
+-	};
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, set_selection))
+-		return -ENOTTY;
+-
+-	if (sel->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
+-		return -EINVAL;
+-
+-	if (vb2_is_busy(&chan->queue))
+-		return -EBUSY;
+-
+-	ret = v4l2_subdev_call(subdev, pad, set_selection, NULL, NULL, &sdsel);
+-	if (!ret) {
+-		sel->r = sdsel.r;
+-		/*
+-		 * Subdev active format resolution may have changed during
+-		 * set selection operation. So, update channel format to
+-		 * the sub-device active format.
+-		 */
+-		return tegra_channel_set_subdev_active_fmt(chan);
+-	}
+-
+-	return ret;
+-}
+-
+-static int tegra_channel_g_edid(struct file *file, void *fh,
+-				struct v4l2_edid *edid)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, get_edid))
+-		return -ENOTTY;
+-
+-	return v4l2_subdev_call(subdev, pad, get_edid, edid);
+-}
+-
+-static int tegra_channel_s_edid(struct file *file, void *fh,
+-				struct v4l2_edid *edid)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, set_edid))
+-		return -ENOTTY;
+-
+-	return v4l2_subdev_call(subdev, pad, set_edid, edid);
+-}
+-
+-static int tegra_channel_g_dv_timings(struct file *file, void *fh,
+-				      struct v4l2_dv_timings *timings)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, g_dv_timings))
+-		return -ENOTTY;
+-
+-	return v4l2_device_call_until_err(chan->video.v4l2_dev, 0,
+-					  pad, g_dv_timings, 0, timings);
+-}
+-
+-static int tegra_channel_s_dv_timings(struct file *file, void *fh,
+-				      struct v4l2_dv_timings *timings)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-	struct v4l2_bt_timings *bt = &timings->bt;
+-	struct v4l2_dv_timings curr_timings;
+-	int ret;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, s_dv_timings))
+-		return -ENOTTY;
+-
+-	ret = tegra_channel_g_dv_timings(file, fh, &curr_timings);
+-	if (ret)
+-		return ret;
+-
+-	if (v4l2_match_dv_timings(timings, &curr_timings, 0, false))
+-		return 0;
+-
+-	if (vb2_is_busy(&chan->queue))
+-		return -EBUSY;
+-
+-	ret = v4l2_device_call_until_err(chan->video.v4l2_dev, 0,
+-					 pad, s_dv_timings, 0, timings);
+-	if (ret)
+-		return ret;
+-
+-	chan->format.width = bt->width;
+-	chan->format.height = bt->height;
+-	chan->format.bytesperline = bt->width * chan->fmtinfo->bpp;
+-	chan->format.sizeimage = chan->format.bytesperline * bt->height;
+-	chan->vi->ops->vi_fmt_align(&chan->format, chan->fmtinfo->bpp);
+-	tegra_channel_update_gangports(chan);
+-
+-	return 0;
+-}
+-
+-static int tegra_channel_query_dv_timings(struct file *file, void *fh,
+-					  struct v4l2_dv_timings *timings)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, query_dv_timings))
+-		return -ENOTTY;
+-
+-	return v4l2_device_call_until_err(chan->video.v4l2_dev, 0,
+-					  pad, query_dv_timings, 0, timings);
+-}
+-
+-static int tegra_channel_enum_dv_timings(struct file *file, void *fh,
+-					 struct v4l2_enum_dv_timings *timings)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, enum_dv_timings))
+-		return -ENOTTY;
+-
+-	return v4l2_subdev_call(subdev, pad, enum_dv_timings, timings);
+-}
+-
+-static int tegra_channel_dv_timings_cap(struct file *file, void *fh,
+-					struct v4l2_dv_timings_cap *cap)
+-{
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	if (!v4l2_subdev_has_op(subdev, pad, dv_timings_cap))
+-		return -ENOTTY;
+-
+-	return v4l2_subdev_call(subdev, pad, dv_timings_cap, cap);
+-}
+-
+ static int tegra_channel_log_status(struct file *file, void *fh)
+ {
+ 	struct tegra_vi_channel *chan = video_drvdata(file);
+@@ -810,17 +561,11 @@ static int tegra_channel_log_status(struct file *file, void *fh)
+ static int tegra_channel_enum_input(struct file *file, void *fh,
+ 				    struct v4l2_input *inp)
+ {
+-	struct tegra_vi_channel *chan = video_drvdata(file);
+-	struct v4l2_subdev *subdev;
+-
+ 	if (inp->index)
  		return -EINVAL;
  
-@@ -403,12 +411,11 @@ static int __tegra_channel_try_format(struct tegra_vi_channel *chan,
- 	 * Retrieve the format information and if requested format isn't
- 	 * supported, keep the current format.
- 	 */
--	fmtinfo = tegra_get_format_by_fourcc(chan->vi, pix->pixelformat);
-+	fmtinfo = tegra_get_format_by_fourcc(chan, pix->pixelformat);
- 	if (!fmtinfo) {
- 		pix->pixelformat = chan->format.pixelformat;
- 		pix->colorspace = chan->format.colorspace;
--		fmtinfo = tegra_get_format_by_fourcc(chan->vi,
--						     pix->pixelformat);
-+		fmtinfo = tegra_get_format_by_fourcc(chan, pix->pixelformat);
- 	}
+ 	inp->type = V4L2_INPUT_TYPE_CAMERA;
+-	subdev = tegra_channel_get_remote_source_subdev(chan);
+-	strscpy(inp->name, subdev->name, sizeof(inp->name));
+-	if (v4l2_subdev_has_op(subdev, pad, dv_timings_cap))
+-		inp->capabilities = V4L2_IN_CAP_DV_TIMINGS;
++	strscpy(inp->name, "Camera", sizeof(inp->name));
  
- 	pix->field = V4L2_FIELD_NONE;
-@@ -485,7 +492,7 @@ static int tegra_channel_set_format(struct file *file, void *fh,
- 	if (ret)
- 		return ret;
+ 	return 0;
+ }
+@@ -844,10 +589,7 @@ static int tegra_channel_s_input(struct file *file, void *priv,
  
--	fmtinfo = tegra_get_format_by_fourcc(chan->vi, pix->pixelformat);
-+	fmtinfo = tegra_get_format_by_fourcc(chan, pix->pixelformat);
+ static const struct v4l2_ioctl_ops tegra_channel_ioctl_ops = {
+ 	.vidioc_querycap		= tegra_channel_querycap,
+-	.vidioc_g_parm			= tegra_channel_g_parm,
+-	.vidioc_s_parm			= tegra_channel_s_parm,
+ 	.vidioc_enum_framesizes		= tegra_channel_enum_framesizes,
+-	.vidioc_enum_frameintervals	= tegra_channel_enum_frameintervals,
+ 	.vidioc_enum_fmt_vid_cap	= tegra_channel_enum_format,
+ 	.vidioc_g_fmt_vid_cap		= tegra_channel_get_format,
+ 	.vidioc_s_fmt_vid_cap		= tegra_channel_set_format,
+@@ -866,15 +608,6 @@ static const struct v4l2_ioctl_ops tegra_channel_ioctl_ops = {
+ 	.vidioc_streamoff		= vb2_ioctl_streamoff,
+ 	.vidioc_subscribe_event		= tegra_channel_subscribe_event,
+ 	.vidioc_unsubscribe_event	= v4l2_event_unsubscribe,
+-	.vidioc_g_selection		= tegra_channel_g_selection,
+-	.vidioc_s_selection		= tegra_channel_s_selection,
+-	.vidioc_g_edid			= tegra_channel_g_edid,
+-	.vidioc_s_edid			= tegra_channel_s_edid,
+-	.vidioc_g_dv_timings		= tegra_channel_g_dv_timings,
+-	.vidioc_s_dv_timings		= tegra_channel_s_dv_timings,
+-	.vidioc_query_dv_timings	= tegra_channel_query_dv_timings,
+-	.vidioc_enum_dv_timings		= tegra_channel_enum_dv_timings,
+-	.vidioc_dv_timings_cap		= tegra_channel_dv_timings_cap,
+ 	.vidioc_log_status		= tegra_channel_log_status,
+ };
  
- 	fmt.pad = 0;
- 	v4l2_fill_mbus_format(&fmt.format, pix, fmtinfo->code);
 -- 
 2.53.0
 
