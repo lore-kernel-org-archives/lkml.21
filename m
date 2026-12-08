@@ -1,59 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714607;
-	b=wBgq6FlUz9oMZQYTHTgwGwJkb0pKXrJYs9Dx45gOv3K2+HFTx78bwrpRzLlKXLN1kVrS
-	 xDskT+vgcRnqddeBW1PNfZLDI2m+RxOqStOX4KJTdXnb+sYcPNfL6YZHqaPQdAvqHd/yH
-	 jHXMoymB8GOjgvwERdYJY5H6pxsOtT/jMXo9NtP/Q6HQtKWhLtF0cO7Qvf1f1IkBpkxl1
-	 qWagELBQBq31If0Fm9MuvXqZVF3d1xvmkKEpEW6ohTOpbYHvxk5ZPRk3jvWDpHi995M31
-	 tJFLrUv6QELNe98Vm/ZqzBfD9tapYax1ew/j3agN/3uS4xlUr3kup2Aj3rCRBWUGbig==
+	t=1796714639;
+	b=FrKVliKZh/2qJgQJugW+qg+KXWSnC6PJUph0SXKVe+5LU4027PqpQxEpzoNWgrLR45Wk
+	 Qu9NJPbikCRqaPhGAD3TW5rWzuTurGZssYxZ9YUgBIIit8xfr7txzw5hFZ8h0oLDXZ4d9
+	 vUSitMSnaejDEEiLVFHRu91F2Q/La9pAXtcCu9EQPBQWeRD4YED23r+XyBC+eG3cirBwE
+	 i5FJdC7MwOk6fF80wvwlq6uUpv38nk4Yhva/vgJS4RU19lWVmjQKynT+BzatSDr505zZ3
+	 uL59zqxu4fpMdpmifuoFXwV5N9kkQyiPp7U+vW/lE0jFOwIBycHDa237QBmhJG1s5mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714607;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=600BR/+i2Sp/yZVnjRygI288/ADfqjBbVcG4RvLBCHQ=;
-	b=eD6DAdW74kgRzxuz3WPTXTGgEW/qCOuD96udfdBvy28o49LLF3/wwGOFwAsN/fvFSrt6
-	 UAP+Shpneoz/D6c4gCbDJJIlHkgXT9rEExC4X2aOfrRla3rUDtW1ea4D4oUnLs+Lut4Q6
-	 rg1MLzi9obsi6RTdzSj6ocP1BntiP6otfdwzEQGrxvyH5H/2TIcxff7p/m0NPKOfyfHVr
-	 IafaTR/PFjJa4IjYcq7Oc2LBriPBoFfo7FxQ64BuWP1TXHG859D6kSuSpNL5ukWO03J9O
-	 t3XNorN0VUkSUpXV+o0tVlT5Uuauy4T6HWj/dP1NxBddvVHAsUNu/mMsHhemFivj4Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
+	b=xPr7SInNfkjUpQTkQSAsLfRGl7rbPyYFGP4H2o873S5Wsu7sLXYlEBKerkd3gntO9kMm
+	 6n+qoeX04XDTkHcv/+qB7hrkQUlyUyOch9wjWzKN4xQeeFDsnwBFeHuy/F6j95e9B7th8
+	 VH+74T5C11PvouvlBfRxdTK6unAlzgXARDWFbfO3cTci+te8ZG41vX6oK2PCMIe8ISjMR
+	 Xn1xfqkc//DvFxq+YWnq8Aqv4te6znrr2AMFcwlBrXnNblXaO2nKsybQM4wqhg62vGIj+
+	 MdSiaTHBkk1nHFuR3+dY8dzkQCNkVMLbuoqj6af7s0aKH1Q2as/XDsQAI2Oqwcm80Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5VtR0cq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="Pos/f9vw";
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 939AD606A31D;
-	Tue,  8 Dec 2026 07:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0A2606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:23:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C0A2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5VtR0cq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA9D21F0092B;
-	Tue,  8 Dec 2026 07:23:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796714607;
-	bh=600BR/+i2Sp/yZVnjRygI288/ADfqjBbVcG4RvLBCHQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g5VtR0cqp620sezZy0Z4uhrhy7guv/ToCUY7gnSZ3q82HgeXUIg1ZR9rJSf1kMiov
-	 t/PiefrOYpJNcaXnKQax99AA68HxeXkY/EKianuBNVm9GUOh+JlGULNwI28Od81w9m
-	 lRPWCYrmZSYa5Nuzt9xNFXS+zLhuf8BebUQPl2bY/PwPH3mwqqY5gEWglIq3RIeLPg
-	 EuNrZbW6PPziA82VD24wLWtutY04rG9/Xz2X5M7P8RmEbpx3SqUQXBqIZXrqob42c3
-	 SD621OHlyEt+ZUQ0iHb2kEIZWytSGQyNWvYkPqKYkeoQ3sGda6yA3LU8yuF6ngvdRn
-	 VR3mh2VmXS+qg==
-Date: Mon, 7 Dec 2026 23:23:25 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: Re: [PATCH v5 4/4] perf annotate-data: Cache the per-instruction
- data type resolution
-Message-ID: <axewbbaLf-4FC4lr@google.com>
-References: <20261208042054.31225-1-acme@kernel.org>
- <20261208042054.31225-5-acme@kernel.org>
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Pos/f9vw
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1304755b3so1842323a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:23:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796714638; x=1797319438; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
+        b=Pos/f9vwgZdnCpes6T0ITwBnIdoSi4gDayH8VZ4uq1Of8DJSEyUEvko4MX7oGavbL9
+         mlDBBqGtNAfBgmCTbbNDOz6ndYfjEIcddmtp2ApK144uBzPOcN4i3oF4p3jwkK8PnTOv
+         20VXwkIXl6mKdSU0Hh/sDFPvkB2hFUSwkiggo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796714638; x=1797319438;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
+        b=R4/zWWBqID2jRJyqdjL8jjP6IKigJHcyMkcuM+KyyogA4urgorGYYbDjf3uo3XApQq
+         UBe52eogkvUAlnSDLbmL8NIvV0+koiEGtbkiX/LXREYS2UH4Q2D9YmyZJOpuglpKAmIA
+         ny9UYbJFicgULBBVgrBIiD4c0X6/tO9uD+m6BC9/pDs0nSvWMtm7HykUHWe1g0LltuGh
+         jqSaGmGLAza+eoW8O11o4Y3X7fbaJTPtWhDuPXvTJMi+rz9STe2vCsQlXvM208DWN8Ma
+         t1XlmPevyaWwOJq/o630A5tiiI6rfvUIPhfLhQGGTjkXaYiaPj84WXCxFnUtAG8+goDS
+         TPIA==
+X-Gm-Message-State: APuU4Z9f7nXXnHR9UlZEQIYplf2SVTksaOdEyFpgzabPyEwG213wmO9h
+	y8G4fVwnnzDcXR86i1rGwxctOocdq4+uFrg5ck5Ppy3rSuoEq9k7OAW5wZtYba9XEFA=
+X-Gm-Gg: AZFdTZdCPwmxOyhydBmbny7f3aPhToubkxsHa3/8BNXEA2/tEakIXpvhBotoMHvMsq5
+	82dhcEXD04a/LNEqw5QMHqo7i93iAQJApmPthzNn/cuIGiMQ3ZfnbsEo5kS4b9P92saPR3JKvgx
+	H6NMnVnZh1xTuBresdZOAkH5KdHlPLqZ4lLkTcYHhuXXt40ql/GN0dKibQaI3aXFk/2t6KVTEDd
+	DbPJe0Q0qasxvfSwhWxRRu6+/xIo1hZOFJRFDW5kknFtzaDwlyRsgNNglviD9IpV7z9ZlQ0SUV1
+	9bdatXTlUOabz7XBCU2otFPlQDpfCkzMHeehusZAw8eZYZOX6FERYcAIyeMJt7j5jP03QS5BTES
+	OBRWayqwQXjB+zF+8c7OpSoHCiRTOGCKpdRvg3QI/dV8yrKPXiX6jp9s8t3mNM3N1c4w60uVbBt
+	5+Zdjl0lJj0T6aFsMLaJlAfV8OMMmBZX1M5bZN2pdiqnlU5HKgUA4FfSLXlr+XEzcc7mAXlyd9b
+	R6UN+gfGTsCQ3VI+yBX1WlyFktx+Q0tV5XKdE6oTh2xB19dVNz3OzydCuy8DUAClTEaqmd1+vsP
+	mRmsXjSKfkegw9o9pV71AybrEHtgeWzjEk4JktqH40fLF3WlXw5RqJWx5ns/6s+0KN5qFVsvWJ+
+	DdMGFCHwjiHI1LRMeEwtOAe9w+IkOcd9mbHj6CL+dKhcXLsildCDvc0BGqqV9khmXewPRAWt5T8
+	/BpJCjMa7a9A==
+X-Received: by 2002:a05:6a21:2212:b0:414:254c:866a with SMTP id adf61e73a8af0-41563014d6emr13346682637.73.1796714637636;
+        Mon, 07 Dec 2026 23:23:57 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355c744sm6506198a12.8.2026.12.07.23.23.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 23:23:57 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
+Subject: [PATCH] usb: gadget: configfs: treat UNICODE_MULTI properties as Unicode
+Date: Tue,  8 Dec 2026 12:53:52 +0530
+Message-Id: <20261208072352.3800545-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,50 +94,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208042054.31225-5-acme@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 01:20:54AM -0300, Arnaldo Carvalho de Melo wrote:
-> From: Arnaldo Carvalho de Melo <acme@redhat.com>
-> 
-> Resolving the data type behind a sampled memory operand parses the
-> instruction and then looks for the CU, the CFA, the scopes and the
-> variable in DWARF, all of it a function of the instruction rather than
-> of the sample: a 560k-sample redis capture touches only 3,700 distinct
-> instructions across the redis and kernel DSOs, so the walk is redone for
-> every sample of an instruction.
-> 
-> Memoize the result on (dso, ip): ip is sym->start plus the offset in its
-> disasm line, already dso-relative, and the types it yields live in the
-> dso's type tree, so the key holds a dso reference and every map of that
-> dso shares the entry.  On a capture of six instances of one program that
-> is a fifth of the keys a per-process key needs, with the peak RSS 6 MB
-> below it.  A saved stats delta is replayed on a hit, so that 'perf
-> report --sort cpu,type' and 'perf annotate --data-type --type-stat' come
-> out byte-identical to the uncached build on the multi-process captures,
-> the kernel-only i7 capture and the redis one.
-> 
-> The lookup runs before the debuginfo reload and the disasm scan, so a
-> hit skips them; a final no-memory verdict and the lock-prefix alias are
-> cached at the sample ip so those hits skip them too.  On the redis
-> capture - userspace and kernel samples, perf mem record on i7 - the
-> per-CPU data type report goes from 20.0s to 7.2s and --sort type from
-> 4.8s to 4.0s.  The data type profiling tests pass with and without
-> REFCNT_CHECKING=1.
+ext_prop_data_store() keeps the data_len of a Unicode extended property
+(types 1, 2 and 6) in UTF-16 bytes, twice the stored string plus a NUL,
+and ext_prop_type_store() doubles or halves data_len when the type
+changes between those and the binary types 3, 4 and 5.  Type 7,
+USB_EXT_PROP_UNICODE_MULTI, is accepted but is in neither group: after
+type 1 -> 7 the doubled length stays, and ext_prop_data_show() copies
+that many bytes from a buffer about half that size.  Writing type 3,
+64 bytes of data, type 1 and type 7, then reading data:
 
-I'm curious where this speedup comes from.  What is per-CPU data type
-report exactly?  I thought (dso, ip) is checked only once, so I didn't
-add a cache for the results.  But if you have multiple events and they
-have samples in the same location, then it'd hit.
+  BUG: KASAN: slab-out-of-bounds in ext_prop_data_show+0x81/0xa0
+  Read of size 128 at addr ffff888045abfa00 by task x/9429
+   ext_prop_data_show (drivers/usb/gadget/configfs.c:1339)
+   fill_read_buffer (fs/configfs/file.c:68)
+   configfs_read_iter (fs/configfs/file.c:88)
+   vfs_read (fs/read_write.c:554)
 
-Thanks,
-Namhyung
+Type 7 -> 3 keeps it too, so each 3 -> 1 -> 7 -> 3 cycle doubles
+data_len again: seven cycles on 64 bytes make show() copy 8192 bytes,
+more than the PAGE_SIZE buffer configfs passes to it.  For such a
+binary property fill_ext_prop() copies data_len bytes into the extended
+properties descriptor when the host asks for it (KASAN: read of size
+130 from the 65-byte buffer, in composite_setup()).  Only root can
+write these attributes; any user can read data.
 
-> 
-> Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-> ---
->  tools/perf/util/annotate.c | 337 +++++++++++++++++++++++++++++++++++--
->  tools/perf/util/annotate.h |   1 +
->  tools/perf/util/session.c  |   1 +
->  3 files changed, 327 insertions(+), 12 deletions(-)
+Treat USB_EXT_PROP_UNICODE_MULTI as Unicode in all three functions, as
+FunctionFS already does for its OS descriptors.
+
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested with KASAN on d70570cf8003 (the ext_prop code is the same in
+origin/master and next-20261204): before, 13 of 13 over-long copies
+(1 -> 7, 3 -> 1 -> 7, seven cycles, a 4095-byte value, the descriptor
+via dummy_hcd); after, none of 19: show() returns 64 or 65 bytes and the
+host gets 65.  Unchanged here: a type change still leaves the dwLength
+total (desc->ext_prop_len) as it was.  Reproducer available on request.
+
+ drivers/usb/gadget/configfs.c | 31 ++++++++++++++++---------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+index 568b2a0a6df8..7acadd9c2b8c 100644
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -1283,6 +1283,15 @@ static inline struct usb_os_desc_ext_prop
+ 	return container_of(item, struct usb_os_desc_ext_prop, item);
+ }
+ 
++/* For these types data_len is the UTF-16 length of data, in bytes */
++static bool ext_prop_type_is_unicode(u8 type)
++{
++	return type == USB_EXT_PROP_UNICODE ||
++	       type == USB_EXT_PROP_UNICODE_ENV ||
++	       type == USB_EXT_PROP_UNICODE_LINK ||
++	       type == USB_EXT_PROP_UNICODE_MULTI;
++}
++
+ static ssize_t ext_prop_type_show(struct config_item *item, char *page)
+ {
+ 	return sprintf(page, "%d\n", to_usb_os_desc_ext_prop(item)->type);
+@@ -1309,16 +1318,12 @@ static ssize_t ext_prop_type_store(struct config_item *item,
+ 	if ((ext_prop->type == USB_EXT_PROP_BINARY ||
+ 	    ext_prop->type == USB_EXT_PROP_LE32 ||
+ 	    ext_prop->type == USB_EXT_PROP_BE32) &&
+-	    (type == USB_EXT_PROP_UNICODE ||
+-	    type == USB_EXT_PROP_UNICODE_ENV ||
+-	    type == USB_EXT_PROP_UNICODE_LINK))
++	    ext_prop_type_is_unicode(type))
+ 		ext_prop->data_len <<= 1;
+-	else if ((ext_prop->type == USB_EXT_PROP_UNICODE ||
+-		   ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
+-		   ext_prop->type == USB_EXT_PROP_UNICODE_LINK) &&
+-		   (type == USB_EXT_PROP_BINARY ||
+-		   type == USB_EXT_PROP_LE32 ||
+-		   type == USB_EXT_PROP_BE32))
++	else if (ext_prop_type_is_unicode(ext_prop->type) &&
++		 (type == USB_EXT_PROP_BINARY ||
++		  type == USB_EXT_PROP_LE32 ||
++		  type == USB_EXT_PROP_BE32))
+ 		ext_prop->data_len >>= 1;
+ 	ext_prop->type = type;
+ 
+@@ -1332,9 +1337,7 @@ static ssize_t ext_prop_data_show(struct config_item *item, char *page)
+ 	struct usb_os_desc_ext_prop *ext_prop = to_usb_os_desc_ext_prop(item);
+ 	int len = ext_prop->data_len;
+ 
+-	if (ext_prop->type == USB_EXT_PROP_UNICODE ||
+-	    ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
+-	    ext_prop->type == USB_EXT_PROP_UNICODE_LINK)
++	if (ext_prop_type_is_unicode(ext_prop->type))
+ 		len >>= 1;
+ 	memcpy(page, ext_prop->data, len);
+ 
+@@ -1363,9 +1366,7 @@ static ssize_t ext_prop_data_store(struct config_item *item,
+ 	desc->ext_prop_len -= ext_prop->data_len;
+ 	ext_prop->data_len = len;
+ 	desc->ext_prop_len += ext_prop->data_len;
+-	if (ext_prop->type == USB_EXT_PROP_UNICODE ||
+-	    ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
+-	    ext_prop->type == USB_EXT_PROP_UNICODE_LINK) {
++	if (ext_prop_type_is_unicode(ext_prop->type)) {
+ 		desc->ext_prop_len -= ext_prop->data_len;
+ 		ext_prop->data_len <<= 1;
+ 		ext_prop->data_len += 2;
+-- 
+2.34.1
+
