@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715103;
-	b=NdfVOJg8qlP/WD0PWU7Y/eipPhBfwv7NM8W3ki8K7yIq4C/7kyKvUNvnkGl9mKN0a3wd
-	 MaKK2UnW4QRVcN8eGJisnvMWmyR9xz0vISc9pxbw4mOMU+qaebzkmvcZcmOvIiIPExoVV
-	 75DAEVoKG3cxuiODkdib/+ofgwMSMurFXSZ4nPy5JuZT7yvBoqoMueuim8p2h1Si5IU7A
-	 sh762pTe5WQcCc3q3onsaOKXmSZlx829+l4p8WOPOiPgH8AYzI09QPLFp4xsMphm1htn8
-	 JZUuC1Lz2oh8ICCVIyvYo84htFdfEka3rIgOnhP8tJgHiz/Fl9zR+1e12Ox52M83J9g==
+	t=1796715123;
+	b=m/Bbbkvevg3cxMmKZ2U2TO6ulNAVdNsJ/tGdreCz4Sxgch6GszpTpE4rW5JbKy5nBZrO
+	 QdJ2z2+R8HJYx4A7PBh4BFIY6KnAEPOdTQHWMrag6cMUIm6+Ym5QAYCzr0zs3AdIbjEO8
+	 3qVU6vXIO/b7kvOhWT3qN0I8tcwO+LH25oW6MbMrNPGbiiCgszW+z5y07MbaaZiLOkZTU
+	 93uECSaFtrothWfmqTd7fThAnPONY0H7EKXGsbqoG9HWwWXnuoUuhTLwmcCXIZqOVSLom
+	 wTBCKd8P7tof3QtrGikyZ8MYkN3AqcDE5FtJMcOXS8NMedJjWKSUVDTazv1s1Ctbn7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715103;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info;
-	bh=d0Aqew4I6uI0kZ6ARbBV1ynd2STzRe/EwMGfiwdpW3o=;
-	b=TIrkRRdggR6rl9E+ajKLQy5gBCfz9FK6X/dH2DiFTj7xy7dkLZnAEtc/8BY3MFOxXSpN
-	 vbsHJCjpjVk+x/scSThNV1ra6kNl+L+fOxqW31hLMoFNbvhp3nwfr0VqWaZ9JZ8cHgoen
-	 uLROXxKi/bGElE3mAZq8XSEO0ZHWksdM/nG9PdskksFex+oHDNGFBD/pgyYzq3t1qocG8
-	 IOhuhASMinr5lvNouDDBuzLiVMOCzIRS6GDVhqyqaOBQBXP/9smXK6Sa92vbWhF34MYPn
-	 Yk7vEprLcpTmv7tVTyElEAuXaREyvmS+TnFMwDCRA02TIYCXX/mSwI+4vAjXT0/OeiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715123;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=+MvJ36p/JRetrF4cW3D85tGQ9iwKovkXMNSXFStq8Fc=;
+	b=IDAF27yLkRb646PPf/G4iSPMZfCkdToksLmcYSyrq+QpWNU1PVIat+zUvxq0qRLqN/rM
+	 Yrpxtw2OTVfmQTUJpnoWzEUg20wJa5ROfuqso5tv9JaAyrl34vvaP+CHZ/SKGdOfmgowq
+	 0XqIb7vuBW7W5si7XeT5J6AO/QflBCsmntsXh00lqBnqa0y37ywxvgL9FgNCmWlnWV913
+	 B9yc0sOV/0nUmGYgzDL7xAaaXzkACNCOcrWOgslJrnqvuz+k8AjkLrV+fUfPb7uOQhVPI
+	 pkPmRGfWale+ZH6tRGAEWrkGbciV5qM2OOn1Act/q7CmawNw/t8rZkFyQj3RL2swU6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=UVanJ96K;
-	arc=none smtp.remote-ip=185.132.180.163
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=CfvN1wG1;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97526606A31D;
-	Tue,  8 Dec 2026 07:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97526606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D04606A333;
+	Tue,  8 Dec 2026 07:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D04606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=UVanJ96K
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B84uBMs2363714;
-	Tue, 8 Dec 2026 07:31:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=d
-	0Aqew4I6uI0kZ6ARbBV1ynd2STzRe/EwMGfiwdpW3o=; b=UVanJ96KZtt727AAi
-	IJeM29SGMtCdxgVNDKtaLnlU8qYTPy7qeGI4dk1knlo3yE1q30P5J9HRyRmMYeWm
-	xgEGfg67LZTWkWWmVCJQZPSrHOGzHPB9sisVIUSzDzJZHvXjHE2Qru14M5fkiWlE
-	VUi14Fy9Pv1hIjd0hgX8o/akA7chNmm5KHeXL50vdU2vbRJOf7INIXby/DUFHzw7
-	zpncJkX2BikO2wvWxXYD/spteiigWAzfaeKw5twE/ZJ+6EZ7y6JQXDgh23P8cwHK
-	8y4WcO42HLZe2Fwdh5peaK54FP98HtB8n3Zo3OveBAMjjuHLGHilJHM912UIxos8
-	4SvDQ==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffgg0w-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Tue, 08 Dec 2026 07:31:22 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 07:31:15 +0000
-From: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Date: Tue, 8 Dec 2026 13:00:57 +0530
-Subject: [PATCH v3 1/2] drm/imagination: Read complete input struct for GPU
- info query
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=CfvN1wG1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=+MvJ36p/JRetrF4cW3D85tGQ9iwKovkXMNSXFStq8Fc=; b=CfvN1wG11E1JFPaylS1blK+Who
+	SFh+bRm+cG4SmdFilOdMCbvH58b2pddqp1VyFDr9bAeUo5pB3BrS+yCUpflCxVaqB7/+ZOyxKBwgj
+	hwafvYm2IC7Upijzi0uW1g5cM+C4TyXydrgIdPee8DYlieXoLLlrTKHx5kOu/pEwNtiV5qWoTjH1K
+	pWmZNSe30MyOqFwhMJNlJ2kd03YSab3gnhtrUzZYKzUDIYNx5MTwLmab28bRYc1kUM5KR3kCbB4Z3
+	rEh6A2p9k9FKf214gSIcaVGedXFBmqTIlp83PoW8s9ex4EHRcX3IL3nMhAh5v/FxLvpQh5FdHeoGZ
+	/QT/GWgw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xapfz-0061r3-1x;
+	Tue, 08 Dec 2026 07:31:52 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	arnd@arndb.de,
+	daniel@thingy.jp,
+	romain.perier@gmail.com
+Subject: [PATCH 0/4] arm64: mstar: add the M7642 SoC and the FFALCON 65S535D Pro
+Date: Tue,  8 Dec 2026 15:31:40 +0800
+Message-ID: <20261208073144.2257688-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,87 +72,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-dev_query_ioctl_fix-v3-1-faf5c5fa4cde@imgtec.com>
-References: <20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com>
-In-Reply-To: <20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Frank Binns <frank.binns@imgtec.com>,
-        "Matt
- Coster" <opensource@mtcoster.net>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
-        Brajesh Gupta
-	<brajesh.gupta@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1222;
- i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
- bh=+ETEixKFH5ScqW8pvGiQjtkTkdyUMWgx6wGi0G8A0/M=;
- b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrF7I/UTSXJqzK3Oa4ThDl3lCEaaYikRmOC94oe
- J+0NPUZ/4mJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaxeyPwAKCRDQJndZfgLx
- cISoEACyNZT+BvWlndRz44RjdwduU5n/Ja3UVKFpJuVC7lYaWHYp3YhipaYmxvKQBauJF5cjAqo
- wx+ufIKGzLkXjMEHf6qWWmyrbtCmFPOqwstrJCHzGfSHXoZxAkAGsoK7xAn5GO0RTKZ8KwalVOn
- /9brBlt8UK717NsRjDfnI1+5pdHxRevB8h8WmUL15JNlf3aQoSrepmnwz4ks3UbqN1TOkgxmtiM
- YHYrGqJBn22NotcFWkNYEUbEidwC46dmyDUU91qYW17lSgxPVqn9HfrsPOebtuyqpRwzcISuBqr
- zJKqTMRGkc1nWTjt6hGKrsP12pIR3R+PxWEA3IGK5R9rOBsyzAVsK2+xcplnRSSZXesM+kHmjzz
- bimOLEt1lUX7/d6LXFIDb/zNGUod19ncVmuiuUIjRGu4zA6143fKEdEpwqSJfQ/tnNAy5Y/Qzal
- Xg9BE35ZpucUEWvbkUw4Twi0asrq9eevMss7xaKgBGXR3qetF7ZldpjW16zc5lrFNUXXIyUiZH2
- weBTTQkjvhYJP2T+szHRWSuCCpnGO8x10MB7x/75yKuWMN5JgdCYPgtBKTORjHcl99AudR51e2N
- gNASFZzwjiTZcC8Dxm58QhaLy+7JwFOoN/BsxLR40Vo7QoZcznSWtb+/rZ3JdCbz5rDJFSea3Wz
- 1y8xRmToO9lLwPQ==
-X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
- fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
-X-Proofpoint-GUID: U7U7BfHnchclMbpoyvOywl-w0H7Xbz3c
-X-Proofpoint-ORIG-GUID: U7U7BfHnchclMbpoyvOywl-w0H7Xbz3c
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfXzeKgX1ua2MPy
- K7rGkhiM/AtzU3pom83wJjETP3dohrYxmRlyhG4UntEaM6CH67JPeKgsw2DuhCKKcSOyNOItcTN
- ecA3MYtcbZU+PVwUKQug4SebFZJ/BrS8amEe4F6EmF0zUS8XZyvzBtd4y+ac0W6Uk6ch1kxaRnx
- wETqg2/L/WFh6yR9WBk7jDAfjzaMVLlkma4HE7MOuphngCx2N8BswsUSK1N95RWtdLtmDoYfM2w
- pfRxej3oGr3uakZvVfguoCzPlIJetKks58dnjzZ09RFFTuN0Trkp9w5cE33Dn+JLJ35foKtGMlf
- RjP7uGlBIawcVMWdyc7IrsaxYLzT8umzNM+oMRHbSlcXDgyi+y39OQjJqYXtkyOYcf8qkP8Q/kT
- SvKLLgDSDKvWL+gbcFRyIGyD5sgAC0FbLjYGrVuKyoYmGJJuMi/iSMFW20XXFwqqVS9eFeUGV4t
- zcUc6n7XZlQNk/im/ow==
-X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b17b24a cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=UomxNyvIUvY7Kk8kaWEA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX0WQ82e8mSYAN
- bTuksp67SeOYQUnT4jftGsXq5GVTXBt58oz8bE/AmLOE4FyLcsms4OD4GjPMFwndaF52DdefyMo
- ZNKqbwcMnKAJ1hrg+I/33Uaq9I13I+s=
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-Read complete drm_pvr_dev_query_gpu_info input struct for
-drm_pvr_dev_query IOCTL dev_query to allow validation of padding field.
+M7642 is the TV SoC that MStar designed and that MediaTek sells as the
+MT9652. The vendor kernel, the system image and the running Android all
+call it m7642, so the "mstar" prefix is used rather than "mediatek"; the
+two are the same part.
 
-Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
-Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The board is the FFALCON 65S535D Pro, a 65 inch 4K television from
+FFALCON, which sells its sets under the TCL FFALCON brand; the retail
+box names this one He6. TCL is FFALCON's largest shareholder but FFALCON
+is a separate company, and the "tcl" prefix is already taken in the
+vendor prefix registry by Toby Churchill Ltd, so the board uses
+"ffalcon".
 
-diff --git a/drivers/gpu/drm/imagination/pvr_drv.h b/drivers/gpu/drm/imagination/pvr_drv.h
-index 4e058a6fdd5c..d28301bf8a9d 100644
---- a/drivers/gpu/drm/imagination/pvr_drv.h
-+++ b/drivers/gpu/drm/imagination/pvr_drv.h
-@@ -61,7 +61,7 @@ int pvr_set_uobj_array(const struct drm_pvr_obj_array *out, u32 min_stride, u32
- #define PVR_UOBJ_MIN_SIZE(_obj_name) _Generic(_obj_name \
- 	PVR_UOBJ_DECL(struct drm_pvr_job, hwrt) \
- 	PVR_UOBJ_DECL(struct drm_pvr_sync_op, value) \
--	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, num_phantoms) \
-+	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, _padding_c) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_runtime_info, cdm_max_local_mem_size_regs) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_quirks, _padding_c) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_enhancements, _padding_c) \
+This series adds the platform and describes only what mainline can drive
+today:
 
--- 
-2.43.0
+  - four Cortex-A73 cores with PSCI.
+  - a GIC-400, distributor at 0x16001000 and CPU interface at
+    0x16002000.
+  - the architected timer at 12 MHz.
+  - the console, an 8250 at 0x1f201300 with a 123 MHz input clock. Its
+    register stride is eight bytes, so it uses reg-shift = <3>, as the
+    existing SigmaStar trees do
+    (arch/arm/boot/dts/sigmastar/mstar-v7.dtsi). The reg-shift schema
+    currently allows only 0..2, so dtbs_check flags this value; that
+    file has the same one.
 
+Everything else is deliberately absent. eMMC and USB have drivers that
+work on this board, but they are bring-up quality and need cleaning up
+before they can be submitted; ethernet receives but does not transmit
+yet; and clocks, pinctrl and the display controller have no driver yet.
+The nodes will come with the drivers. The vendor device tree describes
+all of it in 23 kB and none of that is copied here. There is a second
+UART on the SoC; it is left out because its interrupt number has not
+been verified on hardware.
+
+Tested on the board. The image used this tree as its built-in device
+tree (this bootloader hands over a vendor tree from a raw partition,
+which is easier to leave untouched during bring-up). It came up to
+userspace with no eth0, as expected.
+
+Emfox Zhou (4):
+  dt-bindings: vendor-prefixes: add FFalcon Technology
+  dt-bindings: arm: mstar: add the M7642 and the FFALCON 65S535D Pro
+  arm64: dts: mstar: add the M7642 SoC
+  arm64: dts: mstar: add the FFALCON 65S535D Pro
+
+ .../devicetree/bindings/arm/mstar/mstar.yaml  |  6 ++
+ .../devicetree/bindings/vendor-prefixes.yaml  |  2 +
+ MAINTAINERS                                   |  6 ++
+ arch/arm64/Kconfig.platforms                  | 14 ++++
+ arch/arm64/boot/dts/Makefile                  |  1 +
+ arch/arm64/boot/dts/mstar/Makefile            |  2 +
+ .../dts/mstar/m7642-ffalcon-65s535d-pro.dts   | 45 +++++++++++
+ arch/arm64/boot/dts/mstar/m7642.dtsi          | 80 +++++++++++++++++++
+ 8 files changed, 156 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mstar/Makefile
+ create mode 100644 arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
+ create mode 100644 arch/arm64/boot/dts/mstar/m7642.dtsi
+
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
