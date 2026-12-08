@@ -1,62 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763166;
-	b=LX4cmWQGjV4bnMap+J54Bda38Rv3b0Gqk70XxE7BEAQcpQX9ux2cfMBM8Lpo6Yl9qMqt
-	 pIr4287frQfJ9Z8EQDl050SeLIZlKAupSArydrn7qj1UiI8SF/ykUUW2tpm1Ympgvd+It
-	 +3Xrr1Q0DYw0VuEJL+RYtyE3JsEOaQjhoLlEJQAANrq5xQBxYZf4v7jyGkbm2jWLHjfia
-	 2naPMAEGDZAFK1vfcCOCnyIgoqDjmWQcnNxSysrS/8VT3TMyC4MWKt8Me1dGmNND2KThU
-	 HOY1zluHjwBs/YOBlsPIqn1CnS2KtZaEjKmPN6rQqNoQZs1wBHT/IvWKYQP/CSgB5vQ==
+	t=1796763307;
+	b=H4fYqIUDIQUN86rqnsjFF252/8zxeeSuy/1ZA4yfZmiFZREUhz73KGrLCsC7drrFdZ95
+	 +bm1eFCil1L/k6FKoFsvVjLdfINTs7IiqwBvH4raX1mOqIspH+utO4Lg52bGUBlAQTjjP
+	 ETLxlhUhzmnLQ7+pdJRlvboi6noDEc6LETCNJLTaMBgK/hCmJ48sNachU2CPrzOCWEeNl
+	 VusYjEQmFVpCKjrvUcS+wW1fzH6NSF51fh10/VDmf11NvR6aZAiy5VhUGU0+xwnGeTYSF
+	 /4VgQkxDBl11tbmiwrrBUiHs+f0wrD2dBwYXMbcOCtaAnY94bHEK0wEFe3ZAr2L52Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763166;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/QT6wkjx1tUrTIpsLIDY/jSY5AaeJyGfD1sOVKcsLXM=;
-	b=EfTirJNF+jX0zGkmqtCyCkcXFuzsdomxKvI3xKzzmKeNDxgtorrAhfypFSRP950dQatN
-	 DpJBW6tkd9UD/vLJJ0NR9LTVgZ61UhLTG+GSRGkJcDfckpCp4vwqSYloiU70aHOfAIxBk
-	 ZpX6Kq0WQ8ih1VxY2CKZRfXZUp4flUTA+sBNsRPm4Zhlli+GpDB/MJ2zqKK1gctANFEJQ
-	 Qv+C0jGhY9f9736zQTCa3TUYW0hnSW/M5vI+r+xkRNrgI7kRCu6zkUgdCgfAqqEpfikds
-	 3lTNcVCvKI21qbCwYBXaKdm49wJbfRNgaW7eqV9NhPtW+ZD7ig3pUcY37VGOhZ44VLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763307;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=cCXY7hGej2WAcXQsDDBO0d7qm/e/CruD55t9Z4dxsSU=;
+	b=kBtuXxFUE2et6yeW64cZEcA0DOsyh0QtIyNjcTguqO6zYvEekUlP606ZFgPCvBtYIWTj
+	 IwPnX2nB8qofdwaNTN8Fac7nDtGDY8kZENnkT9bhQGNtgJZuyUS7eDNHoDfIvpuOwVlBM
+	 WXPQVHHlKEyocq4cHDTVWsAAjlM7B1Eu/EkkMPA5PtHNSV60eBKHpIIN7ugq/7mSMGdw/
+	 APigc2bFA1mbQs6ADcJCCM4nAT0ZCUgMRU6NX4JSrzhjMVT6UL5ICRp7TAifjexfonDfr
+	 5IQ6YjMSLkYutqLJGS2w9HzyV3DfYyPdUvn7geV5gggCs3oA43ZxLSrxnJYuqSqlyjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qaxFlSGd;
-	arc=none smtp.remote-ip=95.215.58.88
-Received: from mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=pZ7bAhir;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B699E606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:52:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B699E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81910606A32D;
+	Tue,  8 Dec 2026 20:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81910606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qaxFlSGd
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/QT6wkjx1tUrTIpsLIDY/jSY5AaeJyGfD1sOVKcsLXM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796763163; v=1; x=1797367963;
- b=qaxFlSGd5ikPyvpWeucnImvWC7UllvlvMGuz9wo5pry8ll4AqTSTXDaepJXBJtAmyD/ppXb0
- Xk4k9Ku5RtAGpHkBNjLGbTvIez+JNbiP9SjQ6ME4i2Fd+qTxpk4QEMUbj90s/Pa4wlQyd+nZv05
- HQAVX4QRu+qVc0cSGxPVBTnk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c5cf2d444fc242f4;
-	Tue, 08 Dec 2026 20:52:43 +0000
-X-Mizu-Trace-ID: c5cf2d444fc242f4
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 08 Dec 2026 20:52:43 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Chao Huang <958028483@qq.com>, mcgrof@kernel.org, petr.pavlu@suse.com,
- da.gomez@kernel.org, samitolvanen@google.com
-CC: atomlin@atomlin.com, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, huangchao@kylinos.cn
-Subject: Re: [PATCH] module: report why forced module loading is rejected
-In-Reply-To: <tencent_0F8C6BB481537CE6A206DF593D14AFF5200A@qq.com>
-References: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com> <tencent_0F8C6BB481537CE6A206DF593D14AFF5200A@qq.com>
-Message-ID: <0D25BCAB-03B6-4703-89D7-FA64AB8E30B8@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=pZ7bAhir
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796763302; x=1828299302;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=cCXY7hGej2WAcXQsDDBO0d7qm/e/CruD55t9Z4dxsSU=;
+  b=pZ7bAhirxUbRlFGOMvBQdsv1+6CJkeaLlE5ue4OEdtBelBPpKzt1Vh8r
+   vLyUjr9gZHk7ISkk9CsIT9ca5OexHhWEtf1UPADj7UR2PACRJqP3I7jaS
+   c34ZgQUbDpDedEWxDJM8RzpVOc/9L5oyTBXOzNgmE7WtOTxExGmz20+Wc
+   OcpPgwYCheTfQPGmOd4pAmtGBv96DsXmSgMGlAva2js5EMEhKgysF6AVt
+   gFfU8pXNBpGZ/z4sLsx2K3dImeLPoEnv3DkoMIIxzGJOTJKP3grQKxvFS
+   bnroi9WZ6N1Wo6MQQFv5DChccTLtnTx8gfBZX7BDZDZTde2iWIAljVIHq
+   Q==;
+X-CSE-ConnectionGUID: rrfH3R2qRMWdhec+IcOpPg==
+X-CSE-MsgGUID: BPnEM9wEQ7CeNUhnjp8+IA==
+X-IronPort-AV: E=Sophos;i="6.29,85,1794873600"; 
+   d="scan'208";a="36079305"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:54:59 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:25657]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.58.158:2525] with esmtp (Farcaster)
+ id 0ea97102-115b-4d74-985e-7922d7716ac0; Tue, 8 Dec 2026 20:54:59 +0000 (UTC)
+X-Farcaster-Flow-ID: 0ea97102-115b-4d74-985e-7922d7716ac0
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 8 Dec 2026 20:54:59 +0000
+Received: from dev-dsk-lravich-1b-7405803b.eu-west-1.amazon.com (10.13.225.95)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 8 Dec 2026 20:54:57 +0000
+From: Leonid Ravich <lravich@amazon.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+CC: Christoph Hellwig <hch@infradead.org>, <linux-crypto@vger.kernel.org>,
+	<dm-devel@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+	<davem@davemloft.net>, <ebiggers@kernel.org>, <agk@redhat.com>,
+	<snitzer@kernel.org>, <mpatocka@redhat.com>, <bmarzins@redhat.com>
+Subject: Re: [PATCH v6 0/6] crypto: skcipher - multi-data-unit request splitting
+Date: Tue, 8 Dec 2026 20:54:49 +0000
+Message-ID: <20261208205452.15733-1-lravich@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261004095140.24161-1-lravich@amazon.com>
+References: <20260924075846.28203-1-lravich@amazon.com> <ar9hjvFGLUKv3lEM@gondor.apana.org.au> <20261004095140.24161-1-lravich@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,24 +86,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 8 December 2026 08:13:57 GMT, Chao Huang <958028483@qq.com> wrote:
->Hi all,
->
->I wanted to follow up on this patch. Thanks again to Bradley for
->reviewing it. If there are any remaining questions or concerns, I'd be
->happy to address them.
+Hi Herbert,
 
-hey guys, could you acknowledge his patch? like, if there's any issues
-please say.. :(
+Gentle ping on the question below, since v7 depends on it.
 
->
->Thanks for your time,
->Chao
->
->
+On Sun, Oct 04, 2026 at 09:51:39AM +0000, Leonid Ravich wrote:
+> So the question for you is about scope rather than correctness: do
+> you want the interface to be "one IV per unit, ivsize * nunits bytes
+> at req->iv" so that it covers those modes too?  If so, v7 will do it
+> that way, with the single-unit fallback when the allocation fails.
+> If plain64 and essiv are enough for now, I would keep the counter
+> form from v6.
 
---- Thanks!
+If you would rather I just go ahead with the IV array, say so and I
+will post v7 on that basis.
+
+Thanks,
+Leonid
