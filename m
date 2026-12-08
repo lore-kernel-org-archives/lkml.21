@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757429;
-	b=XZe7+DF0Cs0fa8WeI6YCNSiPQI4lCUwbgKX8eggKTtbP0Q443tyMayQRfQvNBbQ1Ql3Y
-	 SrEoNEHe9K/XLnYwhuPFtZ773tfSO4FzHVDGAYIMb9y9o5E99716N08K66SNieYqzecZu
-	 Ug0YfdEhuwAWkFx4deNY1OO4djErtCZCN4qydIBeNzVcxlndZ+ElGoHT38pBvkErZ0HMm
-	 /36CAjqN1K2hVvij/p6N8ZM3HkaogW6qKwgK1U6svqsLS0lQcL1TuyBFBsWatrpRIEqz9
-	 5g58VWOXfuWW8+9BhjeRLCr71R/38PgeaFq43qlKiNhmXs1jF04UPoa1VPTHf3yIEfg==
+	t=1796757452;
+	b=mSHuW8lYz4+SiEyJxIvxyJ7H/IkhQCsx6602udzpZgCZYDAF25uaPW6taEUo2xNyQKFK
+	 DgbVqD2KWpuYPei3AiwftaIABUNtmfPUqAREZRjcYh75R855MCFJLikxeuOVWmQ3xDhhA
+	 bQQOU7x70xU49qhT5bzb/fM9jO1Wu+c9SvO4ND5H6e4fczshHrljl/+bLFQ/1362kupf4
+	 YaSkSJkfpaqye3qI6iuZFj1ZaD+HyGzIzURm6p761VyUvlZPcdG9puEg5uO8RyAPPOIii
+	 6g5XwU3ug/OCIy773leMDp6fCGcQrIxiobOvmqtABzF+O/Giw/Fdz/o6snc581I7kAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757429;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=r6x2Ol+kfCLGitWJR8eN8+k3T20yrasWJ90lGGiS16U=;
-	b=MeZjqZO/iHp0yeEzwFTbIkLyKfgbRmUwbjsQibVtPOCrurCsVSCpuF9BSEpjMRcY1RnY
-	 AEtsF6JMPOH3J5IDatM9S/MQrpPZQrMkssqbs9wjxk4DVDnxFuuWDyybqPujp1iI+SmRL
-	 cS64CQ1R+6A76Rx1RQzyegWva3jSrAV3URVF6UK/D+/SZGQeQRgAb263IWTK0rwfl0v2B
-	 1Y7KH4sYVVgpkCkEd5zTr8J/joheGSAUQMV4DggYFDVtOgoxEHd4L29+yDtNS1R9jCFpi
-	 eGCv7XWzVvr/qCGfoeMx+/HaNAv06OeqrPg828kXzsqWNgJn5ySWiy4I9ux2eclfx5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757452;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
+	b=MGl54xSEGuZJyaOL5WS0HQAg2cK25CncGVpeeerW+pDLuVJAT4JeBvD5jBt8E9TBcGqK
+	 V/Y390bDBQcduC7gLmHt4un9szhieQb7alM0lIxaIlBt989T9bX7OUVhX/4U0sTgx/fNv
+	 p8LN5eb1lZPkLcZxRtLYOsbF7pOTOsLBMfVqms/te+7jPnsbv9CxNycUSjXramrwYLSpZ
+	 rDOHhc6e02K3h+rzMZoe6FPS577NPGLOhkiG3np/sqZ+3wetkRq+9d2UkIvC750BTBArW
+	 PG+ZT8nk96e+gJZ6u2mP57y2dvajZNQvQY6SWc4DLf+lYa2XKfrfD6fbQetOTE9pCDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ld9IVzOj;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3202606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3202606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 868A5606A333;
+	Tue,  8 Dec 2026 19:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ld9IVzOj
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 696ED1476;
-	Tue,  8 Dec 2026 11:17:05 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.91.218])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C03823F632;
-	Tue,  8 Dec 2026 11:17:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796757428; bh=OIdlUaIJXDtNs1MvfiwL6SIh3sF+GjuO1APK28EwGZM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ld9IVzOj/2u/tSF2ba4XbRDDNQ2EvMqCHyK+N05F2mTxpGbTE+V/lin8ZH66mxrw7
-	 VlVpn5sLz3XlqaFHEH7c4A/TM67H+91cXJFfyVzYeoXhN5Y9nKJOhIToJ3zZjhAfkC
-	 1dqXRRQE7bty+8y/9qfExN6tEOhM9rLMcUb8tif0=
-Message-ID: <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
-Date: Tue, 8 Dec 2026 19:17:05 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E594E1F00A06;
+	Tue,  8 Dec 2026 19:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757452;
+	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CkR9lo+0gNwhwaeNz5iHqr7zCOFVm28QbXhNNKlTHdc0+jo1uNrqr7T9CTgDZ6vRA
+	 JQKYmmN3gL3N/4dUC+H4cblGM1hkz72gUsU/AjTJoNYr/SKEeH79thBQMhCSJro1b8
+	 szHMvKDjywVv6p+1qYPMRjJC7SwjsoTSX+83rkwt/qmtIrVW6bAsOf8ZkeR0v5ErPX
+	 6Gr3+NqnuJt+0NyUCBAiIQARAteHdmvE4puMbY31CUkuLuDPAlhISt9W15e6opd5Gr
+	 KwXAkv6M5venJ0m7v7JhnT++W7hFntBdtfpxAuJXUt3f1SKRnDht1wY1ZTLKvnjYmI
+	 nRfCnQgflun0A==
+Date: Tue, 8 Dec 2026 20:17:21 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Greg KH <greg@kroah.com>
+Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
+	ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: linux-next: build failure after merge of the tty tree
+Message-ID: <axhXwbxl2zFsK0yj@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>, Greg KH <greg@kroah.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
+	ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+References: <axbnubwZEwq3UnyG@sirena.org.uk>
+ <20261207205946.962696-1-sashal@kernel.org>
+ <2026120839-debunk-ducktail-ce82@gregkh>
+ <20261208144949.2562130-1-sashal@kernel.org>
+ <axg1EsXcg5uv1Cud@monoceros>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,74 +72,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Ping Li <leeonion.muyu@gmail.com>, james.morse@arm.com
-Cc: sashal@kernel.org, andre.przywara@arm.com, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, fenghuay@nvidia.com
-References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
- <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
- <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-Hi Reinette,
-
-Thanks for taking a look. Apologies for adding the extra resctrl context so late.
-
-On 08/12/2026 17:45, Reinette Chatre wrote:
-> Hi Ben,
-> 
-> On 12/8/26 8:52 AM, Ben Horgan wrote:
->> Hi Ping,
->>
->> On 22/10/2026 07:23, Ping Li wrote:
->>> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
->>> taken, but every other failure path of mpam_mon_sel_lock() returns
->>> -EIO.
->>>
->>> Encode the error with ERR_PTR(-EIO) in the guard class, so that
->>> ACQUIRE_ERR() reports -EIO as well.
->>>
->>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
->>> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
->>
->> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
->> the commit message to include a possible user visible effect where resctrl treats unknown errors as
->> success on monitor read.
-> 
-> EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
-> "Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
-> that indicates something that can recover. 
-
-The mon_sel_lock can only fail to be taken if the MPAM-Fb interface is being used and the call is in a non-preemptible
-context. This should never happen in the existing code but the error is returned to be defensive against the callers
-being changed or a new interface to MPAM being added. There was previously some consideration of using a perf interface
-which would likely fail the check.
-
-Given this do you still think a error other than -EIO should be returned for mon_sel_lock failure? If this is thought of
-as being called from an invalid context then -EINVAL makes sense but if its thought of as broken code maybe -EIO is ok.
-
-What do you think? If you want to go with -EIO but if you want to go with another error code or think this needs more
-discussion then I'll ask Will to drop this patch for the moment.
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="X8PPNBSG9Pvu2XW1"
+Content-Disposition: inline
+In-Reply-To: <axg1EsXcg5uv1Cud@monoceros>
 
 
-If EBUSY indeed implies a recoverable, as in
-> "try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
-> could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
+--X8PPNBSG9Pvu2XW1
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Is there a reason that resctrl treats unknown error codes on monitor reads the same way as success? Would you consider
-letting unknown error codes just return 'Error'?
+On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-K=F6nig wrote:
+> On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
+> > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
+> > > So I shoudl apply this to the tty tree, right?  Let me go do that,
+> > > thanks!
+> >=20
+> > Sorry, I should have said: it won't apply to tty, Uwe is right. The
+> > list of device-id includes in scripts/mod only exists in the kbuild
+> > tree. tty still has the mod_devicetable.h catch-all there and builds
+> > fine by itself.
+> >=20
+> > It's only needed once the two trees meet, so it has to be a fixup in
+> > Mark's merge, and a note to Linus in whichever of the two pull requests
+> > goes in second.
+>=20
+> Alternatively if one of the two commits is considered stable (or can be
+> made stable) that one can be merged into the other tree to reduce the
+> burden on Linus and the one creating the PR description because then git
+> gets it right by its usual magic.
 
-Thanks,
+Thanks for the suggestion!
 
-Ben>
->>
->> [1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
-> 
-> Reinette
 
+Greg, I pushed tag
+
+  kbuild-mod-devicetable-deprecation-cont-7.5
+
+to
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
+
+which could be merged into your tree and then Sasha's fix can be
+applied.
+
+
+Otherwise, if you can provide something stable from the tty tree, I can
+happily pre-merge this into kbuild for v7.5 instead.  I think that would
+be even cleaner than using the kbuild tag mentioned above, as we should
+get better bisecting compatibility.
+
+
+--=20
+Nicolas
+
+--X8PPNBSG9Pvu2XW1
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsYV8AACgkQB1IKcBYm
+Eml3qRAArwwNr1lan762/bXtqLSB2AzHpu+xZamdbtyZM095lNj5h6cA1McqCgtP
+RRbGMUYMhOp2hY5/hyN1a0nIIvwM9c+AfB2DU7FjnykDg6OLluUzH6VoD6in2oED
+aXX2mR80utPJwHpTVUVaEDfbtvRHqOeTgFlhUdoF6nEsEiOjU5iPzcMSdbjpLk6t
+OkBc+Ry+Z/1Rlt/2SDWfeaP55gIR1zxLt9Py7+5/Zp+vuZtrCH4KSE7672unEgXo
+wPl58jJWsH2I1tXTmhG+1Fgqzh9VXY4fJLtQaS4uWVpdQkMKnmTwD1KVLEVDs6zq
+FxJEItlJnuABFey3qjxbxS5/draxuT8PEAzxwcL4ENvmLa8LOOzzI0Cna3AB1SFL
+CBLQYdqmFlvqTdGedH4x6E1ypBZp4WZldhnz0NiDFyBl+GsKBoSefPrwf62bxyol
+gJ8h3HgmnjRgA2/vOGn6xrcQ9TBuL+JfrUSYernUlhQuomsIOWEd9NbQu7wMe7HR
+AKmANLVhqLaZYH8fbOXAnTkQIOmYaHxLsX78lNEZ+SPuQ89MZ8yapOB6dXlCo08L
+inS0K9GKfUpTO/AbOvFqVqnsyKzA9Q4KYNKFOQH7C2HCetwiDbED7r72wD9ycVxY
+hTxMkEqNofOPwn9Y57PiZiBRHiyfnPe6Eo2kaKmkYJ8PajH3Dbw=
+=XPkc
+-----END PGP SIGNATURE-----
+
+--X8PPNBSG9Pvu2XW1--
