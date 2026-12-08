@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744057;
-	b=rpGCT3lDTW6ocqSj5tzaIU+jC4EB3g54dfc0jK3sFhdRxhUzvuZ1AQfY2o05i4f0NE9Y
-	 Ubvsap1sSurjlLZo/nGIS9c8uAF3KrEEc1zJurNFlVoHOaD+mEU0eftRiGtU5Iqa0RJbl
-	 OfNSg5mM9cXtXdpMy75RPe2xQBN7R03f/rb1Mo+PeVQnOhp6q0bHeQSP8t8d/ZHuUyHnX
-	 KxubT5xS15mL/JjxZLFhJDzEO15y+ilGvSVYnDUceSsCDNkOrkBLY8oNeZvnJPkYOtc6i
-	 yCL/GDa/REvgz133PAKyEMKQ1IaoVgXd5mea7aGJJTZ3yT7IJ5H/6GXxn/zvPuSlyxg==
+	t=1796744069;
+	b=BKFY1q9QvNWVlnSh8RYplVoezELCoQcpygMDZZ2IdypysOKY7646Vi5CS4ly3jfA/k6m
+	 a9ULiIKDJ1xEvEtdUUBC5RYuiEo2aDFMbgm9ECrZt2Ma1i3DfZdjhdc6wfDZWZDHe/8BX
+	 o5u6A28QKyqY1yermNz85Mzn+5l/dVZmik4zXmpf2xo8yAuKKYbFEZz8vjQrFmsn1XzAs
+	 cnPUBSvkyyjIyC7Hm3sF+ygB3/Ns4HfUDxbsVqKNyx1CxcX4ic0kmZkW6MBaeck5yxdMS
+	 exhUp0IqyvbAIOHQa22pUh/Jl9Vg/XH71kyqTAbgogN7VTEB1Z5TuEhkOFp7YfC0Pcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744069;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=kF+iDI191T/LR3JNa9uVtvu5FSZZ+yRQR1g8uHCsX1I=;
-	b=v/9CmEcu2Ce5TalWQN5lBxWegVt18tSvnZkQjq1n7x6YigbqojVQYt/4FrFvGMAytMgF
-	 8hoicQdtOrM0B9RwXU0Gb3cLFc36UQza1reKj38PyFyh9/upyqSBNCuFmfH6susYKlsC7
-	 5+sz49hDPxFoscnF8CbIIrQ6Lj4h7dcALytziW3uQV8ru0aOoXz012G2Qr2+O3LFSai9A
-	 b8d3O9Ff6Sz5bB0mkRMxVxUmm8GrDxukR7Jy6XcCtFzv819lXUjCJd9ToYz3fPkhyMgxA
-	 5Lz1bA/5aJJcJBBlihurfUGPMOlyWt8hZaetwEGTvQ8YLiy14G+Fd1hWBWcpf2UWobQ==
+	bh=H+WE8Rl+DRX7f/C/oJov0ter4pfm98qVl5hUPGQ6C8o=;
+	b=RnMNFIEnaQMhD3EJ9HO87RVaNUJLBOYslhjJOnuLhDTQdAeOpY/TJRl0AXlb8JG+bz5O
+	 APnOPgy+32zZLyVbwcxJiytoZ7c+SCZq1Ggtncual9H/NbxqdzpjjTCIjECvOwJc9tBqT
+	 Gd/MaRQgcqGWASzVCKBNmCOsK2pJpRLev3k+jUH/pvX3eaKk7GwpDOdBiXA3gnL2D3NvW
+	 h3/6iZBDRZ1rNcaSeu0QBpD02A+EqA9KreUv6GUhaZr7asujDGIqS1yJEIqKKhykYyoxI
+	 mAOkBCpCtPEAZmXlWkbtDnIFOoiIxtcMRhNKb721sDqNm9tfa+xWy5b6BTfowErZ02g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=d3X6y3Gi;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KivJPg9z;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58212606A33B;
-	Tue,  8 Dec 2026 15:34:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58212606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81CB606A680;
+	Tue,  8 Dec 2026 15:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81CB606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=d3X6y3Gi
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KivJPg9z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kF
-	+iDI191T/LR3JNa9uVtvu5FSZZ+yRQR1g8uHCsX1I=; b=d3X6y3GiAadAohTYvY
-	xZL/Erez2mcagNMTdSvo48nbFY3DIcYfT5k+kYDwfCZIbvmKzKP6fx/oWlLaUj0C
-	YAP4jHn37wEcK59g7JH/dKGGhOLxMverdvzFeD0cn4Z5QtCQvdB6GwWFlcF0Xw4K
-	DU7iCDzmoQV1jFNhQUeKkB0yI=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=H+
+	WE8Rl+DRX7f/C/oJov0ter4pfm98qVl5hUPGQ6C8o=; b=KivJPg9z4mrJGo5Cz7
+	LR9C0ZIrsEH5UFU8AL7B6FNY+6j+fIb6aj7A7D/tT9/j4SVWx2Ga84HVEdk0uPCx
+	P7kLTI00DLXUiv/ImcfSmfchZzfE6jPotBcz0Xw8F7YWFzQObmDVxPC5AtQJSZ5l
+	tE5UVM5KtPXW8I1DIFzG3rb9s=
 Received: from SYPC (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgC3D0NMIxhrWJcdKw--.55975S12;
-	Tue, 08 Dec 2026 23:33:39 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgC3D0NMIxhrWJcdKw--.55975S3;
+	Tue, 08 Dec 2026 23:33:33 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -54,9 +54,9 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 10/13] x86/PCI: Reparent ECAM children on remove
-Date: Tue,  8 Dec 2026 23:33:07 +0800
-Message-ID: <20261208153307.3326815-11-hsyysy@163.com>
+Subject: [PATCH v4 01/13] PCI: Avoid underflow when clipping a resource to a region
+Date: Tue,  8 Dec 2026 23:32:58 +0800
+Message-ID: <20261208153307.3326815-2-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
 References: <20261208153307.3326815-1-hsyysy@163.com>
@@ -70,74 +70,65 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgC3D0NMIxhrWJcdKw--.55975S12
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr15ZryrAr4UCryUGFy3Arb_yoW8tr4xpr
-	ySya1UGr48Ww13Jw4DXFy8uF1rZFs2gFW5Aw1fGas3u3W7AFy0vr90yFy0gr9xWrWvqFWY
-	vrWYkr4UXFWDJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlAp5UUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7RO98WsYI1MGOgAA3N
+X-CM-TRANSID:PigvCgC3D0NMIxhrWJcdKw--.55975S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CF1fZryDWr1fWFW5GFWxWFg_yoW8Zr48p3
+	yfJay8Cr4fXr1xua1vqa4UZFZIva4vvrW3KrW7J3s3Za1UJryUtFy8J34UtF15G392gF12
+	yr90yr17GasFyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2q2NUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Q288GsYI00FdwAA3D
 
-pci_mmconfig_delete() and the init-time pci_mmconfig_remove() used
-release_resource(), which unlinks ECAM without reparenting its children.
-A bridge window that was nested under ECAM during insertion is left with
-a parent pointer to the freed cfg.
+pci_clip_resource_to_region() represented a resource that does not
+intersect the requested region as [start, start - 1].  If start is zero,
+start - 1 wraps to the maximum resource_size_t, so the resulting range is
+[0, U64_MAX] rather than empty; the caller then uses that value as max.
 
-pci_free_resources() has the same problem when a downstream bridge is
-hot-removed while ECAM is nested under one of its windows: the bridge
-window is unlinked without reparenting cfg->res.
+Make the helper return false when there is no intersection and skip the
+resource in the caller.  This matches resource_intersection() and avoids
+constructing an invalid range.
 
-Use remove_resource() in all three paths so nested resources are moved
-back to the removed resource's parent instead of keeping a dangling
-parent pointer.
-
-Fixes: 9c95111b330d ("x86/PCI: add pci_mmconfig_insert()/delete() for PCI root bridge hotplug")
+Fixes: f75b99d5a77d ("PCI: Enforce bus address limits in resource allocation")
 Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- arch/x86/pci/mmconfig-shared.c | 9 +++++++--
- drivers/pci/remove.c           | 2 +-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ drivers/pci/bus.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
-index 4c785c47e..4b8ad26e4 100644
---- a/arch/x86/pci/mmconfig-shared.c
-+++ b/arch/x86/pci/mmconfig-shared.c
-@@ -38,7 +38,7 @@ LIST_HEAD(pci_mmcfg_list);
- static void __init pci_mmconfig_remove(struct pci_mmcfg_region *cfg)
+diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
+index 655ed5343..0031a8de7 100644
+--- a/drivers/pci/bus.c
++++ b/drivers/pci/bus.c
+@@ -169,7 +169,7 @@ static struct pci_bus_region pci_high = {(pci_bus_addr_t) 0x100000000ULL,
+  * addresses of resources we allocate, e.g., we may need a resource that
+  * can be mapped by a 32-bit BAR.
+  */
+-static void pci_clip_resource_to_region(struct pci_bus *bus,
++static bool pci_clip_resource_to_region(struct pci_bus *bus,
+ 					struct resource *res,
+ 					struct pci_bus_region *region)
  {
- 	if (cfg->res.parent)
--		release_resource(&cfg->res);
-+		remove_resource(&cfg->res);
- 	list_del(&cfg->list);
- 	kfree(cfg);
- }
-@@ -1389,8 +1389,13 @@ int pci_mmconfig_delete(u16 seg, u8 start, u8 end)
- 			list_del_rcu(&cfg->list);
- 			synchronize_rcu();
- 			pci_mmcfg_arch_unmap(cfg);
-+			/*
-+			 * Reparent any bridge window that was nested under
-+			 * ECAM during insertion; release_resource() would
-+			 * leave its parent pointing at freed cfg.
-+			 */
- 			if (cfg->res.parent)
--				release_resource(&cfg->res);
-+				remove_resource(&cfg->res);
- 			mutex_unlock(&pci_mmcfg_lock);
- 			kfree(cfg);
- 			return 0;
-diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
-index e711ac1d4..af980b879 100644
---- a/drivers/pci/remove.c
-+++ b/drivers/pci/remove.c
-@@ -13,7 +13,7 @@ static void pci_free_resources(struct pci_dev *dev)
+@@ -182,9 +182,10 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
+ 		r.end = region->end;
  
- 	pci_dev_for_each_resource(dev, res) {
- 		if (res->parent)
--			release_resource(res);
-+			remove_resource(res);
- 	}
+ 	if (r.end < r.start)
+-		res->end = res->start - 1;
+-	else
+-		pcibios_bus_to_resource(bus, res, &r);
++		return false;
++
++	pcibios_bus_to_resource(bus, res, &r);
++	return true;
  }
  
+ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+@@ -220,7 +221,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+ 			continue;
+ 
+ 		avail = *r;
+-		pci_clip_resource_to_region(bus, &avail, region);
++		if (!pci_clip_resource_to_region(bus, &avail, region))
++			continue;
+ 
+ 		/*
+ 		 * "min" is typically PCIBIOS_MIN_IO or PCIBIOS_MIN_MEM to
 -- 
 2.56.1
 
