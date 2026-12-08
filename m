@@ -1,49 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732547;
-	b=syn51FdFuY4e2s0n9bazAZtkWat2ypmwWXAkbkH9rE6yajWNRHS5wx6IY3ILOZesgKB8
-	 YDmUk9ilSM64rQ0eKgjeOB/awr0sdt/KSeiWKmE+BffPVcJURxcmz0yqbinsj4xV6jJzn
-	 IVMCWQRWfqe1sgkclTJP3v3xP0a+KpshTrg7TroQwREBsMlauyRs8wva1zYH3mZho7dD9
-	 CtoP4/E10KBB9eoF58qX0G+k+VpI0JBnhKahHYLrnteORg+mxCvKERPQfKaHilf8ajW5W
-	 Kz64BSIH6PIrAAxuOcxn4/yJdBEPJjy5lRo2ybgNRwMUPoUHrtc4/Hx+nzCrhbU+oYg==
+	t=1796732581;
+	b=Crgsl2MWiupIWTZv5wx/0xZi/wVQ8g/8PYz3ZWOj+wipmM8ni4kEvFQZ3FBrMqBanq+7
+	 OC6eOtioV5VVmOdxhq5THw0cwYoxFxx9sNey8Mf24VGvuunrSrJwwABko23eIJf1HhmFL
+	 cJNIpV4RY8pMR/Iwjy49AkL4tIt+e6ktG78Pw1zZVENiWvVF+o1t/bb3CjULyGCPo4Q8c
+	 UnosdMmribRFqmEWyoQv0UF8HmFcw8CS317FBM0pzJ5tLDiDTd3msg/EEsNjrao3zLAmk
+	 dHAfAfWcTMigEJd58dejK6rJQcSPB3qWA8Yv00dPdhNEmxs2C+lftLDhdu3Fpvk0jEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732547;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Bx/EzmtC/MiOhBmvLUWwpdFLirFtsngcsleHCB+RFb8=;
-	b=JXG1/dWMyFoZNjEd0s64N3pOLdq3+GIdhodwxoDFMyIePRc5ClgioUQtr69b73jdYjLS
-	 bPZI1Q+JTFFYWBfi1OcZPwUY/r90nw897YwhPief0QB/BOZC0zmM5XNAnKUNI2vPMEB6b
-	 nsXQwKA+lSdfwy2c2+6B9zKLlESlUlDpmOKG7O/u7lKL8W4aeiCy+bbkxt5Evu1DT18Qy
-	 sofdA3/H+YXvfID5gQ5b26AJgIZE7C29kS7xLmSnwE5Yu3bE9vYPdoguKTC0/oUwdxPiD
-	 EDqfbQwFh4Y+n2cM/rkwDsViYdNGJfPs4fKbWlBCjgTqHnxkkmTz9b69m9/F1RkiWwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732581;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=/HWzqCPcBp2chi9SRCBC2xjAN+CPBj368yFob3WyKdI=;
+	b=aGFfBkb9UzXv//cyVnoIk3JW314xWReJD+Ba/fKeA4jFgwseAzH82maIig5oSjxRx544
+	 ZNuHpLZHy9sTfh9L1/094txNAgYXWqZlp9Fd2ewy7h2azgmUUBl2OE/OPgaJLJFGkGRnY
+	 Jx3Xy+U+67OLWmj92xvBzfpkjHBbCoWfcvP0MbqB2RZrb03isGKiM7mmyYsxiFca60LCR
+	 jysaKDSWAas6lF3lmnES8DDhDEh24WzZ8umMPXrPDK4eOBPpK5t4nWcPeNbzAzlWjSb04
+	 GwXgVwC0tHZwk6GS/OUq0qZDWOnFCAzv2rPEx8Dk5rPXrPYVtktZcrJfI/p17BkKIjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SY74rJlD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h2yMrmKG;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7EE606A33B;
-	Tue,  8 Dec 2026 12:22:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B30606A31D;
+	Tue,  8 Dec 2026 12:22:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B30606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SY74rJlD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93511F0092B;
-	Tue,  8 Dec 2026 12:22:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732547;
-	bh=Bx/EzmtC/MiOhBmvLUWwpdFLirFtsngcsleHCB+RFb8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=SY74rJlDAaZFmTOT6jPl5B9GIDh3XffP9NFs6fcN2ElndMEW3b5mMsiT78s4m13H5
-	 tYOzNKrxn9cyXpHHYGQFkEwqStApZnOElgbOwJfbWN83L9jhM2Ec56G5gQp4r+HaKa
-	 IATWgHeRBAjoz1Ydjbch4wX328SgsF+S3ywAGmftEceYRwkLJF9h3PtDEQkBHWTker
-	 EVhw6V3TC+oDZONX+TpsE2Jlh2Tpb3K70julCr53jg2AU/yLNgsye0Ts0Y09m0WJNe
-	 0OyFzmLUdl27qyIlNsjZBYHdYV22T50eJyluw1TPjohkeDuR0bOYwU9h98Nj+7/t6x
-	 szJtFvLW1sTmw==
-From: Hannes Reinecke <hare@kernel.org>
-Date: Tue, 08 Dec 2026 13:21:17 +0100
-Subject: [PATCH v8 15/15] nvmet-auth: do not allow to change
- pre-provisioned keys
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h2yMrmKG
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029e808e;
+	Tue, 8 Dec 2026 20:22:55 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,103 +48,118 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-dhchap-keyring-v4-v8-15-78b559207d47@kernel.org>
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
-To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
- Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796732478; l=2781;
- i=hare@kernel.org; s=20260619; h=from:subject:message-id;
- bh=WX530d43eVWH/mKSl4yi4+0bnzXvf2pABSCUzYVGSw4=;
- b=It0kBisz6Sa2UPZC5QCuCaN5qWDLxZQDqjWBUJcv2ejYU9/ohSV6622cjab2syF/T6o6t5JxS
- J8jNdfRgprDDeDZSS5A5t+v4RlCDXvFcKloLJ5UrU/8LC7C5kBOMdhp
-X-Developer-Key: i=hare@kernel.org; a=ed25519;
- pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] power: supply: max77705: allocate bat_info before psy
+ registration
+Message-Id: <B726A1E6-1306-4B15-A508-C553539C141B@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:22:44 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Sebastian Reichel <sre@kernel.org>,
+ linux-pm@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa2559b5d0703a1kunm52fe80bb1646e2
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGUJMVkNLHUoeQ0pPS04dTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=h2yMrmKGhNDaEL0EaWqoF/dBaaCV6zI7vCuLbbHA2H7q3xz853dF15Mn8qqHKlJU2rlW/Fr0BZFOzhd44nj63EF7eLF2FgqlNalZvs5T9Peyj3l/YiSrkFfXy/clkP6HSKoCTItb21L8hf/3tmzkPwrTQn7pxSYhmudBqyJIQ4s=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=/HWzqCPcBp2chi9SRCBC2xjAN+CPBj368yFob3WyKdI=;
+	h=date:mime-version:subject:message-id:from;
 
-Pre-provisioned keys can only be changed by updating the keys, the
-keys themselves cannot be rotated or removed while in use. So disallow
-key rotation when the original keys are pre-provisioned.
+max77705_charger_probe() registers the power supply before it looks up
+the battery info: devm_power_supply_register() is at
+drivers/power/supply/max77705_charger.c:639, and the
+max77705_charger_initialize() call that sets chg->bat_info is at :657,
+with the assignment at :499 (master 292ac9b693fa).
 
-Signed-off-by: Hannes Reinecke <hare@kernel.org>
+Once devm_power_supply_register() has returned, userspace can read the
+attributes under /sys/class/power_supply/max77705-charger/ and
+max77705_chg_get_property() runs with chg->bat_info still NULL.  The
+POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN case dereferences it (:416), a read
+through the NULL pointer.
+
+Trace from a v7.3 KASAN test kernel with an unmodified max77705_charger
+module.  The read came from a second CPU while the probe thread was held
+for 1 s right after devm_power_supply_register() by a kretprobe test
+module:
+
+ BUG: KASAN: null-ptr-deref in max77705_chg_get_property+0x2fc/0x510 =
+[max77705_charger]
+ Read of size 4 at addr 0000000000000010 by task cat/83
+ CPU: 1 UID: 0 PID: 83 Comm: cat Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  max77705_chg_get_property+0x2fc/0x510 [max77705_charger]
+  power_supply_format_property+0x165/0x520
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  copy_splice_read+0x2e5/0x590
+  splice_direct_to_actor+0x198/0x470
+  do_splice_direct+0xe8/0x160
+  do_sendfile+0x5a2/0x670
+  __x64_sys_sendfile64+0x142/0x160
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000010
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x10 is the offset of voltage_max_design_uv in struct
+power_supply_battery_info.  On a kernel without KASAN the same read
+faults in max77705_chg_get_property() and the reading task is killed by
+the Oops.
+
+Allocate an empty battery info and assign it to chg->bat_info before the
+power supply is registered, so that a read in the window finds a zeroed
+battery info instead of a NULL pointer. max77705_charger_initialize()
+still overwrites it with the looked-up battery info, and if that lookup
+fails the probe returns an error as before.  The allocation is
+devm-managed, so the failure paths need no extra cleanup.
+
+Fixes: a6a494c8e3ce ("power: supply: max77705: Add charger driver for =
+Maxim 77705")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/nvme/target/auth.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/power/supply/max77705_charger.c | 4 ++++
+ 1 file changed, 4 insertions(+), 0 deletions(-)
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index 3ee2b887d4dd3b6bf55deda9d1c2bbc6c8bc9577..2a8dcb199aca618142f2c73064d6c6a506016f26 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -20,7 +20,7 @@
- #include "nvmet.h"
- 
- static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
--				 struct key *new_key, bool new_generated)
-+				 struct key *new_key, bool new_generated, bool force)
- {
- 	key_serial_t old_key_id = 0, new_key_id = key_serial(new_key);
- 	struct key *key = NULL;
-@@ -28,6 +28,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
- 
- 	if (set_ctrl) {
- 		if (host->dhchap_ctrl_key) {
-+			if (!host->dhchap_ctrl_key_generated && !force)
-+				return -EPERM;
- 			if (host->dhchap_ctrl_key == new_key_id) {
- 				if (new_key && new_generated)
- 					key_revoke(new_key);
-@@ -41,6 +43,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
- 		host->dhchap_ctrl_key_generated = new_generated;
- 	} else {
- 		if (host->dhchap_key) {
-+			if (!host->dhchap_key_generated && !force)
-+				return -EPERM;
- 			if (host->dhchap_key == new_key_id) {
- 				if (new_key && new_generated)
- 					key_revoke(new_key);
-@@ -73,8 +77,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
- 
- void nvmet_auth_clear_key(struct nvmet_host *host)
- {
--	nvmet_auth_update_key(host, false, NULL, false);
--	nvmet_auth_update_key(host, true, NULL, false);
-+	nvmet_auth_update_key(host, false, NULL, false, true);
-+	nvmet_auth_update_key(host, true, NULL, false, true);
- }
- 
- int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
-@@ -87,7 +91,8 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- 
- 	if (!secret || !strlen(secret)) {
- 		down_write(&nvmet_config_sem);
--		ret = nvmet_auth_update_key(host, set_ctrl, NULL, false);
-+		ret = nvmet_auth_update_key(host, set_ctrl, NULL,
-+					    false, false);
- 		up_write(&nvmet_config_sem);
- 		return ret;
- 	}
-@@ -98,7 +103,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- 		return PTR_ERR(key);
- 	}
- 	down_write(&nvmet_config_sem);
--	ret = nvmet_auth_update_key(host, set_ctrl, key, generated);
-+	ret = nvmet_auth_update_key(host, set_ctrl, key, generated, false);
- 	up_write(&nvmet_config_sem);
- 	key_put(key);
- 	return ret;
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+max77705_charger module built from an unmodified v7.3 source: a read of
+/sys/class/power_supply/max77705-charger/voltage_max_design from a
+second CPU while the probe thread was held for 1 s right after
+devm_power_supply_register() by a kretprobe test module produced the
+report above in 3/3 runs.  With this patch applied the same test gave no
+KASAN report or Oops in 1/1 run and the read returned normally; the
+negative-control module was built from an earlier copy of this patch
+whose only difference is one explanatory comment. checkpatch --strict is
+clean.  The order in max77705_charger_probe() is the same on master
+292ac9b693fa, where the patch applies.
 
--- 
-2.51.0
+A reproducer is available privately on request.
+
+diff --git a/drivers/power/supply/max77705_charger.c =
+b/drivers/power/supply/max77705_charger.c
+index 63b0b4f0cd21..f1cf9cad515b 100644
+--- a/drivers/power/supply/max77705_charger.c
++++ b/drivers/power/supply/max77705_charger.c
+@@ -636,6 +636,10 @@ static int max77705_charger_probe(struct i2c_client =
+*i2c)
+ 	pscfg.fwnode =3D dev_fwnode(dev);
+ 	pscfg.drv_data =3D chg;
+=20
++	chg->bat_info =3D devm_kzalloc(dev, sizeof(*chg->bat_info), =
+GFP_KERNEL);
++	if (!chg->bat_info)
++		return -ENOMEM;
++
+ 	chg->psy_chg =3D devm_power_supply_register(dev, =
+&max77705_charger_psy_desc, &pscfg);
+ 	if (IS_ERR(chg->psy_chg))
+ 		return PTR_ERR(chg->psy_chg);
 
