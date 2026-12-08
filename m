@@ -1,113 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726583;
-	b=dZ/ZoZz/SFeBR4lpn04zFOfe9I9xkPyXRun4OVbdm2Pi0DH8hHPB8zEEMJ2KcflU2Ir3
-	 gzZAVc0/8hbuIRZm22Ez4nYHSlXymikuRBmcrm35eAKQyqzWOdAETMhKVj7sNUlNqZc6L
-	 ei2pgB0n2HC0Zl4FU2Ckd3m0PQEY4O2bfEdVO9h2JYq7pj6jO+hrClo918sJeLXJ4mdPl
-	 VgmmPe3ki6A70PavquPqWwjwXbwTBupnHqKJbd90QN8cdRp77NQ4aOImZhR60OTF6PMxo
-	 cV+LzJ/zgL1oSVWNIwTEsZ5jybnsGEwPcZu78h6arEbPAAuv0kMuhVz/F/HQTv96LXQ==
+	t=1796726812;
+	b=CvARIC09nejfig1e1+74Sef4lt21tSWh0xWys6bUsBRW+oyXiugj6neq3q3n2WecL5zc
+	 /pssLpao7IkFOurk0OJlcGV5vu30LAnfg+1qW9mGHlkQ0lOH7X+iz3SPPxuLayBac0xOV
+	 nTDaU2uhL3yXq9o5Pa/Vd5YQc65/lGRJhs9e41KvmhvhCPuyq24xr4jWZiZ6vCWS+2lRD
+	 jHQ5HShE4iHI8RaInAUqEZyINLwLCc0b0dOdcHYRfaxf7mVzy8hlZ7MLUe+VAfmx+82wq
+	 namtPob88jToC1COuVfUBV2a4f6/LBImBpNsIeR6bZSz/qtX39zqG3senIGhm5OY2eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726812;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
-	b=gJdt7iS3//Fip8WkyMC4E/KLDT9wxoVbAfmSGaKgHm4v++VgXeb+R/XrXXtAgD6Khkkm
-	 cBht1fV+KZfXHB5o/gcEKSpt3zS1WpcpBB8LYvHSzjCp+D4Wd4aOkplkl1bkTY7+/zUlG
-	 qAEh4UW2imnU4FPCcZ5ms3OFvQVozdKlhdQJo8VlKSEbl59waZr/uvTH6JVyrQj9Ziso4
-	 rwjLYjYc8zYHBHiriZuCzMQQnHmbUvpRnEaGzT66mXpCzNVF54Ui2w8XYrdr1OIpB/Onb
-	 8TwGe6ZGBir6QpbE+TAvwKHzzGXHzxt8OFXPDETyMv7U3AgDg0xtuiU2QU0sAfsQmKQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LAB6X2Xqc+K+rIWYu3QRXnQ4czN+zPV/dxpDRPAau1c=;
+	b=0hyHTF1N+YO4o9fwU15/K8GpymFY+dXrKN/WByXUjQ4M7RXRHJA6USSiP8BS12VBVU6X
+	 R+lrLaeRM0uo0pSvywOprBcmEeY4TpjnVCIrD78Ab0wZvSf2lf/2jvpNJLNWNJ+FXRAgc
+	 goQW/yFLPkpmuZnSlsyOOtMVwrBW4kdJWWIrBCycjV6/srSMKQ9HDHDlRfjZl8b1kDKhn
+	 /holPtozbW9IpF7nKV8J6om893setXjOef7xktpHjEVLxDAfEW2wDE3YGY0DFbHRLzq6L
+	 Pso2zr8i9NtQXOfziCjpsEP+b4cBv0m+CYbOhDmQnpngy4MFhP3R/9LjB4vXkWJV/qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3VmBrv6;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RetFF1dn;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF06606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:43:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF06606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D025606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D025606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3VmBrv6
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-389b2887035so469326eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:43:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RetFF1dn
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so4073525e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:46:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796726582; x=1797331382; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
-        b=P3VmBrv6RFamFopBrQIjIM5hnUodHOjOBkH0r6Z7tAE6nUMHe26P2iO5XJ3BdQbDEY
-         LYrDQ/HfJWEkOIGom0vlkW1RHsvXkzrz6vewt2rmx0X1LZqoXt4D5A7LurJDFZKsx6Xo
-         zVPiydTvaaAAnG+to/nVUDkRXUS1AWj5PibMLwevAb7n3WM58koEZfbNFX2MqnhKbsil
-         0rxHnDdbB30tJxEeNzbf4J1fmEobWm/xf2KD2YvpGCR0QzcXEMTysd49N5qce38SRGLj
-         renY0Tbp/OFepez1SiFPbEGF36libAhWEPfKgKuEw5CsB3i//r0rync1c2V7L9O5IXMi
-         zYUw==
+        d=gmail.com; s=20260707; t=1796726810; x=1797331610; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LAB6X2Xqc+K+rIWYu3QRXnQ4czN+zPV/dxpDRPAau1c=;
+        b=RetFF1dnWo/wwxl7wmqYQK6mQccLuikCEgoOvNA5/fe4w+vn/M7d0Tftl3xphAruIw
+         ckHY66Q+KJn+Z7/Wl8InQ+l27mKITR8rW0fgzsb8pB7PV4fasmQvhjy/eWS66l7upM3g
+         vNyJldt0iHFpQ3DyvHKbZiv5IQBgwLBVh1XBpM9P5c9rsF1NPDEYCZIRKTtM7sCA3hWR
+         xI1e46gwyAwnm0B1mU+3pd14M+IqK5ZKXQjVqsjCo/SzScVjcQgc7akp1teZXGg4l8xh
+         GP1cHkZh5Bm8bvPUV/T0lICx69YMy7RQrEsI7MpMbIw4GFYcRJbZ23AVd0xCtyN2qsrB
+         5l7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796726582; x=1797331382;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
-        b=t8wuEnqdP9g+TSDjm5tcngtQiXsVk0duIRjdWubtlizNb7zATmE4hj8VXvIEggyaw/
-         CyFjl80f9SPnJ9ijJ3hXRn2RpKukCXziQt7+Uc0ETCDKhNEJb/tI048IWGC8NJwgyTix
-         xyFNyTKSqRek5CoJZELgJb+KLW987TBatI7+iFZ1oGoU64G5Dv3GgXwDQVbXUu6cxGnx
-         5gMiPybEi7oZol05W2HD6w9gHuOhdza9EFQg4Bub1D2LsILa5MKNBN4t0AicUKyj4C6Z
-         cBOLs3SCsgScZwTDY1DDKdK8hq6LK3x5VxycvswkTebK3D5ZDMQN0wGxc3dxpH4Ew7p4
-         rRrQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZ/zf1beVXJi8bXLC1pizSmpaOpSJ7iDiASXJFwh1XPZ8mwFc7BQycmGF+Yrrjus39e4IqqSMA31T6s4s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTtgpHvQWW3Nq2MkxVn1kYo6V960ssoHyn87G4n0ebFp+3uvot
-	BNJbePWhAk7W6zz3B71H/sSQucQkmPHP9dVBAFNw/sDm+oEvcZYIy/4j
-X-Gm-Gg: AZFdTZeVOcAbqMyoo6jXvv/IAq9WynYuDu4x7uuxU4Hu45wAAVxOmgQwm95DbfV3t6/
-	SVNavzdzaIVIJJt2JIvVvm2EpApOhWmfJIxcf7xrA9TXKJkN/iBqbZP6uc2KJwxaYFbBhKPlGPj
-	i6vUuVy+VDCZzKKxY+d4DD02mzEcn4lWEu1AuQy5nZgCJ6MnAr0MHaqYVBLjM3hOzuMnsE8Xr/X
-	w4KldPUwlYyRFVMrRultnpCF9U3K0cJA59Sc/Q63M+bIqbdJOzsCpM5+jE35aaHHLrzSwiZhLwd
-	whm4qp4SakzodGkzg/iILJbce2m5MOKymILAEUkIhlSlAjeTbYikYLJp12+QYO00DW40ZM0/SjQ
-	KK2yJjO+eKgyqaOlJ+W8eKl3tlg0Y5Fbb6yJbTCw7ntk5hdIXZlVNHH/LlVKGThd3mp3e04fwx0
-	w1RlXZ8qMyaJq7fNT1qNaBN2wpJNzRh/WYCq+j1mu0Tr6sB0+g0nV4K06sfBDrYdU8IHWXcqN9r
-	jGN9AgrO9I/90f1vlReohp+xjKKEqI35tfn+kcFlX8Xlrj/O0gH7ZZwXAkzLeeqKAFbp0ONTrAg
-	cHbjh4lSq2I1QSashgoorcHbxqXlSiGJBkVTwj2zLTWKdnPkWxr7OoIhz6HH1t/e0x6FevbRPNY
-	UYwwEOlMEOLUncHCZJn3ZG6UQBKQbcg9rmyTZFKQqJkCQo0mC
-X-Received: by 2002:a05:7301:d18a:b0:36a:270:ce76 with SMTP id 5a478bee46e88-387521b6831mr13664355eec.33.1796726582247;
-        Tue, 08 Dec 2026 02:43:02 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa43:7765:414c:837c:494c:f447])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm51227157eec.20.2026.12.08.02.42.55
+        d=1e100.net; s=20260707; t=1796726810; x=1797331610;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LAB6X2Xqc+K+rIWYu3QRXnQ4czN+zPV/dxpDRPAau1c=;
+        b=boA//mUHfBPw+EmD/dt+VHMort1YPkOAx84xkp0diqKXPtOpWK+mPBZSfRUD4tkCJ7
+         nuoYuBXUDOVXxt+IYxiqXiBWA1Lb3D+ZUHB5OHRlcDCktL0s2rczNzyUiKMO2yKpD+sc
+         yaFKcTJl0FpEu6WNVPhcmYwz+gkRMWMDiIcAun/PvEq/Nehn+WxHyU9YXmprFSXyX3OV
+         U2hXIwdcHBJHuokXcQMWyNSLi4Aev/JwmsidIu7w3QdENvRJW1oT516j2YhGVc9aq8C5
+         ChikXkLTwKantizMjq+X76PdizFrvtWJwK9uIjoMCM3UlMStKean1KOcSGJrlDLLV8hB
+         QThg==
+X-Forwarded-Encrypted: i=1; AL+hErGeoEpWtjMjHgErFGecuKct3WC+LQWahcE1XE1xETbw/DZR4qpOJCseLiR1qxcf2ARscKyMiSPQaDHdpM8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/X/IDI1kfTLaaxSAvKoRIZjbztTxGxCctP1tmUGQGYw+ufe2U8
+	+YpTj/K1IZ87P6o06bjMqRFBhBfXgIFLUEO9x78e60FCwAbZ01lEcsUDQtJx2JjIsq3xzg==
+X-Gm-Gg: AZFdTZdQJg87F6PvBzfvULJpKJRwQGoVZc7sAgnFwsU6iM3eky6j8QeHPjpHjuMmxX7
+	JGJuz0HHddMOhBqugXz00KGNKQoiDEE454ikYPWbiTpHa6NUF+zdWsgFIaShgVlem2u+m4BsslL
+	tVWfuJ58Kncj/MWM20hiaiWHYmFfOIFnAx5JKznXvVzoc5jWzczf+6TSxCi3i5hHSJ1kVRzIZR7
+	XHELqtbuPXeREaWcG0LlHyhwCocPGV2ZYvKLQj+DQ+A/XircDndZQ6GkoQ2d/GzZpk1cJAeTDei
+	erfUwUelieUi87tmoDfZC7yiCEQ5/rQvG3RZ6hQgOfk32Flh4ahGPWymr0DN+oGF8v4bHu7yFWT
+	xlqW3IDb0ueAmMh9WIpZjayy+AL433v1t29OOE3NWljKHhU/MEWUybDLFk5LaMNTFzc6JeGMXFC
+	bc9NgCmWJ1bhmkWk/BzE6Yo46/1fKnfqsF4kxzBTZ6GBXVFAvh+O/6qQJZRvhZ54OEzkjgSN3uy
+	LlrR562mEiOFkyistgeb3JY85L80HR7sZjr12TZUzJD1zmO3mCqJm6ImJuTfYb1yqOMqj6FpQYp
+	DFqIDWOijMokX3Xl99m7X8cHHw==
+X-Received: by 2002:a05:600c:4688:b0:49e:65f2:db64 with SMTP id 5b1f17b1804b1-4bc06bae1cdmr46091305e9.5.1796726809844;
+        Tue, 08 Dec 2026 02:46:49 -0800 (PST)
+Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07c55014sm44269725e9.2.2026.12.08.02.46.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:43:01 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
-Date: Tue,  8 Dec 2026 07:42:32 -0300
-Message-ID: <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130011623.3475209-6-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org>
+        Tue, 08 Dec 2026 02:46:49 -0800 (PST)
+From: Andrey Misiurov <andrey.misyrov@gmail.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Zhi Wang <zhiw@nvidia.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Andrey Misiurov <andrey.misyrov@gmail.com>
+Subject: [PATCH] drm/nouveau: fix a memory leak in r535_gsp_rpc_push()
+Date: Tue,  8 Dec 2026 11:46:37 +0100
+Message-ID: <20261208104637.792243-1-andrey.misyrov@gmail.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,30 +103,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Alastair,
+Since commit 9802f0a63b64 ("drm/nouveau: fix a use-after-free in
+r535_gsp_rpc_push()") every fragment of a large RPC is sent as a copy,
+and the caller's message is freed only if the reply is not an error.
 
-On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
-> +		usbphy: phy@4100400 {
-> +			compatible = "allwinner,sun60i-a733-usb-phy";
+The message is leaked if a fragment cannot be allocated or sent, or if
+the reply is an error. No caller frees it: r535_gsp_cmdq_push() frees
+the message it is given on both success and error, so callers treat a
+pushed RPC as consumed.
 
-Following Rob's comment on 1/9, I've prepared a revised binding
-(not posted yet) that requires CLK_BUS_OTG for A733 and keeps the D1
-fallback.
+kmemleak reports it when the first fragment cannot be allocated:
 
-Your DTSI already provides the bus clock. You mentioned in your reply
-to 1/9 that you would keep the D1 fallback. The compatible in 5/9
-doesn't have it yet, so could you add it in your next revision?
+  unreferenced object 0xffff888141940000 (size 163840):
+    comm "insmod", pid 4806, jiffies 4294989688
+    backtrace (crc f2232866):
+      kmemleak_alloc+0x61/0xd0
+      ___kmalloc_large_node+0xc0/0x130
+      __kmalloc_large_node_noprof+0x25/0x90
+      ...
+      __kvmalloc_node_noprof+0x54/0x210
+      r535_gsp_rpc_get+0x4b/0x260 [nouveau]
+      0xffffffffa78de195
+      do_one_initcall+0x116/0x6b0
+      do_init_module+0x266/0x810
 
-    compatible = "allwinner,sun60i-a733-usb-phy",
-                 "allwinner,sun20i-d1-usb-phy";
+Free the caller's message on every exit of the large RPC path.
 
-I checked the A7Z and A7S DTBs against the revised binding on top of
-Enzo's A733 tree and your 5/9. Both pass dtbs_check with the fallback
-added, and both fail without it. This was a host check only.
+Fixes: 9802f0a63b64 ("drm/nouveau: fix a use-after-free in r535_gsp_rpc_push()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+---
+Found while reviewing a 6.12.y backport of 9802f0a63b64.
 
-The bus clock part of the revised binding follows your 1/9. Would you
-be happy to be credited with Co-developed-by for it? If so, could you
-also confirm your Signed-off-by?
+I do not have an NVIDIA GPU with GSP, so I tested it with a small test
+module that calls r535_gsp_rpc_push() of the loaded nouveau on a fake
+GSP in memory (the unnamed frame above is its init function). Tested
+on a 6.12.88 debug kernel with KASAN and kmemleak. Without this patch
+the message leaks in all five error cases; with it, the message is
+freed once in every case and KASAN reports nothing.
 
-Thanks,
-Vinicius
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c
+index 3ca3de8..733e382 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c
+@@ -685,13 +685,13 @@ r535_gsp_rpc_push(struct nvkm_gsp *gsp, void *payload,
+ 		/* Wait for reply. */
+ 		repv = r535_gsp_rpc_handle_reply(gsp, fn, policy, payload_size +
+ 						 sizeof(*rpc));
+-		if (!IS_ERR(repv))
+-			kvfree(msg);
+ 	} else {
+ 		repv = r535_gsp_rpc_send(gsp, payload, policy, gsp_rpc_len);
+ 	}
+ 
+ done:
++	if (payload_size > max_payload_size)
++		kvfree(msg);
+ 	mutex_unlock(&gsp->cmdq.mutex);
+ 	return repv;
+ }
+-- 
+2.43.7
+
