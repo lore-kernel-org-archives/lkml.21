@@ -1,102 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796689895;
-	b=eQVfs4BeiuIxbhLF1OjmYQe6AjZ3Hc3p0cQTWHznCj4NLGj1o29GCiR5+AMajee7mfou
-	 YwA5DKmN1mW2VgCf2DjR3NLm9k1uVZxHC2wGfcatAuGnAVXl6HQWEvOeyeNaC9KyziVZD
-	 dEBE+B+RjS+NksMj7L7jMg8poSfdJ46zSiN44xy+e7OiTVFjz38eEhr6D05T/l9ahx2j8
-	 wp7sKcmk0pSaXrRm1PAd85uQMs7dtW4DPYxRF5himIfTipdtS19ScE9G70GYS1FoNXqpx
-	 iD9liUtprBlxsakPBDvaiR+g7mdIEdbMZihMcJo/qXkLxylJCk+j324RnDNJ8Ss+9Xg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689895;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k81dRib//LOw/0OyRYiDipWZpu3vBJFpLeiL77UqZbM=;
-	b=QDutaokn4rZK5jcrhalghl+fQK4m7ulZxqpEnGVzdjzgmH0XoowFvQV2AdTBuBBGm+9s
-	 sT1NCUBxNLYwttawIyHNujYy1ZiNFWYp50Eq3ZvPSrKRUKWIZdbcCI7ip6/tnSQdke6sr
-	 DGGeoWyphh0Zi9g+BwyO50emp74uGqtt7kQyVYAaK8dEqrbTSCTjFLC0YX47Ia3jJyKtd
-	 uFExrsgT12UBCbhtNyddfqEyiqM9YBjKsezeOrjmrytowirSKvfp627jqKnyF6RIuwMcL
-	 Skbcmzmz4G7gIE7xIAkFRHKFbbAM1rlrMdIp2WyNXWHwfcIvxPSsFsEv4VNTeZ5YMUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="b/zcosSr";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.56
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012056.outbound.protection.outlook.com [52.101.43.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796689908;
+	b=zLp9fSONetsxvjeXD2YnB9RNS0zY/QBnpM7Bkek0yJokCwNWPySpnstm/ptkZHnGsllM
+	 uYFqW8swabG77e8Ed+U/RpU7hNU0TIzP3XgY1pIuRGpPM6CHLOp2JKMoUt8gp96W/L5nA
+	 XeORnYgUQ1QoF5RdcKo7JlrpB9mSDSKyw/tcOgK5ih9iT2AGEq5PXWNtgIxQ5Dg6EYaCK
+	 O1zhdwup8BownvVwlWl6HqzrHiIQQ+aO02XKJt6nmpbS5teJJ0pWjbMAhLRUflv28tvDh
+	 /RUljHdpOXVEFnd3x3euZSr1b2gS7jEYQSz9spyCos/eCeNMuVyNPDHlkCNfg9dAy2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689908;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
+	b=Iwz0wzPY7NPouKj4Y8lDV05Hwmjmzm0EexJJODDBDYsfLOu/kWPClVLTLf+fbVqMBruO
+	 TvZyPzq9Uc9FqyERmkZbER9M677QaNLhfYhRhnOpxkYPcutxvMlxD6fgYO7lbhqJVtPgo
+	 ESKMU8N3oO76w//YqrHby6Ahq/fEBda5/k+pquHnj5iLyEAuBbwTCETj+V4PVqqBwOHQT
+	 9FDoS4Mc90CBvQCNFMbaBvI6q+WfIuBEDbZ11gUmWW+2dycoM2+yz3wcOALRfjifGAsSC
+	 FrTL53SmJYXrLyX+2MQtrdRoY06K38t3tzfrtiuj4K+HbR6ER8u3GXKK6naghUfnLYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Osogxm39;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE60606A684;
-	Tue,  8 Dec 2026 00:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE60606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205EC606A6A6
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:31:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205EC606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=b/zcosSr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ag5l4j2w9xfQEPpDHBchEXQVr35ut2wmCCVcCutOkWJKMDxDfgKZkJFp7cLymQdavu02qRvqf1S8Uo96Pc5s53JDFsJhaRdzOF8r2CL11R7TiBGhCcpBlox8bE4sUATC/t34J9bgAghJw8iAA9BzcRikf2xZTlcDwb+ecclYhfugcLwPd1EOvW4EOU3rP39aQ9VnyJ6zsdjHSLhC3iO8XX+JVc3rBGktg8fxqK7rH9u5KOBkpvfGE6lVqDKohDMT3G7s8iCYJ6Rowb/U8aIxk2MucdIl5i0VwbDblLOrCYHKTVUsObAupPOKboIgOXF7rDvn1OEdI8Bvpy06EGgt2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k81dRib//LOw/0OyRYiDipWZpu3vBJFpLeiL77UqZbM=;
- b=rtjAaX3NHPVSKEpgr/rz52Ef9L24GHNQHJcV6CfBlpw/V01zwf0wTW96jmTxRBRY2SiLwTPEWGwn32t2zp1SKzni2BjbK00KaNrVh4DH3Nz9gDDLaeY/9xc0pXROM31lwcVc8+wtoL4AscfaBOBvqGNp0WioNaVLwFhU15V/KXLjnaLlRSZgi9JIc3IUcL7YpIaA5xTidtF3NHPy72V546pjW3n3UV18A2b/JMilAAi+7O78qRA1MgVckPyyachQMn59EC7rWDnjYf9IMeIwwrIory9MXIyVaCKtcl1Nr5H6BLvGLKmaZpIlaDk9j9NJoxQtv6KXKs3wixu8i/ZsBA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k81dRib//LOw/0OyRYiDipWZpu3vBJFpLeiL77UqZbM=;
- b=b/zcosSr/kJwESm4Xz1+ZJ0TfICqYai3SoEm+B2blPeBpQW+OWssckhghRTwHFvFE/Dymnxv2phR+vHPJyXyTXC78nR6AlGd8iKDCwDFXmHsNme7M8wDAPdN/2NHX0sAfM8xJpvFvs+A9ZeGcJ9QaR6JPVjsgtPuyCQkLzQNPljiQ3PxoETdThtSQoTkkBHgxn1v1S3h8PWpn4PtoYuIba2JMKRwgVw+QUTSJE74T1nfbLRX2Nk4kYwr7d7YHTNmEQKR8S+0CC0HuBChPnAVUGflLtiVpqqJkZIMepG4EpGDWvsuUr3Av/ELLECkAwEiv3D534kpKjB0YKKvf93lNw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
- by PH7PR12MB6561.namprd12.prod.outlook.com (2603:10b6:510:213::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:31:21 +0000
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:31:21 +0000
-From: David Cemin <dcemin@nvidia.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	W_Armin@gmx.de
-Cc: mpearson-lenovo@squebb.ca,
-	derekjohn.clark@gmail.com,
-	xy-jackie@139.com,
-	i@rong.moe,
-	marco_giunta@outlook.it,
-	ciro.pedrini@gmail.com,
-	ldemarchi@nvidia.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 3/4] platform: lenovo: wmi-fn-keys: ignore the keyboard backlight level events
-Date: Mon,  7 Dec 2026 16:31:08 -0800
-Message-ID: <20261208003109.1218014-4-dcemin@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208003109.1218014-1-dcemin@nvidia.com>
-References: <20261203000251.1006053-1-dcemin@nvidia.com>
- <20261208003109.1218014-1-dcemin@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ2PR07CA0002.namprd07.prod.outlook.com
- (2603:10b6:a03:505::25) To CH0PR12MB5089.namprd12.prod.outlook.com
- (2603:10b6:610:bc::8)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Osogxm39
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921e4a71d6cso71126136d6.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:31:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796689905; x=1797294705; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
+        b=Osogxm39q4kCW0ocJFAxxMMvwg7ltbzWGJ0xFNkMoZAQK4Kaxin/gggGRBZTkueTDS
+         /UXQFo5htROyJZL2I+O5nmvAe9W/mF0SkfaT9GKLATHOxeb98TyaV2NGJCT5758wdQT9
+         2lxZ/933PQJR/u5GrXb5ck+uaEdKOcNbqjegJtulO+ULz6G30nqHxs0A3OVPYuf+92Fk
+         W+8F+F7RxCmTLAx36F2n1Uk8m2HiwbV0PIzfx/Bvu4ISzHmqQJGIPxZ19T8lIKy8oubf
+         xNee2tSQLPRWTrQX5Gjwxayq3y3KOZyIMftMFGT+qCUFco6tJSlMBy0piJ6payxNxkMk
+         MQfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796689905; x=1797294705;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
+        b=wIIlNKo2zvIM1VZW+hch8UK7avtHaiz8SHWvqdkHE8LWCcEE7BtkT7UhJPJQBn79n7
+         bs/PHVVGnS4JVd6TB2x8JzJjLL7O3iYDmlZZQmaOpHoXorPKNp2uPDI/wgJOMh5YSqF2
+         Afqw/CR9jj9pgawKRvCHe38Mm1mJQECYN6211AWfs5YpdFSoSBBTyqbnV43P0HQ7/BzT
+         k2gGdHoO2+LavKU/TiS+f5ox4dmiQfGWjxAprA9s6GJhNVLKZGffX4hOCp+R1v7+afV+
+         BPLfpUj/q+33kTr3HE+yMaEbXV99emYaOR4tL4YXYfMJWeJeFXwkJTD40YWmr+RqfCpO
+         dqLQ==
+X-Forwarded-Encrypted: i=1; AL+hErFOdDkahg23pkCThqy9dpE3YuJ+AJrq1R4Z7TQzYxItmyljhx1yNN5wdyL/SXDvT2iza5p9LgKNGhL52fo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2hIEe7rxuEKfx660BdJeF1kyp8V6b0P5Ctfb9Xl8LZKCyPIVM
+	3U+BOnBeVcbKQJph5o/XNS/8pa/ICTY3IF1qFrMOIBylwaU/Br0uyHK3KaYqBzQ+RKIyA9oAgXJ
+	AIWbsbWdKtQ==
+X-Received: from qkbd22.prod.google.com ([2002:a05:620a:31f6:b0:945:e9b7:7c18])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3190:b0:93c:2c15:e510
+ with SMTP id af79cd13be357-94a82dec593mr1844880885a.37.1796689904766; Mon, 07
+ Dec 2026 16:31:44 -0800 (PST)
+Date: Mon, 07 Dec 2026 19:31:44 -0500
+In-Reply-To: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,93 +77,124 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|PH7PR12MB6561:EE_
-X-MS-Office365-Filtering-Correlation-Id: d831a64b-e31a-4ae5-63ee-08df54c292c4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|4143699003|11063799006|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|10067099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	MGrsyN1tTeGa0TCWBjeTwNkjvGyn/guAb1nRSumytmy4qQqNmDJVSlhvijaZJXjQfKTfEmsxU3j+U5TINhfIPBn057W2ujzMnwpturQEzcBS4CP625s2PKwVNR2dKLOSCdvMppE3m3/VqAOWhPj8t4UJTU+rPV7NTE+Y1WSwG8KTUXjBfC9TFS6gKsGvJfpTV/wj51IrUox9bsFYLPBPw7tB5RSiIGlAlQMgJSQGl56LzaKN0Hybsz33iHTTxKJraMKLTw5UANj5d04hPEHl292R0/X25VHtSMx0X/8NxFUmRES4/V7ei5PfWBRv3tgifxB22OkXKoKYtuqoAe5+s6kKQbfS9hOdcFhh5FnNVNBpBJUWwRyOFd/2ZTeCdg5JDqkH4Ic6Me8yIjNSeRTXGclSm7BSueC8rzGiCrpJyqCMUbNtx+CzHS1sP5pBs7YzqRWAWI8y/X8qoD6/fg75815tmVm8daC9pEuwG840yJKcmGgyi+gLJtnGjcEZk4vk5iTEMZetvrhVe2spUUMu61tDjpRrzrQKjoS0MSxk+TDhflrwfanLQV5yZjUIpukTW+I8Aaz0WXirJgrSRuFQcB08FtoLXeMgwR7V7++2pwg5Ms1YTmiX3YYgN7xGnmLWtELZbrOXOA60kC9uYFfOtAxIX8mAwOo5kvYHDFV4CKM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(10067099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tcFq7uGNEH0BEjXIE47Vy9NsCuYX937o9bOs6ygr/of/UNwTb8pgJ7K+19NU?=
- =?us-ascii?Q?7dYvGnmYrGeq9WlqpJ/dkT0JCcoomq4cmocAOYisqeKnOx10mgOM/qm1xyll?=
- =?us-ascii?Q?qmPyiC+A+4ZrpcRDhQs4uso2jRUZpbW07vx8nXlWgxWWAOju6/MOI0Q893XM?=
- =?us-ascii?Q?POaon/C79lkjcJZYOVdrcCG8ztxITN2K5StM5olpR9omwch/pj/UWvT/VnKh?=
- =?us-ascii?Q?2e011aJAlkVR6XBu853chcSfzocE174tE6zWxyTZstIOt9jQG9PZ1DIYk9lT?=
- =?us-ascii?Q?cHb8DIz97dWXkckYwE3rFH/NPBgAMBorqSSHv4yL/jisF0XmFPJIEGcXAfyD?=
- =?us-ascii?Q?2y65SGauiaBBmxBJljEEGpe1tS8XBvpYPV+FyInezb1Iv+1sPlf4lkG3oJVW?=
- =?us-ascii?Q?oz15wK7EninOJNuORIzLGOaqGhZ+61RdWg9RXHZPwrugrtFZ9EPa2UIUoraW?=
- =?us-ascii?Q?U7o+l5hrl/lXcnQOXm4UixE5gQQ42DFutNGKXp7Ly8eZhwDUvNU99GG93Z2E?=
- =?us-ascii?Q?gpTI4a2bEiLvt3x25UK7l1KmrkBAa8DPaPuGZAXA0uXr5qDhdf7TMs+/Jr+0?=
- =?us-ascii?Q?LCHYu9IL54TPgjBPrMw15JPz1Yfo5YRW0cwuwRZxQX3YJRGXfA0WUVe0d2ej?=
- =?us-ascii?Q?imByKFlNrqUevJeSc4odwzIYHf9fsOnI+je2AKu55+KeXfS9LLcoJkGVX5Nm?=
- =?us-ascii?Q?wr8o7XCieDI4FuChk89d5ps7ZfsWVnSTP9Pw1oeGgtws0Hs1ESRTr2sMcmxU?=
- =?us-ascii?Q?vG6GRSIYEqPndfZmuNyfhifbGAphJTRko+0dV7kXpFJmhxw18QQukRFkvlc+?=
- =?us-ascii?Q?gx77g3bDpwNuhsNYvYm/vUDfHkgyidiynHYJcZoQfm8EWJvCv8e3O1dt4ppo?=
- =?us-ascii?Q?5TI1zt6gaF0c3bzVttpxxXboCqumSZOX+v5jePmoBxkjQ/1h5XpR2dGz/EUh?=
- =?us-ascii?Q?K+Ayp5kV49kAzpzvDTxGN3iHh/liUk5TQ+WDn/EBijwFmNDj8AbA95Cetn6U?=
- =?us-ascii?Q?NY4JaDn3viWZ3hBKN9/hmUgX+hZmPuaWMcaHLXP1pC8p8NqZQfWpMNeU47Gc?=
- =?us-ascii?Q?Q89d3tQpWOxNg1FJtu0yxzr/ibjujoEahCT78pa/wVsd1oT5+XQNDbKGfeg3?=
- =?us-ascii?Q?BvWvijs2qA0lG0g44z4XYSVGFrSSoicbfpHLSjyyw/GtGTSO0OrtfjLeUw5Z?=
- =?us-ascii?Q?pUJF74F+y1nzSoi5JgHA/GK3kcU2niN+WOAurdsyBfLoNHyls/wkSNXQSNQ4?=
- =?us-ascii?Q?ZmLGMTG1E+fo2L9cuhUg3fWstVAVpWIsnYOltXImQCyq8lmHNw5Qivj92EOn?=
- =?us-ascii?Q?w+IMks0TL1qkxH+JJjNuYFIGIPBiyudDWvMGopFZsI25dXtMTvfbiwmSz62w?=
- =?us-ascii?Q?7hdZVjzcgls1hs9GYK+rqNmHr1o+2FLWsXEoo1u5DDk3q25HM4XQcypH3ZtO?=
- =?us-ascii?Q?9U9Y+zZQyR8zlgU5Ynk/qkkWVoenG5RAP4DUohX6tv0EdmRlDDBud9TtnztG?=
- =?us-ascii?Q?RxwDGtHBcxm9OsuHpYPbrIA3MXJ1B4KCirg2NIivsybOSpBzIug3wFpjIWMn?=
- =?us-ascii?Q?Nw/p+Auh5rVNldz1Tu7v6wwC+oArr+ZX1LOK012BNHCYvgnBEHGq0IhUooeN?=
- =?us-ascii?Q?x8/nrZn946Xh8F+XglZYLtawc+pJiT4/mGm3rbY9jXffh9D+trZrzJ66dvPr?=
- =?us-ascii?Q?IdTK3swMbUcKZwiZYW7CO8pZ1ABWD9fT35qul46U7Z/1y30O4SVp/Xqw117E?=
- =?us-ascii?Q?IaRA3AxeoQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d831a64b-e31a-4ae5-63ee-08df54c292c4
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:31:17.3910
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kj6FTh3LB3Rr5E1nifM3CNEmnaVqwkdlp2frx6ZcSYWqId/sGPCGPY7OOdW+sz+s4FW96PW/XT3/r3wBgLU/QQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6561
+Mime-Version: 1.0
+References: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+Message-ID: <willemb.db3cc3627685@google.com>
+Subject: Re: [PATCH net-next v2 0/2] net: dsa: realtek: rtl8365mb: offload ETS
+ strict priority
+From: Willem de Bruijn <willemb@google.com>
+To: Oleksij Rempel <o.rempel@pengutronix.de>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca <luizluca@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>
+Cc: "=?UTF-8?B?QWx2aW4gxaBpcHJhZ2E=?=" <alvin.sipraga@analog.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kernel@pengutronix.de, 
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Content-Type: text/plain; charset="utf-8"
 
-The Yoga 9 2-in-1 16 reports the keyboard backlight level selected with
-Fn+Space on the Fn key event GUID: 0x40 for off, 0x41 for low, 0x42 for
-high, and 0x43 was seen once while cycling. The firmware changes the
-backlight itself, so these events carry no action for the OS; add them
-as KE_IGNORE entries so they stop being logged as unknown key codes.
+Oleksij Rempel wrote:
+> This series adds strict priority egress scheduling to the rtl8365mb
+> switch ports.
+> 
+> It uses the ETS qdisc interface, as ksz9477 does for the same setup.
+> When ets was chosen there, the priomap problem described below was not
+> clear. ksz8 uses ets the same way. Solving the priomap problem in
+> sch_ets later is likely simpler than moving these drivers to another
+> interface.
+> 
+> By default, the driver sets all queues of a port to weighted fair
+> queuing (WFQ) with equal weights. No queue is served before another.
+> 
+> To enable strict priority on a port:
+> 
+>   tc qdisc replace dev lan1 root handle 1: ets strict 8
+> 
+> The qdisc must have as many bands as the port has queues, eight on
+> this switch.
+> 
+> To go back to the default:
+> 
+>   tc qdisc del dev lan1 root
+> 
+> These commands change only the egress scheduling of the port they
+> name, also for frames that the host sends on it. Frames that the
+> switch sends to the host leave through the CPU port, which stays on
+> WFQ.
+> 
+> The ETS priomap is not offloaded. The figure shows how the switch picks
+> the egress queue of a frame that leaves on lan1:
+> 
+>  lan2 (ingress), forwarded frame          host, frame sent on lan1
+> 
+>  port default    PCP        DSCP          skb->priority (TC_PRIO_*)
+>  802.1Q prio  (trusted)  (trusted)                 |
+>      |            |          |                     | priomap
+>      | pcp_to_tt  |pcp_to_tt | dscp_to_tt          | (TC_PRIO -> band)
+>      v            v          v                     |
+>  +------------------------------+          +-------v-------+
+>  | traffic type (TT)            |          | sch_ets band  |
+>  | DSCP > PCP > port default    |          | strict: 0 1st |
+>  +--------------+---------------+          +-------+-------+
+>                 |                                  | software only
+>                 |                                  | DSA tag, no class
+>                 |                          +-------v-------+
+>                 |                          | CPU port      |
+>                 |                          | default -> TT |
+>                 |                          +-------+-------+
+>                 |                                  |
+>                 +----------------+-----------------+
+>                                  |
+>                                  v
+>                      +-----------------------+
+>                      | TT -> traffic class   |
+>                      +-----------+-----------+
+>                                  |
+>                                  v
+>                      +-----------------------+
+>                      | lan1 egress queue     |
+>                      | strict: highest first |
+>                      +-----------------------+
+> 
+> The switch and the ets qdisc use different inputs:
+> 
+> - For a forwarded frame, the switch takes a traffic type from the port
+>   default, the PCP or the DSCP. It then maps the traffic type to a
+>   traffic class and a queue.
+> - The ets priomap maps skb->priority values (TC_PRIO_*) to a band.
+>   Unlike mqprio and taprio, sch_ets does not set the netdev traffic
+>   classes (prio_tc_map).
+> 
+> The driver therefore does not use the priomap to program the traffic
+> type to traffic class map of the port. It cannot check the priomap
+> against that map either, because the two maps have different inputs:
+> skb->priority values on one side, traffic types on the other. The
+> driver accepts any priomap and does not offload it.
+> 
+> Tested on an RTL8365MB-VC.
+> 
+> ---
+> Changes in v2:
+> - Link to v1: https://lore.kernel.org/r/20261124-rtl8365mb-ets-strict-v1-0-6ab01ad545c8@pengutronix.de
+> 
+> ---
+> Oleksij Rempel (2):
+>       net: dsa: realtek: rtl8365mb: default the egress scheduler to WFQ
+>       net: dsa: realtek: rtl8365mb: offload ETS strict priority scheduling
+> 
+>  drivers/net/dsa/realtek/realtek.h        |  14 ++++
+>  drivers/net/dsa/realtek/rtl8365mb_main.c |   8 +++
+>  drivers/net/dsa/realtek/rtl8365mb_qos.c  | 107 ++++++++++++++++++++++++++++++
+>  drivers/net/dsa/realtek/rtl8365mb_qos.h  |   3 +
+>  drivers/net/dsa/realtek/rtl83xx-qos.c    | 108 +++++++++++++++++++++++++++++++
+>  drivers/net/dsa/realtek/rtl83xx-qos.h    |   2 +
+>  6 files changed, 242 insertions(+)
+> ---
+> base-commit: 81159a672c331993566a12ad8e07532b38355cba
+> change-id: 20261123-rtl8365mb-ets-strict-113214ad321a
+> 
+> Best regards,
+> -- 
+> Oleksij Rempel <o.rempel@pengutronix.de>
+> 
 
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: David Cemin <dcemin@nvidia.com>
----
- drivers/platform/lenovo/wmi-fn-keys.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/platform/lenovo/wmi-fn-keys.c b/drivers/platform/lenovo/wmi-fn-keys.c
-index 00df63e73268..2bf5c3b80eca 100644
---- a/drivers/platform/lenovo/wmi-fn-keys.c
-+++ b/drivers/platform/lenovo/wmi-fn-keys.c
-@@ -83,6 +83,14 @@ static const struct key_entry lwmi_fn_keys_keymap[] = {
- 	{ KE_IGNORE,	0x19 | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x1a | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x21 | LWMI_FN_KEY },
-+	/*
-+	 * Keyboard backlight level after Fn+Space, handled by the firmware:
-+	 * 0x40 off, 0x41 low, 0x42 high
-+	 */
-+	{ KE_IGNORE,	0x40 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x41 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x42 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x43 | LWMI_FN_KEY },
- 
- 	/*
- 	 * WMI keys
--- 
-2.56.1
-
+Realtek DSA maintainers, PTAL
