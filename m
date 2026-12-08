@@ -1,43 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712013;
-	b=M6mCjDji6mXysyNh4Yt9E0hHG/fAMCSUFXPXGUrGu7EzpBVhyJpiAdybGep54mmQbKZR
-	 t674fPPiL5g/63dY16hCvEwAYTQ0tLnpJoRDMG9PrGC2E+xUs7vsAl+usHvEDQXD7KDVv
-	 KKKQG650dSeAp058Gd8A3l9j4BIrIR3vU8zF9gW5+iYFdOFvJIHTg4+MaR+mb9usiyG4H
-	 t9hKJXij9WwR3LVuLMAPGku7MsOqTV2aH4C3qrR1oHH1DqaHCbRxa0Qr+qJ0pkaLEczi5
-	 e0pYlk8C769PdfNsnIcxFXnjIZUH0Y9lrJYt2+q4beLyK175IeKwyzgT9YKzMzRJ/QQ==
+	t=1796712049;
+	b=TSJmkCbWGnXHdssjxfA5x2JzRUDn0kTRHvFQf9oVbz++T6P+sjS6PkWWIqgBI1aE8X/5
+	 rTTMuq5N5yA6/zHJa42fpc04AFLyu4nPC3+29iPBtcFtS4cGmWeTfj2DJ1jEwHSPfIHin
+	 upkFCWC5N0K37/nBhWf4mQMPQUIBJlfaj3tk/K0eeEH0F3AQcTICNWJFAzhGTNXjo8HU9
+	 xHPbeO7gU7/+zx0QM53oL0ZgezMC8x4EvFGx9xHBlca+udtGmAVPPJaSxSgdDFgE98BcB
+	 Us7E6Da8ycnQ5Yqr6pqJvM259nyzPULf6UHzFIDDWS85addL6EtkCyDizyPa652z7Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712013;
-	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=yKR7RuxXdocAR0OBgJbgkVIILgYpk9DcxUixeKtHIbk=;
-	b=rlKHPJGH7VYW1TrdM4uEArznR7UYK2RWTrWQ/c/7FB8jb+fF3shrMTEdqs4eJGFe8sIw
-	 9OLAtHQlCeWub3vMa2JcUQ0e4fzYSLusk7xZrMS9voC+mXIQIC16rkfmziUpk9jh4d/0J
-	 KdEro34XxwjcuxWCOocCOfOnEzygMFxD1otO3MEPYaynY62RvccrBiEoVdFLc+SWvQC/s
-	 /Ainl4cz2Rt+i35eKoZwzfSts9G3uFsLi3JaJ06dno3vMS0NnbhGezh78SMVcZaO23kEU
-	 n2Uz1e91JiDaraM9XoUNluTvAnHpjFG+WSq3EXN2aB+FVFfiAEJF+KySuRWlKVahzng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712049;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
+	b=Q8r9rMCqmuAfTFqXXjnwcRCE/KaPTXFZZ+CSeViw4JQWq3g8fCiQguepAdFtFESAGkM6
+	 VrGBlc5AJ2ISgEK5SDkpTDUiIYlAtg79aJTkWNkBT/u21gYAAv3T156QRV4bkiXne7NvQ
+	 AZEzO2zbdfnb92R9Fb73FdgW6Y4dP9j0JyiNstIjpAGPvxAp3fABBpPjk2jmHTI/NJMP3
+	 B+ey/bDfxzTRRl1FpiEJ2u7VB/btMsg2YeIWLSRxPbaR/ULQOBesMt15lfy/JfLK5ngem
+	 r3tvzyjJl3KjWv3W37VY1LUNC5xQvIOHMjdeoDcL2cxmBDJE6ZoUOBrXoQdWHnrhZgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aTdvGBOP;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j0G/ol7B";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816DE606A31D;
-	Tue,  8 Dec 2026 06:40:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD7C2606A31D;
+	Tue,  8 Dec 2026 06:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aTdvGBOP
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 701d6b074;
-	Tue, 8 Dec 2026 14:40:05 +0800 (GMT+08:00)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0G/ol7B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CF621F0092B;
+	Tue,  8 Dec 2026 06:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796712049;
+	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j0G/ol7BPobwclH3/Lz5Z5KNI4bh7LyS1p6j/Js4vTFbNnbkFh9lG8ZwLdnRiB52x
+	 mlC8c11fO8SkNZip+O8AT+WJn/n+xaEq0lglHFM3grn+V3SZ2VxZ06RWKZDZNqWt0F
+	 slSoDkZE1kPY5NQONp3qMsQjTv2fziTmCnWSQDdBuDhT80KnekD8Sf5YqseznwEpVj
+	 Zr4LDjrv0hvzFzODgzFFjbzvS1uQe0BRBj0IrKpWJ40Qa+mZQj1eY7KMyiAPoTt+ZE
+	 /3V6esQlOgXBKH4b4BLDeumk7VbSGgix34xkLpUqzuZI10ESdpCKa2wtOSzZ8Kmjyh
+	 I7pB8kchjKdKQ==
+Message-ID: <eefbe298-44f4-4be9-a866-8ca61df206df@kernel.org>
+Date: Tue, 8 Dec 2026 07:40:39 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,209 +50,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH v2] platform: goldfish: pipe: Fix NULL deref in open() during
- probe
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <2026120850-impending-avalanche-1b65@gregkh>
-Date: Tue, 8 Dec 2026 14:39:55 +0800
-Cc: Kees Cook <kees+treewide@kernel.org>,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- =?utf-8?Q?=22Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29=22?= <u.kleine-koenig@baylibre.com>,
- Jin Qian <jinqian@android.com>,
- Yurii Zubrytskyi <zyy@google.com>,
- Danilo Krummrich <dakr@kernel.org>,
- Takashi Sakamoto <o-takashi@sakamocchi.jp>,
- Bjorn Helgaas <bhelgaas@google.com>,
- stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <2DD29739-94B4-45C2-A1F7-133000F3F303@stu.pku.edu.cn>
-References: <15740C8F-368D-47BE-9772-D2423B8903D7@stu.pku.edu.cn>
- <2026120850-impending-avalanche-1b65@gregkh>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25461808003a1kunm98856bbf14e01d
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRhCVk1LTE0eTUodQ04aTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=aTdvGBOPSbEBSGMBNa4dCLWRsIDalB+pWdt0wwxxWTIg8fPwo9Qg/ZKT13C3wsC5+LLsGm4dbCt63+cBsPnB7mvItM4RB9Kd/eqRJY7Zl92tFQeH5AW37nU4crVqDzdRC2c3Fh+rf/b8JM+ge7UipsYKfG3bxDCa8dahbbjCEeE=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=yKR7RuxXdocAR0OBgJbgkVIILgYpk9DcxUixeKtHIbk=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
+ =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
+ <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+ <axasUJOknSdOWZfc@kernel.org>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axasUJOknSdOWZfc@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-goldfish_pipe_device_init() requests the IRQ and calls misc_register()
-before it allocates dev->pipes and dev->buffers, so both are still
-NULL when the interrupt handler can run and /dev/goldfish_pipe can
-be opened.
 
-If an open() is served while probe is still between misc_register()
-and those allocations, goldfish_pipe_open() finds
-dev->pipes_capacity =3D=3D 0 and dev->pipes =3D=3D NULL.
-get_free_pipe_id_locked() then takes the grow path, where
-kzalloc_objs(*pipes, 0) returns ZERO_SIZE_PTR, and the store
-dev->pipes[id] =3D pipe faults:
 
- BUG: KASAN: null-ptr-deref in goldfish_pipe_open+0x17c/0x3e0
- Write of size 8 at addr 0000000000000010 by task sh/82
+Le 07/12/2026 à 13:53, Mike Rapoport a écrit :
+> On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+>>
+>>
+>> Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
+>>> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+>>>> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+>>>>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+>>>>> inittext section writable").
+>>>>>
+>>>>> Remove it.
+>>>>>
+>>>>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>>>>> ---
+>>>>>    arch/s390/include/asm/set_memory.h | 1 -
+>>>>>    1 file changed, 1 deletion(-)
+>>>>
+>>>> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+>>>> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+>>>> set_memory_rwnx().
+>>>>
+>>>> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+>>>> architectures). Collapsing calls doesn't seem to be the worst idea.
+>>>
+>>> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+>>> added on x86 and maybe others as well.
+>>>
+>>> Since the rework is going to be slow, I can take it from here and post
+>>> a more general patch that updates other architectures too.
+>>
+>> RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+> 
+> True, but the essence is the same :)
+> And I like RISCV name better.
+>   
+>>>> Something like the below maybe?
+>>
+>> Yes would be nice to just do like for set_memory_rox(), with a fallback in
+>> include/linux/set_memory.h
+> 
+> I'm rather thinking that all architectures that support set_memory should
+> have one-step set_memory_rox() and set_memory_rw_nx() and the stub in
+> include/linux/set_memory.h will be empty.
 
- Call Trace:
-  <TASK>
-  goldfish_pipe_open+0x17c/0x3e0 [goldfish_pipe]
-  misc_open+0x1a0/0x1f0
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  do_syscall_64+0x116/0x5f0
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+For powerpc I'm fine adding set_memory_rw_nx() , it already has 
+set_memory_rox() anyway. Make failure handling easier, avoiding partial 
+changes.
 
-Later in the same window, with dev->pipes_capacity already set but
-dev->pipes or dev->buffers still NULL, the same path reads
-dev->pipes[id] and writes dev->buffers->open_command_params through
-NULL. An open() loop racing the probe reached the dev->pipes[id]
-read without any artificial delay.
-
-misc_open() calls ->open() with misc_mtx held, so the task that faults
-dies with the mutex held: afterwards every open() of a misc device
-blocks, and the driver can no longer be unbound.
-
-Allocate dev->pipes and dev->buffers first, then request the IRQ and
-register the misc device. The interrupt handler reads dev->buffers,
-so the allocation has to precede the IRQ request as well. The error
-paths of devm_request_threaded_irq() and misc_register() now free
-both buffers.
-
-Fixes: 726ea1a8ea96 ("goldfish_pipe: An implementation of more parallel =
-pipe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-the platform device supplied by a stub module. The probe was stalled
-for 1 s after misc_register() with a kretprobe, and open() on
-/dev/goldfish_pipe was issued from the second CPU during the stall:
-
-- unmodified driver: the oops above, 10/10 runs; with master's file
-  (its devm_kzalloc_obj() line spelled as in v7.3, see below), built
-  as a module the same way: 2/2
-- with this patch applied: no splat, 3/3 runs; open() after probe and
-  unbind behave as without the patch. The module for this was built
-  from the patched goldfish_pipe.c for the v7.3 kernel, with
-  devm_kzalloc_obj() in goldfish_pipe_probe() spelled as in v7.3.
-
-On master (d14d00a5fea1) the patch was compiled as a module with W=3D1
-(no compiler warnings) and checked with checkpatch --strict; it has
-not been run on a master kernel.
-
-On master 292ac9b693fa (v7.4-rc6) the unmodified driver, built as a
-module from that tree, was run with the same stub platform device and
-the same 1 s stall on a v7.4-rc6 kernel: 6/6 runs hit "BUG: KASAN:
-null-ptr-deref in goldfish_pipe_open+0x191/0x3f0 [goldfish_pipe]",
-with the same write of size 8 at address 0x10, and the allocation
-order in goldfish_pipe_device_init() is unchanged.
-
-The reproducer is available privately on request.
----
- drivers/platform/goldfish/goldfish_pipe.c | 42 ++++++++++++-----------
- 1 file changed, 22 insertions(+), 20 deletions(-)
-
-V1 -> V2: Drop the comment in goldfish_pipe_device_init(), as requested =
-by
-    Greg Kroah-Hartman.  No functional change.
-
-Link: =
-https://lore.kernel.org/r/15740C8F-368D-47BE-9772-D2423B8903D7@stu.pku.edu=
-.cn
-
-diff --git a/drivers/platform/goldfish/goldfish_pipe.c =
-b/drivers/platform/goldfish/goldfish_pipe.c
-index e30128e771ca..d96a45155048 100644
---- a/drivers/platform/goldfish/goldfish_pipe.c
-+++ b/drivers/platform/goldfish/goldfish_pipe.c
-@@ -805,30 +805,12 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
- {
- 	int err;
-=20
--	err =3D devm_request_threaded_irq(&pdev->dev, dev->irq,
--					goldfish_pipe_interrupt,
--					goldfish_interrupt_task,
--					IRQF_SHARED, "goldfish_pipe", =
-dev);
--	if (err) {
--		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
--		return err;
--	}
--
--	init_miscdevice(&dev->miscdev);
--	err =3D misc_register(&dev->miscdev);
--	if (err) {
--		dev_err(&pdev->dev, "unable to register v2 device\n");
--		return err;
--	}
--
- 	dev->pdev_dev =3D &pdev->dev;
- 	dev->first_signalled_pipe =3D NULL;
- 	dev->pipes_capacity =3D INITIAL_PIPES_CAPACITY;
- 	dev->pipes =3D kzalloc_objs(*dev->pipes, dev->pipes_capacity);
--	if (!dev->pipes) {
--		misc_deregister(&dev->miscdev);
-+	if (!dev->pipes)
- 		return -ENOMEM;
--	}
-=20
- 	/*
- 	 * We're going to pass two buffers, open_command_params and
-@@ -840,10 +822,25 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
- 	dev->buffers =3D kmalloc_obj(*dev->buffers);
- 	if (!dev->buffers) {
- 		kfree(dev->pipes);
--		misc_deregister(&dev->miscdev);
- 		return -ENOMEM;
- 	}
-=20
-+	err =3D devm_request_threaded_irq(&pdev->dev, dev->irq,
-+					goldfish_pipe_interrupt,
-+					goldfish_interrupt_task,
-+					IRQF_SHARED, "goldfish_pipe", =
-dev);
-+	if (err) {
-+		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
-+		goto err_free_buffers;
-+	}
-+
-+	init_miscdevice(&dev->miscdev);
-+	err =3D misc_register(&dev->miscdev);
-+	if (err) {
-+		dev_err(&pdev->dev, "unable to register v2 device\n");
-+		goto err_free_buffers;
-+	}
-+
- 	/* Send the buffer addresses to the host */
- 	write_pa_addr(&dev->buffers->signalled_pipe_buffers,
- 		      dev->base + PIPE_REG_SIGNAL_BUFFER,
-@@ -858,6 +855,11 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
-=20
- 	platform_set_drvdata(pdev, dev);
- 	return 0;
-+
-+err_free_buffers:
-+	kfree(dev->buffers);
-+	kfree(dev->pipes);
-+	return err;
- }
-=20
- static void goldfish_pipe_device_deinit(struct platform_device *pdev,
---=20
-2.43.0
+Christophe
 
