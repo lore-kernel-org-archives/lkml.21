@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725019;
-	b=neuptv1BAu3R1mc8KOTaSQSSM64FMmmTPeqYohHz20vRSmsa/TJji6m87ieT1/01A+I0
-	 ni3g9rRLzAl+1pt9EwdD/R4stKig+yUf1tT6xkqFZImYK357rpKCw6YMlPLCJ7+7bkNI8
-	 391rVayvAVYEIouwPT+6eOWNGmYfZCmZUgZtWZ4UQHoXHCi03hgsXBa8t1zXgQ3QC23bb
-	 OnPM/pakNAXJwUKfj6imTohRHlaECNui6c3okfaTTkCum5Jv/AWUoBFANyfvGa51vDcho
-	 x5PaVyCRkuwu0hRn+vUejtEhN+X4EkDi+xoglmSaUT/UmrMjhaBHMyl/l9rhEB9gJLg==
+	t=1796725112;
+	b=TsNt8r19dghDMBRmPq6u1GQciqVy93qgSEyoGFRm3sWUx2xo8Td0B+GK05icbSskif79
+	 qu72gZ1WuifDhig2X8DNXb6xya6OxGkJ4eQUBcGdmR+z1KVoGo7I8lsMXVT5qnH5X3thC
+	 b3guex28b1HWatO0RntUsR0bNxvT+JDp7MqWn4OLwnt4PbJZypV5wU5gHzEOPUPkY8r/+
+	 FpxV52QJw4hbZOuzRDyrzN5vIyMoyVt2927Dgw8Klsqj6YFDtjNmNXhrF8ovZD4/AIBQA
+	 XXJ9EPjpILbE5+xVFyyLNhjBEhWi7NDf+XmhhuLQvzY4nquctd/3L1IOOmQZFHAqOOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725019;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=dYS0NBTdG3v8kM1eDOaRfLVwtJJySUCnOKE1ia/YmSw=;
-	b=WFZ6cQopI9gxM5NsEtMZZHel4XpMRdyhPHfQLC27qYgGrc4zNmKICum3DBjoGU/AwWFn
-	 Pzsd4KlA0LnYrDdOhQXFPXtGC6oyp2a1qJBWUwJQrebE/kst2PbU+SLNWmlHqI5fTKcGc
-	 tLsNOrf/f5lgTHjd2MNgnu66Jzssg2fuxKwDlMDY8MBtNRizsMsb/ju9ZRPeks1yWwp3X
-	 8V6ulSgNNWP9iVREDReTCsYDiHJ0Rj15hUMpdkmabHiV/sLzAWVRj+bRtTyj9f4NsmxRm
-	 x708IJdQ+tgwd93GHEmPvClroXmULzO7uUIkH8Lzev3ERhlusgLc7fTIMpVEuN9qYKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725112;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=BU5i0Yao81HyoN5ahXobpJYkU1CgEDLxM8kWGSUnspw=;
+	b=B2PjdIpYnHKrnQdNDm5hHLYMtWQ0eWpeeLB5BXFG53lcS0ws4969WPELwQlRAMishGXw
+	 RpzFXxTdSBUWRmV989Yz9lFGLEfwiX6Y0+pXaOTHWvELUwxuXT8o0bgSAS4SkICbT2z+V
+	 Ba9S5502jp84zSD9HW1knx5srYrcm/9PDupfFHrisxFJMYorPDReQvOsj+TJbCqp5jP3o
+	 FlhxPUu5THlIAVBjCk5MSV+b52rqcnM28TEme7reNiVQFn4uRAtgSMyyWAZQVBM7id9bt
+	 y3rylAD8QjY2UGIQdGU6uJnsbvClMDxgZ0Y+C8rdSl1tntEz36Mhqq56U/Grw8J20Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z8Ht4Rvj;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=mail2.sysu.edu.cn;
+	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=5qa+0rpV;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47167606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47167606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24ADB606A31D;
+	Tue,  8 Dec 2026 10:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24ADB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z8Ht4Rvj
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 7A5431A19B4;
-	Tue,  8 Dec 2026 10:16:57 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4513660259;
-	Tue,  8 Dec 2026 10:16:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3F01A11EA0BDD;
-	Tue, 08 Dec 2026 11:16:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796725016; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=dYS0NBTdG3v8kM1eDOaRfLVwtJJySUCnOKE1ia/YmSw=;
-	b=z8Ht4RvjLfT6LaV9CgzKlGjNfJAlNz5kjeanoFiDsGJjYQ/azU4IrXSRRV9ffq/ZhAn2tI
-	WgjmQvkaTNF1E7JJfII2ym+9Fq0YxhTzDm/+TBxMWJjhKobhZgt+lxB6BEwJzsPAq/z37c
-	2DG75YJSahEAaOM6oDPYASuuKAXthQGgd1FZqbEWtw7njC7iOREDF3oriiYSsFcT8h+fZK
-	giMfKytfARhPO4w1J275PInNxXrhiTuVcCEK4JNAwyKU7tNVk5UBzA7+sdwjufdOF2beah
-	76fDFwJFY6176tjCWH+v33ZMw0Tw8IEa6bxGFbMmPcYFVq0iwEV82AV40QYeYg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  Jacky Huang <ychuang3@nuvoton.com>,  Shan-Chun Hung
- <schung@nuvoton.com>,  Kees Cook <kees+treewide@kernel.org>,  Hui-Ping
- Chen <hpchen0nvt@gmail.com>,  linux-mtd@lists.infradead.org,
-  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org,
-  stable@vger.kernel.org
-Subject: Re: [PATCH 10/10] mtd: rawnand: nuvoton: Store subpage buffer per
- NAND chip
-In-Reply-To: <20261207133948.3527519-11-lee@kernel.org> (Lee Jones's message
-	of "Mon, 7 Dec 2026 13:39:03 +0000")
-References: <20261207133948.3527519-1-lee@kernel.org>
-	<20261207133948.3527519-11-lee@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Tue, 08 Dec 2026 11:16:51 +0100
-Message-ID: <87a4mg84bw.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=5qa+0rpV
+Received: from localhost.localdomain (unknown [120.234.36.158])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7026cce70;
+	Tue, 8 Dec 2026 18:18:20 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 1/4] misc: fastrpc: reject zero-size and PAGE_ALIGN-overflow buffer allocations
+Date: Tue,  8 Dec 2026 18:16:38 +0800
+Message-ID: <20261208101641.11732-2-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208101641.11732-1-hujt25@mail2.sysu.edu.cn>
+References: <20261208101641.11732-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,33 +60,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2552950fe03a1kunmb286684215b71c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTkJDVklDSklCGkMdSkkaTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUtVSUhPVUhNVUpOQ1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+	Y+
+DKIM-Signature: a=rsa-sha256;
+	b=5qa+0rpVwRoC18YtbqQv4BDxbd1mz0H76MHPwme+gmGKenhUka8dQk3fwnnvZiFbPvCjjSKwxkSCFKVAQmXoN/OXULwn4v7yeYaMdduBfzfYVWr4+GcsOYIhL9tepW3buoLkGoS8lwH+LbXeh9FJC7sHO/xPDtfKwaOW+BedzHY=; c=relaxed/relaxed; s=default; d=mail2.sysu.edu.cn; v=1;
+	bh=BU5i0Yao81HyoN5ahXobpJYkU1CgEDLxM8kWGSUnspw=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Lee,
+__fastrpc_buf_alloc() passes a user-controlled u64 size straight into
+dma_alloc_coherent() without checking for zero or PAGE_ALIGN()
+wraparound (and on 32-bit builds, truncation to size_t). Callers such
+as fastrpc_req_mmap() (FASTRPC_IOCTL_MMAP) and fastrpc_dmabuf_alloc()
+(FASTRPC_IOCTL_ALLOC_DMA_BUFF) forward unvalidated user sizes directly
+into this path.
 
-On 07/12/2026 at 13:39:03 GMT, Lee Jones <lee@kernel.org> wrote:
+On IOMMU-backed FastRPC devices, dma_alloc_coherent(dev, 0, ...) or a
+size that wraps PAGE_ALIGN() to 0 enters __iommu_dma_alloc_noncontiguous()
+with count == 0, causing __iommu_dma_alloc_pages() to return
+ZERO_SIZE_PTR (0x10) and triggering a deterministic kernel NULL pointer
+dereference in sg_alloc_append_table_from_pages().
 
-> ma35_nand_hwecc_init() allocates a page buffer sized for each chip's
-> mtd->writesize and stores it in the single controller-wide nand->buffer
-> pointer.  When multiple chips with different page sizes are attached,
-> the later allocation overwrites nand->buffer, causing subpage writes on
-> a larger-page chip to overflow the smaller buffer.
->
-> Move the buffer pointer from struct ma35_nand_info to struct
-> ma35_nand_chip so each attached chip owns its own writesize buffer.
->
-> Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvot=
-on MA35 SoC")
-> Closes: https://sashiko.dev/#/bug/linux-b893bc37-348b-47ad-9a7e-400a372c6=
-968
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Validate that size is non-zero and will not overflow PAGE_ALIGN() or
+size_t in __fastrpc_buf_alloc(), returning -EINVAL otherwise.
 
-May I suggest keeping a single driver buffer (because only one can be
-used at a time) and reallocating it during ->attach() if the chip
-geometry is bigger? This would save a few kiB of RAM.
+Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+---
+ drivers/misc/fastrpc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Thanks,
-Miqu=C3=A8l
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index adc6f85..fb25cb0 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -8,6 +8,7 @@
+ #include <linux/dma-mapping.h>
+ #include <linux/dma-resv.h>
+ #include <linux/idr.h>
++#include <linux/limits.h>
+ #include <linux/list.h>
+ #include <linux/miscdevice.h>
+ #include <linux/module.h>
+@@ -480,6 +481,9 @@ static int __fastrpc_buf_alloc(struct fastrpc_user *fl, struct device *dev,
+ {
+ 	struct fastrpc_buf *buf;
+ 
++	if (!size || size > SIZE_MAX - PAGE_SIZE + 1)
++		return -EINVAL;
++
+ 	buf = kzalloc_obj(*buf);
+ 	if (!buf)
+ 		return -ENOMEM;
+-- 
+2.34.1
+
