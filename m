@@ -1,112 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718299;
-	b=q1WaMfREwNAy5Q6dJZgPpO8jxhij3LGZRncbjbB7CD2OakA75HXOHkB/VgXB6X+xyf+u
-	 0dsEbQWDoVGeOZiQrBpZhDjtu47Y9cbxvEF75tf+z+wWggVhCYQTkE4nhCCg5xCZ2IheI
-	 tJLuKpA43bWR11xKf8hB0Jhv4XzJs3hxFoedwBh3UbKG4nWu5DCgArvXQkstHFhVkYV3v
-	 7w3CnsjrQO4Q0NXyJgVCA2NV1HBt58nI5dWSiyF/sIxvdTYG/Mzrdy9dgsK7uF02/oS2A
-	 NEIYu/g2ZQuehpxpikCEeaT1Qj/h4AgpxP0WiOb6fHY4Yxthhjv58ZCfiwiDeIhwOSQ==
+	t=1796718314;
+	b=BNWHW2bqrgcdInNligMZ515r3wqDbFVq4Qikxu6lz9GCvJxrd2po+oHaJnysBcv0zLRy
+	 YJQUXpoNUfwi7FC2ddV1t2LZ9l/fKJ6Op/Ra9f22tauQLxiD01NYkNF/A3UPhy8KvJqSe
+	 3DH5NaortLOdvH3VL5W61ebEitqcpaXWhqJsd1ZWb+HtPLgV+4j4muBH0VFgp5jDwi24M
+	 aLMbsEkzCYxEfLyoYstj2QvY9oQSAoqWLQdp76ptM+a/ypogUPgjQWhP4R7MchZv1s4oy
+	 ZL4mwE+k9vgx7lwv84EaoApQG//ySoT7Wa4CI/6cV/aZ0RYAjEUNlqkMEsGA170jprg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718299;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LD9BQyo/fLy/X4wFV0Bm9VCzfMlpmB21E3Oh4ns7SYM=;
-	b=wgS73Es2jII3PeHIn4nZrn1Rg1odopyzNi12wrP8Ti6hevfm7B0OGU04n281zgAXEEoS
-	 rHLhFdSd8f6fb437n5XEbGpUMcQkaqR+7WEKYHJywhCLP6U/f0NK0b21+HJDFGcsngt9x
-	 B6/vzpYWkIvIkq0kG0cML2/9ss1uTYB0qolCis7ScKFfu30zPUmea486cK78iD6rw9ibe
-	 FkVX4+6Au7xQ4nKUj6cUIwVBSBAzJ+ro+/6qdQseuGc+bjVVVMq4VzQBKPjFGL5lT6NlA
-	 D0EE/QzAfCkStFtlm6+Hjsy8+/LnZuZaFIB1kH9BicRg1LeuACgenrkcfQzqT023RKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718314;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jCFIS6pQd4lJWxHPFUc2XRnitM6sVsN0P/fzmQTDAEA=;
+	b=G+z0gvou5jtT4RY5kC0RwEsx8EvxE2iK91+w/s371fiyVZcKxguv1+5P7Lu2mi0Pp/dS
+	 u7W2du+QWSZ6vH3TrvSWOmAm2TQIhJ2zEUYoEcX1RGUgj9VFSdksTveI4fN0IuSH5FzOH
+	 JsOpKrxiaeP72uYwFQazTSJG3uU6+fq5i2RrYih8DlljdplCasIcI8gsU8KZp9dCT8QjP
+	 iOIIlvjcvQ+GZSCU7aq57ACN6vvjLac/hNQqQMIbvz/qwLWSDsMV67U/3Zkq4w+cSt+FV
+	 VGO/qHsAAK4lI5uVfrO7rQsJdgV8wx6z5GypnFOefc5mydmsF+A6AvJdJHlP6KDnoLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OoFckAHH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cG6nx9WT;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE11D606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE11D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OoFckAHH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cG6nx9WT
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88G1dq226115
-	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 08:24:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	LD9BQyo/fLy/X4wFV0Bm9VCzfMlpmB21E3Oh4ns7SYM=; b=OoFckAHHvn3Dpqk/
-	8kN41w8nMjPdj38wcGEYlylyc8a5EA3z6/NTjfgq1kx+2eMqpzGotLxdxd97yxJg
-	qyyjxCiAS/GhWSLU5+JaWJ80XukDxdWLTDBtkWkFyfUdziREa+MJMlEjR2f+zhhX
-	hBw90T5Z5263gVAIRBNK4E4GdC7QZd6BTuhDkrRAMRICA6SjaTDVQ9OITAN0CNdX
-	IqSKfcIRBl2MJ0ifBesvr+y4MvJWWGSbkysSU46fRl+v8kZ6v76SZx3zj8wz+w/K
-	bW+iTFOQcYj2dXGuJ29vBupWC/CxMnVZs+2D6YAI/G6MWFb6nxigTLMR4qYameR/
-	v21nzA==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee7yg1c0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:24:58 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a65fca25so6938278eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:24:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796718297; x=1797323097; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LD9BQyo/fLy/X4wFV0Bm9VCzfMlpmB21E3Oh4ns7SYM=;
-        b=cG6nx9WTzoNNgVkkG7j7av2fnk740mYUjiSYEw98san5B/HCBkC9sWq24Qy94oP1iG
-         uQv7iT2cVUZFincXW/nNfXlustoakQPGFe++EEen0KRq6ffTq9Om0H7brO6DzYMYFXfA
-         GLi8ttql/4zx4AusKmTlEIyxBakBVfFQEw4NUQhiOri7ywMLI3p6Vwtp2b9cqS4If5Xr
-         7Cz2H4MP2KSFfLbY66xphRG4/BlP/0hlButAJHyDofBK/kMaj4jMpjWQItaLxf1n4vsa
-         3YzlUtb0WNkI3YGeSPwq7mcW8OGQQDcwvRrpOvzsojh3Me3Bm6ytx/rvVBhi77OOl5Q2
-         FZPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796718297; x=1797323097;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LD9BQyo/fLy/X4wFV0Bm9VCzfMlpmB21E3Oh4ns7SYM=;
-        b=SALXfC0jvLJc3/5RupEQm7/x2TeF0SJR1eSAxboN/j11gBGEHbvyjQeCCf3mvBGuUb
-         KY0QheovqohjzxX8wiZeIOqnI+QDk8a2mfgvbJBrrIMLxznH7hs2+owi/mng8+VS+mxF
-         ihvuoS1JUIuFsFTjBpGLXk4tF4bv534+AU9eLbX6UFkP07dZiVr7nhYAfJ/3cANQ5xES
-         OmpPhecspX+OMVmnKSlqFfKu6mdSyNpW/IzuaPu9Esn7kSszCssrAr7Uij/HWHkbnmLh
-         358J7qicF+dJWyYd+pmtUmYz8o+DM1iSscfxI5tbl3MFKGm9NdDNonQ6fNgmVSksKnWS
-         wJkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRwX9PC6rwJbUOgjogjifVHry095olvX1Y8JIwPiCWWVRe+sKOE4WX5kIF5MXhHT7ziG53OjD+B5zxpJE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyNb5AvMgiIsAVOBHvMSxw3KqODFEjxdQgJ13wy1wuFAbfRqIp
-	FS2483klMipxMSA+SKqvT2+zhQcLYTc9UNrLJ6hkoWNrDvNFPUmvGyzMgO/A4UmJ4E53KkfizZr
-	lPDeSpIpbM9xeIhte3rvjA+HAAXi3CZbzTDwkTadytEsIZhZ5TPlCfJEIyq33P56JrJ8=
-X-Gm-Gg: AZFdTZcaPQPt9XxGyKwUD4c6mMNfyeSrz29Ere3ZlKLDmVNNrkcgcJHo81fBM2XrOzn
-	vEi8Ayn8fkTgdMHcCiuLP/5L2hzvzEg/wrfitqZNuQWLGJM1E8iB8bYWrXCyx48IWg2KBP8VWAJ
-	DleehNGT5Gw0Ql6hNeqYoe1jShJLIfMGNdIkkhXIuWYqLeOipgGOoH/0L4c0k0VKE1IAXXWb8Qb
-	kBQagVvD4rnXevlvQQg+PczlipZ/rElvmIzCG0Y/lp4806TF9vsCjxz43LkPpR8J8BcmejLGj4H
-	R92Xfl2UkSs5qPRlc5bWPxo0djYZLU1oS/lAyOtuEEa208UkjO7VGHfrfmP+p3a+cTwyscrTtEU
-	EZRPpZEqGSDaytHVnnSMrWKLQLXKC9whk0CksMocS8cnYQv6BamCjDz8iR+H23kr3Wae1f3SdVy
-	C8diqE
-X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr18298443eec.22.1796718297207;
-        Tue, 08 Dec 2026 00:24:57 -0800 (PST)
-X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr18298385eec.22.1796718296258;
-        Tue, 08 Dec 2026 00:24:56 -0800 (PST)
-Received: from [192.168.29.100] ([49.43.193.75])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm47983447eec.6.2026.12.08.00.24.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 00:24:55 -0800 (PST)
-Message-ID: <2e0b77fb-bd25-e149-2633-c5e6d2a8e8df@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 13:54:48 +0530
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C8C606A32D;
+	Tue,  8 Dec 2026 08:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C8C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jkBpd5v5kz1yQT;
+	Tue,  8 Dec 2026 16:24:41 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 8B7824056D;
+	Tue,  8 Dec 2026 16:25:08 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpXdvhdrkscHAQ--.45536S3;
+	Tue, 08 Dec 2026 16:25:08 +0800 (CST)
+Message-ID: <254b1a8f-dc3b-4aa7-9f64-4c53611842f1@huaweicloud.com>
+Date: Tue, 8 Dec 2026 16:25:00 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,168 +51,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
- Thunderbird/102.8.0
-Subject: Re: [PATCH v4 3/3] media: qcom: iris: Skip register access in IRQ
- handler after power-off
-To: Bryan O'Donoghue <bod@kernel.org>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Hungyu Lin <dennylin0707@gmail.com>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hans Verkuil <hverkuil@kernel.org>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org, Wangao Wang <wangao.wang@oss.qualcomm.com>
-References: <20261203-fix-disable-irq-safely-v4-0-2774a9e036b2@oss.qualcomm.com>
- <sAO5m9xSAbBpzFer2WHmcf_c5hxmR-DhJE04u0kxX62DYUWLCES8Zs38XdT1RQ84pAc21C4DHKlcegQm10wYVQ==@protonmail.internalid>
- <20261203-fix-disable-irq-safely-v4-3-2774a9e036b2@oss.qualcomm.com>
- <1c36bdee-a3ca-4830-a652-ba669e5eb7f9@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 05/13] ext4: add support to track convert pending
+ ranges in ext4_map_blocks()
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-5-4106968e4d15@linux.ibm.com>
+ <3e5119b7-38d0-4ed7-a3d6-64fd8fccc468@huaweicloud.com>
+ <axe4RN8zVHrPnuYs@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
 Content-Language: en-US
-From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-In-Reply-To: <1c36bdee-a3ca-4830-a652-ba669e5eb7f9@kernel.org>
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <axe4RN8zVHrPnuYs@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfX3gIvQ1VQAVVx
- VM4bSl1acUva4VL0jAdECib+WBMPDzlv6dsuodO1JCAHRbpkPskpFu+ZZS7QpZoGbz2K9Odbxk4
- u9LH7+TCAvCUpJSEps/jwkIFkaPDJW4kiyY3cjoTkDc+0Hhe/tGU1x+lz4AF8q22Y+atuioGpVX
- pTwSAY6AeckltMk7X6REhLEVZxelsOLg+aa6Yl/4C+Tm88JCxZk4feNDfyc6tvtZPn0F3oY2qVT
- 2TUDSdXwOsGBW3z5pWqGEZ5d+nwlgH3AhjA8OrQIRG6ZL/LyVz+L+pLRuIOjmuoY0WIihdUJgx9
- LaqBMlBrGDf2uCUiCKqw5YX7HLr3pjJhExHTYCrrMKFeHvHmyKly9DnvOgxB/mx4nmMj3yfHiJj
- u9Gzr5t6rDLsw7MfR6HkZhO7Cp+ky/8kIoOF9CteNpOGeKR4eXc8YLvemYLvRNgTQYCwFq2Nfr2
- 0JOvZdeI1dkTXF+wzmg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfX+xrSwxhZ+Jcj
- w3LkpdS1Fe7XmmKxWhLToAN0/cm1k/1zEMERqQuS7TbKtvsmjEns7z3eY1JbQ7Z7INYZbDGb1q/
- 1qNKJb59HlF8DTN5BXMrtojXxPGboaY=
-X-Proofpoint-GUID: MIWVEwDsqlDlLwvm7rbXD51kJeqynVxh
-X-Proofpoint-ORIG-GUID: MIWVEwDsqlDlLwvm7rbXD51kJeqynVxh
-X-Authority-Analysis: v=2.4 cv=OdcNnRTY c=1 sm=1 tr=0 ts=6b17beda cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ea1isw1uPX/JrK11RVs4hw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=mKarnd__498ananSBrgA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 malwarescore=0 priorityscore=1501 suspectscore=0
- adultscore=0 spamscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080029
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgDnzpXdvhdrkscHAQ--.45536S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxJw45tw1DZr4rtry7Jr4UXFb_yoWrCr47pF
+	WvyF1ruF4jqry3urWIvF1jqr1Fqa4fKr4Duw4xW3y5Cr9Iyr1ftF1rKF1rCFy7tr48Aw4Y
+	qF15W34fCw4rG37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
+	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
+	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+
+On 12/8/2026 3:56 PM, Ojaswin Mujoo wrote:
+> On Wed, Dec 02, 2026 at 07:03:03PM +0800, Zhang Yi wrote:
+>> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
+>>> Introduce a new get block flag to indicate that the caller is about to
+>>> issue IO over unwritten ranges and hence wants them to be marked as
+>>> convert pending. This allows upcoming changes to query such ranges before
+>>> trying to zero them out in endio.
+>>>
+>>> We need to be careful to always add the CONVERT_PENDING extent status entry
+>>> under i_data_sem because the upcoming changes will use that sem to
+>>> serialize with the endio zeroout path.
+>>>
+>>> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+>>> ---
+>>>  fs/ext4/ext4.h              |  9 ++++++++-
+>>>  fs/ext4/inode.c             | 23 +++++++++++++++++++++--
+>>>  include/trace/events/ext4.h |  1 +
+>>>  3 files changed, 30 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+>>> index 646c017dda1c..8cce99d68978 100644
+>>> --- a/fs/ext4/ext4.h
+>>> +++ b/fs/ext4/ext4.h
+>>> @@ -748,6 +748,12 @@ struct ext4_new_flex_group_data {
+>>>   */
+>>>  #define EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF	0x1000
+>>>  
+>>> +/*
+>>> + * This range will get converted from unwritten to written soon due to endio
+>>> + * conversion.
+>>> + */
+>>> +#define EXT4_GET_BLOCKS_CONVERT_PENDING	0x2000
+>>> +
+>>>  /*
+>>>   * The bit position of these flags must not overlap with any of the
+>>>   * EXT4_GET_BLOCKS_*.  They are used by ext4_find_extent(),
+>>> @@ -766,7 +772,8 @@ struct ext4_new_flex_group_data {
+>>>   */
+>>>  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
+>>>  				 EXT4_EX_NOFAIL |\
+>>> -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
+>>> +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
+>>> +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
+>>>  
+>>>  /*
+>>>   * Flags used by ext4_free_blocks
+>>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+>>> index f7fc5fb7e819..3e4c0e1396ab 100644
+>>> --- a/fs/ext4/inode.c
+>>> +++ b/fs/ext4/inode.c
+>>> @@ -750,6 +750,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
+>>>  
+>>>  	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
+>>>  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
+>>> +	if (status == EXTENT_STATUS_UNWRITTEN &&
+>>> +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
+>>> +		status = EXTENT_STATUS_CONVERT_PENDING;
+>>>  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
+>>>  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
+>>>  	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
+>>> @@ -911,8 +914,17 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>>>  	}
+>>>  
+>>>  	/* If it is only a block(s) look up */
+>>> -	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0)
+>>> +	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0) {
+>>> +		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
+>>> +		    flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
+>>> +		    !ext4_map_mark_convert_pending(inode, map)) {
+>>> +			map->m_flags = 0;
+>>> +			map->m_len = orig_mlen;
+>>> +			goto create_retry;
+>>> +		}
+>>> +
+>>>  		return retval;
+>>> +	}
+>>>  
+>>>  	/*
+>>>  	 * Returns if the blocks have already allocated
+>>> @@ -934,8 +946,15 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>>>  		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
+>>>  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
+>>>  			ret = check_block_validity(inode, map);
+>>> -			if (!ret)
+>>> +			if (!ret) {
+>>> +				if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
+>>> +				    !ext4_map_mark_convert_pending(inode, map)) {
+>>> +					map->m_flags = 0;
+>>> +					map->m_len = orig_mlen;
+>>> +					goto create_retry;
+>>> +				}
+>>>  				map->m_flags |= EXT4_MAP_MAPPED;
+>>> +			}
+>>>  			goto out;
+>>>  		}
+>>>  	} else if (retval == 0) {
+>>
+>> Hi Ojaswin,
+>>
+>> Regarding the change in ext4_map_blocks(), maybe we can clean it up a
+>> bit further. The current logic feels a little convoluted. For example,
+>> something like the following, it would also let us drop the
+>> ext4_map_mark_convert_pending() helper added in patch 4. What do you
+>> think?
+> 
+> Hey Zhang,
+> 
+> Sure this consolidates the marking of convert pending to a single site.
+> If you don't mind, I can pick this patch up with your co-developed-by in
+> the next revision. Will that be okay?
+> 
+
+Of course, please feel free to use these codes.
+
+Best Regards,
+Yi.
 
 
-On 12/3/2026 3:07 PM, Bryan O'Donoghue wrote:
-> On 03/12/2026 06:59, Vishnu Reddy wrote:
->> The threaded IRQ handler reads and clears the interrupt registers
->> under core->lock. Power-off disables the IRQ without waiting for a
->> queued handler. If the handler is woken and queued around the same
->> time power-off is entered, it runs after the VPU is powered down and
->> accesses the registers of powered-off hardware.
->>
->> disable_irq() cannot be used to wait for the handler. The caller of
->> power-off holds core->lock and blocks in disable_irq() waiting for the
->> handler, while the handler blocks waiting for core->lock.
->>
->> The IRQ is enabled only in power-on and disabled only in power-off,
->> both under core->lock, and it starts disabled due to IRQF_NO_AUTOEN.
->> So the IRQ disabled state tells whether the VPU is powered on. In the
->> threaded handler, check it after taking core->lock. If the IRQ is
->> already disabled, the handler was queued before power-off and the VPU
->> is already powered off, so return without accessing the hardware.
->>
->> Fixes: bb8a95aa038e ("media: iris: implement power management")
->> Cc: stable@vger.kernel.org
->> Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
->> Tested-by: Wangao Wang <wangao.wang@oss.qualcomm.com>
->> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
->> ---
->>   drivers/media/platform/qcom/iris/iris_hfi_common.c | 13 +++++++++++++
->>   1 file changed, 13 insertions(+)
->>
->> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c
->> b/drivers/media/platform/qcom/iris/iris_hfi_common.c
->> index ed8d6e0368b4..bbc5d632473d 100644
->> --- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
->> +++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
->> @@ -3,6 +3,7 @@
->>    * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights
->> reserved.
->>    */
->>
->> +#include <linux/irq.h>
->>   #include <linux/pm_runtime.h>
->>
->>   #include "iris_firmware.h"
->> @@ -98,6 +99,18 @@ irqreturn_t iris_hfi_isr_handler(int irq, void *data)
->>           return IRQ_NONE;
->>
->>       mutex_lock(&core->lock);
->> +    /*
->> +     * Power-on enables the IRQ and power-off disables it, both under
->> +     * core->lock, so with core->lock held the IRQ is disabled only when
->> +     * the VPU is powered off. This happens when the threaded handler was
->> +     * queued and then blocked on core->lock while power-off was running.
->> +     * Bail out without touching the registers of the powered-off VPU.
->> +     */
->> +    if (irqd_irq_disabled(irq_get_irq_data(irq))) {
->> +        mutex_unlock(&core->lock);
->> +        return IRQ_HANDLED;
->> +    }
->> +
-> This is a horrible hack.
->
-> Just do disable_irq_sync() in your power-off routine before taking a critical
-> section ... ?
->
-> diff --git a/drivers/media/platform/qcom/iris/iris_core.c
-> b/drivers/media/platform/qcom/iris/iris_core.c
-> index d558475986ff0..7ebe513658c64 100644
-> --- a/drivers/media/platform/qcom/iris/iris_core.c
-> +++ b/drivers/media/platform/qcom/iris/iris_core.c
-> @@ -17,6 +17,8 @@ void iris_core_deinit(struct iris_core *core)
->
->         ret = pm_runtime_resume_and_get(core->dev);
->
-> +       disable_irq_sync(core->irq);
-> +
 
-It doesn't work out here. iris_vpu_power_off() is called from
-iris_core_deinit(), runtime suspend, and the iris_core_init() and
-iris_hfi_pm_resume() error paths, all with core->lock held. Moving
-disable_irq() into iris_core_deinit() alone leaves the other paths
-powering off the VPU with the IRQ still enabled, and the next
-iris_vpu_power_on() hits "Unbalanced enable for IRQ".
-
-Moving disable_irq() before the lock in each caller doesn't work
-either. iris_pm_suspend() only knows whether it will power off after
-taking core->lock. In the init error path, dropping core->lock for
-disable_irq() lets a concurrent iris_core_init() see IRIS_CORE_INIT
-and return success for a core whose init has failed and which is
-about to be powered off.
-
->         mutex_lock(&core->lock);
->         if (core->state != IRIS_CORE_DEINIT) {
->                 iris_fw_unload(core);
-> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.c
-> b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-> index 243bd845349fe..dfe2a737b7576 100644
-> --- a/drivers/media/platform/qcom/iris/iris_vpu_common.c
-> +++ b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-> @@ -238,9 +238,6 @@ void iris_vpu_power_off(struct iris_core *core)
->         core->iris_platform_data->vpu_ops->power_off_hw(core);
->         core->iris_platform_data->vpu_ops->power_off_controller(core);
->         iris_unset_icc_bw(core);
-> -
-> -       if (!iris_vpu_watchdog(core, core->intr_status))
-> -               disable_irq(core->irq);
->  }
->
->  int iris_vpu_power_on_controller(struct iris_core *core)
->
-> ---
-> bod
