@@ -1,49 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758180;
-	b=vzoVe9yfRB4EnNt87qSTiSyNlaLpAuNJeXq8lFI0CW6yFJFErUTTSRqAkl7+QSIeKx50
-	 foki5w47lvQ8gx0Ok51a56j/Bkx+89ynwzEQOt7iqEpYMc3OY+K9s2q2CIuRjqOEIT/ZS
-	 UmajL2Z0nrjXd62UbdaWX0pM1zKr6m/ikxDuw3PnDo4/9G4lLdV0nA1TbIbpNObfsMljZ
-	 f3en+4ZSHx9o11pD7mzuaiC8bVeW3S0VdW1nXJpjdVtYmuu+JwhnXZih5EYGyqnYS2Vzb
-	 cmjNIVRUwIRzDvPRmhCv9bOLwBvzixH63hCnv1xa0cs2PiR46dNDxTP3Ap4BHWlT4iw==
+	t=1796758203;
+	b=bFEtQ+krQf8miO6scUSh1ekeMBD4QNlMmGMa69SQFD5EdqW3RZHbwnQnTwKMTcB7E/FQ
+	 U3RTXIgPGMoO3wu+GkgxUqgjImydKtk540AWnzaBgkibXrlnan01IrWxlO2RyRvAxk5l7
+	 se3iWnBshjuzam+Y+ZNhjvyWarvVCuoQPqAf6pKOEqPRfVddqgoeWPSISRZwCj897tshY
+	 abKBMAobPbTAV7pwPnxES1JBbUqxDyaRZ+yV3aLHOjI1E8sIcbT98vT4+hpeVLN6XBxYL
+	 T4dIP16UB69kURsTEtqs5LBUiiN1P2T7ceY3/Rpi5NPGTrmuNBZ4A3oyusKTf5W/O5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758180;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kAEL0pg3krpuarwNIDHS85bmuSRwuQrz/PrVQIYK1us=;
-	b=bbOUHZNdH2Jv/3aIgpDzehuu4MPNrP+rVoZROR7/o8wMzk6GM1PRW9jZFoEMql8L0B8t
-	 85svUk9+Muu1dFS+2VU4o73w4FgYag29/fmXcY3B935Bm1nXj0PCwRqmckHjI4tdpBhe6
-	 QOIOuVOLRnqAEgIZigewSKoIKToQrwvElPIZkzswgIjaLNQaA+JOnr7Fp47U2CWJIZcJe
-	 X0az5Nq0kazvyTszTvQoMnATtElbDgHbbx3Cw34lYBVeUkeSkv3bJPkrykwaJXPPCTopo
-	 jyNIXPvmV0+wHZIeLIDXfRQ7xr3HQ8KOliG6D/Gi2vwwFtb5C/QUloSb29ha7Evt8UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758203;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=toIOE5JUPtYrW71Q5Q9/OG7sMUkSHucTq5bAZbbVejQ=;
+	b=wZCBmw2G9oWHBrnYaMnTuwzO/ztr1fdpH/i0rXd3rk5W+UesEtagm2gPytzQNfeZd5Bo
+	 HuBBfWvfvLrixyNMRQ6KLfBCyppJpsB+r11vmU5U82etXgHyjB6U8DDLlXm7mgi/X4SqK
+	 RxSBgSLho4b+5CGElfey4Vd40IajkkXQaPMfPYsB30DI4hFSix66rzA5eBt527AfkppgT
+	 wxqNklR6e5tIMeo7f7S6zFNgHzQvgAX1ejrd9iIl7dX2ULgh1QAW7vaFm0F4VWkoLf1J2
+	 fmxpx3AUdIswATUiq8dPySXZ/AIR9LQS8Hih2Hrh+YGWY16Wd5R2sNzH9PYL7pZtGKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B38BujJG;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C6ED606A31D;
-	Tue,  8 Dec 2026 19:29:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C6ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ZVE/8gyF";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WRLgdy0r;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D15E606A33A
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:30:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D15E606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B38BujJG
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 370851476;
-	Tue,  8 Dec 2026 11:29:36 -0800 (PST)
-Received: from [10.57.32.231] (unknown [10.57.32.231])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3AE273F632;
-	Tue,  8 Dec 2026 11:29:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796758178; bh=dv7pIe4YqL1BAvYrylB3M7kbOjIKTMfEAU4zCL3aF9I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=B38BujJGiMAEzovsORj63IysZR8pcV3l3fHEbeXfaIvvWienH2pRtXb2KbrhnsJL6
-	 dW3Gk0xakzR6f3Q8FFPfXj3VKi45CFbKBXImpkKnTdIyd6buZ/i4txZYXurtmCr7e7
-	 0EFnWfzd2YQfvhcnPe9euEnIPb1uCWBSNEDJhQnA=
-Message-ID: <5ac3adf8-0120-4eda-beed-5c1b74e114c4@arm.com>
-Date: Tue, 8 Dec 2026 19:29:34 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZVE/8gyF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WRLgdy0r
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8IqPrP145323
+	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 19:30:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=toIOE5JUPtYrW71Q5Q9/OG
+	7sMUkSHucTq5bAZbbVejQ=; b=ZVE/8gyFffupXOfl1gpVtC1VLxQ57mZXxX4ezL
+	aAEqb+py2xILJKAcodRgFZ/Vs1q4GLPp/sPdzWv9H1rQq3Un5rn9WGvW0eQo0Jzr
+	A2Q5SqAx6irASFFi/PqKIOdLZolplI9/CAFV4PI23hFzo4VR9QDrcB5tHgqnhPnM
+	zwXo7TlcOKOYuCMoDJhthAWMJmCRUq/SYeyxO+m3PpLFrugfpysebJ0V680mhVg5
+	adJ8K4oIu67AXQwXkn5cCp9XnVV+Zk4SrHMe+VITJESLQDtPlLfLZ51pE3IoBWRQ
+	isKpUmh45UCz6L7EkfN2JDpL4sCASux+DGSPM2XV0/YQtNcg==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3naqve-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:30:00 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99e93ada888so994559241.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:30:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796758200; x=1797363000; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=toIOE5JUPtYrW71Q5Q9/OG7sMUkSHucTq5bAZbbVejQ=;
+        b=WRLgdy0rkQquCmvamFE5Eb/ftQ8b03MD+DM+EeRQfHuN6P9Mx2wJ54oxTkGRERzNNK
+         KOBEYEA1o6TAvnT6OEOMDVPcO/Cs/HWK9G1bJ8wKrvd93BLgVr0AVJoOX2QKlOtnxNiI
+         zJUUNxXDqTsloEKI74qhVh9XFqKw09kFSmPHo4Pmcr9xAD9gmZ8/vnractz1lWW4S/Ho
+         x+e48t/zDIKXa9bZyqcaRdAm65bnrLoeZwe78dnH/KPScHSebNtVBforoBq0IYhGvj+C
+         oSBDamU++y5nJ5KoMeDloZqiVun6C+AjfUxBAjgLiYQ+pjtyymMCLi09Bmn8KtUvYXjq
+         mFHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796758200; x=1797363000;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=toIOE5JUPtYrW71Q5Q9/OG7sMUkSHucTq5bAZbbVejQ=;
+        b=txCEMURwX+vMw1KhWBJ1czjV/oTfBqjV7RVUQfIdMFFwS/PHKO3/kT1DuiDE8U/x3u
+         IHoEGB7WsWZRWAE6WC8GiKpsxiHiFkjTHa7JRwHD0CQUqdiYi1PAYVIq5JGZqL0OEjY9
+         Ay3wSxMll8ZyivmoGdz3uDe7G72eonty3btIdWep+Du5XX25Y5bsAsRTh8DZIYwWCvlI
+         7NwRlibSTdxZ+UBQYViFRujH00GotDCIXCP0bSWFEIcMJvciK6mD6WK4n+nqM28WO3vu
+         FRHy+0WBO3Pp1mlyqf3M2uwsQUw/cjnvkQNuNwzHAn17xxj0yNZX6HwvQZJ1CVbHvzXQ
+         utbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzSyLOIzBO9BjeVb3i3yVZBaSN642Jhti7sETaqs9rnCZ7Ii87Tzku8Z0T+HIDmpCAZ43k/63Zw57RufI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEb2lOfo5bVFBiXxreJdYh98wv02z923BbLhQ6ex0Qfi4zTm/zO
+	Hx+/zwVF0Mg5qjfj7cJv4Bz+KA2ldZxi5ekwi4E3pftZzzagf0IMgy1YaALR9mZNd9THcbLOABe
+	PuZqLUw3bRAQQrQ951cNKrUbPqa89Rlq+cZfNPc6z7t7qzHvFzKgMHdP4nEx2yqR5eTo=
+X-Gm-Gg: AZFdTZfXzCujmZPjGMt+puWbayF396TY47hIceYjhtBffBgFSi2HuPOx6P5xJbd8/ST
+	cx9kECg3SMaap6OZDe4LPLxYdW+caOjFAxeDmmlVkvpRSmMu/UU3SJ1U6PYWIxynFY/cZy6h+yP
+	u8q0/PqWsYe0wwn8MBp+Uhw0nhQMXnG6UFyUg+FIHCmElFdThHLIjnJzxRigGbHDYqvIXUMBXD3
+	uuFqv7KuJlhsrpF8mtOk+zRX8o759ODK3zqaHDmFPdpxsfdoPwepX1is08f+gwqVW8ZkVW/d8DR
+	hZN5VkHV2rsbpScwYX2zHZabzqp2resEehb/huzEfQyOmyPHOIuaeNIxYKP0m+gjPwZBTaIqqKR
+	FdnR/DpQ79NycN8nc84OrzAiUQyGMvmpXfye2SBiLbHta4AdoPBC5wfMe
+X-Received: by 2002:a05:6102:4427:b0:7db:2e75:9dae with SMTP id ada2fe7eead31-7db319397bemr2715232137.45.1796758199973;
+        Tue, 08 Dec 2026 11:29:59 -0800 (PST)
+X-Received: by 2002:a05:6102:4427:b0:7db:2e75:9dae with SMTP id ada2fe7eead31-7db319397bemr2715210137.45.1796758199298;
+        Tue, 08 Dec 2026 11:29:59 -0800 (PST)
+Received: from [127.0.1.1] ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad849sm974050f8f.49.2026.12.08.11.29.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:29:58 -0800 (PST)
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: [PATCH v3 0/4] platform: arm64: lenovo-thinkpad-t14s: Add support
+ for the Gen 7 EC
+Date: Tue, 08 Dec 2026 21:29:46 +0200
+Message-Id: <20261208-t14s-gen7-ec-v3-0-1cd317a26c74@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,217 +115,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v19 6/8] qcom-tgu: Add support to configure next action
-Content-Language: en-GB
-To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
- alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
- konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
- conor+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
- devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
- songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
-References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
- <20261117073305.3854951-7-songwei.chai@oss.qualcomm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261117073305.3854951-7-songwei.chai@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NTQ6CMBAF4KuQri3pn0VceQ/jopQBaoRqC42Gc
+ HdbjIkaN5O85M33ZuTBGfBon83IQTDe2CEGvsmQ7tTQAjZ1zIgRJiklEo9UeNzCUGDQmJXFtuR
+ VrUijUXy5OmjMfeWOp1f2U3UGPSYjNTrjR+se616gqfemi286UExwI9QOaqW0EMXBep/fJnXRt
+ u/zeFBaCOzDYPzHYNHgghElY4FL+cdYluUJWCEajwUBAAA=
+X-Change-ID: 20261106-t14s-gen7-ec-297593bda0fc
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>,
+        =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        platform-driver-x86@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Hans de Goede <johannes.goede@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3325;
+ i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
+ bh=K7cssjFDu0XcfDL33o/02ss+NCyDmiNZEZOmyPJdiIs=;
+ b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrGFqwZVG1z6LNYYn52Ln1+u8pIijOwHUTePV1w
+ ESt4A1v+USJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxhasAAKCRAbX0TJAJUV
+ VsRKEACn8KrwzyWG9fBeP0nDG5Vgb0egcmq0IpMjMaaz3Xh+CoVNoP3GxzQ8mJlXInu0lRWKH7L
+ gWhajK5xsGxULnduBcOjUYxLIUbuOkwz4HhjJLx5rVheFWtOl/q4jKuDj/R0PTaMdsBnGSGY/8x
+ kEVhnL8wJgl3Cab0j3EjlehxvVVfMXnC/wkFnIFSAQELtb35Xdrjn1rPs7kEY3mJzkEhboqXNn0
+ A9Dmd+6TgtbVH1jKNupJXNkMp4jMCv2MQITewasPj7zuv3GT+Nb5E8KEbjU94gjRxS8CQ3r1Kdh
+ z4KJsG29g7kv+wantWgJbjJ12nlHTv47A61GbfpfiCiRtIyNboS1mZ1dh+/DHxcDvBmaexc/bbK
+ B5u7d2VnQE+6HuY5445UzWY1FN1lkzMSPYB6Td/qq4irPP+SkCxVIwCGwYkCTaeR78HDT+ekW6c
+ hIAN4C1ykCA3MiPOan+sm4K8mCgJEhFwSCJ+oAzRTIfmUmACNQrQyi4qdnRLkvpW6pPydIUefrm
+ TMQMJyjMEzVrVkAKJqGLcrPGZkHZkeuVmuAtTf28q6e7hVhs/ZilcfxIcf6AcQVnMPSxQRudcJy
+ vFeL+z8igKuTyqT1FFFssJg+jwI5A8vtrvPdpBjRgO5763pRgezsXFg4lr09s1SusBeT66h7Hnl
+ id2V9rxbt7WZ/Rw==
+X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
+ fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
+X-Proofpoint-ORIG-GUID: O4W_u2qzqqQBgWJVLKLdkYfdSfVKhU3p
+X-Authority-Analysis: v=2.4 cv=WZ+Z+EhX c=1 sm=1 tr=0 ts=6b185ab9 cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=hVGkNeTf3oxAOp4CrzcA:9 a=QEXdDO2ut3YA:10
+ a=1WsBpfsz9X-RYQiigVTh:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3MCBTYWx0ZWRfX3ncodoeLp3GA
+ s6cGl63VRzplK9QcxjZmAR9J8CuoDHGolmkz72Yr8k9ABN6QgLaSa8IgYrmxEDahs1gdPgHI7X3
+ wSGTLqKSVVZfp3YWwgAGy46wY/Db4q8=
+X-Proofpoint-GUID: O4W_u2qzqqQBgWJVLKLdkYfdSfVKhU3p
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3MCBTYWx0ZWRfX61+cC59NbzdB
+ bJlIpjP28F66hHoEgRf9fvMnuxgaTW+haxvl0QkehPHUgVwY0o4dK2Ihd4ltzCmGmHIcZxlNZ+u
+ SRI1UWIv8MD+3T5L4IVpxhSYw6stGVIS+ZK7MPYMWmXLWiI2C0PoLUr90hzICNS3Uu4jU6lZCpj
+ IXSVnZOjIUmdisA3uTtCJdwZR+cSyOP9NPY/oNlB+pyxf2wYYabGL6jeyRtfc3N+U4DSpFcjpO8
+ 11n/zhM72PnBLwMM2RejczkmFcbPzJEACwS14azaKItiTkHc5kkn6hXCFwcxR800XO/5aP/r/zB
+ Ua5iM/WbS4a7aZa8drY0LD6VoDxmkdg1x2xZrEuw5X3MiQOme/Im57n7sl7IMbJZ3b84zfHqwNX
+ 8LzOP+757WfWqO8ihF/zx0joajrOKsBDmYhSUONWIY8lc7WBNf83CPV3JcUXM0y0QC3lIBU1/tO
+ arE/7n6qAeSyden/QOA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0
+ lowpriorityscore=0 clxscore=1015 adultscore=0 malwarescore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080070
 
-On 17/11/2026 07:33, Songwei Chai wrote:
-> Add "select" node for each step to determine if another step is taken,
-> trigger(s) are generated, counters/timers incremented/decremented, etc.
-> 
-> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
-> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
-> ---
->   .../ABI/testing/sysfs-bus-amba-devices-tgu    | 16 +++
->   drivers/hwtracing/qcom/tgu.c                  | 97 ++++++++++++++++++-
->   drivers/hwtracing/qcom/tgu.h                  | 21 +++-
->   3 files changed, 132 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-> index c7e6f13da83d..c30b58166a0f 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-> +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-> @@ -21,3 +21,19 @@ KernelVersion:	7.5
->   Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
->   Description:
->   		(RW) Set/Get the decode mode with specific step for TGU.
-> +
-> +What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/reg[0:3]
-> +Date:		November 2026
-> +KernelVersion:	7.5
-> +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
-> +Description:
-> +		(RW) Set/Get the next action with specific step for TGU.
-> +
-> +What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/default
-> +Date:		November 2026
-> +KernelVersion:	7.5
-> +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
-> +Description:
-> +		(RW) Set/Get the default next action for a specific step of the
-> +		TGU. This is the last register of the condition select region
-> +		and is applied when none of the numbered select registers match.
-> diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
-> index 5562b3d83ff9..dc4e60380565 100644
-> --- a/drivers/hwtracing/qcom/tgu.c
-> +++ b/drivers/hwtracing/qcom/tgu.c
-> @@ -23,6 +23,18 @@ struct tgu_attribute {
->   	u8 reg_num;
->   };
->   
-> +/*
-> + * The last register of the 'condition select' region is the next-action
-> + * ('default') register. Its position depends on the runtime value of
-> + * num_condition_select, so it is exposed as a dedicated statically named
-> + * "default" attribute carrying a sentinel reg number, rather than renaming
-> + * a shared static attribute at runtime.
-> + *
-> + * Must fit in struct tgu_attribute.reg_num (u8) while staying outside every
-> + * legitimate reg_num range (0..23 across priority/decode/select).
-> + */
-> +#define TGU_SELECT_DEFAULT_REG 0xff
-> +
->   /*
->    * drvdata->priority is a flat [priority][step][reg] array.
->    */
-> @@ -41,6 +53,16 @@ static int calculate_array_location(struct tgu_drvdata *drvdata,
->   	case TGU_CONDITION_DECODE:
->   		return step_index * (drvdata->num_condition_decode) +
->   			reg_index;
-> +	case TGU_CONDITION_SELECT:
-> +		/*
-> +		 * The 'default' register is the last one in the select region;
-> +		 * it is exposed with a sentinel reg number, translated here to
-> +		 * its actual position.
-> +		 */
-> +		if (reg_index == TGU_SELECT_DEFAULT_REG)
-> +			reg_index = drvdata->num_condition_select - 1;
-> +		return step_index * (drvdata->num_condition_select) +
-> +			reg_index;
->   	default:
->   		break;
->   	}
-> @@ -80,6 +102,9 @@ static ssize_t tgu_dataset_show(struct device *dev,
->   	case TGU_CONDITION_DECODE:
->   		return sysfs_emit(buf, "0x%x\n",
->   				drvdata->condition_decode[index]);
-> +	case TGU_CONDITION_SELECT:
-> +		return sysfs_emit(buf, "0x%x\n",
-> +				drvdata->condition_select[index]);
->   	default:
->   		break;
->   	}
-> @@ -121,6 +146,10 @@ static ssize_t tgu_dataset_store(struct device *dev,
->   		tgu_drvdata->condition_decode[index] = val;
->   		ret = size;
->   		break;
-> +	case TGU_CONDITION_SELECT:
-> +		tgu_drvdata->condition_select[index] = val;
-> +		ret = size;
-> +		break;
->   	default:
->   		ret = -EINVAL;
->   		break;
-> @@ -159,6 +188,17 @@ static umode_t tgu_node_visible(struct kobject *kobject,
->   		if (tgu_attr->reg_num < drvdata->num_condition_decode)
->   			return attr->mode;
->   		break;
-> +	case TGU_CONDITION_SELECT:
-> +		/*
-> +		 * The next-action ('default') register is exposed as its own
-> +		 * statically named attribute and is always present. The numbered
-> +		 * data registers occupy the positions before it.
-> +		 */
-> +		if (tgu_attr->reg_num == TGU_SELECT_DEFAULT_REG)
-> +			return attr->mode;
-> +		if (tgu_attr->reg_num < drvdata->num_condition_select - 1)
-> +			return attr->mode;
-> +		break;
->   	default:
->   		break;
->   	}
-> @@ -197,6 +237,18 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
->   				drvdata->base + CONDITION_DECODE_OFFSET(i, j));
->   		}
->   	}
-> +
-> +	for (i = 0; i < drvdata->num_step; i++) {
-> +		for (j = 0; j < drvdata->num_condition_select; j++) {
-> +			index = calculate_array_location(drvdata, i,
-> +						TGU_CONDITION_SELECT, j);
-> +			if (index == -EINVAL)
-> +				goto exit;
-> +
-> +			writel(drvdata->condition_select[index],
-> +				drvdata->base + CONDITION_SELECT_OFFSET(i, j));
-> +		}
-> +	}
->   	/* Enable TGU to program the triggers */
->   	writel(1, drvdata->base + TGU_CONTROL);
->   exit:
-> @@ -206,7 +258,8 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
->   
->   static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
->   {
-> -	int num_sense_input, num_prio_regs, num_step, num_condition_decode;
-> +	int num_sense_input, num_prio_regs, num_step;
-> +	int num_condition_decode, num_condition_select;
->   	u32 devid;
->   
->   	devid = readl(drvdata->base + CORESIGHT_DEVID);
-> @@ -244,6 +297,17 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
->   		num_condition_decode = TGU_MAX_CONDITION_DECODE;
->   	}
->   	drvdata->num_condition_decode = num_condition_decode;
-> +
-> +	/* The select region has an additional 'default' register. */
-> +	num_condition_select = TGU_DEVID_CONDITIONS(devid) + 1;
-> +
-> +	if (num_condition_select > TGU_MAX_CONDITION_SELECT) {
-> +		dev_warn(drvdata->dev,
-> +			"DEVID reports %d condition select regs, clamping to %d\n",
-> +			num_condition_select, TGU_MAX_CONDITION_SELECT);
-> +		num_condition_select = TGU_MAX_CONDITION_SELECT;
-> +	}
-> +	drvdata->num_condition_select = num_condition_select;
->   }
->   
->   static int tgu_enable(struct tgu_drvdata *drvdata)
-> @@ -400,6 +464,29 @@ static const struct attribute_group tgu_common_grp = {
->   		.name = "step" #step "_condition_decode" \
->   	})
->   
-> +#define STEP_SELECT(step_index, reg_num) \
-> +	tgu_dataset_rw(reg##reg_num, step_index, TGU_CONDITION_SELECT, reg_num)
-> +
-> +#define STEP_SELECT_DEFAULT(step_index) \
-> +	tgu_dataset_rw(default, step_index, TGU_CONDITION_SELECT, \
-> +			TGU_SELECT_DEFAULT_REG)
-> +
-> +#define STEP_SELECT_LIST(step_index) \
-> +	{STEP_SELECT(step_index, 0), \
+The Lenovo ThinkPad T14s Gen 7 (Snapdragon X2, Mahua) has an embedded
+controller at the same I2C address as the Gen 6 one, with the same
+register layout and event codes, but it speaks a different command
+protocol over I2C. With the existing driver the EC never reports any
+event and the LED and keyboard backlight writes have no effect.
 
-Similar to the others.
+The Gen 7 protocol is taken from the ACPI EC accessors in the Gen 7
+firmware (RDEC, WREC and QEVT): reads, writes and event reads use the
+0x80, 0x81 and 0x84 commands. The firmware also describes the EC
+interrupt as edge triggered, active low.
 
-> +	 STEP_SELECT(step_index, 1), \
-> +	 STEP_SELECT(step_index, 2), \
-> +	 STEP_SELECT(step_index, 3), \
-> +	 STEP_SELECT_DEFAULT(step_index), \
-> +	 NULL                             \
-> +	}
-> +
-> +#define CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(step)\
-> +	(&(const struct attribute_group){\
-> +		.attrs = (struct attribute*[])STEP_SELECT_LIST(step),\
+Patch 1 adds a Gen 7 compatible to the binding, patch 2 adds the Gen 7
+variant to the driver, patch 3 sorts the TLMM states of the T14s Gen 7
+by pin number and patch 4 describes the EC on the T14s Gen 7.
 
-^^^
+Tested on a ThinkPad T14s Gen 7 (LCD): the hotkeys handled by the EC
+(mic mute, F10, F12) are reported, the duplicate EC events of the
+volume and mute keys are ignored, the mic mute, speaker mute and lid
+logo LEDs (including the hardware blinking) and the keyboard backlight
+work, and Fn+Space changes are reported through the LED class.
 
-With the above addressed:
+Prepared with help from an LLM-based assistant.
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+---
+Changes in v3:
+- Rebased on next-20261208.
+- Patch 2: pick up Hans' T-b. Kept the literal message counts in
+  t14s_gen7_ec_cmd_read(), as discussed with Ilpo and Hans.
+- Patch 3: also sort the TLMM states added since v2 (hdmi-hpd,
+  wcd-reset-n), pick up Konrad's and Hans' R-b.
+- Patch 4: pick up Hans' R-b.
+- Link to v2: https://patch.msgid.link/20261123-t14s-gen7-ec-v2-0-3420a6202366@oss.qualcomm.com
 
+Changes in v2:
+- Patch 1: pick up Krzysztof's R-b.
+- Squashed in Hans' fixups for patch 2 (added his Co-developed-by and
+  Signed-off-by):
+  - Gen 7 suspend/resume: set bit 5 of register 0xcf and make the
+    power and lid logo LEDs glow while suspended
+  - report Fn+F12 (event 0x19) as KEY_BOOKMARKS
+  - ignore the EC events of hotkeys which also come in through the
+    I2C-HID keyboard
+  - check the variant directly instead of the two feature bools
+  - lock the I2C bus around the Gen 7 reads instead of a driver mutex
+    and drop the 5 ms delay between the transfers
+- Patch 2: return -EIO instead of EIO on a short read.
+- Patch 2: reword the commit message to match the above.
+- New patch 3 sorting the TLMM states by pin number (Konrad).
+- Patch 4: place the EC pin state by pin number and pick up Konrad's
+  R-b.
+- Link to v1: https://patch.msgid.link/20261107-t14s-gen7-ec-v1-0-f4a8edaac447@oss.qualcomm.com
+
+---
+Abel Vesa (4):
+      dt-bindings: embedded-controller: lenovo,thinkpad-t14s-ec: Add Gen 7 support
+      platform: arm64: lenovo-thinkpad-t14s: Add Gen 7 EC support
+      arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Sort the TLMM states by pin number
+      arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe the Embedded Controller
+
+ .../lenovo,thinkpad-t14s-ec.yaml                   |   4 +-
+ .../qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts   | 130 ++++++++------
+ drivers/platform/arm64/lenovo-thinkpad-t14s.c      | 197 +++++++++++++++++++--
+ 3 files changed, 266 insertions(+), 65 deletions(-)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261106-t14s-gen7-ec-297593bda0fc
+
+Best regards,
+-- 
+
+Abel
 
