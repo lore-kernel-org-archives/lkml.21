@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700196;
-	b=tLlaj4e9DNh0RJs6rVVBTmSp6v/wk9Ks7LmptDoQVb8Rw+w+uv4+xE1jEMiapXwGMndC
-	 YG/Acp5K36GUOud+kTd8V6uVS3TPIHKBRnCVA6lAS+gGs5darFMuLmBqKaMIxFDOw6k+Y
-	 mtSRva54oQ9zDlwzTzcWmctRCgyS2/8kTdeGFOFOE8MMafKYhmqiixwhdntQI8EXZZ7l8
-	 Wauo2jeqTIyXuvwkojiCRkoQnxf7i3y4WO/qheAFp9Im6LNC77eaHFuomY8dWR3wW7Uva
-	 mUp5FpXQbIDRF0OHG1XGPMxYh93agl9khC0g/VSfyiIZT2ITNzi0vV0nQnTv4PgyIXA==
+	t=1796700329;
+	b=zrXJK3X80T1ilpZHkzNevS3oTrKYVIVINffOFIo5+7UJXFpXdDLuc24Wj3BjrJu3QhEQ
+	 q8zYPiFQ/28oDyilkVHal2e/SJHBvatfidRE47YPkJo3EsQUihlWzsFwa30nDlVuUI/s7
+	 /o3f3TZdSRa79taRyus5WI0SQm7QwIt9x3Vvpe4N7njT+6HNqcTqKMF9V3ApZB3ngPciy
+	 U4bK0eVRNX6MmoHtKwZJ0s++Nnj40BlUd6CCl285E8N4VwMYmiaRT86qwcoyttajotwIm
+	 /6pkElxuVlc1IgNb6j1ctvJjZtCUR2StdQBDbzAY+qgzA3MBH7BNaKIDpchym7CwFgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700196;
-	h=DMARC-Filter:DKIM-Signature:Mime-Version:Received:Message-Id:
-	 Content-Type:From:Date:References:User-Agent:
-	 Content-Transfer-Encoding:In-Reply-To:X-Lms-Return-Path:Cc:Subject:
-	 X-Original-From:Reply-To:To;
-	bh=tQ1FeaT2oKZ3bAI5X+hykqr40yyfs1R8AUBqL2bPa2w=;
-	b=OMalGkZBbdGeFciFmMcDsXjbkmoIatMMLY9eSPvL4rWaXpnbn7+1pMxPVXRqCOhzS3s/
-	 gsGZnF02hVMh+41mVA5XhGdvopvWuClZ6ZGVcslmmsUDx78eRltxbz8cbLGSeRX/vSgrc
-	 ZPD+N8cDv5NJVfgd+FlQL7PSbnsAydlzxLQyb56OEkq7t0i9iXZiYjT8Lf3TFwiD4NdoX
-	 Av9PIjkJzyOmQq2PNENTqs/Wy0hBsXzNuCDiGnekZAWaIndFZQ95pTBdgYHkzQ7jB2HLc
-	 fgsltkzyPLOu3DOm60PtaGVjiOGKAfSSms0PHevaIzBO4spHuInuYWSZdS2LVs0cn2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700329;
+	h=DMARC-Filter:DKIM-Signature:References:In-Reply-To:Received:Reply-To:
+	 Subject:Message-Id:Cc:Mime-Version:X-Original-From:To:Date:User-Agent:
+	 Content-Transfer-Encoding:From:Content-Type:X-Lms-Return-Path;
+	bh=bTN7wy/4+7J7ONeFcuoYJC1NUHOwvT43UgWJaSw86gk=;
+	b=dfjoyLGnI0mQPxHGQEzYFWRdBSLPjAkdNBVssGdCH5wNeXZc3+QwFB5HVaRqL210+2Pu
+	 XJ3jLJaBhdzjHpQS3ZIgN4h4wxNDxAEcy0oaYVZncpsQFTKUqQ8/VwMOapjubywcrm1dq
+	 5d2vhaRB8r/CPNH2tRzRywYZaoLNlqAm+CRubSpf//fz72RPqvVH9t87V+X4gf9OzPTP3
+	 0H/bgwczPbJrLo6quhUHnpZyZai9izUQkLKcVTx1lOH0fb5u7ka25XmoRkDN6VDt/LAKi
+	 5YjFS40lHU5u1R0lerucwU2YVsKJM4TeKf1j1S7uh/fj+vZ+LCWjFcZDEgimlM3Q5nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fygo.io;
 	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=YIlPX+N7;
-	arc=none smtp.remote-ip=209.127.231.58
-Received: from va-2-58.ptr.blmpb.com (va-2-58.ptr.blmpb.com [209.127.231.58])
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=IC5oTpfJ;
+	arc=none smtp.remote-ip=209.127.231.42
+Received: from va-2-42.ptr.blmpb.com (va-2-42.ptr.blmpb.com [209.127.231.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B183606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B183606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F945606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:25:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F945606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=YIlPX+N7
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=IC5oTpfJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796700184;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796700318;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=tQ1FeaT2oKZ3bAI5X+hykqr40yyfs1R8AUBqL2bPa2w=;
- b=YIlPX+N7duVCJ0NuH7SMOtxnTk5fNSkEONAZA20F6rLHuh685enMgzthUj+fp8jYqjvIHN
- xWQPUdqW+zGih9NrScBdr1I5q8BmmXFIQEKJiv6CyS3q/kJrabmwNdIhS9Gzlngykm748v
- FfM7ySd/D14Mv7turkFQ0cPPcLm7n2xP6CSARinYm+OlW5UFrms6xkOP8wwktNverd5YyD
- zt0/kjCleBcCIZwZTe9Llb5wwe5lnccxEMh+FZr0pHfA2/O8DW2AW5KjfnCUZ8bjrspvKz
- ztpGVyKZgymD+HKmyp0bRn1WqHhvoJ8bnf8AHLom5yy8NwyaBqkPGvnv4/MrXg==
+ bh=bTN7wy/4+7J7ONeFcuoYJC1NUHOwvT43UgWJaSw86gk=;
+ b=IC5oTpfJH2/qIgb2tJDWbKJYSi8MB85Xb+e2VX0gMzu6h8ln9wEBk7Q5iG/VqYaJ2uHN4r
+ ypHr+S9+DgEUzAKGnTWdCw5ZFI/dB00W6StV7CvZJw3SDng6DFeGaSZgaOdQ/U1VCFxCjJ
+ aucHjQ7hLxAQOn8yS9fE9t1cirfJtGjA10OYQ3DFbTHh/cma4TBxPO/xwpeCJs+P38VHIz
+ xzT5jCJRmhMz+H1aVkJ1fyfaZ72i8X9z+fD4/yE1NNkKo9auctVKrqNhghc2rm3P0rVqbD
+ MuSCALW0Fxfowq9HD2l6c/C8TY1iMVgls/qkElCOsWobr0Oo/OM8Xevr9AT8XQ==
+References: <179665754767.1181434.2769941940308082551@gmail.com>
+In-Reply-To: <179665754767.1181434.2769941940308082551@gmail.com>
+Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 03:25:16 +0000
+Reply-To: yukuai@fygo.io
+Subject: Re: [PATCH] md: Clear MD_CLOSING when array_state_store() fails to take the lock
+Message-Id: <1668648f-dc08-48b8-9e72-ed7a313307da@fygo.io>
+Cc: <linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,51 +59,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 03:23:03 +0000
-Message-Id: <a64b3417-f6dc-4570-973e-329b3ba58224@fygo.io>
-Content-Type: text/plain; charset=UTF-8
-From: "yu kuai" <yukuai@fygo.io>
-Date: Tue, 8 Dec 2026 11:22:59 +0800
-References: <20261207073357.3260613-1-x-professor@outlook.com>
+X-Original-From: yu kuai <yukuai@fygo.io>
+To: "Alex Guo" <alexguo1023@gmail.com>, "Song Liu" <song@kernel.org>, 
+	"Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+Date: Tue, 8 Dec 2026 11:25:13 +0800
 User-Agent: Mozilla Thunderbird
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261207073357.3260613-1-x-professor@outlook.com>
-X-Lms-Return-Path: <lba+26b177818+e38730+vger.kernel.org+yukuai@fygo.io>
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	"Mikulas Patocka" <mpatocka@redhat.com>, 
-	"linux-raid@vger.kernel.org" <linux-raid@vger.kernel.org>, 
-	"dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] md: check major_version before indexing super_types[] in analyze_sbs()
-X-Original-From: yu kuai <yukuai@fygo.io>
-Reply-To: yukuai@fygo.io
-To: "Yingjie Wang" <x-professor@outlook.com>, "Song Liu" <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
+From: "yu kuai" <yukuai@fygo.io>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b17789d+d3780f+vger.kernel.org+yukuai@fygo.io>
 
-=E5=9C=A8 2026/12/7 15:33, Yingjie Wang =E5=86=99=E9=81=93:
+=E5=9C=A8 2026/12/7 23:32, Alex Guo =E5=86=99=E9=81=93:
 
-> analyze_sbs() indexes super_types[] with mddev->major_version without
-> checking it.  The metadata_version sysfs attribute and SET_ARRAY_INFO
-> only accept versions that have an entry, but dm-raid sets major_version
-> to 2 for its own metadata.  dm-raid normally never gets here, because
-> md_run() only calls analyze_sbs() when mddev->raid_disks is 0.
+> array_state_store() sets MD_CLOSING through
+> mddev_set_closing_and_sync_blockdev() for the "clear", "readonly",
+> "inactive" and "read-auto" requests, and clears it again at the end of th=
+e
+> function. The early return when mddev_lock() fails skips that. mddev_lock=
+()
+> uses mutex_lock_interruptible(), so a signal sent to the writer while
+> another operation holds reconfig_mutex makes it return -EINTR with
+> MD_CLOSING still set.
 >
-> A crafted dm-raid superblock with num_devices =3D=3D 0 does get here.
-> analyze_sbs() then reads past the end of the two entries of
-> super_types[] and calls through whatever follows them.  With KASAN and
-> UBSAN, this shows up as an out-of-bounds read of super_types[2],
-> followed by a call to address 0.
+> The array stays live but can no longer be opened (md_open() returns
+> -ENODEV when MD_CLOSING is set), and later array_state writes and the
+> STOP_ARRAY and SET_READONLY ioctls fail with -EBUSY. The array is stuck
+> until it is reassembled or the machine is rebooted.
 >
-> dm-raid is fixed separately to reject such superblocks ("dm raid:
-> validate superblock num_devices and raid10 group size").  Also make
-> analyze_sbs() fail for a major_version it does not know, as
-> sync_super() already does with a BUG_ON().
+> Jump to the existing clear at the end of the function when mddev_lock()
+> fails, as md_ioctl() does for its own error exits.
 >
-> Signed-off-by: Yingjie Wang<x-professor@outlook.com>
+> Fixes: 99b902ac1725 ("md: sync blockdev before stopping raid or setting r=
+eadonly")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+
+Already fixed:
+
+[PATCH v4] md: don't leak MD_CLOSING when array_state write is=20
+interrupted - Jack Wang=20
+<https://lore.kernel.org/all/20261112091533.145342-1-jinpu.wang@cloud.ionos=
+.com/>
+
 > ---
->   drivers/md/md.c | 7 +++++++
->   1 file changed, 7 insertions(+)
-Applied
+>
+> Similar fixes:
+>    9674f54e41ff md: Don't clear MD_CLOSING when the raid is about to stop
+>      (same flag, same exit-path discipline)
+>    md_ioctl() clears MD_CLOSING at its out: label (md.c:8567) for its err=
+or paths.
+>
+>   drivers/md/md.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 03e35386a802..d9643692e636 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
+> @@ -4719,7 +4719,7 @@ array_state_store(struct mddev *mddev, const char *=
+buf, size_t len)
+>   	}
+>   	err =3D mddev_lock(mddev);
+>   	if (err)
+> -		return err;
+> +		goto out_closing;
+>  =20
+>   	switch (st) {
+>   	case inactive:
+> @@ -4792,6 +4792,7 @@ array_state_store(struct mddev *mddev, const char *=
+buf, size_t len)
+>   	}
+>   	mddev_unlock(mddev);
+>  =20
+> +out_closing:
+>   	if (st =3D=3D readonly || st =3D=3D read_auto || st =3D=3D inactive ||
+>   	    (err && st =3D=3D clear))
+>   		clear_bit(MD_CLOSING, &mddev->flags);
 
 --=20
 Thanks,
