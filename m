@@ -1,137 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.123
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796713133;
-	b=M28bL+NBqGtcrNFmnMlGVNFAllzSFLIeN6Bg5PrhZ2m13ijhasVaATKMUHrFCqDG87mP
-	 nTOIvix43C9Ge+R7tEcncHJd34QxEWHr7oFf7Jj0FH3ZxBcJXr5lcZogNleO2M0yen/Ew
-	 UOcq2698QjfGF68yas2qyjDOIeH80Q+ycY6ARvDlyNlIKhVob96zbZqqocD2/GHNQzTXm
-	 nVYZk3q3LprGHLuzLIkxztbptmEy329MaLlNhSesF72pcU8XoKMNIOSWGBg7cTpInWKCE
-	 VokenLnehQ8/EblQiQr841+ar9l5FHU87QVAZC+vNv/pwwV/b6gZBm8QbpSzbUWk+Mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713133;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FuhXSZFASCMk+MefgCoRzS6SGgxjmqvJ1o6IaY4wgXo=;
-	b=kWWM2hEci5ojL4zfFpKfX5hD46Qe0tiotWTTIZ7QZPOJP5DSLg4cNo7fWSEDKFftSJ/T
-	 c/pDDDu4YPXunyNXBzFrCbtO9osRqveIXaF04do2UfDGNeC39R2p3fXv0KkEmRTHU1082
-	 eV5aQoN5TIaGh+/IHb4iGvO7/IE5+tGo6EI5bxT0kSkKbnZpY95Lws/Q3ZQ2UFKvtuNOS
-	 lBZnoRw4Ghhd1H9ApLvboHDRn7/87PJbSN20gQ26MC8n4YO2UKOpthfAf6+Uzk+XQN0q+
-	 f3zzUyShbXcBqnC2bgoTz21Vyi9jifvw883q8QLFVkvMxN+pY/FsMD6kq2NawWTacAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.123
-Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2123.outbound.protection.partner.outlook.cn [139.219.146.123])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796713161;
+	b=wNn26FSkmHLBnWe2G34qY/vTUrM8tPkCQCa1Zxq3OpLV1KIdpsgyikA5vebdJVQrKiF0
+	 SCGi6NfilX3D4crg8GWoT0WtEayUfb9R+nmlL9R2I8kyJtpdJwQtW1aRRJHZn+BlbTzQb
+	 ciitFY9HVxTZO5FQjs1WQBsC61YQZ93iA7QDJYHBouchZ8CwarQFt/yaRz7O45SYws3jT
+	 CWIE3L2f8uyEVbjWj0W3mav1FsR3PObpBc4esDljDhL8SrcsO7fqqsQZJcswZZ32wv9Tc
+	 q94mut/nUPt0pT7wvcE/9irqaHt1L1ZoWZzJPwRRplt4z4SPUIHDoUrVYsC2X6E/0SA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713161;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=;
+	b=lV191+mraDw3Y2ycwwSWzrkgqku2nZmbMzMX9nZu1r4CLvYVRAHr1uv6WcN7a//2+Pn4
+	 ev+Vosp3g+bA6tCPFVuM8Akno+5Isma2pGNDp+qBszjnPV1xbeJeyFGz1Dy0CK5hPZ2om
+	 4EUL7wDdB3o4Rn3C+NXCfYWhmx3Dkb3mysFlql2zJ8bEyzjpyaQiEMUQuFrjE6tfC0RZY
+	 nYTBZ1P0ylILkJtjQf+Q8g1SL5MgzQouJew6QIEBZ94UJFq0yAPG55G0KPvDVCJqWkx9u
+	 sUZnNg8licRCZ7shYWehKf4VxnsD7ErL2GaGQ1LLDQnYMmbKgqAj4i53SNB6tDWYbmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=iewawPyM;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OMCIEiND;
+	arc=none smtp.remote-ip=104.30.0.203
+Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F484606A31D;
-	Tue,  8 Dec 2026 06:58:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F484606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=Iv6p3M91Xvy7SeMla6au/CqAeWhjURbvCOSGZKhih/5emSkTHgABMePozOizaIU4Hp7yAfexVCf94Ddsbo+0xQWFj0SEVvlE9qU6fyJESITjWR+cWu5YYa2O4Bn7Oj0EF/aYXXyn148phK9pHFPRQhSYk03aFoVzwVqxA35qkl4shD2Ir03P+siSi8QY0PGdWbSeg6drQXo4gbL3GbhAgzXH5V5Z5qf6o/B8gzGytdKl8Z8/6kyo6J76AGnWEGQCsgv0Eh3ZUAafLtkmvTMkAw3Y2JOhkaCboSq3nKMLlAiUCMDURQVCyoBblWFHgdNJh4kEw2rzdY5jm2VfFmtrpg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FuhXSZFASCMk+MefgCoRzS6SGgxjmqvJ1o6IaY4wgXo=;
- b=O7X3woSQK/ifYVhPdbaS9wrdLStqsvNPW/lSbPscZL9W8YEr9wGY9XL9wvRdncTLfDNwBpj5ME1b7l0JL3tYakGZfJMpbcf/MQVJ7MkgkZhkkjPSI5bzSFxxkdfToQnh6LChTAeHUutBAGGaP9xGDUhHR7HxVJrBJTbVEDcylf1kY1JrNeIMAxgKfEh25IrWpgeVgXmtnYBxccrDy3uafMWVhJfzJhaAimK/nqFlnhM/2eKAk6dJp9onKwK4/53B1KJ8Pw2UeSkSxbbFhqm0AP+vwFaJqJzKlwoaj+VpZK5icHMCQ33rQPqNEECDknYKR8WAwUm0Rp469jYqn7B78Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:7::10) by NT0PR01MB1136.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:d::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.19; Tue, 8 Dec
- 2026 06:58:34 +0000
-Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- ([fe80::be4a:d29e:5188:b37e]) by
- NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn ([fe80::be4a:d29e:5188:b37e%6])
- with mapi id 15.21.0639.018; Tue, 8 Dec 2026 06:58:34 +0000
-From: Hal Feng <hal.feng@starfivetech.com>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>, Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-CC: Emil Renner Berthing <kernel@esmil.dk>, Drew Fustini
-	<drew@beagleboard.org>, "linux-gpio@vger.kernel.org"
-	<linux-gpio@vger.kernel.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v3 1/2] dt-bindings: pinctrl: starfive,jh7100: Require
- pins or pinmux
-Thread-Topic: [PATCH v3 1/2] dt-bindings: pinctrl: starfive,jh7100: Require
- pins or pinmux
-Thread-Index: AQHdhSnSmyhmBhnPsEuRf9E9FF2eDbdSuAlg
-Date: Tue, 8 Dec 2026 06:58:34 +0000
-Message-ID:
- <NT0PR01MB11021A7F6E5A72D54FB57B84E6562@NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn>
-References: <20261206023035.36598-1-zhiqizhangg@gmail.com>
- <20261206023035.36598-2-zhiqizhangg@gmail.com>
-In-Reply-To: <20261206023035.36598-2-zhiqizhangg@gmail.com>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: NT0PR01MB1102:EE_|NT0PR01MB1136:EE_
-x-ms-office365-filtering-correlation-id: 8ed06358-28f0-494e-26f0-08df54f8ad5e
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261021121427099003|261102123227099003|261026121527099003|261009223027099003|4143699003|3023799007;
-x-microsoft-antispam-message-info:
- n4jvvWmg+mEEjjl7RKS6bMepVZRz9ppwz0NVoQq3xjBCQ7IVgr8MJlMquIxpS7JwOXT5Im0AQsnEDx7eihLfHcLUR74bOWQLL67E5uHFs5NwJuOwZxkKk9aEkfEAc9YLGtE3wie3pKsHidMSmXCAwbNezCrrN061+uZMama0Oj3LUQhdmJfdI7qBuZQZcSpfyFEAR52yI8ndzQfLy03vnLWZTWPiCdet10XosctBykRU9zuoJh7RUgzyYJZzgZj7tjwkxxwZqMtJovL2+YcGGRL59l4p/y9UHgso04ZiHqCf1J02mHOAYN2XlJyadZdHXFjK0+NFl6VU70DClSwAIzoq5Mt01AfOIR8KVU1i4Lr/QfvsL36ELe2v3DDsFHTt/+GpRxS4cVjnV6rPLoBNpIXjF1hUxVQcqUf4x8psrbrPxX3+NVh5A33mUxqv84LN8PyDMNW4iM4tS7iDD5FRO4+I7Zz6pDobbc7ISClHcQ2G/exSwMK5cMEFyl3WRn/M8czuTKf2GY1ZdL96b6UtSShEq5OT/HkeMLYFJDDGVaI4m/EqrIis1s7Rt3JN4NhD
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261026121527099003)(261009223027099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?kfV4FgVGg3N84eA44Imb69hmPtMq3uBo0J5ESPBvwTYjdb2sjm3bEsU7jv7L?=
- =?us-ascii?Q?NZQxd9dTMRekGD8LMdmYp9LVsGfXWFKxLxUhAJUjKQIk4gU62nR70ygiTY/w?=
- =?us-ascii?Q?WtrE/vxi1b6HIVA3F6ynLuwc7cwrhIlFMCp46pr0zSAYwVqoT6H13qnkeDbf?=
- =?us-ascii?Q?+ZGufq05HDHnw1dRnOhDydYgCpKaTTa6JqG/CYUdX3pGZCjLtY+44JzAwAJc?=
- =?us-ascii?Q?m4NYqtPeIVuVQfy51qzvpFE4G19sIiAt1x23ERT/jx8OIhdhnPoG11dfbUz1?=
- =?us-ascii?Q?MwO+I9AaVm1s6EUdyP55agoz4eoWN0MCu2aFCaVUy7SHkf9Ts51cd85WHtCM?=
- =?us-ascii?Q?r+YKAzqa9s9O/JR/pQYjK85Eokp/vwgHOO8JltUdFC/OqDJMisKp2fyRfzGB?=
- =?us-ascii?Q?dLioB5701tZ9z2P9sJpcwxi5xF8h6HH/qsefvIYa16Od12TJtsbfC70sAqvb?=
- =?us-ascii?Q?1l+l+rtlAesw3KzmP9DFcFjB/PJTzjREYOnvAACc1xW9N+DGVjgocvMB//VX?=
- =?us-ascii?Q?kDYgWm9GKzvbQ7LcVZl2ranySP/RWpWvWLpST7WQoV9bjSVV7AgCHbTIFPlN?=
- =?us-ascii?Q?D5p0Vch56tor4WWtPsEftMU+NvbvMFfAQWhzcB3O2YwrsF0eDsfMZewjxsCQ?=
- =?us-ascii?Q?qF1uD9vvtSA6gLUGUrvqwPotjDNrgXOLxVg9IAWHx6ZlIwE6d7LiQzQ0rEOt?=
- =?us-ascii?Q?OArwMR72uBwuc5rODf/Z81knvogPZdtsRI9ipS92Eh4LMQlqtwTMWEqpmC5G?=
- =?us-ascii?Q?tgSGXZvvRRYvO/ttIbc1EACHX6VzJlsC2Q56/HB88fVTDnbKbNfhQCS6JLL4?=
- =?us-ascii?Q?RHf+h2M5Zx39Sr2dnOjvOkkLLHaLt2gXGUO/pk4yqwTc2nVGnQQLK5wTGO4c?=
- =?us-ascii?Q?SBYsdN4MLWbTEHmKKQSKcA2qyet1O/QSrer+1TgXJvqvDjV4h2EWMOqjk3KI?=
- =?us-ascii?Q?j/zoTA2q8mfQkGlcIhgiI2lhrQD1f9Nltbn2YQrNimH3drcu/pxHj3HYrwhi?=
- =?us-ascii?Q?zs/pWHWNaiO9v7tzFi5T1ssV4fcG6LvJYKR5gjNzaU9xg3yiuJapH2T8kbMV?=
- =?us-ascii?Q?XCFbyfXRpGbFdd5vJjsx41dLGZuhhblmK6LiFaBlkw1wKnIsZDLKnJMhNYlK?=
- =?us-ascii?Q?jVf/mg+aO8FHKSgqNwMKUTXyLdJ57xEyR0PbwWrZ7x/QGUXAyCAhuT2JfZYY?=
- =?us-ascii?Q?vdpH0BfPMIQY259yYSoa4o8Rwbd7BUjQAp3xSQC103rupEQ/2/a+73NBfa6q?=
- =?us-ascii?Q?g6SllCBbNcuPFPxBbxZg+2WWP3AP0Q1OkmCEaBFM6kvysetYxNdAQPzt7+de?=
- =?us-ascii?Q?v+Kjqt2+RsyDl9icfAxZALNNl1OLJEjN6uQpU9vhqHkkS0HriErw4sBFuMOX?=
- =?us-ascii?Q?wV/cBZqy4xiX/vcNl33HowK+SqLvINcvqarfKx/xgTVTxxnd/xLAE/Pz71hA?=
- =?us-ascii?Q?S6jym79Gw7iuv98oaCBi1wxbuzl5l0l8HKm2EgZvgpN+nXs4wXa6lrqr0Mqu?=
- =?us-ascii?Q?Kl3os6i2fMaVCg27769Z2rGi//T/FjChR5Uw0mn8TZYUx2mDbpW0CckgQDLV?=
- =?us-ascii?Q?s69Gazo2ayGwpkbyh5KxXe5bXG0iToP9oWjwMFfpgvIyOljna+ULD9Zbo+sr?=
- =?us-ascii?Q?hWGUITkBmYwxfBlg0uoTr3nmBuVuROo91LhS6H7Dentl85/dTqWUNNPnoRwz?=
- =?us-ascii?Q?ch3kztU/qWkoJ4Di1htpG4Or05JskrS48VaWUKHz5/djh72I8cdxVpVybFRO?=
- =?us-ascii?Q?22621vY6Pg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B1F606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B1F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=iewawPyM;
+	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OMCIEiND
+DKIM2-Signature: i=1; m=1; t=1796713160; d=talkjune.com; mf=PGIxYXVqM3Jy
+	MnZuNzNhNGQyaDVsdjMza2U2cDZpaXl5NXJzYXEzMndoYnI3dXprajRxb2FAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:JSlHc907OQKtC/ePC9+HCKOpoX/2QliJtrq/ERYg+gfJy7z39oZq
+	Kdwk2sJGlpcIFrBMiNJOFf/xiUD8TV7oniU6Pa4A85DmjqatO9fcneTI5cqKNsLSme3xNwBw
+	mlzACDA0qNmDau0JqyoR7Dpl1d0l0nnc6DqGFVH1mo07VU7gyox3x3MSjwAlTd6WfgODxqXa
+	Qd5uosqk4HBI8hA+wKKguxmzAdQVGwrB2pVJ730T6q+mCv2g8wRsl4lQPf4VcyurM6L9mdAK
+	TkODcOgwqZvykD9UZi6llR4uDTJk0Dt0J3wh4JCU/pHmm1XNYCq+PyvWQdYdvkq4PioQBW6q
+	mw==;
+Message-Instance: m=1; h=sha256:UIdXqwJs6r2sMXYC39TH73z/MOshJHYLpDOKnJCY
+	UzU=:6x5JiWfDRImL37bo5oNnK2KQ/vdWZ21knDOPnW6d0Kc=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796713160; x=1797317960; bh=
+	HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=; b=iewawPyM4DKq6nmoSSokjS9GyrJ
+	kRImTPrK8bMUlqdG7bTr1j+NlqZOoCrEV3Qf4ipyxw1d7Q6ALiZVlcpFZlOoEK1tYqmuyDtP0OY
+	cCggbbNZKupaaQ/pXkUUfxyQ2o1Z8pbjvCKI/nBxboQnuVepr5ZI0eOjpFlrexKM+h4McOF72oR
+	wsrkI6vtV6uz4y7BVgMS+RzMuftsu1O7FN+j2CiOETHUna6vkA+YBOStoOTjurneKgdeFGBsogP
+	630WzX57PtNxbJY40aomedRvUIObBzHVI4GDHJR+cCYTW/DSGRv8E84V1Fvykx9rX1/uI2FCJvK
+	GETfag4356C2DaA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796713160; x=1797317960; bh=
+	HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=; b=OMCIEiNDWkPFpdHHkTQrw5cigBB
+	co9lBExR+qzAR5QNv2umFapa7aJgJlx+VMCXIKSzS2JdrXU0tlHnWPAPT6Egllng/+DdVgXWp17
+	64XwQkSkMlGvjY3Su3IdWiB0oCnObyB5UBy26zg215/QtHHCMyv2SWp1yE1ML8X3GuV8bpqHl+x
+	/o/nhtBbyoBVklxzfPLGaZCsJ6pkZUSPQtBAiwWW6sa02aI3l+AQxQcoucOtROnKF2+AySutXll
+	QuPpAJ7Rh1LbJlQHO8dBEqmj1/+byW1Z9lBuQ+B/khPx2ePuGfdo1RhDJRqk4hJDG2APOATmgx5
+	TWSf1ZayD7PQACw==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <IR3ZggtWOr8G4vzstbwRnCZPmgvXnk8y9xe9@talkjune.com>
+Date: Tue, 08 Dec 2026 06:59:11 +0000
+Subject: [PATCH] ocfs2: validate the extent list of a refcount tree root
+To: "Joseph Qi" <joseph.qi@linux.alibaba.com>, "Heming Zhao" <heming.zhao@suse.com>, "Mark
+ Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, "Jiasheng
+ Jiang" <jiashengjiangcool@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -141,58 +86,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8ed06358-28f0-494e-26f0-08df54f8ad5e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 06:58:34.6566
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: sC7oEf3DdwTZpksR1m8z0qo7CGt9DNCbeFZlk3HHs+i8Wja85JW+nq2ewSFDyfy0q2KzBPCrqSxbuUxCdMoekb3UoTEXrbfbkTYqgQktsC0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1136
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> On 26.12.06 10:31, Zhiqi Zhang wrote:
-> Each JH7100 pin group is documented as using either "pins" or "pinmux",
-> but the schema only described that rule in prose.
->=20
-> Encode the rule with oneOf so binding validation rejects groups that prov=
-ide
-> both properties or neither property.
->=20
-> Fixes: 7431b391df95 ("dt-bindings: pinctrl: Add StarFive JH7100 bindings"=
-)
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
-> ---
->  .../bindings/pinctrl/starfive,jh7100-pinctrl.yaml           | 6 ++++++
->  1 file changed, 6 insertions(+)
->=20
-> diff --git
-> a/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.yaml
-> b/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.yaml
-> index 3f14eab01c..f70e2e5fbd 100644
-> --- a/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.y=
-aml
-> +++ b/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.
-> +++ yaml
-> @@ -154,6 +154,12 @@ patternProperties:
->              description: enable strong pull-up.
->              type: boolean
->=20
-> +        oneOf:
-> +          - required:
-> +              - pins
-> +          - required:
-> +              - pinmux
-> +
->          additionalProperties: false
->=20
->      additionalProperties: false
-> --
-> 2.54.0 (Apple Git-157)
+ocfs2_validate_refcount_block() checks rf_records of a refcount leaf
+but skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
+rf_list is checked by ocfs2_validate_extent_block().  It is not: that
+validator only runs on the extent blocks below the root, so l_count and
+l_next_free_rec of the root list are used as read from disk.
 
-Acked-by: Hal Feng <hal.feng@starfivetech.com>
+ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from
+l_next_free_rec - 1 and __ocfs2_find_path() walks it up to
+l_next_free_rec, so a copy-on-write write or a reflink on a refcount
+tree whose root says l_next_free_rec =3D 0xffff indexes up to 1 MiB past
+the 4 KiB block, and an oversized l_count lets the extent tree code
+insert records past it.  With l_next_free_rec =3D 0, rec stays NULL in
+ocfs2_get_refcount_rec() and is dereferenced.
 
-Best regards,
-Hal
+ocfs2_get_refcount_rec() also passes the leaf a root record points to
+straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
+OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by
+commit 4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount
+block validator") are skipped for it, and rl_used is used unchecked.
+
+Check l_count and l_next_free_rec of a tree root when the block is
+read.  l_count is set from ocfs2_extent_recs_per_rb() when the root is
+created and never changes.  A root never has zero records on disk:
+ocfs2_remove_refcount_extent() turns it back into a leaf in the same
+transaction that removes its last record.  In ocfs2_get_refcount_rec(),
+also fail if no record covers cpos, which an empty leaf extent block of
+a deeper tree can still cause, and if the leaf is itself a tree block.
+
+Jiasheng Jiang posted the missing !found check in January [1] without a
+reproducer; the images below are one.  Andrew pointed at the root list gap
+in Sashiko's review of the rl_used patch [2].
+
+Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
+UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
+- root l_next_free_rec =3D 0xffff, copy-on-write of a reflinked cluster:
+    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
+    index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
+- root l_next_free_rec =3D 0, same write:
+    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+    RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
+- a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
+    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
+    index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
+    kernel BUG at fs/ocfs2/refcounttree.c:3278!
+
+With this patch, the same images are rejected when the refcount block
+is read, the write fails with -EROFS, and nothing is reported.  An
+unmodified tree root with two leaf blocks still works.
+
+Found and written with an LLM coding assistant.
+
+Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengji=
+angcool@gmail.com/ [1]
+Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262=
+138902@linux-foundation.org/ [2]
+Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the t=
+ree.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+Not in this patch: the extent list in an xattr value root (inode, xattr
+block or bucket) has the same two unchecked fields; a getxattr() reads
+past it and a growing setxattr() writes past it.  ZhengYuan Huang posted
+checks for it in April [3], which no longer apply after this year's xattr
+validators.  I have a version that checks it when the block is read,
+tested the same way, if that is wanted.  The crafted images are
+available privately on request.
+
+[3] https://lore.kernel.org/ocfs2-devel/20260423085520.2180830-1-gality369@=
+gmail.com/
+
+ fs/ocfs2/refcounttree.c | 51 ++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 48 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6fa..39a32b5628 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -147,10 +147,31 @@ static int ocfs2_validate_refcount_block(struct super=
+_block *sb,
+ 	/*
+ 	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
+ 	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
+-	 * in that case the same union bytes hold an extent list (rf_list)
+-	 * instead, which is validated by ocfs2_validate_extent_block().
++	 * in that case the same union bytes hold the root extent list
++	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
++	 * the extent blocks below the root, so check rf_list here.
+ 	 */
+-	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
++	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
++		if (le16_to_cpu(rb->rf_list.l_count) !=3D
++		    ocfs2_extent_recs_per_rb(sb)) {
++			rc =3D ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_count of %u\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_count));
++			goto out;
++		}
++
++		if (!rb->rf_list.l_next_free_rec ||
++		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
++		    le16_to_cpu(rb->rf_list.l_count)) {
++			rc =3D ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count =
+%u)\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_next_free_rec),
++					 le16_to_cpu(rb->rf_list.l_count));
++			goto out;
++		}
++	} else {
+ 		if (le16_to_cpu(rb->rf_records.rl_count) !=3D
+ 		    ocfs2_refcount_recs_per_rb(sb)) {
+ 			rc =3D ocfs2_error(sb,
+@@ -1126,6 +1147,7 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachin=
+g_info *ci,
+ 	struct super_block *sb =3D ocfs2_metadata_cache_get_super(ci);
+ 	struct ocfs2_refcount_block *rb =3D
+ 			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
++	struct ocfs2_refcount_block *leaf_rb;
+=20
+ 	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
+ 		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
+@@ -1179,6 +1201,14 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
+ng_info *ci,
+ 			len =3D cpos_end - low_cpos;
+ 	}
+=20
++	if (!found) {
++		ret =3D ocfs2_error(sb,
++				  "refcount tree %llu has no extent record for cpos %u\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
++				  low_cpos);
++		goto out;
++	}
++
+ 	ret =3D ocfs2_read_refcount_block(ci, le64_to_cpu(rec->e_blkno),
+ 					&ref_leaf_bh);
+ 	if (ret) {
+@@ -1186,6 +1216,21 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
+ng_info *ci,
+ 		goto out;
+ 	}
+=20
++	/*
++	 * ocfs2_validate_refcount_block() only checks rf_records of
++	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
++	 * carry it.
++	 */
++	leaf_rb =3D (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
++	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
++		ret =3D ocfs2_error(sb,
++				  "refcount tree %llu has a tree block %llu as a leaf\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
++				  (unsigned long long)ref_leaf_bh->b_blocknr);
++		brelse(ref_leaf_bh);
++		goto out;
++	}
++
+ 	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
+ 				      ret_rec, index);
+ 	*ret_bh =3D ref_leaf_bh;
+
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+--=20
+2.53.0
+
+
