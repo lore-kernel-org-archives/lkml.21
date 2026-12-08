@@ -1,114 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744407;
-	b=tviYq69fQNaMGkKt1R6diziYXmT4boI01T7NfMxasGCARSYgvQz/LfdcCf70s9GR5Cg6
-	 VzEj55eQCPOmNV7z3EaKfpFUgtiHPj2LiYoVG6uVLOrSIehw7Vd9gqEgXudxVEsCSDYXD
-	 f0eJDUSL77/4sm/HltE8jL/LFeHg+1mFQhT7CX0iB29ZoWVe8EBojNBlRufCruwpfK/IM
-	 RUfsHABJZPVQ1gUar96pKT336R6ZhVDUEOkkgW6QfudxmfJbN9esaF+XWzyQmd89RosbQ
-	 cJlo6IDW8YC0Gb45t73FPTRCvKGRczVoLyRIi3VS2xBmBqqLu6ayLajg/y8u014x5Ew==
+	t=1796744422;
+	b=NkBPXKaMIw24YNbzOxjx9+Ed30fHRxSPpw8rBljaCZtxjB0NQkl/DKuOtaXDmD0bfvmF
+	 Uxlv2enEO6t82f3kqbC4B+KPJG/jY8ZrtbDWF9Lb2vewcH7EijeW0eWTg9YljJKv0JyiE
+	 vtVlC7wVvM52x/Myj+dSyr35JrGH2LnELdc6uZyY3FAOl5uYdLtCgJ+u4cvLBtZ5YBHe2
+	 leMjvvOP2YTyYmcvL4WJ7wgmoNR/KBghxzeT/vZOo9gyJR2XYYQzqmvsiyp6cZ01PDvWW
+	 yvYsBTbn0q/LyanCYrgyNINtlfRCR3eff/ECPeWfFfTRsvdRDFX3pjS6p64tgCZZojg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
-	b=Kd5pvFbonWwdpxYQorcnA+KDjb8WQp8qjdt03u3zy6zTAIgI7xjGu7umw0sczrbvXGSJ
-	 pgSg3Amn6r04s6Cwq4wjeib6eoU790I7+FuwyIJxB7RY59BEYXAUCC7/IFNqfuPsz78bg
-	 9/Meynu7ikn90Fghay9QTAmpCNNXrSThGPintm0y9HSHdobm2URjyBYQVHbBYcf/bQprW
-	 MSysgtH90MH7GQ3DpuRIWKXsRtcztz0hr9c4CUYXZt++w46LhomcqWRySynvbZracv/v2
-	 /XGJEKWAVG8E4UwkFRWEQyCFvwRBrxvXnazXx4nC/x9IhsUx9iy6yU41MXLrkWAlE0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744422;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=beswsmnURKoxQs3tSCBrmLU/EU9j+HgTRfI6AuqBWOQ=;
+	b=gXvDL3RRceiEQ3CR8LLaaQKk+X3n7C+N+pFUWouDXs4k/NotOPKxAnI2n4I5ekVnsugg
+	 DsjeThS0lFJnUJKZAnlR/RL7NtB0G/EDTmERAa1apwesIiu1Y3Ib1mDAbxM+mqtcsb4iT
+	 wWKX/TT6Aw7+IjbsIeMc0wkFba+rg5EV0g+LIPEzk/XBmCEVd3pugof+mtr9JzozrK34c
+	 003r0KAlQAJW1HoWMAI9w/uIjnEwJw7IqtKU6Q66WNh+nkqm1rnSwG4Q68s8C/t0qBF+m
+	 K3h+TqCkvCi/OC9o4N+LRaDOqJ85eB/T6tih2EP/t6mkvHasM8okyq+43QZ0u2VwjSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mVfAjCAR;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HIPuxaH/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69F0606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:40:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B69F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE94606A68C
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mVfAjCAR
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so33631775e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:40:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796744405; x=1797349205; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
-        b=mVfAjCARCx5cJMBReAm2pZKZOSU60gQwSaqgM3gdeVz98m8qyTwKQu2yA0tLuN4E35
-         5/v1OUIBtJLk+NA1MljpvGpY1uw+3NYStgY8UCII7owaQQl+MGIcO7bUnXPcXHHuRtsA
-         Ju44bESgI7sk0FY5pFcWJFdlPuj7oz6o1tLP8fhy3wgWxSj4oYO80K80yFvA5sfZ79Zq
-         rdSEkmbmu6BjhVMGI4ZxwjiQcb+Wq36H+ElhnHLd3Vzn7+aQzVnladrBB/Vwy+dJhl9Y
-         XfdaYoTCeIPv5gEQ/BSV/NFNRy+zVqc8nrJbeRp9NrALwuijD9SZvu9o0tD5xNLc5NPl
-         e2Sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744405; x=1797349205;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
-        b=NE7Pm9nxt4yU8Ytkfk4wWHJ7DgiTSqEKK6olPYm68cJd/rVy2moAYc1bV0FC5Qj58s
-         TK9kIrScnaQ1YAfR2JZQCGCl4Dc5iu8ed92YCiJyMUm4Hom12RvjS2BcQgjNGHGbRn5W
-         N53ZPTRa75pUiRlKznHxbKfHvdCHCRVcLuGaMUEw9owPPP9RTFzh2FRCQYDKUMPUUfDD
-         A3qZq9xG6GhyWknjKEkjrQMFN7ApSo8V5Ao9TLO7LukVAtRrXcdGeyyqxIqZU76kRds0
-         UTPULEwta0SUTfhMW8BJBFj1L+Fn5NIEOBZVy9UEhJSYQt3gLbNEUBod32CM18zFF2MO
-         v2mQ==
-X-Forwarded-Encrypted: i=1; AL+hErEcbfWDKj5PVBjviX+dfQhatVOnMrnI7djmHfEyh0w6MRmdnqy7Zjs1HGTBTLVNRsaodfalUzYtu0NNJok=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ZKEjZi5oOL3jVqOT75IVruM2NxTVbiTjOCTMXBjoO9mccpChn
-	dnIVHrhsRrBtMMonXyU/afDZ9RyTDVj33tler+DXofF+o+9Hr0ThOt0ecsepac24
-X-Gm-Gg: AZFdTZcntOaCdgf79IGEExT8Rou2oIzjbFq3MxiSs5Krov8dqOyprAiGenexpiL7qlF
-	vS3jvMY8ZsOO2XzvRsQHKWqziNmwln7Srnc+bngrZjGoINh1Bv7y3Nu+XWBpJMQQFBRTN782uW2
-	zDa/uEOIZ/y5v9OUzY+OkG7wXk6DilAixQzFGkZSv+j406rI8pTsJin6VUXFlmXbmQKGs+K6rFg
-	elC93bdHUMXKnVHibaDzZgy0TC5VRonOShweKU9rPaMAygPAy9HlCWDlzavDYEsFy6XR8LkIwu1
-	QbDRxlFVVJfUWo+bT57FByFRVQJXoZXwFzEkTUOgvYnn8Go2Q5ERzSPN1B2ORxtYtu9a4D94kbu
-	Ygdf843zAyUud0hKyQOo5BQC7HKamPK8tvja4s6J6UhttllXLO6v222MEhs6n0hhN/65wGCnhjf
-	Aclz0H6yFJvOU71DW4Q0D1eqfV5AF1PNSsTwrm3vvb/UC2xLBDtdJIdQFf9Fv4ZNJ2P1MkRPKAW
-	guNJqd275hFPEvrYXHobL/2UVKB8yF/o5hwORt0DC/uPS/JajzqkijLpUJms2qs4zFjcYs+EEaA
-	j3d9p1lhk8OVhdATzu3G5Ll7SmuyEREX/OayJYaW8n3kS6c9cu2/C6EHT9KCVyde
-X-Received: by 2002:a05:600c:848d:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bbeb8eb88amr246457895e9.20.1796744405063;
-        Tue, 08 Dec 2026 07:40:05 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bae488sm95804195e9.4.2026.12.08.07.40.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:40:04 -0800 (PST)
-Date: Tue, 8 Dec 2026 15:40:03 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Stanislaw Gruszka <stf_xl@wp.pl>, deduce@gmail.com, Masami Hiramatsu
- <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
- <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261208154003.4de9ed25@pumpkin>
-In-Reply-To: <20261208093217.78d9ac07@gandalf.local.home>
-References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<axcMzCDtSkvU_6Oo@wp.pl>
-	<20261207151259.6856a23e@gandalf.local.home>
-	<axcevklltJ7smt4e@wp.pl>
-	<20261207233121.3be2a7f0@pumpkin>
-	<axfbqM9a1IV-qRjg@wp.pl>
-	<20261208112914.689f047c@pumpkin>
-	<axf6aCvtRMOljYGi@wp.pl>
-	<20261208093217.78d9ac07@gandalf.local.home>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIPuxaH/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81B361F00A07
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:40:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744422;
+	bh=beswsmnURKoxQs3tSCBrmLU/EU9j+HgTRfI6AuqBWOQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HIPuxaH/8NG29egO2Ood9ZxdJktbwLWnQaPcN4A4ngu+nTTQdMbruhSb8f3h0xs3+
+	 nibNEslVxbU5W+HUoFswjuiI8talWM9BmJyIfBb+A5yZKj30AHsXMuJxw5fXwNUsIX
+	 tHwHR3Cjq7YX9KlOayHQG+K1+4ctnzz16gSuQg7tRGnQZAVKB63RpytupqIyvWoX3b
+	 ISsQD/EF6Uz6M22ajW0OgOz3nJKTxRnXYhL86deYi9uz2eEvk8binEapTzHI50ngik
+	 7FZx23jvF+1FKEXiYyvxgY7n3mM9v7QU75SH9+UuWRzIKmkiTdYrLb7RJcGi8i2fpX
+	 VhCZqOBC1piQg==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5545be03b2so444856266b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:40:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGufTmN3SIVwP4WFxALe8uenMGW+wWVl0dTFHGxiiNwifGHtU527zUO+b8VhwAbVQ32AX6dkvUgyV5nu38=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Tq7V6/9/p36B8r3W9NsYl3nBVKQttqsZgN5o7K3GRmlDrBQBF
+	bZ2HfvqCUxDgw9hm4UKdrDNr4WZJCyJ7btZ1YOmbW/VQ1+WHNyyYB9tlq7aLBbgFjodzsHbzbje
+	4qSWyibLMEK007cSm9hhXAupfKplb1w==
+X-Received: by 2002:a17:907:d24:b0:c52:7560:ba91 with SMTP id
+ a640c23a62f3a-c527560beddmr903388266b.44.1796744421180; Tue, 08 Dec 2026
+ 07:40:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,55 +59,233 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261105212412.591931-1-elder@riscstar.com> <20261105212412.591931-2-elder@riscstar.com>
+ <179665171109.82809.12982423677725704055.b4-reply@b4> <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
+ <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com> <axeNsj2UpTgSCjji@debian>
+In-Reply-To: <axeNsj2UpTgSCjji@debian>
+From: Rob Herring <robh@kernel.org>
+Date: Tue, 8 Dec 2026 09:40:09 -0600
+X-Gmail-Original-Message-ID: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
+X-Gm-Features: Aa3M54oR1gQ9F46zV3fpZUaeOLipU4Kmmjubp6h10VoHJtxg7YRKv9ohQsVhdW0
+Message-ID: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Alex Elder <elder@riscstar.com>, bhelgaas@google.com, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
+	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Andrea della Porta <andrea.porta@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 8 Dec 2026 09:32:17 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+On Mon, Dec 7, 2026 at 11:04=E2=80=AFPM Manivannan Sadhasivam <mani@kernel.=
+org> wrote:
+>
+> On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
+> > On Mon, Dec 7, 2026 at 2:57=E2=80=AFPM Alex Elder <elder@riscstar.com> =
+wrote:
+> > >
+> > > On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
+> > > > On 2026-11-05 15:24 -0600, Alex Elder wrote:
+> > > >> Move the bulk of what happens inside of_pci_prop_ranges() into
+> > > >> a helper function that builds up the value to be passed to
+> > > >> of_changeset_add_prop_u32_array().
+> > > >>
+> > > >> This helper will be used in the next commit to build the ranges
+> > > >> property for a statically-defined PCI endpoint devicetree node
+> > > >> when it has a "pci-ep-bus" sub-node.
+> > > >>
+> > > >> Tested-by: Andrea della Porta <andrea.porta@suse.com>
+> > > >> Signed-off-by: Alex Elder <elder@riscstar.com>
+> > > >> ---
+> > > >>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------=
+------
+> > > >>   1 file changed, 83 insertions(+), 43 deletions(-)
+> > > >>
+> > > >> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+> > > >> index 702675672fbc5..b202f45b3660b 100644
+> > > >> --- a/drivers/pci/of_property.c
+> > > >> +++ b/drivers/pci/of_property.c
+> > > >> @@ -8,6 +8,10 @@
+> > > >>   #include <linux/of_irq.h>
+> > > >>   #include <linux/bitfield.h>
+> > > >>   #include <linux/bits.h>
+> > > >> +#include <linux/ioport.h>
+> > > >> +#include <linux/slab.h>
+> > > >> +#include <linux/wordpart.h>
+> > > >> +
+> > > >>   #include "pci.h"
+> > > >>
+> > > >>   #define OF_PCI_ADDRESS_CELLS               3
+> > > >> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_=
+dev *pdev,
+> > > >>                                             ARRAY_SIZE(bus_range))=
+;
+> > > >>   }
+> > > >>
+> > > >> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_cha=
+ngeset *ocs,
+> > > >> -                          struct device_node *np)
+> > > >> +/*
+> > > >> + * Build a "ranges" property value that defines the mapping betwe=
+en
+> > > >> + * child and parent PCI address space for each of the given PCI
+> > > >> + * device's resources.
+> > > >> + *
+> > > >> + * Returns a dynamically allocated array of u32 devicetree cells,=
+ or
+> > > >> + * a null pointer if allocation fails.  The cell array is built a=
+s a
+> > > >> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in h=
+ost
+> > > >> + * byte order.  It is suitable for use as the value of a PCI devi=
+ce
+> > > >> + * node "ranges" property passed to of_changeset_add_prop_u32_arr=
+ay().
+> > > >> + * The total number of cells in the array is returned in *count.
+> > > >> + *
+> > > >> + * Caller is responsible for ensuring the returned pointer gets f=
+reed.
+> > > >> + */
+> > > >> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *c=
+ount)
+> > > >>   {
+> > > >> -    struct of_pci_range_entry *rp;
+> > > >> +    bool bridge_device =3D pci_is_bridge(pdev);
+> > > >> +    struct of_pci_range_entry *entries;
+> > > >> +    struct of_pci_range_entry *ep;
+> > > >> +    u32 resource_count =3D 0;
+> > > >>      struct resource *res;
+> > > >> -    int i, j, ret;
+> > > >>      u32 flags, num;
+> > > >> -    u64 val64;
+> > > >> +    u32 first;
+> > > >> +    u32 i;
+> > > >>
+> > > >> -    if (pci_is_bridge(pdev)) {
+> > > >> +    if (bridge_device) {
+> > > >> +            first =3D PCI_BRIDGE_RESOURCES;
+> > > >>              num =3D PCI_BRIDGE_RESOURCE_NUM;
+> > > >> -            res =3D &pdev->resource[PCI_BRIDGE_RESOURCES];
+> > > >>      } else {
+> > > >> +            first =3D PCI_STD_RESOURCES;
+> > > >>              num =3D PCI_STD_NUM_BARS;
+> > > >> -            res =3D &pdev->resource[PCI_STD_RESOURCES];
+> > > >>      }
+> > > >>
+> > > >> -    rp =3D kzalloc_objs(*rp, num);
+> > > >> -    if (!rp)
+> > > >> +    /* First count how many resources will get a range property *=
+/
+> > > >> +    res =3D pci_resource_n(pdev, first);
+> > > >> +    for (i =3D 0; i < num; i++, res++)
+> > > >> +            if (resource_size(res) && !of_pci_get_addr_flags(res,=
+ &flags))
+> > > >> +                    resource_count++;
+> > > >> +
+> > > >> +    entries =3D kzalloc_objs(*entries, resource_count);
+> > > >> +    if (!entries)
+> > > >> +            return NULL;
+> > > >> +
+> > > >> +    ep =3D entries;
+> > > >> +    res =3D pci_resource_n(pdev, first);
+> > > >> +    for (i =3D 0; i < num; i++, res++) {
+> > > >> +            u64 size =3D resource_size(res);
+> > > >> +
+> > > >> +            if (!size || of_pci_get_addr_flags(res, &flags))
+> > > >> +                    continue;
+> > > >> +
+> > > >> +            /* Record the size in the range entry */
+> > > >> +            ep->size[0] =3D upper_32_bits(size);
+> > > >> +            ep->size[1] =3D lower_32_bits(size);
+> > > >> +
+> > > >> +            /* Record the parent bus address from the resource */
+> > > >> +            of_pci_set_address(pdev, ep->parent_addr,
+> > > >> +                               pci_bus_address(pdev, first + i),
+> > > >> +                               flags, false);
+> > > >> +
+> > > >> +            /*
+> > > >> +             * For a bridge device, the child address matches the
+> > > >> +             * parent address (including its flags cell).  For an
+> > > >> +             * endpoint device, the (flags) cell contains the BAR
+> > > >> +             * number, and the two address cells are zero.
+> > > >> +             */
+> > > >
+> > > > The encoding of the 'ranges' property for an Endpoint node is not p=
+roperly
+> > > > documented anywhere. Even in the pci-ep-bus.yaml binding, only the =
+constraints
+> > > > of the property is documented, but not the actual encoding. So the =
+driver is the
+> > > > only place where this property gets a proper definition, which is w=
+rong. This is
+> > > > present even before this series, but since this series touches the =
+same code and
+> > > > tries to extend it, it is the high time the property gets a proper
+> > > > documentation.
+> > >
+> > > I agree with you.  The 3-cell "BAR addresses" are clearly different
+> > > from 3-cell PCI addresses, and I think it might have been helpful
+> > > to have had that better documented before I began.
+> > >
+> > > So I will take a shot at documenting this address type (and
+> > > the use of a PCI function's BAR number in its first cell) in
+> > > "pci-ep-bus.yaml".
+> > >
+> > > Is there anywhere else you think it should go?  I haven't really
+> > > reviewed this code for a month or so, but if it seems like the
+> > > code is lacking a good description of the format I'll try to
+> > > improve that as well.
+> > >
+> > > > Please update the 'ranges' property definition in pci-ep-bus.yaml t=
+o properly
+> > > > define the encoding. Especially, how cell 0 should be defined and c=
+ells 1/2
+> > > > should be zero.
+> > >
+> > > I'm not sure the last two of three cells is required to be 0x0.
+> > > It makes sense to do that, but it seems to me *someone* might
+> > > have a reason to use a different BAR-relative offset.
+> > >
+> > > (Maybe I'm missing something though--please correct me if that's
+> > > wrong.)
+> >
+> > I suppose we could also have more than 1 region defined within 1 BAR.
+> > I would tend to define that it is 0s though and we can relax it if
+> > someone needs that.
+> >
+> > But wait! We do document that the cells are 0 already:
+> >
+> >   ranges:
+> >     minItems: 1
+> >     maxItems: 6
+> >     items:
+> >       maxItems: 8
+> >       additionalItems: true
+> >       items:
+> >         - maximum: 5  # The BAR number
+> >         - const: 0
+> >         - const: 0
+> >
+> > The schema defines the encoding constraints which is better than any
+> > freeform text. So what is the ask here?
+> >
+>
+> Maybe it is just me. Before reviewing this series, I went through the PCI=
+ Bus
+> Binding spec and found the comprehensive documentation for the 'ranges'
+> property for bridges and then I looked into the pci-ep-bus.yaml and saw o=
+nly
+> constraints. So I went with the assumption that each property should have=
+ the
+> freeform wording documentation apart from the constraints for human
+> interpretation.
+>
+> But if you feel it is not necessary, then my above comment can be ignored=
+.
 
-> On Tue, 8 Dec 2026 13:39:04 +0100
-> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> 
-> > I haven't looked at the patches yet. The idea of storing traceability
-> > information in kallsyms sounds reasonable to me, but it would also
-> > require quite amout of rework. I think Steven should comment on that.  
-> 
-> The thing is, the tables have to be ordered by address not name. The
-> setting of the events are done by name but that's the slow path as it's
-> human controlled. Finding ftrace locations is done at run time by kprobes
-> and other functions at execution time (hot path) based on the address of
-> the function so the way the data is stored is optimized for that.
+Well, PCI bus is a bit more complicated with all the fields in the 1st
+cell. It's fine if you want to add some descriptions, just don't
+repeat everything that's a constraint already.
 
-Does that need to find all possibly locations, or just those that
-have already had a trace attached (normally much smaller).
-
-> I really do not see the advantage of storing tracing data with kallsyms
-> especially as a lot of symbols are not traced.
-
-The kallsyms code has three big tables:
-1) Symbol addresses offsets in address order, 4 bytes per symbol.
-2) Symbol names, variable length records in the same order as (1).
-3) Sorted symbol names, indexes into (1) (current kernel) or (2)
-   (with my speedups).
-There is a much smaller table that contains the offsets into (2) for
-every 'nth' symbol. Currently every 256th, but 64 is a better choice.
-The kernel I'm running has 124k symbols.
-
-The mcount_loc table is 8 bytes per call and has 47k entries.
-So you could add 3 bytes to every kallsyms symbol for the same memory use.
-All you need is the offset to the place to be patched.
-
-kernel startup reports 46k symbols and allocates 184 pages (16 bytes per symbol).
-In total that is about 1MB of memory that is rarely used.
-I'm sure that could be allocated 'on demand'.
-
-I just looked at amdgpu.ko.
-About 18k symbols in .text, all but 250 of which have mcount_loc entries.
-Most of those are perf_trace_xxx, trace_event_raw_xxx, trace_raw_output_xxx
-and __bpf_trace_xxx.
-
-David
-
-> 
-> -- Steve
-
+Rob
