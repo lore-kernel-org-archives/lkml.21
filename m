@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714143;
-	b=l8crCHy4MvS4Nt4ChMQ92hg/j7tst6f6IFxTMDT48NALBT9ZgKM+Uwv1qN2sPKIiOgeE
-	 h6QzPxfnFO8YgCIAOPPcOACP3x2BtJ2mJOY3JZ9G6q5xDaOk9m/Tjf+E1sTcHg4vvLlrG
-	 MGU/2n2JM0xg+FeiYZVi8BIdszEQATVP6qYTe14Lm5sLfR9WKNcpeVFzc1tLABCaygn0A
-	 ZSpNoNITn1+juaYWHZTMjyk15UQ2OwoTzvChOTwLmJozj/6F9rk8MneqKTqNpoESbrSD1
-	 tk+7dPVvOCQfhKBYr5OL18o9jZtYy+YHCeIrFwnY9i1CeEcez8cJyzIL3JiWAw8KyUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714143;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Rg0nhHNU1jtUAWQPYbQvAtwaH0Y/yAJbKRyU20qXJyI=;
-	b=QsCmEdgHgMyJeMRNS522NI0oF3fpO0QMFc+hw7aY7w1D2Pvk0t8/OlCSzzZpKkb1/E2c
-	 2ZmTyshXOAktNzZ0OGS5lDVNYp/An8m5y+YLd9xlsnOTs/PuLUSVVbZ8vT4K/5gwmqJnl
-	 oNIbpS2s57fiFctY7adg7lzszmgmvHCrpZ55RRta6gLqYS4e0HoIhrYUsu5ra41n1s8wE
-	 Gu+s5AYZnTwF8XK7i2iqTr/Cz4HjFIBzMedzKaKAet5no9W3X9sNjHsP4NSRIzNq3QcNJ
-	 iVaRuLrpOKVs4rO++CLuLoFJuN0D+yeGAT0anXGHIvIZuDU9xl07fvQQPmh/ELRCRuw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="D/GPXb4B";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796714256;
+	b=B5UATm71ufSKeYAm5E2/d/LEbuX851L1yhT4YJGucSz1IFO8SDsS+aZt5sBHwTqJF3W+
+	 H3VOug65ZaINxYsGvvhBeEThCVXsXAP8LIFQfSie9UrqwBz+pInocziEeuNzq5Fg2wpHA
+	 SPD7A1oucF1B+MrzLtJph+fdKoWXYjL5v+5Bg14ASqAYIuvTaQ9DpZYv2PEJJejdJTHUt
+	 M5khcNFdF5TMRHB6UP9DM+ttx+QPCN819GPHv8pUyGLImmjHFxd1rq99P1kELsciHe0QR
+	 eeW0Og8R+ZNf+tjv9wiBqSpn5nlVSd5IdXfUCMlFJi8I7E9WB1DDzI3hxqeVJutn3oQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714256;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
+	b=CNoZygx+D4tFgEB8I/nUzGwTy6sa9LSLGa6LVrdWfHIwVWOS1r1Bls5FAi6hpNgVUN8Z
+	 INoDCzFhRGcQkkN3ni0D2Zl25KPW2+mRBURIpkkMfQEextrDIZTW5ednwV8IsQFYWNcM/
+	 J9r0O6M3uLpZvBW6GWvkkkaATSS4GOoqTGlDgPUOdq35zXXaZwb7GN/bPwV5drlxSPQS9
+	 Ek+LNXBAWrGY8UG4SCS5EttPE3E2z5FQsVe5zMCDRfcMcX4c2K3LfWYUNvepkKsnDzNyH
+	 AOHbcVuG4djMEkrhVeB7k43Qwkp4vgzLG8okaqudKi/HjeVOyYcWdmWqyRFWO9RjFlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I1WbGQ+B;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ADD2606A31D;
-	Tue,  8 Dec 2026 07:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ADD2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1786F606A31D;
+	Tue,  8 Dec 2026 07:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1786F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D/GPXb4B
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id CCC021A19BC;
-	Tue,  8 Dec 2026 07:15:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EC9660259;
-	Tue,  8 Dec 2026 07:15:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AC7FD11EA090A;
-	Tue, 08 Dec 2026 08:15:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796714138; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Rg0nhHNU1jtUAWQPYbQvAtwaH0Y/yAJbKRyU20qXJyI=;
-	b=D/GPXb4B+ieCQqyKSzlJ8K8Za54hQ4Djp2l4UU/A2OhwRO1sJKYwD2wdaieBf7UeRvqUxE
-	zEnq+CJ8Y1HIFbtJYIiOmYCcViE8glpmfSazYxc23I/NAbGhd3s+YaHQMlaIKnbvyiKiMk
-	t2N3pgRfVYIHSDv2/5Hs9c+5IxcmPPPWAbxhL9uNWv9WEG+vfAH9w4xkKEQVbb8gAydOjo
-	NygauUVa5BHno86UnS4vKcJJ6x+dCoX7w4H7aRBiARLG7rleFwIJ5o5jafUS7xpKlpuz9c
-	y+uXmwidC/WWoWv3rlwLD3fFybbHBaAHee13gfS1lMUa5Hd6pcCm/D+an5yGcw==
-Date: Tue, 8 Dec 2026 08:15:27 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Support Opensource <support.opensource@diasemi.com>, Linus Walleij
- <linusw@kernel.org>, Charles Keepax <ckeepax@opensource.cirrus.com>, Andy
- Shevchenko <andriy.shevchenko@linux.intel.com>, Laxman Dewangan
- <ldewangan@nvidia.com>, Richard Fitzgerald <rf@opensource.cirrus.com>, Lee
- Jones <lee@kernel.org>, Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner
- <heiko@sntech.de>, Christophe Leroy <chleroy@kernel.org>, David Rhodes
- <david.rhodes@cirrus.com>, Mathieu Dubois-Briand
- <mathieu.dubois-briand@bootlin.com>, Nikita Shubin
- <nikita.shubin@maquefel.me>, Bartosz Golaszewski <brgl@kernel.org>, Haotian
- Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org,
- linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 09/12] pinctrl: pef2256: Fix firmware node reference
- count underflow
-Message-ID: <20261208081527.17e65e30@bootlin.com>
-In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-9-8589cbd35fb2@gmail.com>
-References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
-	<20261204-pinctrl-fwnode-fix-v1-9-8589cbd35fb2@gmail.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I1WbGQ+B
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6A76D205BD6;
+	Tue, 08 Dec 2026 08:17:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796714252;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
+	b=I1WbGQ+BhveOhPx99XNNUZc1dXZi/URaEN9xhTcqSilKqPHHKGravwkvqGaSetCfidOh9S
+	zXpnv8s9Vcf2PK3A5izWMJI9xmWMtUUn0M0ylQLAenYPmcVkGI1AzAkqXp8XZV99Kldj1g
+	vqB61Mmb3R0k7JtfikAFOCfkXfCVUlq9jcDL4pc3gJJc58gzIqR4MQiR64Dn7f5YTOK+c9
+	zW5zfbwBT6Jv3Np/WVqhBjRYyY391P+PyJZBPIbEsNc7Be0xUFQxHonVgh0c0w/9a34Rhr
+	Q6kYDZn6bWt3l7Oeg5mSnNPomfBFk5V93jWiOlYC8vW/KuQgzz632YxUFvtMrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796714252;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
+	b=O7AwGSINdww08rPzn2HhKqMSrfPSkysBFm/1B/7mLBhv8DdTjunLeEcsUda1sRIn8Vcz34
+	78ATQZDG9CvpHYX4n4JcH5f1RQrKjfZzl0adKFdKLcbGiBDN79YheoIQv7lRWdHdon7ZAf
+	klY3JD6abONQXg99CKWIqcj9IDVbn+oVMmE9FsWLVWW8UyNJFejSVRf1W/JVJTX4/vctQB
+	3REaOC4GG83Fsk7sEpzkRCkX/TqIRPCP99c1xuLtUkHKpHmOPEQ5F+oQh4Tyg1trG8v6+0
+	bcSaRIOuBrmBjFXwUPqO1Loptk/YSsd1qe8k6Jn+dS1l58TPtZ6CA5eyZXWGLw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796714252; a=rsa-sha256;
+	cv=none;
+	b=c+D88kmeOAq8oeRvbr80bxNP5Snnkju6SwI0smyzEumr1WdiUKlMW/3u6ct46NyADMsi9J
+	xhSfIyuiUiX7Jc+zqjsSeWlBQxx09NLfGb425qeNQfdnHYMDaROnEj/1uI8HNSEcsuj91q
+	OjtK/Juu11YjE6ZQTfYeLUrLPI5S0v2LERg21T9Y/I2K8K+c63rw6P4emvvdcmr3MLJ/yQ
+	QWP3McWd5vqZ6fxJH2U89EWcZB/xqwDDyWMzP2QmbhKr0+TWCo+8zUGOKx9LK2u1h9xpwa
+	Cv+/qGT/7XNVy3fhpXbdViqIGrzipE5cGXC4tm9a4WdjYGjDTyU7adoO+me0/Q==
+Date: Tue, 8 Dec 2026 08:17:32 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: zelong dong <zelong.dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
+Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
+Message-ID: <20261208-solid-adamant-panda-13e51f-mkl@pengutronix.de>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,36 +89,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ya4j6r3mrnx5ms3a"
+Content-Disposition: inline
+In-Reply-To: <20261208064513.857997-1-zelong.dong@amlogic.com>
 
-Hi Dmitry,
 
-On Fri, 04 Dec 2026 22:38:37 -0800
-Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
+--ya4j6r3mrnx5ms3a
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
+MIME-Version: 1.0
 
-> pef2256_pinctrl_probe() attaches the parent MFD device's firmware node
-> to the child platform device using device_set_node() without taking a
-> reference. On teardown, platform_device_release() calls
-> device_remove_software_node() and fwnode_handle_put(), underflowing the
-> parent's reference count and prematurely tearing down a parent software
-> node.
-> 
-> Drop device_set_node() and pass the parent device's firmware node
-> directly via pinctrl_desc.fwnode instead of mutating the registered
-> platform device during probe.
-> 
-> Fixes: 37c646dc515a ("pinctrl: Add support for the Lantic PEF2256 pinmux")
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> ---
->  drivers/pinctrl/pinctrl-pef2256.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pinctrl/pinctrl-pef2256.c b/drivers/pinctrl/pinctrl-pef2256.c
-> index 70101e3757db..53e64b85dfaf 100644
+On 08.12.2026 14:45:10, zelong dong wrote:
+> From: Zelong Dong <zelong.dong@amlogic.com>
+>
+> The Amlogic A9 SoC integrates a FlexCAN controller. Besides the standard
+> FlexCAN register set it has a second register block holding the top-level
+> controls (version, DMA configuration, timestamp and glitch filter), and it
+> needs a dedicated "core" clock in addition to the "ipg" and "per" clocks.
 
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+Thanks for the patches! They look quite good. Please fix the sashiko
+feedback.
 
-Best regards,
-Hervé
+pw-bot: cr
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--ya4j6r3mrnx5ms3a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxevCQAKCRDMOmT6rpmt
+0v95AQDlz724qOHQg9wRx0cbyu9gQY1sGUbZZPGm2oy8Z8S9agD+LXlDQosEOQee
+9go2qHoKtW24I8A+qW9uhdGNqGznXQ4=
+=LHVq
+-----END PGP SIGNATURE-----
+
+--ya4j6r3mrnx5ms3a--
