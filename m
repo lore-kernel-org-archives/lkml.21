@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764604;
-	b=wTaFCD0j7Xrpcr9KXet+ynGTtwrTlGUBIHigTpeqetNP/qlM0PGHmZ3m8HLq/u/aSoD2
-	 vA80jXclIfjeVSPGkT9EkfLhJC3Lah1pYDrOAPQhTZCIYtgQphe7sQMcvs2x5/Icc11Ho
-	 c3521/RIEy2VhOVHBEVaOHNxPlz71znJFLfUjU+IHiISftDtvzQTATK4rIeVeXnkj8M+J
-	 dtUGXrpprdDF/4HKhVwxBms/Z/Sn8rf5ShQGmgXQP+vIYZa6olhk48cKSMdvvC3XWi7gP
-	 hBQtVqgKDUKRmuD+nhyVQvo0KOVidP+qRVwauJcdsbQmIFkqe1f7im7q7JEUDNzpqXg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764604;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
-	 User-Agent:MIME-Version;
-	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
-	b=mNJyXL9OxZf2rmeILWdXbTFJ4zGsOMXgetLc+Sv52B/eZYemwr5RpS1ChmjSMsab16ld
-	 CZrwwXCpFsmxPTAtGLia04/n2CgQpmlBeHaVhf1exAeh9alhZTGYRonJrPipang17NPan
-	 tT/QKdmH5LUHriJYRkTIW4mWg/1EH524HfyXmIitrLPWVgEbjtdhVYFkyz4RwmyYmhLvl
-	 WFNCg3CrwsFT6Ze0aiqoszcC7ilNBt1l4OJYWBvYw6Y9A9wBCTrYbTSxD3lD6K8MeoUk7
-	 6m+PA5WeQY+az/K7i9yXXHMnDHUyGNjKriQXJVCGbh2YTs0zHXtlASu74POHn5hXTKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796764600;
+	b=Fm+5ZU1no2KBKt0uP5PZhNNs8EMAVyiyccKvtiGmRjZdEH6K5FbzYymf0CPaeRJQKck0
+	 MTa/zN/ptCvoLPHY/iZthXe8sIxTBnc63TRP5CRBkSfF8zNmu3KvxanSYgFreshEGNkH4
+	 dmSwl7yrp3+aRWgi6MSu+jGEUzyWWmv7HTOKm+PYnPa/qpXHifK0ZzOLD3kVk9Q1wwXdr
+	 yhuEYq4kBbnzZONNOyY4fykcmvp1Rq0dNZuNCEroq6a5+N9e4tf97x2carQkjTnunBYZK
+	 a5u/c2mefJRMj4NjJmUgHnUp12WKJbUL+6c+jJmpB/9a5xFmW3ohJQ2ktfuWXLM9vDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764600;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cl6d13eYtdRdobrJrwsKnWzyjUShfElt5Q11Mpp/Pxo=;
+	b=B677RZ3p5b2SMXwdpq8a1hAhRVdy+syreHXtV2wbFgMhBnmt6MIEy/fjOaoRbHW9Q8wh
+	 w9jsyoOwMfsA5RfQ/eD5LV2MGrWV5w8W1s/P783K+LVBF0EhX85ov/ngIXMo38UGgucUk
+	 aYB7GqRKelAsWvXcZiB27WsSW+g5Xb5D/Sx23lEVQwemojiXyPJDvMH/dojpOxgVWZRht
+	 BAJhzJrNy8jCL7OMKq3e7Xb/ZvK4UAG3MUU39qY7xgAfDp5zw75hNzfBpWXLvRWfzlPI/
+	 t5fwpOdazislXyzx0KvWAcMrgaWzWHbQapveaRU3kDlrzllfXHzTE3q+xLxWzBUY6kw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFPor5bi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8198E606A32F;
-	Tue,  8 Dec 2026 21:16:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8198E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988D7606A31D;
+	Tue,  8 Dec 2026 21:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796764601;
-	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=H4q2723aDwygt+E8MWO5DBv62mxKvkf0TS9Agfsi+oZoS41qJvPiw8Nwo0ZBTMsAC
-	 t4EWalN6nUE8MUnzvzSuT8te+kJO6veKAA69oZoL62WTNTqVgO6MqQICwXECKoDUDK
-	 /fSODEd5DCZ3x0BgpMIatMJpK+c7pXGRnnpqWrr4+AdUb2WDHdR6WJnn69XAzukT2B
-	 GczkjpncqVFJQO4NT9WaybNYieQdxR+9N44vNGRJTetETtK6ONIzYtOFvBBrOoGM5G
-	 Hu+x7rT+1NT+N7hGLaqC1AHJTfgb+bwbeKa4ElT3a9OCorLfGaEZ6QYZtUTHhjMHwk
-	 NBvUzzcIRYjzg==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFPor5bi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796764600;
+	b=HHw1Bjic6+cjzbEsHsLNnYt+VwV8y/mpKHg5civJ4ru+Pt5FKgC6b6ESRCsISfyjTPKh
+	 YvazUZvj31E431Gw+hbzawIM6GCSIQkzdncaKEZHGYeEAEWR/hhg4+aXjWLzb+VKrDlho
+	 8c6DkNSpWcH7wakWZ8/IXY3roTZVpCF4G5OLVuxFizSjA94bMfUiZ1OHzIVPwCHb0gNu7
+	 UuC10XQtuYcBqFsnqxDVAOCo0qmbvnDetOknbLTL9ELId1mDrc1cyn69Z4F0sygES5ruF
+	 fuunKduIvGFTEeDlChMneV3Mzl/Y3dwNr1aI1dmpwmAxWQFxCeGf50iW3gg9md/MjIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796764600;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cl6d13eYtdRdobrJrwsKnWzyjUShfElt5Q11Mpp/Pxo=;
+	b=ws0lmwumEJN22JsPZ8jwwx7EAXVKE1YG0tLKRJloBliJ7XBWLa+55glghYJX9RdyY5Fs
+	 SgVzndg569ioLR2VLYWDJOf11neK4/2la0JBudp1v2ADIzcmFYzTlc8dsq+GagMa/aFzU
+	 xKgZcpgyRmkCK6DcOePjAASmGAG2gN4UsSruH7gVKuJf3o6AEkjg9HdtIKUgwWXn/Q96y
+	 oG6k7GK8mnQ82XZbTaKqrpgU9hn9uHMNx1skCECxEIBzH7CdMn3HA14PSih3L70n7sFrA
+	 jSTgePxWF+nstvPx1bk5ju/6DtCq2yK5GNK4Kcx8ySquhWarCt43CFKtMV8bYySZyOw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B689117E0035;
-	Tue, 08 Dec 2026 22:16:39 +0100 (CET)
-Message-ID: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
-Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Frank Li <Frank.li@oss.nxp.com>, Benjamin Gaignard
-	 <benjamin.gaignard@collabora.com>
-Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com, 
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com, 
-	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
-Date: Tue, 08 Dec 2026 16:16:37 -0500
-In-Reply-To: <axhjzQESlCqvTVr-@SMW015318>
-References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
-	 <20261208165810.58657-2-benjamin.gaignard@collabora.com>
-	 <axhjzQESlCqvTVr-@SMW015318>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-TQe7KWdvkX5fYb+4ztJt"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	by smtp.kernel.org (Postfix) with ESMTPS id 86EBD1F0092B;
+	Tue,  8 Dec 2026 21:16:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796764600;
+	bh=cl6d13eYtdRdobrJrwsKnWzyjUShfElt5Q11Mpp/Pxo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bFPor5biFMBhAUb17CbDH9TXmxMWGK/KrbYsfdzv1hzYOTod/ToTC9KPz5K3FhGVI
+	 MIF+/1xtOCG1T8i0233Byd40Hq1b8TWX/KFXSf5+31DPAq1HNC/Pdh/6YsQkClWMAp
+	 G7Ygkd2hkY4X3y9pbd5Fwsaw4gP65FU8fxHlLFNbKWSsSJqK45T4woyo7w0TFjIle3
+	 jYsGxJrTLNFyecq7ngEvtVCOIdKmCHP5o2YeSgtOaJJiB3dAi99fokw9LGfnZtOwQf
+	 3Qpu5HRjf48INMnq65EHU2MPTYbtlyspYgo+KcNGWXdnIz2bPfCqloSk6aEQPishC4
+	 UC1T7zmgbuyCQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 151A4515C8;
+	Tue,  8 Dec 2026 21:16:39 +0000 (UTC)
+From: Mohammadreza Hendiani via B4 Relay <devnull+reza.hendiani.de@kernel.org>
+Date: Tue, 08 Dec 2026 22:16:31 +0100
+Subject: [PATCH] HID: Intel-thc-hid: Intel-thc: Copy every page of a read
+ DMA frame
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,64 +83,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
---=-TQe7KWdvkX5fYb+4ztJt
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le mardi 08 d=C3=A9cembre 2026 =C3=A0 14:08 -0600, Frank Li a =C3=A9crit=C2=
-=A0:
-> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
-> > The codecs implemented for G1 hardware do not use the `hantro_reg`
-> > structure to describe registers bitflieds, unlike the codecs
-> > developed later for G2.
->=20
-> And empty line between paragraph
->=20
-> > This patch changes how hardware bitfields are described to unify
-> > the coding style across the Verisilicon driver.
-> > It also introduces a new way of programming the hardware: all values
-> > are first written to memory and then copied to the hardware in a
-> > single operation.
->=20
-> Are you sure that tolerate difference write order to register?
-
-The ip only tolerate raster order for the register writing, this has been a
-common source of bug, similar to skipping a register, even if not useful
-for the specific codec used in the current operation.
-
->=20
-> > This new approach will be used in the next generation of hardware
-> > to improve performance.
->=20
-> why? I suppose should be similar if use writel_relaxed().
-
-I guess we don't know what we are doing, and the doc says use that only if
-you know what you are doing. But to be fair, for codec we really want to go
-the shadow buffer direction as it open up bunch of optimization, including
-programming the register in ram ahead of the completion IRQ.
-
-Nicolas
-
->=20
-> Frank
->=20
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---=-TQe7KWdvkX5fYb+4ztJt
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-sp9-101-thc-sg-copy-v1-1-bfd750976b45@hendiani.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqEMAxA4atI1gaaOvh3FXHhZFLNRksjooh3t
+ 8zyW7x3g0lSMeiLG5IcarqtGVQWwMu0zoL6ywbvfE3etWixQ3KE+8JoM/IWL2zcp6JvYA5SQy5
+ jkqDn/zqMz/MCQ2Oc8WUAAAA=
+X-Change-ID: 20261208-sp9-101-thc-sg-copy-70431bfccfe6
+To: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Mohammadreza Hendiani <reza@hendiani.de>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796764597; l=3485;
+ i=reza@hendiani.de; s=20261208; h=from:subject:message-id;
+ bh=VoHr3mOSgxb5LL0k9Tub7bk5IISU5rkYMfg8UDK6VkE=;
+ b=44F0Qc0PU4sBY4JWTQIzfFlx/A7JxsiF6Yc394Ro0J/JDeqjO6nSYJ0ATL/P7qmlTPfwuo8fk
+ cRnbVrZHliXCU58NKyztlPP9rJYkmCoH9O5vYHtXXLU3j4H2CWk/F9n
+X-Developer-Key: i=reza@hendiani.de; a=ed25519;
+ pk=Lr9XL4yor4Ft3kccyRWh4OOCBvUgoohhGf7yQ5DPw+U=
+X-Endpoint-Received: by B4 Relay for reza@hendiani.de/20261208 with
+ auth_id=1808
+X-Original-From: Mohammadreza Hendiani <reza@hendiani.de>
+Reply-To: reza@hendiani.de
 Content-Transfer-Encoding: 7bit
 
------BEGIN PGP SIGNATURE-----
+From: Mohammadreza Hendiani <reza@hendiani.de>
 
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxhztQAKCRDZQZRRKWBy
-9Ce/AP47i7+4b6wY1KaBkkN7d6I06AZBUTP3Z0T7n5nKgcNajgEAwNatqhUyj2YX
-+EVIgiugqQWeQ29SyFw8SrzpFK0Y4wE=
-=sReH
------END PGP SIGNATURE-----
+read_dma_buffer() passes the number of PRD entries a frame used, as
+returned by calc_message_len(), to sg_copy_to_buffer() as the number of
+scatterlist entries to copy from. The PRD entries are built from the DMA
+segments of the mapped list, while the list has one entry per page. With
+an IOMMU, dma_map_sg() may merge pages into one segment, so a frame that
+ends in the first PRD entry can span several pages. Only the first page
+is then copied, the read fails with "Copied 4096 bytes instead of
+requested ...", and the frame is dropped. Frames of up to one page are
+not affected. This was seen with the frames of the IPTS mode that is
+under review on linux-input; no report for the quickspi or quicki2c
+drivers is known.
 
---=-TQe7KWdvkX5fYb+4ztJt--
+Copy from all pages of the list instead; mes_len bounds the copy, and
+max_packet_size bounds mes_len.
+
+Commit 0e13150c1a13 ("HID: Intel-thc-hid: Intel-thc: fix dma_unmap_sg()
+nents value") fixed the same mix-up of pages and segments for the unmap.
+
+Fixes: a688404b2e20 ("HID: intel-thc-hid: intel-thc: Add THC DMA interfaces")
+Signed-off-by: Mohammadreza Hendiani <reza@hendiani.de>
+---
+Found while testing the IPTS mode that is under review on linux-input
+(intel-ipts v11), whose frames can be larger than one page. The quickspi
+and quicki2c paths read through the same function, so they are affected
+whenever a frame is larger than 4 KiB and the IOMMU merged the pages.
+
+Tool use (Documentation/process/generated-content.rst): Claude Code
+with Claude Opus 5.5 traced the "Copied 4096 bytes instead of requested"
+error to this line, wrote the change and the commit message, searched
+intel-thc-hid for the same mix-up of pages and DMA segments (the other
+users are correct: the PRD fill walks the segments, the unmap and the
+TX copy use the page count), and ran checkpatch and W=1 builds with gcc,
+clang and sparse.
+
+I tested this on my Surface Pro 9 together with the intel-ipts v11
+series. Without this patch, using the pen dropped frames with
+"Copied 4096 bytes instead of requested 4404". With the patch, the
+error is gone: touch and pen work, also tested after ten suspend and
+resume cycles.
+
+Written with the help of an AI coding assistant (Claude Code).
+I reviewed the change and tested it myself.
+---
+ drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
+index c80ef8c2057..28b79094674 100644
+--- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
++++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
+@@ -640,8 +640,14 @@ static int read_dma_buffer(struct thc_device *dev,
+ 		return -EMSGSIZE;
+ 	}
+ 
++	/*
++	 * nent counts PRD entries, which follow the DMA segments; with an IOMMU
++	 * one segment can span several pages of the CPU list. Walk all pages
++	 * and let mes_len bound the copy.
++	 */
+ 	sg = read_config->sgls[prd_table_index];
+-	ret = sg_copy_to_buffer(sg, nent, read_buff, mes_len);
++	ret = sg_copy_to_buffer(sg, read_config->sgls_nent_pages[prd_table_index],
++				read_buff, mes_len);
+ 	if (ret != mes_len) {
+ 		dev_err_once(dev->dev, "Copied %zu bytes instead of requested %zu\n",
+ 			     ret, mes_len);
+
+---
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+change-id: 20261208-sp9-101-thc-sg-copy-70431bfccfe6
+
+Best regards,
+-- 
+Mohammadreza Hendiani <reza@hendiani.de>
+
+
