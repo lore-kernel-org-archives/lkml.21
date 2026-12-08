@@ -1,152 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796713241;
-	b=uyPa6cy76/FfZ4N4l4yCZCY8YH3mwgwbsMe6RD+N9Fd8bm23WaSvtCDZiN61yYMHTBbf
-	 IQzgCMo1s8NY/W7CJKCj1DR3QpZOzfStxHMJW379AtlesE7r2ot6dPHRFkujIC97t0H/J
-	 UvTUwk6hWZ6IWNi5fvg5VZQQS1AK/1WGpCsvt/7cwDB3g17/zw53pz5112UAhdGxCtEax
-	 tdrPPRkMbhlL0H84OBXDPE1vwOj0wx2osUPhhwJnbBV6CbICYYrCCQcSkCQSRBVOAElzX
-	 C18YrxpPdPFZqAVwvEhY/0l8TokTFH9w+xd5Kl15jZuGbhDAPaZ5jGJ8XX2oVXm+AKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713241;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
-	b=cxzEa79tYmpNdLIZVVw3dCSYVTjm/u3RoxTVrPMm/if5nIj0k/uRmuUkzcAMDM0zcgfE
-	 VwWmDAgkSksVwb3pqG0newqzM03fF2nQf3ljMVJ8O1qbBMCUYKdhMXnkbnV1HHZZ7AomV
-	 jBdTf0x3r/3Swh4XoNwhzpjKa8nXtU5+d2H9+1MrA1mOGPtthky6ppR94XI6ZdSBBUhtG
-	 ZNAnQA3kr/9mG06kUjPqDHkhVLd/cAEmI+gIJaXUozy4di4rVeqvotVLwZs9ucP3StDdb
-	 gk8kigdhfOQalRMJPpqBN3hZssHfyIIBdbQ+7IvCA5rKfCR49ZKrCeEHAdp4YrAF+qQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AnRwcg0C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.38
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011038.outbound.protection.outlook.com [40.107.130.38])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796713272;
+	b=mWyNuuhDdir2haVZyrwCjRo5b7fSWrVsbymvaHaxTLsMUykKd1L1ejYwXJ2qrBo0Uqrb
+	 OmZkB7pQzjYUReiTxJX9CR94RxxkS0YCMVW4P+d5zS9kB70wVfv0xwRI5qvVprHcomIHA
+	 cFZeeno9igW+BcOk41sFyQRG7Tz+ZCeb2gKP8ZpssJk0iXhIWL21uW3Dt4s5pWjVCVb6U
+	 HVV7Ja4Rxig+lISBQiB0ZLVpNUKb2C8puW5c1ToMXv+BaWs66gn9PSx52v5Ts4HzCiXM6
+	 woXQsNIW4SB2bOGrGz5OKNUrrxwY9eKwTgyPsN0u77v6Z0hJXAuzsa878yOCcfY3oEA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713272;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=s5BUnKsOeR4nOtR7guHRmdS9mRFUWWrGZ/SGFBjuWjU=;
+	b=pTDbTYefrff9Z0EJD5bWsYjmk0mNfacasFq1q6SDD1bZ9UOrA+CxTlCJBqdzkFlS/zDy
+	 bKl5zD2CQUAoG9oVKvpnQBx3nWjGAYDhQDbYJSTPFmsZG4NIJuqpsCtycQHlN2s4Y//AV
+	 QCCqgsLTMB0pdBIWt40P0shiH+9ab56oXvzTXm2101cxqhkMOp0H5TEbv+KG/IHozaKSU
+	 4+37ATnb49QEXyU7cecYhBqOayp8Vv0gsl/FA2rUiFVW0M8hGFDcwmlI4AYyDA1Yo+ZAr
+	 TkjOEBQsEzYIFeopFaykiPBTE2DsBNM60k9hPJHGu6liDFw7Mg4A32Ds6Z60pktbb4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gbUmV9HH;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE819606A689;
-	Tue,  8 Dec 2026 07:00:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE819606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA917606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA917606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AnRwcg0C
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qk9YZwuVM2cqx/pBiQrUfJnEKIOb+zfKzoTprUz8j+F75jb/s7pV//dKu6k9dhbh5OJHRLkRWgU2QMf7frhz/8lx1aQ9qCAGP7FX0PSEotdjHyfyx2vy+RH/jVc89Etmq006HX7miq1ooEbRJTSG44obTqPszS3buUN/w/3tp/GmauBVKQ2D/4NmhxL6bD/99OFK4JKkkJg55pD+obTcEU2VWaOxH17QOrxxqq0ZNDNyp5nkw+ThL28fNmRWXmjoYsd6InM91AKOXQyJjp74A26R5Q7nG8wQi8Idjd2x5dsj0e0N4M9lY1ROrv/+XeNHNd/cXsDLvLy5f6uHmkI+/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
- b=bOAFzo7AHy9z3GgX376RRW5NFVwn0FwiS92DL012VTqmHOnc36bqdNly+1CMGdpmwVlCWusNSQsqDJXV1ulQxRMU+8J+A4TsCdDF+XmXQg7uHnlcVxi2Kyz1czbSkKA9cdXLguRSNhmB+28NytLWfPmO9/8Kn4W4Hfjcx/bvwpOrXuLRsJozwcsA/KsXOjwdyAJmT9QXGESATgDmfQetUKgARjBVpPeM4AS6PEaCJAPDDf1N+rfzAAR4o7Qdbaplo8mx5aLx+E8rOnhGgxg7iheqRVLqRXJHDD+WTJvDjJwqbNYqP1y83x3w3o3Pp1RpNjQOhHhZKai///TSDzgy6Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
- b=AnRwcg0CVtZ5Qr7zj+gV1n9lt7gNX4RzkbQjboPJJk7tw1dpfsdB4PLLYfFH3satWs5RY1q1yUKf4zpfRNFkI/HMIU/O5lZ1iOqM3FPUY0urEiluOP6X3kUZv4uKfxrU+mCvmHMOYjjsQe8wDB3k+57CBjzKXBldI1EmnrZ5Ni+aSXAfEU6OLr6cU0TTW5idqBFRgs7Enp2r+/MeOL/ManfS0AVEyeJIcfx7RfqAMAPITbUa9y1VcU99C6e4eMHphjHrGlEnoXCxjleqbCyPXT+XDH9nEFKBEUu2BeDPNb7mj7WIxH+/IoubAWz/4J7+/0+lWwGQjW8t5U5Ro6dNjQ==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by AM8PR04MB7220.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 07:00:37 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 07:00:37 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
-CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
-	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)" <daniel.baluta@oss.nxp.com>,
-	"frieder.schrempf@kontron.de" <frieder.schrempf@kontron.de>, Rob Herring
-	<robh@kernel.org>
-Subject: RE: [PATCH net-next V3 4/7] net: enetc: add i.MX952 NETC blocks
- control support
-Thread-Topic: [PATCH net-next V3 4/7] net: enetc: add i.MX952 NETC blocks
- control support
-Thread-Index: AQHdhi1Q3AWpV6EcwEe1aQjFAzzANbdStVfg
-Date: Tue, 8 Dec 2026 07:00:37 +0000
-Message-ID:
- <AS4PR04MB9338A41A6341D87CDDE3DA0A88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
- <20261207092735.3028324-5-xiaoning.wang@oss.nxp.com>
-In-Reply-To: <20261207092735.3028324-5-xiaoning.wang@oss.nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|AM8PR04MB7220:EE_
-x-ms-publictraffictype: Email
-client-request-id: 53534e02-ea2b-4bda-aef5-db4b30c207b5
-request-id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
-x-ms-office365-filtering-correlation-id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|19092799006|376014|7416014|23010399003|1800799024|4143699003|11063799006|261009223027099003|18002099003|22082099003|3023799007|56012099006|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- yZLVj6v/P3gQ/F/75A1exVAwo0ZsNQNn3K2f6TrDDq3N2GQfyRyeLgtobPVHtvVjpLv5vsNkoU2oaavHQsJ0seWQhTpe3CYlR+Jkid73hLemvtGIDY0nSEJy2er+bdjGREnPMhmhdwI+W+3P0CuJx//zv+f74UqY5VxWLCVyqQDQf+xauaEVBWegMkWFq1WRM/xW8Dfr1jEOEfSzjeJozTRULELpLo2tmbxWpIsURf8b0TuFnoZ1m/K7iARBMqZmRocFVso8haU+OUOFe0I4/U8bSqD53jbGSql9ZJ6IglI1/hWTEtXvXfH//SEYeCZHVSLSx5Kp13h3wvchLW2gLownOTmfJ0moYbivVtOYkkM1eEzAjIRsAUpgzbAS8F7mOXPo/5g8JocP91H+8jxDfxbZJQjNls9KBQksC1nMuRkFAXEuBVfzF7/NnHvEkS6O1IWUTvf2fBgzXFORaypsTjvGqdHmIkKZnmBFBRnv+degh66pAsKryA3Vs83VLI7h3GKXhBPsz9cfkMVLG+bQzSmyjrt+1olYinYv/rm6MUBL9M/UWLL1bo2LWuBtYcki4HTvbSFD/POyTDnFeuF2gR4lGpZsZrhKuHxw9gOhWh7L3obWV+Yp3ROQMd7PsTVf6DQOaOCdMYssJ5R2Dk/fFipLyCtmy62lBoqS2/pSxgNcwVwGdRu5ZsIVQeLuOgYfJO8+PnZ8bm3jgY3hCIhrqI5fAsp9auU6cigrIrQygRI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(376014)(7416014)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(56012099006)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?d6tEe3Y7OD8W8/Pf8IzSheKROPN+6GphIAsBo1o2PRNaMOv8wEgwZHSDVPLN?=
- =?us-ascii?Q?nNxNRJRL9rCCL/UtADoldXCY48hHfQJ4SjRAefpcnAjjzL9F9B6Gmug0kvXS?=
- =?us-ascii?Q?L/ELgR11AwUTfEeai5JNsNSq/SBKHDI2ULtvJgtXxeeziBR0YlvQcusXJCIG?=
- =?us-ascii?Q?Gj86Uyi4srDMwZKkNRqlLxEP7nc9zbVbuxdaNpEaJB4Tr+xvl8gFu8epcZmy?=
- =?us-ascii?Q?aaWGSM4N1OpBRuER/XeofYspVkuEK42GmfC1nADF22Cu+LFhinuN3e2gN8J2?=
- =?us-ascii?Q?z6KacSCqLpyAFgJ5DX5KVCWkkSkG4n3Nmkc2BoMOVnDqacwOk47kxATO7BAe?=
- =?us-ascii?Q?6N/ntrq0JjciN9EMORB1jk1LrF+xoigXN/UTBzl8JISiLsURt+PqT9qYronu?=
- =?us-ascii?Q?u5HDyycCMxV9cL27ni7rq7tr2ZEGBlHtqIuJZjDcSe59Bx0tKwFBzDbWdbdj?=
- =?us-ascii?Q?Sf978eurmSPB1Qr29eM2BJJmP0wCixhnpYamupbsMbnPS/2L0ShW6tsTHxrc?=
- =?us-ascii?Q?Q8s2uYcD3ihKfno3yORLCa0GPxn7lq3VudDei4kJOrFfCaBoZzVu2fGw1ep9?=
- =?us-ascii?Q?Ndb8ucbIaVKskMhG/rvZFB0tfa8pEndzS2nHa0dVbcr/roRvsIyhk67aJjYl?=
- =?us-ascii?Q?DQR+O/nPldfzaUKSZagRuqIgxC/fdXlOhzXSp361dTSUGPihvbrKNXaOY/wU?=
- =?us-ascii?Q?18fB6fmDXBI5wtoS4uZfeDtjMIDaP/g2MK9FNPb3XgkbZ/wilb9nl5rReYUA?=
- =?us-ascii?Q?zabkLEFT1QNGX511J+Q2dp1HwSIsW2H1QfX/Msct6pD4O7Ci5VRzSEsDFgPK?=
- =?us-ascii?Q?SkLLsHT8YPtq4DPb7ZBRPosjeiVB78iG/NibvzA7OCTEmwe+y1494a+HDl5W?=
- =?us-ascii?Q?fe2iyHJcB4TSAzmWJheXhBuetP7dsAFRKC6KuGSoqaR9GSU4xypFHjTcki0v?=
- =?us-ascii?Q?rqFo9RCAw1SrxiuqGt+n77B+OsodKKWFSbvLqo1oZVQZpNq0DPoYbJMYg15K?=
- =?us-ascii?Q?q82ZmKx5YKvEeNOLc19prjW5QZ9aqyXrdtIWJhGKrnKrIDwxPVDieikCxRJk?=
- =?us-ascii?Q?cRnRDyLGiwhbzGsT9yyqpVHU8y4IktxWHakXDtFD1RRaYPy4hR1v9dWFy1wZ?=
- =?us-ascii?Q?NERkApQv+DmmaAmzpCkqw73E91Myav12bx0sv4aJP7gztYxzG5gar5rqI5zn?=
- =?us-ascii?Q?qvgopkl8gq1+ZPsz0KVzkSYOFNDdPsozsKiKYpJtwsKMpi6ax/6eV81DwXPY?=
- =?us-ascii?Q?/VVIaRNQT5HkVdcTlBo8zdTFqa4teZC31Yc5g3pvMBhN/u53CI1BBeOrk66a?=
- =?us-ascii?Q?KLcBle/onfX83mYD4zYf+jxbuA92jM3rTs28R3W+tP4niL9F2s9V+rLmRm18?=
- =?us-ascii?Q?PQLXm/mEba/udbwQoJT6E7g2YPAxucs+NtVD4vLoMyMunTQfXG5/gYHKLKeb?=
- =?us-ascii?Q?CpM944OcE5XMC49dQL60YVdrXlX26DMasgIZ402lbLmD0EbWGhnMOIVuP1xw?=
- =?us-ascii?Q?+jdgLI51lO89VNiByimhynULljSWqVOyoPOWiCBsxIgDZ7gBDE3ANAJXCLDc?=
- =?us-ascii?Q?L9cVfn8Ka5plQCKnkQSd84QqZhvH/SxV9K5Ks3tMTGxwtdsClXF3+FW/jwm0?=
- =?us-ascii?Q?yZjh6c3jGKpHyOEbP8qLIFfY/NzvwtjVmt8Bkyu4QZZK7Djcsup0SzokAE5k?=
- =?us-ascii?Q?HdSpxciAUqy/XksQM0MrsIyx7WweKBA/EP5c7XFZyD7IJSIg?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gbUmV9HH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=s5BUnKsOeR4nOtR7guHRmdS9mRFUWWrGZ/SGFBjuWjU=;
+	b=gbUmV9HHQ0f7rB79BaAzTbgha7DoEGsd1nAqUUfQL6uEPzCDkVrL6KAe6EJM+a
+	oeFe5bWkRFEgSdkNtQFF/Kkqgv2TlttbJBodUs0MOcONUURZtv+mClwLzELptLHL
+	v9G1CVgQ2qGv27cSa9ceOyALRkHlBrARCxtr7sEGZ+BHo=
+Message-ID: <5dbffefa-b08b-429e-b3a3-746146dcf72f@163.com>
+Date: Tue, 8 Dec 2026 15:00:36 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -156,41 +51,243 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:00:37.6907
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 2moEZIiwnDd+8SGZVGgP01hbcufcW5LmqjfJjIZdu4fhRWfg810F5ETU7k5hWwmUwt+b94gn8mfTDnrm/zD9zw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7220
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 00/31] Report NTFS metadata errors and shutdown through
+ FAN_FS_ERROR
+To: Hyunchul Lee <hyc.lee@gmail.com>
+Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Xuewen Wang <wangxuewen@kylinos.cn>
+References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+ <axeT7QtrmO6RnY5D@hyunchul-PC02>
+From: Xuewen Wang <wangxuewen_ky@163.com>
+In-Reply-To: <axeT7QtrmO6RnY5D@hyunchul-PC02>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X7sUqxdr1RC6Mw--.35424S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Cw13uF1rAryxZr48AF4Utwb_yoWkCry8pF
+	93G395t397tryIvrsrt3y2ya4F93Z3Ga1Utw15Gw17urn8KF1FqFWFg3Wv9FZ5uryFq3yq
+	qw4jq39rCryUAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUructUUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzRaQeWsXqxb0vwAA34
 
-> +static int imx952_netcmix_init(struct platform_device *pdev)
-> +{
-> +	struct netc_blk_ctrl *priv =3D platform_get_drvdata(pdev);
-> +	u32 val;
-> +	int err;
-> +
-> +	/* Default setting of MII protocol */
-> +	val =3D MII_PROT(0, MII_PROT_RGMII) | MII_PROT(1,
-> MII_PROT_RGMII);
-> +
-> +	err =3D imx95_netcmix_get_mii_prot(priv, &val, 0);
 
-I see imx95_netcmix_get_mii_prot() is also used for i.MX952. Now
-fixed_links_mask makes sense. But after further reflection, I think
-checking fixed_links_mask in imx95_netcmix_get_mii_prot() is
-unnecessary. Because the mii_proto can be parsed by
-netc_of_get_link_mii_protocol().
 
-> +	if (err)
-> +		return err;
-> +
-> +	netc_reg_write(priv->netcmix, IMX95_CFG_LINK_MII_PROT, val);
-> +
-> +	return 0;
-> +}
+在 2026/12/8 13:21, Hyunchul Lee 写道:
+> Hi Xuenwen,
+> 
+> On Fri, Dec 04, 2026 at 03:48:53PM +0800, Xuewen Wang wrote:
+>> From: Xuewen Wang <wangxuewen@kylinos.cn>
+>>
+>> Report NTFS metadata corruption, failed recovery and shutdown through
+>> FAN_FS_ERROR. File events identify the affected base file; volume events
+>> cover errors without a safe file reference. Preserve the volume error bit
+>> and errors= policy. Before SB_ACTIVE, metadata reporting helpers record
+>> the volume error state without queuing an event.
+>>
+>> Use -EFSCORRUPTED (-EUCLEAN) for confirmed corruption in the updated error
+>> paths, both in reports and in failing NTFS operations. Preserve genuine
+>> I/O, allocation and unsupported-format errors. Ordinary EOF and missing
+>> names or streams are not corruption. Partial-I/O and best-effort
+>> operations retain their return semantics; independent recovery failures
+>> can report a different errno from the initiating operation.
+>>
+>> Based on ntfs-next commit 660cb7022966 ("ntfs: map a read past the end
+>> of the runlist as a hole").
+>>
+>> Changes in this refreshed v7:
+>> - Rebase onto the updated ntfs-next, preserving the upstream short-write,
+>>    LZNT1 input-boundary, directory-size, case-insensitive lookup and
+>>    named-stream locking fixes.
+>> - Adapt both extended-system-file checks to carry lower-level report
+>>    ownership. Preserve the upstream protection of $Extend metadata.
+>> - Report non-root directory self-references from locked named-stream
+>>    lookups as EUCLEAN. Keep the root self-entry and unlocked revalidation
+>>    from generating corruption reports.
+>> - Cover missing required metadata in the new data-size setter. Move
+>>    failed size-restoration reports to the short-write cleanup exit, and
+>>    avoid repeating corruption already reported below. Keep notifications
+>>    for other recovery failures, including ENOMEM and ENOSPC.
+>> - Drop six patches already merged into ntfs-next: mapping-pairs writeback
+>>    error propagation, cluster-free count handling, source-record removal
+>>    failure handling, search-context error propagation, buffered fallback
+>>    writeback errors, and export-parent locking. The series now contains
+>>    31 patches. Keep the maintainer's versions of these changes.
+>> - Adapt EA creation-cleanup reporting to the upstream tri-state lookup
+>>    code, preserving its errno diagnostics and deferring our reports until
+>>    after cleanup and unlocking. Reconcile the EA lookup comment.
+>> - Preserve upstream's system-record-only MFT mirror comparison, index
+>>    buffer kvfree(), and FILE_NAME flexible-array allocation changes.
+>> - Retain the v6 review fix for obsolete EINTR/ERESTARTSYS handling after
+>>    upstream commit 136760737a76 ("ntfs: don't let a fatal signal interrupt
+>>    metadata reads"). Keep valid signal handling for named-stream payload
+>>    I/O, preallocation and other interruptible data paths.
+>> - Retain single-report handling for inode/attribute/index loading,
+>>    external extent lookup, attribute-list reads, EA and reparse decoding.
+>>    Missing required metadata and locally detected corruption still report.
+>> - Avoid reporting STANDARD_INFORMATION lookup failures again from inode
+>>    writeback. Keep the local report for a missing required attribute,
+>>    preserve fsync errno and ENOMEM redirty behavior, and introduce the
+>>    ownership tracking in patch 17 before extending it in patch 26.
+>> - Leave missing MFT runlist reports to the block mapper. Base-record
+>>    and extent-record writeback propagate its error without repeating
+>>    the volume report at the inode writeback exit.
+>> - Avoid repeating mapping-pairs corruption at the inode writeback exit.
+>>    Keep the original errno, dirty-runlist state and ENOMEM retry behavior.
+>> - Propagate already-reported corruption through attribute-list updates and
+>>    avoid reporting it again after attribute writes. Preserve notifications
+>>    for unreported failures after metadata changes and independent recovery
+>>    failures. Fold these corrections into patches 13 and 14.
+>> - Retain the MFT writeback correction: report a failed synchronous write
+>>    in the lower writeback path, without repeating it at the inode writeback
+>>    exit. Preserve fsync errno and ENOMEM redirty behavior.
+>>
+>> Earlier review changes retained:
+>> - The standalone Fixes-tagged fixes and search-context changes are now
+>>    upstream; they do not depend on this series' new reporting helpers.
+>>    Keep reporting integration for the attribute-move fix in the last patch.
+>> - Cover the directory lookup, index-block read and nonresident iomap
+>>    corruption paths identified in v3. Use ntfs_inode_base() for base-file
+>>    attribution and test_and_set_bit() for each shutdown transition.
+>> - ntfs_attr_exist() preserves lookup failures instead of reporting them
+>>    as absence. Preserve the inner ntfs_read_inode_mount() errno instead
+>>    of returning -1. Keep local reports at the affected cleanup exits.
+>> - Distinguish malformed or missing required EA metadata from lower-level
+>>    read failures, and recheck HasEA under mrec_lock in listxattr().
+>> - Preserve ntfs_icx_ia_ensure() errors, clear failed allocation pointers
+>>    before cleanup, and report missing required INDEX_ALLOCATION metadata.
+>>    Treat invalid child VCNs as corruption in lookup and readdir.
+>>
+>> Series organization:
+>> - 1-3: remaining read/compression/readdir error propagation.
+>> - 4: file and volume metadata reporting helpers.
+>> - 5-10: boot/system metadata, logfile, runlists, iomap and compression.
+>> - 11-17: attribute metadata, failed updates and inode cleanup.
+>> - 18-23: index/directory operations, namespace recovery and exportfs.
+>> - 24-29: MFT, EA/ACL, named-stream and reparse/ObjectID reporting.
+>> - 30: atomic shutdown reporting.
+>> - 31: reporting integration for the upstream attribute-move fix.
+>>
+>> Validation on the refreshed base:
+>> - Built NTFS with W=1 at all 31 intermediate stages and checked all 31
+>>    NTFS translation units with Sparse C=2, without NTFS diagnostics.
+>> - Passed 18 QEMU runtime cases covering normal file/namespace/stream
+>>    operations, corruption reports, readdir, shutdown, ustat selftests,
+>>    fsync/remount/data verification, O_TMPFILE, ACL inheritance and large EAs.
+>> - Passed 24 focused QEMU cases checking exact event counts for malformed
+>>    or missing inode, attribute, index, extent, EA and reparse metadata.
+>>    Required-metadata corruption reports once; absent streams and healthy
+>>    operations remain silent. These include directory self-reference checks
+>>    and a healthy short write with preallocated space.
+>> - Injected missing attributes during initialized-size and data-size
+>>    restoration each report EUCLEAN once. EIO, ENOMEM and ENOSPC recovery
+>>    failures each report once; the write retains its positive short count.
+>> - A single injected synchronous MFT BIO failure returns EIO from fsync
+>>    and reports one error. The healthy control succeeds without an event.
+>> - A single malformed STANDARD_INFORMATION value returns EUCLEAN from
+>>    fsync and reports one error. Missing required metadata still reports
+>>    once, and the healthy control succeeds without an event.
+>> - A one-shot failure of MFT block mapping returns EUCLEAN from fsync
+>>    with one error count; the healthy control succeeds without an event.
+>> - A one-shot malformed nonresident DATA attribute during mapping-pairs
+>>    writeback returns EUCLEAN from fsync and reports once. Missing required
+>>    DATA metadata still reports once; healthy buffered writes remain silent.
+>> - Runtime configurations enable non-strict KCSAN and lockdep. No KCSAN
+>>    or lockdep diagnostics were detected in the checked runtime logs.
+>>
+>> The v7 patches are available at:
+>> https://github.com/liubaolin-murphy/liubaolin-ntfs/tree/main/ntfs_notify/ntfs_notify_patch_v7
+>>
+>> Thanks to Hyunchul and Namjae for reviewing the earlier versions.
+>>
+>> Baolin Liu (8):
+>>    ntfs: add filesystem metadata error reporting helpers
+>>    ntfs: report runlist and cluster allocation metadata errors
+>>    ntfs: report attribute lookup and validation errors
+>>    ntfs: report attribute list update and recovery failures
+>>    ntfs: report MFT record validation and lifecycle errors
+>>    ntfs: report MFT bitmap and data growth recovery failures
+>>    ntfs: report MFT writeback errors to fsnotify
+>>    ntfs: report each shutdown transition once
+>>
+>> Dandan Wu (9):
+>>    ntfs: report required system file and volume metadata errors
+>>    ntfs: report logfile metadata and emptying errors
+>>    ntfs: report LZNT1 and WOF compressed stream errors
+>>    ntfs: report attribute resize and relocation recovery failures
+>>    ntfs: report incomplete attribute range updates
+>>    ntfs: report index validation and block I/O errors
+>>    ntfs: preserve and report index traversal errors
+>>    ntfs: report directory lookup and metadata corruption
+>>    ntfs: report index update and recovery failures
+>>
+>> Xuewen Wang (14):
+>>    ntfs: preserve synchronous buffered read errors
+>>    ntfs: preserve compressed I/O preparation errors
+>>    ntfs: retain directory iteration state after errors
+>>    ntfs: report boot geometry and MFT bootstrap errors
+>>    ntfs: report iomap metadata corruption
+>>    ntfs: report attribute record update and cleanup failures
+>>    ntfs: report attribute conversion and mapping update failures
+>>    ntfs: report inode metadata and eviction cleanup errors
+>>    ntfs: report namespace and file recovery errors
+>>    ntfs: report export parent reconstruction errors
+>>    ntfs: report EA metadata and restoration errors
+>>    ntfs: report named stream metadata and recovery errors
+>>    ntfs: report reparse and object ID metadata errors
+>>    ntfs: report attribute move removal and cleanup failures
+>>
+>>   fs/ntfs/aops.c         |  20 +-
+>>   fs/ntfs/attrib.c       | 754 +++++++++++++++++++++++++++++++----------
+>>   fs/ntfs/attrib.h       |   4 +-
+>>   fs/ntfs/attrlist.c     |  79 +++--
+>>   fs/ntfs/attrlist.h     |   4 +-
+>>   fs/ntfs/bitmap.c       |   2 +-
+>>   fs/ntfs/compress.c     |  35 +-
+>>   fs/ntfs/dir.c          |  97 ++++--
+>>   fs/ntfs/ea.c           | 163 +++++----
+>>   fs/ntfs/file.c         |  25 +-
+>>   fs/ntfs/index.c        | 356 ++++++++++++-------
+>>   fs/ntfs/inode.c        | 302 ++++++++++++-----
+>>   fs/ntfs/inode.h        |  10 +-
+>>   fs/ntfs/iomap.c        |  56 ++-
+>>   fs/ntfs/lcnalloc.c     |  17 +-
+>>   fs/ntfs/logfile.c      |  58 ++--
+>>   fs/ntfs/mft.c          | 333 +++++++++++-------
+>>   fs/ntfs/named_stream.c |  58 +++-
+>>   fs/ntfs/namei.c        | 165 ++++++---
+>>   fs/ntfs/object_id.c    |  50 ++-
+>>   fs/ntfs/reparse.c      | 114 +++++--
+>>   fs/ntfs/reparse.h      |   2 +-
+>>   fs/ntfs/runlist.c      |  23 +-
+>>   fs/ntfs/runlist.h      |   4 +-
+>>   fs/ntfs/stream.h       |   2 +-
+>>   fs/ntfs/super.c        | 296 +++++++++++-----
+>>   fs/ntfs/volume.h       |   4 +
+>>   fs/ntfs/wof.c          |  39 ++-
+>>   28 files changed, 2219 insertions(+), 853 deletions(-)
+>>
+>>
+>> base-commit: 660cb70229665c241b4ea5537491d7cd01c25ad8
+>> -- 
+>> 2.51.0
+>>
+> 
+> Logging and reporting appears to be handled by separated calls, even
+> though many sites call both one after the other.
+> 
+>    ntfs_error(...);
+>    ...
+>    ntfs_report_file_metadata_error(...);
+> 
+> How about combining the two calls into a single helper that handles
+> the ratelimited logging, the fserror report, NVolSetErrors, and the
+> errors policy in one place?
+> 
+Hi Hyunchul,
+
+Thank you for your suggestion. I will check it and address it in v8 if 
+changes are needed.
+
+Regards,
+Xuewen
 
