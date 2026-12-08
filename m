@@ -1,76 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724349;
-	b=f/5EbMyfLtcMA4C+gFdms2pr82WHmbGKFvBXSK65z+0C5Q4nIkMn5GQLoN5Lqlh8jgGw
-	 +Vzdv91za24k/e9oRe+BU+d8yT/l/sHxCaZQ+JgBAXrsU+eX7gXh8VBpwSMLI9jBhLXZh
-	 70+zNkKirJU/Ch3U43w7VWdwAgVekgiWZDOz4hrPeZkdo20WiJBtVd6RdqqYUUR8Q2znh
-	 LvRU1FNqruQ6bapOsM1++Jy8xzmI1/jPg4F4k59st+U2tR483U4ZqMDMa4T2Vxy10QTP2
-	 C3lEdSmtSF6dHdzUAOo/K4jki89Xmc0sg0X4ZC8FdOAmbZ7z91MEnzQeiHg1nco9SCw==
+	t=1796724477;
+	b=oIHbUcoslP/F+G2wjmlln58El8vKx2s7khY5ZOf5VFkWjMoeBQQnz/8+Lu5EqM17BFHR
+	 AyrJXg2GrmrcXRJl5Jj1XAeCVXVXQELIc9HUEbg1OwML07LjAYVhJx9Y+i8WULs0D+4/Y
+	 6mZwSdWXQoRs4SSVGCi70iLB73GHLtoWGzNfuSZU1vBHF0yjmGKSn/MTDZ1h6pyAZl6iF
+	 fvFxzu6T9RO42XF2NXpXLB21sMT03SK87eJerLog/Ollt1HXTKuRmvJtM88MBqHAQ/fXd
+	 lxTBnDFBglamwcE2O8ulJTRKcOHQB4l+qnV8YHTVYb9ZYyZlUtJMP91+00S8lxeTbIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724349;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=DwurBwhAvJ3CMDShiLvR8LOZUDHusUs99xfFFUDJihY=;
-	b=KYAqrp8fsctEri4evahzzpD2xHUf5IBZoK1MWke3Q/DVaNWeG4vdemRnYOJ8RuuAukft
-	 MUyCu6aP5S+Jx9ptz0okVpi4OhyZcMdI96gc984fDFwnNibIrJ2aJ6dEaguQXkLCCtmlL
-	 FEOi0crBAR8QYrQniBYgoiyzxkgA4JcJ8V4Ssbd5Nin2unkqVNIorPLRf8W+Q4yyeM4m8
-	 aJ2ZgqcyHFF5BIpGKqNF1pjxPPVnDe3mGJk+pYDo01n3QdLCWd4PhTHiN1D4K1F2G7uom
-	 0RC06/9ixN2/fSg+N/dpJAM8wxj05rPi8LZ89xVvKyYXcDeTCcbzy11ipYXT/LmNJdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724477;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
+	b=DNuOsVX6N85EuwpRVa5DZ5VmBp1T92wzhYZElAIujXvjEmC9k6MDuD8us3TlEUJoXaCG
+	 psgSTbJz+Tz2VwIdVPCm7vVslcS0xRdzk9myZdpxypAiWcLsr1Qy+4bA2jH8H3VgN2cOB
+	 vSG7aTYeXdRpYZ+eKLKaV5w9qhOuCcR1THnc1662whfPFGxXX5GWHfSum6sQL9Un8E5Ae
+	 X/PybDEQCMmzgA2ki6JWI2oOiK1OCQCxf38wlaLrcAJTjZbUmsOunT8G5iQ8S3HaLQrMr
+	 2fh0d5NtIxMqzmcYwPMrZh+TzE7/wBuYCGAxDKJlPt77WY3sepM+QZztCAa0Dxx2w7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=s7NJ+pOZ;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxoCOy3s;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E88606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E88606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036B9606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:07:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 036B9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=s7NJ+pOZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796724349; x=1828260349;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=AplxTGk/0nudpijpvfEGnNtXzSEZmXgUVAQcy3rfe1I=;
-  b=s7NJ+pOZmTsAjBwkJMh4/jtwTrhm1zhVMGphhJNtmpfSxgoByG2NcMgF
-   mjq7OCiTsAigM1VtRdSoMNI+2sEgy3D3WFA0Rox0qRd3/oya6Io3X41JT
-   uZZwt+HtxyI/LH/4slan2gsAu0EOkMi9QSxpAyYxxB5kMMYEiHL5jY19r
-   i160RVZoc9fLsRtsEUhiIq/jRWo40ykOiMS6nCqpxV8oQLrQbH4bFS5QY
-   2fazN0nf3k+GhLZL44vO7xfVDlUeZXbjK9Y8ryWwHilHoSddxFfG5DsWm
-   DNlMFo3H2U2O0Wvw5apQXKzogYzaufJ+2CLmjp6bzMuJX9gAaZPDTzXJY
-   w==;
-X-CSE-ConnectionGUID: Qs2GVqvsS/qK6SJXzEVbMA==
-X-CSE-MsgGUID: O4aLjmh1RfuYKiSialM2jg==
-X-IronPort-AV: E=Sophos;i="6.29,85,1794898800"; 
-   d="scan'208";a="299017002"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 03:05:42 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Tue, 8 Dec 2026 03:05:41 -0700
-Received: from archlinux.mchp-main.com (10.10.85.11) by
- chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Tue, 8 Dec 2026 03:05:39 -0700
-From: Mihai Sain <mihai.sain@microchip.com>
-To: <pratyush@kernel.org>, <mwalle@kernel.org>,
-	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
-	<richard@nod.at>, <vigneshr@ti.com>
-CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>, "Mihai
- Sain" <mihai.sain@microchip.com>
-Subject: [PATCH] mtd: spi-nor: Use device-specific logging in spi_nor_check()
-Date: Tue, 8 Dec 2026 12:05:28 +0200
-Message-ID: <20261208100528.1744-1-mihai.sain@microchip.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxoCOy3s
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c527383d51eso114615866b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:07:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796724475; x=1797329275; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
+        b=TxoCOy3sgimw2ymg4IURPP3gZ4Avuj/1Yzo7IWutpGY5fIFTUkczj38A1CPeioyRwn
+         Nj5C1S6ctd9B1x9fESw6/Vfj1oGKon8MhhzDK09yOObjbnIHzyPucT1YCmqhgUlPbjCA
+         ReNC66TQg5a7yjn2KgVcvf8zzv92qlI7yBPMfhx/v6VQ3Y8VQNw4A/F00EWKPtQcJyRl
+         JiuuHNxQzhLI6IlaHLcaJseRLYX40CDSIdJewvVZMEStvLxXQEdkrJCzVbBVgj6MxEWU
+         6TapRl5qZzCpiA9WYFhz4XYM2KqKR2JbxEbp9serL/Kl+/HDo0QNdofP0OuJwvRYZnEA
+         OELA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796724475; x=1797329275;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
+        b=jY8gRtrrIOmyw4p1wg+PZ+YO4uQ1NHyV2cLu/pSALrCRFo+US6nmJXkyiISvHBAGyJ
+         3urzQsQi/5hQmrQm91owAeJX6krhMXxV84afj298gcTGM0bPyfMwAEtfEFiIqgqZ7KH7
+         5ilsUZju461ZCQ4jIjtv5WPu3X4J1PGPdngjULtaLolWMLtqrl6yUGPUeMJIpUUAa5wk
+         HPXp+r3S6kAOFf08reKsIyuze/jdEzEoK+54YLalH9FxYcX9Jfr8v0I99lrTZ0TgGHtF
+         +tuVwrZPo/kEYWRTXd8c9QgsIAyMYiVdRdV6bKDRONlAOQ2COu2zEdTGamOW3kEAXij9
+         L+Cw==
+X-Forwarded-Encrypted: i=1; AL+hErGM3RHdEZPue4dbY1DUdNLc4S/q+del5F8N8gxa8SIHhBb8HfkD1j6jh/ng1d1t9T+UX934tWryNQjrFaU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cmGZLQSl6is9+29LEjeDaOqSSIAKpTlSzua9NrNas/qdhUQUR
+	ogK2dGjYSTTub1YzfNP7RAD5Hm507WpbpoZjNBb8SpAop4MUZmAJ5iu4
+X-Gm-Gg: AZFdTZdYd9dpaStKQ68cnrfMBe0dI7wTPJXF6WZhpDxwgoYUYEtxuporYBcsCQhFN8S
+	Ja/eNfZNGsU84ENP+wHk7LB3BOhihOrNAGcFhSJ4gsFBj8IGYU7VjkiMN48FXx4NfAq24PddI2+
+	MVFQDgryYW20HE6CFvD2BfKrP+YMnOB/tjQjqgm61pdPBR1Iu83zLI7tUgxpDUC0B/McpJEqzHC
+	9YJ52j4K/buNYc6G7Ra+7ITuV7zFMO/cq7T8U9Uoj+oAYqk/+qvnVFX+XmTY7WOro8cgzzLpjVO
+	oZF5xeqWiKgq6el1AuXxMqQN9RDyppjXcJyQ0lbNhivmg7c7WoicF7R6V8JuOoqZGUESxhDB7f+
+	Ht4W4vx5hiZ56vigMXjk4T/QaypGBObloSBUWSGLEr2X+13o+0b9niINir2y8s80Yw/z9trBaHz
+	YNOAMUbQT3+ZnjpZZM3z9YpjakW0+HJEthRJ8PFft2fWwwB4LpiUCPOKjgcTEnOpLWwg/5w8Stl
+	LcrBAfJnwVqeol7UIQX/OGmJUMiZZm3c+UpDEHWaSi5xgN92V+vE1Ud33z9v9eem97BIqyr9QXu
+	R8/w2iiS0VAzFZJ9VrutKJ5fGGjrTws1Luc74JlfHhoQywnRnivAVthFrnlkzgMu9WZrVTW4R2P
+	xEdkN++kiOU3ZBz7nxeSXJMpTbJ/9//2IJo/25ecdtjV8B6kmiUJe5VcyJVdIup9LhptY/yrfA3
+	Z8tl49GTy8UZ7vW7FfLhJQSvSYRlusDA8uhrPDh4IyL6P4QJtqQBHH2JvRMmO6Fw==
+X-Received: by 2002:a17:907:96a4:b0:c2e:4397:7c82 with SMTP id a640c23a62f3a-c5576788aebmr166880366b.6.1796724475101;
+        Tue, 08 Dec 2026 02:07:55 -0800 (PST)
+Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b4013a8sm506420666b.56.2026.12.08.02.07.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 02:07:54 -0800 (PST)
+Message-ID: <e90212c3-4c52-4c78-a91f-d9c2bc4db0aa@gmail.com>
+Date: Tue, 8 Dec 2026 11:07:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,36 +93,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [syzbot] [batman?] INFO: rcu detected stall in rtnl_newlink (5)
+To: syzbot <syzbot+2e90866706ad999df132@syzkaller.appspotmail.com>,
+ a@unstable.cc, antonio@mandelbit.com, b.a.t.m.a.n@lists.open-mesh.org,
+ davem@davemloft.net, edumazet@google.com, horms@kernel.org, kuba@kernel.org,
+ linux-kernel@vger.kernel.org, marek.lindner@mailbox.org,
+ mareklindner@neomailbox.ch, netdev@vger.kernel.org, pabeni@redhat.com,
+ sven@narfation.org, sw@simonwunderlich.de, syzkaller-bugs@googlegroups.com
+References: <67fc8e73.050a0220.2970f9.03bf.GAE@google.com>
+Content-Language: en-US
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+In-Reply-To: <67fc8e73.050a0220.2970f9.03bf.GAE@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Replace pr_err() with dev_err() when reporting missing SPI-NOR
-controller operations.
+#syz fix: net/sched: taprio: do not replay missed entries in advance_sched()
 
-Using device-specific logging associates the error message with
-the corresponding device, providing better context when
-diagnosing configuration issues.
-
-Signed-off-by: Mihai Sain <mihai.sain@microchip.com>
----
- drivers/mtd/spi-nor/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
-index c8aac8da0fea..8af1eab9c9b5 100644
---- a/drivers/mtd/spi-nor/core.c
-+++ b/drivers/mtd/spi-nor/core.c
-@@ -2116,7 +2116,7 @@ static int spi_nor_check(struct spi_nor *nor)
- 	     !nor->controller_ops->write ||
- 	     !nor->controller_ops->read_reg ||
- 	     !nor->controller_ops->write_reg))) {
--		pr_err("spi-nor: please fill all the necessary fields!\n");
-+		dev_err(nor->dev, "please fill all the necessary fields!\n");
- 		return -EINVAL;
- 	}
- 
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+It is a duplicate of already fixed issue.
 -- 
-2.56.1
-
+Krystian Kaniewski
