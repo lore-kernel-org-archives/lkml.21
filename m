@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743379;
-	b=boqy+rRqgyMey7nCg4dhQJKowkLLLoBsbTAjjhF7yABVOakHI15brlA6od5KSZ202cVs
-	 EijpYZK5yDR/dKXfxfYmmeoAzAqIouGf45RMf1zufJVNbpzuh7vBmHPk5ZLwK9CMS/dEW
-	 VAGSZ+z0qCd+RgxUqNygm+Yvk/grCSV9n9zHCCaeDQZiXSK+KYfvUTi45zaURphVHMx8P
-	 SauMga6IlP90ByAdyClzikUjXM2G8H4vHUFHReGuPA4e7jCSH66N1L6eLS+/BCB47HQfM
-	 1Q7iQmgKyodx9LIWrLcIobUQL+o0cBpgMhYsi/dHBnbxRytCtiaPxEyNIUfSoh5OzXQ==
+	t=1796743382;
+	b=l4in27/Xg8EO/ef/NOMtXDvtnH7u6vgDj9AafwPS9/8uvy5mS5Rc55arl0v3sWWYEGW5
+	 nPip4RY4phMgWDvNbFuyeF6fIABH4y5x+Jxtoa/SnYWeR9JoSZ5L737U6Oyr0+96G9ggV
+	 KIlIrqRGJi+zpwTUkfgwnptBohsAPpA8e/8mp80F+jOJ1Y33u+YhCU9uXXqYZDq+LxpUi
+	 3g17FUGM5sg1J6R+ZSXTKmCDJyIvXzOVpZn0TUcIrZx9YLJjbO4lYEq1gGW7BTeCGRruN
+	 WjCLDNQZwtnpAr6UZPGKJI1u7zSexkxga1oe1WeRN71xnS7oVEKsRojC9H154GuRMmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wm9tlIqy4kz02JQJo6W4avcVu/j1NPClUoxvzhwp8SU=;
-	b=yXYiXUFn10oDtppoe/c8+UddA8hmjEirEZmTqsSqUTxQhrvu4QnV8mbmv+UgWKkmEdZ9
-	 D4ps/oyzyzAxPoQKk2aiQ+I5P+SyF59NLQ+6+wpWk+BrKmv3AxLt5eyzc2N456KGLJ79p
-	 AilGDGK1Ygp4UOk6jxm6avLJHUPD1w17hQx7sHVlebwO6VFIMPHUKxwrtBzu0qvrGgnMr
-	 nTSg8Z4tBljuHhZ/m/d776ag+cyNU8ruRzmyPt8vgEWj6yiULFo/na7wkvpfqk6GROSWF
-	 tvqRq++zud5Wbgk+xRd29Sb+UOJudHsrmEdkZNb2x8otB7xRCkxu6iuiQkrnA+zf+1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743382;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=afHNj4YTqReB7y+ShCQU9SmEjTYIwiaXooxTbOam8kI=;
+	b=3o7ugp1M++6RLWev/GqdvIBlFJETDik8DUUGX+AoYapzAbg6srCgxVl5wNRLk9hs8Pg3
+	 LbV/n9h7XVm6zhw8OQst8nqzhHzb4+vckEge/HD+1wTH8PMVbarfr73fMacB4IXmDV7SZ
+	 jBgRrBUvtp1+U3hui+7P551O/o0/qnX+k7fyhMlyYy++oZ0YmcIi6LpYYQeishRHefPa7
+	 zAa/TPmRFH3f1n2f53xyofleXa3+BD2xbG9s9leqzWKrzDiOVvCDB78e2Oa0viRlbvxFY
+	 +70G/V+iovQah3SiXkfF5biEOFP8gS+5zlrgRXvfz366OxOTYgWXgQUd5y9UXZ9860w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P2MRSej8;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UNsWmjZZ;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F194760A260C
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:22:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F194760A260C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C5560A2610
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33C5560A2610
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P2MRSej8
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e2e3488d2cso823777b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:22:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743378; x=1797348178; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Wm9tlIqy4kz02JQJo6W4avcVu/j1NPClUoxvzhwp8SU=;
-        b=P2MRSej8mFfxnao/h470/be6BE9gdLGyxNz85nX5Lsj41m38xYrwtGB5oh6Ky8E069
-         +Xfh1FGuK5kECQi32zM9wlEW0mrtpUvRlmJIeCV6+NyJYONss3hY5bLGVQ8ZIu5KKazk
-         m75c3B+bxogOGT7o5NK4GExfOohUO25mh6S8XI03pNhITUd6XahcYYa9TsNMnPyeXKap
-         koidJOKHESaZRQQTz0qBl+BGuWEZylVVilRjDl3+1evIprkRhszAIKveIMS/VsmiAE1x
-         uZaDnGu2Xdb3Eb5ZsSe55OzV3ciptNYYiRubw1GtDk3g0LMuy1dctL5p/6mLq3Rg11l/
-         0yZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743378; x=1797348178;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wm9tlIqy4kz02JQJo6W4avcVu/j1NPClUoxvzhwp8SU=;
-        b=GNXxIS0VTUlYp/a0kLlyRKpATiq/PpUY3pG0q+azrPZijdUsv6JnvoZk3F+RHrr87g
-         JOWxslqKrv4v/CYAMZV64IlnL7KIeR26T6QTWMer37Di+YXxsEOj2AzfunttLkDJlaRv
-         ZMI/vcYGFz/r0CD3YOeLfMGZ1/YXC/2TOdN3dUniRfXezsNV3Kb+N1rJonhh1okt1Dbo
-         CqtV6/pdxZ++h1Nv1GGtvw6613Vw0n2NUAPV2bR0pTXNB2H0zgTt/Y19zLup+l+esNG3
-         L44BKa1EI+sAN8dXUUqLpww28gWT2513eaK6NFRpAfBbKOOpwO/hu24A2lWRJzEbKlUK
-         oxIg==
-X-Forwarded-Encrypted: i=1; AL+hErFnUEz4YBcIR+eBTiXU6BLRyuJ5/nUFk6nuSelLeeYO7b16sc7OI757HFLN+deACvS5BlVKgakLZDUTMU8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8iEn3TgUIpAH2BsR3P4RjEdC34/Py5eV0Avc2ICKkVafX2Rht
-	p0uQDtbYi8dM4VMjEfSEiPeKM73NjGn/C6apPyVetlCCD3anSiWCS2Xp
-X-Gm-Gg: AZFdTZeya5gN5jzTxu/ILIhO2eY2DvlfAgSqLYhjIcR000Qp5ryE0I8zsmESKk8GfzW
-	BjUb34pHuZ3Ophp/RBmMt/Qfos9qZUHi9WqJeKWqP24aUB4cLh6YXNlvl2HRQSqyjlD5Q6XBXir
-	zD51J6Z0jqG/6W/0OP3nZR5dLgvRx9v5Qu5ZpQ4A+tMM6a1aNsrJS4ZX+WOmZ/bkTsfj/A+ioXP
-	SL4tzDN+cdNfTxN3YknQrqjNQKesLlphKKzpCd3vArpLkg9wxUB8mxkV71jcSv6QqtlKeq66Zte
-	eOeQFu7rDiPRAIk8pCc5KSz8bpLIx5u2XSR58UjvsUHyLJ84xyStuGlQ3k+acUZNLUuqcbdSh35
-	n2qP9uzkkbIdpAWgQ91GtCmKKV2/Bxl3ORWgzm9e3Ns4eVTVcfw8HrOPxJYLoD632Q5aaYkPDHx
-	f4o3grDKxJ8BgvMozuSI0dUiqHTAuGHrDHHZoF/9Di8jXaMJ8eColDfg2yhvLOLVn0Zv8GevGBC
-	TUTKzMF/lKgP4SKq98K65J0sYiQ631hwErVMumPCL5TCKGpn7UIJh4dFzdWX3YrhEzfXvfJKZQo
-	rn2Z5jiMLgG1U5lDnu3rD7z2Iuqyn6k=
-X-Received: by 2002:a17:90b:4c4f:b0:3ac:c005:cf07 with SMTP id 98e67ed59e1d1-3b5e064ebbcmr13493818a91.42.1796743378201;
-        Tue, 08 Dec 2026 07:22:58 -0800 (PST)
-Received: from cryptic.lan ([2001:569:7077:be00:9ec1:8c50:6c3c:d1d2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f821229sm2396735a91.2.2026.12.08.07.22.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:22:57 -0800 (PST)
-From: Allen Pais <allen.lkml@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Allen Pais <allen.lkml@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Logan Gunthorpe <logang@deltatee.com>,
-	Kelvin Cao <kelvin.cao@microchip.com>,
-	Frank Li <Frank.Li@kernel.org>
-Subject: [PATCH v5 30/30] dmaengine: switchtec: use channel BH helpers
-Date: Tue,  8 Dec 2026 07:19:47 -0800
-Message-ID: <991d5e275b8924c008bd0624a768130cb322c477.1796741956.git.allen.lkml@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796741955.git.allen.lkml@gmail.com>
-References: <cover.1796741955.git.allen.lkml@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UNsWmjZZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E0541C08C97;
+	Tue,  8 Dec 2026 15:23:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3A7DD60259;
+	Tue,  8 Dec 2026 15:22:59 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A228A11EA0861;
+	Tue, 08 Dec 2026 16:22:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796743378; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=afHNj4YTqReB7y+ShCQU9SmEjTYIwiaXooxTbOam8kI=;
+	b=UNsWmjZZJM5p6aRQqaPzHur5xu/swt4dAoLhs3x6ZVVvwX4wHScOL1Q5xkXKNn5UW68zqj
+	KNQKDZS4kR427PU4Os4k7K3LkpeuQIGHvVlfFHg37gL5r5c9kI20D+Jdxhw5xhBVR/2AEw
+	9+iKQdqLxFOEink+FIrKExkhvHTUnq4zuPsSlQP9dZGVFmknw1Ifz94CBUpKDChQaRlW6W
+	2+fi3pMU93+EoSD7YDq/tedkdGrwIl3Mm1li5f9Yy23RiwItzwFr1Ypq2rZK9VPYgbekOq
+	2oHps1Al3VYv2asTJOwAE8ZN6nGfh8uzF+6qdc8ezpVHvgEabCzkn69IlQr6zw==
+From: Kory Maincent <kory.maincent@bootlin.com>
+Subject: [PATCH v4 0/3] Add support for Saef SFTO340XC panel.
+Date: Tue, 08 Dec 2026 16:22:39 +0100
+Message-Id: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,96 +62,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAMAgGGsC/23O0QrCIBSA4VcJrzP0qNvsqveICDe1CTVD11iMv
+ Xu6CKJ2+R843zkTiiY4E9F+M6FgBhed71Lw7QY1reouBjudGgEBQShIbI3qH8Gco+0942RssIY
+ ahBK1KHmF0t49GOvGxTyeUrcu9j48lxMDzdO3xkm1og0UE2wZYZrWUklZHGrv+6vrdo2/oewN8
+ GUAXzMgG7bUqqAStIV/g32MggJZNVgygNNSmczAzx/zPL8AJHDkszwBAAA=
+X-Change-ID: 20250129-feature_sfto340xc-d2b25a5b5748
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Kory Maincent <kory.maincent@bootlin.com>, luca.ceresoli@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.1-dev-17221
+X-Last-TLS-Session-Version: TLSv1.3
 
-Replace the per-channel descriptor completion tasklet with the shared
-dmaengine BH helpers. Client callbacks remain in softirq context while
-using the common scheduling and teardown mechanism.
+Add support for Saef Technology Limited SFTO340XC LCD panel.
+Add alongside the number of lanes configuration in the ili9881c driver
+as the board on my desc use the panel with only two lanes.
 
-Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Logan Gunthorpe <logang@deltatee.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
 ---
- drivers/dma/switchtec_dma.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Changes in v4:
+- Renamed the delay variable
+- Add missing '\n'
+- Link to v3: https://patch.msgid.link/20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com
 
-diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
-index a386c3a284e6e..21b281ea7cd75 100644
---- a/drivers/dma/switchtec_dma.c
-+++ b/drivers/dma/switchtec_dma.c
-@@ -133,8 +133,6 @@ struct switchtec_dma_chan {
- 	/* Serialize hardware control register access */
- 	spinlock_t hw_ctrl_lock;
- 
--	struct tasklet_struct desc_task;
--
- 	/* Serialize descriptor preparation */
- 	spinlock_t submit_lock;
- 	bool ring_active;
-@@ -584,6 +582,7 @@ static void switchtec_dma_synchronize(struct dma_chan *chan)
- 
- 	int rc;
- 
-+	dmaengine_kill_bh(chan);
- 	switchtec_dma_abort_desc(swdma_chan, 1);
- 
- 	rc = enable_channel(swdma_chan);
-@@ -820,9 +819,10 @@ static int switchtec_dma_resume(struct dma_chan *chan)
- 	return ret;
- }
- 
--static void switchtec_dma_desc_task(unsigned long data)
-+static void switchtec_dma_desc_task(struct dma_chan *chan)
- {
--	struct switchtec_dma_chan *swdma_chan = (void *)data;
-+	struct switchtec_dma_chan *swdma_chan =
-+		container_of(chan, struct switchtec_dma_chan, dma_chan);
- 
- 	switchtec_dma_cleanup_completed(swdma_chan);
- }
-@@ -832,7 +832,7 @@ static irqreturn_t switchtec_dma_isr(int irq, void *chan)
- 	struct switchtec_dma_chan *swdma_chan = chan;
- 
- 	if (swdma_chan->comp_ring_active)
--		tasklet_schedule(&swdma_chan->desc_task);
-+		dmaengine_schedule_bh(&swdma_chan->dma_chan);
- 
- 	return IRQ_HANDLED;
- }
-@@ -1060,6 +1060,7 @@ static void switchtec_dma_free_chan_resources(struct dma_chan *chan)
- 	spin_unlock_bh(&swdma_chan->complete_lock);
- 
- 	switchtec_dma_chan_stop(swdma_chan);
-+	dmaengine_kill_bh(chan);
- 	switchtec_dma_abort_desc(swdma_chan, 0);
- 	switchtec_dma_free_desc(swdma_chan);
- 
-@@ -1086,8 +1087,6 @@ static int switchtec_dma_chan_init(struct switchtec_dma_dev *swdma_dev,
- 	spin_lock_init(&swdma_chan->hw_ctrl_lock);
- 	spin_lock_init(&swdma_chan->submit_lock);
- 	spin_lock_init(&swdma_chan->complete_lock);
--	tasklet_init(&swdma_chan->desc_task, switchtec_dma_desc_task,
--		     (unsigned long)swdma_chan);
- 
- 	swdma_chan->mmio_chan_fw =
- 		swdma_dev->bar + SWITCHTEC_DMAC_CHAN_CFG_STS_OFFSET +
-@@ -1135,6 +1134,7 @@ static int switchtec_dma_chan_init(struct switchtec_dma_dev *swdma_dev,
- 	chan = &swdma_chan->dma_chan;
- 	chan->device = dma;
- 	dma_cookie_init(chan);
-+	dmaengine_init_bh(chan, switchtec_dma_desc_task);
- 
- 	list_add_tail(&chan->device_node, &dma->channels);
- 
-@@ -1157,7 +1157,7 @@ static int switchtec_dma_chan_free(struct pci_dev *pdev,
- 	spin_unlock_bh(&swdma_chan->complete_lock);
- 
- 	pci_free_irq(pdev, swdma_chan->irq, swdma_chan);
--	tasklet_kill(&swdma_chan->desc_task);
-+	dmaengine_kill_bh(&swdma_chan->dma_chan);
- 
- 	switchtec_dma_chan_stop(swdma_chan);
- 
--- 
-2.43.0
+Changes in v3:
+- Remove the patch trying to fix panel-common binding as it was not the
+  right fix.
+- Read the number of lanes from the data-lanes property of the remote
+- Link to v2: https://lore.kernel.org/r/20250424-feature_sfto340xc-v2-0-ff7da6192df2@bootlin.com
+
+Changes in v2:
+- Add new patch trying to fix panel-common binding.
+- Read the data-lanes parameter from the port endpoint and use
+  drm_of_get_data_lanes_count instead of of_property_read_u32.
+- Link to v1: https://lore.kernel.org/r/20250408-feature_sfto340xc-v1-0-f303d1b9a996@bootlin.com
+
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: luca.ceresoli@bootlin.com
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+Kory Maincent (3):
+      dt-bindings: ili9881c: Add Saef SFTO340XC support
+      drm/panel: ilitek-ili9881c: Add support for two-lane configuration
+      drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD panel
+
+ .../bindings/display/panel/ilitek,ili9881c.yaml    |   1 +
+ drivers/gpu/drm/panel/panel-ilitek-ili9881c.c      | 259 ++++++++++++++++++++-
+ 2 files changed, 256 insertions(+), 4 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20250129-feature_sfto340xc-d2b25a5b5748
+
+Best regards,
+--  
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
