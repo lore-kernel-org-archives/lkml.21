@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758063;
-	b=rdwaB/TkF+SObG6Xp7yZwXwSo1k7ugmsczY1j1nW7tavLLM7LtdrUrfF6Rdby2Y6+kqL
-	 8wtShrnEBenQrfgJjgddu/E+pzTwU/1MTy3bWRnzSw+mCqoT3WCm96PG2F2K8vtXngZeV
-	 0S9BOw/yj8FEFBXpwcZMlXrsRBDAAIutl8asdZrA0/J3Gafq5n3KbgiyNJJqaVyKPSKQQ
-	 UC2Ig1tDi7m6UuPSHuqcD1IYjAMHbWr/joUXKwz2ujgvkjj+V2bpZKyj9G92wVDJnZZQ0
-	 VuROsZ5+hCQCL6Bvh0jdyqsvolU8W5piyhcmrIghOFevqgBFKMDwC66OYefV8QOLnHA==
+	t=1796758079;
+	b=NcBJFOsI4bKEVhl0X8ALcwGkburT9X4OK4uqhg9j08PJaY4iu3f4e7y+67UO5NpwVGm3
+	 K9A9AojZkL5aSc744XWJ+PxnzoKLRfYIj3bPFHwE5mqNA9g8yO01VaPIYoCgqSfGuCt+C
+	 5JiCeYdw4WEmX8w0lVWQXwYmwDU5aUkXXVVnHRfdBXetl9aFnyzvkz8sKo8WwHwFgpPGP
+	 742YDUjyo6K8VdV4ZN2qRqx2Vyb2CTDxhQBGHFYe3HDNhgY3WbAbPyGRLj3zoTG/MLE6L
+	 YxmR/DeGdMy2BJwCKqShzsHm3qnkq2bYmUqvR7OIXJle3Xgmi9qwU7NCZ6xkOKcqzlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758063;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=R44xDMCLtb8LGta5UhBHWgiI47+W2FifxixiDSGAP2Q=;
-	b=exBUv+VQLuUyb1Fkw9AJb05zlSLKGmbh4e9he8SUfs2tBwouifm/5Ic3H3S/+qSElcBA
-	 bQG1gZxGyRr59U2xQzLP77FiiFRhQyrI8w49Pr7g8BCEaWeHrA+IZglcPvnCHjNOEq+mA
-	 WYX5yV6dkH0ddNeQz9wuwaNpFjWhzcrLrmotshX57f0Xa4YnHz4tSJ47jcoa8puyCD//c
-	 +LtsF2c+QPfQ3MjFi2Q1GQoc1Ssm1TRaQCdtWgNCGl9ItkuWcMCk3a7YQA9JO6wcS9oK5
-	 P5sTZD7KLpy3Ytv1VP+98JoEBsBvyL/qrQI5h9wAT5esFSrdlpTWwJAyr+2PMWmagkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758079;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
+	b=upFsKA8gxSMI2OymQ8Deoi3yMrwBtb1wPi/S7r+SIrJu6wbB8SyGjBrutuCuPhy3Ezsr
+	 CqL5FwSj7kK7d3GLGqiQwZNqlcW7neRLk1zrfRaAbYX+2XMbBlKDX9YcuyXgu3s9ol4ZB
+	 tzfzQdJg0HsrDGb+IaG9zjFcx6Hqh8J0asiYxxERKDSKCstrinlsjQ1eShqNWes0JG98Q
+	 MFipiRSdpvpza7tnEKJfXWmsM4j0TMckOkqLsUXXHH4rOJ+EGdMhD2dW1D0fAL7YgXl0P
+	 QJgo7zRrO9A8fODW2L2eec3uc4ufWKWgtzHCHxS4xmsivjJ786cJocf36p5pCLeiELA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Q3c3waE3;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="k1G+d1/M";
+	arc=none smtp.remote-ip=209.85.160.200
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C24B606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C24B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E07606A335
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E07606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Q3c3waE3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=R44xDMCLtb8LGta5UhBHWgiI47+W2FifxixiDSGAP2Q=; t=1796758061; x=2112118061; 
-	b=Q3c3waE3NJ0yPeaRsfq4Uh/araPUb+hwUelThvflTEYah1xDPzTk68uS6MYTcC7YSlTEPvsvg4G
-	a/Yc2Ea1d+++tsmgftekq/shEJ4jtsNeNnXJt9DdmIm+Y2/XuCQovqqBtipaVenwmg0vjz0JD0Mx6
-	+XVk6aZPnDaGm7vgpFFEu/al1Y/uLDIBf3M/mIQsMtYfMC27O6EHVh1pVlcIQPi2V7eIjWJxPYx5P
-	amMI7zMGXkEWxksWBKXV5mvU9ZqwwepERQA2526GFwC4XvuOYN+GPBuRZJ59Qyja/ZNHA4uSWhee5
-	JtXBsDF8y2bC2L3nWa7MthupjHI7slODEOCw==;
-Received: from [179.93.15.111] (helo=[192.168.15.3])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <gpiccoli@igalia.com>)
-	id 1xb0qg-00000003cKb-1KK2;
-	Tue, 08 Dec 2026 20:27:38 +0100
-Message-ID: <5c6fe68e-7514-dae8-5f18-fe566e87895c@igalia.com>
-Date: Tue, 8 Dec 2026 16:27:34 -0300
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k1G+d1/M
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55ba5fccc4aso2504231cf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:27:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796758078; x=1797362878; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
+        b=k1G+d1/MkBAKiNdQRECVeJxZX571DUZmRTGCMAF3LA4QU70VQ+Ptln6iaEBk3i5UyM
+         MhA1apF/dJF/HtNTwwP9YCkDn5/c/bhmMVyYNuHobALZFILyTI3Rc/DMazf+j+liAjel
+         HJ30ZPeKRFbmJXzN0jRz1gvGOu4vmolaHn1oXYntgmNvNjdOzHdQPuRudEYG7lXT8dXw
+         SYZDjqUk4MW+2ZEGUlIvtwS/L0fI9HYBtYR9n9bWQtDQ6JvRL2N9a2Oj4HJ79b3qg7nE
+         aGO/yQEN4lGgdC5LMt9f9ryKs8NWMt4L/YOf/KRmpwJS6C8XrF0HqmrOrs23mTH6xeAm
+         VpWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796758078; x=1797362878;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
+        b=1iHy5MVekb5BCEm1Mqu8Dxa3j4dZi0QKIq801iQrbGdc/TBnZQ3R1jQYqkBIwfTDZk
+         9J6sPeCxeA2MpxlwrL3m7ujHDQ6Taurs2ySY3WtySgFfMveULaQSGGbZhLGPcM91RxA7
+         P1qZe6eQtRXCKBl+PS57w7vfMEmeaschfawEz8iie7p2Yky+MqlNn7BpL2m790YC+Q5D
+         hs1LTo6LEZXtQC/DyM8wHpYmIgvKjrYl2bQDU7cWYGvA025+VOyFs2zcSkml2f9IfelA
+         XzU8nGXU8biSY2aEbViptkxwcWVA0KE6w4p+sqwJPULq0SmrV4f3JV5hOaFyq3z2N2V2
+         /+LQ==
+X-Forwarded-Encrypted: i=1; AL+hErEbuNOYq3uYMxv+dKY/UFhsy5gJgB6FKTiEhNKZqYJjoF9xrfhooscQfYXd56krUBWmVegZowTTIfc1af8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vX8QTHhkz4ztJaIfI86tomH7HvoWJwaeznd37/A+Zorv89DRa
+	A1pP+50OLpeXeGrsdIDd3HEkFsHEa6R0KaMMpQV2TlaAI/OyHyq5IhDIKrunBHXXSEL3Ux2MHia
+	6/E4hsUqB2w==
+X-Received: from qtbl1-n1.prod.google.com ([2002:a05:622b:81:10b0:53c:eb57:5678])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:114f:b0:535:a5f7:d588
+ with SMTP id d75a77b69052e-55e7da918eemr735601cf.66.1796758077446; Tue, 08
+ Dec 2026 11:27:57 -0800 (PST)
+Date: Tue, 08 Dec 2026 14:27:56 -0500
+In-Reply-To: <20261208151932.2667279-1-tmenninger@everpuredata.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,45 +77,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.15.1
-Subject: Re: [PATCH v2 1/1] pstore: Use match_string() helper to simplify the
- code
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
- linux-kernel@vger.kernel.org
-References: <20261119115312.1304807-1-andriy.shevchenko@linux.intel.com>
-Content-Language: en-US
-From: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-In-Reply-To: <20261119115312.1304807-1-andriy.shevchenko@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261208144734.GA1087364@shredder> <20261208151932.2667279-1-tmenninger@everpuredata.com>
+Message-ID: <willemb.22d3f02dc0ed1@google.com>
+Subject: Re: [PATCH v2 1/3] ipv6: Use the selected nexthop for source address selection
+From: Willem de Bruijn <willemb@google.com>
+To: Tim Menninger <tmenninger@everpuredata.com>, idosch@nvidia.com
+Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	horms@kernel.org, shuah@kernel.org, slingappa@everpuredata.com, 
+	rpatil@everpuredata.com, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On 19/11/2026 08:52, Andy Shevchenko wrote:
-> match_string() returns the array index of a matching string.
-> Use it instead of the open-coded implementation.
+Tim Menninger wrote:
+> Hi Ido,
 > 
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> ---
+> > I have a patchset that solves related problems with nexthop objects and
+> > it can solve this problem as a follow-up. My preference would be for you
+> > to send the RDMA patch to the RDMA tree - unless the RDMA maintainers
+> > prefer to wait - while I solve these problems in net-next (these aren't
+> > regressions, always broken).
 > 
-> v2: fixed typo (LKP)
+> That sounds good. I'll drop this patch and the selftest, and send v3
+> with only the RDMA patch, pointing at this message for the IPv6 part.
+> The selftest in 2/3 is yours to take if it's useful for the follow-up.
 
-Hi Andy, thanks for the patch!
-
-
-> [...]
-> -#include <linux/string.h>
->  #include <linux/timer.h>
->  #include <linux/slab.h>
-> +#include <linux/string_helpers.h>
-
-
-Isn't match_string() declared on string.h ? Checking 7.4-rc source, I
-see it there, instead of string_helpers.h .
-
-Other than that, LGTM.
-Cheers,
-
-
-Guilherme
+And please clearly include the target tree on that series
