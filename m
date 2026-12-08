@@ -1,73 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720658;
-	b=CQRRmJ2iPpFjsjKPb2AJnBbiaXagTrJVhpYQTrho8apZurV/rsnvFGfiUxoe99s9jRVL
-	 GKbgtW4J/tpJcPybHagAGBm0V8glNyPppI134oDVK3HDeMng4e6dUGurFvoSkZLgs3tRK
-	 vDl6neMwKrwYxbLyCNqqu6phV3LmOKF2+cAaSBtGDGlEZvw0vefXvUWfG6wt/RHfqtamK
-	 42OxdfEV5VCTsDcRfEXGAS1efdZ43XzsFhN4TX3xK6KvxoEqqgW9qLcxaIwCYx/dgvie4
-	 RBoV4ElWElYP/4pA9hW4eBlM58It65nLOa7N7NKCFPPZriVKzPWl8i8aAuuJqzZMy1A==
+	t=1796720660;
+	b=iRIZyNjMr7zQ4QhaHbFTXs1k/TbTV/hOoiWRY0mrAjnlQD1atpf4P/WinUXFcq2jnozv
+	 xUogX4i/OSGZSgChdONk/9gjLAumIdRTirJa2OJae6J95O5F9UviruOSscZJxoKOumj04
+	 vFpxpk+W74ofQ0/4ddYn4eY4N8uqUrDpgUgcpfVVvrZee/XAa0AyTgK9DE8xXol6laxpu
+	 n/W2rrk2hAcQ4ehqvUBwkdaqvZVGkBH4NE4SzRrbpXNCQCJkwBs/s7tElcGuaDMNxMQNf
+	 35BXU9R1qlGX5IzRu88VVYwm6xoBhvaduezEsFnYw5OKRBhiakOcGQb6iN8cnEWLQQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
-	b=Tui1+zHWV4EZDF2s/xw5PRYbWgxlnACvVQZ8wOFPmybAmoyhRq5UyoRRhJXO1F2RE7Rs
-	 nVjFzOFjfQnYp+ti2Yx/DwtsqjMvV0rLNP93VPNTLW6/zVt+IzCxOmQtOdPduqalGmjWi
-	 hipdffHCExSuzKIKKZIUH+/bLSIpeffsjBXtNQGB6J/QEE6FCqak/pEp2+75hxEsmyEO0
-	 KIhRaXyiBBBw7p2neVKVBLJf0tACXO+xt3W8s1SAJlkiX+HiFZjxiyw8wHZAfeo/mustF
-	 BxmeCGGYC7nBSbFtTHVD/FbFqeVDnI5+X68Reir5RXCy4IFSzZlWc7O00N3f6RRcT/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720660;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Pre-Result:X-Rspamd-Server:
+	 X-Spamd-Result:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id:X-Rspamd-Pre-Result:X-Rspamd-Action;
+	bh=sPqNJX9TLh0dDF5MAEm8MVyVcwWpc+Iewdql9d1Iv9s=;
+	b=APCqGeHBIUi0NSq0IUMjzwFRhx/ea9Osit7foOkSa4qeDbv5wBYiLZjkvhbm4xUncA0t
+	 0w6t2CPymqcs5VdOrjRkQnA2kXSPbzxa/swfC8hIbAK3EN9o5lFXT/z4TfNZZJPRiUPj+
+	 rieUupJS2y6nezT5ILFv41PEtXWs2ZHp2/yCy0gYYI6jeD6vmaGjvxwgfCpQXTW4qG0P4
+	 IZ1BLdaC6CqM2wpkHEFY0o41tlH3X4w0hPrebV3AmpGT/OeXwCE9DiODRhXCp3aMJEzDl
+	 8AxgTy9UV1oNtJk5DNdxjxldBgjxM1sq7eBpYltxrqWFehHC6bij/eVYj0l7axINRiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vylugcjn;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C70F606A338
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C70F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vylugcjn
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5101fd59e3so451811966b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:04:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796720657; x=1797325457; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
-        b=Vylugcjnu7uiOBpD2IKd7YAD1Vx+AAMpz6MJF47x9TVx9UjCAyWI4yh3L2HEdXHfsD
-         ehVaRFY8kZ2AUrWrL86/Qzw/v1yOPHtvGNw4wQvL3ypH/0UQAs/ppqF1Pn6aC4ukousY
-         G/sWbr27f2T6Z54Sr7iI468QS64+99El1uxSVNTO3F6tdHa/bAr2T3LQNxfJc4YR4wl7
-         aSd/Z8+XZaL+0XETrWGcM0dPn9DKT+YyOTsgSRD2DDyoZHUxVhApPtnC+450jy7HWl81
-         1CMdppGg0am1LRrAj+HzF+7u77p+24PtWETGuiEIGyZOvj0ZwlFkanIcenYCAlz3jaoa
-         YQoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720657; x=1797325457;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
-        b=rIlQTmHBx3bpbW+FDtF/1x4DRxCXXcQ8t+GK1YY0PmV8kEsYi3bsg6QLY1bcQ9s9c9
-         oGqxj8jLLmc+w1sQXaS2euEnJu7afk0EFHNl/sg2tlMvmAbVfZBIiUIkWsoJDTWdP8jG
-         pmDyavmSsdL2PFJ7c/Uevve9V8yPk9rnITc4umJgDu6KIymkSS5pTEBbHo5vyLteIVBB
-         hFwlhOgS6Kx1qdTwSY9JtwOhlebK0zQXRUIhu2KWlmeJtl3LZwmBoUc7AwipZ/Sfq9e1
-         Akh3ZrQNKYkihl0X9kcD8RPdTcZtdER1ZMPcY2WYwXeXEfsJEbZlJLah6K5h52t8YuAT
-         TPPA==
-X-Forwarded-Encrypted: i=1; AL+hErFuqdndznAvWxq7fKbH9on6932LLvSjxiYPJWi9ODFm4aZiEi1DiCQiGrmH4Tod5xwnxftP+vtd1pKUGvQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9nymW71xPFNMNt/UxROKAGdJRm0PHrso04q1PmXXkYxUs2RPIs
-	U110ngxRI82NOFkMVvM2eb+GC1IssfDegr0I5hSIw1jcckDFTp8hacl4PC4EBxHQo7kBfJMGs8Z
-	iEmiWAzg8bWJINpEdLQ==
-X-Received: from wrpt7.prod.google.com ([2002:adf:f607:0:b0:48d:f22e:ef1f])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:c4a:b0:c52:7015:5e88 with SMTP id a640c23a62f3a-c52701563b2mr513986466b.33.1796720656596;
- Tue, 08 Dec 2026 01:04:16 -0800 (PST)
-Date: Tue, 08 Dec 2026 09:04:07 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7AB606A693
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:04:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D7AB606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 758A9202F8;
+	Tue,  8 Dec 2026 09:04:18 +0000 (UTC)
+Authentication-Results: smtp-out2.suse.de;
+	none
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 144171339F;
+	Tue,  8 Dec 2026 09:04:18 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id eFQmOBHIF2u8SQAAD6G6ig
+	(envelope-from <jgross@suse.com>); Tue, 08 Dec 2026 09:04:18 +0000
+From: Juergen Gross <jgross@suse.com>
+To: linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Cc: m.v.b@runbox.com,
+	Juergen Gross <jgross@suse.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>
+Subject: [PATCH 2/2] mm: Don't over-/underflow lazy mmu mode counters
+Date: Tue,  8 Dec 2026 10:03:42 +0100
+Message-ID: <20261208090342.2546852-3-jgross@suse.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261208090342.2546852-1-jgross@suse.com>
+References: <20261208090342.2546852-1-jgross@suse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,112 +74,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAbIF2sC/x3MQQqEMAxG4atI1gZsUalzFXHRxl8NgiMNyIB49
- ykuv8V7NxmywuhT3ZRxqen3KHB1RbLFYwXrXEy+8b3zTeAZV4ZxFIEZywbZue1C8IO4FFKiUp4 Zi/7e6zg9zx/pZ4DsZQAAAA==
-X-Change-Id: 20261208-devres-access-check-458829c1b8bb
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3067; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=TpVXJPRiu4DvztbkRWS49cxw8jCjwChgcSEkrPydal4=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrF8gKRUokY+BvSdz4yIO5NGTu5AYF7pC9LP99x
- 1ROEV6MCMGJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxfICgAKCRAEWL7uWMY5
- RujeD/4+ObUzdrUiQCEA74bl18VRLR1S1bczhEZcuGAjzX7grq6WGSclcNhEAcIekWsFfxRV3H/
- dqzr9feHionCVHoQcM+iOmbQ1NReiSWPvXyFcwM10cAVPsd+kUouF4suDlAbI8E7QmUMkVyLaXa
- u0ErDatttqVz3JqwNIYtXyephLVmACDjKIDDGyKoRE1vKD3v6IrdBOIq5Z1T+JMDcg1phCTMMFB
- R6szHkGaZKzexHAAkRuzRMMVDGHjr6wFKwfpinlnmEzYrw9xxzVHiT60V1kHb4ey33RFHfqMAHO
- ZyUZskJsl+5eDJ+Zfem4Tdj4Tpd9hmF8rr0e0jQ7qL1LmZcmNioS0K7ZYuKf8mkC99NZzU/BRnZ
- fxtMKBNHR+1Ry+2Gnf/SyJHPe9UU5nQRmoVXd+eSp4DN5ZccnMWMZTpv6IS7/S7jl7Y8ebKy155
- KSxITdeZrG1IwIu92jMaC8o9lJARjV/tLBn2b2bOEGE7Lb992Z8OPMikxGljabu9nLciz/4f42c
- 6v6GD3fbPSGexl/sSwv1ffvC3poSESX04KobGl9yvOFYxzKkGDM/QGuFn0m00Mri3UL8vs0InWd
- nCm3+TnujYpsvegpjC9hriUQjXTg+cN9ASBkI9Z/4rww1S2RSVrhFKES5CFBsrsA0Mne9vmm3+N 75ka6mjYycBBlNw==
-X-Mailer: b4 0.14.3
-Message-ID: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
-Subject: [PATCH] rust: devres: check that data is still valid in Devres::access()
-From: Alice Ryhl <aliceryhl@google.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, Christian Schrefl <chrisi.schrefl@gmail.com>, 
-	driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Alice Ryhl <aliceryhl@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-4.00 / 50.00];
+	REPLY(-4.00)[]
+X-Spam-Flag: NO
+X-Spam-Score: -4.00
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 758A9202F8
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
+X-Rspamd-Action: no action
 
-Devres::access() currently assumes that presenting a bound reference to
-the same device guarantees the encapsulated data has not been revoked.
-However, if the device is unbound (or probe fails) and later re-bound
-while the Devres instance is still alive, the device pointer matches
-even though the data has already been revoked, resulting in a
-use-after-free. Thus, check that the underlying Revocable is still
-available and return EINVAL if it has been revoked.
+Avoid an over- or underflow of a lazy mmu mode counter (enable_count
+or pause_count).
 
-Cc: stable@vger.kernel.org
-Fixes: f301cb978c06 ("rust: devres: implement Devres::access()")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Juergen Gross <jgross@suse.com>
 ---
- rust/kernel/devres.rs    | 11 ++++++-----
- rust/kernel/revocable.rs |  5 +++++
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ include/linux/pgtable.h | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/rust/kernel/devres.rs b/rust/kernel/devres.rs
-index d2924aaae008..691394fda8f4 100644
---- a/rust/kernel/devres.rs
-+++ b/rust/kernel/devres.rs
-@@ -309,7 +309,7 @@ pub fn device(&self) -> &Device {
-     /// # Errors
-     ///
-     /// An error is returned if `dev` does not match the same [`Device`] this [`Devres`] instance
--    /// has been created with.
-+    /// has been created with, or if the encapsulated data has already been revoked.
-     ///
-     /// # Examples
-     ///
-@@ -335,13 +335,14 @@ pub fn device(&self) -> &Device {
-     /// }
-     /// ```
-     pub fn access<'a>(&'a self, dev: &'a Device<Bound>) -> Result<&'a T> {
--        if self.dev.as_raw() != dev.as_raw() {
-+        if self.dev.as_raw() != dev.as_raw() || !self.data().is_available() {
-             return Err(EINVAL);
-         }
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index 66d369870a74..a18ba5b961a7 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -266,9 +266,9 @@ static inline void lazy_mmu_mode_enable(void)
+ 	if (in_interrupt() || state->pause_count > 0)
+ 		return;
  
--        // SAFETY: `dev` being the same device as the device this `Devres` has been created for
--        // proves that `self.data` hasn't been revoked and is guaranteed to not be revoked as long
--        // as `dev` lives; `dev` lives at least as long as `self`.
-+        // SAFETY: `dev` matches `self.dev`, so `&'a Device<Bound>` prevents `self.dev` from
-+        // unbinding for `'a`, and `&'a self` prevents `Devres::drop()` for `'a`. Thus, no
-+        // revocation can occur between the `.is_available()` check and the end of `'a`, so
-+        // `self.data()` has not been revoked and will remain available for `'a`.
-         Ok(unsafe { self.data().access() })
-     }
+-	VM_WARN_ON_ONCE(state->enable_count == U8_MAX);
+-
+-	if (state->enable_count++ == 0)
++	if (state->enable_count == U8_MAX)
++		VM_WARN_ON(1);
++	else if (state->enable_count++ == 0)
+ 		arch_enter_lazy_mmu_mode();
+ }
  
-diff --git a/rust/kernel/revocable.rs b/rust/kernel/revocable.rs
-index 0e55e2a0fb37..bc754ab3fc38 100644
---- a/rust/kernel/revocable.rs
-+++ b/rust/kernel/revocable.rs
-@@ -150,6 +150,11 @@ pub fn try_access_with<R, F: FnOnce(&T) -> R>(&self, f: F) -> Option<R> {
-         self.try_access().map(|t| f(&*t))
-     }
+@@ -294,7 +294,7 @@ static inline void lazy_mmu_mode_disable(void)
  
-+    /// Returns whether the wrapped object is still available (i.e., has not been revoked).
-+    pub(crate) fn is_available(&self) -> bool {
-+        self.is_available.load(Relaxed)
-+    }
-+
-     /// Directly access the revocable wrapped object.
-     ///
-     /// # Safety
-
----
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-change-id: 20261208-devres-access-check-458829c1b8bb
-
-Best regards,
+ 	VM_WARN_ON_ONCE(state->enable_count == 0);
+ 
+-	if (--state->enable_count == 0)
++	if (state->enable_count && --state->enable_count == 0)
+ 		arch_leave_lazy_mmu_mode();
+ 	else /* Exiting a nested section */
+ 		arch_flush_lazy_mmu_mode();
+@@ -317,9 +317,9 @@ static inline void __task_lazy_mmu_mode_pause(struct task_struct *tsk)
+ {
+ 	struct lazy_mmu_state *state = &tsk->lazy_mmu_state;
+ 
+-	VM_WARN_ON_ONCE(state->pause_count == U8_MAX);
+-
+-	if (state->pause_count++ == 0 && state->enable_count > 0)
++	if (state->pause_count == U8_MAX)
++		VM_WARN_ON(1);
++	else if (state->pause_count++ == 0 && state->enable_count > 0)
+ 		arch_leave_lazy_mmu_mode();
+ }
+ 
+@@ -362,7 +362,8 @@ static inline void __task_lazy_mmu_mode_resume(struct task_struct *tsk)
+ 
+ 	VM_WARN_ON_ONCE(state->pause_count == 0);
+ 
+-	if (--state->pause_count == 0 && state->enable_count > 0)
++	if (state->pause_count &&
++	    --state->pause_count == 0 && state->enable_count > 0)
+ 		arch_enter_lazy_mmu_mode();
+ }
+ 
 -- 
-Alice Ryhl <aliceryhl@google.com>
+2.56.0
 
