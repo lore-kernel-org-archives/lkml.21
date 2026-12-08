@@ -1,76 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.249
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693174;
-	b=F6DKJ+KFsfE0M7HUE6J832165vffAiZSgu6wE2mxoKaxGKFEP5Tc1JzmW0voGnv3HLRX
-	 I4cFOf1HTqpNXsuEo69aGTi0XJpWYlNUpmRV0WaT40QNrEPcLdXy1SwhGzqPM5VSAqBis
-	 uEYdL+64DMWNxcXpLbpNNpjOneClf6HrbfdIg16gVQY2SaAlDANtUGTTXYLq1K+A3xOZ9
-	 zGAZT0CT/n7Njd4NAkYxbROfoyJdRlxC7X38ERnlIkz+FoEZ6EyINj+OoU4+VPKC0kt+Q
-	 yqc0dRAodAqkcrKHZ1DPXFxahri8NY95zJcgAjI6KswC6Y/KQ8p+6mIrMr8b3zmGtmg==
+	t=1796693280;
+	b=sB49rnZTZuamOqZ+93vhDH5GKFvZgd9/6Qn4eGhoR7l5EH0BKCcM9jrlZaaKpsga9ZzP
+	 RpsQb31YStL0LbobKeJDdx2sYCrwZ16bgUExn+dmUZXxwUAHx6LKipiLdrxtm9CRiGZ/U
+	 e0J372jPSMfsz9elzjKGhy0SQafoCjv7MA/71NW9z5CS1itan0grPaqINELysJgBCQMul
+	 7fZIcy8PGbFt8kcl4Xv4nFutUNaPvmoYmQUJMwGr6vvIFyuILQery8MTV5OHK1Y2xqOLi
+	 rFTtbpvJOqU021N3gnMJ4g5qT/v4T3DWt/YCBLSRmLGd3/WQ+uBTrjFWRW+8DkWeEEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693174;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=b2ASDLUMoOtFOmFYh4WNgTaYEqP4UUXAUHVAiUhFP+0=;
-	b=QYM3BK/sb2TgSFQGDIEUvE/ktha/cV7ee9YCidIK8nhUbjAVy/fu8eqZXQ0bFnUV5tqJ
-	 vzHUE16rs8o/PovERtCoGfwBm9XLD8RhrKGFkzhGjxePlzlD75cC1wpw1BksP1L+crqRJ
-	 LbBDQhSAxjkjqbHmOYAbJ8Fjau/vTGBAJiCo/XC6H2R1q1xjL4DLWrqfwEc5Y/F67/lu4
-	 kjsBm04c6n9a+wQ7HFk2MWT5g7NzOZ5pVb60YI5JGaDKOIzmRHS3C7Krvpk1doqLWFNIR
-	 nYXBm8Blw4kE7qUbP1F+O41Jd1SqfGkfLD4lEcrwyrfUoRcKEtMTKJJw4buXtzsE1gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693280;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=0cH1965mAr+GZhaPwxBSOhM2V+z+w1kNVzLBWOtLVMc=;
+	b=a7Wu04J1ahoWJ2ghBHrLI90qy4GJoMTD6XdUMkfEGc3POkGYuIxSQDZV83QbSF6/zG2p
+	 D+sPidHugjU4T1UtAK0U4JECAeoaP2FcWxo9ruaaRzD6tczaKp1HkEilFnp0FFQ8A4Ou+
+	 TOtGPr/yY6XxJf5Fmb4F60WT+Y8EN+XfNeEd7x/g2UjKqmF/xtD9NgEZtQ3KeBcSFj56l
+	 8RX0PHnZU9xcgdyKhqanprwl4C53iSk6UNFTs55zNOAQinNkRNdCXwTTlW2HKFZuEgUm7
+	 fsTFJUMW/908aVbB7QapMH0ie+qMym9SN33zJ5qXouXGAjSNxGtmA6yja2WCastJGUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T4fV2+0g;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tuAFSJYr;
+	arc=none smtp.remote-ip=95.215.58.249
+Received: from mta1.migadu.com (out-249.mta1.migadu.com [95.215.58.249])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A57606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A57606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33E9606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33E9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T4fV2+0g
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796693173; x=1828229173;
-  h=date:from:to:cc:subject:message-id;
-  bh=b2ASDLUMoOtFOmFYh4WNgTaYEqP4UUXAUHVAiUhFP+0=;
-  b=T4fV2+0g0HXuzyZ2FzKomYRgtMPBuAQDMBYIfbK+8slwEXHnsgtxS5T2
-   EZauwei8cca+N0uEwjZQ35V1er68fecMjhFvhabmqxba0CEB+aPbCNbep
-   xJeCa+2ofmadbifoAOEnkiLwG1g1MY6DrTZ44sXQtrJtRIY06a0iQrVhn
-   EBZoOISWUgYbJDToMq6Ig6yE4NSPoZ6bBEZyos8DOkSnJyMRjfYsUGVpU
-   /1rBIYdP78qs87Ca19QUPotjgs2Xo4rKGOKmyQA2aFWWN3baPIA3Nuq6J
-   XWDUDqzxSybXYrgaTuEPGRLQoE+oZwS24mT/g70bahGLXl1GMJIxqV8+V
-   w==;
-X-CSE-ConnectionGUID: eX0GevkRRpu/PUfGz6klOA==
-X-CSE-MsgGUID: QDHTjLamSYO/kLunkeE9vg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5547975"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5547975"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 17:26:13 -0800
-X-CSE-ConnectionGUID: jjCS1M8USK6nb9uWeEaxCQ==
-X-CSE-MsgGUID: LJJalpKTTA+arkItNCihhg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14879176"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 07 Dec 2026 17:26:12 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xajy5-00000001qtN-2vK3;
-	Tue, 08 Dec 2026 01:26:09 +0000
-Date: Tue, 08 Dec 2026 09:25:40 +0800
-From: kernel test robot <lkp@intel.com>
-To: "x86-ml" <x86@kernel.org>
-Cc: linux-kernel@vger.kernel.org
-Subject: [tip:x86:bugs] BUILD SUCCESS
- e4e26d3aaf03b361447cefa1cf4ef0bb08fffdf8
-Message-ID: <20261208092540.SXBi4655-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tuAFSJYr
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GSNvBqt6Uj5q5IFLJInIMezJaE6Tt7CkDr0IAeB8qrM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796693277; v=1; x=1797298077;
+ b=tuAFSJYrD6I7QnoN2rWpAyYc0mnxGtlH2NBDbQdKhEIU9AZKntwYWzZ1ZURa2zHAaOu3kNiw
+ FJzF2N8Ilgb79M8O9djU3GbHD783G1171jqvSdKyuUqv1p32gusY9bcwtNOUZhkxZsgcwjkviEX
+ gbtYgEGnWtBOmI+u2UG9C1gs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b565806476eb4211;
+	Tue, 08 Dec 2026 01:27:57 +0000
+X-Mizu-Trace-ID: b565806476eb4211
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,103 +55,219 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 01:27:55 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: "Zqiang" <qiang.zhang@linux.dev>
+Message-ID: <d672ccf1b72ce44a74cf689fc2db9f08166b55f8@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH 03/17] srcu: Try idle expedited GPs in the caller
+To: paulmck@kernel.org, "Kunwu Chan" <kunwu.chan@gmail.com>
+Cc: rcu@vger.kernel.org, dwmw2@infradead.org, jiangshanlai@gmail.com,
+ josh@joshtriplett.org, work@onurozkan.dev, rostedt@goodmis.org,
+ mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org,
+ frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org,
+ urezki@gmail.com, puranjay@kernel.org, shuah@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+In-Reply-To: <3586a02b-90b6-4327-a7a1-b570e4b9bf99@paulmck-laptop>
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+ <20261201161815.1637481-4-kunwu.chan@gmail.com>
+ <3586a02b-90b6-4327-a7a1-b570e4b9bf99@paulmck-laptop>
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git x86/bugs
-branch HEAD: e4e26d3aaf03b361447cefa1cf4ef0bb08fffdf8  x86/cpu: Mark CPUs with BTB context tagging as not affected by VMSCAPE
+>=20
+>=20On Wed, Dec 02, 2026 at 12:18:01AM +0800, Kunwu Chan wrote:
+>=20
+>=20>=20
+>=20> Avoid the completion callback round trip for expedited GPs that can
+> >  finish in the caller. If the cookie is already complete after taking
+> >  the locks, return. When starting a GP, scan each retired rank once
+> >  and use normal GP completion. The fastpath preserves the guarantee
+> >  that a cookie obtained before synchronize_srcu_expedited() polls
+> >  complete after it returns.
+> >=20=20
+>=20>  Disable preemption before taking either mutex. On a scan miss, que=
+ue
+> >  irq_work before unlocking because the fallback callback may need a
+> >  later GP.
+> >=20=20
+>=20>  Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+> >=20
+>=20This generally looks good, but could you please take a look at Sashik=
+o's
+> feedback for this patch?
+>=20
+>=20https://sashiko.dev/#/patchset/20261201161815.1637481-1-kunwu.chan%40=
+gmail.com
+>=20
+>=20 Thanx, Paul
+>=20
+>=20>=20
+>=20> ---
+> >  kernel/rcu/srcutree.c | 113 ++++++++++++++++++++++++++++++++++++++++=
++-
+> >  1 file changed, 112 insertions(+), 1 deletion(-)
+> >=20=20
+>=20>  diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
+> >  index 16b1a6b677e1..d7773825e814 100644
+> >  --- a/kernel/rcu/srcutree.c
+> >  +++ b/kernel/rcu/srcutree.c
+> >  @@ -588,6 +588,25 @@ static unsigned long srcu_readers_unlock_idx(st=
+ruct srcu_struct *ssp, int idx, u
+> >  return sum;
+> >  }
+> >=20=20
+>=20>  +/*
+> >  + * Check the inactive rank once under srcu_gp_mutex. Retirement lim=
+its
+> >  + * late increments for the wrap bound in srcu_readers_active_idx_ch=
+eck().
+> >  + * Reject SLOWGP even without PROVE_RCU.
+> >  + */
+> >  +static bool srcu_readers_inactive_check(struct srcu_struct *ssp)
+> >  +{
+> >  + int idx =3D !(ssp->srcu_ctrp - &ssp->sda->srcu_ctrs[0]);
+> >  + unsigned long rdm;
+> >  + unsigned long unlocks;
+> >  +
+> >  + lockdep_assert_held(&ssp->srcu_sup->srcu_gp_mutex);
+> >  + unlocks =3D srcu_readers_unlock_idx(ssp, idx, &rdm);
+> >  + if (rdm & SRCU_READ_FLAVOR_SLOWGP)
+> >  + return false;
+> >  + smp_mb(); /* A, pairs with the readers' B and C. */
+> >  + return srcu_readers_lock_idx(ssp, idx, false, unlocks);
+> >  +}
+> >  +
+> >  /*
+> >  * Return true if the number of pre-existing readers is determined to
+> >  * be zero.
+> >  @@ -1693,8 +1712,96 @@ void call_srcu(struct srcu_struct *ssp, struc=
+t rcu_head *rhp,
+> >  EXPORT_SYMBOL_GPL(call_srcu);
+> >=20=20
+>=20>  /*
+> >  - * Helper function for synchronize_srcu() and synchronize_srcu_expe=
+dited().
+> >  + * Try one reader-free GP without waiting for mutexes or readers.
+> >  + * Take both mutexes before GP start to exclude an older callback t=
+ail.
+> >  + * Disable preemption across both mutexes to keep the GP moving.
+> >  */
+> >  +static bool srcu_expedited_fastpath(struct srcu_struct *ssp)
+> >  +{
+> >  + unsigned long cookie, flags;
+> >  + int cpu;
+> >  + int ss_state;
+> >  + struct srcu_usage *sup =3D ssp->srcu_sup;
+> >  +
+> >  + if (!srcu_init_done || rcu_scheduler_active !=3D RCU_SCHEDULER_RUN=
+NING ||
+> >  + (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP))
+> >  + return false;
+> >  +
+> >  + /* Pending callbacks are a hint to use the worker. */
+> >  + for_each_possible_cpu(cpu)
+> >  + if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cblist))
+> >  + return false;
+> >  +
+> >  + /* Reader hint. Ordered scans follow GP start. */
+> >  + if (srcu_readers_active(ssp))
+> >  + return false;
+> >  + cookie =3D get_state_synchronize_srcu(ssp);
+> >  +
+> >  + preempt_disable();
+> >  + if (!mutex_trylock(&sup->srcu_gp_mutex))
+> >  + goto out_preempt;
+> >  + if (!mutex_trylock(&sup->srcu_cb_mutex))
+> >  + goto out_gp;
+> >  + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> >  + if (poll_state_synchronize_srcu(ssp, cookie)) {
+> >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> >  + mutex_unlock(&sup->srcu_cb_mutex);
+> >  + mutex_unlock(&sup->srcu_gp_mutex);
+> >  + preempt_enable();
+> >  + return true;
+> >  + }
+> >  +
+> >  + ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* See init_=
+srcu_struct_nodes(). */
+> >  + /* Keep per-CPU sequence maintenance in the normal driver. */
+> >  + if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) !=3D SRCU_STATE_IDL=
+E ||
+> >  + ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
+> >  + !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
+> >  + (ss_state !=3D SRCU_SIZE_SMALL && ss_state !=3D SRCU_SIZE_BIG)) {
+> >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> >  + goto out_cb;
+> >  + }
+> >  +
+> >  + smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See srcu_f=
+unnel_gp_start(). */
+> >  + WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
+> >  + srcu_gp_start(ssp);
+> >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> >  +
+> >  + /* Match the scan and flip order in srcu_advance_state(). */
+> >  + if (!srcu_readers_inactive_check(ssp))
+> >  + goto out_reschedule;
+> >  +
+> >  + srcu_flip(ssp);
+> >  + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> >  + rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
+> >  + sup->srcu_n_exp_nodelay =3D 0;
+> >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> >  +
+> >  + if (!srcu_readers_inactive_check(ssp))
+> >  + goto out_reschedule;
+> >  +
+> >  + /*
+> >  + * Contention can set ALLOC during a SMALL GP. Both states queue
+> >  + * callbacks on the boot CPU. Leave allocation to the worker.
+> >  + */
+> >  + __srcu_gp_end(ssp, false, ss_state);
+> >  + preempt_enable();
+> >  + return poll_state_synchronize_srcu(ssp, cookie);
+> >  +
+> >  +out_reschedule:
+> >  + /*
+> >  + * Hand off this GP before unlocking. The caller's callback
+> >  + * may need another GP.
+> >  + */
+> >  + irq_work_queue(&sup->irq_work);
+> >  +out_cb:
+> >  + mutex_unlock(&sup->srcu_cb_mutex);
+> >  +out_gp:
+> >  + mutex_unlock(&sup->srcu_gp_mutex);
+> >  +out_preempt:
+> >  + preempt_enable();
+> >  + return false;
+> >  +}
 
-elapsed time: 946m
+If srcu_expedited_fastpath return false due to srcu_readers_inactive_chec=
+k()
+return false, the synchronize_srcu() need wait for at least two SRCU GP.
 
-configs tested: 83
-configs skipped: 82
+Thanks
+Zqiang
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
-
-tested configs:
-alpha                              allnoconfig    gcc-16.2.0
-alpha                             allyesconfig    gcc-16.2.0
-arc                                allnoconfig    gcc-16.2.0
-arc                               allyesconfig    clang-24
-arm                                allnoconfig    gcc-16.2.0
-arm64                             allmodconfig    clang-24
-arm64                              allnoconfig    gcc-16.2.0
-csky                              allmodconfig    gcc-16.2.0
-csky                               allnoconfig    gcc-16.2.0
-hexagon                           allmodconfig    gcc-16.2.0
-hexagon                            allnoconfig    gcc-16.2.0
-i386                              allmodconfig    clang-22
-i386                               allnoconfig    gcc-16.2.0
-i386                              allyesconfig    clang-22
-i386                  randconfig-1000-20261207    gcc-14
-i386                  randconfig-1001-20261207    gcc-14
-i386                  randconfig-1002-20261207    gcc-14
-i386                  randconfig-1003-20261207    gcc-14
-i386                  randconfig-1004-20261207    gcc-14
-i386                  randconfig-1005-20261207    gcc-14
-i386                  randconfig-1006-20261207    gcc-14
-loongarch                         allmodconfig    clang-24
-loongarch                          allnoconfig    gcc-16.2.0
-m68k                              allmodconfig    gcc-16.2.0
-m68k                               allnoconfig    gcc-16.2.0
-microblaze                         allnoconfig    gcc-16.2.0
-microblaze                        allyesconfig    gcc-16.2.0
-mips                              allmodconfig    gcc-16.2.0
-mips                               allnoconfig    gcc-16.2.0
-mips                              allyesconfig    gcc-16.2.0
-nios2                             allmodconfig    clang-20
-nios2                              allnoconfig    clang-24
-openrisc                          allmodconfig    clang-20
-openrisc                           allnoconfig    clang-24
-parisc                            allmodconfig    gcc-16.2.0
-parisc                             allnoconfig    clang-24
-parisc                            allyesconfig    clang-17
-powerpc                           allmodconfig    gcc-16.2.0
-powerpc                            allnoconfig    clang-24
-riscv                             allmodconfig    clang-24
-riscv                              allnoconfig    clang-24
-s390                              allmodconfig    clang-17
-s390                               allnoconfig    clang-24
-s390                              allyesconfig    gcc-16.2.0
-sh                                allmodconfig    gcc-16.2.0
-sh                                 allnoconfig    clang-24
-sh                                allyesconfig    clang-17
-sparc                              allnoconfig    clang-24
-sparc                 randconfig-1000-20261207    clang-17
-sparc                 randconfig-1001-20261207    clang-17
-sparc64                           allmodconfig    clang-20
-sparc64               randconfig-1000-20261207    clang-17
-sparc64               randconfig-1001-20261207    clang-17
-um                                allmodconfig    clang-17
-um                                 allnoconfig    clang-24
-um                                allyesconfig    gcc-16.2.0
-um                    randconfig-1000-20261207    clang-17
-um                    randconfig-1001-20261207    clang-17
-x86_64                             allnoconfig    clang-24
-x86_64      buildonly-randconfig-1000-20261207    clang-22
-x86_64      buildonly-randconfig-1000-20261208    gcc-14
-x86_64      buildonly-randconfig-1001-20261207    clang-22
-x86_64      buildonly-randconfig-1001-20261208    gcc-14
-x86_64      buildonly-randconfig-1002-20261207    clang-22
-x86_64      buildonly-randconfig-1002-20261208    gcc-14
-x86_64      buildonly-randconfig-1003-20261207    clang-22
-x86_64      buildonly-randconfig-1003-20261208    gcc-14
-x86_64      buildonly-randconfig-1004-20261207    clang-22
-x86_64      buildonly-randconfig-1004-20261208    gcc-14
-x86_64      buildonly-randconfig-1005-20261207    clang-22
-x86_64      buildonly-randconfig-1005-20261208    gcc-14
-x86_64                                   kexec    clang-22
-x86_64                                rhel-9.4    clang-22
-x86_64                            rhel-9.4-bpf    gcc-14
-x86_64                           rhel-9.4-func    clang-22
-x86_64                     rhel-9.4-kselftests    clang-22
-x86_64                          rhel-9.4-kunit    gcc-14
-x86_64                            rhel-9.4-ltp    gcc-14
-x86_64                           rhel-9.4-rust    clang-22
-xtensa                             allnoconfig    clang-24
-xtensa                            allyesconfig    clang-20
-xtensa                randconfig-1000-20261207    clang-17
-xtensa                randconfig-1001-20261207    clang-17
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> >  +
+> >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm=
+)
+> >  {
+> >  struct rcu_synchronize rcu;
+> >  @@ -1716,6 +1823,10 @@ static void __synchronize_srcu(struct srcu_st=
+ruct *ssp, bool do_norm)
+> >  }
+> >  might_sleep();
+> >  check_init_srcu_struct(ssp, false);
+> >  +
+> >  + if (!do_norm && srcu_expedited_fastpath(ssp))
+> >  + return;
+> >  +
+> >  init_completion(&rcu.completion);
+> >  init_rcu_head_on_stack(&rcu.head);
+> >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
+> >  --=20
+>=20>  2.43.0
+> >
+>
