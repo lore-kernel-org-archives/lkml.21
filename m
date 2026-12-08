@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796746716;
-	b=s7xWuYEuzpqP3MCp3m/oXl/N0D0+fKc5Tdo/FCGOk9OoEfFK/CPLLgyIeTz/ydXMK5Q0
-	 5G9Ljcxhc1U9dnz/O1jlDoyMMoIsbF5gZUWItOC0vq0xO+XxbQol2/168bTMfkKA4ZZVj
-	 xMT0nHBxS6/185b8UOE71QCJk4sqGUUz8GmPYMYzpi0BMXHJtPw6BGQooRQWvKIXIstr5
-	 7AU1MbwX4wbNyYw7UZkakJHaG2dUc+Umm+QBysBjJn+enyt1nHsYJrEtS8PkmewORuZVh
-	 QT3swEjS1loYj9WxgBLWEdVGxV0aiBaZOJFvFLTdNOPejUb545155iTWXQDp9X81EFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746716;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=q79Dod8dkSBKVwyhRUTVyWGHtLgS5QkTeIl10J+iIgI=;
-	b=u0tQsaNRTN2LMdqeHSO/o/nLSdIhH2H4Ng5zSs7JMQszwt9ZpYYsuQqK15JNiZzMFMQ1
-	 0WDs9pbhEbQVUOLnv56ZUgFLBQ4r0+b2Qx9kP1ZHKIMw0WnHnvS76U8V1YJoIXC7W8iOF
-	 +3NwrAEtIbjE08wmeVE0i0TIyvG1QIgM9kHs+xBBJjbaP5/T+2xUSMfasgWiyZRYpJs8H
-	 eoq5KXszBcPSSoxDaPgU15nZFSWrux82IJgJ94Y9Y/eHmDyEI1qKjGsH1BVdYlNIU5O3J
-	 fTNRcnAKZ399p69mklcKcf4ZtbUrG82CJkZbhRgWhO2IWjHdD9yLH23wV0+XTvzqA2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2LNB+ru;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796746738;
+	b=0iYTIn3Ensr7ZD0mp+g0uU221SS3W5AV5F3UBkx6KuNkF6KBvUtRmnfbsymmz0NOd79Y
+	 QGmUjRKRbanXFnyIyMV3+yvoRPrFDxMrkxIK9ThBR35SOewJP2ofYUYPdlipJDM4BYp0Q
+	 lJwzLE9n+/UM3GEpBCpPZl5RpRpwB1m4m7ZPc6HCcpfzHjBATSO6XEIPZwb59cpYIApvU
+	 rxpKmTSZ47X52Na5DrxUzpSdzv3Cf/RcVSYUblgm+PMWjF9GDep0F/IS9JOI+e1xeBySg
+	 qMDtWIJs6qauCzSO3vi4uNUOcJTWnDuE7HSfAbSmmk3YNXZvY5UqhtKweIMqIkJEq6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746738;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=wVvIIQzYQd6SzGpkUfxbYczsgFb0TLSnNydGnQfyZXk=;
+	b=PYFgHi3/lLLtHlUrgmCADWzbBWgNfg/KgmMLJarfkaWRguRkVJ7sR5jaaWXXVzUHRwZl
+	 ca5DAT6nYc8YOblQFGKj0Bn4KlIAEuxLfsGCGkfoHU/V7zxQm1j+4wdfyt43l/V6a86rG
+	 0qAinYmrNZl2D04f5bxGSzIxbOGqoPguwZlA/lUWPqZWWaT1+iSnS/6RpgY8uVD1JBJcU
+	 AXRal+Hs5q7ZO0/HDXx6Gkgf00zklCe28xskXp51n3qdl4/3z5J47+0mwuIBW9zatw2D9
+	 2azdw4URKsJWxLbiT5Y/DSm4IPVl93IFdcNVku2u6tQdQEXiIQpvwwgFQrgfc4zZCVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IMqI7EBI;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55983606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:18:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55983606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D05606A330;
+	Tue,  8 Dec 2026 16:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23D05606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2LNB+ru
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b5e346b658so150017b3.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:18:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796746714; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jd9B3R6GRvWiCcwvzsfyVyYTxhEEUKpzSbIycvlRBrDJ7oVo48nFm1ORy0DnVqgTqL
-         QpaXNtiyuxdxVOqoIYU7cwLzD+qu2AGLC5ah5LB5E/Hn8U+N1Ocnn57+sBI0S5pMONJb
-         y1M4p8VyWmWCkDxiRbNjiEemN4fDVBdiJyD5IEZJ7gAHqtmXlEoIor8xRK4sfUM+vNVn
-         u1HF5sLy/U4EeH/4or6E1el4hyyPrB3v07MFl5E7r0e6EGtfYheOPmSfLXHPmQrqbo1G
-         hKEF8UrCUj6l4+l8IdjigCvN+Avi5/Lx0juzR/lUHIkC0jwjdImE4FaAG9HoqeWVC6Mv
-         X6BA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=q79Dod8dkSBKVwyhRUTVyWGHtLgS5QkTeIl10J+iIgI=;
-        fh=yWOxurv8rdoRsZI6DONneQzt1z+Ydz1qhnX6xApYtKs=;
-        b=K0gGD30v3Zq7Zl1PoxldM7ZZ+f89jxJV/rWLp0LMMS0PgCacJoBIFQql7NFDPhM+S0
-         p6ztz6unUhHLQRA7NLd2KUg7/m1Gw/aU4AJEl/VK3rPrjPqs3pHLSL+KNzA7r58Nmm1e
-         mGfnOSPPpDUZW4y4mTWDLktIY2fVC224aj67YK9SHPMdFfvrDhpM7u5HKGqrj6NPxnZP
-         fAbsOWFeaGhKwdGB0KMolhDsb8HnwizJBPDfaB5U2jRyMWY1aO7MubX/CEe5PR92ZgZ3
-         PvnClF+fPaX5gIufpHHum6ApFze46UDlMUHpLFCRKeXrRZRRipwIxOSrNG1qXMeEBJrQ
-         eUZQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IMqI7EBI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796746714; x=1797351514; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q79Dod8dkSBKVwyhRUTVyWGHtLgS5QkTeIl10J+iIgI=;
-        b=Z2LNB+ruvA7gvo8KK32QFvcwwGeXInEqk8Xx/V/BbiWs5HPCsIWCnqoAB7dSYOekWF
-         oeSf81olfTxeJ/uED16PuINXiIUCxJSKsf3tlEw1hdyd+oC6hKByhJY36YtReKfqynqB
-         /LHG169G9Ez/Z6x0QsWy8xhJhA19OL2g5Cxzvgd1UA5GuYeucsndgQ+sOpvz6yDNNmEM
-         wdoeMRB6p9/q9hY6fOKjCpLfD4fZiVjPIjyQWcMtj5DzRVn+vXGMHZ+3nOi3iP/Hk9Jg
-         pd1/6tLQfg5IKmac3uQNJeEnIa3hLMZXg7VJVua10uJiBywmZCWaoeRt7HkiU5yCND2Z
-         j4wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746714; x=1797351514;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q79Dod8dkSBKVwyhRUTVyWGHtLgS5QkTeIl10J+iIgI=;
-        b=dbMYj9zUWmAHSd2LqnaCAw/CsZZvRMUbEAAq2W9jLl5q00W9hzosZa65vq8eyafBIJ
-         vo6pSSBAa5QQ3mMH4/YCqDlEKWi5MOHoJk09fu2Ak5b01c2zrjAgZ6iPXLMXP4rjpKmI
-         c4MKkDyWTgecNM9ylw79ibIhes0xpv4Rc4U1CWmBrel2bahWGcevP+VPAI0Xtt/N1laG
-         niX8ZEd0u7Dl+YVfpr8t+xkNfytlUIPAPjjyyIoKRQdoB0Mluv7nUhUCBN+jo8j5+HMh
-         UTEikPpg68xSmDgAXDQQf6nvsrKNjrSq96n1S1WTA4Gy6afxrBlU2FzvuKhMdsL639M3
-         1fFg==
-X-Forwarded-Encrypted: i=1; AL+hErGcc4WZjUc9JevSBISE7dKWPfPkHqFPOUaB5H8Q4KrIwgFt4SKWAPZY4NmTlhLK2sh2XpRmZm5TGn33eAg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEml3LdizqWt/XK9takffP4M9PUbSh+QmLeQu1s8YU03r6QLhtN
-	wvZZ1kWLOUFkYoN+Fkp4+QvnqzeNjJCc0uyEHJtsir4OTXHVVAAjaCLP21qhofJrFErc4veKl0q
-	JhlCrvIm5VLEemA6oLbrMOV9R3DRXY8w=
-X-Gm-Gg: AZFdTZfXZVZ+IjmMhiU5aNYMUFpc/8z2cifAIAA80lIhcunC+vHt9Vuj7CsFzw1qcLG
-	3+APOOFuYrFBEeJaPEIvyEP1CfsmJb93pdok3pXOhrp82lePDhwY7+34P145gFSz+vya4iqfpgU
-	F/XlbV6HU/lZAbHyPhmR00lmcMk4EMU8WQkbHt3i3hi9HdFfsIHZokaPfdEDa1MyZ8Sn8B2LHwd
-	OKhK6MHIiDLC7SfXtHLbNUhN1Y6BH0HopGyvQzXjyw8VyP0TggeeyRfI3lSHpy0cnHNJiCK0h2H
-	LlSOWCNWmuTERLu25S6KIcHYxt+b44ipSSFRxmgnKdgGpKANJg+ZdhgnFwU5N2DjyNVkZU47sg/
-	bLT49ocoJ23ku58akNKptPWAl7AOSW6h9gzf1H4Si0I9mcHBKpe+yZavdhk9Oeyt9dptgw81Gug
-	OZBFX/45xPVsP8jabnaaBWe471z1Ret5Te/8KcvndN1p05Ot9YL0GCb9JR
-X-Received: by 2002:a05:690c:dd1:b0:8b0:d785:b850 with SMTP id
- 00721157ae682-8b660d70becmr72995017b3.29.1796746714221; Tue, 08 Dec 2026
- 08:18:34 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796746738; x=1828282738;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=wVvIIQzYQd6SzGpkUfxbYczsgFb0TLSnNydGnQfyZXk=;
+  b=IMqI7EBIOwuLpbIdFQNvP3Yt1xVRgxTG4WT4OmWTen4l6/4DLuqDz+Uc
+   ZvgSMJe3SK2AYJOxzwwGHO/G1BMx9OQCFtSkXmRNvtxQq89RYDIK6MIsz
+   0l3lOIo4yHefCbB/3ohlD/MVBkMZD/K2s8MfclslpK0459EkOfPhTJZWW
+   76ww+2gi2ZLaGmtJ6TjfZJzJBIwVBddlaY6wqQRsoRY1JfxXZcFE46T2h
+   tqERdxfm+MGwrme7tN+DZcvPXTyyfmGNnVTH6ixTKJ6lbVxY1HezLwypa
+   BfUs61zkBLFMroNNKvb9q5ls9aPwD1cLLxKu8aJmL4MWJezyl68hPdDZk
+   g==;
+X-CSE-ConnectionGUID: p4CK3QD5QIqJCiMYYH3GMA==
+X-CSE-MsgGUID: immAJlPCRhuLZt3uiStVSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5610073"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5610073"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:18:57 -0800
+X-CSE-ConnectionGUID: 0jmGptW7Qq2/BPwZMsxkSQ==
+X-CSE-MsgGUID: uodQW+GVRl+ojQnax/6W5A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14914160"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:18:55 -0800
+Date: Tue, 8 Dec 2026 18:18:53 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: pmladek@suse.com, john.ogness@linutronix.de, rostedt@goodmis.org,
+	senozhatsky@chromium.org, printk@lists.linux.dev, leitao@debian.org,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] proc: consoles: Stop repeating the last console when the
+ list changes between reads
+Message-ID: <axgt7TJnJyaQZnia@ashevche-desk.local>
+References: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
+ <axe8fqVW2WhYbG2V@ashevche-desk.local>
+ <axgodAGroPsmHVpK@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,79 +82,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208103451.2650992-1-hildawu@realtek.com>
-In-Reply-To: <20261208103451.2650992-1-hildawu@realtek.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Tue, 8 Dec 2026 11:18:22 -0500
-X-Gm-Features: Aa3M54rcWqa_6RZIjV_uykW9hVnS1eKby1qAW4v1lRxH-mZioCRLwLVBjyLFjP8
-Message-ID: <CABBYNZKSdPKi0QRwMuW6_xv0eW=CLAeYTr1=yKYiR+KAJwb2hw@mail.gmail.com>
-Subject: Re: [PATCH v12 0/2] Bluetooth: btrtl: Add firmware format v3 support
- and RTL8922D
-To: Hilda Wu <hildawu@realtek.com>
-Cc: marcel@holtmann.org, linux-bluetooth@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, alex_lu@realsil.com.cn, 
-	jason_mao@realsil.com.cn, zoey_zhou@realsil.com.cn, max.chou@realtek.com, 
-	kidman@realtek.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axgodAGroPsmHVpK@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Hilda,
+On Tue, Dec 08, 2026 at 10:55:32AM -0500, Chris Down wrote:
+> Andy Shevchenko writes:
+> >This might be problematic when the list goes over 1 page. In such a case show
+> >simply may not give all the data. Also, if there are sleeping functions the
+> >output can take ages and produce stalls. I believe you need synchronisation
+> >of seq ops with other netconsole and/or console code.
+> 
+> I think that might be a bit outdated, perhaps? seq_read_iter() takes care
+> of that.
+> 
+> I also manually tested with 152 consoles which gives 5328 bytes, and
+> reading one byte at a time still gaves the right results.
+> 
+> But let me know if I missed something.
 
-On Tue, Dec 8, 2026 at 5:34=E2=80=AFAM Hilda Wu <hildawu@realtek.com> wrote=
-:
->
-> This series adds support for the new Realtek firmware format v3 and for
-> the first controller that uses it, the RTL8922D.
->
-> Format v3 replaces the flat epatch container with a section/subsection
-> layout that can carry several independently configurable images, selected
-> by key id and IC cut, each with its own register fixups and optional
-> per-image config file.  Patch 1 adds the parser and the downloader.  The
-> new code lives in btrtl_enh.c, which is linked into the same module as
-> btrtl_main.c, so the lifetime of the parsed image list follows the existi=
-ng
-> btrtl_device_info and no extra module or symbol_get() dependency is
-> introduced.  Support for the existing v1 and v2 firmware is unchanged.
->
-> Patch 2 adds the RTL8922D id table entry, the matching quirks and the
-> MODULE_FIRMWARE() entries.  The firmware binary will be submitted to the
-> linux-firmware project separately.
->
-> Both patches are needed for a working RTL8922D. Patch 2 depends only on
-> patch 1 and the series should be applied as a whole.
->
-> btrtl.c is renamed to btrtl_main.c so that it and btrtl_enh.c can be
-> built as one composite object while keeping the module name btrtl.ko.
-> The CONFIG_BT_RTL option and the exported symbols are unchanged.
->
-> v12 addresses the Sashiko review of v11; see the changelogs in patches 1
-> and 2.
->
-> Testing was done on RTL8922D over USB (0bda:a82d, chip id 55) with
-> rtl8922du_fw.bin; the boot log is included in patch 1.
->
-> Alex Lu (1):
->   Bluetooth: btrtl: Add firmware format v3 support
->
-> Hilda Wu (1):
->   Bluetooth: btrtl: Add the support for RTL8922D
->
->  drivers/bluetooth/Makefile                  |   2 +
->  drivers/bluetooth/btrtl.h                   |  90 ++-
->  drivers/bluetooth/btrtl_enh.c               | 799 ++++++++++++++++++++
->  drivers/bluetooth/{btrtl.c =3D> btrtl_main.c} | 233 ++++--
->  drivers/bluetooth/btusb_main.c              |  26 +-
->  5 files changed, 1068 insertions(+), 82 deletions(-)
->  create mode 100644 drivers/bluetooth/btrtl_enh.c
->  rename drivers/bluetooth/{btrtl.c =3D> btrtl_main.c} (87%)
->
-> --
-> 2.34.1
+I refer to this case 00ee22c28915 ("PM / wakeup: Use seq_open() to show wakeup
+stats"). Yes, I see that here we use procfs and it has some differences, but
+the question still stands: Are we sure the same condition may not happen here?
 
-Sashiko flagged a few more issues:
+-- 
+With Best Regards,
+Andy Shevchenko
 
-https://sashiko.dev/#/patchset/20261208103451.2650992-1-hildawu%40realtek.c=
-om
 
---=20
-Luiz Augusto von Dentz
