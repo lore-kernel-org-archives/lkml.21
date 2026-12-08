@@ -1,78 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738875;
-	b=KU9KDFAaHjh60VAP5SMeYuTUaMUgaEptGncHRQwTFEy/YL4gl65PRpf3y953PkScsQo/
-	 feLiDdSrJggnMqCPrx7Y9d2UGYMADyxK03eq7z21oWqkAlXX4dztWCHRXor3g7qEJe1Qc
-	 SElXFiDAiHA1x7PZzPdWIp9F7o6nRRqkNMBejUcwot9/7OQTM39hOXKFahOXs9XSZqo9F
-	 sPEdxST/5IVoyM1HV14jweTGfCbXVDVIrpB/O5xCJaXmO2AUllvRMSU/V4HEKawCU1SY/
-	 YPLDfV2TFfShrneVoIyWJu/2VQrKhXTd2vYpdvD/ZjC0a25uyxjleXp5wiPW/cAmmYA==
+	t=1796738872;
+	b=RN/xVyz+ARtpeDROxf+G3CDO7tAsBQ4WCpyLuF2pxOcFbf/kZfmmqgjyL4NRjJ2gU5xy
+	 5cvXLo0jeTBUoEs+1oxJH5JZ7dMufjpryJuoz+Wr4duCO81jBw7qq3+drDmA8008S2m7r
+	 5YBswLqmRF7eEg9KJzPPCvaWgYPcDdOSr5jHAygm+0DMEwTOXHouCuchxuotirtY/0smV
+	 gQSE5/AF7uNbEvrJLN1x2zGDkPbFtOuMaabjcK5fkTbg0i6/ddwFfw7w+OJ9M3URncDuS
+	 kQu8D8eEe+COPVbTtcFFuFYrLRby6jRKrNNf+/IB9GaFDN6aC4nA4fVWEHAIRWschBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738875;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=svNrKlcvIeZPSutCQpY15tnEmTu/XgV2of7uFmqvP4c=;
-	b=EAWpu11+AxyZxMJ3S96xivkW8zj61Oft04AMCakjkJxksSsimxbwTKRCspubq3WuIsfk
-	 jeDKavtvPINVnPpMH+la8xEmwvL+Efw25tcQkVU9RBG0rw7DsqQK0G9ZpQ3ZZxDlSuk4I
-	 9hD6gCJw8nvWX+1mwSc/NTXtmCci2iHrHTDvRJTUIJXROcKr9DL0/8o/jHwuY5bReADYc
-	 eYHa89xcEA2FYn/f0+v8kj3wGgEGXkCkPa0on7iWvmGb6gqtjfKTsgG02eDPraJ6l8Jxa
-	 djkRw+AlR2ZsBSRbDexwHwsufIGcYjFeODAnXvlsgyBrrsrrizwChwaxO8syiozQ/xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738872;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=w5CA/BV+3jafGaYUfjSarICtPhURzHXDHeSLZsQg9gM=;
+	b=bUZE+IrDjywxIM+bRFUOukkd13vrRVePFe3aoLVViXwna9GsMKNXbBqiB3Q06iqmNGfi
+	 GcLnh9/W8hdKAjLFa/xqKpG6tsbBAhxTZVn5UkDoYTfD29d3jwrkuOwwODjw60c2mLSaF
+	 QGOOMWqUWAi2rNh+1kPOaWImGuCkL+xgvrSvprvfw4Z8IRhny5iR1qLRzTitCH0b7u53A
+	 1+rqAxA4jWQ4AxymawNB9QuyN3kJ7L//5LZRPNcn7iPod8aMtMG1OxInDDQ3lCZCvOAPW
+	 yQzgUyg8kUgf20ZdmoF2/4icQdk3nyaw5Wlv+FGviVQGeZhgvsEEnoWcpdnvLpK2sZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=reDOMJuJ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="/9/oq8/S";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NdQQF4qc;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68AE760A380D;
-	Tue,  8 Dec 2026 14:07:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68AE760A380D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D17606A6B0;
+	Tue,  8 Dec 2026 14:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D17606A6B0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=reDOMJuJ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=/9/oq8/S
-Date: Tue, 08 Dec 2026 14:07:45 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796738867;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=svNrKlcvIeZPSutCQpY15tnEmTu/XgV2of7uFmqvP4c=;
-	b=reDOMJuJJZzKREjLk3DHiB17c32AAZAH/NG60IX4eRdbpnUvh2oQ9YR0T0PzPh1320kzGc
-	Xsxdsb8smOyX56iNRZ6rAVKvJIeqhaIQ5dN2ZnqG2N0RvhaVXypBJpsVCcsbELE1d+DDZh
-	axua3EmJ4CqTje1+dchZnkTjSATTjBU+sgz+fNjkZVbfKGe4rzPHjUrtHh+A++vIjyuMAV
-	ibmpe86Z2TO+rJG3QHGn6y8px+IUlfLGudh/dwTdZTloLUXfArqi3h1LdpCD6IIDNCBpUd
-	bd8ca9YHgjUezTSTYXZv9P4HkppdLxMPIUyK7QVaJXIP2MayyzJPzJWMmxEhnA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796738867;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=svNrKlcvIeZPSutCQpY15tnEmTu/XgV2of7uFmqvP4c=;
-	b=/9/oq8/ScA9Gr/rsBR/wrqb+LPvqgaTEChdF8G1/vD/86Vg4ZGh0PA6vmUwBWHNWQgEckb
-	wN/nX5Hc+edVfyCA==
-From: "tip-bot2 for Mathieu Desnoyers" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/core] sched/deadline: Let a task boosted by a deadline
- waiter change its policy
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- Ingo Molnar <mingo@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
- stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: =?utf-8?q?=3C32e83abf79c6cebb23193478bdfea27e3525b025=2E1795115?=
- =?utf-8?q?075=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
-References: =?utf-8?q?=3C32e83abf79c6cebb23193478bdfea27e3525b025=2E17951150?=
- =?utf-8?q?75=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NdQQF4qc
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUBua3394931;
+	Tue, 8 Dec 2026 14:07:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=w5CA/B
+	V+3jafGaYUfjSarICtPhURzHXDHeSLZsQg9gM=; b=NdQQF4qc1fukHaNYEFYTjO
+	0l1fP71TtkZtrOMYo0HdhNHB2oB4/+ZS28F7LFRudZnMEpepyxSVWcW5T3IXd/d6
+	4rhhC31OXE43kdSpNMpwMfFStGrE+wk2oB3Pm/VhiHW0y/f5GvT/QnHPxE8UiCzp
+	wK8nFnZyiq6+VAKnMcU40Jbe5/38Bb/ZDqTWL77ZkiWsXabKmssezq87QDlBnciO
+	eAnz/U9LS71iUU2cYfdK+um6ohbq4VcO790nafXdWLtpJWIXB+sN8EQOStlTZPOV
+	etzlYyK9bGmPkqoKbz64HN5UQ0YaUx3YZpuEgsZxE7a/kOtU7YDNEQ9YZXQVYKqw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qpe88-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 14:07:47 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYK1N4030372;
+	Tue, 8 Dec 2026 14:07:46 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjgpqf-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 14:07:46 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8E7jo831064606
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 14:07:45 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DA62B58067;
+	Tue,  8 Dec 2026 14:07:44 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DEE2C5805D;
+	Tue,  8 Dec 2026 14:07:43 +0000 (GMT)
+Received: from [9.61.169.106] (unknown [9.61.169.106])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 14:07:43 +0000 (GMT)
+Message-ID: <4c830373-ed95-400c-b707-fb8c65817b66@linux.ibm.com>
+Date: Tue, 8 Dec 2026 09:07:43 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,105 +85,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179673886562.2286038.4872543402505171085.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] vfio/ccw: Flush notoper_work before returning from
+ reset
+To: Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Yuho Choi <oss.patchbox@gmail.com>,
+        Matthew Rosato <mjrosato@linux.ibm.com>
+Cc: Halil Pasic <pasic@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Vineeth Vijayan <vneethv@linux.ibm.com>,
+        Peter Oberparleiter <oberpar@linux.ibm.com>,
+        Alex Williamson <alex@shazbot.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+        linux-s390@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261106191029.469837-2-oss.patchbox@gmail.com>
+ <4cb58287-4273-4518-8cac-aa3056dc28e2@linux.ibm.com>
+Content-Language: en-US
+From: Eric Farman <farman@linux.ibm.com>
+Autocrypt: addr=farman@linux.ibm.com; keydata=
+ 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
+ y8m0x6unNti2MZIUMy0m2gcE
+In-Reply-To: <4cb58287-4273-4518-8cac-aa3056dc28e2@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: QMWyA3nM4RoA6Km4ThuhI0jMyeIWBZSz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0OCBTYWx0ZWRfX4MhOiMf5ceW9
+ O6gOwW1TPWALKQSwTB2qMkbKNDsuaD34iZbdBmhHhGTm2IO/hGlu9Ru6N/V8cz6s3XCAix9dV9T
+ 7HudwKbZzJkRmK2NrBsVvtJtrWszw6KLEOztfG8aLIdoitOHht6RJLGfkITMjlkXDIVYFioHxy3
+ 1H0HpvNVzdZrvy+Y00Fim68/Rg3bcy1rWl6tRjzl5q0o50Gk1mnADJj3D3h2DRsBa+tGinX4U9g
+ gBRghTPbMOIWLzk+Q+N/h49HHHXbI4G0ovc0o1aFk/5KYmBpsjyVebOxAfqUlmlKALXzUS+u4Gt
+ FVAUGG1TwPgh0C4pXdcUkZP0TjAZP0QzgSGu5RHeTWmpjLCQkAZ3/IqZ7/yxirLle3jqcMIXph2
+ 3p04UKG9QemeTw5sAZLsdbW2xx/Y0SrHERZZAV0OuC+vgtJ8gEZqLGOxg3VMma2pTxo4J9DYUcW
+ QCl7VmqacpxKXcjD1Kg==
+X-Proofpoint-ORIG-GUID: 7R55Udi1dMxa0027a2dZex-e0iWeyA81
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0OCBTYWx0ZWRfX1X+U+wCZK5s4
+ d+nmtPrcBfSOSOcu/DB9LPVPkDhhgFdKnoWwr7yGuvrUoPGuJw97Kc0cRGU2ywBJ8K55xu+yg0R
+ XwQ/I/RWErkPRw7M7BQSI3UJZuUoLSM=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b180f34 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=pGLkceISAAAA:8
+ a=VnNF1IyMAAAA:8 a=eyoKOyWEbZ2LNz3W8EoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1011 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080048
 
-The following commit has been merged into the sched/core branch of tip:
 
-Commit-ID:     494676b245852b41b191f061560776f9838886c0
-Gitweb:        https://git.kernel.org/tip/494676b245852b41b191f061560776f9838=
-886c0
-Author:        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-AuthorDate:    Thu, 19 Nov 2026 14:07:00 -05:00
-Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Tue, 08 Dec 2026 15:00:00 +01:00
 
-sched/deadline: Let a task boosted by a deadline waiter change its policy
+On 11/9/26 7:38 AM, Christian Borntraeger wrote:
+> Am 06.11.26 um 20:10 schrieb Yuho Choi:
+>> vfio_ccw_dma_unmap() is the DMA invalidation callback, which must unpin
+>> the pages covering the range before it returns.  It calls
+>> vfio_ccw_mdev_reset(), which raises a CLOSE event.
+>>
+>> On the normal path fsm_close() calls cp_free() itself, so the pages are
+>> unpinned synchronously.  But if the subchannel cannot be disabled or
+>> quiesced, fsm_close() falls through to a NOT_OPER event.  Since commit
+>> 0c11f61a876e ("s390/vfio_ccw: Move cp cleanup out of not operational"),
+>> fsm_notoper() only queues notoper_work, which is where cp_free() then
+>> runs.  That commit flushes the work in vfio_ccw_mdev_close_device() and
+>> vfio_ccw_mdev_release_dev(), but nothing waits for it on the reset
+>> path, so the callback returns with the pages still pinned.
+>>
+>> Because notoper_work runs asynchronously, vfio_dma_do_unmap() can exhaust
+>> its 10 retries before cp_free() completes, hitting BUG_ON(++retries > 10)
+>> and taking the host down.  A further CLOSE cannot help either, as both
+>> CLOSE and OPEN are fsm_nop in the NOT_OPER state.
+> 
+> Does the the iommufd backend have the same problem?
+> iopt_unmap_iova_range() keeps calling the unmap callback and gives up with
+> WARN_ON(tries > 100) and -EDEADLOCK. So that path is also fixed, I guess.
+> 
+> [..]
+> 
+>> Fixes: 0c11f61a876e ("s390/vfio_ccw: Move cp cleanup out of not 
+>> operational")
+> cc stable ?
 
-A SCHED_OTHER or SCHED_FIFO task that holds an rt_mutex can be boosted
-into the deadline class by a deadline waiter. Then a sched_setattr() or
-sched_setscheduler() call on it fails with EBUSY, unless it asks for
-SCHED_DEADLINE. sysrq-n would not reset it either.
+Yes to this
 
-The admission test runs "if setscheduling to SCHED_DEADLINE (or
-changing the parameters of a SCHED_DEADLINE task)", as its comment
-says. sched_dl_overflow() then handles three cases, by the task's
-policy: the task enters, leaves or stays in SCHED_DEADLINE. But the
-call site tests dl_task(p). That tests the priority, so a boosted task
-passes it. For such a task and another policy, sched_dl_overflow()
-matches no case and returns -1.
+> 
+>> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> 
+> 
+> Eric, Matt,
+> 
+> can you have a look?
+> 
+Apologies for my delay, but yes this is correct. If we go down this path 
+the device is going to be hugely broken anyway, but this would keep the 
+system limping along if it can...
 
-Fix this by testing the policy, with task_has_dl_policy(). A boosted
-task has no bandwidth of its own to admit or release.
-
-Now sysrq-n can take a boosted task out of the class.
-normalize_rt_tasks() calls __sched_setscheduler() without pi, so the
-task gets its normal priority. Nothing then drops the boost. At the
-unlock, rt_mutex_setprio() sees no change of priority. The pi_se of the
-task would keep pointing to the waiter, which can exit. So also drop the
-boost in __setscheduler_dl_pi() when the task leaves the class, as
-rt_mutex_setprio() does.
-
-The boosted_owner_policy case of deadline_bw_test, added later in this
-series, fails with EBUSY on v7.4-rc2. It passes with this series. The
-sysrq_boosted_owner case of deadline_switch_test tests the sysrq-n path.
-
-Fixes: 332ac17ef5bf ("sched/deadline: Add bandwidth management for SCHED_DEAD=
-LINE tasks")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/32e83abf79c6cebb23193478bdfea27e3525b025.17951=
-15075.git.mathieu.desnoyers@efficios.com
----
- kernel/sched/syscalls.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 02218b8..e9e7275 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -292,6 +292,13 @@ static inline void __setscheduler_dl_pi(int newprio, int=
- policy,
- 			scope->flags |=3D ENQUEUE_REPLENISH;
- 		}
- 	}
-+
-+	/*
-+	 * Without pi, as from normalize_rt_tasks(), a boosted task can leave
-+	 * the class. Drop its boost then, as rt_mutex_setprio() does.
-+	 */
-+	if (!dl_prio(newprio))
-+		p->dl.pi_se =3D &p->dl;
- }
- #else /* !CONFIG_RT_MUTEXES */
- static inline void __setscheduler_dl_pi(int newprio, int policy,
-@@ -709,6 +716,10 @@ change:
- 	 * is available. Keep this check last. If a later check failed,
- 	 * nothing would give back the bandwidth it reserves.
- 	 *
-+	 * Test the policy, not the priority. A task boosted into the class
-+	 * by priority inheritance has no bandwidth of its own to admit or
-+	 * release.
-+	 *
- 	 * With SCHED_FLAG_KEEP_PARAMS, the task keeps its parameters, so
- 	 * there is nothing to admit. Such a call changes other attributes,
- 	 * such as the utilization clamps. A deadline task does not use its
-@@ -717,7 +728,8 @@ change:
- 	 * them from the task without a lock.
- 	 */
- 	if (!(attr->sched_flags & SCHED_FLAG_KEEP_PARAMS) &&
--	    (dl_policy(policy) || dl_task(p)) && sched_dl_overflow(p, policy, attr)=
-) {
-+	    (dl_policy(policy) || task_has_dl_policy(p)) &&
-+	    sched_dl_overflow(p, policy, attr)) {
- 		retval =3D -EBUSY;
- 		goto unlock;
- 	}
+Reviewed-by: Eric Farman <farman@linux.ibm.com>
