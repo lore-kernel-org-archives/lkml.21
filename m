@@ -1,74 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745345;
-	b=DCThGNRIHnO+p91Vd6n4xo5gCQFoDCeT0KzYm25smufaSQ8DFCoFvMO2Rk1kcEDsWAMt
-	 uBfXnZImLCzruG326suTbQDCb5hgPQ2euGpVYSOH1kmu/JjwiGuI6RYf0CnljdcH2koE+
-	 U9wmzpXkJrYRads9DM6AthJmfwHDS6iqKSXHa0leCIZ9h1bNDr03Tb1HtoGh6WuVJ5nRV
-	 JEm6PWfBqX9ze0YiF8f0uh1N9nuKelBo2MzZQOqr/CceMHERAzocoe5wIUGK11WG7jsL+
-	 D6m9oLpL5QFHd4ZvDLzFHzGkUqaUQJH2a2l4fB/jNE/aw6aRHy0Uz4ZPsG66ddT6Zag==
+	t=1796745326;
+	b=kjaGKTscbqQjb0eY2hZ4yTPdoJVP+wd289Kg8Ia+bl84JaAi8DgZWuN+e7TPIgqqcTno
+	 EKOQs7gO/9OdwXZp1sYAH0mzc8PjpisE89cc0TX7nNYBVtDCa/DODCIkX36ACA7luqpwc
+	 6gVfgpX4fFp46CD/QR11EwRmdA37VjP0idPPRh7mGtiCO3D/01siXWecnJJWV5MR/yt4O
+	 LHYKCfJrKQe+v6/Nj1dDMY7btMhfDBqMHS35KmFUfpxh4hEpQ3ow9RHgCj1zN6ZfcxrWq
+	 OhgVQnawyBLE0phkrExElVDg6yyfNUunF92Dp14WWxu1vYmUX4HlTG2H8F6PZH52yNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745345;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=d01U1hx5JGaQfREQKAUu0tIVOdqVD4FXXwIEg7KpPEY=;
-	b=Gbkp3Yr8jQFzpCSRdQQQcQyuZL8NinEweswmFP9CWw+FMR9nWU4JZsdAVelii//H5igW
-	 U2Yk8bxlhySOv9IgpoohahObadMA+MC9GKub9EOoH4wuJzbukwPQoIGdyfXRU0IHch+r/
-	 /ZZwUOal9VQq6t3EvKuChgPiy/vkJDes4OuNxVCsM3h3LwFzra0SHyyhHlOQ+W8f9rLG6
-	 F89bIdv0LQV3gabwELk/a1SylXmGe1Myy50iDFcjHKxJZsqScZJBeS3reK74mvJg8aZ8p
-	 HMtOKedjdNTh0dXeNcoMkEYPw1j0c1rRoMyT8usT4DiXrbYncPKboeROUH8oQDSi7MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745326;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=8/0BdzaiMiMXJpNJ1woRgw/zLDtdeSppCfaOm7T2NEo=;
+	b=VwbFAqyW1WBNCIR04KS7vIBlPWj1kjkMBcUf10j/KYeLM6yFIm5Kl7UNBPkqD9rwRkpq
+	 N5pieOnIQllYzUAPdCR4N6YNHGvCrkijl6uR/wonv7HNwTgDiXIQNybZCqkymerEjMUy4
+	 3Rcf/cTFzztespOi3fwbJ8UQAaNBPSXrZ25LEuWFy6RNYUaXAS7yfX4NsNa5RZOv1qu0Z
+	 2DQJRZcf8zwjClt6AcfD2PpOgbZKxhrCfFD4qhv3TigGMWiVS6ENLg/eUpNiBs6rGYNE0
+	 CD1zlmG/Go0PoTc/BJI0lMG7cgqLT8bJM4f4l6e1yLtD55mAHeLge2kIiW3h6BHofxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=POzWv0dO;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=mail2.sysu.edu.cn;
+	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2piLxcfQ;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C49A606A685
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:55:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C49A606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD28606A330;
+	Tue,  8 Dec 2026 15:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD28606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=POzWv0dO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796745344;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=d01U1hx5JGaQfREQKAUu0tIVOdqVD4FXXwIEg7KpPEY=;
-	b=POzWv0dOuIh8oQA21k7hBJR+PsdKQoc0yVDhXMgxGxP/u3ik1SpjQ0DhVAh5cxml6vdTF9
-	TvvfGnv6mKBCYLX6akRHvs4TYe4nuzYfvhpavhlHZ22tYz/G8dj3RBLtThL34Khna7zzON
-	S7u8N9DUxIidK4SExYq53MjyppRvj/s=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-248-56YM6GApMp6hTeSPY59uDQ-1; Tue,
- 8 Dec 2026 15:55:40 +0000
-X-MC-Unique: 56YM6GApMp6hTeSPY59uDQ-1
-X-Mimecast-MFC-AGG-ID: 56YM6GApMp6hTeSPY59uDQ_1796745338
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5D5E1192FDD0;
-	Tue,  8 Dec 2026 15:55:38 +0000 (UTC)
-Received: from gmonaco-thinkpadt14gen3.local (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E0EEB195608B;
-	Tue,  8 Dec 2026 15:55:35 +0000 (UTC)
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-trace-kernel@vger.kernel.org
-Cc: Gabriele Monaco <gmonaco@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Nam Cao <namcao@linutronix.de>
-Subject: [PATCH v2 0/2] rv: Adapt handle racing preemptions in nrp
-Date: Tue,  8 Dec 2026 16:55:05 +0100
-Message-ID: <20261208155507.242272-1-gmonaco@redhat.com>
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2piLxcfQ
+Received: from localhost.localdomain (unknown [121.15.210.154])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702ddedce;
+	Tue, 8 Dec 2026 23:55:21 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath11k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 2/3] wifi: ath11k: validate ext_hal_reg_caps count against num_phy
+Date: Tue,  8 Dec 2026 23:55:17 +0800
+Message-ID: <20261208155518.34544-3-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
+References: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,50 +58,77 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-HM-Tid: 0aa2565ddb3f03a1kunm1e5642b0775b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGEkYVh5NHk1PH0kfQkkYTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+	Y+
+DKIM-Signature: a=rsa-sha256;
+	b=2piLxcfQbxYVfhv/fLv4FUujINnaPcZBNhSDuJHZc3N1KMg3GHxXewn/pRvbS6+EFQSpzDL/IUaUxGHNXzy8YN1IsDCtgAdk5gnAyKK8TC+YRzyWH4dNfwnnk9DNsGl7OOD0/2Dqa4GSn41jJJOlUAOTyLpocyb2FMdCD3zOjAM=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=8/0BdzaiMiMXJpNJ1woRgw/zLDtdeSppCfaOm7T2NEo=;
+	h=date:mime-version:subject:message-id:from;
 
-As Prateek pointed out and Andrea validated, the schedule_entry event
-may be seen before the set_need_resched event that caused the
-preemption. This rare race can occur because the schedule_entry is
-emitted before taking the rq lock and is now emitted after the flag is
-visible. [1]
-The nrp model expects a strict order and catches this as a violation.
+ath11k_wmi_tlv_ext_hal_reg_caps_parse() rejects arrays containing more
+than param.num_phy elements, but ath11k_wmi_tlv_ext_hal_reg_caps() never
+verifies that at least param.num_phy elements were actually present in
+the WMI_TAG_HAL_REG_CAPABILITIES_EXT array before iterating up to
+param.num_phy and indexing wmi_ext_reg_cap[i].
 
-Add a branch to handle this inverted order. Essentially allowing a
-preemption provided the set_need_resched is visible before being done
-scheduling (switch out or sched_exit if there was no switch).
+A malformed WMI_SERVICE_READY_EXT_EVENTID event advertising a larger
+num_phy than the number of TLV elements present causes an out-of-bounds
+read past the skb buffer in ath11k_pull_reg_cap_svc_rdy_ext(). In
+addition, WMI_TAG_HAL_REG_CAPABILITIES_EXT has no minimum length check,
+and ath11k_pull_reg_cap_svc_rdy_ext() truncated the u32 loop index i to
+u8 phy_idx.
 
-The nrp model is now transformed to a HA to validate the TIF is set
-during preemption. This triggers a useless timer cleanup callback.
+Validate the element TLV length, reject mismatches between
+n_ext_hal_reg_caps and param.num_phy, and widen phy_idx to u32.
 
-The first patch in this series skips the cleanup callback when not
-necessary.
-The second patch is the main change described above.
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+---
+ drivers/net/wireless/ath/ath11k/wmi.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-[1] - https://lore.kernel.org/lkml/arqhnt6lW8qiCo19@gpd4
-
-To: Steven Rostedt <rostedt@goodmis.org>
-To: linux-trace-kernel@vger.kernel.org
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Andrea Righi <arighi@nvidia.com>
-Cc: Nam Cao <namcao@linutronix.de>
-
-Gabriele Monaco (2):
-  rv: Skip HA auto cleanup for monitors without a timer
-  rv: Adapt handle racing preemptions in nrp
-
- Documentation/trace/rv/monitor_sched.rst | 49 ++++++++++++++++++---
- include/rv/ha_monitor.h                  |  5 +++
- kernel/trace/rv/monitors/nrp/Kconfig     |  6 +--
- kernel/trace/rv/monitors/nrp/nrp.c       | 55 ++++++++++++++++++++++--
- kernel/trace/rv/monitors/nrp/nrp.h       | 48 ++++++++++++++++++++-
- kernel/trace/rv/monitors/nrp/nrp_trace.h |  4 ++
- kernel/trace/rv/rv_trace.h               |  2 +-
- tools/verification/models/sched/nrp.dot  | 20 ++++++---
- 8 files changed, 168 insertions(+), 21 deletions(-)
-
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 7259d81..6695b3f 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -495,7 +495,7 @@ static int
+ ath11k_pull_reg_cap_svc_rdy_ext(struct ath11k_pdev_wmi *wmi_handle,
+ 				struct wmi_soc_hal_reg_capabilities *reg_caps,
+ 				struct wmi_hal_reg_capabilities_ext *wmi_ext_reg_cap,
+-				u8 phy_idx,
++				u32 phy_idx,
+ 				struct ath11k_hal_reg_capabilities_ext *param)
+ {
+ 	struct wmi_hal_reg_capabilities_ext *ext_reg_cap;
+@@ -4840,6 +4840,9 @@ static int ath11k_wmi_tlv_ext_hal_reg_caps_parse(struct ath11k_base *soc,
+ 	if (tag != WMI_TAG_HAL_REG_CAPABILITIES_EXT)
+ 		return -EPROTO;
+ 
++	if (len < sizeof(struct wmi_hal_reg_capabilities_ext) - sizeof(u32))
++		return -EPROTO;
++
+ 	if (svc_rdy_ext->n_ext_hal_reg_caps >= svc_rdy_ext->param.num_phy)
+ 		return -ENOBUFS;
+ 
+@@ -4866,6 +4869,13 @@ static int ath11k_wmi_tlv_ext_hal_reg_caps(struct ath11k_base *soc,
+ 		return ret;
+ 	}
+ 
++	if (svc_rdy_ext->n_ext_hal_reg_caps != svc_rdy_ext->param.num_phy) {
++		ath11k_warn(soc, "reg cap count mismatch: got %u, expected %u\n",
++			    svc_rdy_ext->n_ext_hal_reg_caps,
++			    svc_rdy_ext->param.num_phy);
++		return -EPROTO;
++	}
++
+ 	for (i = 0; i < svc_rdy_ext->param.num_phy; i++) {
+ 		ret = ath11k_pull_reg_cap_svc_rdy_ext(wmi_handle,
+ 						      svc_rdy_ext->soc_hal_reg_caps,
 -- 
-2.56.1
+2.34.1
 
