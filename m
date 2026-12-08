@@ -1,68 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720082;
-	b=5GLvrzGt+N+dcH+zhBNFkUR/KTLzO0zZNE6L7ntGGRJZWckud6q/84ZmHMF7yoIeW1SF
-	 d+ImNKJxrn2Xm5nJtm5PEWCY7ZZb4aAD0NRf+XUXYfXN3Rolx4SH8NyKCzj1GOlalRwLX
-	 ILnAL+UlRIcKkGOd5d3Z8bb6gXiFsx9rNFZEmuz0Roc2HGAUXT9pVYzXJBOVBPgtquZs8
-	 Todr0817UUA0T5Ex7T4WTM71DUJCGCyC1JajZ8QNiAUVDEF3TycYYrn98tb2gDesoxQNt
-	 QFiSDac/NoEHd6l7803tDXm0a3/44p2EhiI1xmSznxklxdeqO5D7rKvk8ZryNTgKdgg==
+	t=1796720131;
+	b=1ArI8zEGng4i+JDBn4B8Kb0lob3YhEM1AmsDDfllvYr04rrUkG3qlYnZ6aY99guulmP6
+	 XQzIn8xaznsrUj5IAVQ2SRShLOOXLpm5s3YKf6547wIQwVUKwv/ih4hYthnLSqeDTqs1V
+	 X6bn6k29ep1OidELnXhhNAoXTMHbzsrrTB7GDLndi6KzrX5+ObcaC0hIAISw5FvRBdQSR
+	 wA3DgTDdXD5+gCOdNjgps0yhrTdFMzBcP8CXp8ULEOIMlSb/XmApvjlcR/3BCjmuvLzC7
+	 OI7XFQr7sRLuMOPx7yia8tMpLcbiM3pQysn4BnRvn688hVD//3MuILe744QFr8iyf1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720082;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zMUtHH+fHcO3NeBf9KbcyCtvOkkW8zrXolTrQiYlF0Q=;
-	b=HnJ0inJG+H6l9yCd0+jnGtUhGiRcKfk3TkD1Ir+EoxbGkuzLVpVSM/LsQ2KaLfI9rlNt
-	 vwlVbpUw3mdXEzZ+Ui8DsS5/+ANhELe5CpHOCF+bYiN53tQLGdNTh1I4moC5kdder6u4z
-	 r54RMdqTqkrvNc5kKN1Dm3AUfIMQ43xrzgFcLX4zLzoaVciEBz66h0rxdfbXG+bC6fTdi
-	 9LoBzXs2Rf0JXbRIku6v/qY+xhRsxXqMGkLfX8EGw/R5z4e+U8gjmBbZWw1PTFSdR4gf9
-	 vFfQO+zQIjmzS3GPQhlpemWTZnJHjhhq7BDHLkFX7qVr3JviymBNGaCIVzoZ8peDOXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+	b=CNgFhuDLYZ6Vwmwb/LMLxhx33mV7H5j/M1+XgClzWwVFPUDXk8TJ6PfrT5KeYaaMsFw2
+	 y+gS8S5mBFUW6h4326/kc7PClqMVMV+srxTXcNG7shN+EKfQ6tyofbOGMib83NvW0RjyD
+	 H6BKJLhXlnUH9jxwvwjlHM5nkKIKBH8C0nv5F/9lCWIiS/YtrgQOp4YR7NVEqmFGmfIvB
+	 D6uejdmHJ2cX3vIX3Kiv7vcIGa1yPjsjt2xQoG1krg3sfPjzx0Zz4jqObwIHd6nu93vJq
+	 A6bk6caLVA8Qkd670YB7uldblPSIQ+c2vdbavxgjNoXqkMW+ph1zFlsS2tHqCM2LYeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="guw//S23";
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+AwdVHR;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B5F606A31D;
-	Tue,  8 Dec 2026 08:54:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06B5F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F9AF606A681
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F9AF606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=guw//S23
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+AwdVHR
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-387486ad5abso7682460eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:55:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796720082; x=1828256082;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=zMUtHH+fHcO3NeBf9KbcyCtvOkkW8zrXolTrQiYlF0Q=;
-  b=guw//S230SsuV7U145peokiL3NbPehgrCyvI+d4D2mua81Jyuqut1pxK
-   rDza7Yah4H9xQlPVMRc4Vcyqz1Kmydv/ZWVhj0bIoJ4HNqOzvy4t7kQl7
-   pyNFSBJ2KE0X3G+4y1wiRq25JuTH86JQGSkeZYbYiQW+lGuLB3WMR0c28
-   gnv5boPSqXw0b2TIKDKBLzGu0SpQ3V26qyv4ujQmMEfRaB2cMCb6Qr0tz
-   pTmqduyz1faQ3CmMuDRAThng7ZL1LJYwQiZcR4qfGnEIHFZ4ZBmB1rfpg
-   g13K6IW5Q9AapqD+h00+qFmtgbU0gRavCfpmoq2bBoI4SjKqz0IhiloSX
-   A==;
-X-CSE-ConnectionGUID: 0GxTrZlOR7uICewBkL8QVQ==
-X-CSE-MsgGUID: KfNWgffbQ4OxBrsARXuAHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5763319"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5763319"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:54:42 -0800
-X-CSE-ConnectionGUID: Z6FcTIeIRlqK74QjogYB6A==
-X-CSE-MsgGUID: IqM+E09ER8qIggALwdEULw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15226144"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:54:38 -0800
-Message-ID: <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
-Date: Tue, 8 Dec 2026 16:54:36 +0800
+        d=gmail.com; s=20260707; t=1796720129; x=1797324929; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+        b=q+AwdVHRius8tDAeVKTyjmaYYOGs1/SlmITZMuKKrxG76yuKt+WUEEZpfDyHKFoTlQ
+         h8Yz+NfHAX9xHa1lqB9kqZFSh8kulZBHDBNsqfLWRjbuBYc35zwMQbbmW1fnpQXnKg9d
+         6darqmRZKdPt/1zg3x6tp2V4bHSGgrghs1ERuMwKpdeMPgfzIb/GtesW4Pri8cPCo9Jm
+         +55RpzqkA04J4VAdTm2Q98DC/2sECk4W6jXgVWIDPZnrpQZSPK4oLCwTJhLFRALpPkOf
+         9a4BDRXVs3HLydE4lWlS61WXLhjs6VxyzHbAciUJENpycG2hPEypVJd5TtYRYNwoLy32
+         BC3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796720129; x=1797324929;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+        b=atVlypaUXtGDuDz+R/XKEmIDgmq+yfLdmylrclRUikkeJggJLCe+XXoN1flCcdU3nX
+         Jbmy8KBlAKXOzln/iNws7iZb49A33zLSPOgOdmG9DT3tQfUligtsBWonN+FH+TIha65N
+         AXHrZNJ8/JPE+34MrS1s4OWx3+pg8Sk9smsLD+lSY9pNJMgUKEsedBgeyyMMj/xxr5bC
+         3b55cJnKnE8LUMlPrOsmg9KsXjM40KtpmDAfGX+upQuwKD2sPuSUi3322lKkmxC2QBbk
+         4m9vuEaJeZNs/DUAARxk7S6RRuB8logOEkgKVGkzi8YdxQrcSsrs3Ia9hJXYf3znJJ07
+         tUfw==
+X-Forwarded-Encrypted: i=1; AL+hErG9tcFBRbn4WmHvvuWMbi2hPMnWuGj9fAFIh0O3QyBQyiEjhwMRmnWjLSZK9gamA3T/Q89f8RSv2D7rlLE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uES5lXynx0UKd/6tGjp72fg3suoeTObttasdDhVD3buVZFoKPU9
+	OMMmTiEssa6OmlsF7K+LLfOCtDcnBXJNoLmX5xnU1N3PIODB8oS3rxY=
+X-Gm-Gg: AZFdTZcChOL/Yv4trBC//EW3L6nn/v23LXHAHNjrziF3FhU47vQEexT5O4en0Fga8w0
+	in0aFdnKih/sqc/RuEbkqEcxLLH/5IV3ViO3yMDSZIeXch8AoIsPyZkDFapKSFHdBEoQwd5StsZ
+	0X/NNH6+uCdaYMREgrr4pEj0qSrhLrGWS4j8PDgdTS/ORmOORQ1srMtlljW2HYXRTilEaNlErxL
+	XMdTgaot2rfIkCk0OgMVrxXZ1/ekZEWEsHeK8j3Q+9idgBqmsa/mCbnXwIyAf1/fEd0HHoWNW3x
+	GSRPYlafKCufdZahMWIRdP/LSzWdCKUjs6Wc+fHqbRkzKc0OvYIM7PYGZQK7HkORYNzibRdtet2
+	Xg7+hqkShLCsrOs8rGiK5h0rUXmC3X/pc53y94D8gPjYqJT5xIBsHUrDeUBtdf8MgJbT4mo4ylG
+	PVQf77n9pFBP0xAYlO/nH61uA7nlGlwrEiVLVcS7BiDfWkauZkLMXPPQHGSxVzVJeg6XVt/5lHv
+	EfF5glVRAxoHdIjOI0CF3bA3Lvp9qGn86zFcRE5GdOzuP7ncnzwI0yJcKdUH4jl8682LLF4E8Ha
+	P+Q+OenkOMPm+wTk6pQen1ee7FXF57gm07EyZQwGlKyc0n0SsOgvNDJ+O5aPeMG5qw==
+X-Received: by 2002:a05:7300:6d2c:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38751fe24b0mr18970076eec.2.1796720129270;
+        Tue, 08 Dec 2026 00:55:29 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm56475527eec.19.2026.12.08.00.55.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 00:55:28 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: jic23@kernel.org
+Cc: alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jmorris@namei.org,
+	keyrings@vger.kernel.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Date: Tue,  8 Dec 2026 03:55:06 -0500
+Message-ID: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261206225510.5bda292a@jic23-hlaptop>
+References: <20261206225510.5bda292a@jic23-hlaptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,82 +149,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/12] perf/x86/intel/uncore: Fix DMR IMC threshold field
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-13-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261205032253.258646-13-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+> This turns up quite a bit with devm_ actions added to unregister it again.
+> Can we perhaps consider a standard devm_blocking_notifier_chain_register().
+> I would be a little more complex as it would need to allocate storage for
+> the two pointers needed to unregister but not too hard and there
+> are a lot of devres examples that do this to copy.
+> 
+> If that's for some reason not acceptable outside this driver you could
+> still have a local version.
 
-On 12/5/2026 11:22 AM, Zide Chen wrote:
-> The DMR IMC threshold format (RES_THRESHOLD, EDS 23.3.51) should be
-> a 9-bit field spanning bits 24-32. Currently it is defined as thresh10,
-> erroneously overlapping bit 23 (inv).
->
-> Fix this by defining thresh9_3 (config:24-32) and setting
-> event_mask_ext so that bit 32 is not masked off by perf.
->
-> This is a user-visible change to the sysfs format ABI: the "thresh"
-> attribute changes from "config:23-32" to "config:24-32".
-
-It looks there is an extra change to set event_mask_ext, but the change log
-doesn't mention it. Is it intended?
-
-
->
-> Fixes: 6daf2c35b835 ("perf/x86/intel/uncore: Add IMH PMON support for Diamond Rapids")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index 4e93b185790e..a3352d8dd752 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -480,6 +480,7 @@
->  #define DMR_CXLCM_EVENT_MASK_EXT		0xf
->  #define DMR_HAMVF_EVENT_MASK_EXT		0xffffffff
->  #define DMR_PCIE4_EVENT_MASK_EXT		0xffffff
-> +#define DMR_IMC_EVENT_MASK_EXT			0x1
->  
->  #define UNCORE_DMR_ITC				0x30
->  
-> @@ -503,7 +504,7 @@ DEFINE_UNCORE_FORMAT_ATTR(tid_en2, tid_en, "config:16");
->  DEFINE_UNCORE_FORMAT_ATTR(inv, inv, "config:23");
->  DEFINE_UNCORE_FORMAT_ATTR(inv2, inv, "config:21");
->  DEFINE_UNCORE_FORMAT_ATTR(thresh_ext, thresh_ext, "config:32-35");
-> -DEFINE_UNCORE_FORMAT_ATTR(thresh10, thresh, "config:23-32");
-> +DEFINE_UNCORE_FORMAT_ATTR(thresh9_3, thresh, "config:24-32");
->  DEFINE_UNCORE_FORMAT_ATTR(thresh9_2, thresh, "config:23-31");
->  DEFINE_UNCORE_FORMAT_ATTR(thresh9, thresh, "config:24-35");
->  DEFINE_UNCORE_FORMAT_ATTR(thresh8, thresh, "config:24-31");
-> @@ -6511,7 +6512,7 @@ static struct attribute *dmr_imc_uncore_formats_attr[] = {
->  	&format_attr_umask.attr,
->  	&format_attr_edge.attr,
->  	&format_attr_inv.attr,
-> -	&format_attr_thresh10.attr,
-> +	&format_attr_thresh9_3.attr,
->  	NULL,
->  };
->  
-> @@ -6525,6 +6526,7 @@ static struct intel_uncore_type dmr_uncore_imc = {
->  	.fixed_ctr_bits		= 48,
->  	.fixed_ctr		= DMR_IMC_PMON_FIXED_CTR,
->  	.fixed_ctl		= DMR_IMC_PMON_FIXED_CTL,
-> +	.event_mask_ext		= DMR_IMC_EVENT_MASK_EXT,
->  	.format_group		= &dmr_imc_uncore_format_group,
->  	.attr_update		= uncore_alias_groups,
->  };
+I agree that this should be a devm_ action but IMO it should be a separate patch
+outside of this patchset, as it does not really make sense for a generic change to
+be in a driver addition.
