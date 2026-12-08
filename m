@@ -1,109 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740918;
-	b=1ugWSdmUPxaMxXbeNqdjoNaCJDkxRnEU1+VYEEqt/zWlCz9kgplVazDDuVeC27glIdkE
-	 nfqtEjhQO/ryRZ3RQcE+GMNVPJ/7YIf4YhomcYPMu730u/rnA6aCm2ZaV57y61LUfIm4f
-	 TuIVD3qKk1xRpLPRNh7WcS3LuAXDqAAIWVH3T6UsAalVhvCbKGCyeNz4CPlDe1rYXhcr2
-	 PVEosBlzg92lX+Az82xSHAXdHVxCr3tXcen49mnupCpOhB4phWVjktJl0owhJ+37a5ljS
-	 R3BFtRG4EsXGZy+ZfumSodxF9IvGhs6F9IUURSuBf2m359q9nqHAhaahf7GcYboficg==
+	t=1796740938;
+	b=O9KQMqLs0NrS+glHaMkGWe3pRIlARCSWL0/lcg1fPqFuAWqsoTzjdthyGXdOyZlJ/jos
+	 0A4BiQHgZqdpr8wNBEFqDJbBf848aCRztV7lGbnRklAMUrvgUOW54FT47Td//nVCk8FYz
+	 1pMEhLFcyBseq16MxJDwePHZ/6h9pffl1LkA3QKufWyy9/EkoPNOIBzQ7baYx42Hdfgn5
+	 1Ufwa0QFZpqKPiJPvVbiBP63QoqxzkiJDFGjxVWhYYz1yef60b6k7Yp+gVaPiuk+OQFGQ
+	 H2SD/msJOxebxY9bROKPLmXCH9PYM2oUsM4vABGVHT98c3/vHq5IjwZJgnIvd56C18Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740918;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=jV7TKr1TfuIl768fkTO6d6MAIO5E562TZTUx+Vvizd8=;
-	b=KA4UkgaFRM7XkyCAeKSYOb2nLRv6oxldoejKSmtWfb4PnJgPXNYXS9zOsu9RenlJ/gid
-	 RTMeiHobDrSK/+oxLHVTobw30B0cfRH/u1pFWkuG+lVZCpMQgEYgHq/cSZ7+vceb7t8yP
-	 eT+YqjYil6V7abTLotzCNMWQ4wYGNjXb13Hz/ZKciAAR1gH3eaYT7NsyK0NFsn+TwvUf9
-	 +NF5rOM9Z5Y2O+IeKf0UuCSomb2bzn8WlTp4O+Y6XXxYQSYYccGdt2U1ZywsUrSBT4Chn
-	 SeIK8b54QD8SXlwJsJTbzuuJUHs17kAS/bnCH90nkQI4KcvubMG4fmUPcBTxHGJup8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740938;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bLjeQ1aS4+jBEP2r4rOOq7KSdtWVI8jhxAt8FiBpbGM=;
+	b=lKFCBJVx7xL+AwQd2dCx10RbVC/I5D7VrSWwbRPisT4Rvnx3Fd0ezz02te8Z5aRpJCxU
+	 GuaU5fYai8ZOBYtk1GRG+2J/c9akmOISap0cWL/EJa9j6hmdJuAHTz08HAVqEgxFRiPQK
+	 wh3qYzYGweWw9rY/w5OAnCN0+W4lHEf4fEV+to1zJHN+XWTH6vbmh9IIIGHX5RoSGKNG7
+	 4GCIQkD72U2AfVK7oUZzeiaTp+UIWaj0nG3uuN5a7bpW4fiwvlUrLdoneupdfY/XQfWjY
+	 /52fwvABfDmBS5pYL0OkIEiQUZ1XE90J6b3KclcHTc1DqvEPacdvN3OBjKtFPqrbfaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=UdblvysG;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CFG8kwkn;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Oyt+uADG;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0H11wqJi;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djGNz+Jm;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D835606A31D;
-	Tue,  8 Dec 2026 14:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D835606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90970606A31D;
+	Tue,  8 Dec 2026 14:42:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90970606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=UdblvysG;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CFG8kwkn;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Oyt+uADG;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0H11wqJi
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id EBADB22414;
-	Tue,  8 Dec 2026 14:41:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796740916; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jV7TKr1TfuIl768fkTO6d6MAIO5E562TZTUx+Vvizd8=;
-	b=UdblvysGSYNTx/3kMjZLtQJmoemxJyDuFkGdVBPGQnB9O/line5wuyS8VxwmxHmHtBOgzr
-	VC1jSBZO5+C4CQBQ+HVP+PmMSWCk0MrL3L1JXoIxuydoKcqH5dyMbZIr/sNaWn43i+QExg
-	3TEsK4ciWMXd5gcfdf7Y9VPp36Jr04Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796740916;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jV7TKr1TfuIl768fkTO6d6MAIO5E562TZTUx+Vvizd8=;
-	b=CFG8kwkn3Z2Az/qupDOWg/WHJxlH0354IOzclt94SmRVhFbq/jMzkIukdg/F5s26w4sraj
-	nUwPaWHhWhrAjADA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796740914; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jV7TKr1TfuIl768fkTO6d6MAIO5E562TZTUx+Vvizd8=;
-	b=Oyt+uADGBfOTwTuiXzJmLlrnXA3OYeZPdOHeIIGuo4DNGLYEXJjMz6rF0QGIIzQr+8m+h/
-	lk5y6C1AGa0oCUr1gxuSzdkPrzbdVgWxJPfT/qScVYzMuv1bdgjkugGdNh/jqRzKaU+/3E
-	IwvzheAWCb2aiwrNRtmGcwenVi6TFj8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796740914;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jV7TKr1TfuIl768fkTO6d6MAIO5E562TZTUx+Vvizd8=;
-	b=0H11wqJisfT10swK16IdwdaW97XFlS8+FmLrbObXKfOgRBgi8iJNKXIA7S2BnzZPh/FjsU
-	fmC+zT+vHY+eB4Dw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C1084134C6;
-	Tue,  8 Dec 2026 14:41:54 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id O9fhJjIXGGvGMQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 08 Dec 2026 14:41:54 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 5270CC9E25; Tue, 08 Dec 2026 15:41:54 +0100 (CET)
-Date: Tue, 8 Dec 2026 15:41:54 +0100
-From: Jan Kara <jack@suse.cz>
-To: Lingxing Guo <lingxing.guo@linux.dev>
-Cc: Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, Ritesh Harjani <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Tao Ma <boyu.mt@taobao.com>, linux-ext4@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ext4: fix fdatasync(2) after in-place overwrite of
- inline data
-Message-ID: <xdhlnspk6jjqhnyuha74pd6xwhncyeztqd3vgw6lzlkdcjng4x@pakmnugdh5kz>
-References: <20261207100902.702076-1-lingxing.guo@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djGNz+Jm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796740938; x=1828276938;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bLjeQ1aS4+jBEP2r4rOOq7KSdtWVI8jhxAt8FiBpbGM=;
+  b=djGNz+JmI5dgpEU2a4lGQcmPpVF2QBKvT55pCozct2pVpeq/Mmz6pBHm
+   hwBN8cL19VdC1oJLn/ysnz1lEkMZL3q3sjxvlJ0aJjvM/V+V36dlIcuWh
+   1lTmO9NodKHMdh4MFlBkJrp5tf3qOMxShlxIDZZWVsjnOSFyg3erMjOgU
+   COM9KY6E1fQDSrtWZzOlTHfN3gPoEp8YCjyOuM447/b2UAzmuiH2zp1ZQ
+   7DYyI/4K22Zn835JSVps4jHn9gZdP2/4W8M66GC7mZXqkuIq/seg57piy
+   Jcl+1/04tda962bXLmpeRSH6wbT2a/s2PfiMODDEc1G/0Cv5mIwrWL3nv
+   A==;
+X-CSE-ConnectionGUID: Tg3H1K2FRZKJIfOIB2r1kQ==
+X-CSE-MsgGUID: iFpF+WN1QUSKBYMwdicWQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5664290"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5664290"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 06:42:17 -0800
+X-CSE-ConnectionGUID: MrNMAA1rSM+YNYc+lOKcDA==
+X-CSE-MsgGUID: B91vozPJTAyPIkeMbcIklg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15526705"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa001.fm.intel.com with ESMTP; 08 Dec 2026 06:42:15 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 34E4C99; Tue, 08 Dec 2026 15:42:14 +0100 (CET)
+Date: Tue, 8 Dec 2026 15:42:14 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Sanath S <sanath.s@amd.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] thunderbolt: Always generate the USB4 host router UUID
+Message-ID: <20261208144214.GI3985361@black.igk.intel.com>
+References: <20261207-thunderbolt-v3-1-bec6b6a6688e@amd.com>
+ <20261208072931.GD3985361@black.igk.intel.com>
+ <d52f46c6-f078-40ef-abb1-68cebeb4ab1e@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,108 +85,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207100902.702076-1-lingxing.guo@linux.dev>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	URIBL_BLOCKED(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email,linux.dev:email];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	TAGGED_RCPT(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,taobao.com,vger.kernel.org];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,linux.dev:email,suse.cz:email,suse.com:email]
-X-Spam-Score: -11.30
+In-Reply-To: <d52f46c6-f078-40ef-abb1-68cebeb4ab1e@amd.com>
 
-On Mon 07-12-26 10:09:02, Lingxing Guo wrote:
-> For a file with inline data, a buffered write stores the new contents
-> in the inode's raw buffer, which is journaled metadata;
-> ext4_write_inline_data_end() clears the folio dirty flag and relies on
-> mark_inode_dirty() to get the new contents into the running
-> transaction.
+On Tue, Dec 08, 2026 at 08:30:30AM -0600, Mario Limonciello wrote:
 > 
-> However, when the write only overwrites existing bytes and does not
-> change i_size, ext4_do_update_inode() computes need_datasync = 0 and
-> only advances i_sync_tid, leaving i_datasync_tid pointing at an older
-> transaction that has already been committed.  fdatasync(2) then picks
-> that stale tid as its commit target, jbd2_complete_transaction()
-> considers the tid already committed and returns success immediately,
-> while the transaction carrying the new inline data is still running.
-> A crash in that window can revert the file to its old contents even
-> though fdatasync(2) reported success.
 > 
-> Fix it by recording the transaction that carries the inline data in
-> i_datasync_tid, mirroring what ext4_journalled_write_end() has always
-> done for data=journal writes, where file contents equally live in
-> journaled metadata.
+> On 12/8/26 01:29, Mika Westerberg wrote:
+> > Hi Mario,
+> > 
+> > On Mon, Dec 07, 2026 at 09:01:52AM -0600, Mario Limonciello wrote:
+> > > The software connection manager derives the UUID of a USB4 host router
+> > > from its UID. The USB4 spec however requires the Domain UUID used in
+> > > inter-domain communication to be generated according to ISO/IEC 9834-8,
+> > > and the host router UID is not guaranteed to be unique.
+> > > 
+> > > If the IDs are not unique then when two of these hosts are connected
+> > > together each side sees its own UUID in the inter-domain UUID response,
+> > > treats the link as a loop and never bonds the lanes, which caps the
+> > > host-to-host link at a single lane.
+> > > 
+> > > Generate a random UUID for USB4 host routers not managed by ICM instead.
+> > > ICM-managed routers and device routers keep their existing UUID so it
+> > > stays stable and matches what ICM reports.
+> > > 
+> > > As a side effect the host router unique_id in sysfs and the MAC address
+> > > generated by thunderbolt-net now change every time the domain is probed.
+> > > Update the ABI documentation accordingly.
+> > > 
+> > > Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> > > ---
+> > > Changes in v3:
+> > > - Skip the random UUID for ICM-managed USB4 host routers (Sashiko)
+> > > - Shorten comment, commit message and ABI text
+> > > - Link to v2: https://patch.msgid.link/20261204-thunderbolt-v2-1-fc467b34c03c@amd.com
+> > > 
+> > > Changes in v2:
+> > > - Only randomize the UUID of USB4 host routers. ICM-managed and other
+> > >    non-USB4 host routers keep their existing UUID (Sashiko)
+> > > - Document in the sysfs ABI that the USB4 host router unique_id is
+> > >    random and changes every time the domain is probed (Sashiko)
+> > > - Note in the commit message that the thunderbolt-net MAC address of
+> > >    USB4 hosts now changes on every probe
+> > > - Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
+> > > ---
+> > >   Documentation/ABI/testing/sysfs-bus-thunderbolt |  3 +++
+> > >   drivers/thunderbolt/switch.c                    | 13 +++++++++----
+> > >   2 files changed, 12 insertions(+), 4 deletions(-)
+> > > 
+> > > diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> > > index 4c954cb6b5e41..fdbe903ac9c4b 100644
+> > > --- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> > > +++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> > > @@ -192,6 +192,9 @@ Description:	This attribute contains unique_id string of this device.
+> > >   		newer hardware) or based on UID from the device DROM.
+> > >   		Can be used to uniquely identify particular device.
+> > > +		For USB4 host routers not managed by ICM this is a random
+> > > +		Domain UUID that changes every time the domain is probed.
+> > > +
+> > >   What:		/sys/bus/thunderbolt/devices/.../nvm_version
+> > >   Date:		Sep 2017
+> > >   KernelVersion:	4.13
+> > > diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+> > > index 8899fea713ac2..ccc263016164c 100644
+> > > --- a/drivers/thunderbolt/switch.c
+> > > +++ b/drivers/thunderbolt/switch.c
+> > > @@ -2873,10 +2873,15 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
+> > >   		return 0;
+> > >   	if (tb_switch_is_usb4(sw)) {
+> > > -		ret = usb4_switch_read_uid(sw, &sw->uid);
+> > > -		if (ret)
+> > > -			return ret;
+> > > -		uid = true;
+> > > +		if (!tb_route(sw) && !tb_switch_is_icm(sw)) {
+> > > +			/* The USB4 spec requires a random Domain UUID */
+> > 
+> > No need to resend for this, I can change it while applying but the spec
+> > does not really require it to be random. It only says it need to be unique
+> > unless I'm missing something?
 > 
-> The issue was reproduced on ext4 with inline_data enabled and
-> fast_commit disabled. After an in-place overwrite, fdatasync(2)
-> returned success, but the original contents were restored after
-> a simulated crash and journal replay.
-> 
-> The failure reproduced in all three trials. In comparison,
-> fsync(2) preserved the new contents, and fdatasync(2) did so
-> after applying this fix.
-> 
-> Fixes: f19d5870cbf7 ("ext4: add normal write support for inline data")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
+> Spec indicates it should be generated using ISO/IEC 9834-8:2014 spec.
+> So using generate_random_uuid() is a proxy for that.
 
-Ah, very good catch! Feel free to add:
+I cannot read "random" there anywhere. Anyways are you ok if I change it to:
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+	/*
+	 * USB4 spec requires unique domain UUID so we generate random one
+	 * here.
+	 */
 
-								Honza
-
-> ---
->  fs/ext4/inline.c | 10 +++++++++-
->  1 file changed, 9 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-> index acdc65ce47960..bc7825f454eae 100644
-> --- a/fs/ext4/inline.c
-> +++ b/fs/ext4/inline.c
-> @@ -875,8 +875,16 @@ int ext4_write_inline_data_end(struct inode *inode, loff_t pos, unsigned len,
->  	 * ordering of folio lock and transaction start for journaling
->  	 * filesystems.
->  	 */
-> -	if (likely(copied))
-> +	if (likely(copied)) {
-> +		/*
-> +		 * Inline data lives in the journaled inode buffer, so
-> +		 * fdatasync(2) has to wait for the transaction carrying
-> +		 * it, in the same way as for data=journal writes (see
-> +		 * ext4_journalled_write_end()).
-> +		 */
-> +		ext4_update_inode_fsync_trans(handle, inode, 1);
->  		mark_inode_dirty(inode);
-> +	}
->  out:
->  	/*
->  	 * If we didn't copy as much data as expected, we need to trim back
-> -- 
-> 2.34.1
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+?
