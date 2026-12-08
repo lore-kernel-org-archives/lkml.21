@@ -1,69 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731071;
-	b=pLdTNmJv1WrF1IaCj8md8A1DO+jhCU8D7RcZ607EcvKWb4pb8RRE/tI68L2N9qWMwx1k
-	 62l0ZbJ6aoSJFWfa3yZHPsO66Mo0YA/YOKywphDeP/Uf5fZDxU82YHy0Tql61yV/rOiP5
-	 U+q2Ziv2xhlRORUe/ue+Udogaen9uTOZxFivXJcfraaEbRzl48DbjCgWoDyiDvDWyTjjn
-	 +tkQVWxnt8T15pw2FxqXfkUokGovKAnujlxqrKai9YGccu7V3PPz/jwM9uOzPqBHfCbsx
-	 U4gM/wyIQKHrMTzL9LuwASVbmV1GbdMPJ/I/mZcSNNOw9nahd3R3XW+0rb2CK5oepYA==
+	t=1796731111;
+	b=0JwpCtIykWOVcm4o1kUr46MgF8I4+Y/CHPsn7CUdX41Qpa6mC6m0RebdwVkd2F2oayrD
+	 DMSX832XD3oPbCu2uLUKhVOQfs+ilrVp3qhXeno6m7xVuqyBqjdIieKOSqdWQjnksgivP
+	 PM/QUwk76PPjoU9M1KujF4WfupilCBOGaGlA24Mq0aOKwOPohmhjYJWJ1TWABczz0WgpR
+	 n8t5J4Ryl6O3KEH8855sjyWOJse7EwZEZoaBOXEMPYWDeDBCC2R/FJevZpTfFVaBfeoK3
+	 W9tHDVzU2TKztVXcCay82K06XorKn+X/W6XGMo9MCBnaHIj9O4nuIMfFAh0QEWBnGFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731071;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=A99VvgeANA9ehdaE2WVmyABb9aJLCjUqj5KY8ouE1kI=;
-	b=F4OQI64gT8EYewoKU6bIJyCA26Y36WgZjScqStsqnxFNmKjJ8VOEcxDpfRPdqGspmNpm
-	 kJr9LOgvkkPWxlpM7Q8LCb/u0QfAVI8DyOu3yydpQ/qVU5Th1eLDkNI/J8K4kFn3su2s5
-	 haTWxUtMLJiwjdzckhorvZlB7ACi65Fx7cZYdo/StxhXLyLJh1r/pThGaBf9RjACyyvmq
-	 7h3z9lOtX1pAUY3B5L1+taWCTt8UZIOiA5m8uKRSRdms8kltTtnTW3UWhS25UTpL29B5L
-	 dvHfP1SeJLVP+HuzDw2pF4YSesNz0PwD3Xa4v8KxXTfSdBewcK6SJ+V9dh/M3g1MN9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731111;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=dropi+WzEBjvfOJcMgDFWJR/cXJ+aVI8n8we/wXzJkM=;
+	b=KuHmy3aLck8VUfjeiotII8sJo4iMqC0RlUJMLTqRG5TVQOxe+gj/kwjlpeiNvJ4vdnFO
+	 TeG1OUFTFtUK033CQGlH4bFMhRIybTj29jjOyJI094bEiDaWhDp35SYNsl2ZzQSBDolbI
+	 53FNBKtcrE0E23GtttKc3R/gX+/sY653jNR0zRhVbFalU2AJ4sgOtFC/PyhRHa2Nuc79N
+	 6iPuwLGJ9ScODOm936tDzfsbRNJtXxto9QK1eCwqY2Ri2yrDSqgnMsStVPiEJ9sjIBFmH
+	 CqNEVOcis4fr/bt1kNpHQnQOuDNxBi5zeYFOAMaF31xipvAiO/FpULjHzg9ZHoS4zbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=DuNg3r6I;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="LUKLS/Rk";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB66F606A68E;
-	Tue,  8 Dec 2026 11:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB66F606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A2B606A31D;
+	Tue,  8 Dec 2026 11:58:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A2B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=DuNg3r6I
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jkHXP2HbFz5B7RM;
-	Tue, 08 Dec 2026 19:57:41 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796731061;
-	bh=cTd7t14ynBxcmSvxudZ+2OKn76m4F7omp6v342TovMA=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=DuNg3r6IwXpCIfr4SW1vzxG/DOCmU0aTWOFECBTB8LYcOzbo2P9PgSJTc+7+BFSle
-	 sm4Midvk6OQa81zy1OmX0KF6SfMbzB9HGapMki8Qr63Q9Bukr7CprHrFmV70f5SDGm
-	 6rPXqqCUarlvyl4f3XRIr/oD8vPXQu7KTeDwAMLihMCqlFgLKIqtybq7yFqCdK3xHU
-	 eZh0GrL51LVxq6ufjaq94BgrJwKunM5Am0LKWAA2qWZFRtbZjaUGiBHUNv9vjnyX07
-	 uKM1299Uy8GBPeWebeay4FKFACpnH9k9psu6Zl95axdVTU8YDjSHDKy46hGc8pndHB
-	 9qjvQWBoYz7iQ==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6B8BvaQ3033601;
-	Tue, 8 Dec 2026 19:57:36 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 8 Dec 2026 19:57:39 +0800 (CST)
-X-Zmail-TransId: 2afb6b17f0b30ad-2be92
-X-Mailer: Zmail v1.0
-Message-ID: <20261208195739799JhnUEUoZOFLzraxTpSQ7O@zte.com.cn>
-In-Reply-To: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn>
-References: 20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn
-Date: Tue, 8 Dec 2026 19:57:39 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LUKLS/Rk
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BUJHX3640442;
+	Tue, 8 Dec 2026 11:58:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=dropi+
+	WzEBjvfOJcMgDFWJR/cXJ+aVI8n8we/wXzJkM=; b=LUKLS/RkWKeG7adpEFT9jO
+	+ocDKGM9UwsmkcBJq6+w+fTDZfiLFPfUWStTZqMi5ICH/E1EuaPO6HgUjgnVS4K2
+	vsz3+2bV5iwtU0VuuW8bQsXyjWFLk9oBWQXUlYIca5g7jG+d39OcSYBxxt64m6WZ
+	AeLh2FLokaf03clGn33R1avoqrPFysrHPCize04DA3KFwLxIbsCnRrQz3IhnMtMV
+	PMOxk6NhHG/i9UBYeK+k21P6a0hBvtiGzC6tLrQEsUtQQD75k/sr3uHq0N4SPL3v
+	dkLJKG/wQIPIWvNFXHaYli1Ztk3/37uANgMB9rIFiPDPYcaGirf218BkHz9ss2LA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7k28y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 11:58:06 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BYJKe2943364;
+	Tue, 8 Dec 2026 11:58:05 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5h226e-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 11:58:05 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Bw4sj60096770
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 11:58:05 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DBAE858058;
+	Tue,  8 Dec 2026 11:58:04 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4794058057;
+	Tue,  8 Dec 2026 11:58:00 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 11:58:00 +0000 (GMT)
+Message-ID: <c3aeb99f-cbc8-4762-b048-350e626c7c6d@linux.ibm.com>
+Date: Tue, 8 Dec 2026 12:57:59 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,80 +85,131 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <dsterba@suse.com>, <linux-btrfs@vger.kernel.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, <neelx@suse.com>
-Subject: =?UTF-8?B?W1BBVENIIDEvNF0gYnRyZnM6IGRlZnJhZzogc2V0IHRoZSBjb21wcmVzc2lvbiBpbmNvbXBhdCBmbGFncyB3aXRoIGEgY29tcHJlc3Npb24gbGV2ZWw=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B8BvaQ3033601
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Tue, 08 Dec 2026 19:57:41 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B17F0B5.000/4jkHXP2HbFz5B7RM
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/10] KVM: s390: Share mcck_volatile_info between KVMs
+To: Andreas Grapentin <gra@linux.ibm.com>,
+        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+        Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Namhyung Kim <namhyung@kernel.org>,
+        Mark Rutland <mark.rutland@arm.com>,
+        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+        Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        James Clark <james.clark@linaro.org>
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
+ <20261204-host-irq-v1-3-a8387ee8a380@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261204-host-irq-v1-3-a8387ee8a380@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX/Xua011C0sQY
+ QCKIXIfODgHLC4VnY1sxybG/Sw/crDyWfe0/xg3TGslG7wNwbtHpHx0bxtVU6IYVI9f9TnsKn+K
+ QajrR90LFvgET9XmOMDuyHKdjLj2rx52J6S6ku68XckIpMubgcEGQFceaWH5Vrj8N9vYbVRqxLx
+ QOph/ayNz6q610CQhMQ0I/FH/TI3MTLc8n1ZZYRDaKfAzlr99672zJD7GQ4bpp3U4mSchQYd/CT
+ cXigeVloOSrX6CGa1TVexvr/8h7QxgIROU3CaovaYEZQOiZybdEDJX0rRywZgtBvKNEV98PH5H8
+ NxlI/963+3W0uAb/d6wsJuLp3x6AmwxCXG0xFH9C2UJlOWfIlDy3PTA4m+v/kOlAo1h2f9U/EWD
+ Z+qIMTT5/ckRi8ARoyF/oGWYJJ2PTZCpZkEiBAs9Q6C40ztWWH/Kv5/TliVsihmknZXHGqcZxe8
+ 5fZRyBu1Efel7Rvw3Vg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX7wsju4yqnsoE
+ kk63KGDRrCuoeR4JWIi+ED8qpbL2igeldN68y38wAuBGVnYBapjuiXRBB2fDgPso5a+MH/SKANV
+ oKXJnEfr2MDY6o8gH4itOGiD7r7URhI=
+X-Proofpoint-GUID: tDX5dWoKC4oe7jDjJDouTKeO3Gz85qU2
+X-Proofpoint-ORIG-GUID: XnGhqtY8L61Nc_Rl3N3IrIgPdLOTWvYF
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17f0cf cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=sfr9ulzW_mjNI1ineb4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080038
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Am 04.12.26 um 13:09 schrieb Andreas Grapentin:
+> From: Steffen Eiden <seiden@linux.ibm.com>
+> 
+> Move mcck_volatile_info from asm/kvm_host_s390_types.h to
+> asm/kvm_host_types.h such that both KVMs can use the machine check
+> information to be able to handle machine checks while the CPU is in the
+> guest mode.
+> 
+> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
 
-BTRFS_IOC_DEFRAG_RANGE takes a compression type and a compression level
-(commit fc5c0c582587 ("btrfs: defrag: extend ioctl to accept compression
-levels")).  Both are stored in the same 32-bit union member of struct
-btrfs_ioctl_defrag_range_args, with the level in the second byte.
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 
-btrfs_defrag_file() decodes them into the local compress_type and
-compress_level and uses those for the rewrite, but the code that sets
-the incompat feature after a successful defrag still compares
-range->compress_type against BTRFS_COMPRESS_LZO and
-BTRFS_COMPRESS_ZSTD.  With a level the union value is type | level << 8,
-so the comparison never matches and btrfs_set_fs_incompat() is not
-called.
 
-A filesystem can then contain ZSTD compressed extents without
-BTRFS_FEATURE_INCOMPAT_COMPRESS_ZSTD, for example after "btrfs
-filesystem defrag -c zstd:9" on a filesystem that was not mounted with a
-compression option.  The superblock feature set no longer describes the
-extents, which user space (dump-super, sysfs features) and non-Linux
-btrfs readers rely on.
+> ---
+>   arch/s390/include/asm/kvm_host_s390_types.h | 14 --------------
+>   arch/s390/include/asm/kvm_host_types.h      | 14 ++++++++++++++
+>   2 files changed, 14 insertions(+), 14 deletions(-)
+> 
+> diff --git a/arch/s390/include/asm/kvm_host_s390_types.h b/arch/s390/include/asm/kvm_host_s390_types.h
+> index 9e348a530421..d7a5eecf0444 100644
+> --- a/arch/s390/include/asm/kvm_host_s390_types.h
+> +++ b/arch/s390/include/asm/kvm_host_s390_types.h
+> @@ -88,20 +88,6 @@ struct esca_block {
+>   	struct esca_entry cpu[KVM_S390_ESCA_CPU_SLOTS];
+>   };
+>   
+> -/*
+> - * This struct is used to store some machine check info from lowcore
+> - * for machine checks that happen while the guest is running.
+> - * This info in host's lowcore might be overwritten by a second machine
+> - * check from host when host is in the machine check's high-level handling.
+> - * The size is 24 bytes.
+> - */
+> -struct mcck_volatile_info {
+> -	__u64 mcic;
+> -	__u64 failing_storage_address;
+> -	__u32 ext_damage_code;
+> -	__u32 reserved;
+> -};
+> -
+>   #define CR0_INITIAL_MASK (CR0_UNUSED_56 | CR0_INTERRUPT_KEY_SUBMASK | \
+>   			  CR0_MEASUREMENT_ALERT_SUBMASK)
+>   #define CR14_INITIAL_MASK (CR14_UNUSED_32 | CR14_UNUSED_33 | \
+> diff --git a/arch/s390/include/asm/kvm_host_types.h b/arch/s390/include/asm/kvm_host_types.h
+> index d308739ebcf5..4cb7c35f11d4 100644
+> --- a/arch/s390/include/asm/kvm_host_types.h
+> +++ b/arch/s390/include/asm/kvm_host_types.h
+> @@ -3,6 +3,20 @@
+>   #ifndef ASM_KVM_HOST_TYPES_H
+>   #define ASM_KVM_HOST_TYPES_H
+>   
+> +#include <linux/types.h>
+> +
+> +/*
+> + * Stores machine check info from the lowcore for machine checks that occur
+> + * while a guest is running. The lowcore fields may be overwritten by a
+> + * subsequent host machine check before high-level handling runs.
+> + */
+> +struct mcck_volatile_info {
+> +	__u64 mcic;
+> +	__u64 failing_storage_address;
+> +	__u32 ext_damage_code;
+> +	__u32 reserved;
+> +};
+> +
+>   #ifdef KVM_S390_ARM64
+>   #include <asm/kvm_host_arm64_types.h>
+>   #else
+> 
 
-Compare the decoded compress_type, as the rest of the function does.
-
-Fixes: fc5c0c582587 ("btrfs: defrag: extend ioctl to accept compression levels")
-Cc: stable@vger.kernel.org # 6.15+
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=-1) with a 512 MiB
-btrfs image created by mkfs.btrfs 5.4.1.  A static PID 1 init mounts it
-without compression options, writes a fragmented 1 MiB file and defrags
-it with BTRFS_IOC_DEFRAG_RANGE using COMPRESS | COMPRESS_LEVEL, type
-ZSTD, level 9, then verifies the data, counts FIEMAP_EXTENT_ENCODED
-extents and reads the incompat flags with BTRFS_IOC_GET_FEATURES:
-
-  base:  fiemap_encoded=8  incompat=0x161 (no COMPRESS_ZSTD)
-  fixed: fiemap_encoded=8  incompat=0x171 (COMPRESS_ZSTD set)
-
-Both runs compressed the file into 8 extents and read the data back
-unchanged, but only the fixed kernel set the flag (kernel log:
-"setting incompat feature flag for COMPRESS_ZSTD (0x10)").  Both used a
-fresh image and produced no kernel warning or crash.
-
- fs/btrfs/defrag.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
-index c6482aefa2a5..6de6571dc346 100644
---- a/fs/btrfs/defrag.c
-+++ b/fs/btrfs/defrag.c
-@@ -1490,9 +1490,9 @@ int btrfs_defrag_file(struct btrfs_inode *inode, struct file_ra_state *ra,
- 				     &inode->runtime_flags))
- 				filemap_flush(inode->vfs_inode.i_mapping);
- 		}
--		if (range->compress_type == BTRFS_COMPRESS_LZO)
-+		if (compress_type == BTRFS_COMPRESS_LZO)
- 			btrfs_set_fs_incompat(fs_info, COMPRESS_LZO);
--		else if (range->compress_type == BTRFS_COMPRESS_ZSTD)
-+		else if (compress_type == BTRFS_COMPRESS_ZSTD)
- 			btrfs_set_fs_incompat(fs_info, COMPRESS_ZSTD);
- 		ret = sectors_defragged;
- 	}
