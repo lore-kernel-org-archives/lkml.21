@@ -1,134 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796732332;
-	b=xuVXaa/INTByKRpZ4NglTJ35xTwIh8QiLYyRjpcIDC9fmeiSADJgxOYAjGdZwmyjweaL
-	 wRcuwaR5lQ/rI0Wk/11PrMvRfSlAJv9CrqaHPm1wIJPQChykJWYybA9IfZhzgG6I8Oksc
-	 KUpreYjV6S0YUHgdFyMFlPb9F5VwPE6bIdGrhT63HOHcAEGZESIDMV7Ukz/D3gWd79tQl
-	 r4rNtixaeLAiIvyG8aU58q9anXbq0JRW+eAg/70hioBNI09BW33+EhBZ77TdhR0w2sjAb
-	 VRoGXS1VWJeGoWqeo0kvqtTLiH0mW3tdMtKca8PzjMf0xV8QOYky1XZMaBIGSdHqiPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732332;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=mAizqAclZomDhcH8Lxo0gOH6Q6Z68ZgbYPtAuZZzhAU=;
-	b=H2VZXPqg5osoem3y7uhhw+g045fta4Iud+jtTdIznckhlokFm1y2sGlGF3H25BlXuJsi
-	 cgBDQIHvkRRvM7y3N74Ley7gg/6zr7pFsL19bZgxkRVMk7868Bowk06wjHkTobiR1xOuk
-	 HCFOSeNWiA2DHrZv/MLqBXaH7ZKSMPZIqZ+pbzUKCxYsC9K5egyLqHncmEi+Dwm1ovXVd
-	 YOI+PSHgZKGLCrIOl9OtG4Zf/48yabif0KEpD3CSEUf+uhdkJPnglGHvRh3skfD4s3pqA
-	 8i04EPFc4wN0EhfNMtf5e30wmKvz1KkB5Pmu/LgxZ837PCw8WWXMkMBzO1V5oZjmR7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mjmRVOUN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796732435;
+	b=vQWTpXuGv7TTbA8oFTx26uQO3KihdBhdCkEDX/OaEBri4F13D5sL/3YWD/TVGXI8espU
+	 7FKu8GcqmiWrmjRC5r+FF0iw2hYkXj9RysfDA0r56iJWN1Emsc1+Ls8msFIN0PN2Wytmj
+	 ryoaBo0bpDJmyfgXvT16Wr8WpX0QUZ336GnEYMV8WEsbkoYMLWzNasUcJwT8NxUkgJtGc
+	 JpEd1Gblr0Vc3dHHeeALOWZSMHPi3mpQzomgHrZoNPZiDVp2mnnYqHtiG+unc3cRdGcFH
+	 DohFiCz1ibsA1+dLc38ee158jc0r3pywxXjBrNT+QPM6JoKZQXHJIsFsx/WdAIiV9HA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732435;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=0qI0lg+6yT1InLou+XocS/Cd8WZYqwu0wOWwKkc5CGI=;
+	b=O4tZKcfDd3KssXJ4N3J4akC7/PE8Uq6+3YZq+1Zhis/4xOnacJyNIr1EbxRXnk1kKnbL
+	 fJlaqCxD2iKe0eYXDRa0G4ay7sKBYnZ32r7xj9rl3nwJtgP2i3rWyMcOxxRoYDjmyxx3y
+	 BxDUJn8Uqo4CsYgf7fFvcoAsdIGxeI04i92vSdS1KSxeoPxE0hGg09TqOfAL5KAUgliyI
+	 wwGjBb/sJxiNdA+/55l0FrZjfnB5vPrS64r/V1x0LF/LsiZba7hElKfXfo82J0N0vVPxV
+	 H37K5Z8VbzTcjoNWJOnHj8sJqssgowEkwrbgzbx1E6qHuT00OkByDpv5nw8wbgIwj+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bWLt+gMj;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4BA606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E4BA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F93606A31D;
+	Tue,  8 Dec 2026 12:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F93606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mjmRVOUN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796732332; x=1828268332;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=mAizqAclZomDhcH8Lxo0gOH6Q6Z68ZgbYPtAuZZzhAU=;
-  b=mjmRVOUNC8tMMw8WEC7nAb64JVYbxSvunO+83jFNgHhBzgbxA8ryxFp0
-   ohi/Hl8m26rhbo2mhm+Kn48dr4Sv+7LNaiVZHG9u7nu2Bxso3g5RVLVzH
-   e2oOWd66St3YfNgnmwfDeZ5TbaExi3PsPkWPRtUKSTCh8qPwiF1z2vEDo
-   YPkpTOuc7fKIZK77m4OXRyLORWb9+tlXb+YTD7+5J5JGao/ZVVvEggTOY
-   MEOs14WUZu9d/wRfhzth9H78MqvKEfxKkq/UhTltmSVCpp2g2blUIrcwt
-   qYqSAUceHKJYeOgNTkG19CPaFWz/zPFqLJZmy/YpOePCqYt814YrcoBVX
-   Q==;
-X-CSE-ConnectionGUID: zygvo+9lTQ6ybJSh2D/xCw==
-X-CSE-MsgGUID: B/oUTI5lRoC5pQNITu67Og==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5597914"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5597914"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:18:51 -0800
-X-CSE-ConnectionGUID: hevdYkaXQFKlkOsCDyNpmA==
-X-CSE-MsgGUID: B8p4ViCsTOKFSG6OV619ow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15100848"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:18:51 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 04:18:49 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 04:18:49 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.42) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 04:18:49 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z9NI7LZzMOoAV+N8c9F2xDBQke5+HUlr6s/8d2aQgsjGe5jY9nvH76e8tCylGywsGZNb2oxnHxFIjznWai9dJcs2n7iEQDksLgtH6rUICaWa2sep0K4MS85Ulz2wo5+tUtlBz/818YHFsxMgjk1BelFhiAeywvZ4WEdncPuoE8/3WrZzQomRRWeCMsC5w7USlPWHoZOf1z9Pp1dxns43NsMk7mTn+8u3Djuvu4r0nK0cbkJahOyzIbZvCNfkIYG/DhYBAT94I1NvXq0T/cD2XHDykNDD0XVPKTHd46xdkRSiz5t/aIPlqiAiQQs0k46/R46hmwPnH2JzSnnQWf45Iw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mAizqAclZomDhcH8Lxo0gOH6Q6Z68ZgbYPtAuZZzhAU=;
- b=orMacjDZlnW6sCMuJADx6Tali59c57GrQh05QAKr83pYIO89YF07d6eCUvGsLJdw4xk6cYxPkcOMKhlsMKmUNS5gBr9VzsCTgiqOu2ChnC4YLshJRkJ6ODceRvRkUEYrBmCCeClehmWdNFhbFeVYheGQ4L6kYYknLgpTU0i8N4pUR8JGcbNjRRcFRcEUxFl8//uJ5Jlc7vTUBCrWrEgOaqlNLdV597cVamaBVIKrwTc5VQ57GyR9HZfhSt6VIWM9SkHSpnl2+/qnQ/Dg5xFc7enGKFi9NrJnpmZEjP+YehPxSldRPfpkhm5AzxuhZ7uaKSbwDpxNCVG51Go4eK6dNg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
- DSWPR11MB9871.namprd11.prod.outlook.com (2603:10b6:8:4e2::15) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Tue, 8 Dec 2026 12:18:42 +0000
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 12:18:42 +0000
-Date: Tue, 8 Dec 2026 20:07:44 +0800
-From: Chen Yu <yu.c.chen@intel.com>
-To: Tim Chen <tim.c.chen@linux.intel.com>
-CC: Hang Zhengyang <hang.zhengyang1010@gmail.com>, Peter Zijlstra
-	<peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Juri Lelli
-	<juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
-	<rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
-	<mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak
-	<kprateek.nayak@amd.com>, Chen Yu <chen.yu@linux.dev>, Luo Gengkun
-	<luogengkun2@huawei.com>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] sched/cache: Update nr_running_avg before testing it in
- task_cache_work()
-Message-ID: <axfzEOxnMAQkTdNs@chenyu-dev>
-References: <20261203073737.2470074-1-hang.zhengyang1010@gmail.com>
- <49399d692c29849e7ebbd6f7ad62b2998a3d1ce1.camel@linux.intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <49399d692c29849e7ebbd6f7ad62b2998a3d1ce1.camel@linux.intel.com>
-X-ClientProxiedBy: SG2PR02CA0131.apcprd02.prod.outlook.com
- (2603:1096:4:188::6) To DM4PR11MB6020.namprd11.prod.outlook.com
- (2603:10b6:8:61::19)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bWLt+gMj
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029da6b4;
+	Tue, 8 Dec 2026 20:20:29 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,254 +48,164 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|DSWPR11MB9871:EE_
-X-MS-Office365-Filtering-Correlation-Id: fbca6ab5-142a-4a4a-22dc-08df5525658f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|10067099003|261022105027099003|56012099006|261102123227099003|261009223027099003|261021123027099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003|261021121427099003|22082099003|18002099003|5023799004|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: /DJYszzDEGdPRIHII9TnsTnuCIFSgfDMStH2MHHrc6jOk5SIYPvH815/vXiyj0S3kjbJi/ZjcKNeETTBDVFuVf3gHYHMqp+zsT+lIUSyrivdA28I6Ds2leJhCDN28QjCFifEgJH03wFBm9dwt5B4pybKX3UakUdWUC4m3XH410kcI4oecFCSZhuJfTAI5Xx2xXbUysiYzKabLoNZ0P7hE768x2Ya697s7GfKJYnw3wpU0jf/IO8qwLTIzCabaeuMqdshA3Guk7sC3h0EimwiowHd1lng1aFMpHiAw4TVSppb9n0qpATbkqtmlz2b+IPhIacce/W9ECuK1Y24Z/fhdwadUD5DOKdbSFYLrbWpO8mJN4ziY5e3lePtF6gD2NHQ2YTlMyElCUwR2+gKqoyHj/C0DHQ9krw64V0DSNBLmzl7LGs2zTJBV9mUZwI/CEaV5zQiCl3jEIgsfrne0Ld6LREymobciERlbOemjQQQBdJq9M2EfjTk1WDTiAuxVlMgwTWiuh26c/IsfeebKlgK9SuEwMPYMS/6rkGUKxLjhiACIXhL0shGMHgoo/3vDoUsvLZRNg+nzyhX2gDaZTiyicSrXLy6/OItIV0bxPCfz+Tajh3Vsqp2hwlnuPHwpvB97GJpTnPDJuHLQJd7o6IfhGXG/eF01AJkvzQxUTkGnJ0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(10067099003)(261022105027099003)(56012099006)(261102123227099003)(261009223027099003)(261021123027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261021121427099003)(22082099003)(18002099003)(5023799004)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?XaTzYlGT9JujAS9XSZ/bCtwv7gqU7OIqj0ud1aVrM5UslqXTM6pQP0QfpCSm?=
- =?us-ascii?Q?BfempUIKv7RkZLbCBiBfzMXSAz727VXcZmBxIX0mT8orDNyxIpVbhy+loXCj?=
- =?us-ascii?Q?ts0uG2kmqkCYP5qo/2gNeZQqnvsaj2PDVB/O7E+RzC5cpPkoba+nEY4y9zSS?=
- =?us-ascii?Q?9KIHEh2TgQutPlPa1G+gAECrVjF6Gi4v/ajeOtnJwokg8HWyyQiuuoBAL0/p?=
- =?us-ascii?Q?mXIS7y5vcqQn0S8WqBUgbOueOSAgxgtaDBFhSHENkgOIcPTO3hcLbFYENYOx?=
- =?us-ascii?Q?o0pO14wB26fHwI5sQ0RBNASgOUnpjEnovoNTCOrMKkdrA03toGJTvs9ztRJu?=
- =?us-ascii?Q?P5dJN0QMEACPoh1h6KCWBaoswGP6Lc6VcUCuVMj4FRFN5mYIzmApeAGngzTY?=
- =?us-ascii?Q?YbebT8G0CA+6NccbgtNh9TDP4AL9bNkqqQrEyp7jsEQ+3I52VcrEBHUxVzyS?=
- =?us-ascii?Q?nabW7uDQ1wRSYU9BIysAXuBJJUJPRJQ2v4JKK7bGfAj4XIoga2S16dO7JjfD?=
- =?us-ascii?Q?7nk7JTJMMljZXCGlpr4SUruSWSu0Q2v5tL3kk1T+k6I4wtKwR9071xeOtrm6?=
- =?us-ascii?Q?xXxJfrMcdkr/ciViSUXaj+WUUc6EDHKcPQlst/jCvsqeS7nrQ6imqgzAkYzs?=
- =?us-ascii?Q?dESK/wdq+FajUH3CZyYTdcu06IaXBv/27GQRgK494K2jsIl0MWJtnHVd6ZUO?=
- =?us-ascii?Q?KWa/n9SYzXQr5kdS0ihQrbWOEX/r6BXISVSBF4FVDyNwPYLcf2wkIlAA8ric?=
- =?us-ascii?Q?wSg5/F1IjM9zlyg41N87qcP80laQUfoIsYFftoG8DQAPWyEorL5dAmHl6AgF?=
- =?us-ascii?Q?Q7Bpb39LDRJ2LQXpIuJKhzjIW4wgqjqIk0w3NYXlKeK41cfbQqGzJoD3nGl4?=
- =?us-ascii?Q?l0shthj8K1r1rcL0y0xLMgtV2dDJn25odXnsRfVwxLrRO6bsL3jYMfm8W9Yq?=
- =?us-ascii?Q?9NKdwucHj9Cyp26IDAZATauEj8IaCeeGITL6BOBHqJYVNZAkimTiBwElQvdh?=
- =?us-ascii?Q?QkXv5Ozny5zeewfM/bp5S/REBAT8n4Y0wTFiSkFwxZ4B8sVMAYgcQkGK4w9S?=
- =?us-ascii?Q?R10amP4cyeLJgcsQyAAwp5nwlOP+73jv6qrOCEe09kDDdKNVE6oAv7h4J6TL?=
- =?us-ascii?Q?wMoDljKs0ZUrKFzpfJomaVow/YEPI91qhHO7r8wGjsaX5wu1xb2xzus11tfF?=
- =?us-ascii?Q?ZwFnXNQbJXXA18/Ivio0tUiMSqxCU+RXBVK2JwG0aTbSOCprjGapkYUVMnry?=
- =?us-ascii?Q?Vghb25oLue8ykgZATHk1eOQageff6+RrW8IwX6jyCz2tLcPBUaOrRSG5kuep?=
- =?us-ascii?Q?zhk/j3E1tynIWy2x1gVtbcBLqAdWkWUyNLu14CXJpKCpPvC9GLPlnFfRZBEO?=
- =?us-ascii?Q?sePsLZeEmq8TD7KvqZ9FZj3RY8MV7uOos/8gKeku2xd4LKBzGiXLEqXoww5d?=
- =?us-ascii?Q?rcZvfS2OKea0ItB7TgTHoAJVmpJajNwP7qh1znqgY7WfXAww5y2vZjKoxIW/?=
- =?us-ascii?Q?cDlqPGmRLp50r/PEb+kkxoi59yQJIQDN0dJ9LCbnk6QOh54eAEWm07NXNuS/?=
- =?us-ascii?Q?ZiHjuY07BdY24K5uPHCWjSi+MeotE4naDpUJWLc/+sLHciTN2pcstU1sGNcr?=
- =?us-ascii?Q?2XWJORZVMU10kyH0F/JwbW+l12eHWp4owVqXAIPbzHy0h4v/9aqTey0ftd1R?=
- =?us-ascii?Q?arBxUmlRD5YPgh4Os23pHqF2Rg1gs8qK5W4BEJvHy9BUXGhOGQnlXvW1pE9b?=
- =?us-ascii?Q?dc1EsoPOpQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: APFnO4ac9Rv2PcB2EGt88BxMYBfMKa6Md0OvCcTW9SQMNvgewROXkqNC9i0CjgjEF8iUVpB23ppySX3OIk26z4GNcWqQB2ynyivnPimn26tDnZ5/eEjG1w8qxEJv5o7mxkdbiJ1+WYzTTVDiMfBfGvjskgfa1GDNpQdDeMca7ytjuJQu3sobAaliMIBKVZZJOAZAZh8WwlmH9gPfxG0XlF/VpOmeLSxDakv4PGDahwBhtul6FFZic7vg10X5k2wImUBrRyFm8gC+jlRht0D6MZpA3ynpJSzhDMB2hBsaZOv6zZdFhfijsrwGXeZU7gIA6APNg8IbhMnIRbSo9tYFEA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: fbca6ab5-142a-4a4a-22dc-08df5525658f
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 12:18:41.9302
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xEA4nT6cv5oq9wLR4kfG3xGtSCEpUxVVur85jpTJh7JGhxX5eRWnj5u+ny+cAUe66IyLETNw7YFpXVdnysUIuw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR11MB9871
-X-OriginatorOrg: intel.com
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH net] net: wan: pc300too: request irq after the ports are set
+ up
+Message-Id: <AF615ABC-67A9-4961-AE7D-53EA4BC02465@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:20:18 +0800
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Krzysztof Halasa <khc@pm.waw.pl>,
+ netdev@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25599241203a1kunm30fe77171644f0
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGEhOVkofGk5KS05CHRgeQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bWLt+gMjsxL7AAW1hQSqeZLf6Df3ASysJ7k0is70UxolwKGXwlscdP3XNJ1P22ql9ZRnFyjPbHQYOrQ+ng8xtcjLHFUxTk9RlnyBUY3vHGJzrcgh9ItLxayiQKG1/AnUYqesrALoiHO+mVtpUeQrPU7YtWExg8ohA1Ehr7IPEGM=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=0qI0lg+6yT1InLou+XocS/Cd8WZYqwu0wOWwKkc5CGI=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Tim, Zhengyang,
+pc300_pci_init_one() requests the shared interrupt line before the ports
+are initialized: request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300",
+card) is at drivers/net/wan/pc300too.c:414, while
+spin_lock_init(&port->lock) is at :435 and port->card =3D card at :444
+inside the port loop that starts at :428 (master 292ac9b693fa).  card
+comes from kzalloc (:303), so port->card is still NULL in this window.
 
-On Mon, Dec 07, 2026 at 03:52:49PM -0800, Tim Chen wrote:
-> On Thu, 2026-12-03 at 15:37 +0800, Hang Zhengyang wrote:
-> > task_cache_work() returns early when invalid_llc_nr() is true, and it
-> > updates grp->nr_running_avg only at its end. invalid_llc_nr() also tests
-> > that average, so once a burst of threads pushes it over the LLC limit,
-> > it is never updated again. The process then loses cache-aware
-> > scheduling until it execs or llc_aggr_tolerance is raised, even after
-> > it goes back to a few threads.
-> > 
-> > The early return is meant for single-threaded processes. Split
-> > invalid_llc_nr() into llc_single_threaded() and exceed_llc_nr(). Return
-> > early only for a single thread, a zero llc_aggr_tolerance or
-> > exceed_llc_capacity(), and test exceed_llc_nr() after the scan has
-> > updated the average.
-> > 
-> > Processes over the limit now scan every epoch, and the limit is tested
-> > with the current epoch included.
-> 
-> I have also noticed this bug earlier, haven't sent out the patch to fix it.
-> Thanks for the reminder. This is my version that's a bit simpler.
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 5770ae37d1dc..6fcf2ebfbb51 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -2018,8 +2018,8 @@ static void task_cache_work(struct callback_head *work)
->                 return;
->  
->         curr_cpu = task_cpu(p);
-> -       if (invalid_llc_nr(grp, p, curr_cpu) ||
-> -           exceed_llc_capacity(grp, curr_cpu)) {
+request_irq() queues the handler and starts the line before it returns
+(request_threaded_irq() at kernel/irq/manage.c:2137 calls __setup_irq()
+(:2197), which runs irq_startup() at :1773), so sca_intr()
+(drivers/net/wan/hd64572.c:339) can run at any moment.  When ISR0
+reports bits for a port (:347), disable_intr() (:69) evaluates
+sca_inl(IER0, port->card) (:71): the load of card->scabase, which sits
+at offset 0x10 in card_t (drivers/net/wan/pc300too.c:89), dereferences
+the NULL port->card.
 
-I wonder if we should keep exceed_llc_capacity() as a fast path here?
-If the footprint exceeds the limit, we don't need to scan the CPUs for
-active threads.
+Trace from a v7.3 KASAN test kernel with an unmodified pc300too module.
+The interrupt arrived on CPU 1 while the probe thread was held for 1.5 s
+right after request_threaded_irq() by a kretprobe test module:
 
-> +       /* Nothing to aggregate for a single thread, and no scan to pay for. */
-> +       if (get_nr_threads(p) <= 1) {
->                 if (READ_ONCE(grp->cpu) != -1)
->                         WRITE_ONCE(grp->cpu, -1);
->  
-> @@ -2089,6 +2089,20 @@ static void task_cache_work(struct callback_head *work)
->                 }
->         }
->  
-> +       /*
-> +        * Update nr_running_avg before invalid_llc_nr() reads it, so a group
-> +        * that was once too wide can regain its preferred LLC when it shrinks.
-> +        */
-> +       update_avg_scale(&grp->nr_running_avg, nr_running);
-> +
-> +       if (invalid_llc_nr(grp, p, curr_cpu) ||
+ BUG: KASAN: null-ptr-deref in sca_intr+0x8a/0x120 [pc300too]
+ Read of size 8 at addr 0000000000000010 by task init.sh/77
+ CPU: 1 UID: 0 PID: 77 Comm: init.sh Tainted: G           O        7.3.0 =
+#1 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  sca_intr+0x8a/0x120 [pc300too]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  handle_irq_desc+0x60/0x80
+  irq_work_single+0x94/0x110
+  irq_work_run_list+0x46/0x60
+  irq_work_run+0x18/0x30
+  __sysvec_irq_work+0x51/0x210
+  sysvec_irq_work+0x6b/0x80
+  </IRQ>
+ BUG: kernel NULL pointer dereference, address: 0000000000000010
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+ Kernel panic - not syncing: Fatal exception in interrupt
 
-invalid_llc_nr() has a get_nr_threads() check, and that check has already been done
-before. Maybe avoid the duplicate check like Zhengyang did?
+On a kernel without KASAN the same load faults in sca_intr(); the Oops
+happens in interrupt context, so the kernel panics.
 
-This change looks good to me, especially after Gengkun's visit_cpu
-optimization was merged into tip. I can do some testing on this
-to see if this has any impact.
+Request the interrupt after the port loop, so that sca_intr() always
+finds initialized ports.  card->irq is stored only once request_irq()
+has succeeded, and dev->irq now reads pdev->irq directly.  The failure
+paths follow the new order: if request_irq() fails, the card pointers
+the loop stored are cleared and pc300_pci_remove_one() releases the
+mappings; if register_hdlc_device() fails, the failed port and the ports
+after it, which were never registered, are cleared, and
+pc300_pci_remove_one() unregisters the ports that were registered and
+frees the interrupt.
 
-thanks,
-Chenyu 
+Found by a static analysis of probe() ordering in network drivers.
 
+Fixes: 7517c1b78759 ("PC300too alternative WAN driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/net/wan/pc300too.c | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-> +           exceed_llc_capacity(grp, curr_cpu)) {
-> +               if (READ_ONCE(grp->cpu) != -1)
-> +                       WRITE_ONCE(grp->cpu, -1);
-> +
-> +               return;
-> +       }
-> +
->         if (m_a_occ > (2 * curr_m_a_occ)) {
->                 /*
->                  * Avoid switching sched_cache_grp->cpu too fast.
-> @@ -2102,8 +2116,6 @@ static void task_cache_work(struct callback_head *work)
->                  */
->                 WRITE_ONCE(grp->cpu, m_a_cpu);
->         }
-> -
-> -       update_avg_scale(&grp->nr_running_avg, nr_running);
->  }
-> 
-> Tim
-> 
-> 
-> > 
-> > Fixes: 7b34bb1ca324 ("sched/cache: Skip cache-aware scheduling for single-threaded processes")
-> > Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> > ---
-> > 
-> > Notes:
-> >     Tested on tip/sched/core 74ce3843347b in KVM guests with debug kernels.
-> >     A process runs 16 busy threads for 1.5 s, then keeps 2 busy. I read
-> >     nr_running_avg and grp->cpu with gdb, two runs each:
-> >     
-> >       guest                   before                after
-> >       2 x 8 cores, no SMT     avg 8, cpu -1         avg 2-3, LLC set
-> >       2 x 8 cores, SMT2       avg 7, cpu -1         avg 4-5, LLC set
-> >     
-> >     Cost: on a 32-CPU guest, four hackbench -T processes over the limit
-> >     take 0.665 s before and 0.663 s after (15 runs each), and
-> >     task_cache_work() is below 0.01% in perf. I could not test a large
-> >     machine.
-> >     
-> >     Not changed here: update_avg_scale() rounds each step toward zero, so
-> >     near the limit the average stays on the side it came from (with SMT2,
-> >     5 threads after a burst stay excluded). Rounding to the nearest value
-> >     makes the decision flip often around the limit instead, so that needs
-> >     hysteresis and a separate patch.
-> >     
-> >     I used Claude Code to find the issue, write the patch and run the
-> >     tests. I reviewed the patch.
-> > 
-> >  kernel/sched/fair.c | 36 ++++++++++++++++++++++++++++--------
-> >  1 file changed, 28 insertions(+), 8 deletions(-)
-> > 
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index 2d9d3d686261..24cd99ed54aa 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -1492,13 +1492,14 @@ static inline bool fits_llc_nr(u64 nr_threads, unsigned int nr_cpus)
-> >  	return nr_threads * 5 < (u64)nr_cpus * 4;
-> >  }
-> >  
-> > -static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_struct *p,
-> > -			   int cpu)
-> > +static inline bool llc_single_threaded(struct task_struct *p)
-> >  {
-> > -	int scale;
-> > +	return get_nr_threads(p) <= 1;
-> > +}
-> >  
-> > -	if (get_nr_threads(p) <= 1)
-> > -		return true;
-> > +static bool exceed_llc_nr(struct sched_cache_group *grp, int cpu)
-> > +{
-> > +	int scale;
-> >  
-> >  	/*
-> >  	 * Scale the number of 'cores' in a LLC by llc_aggr_tolerance
-> > @@ -1512,6 +1513,15 @@ static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_struct *p,
-> >  			    scale * per_cpu(sd_llc_size, cpu));
-> >  }
-> >  
-> > +static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_struct *p,
-> > +			   int cpu)
-> > +{
-> > +	if (llc_single_threaded(p))
-> > +		return true;
-> > +
-> > +	return exceed_llc_nr(grp, cpu);
-> > +}
-> > +
-> >  /*
-> >   * A task counts in nr_pref_llc_running while it is queued on its preferred
-> >   * LLC (pref_llc_queued) and runnable (!sched_delayed), keeping the counter in
-> > @@ -2018,8 +2028,12 @@ static void task_cache_work(struct callback_head *work)
-> >  				     READ_ONCE(llc_epoch_period), 1)))
-> >  		return;
-> >  
-> > +	/*
-> > +	 * Don't scan for what can't be aggregated anyway. The number of
-> > +	 * active threads is only known after the scan, see below.
-> > +	 */
-> >  	curr_cpu = task_cpu(p);
-> > -	if (invalid_llc_nr(grp, p, curr_cpu) ||
-> > +	if (llc_single_threaded(p) || !get_sched_cache_scale(1) ||
-> >  	    exceed_llc_capacity(grp, curr_cpu)) {
-> >  		if (READ_ONCE(grp->cpu) != -1)
-> >  			WRITE_ONCE(grp->cpu, -1);
-> > @@ -2095,6 +2109,14 @@ static void task_cache_work(struct callback_head *work)
-> >  		}
-> >  	}
-> >  
-> > +	update_avg_scale(&grp->nr_running_avg, nr_running);
-> > +	if (exceed_llc_nr(grp, curr_cpu)) {
-> > +		if (READ_ONCE(grp->cpu) != -1)
-> > +			WRITE_ONCE(grp->cpu, -1);
-> > +
-> > +		return;
-> > +	}
-> > +
-> >  	if (m_a_occ > (2 * curr_m_a_occ)) {
-> >  		/*
-> >  		 * Avoid switching sched_cache_grp->cpu too fast.
-> > @@ -2108,8 +2130,6 @@ static void task_cache_work(struct callback_head *work)
-> >  		 */
-> >  		WRITE_ONCE(grp->cpu, m_a_cpu);
-> >  	}
-> > -
-> > -	update_avg_scale(&grp->nr_running_avg, nr_running);
-> >  }
-> >  
-> >  void init_sched_mm(struct task_struct *p)
-> > 
-> > base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+pc300too module built from an unmodified v7.3 source: a test-only stub
+module fakes the PCI device (MMIO on reserved memory, a virtual shared
+IRQ) and fires the interrupt while the probe thread is held for 1.5 s
+right after request_threaded_irq() by a kretprobe test module; this
+produced the report above in 5/5 runs. With this patch applied the same
+test gave no report and both hdlc ports registered normally in 2/2 runs;
+the negative-control module was built from an earlier copy of this patch
+whose only difference is two explanatory comments.  checkpatch --strict
+is clean. The probe order is the same on master 292ac9b693fa, where the
+patch applies.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/net/wan/pc300too.c b/drivers/net/wan/pc300too.c
+index a91564e..131be70 100644
+--- a/drivers/net/wan/pc300too.c
++++ b/drivers/net/wan/pc300too.c
+@@ -410,14 +410,6 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
+ 	/* Enable interrupts on the PCI bridge, LINTi1 active low */
+ 	writew(0x0041, &card->plxbase->intr_ctrl_stat);
+=20
+-	/* Allocate IRQ */
+-	if (request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300", =
+card)) {
+-		pr_warn("could not allocate IRQ%d\n", pdev->irq);
+-		pc300_pci_remove_one(pdev);
+-		return -EBUSY;
+-	}
+-	card->irq =3D pdev->irq;
+-
+ 	sca_init(card, 0);
+=20
+ 	// COTE not set - allows better TX DMA settings
+@@ -433,7 +425,7 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
+ 		port->chan =3D i;
+=20
+ 		spin_lock_init(&port->lock);
+-		dev->irq =3D card->irq;
++		dev->irq =3D pdev->irq;
+ 		dev->mem_start =3D ramphys;
+ 		dev->mem_end =3D ramphys + ramsize - 1;
+ 		dev->tx_queue_len =3D 50;
+@@ -448,9 +440,25 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
+ 			port->iface =3D IF_IFACE_V35;
+=20
+ 		sca_init_port(port);
++	}
++
++	if (request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300", =
+card)) {
++		pr_warn("could not allocate IRQ%d\n", pdev->irq);
++		for (i =3D 0; i < card->n_ports; i++)
++			card->ports[i].card =3D NULL;
++		pc300_pci_remove_one(pdev);
++		return -EBUSY;
++	}
++	card->irq =3D pdev->irq;
++
++	for (i =3D 0; i < card->n_ports; i++) {
++		port_t *port =3D &card->ports[i];
++		struct net_device *dev =3D port->netdev;
++
+ 		if (register_hdlc_device(dev)) {
+ 			pr_err("unable to register hdlc device\n");
+-			port->card =3D NULL;
++			for (int j =3D i; j < card->n_ports; j++)
++				card->ports[j].card =3D NULL;
+ 			pc300_pci_remove_one(pdev);
+ 			return -ENOBUFS;
+ 		}
+
