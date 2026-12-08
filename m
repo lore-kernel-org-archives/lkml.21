@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719483;
-	b=RLtkQFypX1gvGN/dgffwmBOECX5PrWVeE5DJy7Hao6uCA8rAKgfOVvMpOmVwnd+Y3Z+1
-	 BQM3O8U0KjhRa+cl+6dKVtPiDAEf2Xh6GPqA598ClzLu4tAjPmy09VjUboT2RbWiRtxwV
-	 O28Ry1Z8AGceCjmg7820znkb+7gQAuHruZ1N6T9/If+bqCGUJS1WJP/3TmC/Xjn+2L/ww
-	 43+5X4xJBgRiD4tLJyXV0/WDnzWhMA/lklKOtt3KeB1TYpU+bDfgorc33mJeH69ovDx4P
-	 qSIiKqid4xIQ0V4J3oUv1QdAPnDtD5oW8vpwcY8yqik2yPjZPRmsIUqe9/ffzFzWDIA==
+	t=1796719486;
+	b=JB+JP9UodKvvEfcm0rcHzpf2ymsmzO6l6RB8dDnKI94GEf8V7I3CImxIXGvVNx5/F7Hk
+	 gI5UG3yKw8krKDUVL9vFRiwZtx3P0toM5sYjgu8ZlGNCRvOKySlaSs0bYqVHIfp/2r5Fe
+	 9kwRwffrWntbKrXJ6r4rt7njjvHg0w4YZS5zYo8n2d1ZlMvY8nQ6MEWDvSnFVI+IVsDqu
+	 +zwCbXJquuucRqxNX7iUyH/Pq+Rw8l8WH1t9jnKvQARGocHoD+eEY2X+QgWeH5D/CgOfF
+	 OAK9WL/zHvcbHrblBk+34UAb2bSvGt9DsH38e9oZMGTTU4FTZD+5IarBOLkOAsNEcqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719483;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+e6MAWM2zHsJuiyecAz8SXo2W2UPBwha2MhYs9mDHM0=;
-	b=2Mfs7IgdmhjOgcavSixSHvQsVTiaVrM5iQVJ8SDxRHxs7zbXVTR9Xznpt0BL5ytlUGsR
-	 MeKHuj5NYjUj3vKqShpDcfZXQAcoE0efL9M75kWDZ5C9+CxqMXmt5piB95US105ElWrRS
-	 X7Jxr9MSoN+qmwJC0mTsTa/eJbIMimsX6kqHBoUGnwy3WpqfQkSzB3taqZjbsO/bs+KNZ
-	 laqS98WgGkbwYhK895TEdtu6XbPlhE9GmXJ08v1iCaQQwhkKT5PGLKdBu8kv4554+MxHF
-	 wMzE5KqtwLbid/ZcjRHa5EtkN2rpe5/Wfmeyq5HbhPFzM1suGy+tCG1Pu1Szwahr0BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719486;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=2szj3RF+89WRclt/djRelUEHBkScBxeBXX67CtRs9C0=;
+	b=zK3fqDlpf9X6hR3oNcw3VOrPOtUmo/0iNk4uz51cl1C0joK0YAcRPh02s9DgnXGhHdhJ
+	 hPoGaurATREJb4ZQiPQ5uhrjghD99OKuWE9G2IDfIu3DO9/xKa5U7brZ/Tl5VDAJ2SnkP
+	 nGv89ZHdfAc6YJzBEwH6yLF4CqRk8zDcmOKlDwPTFo6VEp7l9dFGdX9Pzw07FaWmWz5pG
+	 36r/7H9j2vmxtJ/OH8h+KgIsEGU0JcQhDXzxIkeU5slZ7wi8ZAgS+PDf1eXKqoH6ejk/9
+	 PKC3NOiUr6HkTK64driGDagUyv+iWEpl01slIIr4uyptv+hLFOlR+91gHB8l/8poFsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=us6l4uCW;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mJ74VGqv;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92EDC606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92EDC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CAC1606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CAC1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=us6l4uCW
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso1761411a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:44:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796719482; x=1797324282; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+e6MAWM2zHsJuiyecAz8SXo2W2UPBwha2MhYs9mDHM0=;
-        b=us6l4uCWo2Hlhognll2WAbe1YABVoqquIAO8AkffQboQrG15Hl+dwMSbLh/W+A0Rrg
-         5xQgrMatHA1KhuuKi000VwSOX+zRfKKmzuGSW4gcliOc2y8UDDxesdwBXgOJ0I2zKxg8
-         WpcC/h058Lx8z7D2+AtpJmyRFMJIei/ZJpfjikbIFFSkKZfg5hUoN5ifVNy15h9UiQgk
-         r/3GRaVqGSuDNwfhzFO7KdlS5sC/EZCV0AlHaIvzGKl3cWI2I2MXtJo5FBbnYZbbPKgv
-         tQsi4WOqYQKJ1yXO5QIlSvCBccZXqjiL8NxJq9XbzJWrsoVuJN60Bffl1VMwwSgoBilM
-         ZgyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796719482; x=1797324282;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+e6MAWM2zHsJuiyecAz8SXo2W2UPBwha2MhYs9mDHM0=;
-        b=qq2wj/Lp2iAx1YWo/8h2l+nfet3Nk5k6WJkNGbAcfUaDMt3dlPk2Cpid8s9DLE1qyx
-         34ViMOR7sbI7qTEp27EWFcPKgFz3Oqq/FCDJiGGWUmmQTVAt0tPi96arhisUsYHRCqvW
-         UTUCIoOu9F+jxgybg9jOyr7Bd7fwsnTjxVUakFzaWf50Rtw4zOymsZ1uFzTKfrXX8q+w
-         yWtHYsVuyts1R5EXCJ+A7SZvU51cRkNI0t4Yiu5CovFGOUCoK81AzcNUyqt8LDAx9KAA
-         GNdxBPauxQMxXrtKP8c+F1BUS32SRHYbmB9TXKLF0oYVw5kmlIjsdVRwsof3qNv3Qzew
-         d1eg==
-X-Forwarded-Encrypted: i=1; AL+hErF90ZiNT67EjrInFt58iPPE1UfoMxkX7tVYxJkXvlpciglf1lmjxr/14RkERlTBxHtv1Ae0myhq4KTXLOQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkV3WhtChI0zcJHbzMaH0dw67m9hePPdPxmHIWVnHuDirT3QDt
-	dOFpF+5uz0kwDx0dZ1SL34ne8nyzxkPbFTSoc9fgWNpYZNczpmzjtXmjNZvKcTHqlTQGYA==
-X-Gm-Gg: AZFdTZcJ/FuzXqIKYxHIi0j73j2qGx3D+pnd6qbUKDkUp1ubw1sB2fKic7ULxcNh92T
-	slnQGpUFLCT220w7aaaJTsZfYmPnFgMY3Ua+/kBKph3ai8lziQSkJRo57cvyVgLAaJpUV8JgX27
-	4DGVHEvbuXQi0m3XbQN6bzPprHCoPREexoS5HCIDyRU46iFXtlAjLaU3fyMkLpLWNEEN8X07rX4
-	r7DpWDfl1d31x5af/+mMHNcEWL9NvcWxozVh9mSZI9dt0Ar7ZkXhWQ1wxophrnNf3WRICBbCtF8
-	ViNGxiWYY7OgqU4Qbabvlm/VxgGo9pOCMicjZWGm5lu03mQh6DMU6qO4pUr5aqQHydMVN2HVBFI
-	dmKF++2eZB8FRhYD82GrmGMynDwdQx+MVpWGAEG732XFTGuI8zMreWrIpTN4tKqsrs4c1h68qt6
-	n4JXO9wiwWk+K/FRxkUdtPuNWLm5k3XH5vt079jFbSX7TCe5Fnx4+1otSfuYXDuf3ihkf1jQkX4
-	DmwCvx0kN0I2g4abTTtSWjWcFsKUtlcjdvss4KkeSAP/KqKDKGweh+V7JGjvtNk6tYU/MpGcbqG
-	vyBbbUrHDY3RPSo3I+p1onUrfO8ejXc4zx+ldK5Zi9idIP2S
-X-Received: by 2002:a17:90b:5544:b0:3b4:402:b3fa with SMTP id 98e67ed59e1d1-3b5e05d618dmr11951922a91.18.1796719481671;
-        Tue, 08 Dec 2026 00:44:41 -0800 (PST)
-Received: from LMmOS-ACMY47NJV27 ([187.15.100.92])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f00f0d3sm7613352b3a.4.2026.12.08.00.44.40
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 00:44:41 -0800 (PST)
-From: Haruna Genri <nxhoa96@gmail.com>
-To: jay@artiphishell.com
-Cc: phil@philpotter.co.uk,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] cdrom: bound the device-supplied offset in cdrom_mrw_set_lba_space
-Date: Tue,  8 Dec 2026 15:44:36 +0700
-Message-ID: <20261208084436.71569-1-nxhoa96@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261111224541.56371-1-jay@artiphishell.com>
-References: <20261111224541.56371-1-jay@artiphishell.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mJ74VGqv
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUmDW3039982;
+	Tue, 8 Dec 2026 08:44:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:to; s=pp1; bh=2szj3RF+89WRclt/djRel
+	UEHBkScBxeBXX67CtRs9C0=; b=mJ74VGqvhhkNG7THPjE9uL6jprRErQaD7BsPi
+	mlMXYwqtX9UDbghg9u8SPNpj5qfjwj8dmrWW2hvkmV/ty6oZWfRz/dNOKDKPBpi5
+	8pZC31XEV2xOM0GHd/syV+xct0xAvO+1RpqisfNE4XOx9BNczZQi5iBeBDsIsyQR
+	MIpDUqN70eqx/V4/NYbDDnmafEcfnMMJeoNO3s1HE+b4iio+Ow299Jza48kXU3Iv
+	3CEdEVDCfHCcyGG1mTV6ncmJVhQHs3fTRvRSlAwyWTWBbm07WCqFv9YI4efA3RQ2
+	xu5NfyyxyJ0PL1xLb5ulh1CVw7XzhKCe5EW5QPzGlRQUKRVeg==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3w73x-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 08:44:21 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88f3xe3029639;
+	Tue, 8 Dec 2026 08:44:20 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxscf4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 08:44:20 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B88iJP217105522
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 08:44:20 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B30C65805B;
+	Tue,  8 Dec 2026 08:44:19 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8C4F258059;
+	Tue,  8 Dec 2026 08:44:13 +0000 (GMT)
+Received: from linux.ibm.com (unknown [9.126.150.29])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with SMTP;
+	Tue,  8 Dec 2026 08:44:13 +0000 (GMT)
+Date: Tue, 8 Dec 2026 14:14:11 +0530
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: Baoquan He <baoquan.he@linux.dev>
+Cc: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Mike Rapoport <rppt@kernel.org>,
+        Pasha Tatashin <pasha.tatashin@soleen.com>,
+        Pratyush Yadav <pratyush@kernel.org>,
+        Dave Young <ruirui.yang@linux.dev>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
+        Sourabh Jain <sourabhjain@linux.ibm.com>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Hari Bathini <hbathini@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        kexec@lists.infradead.org
+Subject: Re: [PATCH 1/5] crash: Add crash_update_fdt() helper for
+ architecture FDT updates
+Message-ID: <axfDW_rgEYKleoUs@linux.ibm.com>
+Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
+References: <20261208062522.536576-7-srikar@linux.ibm.com>
+ <20261208062522.536576-8-srikar@linux.ibm.com>
+ <axesSbdHevp1Qe6p@fedora>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,149 +104,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <axesSbdHevp1Qe6p@fedora>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfXwqEABiT1htA4
+ fPma3pnVlyCreBaUr16YSBQgbudfnbjn0IbX4EBFUIVG88Th8ZN6TlEnszi1gQKvz0IV5lgOWKU
+ dBQC3/39xxMmnDP1WZO3cZTbCGrYKV6AJv0vCFYFr8RGgBstWEEKi+Sfc35PjP0B3TWyoK4jFNu
+ uiqsgwWGn9fy+UwDhFeaLqE/ogVvFn7R4Bp2fQ0+p1Bhd4KPF26tGivVWwXrkPIpVFEA48+pOrS
+ HC4zSqDhjlbHu6b5wUjvt3sLSqyGalD0fDud77PC28t7/TDpbqGuFAHT4cFpdIT/b0XQ+f7MFza
+ Ht8KRNKRI9B7v+nfp3h8vfQCGKeSX9yef+0/Q2I8ZBcleLm66ZwDKO61GcMZbfRHT4882cdXUYU
+ d48+XvGhZTAXFgjtvtgXi4uYA41mTCxQjJgvWt+XZms/wcYCwiwhHbXYLN0kNVYJJQz/iCeVw8b
+ CylGC3xgemStpyyt+1w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfX0B6oTw1hdOCH
+ wUBzOTNhlPkz4ZnWPiurtngfm/d/9PtXns07beeei7v8sF5seCi/jruuV9/hS1hE/1Jo7mGsUfe
+ DNGa9DGybfnu70KlqkwoxFu4dFZ3r7I=
+X-Proofpoint-GUID: NpGUNCunHgYVq4tG3uepVNpCUokNYPkN
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b17c366 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=iu9FNuHPveebsVpPGiEA:9
+ a=wPNLvfGTeEIA:10
+X-Proofpoint-ORIG-GUID: vMDSsB0tVKBNo_SqH9Nay60yDZQzFXJ5
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080029
 
-On Wed, Nov 11, 2026 at 03:45:41PM -0700, Jay Vadayath wrote:
-> cdrom_mrw_set_lba_space() issues a MODE SENSE(10) into a 16-byte stack
-> buffer (char buffer[16]), then takes offset = be16_to_cpu(mph->desc_length)
-> straight from reply bytes 6..7 and does buffer[offset + 3] = space.
+* Baoquan He <baoquan.he@linux.dev> [2026-12-08 15:05:45]:
 
-Hi Jay, Phil,
+Hi Baoquan He,
 
-I arrived at this same bug independently while looking at MODE SENSE length
-handling after CVE-2026-98232 (commit 3d676e458fe0, "scsi: core: Validate
-MODE SENSE lengths in scsi_cdl_enable()"), and had a patch and reproducer
-written before I found this thread. You reported it first and that is the
-record - this is not a competing submission. What I think is worth your time
-before the patch goes in:
+> On 12/08/26 at 11:55am, Srikar Dronamraju wrote:
+> > Some architectures (such as powerpc pseries) modify device-tree CPU nodes
+> > during dynamic partition reconfiguration (DLPAR) rather than on generic
+> > logical CPU online/offline transitions.
+> > 
+> > Introduce crash_update_fdt() and an overridable arch_crash_update_fdt()
+> > hook so architecture code can update the loaded crash kernel's FDT
+> > safely under crash_hotplug_lock() and kexec_trylock() without racing
+> > with kexec_load, kexec_file_load, unload, or panic.
+> 
+> Isn't it that it's added in ppc side, later can be made generic once
+> other arch has the same handling? I didn't go though the whole patchset
+> carefully, just a brief checking.
+> 
 
- - one concern about the size half of the check, which I believe will reject
-   conforming MRW drives;
- - a patch in a different shape that avoids that, if you want it;
- - a second, independent reproduction, including a physical one: the write
-   driven through to arbitrary command execution as uid 0 by a real USB
-   device plugged into a stock desktop, with nobody touching the machine.
+Thanks for taking a look at the patch.
 
-Independent reproduction
-------------------------
+Currently crash_hotplug_lock and kexec_trylock aren't exposed to arch
+specific code. So either we have to expose the locks for archs to use or
+if we keep locks internal to core kexec implementation, then we have to
+fallback to provide an arch independent API that can the arch specific API.
 
-Mainline 36727e33dc6a, 1 vCPU QEMU, emulated USB CD-ROM over usbredir,
-KASAN_STACK=y, triggered by a single open("/dev/sr0", O_RDWR):
+I didnt want to expose the locks to the arch or other subsystems.
+Even the current update_crash_fdt works similarly.
+If you think that would be better or have other ideas, please do let me
+know.
 
-  BUG: KASAN: stack-out-of-bounds in cdrom_mrw_set_lba_space.constprop.0+0x177/0x210
-  Write of size 1 at addr ffff88800129f6d9 by task init/1
-
-with the frame reported as [32,96) 'cgc' and [128,144) 'buffer', i.e. the
-store lands at offset 145, one byte past the buffer. Same site, same cause.
-
-Two further observations that may be worth having on the record:
-
- - Without KASAN the same input is caught by the stack protector:
-   "Kernel panic - stack-protector: Kernel stack is corrupted in:
-   cdrom_mrw_set_lba_space". So the bug is not KASAN-only.
-
- - The mode_data_length path is independently reachable. With desc_length=0
-   and mode_data_length=65535 the write is in-bounds, but cgc.buflen becomes
-   65537 and the device receives 65537 bytes starting at the buffer:
-
-   BUG: KASAN: stack-out-of-bounds in blk_rq_map_kern+0x30b/0x3c0
-   Read of size 4096 at addr ffff88800129f6c8 by task init/1
-
-A concern about the size check
-------------------------------
-
-> +	if (offset + 3 >= (int)sizeof(buffer) || size > (int)sizeof(buffer))
-> +		return -EIO;
-
-The offset half I agree with: if offset + 3 is outside the buffer there is no
-in-bounds byte to store to, so refusing is the only option.
-
-The size half may regress conforming drives. MODE DATA LENGTH reports the
-length of the data that is *available* to be transferred, not the length that
-was transferred. We ask for 16 bytes; a drive whose mode page data is longer
-than that reports the larger value legitimately, and "size > sizeof(buffer)"
-then returns -EIO. cdrom_mrw_set_lba_space() fails, and with it the O_RDWR
-open of a working MRW drive.
-
-Clamping instead of rejecting keeps those drives working and still bounds
-what is sent, since only 16 bytes were ever read in:
-
-	cgc.buflen = min_t(unsigned int, size, sizeof(buffer));
-
-That is also what 3d676e458fe0 did with the analogous value in
-scsi_cdl_enable():
-
-	avail = min_t(size_t, data.length, sizeof(buf));
-
-I measured both halves on the emulated drive, four relevant cases:
-
-  kernel     desc_len  mdl     result
-  unpatched  14        1022    KASAN write OOB; MODE SELECT sent 1024 B
-  unpatched  0         65535   KASAN read OOB; drive received 65537 B
-  clamped    0         65535   no report; buflen 16; space selected
-  clamped    0         14      no report; space selected, open succeeds
-
-The last row is the case I could not test on real hardware - I have no MRW
-drive - so it is an emulated conforming reply rather than a real one. Someone
-with an actual MRW-capable drive confirming that a clamp does not break it
-would be worth more than my measurement.
-
-Exploitability
---------------
-
-James Bottomley made the bar for this class explicit on linux-scsi last July,
-reviewing one of your sd.c patches:
-
-  "Malicious devices aren't usually part of our threat model [...] There is
-   an exception for USB devices because an arbitrary evil maid could plug one
-   into your laptop, but the usual threat model here is unassisted data
-   exfiltration or login bypass, but because of the performance issue, you
-   need to demonstrate a viable exploit."
-  (df13ec87ac9b28e3b0a2d9eb26477e276ff0278a.camel@HansenPartnership.com)
-
-For this site that bar is met, including on real hardware rather than only
-under emulation.
-
-The device is a Raspberry Pi in USB gadget mode presenting an ordinary
-multi-LUN mass storage device over a plain USB-A cable - no hardware
-modification, nothing a user could distinguish from a memory stick. On a
-stock Debian 13 desktop install, with the machine logged in and otherwise
-untouched, plugging it in produced a root-owned marker file written by a
-command of the device's choosing:
-
-  /tmp/<marker>   root:root   uid=0(root) gid=0(root) groups=0(root)
-
-Nobody typed anything, no local account was used, and the only user action
-was inserting the device. The desktop's removable-media automounter supplies
-the O_RDWR open of the sr node by mounting a filesystem on another LUN whose
-superblock names that node, which is what carries this from "a device can
-corrupt kernel stack" to "a device can run commands as root".
-
-I would rather give you the real numbers than round them up. It is
-probabilistic rather than deterministic, and the figure that matters is the
-physical one: on the bare-metal desktop above, 3 of 9 insertions produced a
-root-owned marker, 33% (95% CI 12-65%). Each insertion is one plug of the
-cable, decided inside about three minutes. An emulated host controller gives
-roughly 40%, so emulation is not flattering the result here.
-
-None of this changes what the fix should be. I mention it only because James
-asked for a viable exploit before treating this class as more than a regular
-bug, and for this site there now is one.
-
-Offer
------
-
-If any of this is useful I have, and can send privately on request:
-
- - the QEMU/usbredir reproducer (python plus a small C init, no binaries and
-   no images; config fragment and build scripts included), parameterised on
-   both length fields so a conforming reply can be run as a control;
- - a patch in the clamping shape above, build-tested and checkpatch-clean
-   against 36727e33dc6a, if you would prefer that over the current -EIO form;
- - the end-to-end exploit demonstration, if anyone wants to see the evil-maid
-   case rather than take my word for it. That one I would send to maintainers
-   only and not to a list.
-
-Happy either way - the important thing is that the write is bounded. I did
-not want the size check to land without the available-vs-transferred point
-being raised, in case it bites someone with real MRW hardware later.
+-- 
+Thanks and Regards
+Srikar Dronamraju
