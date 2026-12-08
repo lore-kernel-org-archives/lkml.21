@@ -1,47 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750435;
-	b=xbhyOUGCQFpIQ4QMt6gDobZQZ1IGxsxhP39JtsljYO4iQGLoVrr98Ja9WMAbKJu/fZOd
-	 gZ3sID26JICLR/R4m0SlaDZM5U/xf0JNnlr2ZScQ+V2tQ8fykVQNF2UQ0PuVAgYxhDEFg
-	 cb2+V7Ip9vGW2AeXQlbRLURVbIa57TCkJ3ARO6sTz9pGjYRpaKmDC2ZB+hfDm6xIcXX7+
-	 VXC4T9cTj1QhJfEdsWCN6W3HXB6OWAJV4o0KFLsCG/hIojo9aq0B/PkQM9Glfe0r16sxI
-	 EsRpdv0FuPNp8AD6ygfHNdUA1TJTEY5fQkRfybmqrCz/Jl5/CQC+HXCPtCmZ1o0cQOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750435;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cOskwa0Mi1drQEs7KWgUAkUWtmy/3CD9OAN1yI82hzw=;
-	b=vV9yA4ZRu3bWp8/JUBYqNCBRHSCcC3utv6pZRnzkuR3w1cLdSzlp/fKEYKc6Ihhvbv6l
-	 1C/6yrJ4MzGrVEEcB49nKHaTZUklrQFkbH3qd3WKI2w52Fmp46VSObzgdr+OYSygSpuCj
-	 1eFgmJ49Jh/qCqlyELz4H7JQd/ILjM9xU2JCncVZDL4zE2qje3i7LMEUWDwaPUvv7N+ET
-	 soriq6rQ/kHZuAw+lu3jUEPtwtmFKS+xPSJUve65tM2y6A9lci1SfGKI5QPrrSj4qoJbu
-	 xtpmtBOEw8HD9N+tYESTE8Tdl1a0yY1p6I6hlw/tZZR7AlwTcLyor0Z47C+ix4GzF5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BrG8j86/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796750490;
+	b=v4epKJCIzLvVk7fYcgzkyzWEEWdu0ZLvSTho1oyI7m/0bWn/xsELUxrnwXMozziwDL1n
+	 NiLMVA184156Vpt0SuAsiiAVXmVr2Uk2xEtEkI9I7fjcIbs0sNTwX4RwJdlj3O7pAp0Of
+	 GawkqtUB+kILkh3vbAL+8+EUbhgJw5v3AlwiPasJlLOdevvvFBCJVoQ4YId6aTFB/na/s
+	 EFzneFW039mP7xJFwtFBfG7KjtPcRf/p3BGzvl+S8RIw/F5GZuizJ+uueKsIGZvnVpd5s
+	 tdoJd7cKpAR9A/mnJnR4MN7Dbju5EcQ8qJozv287mOzmIkyUQIusHIzPnRsgRaOhLZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750490;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Sh9T8xO8PrAsRUWgfrUiG4twlfZh4wx107edGRncofc=;
+	b=Uj16OZfyFRJ0HyXzn7zLuCiNZvj4zq90ORkQRGj032mWVBM/yvhvXFSMbVQWvTciOiN3
+	 QgrMWgYmcL8rz97zfK/38lM+RqgxupK9rIZw30vGCtaAc7S3TcCN1KhYJVai6FFtYcvrt
+	 Esj0xlmuszi8j/SPLVbgR0kIlO8lpf0eXnaSzs7NB6ypnyyfRIpLD7uuK/p7fXscFVdED
+	 VZL9EQ6eQHSiXWNu08amFPVtUF8XNXOffhivkZCIpcaD5xXdcfSOM/vV26jhD6SMjmEbR
+	 7f1zunFY/sGRN1JneqxQSh8Rh0BJrQedexaSUFMseDmmae2C+isafCUUFL9lNR7xjGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SRfdz4CB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.46
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010046.outbound.protection.outlook.com [52.101.85.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB29606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF2C606A31D;
+	Tue,  8 Dec 2026 17:21:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF2C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrG8j86/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B085B1F0092B;
-	Tue,  8 Dec 2026 17:20:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796750435;
-	bh=cOskwa0Mi1drQEs7KWgUAkUWtmy/3CD9OAN1yI82hzw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=BrG8j86/80Zd0y68ucze7OnOu+733rDa3QKINUo8/29BaoyhgqgGJGWVMQ2wt/3cb
-	 K6WDHoEk34NkMPg/krItMIYnSXHGosNZXmk1Q925oVHUdaJlpJRwZrH5gnIZ/4kHlg
-	 IAEEHGGE89TNqjKUHLkqxN4Z6WFbnjH+GdOH/WM8Pd4mjKgfBhjxWFQWwu75Uc+45y
-	 75s1Ofta/49yd9tZ7FDZuMuGrh/6R2y+wePZbHfqqojyvRCzrJ71BjGxRTK4JLnZqa
-	 LIWz6X3bT3DiCBJGOhlq7Uz0w13QTRjt+v0iAOZOEaTbl0Eg+/+jqA1BhdcDm+dWP7
-	 PVeQPwGK61hZg==
-Message-ID: <f277085d-30b1-4e72-8ed4-6c6a59c74249@kernel.org>
-Date: Tue, 8 Dec 2026 18:20:27 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SRfdz4CB
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zNvqjcBZIhbYeeQ19DGjygvRBfLxmQ1pUP1HfLGsFPFQt2NJ5at1AjujvprM1GG+77LNmCRYK4Zf0zk2DATEx6+4QqLc2K57bwcC5BjrCXSh23DhAt5JQV4YKED2Z1rBFplhqOB3LJOh9Vqkz4Ob7tzCrikQstsdlHQzhqSttlNkK20YT4pgiDG6/bB1gUYQ59ig7sEFIoRKJXliwXJae8GbjddP+WNgfEOW8jeJAFB/gTPlJ+/N8a3BH3kmJjg+0dPXy/W0FWnF07E7EXyDc5+Q6ax6ZvEwdciNez/9KEoQAPTVzbHsRrnhL6h8sFLi1VaDtBwQVvuZXiKLVTKbzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Sh9T8xO8PrAsRUWgfrUiG4twlfZh4wx107edGRncofc=;
+ b=Sv9p1zx7EBgvDEE8dofINSyyIg7JnJ7YCaJMmOuFpGviD7pxwpy3kDdqSUavFlMbIfS/NW9AO/4sK8RFaDvyn1NEzos1P06N9o97wp5VD+8PWIoXzdUTCDyxrZQ0fxFb6T9ZEOc+1QLrNj8a/WZL6GBMzM+nisRs28uPumvltpYLPV9qXWw0VKbLQqTxgoqCHvCnXnc6G9utlLNX36Kzd04ifWchwgCOb44DNQaOUP3RVDK7VsyStPrKQ6My+72Izj986OS/+P+gsG5FXAvrYB1AKtfR7/pokrgemft6rpKRZKMOlVkFC7bqDWBGQy7D1HPZixMz6PUX8GH7ANlPaw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Sh9T8xO8PrAsRUWgfrUiG4twlfZh4wx107edGRncofc=;
+ b=SRfdz4CB3h+ibohoiUy575mDFyDaaoZ9RNZai55yw2BOMrk1JxB05kdOAxfd24NN6WEUsBgdphFuTXsbcrOG1+gW0pFCDkRkiIN5Hf1dQuETR5LpUHf+xJOoDo4chzK/muyjrrgCOjVsRS20WFgE0eyhPXwf7uoZBsmR/SKwUK+T7sxiEUrilnFLlRoOy0a7sy826kFOS1cZLwbMTeHKtyqqYnFCqoZw9q4Urajl8xhjkUX6qTdXNKICwk4D2qkl8WNEMqWFIPojvG5KMFTzqCD7Hrusr1BUsmidDOO7Zve6oBcO5CYvpctEP9NmFJMSRkSfoOxZOR0DjsbpaC4LyQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by DS3PR12MB740446.namprd12.prod.outlook.com
+ (2603:10b6:8:43e::23) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 17:21:20 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 17:21:20 +0000
+Date: Tue, 8 Dec 2026 13:21:19 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
+	sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <20261208172119.GD139675@nvidia.com>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axa9Zw07B2rlh06m@FV6GYCPJ69>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axa9Zw07B2rlh06m@FV6GYCPJ69>
+X-ClientProxiedBy: YT4PR01CA0159.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:ac::21) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,152 +114,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8] mm/migrate: don't batch the TLB flush when there is
- nothing to batch
-To: Zhiteng Qiu <qiuzhiteng@hygon.cn>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>,
- Xin Hao <xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>,
- Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>,
- Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>,
- Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261208034810.2845727-1-qiuzhiteng@hygon.cn>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <20261208034810.2845727-1-qiuzhiteng@hygon.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS3PR12MB740446:EE_
+X-MS-Office365-Filtering-Correlation-Id: b77cac93-05ae-456f-fed6-08df554fad1e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|7416014|1800799024|4143699003|11063799006|261021135927099003|18002099003|22082099003|56012099006|260925021911599003|260925021311599003|260925022911599003|261102124527099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	qRoxJJLOP+IYkzyMcNB/VgUrtL915jSMJUQ/huzZJIrA9o5O4ZOq5iv+TfPBVuPgBeykcwTBcA4K0AKQHixRj8G8zBgTSsY5lTdFg87Cdq7BAVInB0nt2qdDDuLr8Dvi4PK2804SPeQ8XCmxPz++/KLO9D35pnB4UL1K3tWK8fUYFSQduUZAddLn3ia2C10/Ug1zuetbr1NUfofGGXbkJS2F8TF3lOYdn21TVHsEJSNr7lGojEudmHahz4ZQGR64Bm28Jj1aTHrKJbp0ffajsee9e0cqvsUUNPubYp4h4V5YguDuWGuj1DQqUF3k7ZKXmwrcnluYWLLJbTAfrR1yhTmCRIgiihs1nrZHfzqR2pwCnVu9O4SBuqVoI6PdezIvGESdmwU1nBI5uYxvuAxkq9JdRvDgCMCez0IvBJxISXlZ5EFzidFAAQlp3t9AbYvoFz/cNAs88dRV5JBFqPKV0+fAXu6KnGFGj3ij0E+g5rtLnUJare/dI+W99b79ig+KMHaz4D4KN/2CamfnjNnmkr/HR9SweaINiC9lIOnc2GbOf9KD8xdjdvs8g5+gXLUgjOxZliLfRmV6Be0OvH2Gd4v4FDTLWEsWxjfP23GmdtlUSqsT0aV7g4WV4V36yBzrwIw81k/+ZgwPOgmytp02jinghXttKJqlwJIFhLEPJ50=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(7416014)(1800799024)(4143699003)(11063799006)(261021135927099003)(18002099003)(22082099003)(56012099006)(260925021911599003)(260925021311599003)(260925022911599003)(261102124527099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?GOVn5G0wtAG7NjcWLQzFMBl9izZaJH3fBUwthwbNXFtX5CK1nqhOIxRz3hbI?=
+ =?us-ascii?Q?b8VSRfDLB+XmICsyDusJNoaNU+KtA56jafdXsEIMNZSzNS4W161TWWHbIi9y?=
+ =?us-ascii?Q?H27B1A5JIjveP6CaFz2WDnCpYUL0pYmMr9gzIOUxmN8orTWmasIWMyQb1AHo?=
+ =?us-ascii?Q?frWY0pfkMMn894MBMF19xYuZOJNUxYo8rlSFcZThGTY2TE7v8g5lszmxDRwt?=
+ =?us-ascii?Q?0/uw8ggLeYQqyN0QFM0Hkd45vZPFM59FP1elOepfgWjhd+KSATIhdLcLmUai?=
+ =?us-ascii?Q?mxAqlwWnkepmixv+lMgYRK/tM6v3K7SrvA7071ceZdeOeIhW5As7RJVPjuYU?=
+ =?us-ascii?Q?8zrdwnNPENoyJ4qG0uFVjkXmUrIJaqE4Tb+AuRoWz02DMBEXcT5Rjzw84Woa?=
+ =?us-ascii?Q?6u88KwazRZRBqpfU2AUxc80nOd0xtmrplNZZpizfz1S7fihEldAPAgibZCqe?=
+ =?us-ascii?Q?S5IBUGPzKleFVdT1lLnR/o90gQkXrSsBxPedL2dhfovxJXncCeN6xlspftiT?=
+ =?us-ascii?Q?B/4nlhstioYTIBuwqKWQxPmmWe7ZvGR+TcXZjo8C1JmufzLvdxJtUmkB9Zrp?=
+ =?us-ascii?Q?8qyk54EgqdMst9SAdwNOE4omzpuaip3BgFR/FV2489YG+kNbtQocpPEi6dtA?=
+ =?us-ascii?Q?1i9FzWdCb/N3HyeIiLKANgCTS2YdPvhIQFTlOhWVaICFdNBflPNnXPYq/U9p?=
+ =?us-ascii?Q?orq8tWKSeMefdW2tZVJc98HuvV2Z6iBgM0XlG0DlaKBNwYQvvpE1ZT7AnkIb?=
+ =?us-ascii?Q?G6xV/frMIHSDRs2EqlpHMCYD/VGN+HJq/44ZAGJplP65osvKWYH3ArsThXDX?=
+ =?us-ascii?Q?AQdKk7f43CRDjNzb9sjFkNRHQllcj12FikguUfTJ0Us85XknWXlg7B0K1MvM?=
+ =?us-ascii?Q?cVbfg/9wDvhUeddniVuux/zBZqueruD/iWEjhavHerXR3g/RqwLiOK74Gees?=
+ =?us-ascii?Q?K6Eqc/blUZe68ATxe/IJKDdgm5CMEqozb9xOwU2kjqguXeowbGtMQZ4im56w?=
+ =?us-ascii?Q?V3PQ6vOyWOJ4xuM7TF9ycLIdLfvBKSDVB2R+9EaqAKNHlPIeg8O3Ikv4vvXp?=
+ =?us-ascii?Q?5iWDvHFwFg9FLm92TiA+zSM9ran9S4GAc0qru6qd+gW5EPyM3xj4IpF6lzkw?=
+ =?us-ascii?Q?SpdOWhHA2wjrLDyJSX8saQj7tES3PFSjv90F+MXzbF55DzCQN95EYuRh5Uyd?=
+ =?us-ascii?Q?eUJskDadRUFWJGC3lgpzGv390j4ankVrIjue29iG69EGXZHuiNSgjFEHse86?=
+ =?us-ascii?Q?ckUNd5Qba1ueUFgCx7LXDvdmUjEhZiHf7A7C57LC2nx2iFCCdUuUIpzSZDE+?=
+ =?us-ascii?Q?Ap1rnU55RmSnxbeSG0uQ9Ys1nG/IjPzPtkvx0q1hjMHKLYJlpL1tLUzDsOH4?=
+ =?us-ascii?Q?8VwWmXnpNdHnvc/RfAYcq1S/VijHx9OcD6BtbVzZg2Q8VcwSQzkRLXKw/ecW?=
+ =?us-ascii?Q?zklnbLtN9W12LpV0k+qWJDjmnok85Ms88swuFl3s+dDLz60t+0TrzQL+3E4P?=
+ =?us-ascii?Q?1kf3ifwU5UaPKyazlCQ70NP/PWByzlcHmW/RHYpZynl2pnfhWdlx3gosLogi?=
+ =?us-ascii?Q?OQILjaaVX7QxBX2CYV+G2pOu920BQKf15XyptI9sTsdMdXBVBOeKSXpTLMXV?=
+ =?us-ascii?Q?66mGTFiKrrlhtxFzQy+zgd6/wOrVh8lH12Z5GGLWx8IQsQZSRzD1s4+9qOc5?=
+ =?us-ascii?Q?I1cBbDQPBmqwQolBfWts/EIrB+2nLc80dAQG2lV/8aLr6A4h?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b77cac93-05ae-456f-fed6-08df554fad1e
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:21:20.6206
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SX9UQ0OYlxwTbYS8VwV2ubaqSZQBHOJRkQjHkQFZ1rHzHY6HnTAv9xbmFVFmQ0n1
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR12MB740446
 
-On 12/8/26 04:48, Zhiteng Qiu wrote:
-> NUMA balancing migrates one folio at a time. Since commit 7e12beb8ca2a
-> ("migrate_pages: batch flushing TLB"), asynchronous migration has used
-> TTU_BATCH_FLUSH even for these single-folio migrations. Deferring the
-> flush can leave the mm with a pending batched unmap. The next
-> change_pte_range() call in the NUMA scanner can then flush the whole mm
-> through flush_tlb_batched_pending(). Concurrent migrations can set the
-> pending state again as the scanner walks the page tables.
+On Mon, Dec 07, 2026 at 03:17:33PM +0100, Jiri Pirko wrote:
+> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+> >>> >> +  # A layout of an evidence object that one vendor defines, given by the
+> >>> >> +  # device's family.
+> >>> >> +  evidence-vendor-format: extension
+> >>> >
+> >>> >I find this 'standard' 'vendor' distinction confusing. Is this an
+> >>> >artifact of the compilation process?
+> >>> >
+> >>> >This would be more usable if there was one enum but both this yaml and
+> >>> >the driver yaml can contribute values to it. If we made an 'extendable
+> >>> >enum' then the values could be full 64 bit ID numbers with the tree
+> >>> >coding so that the extension works the same way as a op and record?
+> >>> >
+> >>> >Though I'm a bit nervous about what happens if something in a driver
+> >>> >turns into a standard. It would be nice to be able to make the
+> >>> >driver's ID promoted to a global ID without changing the ID. That
+> >>> >sounds like something the generator could learn to do later I guess.
+> >>> 
+> >>> I see your point. Bit if we have 64bit enum value what included the
+> >>> family id, we still have per-family namespace of enum values. Hard to
+> >>> "promote to global id". We would have to have one range of enum values,
+> >>> some of which would be driver, some global. How exactly you see this
+> >>> happening?
+> >>
+> >>I would just do the dumb simple thing, if we put something in a driver
+> >>and realise later it was really global, then have some syntax like
+> >>
+> >>  xx:
+> >>    - new_global = 0x1212342345
+> >
+> >Ugh, hate this... Will try to figure something else up.
 > 
-> Repeated full-mm flushes can prolong the scan, leaving
-> mm->tlb_flush_pending raised for longer. On x86, pte_accessible() then
-> treats PROT_NONE PTEs as accessible, so migration must flush those PTEs
-> too. On the test system, which lacks INVLPGB, arch_tlbbatch_flush() does
-> a full TLB flush.
+> I was thinking about this:
 > 
-> Choose the unmap flags in migrate_pages_batch(). For asynchronous
-> migration, retain TTU_BATCH_FLUSH if the current task already has a
-> batch to flush, even if it covers another mm. Query that state with
-> try_to_unmap_flush_pending(). If no flush is pending and only one small
-> folio remains, omit TTU_BATCH_FLUSH when folio_maybe_mapped_shared()
-> is false. This lets try_to_migrate_one() flush a present PTE directly.
-> Keep batching when more than one folio remains or the folio is large
-> or possibly shared.
-> 
-> The bare-metal results below compare the baseline with v5 on a two-socket
-> Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
-> same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
-> topology fixes.  The benchmark combined pointer chasing and allocations
-> across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
-> pages.  For each seed, both kernels ran for 180 seconds with NUMA
-> balancing on and 180 seconds with it off.
-> 
->              Throughput (million operations/s)       TLB IRQs/migrated page
->              balancing on       balancing off           balancing on
->   seed       base        v5      base        v5          base        v5
->   1013      17.41     27.88     26.85     26.98         207.5      29.8
->   1019      18.46     29.12     26.60     27.08         199.7      26.1
->   1021      25.57     28.33     27.08     26.85         181.0      29.1
-> 
-> With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
-> across the three seeds.  With balancing off, the changes were +0.5%,
-> +1.8% and -0.8%.  The last two columns divide the system-wide increase
-> in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
-> in numa_pages_migrated in /proc/vmstat over the same run.
-> 
-> Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
-> Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
-> ---
-> Changes in v8:
-> - Rebase onto mm/core for-next-fixes at 23762a6174f7. As David
->   suggested, use try_to_unmap_flush_pending() in place of reading
->   current->tlb_ubc.flush_required directly. The helper provides the
->   disabled-config stub, so drop the local #ifdef.
-> 
-> Built the x86-64 kernel and modules with batched unmap flushing enabled,
-> and eight UML objects, including mm/migrate.o and mm/rmap.o, with it
-> disabled. In a two-node KVM guest, the uninstrumented kernel migrated
-> a single page to node 1 with its contents intact. Traces from the same
-> guest configuration showed:
-> 
-> - Writeback: in the initial async batch, the first folio returned -EBUSY
->   without queuing a flush. The second page's PTE was flushed directly.
->   The page reached node 1 intact and no flush was pending at batch end.
->   The verdict uses the initial batch because move_pages() can retry
->   the first folio synchronously.
-> - Eight-page batch: an earlier folio queued a flush. The eighth page's
->   PTE flush was deferred, and the pending state cleared at batch end.
->   All eight pages reached node 1 with their contents intact.
-> 
-> In a separate 192-vCPU KVM benchmark with a 60 GiB working set, v5
-> throughput with NUMA balancing enabled changed by -6.6%, -0.1% and
-> +5.5% across the same three seeds.
-> 
-> David's review: https://lore.kernel.org/r/67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org
-> v7: https://lore.kernel.org/r/20261205103115.2552729-1-qiuzhiteng@hygon.cn
-> v2-v6 changelog: https://lore.kernel.org/r/20261205062847.2517357-1-qiuzhiteng@hygon.cn
-> 
+> Say we have extendable enum values, where child adds values prefixed by
+> it's family prefix. It is a bit confusing to see such in userspace, as
+> the parent values do not have any prefix. So should we add the family id
+> prefixes to *all* enum values according to where it is defined?
 
-I'll likely pick this after the next merge window.
+I think if we have an "Extendable enum" I would follow the same ID
+generation scheme as ops and attributes. No need to differ, IMHO.
 
--- 
-Cheers,
+Userspace should never look at the values of these generated IDs. The
+generation algorithm should be entirely opaque.
 
-David
+> Also, regarding promotion. How likely is that some vendor-specific thing
+> (format, etc) is going to get promoted to something "generic"? I would
+> rather think that instead something new will replace it.
+
+I don't know it is hard to predict. Hopefully not likely.
+
+> I think that 2 fields, evidence-format and evidence-vendor-format give
+> to the user very clear distinction about what it reads:
+> 1) evidence-format X -> generic format
+> 2) evidence-vendor-format A -> vendor/provider specific format
+
+I really dislike the vendor-format, an extendable enum is much better
+and easier for everything to use. It fits in more logically with the
+rest of the extension system.
+
+I want to make enum extensions for things like SPDM too, those should
+not go in a vendor bucket.
+
+My main ask here was to remove it.
+
+It seems trivial because it is just fully re-using the existing ops
+numerology..
+
+If it helps down the road for a promotion then that's a nice benifit.
+
+Jason
