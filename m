@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693417;
-	b=OXsS1bkEyWE+yDyVSCctccVqCRaEWTJUM6SEPwExqaf06Titly9LWbaF1ST6xsxwg/oY
-	 s7StEb+hneTNetvjkzP2w+zzMmOsXUBnwqqDCeu8qdy1lb8XaOXuXdMW3XpT6drPSwtv9
-	 qgasK6/7sMbwsGoNiJw1gyWIwEF9+1isqGU+Cbi9+VRHCTC79ssexZC3QtVM6BwxUr89c
-	 TxnlLG826YDxNeV7GbJwIn/b7t6teCmEKSq8DtAQknm4lBNE1ZdWmdtBsuxo5pfN44L/+
-	 ohxyj2l6JOs0XaBZBM/1JNVPerM17TLE6wCyffNYX/JkIXHtWXd6uDxEKY7w2yo4ZBA==
+	t=1796693408;
+	b=CWvzpeA3JFcmj8I7c2soP2m80xP8OO3ug7BwghsV/nGruNWhy1fzHuRBRm8PiP7gy6ww
+	 Lk99lXGH9ObPtZR3hI8eadBaywDgwnCqOqlUZjA+w+wN+2S/i8BuZjbV8vYKxwVuoJCPD
+	 pRFrt1QQRVaaigSiZzTpThCW9jOUJfTcx61lMudld5sruizEw2MGKFHFwHVVtW9o59kFi
+	 hDuJiAJLfqEAQYIFYjVi7cUKvlg1bmJWxYMlTQwRdkVt3KJB9gGBQc8DZ2rez+5m7APc0
+	 udMWuLS7f+J8SXgC3Y93Se5sBapkfioDf7p4UJ0rJ7ueTKbM89TQdamlEAwG5lXxsTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693408;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=tu57y0P+oVkFhXt716xokwAtyFb/8DGCxsmb5VLeIDU=;
-	b=3VvayNk+qEcdhrV4mlfeSuyUwQ8nXBewReNeyouJvwSLwL5HhE08nV13I3BiWEMxkk5r
-	 K46E6+yeII9W0RaWFO8Iw7lktTp1vrm+qM7lnsyIJAVGD5A77HIh6TfjhypP9C9T0Iy+z
-	 BPHiCGeKNY6VwLntngbtvbiw8kTivZI+kDe6RAIGbn8FnbFeTew3ldpz7AEifUbAezie5
-	 2gLUkNukuCRnq1zig/n7dDypLQhDYH/2Gimgv2aSrpDm1BvhBMa9eC/sp/q2j+nHSEwlm
-	 DXppj9Wl5IY2wWUo9oHGFpwk9jJtgyRNwOstj4OLBRrd+2GZSstff/0PJcgwjiwIpwg==
+	bh=qd/NaiNQDYQTJQ8VNVGDyjuaVswNs4LXqSnGIiWZJ6E=;
+	b=sHCbGHMpL+dqX/xWk6HQGu2EKm+O+dTEm7ndoxmJbuH0DtDtHR6p4T8loKyTHlC6Lk9F
+	 Z/H1E1DzwgMYWGi05IozkVdUFu6rwvwTRJRybv28EjzYIBtl5ZWbWzhqN0YoYCik0qpXM
+	 WRN6CIFGpoo9kOo7as1oXYTQtQE3opQ7rkf8VRPOC1xOtL/hNIZYKHtN+FGdX2TitQ37S
+	 0hz2i9/WFIEwBVoRslFW/NuN99qkVH5kuTQ2Fl6WTqjQhImqpEHFQB6ImEML1/18WSHNe
+	 UW/sDM2A/5Tq3N8Ak2tZRru5cUDNB8z+HyDwMXSbbg1gVP9tQHkc+OP10Q2r2VYL6kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDC7BTaU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLkMkh2k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51683606A699;
-	Tue,  8 Dec 2026 01:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F321606A684;
+	Tue,  8 Dec 2026 01:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDC7BTaU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8BA1F00A12;
-	Tue,  8 Dec 2026 01:30:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLkMkh2k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67C581F00A11;
+	Tue,  8 Dec 2026 01:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693416;
-	bh=tu57y0P+oVkFhXt716xokwAtyFb/8DGCxsmb5VLeIDU=;
+	s=k20260515; t=1796693408;
+	bh=qd/NaiNQDYQTJQ8VNVGDyjuaVswNs4LXqSnGIiWZJ6E=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=WDC7BTaUmmzFyoSXOuHlF2R7GJpCYM66WmPSBVM2UmvoCyBOwRgMmwFzHQrzFGUBA
-	 Mn+LhTnVCaUllX/UGqNkt9+Mk2LYb+IXJaU6YCjlEIcBBQBoroerLdZ9aW/ur4JBOA
-	 dhPyKpNO2xxETgiSVVkIQWOv0OK9/Q4fyTDMo+w+98OEZb5YLZkQj0hNRmpDZMcqKC
-	 7PNNO1Yca+HeG3jaPl+wYse3ULe0c6dVFaAZTa+M+wxXRDC4RVKq7Ml0vMF5xfSkx5
-	 gkdeWP7AvLvKW9P8q5Ogf0Ez9Q+hzAKupaZkzNvoe0KF8aj9CZZRxB+s2KniTFUwrE
-	 Hag1UzFpsiolA==
+	b=lLkMkh2kBm8S0foQ6xeGHXitr0yYVLWCvW0cbs0HDJ/13dZ0NzeGIqWjnOUVITOZV
+	 sQc8T0FIoyoqApDYdRvlW3a70u/cyrChOdWQYVp2N06LRLnbxy8Qw52LoIbWGEAMeq
+	 P8Aejj/Rgy9JUJA+bSAvuOKuRlypY2sVRURHqA65I7Ifcuv3t1Um4xGhSafGZCtBCK
+	 tVFkUnelbGp9zotinwK+Yu1E2Dfw7aWAIBVew7FlZgu1DmPXUk3RpQOt+0VauPsOiF
+	 mG8Bbz6mNXe7QHDitcwaGiW7P/XT7B3hsSB0bypxLazvQc3/uH5ZWVUJJtq6VsgFTV
+	 16sLVYSfTIRNA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3E813800466;
-	Tue,  8 Dec 2026 01:30:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B623800466;
+	Tue,  8 Dec 2026 01:30:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,43 +54,66 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: sched: fully initialize tcf_chain before
-  publishing it with RCU
+Subject: Re: [PATCH net] udp: unlink GSO segments before per-segment receive
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669341540.393359.481583746747053398.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 01:30:15 +0000
-References: <20261130090211.153867-1-18983559317@163.com>
-In-Reply-To: <20261130090211.153867-1-18983559317@163.com>
-To: Binbin Deng <18983559317@163.com>
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179669340690.393359.10580269469030126451.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 01:30:06 +0000
+References: <20261129014848.3203646-1-xmei5@asu.edu>
+In-Reply-To: <20261129014848.3203646-1-xmei5@asu.edu>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: willemdebruijn.kernel@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ co+24977a105aa177de@bugs.sh
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 30 Nov 2026 17:02:11 +0800 you wrote:
-> tcf_chain_create() publishes a newly allocated struct tcf_chain with
-> list_add_tail_rcu() before initializing chain->block, chain->index and
-> chain->refcnt; mutex_init(&chain->filter_chain_lock) also happens after
-> the publication.
+On Sat, 28 Nov 2026 18:48:48 -0700 you wrote:
+> udp_queue_rcv_skb() and udpv6_queue_rcv_skb() split a GSO packet into
+> segments and pass them on one by one, but each segment still points to
+> the next one via skb->next.  If the receiver sends the skb back out (the
+> GTP echo responder does), the transmit path sends the whole chain, and
+> the loop then uses segments it no longer owns:
 > 
-> tcf_chain_lookup_rcu() walks block->chain_list without any lock and
-> reads chain->index for every packet that is classified with a tc chain
-> redirect (TC_SKB_EXT) attached. A concurrent lookup can therefore
-> observe a half-initialized chain, e.g. match chain index 0 against a
-> chain whose index has not been stored yet, or fail to match a chain
-> that is being created; traffic falling into the window is transiently
-> dropped or steered into the wrong chain.
+>   Oops: general protection fault, ... address 0xdffffc0000000021: ...
+>   KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
+>   RIP: 0010:__xfrm_policy_check2.constprop.0 (./include/net/xfrm.h:1311)
+>   Call Trace:
+>    <IRQ>
+>    udpv6_queue_rcv_one_skb (./include/net/xfrm.h:1353 net/ipv6/udp.c:820)
+>    udpv6_queue_rcv_skb (net/ipv6/udp.c:899 net/ipv6/udp.c:885)
+>    udp6_unicast_rcv_skb (net/ipv6/udp.c:1037)
+>    ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+>    ip6_input_finish (net/ipv6/ip6_input.c:538)
+>    ip6_input (... net/ipv6/ip6_input.c:549)
+>    ipv6_rcv (... net/ipv6/ip6_input.c:351)
+>    __netif_receive_skb_one_core (net/core/dev.c:6451)
+>    process_backlog (net/core/dev.c:6564 net/core/dev.c:6915)
+>    __napi_poll (net/core/dev.c:8001)
+>    net_rx_action (net/core/dev.c:8064 net/core/dev.c:8221)
+>    handle_softirqs (kernel/softirq.c:669)
+>    do_softirq.part.0 (kernel/softirq.c:569)
+>    </IRQ>
+>    ...
+>    __local_bh_enable_ip (kernel/softirq.c:561 kernel/softirq.c:473)
+>    __dev_queue_xmit (... net/core/dev.c:5135)
+>    packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
+>    __sock_sendmsg (net/socket.c:800 net/socket.c:818)
+>    __sys_sendto (net/socket.c:2283)
+>    __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
+>    do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+>    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+>   Kernel panic - not syncing: Fatal exception in interrupt
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net: sched: fully initialize tcf_chain before publishing it with RCU
-    https://git.kernel.org/netdev/net-next/c/975481cbbeff
+  - [net] udp: unlink GSO segments before per-segment receive
+    https://git.kernel.org/netdev/net/c/a5b9826329a6
 
 You are awesome, thank you!
 -- 
