@@ -1,104 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765900;
-	b=kp48zMIy+pbaGVZ23GLI3LYHL2c0FHrM0Qi9C6TA3dHDt0DHVHglbOY+OLgYBeeO+rFl
-	 sgRElbGKisUpjSuZMKH/zV85p1J9rONObX386EBeILxIdSYDMV2NsGTD0M7hhl/DeJw3I
-	 mkhARr5aLBfuTkR36kCQPb1X1AtGuYGp3CeeqhKmLd5LDo/hmqSHsW/xzBWjZs9MgXNYt
-	 EGJxdnkZzAgOsKBYihcNSK5Ur8x/IFfXOlGIoWGZ0ZLtJ/Kbo+U3jd0sA19CwsJ7WrXOc
-	 r0DV9hAX0RkjjspYHXGG+Jt8kM0sAH6fY1D2XD9ZNVW3Pqr3jJ3Kd+oJ0/9Y4o17H0A==
+	t=1796765896;
+	b=OYoXa8FvkYb5qYfCa7Ep6Og/3uCEhxWlTgyoHxW6vTPd0vQ1oUREQ2/k3VGwSA/xVsfg
+	 4r0V46seIFUJuxNCAv9GFq760ZGgD2mRp44xFtbm8aiPASG8PdyfDiX6UjkMhmvDTRvew
+	 hjf+prngpkCiSurEcVqHn63LxKY/KMY0ga1jZm+FHFeUEZ/+V1S7iaejTMspRN0CljwDO
+	 MFuLIReK6vdhDc1z7Cu2deP2dpZuoAYpt3glhUeuBozAjdMuDWU28p5j4KNKfD8DidNnL
+	 EuCSCatN84qweb5gTB98zC7fMoNK7IEFnBJgzr4Q9/3xKiJUDm10S34vUpum6ShNkWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765900;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=cn+AaOdC1CPI91eOaD0bm3v+hzl2PiLeP7K1mOE7Me0=;
-	b=PY3fkGO03Jjbgcpnok7DpfHTJYEsW6iffn8mVE+X6GQB5Cu8qgmRZbsaBf/CpKtAdAFF
-	 dfrlxPQsG6ZCw2ywC6201ZxF2JgFWvAl7oH3ucirJ0BDDqkO3hfInxuPLF7YlwaTWzJk6
-	 stpj2BHq5stv0GKc+P6HMwdvmm3f0wqzUkFWwR/N1awMZvOVCO2Yj/QvNNhU1BOZrK01/
-	 6+4jrgRuFqq5NtrZxE6QR9Tdlsi2BWnaUpuKoaxg/p3x6JwUrhz7Re1BLpHf9thv7FL0o
-	 CSwF56bhhNGjoVfdKJ6X8ZznhLntnsV9jJvlKe0o5fDDKCfYGfVXbXWTnLyug1EH43A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765896;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9lvFJoDnsEDjuMQqI+X5Ed0wzLrunqbRldzt9njgXKQ=;
+	b=tZj9IlR8UfEcDD0btgPAguCTs3kjrKWrSkiMIKKUMRXyiQW2YDePJ3zGoJUS+g+U/QKR
+	 I+QFN1LlaTj5ohscx66WmwgjatLX7aSbr3bzrngHs/9KADa87nYqY49/WlAPN6ql//FqG
+	 rGaZGeEy0sIhPhCZfPrIAfXE3jBw+tRJTa1gQTXUt0ztjT6G2pJvMjiqLA8sAAHvfDuix
+	 /4QjGwVg4Bz7UarL2088Sh2IAzkLUqPL1rAu26gmZfFCumShaSBSGDp2M93IvfMRr4VE9
+	 IO3YhLMAcAth2crx2kN62YRqByzHWDsw/7jOGelwixrwubVupQJJM4fH/1liOzzG06Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=OTeNS6da;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=TjOz6fQX;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3865A60A261F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3865A60A261F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAD8606A680;
+	Tue,  8 Dec 2026 21:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBAD8606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=OTeNS6da
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b5981c4834so777637b3.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:38:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796765899; x=1797370699; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cn+AaOdC1CPI91eOaD0bm3v+hzl2PiLeP7K1mOE7Me0=;
-        b=OTeNS6da9mPFkEz7/+qDpaAY6z+tUjTqDRV4+u7j7TJ4gQRKBZBUcaF1QBQgaJxtpv
-         ZASi9zhIjbqk5myRaI4qwHtHEUoD1U3abef9McAvw6tKYs9uyVS+9LwVcDWWqGvNED5m
-         kzyXm9dQeUu93/3xV7KjA9iab1h4xhRhYuueY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765899; x=1797370699;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cn+AaOdC1CPI91eOaD0bm3v+hzl2PiLeP7K1mOE7Me0=;
-        b=HH6XDLu/6mUkbGe4BQObakWNIa3CMJ5pa9JB2G7efobSM/zLVEk6ubI+Vm1DDiEejs
-         M9jnRoPH0oweyMlx8E4SoUwSXHMT9AD7G0b2qK+9TOn65a+OJGZ3WHMGt0v79YizZ+DW
-         GBgtY5IBSh3yBO4NvJFbFlWHmtjfUeaVbkKYa8j3tKRWJSv9X8DMgPGhxfgp9vrI5Wcm
-         4scD+L0i6DbxlsJVTTHggeoGaOTXXRCWpPMr9YwCljp91q3C0+lvqDh5tzZiisYlkcQd
-         6bEgwnJheIioWkX3M6r8uaXwnIe6QrNoB2nBW7qHdGvDZ92AOfboawGqIGw2wLk7Xm7w
-         Olrw==
-X-Forwarded-Encrypted: i=1; AL+hErF0mq0MQtZnkUHjpGd3OnAylSN3zotxaSeeUnxCUhDmpKgknau8bVRcA12MCYBRv+QIM+aPGlERCM2YExI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJK3UkeRk3CvmYkNodAVTdOpljd7nP8MhPSVrpnrTjk140vHz6
-	KKzD203tLLU9znBa3Mz4B8j6gxPzsE7SjNO93Pc5pyRTh2CKZdAUSukEbq4fpxHkMd4=
-X-Gm-Gg: AZFdTZeFIKRVHzaF/kug7590jpUl707rQRaJ4A2VQoqYBA1i+xlZ7CV5EB9QiL2rOIi
-	u8v7Tp/KcT7EIOr9HGpqi80+5jEWrple5j3FlIUzPDvdaDNOonnRPTysBoKwWXutTzus62bza4/
-	dBibciLR2FBbP+wN0e5Q8QTQYuWfkvZ6Khj79QQAwqYR9QIuVnjwH/EnWkL1lOJUov5uiAAG7tA
-	t8oLmhwAHGgtbFAgcyrFkjfHkonAjBRoBsgdrOWp7UWgSnRwawjWIa5Vl4dCWynx3k+mm+MSK4I
-	qdTa+V6VIl2T1+RXrY+Gk9s0tAOLhusu629NGgNRLZNK07FfvrElvlHhQencTuRe450TOho6cht
-	iRh7JkCEQZartr5n8y+zjCrib/7C6pbcR2U7JQrO+FUMEPfODqUGJ2rcG3eL+chFJ7OKWwqTKs3
-	IBR8mCL4sywLKxD0xwMjTM+APU55msZgIflo6P5Ch4re8M1m/pXitA4aoifRkTSuQimJiTRprRg
-	JMLbDpx986vQT1HYsN7zE11sGXaPNyqMZpBTnpspt9ieV5tWzidffOvBCtqqh/etkrhrLdE2PI2
-	m9y0n5cnFWewBrrzbBtrWtT9aYqWXWTC6Cd6rZKZ7iZFBUqZuIVyowTGYuuqBmJYoTDLso2+XOV
-	0AOuRHISqgMl9+DgHX6qWuzIk2L4Kc6iuDePZ0os/ANN75HYdGE5r3z1ZTO8eIN9RWdzAX/7jSZ
-	cRG8V1ocfDJvhJTP5zLIU14cXx+26dACaJ3841NAtJdASRFsFw65XM2YQYJnoDs+c+QlzB7IwQM
-	mbuY1wBT66T5CrWJbs=
-X-Received: by 2002:a05:690c:6d84:b0:8b3:500a:99e4 with SMTP id 00721157ae682-8b735a43981mr3527747b3.16.1796765899193;
-        Tue, 08 Dec 2026 13:38:19 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736675752sm1573417b3.16.2026.12.08.13.38.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:38:17 -0800 (PST)
-Date: Tue, 08 Dec 2026 16:38:15 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
- kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] x86/crash: Reserve crashkernel=size@offset at
- 1M-aligned offsets again
-In-Reply-To: <axddnIkRAqLNROH-@fedora>
-References: <cover.1796675686.git.chris@chrisdown.name>
- <6bb98c3aebf7c7fe676f688283f05a595ee3ebea.1796675686.git.chris@chrisdown.name>
- <axddnIkRAqLNROH-@fedora>
-Message-ID: <axh4x0v09kkbZT4C@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=TjOz6fQX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=9lvFJoDnsEDjuMQqI+X5Ed0wzLrunqbRldzt9njgXKQ=; b=TjOz6fQXW0t3Ep1cAelk5N/w8a
+	QfgAiVeJS6CKUkH53gq6pmR68dIm3fZexmQNmw4YwxXaeATkmSof0YqCXSSHIqDuothK9z50tLgKJ
+	qij6bm9z2p4c98Bbr4FGTtm2Wd4JUJO4ceUY8YtjkMmxhN8EEBa9o4VXHnooERFCR909KbzFKgejR
+	7bY6cdTH281eAhMFwVZ5IvUN+G1td4ekji+fvlyLt2mBlZjy9KPadbHHulguO1I960rLOusgZcsQw
+	fIKpzmJNva55CrnnPqLaiz6xG8+Q1ekaItLPPsoD4do9I2c1UQSDqRmfy9zqf/T05qeTrX6xcL2YG
+	2ZmZ/BOA==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: rockchip: Fix the order of the RK3588 AV1 decoder resets
+Date: Tue,  8 Dec 2026 22:37:56 +0100
+Message-ID: <179676587325.2470885.537005801856676754.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261113-rk3588-av1-reset-order-v1-1-d73f60222ff9@gmail.com>
+References: <20261113-rk3588-av1-reset-order-v1-1-d73f60222ff9@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,42 +69,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Baoquan,
 
-Baoquan He writes:
->Wondering if above paragraph should be put into cover letter or
->somewhere else.
+On Fri, 13 Nov 2026 20:37:56 +0000, Arun Iyengar wrote:
+> The binding lists the AV1 resets as AXI, AXI BIU, APB, APB BIU. Use that
+> order. The driver gets them as an array, so only the order in which they
+> are toggled changes.
 
-Sure, I'll move it to the cover letter in v3.
+Applied, thanks!
 
->The patch is good though, it adds back a corner case of the fixed base
->behaviour. I am also thinking if only patch 2 is good enough to unify
->the behaviour on all ARCH-es, but not specialize one on x86_64. Anyway,
->I don't oppose patch 1, and will see if there's convincing reason added
->to make it necessary.
+[1/1] arm64: dts: rockchip: Fix the order of the RK3588 AV1 decoder resets
+      commit: 1b6d5ecda828a923e41f4a404d1f9db1eb78663c
 
-The main reason is that it's a regression for x86 users. Up to v6.6,
-x86's reserve_crashkernel() asked memblock for 1M alignment when given an
-offset, and only used CRASH_ALIGN when it searched for a region itself.
-So a command line like crashkernel=256M@1000M that worked for years stops
-reserving anything once the machine moves past v6.6. With only patch 2
-they would at least be told why, but they'd still have to go and change
-their config.
-
-arm64, riscv and loongarch already used their CRASH_ALIGN for an explicit
-offset before they moved to the generic code, so x86 is the only one
-where the conversion changed which offsets are accepted. In that sense
-patch 1 keeps each architecture where it was, rather than giving x86
-something special. As far as I can see the 16M for an explicit offset
-wasn't discussed when x86 was converted, but please do tell me if there's
-context I'm missing here.
-
-I'll put this in the commit message for v3.
-
-Thanks!
-
-Chris
+Best regards,
+-- 
+Heiko Stuebner <heiko@sntech.de>
