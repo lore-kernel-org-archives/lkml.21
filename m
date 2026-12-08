@@ -1,121 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751970;
-	b=XmeYNZAztI5BKFFF8EqYeJnlAawqSrScuORH1Pw9iDcDQgiRwNyXOF1GDxFQ6YuB3/4w
-	 oY4QMJoh5pT4MDc0BnDmtRa4DKMLeiNcNu9lPS01eQR9GTLzkY1YsotQQh8zsqxTwxoiM
-	 YfGOKyk3W98PLjiWGZPNTdDHgVLt3+W66rshk2NPmw9wcFWA+gvsLG9V7UOJkWDvNauvZ
-	 O1xA1bv2lb6ZcIli4qRHytTvOmEBFdtrVydyW7n2jRD4WVi3OUku4gN8Jy/a17M5xfZfU
-	 dnyDHTbf7URW0n1x0lTMFm8+mgSu2TXhsVI9aSgeo42vfND/BUmX/rVr3QHQXzQBrYg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751970;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eGqWubfkQa3DczP1oz4h6KGSx42egY9ah1iTFoGhKX8=;
-	b=Rry6KTJmM6kVq7csOHK9E7GY0F+Oq56tDJ+88mm/qRfbFhsB4BU0+YIDhhTO8PlP8/FE
-	 FtearKHlRmwj6QdlOs+OWviIGXI4jlErJMN5yg2quGQsYrmy3ZoScInmYErd46/dB5pA3
-	 UKu1HRwTcH6TZ5mu/GxO3tFvmf5504K15jsdbldaGR1D1uvCBA66QGfKJ/MDvMXjDwi7T
-	 Yy9caTswSmFyV925UwWl5cqO0xJ7G0YY7cEFulqkUiNAL74HIO8+kIGkCT7uUem0ahTWx
-	 WC02syM8e7SzG4O/rule0TqyPKuBLF7a5M+p2SSCdx84fY/rVUBBJc/hFfY/N5/giQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=toYJBXgT;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796751971;
+	b=lfAK0qdngFib8YcHk9nTlAlTxYlJpfuA2z0DTknjgTZ1BuddCQE4Ppyk86d24b0DNXck
+	 MNRaMcVkf0q8Hqaa32B9mGEVd2lEQKAKlGGn8iIUgVAH3OXMHLbkZTQSj4UGxUzOhZNl0
+	 6U6/6W5r7cSSUtp9j7ILet2mpyfBjAqrwGBMnRRKs9kgRom+0uzPbub9D7tHEC1zFCODJ
+	 Q+r2FBpI6Rvr082qasEB827BmP27asXva9/hBy1sSMPQ0gqEppaUDk0nN3IgF21lK8xQA
+	 7Vt6YGHuJB5hSSyOLC1HtUWxGB4Bh3MrwEJzLHkgtLep/fpQ3cSdVJydpEtERFwxblQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751971;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=;
+	b=pJEhNzNxOfYcVNFZjdObgoCHCDjBEUX8LZMOfVvNUdICYaLnif4tI01M9PEIWigdTZFY
+	 cl7fYOFgNOxLLF3gviyWAdN3CGzjSYWhZzngvoPS9U/C5Zgw+F/e+V0s1Ea20rRvKYKAH
+	 rM9s+9VLACGhTqNEvri3j49HX/CSQ1rmczThR4fIjNv94DoeI6P/hp2widgUNnlLp4y7Y
+	 q1UgQKcvUSDS+19N2eDf2e4uTiJ7fui/RouQXaC5qrdmjnC6jgPrH6SUaoW/Q2jC8nPgV
+	 7ZHgvcaDf3hA+22FtsAXhCuyl1pXle0XX44nNdePCDDHz5/2b7Wn6skcd7rmBHXurVQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NY/+X512";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296EB606A33A
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:46:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 296EB606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1183E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1183E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=toYJBXgT
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo64020f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:46:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NY/+X512
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796751968; x=1797356768; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eGqWubfkQa3DczP1oz4h6KGSx42egY9ah1iTFoGhKX8=;
-        b=toYJBXgTAS/PqSAsIWgZUV9UOXJQP3IXFMSV+YQvIrfbexeBr7flJ1hLoIgkPf1Mg8
-         DjFkXzzHqrztmLfzplUIMwe5bu42ztxxB2wi5xeN0oEMolOgtSumYP3uvJuue3BEQFYZ
-         cbLbuO6T25uR9MBtNTEENvpAO9Gq5tR3oPjvRgsqsugN/gkouqE/Klzg6eaxNhmjFWBe
-         RB/T8XspvVcWgBJ/xPP6/iQrP5ayVgjn+9MFuS8mHJhTAOU4qMYPVv2b7rCE111GGzD4
-         Awsz36C5M6f3kfZHL3GYfyciU26HFVg7SQDs5WVn9zgUV0Q96larpP3HRdyQSEQxPk/G
-         cZew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751968; x=1797356768;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eGqWubfkQa3DczP1oz4h6KGSx42egY9ah1iTFoGhKX8=;
-        b=S5tPReRrw/z3nn3WwH9qrEeWeGaz9Wb1Dl4pnAA/yxeo2SNyuyR9v3J89TaPi3bto2
-         as/rROjqK0M/Jwk8bVBA+xlDu6XwqdJRN4Sb6aCA6MwZQvcdwAz1NnW+g2hM7I7e02mu
-         GMYNC9V2njbIF9bmQ6LnU8B/H+BVN64emDOrCEhpZOPqIDfWon8rIuiC2QCXZEw7cQO4
-         ALRro4Z62vsTG+k80srXhaKgk73O0vsuIOZjx/ijYpE+1I95aXVspF4eIl8Wsu9V+3iA
-         a5myy8jgQ0lfxPQyA4tT6zAOIa03dvHeG8/2zJ+d7l9F+9qGL984rfJ1Ard3h9rh/J/p
-         WUzw==
-X-Forwarded-Encrypted: i=1; AL+hErEAV57A1+N+QzbRW4jtW20HCsWMJyA5nG2tdSM2GX/2i+u0bgw4AnmOmfDYpAMS3Fn8l4q9H0oXgoDBGS8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgM4Outopi1AtBdfiqVLG4Zov3xtdlliXJG7cUK1yMZx5wcGCw
-	xpKrql5xwLm8idkRs4XkbY05wW3HFuAj1MPxuUq86OOCRlQqABqDErpf
-X-Gm-Gg: AZFdTZfTimKJQJPEFno82tV+FroqwtdYk0KzOYeFWnSv6RFguMigxJLZpHKbi9+p5aD
-	ymPKyPZUTJrIUupTq1NjS37bjYzk4hDJGi5Do4bRLRe5Cb3OJvdRy0Nodl6uQZZwnnI0/vFbH6x
-	8MFLYulgQaL30yZy8dHC7+qzsd1XU7d7Vq6PACzbZ/uClRuGwKS3R8Jpc51xxpc6D62L4nxvgB+
-	uK0vVJGCq+LXeSOKDDyEkjr4iQI0+1VvZ4GjjaRuM6LTw7ithCXBYm874PPCqup4yH4QQD9vPv4
-	elszRmE8h0QcadiQ1VUv1jhqCo30jttQZR8Ij+HWvZi9ccmBZ04Yd1rS0St9AByGLCcuOARki8K
-	Or2/sponYVz0Dl8c+b9XHoYfxnWhIt7Mn86da9m8dRkB4gCZhNc1r9OvFJctx0N9qtGUuEpu2Sj
-	fKzdl5Ab4C+/XvUZiXP2IMZDDjIthVC0oh/RlvzXUk/EwSQoAanBbynJ8xSAgmvjSiUoSn9QQ2O
-	lJQ7KOm2qr9MduJ4g1HGyldkYPyNPCcPIP4UHUd1Yz8fyrbuaso3hEfvwT0hAdKR8NbdsuP1j62
-	6EFCF0Hz2oxjihhkOpOCGl85
-X-Received: by 2002:a05:6000:454f:b0:492:b1c5:6db6 with SMTP id ffacd0b85a97d-4e04622f2abmr110304f8f.6.1796751968250;
-        Tue, 08 Dec 2026 09:46:08 -0800 (PST)
-Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm462977f8f.46.2026.12.08.09.46.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:46:07 -0800 (PST)
-From: koraynilay <koray.fra@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	"Theodore Y . Ts'o" <tytso@mit.edu>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Alexander Aring <alex.aring@gmail.com>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
-	Lauri Gates <lauri.gates@gmail.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Dave Chinner <dgc@kernel.org>,
-	linux-btrfs@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	ntfs@lists.linux.dev,
-	linux-nfs@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	linux-cifs@vger.kernel.org,
-	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH v7 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
-Date: Tue,  8 Dec 2026 18:45:45 +0100
-Message-ID: <20261208174557.468649-1-koray.fra@gmail.com>
-X-Mailer: git-send-email 2.56.1.dirty
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796751970; x=1828287970;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=;
+  b=NY/+X512kVEjDDAtP8LqPbzjJi6llIATNsunmLTeebAp8kPdxi2MJ1AR
+   gmKQfL1QMkwpeaIWDNJFzF6HUJscwHavH4U8wqZs8yLZjPc2SX5tJ7HXR
+   RrpkzVDqSAo8aZryjT+hQASV6datLjyslXGqMnfkvjGgO6oNxqwzURAWS
+   8B7WX1qMCTMxhN0LvORabfsg42kclxgDcojKCtfMJnkXaMPjltr9FkAKw
+   DuOcEHqL8w8uaPSCy+gH5aKjS8rNaDxuJsy0/RfTzrc9Us9YPqxhjTWbG
+   2MUsGaCuszJwH24++6EkI53fO1LWnZQ1tXKOdJpt4SksXgHohToAR9EoM
+   Q==;
+X-CSE-ConnectionGUID: D6ewNWhZROGVItn1sG4afQ==
+X-CSE-MsgGUID: HBjr+6jmSoSU7XI63uvFnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5645786"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5645786"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:46:10 -0800
+X-CSE-ConnectionGUID: gq+1IuTkSnm7Al09v5wsgg==
+X-CSE-MsgGUID: U79o3GQBRX2knOgcj2TYkQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15246825"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:46:10 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 09:46:08 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 09:46:08 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.40) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 09:46:08 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Xvy+TAf/eyZKWUIKvJTRedHsaRk+RqSA0D0CpMyY1NerzGoPrjOgr/6S2AMkWu/MfpZjtBxNhcWAx0BW92wont6o2fyQHV2gu+ly6/uaFLmM2bAUVnlaXkrgEJUB0EBJXcE8YZQq06Al0fyK0Zxvc7MH8CixRV1VkU8ps4U5xa73oVJ6ET56dirFi4f9LVsrCY5RcPGdyWqPbepPyltRKhlz8tfef4dcRDPeF+31yFXgRMzJkgn6N/aozcxRnMuaffIF8VIFoqMWhCX4VSNh+3dw3MPvBgGZeGNxnovbAT+AFD4sd6WWmc2VAzwt8BXfHxpkSITcEvZO+50ZdMy2oA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=;
+ b=D6VvPYMr6ggNYWZe7L6lvARfoSw8A6s2AELWKym+OJUbTiaZ6OUZGGQ7ptCTuTKMuIV8WvD8nS3wPGjjwjgZ1ImGOK/toSsG2f6gd62tPK4hbtrLK9xVeSpJKR22XbD/MqiV1lLcgbpGvThuG/TmW6jz8GYvsJfCSjzOlpbVQS/pFz6w+Xf95cm0uC10NM7JZX/8p5hvAa59EhAwhq8k+u7MxJgZs+RCw2teEAlvDroyke2jT+ccW7sl5KVNLYYnL2FUKDnCkIQXPa7ybNPZEcijLKlW61/al+ubFxrBQtBmTsQuGfoKyqSW/Uf93G6Hbw6BtI2NNGD8ZJbAQN9GOw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
+ by DS4PR11MB456666.namprd11.prod.outlook.com (2603:10b6:8:508::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 17:46:01 +0000
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 17:46:01 +0000
+Message-ID: <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
+Date: Tue, 8 Dec 2026 09:45:58 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
+To: Ben Horgan <ben.horgan@arm.com>, Ping Li <leeonion.muyu@gmail.com>,
+	<james.morse@arm.com>
+CC: <sashal@kernel.org>, <andre.przywara@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<fenghuay@nvidia.com>
+References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
+ <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
+Content-Language: en-US
+From: Reinette Chatre <reinette.chatre@intel.com>
+In-Reply-To: <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR04CA0386.namprd04.prod.outlook.com
+ (2603:10b6:303:81::31) To SJ2PR11MB8370.namprd11.prod.outlook.com
+ (2603:10b6:a03:540::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,240 +136,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|DS4PR11MB456666:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4ae1bb86-8a71-4bd2-f398-08df55531f6e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|11063799006|4143699003|261021121427099003|261009223027099003|22082099003|18002099003|261102123227099003|56012099006|261026140227099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: N9LawcQ64PlJJ04jXSw1i5KiGDEuZP3ppACCCtGgEgsMFQKVQc2Me7KsO6EuLslLcTmtXhXWYaV4kPDId/nsP1c1DLgMlcStTkx5MF8IJ0G+z7g9ELtN0bJBAWFm1ax1drqTENgms2ou0LaEQYZq9yn9+fWhlCpUpHFVexIvq9PHf92q8GHmmM5TbAYtjJV+9u6ZUSJ2vHhohieOGC2gOiwhnZvQFBHYogbS7cqyWStR5PaFs6DH1djGSwlR+eUVdooO09QKliyjFf/zOmYkBzewML8HlcDELdmOVPoilggYhQShnW2VeJcFCDPfjlJdjQCcThPmgYvFT+EgDzTbX0kV+JwDI8nK6Ds12w91oWdQfWYLCTNNnsXAEYrYmtuVcT9yQP0SpYtfoi+zE29f4d5GfP1aweoEPQSYGTLMavp8Acn6QT2Ua0m4BuTTjq4mOdUum5U9z+3k4lD6T+lw2s9cKaPLvKF1n692kMQ6HKcoluAUQIu1X8h1WhJJwQc4U4GDjQKv/AmDnlMujS6bDeXr44yBintsvp9sYOLtYidV4T772RSnV+DiCtNLcUYEx+dLj48Dx62sRpTT/FEURASLKcHInlfXg7FzKpTxEQHLhtRAfMcUcDuQTW+WIRrN
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aXlHenJxWmZvUDlHRHo5OUxxTFdPckNvaUt2T0o3TEZHcDRCNWRvSU44aUJ4?=
+ =?utf-8?B?Zk8xTHVNOVpObG5vUDZENmpneGhyckYvVnNRVEVtYUNEdWFGTURUR3hpa20v?=
+ =?utf-8?B?bHV0T0V4VDZESC9EYlpNWGZ2YzlsNnBMQTNTMEVzQzBuRTdLVERoUXN2OVhL?=
+ =?utf-8?B?aVFmTjFqYnFGZ3MrdHVmMjBzMmsvVlNLMFM0MUJGdVZYKytXTzRSZHBLRHhr?=
+ =?utf-8?B?bDJVZjhCZU9tN01paWpVRmM3cng2MmoyTFlQS3ROMXdPNFcxdGJKYmo5dC94?=
+ =?utf-8?B?RFdOQ0RwblNlR1RNdjFiK1FkL0RDYm15eURlMnlxTjdacHZONFF3L0I4ai9M?=
+ =?utf-8?B?MmlubTdLaUlwTUZoQlJKYm5XUXJMQmFyVmpqR09DbWpITmRtWmNzK1lUZnF1?=
+ =?utf-8?B?MHVQQkJRRXVIQnhjd1V5K3Ezd1EwNmdDRDBkTi81VUVma2hqV2RNZTVuM0sr?=
+ =?utf-8?B?Uk9uTGxIL3R5Z2s2Y2tJODB6QllUbWpXTkZkcXhacHJHRmh6UEQ2MzErR2pS?=
+ =?utf-8?B?SDRjUm9zb3V3dUhUbm9WNkZvZm5XSFhOb2wwSkhRRVlKZFVyZ0FFM25VUHJL?=
+ =?utf-8?B?cjRsR2FpRWgzRmZlZFoxRkJDZzM2cnhSeG5HSTVma2VWZXdCSjVaYmRxbWN1?=
+ =?utf-8?B?K2ZvL1lhZkRwQ2dKN3FTZFkvY3VoOHdKVnA1NHBaSGRiMExYMGJjSVFPRWF5?=
+ =?utf-8?B?R1VPL250Q2NmMzFlb2xza01IRkpoNlE3ZEkxVzNJVHdGcWVleU9iWmxrbTE5?=
+ =?utf-8?B?RmVyZTR0VjRnalZ3cVpmaGxwS3U4MHlmYURjVWsvbE4vRWd3ekw3bWFrV1VG?=
+ =?utf-8?B?WHFwRmVOVWljczh1YUdUK04rL1dZZWVNcmlGT0J2cFkyaUcvY0p5U2hLQ1g3?=
+ =?utf-8?B?b0duZ2FxUkJWQm1qdVcxNjRlcXlzcHVhS2tzN01TQXVYNFBXQTluNTQzb0I5?=
+ =?utf-8?B?eGVWNWlrTzdJQjI3RnVGZ1E2T0pZcmU3eWlOSzE3T0kzd2sza3Y4bmR2dVVr?=
+ =?utf-8?B?YVNXZHFYR3lFRmlqU280WVBkL24wWHIxTWl3YWY0cXZLeWpsWlh5SW0wMStN?=
+ =?utf-8?B?aWFIb2djeTBXS1JKU0h2cTU4YzBLSG4vckoyWTB4d2ZDZm5zWFpYOXJ2cmly?=
+ =?utf-8?B?QjRQd1VBa0tNamJKMmtKWTNPTGxhanN0N3FVS21OQ3FlR0tBS2JmdzBqQVpK?=
+ =?utf-8?B?eGNpay9ZeFNIMlFYL09IdHhqSUphT1FoZVRvZFpVdEM0MzA5SW4wNXcxaTFo?=
+ =?utf-8?B?UHM1WEhlaGlyZ3hOVzJGaHRUbWtoTjBocGV6WVExZ3FBN3IxenVhejFiMHNO?=
+ =?utf-8?B?eTJBOGxrNmFNTnY3ZDlZdk02a1cvNTFPUjhlZmc3aE9pbVZhZzQ3cmdQVHND?=
+ =?utf-8?B?MkhQVzc4a09ZR2tHenpOTzRSdXoxY3UxVWhwekR1dkEvVk5Lb1UvaUlPV1B5?=
+ =?utf-8?B?djF0b0NqRy80OFk1M3ZnQlhtdTlaZzN6VVJFZ0U0ZFBwTS9kN1RGcVYreWxv?=
+ =?utf-8?B?NHg5bFBZYzdBRytFS2RFWno1SGZiYTBQQWFBd2JRVVc5UUppVkFDTlI0YXVV?=
+ =?utf-8?B?TWcyZkRQdVIwVDFmRjNrQWkvdGpyZGY2dHpVMkZ3cTkyNHl0eSs3QmJBMTdu?=
+ =?utf-8?B?ZldIcHQ1bkRMQVBtOFRPSVpLSU8wTG9xU3E5U3RIQUYyUWZkTFBjSmViaE94?=
+ =?utf-8?B?NGpxelBKV1NJQ2VETDJRRlBaK0VrcTZ0TXdTYTE1MUl4M24yMi9sakgwMEVu?=
+ =?utf-8?B?OUxZaDRqSHgzQnJRN3BPeUhQT2xTREp5RTQxMGFCdHZsVlMxV3ZhanpmczlJ?=
+ =?utf-8?B?dDIzTmJjZDlhNFhLeFhYYjlFbUg5cDRHN2VabFFhRTI0RlMweDRuTGc2K1dw?=
+ =?utf-8?B?SzA5TysxTmQ1WnJ6b2tCTndUVjdYb1RXQTdjRHhnSFJMcXNyNHk2akhxbjRP?=
+ =?utf-8?B?ekl3UCs3Ui90TFMzNzUzY0N4eFNhRmpodWd3VDFBTzB0S0RNMnhXTytUQVVV?=
+ =?utf-8?B?VGFHMGZQOCtWRXhEUlN4MklaWE5wYWViTVN0ZjBvZU5HSFI1NWY1U1ZTZGtw?=
+ =?utf-8?B?cW5oL21xeElFNDRXWExHbW9EbW9iNDNhaG1DdFd1NVlYU2gvT2tHWVNlalFq?=
+ =?utf-8?B?R3d4SXAwOXdsWWYzVUVva2NsSXV1a3pxTHVwT1F4Z2d6VzZScUlySVB4dk9u?=
+ =?utf-8?B?TGtCTUZSa0RpTy9XbkJVMmIxREt1YStWd0JzY3JybVhuTTZvbmdGTW5nRXFG?=
+ =?utf-8?B?cTVQZjRScEhNb0JyRU5qMmo4L2hoQjBwSGxhZUp4UDZzd1hCTzNtazhnblhs?=
+ =?utf-8?B?TTh4YmE4aEJyK0xHOGFobkpaSnJtZUVERnBicWJlSStSRkZOZWNvRXpHZEpH?=
+ =?utf-8?Q?OAeMe1B2zvpIhBlQ=3D?=
+X-Exchange-RoutingPolicyChecked: EvFmWGKFHD/tlkqs3xPhIqd9wiY2EFDHzcdfg6YqRxVSVwUaZk3ndYqqcK6CL6O3JjzPZiYlagUJlEaZ5pJXEkTM3ERRgnuT9Kj3Tbd1PIet4vyFFbmPargho6s8kEULlRm1Tu2VTUEe/0cV8MHgKdADmslw/x6Ml1kSYMIFdSm4t28QxLpxNza2FgwDTEPKUrgpTUJzQVSPiLuO31oWXzu5lm6Zl6dgexe2cHFgpAnGdoBUI649RsmMksu6gOcok11/E6NKbxEOLi7x1viIKow1ZXWJVLDfS1jWzgfcO5fLItHoyr31hlrsvvr/S5ldvb22GzlfnMdaoNcxxmMaxA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4ae1bb86-8a71-4bd2-f398-08df55531f6e
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:46:00.9974
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: aIlZUTx1JszEzI8hHuR8r56sXzwecsHGMu0j0VFzU6QxuwF+upyDYrw9bvs8M7FdFpXoI4qgjENMbr6tABjmMPC61Zb6KnkqavZP9kblRrI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR11MB456666
+X-OriginatorOrg: intel.com
 
-This is a follow up patch series stemmed from [1] and [2], splitting the
-_mask change for the fileattr API into its own separate patch series.
+Hi Ben,
 
-The series extends the fileattr API with xflags masks by introducing:
-- fa_xflags_{rw,ro}_mask fields to struct file_attr
-- fsx_xflags_{rw,ro}_mask fields and has_masks / use_masks / get_only_masks
-  selectors to struct file_kattr
-- AT_FILEATTR_MASKS at_flag for file_[gs]etattr()
+On 12/8/26 8:52 AM, Ben Horgan wrote:
+> Hi Ping,
+> 
+> On 22/10/2026 07:23, Ping Li wrote:
+>> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
+>> taken, but every other failure path of mpam_mon_sel_lock() returns
+>> -EIO.
+>>
+>> Encode the error with ERR_PTR(-EIO) in the guard class, so that
+>> ACQUIRE_ERR() reports -EIO as well.
+>>
+>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+>> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+> 
+> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
+> the commit message to include a possible user visible effect where resctrl treats unknown errors as
+> success on monitor read.
 
-These masks have the following semantics:
-- rw_mask:
-  * for filesystems: advertise which xflags they support changing
-  * for userspace: specify which xflags it wants to modify
-- ro_mask:
-  * for filesystems: advertise which xflags they support only reading
-  * for userspace: ignored
+EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
+"Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
+that indicates something that can recover. If EBUSY indeed implies a recoverable, as in
+"try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
+could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
 
-This allows userspace to not have to do a RMW cycle when using the
-file_[gs]etattr() syscalls, avoiding possible race conditions and
-simplifying their usage.
+> 
+> [1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
 
-The series also introduces the missing FS_XFLAG_PROJID flag so that
-programs like chattr can leverage the new mask API. FS_XFLAG_PROJID is
-kept out of the legacy FSX_FSXATTR_MASK and defined as part of the new
-FSX_FILEATTR_MASK group of xflags that will be used moving forward for
-any new xflag (like the one proposed in [2]).
-
-In addition, FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT are added (as
-FS_COMPR_FL and FS_ENCRYPT_FL counterparts) for fs/ntfs, which is
-converted to the new mask API as an example. Old programs will also get
-these new flags, which should be fine since xflags were made to be
-expandable.
-
-Documentation/filesystems/fileattr.rst explains how this API can be used
-by both userspace and filesystems along with the various semantics (it
-doesn't go into *too much* detail though, since that would mean writing
-the code itself). The rendered page can be found at [4].
-
-The series has been tested with custom xfstests [3] (generic/816-835,
-xfs/611, xfs/673) across NTFS, ext4 (project quotas), XFS (project
-quotas and extent size hints), Btrfs, and F2FS. The tests have now been
-manually reviewed, rewritten where needed, and verified to pass.
-
-To help me develop this patch series I used Gemini 4 (all models) in
-antigravity-cli to audit the code, find edge-cases, propose possible
-fixes, help draft and run the tests above and help with comments /
-language / style.
-
-Thanks,
-koraynilay
-
-(NOTE: the v7 changes are just copy-pasted from the individual patches,
-so please read them there)
-
-v7 changes (fix sashiko reported issues [10]):
-- fix ecryptfs in the same way as overlayfs to avoid returning -EINVAL
-  on RMW no-ops. See v7 changes of the filesystem contract in the docs
-  commit for details.
-- allow VER0 < VER1 usizes, to match older behaviour that allowed VER0 <
-  PAGE_SIZE usizes (and VER1 < PAGE_SIZE);
-- fail on 0 rw_mask from userspace in file_attr_to_fileattr() instead of
-  later to avoid taking useless locks.
-- fix regression from v5 that would make masks filesystems clear PROJID
-  on converted RMW operations.
-- add FS_XFLAG_COMPR to cifs_fileattr_get();
-- correct commit message for fa->flags ntfs fix.
-- correct FILESTREAM description (it's settable also on files);
-- correct FS_EXTENT_FL ro/rw status for SETFLAGS;
-- improve PROJID note to also include fsx_projid, since that's the name
-  of the field for fsxattr;
-- add get_only_masks note on file_getattr() description;
-- improve wording and add flag table reference in description of how
-  filesystems can handle flags (the sentence under the fill_* helper
-  signatures);
-- improve locking description;
-- add detail of how file_[gs]etattr behave on missing ->fileattr_[gs]et();
-- add note to specify rw_mask == 0 behaviour in file_setattr() summary;
-- update filesystem contract to explain that ->fileattr_set() can
-  receive rw_mask == 0 because of RMW no-op, i.e. setting the flags
-  exactly as they are already set on the inode. (this is the change
-  related to the ecryptfs fix, because ecryptfs' vfs_fileattr_get returns
-  masks when running on masks filesystems, but a chattr -d on a file
-  without d (no-op) makes vfs set rw_mask == 0 during conversion, which
-  gets passed to ecryptfs' fileattr_set and then rejected by the inner
-  vfs_fileattr_set);
-- drop RVBs because of the changes.
-
-v6 changes (some also reported in each relevant patch for review
-convenience):
-- drop ",overlayfs" / ",ntfs" prefixes from patch subjects and change
-  "initial" to "VFS" in the vfs implementation patch subject;
-- move size macros move to the UAPI patch instead of the set_preserve()
-  patch;
-- put set_prepare() patch before set_preserve();
-- add set_preserve() explanatory comment;
-- move FSX_FSXATTR_SET_MASK addition from the projid patch to the vfs
-  implementation patch;
-- clean set_convert()'s first if;
-- restore fscrypt flags usage and add TODO to switch it to xflags;
-- move xflags_to_flags addition from the set_prepare() patch to the vfs
-  implementation patch;
-- move file_attr_to_fileattr call back to before path lookup in
-  file_setattr;
-- change `fa->fsx_projid > 0` to `fa->fsx_projid` in the projid patch;
-- clear masks in ovl_fileattr_get() in the vfs implementation patch,
-  reword get_only_masks commit message (as per [5]) and make the
-  get_only_masks comment clearer;
-- use fileattr_fsx_ok() in fileattr_has_fsx();
-- add comment to fileattr_has_fsx() on who should use it;
-- add value field column in flags table in docs and rename the attribute
-  column name from "Flag" to "Attribute";
-- improve some more doc language;
-- add Amir's Reviewed-by tags after the requested changes (thanks again!);
-- remove overlayfs bug report from cover letter (*should* be stale now);
-- review the xfstests.
-
-v5 changes:
-- split the v4 masks patch (3/7) into smaller patches, and separate
-  get_only_masks into the overlayfs fix patch;
-- move FSX_COMMON / FSX_RDONLY_MASK comments into the rename patch;
-- add FSX_EXTSIZE_MASK to the rename patch to avoid having to always OR
-  the two extsize macros in the later patches;
-- simplify file_attr_to_fileattr() with an early return when !use_masks;
-- fix mid-series ntfs regression by guarding the COMPR/ENCRYPT check
-  with fa->flags_valid (kept in xflags conversion patch, removed in the
-  masks conversion patch);
-- move NTFS_{RO,RW}_XFLAGS macros into the xflags conversion patch;
-- replace open-coded extsize/projid/cowextsize check with
-  fileattr_fsx_ok(), rename fileattr_has_invalid_fsx_masks() to
-  fileattr_fsx_masks_ok(), and build it on top of fileattr_fsx_ok() in the
-  masks conversion patch;
-- docs: merge the two flag tables (ordered BOTH, XFLAGS-only,
-  FLAGS-only, drop RESERVED/EOFBLOCKS, add single-fs notes and
-  descriptions);
-- docs: clarify {flags,fsx}_valid for get vs set;
-- docs: document get_only_masks's writable-counterpart requirement;
-- docs: add the Filesystem Contract for Masks section;
-- add patch comments for 2/12, 8/12, 9/12 and 10/12.
-
-v4 changes:
-- add patch 2/7 to shorten internal xflag macro names (FSX_*) and document
-  FSX_COMMON / FSX_RDONLY_MASK;
-- split ntfs conversion into flags->xflags (5/7) and masks support (6/7);
-- add use_masks and get_only_masks selectors to struct file_kattr, and clamp
-  FS_IOC_SETFLAGS in fileattr_set_convert() (as discussed in [9]);
-- rename fileattr_set_{rmw_to_mask,mask_to_rmw}() to
-  fileattr_set_{to,from}_masks();
-- reject rw_mask == 0 and clearing value attributes with non-zero values
-  with -EINVAL;
-- add FSX_FSXATTR_SET_MASK and clamp unmasked new_xflags in
-  fileattr_set_from_masks();
-- add fileattr_has_invalid_fsx_masks() and use it in ntfs_fileattr_set();
-- update docs per v3 review (focus on internals, reference man-pages,
-  VER0/VER1 phrasing);
-- dropped all Assisted-by tags and add LLM-usage explanation above.
-
-v3 changes:
-- refactor the big if/else in vfs_fileattr_set() to a
-  fileattr_set_convert() helper and simplify (hopefully?) its code;
-- drop fscrypt flags -> xflags patch and just use xflags_to_flags() in
-  vfs;
-- add FS_XFLAG_COMPR/ENCRYPT in a separate patch instead of in the ntfs
-  one ([6]);
-- move FILE_ATTR_SIZE_VER* variables from the uapi header to the
-  internal header ([7]);
-- rename AT_FILE_ATTR_MASKS to AT_FILEATTR_MASKS ([8]);
-- change "legacy" references to "rmw" references in both comments and
-  helper names ([8]);
-- add docs.
-
-v2 changes:
-- make fa_xflags_{rw,ro}_mask in struct file_attr __u64;
-- add AT_FILE_ATTR_MASKS to opt in to mask semantics instead of needing
-  unreliable heuristics on usize and mask values;
-- reject intermediate sizes between VER0 and VER1;
-- reject non-zero masks on SET without AT_FILE_ATTR_MASKS;
-- add patch 2/4 for fscrypt_prepare_setflags;
-- add xflags_to_flags() / flags_to_xflags() and
-  fileattr_set_{legacy_to_mask,mask_to_legacy}() to translate between
-  legacy RMW callers/filesystems and _mask callers/filesystems;
-- clamp fa->fsx_xflags to rw_user_mask in file_attr_to_fileattr();
-- update fileattr_set_prepare() to validate capabilities and projid
-  changes against rw_user_mask / xflags;
-- move the rw_mask == 0 early-return no-op from file_setattr() into
-  vfs_fileattr_set();
-- put FS_XFLAG_COMPR in FS_XFLAG_RDONLY_MASK only (keep FS_XFLAG_ENCRYPT
-  in both FS_XFLAG_COMMON and FS_XFLAG_RDONLY_MASK);
-- update ntfs_fileattr_set() to apply only bits selected in
-  fsx_xflags_rw_mask;
-
-[1]: https://lore.kernel.org/CAOQ4uxg8aVcWyNiFDk8djdn-M3xJcu_7-kRxVq9jjFsbcGp1ew@mail.gmail.com/
-[2]: https://lore.kernel.org/CAOQ4uxjVQ9cjV=_jBjQtNg9zCuWUEJT9KNYMKV+1jwBkHen5OA@mail.gmail.com/
-[3]: https://github.com/koraynilay/xfstests/tree/patches-in-queue
-[4]: https://koraynilay.neocities.org/vfs-masks/fileattr
-[5]: https://lore.kernel.org/CAOQ4uxhyGgr_vwT=QaZ7-1r_PLuCQm9538dzO1yHpEoEkz9W_A@mail.gmail.com/
-[6]: https://lore.kernel.org/CAOQ4uxgJjy3TaORBkMOdef-JvzX2uA5K2sbMDEcLqmpkedsESw@mail.gmail.com/
-[7]: https://lore.kernel.org/CAOQ4uxi6oyFj_A9nPbgGeSufGo11L2N=QxLi2DW=ZKy25YQ5Tw@mail.gmail.com/
-[8]: https://lore.kernel.org/CAOQ4uxhA+93bo5WseLxe7cAvJHJ8eQodoQHLwh=iToyEVkeXEA@mail.gmail.com/
-[9]: https://lore.kernel.org/DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com/
-[10]: https://sashiko.dev/#/patchset/20261207235205.2180813-1-koray.fra%40gmail.com
-
-koraynilay (12):
-  fs: use goto out on error in vfs_fileattr_set()
-  fs: rename FS_XFLAGS_MASK and shorten other internal macro names
-  fs: switch fileattr_set_prepare() to xflags and refactor projid check
-  fs: factor out fileattr_set_preserve()
-  fs: add VFS implementation of xflags masks to fileattr API
-  fs: add UAPI implementation of xflags masks to fileattr API
-  fs: add missing FS_XFLAG_PROJID xflag
-  fs: let filesystems report fileattr masks on get only
-  fs: advertise COMPR/ENCRYPT xflags in file_getattr()
-  ntfs: switch from flags to xflags in ntfs_fileattr_get/set()
-  ntfs: support the fileattr API masks in ntfs_fileattr_get/set()
-  docs: add fileattr API documentation
-
- Documentation/filesystems/fileattr.rst | 474 +++++++++++++++++++++++++
- Documentation/filesystems/index.rst    |   1 +
- Documentation/filesystems/vfs.rst      |  20 +-
- fs/ecryptfs/inode.c                    |  13 +-
- fs/file_attr.c                         | 392 +++++++++++++++++---
- fs/ntfs/file.c                         |  98 ++---
- fs/overlayfs/copy_up.c                 |   2 +-
- fs/overlayfs/inode.c                   |   7 +-
- fs/smb/client/cifsfs.c                 |   4 +-
- include/linux/fileattr.h               | 136 ++++++-
- include/uapi/linux/fcntl.h             |   6 +
- include/uapi/linux/fs.h                |  38 +-
- 12 files changed, 1068 insertions(+), 123 deletions(-)
- create mode 100644 Documentation/filesystems/fileattr.rst
-
-
-base-commit: d8d9179592a52044a52591b31b914cfc0edbf36d
--- 
-2.56.1.dirty
-
+Reinette
