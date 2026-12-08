@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720307;
-	b=MFLiYmdezM5H015PTilunqkgZ0P3pvKi9/+ChpS/0toTLB4b9t7xdhkOpFy2sM34DBvX
-	 bwKlSLA8cyyNxtlgwt7TdmBmCDK7zZGLoiL3tJBXqmLOffPeelCSd5+YGI7b5gc0Ju5L7
-	 vnLxUMCbY106gqCD7zaFejYtaEybfNzfs+U9XVeXH4kWNOOy5fvNZ6SZXDp35SOJnff2M
-	 n8f+7ADV0eKof4k7EdGN1zuhyln9V/HjO2SFQqj/9w3jVyqNsHSoFhmdZhMqB5DHOp1Nw
-	 6RD7/wDa4+wqpXWI8OZ5JbutyIuaMrXf6Cc8t1JiSUbNFPUhLDzSHM40CevOk3+h7sw==
+	t=1796720326;
+	b=Ow3wPzTD3EUS6iLRTPyaX8v/XWN12eGL9rECll+tjRNW3YCU4ShEhUhXy1Gx2e6w+6AV
+	 OMmtt6QQCsXdj1Ni9ofHLwsfu+dEPo3spUSKaHK4EuD650x+zj+puFS2bwYCs3BsGqeSj
+	 HycbwG4DXjRNXjFGqgtajrvH/mkamFQr1q/9hT7aOmPUjEZdI9hKoI4X5O/1Q6dN44swY
+	 MGE4GGan9HgH82mCIRblYTdPKBRXHaXLt5T9qxdavC2bV1TxFe6ZVqf9ihb1j6a7GFiWS
+	 B2vUMS8ikpfymIfceDDTbpnwzwAOgt+mYL7Ae2huuaxw9cm/SUt1T/YvrPvpT0k6MQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720307;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bjl54rZI3ctmqgmWa3P/vFxSmqetjE8HfpSkzxmXUEY=;
-	b=rBOC76644SvF5UsflBVCavhUqbgGO3lFi7qzrlbyXcGEjWXHOmwXafu7Ayc1u6Cfo7ul
-	 DZolR0bEqTcke1SvY40hP8+0FSjHL6vRR2pGUhcMReTNichQCQb9oEhyh7IXky66OPrju
-	 /F4XK+h1t++xHrzJJ/ekle6zVGF0wOJBjkEKyH7TgJfJhKp9VaJ34scNr/8/XUGRyyG+i
-	 plmE3bIAK95LPLucEgTSpCz211BREYBjjrvsA0l4QgAQu8o+ZbqMl7Y9lSQZf9Oj0JOCL
-	 z+NyiuH0JLmLYnRDRMBt1555P9lJ7FFEOPYHca4kWzjkdNvFs+2bP2DZ/116zidMjww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720326;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=TJuVTwgayCWmUp9MNXGsEDSrMTLtgmoK1GgzEBxKBTE=;
+	b=aoLWhZ8n7m32SEY3BAwD4Or2FePqpBfNGPvwWCIY21ioFfQW+KjVkAKXt1+4YsgvRJ4x
+	 NwPMkEzDLpppTgdARKDTquWjttkusNKLxW4s6a16+GJ/r8MAfvAVlYiWeLl5ek+bDc0Bw
+	 aMbsH/DvxkoErspBwXZK4hGyyU5R5LIWfYZLSFqMNFNPPcP1vPRfqrwGcRWuPdRQQvSTG
+	 ZUzVapzuWnRYnH0VoljyZC/ul89dzmxvox6Nnm5yXnhZpT+erkyOIoKhiV8yFEX6mW23T
+	 M9wBCMmFJK4r+tQ2jvNCRuxJjPxAuwxVDrBuQxJSp1cZ/ExfIjhPjLFpbRwfx2n3VGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhD62acn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=teOjETDu;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235E7606A692;
-	Tue,  8 Dec 2026 08:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67307606A31D;
+	Tue,  8 Dec 2026 08:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67307606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhD62acn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B28711F00A07;
-	Tue,  8 Dec 2026 08:58:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796720306;
-	bh=bjl54rZI3ctmqgmWa3P/vFxSmqetjE8HfpSkzxmXUEY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AhD62acn+5eDHUTXfNqM8wFNaKJwtfArBnNftrIXeYm4MjkQ9ncD/wM9snQB19SZN
-	 9UOL4vJgeX6GhfaXK9ZZJ1vnRaKG/WPlwN5Lhl8gZj2jAh114d12MGwczsYTpZohUL
-	 yEQtUVoi0e7I/GQ6XhuKphu5b1fMN3wIEA9gLGo+dAzzD+teQBO2kQuF0uP53bO1BU
-	 ExKKWWNzMzsPw7lqtZfKai9nZIE53h2PqT9Fe8VjOqFywdcV3a06bR1cWQFacq4GHx
-	 vt4I05Sa4Exj8GRo8vR2tS/tyfxCVshSC/JdYy+B1elOuD98CFvz5BR/lAGbDyUslX
-	 7zlQOe0BBOhnQ==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org,
-	Daeho Jeong <daehojeong@google.com>
-Subject: [PATCH v2 5/6] f2fs: atomic: fix to keep committed data of atomic file in f2fs_write_failed()
-Date: Tue,  8 Dec 2026 08:58:19 +0000
-Message-ID: <20261208085814.1779213-11-chao@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208085814.1779213-7-chao@kernel.org>
-References: <20261208085814.1779213-7-chao@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=teOjETDu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=TJuVTwgayCWmUp9MNXGsEDSrMTLtgmoK1GgzEBxKBTE=; b=teOjETDumX+9Yy2AIs6Xyr0QJS
+	O4YYnUF+xF6sNw956py0FCcoW3wYB1CEx5twu1Btd7Cdhv7XVhiqJfeCYuhq7rASul96irzVxLZGJ
+	Oe2uJNZduR5JfpDlncQS5GSq3wpoweLQ06r63gdtwVlzryWogihZPCKkoWSsSIhU9StaPUAeVGlb4
+	RUy9j66EGPwxmbzNInPpjSAe+SeWCkbRPV7zK+DhPBjYLlm10uQvJNgcg+R7Cc2kSK+vYnjOWqmcN
+	QlzmiSmOqpR/FFD0GWbE4leFf1lDKXlPQfIqS2T8632mi98YV4ht4oLIXpHu61hWRD/HAvsk2iuK9
+	ptbF2AuQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xar21-00000008ZRt-13Rm;
+	Tue, 08 Dec 2026 08:58:41 +0000
+Date: Tue, 8 Dec 2026 00:58:41 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>,
+	Vineeth Pillai <vineethrp@google.com>,
+	Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>,
+	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Himadri Chhaya-Shailesh <himadrics@protonmail.com>,
+	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org,
+	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] dax: Declare inode_dax() in linux/dax.h
+Message-ID: <axfGwRV48W3VwOer@infradead.org>
+References: <20261205100518.687948-1-arighi@nvidia.com>
+ <20261205100518.687948-2-arighi@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,82 +88,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205100518.687948-2-arighi@nvidia.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-From: Chao Yu <chao@kernel.org>
+On Sat, Dec 05, 2026 at 11:03:57AM +0100, Andrea Righi wrote:
+> inode_dax() is exported, but it's declared only in the private header of
+> the dax drivers, so code outside of drivers/dax can't use it to find the
+> dax_device of a device-dax file.
 
-With F2FS_IOC_START_ATOMIC_REPLACE, i_size of the original inode is set
-to zero, and the old i_size is saved in fi->original_i_size. If a later
-write past i_size fails in f2fs_write_begin(), f2fs_write_failed() will
-truncate blocks of the original inode beyond i_size, i.e. committed data:
+Yes, and that's very much intentional.  Entities other than the DAX core
+and DAX drivers have absolutely no business looking into it.
 
-f2fs_ioc_start_atomic_write(truncate=true)
- original_i_size = 512KB, i_size = 0
-pwrite(0, 100000)
- i_size = 100000, blocks are reserved in COW inode
-pwrite(300000, 4096)
- f2fs_write_begin
-  f2fs_filemap_get_folio                -ENOMEM
-  f2fs_write_failed(inode, 304096)
-   f2fs_truncate_blocks(inode, 100000)  frees committed blocks 25..127
-f2fs_ioc_abort_atomic_write
- i_size = original_i_size (512KB)
-
-Then, aborting the atomic write, or a crash before commit, leaves holes
-in the original file, or loses the whole file if the failing write comes
-first, while fsck.f2fs reports nothing.
-
-Reproducer (4KB blocks):
-  write 512KB to a file, fsync
-  ioctl(fd, F2FS_IOC_START_ATOMIC_REPLACE)
-  pwrite(fd, buf, 100000, 0)
-  pwrite(fd, buf, 4096, 300000)  -> -ENOMEM w/ FAULT_PAGE_GET injected
-  ioctl(fd, F2FS_IOC_ABORT_ATOMIC_WRITE)
-
-Before: 103 of 128 blocks are zeroed, and freed on disk
-After:  original data is intact
-
-->write_begin() of an atomic write reserves blocks in the COW inode only,
-and w/ commit "f2fs: atomic: fix to avoid preallocating blocks in
-original inode for atomic file", f2fs_preallocate_blocks() doesn't
-allocate blocks in the original inode either, so a failed atomic write
-leaves nothing to truncate in the original inode. Truncating it can only
-free committed data or blocks preallocated w/ FALLOC_FL_KEEP_SIZE, or
-zero and dirty the partial block, which may hold uncommitted data, via
-the original inode, and none of them can be rolled back by aborting the
-atomic write.
-
-So let's skip f2fs_truncate_blocks() for an atomic file in
-f2fs_write_failed(). Regular files are not affected.
-
-Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
-Cc: stable@vger.kernel.org
-Suggested-by: Daeho Jeong <daehojeong@google.com>
-Signed-off-by: Chao Yu <chao@kernel.org>
----
-v2:
-- skip truncation for atomic file suggested by Daeho.
- fs/f2fs/data.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index aecedd3a4298..1aacf427e15a 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -5168,7 +5168,12 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
- 		filemap_invalidate_lock(inode->i_mapping);
- 
- 		truncate_pagecache(inode, i_size);
--		f2fs_truncate_blocks(inode, i_size, true);
-+		/*
-+		 * Atomic write doesn't allocate blocks in the original inode,
-+		 * which holds committed data, so don't truncate it.
-+		 */
-+		if (!f2fs_is_atomic_file(inode))
-+			f2fs_truncate_blocks(inode, i_size, true);
- 
- 		filemap_invalidate_unlock(inode->i_mapping);
- 		f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
--- 
-2.49.0
-
+And no, ebpf maps have absolutely no business knowing about DAX
+whatsoever.
