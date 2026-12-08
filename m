@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796727922;
-	b=k82+cwS539P7y1Y5spwvjYPLW4iCLW3oavWaEw5sbEGnTtjcIGf1vM97EIFwTlT8axXO
-	 mhwi9tqdQ0esZ7bYrs7QRb3WdgA7lTdC0tVL5NWo404YK8twfELM6ZnJMjI0Mt2ny6+dS
-	 7NvRTsPZRWVrGZH+ENpEKEv2As5xmzTXz7gIhnrhin8IOBceGyottUNaTMnWAR0JXQjEa
-	 8q1eiPs1KU3OtXgQ3zxAMG27EsUYz/jfSRxV6r2A0wd+O5LNRtVoh6jmqBc4WM0HeDwYD
-	 triWgSz+0+AfhVcAtMpV862vJtlbpYaENZ4ktkDdyznqmFNu+KZG83EFpvG+FjGAfNg==
+	t=1796727924;
+	b=bwn83mCIOg+XGWGHG3Qiyl7lTu02HhEkpIdZm1/X1w2wDfX1DsfCZNwIjqpcJiKXaUmd
+	 VK+3iKjMC9xtp7NTPUDKDjKuKNXm7EyoiH5lZNROcNwuVPuIyRu1NfsFiBwBAfaK8uUGU
+	 t0W6x72Bog4NUMMByOhS9buGSdQ7mDJFKDinPryhzomQe1MyZ1eIsXZvdix8AteE1QMkN
+	 x8KPDusW5Iw9DLqrlNNMKEA0hMc2Ywe+gLjhvxp7ZyYctr6YoaOeL/tGcLzUSS6JADBdC
+	 S37fHTqj6F+peNEGproFokFUX4etDAT38usdp6iBnvSb43mrq9uxIEiheyI8RsrjpYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727924;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8mo1VXAnpZBoo0/UJlaxuYeOX4hQnp0ajlgFx8SsB38=;
-	b=ruH3CjOe6IRyUN4XLiodbg4ThN0OOriGI32jiFvzwrZ5svXoIlQ0IjAswDm1a8Sy3RJW
-	 RQY2DA4STLlAGx3Vkw33l93rYLvUcMxRf1kwNlVImjav6BovPGnVGKomA5uJlLm72t5JC
-	 NvG+FnTJLVvBDlrMm9RHCp2uBVJ2463vhXiYmcgHIvfkS/39+AuZCwazWyVEV8pX0LpuH
-	 f8WBQzYXQZ07Z41boUaKkhWhCN/cp/2kloYMhOFbsH+3jTnX32PSbu4ko+ZdC0ZOc5U3z
-	 7Pu6WX8XVl8i1ETwHIwC/P5d932eekx+UyWY+lcjPXSHnu9/Jj/ayO5iLvnqnurzqoA==
+	bh=ta/WfkchdsTlwVwTTXWaVF9/7RXnN+KKWEexpe1FdaQ=;
+	b=stFnBa8BqVIWzgUxacV+H39bbbcd7euzwBt2npk51Kg3opcJfISrsyG3p55TUH+sLqPJ
+	 toC3AaoKhLSzn7QsurnycFXOZ17te8CCgJQ9Ke5RwPnDVnLjoQmQiRFmdk9K15dl7zkQ0
+	 kjarK+UKQlr2L1X9gtWE/HGaDQ9qNccx607ZzjUUP8yaPAnTw1jGX0xwSHTLybqlI+EuH
+	 HI5q4+EX3NiCt4F6xhIy+43sHiyPlflcqPLrLa343awQ5gZD59bAOVkgBCKciTqkOt7Da
+	 TZ1Lmx70VmZYkOHNZNq6FdP6R9A8d1/6w8XkLipDjUvH12H9leBjZA0M3Mvdgnzr2SA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNP7G36D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HII0zLXG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C534A606A697;
-	Tue,  8 Dec 2026 11:05:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7D3606A6BC;
+	Tue,  8 Dec 2026 11:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNP7G36D
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HII0zLXG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796727922;
-	b=RLnxQ8B9wCnPn90j+pl49WDH+ZGKusGOXbDsOEgncCpDZmhFQRMciQJ0fduYyHRMh3mW
-	 7unEHeyoPYVVAEy7HCYI3rqN9Jfp6oLEXRPAhpCKUtsz7fFbBDGTkd1x//bv386D3cmd8
-	 MXm6GeM+B2UY+QpvPtYjGgqqqmnkWaqX+n1XkFBppVyg6XRpzI79jGfDeoGmlPCkpLQZa
-	 LNn2UUC6JOK7wwQ3QR/k3SDqCQOslS6YMNpd3OfwN+G64fFtJ7JxJWjoCv2tonWyUV3Qk
-	 susiFJjyqx0EeGP0EGn6zkpzM3iXCixm3+1p0FZD7aN2IF3s7ivMtaPxnOL38k/tPHg==
+	t=1796727923;
+	b=zzz1Z/mRA3kCKVHuB/DXWIL7h+p5ReJtPbljlL6/8JYcpRiYuL3D2Kh8N5/OSzLORDq4
+	 bKIDJ/TRQB3EE4cqyhaBhnsn1hrFsCw2Mwey4QXiFUDJ3rX7sQCl0qZL7meuhydoQgkoX
+	 1qcgEK5pnr9CRrzhgirvOZrC5U9Oe6NjrvdJ6H4lDU8xeNDxevNGE5vP2RJ2x/D47Lb0o
+	 +DZfmHM5fPVXM/rV9v7b0ud8eajwsM+xEGJfS8deDogsIHmXSErT3J5BnrkhKw8GeDmWd
+	 LaOXgp/IsS6b4Yd5416LQE6R0dAbVZxuD7jcsoQ2auhX3D/4KPXlnNLfqUf2k4gIgBg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796727922;
+	c=relaxed/relaxed; t=1796727923;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8mo1VXAnpZBoo0/UJlaxuYeOX4hQnp0ajlgFx8SsB38=;
-	b=HlVx5f3Q1nSmCiJaNViMgBcPWv5DSvIV/Zp3drL9gn1sISKekjVqUzeI6yUAHhR84lYX
-	 SmSNxsyodgJer0dVqDB9tqAgNSqQLebyy8jqiztIeZGTrynLNh9ZGZAPAFVHOMGRvgqvd
-	 BOSPui8Zu06y28JK64VKOVqP+dms5z93altDPoP4n2D7+c3YQGh0uS/vTyCKmoWWK6iaT
-	 K6GgpesfBwaa3Tb0u5Nbch+dJ9+14pf3jIl1KU2fG/M/XsokZpFnMovAaTzbSrEwkOdm4
-	 LRFatqWjQ8V/+9DygxPdo/HDe90k218WxwtxzEqAXPGTOIDjWf1pj3uPpaLbWAvJzxg==
+	bh=ta/WfkchdsTlwVwTTXWaVF9/7RXnN+KKWEexpe1FdaQ=;
+	b=1c2ElXtzHMiRfyUYAXRpzMe09t3+9jO6Pw/V19ghTuL3viYOjE8Zu013QUmvaXL+W3MH
+	 fpz4N7yilBEx2jBAWPNk+/V7J+Enhh9UQtzq4f6APNIw6q/k8Pr+N2gttwAC33o4S+Evu
+	 T9LhtJB9inSt2RTdIrzx0359QdvZZa6yL1KZuLM/5saqk1AXFkPaI2Bl3DgnVR4njNUT2
+	 +CfJFecFvUuGrVpyWhhTeM2dF+IzeDno5BxDUyntHCE6Tt4H8zJw85sAESDrFPggF4ZC5
+	 GTivzF2RZ8heBYZK9XWlqrMCX0e/q3nO+1RbY36eUtAmSYVNH6di55PbgmZTR892Qsw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A6D41F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5B84C1F00A11;
 	Tue,  8 Dec 2026 11:05:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796727922;
-	bh=8mo1VXAnpZBoo0/UJlaxuYeOX4hQnp0ajlgFx8SsB38=;
+	s=k20260515; t=1796727923;
+	bh=ta/WfkchdsTlwVwTTXWaVF9/7RXnN+KKWEexpe1FdaQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hNP7G36DR/eevNrSpe9macEq+ZT4w4Bc7HIBRYh4tJn5sqZ3GyY9Rrh8JjEAEuFt7
-	 /tr+CUcHSsE/1d/BJ78qwwm4M15Wcp1DwSMhIPCG9W93lvKWJ8WOEJByNvbdSTJ4db
-	 8uoLFr7FnSIJF0kabSTFi4lPWvwn9Uw1PX3CzNgjkY3VIo7MYLMWPLVeu3pDC6AT6e
-	 MWfnL8AK9JTPzD1kjKt5m0/sbqaLjhb9bAnS+H8o79wPSdgIFBbqg9/o+XFrSw0vA4
-	 8oKSBt8Ynh9pAI9xyoNaVH4RUGQv7/1EybdaA39jWhY/r2VDpwpektbItP1Pbo56FO
-	 oAMslIV+Rcvow==
+	b=HII0zLXGuSnC3eFyJuIGpTpyS3Ix8lyRduQNRy5/Y5k2/hM/+1rGiSVmSdn2v/27E
+	 8AqJ1bpuMj6mvMptQIwYn3g+VKH5QY8lce3WcIULM+6JrxwvTiw7y5NZ5yE0KY8Psh
+	 UsNIUo3V1KDLqWYfHN/bavQnppkezQxGLSax654c/C3BnpldN0LBwXahDrZZRCdtNm
+	 rfLyv4qKLHWF+/cYOC1NB65mYYlhx5nf5ZwxPahoXfyIHo/JVYDR2Ar+iMAi3vj1KD
+	 GqI76Vgf7S9kV+NKUw9KsOvUxjXJGArDGcPdlE+mk8SihNCP9RgkFIG16HOQzPXE4X
+	 Pn4GO8C0Ix9Ug==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A6A0512D3;
+	by lkml.kernel.org (Postfix) with ESMTP id DAE7D512DB;
 	Tue,  8 Dec 2026 11:05:20 +0000 (UTC)
 From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 11:05:18 +0000
-Subject: [PATCH wireless-next v2 2/4] wifi: brcmfmac: Advertise HE
- capabilities
+Date: Tue, 08 Dec 2026 11:05:20 +0000
+Subject: [PATCH wireless-next v2 4/4] wifi: brcmfmac: Add support for PNO
+ version 3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-6ghz-v2-2-0b38e2811716@gmail.com>
+Message-Id: <20261208-6ghz-v2-4-0b38e2811716@gmail.com>
 References: <20261208-6ghz-v2-0-0b38e2811716@gmail.com>
 In-Reply-To: <20261208-6ghz-v2-0-0b38e2811716@gmail.com>
 To: Arend van Spriel <arend.vanspriel@broadcom.com>
@@ -94,11 +94,11 @@ Cc: asahi@lists.linux.dev, linux-wireless@vger.kernel.org,
  Yureka Lilian <yureka@cyberchaos.dev>, Daniel Berlin <dberlin@dberlin.org>, 
  Neal Gompa <neal@gompa.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727918; l=11168;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727918; l=18945;
  i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
- bh=pqoseRxvmlxxWzdzXqMCN2ATrc8lsRvLM3PxEcOPQP0=;
- b=88UOzaWL3fxqJokUOHQuiyLpV9OHvpjS9gb2twy0HVxWI5HDZTYY6EjQZy1OszfGNgnTQgdpg
- LC5Ig3kOwhLDQRxYwzsr5c6rKExm4d1DtMyJsP+NV6JnI4d2d3G/wVy
+ bh=T+MBlH1QKiQYsSkHFnDEnYXzMJA6WhhMTmuWjpYuZ/4=;
+ b=I7gZ10+/G3ytlsoTt5d6uITqQmmWnOVY35ppmy7uOxXtG9wXb03P1NgL3Cm0ZK5pynXkXiANV
+ JhXtbP1VTQYAAjCP6THXqulkXH510Xtba6JYMA3DUxilWj00hfmAgpL
 X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
  pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
 X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
@@ -109,16 +109,14 @@ Content-Transfer-Encoding: 7bit
 
 From: Michael Reeves <michael.reeves077@gmail.com>
 
-The driver currently does not report HE (802.11ax) capabilities, which
-are mandatory in cfg80211 for 6 GHz band operation.
+Recent firmware versions introduce version 3 of PNO settings and result
+events. Unlike prior versions that only provide raw channel numbers,
+version 3 provides complete chanspecs, resolving band ambiguity for
+overlapping channel numbers (e.g. 6 GHz).
 
-Advertise HE capabilities for the station interface type when firmware
-indicates HE support, deriving bandwidth and MCS capabilities from the
-firmware limits and spatial chain count.
-
-Split band capability setup from channel construction so capabilities
-are populated before wiphy_register() for cfg80211 validation, while
-keeping channel setup afterward so channel orig_flags remain intact.
+Query the firmware's PNO version during driver attach. Use version 3
+configuration structures if supported by the firmware, and parse
+incoming PNO scan results based on the event version.
 
 Tested-by: Yureka Lilian <yureka@cyberchaos.dev>
 Co-developed-by: Daniel Berlin <dberlin@dberlin.org>
@@ -126,288 +124,554 @@ Signed-off-by: Daniel Berlin <dberlin@dberlin.org>
 Reviewed-by: Neal Gompa <neal@gompa.dev>
 Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
 ---
- .../broadcom/brcm80211/brcmfmac/cfg80211.c         | 170 +++++++++++++++++++--
- .../broadcom/brcm80211/brcmfmac/cfg80211.h         |   2 +
- .../broadcom/brcm80211/brcmfmac/fwil_types.h       |   3 +
- 3 files changed, 164 insertions(+), 11 deletions(-)
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c         |  96 ++++++--------
+ .../broadcom/brcm80211/brcmfmac/fwil_types.h       |  65 ++++++++++
+ .../net/wireless/broadcom/brcm80211/brcmfmac/pno.c | 144 ++++++++++++++++++---
+ .../net/wireless/broadcom/brcm80211/brcmfmac/pno.h |  45 ++++++-
+ 4 files changed, 273 insertions(+), 77 deletions(-)
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 6368a73adbbc..6c78d190d8ba 100644
+index a29946c7de90..8a1cd6239dfe 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -7455,7 +7455,7 @@ static void brcmf_update_ht_cap(struct ieee80211_supported_band *band,
- 	band->ht_cap.mcs.tx_params = IEEE80211_HT_MCS_TX_DEFINED;
+@@ -3820,17 +3820,12 @@ brcmf_alloc_internal_escan_request(struct wiphy *wiphy, u32 n_netinfo) {
  }
  
--static __le16 brcmf_get_mcs_map(u32 nchain, enum ieee80211_vht_mcs_support supp)
-+static __le16 brcmf_get_mcs_map(u32 nchain, int supp)
+ static int brcmf_internal_escan_add_info(struct cfg80211_scan_request *req,
+-					 u8 *ssid, u8 ssid_len, u8 channel)
++					 u8 *ssid, u8 ssid_len, u8 channel,
++					 enum nl80211_band band)
  {
- 	u16 mcs_map;
- 	int i;
-@@ -7508,14 +7508,128 @@ static void brcmf_update_vht_cap(struct ieee80211_supported_band *band,
- 	}
+ 	struct ieee80211_channel *chan;
+-	enum nl80211_band band;
+ 	int freq, i;
+ 
+-	if (channel <= CH_MAX_2G_CHANNEL)
+-		band = NL80211_BAND_2GHZ;
+-	else
+-		band = NL80211_BAND_5GHZ;
+-
+ 	freq = ieee80211_channel_to_frequency(channel, band);
+ 	if (!freq)
+ 		return -EINVAL;
+@@ -3886,28 +3881,6 @@ static int brcmf_start_internal_escan(struct brcmf_if *ifp, u32 fwmap,
+ 	return 0;
  }
  
--static int brcmf_setup_wiphybands(struct brcmf_cfg80211_info *cfg)
-+static u8 brcmf_he_phy_cap0(struct ieee80211_supported_band *band, u32 bw_cap[])
-+{
-+	u8 cap = 0;
-+
-+	if (band->band == NL80211_BAND_2GHZ) {
-+		if (!(band->ht_cap.cap & IEEE80211_HT_CAP_SUP_WIDTH_20_40))
-+			return 0;
-+		return IEEE80211_HE_PHY_CAP0_CHANNEL_WIDTH_SET_40MHZ_IN_2G;
-+	}
-+
-+	if (bw_cap[band->band] & WLC_BW_80MHZ_BIT)
-+		cap |=
-+		   IEEE80211_HE_PHY_CAP0_CHANNEL_WIDTH_SET_40MHZ_80MHZ_IN_5G;
-+	if (bw_cap[band->band] & WLC_BW_160MHZ_BIT)
-+		cap |= IEEE80211_HE_PHY_CAP0_CHANNEL_WIDTH_SET_160MHZ_IN_5G;
-+
-+	return cap;
-+}
-+
-+static void brcmf_update_he_cap(struct ieee80211_supported_band *band,
-+				struct ieee80211_sband_iftype_data *data,
-+				u32 bw_cap[], u32 nchain)
-+{
-+	struct ieee80211_sta_he_cap *he_cap = &data->he_cap;
-+	struct ieee80211_he_cap_elem *elem = &he_cap->he_cap_elem;
-+	struct ieee80211_he_mcs_nss_supp *mcs = &he_cap->he_mcs_nss_supp;
-+	__le16 mcs_map = brcmf_get_mcs_map(nchain,
-+					   IEEE80211_HE_MCS_SUPPORT_0_11);
-+	bool bw160 = bw_cap[band->band] & WLC_BW_160MHZ_BIT;
-+
-+	memset(data, 0, sizeof(*data));
-+	data->types_mask = BIT(NL80211_IFTYPE_STATION);
-+	he_cap->has_he = true;
-+
-+	elem->mac_cap_info[0] = IEEE80211_HE_MAC_CAP0_HTC_HE |
-+				IEEE80211_HE_MAC_CAP0_TWT_REQ |
-+				IEEE80211_HE_MAC_CAP0_TWT_RES;
-+	elem->mac_cap_info[1] = IEEE80211_HE_MAC_CAP1_TF_MAC_PAD_DUR_16US;
-+	elem->mac_cap_info[2] = IEEE80211_HE_MAC_CAP2_BSR |
-+				IEEE80211_HE_MAC_CAP2_BCAST_TWT;
-+	elem->mac_cap_info[3] = IEEE80211_HE_MAC_CAP3_OMI_CONTROL |
-+				IEEE80211_HE_MAC_CAP3_MAX_AMPDU_LEN_EXP_EXT_1 |
-+				IEEE80211_HE_MAC_CAP3_FLEX_TWT_SCHED;
-+	elem->mac_cap_info[4] = IEEE80211_HE_MAC_CAP4_AMSDU_IN_AMPDU;
-+
-+	elem->phy_cap_info[0] |= brcmf_he_phy_cap0(band, bw_cap);
-+	if (band->band == NL80211_BAND_2GHZ) {
-+		elem->phy_cap_info[8] |=
-+			IEEE80211_HE_PHY_CAP8_20MHZ_IN_40MHZ_HE_PPDU_IN_2G;
-+	} else if (bw160) {
-+		elem->phy_cap_info[8] |=
-+			IEEE80211_HE_PHY_CAP8_20MHZ_IN_160MHZ_HE_PPDU |
-+			IEEE80211_HE_PHY_CAP8_80MHZ_IN_160MHZ_HE_PPDU;
-+	}
-+	elem->phy_cap_info[1] = IEEE80211_HE_PHY_CAP1_LDPC_CODING_IN_PAYLOAD;
-+	elem->phy_cap_info[2] = IEEE80211_HE_PHY_CAP2_NDP_4x_LTF_AND_3_2US |
-+				IEEE80211_HE_PHY_CAP2_UL_MU_FULL_MU_MIMO |
-+				IEEE80211_HE_PHY_CAP2_UL_MU_PARTIAL_MU_MIMO;
-+	elem->phy_cap_info[3] = IEEE80211_HE_PHY_CAP3_DCM_MAX_CONST_TX_QPSK |
-+				IEEE80211_HE_PHY_CAP3_DCM_MAX_TX_NSS_2 |
-+				IEEE80211_HE_PHY_CAP3_DCM_MAX_CONST_RX_16_QAM |
-+				IEEE80211_HE_PHY_CAP3_SU_BEAMFORMER;
-+	elem->phy_cap_info[4] =
-+		IEEE80211_HE_PHY_CAP4_SU_BEAMFORMEE |
-+		IEEE80211_HE_PHY_CAP4_BEAMFORMEE_MAX_STS_ABOVE_80MHZ_4 |
-+		IEEE80211_HE_PHY_CAP4_BEAMFORMEE_MAX_STS_UNDER_80MHZ_8;
-+	elem->phy_cap_info[5] =
-+		IEEE80211_HE_PHY_CAP5_NG16_SU_FEEDBACK |
-+		IEEE80211_HE_PHY_CAP5_NG16_MU_FEEDBACK |
-+		IEEE80211_HE_PHY_CAP5_BEAMFORMEE_NUM_SND_DIM_UNDER_80MHZ_2;
-+	elem->phy_cap_info[6] =
-+		IEEE80211_HE_PHY_CAP6_CODEBOOK_SIZE_42_SU |
-+		IEEE80211_HE_PHY_CAP6_CODEBOOK_SIZE_75_MU |
-+		IEEE80211_HE_PHY_CAP6_TRIG_SU_BEAMFORMING_FB |
-+		IEEE80211_HE_PHY_CAP6_TRIG_MU_BEAMFORMING_PARTIAL_BW_FB |
-+		IEEE80211_HE_PHY_CAP6_TRIG_CQI_FB |
-+		IEEE80211_HE_PHY_CAP6_PARTIAL_BW_EXT_RANGE;
-+	elem->phy_cap_info[7] =
-+		IEEE80211_HE_PHY_CAP7_HE_SU_MU_PPDU_4XLTF_AND_08_US_GI |
-+		IEEE80211_HE_PHY_CAP7_MAX_NC_1;
-+	elem->phy_cap_info[8] |=
-+		IEEE80211_HE_PHY_CAP8_HE_ER_SU_PPDU_4XLTF_AND_08_US_GI;
-+	elem->phy_cap_info[9] =
-+		IEEE80211_HE_PHY_CAP9_TX_1024_QAM_LESS_THAN_242_TONE_RU |
-+		IEEE80211_HE_PHY_CAP9_RX_1024_QAM_LESS_THAN_242_TONE_RU |
-+		IEEE80211_HE_PHY_CAP9_RX_FULL_BW_SU_USING_MU_WITH_COMP_SIGB |
-+		IEEE80211_HE_PHY_CAP9_RX_FULL_BW_SU_USING_MU_WITH_NON_COMP_SIGB;
-+
-+	mcs->rx_mcs_80 = mcs_map;
-+	mcs->tx_mcs_80 = mcs_map;
-+	mcs->rx_mcs_80p80 = cpu_to_le16(0xffff);
-+	mcs->tx_mcs_80p80 = cpu_to_le16(0xffff);
-+	if (bw160) {
-+		mcs->rx_mcs_160 = mcs_map;
-+		mcs->tx_mcs_160 = mcs_map;
-+	} else {
-+		mcs->rx_mcs_160 = cpu_to_le16(0xffff);
-+		mcs->tx_mcs_160 = cpu_to_le16(0xffff);
-+	}
-+
-+	_ieee80211_set_sband_iftype_data(band, data, 1);
-+}
-+
-+static bool brcmf_he_enabled(struct brcmf_if *ifp)
-+{
-+	u8 enable = 0;
-+
-+	if (brcmf_fil_xtlv_data_get(ifp, "he", BRCMF_HE_CMD_ENABLE,
-+				    &enable, sizeof(enable)))
-+		return false;
-+
-+	return enable;
-+}
-+
-+static int brcmf_setup_wiphy_caps(struct brcmf_cfg80211_info *cfg,
-+				  u32 bw_cap[])
- {
- 	struct brcmf_pub *drvr = cfg->pub;
- 	struct brcmf_if *ifp = brcmf_get_ifp(drvr, 0);
- 	struct wiphy *wiphy = cfg_to_wiphy(cfg);
- 	u32 nmode;
- 	u32 vhtmode = 0;
--	u32 bw_cap[2] = { WLC_BW_20MHZ_BIT, WLC_BW_20MHZ_BIT };
- 	u32 rxchain;
- 	u32 nchain;
- 	int err;
-@@ -7524,8 +7638,10 @@ static int brcmf_setup_wiphybands(struct brcmf_cfg80211_info *cfg)
- 	u32 txstreams = 0;
- 	u32 txbf_bfe_cap = 0;
- 	u32 txbf_bfr_cap = 0;
-+	bool he_enable;
- 
- 	(void)brcmf_fil_iovar_int_get(ifp, "vhtmode", &vhtmode);
-+	he_enable = brcmf_he_enabled(ifp);
- 	err = brcmf_fil_iovar_int_get(ifp, "nmode", &nmode);
- 	if (err) {
- 		bphy_err(drvr, "nmode error (%d)\n", err);
-@@ -7551,12 +7667,6 @@ static int brcmf_setup_wiphybands(struct brcmf_cfg80211_info *cfg)
- 	}
- 	brcmf_dbg(INFO, "nchain=%d\n", nchain);
- 
--	err = brcmf_construct_chaninfo(cfg, bw_cap);
--	if (err) {
--		bphy_err(drvr, "brcmf_construct_chaninfo failed (%d)\n", err);
--		return err;
+-static struct brcmf_pno_net_info_le *
+-brcmf_get_netinfo_array(struct brcmf_pno_scanresults_le *pfn_v1)
+-{
+-	struct brcmf_pno_scanresults_v2_le *pfn_v2;
+-	struct brcmf_pno_net_info_le *netinfo;
+-
+-	switch (pfn_v1->version) {
+-	default:
+-		WARN_ON(1);
+-		fallthrough;
+-	case cpu_to_le32(1):
+-		netinfo = (struct brcmf_pno_net_info_le *)(pfn_v1 + 1);
+-		break;
+-	case cpu_to_le32(2):
+-		pfn_v2 = (struct brcmf_pno_scanresults_v2_le *)pfn_v1;
+-		netinfo = (struct brcmf_pno_net_info_le *)(pfn_v2 + 1);
+-		break;
 -	}
 -
- 	if (vhtmode) {
- 		(void)brcmf_fil_iovar_int_get(ifp, "txstreams", &txstreams);
- 		(void)brcmf_fil_iovar_int_get(ifp, "txbf_bfe_cap",
-@@ -7575,6 +7685,28 @@ static int brcmf_setup_wiphybands(struct brcmf_cfg80211_info *cfg)
- 		if (vhtmode)
- 			brcmf_update_vht_cap(band, bw_cap, nchain, txstreams,
- 					     txbf_bfe_cap, txbf_bfr_cap);
-+		if (he_enable)
-+			brcmf_update_he_cap(band, &cfg->he_iftype_data[i],
-+					    bw_cap, nchain);
+-	return netinfo;
+-}
+-
+ /* PFN result doesn't have all the info which are required by the supplicant
+  * (For e.g IEs) Do a target Escan so that sched scan results are reported
+  * via wl_inform_single_bss in the required format. Escan does require the
+@@ -3920,19 +3893,20 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
+ {
+ 	struct brcmf_pub *drvr = ifp->drvr;
+ 	struct brcmf_cfg80211_info *cfg = drvr->config;
+-	struct brcmf_pno_net_info_le *netinfo, *netinfo_start;
+ 	struct cfg80211_scan_request *request = NULL;
+ 	struct wiphy *wiphy = cfg_to_wiphy(cfg);
+-	int i, err = 0;
+ 	struct brcmf_pno_scanresults_le *pfn_result;
++	struct brcmf_pno_netinfo netinfo;
++	enum nl80211_band band;
++	int i, err = 0;
+ 	u32 bucket_map;
+ 	u32 result_count;
+ 	u32 status;
+-	u32 datalen;
+ 
+ 	brcmf_dbg(SCAN, "Enter\n");
+ 
+-	if (e->datalen < (sizeof(*pfn_result) + sizeof(*netinfo))) {
++	if (e->datalen < (sizeof(*pfn_result) +
++			  sizeof(struct brcmf_pno_net_info_le))) {
+ 		brcmf_dbg(SCAN, "Event data too small. Ignore\n");
+ 		return 0;
+ 	}
+@@ -3956,9 +3930,8 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
+ 		goto out_err;
+ 	}
+ 
+-	netinfo_start = brcmf_get_netinfo_array(pfn_result);
+-	datalen = e->datalen - ((void *)netinfo_start - (void *)pfn_result);
+-	if (datalen < result_count * sizeof(*netinfo)) {
++	err = brcmf_pno_check_results(data, e->datalen, result_count);
++	if (err) {
+ 		bphy_err(drvr, "insufficient event data\n");
+ 		goto out_err;
+ 	}
+@@ -3972,17 +3945,20 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
+ 
+ 	bucket_map = 0;
+ 	for (i = 0; i < result_count; i++) {
+-		netinfo = &netinfo_start[i];
+-
+-		if (netinfo->SSID_len > IEEE80211_MAX_SSID_LEN)
+-			netinfo->SSID_len = IEEE80211_MAX_SSID_LEN;
+-		brcmf_dbg(SCAN, "SSID:%.32s Channel:%d\n",
+-			  netinfo->SSID, netinfo->channel);
+-		bucket_map |= brcmf_pno_get_bucket_map(cfg->pno, netinfo);
+-		err = brcmf_internal_escan_add_info(request,
+-						    netinfo->SSID,
+-						    netinfo->SSID_len,
+-						    netinfo->channel);
++		err = brcmf_pno_get_netinfo(&cfg->d11inf, data, e->datalen, i,
++					    &netinfo);
++		if (err) {
++			bphy_err(drvr, "insufficient event data\n");
++			goto out_err;
++		}
++
++		brcmf_dbg(SCAN, "SSID:%.*s Channel:%d\n",
++			  netinfo.ssid_len, netinfo.ssid, netinfo.channel);
++		bucket_map |= brcmf_pno_get_bucket_map(cfg->pno, &netinfo);
++		band = chanspec_band_to_nl80211(netinfo.band);
++		err = brcmf_internal_escan_add_info(request, netinfo.ssid,
++						    netinfo.ssid_len,
++						    netinfo.channel, band);
+ 		if (err)
+ 			goto out_err;
+ 	}
+@@ -4096,11 +4072,14 @@ brcmf_wowl_nd_results(struct brcmf_if *ifp, const struct brcmf_event_msg *e,
+ 	struct brcmf_pub *drvr = ifp->drvr;
+ 	struct brcmf_cfg80211_info *cfg = drvr->config;
+ 	struct brcmf_pno_scanresults_le *pfn_result;
+-	struct brcmf_pno_net_info_le *netinfo;
++	struct brcmf_pno_netinfo netinfo;
++	enum nl80211_band band;
++	int err;
+ 
+ 	brcmf_dbg(SCAN, "Enter\n");
+ 
+-	if (e->datalen < (sizeof(*pfn_result) + sizeof(*netinfo))) {
++	if (e->datalen < (sizeof(*pfn_result) +
++			  sizeof(struct brcmf_pno_net_info_le))) {
+ 		brcmf_dbg(SCAN, "Event data too small. Ignore\n");
+ 		return 0;
+ 	}
+@@ -4118,16 +4097,19 @@ brcmf_wowl_nd_results(struct brcmf_if *ifp, const struct brcmf_event_msg *e,
+ 		return -EINVAL;
+ 	}
+ 
+-	netinfo = brcmf_get_netinfo_array(pfn_result);
+-	if (netinfo->SSID_len > IEEE80211_MAX_SSID_LEN)
+-		netinfo->SSID_len = IEEE80211_MAX_SSID_LEN;
+-	memcpy(cfg->wowl.nd->ssid.ssid, netinfo->SSID, netinfo->SSID_len);
+-	cfg->wowl.nd->ssid.ssid_len = netinfo->SSID_len;
++	err = brcmf_pno_get_netinfo(&cfg->d11inf, data, e->datalen, 0,
++				    &netinfo);
++	if (err) {
++		bphy_err(drvr, "insufficient event data\n");
++		return err;
++	}
++
++	memcpy(cfg->wowl.nd->ssid.ssid, netinfo.ssid, netinfo.ssid_len);
++	cfg->wowl.nd->ssid.ssid_len = netinfo.ssid_len;
+ 	cfg->wowl.nd->n_channels = 1;
++	band = chanspec_band_to_nl80211(netinfo.band);
+ 	cfg->wowl.nd->channels[0] =
+-		ieee80211_channel_to_frequency(netinfo->channel,
+-			netinfo->channel <= CH_MAX_2G_CHANNEL ?
+-					NL80211_BAND_2GHZ : NL80211_BAND_5GHZ);
++		ieee80211_channel_to_frequency(netinfo.channel, band);
+ 	cfg->wowl.nd_info->n_matches = 1;
+ 	cfg->wowl.nd_info->matches[0] = cfg->wowl.nd;
+ 
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
+index f4e8eeeffa08..9dd2de048275 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
+@@ -1107,6 +1107,46 @@ struct brcmf_pno_param_le {
+ 	__le32 slow_freq;
+ };
+ 
++/**
++ * struct brcmf_pno_param_v3_le - PNO scan configuration parameters
++ *
++ * @version: PNO parameters version.
++ * @length: size of this structure.
++ * @scan_freq: scan frequency.
++ * @lost_network_timeout: #sec. to declare discovered network as lost.
++ * @flags: Bit field to control features of PFN such as sort criteria auto
++ *	enable switch and background scan.
++ * @rssi_margin: Margin to avoid jitter for choosing a PFN based on RSSI sort
++ *	criteria.
++ * @bestn: number of best networks in each bucket.
++ * @mscan: number of scans recorded which is equal to or less than bestn.
++ * @repeat: minimum number of scan intervals before scan frequency changes
++ *	in adaptive scan.
++ * @exp: exponent of 2 for maximum scan interval.
++ * @slow_freq: slow scan period.
++ * @min_bound: minimum bound for PFN backoff.
++ * @max_bound: maximum bound for PFN backoff.
++ * @pfn_lp_scan_disable: disable low power scan interleaving.
++ * @pfn_lp_scan_cnt: number of low power scans before a high power scan.
++ */
++struct brcmf_pno_param_v3_le {
++	__le16 version;
++	__le16 length;
++	__le32 scan_freq;
++	__le32 lost_network_timeout;
++	__le16 flags;
++	__le16 rssi_margin;
++	u8 bestn;
++	u8 mscan;
++	u8 repeat;
++	u8 exp;
++	__le32 slow_freq;
++	u8 min_bound;
++	u8 max_bound;
++	u8 pfn_lp_scan_disable;
++	u8 pfn_lp_scan_cnt;
++};
++
+ /**
+  * struct brcmf_pno_config_le - PNO channel configuration.
+  *
+@@ -1160,6 +1200,31 @@ struct brcmf_pno_net_info_le {
+ 	__le16	timestamp;
+ };
+ 
++/**
++ * struct brcmf_pno_net_info_v3_le - information per found network.
++ *
++ * @bssid: BSS network identifier.
++ * @chanspec: channel spec.
++ * @SSID_len: length of ssid.
++ * @pad: padding.
++ * @flags: flags.
++ * @SSID: ssid characters.
++ * @RSSI: receive signal strength (in dBm).
++ * @timestamp: age in seconds.
++ *
++ * Version 3 results use the header of &struct brcmf_pno_scanresults_v2_le.
++ */
++struct brcmf_pno_net_info_v3_le {
++	u8 bssid[ETH_ALEN];
++	__le16 chanspec;
++	u8 SSID_len;
++	u8 pad;
++	__le16 flags;
++	u8 SSID[32];
++	__le16 RSSI;
++	__le16 timestamp;
++};
++
+ /**
+  * struct brcmf_pno_scanresults_le - result returned in PNO NET FOUND event.
+  *
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.c
+index aef1d27c8ed1..adfb1c547211 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.c
+@@ -5,6 +5,7 @@
+ #include <linux/netdevice.h>
+ #include <linux/gcd.h>
+ #include <net/cfg80211.h>
++#include <brcmu_wifi.h>
+ 
+ #include "core.h"
+ #include "debug.h"
+@@ -13,7 +14,8 @@
+ #include "cfg80211.h"
+ #include "pno.h"
+ 
+-#define BRCMF_PNO_VERSION		2
++#define BRCMF_PNO_VERSION_2		2
++#define BRCMF_PNO_VERSION_3		3
+ #define BRCMF_PNO_REPEAT		4
+ #define BRCMF_PNO_FREQ_EXPO_MAX		3
+ #define BRCMF_PNO_IMMEDIATE_SCAN_BIT	3
+@@ -30,6 +32,7 @@
+ #define GSCAN_RETRY_THRESHOLD			3
+ 
+ struct brcmf_pno_info {
++	u8 version;
+ 	int n_reqs;
+ 	struct cfg80211_sched_scan_request *reqs[BRCMF_PNO_MAX_BUCKETS];
+ 	struct mutex req_lock;
+@@ -102,23 +105,16 @@ static int brcmf_pno_channel_config(struct brcmf_if *ifp,
+ static int brcmf_pno_config(struct brcmf_if *ifp, u32 scan_freq,
+ 			    u32 mscan, u32 bestn)
+ {
++	struct brcmf_pno_info *pi = ifp_to_pno(ifp);
+ 	struct brcmf_pub *drvr = ifp->drvr;
+-	struct brcmf_pno_param_le pfn_param;
++	u8 pfn_mscan = 0;
++	u8 pfn_bestn = 0;
+ 	u16 flags;
+ 	u32 pfnmem;
+ 	s32 err;
+ 
+-	memset(&pfn_param, 0, sizeof(pfn_param));
+-	pfn_param.version = cpu_to_le32(BRCMF_PNO_VERSION);
+-
+-	/* set extra pno params */
+ 	flags = BIT(BRCMF_PNO_IMMEDIATE_SCAN_BIT) |
+ 		BIT(BRCMF_PNO_ENABLE_ADAPTSCAN_BIT);
+-	pfn_param.repeat = BRCMF_PNO_REPEAT;
+-	pfn_param.exp = BRCMF_PNO_FREQ_EXPO_MAX;
+-
+-	/* set up pno scan fr */
+-	pfn_param.scan_freq = cpu_to_le32(scan_freq);
+ 
+ 	if (mscan) {
+ 		pfnmem = bestn;
+@@ -136,15 +132,40 @@ static int brcmf_pno_config(struct brcmf_if *ifp, u32 scan_freq,
+ 			goto exit;
+ 		}
+ 		mscan = min_t(u32, mscan, pfnmem);
+-		pfn_param.mscan = mscan;
+-		pfn_param.bestn = bestn;
++		pfn_mscan = mscan;
++		pfn_bestn = bestn;
+ 		flags |= BIT(BRCMF_PNO_ENABLE_BD_SCAN_BIT);
+ 		brcmf_dbg(INFO, "mscan=%d, bestn=%d\n", mscan, bestn);
+ 	}
+ 
+-	pfn_param.flags = cpu_to_le16(flags);
+-	err = brcmf_fil_iovar_data_set(ifp, "pfn_set", &pfn_param,
+-				       sizeof(pfn_param));
++	if (pi->version == BRCMF_PNO_VERSION_3) {
++		struct brcmf_pno_param_v3_le pfn_param = {
++			.version = cpu_to_le16(BRCMF_PNO_VERSION_3),
++			.length = cpu_to_le16(sizeof(pfn_param)),
++			.scan_freq = cpu_to_le32(scan_freq),
++			.flags = cpu_to_le16(flags),
++			.bestn = pfn_bestn,
++			.mscan = pfn_mscan,
++			.repeat = BRCMF_PNO_REPEAT,
++			.exp = BRCMF_PNO_FREQ_EXPO_MAX,
++		};
++
++		err = brcmf_fil_iovar_data_set(ifp, "pfn_set", &pfn_param,
++					       sizeof(pfn_param));
++	} else {
++		struct brcmf_pno_param_le pfn_param = {
++			.version = cpu_to_le32(BRCMF_PNO_VERSION_2),
++			.scan_freq = cpu_to_le32(scan_freq),
++			.flags = cpu_to_le16(flags),
++			.bestn = pfn_bestn,
++			.mscan = pfn_mscan,
++			.repeat = BRCMF_PNO_REPEAT,
++			.exp = BRCMF_PNO_FREQ_EXPO_MAX,
++		};
++
++		err = brcmf_fil_iovar_data_set(ifp, "pfn_set", &pfn_param,
++					       sizeof(pfn_param));
++	}
+ 	if (err)
+ 		bphy_err(drvr, "pfn_set failed, err=%d\n", err);
+ 
+@@ -523,6 +544,8 @@ int brcmf_pno_stop_sched_scan(struct brcmf_if *ifp, u64 reqid)
+ 
+ int brcmf_pno_attach(struct brcmf_cfg80211_info *cfg)
+ {
++	struct brcmf_if *ifp = brcmf_get_ifp(cfg->pub, 0);
++	struct brcmf_pno_param_v3_le param = {};
+ 	struct brcmf_pno_info *pi;
+ 
+ 	brcmf_dbg(TRACE, "enter\n");
+@@ -530,6 +553,11 @@ int brcmf_pno_attach(struct brcmf_cfg80211_info *cfg)
+ 	if (!pi)
+ 		return -ENOMEM;
+ 
++	pi->version = BRCMF_PNO_VERSION_2;
++	if (!brcmf_fil_iovar_data_get(ifp, "pfn_set", &param, sizeof(param)) &&
++	    le16_to_cpu(param.version) == BRCMF_PNO_VERSION_3)
++		pi->version = BRCMF_PNO_VERSION_3;
++
+ 	cfg->pno = pi;
+ 	mutex_init(&pi->req_lock);
+ 	return 0;
+@@ -571,8 +599,86 @@ u64 brcmf_pno_find_reqid_by_bucket(struct brcmf_pno_info *pi, u32 bucket)
+ 	return reqid;
+ }
+ 
++static bool brcmf_pno_get_layout(const struct brcmf_pno_scanresults_le *res,
++				 size_t *hdr_len, size_t *size)
++{
++	switch (le32_to_cpu(res->version)) {
++	case 3:
++		*hdr_len = sizeof(struct brcmf_pno_scanresults_v2_le);
++		*size = sizeof(struct brcmf_pno_net_info_v3_le);
++		return true;
++	case 2:
++		*hdr_len = sizeof(struct brcmf_pno_scanresults_v2_le);
++		*size = sizeof(struct brcmf_pno_net_info_le);
++		return false;
++	default:
++		WARN_ON_ONCE(1);
++		fallthrough;
++	case 1:
++		*hdr_len = sizeof(*res);
++		*size = sizeof(struct brcmf_pno_net_info_le);
++		return false;
++	}
++}
++
++int brcmf_pno_check_results(const void *data, u32 datalen, u32 count)
++{
++	const struct brcmf_pno_scanresults_le *res = data;
++	size_t hdr_len, size;
++
++	if (datalen < sizeof(*res))
++		return -EINVAL;
++
++	brcmf_pno_get_layout(res, &hdr_len, &size);
++	if (datalen < hdr_len || (datalen - hdr_len) / size < count)
++		return -EINVAL;
++
++	return 0;
++}
++
++int brcmf_pno_get_netinfo(struct brcmu_d11inf *d11inf, const void *data,
++			  u32 datalen, u32 idx, struct brcmf_pno_netinfo *ni)
++{
++	const struct brcmf_pno_scanresults_le *res = data;
++	const struct brcmf_pno_net_info_v3_le *v3;
++	const struct brcmf_pno_net_info_le *v1;
++	struct brcmu_chan ch = {};
++	size_t hdr_len, size;
++	bool is_v3;
++
++	memset(ni, 0, sizeof(*ni));
++
++	if (datalen < sizeof(*res))
++		return -EINVAL;
++
++	is_v3 = brcmf_pno_get_layout(res, &hdr_len, &size);
++	if (datalen < hdr_len || (datalen - hdr_len) / size <= idx)
++		return -EINVAL;
++
++	if (is_v3) {
++		v3 = data + hdr_len + idx * size;
++		ni->ssid_len = min_t(u8, v3->SSID_len, IEEE80211_MAX_SSID_LEN);
++		memcpy(ni->ssid, v3->SSID, ni->ssid_len);
++		memcpy(ni->bssid, v3->bssid, ETH_ALEN);
++		ch.chspec = le16_to_cpu(v3->chanspec);
++		d11inf->decchspec(&ch);
++		ni->channel = ch.control_ch_num;
++		ni->band = ch.band;
++	} else {
++		v1 = data + hdr_len + idx * size;
++		ni->ssid_len = min_t(u8, v1->SSID_len, IEEE80211_MAX_SSID_LEN);
++		memcpy(ni->ssid, v1->SSID, ni->ssid_len);
++		memcpy(ni->bssid, v1->bssid, ETH_ALEN);
++		ni->channel = v1->channel;
++		ni->band = v1->channel <= CH_MAX_2G_CHANNEL ?
++			   BRCMU_CHAN_BAND_2G : BRCMU_CHAN_BAND_5G;
 +	}
 +
 +	return 0;
 +}
 +
-+static int brcmf_setup_wiphybands(struct brcmf_cfg80211_info *cfg)
-+{
-+	struct brcmf_pub *drvr = cfg->pub;
-+	u32 bw_cap[2] = { WLC_BW_20MHZ_BIT, WLC_BW_20MHZ_BIT };
-+	int err;
+ u32 brcmf_pno_get_bucket_map(struct brcmf_pno_info *pi,
+-			     struct brcmf_pno_net_info_le *ni)
++			     const struct brcmf_pno_netinfo *ni)
+ {
+ 	struct cfg80211_sched_scan_request *req;
+ 	struct cfg80211_match_set *ms;
+@@ -587,8 +693,8 @@ u32 brcmf_pno_get_bucket_map(struct brcmf_pno_info *pi,
+ 			continue;
+ 		for (j = 0; j < req->n_match_sets; j++) {
+ 			ms = &req->match_sets[j];
+-			if (ms->ssid.ssid_len == ni->SSID_len &&
+-			    !memcmp(ms->ssid.ssid, ni->SSID, ni->SSID_len)) {
++			if (ms->ssid.ssid_len == ni->ssid_len &&
++			    !memcmp(ms->ssid.ssid, ni->ssid, ni->ssid_len)) {
+ 				bucket_map |= BIT(i);
+ 				break;
+ 			}
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.h
+index 25d406019ac3..3b00dd4a70c7 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.h
+@@ -12,6 +12,24 @@
+ 
+ /* forward declaration */
+ struct brcmf_pno_info;
++struct brcmu_d11inf;
 +
-+	err = brcmf_setup_wiphy_caps(cfg, bw_cap);
-+	if (err)
-+		return err;
-+
-+	err = brcmf_construct_chaninfo(cfg, bw_cap);
-+	if (err) {
-+		bphy_err(drvr, "brcmf_construct_chaninfo failed (%d)\n", err);
-+		return err;
- 	}
- 
- 	return 0;
-@@ -8529,6 +8661,7 @@ struct brcmf_cfg80211_info *brcmf_cfg80211_attach(struct brcmf_pub *drvr,
- 	s32 err = 0;
- 	s32 io_type;
- 	u16 *cap = NULL;
-+	u32 bw_cap[2] = { WLC_BW_20MHZ_BIT, WLC_BW_20MHZ_BIT };
- 
- 	if (!ndev) {
- 		bphy_err(drvr, "ndev is invalid\n");
-@@ -8602,15 +8735,22 @@ struct brcmf_cfg80211_info *brcmf_cfg80211_attach(struct brcmf_pub *drvr,
- 	if (brcmf_feat_is_enabled(ifp, BRCMF_FEAT_DUMP_OBSS))
- 		ops->dump_survey = brcmf_cfg80211_dump_survey;
- 
-+	/* cfg80211 validates the band capabilities when registering */
-+	err = brcmf_setup_wiphy_caps(cfg, bw_cap);
-+	if (err) {
-+		bphy_err(drvr, "Setting wiphy caps failed (%d)\n", err);
-+		goto priv_out;
-+	}
-+
- 	err = wiphy_register(wiphy);
- 	if (err < 0) {
- 		bphy_err(drvr, "Could not register wiphy device (%d)\n", err);
- 		goto priv_out;
- 	}
- 
--	err = brcmf_setup_wiphybands(cfg);
-+	err = brcmf_construct_chaninfo(cfg, bw_cap);
- 	if (err) {
--		bphy_err(drvr, "Setting wiphy bands failed (%d)\n", err);
-+		bphy_err(drvr, "brcmf_construct_chaninfo failed (%d)\n", err);
- 		goto wiphy_unreg_out;
- 	}
- 
-@@ -8626,6 +8766,14 @@ struct brcmf_cfg80211_info *brcmf_cfg80211_attach(struct brcmf_pub *drvr,
- 			*cap &= ~IEEE80211_HT_CAP_SUP_WIDTH_20_40;
- 	}
- 
-+	if (cap && !(*cap & IEEE80211_HT_CAP_SUP_WIDTH_20_40)) {
-+		struct ieee80211_sband_iftype_data *data;
-+
-+		data = &cfg->he_iftype_data[NL80211_BAND_2GHZ];
-+		data->he_cap.he_cap_elem.phy_cap_info[0] &=
-+			~IEEE80211_HE_PHY_CAP0_CHANNEL_WIDTH_SET_40MHZ_IN_2G;
-+	}
-+
- 	err = brcmf_fweh_activate_events(ifp);
- 	if (err) {
- 		bphy_err(drvr, "FWEH activation failed (%d)\n", err);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-index 1aa99390a951..3168a262109e 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-@@ -368,6 +368,7 @@ struct brcmf_cfg80211_wowl {
-  * @vif_event: vif event signalling.
-  * @wowl: wowl related information.
-  * @pno: information of pno module.
-+ * @he_iftype_data: per band HE capabilities registered with the wiphy.
-  */
- struct brcmf_cfg80211_info {
- 	struct wiphy *wiphy;
-@@ -401,6 +402,7 @@ struct brcmf_cfg80211_info {
- 	struct brcmf_cfg80211_wowl wowl;
- 	struct brcmf_pno_info *pno;
- 	u8 ac_priority[MAX_8021D_PRIO];
-+	struct ieee80211_sband_iftype_data he_iftype_data[NUM_NL80211_BANDS];
- };
++/**
++ * struct brcmf_pno_netinfo - network found by a PNO scan.
++ *
++ * @bssid: BSS network identifier.
++ * @ssid: ssid characters.
++ * @ssid_len: length of ssid.
++ * @channel: control channel number.
++ * @band: band of the channel, one of the BRCMU_CHAN_BAND_* values.
++ */
++struct brcmf_pno_netinfo {
++	u8 bssid[ETH_ALEN];
++	u8 ssid[IEEE80211_MAX_SSID_LEN];
++	u8 ssid_len;
++	u8 channel;
++	u8 band;
++};
  
  /**
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-index 37d9414546d5..f4e8eeeffa08 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-@@ -1375,4 +1375,7 @@ struct brcmf_eventmsgs_ext_le {
- 	u8 mask[] __counted_by(len);
- };
+  * brcmf_pno_start_sched_scan - initiate scheduled scan on device.
+@@ -60,6 +78,31 @@ void brcmf_pno_detach(struct brcmf_cfg80211_info *cfg);
+  */
+ u64 brcmf_pno_find_reqid_by_bucket(struct brcmf_pno_info *pi, u32 bucket);
  
-+/* "he" iovar sub-command ids */
-+#define BRCMF_HE_CMD_ENABLE	0
++/**
++ * brcmf_pno_check_results - validate PNO scan results buffer length.
++ *
++ * @data: PNO scan results event data.
++ * @datalen: length of @data.
++ * @count: number of network entries reported in the results header.
++ *
++ * Return: 0 on success, or -EINVAL if the buffer is too small.
++ */
++int brcmf_pno_check_results(const void *data, u32 datalen, u32 count);
 +
- #endif /* FWIL_TYPES_H_ */
++/**
++ * brcmf_pno_get_netinfo - extract a network from PNO scan results.
++ *
++ * @d11inf: chanspec conversion functions.
++ * @data: PNO scan results event data.
++ * @datalen: length of @data.
++ * @idx: index of the network in the results.
++ * @ni: network information to fill in.
++ *
++ * Return: 0 on success, or -EINVAL if the buffer is too small.
++ */
++int brcmf_pno_get_netinfo(struct brcmu_d11inf *d11inf, const void *data,
++			  u32 datalen, u32 idx, struct brcmf_pno_netinfo *ni);
++
+ /**
+  * brcmf_pno_get_bucket_map - determine bucket map for given netinfo.
+  *
+@@ -67,6 +110,6 @@ u64 brcmf_pno_find_reqid_by_bucket(struct brcmf_pno_info *pi, u32 bucket);
+  * @netinfo: netinfo to compare with bucket configuration.
+  */
+ u32 brcmf_pno_get_bucket_map(struct brcmf_pno_info *pi,
+-			     struct brcmf_pno_net_info_le *netinfo);
++			     const struct brcmf_pno_netinfo *netinfo);
+ 
+ #endif /* _BRCMF_PNO_H */
 
 -- 
 2.56.0
