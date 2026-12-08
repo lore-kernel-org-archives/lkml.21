@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796704207;
-	b=ygQZ0um72OuxmpkQ1ePxsovY9ARa3a0k4fE0IrpuaV1CkTEN8zA/IP90OMOGfQHO+YBY
-	 pxscTrg8fPyiWd0dKcg4aXq4hFdIlKo2hIwIuW4glrJWEyoS2OB3zJ/4BM9U1xFTGPjtt
-	 Xz7IbugdHvmgnIetG4siiI6P9jDstA8Gb0QDP4F5zJSd87Az4LzfYhu6fyCFlCim3iggh
-	 IjhWBmKeQiFXQ50qhsry7/DmhVqkm+QEQnZf5NAoHSui1yX/ECLGgRM6dkYtKhx3v31Ky
-	 BdsMkNPSVpif0yxLrZW36s9lV9H4Sk0qDYXUszyJViPkIFI8NV4EYa+S9GSIuKXoZnA==
+	t=1796704229;
+	b=y2TZPdnq6UNCm0uVG240ZDNY5oPT736mm6DmPbOoXjk5zS7qIIloz+DVvF5L09S1kAaO
+	 0gBHXmiPj7eWYAP5CJqDfKNiu9v9nbpNfn92MTT7kGfstyNf6b5QEGFtNhuLRn9LUKyc1
+	 gaXexEBwA4xKwfm0rulCwE+DKD4zTTfz0Jozbahqtzza0gf/cNABqrudTqgh4C0q2Uri6
+	 KOSI+Z5wn3eAWTh2iIjfho/+McX8gmCV8Vy48bsBGo58n/BltSu34kZEG+Iri7MsZEDTW
+	 XSTtM/ZQOx+APLoxLMXi+5SxuG0n8o8JBkwBnG0Tmk9milz/f89EZAHPC+QSMhSfDiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796704207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=w1B2adrUzYuu8v16hzID7w65a8y+qrSIXy4fIL7DN8I=;
-	b=UhrD1OQ1cyflO6KzRTgsHxVNPWjbOOCd1M7MMjb8gr6nv3v0ARczntl0+175clNfAsjA
-	 igaweptxY3QzElsspD7MGF0xmbYe+g3s/GnxDHqJ+vMOkKTnMZc/7wZHKABym/uDgn2gu
-	 JKyrQuW7IuD74A5mAgvN6pvyupzrN6HtqXg1s6Zlx0h/JYdju4UjM3GI4rOs3xGBAK0dJ
-	 UX2gfh8+wcbI4FYci6TArzf56hwTUatTybdChIJyu9XUytsKWHzYlIxeFi/sRLeETtfrl
-	 jmqnkQk9un4dTH/mqx27942zjjvfdZATrbOMrxwrWDtLDel8YlLRrGYB3nYnYgnmofw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796704229;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=qPr8fct5H0UnThJkE1zKsxAtHVJ9GY2CLUIqGcHE1Dc=;
+	b=zzrPMp4Z1ORydX2xzy9FVmn7JDuPLbj755POEfUY4pwblEX0HtNrf5cmz2dAXlQnWDjn
+	 0opj0dE3mVE/myf/UAll/+8myNY3dCi1fCVBmykExO8ls8+fNhj4R5riFM6Ry1TJJ1Ulr
+	 a6wwNdROnRKCumsRSfEAvm7smCsP310DpcM+oDWeahCLj1puaebkSUeXrWSE5BFcByR7T
+	 1FfLvZh9QsM+kAfKhwc5vFv250Q/zlbY0aE74RR5sH7hji2qWlPVOJIEOv5rssFv1E2Wl
+	 4ZZUeplHz/ErjO7Nwumj/U5vxwTLkdKzMFh9zpjiFAy3c8lAes3g/4uwX4chBQUu1Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHDEfsSS;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2776606A33C
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 04:30:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2776606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHDEfsSS
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b2f59de176so3230144b3a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 20:30:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796704206; x=1797309006; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w1B2adrUzYuu8v16hzID7w65a8y+qrSIXy4fIL7DN8I=;
-        b=zHDEfsSSV99W4CYpjCe9mR9CglzPMSo9UbwbuMXvB4xqN1jqekL3rKKK5u4zOfPOkE
-         mgwg90rLs+7IOpeqKUa27ACyWFY4aMCRx/xfI+wUb4hU8scCFsaUEzlU6Q9p2ooja/q+
-         lRtCjnNqtdW7j0NtOZy5V2biByjlcCnaaoAfbLB9Wvr36/nnzsF6ln9hVpfouLyCRf+n
-         AIQRnPCp+weEPSTTQ5p5VEfpF+f0yPmotDEwiSDIPvrPYH3n/mIJ3sfuTyWGD9INna4e
-         lJrPmAv3QTu8RMxLvJykyXaqD/DwgXweb9TMK7aZLLW8QD/xTfJ4th++9+Ol2VmQkP66
-         UZpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796704206; x=1797309006;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w1B2adrUzYuu8v16hzID7w65a8y+qrSIXy4fIL7DN8I=;
-        b=EdqPdhqEvOxumBvXw4bWrHzhkK0miLnipHewmHKKNlKJIcsA5eUy12ZT//p+RjUHK7
-         TGnWHDNFhjswhA2uNl1XLd3DDX4wXx59wQDhvAcJGCrq7tXsQE0frzRkR8bjUppj5dBj
-         yi/c/ypsGD2QNSOVtEdyXMt+RFil1MYGGwA5MshmqiZNnxqHWcPZzfZrc62jNoqR4f32
-         KfojaYzEAahWHO3aRynPwol938LAoOJOOn1Fzef0W9k6tL2TdZZ6kjsfw/WymYvGt7FL
-         0tRxy5qmgTOHRK0vCSf5M7TkuP87+B1v7ZsGGfLFP4JjBREtpH0ALsImuuW9czIOeECZ
-         IKzw==
-X-Forwarded-Encrypted: i=1; AL+hErHlCEAgY/Il+yw2wukI7gpe6LB5dsmOYNAlxds60jGc0CW35Jxx6gFOv1Z8rn1uZRz1/onOYJfJfDeKtJQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sJLoyHfmu19FuSuV4VUthncDV5QGTwOGK1McV//Xio6IF9DLh
-	xfFj80hB9LpuZEq7zdRc2rTI/FkU22yNQoP4Nk75kVGVkzELrMU67MkK
-X-Gm-Gg: AZFdTZf1c0LBpnYmHCax+TR7j77J9cVfhPoPBdC5hTvxxHAMfyCuLmZ8xqZiwoFTx8H
-	LmZr6KWn3KydK3cs9DBBVya3zVSTEKJCupxQWUCmupc6k2HHMIEImkSBTgIqgCDJq/QrC6DkxUn
-	XwaMDIJCNWQBEwBml9n57LMlrCHZm98c/kKveEGCGQf62VCdE+RijRBsCPOl+AGDaxcRehggcbK
-	7QdjxQ85g7q/Omq/UlcZhMGQCGSn4L8/pgYw62KH6PywElEy1JvSoBKquceZbvlisiX+ZRAJJBn
-	ED8Sl0LFR7unZfhCmChWy8QUk/4EsEnG+1Iw5tPj0hUx3yDrhmkzm5SOReKw89JXPHyydKXayrD
-	NKTP/khWmUXyGpYbz6WoL70YmGdcUJkk5e8cT0G1fq7BxJ4PskoKBXC5Uo5cb7XQ5Z05mI4WCMm
-	aiicJi7A4mVxvicE7o8pk7gbYdrTrzrOPCQmO1XpahmfVySWty8g6BhkLYy/5RkPJmffA1cpqJF
-	uLdBaOAlKAdOgKu6nt77a9ErLIfNbEwPHqW95PsnSz0NxnPZYMgZiiUy1J1SVo9ld6ZrLCCBzsk
-	WD8Q3aDljcIB27K+QNXKRDHgWjZjb2YPLzCmScbz5DRUnM7R/tpCqMZqpXn+jga6Z8a0kxfWL0i
-	GcimDnX3qdxmOruE0dE93zMHlVezkPQc6K/o=
-X-Received: by 2002:a05:6a00:929f:b0:8b6:33a:a4ed with SMTP id d2e1a72fcca58-8de2e8bb411mr11881511b3a.55.1796704206036;
-        Mon, 07 Dec 2026 20:30:06 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13397305sm7126512b3a.44.2026.12.07.20.30.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 20:30:05 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 04:30:04 +0000
-Message-Id: <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
-Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
- is busy
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "JP Kobryn" <jp.kobryn@linux.dev>, <bpf@vger.kernel.org>
-Cc: <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <oleg@redhat.com>, <peterz@infradead.org>,
- <mhiramat@kernel.org>, <jolsa@kernel.org>, <akpm@linux-foundation.org>,
- <liam@infradead.org>, <ljs@kernel.org>, <surenb@google.com>,
- <david@kernel.org>, <vbabka@kernel.org>, <jannh@google.com>,
- <hughd@google.com>, <kees@kernel.org>, <mingo@redhat.com>,
- <tglx@kernel.org>, <x86@kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-mm@kvack.org>, <linux-perf-users@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "Martin Kelly"
- <martin.kelly@crowdstrike.com>, "Andrey Grodzovsky"
- <andrey.grodzovsky@crowdstrike.com>
-In-Reply-To: <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
-References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com> <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
-Content-Transfer-Encoding: 8bit
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1BA3606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 04:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BA3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8Bx69HghxdrBKQmAA--.2075S3;
+	Tue, 08 Dec 2026 12:30:24 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJBx5czfhxdrgHA6AA--.22166S2;
+	Tue, 08 Dec 2026 12:30:23 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] LoongArch: Only send SIGTRAP signal for ptrace in do_watch()
+Date: Tue,  8 Dec 2026 12:30:21 +0800
+Message-ID: <20261208043021.19809-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,14 +51,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJBx5czfhxdrgHA6AA--.22166S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxWFyDtw1UCFW7Kr4rGr47ZFc_yoW7Jw4DpF
+	ZrZFn7KrWDGr1Du3Wakw1DZa13Ar9Y9w47WaySy34Fvr4qgrWFqFn2ywnIqFW5K3s5Xa4I
+	qr1FqF1S9F45J3XCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
+	14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
+	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8vApUUUUUU==
 
-On Mon, Dec 07, 2026 at 10:30 AM JP Kobryn <jp.kobryn@linux.dev> wrote:
-> Are there any plans or would any help be needed to move this series along?
-> I wanted to share that I tested this series as of e34ea5098071 on
-> bpf-next/for-next.
+This partially reverts commit f087903018e3 ("LoongArch: Only send
+SIGTRAP signal if necessary in do_watch()"), the actual change is
+to simplify the logic:
 
-Thanks for testing.
-I didn't get to v2 yet, and you have the rebase already,
-so pls take it over.
-Don't care about authorship. Feel free to tweak patches the way you like.
+        if (current->ptrace)
+                force_sig(SIGTRAP);
+
+In the previous commit, the main aim was to avoid forcing a SIGTRAP
+signal when attr.sigtrap is 0 so that standard perf tests could run
+properly. However, it mistakenly assumed perf_bp_event() would not
+send a signal when attr.sigtrap is 1, which led to adding redundant
+checks in breakpoint_handler() and watchpoint_handler().
+
+Given that the generic perf subsystem already handles attr.sigtrap
+via perf_bp_event() and send_sig_perf(), the extra SIGTRAP signal
+in do_watch() breaks perf_event semantics by delivering unexpected
+si_code SI_KERNEL instead of TRAP_PERF, causing the BPF selftest
+"perf_skip" to fail.
+
+Only preserve the necessary current->ptrace check and remove the
+redundant attr.sigtrap handling.
+
+Before:
+  $ sudo ./test_progs -t perf_skip
+  ...
+  handle_sigtrap:FAIL:si_code unexpected si_code: actual 128 != expected 6
+  ...
+  Summary: 0/0 PASSED, 0 SKIPPED, 1/0 FAILED
+
+After:
+  $ sudo ./test_progs -t perf_skip
+  ...
+  Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
+
+Cc: stable@vger.kernel.org
+Fixes: f087903018e3 ("LoongArch: Only send SIGTRAP signal if necessary in do_watch()")
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+---
+v2: Update commit message to clarify the partial revert
+    and history of commit f087903018e3, no code changes.
+
+ arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
+ arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
+ arch/loongarch/kernel/traps.c              |  8 +++-----
+ 3 files changed, 7 insertions(+), 23 deletions(-)
+
+diff --git a/arch/loongarch/include/asm/hw_breakpoint.h b/arch/loongarch/include/asm/hw_breakpoint.h
+index f4478936787d..c8a9aa264080 100644
+--- a/arch/loongarch/include/asm/hw_breakpoint.h
++++ b/arch/loongarch/include/asm/hw_breakpoint.h
+@@ -116,8 +116,8 @@ extern void arch_uninstall_hw_breakpoint(struct perf_event *bp);
+ extern int hw_breakpoint_slots(int type);
+ extern void hw_breakpoint_pmu_read(struct perf_event *bp);
+ 
+-bool breakpoint_handler(struct pt_regs *regs);
+-bool watchpoint_handler(struct pt_regs *regs);
++void breakpoint_handler(struct pt_regs *regs);
++void watchpoint_handler(struct pt_regs *regs);
+ 
+ #ifdef CONFIG_HAVE_HW_BREAKPOINT
+ extern void ptrace_hw_copy_thread(struct task_struct *task);
+diff --git a/arch/loongarch/kernel/hw_breakpoint.c b/arch/loongarch/kernel/hw_breakpoint.c
+index df149ff06dd5..ad677c985a38 100644
+--- a/arch/loongarch/kernel/hw_breakpoint.c
++++ b/arch/loongarch/kernel/hw_breakpoint.c
+@@ -485,11 +485,10 @@ NOKPROBE_SYMBOL(update_bp_registers);
+ /*
+  * Debug exception handlers.
+  */
+-bool breakpoint_handler(struct pt_regs *regs)
++void breakpoint_handler(struct pt_regs *regs)
+ {
+ 	int i;
+ 	unsigned int clear_mask = 0;
+-	bool need_sigtrap = false;
+ 	struct perf_event *bp, **slots;
+ 
+ 	slots = this_cpu_ptr(bp_on_reg);
+@@ -499,27 +498,20 @@ bool breakpoint_handler(struct pt_regs *regs)
+ 			bp = slots[i];
+ 			if (bp == NULL)
+ 				continue;
+-
+ 			perf_bp_event(bp, regs);
+-			if (bp->attr.sigtrap)
+-				need_sigtrap = true;
+-
+ 			clear_mask |= (0x1 << i);
+ 		}
+ 	}
+ 
+ 	if (clear_mask)
+ 		csr_write32(clear_mask | CSR_FWPS_SKIP, LOONGARCH_CSR_FWPS);
+-
+-	return need_sigtrap;
+ }
+ NOKPROBE_SYMBOL(breakpoint_handler);
+ 
+-bool watchpoint_handler(struct pt_regs *regs)
++void watchpoint_handler(struct pt_regs *regs)
+ {
+ 	int i;
+ 	unsigned int clear_mask = 0;
+-	bool need_sigtrap = false;
+ 	struct perf_event *wp, **slots;
+ 
+ 	slots = this_cpu_ptr(wp_on_reg);
+@@ -529,19 +521,13 @@ bool watchpoint_handler(struct pt_regs *regs)
+ 			wp = slots[i];
+ 			if (wp == NULL)
+ 				continue;
+-
+ 			perf_bp_event(wp, regs);
+-			if (wp->attr.sigtrap)
+-				need_sigtrap = true;
+-
+ 			clear_mask |= (0x1 << i);
+ 		}
+ 	}
+ 
+ 	if (clear_mask)
+ 		csr_write32(clear_mask | CSR_MWPS_SKIP, LOONGARCH_CSR_MWPS);
+-
+-	return need_sigtrap;
+ }
+ NOKPROBE_SYMBOL(watchpoint_handler);
+ 
+diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
+index 790db6c1926e..bef02ca90429 100644
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -821,8 +821,6 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
+ #ifndef CONFIG_HAVE_HW_BREAKPOINT
+ 	pr_warn("Hardware watch point handler not implemented!\n");
+ #else
+-	bool need_sigtrap = !!current->ptrace;
+-
+ 	if (kgdb_breakpoint_handler(regs))
+ 		goto out;
+ 
+@@ -859,11 +857,11 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
+ 			}
+ 		}
+ 	} else {
+-		need_sigtrap |= breakpoint_handler(regs);
+-		need_sigtrap |= watchpoint_handler(regs);
++		breakpoint_handler(regs);
++		watchpoint_handler(regs);
+ 	}
+ 
+-	if (need_sigtrap)
++	if (current->ptrace)
+ 		force_sig(SIGTRAP);
+ out:
+ #endif
+-- 
+2.42.0
 
