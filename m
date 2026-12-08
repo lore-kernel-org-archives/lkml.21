@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718839;
-	b=IJTfmvY3UKIidFffIrGLq5TtQ5x2LBWyP+5JZUxLL3uReEaQp7d4R08OmLWc2inyZNcv
-	 sMt4eD6rH27YBh65VxLaAFMCJ3n6xPxrMSCvAYwQNUXGQ44l/CxFcIwr+BzSdbHlB2ubJ
-	 Yt0m9sjqN+MXQ2LXd6/HjZB0eQr9qWpUuTL2l1Ezp6V7ZajAULWSXPS3upAJKWWhvuSs+
-	 yBcD+jUbNu9zK5PhUN1t8RCTKm5o0waHQuYkWHx1LOHoc4bQiS73uWwCbgLsMabPD1WqQ
-	 agJjFMg8O9QrsOIbE5CX2hnqHgtc/dKCvRrXhfHVyw0FDG4N8I2Me9dnQKzu3AAPl4A==
+	t=1796718849;
+	b=Jw5P3g4VnPqHFTIRrkwdlmPSsBsOt7MGONZXxQyk8UisjWX7dDzXvvMuD4tAFHIw6gGs
+	 CTgdwrlicbixpDR4TILR289maBHH9ekbIDn08eEJtRE05YhUGR6ihM0cU6b5prG/2kQzi
+	 VatKBjp/D7m1ziK0BrmjGM4eEg79E5seyAWtVgIywarWk1q+Z1OikYmQS7JFIv09bRI31
+	 tp0GkeUj44/l5R8x3obYiWdn2zHB9S8m6/6ykIpnMktCW21n2cppUZPFdkuFUGMZ1oVAE
+	 WjZCpQySyZbuEu8kRmCqZnJ9rEK6VtmnLfAaqJb89w4Lo7/tVz9FDxrbU6hM10halsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718839;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=tH5Mbt4GZLkCMCmFt9OqBFvToGM0fYjlLvUNXCmJRKw=;
-	b=T9uHlcziaQt4Ft7iu59CQpCRhCvxH01sBGfypPk6mctQvIEGfSa/Sx3QkRRIWEWrYW/p
-	 ROR4XhmCux0+NJXAK7Vpd5KS1hJmN7NXTwze80v20cjywFc8OIyvbGeetFnaD3XWwlhQy
-	 qPfdFFhmPVIyRfRpsetkz1UlIM75u8hHZHmchH4UDB9PJkoazKMs6+eqVfPTThllXlQQj
-	 BLY60HqjO67cn1v0pMzkNmFNC8rv+OTnwjkniC+QaZDuukMVlOMq9fUL+2MAr5imZf2JZ
-	 PYhk5rSqobvHGuhbhQPFt4K3JKJ34hArTJ0RDIXMicdUbXgPdnoTxrgcz3nhXLnNM8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718849;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=P3pOsh04LfD24piKzBQ/A/p/m8r2iQgyfaAAN9fYCZg=;
+	b=uWfBwB6utPUipWotPLq/AvKCEVbi2sgGWFUD2kj7sq2kmiD8EOGpIhQQLKLJpr0v1E3n
+	 h+nJcWLoT/A6zcd5Xi+WWsLVXH0W5X00t3EysxQSJ96z7M8LUljSUSJpTxqf7Xr0eDrKe
+	 wjQ/0f2jHgsrWnTlZf0N87bjRLMRpHiAMBph08KEr0DD/4yAl5+r/C7JFQxgvQHPFI5TZ
+	 7omgLeLUx8ljvcBIazzJp7zeMJ/+J1gAwq72mhcOzMwjcGaekTyYpUPEnCqiNa1wgwNgV
+	 N0RoMEa0FYoINAjBpwsbZofsMCQxY7DTq7JLFZ25RGQy/v4pPMI7zzVrmHje/kzz4Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="A/7XOOBZ";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDAE7606A692
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDAE7606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=q93B5yIG;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C759606A6B1;
+	Tue,  8 Dec 2026 08:34:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C759606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=A/7XOOBZ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 526881476;
-	Tue,  8 Dec 2026 00:33:48 -0800 (PST)
-Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B01D83F7B4;
-	Tue,  8 Dec 2026 00:33:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796718831; bh=N22pUHBjl/G2gXWlvNnTrvuT8SJZrgW/Z8LWsExIh/Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=A/7XOOBZzSjEkRrRbI0yfdyHIcd5/qKMyptrApO1+ZdDV8fV+8brRb8YHF3Fm4002
-	 zn81ekXQOn4iee5/cNpVMmqKnlbT/U2BJwSKTBsrr4CT4L5FwHn6GExp3VTL+jyE4J
-	 QIK3c7sTJtVmiwhyAn/SVySP/peUDKosUvR8lZgU=
-Message-ID: <76cdf44c-48d3-4ec0-b018-edcb8e742f79@arm.com>
-Date: Tue, 8 Dec 2026 08:33:48 +0000
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=q93B5yIG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=P3pOsh04LfD24piKzBQ/A/p/m8r2iQgyfaAAN9fYCZg=; t=1796718846; x=1797582846; 
+	b=q93B5yIGhWzyTRnyomj6rQsPqyXzVW0tj5c85obVHV3RJOtVLEIGe/og9HvC8SSwB/Z2AJ4xLdC
+	61pgKCu/3iamqNVxXu9nyNdDtm9uswHAd/StEBNtaCnmhOXg/5SNhhHSb836cJfpfVZW0IUiSZE9S
+	itjXADZBmHSUyKRMraU3xYO0i4JL8a2AeH6VBSJk7VS5stia0jicR4iNCWtngbotY49/b4jcUREaB
+	RoNX81DedKXpmujks6/eNz2b4ZNAjVgmakIGE/8iCuUL5kDhnuDAAOrEuC7zc3etCHHeq81YqA+CZ
+	Ec+rzQ9AffGBFLO92FlrH8Oa5u6vLZEhOCGw==;
+Received: from [167.220.238.219] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xaqeC-005w1B-Oq;
+	Tue, 08 Dec 2026 03:34:05 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Date: Tue, 08 Dec 2026 13:47:33 +0530
+Subject: [PATCH v2 15/15] cpuidle/s390, cpu/hotplug: Update teardown
+ callback to match its hotplug state
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,158 +64,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] irqchip/gic-v5: Replace the dead linear IST ID cap
- with a build-time check
-To: Zenghui Yu <zenghui.yu@linux.dev>, Marc Zyngier <maz@kernel.org>
-Cc: Zenghui Yu <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, lpieralisi@kernel.org, tglx@kernel.org,
- radu@rendec.net, wangzhigang17@huawei.com
-References: <20261207081554.404-1-yuzenghui@huawei.com>
- <86h5gpwgtm.wl-maz@kernel.org>
- <6b898874-1707-4a6e-849b-791cd83648c0@linux.dev>
-Content-Language: en-GB
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-In-Reply-To: <6b898874-1707-4a6e-849b-791cd83648c0@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-fix-cpuhp-state-names-v2-15-c358f263e6de@csail.mit.edu>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
 
-Hi Zenghui,
+The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
+which belongs to the ONLINE section. However, its dead suffix suggests
+that it runs in the PREPARE section on a control CPU, rather than in the
+ONLINE section on the hotplugged CPU.
 
-On 07/12/2026 15:23, Zenghui Yu wrote:
-> Hi Marc,
-> 
-> On 12/7/26 6:00 PM, Marc Zyngier wrote:
->> [+ Sascha]
->>
->> On Mon, 07 Dec 2026 08:15:54 +0000,
->> Zenghui Yu <yuzenghui@huawei.com> wrote:
->>>
->>> gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
->>> within the kmalloc() limit. It is broken in two ways:
->>>
->>> (a) It adds @istsz instead of subtracting it when computing the ID bits;
->>>
->>> (b) and it only updates its local lpi_id_bits, so the caller keeps using
->>>      the original, uncapped value when publishing the LPI ID space
->>>      (gicv5_init_lpis()).
+Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
+the section where it runs.
 
-Thank you for spotting these two issues.
+No functional change intended.
 
->>>
->>> The branch is dead code, though.
->>>
->>> On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
->>> MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
->>> MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
->>> ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
->>> with 4K pages and larger with 16K/64K pages.
->>>
->>> On 2-level-capable HW, a linear table is used only when the whole ID space
->>> fits in one L2 table. The table is then at most 64KB, which is far smaller
->>> than KMALLOC_MAX_SIZE.
->>>
->>> Rather than fixing the dead code, remove the cap and add a build-time
->>> assertion: the maximum possible linear table, derived from
->>> GICV5_IRS_LINEAR_MAX_ID_BITS and the largest ISTE, must fit in
->>> KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
->>> page/MAX_ORDER configuration that would make the table too large.
->>>
->>> Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
->>> ---
->>>
->>> * From v1 [1]:
->>>    - merge the two comment blocks, so 14 is explained where it is introduced
->>>      (Lorenzo)
->>>    - for 2-level-capable HW: make it explicit that the linear table can not
->>>      be bigger than 64KB
->>>
->>> [1] https://lore.kernel.org/20261204092042.1457-1-yuzenghui@huawei.com
->>>
->>>   drivers/irqchip/irq-gic-v5-irs.c   | 46 ++++++++++++++++--------------
->>>   include/linux/irqchip/arm-gic-v5.h |  2 ++
->>>   2 files changed, 27 insertions(+), 21 deletions(-)
->>>
->>> diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
->>> index ead76560ea08..4a58e8aada91 100644
->>> --- a/drivers/irqchip/irq-gic-v5-irs.c
->>> +++ b/drivers/irqchip/irq-gic-v5-irs.c
->>> @@ -7,7 +7,6 @@
->>>   
->>>   #include <linux/acpi.h>
->>>   #include <linux/kmemleak.h>
->>> -#include <linux/log2.h>
->>>   #include <linux/of.h>
->>>   #include <linux/of_address.h>
->>>   #include <linux/spinlock.h>
->>> @@ -16,11 +15,30 @@
->>>   #include <linux/irqchip/arm-gic-v5.h>
->>>   
->>>   /*
->>> - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
->>> - * table. Systems supporting only a 1-level IST table aren't expected
->>> - * to require more than 2^12 LPIs. Tweak as required.
->>> + * Upper bound of LPI ID bits used by a linear IST.
->>> + *
->>> + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
->>> + * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
->>> + * bits. LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such
->>> + * systems, which aren't expected to require more than 2^12 LPIs.
->>> + * MIN_LPI_ID_BITS is at most 14 as per the architecture, so currently
->>> + * the table is at most 256KB (with 16-byte ISTEs).
->>> + *
->>> + * LPI_ID_BITS_LINEAR may be raised above 14 as required; the assertion
->>> + * below makes sure the maximum possible table fits in one kmalloc()
->>> + * chunk.
->>
->> I am really ambivalent about this comment. What would be the criterion
->> to bump things up? I could see a point in this being driven by the
->> page size, but given that we don't make this a configurable item, I'd
->> drop the comment altogether.
-> 
-> I'll drop the "may be raised" paragraph. It was only meant to note that the
-> assertion re-checks the bound if LPI_ID_BITS_LINEAR is ever changed, not to
-> suggest a tuning rule.
-> 
->>> + *
->>> + * On hardware with 2-level IST support, it uses a linear table only
->>> + * when the whole ID space fits in one L2 table. The table is then at
->>> + * most 64KB, which the assertion below already covers.
->>>    */
->>>   #define LPI_ID_BITS_LINEAR		12
->>> +#define GICV5_IRS_LINEAR_MAX_ID_BITS	\
->>> +	((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
->>
->> nit: isn't this MAX(LPI_ID_BITS_LINEAR, 14)?
-> 
-> Yes, I'll use MAX() in v3.
-> 
->>> +
->>> +static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
->>> +		  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
->>> +	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
->>
->> I think a separate macro turning a GICV5_IRS_IST_CFGR_ISTSZ into a
->> number of bits would be nice (every time I read this code I have to
->> work out the meaning of the "+ 2"...).
-> 
-> Seems that we can use the GICV5_ISTE_SIZE() and GICV5_LINEAR_IST_SIZE()
-> helpers in vgic-v5-tables.c for this purpose.
+Reviewed-by: Mete Durlu <meted@linux.ibm.com>
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+---
+ drivers/cpuidle/cpuidle-s390.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I think it makes sense to pull those out of the vgic-v5 code and into 
-the shared arm-gic-v5.h header, if you don't mind?
+diff --git a/drivers/cpuidle/cpuidle-s390.c b/drivers/cpuidle/cpuidle-s390.c
+index 1d02a77ebce0..c07a42a7362d 100644
+--- a/drivers/cpuidle/cpuidle-s390.c
++++ b/drivers/cpuidle/cpuidle-s390.c
+@@ -55,7 +55,7 @@ static int s390_cpuidle_cpu_online(unsigned int cpu)
+ 	return rc;
+ }
+ 
+-static int s390_cpuidle_cpu_dead(unsigned int cpu)
++static int s390_cpuidle_cpu_offline(unsigned int cpu)
+ {
+ 	struct cpuidle_device *dev = &per_cpu(cpuidle_dev, cpu);
+ 
+@@ -104,7 +104,7 @@ static int __init s390_cpuidle_init(void)
+ 	rc = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
+ 				       "cpuidle/s390:online",
+ 				       s390_cpuidle_cpu_online,
+-				       s390_cpuidle_cpu_dead);
++				       s390_cpuidle_cpu_offline);
+ 	if (rc < 0) {
+ 		cpuidle_unregister(&s390_cpuidle_driver);
+ 		pr_err("Failed to allocate hotplug state: cpuidle/s390:online\n");
 
-> 
->>
->> Other than this nitpicking, this look OK to me..
-
-Same!
-
-> 
-> Thanks!
-> 
-> Zenghui
-
-Thanks,
-Sascha
+-- 
+2.43.0
 
