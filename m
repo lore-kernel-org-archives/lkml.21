@@ -1,93 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.99
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718987;
-	b=Y5XJ+z5EMg9ihLzTo3/WFQv8NYWvtyjhA5WEJ7fBB9lBHG/sDukh5ExFNKLdWrdrWxIn
-	 oRyz+VJm7VnIQUd1f/YaIr8OPAjLmz9OCVpEX6r78IV0woVnkeCokTSJ5l8W9JkGCDf/g
-	 k4zp+sDKgFD6CxUliG1v7oaXU3NoFvpDVQqJ0SAVtD0MXsNv1w7GphmB0U00QD2U8Gp8o
-	 mYGI1ZA9jAvkkOGi15V7492AWAvD4ZdOWkTBF8jYWWEgVv4SK0GKdP3MytpgC5FRttMV4
-	 wOzbdTsqerr5jnAoYQkh3lHEJ9A/lvI1vF0UEQS5NSlQZWP7YVQxjZ/SbHXfsy4FSsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718987;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iBfeXhTQqO5vZSscmLBL2bnUxG2iTdsO/vqWUK9HpPI=;
-	b=5StzYh/1ySOMAtuytjzG9yi56tHVIXsxgou1jJ6F5UckHHJiwBMRWaTWV/iGuPfTCAB/
-	 vRmnXjtGGiO2TpnZsbUkKNg6zbzbw3yYzr48lUYXCOf5m7eJ2W4s/XhwyK4UU8KQMNXgZ
-	 +tq/hRJS5bFWZgHgIcplElb617ST3b1wroEnguz1SumltjrHmo9ivrfbNbWCkqAUtsbDi
-	 qXyuXhmbM8I9bVUR9UX68SJIxurPtBEGMCOFjKTVEu7ogbE5D47JD+0qgZ/JYxDvLFj91
-	 ThI5vXi7cUEY1rS8serOOoAkpX87Fuh1Cce4CsCNQT44hM9awHxaW5qK94nFIAi9Dgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.99
-Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2099.outbound.protection.partner.outlook.cn [139.219.146.99])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796719054;
+	b=wewJwED8erpeQ/cO5uCv/AF8rZsk8vhzQSBy/Gekhgri6mRmGFeCbtISshzxyBss5ugs
+	 TjyU3+Vz+T4gtS1jASuBdFo9jermUpgc+N2HF6QGcsZDYrqF8jJsJSxjDfP0cyG5jvBGs
+	 z5aaFLL4ZAXQ3Pbvw8xI/YVLZimrnZXtFtl549ANb1PKyG1lkmQkyJc2MZYhuKKleB9P1
+	 Fi4Joo/T0nxK4wIyp+JaoCvtSddUQCHZ3Vl3KCbfjr3FLtUqKV3/LGYQm6BcdnrxHHkpi
+	 R1kFFCcbrymWzAIbCVtBZ0RRgaa3cM1TnV9EX3nR6XZMkwZtl16vW0DoGFK/Sqa1nJA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719054;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
+	b=rYGOnm9Kstm7ndaRWo1r79b1lbYM2Tn4wo6SRlrbDlFr8UUaYibdRyC6evdclYNcEfZ+
+	 FhII/GRhxVDPwjgE6dnjSS2xUFK/CNUai3WXvw2J01O24AW0zDCN/fuR9MOv4QiIQa0VU
+	 wxUuuzpYsmxkzJbqeL0SwDVjZ2eRGsCetrKkdfGQU/KQ8VhOCzfWpotyEypuENUkQeA9o
+	 8GJJXcTFAZfb+POeoV6DrFlMHIJO2kMWZZuQBee91o6biiTimCd6QEk8HnWNG9QmCVkMd
+	 wCurhljoAGuE1+JEbyFfT6QkSwWBQDGA22shlfF/DPPn12ZhSlt2c01DHrx4pK7J/tQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AiCHZwo0;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pVNWuAMb;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="b3iXFHj/";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ujUxMZn6;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3492E606A336;
-	Tue,  8 Dec 2026 08:36:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3492E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=n3RjybntDp9CQNvEiK5UUjVOd/ycGqBdyPESiL4rucsAdd/bgtq2bA5Gpy3Lt7XrP1AqgQwo5+UbqykQJ7ngIlQR9iyMS1ZoMk0TZdT7YwdKh5pg4BQzxX5V2FgUuI4+CsmYxurEGnOgENvnt30TVHzHX8SFEcH0m3smHg+33hfYeJ4hHcH4l+bhVCYfoSgwQYGZnEArqFXT4UCc95QPmp4moWj3itbtYKR/t3jGyHeRY2YPcM3nzZ++f+tYHqU+2l5li0ObwDsl2kAoZ+h29sS80yXyI5c97lkBBlDv+xcX32nq6IHIkD7ZUfe0g0QEVLePaJxgbX94gkN/DbO7kQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iBfeXhTQqO5vZSscmLBL2bnUxG2iTdsO/vqWUK9HpPI=;
- b=CzFT9xOpRTRny+kFr6pUTlJPCNgi+50M8EbXdbZnCUhmnkYw9KetXIS5DLpJi0bMBnt5H1CV4gLfEwUMpmSPRmTAgsA0KeZMBflr/IskUurcH7QvY49AV++viPi/PQxemTJZ3INV5T5wIKD5NoAGHwc/kOyIWkFuhyxBOFmzPWItRHwMHb8RMgCR2cmmNS/n6JUO+8Lhgy+S5IpgVFRoUdMdTySb3u5ssyTMbzEZ7apUWsJ22p5+aeKgN0qh1ah6aDGenWcXmfbzGatlLeRuEb7pO1ji1GGcWKgCYEWW8yIvV98JAPO4thlbqq3+WhGE7j6GjhySlUQ9wGOfnX+VdA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11) by BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 08:36:06 +0000
-Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- ([fe80::d75f:eae6:f1d7:efe9]) by
- BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
- with mapi id 15.21.0688.013; Tue, 8 Dec 2026 08:36:06 +0000
-From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-edac@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96C9606A691;
+	Tue,  8 Dec 2026 08:37:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96C9606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AiCHZwo0;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pVNWuAMb;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=b3iXFHj/;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ujUxMZn6
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id AB7B7202FD;
+	Tue,  8 Dec 2026 08:37:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796719049; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
+	b=AiCHZwo06QxPv1LmYuuuDYcIUKmXtnPz4LJAwXkjbHmd40EE5ydzJCFISd0RhJE2zICF2N
+	UkbwgtwdJS4M+CN4emiPdWc9Q+x1xkUJueoDsTdEzE/ZjSd2TS44oNm0eAh5vPQXbLBf1o
+	b1YTwk4Bz84M/E38nR7Vi66nQznAPk4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796719049;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
+	b=pVNWuAMb//LdXOIxI73bIz5iWC1dxAQ7tqJrQ9E2kVwp1nrdm8rz2jOXHE9g51yIEEnXbK
+	EwdNwDWl8gcU3cBQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796719048; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
+	b=b3iXFHj/VUePUd38oNI8TDcZvEY297AqQEkIUwFcM6JJqQA/SD1CWoAV9Lx5avYz8cuEj+
+	R2HFG5EzCJS+6bzLY7V+ACweEhV43+XwRrHPBDoiKz1AqagvYaI5nhKjbNvA8Gt0uEulOq
+	cloztV8JN7DVSTon5JCJxmFyMkRLibE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796719048;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
+	b=ujUxMZn6wbUv7+EJj4VPqPKZmBP0USlY0j0rU866zOCr0yk8nYi5SYAR5TJlSw5oejQi1T
+	oDeFKZ34VR37/6AA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5E004134C6;
+	Tue,  8 Dec 2026 08:37:28 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id bvzZDcjBF2viLQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 08:37:28 +0000
+Date: Tue, 08 Dec 2026 09:37:27 +0100
+Message-ID: <87h5gop3qw.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: J Sangster <jdsangster24@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-Subject: [PATCH 1/2] dt-bindings: edac: Add StarFive JHB100 RERI error bank
-Date: Tue,  8 Dec 2026 16:35:57 +0800
-Message-Id: <20261208083558.2658-2-lianfeng.ouyang@starfivetech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208083558.2658-1-lianfeng.ouyang@starfivetech.com>
-References: <20261208083558.2658-1-lianfeng.ouyang@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BJSPR01CA0021.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:c::33) To BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11)
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
+In-Reply-To: <20261207165548.334403-1-jdsangster24@gmail.com>
+References: <20261207165548.334403-1-jdsangster24@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,154 +111,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4f123fc1-fc29-4d9d-abc7-08df55064d38
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|52116014|22082099003|18002099003|38350700014|10067099003|261028144727099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	3uf9qc2rDXb2ZQSKOD1R0elDGEVJ5C7LxZIwNo0bt868GhLQODmx+5pu/1UZcv0fcommEwMeiTGh1e64kYrurvuz7eb30YqwL0nvjyjIOTmHM6C2mu+xuOg41tEvjmtuaUyPIEPoL1c0y9bxvWsIY+uGlZNLUQzyePQOn0A2uIqL3L6h8oztUw+SgI5xWC7QbqcalR1mbdYLtHNJgbVXTkN/Hst5JyeSkHoUgaSXd3ZYIUnBmzu3+a30r7sJRp88ipla+djQYXLC5RRXKI6YaNqIp4Z6GNlnvR58MBWDSlJRPHJsZWo+Ta1cBmbGBEHqy9AH7Uw8mEloyc7l7O1XA5jv+4VbP2AGrI4ib1EYBnlqBrsntypYTiXWdcH7dcuUgjClG3UpQ3+46yKEJg374kei9GKjk2HSxlLIHAa3ndm8TvGPunIrpqWxA4loL9Y3tqql/i1Vb9AdOxtCWq5Yp9GO53idfEtBkP5yTyCtdxetEnOmBLSG1qmgzUL+xXcyQjXHD7xNpiuEK6zfrqWoqU+D7v2/x/TTgZ3t/1GGGPO+UcjBD+fw5HmAT3bfkr3p
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(52116014)(22082099003)(18002099003)(38350700014)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?USM5wQtu4GdLNziv9iMfYss0gBqhfqDeWkJw1ObgE99Cgir4XWMF9b/7Sr1/?=
- =?us-ascii?Q?agf2QvDw2WXD5nz/KzAjiKu/SshOhR3etUFC/EheiLZZ4CBL3W9qYSoCGEme?=
- =?us-ascii?Q?ZtiAMKhIWEULMPM2lYpu3pB+2dldCjn3q67I3kDn1HCz/X3ppKJK97q1NzrJ?=
- =?us-ascii?Q?NQAJkfM94FK2r0kYsAMFfJLjslzHLL3s3PwzJIW2SgOyBYJk9kOL+jTGbV9v?=
- =?us-ascii?Q?7Ixf+OHsr8a2bVhtM5SQ63m2ncpGji6J2LcijeSiqffJ3H4tYzeIfLJ6ctDC?=
- =?us-ascii?Q?CagLzC0UGyROR1dVS/4oeYGeCdZzlQctH6KhpX4CielB6LSgMfPtR09tlkr7?=
- =?us-ascii?Q?3IPTTjrrDiD/7N5VkV63X4etTw0hQqjoTUKooFn9DW7ElN/k0344OpWPGKsz?=
- =?us-ascii?Q?/47+xceAjvbXxuWUEO5NkgeXglUKgfWBsC8RslQz7iUVSCmUjycnNCQnWovT?=
- =?us-ascii?Q?lWoEfGzTTFTaK0QAgreE0wFeYpKumqkpWGxlg8tOW5k0cEQT/ieX/q9PTVRy?=
- =?us-ascii?Q?rnbwX72rDCIkMDIkSpGA2g03InrOzi57NXf3eyhbYjbHJ7Zz2mvRu8vw/HOW?=
- =?us-ascii?Q?Oa5XKsJo53wSit8ECV8WXC/ydDcqOL66Blo+AL0kvv60HIc89F0UsMiTxRWA?=
- =?us-ascii?Q?ub95M5TJvNAFjm64kP0QHFyxy3NAG+rEJlNdHw7m/iOKjAZEYmSzcaRR2/wD?=
- =?us-ascii?Q?nBv20n0UjkCeFP44DA40w8TELet4mUGS65wgBB0Yaxh5jlCYTW40fdS6cIfD?=
- =?us-ascii?Q?3ONOsk9n10R4MICQmBjuZVfcywCh24oQsIMEGtm0nxxR2ZTPswsT9GduKELW?=
- =?us-ascii?Q?Dov1pKnjdEHj3hhh6FQKJhp4yXfZgnnvVlSr46FEAdr1aw06B+tlHmNK8ZbP?=
- =?us-ascii?Q?iFiaBKR0iZm35jiFs4AbPDdVCL6LSqI/LBEczCY/ltf/m6jJOiuBrdBcQCOA?=
- =?us-ascii?Q?oRWcR/VtwCbuexBkZpeOVQnKLY41IZetfupEXuBLE5I5I5UzoPgrqsnNyiS1?=
- =?us-ascii?Q?f7/bk3bYZ2ooOlgI06xxJLbVw8ePBRfeTICIQGHgVilDqVHRGJ/1hgfCgS3l?=
- =?us-ascii?Q?gVn0W49gAQQl1B42nDKfzb3+NF1LjhkDrT6ElQoZwfvmSOGNfypsogK+smTi?=
- =?us-ascii?Q?3Ftipeofg9/J5FV2hYGso0qvaRz5lUc1Or9IsoLWKS3e/dxRB3tTDDcb1m8G?=
- =?us-ascii?Q?9Ttbjsdx0R451p4eERSOpADzLJuBDejwjStUB1S0zGCXcqmrbsWp4xf34N+Y?=
- =?us-ascii?Q?zWdph+wsvOqlV0nuIYDhs/k4PY0v8+RV9OjbnYh624a9zmjN6EJODLS8nY/1?=
- =?us-ascii?Q?v6mU0MlQ2XFrR8wtvm3M2oaq5lG3dGKxqKuOjtQcGyfZtQ/5NawVHx9UfaHh?=
- =?us-ascii?Q?injH+8kepVBpF2tFmXnZQYqA8OI3i+l19/HkUMq8adM4CbhnuLaM4mmwWIHc?=
- =?us-ascii?Q?vlRO6Ql2NKLpB8IcCNx4hDGk1VVIFBBeKHtDiLaMX1yEOiMBj048QuSrQsMt?=
- =?us-ascii?Q?MC75rYt+bsAf8tC2UWH5cFZ8xCdmXjiciE5e9Rp78URWspbTYvQBGg5jdx2Z?=
- =?us-ascii?Q?pzSbTXLx5AGNEoz+liCNKsDq3AiD5peNbE4bhENfAmdIpZ907DTYJ3xRXi19?=
- =?us-ascii?Q?n4QSWb8hCk8QlLr9WKWCUnGsAo8chAm4dh91NN5S77i8Pe0+ScSaL4gZtw4N?=
- =?us-ascii?Q?ThdCwzNyCroU0/gilJiEhjyaY8cjoqyMVAqe1aND5L3U2oFF/8YY2Dnl5zWi?=
- =?us-ascii?Q?BQRdVWHXuNJlj6gdtF2J3qrvpxra4wk3A0cnVnwiO27uVm0eGP0v?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4f123fc1-fc29-4d9d-abc7-08df55064d38
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:36:06.4682
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IjFG5U5108YeXfwfEsMRrgUxJDWm3P5WgeZVzaOSU7gvloDGxJNn4cSf/GHw9EEoyevKBZXIEwVRRUODz5qKv9cszXmVc9qEwPz61XmEc9JJCdAHQnm068CWm8q9yfKw
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0756
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+On Mon, 07 Dec 2026 17:55:48 +0100,
+J Sangster wrote:
+> 
+> Since commit c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer
+> unit matrix evaluation"), parse_audio_mixer_unit_v2() returns -EINVAL
+> when the bmMixerControls bitmap doesn't fit in the descriptor.  The
+> error propagates to the feature unit that takes the mixer as its
+> source: parse_audio_feature_unit() returns before building any control,
+> so the whole output path loses its volume and mute.  Before that
+> commit, the parser stopped at the overflow and returned 0, and the
+> units after the mixer got their controls.
+> 
+> The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082) has two
+> such mixer units, 36 and 42: 3 input pins, 2 output channels and
+> bLength 16, i.e. no room for the 1-byte bmMixerControls that UAC2
+> requires (bLength = 13 + p + N).  They feed FU 29 (Headphones OT 21)
+> and FU 30 (Speaker OT 22).  Since the backport of the commit above
+> (v7.3.6) the card logs
+> 
+>   usb 1-1: invalid channels for MIXER UNIT 36: input=3, output=2
+>   usb 1-1: invalid channels for MIXER UNIT 42: input=3, output=2
+> 
+> and has no playback volume or mute at all.
+> 
+> Treat a missing or too short bitmap like a mixer without programmable
+> controls: parse the sources, but create no mixer controls, so the
+> bitmap is never read.  Unlike the parser before the commit above,
+> which stopped at the first input pin, all sources are parsed now, so
+> the feature units on the other input pins (on the AE-X, the mic
+> monitor mute/volume units 35/38/41/44) get controls as well.  The
+> limit of 256 matrix entries stays a hard error.
+> 
+> Fixes: c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: J Sangster <jdsangster24@gmail.com>
 
-The StarFive JHB100 SoC collects the SRAM ECC and datapath parity errors
-of a partition in an error bank that implements the RISC-V RAS
-Error-record Register Interface (RERI). Each error source of the
-partition is wired to one error record of the bank, and each bank drives
-a high-priority and a low-priority RAS signal.
+Applied now.  Thanks.
 
-The RERI registers do not tell which error source a record belongs to.
-Describe the partition with the standard "label" property and the error
-sources with "starfive,record-names", one name per record, so that an
-error can be attributed to the hardware that reported it.
 
-Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
----
- .../bindings/edac/starfive,jhb100-reri.yaml   | 68 +++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/edac/starfive,jhb100-reri.yaml
-
-diff --git a/Documentation/devicetree/bindings/edac/starfive,jhb100-reri.yaml b/Documentation/devicetree/bindings/edac/starfive,jhb100-reri.yaml
-new file mode 100644
-index 000000000000..1f73cf1d0338
---- /dev/null
-+++ b/Documentation/devicetree/bindings/edac/starfive,jhb100-reri.yaml
-@@ -0,0 +1,68 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/edac/starfive,jhb100-reri.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: StarFive JHB100 RERI Error Bank
-+
-+maintainers:
-+  - Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-+
-+description:
-+  The StarFive JHB100 SoC collects the SRAM ECC and datapath parity errors of
-+  a partition in an error bank that implements the RISC-V RAS Error-record
-+  Register Interface (RERI). Each error source of the partition is wired to
-+  one error record of the bank.
-+
-+properties:
-+  compatible:
-+    const: starfive,jhb100-reri
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    items:
-+      - description: High-priority RAS signal
-+      - description: Low-priority RAS signal
-+
-+  interrupt-names:
-+    items:
-+      - const: hp
-+      - const: lp
-+
-+  label:
-+    description: Name of the partition the error bank belongs to.
-+
-+  starfive,record-names:
-+    $ref: /schemas/types.yaml#/definitions/string-array
-+    minItems: 1
-+    maxItems: 63
-+    description:
-+      Names of the error sources that are wired to the error records, one
-+      for each error record the bank implements, starting with record 0.
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-names
-+  - label
-+  - starfive,record-names
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    reri@130e0000 {
-+        compatible = "starfive,jhb100-reri";
-+        reg = <0x130e0000 0x1000>;
-+        interrupts-extended = <&plic 79>, <&intc 0>;
-+        interrupt-names = "hp", "lp";
-+        label = "DDRSS";
-+        starfive,record-names = "Port 0 Read SRAM ECC",
-+                                "Port 1 Read SRAM ECC",
-+                                "Port 2 Read SRAM ECC",
-+                                "Port 3 Read SRAM ECC";
-+    };
--- 
-2.43.0
-
+Takashi
