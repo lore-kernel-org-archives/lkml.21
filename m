@@ -1,89 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765433;
-	b=BDv58kQCKA69o7BbC1u7xNxIb+4UEEyOws2f1gdTFHs+VgP/oBGFpCcFOXvlDMOn7hs+
-	 fdQCmrK/XfMssRJQ42l1iNw8OJxNRbTH6GtfRJAXgKjaPvcsoUqB+9Ff9L3J0W2zMImyr
-	 o8KCcFaE4F2fxwCbrYl5fjksrEIQwhgYMhPCydJPx6U98mYZSEo6aV9pee55NpHwaHpES
-	 bKbtMPcXSoHBjhDUaLHmjEvuUP3RRAApzW+Gpr8bj/aOzsAnQig9c9nNB6M/PqmyYdAc7
-	 SszF8rtFxqGpq+hXw+Q1GuqnANeS+HU1GSb4s1SigTKONP8obZC2GGw4TcnoAK+JxBA==
+	t=1796765509;
+	b=hD6XQI0EcIAioRpFnQX0VigwaX3hdCZgpW6+SuElvgdbrr/anc2Zj7D24K9nbpntITax
+	 xC+fegWgzA1QhuTF2RIM9gOyg1GSlFCrWHV5/ZdkQZovI7998j6sQopBaJCj6Mtc4Bw8Y
+	 80oJjVNNOdU30AID0bO9irBAr1b8koy8z59cFhyS6lQJAOL1bWy19itjw4/DoJHPhPjim
+	 65iCHIW0cQuXeEZk4Gs1UVXI/eZak0J8ABfwGPSDTRqSqzr/aMXc5u0W9fOTBIZMFysoY
+	 CMwTi9vdgkMLAr8HA4DeOfZHqvKJ7if574ZsUFR2/ULfcG9CJ5dnmUY4NAgmk2YI7lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765433;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=Ksmz5phRNhHSKNcAMn6SJ6hCBdN9UcNFv+OO1OjarA0=;
-	b=bS8erKHLoqF9nyGN74oS7u7vdbCfrnRJVFnUaVhQVfbzx8O2kgaxJOLknHDKMLBGJAJH
-	 pNQ1mvPQseY+SK8LeF/B9l4fzhkMtkkisX57WYsM/AwqcMv/IExpqtr9Vbf2X83mJZT76
-	 B+pujcvE0LD/u5n4Lc8bHj/F6Lrh+OMngHk+52Cg+ygSI26xlv49ttScfUBh9Qhrz2438
-	 LQpxIKhX3QTRSGYvnlviyjZQYyAxTlgBsyp+GBS2wHUs7BsNx1P3vcwPhPBnyz7XJ3YYM
-	 0O2ap65aEbIPuugXOe2+EZpD0o3434afOZ4JUdWOUnEYURo7AvgQKMxuz2mWNR4r9QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765509;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xQAjv4btW/V9f5X59hf45lXMpQKzCSs9dNyXPJT1rFg=;
+	b=cQeEJEAYUbK78VKjk+HBEEnbb+7EevONIwiz8iEpQw9Jbf05KVTsDqakt1/n8a86X8Qf
+	 +rK2vA8dJTkKivWJNqqX+/G3TPoflyzHwkPWHmA+E468nXXr/ue5MhQZ5x6STnBjYohFT
+	 i8VNzCKnigLklQvQ8BwbdmOhQ4QLpevPA2d5+J3aHaAFIy2l7ukFeoirBnxj4LxiMeoib
+	 56WyJDR+BEJSbjkLigTgFFbvYKliwzsGXfB6i7mgPocy7rQl73uZe7BN5oXZkfXUZPssI
+	 ir8HLOAUwBhFrfvzlq8JpvVbXvnsb2Sx95GKguns/mka+2wDbUHo8nKlcLyB/WG5mEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DCEwjo9d;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=JMbDxoA5;
+	arc=none smtp.remote-ip=209.85.167.171
+Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAEB606A33A
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAEB606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5330A606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5330A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DCEwjo9d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796765433;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ksmz5phRNhHSKNcAMn6SJ6hCBdN9UcNFv+OO1OjarA0=;
-	b=DCEwjo9dYSf/mQd9K6ATeDO4oSm2jDq8VlYK3+V07MkUpzYrxpQoRLJHRaGU911Pdy4XFK
-	tncFMYB6a6/iwIjqMTNdYJoj7Z+bJS/JjTwGo9BLXfC0OOPQ+DBkps3B0tt/LB1+zq5itR
-	L2e2XAcMqly6iI81FBM1nbp350KkwL8=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-493-zAfHgOAoMxq8Ovvm2rK22Q-1; Tue,
- 8 Dec 2026 21:30:28 +0000
-X-MC-Unique: zAfHgOAoMxq8Ovvm2rK22Q-1
-X-Mimecast-MFC-AGG-ID: zAfHgOAoMxq8Ovvm2rK22Q_1796765425
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id F1781188CD9A;
-	Tue,  8 Dec 2026 21:30:24 +0000 (UTC)
-Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 2AED47D8;
-	Tue,  8 Dec 2026 21:30:20 +0000 (UTC)
-From: Derek Parker <deparker@redhat.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	mhiramat@kernel.org,
-	oleg@redhat.com,
-	peterz@infradead.org,
-	rostedt@goodmis.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH bpf-next 4/5] selftests/bpf: Test current user SIMD register access
-Date: Tue,  8 Dec 2026 13:29:59 -0800
-Message-ID: <20261208213000.2441599-5-deparker@redhat.com>
-In-Reply-To: <20261208213000.2441599-1-deparker@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=JMbDxoA5
+Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-4d198f1a591so215354b6e.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:31:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796765507; x=1797370307; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xQAjv4btW/V9f5X59hf45lXMpQKzCSs9dNyXPJT1rFg=;
+        b=JMbDxoA5VY/ueRUTP9hWSDQyo4MNV+YWJKjGQ9fMdIcFVTK+Hihx/niZQQQHae216K
+         EtoUhYicxX81ZAp8pdsyiPGWZkyy5lB86KXV1XlZRbAP16eFdiU++3RvtRYgeBntBiXY
+         9aZTkrpkP0eyTOMWmG+dl76PeyHZjnO4z3nAU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796765507; x=1797370307;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xQAjv4btW/V9f5X59hf45lXMpQKzCSs9dNyXPJT1rFg=;
+        b=lpC7goflKmUrBE2LLP1dY9/MvkjVV7VNuCGKcO2eB0CL7yUHsoJDLAEr9TC8sfdaBc
+         Q7NEUjm5FEqucwByQ9SU/v1TgnZJMYuqtVe/OUCgukhOkMyVYrQ6IvBn0oqj7wXaG/ik
+         blUyZAZZEo6XLtiYAGEwuaJuZgRjq8ZaSwdt63ANGK3gzF7ZGyNYoA0jw6QB4Ef0Sdmf
+         drfbWsljv2jvhAs0dYa193qu/kmJnJeKlQMMNRKBpyOw4ED70F6iwkgIp0tDY/JY1i4h
+         6ZoQtERNmNaXvFJHmLjGpzszBOS6znhrJpEDypBcmpJcptS8xsInWV6h968GE2BaRSCR
+         BbDw==
+X-Forwarded-Encrypted: i=1; AL+hErEjSnqi8mrQnzjXFAr400WrR1mAn8JfVew1HkH/xs8d2rKKb2dvSSxcEilWh9AUTvkqVNizLg+hqo14tzQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pQnh08GGNuZNK6rS5/BVIawGMADwsA14oxOxAjlMQoeec1KO9
+	Wt05gpAQb+FtB1mc0IEmg/UE427ysZpG4VERieO0aEo52HBr3VLV7G2rMoXTNibJvK8=
+X-Gm-Gg: AZFdTZcBi+YZ8s27wkZvsw1tUYedzn0PRIbAmFyhNGHguE+d9hpnwsP4SFPE4selfTg
+	fuIwyRE7yI0VxNF/RAeUS9Ko8KHI/W30T8T933Lk9Alfag0GVxjUT8SibLPwrF8BnzkI0JLrSC5
+	OsFALPs9ie7Z3OJ/s2TwxICcXTX/kpGtsAwZb5yaQw5vPuZF4dGLZbn0CRLptWEvaxcWW8J3sg7
+	gBLYSxwmMPIMDFFfZvdelUUrppnkpLFJz4j3N7xVz6+ElMAVk/UzdDl8BmgLci3xKHfhr3oGWkH
+	/GZJZF+nJmdPziGZbZ6lb4xC9AAsuTIcNvPxujWHQUoGH1W1CnFlxHfTpSOdaENVx5a9ix1wQHf
+	+tqaYNqYtA4NP0LFksKL6Ejq6Hi42b/lCWxZu5BrBp8Pw8dNyvLDfWrKnMvCQU4zl1yXGXhZktA
+	nBa0CZ82yFAhuiMkm0qEo+ZXCC7Gqx9clf0B17LDiGsoti9GeL+5/joxBT022svsEAVaparS/XV
+	u2CbxN6IMQIU1SAWGCh8RneHeVZ3sRLpc4UGx2mGWVWkpKwShar+rSDyKCvjOKPvuKAXHgOntQl
+	pmPyEOr13t9A9zF8+jXnM4elkvefrVMbYyrc
+X-Received: by 2002:a05:6808:3c47:b0:574:6f37:6727 with SMTP id 5614622812f47-57f93b4bcd0mr666627b6e.3.1796765507025;
+        Tue, 08 Dec 2026 13:31:47 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960542desm257143b6e.9.2026.12.08.13.31.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 13:31:46 -0800 (PST)
+Message-ID: <555db0a4-16db-49b1-a1c7-389aa1d73686@linuxfoundation.org>
+Date: Tue, 8 Dec 2026 14:31:44 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,315 +89,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] usbip: vhci_hcd: time out unanswered unlink requests
+To: Hongyu Xie <xiehongyu1@kylinos.cn>, shuah@kernel.org,
+ valentina.manea.m@gmail.com, gregkh@linuxfoundation.org
+Cc: i@zenithal.me, bgmerrell@novell.com, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+b6f11035e572f08bc20f@syzkaller.appspotmail.com,
+ syzbot+a7edecbf389d11a369d4@syzkaller.appspotmail.com,
+ syzbot+bfa320b67fcbe2583c6f@syzkaller.appspotmail.com,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <179618252653.6035.16935625331395123264@kylinos.cn>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <179618252653.6035.16935625331395123264@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Check all eight SysV floating-point argument registers at uprobe entry
-and XMM0 at return. A scalar parameter leaves the upper half of XMM
-undefined, so load a known 128-bit value into XMM15 for the full-width
-read. Check that a bad width and an out-of-range register give -EINVAL.
+On 12/1/26 20:35, Hongyu Xie wrote:
+> When the TCP connection stays open, vhci_urb_dequeue() queues a
+> CMD_UNLINK PDU and waits for the peer to send RET_UNLINK (or
+> RET_SUBMIT) before giving the URB back.  If the peer stops replying,
+> usb_kill_urb() hangs forever.  When that happens in hub_event() or
+> hub_port_init(), the hub holds address0_mutex and device locks,
+> wedging the rest of the USB stack (second attach, usbfs, udev).
 
-Test destination bounds separately in the verifier. Accept an uninitialized
-buffer or a read into a larger buffer. Reject writes past the stack or a
-map value, and reject calls from a tc program.
+Is peer usbip host in this case? The device needs to be detahced
+from the client before another attach is possible.
 
-Signed-off-by: Derek Parker <deparker@redhat.com>
----
- .../bpf/prog_tests/uprobe_user_simd.c         | 105 ++++++++++++++++++
- .../selftests/bpf/prog_tests/verifier.c       |   2 +
- .../selftests/bpf/progs/uprobe_user_simd.c    |  53 +++++++++
- .../selftests/bpf/progs/verifier_user_simd.c  |  90 +++++++++++++++
- 4 files changed, 250 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_user_simd.c
- create mode 100644 tools/testing/selftests/bpf/progs/uprobe_user_simd.c
- create mode 100644 tools/testing/selftests/bpf/progs/verifier_user_simd.c
+Can you describe the problem in your own words and why this needs
+fixing keeping usbip use-cases in mind, especially when you are
+proposing substantial changes and now you are up to v4.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_user_simd.c b/tools/testing/selftests/bpf/prog_tests/uprobe_user_simd.c
-new file mode 100644
-index 0000000..9d7b8ad
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/uprobe_user_simd.c
-@@ -0,0 +1,105 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <errno.h>
-+#include <test_progs.h>
-+#include "uprobe_user_simd.skel.h"
-+
-+#ifdef __x86_64__
-+/* All eight floating-point argument registers, XMM0-XMM7. */
-+static noinline double trigger_fp8(double a, double b, double c, double d,
-+				   double e, double f, double g, double h)
-+{
-+	asm volatile ("");
-+	return a + b + c + d + e + f + g + h;
-+}
-+
-+void trigger_xmm15(void);
-+void trigger_xmm15_probe(void);
-+
-+/*
-+ * Load a known 128-bit pattern into XMM15, the highest register the x86-64
-+ * implementation exposes, and provide a probe point where it is live.
-+ */
-+asm(".pushsection .rodata\n"
-+	".balign 16\n"
-+	".Lxmm15_pattern:\n"
-+	".quad 0x0123456789abcdef, 0xfedcba9876543210\n"
-+	".popsection\n"
-+	".pushsection .text\n"
-+	".globl trigger_xmm15\n"
-+	".hidden trigger_xmm15\n"
-+	".type trigger_xmm15,@function\n"
-+	"trigger_xmm15:\n"
-+	"movdqu .Lxmm15_pattern(%rip), %xmm15\n"
-+	".globl trigger_xmm15_probe\n"
-+	".hidden trigger_xmm15_probe\n"
-+	".type trigger_xmm15_probe,@function\n"
-+	"trigger_xmm15_probe:\n"
-+	"ret\n"
-+	".size trigger_xmm15_probe, .-trigger_xmm15_probe\n"
-+	".size trigger_xmm15, .-trigger_xmm15\n"
-+	".popsection\n");
-+
-+static __u64 as_u64(double d)
-+{
-+	union { double d; __u64 u; } v = { .d = d };
-+
-+	return v.u;
-+}
-+#endif
-+
-+void test_uprobe_user_simd(void)
-+{
-+#ifdef __x86_64__
-+	static const double in[] = { 1, 2, 4, 8, 16, 32, 64, 128 };
-+	struct uprobe_user_simd *skel;
-+	ssize_t off;
-+	double sum;
-+	int i;
-+
-+	skel = uprobe_user_simd__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+
-+	off = get_uprobe_offset(&trigger_fp8);
-+	if (!ASSERT_GE(off, 0, "offset"))
-+		goto cleanup;
-+	skel->links.handle_entry8 = bpf_program__attach_uprobe(skel->progs.handle_entry8,
-+				false, getpid(), "/proc/self/exe", off);
-+	if (!ASSERT_OK_PTR(skel->links.handle_entry8, "attach_entry"))
-+		goto cleanup;
-+	skel->links.handle_ret = bpf_program__attach_uprobe(skel->progs.handle_ret,
-+				true, getpid(), "/proc/self/exe", off);
-+	if (!ASSERT_OK_PTR(skel->links.handle_ret, "attach_ret"))
-+		goto cleanup;
-+
-+	sum = trigger_fp8(in[0], in[1], in[2], in[3], in[4], in[5], in[6], in[7]);
-+	ASSERT_EQ(as_u64(sum), as_u64(255.0), "sum");
-+	ASSERT_EQ(skel->bss->ret_rc, 8, "ret_rc");
-+	ASSERT_EQ(skel->bss->ret0, as_u64(sum), "return_value");
-+	for (i = 0; i < ARRAY_SIZE(in); i++) {
-+		char name[32];
-+
-+		snprintf(name, sizeof(name), "xmm%d", i);
-+		ASSERT_EQ(skel->bss->args8[i], as_u64(in[i]), name);
-+	}
-+	ASSERT_EQ(skel->bss->bad_size_rc, -EINVAL, "bad_size");
-+	ASSERT_EQ(skel->bss->bad_regno_rc, -EINVAL, "bad_regno");
-+
-+	off = get_uprobe_offset(&trigger_xmm15_probe);
-+	if (!ASSERT_GE(off, 0, "xmm15_offset"))
-+		goto cleanup;
-+	skel->links.handle_xmm15 = bpf_program__attach_uprobe(skel->progs.handle_xmm15,
-+				false, getpid(), "/proc/self/exe", off);
-+	if (!ASSERT_OK_PTR(skel->links.handle_xmm15, "attach_xmm15"))
-+		goto cleanup;
-+	trigger_xmm15();
-+	ASSERT_EQ(skel->bss->xmm15_rc, 16, "xmm15_rc");
-+	ASSERT_EQ(skel->bss->xmm15[0], 0x0123456789abcdefULL, "xmm15_low");
-+	ASSERT_EQ(skel->bss->xmm15[1], 0xfedcba9876543210ULL, "xmm15_high");
-+
-+cleanup:
-+	uprobe_user_simd__destroy(skel);
-+#else
-+	test__skip();
-+#endif
-+}
-diff --git a/tools/testing/selftests/bpf/prog_tests/verifier.c b/tools/testing/selftests/bpf/prog_tests/verifier.c
-index 816ab3c..9125c58 100644
---- a/tools/testing/selftests/bpf/prog_tests/verifier.c
-+++ b/tools/testing/selftests/bpf/prog_tests/verifier.c
-@@ -156,6 +156,7 @@
- #include "verifier_unwind.skel.h"
- #include "verifier_unpriv_perf.skel.h"
- #include "verifier_uprobe_write_ctx.skel.h"
-+#include "verifier_user_simd.skel.h"
- #include "verifier_value_adj_spill.skel.h"
- #include "verifier_value.skel.h"
- #include "verifier_value_illegal_alu.skel.h"
-@@ -384,6 +385,7 @@ void test_verifier_unpriv(void)               { RUN(verifier_unpriv); }
- void test_verifier_unwind(void)               { RUN(verifier_unwind); }
- void test_verifier_unpriv_perf(void)          { RUN(verifier_unpriv_perf); }
- void test_verifier_uprobe_write_ctx(void)     { RUN(verifier_uprobe_write_ctx); }
-+void test_verifier_user_simd(void)            { RUN(verifier_user_simd); }
- void test_verifier_value_adj_spill(void)      { RUN(verifier_value_adj_spill); }
- void test_verifier_value(void)                { RUN(verifier_value); }
- void test_verifier_value_illegal_alu(void)    { RUN(verifier_value_illegal_alu); }
-diff --git a/tools/testing/selftests/bpf/progs/uprobe_user_simd.c b/tools/testing/selftests/bpf/progs/uprobe_user_simd.c
-new file mode 100644
-index 0000000..c1bf2b8
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/uprobe_user_simd.c
-@@ -0,0 +1,53 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include <errno.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+/* Allow this object to load on kernels without the kfunc. */
-+extern int bpf_get_user_simd_reg(void *dst, __u32 dst__sz, __u32 regno) __weak __ksym;
-+
-+static __always_inline int get_simd_reg(void *dst, __u32 len, __u32 regno)
-+{
-+	if (!bpf_ksym_exists(bpf_get_user_simd_reg))
-+		return -EOPNOTSUPP;
-+	return bpf_get_user_simd_reg(dst, len, regno);
-+}
-+
-+__u64 ret0 = 0;
-+int ret_rc = 0;
-+
-+SEC("uretprobe")
-+int BPF_URETPROBE(handle_ret)
-+{
-+	ret_rc = get_simd_reg(&ret0, sizeof(ret0), 0);
-+	return 0;
-+}
-+
-+__u64 args8[8] = {};
-+int bad_size_rc;
-+int bad_regno_rc;
-+__u64 xmm15[2] = {};
-+int xmm15_rc = 0;
-+
-+SEC("uprobe")
-+int BPF_UPROBE(handle_entry8)
-+{
-+	__u64 buf;
-+	int i;
-+
-+	for (i = 0; i < 8; i++)
-+		get_simd_reg(&args8[i], sizeof(args8[i]), i);
-+	bad_size_rc = get_simd_reg(&buf, 4, 0);
-+	bad_regno_rc = get_simd_reg(&buf, sizeof(buf), 16);
-+	return 0;
-+}
-+
-+SEC("uprobe")
-+int BPF_UPROBE(handle_xmm15)
-+{
-+	xmm15_rc = get_simd_reg(xmm15, sizeof(xmm15), 15);
-+	return 0;
-+}
-diff --git a/tools/testing/selftests/bpf/progs/verifier_user_simd.c b/tools/testing/selftests/bpf/progs/verifier_user_simd.c
-new file mode 100644
-index 0000000..d10c664
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/verifier_user_simd.c
-@@ -0,0 +1,90 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_misc.h"
-+
-+extern int bpf_get_user_simd_reg(void *dst, __u32 dst__sz, __u32 regno) __ksym;
-+
-+SEC("uprobe")
-+__description("bpf_get_user_simd_reg: 16-byte read into 16-byte buffer")
-+__success
-+int user_simd_ok16(void *ctx)
-+{
-+	__u64 v[2] = {};
-+
-+	bpf_get_user_simd_reg(&v[0], sizeof(v), 0);
-+	return 0;
-+}
-+
-+SEC("uprobe")
-+__description("bpf_get_user_simd_reg: 8-byte read into the prefix of a 16-byte buffer")
-+__success
-+int user_simd_prefix(void *ctx)
-+{
-+	__u64 v[2] = {};
-+
-+	/* dst__sz names only the part of the buffer that is written */
-+	bpf_get_user_simd_reg(&v[0], 8, 0);
-+	return 0;
-+}
-+
-+SEC("uprobe")
-+__description("bpf_get_user_simd_reg: destination need not be initialized")
-+__success
-+int user_simd_uninit(void *ctx)
-+{
-+	__u64 v;
-+
-+	/* dst is declared __uninit: an output-only buffer */
-+	bpf_get_user_simd_reg(&v, sizeof(v), 0);
-+	return 0;
-+}
-+
-+SEC("uprobe")
-+__description("bpf_get_user_simd_reg: dst__sz past the end of the stack is rejected")
-+__failure __msg("R1 and R2 memory, len pair leads to invalid memory access")
-+int user_simd_overflow(void *ctx)
-+{
-+	__u64 v = 0;
-+
-+	/* claims 16 bytes from the top 8 bytes of the stack frame */
-+	bpf_get_user_simd_reg(&v, 16, 0);
-+	return 0;
-+}
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} map_8b SEC(".maps");
-+
-+SEC("uprobe")
-+__description("bpf_get_user_simd_reg: dst__sz larger than a map value is rejected")
-+__failure __msg("invalid access to map value, value_size=8 off=0 size=16")
-+int user_simd_map_overflow(void *ctx)
-+{
-+	__u32 key = 0;
-+	__u64 *v;
-+
-+	v = bpf_map_lookup_elem(&map_8b, &key);
-+	if (!v)
-+		return 0;
-+
-+	/* the verifier knows the exact size of a map value */
-+	bpf_get_user_simd_reg(v, 16, 0);
-+	return 0;
-+}
-+
-+SEC("tc")
-+__description("bpf_get_user_simd_reg: not available to non-kprobe program types")
-+__failure __msg("calling kernel function bpf_get_user_simd_reg is not allowed")
-+int user_simd_wrong_prog_type(void *ctx)
-+{
-+	__u64 v = 0;
-+
-+	bpf_get_user_simd_reg(&v, sizeof(v), 0);
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
--- 
-2.56.1
+thanks,
+-- Shuah
+
 
