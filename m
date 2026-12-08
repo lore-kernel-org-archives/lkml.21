@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694458;
-	b=RUKrh2siyWYLxsJafZ0U1keReCYfnYaxkH+UBXn3NjHNQKVy1uNorQPCXZ+jveZnEox9
-	 QSB4AHpI+gu3QC95/2EGaVdU0wVDCkvFeZRdEOyi606C+nzU5qxoLBA9S2FZ9DfM2og9m
-	 X07eknVNBzUIhOqQZE14xCXezlXYcqLifaEDanzCGS9CsQIUbnafpZf3Ku0G95o7/GhFu
-	 BBBpamXtwNtIPy1uxNvV1bqBNfscyyFvLsJXPo4Xm1lEKT8RigbKKLVDWr8wPB691xr/G
-	 r0j9rpf4APIl/T6B1bdEy9UfL2TvmdwMwyl1ybe7UQydTgXfLP6uDRmyeZad7T/wMYA==
+	t=1796694544;
+	b=XPSZeLTDy/hdErLXjubNa6bdhcM05TTAaqxXZ5FOUICRHsQqc6mbXL18UHwhZoTVB5ve
+	 dcHaamb6DCctsasZ3LuETnKPU/IxRsFOID4jVn4cF2TyG/qONeKSQfOiQ650uo/gcz63t
+	 TnXTSaXQxxpDE2XHfg8yZ7TNftdpNiAnRIJYRhYbBgKHF1LC7ru1iDu/UJ1vOlsctWHY9
+	 5FNxzh+RhvuyrWEoTfxQwOW8ZFcCUmUqaOo1PwknY3uY2UuOq/2Ap/xc3N14V70M0+0VS
+	 WJwkhq5/yxCScOxR1hHkmK8IBLYrh0GypjO14bm6wD2QU/bIt92orqi3/WHhlXipBWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694458;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1GvKnE1N3yU029w0u9/Ylpj6/4oNb+jtxBb3SvZaCag=;
-	b=fdeSMo0NwHiLNDKi+CEqMa3aS1SJqg9zSXXgx3QijlkXcZTNJYNthUxSyc5Bm9JHRhnw
-	 nRmWK+4rQQ9KZ60B88Bv6iY+/jvr86ZXGNWypDk30soqWE89ZxBBBf9u85EzWoMsVv6oi
-	 hlP4bG44uyWSGTdhBJr0h/IgK286zQivNbXteypMaKbp1rGl7Zxwc/4UnV/jYTAy7ZkzD
-	 rDn8gPSIivehzddW318zJ5Stsw8IyG5OnloxHk92GXSkvqP1W29JdI5Uj66gv+0memYym
-	 CX3fLdj8rIxdUPWcRNY5lLRwi7v22nsxbXEYG5+P86SpK16D+OErcnq0MWBCt4Cuezw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694544;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=FUrvd67B70NFP8/+7Qb1CIO2G2YfFIq5W8HqUprb1+Y=;
+	b=bP/LRj/vVT3RHM9WvgDpFAjrGXf2ZuTQm1XNmbtnrxBcGcwoXxu+PThpHK0YA/fj98gB
+	 zDiMQemX58lZ0OGuzTbabRPPVFg0vfzNyO92vQ3sBhtve9Ro6ZYCCihykFJZm1zEWGJgz
+	 HJoZe77vkbzkB1rtUCcrEnI/QjK4vq/tTtswX1XHxc9MHWLImI5StoPgozQQzAjPCgaFt
+	 laXOhIV6+Qaftuy0dvMJh98P5Rl9eYP8/9xVEPQ4f1xThZD0OY6vsKgFs9S5s/n+sXPe9
+	 xltSy/8wEOjXXU7eELkzaZJnIYoSF/nVtWFeQ1zdK/ZysG54qM/Sa+j+REDP0CrRPcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsb2kx4j;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=k62XiwzY;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E4D606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E4D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E68A606A32F;
+	Tue,  8 Dec 2026 01:49:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E68A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsb2kx4j
-Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b542ebfbf1so934414a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:47:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796694458; x=1797299258; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1GvKnE1N3yU029w0u9/Ylpj6/4oNb+jtxBb3SvZaCag=;
-        b=gsb2kx4j5wgzdqZkUVz2l1bk93uiZf9875Cf1PA+3MSjZdBdWRun9WaOU7wPY/Quix
-         t15CoI48V+adBC0yqYiHDG3qRu33PrQL4SLI77jkp9V9r1VsaTXEMm911n1zi76PiA0W
-         QyxAfakGhAeS2nPmmwu3wbTxda9bjXeDleGm5QfIVeZy+adB7RDk9KkRpDlsXct41vO5
-         rB5j0bgPxZ4k7FdPkKk/1pPh5Rno4nAieUOSFxTpi7zIK2yVnRSJ9Fe0Hxd8vL3KZXDp
-         TSY9ikEUvw3BCWbDolNI66ivKlZnzHKZEw6VWWJYMeIZqcW8jRPn+cRLE4eib+b4dNWd
-         Zm9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796694458; x=1797299258;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1GvKnE1N3yU029w0u9/Ylpj6/4oNb+jtxBb3SvZaCag=;
-        b=Acp88cDLa+mlYHRRzTRaEKTPXd7A0CeP/AkPAoUovtoK27j5zE7fREW6hOlTtJEBEO
-         SCrz4OwlDivlBLROjH5XuicZqJo4lJFzuAX0L11My6aJesPfgSY6ukhJEhGNfLkbqQ3P
-         relN2lKnktMrQ2FrKaClO3u2uFzVC5s+ciwYDbvi1sxjSJkkcuVihsMAR5NLz6/wNfqd
-         UanNIoVvZFyd3T6WPCUuZQURi9321sFSLQadP+OCGe0FIod56oNrIaiMbUV4y7QEOUuV
-         7Trpml+zLEMOo6dQ+KzPy53sefn1essicsaE0D8KPLyDA375MAjEcD1aO9Z0QS86q08v
-         2msQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8OrO9hHl7EU6YtblMtwOHa4bQPYl1sNt7XTr+wTmmNp8/o0CYAipXzHRBx6VE03V4W02WBiAau6yUB64=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEB1HZnd6gb+89VT3Mujg7EARGxAfHwFvz1bq3WYWeYNq/vbbOt
-	PTbDgJOjk6dZh8zP790ka2qEG6mG12EJvJdy/iRWJrdicCpfVfkficuX
-X-Gm-Gg: AZFdTZeuvIbtGrRPm+8NHBofQW/QB+uxqWWdz43vvXxXVU9eHAmv1MejSzeiZSdiOfJ
-	rXfE+xTzoScV0j+Jb429O/XjRstGZzJaX3QPAQXxpxs7Nt6ouZeHrYa6ilODoO086jDmz2Nsn1r
-	QJElaLnFhVcsa3qSR1a7e7U09LrV21cHz+Zh0f4XIei9O5FUYzypwuyxT9Dc03MYmHEC0xxIFaq
-	jhlky/N/RfFM4otP9cDpGNEiKUm1erFwdIl3HtEU7IA/JNgkdYI8V18eu31JfCKR+xSaezpUotr
-	YJ08VvPw2kIz6HvFrEAH0igCGwcc5H9uqGjcVlnxAmVFgaiXfqf7WdtF9oLYHP8AZ/qRHrg8NCT
-	NWSV0btmRXUm+Zu/m7bCcQ0mLMg+w74S6xsTbt+s2LH4oqsf89puM5zY07pe+YyJbgIX9nGoVzd
-	51vB95O3V+Ysf6B8pz4bymdsDGlDmpO3SODXJ1LF5rNfi/qH77OzT812vFkGYIIyUeU8GfTVJB2
-	K/ettZkNo78Wer5ViyMxr7wen3T0s+BwbaOKYu00EUPDe7fCqMKM6ig8nlIuiUE4N/qqL/1Pnxy
-	/4jcj1YkiPWGdCuOtmYOCHYD1mg28eLsvqPD/A==
-X-Received: by 2002:a17:90b:1d50:b0:3b5:c68f:3325 with SMTP id 98e67ed59e1d1-3b5e064d953mr11439779a91.61.1796694457595;
-        Mon, 07 Dec 2026 17:47:37 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bcfca72sm1575499a91.4.2026.12.07.17.47.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:47:37 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: shaggy@kernel.org
-Cc: eadavis@qq.com,
-	kees@kernel.org,
-	koike@igalia.com,
-	jfs-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	krystianmkaniewski@gmail.com,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	syzbot+c732e285f8fc38d15916@syzkaller.appspotmail.com
-Subject: [PATCH v2] jfs: fix use-after-free in write_special_inodes
-Date: Tue,  8 Dec 2026 09:46:54 +0800
-Message-Id: <20261208014654.1325159-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20260701024009.13822-1-l1za0.sec@gmail.com>
-References: <20260701024009.13822-1-l1za0.sec@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=k62XiwzY
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796694540; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=FUrvd67B70NFP8/+7Qb1CIO2G2YfFIq5W8HqUprb1+Y=;
+	b=k62XiwzYtRU6ikSWdbujrytomIAeL5HPBsjPdbUQuWIfOHXY5c7/0Yk0ETkYb5gp20cEtG+4fRH3rm/mC4LR3Ts7cE/OqT/Hf5ZDKL1+FG3XkYDkWobNHYKuYfifCzt7xHHDd68TZzShVKu0JhByqpud8Y0thkiZkC48icyuHL4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGe-0Kn_1796694535;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGe-0Kn_1796694535 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 09:48:57 +0800
+Date: Tue, 8 Dec 2026 09:48:55 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Cenk Yilmaz <cenk@deepfinresearch.com>,
+	Zhang Peng <zippermonkey@icloud.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
+	Sasha Levin <sasha.levin@oracle.com>,
+	Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>,
+	Hugh Dickins <hughd@google.com>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] mm/rmap: don't defer TLB flushes when unmapping
+ lazyfree folios
+Message-ID: <axdiBzPmIHfhV2bb@U-V2QX163P-2032.local>
+References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
+ <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
+ <axYoKCwjbuCTFRfP@U-V2QX163P-2032.local>
+ <9a405012-8bd5-40b8-9c89-db0d2decaf5f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,59 +93,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9a405012-8bd5-40b8-9c89-db0d2decaf5f@kernel.org>
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+On Mon, Dec 07, 2026 at 10:11:45AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/7/26 04:29, YinFengwei wrote:
+> > On Tue, Dec 01, 2026 at 05:25:05PM +0100, David Hildenbrand (Arm) wrote:
+> >> When reclaim discards a lazyfree folio, it clears the PTE but delays the
+> >> TLB flush. Until flushed, mapping a new folio into the now-none PTE
+> >> can leave some CPUs still reading from the old folio while others
+> >> already write to the new folio.
+> >>
+> >> This is hard to trigger in practice and would mostly look like a weird
+> >> use-after-free bug in an allocator that uses MADV_FREE, but it can be
+> >> reproduced reliably with three threads pinned to different CPUs:
+> >>
+> >> (1) Thread A populates the pages, MADV_FREE's them and then
+> >>     MADV_PAGEOUT's them.
+> >> (2) Thread B reads all pages to keep TLB entries cached and verifies the
+> >>     content of pages published by thread C.
+> >> (3) Thread C waits until mincore() indicates that a page is no longer
+> >>     present, writes a new value to it, and publishes it to thread B.
+> >>
+> >> Thread B can then read the old value after the new folio was mapped and
+> >> the content updated.
+> >>
+> >> One way to handle it would be adding conditional flushes to
+> >> do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY and
+> >> UFFDIO_MOVE ... essentially anywhere we install new anonymous folios,
+> >> which would mean that these places flush quite frequently on concurrent
+> >> reclaim.
+> >>
+> >> To perform targeted flushes, we'd have to keep some PTE markers behind,
+> >> which is also rather nasty and not an easy fix.
+> >>
+> >> So let's not defer the TLB flush for lazyfree folios, which includes
+> >> folios in VM_DROPPABLE mappings.
+> >>
+> >> To avoid flushing if the folio was redirtied or has additional
+> >> references, perform all non-deferred TLB flushes only once we know that
+> >> we won't restore the PTEs, right before removing the rmap.
+> >>
+> >> The downside is that we no longer batch TLB flushes when discarding
+> >> lazyfree folios, which harms performance, but is the right thing to do
+> >> for now.
+> >>
+> >> Fixes: 854e9ed09ded ("mm: support madvise(MADV_FREE)")
+> >> Cc: stable@vger.kernel.org
+> >> Acked-by: Zi Yan <ziy@nvidia.com>
+> >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> >> ---
+> >>  mm/rmap.c | 14 ++++++++++++--
+> >>  1 file changed, 12 insertions(+), 2 deletions(-)
+> >>
+> >> diff --git a/mm/rmap.c b/mm/rmap.c
+> >> index 038435994b99a..7459722d22d9f 100644
+> >> --- a/mm/rmap.c
+> >> +++ b/mm/rmap.c
+> >> @@ -2218,6 +2218,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+> >>  	struct mmu_notifier_range range;
+> >>  	enum ttu_flags flags = (enum ttu_flags)(long)arg;
+> >>  	unsigned long nr_pages = 1, end_addr;
+> >> +	bool flush;
+> >>  	unsigned long pfn;
+> >>  	int ptes = 0;
+> >>  
+> >> @@ -2243,6 +2244,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+> >>  
+> >>  	while (page_vma_mapped_walk(&pvmw)) {
+> >>  		nr_pages = 1;
+> >> +		flush = false;
+> >>  
+> >>  		/*
+> >>  		 * If the folio is in an mlock()d vma, we must not swap it out.
+> >> @@ -2329,11 +2331,17 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+> >>  			 * architecture must guarantee that a clear->dirty
+> >>  			 * transition on a cached TLB entry is written through
+> >>  			 * and traps if the PTE is unmapped.
+> >> +			 *
+> >> +			 * If we don't defer the flush, we flush only once we
+> >> +			 * know that we won't restore the PTEs below. We never
+> >> +			 * defer the flush for lazyfree folios: if we discard
+> >> +			 * them, the PTE will be none, and a page fault could
+> >> +			 * map a new folio while stale TLB entries still exist.
+> >>  			 */
+> >> -			if (should_defer_flush(mm, flags))
+> >> +			if (!folio_test_lazyfree(folio) && should_defer_flush(mm, flags))
+> >>  				set_tlb_ubc_flush_pending(mm, pteval, address, end_addr);
+> >>  			else
+> >> -				flush_tlb_range(vma, address, end_addr);
+> >> +				flush = true;
+> >>  			if (pte_dirty(pteval))
+> >>  				folio_mark_dirty(folio);
+> > Dumb question:
+> > For the arch which doesn't support ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH, coud
+> > we delay tlb flush after the pte_dirty() check?
+> > 
+> > My understanding is that the ditry state of folio could be lost if other CPU
+> > ditry the clean folio through stale TLB entry after the pte_ditry() check but
+> > before the TLB flush.
+> 
+> Note that pte_dirty() operates on the pteval we already obtained through
+> get_and_clear_ptes().
+> 
+> So the order doesn't matter.
+> 
+> The important part is that get_and_clear_ptes() makes sure that that dirty bit
+> cannot get lost and that we flush before folio_remove_rmap_ptes() while holding
+> the PTL.
+Yes. Before folio_remove_rmap_ptes with PTL is key. Thanks a lot for
+detail explaination.
 
-A KASAN: slab-use-after-free Read in write_special_inodes is found
-by a modified Syzkaller-based kernel fuzzing tool that we developed.
+Regards
+Yin, Fengwei
 
-This issue is caused by a race condition between
-fs/jfs/jfs_logmgr.c:jfs_flush_journal() and
-fs/jfs/super.c:jfs_put_super(). In jfs_flush_journal(),
-write_special_inodes() iterates over and reads each jfs_sb_info
-object in log->sb_list. At the same time, if another thread
-removes the corresponding sbi from the log->sb_list and frees it,
-then write_special_inodes() might access a freed sbi and trigger
-a use-after-free read, since it may already hold a pointer to sbi
-before it is removed from the list.
-
-To fix this vulnerability, use LOG_LOCK()/LOG_UNLOCK() to protect
-each write_special_inodes() call in jfs_flush_journal().
-
-Reported-by: syzbot+c732e285f8fc38d15916@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c732e285f8fc38d15916
-Tested-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
- fs/jfs/jfs_logmgr.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/fs/jfs/jfs_logmgr.c b/fs/jfs/jfs_logmgr.c
-index 306165e61438..ccf19737b602 100644
---- a/fs/jfs/jfs_logmgr.c
-+++ b/fs/jfs/jfs_logmgr.c
-@@ -1567,7 +1567,9 @@ void jfs_flush_journal(struct jfs_log *log, int wait)
- 	if (wait < 2)
- 		return;
- 
-+	LOG_LOCK(log);
- 	write_special_inodes(log, filemap_fdatawrite);
-+	LOG_UNLOCK(log);
- 
- 	/*
- 	 * If there was recent activity, we may need to wait
-@@ -1576,7 +1578,9 @@ void jfs_flush_journal(struct jfs_log *log, int wait)
- 	if ((!list_empty(&log->cqueue)) || !list_empty(&log->synclist)) {
- 		for (i = 0; i < 200; i++) {	/* Too much? */
- 			msleep(250);
-+			LOG_LOCK(log);
- 			write_special_inodes(log, filemap_fdatawrite);
-+			LOG_UNLOCK(log);
- 			if (list_empty(&log->cqueue) &&
- 			    list_empty(&log->synclist))
- 				break;
-
-base-commit: f1a5e78a55ebf2b05777fd5eb738038ddae609d6
--- 
-2.30.2
+> 
+> As long as we flush before the folio_remove_rmap_ptes() under page table lock,
+> writeback code will spot the folio is mapped and try walking the page tables to
+> rw-protect.
+> 
+> -- 
+> Cheers,
+> 
+> David
