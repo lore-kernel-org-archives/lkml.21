@@ -1,44 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691026;
-	b=J2ui7fj150aHvuMQ8d5uERFY1IBXbdJMLgZMifcK/lqyXFtLSwWRfY5GZHv86ZGlVk5W
-	 vGlvtSF0UfK3lUoePtrUzMshjLW7DZArj6AN9bPQjXtWPKEdog0oNrzg1+xuGofNhSBmk
-	 2TPBK0HN4x/uWoYfy9HWm47wpzd1tKC/Pbe6bhe9mPYwJSM23lemKIJSPxJPbnI5zqFol
-	 AtTaaJYbkrnDCq72r5of2BI1jdwftUgAayT/p5TG+Mt+I4Y6LxcgO4dxO3why9ncpRd7i
-	 tZ7O9q8/MF4zd4BQzgG4bOxiC8vEXto3z413Vq6fD8C7g07oESt1gcF+MgnQhyTMPNQ==
+	t=1796691099;
+	b=q4XVWTp1/wWJaD3UIStmB3GkIp5iEmJ2SbNt1f0VZuG80Ur++ogyj6Gnt9OGkMA4jrKg
+	 xMbQtgwOkQELZQ5Aoz3HpjXuF+cDbp7jfTEc+zaHzCbBAtA+0Ai7pTFNmAL6vGkoLGIhc
+	 V/Jl1wc6a3tbo8G4pzyckWk3Yl3TrAGQrcp3cRvek22yq8+WSPma196+bpYLYld0VMpab
+	 naDOdMiNgPDOjfCCRCoF7uubX/BN3OoTuSQkndwaH0uS/cdLuyMDNzkWiqdbn4BBltUV0
+	 eUi5cGqSTM9M7CRqVN8FWx3RfhLI3YuW2HdkZomZhh/SPPip9CY0O62S7aEPSPH4oUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691026;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=vbxoSb2y/VSZEnfKRDJoM5h9pQU43K0x+a/Ebtn/i3A=;
-	b=GkM3oQLBaHqE7iRBkJFEmq5P0+nGSHgeb3vunzp/VpUaZdWCodeaLwWb0zykAH3maLQV
-	 xIR0On8xdl2SwtFFs0LrPEqdk2rK6tuHsuYdmHGGqDgAnMde7/NjON/pYNAPTiXRZP22Y
-	 yf/Ab8J2bw8J5N3NKZDqTArRT1bdHSU5TOCIW5dHt84ox6pkp5sMU5eNKvGEMzNhE2OtF
-	 Wii9KfeK9sKadSJhSOE2BifMjrQWQ6bhqWHGWGmjoNMf17pcjTDv1Zh3fJmQrnT6atb4Z
-	 6143O4NX3TuBJiEukMEjAptLy/yuqv8wtdoHfb4vyOMrtimtfyrPKVyVlnPzt7mZPmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691099;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
+	b=MIxSFGo/7xJ2O+npgL0EA5lqq/jhgw/dphwRAxxYk/dbD+s5YD9GSkpQ2yevyVYG6zgZ
+	 xcohOUlmCcIHElVhvqLq1nIEzaAfv+PNQTIqtHyJfX2hhCaoufVsnVrN+c4/ovMaBuE3L
+	 tEqbg8kf+u0EW4oQnxvoiRIfDvT3o2WFoIc1WvFzoY0u09v/Y610zMp/bIWgLocrRW1K0
+	 oKZBifEGtZFImRzd8AxZZaoxujtAC9U0JZjRBX4Fxwf0j0LU/IWo/XWz49ETJZ4e+GBV1
+	 G9Pry810Rf0Dm91HC5T6d7UV3TQptIIfhUH16Np1yQnyR+qwqkgPGVC81bwfFtESKCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Cy0LeQgM;
-	arc=none smtp.remote-ip=156.224.83.164
-Received: from mail-m83164.xmail.ntesmail.com (mail-m83164.xmail.ntesmail.com [156.224.83.164])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kYfPvaeV;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4E2606A31D;
-	Tue,  8 Dec 2026 00:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4E2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61888606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61888606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Cy0LeQgM
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7010d416e;
-	Tue, 8 Dec 2026 08:50:13 +0800 (GMT+08:00)
-Message-ID: <c94f689d-64ec-4d01-964d-ec30f883d819@rock-chips.com>
-Date: Tue, 8 Dec 2026 08:50:10 +0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kYfPvaeV
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2c0e6653so42665885a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:51:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796691097; x=1797295897; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
+        b=kYfPvaeVHKYj6uIkdlDnxN1OV9XISJC2K7I2kLJlV0yee7CASa7r5FU6U2lWT6liI5
+         nSAcCREuEFjOjXUXkFb79bS6I74g/2awWvbaC6lZy2ecTcJ9sKVwsbr59Gb9kEwnIJ1A
+         WQdUYc67z/MePlb01VNN1BEsgk5PfrkHZXyf4G5kXISNhxHv4YxohTSxqQg6xvlBUWgL
+         O36kQczEHA5gg08oi4QXUyacYG5QTge1XW1MfAgitcutNymUU085xqy4UcDQ+QOLmGlD
+         y3SBvpLMJQVLQRO9ZXx93FaiyLZ5ArwkNWUIbsexlJp0/5CEhjvaCG4v/nlPZiVnUoQw
+         TTyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796691097; x=1797295897;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
+        b=F9KKYhUQpSaQQrSqgvweWYvxbQ6MRbnYqDOw4Fhig8XjhrM2ALGenv/7gauDSkJWxk
+         LGnZbw/EFDw+dYcwc4sbEPvHYmG/14aQEYHEo0lt3YKxyP7a6FBhQUK7OaXGmAnbQ78p
+         jie3tctS35Ge8sbYRlg27pern+HlGgRRMUE7wElpKa2PdaAzINNph3FEjyiA5awfXqau
+         bjVW8Uc33IQuA7KRYC3VFwX0exlApuHSvqUuFMyt4utXY/IbGb+MU9WqaPaMzsy2CFo0
+         yRsKEsXUdeEXOxcPK7sil387vOMV1maOU9hRvP8zAXDzUeC6YhzxhkA76bWvXQK7qL8i
+         O3MA==
+X-Forwarded-Encrypted: i=1; AL+hErEJg3tTKlqdkl+ZltVJgF3NE0RZQh0olgXTGSiCUoXOeSnqgVSGEbZ+SghGp1oq/96LLmzNX2SxYljj6pU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Mh31iF92A32dDAvQpUQZ/ow2BP4lG4tyVf8bt28uqHCokEQIP
+	XaX6ss/ElqB80mnywiI6UgUNaIwNt+Fs6yi+MASFxIphnoF5C0rngxb1YvGAWnuV7ThC1CAK4hR
+	3oydRHzzRJA==
+X-Received: from qkkc14.prod.google.com ([2002:a05:620a:11ae:b0:945:c201:990f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2913:b0:949:57b4:387a
+ with SMTP id af79cd13be357-94a827e28fdmr1867038285a.36.1796691097123; Mon, 07
+ Dec 2026 16:51:37 -0800 (PST)
+Date: Mon, 07 Dec 2026 19:51:36 -0500
+In-Reply-To: <20261129144319.1489366-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -47,111 +77,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, devicetree@vger.kernel.org,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: Ricardo Pardini <ricardo@pardini.net>, Heiko Stuebner <heiko@sntech.de>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <20261206-rk3588-mixtile-blade3-v1-3-49e5e73f3968@pardini.net>
- <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
- <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25321306b03a4kunm3f983aff5c9dc
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTktDVhgdT0hOS0lOTRhIH1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Cy0LeQgMraOjn7DtleqiYKMFLD8QcOvO5Zg/0PTo2h8mPTYtv9cv7bHzjrzHHB6EqUhxMQ5TQMudAusutqy7qXjKo7CfmqDypod74TsruYpF4wI988gn2iJghFaP+XqAQAOL44Ig7EycszjHLd7j0f1C/4TWqePQITlDLCuRUHs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=vbxoSb2y/VSZEnfKRDJoM5h9pQU43K0x+a/Ebtn/i3A=;
-	h=date:mime-version:subject:message-id:from;
+Mime-Version: 1.0
+References: <20261129144319.1489366-1-julius@bairaktaris.de>
+Message-ID: <willemb.2165ee791c178@google.com>
+Subject: Re: [PATCH net-next 0/3] ppp: transmit data frames without the unit
+ and channel locks
+From: Willem de Bruijn <willemb@google.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Qingfang Deng <qingfang.deng@linux.dev>, Guillaume Nault <gnault@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Haoli Zhang <26031212468@stu.xidian.edu.cn>, 
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-
-
-在 2026/12/07 星期一 23:42, Ricardo Pardini 写道:
-> Hi Shawn, thanks for the review.
+Julius Bairaktaris wrote:
+> Every data frame sent on a PPP unit takes ppp->wlock in
+> ppp_xmit_process() and the channel's downl in ppp_push(), so CPUs that
+> send on one unit at the same time go through the channel and the lower
+> device one frame at a time. On a router that shapes its upload with
+> cake_mq on an ifb in front of a PPPoE device, the CAKE instance of each
+> CPU dequeues into that one ppp device.
 > 
-> On 07/12/2026 10:41, Shawn Lin wrote:
->> 在 2026/12/07 星期一 1:38, Ricardo Pardini via B4 Relay 写道:
->>> From: Ricardo Pardini <ricardo@pardini.net>
->> ...
->>> +
->>> +&sdhci {
->>> +    bus-width = <8>;
->>> +    no-sd;
->>> +    no-sdio;
->>> +    non-removable;
->>> +    mmc-hs200-1_8v;
->>
->> This is redundant, as the sdhci driver already reads the supported bus
->> speeds from the capability register, except for HS400.
+> Patch 1 sends a data frame straight to the channel when none of the work
+> done under those locks applies, for a channel that opts in with a new
+> lockless_xmit flag. Patch 2 sets the flag for PPPoE. Patch 3 adds a
+> selftest that sends from every CPU at once and compares the PPP and
+> Ethernet counters.
 > 
-> Indeed; this was meant as a "HS400 doesn't work" marker from a while ago.
-> I forgot about it until your review.
-> The vendor kernel (6.1-rkr7.2) works with HS400.
+> Measured on the bench: on a Xiaomi AX3600 (IPQ8074, four Cortex-A53)
+> uploading over PPPoE with 8 TCP streams, shaped to 160 Mbit/s by cake_mq
+> on ifb4pppoe-wan, the router's CPU time fell from 24.2 % to 21.0 % of
+> 400 % with patches 1 and 2 on its 6.18 kernel (three interleaved pairs
+> of 60 s runs, 23.8-24.8 % against 18.9-22.6 %), at the same goodput of
+> 149.6 to 150.0 Mbit/s and the same latency under load.
 > 
-> So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01ec6a94)
-> changed the RK3588 HS400 TX DLL tap from 0xA to 0x9.
-> That was only a few months before the mainline port, which has 0xA to this day.
+> Patch 1 relies on ppp_unregister_channel() clearing pch->chan only after
+> ppp_disconnect_channel() has removed the channel from ppp->channels and
+> waited for a grace period. A PPPIOCDISCONN running at the same time lets
+> the unregister skip that wait today; "ppp: serialize channel operations
+> with unregister" closes that window:
+> https://lore.kernel.org/netdev/20261119084333.371234-1-26031212468@stu.xidian.edu.cn/
 > 
-> I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
-> Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for HS400.
+> In a 4-CPU KVM guest, pppoe.sh and ppp_async.sh pass in five runs on a
+> KASAN and lockdep kernel with the series, and two rounds of stopping the
+> client pppd while one TCP and one UDP sender per CPU transmit, then
+> reconnecting, end without a report.
 > 
-> Do you think I should submit a separate mmc series for those (0x9 by default,
-> allow for DT override)? I suspect it might help with other boards too, eg,
-> Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
-> Sebastian/Collabora has the same (added him to Cc: here).
+> I used Claude (Anthropic) to help write these patches.
 > 
-
-I think the upstream sdhci-of-dwmshc driver for Rockchip part
-is missing quite a lot of SI configuatation which is Soc
-related instead of the boards. IMO, no DT for them is needed currently
-but it's worth porting struct rk_timing_priv support to upstream[1]
-for each pdata of Soc.
-
-[1] 
-https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/mmc/host/sdhci-of-dwcmshc.c#L223
-
-> Either way, I'll drop the mmc-hs200-1_8v from v2.
+> Julius Bairaktaris (3):
+>   ppp: transmit data frames without the unit and channel locks
+>   pppoe: transmit without the PPP channel lock
+>   selftests: net: ppp: send on PPPoE from every CPU at once
 > 
->>
->>> +    status = "okay";
->>> +};
->>> +
->>> +&sdmmc {
->>> +    broken-cd;
->>
->> no detect pin?
->>
-> Me and Kevin Zhuang spent some time on it, as I knew you'd ask.
-> I tried to explain it on the cover page:
+>  drivers/net/ppp/ppp_generic.c            | 85 ++++++++++++++++++++++--
+>  drivers/net/ppp/pppoe.c                  |  7 +-
+>  include/linux/ppp_channel.h              |  1 +
+>  tools/testing/selftests/net/ppp/config   |  4 ++
+>  tools/testing/selftests/net/ppp/pppoe.sh | 83 +++++++++++++++++++++++
+>  5 files changed, 170 insertions(+), 10 deletions(-)
 > 
->    The microSD slot uses broken-cd (polling) and no cd-gpios. The
->    socket's card detect is a separate mechanical spring contact, and it's
->    unreliable. The SDMMC_DET_L wiring itself is fine (GPIO0_A4, external
->    100K pull-up, [1] page 24).
 > 
-> Would you rather I added a comment to the DT, or to the DT commit message?
+> base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
+> -- 
+> 2.53.0
 > 
 
-No need for that now, I was just curious about it.
+Please address or respond to the sashiko reviews
 
-> We've also considered including the cd-gpios + pinctrl _together_ with
-> broken-cd, but that seemed strange (and the driver would ignore cd-gpios
-> if broken-cd is set).
-> 
-> Thanks again for the review,
-> Ricardo
-> 
-> 
+pw-bot: cr
 
