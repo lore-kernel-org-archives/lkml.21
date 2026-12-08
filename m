@@ -1,84 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771196;
-	b=DkvXbTBxj0LPl1jsC02tPFNJPXt/1t6jVeLkuMbpt676tmGouOzREXPMk4nLJuaHuB9k
-	 UVqHc81bOPEVCRyy27JDTR3qQIO87GkkExoGonYh8i8s26JzCh44l9qt5kt2GvQBJkgBH
-	 tXn+AQQS2tLoWySNhpLz5ccIxOtPozL51mbglcfFAzlrJGygClzB7avY4Va/aOF0EB/Yb
-	 Ba4yoErJZw/eVIPRdiGHhRBqgWWtf8/xxulyq3XIZkQzX5aNp5kR4iHcdFhoaZ58DmBA3
-	 QeliiOT3AeF6j66caQfr/6vsJQhQ7lnqpOXsdBI2ZfnBAOBD2IPryaePuFhOgVPdUXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771196;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=+ql7TbK0OQZox9GZbXENstREJAgwVuXMs2DB5u7uesI=;
-	b=BQMBvi4cZ7rdLPfQ4vBFFaAUAy3NO3AeG0qFwEMlmWb/EDCsW4TIEpF30zKziAQV3LMd
-	 UXVTr9djBGPOjElFuTuDi4rfLdkGvQXg12yninAqCUUoQRpi2N0VivulFM3q2GVDjG6EW
-	 n6JVLJgAOeFgMN0zx6cNGeVvnYszO2ewv+e61xWmPKzyp8dWEJoNkNbN3xLV8Y/gJk7bj
-	 ZOlgpBfh9msDx4vv1PY0TSXe9T8PYjBOgjqIopfZuD11g1Lb3MHlcmdQUl4fxWNUyG2u8
-	 xYv+VP24AWRvaCw2B758LoOWI0ASzjX7CgPk/YDv+UPd5QfnQoe4i/ZWBwhaeeIkpzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=RZJV4VN3;
-	arc=none smtp.remote-ip=52.42.203.116
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796771201;
+	b=L0upV/h91ehflnn9ROJixRqWPmff50C2hK47yqiyxFtIHEUWDIe3HwU/jefOP2qawHrt
+	 nrBnBGNKwCsX4EuO1T9bGrXAdQm6bZmxQbhYd1GKGq68LS0iNyjsnbh8uw+L870YS/oBd
+	 HRUz+JYkiRoKeJcO9cmMkeVJOnFL4WbD0ez6ySyDXwhu/84iQ+qX+tRysrgKNmyG7s/cM
+	 h3VgRatKFZQyJL8Tf1zXzmyJ9L7gDOaQjHIPn2Oow3mmBrPlm4nEUOoStUvHuxo/3UXWm
+	 L0CkMnpxvxgatLFH/EaKKNYBYbHvgT1XX+7gAmPNzPZAFDJE9ZqSrwcVZvGe9eZSOsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771201;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MYfQ+MppgQd4xwIF47ANTtZPkoZm4WdTY9QIvg6qMl8=;
+	b=5XPcMrXLHeH0ORpZlrZ87nW6zH0heEhbcLbRIDDLkfn3pY6h5KQcwzIzs9nh4uFBBoNT
+	 nrtPtPhx0Sebl/zVQr3rv/Bauoi7Zn5+F15ZfyMkNwUXkQvwQz2UKz53ZUpUaVh81YYRu
+	 vaZmbCDh0oEWorG8PgRA/u+SGSxZHCtfIBkTG4Zcmynx4ve0BA/81lQ9ONfFr5Cqg3bKm
+	 zUYcyGc8ampmhahpPBCRN4j9F3pkreP2zQifJ5vDHL8xJLhar0f9TpEalBzOCoRcTsOF2
+	 yk4OmttOPbda7U2FgBK4gzehjg/YUk0nBFV0hUgXK9BU7u0y8Fp+20nrRycFWLIO5vg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="zC0uOYN/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.13
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010013.outbound.protection.outlook.com [52.101.61.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F63606A31D;
-	Tue,  8 Dec 2026 23:06:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F63606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A6A606A32D;
+	Tue,  8 Dec 2026 23:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1A6A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=RZJV4VN3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796771195; x=1828307195;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=+ql7TbK0OQZox9GZbXENstREJAgwVuXMs2DB5u7uesI=;
-  b=RZJV4VN3ZBK3ZhC6kPEcyteXInO8WsqVz6Y2okgIdHiVN3iskUCSNzfm
-   tlRQzgN0t/gpVQLxKp5tetZhtRpMLFyPc4LEJXQcBYqtG5chbl/g0YBjl
-   UOJzXaWf29X9FfyBhHH8X/LmyP5GNtWGn77V5t0nxfRTDVqU63FBm2k9s
-   w1jz9j3vNQqdMY/VBW2U36XscDwOaDL4/8DEds2N0Fs8B/N4f3ckN2Db7
-   q40TxmZW+aPfEbUex025MkTbuskQJ70kYeXJgPxehH0hSDHujd/T5oXw+
-   2winGvM+mMDsRK+FSMJvM9/firIx6BOa6DYRncD+zeQzWEPdTR48zyJeL
-   g==;
-X-CSE-ConnectionGUID: jhdMg3miSYmDXcj+/fPLXA==
-X-CSE-MsgGUID: S2qHmsw9R4WwwoQZodyhzw==
-X-IronPort-AV: E=Sophos;i="6.29,85,1794873600"; 
-   d="scan'208";a="36396862"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 23:06:35 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:31734]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.58.158:2525] with esmtp (Farcaster)
- id 1b94203d-10e9-4e15-8de1-47c54ca52d45; Tue, 8 Dec 2026 23:06:34 +0000 (UTC)
-X-Farcaster-Flow-ID: 1b94203d-10e9-4e15-8de1-47c54ca52d45
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 8 Dec 2026 23:06:34 +0000
-Received: from u34cccd802f2d52.amazon.com (10.106.179.6) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 8 Dec 2026 23:06:32 +0000
-From: Haris Okanovic <harisokn@amazon.com>
-To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
- Molnar" <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-CC: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
-	<jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
-	<adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-perf-users@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <harisokn@amazon.com>
-Subject: [PATCH v3 0/3] perf: Manage single-CPU PMU affinity in perf core
-Date: Tue, 8 Dec 2026 17:06:12 -0600
-Message-ID: <20261208230615.2475762-1-harisokn@amazon.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zC0uOYN/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cENc72aLe5TCSL7Xz8kJtvmlrFSmmH08R/CW3hFFPVDXQN86zgXaXkkEuKk4CHevF31sRNCzvKTTcvPAc4heVP6WCK7kJSGjf31sekxxXbpIISNQm4eSBEBb+R3j7/489yXmu0QPGg4OywtWjOweq0XCZco/OiWyLUEbNqhjCoMVyTMccIGw35KFvAYTF22Q7dIqt22TU6Bom3pvhGaPcFew97GXCJq7LgXGFeRM7pCjV8guBM84mOhH1AbYW9rY00SjKy4Y5l/+pvIh2NoWpK4FBAwfkNvNekBoaJbWP6YLa0PPbFZigRgIY0MU4+uLD0+1jwOU5D4u3euZleYsyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MYfQ+MppgQd4xwIF47ANTtZPkoZm4WdTY9QIvg6qMl8=;
+ b=DR9I+wvwChJX7r9vsThv1lQSHsP0eLHWTJGj8Zrqbh2Nnw2rnb924cA/Hu5BZGyxylRBMv8YdOA5yz5cItev717Tmfh31E0l1IpAoYMW95/mkboQz9UbO6xALeXwl+AGYpoVqZMwrJoPwMOHipAk3aY3wAMstOfLSWUMWgculFIhN1JuvxnPxQpn6V9Ixq9g0HkZTQnTvvkOxNouSWNTFUGsWBh/AAjElBeNvjtrolfNMT6ORJSt8wGKeUjxwjtyrhi7WOyLrO1sBNXaUFsqyJkBEsJwKQcDqTktLovz1/fB/0/wa2jV3DX8fCuTgjYU6AUq2GWd1usxaDSywfhwMw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MYfQ+MppgQd4xwIF47ANTtZPkoZm4WdTY9QIvg6qMl8=;
+ b=zC0uOYN/EzDV6XOEWqDI0+1YNS+/NUiM+Q+m8xhLWVrIzbC5orhv/3QW/Tjck3JpnwduVEt6MGTx4CJUiXdZYl40FJfxg7lhONqpoUSarrqFecOMScsqeookBLzt/H42YapFABFbS23dbdCQriq16T5lB5FSMQ7hcq/JV++Smjk=
+Received: from PH8P221CA0006.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:2d8::23)
+ by BL1PR12MB5922.namprd12.prod.outlook.com (2603:10b6:208:399::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 23:06:30 +0000
+Received: from SJ1PEPF000037B5.namprd05.prod.outlook.com
+ (2603:10b6:510:2d8:cafe::71) by PH8P221CA0006.outlook.office365.com
+ (2603:10b6:510:2d8::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 23:06:29 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SJ1PEPF000037B5.mail.protection.outlook.com (10.167.244.200) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 23:06:29 +0000
+Received: from [10.236.184.29] (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 17:06:28 -0600
+Message-ID: <1bcbf436-ba47-444c-998b-ba2ca11af7b1@amd.com>
+Date: Tue, 8 Dec 2026 17:06:27 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,131 +99,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] cxl/region: Fail region creation for a root
+ decoder without a CXL window
+To: Unsung Lee <unsung0317@gmail.com>, <linux-cxl@vger.kernel.org>
+CC: <linux-kernel@vger.kernel.org>, Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>, Vishal Verma
+	<vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
+	<iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Richard Cheng
+	<icheng@nvidia.com>
+References: <20261204135754.639574-1-unsung0317@gmail.com>
+ <20261204135754.639574-2-unsung0317@gmail.com>
+Content-Language: en-US
+From: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>
+In-Reply-To: <20261204135754.639574-2-unsung0317@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B5:EE_|BL1PR12MB5922:EE_
+X-MS-Office365-Filtering-Correlation-Id: f3b29337-2152-49b4-3769-08df557fe4e1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|36860700016|82310400026|261022105027099003|10067099003|56012099006|261028144727099003|261009223027099003|261021135927099003|261022075727099003|261026140227099003|261026121527099003|22082099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	q0lE5t7PG3f231lQAD+igXXvjq5EzgDCDA+VeMiX5m8Fd0x7vpjGNzn4Wad8PahhEcdcRIYp8FV7oV4UY/+5SyU5dBKUa1NRknqx3MklIy1rXrsvLjalph7TFp7F022yOU0Sq/d4BiMuKEH0uLvu+Sl1zFmkGR7SY23VTGUU0EoJ7h9wjp/ixo/O1+u8dCJecCCbmUfI2MOWoGSjVmOy01zjMMsc7QITOhmsCATSbT0e/yMf3Q7ybPX68Jos9T1Tn35v6cqR8z+4YhAkJhdk+BiyykT1xoA8aZXqc9Opllu5bpzog+V8+Dn4nxUuD+ic8AUa/ZiFXnbfE+ivQbyUGGE2yfXTK0siTQKohrj7/oe64W+U3Xp2cvQNDv8uaSfwhvKEtifA59go+grjyiRuwCEtilg+ogumSPZzsiTPnehL1KSoSJ0BY6B+jwkZs1lTgpYNh71HTznX8Rx42OUoC14d8M/DHY02WJddZ3jxR+6Gi7ER6mLq/f06xNlZ8yQW5OrLJ45KznOZu07UKBPCVY99guusy4f1AfZ/H63TN+D0bL+ryPIhVDl94O3KeqqHnblr+tjEhrcjQzjXTSXO+K8rDf/SdI/3K6ws3ObRqBdG0tkmPwSY/83KUqPxok/uEO0rcE+ys9Du/5QKjAIGdoL3mpHBmUbYXfjuLlp/xXZMPiZjTdFmabz3AP5Gq6+K+PUHiBUDmYlYDy2taQqQXw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(36860700016)(82310400026)(261022105027099003)(10067099003)(56012099006)(261028144727099003)(261009223027099003)(261021135927099003)(261022075727099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	jQ5zoH5VBOXiR8Zwf4yP37Bdt9SBY1Q7zSm01q4d4TT/haJc8BP3ldPcCPn1/pzY6vczgNYB+WMwOUcURRh0TngaIbAC5jVOa4A4NOwD8d7lpar42KtCalxjbCR4z49dc+ruOgKDt5cxT1Qxp5R7INZZOxmnJZqbNesXPoYL5o/4p/MuU7uRjOapJDu/wJcMxwC9OAAKEPUooB5NKFdQ0NWZ+ogOZuQkLAT6oLTsYl4RDvicAfBRXNGLxgmgeqQs/a8h5GzI6Sy282ZxcnWr+G8MpGVWUlUI8KzgUqSTqFmAUWE1ZsFZAZsXQEB1ygL1k0SSwGhsi5DtO1pdETSSWpYCcBf/lggfKFdpc6NsRUbf0ATQUooXZTnNQ1j9Y8+TUpsE/81U8GCMYLd0JX41l0tSw5skJ4+y7pwr4CaKEEw+TiLsLtY7Vq2yP5BqRYuq
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 23:06:29.7983
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f3b29337-2152-49b4-3769-08df557fe4e1
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037B5.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5922
 
-About 25 PMU drivers, nearly all under drivers/perf, drive their PMU from
-a single CPU, and each implements the same logic independently: pick a CPU
-at probe with cpumask_local_spread(), cpumask_any(), cpumask_any_and() or
-similar, register a CPUHP state to handle hotplug migration, bind every
-event to that CPU in event_init(), and publish it via a 'cpumask'
-attribute.
+On 12/4/2026 7:57 AM, Unsung Lee wrote:
+> A resource overlap can leave a root decoder registered without a usable
+> CXL window. Setting a region's size under that decoder then dereferences
+> NULL with resource_lock held, which can stall other resource tree users.
+> 
+> Both the sysfs and the auto-assembly paths create regions through
+> __create_region(). Reject region creation there with -ENXIO, before
+> either path can use the missing resource, and log the unpaired root
+> decoder with its HPA range in pair_cxl_resource().
+> 
+> The oops was reproduced with cxl_test in a QEMU guest whose 64-bit PCI
+> MMIO window overlaps the cxl_test mock windows. The same state can
+> arise when a firmware System RAM range starts inside one CXL window and
+> extends into the next; that case and the auto-assembly path are from
+> code inspection.
+> 
+> Fixes: 23a22cd1c98b ("cxl/region: Allocate HPA capacity to regions")
+> Signed-off-by: Unsung Lee <unsung0317@gmail.com>
+> ---
 
-Besides the duplicated code, that has two costs. On systems with many
-PMUs, the arbitrary choice tends to land all of them on the same CPU,
-concentrating overhead there. The chosen CPU also cannot be changed
-afterwards, except via hotplug, which is awkward on systems that confine
-background kernel work to housekeeping CPUs or otherwise isolate PMUs
-from latency sensitive work.
+[snip]
 
-These patches move the choice into perf core as a new "device" pmu::scope.
-A driver describes which CPUs are eligible with an optional
-filter_allowed_cpus() callback; core intersects that with the online CPUs,
-picks one from a rotating cursor so instances spread out, migrates
-events on hotplug, and reports the result through an optional migrate_cpu()
-so the driver can follow with interrupt affinity.
+> 
+> diff --git a/drivers/cxl/acpi.c b/drivers/cxl/acpi.c
+> index 666452c04c..13609e2e98 100644
+> --- a/drivers/cxl/acpi.c
+> +++ b/drivers/cxl/acpi.c
+> @@ -898,6 +898,13 @@ static int pair_cxl_resource(struct device *dev, void *data)
+>  		}
+>  	}
+>  
+> +	if (!p) {
+> +		struct cxl_decoder *cxld = &to_cxl_root_decoder(dev)->cxlsd.cxld;
+> +
+> +		dev_dbg(dev, "no CXL window covers HPA range %#llx-%#llx\n",
+> +			cxld->hpa_range.start, cxld->hpa_range.end);
+> +	}
+> +
+>  	return 0;
+>  }
+>  
+> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+> index 7573cd115e..4a1386ffa4 100644
+> --- a/drivers/cxl/core/region.c
+> +++ b/drivers/cxl/core/region.c
+> @@ -3106,7 +3106,7 @@ static struct cxl_region *__create_region(struct cxl_root_decoder *cxlrd,
+>  {
+>  	int rc;
+>  
+> -	if (cxlrd->dead)
+> +	if (cxlrd->dead || !cxlrd->res)
 
-'cpumask' is made writable for device scope, so users can also choose the
-owning CPU deliberately, e.g. to move a PMU onto a housekeeping CPU. The
-attribute is read-only or absent in other scopes. Reusing it was the
-minimal change, and I'm happy to add a separate attribute instead if you
-would rather 'cpumask' stayed read-only everywhere.
+I've run into this bug with some broken firmware on our machines that caused the CXL windows to overlap with region programmed by
+the firmware (decoder == AUTO). In my case, this wouldn't have prevented a panic. I saw the following call trace:
 
-Only arm-cmn is converted in this series, as an example and because it is
-what I can test today. I have prototype conversions for the other 24
-drivers locally and will post them if the core approach looks right, but I
-have no access to most of that hardware and will need help testing.
+  ...
+     cxl_endpoint_port_probe()
+	discover_region()
+	   cxl_add_to_region()
+	      match_region_by_range() <--- panics here when HPA is de-referenced
 
-The series also carries a synchronization change for events left behind
-by migration: the sequence counter mechanism in patch 1. The problem is
-not new. Under hotplug, leftover events are torn down with the dying CPU,
-which limits the damage. Migrating between two online CPUs leaves nothing
-to clean them up, so it matters more once users can request migration. I'm
-open to suggestions on different or better ways to close this race.
+I think the check should be added to cxl_add_to_region() as well. I don't think cxl_add_to_region() is on the same call path as
+the sysfs attributes, so it'll need to be duplicated if it isn't.
 
-Tested arm-cmn on two platforms with CONFIG_PROVE_LOCKING=y:
+Thanks,
+Ben
 
-  AWS m9g.metal-48xl CMN S3,  one mesh,   192 CPUs
-  AWS m8g.metal-48xl CMN-700, two meshes, 192 CPUs
-
-  - Events multiplex on the configured CPU, and the two meshes are placed
-    on distinct CPUs at registration.
-  - Offlining the owning CPU migrates every open event and updates the
-    attribute; nothing is left behind on the dying CPU.
-  - Writing 'cpumask' migrates open events, and offlining the vacated CPU
-    afterwards strands nothing. Bad input is rejected with EINVAL, ERANGE
-    or ENODEV without moving the PMU.
-  - Hammering perf_event_open() from 64 threads while flipping 'cpumask'
-    between two CPUs does not strand events.
-  - No lockdep reports on either platform.
-
-This supersedes the arm-cmn-only approach, following Robin Murphy's
-suggestion that CPU affinity be generalized into perf core:
-
-  https://lore.kernel.org/linux-arm-kernel/2d70be7b-12c0-46e0-b308-744a3159388a@arm.com/
-
-Haris Okanovic (3):
-  perf/core: Add PERF_PMU_SCOPE_DEVICE
-  perf/core: Allow userspace to select a device PMU's CPU
-  perf/arm-cmn: Convert to PERF_PMU_SCOPE_DEVICE
-
- drivers/perf/arm-cmn.c     | 106 +++----------
- include/linux/perf_event.h |  39 +++++
- kernel/events/core.c       | 313 +++++++++++++++++++++++++++++++++++--
- 3 files changed, 363 insertions(+), 95 deletions(-)
-
-Changes since v2, all from the Sashiko bot review of v2:
-  - Leave the PMU unplaced when none of its allowed CPUs is online,
-    rather than advertising an offline CPU, and reject events with
-    -ENODEV until a later hotplug event places it again.
-  - Pick the CPU from a cursor under pmus_lock, since
-    cpumask_any_distribute() uses this_cpu accessors and splats under
-    CONFIG_DEBUG_PREEMPT when called from probe or a sysfs write.
-  - Do not migrate a device PMU once the system is shutting down, which
-    cost an O(N) migration storm on reboot and kexec.
-  - Call migrate_cpu() and update pmu::cpu from inside
-    perf_pmu_migrate_context(), where the events are stopped and both
-    contexts are held.
-  - Pick the initial CPU before pmu_dev_alloc() creates the device, so a
-    reader of 'cpumask' never sees an unplaced PMU.
-  - Check whether the PMU moved before checking cpuctx->online, so a
-    concurrent migration reports -EBUSY rather than -ENODEV.
-  - Annotate pmu::cpu with WRITE_ONCE() and read it once with
-    READ_ONCE() in both lockless readers.
-  - Take pmus_lock with mutex_trylock() in cpumask_store() and return
-    -EAGAIN when it is contended, which avoids an ABBA deadlock against
-    the kernfs active reference held across the write.
-  - Check that the PMU is still its pmu_idr entry before calling into
-    the driver from cpumask_store(), so a write cannot reach a PMU that
-    is unregistering or whose registration failed.
-  - Follow irq_set_affinity() with synchronize_irq() in arm-cmn's
-    migrate_cpu(), so a handler still running on the CPU being left
-    finishes before the counters are touched from the new one.
-  - Document the locking context and call order of
-    filter_allowed_cpus() and migrate_cpu().
-  - One reported issue is not fixed: a double read of dtc->counters[i]
-    in arm_cmn_handle_irq() that was said to allow a NULL dereference,
-    which I could not reproduce because the compiler emits a single
-    load here.
-  - Retested on both platforms above, with CONFIG_DEBUG_PREEMPT=y added.
-
-  Sashiko bot review:
-  https://sashiko.dev/#/patchset/20261207195206.1641865-1-harisokn@amazon.com
-
-  v2: https://lore.kernel.org/linux-arm-kernel/20261207195206.1641865-1-harisokn@amazon.com/
-
-Changes since v1:
-  - Dropped patch 1; it is now upstream as e76b36b4be71 ("perf: Fix
-    perf_pmu_migrate_context() leaving events behind"). The remaining
-    three patches are rebased on top of it, unchanged.
-  - Rebased onto v7.4-rc6 and retested on both platforms above.
-
-  v1: https://lore.kernel.org/linux-arm-kernel/20261013185603.1347265-1-harisokn@amazon.com/
-
-base-commit: 13781efe819fdb9a5f5b786f7711214566dde6f0
--- 
-Haris Okanovic
-AWS Graviton
+>  		return ERR_PTR(-ENXIO);
+>  
+>  	switch (mode) {
 
