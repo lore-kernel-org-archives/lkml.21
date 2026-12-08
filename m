@@ -1,181 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=3.216.221.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744053;
-	b=Q3mK5xW0N2Ns/Yrz/t25JrjiQxsJAI2ZJNMr2ng817IcVUzqSiTmiugXpFRDf1gTk6QJ
-	 /zNGZRH5Ktme6tReH1tk61xN3Q+n1z4l4oDPdVX1Sk1w/1IrVhOra96So1U66PQs4ReVf
-	 tM00LsVxQL93SbcZ2re1x5OjFo93NbJ1LZFawXJ2KYSmNNs5rN+tMXu9rcN3XSq4+u/BN
-	 WTe6IAnW22alVn2p0OaO/k/m/m6jhMGOklZkIfbAkFN8ZMTuXsab7V7NWLDAjQCzz8Wba
-	 MCdd4aXL9diGkhvwBL0d4BvctWljcuzL77YQ8vLtLlABCWRV7X/beLFEIv9j6uADGYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744053;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 Received:Received:Received:From:To:Subject:Thread-Topic:Thread-Index:
-	 Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=QgCBBdQnWXra2x50RSQkQCejqquNBOvTJJnZstarwCU=;
-	b=aPBUpYDzRf/zDMNY3tX1482G8Hbke5cgf9ZzJumuobn1zpmdjODgZv9pjMRdBplrsgw1
-	 IyFWV3Q6BgFZDDSUgTNwqBPyzIVyp7B5D9uwv70futUI1XNo6kQKIEazyGqhbmRWppTJI
-	 2OBdO1TnfRqKI5xhrpMIwEZNU7+YMaxqIs/WSV61V5EMxHAFXHPr4Imb4baKAqo6yFgiv
-	 LqJ1KSpaUv4QOGFP9/Jc7UsDZRIwxGHHBthJKBbmoOavt2t6zKtgtDXdyhVqricG/xbzg
-	 VCvwURojxWz89hypbo7B/GHFHeSDZd8LAz5HBDc72DngirhRwNiWW3xESGnx5OCMrUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=aaxzort2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=3.216.221.67
-Received: from iad-out-006.esa.us-east-1.outbound.mail-perimeter.amazon.com (iad-out-006.esa.us-east-1.outbound.mail-perimeter.amazon.com [3.216.221.67])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796744056;
+	b=CJWJOFphbJ6rTbrEUXuUqSXtSC69Cfr+jS2xoHWGxFcxneZEZMmYBv+w29oZm4G5xnJW
+	 ifMzFpdVMdmvXg+aTDxLU3a4lJZiYnf/IQTsNeXMEUCJ77+I2odgkPKgbxQFe186g21Ot
+	 fB3KeNnBiR66q26shbrvUTuCbcbG3TRzKczlS4DsbPgbmvKFQ5ScCAJYRoI/0Dj9AwnzX
+	 lK1RJgXFiPs4K/oep7Bu9292mY8F4yZP/Wzb4LDSVHJWf4othT4DFik3AZcamsJmIo+yF
+	 WAyAaNYeh/4x/86t1ObUaWdnpUV87YeDq84PQhdQNVbTnhR4YmxLDIqLaj1OmXMDivg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744056;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
+	b=Cps6rE08vpZL3G9cakbkCgBwGyW5FUcOmG02OmI4kzAHSCbeoO1DpoMNOmGfW/qCB6m+
+	 6rEF4KnUMqvFVvDGliqpSIxLsxnQYE+76C08FMsGQuRDJADDc9OzFjW2HvAvnN/3bVT8+
+	 vNBIm91/XF9FZf2FKWRDwgCzyqmLohTq3wmJcvSy6d9tFpjrDPNPXkXSn07i++Hr1MQg9
+	 Kee44hRGkfluqo5zGceoFWMUE6sQa0M18YtduAOtPt4UdDu7RngpiXHPr+xxiXWa5aCna
+	 G2lWxb9osPu8HkWviZ5QRwXT2yi9tIMOHmR5iscPJmxsxIMjO5vbaj13ZAC4ZJD9uwA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tCHz9cjK;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A7C606A31D;
-	Tue,  8 Dec 2026 15:34:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A7C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA99606A68E
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFA99606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=aaxzort2
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tCHz9cjK
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso26915525e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:34:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796744052; x=1828280052;
-  h=from:to:subject:date:message-id:references:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=QgCBBdQnWXra2x50RSQkQCejqquNBOvTJJnZstarwCU=;
-  b=aaxzort2IjKSdqtBWAvK+nhneABWz4KwizwdsC0y7kuoVMWh8yvkjRcy
-   lH/7KEjV8e2JjiuhpCpHMh9SvHlCzdW1Zv6bt5D2PSCSMZWcurSSLioTk
-   bpDelmNm7xSvar4D7WtG0lBbbXyYVgO0zgg50BKWSE1X1a746etVvwYL0
-   2ydoLAd0g2VQ/YUZPUXOtXltHIoCYS3Uu9ULB+cPN22vkC2Cx44d60VGr
-   VZQD3U5se7a4kIuOpyQt3IWXTF9iwu+b9ZELh+43CHSSTgtgcghWh/B55
-   13jDGcpvWUqIeeTlt8zB0S+QzM3FzE/TfYpxO+QgQmwxhib52QVVdB9N7
-   A==;
-X-CSE-ConnectionGUID: 3KxariM0SyWIhIbq4Qy7cw==
-X-CSE-MsgGUID: ajcZKo09TRmqsCkCcSZ1CA==
-X-IronPort-AV: E=Sophos;i="6.29,85,1794873600"; 
-   d="scan'208";a="33905822"
-Received: from ip-10-4-13-79.ec2.internal (HELO smtpout.naws.us-east-1.prod.farcaster.email.amazon.dev) ([10.4.13.79])
-  by internal-iad-out-006.esa.us-east-1.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:34:08 +0000
-Received: from EX19MTAUEA001.ant.amazon.com [52.94.133.131:15329]
- by smtpin.naws.us-east-1.prod.farcaster.email.amazon.dev [10.0.43.174:2525] with esmtp (Farcaster)
- id 1321d7b5-e632-41e6-a645-355d21585401; Tue, 8 Dec 2026 15:34:08 +0000 (UTC)
-X-Farcaster-Flow-ID: 1321d7b5-e632-41e6-a645-355d21585401
-Received: from EX19EXOUEC002.ant.amazon.com (10.252.135.179) by
- EX19MTAUEA001.ant.amazon.com (10.252.134.203) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 8 Dec 2026 15:34:08 +0000
-Received: from EX19EXOUEB001.ant.amazon.com (10.252.135.46) by
- EX19EXOUEC002.ant.amazon.com (10.252.135.179) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 8 Dec 2026 15:34:08 +0000
-Received: from BL2PR08CU001.outbound.protection.outlook.com (10.252.135.42) by
- EX19EXOUEB001.ant.amazon.com (10.252.135.46) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57
- via Frontend Transport; Tue, 8 Dec 2026 15:34:08 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cuxjOmqNbC8nvP7vrH7XuWZTRObk4GseVJU+B0whL46uOj5yL8ahmS6jzgsHAz2I34TmhEzRg/bJbXgPEvZqRCQOxWb0Sgc4unM/PcNeeOjf0lL8H8uUDocujM2bKdGTeEYYPyXBEyzZmPJyF3FwfefGE9GA18mi8yjQQTTHcpb2A58m5CHxxSnOf7wWvLxxvJnjvrov0pyIn4Bjv72AmnZe8ERdHsNyNhSweIgxFlhEeFzkvpTYzPKzvZMY+yvvVxjGzFv9cFLA6R+ckG2rJf0jpoQHsoanO6YOQ0McuaV2Bhdbjzq4vFfSrlHlje9Je1M6o8Hb8Mj/JduNTEmq6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QgCBBdQnWXra2x50RSQkQCejqquNBOvTJJnZstarwCU=;
- b=S4eFBtpuhKWJg8cI/pN4eSrd6gxFBWtlKMfsV1oc42VYw/OoK4pNbP/kaJNKnrkBxWCH1lm/vitvttLVKUVKAyXP2HXgryovkWy6u9QwXhY0q/b9IZd3rtnD8eQlouwIrlYyKbUblhUArsRS4bN8ClmquGCIXQy0XzCCV4qKi9zQBS720GHnD+QkSYwVoYkRF+wUmRwvhy8GUv/pAONzQvvZrkvG2ArfE+FcPiOMg0VuZW+LTgtNn5mDwpxUdD8xlBgwpjsVoTDu2Fla3XoWyVR4D3KUukzd/dL9/FNAqAmkWW4DdcKu7K8I7EFGry0n0enVy7XZcaNDYk8i81WC8g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amazon.com; dmarc=pass action=none header.from=amazon.com;
- dkim=pass header.d=amazon.com; arc=none
-Received: from DS4PR18MB988372.namprd18.prod.outlook.com (2603:10b6:8:34a::21)
- by DM4PR18MB5171.namprd18.prod.outlook.com (2603:10b6:8:53::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 8 Dec
- 2026 15:33:59 +0000
-Received: from DS4PR18MB988372.namprd18.prod.outlook.com
- ([fe80::baa5:616b:7cd7:e316]) by DS4PR18MB988372.namprd18.prod.outlook.com
- ([fe80::baa5:616b:7cd7:e316%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 15:33:59 +0000
-From: "Bshara, Saeed [C]" <saeedb@amazon.com>
-To: Herman Semenoff <germanaizek0@gmail.com>, Manish Chopra
-	<manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>,
-	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v2 5/6] netxen_nic: only rearm IRQ when
- napi_complete_done() returns true
-Thread-Topic: [PATCH v2 5/6] netxen_nic: only rearm IRQ when
- napi_complete_done() returns true
-Thread-Index: AQHdhymL5Yv2VTsma0+b6ahDW9dbhw==
-Date: Tue, 8 Dec 2026 15:33:59 +0000
-Message-ID: <DS4PR18MB988372DA3165E9F7C91A203A23B7562@DS4PR18MB988372.namprd18.prod.outlook.com>
-References: <CAMnMt5Zu15ChOVR78Xzhump=TOsjO8bj8vTpcpxVknahzRhDTQ@mail.gmail.com>
-In-Reply-To: <CAMnMt5Zu15ChOVR78Xzhump=TOsjO8bj8vTpcpxVknahzRhDTQ@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amazon.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PR18MB988372:EE_|DM4PR18MB5171:EE_
-x-ms-office365-filtering-correlation-id: 7316ffa8-009f-4c99-d24e-08df5540ade6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|1800799024|376014|23010399003|366016|6133799003|22082099003|18002099003|921020|10067099003|11063799006|261026140227099003|56012099006|261026121527099003|261009223027099003|261102123227099003|261021123027099003|261021135927099003|38070700021|261028144727099003|261021121427099003|261022105027099003;
-x-microsoft-antispam-message-info: ippiTr+0zoIoGhtCn/8bTVRVkROExPxtnNAniZuxpywNhSvfzRBYDc8FmRDEKE0+GGJBiQf7epOJlbaWVVxfqb2TjKuQkAvEFXKDrIshxhzXiCinAJelUYz/4IlGm3u5whzNVoBt8AfjhSw5XzyTxchggdeDbBq/TYagMIwGnI4yFCoyk7dMCiLJde2Iun2dMmSdbIg0Odn1nenGvfY8zQ/nVNjt/olh1nCcpyqrUxPR6iiKQ0plUW9pupX3wEa6T9DMm7rn4bb/65i+ZsFyeWCAmfozZoQ7isq1w+yVbX5lJW4fmUu40eCyqhXAPXUxBoqAP1JMJ2zBehnDROb3Fuu7oXIIbeOZw+RgZY6gIEhrgNNlJuAC8p/zRydSpUJ5Amok9mgKrdgTFr6rnczZgvxnI5CmKyGtnWe8vX1KYj0fjk7V5ku8bnVxcGHZABv0pUJLMPHNdXhVFXR8Oul82uZB4fG5d9KzBGukkGZiaCP72yohMo5+0jty58f8ZjTUYc2D2iZ+SZ/rmmx6RYVyU8yOnBVH/iQUNxTLyxO0BwIrgNOIFxjUY+wRISSIJktfAMFBmUKHLtQS5yD4Iai9IMtL4EicfpBPgNlJ2EU+d/5xt6I229nCXiLh2TGFqHO5euZdRdmgqryPgdHg8uq/K16jBASWzFGDfwgTAaUSybDA/rUHw0Ip5Tpou8ylDIw0qqG+7FBcIc0FHxTRKOWaiD9wwKxl0FzG060DED+GpPJ4qzyRvmVSbI4uFm50NquK
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR18MB988372.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(376014)(23010399003)(366016)(6133799003)(22082099003)(18002099003)(921020)(10067099003)(11063799006)(261026140227099003)(56012099006)(261026121527099003)(261009223027099003)(261102123227099003)(261021123027099003)(261021135927099003)(38070700021)(261028144727099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?c01TWUZEWldjUkNoN3RmWDJWdVpBanNqZFEwNzZnTEpFcWFvSnVmZGFPdTd4?=
- =?utf-8?B?QWwvQVBLQ3A3ZDBqS0NkVjdnUXZEOVY1bzhZMElqRUIxejlvcXpKU1RXaG0x?=
- =?utf-8?B?K3FmL2hRTDFlYUVqN1N5R0xIeWlHM0VQbUYyR2plQXhKUENPRmZ2VDd2ZTJk?=
- =?utf-8?B?Z0VReWtud1ZMVlp4SCsrNnVGYVBIRmt6WnRoWExaakNPajc3WDhPMWtxeUl1?=
- =?utf-8?B?VS9XU3pCUFpyejFjOW5qWGQ3dzNUNy82d2pPMTFMVWkxbHBreFppcjlUOC9R?=
- =?utf-8?B?M0ZHbUo3aFIwa3JWaEJmeXRmTWRua3RVYktONlc5TFRtcmk1aWp1RVRWcmFi?=
- =?utf-8?B?Z0M1a3J1c0EwalBmRlQ3eThDbFN4MkwycDJMTWc2NHVLeEdBRDlLeUtHVlVk?=
- =?utf-8?B?SHZDRnZOUG8ycUsrUzc2bU9QU2llOTlPTEpwNzNVOWY2MmdOanFlTTFRSUJi?=
- =?utf-8?B?Q2t6bFd5MjNhSlJXTng1WUh4Ulk1NVkvNmJJVnNoTkJBcC9YSW42dTl6Y3NP?=
- =?utf-8?B?emNIbzMyU2g0YTFQejd3WFppQWxGVjdiTXV1MDhRUHJ5ZktSK3hqemduRzVh?=
- =?utf-8?B?UzIrMmswTXIwcS8yVDdFUFNFZnlCczJTUlVmc3FGbnozSTgwSnlPUHJCOUgr?=
- =?utf-8?B?RmMveDA5U1h2ZE5BakZwYngxbFRGUHRlcXppVmFTUTcxNllzbllyYUlDOEU2?=
- =?utf-8?B?d3QvVW40YWY0UmxWdlpWRTFLb1pnTnF3T3RraGxLeFc1M3ZOQ1l2Tk9oa0px?=
- =?utf-8?B?QUlxaklOTEovOGl6RXNkZHJzZzFpZGNFVkNLbkY2VHJweGFBWS9iYUFvcHlE?=
- =?utf-8?B?M2Y1cXhZa0lpV1h3bmZ6UUpZV1NmbVdnTDluV2VoenFkSGcwUEMxNVpzd2oz?=
- =?utf-8?B?bTlMMWdzYjNLNk8wN0VHTVVYSzVIbnM5RGZiWHZCK0NRZ1dLbEVIdG91YkZy?=
- =?utf-8?B?eitFa05FM1ZLRVZpNzYrRE1sZUZ5Qmo5alNnbERONDJ3UjNhVUlscWN6YTZO?=
- =?utf-8?B?SUZ0dkZPaWdOSEVTTE9oK1NiWjlrdnE4TzNYSG82TGd1MjdHaG02TS9oSHNF?=
- =?utf-8?B?eDJKRldaeWgvS2hIaW1ybVorMUZCYUdmYkxSSjR5aDNqSEFQYmZOYmxEbWNR?=
- =?utf-8?B?NVp1aE9zN25qVytZai9LWjI3V1NXS055Y0JvdDhYL2NFMGphWHc0bFV3Y2RT?=
- =?utf-8?B?NzlSMVN2dTZBd0kzNVVYRGV2YlZKb0NLQjNmU3VzbnAxaVhRa0VaQVNnd0hn?=
- =?utf-8?B?TWJvZjhaYkUyK3FsUkJXZEdDcjdkazRYblIraE4xbHU1S3BjSEIwRXhWZVI1?=
- =?utf-8?B?emZtL0YxLy8xamdYNk1vSDEvSW1TOEtOZ2VMNTl6c1NMcjZ1bHFYNkJpUWc2?=
- =?utf-8?B?dHVHQ244bUJIczVOMXFtUGF2TFlabmV6b05aZUQ2Wm03anZ5TVh6TTJSVnEw?=
- =?utf-8?B?aDZIMnJib1YzUmRVbVZMbUhmRFlPT053TXRBZ1RWdWhiV0JZdWRJSEFNdlBo?=
- =?utf-8?B?SVNCVWgwa1lsT3VSSCttVitUV1U4bmErM0tkNmZNSnRZY1FKRGdXRVJBN2py?=
- =?utf-8?B?ZWZseEliTC9zYk1tVDMxYVlCRXlmbGJSRVBENm16NFg2clJyN1grbTBQeHQ3?=
- =?utf-8?B?dS9MelRReWdMS1JrSXF2SGUyR0FZS1piMHc4SStMNk1MUTFvQTFNMzliYy9v?=
- =?utf-8?B?bjg0K1hGdFBtTk9LdXFsY3YrS3k3SmJXWE5VRU9ZOXJveW95MnZtbG5ySHdU?=
- =?utf-8?B?NDdtMlVTQTYrWDRWc2tSTmpDQU5sVUZCZkNEQnB4WkFpVUNBcjFVYytTOUpn?=
- =?utf-8?B?Q1RtTjFqd0hJTlhIcUYxbHc2TkxwNU1SYnduTkkvN2J6Rlh6aHBkMHpFMUtC?=
- =?utf-8?B?WmJibUV3M2NrMUw5UTYrT25na29rOCtjVi9hUXdtbm5tRjloUVlMOERaRGhC?=
- =?utf-8?B?Y0RCNkp0UFI5RDcxVUpldGZEZGdPUWJYN2FZZnE4TDRaYlRTQlBBY28xMnFt?=
- =?utf-8?B?NXk1WG00OVBEaWVCMjgvc3A2Rk5sc05GdVhUSG91eWx2OGc3d3B3VE5yMnVv?=
- =?utf-8?B?aWROMnA1bm1FMVBDdWtOc3pyejBzaHA5OWhTVE1hV1c1L3BnZERFUjl3bHYx?=
- =?utf-8?B?VHZydTZhUTB1bTVqY3dNSnFRUDhPTk1CNHRmczFucU1kRFhIdkZ6RFF0NjFL?=
- =?utf-8?B?V0RoMDNaYmpOVEljREt4QTgrUktLb2pmZWNZSkY0RVBmdm1WM2E2N2hobUk2?=
- =?utf-8?B?a2pIWTNLNDNBRG9taUhZTEtsaFN6TGZVa25sblNScm9aSFFlY0VJZ21UQkVH?=
- =?utf-8?Q?j5s1ybHR8ttW+nHmbr?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+        d=linaro.org; s=google; t=1796744054; x=1797348854; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
+        b=tCHz9cjKt76MOX8bLlk/mJDCukKAHXKtc4CLhbjISxtKE/H9A+MdeRzfl2Q0hdJLak
+         ZaNcuoQsfFqIhwuA0+bkxMZSTjBKREQvR/NDU5tFaDBf1GiYmRhIBzSeIhk/BcHJvXOq
+         N+hb4tLQFsVhFR6lT1KXnOgcSel3KFfJugCQrXi+AyhyO0Ldm1gFHhg00nzf7KO2fQf8
+         Gnl0B2JJ492NOHmx4Gdodm+TtEHXd9PTOY8CzGY23dA1PM3S2H3PbYjwS7NIBYzlSl9u
+         Kwd2n6u3zSgqaC2NN2oWfebK8ABs9G/1tlT1MtUpPWJYieAiJJB3QcldqncvdrWRpnRh
+         fhXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796744054; x=1797348854;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
+        b=139UmjRyquErp6hBZ49vqT2E+enk3nCvKubmpZqvlOviAg1ZDlLbn5Zxk+tDZeMhpH
+         IJDycbUw4p82IxndjkNTZh/MHiPPshTHvdlo9P3fobhXFiNrhhuOMB7OVv6cM9xTSOZ8
+         0C19w77hL2SP0gV7j/gNLs7V4IxaNq56ubPeTzguvIDIeLdFHVCpZDrGYpOpnjnW20UP
+         e1yld/GkWuoXiT8uepYqs4c6MbNIdPxC8pTpKVyeqoNtvSipd1Zn3GE+B0NfOmgQxOpH
+         kr9rlfgc6U7TauyKR9mw09OuLHi8zN33mo3sHa2Mza/UaIfJK/4uEPoOApZrkNtz1m+V
+         M/EA==
+X-Forwarded-Encrypted: i=1; AL+hErGAE5b/qRu+LleaJ8RU0IIxfLMzFcbuTOQiHhTA7Sofca5md8e5eo1EzG0lZPx1TTFxJLFmgNO0x3skj6E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+w/YYuNEMI5rKiwUSlUYi1pKF4s2ixVPjY4QPHJPW12D2r5xUT
+	HtkJdxpRrudbp85JJyv+aU6E/KDMMvMb0KTySuOKxMWxgSOrHPlpD+vDvOvmdyDGS20=
+X-Gm-Gg: AZFdTZc1w1w/bRQT9m/N9fGl3D7NBa2qdo4Sc/byml7uUgvwqgCNVXDye4aeYznANYN
+	Izv7SN760ORHBikyNu9AOUTfyTgtydjddmvCuuj0rG7SWdjjtQiXIAy2g3nEnPhnnugvPOyqzQV
+	Oo3g9gPNG+WoAdq4CSTDVnjnyapLbexQ8ovQAxpuP2JrQucYfkUywo8G0RGj0r2IjOMYXsbNzQZ
+	q9QrZ9kIfr0O+daYBJ7KA1qUbJqe6yO3UCDCGm0blr7D0aCN3nvKkKGxnYACFpBhR6J5JIZZzea
+	cRJsmnWAQu6lEvMo4GPFVIxArF55t2AKoeGW35HzC9hkbUgmPJCcapJkfAuDloMxoqI0gHjKIBk
+	G4mbOUrs6/X3YwA6b2/ABpBRTfNv/zuWeOLSWUlqiujsAsToehwS2aiSwe5Q454QPsk5taXszS4
+	HZftIIoZoATI7KQiclSRpXkugeE0pGU5nTcHxZzGJVG+NvTRLef8r3A8sS6XRO7fFzt9CfIYrT4
+	kFZRA9LluHq6Fu95W0DVYfmyZ9tgEWpXvwtgX+nP0PLT5xhrQHg3qHGTVf1keiuO7a3rPAUXIiv
+	nYqHq/JKa7F548bCGYHbFIMVHse5KAiRPshwwgEnICRnxmaPCT5mnhE=
+X-Received: by 2002:a05:600c:4f0f:b0:4bc:dc5:2d53 with SMTP id 5b1f17b1804b1-4bc0dc52dabmr18964355e9.13.1796744054211;
+        Tue, 08 Dec 2026 07:34:14 -0800 (PST)
+Received: from draszik.lan ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba19desm66819485e9.3.2026.12.08.07.34.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:34:13 -0800 (PST)
+Message-ID: <757e94397b394e69b12c3e541fa9e3d47dcbe427.camel@linaro.org>
+Subject: Re: [PATCH v3 5/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Alexey Klimov <alexey.klimov@linaro.org>, Tudor Ambarus	
+ <tudor.ambarus@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
+ Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Daniel Lezcano	 <daniel.lezcano@kernel.org>, Zhang Rui
+ <rui.zhang@intel.com>, Lukasz Luba	 <lukasz.luba@arm.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 08 Dec 2026 15:34:38 +0000
+In-Reply-To: <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
+References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+	 <20261207-b4-acpm-tmu-irq-storm-v3-5-cf7a288d17cb@linaro.org>
+	 <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -185,45 +111,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: BvCbbmfFRIBKg4zWo52FYKjE/z9ccEEFWBMtmpbHsr4IqSz7LLXJ6kO3DUVmmP/+CC3cbRXr7n40fRHSlol2PnivER4tALuw1bcSqByqJRK3uRa1B5Z/S+JAtAoV+HOWCoVTHVoCE/AjGYsW7+6h+sJy675yYaarzHJcTIUCwA0hg1hW9ANwfMB1xnVuyOacwlKbzO13rJfQD+88xcDA+LtYFOwy4VLYGDUGi5ajKYCUq3iDIy4PBMpvlaJhmbzAZhR511v9Jb7C/6bbXGYAy31AQ5/wk8IXIfh1TlLiNyoHP8n2Mzi2m9IjDJ0+fK6y8pug32jqYvCMYxgE0CrjqA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR18MB988372.namprd18.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7316ffa8-009f-4c99-d24e-08df5540ade6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 15:33:59.3183
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 5280104a-472d-4538-9ccf-1e1d0efe8b1b
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: mDmJTs5WK7cyWtv6fI5m0607OnSQvpJHw3ymUs+8qypvW2gc+8y675sKseEDWnpjximrSxgLQP99W0zxVY7Alg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR18MB5171
-X-OriginatorOrg: amazon.com
 
-PiBGcm9tIDg2ZTM4MjY1ZGM2NTVmY2I0MGEzYTUyNDE5ZjM4MWJhZTlmMDBhYjIgTW9uIFNlcCAx
-NyAwMDowMDowMA0KPiAyMDAxDQo+IEZyb206IEhlcm1hbiBTZW1lbm9mZiA8R2VybWFuQWl6ZWtA
-eWFuZGV4LnJ1Pg0KPiBEYXRlOiBNb24sIDcgRGVjIDIwMjYgMTc6MjA6NTQgKzAzMDANCj4gU3Vi
-amVjdDogW1BBVENIIHYyIDUvNl0gbmV0eGVuX25pYzogb25seSByZWFybSBJUlEgd2hlbg0KPiBu
-YXBpX2NvbXBsZXRlX2RvbmUoKSAgcmV0dXJucyB0cnVlDQo+IA0KPiBDaGVjayB0aGUgcmV0dXJu
-IHZhbHVlIG9mIG5hcGlfY29tcGxldGVfZG9uZSgpIGJlZm9yZSByZWFybWluZyBpbnRlcnJ1cHRz
-IGluDQo+IG5ldHhlbl9uaWNfcG9sbCgpIHNvIGJ1c3ktcG9sbGluZyBkb2VzIG5vdCB0cmlnZ2Vy
-IHNwdXJpb3VzIGV4dHJhIElSUXMuDQo+IA0KPiBTaWduZWQtb2ZmLWJ5OiBIZXJtYW4gU2VtZW5v
-ZmYgPEdlcm1hbkFpemVrQHlhbmRleC5ydT4NCj4gLS0tDQo+ICAuLi4vbmV0L2V0aGVybmV0L3Fs
-b2dpYy9uZXR4ZW4vbmV0eGVuX25pY19tYWluLmMgICAgfCAxMyArKysrKysrKy0tLS0tDQo+ICAx
-IGZpbGUgY2hhbmdlZCwgOCBpbnNlcnRpb25zKCspLCA1IGRlbGV0aW9ucygtKQ0KPiANCj4gZGlm
-ZiAtLWdpdCBhL2RyaXZlcnMvbmV0L2V0aGVybmV0L3Fsb2dpYy9uZXR4ZW4vbmV0eGVuX25pY19t
-YWluLmMNCj4gYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9xbG9naWMvbmV0eGVuL25ldHhlbl9uaWNf
-bWFpbi5jDQo+IGluZGV4IDAzZTIwYjBkZWZkNC4uMDIxMTk3OTQzMjliIDEwMDY0NA0KPiAtLS0g
-YS9kcml2ZXJzL25ldC9ldGhlcm5ldC9xbG9naWMvbmV0eGVuL25ldHhlbl9uaWNfbWFpbi5jDQo+
-ICsrKyBiL2RyaXZlcnMvbmV0L2V0aGVybmV0L3Fsb2dpYy9uZXR4ZW4vbmV0eGVuX25pY19tYWlu
-LmMNCj4gQEAgLTIzNTgsMTEgKzIzNTgsMTQgQEAgc3RhdGljIGludCBuZXR4ZW5fbmljX3BvbGwo
-c3RydWN0IG5hcGlfc3RydWN0DQo+ICpuYXBpLCBpbnQgYnVkZ2V0KQ0KPiAgIGlmICghdHhfY29t
-cGxldGUpDQo+ICAgd29ya19kb25lID0gYnVkZ2V0Ow0KPiANCj4gLSBpZiAod29ya19kb25lIDwg
-YnVkZ2V0KSB7DQo+IC0gbmFwaV9jb21wbGV0ZV9kb25lKCZzZHNfcmluZy0+bmFwaSwgd29ya19k
-b25lKTsNCj4gLSBpZiAodGVzdF9iaXQoX19OWF9ERVZfVVAsICZhZGFwdGVyLT5zdGF0ZSkpDQo+
-IC0gbmV0eGVuX25pY19lbmFibGVfaW50KHNkc19yaW5nKTsNCj4gLSB9DQo+ICsgLyoNCj4gKyAq
-IG5hcGlfY29tcGxldGVfZG9uZSgpIHJldHVybnMgZmFsc2Ugd2hpbGUgYnVzeS1wb2xsIHN0aWxs
-IG93bnMNCj4gKyAqIHRoZSBOQVBJLiBSZWFybWluZyB0aGUgY2FyZCBpbiB0aGF0IGNhc2UgcmFp
-c2VzIGFuIGV4dHJhIElSUS4NCj4gKyAqLw0KPiArIGlmICh3b3JrX2RvbmUgPCBidWRnZXQgJiYN
-Cj4gKyAgICBuYXBpX2NvbXBsZXRlX2RvbmUoJnNkc19yaW5nLT5uYXBpLCB3b3JrX2RvbmUpICYm
-DQo+ICsgICAgdGVzdF9iaXQoX19OWF9ERVZfVVAsICZhZGFwdGVyLT5zdGF0ZSkpDQo+ICsgbmV0
-eGVuX25pY19lbmFibGVfaW50KHNkc19yaW5nKTsNCj4gDQo+ICAgcmV0dXJuIHdvcmtfZG9uZTsN
-Cj4gIH0NClJldmlld2VkLWJ5OiBTYWVlZCBCc2hhcmEgPHNhZWVkYkBhbWF6b24uY29tPg0K
+Hi Alexey,
+
+Thanks for the review!
+
+On Mon, 2026-12-07 at 19:05 +0000, Alexey Klimov wrote:
+> On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
+>=20
+
+> > 2. All three GS101 CPU sensor groups consist of several probes (5, 2
+> >    and 2). In 3315 logged ACPM_TMU_READ_TEMP replies,
+>
+> >    the firmware always returned the maximum across the group's probes,
+>
+> How did you find this information? Is it from ACPM spec?
+> Just wondering.
+
+I observed by dumping the raw 16-byte ACPM_TMU_READ_TEMP replies
+on Pixel 6, not from a spec.
+
+In struct acpm_tmu_rx (drivers/firmware/samsung/exynos-acpm-tmu.c),
+byte 7 (rx.temp) is the reported zone temperature in =C2=B0C and
+rx.data[0..6] (starting at byte 9) carry the individual probe
+temperatures in =C2=B0C (as printed by the downstream driver's debug
+trace in exynos_acpm_tmu_set_read_temp()).
+
+Across 3315 unique replies logged on Pixel 6, the probes differed in
+3220 of them and rx.temp matched max(rx.data[0..n-1]) in all 3315
+(for example, on the 5-probe big cluster: rx.temp=3D76 with
+rx.data[0..4]=3D[60, 70, 71, 74, 76]).
+
+I will clarify this in the commit message for v4.
+
+> > Both Cortex-X1 cores loaded for 8 s:
+> >=20
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 step_wise=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 power_allocator
+> > =C2=A0 before=C2=A0 22-37=C2=A0 99-100 =C2=B0C=C2=A0 1.14-1.18=C2=A0 31=
+2-1471 83-84 =C2=B0C 0.51-0.69
+> > =C2=A0 after=C2=A0=C2=A0 85-232 101-102 =C2=B0C 0.87-1.10=C2=A0 28=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 82-83 =C2=B0C 0.50-0.51
+>=20
+> This is confusing. The first column should show number of IRQs and commit
+> title says "fix IRQ storm". The "after" line shows higher number of IRQs,
+> so does it make situation worse than "IRQ storm"?
+>=20
+> Apart from that, it seems that "after" line has higher or the same
+> temperatures and worse throughput. The 0.87 vs 1.18 and for
+> the power_allocator it is 0.50 vs 0.69 -- quite huge loss of
+> throughput.
+> Therefore, the patch more bad things rather that "good" things?
+> At least all of that is confusing, please clarify. Maybe there is some
+> unclear trade-off somewhere.
+
+Right, looking at that table in isolation is confusing, and for v4 I've
+swapped the order of the two driver patches. Both governors behave
+differently here:
+
+- power_allocator: this patch stops the storm, dropping IRQs from
+  312-1471 down to 28 in 8 s (IRQ-thread CPU time 112-695 ms -> 16 ms,
+  kworker CPU time 82-304 ms -> 42-43 ms).
+
+  These intermediate runs are on the un-tuned DT (250 ms polling, no
+  sustainable-power), so power_allocator throttles the big cluster hard
+  (851-984 MHz) whenever the zone crosses the 80 =C2=B0C switch-on trip.
+  The 0.69 M iter/s "before" outlier happened because the 1471 falling
+  interrupts kept unthrottling cpucl2 back to 2802 MHz immediately
+  between 250 ms poll ticks (2.78 s at 2802 MHz in the 1471-IRQ run,
+  1.37 s in the 312-IRQ run, vs 0.44-0.55 s once parked). With patch 2
+  adding sustainable-power and 10 ms polling, power_allocator settles at
+  4-6 IRQs and 1.03-1.14 M iter/s.
+
+- step_wise: as Sashiko also pointed out, applying this patch *without*
+  "add .get_trend()" genuinely regresses step_wise. With 250 ms polling
+  and the default two-sample trend, stopping the sub-poll IRQ chatter
+  removes the extra samples step_wise was accidentally relying on, so it
+  overshoots into the 100 =C2=B0C slot-7 hot trip. There, the hardware-forc=
+ed
+  BIT(8) interrupts fire (85-232 in 8 s) and hardware throttling cuts
+  throughput from 1.14-1.18 to 0.87-1.10 M iter/s.
+
+Putting the v3 split measurements (patches 4, 5 and 7 from the same
+250 ms boot) alongside the v3 cover letter's "patches 1-7" row shows
+the full picture (columns are TMU interrupts, peak big-cluster
+temperature and busy-loop throughput in M iter/s):
+
+Both Cortex-X1 cores loaded for 8 s:
+
+                step_wise                    power_allocator
+  patch 4       22-37  99-100 =C2=B0C  1.14-1.18  312-1471 83-84 =C2=B0C 0.=
+51-0.69
+  + patch 5     85-232 101-102 =C2=B0C 0.87-1.10  28       82-83 =C2=B0C 0.=
+50-0.51
+  + patch 7     4-6    98-100 =C2=B0C  1.03-1.06  28       83-85 =C2=B0C 0.=
+46-0.49
+  patches 1-7*  3-4    93-95 =C2=B0C   1.08-1.18  4-6      89-91 =C2=B0C 1.=
+03-1.14
+
+All eight cores loaded for 60 s, step_wise:
+
+  patch 4       (not collected in that run; see baseline aborts below)
+  + patch 5     3700-4450 104-105 =C2=B0C 0.64-0.66
+  + patch 7     9-95      100-101 =C2=B0C 0.72-0.77
+  patches 1-7*  5         91-93 =C2=B0C   0.70-0.79
+
+* Ranges from the v3 cover letter tables (next-20261123, 10 ms polling
+  and sustainable-power). On next-20261202 the full v3 series gave:
+  - dual-X1 8 s: 3 / 93-94 =C2=B0C / 1.13-1.19 (step_wise) and
+                 4-5 / 91 =C2=B0C / 1.02-1.03 (power_allocator)
+  - all-core 60 s: 5 / 92 =C2=B0C / 0.81 (step_wise) and
+                   5 / 91 =C2=B0C / 0.76 (power_allocator)
+
+In v4 I will reorder "thermal/drivers/samsung: acpm-tmu: add
+.get_trend()" before "fix IRQ storm" and mark it Cc: stable as well,
+so neither bisection nor a stable backport hits that step_wise
+regression, and refresh the single-boot before/after tables in the new
+patch order.
+
+> > All eight cores loaded for 60 s under step_wise,
+> > after: 3700-4450 interrupts, 104-105 =C2=B0C, 0.64-0.66 M iter/s.
+>=20
+> And "before"?
+
+In the earlier baseline boots on the stock 105 =C2=B0C critical trip the
+tests can not run to completion because of overheating / emergency
+reboot. To avoid that, they abort at 101-102 =C2=B0C (after ~20 seconds
+at most):
+
+  boot 1  3372  101 =C2=B0C  0.82  (21.5 s)
+          69    101 =C2=B0C  0.94  (0.32 s warm retry)
+  boot 2  2030  101 =C2=B0C  0.87  (14.0 s)
+          147   102 =C2=B0C  0.87  (0.55 s warm retry)
+
+I will collect the full 60 s "before" cell on the 115 =C2=B0C critical trip
+for v4 and include it alongside the reordered patch tables.
+
+Best regards,
+Andr=C3=A9
