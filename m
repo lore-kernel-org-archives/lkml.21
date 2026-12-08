@@ -1,68 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712432;
-	b=Cx3dZLhEvQsaJI0QdC50ztG0gnlhweOjFIjL96YOtpawC0NKaj2iX7LsacKFL51eejgL
-	 kEFFPDokbH8FEGCeLLbLbSxaexyOB7ZTaSuWAcwIK2rcWPLO4vcAnVexlilEro3Ts3TsN
-	 8gxgwnOAYkYKJBpQUnXc/nqWVVqxRemRZiy6oit2Xy/vWJvYNsdwCsXzpx/i+q44+OxNK
-	 UfYm+GgVcABb6Q/1xsCEfQXr5ZGKVAtGYDR9HaNADBJz1bx4qaYi/75gxZykYKXj3VaHI
-	 iyMvPkNaoWSd0/cCXdTKyQSdQWBYZb9sOc9jvP4J1FKvQUbj6Z7A+lEZxuv0SlsBPZg==
+	t=1796712438;
+	b=LF1GWCKe8pP/X+kLBn+Tr07z2OUfCXFuN9AOHIE4NTc30hrEbT0fzBHITUfAqbyJnUv+
+	 Z1avghGAvSIBKofvvkUDkQCfQZoFWMr/d2mcSHvGvsUNm8zGKz2YC+uNOSCpXUljNX0h1
+	 k0Ryfy/Gi6hZPse76IaNjEaHU1XP7OgWw2pcvcycxx9ysuHKpUi2wCtta/FDHIxFXuvwj
+	 s/E/xfizY7PxaOcaOsh8yZFkTKyHqnqohX+V+8O9HJ3D61iZaErgDmMqU8Sq6AhKTwGxW
+	 88QKFmb9Gq7SpQeaMfhVXim/kSzFu8M5H+2/vfPHF/o3Y+gcG7fkYOn7kMO4r876+Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712438;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=pq6ek7aHMXjuPUc9UGVIy8/+7frgurKWi3ZFgSQ2Kvc=;
-	b=YVYUioAdyVtjS7UIddps9oY7wn0qFxiWxT4dlmw6fwO2dKIVHuyh9QVwZWlfGpfU+ke5
-	 ubTNkA1ZvSVz8vw1Tu2fy3aLo8TYJ1DDL+xXYFnWpZ8xE8+wwT/ecuxFGuKR5R1+wf9Aw
-	 Al+F79ReTrKB/o2o6Gib3KTTphbPWTbfJ+g7CJOQLONBadElRbTUOfsnZGnUXYIPWU851
-	 Iwk3l5LI0pH6fIgSsHvj9dEQFuGyv8ZvS6FyKPuyx8EOnllV8AFnTWkmVRMUf5lGarM8o
-	 XaCaQ43EKYZHyOQwfgG8ErWjC2fvTDsZ0UV7P94l3irqSfVFQi3rz2zWlPdRRGTRqsA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dzffugxjgrkbO7PU+hIsq5I0ib6T9H50aUNMY75A/6U=;
+	b=44VltTIVRYnfWRg4dnh5UkYx2ncx6W1vbFD/4ER5QFBdrUvPHgHBHJPCfRZ5w8ptdQSC
+	 pRy47thLYMHozKqPHFviwq9Z5aZKbUmPikUWQPfe7GN61ComASWFuCvNeGqZAPpTx35ji
+	 hZPZ23JnUETRxigN80YVudMkQGQ4xm6nQAtjG50Oab5cEW1N+26rI0MY4k+HgAxdQQ31H
+	 3Xx1rQp6jzFeQZV3ogDavTPDLIPdm0s3n5L8WDakTE4eoFlgHhY0DepuDEtFxwDZYOI7Z
+	 jF8mu4lZdviNKcyUX6WyFnwWsnCMmq7m+B7+VhZvjJ6KOTMa6wKqSAhs/QIZEvILRsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gmx0FpfR;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="V/m0Iwqn";
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B35606A31D;
-	Tue,  8 Dec 2026 06:47:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B35606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B4A606A335;
+	Tue,  8 Dec 2026 06:47:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B4A606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gmx0FpfR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V/m0Iwqn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796712431; x=1828248431;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=pq6ek7aHMXjuPUc9UGVIy8/+7frgurKWi3ZFgSQ2Kvc=;
-  b=gmx0FpfRtD/nEkzLljmtfqhOUA8/QJT3IsjB2OoDEh1wy/2Ed83JXk6Q
-   aGnyhw6e+bc8Ks7BSxWa8SJslXyZt69OzPsEJ02ikq8vFTR4du1ZxGKbG
-   E0h0JusHGP/HK0hXT1kV4Yeq71N81Z+KINQxyDGKz++MksxTRHYYp0TvR
-   AN8r8Y3XDKyBu2I8Cc1nErY+lWLLkNAIO0tLj5WBYTCb0LJ8kTbBZQpIl
-   WEXwwL4RZVX6xJO8GBmW5MI4zMMAsp/IxHjtzrHy/bQUWWiW+4hawBs7q
-   y0I8uW/gDzQex0PCJ3muECx8ZgJ+0l/8KXmhrnZLVQTMN8mF6BDRvYjF5
-   Q==;
-X-CSE-ConnectionGUID: No+s2299T9qEM1cpE+rF6g==
-X-CSE-MsgGUID: tSACLRfCRsuuXD5UeR7ZDg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5543158"
+  t=1796712438; x=1828248438;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=dzffugxjgrkbO7PU+hIsq5I0ib6T9H50aUNMY75A/6U=;
+  b=V/m0IwqnhK7g94+dPqrXz48pWHjC0cC7McFNGxDlgoXY/XhWiWJTf8JO
+   wsblFOjLzn/eggoNDSJ/3EC0GcdFQXq1XkWUJtxQKBb7aNh+IinZKRpo1
+   VQG2Kr67HDIYubds3IfoIin3M+FGP7k6vr2PofL+iI9KM8B+PtUSTYDWL
+   vHfl1gNC36Xr54yoeEHy9iaapXl+vsEFXcreeHJ7UhVXA8UJjJhRU15ie
+   HgsVLf8WXjqyJUaNmlPT4Ud3+0eIxkyjtY0I/j1TBPw54RqaHvL8BJQuo
+   mgKYLjHW+iefrHe74uA9O2r/NzMLimo2Oip6Oz1ccdF7YyM29AlcM0FCR
+   g==;
+X-CSE-ConnectionGUID: C59XWyViRyGA+MLskMec8w==
+X-CSE-MsgGUID: T5Y3k/6nT0qGBTM0IlgThQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5543179"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5543158"
+   d="scan'208";a="5543179"
 Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:47:09 -0800
-X-CSE-ConnectionGUID: p660HeO/RbWApXW0fojSPw==
-X-CSE-MsgGUID: N+YPE9w5Tsmq7A9yNkIEFA==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:47:18 -0800
+X-CSE-ConnectionGUID: ZqMtV/UWT6epo4bHQqyFfQ==
+X-CSE-MsgGUID: L2Nu4k/bRuaAgeLzBsOEwQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15194086"
+   d="scan'208";a="15194098"
 Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 22:47:03 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 22:47:14 -0800
 From: Kris Pan <kris.pan@intel.com>
 To: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
+Cc: Kris Pan <kris.pan@intel.com>,
+	Ingo Molnar <mingo@redhat.com>,
 	Borislav Petkov <bp@alien8.de>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H. Peter Anvin" <hpa@zytor.com>,
@@ -75,21 +77,13 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	netdev@vger.kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	David Gow <david@davidgow.net>,
-	Marc Zyngier <maz@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Valentin Schneider <vschneid@redhat.com>,
-	iommu@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	Kris Pan <kris.pan@intel.com>
-Subject: [RFC PATCH 0/8] genirq/cpuset: Respect runtime-isolated CPUs for unmanaged IRQ placement
-Date: Tue,  8 Dec 2026 14:44:05 +0800
-Message-ID: <20261208064413.1613273-1-kris.pan@intel.com>
+	Radu Rendec <radu@rendec.net>
+Subject: [RFC PATCH 2/8] genirq: Track automatic vs. explicit affinity provenance
+Date: Tue,  8 Dec 2026 14:44:07 +0800
+Message-ID: <20261208064413.1613273-3-kris.pan@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208064413.1613273-1-kris.pan@intel.com>
+References: <20261208064413.1613273-1-kris.pan@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,206 +95,407 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cpuset.cpus.partition=isolated removes CPUs from scheduler load
-balancing and from HK_TYPE_DOMAIN housekeeping at runtime, but genirq
-does not consume that state.  An unmanaged interrupt placed after the
-partition exists can still land on an isolated CPU: a late
-request_irq() in another container, ndo_open() with
-pci_alloc_irq_vectors(), a ring reset, an SR-IOV VF, the initial x86
-APIC vector or a CPU-hotplug fallback.
+Runtime IRQ isolation has to distinguish an automatically placed
+interrupt from one which was pinned explicitly: only the former may be
+redirected to other housekeeping CPUs when its requested targets become
+isolated.
 
-This RFC covers those windows and only those windows.  Userspace owns
-the partition transition: when a partition is created it migrates the
-pre-existing unmanaged interrupts, and when it is removed it decides
-whether to re-spread them.  These are control-plane operations with no
-hard deadline, and the kernel cannot know which IRQs belong to the
-workload.  genirq owns placement: while a partition exists, a default
-placement, a driver hint, an initial vector, a multi-CPU affinity mask
-and the CPU-hotplug fallbacks are kept off the runtime-isolated CPUs.
-The kernel therefore does not evict an interrupt which was placed
-before the partition was created, and managed interrupts keep their own
-housekeeping set and their upstream behaviour.
+Record the provenance in a private descriptor state bit,
+IRQS_AFFINITY_AUTO, in desc->istate next to IRQS_SYSFS.  istate is
+genirq-private, so the public IRQ_* space and the status_use_accessors
+word stay untouched, irq_modify_status() cannot reach the bit, and it
+survives free_irq()/request_irq().  Descriptor setup, the managed
+affinity update and irq_setup_affinity() set or clear it.  A driver
+hint on an already-managed descriptor does not set it again: the
+managed update clears it on purpose.
 
-Placement avoidance is best-effort, not a hard contract.  genirq steers
-a new unmanaged placement and the CPU-hotplug fallback off the
-runtime-isolated CPUs whenever an online housekeeping CPU is available.
-An explicit request which names only isolated CPUs, an exhausted vector
-space (the -ENOSPC last resort) and the activation path's unfiltered
-last resort can still deliver there.  The partition is not kept empty.
+In-kernel irq_set_affinity_and_hint() is treated as automatic
+placement: the safe default for a driver which binds a queue.  A bare
+irq_set_affinity() is an explicit pin, for example an uncore PMU which
+must be served by the CPU attached to the unit.  Core code which
+restores an affinity it recorded on a driver's behalf uses the
+unexported irq_restore_affinity_auto(); it applies the mask it is given
+and preserves only the placement classification, so a later restore
+cannot turn a pin set in the meantime into an automatic placement, and
+a CPU-offline fallback or a new driver hint has its own transition.  A
+/proc/irq/N/smp_affinity write, irq_force_affinity() and a bare
+irq_set_affinity() clear the bit; subsequent filtering still removes
+isolated CPUs while another online target in the request remains,
+without falling back to CPUs outside it.
 
-Runtime-isolated CPUs are detected as HK_TYPE_DOMAIN_BOOT -
-HK_TYPE_DOMAIN.  A CPU booted with isolcpus=domain is outside that set
-and keeps its historical IRQ semantics.  A mask which still has an
-online target after the subtraction keeps its boot-time isolcpus=domain
-CPUs, whether it was placed automatically or explicitly.  Only when no
-online target remains may an automatic placement fall back to online
-HK_TYPE_DOMAIN CPUs; it prefers the device node and then the other
-nodes the request covers, so a queue hinted onto another socket is not
-pulled back.
+A wired descriptor survives free_irq(), so a user write which clears
+IRQS_AFFINITY_AUTO keeps the next driver on the administrator's pin.
+That matches the IRQD_AFFINITY_SET convention, where a /proc affinity
+survives a driver reload.
 
-The placement provenance decides what is recorded.  An automatic
-placement (the default mask, a driver hint, a core-managed NAPI
-restore) records the mask handed to the chip: it can still name several
-CPUs, and the chip may report a narrower effective affinity.  The
-request was a hint, and the affinity notifier, the reverse map and the
-drivers which compare the recorded affinity with smp_processor_id()
-then see where the interrupt goes without a second placement mask.  A
-chip which defers the move stores the request as the pending mask, so
-the notification queued at request time names the request; once the
-deferred move has been programmed the notifier runs again with the
-recorded placement, and /proc/irq/N/smp_affinity reports the placed
-mask.  The emergency paths which keep the current placement or retry
-the request itself record the request instead.  An explicit request (a
-/proc write, or a bare irq_set_affinity()) keeps the request: the
-filter programs the non-isolated subset while another online target
-remains, but never widens or rewrites it.  irq_force_affinity() bypasses
-the filter and is recorded as passed.
+The bit is read back by __irq_set_affinity() and irq_setup_affinity()
+to restore the previous provenance when an update fails.
+irq_setup_affinity() decides from IRQD_AFFINITY_SET whether the
+placement is automatic again; when none of the recorded targets is
+online, it clears IRQD_AFFINITY_SET and records the placement as
+automatic.
 
-A filtered mask can exhaust the vector space of its targets, and
-isolation is a soft-avoid policy, not a reason to break a working
-configuration: an automatic placement widens to the online
-HK_TYPE_DOMAIN CPUs, honouring irq_default_affinity first and the full
-housekeeping set second, and never uses a boot-time isolcpus=domain CPU
-as an emergency target.  An explicit request is never widened and only
-loses the filter, as before.
+The CPU-hotplug path makes the same transition: when every CPU of a
+request goes offline, migrate_one_irq() replaces the request with the
+online mask, so clear IRQD_AFFINITY_SET and record the placement as
+automatic before the mask reaches the chip, including the -ENOSPC retry
+with the online mask, and restore the previous state if the placement
+fails.  A later runtime-isolation change can then relocate the
+rewritten mask instead of treating it as an explicit request.
 
-Filtering is opt-in: the walk starts at the descriptor's irq_data,
-follows parent_data to the IRQCHIP_AFFINITY_FILTERABLE level which owns
-the delivery target, and every forwarding level on that path which
-implements .irq_set_affinity must be IRQCHIP_AFFINITY_PASSTHROUGH or
-use the generic irq_chip_set_affinity_parent() forwarder.  An unmarked
-level on the path keeps filtering off for the whole chain, so a new or
-unaudited stack does not silently receive a filtered mask.  On x86 the
-APIC vector chip is the delivery level; the IO-APIC, PCI-MSI,
-DMAR/AMDVI, HPET, INTEL-IR, AMD-IR and UV forwarders take the mark.
-GICv3/ITS is not opted in by this RFC.
+The bit is also visible in the debugfs istate line of every descriptor.
 
-The x86 initial vector needs its own treatment:
-x86_vector_activate() and MSI_FLAG_ACTIVATE_EARLY assign the vector
-before irq_setup_affinity() runs, so the activation path evaluates the
-same policy from the descriptor's irq_data and keeps the upstream
-fallback order, subtracting only the runtime-isolated set.  An explicit
-request whose filtered mask has no vector left is retried with the full
-request before any CPU outside it.
+Signed-off-by: Kris Pan <kris.pan@intel.com>
+---
+ include/linux/interrupt.h |   8 +++
+ kernel/irq/cpuhotplug.c   |  27 ++++++++++
+ kernel/irq/debugfs.c      |   1 +
+ kernel/irq/internals.h    |  17 ++++++
+ kernel/irq/irqdesc.c      |   9 ++++
+ kernel/irq/manage.c       | 110 +++++++++++++++++++++++++++++++++++---
+ 6 files changed, 164 insertions(+), 8 deletions(-)
 
-CPU offline funnels migrate_one_irq() through the filtered
-irq_do_set_affinity(), so the emergency cpu_online_mask fallback avoids
-spilling into the partition.  The kernel replaced the request there, so
-the rewritten mask is recorded as an automatic placement; a second
-offline event then relocates it instead of treating it as an explicit
-request.  A CPU coming online leaves unmanaged interrupts alone, as
-upstream does: the kernel does not rebind an explicit request which
-lost its online targets to runtime isolation, and such a request
-converges on the next placement event.
-
-One window remains: an offline CPU which belongs to an isolated
-partition is still reported as housekeeping when it comes online,
-because cpuset defers the housekeeping update to a work item.  A
-placement made before that work runs is not evicted by it.  There is no
-completion notification, so userspace has to re-assert the affinity
-after the CPU has come online and verify that the interrupt has left the
-CPU.
-
-Not in this RFC, deliberately:
-
-  - eviction of pre-existing IRQs on a partition write and the
-    de-isolation re-spread;
-  - the suspend/wakeup deferral of a pending eviction;
-  - the GICv3/ITS opt-in, the dedicated HK_TYPE_IRQ or cgroup opt-in,
-    and a redesign of how housekeeping receives the isolated set.
-
-The RFC is built as a Phase 1 of a larger feature.  A complete
-eviction and de-isolation implementation exists and can follow once
-the placement contract is agreed.
-
-Testing: KUnit exercises the selection, fallback, widening and
-provenance cores; a kselftest drives the cpuset trigger and checks the
-wide-mask subset, the explicit authority and the de-isolation
-readback; an out-of-tree QEMU/KVM test covers the late request, the
-hint redirection, the open/reopen path, the mixed boot/runtime-isolated
-mask, the -ENOSPC keep branch and the threaded broad mask on a boot
-isolcpus=domain kernel.  The series is built for x86_64 SMP and !SMP
-and for arm64 with W=1, and every commit builds alone.
-
-Points for maintainer feedback:
-
-  1. Trigger mask.  The filter follows the runtime cpuset partitions
-     (HK_TYPE_DOMAIN_BOOT - HK_TYPE_DOMAIN) today.  Should it follow
-     all of ~HK_TYPE_DOMAIN, which would also filter boot-time
-     isolcpus=domain CPUs, or wait for an explicit cgroup opt-in or a
-     dedicated HK_TYPE_IRQ?  The helpers are one entry point, so the
-     backing mask can change without touching the policy.
-  2. Hierarchy contract.  Is a per-level FILTERABLE/PASSTHROUGH
-     declaration the right shape, or should filtering be default-on
-     with an opt-out for chips which cannot handle a subset?  A new
-     chip must not silently receive a mask it cannot program.
-  3. Automatic readback.  An automatic placement records the
-     programmed mask, so /proc/irq/N/smp_affinity and the affinity
-     notifier follow the placement instead of the hint.  Without it,
-     drivers such as i40e and iavf see smp_processor_id() outside the
-     notified affinity_mask while polling, abort napi_poll early and
-     force a writeback interrupt, which under load turns into a
-     hard-interrupt loop on the housekeeping CPU; with it, a NAPI reset
-     restores the narrowed mask rather than the original hint.  Is
-     recording the placed mask acceptable, or should the request stay
-     authoritative while consumers query a separate programmed mask?
-
-Kris Pan (8):
-  sched/isolation: Add runtime isolation helpers
-  genirq: Track automatic vs. explicit affinity provenance
-  genirq: Filter unmanaged IRQ affinity against runtime isolation
-  x86/apic: Support runtime IRQ isolation
-  net: Keep core-managed IRQ affinity automatic
-  sched/isolation, docs: Enable runtime IRQ isolation
-  genirq: Add KUnit tests for runtime IRQ isolation
-  selftests/irq: Add the runtime IRQ isolation placement test
-
- Documentation/admin-guide/cgroup-v2.rst      |  11 +-
- Documentation/admin-guide/cpu-isolation.rst  | 133 +++++
- Documentation/core-api/housekeeping.rst      |  14 +-
- Documentation/core-api/irq/irq-affinity.rst  |  14 +
- MAINTAINERS                                  |   1 +
- arch/x86/kernel/apic/io_apic.c               |   6 +-
- arch/x86/kernel/apic/msi.c                   |  17 +-
- arch/x86/kernel/apic/vector.c                | 216 +++++++-
- arch/x86/kernel/hpet.c                       |   3 +-
- arch/x86/platform/uv/uv_irq.c                |   1 +
- drivers/iommu/amd/init.c                     |   3 +-
- drivers/iommu/amd/iommu.c                    |   1 +
- drivers/iommu/hyperv/hv-irq-remap-x86.c      |   1 +
- drivers/iommu/intel/irq_remapping.c          |   2 +
- drivers/irqchip/irq-msi-lib.c                |   5 +-
- include/linux/interrupt.h                    |   8 +
- include/linux/irq.h                          |  70 +++
- include/linux/sched/isolation.h              |  36 ++
- kernel/irq/Kconfig                           |  23 +
- kernel/irq/Makefile                          |   2 +
- kernel/irq/cpuhotplug.c                      |  27 +
- kernel/irq/debugfs.c                         |  13 +
- kernel/irq/internals.h                       |  59 +++
- kernel/irq/irqdesc.c                         |   9 +
- kernel/irq/isolation.c                       | 396 +++++++++++++++
- kernel/irq/isolation_test.c                  | 490 +++++++++++++++++++
- kernel/irq/manage.c                          | 290 ++++++++---
- kernel/irq/migration.c                       |  15 +
- kernel/irq/msi.c                             |  11 +-
- kernel/sched/isolation.c                     |  40 ++
- net/core/dev.c                               |   2 +-
- tools/testing/selftests/Makefile             |   1 +
- tools/testing/selftests/irq/Makefile         |   4 +
- tools/testing/selftests/irq/config           |   7 +
- tools/testing/selftests/irq/irq_isolation.sh | 350 +++++++++++++
- tools/testing/selftests/irq/settings         |   1 +
- 36 files changed, 2202 insertions(+), 80 deletions(-)
- create mode 100644 kernel/irq/isolation.c
- create mode 100644 kernel/irq/isolation_test.c
- create mode 100644 tools/testing/selftests/irq/Makefile
- create mode 100644 tools/testing/selftests/irq/config
- create mode 100755 tools/testing/selftests/irq/irq_isolation.sh
- create mode 100644 tools/testing/selftests/irq/settings
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index ee2dd5349697d..7e936150dfc83 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
+@@ -318,6 +318,8 @@ struct irq_affinity_desc {
+ extern cpumask_var_t irq_default_affinity;
+ 
+ extern int irq_set_affinity(unsigned int irq, const struct cpumask *cpumask);
++/* Core-internal only; drivers must use irq_set_affinity_and_hint() */
++int irq_restore_affinity_auto(unsigned int irq, const struct cpumask *cpumask);
+ extern int irq_force_affinity(unsigned int irq, const struct cpumask *cpumask);
+ 
+ extern int irq_can_set_affinity(unsigned int irq);
+@@ -382,6 +384,12 @@ static inline int irq_set_affinity(unsigned int irq, const struct cpumask *m)
+ 	return -EINVAL;
+ }
+ 
++static inline int irq_restore_affinity_auto(unsigned int irq,
++					    const struct cpumask *m)
++{
++	return -EINVAL;
++}
++
+ static inline int irq_force_affinity(unsigned int irq, const struct cpumask *cpumask)
+ {
+ 	return 0;
+diff --git a/kernel/irq/cpuhotplug.c b/kernel/irq/cpuhotplug.c
+index cd5689e383b00..55da84041d991 100644
+--- a/kernel/irq/cpuhotplug.c
++++ b/kernel/irq/cpuhotplug.c
+@@ -56,6 +56,9 @@ static bool migrate_one_irq(struct irq_desc *desc)
+ 	struct irq_chip *chip = irq_data_get_irq_chip(d);
+ 	bool maskchip = !irq_can_move_pcntxt(d) && !irqd_irq_masked(d);
+ 	const struct cpumask *affinity;
++	bool was_auto = irq_affinity_is_auto(desc);
++	bool had_set = irqd_has_set(d, IRQD_AFFINITY_SET);
++	bool provenance = false;
+ 	bool brokeaff = false;
+ 	int err;
+ 
+@@ -122,6 +125,19 @@ static bool migrate_one_irq(struct irq_desc *desc)
+ 		}
+ 		affinity = cpu_online_mask;
+ 		brokeaff = true;
++		/*
++		 * The kernel replaces the request with the online mask, so
++		 * the recorded mask is no longer the administrator's pin.
++		 * Record the placement as automatic, exactly like
++		 * irq_setup_affinity() does for a request which lost every
++		 * online target; otherwise a later isolation filter treats
++		 * the rewritten mask as an explicit request and can program
++		 * a runtime-isolated CPU while a housekeeping CPU is
++		 * online.
++		 */
++		irqd_clear(d, IRQD_AFFINITY_SET);
++		irq_affinity_set_auto(desc);
++		provenance = true;
+ 	}
+ 	/*
+ 	 * Do not set the force argument of irq_do_set_affinity() as this
+@@ -142,6 +158,11 @@ static bool migrate_one_irq(struct irq_desc *desc)
+ 
+ 		affinity = cpu_online_mask;
+ 		brokeaff = true;
++		if (!provenance) {
++			irqd_clear(d, IRQD_AFFINITY_SET);
++			irq_affinity_set_auto(desc);
++			provenance = true;
++		}
+ 
+ 		err = irq_do_set_affinity(d, affinity, false);
+ 	}
+@@ -150,6 +171,12 @@ static bool migrate_one_irq(struct irq_desc *desc)
+ 		pr_warn_ratelimited("IRQ%u: set affinity failed(%d).\n",
+ 				    d->irq, err);
+ 		brokeaff = false;
++		if (provenance) {
++			if (had_set)
++				irqd_set(d, IRQD_AFFINITY_SET);
++			if (!was_auto)
++				irq_affinity_clr_auto(desc);
++		}
+ 	}
+ 
+ 	if (maskchip && chip->irq_unmask)
+diff --git a/kernel/irq/debugfs.c b/kernel/irq/debugfs.c
+index 5c5ebaee35f2c..e899bb524d850 100644
+--- a/kernel/irq/debugfs.c
++++ b/kernel/irq/debugfs.c
+@@ -152,6 +152,7 @@ static const struct irq_bit_descr irqdesc_istates[] = {
+ 	BIT_MASK_DESCR(IRQS_PENDING),
+ 	BIT_MASK_DESCR(IRQS_SUSPENDED),
+ 	BIT_MASK_DESCR(IRQS_NMI),
++	BIT_MASK_DESCR(IRQS_AFFINITY_AUTO),
+ };
+ 
+ 
+diff --git a/kernel/irq/internals.h b/kernel/irq/internals.h
+index 703a062be8783..06cfa77409022 100644
+--- a/kernel/irq/internals.h
++++ b/kernel/irq/internals.h
+@@ -64,6 +64,7 @@ enum {
+  * IRQS_SUSPENDED		- irq is suspended
+  * IRQS_NMI			- irq line is used to deliver NMIs
+  * IRQS_SYSFS			- descriptor has been added to sysfs
++ * IRQS_AFFINITY_AUTO		- affinity placement was chosen automatically
+  */
+ enum {
+ 	IRQS_AUTODETECT		= 0x00000001,
+@@ -77,8 +78,24 @@ enum {
+ 	IRQS_TIMINGS		= 0x00001000,
+ 	IRQS_NMI		= 0x00002000,
+ 	IRQS_SYSFS		= 0x00004000,
++	IRQS_AFFINITY_AUTO	= 0x00008000,
+ };
+ 
++static inline bool irq_affinity_is_auto(struct irq_desc *desc)
++{
++	return desc->istate & IRQS_AFFINITY_AUTO;
++}
++
++static inline void irq_affinity_set_auto(struct irq_desc *desc)
++{
++	desc->istate |= IRQS_AFFINITY_AUTO;
++}
++
++static inline void irq_affinity_clr_auto(struct irq_desc *desc)
++{
++	desc->istate &= ~IRQS_AFFINITY_AUTO;
++}
++
+ #include "debug.h"
+ #include "settings.h"
+ 
+diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
+index 7cbcc3fb9e6d4..79e4c33099a01 100644
+--- a/kernel/irq/irqdesc.c
++++ b/kernel/irq/irqdesc.c
+@@ -138,6 +138,7 @@ static void desc_set_defaults(unsigned int irq, struct irq_desc *desc, int node,
+ 	irq_settings_clr_and_set(desc, ~0, _IRQ_DEFAULT_INIT_FLAGS);
+ 	irqd_set(&desc->irq_data, IRQD_IRQ_DISABLED);
+ 	irqd_set(&desc->irq_data, IRQD_IRQ_MASKED);
++	irq_affinity_set_auto(desc);
+ 	desc->handle_irq = handle_bad_irq;
+ 	desc->depth = 1;
+ 	desc->irq_count = 0;
+@@ -536,6 +537,14 @@ static int alloc_descs(unsigned int start, unsigned int cnt, int node,
+ 		desc = alloc_desc(start + i, node, flags, mask, owner);
+ 		if (!desc)
+ 			goto err;
++		/*
++		 * A managed interrupt is placed by irq_create_affinity_masks()
++		 * (MSI or core affinity allocation, not only blk-mq) and does
++		 * not take part in the runtime isolation filter.  It must not
++		 * be reported as automatically placed.
++		 */
++		if (irqd_affinity_is_managed(&desc->irq_data))
++			irq_affinity_clr_auto(desc);
+ 		irq_insert_desc(start + i, desc);
+ 		irq_sysfs_add(start + i, desc);
+ 		irq_add_debugfs_entry(start + i, desc);
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index ec3ecb0e48cec..ae9eedf6f9664 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
+@@ -452,6 +452,10 @@ int irq_update_affinity_desc(unsigned int irq, struct irq_affinity_desc *affinit
+ 		}
+ 
+ 		cpumask_copy(desc->irq_common_data.affinity, &affinity->mask);
++		if (!affinity->is_managed)
++			irq_affinity_set_auto(desc);
++		else
++			irq_affinity_clr_auto(desc);
+ 
+ 		/* Restore the activation state */
+ 		if (activated)
+@@ -461,16 +465,58 @@ int irq_update_affinity_desc(unsigned int irq, struct irq_affinity_desc *affinit
+ 	return -EINVAL;
+ }
+ 
++enum irq_affinity_origin {
++	IRQ_AFFINITY_SET_AUTO,
++	IRQ_AFFINITY_RESTORE_AUTO,
++	IRQ_AFFINITY_CLEAR_AUTO,
++};
++
+ static int __irq_set_affinity(unsigned int irq, const struct cpumask *mask,
+-			      bool force)
++			      bool force, enum irq_affinity_origin origin)
+ {
+ 	struct irq_desc *desc = irq_to_desc(irq);
++	bool old_auto;
++	int ret;
+ 
+ 	if (!desc)
+ 		return -EINVAL;
+ 
+ 	guard(raw_spinlock_irqsave)(&desc->lock);
+-	return irq_set_affinity_locked(irq_desc_get_irq_data(desc), mask, force);
++	old_auto = irq_affinity_is_auto(desc);
++	switch (origin) {
++	case IRQ_AFFINITY_SET_AUTO:
++		/*
++		 * Managed interrupts never carry the automatic placement
++		 * bit: irq_update_affinity_desc() clears it when the
++		 * descriptor becomes managed, and a driver hint on an
++		 * MSI-X vector must not set it again.
++		 */
++		if (!irqd_affinity_is_managed(&desc->irq_data))
++			irq_affinity_set_auto(desc);
++		break;
++	case IRQ_AFFINITY_RESTORE_AUTO:
++		/*
++		 * Leave the provenance alone.  Restoring a recorded
++		 * automatic placement must not turn an explicit pin which
++		 * was set in the meantime back into automatic placement:
++		 * a /proc/irq/N/smp_affinity write stays authoritative
++		 * across a device reset.  The bit is already set when the
++		 * placement is still automatic, so there is nothing to do.
++		 */
++		break;
++	case IRQ_AFFINITY_CLEAR_AUTO:
++		irq_affinity_clr_auto(desc);
++		break;
++	}
++
++	ret = irq_set_affinity_locked(irq_desc_get_irq_data(desc), mask, force);
++	if (ret) {
++		if (old_auto)
++			irq_affinity_set_auto(desc);
++		else
++			irq_affinity_clr_auto(desc);
++	}
++	return ret;
+ }
+ 
+ /**
+@@ -479,13 +525,45 @@ static int __irq_set_affinity(unsigned int irq, const struct cpumask *mask,
+  * @cpumask:	cpumask
+  *
+  * Fails if cpumask does not contain an online CPU
++ *
++ * The affinity is recorded as an explicit request.  Runtime IRQ
++ * isolation still subtracts the runtime-isolated CPUs from the mask the
++ * chip is programmed with while the request keeps another online
++ * target; the request itself remains the last resort and is never
++ * widened to CPUs outside it.  This is the safe default for a driver
++ * which needs the interrupt on one specific CPU, for example an uncore
++ * PMU which must be served by the CPU attached to the unit.  A driver
++ * which binds a queue for load spreading uses
++ * irq_set_affinity_and_hint() instead, which keeps the placement
++ * automatic.
+  */
+ int irq_set_affinity(unsigned int irq, const struct cpumask *cpumask)
+ {
+-	return __irq_set_affinity(irq, cpumask, false);
++	return __irq_set_affinity(irq, cpumask, false, IRQ_AFFINITY_CLEAR_AUTO);
+ }
+ EXPORT_SYMBOL_GPL(irq_set_affinity);
+ 
++/**
++ * irq_restore_affinity_auto - Restore a recorded irq affinity
++ * @irq:	Interrupt to set affinity
++ * @cpumask:	cpumask
++ *
++ * Same as irq_set_affinity(), but leaves the placement provenance
++ * alone: an interrupt which is still automatically placed stays
++ * automatic, and an explicit pin stays explicit.  It is for core code
++ * which restores a placement it recorded on a driver's behalf, for
++ * example after a device reset; it does not turn an administrator's
++ * /proc/irq/N/smp_affinity write into an automatic placement.
++ *
++ * Not exported: it is core-only, not for drivers themselves.  A driver
++ * which wants automatic placement uses irq_set_affinity_and_hint().
++ */
++int irq_restore_affinity_auto(unsigned int irq, const struct cpumask *cpumask)
++{
++	return __irq_set_affinity(irq, cpumask, false,
++				  IRQ_AFFINITY_RESTORE_AUTO);
++}
++
+ /**
+  * irq_force_affinity - Force the irq affinity of a given irq
+  * @irq:	Interrupt to set affinity
+@@ -499,11 +577,12 @@ EXPORT_SYMBOL_GPL(irq_set_affinity);
+  */
+ int irq_force_affinity(unsigned int irq, const struct cpumask *cpumask)
+ {
+-	return __irq_set_affinity(irq, cpumask, true);
++	return __irq_set_affinity(irq, cpumask, true, IRQ_AFFINITY_CLEAR_AUTO);
+ }
+ EXPORT_SYMBOL_GPL(irq_force_affinity);
+ 
+-int __irq_apply_affinity_hint(unsigned int irq, const struct cpumask *m, bool setaffinity)
++int __irq_apply_affinity_hint(unsigned int irq, const struct cpumask *m,
++			      bool setaffinity)
+ {
+ 	int ret = -EINVAL;
+ 
+@@ -512,8 +591,8 @@ int __irq_apply_affinity_hint(unsigned int irq, const struct cpumask *m, bool se
+ 		ret = 0;
+ 	}
+ 
+-	if (!ret && m && setaffinity)
+-		__irq_set_affinity(irq, m, false);
++	if (!ret && setaffinity && m)
++		__irq_set_affinity(irq, m, false, IRQ_AFFINITY_SET_AUTO);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(__irq_apply_affinity_hint);
+@@ -595,6 +674,8 @@ int irq_setup_affinity(struct irq_desc *desc)
+ {
+ 	struct cpumask *set = irq_default_affinity;
+ 	int node = irq_desc_get_node(desc);
++	bool old_auto, set_auto;
++	int ret;
+ 
+ 	static DEFINE_RAW_SPINLOCK(mask_lock);
+ 	static struct cpumask mask;
+@@ -628,7 +709,20 @@ int irq_setup_affinity(struct irq_desc *desc)
+ 		if (cpumask_intersects(&mask, nodemask))
+ 			cpumask_and(&mask, &mask, nodemask);
+ 	}
+-	return irq_do_set_affinity(&desc->irq_data, &mask, false);
++	/*
++	 * Read IRQD_AFFINITY_SET after the block above: it may have been
++	 * cleared because the requested targets are offline, in which case
++	 * this placement is automatic again.
++	 */
++	old_auto = irq_affinity_is_auto(desc);
++	set_auto = !irqd_has_set(&desc->irq_data, IRQD_AFFINITY_SET) &&
++		   !irqd_affinity_is_managed(&desc->irq_data);
++	if (set_auto)
++		irq_affinity_set_auto(desc);
++	ret = irq_do_set_affinity(&desc->irq_data, &mask, false);
++	if (ret && set_auto && !old_auto)
++		irq_affinity_clr_auto(desc);
++	return ret;
+ }
+ #else
+ /* Wrapper for ALPHA specific affinity selector magic */
 -- 
 2.43.0
 
