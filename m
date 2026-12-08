@@ -1,86 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.240
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766199;
-	b=wdYT1PrHkD1/n5C9Mf4jrn8tbzQK5gCiazeCNj+NSauG3NFba0QdhD2rkGIepir6MH7l
-	 xx7X1YMVs7x6oJZXPTuTzvAhnps5t3bdXagT0q2T8OwNDfSiwLI+DHbXjNidmgS36mAN7
-	 bhoBNBOUNhB3s+5HlaXDZ01zNoLSecJ4G9uiui1Ic7IKpxSfL0n4YVGlqrdUai6y1Vp44
-	 MqySE/QwaHIwoPMGSRIKO9T9t1v72prDGNxG6Erg9jwZhPUMPGSJQvlk8tvBIk9IdDzwh
-	 sD3VXQft1AGaswTxHps1YK9GJ/o8fnLkLc+vSdmZkE8mxVD6T4PZQrVa7SeEGzGM0lw==
+	t=1796766213;
+	b=3hKzoc1J/+YIYgpSL2vVJYzrcohZsJwgpi8yL5LPFE6AjLvkFUCgLMWBcHz7yr3+ubJ9
+	 CGues6CSArJhGoOCzXD5VJyq9IS/LP9JSsSiFbfIa49HRE0LSvw2S3p3DPL3AtVvtFr1s
+	 /JL0mj1md/RvwsBO3xauqb4V2BdZ48JBEGnKzBGlY79nNPNwbgMiy5oAbmqbXyQPtwcqX
+	 52Q9rQJrjJOeeVgJrLWVYrEZpRWQMOZAq6ofgXc5x4Co9F8yDRUHBZPePFNK99KQgWl5V
+	 +FWbkltK+RH2NtZZUqYBqsHUA21LL8cT2lw4ErazakyQLHA47qe49V1WQIMPcNEsleQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766199;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZNlq1uDai8QEs/bXueZVDLcwcj79UrUs6LHq1kyfjrU=;
-	b=euFxzj/5Bpn9TRP9okO1T3zksO4ymwhvO9CshnVQmn0sOuiRsTrIxi+Dx4Dntpxi4aIY
-	 PpCEgYrd7lgNf3DV6SMcT3rvJjAQPnY8dj5a/faz8WBAPo6yDimYUnpYZBAj57G67NCYx
-	 vl9fZonWJyZk9sfVQpeV7eb52NiiKRv0rWTMbmENJSoYXfn3ESRmbsbB9GW3RzCbzbjck
-	 RLi4Klo0z1x5QCN/FP1LZMqxKRnDql4rZdWq8zIQTIbIm955QPtzcdlqOImKacYJmVIc6
-	 0FwkWuMtn0KgSYsUsiLCfamp6w7JxjtaPAW68K7wKJfIS4GC0zMclGT/aBky9nnqt0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766213;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=30ee55VJLSNMfs1cZ8X6PRTFBHIdbPXsofAuOiycLOM=;
+	b=JplZue4oMAoS03sY3B7ixaPZzyqfFe/mllVlpJgT0rhHu7RGUwMW3/KuPOb2ry1bpiqd
+	 QLdtd+5oQxDcJD0E3uUUVVrZ+lvdzPpBcwO7nkZqwUgBs0ZUGZP9GJ5+Ka7r2ydyimEUs
+	 sdkhBzfUpXYyodpPPFyw2E3/anYJWtdTJo2HQBwfeJcnUmrj+m2JolKe1mb6OlniNXXaE
+	 dKJLinOQDFfZ6ZzLZe5ZEeUv/k7EAtaOiHEiVXn4gMy4F73iknWbXGX27xWl92JWBtqzL
+	 9OB35c2ub1xY9bsnsLCleS+tOUVyooKXgWnC1c1GGzA/wvgzo520gzrUD+Yq/RXbfBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxfoundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VVhpuycn;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr;
+	arc=none smtp.remote-ip=91.218.175.240
+Received: from mta0.migadu.com (out-240.mta0.migadu.com [91.218.175.240])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFEA606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CFEA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE8A606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE8A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VVhpuycn
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8629fc8ad64so158993a34.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:43:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796766197; x=1797370997; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZNlq1uDai8QEs/bXueZVDLcwcj79UrUs6LHq1kyfjrU=;
-        b=VVhpuycnJftBWuH+6s0wPi2BbVwhfWezUZF077X9kp8yGRQEQ/adaA7zP4kaZSoCRV
-         HdCaOOsHppiugqiwwZDNde2kmC5MXIgY5AD2NVZrvvoNltwJC5MZ7PA9tIllxhPuqbPf
-         zKYYTSObEEVF6sonCz2d6mndFhLekjPQlDikY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796766197; x=1797370997;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZNlq1uDai8QEs/bXueZVDLcwcj79UrUs6LHq1kyfjrU=;
-        b=xhCszTnH470UF/4fmd09CQq4qBIw1NeZSgJ7a9jAcdEFA8aSROXrgWNhAiWmpWHRth
-         V1NlfEMCWjzZjbiV4z/B5pqb4NeyZPsbpQCWLAHM2btheZT1q9+AQXsmcZyjRYAnYK0/
-         SKyCVzieB9JxqO10fayKQLV/9sxMVxmpX6VFBtHiNPpW2EzxSUDSE2ODBHDM+Uo8v3tm
-         8cH1ILT9mJM+ks312PHlsdW748+ZC5POLWduzpKi7OuFeLcPKZ2yVebTfhKnd7YRHLOB
-         onzWZqb9Aax1I6nsblwp5LEf7mNellswJLwoqduQimLaxSxFWVfGthw7SpSFoIAMTWzo
-         zj0g==
-X-Forwarded-Encrypted: i=1; AL+hErESFFBLSjEqZ6uD8/fhpPWclabZ71aaqhuNxFNoV/STtBjrdujgiU2eqwHGb6u2QSCsB6cP5KZs6wvSVgo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+sEXLWgadVdzKMIX6gIwKBl8B69EheVb5Xz7DwiBY0Y1+ugxFa
-	JvYlSGaipfVPzWKFuevcfEFudIirLzOHNYMZIzMmFA22kXF5G16OOWp7zecR/fG4mGHk0ZNjV/o
-	c3/x1qyA=
-X-Gm-Gg: AZFdTZfMLLyAEW1OuToCWOm7+8ROh2ArciY59L6Nhj/J8olP109IfDWl66kBpRKroP7
-	k/JE8txVd92fq2eQLw95AZWqms7HKPvD6vlk9Xo5nBhHcUvG2nqVjg++YfZDvG3q6T4b0yVCRld
-	JY9u5zFjMyc8Tq7LRdffcd3kyJchDf63SoRyH0C9WKOM0rJBRP9uJtj5h89yR3mrq1icUjsCiWz
-	hGNAMpNN7SwIaLQe8eI4t3Sf161a6yu8vhXVhjJK4YURCu0qSadR1IeIHUIGdaI0elSaPWvped8
-	4NPujFKm0FreIo6gRlGCWfcHcaioBpqF+5Gn5ykEMTWNiEp/hmdSPjoXuMVu7/Bsw7xyv2FU/4L
-	dsz3MiKSj/GdGpM86HTevwQTQ91VtBo7IGsKqqr/Yt6Tu5blBbjEMybuhPI+QOHKJuPRKrw65ip
-	DQ9IGl83LhQU36yt/mtQGv8Q7qAdewqUMipmFGcyskSqme3VUXID1ExdP9+coWJ2RGYWQtWaLaB
-	xwTbCIodJr11nAnu01I9GdwhDaY7SsC+YRE/ViYgLy2C7Jmc1/BqQH9JphOzkqn0L9XPXLI2Cjl
-	svrfKazkYWazyZLhucnIxhnK7S6l7ko1cw9pxA==
-X-Received: by 2002:a05:6830:3499:b0:862:8364:7962 with SMTP id 46e09a7af769-8643c46c2a9mr524137a34.23.1796766197422;
-        Tue, 08 Dec 2026 13:43:17 -0800 (PST)
-Received: from [192.168.1.128] ([38.15.57.99])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55d5b2sm375750a34.1.2026.12.08.13.43.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 13:43:16 -0800 (PST)
-Message-ID: <21fefc4f-ce71-4363-99fe-2f1a8fb6e03e@linuxfoundation.org>
-Date: Tue, 8 Dec 2026 14:43:15 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=EWwZ/YrEg6DooP8R1za+SSYhv4xzzihiqWRNF574S14=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796766211; v=1; x=1797371011;
+ b=DbHlQUPr2p+WesPqeunA4yV0/tf01PhGoaBSXpMn/+q54xpDiKfUpMT9h0j2uzT4QRCfbw6h
+ WcqCdPfnmOvHBDZb0FZQ/sFOfbtWtGP4zD053U9AJs7UPaVE3o6PefDHEVYVpXmf0RKQe6QtUM2
+ fJsFT1wN7TjWweuVm4SnAdG4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 39c9c5e70c31326f;
+	Tue, 08 Dec 2026 21:43:31 +0000
+X-Mizu-Trace-ID: 39c9c5e70c31326f
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 13:43:29 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
+Message-ID: <axh5roIsqZNBvXkO@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
+ <20261204184041.1489976-12-shakeel.butt@linux.dev>
+ <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,51 +71,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] usbip: usbip_host: remove legacy rebind_store in
- favor of drivers_probe
-To: Lucas Pascal <lucas.pascal@pqshield.com>
-Cc: jeffinphilip14@gmail.com, gregkh@linuxfoundation.org, i@zenithal.me,
- shuah@kernel.org, valentina.manea.m@gmail.com, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- syzbot+af76b01c9a0f0ab60fb0@syzkaller.appspotmail.com,
- Shuah Khan <skhan@linuxfoundation.org>
-References: <eeb557fb-7ae5-42f6-8167-83c3828169ef@linuxfoundation.org>
- <20261127151513.356045-1-lucas.pascal@pqshield.com>
-Content-Language: en-US
-From: Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <20261127151513.356045-1-lucas.pascal@pqshield.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
 
-On 11/27/26 08:15, Lucas Pascal wrote:
-> On 9/26/26 13:49, Shuah Khan wrote:
->> I want to know your test setup. Can you reproduce this with usbip host and
->> running bind command from the tool?
->>
->> Also send me the error messages.
+
+Thanks a lot Tejun for really awesome suggestions. One point below:
+
+On Tue, Dec 08, 2026 at 08:14:03AM -1000, Tejun Heo wrote:
+> Hello,
+> 
+> On Fri, Dec 04, 2026 at 10:40:40AM -0800, Shakeel Butt wrote:
+> > cgroup_mutex kept the cgroup and its subtree stable, and blocked
+> > migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
+> > kill. Replace it:
+> 
+> I don't think we need to replace most of these. They were extra semantics
+> that we got out of holding cgroup_mutex. The only guarantee we need is that
+> every task which is in the subtree at the time of the kill gets killed.
+> When a task moving into or out of the subtree, whether through migration
+> or CLONE_INTO_CGROUP, races a kill, the order between the two can't be
+> strictly defined and either outcome is fine.
+> 
+> The same goes for a switch to threaded during a kill. A thread which joins
+> the cgroup afterwards is a task moving into the subtree, and it's fine if
+> its process gets killed. Refusing cgroup.kill on a cgroup which is already
+> threaded or below one is enough.
+> 
+> So, the races that need covering are forks and migrations within the
+> subtree. For migrations, can't we do something similar to what we do for
+> forks: detect any migration within the subtree and walk again if there was
+> one? Migration is a cold path after all. Something like:
+> 
+> 	/*
+> 	 * In struct cgroup. Changes whenever a task moves between two
+> 	 * css_sets which are both in the subtree.
+> 	 */
+> 	seqcount_spinlock_t subtree_migrate_seq;
+> 
+> 	/*
+> 	 * In cgroup_migrate_execute() and, for CLONE_INTO_CGROUP,
+> 	 * cgroup_post_fork(), under css_set_lock.
+> 	 */
+> 	for (i = 1; i <= min(src->level, dst->level); i++) {
+> 		if (src->ancestors[i] != dst->ancestors[i])
+> 			break;
+> 		write_seqcount_invalidate(&src->ancestors[i]->subtree_migrate_seq);
+> 	}
+> 
+> 	/* cgroup_kill() */
+> 	do {
+> 		seq = read_seqcount_begin(&cgrp->subtree_migrate_seq);
+> 		/* walk the subtree */
+> 	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq));
+> 
+> All the signals then come from the writer, so cgroup_kills, the writer pid
+> and the forced SIGKILL decisions wouldn't be needed, and neither would the
+> EBUSY on the switch to threaded and CGRP_THREADED.
+> 
+> For forks, kill_seq had a single writer because of cgroup_mutex. Maybe add
+> a per-cgroup mutex which __cgroup_kill() holds while walking the cgroup's
+> tasks? Then, kill_seq can be the seqcount from the 02/12 thread and
+> nr_killing isn't needed.
+
+I want to avoid any mutex in this code path as I plan to expose this to BPF
+based oom-killer. I will see what I can do here.
 
 > 
-> Hi Shuah, Jeffin,
+> AFAICS, cgroup_post_fork() then only needs to test the kill_seq of the
+> parent's cgroup, for CLONE_INTO_CGROUP too. If the parent's cgroup was
+> walked before the fork sampled kill_seq, the fork fails on the pending
+> SIGKILL. If it's walked between the sample and the child being linked,
+> kill_seq changes. If it's walked after that, the kill is still running and
+> sees the link in subtree_migrate_seq. That would take out subtree_kill_seq
+> and nr_subtree_kills too.
 > 
-> We hit a crash in do_rebind() on production servers, with the usbip
-> tool and no fuzzing involved. In our case the pointer is not NULL but
-> dangling: stub_probe() saves the usb_device in busid_priv->udev without
-> a reference, and nothing clears it when the device is disconnected.
+> Thanks.
 > 
-> Our servers export USB debug probes with usbip, each probe connected
-> through external powered USB hubs. When a probe stops responding while
-> exported, closing its usbip connection makes usbip-host reset it; the
-> reset fails and the hub driver disconnects it. The "usbip unbind" that
-> follows writes the busid to "rebind", and do_rebind() passes the freed
-> usb_device to device_attach().
-> 
-> Kernel log, trimmed ("usbip detach", then "usbip unbind -b 1-3.3.4"
-> started at 08:24:36.9; 3-2 is the vhci_hcd side, on the same host):
-
-I no longer have your patches in my inbox. Please resend them describing
-the problem and your proposed fix in your own words. Please include how
-you found the problem, how to reproduce this.
-
-thanks,
--- Shuah
+> --
+> tejun
