@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756484;
-	b=meYhQTYI9tYiALfSUOjySWI8qZshxbcA0E+vtOyvSvvFcXqP2lgh605FdcWn94ryogAn
-	 CfBREc3eJ1HMyOStALlfbCuUXvzAQuGcLlkVejE+m1vNj9A7URGgZ4uUItqiVg2sFR95z
-	 3SJS+1LOvx7ijvtaUONcuxuhK6QrOvFxqq65Jb5CwMtErLdiqr+1ZiXHTd4wwoYoWykSm
-	 rbxygWQulK35OV/UK7NZo5SJMoQeORWe+3w1Ur2uDj9e4buFgRBR3YGLe9IX22pnHdTCP
-	 Or/9hko2qKxouOkL6Rpz0KIhwbopJ53EcJXKuR/UlWhG/dKbaK5tdcnrYdGdk5vgkeg==
+	t=1796756494;
+	b=LcldSIChbqLGZ8XrVthvOzJmD+KsqDUiZ3mYeNMWAp+N71gHyh4ddZW3VgqHOqeoHiqx
+	 mfvQhZOhTU5I6Wb4pAQAVC05NcwuGYOSUOkBMS7LfD65yaFtMhu/9GnMuLIruyndN3YX/
+	 3hrE+qfDGvSGraDBiVSbPTXsy6FSogdmI/r1eraOQ4IKiFDskX68tZPdBaAKr2FuY5MoP
+	 W6z4ytITJ3L436g3aJBeCrMKVLvgLIiHVfEknyiGt6UOInWsipQn3b0r9Out2P3LSOu5L
+	 qQb/EN7CYf8bp6yrmmS4ylggxqe4JQV3CHMo4cmXzhRXJRPYPQNO5Z7iHnl/gdse3cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756494;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F5i5QVoJ9h3caNPCkVakpzsCGqx/OE4psQztPDV0EBs=;
-	b=eTcEgMHULPzCSEYsAnxarb17nmGMYFvxLaGpzqYWm1MEGwx/A0ONdNaIUwshnyofxvmo
-	 DombbSte3VUIxnUZ7OQbmFEoPO2NPHVq936MYTmccnZw8BGMsGni9x/6BOtz/wp0QFb7N
-	 3Cu3+JM96vvraF3C+Avh+WC8pt+c2YQHnfgks0eLU6vJ1fZu5q5c77a7DghyUAaQiiuf8
-	 33m7lj92b/SgSCZr9h0RdJf3uodqANwxGz7SAFGwAi49nbpcGKI2P5nM5LgF/hXZjU9HK
-	 CIB/bEH7/fj+iym6wW0FrBwrv458LaGeUmthgei64GJg7ysYLzbzS7k4cMKftA6sTsQ==
+	bh=zTpPTpT1O6OXLcH+PosczbKWNPKwX13VabWNRXILFjo=;
+	b=nUNefmPC+xqMaLqd1pSwbPdWb039jAnVcNYtSRavsJ7MgNqSvM0fnK9bcmYFVMiXSKeQ
+	 IgemQHcMYuBAY6bEiZb5hfrRoRUk+PrT1wqxeS4Lzme9McQJ6UvZKDDZQjvPAsuDo1bbC
+	 HL6ThswhzpKkSBTGL8cK1xqDRYai+H/bGaE66so5AC12WtxPzjpGtm8u5vaXvSe1ncU4n
+	 6WDaaCA/xt9LkGGj2cQlVx9FNAZ/ZKuhq6ouE0ZmsVyrA/jzd+Dx3aYNCGr8aJ/zAufe6
+	 RDBJN6IypX/6OFwv00KomSQbaUB1uuE8E5KPiEzKFwowcko5pQLaOEpwa2Cw7xuLC/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTCuUOd+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjPm0HgL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C40606A32D;
-	Tue,  8 Dec 2026 19:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193E8606A32D;
+	Tue,  8 Dec 2026 19:01:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTCuUOd+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F3041F0092B;
-	Tue,  8 Dec 2026 19:01:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjPm0HgL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B25DD1F00A04;
+	Tue,  8 Dec 2026 19:01:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756484;
-	bh=F5i5QVoJ9h3caNPCkVakpzsCGqx/OE4psQztPDV0EBs=;
+	s=k20260515; t=1796756494;
+	bh=zTpPTpT1O6OXLcH+PosczbKWNPKwX13VabWNRXILFjo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iTCuUOd+0Dcjk0alM/umVDKkxc1nEku6waj9q8CqBX5P0h8UZ1RkTZjFGFxfcusYt
-	 7oJOjsrYlDJLtOxgFIfolcrtCLNiEFLbRsTOQ5VzaXFSWrf1jzgteOTqUO+HuXwMnx
-	 xEZowTzQAvqA9CajhgFMpmJ7VKZf3cxcPnwWMJQ6cpqr7bsJIsoWhUlrgFo4EaqF1b
-	 /aISH1EaX7dDk96PXe9cFqYL4JXPSr9qE/yGM/wTfY6xcDcylAn0OkzaJgBdzefSPf
-	 0mF1r2PUrYlDBFHStNoq3CJC9ebA4N7cFIZJ5myQOX0iCL5Y0QDmAj70vHwm7pztzp
-	 UsKhJsiO4erQQ==
-Date: Tue, 8 Dec 2026 12:01:22 -0700
-From: Keith Busch <kbusch@kernel.org>
-To: Matthew Wood <thepacketgeek@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Alex Williamson <alex@shazbot.org>,
-	kvm@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] PCI/sysfs: Wait for config access lock in sysfs
- attributes
-Message-ID: <axhUAgMO9OcyraYZ@kbusch-mbp>
-References: <20261029192032.1325629-1-thepacketgeek@gmail.com>
- <CADvopvYQDLx81gDFNR8MAg9E010K3yJNEByAwawQHFahRYiXzA@mail.gmail.com>
- <CADvopvYBODrxGbO1B6YRWeyAanBPd8MPa9Obat0SuGD7HNxJYQ@mail.gmail.com>
+	b=hjPm0HgLNiWXSaQmMgL5kE/hiwASKTTvCtENRA0Tew66uKA69cmCsSk1oCkAB9FrC
+	 WwGVtgT6HqHJ/HIiB2JaZx8zjm26P28fPhY9k/YvtEGVF9tbTG5OHrRXkifW2KBcYW
+	 4fifoimgb6UJO0G8ATsVsb4ygHXpz6OjEOKhUpCrrjypyffSJVc4G7XgBmGbmldMgW
+	 San24BdRI+QFYANnPFfSc7OF9scif/nNzLWF0afr7SxP0K7dsV9htv76K8z0CSAlJH
+	 aUX0LlTYNUmKLtZK432IuR/Ij02OIHZ4wNgn8ueVRdO+4VoNTrRXLmcxC0a/CvRD1K
+	 QxTeZg+8TjSvg==
+Date: Tue, 8 Dec 2026 13:01:31 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Ben Grisdale <bengris32@protonmail.ch>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	Andy Teng <andy.teng@mediatek.com>,
+	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yassine Oudjana <y.oudjana@protonmail.com>,
+	Sean Wang <sean.wang@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 3/4] dt-bindings: pinctrl: mediatek,mt6779-pinctrl: Add
+ EINT registers
+Message-ID: <179675649156.1885547.818985435378787519.robh@kernel.org>
+References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
+ <20261202-mt6797-pinctrl-improvements-v1-3-86e87235fcb8@protonmail.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,11 +68,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CADvopvYBODrxGbO1B6YRWeyAanBPd8MPa9Obat0SuGD7HNxJYQ@mail.gmail.com>
+In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-3-86e87235fcb8@protonmail.ch>
 
-On Mon, Nov 23, 2026 at 08:27:31AM -0800, Matthew Wood wrote:
-> Checking in again on this, is there any feedback or concerns or do
-> these changes make sense?
 
-This still looks good to me and should probably get applied soon if it's
-going to make the 7.5 merge window.
+On Wed, 02 Dec 2026 16:47:01 +0000, Ben Grisdale wrote:
+> The MT6797 pin controller has an external interrupt controller (EINT),
+> like the other SoCs covered by this binding. Allow its register range to
+> be described as an optional sixth reg entry.
+> 
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> ---
+>  .../devicetree/bindings/pinctrl/mediatek,mt6779-pinctrl.yaml          | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
