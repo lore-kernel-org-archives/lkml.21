@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765423;
-	b=waxQty7iGrLub4tD/rGz6X7i91T27vg7Hy3REObgh/TcAJFJ3PL+u+DEcCFGjijoDovD
-	 NGqF2c0wsVEpKBz2pPJNa9hEjqHgDJtAOnzsYgJkWL0pFLNRtbZm2+8NgrZlN32p+fy+V
-	 SQVvEAlm41DCPTc9nY83d3nl20ZbyDls1ci5TcH+1Mn4YFggDwvrqMQQDaOXnhz6bTscu
-	 QeI9AFSReiocRF2AEP0VpxAL9j38CRTmdXcBv1+8ChMDeU5QLG90QiMY843t5X5QhFxsV
-	 CogYMdXF1Ri7eMKMEiQ9oIq25vRtf0yMT2aWKsribC8jPFx1ga+S8aPMvgFxNar5L7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765423;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ScQ2l5REaSxvL+5rPadeVLIRlvXxv0Imwq89Fa/MuuI=;
-	b=Hde87Bga/eJD4A2gLwgWOdVm3SQBn8r8VY6KvhwI4k4esYVMYcKJVaIoVqikuQgv9LWE
-	 uUzfsZ9ljt+ZO1dsDkmOqCFhq4DyGs2ZUcvLLrdlk8vh9l1quStA50Wd25y+5B0G/EJNJ
-	 XDAkrZ4zkVGckgL2A9eb5I1sJtcjOITMT9I/jVA/GLRRaPzi9AuB6z0qLXDB928XN2KRa
-	 hRuscFMOWyXjNyxg5cjk6ZnaPuERdPR68hM6VKdx7ADfyGWJbFTiAqxwBWI2Fh3fAFo1j
-	 feTfi7QIkuScsisd9fqG2SKEfz0XCIXfk4EyXbkqrsUCgiXHyOMniPeTrXhhSjME1SQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KzGLShQn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796765426;
+	b=TfHxT4i5+cHh9YxYC+nmX5oJooxohsAyYdGUOLkHtg8W4X8m+k7tpjREt2LvVmb1KKt9
+	 aygtMQuq2lQPNPckdZS9fuquLtcl7JwKqv9bH2RlRvf2GjS2WH5DgMIzPO5HDFFhqy5Vn
+	 sQrM/CMU0rySuTaR4gp6yHYhz/U43GXCiEhN2i6PF23jO4po8Npk3ODu9dbGdLVq4i5b6
+	 qi5bBYnQbvAUI2cNx9a8Ynsw5bpk6E3YMqrL513svuFHtEgXqYk8TtwKVdWIYsRpJHKol
+	 6Fg/r2uVtKH/L0GXuFVcyZwp3dlKXtvwRZDq5m6DGsh0B9AlR8Bqmge/Sow31SmUmSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765426;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=li+BWCre99fdugIbPbygYgXQtXC6y4sccfGjkBTaSa4=;
+	b=bRbLrargrj3Uqec0KcDCSPetIL8flxa2cME1EYDWksnxONo0/0+70h4HfuI2tNCw0QZ1
+	 fHX2JNAVowufOiagtFaZcqTZ4FPtQHkZ8ZEqYMHlZtIHiATN7nS4GyFPz85M+wgXhoU8E
+	 9dqXMCkKRgSfJVJ7oCtBLmgjutwUPqxZdHIkzQAXlbuAmB8za+ogmx2BIKPvmSPlKlloj
+	 pdTlVMKwvzPCVyAnY8DPlTvDqReZE2w/RKYE5Ku2O44cm2+17pHlT6KgNvgRmoyYLi/DC
+	 gNjW3pFxPx5iF+dzrZOgTMqVvmWcX+ItRcJ/rd4dVpd0ozF67M/VtUrqxzHbVg27HXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BPlgVVy3;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81E0606A33C
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81E0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E00E606A6A1
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E00E606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KzGLShQn
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55be673e029so14581cf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:30:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796765422; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eSE+CwhRNxrToRP3bLbD4Y4EtkvE9luqmAqaT+cBX91dlqV88mmAeYJRSm9HQz+5aZ
-         S9+qk2jsVFWfLbz+TonXrVAREVqQ7GJveoXcS9jbQ/5zeWtXmoxpU2VmyNyGiHkVy7Pq
-         8vxAZRoyA70iQsphIgQenGjzGM6TTbkUAkzk/2/+ajahTAZGnHpAic6UE9A85ueD53vY
-         FckajKgTlREzB0Lh7bwKJY/VvV4GJSznPipwjcVKv4zjYm96Xc7fZm/YdzE6iudfKYHi
-         8dnTg5ZuBy/UgzCSyfaNS+iJYP2tFF99rNm0F0IBRUo5B0VPn+IDNB877aLd90PwJ0Pa
-         8kNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ScQ2l5REaSxvL+5rPadeVLIRlvXxv0Imwq89Fa/MuuI=;
-        fh=RgdngKfy6N4xyeW19H8PJjTSsdEOGXO0NKSBtJm5Y9w=;
-        b=iogn6A4JmMuTfFsKSssIZTkoSPLQruaf9f7ludHyAnQKGsP8dU1EbjPg7LzttgSPPR
-         kdlih7D7R/YJCswQ+a/ZQ2akV1PmPIh1U00Bgehxc1PWx57nLybrL0K+43WIjRoKT/ly
-         w6W2Zu1soi+PCBCWK3Tg60ZHkkmqlYsoc5gu4xyAK/4s1yfx27YCOzJ8qAm+HMEnBCyx
-         WfOz5X9Rkv1jq00r+xqft8Efo6+FJqevjp7MAXfsGaRXiL9axCCoXpQ2jRe9Vis2ObSG
-         yMwZ+IhdTUnXlJd8Ru4p8y7ynGVWi8keLkeQp2YNNGyT0tjKvKTxeyYsfwoZlf8oXGKC
-         NUig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796765422; x=1797370222; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ScQ2l5REaSxvL+5rPadeVLIRlvXxv0Imwq89Fa/MuuI=;
-        b=KzGLShQnxEz7q8z6/1NSIFKHhrqyjRNKyt+l+AGvIDgUdyy41C02HVrqYcSJ1yhxya
-         LhjkwQcMX4rMjHMLZY+BFw0RTvM+vPXxAMcw607m6tY1wGxh0qs2cgNs2cdbjyWHiB3I
-         mZvYaZHh9uUMDpE+Fy4ZiRFFimwGClajXj22zj/tVIXshexJCMEpUu064ubwXucFN0B2
-         HGM5Ne7veTgiBVzjc4AoGXVh2kNesr6Pi14SoSunSmboG2yVk2IvFeyThsKekUpCHl9P
-         PMiiEl4VQHBBnZMcB7HDd/HYxcmaioitLsB6PPbkV02lOpYPnSAzXBbcahvzfyaOmTzz
-         40nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765422; x=1797370222;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ScQ2l5REaSxvL+5rPadeVLIRlvXxv0Imwq89Fa/MuuI=;
-        b=XwDLN/2zJhB3UrgppyHuwO5u3K2apZPFF4HabtZbWIvIdDTLXxkNL4zoKF+5qwZFAe
-         QaF8atEkxox6hePXbyuj/1N1jeBlYduS7nlndc3QC0d6N2AYtwGud6SQiEaGVc52Bk0J
-         11Bh8GyEqxu8F/pY/zc+NMw29mkS5OCP37qZuFGTNPmMlJoqJPkZYfSMhNUqXUhV2veO
-         MaByQAm6MhoZMEnsWX6BPz0+CQj/AtZW997/wnY4kUKgIBPNZQC4DHruDpOWUUabW4Iu
-         NSN45/fvBi0N4stq3RTNKvEpALG96hCSZvo9UY/+exIkMEW+WO/c3yLJCU4OVoGV9ZF0
-         rcug==
-X-Forwarded-Encrypted: i=1; AL+hErHMMFJ7czzZ7LEQ49G+fof54ZA7BbMcddeT3/kQ15Jxoyuyh6sd8uD4Lc66dKA0YyQkHakJNaK3T71oz58=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+pmOF3m3mWRBnjA/v0PXXMy9J82cw3aNTiuxLJmowkW6gOn9Fd
-	hBBpQzYCo83Zmj8hoV4EBbJFfVcpjGPBEcby6xoIVLu7aiDSdn5fgWzDm2VkSIANkWHQhqfzDzQ
-	19zwnUrE+eYNNv362wpkArG4cqo/eqI/Y1XO+kK0Q
-X-Gm-Gg: AZFdTZf6bhbbUaG+tXpbQU3bG3mKit7qiOvIw33D0uzNpNgh2k+9HOh5HuUGJrVebOG
-	Owst/Gnb8WFA+MOYWfhETnADQvT6BGmB5E4Y9T0a1nf0D7kuOym9FIQpvbwjECWdyFM7+TmJRE+
-	bWuUK0BcwGYxIhKXdl2IL/tI9SYqY/icFF9QCr3jEEMuRc7xyLz6/K+PdvhGmr7j1/W5QO15aq/
-	7XTYlCWIPUlx99xuq3ZZ/i2VeaETh8G+4m64erTY8gAlS1A5a1/egf3wVsc3RiSgrGQ9X6U82Um
-	05FzymMxmmclzVpLzRZxwSDSrOBTsduVeI/dkS7i+433k/lY2gLEgdZhX53fNY9W1s9l80PG0Wn
-	fbateevz/G4N7cHmSvMiCFZVctCq8kDS2XYjhU3yyMaWIkJ8WVqz2IRtq
-X-Received: by 2002:a05:622a:8b02:b0:533:9731:f0f1 with SMTP id
- d75a77b69052e-55e7d40f45cmr2416261cf.10.1796765421295; Tue, 08 Dec 2026
- 13:30:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BPlgVVy3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796765425;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=li+BWCre99fdugIbPbygYgXQtXC6y4sccfGjkBTaSa4=;
+	b=BPlgVVy3SA7K10ki4z0O+ZZw7ZaNIHGjrJbs0K/rK9HRhGzQR1Flne5BoHscQKNXsyBpgG
+	Pgr6lmyb/RGqymkeqlznzBNJ9pp8uNDThFuCi1mJ7wu+GbTFYw9dooF9WxFQ/WRQLlxen9
+	RrkqV61JUpyEtegyDWA4/WvuVp7g+HI=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-680-fKvFX6m5ONS5Fm-nHixYjw-1; Tue,
+ 8 Dec 2026 21:30:18 +0000
+X-MC-Unique: fKvFX6m5ONS5Fm-nHixYjw-1
+X-Mimecast-MFC-AGG-ID: fKvFX6m5ONS5Fm-nHixYjw_1796765416
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E62C188EEC7;
+	Tue,  8 Dec 2026 21:30:16 +0000 (UTC)
+Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 2BFD62F8;
+	Tue,  8 Dec 2026 21:30:12 +0000 (UTC)
+From: Derek Parker <deparker@redhat.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	mhiramat@kernel.org,
+	oleg@redhat.com,
+	peterz@infradead.org,
+	rostedt@goodmis.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register access
+Date: Tue,  8 Dec 2026 13:29:57 -0800
+Message-ID: <20261208213000.2441599-3-deparker@redhat.com>
+In-Reply-To: <20261208213000.2441599-1-deparker@redhat.com>
+References: <20261208213000.2441599-1-deparker@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,38 +93,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208210318.1017053-1-yosry@kernel.org>
-In-Reply-To: <20261208210318.1017053-1-yosry@kernel.org>
-From: Andrei Vagin <avagin@google.com>
-Date: Tue, 8 Dec 2026 13:30:08 -0800
-X-Gm-Features: Aa3M54pwrF45o0hwo19IrVdcV8T8USc8JzlPLwOHsoodlV6P8t_4MF3nv2y8_qs
-Message-ID: <CAEWA0a53npu5Y8Ga8XqHp+KEN-T6gY0o2xHkLDAO3Z4Txc=SFQ@mail.gmail.com>
-Subject: Re: [PATCH] KVM: nSVM: Drop redundant clears of nmi_l1_to_l2 and soft_int_injected
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Tue, Dec 8, 2026 at 1:03=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrote=
-:
->
-> Commit 8998e1d012f3 ("KVM: nSVM: Clear tracking of L1->L2 NMI and soft
-> IRQ on nested #VMEXIT") moved clearing svm->nmi_l1_to_l2 and
-> svm->soft_int_injected from nested_svm_vmrun()'s failure path into
-> nested_svm_vmexit().  However, commit b709087e9e54 ("KVM: nSVM: Restrict
-> mapping vmcb12 on nested VMRUN") in the same series accidentally
-> re-introduced them in nested_svm_vmrun().
->
-> Drop the redundant clears in nested_svm_vmrun(), as nested_svm_vmexit()
-> unconditionally clears both flags before returning to L1 and nothing
-> inspects them during nested_svm_vmexit().
->
-> Reported-by: Andrei Vagin <avagin@google.com>
+On x86-64, register numbers 0-15 select XMM0-XMM15. Copy the low 8 or
+16 bytes even if the task uses AVX or AVX-512. The upper YMM/ZMM bits
+are not returned. Return -EINVAL for register numbers outside 0-15 or
+any other length, including 32 and 64 bytes.
 
-Acked-by: Andrei Vagin <avagin@google.com>
+Read from the task's fpstate. Save live registers first, without setting
+TIF_NEED_FPU_LOAD. Sampling should not force a restore on return to
+user space. Return zeroes for an SSE component in XSAVE init state.
 
-> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+Check for an active fpregs_lock() section before taking the lock. On
+KVM guest exit the fpstate pointer can already refer to the task while
+the hardware still holds guest registers. Checking ownership under the
+lock alone would miss that case. Once locked, reject kernel FPU use
+and guest fpstate before copying the register.
 
-Thanks,
-Andrei
+Signed-off-by: Derek Parker <deparker@redhat.com>
+---
+ arch/x86/Kconfig           |  1 +
+ arch/x86/kernel/fpu/core.c | 74 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 75 insertions(+)
+
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index 23889c2..765fb0f 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -303,6 +303,7 @@ config X86
+ 	select HAVE_UNSTABLE_SCHED_CLOCK
+ 	select HAVE_UNWIND_USER_FP		if X86_64
+ 	select HAVE_USER_RETURN_NOTIFIER
++	select HAVE_USER_SIMD_REG_ACCESS	if X86_64
+ 	select VDSO_GETRANDOM			if X86_64
+ 	select HOTPLUG_PARALLEL			if SMP && X86_64
+ 	select HOTPLUG_SMT			if SMP
+diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
+index 80a7f41..07062cf 100644
+--- a/arch/x86/kernel/fpu/core.c
++++ b/arch/x86/kernel/fpu/core.c
+@@ -20,6 +20,7 @@
+ #include <linux/hardirq.h>
+ #include <linux/kvm_types.h>
+ #include <linux/pkeys.h>
++#include <linux/simd_regs.h>
+ #include <linux/vmalloc.h>
+ 
+ #include "context.h"
+@@ -492,6 +493,79 @@ int fpu_copy_uabi_to_guest_fpstate(struct fpu_guest *gfpu, const void *buf,
+ EXPORT_SYMBOL_FOR_KVM(fpu_copy_uabi_to_guest_fpstate);
+ #endif /* CONFIG_KVM */
+ 
++#ifdef CONFIG_HAVE_USER_SIMD_REG_ACCESS
++/*
++ * fpregs_lock() disables bottom halves, or preemption on RT. Check the
++ * corresponding nesting count before taking it. An unrelated critical
++ * section can set the same count. In that case we drop a sample.
++ */
++static bool fpregs_lock_active(void)
++{
++	if (IS_ENABLED(CONFIG_PREEMPT_RT))
++		return preempt_count() & PREEMPT_MASK;
++	return softirq_count();
++}
++
++/*
++ * Read 8 or 16 bytes of one of the current task's user XMM registers.
++ *
++ * Save live user registers to fpstate as fpu_sync_fpstate() does, without
++ * changing TIF_NEED_FPU_LOAD or forcing a restore on return to user space.
++ *
++ * A kprobe can run in the middle of an FPU state change. For example, on
++ * guest exit fpu_swap_kvm_fpstate() switches the fpstate pointer back to
++ * the task before restoring its registers. Reject nested fpregs_lock()
++ * sections before taking a snapshot. Under the lock, kernel_fpu_allowed
++ * and is_guest tell us whether the kernel or a guest owns the registers.
++ */
++int arch_read_user_simd_reg(u32 regno, void *dst, u32 len)
++{
++	struct fpstate *fps;
++	struct fpu *fpu;
++	void *xmm;
++	int ret = len;
++
++	if (regno >= 16 || (len != 8 && len != 16))
++		return -EINVAL;
++
++	if (current->flags & (PF_KTHREAD | PF_USER_WORKER))
++		return -EAGAIN;
++
++	if (fpregs_lock_active())
++		return -EAGAIN;
++
++	fpu = x86_task_fpu(current);
++
++	fpregs_lock();
++
++	fps = fpu->fpstate;
++	if (!this_cpu_read(kernel_fpu_allowed) || fps->is_guest) {
++		ret = -EAGAIN;
++		goto out_unlock;
++	}
++
++	if (!test_thread_flag(TIF_NEED_FPU_LOAD))
++		save_fpregs_to_fpstate(fpu);
++
++	if (use_xsave()) {
++		/* An absent init-state SSE component represents all zeroes. */
++		xmm = get_xsave_addr(&fps->regs.xsave, XFEATURE_SSE);
++		if (!xmm) {
++			memset(dst, 0, len);
++			goto out_unlock;
++		}
++	} else {
++		xmm = &fps->regs.fxsave.xmm_space[0];
++	}
++
++	memcpy(dst, xmm + regno * 16, len);
++
++out_unlock:
++	fpregs_unlock();
++	return ret;
++}
++#endif /* CONFIG_HAVE_USER_SIMD_REG_ACCESS */
++
+ void kernel_fpu_begin_mask(unsigned int kfpu_mask)
+ {
+ 	if (!irqs_disabled())
+-- 
+2.56.1
+
