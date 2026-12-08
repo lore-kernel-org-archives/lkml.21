@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758523;
-	b=NZ+IfKbMAWfneSW8xmv2nPueNdxvi2R/6cFUZEyC0j+Za3bR459CNCUikuxh2+l7FL0e
-	 jbzbQUtGh8wAPKkn1bYwR/5MqvczD3qTCkZLRq67hXDHTMWu/yAPfhEsCjhceILqQDrrP
-	 XHYm2M7cPGz8qLhtOUR5Ap7kqRRKy4HWXOhaFFMG6eCuWPt/HfSUwAORPMAnlclup7Wnh
-	 OCZwjSu3ghRRMy1PEK7yNsWQKAfoY1riiZq3MaftH3SfYJpGu9L/7vTfkk/kOYqoig1wH
-	 eqzQgJ+fzC/DIenAxfJjU3o9c9cM4qMQQZahA7bYpB9Z9zwan9xY4mEBMk1M9ajpyBA==
+	t=1796758586;
+	b=FeIKGDbQw0Rdw9XlCI8VxGyX5wT1m3U9oG+BCakVKTuv+VGGL4KfHAYQESmQEum/N2av
+	 n5J/G8SlufryHETpfT+lJKHmlj4O037D4isn0mfA80s+Yy1/XTKt8Est9WVeTZR7ZBbGa
+	 0UmJVQ6rNAI7qAuk/EYSOZEy4oZmORzpMPoGuqOaAOAjjoGOfITZ+YRR/47nJ2JtTiDXw
+	 PqumkGIt+1ZU+OMfO8Ti+DD/hrTg+99gqwWnag+loswUYdDYFHWawuMZpzvAa9A5Dpv7B
+	 Y/tbL/oeQvGWDMVWKAkBxl6PZ3OYc64OfSkB8qAm5eMK/80WJeVSZBVizuNT4YDzgug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758586;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wyG7wZR3PDOH7LSsLVDaMTbpjHDP4q5JPFguLJgF6Pw=;
-	b=aaaTLZsZQsJ4MF2T/4ktUuUuK1cz/WJEumLpK5m724KM0fCgGAJW6xZEKYYuSWneAEaW
-	 WoqipFV5Z5Ewwcmihg/LxNwMsi0zvpmqmytaokiX1g/pcBGzuJk9cK4d1Ned3hu4gyHdg
-	 KAk9No3c8ichPREKhEo/gELsOFYny0+Hzlw4JvBUleK5zvSciWA+9CCsrXF5Gt7ubFB9k
-	 n8sQ1St/bblJPrtgUUVAntU1Tj3aISY5SO0Y3fuGME6v/N64cZfudK++8G9xCYFiD2LpW
-	 AarXziaRBRXxn2F+1+EhJMbUVJuGItM5ktN1feEFr4Ul2r0vQ4boAOXzg0pnvhF7Fyg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=V+Wdgl3fm7sF3Vj67+Htd+OPK2i1+DJrtewqbVc9/MM=;
+	b=E35fyM5K6f+UWh0YXIrnbWUK7J7JGHk+3G/WlfC5ET/wfrm/7lXR0WyQLmjPerRoUSJd
+	 oiYmYk5bLOK55l+lT4DqBEOf7i5llgO5H3HAAxTGf7Q3TwkxJR/YU8CyyikSEJAqDNkbG
+	 K55yWqlyHNBKNkYyDjpMGAltgnnAAyybE2GYehZIfEfyhVxL8Jjjd8g0h9frePjJYMGdj
+	 d29nQGDO464Y2TsMOM6GV3Y3IasZv2uSkW3wnmdoEmBQXXaZynRxQ4PsjKWwcZ+jFkmY5
+	 bDyQIA3WAZEU79IqPr2J0i7UgAYrw1zu7ub1BHIjQ29QU0chWkK9KrnLOxdThC+a2Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Fv4jeSaJ;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNHIVePQ;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C00606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9C00606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC30606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:36:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC30606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Fv4jeSaJ
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5552e47aaaso12881866b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:35:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNHIVePQ
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so202584c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:36:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796758521; x=1797363321; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wyG7wZR3PDOH7LSsLVDaMTbpjHDP4q5JPFguLJgF6Pw=;
-        b=Fv4jeSaJoGwpJtgxm7auvb16viP+AV2/SAv9KEW9Cw3N59W8FO5Em2VvCdZI1r+ywb
-         pjsOhVd0xNUwaqw+g//jofSKT1X/E5wDmKL3Sno5ftO71KaJHybKiNHW19ML73gFZE9r
-         i81OcjKAHkT7SFXIjpCcuMLhR0QotQBh+x5Jo=
+        d=gmail.com; s=20260707; t=1796758585; x=1797363385; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V+Wdgl3fm7sF3Vj67+Htd+OPK2i1+DJrtewqbVc9/MM=;
+        b=JNHIVePQ5gRm3oWAYfALezA+g2sGXIPZ/JfNFxQqlGrwMG15pCA/bdGrj6PH9m3aeV
+         PBedED5cD1od3dPz3qLxTkje8ckkstfJgEf6c3ADAY/JT4HhzAy1PaQ1H7yN8nFEO3K2
+         /Ieblqod0a6Aqs4DZXwGIfXhx1dnYARZZZX23maWqAlkU+q7Xt6AcwUdZrwPcksosuuG
+         SZ4AA2++slwTdDrNEHdbCXtWE8U/UIZUB+BLWvnV5d/CP4nF4GjqTEUixAKf55Sgo9l2
+         01HmTaYqU7hx3fYYDiMoqywcYdkRTlRgexvnUaMXmvkikKzdqyZJL+Wt57bwS0m+SNzw
+         Navg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758521; x=1797363321;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wyG7wZR3PDOH7LSsLVDaMTbpjHDP4q5JPFguLJgF6Pw=;
-        b=Zq3iH78N77kRPJNyyB6dZCWUHWt+hLHsiDWvzZ9uTmY6vwCwy603YEh4qKDDeb7iNx
-         MWRhr79V/Rswrc2YA40w/R5Ym1vCIYkyIm7y9vradw8v0gz4b4vgUpYXQ043GhgA8nJe
-         l/3l70ogJj9h4JKvSQDzuVd7y71lselVy+n64J7lWZD10wGKDaOL4KQljIMszyCbau+v
-         Dr0hrxiIECoQpldVg196m4YYfcZOp4sfkfUVKE9v+NYXszVc9hYRmkUuoTR2bfUDRkOc
-         YOTqSATcxu6u+zu4vt0lWjh2rZbsAF6FD0quNKA1ej4jSjalA7zpkATXXo7MyuKYaQZZ
-         bEjw==
-X-Forwarded-Encrypted: i=1; AL+hErFS+PJyKpwFR7/ewQYBnT9VeP1cfHurw2JvC0nSO6jXh4HuyOd18whcR9CyjEvwLktPAdLg48F6hlKj6i8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/P6vta3lY6RtzoHZRoO5NlpJDbLfj1oPP5DKpGjniyBqCbwZR5
-	G0kkuwyX9Eur5BkIcF/Z7N2NUxoI4+HH/X2sKLi9SgzwMXCBqmGBpWpW2FrpkH340xnFwU0Ex0D
-	EZddDjndR
-X-Gm-Gg: AZFdTZfBGLI3ep7empJkUB/Jf44FpXILH7FJ5Bd2uBfqtV+/88AdSAjGELO96fing6U
-	UOvVjFNFBbQip/5+gbN5qpwavxyB7t6sgyrtu0CX12m54vZ+qXaVLd5V8ld93u0oX6T0osu8AYg
-	t4s7WGqAmY8GNCRAn7NPeDLPVYZ5KhDXHXKg2OV4/xMkjdMzEA9RpNUi+HCc4fQTXJVt8+R/8wG
-	piQLHDqOFSADsLrVLDePn9RI3sl2kHsso61VpMIKQs2cegul7wf51jltaAbX9xMhi4f282duqan
-	6S42FpAt+2EfvC6rqcDGyYsHT+TDol+NsXeVfKmQpsBTlg9TVxCvOluIqkngnBWgWZUrevCQT8q
-	rPX3rMLHEFzpNG1orNfxAvwP0vJZimosrl1zVKHqVSyw17bErePUEAolca0gZThavFoX5ay1bhJ
-	M76w2Q67lW2HlyELJG+goYmTl2WSp30ipyNscmQFhqeiMb7HSQNXAnoJXhPVFktSFsdc9+39Sk6
-	6IxXu24GWKmwTc668ggCPtPcc3gu5hGlm9EWeGOjvAbiW4w3DOX2hYhSC8UVtEjBwEH6SD3XCrI
-	+DEJbtdkkwA7sCPzYzfI8jFUMhDffYmbxliT8KEwYlAYy5rNVQAhFOgW96NeMqwWS9RrAKtPDMG
-	BnIE9SD6myWZI
-X-Received: by 2002:a17:906:e08c:b0:c51:ab6:1c73 with SMTP id a640c23a62f3a-c5596134c90mr36844166b.23.1796758521217;
-        Tue, 08 Dec 2026 11:35:21 -0800 (PST)
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com. [209.85.221.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c6eab0sm5823766b.64.2026.12.08.11.35.20
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 11:35:21 -0800 (PST)
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492690dd5daso156171f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:35:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGqq+hQMl4iJhyy07Rywt3wGCE3ggDHgFTWsFsHFj7b6a1DGebol8EVkjdfjHYrLruc0uKjfMM5US4tG84=@vger.kernel.org
-X-Received: by 2002:a05:600c:a46:b0:4bb:e561:dda3 with SMTP id
- 5b1f17b1804b1-4bc0ed3d1e2mr6885765e9.23.1796758203262; Tue, 08 Dec 2026
- 11:30:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796758585; x=1797363385;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V+Wdgl3fm7sF3Vj67+Htd+OPK2i1+DJrtewqbVc9/MM=;
+        b=SSnQH/vkBr24+rtUrDNhMZnDHorggfi+Yn2m05jhiF80osD0qnxWfn630aJ+qw8OEn
+         ceQCGSZRlXNEwS2q0R2R9WN4yckaKZ7Ioqy6MMT1KFZJduffq0D562C+5no3kyN8eJxu
+         XFIWvW2L5ygwyasWJ+kfbjU8T+Xwergf455DDEq9PqUyLDDqkGO7H2gJquzLEEL2FlnT
+         2t3ZTESf4guFhpMJ3iOUiwqaIqI6pWW1D0vX+BWFrQqA11tcnTYj9iP41QQ23FBZYO/j
+         1AkoWwUmmIo9Agj+krl1HFifbE1K8HKW9i8a4w3ds88vBiqsHH4npCb0S8w3rwqBNRcl
+         C5kQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnHp5KRk8l0FOuNGFG6MeLtOpmWhK5sjKIyijmEXOpHD7UX67aP2gMdd3/bt137gKjoOAbt8mWtjLH4Xc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94jTBYeLQvsvGtffJuBVIgAXO5A13bmEwpUgv+j6X8MG5tj2Bi
+	Ws+taJZWTqCxilZFZjkfIAMcQ69QT0smb8nQASaAOJ6QXc1rlf/y6oDCKEw2/w==
+X-Gm-Gg: AZFdTZebxxAzIQs38CCXxvpIv1Q13T9IEZ4pbDw6U+rixYMIHUZxRCX1GfkX9uNeAHm
+	H6TXj4pu0QUZY/G6ZzC/GHVPq82pRBJXzMn4Doah8zdEedhAaqAll29QmAb3FrLNDUtVOANcR+m
+	MuWiiMeTfvR3fMdEetKfHEGetltM8B7MtXVlB26m/yYUr4f7H+IR4ZUEBa4hx5shruGsUJtLewS
+	7K3nu68pG56deRDf0AOZJE9lFikRkd0XC2qQr74VoSvGiGVVeFFGD0JYOIaJZAzbe32inYLDf7D
+	gz7huOk6faf+OnE5VySIL/CZXTcIS4w8i7kxxKK1fCIMK2UIDldx5l9eTXLmc+jK4Ig94Z8tglM
+	Kl0RPsncZGYqUl/Ygw+P7AttYC0mVRksBWJkCzM6A/xsEqxw174qKznFl86vg46r53G4IWYv5+g
+	iJf0zkpyWC5KbDfpLVgU6jSBQT1uay+raVkOGg3yFf67YQY+aQxflWUqEb4Z3KYiAgr7Y2zGQ47
+	eT6y2CVrca3Hyq74rZSYnR1T66fZEMxLbLziO0pWaL4HqLKKteJgVskdU73mfBSUaJw8QENAsqa
+	8cavdQFMsGKyd7IRZpJMK+4hXSZUeZtadhcMpziJ
+X-Received: by 2002:a05:7022:ed0e:b0:1b5:d171:ef99 with SMTP id a92af1059eb24-1b5fe84a2c6mr140501c88.27.1796758584641;
+        Tue, 08 Dec 2026 11:36:24 -0800 (PST)
+Received: from evangelion-g ([2a09:bac1:36e0:58c0::2a8:1d])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ad149sm493953c88.14.2026.12.08.11.36.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:36:23 -0800 (PST)
+From: Ayush Yaduvanshi <ayush37735@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+	Thomas Winischhofer <thomas@winischhofer.net>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com,
+	Ayush Yaduvanshi <ayush37735@gmail.com>
+Subject: [PATCH v4 0/2] USB: sisusbvga: avoid prolonged initialization on failure
+Date: Wed,  9 Dec 2026 01:05:47 +0530
+Message-ID: <20261208193549.463204-1-ayush37735@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208165550.446651-1-ayush37735@gmail.com>
+References: <20261208165550.446651-1-ayush37735@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,55 +101,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
- <20261206-drm-misc-next-manta-auxbus-v2-3-390b739ce0db@a-marquet.fr>
-In-Reply-To: <20261206-drm-misc-next-manta-auxbus-v2-3-390b739ce0db@a-marquet.fr>
-From: Doug Anderson <dianders@chromium.org>
-Date: Tue, 8 Dec 2026 11:29:51 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=X+Yra26iOocqzDUZhR=zkHWBesR9EPwx4qw1VeVmJtdw@mail.gmail.com>
-X-Gm-Features: Aa3M54rKpr41ADhx1EPdlNg5f1MuofJ7uHMIBoml3_0FOBm61NIHlL3xI2mySZE
-Message-ID: <CAD=FV=X+Yra26iOocqzDUZhR=zkHWBesR9EPwx4qw1VeVmJtdw@mail.gmail.com>
-Subject: Re: [PATCH v2 3/4] drm/panel-edp: put panel delays in lexical order
-To: tb@a-marquet.fr
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Robert Foss <rfoss@kernel.org>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
-	Inki Dae <daeinki@gmail.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
-	Kyungmin Park <kyungmin.park@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, Lukas Timmermann <linux@timmermann.space>, 
-	Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
-	Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The USB core holds minor_rwsem while invoking a USB character device's
+open callback. When early graphics-device initialization fails on an
+unresponsive device, retrying initialization in sisusb_open() and
+continuing through every step in sisusb_do_init_gfxdevice() causes
+prolonged synchronous USB transfers and timeouts while holding
+minor_rwsem.
 
-On Sat, Dec 5, 2026 at 3:44=E2=80=AFPM Alexandre Marquet via B4 Relay
-<devnull+tb.a-marquet.fr@kernel.org> wrote:
->
-> From: Alexandre Marquet <tb@a-marquet.fr>
->
-> No functional change. Ordering is actually pseudo-lexical, as numbers
-> are compared as a whole (to get 1-2-10-20 rather than 1-10-2-20).
->
-> Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
-> ---
->  drivers/gpu/drm/panel/panel-edp.c | 136 +++++++++++++++++++-------------=
-------
->  1 file changed, 68 insertions(+), 68 deletions(-)
+Split the fix into two patches:
+  1. Stop sisusb_do_init_gfxdevice() immediately after the first failed
+     USB request.
+  2. Fail sisusb_probe() if early graphics-device initialization fails
+     and remove the initialization retry from sisusb_open().
 
-Thanks for doing this!
+Changes in v4:
+  - Reject unsupported non-USB 2.0/SuperSpeed hubs early in sisusb_probe().
+  - Register the character device after sisusb_init_gfxdevice() succeeds
+    to avoid racing with concurrent open() calls.
+  - Kill in-flight URBs before freeing resources if early initialization
+    fails.
+  - Add Fixes tag to patch 2.
 
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Changes in v3:
+  - Split the single v2 patch into a 2-patch series per Greg KH's review.
+  - Moved version history out of the commit message body and into the
+    cover letter.
 
-Pushed to drm-misc-next:
+Changes in v2:
+  - Also stop sisusb_do_init_gfxdevice() after the first failed request.
+  - Verified with syzbot against the reported reproducer.
 
-[3/4] drm/panel-edp: put panel delays in lexical order
-      commit: 570d9191b150d6bafe1c85ba9b36d01990c88179
+Ayush Yaduvanshi (2):
+  USB: sisusbvga: stop initialization after first failed request
+  USB: sisusbvga: fail probe on early init error and drop open retry
+
+ drivers/usb/misc/sisusbvga/sisusbvga.c | 195 +++++++++++++++----------
+ 1 file changed, 119 insertions(+), 76 deletions(-)
+
+-- 
+2.53.0
+
