@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714639;
-	b=FrKVliKZh/2qJgQJugW+qg+KXWSnC6PJUph0SXKVe+5LU4027PqpQxEpzoNWgrLR45Wk
-	 Qu9NJPbikCRqaPhGAD3TW5rWzuTurGZssYxZ9YUgBIIit8xfr7txzw5hFZ8h0oLDXZ4d9
-	 vUSitMSnaejDEEiLVFHRu91F2Q/La9pAXtcCu9EQPBQWeRD4YED23r+XyBC+eG3cirBwE
-	 i5FJdC7MwOk6fF80wvwlq6uUpv38nk4Yhva/vgJS4RU19lWVmjQKynT+BzatSDr505zZ3
-	 uL59zqxu4fpMdpmifuoFXwV5N9kkQyiPp7U+vW/lE0jFOwIBycHDa237QBmhJG1s5mQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714639;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796714659;
+	b=nOriIEW00PQtS9dNvn61A2D79xihX5olQhqz0lW3MhYHaS3Q9SU5W9CJ11gG/ZK8+zN5
+	 J/lcC0ZtmxGfQSOlE/oDTf1YxXT/hjzEYYsWfFzltcSvOTZjQCImAe44HxskUNc2DrCLg
+	 33rY49iDEBfy6Q6zaNSFlrp+UPDrxaEA4v5UkcwMoB+jiKf4Gmtqk0i+WymPdDDzxzVde
+	 VEz5CNKqkCkSV7J7b/2W5BIf9m0ePPVHVI24U49EF5+9fXQsg4te34+MLpsRwJ414Y7EY
+	 X+ZVJl+nYH6btrnBpI/faHdM0vS/N30Velh9P/S0bTiHPX5o3urIDnrARkJ1/MixW6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
-	b=xPr7SInNfkjUpQTkQSAsLfRGl7rbPyYFGP4H2o873S5Wsu7sLXYlEBKerkd3gntO9kMm
-	 6n+qoeX04XDTkHcv/+qB7hrkQUlyUyOch9wjWzKN4xQeeFDsnwBFeHuy/F6j95e9B7th8
-	 VH+74T5C11PvouvlBfRxdTK6unAlzgXARDWFbfO3cTci+te8ZG41vX6oK2PCMIe8ISjMR
-	 Xn1xfqkc//DvFxq+YWnq8Aqv4te6znrr2AMFcwlBrXnNblXaO2nKsybQM4wqhg62vGIj+
-	 MdSiaTHBkk1nHFuR3+dY8dzkQCNkVMLbuoqj6af7s0aKH1Q2as/XDsQAI2Oqwcm80Ow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="Pos/f9vw";
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+	b=lw4OlHWRyoq9rkzjn0FCe8YsKQs+iOS3wQUZ2OgpH499C16Oixh33+sQRiuKiv8/KK7D
+	 05VvtTGObdyczjrjcXSbQcurp1dERpNzLZ4qTq2JFiIURANa2g6L9WStT8WnYXiLFeD2F
+	 igdv03Hy96/PNk7NEDvPO6uhjACba23bir2jBitL7sPj67cDgYyzvKycIazbHncfbD1wn
+	 gPypfpAPWqcuYz/vkt0cMw5P1sbcLpSAECTGqTw0Beejwlr7wSkpM6I9d7KOyu1cDkuEQ
+	 kjbglfJ/44o7MWMB3mFirccZ2VzoHgOYrB64RKfvcRPAlBOOXPaAZEBFIceupzvs7jQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFpsmkos;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0A2606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C0A2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAAB606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:24:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DAAB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Pos/f9vw
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1304755b3so1842323a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:23:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFpsmkos
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso33825177b3.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:24:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796714658; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mCdT0IibEY+/gFPMkVt/DudfCFWV1HPbygUF0+92muMGt/Iv2B+ljuxHfZ4s/s0066
+         qPKmW+vWSPkGVPPu6E3TrFy0VJEAkPbSt4R56m01u8UIg8rby+rVEMS//OH19Q83HhEc
+         7OSs/d8iSPflnmXFr0PmWpsKB821HJGsHImBnZsCQd1GcOoaK0ILGk9cozwfcuQhV5U9
+         B0Puh4qpJ/v6UDkNabxWwYhCdHu9nbFAjUkKahZYR4Ijyf1MPiqD0AFupnQUNDDm72GI
+         LkFoyPujUXWiimQGzyMYToa2fKUN2d8OIOMx8UfDOf50NC0VZUIt+LVy8wO2mca0CHkZ
+         l8Eg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        fh=L1rTLZDPcCt+jafw7tZYe6HvCnc/uvrzCSfpQVovf+g=;
+        b=jNfvOS8GMofHYX6w0ZbTsZw3rIIc43VmVHlvnZIYKRZzOf576ufZhSMrFhi6rmzy5v
+         DQfE/MU/9nEvG+muLq9KGKo7JTXXZE9hzx0Ien9U7q5/X8ZPHabVTHo2oeFAlqAThM4Z
+         hOjPjqChdoEmFTkgldqBqqeNROTdA/7xOw+JAnCzruBIN7Mucs3u9PNBetlJ9DLNubDa
+         aITxqPNxjnag35XdZ1C8+eM2eucoetIZJpzIbTS95QBlDDwYvHSnn05C8PZYeL4WOcZH
+         AN3XgFyHPq0o9evr4Sa04W8FwUIkmvi/3Bi/QfNactXeTJuG+vM9C5PJm5twvyaqe86z
+         tzlQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796714638; x=1797319438; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
-        b=Pos/f9vwgZdnCpes6T0ITwBnIdoSi4gDayH8VZ4uq1Of8DJSEyUEvko4MX7oGavbL9
-         mlDBBqGtNAfBgmCTbbNDOz6ndYfjEIcddmtp2ApK144uBzPOcN4i3oF4p3jwkK8PnTOv
-         20VXwkIXl6mKdSU0Hh/sDFPvkB2hFUSwkiggo=
+        d=gmail.com; s=20260707; t=1796714658; x=1797319458; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        b=aFpsmkos2Q7t6QgLKIF7SfMMGO9kH1U42er6MLHRR1XAr1C0zB5iv3+zytE/TuIH4o
+         ntiuScZEQ0uppVsX/SnsukcQue6Wy5y+Z8xh2grLAbJa7KxAVP8vaag5eAm95izdV0qC
+         Zu9LcICUxKN8daE8hkuc4O5HYHz+io4e0daG9emSc+Xp/pm7y0STX9EWmW3rXzNn8G5J
+         gdcTgoNqkQW2KI46TdxEtXXJQLz+xwR62c61YPw68LGtH3B9lHYAO13VduOt1LSHQyY0
+         QHqSOhoUMBzj6iWX+Qy/zQRmVQS7qOvHoNzl1eZ16EqJ9B7Yv6bZ6AP2X6qu76r1meYS
+         ArFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796714638; x=1797319438;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
-        b=R4/zWWBqID2jRJyqdjL8jjP6IKigJHcyMkcuM+KyyogA4urgorGYYbDjf3uo3XApQq
-         UBe52eogkvUAlnSDLbmL8NIvV0+koiEGtbkiX/LXREYS2UH4Q2D9YmyZJOpuglpKAmIA
-         ny9UYbJFicgULBBVgrBIiD4c0X6/tO9uD+m6BC9/pDs0nSvWMtm7HykUHWe1g0LltuGh
-         jqSaGmGLAza+eoW8O11o4Y3X7fbaJTPtWhDuPXvTJMi+rz9STe2vCsQlXvM208DWN8Ma
-         t1XlmPevyaWwOJq/o630A5tiiI6rfvUIPhfLhQGGTjkXaYiaPj84WXCxFnUtAG8+goDS
-         TPIA==
-X-Gm-Message-State: APuU4Z9f7nXXnHR9UlZEQIYplf2SVTksaOdEyFpgzabPyEwG213wmO9h
-	y8G4fVwnnzDcXR86i1rGwxctOocdq4+uFrg5ck5Ppy3rSuoEq9k7OAW5wZtYba9XEFA=
-X-Gm-Gg: AZFdTZdCPwmxOyhydBmbny7f3aPhToubkxsHa3/8BNXEA2/tEakIXpvhBotoMHvMsq5
-	82dhcEXD04a/LNEqw5QMHqo7i93iAQJApmPthzNn/cuIGiMQ3ZfnbsEo5kS4b9P92saPR3JKvgx
-	H6NMnVnZh1xTuBresdZOAkH5KdHlPLqZ4lLkTcYHhuXXt40ql/GN0dKibQaI3aXFk/2t6KVTEDd
-	DbPJe0Q0qasxvfSwhWxRRu6+/xIo1hZOFJRFDW5kknFtzaDwlyRsgNNglviD9IpV7z9ZlQ0SUV1
-	9bdatXTlUOabz7XBCU2otFPlQDpfCkzMHeehusZAw8eZYZOX6FERYcAIyeMJt7j5jP03QS5BTES
-	OBRWayqwQXjB+zF+8c7OpSoHCiRTOGCKpdRvg3QI/dV8yrKPXiX6jp9s8t3mNM3N1c4w60uVbBt
-	5+Zdjl0lJj0T6aFsMLaJlAfV8OMMmBZX1M5bZN2pdiqnlU5HKgUA4FfSLXlr+XEzcc7mAXlyd9b
-	R6UN+gfGTsCQ3VI+yBX1WlyFktx+Q0tV5XKdE6oTh2xB19dVNz3OzydCuy8DUAClTEaqmd1+vsP
-	mRmsXjSKfkegw9o9pV71AybrEHtgeWzjEk4JktqH40fLF3WlXw5RqJWx5ns/6s+0KN5qFVsvWJ+
-	DdMGFCHwjiHI1LRMeEwtOAe9w+IkOcd9mbHj6CL+dKhcXLsildCDvc0BGqqV9khmXewPRAWt5T8
-	/BpJCjMa7a9A==
-X-Received: by 2002:a05:6a21:2212:b0:414:254c:866a with SMTP id adf61e73a8af0-41563014d6emr13346682637.73.1796714637636;
-        Mon, 07 Dec 2026 23:23:57 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355c744sm6506198a12.8.2026.12.07.23.23.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 23:23:57 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
-Subject: [PATCH] usb: gadget: configfs: treat UNICODE_MULTI properties as Unicode
-Date: Tue,  8 Dec 2026 12:53:52 +0530
-Message-Id: <20261208072352.3800545-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1796714658; x=1797319458;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        b=bgGlXcmv4cGKF7j2y0RfdBf9ZKDhOJzx8TuHKurlaqllfK3Z6/qMzC5/3yPAOHlBVq
+         HhZHf6AMgezPSv/kq5MMysIlxe7OOm5TgrJtd5mHK2aKb0KcFWqTDuzFAGrepFGlh+TK
+         vImb7SQ0qNJWQURBf216yqe89cHFx5wGSHObXtDN8UCEdh/rvwGrQivTnVBgaIWI+KsZ
+         UaauoFP/GCy3xZcLxQM9aHn1s0iaNHKm8ogzkp+orkTfCZbjXlErtcIgywtqIBJC7D5R
+         wqAfpRZKIGtC5TK4C8GS5qBmWq0fANA+bLyO2naxZx5fKhTJoQ0HCl0I59VjHylD98h8
+         KVkg==
+X-Forwarded-Encrypted: i=1; AL+hErGSgNDTB9FQ6rjH5/rBhCzU7cy8IU1Yvnpe9/Gtrcw+WpKLkixpZkpsQZK2spczNzxiNJRK2pJh8tYsTGs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrEmfsjb/UNIgGr1xftH7t58K3ocb+CmPYsqY0INEH6qNSyXxd
+	xUY6OhXQnN038hqAv10XhUC2JFISYmVl/hqnFx8wclNdDsIFFM+2dl5OWdg+7vTZPd8DanC71pg
+	I192VWL6fYwmQp9forTQk1xp+ybw+mgs=
+X-Gm-Gg: AZFdTZdQwMnKT06KpSVujZaKc5b31DnZxA5upcT5ad8MmA89cRnTUKypooiVPQaHFPv
+	QifEvQIxTV3ZRKs6rREjwEMpnwkj11ZVv1BGUjJVB0SXF6qfxdXuEhLITyb4SYMVOTUpFG/6XpW
+	wvtz1Me5K1dLkZp3UPUIq6sAq4cD8yVylsx/BkX18L5wRr9eypXUvGBRL2ydMW+t7RhKjUCuLMo
+	KgobdCLhAuQBDwUcHBYN3gcUHHIubdStyo+LaAHg/2WQHQkY65sK+9ahfRugFc7zPldNy+xvgC9
+	OZsw7Y/2DmeXI5BnN8THarHIV4r7sMxh36/Aeif5gZ5VF/IZ/HkegWtY65im4Ae1Xr4BPQBWt0Z
+	zwOD6838ma4Jwf+m5C6tsaktB0T+ig15hQY0a+/SjGnHVNDN8j0bk7/c9H3M8rEpOPvAvi93uFx
+	xlJroQheI3xO6lFDhzda3K3IFuZ/FnYX4HaWGsYxNH2+h4QOY=
+X-Received: by 2002:a05:690c:79c:b0:8b4:e2dc:3f18 with SMTP id
+ 00721157ae682-8b659db80c2mr67438557b3.3.1796714658190; Mon, 07 Dec 2026
+ 23:24:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,117 +105,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com> <20261207-haven-arrive-8f07b1223590@spud>
+In-Reply-To: <20261207-haven-arrive-8f07b1223590@spud>
+From: Michael Reeves <michael.reeves077@gmail.com>
+Date: Tue, 8 Dec 2026 18:24:07 +1100
+X-Gm-Features: Aa3M54rR0n5lgsnfDyARISqrTQN3UdKFnIgfo7JCxX3TwBw6WLy0WJdeoLNV5Jg
+Message-ID: <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties schema
+To: Conor Dooley <conor@kernel.org>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ext_prop_data_store() keeps the data_len of a Unicode extended property
-(types 1, 2 and 6) in UTF-16 bytes, twice the stored string plus a NUL,
-and ext_prop_type_store() doubles or halves data_len when the type
-changes between those and the binary types 3, 4 and 5.  Type 7,
-USB_EXT_PROP_UNICODE_MULTI, is accepted but is in neither group: after
-type 1 -> 7 the doubled length stays, and ext_prop_data_show() copies
-that many bytes from a buffer about half that size.  Writing type 3,
-64 bytes of data, type 1 and type 7, then reading data:
+Hi Conor,
 
-  BUG: KASAN: slab-out-of-bounds in ext_prop_data_show+0x81/0xa0
-  Read of size 128 at addr ffff888045abfa00 by task x/9429
-   ext_prop_data_show (drivers/usb/gadget/configfs.c:1339)
-   fill_read_buffer (fs/configfs/file.c:68)
-   configfs_read_iter (fs/configfs/file.c:88)
-   vfs_read (fs/read_write.c:554)
+On Tue, Dec 8, 2026 at 6:32=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+e:
+> What does "non-localised" mean? That whatever the device reports is
+> accurate, and the populating this means the device does not report
+> accurately?
 
-Type 7 -> 3 keeps it too, so each 3 -> 1 -> 7 -> 3 cycle doubles
-data_len again: seven cycles on 64 bytes make show() copy 8192 bytes,
-more than the PAGE_SIZE buffer configfs passes to it.  For such a
-binary property fill_ext_prop() copies data_len bytes into the extended
-properties descriptor when the host asks for it (KASAN: read of size
-130 from the 65-byte buffer, in composite_setup()).  Only root can
-write these attributes; any user can read data.
+No, the device here does not report anything at all. This property is
+filled by the bootloader.
 
-Treat USB_EXT_PROP_UNICODE_MULTI as Unicode in all three functions, as
-FunctionFS already does for its OS descriptors.
+0 is the default value to mean that the HID device has no specific
+localization ("Not Supported" in the spec [1]), i.e. that the specific
+localization is either unknown or irrelevant.
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+In the specific case of Apple hardware, it means that the bootloader
+hasn't been able to determine the localization of the specified
+device, or that the device is not localized.
 
-Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Tested with KASAN on d70570cf8003 (the ext_prop code is the same in
-origin/master and next-20261204): before, 13 of 13 over-long copies
-(1 -> 7, 3 -> 1 -> 7, seven cycles, a 4095-byte value, the descriptor
-via dummy_hcd); after, none of 19: show() returns 64 or 65 bytes and the
-host gets 65.  Unchanged here: a type change still leaves the dwLength
-total (desc->ext_prop_len) as it was.  Reproducer available on request.
+> I dunno enough about USB HID to know why this is needed, but it is odd
+> to me that something like this has only become required now.
 
- drivers/usb/gadget/configfs.c | 31 ++++++++++++++++---------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+This isn't for USB HID (which can report it at runtime). It is just
+the HID country code according to the USB mapping table [1], which non
+USB HID transports (here Apple DockChannel) use but can't necessarily
+query from the hardware.
 
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-index 568b2a0a6df8..7acadd9c2b8c 100644
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -1283,6 +1283,15 @@ static inline struct usb_os_desc_ext_prop
- 	return container_of(item, struct usb_os_desc_ext_prop, item);
- }
- 
-+/* For these types data_len is the UTF-16 length of data, in bytes */
-+static bool ext_prop_type_is_unicode(u8 type)
-+{
-+	return type == USB_EXT_PROP_UNICODE ||
-+	       type == USB_EXT_PROP_UNICODE_ENV ||
-+	       type == USB_EXT_PROP_UNICODE_LINK ||
-+	       type == USB_EXT_PROP_UNICODE_MULTI;
-+}
-+
- static ssize_t ext_prop_type_show(struct config_item *item, char *page)
- {
- 	return sprintf(page, "%d\n", to_usb_os_desc_ext_prop(item)->type);
-@@ -1309,16 +1318,12 @@ static ssize_t ext_prop_type_store(struct config_item *item,
- 	if ((ext_prop->type == USB_EXT_PROP_BINARY ||
- 	    ext_prop->type == USB_EXT_PROP_LE32 ||
- 	    ext_prop->type == USB_EXT_PROP_BE32) &&
--	    (type == USB_EXT_PROP_UNICODE ||
--	    type == USB_EXT_PROP_UNICODE_ENV ||
--	    type == USB_EXT_PROP_UNICODE_LINK))
-+	    ext_prop_type_is_unicode(type))
- 		ext_prop->data_len <<= 1;
--	else if ((ext_prop->type == USB_EXT_PROP_UNICODE ||
--		   ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
--		   ext_prop->type == USB_EXT_PROP_UNICODE_LINK) &&
--		   (type == USB_EXT_PROP_BINARY ||
--		   type == USB_EXT_PROP_LE32 ||
--		   type == USB_EXT_PROP_BE32))
-+	else if (ext_prop_type_is_unicode(ext_prop->type) &&
-+		 (type == USB_EXT_PROP_BINARY ||
-+		  type == USB_EXT_PROP_LE32 ||
-+		  type == USB_EXT_PROP_BE32))
- 		ext_prop->data_len >>= 1;
- 	ext_prop->type = type;
- 
-@@ -1332,9 +1337,7 @@ static ssize_t ext_prop_data_show(struct config_item *item, char *page)
- 	struct usb_os_desc_ext_prop *ext_prop = to_usb_os_desc_ext_prop(item);
- 	int len = ext_prop->data_len;
- 
--	if (ext_prop->type == USB_EXT_PROP_UNICODE ||
--	    ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
--	    ext_prop->type == USB_EXT_PROP_UNICODE_LINK)
-+	if (ext_prop_type_is_unicode(ext_prop->type))
- 		len >>= 1;
- 	memcpy(page, ext_prop->data, len);
- 
-@@ -1363,9 +1366,7 @@ static ssize_t ext_prop_data_store(struct config_item *item,
- 	desc->ext_prop_len -= ext_prop->data_len;
- 	ext_prop->data_len = len;
- 	desc->ext_prop_len += ext_prop->data_len;
--	if (ext_prop->type == USB_EXT_PROP_UNICODE ||
--	    ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
--	    ext_prop->type == USB_EXT_PROP_UNICODE_LINK) {
-+	if (ext_prop_type_is_unicode(ext_prop->type)) {
- 		desc->ext_prop_len -= ext_prop->data_len;
- 		ext_prop->data_len <<= 1;
- 		ext_prop->data_len += 2;
--- 
-2.34.1
+It is needed now, because for Apple DockChannel HID devices, there's
+no way to find out the localization at runtime, and it must be filled
+in the DT by the bootloader (which Apple does for macOS, too).
 
+It's unprefixed in a common hid.yaml schema per Rob and Krzysztof's
+feedback on earlier versions. [2] [3] (in [3], Rob is referring to
+[4]).
+
+[1] Section 6.2.1 of
+https://www.usb.org/sites/default/files/documents/hid1_11.pdf
+[2] https://lore.kernel.org/all/3b5ac166-17aa-4418-bdb8-c7b9de22b991@kernel=
+.org/
+[3] https://lore.kernel.org/all/20261006160049.GA2406717-robh@kernel.org/
+[4] https://lore.kernel.org/all/20260925121638.9F4B51F000FF@smtp.kernel.org=
+/
+
+Thanks,
+Michael
