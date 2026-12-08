@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717091;
-	b=RWKoYYYcKZ3gYOZtOWu6jdQ16hFbz819dgLxcbaiSoOJrpa3WSpfFG9wvMJ5Alwv2GJW
-	 ux2vRL85FxUN4lqNOFtgYUNznO7OtQd6Ap7fe5bSPUNqvw5+4g0E/qVT2e8rq+xi9Ty1K
-	 MVs75loku95BTWRql3SayAuDeqoWByH1sUgstFhb4wne4bctWxK46GKfGAd8/AMjAP6ez
-	 knBBPtDB0yF5qayXo2SvW3TlqJsRbze/guxiXNi+4Gmpvm+EHVJbORWiKIJ9P0dIY21PS
-	 SQC8c2pUvv/pmfIM6oZl4OR7l062B1g+2w/VVkBggqj2ppWhFwjnDMbmyb9MmxVgUaw==
+	t=1796717099;
+	b=gwdpljOpJlIqMxZw+HKYndPhO/FUTQZ5gN+WhmiPEAfFSfCkx8H24nh6ksZIYVGtf8HV
+	 HvsUvz4eNiHmArM7m3MjOSMu3FEzwDRW/Nb3oz5cF9WBK2/nezoIAoXwc4R6EChyz40K0
+	 MnzQmRoBksgMtGYLcxrSS2z/udA/E3HxkQOfGLJAXVKjpZwi2J4GtiGxjBiKhRzkn5cD6
+	 hj+vMFOHmta4jC6i1XWN7lGGFueCazwI7JxakEbaPxX9JPqREJ4u/xJskVe8OB9dNW8ny
+	 XrIYYl4Xf479Mj0qpT2ZLzyQsW4Ig9by+Hfwt8H15zMOV/jeQpmmLxni6JBBW4K0oYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717091;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=e3mA1B2weIOfGaMZ81qH1HrFaroKrBFdj8j8jtRUVMY=;
-	b=ApY9ZLW2KhVlsfxfAG8by4nOc7AMp7YYUHcLveuF94RXfnreFTDHRm0zbSBJ6TwkPD/9
-	 +Tw7RUib2k+a4UrCe3c5CgH2jzEC8n6v4stRXABTeqJlWgfhrQTasL+ffp7C7b42mIRvX
-	 HNHjPS3yJxYYn3KNuObor9WTiCNAJn3yV3RcD31D2iAdacB4JgmMbvAMm8JvG4qm92OsW
-	 QEmboDAucndCaA9EUEFt+PmHwoObkviUvipVMcTkgcdLjecBqGMidzQvqrODGDTNj0CDG
-	 mxJhUT/dBh2ot3reyYlVXp30OM3TUh5KdGAuN0RWSWv52oz0ZRZJblU1kN7mA/M+w+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717099;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=LO0l5uyjM0zOk2B8s+64ldGtK/jJ6OYZn+ssv4OJmPY=;
+	b=0tdG2g1buh6s7cKaar+Uf28BUhlZu0CvqyDVJ5+TYOPWjb4bhzXXIUL5Lio1wvjh4B2i
+	 BEoJrrJNkjpuIK+S5P+t1vuVHYsJhl1b0oNy/xQcFywbwlGsGqGOuR0oYn6+xClI5xMkk
+	 KvVZUGt2H9kHe/XX5o0wF/eERybzme1IcM78Kna5iVAmQZWCFQS5qs1C0ycbEUWZPahHx
+	 06VzLi/fSNw8J6tPFXjzVePRsTf1i6fGd2GncmEBooNncn+Hqm9/rpWTDp7pqUQq0wSvz
+	 Z8tsL0FYLclK2wPcCljJTal/fqwQt3OKlwJMH/Czgyt6WaNz9bGYxioR9PYc/J4a6Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3G7qpZU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgAsWGR1;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8DD606A32D;
-	Tue,  8 Dec 2026 08:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66447606A32D;
+	Tue,  8 Dec 2026 08:04:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66447606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3G7qpZU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA3B1F0092B;
-	Tue,  8 Dec 2026 08:04:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717090;
-	bh=e3mA1B2weIOfGaMZ81qH1HrFaroKrBFdj8j8jtRUVMY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C3G7qpZUL+EKfsbnuLtVy6cR2NWuA6Ib22HozCSsfjaPGDfQs8pzTFn3s2f+Jg/BW
-	 jtqBJKjY1SJ7LNLiyRe0nIiKYqx9U2cSrt2EFYvVDFv79ExrA10Z2KI9SIZUwTsRPG
-	 SZgXqGv8Yb4W+KiuasQRhZY0vdFw5AFGqPnNcJNQmIogFxSh4Iy/drFWCDPuURG2uH
-	 +V5883Lk4Fo8Uw6PQE9UzHSNqN2rWSbsMmf+4MFsrXfOE7g5RwSFwsRj9xW/aw+FwY
-	 9hmiu5X94l+6LQWwOyvX1s/jAxaofOgN0M4pIIVIomnhJcdiKEwTxYlwOlTRWfeIAP
-	 zfdULKYwoQk2w==
-Date: Tue, 8 Dec 2026 08:04:45 +0000
-From: Lee Jones <lee@kernel.org>
-To: Selvin Xavier <selvin.xavier@broadcom.com>
-Cc: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
-	Devesh Sharma <devesh.sharma@broadcom.com>,
-	Doug Ledford <dledford@redhat.com>, linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 01/10] RDMA/bnxt_re: Validate SGE count in
- bnxt_re_post_srq_recv()
-Message-ID: <20261208080445.GJ12361@kernel.org>
-References: <20261207115153.2995616-1-lee@kernel.org>
- <20261207115153.2995616-2-lee@kernel.org>
- <CA+sbYW3q49U0_RZp_MM4bK3qweYkjHAiy-4o-iO4Zd2zus_qXQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgAsWGR1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796717099; x=1828253099;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=LO0l5uyjM0zOk2B8s+64ldGtK/jJ6OYZn+ssv4OJmPY=;
+  b=WgAsWGR1wjSKu9vPaNz1D7MmRoayJ/mpGl7gHflw2Z7gsBSYmroN4REI
+   GoN1nGB1DzInwxyDR6BjAQU0iG2LyIlRdEoPCiH4LcX6K1J9CXM7CAmH4
+   kDtE+rSTOeq4i6Q21tXyt3tPjgR2XsVazogqwFMndaqybFVcTr0s7GDlr
+   W626B4cexOGU5c/oultSjLw1ZDJsBdPRllPp1ofXiUiLdxdQn8PeG0jcn
+   CHJBxbU3+qn6PGSl6RWsA/z9yQMP95YgKnKx3hAEVZB3KzJl/RBWYFTjg
+   oRvxuFlf+Z3RYEiRA3B/NPgMjCSpw19sAqdGMRlB+H2uyUj1oqD6gM4g0
+   A==;
+X-CSE-ConnectionGUID: WdTF8bOMSBSd5pHBwNzNKg==
+X-CSE-MsgGUID: 2Tpi0cGKRz2pi2qEYR+Weg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5653482"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5653482"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:04:59 -0800
+X-CSE-ConnectionGUID: xVC5ZY1uQ9y5m8H7mop1DA==
+X-CSE-MsgGUID: rZfMgUncRC2mEUSX3UUhEw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14700915"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:04:57 -0800
+Date: Tue, 8 Dec 2026 10:04:54 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, lee@kernel.org,
+	mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+Message-ID: <axe6Jo5MI-cCixrU@ashevche-desk.local>
+References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+ <179668937303.102703.17716783764338773590.b4-review@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,50 +81,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CA+sbYW3q49U0_RZp_MM4bK3qweYkjHAiy-4o-iO4Zd2zus_qXQ@mail.gmail.com>
+In-Reply-To: <179668937303.102703.17716783764338773590.b4-review@b4>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, 07 Dec 2026, Selvin Xavier wrote:
+On Mon, Dec 07, 2026 at 07:22:53PM -0500, Brian Masney wrote:
+> 
+> > Clock cleanup walks the parent chain with clk_unregister(), which
+> > does not free the separately allocated providers. It also misses the
+> > enable gate when divider registration fails before updating the chain
+> > head.
+> > 
+> > Track each successful registration and use its matching destructor in
+> > reverse order. Export the fractional-divider destructor for modular
+> > LPSS users.
+> > 
+> > This issue was found by our static analysis tool under development.
 
-> On Mon, Dec 7, 2026 at 5:22 PM Lee Jones <lee@kernel.org> wrote:
-> >
-> > bnxt_re_post_srq_recv() copies wr->num_sge entries into the fixed-size
-> > stack array wqe.sg_list without validating wr->num_sge against
-> > srq->qplib_srq.max_sge.  Posting an SRQ receive work request with more
-> > SGEs than supported overflows the kernel stack.
-> >
-> > Reject negative or oversized wr->num_sge values with -EINVAL and set
-> > *bad_wr before calling bnxt_re_build_sgl(), matching bnxt_re_post_recv().
-> >
-> > Fixes: 37cb11acf1f7 ("RDMA/bnxt_re: Add SRQ support for Broadcom adapters")
-> > Closes: https://sashiko.dev/#/bug/linux-226287cf-d29a-408d-acc1-de866781e4c7
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/infiniband/hw/bnxt_re/ib_verbs.c | 7 +++++++
-> >  1 file changed, 7 insertions(+)
-> >
-> > diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> > index 92d8995b5895..2237d6d37280 100644
-> > --- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> > +++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> > @@ -2394,6 +2394,13 @@ int bnxt_re_post_srq_recv(struct ib_srq *ib_srq, const struct ib_recv_wr *wr,
-> >                 /* Transcribe each ib_recv_wr to qplib_swqe */
-> >                 wqe.flags = 0;
-> >                 wqe.num_sge = wr->num_sge;
-> > +               if (wr->num_sge < 0 || wr->num_sge > srq->qplib_srq.max_sge) {
-> > +                       ibdev_err(&srq->rdev->ibdev,
-> > +                                 "Limit exceeded for SRQ Receive SGEs");
-> > +                       rc = -EINVAL;
-> > +                       *bad_wr = wr;
-> > +                       break;
-> > +               }
-> Similar changes were done in 7.4 cycle (commit 1894ed9a664d). Only the
-> wr->num_sge < 0 is missing in the commit. Can you update?
+...
 
-Sure.  Bear with me.
+> > +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
+> 
+> This would need to be a separate patch. Take a look at commit
+> 39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
+> APIs"). clk_hw_unregister_fractional_divider() was added to
+> include/linux/clk-provider.h, however it wasn't actually exported, and
+> is not used anywhere. This looks to me that the original intention was
+> this should be exported.
+
+Maybe because it was never needed in the current design?
+
+I think the patch is bogus. It states that providers are allocated separately,
+which for instance is not true. It's a subtree with the following link
+
+Root clock (per device) <-- Enable gate <-- Fractional divider <-- Update gate
+
+If it fails at any stage of the creation, it removes them in reversed order
+(from a deepest *successfully registered* child to a parent).
 
 -- 
-Lee Jones
+With Best Regards,
+Andy Shevchenko
+
+
