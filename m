@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762089;
-	b=KIQZUhw+f07+P5eQQ4zYJsWhi+0fWeG9bqhCPX/ccUYOGZHMIO7ttDkVs4qmei5wyvL0
-	 u0zx3AudbbnaS9zXUAttFO536R3UViYJl9mJQQkGTdeSyHCeEVQ2tpl3WsR+UzyIi7Zb4
-	 F024shwuvfTvF6FcuugbdPFgltVA/RwQQ5zS/zwHcRpkJj0U6VUKdPQE9Cd1Ta1Rh6yL/
-	 BHA49aEHUGCl7ExdW2Gh7EA0J5tgh9XUCQIKhhe5a7lixa/bavcDQGK6iWx2+vnyh1NZC
-	 JvlUviGrx/DWv8K8gs18QyBpP8CQYrX/iycsQhBRyfN53OFKBDkVBkefHS34xE9udzQ==
+	t=1796762092;
+	b=YvvMtcBKGYZIBZoLHrdpwAWJaJthNblNyXAxGnl0uNgST/8SwRVhefbuV2OeCVpuz4iU
+	 ivgD+Ju9PVAMzgc6L2s+JPraxlDwIR3GtNO6rWazLaOzZ4rU3M4y8lVfBBuR81Xe+IY3K
+	 qJEgPkRoOR+deXTVnYrTgsZsBKhziScUB26vjX6rFEU9v02C0zJYPAegLWerEOjr28h19
+	 zalo4l7+AIlpoR3BQpVWd8bhEcDp2Di/InkCUTUzPwOanQ7kdzBBHbcwqCfrrCxyR0sf1
+	 OSL0wT6NyoDLN/z8WLykAvYSjQ+r8hHdfDJZhQrLkspN1gfAQfPtZ0MYI02S3yJPXuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762092;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=NewqDagI7E1V7tTJqmN5GHCIos6dnvanaktEFszdruE=;
-	b=TaVXmNmZE/5gmDRsQDye/AviqNSj3C1PNI1urgkIMrqv+kV9XXA6hED7Y+mPHGCM2KB+
-	 +FwOYisr+4btaqc1t77vRnEr3ji+trhpn1DHZXaq9M8JA4mp2Jik8Y+X3mwdOaPlzPpU6
-	 0YQf/7PtKGJKDhyBmhIXygcUrvHnGtk74v+LLOGgR816AzUdocqUe3hxXPwdnUsQtfTpU
-	 zRFB3Jq32r0KKN361dgyOkU/HU2Yh4LKR1+j47v3BZxn1bWULDK0a/mDITtZL9L9XmjCY
-	 KCBL5IsWRDoEx21oT8UBIURCxsJpKg5l8aMaP1V+zYlvq9grpQp82JVf6nAeT76YvzA==
+	bh=hj8uptVu2Gfm/AgE+rIdKg5p/N0ba+fYxgy5Kng09mc=;
+	b=SeQjZt1g2VnSKPjSA8KbgZ4ptY3NM/LMJPC3wmBZkhca3rNuQh7f0MUZ7lbjP04TqR0A
+	 aGVmfoLu9W8wpSoJUfj6FhTrS5xwj1MtArgLZ4bAwP46i7vR+HE1CELWAtTWKXNX0J9g3
+	 WKyk05qzx6HetZSrLXkAnssOMjOl+qK7KO/IcCCwLbyLbRJinK7/9aPe5CJXSKg0d/NN4
+	 s1Rf+6iFqJDd/V97LAUfvrGzv+M1nP98+NXLQlfwMn3hSIHCD+evWyK3m9eTcLu1Sir5L
+	 L18fpCSyqr9VxTUyfIULFKLzkHtmNyTH9ccuLNLcFlYoTBc4TT1xI64lQKM+SNn7MPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6fe7BIW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVG2j9oa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73CF606A69C;
-	Tue,  8 Dec 2026 20:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B13D60A2604;
+	Tue,  8 Dec 2026 20:34:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6fe7BIW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB621F00936;
-	Tue,  8 Dec 2026 20:34:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVG2j9oa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2A71F00A3F;
+	Tue,  8 Dec 2026 20:34:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762089;
-	bh=NewqDagI7E1V7tTJqmN5GHCIos6dnvanaktEFszdruE=;
+	s=k20260515; t=1796762091;
+	bh=hj8uptVu2Gfm/AgE+rIdKg5p/N0ba+fYxgy5Kng09mc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K6fe7BIWR4XjHmBg5SNlueGpa+fwCzlC5kWWXrWGJvD4g8Czm14FJPUpRwa0pqBos
-	 li088OV4IDGQET2Gaut7qA+73gSwiac/E/8EA7fV8fxVu+Y7f6urAK7+X4IhRPRF4B
-	 l384zvqiOihxDEAcfIkc/IcEFkQ4wne29u9dgAhlE+hqXhEOebWpc17JzgSnEl7LMK
-	 3m49OuTDV/QgR2FVlGSc6Z4WQ1QYXZ4oo3xryo++t/6fIJsUyK7DYzjzHk+qeQeMCr
-	 WlQEclgseHcszGPZVN2HVEKNSgPUiqoroi3M0hESxCZlHcsdNSTtRsVC5TtPEPyIR2
-	 30ej5aAOIU2aw==
-Subject: Re: [PATCH net-next v2 09/11] selftests: drv-net: tc_flower_police:
- Test policing across reconfiguration
+	b=VVG2j9oa1t196cmPOnklgt05/KtI6SFHU6AXD9j5DOmN4oJ1Sfvu2t6aTlDIXc7Jf
+	 5NmePT316A/ZvGj7Y6bvL0CpuePBt2zjjlXzD3MScu2rvgQeFz37x1qYAClsldtZma
+	 XO5/ZnvrxJWPySH15H/YQjA7owrV2BC8YxcC/1rstLzsjm1isb0SDaIxjgqPqBRO49
+	 zB2Nzewx3TWh+ZWJAlsgePEQGzmA4vCqTJwaYc+zIBu2PmadSMsr41O1nY9sWHFpvT
+	 QYUEHvnLISHqzZKIKJooN0T6vs/3tQv2Keed41pQEgqnFl2q2XsJABrZVKIVfclzk3
+	 oSK8OGmsY/xGw==
+Subject: Re: [PATCH net-next v2 11/11] selftests: drv-net: tc_flower_police:
+ Test policing with RSS contexts
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 20:34:48 +0000
-Message-ID: <179676208845.3148.3665003690291604874@kernel.org>
-In-Reply-To: <20261207053305.1619757-10-mohsin.bashr@gmail.com>
-References: <20261207053305.1619757-10-mohsin.bashr@gmail.com>
-X-sashiko-severity: Medium
+Date: Tue, 08 Dec 2026 20:34:50 +0000
+Message-ID: <179676209078.3148.9261946087657635658@kernel.org>
+In-Reply-To: <20261207053305.1619757-12-mohsin.bashr@gmail.com>
+References: <20261207053305.1619757-12-mohsin.bashr@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -64,146 +64,208 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] police_ring_size() in
-  tools/testing/selftests/drivers/net/hw/tc_flower_police.py computes…
-- [Medium] selftests: drv-net: premature defer() in
-  police_channels()/police_ring_size()
+- [Low] police_rss_ctx() in
+  tools/testing/selftests/drivers/net/hw/tc_flower_police.py never sends…
+- [Low] The police_rss_ctx() docstring says each flow 'stays on the
+  queues of its context', but the queue checks do not verify this.
+- [Low] selftests: drv-net: police_rss_ctx() queues defer() before
+  channels_set()
 
 --
 
-selftests: drv-net: tc_flower_police: Test policing across reconfiguration
+selftests: drv-net: tc_flower_police: Test policing with RSS contexts
 
-This commit adds four tests to tc_flower_police.py. They check that a
-policing rule keeps limiting traffic after the channel count changes,
-after the RX ring size changes, and after a link flap. A fourth test
-checks that a rule added while the link is down takes effect once the
-link comes back up.
+This adds police_rss_ctx to tc_flower_police.py. It creates two RSS
+contexts, uses ntuple rules to steer a secondary address to each one,
+attaches a flower policer with a different rate to each flow, and checks
+the rate and the queue placement of each flow.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index ee58885579f65..f6e966f998d45 100755
+> index 77da58d6989c5..d58e194ac0e86 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> @@ -678,6 +678,70 @@ def police_with_ntuple(cfg, ntuple_first):
+>      ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
+>
+>
+> +def police_rss_ctx(cfg):
+> +    """
+> +    Check policing of flows steered to RSS contexts: each flow is limited
+> +    to its own rate and stays on the queues of its context.
+> +    """
 
 [ ... ]
 
-> +def police_ring_size(cfg):
+> +    _check_baseline_rate(cfg)
+> +    for i, (rule, _, limit, _) in enumerate(flows):
+> +        _add_filter(cfg, rule, _police(limit), pref=10 + i)
+> +
+> +    for i, (_, dst, limit, queues) in enumerate(flows):
+> +        other = flows[1 - i][3]
+> +        before = _rx_queue_pkts(cfg)
+> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
+
+[Severity: Low]
+Should the two context flows run at the same time here?
+
+The loop measures flow 0 (50 Mbit/s policer, queues [2, 3]) and then
+flow 1 (100 Mbit/s policer, queues [4, 5]). The other context is idle
+during each run.
+
+The commit message describes containers that each have their own RSS
+context, and says the test checks that "the policers of two such
+containers limit their own traffic at their own rate". Those containers
+would normally carry traffic at the same time.
+
+police_independent() in the same file checks a similar "two rules, each
+at its own rate" property, and it loads both flows at once:
+
+    got1, got2 = _iperf3_flows(cfg, [dst1, dst2], OFFERED_MBIT // 2)
+
+Because the two rates differ, the sequential runs here would still catch
+a shared or swapped policer. They would not catch a driver that only
+misbehaves when both context policers carry load at the same time. Would
+using _iperf3_flows() for the two context destinations match the
+described scenario more closely?
+
+> +        after = _rx_queue_pkts(cfg)
+> +        delta = {q: after[q] - before.get(q, 0) for q in after}
+> +        expected = _expected_pkts(got)
+> +        _check_rate(got, limit, f"context {i}")
+> +        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
+> +                f"Context {i} traffic not on queues {queues}: {delta}")
+> +        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
+> +                f"Context {i} traffic on the other context: {delta}")
+
+[Severity: Low]
+Do these checks prove the docstring's claim that each flow "stays on the
+queues of its context"?
+
+They assert only two things: the flow's own context queues get at least
+90% of the expected packets, and the other context's queues get none.
+Nothing checks queues 0/1 or any queue at 6 and above.
+
+If the device already has more than 6 combined channels, the test keeps
+that count. Queues 6 and above then exist, and with the default
+indirection table set to [0, 1] they should see no traffic. Any part of
+the flow that lands there, or on queues 0/1, would not be flagged unless
+the own-context count falls more than 10% short.
+
+police_with_ntuple(), just above, uses a stricter check:
+
+    idle = sum(delta.values()) - delta.get(0, 0) - delta.get(queue, 0)
+    ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
+
+Could police_rss_ctx() use a similar check, so that traffic on any queue
+outside the flow's own context is treated as a failure?
+
+[ ... ]
+
+> @@ -678,6 +678,70 @@ def police_with_ntuple(cfg, ntuple_first):
+>      ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
+>  
+>  
+> +def police_rss_ctx(cfg):
 > +    """
-> +    Check that a police rule keeps working after the RX ring size changes.
+> +    Check policing of flows steered to RSS contexts: each flow is limited
+> +    to its own rate and stays on the queues of its context.
 > +    """
 > +    _setup_clsact(cfg)
+> +    _require_ntuple(cfg)
+> +    _rx_queue_pkts(cfg)
+> +
 > +    ehdr = {"header": {"dev-index": cfg.ifindex}}
 > +    try:
-> +        rings = cfg.ethnl.rings_get(ehdr)
+> +        channels = cfg.ethnl.channels_get(ehdr)
 > +    except NlError as ex:
-> +        raise KsftSkipEx("ring-get not supported by device") from ex
-> +    if "rx" not in rings or "rx-max" not in rings:
-> +        raise KsftSkipEx("Device does not report its RX ring size")
-> +    cur = rings["rx"]
-> +    new = cur * 2 if cur * 2 <= rings["rx-max"] else cur // 2
-> +    if not new:
-> +        raise KsftSkipEx("Cannot change the RX ring size")
-> +
-> +    rule, dst = _dst_ip_rule(cfg)
-> +    _check_baseline_rate(cfg)
-> +    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
-> +    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-> +          lambda x: x.strip() == "1", deadline=30)
-> +    defer(cfg.ethnl.rings_set, ehdr | {"rx": cur})
-> +    try:
-> +        cfg.ethnl.rings_set(ehdr | {"rx": new})
-> +    except NlError as ex:
-> +        raise KsftSkipEx(f"Cannot change the RX ring size to {new}: "
-> +                         f"{ex}") from ex
-> +    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
+> +        raise KsftSkipEx("channel-get not supported by device") from ex
+> +    cnt = channels.get("combined-count", 0)
+> +    if cnt < 6:
+> +        if channels.get("combined-max", 0) < 6:
+> +            raise KsftSkipEx("Need 6 combined channels")
+> +        defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
 > +              lambda x: x.strip() == "1", deadline=30)
-> +    ksft_eq(cfg.ethnl.rings_get(ehdr)["rx"], new, "RX ring size")
+> +        defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
+> +        try:
+> +            cfg.ethnl.channels_set(ehdr | {"combined-count": 6})
+> +        except NlError as ex:
+> +            raise KsftSkipEx("Cannot set 6 combined channels") from ex
+> +        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
+> +                  lambda x: x.strip() == "1", deadline=30)
+> +
+> +    # Steer all other traffic to the default queues 0 and 1
+> +    _set_rss_indir(cfg, ehdr, [0, 1])
+> +    flows = []
+> +    for i in range(2):
+> +        queues = [2 + 2 * i, 3 + 2 * i]
+> +        try:
+> +            ctx = cfg.ethnl.rss_create_act(ehdr | {"indir": queues})["context"]
+> +        except NlError as ex:
+> +            raise KsftSkipEx("RSS context not created") from ex
+> +        defer(cfg.ethnl.rss_delete_act, ehdr | {"context": ctx})
+> +
+> +        dst = _add_secondary_addr(cfg)
+> +        _add_ntuple(cfg, f"flow-type ip6 dst-ip {dst} context {ctx}")
+> +
+> +        rule = f"protocol ipv6 flower dst_ip {dst}"
+> +        limit = RATE_MBIT // 2 * (i + 1)
+> +        flows.append((rule, dst, limit, queues))
+> +
+> +    _check_baseline_rate(cfg)
+> +    for i, (rule, _, limit, _) in enumerate(flows):
+> +        _add_filter(cfg, rule, _police(limit), pref=10 + i)
+> +
+> +    for i, (_, dst, limit, queues) in enumerate(flows):
+> +        other = flows[1 - i][3]
+> +        before = _rx_queue_pkts(cfg)
+> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +        after = _rx_queue_pkts(cfg)
+> +        delta = {q: after[q] - before.get(q, 0) for q in after}
+> +        expected = _expected_pkts(got)
+> +        _check_rate(got, limit, f"context {i}")
+> +        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
+> +                f"Context {i} traffic not on queues {queues}: {delta}")
+> +        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
+> +                f"Context {i} traffic on the other context: {delta}")
+> +
+> +
+>  def _link_down(cfg):
+>      ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
+>      ip(f"link set dev {cfg.ifname} down")
 
-[Severity: Medium]
-Can the restore queued here turn an intended skip into a failure?
+[Severity: Low]
+Should these two defer() calls be registered only after the switch to 6
+combined channels has succeeded?
 
-Both defer() calls are registered before channels_set(new) is known to
-have succeeded. Take a device whose driver implements get_channels but
-not set_channels. channels_get() succeeds, channels_set(new) fails with
--EOPNOTSUPP, and the except NlError path raises KsftSkipEx as intended.
+Right now both cleanups are queued before cfg.ethnl.channels_set() is
+tried. If that call fails with NlError, police_rss_ctx() raises
+KsftSkipEx. The queued cleanup still runs from ksft_flush_defer().
 
-ksft_run() then calls ksft_flush_defer(), which runs the queued
-channels_set(ehdr | {"combined-count": cnt}). Even though cnt is the
-unchanged value, this is not a no-op. ethnl_default_set_doit() calls
-ops->set_validate() before ops->set(), and ethnl_set_channels_validate()
-returns -EOPNOTSUPP whenever set_channels is NULL, so the restore fails
-the same way.
+The deferred restore to cnt channels is not a guaranteed no-op in that
+case. ethnl_default_set_doit() calls set_validate(),
+netdev_reconfig_start() and ethnl_ops_begin() before it reaches the
+!mod early return in ethnl_set_channels(). Whatever made the first
+request fail can therefore make the restore fail too. The deferred
+wait_file() on the carrier file can also time out after 30 seconds if
+the link is down.
 
-ksft_flush_defer() catches that NlError, prints a Defer Exception
-traceback and sets KSFT_RESULT = False. The test then shows up as
-"not ok ... # SKIP" and ksft_exit() returns 1, although the commit
-message says a device that refuses the change is skipped.
+Any exception from a deferred callback makes ksft_flush_defer() print
+a traceback and set KSFT_RESULT to False. ksft_run() then reports the
+case as "not ok" with a SKIP comment, and ksft_exit() returns 1. So a
+skip turns into a failure. Even when the restore works, it undoes a
+change that never happened.
 
-police_ring_size() has the same ordering with rings_set() and
-ethnl_set_rings_validate(). enetc is one example: it provides
-get_ringparam without set_ringparam and supports police offload, so
-this would trigger on every default run, since police_ring_size() is
-not marked @ksft_disruptive.
-
-Could both defer() calls move below the try/except, so the restore and
-the carrier wait are only queued once the new value has actually been
-applied?
-
-       ^^^^
-
-[Severity: Medium]
-Does this produce a false failure on NICs that round the ring size up to
-a descriptor multiple?
-
-The target is computed as cur * 2 or cur // 2 with no regard for the
-device's required multiple. Some drivers don't reject a misaligned
-rx_pending. They round it up, apply it and return success, so the
-NlError skip path never runs:
-
-drivers/net/ethernet/intel/i40e/i40e_ethtool.c:i40e_set_ringparam() {
-    ...
-	new_rx_count = ALIGN(ring->rx_pending, I40E_REQ_DESCRIPTOR_MULTIPLE);
-    ...
-}
-
-drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_ringparam() {
-    ...
-	new_rx_cnt = ALIGN(ring->rx_pending, ICE_REQ_DESC_MULTIPLE);
-    ...
-}
-
-For example, XL710 (i40e) and E810 (ice) report rx-max = 8160 and need
-a multiple of 32. With the ring at its maximum, cur = 8160 gives
-new = 4080. The driver programs ALIGN(4080, 32) = 4096 and reports 4096
-back, so ksft_eq(4096, 4080) fails.
-
-E830 reports rx-max = 8096. There cur = 8096 gives new = 4048, and the
-device ends up at 4064.
-
-In general, any aligned cur above rx-max / 2 where cur / 32 is odd hits
-this. police_ring_size() is not marked @ksft_disruptive, so it runs by
-default on this hardware. When the ksft_eq() fails, the
-_check_rate(got, RATE_MBIT, "after ring resize") check, which the test
-exists for, is never reached.
-
-Could the test accept a readback that differs from the request, for
-example by checking only that it differs from cur? Another option is to
-pick the new size so that it stays aligned to the current one.
-
-> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +    _check_rate(got, RATE_MBIT, "after ring resize")
-
-[ ... ]
+Other code in this file only calls defer() after the change has been
+applied. Examples are _set_rss_indir() and the rss_create_act() loop
+below, and toeplitz.py does the same. Could both defer() calls move
+below the successful channels_set()? Keeping wait_file() queued first
+would still make it run after the channel count is restored.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207053305.1619757-1-mohsin.bashr%40gmail.com
