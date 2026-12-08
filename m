@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732959;
-	b=GdFZS73UtrUW9s1xodkSqUI0/sgU7MIhh5BhHPTrA8XO+HhL6D/vylCuiOX919wErr70
-	 tkbuN/RcZEEj5xaB+NYEcP6QZznflfHriyYGtFmroMBGhA8oARI5EJN9e7/JkxoGQtXMh
-	 6eolfrLSaH0JXxRqLQGgCRjIWmBJ4FD08CLJMy9MZaTeLBPoLO0B8gwy4euNdaQ4ctdsM
-	 dR4Q9vu/f5rTNbiJJ/6fW8/iQedrrpXonHV5LQj4vOE6bljvIMekaxnxL6/PC2xr4yFdW
-	 RAvt5q6VcQXVTWDCZa1EJqDMZao4prVcklcm9VBbGJMkBhI9hKyIE0Jzfk7/zIPX14Q==
+	t=1796732956;
+	b=ZOZrQnAl89vHKHw4CZzKxWJNfIrpmlenJFmT8/6uJX+yRYmLJUYgpqOc/MQRWI/IOcnA
+	 9YbqYsrCwyAIP2wPbmF6odFZCwq+d4Jy3GpiEiqojPwxL0E/4ZCT4XZ06/SL13+TWqzFe
+	 6nFU088opQ/xpjnsPPSY4I+69VdHOfbz9MQlAigwo5EGoxhwARJFMBoV4jMjHhxQuACU0
+	 Ko3yy7h8tROXYlaY5S95IvL2/z3Pq8SW8Vle7GxB+ivTbQoLUovshjtlfbj6e5hzC2GQ8
+	 FItrptiz0UmLUie29uHUktt6cjZiDxs4rlY517DlWWlauZwAEuL+t75WR1Ow7+XkHDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732956;
 	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KRv8/f0rQj+Br1allAtd8r/w1kjyFNHZ8Diz2Ws+/WE=;
-	b=PkXxfrnkH+Ly4WGgLFYQ03r/WdcJHvIBzu6M4ResLcHAJYgdJvpGAoUzy/5FUfLXZ2i+
-	 Bqcp2Aa4rOvaQhgZhh3sZ4ArlPnzRUKF1xWi3JCJ0GpdQjFf9hHrHsTdr2+v7tywGFvqP
-	 BVD7gLZ1qMkFNHx3V8M6jTC515caPzD13MrzJlAfwZ54QH6o372iys9CVsmAJFUITtUuI
-	 IgtjNSPTFLKasIS7cfx5gVLfikbxeY1HRxCVnaWL3uquzZMyMeYnYmRJWvFcIPKDVYwoL
-	 xIeDGp/R9BT6IyXf3NIfeVO6upD2LgqwzOCI9b1bLHpAADVZjH+sJxHaaGdMJacm+ew==
+	bh=+fmhgKtJYiOSfgLMluX4skyyN0HGCGaeo571fqyRmVc=;
+	b=ZuQAxWZaNd83N0z06APVTJ9+NzNzGGDpWM5bSjv5bCUv1L0h7Cnkc0rDCw1Fvzy4IB6y
+	 eZO8B9yVvZ2rvQBzgRD9JJCulgb48dCCzndyHoryA42RKNhwh7xpfYXAc0i6VZp3I13zi
+	 qpzM3ebdSXK+5txnLxaFZC7Qx220AMPii3lPgfjvLKbBPdYoGvuy4q85e+BJcfYBDSFpm
+	 IdrU91pguhadqmDv3/i/toqNNojyXKKUC27iwFWjJknrwMfza5OjY3sC+4ZORP9+q4aLj
+	 IBs6HJOww6AkxGNje8LTAcJjJIQ2A+ZlsJwGqlkhJuGYm5cbPHw6hENNZ6FhTvFc9Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=deq.rocks;
 	spf=none smtp.mailfrom=deq.rocks;
-	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=pblg8TvP;
+	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=hbb7oVXe;
 	arc=none smtp.remote-ip=91.216.248.212
 Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53751606A339;
-	Tue,  8 Dec 2026 12:29:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53751606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D272606A333;
+	Tue,  8 Dec 2026 12:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D272606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=pblg8TvP
+	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=hbb7oVXe
 From: Andre Eikmeyer <dev@deq.rocks>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
-	s=securedbylima-20251205; t=1796732950;
-	bh=QPr7TqhYcOp8AsCsqDQY0XjoKEYpsTXsHI24YIfIecs=;
+	s=securedbylima-20251205; t=1796732947;
+	bh=z3Ay40i+9xisfEN1+4G11LTEPYWtDnKSHe8pSobjMI0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pblg8TvPEzJFSEp9S+uput7CDzvScTQS3hcmPctJ+v64ZGKOwVfmsoUGFLBkogXPG
-	 nEV56y64FLUrhwjrMaLgsTI2PEkU+mOTMhJvNzpYYdE12IYPaxWCcuRQ3JnoUULi8L
-	 87sGrPn8a4WnzxdOn/LUlmIpi9XlcbN7fvPwBOSFMPa8J4iLYz3jSduvZS8Lt2KXHy
-	 /1WV3TZnJuN1KTxxy85F0HuPXM6fDTT1+zl+/64vsu7iJuUSYZ9LXm7FMc5w2m7FV0
-	 +UHzU1/GgZf7us+jTiMyjb0KuVJa/c21G8/qfAY2a26sfJmxPVJYQiCLERZM/Zwi8f
-	 NLDkwPrzFdJCg==
+	b=hbb7oVXe/x+ZkYndHiL5DcvKGwzQNldL40zzH/yDrtNkiIYyN9Njf2Ixeg+ij2qAO
+	 8/MB9Ka+TVdz1Ui7Rd8/effJLj4/IfGQ0+e6fPptoi6h6Q+bvg05si4QrI2byO3VtI
+	 SvGUkRG4HSqSvAaqBHyUu3+9/lOwrJP6mIKAo485SFFoutUu3QGfF+XxCgDGgZZ0Zs
+	 1v+fl6rszwEGAAHfaJ7I8DdN03Qdb0WU1myroPPMiBczUaorH89IaTFxySecZTeWX4
+	 cJdBvoeDrjUdXuaSL4NrcZnFGVIDdohZXsxmkHWnBCw9gZC9LwNCMcf58fZ+kAxoAi
+	 hmkqoOTPEcHOw==
 To: arend.vanspriel@broadcom.com
 Cc: linux-wireless@vger.kernel.org,
 	brcm80211@lists.linux.dev,
@@ -55,9 +55,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Aditya Garg <aditya.garg@linux.dev>,
 	Andre Eikmeyer <dev@deq.rocks>,
 	Yossef Osman <Yossef.Osman@proton.me>
-Subject: [PATCH wireless-next v4 4/6] wifi: brcmfmac: add the AWDL data path
-Date: Tue,  8 Dec 2026 13:29:00 +0100
-Message-ID: <20261208122902.176043-5-dev@deq.rocks>
+Subject: [PATCH wireless-next v4 2/6] wifi: brcmfmac: detect AWDL support of the firmware
+Date: Tue,  8 Dec 2026 13:28:58 +0100
+Message-ID: <20261208122902.176043-3-dev@deq.rocks>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208122902.176043-1-dev@deq.rocks>
 References: <20261208122902.176043-1-dev@deq.rocks>
@@ -72,228 +72,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The firmware passes AWDL data frames as 802.3 frames. An LLC/SNAP
-header with the Apple OUI (aa aa 03 00 17 f2 08 00) is followed by the
-AWDL data header 03 04, a 16 bit sequence number, two reserved bytes
-and the ethertype.
+The Apple firmware of the BCM4364 and BCM4377 runs Apple Wireless
+Direct Link (AWDL) itself and announces it with "awdl" in its
+capabilities. Add the feature flag for it.
 
-Let the AWDL network device send and receive plain Ethernet frames.
-brcmf_netdev_start_xmit() adds the headers and brcmf_netif_rx() removes
-them, so both count Ethernet frames. The addresses of received frames
-are moved so that they form an Ethernet header with the ethertype
-again, which keeps packet taps consistent.
+An AWDL interface is created with interface_create version 3 and
+interface type 2. The host gives the MAC address, the interface index
+and the BSSID, which the flags 0x2, 0x8 and 0x10 select. Add the
+definitions for the interface type and the two new flags.
+
+The BCM4350 firmware 7.35.180.133 lists "awdl" as well and answers
+every interface_create, including the version query, with
+BCME_UNSUPPORTED. Keep the flag only when the firmware reports
+interface_create version 3.
 
 Tested-by: Yossef Osman <Yossef.Osman@proton.me>
 Tested-by: Aditya Garg <aditya.garg@linux.dev>
 Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
 ---
- .../broadcom/brcm80211/brcmfmac/awdl.c        | 87 +++++++++++++++++++
- .../broadcom/brcm80211/brcmfmac/awdl.h        |  9 ++
- .../broadcom/brcm80211/brcmfmac/core.c        | 17 ++++
- 3 files changed, 113 insertions(+)
+ .../broadcom/brcm80211/brcmfmac/feature.c     | 26 +++++++++++++++++++
+ .../broadcom/brcm80211/brcmfmac/feature.h     |  3 ++-
+ .../broadcom/brcm80211/brcmfmac/fwil_types.h  |  3 +++
+ 3 files changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
-index 7a2e000977e..148cd197486 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
-@@ -8,11 +8,25 @@
-  * an interface of type AWDL with interface_create and configures it through
-  * the awdl_* iovars. The AWDL interface has a network device but no cfg80211
-  * vif. Its interface events are handled here and not by cfg80211.
-+ *
-+ * The firmware passes AWDL data frames as 802.3 frames with an LLC/SNAP
-+ * header with the Apple OUI and an AWDL data header:
-+ *
-+ *   aa aa 03 00 17 f2 08 00   LLC/SNAP, OUI 00:17:f2, protocol 0x0800
-+ *   03 04                     AWDL data header
-+ *   seq (le16) 00 00          sequence number, reserved
-+ *   ethertype (be16)
-+ *
-+ * The network device of the AWDL interface sends and receives plain
-+ * Ethernet frames. The header is added before frames are sent and removed
-+ * from received frames.
-  */
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
+index f81bd4d9e38..52595488d47 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
+@@ -49,6 +49,7 @@ static const struct brcmf_feat_fwcap brcmf_fwcap_map[] = {
+ 	{ BRCMF_FEAT_SAE_EXT, "sae_ext" },
+ 	{ BRCMF_FEAT_FBT, "fbt" },
+ 	{ BRCMF_FEAT_OKC, "okc" },
++	{ BRCMF_FEAT_AWDL, "awdl" },
+ };
  
- #include <linux/etherdevice.h>
- #include <linux/netdevice.h>
- #include <linux/rtnetlink.h>
-+#include <linux/skbuff.h>
-+#include <linux/unaligned.h>
- 
- #include "core.h"
- #include "debug.h"
-@@ -26,6 +40,14 @@
- #define BRCMF_AWDL_IFIDX		2
- #define BRCMF_AWDL_IF_TIMEOUT		msecs_to_jiffies(2000)
- 
-+/* LLC/SNAP with the Apple OUI and the start of the AWDL data header */
-+static const u8 brcmf_awdl_llc[10] = {
-+	0xaa, 0xaa, 0x03, 0x00, 0x17, 0xf2, 0x08, 0x00, 0x03, 0x04,
-+};
-+
-+#define BRCMF_AWDL_SEQ_OFF		10
-+#define BRCMF_AWDL_ETHERTYPE_OFF	14
-+
- /* The BSSID of all AWDL frames */
- static const u8 brcmf_awdl_bssid[ETH_ALEN] = {
- 	0x00, 0x25, 0x00, 0xff, 0x94, 0x73,
-@@ -284,6 +306,71 @@ int brcmf_awdl_del(struct brcmf_pub *drvr)
- 	return err;
+ #ifdef DEBUG
+@@ -391,6 +392,29 @@ static int brcmf_feat_fwcap_debugfs_read(struct seq_file *seq, void *data)
+ 	return 0;
  }
  
 +/**
-+ * brcmf_awdl_encap() - add the AWDL data header to a frame to be sent.
++ * brcmf_feat_awdl_check() - keep AWDL only with interface_create version 3.
 + *
-+ * @ifp: the AWDL interface.
-+ * @skb: Ethernet frame, an 802.3 frame on return.
++ * @ifp: interface to query.
 + *
-+ * Called in the transmit path of the AWDL network device, which serializes
-+ * it.
-+ *
-+ * Return: 0 or a negative error code, the caller frees @skb on error.
++ * The AWDL interface is created with interface_create version 3. The
++ * BCM4350 firmware 7.35.180.133 lists "awdl" but answers every
++ * interface_create with BCME_UNSUPPORTED.
 + */
-+int brcmf_awdl_encap(struct brcmf_if *ifp, struct sk_buff *skb)
++static void brcmf_feat_awdl_check(struct brcmf_if *ifp)
 +{
-+	struct brcmf_awdl *awdl = &ifp->drvr->awdl;
-+	__be16 proto;
-+	u8 *hdr;
++	u32 ver = 0;
++	s32 err;
 +
-+	if (skb->len < ETH_HLEN || skb_cow_head(skb, BRCMF_AWDL_HDR_LEN))
-+		return -EINVAL;
-+
-+	proto = eth_hdr(skb)->h_proto;
-+	hdr = skb_push(skb, BRCMF_AWDL_HDR_LEN);
-+	memmove(hdr, hdr + BRCMF_AWDL_HDR_LEN, 2 * ETH_ALEN);
-+	put_unaligned_be16(skb->len - ETH_HLEN, hdr + 2 * ETH_ALEN);
-+	hdr += ETH_HLEN;
-+	memcpy(hdr, brcmf_awdl_llc, sizeof(brcmf_awdl_llc));
-+	put_unaligned_le16(awdl->tx_seq++, hdr + BRCMF_AWDL_SEQ_OFF);
-+	put_unaligned_le16(0, hdr + BRCMF_AWDL_SEQ_OFF + 2);
-+	put_unaligned(proto, (__be16 *)(hdr + BRCMF_AWDL_ETHERTYPE_OFF));
-+	skb_reset_mac_header(skb);
-+	return 0;
-+}
-+
-+/**
-+ * brcmf_awdl_decap() - remove the AWDL data header from a received frame.
-+ *
-+ * @skb: frame after eth_type_trans(), an Ethernet frame on return.
-+ *
-+ * The addresses are moved behind the AWDL data header, where they form an
-+ * Ethernet header with the ethertype of the AWDL data header.
-+ *
-+ * Return: 0 or a negative error code for frames that are not AWDL data
-+ * frames.
-+ */
-+int brcmf_awdl_decap(struct sk_buff *skb)
-+{
-+	__be16 proto;
-+	u8 *eth;
-+
-+	if (skb->protocol != htons(ETH_P_802_2) ||
-+	    !pskb_may_pull(skb, BRCMF_AWDL_HDR_LEN) ||
-+	    memcmp(skb->data, brcmf_awdl_llc, sizeof(brcmf_awdl_llc)) ||
-+	    skb_cow_head(skb, 0))
-+		return -EINVAL;
-+
-+	proto = get_unaligned((__be16 *)(skb->data + BRCMF_AWDL_ETHERTYPE_OFF));
-+	eth = skb->data + BRCMF_AWDL_HDR_LEN - ETH_HLEN;
-+	memmove(eth, skb_mac_header(skb), 2 * ETH_ALEN);
-+	skb_pull_rcsum(skb, BRCMF_AWDL_HDR_LEN);
-+	skb_set_mac_header(skb, -ETH_HLEN);
-+	skb_reset_network_header(skb);
-+	skb->protocol = proto;
-+	return 0;
-+}
-+
- /* Called before the interfaces of the device are removed */
- void brcmf_awdl_detach(struct brcmf_pub *drvr)
- {
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
-index cf29b4f90f9..08e996f179e 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
-@@ -13,6 +13,8 @@
- 
- struct brcmf_pub;
- struct brcmf_if;
-+struct net_device;
-+struct sk_buff;
- 
- /**
-  * struct brcmf_awdl - AWDL interface of a device.
-@@ -30,6 +32,7 @@ struct brcmf_if;
-  * @removing: interface_remove was sent, its interface event is awaited.
-  * @detached: the device goes away, no new AWDL interface is created.
-  * @ifp: the AWDL interface, NULL when there is none.
-+ * @tx_seq: sequence number of the next data frame sent.
-  */
- struct brcmf_awdl {
- 	spinlock_t lock; /* AWDL state against the event worker */
-@@ -41,8 +44,12 @@ struct brcmf_awdl {
- 	bool removing;
- 	bool detached;
- 	struct brcmf_if *ifp;
-+	u16 tx_seq;
- };
- 
-+/* Length of the LLC/SNAP and AWDL data header of AWDL data frames */
-+#define BRCMF_AWDL_HDR_LEN		16
-+
- void brcmf_awdl_attach(struct brcmf_pub *drvr);
- void brcmf_awdl_detach(struct brcmf_pub *drvr);
- int brcmf_awdl_add(struct brcmf_pub *drvr, const u8 *mac,
-@@ -50,5 +57,7 @@ int brcmf_awdl_add(struct brcmf_pub *drvr, const u8 *mac,
- int brcmf_awdl_del(struct brcmf_pub *drvr);
- bool brcmf_awdl_if_added(struct brcmf_pub *drvr, struct brcmf_if *ifp);
- bool brcmf_awdl_if_removed(struct brcmf_pub *drvr, struct brcmf_if *ifp);
-+int brcmf_awdl_encap(struct brcmf_if *ifp, struct sk_buff *skb);
-+int brcmf_awdl_decap(struct sk_buff *skb);
- 
- #endif /* BRCMFMAC_AWDL_H */
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-index 5efaec7fc9a..859f97f8e98 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -309,6 +309,15 @@ static netdev_tx_t brcmf_netdev_start_xmit(struct sk_buff *skb,
- 		goto done;
- 	}
- 
-+	/* tx_bytes counts the Ethernet frame, the AWDL header is added here */
-+	if (ifp->awdl) {
-+		ret = brcmf_awdl_encap(ifp, skb);
-+		if (ret) {
-+			dev_kfree_skb(skb);
-+			goto done;
-+		}
-+	}
-+
- 	/* Some recent Broadcom's firmwares disassociate STA when they receive
- 	 * an 802.11f ADD frame. This behavior can lead to a local DoS security
- 	 * issue. Attacker may trigger disassociation of any STA by sending a
-@@ -422,6 +431,12 @@ void brcmf_netif_rx(struct brcmf_if *ifp, struct sk_buff *skb)
- 		return;
- 	}
- 
-+	if (ifp->awdl && brcmf_awdl_decap(skb)) {
-+		ifp->ndev->stats.rx_dropped++;
-+		brcmu_pkt_buf_free_skb(skb);
++	err = brcmf_fil_bsscfg_int_query(ifp, "interface_create", &ver);
++	if (!err && ver == WL_INTERFACE_CREATE_VER_3)
 +		return;
-+	}
 +
- 	ifp->ndev->stats.rx_bytes += skb->len;
- 	ifp->ndev->stats.rx_packets++;
++	brcmf_dbg(INFO, "disabling AWDL, interface_create version %u (%d)\n",
++		  ver, err);
++	ifp->drvr->feat_flags &= ~BIT(BRCMF_FEAT_AWDL);
++}
++
+ void brcmf_feat_attach(struct brcmf_pub *drvr)
+ {
+ 	struct brcmf_if *ifp = brcmf_get_ifp(drvr, 0);
+@@ -400,6 +424,8 @@ void brcmf_feat_attach(struct brcmf_pub *drvr)
+ 	s32 err;
  
-@@ -693,6 +708,8 @@ int brcmf_net_attach(struct brcmf_if *ifp, bool locked)
- 		ndev->netdev_ops = &brcmf_netdev_ops_pri;
+ 	brcmf_feat_firmware_capabilities(ifp);
++	if (brcmf_feat_is_enabled(ifp, BRCMF_FEAT_AWDL))
++		brcmf_feat_awdl_check(ifp);
+ 	memset(&gscan_cfg, 0, sizeof(gscan_cfg));
+ 	if (drvr->bus_if->chip != BRCM_CC_43430_CHIP_ID &&
+ 	    drvr->bus_if->chip != BRCM_CC_4345_CHIP_ID &&
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h
+index 45a05642bbe..8574731418f 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h
+@@ -63,7 +63,8 @@
+ 	BRCMF_FEAT_DEF(EVENT_MSGS_EXT) \
+ 	BRCMF_FEAT_DEF(SAE_EXT) \
+ 	BRCMF_FEAT_DEF(FBT) \
+-	BRCMF_FEAT_DEF(OKC)
++	BRCMF_FEAT_DEF(OKC) \
++	BRCMF_FEAT_DEF(AWDL)
  
- 	ndev->needed_headroom += drvr->hdrlen;
-+	if (ifp->awdl)
-+		ndev->needed_headroom += BRCMF_AWDL_HDR_LEN;
- 	ndev->ethtool_ops = &brcmf_ethtool_ops;
+ /*
+  * Quirks:
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
+index 973598d4336..b87222b2bdd 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
+@@ -1383,9 +1383,12 @@ struct brcmf_eventmsgs_ext_le {
  
- 	/* set the mac address & netns */
+ #define WL_INTERFACE_MAC_DONT_USE	0x0
+ #define WL_INTERFACE_MAC_USE		0x2
++#define WL_INTERFACE_IF_INDEX_USE	0x8
++#define WL_INTERFACE_BSSID_USE		0x10
+ 
+ #define WL_INTERFACE_CREATE_STA		0x0
+ #define WL_INTERFACE_CREATE_AP		0x1
++#define WL_INTERFACE_CREATE_AWDL	0x2
+ 
+ struct wl_interface_create_v1 {
+ 	u16	ver;			/* structure version */
 -- 
 2.56.1
 
