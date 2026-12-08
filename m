@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747572;
-	b=wTpEUXUbRjtW90v//ZephM4fnACXR6WFFKIt/8ON+HJUo5JrozlO6OZos4yL6T60vrlN
-	 P7cWgUx+8I1VYNB5+Hf9E0zn5VD3COlPSJA2gKAta/j7WFLbLxMxkv3jQoRl5C3B1rHkW
-	 wymI+H25FXTEZOp+uCoR4x2wo2MD/h4Du4qh8fkk373ceLohAJyazHL+b+LTXJHI4Yq9s
-	 bRn3JG96JXciWyc6qw3I9XKiebU0z4fozXUtRAwb3RphOqb52Z1DDvsWdapU9JdpZqNkA
-	 JHw9Huoy2ffsnhTLqW6Kvop2shcoAbtqAy1Tp71CvGEpRxz3Lfbp2v8EIfoTu5xAADw==
+	t=1796747579;
+	b=qXpoxhWQY1PXu5tm9REhb7+ADsD6F3ctSy5JMs1OPJ7w2xNgW7I3+6JMyEOObyE4wtV8
+	 /qvjygOfq8/SSlnnrNdGx+frpa8dofaqaKJHXiF5gM4YMF61CzcGHSu3u/UTOf/6p9j8g
+	 7BjzLt+a7vkxMWH5EE93QH0cP6S7pREBzmcc6Qqq6jrLUWMivIZ8IEToxwuhr6QPrBWSV
+	 DC9ZaOSuoTReBXVA93ub246Kt75RIc43XJa1qASHZ4tnvLCkinsTbER9pc7/yfJV6LkpN
+	 cViNoTR3BcfAXX3a9P9aY91M1Sk3yLmYpZRI2U3rwXuBtM8SWVPztj+2D0RZTMSgWIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fGHz6ZyjnGcX7P2EWqBsFJ1OvHyN1OWferU0J218iTA=;
-	b=xquAMiurgbfuGGHc3SQcts+IVopVt5rjekdtsPH+YcmATnxhkCX+iQfQK+KJmAQGNcf2
-	 AM4lmt8L1FoY8VRS8bifquZNrGRlm++Q16PBQGRX5Xg7HSaFAKg/OoXT04p4S7D4xWTo4
-	 Y8S5BEbOaQCxsAQ8jS1WQ8lNXhjhEB1VbgoEHrT5l9ZIjETuLM5rrrK187iEouP2GH/DH
-	 ldss/8mz44lHfl3pimfeWit/Sg5dJl+9vKA7Wx+yb9mXaFtiD0kHAJjDqZLD6O8mrkiUK
-	 +A7NZkMMwl5erqXpO//dLuG8TrmjLl3u3pzSD9ggCt+nwrEEIyE5lomQGUtPFjVSnJw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lJrX3NM6TLqSyXq+uCrKrSTeN0ojFaO3xJLz/AkIWRY=;
+	b=iSQMCTbRltB/18gwa6ZCLWcOomDZfWOTcSFdj7FwrEoRcpmM/1tk6oPiuDY/Gwkg/rGp
+	 eIPAL8INUwSPgEvNc9bOyhYhOt0a7Zj3e/n5ODIFLpQXz6KU90zSi7iDV4lW+HqRkyaiO
+	 kTGZqqc2yhJp46H1AURJHhauwsgT2dwgQTiskr61KTn73LkqTr50grVaEQUbI8OEy2K+O
+	 k76kbxW4khmhAsNjER15mKs1WmGiAYu9xXpX2nj6wlr3akrIBoF3K2kB4Anhr3ra0GmT9
+	 gQss2yF10EsSno3JGUcTmp7m91+EZlTJAwoqgKkd7l7tA+9NnL6/mDLqLr1QE6cIHHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8CKYTAa;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyFXZ3FJ;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50206606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50206606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F89606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F89606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8CKYTAa
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so12118a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:32:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyFXZ3FJ
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso5141a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:32:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747571; x=1797352371; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fGHz6ZyjnGcX7P2EWqBsFJ1OvHyN1OWferU0J218iTA=;
-        b=z8CKYTAaxBGF4ro1Wb5eRT9D6RAW7DYZWrNBaLFkTfhs1JHzKyYkpveMVSPREg3zUl
-         NqfG/OBt9PH4HxVROF8lZXzIocB/oUDzQErfSpg4jRj8ylQQgai2cu199+53xcw6uxLz
-         rvUdgLOdc//3zYiRI/uiBUbiwkGAFB3oMxQ3ruQsYJxkgzldYKX9VMfOzmbUPZwwMXc/
-         73bfcscMMRnbV5L+bxAHj4YJMDA4wMhg/r1+4XXMYN81hs62f0lozqVN+u4bgmrpPrEh
-         vmzoZ7FyjGRv2TlyIYXZmuV0zFp30Fl3J/2dFxGtDydf/51DjCymqWo4YENmMQPNmyjZ
-         jP1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747571; x=1797352371;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796747578; x=1797352378; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fGHz6ZyjnGcX7P2EWqBsFJ1OvHyN1OWferU0J218iTA=;
-        b=YmAQVLXWX9Gr0mr6QvHlSTbdFLi1WL7th2DvplJGaagDFxXDbA8gES4ob4Kw0cfM9i
-         0xYXstKrr8O3vSrATVLsFhi5RGnBEiDTSkkYjOZew26efcQeCy4274f4kCRcPU9s9K9q
-         DvmBXYj0s1uwn+b+dOqy5y6waf49pkI0ET5OPFHq6oriM/vY3pfXrgTw7FYYTtd3cbsV
-         NEwq1aRzzTItOdKTqdutzdN1Jvjq5ypsG4QabiGOwVetS00dJrll1wjntE41Q4/ghK5i
-         DiqsUyve/6rL6k5vKTU27zdtt7P6RQkoyzIzoxUsSJJGL6GNInvhHqyW7p7cKmshrUge
-         xs1w==
-X-Forwarded-Encrypted: i=1; AL+hErFg/rje0x6z3DhG4rC56wWOht/SZZ71wxOYyGhQ0dctc2n+twfA0FWgEAOJYgqoJCMefRNu2RwnOblQcY0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkYEu+RgWCt2yakpvlT9D7fig1Nn5L65tsf7w/8Brv1DJeLhyW
-	H/YEhuMBMR9hg+E8ykqEfLy9Kd8xZ5qqxb6bE+xOS9ZB7s3Yfwp25Pbp
-X-Gm-Gg: AZFdTZfVGf3Q8NgHbJOBqaFCOCutJraoy/R/Edgj1IPXVTFe1SgIMssiM4eXWdGESxX
-	7ftmaUwFi3lulxpnliCez7JbgMCfXdpbQoeiDf1rQC6MN1BxBDyAHSDX1tC3kp6HvcOppQDqudy
-	/u5eQEuCwGQgmez/XyH8ZLtU1von9VfjlyECs9xrEd3qDcCfOhnC6HR/rm76OuteHTaYfOzoxEs
-	b827ZpWCLJmlIxmp+8fxqpDruLKt/UNd57Ue4Ie/qFyQzQ766sVK23wCpXYAr67d6OjO6pY9o/9
-	pGbNojBk8NQF7yxHVO6hPHPGSvYtGMW25yiJOPNU00EpJ7355plAKaagzbWyPllHc/SMzx3mFzW
-	kumx/qAXoD8AC4fjy/X+bX56urnGm52LmcG6Bmrr9aeovd3znba8sqRhNqly9DYsIp1CFB6Y2Ah
-	J3DfoG30Fg1sUVcVneImG69XuXsvotQGsODJbrDxyh8LE7nU5kW7ymxCXxyHE1sOwb9QzHUvotP
-	Jn3bid72pc1FT+vRrlst1JPuy9rPzubvun7Pru9hPJaFYBiqTki+lofbRLWxZjbQcJ1Vslmtpj2
-	Dn0XvUuV9Et7f+MWgvVsmYcNzUwWLTJ4XdHHci3ihfjbw3dCqe4XW2QFmIoJ8yyn8vz6e/I=
-X-Received: by 2002:a17:90b:3d8e:b0:3b4:127a:2bc2 with SMTP id 98e67ed59e1d1-3b86f3cccb6mr72246a91.14.1796747571349;
-        Tue, 08 Dec 2026 08:32:51 -0800 (PST)
+        bh=lJrX3NM6TLqSyXq+uCrKrSTeN0ojFaO3xJLz/AkIWRY=;
+        b=RyFXZ3FJBI1DqFUxWTDponr/AKFgcBw5CJuwrUt/lmQkGOeG+WfRUbox1zEFv8YqBC
+         ITW9ueu3HZuEabACehzahy9XBNE7k6VX/RGf79ub1aT+sUEgtMXHIkQzxvHFjIrGkRm9
+         y5Zg6k+i8f8CUkkkNfKeuel45fWpREqLXT8AOsiitt9r9OKWs7k83KoemX/SNX6HYjBh
+         zF1QbG2PxhhIIvYa6rINz0uQVBNQrf3kTCo0F0yyfYZML8sQzw8o84zrSrgiQw5rjmZ5
+         Hc9ZdSPnWOvWaFeTY0SnGHiZiDu4mNSmUeU99EauXhorHDFBDz1bMzgqFoLJ/wy1Xh2V
+         SiRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747578; x=1797352378;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lJrX3NM6TLqSyXq+uCrKrSTeN0ojFaO3xJLz/AkIWRY=;
+        b=nqmNLoWa/6Mk0i5Nk6CBk+H6k7eeuQU1LbHG2TTz3PSViqa2w/WndZV46Rsy0AaIvs
+         nHP7VZSepBb7A2CneawS7Tipa+9cUEc1LCc9+o9gXMVRdYFKGgSra1TWD2Uw16mk6zyZ
+         fAiWPA0udVhaN817D3OqHhBYToZCEcucqdWymR2g2t4jbLQQy/HFpusOMGCp7xKepld6
+         Gt87ZYOWX/wO9GR7BaetbbR8vzX0nDtp/seHKCYX3ac2KW3iiiak+ibHhQb3D4WYJ2uU
+         AioKCWVOn+4EGVp3N4JQiwM04EeS/l6X2mz+8jKYxTkI0LpWeJ5hhl7KPNxgEAZMJ4/q
+         8eVA==
+X-Forwarded-Encrypted: i=1; AL+hErH5hLREpWKqBxFRfhMLXbZUb3ly8PkeMDiyO7PslmpNHFtnsXvPBcx2UiNnmidu1bBHQbSTHwu74fz5lC8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESimAODHhytnRKL8o988vuN41i8+zgvxD8y3uJMJl7FnTylBU2
+	HGRPug6+tvDTJmgwkhj+5/mA1Ji8eFzegsnocEXZBaWra9x7cjdsrx/+
+X-Gm-Gg: AZFdTZc4r59Qf9719tzm5/siouJBUtACgEeR3U+shMg4BQblk/Jvm12JjVvhBrUqlwS
+	NqiBloBGLYa6RMCCwzKB9JXYa9u7msuUxTNL0/Jud0JSxSLgPcMPofkLVuVZoQpiEYnD4xbwZrW
+	6Y7ZZkSklNylEe6oi1KIxPrjYQgMFFpyZQnOKw+C0sIOTBkx4a6kU2GJaA0cqwTUNEef93DMkpA
+	dKcNYZb8TWPZCj/Kl9a2t9q9z6h9IJMZs7+ZOA6rW0/KNt4tdwrlQOl1YJQxTzAJ17BCzErIlL4
+	CRvl9BIcIs0XfVnxfZgf46MFZ8YkLd1Rvl75HI2V/ElHgx9RK0fOk/DnAaTjUTXUs4L9aKhjlXd
+	4gsKUcP5dRYtG7oYFxfy8jUcyq4PZrZMLvUUi7e4lrlQn1KiS6QavcFnELXFtaEccCfq5aQcfUB
+	pdYZ8e/kvXjC0/3mlBk+L44j4aM99t9hjStIVI9Osspa6fowyXI0biYM9/YIKJQwO5V4/tu/c/T
+	3vFJkRtGKIRGaXWxz5EzE2AYDGyQ3d/AcPnqX1k0pJOHjoXGV69+RlX1DS79ShoMdsOJQERluNM
+	tHAQBJ7vOzXV6BnYRCq7xdCG/cnNJXQqLNqCWUVLtiXIBf+kq+b9s7wGGqQZsen7zGXDqw==
+X-Received: by 2002:a17:90b:2d8d:b0:3ad:4a8b:c6fd with SMTP id 98e67ed59e1d1-3b86f39c677mr90161a91.28.1796747578240;
+        Tue, 08 Dec 2026 08:32:58 -0800 (PST)
 Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f7e1ea3sm2036779a91.3.2026.12.08.08.32.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f7e1ea3sm2036779a91.3.2026.12.08.08.32.53
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 08:32:51 -0800 (PST)
+        Tue, 08 Dec 2026 08:32:57 -0800 (PST)
 From: Zhao Li <enderaoelyther@gmail.com>
 To: Russell King <linux@armlinux.org.uk>,
 	Andrew Lunn <andrew@lunn.ch>,
@@ -88,10 +89,12 @@ To: Russell King <linux@armlinux.org.uk>,
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 0/2] net: sfp: fix work and hwmon teardown
-Date: Wed,  9 Dec 2026 00:32:27 +0800
-Message-ID: <20261208163229.47942-1-enderaoelyther@gmail.com>
+Subject: [PATCH net-next v2 1/2] net: sfp: disable state-machine work before releasing GPIOs
+Date: Wed,  9 Dec 2026 00:32:28 +0800
+Message-ID: <20261208163229.47942-2-enderaoelyther@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208163229.47942-1-enderaoelyther@gmail.com>
+References: <20261208163229.47942-1-enderaoelyther@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,28 +106,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Stop SFP work before releasing GPIOs on unbind or returning from
-shutdown. On probe failure, stop the work and unregister hwmon before
-freeing struct sfp.
+On driver unbind, sfp_remove() sends SFP_E_REMOVE, but a socket with
+need_poll set keeps polling. Devres releases the GPIO descriptors before
+it runs sfp_cleanup(). A poll in that interval can read a GPIO the
+driver has already released.
 
-Tested in QEMU on net and net-next. The mock SFP had no GPIOs, so
-the unbind ordering was checked by inspection.
+At shutdown, sfp_shutdown() frees the IRQs and cancels poll before
+timeout. It leaves the module state machine active and does not drain
+hwmon_probe. A running timeout can queue poll again or start hwmon work
+that runs after shutdown.
 
+If probe fails after module insertion has advanced beyond T_SERIAL, a
+running timeout can also requeue poll or hwmon_probe after sfp_cleanup()
+has cancelled them. Either can then run after sfp_cleanup() frees
+struct sfp. Only an allocation failure can fail probe that late.
+
+Register a devres action after acquiring the GPIOs and before requesting
+the IRQs. This stops work after IRQ teardown while the GPIOs still
+belong to the driver. Disable and drain timeout, then poll, before
+stopping hwmon work. Use the same helper at shutdown.
+
+Found by an AI code review agent; not seen on real hardware. Tested
+only in QEMU with a mock SFP and two test-only hooks: one holds the
+timeout work while it runs, the other fails sfp_register_socket().
+Probe unwind no longer triggered KASAN and polling stopped at shutdown.
+No kselftests were run.
+
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
 ---
 v2:
   - retarget to net-next, drop the Fixes: and Cc: stable tags (Andrew Lunn)
   - describe the trigger conditions and the test hooks
-v1: https://lore.kernel.org/netdev/20261208040011.12500-1-enderaoelyther@gmail.com/
+v1: https://lore.kernel.org/netdev/20261208040011.12500-2-enderaoelyther@gmail.com/
 
-Zhao Li (2):
-  net: sfp: disable state-machine work before releasing GPIOs
-  net: sfp: remove hwmon device during SFP teardown
+ drivers/net/phy/sfp.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
- drivers/net/phy/sfp.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-
-base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index 915156743701..d8685de8e236 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -3281,14 +3281,20 @@ static struct sfp *sfp_alloc(struct device *dev)
+ 	return sfp;
+ }
+ 
+-static void sfp_cleanup(void *data)
++static void sfp_stop_work(void *data)
+ {
+ 	struct sfp *sfp = data;
+ 
++	/* Timeout and polling can queue each other. */
++	disable_delayed_work_sync(&sfp->timeout);
++	disable_delayed_work_sync(&sfp->poll);
+ 	sfp_hwmon_exit(sfp);
++}
++
++static void sfp_cleanup(void *data)
++{
++	struct sfp *sfp = data;
+ 
+-	cancel_delayed_work_sync(&sfp->poll);
+-	cancel_delayed_work_sync(&sfp->timeout);
+ 	if (sfp->i2c_mii) {
+ 		mdiobus_unregister(sfp->i2c_mii);
+ 		mdiobus_free(sfp->i2c_mii);
+@@ -3359,6 +3365,11 @@ static int sfp_probe(struct platform_device *pdev)
+ 				return PTR_ERR(sfp->gpio[i]);
+ 		}
+ 
++	/* Stop work after IRQ teardown, before releasing the GPIOs. */
++	err = devm_add_action_or_reset(sfp->dev, sfp_stop_work, sfp);
++	if (err < 0)
++		return err;
++
+ 	sfp->state_hw_mask = SFP_F_PRESENT;
+ 	sfp->state_hw_drive = SFP_F_TX_DISABLE;
+ 
+@@ -3502,8 +3513,7 @@ static void sfp_shutdown(struct platform_device *pdev)
+ 		devm_free_irq(sfp->dev, sfp->gpio_irq[i], sfp);
+ 	}
+ 
+-	cancel_delayed_work_sync(&sfp->poll);
+-	cancel_delayed_work_sync(&sfp->timeout);
++	sfp_stop_work(sfp);
+ }
+ 
+ static struct platform_driver sfp_driver = {
 -- 
 2.56.1
 
