@@ -1,119 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768194;
-	b=bKuIDYYVLqpeI/tXR0jxeRGR42JgrRyaYfhvstGh9OZ6mhQdgxBLlBm3xmqqvlDN0VNo
-	 rpfMpca7Kgol+2Z5rJ+VsmeCVnVqsiayhxzvXc2AgesS4lcuHxofYUWPysAeI+BlAYmII
-	 7my5jbrMnHZwrykWwbdRx0NPkOp3T7mDOD7GsWbBHaO45sEa+UsmXJvspq7dKf0n6EWzT
-	 2d9ecnb/Ij82ChzNZaXBp7CV3tsz2LQTEGIvwG91Cwn8h3PlmdIVz970zT/EkG5ZEE1zN
-	 G1I/ZsUGFQ2kyS6j66KHx9PVF+s1Wc75NkT8YNTQyQG1EalhaVdYlQdnfX8xJW+yhEw==
+	t=1796768457;
+	b=wJgZ5Lxamx3U13G+5GiydFK4kpKi1FIRNd18XUUl87QOo6UlBUK4SmAXb5Vf/wMdzzvL
+	 mGYtI5vgSXPdkNtk2BGl/rdJcAcZ4kecwJcjNTqnIoZ1BbAW3SXGuDybBZdllSAhxlJva
+	 jtCBKD+MDH53p4giBiKYmtngOKc/YEEHGiKGUiSIU7RWr8lbL8yqWJC5mlpBiz/VQI3eo
+	 LQIf9TJVQx0GrrMj1epRxgXkcle1hkqxLeJ/UJYgsoTBiDmiUjCWqlnAK6xU1lNeP2D+F
+	 X4iWQkJUpkm7X/uHDL5DKA/LiwFjSKsgpoHLq1s4xFgq9DOTKEXqTdcOT0jAYhP9T+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768194;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=k5Cx6HEhH+Eq3lXdq8IL8RTX7rvMr44QFhJMDK3XeBE=;
-	b=djlKtkf7CNgA9cUUkLLBfrrdMcVuli1Rk3E54VHfHsHEB37bTak7h1rI9xyxWnkCkvYw
-	 cnokrIgoDHy/MfCu2US0KaNc2ZYyZMpLS/bN5Kfmyn6BBb+3TcHBAL56doM2Cikj6KUUW
-	 UQx/QXysfI+8SvzolClvEVFVKJdpalrakw0AMJI6N4XTLTken/OUVfiAQqOauUvpn7V/f
-	 1DJ8hIng/KrMftAfV+/tNAgJA3VLnjeL8XH7HYKH8UwtKF7fCZsqjLaQI1Z9A0leQFCmj
-	 vTfcETECjphMb8IsUPwxD7/tWxlpyFMpLiR3xB+f70iL0DgVXZOZK4zpY1H1fzI/8aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768457;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=FUuRt6HdR9BuagWogsrIoAwHfMV10tskuH7O5kbPGr8=;
+	b=IBeJ6ra2n000Qf4enn5wB6AiSUbQrraLIuhStWWg0RcDcBOYzLpcfwtr3E6kYKugnEXe
+	 H/eTip2nD4t5WgcGfxuyoaSqC8HT0t022HvGu/vx3BCHu8Cq85MZQDWEj31INBHUdU5IS
+	 ZFrxazJoWzdHJeI7F3X96cs2RQDNKCHhVWPff1SIDQONlSPQBfZi1cUDvZmbZ1tl4iKQu
+	 mqgye1U/qMnScUhakGM8fViC7mEo7GlcieqQlX8rhDByoyNv3QFYiMeKByNok+V6EQY9j
+	 d5fAXqu0NI9wY/ct5sLrj245a55qEoOL6Fjx68Z3pPgDXIz4znv/yvEHVpRr8gl9mzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D+acsbBA;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kPgtWOTe;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmKYHdXs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E49F606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E49F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098A2606A31D;
+	Tue,  8 Dec 2026 22:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D+acsbBA;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kPgtWOTe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796768194;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=k5Cx6HEhH+Eq3lXdq8IL8RTX7rvMr44QFhJMDK3XeBE=;
-	b=D+acsbBAzldAX5H+cBdzdsxReDaFai040cFpTJ6y6f6N4T8PfDMM4YH0kD3l6Vd6M42fht
-	IHYTnEBrv7TS9XX+bOcSDWdIS7X+F3cucZNoS2lOgnfOxoUh2tjjfF7GXu205Z+IRPlzTa
-	3Kw1BvSwpHyamoYggSzhIIaSPDJoWZ4=
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
- [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-593-xb98-tvoOKOWTG-B-VX1jg-1; Tue, 8 Dec 2026 22:16:30 +0000
-X-MC-Unique: xb98-tvoOKOWTG-B-VX1jg-1
-X-Mimecast-MFC-AGG-ID: xb98-tvoOKOWTG-B-VX1jg_1796768189
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c514c051a65so17628266b.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 14:16:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796768189; x=1797372989; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k5Cx6HEhH+Eq3lXdq8IL8RTX7rvMr44QFhJMDK3XeBE=;
-        b=kPgtWOTewEpYK9ZZUPRgfehcNwuk6jPWB4gYzM58SJaVwZRnVraD1vUim8yE/MCuqy
-         +w2lYxY4RVxT5MS6zUDxOlLP9Nk3VDELEl3QPlkTY++4htl1Lq4dLqlTDS+UJd3JT/wD
-         eCwEfknMq3BJnfLBwWlsXSr4od1/BJnxF10qNi6f9ga5AYCPTsc2ZZfEjgclzY1HwCkz
-         PiO0hNpALJjuAUVSXFafWvj7l00/jLG2PF21CI3beRlyZcnTSGzDbT4uk1zYYWFIxyoo
-         3LcyxkwSDMcFu/IkH4gnq+8u0Fd1qGWF8SLkvBRHG6NIxfcEisgwC93fzKzC+QK7PyaW
-         MHHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796768189; x=1797372989;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k5Cx6HEhH+Eq3lXdq8IL8RTX7rvMr44QFhJMDK3XeBE=;
-        b=sRNDDmZMviqsRZpkZTDc/J+t9XRJu728EQOyVjpm65ctJS0BFLi4JmStjU6VS+JdqI
-         T56yNJr+qLp8S5e1IzZI9s4CI/Ils9lJnKEeuZmQ3AXKKiagFnPLQ9jPe81s1t792eI6
-         w/NS3c9uCZiyfb8RbiSpe/xObptVjGifQKY7w22Q3eCCbTih9yq2n77qAirw4umqoJ/W
-         bIRAc8+ZpEkWyMXP3TMbeCDyZILlIOEoPuDFSHHkyYYoRmGJM9yqhr8e4FHEH9mPT43w
-         vEWIg4La5ehkrAPt2hADxsQQaj/WO3gPzIuqggDa+HIiHgg+A+SIv8Eccck2D+rEP2Co
-         YyHg==
-X-Forwarded-Encrypted: i=1; AL+hErHQNarUvOF9JRm/dwRhIJQt7JfkdalYvGw5laXJqCbE/pwoz7YVL7vs9DdkWDQwjsROYif7EH9WQtCWE2I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZZ/Kp8mv0ux59vp2QeZ/9jiIJkqPVQC+r3gAhOoYvPyx73Fwu
-	28Z0KfXucwSENtkeA65F9rHyBlATLtrMocawr19UMCH5pj9Ved17LE79dLI35SW0qQRTjXIppOu
-	kJezLYg9c6hC1agnvG4Gd1tHq8Ck5BBBYn0vAXpU3T+KAbzurFvGPNvePYdfWVbNiv7ZggjrGYQ
-	==
-X-Gm-Gg: AZFdTZdzGHUinE/o0ot6fYNRQrV9Mfzx/iThT3S3y0Z8hQX6k3lASZy2u7cgAelhwKL
-	c9B0KCEalgzl/9gvVXXXIbvdJP2+Q1TRqRcKWWnDalT4Y8VHqv4iUngxgDgXKp21JhQMEBX/QsK
-	06/9LhSJJ8K+Q0z5IIYueMGLymVQYs8pzNQbAg1e4ZxQp2ZAK8YOJ5M1quPhXYIS9t1zVcoeSSI
-	M332EWBNGlKw+mOfKYT8wlENT/RFdK3FBo+9j8+IY13M3mY5tchJb6HyVUvAgP84PtfPs4rF9C7
-	ixIxTZ9oioLf4jO00YpX0KWo51SsmA3ZUHJZoGTNYOJRKr3I9lFkSb8Si3cvd0J9ZT6JDzlfIEY
-	15bn7+vHraX/8Y1OOSOONNW77CI8IxrNp5mrK1kVZ64qY3KKviiEaVIs+O/AGSOAziW/b49scBy
-	mndiRFqAPEhM9rt7gvaj7Y5o3Fln7vE34WR034RM3X2E0AdpyLCcgP/cLULbD13HImUdRwsf08p
-	ME+55flY0LdeP/Ey+ElRCS9Mw9owHhCEmAs8ZBWmUwbwi93qlxO
-X-Received: by 2002:a17:906:2acb:b0:c49:b952:5425 with SMTP id a640c23a62f3a-c559622a5demr45937066b.45.1796768189058;
-        Tue, 08 Dec 2026 14:16:29 -0800 (PST)
-X-Received: by 2002:a17:906:2acb:b0:c49:b952:5425 with SMTP id a640c23a62f3a-c559622a5demr45936266b.45.1796768188727;
-        Tue, 08 Dec 2026 14:16:28 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a61esm16700666b.86.2026.12.08.14.16.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 14:16:27 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 0/5] ceph: reduce mdsc->mutex contention in the cephfs kclient
-Date: Tue,  8 Dec 2026 22:16:26 +0000
-Message-Id: <20261208221626.2521000-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208110916.1851139-1-amarkuze@redhat.com>
-References: <20261202-ceph-mdsc-mutex-optimization-v9-0-f7719b7c4f57@clyso.com> <20261208110916.1851139-1-amarkuze@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmKYHdXs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20A5A1F0092B;
+	Tue,  8 Dec 2026 22:20:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796768456;
+	bh=FUuRt6HdR9BuagWogsrIoAwHfMV10tskuH7O5kbPGr8=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=TmKYHdXsr6YIYcCPlPQALamqx6LbUOy/y0XnhdOul7k0Q/p4cOnxzbfMz8lN+/pvD
+	 JP64y8qiG0olocuuivZ+1ygSZ0AofPBn2EymJQtll0AOuuF42t70BR0wSwwbnS0olW
+	 SF9v0c+7ts9h5NX1k/iO2NgppjCmcPowWVqe86lrjrvbyCk331ApWsOd7C6Gsdd66c
+	 Wy3dJ7/NUvimYmS9cKMk+t7QzlgM+NRQ4ewLXRa4R1CNQAQuGdgJURF1615vNqPC9y
+	 ZDn8gvGw755ka3biQQ1FfWmnRb2ApxyL6WXpyXoGAlpGNQwkoyhm9M3UNPI+nYyOUx
+	 DgF5tbT7miDMw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Kris Pan <kris.pan@intel.com>
+Cc: Kris Pan <kris.pan@intel.com>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, Peter Zijlstra <peterz@infradead.org>,
+ Frederic Weisbecker <frederic@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Waiman Long <longman@redhat.com>, Michal =?utf-8?Q?Koutn=C3=BD?=
+ <mkoutny@suse.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ netdev@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ linux-doc@vger.kernel.org, Marc Zyngier <maz@kernel.org>, Radu Rendec
+ <radu@rendec.net>, Valentin Schneider <vschneid@redhat.com>
+Subject: Re: [RFC PATCH 3/8] genirq: Filter unmanaged IRQ affinity against
+ runtime isolation
+In-Reply-To: <20261208064413.1613273-4-kris.pan@intel.com>
+References: <20261208064413.1613273-1-kris.pan@intel.com>
+ <20261208064413.1613273-4-kris.pan@intel.com>
+Date: Tue, 08 Dec 2026 23:20:53 +0100
+Message-ID: <87se07ifcq.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,80 +68,450 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Hi Xiubo,
+On Tue, Dec 08 2026 at 14:44, Kris Pan wrote:
+> @@ -569,6 +569,44 @@ struct irq_chip {
+>   * IRQCHIP_AFFINITY_PRE_STARTUP:      Default affinity update before startup
+>   * IRQCHIP_IMMUTABLE:		      Don't ever change anything in this chip
+>   * IRQCHIP_MOVE_DEFERRED:	      Move the interrupt in actual interrupt context
+> + * IRQCHIP_AFFINITY_FILTERABLE:       Delivery chip accepts a filtered or
+> + *                                    relocated affinity mask instead of the
+> + *                                    requested one.  Set it on the level
+> + *                                    which programs the delivery target; the
+> + *                                    core walks the parent chain from
+> + *                                    desc->irq_data and stops there.  Every
+> + *                                    forwarding level between the
+> + *                                    descriptor and the terminal which
+> + *                                    implements .irq_set_affinity must be
+> + *                                    PASSTHROUGH, but a level which uses the
+> + *                                    generic irq_chip_set_affinity_parent()
+> + *                                    helper counts as PASSTHROUGH without a
+> + *                                    mark and does not disable filtering.
+> + *                                    An unmarked *custom* forwarder on that
+> + *                                    path disables filtering for the chain.
+> + *                                    A chip which derives
+> + *                                    routing from irq_common_data.affinity
+> + *                                    must not opt in.  The opt-in also
+> + *                                    covers the initial placement: the
+> + *                                    activation path must respect the
+> + *                                    runtime isolation filter before the
+> + *                                    first affinity request runs.
+> + * IRQCHIP_AFFINITY_PASSTHROUGH:      Forwarding level above a filterable
+> + *                                    delivery chip.  The level programs its
+> + *                                    routing state from the mask it is
+> + *                                    handed (the IO-APIC route entry, the
+> + *                                    IRTE or the MSI message) and never
+> + *                                    re-derives the delivery target from
+> + *                                    irq_common_data.affinity.  A level
+> + *                                    which derives routing from the
+> + *                                    preserved request must not carry the
+> + *                                    flag.  A level whose
+> + *                                    .irq_compose_msi_msg derives the
+> + *                                    destination from
+> + *                                    irq_common_data.affinity must not carry
+> + *                                    it either: composition has to use the
+> + *                                    effective affinity or the mask the
+> + *                                    level was handed.
 
-v9's ownership model is the right one. Claiming DISPATCHING under
-mdsc->mutex where the dispatch is decided, building the message outside
-that lock, and letting a racer set RESEND instead of sending again is
-the structure to keep. Path construction should stay outside the mutex.
-A reserved nonzero oldest_tid, including the floor from my earlier note,
-is not the fix. It would only make the MDS retain completion records
-longer. The missing piece is smaller than that, and it fits the owner
-v9 already has.
+I'm all for good comments, but this want's to be in _ONE_ place in
+Documentation which explains the low level details and a short
+description here.
 
-The remaining gap is that v9 publishes the send before the message is
-queued. r_session is installed and r_attempts is incremented under the
-mutex, then the mutex is dropped, and only later does __send_request()
-call ceph_con_send(). handle_forward() also clears r_session while the
-request is still registered. Those are route facts, not admission.
+And to be honest, none of this makes sense to me.
 
-Keep the unlocked build. Add a short admission section, still in the
-DISPATCHING owner, immediately around the send. Take mdsc->mutex, and
-do not queue the attempt if the request is gone, aborted, or marked
-RESEND with a new target. Return that attempt to the existing restart.
-If construction has already consumed cap or lease releases, keep the
-attempt on the existing retry path. Do not drop it.
+> +#ifdef CONFIG_CPU_ISOLATION
+> +/*
+> + * Pure policy cores.  @def is irq_default_affinity, @hk the
+> + * HK_TYPE_DOMAIN housekeeping mask and @onl cpu_online_mask.  The
+> + * wrappers pass the live masks; the KUnit tests pass synthetic ones so
+> + * that they need no live cpuset partition.
+> + */
+> +bool __irq_isolation_select_mask(struct irq_data *data,
+> +				 const struct cpumask *src,
+> +				 struct cpumask *out,
+> +				 const struct cpumask *def,
+> +				 const struct cpumask *hk,
+> +				 const struct cpumask *onl);
+> +bool __irq_isolation_fallback_mask(struct irq_data *data,
+> +				   const struct cpumask *src,
+> +				   const struct cpumask *def,
+> +				   const struct cpumask *hk,
+> +				   const struct cpumask *onl,
+> +				   struct cpumask *mask);
+> +bool __irq_isolation_widen_mask(bool auto_placed, bool full,
+> +				const struct cpumask *req,
+> +				const struct cpumask *def,
+> +				const struct cpumask *hk,
+> +				const struct cpumask *onl,
+> +				struct cpumask *out);
+> +bool irq_isolation_widen_mask(struct irq_desc *desc, bool full,
+> +			      const struct cpumask *req, struct cpumask *out);
+> +bool irq_isolation_target_valid(struct irq_data *data);
 
-In that section, copy filelock_change.wait into a SETFILELOCK message
-and write oldest_client_tid, then call ceph_con_send() before dropping
-the mutex. Include a forward that builds a new message. Leave an unsafe
-replay on its original message.
+You seriously need FIVE functions for that?
 
-That gives the interrupt path a real publication point. It already runs
-under mdsc->mutex. If the original has not been through ceph_con_send(),
-clear wait and let the owner send wait=0. The MDS has not seen the
-request, so a separate interrupt only races it. Do not submit that
-interrupt while holding the mutex. After admission, keep the current
-rule: the interrupt cancels a waiter, not a grant, and the caller still
-waits for the original reply so a granted lock is recorded and dropped
-on close. A later resend must not restore wait=1.
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Runtime IRQ isolation for cpuset isolated partitions.
+> + *
+> + * The isolated set is not stored here: the filter derives it from the
+> + * housekeeping masks, and irq_do_set_affinity() programs the resulting
+> + * mask.
+> + */
+> +
+> +#include <linux/cpumask.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/irq.h>
+> +#include <linux/irqdesc.h>
+> +#include <linux/rcupdate.h>
+> +#include <linux/sched.h>
+> +#include <linux/sched/isolation.h>
+> +#include <linux/static_key.h>
+> +#include <linux/topology.h>
+> +
+> +#include "internals.h"
+> +
+> +static DEFINE_STATIC_KEY_FALSE(irq_isolation_key);
+> +
+> +bool irq_isolation_active(void)
+> +{
+> +	return static_branch_unlikely(&irq_isolation_key);
+> +}
+> +
+> +/*
+> + * Return true when @mask contains a CPU of @node.  cpumask_of_node() is
+> + * cleared for the CPUs of a node when they go offline, so a request which
+> + * still covers the node would look empty there and lose its node
+> + * preference.  cpu_to_node() stays valid for offline CPUs.
 
-The same publication fixes the zero watermark. A SETFILELOCK is not
-tracked in oldest_tid, so it can stamp 0 outside the mutex and be
-queued after a later write to the same MDS. A zero oldest_client_tid
-trims completed requests. Stamping it under the mutex at enqueue means
-that older zero cannot be admitted after the write and erase its
-completion record.
+And who cares about offline CPUs here? You can't make an interrupt
+affine to an offline CPU.
 
-syncfs needs to follow the registered TID rather than r_session. An
-async create or unlink can already have returned when a forward clears
-the session and drops the mutex, before the resend is queued. The
-scanner skips a write with a NULL session and can return success for an
-operation the new MDS has not seen. Wait on the registered request
-through that gap, flush the session that actually receives the send,
-and wait for a safe successful result. A negative safe reply, or a
-failure on reconnect or forced cleanup, is not success.
+Q: So what is this function achieving?
 
-The cap lookup is independent of this split. ceph_get_cap_for_mds()
-returns an unreferenced cap after dropping i_ceph_lock, and the
-unlocked sender reads mseq. Copy the sequence under i_ceph_lock.
+A: See below...
 
-Two smaller series points. The commit that first builds a message
-without the mutex has to include the dispatch claim and the wait-list
-exclusion. Patch 5 has them at the tip; patch 4 on its own can have
-reconnect rebuild the same message and can put one wait node on two
-local lists. Please fold that into the unlocking commit, or combine the
-two patches. On xa_store() failure, release the extra async-unlink
-inode hold. The callback that does that iput does not run on that path.
-Do not call the success callback to compensate.
+> + */
+> +static bool irq_isolation_covers_node(const struct cpumask *mask, int node)
+> +{
+> +	unsigned int cpu;
+> +
+> +	for_each_cpu_and(cpu, mask, cpu_possible_mask) {
+> +		if (cpu_to_node(cpu) == node)
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +/*
 
-I am not applying v9 as posted. A narrower or wider admission section
-is fine if wait, oldest_client_tid and ceph_con_send() are published
-together, and if sync and interrupt then use that publication instead
-of r_session.
+Such a function want's a kernel doc comment which also explains what the
+arguments are for
+
+> + * Compute the fallback mask for an auto-placed IRQ.  @src is the requested
+> + * mask.  Must never return a boot-time isolcpus=domain CPU.
+> + *
+> + * The policy cores take every mask as an argument: @def is
+> + * irq_default_affinity, @hk the HK_TYPE_DOMAIN housekeeping mask and @onl
+> + * cpu_online_mask.  The wrappers pass the live masks under the RCU read
+> + * lock which protects them; the KUnit tests pass plain masks and need no
+> + * live cpuset partition.
+
+Noboby cares about whether the caller uses RCU or a static mask. The
+point is that the caller has to guarantee that the mask is stable. How
+that's achieved is a caller problem and not something this function
+prescribes.
+
+> + */
+> +bool __irq_isolation_fallback_mask(struct irq_data *data,
+> +				   const struct cpumask *src,
+> +				   const struct cpumask *def,
+> +				   const struct cpumask *hk,
+> +				   const struct cpumask *onl,
+> +				   struct cpumask *mask)
+
+> +{
+> +	int node;
+> +
+> +	cpumask_and(mask, def, hk);
+> +	cpumask_and(mask, mask, onl);
+> +	if (cpumask_empty(mask))
+> +		cpumask_and(mask, hk, onl);
+> +	if (cpumask_empty(mask))
+> +		return false;
+> +
+> +	/*
+> +	 * Prefer the device node when the request covers it: a request
+> +	 * which spans several nodes must not be parked on the lowest
+> +	 * numbered one.  A queue which a driver hinted onto another socket
+> +	 * does not cover the device node and keeps that hint below.  Walk
+> +	 * the nodes the request covers, not its CPUs: a socket-sized
+> +	 * request would otherwise repeat the node mask test for every one
+> +	 * of its CPUs.
+
+This comment is confusing at best. What has this to do with the driver
+and what walks here? Also this socket size request thing is completely
+incomprehensible.
+
+The code checks whether
+
+    - the device has a node assigned
+    - the isolation mask @src covers that node
+    - whether @mask intersects with cpumask_of_node()
+
+So if @src has one CPU in the node, then your magic covers_node()
+function returns true and if that CPU is offline then the subsequent
+check whether the mask intersects with cpumask_of_node() fails.
+
+And for that bogosity you need a full walk of the possible CPU mask with
+interrupts disabled and the descriptor lock held along with a comment
+which for that covers() function which makes no sense whatsoever?
+
+Seriously?
+
+> +	 */
+> +	node = irq_data_get_node(data);
+> +	if (node != NUMA_NO_NODE && irq_isolation_covers_node(src, node) &&
+> +	    cpumask_intersects(mask, cpumask_of_node(node))) {
+> +		cpumask_and(mask, mask, cpumask_of_node(node));
+> +		return true;
+> +	}
+> +
+> +	for_each_online_node(node) {
+> +		if (!irq_isolation_covers_node(src, node))
+> +			continue;
+
+And then you do the same loop again in the worst case up to the last
+node. That's insane. 
+
+> +		if (cpumask_intersects(mask, cpumask_of_node(node))) {
+> +			cpumask_and(mask, mask, cpumask_of_node(node));
+> +			return true;
+> +		}
+> +	}
+> +
+> +	node = irq_data_get_node(data);
+> +	if (node != NUMA_NO_NODE) {
+> +		const struct cpumask *node_mask = cpumask_of_node(node);
+> +
+> +		if (cpumask_intersects(mask, node_mask))
+> +			cpumask_and(mask, mask, node_mask);
+> +	}
+> +	return true;
+
+
+
+> +}
+> +
+> +/*
+> + * irq_chip_set_affinity_parent() only exists with hierarchical domains.
+> + * Keep the test out of the function body so a !CONFIG_IRQ_DOMAIN_HIERARCHY
+> + * build does not reference the symbol.
+
+Commenting the obvious is truly helpful.
+
+> + */
+> +#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+> +static bool irq_isolation_generic_forwarder(struct irq_chip *chip)
+> +{
+> +	return chip->irq_set_affinity == irq_chip_set_affinity_parent;
+> +}
+> +#else
+> +static inline bool irq_isolation_generic_forwarder(struct irq_chip *chip)
+
+This code should not even try to support systems which do not have
+hierarchical interrupt domains. Those are museum pieces. So this whole
+distinction is useless. None of these will ever support cpu isolation
+and if they want then they need to get their act together.
+
+> +{
+> +	return false;
+> +}
+> +#endif
+> +
+> +bool irq_isolation_can_filter(struct irq_data *data)
+> +{
+> +	/*
+> +	 * The flag is owned by the chip which actually routes the
+> +	 * interrupt.  A FILTERABLE level is terminal: it owns the delivery
+> +	 * target, so the walk stops there; the parent levels beyond it are
+> +	 * not part of the affinity decision (an ITS LPI never reaches the
+> +	 * GIC level, for example).  Every forwarding level between
+> +	 * desc->irq_data and the terminal which implements
+> +	 * .irq_set_affinity must be PASSTHROUGH; the generic
+> +	 * irq_chip_set_affinity_parent() forwarder counts without a mark
+> +	 * and does not disable filtering.  An unmarked *custom* forwarder
+> +	 * on that path disables filtering for the chain.  A level which
+> +	 * does not implement .irq_set_affinity is not part of the affinity
+> +	 * path and is skipped, matching irq_chip_set_affinity_parent().
+
+I really do not understand what these flags are solving.
+
+We have three categories of interrupts in a system:
+
+   1) Per CPU interrupts:	Affinity cannot be changed by isolation
+
+   2) Device interrupts connected to the root domain. They have an
+      irq_set_affinity() callback.
+
+   3) Device interrupts behind a demultiplexer. Those are _NOT_
+      connected to the root domain. Only the demultiplex interrupt is.
+
+      Most of them do not have a irq_set_affinity() callback. But we
+      recently introduced generic infrastructure which allows to
+      redirect these interrupts from the demultiplexer to other CPUs.
+
+      Those have an irq_set_affinity() callback which controls the
+      target CPU for the redirection IPI.
+
+All irq_set_affinity() callbacks take the supplied mask and either apply
+it as multi CPU affinity or pick one suitable CPU out of the mask. If
+the request cannot be fulfilled due to vector exhaustion or whatever the
+callback returns as says NO.
+
+So what's exactly the problem you are trying to solve?
+
+I'm not going through the rest of these overengineered mask selection
+functions. The above fallback thing was already horrible enough.
+
+> diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+> index ae9eedf6f9664..0fdd78243a942 100644
+> --- a/kernel/irq/manage.c
+> +++ b/kernel/irq/manage.c
+> @@ -236,63 +236,118 @@ int irq_do_set_affinity(struct irq_data *data, const struct cpumask *mask, bool
+>  	struct cpumask *tmp_mask = this_cpu_ptr(&__tmp_mask);
+>  	struct irq_desc *desc = irq_data_to_desc(data);
+>  	struct irq_chip *chip = irq_data_get_irq_chip(data);
+> -	const struct cpumask  *prog_mask;
+> +	const struct cpumask *prog_mask = mask;
+>  	int ret;
+>  
+>  	if (!chip || !chip->irq_set_affinity)
+>  		return -EINVAL;
+>  
+> -	/*
+> -	 * If this is a managed interrupt and housekeeping is enabled on
+> -	 * it check whether the requested affinity mask intersects with
+> -	 * a housekeeping CPU. If so, then remove the isolated CPUs from
+> -	 * the mask and just keep the housekeeping CPU(s). This prevents
+> -	 * the affinity setter from routing the interrupt to an isolated
+> -	 * CPU to avoid that I/O submitted from a housekeeping CPU causes
+> -	 * interrupts on an isolated one.
+> -	 *
+> -	 * If the masks do not intersect or include online CPU(s) then
+> -	 * keep the requested mask. The isolated target CPUs are only
+> -	 * receiving interrupts when the I/O operation was submitted
+> -	 * directly from them.
+> -	 *
+> -	 * If all housekeeping CPUs in the affinity mask are offline, the
+> -	 * interrupt will be migrated by the CPU hotplug code once a
+> -	 * housekeeping CPU which belongs to the affinity mask comes
+> -	 * online.
+> -	 */
+> -	if (irqd_affinity_is_managed(data) &&
+> -	    housekeeping_enabled(HK_TYPE_MANAGED_IRQ)) {
+> -		const struct cpumask *hk_mask;
+> -
+> -		hk_mask = housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
+> +	if (force) {
+> +		/*
+> +		 * Preserve the original force-affinity contract: the
+
+What's original here?
+
+< SNIP >
+
+> +			/*
+> +			 * The last resort for both provenances: an automatic
+> +			 * placement reaches this only when its current target
+> +			 * is invalid, and an explicit request is authoritative
+> +			 * and loses only the filter.  Hand the online part of
+> +			 * the request to the chip even when the interrupt
+> +			 * currently runs elsewhere.  The request is recorded as
+> +			 * passed, so reset prog_mask to the request before
+> +			 * the copy below.
+
+I give up here. This is completely incomprehensible to me.
+
+How hard can it be to find a proper target for an interrupt?
+
+>  	switch (ret) {
+>  	case IRQ_SET_MASK_OK:
+>  	case IRQ_SET_MASK_OK_DONE:
+> -		cpumask_copy(desc->irq_common_data.affinity, mask);
+> +		/*
+> +		 * An automatic placement records the mask which was
+> +		 * programmed: runtime isolation may have subtracted the
+> +		 * isolated CPUs or relocated the placement, and the
+> +		 * request was only a hint.  An explicit request is
+> +		 * authoritative and is recorded as passed.  The keep
+> +		 * branch above puts @prog_mask back to @mask, so it keeps
+> +		 * the request too.  Copying the recorded mask onto itself
+> +		 * is undefined, so only do it when something differs.
+> +		 */
+> +		if (irq_affinity_is_auto(desc) && prog_mask != mask)
+> +			cpumask_copy(desc->irq_common_data.affinity, tmp_mask);
+> +		else if (desc->irq_common_data.affinity != mask)
+
+How does this end up being the same pointer?
+
+> +			cpumask_copy(desc->irq_common_data.affinity, mask);
+
+
+>  		fallthrough;
+>  	case IRQ_SET_MASK_OK_NOCOPY:
+>  		irq_validate_effective_affinity(data);
+> @@ -704,9 +759,40 @@ int irq_setup_affinity(struct irq_desc *desc)
+>  
+>  	if (node != NUMA_NO_NODE) {
+>  		const struct cpumask *nodemask = cpumask_of_node(node);
+> +		bool narrow = cpumask_intersects(&mask, nodemask);
+>  
+> -		/* make sure at least one of the cpus in nodemask is online */
+> -		if (cpumask_intersects(&mask, nodemask))
+> +		/*
+> +		 * Do not truncate an explicit request to the device node
+> +		 * when runtime isolation took every CPU of that node the
+> +		 * request covers away: the filter drops the isolated CPUs
+> +		 * and a request which also covers another node keeps a
+> +		 * usable target.  A default placement has no request of
+> +		 * its own and is still narrowed, so its fallback keeps the
+> +		 * upstream node locality.  An automatic request, including
+> +		 * an irq_set_affinity_and_hint() request which carries
+> +		 * IRQD_AFFINITY_SET, is narrowed like the default.  Only an
+> +		 * explicit pin gets the cross-node exemption.  An unmarked
+> +		 * chain does not filter at all and keeps the upstream
+> +		 * narrowing.  Boot-time isolcpus=domain CPUs are not in the
+> +		 * runtime set and keep it as well.
+> +		 */
+> +		if (narrow && irq_isolation_active() &&
+> +		    irq_isolation_can_filter(&desc->irq_data) &&
+> +		    irqd_has_set(&desc->irq_data, IRQD_AFFINITY_SET) &&
+> +		    !irq_affinity_is_auto(desc)) {
+> +			unsigned int cpu;
+> +
+> +			narrow = false;
+> +			rcu_read_lock();
+> +			for_each_cpu_and(cpu, &mask, nodemask) {
+> +				if (!housekeeping_runtime_isolated_cpu(cpu)) {
+> +					narrow = true;
+> +					break;
+> +				}
+> +			}
+> +			rcu_read_unlock();
+> +		}
+> +		if (narrow)
+>  			cpumask_and(&mask, &mask, nodemask);
+
+Why can't this be covered by _ONE_ function which gets a 'requested'
+mask and applies the isolation constraints?
+
+This all needs to be refactored and consolidated so that there is one
+place which figures it out and not 10 different variants of the same
+with slightly different semantics sprinkled all over the place.
 
 Thanks,
-Alex
+
+        tglx
