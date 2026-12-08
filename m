@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761497;
-	b=Pnf0SW1mHsLhvsyjrLQE2HlBPgWP8bzyB31+LkwwzXC+w6xw0rYUrsdWUiNwjt8gZT1y
-	 pS5hkKB9/12W6DWHrV4I/JSrcwFKejgyJ7qvh6iKZHnn4gIenP0mBjjyqUDzWjMYJkfks
-	 tgo5s1gwK8vshpLX+7EJL6xZYGZkhApryS2dD/d8kxdsHZO9ps23NQduDOGO3WlyB4oTj
-	 nDCBeBRc7afWhqXaXtSUeMdr6fy0mECFUYDcbWu1fJwSdoTejReur/dckaLgS4BoVa8eP
-	 EL1zG4s9QeGUcfPRGwmMhETQ2A7RW4GXrJJysUgO3NLwBwkmI+5/ZGeewz3K8SzPMCQ==
+	t=1796761494;
+	b=qWK9HpHhOFasnTuASJ27CNVrzDAlbIS5i4o6Z3EQ6H7TKxnyLFRA4e6HQa83vUEtcl1k
+	 7Y+s89dAlk+3p5hbKoxg1mBlitfPMH/vM7AB9i3L8pSgyAY86Yu0Vv1vDgBc9BBx8ajiD
+	 dG1evFSf+ab0sNyXrfQSRzLKvrH1/i5484mpsFhDsT7UYN57zfa0CZLm1jwJgC1CWsAeT
+	 iw2ugYCpWViSyDklH67BG0iSvUAwjGxzkh9yet5mIQ9seal8LkCS7QRNWfSIinX00J6mN
+	 UIcgtr/1cFHvd4OHiaahB1wIjR2liR1ebcjyerL75mGsHsL1gx5WKtRhFBA7pTbPyFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761494;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e2+nb5TwwK0CSy8UtVbr8j1qKPvJef6s8lIkGHy1EKg=;
-	b=pRhtHynZ41cI/xLvIbsVM4S8c0n2INqmDczC4oI0dCgGfqvRx4lKCYskX3J5KNcQtG/w
-	 1ULNsTk2HnFLdyNIYi/8ls30Ywrjock7L2G2yel8LkP4APTvhA2GL2CIPIfyuu9xxjMFh
-	 yCurCUZD32QNdBJ08R/AeztZukeHmX8vhS9laWjf67pRfatQlbK4UHCrS4heO7jbe8ic9
-	 ZHnKVe0nJkamNlp85EpMbGDMcW+zPQy3ZzOPvROIFiNDb3k1ugbxJVR0tqgGc90e+1+dX
-	 N7jMzqnJAoXkAMkGqEje/teesixinfg9F8hvc26N4V+jEsKGljvJZ3DCVHFfGD53kwA==
+	bh=iCeCGqkumO6xibRcjMnjbDE5QHgubrVAJPdXroQ49DI=;
+	b=GyJG0ynIoYRXghjmO8nLToVlxAvR0nVDp57bc82wYhguv6Ir7WXrXuFaAONVHCMem+3I
+	 6BEUOQCd/Fwn6hcf9zds6U5aMG+KJxgECroKn0sjvEGKNAvIB1cjMU5Nqxih2N9fPqj73
+	 zjd+ECERqdjaBDqZ2dujaqZ3dkPTtongK6q6e59jwVbbRqu9Tvo3k7yr/7przk/xiX0ok
+	 cy8FUAXq4+TuPzvduTuKvNdIbuTTiP2TbAfPbHEQ4ryIFnaoVQj9U2KVee7KvvaY0cH6+
+	 LS6yXDQf8mEuh8OZ3/dCNAmUztOc4SKTGf7Us+a5pZyJJLnJgRvTk0URfbqBaG5AfQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgUZIKfg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6ncsoSQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4103606A6AB;
-	Tue,  8 Dec 2026 20:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C2660A3824;
+	Tue,  8 Dec 2026 20:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgUZIKfg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6ncsoSQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796761496;
-	b=QcKggovSEXUXQSql/ADPKpx31h0IhW++MYTGJqbTjN1ARlya/a9XIIZjTymUgjZonX2D
-	 QG0dPuW8KvFdBFlnnW4Ncr+EU+eGA/gTRU3tVO/iUFKeDrTO8LGP8YetQ5oi6Yjq23qeD
-	 6HQEJQ5LhTYlt2NjN9LqTCfifWOLa9a0xrmNMwdWDU+pVufWCSDUBR9M0gocmwBKcLEjS
-	 2lMzpLYgKXD0F/7TnjsMouHhrnOmlEiw7IYWgjxXeJ37YmH97KciMrfFFM1FK0xz6jALh
-	 vwFMDZImH2EgxJW1SDnLSA9U6F+HsyC8ArR4zLASGoWqwdl1zYQgMyPmLLygd6y9UNQ==
+	t=1796761494;
+	b=SRoojaFoO7zu6CkodyvzzlUJwvGBKC92CDvKy8I1xzeUb4aofDHPkabWpeoh4OVNooFW
+	 +EkQoS0u4j9BIYR5cJMC3z4qgsJryR9Oz7ztJdcj4/ebzjugn2fGOzh3o31vgBN6Iqfko
+	 TgtsY/UMjBot18Oh7YXxiXANJNF0P3f6PN2Iab+DEKcSNbbfoSbwBljTctIwG33/BeusB
+	 sFZYPldfb0NV9HSjN2jDdz14QZ8ubP06RB41MAOnulEndPPmlbFUnI6lGBpT3h/SWl249
+	 jh9rYcj51EwWiOXbyqSypVC/xKwaNgUB5Er1EKFVBJPOeRt0WlE2r+FN7YntKQQDbAw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796761496;
+	c=relaxed/relaxed; t=1796761494;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e2+nb5TwwK0CSy8UtVbr8j1qKPvJef6s8lIkGHy1EKg=;
-	b=mZ+u0iwkoHRZHaIIApkIlw3KHIegPQcDlunhA2M1uRZGGBOp+7z1v+/NEcJks/Oe/6AQ
-	 YqKZYMq/lkZE3uZ0yalclJy5T1LYgwufteeIeeu772MxXPm32wl5c4UWO/wyyd8PG6g3Q
-	 PA3tvtbRnijA1LiKtvXToC2ejnY4kH9mhght/Y7/aaUbrnP58n8Xh00g4MR9eVovzra7B
-	 vSAhSnvqcwM0ZZBQWGq3JN+bcZtyJal9eEq5T6K1iXJRvbAxeUjLuq2BxDp82bi/BBshD
-	 rpv4K+SF5aX7qt2QgxZXYyHMrPaSMSQ0fBkWH3qB1mK8CgzahjXwTNuZwBv8igCIujg==
+	bh=iCeCGqkumO6xibRcjMnjbDE5QHgubrVAJPdXroQ49DI=;
+	b=L/qaH1DYvqCWFZgOZFGMV95YL2haP338lcVUbAcwfZbtyvcLDrf5xdrsek/YvtjjOXfZ
+	 TxV2UA2ocBFCgjCP974Hziknm+GV3DMnM0GAb98oG85VI2bPeUVzfA/az3/Xt0aQHk7z4
+	 qSL8xJMwjRdzvvvF4fA9JoRs1L5768/IEyxVzeR84krPQStxUwFdZgfiOkFQ8JghxArHM
+	 1q05pQDCnLdTCiS6Z97nuLFY03H2jF6IKCVmberUvCEaPW0GZLkJkA88tB+/L0EqroxXF
+	 RO+I6XCM7kUpoMEbqT7AfPJghwokcFmRSbOkBo9e0mkAd8awW06376mblU7N5+d9Sjw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D690D1F00AD9;
-	Tue,  8 Dec 2026 20:24:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F16CF1F0092B;
+	Tue,  8 Dec 2026 20:24:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761496;
-	bh=e2+nb5TwwK0CSy8UtVbr8j1qKPvJef6s8lIkGHy1EKg=;
+	s=k20260515; t=1796761494;
+	bh=iCeCGqkumO6xibRcjMnjbDE5QHgubrVAJPdXroQ49DI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HgUZIKfg4Rl8dbw6NxhSjEjm9IImGRO/H8DYd2pnsfysZDiLmWSB1imWNxu47a7CJ
-	 1yTPM5Ur3dDBhuuGUAkZ1HUqxRLrk7PlcmtwTYox1y/Rr2bmcLj3z7uHTa0WNULzq1
-	 Ob6zJZHsyzmSxMfGxOMKSIUJoohX4+hWgCxhyork65M9rb0mqRpnWhyvz/xXdlllEE
-	 BOKYs48AbPtlVcdlgiANsatQjNeJ3UDnfIVCxpEFlFwo0X30UHgj8b2OdLpDp+xX6h
-	 /LbQXlV73Dprc2Pl9NGOSfCQ1veFMvW8vav/ir1HGQiNaOnNu6VoEnpTBzr6KBdGRH
-	 3WhuzIpZS/+GQ==
+	b=U6ncsoSQ6Jo9OMhuNTyXP8AH+d3UT7hlq0l6Cc5B+Awwa+TBBchmJgN53o8/0Rad3
+	 FIkeca4nExHifKF2foeZ7e6kU6ER0GUmCoDN5norUug2yIXROfF+6o7B6vqpT/0mnW
+	 LE1FodEECXbteOVbncHdYxu/rsPay+qChMiiPuFIj0DjzPMvjG5RAtzcgvyOVbgZa2
+	 LFqF+ZPoUOiBUywgo5Vsx9RcbzhDaBuDklXYKJP3Rq09iyrjW2FqMEo2O+z5n2iMDU
+	 ctK9DF59W2U6PNnn0xiP0d+jWOPgLAM7socrTcaWpc3+XKFIMYaNsdpFmbGb1luV/y
+	 ARqnI/ktjrM/Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 900EE5158E;
-	Tue,  8 Dec 2026 20:24:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CA20A5157E;
+	Tue,  8 Dec 2026 20:24:40 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 04:24:48 +0800
-Subject: [PATCH v9 18/19] mm/mglru: folio LRU refs based active/inactive
- number accounting
+Date: Wed, 09 Dec 2026 04:24:44 +0800
+Subject: [PATCH v9 14/19] mm/madvise: adapt for LRU refs based operations
+ for MGLRU
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mglru-fg-v9-18-9a20fce0c70d@tencent.com>
+Message-Id: <20261209-mglru-fg-v9-14-9a20fce0c70d@tencent.com>
 References: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 In-Reply-To: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 To: linux-mm@kvack.org
@@ -118,11 +118,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
  Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=37936;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=4183;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=pQKOxAGTfSfX3J4dgoSbGC/Rg4DQWYLAxl9PvzZVlCg=;
- b=6od6ks1DHKm0lVIsHSSVotqRPpszSHxuO4Q0+/CfidVcSCy1GA6MDD7RxGPEtjmXDCA1n4e38
- Awa6UEXFHPTAWDjQGQCh49bhTPAH+n2Y3n/xOq8QS8CXVV0E/KdJyYc
+ bh=hamC6WMp4qrAY6deqY/3MLtX0Ot/IeERZ53Gbf/1J/s=;
+ b=r0OEpQAfeiIeTGwh6DKnGgjfyTJcDWfJWgSg4TPCgu4zC6O965C7ecNGPRIL7IU16kwa80V3o
+ fsZkMwogAPhAbpOYxRVjNEwWjXbuiFsBh3RayQsAT2awNS6kFd35ul0
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -133,966 +133,115 @@ Content-Transfer-Encoding: 7bit
 
 From: Kairui Song <kasong@tencent.com>
 
-Currently the active/inactive LRU sizes exported through /proc/vmstat
-and memory.stat are derived from the generation window: folios in the
-two newest generations are accounted as active, the rest as inactive.
-This causes several problems:
+For the active/inactive LRU, madvise clears PG_referenced so that one more
+access is not enough to reactivate a folio, and keeps PG_workingset on a
+folio demoted out of the active list so its refault is still accounted as
+a workingset refault (PSI).
 
-- Unmapped file folios can stay in older gens despite repeated use,
-  so active files can be under-reported, unlike classical LRU.
+MGLRU keeps that history in the folio's refs count instead, which now
+lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
+those bits directly corrupts the count. The two hints want different
+things:
 
-- The reading is jumpy: on aging, the second-newest gen, previously
-  active, becomes inactive all at once, causing a huge drop of active
-  folios without any change in use.
+- MADV_COLD resets the count in folio_deactivate(), which also requests
+  deactivation.
+- MADV_PAGEOUT clears non-workingset refs and caps the rest at
+  LRU_REFS_WORKINGSET after isolation, before handing the folio to
+  reclaim_pages(). The hint marks the folio as cold, so the
+  eviction shadow records the capped count and does not inflate the
+  eviction/refault counters of the hot tiers that drive aging, while
+  folios at or above the workingset threshold keep their PSI
+  classification.
 
-- The reading is reversed on swapless machines. When swapping is
-  disabled or unavailable, MGLRU ages anon by moving the gens directly
-  without walking or touching any folio, to reduce the overhead. So
-  inactive anon folios can suddenly count as active, or vice versa,
-  despite no change in their hotness.
-
-With frequency guided promotion, hotness is already tracked per folio by
-its referenced count, so we can do folio level accounting instead: a
-folio is active once its refs reach LRU_REFS_ACTIVATED (currently
-LRU_REFS_PROTECTED).
-
-On reaching this threshold, folios are accounted to the active part.
-On forced per-folio aging or PID protection, refs are capped at
-LRU_REFS_WORKINGSET, dropping active folios to the inactive part.
-Note that on swapless machines anon refs are not reset by aging (the
-shortcut skips the per-folio walk), but the counts no longer oscillate
-as the generation indices wrap.
-
-The accounting is now per folio and lruvec independent, so no size
-adjustment is needed when reparenting a dying memcg: the hierarchical
-stats keep the counts in the parent automatically. Local stats move in
-bulk after the lists, and the active/inactive bucket follows the folio's
-refs rather than the lruvec, so it does not change when the folio is
-reparented.
-
-folio_migrate_lru_refs() also gains off-LRU VM_WARN_ON_ONCE checks and
-__folio_set_lru_refs() leaves a folio that is still on a gen list alone,
-as its refs are already in the active/inactive counters. Such a folio is
-reset with folio_reset_lru_refs() instead, which updates the counters
-without lru_lock, and the deactivation paths now use it too instead of
-clearing PG_referenced, bit 0 of the MGLRU refs count. lru_gen_del_folio()
-reads the refs for the accounting from the same try_cmpxchg that clears
-the gen.
+PG_young is cleared for both LRUs as before, so the referenced walk does
+not count stale history as a recent access.
 
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- Documentation/admin-guide/mm/multigen_lru.rst |   4 +-
- include/linux/mm_inline.h                     | 105 +++++++-----
- include/linux/mmzone.h                        |  23 ++-
- mm/folio.c                                    |  44 +----
- mm/madvise.c                                  |   4 +-
- mm/vmscan.c                                   | 238 +++++++++++++++++---------
- mm/workingset.c                               |   2 +-
- 7 files changed, 244 insertions(+), 176 deletions(-)
+ mm/madvise.c | 50 ++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 14 deletions(-)
 
-diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-index 9cb54b4ff5d9..808d2e97b3f3 100644
---- a/Documentation/admin-guide/mm/multigen_lru.rst
-+++ b/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -149,8 +149,8 @@ generations less than or equal to ``min_gen_nr``.
-     ``- memcg_id node_id min_gen_nr [swappiness [nr_to_reclaim]]``
- 
- ``min_gen_nr`` should be less than ``max_gen_nr-1``, since
--``max_gen_nr`` and ``max_gen_nr-1`` are not fully aged (equivalent to
--the active list) and therefore cannot be evicted. ``swappiness``
-+``max_gen_nr`` and ``max_gen_nr-1`` are not fully aged and therefore
-+cannot be evicted. ``swappiness``
- overrides the default value in ``/proc/sys/vm/swappiness`` and the valid
- range is [0-200, max], with max being exclusively used for the reclamation
- of anonymous memory. ``nr_to_reclaim`` limits the number of pages to evict.
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 56b9e5589e13..a5c68584421c 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -270,13 +270,24 @@ static inline bool lru_refs_is_workingset(unsigned int refs)
- 	return refs >= LRU_REFS_WORKINGSET;
- }
- 
--static inline void folio_set_lru_refs(struct folio *folio, unsigned int refs)
-+/**
-+ * __folio_set_lru_refs - Set a folio's LRU refs.
-+ * @folio: the folio
-+ * @refs: the new referenced count (0 .. LRU_REFS_MAX)
-+ *
-+ * Set the folio's LRU refs.  A folio already on a gen list is left alone,
-+ * its refs went into the active/inactive counters; use folio_inc_lru_refs()
-+ * or folio_reset_lru_refs() for those.
-+ */
-+static inline void __folio_set_lru_refs(struct folio *folio, unsigned int refs)
- {
- 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
- 
- 	do {
- 		new_flags = old_flags;
- 		lru_set_refs_flags(&new_flags, refs);
-+		if (lru_get_gen_flags(old_flags) != -1)
-+			break;
- 		if (new_flags == old_flags)
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-@@ -284,12 +295,19 @@ static inline void folio_set_lru_refs(struct folio *folio, unsigned int refs)
- 
- #ifdef CONFIG_LRU_GEN
- void folio_inc_lru_refs(struct folio *folio, unsigned int flags);
-+bool folio_reset_lru_refs(struct folio *folio);
- #else
- static inline void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- {
- 	/* Should not be called with !CONFIG_LRU_GEN */
- 	WARN_ON_ONCE(1);
- }
-+
-+static inline bool folio_reset_lru_refs(struct folio *folio)
-+{
-+	folio_clear_referenced(folio);
-+	return false;
-+}
- #endif
- 
- /**
-@@ -303,7 +321,9 @@ static inline void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
-  */
- static inline void folio_migrate_lru_refs(struct folio *new, const struct folio *old)
- {
--	folio_set_lru_refs(new, folio_lru_refs(old));
-+	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(old), old);
-+	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(new), new);
-+	__folio_set_lru_refs(new, folio_lru_refs(old));
- }
- 
- /**
-@@ -322,6 +342,12 @@ static __always_inline bool folio_test_workingset(const struct folio *folio)
- }
- 
- #ifdef CONFIG_LRU_GEN
-+static inline bool lru_refs_is_active(unsigned int refs)
-+{
-+	VM_WARN_ON_ONCE(refs > LRU_REFS_MAX);
-+	return refs >= LRU_REFS_ACTIVATED;
-+}
-+
- static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
- {
- 	unsigned long min_seq = READ_ONCE(lruvec->lrugen.min_seq[type]);
-@@ -332,23 +358,12 @@ static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
- 	       gen == lru_gen_from_seq(min_seq + 1);
- }
- 
--static inline bool lru_gen_is_active(const struct lruvec *lruvec, int gen)
--{
--	unsigned long max_seq = READ_ONCE(lruvec->lrugen.max_seq);
--
--	VM_WARN_ON_ONCE(gen >= MAX_NR_GENS);
--
--	/* see the comment on MIN_NR_GENS */
--	return gen == lru_gen_from_seq(max_seq) || gen == lru_gen_from_seq(max_seq - 1);
--}
--
- static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *folio,
- 				       int old_gen, int new_gen)
- {
- 	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
--	enum lru_list lru = type * LRU_INACTIVE_FILE;
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
- 
- 	VM_WARN_ON_ONCE(old_gen != -1 && old_gen >= MAX_NR_GENS);
-@@ -359,19 +374,6 @@ static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *foli
- 		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
- 	if (new_gen >= 0)
- 		atomic_long_add(delta, &lrugen->nr_pages[new_gen][type][zone]);
--
--	/* return now if not a promotion */
--	if (old_gen < 0 || new_gen < 0)
--		return;
--
--	/* promotion */
--	if (!lru_gen_is_active(lruvec, old_gen) && lru_gen_is_active(lruvec, new_gen)) {
--		__update_lru_size(lruvec, lru, zone, -delta);
--		__update_lru_size(lruvec, lru + LRU_ACTIVE, zone, delta);
--	}
--
--	/* demotion requires isolation, e.g., lru_deactivate_fn() */
--	VM_WARN_ON_ONCE(lru_gen_is_active(lruvec, old_gen) && !lru_gen_is_active(lruvec, new_gen));
- }
- 
- static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
-@@ -417,7 +419,8 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
- {
- 	unsigned long seq;
- 	unsigned long flags;
--	int gen = folio_lru_gen(folio);
-+	unsigned int refs;
-+	int gen;
- 	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
-@@ -425,7 +428,7 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
- 
- 	BUILD_BUG_ON(BIT(LRU_GEN_WIDTH - 1) != MAX_NR_GENS);
--	VM_WARN_ON_ONCE_FOLIO(gen != -1, folio);
-+	VM_WARN_ON_ONCE_FOLIO(folio_lru_gen(folio) != -1, folio);
- 
- 	if (folio_test_unevictable(folio) || !lrugen->enabled)
- 		return false;
-@@ -436,10 +439,12 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
- 	gen = lru_gen_from_seq(seq);
- 	flags = (gen + 1UL) << LRU_GEN_PGOFF;
- 	/* see the comment on MIN_NR_GENS about PG_active */
--	set_mask_bits(folio_flags(folio, 0), LRU_GEN_MASK | BIT(PG_active), flags);
-+	flags = set_mask_bits(folio_flags(folio, 0), LRU_GEN_MASK | BIT(PG_active), flags);
-+	/* use the refs from the atomic snapshot to avoid raced update */
-+	refs = lru_get_refs_flags(flags);
- 
- 	lru_gen_update_size(lruvec, folio, -1, gen);
--	if (lru_gen_is_active(lruvec, gen))
-+	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, delta);
- 
-@@ -454,25 +459,34 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
- 
- static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio, bool reclaiming)
- {
--	unsigned long flags;
--	int gen = folio_lru_gen(folio);
-+	unsigned long flags = READ_ONCE(*folio_flags(folio, 0)), new_flags;
-+	unsigned int refs;
-+	int gen;
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
- 
--	if (gen < 0)
-+	if (lru_get_gen_flags(flags) < 0)
- 		return false;
- 
- 	VM_WARN_ON_ONCE_FOLIO(folio_test_active(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(folio_test_unevictable(folio), folio);
- 
--	/* for folio_migrate_flags() */
--	flags = !reclaiming && lru_gen_is_active(lruvec, gen) ? BIT(PG_active) : 0;
--	flags = set_mask_bits(folio_flags(folio, 0), LRU_GEN_MASK, flags);
--	gen = ((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF) - 1;
-+	/*
-+	 * Keep the gen info in PG_active while isolated, see lru_gen_folio_seq.
-+	 * Only lruvec lock holders set or clear the gen, but a lazy promotion
-+	 * can move it, and the refs for the accounting need the same snapshot.
-+	 */
-+	do {
-+		gen = lru_get_gen_flags(flags);
-+		refs = lru_get_refs_flags(flags);
-+		new_flags = flags & ~LRU_GEN_MASK;
-+		if (!reclaiming && ((lruvec->lrugen.max_seq - gen) % MAX_NR_GENS) < MIN_NR_GENS)
-+			new_flags |= BIT(PG_active);
-+	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
- 
- 	lru_gen_update_size(lruvec, folio, gen, -1);
--	if (lru_gen_is_active(lruvec, gen))
-+	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, -delta);
- 	list_del(&folio->lru);
-@@ -524,6 +538,7 @@ static inline void folio_inc_lru_refs_fast(struct folio *folio)
- {
- 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
- 
-+	BUILD_BUG_ON(LRU_REFS_REFERENCED >= LRU_REFS_ACTIVATED);
- 	do {
- 		if (old_flags & BIT(PG_referenced))
- 			break;
-@@ -556,17 +571,17 @@ static inline bool folio_test_lru_refs(const struct folio *folio)
-  * folio_clear_lru_refs - Clear the referenced state of an LRU managed folio.
-  * @folio: The folio to clear.
-  *
-- * Reset the MGLRU refs count to zero, or clear PG_referenced, leaving
-- * PG_workingset alone for the non-MGLRU case, and clear PG_young. Kept as a
-- * separate helper just like folio_test_lru_refs().
-+ * Reset the refs count, or just PG_referenced for the classical LRU, and
-+ * clear PG_young. During lru_gen_switching() a folio is still on a gen list
-+ * after lru_gen_enabled() turns false, so folio_clear_referenced() is only
-+ * safe for isolated folios.
-  */
- static inline void folio_clear_lru_refs(struct folio *folio)
- {
- 	folio_test_clear_young(folio);
--	if (lru_gen_enabled())
--		folio_set_lru_refs(folio, 0);
--	else
--		folio_clear_referenced(folio);
-+	/* A folio that does not read as referenced has nothing to clear. */
-+	if (folio_test_lru_refs(folio))
-+		folio_reset_lru_refs(folio);
- }
- 
- /*
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 27ba7fa6ddd6..42afb5375c27 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -434,15 +434,15 @@ enum lruvec_flags {
-  * least twice before handing this folio over to the eviction. The first check
-  * clears the accessed bit from the initial fault; the second check makes sure
-  * this folio hasn't been used since then. This process, AKA second chance,
-- * requires a minimum of two generations, hence MIN_NR_GENS. And to maintain ABI
-- * compatibility with the active/inactive LRU, e.g., /proc/vmstat, these two
-- * generations are considered active; the rest of generations, if they exist,
-- * are considered inactive. See lru_gen_is_active().
-+ * requires a minimum of two generations, hence MIN_NR_GENS.
-+ *
-+ * Active/inactive is per-folio based on the referenced count;
-+ * see the comment above MAX_NR_TIERS.
-  *
-  * PG_active is always cleared while a folio is on one of lrugen->folios[] so
-- * that the sliding window needs not to worry about it. And it's set again when
-- * a folio considered active is isolated for non-reclaiming purposes, e.g.,
-- * migration. See lru_gen_add_folio() and lru_gen_del_folio().
-+ * that the sliding window needs not to worry about it.  It is set on a
-+ * fault-driven refault (see lru_gen_refault), or isolation (see
-+ * lru_gen_del_folio).
-  *
-  * MAX_NR_GENS is set to 4 so that the multi-gen LRU can support twice the
-  * number of categories of the active/inactive LRU when keeping track of
-@@ -524,11 +524,15 @@ enum lruvec_flags {
-  * and the bits masked by LRU_REFS_MASK as the higher bits, so the refs
-  * count ranges from 0 to LRU_REFS_MAX.
-  *
-- * Cold hints can reset refs with lru_gen_clear_refs(). Refault restores
-+ * Cold hints can reset refs with folio_reset_lru_refs(). Refault restores
-  * its referenced count, capped at LRU_REFS_PROTECTED, which aligns with
-  * promotion.  Fault-driven refaults of previous workingset folios set
-  * PG_active, so they are placed in the latest gen.
-  *
-+ * For the active/inactive LRU ABI (/proc/vmstat), a folio is active
-+ * if its referenced count reaches LRU_REFS_ACTIVATED. The threshold
-+ * is currently set to LRU_REFS_PROTECTED, which is tier 2.
-+ *
-  * MAX_NR_TIERS is set to 4 so that the multi-gen LRU can support twice
-  * the number of categories of the active/inactive LRU.
-  */
-@@ -543,6 +547,7 @@ enum lruvec_flags {
- #define LRU_REFS_REFERENCED	0x1
- #define LRU_REFS_WORKINGSET	0x2
- #define LRU_REFS_PROTECTED	0x3
-+#define LRU_REFS_ACTIVATED	LRU_REFS_PROTECTED
- 
- #ifndef __GENERATING_BOUNDS_H
- 
-@@ -651,6 +656,8 @@ struct lru_gen_mm_walk {
- 	unsigned long seq;
- 	/* the next address within an mm to scan */
- 	unsigned long next_addr;
-+	/* to batch activated pages */
-+	int nr_activated[ANON_AND_FILE][MAX_NR_ZONES];
- 	/* to batch promoted pages */
- 	int nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* to batch the mm stats */
-diff --git a/mm/folio.c b/mm/folio.c
-index c3d0b73f4cf5..367627e85b31 100644
---- a/mm/folio.c
-+++ b/mm/folio.c
-@@ -376,35 +376,6 @@ static void __lru_cache_activate_folio(struct folio *folio)
- 	local_unlock(&cpu_fbatches.lock);
- }
- 
--#ifdef CONFIG_LRU_GEN
--
--static bool lru_gen_clear_refs(struct folio *folio)
--{
--	int gen = folio_lru_gen(folio);
--	int type = folio_is_file_lru(folio);
--	unsigned long seq;
--
--	if (gen < 0)
--		return true;
--
--	folio_set_lru_refs(folio, 0);
--
--	rcu_read_lock();
--	seq = READ_ONCE(folio_lruvec(folio)->lrugen.min_seq[type]);
--	rcu_read_unlock();
--	/* whether can do without shuffling under the LRU lock */
--	return gen == lru_gen_from_seq(seq);
--}
--
--#else /* !CONFIG_LRU_GEN */
--
--static bool lru_gen_clear_refs(struct folio *folio)
--{
--	return false;
--}
--
--#endif /* CONFIG_LRU_GEN */
--
- /**
-  * folio_mark_accessed - Mark a folio as having seen activity.
-  * @folio: The folio to mark.
-@@ -429,7 +400,7 @@ void folio_mark_accessed(struct folio *folio)
- 	}
- 
- 	if (!folio_test_referenced(folio)) {
--		folio_set_referenced(folio);
-+		folio_inc_lru_refs_fast(folio);
- 	} else if (folio_test_unevictable(folio)) {
- 		/*
- 		 * Unevictable pages are on the "LRU_UNEVICTABLE" list. But,
-@@ -447,7 +418,7 @@ void folio_mark_accessed(struct folio *folio)
- 			folio_activate(folio);
- 		else
- 			__lru_cache_activate_folio(folio);
--		folio_clear_referenced(folio);
-+		folio_reset_lru_refs(folio);
- 		workingset_activation(folio);
- 	}
- 	if (folio_test_idle(folio))
-@@ -527,7 +498,7 @@ static void lru_deactivate_file(struct lruvec *lruvec, struct folio *folio)
- 
- 	lruvec_del_folio(lruvec, folio);
- 	folio_clear_active(folio);
--	folio_clear_referenced(folio);
-+	folio_reset_lru_refs(folio);
- 
- 	if (folio_test_writeback(folio) || folio_test_dirty(folio)) {
- 		/*
-@@ -582,7 +553,7 @@ static void lru_deactivate(struct lruvec *lruvec, struct folio *folio)
- 
- 	lruvec_del_folio(lruvec, folio);
- 	folio_clear_active(folio);
--	folio_clear_referenced(folio);
-+	folio_reset_lru_refs(folio);
- 	lruvec_add_deactivated_folio(lruvec, folio);
- 
- 	__count_vm_events(PGDEACTIVATE, nr_pages);
-@@ -597,10 +568,9 @@ static void lru_lazyfree(struct lruvec *lruvec, struct folio *folio)
- 	    folio_test_swapcache(folio) || folio_test_unevictable(folio))
- 		return;
- 
--	lru_gen_clear_refs(folio);
- 	lruvec_del_folio(lruvec, folio);
- 	folio_clear_active(folio);
--	folio_clear_referenced(folio);
-+	folio_reset_lru_refs(folio);
- 	/*
- 	 * Lazyfree folios are clean anonymous folios.  They have
- 	 * the swapbacked flag cleared, to distinguish them from normal
-@@ -671,7 +641,7 @@ void deactivate_file_folio(struct folio *folio)
- 	if (folio_test_unevictable(folio) || !folio_test_lru(folio))
- 		return;
- 
--	if (lru_gen_enabled() && lru_gen_clear_refs(folio))
-+	if (lru_gen_enabled() && !folio_reset_lru_refs(folio))
- 		return;
- 
- 	folio_batch_add_and_move(folio, lru_deactivate_file);
-@@ -690,7 +660,7 @@ void folio_deactivate(struct folio *folio)
- 	if (folio_test_unevictable(folio) || !folio_test_lru(folio))
- 		return;
- 
--	if (lru_gen_enabled() ? lru_gen_clear_refs(folio) : !folio_test_active(folio))
-+	if (lru_gen_enabled() ? !folio_reset_lru_refs(folio) : !folio_test_active(folio))
- 		return;
- 
- 	folio_batch_add_and_move(folio, lru_deactivate);
 diff --git a/mm/madvise.c b/mm/madvise.c
-index 27a038652e99..ff6486573e83 100644
+index 227f1c759668..28ffaf921e9f 100644
 --- a/mm/madvise.c
 +++ b/mm/madvise.c
-@@ -380,7 +380,7 @@ static void madvise_cold_prep_folio(struct folio *folio)
- 	if (!lru_gen_enabled()) {
- 		folio_clear_lru_refs(folio);
- 		if (folio_test_active(folio))
--			folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-+			__folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
- 	} else {
- 		folio_test_clear_young(folio);
- 	}
-@@ -397,7 +397,7 @@ static void madvise_pageout_prep_folio(struct folio *folio)
- 	 * the workingset classification is preserved for PSI.
- 	 */
- 	if (lru_gen_enabled())
--		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
-+		__folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
+@@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
+ 				     FPB_MERGE_YOUNG_DIRTY);
  }
  
- static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 824bd60c32f5..68a9bce9f1d6 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -870,19 +870,26 @@ enum folio_references {
- void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- {
- 	int max_gen;
--	int type, refs, old_gen, gen;
-+	unsigned int refs, old_refs;
-+	int file, old_gen, gen;
- 	unsigned long new_flags, old_flags, max_seq;
-+	long nr_pages = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen;
- 	struct lruvec *lruvec = NULL;
- 
--	type = folio_is_file_lru(folio);
-+	/* The active threshold should be above workingset */
-+	BUILD_BUG_ON(LRU_REFS_ACTIVATED < LRU_REFS_WORKINGSET);
-+	BUILD_BUG_ON(LRU_REFS_WORKINGSET <= LRU_REFS_REFERENCED);
-+
- 	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
- 		new_flags = old_flags;
- 		old_gen = lru_get_gen_flags(old_flags);
--		refs = lru_get_refs_flags(old_flags) + 1;
-+		old_refs = lru_get_refs_flags(old_flags);
-+		file = folio_flags_is_file_lru(&old_flags);
-+		refs = old_refs + 1;
- 		gen = old_gen;
--		if (old_gen < 0 || (!flags && refs == LRU_REFS_REFERENCED))
-+		if (old_gen < 0 || (!flags && !old_refs))
- 			goto out;
- 		/*
- 		 * Lock the lruvec if the folio is on-list. We are already
-@@ -907,7 +914,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
- 				gen = max_gen;
- 			/* First access only defers eviction of an old generation */
--			else if (lru_gen_is_old(lruvec, type, old_gen))
-+			else if (lru_gen_is_old(lruvec, file, old_gen))
- 				gen = (old_gen + 1) % MAX_NR_GENS;
- 			refs = min(refs, LRU_REFS_PROTECTED);
- 		} else if (refs > LRU_REFS_MAX) {
-@@ -915,7 +922,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 			gen = (old_gen + 1) % MAX_NR_GENS;
- 			refs = LRU_REFS_PROTECTED;
- 		} else if (lru_refs_is_workingset(refs) &&
--			   lru_gen_is_old(lruvec, type, old_gen)) {
-+			   lru_gen_is_old(lruvec, file, old_gen)) {
- 			/* Defer eviction of just accessed workingset */
- 			gen = (old_gen + 1) % MAX_NR_GENS;
- 			refs = min(refs, LRU_REFS_PROTECTED);
-@@ -931,65 +938,134 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 
- 	if (gen != old_gen)
- 		lru_gen_update_size(lruvec, folio, old_gen, gen);
-+	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && old_gen >= 0) {
-+		enum lru_list lru = file * LRU_INACTIVE_FILE;
-+
-+		__update_lru_size(lruvec, lru + lru_refs_is_active(old_refs),
-+				  folio_zonenum(folio), -nr_pages);
-+		__update_lru_size(lruvec, lru + lru_refs_is_active(refs),
-+				  folio_zonenum(folio), nr_pages);
-+	}
- 	if (lruvec) {
- 		spin_unlock_irq(&lruvec->lru_lock);
- 		folio_lruvec_live_put(lruvec);
- 	}
- }
- 
-+/**
-+ * folio_reset_lru_refs - Reset the LRU refs of a folio.
-+ * @folio: The folio.
-+ *
-+ * Reset the refs count, or just PG_referenced for the classical LRU, and
-+ * keep the active and inactive sizes in sync.
-+ *
-+ * Context: The caller must keep the folio alive by a reference or the page
-+ * table lock of a mapped folio.
-+ * Return: true if the folio is on a gen list that is not the oldest one, so
-+ * the caller may also want to demote it.
-+ */
-+bool folio_reset_lru_refs(struct folio *folio)
++static void madvise_cold_prep_folio(struct folio *folio)
 +{
-+	unsigned int refs;
-+	int type, gen;
-+	unsigned long seq, new_flags, old_flags;
-+	long nr_pages = folio_nr_pages(folio);
-+	struct lruvec *lruvec;
-+	bool reset = false;
-+
-+	old_flags = READ_ONCE(*folio_flags(folio, 0));
-+	do {
-+		new_flags = old_flags;
-+		refs = lru_get_refs_flags(old_flags);
-+		type = folio_flags_is_file_lru(&old_flags);
-+		gen = lru_get_gen_flags(old_flags);
-+		if (!refs)
-+			break;
-+		/* For the classical LRU, and the lru_gen_switching() window */
-+		if (gen < 0 && !lru_gen_enabled())
-+			new_flags &= ~BIT(PG_referenced);
-+		else
-+			lru_set_refs_flags(&new_flags, 0);
-+	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-+
-+	if (gen >= 0) {
-+		lruvec = folio_lruvec_live_get(folio);
-+
-+		/* If the folio is on list, caller might also want to demote it */
-+		seq = READ_ONCE(lruvec->lrugen.min_seq[type]);
-+		reset = (gen != lru_gen_from_seq(seq));
-+		if (lru_refs_is_active(refs)) {
-+			enum zone_type zone = folio_zonenum(folio);
-+			enum lru_list lru = type * LRU_INACTIVE_FILE;
-+
-+			__update_lru_size_lockless(lruvec, lru + LRU_ACTIVE,
-+						   zone, -nr_pages);
-+			__update_lru_size_lockless(lruvec, lru, zone, nr_pages);
-+		}
-+
-+		folio_lruvec_live_put(lruvec);
++	/*
++	 * For the active/inactive LRU, a folio demoted out of the active
++	 * list should have PG_workingset so its refault is still accounted
++	 * as a workingset refault, and the referenced bit always needs to
++	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
++	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
++	 */
++	if (!lru_gen_enabled()) {
++		folio_clear_lru_refs(folio);
++		if (folio_test_active(folio))
++			folio_set_workingset(folio);
++	} else {
++		folio_test_clear_young(folio);
 +	}
-+
-+	return reset;
 +}
 +
- /**
-  * folio_inc_lru_refs_walk - Update the folio's LRU refs and lazily promote it.
-  * @folio: The folio.
-  * @lruvec: The lruvec the folio belongs to.
-  * @vma_flags: The flags of the VMA being walked.
-  * @new_gen: The gen the folio is moved to; may be unchanged.
-+ * @old_refs: Returns the refs count before this access.
-+ * @new_refs: Returns the refs count after this access.
-  * @type: Returns the folio's type: file or anon.
-  *
-  * Similar to folio_inc_lru_refs(), but for the page table walker and the
-  * look-around. The LRU size accounting is batched by the caller for
-  * better performance.
-  *
-- * Return: The old generation the folio belongs to if the folio is still
-- * on the LRU and not in the newest generation, or -1 otherwise. -1 means
-- * the folio should not be promoted and @new_gen is not set.
-+ * Return: The old generation, or -1 if the folio is off the LRU list.
-  */
- static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
--				   const vma_flags_t *vma_flags,
--				   int *new_gen, int *type)
-+				   const vma_flags_t *vma_flags, int *new_gen,
-+				   int *old_refs, int *new_refs, int *type)
- {
- 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
--	int refs, gen, max_gen, ret;
-+	unsigned int refs;
-+	int old_gen, max_gen;
- 	unsigned long max_seq;
- 
- 	do {
- 		max_seq = READ_ONCE(lruvec->lrugen.max_seq);
- 		max_gen = lru_gen_from_seq(max_seq);
--		gen = lru_get_gen_flags(old_flags);
-+		old_gen = lru_get_gen_flags(old_flags);
- 		refs = lru_get_refs_flags(old_flags) + 1;
- 		*type = folio_flags_is_file_lru(&old_flags);
- 		new_flags = old_flags;
- 
--		if (gen >= 0 && gen != max_gen) {
--			ret = gen;
-+		if (old_gen >= 0 && old_gen != max_gen) {
-+			*new_refs = min(refs, LRU_REFS_PROTECTED);
- 			/* Promote second page table access or executable */
- 			if (lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags))
- 				*new_gen = max_gen;
- 			/* First access only defers eviction of an old generation */
--			else if (lru_gen_is_old(lruvec, *type, gen))
--				*new_gen = (gen + 1) % MAX_NR_GENS;
-+			else if (lru_gen_is_old(lruvec, *type, old_gen))
-+				*new_gen = (old_gen + 1) % MAX_NR_GENS;
- 			else
--				*new_gen = gen;
-+				*new_gen = old_gen;
- 			lru_set_gen_flags(&new_flags, *new_gen);
--			lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
-+			lru_set_refs_flags(&new_flags, *new_refs);
- 		} else {
--			ret = -1;
--			lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_MAX));
-+			*new_gen = old_gen;
-+			*new_refs = min(refs, LRU_REFS_MAX);
-+			lru_set_refs_flags(&new_flags, *new_refs);
++static void madvise_pageout_prep_folio(struct folio *folio)
++{
++	unsigned int refs = folio_lru_refs(folio);
++
++	/*
++	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
++	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
++	 * should not record its hotness in the high tier counters, but
++	 * the workingset classification is preserved for PSI.
++	 */
++	if (lru_gen_enabled())
++		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
++}
++
+ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 				unsigned long addr, unsigned long end,
+ 				struct mm_walk *walk)
+@@ -442,12 +474,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 			tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
  		}
- 		if (new_flags == old_flags)
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
  
--	return ret;
-+	*old_refs = lru_get_refs_flags(old_flags);
-+
-+	return old_gen;
- }
- 
- /**
-@@ -3478,10 +3554,12 @@ static bool positive_ctrl_err(struct ctrl_pos *sp, struct ctrl_pos *pv)
-  *                          the aging
-  ******************************************************************************/
- 
--static int __folio_inc_gen(struct folio *folio, int old_gen, bool *increased)
-+static int __folio_inc_gen(struct lruvec *lruvec, struct folio *folio,
-+			   int old_gen, bool *increased)
- {
- 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
--	int refs, new_gen;
-+	unsigned int refs, old_refs;
-+	int file, new_gen;
- 
- 	do {
- 		new_gen = lru_get_gen_flags(old_flags);
-@@ -3495,11 +3573,24 @@ static int __folio_inc_gen(struct folio *folio, int old_gen, bool *increased)
- 
- 		new_flags = old_flags;
- 		new_gen = (old_gen + 1) % MAX_NR_GENS;
--		refs = lru_get_refs_flags(old_flags);
-+		old_refs = lru_get_refs_flags(old_flags);
-+		file = folio_flags_is_file_lru(&old_flags);
-+		refs = min(old_refs, LRU_REFS_WORKINGSET);
- 		lru_set_gen_flags(&new_flags, new_gen);
--		lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_WORKINGSET));
-+		lru_set_refs_flags(&new_flags, refs);
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- 
-+	/* Refs capped below PROTECTED: demote if previously active. */
-+	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs)) {
-+		enum lru_list lru = file * LRU_INACTIVE_FILE;
-+		int nr_pages = folio_nr_pages(folio);
-+
-+		__update_lru_size(lruvec, lru + lru_refs_is_active(old_refs),
-+				  folio_zonenum(folio), -nr_pages);
-+		__update_lru_size(lruvec, lru + lru_refs_is_active(refs),
-+				  folio_zonenum(folio), nr_pages);
-+	}
-+
- 	if (increased)
- 		*increased = true;
- 	return new_gen;
-@@ -3511,7 +3602,7 @@ static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen
- 	int new_gen;
- 	bool gen_increased;
- 
--	new_gen = __folio_inc_gen(folio, old_gen, &gen_increased);
-+	new_gen = __folio_inc_gen(lruvec, folio, old_gen, &gen_increased);
- 	if (gen_increased)
- 		lru_gen_update_size(lruvec, folio, old_gen, new_gen);
- 
-@@ -3519,18 +3610,26 @@ static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen
- }
- 
- static void update_batch_size(struct lru_gen_mm_walk *walk, struct folio *folio,
--			      int old_gen, int new_gen, int type)
-+			      int old_gen, int new_gen, int old_refs, int new_refs, int type)
- {
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 
--	VM_WARN_ON_ONCE(old_gen >= MAX_NR_GENS);
--	VM_WARN_ON_ONCE(new_gen >= MAX_NR_GENS);
--
--	walk->batched++;
-+	/* gen counter update */
-+	if (old_gen != new_gen) {
-+		VM_WARN_ON_ONCE(old_gen >= MAX_NR_GENS);
-+		VM_WARN_ON_ONCE(new_gen >= MAX_NR_GENS);
-+		walk->batched++;
-+		walk->nr_pages[old_gen][type][zone] -= delta;
-+		walk->nr_pages[new_gen][type][zone] += delta;
-+	}
- 
--	walk->nr_pages[old_gen][type][zone] -= delta;
--	walk->nr_pages[new_gen][type][zone] += delta;
-+	/* active/inactive counter update */
-+	if (lru_refs_is_active(old_refs) != lru_refs_is_active(new_refs)) {
-+		walk->nr_activated[type][zone] +=
-+			lru_refs_is_active(new_refs) ? delta : -delta;
-+		walk->batched++;
-+	}
- }
- 
- static void reset_batch_size(struct lru_gen_mm_walk *walk)
-@@ -3542,7 +3641,6 @@ static void reset_batch_size(struct lru_gen_mm_walk *walk)
- 	walk->batched = 0;
- 
- 	for_each_gen_type_zone(gen, type, zone) {
--		enum lru_list lru = type * LRU_INACTIVE_FILE;
- 		int delta = walk->nr_pages[gen][type][zone];
- 
- 		if (!delta)
-@@ -3550,10 +3648,21 @@ static void reset_batch_size(struct lru_gen_mm_walk *walk)
- 
- 		walk->nr_pages[gen][type][zone] = 0;
- 		atomic_long_add(delta, &lrugen->nr_pages[gen][type][zone]);
-+	}
- 
--		if (lru_gen_is_active(lruvec, gen))
--			lru += LRU_ACTIVE;
--		__update_lru_size(lruvec, lru, zone, delta);
-+	/* apply batched active/inactive updates */
-+	for (type = 0; type < ANON_AND_FILE; type++) {
-+		for (zone = 0; zone < MAX_NR_ZONES; zone++) {
-+			enum lru_list lru = type * LRU_INACTIVE_FILE;
-+			int delta = walk->nr_activated[type][zone];
-+
-+			if (delta) {
-+				__update_lru_size(lruvec, lru + LRU_ACTIVE,
-+						  zone, delta);
-+				__update_lru_size(lruvec, lru, zone, -delta);
-+				walk->nr_activated[type][zone] = 0;
-+			}
-+		}
- 	}
- 
- 	lruvec_unlock_irq(lruvec);
-@@ -3708,7 +3817,7 @@ static bool suitable_to_scan(int total, int young)
- static void walk_update_folio(struct lru_gen_mm_walk *walk, struct vm_area_struct *vma,
- 		struct lruvec *lruvec, struct folio *folio, bool dirty)
- {
--	int new_gen, old_gen, type;
-+	int new_gen, old_gen, old_refs, new_refs, type;
- 	unsigned int flags = LRU_REF_MAPPED;
- 
- 	if (!folio)
-@@ -3721,9 +3830,10 @@ static void walk_update_folio(struct lru_gen_mm_walk *walk, struct vm_area_struc
- 
- 	if (walk) {
- 		old_gen = folio_inc_lru_refs_walk(folio, lruvec, &vma->flags,
--						  &new_gen, &type);
--		if (old_gen >= 0 && old_gen != new_gen)
--			update_batch_size(walk, folio, old_gen, new_gen, type);
-+						  &new_gen, &old_refs, &new_refs, &type);
-+		if (old_gen >= 0)
-+			update_batch_size(walk, folio, old_gen, new_gen,
-+					  old_refs, new_refs, type);
- 	} else {
- 		if (is_exec_file_folio(folio, &vma->flags))
- 			flags |= LRU_REF_EXEC;
-@@ -4082,6 +4192,7 @@ static void clear_mm_walk(void)
- 
- 	VM_WARN_ON_ONCE(walk && memchr_inv(walk->nr_pages, 0, sizeof(walk->nr_pages)));
- 	VM_WARN_ON_ONCE(walk && memchr_inv(walk->mm_stats, 0, sizeof(walk->mm_stats)));
-+	VM_WARN_ON_ONCE(walk && memchr_inv(walk->nr_activated, 0, sizeof(walk->nr_activated)));
- 
- 	current->reclaim_state->mm_walk = NULL;
- 
-@@ -4120,8 +4231,6 @@ static bool inc_min_seq(struct lruvec *lruvec, int type, int swappiness)
- 		goto done;
- 
- 	VM_WARN_ON_ONCE(get_nr_gens(lruvec, type) != MAX_NR_GENS);
--	VM_WARN_ON_ONCE(lru_gen_is_active(lruvec, old_gen) !=
--			lru_gen_is_active(lruvec, target_gen));
- 	/* prevent cold/hot inversion if the type is evictable */
- 	for (zone = 0; zone < MAX_NR_ZONES; zone++) {
- 		struct list_head *target_list = &lrugen->folios[target_gen][type][zone];
-@@ -4144,7 +4253,7 @@ static bool inc_min_seq(struct lruvec *lruvec, int type, int swappiness)
- 
- 			prefetchw_next_lru_folio(folio, head);
- 			pos = pos->next;
--			new_gen = __folio_inc_gen(folio, old_gen, &gen_increased);
-+			new_gen = __folio_inc_gen(lruvec, folio, old_gen, &gen_increased);
- 			/*
- 			 * If gen_increased is false, this is a promotion. Put folios
- 			 * at the head of the promoted gen. Otherwise, put them at
-@@ -4245,8 +4354,7 @@ static void try_to_inc_min_seq(struct lruvec *lruvec, int swappiness)
- static bool inc_max_seq(struct lruvec *lruvec, unsigned long seq, int swappiness)
- {
- 	bool success;
--	int prev, next;
--	int type, zone;
-+	int type, next;
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
- restart:
- 	if (seq < READ_ONCE(lrugen->max_seq))
-@@ -4272,32 +4380,10 @@ static bool inc_max_seq(struct lruvec *lruvec, unsigned long seq, int swappiness
- 		goto restart;
- 	}
- 
--	/*
--	 * Update the active/inactive LRU sizes for compatibility. Both sides of
--	 * the current max_seq need to be covered, since max_seq+1 can overlap
--	 * with min_seq[LRU_GEN_ANON] if swapping is constrained. And if they do
--	 * overlap, cold/hot inversion happens.
--	 */
--	prev = lru_gen_from_seq(lrugen->max_seq - 1);
--	next = lru_gen_from_seq(lrugen->max_seq + 1);
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		for (zone = 0; zone < MAX_NR_ZONES; zone++) {
--			enum lru_list lru = type * LRU_INACTIVE_FILE;
--			long delta = atomic_long_read(&lrugen->nr_pages[prev][type][zone]) -
--				     atomic_long_read(&lrugen->nr_pages[next][type][zone]);
--
--			if (!delta)
--				continue;
--
--			__update_lru_size(lruvec, lru, zone, delta);
--			__update_lru_size(lruvec, lru + LRU_ACTIVE, zone, -delta);
--		}
--	}
--
- 	for (type = 0; type < ANON_AND_FILE; type++)
- 		reset_ctrl_pos(lruvec, type, false);
- 
-+	next = lru_gen_from_seq(lrugen->max_seq + 1);
- 	WRITE_ONCE(lrugen->timestamps[next], jiffies);
- 	/* make sure preceding modifications appear */
- 	smp_store_release(&lrugen->max_seq, lrugen->max_seq + 1);
-@@ -4815,7 +4901,6 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 				     int zone, int type)
- {
- 	struct lru_gen_folio *child_lrugen, *parent_lrugen;
--	enum lru_list lru = type * LRU_INACTIVE_FILE;
- 	int gen;
- 
- 	child_lrugen = &child_lruvec->lrugen;
-@@ -4828,7 +4913,6 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 	 */
- 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
- 		long nr_pages = atomic_long_read(&child_lrugen->nr_pages[gen][type][zone]);
--		int child_lru_active, parent_lru_active;
- 
- 		/* Assuming that child pages are colder than parent pages */
- 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
-@@ -4838,16 +4922,8 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 		if (!nr_pages)
- 			continue;
- 
--		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
--		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
--
- 		atomic_long_set(&child_lrugen->nr_pages[gen][type][zone], 0);
- 		atomic_long_add(nr_pages, &parent_lrugen->nr_pages[gen][type][zone]);
--
--		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
--			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
--			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
--		}
- 	}
- }
- 
-@@ -5257,7 +5333,7 @@ static int evict_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
- 		 * PG_active and refs are placement hints; cap refs to retain
- 		 * workingset history without carrying a high tier into the new gen.
- 		 */
--		folio_set_lru_refs(folio, min(folio_lru_refs(folio), LRU_REFS_WORKINGSET));
-+		__folio_set_lru_refs(folio, min(folio_lru_refs(folio), LRU_REFS_WORKINGSET));
- 	}
- 
- 	move_folios_to_lru(&list, scanned_seq, false);
-diff --git a/mm/workingset.c b/mm/workingset.c
-index eea711057c72..79cfaefad772 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -334,7 +334,7 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 			mod_lruvec_state(lruvec, WORKINGSET_ACTIVATE_BASE + type, delta);
+-		folio_clear_referenced(folio);
+-		folio_test_clear_young(folio);
+-		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++		madvise_cold_prep_folio(folio);
+ 		if (pageout) {
+ 			if (folio_isolate_lru(folio)) {
++				madvise_pageout_prep_folio(folio);
+ 				if (folio_test_unevictable(folio))
+ 					folio_putback_lru(folio);
+ 				else
+@@ -552,18 +582,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 			tlb_remove_tlb_entries(tlb, pte, nr, addr);
  		}
- 		/* Refault is also promotion, cap the refs like folio_inc_lru_refs */
--		folio_set_lru_refs(folio, min(refs, LRU_REFS_PROTECTED));
-+		__folio_set_lru_refs(folio, min(refs, LRU_REFS_PROTECTED));
- 	}
  
- 	if (lru_refs_is_workingset(refs))
+-		/*
+-		 * We are deactivating a folio for accelerating reclaiming.
+-		 * VM couldn't reclaim the folio unless we clear PG_young.
+-		 * As a side effect, it makes confuse idle-page tracking
+-		 * because they will miss recent referenced history.
+-		 */
+-		folio_clear_referenced(folio);
+-		folio_test_clear_young(folio);
+-		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++		madvise_cold_prep_folio(folio);
+ 		if (pageout) {
+ 			if (folio_isolate_lru(folio)) {
++				madvise_pageout_prep_folio(folio);
+ 				if (folio_test_unevictable(folio))
+ 					folio_putback_lru(folio);
+ 				else
 
 -- 
 2.56.1
