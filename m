@@ -1,56 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796745752;
-	b=BL7NIZ2ASuHEdJJk6pBSQ7jCJSDZzWOzIt6L3pEc1ohcfTyxhbMhz1sRvddGLuAdpjHQ
-	 WB+W3uwAcEMv5iibgOUUUgWGos7b+9a+3VLb61PwMapNf4haXQaBwUVgxKiSYIpYHEVCw
-	 BoYLJ5QmobUf/7ZPYn7TNu3vM+FKnkWIKlxc5tknORv+ShkqwX7cU4a8CLUikrP51of22
-	 eDmtThEnJSFg4NKtsDc2D5Er3bEYECfTZ2P1yQWRqeZJMIqUfJm/YiiQw76WDAQcQ65NW
-	 dn9dNWp+6bgiIlLkFOaijIK+0mLn2wm12ePDXNnwREHamgig5ehjVygfzfE2xJUG7QQ==
+	b=rj45kHmIo8Pp/fQyk7qe9FeCLiiGPFDMO8CRNvXqIknIkxBluoHfrDEF5M08nPkFehiE
+	 L0tHvA9rpHdN0xrXdlMOTc+KtFE/kUt1lfHayp+8smBIsO/314WLK44z0SLHeW6PM/ro+
+	 C4f0+tivtzEJRSNRFgkunllHBBAYxM1uF1QHMyvxx2pPi1uYhSzmt5/SF7BaJq7k3pgY5
+	 llwCz42Cfq4NbrxRwe94W0ssPdCwkUzzDh8TQWtRwyrMSXrtybAmkm2LfifRuFjg7ONJD
+	 iSIxFqeMnQkPadepcP6QqsowEW4CJL6A0nJMu1TpYOXz5MfQ2txcE+Mi2emMiiHuz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796745752;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=wyOT3XL47anVlrBAtgKcvlUjiA/sBQ7ygKa+F6cVvuI=;
-	b=QZrxMwcfdkUQaE9GUlxEhfhs1ihEO/GaLDVEQ/pxT9UUW0YsBY88qinEf41cYGNdA2Rc
-	 0lClKm5r7+Tp60zaFkVNa83H/Vs+gQi3zegayeWfksS3R0ul/LrkaW5fi1ZdW4hkb6S2D
-	 B7MKZS7DIiUGX2XGXSOCUJeEuPdB3r7MNxCKeYg2ODQ6xhUCUuLPSVC16qJ3qXylH3raZ
-	 eZtG27RtdFG3pf6wCddU3wVjWFONy7/Uv/KZMOOzMZvmkwfKsq0Op90nso5Duz7eUandC
-	 uJguQeKCgn/7ktMr6MsESu5vG1OPzLsLXzZCgTzP6v5v3y7s2DEuT5iVPTh0MuEM9RA==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
+	b=U5S9Mzx57R04opUWo6IuW/eUHqxc10qVEW9jQd8PefMFH4uGKTxzvKyfNDnYNVdyGCQq
+	 /OpgsHAGLIQ7VWFqk4uVNSfTHb3cQBE6kwevIYgVeluzl5VYh03ziRdDUoPjs7hOYKgi8
+	 1hvcoiHR/t2nNANevp1liaqfx4MhVNHUM3mwnNmx8F617OuLwPsljfoIWjyoSXs6G7n6C
+	 Kt4GOyUgK3DLGJmOqYPjFsWxYeHEH+iEB6x7jKIpD7sv0WsuAuCjEBO36hChfoIHv7TTT
+	 Uw6KMaNrjW5jzZ6Zw8y+uimtiW0mJeHMoE8V5xVeIafZFZYi4o07dT5mJxDeh4q/Evw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nqMeyIEt;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL6kxNwq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4138606BA97;
-	Tue,  8 Dec 2026 16:02:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4138606BA97
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA802606BABB;
+	Tue,  8 Dec 2026 16:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nqMeyIEt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=wy
-	OT3XL47anVlrBAtgKcvlUjiA/sBQ7ygKa+F6cVvuI=; b=nqMeyIEtr3y6mw1oR6
-	vMB7VfHZN1fnqxCAhwupu+8IlYY30PlmnknwGBi1nGDUja1v6s80SJ8pEdhmRTOn
-	a/Njr2HrQbNhhk9DmsKuNhSqRybipF/3l0spDFtEb8uY5EiBnfTEpEf4aAOXyxft
-	adOiEHeCHGJevOX9mE7N5YtSY=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3n4kGKhhrJQoiNg--.41785S2;
-	Wed, 09 Dec 2026 00:02:14 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] media: saa7134-go7007: fix hpi_context teardown UAF and HPI module pinning
-Date: Wed,  9 Dec 2026 00:02:11 +0800
-Message-ID: <20261208160213.2223176-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL6kxNwq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 167361F0092B;
+	Tue,  8 Dec 2026 16:02:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745751;
+	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HL6kxNwq9jkj1CEA1patnzq49osYdAv3KTBDvTiBHFWpm5YiTSybI7VpdlUK4BLKf
+	 OrDTcvAAw8HiL2goSzYEa+RyJUj8/yTGzYrRL8k+zJo89eVTj2CArRuwubJ+713iDb
+	 iamM4F+55PiBaC7G/fnWtuZI2kX4zvPYo04CrzCAkdxYWLQLUMkZIXx2SEsDLnORbN
+	 8lKurwfJj/t5s065+iF4w5x6EkuK7Ump7+g4Yfy8q/vk8Fm4m4jOsM2h+ipxoO6gaT
+	 0B+zQHEaGtoMU6toC6ESQRStsEEPxGXdx7JtPRHopgrQ7RuromfCvTxhznO4csUJxU
+	 vVT4nSXUfdslw==
+From: Leon Romanovsky <leon@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org
+Subject: [PATCH 18/19] Input: serio - use the compatibility driver attachment API
+Date: Tue,  8 Dec 2026 18:01:28 +0200
+Message-ID: <20261208-usb-fixes-v1-18-61674379a6f3@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,42 +91,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n4kGKhhrJQoiNg--.41785S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrZrWkZry8AF43ZrW5WFWruFg_yoW8JF1Dpa
-	y5GayFyrW5JrsFkan7Ww1I9a4rGws7J3y3ua4fZ3WfZFyrAa4UuF40vF1jkF9xWw1xJ3W0
-	qr4UZr17CF1jvw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jS1vsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gdsvGsYKgcFnwAA39
 
-This v2 series addresses the two issues flagged by sashiko-bot on v1:
+From: Leon Romanovsky <leonro@nvidia.com>
 
-- Patch 1 pins the HPI bridge driver module (go7007-usb or saa7134-go7007)
-  via __video_register_device() while /dev/videoN is open so that
-  go7007_remove() -> go->hpi_ops->release() cannot run in an already
-  unloaded module.
-- Patch 2 synchronizes the PCI IRQ before dma_unmap_page() in
-  saa7134_go7007_stream_stop() (with a saa->streaming guard against
-  latched shared IRQ reports) and clears dev->empress_dev + synchronizes
-  the PCI IRQ before vb2_video_unregister_device() in
-  saa7134_go7007_fini(), then defers freeing saa and its DMA pages to
-  go7007_hpi_ops.release.
+Manual serio binding holds serio_mutex, but generic sysfs probing does
+not take that mutex. The two paths can race while updating driver state
+or cleaning up a failed probe.
 
-v1: https://lore.kernel.org/r/20261208151148.2158506-1-zihengw03@163.com
+Use device_driver_attach_unrestricted() after the port ID check to
+centralize binding and cleanup. Acquire the device lock with
+device_trylock() to exclude generic probing, returning -EBUSY instead of
+waiting while holding serio_mutex. Map legacy -1 connect failures to
+-ENODEV in the probe callback so they are not reported as -EPERM, while
+preserving errors returned by the attachment helper.
 
-Ziheng Wei (2):
-  media: go7007: pin HPI driver module while video device is open
-  media: saa7134-go7007: defer freeing hpi_context until v4l2_dev
-    release
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+---
+ drivers/input/serio/serio.c | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
- drivers/media/pci/saa7134/saa7134-go7007.c | 40 +++++++++++++++++-----
- drivers/media/usb/go7007/go7007-priv.h     |  1 +
- drivers/media/usb/go7007/go7007-usb.c      |  2 ++
- drivers/media/usb/go7007/go7007-v4l2.c     |  3 +-
- 4 files changed, 36 insertions(+), 10 deletions(-)
+diff --git a/drivers/input/serio/serio.c b/drivers/input/serio/serio.c
+index 54dd26249b02..f239217d7de4 100644
+--- a/drivers/input/serio/serio.c
++++ b/drivers/input/serio/serio.c
+@@ -83,26 +83,15 @@ static int serio_bind_driver(struct serio *serio, struct serio_driver *drv)
+ {
+ 	int error;
+ 
+-	if (serio_match_port(drv->id_table, serio)) {
++	if (!serio_match_port(drv->id_table, serio))
++		return 0;
+ 
+-		serio->dev.driver = &drv->driver;
+-		if (serio_connect_driver(serio, drv)) {
+-			serio->dev.driver = NULL;
+-			return -ENODEV;
+-		}
++	if (!device_trylock(&serio->dev))
++		return -EBUSY;
+ 
+-		error = device_bind_driver(&serio->dev);
+-		if (error) {
+-			dev_warn(&serio->dev,
+-				 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
+-				 serio->phys, serio->name,
+-				 drv->description, error);
+-			serio_disconnect_driver(serio);
+-			serio->dev.driver = NULL;
+-			return error;
+-		}
+-	}
+-	return 0;
++	error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
++	device_unlock(&serio->dev);
++	return error;
+ }
+ 
+ static void serio_find_driver(struct serio *serio)
+@@ -744,8 +733,10 @@ static int serio_driver_probe(struct device *dev)
+ {
+ 	struct serio *serio = to_serio_port(dev);
+ 	struct serio_driver *drv = to_serio_driver(dev->driver);
++	int error;
+ 
+-	return serio_connect_driver(serio, drv);
++	error = serio_connect_driver(serio, drv);
++	return error == -1 ? -ENODEV : error;
+ }
+ 
+ static void serio_driver_remove(struct device *dev)
 
-
-base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
 -- 
-2.43.0
+2.56.1
 
