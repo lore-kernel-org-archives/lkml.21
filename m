@@ -1,60 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765635;
-	b=4X/Kh5gYtYTz7920IBB3vTYWzH+l4WTMMEbw3qj84PPyTJ45iIC+waVCtGANbuFyImVp
-	 BNqY/edzTY1MMbmAxoIgkcyVkDYpnh69G+3cmhC9/bBzNqhePK+Pv8wbmAgovJxkwtJEK
-	 aAsMsKDe2My1JSYZa0Cst4FOAEpDOTplpOPWjWJ1VgtuIT4cQAKxJWpFFy20DxEeiq0ia
-	 T+5UYoWKVsrbmuCCgR8wfsG1nU1AlzGBya6P/URWOpor5jh/4anPw/s6r1zJ+nyzB/seZ
-	 nyDbf/4joimtZFKoultM9xEeWoC2nQ36aJYKPD2jAbYQ34KQ8A/HoRmqE2CbEQXZ8Sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765635;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Level;
-	bh=Q6SnLT3KNWAt+cGuD+IKYKeTdFXgyy2IVYZNX8Z0tQk=;
-	b=mSnw7Eur0nIM+Ovn+9g5G9U2LO2vkwf2cDE0PDYDhcDEVD9wIaaRYZZOh+j9dTjTnVKm
-	 vl0qIH5QOXZavKupQLDw0w8Qd1WDGt8jUa+FaY3NwLG/0KoGQ7enooykywYNyzaRwA3Lb
-	 Wr7St5/A0mA0esJJCIR/L0ofupESqpM61+C3A7v2lMT4oD5L0re8VtrKC8X0LXxJulPLf
-	 JVQY+gpRNEC+dzPdHW7cutLJHeLnd80GNOnmSEaVNZqkyeGhdXAWE8dp+RMYMNzwZb4mA
-	 qhFilqvUrLxItZjAgUyVdZzrFzruQSt6bbgIZ5veZl0ls1hDtQ58G4n/bLOfVc4rwqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a1.net;
-	spf=pass smtp.mailfrom=a1.net;
-	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b="OS/U8huO";
-	arc=none smtp.remote-ip=80.75.33.5
-Received: from smtpout05.a1.net (smtpout05.a1.net [80.75.33.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796765641;
+	b=UfdTXvuo+HQNEbA1IVw8aorH47pfESOHKj5pZ36ruDRn+LzxCAmZii55lVPDgsx2BtIk
+	 gpprhAYbNMduCLhlkh+OMR58ZMSF+g/Vg9Q3YnAnzf74sRmujZZbgqDIep53+VmaoXiVA
+	 QCvXgElAcslLqrM1Sa3YMn+m7Q2T5WXloi6xd+//UuItDPxQ+6VW83rBBivM1rnhsAamN
+	 Ao5kVNq0rzdrGh+5iZ1egSyWb7sa05UPzwRE8AqiuKztwfXZSfB8StyqPTrWEDFMqwJwj
+	 RkFCQTUeukv2tUjACA48KAnHVmKhwYl5GPZbVUxfmyMnQZ90xWUVHrVrKZh8zqNiPNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765641;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:X-CLAM-Verdict:X-CLAM-Score:X-CLAM-Description:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7Jy5EgONWjzLtDL1MWb20jxjA/TxVlkf5njiR7QIHn8=;
+	b=4BA6/9lv5/PhAGraUiL4X7mlDLnnIbHrn2R84S2RDNFA3+apnKIKgGENYWZnTuH+8OvA
+	 VG1M8sKFk2qBai30cjxAJ0HZiKcQqNYoWK7Kuu6czeG5DbOercEB82e8uNeuEEKCN3E0O
+	 CRtiApD3lxmQ3WNE/DAIMnkw5LLUiYWPs68tLEBa6P+izETXC7yHOY57HXA7UZxDJsy6B
+	 fQBvVw6YD1BZYGZCxsv8yLkkv/FeP0COTvSDnQpbVEKzZPHtIyo155qGZtF2Vv1vgUWYY
+	 xzsfbbjXB3lV0sfq7G+anSkOx08YJFZCp0iuK2uDS2tCD4By71kfgoikxYqXZLtzy9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=philips.com;
+	spf=pass smtp.mailfrom=bbl.ms.philips.com;
+	dkim=pass header.d=philips.com header.i=@philips.com header.a=rsa-sha256 header.s=selector1 header.b=HnNst8CH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.59
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010059.outbound.protection.outlook.com [52.101.84.59])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 942E1606A32F;
-	Tue,  8 Dec 2026 21:33:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 942E1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=a1.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a1.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E1B606A335
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:33:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E1B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=philips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bbl.ms.philips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=OS/U8huO
-Received: from [192.168.0.2] (unknown [100.70.237.21])
-	by smtpout05.a1.net (Postfix) with ESMTPA id 4jkXK26VS3zGrqnn;
-	Tue,  8 Dec 2026 22:33:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a1.net; s=resmail1;
-	t=1796765623;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Q6SnLT3KNWAt+cGuD+IKYKeTdFXgyy2IVYZNX8Z0tQk=;
-	b=OS/U8huOrSqYOKJiZVKG+rFnPeA9z7NZGjMfyTVN2IA/6kfT5VTL249whhtDahMbCSB+/I
-	r9pnN0QBMX1hOUsDxRTC3zqpJUJB6u98TXE9uytdV13uUHRTCzCx3uOpBO5tzfFZHfvkBj
-	duDVqN3b+iQOWMGvZYNp1unY6Reg/wT5jRj3jhWQcU4TdybaYp7El33XDa8+8IkfWsB34V
-	euUOKm8JxEVJk1cxmJI4igAZJkhh7oJGArYZTlMSHNkuJRbcYgqu62xY1unmE3vBwNPOpO
-	MKT1OydUuSvQ7kLvL/rx1lamSYoxjo7Oe+/VENvc3fgv9pndoNJm2sPzo+SqVKCv06Ba7Q
-	prFfnPVrI5XshxDa16quAJmiGjAexVlXpa/xxCaMibYR54cE6PNGHx9524+1kpNz5k9WRC
-	OgSPCJXDixAeCx7etTlfv09qFTxJ1T2RBikWj1aaP1NRWn+yTVgwTdgaigOqnSMoYyel8T
-	rv2sAtje96rdVKzT14J9FoWhtWe0X5S6YAu0GjtRv4PjFtc0TkH4kee/OdUaSe3MnRzqU7
-	vr55fXjwmc2bw8QUGIAs47hJaCE6ooiMlaV31xFjb1fAMMu4yPDJQK4nR2C8mUI3Iyildf
-	pQ92CJgBX6War0kTR/gyZ0HXQg/il7G+PkFlPv1+daw3YMK6yoGU8=
-Message-ID: <40ab03d8-ed22-4518-b9a7-c372c248d48b@a1.net>
-Date: Tue, 8 Dec 2026 22:33:24 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=philips.com header.i=@philips.com header.a=rsa-sha256 header.s=selector1 header.b=HnNst8CH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mVUAOpCQbSmpRxjTIujY42VITshlXt/KZZXWY0fU+VnSkoBgyil6k6YxLzwnFp0Potl+y5PEqZGmhv4wHTH7rfWcr83bE9IS1bIruAuJTnyR+N0r+G/aZ5vkX3lirKTDibHAXh/X2BP/rIPm/8MVdTYj2fOZTtL21uQhjyhtSc7+JiD2MEZBcSnJ0TaEvexEcTUIJTBxYCw4NgwMNnUghp66V3ISQpjf9kC+6s1EjL6zKXZaiIqfmVs7dVw1mJdngcQzRXeSEeSCr7Dqt+GORlRXqEyLpAZ4d42M4u1fiHnCdtT8NiKmS0eb3vd13l6IUtjNAvqph96On7H0oToJ8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7Jy5EgONWjzLtDL1MWb20jxjA/TxVlkf5njiR7QIHn8=;
+ b=BCbW/vLoIle8atgwnfGBoM9+kqS3+J+FbD3xm4J/mIoM/azihSMIp0uHgnGsCOgcNZcf0iYOzLT0mIbq4iTKhYXsIycODkFAuZRaSl68DbETRIhVfiHtFhEuKQ5h5gcTB5mOubyQ95QThlhFT1/FyJHI953y9o7JQrFcyFlE1mSPE55M9IEHRHKNMTvr9vppu+WUwnbNhnOiefob9oRKriqGe++XzrX9TNSSjNbQ5IYrMjXfSuyGcyLR2seWRTBh9Bm8hIm7blpchpJ/yceoPtU6OsmiCoIxGC/eD5UjPaoIhrkX5EF5IMHBbrZ6A9D99iONYgPdH5utuu4fRrSG+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 3.248.88.141) smtp.rcpttodomain=vger.kernel.org
+ smtp.mailfrom=bbl.ms.philips.com; dmarc=pass (p=reject sp=reject pct=100)
+ action=none header.from=philips.com; dkim=none (message not signed); arc=none
+ (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=philips.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7Jy5EgONWjzLtDL1MWb20jxjA/TxVlkf5njiR7QIHn8=;
+ b=HnNst8CHPn19nOZrjiA/nON8Zshg+TfhCBO3BfrPaewq8zHgFIsoOsSkhjahhs6D9xUSGAlc3dxJfnazwT1la34S+H3AeNeHRyZYNQnsFlcFWaKlLy1geEzWU8X9PXXVi1Nw3RpfV6aeaXUMuLyB4jo7yZxSgnsXSMsBnYSv0yo=
+Received: from CPCP307CA0004.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::17) by
+ VI1PR10MB3599.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:140::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 21:33:55 +0000
+Received: from CPH1EPF00000520.eurprd04.prod.outlook.com
+ (2603:10a6:380:0:cafe::10) by CPCP307CA0004.outlook.office365.com
+ (2603:10a6:380::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 21:33:55 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 3.248.88.141) smtp.mailfrom=bbl.ms.philips.com; dkim=none (message not
+ signed) header.d=none;dmarc=pass action=none header.from=philips.com;
+Received-SPF: Pass (protection.outlook.com: domain of bbl.ms.philips.com
+ designates 3.248.88.141 as permitted sender) receiver=protection.outlook.com;
+ client-ip=3.248.88.141; helo=ext-eur1.smtp.philips.com; pr=C
+Received: from ext-eur1.smtp.philips.com (3.248.88.141) by
+ CPH1EPF00000520.mail.protection.outlook.com (10.167.241.235) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 21:33:54 +0000
+Received: from smtprelay-eur1.philips.com ([130.138.84.184])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 256/256 bits)
+	(Client did not present a certificate)
+	by ext-eur1.smtp.philips.com with ESMTPS
+	id aoGKx8rk0f0UDb2osx6W9W; Tue, 08 Dec 2026 22:33:54 +0100
+Received: from mail.bbl.ms.philips.com ([130.143.87.230])
+	by smtprelay-eur1.philips.com with ESMTP
+	id b2osxpDuCbtn9b2osxioeK; Tue, 08 Dec 2026 22:33:54 +0100
+X-CLAM-Verdict: legit
+X-CLAM-Score: ??
+X-CLAM-Description: ??
+Received: from bbl2xvg1.bbl.ms.philips.com (bbl2xvg1.bbl.ms.philips.com [130.143.220.100])
+	by mail.bbl.ms.philips.com (Postfix) with ESMTP id 5473B1800B5;
+	Tue,  8 Dec 2026 22:33:54 +0100 (CET)
+Received: by bbl2xvg1.bbl.ms.philips.com (Postfix, from userid 2884)
+	id 4D5A2FE0207; Tue,  8 Dec 2026 22:33:54 +0100 (CET)
+From: Vishal Gupta <vishal.gupta_1@philips.com>
+To: linux-wireless@vger.kernel.org,
+	jeff.chen_1@nxp.com
+Cc: francesco@dolcini.it,
+	johannes@sipsolutions.net,
+	kees+treewide@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vishal Gupta <vishal.gupta_1@philips.com>
+Subject: [PATCH 1/1] wifi: nxpwifi: fix use-after-free when saving current beacon fails
+Date: Tue,  8 Dec 2026 22:33:51 +0100
+Message-ID: <20261208213351.3620596-1-vishal.gupta_1@philips.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,322 +122,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/08] viafb: fix broken depth selection
-To: Helge Deller <deller@gmx.de>, FlorianSchandinat@gmx.de,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
-References: <ee9fe3dd-623f-44ac-be13-4eebf811bf5a@a1.net>
- <79289c23-42cd-4e7f-bbca-fb514602d694@gmx.de>
-Content-Language: en-US
-From: Johann Klammer <klammerj@a1.net>
-In-Reply-To: <79289c23-42cd-4e7f-bbca-fb514602d694@gmx.de>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Level: **
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CPH1EPF00000520:EE_|VI1PR10MB3599:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 0831a0ab-5343-493e-f4f7-08df5572f5d0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|56012099006|18002099003|10067099003|261026140227099003|261026130827099003|261026135527099003|261102123227099003|261028144727099003|261022115727099003|261022075727099003|261021130227099003|261022105027099003|261009223027099003|261021135927099003|261021121427099003|261021123027099003|261021133027099003|261022113327099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	aZYHvVgINZFBp63vDywPfg21wU+maf4WQv+6pOBVDpAhC+PXZRk12wCZO5JcDcpYNGMO9sqOW/dB5/KxTcCS+OGJNUEZFxNRrMEF9//E5Ie6roQvgV/dXkhF1G41eM+AVwr33v3ouo83+8Lx4BY1pM3FZdxHdzWfVnoOlyuobGg61YhFytm2tkaiW9MyACURZRwcg/544XtBt3lA6qlXgyT3fIoDAYQTZ+9oRN+wa6DPvnRFZ3HwFWQjAUIgGkV9+CoVSIQM9tXZfKJT0JUW3H6c0uFwt1aPAi3rwdsMTvcYSqXTfui9hSzWvri64S8kN0Lst6JDPVo7et3ElKm8kcffJN2sPFi1/esKwRs4aLa5fF3KEUKkrFC2ndKcJyYbVrNt67mzF99siY3XeU6TUYek5Ki1K6G4V79LBbWj9UTf1idE7PG3oHRhtQHFamt82NnE5d3C1HFAPVX4KjDYAtrufkp8o8FYy2vFLJSqaL3lzHFSQw7zaSnATItsMXbHzPXAvThQ+1Y1CJG08v2wRcWAvWQceUTqGWvRTPOY2G9m8HmZYn6s2wFQ8YvNzN6kxCPNXKqj9oIzw74B+6UGBDgJKlbSPROkIxuL43j4g1EJLJ3xeiAyzZMtH2eQ1vEcTeWqIfd+3qlXYe4seoxvlqxwf/MtNCWxWAWQo16nDgPWWnsQ2LM4B1eI4rWevwQGXoFIez5GJH3iPes6u40GPw==
+X-Forefront-Antispam-Report:
+	CIP:3.248.88.141;CTRY:IE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ext-eur1.smtp.philips.com;PTR:ext-eur1.smtp.philips.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(56012099006)(18002099003)(10067099003)(261026140227099003)(261026130827099003)(261026135527099003)(261102123227099003)(261028144727099003)(261022115727099003)(261022075727099003)(261021130227099003)(261022105027099003)(261009223027099003)(261021135927099003)(261021121427099003)(261021123027099003)(261021133027099003)(261022113327099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	GWsfG4mq4MG7NtahxBBUyQZQ97zpDJWLksya4cRdMoJLZRzX1eyhYm1vvtnygcM6r9GcBuXD2yotc2SXi5SnVJ3u4MGLEp7n+61jJRCqN37N6DTfqvNRt5/u+7J6WI8vXWeySQspIpd7D+/e+P8CGpTW4PQakU8oBCneWfihXFwtmoIRwPGlUIDNlQGfll++0H5GdrWYS9mBOFmR6QdJzT6MKOHL63yoy64uYsdeVzn8N6MitCyWXrCkHRb3CNtN+I5UEouM8S+iSWiBBkzN7r4BhlElsFbgGGNkjFy8tITFUji+M/JwQFQ1aaT3KIXqe8LRrstA/A4lUXegMu3iSGGa3RV5zY5RoVx2GU6LG0TuSzdsEC86OxESuqCsubHk9Ue3i/XzH+7lKo8zYVQxtB97Dd3wuXzI1AYNoP0z0wE04+E4bf137nPPe4IOoL5e
+X-OriginatorOrg: philips.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 21:33:54.7660
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0831a0ab-5343-493e-f4f7-08df5572f5d0
+X-MS-Exchange-CrossTenant-Id: 1a407a2d-7675-4d17-8692-b3ac285306e4
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1a407a2d-7675-4d17-8692-b3ac285306e4;Ip=[3.248.88.141];Helo=[ext-eur1.smtp.philips.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CPH1EPF00000520.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR10MB3599
 
-On 12/7/26 15:47, Helge Deller wrote:
-> On 12/5/26 23:22, Johann Klammer wrote:
->> Motivation: get X/fbdev working
->> BUG: x.org's fbdev won't switch modes successfully,
->> due to a broken depth selection logic using fb_get_color_depth().
->> This replaces it with a saner one.
->>
->> Signed-off-by: Johann Klammer <klammerj@a1.net>
->> ---
->> diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c
->> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c    2026-12-05 21:06:25.716339069 +0100
->> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c    2026-12-05 21:23:05.684366305 +0100
->> @@ -182,10 +182,17 @@ static inline int get_var_refresh(struct
->>       return PICOS2KHZ(var->pixclock) * 1000 / (htotal * vtotal);
->>   }
->>   +static int viafb_pixbits(struct fb_var_screeninfo *var)
->> +{
->> +    return var->red.length +
->> +    var->green.length +
->> +    var->blue.length;
->> +}
->> +
->>   static int viafb_check_var(struct fb_var_screeninfo *var,
->>       struct fb_info *info)
->>   {
->> -    int depth, refresh;
->> +    int depth, refresh, pixfmt;
->>       struct viafb_par *ppar = info->par;
->>       u32 line;
->>   @@ -205,25 +212,31 @@ static int viafb_check_var(struct fb_var
->>           return -EINVAL;
->>       }
->>   -    depth = fb_get_color_depth(var, &info->fix);
->> -    if (!depth)
->> -        depth = var->bits_per_pixel;
->> +    depth = var->bits_per_pixel;
-> 
-> was fb_get_color_depth() really wrong? Why?
-> 
-> Below are more space cleanups needed.
-> 
-here's some of the artifacts left over from a debugging session.
+nxpwifi_update_curr_bss_params() copies the freshly built BSS descriptor
+into priv->curr_bss_params.bss_descriptor and then calls
+nxpwifi_save_curr_bcn() to move the beacon IEs into priv->curr_bcn_buf.
+The descriptor's beacon_buf and its bcn_*_ie/oper_mode pointers still
+reference the temporary buffer allocated by nxpwifi_fill_new_bss_desc(),
+which the caller frees right after.
 
+If the kmalloc() in nxpwifi_save_curr_bcn() fails, the function returns
+before repointing beacon_buf and the IE pointers, so the current BSS
+descriptor is left pointing at memory that is then freed. Later users of
+those pointers read freed memory. The same happens for the call from
+nxpwifi_ret_802_11_associate(), whose attempted_bss_desc beacon buffer is
+freed by the caller once the synchronous association command returns.
 
-these are all from an 
-'X -query <host>'
+On allocation failure, clear beacon_buf, beacon_buf_size and every IE
+pointer in the current BSS descriptor, reset curr_bcn_size, and return
+-ENOMEM. Make nxpwifi_save_curr_bcn() return int and propagate the error
+from nxpwifi_update_curr_bss_params().
 
+Signed-off-by: Vishal Gupta <vishal.gupta_1@philips.com>
+---
+ drivers/net/wireless/nxp/nxpwifi/main.h |  2 +-
+ drivers/net/wireless/nxp/nxpwifi/scan.c | 32 +++++++++++++++++++++----
+ 2 files changed, 28 insertions(+), 6 deletions(-)
 
-the logfile
----------------------------------------------------------------------------------
-
-[ 40915.094] 
-X.Org X Server 1.21.1.24
-X Protocol Version 11, Revision 0
-[ 40915.134] Current Operating System: Linux fiona 7.3.0-gentooEDENsmall #39 PREEMPT Fri Dec  4 08:57:47 CET 2026 i686
-[ 40915.134] Kernel command line: root=/dev/nfs longhaul.enable=1 video="viafb:viafb_bpp=8,viafb_mode=800x600,viafb_refresh=75" ip=dhcp rw BOOT_IMAGE=vmlinuz-7.3.0-gentooEDENsmall 
-[ 40915.163]  
-[ 40915.177] Current version of pixman: 0.46.4
-[ 40915.204] 	Before reporting problems, check http://wiki.x.org
-	to make sure that you have the latest version.
-[ 40915.204] Markers: (--) probed, (**) from config file, (==) default setting,
-	(++) from command line, (!!) notice, (II) informational,
-	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
-[ 40915.265] (++) Log file: "./Xorg-test.log", Time: Fri Dec  4 20:24:37 2026
-[ 40915.286] (==) Using config file: "/etc/X11/xorg.conf"
-[ 40915.300] (==) Using system config directory "/usr/share/X11/xorg.conf.d"
-[ 40915.306] (==) ServerLayout "X.org Configured"
-[ 40915.306] (**) |-->Screen "Screen0" (0)
-[ 40915.307] (**) |   |-->Monitor "Monitor0"
-[ 40915.311] (**) |   |-->Device "Card0"
-[ 40915.312] (**) |-->Input Device "Mouse0"
-[ 40915.312] (**) |-->Input Device "Keyboard0"
-[ 40915.313] (**) Allowing byte-swapped clients
-[ 40915.313] (==) Automatically adding devices
-[ 40915.314] (==) Automatically enabling devices
-[ 40915.314] (==) Automatically adding GPU devices
-[ 40915.314] (==) Automatically binding GPU devices
-[ 40915.315] (==) Max clients allowed: 256, resource mask: 0x1fffff
-[ 40915.318] (WW) The directory "/usr/share/fonts/TTF" does not exist.
-[ 40915.318] 	Entry deleted from font path.
-[ 40915.319] (WW) The directory "/usr/share/fonts/OTF" does not exist.
-[ 40915.319] 	Entry deleted from font path.
-[ 40915.320] (WW) The directory "/usr/share/fonts/Type1" does not exist.
-[ 40915.320] 	Entry deleted from font path.
-[ 40915.321] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/100dpi".
-[ 40915.322] 	Entry deleted from font path.
-[ 40915.322] 	(Run 'mkfontdir' on "/usr/share/fonts/100dpi").
-[ 40915.323] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/75dpi".
-[ 40915.324] 	Entry deleted from font path.
-[ 40915.324] 	(Run 'mkfontdir' on "/usr/share/fonts/75dpi").
-[ 40915.325] (WW) The directory "/usr/share/fonts/TTF" does not exist.
-[ 40915.325] 	Entry deleted from font path.
-[ 40915.326] (WW) The directory "/usr/share/fonts/OTF" does not exist.
-[ 40915.326] 	Entry deleted from font path.
-[ 40915.327] (WW) The directory "/usr/share/fonts/Type1" does not exist.
-[ 40915.327] 	Entry deleted from font path.
-[ 40915.328] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/100dpi".
-[ 40915.328] 	Entry deleted from font path.
-[ 40915.328] 	(Run 'mkfontdir' on "/usr/share/fonts/100dpi").
-[ 40915.329] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/75dpi".
-[ 40915.329] 	Entry deleted from font path.
-[ 40915.330] 	(Run 'mkfontdir' on "/usr/share/fonts/75dpi").
-[ 40915.330] (**) FontPath set to:
-	/usr/share/fonts/misc,
-	/usr/share/fonts/misc
-[ 40915.331] (**) ModulePath set to "/usr/lib/xorg/modules"
-[ 40915.331] (WW) Hotplugging is on, devices using drivers 'kbd', 'mouse' or 'vmmouse' will be disabled.
-[ 40915.331] (WW) Disabling Mouse0
-[ 40915.332] (WW) Disabling Keyboard0
-[ 40915.332] (II) Module ABI versions:
-[ 40915.332] 	X.Org ANSI C Emulation: 0.4
-[ 40915.333] 	X.Org Video Driver: 25.2
-[ 40915.333] 	X.Org XInput driver : 24.4
-[ 40915.334] 	X.Org Server Extension : 10.0
-[ 40915.346] (--) using VT number 7
-
-[ 40915.347] (II) systemd-logind: logind integration requires -keeptty and -keeptty was not provided, disabling logind integration
-[ 40915.386] (--) PCI:*(1@0:0:0) 1106:3122:1106:3122 rev 3, Mem @ 0xe4000000/67108864, 0xe8000000/16777216, BIOS @ 0x????????/131072
-[ 40915.387] (II) "glx" will be loaded. This was enabled by default and also specified in the config file.
-[ 40915.388] (II) LoadModule: "glx"
-[ 40915.396] (II) Loading /usr/lib/xorg/modules/extensions/libglx.so
-[ 40915.428] (II) Module glx: vendor="X.Org Foundation"
-[ 40915.428] 	compiled for 1.21.1.24, module version = 1.0.0
-[ 40915.429] 	ABI class: X.Org Server Extension, version 10.0
-[ 40915.430] (II) LoadModule: "fbdev"
-[ 40915.433] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
-[ 40915.436] (II) Module fbdev: vendor="X.Org Foundation"
-[ 40915.437] 	compiled for 1.21.1.24, module version = 0.5.1
-[ 40915.437] 	Module class: X.Org Video Driver
-[ 40915.438] 	ABI class: X.Org Video Driver, version 25.2
-[ 40915.438] (II) FBDEV: driver for framebuffer: fbdev
-[ 40915.478] (II) Loading sub module "fbdevhw"
-[ 40915.481] (II) LoadModule: "fbdevhw"
-[ 40915.498] (II) Loading /usr/lib/xorg/modules/libfbdevhw.so
-[ 40915.501] (II) Module fbdevhw: vendor="X.Org Foundation"
-[ 40915.501] 	compiled for 1.21.1.24, module version = 0.0.2
-[ 40915.502] 	ABI class: X.Org Video Driver, version 25.2
-[ 40915.504] (**) FBDEV(0): claimed PCI slot 1@0:0:0
-[ 40915.504] (II) FBDEV(0): using default device
-[ 40915.507] (II) FBDEV(0): Console is 8bpp, defaulting to 32bpp
-[ 40915.507] (==) FBDEV(0): Depth 24, (==) framebuffer bpp 32
-[ 40915.508] (==) FBDEV(0): RGB weight 888
-[ 40915.508] (==) FBDEV(0): Default visual is TrueColor
-[ 40915.508] (==) FBDEV(0): Using gamma correction (1.0, 1.0, 1.0)
-[ 40915.509] (II) FBDEV(0): hardware: Via (video memory: 65272kB)
-[ 40915.509] (II) FBDEV(0): checking modes against framebuffer device...
-[ 40915.510] (II) FBDEV(0): 	mode "1920x1080-current" test failed
-[ 40915.510] (II) FBDEV(0): 	mode "1920x1080-current" not found
-[ 40915.511] (II) FBDEV(0): checking modes against monitor...
-[ 40915.511] (II) FBDEV(0): Virtual size is 800x600 (pitch 800)
-[ 40915.512] (**) FBDEV(0):  Built-in mode "current": 49.5 MHz, 46.9 kHz, 75.0 Hz
-[ 40915.512] (II) FBDEV(0): Modeline "current"x0.0   49.50  800 816 896 1056  600 601 604 625 +hsync +vsync -csync (46.9 kHz b)
-[ 40915.512] (==) FBDEV(0): DPI set to (96, 96)
-[ 40915.513] (II) Loading sub module "fb"
-[ 40915.513] (II) LoadModule: "fb"
-[ 40915.514] (II) Module "fb" already built-in
-[ 40915.514] (**) FBDEV(0): using shadow framebuffer
-[ 40915.515] (II) Loading sub module "shadow"
-[ 40915.515] (II) LoadModule: "shadow"
-[ 40915.523] (II) Loading /usr/lib/xorg/modules/libshadow.so
-[ 40915.526] (II) Module shadow: vendor="X.Org Foundation"
-[ 40915.526] 	compiled for 1.21.1.24, module version = 1.1.0
-[ 40915.527] 	ABI class: X.Org ANSI C Emulation, version 0.4
-[ 40915.533] (EE) FBDEV(0): FBIOPUT_VSCREENINFO succeeded but modified mode
-[ 40915.533] (EE) FBDEV(0): mode initialization failed
-[ 40915.534] (EE) 
-Fatal server error:
-[ 40915.537] (EE) AddScreen/ScreenInit failed for driver 0
-[ 40915.545] (EE) 
-[ 40915.554] (EE) 
-Please consult the The X.Org Foundation support 
-	 at http://wiki.x.org
- for help. 
-[ 40915.561] (EE) Please also check the log file at "./Xorg-test.log" for additional information.
-[ 40915.562] (EE) 
-[ 40915.695] (EE) Server terminated with error (1). Closing log file.
----------------------------------------------------------------------------------
-
-an strace of the process
----------------------------------------------------------------------------------
-
-916   ioctl(9</dev/tty0<char 4:0>>, VT_OPENQRY, 0x717f44) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VBG_IOCTL_VMMDEV_REQUEST_BIG or VT_GETSTATE, 0xbfa2abf6) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VT_ACTIVATE, 0x7) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VT_WAITACTIVE, 0x7) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VT_GETMODE, 0xbfa2abfc) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VT_SETMODE, 0xbfa2abfc) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, KDSETMODE, KD_GRAPHICS) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, TCGETS2, {c_iflag=ICRNL|IXON|IUTF8, c_oflag=NL0|CR0|TAB0|BS0|VT0|FF0|OPOST|ONLCR, c_cflag=B38400|CS8|CREAD|HUPCL, c_lflag=ISIG|ICANON|ECHO|ECHOE|ECHOK|IEXTEN|ECHOCTL|ECHOKE, c_line=N_TTY, c_cc=[[VINTR]=0x3, [VQUIT]=0x1c, [VERASE]=0x7f, [VKILL]=0x15, [VEOF]=0x4, [VTIME]=0, [VMIN]=0x1, [VSWTC]=0, [VSTART]=0x11, [VSTOP]=0x13, [VSUSP]=0x1a, [VEOL]=0, [VREPRINT]=0x12, [VDISCARD]=0xf, [VWERASE]=0x17, [VLNEXT]=0x16, [VEOL2]=0, [17]=0, [18]=0], c_ispeed=38400, c_ospeed=38400}) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, KDGKBMODE, [K_UNICODE]) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, KDSKBMODE, K_OFF) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, TCSETS2, {c_iflag=IGNBRK|IGNPAR, c_oflag=NL0|CR0|TAB0|BS0|VT0|FF0|, c_cflag=B9600|CS8|CREAD, c_lflag=, c_line=N_TTY, c_cc=[[VINTR]=0x3, [VQUIT]=0x1c, [VERASE]=0x7f, [VKILL]=0x15, [VEOF]=0x4, [VTIME]=0, [VMIN]=0x1, [VSWTC]=0, [VSTART]=0x11, [VSTOP]=0x13, [VSUSP]=0x1a, [VEOL]=0, [VREPRINT]=0x12, [VDISCARD]=0xf, [VWERASE]=0x17, [VLNEXT]=0x16, [VEOL2]=0, [17]=0, [18]=0], c_ispeed=9600, c_ospeed=9600}) = 0
-916   ioctl(11</dev/fb0<char 29:0>>, FBIOGET_FSCREENINFO, 0xbfa2a9f8) = 0
-916   ioctl(12</dev/fb0<char 29:0>>, FBIOGET_FSCREENINFO, 0xbfa2aa58) = 0
-916   ioctl(12</dev/fb0<char 29:0>>, FBIOGET_FSCREENINFO, 0x207814c) = 0
-916   ioctl(12</dev/fb0<char 29:0>>, FBIOGET_VSCREENINFO, 0x2078190) = 0
-916   ioctl(12</dev/fb0<char 29:0>>, FBIOPUT_VSCREENINFO, 0xbfa2ab0c) = 0
-916   ioctl(12</dev/fb0<char 29:0>>, FBIOGET_VSCREENINFO, 0x2078230) = 0
-916   ioctl(12</dev/fb0<char 29:0>>, FBIOPUT_VSCREENINFO, 0xbfa2aadc) = 0
-916   ioctl(12</dev/fb0<char 29:0>>, FBIOPUT_VSCREENINFO, 0x2078230) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, KDSETMODE, KD_TEXT) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, KDSKBMODE, K_UNICODE) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, TCSETS2, {c_iflag=ICRNL|IXON|IUTF8, c_oflag=NL0|CR0|TAB0|BS0|VT0|FF0|OPOST|ONLCR, c_cflag=B38400|CS8|CREAD|HUPCL, c_lflag=ISIG|ICANON|ECHO|ECHOE|ECHOK|IEXTEN|ECHOCTL|ECHOKE, c_line=N_TTY, c_cc=[[VINTR]=0x3, [VQUIT]=0x1c, [VERASE]=0x7f, [VKILL]=0x15, [VEOF]=0x4, [VTIME]=0, [VMIN]=0x1, [VSWTC]=0, [VSTART]=0x11, [VSTOP]=0x13, [VSUSP]=0x1a, [VEOL]=0, [VREPRINT]=0x12, [VDISCARD]=0xf, [VWERASE]=0x17, [VLNEXT]=0x16, [VEOL2]=0, [17]=0, [18]=0], c_ispeed=38400, c_ospeed=38400}) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VT_GETMODE, 0xbfa2abd4) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VT_SETMODE, 0xbfa2abd4) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VBG_IOCTL_VMMDEV_REQUEST_BIG or VT_GETSTATE, 0xbfa2abce) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VT_ACTIVATE, 0x1) = 0
-916   ioctl(10</dev/tty7<char 4:7>>, VT_WAITACTIVE, 0x1) = 0
-916   +++ exited with 1 +++
----------------------------------------------------------------------------------
-
-
-
-some abridged/annotated gdb output:
----------------------------------------------------------------------------------
-catch syscall ioctl
-run
-
-(gdb) p/x $ecx
-$30 = 0x4601   (FBIOPUT_VSCREENINFO)
-(gdb) p/x $edx
-$31 = 0xbfffee8c
-(gdb) x/40wx $edx
-0xbfffee8c:     0x00000780      0x00000438      0x00000780      0x00000438
-0xbfffee9c:     0x00000000      0x00000000      0x00000020      0x00000000   <--- 32bit requested
-0xbfffeeac:     0x00000000      0x00000008      0x00000000      0x00000000
-0xbfffeebc:     0x00000008      0x00000000      0x00000000      0x00000008
-0xbfffeecc:     0x00000000      0x00000000      0x00000000      0x00000000
-0xbfffeedc:     0x00000000      0x00000002      0x00000000      0x00000000
-0xbfffeeec:     0x00000001      0x00001690      0x00000080      0x00000148   <--- left and right margins are swapped.   128, 328  fbset -i outputs 328 128
-0xbfffeefc:     0x00000020      0x00000003      0x000000c8      0x00000005   
-0xbfffef0c:     0x00000002      0x00000000      0x00000000      0x00000000
-0xbfffef1c:     0x00000000      0x00000000      0x00000000      0x00000000
-
-after the return
-0xbfffee8c:     0x00000780      0x00000438      0x00000780      0x00000438
-0xbfffee9c:     0x00000000      0x00000000      0x00000008      0x00000000      <--- 8 bit depth
-0xbfffeeac:     0x00000000      0x00000008      0x00000000      0x00000000
-0xbfffeebc:     0x00000008      0x00000000      0x00000000      0x00000008
-0xbfffeecc:     0x00000000      0x00000000      0x00000000      0x00000000
-0xbfffeedc:     0x00000000      0x00000002      0x00000000      0x00000000
-0xbfffeeec:     0x00000001      0x00001690      0x00000148      0x00000080     <--- here they are corrected.
-0xbfffeefc:     0x00000020      0x00000003      0x000000c8      0x00000005
-0xbfffef0c:     0x00000002      0x00000000      0x00000000      0x00000000
-0xbfffef1c:     0x00000000      0x00000000      0x00000000      0x00000000
-
-
-4600 is FBIOGET_VSCREENINFO
-Catchpoint 1 (call to syscall ioctl), 0xb7592640 in ioctl () from /usr/lib/libc.so.6
-(gdb) p/x $ecx
-$33 = 0x4600
-(gdb) x/40wx $edx
-0x6ec390:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec3a0:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec3b0:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec3c0:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec3d0:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec3e0:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec3f0:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec400:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec410:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec420:       0x00000000      0x00000000      0x00000000      0x00000000
-
-(gdb) p/x $ecx
-$34 = 0x4600
-(gdb) x/40wx $edx
-0x6ec390:       0x00000320      0x00000258      0x00000320      0x00000258
-0x6ec3a0:       0x00000000      0x00000000      0x00000008      0x00000000
-0x6ec3b0:       0x00000000      0x00000008      0x00000000      0x00000000
-0x6ec3c0:       0x00000008      0x00000000      0x00000000      0x00000008
-0x6ec3d0:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec3e0:       0x00000000      0x00000000      0x00000000      0x00000000
-0x6ec3f0:       0x00000001      0x00004eea      0x000000a0      0x00000010
-0x6ec400:       0x00000015      0x00000001      0x00000050      0x00000003
-0x6ec410:       0x00000003      0x00000000      0x00000000      0x00000000
-0x6ec420:       0x00000000      0x00000000      0x00000000      0x00000000
-
-(gdb) p/x $ecx
-$35 = 0x4601
-(gdb) x/40wx $edx
-0xbfffee5c:     0x00000320      0x00000258      0x00000320      0x00000258
-0xbfffee6c:     0x00000000      0x00000000      0x00000020      0x00000000
-0xbfffee7c:     0x00000000      0x00000008      0x00000000      0x00000000
-0xbfffee8c:     0x00000008      0x00000000      0x00000000      0x00000008
-0xbfffee9c:     0x00000000      0x00000000      0x00000000      0x00000000
-0xbfffeeac:     0x00000000      0x00000000      0x00000000      0x00000000
-0xbfffeebc:     0x00000001      0x00004eea      0x000000a0      0x00000010
-0xbfffeecc:     0x00000015      0x00000001      0x00000050      0x00000003
-0xbfffeedc:     0x00000003      0x00000000      0x00000000      0x00000000
-0xbfffeeec:     0x00000000      0x00000000      0x00000000      0x00000000
-
-(gdb) p/x $ecx
-$36 = 0x4601
-(gdb) x/40wx $edx
-0xbfffee5c:     0x00000320      0x00000258      0x00000320      0x00000258
-0xbfffee6c:     0x00000000      0x00000000      0x00000008      0x00000000
-0xbfffee7c:     0x00000000      0x00000008      0x00000000      0x00000000
-0xbfffee8c:     0x00000008      0x00000000      0x00000000      0x00000008
-0xbfffee9c:     0x00000000      0x00000000      0x00000000      0x00000000
-0xbfffeeac:     0x00000000      0x00000000      0x00000000      0x00000000
-0xbfffeebc:     0x00000001      0x00004eea      0x000000a0      0x00000010
-0xbfffeecc:     0x00000015      0x00000001      0x00000050      0x00000003
-0xbfffeedc:     0x00000003      0x00000000      0x00000000      0x00000000
-0xbfffeeec:     0x00000000      0x00000000      0x00000000      0x00000000
----------------------------------------------------------------------------------
+diff --git a/drivers/net/wireless/nxp/nxpwifi/main.h b/drivers/net/wireless/nxp/nxpwifi/main.h
+index b25a6a4f29365..fb9636be1f36a 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/main.h
++++ b/drivers/net/wireless/nxp/nxpwifi/main.h
+@@ -1084,7 +1084,7 @@ u32 nxpwifi_get_supported_rates(struct nxpwifi_private *priv, u8 *rates);
+ u32 nxpwifi_get_rates_from_cfg80211(struct nxpwifi_private *priv,
+ 				    u8 *rates, u8 radio_type);
+ u8 nxpwifi_is_rate_auto(struct nxpwifi_private *priv);
+-void nxpwifi_save_curr_bcn(struct nxpwifi_private *priv);
++int nxpwifi_save_curr_bcn(struct nxpwifi_private *priv);
+ void nxpwifi_free_curr_bcn(struct nxpwifi_private *priv);
+ int nxpwifi_is_command_pending(struct nxpwifi_adapter *adapter);
+ void nxpwifi_init_priv_params(struct nxpwifi_private *priv,
+diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
+index 4eeba6700aa72..e1f7438fceb1a 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/scan.c
++++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
+@@ -1547,7 +1547,7 @@ static int nxpwifi_update_curr_bss_params(struct nxpwifi_private *priv,
+ 	       sizeof(priv->curr_bss_params.bss_descriptor));
+ 
+ 	/* beacon_ie will be copied to its own buffer in nxpwifi_save_curr_bcn(). */
+-	nxpwifi_save_curr_bcn(priv);
++	ret = nxpwifi_save_curr_bcn(priv);
+ 	spin_unlock_bh(&priv->curr_bcn_buf_lock);
+ 
+ done:
+@@ -2642,14 +2642,14 @@ nxpwifi_cmd_append_vsie_tlv(struct nxpwifi_private *priv,
+  *  - the SSID was not found in the latest scan, or
+  *  - the SSID was the last entry in the scan table and was overwritten.
+  */
+-void
++int
+ nxpwifi_save_curr_bcn(struct nxpwifi_private *priv)
+ {
+ 	struct nxpwifi_bssdescriptor *curr_bss =
+ 		&priv->curr_bss_params.bss_descriptor;
+ 
+ 	if (!curr_bss->beacon_buf_size)
+-		return;
++		return 0;
+ 
+ 	/* allocate beacon buffer at 1st time; or if it's size has changed */
+ 	if (!priv->curr_bcn_buf ||
+@@ -2659,8 +2659,28 @@ nxpwifi_save_curr_bcn(struct nxpwifi_private *priv)
+ 		kfree(priv->curr_bcn_buf);
+ 		priv->curr_bcn_buf = kmalloc(curr_bss->beacon_buf_size,
+ 					     GFP_ATOMIC);
+-		if (!priv->curr_bcn_buf)
+-			return;
++		if (!priv->curr_bcn_buf) {
++			/*
++			 * The caller may free the buffer these pointers
++			 * reference, so don't leave them dangling.
++			 */
++			priv->curr_bcn_size = 0;
++			curr_bss->beacon_buf = NULL;
++			curr_bss->beacon_buf_size = 0;
++			curr_bss->bcn_wpa_ie = NULL;
++			curr_bss->bcn_rsn_ie = NULL;
++			curr_bss->bcn_rsnx_ie = NULL;
++			curr_bss->bcn_ht_cap = NULL;
++			curr_bss->bcn_ht_oper = NULL;
++			curr_bss->bcn_vht_cap = NULL;
++			curr_bss->bcn_vht_oper = NULL;
++			curr_bss->bcn_he_cap = NULL;
++			curr_bss->bcn_he_oper = NULL;
++			curr_bss->bcn_bss_co_2040 = NULL;
++			curr_bss->bcn_ext_cap = NULL;
++			curr_bss->oper_mode = NULL;
++			return -ENOMEM;
++		}
+ 	}
+ 
+ 	memcpy(priv->curr_bcn_buf, curr_bss->beacon_buf,
+@@ -2720,6 +2740,8 @@ nxpwifi_save_curr_bcn(struct nxpwifi_private *priv)
+ 	if (curr_bss->oper_mode)
+ 		curr_bss->oper_mode = (void *)(curr_bss->beacon_buf +
+ 					       curr_bss->oper_mode_offset);
++
++	return 0;
+ }
+ 
+ /* Free the beacon buffer in the current BSS descriptor. */
+-- 
+2.43.0
 
