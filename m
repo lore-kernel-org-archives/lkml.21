@@ -1,90 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696090;
-	b=QLg5mHC0t4EMajNZoJrVQ5FWxkDNB1zjCoJM0MhWKpBJz/dmsMI8chTXZYkA0BVlGjiM
-	 u9L6emR94XdUpFMHNGWm/MEsOOiKxmvt+BrgPvFlDmknqFX25XokelTGSvUi9Q5t9Qa5h
-	 TrvCN8nZlzvXBp2yKvh5q4HNtddkZ8AfGyvnymWmKOyIZ14xyA1zt3KpxNSiDBYqiwjir
-	 83xWXQ66DEaW6ms9z5nzE2482P8wDz3/yu5jTgSsSCaPSTKA3R5l9cLWsTiz+1C4a7Osb
-	 SsmugyfpLBHbHPZnZdVhAPdkIQSrgyjLcs4xvKD/A3DEt686tVybqo0o3PByzb+ajIA==
+	t=1796696117;
+	b=rWXs1ryLmfjMDqpxhnbVX5CE2JO7zYBYMnI/v2MdQ1cyS7tKdOyrNgIGGWzNukLHvtWF
+	 1hZPms+sgrtrmvPl+cvSe/5G+88dUGEVkBWP77pJ8kKcj2OWmSA5/iw6TuzDe4x66O9/t
+	 3DanlQOK7Ctq64G81CMOaHYbvsOBQD0eAqX0qo3Fr/0jUFAkVwGYStYuBtShjg14ghdhK
+	 WtZlR/c9z3ko79g4tIqnJi7MIIccFR3J4NenIqq/Q74hmW9yf5WsNcQI74S6RPEtEWLfY
+	 Cv7w01p6z7kzHpRl5YGnPa6QSSlH8G9/226bsw+noDOmOaZhEz2uZYvU7fU14Pkg6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696090;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=bkgEt+9fyflawAJhyHamqFiXVJF8adzTWtseB1IvFks=;
-	b=wIWWKLZU1S+5wz8nc55FYuZ6hUrY/eGzYPlViRSArxX3SV2e6Z8UYhbdns94YSAB6oyy
-	 7bXkbnaGfQUHY3ORK2TsTPoLTBRmXZAvyE7lxkzDspqgU5i0cytZns8G5t2e49YcBFEj+
-	 6yvHVIwR7f1hL8soYt4duOOqPwOfRD23IP7mcQ+EvrGvs5jvzstpetvUkyXMcqq1UYLcN
-	 SqEyj/DqKmqJqShDaz8eYuDwtDr9E/p5FWfCKpzCMRx1PIZwOZxp0UYL9oAmBjfquOq7u
-	 SqWI+84DzeuJpk47aMNft6i/FPTl4kjSHI3ob1QoHoblD3Sgzw6EBVoFP6tWy1Fysew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696117;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=;
+	b=btaJ6Cvv9YTlEv2sTsHJnGu2rhDxvShDInvSV2P3YrMqAx6M65r25we8FyZjfZBT7jVq
+	 lCcRtIdc4Tvbo592zNnWeZBHVMlMcMpJDpqqgRBUbKWembhXUjxkTZUtWa2VoCY82wtmx
+	 aEEAWv8OptbYx8WnO2xVQM/s9crEtE570w2sJcB7NpeuNPfu5aIyDIJcLqaZogXeGisb6
+	 Xao48pocjJN2CuwJxeVTAu5TCv6QNsIeXNWXOL3uF/VwBZojCnlkUhUn9xUpFeqKkdhfr
+	 rBRT9JOcP49qawGUx6zmfjJt1U65rJU+dvshiVS7RdGo365EydbYZCOdVCZ5gqwR+HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOiNYR5Z;
-	arc=none smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312C6606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:14:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 312C6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE09606A31D;
+	Tue,  8 Dec 2026 02:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOiNYR5Z
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d6981c67so2174747b3.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:14:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796696089; x=1797300889; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bkgEt+9fyflawAJhyHamqFiXVJF8adzTWtseB1IvFks=;
-        b=YOiNYR5ZcJMFQ/Z/FHGfQm2DHecdao1cqyc/ZtrvFgzItlGeJOIqXOWuotq+6bIn1i
-         Kt6rpWSs/aH6AB6x9P0kGTHzt6G1aHy+rkuzLYyXH+rBSujcHaJnjAESF8motHpfL0HU
-         V4aMZ86nQe3nap8gtIzUkOrsD/odLJv17oEvVgh9n+JqQtH/IMF3C1vonVX2SsCmAFev
-         apwnm74f2rfiuvG/eHwexxUUf7TaKuOTyDnDJKISglB1agUG4SoJkQW/5OZHi/2t4JMO
-         4SoorNcEeZBAZxwnvZ+rZ7OUUI8/rnkfAKAQXOAbtwmcgt6qqo3Z7rpyihRr5amIDgP7
-         GIMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796696089; x=1797300889;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bkgEt+9fyflawAJhyHamqFiXVJF8adzTWtseB1IvFks=;
-        b=B1Tu6Wufjvq0tqbeZNzLExDH268rNkXRguuAdvDxvwtWfl2pm26W3XcPaza32uMCjB
-         WThUjM3kT84x4nuSlL8jiHRkB1nLzg/D+Rt+lvffU/On4BnGLPivcpjhakSZ04P9uzhf
-         +NosFUMcofpxnLZ/3n9c7tawWz8VDlbaNugLBTW78Kv8WneHKrRh1IaBj7fCGmJP73l+
-         xCB29edDp/PMSy7Lh566t/0uWLM5tTGvtZaAVFd1p+Z3LqESueppgt5VJjclvWzRTC/b
-         eo2FU/k2dI/C79hh3RxXiGPHU0jYLC9Vv4YPwFND86EWfCTn4ji6uUjGRdw3eC81Ihbi
-         Wh4w==
-X-Forwarded-Encrypted: i=1; AL+hErHiHGEgXwI5kkrrb2GnLSwEMkjmqDaMKShCcaAKStMscE5sTKn29CIXgGCk5tJdykTKPSIBqjVBECX5rJA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfCrKpl20sSCK0U8m3e83eBYcWdM7Z1wd3SkRDh8z8hLTAZRyX
-	uLkqcndP5+mDAC2iajctFlHU6xd44lL5w5yUTJHKgCP4nDe9sggWr8ez
-X-Gm-Gg: AZFdTZdXDEIagm7N3ITfS43G4dlOeFALjDEkdQ1n0MpXcc1V6p5vKEC7y1WPE3dPhEM
-	uN9qZINQhfeJ9xPJD4G3cF48d1oh084OdXtgqkxYYnUQ7mHjuTLFXwpcFrbazcJAmuqqYlwsXj1
-	lwQhd49ev9i6E55b+D8ZnEOOyYmjJgQ9E3tg+SG/F00uY4Afj4tnG5MYP0evq9mQr3Z/j5pGImp
-	QAXOYskEzdWej6QBaZQLhJCbe74WcnfMyhCSWCoqc0jc1WJR63Qwb6SILoYnlbWP4pgGEPlkCNZ
-	mmYyS7waGbSGksWbRCAd58h34TdqR5Awrhgo9SXxkcW4SGa7Bb4P0Z9pwCX/Ldy4/71b4Meg6Xq
-	IHrFsnMDUgBI1wUfNIV+sMaJeB3RVxeDKvzMctvOyjJbmtGwGNgSCliczHGm3ucDNs6UQmtjAmC
-	Bh6slfPglUPgAZPiacVVi8Kmq1mVp+tG65AjZMFnI1xzr4soSgyPSGIVhya0+RXF7UP0W7vbt8J
-	R5fBCmGX23DEeixWrqg0IcI7gndreS4SenFFO9GCIJ1GDCZh6lOuRw6PcvYKy7Wl5+V//ChNW1B
-	DJTNkr+8/w1o/l7+sQQ/nl11I7pbjRm9RAJbplJhmK4RudEvzBbuH9mPv7CLsd0kJqyD7rxd+K+
-	CcOpee2OCPh+GzT5XZ0KoBhYVqsjDW6UHTQxc6fi8Wg==
-X-Received: by 2002:a05:690c:740a:b0:8b0:acc6:8e5c with SMTP id 00721157ae682-8b659dcd00dmr62212707b3.9.1796696089109;
-        Mon, 07 Dec 2026 18:14:49 -0800 (PST)
-Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660db504esm55161847b3.30.2026.12.07.18.14.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 18:14:47 -0800 (PST)
-From: Matt Turner <mattst88@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=; b=jqH04Q
+	TZdlQRl4x02MO4llUfHozhoqlTr8hTmOwWEI7jag8wOdK3k9M/d3S+k2nYoeXtqx/X49ZAVMWiwsk
+	nFcCW4ohjkrMHnrJrunJaNqIfIIVX/eE52wlNfjeA/33VqU5KFB8k3/5v14aiXkVaHx0v2TX+WBfp
+	99PsgfD1P6i6kxTF4KRC7xuu3s/oKJ8Wd1U9cEZlTstbiqKlM6/1FycA5PGRsVHYgwXMYIHQ8cZBg
+	peOPYc6mGhWayDJjhBjV1OZzk1rLz+38iOQ+sC6CZnZeXUy7cW6sK3Cqi0Szi39PB0UOSzIRZhq+B
+	eNEQ84nukOki0TuksIASAwTbAewg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xakj8-00000003FL2-2AHE;
+	Tue, 08 Dec 2026 02:14:46 +0000
+Message-ID: <f0cc18ff64a00c5fd305cefcde463811d9f82555.camel@surriel.com>
+Subject: Re: [PATCH v3 1/7] bpf: don't let the task iterator reach freed
+ tasks
+From: Rik van Riel <riel@surriel.com>
+To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Cc: Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, 
+	akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, 	tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
+ memxor@gmail.com, 	yonghong.song@linux.dev, martin.lau@linux.dev,
+ song@kernel.org, jolsa@kernel.org, 	emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, 	danielt@kernel.org,
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
+	sched-ext@lists.linux.dev, linux-mm@kvack.org
 Date: Mon, 07 Dec 2026 21:14:43 -0500
-Subject: [PATCH v2 1/3] alpha: Do not oops on WTINT that another CPU has
- emulated
+In-Reply-To: <20261207195925.14861-2-mason@kernel.org>
+References: <20261207195925.14861-1-mason@kernel.org>
+	 <20261207195925.14861-2-mason@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,77 +104,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-alpha-rpcc-smp-v2-1-12c3c524cf34@gmail.com>
-References: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com>
-In-Reply-To: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com>
-To: Richard Henderson <richard.henderson@linaro.org>, 
- Magnus Lindholm <linmag7@gmail.com>, Matt Turner <mattst88@gmail.com>
-Cc: linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1943; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=0KnsMtv3IOpFTxUGjOmxJ2R79wbKoZbjVV2y1O+F4M0=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLFM4QDudVavwZe52L8MOHSgvdf7wg4qguVzi806ooT/
- hl0VOJDx0cWBjEuhpliiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
- CGToGMVD5PQYNDKLi0tTi3TTCooc8vJLEksy8/OK9fILUvMK0gv00jLTSjIy8ouKU4FG6OWllpi
- 6OroZGRqYWDpamDlZOJqaODs7GTq5OTo6uzoZWZqbGDhbOpq4WpozcHEKwFzjEcvIsG3L9ITpb4
- v43l1qMjr+UmjnvZsWNY9zKlT+7Hl3v22BxDRGhkX7Q8qnLbxVLhR26nNJrOYlxpu8jiuvPF671
- ITbw4RxHjcA
-X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
- fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-Where the PALcode does not implement CALL_PAL WTINT, the instruction
-fault handler overwrites the call with a no-op and executes an IMB. IMB
-flushes only the local CPU's instruction cache. Another CPU that already
-holds the old instruction in its Icache, or that faults on it at the
-same time, still executes the CALL_PAL and takes the fault. The handler
-then finds the no-op where it expects the CALL_PAL and calls
-die_if_kernel().
+On Mon, 2026-12-07 at 16:46 -0500, Chris Mason wrote:
+> BPF's open-coded task iterator causes a use-after-free if it starts
+> at a
+> task that has been reaped.
+>=20
+> bpf_iter_task_next() follows that task's thread_node. But nobody
+> updates
+> it once the task is off the thread list, so the next thread may have
+> been freed. The same goes for a new task that isn't on the list yet:
+> its
+> thread_node is a copy of the forking thread's.
+>=20
+> The fix used here is to return only the threads that the process
+> still
+> has, or only the task itself if it is still being forked.
+>=20
+> Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator
+> kfuncs")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-Accept the no-op as well: the call has been emulated already, so return
-as for the first fault, and IMB to drop this CPU's stale copy.
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-Fixes: 7f3bbb82e0c3 ("alpha: Primitive support for CPU power down.")
-Signed-off-by: Matt Turner <mattst88@gmail.com>
----
- arch/alpha/kernel/traps.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/arch/alpha/kernel/traps.c b/arch/alpha/kernel/traps.c
-index a4209bca3806..e2d37585cf1d 100644
---- a/arch/alpha/kernel/traps.c
-+++ b/arch/alpha/kernel/traps.c
-@@ -215,6 +215,9 @@ do_entArith(unsigned long summary, unsigned long write_mask,
- 	irqentry_exit(regs, state);
- }
- 
-+/* What handle_entIF() overwrites an unimplemented CALL_PAL WTINT with. */
-+#define WTINT_EMULATED	0x47e01400	/* mov 0,$0 */
-+
- static void
- handle_entIF(unsigned long type, struct pt_regs *regs)
- {
-@@ -235,8 +238,16 @@ handle_entIF(unsigned long type, struct pt_regs *regs)
- 			   the insn.  */
- 			unsigned int *pinsn
- 			  = (unsigned int *) regs->pc - 1;
--			if (*pinsn == PAL_wtint) {
--				*pinsn = 0x47e01400; /* mov 0,$0 */
-+			unsigned int insn = READ_ONCE(*pinsn);
-+
-+			/*
-+			 * Another CPU may have overwritten it already, after
-+			 * this one fetched the CALL_PAL: its IMB flushed only
-+			 * its own Icache.
-+			 */
-+			if (insn == PAL_wtint || insn == WTINT_EMULATED) {
-+				if (insn == PAL_wtint)
-+					WRITE_ONCE(*pinsn, WTINT_EMULATED);
- 				imb();
- 				regs->r0 = 0;
- 				return;
-
--- 
-2.56.1
-
+--=20
+All Rights Reversed.
