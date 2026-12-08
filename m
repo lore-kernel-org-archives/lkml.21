@@ -1,75 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770549;
-	b=PNGNcBvKM2zEs0hfAkYMRJdxU+iN3VPsQFBwGgsuN/KICb2F3ymMuyutDi3hesuJ+YDN
-	 nzX2fAyo6WSJO4wNw4ZTK4ZYRBcLZFuGYmFOn3vbLBXY5CoaJVHGaRsAanHa3IM+VT1q0
-	 DwwSSVwy3s/oHcrC5czo1oep/VyB/eZ0WMdYkdkHOsEMHuxtSX0w5Iw8BS/RGiRIFrkMx
-	 oBv0HtTriwTbEF8GK0hBISUavza/D8gAgoe/5ZUtin8ZWFErONz2R1i9Cx7mOAjm79stm
-	 VfYwpO18io0dCx3qvPTrblXW4eQ9a6M9QUc8avw3NWbj9iEMpLW4PiCaN+Ci9vJH0LQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770549;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796770715;
+	b=LKm8E5NgcOdnkQ4CsNeUSU4nrGzLe7fUuFI/2ApcJ5LMrLOio91BOw8uIwIQzJbV11Dd
+	 YQxhyOWZZkkKjsAkBUXU6s5OsvzgVQcDvDBaYlz4VB7tB1VoTElERpjPLI5dUeN/78hvN
+	 rmjSoc6CDkb3CMMpkJWtnYtP8EpRGwL0Rn1ugXZEX1ioFWQc7n3sZaRGB4uL17stGVtCI
+	 xHalHOGz9A4xsNTmvcy/4UdGHbya7iP1HbKccvNbYsd7WsGwfv8DuxwGL3+TH9kjjNXUs
+	 uphZXSQHzNcYjNglbMhDMF+IBz3sTooHRsc+DgnQKO2LqKHd7jyXkWGSq00DlxNtGDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770715;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=fdHvHZqH1NBgST9NeAhPIM+iaVHx2EA/fOZXcqxg3Rs=;
-	b=amQARnP2F4ySNLpvpa1r4SSTcCbmLCSFfapicIJE0+R+CJw8OG0t3Z9+OvaTt1HCkN9r
-	 kQhhZlvypAHYQO8Kth5Twp9L2ul+Fq8xy9C+OSeRp90RE9FDdJvhohm5OiezrOiIXgA62
-	 9e170OWKnu3u+zjITNjSmvl4T58Y1sgbi2x6ZoYfamThx/T0yPTR8Ld2ipznOaK2Kms84
-	 TOZ6SUJ6Eo/ckLC1ESzNS9k5wmsXA2n1Kvqp96FJOyL/50/1uxFL4jYF+CQc3FItO3QWX
-	 EKhQu4Iv0audwOyqnB4gE7cz/1k9hxN1rme/l/VVJFc/zTFholQE9q5E+uE7o9ryqEA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PFSVcTUp;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=N6Ilhv36LywXTpLfjOat/ddx5gZ1fWSvX14v+WD/Hv8=;
+	b=O1FO/6kYFR3EjDze9JLuT8QsxiipCnIjmX/Y3oEJeriMuhSVktya5VGCStd7VrWMSNuS
+	 plp9/GLUmd1M/vL9IUM4IwUCRT5CWHInqYzAkjTqaMBjAEGGT2op+8X408VnIp6Ro92bO
+	 lMku2CiSUq9cqLpkEbhDVZTV3r2NxVgh08cdGEIUMP15F18esHwid12+f6atLw5NfOFT/
+	 Vx72m8HZWBf3SuJ1O2KXYEa3uV6N2B5owap/uypNQnhIoBVpvKTPDPVvYT7rS7Pxx45sz
+	 dtYpKBusOtYCY8gEJs3+Dli3kkzxHqlUSaaBoOvlHk+JAfe66+5GnlyH/PacyQ9nkrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTL56mX8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.42
+Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DF1606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DF1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E6D606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:58:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PFSVcTUp
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57eb946e261so251162b6e.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 14:55:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTL56mX8
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-990a39ba4fbso80760241.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 14:58:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796770714; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VoJTaYfjYDU7mUgBd7sZ+1YppqC7feHMQ7wSUrWThfIkTZfNqkf3tcxxHVRKjcjJDG
+         uorYnVlBStfBAtGSaWvjLFMacfjkO0+AdUj6P2aAyQqDoOC/91JGg51ctbjyXdOVn20j
+         WY63GPMnyhQgtq4zGGFMrvwb+bsy7M1A9gsBa/1Y1FYnocPgP+/hy/fCUZFwNRaA+zhQ
+         NjDZcGr2UNRLCX1BZoD+Hnx1UkFEJrFvezoN4uEtKGcAlqXO5U90AxvYNqV7EFb6jtK2
+         3MHE/tXvofUbLdGAf0k8ocdojCIC4WBZuGGoj91Fgd9EfvX6fllssyvWRkG37J0UIgAW
+         i0jA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=N6Ilhv36LywXTpLfjOat/ddx5gZ1fWSvX14v+WD/Hv8=;
+        fh=wNUYdjJgeGFHFzkqhPp2HRAhO3Y4Ihd4Kpb7sKsxFbk=;
+        b=nDzrnY9xepQsOgTC7mDLbQvmZXyyStKrwSYDdS6HLGLH6CL0Pp73kq8EHOP6Q6o03T
+         CSmJwhZLWZVqy4XZF6BU+/OmbNtb/lKZZBqvcYzHrHVKtVaI/+CX2Z8PeiX2WKxEQan9
+         jPHf3RmUuilwUbcFz6ReIociLq3wn3K8rckEbQ+YBnnky+lnBeD3b35sQvOT7It+667n
+         mhr9M+3k2Nn9WB9alWjOLRH0TwqMUpJ7/OUXfvKsf7S7q864SfOmDcn520Gf2h5SNjpi
+         AFFkI88himXnC+ZX4su/W6hzU82thw3nJ2VNOijAIns3NBp50xTi3KSzJlL/YwWMrWhx
+         SGUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796770548; x=1797375348; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fdHvHZqH1NBgST9NeAhPIM+iaVHx2EA/fOZXcqxg3Rs=;
-        b=PFSVcTUpQGFqT6TTz2N/3KuCP91BuEYjrY4gVqXQWR4sA7mODci5PjALVjtSGHsbHm
-         /xFgjSX3ybpRx9qRGhkYleN09k5gNubggEAqggIBtMb7zAi/gJzJCzYcWPOEamtw3zbz
-         vtUfIRpzHkcPBHtxc/hE01IUPinPxWnlfV7t5XZvoMzghaAUrhJsuXxlE+Fnu1nA6HY2
-         6LVA4UcquPGS6oz0broPBNU11d022diKvwPF6YqZE59dv6oAtd0P4Z/JsteALMQYak3Q
-         z8dU50OPOozq2aOIuEfhdDOxf0Wg6k3mUfiCdXNHLsFkzK2GWQsqruEvmC1uXKG24j+0
-         1rlw==
+        d=gmail.com; s=20260707; t=1796770714; x=1797375514; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N6Ilhv36LywXTpLfjOat/ddx5gZ1fWSvX14v+WD/Hv8=;
+        b=OTL56mX8Wuep7pJkNcV+S3AYaYCt77x+VjrByXGV2kcZ8pmkSHyn1goktb2/BdzzVh
+         UzFQ4dRDYYtiD4+ecHB4eEAh/48DDTxA+u+dwhXFpRg8Ih6Nh7+M2XKK+LnVmPJ8ZUO1
+         cxzxSFLeZKZNxVnNycAXy6XGmN1tYYUPQUhuNPSSJ9nRJWZfmTVioF8EKrBPRujJK1q1
+         H2NgpnYyhLF2b+xwwA7wGVxA4hfmFsmDl2xX+C5wH4zLRgXtANchKM49c/QEulj40KAY
+         igiiZB0u/7CVYCWhD+xHOmdx/0VAxQHapV6XWCo/gVDcXyfACNXCK5Ek/VDTPpQdmlC6
+         NzWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796770548; x=1797375348;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fdHvHZqH1NBgST9NeAhPIM+iaVHx2EA/fOZXcqxg3Rs=;
-        b=LLv4pw2yPwPggW6Hbj97aNn9ocmuIqcgaPlskLy8R7NV810LnGIOyGUtEP7SOmI+1c
-         yNIlOycVfPqWaVpAkHbK/y/A3K1j9Q8wHDj0AY9k8Unh0tPNTxIg66T1TQSevvd5qB40
-         y6meV5Iu1uYvsjbnH6oGnmXPOf7HnRWdo/n0J7Dis+Atko9epVJ5PItz8JutevvWHMtJ
-         VKxd9z/cu4xe02iVsu5LQ6oNrAu43XgtgHBdeLRy4GKi1o+JHoMMWSLQDmYF7mPpQMmv
-         k1/3VXhVyYppaDTHGmWIID3K2wfhI0mw6ZNhrkcBtYVgl2XIz9MQwn34ydPnynLhjVK9
-         I11g==
-X-Forwarded-Encrypted: i=1; AL+hErEK3sVVTjMFVV38o2Ac0b9Cj+JF1A4UGHDbPoCKp+MKI1HdbHdXHodXUkgwObAyEOkhP1jvaZBaiHja42s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8U4s1zWYiOH3lW9noJZi8CCHntcje25zcUkB2HV3FRDlhFb56t
-	cJQGWq75wJt5F3xqxjI7CJM1Y8MMdsK1gDOI0oVk73ginjIL63m2Ge43BmUqPbyTtpvb0OxVwFB
-	OXb8Vhr/EY6knhj7YVnsOZ6vRmw==
-X-Received: from iloo12-n2.prod.google.com ([2002:a05:6e02:610c:20b0:54e:9044:5802])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:14d2:b0:4f5:6c14:7978 with SMTP id 5614622812f47-57f93d9dce7mr705209b6e.24.1796770548100;
- Tue, 08 Dec 2026 14:55:48 -0800 (PST)
-Date: Tue,  8 Dec 2026 22:55:47 +0000
-In-Reply-To: <mfvprh56loblfqsot66kotvzndefpgrmk2cothbqzy7h464u4o@ogfvewmkuh4j>
+        d=1e100.net; s=20260707; t=1796770714; x=1797375514;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N6Ilhv36LywXTpLfjOat/ddx5gZ1fWSvX14v+WD/Hv8=;
+        b=Jc6G2ihWH1OenA7niRRc5UjStMyTHpqx2ao/lfbUTPkB5f7XjRs/iqnYkMtlN3QDtJ
+         M4UrbewSgGUtpBspBuwocEiBQvamkAXEIvF8gq2Js50eA9myJ6PlUclMeV6McaOBJwqG
+         5oCiFeLxuTgASX80D4zuKZ/u6JdNiHKSmSEw5iiwgMNHNh5uXiIM27a7oLIobEZmLtNH
+         J6B3yvUk4E3q8z+z/5onbUkYBjoMZxRMkIIpqkMv5xXVgo6xT6v69kkS14edQoSbzAE+
+         OCjxylAD+Lb6K25jsA76iG92aWfr/l60UaqHxkAWqJFqGy/CIkV3HyVXNM2sWoqpjDkD
+         OPSw==
+X-Forwarded-Encrypted: i=1; AL+hErG5hw4/v2NMy/k6OQaifhkKVB2EDJzTFatxUJYBCa0IVh037W8rFfzBL5LWRIapViuMOseeg9yq9voglqY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfz14SVyvDO/FSWuXtiQKrY4e0xZ/bvkpbNLLSq4X5Gn8U7D6j
+	gLqicvOhIprAkjJrlLsr/NtPvcyzKfuP2S4+c34u1B2wFXgD2aRJ+BsNWTQniHjltRlJE9Cg+yN
+	OrV0PFhr+9RuvcRJJErIIWjcy25w0Ulc=
+X-Gm-Gg: AZFdTZfFfHavq6BCHKDXnyggOrVVGAWHaZJRtRwpCxp8Cb/KOW3Pm+UVC2EA4D5rW4D
+	lhpFh7fLfh8OOPwucFGk8qeVUBXR5GfaFAnO59S1yrg0suVUo3GEO2+SOF9xQEnrCmAv8jw8dMW
+	d1i+wx5YcpTYMmxDVv9kNcT0aAm369NB1LM01A9nmz+jW/NfFcJoiK05Qwz7UZsPQ5dmlqk6cdi
+	CEuBSxVcoR0Hhtysa8vk69Gq23Wn0jAJGgEVpVDqBjXKXUXwwFo23Hl87A3kxmMu9MnQsvz5zYF
+	GKaTqF9HJKyE3q/GxoLXUjeZ9qHdUktbj818RiEH21to0aqETG0CfUivx7Y0WVPKSez2KoQ/ITi
+	v/eiylAWDQH6xR969WIKxUY7kiCD2D8GvGng9PRveInltyzoXSKzeVZ4zgX5I+znHUEoqadPHFI
+	6xvJ/coUaXXhrtOMx6McDWmjLXoKK4bcD9k08fQaiWNP4A32gupKDG+XXDdh+wPO+z6WHgNdao0
+	A8txPgro3RMFwVKSaqSqbOw+t4jbxA=
+X-Received: by 2002:a05:6122:390f:b0:5ef:f645:f785 with SMTP id
+ 71dfb90a1353d-5f05312e251mr328675e0c.3.1796770714071; Tue, 08 Dec 2026
+ 14:58:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,44 +105,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202001335.2306714-1-coltonlewis@google.com>
- <20261202001335.2306714-3-coltonlewis@google.com> <mfvprh56loblfqsot66kotvzndefpgrmk2cothbqzy7h464u4o@ogfvewmkuh4j>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208225547.981407-1-coltonlewis@google.com>
-Subject: Re: [PATCH v3 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
- mapping entries
-From: Colton Lewis <coltonlewis@google.com>
-To: Wei-Lin Chang <weilin.chang@arm.com>
-Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+References: <20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com>
+ <20261206-submit-mtdchar-page-chunking-v1-v4-5-5b23c7487d38@gmail.com> <87o6av5rzi.fsf@bootlin.com>
+In-Reply-To: <87o6av5rzi.fsf@bootlin.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 8 Dec 2026 15:58:22 -0700
+X-Gm-Features: Aa3M54rDuvjPfCZQPaLUb_icoRXk_bXD8Hsa_a6gJajgG9UOr3Nvlh63obgbSpo
+Message-ID: <CADvTj4rzDvaBb9kSosZ+yYSM73sx2zLS96PpVABQBQ+9tz7uCw@mail.gmail.com>
+Subject: Re: [PATCH v4 5/9] mtdchar: keep MEMREAD data and OOB on their
+ backing pages
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+	=?UTF-8?B?TWljaGHFgiBLxJlwaWXFhA==?= <kernel@kempniu.pl>, 
+	Thomas Gleixner <tglx@cruncher.tec.linutronix.de>, Robert Jarzmik <robert.jarzmik@free.fr>, 
+	Kyungmin Park <kyungmin.park@samsung.com>, linux-mtd@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 11:12:04AM +0000, Wei-Lin Chang wrote:
-> A local AI review spotted we can query just the starting point to avoid
-> ranges that have a different start. So:
+On Tue, Dec 8, 2026 at 3:26=E2=80=AFPM Miquel Raynal <miquel.raynal@bootlin=
+.com> wrote:
 >
-> > +	for (node = interval_tree_iter_first(&mmu->guest_s2_mappings,
-> > +					     mapping->nested.start,
-> > +					     mapping->nested.last);
+> On 06/12/2026 at 02:58:50 -07, James Hilliard <james.hilliard1@gmail.com>=
+ wrote:
 >
-> 					     mapping->nested.start here
+> > A MEMREAD can return the same spare bytes twice if a chunk reads past
+> > its last data page
 >
-> > +	     node;
-> > +	     node = interval_tree_iter_next(node, mapping->nested.start,
-> > +					    mapping->nested.last)) {
->
-> 					    mapping->nested.start here
->
-> I think it is correct.
+> I don't think so. I'm sorry, I'm not gonna bother reading the rest. If
+> that happens, then the fix should be to prevent it.
 
-Yes, mapping->nested.start <= mapping->nested.last even with the MMU
-index tag bits, so querying just the start still hits every exact
-duplicate while skipping entries that start later. I will update both
-iterator calls in v4.
+It happens on SPI-NAND. mtdchar_read_ioctl() limits the data and the
+spare bytes of each chunk separately, each to erasesize bytes.
+spinand_mtd_regular_page_read() walks the pages with
+nanddev_io_for_each_page(), which stops only when both the data and
+the spare bytes are done. When a chunk's spare bytes cover more pages
+than its data, it therefore reads spare areas past its last data page.
+mtdchar then advances req.start by ops.retlen, the data bytes alone, so
+the next chunk reads those spare areas again. Raw NAND is not affected
+by this part, because nand_do_read_ops() stops at the last data page.
+
+For example, on a W25N01GV (2048-byte pages, 64 spare bytes, 64 pages
+per block), take an 8 MiB MEMREAD in MTD_OPS_PLACE_OOB mode with all
+256 KiB of its spare bytes. The first call reads the data of pages
+0-63 and the spare areas of pages 0-2047. The second starts at page 64
+and reads the spare areas of pages 64-2111. Userspace gets the spare
+areas of pages 64-2047 twice and never gets those of pages 2112-4095,
+and the ioctl succeeds with both lengths reported in full.
+
+A spare-only MEMREAD of more than erasesize bytes repeats pages on raw
+NAND as well: ops.retlen stays 0, so req.start never moves and every
+chunk reads the same pages again.
+
+Preventing it means stopping the spare bytes of each intermediate chunk
+at its last data page, as adjust_oob_length() already does for
+MEMWRITE, and moving req.start past the pages a spare-only chunk has
+read. v1 [0] made the first change alone, in three lines.
+
+[0] https://lore.kernel.org/r/20261106-submit-mtdchar-page-chunking-v1-v1-2=
+-2973a03531bc@gmail.com/
+
+>
+> Miqu=C3=A8l
