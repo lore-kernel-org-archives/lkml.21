@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736568;
-	b=JtNqlilis/ncWFOoknqYXh8cwxy+Rnx3Jx29k0yjDgMLwnsyZZste8xH5AUYEu+6ZjqW
-	 7grb2ezNFvGqP9128krl1cXd7irAhZ19Xz1l0V0g7Jj54aLplUqI6HT1HeJ+eBvqkc5IA
-	 QKMulZkasFHkLBehBwDdFSnRR/RNNTFMNJThOix+/G1Hsgo1yQfBQHIzJ6ReL5/Rinov8
-	 DybZ4ESrU7KH5XgHFNKAa4pz42+jdchFsMYfUfBjkZWez+T4nXuVGJ6kikee06A0ecMw+
-	 SOLQcdskoaSgr42BRp4g8HiUUQc3MENnH6LDsxtovCcBY6RVfyrj4hxXUVCULUQ8W1Q==
+	t=1796736601;
+	b=qI7xgNIJiAEIkh6LIpA8QT/029ijdPacPoaJic3bC1Fb9cX7YsBhWSznVRinID7sBtfh
+	 Z2pjPcFwpBZEAsvLGkQOXNlAFKc0RJxw8hJUSeOgxl0c7UXe3qxdIhylw9Dt2IUWQWUqa
+	 t+9jJboltDsZDgWnmo3yePDfP9bSFDjfpFE6Oey6SPxUn7ugknVxhZv4Nr+MwrjPdSxEh
+	 c+FgO4UWJ0F8cKU64cZoCh0koD0ONBPoJFxj4Yv9JQVJbtLa7HAooYkU4aGt+QPbpuah+
+	 YlHuh1CX+I9oy/6wPwMKEYYVTHf5nhsMYOhSBcz3eHVg+IRhBFLwGYlC1J1BlLNKTMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736568;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736601;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=witUu2Yy7OrMurfKRPmI/4WKrAn71CllC4nITRo62yc=;
-	b=UIGRlPJCEZ+dyk+as/n+eKn92TpDXzW2PLXdWglO/Rftkja5DMMv5UOPAn45eiIxj+NW
-	 V1m6s/iDd4cFUeNnYEP724AgftgirsPNBg7i6NjGFo8COx0yrZ1njU5TR4Jfuth1Y0v0k
-	 NPdURJbxBQUlkbWRDD7MpsF8xoQTZB/iJxqqJ5Ccqifr+2eMZhoMyeddFpjTiDJPaRISl
-	 o6XPOSpnhYCCK9ixgjaKsk70GQmdX3kcBb28L/nFnc+1QVJTwma4S/OMlCoL7ZWfnjkLm
-	 XOryoGnL738z7K/Kj16VVuChT77gsqYNBEeO16HHaRQJNGOlGWGSX8B4HzxXvFFaJEA==
+	 Content-Type;
+	bh=d3SnnfUEuVknBZVI4dK4LMTzsqd3SmeK5kCWbFIqSCQ=;
+	b=tZ0DYrkgMJvA06feuYtr19nR7V4rr27jqAMdbQTLU+L7P8N7jaGqgPT0OpbIlSBtTSsA
+	 adyJP1W8FXcMfgmXl8dhD3jPZKb6Xv/HkrpuUsk+9nBdmTYbCWlIqIUoPfmhDdJTIgQ86
+	 VuEflR7TS5+o6AAmPRVJRIGdKGtKjkG0s2glLv0AcCQJCUsBzt7HBnRDpkDnUFXi1U2Q4
+	 4hgSrU/zKoAZSUqix46wYreCjX5WJqb3t9X8oe0jCbdcThxcl1VfCestllyGxEWQpPb4D
+	 VTz+2K3ttfCoIU/2AWNYOjkdKGmg1XfKqfPO1/bQb+oCWCyQSYnWn3T2WnOG2o1Wf3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=c512UWer;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=QBcAjPtE;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B137E606A33C;
-	Tue,  8 Dec 2026 13:29:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B137E606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD96606A31D;
+	Tue,  8 Dec 2026 13:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD96606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=c512UWer
-Received: from localhost.localdomain (unknown [120.234.36.158])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702b44683;
-	Tue, 8 Dec 2026 21:29:22 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v2 4/4] misc: fastrpc: validate VMA and bounds for mapped invoke args
-Date: Tue,  8 Dec 2026 21:29:07 +0800
-Message-ID: <20261208132907.25686-5-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
-References: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=QBcAjPtE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=d3SnnfUEuVknBZVI4dK4LMTzsqd3SmeK5kCWbFIqSCQ=; b=QBcAjPtETpuQ38GrYsz7hHagLe
+	NVSwrszgbmRMREcdP6Y9qqiqw6neulZxhQobZDzK1DwmX+aoEg4Hkr5cJNuBYxXTVhGdkLssuvRlp
+	+qkHlc/lfjL8bhSgYob99bjlOAcstBkzH4z3PB9P/IQEXCGJwp2ypAd/YIq4pos/G6vX4W3npU/Yu
+	WWuGsNBEuWoy43CwyKJBVRf8PogRP1s80gr8/eU/xSWB7oQPwBSOXu0OhHON4T4EfFDJ9ExX4pBwH
+	jWOsh94NbNuFAkoYG2lInr2dXlJOyrnbquWJ+ElpKrtoDf0oNEU9kn5hlReSV7+Lew0WYx8GQiJzT
+	Gd29oFoA==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: founder@crepuse.com
+Cc: conor+dt@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, robh@kernel.org
+Subject:
+ Re: [PATCH v2 RESEND 1/1] arm64: dts: rockchip: Enable I2C2 on UNIHIKER M10
+ V1.2
+Date: Tue, 08 Dec 2026 14:29:56 +0100
+Message-ID: <HVay8IgeRRCIP6PwgxTrcQ@sntech.de>
+In-Reply-To:
+ <179439927406.86676.11920437995901310527.i2c2-v2-resend-1@crepuse.com>
+References:
+ <179439927405.86676.18160135777424812496.i2c2-v2-resend-0@crepuse.com>
+ <179439927406.86676.11920437995901310527.i2c2-v2-resend-1@crepuse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,110 +66,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa255d8362b03a1kunmcb9b92161176
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSh1PVkwZSUMaShhJTBoZTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUtVSUhPVUhNVUpOQ1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
-DKIM-Signature: a=rsa-sha256;
-	b=c512UWerE72jgBzERFJdtFCZRNAn/gd+tuaiywjuyINGO+s7aW6IO3Hdu2iqqsPogRmMHyyDbeqKTqJ5R3c4UNOMy6HaLNBgmnPgpOkIHUv6XQrhSLiFi1JJ2ef1PhAHWnRn4xMf4urzgW8GggVgBR400sIqD4dIDlL+WkzLgzw=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=witUu2Yy7OrMurfKRPmI/4WKrAn71CllC4nITRo62yc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-In fastrpc_get_args(), mapped (dma-buf-backed) invoke arguments add
-(ctx->args[i].ptr & PAGE_MASK) - vma->vm_start to
-ctx->maps[i]->dma_addr whenever vma_lookup() finds any VMA containing
-ctx->args[i].ptr.
+Am Mittwoch, 11. November 2026, 13:14:34 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Mizuno Miotsuki via B4 Relay:
+> From: Mizuno Miotsuki <founder@crepuse.com>
+>=20
+> The onboard resistive touchscreen controller is connected to I2C2.
+> Enable the controller at the tested 400 kHz bus frequency. Its GPIO2_A2
+> and GPIO2_A3 pinmux is provided by rk3308.dtsi.
+>=20
+> Keep the bus enablement separate from the touchscreen device node so
+> it can be reviewed without depending on the pending NS2009 binding
+> and driver. The controller-only configuration was booted on M10 V1.2
+> with no NS2009 device instantiated.
+>=20
+> Signed-off-by: Mizuno Miotsuki <founder@crepuse.com>
 
-vma_lookup() does not reject anonymous VMAs, nor does it check that the
-derived offset plus length stays within the VMA and ctx->maps[i]->size.
-A caller can allocate a small dma-buf, map an unrelated large VMA, and
-pass a pointer deep inside that VMA to add an arbitrary offset to the
-DSP IOVA, causing out-of-bounds DMA or SMMU context faults. Furthermore,
-ctx->args[i].ptr + len - 1 is not checked for u64 overflow, and cached
-lookups via fastrpc_map_lookup() do not re-check len against
-ctx->maps[i]->size.
+please combine that with the touchscreen addition itself once that
+touchscreen is ready.
 
-Verify that ptr + len - 1 does not overflow, require non-zero pointers
-to lie within a file-backed VMA without crossing vma->vm_end, and bound
-both the byte offset and length against ctx->maps[i]->size. Keep the
-existing vm_start-relative offset without relying on vma->vm_pgoff or
-requiring vma->vm_file == dmabuf->file so DRM PRIME exporters and
-MAP_PRIVATE mappings remain unaffected.
+I don't see the value in adding an empty i2c bus.
 
-Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
-Changes in v2:
-- Drop vma->vm_pgoff handling to avoid breaking DRM PRIME fake VMA
-  offsets (drm_gem_prime_mmap()) and MAP_PRIVATE remap_pfn_range()
-  mappings where vm_pgoff stores the physical PFN.
-- Check !vma->vm_file instead of vma->vm_file != ctx->maps[i]->buf->file
-  so dma-buf exporters that replace vma->vm_file continue to work.
-- Compute pg_start/pg_end directly via >> PAGE_SHIFT.
 
- drivers/misc/fastrpc.c | 41 +++++++++++++++++++++++++++++++----------
- 1 file changed, 31 insertions(+), 10 deletions(-)
+Heiko
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 20e005e..d2ff673 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -1172,20 +1172,41 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 
- 		if (ctx->maps[i]) {
- 			struct vm_area_struct *vma = NULL;
-+			u64 end, offset = 0, page_offset = 0;
- 
--			rpra[i].buf.pv = (u64) ctx->args[i].ptr;
-+			if (check_add_overflow(ctx->args[i].ptr, len - 1, &end)) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
-+
-+			rpra[i].buf.pv = (u64)ctx->args[i].ptr;
- 			pages[i].addr = ctx->maps[i]->dma_addr;
- 
--			mmap_read_lock(current->mm);
--			vma = vma_lookup(current->mm, ctx->args[i].ptr);
--			if (vma)
--				pages[i].addr += (ctx->args[i].ptr & PAGE_MASK) -
--						 vma->vm_start;
--			mmap_read_unlock(current->mm);
-+			if (ctx->args[i].ptr) {
-+				mmap_read_lock(current->mm);
-+				vma = vma_lookup(current->mm, ctx->args[i].ptr);
-+				if (!vma || !vma->vm_file ||
-+				    end >= vma->vm_end) {
-+					mmap_read_unlock(current->mm);
-+					err = -EINVAL;
-+					goto bail;
-+				}
-+				offset = ctx->args[i].ptr - vma->vm_start;
-+				page_offset = (ctx->args[i].ptr & PAGE_MASK) -
-+					      vma->vm_start;
-+				mmap_read_unlock(current->mm);
-+			}
-+
-+			if (offset > ctx->maps[i]->size ||
-+			    len > ctx->maps[i]->size - offset) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
-+
-+			pages[i].addr += page_offset;
- 
--			pg_start = (ctx->args[i].ptr & PAGE_MASK) >> PAGE_SHIFT;
--			pg_end = ((ctx->args[i].ptr + len - 1) & PAGE_MASK) >>
--				  PAGE_SHIFT;
-+			pg_start = ctx->args[i].ptr >> PAGE_SHIFT;
-+			pg_end = end >> PAGE_SHIFT;
- 			pages[i].size = (pg_end - pg_start + 1) * PAGE_SIZE;
- 
- 		} else {
--- 
-2.34.1
 
