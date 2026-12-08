@@ -1,63 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738097;
-	b=Qq+XbbdpdJc55cuqGvWN/sgoZGqRVQlMKLiGnucHO3o44laSl+dViY2TU/Xjgz+0KhYk
-	 zsuM24m83unA4EM8l6Pev7P62fN4RMKP5m3y/CJdkoAQ7vqo46+WmHKUvVO3UzQiJR1Te
-	 b3oRbttjTyMWbXqbtl9U46gd7SIVCz84vfCVtlo805Fhe1cYjTJBWWoJNW0ICWiS3pbU+
-	 emFZ54fUD+0ulU1KQx/9y1Uxu8NoBcgfloJJQ2q38XjsI4Ss1h5RS3Z/lTV1t5L2szMMM
-	 vf8B6jiWgXEg4Hta07vItLGg3yHGYyiF8eViSbOPf6aM5hMnyGQUswJUiPJzYFbpaKw==
+	t=1796738164;
+	b=B+Je1+/6LJsdAk6KYDz6DGLv0f6+wPMq7jY2/dWP/2ioHeNyjBLqspixdMNTWilzRAsU
+	 aVspHG4JYez7e5dWHHyYbNIf4Nq10FgbWKjJ5YF2flGM22Fa/Gn0WjChC+mpsiAMftvGO
+	 7Zww+YoCGHiBqb2wfZmrc7/LJcZASMN10ndPL8vkBOLylsVHK1/nXL6nWkEW8NUI4Znik
+	 ZDibpOmgPbG433O/L6T81SpRojLxzagkoH6BdlQEKfP4kBwq4+06XFxbNXFkhiRsKQHCQ
+	 LtICVG2JItnbRyMXWA8VoxNs7RDjlaAg1uukAYKe5NXWpRE6e2GpQRclsDtDtME1H+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738097;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h8j5EpTcGM+mOIiaoc65jxf1rS/GRZTJzSO5qdn7sKo=;
-	b=ZKI9Eu40ZGrsUXc2o792lJTiuQeJ+RuItyM64VbtOdYQPkwjhpHn3WIhu5HuFD/UEpfJ
-	 IZh0Da+U5FW+rjxHMZqo9xr/zvvAOvbS0WDKnjaJ1PYh2BaRqvqaPOhKY9y8MvOOxwHrF
-	 9/mwBcBwc9K7ivzgPXbmuMflxA4SbxRGnK2yHrJ91vp+4CUa6HBSlJ+mkH2FYFVVxZpaO
-	 6xEUTm4D01V4Y6djwmToKtRJCMhw3m9d4NlP8KVKTEBT8Ghs333uAWZ3BOe305MCE48xt
-	 j9wQj5k3H+RgDF8q5c9d6rg1flC9gtdqIgt6+RkIRHoHyN977rg9+xY9rBlocbVMViQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+	b=dXnjA9ZMOVhhjqqGCPy0KPZxRzZDRrmoW7Nhw8wr6SnRRUw9/N91iKrfTnRRQtRZ+sYg
+	 vl92WX5dVI3HV7z4NFsjGbEeIiEi49txCGc6JC4t8r0byViF9lg6MEzhfDvIPNAkajLLI
+	 Iv27pE8I6PYfMiCCX739h/YxQCCkX3vhm1EjbgwFSmwaDrskV9jMAbpyt5adQo3EgS8Lb
+	 FVfwxN17NBXdedQe1CeyRS5vZ0iii5r84iZK6yiNgArduFUGA7XF6u6jtBcFsbvPQxU0W
+	 pakcO55CinHYvdMtv+H7tyRYxgIBj07NvoCIbZKFrjcTQlmSWXE1w0NPt7lzYhhkA6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeeZqXGN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b="Vjq7B/Nc";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4071606A32D;
-	Tue,  8 Dec 2026 13:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A248606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A248606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeeZqXGN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67E591F00936;
-	Tue,  8 Dec 2026 13:54:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738097;
-	bh=h8j5EpTcGM+mOIiaoc65jxf1rS/GRZTJzSO5qdn7sKo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LeeZqXGN37SCrnIRONn8Fnfw873efmkuUmDn1TDqL2O++gzX1B7ecCB2tAx1mgW9r
-	 SAJJiWWqyXbNWf3X6aklD0HehA30Quv47o0hvPOi58SkwtF2eoWvccC7J10bYHjTVJ
-	 BQjLcOKahsjg9kKQlrSqGpyNkj5lXHnJDoU46E1g7ApceW5eFY4gzEnRd7gpcDdFhY
-	 M1XUdFn5uyAoQP8Gcz0hq2IWRDBhyoKpmqbO5h+KXSFdYt+3Z1S7WkeAwEirpbIasM
-	 U8xPhQZnDpkxdh6J4wl+wk5lbz7Z4lNMn/hIvl/5k/5xjgNkAxN8+gpjUHYZfWqj9f
-	 qvTjQ7XfYPAUA==
-Date: Tue, 8 Dec 2026 07:54:55 -0600
-From: Rob Herring <robh@kernel.org>
-To: Jacky Chou <jacky_chou@aspeedtech.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Po-Yu Chuang <ratbert@faraday-tech.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH RESEND net-next v7 1/7] dt-bindings: net: ftgmac100: Make
- Aspeed compatibles standalone
-Message-ID: <20261208135455.GA3751271-robh@kernel.org>
-References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
- <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Vjq7B/Nc
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so35968375e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:56:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796738161; x=1797342961; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+        b=Vjq7B/NceijlYRHzodXk3iiwhraBa4IVweWu8G94PcsB477FlfL6vTUihorxVycQah
+         syVXsfC5O18ZwHOqIN3I9LWTKBypF9KiBuSVZJAsOOKdFyLOJBERpqwSAvuboDwXjxRc
+         etGTMGvWbEmHm7vhWhfFKbiHZ9qM/MzAnQAdkvw04hh9/tRugA+4R2veRYxtWDGXvSKv
+         0zwTxFrDj2FeOMH5tDQGHIDp4uAtIQMnqvn7NeNUr6v/8QHyuZT3uqMpJUNlctOgPAZM
+         Pvdv+nMy9B1Bt3SMZDfo83xf4RB82NcVZ4ey5OHjA/V4JLN2yKeXk6AYZTNkg00vOmBC
+         ZSRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796738161; x=1797342961;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+        b=0xSNljGplc6w+rpCV/45aDz328Rfjvh6tQDFhwyHyU1txEjoLULdcPc3yBXnJKA1sh
+         FGfO0W9XdMKlgOVjWmcTv9Ryp7x0OU7n1NDk7yKbSXKw4bf9/+cVzp8wx6oemld77GHS
+         X/rD9Ttfu+r9Ody7tGFis2P9E0Lb7gWrZdfvGZPZ07WMFBJPbC1sjBtDZQKZytUCFU9b
+         AXwtlz0KhJw06/jIX6WiD02kFYLjpRSqRZvIdlflxM/9evV5iAw5lLm34wTxSr86Z2xV
+         hpPdT2MaIisGJOuKcLOwkwwTsThcw10qgwC0r24gyq+pUVvS0u6tPhRSuDAJ/ry/z3/o
+         9vNA==
+X-Forwarded-Encrypted: i=1; AL+hErH1YzlEJN1ou4U9uc3zwPTPixGjVELcwsYKtEaV+NOiLVkOF3GXtTffMjkwTahhguD8OlnSQZOFN1qMYBE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EnhEw0BOmQ87tJkjtGGIVLa1UqKCwAtL+tSOVX4suIJbWS0au
+	9sZnUU5xvfq7mgNaP3SK4liysswA8NEQYkGdrm/l+U6h2FEfuzEngQz+CkU3lfrcFB0=
+X-Gm-Gg: AZFdTZfwplswlyShK+w9341TF1t+YVNNB6E2B9VthV94NbigaTMtiAXUC/xaArEXngP
+	KoOGn0yThzXDd1nmomt1xtZmN0hEVYJ8RRv6gha+7UjUVy/M4jJse+rBXdYBMPHZB9SBGOXFWrV
+	SkLWZHEcbBfoJn3uxP5tJgsDHXPS1F5jVyQopSSryFTgdzeAMUzWoFXtwhpyMMMldCwtCAmULvg
+	0wtCNxk7uoYpt2H+JRYXYhhiTCMQWhDF6de2qDbFQI33GA6pReRqUVrrB3wdAQxIwUMcRmDP+RZ
+	eDclqWIGUtfQnmxTbIvYaWyGoVSooa1xkmDOgCJH97xU5Y6oWnxnslipthuNw1sHR+ko7RdQ0Ls
+	T81sUO43iWefqQwpCuuFOG9N2PPuXttqH6seglDSLmNfkFHTKmpdh80skrdPgbtHLf/QKmXP72q
+	Y9bisiFnMCo628dXdjh+ek/IJnk/V/41HU56UyRvMXYKHL5YPY7bdURFfk9fRddH4aUWnULaoom
+	NcLY4WKXDnElk1XNq7Kpg1JxxINt3CYYUJx5F1Srd9N6iYgTlrEXZW0504/jFZeaf3j1nU7ftR1
+	c9sTU3AD4pabzcYG2LLtMZA37fC0340wVOe2Te8=
+X-Received: by 2002:a05:600c:3acd:b0:4b2:61e5:b2f4 with SMTP id 5b1f17b1804b1-4bbeb8be3e7mr281764185e9.11.1796738161050;
+        Tue, 08 Dec 2026 05:56:01 -0800 (PST)
+Received: from localhost ([140.209.217.211])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a2796sm30517325e9.0.2026.12.08.05.55.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:56:00 -0800 (PST)
+Date: Tue, 8 Dec 2026 14:55:55 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <axgK--TrFI3uaL-w@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <yq5awlpp1nre.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,46 +110,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
+In-Reply-To: <yq5awlpp1nre.fsf@kernel.org>
 
-On Tue, Dec 08, 2026 at 09:57:44AM +0800, Jacky Chou wrote:
-> The aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac
-> compatibles are currently only valid when paired with the generic
-> "faraday,ftgmac100" fallback: if a node ever bound through the
-> generic entry alone, ftgmac100_probe() would set
-> rxdes0_edorr_mask/txdes0_edotr_mask to BIT(15) instead of the Aspeed
-> BIT(30), skip Aspeed clock setup, and leave the DMA mask too narrow.
-> 
-> Make each of them a standalone compatible instead, so none of the
-> Aspeed compatibles require the generic fallback alongside them.
-> 
-> Now that the Aspeed compatibles no longer need the generic fallback,
-> also constrain the clocks and clock-names properties per compatible
-> instead of leaving them generically optional: aspeed,ast2400-mac takes
-> exactly one clock, aspeed,ast2500-mac and aspeed,ast2600-mac take one
-> or two, and the plain faraday,ftgmac100 compatible takes none. Require
-> clock-names whenever two clocks are listed.
-> 
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
-> Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
-> ---
-> ftgmac100_of_match[] has had dedicated entries for AST2400, AST2500,
-> and AST2600 since commit 03a2aba50b2c ("net: ftgmac100: List all
-> compatibles"), so there is no known kernel + devicetree combination
-> where a node has actually bound through the generic entry and gotten
-> the wrong EDORR bit. This part is a binding correctness fix, not a fix
-> for an observed failure.
-> 
-> Note that arch/arm/boot/dts/aspeed/aspeed-g4.dtsi, aspeed-g5.dtsi, and
-> aspeed-g6.dtsi still declare their MAC nodes with the two-string
-> "aspeed,astXXXX-mac", "faraday,ftgmac100" compatible, so this will make
-> dtbs_check warn against those files until the redundant fallback
-> compatible is dropped there as well. That .dtsi change will be sent as
-> a separate series through the Aspeed/arm-soc tree, since dt-bindings
-> changes don't go through that tree.
+Fri, Dec 04, 2026 at 08:57:41AM +0100, aneesh.kumar@kernel.org wrote:
+>Jiri Pirko <jiri@resnulli.us> writes:
+>
+>> From: Jiri Pirko <jiri@nvidia.com>
+>>
+>> Add provider validation, instance registration and lifecycle management
+>> for the attestation family. Each instance is a device of the attestation
+>> class, with a node under /dev/attestation/, and embeds its CTLV
+>> instance and node.
+>>
+>> The provider descriptor is one immutable evidence and MR contract; MR
+>> state follows in the next patch. The core object can be compile-checked
+>> here. CONFIG_ATTESTATION remains unwired until the CTLV handlers land.
+>>
+>
+> [ ... 444 lines skipped ... ] 
+>
+>> +/**
+>> + * attestation_register - Make an allocated device reachable.
+>> + * @att: device from attestation_alloc()
+>> + *
+>> + * Return: 0, or a negative errno with @att still to be put.
+>> + */
+>> +int attestation_register(struct attestation_dev *att)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret = attestation_registry_insert(att);
+>> +	if (ret)
+>> +		return ret;
+>> +	ctlv_publish(&att->ctlv);
+>> +	xa_lock(&attestation_instances);
+>> +	__xa_set_mark(&attestation_instances, att->index, ATTESTATION_REGISTERED);
+>> +	xa_unlock(&attestation_instances);
+>> +
+>> +	ret = ctlv_device_add(&att->node);
+>> +	if (ret)
+>> +		goto err_withdraw;
+>> +	return 0;
+>> +
+>> +err_withdraw:
+>> +	attestation_withdraw(att);
+>> +	ctlv_unpublish(&att->ctlv);
+>> +	attestation_registry_remove(att);
+>> +	return ret;
+>> +}
+>> +EXPORT_SYMBOL_NS_GPL(attestation_register, "ATTESTATION");
+>>
+>
+>I ran into this while implementing SPDM attestation. We should keep
+>ctlv->registered false until all registration steps, including
+>ctlv_device_add(), have succeeded. Enabling callbacks should be the
+>final step in attestation_register().
 
-For something like this, this binding change *should* go with the .dts 
-changes. But since it is arm32 and there's still a gazillon warnings, it 
-doesn't matter. Just make sure both land the same cycle.
+It is the final step already, only not by that flag. A callback runs
+for an ioctl, an ioctl needs an open file and a file needs the node.
+The node is added by ctlv_device_add(), which is the last thing
+attestation_register() does, so no provider callback can run before
+everything else succeeded.
 
-Rob
+The instance is published before the node is added on purpose. The
+node can be opened the moment cdev_device_add() returns, and it sends
+the uevent, so udev or a tool waiting for the device may open it right
+away. An open of an instance that is not published fails with -ENODEV.
+With the order swapped, there would be a window where the device is
+announced and every open of it fails.
+
+The order also keeps the error path simple. If ctlv_device_add()
+fails, what is unpublished is an instance nobody could reach. The
+other way around, a failure after the node was added would have to
+take back a node userspace may have opened already.
+
+What did you see running too early? If it is a callback that runs
+before attestation_register() returned to your driver, that can happen
+with either order, as callbacks become possible at the last step
+inside it. The driver has to be ready for its callbacks before it
+calls attestation_register().
+
+The naming does not help here, I admit: ctlv_publish() sets a flag
+called "registered". I'm renaming that for RFCv3.
+
+[..]
