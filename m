@@ -1,45 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732995;
-	b=FEx5IU/M+AcQusUxU2/OoGr7j2dLuShxQIG3gX116W3YkEYgM8FGQnGGUof1IBgjvU1B
-	 M/KteBkN5YfiK5MCvKioNSvUfyaqT2Enn+X4xUZa7AvhKBfNG/Rr3Gw5JaWNxiThaWsjZ
-	 Bi6+ZeDnQ0RsU957iGej+HTnYQCKEoiP+0CXY0DB7sWFiLe1SWGXadLDgKYZCP1vkZe6h
-	 6blLN7ITBE8Ijj7ZmPyMY/RhUNQ7+dB2xLFKBDyVH0AyLzHQGj4BXChsDqh9p7O7Rkd3N
-	 Q5V2qqtloVZ3JI6G0VoybAjSQ+SUXlcHOmkJEMlMjOlApBwwa1x37aFjE8UBgd4Ufkg==
+	t=1796733018;
+	b=F+IKLk7ENlgKY09Bsys7ayggj0YkE3wt5IQMJm8PWmwKrvtLSdkRbgotkOIgYPcvy1od
+	 FrzmddB9DTSKt9sjn1NIXmtQzK8jEsOYn0okhiquFlcLFEiWte6L3KhV8muOLr/o8zlW6
+	 G/KDEiaahsPNFA+6SZ+KliBJdxud+LfYtE3A3xz3+JYbTKvzeugachmGUVUQmn5ujPE+f
+	 P3QDDw/FfA6rZIelm31oHgHmSZzPQWF9HfITsSAYgfpnuQ9h3bkY8Vm/nk2mC08wqjSK/
+	 To/uDD93V/laXfvfmOnAbZ2L0u+DKoti6gpxloguiTv/v5YY8DB2VrqHt1WGZj+1+JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732995;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=7/rbo6eGBeS9pLLtARyZPhuAYsqWZ8Tz5q7FjDVi4Hc=;
-	b=EDniYsqz8eGU4Gyx5roXYmQ4uPblcvKKtEjGuYPtAp0CvO6taJs4BtB0gKLO26jc1S2r
-	 c+6QFn8ZeBrLkbC4uPGnWrcSH1O81ceHfWDro37VzKs+LpNqOlgH5rx96TSc3hlxGLllN
-	 mEccNmCX/TduCrHVy4t2obYdxd4kaeX26pchxPikd4Y+ZajQMiySJ1C5Jb8zVGQZuKXi5
-	 B0iTRDzTPZTNV37yUpRJ0LuQpIRhilulRMSBfr1iHyVw/penZtRuVUrqNYnlPrVcvIzGA
-	 iSMr8+Mt4DZ+6vEYc4VajSdL6ZrYYnhmXUPr2CLFWhEB4tSBhTlpNDoq27OeGQVcOcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733018;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=W4qqBCSbPyiu2uA4aX2LW7xKM4k2LqUtR45VDGD/gyw=;
+	b=WZ2JDoWcncS+4s+jnx/zxC0MDwS3hYYHc8YLSzR4bl8jK6RioPP9Ledj4Ru+aTxUu41S
+	 bsP390pZ0Cwz/6lKGNoZN8EZVM939n+OubpX7ppuN9Ods5jUV+SPiBokSCrlgdukT3y74
+	 j/rWxWVRvtJ7VN+9vBLSkbqk7AyQSY2BRCJOGtgMXxRStXGxAqZEkLHo0y0hNjhVST2Hw
+	 S3AG0p/DevtiHjvZ8oVaIhawVOsAluKy9oTmQqGmRWCLOAKXBFJLsp8L2rmayahrEUXDU
+	 IlMwWUo0ymmBYV56HP9LX/92Ku8JEpsJcSOAeMkw068ED4B5RmxWXlArpARNa42daew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EbmgWiSB;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QpaahNav;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC09606A31D;
-	Tue,  8 Dec 2026 12:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC09606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD143606A680;
+	Tue,  8 Dec 2026 12:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD143606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EbmgWiSB
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702a0b81a;
-	Tue, 8 Dec 2026 20:29:50 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QpaahNav
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=W4
+	qqBCSbPyiu2uA4aX2LW7xKM4k2LqUtR45VDGD/gyw=; b=QpaahNav1KxmR78Cn7
+	2FGNxtbF0ozYXMmVc68WAPABcY1J0MK1Pkf5Jtdqvwkz6b7T3heJI4Ifb/GdKx+r
+	LKZ7hNWiPKqIZs7RQeoiW+nS/wt1Kfd4dcQSyjlGnfZP/3PC0BeFZbplV28fgOyX
+	+mrv81b0tTaQrGXso5mgmC6MY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3n9NL+BdrSIkPNA--.9056S2;
+	Tue, 08 Dec 2026 20:30:04 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: axboe@kernel.dk
+Cc: io-uring@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] io_uring: restore fixed files when pipe setup fails
+Date: Tue,  8 Dec 2026 12:30:03 +0000
+Message-Id: <20261208123003.2067942-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,141 +58,144 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: venus: vdec: set drvdata before
- video_register_device()
-Message-Id: <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:29:39 +0800
-Cc: Bryan O'Donoghue <bod@kernel.org>,
- linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa255a1b28303a1kunm75e8e7f7164d1a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUweVk5KSh1OH0wZGR0dQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=EbmgWiSBTuXp86b9x/HgzOgiPYzmRhaZJxLfFNtkjf0zCGCp7eDmNUAC4JqWF6+eQhjTCRS35NacW7sav4mVJPEGyWE7UoNZPN/FAywwZR+RBmIUi0c2HtrD9da3ccCAVcvYc4l+FtRB17sS54QAE1mSPcJEbGH4BNuqalCJM2s=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=7/rbo6eGBeS9pLLtARyZPhuAYsqWZ8Tz5q7FjDVi4Hc=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n9NL+BdrSIkPNA--.9056S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Ar17Kr48WFWUGryrGr1UGFg_yoW7tw17pr
+	4Yk345ta45KF47KFnxtayDXFyS93yfCrW5XFnrXr43Za13Xwn7KF4I9r1ruF1qqr4kC3ya
+	ywnYg34rWw15Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZjjkUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0AzxAGsX+Ezq3wAA3Q
 
-vdec_probe() registers the video device before it stores anything the
-open path needs: video_register_device() is at
-drivers/media/platform/qcom/venus/vdec.c:1812, while the core->vdev_dec
-/ core->dev_dec stores (:1816-1817) and video_set_drvdata() (:1819) come
-after it (master 292ac9b693fa).
+Hello,
 
-Once video_register_device() has returned, the new /dev/videoN node can
-be opened and vdec_open() runs with video_drvdata(file) still NULL
-(:1682).  It stores that NULL in inst->core (:1697), and the first
-dereference is in vdec_inst_init() (:1715): frame_width_min() reads
-core->codecs_count of the NULL pointer via get_cap()
-(drivers/media/platform/qcom/venus/hfi_parser.h:22) and
-venus_caps_by_codec() (drivers/media/platform/qcom/venus/core.h:582).
+When IORING_OP_PIPE targets two explicit fixed-file slots,
+__io_fixed_fd_install() may replace the files already in those slots. If
+copy_to_user() then fails, io_pipe_fixed() removes the new pipe endpoints
+but does not restore the previous resource nodes. The request completes
+with -EFAULT, and subsequent fixed-file operations on the replaced slots
+fail with -EBADF.
 
-Trace from a v7.3 KASAN test kernel with an unmodified venus_dec module
-built from the same source.  The open() came from a second CPU while the
-probe thread was held for 3 s right after __video_register_device() by a
-kretprobe test module:
+This is reproducible by a single-threaded process. The lock is held across
+the copy_to_user() call, so concurrent slot reuse is not needed. The
+failure path also needs to restore the first slot if installation of the
+second endpoint fails.
 
- BUG: KASAN: user-memory-access in vdec_open+0x2e2/0x960 [venus_dec]
- Read of size 4 at addr 0000000000007820 by task cat/88
- CPU: 1 UID: 0 PID: 88 Comm: cat Tainted: G        W  O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  vdec_open+0x2e2/0x960 [venus_dec]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: unable to handle page fault for address: 0000000000007820
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Keep references to the original resource nodes until the operation
+commits. On failure, remove any installed pipe endpoints, restore replaced
+nodes and the allocation hint, and drop references for nodes that were not
+replaced. On success, drop the saved references so successful replacement
+keeps its existing behavior.
 
-0x7820 is the offset of codecs_count in struct venus_core on this build;
-it lies below the user address limit, which is why KASAN labels the read
-a user-memory access.  The page fault and the Oops shown right after are
-what a kernel without KASAN prints for the same read; the opening task
-is killed either way.
+Source version: Linux 7.4.0-rc5
+The linked reproduction instructions pin the exact source commit.
+compiler:       gcc 11.4.0, GNU ld 2.38
+QEMU:           qemu-system-x86_64 6.2.0
 
-Move all three stores above video_register_device(): video_set_drvdata()
-so that an open() always finds the venus_core, and the core->vdev_dec /
-core->dev_dec stores because the same window reaches them as well =E2=80=94=
+The unpatched kernel returned -EFAULT from IORING_OP_PIPE and then
+-EBADF for fixed reads from both replaced slots. The free-slot control and
+successful-replacement control passed. With this patch, the fixed-kernel
+control rearmed the original eventfd and read value 3 from slot 0 and value
+2 from slot 1 after the failed request. The free-slot control, successful
+replacement control, and failed second-installation control also passed.
+Both kernels were built from the same revision and configuration.
 
-vdec_open() passes core->vdev_dec to v4l2_fh_init() (:1739), whose read
-of vdev->ctrl_handler (drivers/media/v4l2-core/v4l2-fh.c:25) still
-faults if only the drvdata store is moved.  If the registration fails,
-the error path at drivers/media/platform/qcom/venus/vdec.c:1826 resets
-the two core fields before video_device_release(), so that a failed
-probe leaves no dangling pointers behind.
+Console output (unpatched kernel):
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/unpatched-console-output.txt
+Fixed-kernel control output:
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/fixed-kernel-console-output.txt
+Kernel config:
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/kernel-config.txt
+PoC:
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/poc.c
+Fixed-kernel control PoC:
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/fixed-control-poc.c
+Initramfs init:
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/init
+Initramfs builder:
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/build-initramfs.sh
+QEMU runner and full build instructions:
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/README.txt
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/run-qemu.sh
+Proposed patch:
+https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/patch.patch
 
-Fixes: 7472c1c69138 ("[media] media: venus: vdec: add video decoder =
-files")
-Cc: stable@vger.kernel.org
+Fixes: 53db8a71ecb4 ("io_uring: add support for IORING_OP_PIPE")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- drivers/media/platform/qcom/venus/vdec.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ io_uring/openclose.c | 37 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 33 insertions(+), 4 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-venus_core and venus_dec modules built out of tree from an unmodified
-v7.3 source: an open() of /dev/video0 from a second CPU while the probe
-thread was held for 3 s right after __video_register_device() by a
-kretprobe test module produced the report above in 3/3 runs.  With this
-patch applied the same test gave no KASAN report or Oops in 1/1 run, the
-open() in the window returned and the probe resumed normally after the
-hold.  A minimal variant that moved only video_set_drvdata() was also
-tested and still crashed in v4l2_fh_init() in the same window.  The
-module builds with this patch and checkpatch --strict is clean.  The
-probe order is the same on master 292ac9b693fa, where the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/platform/qcom/venus/vdec.c =
-b/drivers/media/platform/qcom/venus/vdec.c
-index 6a43ea191da1..75c4bd62cab7 100644
---- a/drivers/media/platform/qcom/venus/vdec.c
-+++ b/drivers/media/platform/qcom/venus/vdec.c
-@@ -1808,15 +1808,14 @@ static int vdec_probe(struct platform_device =
-*pdev)
- 	vdev->vfl_dir =3D VFL_DIR_M2M;
- 	vdev->v4l2_dev =3D &core->v4l2_dev;
- 	vdev->device_caps =3D V4L2_CAP_VIDEO_M2M_MPLANE | =
-V4L2_CAP_STREAMING;
-+	video_set_drvdata(vdev, core);
-+	core->vdev_dec =3D vdev;
-+	core->dev_dec =3D dev;
-=20
- 	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret)
- 		goto err_vdev_release;
-=20
--	core->vdev_dec =3D vdev;
--	core->dev_dec =3D dev;
--
--	video_set_drvdata(vdev, core);
- 	pm_runtime_set_autosuspend_delay(dev, 2000);
- 	pm_runtime_use_autosuspend(dev);
- 	pm_runtime_enable(dev);
-@@ -1824,6 +1823,8 @@ static int vdec_probe(struct platform_device =
-*pdev)
- 	return 0;
-=20
- err_vdev_release:
-+	core->vdev_dec =3D NULL;
-+	core->dev_dec =3D NULL;
- 	video_device_release(vdev);
+diff --git a/io_uring/openclose.c b/io_uring/openclose.c
+index 29fe31f16a2b2..30fcb1a0ec9a7 100644
+--- a/io_uring/openclose.c
++++ b/io_uring/openclose.c
+@@ -348,8 +348,13 @@ static int io_pipe_fixed(struct io_kiocb *req, struct file **files,
+ {
+ 	struct io_pipe *p = io_kiocb_to_cmd(req, struct io_pipe);
+ 	struct io_ring_ctx *ctx = req->ctx;
++	struct io_rsrc_data *data = &ctx->file_table.data;
++	struct io_rsrc_node *old_nodes[2] = {};
++	unsigned int old_slots[2] = {};
++	unsigned long alloc_hint;
+ 	bool alloc_slot;
+ 	int ret, fds[2] = { -1, -1 };
++	unsigned int i;
+ 	int slot = p->file_slot;
+ 
+ 	if (p->flags & O_CLOEXEC)
+@@ -358,6 +363,17 @@ static int io_pipe_fixed(struct io_kiocb *req, struct file **files,
+ 	alloc_slot = slot == IORING_FILE_INDEX_ALLOC;
+ 
+ 	io_ring_submit_lock(ctx, issue_flags);
++	alloc_hint = ctx->file_table.alloc_hint;
++
++	if (!alloc_slot && slot > 0) {
++		old_slots[0] = slot - 1;
++		old_slots[1] = slot;
++		for (i = 0; i < ARRAY_SIZE(old_nodes); i++) {
++			old_nodes[i] = io_rsrc_node_lookup(data, old_slots[i]);
++			if (old_nodes[i])
++				old_nodes[i]->refs++;
++		}
++	}
+ 
+ 	ret = __io_fixed_fd_install(ctx, files[0], slot);
+ 	if (ret < 0)
+@@ -383,16 +399,29 @@ static int io_pipe_fixed(struct io_kiocb *req, struct file **files,
+ 	 * they must still hold what was put there.
+ 	 */
+ 	if (!copy_to_user(p->fds, fds, sizeof(fds))) {
++		for (i = 0; i < ARRAY_SIZE(old_nodes); i++) {
++			if (old_nodes[i])
++				io_put_rsrc_node(ctx, old_nodes[i]);
++		}
+ 		io_ring_submit_unlock(ctx, issue_flags);
+ 		return 0;
+ 	}
+ 
+ 	ret = -EFAULT;
+ err:
+-	if (fds[0] != -1)
+-		io_fixed_fd_remove(ctx, fds[0]);
+-	if (fds[1] != -1)
+-		io_fixed_fd_remove(ctx, fds[1]);
++	for (i = 0; i < ARRAY_SIZE(fds); i++) {
++		if (fds[i] != -1) {
++			io_fixed_fd_remove(ctx, fds[i]);
++			if (old_nodes[i]) {
++				ctx->file_table.data.nodes[old_slots[i]] = old_nodes[i];
++				io_file_bitmap_set(&ctx->file_table, old_slots[i]);
++				old_nodes[i] = NULL;
++			}
++		}
++		if (old_nodes[i])
++			io_put_rsrc_node(ctx, old_nodes[i]);
++	}
++	ctx->file_table.alloc_hint = alloc_hint;
+ 	io_ring_submit_unlock(ctx, issue_flags);
  	return ret;
  }
+Thanks,
+shaos
 
