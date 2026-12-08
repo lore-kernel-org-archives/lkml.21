@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721408;
-	b=oQlEw/9MwtbfuAY93DUDDm655r2xyc9E2KUqZo3e1PEry2Jln8VZj5oj40fW7vd+CZJu
-	 nyZ6C+pgdXHtbYMQqb9EFEwb5sN+sesJiPXehiw3PAvT4RLyhj0pWnOEXRe6JCsoXLW26
-	 mdYpXpS0MkN1WtDd+MLNcVFUP7cxcxs2r08qDxEIUoPO0TEcDJ9vAVjWYdloshPebkSgU
-	 pqmxJFNxD4MXyWwW8HzLicpLxeVtx+oxsDhrY68e1jT6MjxqPMADWnojRwBcQMfIfpNZv
-	 n5EZbnZBqRJmmkjJB95L7cqEelGm681Ms1BCO6fxNBeM2QxeyG+WYTtDDWgJag/gpVA==
+	t=1796721430;
+	b=2W9t32IKq1VhTDkiX9hcsHwC/Jm+ABbjF7zwP+6V5JuhCTKRkf5IO03PuyIPBelkYtRI
+	 XzZO3AApet9slnt1eba/lpn/3Txfh9yTvEODtK+aasENAEfqju+n1hNpTlb+M7V1rZ51R
+	 0uSCcNcMWF3DRH80E+Fzni9sz1l6zORftVGt8TPQUrDGA2oBsAIId5lK7M9XDzxxRpSRN
+	 w472Bqlyli6lWG6G/dMJLQ/DEEX3chJ5As5OaDl716SN/ZaMMdrR4mDTSKkyRLB1rIkNV
+	 5+lJqKomaKiFKNlglrglorJx9cdJwQRacONG4kc/jm0uSvh/oMibzrPSSSLL2XjXDZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721408;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=SuestZH6LuC+LqxlFPmn4POFXBmKKIBzgvfLAwCYEgQ=;
-	b=IwaKjdDZLnRRMzIgTlEorO/tAqHmIcd2CtJG59vdBxk5dvhzQrQbNUfLZp5FxV34PaQy
-	 Vdls/fW9LMwrkjsCt0osDK2KiVJz85ePlJFwjrS4DVUSFAnLt77IGP2ofGvdn84NsThcY
-	 xeg+BQgHQ/fq60jG1dwGPZB2/kYlOiXBlgNLGlyfL/iJQDr/p77jOIZCoU/RIkAmlovkY
-	 YADveLcMF4l1M8z8pEfCHA1shD7WMs1GGfjF80c+GK0qF4uXV+w4MPMfB3RyT3A3qyLbI
-	 CiM23SWVlxzUHqfMLCOQKihUb3NvkFeQf/BqrbD32ddl80Of0gO44FtW4TGVFSg7ozQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721430;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NYCO/ZSYri246Qdz8MhRcFqEBsIx3az5Vy/gJUtmLrY=;
+	b=vnLoqvWMO8ZS2VhwjHqsUI/OhVHNrLhDrVKzsyNS0HUELZWnFsKEQYt0qco99GElvOMr
+	 U1sFYTj+l1jGFhUKMaVCNntWFfDrv2aLjOEDZh15V38mYlPyI1NCTdKsZEaSQzDEBBrVr
+	 SY1fwApeyB3Mi0+MSlG5GdKzktXYQEe2t/NaqV4Ln+nT86vHCSBTUriLg0ugnwE0NgFcA
+	 T7k6qKKoH5ereAtkj7OQF4vZvCyc2jW3qt9tn1ACVqTAWsaffpiJAB2hq5E0X79lw456D
+	 /m0ZO+2ID1PFXJxl6Hhg35rLwPd4dVPb97EtyORysfe98CVJ8XJ24vZOZWCTfd4vqFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NaGGqki9;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1148606A31D;
-	Tue,  8 Dec 2026 09:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1148606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 0E71068CFE; Tue,  8 Dec 2026 10:16:44 +0100 (CET)
-Date: Tue, 8 Dec 2026 10:16:43 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Kenta Akagi <kenta.akagi@linecorp.com>
-Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Ibrahim Hashimov <security@auditcode.ai>,
-	Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org, gerencia@idkmanager.com,
-	mlombard@arkamax.eu, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
-Message-ID: <20261208091643.GC1483@lst.de>
-References: <20261207102116.70518-1-kenta.akagi@linecorp.com> <20261207102116.70518-2-kenta.akagi@linecorp.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C543A606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C543A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NaGGqki9
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so2073643a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:17:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796721429; x=1797326229; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NYCO/ZSYri246Qdz8MhRcFqEBsIx3az5Vy/gJUtmLrY=;
+        b=NaGGqki9O7ABM3dD1zGUAMDYnlFG3eN4HtGXSnhPvz9YrWCcBeDfZp8XC7HUgEgV8b
+         9yEmUuDn8Ed1y3IYL1XdM9/CoCMaaQHO4SaL6ZVFoIuzG9rIqlSWewFoeLjCMjlubcqn
+         ZhlTNscVgetiFvSG/pI3bgkaChu6e8SESrvAiJ6ndyF+sInSL3hvNGFz6j7TI0jEjnnT
+         uZF4BSn5WCyQ5gvwcq8HnnE34sFN5rFbsELJXVM7YaM1BchVtxg0Fooui5kvsbghvvas
+         AsgLghm+Ly/1fzps9+9UjnQom7RFDsRm68kc/uiLX/yLlcfMhmN7AoJD5MNCs/gXswky
+         gFeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796721429; x=1797326229;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NYCO/ZSYri246Qdz8MhRcFqEBsIx3az5Vy/gJUtmLrY=;
+        b=gueHmEOolIVR/UZ7MdKggFa9BE/597ZezOIAGcrA7nZ+1hHXIpv/+Vk8h1tuFPZ9Zf
+         wB+DbkpU05I7YO3jvKM8x0uRBZRJjrpYmEy9N0obRZgSOUNryy17NZI2qsOanjOc2r9Y
+         wGRid2APsS6UN3FrbuZ+UFwPEVzIST4Ol2tvfVo5AV94QTffkLyK+V2OlbzkecwtbVxn
+         R6BBIlKO6zN/45/1j1+nUfvG7oYld6oxC2qGKEHsvDiRWLDWZD6KbUe+65pGWGPQm6x1
+         Y2f+gBtOpgIOgJAF0UmRJTqtVTkd36Nvz40Uy91CZjSR5UGu5upzQMp5r4x287eJe8g6
+         YY2w==
+X-Forwarded-Encrypted: i=1; AL+hErEYQ2QijeU7Tumr6vSkxGj7lGG2AJD5s7ogXZ8QoOqff6HkVmioFpac4dfqp4z4o278cusL1rumQfjmuOA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUS2syKpzdEcVMIV++7ViZWHk2iCjnfm5LF1Brqe4Univ/QDV0
+	+gHJzF7rWfgZ7os1JmX7fjEmvUGEU3945u7h4z+4IZ/rDy7SxcxCfqCp
+X-Gm-Gg: AZFdTZeajxRNBUT8rz9sV0MfRpF/6rp6ct69ES8OI2ZMD4IauhCULG3zxw53vuSsWbB
+	Ueppr+Nj++mjj0wJ6Anriaa2Mm5P6A3N7wf2jhvN2qdy+crdCHZ+UGM/igmzaoCMiKGwvTMMkwB
+	la5pHxs8OHnJlVWXoJjeRT3rIhgx+BUgxlehAN6n7wmU2mMHP25wSsfg+tk0rh4/fDKxD/CE6Vd
+	0cOZ7H/Jdonn0I3cRA21O/9pCqpMQNzboaApYZawnxSHlPTaoYBIPFfMga3hccPkePjLz3l0Wpe
+	opxpf/6eX6MvwPYcek9HsqhEF1YXqG0puETvoY6HaDzmXM9xiMU4AJgKq1wwk2TwIiiQl4eEVVL
+	DIIuaWk7QJLpwTO7DGPnC8fGVRV75FCqmu0qYrFuBlOpYsZcdYytmpQyTMEG5NQ/UtCOTPaRIw4
+	xF8+TMlhVX9ReT2547ZQjXVI/WnQb+kdfzA6NZKd+F1gdHVpFFw7ayNRByOhMdfJk7xF10hjNut
+	NoIfTWPDdKUOwqCZr2dHSZVQore/erT72l3cWQa3IMGksaI37Kj7xHN4IFzV4of2VFaziiWvkfK
+	oyoNJXig9QYGjwrHkk5aWF5FuTxPJFO6crgsO9wYXzljGUYN7xW+jal7MT4MFoHX11m3uQ==
+X-Received: by 2002:a17:90a:d885:b0:3b4:d6a6:e5b with SMTP id 98e67ed59e1d1-3b5e0622a5cmr10550143a91.33.1796721428966;
+        Tue, 08 Dec 2026 01:17:08 -0800 (PST)
+Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd54d15sm3303726a91.16.2026.12.08.01.17.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 01:17:08 -0800 (PST)
+From: Zhao Li <enderaoelyther@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Johan Hedberg <johan.hedberg@gmail.com>,
+	Howard Chung <howardchung@google.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Bluetooth: L2CAP: Fix remote removal of fixed channels
+Date: Tue,  8 Dec 2026 17:16:48 +0800
+Message-ID: <20261208091648.26753-1-enderaoelyther@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,61 +97,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207102116.70518-2-kenta.akagi@linecorp.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 07:21:16PM +0900, Kenta Akagi wrote:
-> Commit 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating
-> command buffers") added a command-wide SGL length check before buffer
-> allocation. The check rejects lengths above NVMET_TCP_MAXH2CDATA,
-> currently 4 MiB. ICResp MAXH2CDATA only limits the data in each H2CData
-> PDU; it does not advertise a maximum command transfer size.
-> 
-> However, nvmet-tcp does not provide get_mdts, so Identify Controller
-> reports MDTS=0 (no maximum transfer size) by default. An initiator can
-> therefore submit commands transferring more than 4 MiB, which the target
-> rejects with NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR.
-> 
-> Provide an nvmet-tcp get_mdts callback returning NVMET_TCP_MAX_MDTS,
-> set to 10. With the current CAP.MPSMIN of zero, this advertises 4 MiB.
-> The existing allocation protection and per-PDU limits are unchanged.
-> 
-> MDTS and MAXH2CDATA describe different limits, but nvmet_tcp_map_data()
-> also uses NVMET_TCP_MAXH2CDATA as a command-wide allocation limit.
-> Match the advertised MDTS to this existing limit so initiators avoid
-> submitting commands that the target rejects.
-> 
-> MDTS enforcement remains a follow-up. Passthrough is unchanged:
-> nvmet_passthru_override_id_ctrl() may report MDTS > 10, but no failure
-> has been reproduced.
-> 
-> Fixes: 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating command buffers")
-> Reported-by: Alfonso Kuen <gerencia@idkmanager.com>
-> Link: https://patch.msgid.link/20260829013900.10392-1-gerencia@idkmanager.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
-> Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
-> ---
-> v1: https://lore.kernel.org/linux-nvme/CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1LN=6fijovzT6E0H55w@mail.gmail.com/
-> No changes from v1, except for the trailers.
-> ---
->  drivers/nvme/target/tcp.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-> index b649eb61cb7b..d2c1a91a3352 100644
-> --- a/drivers/nvme/target/tcp.c
-> +++ b/drivers/nvme/target/tcp.c
-> @@ -25,6 +25,7 @@
->  #include "nvmet.h"
->  
->  #define NVMET_TCP_DEF_INLINE_DATA_SIZE	(4 * PAGE_SIZE)
-> +#define NVMET_TCP_MAX_MDTS		10 /* 4 MiB with CAP.MPSMIN == 0 */
->  #define NVMET_TCP_MAXH2CDATA		SZ_4M
+l2cap_disconnect_req(), l2cap_config_req(), l2cap_config_rsp() and
+l2cap_le_credits() look up the channel named by a CID among all
+channels of the connection, fixed channels included, and disconnect it
+on a Disconnection Request, a failed configuration or a credit
+overflow.
 
-Can we please calculate the NVMET_TCP_MAX_MDTS based off
-NVMET_TCP_MAXH2CDATA?  And also add comment on why they are set to
-the same value based on your commit message?
+Fixed channels are set up with the link, not by a connection request,
+and are not automatically set up again after removal. Without the LE
+SMP channel, smp_conn_security() can return 1 as if the requested security
+level were met: locally initiated channels can proceed without
+encryption or authentication, and Pair Device can report success
+without pairing. Removing the ATT channel closes its socket, and
+removing the BR/EDR SMP channel stops cross-transport key derivation.
+
+Only channels set up by a connection request can be disconnected,
+configured or given credits, so treat a CID below
+L2CAP_CID_DYN_START as unknown.
+
+Fixes: 3defe01a4839 ("Bluetooth: Add L2CAP Disconnect suppport for LE")
+Fixes: fad5fc89594d ("Bluetooth: Add LE flow control discipline")
+Fixes: 70db83c4bcdc ("Bluetooth: Add SMP L2CAP channel skeleton")
+Fixes: ef8efe4bf8b5 ("Bluetooth: Add skeleton for BR/EDR SMP channel")
+Fixes: 96298f640104 ("Bluetooth: L2CAP: handle l2cap config request during open state")
+Cc: stable@kernel.org
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+---
+Tested in QEMU with hci_vhci and an emulated device. The patch blocks
+fixed-channel teardown through disconnect, configuration and credits.
+The LE tests wait for SMP instead of sending unencrypted data. Dynamic
+LE and BR/EDR channel tests are unchanged. W=1 and smatch report
+no new diagnostics.
+
+AI assistance was used.
+
+ net/bluetooth/l2cap_core.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index edbfb775a375..4ff9a08230ee 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -4740,6 +4740,11 @@ static inline int l2cap_config_req(struct l2cap_conn *conn,
+ 
+ 	BT_DBG("dcid 0x%4.4x flags 0x%2.2x", dcid, flags);
+ 
++	if (dcid < L2CAP_CID_DYN_START) {
++		cmd_reject_invalid_cid(conn, cmd->ident, dcid, 0);
++		return 0;
++	}
++
+ 	chan = l2cap_get_chan_by_scid(conn, dcid);
+ 	if (!chan) {
+ 		cmd_reject_invalid_cid(conn, cmd->ident, dcid, 0);
+@@ -4864,6 +4869,9 @@ static inline int l2cap_config_rsp(struct l2cap_conn *conn,
+ 	BT_DBG("scid 0x%4.4x flags 0x%2.2x result 0x%2.2x len %d", scid, flags,
+ 	       result, len);
+ 
++	if (scid < L2CAP_CID_DYN_START)
++		return 0;
++
+ 	chan = l2cap_get_chan_by_scid(conn, scid);
+ 	if (!chan)
+ 		return 0;
+@@ -4980,6 +4988,11 @@ static inline int l2cap_disconnect_req(struct l2cap_conn *conn,
+ 
+ 	BT_DBG("scid 0x%4.4x dcid 0x%4.4x", scid, dcid);
+ 
++	if (dcid < L2CAP_CID_DYN_START || scid < L2CAP_CID_DYN_START) {
++		cmd_reject_invalid_cid(conn, cmd->ident, dcid, scid);
++		return 0;
++	}
++
+ 	chan = l2cap_get_chan_by_scid(conn, dcid);
+ 	if (!chan) {
+ 		cmd_reject_invalid_cid(conn, cmd->ident, dcid, scid);
+@@ -5566,6 +5579,9 @@ static inline int l2cap_le_credits(struct l2cap_conn *conn,
+ 
+ 	BT_DBG("cid 0x%4.4x credits 0x%4.4x", cid, credits);
+ 
++	if (cid < L2CAP_CID_DYN_START)
++		return -EBADSLT;
++
+ 	chan = l2cap_get_chan_by_dcid(conn, cid);
+ 	if (!chan)
+ 		return -EBADSLT;
+
+base-commit: 37d36a7c7d904fe7f4151c575ddebe2111a7cad1
+-- 
+2.56.1
 
