@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690680;
-	b=lDZwnray2Kif96+MiVx8NLidKkhB4d8k4XWnWZX+lmltVyJbF82grjxrEbL3D1z/GnjA
-	 9OyLdkiSqrfXinRp+2bepdY9lqH2xIOXxXKrx+yqeSa8IbdS4RYnviv9IcNduodL+V1HM
-	 2/nObSqyHgXIR07z+2nh3d4jMu3adriTpZnxP5ChZo5sh1idzReI71cx5D1P5lwIz/nUI
-	 aRdpj6dvfGjtQ/hXdxrlmdVRzIDJEcbyjH+WQZXylzrLImE0xK569RLl0GUcYj9sqGzCZ
-	 ATp1vq8vVT9l7leMoQJ0TldxhMMbsHoNuW5Usuw9g39/GsAnW2Fo4hogKZjPBlEWVJg==
+	t=1796690703;
+	b=LjRKuGU4RbQv3gh4jEkvN4BKjEqcQEoLruJUagOpIj/iSSpeD7KnTfn02sYbgddMec/j
+	 pLopko0f8UXbqZKRBx9WvBfpnsFLxfjTNEv8dALIU6ws8gjQPbzd8XLLTBPV4o+92hUCZ
+	 gAYexL0MuU9ymtxUyyXU0GazOfD1iFn3rvI1WPyVyim2AeN0uS7qRk84NFC33N4FUEOp4
+	 2W4aY3LO5q1J3fEXmEZJPy5pYr6ikCRNsQbpBQUrIJgHV6smD/5X7EskTo+r5nYfzURXW
+	 n0LeE6wJ7Pzqmh3RVJEvBx5W8zXgz12PEsBl5m9XHnmlqJQ2h0o6JQUQDvUu/coLS5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690680;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mhtSir/6m3PNf/5MDU3FwQR2Bt8rNIw7D+gwtRzhgXg=;
-	b=n/IGlVUBd5JOoOtCV9LOv65PXM48XETQONTAT4qI4u2PiWHCIx1ZVF4VBtEt+Cozuw8i
-	 RUgd4tPm8df+YXS8C0ZsEVwZPpXgsndTZDNG3bMpsyG9HJ5mzhmNxgCRRfstKRqvpl297
-	 fuoAFJ7Zy7J+0OK41Sq96BdtlfeHZ37qssF1mv6VoreTW88TfAyr2ZbJFEU4WYyWOl5O5
-	 DzlvK+UdYR6K+s7QP71RjdZ5HutdZI9aXkaXvRAuRQBqiH/XRcpmrh0LyWKxszkaeKH7o
-	 YCgxk0QznURDaffqe4WrxstTJuWalnISMb2R44rIScdIXiCSmhVqbUWOxmZy0iXAteA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690703;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7CQtzruYgky8WDsqBQ4EQmDg+TiaSW5cPyibRcRQHnQ=;
+	b=YjLEmI8w17qmVpoPy5dwfp1JlC5/xyBVAaxFL7/UPhPRZi6Cfh+wjmiWWDSJslibPVHb
+	 alm/tmOH33gC/Z6xgHlAlpAGyZzRIhtQGMDZWw0antHfHf53miUXJYBXDZZ9z/Dmv7FOC
+	 37IPbULgZaHwl9tG5NBb0yIvNBQ5+SSQeHABlf8terQWPHRudoyYTwXKDzW7lNFhiKjKd
+	 Fq5udFA20pA0st8PvS8O3izmX3x9lLYxwEU0BO3magkfpIjLux+s2rCVJFgYl50Ibxaqh
+	 T5TE4nxHw2KVMxcGGQsKdY9lRjE8DrjYjvCiR8QowBejYH0rYyH2Oyvn1c8tfNKb0LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tOZQKMBA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hnVR0FwN;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914A7606A68D;
-	Tue,  8 Dec 2026 00:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97849606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:45:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97849606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tOZQKMBA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EAD61F00A17;
-	Tue,  8 Dec 2026 00:44:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796690680;
-	bh=mhtSir/6m3PNf/5MDU3FwQR2Bt8rNIw7D+gwtRzhgXg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=tOZQKMBAVDG5rEyAOGCk7Vx/TT5i+Iz15fWuHCANZ1gDYT4WVrii9+b3rTPog6GQ3
-	 w85NaCff8FGdmTFho+D5NNevVxTgKrLOAIhERNPWMAztMyj+eXjj93Y9GgZLSrfZvW
-	 LosPtO27MmyrN7bvTo5K3G8wViAoQbvBfZEDjVnA=
-Date: Tue, 8 Dec 2026 09:44:37 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Kees Cook <kees+treewide@kernel.org>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	=?iso-8859-1?Q?=22Uwe_Kleine-K=F6nig_=28The_Capable_Hub=29=22?= <u.kleine-koenig@baylibre.com>,
-	Jin Qian <jinqian@android.com>, Yurii Zubrytskyi <zyy@google.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Bjorn Helgaas <bhelgaas@google.com>, stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform: goldfish: pipe: Fix NULL deref in open()
- during probe
-Message-ID: <2026120850-impending-avalanche-1b65@gregkh>
-References: <15740C8F-368D-47BE-9772-D2423B8903D7@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hnVR0FwN
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03eeda984so22542395ad.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:45:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796690702; x=1797295502; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7CQtzruYgky8WDsqBQ4EQmDg+TiaSW5cPyibRcRQHnQ=;
+        b=hnVR0FwNqF1Kf0xJyuBbjzuLjPyEhGObtyUy+8NaMJKnA1+frQD7LyKDnulvert67Z
+         3oQee+DOYVktN4HD4AJRX/a6szJPe2NCaKXgQbMFZOiQb4N+E7MQFCG8gczluvEXnCvS
+         W4h9ohgHvWUFOHsvaeqhs+RhdJjKYmskWfdsXxmK+QRAv9MDEjvxwL/U+HA0aa3jTW7N
+         f7bH8paf/Z95KW3TJcka1usdVWpPdXBTwrN325iLjPw1q437c+CeBn9gSNSKRne6n0sk
+         tq4zNgLfKMOxcti+9oHfJJY4frtpj/nLsa8mIpt2VDWV6TCw5FgdIuLsyIiXI/IQIRtr
+         k3gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796690702; x=1797295502;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7CQtzruYgky8WDsqBQ4EQmDg+TiaSW5cPyibRcRQHnQ=;
+        b=0+wxcNVDBabRISLu3tcqSdDfo3mHE1sa+ShAnmni5XriVbeRQ7Hslx/0KkMGbGlw/G
+         HNJVe5JEWDVEBCj/nM11ry+deyhD9yYiGjWHVjnu8RruZ962EMzsLIEOcSXu+00KagPi
+         3egIZ/KaFfjfqnDlTAhAvAvY3rtEWM34x4YVg98Mb95Uk2E87Yz74J6VKKQIz0wEWQoi
+         OBdQSJIYHZlyCs2KQo9aY49BjWKBen6wfa4KD1f2Q1jI3z44WVoyKTgZAy/xq/g4/450
+         dlIe8R41RzCFGb9rzD2ajUudqkhP7UJW+kvexFHQI/aSiA8pfr30Iu+pHU2IlgxqqSkE
+         ECXQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+WoA17sCM78VMxrOGJ1+k/yUXUWh1qoOQIn+suO/dHKmIIhvwQJIVk/sNdO6NWjZa9BGDFJsY/bkKt8E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7QLLMzCvApMMxcAH+WsFyDm3jNtnsWI/UEzNRXsDmjE7BsR/2
+	JRSoQiWt8o/GCNQgduRsGiIGBkFqdfKQzE4rhFfPASELrUWNHR+Ae663
+X-Gm-Gg: AZFdTZdPE7IJkG+dDfkOEEHvSnrwv93ALSTBW9m6tdssozU48uHNctrrzRoFSmvoaLH
+	HZBqdGp+JANCiyMl24OEJR/OBPTQtQ9CIO1XmbOtKOj301/ASrsSBBPGsQzXzfB3ywxk69VJteY
+	uvMhE8iWAa9ifd9Hm5Djc8hMmMQREEzqvgHZs9StgLGzxTFQiGyzPBn3xbc/vYwGfpbJEhrRvT4
+	oqaFl3xyxiHls5jSjXGbdgj6yDQFVSEqTWGcNFMq6ZHRuuyyAsLmPj9xs4K9mgCL69llbg5TL/M
+	Y69iFi0bsgnYOvOuPc/wUspUyWLZ+TWUbDLOsHRKEE+xYvBO2vR5h8RGW0d8zi2OZOs9iuVahOl
+	Xa9y6dxITxdelLF877lqjaRumJnUA1UmxQOz6BIqXj6u/GxfHDpJGQsuPuAdngPij4PghuF9jya
+	8wK7I7GE0/aq+wGeNw2+8UP80Jqf6YNghLJhElEA3fn2ASn5JIEcZzlA3FYSloT6RQHviM3IF3u
+	vdLuEUf4ipYl5JLQivAH4DkQrCtUtNc5sx6u+VdvBJE2snaXEe98DBgOwxEC3vYskew4Z0GTd0j
+	kz5tDDGDBndc2vZqO4Xxln66ktWL+61zfk1PQcY2/uSUsNmM0Op8i5I=
+X-Received: by 2002:a17:90b:1644:b0:3b3:cb22:72cc with SMTP id 98e67ed59e1d1-3b5e0637a23mr11129344a91.32.1796690701823;
+        Mon, 07 Dec 2026 16:45:01 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f26daf8sm422333a91.0.2026.12.07.16.45.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 16:45:01 -0800 (PST)
+Message-ID: <947f1a8c-5c36-4f1b-adf6-bcdec2c2b5b1@gmail.com>
+Date: Mon, 7 Dec 2026 16:44:59 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,129 +92,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <15740C8F-368D-47BE-9772-D2423B8903D7@stu.pku.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v5 09/10] net: au1000: keep the MAC stopped until the
+ PHY link is ready
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ shaojijie@huawei.com, runyu.xiao@seu.edu.cn, mmyangfl@gmail.com,
+ hvr@gnu.org, danny.kukawka@bisect.de, mugunthanvnm@ti.com,
+ sebastian.hesselbarth@gmail.com, linux-kernel@vger.kernel.org,
+ manuel.lauss@gmail.com
+References: <20261202224957.3043478-10-f.fainelli@gmail.com>
+ <179634127950.3146.17178958985267882353@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <179634127950.3146.17178958985267882353@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 02:46:45AM +0800, Yuanfu Xie wrote:
-> goldfish_pipe_device_init() requests the IRQ and calls misc_register()
-> before it allocates dev->pipes and dev->buffers, so both are still
-> NULL when the interrupt handler can run and /dev/goldfish_pipe can
-> be opened.
+On 12/3/26 15:41, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
 > 
-> If an open() is served while probe is still between misc_register()
-> and those allocations, goldfish_pipe_open() finds
-> dev->pipes_capacity == 0 and dev->pipes == NULL.
-> get_free_pipe_id_locked() then takes the grow path, where
-> kzalloc_objs(*pipes, 0) returns ZERO_SIZE_PTR, and the store
-> dev->pipes[id] = pipe faults:
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
 > 
->  BUG: KASAN: null-ptr-deref in goldfish_pipe_open+0x17c/0x3e0
->  Write of size 8 at addr 0000000000000010 by task sh/82
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 > 
->  Call Trace:
->   <TASK>
->   goldfish_pipe_open+0x17c/0x3e0 [goldfish_pipe]
->   misc_open+0x1a0/0x1f0
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   path_openat+0x96d/0xe40
->   do_file_open+0x17c/0x2a0
->   do_sys_openat2+0xbe/0x160
->   __x64_sys_openat+0xd0/0x140
->   do_syscall_64+0x116/0x5f0
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000010
->  Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+> - [Medium] au1000_resume() (drivers/net/ethernet/amd/au1000_eth.c) calls
+>    phy_init_hw() and phy_resume() on the attached PHY before it checks…
+> - [Low] net: au1000: missing discovery and runtime test context in
+>    changelog
 > 
-> Later in the same window, with dev->pipes_capacity already set but
-> dev->pipes or dev->buffers still NULL, the same path reads
-> dev->pipes[id] and writes dev->buffers->open_command_params through
-> NULL. An open() loop racing the probe reached the dev->pipes[id]
-> read without any artificial delay.
+> --
 > 
-> misc_open() calls ->open() with misc_mtx held, so the task that faults
-> dies with the mutex held: afterwards every open() of a misc device
-> blocks, and the driver can no longer be unbound.
+> net: au1000: keep the MAC stopped until the PHY link is ready
 > 
-> Allocate dev->pipes and dev->buffers first, then request the IRQ and
-> register the misc device. The interrupt handler reads dev->buffers,
-> so the allocation has to precede the IRQ request as well. The error
-> paths of devm_request_threaded_irq() and misc_register() now free
-> both buffers.
+> This patch keeps au1000 MAC RX/TX disabled until phylib reports link up
+> and stops the MAC on link-down. au1000_open() now resumes the PHY
+> synchronously before MAC initialization. The patch also adds system
+> sleep PM ops that manage PHY power from the MAC driver, and marks every
+> PHY on the MDIO bus as mac_managed_pm.
 > 
-> Fixes: 726ea1a8ea96 ("goldfish_pipe: An implementation of more parallel pipe")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> the platform device supplied by a stub module. The probe was stalled
-> for 1 s after misc_register() with a kretprobe, and open() on
-> /dev/goldfish_pipe was issued from the second CPU during the stall:
+>> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+>> index ec28ed33bf698..5bfafe52020f6 100644
+>> --- a/drivers/net/ethernet/amd/au1000_eth.c
+>> +++ b/drivers/net/ethernet/amd/au1000_eth.c
 > 
-> - unmodified driver: the oops above, 10/10 runs; with master's file
->   (its devm_kzalloc_obj() line spelled as in v7.3, see below), built
->   as a module the same way: 2/2
-> - with this patch applied: no splat, 3/3 runs; open() after probe and
->   unbind behave as without the patch. The module for this was built
->   from the patched goldfish_pipe.c for the v7.3 kernel, with
->   devm_kzalloc_obj() in goldfish_pipe_probe() spelled as in v7.3.
+> [ ... ]
 > 
-> On master (d14d00a5fea1) the patch was compiled as a module with W=1
-> (no compiler warnings) and checked with checkpatch --strict; it has
-> not been run on a master kernel.
+>> +static int au1000_resume(struct device *device)
+>> +{
+>> +	struct net_device *dev = dev_get_drvdata(device);
+>> +	struct au1000_private *aup = netdev_priv(dev);
+>> +	unsigned long flags;
+>> +	int ret = 0;
+>> +
+>> +	rtnl_lock();
+>> +	spin_lock_irqsave(&aup->lock, flags);
+>> +	aup->old_link = 0;
+>> +	aup->old_speed = 0;
+>> +	aup->old_duplex = -1;
+>> +	spin_unlock_irqrestore(&aup->lock, flags);
+>> +
+>> +	if (dev->phydev) {
+>> +		ret = phy_init_hw(dev->phydev);
+>> +		if (ret)
+>> +			goto err_reset;
+>> +		ret = phy_resume(dev->phydev);
+>> +		if (ret)
+>> +			goto err_reset;
+>> +	}
+>> +
+>> +	if (!netif_running(dev)) {
+>> +		/* PHY reinitialization may have enabled the MAC for MDIO. */
+>> +		au1000_reset_mac(dev);
+>> +		netif_device_attach(dev);
+>> +		goto out;
+>> +	}
 > 
-> On master 292ac9b693fa (v7.4-rc6) the unmodified driver, built as a
-> module from that tree, was run with the same stub platform device and
-> the same 1 s stall on a v7.4-rc6 kernel: 6/6 runs hit "BUG: KASAN:
-> null-ptr-deref in goldfish_pipe_open+0x191/0x3f0 [goldfish_pipe]",
-> with the same write of size 8 at address 0x10, and the allocation
-> order in goldfish_pipe_device_init() is unchanged.
+> [Severity: Low]
+> The changelog explains the mechanism in detail, but it still doesn't
+> say how these problems were found or which of them were seen on real
+> hardware.
 > 
-> The reproducer is available privately on request.
-> ---
->  drivers/platform/goldfish/goldfish_pipe.c | 47 +++++++++++++----------
->  1 file changed, 27 insertions(+), 20 deletions(-)
+> On v4 you replied that the open/close/open hang on MTX-1 was hit
+> during hardware testing, and that the other issues were found by code
+> inspection. Jakub asked for that to be recorded in the changelog when
+> the series was reposted:
 > 
-> diff --git a/drivers/platform/goldfish/goldfish_pipe.c b/drivers/platform/goldfish/goldfish_pipe.c
-> index e30128e771ca..8e15becc95ab 100644
-> --- a/drivers/platform/goldfish/goldfish_pipe.c
-> +++ b/drivers/platform/goldfish/goldfish_pipe.c
-> @@ -805,30 +805,17 @@ static int goldfish_pipe_device_init(struct platform_device *pdev,
->  {
->  	int err;
->  
-> -	err = devm_request_threaded_irq(&pdev->dev, dev->irq,
-> -					goldfish_pipe_interrupt,
-> -					goldfish_interrupt_task,
-> -					IRQF_SHARED, "goldfish_pipe", dev);
-> -	if (err) {
-> -		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
-> -		return err;
-> -	}
-> -
-> -	init_miscdevice(&dev->miscdev);
-> -	err = misc_register(&dev->miscdev);
-> -	if (err) {
-> -		dev_err(&pdev->dev, "unable to register v2 device\n");
-> -		return err;
-> -	}
-> -
-> +	/*
-> +	 * goldfish_pipe_open() and goldfish_pipe_interrupt() use these as soon
-> +	 * as the IRQ is requested and /dev/goldfish_pipe exists, so set them
-> +	 * up before both.
-> +	 */
+> https://lore.kernel.org/r/20261121103844.2c27eba4@kernel.org
+> 
+> This patch now bundles several separate changes:
+> 
+>    - the link-down MAC stop in au1000_adjust_link()
+>    - the phy_init_hw()/phy_resume() ordering before au1000_init() in
+>      au1000_open()
+>    - the new au1000_suspend()/au1000_resume() PM ops
+>    - setting mac_managed_pm on every PHY on the bus for the address 31
+>      alias
+>    - the failed-resume recovery through au1000_close()
+> 
+>>From your v4 reply, only the reopen hang appears to have been
+> reproduced. A reader of the v5 log can't tell that.
+> 
+> Could you add a short paragraph that says which changes fix the
+> reproduced MTX-1 reopen hang and which ones come from inspection or
+> review? Please also say whether the system sleep paths and the alias
+> handling were exercised on MTX-1 at all. That would make it much
+> easier to judge the Fixes: tag and the risk of backporting this to
+> stable.
+> 
+> [Severity: Medium]
+> Does this power up the PHY of a down interface again after every
+> system resume?
+> 
+> Here is the sequence. First ifup, then ifdown. au1000_close() calls
+> phy_stop(), and phylib suspends the PHY: genphy_suspend() sets
+> BMCR_PDOWN and phydev->suspended becomes 1. On system suspend,
+> au1000_suspend() takes the non-running branch. phy_suspend() returns
+> early there because the PHY is already suspended.
+> 
+> On resume, phy_init_hw() and phy_resume() run before netif_running()
+> is checked. On MTX-1 this reaches lan83c183_resume():
+> 
+> drivers/net/phy/smsc.c:lan83c183_resume() {
+> 	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
+> 	...
+> 	if (ret)
+> 		msleep(500);
+> }
+> 
+> The !netif_running() branch then only resets the MAC and returns. The
+> PHY stays powered, autonegotiates and shows link to the partner while
+> the host interface is administratively down. phydev->state stays
+> PHY_HALTED with suspended cleared until the next ifup/ifdown or system
+> suspend. On MTX-1, each down interface also adds 500 ms to system
+> resume.
+> 
+> Before this patch, phylib's MDIO bus PM handled the PHY.
+> mdio_bus_phy_may_suspend() returns !phydev->suspended, which is false
+> for a PHY that phy_stop() has already powered down. So
+> mdio_bus_phy_resume() took the no_resume path and the close-time
+> power-down survived sleep. That looks like the behaviour introduced by
+> be9dad1f9f26, the commit this patch names in its Fixes: tag.
+> 
+> The commit message says:
+> 
+>      Reinitialize and resume the attached PHY even when the interface is
+>      down across sleep, then reset the MAC again to gate the clock enabled
+>      by MDIO.
+> 
+> It doesn't give a reason. au1000_open() now calls phy_init_hw() and
+> phy_resume() itself, so is the resume needed here at all? It also
+> seems to conflict with au1000_suspend(), which treats a non-running
+> interface as one whose PHY should be suspended.
+> 
+> Could the !netif_running() branch call phy_suspend() after the PHY is
+> reinitialized and before au1000_reset_mac()?
+> 
+> Two error paths appear to leave a similar gap. In au1000_open(), a
+> phy_init_hw() or phy_resume() failure only resets the MAC, even if
+> phy_init_hw() has already powered the PHY up:
+> 
+> err_reset:
+> 	au1000_reset_mac(dev);
+> 	free_irq(dev->irq, dev);
+> 	return retval;
+> 
+> In au1000_close(), after a failed system resume the state is already
+> PHY_HALTED, so phy_stop() is skipped:
+> 
+> 	if (dev->phydev && dev->phydev->state != PHY_HALTED)
+> 		phy_stop(dev->phydev);
+> 
+> phy_init_hw() may have reset and powered up the PHY on that failed
+> resume path. In both cases nothing puts the PHY back into power-down.
+> Should these paths also call phy_suspend()?
+> 
 
-That is the way that all drivers should be written, no need to add a
-comment saying "this driver is doing things properly"...
+The down-interface resume issue is valid. au1000_resume() brings the PHY 
+out of power-down before checking netif_running(). Resetting the MAC 
+afterward leaves the PHY powered. I’ll move the check ahead of PHY 
+initialization so a down interface stays suspended. au1000_open() 
+already initializes and resumes the PHY on the next ifup.
 
-We should have caught this in reviews, thanks.
+I’ll also add best-effort PHY suspend to the open and system-resume 
+error paths before the final MAC reset, while preserving the original 
+error. A failed initialization or resume can leave the hardware and 
+phylib’s suspended flag out of sync, so I’ll check that the cleanup 
+reaches the PHY in those cases. The PHY_HALTED check prevents a second 
+phy_stop() and does not establish that the PHY is powered down.
 
-Can you fix this up by removing the comments?  LLMs love to add needless
-comments...
+I’ll update the changelog to say that the open/close/open hang was 
+reproduced on MTX-1 and that fixing it required both the LAN83C183 
+power-down recovery delay in patch 8 and the synchronous PHY resume 
+before MAC initialization in patch 9. The link-down stop, system-sleep 
+sequencing, alias handling, and failed-resume recovery came from code 
+inspection and review.
 
-thanks,
+On MTX-1, I exercised the device PM callbacks with pm_test=devices and 
+freeze with the interface up, down, and never opened after rebind. The 
+down-interface check verified the MAC enable register, so it missed the 
+PHY power state. Only address 31 bound to the SMSC driver on the board. 
+The bound-alias and injected PHY failure cases were exercised in the 
+host harness. Platform suspend-to-RAM was outside that test coverage.
 
-greg k-h
+pw-bot: cr
+-- 
+Florian
