@@ -1,81 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722380;
-	b=NsR4RSHHez2gXZeEQxsHls1jjv/6L/J7so4GqME3EgefYDyVDf8/9dhznfUCt3W3oimE
-	 B/gj54DJKPg6F7PCVIYDZeKYHnWIycPnT7u+TDKDojDLtIAye7bmp4h/egcawnFYVcy4f
-	 Q44gFLIKfTK/q1okCcn8bG8GCN0wMDLmdmpJrTY8clm1/5tvq1HlgLls1j2ZFk/xvTud2
-	 c5l8Ih+U+bXmXIuXcIoV2nJ6LZ53HZDPVU1QnonyDhRcwOO2zvnevxUbQALNRJVzChLrV
-	 45oetwHJwX3GqdczprvrkMK/vNzY9madDCURRf8QiSrYAwaGoxZDBUqJr3h8Cja/SCg==
+	t=1796722407;
+	b=V19KPt7ajdadcxvs0cjLnftYiXOBK201lGuzZ7kyf4SISPJ23OD6J7hk7bk2nRVKIvhe
+	 uXb5TE61XR61l5uWOVnDyK0irSmAuCxNxpUrjoYKM7tJuUkhoODGmusyX0BLwkIBiJV9/
+	 6tFCjhtwNKoG0D8YMrNrrWXGNQaNAIC1yeW/kPr0wFMxiLJ93co7YmgNmCUAKIT1xXEC7
+	 urVzcXjO5wweSif/WGohRQA3bfzcG0snWATrNENycYaoHXwYQ1If7382shvYejsDgVRiQ
+	 wtcI0/t0yyjbQ9VF8lzwPRWpP9JGN7BygC0fJQo/p59IWPE0S4peIBCv60nGbn3FIgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722380;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=yJmrQzAx4wN4F/jAnDfgY93SNa8DduYwAf5Cl09+g+Y=;
-	b=O9yIfuXIwf9WdjpBZN4+JScQ8TQiUg3Y7KNcB3is9OI6Wg/V4FGZMF8xUArhBbq949uO
-	 74XRqLc0FeY1+mQsAPBrVMYJJ/DL/Wtv495YTJt2S7Ap4jAeSCN6NkLabg2jfEL+PgTQj
-	 RzG8i52/eA15OKjfEGDZcKTE+WsxVp06VhllCsi3RZpQFcIn2yE7hjPzzrPn/8qsl7DJn
-	 7uW9Xy6Zmk6U6qvqynaYzqcYWXbiDB8IZpmoHnM8YCXNkPnpDPmoE9vtBkMJwLAH2zo/c
-	 0tGfH3P4JmPpvsWsyMy6YH9OiDvpRok69TQrB879kc9aVrFmmgXxPWoyaZQ+ucRA57g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722407;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:Content-Language:Cc:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YgfPbu/xZJqjKZ/hXnFqcq3HLTCGlwBEWIi7yg6vBeM=;
+	b=A40HAGDbauOoZfnJip3/0F/gag7BRvOG/j8S5GokgMB0asUmKEWTuRiqSX18hIJz5tqM
+	 Xo0zsIUCYICBz0f5YUZoHcCjDKypEgbXawnTQIoD5f1OHq0OdH32lRq9E5wKG6FuFx3JL
+	 ixtFAhP4qxOYd8jFjusnGII15L0uzBATI4vBhLJZ2g2OoPjTHOO1hW/NispXbDAGl7qPj
+	 kHXz0d3hlmlya69Nt7VxldCGuhA5q4sI3bLVAqf61numsZkVWjwEBKue57Pj9laYzGvqo
+	 ytQYl5D2FPdC1frGhK1+20GKb1391xBBJ+t7d5lR4l0GCx+otIk0uBkJ+UD9XpwpH8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KHHF4zRj;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Y/Ju0wMu";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rAAC8IMt;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9A5606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F9A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A18606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:33:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4A18606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KHHF4zRj
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUd5Z1380880;
-	Tue, 8 Dec 2026 09:32:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=yJmrQz
-	Ax4wN4F/jAnDfgY93SNa8DduYwAf5Cl09+g+Y=; b=KHHF4zRjl/BhcZOzluza8S
-	3gM1hoaG33ky4q54ZtA7lZc6F28wHQf0Hf6egBb4OT2v9idoBeOUAduThjQ5hKeZ
-	GtagBLkD/zeAYYk8/0J+hD+WjqqPeHmp7KEWH6eN9BeZRuV9b9DK+PHrtI65y++E
-	ZK0fFRy7KKw639/ZRzV2sT2hecyPvFaelH22oJNngCaTyB2GPekO84QHgiN8x0BT
-	+oLMvwDpGPuN8+kfCiUMuSmCfQgWuDeFfNDIShwPxeoZ29aDZLn0wVNIVxn6t006
-	7OX5sCAGoTqwD0iUsWL5G/dmdQm5CtLbGqojnk8GMrAtmmN+8wEaf2zcxoZA2Sjg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qnfg3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:32:45 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88PdXd3029640;
-	Tue, 8 Dec 2026 09:32:44 GMT
-Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxsjtm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:32:44 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89WehD39387430
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 09:32:40 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 95B8420040;
-	Tue,  8 Dec 2026 09:32:40 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B5D3A20043;
-	Tue,  8 Dec 2026 09:32:38 +0000 (GMT)
-Received: from [9.124.214.224] (unknown [9.124.214.224])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 09:32:38 +0000 (GMT)
-Message-ID: <87ad96ee-7dc3-4700-b8ae-198903634214@linux.ibm.com>
-Date: Tue, 8 Dec 2026 15:02:37 +0530
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y/Ju0wMu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rAAC8IMt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796722405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YgfPbu/xZJqjKZ/hXnFqcq3HLTCGlwBEWIi7yg6vBeM=;
+	b=Y/Ju0wMuPX/Iz7Xw6fkKnGeZ3EnhnzGUdgBdjLZz/jfpE/TL6FsZRK+kWwhN3vCGhw17Rl
+	Jed4ujo12h0twYSGWcJls7LpzECGxiL/v/UZcRPr6pv21kxLyW7FY9PVd3ZgCWa3dgQbXs
+	SXc0jwcCKShvWtViSiOUBB6k1uHGIVo=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-55-OCUWmdeIPmqtCDxhsgJ8ow-1; Tue, 8 Dec 2026 09:33:24 +0000
+X-MC-Unique: OCUWmdeIPmqtCDxhsgJ8ow-1
+X-Mimecast-MFC-AGG-ID: OCUWmdeIPmqtCDxhsgJ8ow_1796722403
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4903fc8537aso2810585f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:33:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796722403; x=1797327203; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:cc
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YgfPbu/xZJqjKZ/hXnFqcq3HLTCGlwBEWIi7yg6vBeM=;
+        b=rAAC8IMt9keAWZixfa1Pn3ewVSTnWKPr5ZbxoIJOOm81w7cUs3Vcn54qHD5caNnJ8g
+         qv8ThAnM6TmdqLQ17GlcJelOl38X/gV8tCGxVd5l/QCx1C1UcEt4CAgDZb5c4mp3QfK1
+         ZQj4U3W078r1yG8OZBEEbzjFpel+yvWopaLL180EJgciBIWPyLhiLFdlxQBClEx7JrW6
+         V38s6hKENOSC1I55zR9YCmEwkE/TbultH4jZYMYFCbkIDRzn88UQ7OgDzaBhLzOdlSAC
+         b171ASUQBZ8b1krKly1Q6//7IwbDKF5mkmcaJLvKehK6qdEO9WqT/mNI0UUebUFj112c
+         j2EA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796722403; x=1797327203;
+        h=content-transfer-encoding:content-type:in-reply-to:from:cc
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YgfPbu/xZJqjKZ/hXnFqcq3HLTCGlwBEWIi7yg6vBeM=;
+        b=bgMzzgyP5Z8L42EuQMq1CNyTF4iIsn5CxwwdE/JB5EXQVaFmZpKdabwLaCLlqdODXg
+         4KEUQ8TDbcPQs048MmkocfWyJZaMC795SCdn9YBVVlfgj8T6tvkhHPHfA6V4bshG4ce3
+         MVvwrYPx04VfJYJF8oYUBEnv42ycAmO4nDiPvBRHqV3aywWIXcuDzDbjlPv9h7r2qwI7
+         xvtBDsf6wQhzFMomnBS+BCRHWn8ajRd62xRW6v3wNytmYO1gVdbMlDDON/dudLIyw7ie
+         u1oEopU/Sbn/h5xz3d9JnOxdVzjqteAiu5Kuyh/ejpsOvQnZ+/Dca1SEzDuTvdoHgq0O
+         Gt1w==
+X-Forwarded-Encrypted: i=1; AL+hErERNe5YoT77hEJP66Ujvw1zNPS6bci8zFqGSfJeiUfHSpsuU0ajccFyfJVarIPUfQOdZ1pgcrnWtF/ADAY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEISGAl1gWiz9KPcBogzhHn1PiToOxJXhnXSuiBHP91U7HmKY3h
+	OOwQh3kcnmV9rfuQejyP/tKaD07NU1Sl9Bmo1w304123gb5OKczv/yR6OEXUUzBKO+62t+y+Bxh
+	P/5cITKt2k9uTUw83QOVixxD7DmB6RI+4iXUYvf130gSUaqEM57KMI4a7OVvbtwmhMg==
+X-Gm-Gg: AZFdTZfVAjQZyC1VLSxv7g8+7MkufL9Aa88ZD06dfhBdT9pvi2+AnHZqpcCVNOFPx5F
+	uH2c4ZkSdpGxZJGgiXTxcvgAnjwFxoL9+l6Zx2FOzfh5rdr1xxXMQ/p1DmsrG2noco+h8e26olW
+	RoG5wx4EQPRuE2ScSv8TfYYvQpoOwN3Rj2kCsfHwOPZ8lSSQwRPKjkGRAwsRVR581kiqE2DUjY8
+	97kQcyjCzH1bkEDVulsJ4uItptDA2ZNc3DCIIAi4K+KGfy1w9nRYv3j2oGzFCMmVfc6F8wiEga8
+	8I7cgVjpnaNlHWFxyIalG0SEtSwq9K13YaP/M+jFk0aMI7cjzZ514N82txpcZu4lpYYTM1w9rFI
+	FvWGxi4Fl96c63FIczRSYfenq7H7H+pnPhtwPCIhF2Rnv8IDOCIMJJWYWwBfYKo7BLjGhxn+Zon
+	oUZY2PEhhC+laz3u+Fr+FIFZT3TDkgAbxLUgF1ceXT3PE=
+X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr25741697f8f.9.1796722402951;
+        Tue, 08 Dec 2026 01:33:22 -0800 (PST)
+X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr25741665f8f.9.1796722402576;
+        Tue, 08 Dec 2026 01:33:22 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm28740944f8f.23.2026.12.08.01.33.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 01:33:21 -0800 (PST)
+Message-ID: <0a590691-3437-475d-99aa-205705f81370@redhat.com>
+Date: Tue, 8 Dec 2026 10:33:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,103 +112,57 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/7] powerpc/numa: Factor out coregroup availability check
-To: Srikar Dronamraju <srikar@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Peter Zijlstra <peterz@infradead.org>, linux-kernel@vger.kernel.org
-References: <20261016110412.1380298-1-srikar@linux.ibm.com>
- <20261016110412.1380298-4-srikar@linux.ibm.com>
+Subject: Re: [PATCH net v7 0/4] bnxt_en: Make RING FREE more robust
+To: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
+ selvin.xavier@broadcom.com
+References: <20261202185628.847699-1-joe@dama.to>
+ <axImmkblZClXc2pc@devvm20253.cco0.facebook.com>
 Content-Language: en-US
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-In-Reply-To: <20261016110412.1380298-4-srikar@linux.ibm.com>
+Cc: netdev@vger.kernel.org, Joe Damato <joe@dama.to>, kuba@kernel.org,
+ kalesh-anakkur.purayil@broadcom.com, edumazet@google.com,
+ andrew+netdev@lunn.ch, horms@kernel.org, linux-kernel@vger.kernel.org,
+ davem@davemloft.net
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <axImmkblZClXc2pc@devvm20253.cco0.facebook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: j1w7HZbZlWRtPz9Hqi2hQxQqg3Brmpkv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX57azbM5kMiva
- lKE1a4CcUl0d0Ikv96VfzR0x0jZb8beVNw2XPYTnmCiWcnqRkvse9XJjvf5VXNwdpdbtsJUSFyS
- Ptf3XQy0AVsUUw37aep0I6B4H1UnvqMHRkrISmiJlqiDl82IiMoymPEoZPc6jbI3402Rj+oRIxZ
- iDnoJdxUn4Fivx2R7kMb0DkokttJEz0HXyI0uIU4FQkmsLIv0S5yAiPSYnyCfXIPsdOqS/hC/I6
- lUpNCpzDD1gF9MhQpMx3fS5TziPWVLZLaxEbd3QElfhtImsR9/rcxyG2RiQZY5T0z69fGwWCVZL
- GSSyxz8TRKgYtVH8p78wL+vQUHrnsf0gsaSTPvGQa5NL9s++0tiB2siBdbmYHxsvXNbn4E6xdbf
- OjKHng+LoVJwwsOz7beyjBeAVYMtL4BDRyrZ9wnFyubjlCAkm304hVxr6Ph7+Gq1SO6LbeLyW3+
- 1qGSQKJCBzfZ4JeS/ng==
-X-Proofpoint-ORIG-GUID: Mq9mrhvCmoiUMSepy__vHqAegUA4jtxj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX2W3lX5/YLuTg
- 24dM1Cbq54La6+PcojYQirhinHjJcplDfVUFt6berecWIuyCtP81pmqz5bbngn47P9RD8Dqq1mS
- XkqbY2vwW4TD0Wy8LJk9IUx2y27rcQ0=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b17cebd cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=ifmmklreyHHmJdlyXOgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 
-
-
-On 10/16/26 4:34 PM, Srikar Dronamraju wrote:
-> Coregroup information is present in the associativity hierarchy when
-> there is an associativity level beyond the primary NUMA domain.
+On 12/4/26 03:34, Joe Damato wrote:
+> On Wed, Dec 02, 2026 at 10:56:21AM -0800, Joe Damato wrote:
+>> Greetings:
+>>
+>> On two production systems, I saw the following dmesg pattern:
+>>
+>>    NETDEV WATCHDOG: transmit queue 0 timed out 6073 ms
+>>    Resp cmpl intr err msg: 0x51                  x20
+>>    hwrm_ring_free type 1 failed                  x12
+>>    hwrm_ring_free type 2 failed                  x8
+>>    AMD-Vi: IO_PAGE_FAULT  x3
+>>
+>> Since v6, I searched our fleet logs and found the same pattern, a TX
+>> timeout followed by RING_FREE failures, on two more hosts.
 > 
-> Factor out the check for the presence of the coregroup associativity
-> level into a helper so that it can be reused when determining
-> coregroup availability.
+> Aright, I think I replied to everything Sashiko had to say. IMHO it
+> suggested some changes that are good for followups in net-next.
 > 
-> No functional change intended.
+> I suppose Broadcom can decide how to proceed here after reviewing Sashiko's
+> complaints?
 > 
-> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
-
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-
-one nit below.
-
-> ---
->   arch/powerpc/mm/numa.c | 13 +++++++++++--
->   1 file changed, 11 insertions(+), 2 deletions(-)
+> Making the free path more robust turned out to be much trickier than I
+> originally thought it would be.
 > 
-> diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
-> index df3b51a1beb4..7cb37cb0c5db 100644
-> --- a/arch/powerpc/mm/numa.c
-> +++ b/arch/powerpc/mm/numa.c
-> @@ -889,6 +889,16 @@ static int __init numa_setup_drmem_lmb(struct drmem_lmb *lmb,
->   	return 0;
->   }
->   
-> +/*
-> + * Coregroup info is present in associativity property just after
-> + * primary_domain_index. In dedicated LPARs, coregroup info is present only
-> + * if primary_domain_index is third from the last or earlier.
-> + */
+> I think if this series is not acceptable, I will probably abandon this work
+> and move on to other things, so I don't expect to spin a v8 on this one.
+> 
+> I totally understand if this is not acceptable as-is or has bigger picture
+> issues (e.g. do we really wanna disable DMA if the FW misbehaves and make the
+> device unusable unless it is rebound ?).
+> 
+> In that case though I'll prob move on to other stuff and keep my fingers
+> crossed that the FW can be improved instead. Either way lmk.
 
-make it as always inline? compile might, but maybe good to do.
+@Pavan, @Michael: can you please TAL here?
 
-> +static bool has_coregroup_level(int index)
-> +{
-> +	return index > primary_domain_index + 1;
-> +}
-> +
->   /*
->    * If hierarchy extends beyond primary_domain_index + 1, then next
->    * level corresponds to coregroup.
-> @@ -899,8 +909,7 @@ static int detect_and_enable_coregroup(const __be32 *associativity, int index)
->   		goto out;
->   
->   	index = of_read_number(associativity, 1);
-> -
-> -	if (index > primary_domain_index + 1) {
-> +	if (has_coregroup_level(index)) {
->   		coregroup_enabled = 1;
->   		return index;
->   	}
+FYI my take is this could be net-next material.
 
+/P
