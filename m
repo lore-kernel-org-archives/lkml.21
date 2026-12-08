@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796724890;
-	b=Kv6eE52NoSo9yCQi1n63Py9qwDQK1BS1ShGCz87GVRsvEH08wnDEidiDiY1dRXaOSKS8
-	 LirBHeXyh8/Veo9Xr30YogyiJLvN+Od14tr3DC+fRx8GtK3S02xb3xe4exc31lm0WkG4R
-	 NAyve3AW/ACeVZrcPlrvy+s2r+xCHjL0+bZXQHfCuh3sPZOUN/25FD5C+WYJAUxSg7Wt4
-	 qfrmrZWy/O+BlR9U4wCyrUAslOdj7dnJBE+Tau3t4aZ0WLJ6C7RNNSzUbZE5r5GPXiTK0
-	 wBgsjJLwxhlV7SrtuWAah4zmjilr4RLrpca2ka8oMyETvgbcQv3KWYK4ZaU9/qq/j7g==
+	b=SeKzFXckOrpEfx1U2Ql4DgdWShxrkEzqxBs+JZ66VmPdpB4jYmITNKGRmIeVv1Oel1wa
+	 0yw4gK45OIjKTV1/D7HLA22JWvYFSPW9AFPuwxcyG1dm1mAqYZWA0sEH1OvxA0xMZ7mKJ
+	 EYcdW3XlE2bJZWBx0ksaDLsBKy4etbxacNEnpUwIhX9VZ7MfxZglMtYxGdc3OPqkeFV7S
+	 4K48EgDCIjioQHVVfBRw4XgYs+JJUVOIe8ENMF02D8J/xTMUf1K1+OYMw0Ils/p18X2Ma
+	 Zqf3eDeqshkHP6An2RNQrRrNTUyOVChaSCUCK0C5FrOHAKDJCytFwFoN7CD87Dlo37g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796724890;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jzHJPP5qmF0wkJ/x1Pe/0XQuVK//lcjViKNoIJfjrRU=;
-	b=UhoHIp0iAGK8qsqGjd5ojpXgAOA7CcgwWCliUwHBybwqfKyB8xyQV7QQqkisZNv+ajaA
-	 oWBhA9Km9lmrZKNlmW29NXRCNiCocCteYBVj9LUkUvLh6aJbntY50c49+noDoyx1/5tpq
-	 079KXnsEB3/5w94iQvsGlml077+VCFwQvkj+CIk/to2hP0uxSAfzl2umpqZP7DGGY05XN
-	 USu+wNEV7Lt0xswcsm2iHHdYaWav3bEZhRk1OJwct8Fi5cpJzqRf7cJ/o1taPsPClDvtQ
-	 IOGXutKECPSgMnAn0P0cdSzAncNjS709wd2mV3TIEmQZz9Y9cePbJIJ0fkvsHT8utDQ==
+	bh=7oocSeBNleaBuwsPMzvUYbn3wH6mz5oDXL+TIHY2cAs=;
+	b=xkzeAlHh/YnFV/9ntB1PgMjf0NzYmV25R1Vg7bxvYkQQzwSpPkwWUaRDlipQ4lEJaD2M
+	 jh5kNRzsQ+xIj9oGzkvV5sV60nQjJA5wdFS2Z8wjzBzihJV4yUjDjRswMmpiuUGJX9kzv
+	 /n4N7qnLgxj4LQw+w0yer6Ul/fAhrfVGjlVxTTrp7w7KOpQM1wxd4UL2LLp3yXoHWSsKz
+	 JNH/QKiK1w5VJzlks42PxkRuqbtVNilaTO65Vkf8WD0QZIFj06l0I08pCM9yuEog9LQZ/
+	 TOy9eP5jw1W93GdenTCI1G5PQflkgE6JTwH77ptKWYDWyg5w3byINb3u61AidSjNjNg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DI6kqDDC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn7xu6bs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BFF606A697;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA68D606A698;
 	Tue,  8 Dec 2026 10:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DI6kqDDC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn7xu6bs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796724890;
-	b=zuS1kUZcX2Ob1G0wfqLS2DEe+Z3Zzt087M9gSAzD/sPcp1wgK7YjwAt5V90Zy6WjQOVA
-	 Mk+HXzk20DO8TMiN0ZQ5+uBHxDIUjAyIP3EDTOLsTcD/kfbsSys2D/I3g2sLExqDiGlUz
-	 VhQxFTjCn1obvysEUbhjrDnd3v2yuQE6mZoiePxnPWDLQ5pDQEchp/drx0yJx3+tA9FBe
-	 uePvVPF0smgIfTZa/aQcDWLMbZfpQFImPrurwvEwhUm2h7WvX2DsX743Y1VSDqIRwNWkY
-	 DT0j///3eAdEGD8zQZXbWbepfPHKCTPROt1bwhfvg4y4zMyslSUShe41+0EKw9vlB0A==
+	b=HcWPRynIhxSM8tWu/AH+mB0z9deMZ0ftvXaGWyys6vWmylItNMqU4W2r83vEMvUxF7nO
+	 8FPkVsNKaJSQvcT7UXKWUuXX4HBCpP/dULOj3iHsL8dzPO5zXmWMqHR8Rs73OWZv4EKD5
+	 SytdDE95o6vUlHuE8rajUu6puHSTXY5xWvWlZBA1aCD73nV9JwQIqUWNoS62/APQO83bR
+	 4OI5oGcc7LLvL/LKw+Z7PUTDL2wMyuM6U7IFX7XXD9WTElzyC/E1/0xXCd8JTqV2e5dC6
+	 EBQZtoKRLpjrU3Cfv6Xk2kQ3EI6pTcimwTr1VIK/Ic59BPBaMn+1IYjYQpVvwXgD7pA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796724890;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jzHJPP5qmF0wkJ/x1Pe/0XQuVK//lcjViKNoIJfjrRU=;
-	b=dNvYZp9g6xJ1NGezOhagpxiGUjIh/YiaS8Zcvz/Q5Io5hbD08WBP+seeNhEAqqeRRdeE
-	 cnc3/dPnubdECEU402WGahm7MIzFgghgPNRaXsJ6aQ5BsDwJHm7yI1kxn3UVWKab3PmPo
-	 +ADSf+VHaKZqA6rGjOqxDMQwiGQyz8OzQccg7mqyZh94uafceY0JSqmdV3OAhpT9zhzWo
-	 LIcqq3JMvteqM9JeBXQ2HJXhxHp8otz0S/RPVxTjxjmo5X6trIjDUBk0G0EvhRMobFOM1
-	 k+G+yBGxe/PvgOXqfBZT7VhFRdQ2oU+liJ7IndLRCOkqH9U9tutanT9/RVHkihpcdmA==
+	bh=7oocSeBNleaBuwsPMzvUYbn3wH6mz5oDXL+TIHY2cAs=;
+	b=cp5F2YWVbUhL0x4g5ds5xKsv3Dvq/fGMvEsIQcHVs5qQRdgvsxyHtNRxB3icmoysEX+o
+	 URhJx3i3W3VZbrM5pNxPYVdEM2F/zc2yxZXmQafPLXSuXBJkOmk5JONzATS/KSdODqmMI
+	 6S5ptE4VuUcTOUTwBx0buWpM9F6moRyr9yw262QUyBlqOr9jZuAHxiB/+yxZqEtOFatuz
+	 7n42O3le/vjpJUQcSoQsskLkbItm+J9+70EsaLt2fVDUs4O+hlPug66dAHZx70SNgHQCE
+	 4nswiqbQTStYWLLIeaQicq7I3kScpbQjfNeivGDQYc0bsQZ9/n6/5fxCq2CKVFiVscA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9BE3C1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 106BF1F00A06;
 	Tue,  8 Dec 2026 10:14:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796724890;
-	bh=jzHJPP5qmF0wkJ/x1Pe/0XQuVK//lcjViKNoIJfjrRU=;
+	bh=7oocSeBNleaBuwsPMzvUYbn3wH6mz5oDXL+TIHY2cAs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DI6kqDDCzZ9VPkp8FGIEWL2O4//QbK/ZrlrItngcSGOGWSRuXSgMyjaxADTHAttrH
-	 c9BPoRCRKr/vdhrcZH1C9K4R4y18jTI0AnvHPCXfowHhb+Apv3pJRC+Dw8ZQ7Wl43f
-	 mKSbtIRdXp121xxp81mzz7ywkwmcUK6N+quKWeRnkFxgHCVlV4x1Aey4lyvZOxREwA
-	 BAUU+dn4bAc0sdhl8QwcOmMbGFJoDSiNISSGGXwn57uOQubaJA6LEOplcDpQNMJtmx
-	 5GKizYkPIhmVDVXbuuBiYPUJYg5Ku1dAxGfRhLt45UiR7cEvc4X3QGTXyUASRkgqK5
-	 xIO/6i6sLRRDg==
+	b=Cn7xu6bs0zFFvtij7RlXtc477lhfiyOqYdL628+nCoDz8rq9j73WGAB5absVQXKRG
+	 +mX93n6q9ALtxUo4JSgwzRuiZXNkzGoqy1k5+6TtnKliWOk5MABRwoPJvocTmvBJyW
+	 hSZkRIOBErj0dZpJE7VMBeDqcBum94Dy4RExcKntqOucE/9DpdqSlZxhhyMi8nexJQ
+	 jBFYoWvGRnmYRRMU7TYuLkIF8Vt9wFipyVnpAnRxZmNdfVO4wF6tvKYgQ4rsx72hbc
+	 ml1pmZyaxC23tkhdomv2ZUMbhxmrgPACCgjhzesa2Rc0tRalmzD77j5sWMtCdEyJkh
+	 1w3gLsTpV+NGg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EA50A51294;
+	by lkml.kernel.org (Postfix) with ESMTP id 920775128C;
 	Tue,  8 Dec 2026 10:14:48 +0000 (UTC)
 From: Nick Dowsett via B4 Relay <devnull+nick42d.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 18:13:43 +0800
-Subject: [PATCH v3 5/5] rust: wmi: add Buffer and Device::invoke_method()
+Date: Tue, 08 Dec 2026 18:13:41 +0800
+Subject: [PATCH v3 3/5] rust: wmi: add DeviceId and wmi_device_table! macro
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-rust-wmi-v3-5-d9a4439612ed@gmail.com>
+Message-Id: <20261208-rust-wmi-v3-3-d9a4439612ed@gmail.com>
 References: <20261208-rust-wmi-v3-0-d9a4439612ed@gmail.com>
 In-Reply-To: <20261208-rust-wmi-v3-0-d9a4439612ed@gmail.com>
 To: Armin Wolf <W_Armin@gmx.de>, Miguel Ojeda <ojeda@kernel.org>, 
@@ -99,11 +99,11 @@ To: Armin Wolf <W_Armin@gmx.de>, Miguel Ojeda <ojeda@kernel.org>,
 Cc: platform-driver-x86@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Nick Dowsett <nick42d@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796724886; l=5581;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796724886; l=2936;
  i=nick42d@gmail.com; s=20261127; h=from:subject:message-id;
- bh=rZOy2pTArJwhZYH36ZN0DVz505P3ou9FNIYnlMTOGgQ=;
- b=+LGu6T4lv+H+Jb25jjQCqPuvfBfBHRapFwEHDiJ8SeQQ6o4ToTI/7+xqf2taN4O16v6m+yW8l
- wo5K2FSFaqDC5BqCIvUr9NO1WkpOpgn3w2e2drZmlBosEiVDzuCRvrl
+ bh=SYB4hiP+A1+j57uDNjZ+GSYE6ASQGk8iwhcAGeHGu1o=;
+ b=mxBocC5PKPnGAS29vEg0/ex97YJnXQDAJaX8eLJYE86bBu4MYJsy3C8Gd0fHhgfGZvDHcpEvA
+ +QmJGMaOOBZDpb0cutCRrwaXpuWByER7SHz7o9ApL/9sCm1Af9B5Vlx
 X-Developer-Key: i=nick42d@gmail.com; a=ed25519;
  pk=rewGRrQm8GTjt8ii+wLiI2tUWP5gtTF4pntVEMNXrj8=
 X-Endpoint-Received: by B4 Relay for nick42d@gmail.com/20261127 with
@@ -114,144 +114,92 @@ Content-Transfer-Encoding: 7bit
 
 From: Nick Dowsett <nick42d@gmail.com>
 
-Adds RAII abstraction wrapping `struct wmi_buffer`, and implements
-abstraction for `wmidev_invoke_method`. Additionally, implements `Sync`
-for `Device<device::Bound>`.
+Adds `wmi::DeviceId` wrapping `struct wmi_device_id` and `wmi::IdTable`.
+Also adds a `wmi_device_table!` macro.
 
 Signed-off-by: Nick Dowsett <nick42d@gmail.com>
 ---
- rust/kernel/wmi.rs | 100 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 99 insertions(+), 1 deletion(-)
+ rust/kernel/wmi.rs | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
 
 diff --git a/rust/kernel/wmi.rs b/rust/kernel/wmi.rs
-index a1f049046ad7..e86d7d6a69ce 100644
+index f821bf35220e..f7fbde29177b 100644
 --- a/rust/kernel/wmi.rs
 +++ b/rust/kernel/wmi.rs
-@@ -17,7 +17,9 @@
+@@ -7,6 +7,8 @@
+ use crate::{
+     bindings,
+     device,
++    device_id::RawDeviceId,
++    prelude::*,
+     sync::aref::AlwaysRefCounted,
+     types::Opaque, //
  };
- use core::{
-     marker::PhantomData,
--    ptr::NonNull, //
-+    ops::Deref,
-+    ptr::NonNull,
-+    slice, //
+@@ -15,6 +17,64 @@
+     ptr::NonNull, //
  };
  
- /// Type alias for [`driver::Registration<Adapter<T>>`], the registration of
-@@ -242,6 +244,11 @@ unsafe impl Send for Device<device::Normal> {}
- // - All methods on `&device::Device<Normal>` are thread safe.
- unsafe impl Sync for Device<device::Normal> {}
- 
-+// SAFETY:
-+// - As per `&Device<Normal>`, but `&Device<Bound>` also has the method `invoke_method()`,
-+//   which wraps the internally synchronised `bindings::wmidev_invoke_method()`.
-+unsafe impl Sync for Device<device::Bound> {}
++/// IdTable type for WMI drivers.
++pub type IdTable = &'static dyn crate::device_id::IdTable<DeviceId, ()>;
 +
- // SAFETY:
- // - By the type invariant, all instances of `Device` are reference-counted.
- // - Increments to the reference count keep the object alive in memory at least
-@@ -271,6 +278,71 @@ fn as_raw(&self) -> *mut bindings::wmi_device {
-     }
- }
- 
-+impl Device<device::Bound> {
-+    /// Calls `wmidev_invoke_method`.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{device::Bound, prelude::*, wmi};
-+    /// const METHOD_ID: u32 = 0xB105;
-+    /// const METHOD_ARGS: [u8; 1] = [0];
-+    /// fn method_returning_u32(wdev: &wmi::Device<Bound>) -> Result<u32> {
-+    ///     let output: wmi::Buffer = wdev
-+    ///         .invoke_method(0, METHOD_ID, &METHOD_ARGS, size_of::<u32>())?;
-+    ///     let output_as_bytes: [u8; 4] = output
-+    ///         .get(..size_of::<u32>())
-+    ///         .and_then(|buf| buf.try_into().ok())
-+    ///         .ok_or(ENODATA)?;
-+    ///     let output_u32 = u32::from_le_bytes(output_as_bytes);
-+    ///     dev_dbg!(wdev.as_ref(), "WMI output: {}\n", output_u32);
-+    ///     Ok(output_u32)
-+    /// }
-+    /// ```
-+    #[inline]
-+    pub fn invoke_method(
-+        &self,
-+        instance: u8,
-+        method_id: u32,
-+        input: &[u8],
-+        min_output_size: usize,
-+    ) -> Result<Buffer> {
-+        let mut out_buf = bindings::wmi_buffer::default();
-+        let in_buf = bindings::wmi_buffer {
-+            length: input.len(),
-+            // NOTE1: Even if the input slice is empty, this will create a dangling pointer
-+            // rather than a null pointer as Rust references are always non-null.
-+            // NOTE2: The input parameter to wmidev_invoke_method is expected to be read-only,
-+            // however, we cast to a mutable pointer here purely to meet the type definition of
-+            // `wmi_buffer`.
-+            data: input.as_ptr().cast_mut().cast::<c_void>(),
-+        };
-+        // SAFETY:
-+        // - By type invariants, `self.as_raw()` points to a valid, live `wmi_device`.
-+        // - `out_buf` and `in_buf` are pointers to valid, live `wmi_buffer`s.
-+        // - `in_buf` contains a pointer to an allocation behind a Rust reference (which therefore
-+        //   lives as long as this method call) with length less than or equal to the allocation
-+        //   size, or contains a dangling pointer with length 0.
-+        // - The allocation in `in_buf` will not be mutated - the C implementation declares the in
-+        //   parameter as const.
-+        let status = unsafe {
-+            bindings::wmidev_invoke_method(
-+                self.as_raw(),
-+                instance,
-+                method_id,
-+                &raw const in_buf,
-+                &raw mut out_buf,
-+                min_output_size,
-+            )
-+        };
-+        error::to_result(status)?;
-+
-+        // INVARIANT: `wmidev_invoke_method` was confirmed to succeed. On success
-+        // it returns a `wmi_buffer` satisfying `Buffer`'s invariants, which we
-+        // hand to the caller as the new owner.
-+        Ok(Buffer(out_buf))
-+    }
-+}
- impl<Ctx: device::DeviceContext> AsRef<device::Device<Ctx>> for Device<Ctx> {
-     #[inline]
-     fn as_ref(&self) -> &device::Device<Ctx> {
-@@ -287,3 +359,29 @@ fn as_ref(&self) -> &device::Device<Ctx> {
-         unsafe { device::Device::from_raw(&raw mut (*self.as_raw()).dev) }
-     }
- }
-+
-+/// An owned, 8-byte aligned output buffer.
++/// A WMI device ID wrapping [`struct wmi_device_id`].
++///
++/// [`struct wmi_device_id`]: srctree/include/linux/device-id/wmi.h
 +///
 +/// # Invariants
-+///
-+/// - `self.0.data` is a pointer to an 8-byte aligned owned buffer of length
-+///   at least `self.0.length` and freeable with `kfree()` OR `self.0.length == 0`
-+///   and `self.0.data` is a non-null, aligned pointer.
-+pub struct Buffer(bindings::wmi_buffer);
-+impl Deref for Buffer {
-+    type Target = [u8];
-+    #[inline]
-+    fn deref(&self) -> &[u8] {
-+        // SAFETY: By the type invariant, `self.0.data` points to an 8-byte aligned owned
-+        // buffer of length at least `self.0.length` OR is a non-null, aligned pointer.
-+        unsafe { slice::from_raw_parts(self.0.data.cast::<u8>(), self.0.length) }
++/// `self.0.guid_string` is a valid, null-terminated string of length [`bindings::UUID_STRING_LEN`].
++#[repr(transparent)]
++#[derive(Clone, Copy)]
++pub struct DeviceId(bindings::wmi_device_id);
++// SAFETY: `DeviceId` is a `#[repr(transparent)]` wrapper of `wmi_device_id`.
++// `wmi_device_id` does not have any invariants, so it's safe to transmute to it.
++unsafe impl RawDeviceId for DeviceId {
++    type RawType = bindings::wmi_device_id;
++}
++impl DeviceId {
++    const WMI_UUID_LEN: usize = crate::num::casts::u32_as_usize(bindings::UUID_STRING_LEN);
++    /// Creates a new [`DeviceId`].
++    ///
++    /// Fails at compile time if `guid.len()` is not [`bindings::UUID_STRING_LEN`].
++    #[inline(always)]
++    pub const fn new(guid: &'static CStr) -> Self {
++        let src = guid.to_bytes_with_nul();
++        // NOTE: Function is marked `#[inline(always)]` to help compiler optimise the error path.
++        build_assert!(
++            src.len() == Self::WMI_UUID_LEN + 1,
++            "WMI DeviceId length incorrect"
++        );
++        let mut id: bindings::wmi_device_id = pin_init::zeroed();
++        // TODO: Upgrade to core::slice::copy_from_slice(src) once rustc>=1.87
++        let mut i = 0;
++        while i < src.len() {
++            id.guid_string[i] = src[i];
++            i += 1;
++        }
++        // INVARIANT:
++        // - All bytes were copied from a Rust `&'static CStr`.
++        // - The build assert above guarantees `id` to meet the length invariant.
++        Self(id)
 +    }
 +}
-+impl Drop for Buffer {
-+    #[inline]
-+    fn drop(&mut self) {
-+        // SAFETY: By the type invariant, `self.0.data` is exclusively owned and
-+        // freeable with `kfree()`.
-+        unsafe { bindings::kfree(self.0.data) };
-+    }
++
++/// Create a WMI [`IdTable`] with an "alias" for modpost.
++#[macro_export]
++macro_rules! wmi_device_table {
++    ($table_name:ident, [$($id:expr),* $(,)?]) => {
++        $crate::module_device_table!(
++            "wmi",
++            $crate::wmi::DeviceId,
++            $table_name,
++            @none,
++            [$($id),*]
++        );
++    };
 +}
++
+ /// A WMI bus device ([`struct wmi_device`]).
+ ///
+ /// # Invariants
 
 -- 
 2.56.1
