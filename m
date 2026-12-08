@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732533;
-	b=wqm0JZTPU/ImDmFJiQUcM1fvMzBhox104EMdZfC1kNMDx6ZJjcr6svgIUdTl/6Rtgyer
-	 CyjZTp8YB10yjUIOeWomBWlfg0Xmo9OmAI5xM/A33uS+hVlMunXm2R3d7KMMbv1O7gs6M
-	 ybirpblIPYhLvR9yx0myC7fABamFjQ4vTHlIRNyDHwtPxI2MXIloMCRpDVC/Nw0o1Cwdw
-	 pkkodkmOAgqu8wCmwxCBNyI5y+Pr3C5tuQuR/wQr5QkIh9rMhZ42LJiNH1oB1gK2e4fLs
-	 tivB3mhsngZkv1a5LLnTsOixOcbjFNJP/bs2ku3lBUqXUD3BmVce/VIH0oRI1a0nZ1w==
+	t=1796732535;
+	b=Ko7bwgTJ5pqwlyvT+rppjZjj1pXfAj8jdJ4RaQIiRaahDs/FXXGzLBPqP7IoUp4N2vmM
+	 D4FS3H85U/LZEYsAI3jAyAygZ7JchgxOTO7jaPudKV44QgjQJ7sKgQwujtYhayE/+mjIS
+	 7LJnNzyhWTdYPG8YHKdhkOz/roGUJewMQE+ATo+OVJlS6NYIhftBDejo43mIF8M2DyMDU
+	 T+eNuaBcYNfnJoyw4t/ho4/hWw+0bIWMlwe7U/SnmiabM7i2UpGCC8gp6SBIxPl02iElr
+	 X/FWcOa76ljCq0K2LD1v7bE42CDwWBvVSfa46lsJr+7p5GIPQjaZUx8V9YUd+fEKOTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732533;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=aSa9ORIA4z9BiQN4ADablEU7G/deK6wqm+SK2XX4Rl4=;
-	b=k3N/nm8J8f3LMJk3EMKrlXW4/RrEptLQvCYUtGOSAYpseWm2TFyZ8+jCY5hQ92thflWO
-	 72zCzbEbEMyJETi2xXmibhT+WaU21P5n8jbu+rVsWkRKgbeCJO7E3d68RsWt8UNwAAOb6
-	 57edfXAjSxQ5gNe7leNmhX3ArHz/MxpkrW2O053mTfOpMhW+L2V/YReZVoPcr+h06pdHY
-	 Q5akOoMIahjqUb7u4ztp62KLVFR1GXiuFPlndF9Mh2psHNhVmcEc50FICsSdLi8vzL9qZ
-	 GmQiTut+0hHLhRGx6HPqjOkoIGPCx5o6ZU4za7s416nwB5oaM5AnESns/M1bJ1FjHzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732535;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=5EGgG7iAHRsIkjXClnjf/Z7dYKAiqLutc88QvLWMVQw=;
+	b=AM9ymeTEcncwNrq2J3dLS/OCHbfOiNDNOPXvzUmBleSHgJ2JJvnML0HEZG9TQ0kojqqX
+	 OwO8QfApP/UwuCp8JK5VxCkvV0i1z1ZD7r5mWFPB0KbcQeJTNTRbj8NWw66+Ay/9Xz9eY
+	 ZuM5njhNwiBH0JjwOE1rUWKBEjMtrh6OX4xZQpGB3ZXQPGYEksF/b8eckSv0ty2qd7Qbj
+	 3ZAFLxxhUSQC3RunrW3j0qDx52zig/9cvQN3PzqGPbHY2efhIXx+cmIXyiR+pq4E+XZdX
+	 wY0KzqIm8wrQ7+0P8fVFN5dsd8+Rl+zgrPF9vNecqCeSNGzrDMyMrkUWnu+abHHspOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="dF7vrLj/";
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqY8ZIgu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C8A606A33A;
-	Tue,  8 Dec 2026 12:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C8A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17254606A333;
+	Tue,  8 Dec 2026 12:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=dF7vrLj/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=aSa9ORIA4z9BiQN4ADablEU7G/deK6wqm+SK2XX4Rl4=; b=dF7vrLj/POqHkMIVWhxEBDmuEv
-	Bl2rohiYyonwOgXK82Y7r8yDA5ToilqHTUZr1tq1dHEIHRDpQw4RO8DcO1GRp5QBV4EjeLkHiAycN
-	B2Lfbyq0azRGPM78S3M3ZDIhvfIWYs96acClQX9/U84wMv0f8WvuIbFvpjbJiHVTjdKJmLom9edsH
-	uL2akW1PTZRaR9UKpNTbCP9+KqNxSXeV8/EtUMZOH5zJw68OaBWEGEfqNHDJZM+0VM3eWV9znOrMt
-	oEsieu6ePzZhbidh+arsKirUxl1IqbAJVwgYLaWSfbZdbW8N0BHq8lrap45JG7hrPqcqBwiWl6woy
-	DHTeQHXA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauCF-0000000Ay4n-1eFG;
-	Tue, 08 Dec 2026 12:21:27 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id E5E82300324; Tue, 08 Dec 2026 13:21:26 +0100 (CET)
-Date: Tue, 8 Dec 2026 13:21:26 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Mihail Mihov <mihovmihailp@gmail.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>,
-	Thorsten Leemhuis <regressions@leemhuis.info>, mingo@kernel.org,
-	longman@redhat.com, chenridong@huaweicloud.com,
-	juri.lelli@redhat.com, vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, tj@kernel.org,
-	hannes@cmpxchg.org, mkoutny@suse.com, cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org, jstultz@google.com,
-	qyousef@layalina.io, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] core scheduling latency with idle load
-Message-ID: <20261208122126.GY2668564@noisy.programming.kicks-ass.net>
-References: <20260605105513.354837583@infradead.org>
- <20260605124052.227463677@infradead.org>
- <avt_mdiPQ5gwAisa@lima-fedora>
- <add0d6ee-c28d-4274-b8d1-58638abac47a@amd.com>
- <741c53b8-b0bf-4d5f-9cbf-3a94fd5b6abe@leemhuis.info>
- <20261207144704.GR2668564@noisy.programming.kicks-ass.net>
- <62eceff0-a653-4511-b87a-6df547c78ef5@amd.com>
- <axfvE38cSESrMvtc@lima-fedora>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqY8ZIgu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8EAD1F00A04;
+	Tue,  8 Dec 2026 12:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796732534;
+	bh=5EGgG7iAHRsIkjXClnjf/Z7dYKAiqLutc88QvLWMVQw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=LqY8ZIguA0Hp9cqv2Z9vAxQNvBWYyztKr8ZAR0wtnT4JJLYmgHFvGUfoZumjgNlu0
+	 mm0V0PhhJpm/BlZe9PKKpBAx+rrajWCyas13T3OeVCEwS8i5IMIix1Y+Q2xD1qi/TG
+	 RfXz2/ebw4eUmtvp33ANlf6GXFe6UXKapMvpLf7fv0aFdXEWolJlCU8zgjabyoccsj
+	 AoSaGxeFUgYXR5Pz+EvLAXs7kfaOwJ6yhhxtO6m3/lne7ahX77elobqNxIZpZ/QJBN
+	 f1lwrcf91wu5mIgZxEWYI0O0FWDZko3O/V7RX/venFxIn/tiSYO/vafPgTjbaDvUzr
+	 xKy7E+OSYYltw==
+From: Hannes Reinecke <hare@kernel.org>
+Date: Tue, 08 Dec 2026 13:21:14 +0100
+Subject: [PATCH v8 12/15] nvme-auth: wait for authentication to finish when
+ changing keys
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,23 +53,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axfvE38cSESrMvtc@lima-fedora>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-dhchap-keyring-v4-v8-12-78b559207d47@kernel.org>
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796732478; l=1263;
+ i=hare@kernel.org; s=20260619; h=from:subject:message-id;
+ bh=c8velmTJMi6sVtZcQdGfUuzVPDE5VCwUYSteY2iq4qY=;
+ b=y7DLFAKpMQ2wJkE1PtLBwC1SfsZkjuG0HPGls281pv/+MFVklvyqOFljC/5X7ggxBK5/RL/cH
+ S5+WwMsAmpGBZJBLqhZ+oGgViCFSC5fViJWyX7xFJxXqFtP85fPt6+3
+X-Developer-Key: i=hare@kernel.org; a=ed25519;
+ pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-On Tue, Dec 08, 2026 at 01:04:29PM +0100, Mihail Mihov wrote:
-> Hi Prateek,
-> 
-> On Tue, Dec 08, 2026 at 09:34:23AM +0530, K Prateek Nayak wrote:
-> >  /*
-> >   * se_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy if needed.
-> >   */
-> > -static void se_fi_update(const struct sched_entity *se, unsigned int fi_seq,
-> > -			 bool forceidle)
-> > +static void cfs_rq_fi_update(struct cfs_rq *cfs_rq, unsigned int fi_seq, bool forceidle)
-> 
-> The comment above the function still uses the old name,
-> se_fi_update(), and "in a CFS hierarchy". In cfs_prio_less() the comment
-> also mentions se_fi_update().
+When changing DH-HMAC-CHAP keys in sysfs we need to wait for authentication
+to complete on all queues. Otherwise the user might change the keys while
+authentication is in progress, causing the authentication to fail and
+I/O to be interrupted.
 
-Fixed, thanks!
+Signed-off-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
+---
+ drivers/nvme/host/sysfs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 768e167cb283c52e9b5f492c133972ce59edcf48..47e36e1f37c6e4ae9aae84d0b3ba2226ade39bc4 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -892,7 +892,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+-
++	flush_work(&ctrl->dhchap_auth_work);
+ 	return count;
+ }
+ 
+@@ -973,7 +973,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+-
++	flush_work(&ctrl->dhchap_auth_work);
+ 	return count;
+ }
+ 
+
+-- 
+2.51.0
+
