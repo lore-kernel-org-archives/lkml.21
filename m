@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747519;
-	b=Eu4I6tXx+tMuKsM0OgzipL2fgxyk8l/6AOEGUNoFrJTJWFltYCDMR6pGtcwd0iNBr+lq
-	 dq1TWak8/S0aJRtpIixRiPovz41RjF759isk06zgNLyVQnvL1PuhNMw5l8mMzmuXT2+6I
-	 G2fIYJk7QdO0yYMwzzkS39qPbXUUMj3VZsP52COMcJVHiy2SgUdM6Rh8gT1LZtt91bQT+
-	 oVgjMf5dcvwEs5OjZ4umRMe3+4RBAecdTQn8y0qLVt23bfLMl1ajBdXQjoCX7ywre2d2N
-	 pk7q+HM81Pn6opup/kJVaVekD/nwhHzX0x/v3edts1TdPB74UvaVFd7+YvZuyv9ofXA==
+	t=1796747572;
+	b=wTpEUXUbRjtW90v//ZephM4fnACXR6WFFKIt/8ON+HJUo5JrozlO6OZos4yL6T60vrlN
+	 P7cWgUx+8I1VYNB5+Hf9E0zn5VD3COlPSJA2gKAta/j7WFLbLxMxkv3jQoRl5C3B1rHkW
+	 wymI+H25FXTEZOp+uCoR4x2wo2MD/h4Du4qh8fkk373ceLohAJyazHL+b+LTXJHI4Yq9s
+	 bRn3JG96JXciWyc6qw3I9XKiebU0z4fozXUtRAwb3RphOqb52Z1DDvsWdapU9JdpZqNkA
+	 JHw9Huoy2ffsnhTLqW6Kvop2shcoAbtqAy1Tp71CvGEpRxz3Lfbp2v8EIfoTu5xAADw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747572;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-	b=dIeJwDux5dMPXC30tiKzjjIPTgdtzufvOp0cAAvynjERufbMZIeKAv801iw0RLL4TgMR
-	 KPXtQr6+7KZW+LA13YaErfN5DSOKzfHpkwEQDn+MHI6xi6n+ayKgaQtzfD4OdJGVrx52B
-	 tcS/nuwLI4lahiZT+6zxRCtmy9gdbmnsKBJ26MBuW+olvczt1UX5XKZQvJz4XFyDj3BKr
-	 jxdWoyzy3E1eSnsXrgOi3fngUznMAN7XO1kIU106YmqXR9mbPTEtAYWtbdTVYNkiEG6RN
-	 PY8mEElVy7Ev7Bd4AlxTyKypuJKzwFG6gn/KwfPXKYEwJx+7/C2KRtKtpz4T4YTTFGA==
+	bh=fGHz6ZyjnGcX7P2EWqBsFJ1OvHyN1OWferU0J218iTA=;
+	b=xquAMiurgbfuGGHc3SQcts+IVopVt5rjekdtsPH+YcmATnxhkCX+iQfQK+KJmAQGNcf2
+	 AM4lmt8L1FoY8VRS8bifquZNrGRlm++Q16PBQGRX5Xg7HSaFAKg/OoXT04p4S7D4xWTo4
+	 Y8S5BEbOaQCxsAQ8jS1WQ8lNXhjhEB1VbgoEHrT5l9ZIjETuLM5rrrK187iEouP2GH/DH
+	 ldss/8mz44lHfl3pimfeWit/Sg5dJl+9vKA7Wx+yb9mXaFtiD0kHAJjDqZLD6O8mrkiUK
+	 +A7NZkMMwl5erqXpO//dLuG8TrmjLl3u3pzSD9ggCt+nwrEEIyE5lomQGUtPFjVSnJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="XGl2k/KZ";
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8CKYTAa;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7801606A333
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7801606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50206606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50206606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XGl2k/KZ
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so5667972c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:31:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8CKYTAa
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so12118a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:32:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796747518; x=1797352318; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-        b=XGl2k/KZXh7XbfksmeSJNiMbwQk8fguqFtXrJ2ATC/fwPjz8d4ZgXICJCjEzvA2b4V
-         il+4WwR9Q2vK4tXSjb453Nd550aF0M7LeRhEIo5OyiuwtmInn3pgVqjIBw061b1Np5hL
-         /wOGp1Hm06ow2QlanY8coA9lzfJK2/i0w0dv1r0HfwBai7Ie4DhjRNi+kbH7Ze60WfFE
-         HaS4xoxMU1/GO5YoLPZlO7rdHE40VTumKiRhZmHuanAh5J+c3+YOzRNV0qncvSHM/wjo
-         FWjzkLyF7UyrPIm0QH8F9bIDlxbRpOUOPT5A/Wn/pCFJqBMaXROAyVojNHuXhG1Yr9Ow
-         CZwg==
+        d=gmail.com; s=20260707; t=1796747571; x=1797352371; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fGHz6ZyjnGcX7P2EWqBsFJ1OvHyN1OWferU0J218iTA=;
+        b=z8CKYTAaxBGF4ro1Wb5eRT9D6RAW7DYZWrNBaLFkTfhs1JHzKyYkpveMVSPREg3zUl
+         NqfG/OBt9PH4HxVROF8lZXzIocB/oUDzQErfSpg4jRj8ylQQgai2cu199+53xcw6uxLz
+         rvUdgLOdc//3zYiRI/uiBUbiwkGAFB3oMxQ3ruQsYJxkgzldYKX9VMfOzmbUPZwwMXc/
+         73bfcscMMRnbV5L+bxAHj4YJMDA4wMhg/r1+4XXMYN81hs62f0lozqVN+u4bgmrpPrEh
+         vmzoZ7FyjGRv2TlyIYXZmuV0zFp30Fl3J/2dFxGtDydf/51DjCymqWo4YENmMQPNmyjZ
+         jP1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747518; x=1797352318;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796747571; x=1797352371;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-        b=vhTFQaSXJPq8DmhIJ7qT30H9f9ABlrRtNnlZxBQlmXvfQHXoc8kL/pq5eGZm4s2+cX
-         8899ZV9faI1olGGKT6boqq7eS5NZAweWb60QojOeL3Lv1yKGzxdfcWO+DZnWchpKeSXC
-         vOZWfIxOfldg4/0LA52a2uMsLdDc+WcjOA4cPmaZZt0noTnsqKsgE8z3sT89L7Ds3xkt
-         dGBMHc0IqDs/cS6dQ0h2OAh8oM74SWRNW3G+fjlVyGvHfl++FsO+i4dvC20AzJVo2wFg
-         ojsuWyU20JRK7rJr3g/ViYi4H93PSZ48/Yld6eocOiQF4a7RB4zRxsu5v8g+S256nMZk
-         g76Q==
-X-Forwarded-Encrypted: i=1; AL+hErFds4dG+Gbl4Rgchje19p2sv0DbgjEUCw9Ma6Gf7Dm8DGZTQgb5kYhywluX+TsDWtI06mhtGUwCtGbkSl4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5P7wtTDc9ap2OIS0c7P4HwRKPso0r/Ihy9h5y2Ycrbmk3T6MZ
-	Hk8nipmulHkBd7YzupYWDhNS2slo7lPED9P+C7susnDX2gPyxu9TPvij1xkMtenVPPQ=
-X-Gm-Gg: AZFdTZf+4qxX1/+5BwvnKGqYmqG/PZGsVFT11kPWMTfVXB+RJ1J/OstWTYANh9UW661
-	yZrBWEy2ZmhNiBHKbHQaRhWdFp6hezXqd6R1J4mQ7y+anMCc9mI+MSE87zQsIP6G+wFmfcC7Xg7
-	PeZ2SWIDRaSQrubcH3v7WJ07lXKp4T3dpVUTz7RhksFtyynHuGbhpQ3kBfLo/oGdvUDs7MaFLTV
-	aCSP/HysA0h2RiANqXZEsnmGAFfo+L2go5j5sLqclizaDWQjlLRvYJKZueKGNi2e3kyv4pB79LL
-	fyL3O82d93hhEIOffjl1lN+BzJYdtS4m88t+ymWxLDWp50NGA/gQLjYftAPhQW9u2oJnveQYRK8
-	iPpXowiqCIWkk9eKPm/c6nBQNrNyLv+/WThIVEQLAauDWU3Cp1ew6yzPFcftlooR4l1Z49NJHTU
-	5xNmvR/aCCZUgUhN+x8ZAHMEh37OHWrJrdXP8io03Tw8pfB9W8/UYTk06+zklLOJNmQkkQ9yXnm
-	KDi5QSgx9kYsyxbTWCZHJn+ifppcfsSf+ZJR2JiOOOWqnxipyyK25RePd+hSxpAMNU8ejrbiHeF
-	eWVOKDjlTh0xjMYLWUvZzEJcZx5chnEwmsz9GvKf/4mwoV2RJcnb4GjvMVnDpEgCPUU/HQXAc0J
-	8BOX9/fwXXgXdrmogQhMRlecz1WSv+MtSdJbkg4ttKFA9v4o=
-X-Received: by 2002:a05:7300:8817:b0:388:1c1c:1daa with SMTP id 5a478bee46e88-389bc39c578mr58452eec.35.1796747517634;
-        Tue, 08 Dec 2026 08:31:57 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm58702869eec.3.2026.12.08.08.31.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:31:57 -0800 (PST)
-Message-ID: <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
-Date: Tue, 8 Dec 2026 09:31:56 -0700
+        bh=fGHz6ZyjnGcX7P2EWqBsFJ1OvHyN1OWferU0J218iTA=;
+        b=YmAQVLXWX9Gr0mr6QvHlSTbdFLi1WL7th2DvplJGaagDFxXDbA8gES4ob4Kw0cfM9i
+         0xYXstKrr8O3vSrATVLsFhi5RGnBEiDTSkkYjOZew26efcQeCy4274f4kCRcPU9s9K9q
+         DvmBXYj0s1uwn+b+dOqy5y6waf49pkI0ET5OPFHq6oriM/vY3pfXrgTw7FYYTtd3cbsV
+         NEwq1aRzzTItOdKTqdutzdN1Jvjq5ypsG4QabiGOwVetS00dJrll1wjntE41Q4/ghK5i
+         DiqsUyve/6rL6k5vKTU27zdtt7P6RQkoyzIzoxUsSJJGL6GNInvhHqyW7p7cKmshrUge
+         xs1w==
+X-Forwarded-Encrypted: i=1; AL+hErFg/rje0x6z3DhG4rC56wWOht/SZZ71wxOYyGhQ0dctc2n+twfA0FWgEAOJYgqoJCMefRNu2RwnOblQcY0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkYEu+RgWCt2yakpvlT9D7fig1Nn5L65tsf7w/8Brv1DJeLhyW
+	H/YEhuMBMR9hg+E8ykqEfLy9Kd8xZ5qqxb6bE+xOS9ZB7s3Yfwp25Pbp
+X-Gm-Gg: AZFdTZfVGf3Q8NgHbJOBqaFCOCutJraoy/R/Edgj1IPXVTFe1SgIMssiM4eXWdGESxX
+	7ftmaUwFi3lulxpnliCez7JbgMCfXdpbQoeiDf1rQC6MN1BxBDyAHSDX1tC3kp6HvcOppQDqudy
+	/u5eQEuCwGQgmez/XyH8ZLtU1von9VfjlyECs9xrEd3qDcCfOhnC6HR/rm76OuteHTaYfOzoxEs
+	b827ZpWCLJmlIxmp+8fxqpDruLKt/UNd57Ue4Ie/qFyQzQ766sVK23wCpXYAr67d6OjO6pY9o/9
+	pGbNojBk8NQF7yxHVO6hPHPGSvYtGMW25yiJOPNU00EpJ7355plAKaagzbWyPllHc/SMzx3mFzW
+	kumx/qAXoD8AC4fjy/X+bX56urnGm52LmcG6Bmrr9aeovd3znba8sqRhNqly9DYsIp1CFB6Y2Ah
+	J3DfoG30Fg1sUVcVneImG69XuXsvotQGsODJbrDxyh8LE7nU5kW7ymxCXxyHE1sOwb9QzHUvotP
+	Jn3bid72pc1FT+vRrlst1JPuy9rPzubvun7Pru9hPJaFYBiqTki+lofbRLWxZjbQcJ1Vslmtpj2
+	Dn0XvUuV9Et7f+MWgvVsmYcNzUwWLTJ4XdHHci3ihfjbw3dCqe4XW2QFmIoJ8yyn8vz6e/I=
+X-Received: by 2002:a17:90b:3d8e:b0:3b4:127a:2bc2 with SMTP id 98e67ed59e1d1-3b86f3cccb6mr72246a91.14.1796747571349;
+        Tue, 08 Dec 2026 08:32:51 -0800 (PST)
+Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f7e1ea3sm2036779a91.3.2026.12.08.08.32.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 08:32:51 -0800 (PST)
+From: Zhao Li <enderaoelyther@gmail.com>
+To: Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v2 0/2] net: sfp: fix work and hwmon teardown
+Date: Wed,  9 Dec 2026 00:32:27 +0800
+Message-ID: <20261208163229.47942-1-enderaoelyther@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,134 +101,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
- QS, stalling RCU Tasks grace periods
-To: Sil What <silwhat96@gmail.com>
-Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org,
- frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
- josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com,
- rostedt@goodmis.org, linux-kernel@vger.kernel.org
-References: <20261208141559.4153-1-silwhat96@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261208141559.4153-1-silwhat96@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 7:15 AM, Sil What wrote:
-> Hi,
-> 
-> A busy SQPOLL thread pinned to an otherwise idle CPU never voluntarily
-> context-switches, so it is permanently an RCU Tasks holdout. RCU Tasks
-> grace periods never complete while it runs, which blocks anything that
-> waits on them system-wide (BPF trampoline attach via
-> register_ftrace_direct(), ftrace dynamic ops, livepatch). Stopping the
-> io_uring process lets the grace period complete within seconds.
-> 
-> We hit this in production: an io_uring-based database (Monad's TrieDB)
-> uses SQPOLL under constant load, and our eBPF-based security agent hangs.
-> 
-> Reproduced on:
->   - 7.4.0-rc6 (kernel.ubuntu.com mainline build), preempt=full(lazy)
->   - Ubuntu 7.0.0-43-generic, preempt=full(lazy)
->   - Ubuntu 6.8.0-151-generic, preempt=voluntary
->   AMD Ryzen 9 7950X3D, 32 CPUs, HZ=1000, two hosts. No isolcpus,
->   nohz_full or rcu_nocbs on the command line. SQPOLL pinned to CPU 31,
->   fio on CPU 0. fio 3.36/3.41, bpftrace 0.20.2/0.25.0.
-> 
-> Reproducer (identical run without --sqthread_poll shows no stall on
-> all three kernels):
-> 
->   fio --name=sqp --ioengine=io_uring --filename=/dev/shm/test.dat --size=256M \
->       --rw=randread --bs=4k --iodepth=32 --registerfiles=1 \
->       --sqthread_poll=1 --sqthread_poll_cpu=31 --cpus_allowed=0 \
->       --time_based --runtime=600 &
->   bpftrace -e 'fentry:vmlinux:vfs_read { @c = count(); } interval:s:3 { exit(); }'
-> 
-> The SQPOLL thread runs at 100% on CPU 31 and its voluntary_ctxt_switches
-> stayed at 0 over a 30 s sample on all three kernels. It is involuntarily
-> preempted (nonvoluntary_ctxt_switches 16 -> 38 over the same 30 s on
-> 7.4-rc6), but that does not end the grace period.
-> 
-> On 6.8, bpftrace blocks in D state for as long as fio runs (~70 s here)
-> and completes 4 s after fio is stopped:
-> 
->   [<0>] __wait_rcu_gp+0x17e/0x190
->   [<0>] synchronize_rcu_tasks_generic+0x64/0xe0
->   [<0>] synchronize_rcu_tasks+0x15/0x20
->   [<0>] register_ftrace_direct+0x36c/0x410
->   [<0>] bpf_trampoline_update+0x43a/0x620
->   [<0>] __bpf_trampoline_link_prog+0x10d/0x330
->   [<0>] bpf_trampoline_link_prog+0x33/0x60
->   [<0>] bpf_tracing_prog_attach+0x3c5/0x5f0
->   [<0>] bpf_raw_tp_link_attach+0x206/0x2d0
->   [<0>] __sys_bpf+0x8a6/0xa10
-> 
-> On 7.0 and 7.4-rc6 bpftrace itself exits, but the grace period it
-> starts never completes. On 7.4-rc6:
-> 
->   rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
->   rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 40207 jiffies old.
->   INFO: rcu_tasks detected stalls on tasks:
->   000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
->   task:iou-sqp-2487    state:R  running task     stack:0     pid:2488  tgid:2487  ppid:2452   task_flags:0x404050 flags:0x00080000
->   Call Trace:
->    <TASK>
->    ? clockevents_program_event+0xfb/0x1d0
->    ? tick_program_event+0x3e/0xa0
->    ? __hrtimer_rearm_deferred+0x97/0x180
->    ? irqentry_exit+0xc4/0x830
->    ? sysvec_apic_timer_interrupt+0x54/0xd0
->    ? asm_sysvec_apic_timer_interrupt+0x1b/0x20
->    ? tctx_task_work_run+0x118/0x270
->    ? io_sq_tw+0x3b/0x80
->    ? io_sq_thread+0x2d5/0x800
->    ? __pfx_autoremove_wake_function+0x10/0x10
->    ? __pfx_io_sq_thread+0x10/0x10
->    ? ret_from_fork+0x197/0x2a0
->    ? ret_from_fork_asm+0x1a/0x30
->    </TASK>
-> 
-> (srso_alias_return_thunk frames trimmed.) The 6.8 and 7.0 splats show
-> the same holdout with nvcsw: 0/0.
-> 
-> The thread keeps taking timer interrupts and being preempted, yet nvcsw
-> stays 0/0 under both voluntary and lazy preemption, so only a voluntary
-> switch or an explicit QS report would end the grace period. As far as
-> I can tell, the io_sq_thread() loop relies on cond_resched(), which
-> doesn't schedule when nothing else is runnable on the SQPOLL CPU. This
-> looks like the same bug class fixed for threaded NAPI busypoll in commit
-> 1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll"), which
-> reports the QS explicitly from the poll loop. Something similar in
-> io_sq_thread() seems like the natural fix, but I haven't tested a patch.
-> 
-> Full results for all three kernels (environment, kernel config,
-> preemption mode, context-switch samples, stall splats, fio output and a
-> clean no-SQPOLL control run) and the reproducer script are available on
-> request.
+Stop SFP work before releasing GPIOs on unbind or returning from
+shutdown. On probe failure, stop the work and unregister hwmon before
+freeing struct sfp.
 
-Can you try this:
+Tested in QEMU on net and net-next. The mock SFP had no GPIOs, so
+the unbind ordering was checked by inspection.
 
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index b82d3a285337..7106cb6067aa 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -343,6 +343,14 @@ static int io_sq_thread(void *data)
- 		bool cap_entries, sqt_spin = false;
- 		struct io_sq_time ist = { };
- 
-+		/*
-+		 * A busy thread never schedules voluntarily, and neither
-+		 * being preempted nor cond_resched() is a quiescent state
-+		 * for RCU Tasks. Report one here, or the thread holds up
-+		 * RCU Tasks grace periods for as long as it stays busy.
-+		 */
-+		rcu_tasks_qs(current, false);
-+
- 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
- 			if (io_sqd_handle_event(sqd))
- 				break;
+---
+v2:
+  - retarget to net-next, drop the Fixes: and Cc: stable tags (Andrew Lunn)
+  - describe the trigger conditions and the test hooks
+v1: https://lore.kernel.org/netdev/20261208040011.12500-1-enderaoelyther@gmail.com/
 
+Zhao Li (2):
+  net: sfp: disable state-machine work before releasing GPIOs
+  net: sfp: remove hwmon device during SFP teardown
+
+ drivers/net/phy/sfp.c | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
 -- 
-Jens Axboe
+2.56.1
+
