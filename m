@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744785;
-	b=maPVY/ZiHHnSWlf8ejtwANdedbKCsAFVlBBy12ZkfK00absRXFtyzaeMANYo+2qEeXjd
-	 by2f6Lz8gXQg/Jh5fOXUYV2Uo/X40XhM8uiO8u2F6ok0CUYhL8Ofh9bobMsNkPqIliwEz
-	 g/VPYu5OfFqR5eDT8eiVhrHqm2liKLpioYJuLA3qu7y/IKuz9bODTHMTVIroQ0rUd3nS3
-	 j74s6Ohx0bBkj29rCzOzbUVSIfSNy5Qki3bckaR4gs/BVLKm5wmSQQVrEDlHnQiCS1E/H
-	 owqfTKK4mGIZF0ZSW2sLcXgJZ0yALPCGq5L4DLqpoHi5YtRpnQo0Yi556fMrvaLD8QQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744785;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sOjJPQY3HWskUbAARFebpPOr7tHHHj7JO6/yYgATmn0=;
-	b=X0NOHMzSOwhAs5eetMCED9NMSUiLuS0C1qSrJM67YeSLDNa2BNGebykduMcG4DZDbrVB
-	 4tcfBijWJzXWA+tnFGnRkYPgPzcUk1uEH6g4bCfUVFZ6mm7C6bI4KbrOaYicvNdot+y7c
-	 cmT+xZQ6/ZMeVe8IRhscuANQ+J7EVx13ftm8Gz1aRTayW2K1FW7YCvfB9NxFTce8SxvCt
-	 uhORZWSKo9dtMUIkgB2HB2s3phuM+FfW7KQNumCg64qb+hh2+wrrSPax79A0K6MJvuNxM
-	 vMuffnMCJt1xUuGdgVvwoonxX/JpBHDVCF7s6qqpnBaq6IywRn92DXQIgsI3fsWqnbQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbtvVpOC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796744796;
+	b=gx/Fzy8ppoRn2jAeEqM8WA0w07HrkiVj/msDh0gc1DnQhWs3aE0CfAId78vSynnVdEiK
+	 ixg3DjKtxC3S4c1Yy2/eBI5/5eqjs250GvNXatxMNJ6vYjkmK0OBkhoHv5dUF2Px2pF7m
+	 HAQr5ZtpB2nOjZ7GBnjyzIpdNO3CyAz/nzp9DKl2Y2QRR5ktzDZTxBxOEV8ngVQA+btFk
+	 vidxlmEzt/w/dg8+Tx+kXVOMVDMGn2S5jgNlrrf83510+Xb9oG6Q/Sw/aEgPGVu8LQehK
+	 EssqY/2BMUtrtYBBtxrwJ6UsB8n4ORV/nLKEnxNcfUX1yMgeyk+HzBm5PBAJus606eQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744796;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=TAUGxe4S+9vOCO3VWbjPi5I9C9B3wfQVWC4ctXQyzVU=;
+	b=ZZ3fLHl94IptIH6shPU0EyQByDpU93kVB82F5jp6PRFHEVy+CuUqnBbf8SWBiYaDCw3r
+	 FPzhxRTjH73WRmquLqvNi5cIOlFkNPgdgBA8LWanFS0qbdK5F08N0x7b3rImLWkAn/AJo
+	 ASEHuYu/ZmLMBkx++Uq1bhXc7DxIqQ0ls50UXKE/8TZxy0fHm1gFbusHcXAoTzc+VOg5g
+	 uv9l08vb/zfhVv0d1ARuz57+1f3rAgx34P9oMZszJF+anzBDMHfMLb2eV8w1G3vuCa9bo
+	 OiN7/CXSEILYQWz4DADyg5W8DoxHFYo76tiPWqLJzmi3JR+4/+vuCBnx6uBh+JqqKWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vxpg9aMt;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EA1606A339;
-	Tue,  8 Dec 2026 15:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E01606A684
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:46:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E01606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbtvVpOC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796744785;
-	b=twB7WrG83CnjlfymvahcS2Ws2ayvfw4IU46H0LoHJc/YmUymeV55gRpK1DZ+OZ75OqWz
-	 zOp1VR4zwLFH0Q1Eo3jbxGB7QXfZrAic1FhJqre3q2+XT1JTzirok83mMriSxWcDYTqC9
-	 uERAhmRXdERKig6gFkOiSXJwNwhGpAYyDn6WQE/XbEBDQYV2uaWSvg6snp67UIsKf4Iag
-	 lRGfLHJpmt0OsQXMGvmIvYIf72nZkpsp0G+7d8Jl49KZmXeUOhEVXtC5M+fxEWh0Wdp1B
-	 +wToIEmY8YkYqIgYAcAXquX1UU/vPaRfR4iGdJATvzQOk+D+BNv9Dyhs7LQyEjHlJeQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796744785;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sOjJPQY3HWskUbAARFebpPOr7tHHHj7JO6/yYgATmn0=;
-	b=Jw3urPPnpA0PozTcLYTANUhRc0GX+99oJbgQYlN7JN7QLUG6MR9ItnzF9UmdoetYl93a
-	 r0+JL399A+rfc2M69p/Z90A275LAKivRpu0cWdNgvyckkyIpz9yg/Qrt/9/Dlu/UGuoNF
-	 IDjg9GWi5K0vGQIPUfIWZ6DUK0QN5rnhbKKI+9GB3zABZx9LcF+rr2wzstrbwsiC6tJ2o
-	 YEVSQn8NEUE5OhThGqRxdCKywAaSJDvbFx7qU5OsLN4yBOJ3s6ltK4XVt/NeKBlQ13znG
-	 eejk7V6t25cCrWzpVIzK/rcMIMKfaznzMKyoxYi2IQlYBCi2WXoXeDKrE2dPCQz1Dzw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2866D1F00A04;
-	Tue,  8 Dec 2026 15:46:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744785;
-	bh=sOjJPQY3HWskUbAARFebpPOr7tHHHj7JO6/yYgATmn0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YbtvVpOCQJ7r1e+2zjDmteeND2VqmjugUbol617fLnoVN7qzYLAhZlcIuAuIXvzxP
-	 inKJdSZEtZitpoi8Oke3wu7zXgto7ZF/b/vz26nXhzlmaOgE6p97mvGo1FMLlH2QpL
-	 5zZNeyeWKcDS0a0k+pvCiHfuJ8QHtmEq76wA+cVKXhSurfVGf9fUHdoKVB7HjtSJ4v
-	 v5hUCpduw+on0S6Ra9nXbtXmH5xY79mqCWvZqHhQdVbRBLtgzU4y2XGo4nqVijXqfh
-	 V8Ib3Ndj1oVf4yVmIgpDTa0jT0fiJKTRNSQGtDT467tqEuCgI4lbu0QrcF2RV8vpcc
-	 JTwBzwfj1oYCg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB763513D2;
-	Tue,  8 Dec 2026 15:46:23 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:46:07 +0000
-Subject: [PATCH RFC net-next 1/3] dt-bindings: net: mediatek,net: add the
- MT7620 frame engine
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vxpg9aMt
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	by cmsmtp with ESMTPS
+	id akUvx8Kp3V16IaxOlxte4R; Tue, 08 Dec 2026 15:46:35 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id axOkxO4bNXduOaxOkxYZhm; Tue, 08 Dec 2026 15:46:35 +0000
+X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b18265b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=sfOm8-O8AAAA:8
+ a=VwQbUJbxAAAA:8 a=pYUB3rPNxVkG2UVf4jEA:9 a=CjuIK1q_8ugA:10
+ a=TvTJqdcANYtsRzA46cdi:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=TAUGxe4S+9vOCO3VWbjPi5I9C9B3wfQVWC4ctXQyzVU=; b=vxpg9aMtSYXoNz/zIFXX/qFpEF
+	PRbGCgApk1hcPkaWQi++1CJPPagsw3YNaWLtMFhP0HjfzkgewARR2ITv1LpFWDhLFt95S8ikXM9qH
+	oL7YvVyCCQQzXD3jh+jOy4GTND2lFlF/Veps/N2QXGz0p4+QjLaOGbirKKbc9FOtXEeyUSHEHli9d
+	ajL5F4Ufwzg4q/FczimTCJF1bday52mM1p372W6Mu/NxQn7s84Ou/gEoQXWcAvgmDvJv10/8HSGO1
+	m5FhxxHvQljnuJcfg2Fo1EfF+xZLYDVaVgiYJarIaQwXaG6a/UHAYHSzhebP9m6aX2gTqrGS9vVYz
+	bkiKWL7Q==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38690 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xaxOh-000000005BQ-11Vq;
+	Tue, 08 Dec 2026 21:16:31 +0530
+Date: Tue, 8 Dec 2026 07:46:30 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org,
+	linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH 3/8] dt-bindings: watchdog: mediatek,mtk-wdt: add mt6768
+Message-ID: <e7b251bc-dd3f-4902-9026-04192e7e10ee@roeck-us.net>
+References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com>
+ <20261126-6768-init-v1-3-abc364a2447e@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,149 +96,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-ethernet-rfc-20261208-v1-1-44b4251d6e6d@gmail.com>
-References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
-In-Reply-To: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
-To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Russell King <linux@armlinux.org.uk>
-Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744782; l=2747;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=xGW94g2YmGUv7fZmGj6Io278mserQqtsKJpTQFnijjw=;
- b=81vbo5FCynv2CzpGjzXzkswAaesxBWByljXgcQLylj4sYrqIh5Fxwogmqpk4YVoywUiXX9WQt
- /n1o2BwxKO1CKphhZOt+xQgsWVrCsCQZC38a/0XTE0usAmV1LtmehXg
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-6768-init-v1-3-abc364a2447e@protonmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xaxOh-000000005BQ-11Vq
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:38690
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 71
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDUhRBnjW62QQCqMsFahHQW/kZAetwA76uLX7r3XqPanGQdUZFVciBrG/dHbBUvVzjmlzN+CV6TpGxZ87x725EZvDjEgxfLQ2iqIoRRfDLj6ugxNp2Ei
+ rIe12cQztkXMoIKmJs3/8/ClUcRlZzmTxphP4v33pq4IRzW/dh6hD1BjShkMMZ8OfRs65/cwKYPCDZwUoOZXDYAit2l4EIGd065G3cZB1/TRg/Trno8Vpq6y
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+On Thu, Nov 26, 2026 at 02:39:56PM +0200, Roman Vivchar wrote:
+> From: Roman Vivchar <rva333@protonmail.com>
+> 
+> Add a compatible string for the MT6768 watchdog and a binding header
+> with its reset IDs.
+> 
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-The MT7620A/N frame engine has a single internal MAC in front of the
-integrated switch, one FE clock, one FE reset and one interrupt. It has
-no ethsys syscon, and its MDIO bus belongs to the switch.
+Applied.
 
-Add the compatible and describe these resources. The single clock and
-the single reset are allowed for MT7620 only. The constraints for the
-other compatibles are unchanged, and they still require
-mediatek,ethsys.
-
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- .../devicetree/bindings/net/mediatek,net.yaml      | 49 ++++++++++++++++++++--
- 1 file changed, 46 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-index 6bbd83c6aaf7..ef8e98f3e914 100644
---- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-+++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-@@ -19,6 +19,7 @@ properties:
-     enum:
-       - mediatek,mt2701-eth
-       - mediatek,mt7623-eth
-+      - mediatek,mt7620-eth
-       - mediatek,mt7621-eth
-       - mediatek,mt7622-eth
-       - mediatek,mt7629-eth
-@@ -31,11 +32,11 @@ properties:
-     maxItems: 1
- 
-   clocks:
--    minItems: 2
-+    minItems: 1
-     maxItems: 24
- 
-   clock-names:
--    minItems: 2
-+    minItems: 1
-     maxItems: 24
- 
-   interrupts:
-@@ -58,9 +59,11 @@ properties:
-     maxItems: 1
- 
-   resets:
-+    minItems: 1
-     maxItems: 3
- 
-   reset-names:
-+    minItems: 1
-     items:
-       - const: fe
-       - const: gmac
-@@ -137,6 +140,47 @@ properties:
- 
- allOf:
-   - $ref: ethernet-controller.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          const: mediatek,mt7620-eth
-+    then:
-+      properties:
-+        clocks:
-+          maxItems: 1
-+        clock-names:
-+          items:
-+            - const: fe
-+        resets:
-+          maxItems: 1
-+        reset-names:
-+          items:
-+            - const: fe
-+        interrupts:
-+          maxItems: 1
-+        mediatek,ethsys: false
-+        mediatek,wed: false
-+        mediatek,wed-pcie: false
-+        mdio-bus: false
-+        sram: false
-+        mac@1: false
-+        mac@2: false
-+      required:
-+        - resets
-+        - reset-names
-+        - mac@0
-+    else:
-+      properties:
-+        clocks:
-+          minItems: 2
-+        clock-names:
-+          minItems: 2
-+        resets:
-+          minItems: 3
-+        reset-names:
-+          minItems: 3
-+      required:
-+        - mediatek,ethsys
-   - if:
-       properties:
-         compatible:
-@@ -473,7 +517,6 @@ required:
-   - interrupts
-   - clocks
-   - clock-names
--  - mediatek,ethsys
- 
- unevaluatedProperties: false
- 
-
--- 
-2.53.0
-
-
+Thanks,
+Guenter
