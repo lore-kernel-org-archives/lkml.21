@@ -1,69 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732260;
-	b=JdSSAdxTckroeMOrLLnOmIhG//10bx0P5n2l54vLEBc0FzJX0n/W3+TlY9PLW9B3WXVj
-	 VIHThZJnSKIzEG5pGuzFNVNd3C/G5CvNSHXQDHDCZbcLSXIVB8/MOOjAvAuMWYh0PczND
-	 u/+1KF+fdVwNw1WvPb2mHkWK0hbQa6IwBNOD4N/b97DYUgajJ+NsulSk2pERu1un2eSGm
-	 vFpqJdjNCqLCxD/JE8yZo/VroGmWVTNOAeuVJ8lCYN86Q2Hb6NCw8pc3CORvsnanb/kSP
-	 aP0AmSEP6H4rF9L+Cz+vPI/Z7uIlONhFrPAwRSUCSHo/yZzxup25+8/CqE5QhkEIFrA==
+	t=1796732280;
+	b=zQStYR5+O50KK7znVNTAOnyEfIsPLrUxpi1NE2BjN9u3kozBXZFWXHJG9HPYl1EnyfCD
+	 qYRQs+exmlF0+A3M4JNwHbynrmClL4y2oja6khQS1LlxQ5sv5869tkHIfRsU0O6l6g+bz
+	 Z0pqwaJyI6ndP+Ssm5DrEFvH2rBqNPUy+R4FNCvz4ZJmp8Bj/d/Fu82LbcLBf5JXatcZQ
+	 jDh8h52YM2NIg8jEa+d96UuCayBtjsq1ENvmgI1WOVlZ2SQSvLUUMhckUZU4wxPmiKLcF
+	 g661Cp2/UpDt4klkAV2DRRBJbugWFWR7Z0IIkYV6MqJEBf5TKEss5MPZSA1vvQ7Y9/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732260;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=w6DRJDuZe8NVKd8j/JmGM9acGppVSfC6oLz9ZzQMWjs=;
-	b=aCnW1RWD+tYBFb5bsys751H3US8EZsKLv1mGpjU73zLRHNjGbvmxEQPxbsxMFCxJKkfJ
-	 9ehj3X/AuWXfhAVFx6FEU+PHcdjr/+sHdm6FyyG75/NO61WQ4dxF3OvoymGMz+QkFLsDj
-	 hFf8jZQV/eexKnBD+m7hVK9GvudCSz1wHHPbYX2WNF175dpykq19O3EXb0awlKPB8X4AQ
-	 U4hACr6r5tyxZUmlm1Kc9N/HVQBT/Uk/kk9bcrNB1vLL6rhsVP/GVZjM0c+5OcRoeNWMt
-	 Ul7/4aVOVEOaF2MYL+tcIL5JS5z5e6op5Sn/p0gnQogSjDjX9zcobdFcVbOwNqMsQSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732280;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=o4E4M6zy6Ht22rL2KeVTxAXVzyyRkYucfW7MQW1JjB0=;
+	b=LkKocAecQwM79pDdmjY1Si9CKDMQ1JvTLETrG64hVXmJHIrvbXJs33jcNdEyxcoKw+VQ
+	 Fv6Zur4OvXDp9B2aShUVT7gW65trDC+M9RzePxTAfLCat/TaycymHVmStviVgU0vJofNn
+	 eNzPBCs0QuOr90DBGw5VGoc6L25/MYzZ+aw+eDEcSWKyNsRplN4K9YTq+tM/kD01n1IaR
+	 sX+TY/IfCx0JNzozuUnq00JIOi1Hp6xgpyUjr6dF++sXoQKT8yVxcsdjqNrgQcF0Nx4O5
+	 QGAESnUwHq9qypqu/N2nMxZuavD3FXysf9lD21Z3uYh0kn15bzzg+F9ECWYUr6EwfYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=T65gtwEv;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="Z/GtSN6i";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CB2606A31D;
-	Tue,  8 Dec 2026 12:17:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CB2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640C7606A31D;
+	Tue,  8 Dec 2026 12:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=T65gtwEv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=w6DRJDuZe8NVKd8j/JmGM9acGppVSfC6oLz9ZzQMWjs=; b=T65gtwEv0KKPmK/ScN2rWuEnaI
-	EKDhhLW3QVWBfE+FO6goH+pxSoQR6SFEg91JRm1s7LnVk/ufBozfvlk+34yxVdspavYn9xp/NwhH+
-	YC0wNe5qfiTzw3TwKmKxU66Bbpby0gDVLOZ1mPUH0yiD94BnIE20ci6kbmdNWEEHzlWj5iDJmvPGS
-	fHX9n5bnLq5EPheQf9HBSPXHhAWq8DBSt55JY/Urp16K3bUAyGszJqWTcLqUOvVQRJkjE1DcS4Ew/
-	RXDlS0X+7xGnW8Io36UA0pgl1W0CaKVDmRm8+zwkFJllxQoU8JDrxM4G4K6zs/XCJOvUi3LV/Frxq
-	LRp9aEig==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xau8W-0000000AxKL-3g0D;
-	Tue, 08 Dec 2026 12:17:36 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 06CF2300324; Tue, 08 Dec 2026 13:17:36 +0100 (CET)
-Date: Tue, 8 Dec 2026 13:17:35 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH v6 2/2] perf test: Add filtered event enabled time tests
- to event-times
-Message-ID: <20261208121735.GX2668564@noisy.programming.kicks-ass.net>
-References: <ed76be2c2d97d398770d742df8028634925da3e4.1796365469.git.irogers@google.com>
- <ce06968fea9828aac7292481a82bb0d5f51573f4.1796365469.git.irogers@google.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Z/GtSN6i
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029cae38;
+	Tue, 8 Dec 2026 20:17:52 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,45 +48,136 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ce06968fea9828aac7292481a82bb0d5f51573f4.1796365469.git.irogers@google.com>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] ALSA: pcxhr: allocate the common RMH before requesting the
+ IRQ
+Message-Id: <70D0E990-42F5-4B5D-A35E-A5BFF5FDAA7A@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:17:42 +0800
+Cc: Runyu Xiao <runyu.xiao@seu.edu.cn>,
+ =?utf-8?Q?C=C3=A1ssio_Gabriel?= <cassiogabrielcontato@gmail.com>,
+ =?utf-8?Q?=22Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29=22?= <u.kleine-koenig@baylibre.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Takashi Iwai <tiwai@suse.com>,
+ Jaroslav Kysela <perex@perex.cz>,
+ linux-sound@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25596bfdd03a1kunmf6ae918e1642c4
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTBkYVh5MGkIZSE9KQxkeHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=Z/GtSN6iZGDYVVCNjMdZAsv3nSRgPrsI2HXPClAFYciU8/ieBtwX57+8oDuKqm83K3hmgCJeMClWlXDd4zYd8fM2wvSOtGcgEHVsRC5PoPxXWWWO1amVpLW6Oy5noG6btbHDy+qu8BfJMpZGtnJBCJXgK4dcVWtRit01UbzuutI=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=o4E4M6zy6Ht22rL2KeVTxAXVzyyRkYucfW7MQW1JjB0=;
+	h=date:mime-version:subject:message-id:from;
 
-On Thu, Dec 03, 2026 at 10:27:47PM -0800, Ian Rogers wrote:
-> Extend the "Event times" test suite (tools/perf/tests/event-times.c)
-> with subtests verifying that filtered-out events stay in
-> PERF_EVENT_STATE_ON and do not accrue bogus total_time_enabled:
-> 
-> - Task and CPU filtered event times: open a cpu-clock event targeting
->   both the current thread and one CPU, verifying zero enabled/running
->   time when enabled on a non-matching CPU (including the mmap userpage),
->   matching enabled and running times on the target CPU, zero time
->   accrued after migrating away, and matching times across fork()
->   inheritance.
-> - Hybrid PMU filtered event times: on systems with multiple core PMUs
->   (including >2 core types), iterate all core PMUs and verify per-task
->   core PMU events accrue zero enabled time while running on CPUs
->   belonging to any other core PMU.
-> - Multiplexed and group filtered event times: iterate core PMUs and
->   verify flexible events and groups in PERF_EVENT_STATE_INACTIVE
->   (including siblings promoted to group leader on leader close)
->   transition back to PERF_EVENT_STATE_ON on context switch and accrue
->   zero enabled time after migrating to a filtered-out CPU.
-> - Pinned-blocked and group rollback event times: iterate core PMUs and
->   verify that enabling a disabled sibling while a pinned exclusive
->   event keeps its group leader INACTIVE makes the sibling accrue
->   enabled (but not running) time with the group, and that
->   group_sched_in() rollback of a pinned group (sized to pass the PMU's
->   group validation, then blocked by earlier pinned events) leaves the
->   rolled-back siblings ON and a disabled tail sibling OFF, including
->   after re-enabling the leader on a filtered-out CPU and detaching it.
-> 
-> Reuse struct affinity from tools/perf/util/affinity.{c,h}, hardening
-> affinity__setup() to retry on EINVAL for large kernel cpumasks, adding
-> affinity__has_cpu(), and returning an error status from affinity__set().
-> 
-> Signed-off-by: Ian Rogers <irogers@google.com>
+pcxhr_probe() requests the interrupt handlers before it allocates the
+common RMH buffer the threaded handler works on:
+request_threaded_irq(pci->irq, pcxhr_interrupt, pcxhr_threaded_irq,
+IRQF_SHARED, ...) is at sound/pci/pcxhr/pcxhr.c:1545 and mgr->prmh =3D
+kmalloc(..., GFP_KERNEL) at :1558 (master 292ac9b693fa). mgr comes from
+kzalloc() (:1494), so the handlers run with mgr->prmh =3D=3D NULL until =
+the
+allocation at :1558 completes.
 
-Tool guys; so I take this patch along with that other patch, or do you
-guys want to have this one?
+On a shared interrupt line the handlers can run as soon as
+request_threaded_irq() has registered them: pcxhr_interrupt()
+(sound/pci/pcxhr/pcxhr_core.c:1211) wakes the threaded half on an event,
+pcxhr_threaded_irq() (:1260) calls pcxhr_msg_thread() (:1324), which
+takes prmh =3D mgr->prmh (:1030) and, when the event bits include
+FREQ_CHANGE or TIME_CODE, calls pcxhr_init_rmh(prmh, CMD_TEST_IT)
+(:1045).  pcxhr_init_rmh() writes rmh->cmd[0] at :721, a write at NULL +
+8.
+
+Trace from a v7.3 KASAN test kernel with an unmodified snd_pcxhr module,
+bound to the guest's e1000 PCI device with driver_override. A test
+module held the probe thread for 3 s right after request_threaded_irq()
+with a kretprobe and called the two handlers from a kernel thread in
+that window, as a device on the shared interrupt line would:
+
+ BUG: KASAN: null-ptr-deref in pcxhr_threaded_irq+0x546/0x650 =
+[snd_pcxhr]
+ Write of size 4 at addr 0000000000000008 by task pcxhr_trig/85
+ CPU: 1 UID: 0 PID: 85 Comm: pcxhr_trig Tainted: G           O        =
+7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  pcxhr_threaded_irq+0x546/0x650 [snd_pcxhr]
+  worker_fn+0x18d/0x1f0 [pcxhr_trig]
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000008
+ Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+
+0x8 is the offset of cmd[0] in struct pcxhr_rmh.  On a kernel without
+KASAN the same write faults and the IRQ thread is killed by the Oops.
+
+Allocate the common RMH before request_threaded_irq(), so that the
+handlers always find mgr->prmh set.  The failure path stays correct: a
+failed kmalloc() runs pcxhr_free(), whose free_irq() is skipped because
+mgr->irq still holds the -1 stored at sound/pci/pcxhr/pcxhr.c:1536 and
+whose kfree() is safe on NULL.
+
+Fixes: e12229b4d2b7 ("[ALSA] Add PCXHR driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ sound/pci/pcxhr/pcxhr.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+snd_pcxhr module built from an unmodified v7.3 source and bound to the
+guest's e1000 PCI device via driver_override: a test module held the
+probe thread for 3 s right after request_threaded_irq() with a kretprobe
+and called the interrupt handlers from a kernel thread in that window,
+as a device on a shared interrupt line would, producing the report above
+in 4/4 runs.  With this patch applied the same test gave no report in
+1/1 run and the threaded handler returned IRQ_HANDLED; the
+negative-control module was built from an earlier copy of this patch
+whose only difference is one explanatory comment.  checkpatch --strict
+is clean.  The pcxhr_probe() order is the same on master 292ac9b693fa,
+where the patch applies.
+
+A reproducer is available privately on request.
+
+diff --git a/sound/pci/pcxhr/pcxhr.c b/sound/pci/pcxhr/pcxhr.c
+index 60cc0721d0a6..cb099022b9dc 100644
+--- a/sound/pci/pcxhr/pcxhr.c
++++ b/sound/pci/pcxhr/pcxhr.c
+@@ -1542,6 +1542,15 @@ static int pcxhr_probe(struct pci_dev *pci,
+ 	/* init setup mutex*/
+ 	mutex_init(&mgr->setup_mutex);
+=20
++	mgr->prmh =3D kmalloc(sizeof(*mgr->prmh) +
++			    sizeof(u32) * (PCXHR_SIZE_MAX_LONG_STATUS -
++					   PCXHR_SIZE_MAX_STATUS),
++			    GFP_KERNEL);
++	if (!mgr->prmh) {
++		pcxhr_free(mgr);
++		return -ENOMEM;
++	}
++
+ 	if (request_threaded_irq(pci->irq, pcxhr_interrupt,
+ 				 pcxhr_threaded_irq, IRQF_SHARED,
+ 				 KBUILD_MODNAME, mgr)) {
+@@ -1555,15 +1564,6 @@ static int pcxhr_probe(struct pci_dev *pci,
+ 		 "Digigram at 0x%lx & 0x%lx, 0x%lx irq %i",
+ 		 mgr->port[0], mgr->port[1], mgr->port[2], mgr->irq);
+=20
+-	mgr->prmh =3D kmalloc(sizeof(*mgr->prmh) +
+-			    sizeof(u32) * (PCXHR_SIZE_MAX_LONG_STATUS -
+-					   PCXHR_SIZE_MAX_STATUS),
+-			    GFP_KERNEL);
+-	if (! mgr->prmh) {
+-		pcxhr_free(mgr);
+-		return -ENOMEM;
+-	}
+-
+ 	for (i=3D0; i < PCXHR_MAX_CARDS; i++) {
+ 		struct snd_card *card;
+ 		char tmpid[16];
+
