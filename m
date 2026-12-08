@@ -1,46 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.149.199.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732094;
-	b=SmVhA8an+bpI+3yy4309NHUwnTwVg7V9uW77Js11eoavKd4fdJBbHdYqaMTncOESEDIu
-	 RhwVrVZyjSG7WP0FHDjpq+EvmZBwjbRadYw3fNwI9M2BAIWRvL6MZHnxgMgB0mp5u6FCp
-	 4z6IjzfE9Akkqz7QHg/GHwTcPCKWZ09OJkbVbIf+t5K2DPZ2JJjln5k87MQazmGXI/tVZ
-	 frulS4b/oL0EADWQtVFvnFLwpmPJkXmuRGf4IUYne/ypphwoCH7cFEpKHN4gjyxs078hc
-	 acxhzjlZQerkX/9OUAzQ3K51Mtekm3lDFGD1cjdZRO62P66sHzPnMIcKogJQXYTNPzQ==
+	t=1796732093;
+	b=gx1WsxiIRcw7LvT85EsGc9tbbQeo5I55IZJUu7/74UcYvKhJOg/kdbF1PAjI2AXiiUyf
+	 h75KwzDmmGXz/cBYeBI5qhaLFnYif5xU2bRbPqaWZCtWFi7Qym9+23uH9yl98zAFVI/Z6
+	 wun7pj7kkKIjLqbueHgtRy+4FQEI0U+OqD/VlADr4GxQOFfa+iYUC1GeemHXttDPHkCmJ
+	 KYNbyhelYOewZxk4ORP78i33vJsmzvBe6yeRsOvPdutW/h0Mm9U69NxZ5oKShWcmLuzUm
+	 4bbT+nK86MjL4OtK+rGCYAv+SVzK47dVDKbRRiMyBcG4MgcYvwM94xfmGgV8AoV+EMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732093;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eWi/moCoedJJx79tRfVeSSRSaO7xMEutOfYc8Yp3P+o=;
-	b=zqQrpMaR/oMYXzWXdH1RgdITGceCKdKFov4maqmfp9jgjOOAmqKQDt83tbra2rDx7GMf
-	 jCl7v2Mm3+qNFRNy7saBPUMObI39MB9WIX6h8PriNU05Ahs6kyG99vjggv8E5OO+2Hn5f
-	 ZWumYFqlEgYiVdGFLJIEehLfohIUYm8idghEOoSnRoimtXj5z4BBS7ad/B4WwI+DeGlGy
-	 lmXh67v2VZMDF0cZ8g6+tj5RzeJoVdxjihhZPYunONJreXGq0c5Pq9lJnUoMDMrxbxmI+
-	 x3IHv7Hzv0dVyFTZ4ZQUyzx89/NupaUhfRpR2KzXOI25xHfVJTSkWNNwDWWiRWwF7gQ==
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=H1Mlk08caTb7kwFuGubiZC71oR8N8skmHrlig0B8ZTs=;
+	b=niLHAbkw5GYOa6ta/3a8YYzv+GNWMqeJxTwvdN/ndVydfHE7pTEXsGVcDmT7CygSxDzT
+	 uaw1vUudoxUaIYHBJM96J2u3xHPmpGX1EljvK4mkcvAwlRAaaWhrGU2wN9yJuEN9RMul+
+	 32fXq8y82GMrA7LFHtXrPYGCHr9cTheyogBcoknn4x4RRsO/HaGx/zVw58vBAnt69SsPC
+	 GNPf+sODIPDqeTLnCzK3JeiUNgk7g7p8TJVoM21D7u+ur5fwrj5rVjI4CUJVXFVdKQPGE
+	 LFWg0ytM3gib8sOsIodfyoLKf5EZIAp0FvYWybn1gmcg8P8ubbUC73a0XMuPOMwnjag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ispras.ru;
 	spf=pass smtp.mailfrom=ispras.ru;
-	dkim=pass header.d=ispras.ru header.i=@ispras.ru header.a=rsa-sha256 header.s=default header.b=TxSn12GG;
+	dkim=pass header.d=ispras.ru header.i=@ispras.ru header.a=rsa-sha256 header.s=default header.b=VNPvYeyA;
 	arc=none smtp.remote-ip=83.149.199.84
 Received: from mail.ispras.ru (mail.ispras.ru [83.149.199.84])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B1C9606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B1F7606A33E
 	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1C9606A33C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1F7606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ispras.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ispras.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ispras.ru header.i=@ispras.ru header.a=rsa-sha256 header.s=default header.b=TxSn12GG
+	dkim=pass (1024-bit key) header.d=ispras.ru header.i=@ispras.ru header.a=rsa-sha256 header.s=default header.b=VNPvYeyA
 Received: from ubuntu-jammy.. (unknown [5.144.68.17])
-	by mail.ispras.ru (Postfix) with ESMTPSA id 6300740737BF;
+	by mail.ispras.ru (Postfix) with ESMTPSA id 209D6406E9A7;
 	Tue,  8 Dec 2026 12:05:39 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mail.ispras.ru 6300740737BF
+DKIM-Filter: OpenDKIM Filter v2.11.0 mail.ispras.ru 209D6406E9A7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ispras.ru;
 	s=default; t=1796731539;
-	bh=eWi/moCoedJJx79tRfVeSSRSaO7xMEutOfYc8Yp3P+o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=TxSn12GGJO/bOYJLdu/YoAbZhFot1Ij72qZj2KyG690dJNFuSYpoCpZkgZmvlGnTq
-	 a6Vugusp+jIpDfWOpRNm7w7wS06PhCcCbRjaP/iFp6HntFMdrud5fbEmXV853txZSY
-	 n1XT+6kbFtk110YyQxDRDqeC2nVwcnu1W8hnwgWc=
+	bh=H1Mlk08caTb7kwFuGubiZC71oR8N8skmHrlig0B8ZTs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=VNPvYeyAxWEHX16Hg8ORfeLuFB1+/jSuJxEl8gAkDFA0dx2FW60sLz5ZpgHl4lhNo
+	 sYyVHLovv03meY9G2T/xat2zOoWCfccmQWXDSFxwHSs+dV6RBYeyS+wavNEtoVfj7z
+	 i6wLZUQQGovTy5UxwavDBqIoVSXTYAo6EinGaGkk=
 From: Dmitry Morgun <d.morgun@ispras.ru>
 To: ocfs2-devel@lists.linux.dev
 Cc: mark@fasheh.com,
@@ -49,12 +48,10 @@ Cc: mark@fasheh.com,
 	heming.zhao@suse.com,
 	lvc-project@linuxtesting.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 1/2] ocfs2: validate la_size before ocfs2_clear_local_alloc()
-Date: Tue,  8 Dec 2026 12:04:57 +0000
-Message-Id: <d8d8fe6cf34322393c2f9f0b071f9b6e2a3aa196.1794867222.git.d.morgun@ispras.ru>
+Subject: [PATCH v5 0/2] ocfs2: fix local allocation validation and recovery errors
+Date: Tue,  8 Dec 2026 12:04:56 +0000
+Message-Id: <cover.1794867222.git.d.morgun@ispras.ru>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1794867222.git.d.morgun@ispras.ru>
-References: <cover.1794867222.git.d.morgun@ispras.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,153 +63,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-la_size, like the journal dirty flag, is read from disk. If dirty != 0,
-ocfs2_begin_local_alloc_recovery() is called, which invokes
-ocfs2_clear_local_alloc(). At this point, ocfs2_clear_local_alloc()
-uses la_size as the loop bound without validating it first. If
-la_size is oversized, the loop writes past the end of la_bitmap and
-may eventually start writing into memory that has already been freed.
+This series fixes an invalid memory write caused by a corrupted
+la_size and a related infinite retry loop in node recovery.
 
-BUG: KASAN: use-after-free in ocfs2_clear_local_alloc fs/ocfs2/localalloc.c:919 [inline]
-BUG: KASAN: use-after-free in ocfs2_begin_local_alloc_recovery+0xb07/0xc00 fs/ocfs2/localalloc.c:515
-CPU: 1 PID: 2386 Comm: syz.2.190 Not tainted 6.1.174-syzkaller-00520-g10c505401422 #0
-Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
-Call Trace:
- <TASK>
- ocfs2_clear_local_alloc fs/ocfs2/localalloc.c:919 [inline]
- ocfs2_begin_local_alloc_recovery+0xb07/0xc00 fs/ocfs2/localalloc.c:515
- ocfs2_check_volume fs/ocfs2/super.c:2448 [inline]
- ocfs2_mount_volume fs/ocfs2/super.c:1819 [inline]
- ocfs2_fill_super+0x2033/0x3dc0 fs/ocfs2/super.c:1082
- mount_bdev+0x356/0x410 fs/super.c:1443
- legacy_get_tree+0x108/0x220 fs/fs_context.c:632
- vfs_get_tree+0x8e/0x300 fs/super.c:1573
- do_new_mount fs/namespace.c:3078 [inline]
- path_mount+0x6af/0x1f70 fs/namespace.c:3408
- do_mount fs/namespace.c:3421 [inline]
- __do_sys_mount fs/namespace.c:3629 [inline]
- __se_sys_mount fs/namespace.c:3606 [inline]
- __x64_sys_mount+0x283/0x300 fs/namespace.c:3606
- do_syscall_x64 arch/x86/entry/common.c:46 [inline]
- do_syscall_64+0x35/0x80 fs/namespace.c:76
- entry_SYSCALL_64_after_hwframe+0x6e/0xd8
+The first patch checks la_size before it is used in
+ocfs2_clear_local_alloc(). The new checks can return an error during
+node recovery, including from ocfs2_begin_local_alloc_recovery().
 
-The existing la_size check in ocfs2_load_local_alloc() runs after
-ocfs2_clear_local_alloc() on this recovery path. Memory corruption
-can therefore occur before the invalid size is detected and
--EINVAL is returned.
+The existing skip_recovery path leaves the failed node in the
+recovery map and immediately retries it. A persistent error can
+therefore keep the recovery thread looping indefinitely. The new
+validation adds another path to this pre-existing bug.
 
-Reject inodes without OCFS2_LOCAL_ALLOC_FL in
-ocfs2_begin_local_alloc_recovery() before copying or clearing the
-bitmap, reporting corruption through ocfs2_error(). The recovery
-code interprets id2 as i_lab, so it must not proceed when the local
-allocation flag is missing.
+The second patch stops recovery only when a filesystem error is
+recorded during the failed recovery attempt, and returns the saved
+error to waiting tasks. It preserves retries for transient failures
+after an earlier error has set OCFS2_OSB_ERROR_FS.
 
-Add la_size validation to ocfs2_validate_inode_block() for inodes
-marked with OCFS2_LOCAL_ALLOC_FL. Reject zero or a size exceeding
-the bitmap capacity through ocfs2_error(), which handles corruption
-according to the errors= mount policy. The flag check in recovery
-prevents a corrupted inode from bypassing this validation by
-clearing OCFS2_LOCAL_ALLOC_FL.
+The fixes are submitted as a series because they address separate
+bugs, but the validation changes expose an additional failure case
+that the recovery code needs to handle.
 
-Keep the existing size check in ocfs2_load_local_alloc(), whose
-flag check also accepts OCFS2_BITMAP_FL without OCFS2_LOCAL_ALLOC_FL.
+Dmitry Morgun (2):
+  ocfs2: validate la_size before ocfs2_clear_local_alloc()
+  ocfs2: fix recovery error handling
 
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+ fs/ocfs2/dlmglue.c    | 14 ++++++---
+ fs/ocfs2/inode.c      | 13 +++++++++
+ fs/ocfs2/journal.c    | 68 +++++++++++++++++++++++++++++++++++++------
+ fs/ocfs2/journal.h    |  2 +-
+ fs/ocfs2/localalloc.c |  9 +++++-
+ fs/ocfs2/ocfs2.h      |  7 +++--
+ fs/ocfs2/super.c      | 10 ++++++-
+ 7 files changed, 105 insertions(+), 18 deletions(-)
 
-Fixes: ccd979bdbce9 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Morgun <d.morgun@ispras.ru>
----
-v5:
-- Split validation and recovery error handling into a two-patch
-  series. Recovery error handling is now in patch 2/2.
-- Report a missing OCFS2_LOCAL_ALLOC_FL through ocfs2_error()
-  instead of returning -EINVAL.
-- Correct the description of ocfs2_error() behavior according to
-  the errors= mount policy (Joseph Qi).
-
-Link to v4:
-https://lore.kernel.org/ocfs2-devel/20261006122842.1537-1-d.morgun@ispras.ru/
-
-v4:
-- Supersede v3, which was an unintended resend of the v1-based
-  implementation.
-- Move la_size validation from
-  ocfs2_begin_local_alloc_recovery() to
-  ocfs2_validate_inode_block() (Joseph Qi).
-- Reject local allocation recovery when OCFS2_LOCAL_ALLOC_FL is
-  missing, before copying or clearing the bitmap (Heming Zhao).
-- Keep the existing size check in ocfs2_load_local_alloc().
-- Add an unconditional recovery-thread exit on error.
-
-Link to v3:
-https://lore.kernel.org/ocfs2-devel/20260831143734.7243-1-d.morgun@ispras.ru/
-
-v3:
-- Unintended resend of the v1-based implementation.
-
-v2:
-- Not posted publicly.
-
-Link to v1:
-https://lore.kernel.org/all/20260810113508.8513-1-d.morgun@ispras.ru/
-
- fs/ocfs2/inode.c      | 13 +++++++++++++
- fs/ocfs2/localalloc.c |  9 ++++++++-
- 2 files changed, 21 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ocfs2/inode.c b/fs/ocfs2/inode.c
-index 80c36c60a..45bc712cf 100644
---- a/fs/ocfs2/inode.c
-+++ b/fs/ocfs2/inode.c
-@@ -1784,6 +1784,19 @@ int ocfs2_validate_inode_block(struct super_block *sb,
- 		}
- 	}
- 
-+	if (le32_to_cpu(di->i_flags) & OCFS2_LOCAL_ALLOC_FL) {
-+		struct ocfs2_local_alloc *la = &di->id2.i_lab;
-+
-+		if (la->la_size == 0 ||
-+		    le16_to_cpu(la->la_size) > ocfs2_local_alloc_size(sb)) {
-+			rc = ocfs2_error(sb,
-+					 "Invalid dinode #%llu: invalid la_size %u\n",
-+					 (unsigned long long)bh->b_blocknr,
-+					 le16_to_cpu(la->la_size));
-+			goto bail;
-+		}
-+	}
-+
- 	rc = 0;
- 
- bail:
-diff --git a/fs/ocfs2/localalloc.c b/fs/ocfs2/localalloc.c
-index 82d290cf4..89c1e292d 100644
---- a/fs/ocfs2/localalloc.c
-+++ b/fs/ocfs2/localalloc.c
-@@ -505,6 +505,14 @@ int ocfs2_begin_local_alloc_recovery(struct ocfs2_super *osb,
- 		goto bail;
- 	}
- 
-+	alloc = (struct ocfs2_dinode *)alloc_bh->b_data;
-+	if (!(le32_to_cpu(alloc->i_flags) & OCFS2_LOCAL_ALLOC_FL)) {
-+		status = ocfs2_error(osb->sb,
-+				     "Invalid local alloc inode #%llu: missing flag\n",
-+				     (unsigned long long)OCFS2_I(inode)->ip_blkno);
-+		goto bail;
-+	}
-+
- 	*alloc_copy = kmalloc(alloc_bh->b_size, GFP_KERNEL);
- 	if (!(*alloc_copy)) {
- 		status = -ENOMEM;
-@@ -512,7 +520,6 @@ int ocfs2_begin_local_alloc_recovery(struct ocfs2_super *osb,
- 	}
- 	memcpy((*alloc_copy), alloc_bh->b_data, alloc_bh->b_size);
- 
--	alloc = (struct ocfs2_dinode *) alloc_bh->b_data;
- 	ocfs2_clear_local_alloc(alloc);
- 
- 	ocfs2_compute_meta_ecc(osb->sb, alloc_bh->b_data, &alloc->i_check);
 -- 
 2.34.1
 
