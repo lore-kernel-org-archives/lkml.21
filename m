@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753537;
-	b=MnF05/nOWtHdfFKkuRhlpeLvy0XjBMYujUlHOhPKU8OtcCjt7uXrk2MoBMwVpxMTY+Vf
-	 v5PBcRvvOLThpq9EaG2KWZbP2frebcHQ2UNnLwoY+8Wm2e5SBuzpmXFjMJDIkUzPZ8Kmr
-	 slD0xWMWQDPNiSEobZ1HCmLYdCHJKnkE/5esCTa26Y11dSC51DwMogzF1TcxmDlFZ4LE3
-	 1w076AaXO/K5N52VT0e97eYd7fzCJysUuSm8OeE1bvdDayUlgFlETASHavzVenhxrbyvk
-	 ID1EDMJo6gOLpwjBL5bDYLBt1WYvQz2BCIkjwIbGwyD5Zzxf72/x1mYYvI0sG9kRwUg==
+	t=1796753541;
+	b=jJw8JjURuni8XSXtq8O+mnv1Si88h3fcrKH1QlTIdi50fbbm/h/t9ixI0u1DDKGUkcDa
+	 ATVKq3HDl6EiLQIChzidg/jRiqQV4WZy6Ju0YWNBtBbsxo/lI8bVYCp6S1+LXf6h51wgP
+	 LwkgxR7WgV2w1D7MpbDA8UKQBQ1KckYT/3pUOG6AvBIsbO64PLj8ZCq+Q60v0Yts3IBwv
+	 KxEh0yjn42fO6aP22W/BpLNVqbkuAe3m7pnzBuHNz24pCxJ3KmH2zbOT4m+XnaoD3Uju7
+	 AmeTqubxGOf2/ccU68BjK9Yzww0fd/FYm9NvtxKc0e1QywBhQIbrYtLCAyikmk8Xq2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753537;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=OJMQt+oA8L2THGnCU4xz9+Sz0ckXXjyn8hcWczBSPfA=;
-	b=p/gemN0pLvNUkawChHIi9s6ykA2485rGzdtes/o+ovcAu+Bf9bPoYfrB0CwGNYf1hGni
-	 2eiqZ4LXel5MCEz4scKer0QLJkBi9SKb3wcfSkfSwDuqp4LLNibz4BCbjOdscjKbeb325
-	 UNjxUFBLjtuc+JFf1DS/sxzeHrJYvt49MCM5MWo6r3+VrhP60eI5U+sDiTaeNYnP3wM02
-	 ehYs6O0ymSSpGvFvPRYJ8zuzzjjErhrvdL66HDGptoTVJTxssr8LYDsnYda6BCAgB4SVc
-	 22gSgOQOGICQTx/mZxdzIy1n9+OF+ai+novbP8cOmph/+K3XpYmMsP/pdwQprYB/owQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753541;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=bmDshwDZtYt50JkCHqxIgc1CFTkoZxXx+sv2pjumRKM=;
+	b=LFdpPOHiyz+EkJCBWwTRO/tPVThO5cyvYV+jtddOnyLEuOx9pNEv4t4LWIXX/GtKwOlC
+	 dycbtINXkPlfAZYKIl01Cvxu1gBfx35x25Eiq9tht6VDejamv9pKBu/sW8qdtRpviKpDZ
+	 IClRe3eCCTSNx0BiuIHY+Pp99MdXxaJrxG91SUNNJsbMy3pbd36hXJNy9r/514pSkvr0R
+	 MzCD5OYGuCSULbuP5M/+I5XDmzZSXoSa4Ymb6qe6aKnQsqet+LQ8NkNmAUq8mQ/DRqDNi
+	 ikqXwCB+BKJOLR+a1q7j5hIgNbsM3DbTHRCUHpdmMYfloanDhDxQCHi2wm3hVm14vnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3l1EPvP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3G2ObIp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A710606A31D;
-	Tue,  8 Dec 2026 18:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA82606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3l1EPvP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842961F0092B;
-	Tue,  8 Dec 2026 18:12:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3G2ObIp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C321F0092B;
+	Tue,  8 Dec 2026 18:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753537;
-	bh=OJMQt+oA8L2THGnCU4xz9+Sz0ckXXjyn8hcWczBSPfA=;
-	h=From:Subject:Date:To:Cc;
-	b=k3l1EPvPIXgbDx88Qc/30PrdWlHDKIhKr+zts/VAKH2C6QChtTzSn5Y0ec7g0FIWd
-	 wLupnnPQQ5KoQdtjag1De3p5bXFmvK2lWRa9VG0c4BBckm8BYoFgtd3bHluWC+5wOd
-	 0jQxZ4tUrr89Ma+WJM6fB6u0RYrJuEP2sHkVfdt/sCvcQFby82AccGP8eF9dLRTlFQ
-	 zUPQLaObc+PylWTCkkHHnnfrSKikq6aJfkia0ak/seOnjBg+zFYupGfTjRrH6S8ao8
-	 KiLTy53DzPysOAL/H2GsST08kHXhKzUyXLgIbLRkdVFHMsO9ITlPPh/4+z8QgscOyV
-	 ZIjlDoYwogOvA==
+	s=k20260515; t=1796753541;
+	bh=bmDshwDZtYt50JkCHqxIgc1CFTkoZxXx+sv2pjumRKM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=g3G2ObIphW2qK8FgRUwwYFaQpO1/eWYDzlZDwLtWNCOyyCqqySHiZJB87KDxTWi5E
+	 +n+PVkG1kCpaABg2sdoUEiMYeERBvVyXUAAjnCl4GW0Yjy/qpZewgnhz68UPn1i+V7
+	 hEC4fgFdZpoVR3hd4EDgPpPXbTLl5o7/4hmYI8UvtHu5sYbpap35eTMUMLM4TudWR9
+	 x8r56hrwgGuQ3IVjndm10nq2VW0rjZ0BTc87CcHRZXHSzyyIsSaB+8IyuZXrA9ZhAx
+	 VUomM+AgMdA+q43fo9AYyWE1ofwvOsZ4US59jU4iOZaoNjbR1i3FAvMzoiSekYdp4S
+	 4/cdn49zlvB9Q==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Subject: [PATCH 0/4] page allocator sashiko fixes
-Date: Tue, 08 Dec 2026 19:12:00 +0100
-Message-Id: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+Date: Tue, 08 Dec 2026 19:12:01 +0100
+Subject: [PATCH 1/4] mm, page_alloc: use ac.highest_zoneidx in bulk alloc
+ watermark check
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,10 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHFIGGsC/yXMUQrCMBCE4auUfXahTbERryIiazJtV0tTsipC6
- d2N+vgx/LOSISuMjtVKGS81TXNBs6sojDIPYI3F5GrXNa4+8CIDLjJNKbCJjXpP3OsbxtJ6eN+
- 1sd9HKvmS8RtKfTr/bc/rDeHx/aNt+wDGnStdfAAAAA==
-X-Change-ID: 20261208-page_alloc-sashiko-fixes-a37e7763df5d
+Message-Id: <20261208-page_alloc-sashiko-fixes-v1-1-ee7f3bb197d4@kernel.org>
+References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
 To: Alexander Lobakin <alobakin@pm.me>, 
  Mel Gorman <mgorman@techsingularity.net>, 
  "David Hildenbrand (Red Hat)" <david@kernel.org>, 
@@ -73,31 +72,45 @@ Cc: "Harry Yoo (Meta)" <harry@kernel.org>,
  Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+ Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.0
 
-This fixes a bunch of sashiko-flagged bugs. The first one is actually
-not a real bug, but worth doing anyway.
+The watermark check in alloc_pages_bulk_noprof() uses preferred zone
+idx, which might be different from the requested zone idx. Sashiko
+claimed this defeats the lowmem_reserve protection. That claim is wrong
+because we don't actually iterate over nodes, and for the node we check
+the preferred and highest idx will yield the same lowmem_reserve value,
+as there are no populated zones between them.
 
-The last is a RFC because hugetlb (and longerm pins) isn't my expertise.
-The changelog mostly paraphrases claude output and while it looks
-plausible to me, I can be missing some basic knowledge like "yeah we
-don't pin gigantic hugetlbfs folios anyway because xyz".
+It was the non-bulk page allocation which had this problem and which
+was fixed by 3334a45eb9e2 ("mm/page_alloc: use ac->high_zoneidx for
+classzone_idx").
 
-I'm including it in the series because it relies on the previous fix.
+Change it thus only for consistency, a bit simpler code and to prevent
+future issues in case we decide to visit all nodes one day.
 
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-d5d47ae9-75c8-4360-b07f-3f3b3e0d53bc
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 ---
-Vlastimil Babka (SUSE) (4):
-      mm, page_alloc: use ac.highest_zoneidx in bulk alloc watermark check
-      mm, page_alloc: honour defrag_mode in the bulk allocation
-      mm, page_alloc: honour PF_MEMALLOC_PIN in alloc_contig_frozen_pages()
-      [RFC] mm, hugetlb: prevent allocating hugetlb_cma folio when pinning
+ mm/page_alloc.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
- mm/hugetlb.c    |  9 ++++++---
- mm/page_alloc.c | 11 ++++++-----
- 2 files changed, 12 insertions(+), 8 deletions(-)
----
-base-commit: 3806131a4d9532557d7c57c8e5368967f07bbf22
-change-id: 20261208-page_alloc-sashiko-fixes-a37e7763df5d
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index a5480f49c69c..aa905f8e4889 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5251,8 +5251,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 		cond_accept_memory(zone, 0, alloc_flags);
+ retry_this_zone:
+ 		mark = wmark_pages(zone, alloc_flags & ALLOC_WMARK_MASK) + nr_pages - nr_populated;
+-		if (zone_watermark_fast(zone, 0,  mark,
+-				zonelist_zone_idx(ac.preferred_zoneref),
++		if (zone_watermark_fast(zone, 0,  mark, ac.highest_zoneidx,
+ 				alloc_flags, gfp)) {
+ 			break;
+ 		}
+
+-- 
+2.56.1
 
