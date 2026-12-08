@@ -1,172 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.69.70
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796694713;
-	b=4OuL/aZOmmnLtwUAtbdIzq9wYx/q5AI8VqlYCypgKBk2ERW2TZUfTZD118pyiVwgZGaf
-	 ZuJq/zQjsGrrTyLv4pkqFg16dsN/KQl1hfL5tDNijlKj6FjGPXSaxNV1dLHM5W52Bm1tx
-	 IcZFbOGXu7v8IgO9xffWen3BfnWsyr6a8ttZKfpQxkJYwHm+kcWgOs7LmhBd7komgqzrc
-	 mErMofhGBn9SKekVwCmaAoaz2HSPx+EnsKXoavDONRfzgY6D4JRwEUgVMWBHxGKhKtRfo
-	 ncM5JGPSufd1rGFaPZAwGb6p6zI8ARuUL9N6ZbUex6u1EoKBFGWxxfYnTMS+yERJTQw==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694713;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:x-checkrecipientrouted:nodisclaimer:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=z0wNARQqYfFO/a5uORTYxkojmbRi5+eznlLaEIK7bc8=;
-	b=o7QuOrwRVb90r3akVYMKYikIlSAiDz8TWszm3Wuap40MihTgfOG0LbLGVTLg6mxIpOt5
-	 gi+JT6CnvecVnIFMwU3RnIFwMRMOLyVEppGCbCaAK0FoNKENCfxXN2/C39xT6j21fPWzW
-	 Xhtnvb77zfKD2TQVQr8XjwH/wc1AUk5JR4GNLP3RAnbH2K1s0GwaQOJG2Qx1vyVp6a7Sr
-	 LgwatRgNzMmW4eTcENne5ieFKD2eNh07DU4ahP8i1YXIvGp0Pyq0tIWYU3lDkIJCitWPW
-	 rwHYXIXsKBOr8KqQNHgmNKTtzBEvPFeqefFnX4MskeDtou6P4g2EXta2mztGoJ4ebXg==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=JWzFiWQJ;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=JWzFiWQJ;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.69.70
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010070.outbound.protection.outlook.com [52.101.69.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796694823;
+	b=ck0643V6al6B8bPXFhmm39/EnivcW54C01LBLV7v+Plx6pG657w7I5oGnlVRgpc5T1aW
+	 /3FT/CrjElUD6PAuZWruWwEIcstI7z8JpKATLl8N4c5NpIideQsiPMnt4YNEDR+YjiYPS
+	 DmR72ry+iLmkg4xSEYAWE/Az7/zOs6m9TtqnQ+U9ndOECu7rntu1xuUVoWgf3hnXAe0JF
+	 KC0nndaY/jjIzSFjQoiVg3zkbFe3cw95epyUIPcWNdaY2nK8fXjKVW/nONd2e4fnODbiq
+	 pn0FVLhvgR9edYKDcvw9x5XNmwziYmvEX/t1AIvtyVFgGRC1KT5JIcyk0463cBk0a8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694823;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fDJWuYCgreu3iK+AgoS0PuyTlTpzB/0vWInKrFjazCs=;
+	b=MYzK+gu4cm2J9Ln2B3tdhRpdnK9bZk2e97w8xJUk0qN6ZtVV7z6fEEikvO1yJo0K09mY
+	 iduleKhWHrHImoKjGOsFAnpr92hXMRc+5YiFNV24RQHqJnE7iSALFC3slk/GjJeLwR0Sq
+	 SYjDoYmiFpFKsE3wIhQCB13j+0BRHy3xPGa5u5tysCT1cVhlzHM+OOjgcT+KUv4/l6b/u
+	 5K9Ai9Jt1vwww4r4zJvtLlEqQ5ay9BJp1+3SoIJ0BVMyMJJ0vqAenxvAPqGOIO9tDeE2O
+	 ypUF8npPMR2qRoyWV5OIE3i5RoB1yarjVUkUd6SjQzTdWIe9PodXt6zc+immhu13sXg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=g8fQ3rSP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B68E606A31D;
-	Tue,  8 Dec 2026 01:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B68E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C69606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49C69606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=JWzFiWQJ;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=JWzFiWQJ
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=flK9CYccDJpUEAVIUjPyOBsRXWJkeD/xYbp40U67I7TqJ/BIyAhVFZcur3XTrEHAsssu/YTFthXtp57fiyec8Tvn/3JqnfwtInyNJX7ubzjuK6j2B66wFuJ0/bDjE4Ald8vMniSAdJHwdmRvtwzGH531uPLPyLJrRK5Mb8Gljht8duxVj/h/+i9dG8DdVxGt34CDuBIHLQDmX+Eqh6YH3ZDtJSVgvzcK8eBAy2VrionZllP7sEsZS0x/QWxnvIlD5j1ErK7FLfJJ0oIou+6OO6CeJVNBfG+lVqT5Yn+barXWAJKuPCwBrBSqhPuV+PR4gwUsmxtF2QwNj8zFy/cinA==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=z0wNARQqYfFO/a5uORTYxkojmbRi5+eznlLaEIK7bc8=;
- b=BjcTqGMeqiZNqrUVb5ZAlyyA+gc8j1ffcDi5DTEmt1FPisQ/QsDeI6RwafgRGhqYQuv0RT8QAL+kGOmNNxHcgy3nWjh8H+bbwOqm+0a09yrHNrigIPYB4jOaX5fxaDja5B8SWXDU4j04lRzIEgLNz92ZiAjCZlWhxvZrT2v/f9rUtACGjIzP6/BjsrXTl486C7SchsFuWrPY/RgoVfZgx6/VncVysVFz/qOIK4itdhSISTcj944R2Y2BrP23oFB2hz6+/gyJ/GAwR5eLShKEPU6sL0TLLtEetSHSbUBFvAk03MCJnH175rIhU0V43J+bxL4WlI0M2RCX8zohPPqhlw==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=fb.com smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=z0wNARQqYfFO/a5uORTYxkojmbRi5+eznlLaEIK7bc8=;
- b=JWzFiWQJUHLORE20V1hZrgHrZccgGwk5mJwe9i8/+7zBRcXxGbZPsTySUHWrEQ80BBNxtAeyDTiXBUROCy0DFlLvQXVpYQbNneg2ZvmbwmqZKpwTVNXIk6EtkHV79mgPBifu5yZYIL/1x8GmjG+Lep7x1e6mYSQXzpp/LeTNo+8=
-Received: from PAZP264CA0136.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:1f8::6)
- by DB9PR08MB8737.eurprd08.prod.outlook.com (2603:10a6:10:3d3::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 01:51:45 +0000
-Received: from MI3PEPF0000855A.eurprd05.prod.outlook.com
- (2603:10a6:102:1f8:cafe::2b) by PAZP264CA0136.outlook.office365.com
- (2603:10a6:102:1f8::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 01:51:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MI3PEPF0000855A.mail.protection.outlook.com (10.167.240.22) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Tue, 8 Dec 2026 01:51:44 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J4UPpUZ9qzNyqZdhugjnF4wC4969jO+lADL4dwAyGQ1GuHydV5FTK88jQnL4aABADgPid5409lZHTJgesmrxi6Hdbv/9xg7klV9YBGBybYx+VgOd+teYnL3vcL33G80VdkSzhfUFCQBU64rWDJKrxhUT6gQ0jlRJrEcE5TEKh/zI6gtGmVsieezNDjsas/RhVOrR6FqYrGlqnveQVKL8H4fVbOkpq/zBTdHemd++4xWfKlN07JKLGRkfpNnqY9HX+exkFWZJmU6CmyFMRuDTpD9lDbuAcKdMgirxs0yVmwlymoWPlcUhk6oO5uUtKlTigrRui5jNQuvlaXQjIOF5/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=z0wNARQqYfFO/a5uORTYxkojmbRi5+eznlLaEIK7bc8=;
- b=hDx5BVTfV6sT+Yp+LkW4F0lkP3LIY95ZlIhVyEJgAG9hVdD2I8OIK5FQsSDPn2ky9wNtr+X72WhLXPYK6OcduPSi1SepsKCM5TD+zRuBpQURi0dHO6agt48nkONgOhpKhZ+1UUCBIyuDr90SIDW2AW0yjirvbY2Ids5fZmkEN+Nr1g0lJ5XMXvlNj7sKHIYb/Qbl5cTS0LkCGEbriq7mylz5z+xU6D6TMIVTjQ08Yaf2TRG62AOIt/pcxaSWZbZPKsARmpLRiIZ6ob/vuX27ZE1xzIY2rsw3iDr7WiAuVm8jZ7nGrhObyzajebpc67QRJ+elf+MO7P98J+6J9ICsDQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=z0wNARQqYfFO/a5uORTYxkojmbRi5+eznlLaEIK7bc8=;
- b=JWzFiWQJUHLORE20V1hZrgHrZccgGwk5mJwe9i8/+7zBRcXxGbZPsTySUHWrEQ80BBNxtAeyDTiXBUROCy0DFlLvQXVpYQbNneg2ZvmbwmqZKpwTVNXIk6EtkHV79mgPBifu5yZYIL/1x8GmjG+Lep7x1e6mYSQXzpp/LeTNo+8=
-Received: from PAXPR08MB6478.eurprd08.prod.outlook.com (2603:10a6:102:159::16)
- by VE1PR08MB5839.eurprd08.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 01:51:11 +0000
-Received: from PAXPR08MB6478.eurprd08.prod.outlook.com
- ([fe80::c8fa:259b:e024:e40]) by PAXPR08MB6478.eurprd08.prod.outlook.com
- ([fe80::c8fa:259b:e024:e40%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 01:51:10 +0000
-From: Mike Leach <Mike.Leach@arm.com>
-To: Amir Ayupov <aaupov@fb.com>, James Clark <james.clark@linaro.org>, Leo Yan
-	<Leo.Yan@arm.com>, Suzuki Poulose <Suzuki.Poulose@arm.com>, Alexander
- Shishkin <alexander.shishkin@linux.intel.com>
-CC: Will Deacon <will@kernel.org>, Mark Rutland <Mark.Rutland@arm.com>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Jonathan Corbet <corbet@lwn.net>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>, Randy Dunlap
-	<rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>, Daniel
- Pereira <danielmaraboo@gmail.com>, "coresight@lists.linaro.org"
-	<coresight@lists.linaro.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-perf-users@vger.kernel.org"
-	<linux-perf-users@vger.kernel.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v6 1/4] coresight: etm4x: Fix event count decoding
-Thread-Topic: [PATCH v6 1/4] coresight: etm4x: Fix event count decoding
-Thread-Index: AQHdeSEHhJqb/f00R0CRHmkmzzlqMrdSeipA
-Date: Tue, 8 Dec 2026 01:51:10 +0000
-Message-ID:
- <PAXPR08MB6478F2B915FF3C2BE6FA7B208C562@PAXPR08MB6478.eurprd08.prod.outlook.com>
-References: <cover.1795196854.git.aaupov@fb.com>
- <7dbbb1306371bed56e3af4dabf88d3c18f471dd8.1795196854.git.aaupov@fb.com>
-In-Reply-To:
- <7dbbb1306371bed56e3af4dabf88d3c18f471dd8.1795196854.git.aaupov@fb.com>
-Accept-Language: en-US, en-GB
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	PAXPR08MB6478:EE_|VE1PR08MB5839:EE_|MI3PEPF0000855A:EE_|DB9PR08MB8737:EE_
-client-request-id: bea9f146-c6f6-44c6-ba57-9543118a99ef
-request-id: dcea94bf-c5dc-4f01-d4e8-08df54cdbbba
-X-MS-Office365-Filtering-Correlation-Id: 7da06758-daa4-45b6-44aa-08df54cdcfe7
-X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|7416014|376014|10070799003|23010399003|1800799024|366016|11063799006|4143699003|261009223027099003|3023799007|18002099003|22082099003|56012099006|261022105027099003|261022075727099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261021123027099003|10067099003|38070700021;
-X-Microsoft-Antispam-Message-Info-Original:
- C8TtWJkobhuKAbgGop4QLuOnl9JCHzfVPaO1Yfa8ibWVbz84h2CsyaZw0jDxRRFmjQNfmXTar1960mpWFWUlsWgPR8WzNQil99lPvGbiunWCGjUh/11Wx+NQ2mUaLgek3hqozVnONHLONj9Sw5SQIJozM5wI3eVb8G5XuhV9QdUFIZEar0+NQRrK8wn6FY00ojIi9qobEyDM9uP0YYmB8C5yivhrhME2YZqXv5JjjfqiuiROYiV0l9sYLVFUo5gn3S1aAcmu5U0W/8HzDRUcTer9G5YmRLjvkazZ2KRRHo3CakFjr8fxvHqRyk3G8ijiTtvsmJOuZVHtVrlFWpjnBkYWwsOfJJrIQVWKNRkp2iLlVqrjBsGOr6thALcLmk76P7LRRmZj/MF10uhde1sKo6csPie1Iev7je5gieMwJzQfAHd+D54zsoNT+Z1mh2oQKR9LdgTkQOQriY7eGTedcoHFG3qI01lStiWb5DDQafNBv+8LU9wTCEXBSG/BaplEP3ozCTj0R6cxkDFVlYWohamHU4njYPojlFqAXpUO+MTtV/dqIjTSwRvQXQVzYUs8edmaGqtJ1aWK9egATUNcIFtLTVv4+ppZuus8Ntmvs+J/IjYm56BY6F5PRNzcJUArdgPao4fPCfaMcQsQLvCdyRUFcDx8gWU6LdRzWkR9Nl71tJz4xYvnrqitZEM/acHb7zhIqn+co+Xbe0zQ7UDEgNFchYHtd311JEX3m7GS9Cs=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(10070799003)(23010399003)(1800799024)(366016)(11063799006)(4143699003)(261009223027099003)(3023799007)(18002099003)(22082099003)(56012099006)(261022105027099003)(261022075727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=g8fQ3rSP
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so614229a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:53:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796694821; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hRs6tGEP4pk6GXZvn8KsZQGhmqz1OH+D/3ncPdDxjIft+lipMlYSyvWyZWvYOWJBGe
+         jfWN71NrejlMhI5CWDVOaUucy0ZDEVUt0JZXvMXLQ5vPDLz1EtpK0vSNV0zkAsqgLG58
+         or0jrRJyrmXYlEV2hH9n3FYGrHY0f3yeLqbcZXk2WKPI/S/fXoffjj5znRly/7E6iUQ8
+         eYrVh2ww2p425ATY7shaHNPK0FfHhyPhvs87/B9XCiWxD9f0G5kRaGG1cyJtW3tIqIch
+         eUyrqRZSyP2JPUFzZY5xZ2adh5sUm/2GKDAdtyv88PzS/NuA8901HFMHvMbNoigYhlMC
+         8MNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fDJWuYCgreu3iK+AgoS0PuyTlTpzB/0vWInKrFjazCs=;
+        fh=YNC83MP5KMEDIacHb346yeACi2FIMD63F0NoHho85pc=;
+        b=K59taSjDspCuZJwdHTiv7K/iDZFOtZvIjZSXBU0eIAAQgXuH/xvvtNCy8pNkhNEtRz
+         TSddCD1saCTQswGpre3QuKEYUDrjxTS8o57LW4BeJ57atXR7zSMI7lTzhSbjtb6MnbrH
+         xrqKRH49w4hkWEJkdaHXzTl76IQOiTj1dM5yXFaCyR77QyQJFzzYmCpToYY/QMgzoVFN
+         9vq+cBtnLRLhjIrXzAL7iL3OEgSbCHe/Ep+IJH+r0u1wac3pKjY18SEdwUgjkjDlNgta
+         v0gwCeRRkGiSgGgNJXS2hH7zQkgGP8Kq2vb/712PnDwvpfP+BUNDW1BkIxNd0mWXwXXe
+         NVJg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796694821; x=1797299621; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fDJWuYCgreu3iK+AgoS0PuyTlTpzB/0vWInKrFjazCs=;
+        b=g8fQ3rSPhQy8kF91z5BT4oMCAt1posIP0fYgK1gmw9gbHUCFM0DZsfC4g9U+iXjcJD
+         EdJyEJ2eUXhJ5lZB8QjJ/Sg2RaWLUSVjsRVhU9J4u1YfLy5SddqZhT7cl+hqfeiJWdW4
+         aMuPNNUeSoYH7FJjNovKxpV+0/BR44b8nSQKY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796694821; x=1797299621;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fDJWuYCgreu3iK+AgoS0PuyTlTpzB/0vWInKrFjazCs=;
+        b=Au4/IBRaw/hoUem0lsI09kyG13wRMO70xqc60GimyonY03wFw2vre/MQ4fEfDcVVPZ
+         itSjGDR6myqhEPaXZoiGgReX8AnL6OTr3G/WBa910qYdqScmgVeLK9F53shereucmjxA
+         0tU7LdfPtFG9sSGtro5rFnz+m9eEx82AqWnAwJHwjEjw2zeStLUOxPCD4TSI9Jwq9hXq
+         S+nNervxmmetK0iqEMGU1a5OG2yqidUIHCinqaPxCX2CcmT5xoifDjgiCG/Pq3fn9mXn
+         dzCroRV6/OL0/h9iGbHByWiCnY/K2eBCenZS7EumNPhN4kX8DWSIm1rcGiv1CrqNQJSJ
+         KUug==
+X-Forwarded-Encrypted: i=1; AL+hErHa1aNCPBFkA8ehAeqjDM1ktsLLvB1GNMnG93g0eKmyY09K7C2nF92rzpvNk5xOzm+7oDEq1A4eYTZyqs0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYZv0yF7SE2gYhNQDOByMvHPR12yPvqGlEywktj8cAPWSEysGb
+	Nqux0tGPrGClrAXIxWIX4DM6BkxKyCnLMuyEKg6ogC+h0YhJXRSgSiqQ4j/t/fAj0APKIl9FeOR
+	lTA33l0advIbHUqxZN3Y8YJ2KOyq05akaV+td09qhDg==
+X-Gm-Gg: AZFdTZd8Tvw98wycRCbIUBQsiVIo968lvbQeXMYJRJL8WIRKPKVhsOjGwThg4Jv9VEN
+	RctwthBMXDbvRzDRaJ2+CCjrI9aZEiIucvuR/VwqugurcTgAEZWHwiy14sUPQcAskq2d9AeNnBd
+	l/2GMis1WmmurieSYUr5OEas87y54o3dD7zuKors31h+WbnCIemir76q9IfBo+nJ60KdDulBGYY
+	opgmnNN5LZpQ2nBdRbXq7uS+0MjYLhoUV3VmBNm6tYYpZnVY/4LWPk1OyumjrvEQi/HpZEAf1Ie
+	FXPmHDI94Uf+b0QsZ+qROjIWyx/TR4Ny3/I4NWAnFKVOTRFHsdsvFeT057kQ625t1yOS7Lcg9I7
+	y3nEcYg+Nc7dCZgCd5KCq9+GnoA1LCHXe19VKLMzgVG8K/ebw2ic0JIiJztJPdNzhR1zP2rdXkN
+	MwoyfGyfFABhx2Olw9VRnJ+lOQjMHEOBy1deCvLk5KsN/tK+BMKxkGZnQ=
+X-Received: by 2002:a05:6402:1f13:b0:6ba:37ab:bbea with SMTP id
+ 4fb4d7f45d1cf-6bcc1f2a622mr6873154a12.18.1796694820690; Mon, 07 Dec 2026
+ 17:53:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -176,190 +102,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- iJEDaOauo5U87dmDdF4o+y1vReDG5NWTC9XQTC9S52GftTqeN9Nry+zMt2881BNY4Ty42DbToN7zjTtL520X1/AP19803/ZdimYldMf0h7mK/57c6RxMVeJSepp14jCmyMhUk+IaLoaUHxND0+59p5pYL76UdXVpT+5WTv8ehvBymTMKdOu3J2+W3sChz8VwrSZ2lO2b8oG9jNslUQFutKmeyLl+q8mz6vyqIyPs0Wiy8Z5WcEq3FuMLd7g3iYAXI3BS8xEMK4XGuCM4EORpaMRAqnpUSjTlBq2fWMYpPHRaDSCoiumodXK9gZZYOkwOXBDZQOhPIFcB+jiEtgsBwA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR08MB5839
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- MI3PEPF0000855A.eurprd05.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	dcea94bf-c5dc-4f01-d4e8-08df54cdbbba
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|35042699022|36860700016|7416014|23010399003|14060799003|82310400026|10067099003|56012099006|261022075727099003|261022105027099003|261009223027099003|261021121427099003|261021123027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|18002099003|22082099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	Gm8jTDLnlzf6r3g/k/s120z6jjkY/TwqSFgGt/AsukkSLPQhs5bOjsHqEufgVQogdL/Np1Pw2HEuTn4g5N0sS0tU+sDaXkvEnAIfe8NIHqtqj3J4XBkwZNwc9Ch7mnr8spKcnQlxvd93v5irV49mcLyomHZjDqsk+DmaZcAzDLhKl8lG+Wxea4SNT5EwBjnXmM4Pn7FFg+sW29U4fJs4lcnbBv1o4MtCuN7EdTK07UXJF1n+bgJK0nM3wPQa7+eAyktqvuxVPuD//9g4AV94IuoDiXWzytM/jKsfo2nhB6xtH6/Okg38S2KKfxGnnGcQG4TBP7G0NgGeunkgkBdobHTyoCkhxYihfJ4It2NMzV51I/iL0qXKsYOdiB9ziYyVIrrj3dS6nhJfBgQ0Hi2TmHPkLbopei6VXmlJYa+YPuED0anqwaTzfO0+DdBA9UJWN/Aal+ZKNiRtLh59bn7ZjYM1mxssUPWp7G5E2H4m65MbAIRYsYQLexqeO3rmsPMPjwLAuYnQTTKK56g2rCGa/yPSY/BHMRU+6kwdx4YCrjWeehKvIfeNbedUjcTUguwayojs+hsZ6YfHyxh/2ThBENDsdqp3bMvNDPobtBo3ypqtQJBlDIX1huV2yoaARADpLlwezlQ/m4n/175xw6aWKhdS+xFdX1Hon9GtexocyyP/bp8FQZEJ3Hsr6aVHQnoatElfB1mPPqAzmYcAbz/qGw==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(35042699022)(36860700016)(7416014)(23010399003)(14060799003)(82310400026)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261009223027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	tfdlJMJwg1vtpKBLaDWBNJM3Uu30vef4AHWmZGHPttoq3XdpU2r5eXODq58qCGPugj5VAsqg86t2dqL/jQ/dH4QXAX2EE/Fj3alO4gx9iLWoPiw2PIbKgcFFoG13Nqdu/8dZ9BIhtxu6nqlf/GrUS8tyJNznJuXYorhyidEwD7s8kH7ELclbVtKjsngnnvDQvCY34IhpySP4SveWq5IKOvIzLvBmA2CRM/oR5iFuegikowgzkmC/88c+rktf+kDPxskCl6+oMz0OLjL6x8zJcwilZIB8WlAG9YleyRTCLrMBxfdrrvKUGf2sWyV2wk2IKkjwFU/A7I09RnnHOEd0QE/5Buc9GiuOwTB3hyxwWPAajqmBg7DLFApV02+ua7aQotfPsELdYT491eJq/CTw16LViZTYIZMvAPAFOSpA/aUexK2kY65rx7gLf5Rr5k07
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 01:51:44.0981
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7da06758-daa4-45b6-44aa-08df54cdcfe7
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF0000855A.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR08MB8737
+References: <20261207140632.2586581-1-piyus@iiitd.ac.in> <3b02a58f-7c99-46cd-82b0-4a6fb054b134@suse.com>
+In-Reply-To: <3b02a58f-7c99-46cd-82b0-4a6fb054b134@suse.com>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Tue, 8 Dec 2026 07:23:30 +0530
+X-Gm-Features: Aa3M54oUUr5gIUDOUeUNKMuz1agHRJtionmnjBE_Jupm_E5fgs83t2x8S4pa-ls
+Message-ID: <CADq=QSyHAECKk-5g1q2LstYi3+fSMEbNSq0sHc3oXuU=Y16rtQ@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: fix out-of-bounds bioc write during dev-replace
+To: Qu Wenruo <wqu@suse.com>
+Cc: David Sterba <dsterba@suse.com>, linux-btrfs@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Kapil Vaswani <kapil@presceralabs.ai>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Qu,
 
+Thanks for pointing us to the tree-checker! Since you've already
+submitted a proper fix there, we are withdrawing this patch.
 
-> -----Original Message-----
-> From: Amir Ayupov <aaupov@fb.com>
-> Sent: Friday, November 20, 2026 6:55 PM
-> To: James Clark <james.clark@linaro.org>; Leo Yan <Leo.Yan@arm.com>;
-> Suzuki Poulose <Suzuki.Poulose@arm.com>; Mike Leach
-> <Mike.Leach@arm.com>; Alexander Shishkin
-> <alexander.shishkin@linux.intel.com>
-> Cc: Will Deacon <will@kernel.org>; Mark Rutland <Mark.Rutland@arm.com>;
-> Greg Kroah-Hartman <gregkh@linuxfoundation.org>; Jonathan Corbet
-> <corbet@lwn.net>; Mathieu Poirier <mathieu.poirier@linaro.org>; Randy
-> Dunlap <rdunlap@infradead.org>; Shuah Khan <skhan@linuxfoundation.org>;
-> Daniel Pereira <danielmaraboo@gmail.com>; coresight@lists.linaro.org; lin=
-ux-
-> arm-kernel@lists.infradead.org; linux-perf-users@vger.kernel.org; linux-
-> doc@vger.kernel.org; linux-kernel@vger.kernel.org
-> Subject: [PATCH v6 1/4] coresight: etm4x: Fix event count decoding
->=20
-> From: Leo Yan <leo.yan@arm.com>
->=20
-> TRCIDR0.NUMEVENT normally encodes the number of events minus one.
-> From ETMv4.3 onwards, including ETE, a zero TRCIDR4.NUMRSPAIR instead
-> means that no events are implemented and NUMEVENT is zero. The sysfs
-> event controls currently interpret this combination as one event and
-> allow writes to unsupported event fields.
->=20
-> Decode NUMEVENT after NUMRSPAIR and store the actual number of events
-> in nr_event. Use the decoded resource count so that older ETM versions,
-> where a zero NUMRSPAIR represents one resource pair, still report at
-> least one event. Update both sysfs event controls to use the actual
-> count and clear their event fields when no events are implemented.
->=20
-> Also correct the instruction event enable mask for the single-event
-> case to use INSTEN[0]. The existing mask uses INSTEN[1], preventing
-> event 0 from being enabled.
->=20
-> This change depends on the recent driver refactoring. With no reported
-> failures, it is not intended for stable backporting.
->=20
-> Signed-off-by: Leo Yan <leo.yan@arm.com>
-> Reviewed-by: James Clark <james.clark@linaro.org>
-> Tested-by: Leo Yan <leo.yan@arm.com>
-> Signed-off-by: Amir Ayupov <aaupov@fb.com>
-> ---
->  .../coresight/coresight-etm4x-core.c          | 13 +++++++--
->  .../coresight/coresight-etm4x-sysfs.c         | 29 ++++++++++---------
->  2 files changed, 27 insertions(+), 15 deletions(-)
->=20
-> diff --git a/drivers/hwtracing/coresight/coresight-etm4x-core.c
-> b/drivers/hwtracing/coresight/coresight-etm4x-core.c
-> index e21be6468e9544..af017bd8a54773 100644
-> --- a/drivers/hwtracing/coresight/coresight-etm4x-core.c
-> +++ b/drivers/hwtracing/coresight/coresight-etm4x-core.c
-> @@ -1451,8 +1451,6 @@ static void etm4_init_arch_data(void *info)
->  	caps->trccci =3D !!(etmidr0 & TRCIDR0_TRCCCI);
->  	/* RETSTACK, bit[9] Return stack bit */
->  	caps->retstack =3D !!(etmidr0 & TRCIDR0_RETSTACK);
-> -	/* NUMEVENT, bits[11:10] Number of events field */
-> -	caps->nr_event =3D FIELD_GET(TRCIDR0_NUMEVENT_MASK, etmidr0);
->  	/* QSUPP, bits[16:15] Q element support field */
->  	caps->q_support =3D FIELD_GET(TRCIDR0_QSUPP_MASK, etmidr0);
->  	if (caps->q_support)
-> @@ -1519,6 +1517,17 @@ static void etm4_init_arch_data(void *info)
->  	caps->nr_resource =3D FIELD_GET(TRCIDR4_NUMRSPAIR_MASK,
-> etmidr4);
->  	if ((drvdata->arch < ETM_ARCH_V4_3) || (caps->nr_resource > 0))
->  		caps->nr_resource +=3D 1;
-> +
-> +	/*
-> +	 * NUMEVENT encodes the number of events minus one. From
-> ETMv4.3,
-> +	 * including ETE, NUMRSPAIR =3D=3D 0 means no events are implemented.
-> +	 * nr_resource already accounts for the pre-ETMv4.3 encoding.
-> +	 */
-> +	if (caps->nr_resource)
-> +		caps->nr_event =3D FIELD_GET(TRCIDR0_NUMEVENT_MASK,
-> etmidr0) + 1;
-> +	else
-> +		caps->nr_event =3D 0;
-> +
->  	/*
->  	 * NUMSSCC, bits[23:20] the number of single-shot
->  	 * comparator control for tracing. Read any status regs as these
-> diff --git a/drivers/hwtracing/coresight/coresight-etm4x-sysfs.c
-> b/drivers/hwtracing/coresight/coresight-etm4x-sysfs.c
-> index db9e603f97ba82..fb38f0102290a5 100644
-> --- a/drivers/hwtracing/coresight/coresight-etm4x-sysfs.c
-> +++ b/drivers/hwtracing/coresight/coresight-etm4x-sysfs.c
-> @@ -513,19 +513,22 @@ static ssize_t event_store(struct device *dev,
->=20
->  	raw_spin_lock(&drvdata->spinlock);
->  	switch (caps->nr_event) {
-> -	case 0x0:
-> +	case 0:
-> +		sysfs_config->eventctrl0 =3D 0;
-> +		break;
-> +	case 1:
->  		/* EVENT0, bits[7:0] */
->  		sysfs_config->eventctrl0 =3D val & 0xFF;
->  		break;
-> -	case 0x1:
-> -		 /* EVENT1, bits[15:8] */
-> +	case 2:
-> +		/* EVENT1, bits[15:8] */
->  		sysfs_config->eventctrl0 =3D val & 0xFFFF;
->  		break;
-> -	case 0x2:
-> +	case 3:
->  		/* EVENT2, bits[23:16] */
->  		sysfs_config->eventctrl0 =3D val & 0xFFFFFF;
->  		break;
-> -	case 0x3:
-> +	case 4:
->  		/* EVENT3, bits[31:24] */
->  		sysfs_config->eventctrl0 =3D val;
->  		break;
-> @@ -565,22 +568,22 @@ static ssize_t event_instren_store(struct device
-> *dev,
->  	/* start by clearing all instruction event enable bits */
->  	sysfs_config->eventctrl1 &=3D ~TRCEVENTCTL1R_INSTEN_MASK;
->  	switch (caps->nr_event) {
-> -	case 0x0:
-> -		/* generate Event element for event 1 */
-> -		sysfs_config->eventctrl1 |=3D val & TRCEVENTCTL1R_INSTEN_1;
-> +	case 1:
-> +		/* generate Event element for event 0 */
-> +		sysfs_config->eventctrl1 |=3D val & TRCEVENTCTL1R_INSTEN_0;
->  		break;
-> -	case 0x1:
-> -		/* generate Event element for event 1 and 2 */
-> +	case 2:
-> +		/* generate Event element for events 0 and 1 */
->  		sysfs_config->eventctrl1 |=3D val & (TRCEVENTCTL1R_INSTEN_0
-> |
->=20
-> TRCEVENTCTL1R_INSTEN_1);
->  		break;
-> -	case 0x2:
-> -		/* generate Event element for event 1, 2 and 3 */
-> +	case 3:
-> +		/* generate Event element for events 0, 1 and 2 */
->  		sysfs_config->eventctrl1 |=3D val & (TRCEVENTCTL1R_INSTEN_0
-> |
->  					     TRCEVENTCTL1R_INSTEN_1 |
->  					     TRCEVENTCTL1R_INSTEN_2);
->  		break;
-> -	case 0x3:
-> +	case 4:
->  		/* generate Event element for all 4 events */
->  		sysfs_config->eventctrl1 |=3D val & (TRCEVENTCTL1R_INSTEN_0
-> |
->  					     TRCEVENTCTL1R_INSTEN_1 |
-> --
-> 2.52.1
+Best,
+Piyus
 
-Reviewed-by: Mike Leach <mike.leach@arm.com>
+On Tue, Dec 8, 2026 at 2:15=E2=80=AFAM Qu Wenruo <wqu@suse.com> wrote:
+>
+>
+>
+> =E5=9C=A8 2026/12/8 00:36, Piyus Kedia =E5=86=99=E9=81=93:
+> > Since commit 1faf3885067d ("btrfs: use an efficient way to represent
+> > source of duplicated stripes") btrfs_map_block() gives the bioc room fo=
+r
+> > only 2 extra stripes while a replace is running, and
+> > handle_ops_on_dev_replace() adds one for every stripe on the source
+> > device.  A valid chunk has at most 2 stripes on one device (DUP), but
+> > nothing checks that when the chunk tree is read.  With a crafted image
+> > whose RAID5 data chunk has all 3 stripes on devid 1, replacing devid 1
+> > writes the third extra stripe past the end of the bioc:
+> >
+> >    BUG: KASAN: slab-out-of-bounds in btrfs_map_block+0x1017/0x1d50
+> >    Write of size 8 at addr ffff888044fedd00 by task x/9446
+> >     handle_ops_on_dev_replace (fs/btrfs/volumes.c:6977)
+> >     btrfs_map_block (fs/btrfs/volumes.c:7466)
+> >     scrub_raid56_cached_parity (fs/btrfs/scrub.c:2100)
+> >     scrub_raid56_parity_stripe (fs/btrfs/scrub.c:2260)
+> >     btrfs_scrub_dev (fs/btrfs/scrub.c:3170)
+> >     btrfs_dev_replace_start (fs/btrfs/dev-replace.c:715)
+> >
+> > The ASSERT(nr_extra_stripes <=3D 2) comes after the write and is compil=
+ed
+> > out without CONFIG_BTRFS_ASSERT.  Mounting the image and the ioctl need
+> > CAP_SYS_ADMIN.
+> >
+> > Check the count before adding an extra stripe and fail the mapping with
+> > -EUCLEAN; BTRFS_IOC_DEV_REPLACE then fails with EUCLEAN.
+>
+> Stop doing stupid ad-hoc fixes.
+>
+> Do it properly in tree-checker.
+>
+> >
+> > This was found with syzkaller driven by an AI agent; the fix and this
+> > changelog were drafted with Claude Code and reviewed and tested by us.
+> >
+> > Fixes: 1faf3885067d ("btrfs: use an efficient way to represent source o=
+f duplicated stripes")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+> > ---
+> > Tested with KASAN on d70570cf8003 (fs/btrfs identical to mainline
+> > c3500c5ef648; the patch also applies to next-20261204): replacing devid=
+ 1
+> > on the image hit this in 3 of 3 runs before, 0 of 6 after, where the
+> > ioctl fails with EUCLEAN; a DUP chunk replaces as before.  Reproducer
+> > available on request.
+> >
+> >   fs/btrfs/volumes.c | 31 +++++++++++++++++++++++--------
+> >   1 file changed, 23 insertions(+), 8 deletions(-)
+> >
+> > diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+> > index d297acfcf2fa..a8bbc146a5dd 100644
+> > --- a/fs/btrfs/volumes.c
+> > +++ b/fs/btrfs/volumes.c
+> > @@ -6935,10 +6935,10 @@ static bool is_block_group_to_copy(struct btrfs=
+_fs_info *fs_info, u64 logical)
+> >       return ret;
+> >   }
+> >
+> > -static void handle_ops_on_dev_replace(struct btrfs_io_context *bioc,
+> > -                                   struct btrfs_dev_replace *dev_repla=
+ce,
+> > -                                   u64 logical,
+> > -                                   struct btrfs_io_geometry *io_geom)
+> > +static int handle_ops_on_dev_replace(struct btrfs_io_context *bioc,
+> > +                                  struct btrfs_dev_replace *dev_replac=
+e,
+> > +                                  u64 logical,
+> > +                                  struct btrfs_io_geometry *io_geom)
+> >   {
+> >       u64 srcdev_devid =3D dev_replace->srcdev->devid;
+> >       /*
+> > @@ -6955,7 +6955,7 @@ static void handle_ops_on_dev_replace(struct btrf=
+s_io_context *bioc,
+> >        * the dev-replace process. We can avoid cloning IO here.
+> >        */
+> >       if (is_block_group_to_copy(dev_replace->srcdev->fs_info, logical)=
+)
+> > -             return;
+> > +             return 0;
+> >
+> >       /*
+> >        * Duplicate the write operations while the dev-replace procedure=
+ is
+> > @@ -6974,6 +6974,17 @@ static void handle_ops_on_dev_replace(struct btr=
+fs_io_context *bioc,
+> >               if (old->dev->devid !=3D srcdev_devid)
+> >                       continue;
+> >
+> > +             /*
+> > +              * btrfs_map_block() allocated room for 2 extra stripes, =
+the most
+> > +              * a valid chunk (DUP) can have on one device.
+> > +              */
+> > +             if (unlikely(nr_extra_stripes =3D=3D 2)) {
+> > +                     btrfs_err_rl(dev_replace->srcdev->fs_info,
+> > +                                  "too many stripes on replace source =
+devid %llu, logical %llu",
+> > +                                  srcdev_devid, logical);
+> > +                     return -EUCLEAN;
+> > +             }
+> > +
+> >               new->physical =3D old->physical;
+> >               new->dev =3D dev_replace->tgtdev;
+> >               if (bioc->map_type & BTRFS_BLOCK_GROUP_RAID56_MASK)
+> > @@ -6981,8 +6992,6 @@ static void handle_ops_on_dev_replace(struct btrf=
+s_io_context *bioc,
+> >               nr_extra_stripes++;
+> >       }
+> >
+> > -     /* We can only have at most 2 extra nr_stripes (for DUP). */
+> > -     ASSERT(nr_extra_stripes <=3D 2, "nr_extra_stripes=3D%d", nr_extra=
+_stripes);
+> >       /*
+> >        * For GET_READ_MIRRORS, we can only return at most 1 extra strip=
+e for
+> >        * replace.
+> > @@ -7010,6 +7019,7 @@ static void handle_ops_on_dev_replace(struct btrf=
+s_io_context *bioc,
+> >       io_geom->num_stripes =3D num_stripes + nr_extra_stripes;
+> >       io_geom->max_errors =3D max_errors + nr_extra_stripes;
+> >       bioc->replace_nr_stripes =3D nr_extra_stripes;
+> > +     return 0;
+> >   }
+> >
+> >   static u64 btrfs_max_io_len(struct btrfs_chunk_map *map, u64 offset,
+> > @@ -7463,7 +7473,12 @@ int btrfs_map_block(struct btrfs_fs_info *fs_inf=
+o, enum btrfs_map_op op,
+> >
+> >       if (dev_replace_is_ongoing && dev_replace->tgtdev !=3D NULL &&
+> >           op !=3D BTRFS_MAP_READ) {
+> > -             handle_ops_on_dev_replace(bioc, dev_replace, logical, &io=
+_geom);
+> > +             ret =3D handle_ops_on_dev_replace(bioc, dev_replace, logi=
+cal, &io_geom);
+> > +             if (ret) {
+> > +                     *bioc_ret =3D NULL;
+> > +                     btrfs_put_bioc(bioc);
+> > +                     goto out;
+> > +             }
+> >       }
+> >
+> >       *bioc_ret =3D bioc;
+>
