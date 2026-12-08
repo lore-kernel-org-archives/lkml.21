@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718401;
-	b=DpckIYP8C8U+q1q10vVEG9Ne5i+YoxUmpLVl9jda42PFVBZ8jUBoSqJ8eIhZeadrBQW+
-	 GxOooI3trDy2B6bdrW059fdN39w5dC+CJ+4HfVNaYAPMp0rmsbSV38o1WS5sjptcWzuo9
-	 Or9fTW3Ll+b9LJ8W3Z9SRePQ0Rcs6sKI6ObAleVHbutWCkZwY50T9yxXKDlkcFznP+OXE
-	 tky9NBi2vKVpaDDHhnge2gZpjjL7exiqmoXVKO8+VoHGdImovbxeCtxgRq7fpRvc7D0WE
-	 PnUaD1RAIyIwkOGR+0qtwpiHprxplbETcLDAVcbjcck/mFD9owbBQjEqjWPj46OpeQw==
+	t=1796718511;
+	b=jHooCFBMxMysmNE8U3wF2gtKXOtXgmkq2t+dQTxCjIkBhc6s4XfCm+XvaLvKY05BH73+
+	 J9/lnRcV3pWX3KcQhYlKH+SgTTkD1/uqQUZ5kERhLLoSBQLWNWBLIZhKRPeygxlHQRMDN
+	 2P1rovZnfTup1bbVS1ZbkLJSWI0Hx+jJIX97thwxEap3FI9EMENGU6xIMaRL2vD6HfUXB
+	 v7Xo0Nv0FAmy7Bv3HetYIwcyzDqI/YpYJblWs26ksHuIRYPQik5PBpNILCSVxWe195+e3
+	 QMdt5+MM4GH7uhKXdvC4UWlX6zN64BAORRUglIEvJUpCT4RA5hMvKQ8Zhz9BtI+4+6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718401;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=VhhzkVNF/dD7f1kNghKI7bAjIk9hlcHHGbxAbTqJpDU=;
-	b=DwdW35F8jkvfYu8XBICUBwHeV3KL6Ru9eSe5bRgvpDYOei95uslu6/jd1mSzMQQDKoCp
-	 cO2Qf4qIlEVUYgFlv1HwMgJtShDEX8pL8hLcAuJeC/JyB/glY4SO3OjYQMpL+R/oWz4u6
-	 6ISNAuBD88ZmYoIvcPcsuq8twAQCeVvoU+qvwAproBOgN4WKLW8bB5vrUSTCn+zM3HxYA
-	 FKFhgfPjonjkpBzYqEYmcERF7A3Yzy9ZY5z40u322QR5V4nz5MJoGSpk8Xf/lCROh5xKV
-	 bu1dRJdL/irZL2rgvNt4jIUEQSDzCny20gBq+eOYBih8weeCw3K1Dse329SrelRRRIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718511;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JciEEvGMVroAlg2OhVFtAG+hPdyUjXLBrsDiDv7dDxo=;
+	b=3cvpGpw1lzlgVmGK55NiRguwhFjb3BDzU4q8gQtbN69Zn1hqixErEUoY4KUSeF3rlKy9
+	 dlKaDmvmlcfXUFHik3Okkk0caTWsP2zBWW0P+RsAetM69kV2cE0ptrdJaz+s6bEbT1II8
+	 RW/swSfkukmt01jCYxW2ghnufpQqI5xgVq9j//h7tgerKc3w3aO6sQL0z4Uhdpf6aDLem
+	 ELiWoVbR7JPdMpg/AENNjiOQnMfei+L0wsvvmVQAMfBwzdzLIH98vOj+DjTYcqjkNZOuO
+	 djXBTxq8fLZu/ivFSOjjCZpHJpuTRvFDVMGb8e8gImywniNXd9gzQM06WtevcNDKQQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hO+T5EzW;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="AdB/eVT3";
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B92606A32D;
-	Tue,  8 Dec 2026 08:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B92606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86014606A32F;
+	Tue,  8 Dec 2026 08:28:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86014606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hO+T5EzW
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id AC85513011EC;
-	Tue,  8 Dec 2026 03:26:39 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 03:26:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796718399; x=
-	1796721999; bh=VhhzkVNF/dD7f1kNghKI7bAjIk9hlcHHGbxAbTqJpDU=; b=h
-	O+T5EzWubURYcRqbREa2brcsUCRLAoeobppRTd4B69sxf0dGRXfwoOEqCQ8JCwy+
-	kj5iAqiw0E0K50dSUcOHwplQMlX1oUz6Hr2gsi0/HvvBoQCsSpJFcBJXkaZmWfpE
-	8zRJnZ1wc5+iqy2BS0Tog0deGPmaPqYBalUOyXQjA3GLCGXprQ8aKyd4N2VaAXGN
-	wRF6Z+DtZui12r7Kj1q4HIt5LjS26HQTcjE/BdQyIu76zKhbR1no4tzN+qhGOGCL
-	xicsKb9CgLor/ZoPbuJpDou+YMW2sOndOcyelcEh01RM3tV3c8AA2cFscuCO1Mih
-	Na2A1FDG4HnOxi1Rc3TJQ==
-X-ME-Sender: <xms:O78Xa81y0TXbclQanSfapTCqQbk9rKmX5IPOXDz_CGmb7eWL5CZ17A>
-    <xme:O78Xax7j3I2JMok310GREJ0UvKTpvEZ3cD9A3t7aS6A_CaQhv_UQX-ddGDsrNAM6_
-    YJVQEk0-IX_OO_iVkjDKSBfNgc7okGGzPr7nrlezET0zE_mgpe392FR>
-X-ME-Proxy-Cause: dmFkZTF9gR8X5ECy5MrpODYdyuiexQHdXp834H2TqGSOuy20QbNi+EHP2Qr5Uh/RNXUPMQ
-    U7m6K3G7mAoHDn+N3XY3Z6TjC3wAy+SEdMy+kltNq44u4tWW3/X9M73wX4RKPLTsNMe12u
-    dV8eSU8PbriddRcop44rMIt2DCnvByGp57E6a3PmRtU0ZF1Jwl+KQ4dGGnP3j1cLSHnPcs
-    tWdpOxbtGM4PYeCHjUvwjDrb8GjHmnNbvgzK1Eb5YX4fcHuc74udIDe0reQyYxlRfsS8ML
-    1zo5dJm+lcUnRFKXx1P7LbdFM29bK+aOMmk4UiG6ZjfT+qlVINL5NF3uFzhrggyI0VWmQt
-    htJ0t44kiYwnqN6wfjUHjWfjbHedkkRa5tMA3fWHU1OrHT+8yks+mZpFJJcT0f91v0nSD/
-    KNAwnPYHTOhwDqBDpesci8yTtHJl33R/xff6RqP33ROzHpwHIUW57wR9dY4bbLu4d0Tsup
-    3hoLDT3dUs1AIRjpSxhQvpc67L9CIyMSd16jXub/YahcCQEY+Qm/DZO4/o7iGJ2uQlzSJN
-    77BdsNGxxspcHH8zp2FM1y+faTg2HyL8bwS6zA/RedtTlB62pbfT77wWOhhHIE2PpZiQoN
-    SCZkmn/juiodEnboxVUhLM84/TIr3eOoN0e4ySKe8kBN+x2sTgejuu4OkNQw
-X-ME-Proxy: <xmx:Pb8Xa_aK7uXwfCH-sJp2bfWGi-7VT1g553Ifv96Ebc_e1eVMzIwoNg>
-    <xmx:Pb8Xa9cpmzQO9b1yLvCbhl2uMMZdBzzVjR9NZlhF-PmMdYW3Td-OOQ>
-    <xmx:Pb8Xa4K4aGWCiQ6unLNoNcbHx2hn51aWg6ikA3xLRFH86YeSqkumfg>
-    <xmx:Pb8XayJ5HIx35wO6EPElbN3NH_uarpBTY0QQ6fcDCP57XeVWbAAUpg>
-    <xmx:Pr8Xa_R75BVukfeKAbvGc-qlv4JGau7ssiAygyGLieTbbz7ey8qzJsuF>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DF298F8009C; Tue,  8 Dec 2026 03:26:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AdB/eVT3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796718511; x=1828254511;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=JciEEvGMVroAlg2OhVFtAG+hPdyUjXLBrsDiDv7dDxo=;
+  b=AdB/eVT3Z/3ISLILFoc6Fo8kLMpBU9yYYlw1oMb7CZdvl4ZKe5GsQfLk
+   sDVJmJiqm7B/GDejlaI2JUP87CBm0U2IZaqPZri5NC2w7ANFkj7nad4Pl
+   rAYA1yLg5MKZE5VuYv5Jyq2iBVHfG99nthXvlmnNErhVUbinpHHyvffNG
+   FvQVK7jba18KjDYn+yDZZP9Jy1zXQnWEGLf6bVCL0lLz6YQ4oY0crgGLQ
+   R9KUzoSC939otw/P9lNVgMtxVOnwc0hEV2/n7PBuNq/xSOXj3oXuxj0bs
+   xGTrIkVRkBl7YGFxroE/i0BPpcy2iVjjVYYWP6lHy/cJkuFXDPXWSX4Ji
+   w==;
+X-CSE-ConnectionGUID: FDYpr3ZKSkqlm5dO0Y633w==
+X-CSE-MsgGUID: d79kKeCPS6G9Cs5+IYcDHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5727978"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5727978"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:28:31 -0800
+X-CSE-ConnectionGUID: 5tzjcZGpQEWf7JFF+qHKGQ==
+X-CSE-MsgGUID: cWK/9TueRxapEi63IFOdjQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="16543497"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:28:26 -0800
+Message-ID: <2090ab48-cd11-4d69-a713-c91898264ef0@linux.intel.com>
+Date: Tue, 8 Dec 2026 16:28:22 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,101 +72,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ai7BhWdQCPRB
-Date: Tue, 08 Dec 2026 09:26:15 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Graeme Harker" <graeme.harker@gmail.com>
-Cc: "David Laight" <david.laight.linux@gmail.com>,
- "Finn Thain" <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org
-Message-Id: <b7efd7a0-640f-4e41-9558-4e4a83cc0755@app.fastmail.com>
-In-Reply-To: <20261207193340.1754503-1-graeme.harker@gmail.com>
-References: <20261207183029.02ba4658@pumpkin>
- <20261207193340.1754503-1-graeme.harker@gmail.com>
-Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and ndelay()
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/12] perf/x86/intel/uncore: Program upper dword in
+ generic ops
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-8-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261205032253.258646-8-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Graeme,
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-CC I2C
 
-On Mon, Dec 7, 2026, at 20:33, Graeme Harker wrote:
-> One thing to be aware of: the current ndelay() rounds loops_per_jiffy
-> down to a multiple of 2048, so on slow machines it returns early. On
-
-Indeed, it should be rounded up.  But for a short ndelay(), just the
-addition of 2047 would already take longer than the wanted delay.
-
-> my 68030 (loops_per_jiffy 17792) it counts 1 loop per microsecond
-> rather than 1.78, so a long ndelay() runs 44% fewer loops than it
-> should; on Finn's LC040 it counts 10 rather than 10.78. I don't know of 
-> anything that calls a long
-> ndelay() on such machines, so I'll leave that for a separate patch if
-> it ever matters.
-
-I made ndelay() out-of-line and undefined, and built multi_defconfig.
-That gave me:
-
-    arch/m68k/atari/config.c:       ndelay(delay);
-
-which is actually
-
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 300);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
-
-IDE:
-
-    drivers/ata/libata-sff.c:       ndelay(400);
-
-I2C:
-
-    drivers/i2c/i2c-core-base.c:#define RECOVERY_NDELAY             5000
-    drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY);
-    drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY / 2);
-    drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_NDELAY);
-    drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_NDELAY / 2);
-    drivers/i2c/i2c-core-base.c:            ndelay(RECOVERY_NDELAY / 2);
-
-5000 is rather large here. As this is just used for recovery, I am
-wondering if using mdelay() and increasing to 6 ms would make sense.
-But most m68k machines do not have I2C.
-
-MDIO:
-
-    drivers/net/mdio/mdio-bitbang.c:/* Minimum MDC period is 400 ns, plus some margin for error.  MDIO_DELAY
-    drivers/net/mdio/mdio-bitbang.c- * is done twice per period.
-    drivers/net/mdio/mdio-bitbang.c- */
-    drivers/net/mdio/mdio-bitbang.c:#define MDIO_DELAY 250
-    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
-    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
-    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
-    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_READ_DELAY);
-
-If it runs 44% fewer loops, then the pulse (excluding overhead)  is
-only 347 ns, i.e. shorter than 400 ns.
-
-Test module:
-
-    lib/test_lockup.c:                      ndelay(nsecs);
-
-Thanks!
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+On 12/5/2026 11:22 AM, Zide Chen wrote:
+> Generic MMIO and PCI {enable,disable}_event() callbacks only write to
+> the lower 32 bits of counter control registers, forcing extra custom
+> ops to write to the upper 32 bits for types that support 64-bit
+> registers.
+>
+> Add uncore_box_has_ext_event_ctl() to check whether a box supports
+> upper control dwords: event_mask_ext indicates that the type supports
+> it, while ctl_offs8 serves as a safety guard against clobbering
+> neighboring registers on 4-byte stride units.
+>
+> Add uncore_{pci,mmio}_{write,clear}_event_ctl() helpers and use them
+> in the generic PCI and MMIO ops to safely write and clear the upper 32
+> bits.
+>
+> This allows custom ops like spr_uncore_pci_ops to be dropped, and
+> 64-bit control registers to be handled in a generic way for any type
+> that sets both ctl_offs8 and event_mask_ext.
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore.h           | 46 ++++++++++++++++++++++++
+>  arch/x86/events/intel/uncore_discovery.c | 14 +++-----
+>  2 files changed, 50 insertions(+), 10 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore.h b/arch/x86/events/intel/uncore.h
+> index c88949387b7c..449512cab817 100644
+> --- a/arch/x86/events/intel/uncore.h
+> +++ b/arch/x86/events/intel/uncore.h
+> @@ -338,6 +338,52 @@ unsigned uncore_pci_perf_ctr(struct intel_uncore_box *box, int idx)
+>  	return idx * 8 + box->pmu->type->perf_ctr;
+>  }
+>  
+> +static inline bool uncore_box_has_ext_event_ctl(struct intel_uncore_box *box)
+> +{
+> +	return box->pmu->type->ctl_offs8 && box->pmu->type->event_mask_ext;
+> +}
+> +
+> +static inline void uncore_pci_write_event_ctl(struct intel_uncore_box *box,
+> +					      struct hw_perf_event *hwc, u64 config)
+> +{
+> +	/* Upper dword first so the counter does not use stale filters. */
+> +	if (uncore_box_has_ext_event_ctl(box))
+> +		pci_write_config_dword(box->pci_dev, hwc->config_base + 4,
+> +				       upper_32_bits(config));
+> +	pci_write_config_dword(box->pci_dev, hwc->config_base,
+> +			       lower_32_bits(config));
+> +}
+> +
+> +static inline void uncore_pci_clear_event_ctl(struct intel_uncore_box *box,
+> +					      struct hw_perf_event *hwc)
+> +{
+> +	/* Stop the counter before clearing upper dword filters. */
+> +	pci_write_config_dword(box->pci_dev, hwc->config_base, 0);
+> +	if (uncore_box_has_ext_event_ctl(box))
+> +		pci_write_config_dword(box->pci_dev, hwc->config_base + 4, 0);
+> +}
+> +
+> +static inline void uncore_mmio_write_event_ctl(struct intel_uncore_box *box,
+> +					       struct hw_perf_event *hwc, u64 config)
+> +{
+> +	/* Upper dword first so the counter does not use stale filters. */
+> +	if (uncore_box_has_ext_event_ctl(box))
+> +		writel(upper_32_bits(config),
+> +		       box->io_addr + hwc->config_base + 4);
+> +	writel(lower_32_bits(config), box->io_addr + hwc->config_base);
+> +}
+> +
+> +static inline void uncore_mmio_clear_event_ctl(struct intel_uncore_box *box,
+> +					       struct hw_perf_event *hwc)
+> +{
+> +	/* Stop the counter before clearing upper dword filters. */
+> +	writel(0, box->io_addr + hwc->config_base);
+> +
+> +	/* Fixed counter controls are 32-bit with no upper dword filters. */
+> +	if (!uncore_pmc_fixed(hwc->idx) && uncore_box_has_ext_event_ctl(box))
+> +		writel(0, box->io_addr + hwc->config_base + 4);
+> +}
+> +
+>  static inline unsigned uncore_msr_box_offset(struct intel_uncore_box *box)
+>  {
+>  	struct intel_uncore_pmu *pmu = box->pmu;
+> diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/intel/uncore_discovery.c
+> index 979d3da466e3..07df52e2e265 100644
+> --- a/arch/x86/events/intel/uncore_discovery.c
+> +++ b/arch/x86/events/intel/uncore_discovery.c
+> @@ -609,19 +609,15 @@ void intel_generic_uncore_pci_enable_box(struct intel_uncore_box *box)
+>  static void intel_generic_uncore_pci_enable_event(struct intel_uncore_box *box,
+>  					    struct perf_event *event)
+>  {
+> -	struct pci_dev *pdev = box->pci_dev;
+>  	struct hw_perf_event *hwc = &event->hw;
+>  
+> -	pci_write_config_dword(pdev, hwc->config_base, hwc->config);
+> +	uncore_pci_write_event_ctl(box, hwc, hwc->config);
+>  }
+>  
+>  void intel_generic_uncore_pci_disable_event(struct intel_uncore_box *box,
+>  					    struct perf_event *event)
+>  {
+> -	struct pci_dev *pdev = box->pci_dev;
+> -	struct hw_perf_event *hwc = &event->hw;
+> -
+> -	pci_write_config_dword(pdev, hwc->config_base, 0);
+> +	uncore_pci_clear_event_ctl(box, &event->hw);
+>  }
+>  
+>  u64 intel_generic_uncore_pci_read_counter(struct intel_uncore_box *box,
+> @@ -708,18 +704,16 @@ void intel_generic_uncore_mmio_enable_event(struct intel_uncore_box *box,
+>  		return;
+>  	}
+>  
+> -	writel(hwc->config, box->io_addr + hwc->config_base);
+> +	uncore_mmio_write_event_ctl(box, hwc, hwc->config);
+>  }
+>  
+>  void intel_generic_uncore_mmio_disable_event(struct intel_uncore_box *box,
+>  					     struct perf_event *event)
+>  {
+> -	struct hw_perf_event *hwc = &event->hw;
+> -
+>  	if (!box->io_addr)
+>  		return;
+>  
+> -	writel(0, box->io_addr + hwc->config_base);
+> +	uncore_mmio_clear_event_ctl(box, &event->hw);
+>  }
+>  
+>  static struct intel_uncore_ops generic_uncore_mmio_ops = {
