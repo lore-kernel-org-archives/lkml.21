@@ -1,84 +1,149 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.120
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713452;
-	b=DJwYVhmZivS45xgGjEXohvqe46bqSfAUd0iF/A72BKGXYpcEcK1YIjgVMHlMnX4K0WjK
-	 Fk1dV7cAs7eIolfuLiXnVA4GtoBbsdPB9nOo6uJDPjsjy5qTsVx+uue3fm5TJ4EyaJjK1
-	 D2eTzqNccYcAV4cSJBY/n5NHNKbDsYa2Uo/63TUeCk0cbr+hqWBmA1p7ihVrfEG/8I4pY
-	 W3yVn5qILLP9aRwxuJz7ToOA2XOYlb3MCq7Q8pBqN5R7ssdKjn5X7Ix1bOfXREPWP2AhW
-	 BAmD2xc7xYp0ExHuEHFeay67ZCqh23r1yvNXu7/JDTR0o4xpbiaw0nXYJX6rB45AKpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713452;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZiDiPTCOx/leGG8GxZoLb3Di3JsUlIIm7QOwBr3AMBI=;
-	b=iN8PbwkDYXweOVys5w0r1JwnkL22hCW7kJzEc4XaxktEtXale6HjOZ5sgQbJln01fr2W
-	 cJxZ7kfzhXl5+2Kl0ikfCXhfBTgdbAHp0+nQRJrlJZAua98l641LissF1UkZSwq4RW1Wq
-	 EDQNHiz50GpzQsSie+nZLWyNWojFzwSTfiUEReF5bw4w1Lgq96eC/EYi35GzgNcSSmvtd
-	 zi64OcuZvtXaITSO6BL8nuJpmzsZWUZCmeXKR1iNMQa1D2ebNejk1Rg8LVaNSmNeD6h5h
-	 HSR+cG8Bd4DrquYDt5GzyAXR7dajtA8GDU5owRi2Oq+WyOHBiDPdcMwwGEuI6s5AKzw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i54CxkTg;
-	arc=none smtp.remote-ip=91.218.175.120
-Received: from mta0.migadu.com (out-120.mta0.migadu.com [91.218.175.120])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796713504;
+	b=Fn30dhS3qIOSKC2Q1752oDAV9NbeR1+yQ1A3YWY9asfjTEEVe/oueYXK9S55ipbvd48i
+	 0tbLznrK5pKMm/w7hAooaDy81C1/UN0NqU//4v/ClpJ+RPplI1Oqmg1GRE4HbP3PIyeBx
+	 78w39/y08I6dhnlpnnGhAXleD3CCYWuZ9wqWyctCSQWewM7JY2hSONnKotqGF7tEDZ6ff
+	 LR9Xy+dbTfsS+kvBUrCXPs5i7EfdrT05Nv+zJwrr0+AYtjCF10wVYbA5X2EmPCQu3NJh3
+	 ibB2G3O/5JvXNsDvO1A4kQHMtiUCcHa8BgsKluqxMzHAk/vvuU6VRBa4RarnYeNk3zg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713504;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pNdDBev/kVv0BqPUp6UFah7RJMRAE3W9KGOLS+37sxc=;
+	b=AjzQbTCrGDebKpzHfNSPx/gRnKbv/dkdQKnoJEBZfi/vb/wPiSWRVUIXYkP0abjyqHgR
+	 AyxKPMBbdyEl9F0WWc6W7oOha2qIyK1jDMeoqedlySBs3FYn5OJRzU26T7wcWw08usLh7
+	 62kVIJmpW+au9fqGXmLWG4T7YzJwEYAP4ewCLFtWWj/G4BCReTE7A2Z5s9BmSdLUScYgS
+	 TwlG2xYjkUL/dUQV002FoHHTLIBusEhamlitvpPYirA3wydtCWGl6jYWI1PMGHaoAmAJm
+	 l8a4GLz74BJfzl1/eXI67HCXRsYVtxVeP2y8hZ52MxXzO+xaJFikkC/i2T3PktCn1Dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=a4cewNRQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.18
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013018.outbound.protection.outlook.com [40.107.159.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C80E606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C80E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13F2606A32D;
+	Tue,  8 Dec 2026 07:05:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B13F2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i54CxkTg
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Bz/wMfqHQc+NxePxX0mH/79WQW97Z+fwPJrZmrI3sVc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796713447; v=1; x=1797318247;
- b=i54CxkTgr8G3f85w1HXGJE4CBcpJ63/BWGMlkQRKvi139Qg2CHTJhsp7sp/BsHx9rlGqCG27
- qHbC9dMipfFvYhhVfyJl+Lx5gkqjCxErvXdtbT5oR4Ku8iwGvBD65NNvbpiopIMR51xQbyosXfK
- OnHTrlUMhNzc6i9ad7fWB//I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1424b3a56ef27a59;
-	Tue, 08 Dec 2026 07:04:07 +0000
-X-Mizu-Trace-ID: 1424b3a56ef27a59
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf] bpf, sockmap: Disable the stream parser
-Date: Tue,  8 Dec 2026 15:03:14 +0800
-Message-ID: <20261208070355.151149-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=a4cewNRQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mlkvaRwMRY0DwdOXmmBzTyZZQqtT0KwsoJ0MTRVJyh3Z/inKRTRWVAZKBEsd6X9GdMtiQj0Zeb0WNRcm/C920AqVQjv01Z6EHOddU1TIJF1RlJX42wl6Rc6aShisf5ldeNAbv0+Sf0nb0ZbNh4gz43p60YFIK40J4JFFlfGc+Cy2cLHysRJhKUdpPIwtDvnFaO5Gj5pZVQqWHVnAju22zyISr8w3WkItkn4Cl1F85c6otrOQQm442kaBZ8cfQC0dOp57w/242nMILV3w2wMCvKdt5lhsTv9nvOTt81+biqvXhqsqpUKS030bQ62+pgPqb4lYC4XUf7msc7dmcw2R7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pNdDBev/kVv0BqPUp6UFah7RJMRAE3W9KGOLS+37sxc=;
+ b=Wz5gZUFuAJ/LFlC0B4QLS09XE2jltCNhk4czdo3YgzwfL4SWcnRqFsSZ/5G1pvCuXHfaQpS4kHHVRVdASzd/yVfH6snrqddL0YkNm/f1hPrNHZrM11HskRs8tNZYTiyvpH3w63qec/g2eF91Z1FNcLdnP57WnYfONxnv8qUH7B1HE+gm4qG6hbXgIimXfH99Rd6Ldpwrn1Znr3PMz75ztJH52wlOsDsEIrsCkX2ccekiWMBvvuxahYpuWDM3cv1U8ryYRTzJu+JfeyNKDpTgcacfTjUmOFpRDqwBjqcs1Saapo0gFgeYDoG9YflUvD66QNdDVspvzvmymCFKP5spew==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pNdDBev/kVv0BqPUp6UFah7RJMRAE3W9KGOLS+37sxc=;
+ b=a4cewNRQCqCrG3bY0dwkavrvV2Q1Og/Tn3qi/Bs7nDu79T5AtqKnySa82M/nk0oBuSGAmvcnlhoyBuFvLiS5BsV8a6k1yhlrPbUckIW3NVRyOdiEPYGoMafdjC82beJu56dQxUwfO4jRpMg0o36yc/OMeOOfoAe8SLNy5uVnODf9ZZgJVwzrzA9MgBCReTgO0HztwhJxPMfci3TX2NhcVj/mjapnLhPbQ7YDBxhus6FzDFOFlCm9LgdsavMYU7A28mSdC/8JUoH68ysFsOtyRUYv+8ljsW+5IWWsxleHpQdEBQRoHxus+/RJTWwWV3EpqE6XgOIBn8fGr2DqJ0aMLQ==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by PA4PR04MB7536.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 07:05:00 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 07:04:59 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "Daniel Baluta
+ (OSS)" <daniel.baluta@oss.nxp.com>, "frieder.schrempf@kontron.de"
+	<frieder.schrempf@kontron.de>, Rob Herring <robh@kernel.org>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>
+Subject: RE: [PATCH net-next V3 6/7] net: enetc: add i.MX952 ENETC support
+Thread-Topic: [PATCH net-next V3 6/7] net: enetc: add i.MX952 ENETC support
+Thread-Index: AQHdhi1XSwWab8Dnh0Sc/uEAaZp0D7dSuHKg
+Date: Tue, 8 Dec 2026 07:04:59 +0000
+Message-ID:
+ <AS4PR04MB9338CC1187FFCEF08E5FFB9F88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
+ <20261207092735.3028324-7-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261207092735.3028324-7-xiaoning.wang@oss.nxp.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|PA4PR04MB7536:EE_
+x-ms-publictraffictype: Email
+client-request-id: 4732cbfa-3457-4fda-8a6e-9ee26a1dbefd
+request-id: 288c0bd0-5f39-40e6-b2eb-08df54f992c4
+x-ms-office365-filtering-correlation-id: 288c0bd0-5f39-40e6-b2eb-08df54f992c4
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|19092799006|366016|23010399003|376014|7416014|1800799024|4143699003|11063799006|261009223027099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261026140227099003|261022105027099003|261028144727099003|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ PR2GP3z4Kfn18In+yt0uBDD7gTkNsB1sr9wlnGK7oC3kEYpt6gIh0ABxXPnG8anhSv5hNy0sHoZSQi4hqNRh/1N5i2sEFNtV4IzQzvHYZTNaD2ia2HPSs5uQMmekq5KMyNNx0yVJhXy0ClGLTjdgmurEWdPsmRvF0FvhATmrkMzDhF9tW9J1XoAP4l90AxgepzzyO8V8i5QvxWd9EHCnlTuuz4UAumDBtWHpSacxo1liKMBNZvXFQ1hgqqpStuUTZmjE8KTlqb3bqDhz9/uEafWMez28KFL2MRBnE/crhhK0f4Mei3Azu987Q7tJdjuVIql+bwdgC1Yjxe1Td3UbeT8SArOvF4kQWV18d1HAMVJbGJ1EN9dbCOpAAURWwrBO7jcI2chG2TjlmBOIarQBcyb+rZeq5bZSfOBusVGb3O3nXP2WGLpPAULLyZ9CxFSSzdZst1agKiDY6j5JD+UkbEXJqj3SvD5w7yJSP+c5XTuQjngEu3Ra/vRziPQgg1O8XW+IA+rNfynoOOYM+Bd40jAoKk8MowUsoGEDjIgvsCLi4vAbAaBhlZv/99q0Quxp8px96oiExWpvPc4FU8/LkV4PwffPu/oK7NqDQaZWzz55DY5phasKGMfOlDIEzFgCQq46Hs2hpH++IbAXnzjwrYbgtLoX6+6oXc6ZLe5b5hpKImqKeJ4ebEw1p+MkWpI1nhFIhXC3xmwKyGvIXxH4eVYfmnJqaj59091FIV8SEr4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(376014)(7416014)(1800799024)(4143699003)(11063799006)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?aSYjCyfXoxsaag38bEPn++W2jkmNEjFtQCXUHkipjGvJKGFzOz6HTfpJeoB9?=
+ =?us-ascii?Q?RVDJVWjrBjY5x6X6wWkPFH+8g3fcMPxcqyDA383kHFRMv2flRSRD/UlUkR5W?=
+ =?us-ascii?Q?Pyqq8WqizrD9mV+re2oWQztuVbiwsN6nWvdp7WloiSlzXr+d5JXnQn6kMkho?=
+ =?us-ascii?Q?2SfacbN6NBd4VvYVWlP20njNGHED/RSdxbF/dvn+Y61a8OZ8+gCTCBz1z7hA?=
+ =?us-ascii?Q?/bjKP5TtXCYYrqs61cgKh//Ev4c56v0clriYbDkpboPmDEE7p0putvIrpj/Z?=
+ =?us-ascii?Q?INaUEnVgDXuDRO3KMOHuhjksS+ef46EOnCfokomCJU1Gf3g3ZCotJIXeq/8G?=
+ =?us-ascii?Q?y0yObMVCBoDNYkcnxnxyxSkcEL9UWFk2USiu1XnjoQJZY8UhUM5NfesPg22/?=
+ =?us-ascii?Q?zN8O5O38GdGPV50TGXDkyOeUZ4gsTWDo1xhYbrQ0qedE2+Bl/xIzZnzAX1Bb?=
+ =?us-ascii?Q?1vs5Hm1+T+64cJEh4RJxG1qeClDuJ7pQWsDtY+br7P0AVr+5e66qgD44IwI0?=
+ =?us-ascii?Q?pJ1pG2HtUcaFByegN3gZwfuE5zhVXTag/dsiCzXD5lNHz4AYnIH2FbIJheb6?=
+ =?us-ascii?Q?sI1puk6LufOMD9ZAo8Tna/Colkf/l5L1ZDQZj5OpJTg3Bt/2Ix3y3fsMSnyu?=
+ =?us-ascii?Q?WdGFtuoCZYR2YRRQueWXn4EFDDqYHqJz6qOAlg8vujOfbpvAcK5tzQQkSk2K?=
+ =?us-ascii?Q?GERYjMVCTCJOtSpTwv/N8xe+56gwnCG99cxoXdiNTdMkfDC1AUwqH/Ug2f0F?=
+ =?us-ascii?Q?AC5rvFDTtzJFXgSv1N/Ky6inH15sn3Cdw2Es/nZhstRPNF1sVS+uGjHMB3rW?=
+ =?us-ascii?Q?y8rnhkN+KwRK3Am9N65iy1YcUH8YV+pZ90GfJuoX4yhkO4J7NHTy3RyHwOV3?=
+ =?us-ascii?Q?X4O/zZOf0k0sTQYATlYSsvb/sMCBy+a6nJiKIy0W+C7GziX6tvhjih+psT8Z?=
+ =?us-ascii?Q?e0sqy3OwT4E9dd33dLJDLeNwe2R2b6aVK34epXJlwAp3lcIOEqKFVuHc8Ax/?=
+ =?us-ascii?Q?ul9QnIWjG/KGRf+s5yPyNEpNVJfXSzBHDr0VsxUAXl22fwHdZd2g9SybwjD4?=
+ =?us-ascii?Q?uECXHjfis0MCT2zhJeIn/Ju41E3k0+4C98U6GLpt4McVQp5wq4NKwIbijaIs?=
+ =?us-ascii?Q?1rDsrcTrWCp+6o7DfW9OuJv3r1BXcTEVnH3wCp/aecHbIzRJ5Q13eW5leQ6i?=
+ =?us-ascii?Q?kMUlZUAU8Hy8ZW4R5u//OVmceZzpqkWewJ25u7w3aj9wQaD866oIE78cfznJ?=
+ =?us-ascii?Q?nipX+zIETqersISMdMR8kFQxt8dD85uaMSLPP1vG595teE1b3DDzJpp41Ul/?=
+ =?us-ascii?Q?T1iwLpRqRfZVm3zrzBYHJSvPi/DrHzA9Y5ySS5nWY44xH+6AUtah6ISgi7e5?=
+ =?us-ascii?Q?TvghfdgmCLYGo4+bmZVwciQelNMkUJxlgUocZIaBd3reWoFmdvGTkiSMWrjK?=
+ =?us-ascii?Q?qR30UTY5G/IeZQb6Tc6dZ8tyoHRFLaNmTNAmXVBLclMe/m4TK2Wia/QBOEVk?=
+ =?us-ascii?Q?DoA4KY23Fee1KcT89tBuCxyfbUv/qcLD++4GLXwVwjJbieQr3vS5kocEWs1j?=
+ =?us-ascii?Q?qwH+jAnt5DmwNc3fV0Zyb/UTqHZnSqxt8cM/6X3oNjdeNCNDFeL/ItySi9xA?=
+ =?us-ascii?Q?aO2YpelKRETn9SYsWP6G017Q1yTrZ5g3MXHEpnxEc5RYHNIcZDKiIph1QjuM?=
+ =?us-ascii?Q?neInPUCD8ZPa3VxAdCIp6Oju5waFDnkmzf8u8rOOAqB/u4Ki?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,988 +153,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 288c0bd0-5f39-40e6-b2eb-08df54f992c4
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:04:59.5147
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: KABe3m/sqG3PVcABCp7R8ia0nlkplnRmfVQ58pxOMrWwpkgqa81iYOMqH4G2JLm0s+P2YIjTQavey001jCv4dQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB7536
 
-The stream parser of sockmap keeps producing bugs, and the fixes for
-them keep uncovering new ones [1].
 
-The parser has been there since sockmap was added, and a verdict prog
-could not be attached without one. Commit ef5659280eb1 ("bpf, sockmap:
-Allow skipping sk_skb parser program") dropped that requirement, a
-verdict prog alone is enough now. We are not aware of any user of the
-parser today. It also clones every skb, which is expensive and does not
-fit sockmap's purpose of forwarding in the kernel.
+> The driver gets the driver data of ENETC based on the IP revision, so
+> the ENETC PF and VF fail to probe on i.MX952 because its revision(v4.6)
+> is not present in enetc_info.
+> Add the v4.6 entries to enetc_info.
+>=20
+> Unlike i.MX95 and i.MX94, the NETC system clock of i.MX952 is 133MHz
+> rather than 333MHz. So add the new PF and VF driver data with
+> ENETC_CLK_133M for ENETC v4.6.
+>=20
+> In addition, similar to i.MX94, the PTP timer is function 1 of device
+> 0 on the PCIe bus of ENETC 0, so update enetc_get_phc_index_by_pdev()
+> to support getting the PHC index for ENETC v4.6. ENETC 1 resides on a
+> separate PCIe bus and uses the 'ptp-timer' DT property to reference
+> the shared timer (which its VF also inherits via pci_physfn()).
+>=20
+> Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+> ---
+>  drivers/net/ethernet/freescale/enetc/enetc.c  | 23 +++++++++++++++++++
+>  .../ethernet/freescale/enetc/enetc_ethtool.c  |  1 +
+>  .../net/ethernet/freescale/enetc/enetc_hw.h   |  2 ++
+>  3 files changed, 26 insertions(+)
+>=20
+> diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c
+> b/drivers/net/ethernet/freescale/enetc/enetc.c
+> index e3aa117d323d..d0cfe30005e2 100644
+> --- a/drivers/net/ethernet/freescale/enetc/enetc.c
+> +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+> @@ -3820,6 +3820,14 @@ static const struct enetc_drvdata enetc4_pf_data
+> =3D {
+>  	.eth_ops =3D &enetc4_pf_ethtool_ops,
+>  };
+>=20
+> +static const struct enetc_drvdata enetc4_6_pf_data =3D {
+> +	.sysclk_freq =3D ENETC_CLK_133M,
+> +	.tx_csum =3D true,
+> +	.max_frags =3D ENETC4_MAX_SKB_FRAGS,
+> +	.pmac_offset =3D ENETC4_PMAC_OFFSET,
+> +	.eth_ops =3D &enetc4_pf_ethtool_ops,
+> +};
+> +
+>  static const struct enetc_drvdata enetc4_ppm_data =3D {
+>  	.sysclk_freq =3D ENETC_CLK_333M,
+>  	.tx_csum =3D true,
+> @@ -3854,6 +3862,13 @@ static const struct enetc_drvdata
+> enetc4_s32n79_vf_data =3D {
+>  	.eth_ops =3D &enetc_vf_ethtool_ops,
+>  };
+>=20
+> +static const struct enetc_drvdata enetc4_6_vf_data =3D {
+> +	.sysclk_freq =3D ENETC_CLK_133M,
+> +	.tx_csum =3D true,
+> +	.max_frags =3D ENETC4_MAX_SKB_FRAGS,
+> +	.eth_ops =3D &enetc_vf_ethtool_ops,
+> +};
+> +
+>  static const struct enetc_platform_info enetc_info[] =3D {
+>  	{ .revision =3D ENETC_REV_1_0,
+>  	  .dev_id =3D ENETC_DEV_ID_PF,
+> @@ -3896,6 +3911,14 @@ static const struct enetc_platform_info
+> enetc_info[] =3D {
+>  	  .dev_id =3D NXP_ENETC_VF_DEV_ID,
+>  	  .data =3D &enetc4_s32n79_vf_data,
+>  	},
+> +	{ .revision =3D ENETC_REV_4_6,
+> +	  .dev_id =3D NXP_ENETC_PF_DEV_ID,
+> +	  .data =3D &enetc4_6_pf_data,
+> +	},
+> +	{ .revision =3D ENETC_REV_4_6,
+> +	  .dev_id =3D NXP_ENETC_VF_DEV_ID,
+> +	  .data =3D &enetc4_6_vf_data,
+> +	},
+>  };
+>=20
+>  int enetc_get_driver_data(struct enetc_si *si)
+> diff --git a/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
+> b/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
+> index dd0654683b09..e9d385fd0929 100644
+> --- a/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
+> +++ b/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
+> @@ -1149,6 +1149,7 @@ static int enetc_get_phc_index_by_pdev(struct
+> enetc_si *si)
+>  		devfn =3D PCI_DEVFN(24, 0);
+>  		break;
+>  	case ENETC_REV_4_3:
+> +	case ENETC_REV_4_6:
+>  		devfn =3D PCI_DEVFN(0, 1);
+>  		break;
+>  	default:
+> diff --git a/drivers/net/ethernet/freescale/enetc/enetc_hw.h
+> b/drivers/net/ethernet/freescale/enetc/enetc_hw.h
+> index 8e6a9d366d40..e0648f5a0ee3 100644
+> --- a/drivers/net/ethernet/freescale/enetc/enetc_hw.h
+> +++ b/drivers/net/ethernet/freescale/enetc/enetc_hw.h
+> @@ -415,6 +415,7 @@ enum enetc_bdr_type {TX, RX};
+>  #define ENETC_REV_4_1		0X0401
+>  #define ENETC_REV_4_3		0x0403
+>  #define ENETC_REV_4_4		0x0404
+> +#define ENETC_REV_4_6		0x0406
+>=20
+>  #define ENETC_G_EIPBRR1		0x0bfc
+>  #define ENETC_G_EPFBLPR(n)	(0xd00 + 4 * (n))
+> @@ -1049,6 +1050,7 @@ struct enetc_cbd {
+>  	u8 status_flags;
+>  };
+>=20
+> +#define ENETC_CLK_133M		133333333ULL
+>  #define ENETC_CLK_333M		333000000ULL
+>  #define ENETC_CLK_400M		400000000ULL
+>  #define ENETC_CLK_500M		500000000ULL
+> --
+> 2.43.0
 
-Mark BPF_STREAM_PARSER as BROKEN, so it can't be enabled anymore.
-Attaching a BPF_SK_SKB_STREAM_PARSER prog then fails with -EOPNOTSUPP,
-as it does today on a kernel built without the option. The rest of
-sockmap is not affected.
+Reviewed-by: Wei Fang <wei.fang@nxp.com>
 
-There is no Fixes tag on purpose. This does not need to be backported,
-older kernels can keep the parser as it is.
-
-The selftests that use the parser are removed only to keep CI working.
-The rest of the cleanup, including the kernel code, will be done in
-bpf-next.
-
-[1] https://lore.kernel.org/bpf/DNATQZRSALHZ.3VEYGIOVIMDFN@gmail.com/
-
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- net/Kconfig                                   |   1 +
- .../selftests/bpf/benchs/bench_sockmap.c      |  18 +-
- tools/testing/selftests/bpf/config            |   1 -
- .../selftests/bpf/prog_tests/sockmap_basic.c  |   4 -
- .../selftests/bpf/prog_tests/sockmap_listen.c |  85 +--
- .../selftests/bpf/prog_tests/sockmap_strp.c   | 485 ------------------
- .../selftests/bpf/progs/bench_sockmap_prog.c  |   7 -
- .../selftests/bpf/progs/test_sockmap_strp.c   |  60 ---
- tools/testing/selftests/bpf/test_maps.c       |  19 -
- tools/testing/selftests/bpf/test_sockmap.c    |  33 --
- 10 files changed, 4 insertions(+), 709 deletions(-)
- delete mode 100644 tools/testing/selftests/bpf/prog_tests/sockmap_strp.c
- delete mode 100644 tools/testing/selftests/bpf/progs/test_sockmap_strp.c
-
-diff --git a/net/Kconfig b/net/Kconfig
-index 76ab44aa439a..eebce224536c 100644
---- a/net/Kconfig
-+++ b/net/Kconfig
-@@ -362,6 +362,7 @@ config BPF_STREAM_PARSER
- 	depends on INET
- 	depends on BPF_SYSCALL
- 	depends on CGROUP_BPF
-+	depends on BROKEN
- 	select STREAM_PARSER
- 	select NET_SOCK_MSG
- 	help
-diff --git a/tools/testing/selftests/bpf/benchs/bench_sockmap.c b/tools/testing/selftests/bpf/benchs/bench_sockmap.c
-index cfc072aa7fff..633f9ade4add 100644
---- a/tools/testing/selftests/bpf/benchs/bench_sockmap.c
-+++ b/tools/testing/selftests/bpf/benchs/bench_sockmap.c
-@@ -43,7 +43,6 @@ enum SOCKMAP_ARG_FLAG {
- 	ARG_FW_TX_PASS,
- 	ARG_FW_TX_VERDICT_INGRESS,
- 	ARG_FW_TX_VERDICT_EGRESS,
--	ARG_CTL_RX_STRP,
- 	ARG_CONSUMER_DELAY_TIME,
- 	ARG_PRODUCER_DURATION,
- };
-@@ -109,7 +108,6 @@ static struct socmap_ctx {
- 	int		file_size;
- 	int		delay_consumer;
- 	int		prod_run_time;
--	int		strp_size;
- } ctx = {
- 	.prod_send	= 0,
- 	.user_read	= 0,
-@@ -118,7 +116,6 @@ static struct socmap_ctx {
- 	.fds		= {0},
- 	.delay_consumer = 0,
- 	.prod_run_time	= 0,
--	.strp_size	= 0,
- };
- 
- static void bench_sockmap_prog_destroy(void)
-@@ -246,22 +243,14 @@ static void validate(void)
- 
- static int setup_rx_sockmap(void)
- {
--	int verdict, pass, parser, map;
-+	int verdict, pass, map;
- 	int zero = 0, one = 1;
- 	int err;
- 
--	parser = bpf_program__fd(ctx.skel->progs.prog_skb_parser);
- 	verdict = bpf_program__fd(ctx.skel->progs.prog_skb_verdict);
- 	pass = bpf_program__fd(ctx.skel->progs.prog_skb_pass);
- 	map = bpf_map__fd(ctx.skel->maps.sock_map_rx);
- 
--	if (ctx.strp_size != 0) {
--		ctx.skel->bss->pkt_size = ctx.strp_size;
--		err = bpf_prog_attach(parser, map, BPF_SK_SKB_STREAM_PARSER, 0);
--		if (err)
--			return err;
--	}
--
- 	if (RXMODE_BPF_VERDICT())
- 		err = bpf_prog_attach(verdict, map, BPF_SK_SKB_STREAM_VERDICT, 0);
- 	else if (RXMODE_BPF_PASS())
-@@ -536,8 +525,6 @@ static const struct argp_option opts[] = {
- 		"simple reserve-proxy mode, no bfp enabled"},
- 	{ "rx-pass", ARG_FW_RX_PASS, NULL, 0,
- 		"run bpf prog but no redir applied"},
--	{ "rx-strp", ARG_CTL_RX_STRP, "Byte", 0,
--		"enable strparser and set the encapsulation size"},
- 	{ "rx-verdict-egress", ARG_FW_RX_VERDICT_EGRESS, NULL, 0,
- 		"forward data with bpf(stream verdict)"},
- 	{ "rx-verdict-ingress", ARG_FW_RX_VERDICT_INGRESS, NULL, 0,
-@@ -569,9 +556,6 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
- 	case ARG_PRODUCER_DURATION:
- 		ctx.prod_run_time = strtol(arg, NULL, 10);
- 		break;
--	case ARG_CTL_RX_STRP:
--		ctx.strp_size = strtol(arg, NULL, 10);
--		break;
- 	default:
- 		return ARGP_ERR_UNKNOWN;
- 	}
-diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests/bpf/config
-index 49dfe939467c..efd46c2b976b 100644
---- a/tools/testing/selftests/bpf/config
-+++ b/tools/testing/selftests/bpf/config
-@@ -7,7 +7,6 @@ CONFIG_BPF_JIT=y
- CONFIG_BPF_KPROBE_OVERRIDE=y
- CONFIG_BPF_LIRC_MODE2=y
- CONFIG_BPF_LSM=y
--CONFIG_BPF_STREAM_PARSER=y
- CONFIG_BPF_SYSCALL=y
- # CONFIG_BPF_UNPRIV_DEFAULT_OFF is not set
- CONFIG_CGROUP_BPF=y
-diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-index 1fef6ec2ba7a..aad8c7f8e147 100644
---- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-+++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-@@ -1390,8 +1390,6 @@ void test_sockmap_basic(void)
- 		test_sockmap_skb_verdict_attach_with_link();
- 	if (test__start_subtest("sockmap msg_verdict progs query"))
- 		test_sockmap_progs_query(BPF_SK_MSG_VERDICT);
--	if (test__start_subtest("sockmap stream_parser progs query"))
--		test_sockmap_progs_query(BPF_SK_SKB_STREAM_PARSER);
- 	if (test__start_subtest("sockmap stream_verdict progs query"))
- 		test_sockmap_progs_query(BPF_SK_SKB_STREAM_VERDICT);
- 	if (test__start_subtest("sockmap skb_verdict progs query"))
-@@ -1432,8 +1430,6 @@ void test_sockmap_basic(void)
- 		test_sockmap_zc();
- 	if (test__start_subtest("sockmap recover"))
- 		test_sockmap_copied_seq(false);
--	if (test__start_subtest("sockmap recover with strp"))
--		test_sockmap_copied_seq(true);
- 	if (test__start_subtest("sockmap tcp multi channels"))
- 		test_sockmap_multi_channels(SOCK_STREAM);
- 	if (test__start_subtest("sockmap udp multi channels"))
-diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-index 235e1d56f044..008fafe6f683 100644
---- a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-+++ b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-@@ -727,24 +727,18 @@ static void test_skb_redir_to_connected(struct test_sockmap_listen *skel,
- 					int sotype)
- {
- 	int verdict = bpf_program__fd(skel->progs.prog_stream_verdict);
--	int parser = bpf_program__fd(skel->progs.prog_stream_parser);
- 	int verdict_map = bpf_map__fd(skel->maps.verdict_map);
- 	int sock_map = bpf_map__fd(inner_map);
- 	int err;
- 
--	err = xbpf_prog_attach(parser, sock_map, BPF_SK_SKB_STREAM_PARSER, 0);
--	if (err)
--		return;
- 	err = xbpf_prog_attach(verdict, sock_map, BPF_SK_SKB_STREAM_VERDICT, 0);
- 	if (err)
--		goto detach;
-+		return;
- 
- 	redir_to_connected(family, sotype, sock_map, verdict_map,
- 			   REDIR_INGRESS);
- 
- 	xbpf_prog_detach2(verdict, sock_map, BPF_SK_SKB_STREAM_VERDICT);
--detach:
--	xbpf_prog_detach2(parser, sock_map, BPF_SK_SKB_STREAM_PARSER);
- }
- 
- static void test_msg_redir_to_connected(struct test_sockmap_listen *skel,
-@@ -847,24 +841,18 @@ static void test_skb_redir_to_listening(struct test_sockmap_listen *skel,
- 					int sotype)
- {
- 	int verdict = bpf_program__fd(skel->progs.prog_stream_verdict);
--	int parser = bpf_program__fd(skel->progs.prog_stream_parser);
- 	int verdict_map = bpf_map__fd(skel->maps.verdict_map);
- 	int sock_map = bpf_map__fd(inner_map);
- 	int err;
- 
--	err = xbpf_prog_attach(parser, sock_map, BPF_SK_SKB_STREAM_PARSER, 0);
--	if (err)
--		return;
- 	err = xbpf_prog_attach(verdict, sock_map, BPF_SK_SKB_STREAM_VERDICT, 0);
- 	if (err)
--		goto detach;
-+		return;
- 
- 	redir_to_listening(family, sotype, sock_map, verdict_map,
- 			   REDIR_INGRESS);
- 
- 	xbpf_prog_detach2(verdict, sock_map, BPF_SK_SKB_STREAM_VERDICT);
--detach:
--	xbpf_prog_detach2(parser, sock_map, BPF_SK_SKB_STREAM_PARSER);
- }
- 
- static void test_msg_redir_to_listening(struct test_sockmap_listen *skel,
-@@ -903,74 +891,6 @@ static void test_msg_redir_to_listening_with_link(struct test_sockmap_listen *sk
- 	bpf_link__destroy(link);
- }
- 
--static void redir_partial(int family, int sotype, int sock_map, int parser_map)
--{
--	int c0 = -1, c1 = -1, p0 = -1, p1 = -1;
--	int err, n, key, value;
--	char buf[] = "abc";
--
--	key = 0;
--	value = sizeof(buf) - 1;
--	err = xbpf_map_update_elem(parser_map, &key, &value, 0);
--	if (err)
--		return;
--
--	err = create_socket_pairs(family, sotype | SOCK_NONBLOCK, &c0, &c1,
--				  &p0, &p1);
--	if (err)
--		goto clean_parser_map;
--
--	err = add_to_sockmap(sock_map, p0, p1);
--	if (err)
--		goto close;
--
--	n = xsend(c1, buf, sizeof(buf), 0);
--	if (n == -1)
--		goto close;
--	if (n < sizeof(buf))
--		FAIL("incomplete write");
--
--	n = xrecv_nonblock(c0, buf, sizeof(buf), 0);
--	if (n != sizeof(buf) - 1)
--		FAIL("expect %zu, received %d", sizeof(buf) - 1, n);
--
--close:
--	xclose(c0);
--	xclose(p0);
--	xclose(c1);
--	xclose(p1);
--
--clean_parser_map:
--	key = 0;
--	value = 0;
--	xbpf_map_update_elem(parser_map, &key, &value, 0);
--}
--
--static void test_skb_redir_partial(struct test_sockmap_listen *skel,
--				   struct bpf_map *inner_map, int family,
--				   int sotype)
--{
--	int verdict = bpf_program__fd(skel->progs.prog_stream_verdict);
--	int parser = bpf_program__fd(skel->progs.prog_stream_parser);
--	int parser_map = bpf_map__fd(skel->maps.parser_map);
--	int sock_map = bpf_map__fd(inner_map);
--	int err;
--
--	err = xbpf_prog_attach(parser, sock_map, BPF_SK_SKB_STREAM_PARSER, 0);
--	if (err)
--		return;
--
--	err = xbpf_prog_attach(verdict, sock_map, BPF_SK_SKB_STREAM_VERDICT, 0);
--	if (err)
--		goto detach;
--
--	redir_partial(family, sotype, sock_map, parser_map);
--
--	xbpf_prog_detach2(verdict, sock_map, BPF_SK_SKB_STREAM_VERDICT);
--detach:
--	xbpf_prog_detach2(parser, sock_map, BPF_SK_SKB_STREAM_PARSER);
--}
--
- static void test_reuseport_select_listening(int family, int sotype,
- 					    int sock_map, int verd_map,
- 					    int reuseport_prog)
-@@ -1329,7 +1249,6 @@ static void test_redir(struct test_sockmap_listen *skel, struct bpf_map *map,
- 	} tests[] = {
- 		TEST(test_skb_redir_to_connected),
- 		TEST(test_skb_redir_to_listening),
--		TEST(test_skb_redir_partial),
- 		TEST(test_msg_redir_to_connected),
- 		TEST(test_msg_redir_to_connected_with_link),
- 		TEST(test_msg_redir_to_listening),
-diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_strp.c b/tools/testing/selftests/bpf/prog_tests/sockmap_strp.c
-deleted file mode 100644
-index 1d7231728eaf..000000000000
---- a/tools/testing/selftests/bpf/prog_tests/sockmap_strp.c
-+++ /dev/null
-@@ -1,485 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--#include <error.h>
--#include <netinet/tcp.h>
--#include <test_progs.h>
--#include "sockmap_helpers.h"
--#include "test_skmsg_load_helpers.skel.h"
--#include "test_sockmap_strp.skel.h"
--
--#define STRP_PKT_HEAD_LEN 4
--#define STRP_PKT_BODY_LEN 6
--#define STRP_PKT_FULL_LEN (STRP_PKT_HEAD_LEN + STRP_PKT_BODY_LEN)
--
--static const char packet[STRP_PKT_FULL_LEN] = "head+body\0";
--static const int test_packet_num = 100;
--
--/* Current implementation of tcp_bpf_recvmsg_parser() invokes data_ready
-- * with sk held if an skb exists in sk_receive_queue. Then for the
-- * data_ready implementation of strparser, it will delay the read
-- * operation if sk is held and EAGAIN is returned.
-- */
--static int sockmap_strp_consume_pre_data(int p)
--{
--	int recvd;
--	bool retried = false;
--	char rcv[10];
--
--retry:
--	errno = 0;
--	recvd = recv_timeout(p, rcv, sizeof(rcv), 0, 1);
--	if (recvd < 0 && errno == EAGAIN && retried == false) {
--		/* On the first call, EAGAIN will certainly be returned.
--		 * A 1-second wait is enough for the workqueue to finish.
--		 */
--		sleep(1);
--		retried = true;
--		goto retry;
--	}
--
--	if (!ASSERT_EQ(recvd, STRP_PKT_FULL_LEN, "recv error or truncated data") ||
--	    !ASSERT_OK(memcmp(packet, rcv, STRP_PKT_FULL_LEN),
--				"data mismatch"))
--		return -1;
--	return 0;
--}
--
--static struct test_sockmap_strp *sockmap_strp_init(int *out_map, bool pass,
--						   bool need_parser)
--{
--	struct test_sockmap_strp *strp = NULL;
--	int verdict, parser;
--	int err;
--
--	strp = test_sockmap_strp__open_and_load();
--	*out_map = bpf_map__fd(strp->maps.sock_map);
--
--	if (need_parser)
--		parser = bpf_program__fd(strp->progs.prog_skb_parser_partial);
--	else
--		parser = bpf_program__fd(strp->progs.prog_skb_parser);
--
--	if (pass)
--		verdict = bpf_program__fd(strp->progs.prog_skb_verdict_pass);
--	else
--		verdict = bpf_program__fd(strp->progs.prog_skb_verdict);
--
--	err = bpf_prog_attach(parser, *out_map, BPF_SK_SKB_STREAM_PARSER, 0);
--	if (!ASSERT_OK(err, "bpf_prog_attach stream parser"))
--		goto err;
--
--	err = bpf_prog_attach(verdict, *out_map, BPF_SK_SKB_STREAM_VERDICT, 0);
--	if (!ASSERT_OK(err, "bpf_prog_attach stream verdict"))
--		goto err;
--
--	return strp;
--err:
--	test_sockmap_strp__destroy(strp);
--	return NULL;
--}
--
--/* Dispatch packets to different socket by packet size:
-- *
-- *                      ------  ------
-- *                     | pkt4 || pkt1 |... > remote socket
-- *  ------ ------     / ------  ------
-- * | pkt8 | pkt7 |...
-- *  ------ ------     \ ------  ------
-- *                     | pkt3 || pkt2 |... > local socket
-- *                      ------  ------
-- */
--static void test_sockmap_strp_dispatch_pkt(int family, int sotype)
--{
--	int i, j, zero = 0, one = 1, recvd;
--	int err, map;
--	int c0 = -1, p0 = -1, c1 = -1, p1 = -1;
--	struct test_sockmap_strp *strp = NULL;
--	int test_cnt = 6;
--	char rcv[10];
--	struct {
--		char	data[7];
--		int	data_len;
--		int	send_cnt;
--		int	*receiver;
--	} send_dir[2] = {
--		/* data expected to deliver to local */
--		{"llllll", 6, 0, &p0},
--		/* data expected to deliver to remote */
--		{"rrrrr",  5, 0, &c1}
--	};
--
--	strp = sockmap_strp_init(&map, false, false);
--	if (!ASSERT_TRUE(strp, "sockmap_strp_init"))
--		return;
--
--	err = create_socket_pairs(family, sotype, &c0, &c1, &p0, &p1);
--	if (!ASSERT_OK(err, "create_socket_pairs()"))
--		goto out;
--
--	err = bpf_map_update_elem(map, &zero, &p0, BPF_NOEXIST);
--	if (!ASSERT_OK(err, "bpf_map_update_elem(p0)"))
--		goto out_close;
--
--	err = bpf_map_update_elem(map, &one, &p1, BPF_NOEXIST);
--	if (!ASSERT_OK(err, "bpf_map_update_elem(p1)"))
--		goto out_close;
--
--	err = setsockopt(c1, IPPROTO_TCP, TCP_NODELAY, &zero, sizeof(zero));
--	if (!ASSERT_OK(err, "setsockopt(TCP_NODELAY)"))
--		goto out_close;
--
--	/* deliver data with data size greater than 5 to local */
--	strp->data->verdict_max_size = 5;
--
--	for (i = 0; i < test_cnt; i++) {
--		int d = i % 2;
--
--		xsend(c0, send_dir[d].data, send_dir[d].data_len, 0);
--		send_dir[d].send_cnt++;
--	}
--
--	for (i = 0; i < 2; i++) {
--		for (j = 0; j < send_dir[i].send_cnt; j++) {
--			int expected = send_dir[i].data_len;
--
--			recvd = recv_timeout(*send_dir[i].receiver, rcv,
--					     expected, MSG_DONTWAIT,
--					     IO_TIMEOUT_SEC);
--			if (!ASSERT_EQ(recvd, expected, "recv_timeout()"))
--				goto out_close;
--			if (!ASSERT_OK(memcmp(send_dir[i].data, rcv, recvd),
--				       "data mismatch"))
--				goto out_close;
--		}
--	}
--out_close:
--	close(c0);
--	close(c1);
--	close(p0);
--	close(p1);
--out:
--	test_sockmap_strp__destroy(strp);
--}
--
--/* We have multiple packets in one skb
-- * ------------ ------------ ------------
-- * |  packet1  |   packet2  |  ...
-- * ------------ ------------ ------------
-- */
--static void test_sockmap_strp_multiple_pkt(int family, int sotype)
--{
--	int i, zero = 0;
--	int sent, recvd, total;
--	int err, map;
--	int c = -1, p = -1;
--	struct test_sockmap_strp *strp = NULL;
--	char *snd = NULL, *rcv = NULL;
--
--	strp = sockmap_strp_init(&map, true, true);
--	if (!ASSERT_TRUE(strp, "sockmap_strp_init"))
--		return;
--
--	err = create_pair(family, sotype, &c, &p);
--	if (err)
--		goto out;
--
--	err = bpf_map_update_elem(map, &zero, &p, BPF_NOEXIST);
--	if (!ASSERT_OK(err, "bpf_map_update_elem(zero, p)"))
--		goto out_close;
--
--	/* construct multiple packets in one buffer */
--	total = test_packet_num * STRP_PKT_FULL_LEN;
--	snd = malloc(total);
--	rcv = malloc(total + 1);
--	if (!ASSERT_TRUE(snd, "malloc(snd)") ||
--	    !ASSERT_TRUE(rcv, "malloc(rcv)"))
--		goto out_close;
--
--	for (i = 0; i < test_packet_num; i++) {
--		memcpy(snd + i * STRP_PKT_FULL_LEN,
--		       packet, STRP_PKT_FULL_LEN);
--	}
--
--	sent = xsend(c, snd, total, 0);
--	if (!ASSERT_EQ(sent, total, "xsend(c)"))
--		goto out_close;
--
--	/* try to recv one more byte to avoid truncation check */
--	recvd = recv_timeout(p, rcv, total + 1, MSG_DONTWAIT, IO_TIMEOUT_SEC);
--	if (!ASSERT_EQ(recvd, total, "recv(rcv)"))
--		goto out_close;
--
--	/* we sent TCP segment with multiple encapsulation
--	 * then check whether packets are handled correctly
--	 */
--	if (!ASSERT_OK(memcmp(snd, rcv, total), "data mismatch"))
--		goto out_close;
--
--out_close:
--	close(c);
--	close(p);
--	if (snd)
--		free(snd);
--	if (rcv)
--		free(rcv);
--out:
--	test_sockmap_strp__destroy(strp);
--}
--
--/* Test strparser with partial read */
--static void test_sockmap_strp_partial_read(int family, int sotype)
--{
--	int zero = 0, recvd, off;
--	int err, map;
--	int c = -1, p = -1;
--	struct test_sockmap_strp *strp = NULL;
--	char rcv[STRP_PKT_FULL_LEN + 1] = "0";
--
--	strp = sockmap_strp_init(&map, true, true);
--	if (!ASSERT_TRUE(strp, "sockmap_strp_init"))
--		return;
--
--	err = create_pair(family, sotype, &c, &p);
--	if (err)
--		goto out;
--
--	/* sk_data_ready of 'p' will be replaced by strparser handler */
--	err = bpf_map_update_elem(map, &zero, &p, BPF_NOEXIST);
--	if (!ASSERT_OK(err, "bpf_map_update_elem(zero, p)"))
--		goto out_close;
--
--	/* 1.1 send partial head, 1 byte header left */
--	off = STRP_PKT_HEAD_LEN - 1;
--	xsend(c, packet, off, 0);
--	recvd = recv_timeout(p, rcv, sizeof(rcv), MSG_DONTWAIT, 1);
--	if (!ASSERT_EQ(-1, recvd, "partial head sent, expected no data"))
--		goto out_close;
--
--	/* 1.2 send remaining head and body */
--	xsend(c, packet + off, STRP_PKT_FULL_LEN - off, 0);
--	recvd = recv_timeout(p, rcv, sizeof(rcv), MSG_DONTWAIT, IO_TIMEOUT_SEC);
--	if (!ASSERT_EQ(recvd, STRP_PKT_FULL_LEN, "expected full data"))
--		goto out_close;
--
--	/* 2.1 send partial head, 1 byte header left */
--	off = STRP_PKT_HEAD_LEN - 1;
--	xsend(c, packet, off, 0);
--
--	/* 2.2 send remaining head and partial body, 1 byte body left */
--	xsend(c, packet + off, STRP_PKT_FULL_LEN - off - 1, 0);
--	off = STRP_PKT_FULL_LEN - 1;
--	recvd = recv_timeout(p, rcv, sizeof(rcv), MSG_DONTWAIT, 1);
--	if (!ASSERT_EQ(-1, recvd, "partial body sent, expected no data"))
--		goto out_close;
--
--	/* 2.3 send remaining body */
--	xsend(c, packet + off, STRP_PKT_FULL_LEN - off, 0);
--	recvd = recv_timeout(p, rcv, sizeof(rcv), MSG_DONTWAIT, IO_TIMEOUT_SEC);
--	if (!ASSERT_EQ(recvd, STRP_PKT_FULL_LEN, "expected full data"))
--		goto out_close;
--
--out_close:
--	close(c);
--	close(p);
--
--out:
--	test_sockmap_strp__destroy(strp);
--}
--
--/* Test simple socket read/write with strparser + FIONREAD */
--static void test_sockmap_strp_pass(int family, int sotype, bool fionread)
--{
--	int zero = 0, pkt_size = STRP_PKT_FULL_LEN, sent, recvd, avail;
--	int err, map;
--	int c = -1, p = -1;
--	int test_cnt = 10, i;
--	struct test_sockmap_strp *strp = NULL;
--	char rcv[STRP_PKT_FULL_LEN + 1] = "0";
--
--	strp = sockmap_strp_init(&map, true, true);
--	if (!ASSERT_TRUE(strp, "sockmap_strp_init"))
--		return;
--
--	err = create_pair(family, sotype, &c, &p);
--	if (err)
--		goto out;
--
--	/* inject some data before bpf process, it should be read
--	 * correctly because we check sk_receive_queue in
--	 * tcp_bpf_recvmsg_parser().
--	 */
--	sent = xsend(c, packet, pkt_size, 0);
--	if (!ASSERT_EQ(sent, pkt_size, "xsend(pre-data)"))
--		goto out_close;
--
--	/* sk_data_ready of 'p' will be replaced by strparser handler */
--	err = bpf_map_update_elem(map, &zero, &p, BPF_NOEXIST);
--	if (!ASSERT_OK(err, "bpf_map_update_elem(p)"))
--		goto out_close;
--
--	/* consume previous data we injected */
--	if (sockmap_strp_consume_pre_data(p))
--		goto out_close;
--
--	/* Previously, we encountered issues such as deadlocks and
--	 * sequence errors that resulted in the inability to read
--	 * continuously. Therefore, we perform multiple iterations
--	 * of testing here.
--	 */
--	for (i = 0; i < test_cnt; i++) {
--		sent = xsend(c, packet, pkt_size, 0);
--		if (!ASSERT_EQ(sent, pkt_size, "xsend(c)"))
--			goto out_close;
--
--		recvd = recv_timeout(p, rcv, sizeof(rcv), MSG_DONTWAIT,
--				     IO_TIMEOUT_SEC);
--		if (!ASSERT_EQ(recvd, pkt_size, "recv_timeout(p)") ||
--		    !ASSERT_OK(memcmp(packet, rcv, pkt_size),
--				  "memcmp, data mismatch"))
--			goto out_close;
--	}
--
--	if (fionread) {
--		sent = xsend(c, packet, pkt_size, 0);
--		if (!ASSERT_EQ(sent, pkt_size, "second xsend(c)"))
--			goto out_close;
--
--		err = ioctl(p, FIONREAD, &avail);
--		if (!ASSERT_OK(err, "ioctl(FIONREAD) error") ||
--		    !ASSERT_EQ(avail, pkt_size, "ioctl(FIONREAD)"))
--			goto out_close;
--
--		recvd = recv_timeout(p, rcv, sizeof(rcv), MSG_DONTWAIT,
--				     IO_TIMEOUT_SEC);
--		if (!ASSERT_EQ(recvd, pkt_size, "second recv_timeout(p)") ||
--		    !ASSERT_OK(memcmp(packet, rcv, pkt_size),
--			      "second memcmp, data mismatch"))
--			goto out_close;
--	}
--
--out_close:
--	close(c);
--	close(p);
--
--out:
--	test_sockmap_strp__destroy(strp);
--}
--
--/* Test strparser with verdict mode */
--static void test_sockmap_strp_verdict(int family, int sotype)
--{
--	int zero = 0, one = 1, sent, recvd, off;
--	int err, map;
--	int c0 = -1, p0 = -1, c1 = -1, p1 = -1;
--	struct test_sockmap_strp *strp = NULL;
--	char rcv[STRP_PKT_FULL_LEN + 1] = "0";
--
--	strp = sockmap_strp_init(&map, false, true);
--	if (!ASSERT_TRUE(strp, "sockmap_strp_init"))
--		return;
--
--	/* We simulate a reverse proxy server.
--	 * When p0 receives data from c0, we forward it to c1.
--	 * From c1's perspective, it will consider this data
--	 * as being sent by p1.
--	 */
--	err = create_socket_pairs(family, sotype, &c0, &c1, &p0, &p1);
--	if (!ASSERT_OK(err, "create_socket_pairs()"))
--		goto out;
--
--	err = bpf_map_update_elem(map, &zero, &p0, BPF_NOEXIST);
--	if (!ASSERT_OK(err, "bpf_map_update_elem(p0)"))
--		goto out_close;
--
--	err = bpf_map_update_elem(map, &one, &p1, BPF_NOEXIST);
--	if (!ASSERT_OK(err, "bpf_map_update_elem(p1)"))
--		goto out_close;
--
--	sent = xsend(c0, packet, STRP_PKT_FULL_LEN, 0);
--	if (!ASSERT_EQ(sent, STRP_PKT_FULL_LEN, "xsend(c0)"))
--		goto out_close;
--
--	recvd = recv_timeout(c1, rcv, sizeof(rcv), MSG_DONTWAIT,
--			     IO_TIMEOUT_SEC);
--	if (!ASSERT_EQ(recvd, STRP_PKT_FULL_LEN, "recv_timeout(c1)") ||
--	    !ASSERT_OK(memcmp(packet, rcv, STRP_PKT_FULL_LEN),
--			  "received data does not match the sent data"))
--		goto out_close;
--
--	/* send again to ensure the stream is functioning correctly. */
--	sent = xsend(c0, packet, STRP_PKT_FULL_LEN, 0);
--	if (!ASSERT_EQ(sent, STRP_PKT_FULL_LEN, "second xsend(c0)"))
--		goto out_close;
--
--	/* partial read */
--	off = STRP_PKT_FULL_LEN / 2;
--	recvd = recv_timeout(c1, rcv, off, MSG_DONTWAIT,
--			     IO_TIMEOUT_SEC);
--	recvd += recv_timeout(c1, rcv + off, sizeof(rcv) - off, MSG_DONTWAIT,
--			      IO_TIMEOUT_SEC);
--
--	if (!ASSERT_EQ(recvd, STRP_PKT_FULL_LEN, "partial recv_timeout(c1)") ||
--	    !ASSERT_OK(memcmp(packet, rcv, STRP_PKT_FULL_LEN),
--			  "partial received data does not match the sent data"))
--		goto out_close;
--
--out_close:
--	close(c0);
--	close(c1);
--	close(p0);
--	close(p1);
--out:
--	test_sockmap_strp__destroy(strp);
--}
--
--static void test_sockmap_strp_parser_reject(void)
--{
--	struct test_sockmap_strp *strp = NULL;
--	int parser_mod, parser_ro, link;
--	int err, map;
--
--	strp = test_sockmap_strp__open_and_load();
--	if (!ASSERT_OK_PTR(strp, "test_sockmap_strp__open_and_load"))
--		return;
--
--	map = bpf_map__fd(strp->maps.sock_map);
--	parser_mod = bpf_program__fd(strp->progs.prog_skb_parser_resize);
--	parser_ro = bpf_program__fd(strp->progs.prog_skb_parser);
--
--	err = bpf_prog_attach(parser_mod, map, BPF_SK_SKB_STREAM_PARSER, 0);
--	ASSERT_ERR(err, "bpf_prog_attach parser_mod");
--
--	link = bpf_link_create(parser_ro, map, BPF_SK_SKB_STREAM_PARSER, NULL);
--	if (!ASSERT_GE(link, 0, "bpf_link_create parser_ro"))
--		goto out;
--
--	err = bpf_link_update(link, parser_mod, NULL);
--	ASSERT_ERR(err, "bpf_link_update parser_mod");
--out:
--	if (link >= 0)
--		close(link);
--	test_sockmap_strp__destroy(strp);
--}
--
--void test_sockmap_strp(void)
--{
--	if (test__start_subtest("sockmap strp tcp pass"))
--		test_sockmap_strp_pass(AF_INET, SOCK_STREAM, false);
--	if (test__start_subtest("sockmap strp tcp v6 pass"))
--		test_sockmap_strp_pass(AF_INET6, SOCK_STREAM, false);
--	if (test__start_subtest("sockmap strp tcp pass fionread"))
--		test_sockmap_strp_pass(AF_INET, SOCK_STREAM, true);
--	if (test__start_subtest("sockmap strp tcp v6 pass fionread"))
--		test_sockmap_strp_pass(AF_INET6, SOCK_STREAM, true);
--	if (test__start_subtest("sockmap strp tcp verdict"))
--		test_sockmap_strp_verdict(AF_INET, SOCK_STREAM);
--	if (test__start_subtest("sockmap strp tcp v6 verdict"))
--		test_sockmap_strp_verdict(AF_INET6, SOCK_STREAM);
--	if (test__start_subtest("sockmap strp tcp partial read"))
--		test_sockmap_strp_partial_read(AF_INET, SOCK_STREAM);
--	if (test__start_subtest("sockmap strp tcp multiple packets"))
--		test_sockmap_strp_multiple_pkt(AF_INET, SOCK_STREAM);
--	if (test__start_subtest("sockmap strp tcp dispatch"))
--		test_sockmap_strp_dispatch_pkt(AF_INET, SOCK_STREAM);
--	if (test__start_subtest("sockmap strp parser reject pkt mod"))
--		test_sockmap_strp_parser_reject();
--}
-diff --git a/tools/testing/selftests/bpf/progs/bench_sockmap_prog.c b/tools/testing/selftests/bpf/progs/bench_sockmap_prog.c
-index 079bf3794b3a..19a95501fb9a 100644
---- a/tools/testing/selftests/bpf/progs/bench_sockmap_prog.c
-+++ b/tools/testing/selftests/bpf/progs/bench_sockmap_prog.c
-@@ -6,7 +6,6 @@
- long process_byte = 0;
- int  verdict_dir = 0;
- int  dropped = 0;
--int  pkt_size = 0;
- struct {
- 	__uint(type, BPF_MAP_TYPE_SOCKMAP);
- 	__uint(max_entries, 20);
-@@ -21,12 +20,6 @@ struct {
- 	__type(value, int);
- } sock_map_tx SEC(".maps");
- 
--SEC("sk_skb/stream_parser")
--int prog_skb_parser(struct __sk_buff *skb)
--{
--	return pkt_size;
--}
--
- SEC("sk_skb/stream_verdict")
- int prog_skb_verdict(struct __sk_buff *skb)
- {
-diff --git a/tools/testing/selftests/bpf/progs/test_sockmap_strp.c b/tools/testing/selftests/bpf/progs/test_sockmap_strp.c
-deleted file mode 100644
-index fe88fa6d40bc..000000000000
---- a/tools/testing/selftests/bpf/progs/test_sockmap_strp.c
-+++ /dev/null
-@@ -1,60 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--#include <linux/bpf.h>
--#include <bpf/bpf_helpers.h>
--#include <bpf/bpf_endian.h>
--int verdict_max_size = 10000;
--struct {
--	__uint(type, BPF_MAP_TYPE_SOCKMAP);
--	__uint(max_entries, 20);
--	__type(key, int);
--	__type(value, int);
--} sock_map SEC(".maps");
--
--SEC("sk_skb/stream_verdict")
--int prog_skb_verdict(struct __sk_buff *skb)
--{
--	__u32 one = 1;
--
--	if (skb->len > verdict_max_size)
--		return SK_PASS;
--
--	return bpf_sk_redirect_map(skb, &sock_map, one, 0);
--}
--
--SEC("sk_skb/stream_verdict")
--int prog_skb_verdict_pass(struct __sk_buff *skb)
--{
--	return SK_PASS;
--}
--
--SEC("sk_skb/stream_parser")
--int prog_skb_parser(struct __sk_buff *skb)
--{
--	return skb->len;
--}
--
--SEC("sk_skb/stream_parser")
--int prog_skb_parser_partial(struct __sk_buff *skb)
--{
--	/* agreement with the test program on a 4-byte size header
--	 * and 6-byte body.
--	 */
--	if (skb->len < 4) {
--		/* need more header to determine full length */
--		return 0;
--	}
--	/* return full length decoded from header.
--	 * the return value may be larger than skb->len which
--	 * means framework must wait body coming.
--	 */
--	return 10;
--}
--
--SEC("sk_skb/stream_parser")
--int prog_skb_parser_resize(struct __sk_buff *skb)
--{
--	bpf_skb_change_tail(skb, skb->len, 0);
--	return skb->len;
--}
--
--char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/test_maps.c b/tools/testing/selftests/bpf/test_maps.c
-index 6a2641ee7897..27453b19a8fb 100644
---- a/tools/testing/selftests/bpf/test_maps.c
-+++ b/tools/testing/selftests/bpf/test_maps.c
-@@ -905,13 +905,6 @@ static void test_sockmap(unsigned int tasks, void *data)
- 		goto out_sockmap;
- 	}
- 
--	err = bpf_prog_attach(parse_prog, map_fd_rx,
--		      BPF_SK_SKB_STREAM_PARSER, 0);
--	if (err) {
--		printf("Failed stream parser bpf prog attach\n");
--		goto out_sockmap;
--	}
--
- 	err = bpf_prog_attach(verdict_prog, map_fd_rx,
- 			      BPF_SK_SKB_STREAM_VERDICT, 0);
- 	if (err) {
-@@ -1046,12 +1039,6 @@ static void test_sockmap(unsigned int tasks, void *data)
- 	}
- 
- 	/* Test having multiple maps open and set with programs on same fds */
--	err = bpf_prog_attach(parse_prog, fd,
--			      BPF_SK_SKB_STREAM_PARSER, 0);
--	if (err) {
--		printf("Failed fd bpf parse prog attach\n");
--		goto out_sockmap;
--	}
- 	err = bpf_prog_attach(verdict_prog, fd,
- 			      BPF_SK_SKB_STREAM_VERDICT, 0);
- 	if (err) {
-@@ -1112,12 +1099,6 @@ static void test_sockmap(unsigned int tasks, void *data)
- 		goto out_sockmap;
- 	}
- 
--	err = bpf_prog_detach2(parse_prog, map_fd_rx, BPF_SK_SKB_STREAM_PARSER);
--	if (err) {
--		printf("Failed parser prog detach\n");
--		goto out_sockmap;
--	}
--
- 	err = bpf_prog_detach2(verdict_prog, map_fd_rx, BPF_SK_SKB_STREAM_VERDICT);
- 	if (err) {
- 		printf("Failed parser prog detach\n");
-diff --git a/tools/testing/selftests/bpf/test_sockmap.c b/tools/testing/selftests/bpf/test_sockmap.c
-index aaf2050e8845..05cb6c1aa6ae 100644
---- a/tools/testing/selftests/bpf/test_sockmap.c
-+++ b/tools/testing/selftests/bpf/test_sockmap.c
-@@ -950,16 +950,6 @@ static int run_options(struct sockmap_options *options, int cg_fd,  int test)
- 		goto run;
- 
- 	/* Attach programs to sockmap */
--	if (!txmsg_omit_skb_parser) {
--		links[0] = bpf_program__attach_sockmap(progs[0], map_fd[0]);
--		if (!links[0]) {
--			fprintf(stderr,
--				"ERROR: bpf_program__attach_sockmap (sockmap %i->%i): (%s)\n",
--				bpf_program__fd(progs[0]), map_fd[0], strerror(errno));
--			return -1;
--		}
--	}
--
- 	links[1] = bpf_program__attach_sockmap(progs[1], map_fd[0]);
- 	if (!links[1]) {
- 		fprintf(stderr, "ERROR: bpf_program__attach_sockmap (sockmap): (%s)\n",
-@@ -1695,27 +1685,6 @@ static void test_txmsg_cork(int cgrp, struct sockmap_options *opt)
- 	test_send(opt, cgrp);
- }
- 
--static void test_txmsg_ingress_parser(int cgrp, struct sockmap_options *opt)
--{
--	txmsg_pass = 1;
--	skb_use_parser = 512;
--	opt->iov_length = 256;
--	opt->iov_count = 1;
--	opt->rate = 2;
--	test_exec(cgrp, opt);
--}
--
--static void test_txmsg_ingress_parser2(int cgrp, struct sockmap_options *opt)
--{
--	skb_use_parser = 10;
--	opt->iov_length = 20;
--	opt->iov_count = 1;
--	opt->rate = 1;
--	opt->check_recved_len = true;
--	test_exec(cgrp, opt);
--	opt->check_recved_len = false;
--}
--
- char *map_names[] = {
- 	"sock_map",
- 	"sock_map_txmsg",
-@@ -1781,8 +1750,6 @@ struct _test test[] = {
- 	{"txmsg test pull-data", test_txmsg_pull},
- 	{"txmsg test pop-data", test_txmsg_pop},
- 	{"txmsg test push/pop data", test_txmsg_push_pop},
--	{"txmsg test ingress parser", test_txmsg_ingress_parser},
--	{"txmsg test ingress parser2", test_txmsg_ingress_parser2},
- };
- 
- static int check_whitelist(struct _test *t, struct sockmap_options *opt)
--- 
-2.43.0
 
