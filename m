@@ -1,78 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761998;
-	b=wr00R+GL7A1hE9O9okrxtz1sMDJnHHtrI/+amsFfAboqB3LyCo3+No20pJSed5mhuk+D
-	 MjWRKiKApv3D0nPbM3inlI161LpvbRz1IRG6eXKQBnTifQ66HVtTOWwiWeYOiRx6ytGPD
-	 vx2INKN4gDiadEkAA6SygS5P/6Ha7jlMuh8Lo+rTqMWwA0i+Xk/SZo812WnBio7q3q6z6
-	 Jmd6cm9T9PKMRZt12dMdCjzPDgZl0uLrQFINrPKFQrjpHhI1F/VA6DjkrE1PsVP/QELTB
-	 lfPpw6Fq42crlfWkjSbnG5EMqJ/i9hUsZ8TaZkJtMcx+jiwnAxwXoI6IZ3dRtyVilwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761998;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=;
-	b=NSuvz7KJkuXhM9sOAhSbjQawms0CThwrpuakxUievTemWFzJyVwA558x6aIg0MnX3qxp
-	 IfPJzMK9dcbX/K15AI0uW+21Q8xznYeXuz09vruST/hMbziaismA8wqINE/bpWtNN5c21
-	 ZrdxYx73B+HTf0HS1jhPZQnB6kCaDCDSUJ2sLl6A67kbzJffRTO3F+9D8ZkMAuetq8IpC
-	 4eSL7qSG2AP6F+rtgdKYy0r0igphiK2qMpj2ffENdODPcHyc3zo1ESOFYZPyim/hdoKsu
-	 D47enhlRi2YJLQMxPCrm8kea0wib0OowoTAgTzIPpXt77WQvEx9gLRmQ38GVNqn42/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnJKa9wt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340D4606A333;
-	Tue,  8 Dec 2026 20:33:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnJKa9wt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796761998;
-	b=eFFVPBtreyPm3RQRxjMkgLj5BoA/LrV/gUGeNtsOzKFuIX7lluvNQPrCXbTMiXrIR0Dm
-	 Dp6Hy90AW0LHy3H49eO1TJDs0cqF3kxulpji0AucFc1kPwWokGmSDHVa3gC+JtH/kW24a
-	 1AMXR9LcL/1T2foLAn1DDvnFsAeIKz+tsXxsouWTxAaIp70rrmB4ZHSbuybfSyAG/GH5u
-	 3hDBfKEC6XlFD2NiFggCvEqxv/dunV54wJTi5KG+z6Dl+pfyr3P6QiSJBLYzkcEzcOBPd
-	 XmL7tVEASCpBOe7kIEHfEZmpGTPqEjFhQNjqW4HEWGE2hVaLA3DtsRn0QE53IMOg/wQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796761998;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=;
-	b=Ls7350Cq4PO7u2CwPQHuo7homHkk7vbU/6VPO1967Bpr6X8tJI54YI1JwWjQP0H6s5Lj
-	 951qiUx/gPoQoWvluCRPMqUnJ6apgvlQWDTYIRBFJzF9+IHPcbGu2gIOR8PyLTDpsH9tq
-	 6mDK+wPrCWkwrm2XkKY3KQKNiUcbFLiuu5mRlU4zVblyXT8zQb1T52Gybdr/q3GX5/IS9
-	 UiRTQK2m2sHHg+qx5DW13bX0GWV3M8M+v9ZIr5rbCZajKTyxi8vzmFDodwhMiHJGPlNWd
-	 wlWyZOfyCSAjle9VNdL8bzDGnCL8XdtfZEJAZactpW633liZgSk2rIcs+ZtdHcHbtcw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796762079;
+	b=Mn5KJL9xivzzUWd5KqQ1G+zETaoC8EsiYSwz1i0fRVUqiO4RcKlWgptO1YaicbjKYHP1
+	 VydFGQ8TJYxwv0AZfLXn/3f0rwX09c2MtE4EGnaD3OcFFscbuoTMqjSKhkXbzWuM3bCQW
+	 +pQn9BPJkh3jE8FYgUraOaEM244KGPm/KjKy+snqkKXGs9pkERWQ1nZ4vk2V0AKZmpisQ
+	 BUjZX8z6e4/3Fz4JLFNB6Gu96BVScaRQl5LI1fx11i8D4N4mtL+qynu9OoeQTUbGXvyOq
+	 a339vD7tr5Fw2L0ZI1eNqgggrXzE+df97pcdu13OZ9lsda7mb8CAiD0cQ5Q46Vdbdfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762079;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=9HePELAi9T+bf4HbU4d83MrCAhnvPjgMtL1r+JEmhzM=;
+	b=c+pzyjxp5bMkM0AOhyYXntXY/QzluUsyIEDR/EAbWQG/ZoDkibM9eokxrB6WSIRh5+JG
+	 evamTNN8e2ympj4+UxTXmbuFnetbZ+d7rDeK94PkAsWIlrVYyheAI3Fdoq3XtYT/cD466
+	 g4F7g4vybFli0R0cPZMZmnltePy66bSRzjWrYGw8nZqchF8pfoSLN08sl6ay7g4YQ+Mjp
+	 0td1LCNUYCU8q10T4x4yFS6DjY1UFoxr+Oj0ZYIOdtg/rDZ4eyNFDOfWPe6UWNAWIffa0
+	 4NQYqLVsJTk1VcHZOhotvJhZDH5ufDclvO9k9H7cqzUHXpcsv1Q5lKMl6n4CRvP/M8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IhFKXPVf;
+	arc=none smtp.remote-ip=209.85.221.169
+Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 45F081F00A04;
-	Tue,  8 Dec 2026 20:33:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761998;
-	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RnJKa9wtdOzrC1/42o+0MPAhDqOug5ni9b8yG+6zBX+x/4RhdDqUDP+HlyQFKFzWE
-	 nfbDGbAgxUCj3RrfvQpY84INHkIremodx5/Wl3LzlBrMzTS/cyXKXb95GkOPTHab0q
-	 fI8/cOxt/IB2Ku4BvG5Ijce06Gwg3l2tD/yGILlnKlkBGUN4sx1UGcxjgMhf9H6qrJ
-	 7xj8B8sIl4GUfJtkYoelwtqwSnmbEIz3Uue1OqUWzcaUOHjgGf3/4MFV0aRl0g+nE7
-	 IFzJxFJyHUiW0pTxNWm/MPpHXu014M8Te9cTEsoSI7icVxyCYxGXgti5Orom6WZrfL
-	 7ZhoGzJEsXdIg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B8A3451554;
-	Tue,  8 Dec 2026 20:33:16 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 20:33:14 +0000
-Subject: [PATCH RFC] soc: mediatek: add MT7620 SoC information
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A98D606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A98D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IhFKXPVf
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f02042fd22so147390e0c.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:34:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796762077; x=1797366877; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9HePELAi9T+bf4HbU4d83MrCAhnvPjgMtL1r+JEmhzM=;
+        b=IhFKXPVfpprHbjDLuO9QKpmmFQufkJ93APfFdGKrIGrxuWZOYuvKaR/fdsbA5Ib5fr
+         w57opLEqbsHJlLqh8UrXhWaZSNrK9aNr3iwLF5SGAjrFVyUsdP10AV/v68FA6ZRFHbyB
+         k/2av0nuopt7774JCXNtV8OpvQU6cSPdBaQHc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796762077; x=1797366877;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=9HePELAi9T+bf4HbU4d83MrCAhnvPjgMtL1r+JEmhzM=;
+        b=1N83h0hKqpixpPBXlAlKhdI19T/Z55r+9XAVyVmMhRn5SaSCjmh3B5zEYTrpc1wkYl
+         eSKtexBdOojReOw0Ew2seBRta7Ktz5cCXBcNBWHC70y/P0cY3JQNUvJnUzqjzsnKOZ3A
+         Cq3GlrpHufe+ZEvLrwQ/tKe/cxeR1G9mIoAjeqKNA5gcSKFaz7X356I+ICIQcm4oicUB
+         KS4/Er4M9V16+gc2wjOpNSqADl75sH8KADO3/f9oBZ/eveTaXg5OvGXwaQwPNDC0VsTp
+         PnRbO/YwLQ2a3NtA+Kqsh/p0whqL4TAiPcZalwoSITE5062iUN/jMoOdt18fRNzwkNTU
+         mSOw==
+X-Forwarded-Encrypted: i=1; AL+hErFpPGUUB8Q3A9st3Xjsp6oMD6ebCO+ignYsyX95jSQ2adMp7S0qcWDMPRlMSC1BrumlqVljlkx3/gptqJs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDKr5LGCga+Vm888BaW9UVhXAfWFpwF7txQ2h4JR+uAA2CjM38
+	oJxPJwkOO+09w/m3vi3zPWa97zJEolm3TKNQKljKzb7PZFoTzAy0RuJE9RyX3ayh0g==
+X-Gm-Gg: AZFdTZe7WQuDKi9NxB/wQBfHB2jySwpNg5yrBVWJ1wDM4auhTGZZR4sn6B7C/KL+KBB
+	Hx7aeKcfei3LdWcsEAb3A/27CPckdNCl/fWOCCS83FKeB4vkj3I5wOBDHvusx4GXCX115Ka5OM5
+	AQoqxYCoTd/YeDAPMNZ7V0hix0aKewbGg/WeKJq23Ku3gS0R+DmR2qrRL2vyDS6vGhWSboMBgzA
+	MnzFSco06+B1GRiOEml9SPqn4bt0COZ0ayR2a/pXJB+/BeD06Z+TL8cQmaZSvy1C4E9zftgvGvH
+	1xzB4ddx9jfjr/7AEta3n2S/qnzM9Rk3wkN3jY7FKHUUxCvju6z3oBqiaiisHhf+FEeDpmTgK3Q
+	2L4AUUprSvqTuLQxQ1uD8Et9IN0GDiYo7sn+95xcm4xxq5d5d9fkojkZFO7+J+4e82Js4fb+n7e
+	S8eJi6SR1CtF9QspGnrA5AlVHKaF8mLR3mUiICljCGPGNzBzTRONQT1i7vzxcby09SiWehdUbAl
+	oqlsNJahloO6GF/su9r1wJ3gKyt48+3PQ97L9xnVHZmpU15MJ+/zPFdRaaCpJlsX7064G+mL5Cd
+	ORuFdOVfDmzOKeBQDVnShM4DDgEEb+G/bxxmohcWkhJAHeDY4YN+nKIt8FR8jRcCVyYMPE5I38n
+	kpHuc335NAFwJZ5nik0Q=
+X-Received: by 2002:a05:6122:1806:b0:5ee:13ad:6c8e with SMTP id 71dfb90a1353d-5f0532fbfc2mr199723e0c.17.1796762077286;
+        Tue, 08 Dec 2026 12:34:37 -0800 (PST)
+Received: from ripwilburliny3.c.googlers.com (237.250.145.34.bc.googleusercontent.com. [34.145.250.237])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f053047748sm127395e0c.9.2026.12.08.12.34.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 12:34:36 -0800 (PST)
+From: Steven 'Steve' Kendall <skend@chromium.org>
+Date: Tue, 08 Dec 2026 20:34:14 +0000
+Subject: [PATCH v2] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI
+ class on Gauteng W3S
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,256 +90,227 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-socinfo-rfc-20261208-v1-1-e33dc826f895@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2OQQrCMBBFr1Jm7WA6YK1uBQ/gVlykycREMClJr
- ELp3W1a6PL/+bw3IySOjhOcqxEiDy654OdQ7ypQVvono9NzBhLU1CRafOdjQwJTUM6bgNEo3G7
- 6II2QRK0+McyEPrJxv4V+h9v1Ao+1TJ/uxSoXbpl1MjF2UXplS7Ua9pwtR895UQyE5Tv+bjKYp
- j+shcgrvQAAAA==
-X-Change-ID: 20261208-mt7620-socinfo-rfc-20261208-d5af0a228d9e
-To: John Crispin <john@phrozen.org>, 
- Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>, Lee Jones <lee@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761996; l=7574;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=kyUizjP1ofq00LEzoXhR3WzJ+0MwP94LSQrpwmy6YEM=;
- b=/fljnRpAX1y4J70IKXjBmwYcV64KqBBWA2toIUfitMmIL6VcULXGOBB80IOYBapWQdRD8otH3
- 7stvuPFcg+fD7uhF0IDW4qtAovG+epUCHOLcXcAe5LAB7EN74LzJiRd
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-gauteng-audio-class-set-v2-1-fb62213aa5f1@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAMVpGGsC/4WNQQ6CMBBFr0K6dgxTtYor72FY1HaAMUpNpyUaw
+ t0FPIDLl7z//qiEIpOoczGqSAMLh34GvSmU62zfErCfWelSG0SsoLU5Ud+CzZ4DuIcVAaEE+mC
+ ao6mcxd1ezetXpIbfa/la/1jy7U4uLbnF6FhSiJ/1esDF+/8yICDQCb1pvNGl9RfXxfDk/NyG2
+ Kp6mqYvX6Zc49MAAAA=
+X-Change-ID: 20261119-gauteng-audio-class-set-256f769ca134
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, 
+ Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Mark Brown <broonie@kernel.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ sound-open-firmware@alsa-project.org, linux-pci@vger.kernel.org, 
+ Steven 'Steve' Kendall <skend@chromium.org>
+X-Mailer: b4 0.15.2
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Gauteng Education Dept MODEL-W3S laptops advertise PCI class 0x040300
+(HD Audio, no DSP) on the Intel Apollo Lake audio controller
+([8086:5a98]) even though the board uses an I2S ES8336 codec with no
+analog HDA codec and the firmware otherwise sets up the DSP.
+Consequently both snd_intel_dsp_driver_probe() and SOF's
+hda_dsp_probe_early() reject the device for DSP use and fall back to
+the legacy HDA driver.
 
-MT7620 peripheral drivers need the package (MT7620A in BGA, MT7620N in
-DRQFN) and the silicon revision to select hardware settings: the
-embedded PHYs are tuned per package, and the frame engine supports TX
-offloads only from ECO 5 on. Having each driver read the system
-controller through its own phandle is not a good abstraction.
+Add a shared snd_intel_dsp_check_pci_class() helper in
+intel-dsp-config that treats PCI class 0x040300 as 0x040100 on
+Gauteng W3S Apollo Lake systems without modifying pci->class, and use
+it from both snd_intel_dsp_driver_probe() and hda_dsp_probe_early()
+so SOF can claim the device. This fixes internal speaker and
+headphone audio output but not jack detection.
 
-Register that identity on the SoC bus from drivers/soc/mediatek, keeping
-the "Ralink" family and the mt7620a/mt7620n IDs the architecture code
-already reports, and expose the revision as decimal "version.eco" for
-soc_device_match() users.
+This patch and its initial changelog were generated by Google
+Gemini during an interactive debugging session given
+dmesg, lspci, DMI, and ACPI DSDT dumps from Gauteng W3S and MODEL-W3S
+laptops to diagnose why SOF failed to bind. This change was tested
+on physical MODEL-W3S hardware.
 
-The clock and reset driver owns the system controller platform device,
-so this is a built-in initcall that shares the existing syscon regmap
-instead of a competing platform driver. It runs at subsys level so the
-information is there before device drivers probe.
-
-Select the provider with SOC_MT7620 and skip the architecture's own
-registration for MT7620A/N only; MT7628/MT7688 keep it. Document the
-revision format and add the file to the Ralink entry in MAINTAINERS.
-
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-The MT7620 embedded PHY driver uses soc_device_match() to select
-package-specific tuning. The Ethernet driver and switch RFCs can be
-reviewed separately. The link below identifies the tested provider
-on top of the Ethernet RFC v2.
-
-On a WE826-T2 the SoC bus reported soc_id mt7620a and revision 2.6.
-The architecture also identified MT7620A version 2 ECO 6.
-
-OpenAI Codex assisted with the driver integration and verification.
-
-Link: https://github.com/dormancygrace/net-next/commit/0a85062dcca731a2dbf5ce2e5e8452cce152f3ae
+Signed-off-by: Steven 'Steve' Kendall <skend@chromium.org>
 ---
- Documentation/ABI/testing/sysfs-devices-soc |  3 ++
- MAINTAINERS                                 |  1 +
- arch/mips/ralink/Kconfig                    |  1 +
- arch/mips/ralink/mt7620.c                   |  4 ++
- drivers/soc/mediatek/Kconfig                | 11 ++++
- drivers/soc/mediatek/Makefile               |  1 +
- drivers/soc/mediatek/mt7620-socinfo.c       | 79 +++++++++++++++++++++++++++++
- 7 files changed, 100 insertions(+)
+Changes in v2:
+- Move the DMI quirk out of drivers/pci/quirks.c into
+  sound/hda/core/intel-dsp-config.c. 
+- Link to v1: https://patch.msgid.link/20261119-gauteng-audio-class-set-v1-1-e81d6fd620ad@chromium.org
+---
+ include/sound/intel-dsp-config.h  |  9 ++++++
+ sound/hda/core/intel-dsp-config.c | 68 +++++++++++++++++++++++++++++++++------
+ sound/soc/sof/intel/hda.c         | 15 ++++-----
+ 3 files changed, 74 insertions(+), 18 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-devices-soc b/Documentation/ABI/testing/sysfs-devices-soc
-index cb6776a4afe0..a527eba73506 100644
---- a/Documentation/ABI/testing/sysfs-devices-soc
-+++ b/Documentation/ABI/testing/sysfs-devices-soc
-@@ -77,6 +77,9 @@ Description:
- 		Read-only attribute supported by most SoCs. Contains the SoC's
- 		manufacturing revision number.
+diff --git a/include/sound/intel-dsp-config.h b/include/sound/intel-dsp-config.h
+index 34c975910574..ec584227fd98 100644
+--- a/include/sound/intel-dsp-config.h
++++ b/include/sound/intel-dsp-config.h
+@@ -8,6 +8,8 @@
+ #ifndef __INTEL_DSP_CONFIG_H__
+ #define __INTEL_DSP_CONFIG_H__
  
-+		On MediaTek MT7620, the format is "version.eco", with both
-+		fields in decimal (for example, "2.6" for version 2, ECO 6).
++#include <linux/pci_ids.h>
 +
- What:		/sys/devices/socX/process
- Date:		January 2012
- contact:	Lee Jones <lee@kernel.org>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bfa5a7248973..b6331b007ae7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23415,6 +23415,7 @@ M:	Sergio Paracuellos <sergio.paracuellos@gmail.com>
- L:	linux-mips@vger.kernel.org
- S:	Maintained
- F:	arch/mips/ralink
-+F:	drivers/soc/mediatek/mt7620-socinfo.c
+ struct pci_dev;
  
- RALINK MT7621 MIPS ARCHITECTURE
- M:	Chester A. Unal <chester.a.unal@arinc9.com>
-diff --git a/arch/mips/ralink/Kconfig b/arch/mips/ralink/Kconfig
-index 910d059ec70b..8d7b3d40d3c1 100644
---- a/arch/mips/ralink/Kconfig
-+++ b/arch/mips/ralink/Kconfig
-@@ -37,6 +37,7 @@ choice
- 		bool "MT7620/8"
- 		select CPU_MIPSR2_IRQ_VI
- 		select HAVE_PCI
-+		select MT7620_SOCINFO
- 		select SOC_BUS
+ enum {
+@@ -21,11 +23,18 @@ enum {
  
- 	config SOC_MT7621
-diff --git a/arch/mips/ralink/mt7620.c b/arch/mips/ralink/mt7620.c
-index c5f1ebce006f..9fe987dec4c8 100644
---- a/arch/mips/ralink/mt7620.c
-+++ b/arch/mips/ralink/mt7620.c
-@@ -198,6 +198,10 @@ static int __init mt7620_soc_dev_init(void)
- 	struct soc_device *soc_dev;
- 	struct soc_device_attribute *soc_dev_attr;
+ #if IS_ENABLED(CONFIG_SND_INTEL_DSP_CONFIG)
  
-+	/* MT7620A/N identification is registered by mt7620-socinfo. */
-+	if (!is_mt76x8())
-+		return 0;
-+
- 	soc_dev_attr = kzalloc_obj(*soc_dev_attr);
- 	if (!soc_dev_attr)
- 		return -ENOMEM;
-diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
-index d7293977f06e..699c6127d5da 100644
---- a/drivers/soc/mediatek/Kconfig
-+++ b/drivers/soc/mediatek/Kconfig
-@@ -2,6 +2,17 @@
- #
- # MediaTek SoC drivers
- #
-+config MT7620_SOCINFO
-+	bool "MediaTek MT7620 SoC information" if COMPILE_TEST
-+	depends on OF && HAS_IOMEM
-+	select MFD_SYSCON
-+	select SOC_BUS
-+	help
-+	  Register the MT7620 model and silicon revision on the SoC bus.
-+	  Drivers can use soc_device_match() to select package-specific
-+	  settings and revision-dependent features. This is built in so
-+	  the information is available before device drivers are probed.
-+
- menu "MediaTek SoC drivers"
- 	depends on ARCH_MEDIATEK || COMPILE_TEST
++int snd_intel_dsp_check_pci_class(struct pci_dev *pci);
+ int snd_intel_dsp_driver_probe(struct pci_dev *pci);
+ int snd_intel_acpi_dsp_driver_probe(struct device *dev, const u8 acpi_hid[ACPI_ID_LEN]);
  
-diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
-index 0665573e3c4b..e7aed673d88f 100644
---- a/drivers/soc/mediatek/Makefile
-+++ b/drivers/soc/mediatek/Makefile
-@@ -8,4 +8,5 @@ obj-$(CONFIG_MTK_REGULATOR_COUPLER) += mtk-regulator-coupler.o
- obj-$(CONFIG_MTK_MMSYS) += mtk-mmsys.o
- obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
- obj-$(CONFIG_MTK_SVS) += mtk-svs.o
-+obj-$(CONFIG_MT7620_SOCINFO) += mt7620-socinfo.o
- obj-$(CONFIG_MTK_SOCINFO) += mtk-socinfo.o
-diff --git a/drivers/soc/mediatek/mt7620-socinfo.c b/drivers/soc/mediatek/mt7620-socinfo.c
-new file mode 100644
-index 000000000000..5b32273ba8c0
---- /dev/null
-+++ b/drivers/soc/mediatek/mt7620-socinfo.c
-@@ -0,0 +1,79 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* MediaTek MT7620 SoC identification. */
-+
-+#define pr_fmt(fmt) "mt7620-socinfo: " fmt
-+
-+#include <linux/bitfield.h>
-+#include <linux/init.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
-+#include <linux/printk.h>
-+#include <linux/regmap.h>
-+#include <linux/slab.h>
-+#include <linux/sys_soc.h>
-+
-+#define MT7620_CHIP_REV		0x0c
-+#define MT7620_CHIP_REV_PKG	BIT(16)
-+#define MT7620_CHIP_REV_VER	GENMASK(11, 8)
-+#define MT7620_CHIP_REV_ECO	GENMASK(3, 0)
-+
-+static int __init mt7620_socinfo_init(void)
+ #else
+ 
++static inline int snd_intel_dsp_check_pci_class(struct pci_dev *pci)
 +{
-+	struct soc_device_attribute *attr;
-+	struct soc_device *soc_dev;
-+	struct device_node *np;
-+	struct regmap *sysc;
-+	u32 rev;
-+	int ret;
-+
-+	np = of_find_compatible_node(NULL, NULL, "ralink,mt7620-sysc");
-+	if (!np)
-+		return 0;
-+
-+	/* The clock/reset driver owns the syscon platform device. */
-+	sysc = syscon_node_to_regmap(np);
-+	of_node_put(np);
-+	if (IS_ERR(sysc)) {
-+		ret = PTR_ERR(sysc);
-+		goto err;
-+	}
-+
-+	ret = regmap_read(sysc, MT7620_CHIP_REV, &rev);
-+	if (ret)
-+		goto err;
-+
-+	attr = kzalloc_obj(*attr);
-+	if (!attr) {
-+		ret = -ENOMEM;
-+		goto err;
-+	}
-+
-+	attr->family = "Ralink";
-+	attr->soc_id = rev & MT7620_CHIP_REV_PKG ? "mt7620a" : "mt7620n";
-+	/* Decimal silicon version and ECO, as in the early boot banner. */
-+	attr->revision = kasprintf(GFP_KERNEL, "%lu.%lu",
-+				   FIELD_GET(MT7620_CHIP_REV_VER, rev),
-+				   FIELD_GET(MT7620_CHIP_REV_ECO, rev));
-+	if (!attr->revision) {
-+		ret = -ENOMEM;
-+		goto free_attr;
-+	}
-+
-+	soc_dev = soc_device_register(attr);
-+	if (IS_ERR(soc_dev)) {
-+		ret = PTR_ERR(soc_dev);
-+		kfree(attr->revision);
-+		goto free_attr;
-+	}
-+
-+	return 0;
-+
-+free_attr:
-+	kfree(attr);
-+err:
-+	pr_err("failed to register SoC information: %d\n", ret);
-+	return ret;
++	/* Assume DSP is present when CONFIG_SND_INTEL_DSP_CONFIG is disabled */
++	return PCI_CLASS_MULTIMEDIA_AUDIO << 8;
 +}
 +
-+/* Supply identity before device_initcall consumers, including built-in PHYs. */
-+subsys_initcall(mt7620_socinfo_init);
+ static inline int snd_intel_dsp_driver_probe(struct pci_dev *pci)
+ {
+ 	return SND_INTEL_DSP_DRIVER_ANY;
+diff --git a/sound/hda/core/intel-dsp-config.c b/sound/hda/core/intel-dsp-config.c
+index f0a44fd111f3..d11fa89c5553 100644
+--- a/sound/hda/core/intel-dsp-config.c
++++ b/sound/hda/core/intel-dsp-config.c
+@@ -678,9 +678,63 @@ static int snd_intel_dsp_check_soundwire(struct pci_dev *pci)
+ }
+ #endif
+ 
++/*
++ * Gauteng Education Dept MODEL-W3S laptops report PCI class 0x040300
++ * (HD Audio, no DSP) on the Apollo Lake audio controller ([8086:5a98])
++ * even though the Audio DSP (BAR 4), NHLT ACPI table, and I2S ESSX8336
++ * codec are enabled and no analog HDA codec is present.
++ */
++static const struct dmi_system_id dsp_pci_class_quirk_table[] = {
++	{
++		.ident = "Gauteng Education Dept W3S",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Gauteng Education Dept"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "W3S"),
++		}
++	},
++	{}
++};
++
++/**
++ * snd_intel_dsp_check_pci_class - Check PCI class for Intel Audio DSP presence
++ * @pci: PCI device
++ *
++ * Return: effective PCI class (0x040100 or 0x040380) if DSP is present,
++ * -ENODEV if PCI class indicates legacy HDA only (0x040300), or
++ * -EINVAL for an unrecognized PCI class.
++ */
++int snd_intel_dsp_check_pci_class(struct pci_dev *pci)
++{
++	u32 class = pci->class;
++
++	if (pci->vendor == PCI_VENDOR_ID_INTEL &&
++	    pci->device == PCI_DEVICE_ID_INTEL_HDA_APL &&
++	    class == 0x040300 &&
++	    dmi_check_system(dsp_pci_class_quirk_table)) {
++		dev_info_once(&pci->dev, FW_BUG "Overriding PCI class 0x040300 -> 0x040100\n");
++		class = 0x040100;
++	}
++
++	/*
++	 * detect DSP by checking class/subclass/prog-id information
++	 * class=04 subclass 03 prog-if 00: no DSP, use legacy driver
++	 * class=04 subclass 01 prog-if 00: DSP is present
++	 *  (and may be required e.g. for DMIC or SSP support)
++	 * class=04 subclass 03 prog-if 80: use DSP or legacy mode
++	 */
++	if (class == 0x040300)
++		return -ENODEV;
++	if (class != 0x040100 && class != 0x040380)
++		return -EINVAL;
++
++	return class;
++}
++EXPORT_SYMBOL_GPL(snd_intel_dsp_check_pci_class);
++
+ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
+ {
+ 	const struct config_entry *cfg;
++	int ret;
+ 
+ 	/* Intel vendor only */
+ 	if (pci->vendor != PCI_VENDOR_ID_INTEL)
+@@ -703,21 +757,15 @@ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
+ 	if (dsp_driver > 0 && dsp_driver <= SND_INTEL_DSP_DRIVER_LAST)
+ 		return dsp_driver;
+ 
+-	/*
+-	 * detect DSP by checking class/subclass/prog-id information
+-	 * class=04 subclass 03 prog-if 00: no DSP, use legacy driver
+-	 * class=04 subclass 01 prog-if 00: DSP is present
+-	 *  (and may be required e.g. for DMIC or SSP support)
+-	 * class=04 subclass 03 prog-if 80: use DSP or legacy mode
+-	 */
+-	if (pci->class == 0x040300)
++	ret = snd_intel_dsp_check_pci_class(pci);
++	if (ret == -ENODEV)
+ 		return SND_INTEL_DSP_DRIVER_LEGACY;
+-	if (pci->class != 0x040100 && pci->class != 0x040380) {
++	if (ret < 0) {
+ 		dev_err(&pci->dev, "Unknown PCI class/subclass/prog-if information (0x%06x) found, selecting HDAudio legacy driver\n", pci->class);
+ 		return SND_INTEL_DSP_DRIVER_LEGACY;
+ 	}
+ 
+-	dev_dbg(&pci->dev, "DSP detected with PCI class/subclass/prog-if info 0x%06x\n", pci->class);
++	dev_dbg(&pci->dev, "DSP detected with PCI class/subclass/prog-if info 0x%06x\n", ret);
+ 
+ 	/* find the configuration for the specific device */
+ 	cfg = snd_intel_dsp_find_config(pci, config_table, ARRAY_SIZE(config_table));
+diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
+index 9fc95806697e..42309d632f89 100644
+--- a/sound/soc/sof/intel/hda.c
++++ b/sound/soc/sof/intel/hda.c
+@@ -760,22 +760,21 @@ int hda_dsp_probe_early(struct snd_sof_dev *sdev)
+ 
+ 	if (!sdev->dspless_mode_selected) {
+ 		/*
+-		 * detect DSP by checking class/subclass/prog-id information
+-		 * class=04 subclass 03 prog-if 00: no DSP, legacy driver is required
+-		 * class=04 subclass 01 prog-if 00: DSP is present
+-		 *   (and may be required e.g. for DMIC or SSP support)
+-		 * class=04 subclass 03 prog-if 80: either of DSP or legacy mode works
++		 * Detect DSP by checking PCI class/subclass/prog-if
++		 * (see snd_intel_dsp_check_pci_class() for details).
+ 		 */
+-		if (pci->class == 0x040300) {
++		ret = snd_intel_dsp_check_pci_class(pci);
++		if (ret == -ENODEV) {
+ 			dev_err(sdev->dev, "the DSP is not enabled on this platform, aborting probe\n");
+ 			return -ENODEV;
+-		} else if (pci->class != 0x040100 && pci->class != 0x040380) {
++		}
++		if (ret < 0) {
+ 			dev_err(sdev->dev, "unknown PCI class/subclass/prog-if 0x%06x found, aborting probe\n",
+ 				pci->class);
+ 			return -ENODEV;
+ 		}
+ 		dev_info_once(sdev->dev, "DSP detected with PCI class/subclass/prog-if 0x%06x\n",
+-			      pci->class);
++			      ret);
+ 	}
+ 
+ 	chip = get_chip_info(sdev->pdata);
 
 ---
-base-commit: 6a17acad11a468989c28ac09c0fcf9c39ee50827
-change-id: 20261208-mt7620-socinfo-rfc-20261208-d5af0a228d9e
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261119-gauteng-audio-class-set-256f769ca134
 
 Best regards,
 --  
-Gleb Pesin <dormancygrace@gmail.com>
-
+Steven 'Steve' Kendall <skend@chromium.org>
 
