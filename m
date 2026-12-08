@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718553;
-	b=hCHelTE5dGTjNe6f7Z1rehgOg84CeIZQMRcvq8i60wDyBTc4p5F3BlRfA0zNQazNtswv
-	 xyqURqJVADoG3HMcung/c2b/cVLoFtyzWyDApdq51aK8hf3BuiobUpbPhqv2QkuOciNfU
-	 /61sqx9h+sIcFte+yrhNTiO26j/MZgq3crOMD2tAyXGK4QdsUrChzgaotUhJbbRDIXW7U
-	 igcHhwCIujIjYbqoA8mPT1nbZCGKHu+rxMlTw9bbUKv5pXbjpscbDpjWnYEdyj5WceQZc
-	 ctvl1WtfOkcz6WO8d4JmTil5mKmwKVjBO5qIbEqz8ABK/1nzZKKjk5G/izaAUpzjgHw==
+	t=1796718562;
+	b=y+FxNx3VjSUgnVeeskHG8uE0mXy+DVYAWX8AknNEfw09PPBibYXdsb7ldsox49rPsm0N
+	 oRhCi4/AD1HTN0SuIE6cW5d4KksvDYYnZyPa5fcCG4e/S2a/UCxe0bOGqpexbERc/XxZ0
+	 hMNxztU/QtnitPmZ3VQX5tPpyyYnaSWMpVWvoRM+VmeLN/DTJi1Z2jLw6TwZeQoFFEQR7
+	 u+PqMW35/Nd+L1D1Ytx7qAQQfc3ktt6HkshYpu5BqPWCPdF0Lw5JZix1P9K39rv+/Dwt0
+	 IOvDomiLzVEzR2kfLet4ixB2kbFVRlmuCBTy121zDUouZ7C7wANFaoaS8PlI4DDRBNg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718562;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OCrHUCaz1QKVkKKSmhFoM28pDHtc4ZA5LViw1DxjNNI=;
-	b=Mjx6cZ4cmXr3LXzaHMCOjtCstsUV9nx8+HXND3A684gIIO4A93hXkbD21G9AD4TAUyl8
-	 aAtIrld1uAcqFkAR+6iW3AxnY7EZHK6QeD7F4KH2ZJae1yE/72cYIwvQx7Ur9D22B2y9S
-	 EOwxEvUEucl5z0c+XtUf7u0wX0bd/tXublHKbxIxWwR80qWIzSgASqsj6YIllVmzHmvMW
-	 bZoUXYfPFuKrnZShGaZvT46yVQvSqxCplRoTbF7m6maV0N+nahWJqbDTWtsj9NNU0ISIP
-	 3j3rE5Vu2SKYI+caF4oFIVlexC14pty2TdxfOtsk11a6L7j9GKzzhjEA0TiYCP9EDTg==
+	bh=8MQPZSv401LePPdI1mXDaozeY6pIfgdWJPz+/gIfAxM=;
+	b=uIOqSCO5QrQL5ZjKgwPd+wOxQf28aoKfIz916tuziecn2OsfWSLtcovwxgPFzaxtKUfa
+	 rg+mQuXGuEi0a1VpG1u9lCe4sVa085xk6iyhd5C1pOzwYgm1aS42OZL4LWxubibwSj+6b
+	 Q+MtBwXqrBluNcbrq5s9M04yvZPK1+SRCv3xwpO3dFsD8JohC1T8XEbTgCxS1v3q32TeX
+	 CQLgnB9HJ/Cu8Cgj/+5LjXLUoI87jsUQTYk1ufmOIMlUmYunyIi5NfJZuYC7UeGtGeg0S
+	 0pFY+kR6QjQyaXPYzS6M7DbYKuAV+EmR4Zujd0QV65/yWfm7yHbKvyxx2dELulrCVJQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDdTQT8v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkeZfuBQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03E3606A33A;
-	Tue,  8 Dec 2026 08:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AE8606A33A;
+	Tue,  8 Dec 2026 08:29:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDdTQT8v
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkeZfuBQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796718553;
-	b=sRLMIOaovyAKcbSRpduo8x+HqfPIDbMJ/8BPXj7LSvEqr/ke2chRtEG7hUfJHGSK+0NV
-	 t4EF2w9Da9We0taArDhRO2w8qd9ANpXPcTNM3pndfphsCuNecisGk59hhtzbnSX8rzZ8L
-	 i2ksGUDOI5xn2ZLrR2st8zF992+RLmDE+5YmSVIBSrSIjYhGh0tfwchzhRpkm+7gyWD1i
-	 vW69bPLxbAg+3SpTrlLPLTfSUTLdaGUD7onNtfbyhFw7EFCRB0xTPYJptws9VczZq3Iwv
-	 g++yROwJR0RgciyaYSFVh5cBPIfyHkDa+269L7EDpRtlfOQ6SBHLL5rLMisvUmZppQg==
+	t=1796718562;
+	b=BqeabJfyyp35waOqLqgnjNVLVWz1qekV6MybPjhQNqulcu7StVnAVkmsfyijl1ObrLKS
+	 MHomANX0OCBjPPuzQ9OhgPVUjyj/Jpwx59cqFRYzfw2Uemh5j2Nc82v5J+ABY3/S6ye+Z
+	 UHD9L/W231xVVXCVOtzIkQYgzM/Qgc/mU6i1DU4cs5LJ1nzBarTOhAve7Dz8SKeS4XNEB
+	 b3teD589Vg6I2QDqjwvp0yJOiGdiFcUzRjnv+HkkVwmzIT8pv6Jkb9bETYel6ejSd22Pq
+	 2CI5jNztLSJBhMHkL7UJ52CmmE85vUtr7gxbKiWcXihJwXjCXJD8VFCm2sk+MIcTRSg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796718553;
+	c=relaxed/relaxed; t=1796718562;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OCrHUCaz1QKVkKKSmhFoM28pDHtc4ZA5LViw1DxjNNI=;
-	b=uo6bIrCu4jKDaXANa/aHjhOzHvUJQwpitPrMRp/oEpbCIgSyFVQ2YWyxCcJCRBVeRYa3
-	 /q15S0ZfzPJHO09MzVaJWpgOxmSLiZF5vo5DLqGlrN8ZbXQEes0/veRHsUMmYxhYwuKN2
-	 4kSKeaylp8bGTsL4iR1Zwj1jlfCZbKTnz4n6LPymChh94OsD07EjseCt0v6jqYLA8SM66
-	 rz5GNKHhSMrh4HeIMqr003L8N6e9UgqFQiUbVNbGDA7wPU6Rj3CaPHkXdtEkkOB0St4mu
-	 2Il9w0zk7C+u+JlKjm7LgJ74oQClEh5tQdmEAHG0VKSOVW7OjmXQ3b2kx+N664cNdyA==
+	bh=8MQPZSv401LePPdI1mXDaozeY6pIfgdWJPz+/gIfAxM=;
+	b=0awSfG7hnwa10fHHA460zT3zpHNJfoLDeFoyZ+aV3CdnG6Vw0VgWRAL0J3eRqYigOpvg
+	 jg+Ax1heJkMpUuOxA9mYln+srRSrdmMO8L8QuXPHufkZ5MVY340k20lYaUVBf7i3Qr8Nv
+	 7+arBreDOKjV6fw/PGghtCBhBAgLD0fnElfOXjfzmjE1ffKBQ1RVSdBH3Qa/ozXk6Y6xY
+	 jnCikda0FyC8hCQ7hhw+ohx6Z5482C/MpUAMCAzvx4cRoWBOm4e0Na6wUbmqhEsOGdmjk
+	 pPRUCMbMatu9xVpA3HFlmtq42nW+bh3n1yOGoLVi5Ir+GiacBCx1JjEh6Wb7q4fde3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AA85A1F00A07;
-	Tue,  8 Dec 2026 08:29:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 82A791F0092B;
+	Tue,  8 Dec 2026 08:29:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796718553;
-	bh=OCrHUCaz1QKVkKKSmhFoM28pDHtc4ZA5LViw1DxjNNI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YDdTQT8vuFvHjpwVI7QVLBYe3tyoDCrzYGCzjWwO1CL0jWbahKN4BQCLqg8UzYISy
-	 bMnwq9bBJjZqT9aP3kv3zWHNw2PMtKUC+6/NK7l0vJ89+l4gUq+sUxyZzt8P1QNc+Y
-	 hS7NqQ79QlGvx2Fmpf9dak+qOOvuiWdlDq+8d9PZzRblpFAqanOQLrGglGZ3GhxbGX
-	 IcCRRIo0WKX4cYuyjISrsWphYnYvjt+QnoUZi0dp5qf9LW38y5nNiA+5wbEeApqR6Y
-	 Gjv7qLubOIGGREyuMN0MP/zz9Oq4+AxHJWLel4CSOrHyOlTGJNt+dRDc1ivud1Qipt
-	 eZLyg4dmbG4lQ==
+	s=k20260515; t=1796718562;
+	bh=8MQPZSv401LePPdI1mXDaozeY6pIfgdWJPz+/gIfAxM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DkeZfuBQQklx0S5gHkjH5GopyQLgsZzxRY0N5wrxOipd/ZvgEgngj3bNv+TuorwpU
+	 JI4pmM6loQ/oI3tMHwn9a+ZUlsXqgxTB9MeX5UQ1nTrURyNs2foeb6a+kEDDb100gX
+	 fIQvVfnsjYnSX8nGayHsvCCa97XxFS1lteCf7WgKM4JDIbtIXV6obINWdB/wYHi+Sb
+	 oCY0JpMetGXqp+CWffbaFxohjoBY3u56EstWNxel3YufE4hleN7EWfUkHiCH1Htf3Q
+	 bkjUadL+CufSjeXbdSjk111VEDdV4zRyQcZRSkFEnlRm7zSs6lScQvWZEiFWSAL3Zi
+	 j+xjg202rMDhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 352BA5120A;
-	Tue,  8 Dec 2026 08:29:12 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Tue, 08 Dec 2026 09:29:03 +0100
-Subject: [PATCH v2 3/4] ceph: tell the MDS when a closed file no longer
- wants Fr or Fw
+	by lkml.kernel.org (Postfix) with ESMTP id 140F7511FA;
+	Tue,  8 Dec 2026 08:29:21 +0000 (UTC)
+From: Bryanna Marihugh via B4 Relay <devnull+bryannamarihugh.manhattantech.edu@kernel.org>
+Date: Tue, 08 Dec 2026 02:29:12 -0600
+Subject: [PATCH v2] fat: flush with new writeback_inode() helper that sets
+ I_SYNC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,126 +84,268 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-ceph-drop-stale-wanted-v2-3-b18e1efea946@clyso.com>
-References: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
-In-Reply-To: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- =?utf-8?q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796718549; l=4218;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=VOKPp4uLBaOXB2APA36X9OOfSyX1ICtmQcf2+PBy3jA=;
- b=384vjppERHITQeZ70AMPOp9gOnn4HLVyC/JUb6EOrLPofYhXG+5yuXFfU5TLUfqrefAHDNon7
- QGl7dnM1PVoBVa5VvyzBbWVqCEc14qUFs7UD0m+e/DPgKIjyQYxNzW4
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 8bit
+Message-Id: <20261208-fat-flush-isync-v2-1-4c3a831e5c97@manhattantech.edu>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQrCMBBFr1Jm7UgyYEldeQ/pIiQTM6CpJGmxl
+ N7d2L3L9+C/v0HhLFzg2m2QeZEiU2pApw5ctOnBKL4xkKJeKxow2IrhOZeIUtbk0LIhw0obZgV
+ t9c4c5HMU72PjKKVOeT0OFv2z/1uLRo394BQ5uhiv3O1lU7S12lTZxTP7GcZ937/avVQRtgAAA
+ A==
+X-Change-ID: 20261029-fat-flush-isync-ae828e018ee0
+To: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796718560; l=8399;
+ i=bryannamarihugh@manhattantech.edu; s=20261029;
+ h=from:subject:message-id;
+ bh=3Y9Tf8As13T7Z2peV9COyIr93PmSW8GY2e86C/SdRLQ=;
+ b=T2j00fwSQ/IGeiiWjwwhbphvWG1Ym2AN+KzNkgqbW3lFvflyKFkgp5g4v0uXr2C5Yu5pspj5U
+ qV65h2hgnrdDDttXnKNO/njzWLDKRXsFqNdt3bEFgGPpc9WKPVC9vc/
+X-Developer-Key: i=bryannamarihugh@manhattantech.edu; a=ed25519;
+ pk=9KJhRQBfRNks2S9TlKp7eVVyWBMuygW2+Zzy+kMGOZw=
+X-Endpoint-Received: by B4 Relay for
+ bryannamarihugh@manhattantech.edu/20261029 with auth_id=1355
+X-Original-From: Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
+Reply-To: bryannamarihugh@manhattantech.edu
+Content-Transfer-Encoding: 7bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+From: Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
 
-ceph_check_caps() skips a cap whose issued caps are all ones we retain.
-Since commit fdac94fab799 ("ceph: skip updating 'wanted' caps if caps
-are already issued") this holds even when the MDS still has a 'wanted'
-mask we dropped long ago.  After a file opened for reading is closed,
-we may keep the inode with only Fr and shared caps issued, and then
-never tell the MDS that we no longer want Fr.
+When FAT is mounted with flush, the current FAT writeback_inode()
+does not set I_SYNC. The background flusher can begin writing the same
+inode as the flush on close, causing request sizes to shrink.
 
-The MDS counts every client wanting Fr or a write cap as a user of the
-file.  If another client keeps the file open for writing, no loner is
-chosen and the filelock stays in MIX for as long as we keep the inode
-cached.  The writer has no Fb, so every write() goes to the OSDs
-synchronously.  A single "tail" of a log file from a second mount made
-the writer of that file over 1000 times slower until the reader
-dropped its caches.
+udisks mounts FAT with flush. With cheap USB 3.0 drives this
+behavior causes write speeds to drop by 2-3x.
+Nicer drives with UASP and SATA SSD handle smaller writes without issue.
 
-Send the cap message when the MDS still has Fr or a write cap in the
-'wanted' mask of a regular file that we no longer want, unless we hold
-Fc.  The MDS has to revoke Fc from us before another client can get
-Fw, and our response to that revoke tells it what we want, so these
-files need no message of their own.  Without this exception, reading
-2000 files by path on a fresh mount sent 2000 more cap messages to the
-MDS; with it, none.  Reopening an inode whose caps are still issued
-tells the MDS nothing, as before, so this does not bring back the two
-messages the commit above avoided.
+A new generic function writeback_inode() is created.
+It does not wait on I/O, it sets I_SYNC and will hold close
+while the background flusher is running on the same inode.
+FAT's fat_flush_inodes() now calls it.
+FAT's writeback_inode() is removed.
 
-The closed file is only checked again at caps_wanted_delay_max, so the
-writer gets Fb back about 60 s after the "tail".  Two noshare mounts
-on one VM, 1 MDS, 3 OSDs, 64 byte writes on mount A, one "tail" of the
-file on mount B:
+Copying a 3 GiB file to a USB 3 stick (PNY, 154b:00ed) on
+v7.4-rc6, before 6.8-9.1 MB/s, after 17.2-18.0 MB/s.
+Average write request size 293 KB before, 984 KB after.
 
-  +--------+---------------+-----------------------------------+
-  |        | before "tail" | after "tail"                      |
-  | kernel | ops/s         | ops/s                             |
-  +--------+---------------+-----------------------------------+
-  | before | ~120,000      | ~85, as long as the test ran      |
-  | after  | ~120,000      | ~110,000, from 60 s after "tail"  |
-  +--------+---------------+-----------------------------------+
-
-Fixes: fdac94fab799 ("ceph: skip updating 'wanted' caps if caps are already issued")
-Cc: stable@vger.kernel.org
-Reported-by: PATRICK BÉGOU <patrick.begou@univ-grenoble-alpes.fr>
-Link: https://tracker.ceph.com/issues/83627
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Suggested-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+Signed-off-by: Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
 ---
- fs/ceph/caps.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+This is a performance fix for cheap USB 3 sticks on FAT mounted with
+flush (the udisks default). It stops close and the flusher from writing
+the same file at the same time.
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 2879f8d12c9f..8f863db9c4c9 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -2211,6 +2211,25 @@ bool __ceph_should_report_size(struct ceph_inode_info *ci)
- 	return false;
- }
+Tested on v7.4-rc6 (stock and patched), bare metal, same device.
+
+I did tests with this machine's dirty_background_ratio=5 rather than the
+default 10 to simulate a machine with less memory than mine. This gave a
+3.9 GiB threshold, and I also did the tests with
+dirty_background_bytes=256M and dirty_writeback_centisecs=100 to test a
+worst case low memory machine.
+
+PNY 32G USB 3.0 (usb-storage), copying a 3 GiB file 3x, then sync, MB/s
+(requests and average size are from the third run, which was traced)
+
+  5% threshold
+    stock:  9.1, 8.6, 6.8     (10,736 requests, avg 293 KB)
+    patch:  17.6, 17.2, 18.0  (3,199 requests, avg 984 KB)
+
+  256 MB threshold
+    stock:  8.1, 6.8, 6.6     (14,408 requests, avg 219 KB)
+    patch:  17.6, 14.4, 14.6  (3,356 requests, avg 938 KB)
+
+PNY 32G stick, copying 1000 x 1 MiB files 2x, then sync, MB/s
+
+  5% threshold
+    stock:  5.40, 5.40
+    patch:  5.74, 5.62
+
+Samsung SSD 870 EVO SATA, copying a 4 GiB file 3x, then sync, MB/s
+
+  5% threshold
+    stock:  336, 326, 328
+    patch:  341, 324, 322
+
+  256 MB threshold
+    stock:  371, 372, 369
+    patch:  377, 378, 360
+
+870 EVO, copying 1000 x 1 MiB files 2x, then sync, MB/s
+
+  5% threshold
+    stock:  9.61, 9.60
+    patch:  9.60, 9.61
+
+PNY 32G stick, 3 GiB file, cp then umount right away,
+average of 3 runs (5% threshold) and 5 runs (256 MB):
+
+5% threshold   cp returns  dirty at close  umount   total
+stock               441 s            3 MB   0.7 s   441 s
+patch               181 s            1 MB   0.6 s   182 s
+
+256 MB         cp returns  dirty at close  umount   total
+stock               319 s            3 MB   0.7 s   320 s
+patch               216 s            1 MB   0.6 s   216 s
+
+Samsung SSD 870 EVO SATA, 4 GiB file, cp then umount right away,
+average of 3 runs (5% threshold) and 5 runs (256 MB):
+
+5% threshold   cp returns  dirty at close  in flight  umount   total
+stock              12.9 s            3 MB       0 MB   1.2 s  14.1 s
+patch              12.8 s            0 MB       0 MB   1.0 s  13.8 s
+
+256 MB         cp returns  dirty at close  in flight  umount   total
+stock              12.0 s            2 MB      23 MB   1.3 s  13.2 s
+patch              11.7 s            0 MB       0 MB   1.1 s  12.8 s
+
+These HDD tests were on an older merge window base (c339f4010dea), with
+the same function. Disk positions were set to be the same.
+
+WD Blue 500G 5400RPM HDD SATA
+copying a 4 GiB file 3x, then sync, MB/s
+
+  5% threshold
+    stock:  90.4, 89.4, 90.5
+    patch:  93.2, 92.2, 95.4
+
+  256 MB threshold
+    stock:  86.5, 85.1, 82.7
+    patch:  100.9, 95.8, 97.3
+
+WD Blue 500G, copying 1000 x 1 MiB files 2x, then sync, MB/s
+
+  5% threshold
+    stock:  9.46, 9.51
+    patch:  9.47, 9.52
+
+WD Blue 500G 5400RPM HDD SATA, 4 GiB file, cp then umount right away,
+average of 3 runs (5% threshold) and 5 runs (256 MB):
+
+5% threshold   cp returns  dirty at close  umount   total
+stock              46.2 s            3 MB   0.8 s  47.0 s
+patch              43.1 s            1 MB   1.2 s  44.3 s
+
+256 MB         cp returns  dirty at close  umount   total
+stock              50.5 s            3 MB   1.4 s  51.9 s
+patch              44.7 s            1 MB   1.3 s  46.0 s
+
+I am a sysadmin not a C dev haven't written it much since school and
+used an LLM for help reading the writeback code, analysing the block
+traces and reviewing and editing the patch and text and who to email. I
+wrote my portion, reviewed and tested the change myself. OGAWA suggested
+and wrote the new generic function in the v1 patch thread.
+---
+Changes in v2:
+- Use new generic writeback_inode(), as suggested by OGAWA.
+- New writeback_inode() does not wait for I/O to complete, still sets
+  I_SYNC.
+- Remove FAT's private writeback_inode().
+- Redo benchmarks at v7.4-rc6, and add unmount times.
+- Drop RFC.
+- Link to v1: https://lore.kernel.org/r/20261029-fat-flush-isync-v1-1-69c02c258d0c@manhattantech.edu
+---
+ fs/fat/inode.c            | 21 ---------------------
+ fs/fs-writeback.c         | 32 ++++++++++++++++++++++++++++++++
+ include/linux/writeback.h |  1 +
+ 3 files changed, 33 insertions(+), 21 deletions(-)
+
+diff --git a/fs/fat/inode.c b/fs/fat/inode.c
+index 642e690632d8..572dace81ff6 100644
+--- a/fs/fat/inode.c
++++ b/fs/fat/inode.c
+@@ -1910,27 +1910,6 @@ int fat_fill_super(struct super_block *sb, struct fs_context *fc,
  
-+/*
-+ * Does the mds still think we want to read or write a file that is no
-+ * longer open here?  It counts every client wanting Fr or a write cap as
-+ * a user of the file, so it keeps the filelock in MIX and no other
-+ * client gets Fb or Fc back.  This only looks at bits the mds was told
-+ * about, so reopening an inode whose caps are still issued sends no
-+ * update.
-+ *
-+ * Not while we hold Fc, though: before another client can get Fw, the
-+ * mds has to revoke Fc from us, and our response tells it what we want.
-+ * So reading many files does not cost a cap message per file.
-+ */
-+static bool mds_wants_unused_file_caps(int issued, int mds_wanted, int want)
-+{
-+	if (issued & CEPH_CAP_FILE_CACHE)
-+		return false;
-+	return mds_wanted & ~want & (CEPH_CAP_ANY_WR | CEPH_CAP_FILE_RD);
-+}
-+
+ EXPORT_SYMBOL_GPL(fat_fill_super);
+ 
+-/*
+- * helper function for fat_flush_inodes.  This writes both the inode
+- * and the file data blocks, waiting for in flight data blocks before
+- * the start of the call.  It does not wait for any io started
+- * during the call
+- */
+-static int writeback_inode(struct inode *inode)
+-{
+-
+-	int ret;
+-
+-	/* if we used wait=1, sync_inode_metadata waits for the io for the
+-	* inode to finish.  So wait=0 is sent down to sync_inode_metadata
+-	* and filemap_fdatawrite is used for the data blocks
+-	*/
+-	ret = sync_inode_metadata(inode, 0);
+-	if (!ret)
+-		ret = filemap_fdatawrite(inode->i_mapping);
+-	return ret;
+-}
+-
  /*
-  * Swiss army knife function to examine currently used and wanted
-  * versus held caps.  Release, flush, ack revoked caps to mds as
-@@ -2460,6 +2479,15 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
- 				goto ack;
- 		}
+  * write data and metadata corresponding to i1 and i2.  The io is
+  * started but we do not wait for any of it to finish.
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index 15260cf2a29b..64c60eb123de 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -3103,6 +3103,38 @@ int write_inode_now(struct inode *inode, int sync)
+ }
+ EXPORT_SYMBOL(write_inode_now);
  
-+		/*
-+		 * The caps we hold may all be ones we retain, but the mds
-+		 * may still think we read or write the file.  Tell it.
-+		 */
-+		if (!S_ISDIR(inode->i_mode) &&
-+		    mds_wants_unused_file_caps(cap->issued, cap->mds_wanted,
-+					       want))
-+			goto ack;
++/**
++ * writeback_inode - write an inode to disk without waiting
++ * @inode: the inode to write
++ *
++ * Write an inode and its data to disk without waiting for I/O to
++ * complete. Sets I_SYNC, waiting for it if writeback is already running,
++ * so the flusher does not write the inode at the same time.
++ *
++ * Note: sets for_sync, so only for filesystems that do not rely on a later
++ * ->sync_fs() for that flag.
++ *
++ * Return: 0 on success or a negative error code.
++ */
++int writeback_inode(struct inode *inode)
++{
++	struct writeback_control wbc = {
++		.nr_to_write = LONG_MAX,
++		.sync_mode = WB_SYNC_ALL,
++		.range_start = 0,
++		.range_end = LLONG_MAX,
++		.for_sync = 1,	/* don't wait for completion */
++	};
 +
- 		/* things we might delay */
- 		if ((cap->issued & ~retain) == 0)
- 			continue;     /* nope, all good */
++	might_sleep();
++
++	if (!mapping_can_writeback(inode->i_mapping))
++		wbc.nr_to_write = 0;
++
++	return writeback_single_inode(inode, &wbc);
++}
++EXPORT_SYMBOL_GPL(writeback_inode);
++
+ /**
+  * sync_inode_metadata - write an inode to disk
+  * @inode: the inode to sync
+diff --git a/include/linux/writeback.h b/include/linux/writeback.h
+index b749a9a5a5ee..1bb8682cf0fb 100644
+--- a/include/linux/writeback.h
++++ b/include/linux/writeback.h
+@@ -187,6 +187,7 @@ void wakeup_flusher_threads(enum wb_reason reason);
+ void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
+ 				enum wb_reason reason);
+ void inode_wait_for_writeback(struct inode *inode);
++int writeback_inode(struct inode *inode);
+ void inode_io_list_del(struct inode *inode);
+ 
+ static inline xa_mark_t wbc_to_tag(struct writeback_control *wbc)
 
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261029-fat-flush-isync-ae828e018ee0
+
+Best regards,
 -- 
-2.53.0
+Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
 
 
