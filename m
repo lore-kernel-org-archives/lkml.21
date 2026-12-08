@@ -1,62 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761161;
-	b=X46CLpitz8diVhRpzOlTFzxtEkIvsP4oitlyyLx2LggzzYFdPF8AR2Ql7vBYa0BGtC4O
-	 21JFL2sPYptH6lq+acxPv10SF021QYQWlk0gYbhgHRa3i0Rajs/440B8leT5SV2xHEH4n
-	 Vw6Pxn0Eh7OHoeMkfm7N0QXg5gESIM1YSSyoqVI1IKerFGa1FuX0zOf1YCy/VjohCFbyk
-	 qInfP/mk5sXHuSk8JNHJAK/0J3BsovtiCLaLiWn+B5Oj4ozYV5WpWACmLkVJ2JKyKOimJ
-	 1Ityk++GVX8A0YofNb238Zd5xSsCQziTqF8vsitI6ZogsApKLFI69WsgoQ+5u2PMY+w==
+	t=1796761232;
+	b=H7dB71ccru+XpdwSDWwJcjyl/uR8ykWykIAX88aBC3F1uPMaUGWwxfNwOnoVdnXjEDl0
+	 xEhtEhv1L4iA+Hqeqf2LzX1Y0LtXMRHUvPZXWWN+tXs3PJT/ygOs7hsq4r17r672QW+Xw
+	 OlfYYCgP3cn3Ubig4xj2qv5UEnFWbX+rfpzOpe+dl2PtVK75bn3yibJBLScncbG+dUYGm
+	 VzJMHtwckEODBJ+2F//NlHaiThzOb/OSWyEKcuMUnc+OdX0swsB7ssZ26TD64LPFCkQRe
+	 lPum9VQTcoxZWTNqc0Iwm3PWq2bdIAQHw8Tfus4Nw+qKtp6POp3lF2Mayb6agzJcI4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761161;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dxJPhrDo8bOgaxB1qd6XJT4STfWGOCcUbeshANRx+6k=;
-	b=hUSmxiBXHilS8QDeEOJIdkifV3fesmviSKw3NZhMvFazld8We3AkwM+CMigEopH24oAK
-	 BaAMJQvYeulJi4LxVMRVItCyYMK6drRbBJKQ31zjWel2d0Vw+lOQDnNLcLlLzFiKT9Qy6
-	 ZKatyFr8Q/K35fKsgY+rj6XX84M1Su1slZjE7t8znd19BBVl1CQr2LR82HEpijHUQywKF
-	 7qc4Z1MSs5AddnN1WP/+QFrMMhHyOY1GdRrbN3prQg1LigrdPuDBJxvEQf56TnH61Ektj
-	 PzLX7gWSeB7F3Fq4oHLHml808vJl1AKgCPF860eprJ6UTpTutqVc3eWx8yRWurzlhUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761232;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=wjJUcUpaajrjCaUiyqwPD6iMP+5wYIo5whezXwnQ+18=;
+	b=Sm1TFphipjMmtTOTN6dzAkeEwXS1EQiZXHy2qFNgD4bzPNfXboy8+pHXlmJeG/D6wmbh
+	 IDrpyWXaI2/UqEbctBoj45UMk5J9Fo9M9nqrowu9B3HYAns4IdQqtNcOwKd1AOGOvBP3r
+	 7atIA0ZrOahPehJPflHEMooPsfUaFUFpOn7z2jeyKJUJET2afx5Ey30l3jWkcv2oFax3U
+	 /5u+hJP2JFiT7EDAQNg5W50Lw7BFXyt+oO/3RMwZY5+uAPKwHQcn9M2Hsq/43+v6K/9wv
+	 kVoa0xyieT0gbxjK/dlO8Aq8KQRZS3CPRgX3etpYCswqG/nNsB5TWG+mrsZkd4wNgPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TM2yb8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NoL2Gz6k;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465BE606A32D;
-	Tue,  8 Dec 2026 20:19:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D139606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D139606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TM2yb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE23F1F00A06;
-	Tue,  8 Dec 2026 20:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761161;
-	bh=dxJPhrDo8bOgaxB1qd6XJT4STfWGOCcUbeshANRx+6k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c4TM2yb8F/X47OeSNLpW6PlEpzN7g5eIPUaKZa5Ba1nTMeKvTlKoJVfMIg19t82u/
-	 or+v3E+r/zY8o4O2OhC8U6gS/qKSo7WFwSd8ZgxrjpaOK13FKGYfoj4Rpm6BzGhihX
-	 drOP6tqiwULkREsOeUDL7rZSEzeCNO7cbsZNikIHsTn4tAAgxG8aJekHQnWgq45Env
-	 B7J283KoMHyvy8alm0RZsHnpd0KWg8tsHXsXn/BalWsCtinWDLVYFXVLXaFZIEWbTv
-	 8HrC7LQ3L/uJDJ8vXDREfFU8+lHsMXOzKS3qEAXSar1XcOGnbZsjPaBosShATqfqSf
-	 apDahqTxdwMfg==
-Date: Tue, 8 Dec 2026 14:19:19 -0600
-From: Rob Herring <robh@kernel.org>
-To: longzhao@ambarella.com, Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NoL2Gz6k
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	by cmsmtp with ESMTPS
+	id awkrxVBvcyb4Yb1frxxWsz; Tue, 08 Dec 2026 20:20:31 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id b1frxKgzlkya2b1frx7aVK; Tue, 08 Dec 2026 20:20:31 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b18668f
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=QyXUC8HyAAAA:8
+ a=XYAwZIGsAAAA:8 a=14L44FV4XUyITxMYKN8A:9 a=CjuIK1q_8ugA:10
+ a=E8ToXWR_bxluHZ7gmE-Z:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=wjJUcUpaajrjCaUiyqwPD6iMP+5wYIo5whezXwnQ+18=; b=NoL2Gz6kEHLMnNx8BFUGZMHq9V
+	IUo22U8T8/C4i0VNPGXjnDNoSxvB1g7bc5/1Ren40wvvGGufluLKXvBl7xs9hH44VD90YlVWLetCf
+	5ei9gKLKoibn0pNV1d+o+8pCC5wAUtwamGivcHWRy/v4Tu6aHsinXWK+yZDYwY4HuimUuJleHP92Q
+	jvEKjt+5slkmZhKqpMY+xmncAx/e5b3n8vYHBYLARGELrl0F5h5wSV/+9xo059wUYmGe8PK6v3VPd
+	G7YOxa30l0xJGxp/oUeQD5BU//mysCOKbLD/UrW2CpV04TnQ34Fa+hvZAQEmmywNBpe6cBB7+5IYB
+	qeFlqEWA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51640 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xb1fp-00000002NME-3hLx;
+	Wed, 09 Dec 2026 01:50:29 +0530
+Date: Tue, 8 Dec 2026 12:20:28 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Dawid Glazik <dawid.glazik@linux.intel.com>
+Cc: Cosmo Chou <chou.cosmo@gmail.com>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Mika Westerberg <westeri@kernel.org>, devicetree@vger.kernel.org,
-	Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Chanho Min <chanho.min@lge.com>, linux-acpi@vger.kernel.org,
-	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v15 00/14] gpio: add Ambarella CV75 PL061 support
-Message-ID: <20261208201919.GA2397577-robh@kernel.org>
-References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: trivial-devices: Add MPS MP9946
+Message-ID: <957febef-5f13-4905-ae09-62974328b950@roeck-us.net>
+References: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
+ <20261208154214.4116969-2-dawid.glazik@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,81 +91,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
+In-Reply-To: <20261208154214.4116969-2-dawid.glazik@linux.intel.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xb1fp-00000002NME-3hLx
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:51640
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDsGfE830MRSni+JWfVp4pFYWHoj1BJAXr/PL0tukIUgMkpmqLs+8czer+iMozdsIbApVbO7YoNvqq+jb7DjsmIj8cObXpBOBOYw7ooHL4ngU+iwn/QT
+ wjPbqYLjoFkVcV5fnOXJogrs6EOVtPcHsKWfTy+9vlybUQ1jtIBM4L1EtIT7MkMclRGqpbmjFxfhz8PeHjaM7M2ZsVFov1cZMe7ef6RaUwkAkS8PzM5+3Muv
 
-On Wed, Nov 18, 2026 at 03:42:17PM +0800, Long Zhao via B4 Relay wrote:
-> Please take this series through the GPIO tree. The quirk, the PL061
-> conversion and the Ambarella layout belong together.
+On Tue, Dec 08, 2026 at 04:42:13PM +0100, Dawid Glazik wrote:
+> Add the Monolithic Power Systems MP9946 single-phase digital step-down
+> converter. It is a lower current variant of the MP9945 with the same
+> PMBus interface.
 > 
-> These patches convert the ARM PL061 data path to regmap, then add
-> the CV75 layout. They also request ACPI GPIO events for an external
-> irq domain, and remove the gpiochip before tearing down its irqchip.
-> 
-> The data path uses gpio-regmap with two layouts, ARM PrimeCell and
-> Ambarella. ARM PL061 sets GPIO_REGMAP_QUIRK_SET_AFTER_DIR. IRQ stays
-> a custom PL061 irqchip, attached through gpio-regmap. regmap-irq is
-> not used.
-> 
-> Tested with lockdep enabled on the CV75 EVK. The board boots.
-> gpio-hammer toggles gpiochip0 line 26 ten times, and gpio-event-mon
-> on line 27 records alternating rising and falling edges. unbind and
-> bind work; the chip re-registers and both tools work again after
-> the rebind. Holding line 27 as an edge IRQ and unbinding, without
-> blocking in read, no longer warns from remove_proc_entry().
-> 
-> The registration error-path leak fix is already applied in the GPIO
-> tree as 80415a6ff295 ("gpio: regmap: free the irqchip if adding the
-> irq domain fails"). Apply this series on top of that commit.
-> 
-> Changes in v15:
-> - gpio: pl061: call gpiolib irq helpers on the immutable chip. (Sashiko)
-> - lib/string_choices: collect Andy's Reviewed-by on the helper. (Andy)
-> - gpio: pl061: collect Andy's Reviewed-by on the string_choices use. (Andy)
-> - Link to v14: https://patch.msgid.link/20261110-cv75-gpio-v14-0-e586aad0467a@ambarella.com
-> 
-> Changes in v14:
-> - lib/string_choices: add str_rising_falling() and use it in pl061. (Andy)
-> - gpio: regmap: keep removing the gpiochip before the irqchip. (Sashiko)
-> - gpio: regmap: rename the SET_AFTER_DIR subject from gpiolib:. (Michael)
-> - gpiolib: collect Mika's Acked-by and move linux-acpi below ---. (Mika)
-> - gpio: pl061: collect Andy's Reviewed-by on the IRQ logging patch. (Andy)
-> - gpio: pl061: collect Linus's Reviewed-by on the parent local. (Linus)
-> - Link to v13: https://patch.msgid.link/20261102-cv75-gpio-v13-0-4f93114ea204@ambarella.com
-> 
-> To: Bartosz Golaszewski <brgl@kernel.org>
-> To: linux-gpio@vger.kernel.org
-> Cc: Linus Walleij <linusw@kernel.org>
-> Cc: Michael Walle <mwalle@kernel.org>
-> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: Krzysztof Kozlowski <krzk@kernel.org>
-> Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Cc: Conor Dooley <conor+dt@kernel.org>
-> Cc: Mika Westerberg <westeri@kernel.org>
-> Cc: devicetree@vger.kernel.org
-> Cc: Long Zhao <longzhao@ambarella.com>
-> Cc: Long Zhao <zl020895@163.com>
-> Cc: linux-kernel@vger.kernel.org
-> 
-> Signed-off-by: Long Zhao <longzhao@ambarella.com>
-> ---
-> Long Zhao (14):
->       dt-bindings: gpio: pl061: add Ambarella CV75 variant
+> Signed-off-by: Dawid Glazik <dawid.glazik@linux.intel.com>
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-Can at least this be applied. It is now warning in linux-next as the 
-.dts was applied.
+Applied.
 
->       gpio: regmap: add GPIO_REGMAP_QUIRK_SET_AFTER_DIR
->       gpio: regmap: remove gpiochip before tearing down irqchip
->       gpio: pl061: drop redundant pending check in the IRQ handler
->       gpio: pl061: convert register access to regmap
->       gpio: pl061: use IRQ_TYPE_LEVEL_MASK and IRQ_TYPE_EDGE_BOTH
->       gpio: pl061: use cleanup helpers for locks
->       gpio: pl061: keep the parent device in a local
->       gpiolib: request ACPI GPIO events for external IRQ domains
->       gpio: pl061: switch data path to gpio-regmap
->       gpio: pl061: add Ambarella register-layout variant
->       gpio: pl061: tidy up IRQ trigger logging
->       lib/string_choices: add str_rising_falling()
->       gpio: pl061: use string_choices helpers for IRQ trigger logging
+Thanks,
+Guenter
