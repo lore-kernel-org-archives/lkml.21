@@ -1,104 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772206;
-	b=au17IwYwq8QsHso9fKlbNJhucI48LHBX3V9yo9Cf7UtrpLzWZAEogy3LmDF3HCDxbWG4
-	 GwlB/AF9lAtKDuMzwYL4Xv1Qt3hjW06uwl+fEJEhLyiOOkawQVRoJuy3Ve1wTuKSUbJzw
-	 2RPF3LQJ9evcXwRWjJ60Mx/Wx3eYYlbKNcMozzrJWWUYBQrDGjVkLETPh3Z7/PcbkWQwO
-	 Sndl863PU2gyXYWsqLpyWkulxd0Hwgx1pifivxjKSAjuMAwK1cVZb00HkS5skVrELw6pK
-	 3U9Vcj7eG8Ddoy5IxyM8j1yT8l1J6LIL9iUa0R4WyU5Asg2DG378W9FlQtoyLnjbFDQ==
+	t=1796772300;
+	b=p6q+mAC47oW2+/KvUbr4CBXshWXy8J8jH9qU+E1xOv/14bJXenbWAUchpDmgQtk29Kw0
+	 b1cNnl5FonhrF5gBSJl8yPPuLudYbpycJaMep19l5pVXGu5EyPXchbrCDJD6s9fQjgjPk
+	 WNCxd7TIKIglksRzdHwIYmG/iar0bm+KP+wYUB9GOw9fOtiTv6uLeiJPuXjiJ25FMV9cA
+	 tJU/LX4GWDojNOAb81P9JrAPaTy54OhAc69VMDszymXu+9QjF1E2UAKH3xTfBUFjlMEWU
+	 hNhhrNCmNjv2rTOCASaDRJ29D+eENCSCE28hifGKy35cDIti4txyo9721ikIwQvdaPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772206;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772300;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZJLGsKw6wdy2KcdtBXZfPP/RrIh4eHHFB85Csm8DR9E=;
-	b=Ep8dl92mVMbHIsJgDSLtX595DH7M6hkpgJtz59JgQbDRbKMCchoRHLEK3X1FlFFm6D4F
-	 ysPtrMS1F2qutn6jlbAuhJHO86E+AqXuM8eya3OORpnWx4l2wf9sbH0tBgCc6ajVPOjPJ
-	 A/qEAGBEx3ZclksfbfLFR9NT5usWmE4ZJvk4WDUHb1Alq43T0b3DY0Xg2BUl4bKWex8az
-	 DBknxQ8h/rO/SJ710XZKlHlHAdeiWMArUsVkAsG1ok8dQDBL7QWFlq34z5euQNsWuUMVQ
-	 3w21lWOX0bZ8KGofuD8AL0rmNrErKuoIncwO+JBJ7E7aN7MoxqwnNk3UXX5e9Bfq+3w==
+	bh=qH7HQrvbarG5kvbTnEd+olVCJOlB+2IH+o4vCjvVPKI=;
+	b=Gjk8wUYJw4MQY39L8UZKGIGBH7W8Xp14PIeycsH2ABi0x3Y/m3b+BYz7D3tLcf+RRM4q
+	 iyEhN6WCkUY+mRBFGlmc+VOBlloK8zEtEZ9Xs8AyW2AcR3dqaWch+3biV/RXvpwn2BdLA
+	 u9uiRh5IiDc3iS845zjy83gb3bRhSZkszXTLq6RvPpe+h/TCI/BcYE5+LpdzCDLHWfbH4
+	 t6MIn/3I0+5OKbl5s7w9G37gBe9RxPSsd+wlXkVkUkAbejca2tJDDIwaAHJhCYqyhhRlH
+	 jlN40n43+PCcL7uukh+yxdfVgPPOCiyDfsUSHqsAZRoB+C9j/S5PsCjuDIrLl6KmoVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zLmRPSUD;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MJdMITBa;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F758606A6A5
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F758606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E14606A31D;
+	Tue,  8 Dec 2026 23:24:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E14606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zLmRPSUD
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso195237b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:23:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MJdMITBa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796772205; x=1797377005; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZJLGsKw6wdy2KcdtBXZfPP/RrIh4eHHFB85Csm8DR9E=;
-        b=zLmRPSUDlIh9uau1HlSdhty/nAQbsUNIWl7xE+H3UZ2j3s5wG2f1sXzqcJmMR2VdG0
-         Ebx9rkqzNNH2nF2T/s0lGXAq6zOg+YEZa7dearLmJe209YE2mLePNjRFOGbUyvI1nuG7
-         exnDSgAeJt9CwUXyeAygUquNu6Jn7JCmRtKF+cFm5/Ws12IwzH6ItzjXsGgE4pZI1tXp
-         BCxlojrbscf+Q5s4/qgMMOBbYFmQkdn4wqAWiTsmaHqnmz26bYsplqns7L6f5mZGv7+u
-         JN4obyYpaRQePjXxXPZQsogOAdePaCKIuvVv239JRVyXYlFOsAVBnag8TtIrCPOqNO19
-         vUZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796772205; x=1797377005;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZJLGsKw6wdy2KcdtBXZfPP/RrIh4eHHFB85Csm8DR9E=;
-        b=meHjgDgaVEycv9z2jLiIyOm0BihHygaTgEXRcianIqPcKRXcvcjY4IKIR3YCg/Kc5k
-         TmHAge1VAZbpmei3n+7gBQX7VQVc6hu6gXLrLLM4UTH1JZgti9hsM5tutkIigRhdcu8r
-         Ub5f7kclgn2HV7IhBgl1KRMvqzDT9hMy6oFPw2re9xa9o4QyIpErmozdjhjuxATPfxVF
-         YJE3jSNhUWnXHRbhph9RwK6Xn1ZGptc860yfheEAL3RgveY5H1YecPZHwu7ggPl8gghx
-         Jx4+Lg8x+aFNdCDQp5GF3rSLkyN5eYRWnrTxKoK0kprb4p0ijqpeYoLUcakwBo/oI5Dg
-         NU4w==
-X-Gm-Message-State: APuU4Z8suSYqDmzWVf2yv/3c6gxJmLKsgoESnwft0pKtrZHsj9N/LJaL
-	35qt4IUMGlpwM8mj9xQyeAtHed8d41oY8b6kJIjKu4MFVOLfY/HKgFSh
-X-Gm-Gg: AZFdTZdevemF2GbjHkcQ11CDgGisC0ib5y7uI+1TAVUBGLoOYAM6iFCJsHwxvZXorbp
-	MPcJxRloqs6i9WpjbMU0w3wrwXaICTFZHISppeufFpBjVvHtp4BoOYvYZ2lGi8apSSCeeET3N0Y
-	4N/HxW2g2nai+Al9t7RqCqv1iLq7d0kW5/rTZtiQf0C9YcYXvWXoiPJfbyIM+vCFb8+Z/jJXkky
-	w2Lb0kpYJ3/Aqd9MXplHG3zbshYCNIRouGurEDlbQQFODS+mX++EGr0o0Kq2yn4UADNXWBZBtJn
-	ezxfKF1PDy2dB5a3vjB8fCaHHgGc7v9joigScO7tcI8wynBHR9XKrV5HWMdHbhu509gS3O3+wnl
-	qXL5NbEL9eCx8KcwoxkXG1cFlj6lUpY7F7ptwoQ4Div/QlFpngTJvAseYg35QBEvaSciQmYDZ41
-	MxZoU8EyvEd8U+3eUiFiT4O0CyCM3W7yXr9vLG76tl4REGX4auyDMFOiWehxJABMWno5QVOF3bs
-	58sK7mw/XLjr/g1LlikuiHywJlCR89+rBSDYb8wTjuzGtR3VBzIuZO9sjDpSHYsLo6yZqK1y1/8
-	bydACMkZgNeYkfdO8hfMTgjJT9z76GjjezOqxAsKSOBDyEQ1SPytTYQQDaiUQPW31A54kvgL1w7
-	Hm1RCorDiSzN+xAVxS55Ge36NSx7+fCp9Rd49iUyFARsnBvLoJQFDbzACCUpcQ3JC3cRdDBnFWr
-	72xA==
-X-Received: by 2002:a05:6a00:418e:b0:8e0:f7a5:8875 with SMTP id d2e1a72fcca58-8e4ff0f7b01mr760034b3a.22.1796772204912;
-        Tue, 08 Dec 2026 15:23:24 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e52b0325fcsm218265b3a.5.2026.12.08.15.23.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 15:23:24 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alban Bedel <albeu@free.fr>,
-	Antony Pavlov <antonynpavlov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v6 7/7] MIPS: ath79: remove the old clock code
-Date: Tue,  8 Dec 2026 15:23:09 -0800
-Message-ID: <20261208232309.156415-8-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208232309.156415-1-rosenp@gmail.com>
-References: <20261208232309.156415-1-rosenp@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796772299; x=1828308299;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=qH7HQrvbarG5kvbTnEd+olVCJOlB+2IH+o4vCjvVPKI=;
+  b=MJdMITBaKA7LB7WP7MdvJl+wZa+eC94I0zgbepzeMx03A+lgXP18HxRW
+   CxBIDpTBUGJMoYQPdoqew8agr299fVzsD6+cuHAkPVOxzAtnWw5k8ZEDF
+   p0qltbeL5rh+JI/o6WLgSFqRvYJGbaX6g1T3Qju4tS01ijO6ELzEfmp36
+   3AMmVcf+I/7PkOS2Jko1UI9rqmeNsBs4tkHOimANyojRf3IhxaCBB+C9m
+   zFgSBDJAU3+X7cPuNhTEAAKDak6jVDCZo0nHmqjHBFansunsKRorksd+z
+   KEwmk5+o+A/s8YOTdp2spnUO8sNQdcrESPoa2tSV3BfR19GPsDtBidxnF
+   Q==;
+X-CSE-ConnectionGUID: jWv0Bu97QQC3NAAW/eGoOQ==
+X-CSE-MsgGUID: vscScDt9SxqfEUNGqwQa2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5715545"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5715545"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:24:58 -0800
+X-CSE-ConnectionGUID: OXGXvsxMS1OmEVWNOYAAug==
+X-CSE-MsgGUID: WfGtnyhoSFaO6whjbyO7dg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14925466"
+Received: from jmaxwel1-mobl.amr.corp.intel.com (HELO [10.125.108.220]) ([10.125.108.220])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:24:58 -0800
+Message-ID: <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
+Date: Tue, 8 Dec 2026 15:24:56 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,674 +73,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
+ access
+To: Derek Parker <deparker@redhat.com>, bpf@vger.kernel.org
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, tglx@kernel.org, mingo@redhat.com,
+ bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ mhiramat@kernel.org, oleg@redhat.com, peterz@infradead.org,
+ rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261208213000.2441599-1-deparker@redhat.com>
+ <20261208213000.2441599-3-deparker@redhat.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261208213000.2441599-3-deparker@redhat.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The clk-ath79 driver in drivers/clk has replaced arch/mips/ath79/clock.c,
-which is no longer built. Remove it.
+On 12/8/26 13:29, Derek Parker wrote:
+> On x86-64, register numbers 0-15 select XMM0-XMM15. Copy the low 8 or
+> 16 bytes even if the task uses AVX or AVX-512. The upper YMM/ZMM bits
+> are not returned. Return -EINVAL for register numbers outside 0-15 or
+> any other length, including 32 and 64 bytes.
+> 
+> Read from the task's fpstate. Save live registers first, without setting
+> TIF_NEED_FPU_LOAD. Sampling should not force a restore on return to
+> user space. Return zeroes for an SSE component in XSAVE init state.
+> 
+> Check for an active fpregs_lock() section before taking the lock. On
+> KVM guest exit the fpstate pointer can already refer to the task while
+> the hardware still holds guest registers. Checking ownership under the
+> lock alone would miss that case. Once locked, reject kernel FPU use
+> and guest fpstate before copying the register.
+XSAVE and the FPU code is ... not nice. We're going to need
+substantially more motivation than that to justify something poking this
+deeply into its core.
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- arch/mips/ath79/Makefile |   3 -
- arch/mips/ath79/clock.c  | 638 ---------------------------------------
- 2 files changed, 641 deletions(-)
- delete mode 100644 arch/mips/ath79/clock.c
+> +static bool fpregs_lock_active(void)
+> +{
+> +	if (IS_ENABLED(CONFIG_PREEMPT_RT))
+> +		return preempt_count() & PREEMPT_MASK;
+> +	return softirq_count();
+> +}
 
-diff --git a/arch/mips/ath79/Makefile b/arch/mips/ath79/Makefile
-index b78ffdc9b389..5df55b5e1c15 100644
---- a/arch/mips/ath79/Makefile
-+++ b/arch/mips/ath79/Makefile
-@@ -8,7 +8,4 @@
- 
- obj-y	:= prom.o setup.o common.o
- 
--# replaced by the clk-ath79 driver
--obj-$(if $(CONFIG_COMMON_CLK_ATH79),,y) += clock.o
--
- obj-$(CONFIG_EARLY_PRINTK)		+= early_printk.o
-diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
-deleted file mode 100644
-index 5c366965831e..000000000000
---- a/arch/mips/ath79/clock.c
-+++ /dev/null
-@@ -1,638 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/*
-- *  Atheros AR71XX/AR724X/AR913X common routines
-- *
-- *  Copyright (C) 2010-2011 Jaiganesh Narayanan <jnarayanan@atheros.com>
-- *  Copyright (C) 2011 Gabor Juhos <juhosg@openwrt.org>
-- *
-- *  Parts of this file are based on Atheros' 2.6.15/2.6.31 BSP
-- */
--
--#include <linux/kernel.h>
--#include <linux/init.h>
--#include <linux/io.h>
--#include <linux/err.h>
--#include <linux/clk.h>
--#include <linux/clkdev.h>
--#include <linux/clk-provider.h>
--#include <linux/of.h>
--#include <linux/of_address.h>
--#include <dt-bindings/clock/ath79-clk.h>
--
--#include <asm/div64.h>
--
--#include <asm/mach-ath79/ath79.h>
--#include <asm/mach-ath79/ar71xx_regs.h>
--#include "common.h"
--
--#define ATH79_CLK_NUM	(ATH79_CLK_MDIO + 1)
--
--static struct clk *clks[ATH79_CLK_NUM];
--static struct clk_onecell_data clk_data = {
--	.clks = clks,
--	.clk_num = ARRAY_SIZE(clks),
--};
--
--static const char * const clk_names[ATH79_CLK_NUM] = {
--	[ATH79_CLK_CPU] = "cpu",
--	[ATH79_CLK_DDR] = "ddr",
--	[ATH79_CLK_AHB] = "ahb",
--	[ATH79_CLK_REF] = "ref",
--	[ATH79_CLK_MDIO] = "mdio",
--};
--
--static const char * __init ath79_clk_name(int type)
--{
--	BUG_ON(type >= ARRAY_SIZE(clk_names) || !clk_names[type]);
--	return clk_names[type];
--}
--
--static void __init __ath79_set_clk(int type, const char *name, struct clk *clk)
--{
--	if (IS_ERR(clk))
--		panic("failed to allocate %s clock structure", clk_names[type]);
--
--	clks[type] = clk;
--	clk_register_clkdev(clk, name, NULL);
--}
--
--static struct clk * __init ath79_set_clk(int type, unsigned long rate)
--{
--	const char *name = ath79_clk_name(type);
--	struct clk *clk;
--
--	clk = clk_register_fixed_rate(NULL, name, NULL, 0, rate);
--	__ath79_set_clk(type, name, clk);
--	return clk;
--}
--
--static struct clk * __init ath79_set_ff_clk(int type, const char *parent,
--					    unsigned int mult, unsigned int div)
--{
--	const char *name = ath79_clk_name(type);
--	struct clk *clk;
--
--	clk = clk_register_fixed_factor(NULL, name, parent, 0, mult, div);
--	__ath79_set_clk(type, name, clk);
--	return clk;
--}
--
--static unsigned long __init ath79_get_ref_rate(void)
--{
--	if (!clks[ATH79_CLK_REF])
--		panic("ath79: no reference clock");
--
--	return clk_get_rate(clks[ATH79_CLK_REF]);
--}
--
--static void __init ar71xx_clocks_init(void __iomem *pll_base)
--{
--	unsigned long ref_rate;
--	unsigned long cpu_rate;
--	unsigned long ddr_rate;
--	unsigned long ahb_rate;
--	u32 pll;
--	u32 freq;
--	u32 div;
--
--	ref_rate = ath79_get_ref_rate();
--
--	pll = __raw_readl(pll_base + AR71XX_PLL_REG_CPU_CONFIG);
--
--	div = ((pll >> AR71XX_PLL_FB_SHIFT) & AR71XX_PLL_FB_MASK) + 1;
--	freq = div * ref_rate;
--
--	div = ((pll >> AR71XX_CPU_DIV_SHIFT) & AR71XX_CPU_DIV_MASK) + 1;
--	cpu_rate = freq / div;
--
--	div = ((pll >> AR71XX_DDR_DIV_SHIFT) & AR71XX_DDR_DIV_MASK) + 1;
--	ddr_rate = freq / div;
--
--	div = (((pll >> AR71XX_AHB_DIV_SHIFT) & AR71XX_AHB_DIV_MASK) + 1) * 2;
--	ahb_rate = cpu_rate / div;
--
--	ath79_set_clk(ATH79_CLK_CPU, cpu_rate);
--	ath79_set_clk(ATH79_CLK_DDR, ddr_rate);
--	ath79_set_clk(ATH79_CLK_AHB, ahb_rate);
--}
--
--static void __init ar724x_clocks_init(void __iomem *pll_base)
--{
--	u32 mult, div, ddr_div, ahb_div;
--	u32 pll;
--
--	ath79_get_ref_rate();
--
--	pll = __raw_readl(pll_base + AR724X_PLL_REG_CPU_CONFIG);
--
--	mult = ((pll >> AR724X_PLL_FB_SHIFT) & AR724X_PLL_FB_MASK);
--	div = ((pll >> AR724X_PLL_REF_DIV_SHIFT) & AR724X_PLL_REF_DIV_MASK) * 2;
--
--	ddr_div = ((pll >> AR724X_DDR_DIV_SHIFT) & AR724X_DDR_DIV_MASK) + 1;
--	ahb_div = (((pll >> AR724X_AHB_DIV_SHIFT) & AR724X_AHB_DIV_MASK) + 1) * 2;
--
--	ath79_set_ff_clk(ATH79_CLK_CPU, "ref", mult, div);
--	ath79_set_ff_clk(ATH79_CLK_DDR, "ref", mult, div * ddr_div);
--	ath79_set_ff_clk(ATH79_CLK_AHB, "ref", mult, div * ahb_div);
--}
--
--static void __init ar933x_clocks_init(void __iomem *pll_base)
--{
--	u32 clock_ctrl;
--	u32 ref_div;
--	u32 ninit_mul;
--	u32 out_div;
--
--	u32 cpu_div;
--	u32 ddr_div;
--	u32 ahb_div;
--
--	ath79_get_ref_rate();
--
--	clock_ctrl = __raw_readl(pll_base + AR933X_PLL_CLOCK_CTRL_REG);
--	if (clock_ctrl & AR933X_PLL_CLOCK_CTRL_BYPASS) {
--		ref_div = 1;
--		ninit_mul = 1;
--		out_div = 1;
--
--		cpu_div = 1;
--		ddr_div = 1;
--		ahb_div = 1;
--	} else {
--		u32 cpu_config;
--		u32 t;
--
--		cpu_config = __raw_readl(pll_base + AR933X_PLL_CPU_CONFIG_REG);
--
--		t = (cpu_config >> AR933X_PLL_CPU_CONFIG_REFDIV_SHIFT) &
--		    AR933X_PLL_CPU_CONFIG_REFDIV_MASK;
--		ref_div = t;
--
--		ninit_mul = (cpu_config >> AR933X_PLL_CPU_CONFIG_NINT_SHIFT) &
--		    AR933X_PLL_CPU_CONFIG_NINT_MASK;
--
--		t = (cpu_config >> AR933X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
--		    AR933X_PLL_CPU_CONFIG_OUTDIV_MASK;
--		if (t == 0)
--			t = 1;
--
--		out_div = (1 << t);
--
--		cpu_div = ((clock_ctrl >> AR933X_PLL_CLOCK_CTRL_CPU_DIV_SHIFT) &
--		     AR933X_PLL_CLOCK_CTRL_CPU_DIV_MASK) + 1;
--
--		ddr_div = ((clock_ctrl >> AR933X_PLL_CLOCK_CTRL_DDR_DIV_SHIFT) &
--		      AR933X_PLL_CLOCK_CTRL_DDR_DIV_MASK) + 1;
--
--		ahb_div = ((clock_ctrl >> AR933X_PLL_CLOCK_CTRL_AHB_DIV_SHIFT) &
--		     AR933X_PLL_CLOCK_CTRL_AHB_DIV_MASK) + 1;
--	}
--
--	ath79_set_ff_clk(ATH79_CLK_CPU, "ref", ninit_mul,
--			 ref_div * out_div * cpu_div);
--	ath79_set_ff_clk(ATH79_CLK_DDR, "ref", ninit_mul,
--			 ref_div * out_div * ddr_div);
--	ath79_set_ff_clk(ATH79_CLK_AHB, "ref", ninit_mul,
--			 ref_div * out_div * ahb_div);
--}
--
--static u32 __init ar934x_get_pll_freq(u32 ref, u32 ref_div, u32 nint, u32 nfrac,
--				      u32 frac, u32 out_div)
--{
--	u64 t;
--	u32 ret;
--
--	t = ref;
--	t *= nint;
--	do_div(t, ref_div);
--	ret = t;
--
--	t = ref;
--	t *= nfrac;
--	do_div(t, ref_div * frac);
--	ret += t;
--
--	ret /= (1 << out_div);
--	return ret;
--}
--
--static void __init ar934x_clocks_init(void __iomem *pll_base)
--{
--	unsigned long ref_rate;
--	unsigned long cpu_rate;
--	unsigned long ddr_rate;
--	unsigned long ahb_rate;
--	u32 pll, out_div, ref_div, nint, nfrac, frac, clk_ctrl, postdiv;
--	u32 cpu_pll, ddr_pll;
--	void __iomem *dpll_base;
--
--	dpll_base = ioremap(AR934X_SRIF_BASE, AR934X_SRIF_SIZE);
--
--	ref_rate = ath79_get_ref_rate();
--
--	pll = __raw_readl(dpll_base + AR934X_SRIF_CPU_DPLL2_REG);
--	if (pll & AR934X_SRIF_DPLL2_LOCAL_PLL) {
--		out_div = (pll >> AR934X_SRIF_DPLL2_OUTDIV_SHIFT) &
--			  AR934X_SRIF_DPLL2_OUTDIV_MASK;
--		pll = __raw_readl(dpll_base + AR934X_SRIF_CPU_DPLL1_REG);
--		nint = (pll >> AR934X_SRIF_DPLL1_NINT_SHIFT) &
--		       AR934X_SRIF_DPLL1_NINT_MASK;
--		nfrac = pll & AR934X_SRIF_DPLL1_NFRAC_MASK;
--		ref_div = (pll >> AR934X_SRIF_DPLL1_REFDIV_SHIFT) &
--			  AR934X_SRIF_DPLL1_REFDIV_MASK;
--		frac = 1 << 18;
--	} else {
--		pll = __raw_readl(pll_base + AR934X_PLL_CPU_CONFIG_REG);
--		out_div = (pll >> AR934X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
--			AR934X_PLL_CPU_CONFIG_OUTDIV_MASK;
--		ref_div = (pll >> AR934X_PLL_CPU_CONFIG_REFDIV_SHIFT) &
--			  AR934X_PLL_CPU_CONFIG_REFDIV_MASK;
--		nint = (pll >> AR934X_PLL_CPU_CONFIG_NINT_SHIFT) &
--		       AR934X_PLL_CPU_CONFIG_NINT_MASK;
--		nfrac = (pll >> AR934X_PLL_CPU_CONFIG_NFRAC_SHIFT) &
--			AR934X_PLL_CPU_CONFIG_NFRAC_MASK;
--		frac = 1 << 6;
--	}
--
--	cpu_pll = ar934x_get_pll_freq(ref_rate, ref_div, nint,
--				      nfrac, frac, out_div);
--
--	pll = __raw_readl(dpll_base + AR934X_SRIF_DDR_DPLL2_REG);
--	if (pll & AR934X_SRIF_DPLL2_LOCAL_PLL) {
--		out_div = (pll >> AR934X_SRIF_DPLL2_OUTDIV_SHIFT) &
--			  AR934X_SRIF_DPLL2_OUTDIV_MASK;
--		pll = __raw_readl(dpll_base + AR934X_SRIF_DDR_DPLL1_REG);
--		nint = (pll >> AR934X_SRIF_DPLL1_NINT_SHIFT) &
--		       AR934X_SRIF_DPLL1_NINT_MASK;
--		nfrac = pll & AR934X_SRIF_DPLL1_NFRAC_MASK;
--		ref_div = (pll >> AR934X_SRIF_DPLL1_REFDIV_SHIFT) &
--			  AR934X_SRIF_DPLL1_REFDIV_MASK;
--		frac = 1 << 18;
--	} else {
--		pll = __raw_readl(pll_base + AR934X_PLL_DDR_CONFIG_REG);
--		out_div = (pll >> AR934X_PLL_DDR_CONFIG_OUTDIV_SHIFT) &
--			  AR934X_PLL_DDR_CONFIG_OUTDIV_MASK;
--		ref_div = (pll >> AR934X_PLL_DDR_CONFIG_REFDIV_SHIFT) &
--			   AR934X_PLL_DDR_CONFIG_REFDIV_MASK;
--		nint = (pll >> AR934X_PLL_DDR_CONFIG_NINT_SHIFT) &
--		       AR934X_PLL_DDR_CONFIG_NINT_MASK;
--		nfrac = (pll >> AR934X_PLL_DDR_CONFIG_NFRAC_SHIFT) &
--			AR934X_PLL_DDR_CONFIG_NFRAC_MASK;
--		frac = 1 << 10;
--	}
--
--	ddr_pll = ar934x_get_pll_freq(ref_rate, ref_div, nint,
--				      nfrac, frac, out_div);
--
--	clk_ctrl = __raw_readl(pll_base + AR934X_PLL_CPU_DDR_CLK_CTRL_REG);
--
--	postdiv = (clk_ctrl >> AR934X_PLL_CPU_DDR_CLK_CTRL_CPU_POST_DIV_SHIFT) &
--		  AR934X_PLL_CPU_DDR_CLK_CTRL_CPU_POST_DIV_MASK;
--
--	if (clk_ctrl & AR934X_PLL_CPU_DDR_CLK_CTRL_CPU_PLL_BYPASS)
--		cpu_rate = ref_rate;
--	else if (clk_ctrl & AR934X_PLL_CPU_DDR_CLK_CTRL_CPUCLK_FROM_CPUPLL)
--		cpu_rate = cpu_pll / (postdiv + 1);
--	else
--		cpu_rate = ddr_pll / (postdiv + 1);
--
--	postdiv = (clk_ctrl >> AR934X_PLL_CPU_DDR_CLK_CTRL_DDR_POST_DIV_SHIFT) &
--		  AR934X_PLL_CPU_DDR_CLK_CTRL_DDR_POST_DIV_MASK;
--
--	if (clk_ctrl & AR934X_PLL_CPU_DDR_CLK_CTRL_DDR_PLL_BYPASS)
--		ddr_rate = ref_rate;
--	else if (clk_ctrl & AR934X_PLL_CPU_DDR_CLK_CTRL_DDRCLK_FROM_DDRPLL)
--		ddr_rate = ddr_pll / (postdiv + 1);
--	else
--		ddr_rate = cpu_pll / (postdiv + 1);
--
--	postdiv = (clk_ctrl >> AR934X_PLL_CPU_DDR_CLK_CTRL_AHB_POST_DIV_SHIFT) &
--		  AR934X_PLL_CPU_DDR_CLK_CTRL_AHB_POST_DIV_MASK;
--
--	if (clk_ctrl & AR934X_PLL_CPU_DDR_CLK_CTRL_AHB_PLL_BYPASS)
--		ahb_rate = ref_rate;
--	else if (clk_ctrl & AR934X_PLL_CPU_DDR_CLK_CTRL_AHBCLK_FROM_DDRPLL)
--		ahb_rate = ddr_pll / (postdiv + 1);
--	else
--		ahb_rate = cpu_pll / (postdiv + 1);
--
--	ath79_set_clk(ATH79_CLK_CPU, cpu_rate);
--	ath79_set_clk(ATH79_CLK_DDR, ddr_rate);
--	ath79_set_clk(ATH79_CLK_AHB, ahb_rate);
--
--	clk_ctrl = __raw_readl(pll_base + AR934X_PLL_SWITCH_CLOCK_CONTROL_REG);
--	if (clk_ctrl & AR934X_PLL_SWITCH_CLOCK_CONTROL_MDIO_CLK_SEL)
--		ath79_set_clk(ATH79_CLK_MDIO, 100 * 1000 * 1000);
--
--	iounmap(dpll_base);
--}
--
--static void __init qca953x_clocks_init(void __iomem *pll_base)
--{
--	unsigned long ref_rate;
--	unsigned long cpu_rate;
--	unsigned long ddr_rate;
--	unsigned long ahb_rate;
--	u32 pll, out_div, ref_div, nint, frac, clk_ctrl, postdiv;
--	u32 cpu_pll, ddr_pll;
--	u32 dith;
--
--	ref_rate = ath79_get_ref_rate();
--
--	pll = __raw_readl(pll_base + QCA953X_PLL_CPU_CONFIG_REG);
--	out_div = (pll >> QCA953X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
--		  QCA953X_PLL_CPU_CONFIG_OUTDIV_MASK;
--	ref_div = (pll >> QCA953X_PLL_CPU_CONFIG_REFDIV_SHIFT) &
--		  QCA953X_PLL_CPU_CONFIG_REFDIV_MASK;
--	nint = (pll >> QCA953X_PLL_CPU_CONFIG_NINT_SHIFT) &
--	       QCA953X_PLL_CPU_CONFIG_NINT_MASK;
--	frac = (pll >> QCA953X_PLL_CPU_CONFIG_NFRAC_SHIFT) &
--	       QCA953X_PLL_CPU_CONFIG_NFRAC_MASK;
--
--	cpu_pll = nint * ref_rate / ref_div;
--
--	/*
--	 * With dithering enabled, the hardware sweeps the fraction between
--	 * MIN and MAX: the one read above is just a sample. Use the mean.
--	 */
--	dith = __raw_readl(pll_base + QCA953X_PLL_CPU_DIT_FRAC_REG);
--	if (dith & QCA953X_PLL_DIT_FRAC_EN) {
--		u32 fmin = (dith >> QCA953X_PLL_CPU_DIT_FRAC_MIN_SHIFT) &
--			   QCA953X_PLL_CPU_DIT_FRAC_MIN_MASK;
--		u32 fmax = (dith >> QCA953X_PLL_CPU_DIT_FRAC_MAX_SHIFT) &
--			   QCA953X_PLL_CPU_DIT_FRAC_MAX_MASK;
--
--		cpu_pll += (fmin + fmax) * (ref_rate >> 6) / (2 * ref_div);
--	} else {
--		cpu_pll += frac * (ref_rate >> 6) / ref_div;
--	}
--	cpu_pll /= (1 << out_div);
--
--	pll = __raw_readl(pll_base + QCA953X_PLL_DDR_CONFIG_REG);
--	out_div = (pll >> QCA953X_PLL_DDR_CONFIG_OUTDIV_SHIFT) &
--		  QCA953X_PLL_DDR_CONFIG_OUTDIV_MASK;
--	ref_div = (pll >> QCA953X_PLL_DDR_CONFIG_REFDIV_SHIFT) &
--		  QCA953X_PLL_DDR_CONFIG_REFDIV_MASK;
--	nint = (pll >> QCA953X_PLL_DDR_CONFIG_NINT_SHIFT) &
--	       QCA953X_PLL_DDR_CONFIG_NINT_MASK;
--	frac = (pll >> QCA953X_PLL_DDR_CONFIG_NFRAC_SHIFT) &
--	       QCA953X_PLL_DDR_CONFIG_NFRAC_MASK;
--
--	ddr_pll = nint * ref_rate / ref_div;
--	ddr_pll += frac * (ref_rate >> 6) / (ref_div << 4);
--	ddr_pll /= (1 << out_div);
--
--	clk_ctrl = __raw_readl(pll_base + QCA953X_PLL_CLK_CTRL_REG);
--
--	postdiv = (clk_ctrl >> QCA953X_PLL_CLK_CTRL_CPU_POST_DIV_SHIFT) &
--		  QCA953X_PLL_CLK_CTRL_CPU_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA953X_PLL_CLK_CTRL_CPU_PLL_BYPASS)
--		cpu_rate = ref_rate;
--	else if (clk_ctrl & QCA953X_PLL_CLK_CTRL_CPUCLK_FROM_CPUPLL)
--		cpu_rate = cpu_pll / (postdiv + 1);
--	else
--		cpu_rate = ddr_pll / (postdiv + 1);
--
--	postdiv = (clk_ctrl >> QCA953X_PLL_CLK_CTRL_DDR_POST_DIV_SHIFT) &
--		  QCA953X_PLL_CLK_CTRL_DDR_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA953X_PLL_CLK_CTRL_DDR_PLL_BYPASS)
--		ddr_rate = ref_rate;
--	else if (clk_ctrl & QCA953X_PLL_CLK_CTRL_DDRCLK_FROM_DDRPLL)
--		ddr_rate = ddr_pll / (postdiv + 1);
--	else
--		ddr_rate = cpu_pll / (postdiv + 1);
--
--	postdiv = (clk_ctrl >> QCA953X_PLL_CLK_CTRL_AHB_POST_DIV_SHIFT) &
--		  QCA953X_PLL_CLK_CTRL_AHB_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA953X_PLL_CLK_CTRL_AHB_PLL_BYPASS)
--		ahb_rate = ref_rate;
--	else if (clk_ctrl & QCA953X_PLL_CLK_CTRL_AHBCLK_FROM_DDRPLL)
--		ahb_rate = ddr_pll / (postdiv + 1);
--	else
--		ahb_rate = cpu_pll / (postdiv + 1);
--
--	ath79_set_clk(ATH79_CLK_CPU, cpu_rate);
--	ath79_set_clk(ATH79_CLK_DDR, ddr_rate);
--	ath79_set_clk(ATH79_CLK_AHB, ahb_rate);
--}
--
--static void __init qca955x_clocks_init(void __iomem *pll_base)
--{
--	unsigned long ref_rate;
--	unsigned long cpu_rate;
--	unsigned long ddr_rate;
--	unsigned long ahb_rate;
--	u32 pll, out_div, ref_div, nint, frac, clk_ctrl, postdiv;
--	u32 cpu_pll, ddr_pll;
--
--	ref_rate = ath79_get_ref_rate();
--
--	pll = __raw_readl(pll_base + QCA955X_PLL_CPU_CONFIG_REG);
--	out_div = (pll >> QCA955X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
--		  QCA955X_PLL_CPU_CONFIG_OUTDIV_MASK;
--	ref_div = (pll >> QCA955X_PLL_CPU_CONFIG_REFDIV_SHIFT) &
--		  QCA955X_PLL_CPU_CONFIG_REFDIV_MASK;
--	nint = (pll >> QCA955X_PLL_CPU_CONFIG_NINT_SHIFT) &
--	       QCA955X_PLL_CPU_CONFIG_NINT_MASK;
--	frac = (pll >> QCA955X_PLL_CPU_CONFIG_NFRAC_SHIFT) &
--	       QCA955X_PLL_CPU_CONFIG_NFRAC_MASK;
--
--	cpu_pll = nint * ref_rate / ref_div;
--	cpu_pll += frac * ref_rate / (ref_div * (1 << 6));
--	cpu_pll /= (1 << out_div);
--
--	pll = __raw_readl(pll_base + QCA955X_PLL_DDR_CONFIG_REG);
--	out_div = (pll >> QCA955X_PLL_DDR_CONFIG_OUTDIV_SHIFT) &
--		  QCA955X_PLL_DDR_CONFIG_OUTDIV_MASK;
--	ref_div = (pll >> QCA955X_PLL_DDR_CONFIG_REFDIV_SHIFT) &
--		  QCA955X_PLL_DDR_CONFIG_REFDIV_MASK;
--	nint = (pll >> QCA955X_PLL_DDR_CONFIG_NINT_SHIFT) &
--	       QCA955X_PLL_DDR_CONFIG_NINT_MASK;
--	frac = (pll >> QCA955X_PLL_DDR_CONFIG_NFRAC_SHIFT) &
--	       QCA955X_PLL_DDR_CONFIG_NFRAC_MASK;
--
--	ddr_pll = nint * ref_rate / ref_div;
--	ddr_pll += frac * ref_rate / (ref_div * (1 << 10));
--	ddr_pll /= (1 << out_div);
--
--	clk_ctrl = __raw_readl(pll_base + QCA955X_PLL_CLK_CTRL_REG);
--
--	postdiv = (clk_ctrl >> QCA955X_PLL_CLK_CTRL_CPU_POST_DIV_SHIFT) &
--		  QCA955X_PLL_CLK_CTRL_CPU_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA955X_PLL_CLK_CTRL_CPU_PLL_BYPASS)
--		cpu_rate = ref_rate;
--	else if (clk_ctrl & QCA955X_PLL_CLK_CTRL_CPUCLK_FROM_CPUPLL)
--		cpu_rate = ddr_pll / (postdiv + 1);
--	else
--		cpu_rate = cpu_pll / (postdiv + 1);
--
--	postdiv = (clk_ctrl >> QCA955X_PLL_CLK_CTRL_DDR_POST_DIV_SHIFT) &
--		  QCA955X_PLL_CLK_CTRL_DDR_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA955X_PLL_CLK_CTRL_DDR_PLL_BYPASS)
--		ddr_rate = ref_rate;
--	else if (clk_ctrl & QCA955X_PLL_CLK_CTRL_DDRCLK_FROM_DDRPLL)
--		ddr_rate = cpu_pll / (postdiv + 1);
--	else
--		ddr_rate = ddr_pll / (postdiv + 1);
--
--	postdiv = (clk_ctrl >> QCA955X_PLL_CLK_CTRL_AHB_POST_DIV_SHIFT) &
--		  QCA955X_PLL_CLK_CTRL_AHB_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA955X_PLL_CLK_CTRL_AHB_PLL_BYPASS)
--		ahb_rate = ref_rate;
--	else if (clk_ctrl & QCA955X_PLL_CLK_CTRL_AHBCLK_FROM_DDRPLL)
--		ahb_rate = ddr_pll / (postdiv + 1);
--	else
--		ahb_rate = cpu_pll / (postdiv + 1);
--
--	ath79_set_clk(ATH79_CLK_CPU, cpu_rate);
--	ath79_set_clk(ATH79_CLK_DDR, ddr_rate);
--	ath79_set_clk(ATH79_CLK_AHB, ahb_rate);
--}
--
--static void __init qca956x_clocks_init(void __iomem *pll_base)
--{
--	unsigned long ref_rate;
--	unsigned long cpu_rate;
--	unsigned long ddr_rate;
--	unsigned long ahb_rate;
--	u32 pll, out_div, ref_div, nint, hfrac, lfrac, clk_ctrl, postdiv;
--	u32 cpu_pll, ddr_pll;
--
--	ref_rate = ath79_get_ref_rate();
--
--	pll = __raw_readl(pll_base + QCA956X_PLL_CPU_CONFIG_REG);
--	out_div = (pll >> QCA956X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
--		  QCA956X_PLL_CPU_CONFIG_OUTDIV_MASK;
--	ref_div = (pll >> QCA956X_PLL_CPU_CONFIG_REFDIV_SHIFT) &
--		  QCA956X_PLL_CPU_CONFIG_REFDIV_MASK;
--
--	pll = __raw_readl(pll_base + QCA956X_PLL_CPU_CONFIG1_REG);
--	nint = (pll >> QCA956X_PLL_CPU_CONFIG1_NINT_SHIFT) &
--	       QCA956X_PLL_CPU_CONFIG1_NINT_MASK;
--	hfrac = (pll >> QCA956X_PLL_CPU_CONFIG1_NFRAC_H_SHIFT) &
--	       QCA956X_PLL_CPU_CONFIG1_NFRAC_H_MASK;
--	lfrac = (pll >> QCA956X_PLL_CPU_CONFIG1_NFRAC_L_SHIFT) &
--	       QCA956X_PLL_CPU_CONFIG1_NFRAC_L_MASK;
--
--	cpu_pll = nint * ref_rate / ref_div;
--	cpu_pll += (lfrac * ref_rate) / ((ref_div * 25) << 13);
--	cpu_pll += (hfrac >> 13) * ref_rate / ref_div;
--	cpu_pll /= (1 << out_div);
--
--	pll = __raw_readl(pll_base + QCA956X_PLL_DDR_CONFIG_REG);
--	out_div = (pll >> QCA956X_PLL_DDR_CONFIG_OUTDIV_SHIFT) &
--		  QCA956X_PLL_DDR_CONFIG_OUTDIV_MASK;
--	ref_div = (pll >> QCA956X_PLL_DDR_CONFIG_REFDIV_SHIFT) &
--		  QCA956X_PLL_DDR_CONFIG_REFDIV_MASK;
--	pll = __raw_readl(pll_base + QCA956X_PLL_DDR_CONFIG1_REG);
--	nint = (pll >> QCA956X_PLL_DDR_CONFIG1_NINT_SHIFT) &
--	       QCA956X_PLL_DDR_CONFIG1_NINT_MASK;
--	hfrac = (pll >> QCA956X_PLL_DDR_CONFIG1_NFRAC_H_SHIFT) &
--	       QCA956X_PLL_DDR_CONFIG1_NFRAC_H_MASK;
--	lfrac = (pll >> QCA956X_PLL_DDR_CONFIG1_NFRAC_L_SHIFT) &
--	       QCA956X_PLL_DDR_CONFIG1_NFRAC_L_MASK;
--
--	ddr_pll = nint * ref_rate / ref_div;
--	ddr_pll += (lfrac * ref_rate) / ((ref_div * 25) << 13);
--	ddr_pll += (hfrac >> 13) * ref_rate / ref_div;
--	ddr_pll /= (1 << out_div);
--
--	clk_ctrl = __raw_readl(pll_base + QCA956X_PLL_CLK_CTRL_REG);
--
--	postdiv = (clk_ctrl >> QCA956X_PLL_CLK_CTRL_CPU_POST_DIV_SHIFT) &
--		  QCA956X_PLL_CLK_CTRL_CPU_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA956X_PLL_CLK_CTRL_CPU_PLL_BYPASS)
--		cpu_rate = ref_rate;
--	else if (clk_ctrl & QCA956X_PLL_CLK_CTRL_CPU_DDRCLK_FROM_CPUPLL)
--		cpu_rate = ddr_pll / (postdiv + 1);
--	else
--		cpu_rate = cpu_pll / (postdiv + 1);
--
--	postdiv = (clk_ctrl >> QCA956X_PLL_CLK_CTRL_DDR_POST_DIV_SHIFT) &
--		  QCA956X_PLL_CLK_CTRL_DDR_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA956X_PLL_CLK_CTRL_DDR_PLL_BYPASS)
--		ddr_rate = ref_rate;
--	else if (clk_ctrl & QCA956X_PLL_CLK_CTRL_CPU_DDRCLK_FROM_DDRPLL)
--		ddr_rate = cpu_pll / (postdiv + 1);
--	else
--		ddr_rate = ddr_pll / (postdiv + 1);
--
--	postdiv = (clk_ctrl >> QCA956X_PLL_CLK_CTRL_AHB_POST_DIV_SHIFT) &
--		  QCA956X_PLL_CLK_CTRL_AHB_POST_DIV_MASK;
--
--	if (clk_ctrl & QCA956X_PLL_CLK_CTRL_AHB_PLL_BYPASS)
--		ahb_rate = ref_rate;
--	else if (clk_ctrl & QCA956X_PLL_CLK_CTRL_AHBCLK_FROM_DDRPLL)
--		ahb_rate = ddr_pll / (postdiv + 1);
--	else
--		ahb_rate = cpu_pll / (postdiv + 1);
--
--	ath79_set_clk(ATH79_CLK_CPU, cpu_rate);
--	ath79_set_clk(ATH79_CLK_DDR, ddr_rate);
--	ath79_set_clk(ATH79_CLK_AHB, ahb_rate);
--}
--
--static void __init ath79_clocks_init_dt(struct device_node *np)
--{
--	struct clk *ref_clk;
--	void __iomem *pll_base;
--
--	ref_clk = of_clk_get(np, 0);
--	if (!IS_ERR(ref_clk))
--		clks[ATH79_CLK_REF] = ref_clk;
--
--	pll_base = of_iomap(np, 0);
--	if (!pll_base) {
--		pr_err("%pOF: can't map pll registers\n", np);
--		goto err_clk;
--	}
--
--	if (of_device_is_compatible(np, "qca,ar7100-pll"))
--		ar71xx_clocks_init(pll_base);
--	else if (of_device_is_compatible(np, "qca,ar7240-pll") ||
--		 of_device_is_compatible(np, "qca,ar9130-pll"))
--		ar724x_clocks_init(pll_base);
--	else if (of_device_is_compatible(np, "qca,ar9330-pll"))
--		ar933x_clocks_init(pll_base);
--	else if (of_device_is_compatible(np, "qca,ar9340-pll"))
--		ar934x_clocks_init(pll_base);
--	else if (of_device_is_compatible(np, "qca,qca9530-pll"))
--		qca953x_clocks_init(pll_base);
--	else if (of_device_is_compatible(np, "qca,qca9550-pll"))
--		qca955x_clocks_init(pll_base);
--	else if (of_device_is_compatible(np, "qca,qca9560-pll"))
--		qca956x_clocks_init(pll_base);
--
--	if (!clks[ATH79_CLK_MDIO])
--		clks[ATH79_CLK_MDIO] = clks[ATH79_CLK_REF];
--
--	if (of_clk_add_provider(np, of_clk_src_onecell_get, &clk_data)) {
--		pr_err("%pOF: could not register clk provider\n", np);
--		goto err_iounmap;
--	}
--
--	return;
--
--err_iounmap:
--	iounmap(pll_base);
--
--err_clk:
--	clk_put(ref_clk);
--}
--
--CLK_OF_DECLARE(ar7100_clk, "qca,ar7100-pll", ath79_clocks_init_dt);
--CLK_OF_DECLARE(ar7240_clk, "qca,ar7240-pll", ath79_clocks_init_dt);
--CLK_OF_DECLARE(ar9130_clk, "qca,ar9130-pll", ath79_clocks_init_dt);
--CLK_OF_DECLARE(ar9330_clk, "qca,ar9330-pll", ath79_clocks_init_dt);
--CLK_OF_DECLARE(ar9340_clk, "qca,ar9340-pll", ath79_clocks_init_dt);
--CLK_OF_DECLARE(ar9530_clk, "qca,qca9530-pll", ath79_clocks_init_dt);
--CLK_OF_DECLARE(ar9550_clk, "qca,qca9550-pll", ath79_clocks_init_dt);
--CLK_OF_DECLARE(ar9560_clk, "qca,qca9560-pll", ath79_clocks_init_dt);
--- 
-2.56.1
+This just seems like pure voodoo. I don't even know what to say. This
+might actually _work_ implementation wise, but it seems like the most
+fragile of fragile hacks.
 
+> +/*
+> + * Read 8 or 16 bytes of one of the current task's user XMM registers.
+> + *
+> + * Save live user registers to fpstate as fpu_sync_fpstate() does, without
+> + * changing TIF_NEED_FPU_LOAD or forcing a restore on return to user space.
+> + *
+> + * A kprobe can run in the middle of an FPU state change. For example, on
+> + * guest exit fpu_swap_kvm_fpstate() switches the fpstate pointer back to
+> + * the task before restoring its registers. Reject nested fpregs_lock()
+> + * sections before taking a snapshot. Under the lock, kernel_fpu_allowed
+> + * and is_guest tell us whether the kernel or a guest owns the registers.
+> + */
+> +int arch_read_user_simd_reg(u32 regno, void *dst, u32 len)
+> +{
+> +	struct fpstate *fps;
+> +	struct fpu *fpu;
+> +	void *xmm;
+> +	int ret = len;
+> +
+> +	if (regno >= 16 || (len != 8 && len != 16))
+> +		return -EINVAL;
+> +
+> +	if (current->flags & (PF_KTHREAD | PF_USER_WORKER))
+> +		return -EAGAIN;
+> +
+> +	if (fpregs_lock_active())
+> +		return -EAGAIN;
+> +
+> +	fpu = x86_task_fpu(current);
+> +
+> +	fpregs_lock();
+> +
+> +	fps = fpu->fpstate;
+> +	if (!this_cpu_read(kernel_fpu_allowed) || fps->is_guest) {
+> +		ret = -EAGAIN;
+> +		goto out_unlock;
+> +	}
+> +
+> +	if (!test_thread_flag(TIF_NEED_FPU_LOAD))
+> +		save_fpregs_to_fpstate(fpu);
+> +
+> +	if (use_xsave()) {
+> +		/* An absent init-state SSE component represents all zeroes. */
+> +		xmm = get_xsave_addr(&fps->regs.xsave, XFEATURE_SSE);
+> +		if (!xmm) {
+> +			memset(dst, 0, len);
+> +			goto out_unlock;
+> +		}
+> +	} else {
+> +		xmm = &fps->regs.fxsave.xmm_space[0];
+> +	}
+> +
+> +	memcpy(dst, xmm + regno * 16, len);
+> +
+> +out_unlock:
+> +	fpregs_unlock();
+> +	return ret;
+> +}
+> +#endif /* CONFIG_HAVE_USER_SIMD_REG_ACCESS */
+
+Could you talk a little bit about the decisions you made to implement
+this with so many low-level pieces of the FPU infrastructure? Are there
+no other similar users? Was there no code to refactor that can has a
+similar role but can be reused for this task?
+
+Can we make this feature XSAVE-only?
