@@ -1,107 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796744056;
-	b=CJWJOFphbJ6rTbrEUXuUqSXtSC69Cfr+jS2xoHWGxFcxneZEZMmYBv+w29oZm4G5xnJW
-	 ifMzFpdVMdmvXg+aTDxLU3a4lJZiYnf/IQTsNeXMEUCJ77+I2odgkPKgbxQFe186g21Ot
-	 fB3KeNnBiR66q26shbrvUTuCbcbG3TRzKczlS4DsbPgbmvKFQ5ScCAJYRoI/0Dj9AwnzX
-	 lK1RJgXFiPs4K/oep7Bu9292mY8F4yZP/Wzb4LDSVHJWf4othT4DFik3AZcamsJmIo+yF
-	 WAyAaNYeh/4x/86t1ObUaWdnpUV87YeDq84PQhdQNVbTnhR4YmxLDIqLaj1OmXMDivg==
+	b=TSkH6riKdd/Hu7ebNdvdumZZqwBs04CFPgyBLoUL7iOljQy63h26EPZnmuuozc+rKuGT
+	 qS4qmH0zIW5+TKcZ7zHh1gpyuTFO+EORjPQyCnuTlLLsyRlWd8/kwdXwXnbin9/hAiV/k
+	 gE6J7JOYbZeknKwRkwR+RpKxocp1ugQVNA1u9eGR3U7qwzdzwWsGV0voSlcp375qIel/F
+	 lEiXHbPXER5oiKlksoi2wu40KTPaZYOY+bDUHak7/oEyyF8AF6BLRrdqCNqBTNdwl5t2b
+	 FoDn/Rk619luRXNsQuK3Yj963DmxSB4x8s8TyQ3X4EbJDliEw7H4v/P9Ru0aDnD27Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796744056;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
-	b=Cps6rE08vpZL3G9cakbkCgBwGyW5FUcOmG02OmI4kzAHSCbeoO1DpoMNOmGfW/qCB6m+
-	 6rEF4KnUMqvFVvDGliqpSIxLsxnQYE+76C08FMsGQuRDJADDc9OzFjW2HvAvnN/3bVT8+
-	 vNBIm91/XF9FZf2FKWRDwgCzyqmLohTq3wmJcvSy6d9tFpjrDPNPXkXSn07i++Hr1MQg9
-	 Kee44hRGkfluqo5zGceoFWMUE6sQa0M18YtduAOtPt4UdDu7RngpiXHPr+xxiXWa5aCna
-	 G2lWxb9osPu8HkWviZ5QRwXT2yi9tIMOHmR5iscPJmxsxIMjO5vbaj13ZAC4ZJD9uwA==
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=8rNmQTRb9FaVhp1iCsFWJe4M8jhwnYek0lfp7VZGSXY=;
+	b=rx2iL0Khivt9pu+ZJ9K/L8X9MHpME4xCgnBo1ZIydybN0SuMFF93gfiEK5VcCmfnRhNy
+	 vsZNpU7s4fQU+H3dBA6XJaV9mo24+dNkRVgbTYoiZBAVcvoyMmkMO4nidSAb1lsbgb4CV
+	 jfSIfZvW31kpoQvm2qXFEGOiBbHoZuBdOsjfAPkQQvkzJRLjNON3yYtuc9Smpl5oV+GPL
+	 fdPm67m26eutN9vOoP3IQNcXtuf8YXjdzE25CeIvGRpHwbY4qoqICToLmSJXyx+dxBXYd
+	 h5RR9zRDmVELhbCPiCEDUuxt8QOWFRuViUrxw27bM1hR1LF51ftJpubN2+Fs9nJXrHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tCHz9cjK;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=etVNj2Ll;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA99606A68E
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFA99606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F078606A330;
+	Tue,  8 Dec 2026 15:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F078606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tCHz9cjK
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso26915525e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:34:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796744054; x=1797348854; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
-        b=tCHz9cjKt76MOX8bLlk/mJDCukKAHXKtc4CLhbjISxtKE/H9A+MdeRzfl2Q0hdJLak
-         ZaNcuoQsfFqIhwuA0+bkxMZSTjBKREQvR/NDU5tFaDBf1GiYmRhIBzSeIhk/BcHJvXOq
-         N+hb4tLQFsVhFR6lT1KXnOgcSel3KFfJugCQrXi+AyhyO0Ldm1gFHhg00nzf7KO2fQf8
-         Gnl0B2JJ492NOHmx4Gdodm+TtEHXd9PTOY8CzGY23dA1PM3S2H3PbYjwS7NIBYzlSl9u
-         Kwd2n6u3zSgqaC2NN2oWfebK8ABs9G/1tlT1MtUpPWJYieAiJJB3QcldqncvdrWRpnRh
-         fhXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744054; x=1797348854;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
-        b=139UmjRyquErp6hBZ49vqT2E+enk3nCvKubmpZqvlOviAg1ZDlLbn5Zxk+tDZeMhpH
-         IJDycbUw4p82IxndjkNTZh/MHiPPshTHvdlo9P3fobhXFiNrhhuOMB7OVv6cM9xTSOZ8
-         0C19w77hL2SP0gV7j/gNLs7V4IxaNq56ubPeTzguvIDIeLdFHVCpZDrGYpOpnjnW20UP
-         e1yld/GkWuoXiT8uepYqs4c6MbNIdPxC8pTpKVyeqoNtvSipd1Zn3GE+B0NfOmgQxOpH
-         kr9rlfgc6U7TauyKR9mw09OuLHi8zN33mo3sHa2Mza/UaIfJK/4uEPoOApZrkNtz1m+V
-         M/EA==
-X-Forwarded-Encrypted: i=1; AL+hErGAE5b/qRu+LleaJ8RU0IIxfLMzFcbuTOQiHhTA7Sofca5md8e5eo1EzG0lZPx1TTFxJLFmgNO0x3skj6E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+w/YYuNEMI5rKiwUSlUYi1pKF4s2ixVPjY4QPHJPW12D2r5xUT
-	HtkJdxpRrudbp85JJyv+aU6E/KDMMvMb0KTySuOKxMWxgSOrHPlpD+vDvOvmdyDGS20=
-X-Gm-Gg: AZFdTZc1w1w/bRQT9m/N9fGl3D7NBa2qdo4Sc/byml7uUgvwqgCNVXDye4aeYznANYN
-	Izv7SN760ORHBikyNu9AOUTfyTgtydjddmvCuuj0rG7SWdjjtQiXIAy2g3nEnPhnnugvPOyqzQV
-	Oo3g9gPNG+WoAdq4CSTDVnjnyapLbexQ8ovQAxpuP2JrQucYfkUywo8G0RGj0r2IjOMYXsbNzQZ
-	q9QrZ9kIfr0O+daYBJ7KA1qUbJqe6yO3UCDCGm0blr7D0aCN3nvKkKGxnYACFpBhR6J5JIZZzea
-	cRJsmnWAQu6lEvMo4GPFVIxArF55t2AKoeGW35HzC9hkbUgmPJCcapJkfAuDloMxoqI0gHjKIBk
-	G4mbOUrs6/X3YwA6b2/ABpBRTfNv/zuWeOLSWUlqiujsAsToehwS2aiSwe5Q454QPsk5taXszS4
-	HZftIIoZoATI7KQiclSRpXkugeE0pGU5nTcHxZzGJVG+NvTRLef8r3A8sS6XRO7fFzt9CfIYrT4
-	kFZRA9LluHq6Fu95W0DVYfmyZ9tgEWpXvwtgX+nP0PLT5xhrQHg3qHGTVf1keiuO7a3rPAUXIiv
-	nYqHq/JKa7F548bCGYHbFIMVHse5KAiRPshwwgEnICRnxmaPCT5mnhE=
-X-Received: by 2002:a05:600c:4f0f:b0:4bc:dc5:2d53 with SMTP id 5b1f17b1804b1-4bc0dc52dabmr18964355e9.13.1796744054211;
-        Tue, 08 Dec 2026 07:34:14 -0800 (PST)
-Received: from draszik.lan ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba19desm66819485e9.3.2026.12.08.07.34.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:34:13 -0800 (PST)
-Message-ID: <757e94397b394e69b12c3e541fa9e3d47dcbe427.camel@linaro.org>
-Subject: Re: [PATCH v3 5/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Alexey Klimov <alexey.klimov@linaro.org>, Tudor Ambarus	
- <tudor.ambarus@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
- Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Daniel Lezcano	 <daniel.lezcano@kernel.org>, Zhang Rui
- <rui.zhang@intel.com>, Lukasz Luba	 <lukasz.luba@arm.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 08 Dec 2026 15:34:38 +0000
-In-Reply-To: <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-	 <20261207-b4-acpm-tmu-irq-storm-v3-5-cf7a288d17cb@linaro.org>
-	 <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=etVNj2Ll
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8r
+	NmQTRb9FaVhp1iCsFWJe4M8jhwnYek0lfp7VZGSXY=; b=etVNj2LlYgw2HRgvYI
+	V1WpdJV7YE64TdGnXoLY9QhV7jjzES81qf2Xs5pMEY+/qONz35SMBiAqbzSsm5K0
+	nOB+i+zJfVSdaUx1dIwu4nxPHx/6yUF9Rl3Iv3ECsX3DYMRmDGH27S2sjydsElXG
+	ZDAze0wz49Bl8ilnBQXqptnAo=
+Received: from SYPC (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgC3D0NMIxhrWJcdKw--.55975S4;
+	Tue, 08 Dec 2026 23:33:34 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: linux-pci@vger.kernel.org
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	x86@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 02/13] PCI: Add pcibios_alloc_resource() hook
+Date: Tue,  8 Dec 2026 23:32:59 +0800
+Message-ID: <20261208153307.3326815-3-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
+References: <20261208153307.3326815-1-hsyysy@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,142 +69,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgC3D0NMIxhrWJcdKw--.55975S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWFyfKF13Wr4UtF15WF45ZFb_yoW5Xry3pa
+	yxCw45CFWrWF13WanIyw1DAFs3u3Wv9rW3KFW3t3s3Aay7Ja4DtFy5JFyUurWUGr4DKF17
+	KFn0yr18CFWDJF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUxhJUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Q688GsYI04FjQAA35
 
-Hi Alexey,
+pci_bus_alloc_from_region() currently calls allocate_resource()
+directly.  Add a weak pcibios_alloc_resource() so architectures can
+adjust which ranges are tried, e.g., to skip an aperture that must not
+be assigned to a device.
 
-Thanks for the review!
+The default implementation simply calls allocate_resource(), so behavior
+is unchanged for architectures that do not override it.
 
-On Mon, 2026-12-07 at 19:05 +0000, Alexey Klimov wrote:
-> On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
->=20
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
+---
+ drivers/pci/bus.c   | 13 +++++++++++--
+ include/linux/pci.h | 11 +++++++++++
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
-> > 2. All three GS101 CPU sensor groups consist of several probes (5, 2
-> >    and 2). In 3315 logged ACPM_TMU_READ_TEMP replies,
->
-> >    the firmware always returned the maximum across the group's probes,
->
-> How did you find this information? Is it from ACPM spec?
-> Just wondering.
+diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
+index 0031a8de7..f7a6eef05 100644
+--- a/drivers/pci/bus.c
++++ b/drivers/pci/bus.c
+@@ -188,6 +188,15 @@ static bool pci_clip_resource_to_region(struct pci_bus *bus,
+ 	return true;
+ }
+ 
++int __weak pcibios_alloc_resource(struct resource *root, struct resource *res,
++				  resource_size_t size, resource_size_t min,
++				  resource_size_t max, resource_size_t align,
++				  resource_alignf alignf, void *alignf_data)
++{
++	return allocate_resource(root, res, size, min, max, align, alignf,
++				 alignf_data);
++}
++
+ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+ 		resource_size_t size, resource_size_t align,
+ 		resource_size_t min, unsigned long type_mask,
+@@ -240,8 +249,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+ 			continue;
+ 
+ 		/* Ok, try it out.. */
+-		ret = allocate_resource(r, res, size, min_used, max,
+-					align, alignf, alignf_data);
++		ret = pcibios_alloc_resource(r, res, size, min_used, max,
++					     align, alignf, alignf_data);
+ 		if (ret == 0)
+ 			return 0;
+ 	}
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557..e726730c1 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1223,6 +1223,17 @@ int __must_check pcibios_enable_device(struct pci_dev *, int mask);
+ /* Architecture-specific versions may override this (weak) */
+ char *pcibios_setup(char *str);
+ 
++/*
++ * Architecture-specific versions may override this (weak).  Allocate
++ * @size bytes for @res from @root within [@min, @max], using @align and
++ * @alignf.  An architecture may split the search to skip ranges that
++ * must not be assigned to devices.
++ */
++int pcibios_alloc_resource(struct resource *root, struct resource *res,
++			   resource_size_t size, resource_size_t min,
++			   resource_size_t max, resource_size_t align,
++			   resource_alignf alignf, void *alignf_data);
++
+ /* Used only when drivers/pci/setup.c is used */
+ resource_size_t pcibios_align_resource(void *data, const struct resource *res,
+ 				       const struct resource *empty_res,
+-- 
+2.56.1
 
-I observed by dumping the raw 16-byte ACPM_TMU_READ_TEMP replies
-on Pixel 6, not from a spec.
-
-In struct acpm_tmu_rx (drivers/firmware/samsung/exynos-acpm-tmu.c),
-byte 7 (rx.temp) is the reported zone temperature in =C2=B0C and
-rx.data[0..6] (starting at byte 9) carry the individual probe
-temperatures in =C2=B0C (as printed by the downstream driver's debug
-trace in exynos_acpm_tmu_set_read_temp()).
-
-Across 3315 unique replies logged on Pixel 6, the probes differed in
-3220 of them and rx.temp matched max(rx.data[0..n-1]) in all 3315
-(for example, on the 5-probe big cluster: rx.temp=3D76 with
-rx.data[0..4]=3D[60, 70, 71, 74, 76]).
-
-I will clarify this in the commit message for v4.
-
-> > Both Cortex-X1 cores loaded for 8 s:
-> >=20
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 step_wise=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 power_allocator
-> > =C2=A0 before=C2=A0 22-37=C2=A0 99-100 =C2=B0C=C2=A0 1.14-1.18=C2=A0 31=
-2-1471 83-84 =C2=B0C 0.51-0.69
-> > =C2=A0 after=C2=A0=C2=A0 85-232 101-102 =C2=B0C 0.87-1.10=C2=A0 28=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 82-83 =C2=B0C 0.50-0.51
->=20
-> This is confusing. The first column should show number of IRQs and commit
-> title says "fix IRQ storm". The "after" line shows higher number of IRQs,
-> so does it make situation worse than "IRQ storm"?
->=20
-> Apart from that, it seems that "after" line has higher or the same
-> temperatures and worse throughput. The 0.87 vs 1.18 and for
-> the power_allocator it is 0.50 vs 0.69 -- quite huge loss of
-> throughput.
-> Therefore, the patch more bad things rather that "good" things?
-> At least all of that is confusing, please clarify. Maybe there is some
-> unclear trade-off somewhere.
-
-Right, looking at that table in isolation is confusing, and for v4 I've
-swapped the order of the two driver patches. Both governors behave
-differently here:
-
-- power_allocator: this patch stops the storm, dropping IRQs from
-  312-1471 down to 28 in 8 s (IRQ-thread CPU time 112-695 ms -> 16 ms,
-  kworker CPU time 82-304 ms -> 42-43 ms).
-
-  These intermediate runs are on the un-tuned DT (250 ms polling, no
-  sustainable-power), so power_allocator throttles the big cluster hard
-  (851-984 MHz) whenever the zone crosses the 80 =C2=B0C switch-on trip.
-  The 0.69 M iter/s "before" outlier happened because the 1471 falling
-  interrupts kept unthrottling cpucl2 back to 2802 MHz immediately
-  between 250 ms poll ticks (2.78 s at 2802 MHz in the 1471-IRQ run,
-  1.37 s in the 312-IRQ run, vs 0.44-0.55 s once parked). With patch 2
-  adding sustainable-power and 10 ms polling, power_allocator settles at
-  4-6 IRQs and 1.03-1.14 M iter/s.
-
-- step_wise: as Sashiko also pointed out, applying this patch *without*
-  "add .get_trend()" genuinely regresses step_wise. With 250 ms polling
-  and the default two-sample trend, stopping the sub-poll IRQ chatter
-  removes the extra samples step_wise was accidentally relying on, so it
-  overshoots into the 100 =C2=B0C slot-7 hot trip. There, the hardware-forc=
-ed
-  BIT(8) interrupts fire (85-232 in 8 s) and hardware throttling cuts
-  throughput from 1.14-1.18 to 0.87-1.10 M iter/s.
-
-Putting the v3 split measurements (patches 4, 5 and 7 from the same
-250 ms boot) alongside the v3 cover letter's "patches 1-7" row shows
-the full picture (columns are TMU interrupts, peak big-cluster
-temperature and busy-loop throughput in M iter/s):
-
-Both Cortex-X1 cores loaded for 8 s:
-
-                step_wise                    power_allocator
-  patch 4       22-37  99-100 =C2=B0C  1.14-1.18  312-1471 83-84 =C2=B0C 0.=
-51-0.69
-  + patch 5     85-232 101-102 =C2=B0C 0.87-1.10  28       82-83 =C2=B0C 0.=
-50-0.51
-  + patch 7     4-6    98-100 =C2=B0C  1.03-1.06  28       83-85 =C2=B0C 0.=
-46-0.49
-  patches 1-7*  3-4    93-95 =C2=B0C   1.08-1.18  4-6      89-91 =C2=B0C 1.=
-03-1.14
-
-All eight cores loaded for 60 s, step_wise:
-
-  patch 4       (not collected in that run; see baseline aborts below)
-  + patch 5     3700-4450 104-105 =C2=B0C 0.64-0.66
-  + patch 7     9-95      100-101 =C2=B0C 0.72-0.77
-  patches 1-7*  5         91-93 =C2=B0C   0.70-0.79
-
-* Ranges from the v3 cover letter tables (next-20261123, 10 ms polling
-  and sustainable-power). On next-20261202 the full v3 series gave:
-  - dual-X1 8 s: 3 / 93-94 =C2=B0C / 1.13-1.19 (step_wise) and
-                 4-5 / 91 =C2=B0C / 1.02-1.03 (power_allocator)
-  - all-core 60 s: 5 / 92 =C2=B0C / 0.81 (step_wise) and
-                   5 / 91 =C2=B0C / 0.76 (power_allocator)
-
-In v4 I will reorder "thermal/drivers/samsung: acpm-tmu: add
-.get_trend()" before "fix IRQ storm" and mark it Cc: stable as well,
-so neither bisection nor a stable backport hits that step_wise
-regression, and refresh the single-boot before/after tables in the new
-patch order.
-
-> > All eight cores loaded for 60 s under step_wise,
-> > after: 3700-4450 interrupts, 104-105 =C2=B0C, 0.64-0.66 M iter/s.
->=20
-> And "before"?
-
-In the earlier baseline boots on the stock 105 =C2=B0C critical trip the
-tests can not run to completion because of overheating / emergency
-reboot. To avoid that, they abort at 101-102 =C2=B0C (after ~20 seconds
-at most):
-
-  boot 1  3372  101 =C2=B0C  0.82  (21.5 s)
-          69    101 =C2=B0C  0.94  (0.32 s warm retry)
-  boot 2  2030  101 =C2=B0C  0.87  (14.0 s)
-          147   102 =C2=B0C  0.87  (0.55 s warm retry)
-
-I will collect the full 60 s "before" cell on the 115 =C2=B0C critical trip
-for v4 and include it alongside the reordered patch tables.
-
-Best regards,
-Andr=C3=A9
