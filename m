@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756892;
-	b=MmISNI8ApZ+MauglVQv0YK55lpwfvRUQMgZXbrMPCLkYyp9yO4cv+ejx/67cuZAcmGHu
-	 mtdJkcRDx7tmYg0As7lqlF+9l4q41lP3KwQ1sTharlgwT0MH2M2IoG24dSJlQeATBIL0k
-	 7Bj1YPNpcA+YnXmNoVx4GPsiC5cHon+ZAE8EEN5QZ3VzPIZUhLbZaKrQfUJdBEU9Jv3yw
-	 54Cqn7cGIC4lK6zv78v3yN1zQ5u2K59M6TM8GUQYFN0nwuglbYE3FG9LAOWK/NS9YvlyC
-	 VAjuK7PHa+AfHz8u2Wa6tIoue7tbl1c9W38is8Kr4v/+hdQaY30H5N+ZBDp7EpQsn/g==
+	t=1796756900;
+	b=jI5SVqpCZ6AvCgBExD4L9iUYlPILGptnqoz5jWcJz2hdl+tVbhRV1O+F9f0bSAannnal
+	 uda5Yau4Wf1Whh24p7tJFisDEwURTAhORekid+jnpKhamT2thgIbE7nmKSOO7DowcJlRW
+	 RUFyJgY2MrlgjKeTXB3v2+eyrHu5rKdr7wucscYCIYEBXR2d/N90aAeSIPWOyKTHRTftu
+	 UUecyVCPZeMzv5Bs1bmrS3yp/dda6BxdJKBAZA7dpzUvBSKN/5GhDNIMYaZELvu27eaOg
+	 /sOuvroISNyvzfQSkioyZwXj2A/UdCFhYXCI+/lFLrkAox510RJb8o1AAIi/W/uhYHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756892;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZMI7E2/7sBcUZq1uvieG6PlpDS/vguh5nROZGepcGGA=;
-	b=cUCZiiZ3rbQj5Z1ejPWbRJhKeYOfoodtUlaqiZpmUBdxJjTqPPRBmJFP8Mf+zlSyJbBj
-	 /jVjjHVqsMbnLrLMdvARNNyp8ZY0/WeYV0rMna/QD61Cib+XzdgSwmTE3rKcbvBVvGatF
-	 FHGaqlX6/MJLbxazS2CoH0Nd7TFGNgU+0CH6/3j5qnlZMdVppFBa6QwYLaeIKYoUh9xwt
-	 k/XW2zZZ1sfCVjFJ9i4woFZdQDdOZXLmTZ4PC2aIaqkCMI3fVTMq4pX9/qrHJVgtlWJnb
-	 r3J8sXkJGR8qA5QqF3TNuDzBGJ6O3AgO/Eh8CPqAc9Gmj2W3MYbDRkggSiDyENNyEMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756900;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=v14ZkBgNDGFewEYvx3g3zQ38ei3y1s8Fh8ITms6ucuE=;
+	b=q2Xv9x9HBlXyZRMV1XepIdRJzm+1yhLBUiIBOvYJXEs0wWV71MabEUDSxVkk/C1FumWp
+	 L2BMKv+FE0T7X4aT+rhrwBBzqf7sim4KF16y7JIJ8LCFOUs1advl0E80hFrLfmvCVwLA/
+	 tp8zdvM+D6BS3SP8o0b8lIAQR1kzBQqeVDqAdq658117W3rpDJxXkj2icPjYZtaS0nlBn
+	 2bIB2+qEUFKuNSc2ik/Erwl8gOMlWOZSCTpNxewDZhBRf0/L4da4JzDTiRrzEPEgl/mwI
+	 8VODoobO2q8WW/DW1dq4h6/pLPmN5w9bvdhWgwAVJDhEs1vaPsnVOzrrx4LotESxbFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvioRo+8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeD0DHvH;
+	arc=none smtp.remote-ip=95.215.58.14
+Received: from mta1.migadu.com (out-14.mta1.migadu.com [95.215.58.14])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFA4606A31D;
-	Tue,  8 Dec 2026 19:08:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41995606A33F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41995606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvioRo+8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 867121F0092B;
-	Tue,  8 Dec 2026 19:08:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756891;
-	bh=ZMI7E2/7sBcUZq1uvieG6PlpDS/vguh5nROZGepcGGA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YvioRo+89v+/w0SWskeR+ruag5K9SWwwv09vpStYwfJWTBK2LVh22afrp7AuaHo2c
-	 4c1/8szPkeK4IytCCSU7sdFFexDId674Yg+QieBSHp4BUbkpZn84stpeeJ1n5t8/SS
-	 n/tcjP0jNuFMSv7IZYbuUy+jXnaUdGi1+NKdPhsGATnLrgLz4LjDR/tF/g0mtZDemY
-	 0oO/TCVO6/VFP3DWTuLHMGTJj6dVAhXYaiTszZwsc8D/4MgDS/PI0S06BdZv0YwxGo
-	 SxvtPchvaTkhYlijBBMT9+ztmkJN0SqtYXyjTFcy8WwI4rfYVEVTUBc+34jW543ygX
-	 n3EKToZB1Bgzg==
-Date: Tue, 8 Dec 2026 13:08:09 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Ben Grisdale <bengris32@protonmail.ch>
-Cc: Wenbin Mei <wenbin.mei@mediatek.com>,
-	linux-mediatek@lists.infradead.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Chaotian Jing <chaotian.jing@mediatek.com>,
-	linux-mmc@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>,
-	devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH 1/2] dt-bindings: mmc: mtk-sd: Add MT6797 compatible
-Message-ID: <179675688929.1898920.10229171705868219787.robh@kernel.org>
-References: <20261202-mt6797-msdc-support-v1-0-1e78263a95c2@protonmail.ch>
- <20261202-mt6797-msdc-support-v1-1-1e78263a95c2@protonmail.ch>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeD0DHvH
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=61uwnEQPnJRGAq82hfCNEljE6MZ8Jw821znGxaRmEM0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796756897; v=1; x=1797361697;
+ b=jeD0DHvHWuwrXb7lLDtymck+glIkb8Ahop87yzgE9TbkW7ZYRvAFX5V/1eJdfhIJJbAf8kZ3
+ t4DSS1P+nGwasN4iBH4Ex+QjP5VaA/0LrEo1RSpti0OjB8+LL7gI7yKxx15JWHG41+HYTzUEnsN
+ CLJSGZel9X5lgGbskn/Drt/s=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa630ddbdb04dff6;
+	Tue, 08 Dec 2026 19:08:17 +0000
+X-Mizu-Trace-ID: aa630ddbdb04dff6
+X-Migadu-Flow: FLOW_OUT
+From: Ze Huang <huang.ze@linux.dev>
+Subject: [PATCH 0/3] riscv: canaan: add GPIO support for the K230
+Date: Wed, 09 Dec 2026 03:07:37 +0800
+Message-Id: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,19 +60,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-mt6797-msdc-support-v1-1-1e78263a95c2@protonmail.ch>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHlVGGsC/y2NwQ6CMBBEf6XZs2ugkEr4FcOhlC2sBgptIUbCv
+ 1vF45vMvNkhkGcKUIsdPG0c2E0J8osAM+ipJ+QuMchMqlxmFb5pWFOOT1lk2JbYz+xQdVZVpS6
+ skhbSdPZk+fXT3puTw9o+yMSv69/wtKzpL541aHUgNG4cOdZiu11L9EZCcxwfek9ddKQAAAA=
+X-Change-ID: 20261208-zehuang-k230-b4-gpio-6df684a3f62f
+To: Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Conor Dooley <conor@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
+ Ze Huang <huang.ze@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796756879; l=1042;
+ i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
+ bh=61uwnEQPnJRGAq82hfCNEljE6MZ8Jw821znGxaRmEM0=;
+ b=wQ3G5noY8YMADHdVyrLlBR65jydr2yUSkbdvjqFuWxFMYVASf3LS2YbV7KN857UXc2jh5pIpj
+ 3kC5CBpV7FzCsXsYcUpm+Jt8L+RVVD6fuTp9NwX7B81LYmn1MdY3cBT
+X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
+ pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 
+The K230 has two Synopsys DesignWare APB GPIO controllers with 32 lines
+each and a dedicated PLIC interrupt per line. Describe both controllers
+in the SoC device tree and use gpio-ranges to map the GPIO lines to
+their pads. Switch each pad to GPIO mode when a consumer requests the
+line. Enable both controllers in the CanMV-K230 board device tree.
 
-On Wed, 02 Dec 2026 19:13:07 +0000, Ben Grisdale wrote:
-> Add a new compatible string for MSDC on the MT6797 SoC.
-> 
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
->  Documentation/devicetree/bindings/mmc/mtk-sd.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+Tested on a CanMV-K230 with libgpiod.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Ze Huang <huang.ze@linux.dev>
+---
+Ze Huang (3):
+      pinctrl: k230: Select GPIO mode when a line is requested
+      riscv: dts: canaan: add GPIO controllers for K230
+      riscv: dts: canaan: Enable gpio for CanMV-K230 board
+
+ arch/riscv/boot/dts/canaan/k230-canmv.dts |   8 +++
+ arch/riscv/boot/dts/canaan/k230.dtsi      | 110 ++++++++++++++++++++++++++++++
+ drivers/pinctrl/pinctrl-k230.c            |  15 ++++
+ 3 files changed, 133 insertions(+)
+---
+base-commit: fd9230005e85472b81c1c7c16afe93dd878996b1
+change-id: 20261208-zehuang-k230-b4-gpio-6df684a3f62f
+
+Best regards,
+--  
+Ze Huang <huang.ze@linux.dev>
 
