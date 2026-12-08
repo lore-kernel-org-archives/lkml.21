@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756733;
-	b=tAzbrKax8I5GCHT8rvIfzxtH8lSM6UZ2rVvQ6sSwLc/+sQPx+HtiUj7I7UezoYG7x9cs
-	 FiUVzqWI9NhKb2NGuymhMKiAYFsYoTPhQIwt8RefHXnjpgvLp+B+iPMRh1oH7nufZnq8W
-	 cnMas8BzYZ71SESevuv4B9bKWFTAmyc4Fh7AyRmxrMEUrRJMrWVI/2e1nzIjvRKKcIdQC
-	 AdhJpx0c1uhZO5gtBXiqSh5Cj0BgCmn/ysyZnWP4b6fo2JS/UJ2o0KDW8SBw79/Uud0EK
-	 1bzE7zpICE/+PaWhqmMwBlzzAJnJq9pHju6YSMsU8UklmGFHeneBM0jW51M2g7rjnpg==
+	t=1796756752;
+	b=tn2GquTD136cS8Y0i+CKKAXavUjpboPji6dyS8yMNiJeUbbTgXJvy/Xtce6+hqA50yX4
+	 jA27+wsj52RjfW0qgMVJjE88ygaqTSNsNS6IBa9umL2DY3wiCa+kIS8Ueg2GyJ+cNp1cX
+	 q3GLjOJZKy0iOS69nWQwJ6eK3y0zv8vPXAiDT3mHGh97PvcewOwqQaqUCCe6G9SGR0Ou/
+	 GlhC8qlQZnC7jBHrYv4QIWC2ZQvq3jGSaFU5f317WFhLOw8P2vA7rwSXdF6jH8wW0nIEF
+	 vwuSbuUO5agNtvGIUjitF8pUxC4N/XSNd2PABGi9dpuqR0w2mivBS+otC0QgWfsrHdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756733;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=UWl6FuvtfhV2EtgmCCuxHrpF+2LXIzcTgCsImal3Ka0=;
-	b=rD7ZvVIXJEtJq5OtvBdxQvgfGrtBN5NzqgGiuqbLNrRqevKcGbl9o5tpeTG7i0oUP5pF
-	 RQcEKpzxr4viLwzYtb8b5+sJAbzdc+SlfKciNmQZj8qUw74LQI1PGtYEXFRG1WrJNcaGL
-	 HyNbvDa+uu32dWWtqCp8AYHnRug4+PUvBN6NTSIMaFZ8aUHOxV3v3vqhjQHWi0F2crQ8a
-	 MKYkcIpk9ZFk9aoxu0EWSJfXyfzuTPisYGSiIu5J4uMZ5Bol/UzV5XABdPUjjo+gmBk7K
-	 BAUOY3nf6pNPhOrCf5qVDZHXt0JpXRyp8npFxVqsJKcBy1c6/eOqeL2tAw8YKjNb2Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756752;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=VGznpEIOsmhtGDxXs8ajJggDG8L7xK02NfEf5+21e6Q=;
+	b=gBQcyp17mUZoWT3vIJ64KPMvC2l/9pbatqNStT/COTdQKOi2brwMx1H4epqjQI/LsOQV
+	 wCbQ6k7iy6BCSpm4Xf1M013DBXyQO3YxWujdr+6F5Wo2An1zwzfEBCzuuSTWILMkhr/lq
+	 OYiB8maJ08MwD+Gw+TkWF7opBc1EexzuImTQDyGj6MBgeI+Uklf4OAyqf7U0TnVYSS906
+	 K7DkTTKIhTkcylDi0BXOX3hsBSa3yQPoofh93dGqRgPLYKv/g+YtmghIhVf36+4Vc5wT8
+	 F1gkafHhK5iYGefJ10ZslkZMKPYaadWHqjVVhN84OT/W1nw6P0ITOM/c/MAHKM5lRyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3TIeciv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbsknzbF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D875C606A31D;
-	Tue,  8 Dec 2026 19:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D854606A31D;
+	Tue,  8 Dec 2026 19:05:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3TIeciv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6176B1F0092B;
-	Tue,  8 Dec 2026 19:05:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbsknzbF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 169C51F0092B;
+	Tue,  8 Dec 2026 19:05:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756733;
-	bh=UWl6FuvtfhV2EtgmCCuxHrpF+2LXIzcTgCsImal3Ka0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=P3TIecivwXXytoSa1+MOBl28+99K8r4fkPwqLWBijxkkPyGgGFwhTpcOmJeVUNneY
-	 J83HzqJdtLWCBql/BdmRMppBBr0QZkd5gnwSIdliP8vWM34Yy1l64oXfZ460sZR2yt
-	 mRZxvVPNjexn+YgI7hbX8y9ZqRElCSoFoa2YcQnAPbNRxdMmiNurO++tNOkVkkt3DP
-	 fnNsNKy1NYvSKJe702XE1qnhLk/HFin8F63lCeTuJx0yX0+fOxuv9L18ZmkUtDfUpE
-	 jsexRunQvDkEbmKLF3DeZWiBgTVNppxrPsrhf4/OY/c1nx8CAcPmw/5mxNbF4Lv9fW
-	 JShGztaL8vNiQ==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Cong Nguyen <congnt264@gmail.com>
-Cc: Luca Weiss <luca@lucaweiss.eu>, Markus Elfring <Markus.Elfring@web.de>, 
- linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261127071831.136694-1-congnt264@gmail.com>
-References: <20261127071831.136694-1-congnt264@gmail.com>
-Subject: Re: (subset) [PATCH v3] leds: sgm3140: Put the child node
- reference on success
-Message-Id: <179675673041.70754.12062844958849765424.b4-ty@b4>
-Date: Tue, 08 Dec 2026 19:05:30 +0000
+	s=k20260515; t=1796756752;
+	bh=VGznpEIOsmhtGDxXs8ajJggDG8L7xK02NfEf5+21e6Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QbsknzbFvBjckdlka+belqqb5SjrKKAl0Vgq3Wt5PYxFxsk/WuuhkXhefiYwuKdg3
+	 ReeJnTfCKeBb+YZH0tiqvFy/LP/nSPgMomJCVtqUWjG5XOwHKBo5Y7CHDsFWxY6ONX
+	 7aE1RBOq+jzDdzrZdD2JDGx6TFD2HjIi7777r6lUamJNT9uWNthtnhqb9o8pBh+9sn
+	 MFIMuL0B31h/0VIO7a2t5CnYSBFSNaIah9kuyUOrFXX3kc4P+XzUXSQ/rTJKqmlcYY
+	 w2wHWtDBHM6hvTFhxdPLiTZ3Ynod+YUXSyi7sdetCddboXJ+2ztGy3Enx/zRZvwEb5
+	 ZpCzj5tVvwMBw==
+Date: Tue, 8 Dec 2026 13:05:50 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	Andy Shevchenko <andy@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	linux@analog.com
+Subject: Re: [PATCH v2 05/11] dt-bindings: iio: adc: add AD7793 and similar
+ ADCs
+Message-ID: <179675675013.1892221.6768055484052163654.robh@kernel.org>
+References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
+ <20261202-iio-adi-legacy-platdata-v2-5-0fd64abe73f4@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,25 +65,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-5-0fd64abe73f4@analog.com>
 
-On Fri, 27 Nov 2026 14:18:31 +0700, Cong Nguyen wrote:
-> sgm3140_probe() gets the LED child node with device_get_next_child_node(),
-> which returns it with its reference count raised. The error path puts the
-> reference, but a successful probe returns before reaching that code, so the
-> reference is never dropped. The v4l2 flash sub-device takes its own
-> reference on the node, and the LED class device only stores the pointer,
-> so nothing else needs the probe's reference after probe returns.
+
+On Wed, 02 Dec 2026 17:05:37 +0000, Nuno S· wrote:
+> Add a binding for the AD7785, AD7792, AD7793, AD7794, AD7795, AD7796,
+> AD7797, AD7798 and AD7799 low power sigma-delta ADCs. The driver has
+> supported these parts for a long time, but only through platform data.
 > 
-> [...]
+> The ADC reference is described by which supplies are present: REFIN
+> (REFIN1 on the AD7794/AD7795), then REFIN2, and otherwise the internal
+> 1.17 V reference. In the same way, an external clock on the CLK pin is
+> used if one is given, and the internal 64 kHz clock otherwise.
+> 
+> The remaining properties describe how the analog front end is wired:
+> whether the source impedance is low enough for the inputs to be used
+> unbuffered, unipolar or bipolar coding, the bias voltage generator and
+> the excitation current sources.
+> 
+> Acked-by: Arnd Bergmann <arnd@arndb.de>
+> Signed-off-by: Nuno S· <nuno.sa@analog.com>
+> ---
+>  .../devicetree/bindings/iio/adc/adi,ad7793.yaml    | 228 +++++++++++++++++++++
+>  MAINTAINERS                                        |  10 +
+>  2 files changed, 238 insertions(+)
+> 
 
-Applied, thanks!
-
-[1/1] leds: sgm3140: Put the child node reference on success
-      https://git.kernel.org/lee/leds/c/b59f5b4ad729
-
---
-Lee Jones [ÊùéÁêºÊñØ]
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
