@@ -1,67 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763619;
-	b=gGUc9a58hMYPAG6JOOmJAxT0S67QG3oLr4cKVbQxjml5LJLuc0KsYAPxnnG4i3CsjtJv
-	 jM6vza6Z5KR+9riEk/P3V7sOHY9izGvkTtaiwyKgYF5fWj+I2UJFi2Pp5mUcFIMv2160a
-	 fuT5NU7G+AoNxeloBEBrAUtNRco5OvqOmL07CoryhaNS2DD0/ZjhICbGbFZgvJ6AYFYfg
-	 Eo2WwPaBBYeY0SCbUonwk93vER/eN3+3Skpu7iAydXU6I091+uArvLXeO4Hzs8xXPmXoq
-	 ZKQ+frCTnSRCt3eUjCWs0jnP29CMW3y9qPiLJCG6UGSDfr9/o7WjdRhD/0M/Fkca7/A==
+	t=1796763756;
+	b=HTPRiSURHyFtqSTrMjwAw1ldvDUEbQ+1lFEIOcmP35+7pdW4UpuZHGSaDWj6ket+2M9W
+	 BS+SbiHpKMSUkmR8416M6pA+460BunFC+2eKkCLcpvNhMcbBiPTNzaddKx7r0v0XqPc3n
+	 AsPpjwH8ut49g/jIdvCA2pb/J0OUXWOMMHEH6l0o6oIGiikHT22DTh1yhYAM9+3wdjq52
+	 HxpiK+xP2/kn6VQ3HJEelQxJVQKLa61y/hNcPQcPTinXwWIi6qQIMMjieqzGbQfzGxAKE
+	 MKiUcJw8bKOAP36MQ5DWXDk2ABvSUhwoUU1Rl/N/xxFYv2B/abYJsuxeCeGRpGRwScg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763619;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NfUOG6SAT7juUOHRKnpWQSP7mpzJ2UimuoDjtPmKPww=;
-	b=ISEZHzfDxN6iTPEhVeRW4lUjARpSKZi/cMaCK41cwOJ+GXT+gcgq5Cr2H27NDZYGZZpF
-	 NLQkA7mlSlnEAT2bnHAd4xJX95sv15nvnlcf78v/LlrY8LWNEf7IJZ405OxZPpqu9qJLc
-	 joQhdzWiz4i3jVZETuPHMsBOzORDOtvMI4d01sUY/0Ke+CrlkZWJG7uLzXip2GIeNInTL
-	 he+SyIOQ9rl5vZHDbimi6+KAC2T8ODDnhMVe5s/pJUk7EpqZwpV7yMSmjOHdTb+qvJlWi
-	 bCxBtPS/Rg2nDtQcaCkUZeL9JgCmTjzvyXWQnmeJDh1qSyYtZ6WqjzBXqk792JOAwSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=gbAWVg3OXENTdiMcG/KIROHDo3kAO03Y3lcTNOiXQzQ=;
+	b=sRX74BElCHXH7x5kY7jmWEw8IGB1Z9am/pRGMT5J6dx01L304geChF/3oKz/CtHN2HtB
+	 r1fHBIQUIqgzBNoCrZtL9my1pJk+J7u21YYEss5fE8QgGHNoMr84XFntSN8e9SZJXsaZF
+	 18JvMKc6YLIaa/nIg6DU3q0Vs4GfQabhMEGHNUO0cB8tHPNqdiVMtOOj4CKg949ysjkfx
+	 mTcVgGKm9P/U4VlJjOn23WRdMHP5m/FL2AhFeQUWtPSdhQxYeSd0JgEY89U/HDZTndEj/
+	 7PVEUD9/dgjdMxKAYC751mfTOQ8HMJAnXK0oa9o4kXyOuJWpcBw8JozN2nUCNPuTd6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kppc26g/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=IfoPi0WW;
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFA8606A330;
-	Tue,  8 Dec 2026 21:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466C2606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 466C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kppc26g/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556691F0092B;
-	Tue,  8 Dec 2026 21:00:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796763619;
-	bh=NfUOG6SAT7juUOHRKnpWQSP7mpzJ2UimuoDjtPmKPww=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Kppc26g/YJeCsNFIdt5QXn45jiYwkoGt9FHvk7BHdkAdlsdcxMyGOkY+slcxUxqKs
-	 rXYvNsaBTvdYzIoNz/NB3eTKf+3o1NZ5rtyKkje04U2/266Tt5DUd2J4XiWyA+TvQe
-	 /vdMgXabG6pabwlxw828QzhxDYqEvG2oVv2EENAiyxheY9h6u6mKhELIk2Bln00WLw
-	 ETK+bcW0wJeUXR1Dsvowt3hGlXb0n+Lprm3F6LijEd5T/pfUkDi8B1RlPzwy5Q8CZ6
-	 XLoNU6cQ4FZ82obm2oOSWDOuaj6WHDiN/UYCEoo3Bfy4yuhNHoHTSqYkEgPqkd9crG
-	 9KZD88/Hk/vTg==
-Date: Tue, 8 Dec 2026 21:00:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Srirangan Madhavan <smadhavan@nvidia.com>
-Cc: Alison Schofield <alison.schofield@intel.com>, Bjorn Helgaas
- <bhelgaas@google.com>, Dave Jiang <dave.jiang@intel.com>, Davidlohr Bueso
- <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>, Vishal Verma
- <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Li Ming
- <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>, Alex
- Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
- alwilliamson@nvidia.com, Sai Yashwanth Reddy Kancherla
- <skancherla@nvidia.com>, Vishal Aslot <vaslot@nvidia.com>, Manish Honap
- <mhonap@nvidia.com>, Jiandi An <jan@nvidia.com>, Richard Cheng
- <icheng@nvidia.com>, linux-tegra@vger.kernel.org, Alejandro Lucero Palau
- <alejandro.lucero-palau@amd.com>
-Subject: Re: [PATCH v18 04/19] cxl: Embed decoder configuration in a
- standalone structure
-Message-ID: <20261208210016.36bbd91b@jic23-hlaptop>
-In-Reply-To: <20261205041453.3946529-5-smadhavan@nvidia.com>
-References: <20261205041453.3946529-1-smadhavan@nvidia.com>
-	<20261205041453.3946529-5-smadhavan@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=IfoPi0WW
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7d2dbe5c4b0so37328137.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:02:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796763754; x=1797368554; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gbAWVg3OXENTdiMcG/KIROHDo3kAO03Y3lcTNOiXQzQ=;
+        b=IfoPi0WWGGzwajtpgNsjVX92PV9xqD7J3UuRRaeot+UiaNXOrm7owgSzJpEe5Ml/LM
+         9PX4X24cks4UC5SM4TJ752EAM8CKk0IEuW9Nm9nynDm/icFkgqYAiLXWD681y1oxiKNa
+         shRq0p5TLzWiwj4hpjqLyCwxmqp39IKvWegQQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796763754; x=1797368554;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gbAWVg3OXENTdiMcG/KIROHDo3kAO03Y3lcTNOiXQzQ=;
+        b=l5Z8XVrwg+/GVJi5gdJfTfbgdl9TnKBiLFKiDDVszPUuhz3in+LP3NXGwqD9jlLIRH
+         i5rHkqCBnA/WEnMqSe+MQnQvx4RiNKNwwMSbHimhhXqDiO5K2Gt0fs1XBQoI5f5EeHVq
+         SF+YDgV3iRlCWnwr2sZCRj6VEFOcUES7MXNojmTi9kDgqaDWXa9Q+09+CunqHvqWEHf8
+         glgYmmnTbGKyA8bF93WqzpY0gAR5Mcj7RbM/uaFcslZuKmXmD3LXeJMtCG1gGEb787N4
+         lx8pP+wa1cpY8JHGziSTgrip1SuHQ7xFkIyEC/P36dpZwNNZZOcy5uxbyxF93gy+h7yb
+         FQKA==
+X-Forwarded-Encrypted: i=1; AL+hErHvRucAra4qgVeXAYBPBhr47AxYo+UJIeolDG9sFXsjTwuFYCiI6CPYRjIZZyAubkrOPlrVSaKiTxUgZ2U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZetm/XhD9yucZnH6FE8txSyt5P0nTYKmW2QQKWXa32qVn1iht
+	i74kE2pyoEIZCubmFwO5HbSm3i89N1oNcj76UBwZ1hAKQKwwkgAN0+ZItIr/P7HX2Qk=
+X-Gm-Gg: AZFdTZeo8u+97L99FwMB3MBtlGehHYHtI/ojh4F0WU0Ij8bn2tpW7FasiDMdYw115bE
+	OUYAppOKEIpeLT+GOJH+D+WrIBrQeALT3JJLeRTt7IwWYI1LR+yuKVCBoM5J4H34s+5DAw476I9
+	BsGdqJgBh+EOX+YFaEM4HPnQ4pzj4iW9DflpfBjRTzOLBSDcqv5dI0Lwrtisu68+jHW3A/2hGiq
+	LGhG0+TQMOM1bb8t+y+N9lRNFDqow27sTeUTMu3vDfigcxDxRfMq+dA1Re/eFSJJewnESHJg93K
+	5iCMBKb2bTOH5QyLOIb5XwJsnuzhcU+PGpnb6iJQ5Ivlarorzqnx/YsTCWzLVAprbDfDRtVyh5X
+	xKPXn3uys6auMNMBwPsOsy0QF4r0gdq68yxy9f/Jmr5HcyG0ailh1MhaWRueuwFg4SUsMy+H7iy
+	iJSKZgWL/TJjxwsnP1NtJi0WL+7nD0Nq4NzsRngRSryvR0t4N5yQYPQu0nBMKuJuZgpEOFG4jsX
+	IF5RtaaAgJ0zgLlvZcmdMZGCurfypzFIRTyCUB1iCVmgaYyY8RfSqOnnER7Ynnusm+UdOG+19MX
+	9EeJ/JksfftcAyUJwaX76anEnexWJQz5VA6aiO8jQrAp8Efbs5Id4H+kFkZqWdcOAyRTAP6mn8n
+	UjQShhDx3FSqCnoJILFisjD5x1pGP1SONe1PNt6alwt7q3sXgXixMr9Knl0iQmJnXnXQ4Xa4pJN
+	71zrOvywYbq7cTzJlFb0DlC5CpWRwwNBqzK+o6mglQ+eWNNoxP8tkC1+BXOk2ScbkS0c3mqQX20
+	9oDCLOy2hWjYikWSlI=
+X-Received: by 2002:a05:6102:5106:b0:7d0:3ed0:c61d with SMTP id ada2fe7eead31-7db48adecd4mr368108137.2.1796763754019;
+        Tue, 08 Dec 2026 13:02:34 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db481730a1sm259512137.2.2026.12.08.13.02.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 13:02:33 -0800 (PST)
+Date: Tue, 08 Dec 2026 16:02:31 -0500
+Message-ID: <16413db87c8b5e5a8b0f8e1002bb34c4287b7646.1796763728.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2] proc: consoles: Stop repeating the last console when the
+ list changes between reads
+To: pmladek@suse.com,
+    john.ogness@linutronix.de
+Cc: rostedt@goodmis.org,
+    senozhatsky@chromium.org,
+    printk@lists.linux.dev,
+    leitao@debian.org,
+    andriy.shevchenko@intel.com,
+    gregkh@linuxfoundation.org,
+    linux-kernel@vger.kernel.org,
+    linux-fsdevel@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,306 +103,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Sat,  5 Dec 2026 04:14:38 +0000
-Srirangan Madhavan <smadhavan@nvidia.com> wrote:
+Since commit 0d97bae9abbe ("netconsole: register one console per
+target") in net-next, a console is registered or unregistered every time
+a netconsole target is enabled or disabled through configfs. But this
+can cause inconsistent behaviour like this;
 
-> Define cxl_decoder_config independently and embed it in cxl_decoder. Update
-> decoder field accesses without changing behavior, so reset snapshots can
-> reuse the configuration type without struct_group_tagged().
-> 
-> Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
-> Reviewed-by: Richard Cheng <icheng@nvidia.com>
-> Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-> Reviewed-by: Li Ming <ming.li@zohomail.com>
+    ttyS0                -W- (EC N  a)    4:64
+    netcons_1churn10     -W- (E  N   )
+    netcons_base0        -W- (E  N   )
+    netcons_base0        -W- (E  N   )
 
-This got me looking at cxl_hdm_decoder_init().
+The reason is that when a read() needs more of the list, seq_read_iter()
+calls c_start() with the number of consoles it has shown so far.
+c_start() then counts that many entries from the head of console_list to
+find the next one. However, this only finds the right console if the
+list hasn't changed.
 
-For cases other than CFMWS decoders and pass through ones we
-are using an ida to get an id we already know  (as it is the
-number of the decoder) and then assuming we can use that as the
-index of the decoder.  This seems very odd to me.
+In mainline with one netconsole target enabled this doesn't actually
+even really need a race:
 
-Maybe we can separate the different cases and avoid the ida
-where not needed?  
+    # cd /sys/kernel/config/netconsole
+    # { cat; echo 1 > t1/enabled; cat; } < /proc/consoles
+    ttyS0                -W- (EC N  a)    4:64
+    netcon0              -W- (E  N   )
+    netcon0              -W- (E  N   )
 
-Passthrough is always 0 anyway so easy.  Only the fixed memory
-window ones need the ida.  So move it up a layer, then pass it
-in to cxl_decoder_init()
+So instead, let's find the place again by a key rather than by counting.
 
-The reason I was wondering is that if we do there are bunch of
-places in this refactor that can bcome
+register_console() puts a new console either at the head of the list or
+right behind it. So if each console gets a new, higher list_id when it
+is registered or moved from the head to behind it, the consoles behind
+the head are always in decreasing list_id order. A reader then only has
+to remember the list_id below which consoles are still to be shown, and
+which console it showed as the head.
 
-	->config = (struct cxl_decoder_config) {
-		.id = id,
-		...
+Consoles registered while a reader is partway through the list are
+completely ignored. Once it has reached the end, further reads return
+nothing until it reads from the start again.
 
-Which would be a readability improvement I think.
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+v2: Don't use show() only (Andy)
 
-Note the gain only really occurs after the config structure is
-added and hence the init of the data is separate from the struct
-device.
+ fs/proc/consoles.c      | 58 +++++++++++++++++++++++++++++++++++------
+ include/linux/console.h |  2 ++
+ kernel/printk/printk.c  | 11 ++++++++
+ 3 files changed, 63 insertions(+), 8 deletions(-)
 
-Would need a precursor patch looking something like (LLM generated,
-I haven't done more than check it did what I asked it to!)
-
-
-diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
-index 6329eb3b9214..f1b4ed62efce 100644
---- a/drivers/cxl/core/hdm.c
-+++ b/drivers/cxl/core/hdm.c
-@@ -62,7 +62,7 @@ static int devm_cxl_add_passthrough_decoder(struct cxl_port *port)
-        cxlhdm->interleave_mask = ~0U;
-        cxlhdm->iw_cap_mask = ~0UL;
- 
--       cxlsd = cxl_switch_decoder_alloc(port, 1);
-+       cxlsd = cxl_switch_decoder_alloc(port, 0, 1);
-        if (IS_ERR(cxlsd))
-                return PTR_ERR(cxlsd);
- 
-@@ -1254,7 +1254,7 @@ static int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
-                if (is_cxl_endpoint(port)) {
-                        struct cxl_endpoint_decoder *cxled;
- 
--                       cxled = cxl_endpoint_decoder_alloc(port);
-+                       cxled = cxl_endpoint_decoder_alloc(port, i);
-                        if (IS_ERR(cxled)) {
-                                dev_warn(&port->dev,
-                                         "Failed to allocate decoder%d.%d\n",
-@@ -1265,7 +1265,7 @@ static int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
-                } else {
-                        struct cxl_switch_decoder *cxlsd;
- 
--                       cxlsd = cxl_switch_decoder_alloc(port, target_count);
-+                       cxlsd = cxl_switch_decoder_alloc(port, i, target_count);
-                        if (IS_ERR(cxlsd)) {
-                                dev_warn(&port->dev,
-                                         "Failed to allocate decoder%d.%d\n",
-diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
-index f3705ea44db7..e8db74787dfb 100644
---- a/drivers/cxl/core/port.c
-+++ b/drivers/cxl/core/port.c
-@@ -433,7 +433,6 @@ static void __cxl_decoder_release(struct cxl_decoder *cxld)
- {
-        struct cxl_port *port = to_cxl_port(cxld->dev.parent);
- 
--       ida_free(&port->decoder_ida, cxld->id);
-        put_device(&port->dev);
+diff --git a/fs/proc/consoles.c b/fs/proc/consoles.c
+index b7cab1ad990d..278edbd900bb 100644
+--- a/fs/proc/consoles.c
++++ b/fs/proc/consoles.c
+@@ -68,11 +68,36 @@ static int show_console_dev(struct seq_file *m, void *v)
+ 	return 0;
  }
  
-@@ -465,7 +464,9 @@ EXPORT_SYMBOL_NS_GPL(to_cxl_root_decoder, "CXL");
- static void cxl_root_decoder_release(struct device *dev)
- {
-        struct cxl_root_decoder *cxlrd = to_cxl_root_decoder(dev);
-+       struct cxl_port *port = to_cxl_port(dev->parent);
- 
-+       ida_free(&port->decoder_ida, cxlrd->cxlsd.cxld.id);
-        if (atomic_read(&cxlrd->region_id) >= 0)
-                memregion_free(atomic_read(&cxlrd->region_id));
-        mutex_destroy(&cxlrd->regions_lock);
-@@ -2028,24 +2029,21 @@ static struct lock_class_key cxl_decoder_key;
-  * cxl_decoder_init - Common decoder setup / initialization
-  * @port: owning port of this decoder
-  * @cxld: common decoder properties to initialize
-+ * @id: decoder instance id, unique within @port
-  *
-  * A port may contain one or more decoders. Each of those decoders
-  * enable some address space for CXL.mem utilization. A decoder is
-  * expected to be configured by the caller before registering via
-  * cxl_decoder_add()
-  */
--static int cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld)
-+static void cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld,
-+                            int id)
- {
-        struct device *dev;
--       int rc;
- 
--       rc = ida_alloc(&port->decoder_ida, GFP_KERNEL);
--       if (rc < 0)
--               return rc;
--
--       /* need parent to stick around to release the id */
-+       /* need parent to stick around until the decoder is released */
-        get_device(&port->dev);
--       cxld->id = rc;
-+       cxld->id = id;
- 
-        dev = &cxld->dev;
-        device_initialize(dev);
-@@ -2062,19 +2060,19 @@ static int cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld)
-                .start = 0,
-                .end = -1,
-        };
--
--       return 0;
- }
- static int cxl_switch_decoder_init(struct cxl_port *port,
--                                  struct cxl_switch_decoder *cxlsd,
-+                                  struct cxl_switch_decoder *cxlsd, int id,
-                                   int nr_targets)
- {
-        if (nr_targets < 1 || nr_targets > CXL_DECODER_MAX_INTERLEAVE)
-                return -EINVAL;
- 
-        cxlsd->nr_targets = nr_targets;
--       return cxl_decoder_init(port, &cxlsd->cxld);
-+       cxl_decoder_init(port, &cxlsd->cxld, id);
++/*
++ * Consoles behind the head are in decreasing list_id order, so those below
++ * @bound are the ones still to be shown. Another console can take the
++ * head's place between reads, hence @head_id (0 means none yet).
++ */
++struct consoles_iter {
++	u64 bound;
++	u64 head_id;
++};
 +
-+       return 0;
++static struct console *c_pending(struct consoles_iter *iter,
++				 struct console *con)
++{
++	hlist_for_each_entry_from(con, node)
++		if (con->list_id < iter->bound)
++			return con;
++
++	return NULL;
++}
++
++static struct console *c_after(struct console *con)
++{
++	return hlist_entry_safe(con->node.next, struct console, node);
++}
++
+ static void *c_start(struct seq_file *m, loff_t *pos)
+ 	__acquires(&console_mutex)
+ {
+-	struct console *con;
+-	loff_t off = 0;
++	struct consoles_iter *iter = m->private;
++	struct console *head;
+ 
+ 	/*
+ 	 * Hold the console_list_lock to guarantee safe traversal of the
+@@ -80,19 +105,35 @@ static void *c_start(struct seq_file *m, loff_t *pos)
+ 	 * place to store the SRCU cookie.
+ 	 */
+ 	console_list_lock();
+-	for_each_console(con)
+-		if (off++ == *pos)
+-			break;
+ 
+-	return con;
++	if (!*pos) {
++		iter->bound = U64_MAX;
++		iter->head_id = 0;
++	}
++
++	head = hlist_entry_safe(console_list.first, struct console, node);
++	if (!head)
++		return NULL;
++
++	if (head->list_id != iter->head_id && head->list_id < iter->bound)
++		return head;
++
++	return c_pending(iter, c_after(head));
  }
  
- /**
-@@ -2093,7 +2091,7 @@ struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
-        struct cxl_root_decoder *cxlrd;
-        struct cxl_switch_decoder *cxlsd;
-        struct cxl_decoder *cxld;
--       int rc;
-+       int id, rc;
+ static void *c_next(struct seq_file *m, void *v, loff_t *pos)
+ {
++	struct consoles_iter *iter = m->private;
+ 	struct console *con = v;
++	struct console *next;
  
-        if (!is_cxl_root(port))
-                return ERR_PTR(-EINVAL);
-@@ -2102,9 +2100,20 @@ struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
-        if (!cxlrd)
-                return ERR_PTR(-ENOMEM);
- 
-+       /*
-+        * Root decoders describe platform address windows (e.g. CFMWS) that
-+        * have no hardware instance number, so allocate one.
-+        */
-+       id = ida_alloc(&port->decoder_ida, GFP_KERNEL);
-+       if (id < 0) {
-+               kfree(cxlrd);
-+               return ERR_PTR(id);
-+       }
+ 	++*pos;
+-	return hlist_entry_safe(con->node.next, struct console, node);
++	if (&con->node == console_list.first)
++		iter->head_id = con->list_id;
 +
-        cxlsd = &cxlrd->cxlsd;
--       rc = cxl_switch_decoder_init(port, cxlsd, nr_targets);
-+       rc = cxl_switch_decoder_init(port, cxlsd, id, nr_targets);
-        if (rc) {
-+               ida_free(&port->decoder_ida, id);
-                kfree(cxlrd);
-                return ERR_PTR(rc);
-        }
-@@ -2134,6 +2143,7 @@ EXPORT_SYMBOL_NS_GPL(cxl_root_decoder_alloc, "CXL");
- /**
-  * cxl_switch_decoder_alloc - Allocate a switch level decoder
-  * @port: owning CXL switch port of this decoder
-+ * @id: HDM decoder instance number within @port
-  * @nr_targets: max number of dynamically addressable downstream targets
-  *
-  * Return: A new cxl decoder to be registered by cxl_decoder_add(). A
-@@ -2143,6 +2153,7 @@ EXPORT_SYMBOL_NS_GPL(cxl_root_decoder_alloc, "CXL");
-  * Host Bridges / Root Ports.
-  */
- struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
-+                                                   int id,
-                                                    unsigned int nr_targets)
++	next = c_pending(iter, c_after(con));
++	iter->bound = next ? next->list_id + 1 : 0;
++	return next;
+ }
+ 
+ static void c_stop(struct seq_file *m, void *v)
+@@ -110,7 +151,8 @@ static const struct seq_operations consoles_op = {
+ 
+ static int __init proc_consoles_init(void)
  {
-        struct cxl_switch_decoder *cxlsd;
-@@ -2156,7 +2167,7 @@ struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
-        if (!cxlsd)
-                return ERR_PTR(-ENOMEM);
- 
--       rc = cxl_switch_decoder_init(port, cxlsd, nr_targets);
-+       rc = cxl_switch_decoder_init(port, cxlsd, id, nr_targets);
-        if (rc) {
-                kfree(cxlsd);
-                return ERR_PTR(rc);
-@@ -2171,14 +2182,15 @@ EXPORT_SYMBOL_NS_GPL(cxl_switch_decoder_alloc, "CXL");
- /**
-  * cxl_endpoint_decoder_alloc - Allocate an endpoint decoder
-  * @port: owning port of this decoder
-+ * @id: HDM decoder instance number within @port
+-	proc_create_seq("consoles", 0, NULL, &consoles_op);
++	proc_create_seq_private("consoles", 0, NULL, &consoles_op,
++				sizeof(struct consoles_iter), NULL);
+ 	return 0;
+ }
+ fs_initcall(proc_consoles_init);
+diff --git a/include/linux/console.h b/include/linux/console.h
+index df23148987ee..b02f4d2422d2 100644
+--- a/include/linux/console.h
++++ b/include/linux/console.h
+@@ -325,6 +325,7 @@ struct nbcon_write_context {
+  * @dropped:		Number of unreported dropped ringbuffer records
+  * @data:		Driver private data
+  * @node:		hlist node for the console list
++ * @list_id:		Orders the consoles behind the head of the console list
   *
-  * Return: A new cxl decoder to be registered by cxl_decoder_add()
-  */
--struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port)
-+struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port,
-+                                                       int id)
- {
-        struct cxl_endpoint_decoder *cxled;
-        struct cxl_decoder *cxld;
--       int rc;
+  * @nbcon_state:	State for nbcon consoles
+  * @nbcon_seq:		Sequence number of the next record for nbcon to print
+@@ -353,6 +354,7 @@ struct console {
+ 	unsigned long		dropped;
+ 	void			*data;
+ 	struct hlist_node	node;
++	u64			list_id;
  
-        if (!is_cxl_endpoint(port))
-                return ERR_PTR(-EINVAL);
-@@ -2190,11 +2202,7 @@ struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port)
-        cxled->pos = -1;
-        cxled->part = -1;
-        cxld = &cxled->cxld;
--       rc = cxl_decoder_init(port, cxld);
--       if (rc)  {
--               kfree(cxled);
--               return ERR_PTR(rc);
--       }
-+       cxl_decoder_init(port, cxld, id);
+ 	/* nbcon console specific members */
  
-        cxld->dev.type = &cxl_decoder_endpoint_type;
-        return cxled;
-diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
-index baa6df2d362a..c8e151be071e 100644
---- a/drivers/cxl/cxl.h
-+++ b/drivers/cxl/cxl.h
-@@ -571,7 +571,7 @@ struct cxl_dax_region {
-  * @endpoints: cxl_ep instances, endpoints that are a descendant of this port
-  * @regions: cxl_region_ref instances, regions mapped by this port
-  * @parent_dport: dport that points to this port in the parent
-- * @decoder_ida: allocator for decoder ids
-+ * @decoder_ida: allocator for root decoder ids
-  * @reg_map: component and ras register mapping parameters
-  * @regs: mapped component registers
-  * @nr_dports: number of entries in @dports
-@@ -807,9 +807,11 @@ bool is_endpoint_decoder(struct device *dev);
- struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
-                                                unsigned int nr_targets);
- struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
-+                                                   int id,
-                                                    unsigned int nr_targets);
- int cxl_decoder_add(struct cxl_decoder *cxld);
--struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port);
-+struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port,
-+                                                       int id);
- int cxl_decoder_add_locked(struct cxl_decoder *cxld);
- int cxl_decoder_autoremove(struct device *host, struct cxl_decoder *cxld);
- static inline int cxl_root_decoder_autoremove(struct device *host,
-diff --git a/tools/testing/cxl/test/cxl.c b/tools/testing/cxl/test/cxl.c
-index e3bed17ae253..8b6e41e85ca0 100644
---- a/tools/testing/cxl/test/cxl.c
-+++ b/tools/testing/cxl/test/cxl.c
-@@ -1476,7 +1476,7 @@ static int mock_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
-                if (target_count) {
-                        struct cxl_switch_decoder *cxlsd;
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 5dbcf8a9909b..2d5a6c8b14b4 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -98,6 +98,8 @@ HLIST_HEAD(console_list);
+ EXPORT_SYMBOL_GPL(console_list);
+ DEFINE_STATIC_SRCU(console_srcu);
  
--                       cxlsd = cxl_switch_decoder_alloc(port, target_count);
-+                       cxlsd = cxl_switch_decoder_alloc(port, i, target_count);
-                        if (IS_ERR(cxlsd)) {
-                                dev_warn(&port->dev,
-                                         "Failed to allocate the decoder\n");
-@@ -1486,7 +1486,7 @@ static int mock_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
-                } else {
-                        struct cxl_endpoint_decoder *cxled;
++static u64 console_list_id;
++
+ /*
+  * System may need to suppress printk message under certain
+  * circumstances, like after kernel panic happens.
+@@ -4041,6 +4043,12 @@ static u64 get_init_console_seq(struct console *newcon, bool bootcon_registered)
+ #define console_first()				\
+ 	hlist_entry(console_list.first, struct console, node)
  
--                       cxled = cxl_endpoint_decoder_alloc(port);
-+                       cxled = cxl_endpoint_decoder_alloc(port, i);
++static void console_new_list_id(struct console *con)
++{
++	lockdep_assert_console_list_lock_held();
++	con->list_id = ++console_list_id;
++}
++
+ static int unregister_console_locked(struct console *console);
  
-                        if (IS_ERR(cxled)) {
-                                dev_warn(&port->dev,
+ /*
+@@ -4185,6 +4193,7 @@ void register_console(struct console *newcon)
+ 	 * Put this console in the list - keep the
+ 	 * preferred driver at the head of the list.
+ 	 */
++	console_new_list_id(newcon);
+ 	if (hlist_empty(&console_list)) {
+ 		/* Ensure CON_CONSDEV is always set for the head. */
+ 		newcon->flags |= CON_CONSDEV;
+@@ -4193,6 +4202,7 @@ void register_console(struct console *newcon)
+ 	} else if (newcon->flags & CON_CONSDEV) {
+ 		/* Only the new head can have CON_CONSDEV set. */
+ 		console_srcu_write_flags(console_first(), console_first()->flags & ~CON_CONSDEV);
++		console_new_list_id(console_first());
+ 		hlist_add_head_rcu(&newcon->node, &console_list);
+ 
+ 	} else {
+@@ -4399,6 +4409,7 @@ void console_force_preferred_locked(struct console *con)
+ 
+ 	/* Only the new head can have CON_CONSDEV set. */
+ 	console_srcu_write_flags(cur_pref_con, cur_pref_con->flags & ~CON_CONSDEV);
++	console_new_list_id(cur_pref_con);
+ 	hlist_add_head_rcu(&con->node, &console_list);
+ }
+ EXPORT_SYMBOL(console_force_preferred_locked);
 
+base-commit: 855c33cbf9070ef363e8a9769167e332d41c84f5
+-- 
+2.56.1
 
-> ---
->  drivers/cxl/acpi.c           |  26 +++---
->  drivers/cxl/core/atl.c       |   4 +-
->  drivers/cxl/core/hdm.c       | 118 +++++++++++++-------------
->  drivers/cxl/core/pci.c       |   8 +-
->  drivers/cxl/core/port.c      |  36 ++++----
->  drivers/cxl/core/region.c    | 102 +++++++++++-----------
->  drivers/cxl/cxl.h            |   2 +-
->  drivers/cxl/pci.c            |   2 +-
->  drivers/cxl/port.c           |   4 +-
->  include/cxl/cxl.h            |  29 +++++--
->  tools/testing/cxl/test/cxl.c | 158 +++++++++++++++++------------------
->  11 files changed, 248 insertions(+), 241 deletions(-)
->
