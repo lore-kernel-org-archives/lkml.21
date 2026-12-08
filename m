@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761613;
-	b=eMXMOQJDuzz5V3chs8K5iHDD02Gu1NIGyC56MDdxyKwe2ukcP3dOEdpQWY3A7dCCFkHv
-	 xNz8vbx70VSi6tTu5VpCj1yVqNY1qPualjq1+OTZwPRq6VQGcL3Z4NF6iuJ2dHa/btDSM
-	 KGpYl1XQC3NFh1APvy7o5XoIbcCR5sFpLNsQZ4Cqh8CSVQB7QDRkXSw9AGt3WV9C4v2W5
-	 Sa8kCN0fHWGwYo9puF1qBUqpd+95DXElyWFJzeyO5+4+ftEi3U4jn9QPjkks+vnTrANIA
-	 3WtLiBEijti8bZUp3+qWDEL791hiLODhCodrJzEfznLxyTNA8Pjus0edAWeaVAenpwQ==
+	t=1796761676;
+	b=3AVmXRqtOelU1gtbQ4QTyFSyrfjYJBoRyiuhcnvvmBSO1GQXT60k2HozHKkAwH6eOf20
+	 b0hrUuGNfIL7rW01ru5//O/jD1+KqOS1NLtkjXP7ceK0s9sqi6QME3MCKJEVUs69tmOIz
+	 4xPP0c1crRqEJJknMVGR94P3sT95zSXAxemUEXnkuMpI02znyOMzwR+Y7yuwUeIZClead
+	 d6QWgldzZuskAwMMrcFhLuIeLhQ7ZGzKd/oFBBBlCIhWV2vrkX03nNAYkLe96lcnRipck
+	 jAA8hWpWeTDEtotsrW5ebGCL3RRQpSlcdBxdGT83JU96du3GX9w5AAZ9QhsDXHjDj9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761613;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=;
-	b=wJa8Hg71X6S8xOzcm8S66l1RGzq2JR78SnTZOGlTjDLoGATrPJsEbFGWqUatajZVo1Ja
-	 rqzRlwSlitZj1i4R1ehToQ8PVxySEtRLWk+VwWP6FmH/kyaBcX91KLBfmQc6OCrRbCfu7
-	 iUNNNfNK9n5Yff1ZAG7tJdcRVnDPBF0wnNTrdFqXlc1x1npH0a+4EPKvnz/EIYB24JP/r
-	 TM1JbhEImXhfm9qOEzv7WgRnrchTMISFXbmw8pbfkeKhIMhF6c48ccA0KNRkwIqO4Z1lu
-	 LTNpF3D8DSHHTJKJ4D05x6PX6KvjNAvniVGiYppG43YB9iW6YEUGjZSj9CS21K/efFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761676;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=1bl9ZpcsQGGiqP1M4bV2U6RVtvCXlAEoadnzkd3XTXo=;
+	b=0ILuj23m6ZvVogcn04tBKcn3hInHPIKfxYHE6/99AA1rPWkRgNxEkgZebNL8JG4hdtOk
+	 8coWqSA9ARyHXSqcAFKEvtivzYPxG+meTv1Wg0Pcr2DufhWsVNrkI0Se+fzOA0IXP4DKW
+	 6sVjBKYuhM2HOFQSD7aWLJ1/tLlYUVfa2tH84ZEN68ksfYyxLjvKrZEBTv1lTvcCJO8wz
+	 teVYWz4z4HPCGEI+lvkeGTXmHcPrYsT+prZVRICm4iL0GMiJWGvNbBczYQ+okNA3QLxEJ
+	 a3GdLEmUaTMC9eOEK4zti0tq36GL0vJ/w8dCmKp2BUhCjQ9KINU0SvPwUpuAFu4fP5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcKdIpP3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B721F606A335;
-	Tue,  8 Dec 2026 20:26:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcKdIpP3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796761613;
-	b=Uncz7/rm3pIm5xGL90j6rzUM4KsLExHZK+DpcKB8CXt07JAg8an1Z0f8fPFd1UDdWUj5
-	 8WrfV4tz9Wm/wEtDz6C9Vc4MrTYL+U8sWrZ1Jv0VEF1Htwzm4E9Yir+GmNvfC+Ff3iD6K
-	 QwarwhB3UtPnTBJUdHnuhTnCAWrFxycczTi9w4E620G/eeVcxOcDxMKhekEHOw9ZxhEJq
-	 3mw7fa9sgvAN0TsX3FEDQB9VXNy+Ktf3+jWx6Bbe3LsaBiuEOI7hhwTC2BF3AuHaodp3Z
-	 IViofYoFeOg03m6HKsRx5L6XyrSV4sqdw96RQY+hzmuxB7bJeDQ0MyPQVzg4x38Z5sg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796761613;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=;
-	b=TYzjofRhJGClGpL5iuULTE0OFuFHZThF5U2TbLc7ji4QFlne4tKCsqtzxCX3GIMclhTu
-	 zZW5dDgskL6qLeAQS/G8KGLc7goOBU3P27ed8GiMcPbIKPN76/cvhK5HfeRXYr58kgspq
-	 iKKMCOJZNxGpiGfrVEdUjZzB08ODUVma78I5AyHxhjcIqwJAek4x+bQj5ihE1l+8RvVKc
-	 +zcBLktLyO7oh9IaZsOw79Cu+8dB0Dya49q4OimfS+zaRVmQHdvCdtY/Wm7NAVG/hPN1L
-	 DHCfIAQObJF3PBPXNICD7sF+TBJVEXLPVOrqJL424MMkmHsoVhSrnJ9iH7ex9dqy6uA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=uber.com;
+	spf=fail smtp.mailfrom=uber.com;
+	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b="TV15imM/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BB1641F00936;
-	Tue,  8 Dec 2026 20:26:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761613;
-	bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TcKdIpP39UcxHSgdHvbvilIgtG0/lEVeor8sb+ALR4CO2XViyxEKOX4lts+kB2sQi
-	 qucvaBXrIAYjbtSMNuDg8A9TH+/JdU3XlYZMqVOn6lh17ohuuIYEDYbyEOotkSbNZT
-	 Ff0Y4C2GBVoNAM4Jf2StcySrDH5ZPeJMnmHlpHViKCTdET+Df2stZZ3To108GaQbxU
-	 ChOPLo7tr3ECh6lDFs/ClqYnyDoVndA2p6w1pf7zFSbtSQ9Tt+qNgH3YNuyplmur6a
-	 TJWtoI+cwspLCmAv9VC/woYJH0JMbKXpqxgbffsMPaqhSTRnXCxBGbndFFSTe7gGZl
-	 CL3rU3awP1uYA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 49B055156B;
-	Tue,  8 Dec 2026 20:26:52 +0000 (UTC)
-From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:26:52 -0500
-Subject: [PATCH RESEND 1/2] firmware: arm_scmi: sensors: Report a missing
- SENSOR_CONFIG_SET
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2D7606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B2D7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=TV15imM/
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4ea3c5afaso2374237b3.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:27:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796761674; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XlfKQ/ifS5N72C3jtzfSXt/UuP1SpHvC0+SLnsPaw7FFcZMT24IB7ScsS7Ljnic4s2
+         lY+AtRbgGGVDVXbW7LMJxuc/EtOQJa/5L3JnxqgnXpJv4AwCxCSprLHtU8dvy7darVN3
+         EGQ/rkIaC2oMsXh5OJDnC7A8iPBingHbBkQOVj8nGeh4BbY25CWmkBzGxAYEdeH3p933
+         9FDb7/JzQLwbkV52prDbmRdAA6LqoMfyrGeKj7WnvVTiun/6Fd6DflRtQf4mdCwlNdHI
+         0xzepfEJ00Y9XD0oiM7IfuTz/Jfg3KODl5GGLlciCv7R6psaVpPAtXt2pHyMWWaLnhKw
+         M5CA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1bl9ZpcsQGGiqP1M4bV2U6RVtvCXlAEoadnzkd3XTXo=;
+        fh=ulH4kZe8I2NKbuqmVELqJT5Oagm3+KYnG9IaCyQoURA=;
+        b=MtYGSquHKxlhwLWYoEzAvhDSq5G19BIBs7UJZ+SuaYk+NV2g7n5WInvwbvSaXx33vT
+         0umfFMRGv/WFcYuB1enGdzKqFdL0jhSvvaxI4/O/6pNNKuoYcSOQwjweB52Kll/4EsIY
+         e/wOsUYnAWZNavyICDxwMGJdgpAIcwQ4DTz/X/Kp1Azd9Y3IeuAG4lA9OVZVGTYOyoy4
+         qq2VJQwvJZveV65PgYeeVyKXwh2PVcABZ8A0JVW3pNYVnwFzC2YO4/zVmuDTG3zLynqp
+         5MepmiPZnATp2sKTS7tily0Hm33CQ5PUa78EeyV7Vu8rtNa5kJUXZzUZjNgUPD4Q//3B
+         XXjA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=uber.com; s=google; t=1796761674; x=1797366474; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1bl9ZpcsQGGiqP1M4bV2U6RVtvCXlAEoadnzkd3XTXo=;
+        b=TV15imM/ndTN7aTo8cD/XQBX8OqNSFklLaaTlFbQr9/52wt6Uq+sA6icEiUkhMJ5fJ
+         vh1B3yPSv1dVCJ3HJSMaR4R9MdY12tcKtReq/DYZPJCYfnptqHs9DBdJ1BPOYGr3RmqF
+         OjbQ6aeaAoErwWOcGcuax2KNlpL1HHBixKb0E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796761674; x=1797366474;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1bl9ZpcsQGGiqP1M4bV2U6RVtvCXlAEoadnzkd3XTXo=;
+        b=M5QPopwF9hSedCxvTgg6Fh6YcTk/I3eSfsJ9A4Wv0tN2le/oCRdTvALld/B6p562mT
+         cib5pBkNOdBN5xF++iyHK7nadUfnMDOmPZvQgPQxG1ewshMGFw3cIjvSmMcefgADZvZJ
+         CPsqCG6+e1nSIteaAr1+mNInv734OcR/xnJ2ALL/GwO4oNiiMRJT+v/+z66J7N+IhiV3
+         ENAlsW6F3zvNF2Ro4kC/srxpl9NdeeUDpEkrMGBgl61srSSPGjGAQ80vxRS19Kf7DRbj
+         eLddEdA4XBzBYpBeLm1szenaPLwDdjXMJdse5KynTNgKKRmZBsQr1M3ki/KU6v2V7VKN
+         NglA==
+X-Forwarded-Encrypted: i=1; AL+hErE4Nx6VnPNyrbhAQ7Ll2bml2HYE5c2JvJ7MqVQTZZ6n7X/TfTmYJjaJe8swOQmC6kF9eujMhi5ISBohlNQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMvA1R8iwnP/kb447sfCusYHOvUbOy6obrwi2tGhYC9X3mBZxs
+	1ylecC/Bt6Ut2JDtNoOFVo5T3xLLJJtVKfojQN91sPZPOFm7bZqzc1Ktu3q2iSniG4gLoDco3uK
+	MXyBLwRbwHJxaXtjzAULmvqZzYMt1yh7kQL3hIyB10w==
+X-Gm-Gg: AZFdTZfHtO99IBHiu0sNB+IVz+SyosrXBy2yjvw+/++0l4aRHNGFahCSB8N/f1M+s4Z
+	3tTtxLaS0zW1Bo3x/oIH6ZrUDzrKT3hRQQTmf1Fejg+2WKjqjvlD6X8GHs6NBx7X2L24Vx6KXt+
+	xdBjYFXJzIl1eus+xG5WFdQeyyO2BOV1I08QHqk9rj8dIxtwnQDe8BHrzdM8hj7mWfq6OZ+4LmP
+	pdcsBD58QdqfpP9qG1hcVrYx5aIU8caHAc/jtXvmvoN2YzMyZJq54nHJWSFpfyXfethLNW+Loun
+	oU90WLhimY9HJqVv7sqP3NtXq2Df7ArUzrg0X7+7xJEpJlmjENh/9ChTsvM0KJ3kY7Hjmr1FNTP
+	Z8tnWKeAKYAdPtqMqDLLZ7INWCupUo6TvkCQs5xi1N+e/u2suS04hUq+D5fQ/2YgINNsZHg==
+X-Received: by 2002:a05:690e:4810:b0:67e:cb84:2eed with SMTP id
+ 956f58d0204a3-6802db03592mr52674d50.109.1796761674017; Tue, 08 Dec 2026
+ 12:27:54 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,108 +100,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-scmi-cfg-v1-1-d5c3308f348d@gmail.com>
-References: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
-In-Reply-To: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>, 
- Cristian Marussi <cristian.marussi@arm.com>, 
- Guenter Roeck <linux@roeck-us.net>
-Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761611; l=3023;
- i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
- bh=KIXRPVgcJovmS0Qnhl9cgwA3AyGVJYZDoqJ7Y8BHZJQ=;
- b=N8LMC1aqi1gZLXHA981JerFUxx5XjFdDmhl0TYfbZMHYtRt7MZ6bztjV8R3hmEyeOoiwMRC/R
- B/84O1A2sioCkF5OX1biDbomm4ybOePyTLyeDGZk9ht7aL4NnbP9rLk
-X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
- pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
-X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
- auth_id=1805
-X-Original-From: James Buck <jbuck2005@gmail.com>
-Reply-To: jbuck2005@gmail.com
+References: <20261206224731.3306351-1-namhyung@kernel.org> <20261206224731.3306351-19-namhyung@kernel.org>
+In-Reply-To: <20261206224731.3306351-19-namhyung@kernel.org>
+From: Alireza Haghdoost <haghdoost@uber.com>
+Date: Tue, 8 Dec 2026 12:27:37 -0800
+X-Gm-Features: Aa3M54rsiMcleDjfDa9bdiME0rzGJTfUK4d_DuA5SqsNPku4v0n-yQ4uqoH99XQ
+Message-ID: <CA+w=M=Qj=J7PR4mw=t0w5VKofNxC0nDEuxgk9ZPQSQUs=Y3KVA@mail.gmail.com>
+Subject: Re: [PATCH v1 18/21] perf dso: Add lazy_lock for lazy symbol loading
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: James Buck <jbuck2005+linux@gmail.com>
+On Sun, Dec 6, 2026 at 2:47 PM Namhyung Kim wrote:
+> Add dso->lazy_lock to serialize lazy symbol name loading separately from
+> dso__lock(dso).  This allows dso__load_symbol_names() to be called
+> without holding dso__lock(dso) or symbols->lock, avoiding lock-order
+> inversions when reading symbol names via the DSO data cache (which
+> acquires dso__data_open_lock -> dso__lock(dso)).
 
-SENSOR_CONFIG_SET was added in version 2.0 of the SCMI sensor
-protocol. Platforms that implement an older version of the protocol,
-or leave the command out, still get the request from
-scmi_sensor_config_set() and fail it with whatever error their
-firmware picks. Callers cannot tell that apart from a real failure to
-configure a sensor.
+I checked the new lock orders: lazy_lock -> dso__lock(dso) and
+lazy_lock -> dso__data_open_lock -> dso__lock(dso). I couldn't find
+a path that takes lazy_lock with dso__lock(dso) or symbols->lock held.
 
-That matters since scmi-hwmon started to enable every sensor with
-SENSOR_CONFIG_SET at probe and to drop the ones where that fails: on
-such a platform it now drops all of them.
+dso__named_symbols() copies the symbol pointer array before dropping
+the locks, so the name reads don't hold symbols->lock. If that malloc()
+fails, the pending names become "[unknown]". Seems fine for an
+allocation failure.
 
-Ask the platform once, with PROTOCOL_MESSAGE_ATTRIBUTES, whether it
-implements SENSOR_CONFIG_SET, and return -EOPNOTSUPP from
-scmi_sensor_config_set() without sending anything when it does not.
-
-Fixes: 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they can be read")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
----
- drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
- include/linux/scmi_protocol.h       |  3 ++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/firmware/arm_scmi/sensors.c b/drivers/firmware/arm_scmi/sensors.c
-index 8cc78393c..6ff377e35 100644
---- a/drivers/firmware/arm_scmi/sensors.c
-+++ b/drivers/firmware/arm_scmi/sensors.c
-@@ -216,6 +216,7 @@ struct scmi_sensor_update_notify_payld {
- struct sensors_info {
- 	bool notify_trip_point_cmd;
- 	bool notify_continuos_update_cmd;
-+	bool config_set_cmd;
- 	int num_sensors;
- 	int max_requests;
- 	u64 reg_addr;
-@@ -809,6 +810,9 @@ static int scmi_sensor_config_set(const struct scmi_protocol_handle *ph,
- 	if (sensor_id >= si->num_sensors)
- 		return -EINVAL;
- 
-+	if (!si->config_set_cmd)
-+		return -EOPNOTSUPP;
-+
- 	ret = ph->xops->xfer_get_init(ph, SENSOR_CONFIG_SET,
- 				      sizeof(*msg), 0, &t);
- 	if (ret)
-@@ -1164,6 +1168,14 @@ static int scmi_sensors_protocol_init(const struct scmi_protocol_handle *ph)
- 	ret = scmi_sensor_attributes_get(ph, sinfo);
- 	if (ret)
- 		return ret;
-+
-+	/*
-+	 * SENSOR_CONFIG_SET only exists from version 2.0 of the protocol,
-+	 * so ask the platform whether it implements it.
-+	 */
-+	sinfo->config_set_cmd =
-+		!ph->hops->protocol_msg_check(ph, SENSOR_CONFIG_SET, NULL);
-+
- 	sinfo->sensors = devm_kzalloc_objs(ph->dev, *sinfo->sensors,
- 					   sinfo->num_sensors);
- 	if (!sinfo->sensors)
-diff --git a/include/linux/scmi_protocol.h b/include/linux/scmi_protocol.h
-index 3f7cc35eb..c64803863 100644
---- a/include/linux/scmi_protocol.h
-+++ b/include/linux/scmi_protocol.h
-@@ -510,7 +510,8 @@ enum scmi_sensor_class {
-  *			     supports it and if the @reading array size of
-  *			     @count entry equals the sensor num_axis
-  * @config_get: Get sensor current configuration
-- * @config_set: Set sensor current configuration
-+ * @config_set: Set sensor current configuration; returns -EOPNOTSUPP if the
-+ *		platform does not implement SENSOR_CONFIG_SET
-  */
- struct scmi_sensor_proto_ops {
- 	int (*count_get)(const struct scmi_protocol_handle *ph);
-
--- 
-2.53.0
-
-
+Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
