@@ -1,152 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796712383;
-	b=ZIg0pdorxiis80eZ24Zrj/ZyXcFPTv58zk73PFHyfGDeEPNXhd/Ogt9gATgtSZcljPdN
-	 bNQMVo8C+2OZa9KJhrart9lJNkRk+cYathqiudyc2io5liWRNpVg/SbZJzcCdr9qvr8MT
-	 Rer8rfgNUtJ/83LFS8BOczh5q3HXf2snEUVWM9CiZ2pr+B/r3OI6SgKxUHpoyTdZFBPHf
-	 hWDRznVmxdXf2MOTg28TLFc8rlQX74bWOEwWRte7aWxuFOYPNqnNmACBtScSj3TsUrvmw
-	 AOK1Er9gES/+Z8OeTaTx+MAuZcU40jx0XK4LBJa+SSfIJ181y0Q4mhUEZPn9PxhTzng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712383;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
-	b=krwCmHMxvfw7z0Ts60VlhDCX2/+kp3fZmxftIO71rl1MO75WHkXQLML0NfKYy/AQnPvf
-	 +05FQ+rkEroG7U3QgXwzBuv4aFQQY3/JHFsFXWHdE7rK2mEM25QPD869cg9HqHIl8ozjX
-	 0G17CWrMMXP5UdsxIYoMiwkkY1lT+Y6h+WXz1vwjALDl9LrQVnpjp4OZ/kRAUM0SiFK10
-	 4eHSDC3IF5tGNtHABhzSClM83B0YkY6PdQi6CtrO87xGvZAzEOT0Ole7pLrsexxoF44+O
-	 ixsEiDwr2WRDZwJUzXKzekwwaCWZTw2N0k2ipFCos9uh8iXJ/zIwJV37aTKbirQjCBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=V9zfUww9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.6
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013006.outbound.protection.outlook.com [40.107.159.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796712432;
+	b=Cx3dZLhEvQsaJI0QdC50ztG0gnlhweOjFIjL96YOtpawC0NKaj2iX7LsacKFL51eejgL
+	 kEFFPDokbH8FEGCeLLbLbSxaexyOB7ZTaSuWAcwIK2rcWPLO4vcAnVexlilEro3Ts3TsN
+	 8gxgwnOAYkYKJBpQUnXc/nqWVVqxRemRZiy6oit2Xy/vWJvYNsdwCsXzpx/i+q44+OxNK
+	 UfYm+GgVcABb6Q/1xsCEfQXr5ZGKVAtGYDR9HaNADBJz1bx4qaYi/75gxZykYKXj3VaHI
+	 iyMvPkNaoWSd0/cCXdTKyQSdQWBYZb9sOc9jvP4J1FKvQUbj6Z7A+lEZxuv0SlsBPZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712432;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pq6ek7aHMXjuPUc9UGVIy8/+7frgurKWi3ZFgSQ2Kvc=;
+	b=YVYUioAdyVtjS7UIddps9oY7wn0qFxiWxT4dlmw6fwO2dKIVHuyh9QVwZWlfGpfU+ke5
+	 ubTNkA1ZvSVz8vw1Tu2fy3aLo8TYJ1DDL+xXYFnWpZ8xE8+wwT/ecuxFGuKR5R1+wf9Aw
+	 Al+F79ReTrKB/o2o6Gib3KTTphbPWTbfJ+g7CJOQLONBadElRbTUOfsnZGnUXYIPWU851
+	 Iwk3l5LI0pH6fIgSsHvj9dEQFuGyv8ZvS6FyKPuyx8EOnllV8AFnTWkmVRMUf5lGarM8o
+	 XaCaQ43EKYZHyOQwfgG8ErWjC2fvTDsZ0UV7P94l3irqSfVFQi3rz2zWlPdRRGTRqsA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gmx0FpfR;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B24606A31D;
-	Tue,  8 Dec 2026 06:46:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B24606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B35606A31D;
+	Tue,  8 Dec 2026 06:47:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B35606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=V9zfUww9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v9T1BHziBUFqWZ65RI8rs7+royXze0WouHLDnkrFpviAj9noq1H86wwVBKiQpUTw3gjQniAP1CChGd2mIWPOocDwsQZrJk2gaTMahlJZFtSGOb0+9y9wftXTDkgh6yNNbf0RK3JdKcQhCPvm68Jp0m8TKpHx/ly/BGVrFfKhWl79bqFAiMQZZYnkp6GCjc9SB4aPX/k75LtC58c8OlI3rpxEWEpOIaCQH9iqiaiYNht4vghjvVUT4BecKPJzyzKeOuMeVJ5orBbGE+v94yCiZVCm1axWt2LXAaneZfycHsMXP1JYtFeN/giKN9raMbQ8xJN/C5tg9Y6Fcv+WougIcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
- b=QpTJQL/8eeu2PvZjhtXl8BrDow7eWGGpTGBD7ya6NrtbsgB9iYEHZqVpqHyjqqg0PMggq01+9Q3s4f6m1jGNJzwSepse+TKT3sI3OPdY/177TykvqyV3M3786m+hlrXB63jX7eVB7Em+hGb0Yj2FQP6R4bD/hWgXel7JSXXuv27mZoT3I8FT6FHrN1BMcVOIt3sp+4t/9OwmZsPDvHT9sm5AVf4uBJtMC7WsVBpkgbXbMtve3KBAso05C8Vl3jpWJukSLgMi9mFWXfE1OdeKmw3YBmBpci7slMbm+RdD+YLC3wcA1ePtQeaBwWPsGSvya5qoYLH9dC7nB5gwt3Cv3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
- b=V9zfUww9xXdyIV4iwQHw3fL4OLFLJcw52nMxISECCeuLtA5t9OJZepebk48BvQb6TZKhsRXdrtTMJsJ2cK5mckQ0WXn9KXI24VDTl3FHQewlOItZSXrr63L7ONejPDK4rPNR7DOhyXxUTheeSE8UEQXiJt72yQLn5ccJJkJbSk0NBWI8FbSLbcwpndi6OfaZrFjdeWIR3RiXOQvYiWX258iwAbZvDgTajiAhb62DwCFJqIdPt08NoCP9YL8ekAqnfk1ldzHbxKcxQ5hKd7BE4OIZQEt/1OPBcjD2ICY9vsVJ5mjet5qhpYJtcu2viqHKn0uTK4HM0Cb131yHgUyJHw==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by DB8PR04MB6939.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 06:46:17 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 06:46:17 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
-CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
-	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)" <daniel.baluta@oss.nxp.com>,
-	"frieder.schrempf@kontron.de" <frieder.schrempf@kontron.de>, Rob Herring
-	<robh@kernel.org>
-Subject: RE: [PATCH net-next V3 3/7] net: enetc: netc-blk-ctrl: share ENETC
- port MDIO PHY address config
-Thread-Topic: [PATCH net-next V3 3/7] net: enetc: netc-blk-ctrl: share ENETC
- port MDIO PHY address config
-Thread-Index: AQHdhi1MsXOt3AaKwUSwjy45rSEtUbdSsbGw
-Date: Tue, 8 Dec 2026 06:46:17 +0000
-Message-ID:
- <AS4PR04MB93389DC81C488F9D37EA682388562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
- <20261207092735.3028324-4-xiaoning.wang@oss.nxp.com>
-In-Reply-To: <20261207092735.3028324-4-xiaoning.wang@oss.nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|DB8PR04MB6939:EE_
-x-ms-publictraffictype: Email
-client-request-id: 7b78ec9e-74c4-4fa4-b125-7075d5ea9fe1
-request-id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
-x-ms-office365-filtering-correlation-id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|19092799006|7416014|23010399003|366016|376014|1800799024|11063799006|4143699003|261009223027099003|3023799007|38070700021|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003;
-x-microsoft-antispam-message-info:
- nfy3f/jdEHDgxwP2/d8K3uhCKtDdXhs3mMii0UvGwugjRDDiTxgET7GPxvoXEVC+f2+GPXSkV6bLP8s/r6eiPdKPu5UKDPRopJj+1BcdNwvrNfzNFyWMqIzmF4si6KyecdR724vE9PDl+l26woHjXCvoXcfkpoL79RRwbgd4ormdsM/IQw3dZlx3ACXVuT6LWxo/+JqBalODJSKzGSxX1GPtMUsIXBipoEz5qoa+zczXNsNGFrId3fM1yWmbyZOvyP6SKBF140S9DZJ1De9gk0O/eWgOZsnbhP9/Pjmz6E/1iwslU/y7dJ8dCOrdISWVxelNUgSP9r3iHkKegTNvSDEwgGRmQrhanbKA4iZl97BjEyOxgUmNmdKDstWaUK3xBelsJyeqI7Yk+usDSQa6bfkXHhTNlNXyJvIygwNI92ThCUF5VN+C5ToGoRpMoh1nhbgOMnK4csFaRnk5WRu+LsSLec5SKTm6K20SF/lv57QheBW4CF24QkORMf9uIVG1jRs+rhBe3cLw/PFggrt2Mzn3i1aQdfzoxlo0UZmtT4ioiYe5LYnDyGg7ddTYbFcGI1X/gCO2t8At8Ibe+RbQ7b5ohhIOyfuzSl3kpGuJtf7hZx9L37hWe7T50kGsZvX6e0dOaAuvDwq5B1ykhWAvoKN7PwJIS1ERRCOxXNGelfkwm+SK3XshNuJSWPSSAyFLHU1uJ80Cz2b2ZtfVA/kGyEFlB5AD6/rFzQkewCiHkfs=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(261009223027099003)(3023799007)(38070700021)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?YdNJXMsmzNVSt8ChYas5tdsYGiC+m1t0vlXo8u+asU3Z5gTxcu4JLOt75fjI?=
- =?us-ascii?Q?bVz1zM/AF7RryRUVnKthnpVkQVYH+dxavJRrHqkzhLOUU/ZLRicgSlxxg2le?=
- =?us-ascii?Q?k4ognr14hhB3ZHqc0ya8zSPOSccxldlOobHpwuYbCWfNUO+u4+MO3pEQ4taL?=
- =?us-ascii?Q?Szw7w8XUvIUQRYXZH2qBMi9u5a3OeVz33MNAm0XtYhwp8YxFBxJL7YBmkXr2?=
- =?us-ascii?Q?lywmFs+BBf4pAQv6Frtd4yFkg2oUcLKAiUCfBw/7sA2cQ2ZI+W2WsStcEa3i?=
- =?us-ascii?Q?2qrrhhFPAvQOKphvyBlBmNNRg8SCedr3Hur34eFaC8XwL52Q8njuP0GgEQzK?=
- =?us-ascii?Q?qLaIdqLc7TE5H7SDCGum854ThIhX7aldIlDPZuVBHbi+P/HQ6lAGdyg2bnMd?=
- =?us-ascii?Q?NX7RIvqJ36Xf33gXxZwBNhUhmAs4zqik/UstCiAtQ4RydkGCBxGdZgIBxslI?=
- =?us-ascii?Q?aPd13UoCZXcQ53U2dk7KQFnfHfybGi4PRPJEckxqG9AIXWo0wviEI+5Qp3XQ?=
- =?us-ascii?Q?FaIHg/mqrj+Q0QV5L8OOxWfgaaqH0umHSBYMqN3ONMClXaZQkKdA8BfbKyFj?=
- =?us-ascii?Q?SD06Q+10VvEvZrYp4mQN5ALwVZfhSbEKeDDNqGITJZkrXW8rcsvPv6c3uJl7?=
- =?us-ascii?Q?BTlAvpPHD0nQ/ZrVOYrb+jyBtmdhCP1biDaESSFC+Oci48MztYblHYqX+TPB?=
- =?us-ascii?Q?RpUvZYefysyvhazp9I+UVDKK8Cb/cyxWW9E6+i8USFow7R39oQDyg56PbaI7?=
- =?us-ascii?Q?cLsSb2zmCsAJOQftjbsDBN9zREA8rmrAu2cCEg/4ULzM5sFmap6OPWN2Q9hA?=
- =?us-ascii?Q?3Q27AxKFUSkIBWsiCGnRX3A/SSM+FQVbrh2znnqHavVMYkM8YsIrZppldA4S?=
- =?us-ascii?Q?BlFRrjWnY1M2sUj8sihXd32s14ShY4ZQ2dhjBc58dJqhs1oYVt/EJXULfqTN?=
- =?us-ascii?Q?MpXpasUisjNw6X8D2uh6u5SYofBhrbtQwVzltkgpCE4Zy2O6Wgqg9/ngPnvh?=
- =?us-ascii?Q?V2aBaBX0WcaFdLn3nIIEYNWYF1F7vrp8kwHOdenO9k8wzNWMuA4mBVQ3/Sha?=
- =?us-ascii?Q?iqgixXhNCLygF7TuM6xlvvPudXdYyjmJ6PufZM0Z2PO/1QeAfJsKv18GxUwc?=
- =?us-ascii?Q?W8nxIWGL3D+HZIjNpSIA2iFU237habUy2QMJk4xINONrOfhFvypZvfT5wA3x?=
- =?us-ascii?Q?spHI+3WVsgtTA20umhaU5QyImIgBoFMfNNLbpoJtj4GO6lPXM+Gw7o/vdfdo?=
- =?us-ascii?Q?IRS6b29vEwatoydCCQf+lpuPMsg2WdVqwd5VncR4QBOZw5HRhm7n8pSmZEKF?=
- =?us-ascii?Q?uQvU2xTeEtl8Nu5zZYIJhj4jcSp91XNb5eQ/fQaliWI/Gat+6rORWSC3VeNF?=
- =?us-ascii?Q?jQAulO1Cjel6QGGhskWMbK6mlmjat994p0lQQYr2K3tw6Mvpxrsz9ZtPxgHW?=
- =?us-ascii?Q?yI1z1sI2bQPaHcwMU4TQi9KT23eerBZ4G07d2cXujQPZ9xNHMRysVIWdhR3f?=
- =?us-ascii?Q?gSvrVGLJtEvNbCgmaA4YdLdja8bcA7bcxlmV9ktvt3W5/uec0Fw4QVmwuj+s?=
- =?us-ascii?Q?UPcP9iwqkkWK5yQme7AhGUO76bBxx2UHjEdIUMlnpP8F4+y+8qbfgDipE1Fy?=
- =?us-ascii?Q?Vn1A549hqGrqTFftZZa0boUfihBSQm6Rhkaasiwr4+lTCrU4gtqjDZ5cCD7Z?=
- =?us-ascii?Q?3ea7lk5HVi1qnu/4yonpH84JXk/hzKwkLjYL3YYwJS/rzrNy?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gmx0FpfR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796712431; x=1828248431;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=pq6ek7aHMXjuPUc9UGVIy8/+7frgurKWi3ZFgSQ2Kvc=;
+  b=gmx0FpfRtD/nEkzLljmtfqhOUA8/QJT3IsjB2OoDEh1wy/2Ed83JXk6Q
+   aGnyhw6e+bc8Ks7BSxWa8SJslXyZt69OzPsEJ02ikq8vFTR4du1ZxGKbG
+   E0h0JusHGP/HK0hXT1kV4Yeq71N81Z+KINQxyDGKz++MksxTRHYYp0TvR
+   AN8r8Y3XDKyBu2I8Cc1nErY+lWLLkNAIO0tLj5WBYTCb0LJ8kTbBZQpIl
+   WEXwwL4RZVX6xJO8GBmW5MI4zMMAsp/IxHjtzrHy/bQUWWiW+4hawBs7q
+   y0I8uW/gDzQex0PCJ3muECx8ZgJ+0l/8KXmhrnZLVQTMN8mF6BDRvYjF5
+   Q==;
+X-CSE-ConnectionGUID: No+s2299T9qEM1cpE+rF6g==
+X-CSE-MsgGUID: tSACLRfCRsuuXD5UeR7ZDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5543158"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5543158"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:47:09 -0800
+X-CSE-ConnectionGUID: p660HeO/RbWApXW0fojSPw==
+X-CSE-MsgGUID: N+YPE9w5Tsmq7A9yNkIEFA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15194086"
+Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
+  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 22:47:03 -0800
+From: Kris Pan <kris.pan@intel.com>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	David Gow <david@davidgow.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	Valentin Schneider <vschneid@redhat.com>,
+	iommu@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	Kris Pan <kris.pan@intel.com>
+Subject: [RFC PATCH 0/8] genirq/cpuset: Respect runtime-isolated CPUs for unmanaged IRQ placement
+Date: Tue,  8 Dec 2026 14:44:05 +0800
+Message-ID: <20261208064413.1613273-1-kris.pan@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -156,58 +99,208 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 06:46:17.0381
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ZZSyS55gOUwPXnF3ks5V9Ou6QWDaloU4ykTo7QJEP7vP2flPm6NLQrxyVRSgTEmF37SgOaUG0chyjEHlLlH9mA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6939
+Content-Transfer-Encoding: 8bit
 
-> -static int imx95_enetc_mdio_phyaddr_config(struct platform_device *pdev)
-> +static int netc_enetc_mdio_phyaddr_config(struct netc_blk_ctrl *priv,
-> +					  struct device_node *np,
-> +					  u32 phy_mask)
-> +{
-> +	struct device *dev =3D &priv->pdev->dev;
-> +	int link_id, addr;
-> +
-> +	link_id =3D netc_of_get_link_id(priv, np);
-> +	if (link_id < 0) {
-> +		dev_err(dev, "Failed to get link ID\n");
-> +		return link_id;
-> +	}
-> +
+cpuset.cpus.partition=isolated removes CPUs from scheduler load
+balancing and from HK_TYPE_DOMAIN housekeeping at runtime, but genirq
+does not consume that state.  An unmanaged interrupt placed after the
+partition exists can still land on an isolated CPU: a late
+request_irq() in another container, ndo_open() with
+pci_alloc_irq_vectors(), a ring reset, an SR-IOV VF, the initial x86
+APIC vector or a CPU-hotplug fallback.
 
-From=20
-> +	addr =3D netc_get_phy_addr(np);
-> +	if (addr < 0) {
-> +		if (addr =3D=3D -ENODEV)
-> +			return 0;
-> +
-> +		dev_err(dev, "Failed to get PHY address\n");
-> +		return addr;
-> +	}
-> +
-> +	if (phy_mask & BIT(addr)) {
-> +		dev_err(dev,
-> +			"Find same PHY address in EMDIO and ENETC
-> node\n");
-> +		return -EINVAL;
-> +	}
+This RFC covers those windows and only those windows.  Userspace owns
+the partition transition: when a partition is created it migrates the
+pre-existing unmanaged interrupts, and when it is removed it decides
+whether to re-spread them.  These are control-plane operations with no
+hard deadline, and the kernel cannot know which IRQs belong to the
+workload.  genirq owns placement: while a partition exists, a default
+placement, a driver hint, an initial vector, a multi-CPU affinity mask
+and the CPU-hotplug fallbacks are kept off the runtime-isolated CPUs.
+The kernel therefore does not evict an interrupt which was placed
+before the partition was created, and managed interrupts keep their own
+housekeeping set and their upstream behaviour.
 
-to here, there is a same code block in imx94_switch_mdio_phyaddr_config(),
-add another common helper would be great.
+Placement avoidance is best-effort, not a hard contract.  genirq steers
+a new unmanaged placement and the CPU-hotplug fallback off the
+runtime-isolated CPUs whenever an online housekeeping CPU is available.
+An explicit request which names only isolated CPUs, an exhausted vector
+space (the -ENOSPC last resort) and the activation path's unfiltered
+last resort can still deliver there.  The partition is not kept empty.
 
-> +
-> +	netc_reg_write(priv->ierb, IERB_LBCR(link_id),
-> +		       LBCR_MDIO_PHYAD_PRTAD(addr));
-> +
-> +	return 0;
-> +}
-> +
+Runtime-isolated CPUs are detected as HK_TYPE_DOMAIN_BOOT -
+HK_TYPE_DOMAIN.  A CPU booted with isolcpus=domain is outside that set
+and keeps its historical IRQ semantics.  A mask which still has an
+online target after the subtraction keeps its boot-time isolcpus=domain
+CPUs, whether it was placed automatically or explicitly.  Only when no
+online target remains may an automatic placement fall back to online
+HK_TYPE_DOMAIN CPUs; it prefers the device node and then the other
+nodes the request covers, so a queue hinted onto another socket is not
+pulled back.
+
+The placement provenance decides what is recorded.  An automatic
+placement (the default mask, a driver hint, a core-managed NAPI
+restore) records the mask handed to the chip: it can still name several
+CPUs, and the chip may report a narrower effective affinity.  The
+request was a hint, and the affinity notifier, the reverse map and the
+drivers which compare the recorded affinity with smp_processor_id()
+then see where the interrupt goes without a second placement mask.  A
+chip which defers the move stores the request as the pending mask, so
+the notification queued at request time names the request; once the
+deferred move has been programmed the notifier runs again with the
+recorded placement, and /proc/irq/N/smp_affinity reports the placed
+mask.  The emergency paths which keep the current placement or retry
+the request itself record the request instead.  An explicit request (a
+/proc write, or a bare irq_set_affinity()) keeps the request: the
+filter programs the non-isolated subset while another online target
+remains, but never widens or rewrites it.  irq_force_affinity() bypasses
+the filter and is recorded as passed.
+
+A filtered mask can exhaust the vector space of its targets, and
+isolation is a soft-avoid policy, not a reason to break a working
+configuration: an automatic placement widens to the online
+HK_TYPE_DOMAIN CPUs, honouring irq_default_affinity first and the full
+housekeeping set second, and never uses a boot-time isolcpus=domain CPU
+as an emergency target.  An explicit request is never widened and only
+loses the filter, as before.
+
+Filtering is opt-in: the walk starts at the descriptor's irq_data,
+follows parent_data to the IRQCHIP_AFFINITY_FILTERABLE level which owns
+the delivery target, and every forwarding level on that path which
+implements .irq_set_affinity must be IRQCHIP_AFFINITY_PASSTHROUGH or
+use the generic irq_chip_set_affinity_parent() forwarder.  An unmarked
+level on the path keeps filtering off for the whole chain, so a new or
+unaudited stack does not silently receive a filtered mask.  On x86 the
+APIC vector chip is the delivery level; the IO-APIC, PCI-MSI,
+DMAR/AMDVI, HPET, INTEL-IR, AMD-IR and UV forwarders take the mark.
+GICv3/ITS is not opted in by this RFC.
+
+The x86 initial vector needs its own treatment:
+x86_vector_activate() and MSI_FLAG_ACTIVATE_EARLY assign the vector
+before irq_setup_affinity() runs, so the activation path evaluates the
+same policy from the descriptor's irq_data and keeps the upstream
+fallback order, subtracting only the runtime-isolated set.  An explicit
+request whose filtered mask has no vector left is retried with the full
+request before any CPU outside it.
+
+CPU offline funnels migrate_one_irq() through the filtered
+irq_do_set_affinity(), so the emergency cpu_online_mask fallback avoids
+spilling into the partition.  The kernel replaced the request there, so
+the rewritten mask is recorded as an automatic placement; a second
+offline event then relocates it instead of treating it as an explicit
+request.  A CPU coming online leaves unmanaged interrupts alone, as
+upstream does: the kernel does not rebind an explicit request which
+lost its online targets to runtime isolation, and such a request
+converges on the next placement event.
+
+One window remains: an offline CPU which belongs to an isolated
+partition is still reported as housekeeping when it comes online,
+because cpuset defers the housekeeping update to a work item.  A
+placement made before that work runs is not evicted by it.  There is no
+completion notification, so userspace has to re-assert the affinity
+after the CPU has come online and verify that the interrupt has left the
+CPU.
+
+Not in this RFC, deliberately:
+
+  - eviction of pre-existing IRQs on a partition write and the
+    de-isolation re-spread;
+  - the suspend/wakeup deferral of a pending eviction;
+  - the GICv3/ITS opt-in, the dedicated HK_TYPE_IRQ or cgroup opt-in,
+    and a redesign of how housekeeping receives the isolated set.
+
+The RFC is built as a Phase 1 of a larger feature.  A complete
+eviction and de-isolation implementation exists and can follow once
+the placement contract is agreed.
+
+Testing: KUnit exercises the selection, fallback, widening and
+provenance cores; a kselftest drives the cpuset trigger and checks the
+wide-mask subset, the explicit authority and the de-isolation
+readback; an out-of-tree QEMU/KVM test covers the late request, the
+hint redirection, the open/reopen path, the mixed boot/runtime-isolated
+mask, the -ENOSPC keep branch and the threaded broad mask on a boot
+isolcpus=domain kernel.  The series is built for x86_64 SMP and !SMP
+and for arm64 with W=1, and every commit builds alone.
+
+Points for maintainer feedback:
+
+  1. Trigger mask.  The filter follows the runtime cpuset partitions
+     (HK_TYPE_DOMAIN_BOOT - HK_TYPE_DOMAIN) today.  Should it follow
+     all of ~HK_TYPE_DOMAIN, which would also filter boot-time
+     isolcpus=domain CPUs, or wait for an explicit cgroup opt-in or a
+     dedicated HK_TYPE_IRQ?  The helpers are one entry point, so the
+     backing mask can change without touching the policy.
+  2. Hierarchy contract.  Is a per-level FILTERABLE/PASSTHROUGH
+     declaration the right shape, or should filtering be default-on
+     with an opt-out for chips which cannot handle a subset?  A new
+     chip must not silently receive a mask it cannot program.
+  3. Automatic readback.  An automatic placement records the
+     programmed mask, so /proc/irq/N/smp_affinity and the affinity
+     notifier follow the placement instead of the hint.  Without it,
+     drivers such as i40e and iavf see smp_processor_id() outside the
+     notified affinity_mask while polling, abort napi_poll early and
+     force a writeback interrupt, which under load turns into a
+     hard-interrupt loop on the housekeeping CPU; with it, a NAPI reset
+     restores the narrowed mask rather than the original hint.  Is
+     recording the placed mask acceptable, or should the request stay
+     authoritative while consumers query a separate programmed mask?
+
+Kris Pan (8):
+  sched/isolation: Add runtime isolation helpers
+  genirq: Track automatic vs. explicit affinity provenance
+  genirq: Filter unmanaged IRQ affinity against runtime isolation
+  x86/apic: Support runtime IRQ isolation
+  net: Keep core-managed IRQ affinity automatic
+  sched/isolation, docs: Enable runtime IRQ isolation
+  genirq: Add KUnit tests for runtime IRQ isolation
+  selftests/irq: Add the runtime IRQ isolation placement test
+
+ Documentation/admin-guide/cgroup-v2.rst      |  11 +-
+ Documentation/admin-guide/cpu-isolation.rst  | 133 +++++
+ Documentation/core-api/housekeeping.rst      |  14 +-
+ Documentation/core-api/irq/irq-affinity.rst  |  14 +
+ MAINTAINERS                                  |   1 +
+ arch/x86/kernel/apic/io_apic.c               |   6 +-
+ arch/x86/kernel/apic/msi.c                   |  17 +-
+ arch/x86/kernel/apic/vector.c                | 216 +++++++-
+ arch/x86/kernel/hpet.c                       |   3 +-
+ arch/x86/platform/uv/uv_irq.c                |   1 +
+ drivers/iommu/amd/init.c                     |   3 +-
+ drivers/iommu/amd/iommu.c                    |   1 +
+ drivers/iommu/hyperv/hv-irq-remap-x86.c      |   1 +
+ drivers/iommu/intel/irq_remapping.c          |   2 +
+ drivers/irqchip/irq-msi-lib.c                |   5 +-
+ include/linux/interrupt.h                    |   8 +
+ include/linux/irq.h                          |  70 +++
+ include/linux/sched/isolation.h              |  36 ++
+ kernel/irq/Kconfig                           |  23 +
+ kernel/irq/Makefile                          |   2 +
+ kernel/irq/cpuhotplug.c                      |  27 +
+ kernel/irq/debugfs.c                         |  13 +
+ kernel/irq/internals.h                       |  59 +++
+ kernel/irq/irqdesc.c                         |   9 +
+ kernel/irq/isolation.c                       | 396 +++++++++++++++
+ kernel/irq/isolation_test.c                  | 490 +++++++++++++++++++
+ kernel/irq/manage.c                          | 290 ++++++++---
+ kernel/irq/migration.c                       |  15 +
+ kernel/irq/msi.c                             |  11 +-
+ kernel/sched/isolation.c                     |  40 ++
+ net/core/dev.c                               |   2 +-
+ tools/testing/selftests/Makefile             |   1 +
+ tools/testing/selftests/irq/Makefile         |   4 +
+ tools/testing/selftests/irq/config           |   7 +
+ tools/testing/selftests/irq/irq_isolation.sh | 350 +++++++++++++
+ tools/testing/selftests/irq/settings         |   1 +
+ 36 files changed, 2202 insertions(+), 80 deletions(-)
+ create mode 100644 kernel/irq/isolation.c
+ create mode 100644 kernel/irq/isolation_test.c
+ create mode 100644 tools/testing/selftests/irq/Makefile
+ create mode 100644 tools/testing/selftests/irq/config
+ create mode 100755 tools/testing/selftests/irq/irq_isolation.sh
+ create mode 100644 tools/testing/selftests/irq/settings
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.43.0
 
