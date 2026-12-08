@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756223;
-	b=UGpHWzUL5YvEUXyGugqo8BiNgXAiXohip8GJNWAexzJHbF+vyz/zqLWGB9AA+Tlppj2s
-	 NGVaQ1cjgWpkQU8xB/9MdTzdU4JncjMQ1VOAh+h0L2T8tHNXqQZAyiVDjjOxx7wMsSp+3
-	 sHlPIrqga0QG0teUezP/+QJTvCTFYaLuhrnNBz1SdNythCs1pquQAb6Epjjkiz7+p1mRQ
-	 A8T03QR4sdiwPT+JFy/Hf1XXCqS4rfEFuYqvoxu2HDpZX+7ejzWs69Ori5PBuMbi467ut
-	 GEMYsENtKwO7Q8Rff40cnWbgZElkpLlbHB5R7xaf0jRMFSURmAZzZiV4SeRIOSChSow==
+	t=1796756232;
+	b=bTHJg5KszJPHC+1jZ1qdyu+iAOTVp9Ui/vvTiJmd1CKv2ZaPypKAarWBMioyy0Lk6T7N
+	 2KY+2ZTg3AK8fXNwOo6Np/+EqgQl8lbNMJoRb0c4u7AzbzR5mkEWkzlRsKv6LMa3km0Nk
+	 yIrcmm8J3iImkrDBB3rxyuRO3V1ZORN3nAODSO4fp+FFLj47rgOizg+clgyWNGlKKWMbp
+	 ZPzq8HxYvZ05tDu3fg4LrukjFQ1bKfIodF+6H3I4WAXNe1gTOu2QTa+UY70IrLFJ/geJQ
+	 tCprxF+DnbKekFwV3Va8lMkg3B1ZjmG1AQed56+Pk5+G2PCV2BCuQ/BWjtmY2n8KRVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756232;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Hj2h6IfYvMuhP5CZUvu6udRkWYceYBUVvWtpqE97aYA=;
-	b=HwXqCSTWpwBBtOKLLnYzMw8PRfdqRZKFI0+Qq1ORz0VPrCVIgcsn7MbaULzUfLIrqyqH
-	 SS8d/Hvlfi5XnXbyWSJDoJKChmYqx8b5mPOVBlsCXUjAYOk/LsWI7jhdDjq/PbKfI5YbB
-	 CzeWJ3yyHC9/sjqRlsfpvYbUJbNPCx64g2w0WnkKwtXqlXDXIIlfavsnBEGUWmZmQiEjb
-	 KEGaCm0l0+SanEVoFX57MxKE43F20xlbGNk7/jV1juHQs0YbwfaHl2k1AEI8N30PjiKuH
-	 r61TusDqoHQ9VxZ6qzAbYUsVmz/SXopL/sSud3Z1ua64qJ1maEgCCXxpHL2zw/TGGJw==
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=FFrozymnWbmFZkLGXSHUuvS+Ij6GpVn/FocLns4TTeA=;
+	b=yxXkO/VlQVtV4/MFLw3MmSMFmhdQld6x6LlmE9evGdgydWVQSIsPeoRSb+gXgTinGJsw
+	 BGCYIwXwrojwEg9aZa5JYy22NJKQbJGlDRR76AFYsxodM+Z20uV+5nrbmfluzAqbWFb4d
+	 b1M0XvaaYifqDw2070KQKvePDYxF2SaV0pOk2LJcgEgwKYBFvoJmbC5QpVRN2tqR9Q8r3
+	 MmWO5eecq1ofuYVaSsnDpJBOCOUwuSm/L1KURPZdl7XaLMhB3QVd+9yBuNtMJxXfc1MVB
+	 iU6uIvRrEOwFJ+ez2xnpm/2G5eh/zGr5noElFlttfYIWQx0PjNW4VAyRxG/PKBBMuZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtUyZtl+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWa3rYxb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FDF606A31D;
-	Tue,  8 Dec 2026 18:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A74D606A32F;
+	Tue,  8 Dec 2026 18:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtUyZtl+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76F0C1F0092B;
-	Tue,  8 Dec 2026 18:56:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWa3rYxb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4805A1F0092B;
+	Tue,  8 Dec 2026 18:57:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756222;
-	bh=Hj2h6IfYvMuhP5CZUvu6udRkWYceYBUVvWtpqE97aYA=;
+	s=k20260515; t=1796756232;
+	bh=FFrozymnWbmFZkLGXSHUuvS+Ij6GpVn/FocLns4TTeA=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=UtUyZtl+Ti9IOOQcl0PWaAEvBCArEJHm6EA0NWSxUGlnOeH5NZnO2RPY54768t3EM
-	 9F3bJd4eUTYsYPx73OPH/M10lnj5rTIbOm0RTeA3Tgg51aVaU+0kf9Ddj1iwljpHTl
-	 mO3kVLBF1+L9dZCYq1i3twX+32tiuh4y4PpVoXxV3vuLDgiybV3A0+UsZms2OhD0Nq
-	 BB+Qm013f81HrHhsFGuMAoRiFGc2FhzhP43NeXUhMNRgeDwNwURlkmt4Gvmq9QkSOb
-	 AtmUH9aU6A4lqYNoT4pLj1IKegqnEXQ0TsM3+DocQ8Uxjm5z1vHl+qyQafCH9GhBim
-	 rbtn3jLb2zl9A==
-From: Lee Jones <lee@kernel.org>
-To: Andre Przywara <andre.przywara@arm.com>, Lee Jones <lee@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Hans de Goede <hansg@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev, 
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
-In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
-Subject: Re: (subset) [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC
- support
-Message-Id: <179675621725.68931.10870661592093038741.b4-ty@b4>
-Date: Tue, 08 Dec 2026 18:56:57 +0000
+	b=VWa3rYxbS2Q7aZcVq/tKCeLjSiWRA8QMkmm42Ov1vu3hzs4NoeHOp46q4IZ8jaRZL
+	 wnEgxVk9zqj2YKhL90trp610Fwyt0rB7AU15ZOtM4CK99uRzq5QE0MQjJSUEXMGnur
+	 YAIHJ4+SyOmkT6KR662Y8AnzWH2Jsq+VWzpcFkEZeITRXLRGmnC5Tp9Lv/YkMP+Bqv
+	 0vF2afNphnyEt4hWnEAMW0HEhV2jd9eginNgehd1eDRu96wUbS7LZLnUvg/d29pz+O
+	 QRiCjx9c6dUnjfKX07Rk3b8XLcFt8q/T6HukHmzCysX2C4RhGW3Tav2PZFagjMEkJc
+	 cnA8zhZ2V6rAQ==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
+ Lee Mann <leepaulmann@gmail.com>
+Cc: Baojun Xu <baojun.xu@ti.com>, Shenghao Ding <shenghao-ding@ti.com>, 
+ Niranjan H Y <niranjan.hy@ti.com>, Waldemar Hamm <waldemarhamm@gmail.com>, 
+ Antoine Monnet <antoine@montane.tech>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261207195132.12285-1-leepaulmann@gmail.com>
+References: <20261207195132.12285-1-leepaulmann@gmail.com>
+Subject: Re: [PATCH] ASoC: tas2783-sdw: only split the stereo stream when
+ the amps share a link
+Message-Id: <179674801826.6344.7954764304855035555.b4-ty@b4>
+Date: Tue, 08 Dec 2026 16:40:18 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,31 +64,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=jHbHi1WV/V+/uHutwhpkgUySQae0BouZpkRQQVtrRBE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlglnE/qiXV+yOfDCb2fh0eOfRK1Xn3nKH1d2VmD/5a
+ IoYY+a6jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykbyfDf4e+PyE8AWfMr/bI
+ zYmcNU9lV3Oxb7r7q56lZQ9PL2vcUcbIMGvzFwPfQyt872TfOh494XskR/a0SZ8WnX6wuHjFGva
+ 9bnwA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 27 Nov 2026 11:37:34 +0100, Jerome Brunet wrote:
-> This patch series adds support for the X-Powers AXP318W PMIC, which is
-> used recently on new boards with Allwinner SoCs (the A733).
-> 
-> The PMIC features 9 DCDC buck converters and 28 LDOs, plus the usual ADC,
-> interrupts, and power key components.
-> A datasheet can be found linked in this Wiki table:
-> https://linux-sunxi.org/AXP_PMICs
-> 
-> [...]
+On Mon, 07 Dec 2026 19:51:32 +0000, Lee Mann wrote:
+> ASoC: tas2783-sdw: only split the stereo stream when the amps share a link
 
-Applied, thanks!
+Applied to
 
-[1/5] mfd: axp20x: Constify axp313 and axp717 cells
-      commit: b3f05a99de8189bd1d3d503afa2f3ec5cc8c316e
-[2/5] mfd: axp20x-i2c: Fix i2c instantiation
-      commit: a28d723d238201c86bdd7e8ac0f83905aaace982
-[3/5] dt-bindings: mfd: x-powers,axp152: Document AXP318W
-      commit: 62958826e4934ea115d35f3cc547dc40ffe42286
-[4/5] mfd: axp20x: Add support for AXP318W PMIC
-      commit: d339479e1aa758dd50f1a66f601ee144f6dc1d23
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
---
-Lee Jones [李琼斯]
+Thanks!
+
+[1/1] ASoC: tas2783-sdw: only split the stereo stream when the amps share a link
+      https://git.kernel.org/broonie/sound/c/29993a4d8c8d
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
