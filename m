@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763966;
-	b=pkiHNralYRJvDQplHhFhgrya9tpeeKpax4gTKqg9oNw6v5FM2aLgmo5qys3XN6BuY2cP
-	 +doBVGoBpNS1FH1WqhZDNHwqKm49n6G/Q2XRe4O8tGehbGvyEqA6ym27/vWS+mFG1GsDl
-	 fAUQtJl5WNiPT7LS8JSYl28DIpwvhnRvDy5BOD/PBIACtDrseifNvY8bud8ilhi3tlAi1
-	 MKIr3YDVLN7QUeKgvDVtmMpKVUl2ajlvsF5wTTpcoT0U1ipvtc0OQmdPRXcP8Vbp28cKj
-	 yF3ablS7L35GT76Jv/b2qDpllU6gNeEuiKVrerqVAykHpAcw4z1/82Uc/DlO5+XBmIg==
+	t=1796764136;
+	b=wRrj/8CL/M6A3nWAgh1nBbw1UId5t2DyEX9v+c/CCFctWEbdsJMtWQxQMkBBrEb+3zgW
+	 5TgJbG9vXFf5gDYSUWX1HASn57odnBXFTNSMbCuTHZ8a9Uxk/BapwJI/hHFn/IG2Jrunb
+	 zsf3yRK6htQu3h8A4FdE/2gtzVfvCwRYEvszKza7rRSGhKJ7qEWqo6L9o7OR6VToR7Cnd
+	 G1kkQt555tfqBU6Qbv2X3ZmyhaTXUtqwb8accLYvDP7ME2yU/iYs4ZAhtbZKwKSgLmGh3
+	 YZM6Si4/IInnmUv+n16YwjII9VNy3D0t/w3GllJ6HfMWHaogiAHJr2DHTP35oAY/kuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763966;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=/3GkkPBFv2JhtEyebmK1AyPVvARnXVxldmh2UFOinvk=;
-	b=rGChiPKk8noEKFmgXDzcx8nEvGqore66bF5DKh76g3SoNXa9YetsijiInKJerN65W4lf
-	 qqogvYu0ia5OPsnRpVs2eG+j6ALQGI7SeSWLSiswhb1M/bumSe09Wm6VLBHNRXE7GIhgJ
-	 FlaPdEUYnloVDhtmGxj/bO3tqMskqj91IoirHTZ5DEmOqsyoV3qi119/HzH7NkX7XC9AL
-	 xT5cCtx068syo2Tz6YVqdeUzyWzuOK7Bjanac6uuv+932E5KHyNKcLWdOjaV9JEgtI9+Z
-	 n6VVTEtWu7OGez8MAExlvrgyZDIBJFEGyXvF6yVKHZq1kw97Sub98nX+r32t7enl6wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764136;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=30/E63dJG6vUt/FwkEfIirqrFaanqfgOsbyRT1l6lDQ=;
+	b=ELcuhncMVAwYtLFO39HS6oZ93PUKamEBBJXUnpfZGleEo2XAOl89yB4L2aSjJLom9XuL
+	 OwFpJRRFxGLrnUGuFfwOnXT90sZHWZ+MYZndxkXYA4EsWHJMx6e0PEb1LFQEkp3lFccNl
+	 YF8ns4r3elu/Ilpe+9XY5MzdbayiRARI504trV/tYQGp0SxRCybjs5mY5ksinZlCDzKu4
+	 QLB7SEM6BwhcQNCyS4BsI5ATzZ2XN1tb61e4yABy7RHdAFdxXu0WprIffQRKhTZ14gOsm
+	 v725Xx9GJ4WwdXwTSiAA38zsuv6OvAVSFRYtra89C3QDcXFZ5IKzJcz5ZM6nKXEhErw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="d/J3KZB7";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IQxHaKYH;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E347B606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E347B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F6B606A31D;
+	Tue,  8 Dec 2026 21:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F6B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=d/J3KZB7
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso2118995e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:06:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796763963; x=1797368763; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/3GkkPBFv2JhtEyebmK1AyPVvARnXVxldmh2UFOinvk=;
-        b=d/J3KZB7pS31AfY6x/R0t/kPzRFwp8WuZ5WCQzcuUxHiRY2ZHckqh/a2IuUk3lgflg
-         p//Zm19I1X1CGUCq37b+Lk0H372Wazx+MbxpvzfC/Rbw3FR06cuOZ0JvUQaQQLICgeUj
-         czs1qn+sRV0l66/OA0ZtFuihicVea3/mYnhswl03uf3GSxOsa+JEtgnq+VzYO5ToSAuA
-         B0tRVu5rqvZ4q6jtrO5mIX1i1XEt7f18WI/iagasiBfkVoy8NB0HiF7qQzsixWdcFQTc
-         rLursBvtJUww1ByZdyss5q4Sz4P8xMUk4ccIMKEyIaauQHTjELLWbCAmujxvQbPPfWcJ
-         ayTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763963; x=1797368763;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/3GkkPBFv2JhtEyebmK1AyPVvARnXVxldmh2UFOinvk=;
-        b=Ukw3jj7AVUX1dU0lIHgT0XEByas2A4CM0XV315iD6UJWgeUEHCy8SOCeALLo2uUJzI
-         ZraN9LXHdT0Mn9W00y+rNsavfYRcwO5ynXPPcwsuROxhMQnc8azhpA9OkzL/jsYiqBPh
-         CCQ1vHVrdiNO0EDVLsp/euYsMkhUb8MRIK5eP+PIOG5gjGyd1ZB0l/O5XDWOLlZqEw6e
-         YslKknlYHoZEpWAyxOs2kjAjFsnbRzKYUogn2WoSGASN4alUo16dIVRUvOWbgkP5w0oz
-         hfR6kYpKuedwhdhLJct/5jinOQTKeWFkRSB1FulumKCYbsjz5hAwvr9+0jH/7/DZn6qP
-         pMug==
-X-Forwarded-Encrypted: i=1; AL+hErHZxpa4foz3N++WQ/dEURxLv8VpPuWxj0ZGW+6Fc68bYhqc7509XZsJF+Rk0TWhyBia5BSyF4sBHWkr5Cw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+46L35aKhcpNviztX+sJgfDnwNbCxpA1FfivOr8WY83dT1Ey6I
-	kgSkEelcgNpGL4jb7wcM2q9v2KAgC02AvH/hyYXv14hXW5JAjoH6j05kWhvmL52utfQ=
-X-Gm-Gg: AZFdTZeP4yH2WAfjQAQJFiddAtl0K3S2yBcPJIEJAPkE7FbRknDB/Sk/2nnqMW1yXHF
-	KQaxbGKISfIN01NEGoblBwEXTpck/MNW9MZup7u+sYdYTnBuwPM3XYoMnYfkiAOl0whRCrm1H43
-	mST5OQ/bXI9VvGMuECIbax/ggd3GG294hjjF4AzugUJwbe+5MMPgXfmH1uSHSc3R7XdQAAs6hoe
-	uOCwd16GMPT5uZAg1+M6+IpkKrUkPItwI6bWIwKZIoNo5IlAhrTNsDpV9yR3ac5o5xDW8f5+c+P
-	Lo0jVF7g4X6kiGSM6JmDZzOqoYZTbp4ZY+UR4X89R7v4BKxzZUwdbsUDE8eyVaLmJCDMkLh3fDJ
-	sTbHXlMOVEbC0tC4ZDyFK/iYo5H+4ThYJZr3a3khRStChiEdKt4MCtpmVxIi+lYGsU3TidB8tw7
-	ymXS/GmI2D74c3v+rL2T8IdAQNRAhtnWT1A0FEEhQjb4YxRPudNNR2+fREmbF3t4xhjfQKMxy5X
-	vDyxSBj1RJW1doTuqAA2h2Ztnv6qZvmC8gPrpcBJM69Za+smnzPCG0hKXbuxUCFHBrsDJNA/PVt
-	ZIEzhC1cB0qxg5ih5/VCj6tiyLs0aP3mrg==
-X-Received: by 2002:a05:600c:4f0e:b0:4bb:d8fc:22f7 with SMTP id 5b1f17b1804b1-4bc0eccb793mr15313845e9.4.1796763963230;
-        Tue, 08 Dec 2026 13:06:03 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e02a338d12sm1456068f8f.56.2026.12.08.13.06.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:06:02 -0800 (PST)
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Hugo Villeneuve <hugo@hugovil.com>,
-	Tapio Reijonen <tapio.reijonen@vaisala.com>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Frank Li <Frank.Li@nxp.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Subject: [PATCH] serial: Drop __maybe_unused for device_id array
-Date: Tue,  8 Dec 2026 22:05:49 +0100
-Message-ID: <20261208210550.4155398-2-u.kleine-koenig@baylibre.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IQxHaKYH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796764133;
+	bh=P+fi2SzJIUVoDQJBfkNs5DSl23m+n8IaWwNA05bBfWo=;
+	h=From:Subject:Date:To:Cc:From;
+	b=IQxHaKYHceWmrsukpbged0WNE3XhxOgYmQZxzxfjhYHgahaY0qvNGmvvId+zOwFOR
+	 LOV+tRdNnQ/IKNkcMuSlKWvuU5qg15mcHpNLj/8OKsClSzEkyVcvw5KQ2e2bcTbNGN
+	 3jTdpJkuYJ8GUnf55gTgESP4myAtcQ5JSP7j5w+3aMz8CdRbvwr2Mk8p6vWo4T4iPu
+	 GjFTPXmHVyVBkCX9T7SK8Y1NbQ2vqS251qvw3xzKQ3JBdd1rvKso9zrARLK1kgDcTK
+	 IsQQrr2qyN+6PLYt4wrFOGJE19yoQainSHULiV0Gc+6gPaCaveXFnkUh8mpZCc0HEb
+	 Vj8hA0ROS8jJA==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DA1CA17E03C7;
+	Tue, 08 Dec 2026 22:08:51 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Subject: [PATCH v5 0/8] v4l2: Add tracing for stateless codecs
+Date: Tue, 08 Dec 2026 16:08:32 -0500
+Message-Id: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,92 +63,179 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3410; i=u.kleine-koenig@baylibre.com; h=from:subject; bh=4gQDpWxOurdm1G2J+znLkLmjPXIJBzipYN8PL+jKka0=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrGHEu7n/PiiNf+xt3PE3K4mkKqncgVTpyVxyyj ny7pQH0LlOJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxhxLgAKCRCPgPtYfRL+ TmRCCACBGbVF9E6aEiL8Y5/0b7608DkYPOn/LZmXoEYJSilyth/cgj+k+PPDdAjddcmln9mCYsR v/1MJ/8ZdqU7bXGPVeEUZrILSQN75KNI0AsquYZF7bKTo+jFKx9KZ1IBiEF6gJdaN0+lNvvjnpJ 55/tmSAWUTHJPSwRn2lbPP10rbvJPsxzA0xuKp9bWfmX9546ixUakme+xCXHx+34QlWqRvtsJMy cUfPHBgNwth6eGdxgPuX2tPBnbonKuuR2eRbaPHNFn8DH8WhmFOSHk6FN82SUIG18vvxzDsqQLy jL12LASznEYiIWzlKlcS+8BB3YU8ryo/eQhO+hO9A2wzIkmm
-X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23QwU7EIBAG4FdpOIuBgULbk+9hPAwwuJhuu9Juo
+ 9nsu0u3Ro3d4yTDN/z/hU2UE02sqy4s05KmNA5lqB8q5g84vBJPocwMBBhhRMMX3QPHEHicM3r
+ iSN6QjUag8ay8OmWK6eMmPr9s83R2b+TnlVk3Dmmax/x5O7nAuvetS7HTF+CCt7Y2FKIF9PLJj
+ 32Pbsz46McjWy8s6seQEuq9oYohgwxON8oChXuG/mvYvaGLAVqqRttWCIj/jesWNdP7uXQ4b/l
+ /K+yqOxFDGuLIsYDREzoFbbeYtSGHE/HCHtPcVUJYC+AakDJap3QMEaSTZLD1CnRrjVKE0JY/X
+ L8ALqVSQs8BAAA=
+X-Change-ID: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
+Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
 
-Since commit 5ab23c7923a1 ("modpost: Create modalias for builtin
-modules") MODULE_DEVICE_TABLE uses the 2nd parameter unconditionally. So
-a __maybe_unused marking of the respective arrays has no effect and can
-be dropped. Drop these markings for four serial drivers.
+Hi !
 
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+This patchset aims to improve codec event tracing in v4l2.
+
+The traces added in visl by Daniel Almeida are moved to the global trace
+events.
+They are adapted to trace each field separately and not just the
+whole struct so that userspace can filter on different fields and
+libraries like libtracefs and libtraceevent can be used to list the
+fields instead of parsing the trace printk's.
+
+The trace event templates are also reworked to avoid long lines, but
+quoted string splits are kept as they don't cut words.
+
+A client_id field is also added to each trace event, helping userspace
+track different decoding sessions (contexts). It matches the
+v4l2-client-id value exposed in the fdinfo of the corresponding file
+descriptor.
+
+This series is based on the v4l2 fdinfo series [2], which provides the
+client_id.
+
+Also for better tracking, stream on and stream off events are added as
+well as HW run and HW done events to track decoder core usage.
+
+The main focus is to be able to generate perfetto traces to show VPU usage,
+a perfetto producer using this can be found at [1].
+Other controls can be traced later as well, this patch set only focuses on
+mem2mem type drivers.
+
+checkpatch.pl --strict reports alignment issues in the trace headers,
+they are intentional. No other warnings should be reported.
+
+[1]:
+https://gitlab.collabora.com/detlev/v4l2-perfetto.git
+[2]:
+https://lore.kernel.org/all/20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com/
+
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
-Hello,
+Changes in v5:
+- Base the series on the v4l2 fdinfo series [2]
+- Drop "media: Add tgid and fd fields in v4l2_fh struct"
+- Replace tgid/fd with the v4l2_fh client_id in all trace events, matching
+  v4l2-client-id in fdinfo
+- Rename the v4l2_fh_class event class to v4l2_client_class
+- Trace all controls of a cluster, not only the master
+- Only trace active H.264 reference list entries (by slice type), valid
+  H.264 DPB entries and active HEVC DPB entries
+- Add the entry index to the HEVC DPB entry trace
+- Add missing AV1 frame fields (frame_type, interpolation_filter, tx_mode,
+  global_motion, segmentation feature_data)
+- Add missing HEVC decode params num_delta_pocs_of_ref_rps_idx field
+- Fix missing flags, field types and print formats in control traces
+- hantro: Use the cycle count from the fdinfo metrics series instead of
+  reading it in the driver
+- hantro: Trace hw_done on VP9 prepare errors to keep run/done paired
+- Document that hw_cycles is 0 when the driver cannot provide it
+- Document client_id in visl.rst
+- Reword commit messages and fix typos
+- Link to v4: https://patch.msgid.link/20261127-v4l2-add-ftrace-v4-0-24138479002f@collabora.com
 
-there is another driver that has such a __maybe_unused, there is a patch
-for that driver already on the list (see
-https://lore.kernel.org/linux-serial/e9ebc84efca3b347bde38e6134669259edddfbbe.1795601260.git.u.kleine-koenig@baylibre.com).
+Changes in v4:
+- Update visl doc with new trace names
+- hantro: Move hw_cycles in vpu to avoid ctx race in irq with watchdog
+- hantro: trace run before starting watchdog and done after canceling watchdog
+- Trace controls from p_new instead of p_cur
+- Trace controls if there was no errors
+- Add missing EXT_SPS_LT and EXT_SPS_ST tracing
+- Allow fd to be 0
+- Also report queue type in run trace
+- Move v4l2_ctrl_vp9_frame tracepoint symbol to the VP9 code block
+- Use s32 instead of u32 for file descriptors
+- Fix a HEVC flag print in trace
+- Link to v3: https://patch.msgid.link/20261125-v4l2-add-ftrace-v3-0-1d1db48372ed@collabora.com
 
-In reply to that Hugo pointed out that there are a few other drivers
-where this fix applies. I found another one, that Hugo missed, probably
-because the array has a different type (struct acpi_device_id[] instead
-of struct of_device_id[]); the situation for that is the same however.
+Changes in v3:
+- Rebased on master
+- Fixed sps_st field size in traces
+- Fixed checkpatch issues (except parenthesis alignment in trace headers)
+- Link to v2: https://patch.msgid.link/20260610-v4l2-add-ftrace-v2-0-9756edf72ac1@collabora.com
 
-Best regards
-Uwe
+Changes in v2:
+- Don't modify the printk format
+- Trace all fields of the structs instead of the whole struct as a buffer
+- Remove fdinfo patches (they will come in another patch set)
+- Fix long lines
+- Rename v4l2_requests.h trace header to v4l2_controls.h
+- Add basic documentation
 
- drivers/tty/serial/8250/8250_tegra.c | 2 +-
- drivers/tty/serial/clps711x.c        | 2 +-
- drivers/tty/serial/max310x.c         | 2 +-
- drivers/tty/serial/sh-sci.c          | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+To: Masami Hiramatsu <mhiramat@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: kernel@collabora.com
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
 
-diff --git a/drivers/tty/serial/8250/8250_tegra.c b/drivers/tty/serial/8250/8250_tegra.c
-index 1e616b6d1a1a..6657375c19c2 100644
---- a/drivers/tty/serial/8250/8250_tegra.c
-+++ b/drivers/tty/serial/8250/8250_tegra.c
-@@ -170,7 +170,7 @@ static const struct of_device_id tegra_uart_of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, tegra_uart_of_match);
- 
--static const struct acpi_device_id tegra_uart_acpi_match[] __maybe_unused = {
-+static const struct acpi_device_id tegra_uart_acpi_match[] = {
- 	{ "NVDA0100", 0 },
- 	{ },
- };
-diff --git a/drivers/tty/serial/clps711x.c b/drivers/tty/serial/clps711x.c
-index f0f19481ce1e..a3f3b304d736 100644
---- a/drivers/tty/serial/clps711x.c
-+++ b/drivers/tty/serial/clps711x.c
-@@ -517,7 +517,7 @@ static void uart_clps711x_remove(struct platform_device *pdev)
- 	uart_remove_one_port(&clps711x_uart, &s->port);
- }
- 
--static const struct of_device_id __maybe_unused clps711x_uart_dt_ids[] = {
-+static const struct of_device_id clps711x_uart_dt_ids[] = {
- 	{ .compatible = "cirrus,ep7209-uart", },
- 	{ }
- };
-diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
-index de8a1f05cf30..ef60d296f7f4 100644
---- a/drivers/tty/serial/max310x.c
-+++ b/drivers/tty/serial/max310x.c
-@@ -2109,7 +2109,7 @@ static void max310x_remove(struct device *dev)
- 	clk_disable_unprepare(s->clk);
- }
- 
--static const struct of_device_id __maybe_unused max310x_dt_ids[] = {
-+static const struct of_device_id max310x_dt_ids[] = {
- 	{ .compatible = "maxim,max3107",	.data = &max3107_devtype, },
- 	{ .compatible = "maxim,max3108",	.data = &max3108_devtype, },
- 	{ .compatible = "maxim,max3109",	.data = &max3109_devtype, },
-diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index abaab62971b0..352aaaa43070 100644
---- a/drivers/tty/serial/sh-sci.c
-+++ b/drivers/tty/serial/sh-sci.c
-@@ -3648,7 +3648,7 @@ static const struct sci_of_data of_sci_sci = {
- 	.params = &sci_port_params[SCIx_SCI_REGTYPE],
- };
- 
--static const struct of_device_id of_sci_match[] __maybe_unused = {
-+static const struct of_device_id of_sci_match[] = {
- 	/* SoC-specific types */
- 	{
- 		.compatible = "renesas,scif-r7s72100",
+---
+Detlev Casanova (8):
+      media: Move visl traces to v4l2-core
+      media: Map each struct field to its own trace field
+      media: Add client id to the v4l2_controls trace fields
+      media: Add missing types to v4l2_ctrl_ptr
+      media: v4l2-ctrls: Trace stateless controls when they are set
+      media: Add stream on/off traces and run them in the ioctl
+      media: Add HW run/done trace events
+      media: hantro: Add v4l2_hw run/done traces
 
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
--- 
-2.56.0.rc1
+ Documentation/admin-guide/media/visl.rst           |   28 +-
+ drivers/media/platform/verisilicon/hantro_drv.c    |    8 +
+ .../media/platform/verisilicon/hantro_g2_vp9_dec.c |    4 +
+ drivers/media/test-drivers/visl/Makefile           |    2 +-
+ drivers/media/test-drivers/visl/visl-dec.c         |   76 -
+ drivers/media/test-drivers/visl/visl-trace-av1.h   |  314 ---
+ drivers/media/test-drivers/visl/visl-trace-fwht.h  |   66 -
+ drivers/media/test-drivers/visl/visl-trace-h264.h  |  349 ---
+ drivers/media/test-drivers/visl/visl-trace-hevc.h  |  464 ----
+ drivers/media/test-drivers/visl/visl-trace-mpeg2.h |   99 -
+ .../media/test-drivers/visl/visl-trace-points.c    |   11 -
+ drivers/media/test-drivers/visl/visl-trace-vp8.h   |  156 --
+ drivers/media/test-drivers/visl/visl-trace-vp9.h   |  292 ---
+ drivers/media/v4l2-core/v4l2-ctrls-api.c           |   15 +
+ drivers/media/v4l2-core/v4l2-ctrls-core.c          |  143 ++
+ drivers/media/v4l2-core/v4l2-ioctl.c               |   22 +-
+ drivers/media/v4l2-core/v4l2-trace.c               |   50 +
+ include/media/v4l2-ctrls.h                         |   19 +
+ include/trace/events/v4l2.h                        |   83 +
+ include/trace/events/v4l2_controls.h               | 2708 ++++++++++++++++++++
+ 20 files changed, 3069 insertions(+), 1840 deletions(-)
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+prerequisite-change-id: 20260610-v4l2-add-fdinfo-a790fceab329:v6
+prerequisite-patch-id: 67cc947b66df690df25d2d46632f221c26c5cbc7
+prerequisite-patch-id: 936e19d965caf476d82f90b230f9a7be5a7056bf
+prerequisite-patch-id: 087431e5b4edafc657446a5104c99eccc2641e94
+prerequisite-patch-id: 15fe104c6da3e977496e8c160d033f92bc44a8f1
+prerequisite-patch-id: 4e26c408287d32dff9a88d3d1a8ad77143949c9a
+prerequisite-patch-id: b04912566b050f39e0e08ca643726a502839ca9d
+
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
 
