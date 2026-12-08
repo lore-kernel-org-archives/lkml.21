@@ -1,81 +1,161 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796712849;
-	b=D3TWyXwqN0Hk92+88IEb6BQDQ7r7bU4RtHFMNU0ngSM17OrDpQlAlE8kWuuwK/AIWl9S
-	 J9p67zwga7tt8kP2sp86KCtLUzqspYSFRoExB8hHcRk0cPJgVewZqHwRbLNu8awe7Nckn
-	 FMAmHdIg7oc0iEsydmCtSsY5u44fHhOzpvw/IRcSi0dOl8lgsg1eAWLWF+y8XDoXHBqI/
-	 73hy6iKC4hh8finbWvd7thaD+X3gfnwI4aBsCEU5RMTJkvCpa4FKiyg4iI6styex3n8h4
-	 9jo2IeHQXJBdLGL32cuxRNCxSwFUYOUu276jg+xtBA6X7KVbmo4kXKhoH8nC0kPpG5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=3+Ss9ipk58Ben9hhI4ex4xVueE11CXRFJyh3xWF98RJlKZxy7ex15tIvhhAcudSBsBK8
+	 rbqLZJkJanPtXCPlzBXd24d5zf86vdx7Y/F/NndPEnOHDaPLjZz/o7QwBi0c9MzKlRTu8
+	 YkRb/Ud9vOevcSB6tuNloi4EmimqHdZB4sx1XOH5gaQnZgozCvR+89w5Xou6wj5U0c/bR
+	 f8s/yWDc/aqBrDBl9f5nfebDKr3WOfTh5f7Zrv+WJjTjx20nOi7h8S4h6FsB5IgauxXF1
+	 49TSTJkiqU7n6UaovoXdq8hnmi4fO64qCibl392Hsiola2n+N4JqzajymOi7SqjXbLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796712849;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mF/wx/mprMCpseW3/qL//+Nao6dhwr3NbGVBXtp2toQ=;
-	b=Vjli7BCp2zgqMnsKxeP03lEKLkFDHyv6L6qkvDeXxRJvfLJZLmif+LQRk1IwlTsiqILS
-	 25UPOiHrnYHz6viezY6xkChxvOScqB2Ab9Ph55R04Z/9dU8sVGwbpYphIEv7HzledgK3g
-	 Oj1jdgdc19NJl0PT3BdDEOB8y75zfR7WSr5BJq2sT3RGJmsIIEbV+bfvU5b2AoW9a8Tcz
-	 DFwc5WuubeqPye23lLUASLracz7iuvB+wZxZ1Bn7mhiUKrw/lfxhBYE0QANuaG8Fh+3c/
-	 Vjs9Vo7W5x1RtTbz3xzxaSwhYW1QMr08Sg/320sUeiw7ItBwJXvdkTFZJwKnecnAgIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rQ5D05X+;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Si83y5os7sGgPNu03ksbUuhxBSCWMrFD3XHlqlajL7Q=;
+	b=xhpq9l3VzUjtgyHYM4MAY+N03za8rWUPSeXQPRFkii0SC0bw+jTkJtbRZu9a1gYEj0wq
+	 0NVpOF507AroRj62U6Qqdz5Nye5N8OeEshFToFjAkxs2NI1b07yNV46cpcY5L4RQMI/2Q
+	 sF0fS0EJKHJnSx152MJvRuvPcV3GmopMiQoJ5D88yHP1gJZ8ICpZ6Gz4o0kHK+G20zDmL
+	 jAc9j/y6gw4jebVyy5rwX6YYFBh1sjPL41+jAFtg6sGQYHCI22XbF9aWFpuqKp50EZGK9
+	 GPo/XpE8McjyjXExIX2czKEL69haFjD7jxuO2HM6Nn1cV15D8OLAO4Iet3P+ZrGBjTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Sj6NBdWj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013070.outbound.protection.outlook.com [52.101.83.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CC0606A338;
-	Tue,  8 Dec 2026 06:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37CC0606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB212606A6BC;
+	Tue,  8 Dec 2026 06:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB212606A6BC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rQ5D05X+
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796712845; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=mF/wx/mprMCpseW3/qL//+Nao6dhwr3NbGVBXtp2toQ=;
-	b=rQ5D05X+7qqXEUIxNFxCqA7JZLZ5J3UASWDHZU2bBox1C1kzeNpoypAfhI7gFTHdSOiUvBNRW5oBbhzyu2svwNV7A6pQ+FOcnyHozjCovCIBp5+6UyToiGyD0DjARGI5KjSc42jpATgxiNp49yTpM8qX2cqo7AziIFcXokHCOSo=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R221e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJWE_1796712842;
-Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJWE_1796712842 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 14:54:03 +0800
-From: Shuai Xue <xueshuai@linux.alibaba.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Miroslav Benes <mbenes@suse.cz>,
-	Petr Mladek <pmladek@suse.com>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Joe Lawrence <joe.lawrence@redhat.com>,
-	Song Liu <song@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Guo Ren <guoren@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
-	Song Shuai <suagrfillet@gmail.com>,
-	Marcos Paulo de Souza <mpdesouza@suse.com>,
-	Martin Kaiser <martin@kaiser.cx>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Wang Han <wanghan@linux.alibaba.com>,
-	linux-riscv@lists.infradead.org,
-	live-patching@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 11/13] riscv: stacktrace: switch to frame-pointer based unwinder
-Date: Tue,  8 Dec 2026 14:53:21 +0800
-Message-ID: <20261208065323.35358-12-xueshuai@linux.alibaba.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
-References: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Sj6NBdWj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jCqC/Iq+Oj/xakTjgJNLWV/gtzhTDmKFbakWQPsNDQdutNFJaD/70Vbsw1FFzkLFEaG7LKj3O7GZTxMzoIgZ6sLLpWwFVzD1zl7KOm+pj97aDMFKYL9tFg978ludfnYi7ug5hOl4gl9gwtX3wOocZB1YtUVla55MV3/h3xUUE92utt1oWqodieulpApWYz73DsmJXtoAJRCWfWJgYfHnxdPAR7UOms93VdydP43aGaOjTi/qrNSXM8yQ4GeS7JYC7OYZyNGS+OzKeYcVzVYqTwBTL3P2v7lV/KrXKDXSgyD5aZtY2ESJdg9OrNQzrm07hkjSaw5yi1q19xPpRVgPcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Si83y5os7sGgPNu03ksbUuhxBSCWMrFD3XHlqlajL7Q=;
+ b=v1eA3kj3/+fbPb7/q+9tppu22R1IlrzacOaYWUvs6S0vydPPKgMGS11Zv96mloOkb1OTkuhKNn9DsvF6KlZ6eoEmpmoAq1NO1+s6pEPm1zBv+Yp7HS4mgEks4naFG7PCtBjjTgTB49eg5wqSqoFxO7hDBxUb3MzXYJVNGM7vtHIvHTCN88UohDuyJUy5eeVTZv41lZ4z+dbTFLff9qtu/7AkPJ7H2NndCrnsGyskk8YJa9xKijS83+nVS84RwNtOiNmo77BZV4WHGV0f6kDNEIo9RyGirGLox5j/jpw5aqxXdpVYDzF9gLV8URmwlz3ZpwQ3Mezr61+DunIzjGnPQQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Si83y5os7sGgPNu03ksbUuhxBSCWMrFD3XHlqlajL7Q=;
+ b=Sj6NBdWjfeN6ewul9mOy/NwlzQXjTjhwezKFA55hT5Kc0xndX+/xB3WnO1IKVwqPRHhVPWrJTrpbhU2YyGJy5eEvITSLfqLVMev1OAUhfDpGPKSlJPXzt7uRL9mmO3RizXVDTf8f+O7sYHspe+zq5yXloc33VUK8WpTQiTLpuAB3NbhzU1dIgUDCIiKQ7pZ5uzHSa/3Guhj9LYTUsciy1ZnXDnuWd55wyG0LC+Rdj4eha9sHnCT3oLuSs16RjYFMtl/rd6RIe/nT/4owBfdrAjRZfqfACMjpZNpEuUIT4L9E0IdawuZejDSoz6JgGx5h21IFfKRUvheziWxxIifsyQ==
+Received: from PA1PR04MB12199.eurprd04.prod.outlook.com
+ (2603:10a6:102:560::10) by VI6PPF8D640FF00.eurprd04.prod.outlook.com with
+ HTTP via P2P; Tue, 8 Dec 2026 06:54:03 +0000
+Received: from PA1PR04MB12199.eurprd04.prod.outlook.com
+ ([fe80::9ced:186:b5d5:d062]) by PA1PR04MB12199.eurprd04.prod.outlook.com
+ ([fe80::9ced:186:b5d5:d062%7]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
+ 06:54:03 +0000
+From: Xianzhong Li <xianzhong.li@nxp.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price
+	<steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel
+	<akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas Zapolskas
+	<lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
+CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal
+	<sumit.semwal@linaro.org>, =?utf-8?B?Q2hyaXN0aWFuIEvDtm5pZw==?=
+	<christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+	"linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>
+Subject: RE: [PATCH v4 0/3] drm/panthor: Improve job pipelining
+Thread-Topic: [PATCH v4 0/3] drm/panthor: Improve job pipelining
+Thread-Index: AQHdglEUeAziGEGhhk2zEAGSOQgjtrdSu2Jg
+Date: Tue, 8 Dec 2026 06:54:03 +0000
+Message-ID:
+ <PA1PR04MB121994329089675A2EE50A46692562@PA1PR04MB12199.eurprd04.prod.outlook.com>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+In-Reply-To: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Enabled=True;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SetDate=2026-12-08T06:47:35.0000000Z;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Name=NXP
+ Confidential;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_ContentBits=3;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: PA1PR04MB12199:EE_|VI6PPF8D640FF00:EE_
+x-ms-publictraffictype: Email
+client-request-id: b0b73b85-a395-4788-858a-6c8deeb28595
+request-id: bba28c35-bf5e-4bed-b5a3-08df54f80bc5
+x-ms-office365-filtering-correlation-id: bba28c35-bf5e-4bed-b5a3-08df54f80bc5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|7416014|19092799006|261021121427099003|38070700021|22082099003|261028144727099003|10067099003|56012099006|261021133027099003|261021123027099003|261009221227099003|261026130827099003|261021130227099003|261009223027099003|261026121527099003|261026135527099003|261026140227099003|261021135927099003|261022075727099003|261022105027099003|261022113327099003|261022115727099003|261102123227099003|18002099003|11063799006|4133799003;
+x-microsoft-antispam-message-info:
+ z9R3LNp4fKUZkEYKvLz0sll1YyOz+jE89QHZejc3g+BBah9aNQFUQHUWxuFNIULQ/06HsmLvfnReX50hJw00FxHJPyEXcnJmxc+U6krS6d7EIuqawiZvZVeXAWqFzG4Ns6Z407yln2HcZ5jV3b7aHxFyzS+MUZs4sbz/TtVP7KsJnk2NFtQeXkvM2Z/Xb3u2ctabwyZSIXD1z77xEp6jvfrk/XOL9trIP4coVEjjUb0g4DsTGeHTLFirwFh6N2aYb95QQDg4Y/R1F18hZ4qASFaJUAzxk2Ca8nf74PEOseP576tjzZF7LJ/tvrD2Vox3cO8RsvcClW+0M6RRB9lm5O9llZPxEs9VKOl6PCI2QajEvhmEJRauOr0n2flE0XwUTa7tvJJoHOw18OLnZFIOxoIC9hM18w2nhTFWLwyp2vXEmi3sIfBCQLuFoLD6wDLUuXQ0rcNaf3sy6YUYWwYGb5Yo0EM25HeL66xSbYuhU68NMvAzuQWkrqZc8VfAhVdfI+8mqu2Kh7EW7kkBba8CbBQlBGhGfDwj1bLw2uE6M17IG/D2z8aoMqYcxdpzhJ+bLbQWDuGBBNJgUVBjc164znRZgBTKJvWzx+VWUmcujxs0wiiJMil1UePrPDAxbJ5d2w9FHgsFzL+/edVmAPMxSqirYrH/Ta/lVR1jNvzfDaU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(7416014)(19092799006)(261021121427099003)(38070700021)(22082099003)(261028144727099003)(10067099003)(56012099006)(261021133027099003)(261021123027099003)(261009221227099003)(261026130827099003)(261021130227099003)(261009223027099003)(261026121527099003)(261026135527099003)(261026140227099003)(261021135927099003)(261022075727099003)(261022105027099003)(261022113327099003)(261022115727099003)(261102123227099003)(18002099003)(11063799006)(4133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?WXl0Z2tYb1ZIdmNSRFJsWEtrbTJoYXRBbzlyUFJwTXo0YUs0T3pHTWczb2JW?=
+ =?utf-8?B?THk3VkdVVHpuZzZzWHBWZlV0czJjNFpReUVkQXdNY2IvbnYxVmlCZXduQkZ0?=
+ =?utf-8?B?cSs1UUtJbmJRdm55YVFqYXg2WHhCdVB5K2laZ2lmTFZQaGtieGNDdm02NmRE?=
+ =?utf-8?B?N2ROL0ZJaGRLekJWeHBiNGU3bWJJVVRNZTk1QkJMVjgwUHlmMzJYNXYra1Ur?=
+ =?utf-8?B?cWVFRlcvd1NRTFNPa1VxWkg2eWVFUmI0bnc4OEFiU1llbXhkQ3ZRM3RoYzF4?=
+ =?utf-8?B?SEZwdDY5akhGaVVPRUlHN3QvcTZIL3EyTzJlRXZJckVwMjlsMkFKYS9IYVdY?=
+ =?utf-8?B?bk9GLzNGNnNLTjJFdGdIYjdBaXc2WTZadCt4Q1ZwOWNBUmNlMjlZTkNtMVpO?=
+ =?utf-8?B?OVRobTBJejZVQUVOWWsvem1aTjZENXBNcFZkRzNDVVFaTCs1SDBvZlFtODlp?=
+ =?utf-8?B?MmJ6dERDVk51a2NsTHI0Q0JFRUM1cGVYZFk3aGxwMDZ2eW9zK0FXTE5QQk02?=
+ =?utf-8?B?Mk1MQzlKaW1VTFVGT1BqNjRjTWRNSzZCQ2swTTZRaVBKYzBuRGhmK0R2VmZw?=
+ =?utf-8?B?aEdVNWRXcU16eURTZ3pPcVBseTkwYzk2eFZOVDBrVS9YNVhscHNESjg3b1ZR?=
+ =?utf-8?B?T3RPYi93L0VOZmNjZzJnWVd5Q1J0LzdEeXRrY1pvOWlManJHc3FBNWRLZzEr?=
+ =?utf-8?B?M0prODkrNS95Q2M0YzJXVmNta2dpaWhWcExLQnhnREZvZVVPVnhoQ2pJdnVU?=
+ =?utf-8?B?ZGtsU1VJVVV1LyswVHFNL3pGRllQcEZRZzlSMWpTVm8veW50bjRMVEF3dXZX?=
+ =?utf-8?B?N2V2ZEpYR1lYYjRBTjdpbFpxOEFoeDFCS0lSQ3J2RVhKRnQyYWxPc2VCY2N2?=
+ =?utf-8?B?QXZnVngzOExNamJMT1lzbGYrYlVRUnM4YzZuN3dlRXA3L3R3UWVjSkNJc3VS?=
+ =?utf-8?B?SnA4cHpnbXhteW5zdWYyc1BBMzB3RkxFOENBMTJ0K1dFNmd5c1pzK2paTk9H?=
+ =?utf-8?B?TzRKNGJBWldQb3VqVm01MG5XQkZYcXhMa1JMRmdZalg1V0cvMjNOUG5NVnhr?=
+ =?utf-8?B?bG9rVDlCZUJqYXVVSXoweWdYUkdqVGQ0cUtjeWFoaW9BZXdPdzdDQ3UyUUpL?=
+ =?utf-8?B?ZG9qQ2w3Yk1CbkMvVWRzK3NpNUNZNTAzNkxSVERNUHpLTFpSU29rRG51QmJ2?=
+ =?utf-8?B?VERRckJJRDFDVFBkNWV2Z0xQa29VdFlyQUZuOStNUnp2U3V5MXZFY2t3SzVL?=
+ =?utf-8?B?RTlMdUd5Y2tFVC9wMW9SUW4yUkhCL01OOEtUTnBJbDA1MjNrZVZWdlAzTGVk?=
+ =?utf-8?B?TVdiUE5BZHZiRndiTG1kam14MUNuQ3FyTXdZcFRZQXF0M2M0TklOcFl5a0pv?=
+ =?utf-8?B?S2lFd1crOSt0dGNZNXBkZmRSSGJRRGFFcjBpUWlWNEJlM3FyTDFZZTlIQ0hC?=
+ =?utf-8?B?TVlrMXZrdWhTZndGUmYwZ1dvanZwUEROWlNvd0ZTUGJ2VkFFaFFXRjJGSGdJ?=
+ =?utf-8?B?aFplZmZNV1NUMGhuQ2MzOUZuK1JnT25uMXE5emU1bkhtcThRWUNBNGFQR2ta?=
+ =?utf-8?B?YXl5S3R4aFRRWmU5cisxSlFXWDFqQ015SFc0NFJHNDQ5bDZENktaQnpYOE91?=
+ =?utf-8?B?K1Zxb3BiOFA5OHlkdC9TQllCRUI0V3JiSHpCS3JnN3NqYklvenZhRjJEUmNF?=
+ =?utf-8?B?a01Ldm1yYmozL3Flek5rYndGYmkvenZOaWVZZzBmK0oyWG1Ra09YbjRFZWo4?=
+ =?utf-8?B?SzlaaUdTK3gwcHVFdzhmTHE5OFBpeGdRYUgza3owUG04WGdrMHI2ZEk5Z0Vt?=
+ =?utf-8?B?aUp3aWE2NUtCWGx1RG9Vd1BOTFVZQlN4VkJxRlJabEk4dFFCL3lvamNsdjZn?=
+ =?utf-8?B?MElzRnVTTmc0SktxYmF0bHB2anR5Z3B1SzAvNmw0TzdCSzk5SzJsbW5neGRT?=
+ =?utf-8?B?bVV2UndtYXZCYjNCWjE5SXRYTm9jWDVqZ1JOV1BpRUxHemQ5WkJmeUo0VnFa?=
+ =?utf-8?B?b2w2ZElUOXFNRnQzbk9pZEk4d3BxaVU0bGxWaGYzUG9NaENVbHc3UlBkZUdK?=
+ =?utf-8?B?ODZJNUtNUHBoaHF0eXJYUVhBMENubCtYbFRQK25qbFVyZkdTNzMvMTUvZlNI?=
+ =?utf-8?B?Yi9QVEg1aHdzdFp4Q054VW5kUEZCZFovaUlnVEduSUNKb2NGT2JiM3ViZU9Q?=
+ =?utf-8?B?WHR3aVVNdDN5UGVXSlpMamQxQ2VoYnl4RkpPenJpK1UxdndLaE5XdmFQejF6?=
+ =?utf-8?B?Skg2YUEzUmU5QkdTaXJzWkN3bFhhRUZoMTh1dU0vQ3BHMzFxTjNIcUwzNzds?=
+ =?utf-8?Q?w8PmsCh27dLMV87ugY?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,772 +165,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PA1PR04MB12199.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bba28c35-bf5e-4bed-b5a3-08df54f80bc5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 06:54:03.5577
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: KA6TdoKlG+wsoIxDirdXdRF35uKCBEZwaWd4zTpUIoYc7iK1f2uMCKAKU84dWj7vOldDj9VPqFsSHaupPUREbQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI6PPF8D640FF00
 
-From: Wang Han <wanghan@linux.alibaba.com>
-
-Replace the open-coded frame-pointer walker in arch_stack_walk() with a
-robust kunwind state machine, modelled on arch/arm64/kernel/stacktrace.c
-and retargeted to the RISC-V {fp, ra} frame record convention. The new
-walker tracks stack bounds, consumes frame records monotonically,
-understands the metadata pt_regs records added in the previous frame
-record metadata patch, and recovers return addresses replaced by
-function graph tracing and kretprobes.  Function graph recovery matches
-the caller's frame pointer, the convention set up by the preceding
-ftrace cookie patch.
-
-This commit introduces arch_stack_walk_reliable() but does not yet
-select HAVE_RELIABLE_STACKTRACE; that is done in a follow-up Kconfig
-patch so this commit can be reviewed and bisected as a pure unwinder
-replacement. Until that Kconfig change lands, livepatch is not yet
-enabled and arch_stack_walk_reliable() has no in-tree caller.
-
-Two related callers are updated to keep the same frame-record
-assumptions everywhere:
-
-  * Perf callchains: route kernel callchain collection through
-    arch_stack_walk() so perf sees the same frame-pointer unwind
-    behaviour as dump_stack() and the upcoming livepatch path.
-
-  * dump_backtrace() / __get_wchan() / show_stack(): these now go
-    through arch_stack_walk(); the explicit "Call Trace:" header is
-    moved into dump_backtrace() to preserve the original output.
-
-For !CONFIG_FRAME_POINTER builds the stack-scanning fallback walker
-follows the approach of the first patch of this series: the walker
-is extracted into an __always_inline __walk_stackframe() helper that
-arch_stack_walk() calls directly, so the first reported entry is the
-return into arch_stack_walk()'s caller.  Since all callers of
-walk_stackframe() are converted to arch_stack_walk(), remove the unused
-walk_stackframe() wrapper and its extern declaration.
-
-Preserve leaf-function unwinding from pt_regs (where record->ra holds the
-caller's frame pointer and regs->ra holds the return address) and keep
-__kernel_text_address() filtering in arch_kunwind_consume_entry() so
-perf_callchain_kernel() cannot leak kernel stack addresses to userspace.
-In arch_reliable_kunwind_consume_entry(), reject frames inside
-[return_to_handler, return_to_handler_end) where the caller return
-address may already have been popped from ret_stack.
-
-Signed-off-by: Wang Han <wanghan@linux.alibaba.com>
-Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>
----
- arch/riscv/include/asm/stacktrace.h |   2 -
- arch/riscv/kernel/perf_callchain.c  |   2 +-
- arch/riscv/kernel/stacktrace.c      | 633 +++++++++++++++++++++++-----
- 3 files changed, 517 insertions(+), 120 deletions(-)
-
-diff --git a/arch/riscv/include/asm/stacktrace.h b/arch/riscv/include/asm/stacktrace.h
-index df4d022f64304..0c922b91ae14b 100644
---- a/arch/riscv/include/asm/stacktrace.h
-+++ b/arch/riscv/include/asm/stacktrace.h
-@@ -16,8 +16,6 @@ struct stackframe {
- 	unsigned long ra;
- };
- 
--extern void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
--				    bool (*fn)(void *, unsigned long), void *arg);
- extern void dump_backtrace(struct pt_regs *regs, struct task_struct *task,
- 			   const char *loglvl);
- 
-diff --git a/arch/riscv/kernel/perf_callchain.c b/arch/riscv/kernel/perf_callchain.c
-index b465bc9eb870e..436af96ea59ca 100644
---- a/arch/riscv/kernel/perf_callchain.c
-+++ b/arch/riscv/kernel/perf_callchain.c
-@@ -44,5 +44,5 @@ void perf_callchain_kernel(struct perf_callchain_entry_ctx *entry,
- 		return;
- 	}
- 
--	walk_stackframe(NULL, regs, fill_callchain, entry);
-+	arch_stack_walk(fill_callchain, entry, NULL, regs);
- }
-diff --git a/arch/riscv/kernel/stacktrace.c b/arch/riscv/kernel/stacktrace.c
-index 2f8dfc5360ed3..bd05d27c06238 100644
---- a/arch/riscv/kernel/stacktrace.c
-+++ b/arch/riscv/kernel/stacktrace.c
-@@ -11,114 +11,16 @@
- #include <linux/sched/task_stack.h>
- #include <linux/stacktrace.h>
- #include <linux/ftrace.h>
-+#include <linux/kprobes.h>
-+#include <linux/llist.h>
- 
- #include <asm/stacktrace.h>
- 
--#ifdef CONFIG_FRAME_POINTER
--
- /*
-- * This disables KASAN checking when reading a value from another task's stack,
-- * since the other task could be running on another CPU and could have poisoned
-- * the stack in the meantime.
-+ * Non-frame-pointer fallback unwinder.
-+ * Only compiled when CONFIG_FRAME_POINTER is not enabled.
-  */
--#define READ_ONCE_TASK_STACK(task, x)			\
--({							\
--	unsigned long val;				\
--	unsigned long addr = x;				\
--	if ((task) == current)				\
--		val = READ_ONCE(addr);			\
--	else						\
--		val = READ_ONCE_NOCHECK(addr);		\
--	val;						\
--})
--
--extern asmlinkage void handle_exception(void);
--extern unsigned long ret_from_exception_end;
--
--static inline int fp_is_valid(unsigned long fp, unsigned long sp)
--{
--	unsigned long low, high;
--
--	low = sp + sizeof(struct stackframe);
--	high = ALIGN(sp, THREAD_SIZE);
--
--	return !(fp < low || fp > high || fp & 0x07);
--}
--
--/*
-- * Always inlined so that the frame the walk starts from is the caller's own,
-- * and the first entry reported for the current task is the caller's return
-- * address.  arch_stack_walk() relies on that to report the same frames as
-- * the other architectures, see the comment there.
-- */
--static __always_inline void __walk_stackframe(struct task_struct *task,
--					      struct pt_regs *regs,
--					      bool (*fn)(void *, unsigned long),
--					      void *arg)
--{
--	unsigned long fp, sp, pc;
--	int graph_idx = 0;
--	int level = 0;
--
--	if (regs) {
--		fp = frame_pointer(regs);
--		sp = user_stack_pointer(regs);
--		pc = instruction_pointer(regs);
--	} else if (task == NULL || task == current) {
--		fp = (unsigned long)__builtin_frame_address(0);
--		sp = current_stack_pointer;
--		/* Placeholder for the frame the walk starts from, never reported. */
--		pc = (unsigned long)walk_stackframe;
--		level = -1;
--	} else {
--		/* task blocked in __switch_to */
--		fp = task->thread.s[0];
--		sp = task->thread.sp;
--		pc = task->thread.ra;
--	}
--
--	for (;;) {
--		struct stackframe *frame;
--
--		if (unlikely(!__kernel_text_address(pc) || (level++ >= 0 && !fn(arg, pc))))
--			break;
--
--		if (unlikely(!fp_is_valid(fp, sp)))
--			break;
--
--		/* Unwind stack frame */
--		frame = (struct stackframe *)fp - 1;
--		sp = fp;
--		if (regs && (regs->epc == pc) && fp_is_valid(frame->ra, sp)) {
--			/* We hit function where ra is not saved on the stack */
--			fp = frame->ra;
--			pc = regs->ra;
--		} else {
--			fp = READ_ONCE_TASK_STACK(task, frame->fp);
--			pc = READ_ONCE_TASK_STACK(task, frame->ra);
--			/* the cookie is the caller's frame pointer */
--			pc = ftrace_graph_ret_addr(task, &graph_idx, pc,
--						   (void *)fp);
--			if (pc >= (unsigned long)handle_exception &&
--			    pc < (unsigned long)&ret_from_exception_end) {
--				if (unlikely(!fn(arg, pc)))
--					break;
--
--				pc = ((struct pt_regs *)sp)->epc;
--				fp = ((struct pt_regs *)sp)->s0;
--			}
--		}
--
--	}
--}
--
--void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
--			     bool (*fn)(void *, unsigned long), void *arg)
--{
--	__walk_stackframe(task, regs, fn, arg);
--}
--
--#else /* !CONFIG_FRAME_POINTER */
-+#ifndef CONFIG_FRAME_POINTER
- 
- static __always_inline void __walk_stackframe(struct task_struct *task,
- 					      struct pt_regs *regs,
-@@ -157,13 +59,13 @@ static __always_inline void __walk_stackframe(struct task_struct *task,
- 	}
- }
- 
--void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
--			     bool (*fn)(void *, unsigned long), void *arg)
--{
--	__walk_stackframe(task, regs, fn, arg);
--}
- 
--#endif /* CONFIG_FRAME_POINTER */
-+#endif /* !CONFIG_FRAME_POINTER */
-+
-+/*
-+ * Common trace helpers.
-+ * These are used by both the FP (kunwind) and non-FP (__walk_stackframe) paths.
-+ */
- 
- static bool print_trace_address(void *arg, unsigned long pc)
- {
-@@ -176,12 +78,12 @@ static bool print_trace_address(void *arg, unsigned long pc)
- noinline void dump_backtrace(struct pt_regs *regs, struct task_struct *task,
- 		    const char *loglvl)
- {
--	walk_stackframe(task, regs, print_trace_address, (void *)loglvl);
-+	printk("%sCall Trace:\n", loglvl);
-+	arch_stack_walk(print_trace_address, (void *)loglvl, task, regs);
- }
- 
- void show_stack(struct task_struct *task, unsigned long *sp, const char *loglvl)
- {
--	pr_cont("%sCall Trace:\n", loglvl);
- 	dump_backtrace(NULL, task, loglvl);
- }
- 
-@@ -201,24 +103,521 @@ unsigned long __get_wchan(struct task_struct *task)
- 
- 	if (!try_get_task_stack(task))
- 		return 0;
--	walk_stackframe(task, NULL, save_wchan, &pc);
-+	arch_stack_walk(save_wchan, &pc, task, NULL);
- 	put_task_stack(task);
- 	return pc;
- }
- 
-+/*
-+ * Frame-pointer-based kernel unwind infrastructure.
-+ * Only compiled when CONFIG_FRAME_POINTER is enabled.
-+ *
-+ * See: arch/arm64/kernel/stacktrace.c for the reference implementation.
-+ */
-+#ifdef CONFIG_FRAME_POINTER
-+
-+/*
-+ * Per-cpu stacks are only accessible when unwinding the current task in a
-+ * non-preemptible context.
-+ */
-+#define STACKINFO_CPU(task, name)				\
-+	({							\
-+		(((task) == current) && !preemptible())		\
-+			? stackinfo_get_##name()		\
-+			: stackinfo_get_unknown();		\
-+	})
-+
-+enum kunwind_source {
-+	KUNWIND_SOURCE_UNKNOWN,
-+	KUNWIND_SOURCE_FRAME,
-+	KUNWIND_SOURCE_CALLER,
-+	KUNWIND_SOURCE_TASK,
-+	KUNWIND_SOURCE_REGS_PC,
-+};
-+
-+union unwind_flags {
-+	unsigned long	all;
-+	struct {
-+		unsigned long	fgraph : 1,
-+				kretprobe : 1;
-+	};
-+};
-+
-+/*
-+ * Kernel unwind state
-+ *
-+ * @common:    Common unwind state.
-+ * @task:      The task being unwound.
-+ * @graph_idx: Used by ftrace_graph_ret_addr() for optimized stack unwinding.
-+ * @kr_cur:    When KRETPROBES is selected, holds the kretprobe instance
-+ *             associated with the most recently encountered replacement ra
-+ *             value.
-+ */
-+struct kunwind_state {
-+	struct unwind_state common;
-+	struct task_struct *task;
-+	int graph_idx;
-+#ifdef CONFIG_KRETPROBES
-+	struct llist_node *kr_cur;
-+#endif
-+	enum kunwind_source source;
-+	union unwind_flags flags;
-+	struct pt_regs *regs;
-+};
-+
-+static __always_inline void
-+kunwind_init(struct kunwind_state *state,
-+	     struct task_struct *task)
-+{
-+	unwind_init_common(&state->common);
-+	state->task = task;
-+	state->source = KUNWIND_SOURCE_UNKNOWN;
-+	state->flags.all = 0;
-+	state->regs = NULL;
-+}
-+
-+/*
-+ * Start an unwind from a pt_regs.
-+ *
-+ * The unwind will begin at the PC within the regs.
-+ *
-+ * The regs must be on a stack currently owned by the calling task.
-+ */
-+static __always_inline void
-+kunwind_init_from_regs(struct kunwind_state *state,
-+		       struct pt_regs *regs)
-+{
-+	kunwind_init(state, current);
-+
-+	state->regs = regs;
-+	state->common.fp = frame_pointer(regs);
-+	state->common.pc = instruction_pointer(regs);
-+	state->source = KUNWIND_SOURCE_REGS_PC;
-+}
-+
-+/*
-+ * Start an unwind from a caller.
-+ *
-+ * The unwind will begin at the caller of whichever function this is inlined
-+ * into.
-+ *
-+ * The function which invokes this must be noinline.
-+ */
-+static __always_inline void
-+kunwind_init_from_caller(struct kunwind_state *state)
-+{
-+	unsigned long fp = (unsigned long)__builtin_frame_address(0);
-+	struct frame_record *record = (struct frame_record *)fp - 1;
-+
-+	kunwind_init(state, current);
-+
-+	state->common.fp = READ_ONCE(record->fp);
-+	state->common.pc = READ_ONCE(record->ra);
-+	state->source = KUNWIND_SOURCE_CALLER;
-+}
-+
-+/*
-+ * Start an unwind from a blocked task.
-+ *
-+ * The unwind will begin at the blocked task's saved PC (i.e. the caller of
-+ * __switch_to).
-+ *
-+ * The caller should ensure the task is blocked in __switch_to for the
-+ * duration of the unwind, or the unwind will be bogus. It is never valid to
-+ * call this for the current task.
-+ */
-+static __always_inline void
-+kunwind_init_from_task(struct kunwind_state *state,
-+		       struct task_struct *task)
-+{
-+	kunwind_init(state, task);
-+
-+	state->common.fp = task->thread.s[0];
-+	state->common.pc = task->thread.ra;
-+	state->source = KUNWIND_SOURCE_TASK;
-+}
-+
-+static __always_inline int
-+kunwind_recover_return_address(struct kunwind_state *state)
-+{
-+#ifdef CONFIG_FUNCTION_GRAPH_TRACER
-+	if (state->task->ret_stack &&
-+	    state->common.pc == (unsigned long)return_to_handler) {
-+		unsigned long orig_pc;
-+
-+		orig_pc = ftrace_graph_ret_addr(state->task, &state->graph_idx,
-+						state->common.pc,
-+						(void *)state->common.fp);
-+		if (state->common.pc == orig_pc) {
-+			WARN_ON_ONCE(state->task == current);
-+			return -EINVAL;
-+		}
-+		state->common.pc = orig_pc;
-+		state->flags.fgraph = 1;
-+	}
-+#endif /* CONFIG_FUNCTION_GRAPH_TRACER */
-+
-+#ifdef CONFIG_KRETPROBES
-+	if (is_kretprobe_trampoline(state->common.pc)) {
-+		unsigned long orig_pc;
-+
-+		orig_pc = kretprobe_find_ret_addr(state->task,
-+						  (void *)state->common.fp,
-+						  &state->kr_cur);
-+		if (!orig_pc)
-+			return -EINVAL;
-+		state->common.pc = orig_pc;
-+		state->flags.kretprobe = 1;
-+	}
-+#endif /* CONFIG_KRETPROBES */
-+
-+	return 0;
-+}
-+
-+/*
-+ * When we reach an exception boundary marked by a metadata frame record,
-+ * extract pt_regs from the stack and continue unwinding from the saved
-+ * context (epc and s0/fp).
-+ *
-+ * On RISC-V, fp points above the metadata record, so the record's
-+ * frame_record portion is at fp - sizeof(struct frame_record).
-+ */
-+static __always_inline int
-+kunwind_next_regs_pc(struct kunwind_state *state)
-+{
-+	struct stack_info *info;
-+	unsigned long fp = state->common.fp;
-+	struct pt_regs *regs;
-+
-+	regs = container_of((unsigned long *)(fp - sizeof(struct frame_record)),
-+			    struct pt_regs, stackframe.record.fp);
-+
-+	info = unwind_find_stack(&state->common, (unsigned long)regs,
-+				 sizeof(*regs));
-+	if (!info)
-+		return -EINVAL;
-+
-+	unwind_consume_stack(&state->common, info, (unsigned long)regs,
-+			     sizeof(*regs));
-+
-+	state->regs = regs;
-+	state->common.pc = regs->epc;
-+	state->common.fp = frame_pointer(regs);
-+	state->source = KUNWIND_SOURCE_REGS_PC;
-+	return 0;
-+}
-+
-+/*
-+ * Handle a metadata frame record embedded in pt_regs.
-+ *
-+ * On RISC-V, fp points above the record (fp = metadata + 16), so the
-+ * frame_record_meta starts at fp - sizeof(struct frame_record).
-+ *
-+ * FRAME_META_TYPE_FINAL: This is the outermost exception entry
-+ *   (user -> kernel). Unwinding terminates successfully.
-+ * FRAME_META_TYPE_PT_REGS: This is a nested exception entry
-+ *   (kernel -> kernel). Continue unwinding from the saved context.
-+ */
-+static __always_inline int
-+kunwind_next_frame_record_meta(struct kunwind_state *state)
-+{
-+	struct task_struct *tsk = state->task;
-+	unsigned long fp = state->common.fp;
-+	unsigned long meta_base = fp - sizeof(struct frame_record);
-+	struct frame_record_meta *meta;
-+	struct stack_info *info;
-+
-+	info = unwind_find_stack(&state->common, meta_base, sizeof(*meta));
-+	if (!info)
-+		return -EINVAL;
-+
-+	meta = (struct frame_record_meta *)meta_base;
-+	switch (READ_ONCE(meta->type)) {
-+	case FRAME_META_TYPE_FINAL:
-+		if (meta == &task_pt_regs(tsk)->stackframe)
-+			return -ENOENT;
-+		WARN_ON_ONCE(tsk == current);
-+		return -EINVAL;
-+	case FRAME_META_TYPE_PT_REGS:
-+		return kunwind_next_regs_pc(state);
-+	default:
-+		WARN_ON_ONCE(tsk == current);
-+		return -EINVAL;
-+	}
-+}
-+
-+/*
-+ * Unwind from one frame record to the next.
-+ *
-+ * On RISC-V, the frame record sits at fp - sizeof(struct frame_record),
-+ * immediately below the address pointed to by fp/s0. This applies to both
-+ * normal frame records and metadata frame records (embedded in pt_regs).
-+ *
-+ * A metadata record is identified by both fp and ra being zero in the
-+ * frame_record portion, with a type value at fp.
-+ */
-+static __always_inline int
-+kunwind_next_frame_record(struct kunwind_state *state)
-+{
-+	unsigned long fp = state->common.fp;
-+	struct frame_record *record;
-+	struct stack_info *info;
-+	unsigned long new_fp, new_pc;
-+	unsigned long record_base;
-+
-+	if (fp & 0x7)
-+		return -EINVAL;
-+
-+	record_base = fp - sizeof(*record);
-+
-+	info = unwind_find_stack(&state->common, record_base, sizeof(*record));
-+	if (!info)
-+		return -EINVAL;
-+
-+	record = (struct frame_record *)record_base;
-+	new_fp = READ_ONCE(record->fp);
-+	new_pc = READ_ONCE(record->ra);
-+
-+	if (!new_fp && !new_pc)
-+		return kunwind_next_frame_record_meta(state);
-+
-+	/*
-+	 * RISC-V leaf functions do not save ra on the stack: they save only
-+	 * the caller's frame pointer at fp - sizeof(unsigned long) (which
-+	 * aliases record->ra), leaving fp - 2 * sizeof(unsigned long)
-+	 * (record->fp) as uninitialized padding or local storage, while the
-+	 * return address remains in regs->ra.
-+	 *
-+	 * When unwinding directly from pt_regs, detect this case by checking
-+	 * whether record->ra is an aligned address pointing at a frame record
-+	 * on a valid kernel stack (and strictly above the current frame when
-+	 * on the same stack).  If so, recover the next fp from record->ra and
-+	 * the next pc from regs->ra.
-+	 */
-+	if (state->source == KUNWIND_SOURCE_REGS_PC && state->regs &&
-+	    state->regs->epc == state->common.pc &&
-+	    new_pc >= sizeof(*record) && !(new_pc & 0x7)) {
-+		struct stack_info *next_info;
-+		unsigned long next_base = new_pc - sizeof(*record);
-+
-+		next_info = unwind_find_stack(&state->common, next_base,
-+					      sizeof(*record));
-+		if (next_info && (next_info != info || new_pc > fp)) {
-+			new_fp = new_pc;
-+			new_pc = state->regs->ra;
-+		}
-+	}
-+
-+	unwind_consume_stack(&state->common, info, record_base,
-+			     sizeof(*record));
-+
-+	state->common.fp = new_fp;
-+	state->common.pc = new_pc;
-+	state->source = KUNWIND_SOURCE_FRAME;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Unwind from one frame record (A) to the next frame record (B).
-+ *
-+ * We terminate early if the location of B indicates a malformed chain of frame
-+ * records (e.g. a cycle), determined based on the location and fp value of A
-+ * and the location (but not the fp value) of B.
-+ */
-+static __always_inline int
-+kunwind_next(struct kunwind_state *state)
-+{
-+	int err;
-+
-+	state->flags.all = 0;
-+
-+	switch (state->source) {
-+	case KUNWIND_SOURCE_FRAME:
-+	case KUNWIND_SOURCE_CALLER:
-+	case KUNWIND_SOURCE_TASK:
-+	case KUNWIND_SOURCE_REGS_PC:
-+		err = kunwind_next_frame_record(state);
-+		break;
-+	default:
-+		err = -EINVAL;
-+	}
-+
-+	if (err)
-+		return err;
-+
-+	return kunwind_recover_return_address(state);
-+}
-+
-+typedef bool (*kunwind_consume_fn)(const struct kunwind_state *state, void *cookie);
-+
-+static __always_inline int
-+do_kunwind(struct kunwind_state *state, kunwind_consume_fn consume_state,
-+	   void *cookie)
-+{
-+	int ret;
-+
-+	ret = kunwind_recover_return_address(state);
-+	if (ret)
-+		return ret;
-+
-+	while (1) {
-+		if (!consume_state(state, cookie))
-+			return -EINVAL;
-+		ret = kunwind_next(state);
-+		if (ret == -ENOENT)
-+			return 0;
-+		if (ret < 0)
-+			return ret;
-+	}
-+}
-+
-+static __always_inline int
-+kunwind_stack_walk(kunwind_consume_fn consume_state,
-+		   void *cookie, struct task_struct *task,
-+		   struct pt_regs *regs)
-+{
-+	struct task_struct *tsk = task ?: current;
-+	struct stack_info stacks[] = {
-+		stackinfo_get_task(tsk),
-+#ifdef CONFIG_IRQ_STACKS
-+		STACKINFO_CPU(tsk, irq),
-+#endif
-+#ifdef CONFIG_VMAP_STACK
-+		STACKINFO_CPU(tsk, overflow),
-+#endif
-+	};
-+	struct kunwind_state state = {
-+		.common = {
-+			.stacks = stacks,
-+			.nr_stacks = ARRAY_SIZE(stacks),
-+		},
-+	};
-+
-+	if (regs) {
-+		if (tsk != current)
-+			return -EINVAL;
-+		kunwind_init_from_regs(&state, regs);
-+	} else if (tsk == current) {
-+		kunwind_init_from_caller(&state);
-+	} else {
-+		kunwind_init_from_task(&state, tsk);
-+	}
-+
-+	return do_kunwind(&state, consume_state, cookie);
-+}
-+
-+struct kunwind_consume_entry_data {
-+	stack_trace_consume_fn consume_entry;
-+	void *cookie;
-+};
-+
-+static __always_inline bool
-+arch_kunwind_consume_entry(const struct kunwind_state *state, void *cookie)
-+{
-+	struct kunwind_consume_entry_data *data = cookie;
-+
-+	if (!__kernel_text_address(state->common.pc))
-+		return false;
-+
-+	return data->consume_entry(data->cookie, state->common.pc);
-+}
-+
-+static __always_inline bool
-+arch_reliable_kunwind_consume_entry(const struct kunwind_state *state, void *cookie)
-+{
-+	/*
-+	 * At an exception boundary we can reliably consume the saved PC. We do
-+	 * not know whether ra was live when the exception was taken, and
-+	 * so we cannot perform the next unwind step reliably.
-+	 *
-+	 * All that matters is whether the *entire* unwind is reliable, so give
-+	 * up as soon as we hit an exception boundary.
-+	 */
-+	if (state->source == KUNWIND_SOURCE_REGS_PC)
-+		return false;
-+
-+#ifdef CONFIG_FUNCTION_GRAPH_TRACER
-+	/*
-+	 * Inside return_to_handler() (e.g. while executing
-+	 * ftrace_return_to_handler()), the traced function's caller return
-+	 * address may already have been popped from ret_stack and is no
-+	 * longer recoverable from the frame-pointer chain.  A saved ra equal
-+	 * to return_to_handler itself has already been recovered by
-+	 * kunwind_recover_return_address() before we get here.
-+	 */
-+	if (state->common.pc >= (unsigned long)return_to_handler &&
-+	    state->common.pc < (unsigned long)return_to_handler_end)
-+		return false;
-+#endif
-+
-+	return arch_kunwind_consume_entry(state, cookie);
-+}
-+
-+#endif /* CONFIG_FRAME_POINTER */
-+
-+/*
-+ * arch_stack_walk - dual implementation.
-+ *
-+ * When CONFIG_FRAME_POINTER is enabled, uses the kunwind infrastructure for
-+ * robust frame-pointer-based unwinding, consistent with arch_stack_walk_reliable.
-+ *
-+ * When CONFIG_FRAME_POINTER is disabled, falls back to the simple stack
-+ * scan in the always-inlined __walk_stackframe().
-+ */
-+#ifdef CONFIG_FRAME_POINTER
-+
-+noinline noinstr void arch_stack_walk(stack_trace_consume_fn consume_entry,
-+				      void *cookie, struct task_struct *task,
-+				      struct pt_regs *regs)
-+{
-+	struct kunwind_consume_entry_data data = {
-+		.consume_entry = consume_entry,
-+		.cookie = cookie,
-+	};
-+
-+	kunwind_stack_walk(arch_kunwind_consume_entry, &data, task, regs);
-+}
-+
-+#else
-+
- /*
-  * The generic code expects the first entry for the current task to be the
-  * return address of arch_stack_walk() itself, the way x86 and arm64 report
-- * it, and stack_trace_save() sizes its skip count accordingly.  Walking from
-- * inside a called walk_stackframe() adds that function's own frame on top,
-- * so inline the walker here and start from this frame instead.
-+ * it, and stack_trace_save() sizes its skip count accordingly.  Walking
-+ * from inside a called walk_stackframe() adds that function's own frame
-+ * on top, so call the always-inlined walker here and start from this
-+ * frame instead.
-  */
--noinline noinstr void arch_stack_walk(stack_trace_consume_fn consume_entry, void *cookie,
--		     struct task_struct *task, struct pt_regs *regs)
-+noinline noinstr void arch_stack_walk(stack_trace_consume_fn consume_entry,
-+				      void *cookie, struct task_struct *task,
-+				      struct pt_regs *regs)
- {
- 	__walk_stackframe(task, regs, consume_entry, cookie);
- }
- 
-+#endif /* CONFIG_FRAME_POINTER */
-+
-+/*
-+ * Reliable stack walk for livepatch (CONFIG_FRAME_POINTER only).
-+ */
-+#ifdef CONFIG_FRAME_POINTER
-+
-+noinline noinstr int arch_stack_walk_reliable(stack_trace_consume_fn consume_entry,
-+					      void *cookie,
-+					      struct task_struct *task)
-+{
-+	struct kunwind_consume_entry_data data = {
-+		.consume_entry = consume_entry,
-+		.cookie = cookie,
-+	};
-+
-+	return kunwind_stack_walk(arch_reliable_kunwind_consume_entry, &data,
-+				  task, NULL);
-+}
-+
-+#endif /* CONFIG_FRAME_POINTER */
-+
- /*
-  * Get the return address for a single stackframe and return a pointer to the
-  * next frame tail.
--- 
-2.39.3
-
+SGkgQm9yaXMsDQoNCkkgZmluaXNoZWQgR1BVIHRlc3RzIG9uIE5YUCBpLk1YOTUgYm9hcmQsIGlu
+Y2x1ZGUgZnVsbCBDVFMgdGVzdHMgZm9yIE9wZW5HTC1FUzMxLCBWdWxrYW4gMS40LjUgYW5kIE9w
+ZW5DTCAzLjEsIG5vIHJlZ3Jlc3Npb24gZm91bmQuDQoNClRlc3RlZC1ieTogWGlhbnpob25nIExp
+IDx4aWFuemhvbmcubGlAbnhwLmNvbT4NCg0KQmVzdCBSZWdhcmRzLA0KWGlhbnpob25nDQoNCk5Y
+UCBDb25maWRlbnRpYWwNCi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBCb3JpcyBC
+cmV6aWxsb24gPGJvcmlzLmJyZXppbGxvbkBjb2xsYWJvcmEuY29tPg0KU2VudDogV2VkbmVzZGF5
+LCBEZWNlbWJlciAyLCAyMDI2IDc6MzQgUE0NClRvOiBTdGV2ZW4gUHJpY2UgPHN0ZXZlbi5wcmlj
+ZUBhcm0uY29tPjsgTGl2aXUgRHVkYXUgPGxpdml1LmR1ZGF1QGFybS5jb20+OyBBa2FzaCBHb2Vs
+IDxha2FzaC5nb2VsQGFybS5jb20+OyBLYXJ1bmlrYSBDaG9vIDxrYXJ1bmlrYS5jaG9vQGFybS5j
+b20+OyBMdWthcyBaYXBvbHNrYXMgPGx1a2FzLnphcG9sc2thc0Bhcm0uY29tPjsgQ2hyaXMgRGlh
+bWFuZCA8Y2hyaXMuZGlhbWFuZEBhcm0uY29tPg0KQ2M6IE1hYXJ0ZW4gTGFua2hvcnN0IDxtYWFy
+dGVuLmxhbmtob3JzdEBsaW51eC5pbnRlbC5jb20+OyBNYXhpbWUgUmlwYXJkIDxtcmlwYXJkQGtl
+cm5lbC5vcmc+OyBUaG9tYXMgWmltbWVybWFubiA8dHppbW1lcm1hbm5Ac3VzZS5kZT47IERhdmlk
+IEFpcmxpZSA8YWlybGllZEBnbWFpbC5jb20+OyBTaW1vbmEgVmV0dGVyIDxzaW1vbmFAZmZ3bGwu
+Y2g+OyBTdW1pdCBTZW13YWwgPHN1bWl0LnNlbXdhbEBsaW5hcm8ub3JnPjsgQ2hyaXN0aWFuIEvD
+tm5pZyA8Y2hyaXN0aWFuLmtvZW5pZ0BhbWQuY29tPjsgUGhpbGlwcCBTdGFubmVyIDxwaGFzdGFA
+a2VybmVsLm9yZz47IGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc7IGxpbnV4LWtlcm5l
+bEB2Z2VyLmtlcm5lbC5vcmc7IGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZzsgbGluYXJvLW1t
+LXNpZ0BsaXN0cy5saW5hcm8ub3JnOyBYaWFuemhvbmcgTGkgPHhpYW56aG9uZy5saUBueHAuY29t
+PjsgQm9yaXMgQnJlemlsbG9uIDxib3Jpcy5icmV6aWxsb25AY29sbGFib3JhLmNvbT4NClN1Ympl
+Y3Q6IFtQQVRDSCB2NCAwLzNdIGRybS9wYW50aG9yOiBJbXByb3ZlIGpvYiBwaXBlbGluaW5nDQoN
+ClNvbWUgcmVjZW50IGVmZm9ydCB0byBpbXByb3ZlIGpvYiBwaXBlbGluaW5nIFsxXSBzaG93ZWQg
+dGhhdCB0aGUgTUNVIDwtPiBDUFUgcm91bmQtdHJpcCB0aGF0IGxldHMgdXMgc2lnbmFsIGpvYiBm
+ZW5jZXMgYWRkcyBhIG5vbi1uZWdsaWdpYmxlIG92ZXJoZWFkLCBhbmQgdGhpcyBwcm9ibGVtIHNl
+ZW1zIHRvIGJlIGVhc2llciBhbmQgbW9yZSBzeXN0ZW1hdGljYWxseSBmaXhlZCBpZiBpdCdzIGFk
+ZHJlc3NlZCBhdCB0aGUgS01EIHNpZGUsIHNvIGhlcmUncyBhIHBhdGNoIGRvaW5nIGV4YWN0bHkg
+dGhhdC4NCg0KWzFdaHR0cHM6Ly9naXRsYWIuZnJlZWRlc2t0b3Aub3JnL21lc2EvbWVzYS8tL21l
+cmdlX3JlcXVlc3RzLzQ2MTcyDQoNClNpZ25lZC1vZmYtYnk6IEJvcmlzIEJyZXppbGxvbiA8Ym9y
+aXMuYnJlemlsbG9uQGNvbGxhYm9yYS5jb20+DQotLS0NCkNoYW5nZXMgaW4gdjQ6DQotIEFkZCBk
+cm1fc2NoZWRfam9iX2FkZF9kZXBlbmRlbmN5X3Vud3JhcHBlZCgpIGFuZCB1c2UgaXQgaW4gcGFu
+dGhvcg0KLSBNb3ZlIGRybV9zY2hlZF9lbnRpdHlfY2FuX3NraXBfZGVwZW5kZW5jeSgpIHRvIHNj
+aGVkX2ludGVybmFsLmgNCi0gTGluayB0byB2MzogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8y
+MDI2MTIwMi1wYW5odG9yLWRlcC1za2lwLXYzLTAtODFjMTQxZWUwNDYxQGNvbGxhYm9yYS5jb20N
+Cg0KQ2hhbmdlcyBpbiB2MzoNCi0gRml4IFVBRiBhbmQgbGVhaw0KLSBBZGQgYSBwYXRjaCB0byBt
+b3ZlIHRoZSBkZXAtY29taW5nLWZyb20tc2FtZS1lbnRpdHkgZXZpY3Rpb24gZnJvbQ0KICBkcm1f
+c2NoZWRfZW50aXR5X2FkZF9kZXBlbmRlbmN5X2NiKCkgdG8gZHJtX3NjaGVkX2pvYl9hZGRfZGVw
+ZW5kZW5jeSgpDQotIEJhc2UgdGhpbmdzIG9uIHRvcCBvZiB0aGUgZG1hX2ZlbmNlX3Vud3JhcF9m
+b3JfZWFjaCgpIHJlZmFjdG9yDQotIEFkZCBhIHBhdGNoIHRvIGV2aWN0IE5PUCBkZXBzIGF0IGlu
+c2VydGlvbiB0aW1lDQotIExpbmsgdG8gdjI6IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL3IvMjAy
+NjEyMDEtcGFuaHRvci1kZXAtc2tpcC12Mi0xLTFiMzhlZmRhOGEwZEBjb2xsYWJvcmEuY29tDQoN
+CkNoYW5nZXMgaW4gdjI6DQotIEV4cGxvZGUgY29udGFpbmVyIGZlbmNlcyB3aXRoIGRtYV9mZW5j
+ZV91bndyYXBfZm9yX2VhY2goKSBpbnN0ZWFkIG9mDQogIGFuZCByZWx5IG9uIGRybV9zY2hlZF9l
+bnRpdHlfYWRkX2RlcGVuZGVuY3lfY2IoKSBlbGltaW5hdGlvbiBpbnN0ZWFkDQogIG9mIG9wZW4t
+Y29kaW5nIGl0DQoNCi0tLQ0KQm9yaXMgQnJlemlsbG9uICgzKToNCiAgICAgIGRybS9zY2hlZDog
+RWxpbWluYXRlIE5PUCBkZXBlbmRlbmNpZXMgYXQgaW5zZXJ0aW9uIHRpbWUNCiAgICAgIGRybS9z
+Y2hlZDogQWRkIGEgZHJtX3NjaGVkX2pvYl9hZGRfZGVwZW5kZW5jeV91bndyYXBwZWQoKSBoZWxw
+ZXINCiAgICAgIGRybS9wYW50aG9yOiBFeHBsb2RlIGNvbnRhaW5lciBmZW5jZXMgdG8gb3B0aW1p
+emUgcGlwZWxpbmluZw0KDQogZHJpdmVycy9ncHUvZHJtL3BhbnRob3IvcGFudGhvcl9kcnYuYyAg
+ICAgIHwgIDMgKystDQogZHJpdmVycy9ncHUvZHJtL3NjaGVkdWxlci9zY2hlZF9lbnRpdHkuYyAg
+IHwgIDggKy0tLS0tLQ0KIGRyaXZlcnMvZ3B1L2RybS9zY2hlZHVsZXIvc2NoZWRfaW50ZXJuYWwu
+aCB8IDIwICsrKysrKysrKysrKysrKysrKw0KIGRyaXZlcnMvZ3B1L2RybS9zY2hlZHVsZXIvc2No
+ZWRfbWFpbi5jICAgICB8IDM0ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKw0KIGluY2x1
+ZGUvZHJtL2dwdV9zY2hlZHVsZXIuaCAgICAgICAgICAgICAgICB8ICAyICsrDQogNSBmaWxlcyBj
+aGFuZ2VkLCA1OSBpbnNlcnRpb25zKCspLCA4IGRlbGV0aW9ucygtKQ0KLS0tDQpiYXNlLWNvbW1p
+dDogMjhmMjg2YjBkZmE5NjEwZDRlZTI0NDc0MTVlOTY0ZThiYzYwMzA1Ng0KY2hhbmdlLWlkOiAy
+MDI2MTIwMS1wYW5odG9yLWRlcC1za2lwLTljNmEzZTJmN2NjNw0KcHJlcmVxdWlzaXRlLW1lc3Nh
+Z2UtaWQ6IDwyMDI2MTIwMTE2NTYwMC45NDE1LTEtY2hyaXN0aWFuLmtvZW5pZ0BhbWQuY29tPg0K
+cHJlcmVxdWlzaXRlLXBhdGNoLWlkOiBkNDRiYTQxY2MxZTcxN2E5NjE4MDA0YzM2MGM5MmRmZDIy
+ZjQyYTRhDQoNCkJlc3QgcmVnYXJkcywNCi0tDQpCb3JpcyBCcmV6aWxsb24gPGJvcmlzLmJyZXpp
+bGxvbkBjb2xsYWJvcmEuY29tPg0KDQo=
