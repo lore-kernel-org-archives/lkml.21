@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722961;
-	b=cW/ZFXsYgGdSXNk8fTZiWu474HRrx0qi3aVjd8/ky+dqy1s/FbnMk8QqpPsDjcn/yUlo
-	 8dt3fHm82q4bbgPZnjUZDrbza3rXZHg2YYMDN3f4WJ23YQ+YTYPmLv0kMBEBZExI0aKRu
-	 uy11X4j31360YrdRMpXP95u9a4cmbChWMGHnHw5yQC15ZijatlrGZzrrTas/EENnVqChf
-	 XVK4n/2OL0AM5/wlWcxFxxzWXT3VsGlmaa6x/bl2WWxTPVpn5AqGaxnB1TRvGTVc4bGyc
-	 7Sl8Ty5V0orYVst1Ma2JZhwn6WMFB2IQ46i6l+w9vffiCYxeqakNauOQ60YQ10qVrxw==
+	t=1796722966;
+	b=qiN08VUqpO5sTJ5NoMJJdDFEE+h10aiB4Ld6vSFwev+CaZXYihEa/3KoMwNKTp4N5hMZ
+	 /nWXcAnfCZoXcq40O/giPn2AAT/Ng3qZtcxwp0rQ64G9N4n2YaQLELcqYOlgWd0A36h8y
+	 A7YexMoKrPgqxfZ9XgFwOTOnezgHcqh4wsnbO3cv0sVOo9vE1XO8CFlGNRZMj1MGyAtYb
+	 m/4w7+tRvsEJ/7ZaTNkgbTRz8LW4nhb5n0LUSkE4MMhNLktdX8MiGRicHRLU9hSasGCB9
+	 L4ZbcwJLe9QAQWj9K+jTTo0mbVe3aJN9Rr6E/VzbyNFSKRRWQs7AZG66EoluvH51CsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722961;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=tMvjdKnHJEWVSCvoH022AdivgiF4PcX6Bv9u+iJLLuU=;
-	b=h6nQlRN0LnK9pmdc83igv+Xon6yPDa+KtRoCLWnMLvpbANlQdxuVaNxEW+eXcpCsfD01
-	 bRrWoEuF3DuCriGGOO9TrDGzxaFyZjgajMPMx83QIJe9s2IsO46yMV3rhj3JmwLQwHF07
-	 7QEsPuVcvF/nWxozNVAnq04IthihOZ4CsV1mIOt8JzhDMLRXHoUWU2T03gXt/D1QCqQRW
-	 paAGOpYpAdGLDnN4MoLlx4cB2a0RR8IseXtujJpyOoiKHd8cEuktEKqn/SlZ+8tnMzzae
-	 pHksAQxeJHQ/8BwvHwfds9gRls+XvnX8tqPMF9w7vKFAlXGvWF+iNvr/UKi1EuzUb3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722966;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=GxMkCS5pHwWDGoNbXMGvTd7OSoWeqgVWZAbu2gIsOvY=;
+	b=fDPwYLr5xM6Yky8yto1bABgy8HokQprAqx6/g/5UbdjBRZo7t0bnfaoIEa/69dsmwuhk
+	 o0TwOOIhsM6T9BW56FylS+E1q54zZ903N5T3HMAFq71mfyb91s0B/VKmifHvZsRnGrXZX
+	 ZWihijA/VOnmhUQSrW4Pq8DQkbuydZ7Rccib+RqFcqtjqFwmes+XTy6GaVfTIqBNgXFm9
+	 z3sfSC25VJcA6bMy42IRkSN04hNpJw1sL8zEvNglKUZx+hD8MeueUQQS00pyACLPTRqXd
+	 wOnbdfMVoVIFWSljs7SmLZ3CHyW+7bf/JkB8kpNXLTuRFlTfupbbvnb6VBgE0S+cwIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jGw5vWB7;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tG3VSvvG;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ED5606A31D;
-	Tue,  8 Dec 2026 09:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38ED5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8078B606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8078B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jGw5vWB7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=tM
-	vjdKnHJEWVSCvoH022AdivgiF4PcX6Bv9u+iJLLuU=; b=jGw5vWB7LKqGMr+pBP
-	ZvkuB9alpuLhJYsvNqkEW+AvSyWt8I1hLaHZ0zeQUOW0BQUfRsQNwzDotIjR3hYN
-	6CH+F41bF1dbIhEucZMCDwJng+BBD+dcAMTVygjBjJ9RZSn4e+OyckGYJF5yFpHj
-	aAoFGcmsMVrqEpxWdSN3/XLTo=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDnr9_00BdrCtcAMw--.36126S2;
-	Tue, 08 Dec 2026 17:42:18 +0800 (CST)
-From: GuangFei Luo <luogf2025@163.com>
-To: linux-mmc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	GuangFei Luo <luogf2025@163.com>
-Subject: [PATCH] mmc: sh_mmcif: fix NULL pointer dereference on mrq->data
-Date: Tue,  8 Dec 2026 17:41:56 +0800
-Message-Id: <20261208094157.171-1-luogf2025@163.com>
-X-Mailer: git-send-email 2.37.3.windows.1
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tG3VSvvG
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUkLI1749196;
+	Tue, 8 Dec 2026 09:42:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=GxMkCS
+	5pHwWDGoNbXMGvTd7OSoWeqgVWZAbu2gIsOvY=; b=tG3VSvvGFGqz5fZv6t08ek
+	llwz9kq5s7HzHUJA1b+CyLy34f65q32Aor757pqetcBI+5civk0S+qmlE1a4u5lM
+	0C887bqE5pARASTInY+iyVtukE64Uu5ZnWELUDarTRjOkF2OZwlLfM9Y2lY0Hkbr
+	SxEXfAjc1+ryHkY2GGhBbYTmni/bfKak0lmMPI6xiBaMUiPwHrwNWO06TOJca+qD
+	mhuYNWE3OfLpj00Q83AYZ2pKjodzVqQ9ebdW7eWtCGhN21klFLEMcZXpePDM4XR/
+	3CV9ZdiEmC96+7d+iL68lJO1UFQC0NQYIUcfGS5KcXWnyEpUhWmm0EVmxcer9Fhw
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7jmyk-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:42:27 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88PT5p4102857;
+	Tue, 8 Dec 2026 09:42:26 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh9t0j-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:42:26 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89gMef37683588
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 09:42:23 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D222720043;
+	Tue,  8 Dec 2026 09:42:22 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DE9DE20040;
+	Tue,  8 Dec 2026 09:42:20 +0000 (GMT)
+Received: from [9.124.214.224] (unknown [9.124.214.224])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 09:42:20 +0000 (GMT)
+Message-ID: <b86d8f28-613c-42f8-9b5e-0e24be0f03ff@linux.ibm.com>
+Date: Tue, 8 Dec 2026 15:12:19 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,62 +86,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnr9_00BdrCtcAMw--.36126S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw4fGw1UKFW7tw18Cr15urg_yoW8ZF4kpF
-	W5JrnFkrWDJ3WrK34Uta4rZ3WrAFsFv3yDWr48G34fXr4vgr1jgr4kKayvqFWvkFWrJw1F
-	yayrZFy7WrnYyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRdpngUUUUU=
-X-CM-SenderInfo: poxrwwisqskqqrwthudrp/xtbC1BoTrGsX0PqTKQAA3d
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/7] powerpc/numa: Extract CPU associativity processing
+ into separate function
+To: Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Peter Zijlstra <peterz@infradead.org>, linux-kernel@vger.kernel.org
+References: <20261016110412.1380298-1-srikar@linux.ibm.com>
+ <20261016110412.1380298-7-srikar@linux.ibm.com>
+Content-Language: en-US
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <20261016110412.1380298-7-srikar@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX0F9BqJCkdKwu
+ ZaewMWIieJdcojnQGIYqO6AGWM6IPENMdPX6LxBF7qGx2hzGX8+k+eiybbWMR74trjUa4MlirRl
+ lREvcsehPks/A5VQoOAFP8bvS80YxFNjTRxD3yRPyGjtSzurzDNizgRkoHbD4doAoAQ5sWUpn2c
+ vW5e4bQGjleRM1Y9x0AEu//hY0Zk78G+FDUzf8VBsoI2pxU0sXTUMgQdpTRrAZxhTDeeSQjbfSV
+ G/Dzat9L0CTwjqLLuX5orXFQ2fyv8i/iSFVAUo6bjfZUwQXy8yvYdhp4ard5G3n9wHMqusibdP4
+ 0GBP8K5aGrmGJcMODDal7H7eb+JNS7L7KC5UtjIBjPvx/6Ur73RMVCWycUfNxSmzmg0/z5M1Fp8
+ OPlEwoFHdTLg7cYojkkKmbNFWUP6qQGZz6/E2tz1fINlIcQnO1Esqie+dUqpheV5ePak+Gv3ash
+ c88Wq4OCJ1p0AjQcLyA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX+qtT880QfRoG
+ CCTqRr4/34m2ki0aT9oxnDeCXiWJW1aO5zC7TKSzwiqch/09H4RjggPWmwmUikRtx6uWDGnVURT
+ sEWKwX2SgC1GAiL001dgSczeb4T7JdU=
+X-Proofpoint-GUID: hFgV-tCxgleUWxu4QSbwrCuXGG0bGkf2
+X-Proofpoint-ORIG-GUID: f-y0oyYzDZcBx3vW-qF1ITq6z7anpRmY
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17d103 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=TWivORXz2jD2NQRf0P0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 
-The rework of the sg_miter handling added stores to mrq->data->bytes_xfered
-in two places, but mrq->data is NULL for requests that do not have a data
-phase.
 
-sh_mmcif_start_cmd() sets host->wait_for = MMCIF_WAIT_FOR_CMD for every
-command request, including the ones without a data phase.  When such a
-command times out, sh_mmcif_timeout_work() takes the MMCIF_WAIT_FOR_CMD
-arm and then unconditionally executes
 
-	mrq->data->bytes_xfered = 0;
+On 10/16/26 4:34 PM, Srikar Dronamraju wrote:
+> Move the CPU associativity processing loop from parse_numa_properties()
+> into a dedicated process_cpu_associativity() function. This improves code
+> organization by separating concerns:
+> 
+> - parse_numa_properties() handles overall NUMA initialization
+> - process_cpu_associativity() focuses on CPU associativity processing
+> 
+> This also allows CPU associativity processing to be invoked again after
+> the processor sharing mode is known.
+> 
+> No functional change in the initialization flow.
+> 
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
 
-which dereferences a NULL pointer and oops the kernel.  A command timeout
-is a routine event on a slow or wedged card, so this is easily reachable.
+I missed to give the tag in previous response.
 
-The same problem exists in sh_mmcif_irqt() for the MMCIF_WAIT_FOR_STOP
-state.  sh_mmcif_stop_cmd() is called with mrq->data == NULL, because the
-condition guarding the call explicitly allows !data, and the error path
-then executes mrq->data->bytes_xfered = 0 as well.
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
 
-Guard both stores with a NULL check on mrq->data.  The
-MMCIF_WAIT_FOR_READ_END and MMCIF_WAIT_FOR_WRITE_END states are only
-entered for requests that carry data, so they need no change.
-
-Fixes: d372d206e6e0 ("mmc: sh_mmcif: rework sg_miter handling")
-Signed-off-by: GuangFei Luo <luogf2025@163.com>
----
-diff --git a/drivers/mmc/host/sh_mmcif.c b/drivers/mmc/host/sh_mmcif.c
-index af7106e..a3463df 100644
---- a/drivers/mmc/host/sh_mmcif.c
-+++ b/drivers/mmc/host/sh_mmcif.c
-@@ -1258,7 +1258,8 @@ static irqreturn_t sh_mmcif_irqt(int irq, void *dev_id)
- 		break;
- 	case MMCIF_WAIT_FOR_STOP:
- 		if (host->sd_error) {
--			mrq->data->bytes_xfered = 0;
-+			if (mrq->data)
-+				mrq->data->bytes_xfered = 0;
- 			mrq->stop->error = sh_mmcif_error_manage(host);
- 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->stop->error);
- 			break;
-@@ -1391,7 +1392,8 @@ static void sh_mmcif_timeout_work(struct work_struct *work)
- 		BUG();
- 	}
- 
--	mrq->data->bytes_xfered = 0;
-+	if (mrq->data)
-+		mrq->data->bytes_xfered = 0;
- 	host->state = STATE_IDLE;
- 	host->wait_for = MMCIF_WAIT_FOR_REQUEST;
- 	host->mrq = NULL;
+> ---
+>   arch/powerpc/mm/numa.c | 65 +++++++++++++++++++++++-------------------
+>   1 file changed, 36 insertions(+), 29 deletions(-)
+> 
+> diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
+> index c2aefb60ed5a..fde79f34340e 100644
+> --- a/arch/powerpc/mm/numa.c
+> +++ b/arch/powerpc/mm/numa.c
+> @@ -918,44 +918,18 @@ static int detect_and_enable_coregroup(const __be32 *associativity, int index)
+>   	return -1;
+>   }
+>   
+> -static int __init parse_numa_properties(void)
+> +static void process_cpu_associativity(void)
+>   {
+>   	bool vphn = firmware_has_feature(FW_FEATURE_VPHN);
+> -	struct device_node *memory, *pci;
+> -	int default_nid = 0, index = 0;
+> -	const __be32 *associativity;
+>   	unsigned long i;
+> +	int index = 0;
+>   
+> -	primary_domain_index = find_primary_domain_index();
+> -
+> -	if (primary_domain_index < 0) {
+> -		/*
+> -		 * if we fail to parse primary_domain_index from device tree
+> -		 * mark the numa disabled, boot with numa disabled.
+> -		 */
+> -		numa_enabled = false;
+> -		return primary_domain_index;
+> -	}
+> -
+> -	pr_debug("associativity depth for CPU/Memory: %d\n", primary_domain_index);
+> -
+> -	/*
+> -	 * If it is FORM2 initialize the distance table here.
+> -	 */
+> -	if (affinity_form == FORM2_AFFINITY)
+> -		initialize_form2_numa_distance_lookup_table();
+> -
+> -	/*
+> -	 * Even though we connect cpus to numa domains later in SMP
+> -	 * init, we need to know the node ids now. This is because
+> -	 * each node to be onlined must have NODE_DATA etc backing it.
+> -	 */
+>   	for_each_present_cpu(i) {
+> +		const __be32 *associativity = NULL;
+>   		__be32 vphn_assoc[VPHN_ASSOC_BUFSIZE];
+>   		struct device_node *cpu = NULL;
+>   		int nid = NUMA_NO_NODE;
+>   
+> -		associativity = NULL;
+>   		if (vphn) {
+>   			memset(vphn_assoc, 0, VPHN_ASSOC_BUFSIZE * sizeof(__be32));
+>   			if (vphn_get_associativity(i, vphn_assoc) == 0)
+> @@ -984,6 +958,39 @@ static int __init parse_numa_properties(void)
+>   		if (likely(nid >= 0) && numa_enabled)
+>   			node_set_online(nid);
+>   	}
+> +}
+> +
+> +static int __init parse_numa_properties(void)
+> +{
+> +	struct device_node *memory, *pci;
+> +	int default_nid = 0;
+> +	const __be32 *associativity;
+> +
+> +	primary_domain_index = find_primary_domain_index();
+> +
+> +	if (primary_domain_index < 0) {
+> +		/*
+> +		 * if we fail to parse primary_domain_index from device tree
+> +		 * mark the numa disabled, boot with numa disabled.
+> +		 */
+> +		numa_enabled = false;
+> +		return primary_domain_index;
+> +	}
+> +
+> +	pr_debug("associativity depth for CPU/Memory: %d\n", primary_domain_index);
+> +
+> +	/*
+> +	 * If it is FORM2 initialize the distance table here.
+> +	 */
+> +	if (affinity_form == FORM2_AFFINITY)
+> +		initialize_form2_numa_distance_lookup_table();
+> +
+> +	/*
+> +	 * Even though we connect cpus to numa domains later in SMP
+> +	 * init, we need to know the node ids now. This is because
+> +	 * each node to be onlined must have NODE_DATA etc backing it.
+> +	 */
+> +	process_cpu_associativity();
+>   
+>   	if (numa_enabled == 0) {
+>   		pr_warn("disabled by user\n");
 
