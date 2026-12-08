@@ -1,101 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796720177;
-	b=svSQ3iICyAj7pqGCpVEJ+XRqCSQVl0ru8LAO0xKT8zEorF+ql10ZyLfdXrfUu2YokUh1
-	 cXJPHAuSh3yJnv/o9sJkjfIpXpEdnCj98kAFEUF/jXUzFd+x10tas4xnJ9CIFiJ4lBH/U
-	 TQaETlDDzRZB1QfOHvb8Mwqq2GiCdQWZpeYTCifcumsBAgKW5Mndpuf1CurqBUkAoa79y
-	 EDCwBS5XeS1O+vq5zBsS32WUcV71IEWgMfT4JjLA/UXEIceWWTv1vsB/3B8fSEp/bOBDD
-	 ryftSZ27i/umiquGWWniQ8f/K3rSxc97J0Aud5nA2fKCzn/wHy3b/ELnZ7zDUR5DBRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720177;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0CmYbIdQXl4SyM/QSWoirArHpU7I8Ggs6r949iXHqLg=;
-	b=emI/Ut9UGwiVLU6dNCtOIk+PL+rA+x5PB5xh3y1dnBZEVZx9hR9Ew2Z+zKyA8Z88KRJW
-	 e4opVlFZgvZFRvdkxBZkm2evS1Hhni/yOHOtOhSRx7Gz1wpcQDEVc1UuhB1VrKI5f4LYD
-	 wxsyv6r1/mFUz8X0Fiq10WeiA7GzSB+ZKofbW1hL2cK37i7mrEtOQiYsAyGtQbJ851lJx
-	 jnu4g6Wy6ABsaePPzdEIITtGMx5dmvemRAvdxwF+tlH5iHRNWT/QgLLBTEXQ1Y9viu8IK
-	 KWYDGczuD29IMEC4B0kkHkQjBVbGEAOjgycaLmQzmvHMobx6wbSE7UTO8llsoD1lGPQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XY1169xs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.140.105
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796720193;
+	b=OYzIQ11GHIUo3zJkkzo+3vexrlDWnoUzKBkWSe7CWsexaSbMANs8JY9VNk1begcNnZuk
+	 ObaBd+O77HCFiVMnhySgtF4LaTxRtCE6FqqrP78XR900LigS48GwRJKwvYmLDDn83Ek8t
+	 aXzoIXtQguvc7ESLbXbmSGz2e6OLOp4bO9/OCGj8ikARKhnI++NFnlNiEEs2ZvsmWpR/3
+	 QjVaO6BZUt+CYercQxNd4h+o86vRXwJvZdJAYoZ+K9aND+8r1je9J7n5fIl3iWqRYCDsZ
+	 CLbcaH2/Yuh9w0i4KTQaZQSLtcC2+CcKFQyoGaC7zgSJFdW/tVpsNg/AFkQ1EC0NIRQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720193;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=nnBtgAGz9ra7FGtGIuT5ij6DZl4p69eNOkxcYvyo7wc=;
+	b=xxgfcAY0c+lJ+r8X1eINynM8/YNa1I6mzTRhMmzLGI4wklGR5odeCURqek9i3yvY2r+l
+	 xLE1ozE2DzuwIPaMLQFunCHGQeiEx0nHyBV1G1uxbBK6B3doEbP6Goffv6ic+jNyKUMss
+	 S4nCJAs5kw0e6uKdQTm7fjUpgf2XQk23zL0c1DY3gtH61bgKoASXNYpmxI1pWJFo5CxVS
+	 vR7EB1aWurTZ8Z8EZrj2znBSI+EmqGIRD9EqahgLERiiJG34VzoJkcjNl0ljuDPFxptSR
+	 m9FDgnBp7o8K94z/5ToVC9/otyXo2fOqoxjMv2nXth3wADaSTB9nqROdfMP/MJLD4vA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cjdns.fr;
+	spf=pass smtp.mailfrom=cjdns.fr;
+	dkim=pass header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=SMgkIsvw;
+	arc=none smtp.remote-ip=5.135.140.105
+Received: from mail.cjdns.fr (mail.cjdns.fr [5.135.140.105])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864E1606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 864E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1252C606A31D;
+	Tue,  8 Dec 2026 08:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1252C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cjdns.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cjdns.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XY1169xs
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86156cf8a7eso493911a34.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:56:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796720175; cv=none;
-        d=google.com; s=arc-20260327;
-        b=diR2DWCnckAAZ56ThyhJSxcdDJ1PpPUWrKuxBtXYmPKVESOkrrxdjC4EVP2H7FkX1R
-         uzDBxrKM9pkkoJvH9sGUhP2jdqB/anu4OqwLitBR7WnFD/PLYhOIrpe8e2ubf2EZ13yF
-         nlrNE8gRqaGfQnJlcItvRsC5cAGcGDSubNRGYaOiIVzIdkG4KwHJBtRPyrkq4oJ2SpnC
-         TK7f/Vxi83d6C1EWQM+qeGk9okNX6AXtjXf8ujCbx/ALMcbkm/cbkAYxrhZs6xp703wy
-         OyY6OpW5sBZlGL1K09o4mhmtk9BmnLBJ8OAI3TB7bT7zacy4LLq2qGiA9i+CO+VMlaDf
-         YWiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0CmYbIdQXl4SyM/QSWoirArHpU7I8Ggs6r949iXHqLg=;
-        fh=YjKRIkep4pChzF1XM1TPlioHQh43CNHNzTrt3p/WNVc=;
-        b=LQi4CuIxzJEKPAW/1S5Lm1Mdvi0r8yZr3QYXVj44TFxat729lAxfktk8LTeTpvfKPV
-         Udypnwq+oIOl+a7KqW6RZ0+qlMMnPBBaXiS/u7GKYMl7gLzNr6CszF66zGXQP7rxHy3K
-         GzFg5BhlvpRM/oKAPB1UycNvzc2Yh6TDPfH+JP7wX7jojDyvUQ5xG/+dbr/aiM2gv0O0
-         4i8CRQ7YQgk8uKfL7ajLBG/y0tkANvxGP/nv9GCDq/wcvGxIrI7aKmwvzpvi5sEHp5ES
-         bMS9mXcLo+f+OMQx0MHD5j12Ha5mp6/KJwwQoaDC7FRRX2ZJwXBVy6EsvYIIhG7L2ckZ
-         4ILA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796720175; x=1797324975; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0CmYbIdQXl4SyM/QSWoirArHpU7I8Ggs6r949iXHqLg=;
-        b=XY1169xs2aqhYGAsu2pOkGFFG66uCdL/UDE/2coFSkHmteu+j7PoYXLshJjpqKIt4L
-         13Fa2NXL9BGRtAb4994hmasrJE41gBu+C96kcuf3zDrGU2p/rEIH3MKEzWwiUUep8xmz
-         46dNODnViE2jQtIwMwIs/h4mNQq+I5GGXG3QEx3AkZ/FozN4ZpPOweBZRuROaJkknzEx
-         L6TvKCcTujpOtqK7+q0sC3oTWsDOw5oWU2Rskot/1gy6+VXEOkayV3W8pfyyHz4hreee
-         lzJ+1XlgJTSUSS8su71kRUxp4fXNpqg6NW82arMua0G/egdjhN/4jtDc2WX2Fisgta3C
-         wJaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720175; x=1797324975;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0CmYbIdQXl4SyM/QSWoirArHpU7I8Ggs6r949iXHqLg=;
-        b=oAgdoEEyGLlGx4F8bM6WC8d2U/c3orQ3LQGkTSa6jChucBsVG5Yn6G2si8/OAvh0hA
-         VLXOb0+yd12AWjvf8pOgsuqeIcGa08ZLFF/SZeLUhDWHEfq43NHeoxvH9E9O87aaTzmf
-         OQpg7ni54XhdQRtP3iBN6xh3DoNfr9+0ETQmUVK/LhsKrkS2ZWTnLOOqD/IuooHLMzb2
-         o/qxNoFx8m3GmY08Z+VOl9nSq9MVncAiY1WTF/rVuwWpfu04zJejOlbLWS/NpUyQ9QQ5
-         u39AkYrDqN0XUSzIpq4kqYMv5wAhY352Qva+iRXEvC1N2/gIR4P9n8MltA7/czK0HRGx
-         glkg==
-X-Forwarded-Encrypted: i=1; AL+hErE4hjOEzbxIfoSewEeNqbiAN+vFUjZIaM4ERekTattXL+0t0GtLdFv14PpYWNHrlWgan6r1LN+8WINnKvI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NjN4ITHZTYmumqoTYoeB9mra+AyPGiNYhIuJg+Joxi+lTzvHp
-	3hitDfOIqrrRQEytQmNkGVzirJDc7aWiUkbCD/NP3wyuiHvarlTOSgnXLyNGpMY8ImmvmVk+gLF
-	wy3TGpTyA/qYPpcksl5d3JN2eCeZdxSE=
-X-Gm-Gg: AZFdTZdkuoShn7hPcfc6x+BD5DuzhYxh6JQCTrveNopXr3Tcf/FAaNNtExY9BmVIk3w
-	RN+htO1FUmpVdxB6kUQQH0lMr9nRuf+XgvRDUcrAvxxeGE3cVrqoG3zhzgkr709Z80XjpTxkRGY
-	FOI9CEYYr5pmPF+kAkzhK01RIfEEX9LRQgkWtkx0BMOeqI//YZDHWN+XnnDubByECTK011qygNh
-	oqR5TXdRHHlk2C77qcp+UBME1IM8Dld7ycD9l8agMTuA5FBNXqf4pFG3oempPz3hwtYofpaQpJA
-	9owUgQHmYA/HuPkU6FKzK/R17cX/R/lwGURcnoV2xqRNPpONuBg+917o+DsegSoNw0jqZtm8G6P
-	nvEFRW/8ZPyPGtSG6OAfsy+3ZjKN6nBzKiwrgZ4gIh1Tzhl+EsrP5y/BiuFy4EK703bcrJqcWNA
-	iXNRb5RtwCdKB5jfPb3CJrUcI=
-X-Received: by 2002:a05:6830:7199:b0:862:a5be:a6a4 with SMTP id
- 46e09a7af769-8642a29de36mr1775900a34.13.1796720175424; Tue, 08 Dec 2026
- 00:56:15 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=SMgkIsvw
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2D865731B39;
+	Tue,  8 Dec 2026 09:55:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cjdns.fr; s=dkim;
+	t=1796720182; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=nnBtgAGz9ra7FGtGIuT5ij6DZl4p69eNOkxcYvyo7wc=;
+	b=SMgkIsvwctuCP+gAQSaKHfzux4/Po3VW+2EcZXYeugGhpN5LHnq5ja+9kPLA6IfVxprRGm
+	E5UhvbZahSz35GNXGbQTRLT0nfD8F4U/MQMeyqXavgi4vlkVDvcKw0dlhrQIBMoBOfbSAA
+	4KKsToQvjRq6jTe36uk7wa3FJvGsqTdaTTfCUMMxb5f6caS8KOCRzfklZyxKZoMjVnCg+n
+	UPwWJ6dER2oXPlHq9/19kFKqNeH/aEIwUbNAR7Jgp5EgmZSJm/YhrzwgsZAho6NPj+Ayy/
+	d91yaIrnNN1uZmTQc7suSzWbbXkIkSPSqgko0yRTU9KS2/4U0oBkvAM0OqLKNg==
+Message-ID: <70b7e0cf-308d-44c6-9cc1-abe99233e795@cjdns.fr>
+Date: Tue, 8 Dec 2026 09:55:55 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,111 +55,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261027221301.296198-1-mikhail.v.gavrilov@gmail.com>
-In-Reply-To: <20261027221301.296198-1-mikhail.v.gavrilov@gmail.com>
-From: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
-Date: Tue, 8 Dec 2026 13:56:04 +0500
-X-Gm-Features: Aa3M54pv4HrF6B-JOLBIIzNGMt8IUKs1aDXjLAmiVMBFpt7hss8IIQMkOcp8Hww
-Message-ID: <CABXGCsOGUkQy5X_jk=8ee_fhhV6BVRt=SOSXhxThNxrm5g1HvQ@mail.gmail.com>
-Subject: Re: [PATCH] HID: apple: Map Fn+Esc to SysRq
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	asahi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH v2 04/15] clocksource/drivers, hotplug: Update name &
+ callbacks to match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ Markus Stockhausen <markus.stockhausen@gmx.de>,
+ Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Christian Loehle <christian.loehle@arm.com>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+ =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>, Andrew Morton
+ <akpm@linux-foundation.org>, Zqiang <qiang.zhang@windriver.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-4-c358f263e6de@csail.mit.edu>
+Content-Language: en-US
+From: Caleb James DeLisle <cjd@cjdns.fr>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-4-c358f263e6de@csail.mit.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, Oct 28, 2026 at 3:13=E2=80=AFAM Mikhail Gavrilov
-<mikhail.v.gavrilov@gmail.com> wrote:
+
+On 08/12/2026 09:17, Srivatsa S. Bhat (Microsoft) wrote:
+> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
+> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
+> Conversely, the Realtek Otto timer labels
+> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
 >
-> Apple keyboards have no SysRq/Print Screen key, so nothing on them
-> reports KEY_SYSRQ and the magic SysRq key cannot be used from them
-> without a keymap change.
+> Use ':online' for the ONLINE states and ':starting' for the STARTING
+> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
+> makes the hotplug state names describe the actual callback execution
+> sections.
 >
-> The documented way for keyboards without SysRq is to remap another key
-> to KEY_SYSRQ through the keymap (setkeycodes, EVIOCSKEYCODE, a udev
-> hwdb entry). Compact Apple keyboards have no unused key for that, so
-> the remap gives up a key. The free combinations are in the Fn layer,
-> which the keymap cannot reach: it is indexed by scancode, and Fn does
-> not change the scancode of the key pressed with it. Esc reports usage
-> 0x70029 with and without Fn, so a keymap entry cannot tell Fn+Esc from
-> Esc.
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
 >
-> hid-apple already implements the Fn layer and uses it to provide PC
-> keys that Apple keyboards lack: Fn+Backspace is Delete, Fn+Enter is
-> Insert, and Fn+arrow keys are Page Up, Page Down, Home and End. Add
-> SysRq to it as Fn+Esc, in the table used by the Magic Keyboard 2021 and
-> 2024 models. No table in hid-apple translates Esc, so today Fn+Esc is
-> just a second Esc key.
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
 >
-> The new entry has no flags, so like Fn+Enter it is translated only
-> while Fn is held, whether the top row defaults to media keys or to
-> function keys. Fn+Esc then reports KEY_SYSRQ, and the magic SysRq key
-> is Alt + Fn+Esc + command key.
->
-> Signed-off-by: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
+> Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
-> Tested on the internal keyboard of a MacBook Pro 16" (M1 Max) with the
-> Fedora Asahi Remix 7.1.13 kernel, where hid-apple handles that keyboard
-> with the same magic_keyboard_2021_and_2024_fn_keys table; the table is
-> identical to the one in mainline. In evtest, Esc alone still reports
-> KEY_ESC, and Fn+Esc reports KEY_SYSRQ on press and release, with the
-> Esc scancode 0x70029. Alt + Fn+Esc + H prints the SysRq help to the
-> kernel log. In mainline this table serves the Magic Keyboard 2021 and
-> 2024 models over USB and Bluetooth; that path has not been tested on
-> hardware.
+>   drivers/clocksource/timer-econet-en751221.c |  6 +++---
+>   drivers/clocksource/timer-nxp-pit.c         |  6 +++---
+>   drivers/clocksource/timer-nxp-stm.c         |  6 +++---
+>   drivers/clocksource/timer-rtl-otto.c        |  2 +-
+>   drivers/clocksource/timer-rzn1.c            | 10 +++++-----
+>   5 files changed, 15 insertions(+), 15 deletions(-)
 >
-> Background: this came up on linux-input in 2007 for an Apple USB
-> keyboard. A configurable SysRq keycode was proposed, and the advice was
-> to remap a key of that keyboard to KEY_SYSRQ instead, so that SysRq
-> keeps working with other keyboards [1]; that keyboard had a spare F13.
-> A generic alternative SysRq key was proposed again in 2021 and was not
-> merged; the objection was to adding a new SysRq key regardless of the
-> keyboard [2]. This patch leaves the sysrq code alone and makes the
-> keyboard itself report KEY_SYSRQ, on a Fn combination that has no other
-> function; Apple's list of macOS Fn shortcuts has none with Esc either
-> [3].
->
-> The same entry could also go into the other Apple tables for keyboards
-> with a physical Esc, for example older Magic Keyboards and the T2
-> MacBook Pro models with a dedicated Esc key. I kept this patch to the
-> table I could test.
->
-> If this is accepted, I will follow up with a line in
-> Documentation/admin-guide/sysrq.rst describing the combination.
->
-> [1] https://lore.kernel.org/linux-input/d120d5000707160541k64c40d0dgf6612=
-26806fd98c8@mail.gmail.com/
-> [2] https://lore.kernel.org/lkml/YYUxNaDG0DquQvke@kroah.com/T/
-> [3] https://support.apple.com/en-us/102650
->
->  drivers/hid/hid-apple.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/hid/hid-apple.c b/drivers/hid/hid-apple.c
-> index 5b32fb8c77f3..b37964451a43 100644
-> --- a/drivers/hid/hid-apple.c
-> +++ b/drivers/hid/hid-apple.c
-> @@ -173,6 +173,7 @@ static const struct apple_key_translation magic_keybo=
-ard_2015_fn_keys[] =3D {
->  static const struct apple_key_translation magic_keyboard_2021_and_2024_f=
-n_keys[] =3D {
->         { KEY_BACKSPACE, KEY_DELETE },
->         { KEY_ENTER,    KEY_INSERT },
-> +       { KEY_ESC,      KEY_SYSRQ },
->         { KEY_F1,       KEY_BRIGHTNESSDOWN, APPLE_FLAG_FKEY },
->         { KEY_F2,       KEY_BRIGHTNESSUP,   APPLE_FLAG_FKEY },
->         { KEY_F3,       KEY_SCALE,          APPLE_FLAG_FKEY },
-> --
-> 2.56.0
+> diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
+> index 1859335345b5..9faa54becba2 100644
+> --- a/drivers/clocksource/timer-econet-en751221.c
+> +++ b/drivers/clocksource/timer-econet-en751221.c
+> @@ -93,7 +93,7 @@ static int cevt_set_next_event(ulong delta, struct clock_event_device *dev)
+>   	return 0;
+>   }
+>   
+> -static int cevt_init_cpu(uint cpu)
+> +static int cevt_cpu_online(uint cpu)
+>   {
+>   	struct clock_event_device *cd = &per_cpu(econet_timer_pcpu, cpu);
+>   	u32 reg;
+> @@ -159,8 +159,8 @@ static int __init cevt_init(struct device_node *np)
+>   	}
+>   
+>   	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> -			  "clockevents/econet/timer:starting",
+> -			  cevt_init_cpu, NULL);
+> +			  "clockevents/econet/timer:online",
+> +			  cevt_cpu_online, NULL);
+>   	return 0;
+>   
+>   err_unmap_irq:
 >
 
-Hi Jiri, Benjamin,
+Regarding timer-econet-en751221.c
 
-Gentle ping on this one. Apple keyboards have no SysRq key, so using
-the magic SysRq key on them means giving up another key; the patch
-adds it as Fn+Esc, which today is just a second Esc. Is there
-anything you would like me to change?
 
---=20
-Thanks,
-Mikhail.
+Acked-by: Caleb James DeLisle <cjd@cjdns.fr>
+
