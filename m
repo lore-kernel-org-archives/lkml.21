@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743470;
-	b=30C4+LROfOr4ndXpEMuR4s71M5zq4erk2EN57if0+3Kfo60fcOA3xOjU09+rQzKkePx8
-	 gXifqMRVEOjUlCti+ZQiCFJoMKUva09UIS/tkAJeBMbvgl6bxepSnVc+6+p1qTaPV/yLf
-	 bXUFMYQlXd962BNFw9yomYG9w7fKi3xQkJqaupTWW8Z638i4djdJwnp8RRThPVKQHK6JD
-	 ++7z1DvmGyDQDAq7l9BMtXwPcJJw/SUKdK3Ci35hVzw1JmBoL43OXZkt3atIIfjPTJOJs
-	 SoGK3qraDImCzNEivW/D+ay9b6ATXyCdnMAM6hxv10uoqXF5AXLgDad2trjq2RXK31A==
+	t=1796743471;
+	b=uJwDALCo0r0H3PTzBgwqljzzxl8DxURam1SK+r65bhIsQQYzx4k6vk9bV++6S36Hf6Gd
+	 cE/7Pgkq9tc/5S7c/L97c68XCrBM+XrKDHSzR2ZYu8PYc+WOOa2zVRdWp1LWPgW47cXpi
+	 t6NtBn73YlGE4vzFto1pvFq4LWwVIclUoZWRrv3VSHPH8nuocVdHyko5z3ZProbVB8yHe
+	 rfbt0TB4Gxx4uMz+LqyottCcY2aU3pKp9FIh/CDHLJntW8bWnqvV8gYHplhIBIE2D9o8p
+	 Ah6PwMRoH+U4WLok5gfqlF/GQWHhbJP6VmDMlKqDMeHC8iqwf52axZ1fLaCSDuefg7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743470;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mtas3SJD+q/snEz7cRmnl0PCC2ztTKKwdKEg7o1GrL4=;
-	b=Q5U5ojGgLyDL5tQdcw2DycjguUNjWxrkg0qn8HlyTqBR8Fv65T1gxva/kMpPZQunTlLg
-	 QYhghfjdQOSlauKC0un0SSg7AruTv9NfYPALLOZqV2bjBs3o10T+HU+iFaW+qvuhM+OVl
-	 Ydr+9K5f/2URjChgBymPUa6n6aq0iaj6w59RvxiZZwkVCB0/tczR6rj6xMbzAtTsiemKc
-	 aiY+s2H1qC7kKG1n4NjJUnbsulgEMg5H5DwXipXtf6590hQZzS32UckWki7/HhQ8JhiIU
-	 LsHOpHkJdtVWXsTeHYnxn7LbjHL8MR4h1sVq0aXQlnZD13IKNq29W58jx3NYrzUjOaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743471;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=O3IWCS1zOqGlK0U9RMMrRiYvnKW4C2hzUdKuROwSlBU=;
+	b=NB7Wpdw6wR6dXNBbDaDhxOKkdlBvSYLvOXUxexqVncxBKSK2j8Ag0ajHutq9pc622qSe
+	 JF4G/vExRuromyQ0/UMwwAKL7DhwXJsdac3d/+zCSVmT42qE6oGyeREqv5BSRahW7Q/4A
+	 5SZ7FBDAi6mGQf2MD5i1DViwWJqlOFIwvHLvWFK4tyBZLkwupBlZgGWyjAwCQ4cKXSh3M
+	 UK8Ur30cSBLkAb5qmNHMdeV8d+ECQTQJmCmJOOorpVPRpF+NujN8KFTmceDHA4SItHFEr
+	 QSLFVYl4K8jTTNhPNMhtvj6Tt2UeEyX/Hgp6oJqDidk6lm4j2YyzV58pzLAtgNOsKNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvtrO+ar;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyOYWEHa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C355606A31D;
-	Tue,  8 Dec 2026 15:24:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFAA606A681;
+	Tue,  8 Dec 2026 15:24:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvtrO+ar
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4AC861F0092B;
-	Tue,  8 Dec 2026 15:24:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyOYWEHa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0CC1F00936;
+	Tue,  8 Dec 2026 15:24:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743470;
-	bh=mtas3SJD+q/snEz7cRmnl0PCC2ztTKKwdKEg7o1GrL4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hvtrO+arS0kt+6vAqMDszJAp6AwKkKXKMTFKxo6A+iLvwIJTe1sU3RXd910hiiRod
-	 HBIAZ1sPRsFHB/LiDK97Uv0+lU+OwT6JwhyIkHVY3K34gRxXb8nPEWN1p9reoZsHwz
-	 kUuSeQiABp0x6FU5xe9VBKnaU7cHd41MxcPFjjQBkRi9oLX7LfAtqA+aU5rdRkSdRQ
-	 pxHtPQ17ePzjxxWAicMSDvYWOOw+CvNW0B5c33NbH9gNfWwWYxWEr8ovK7PdSjK69a
-	 laAWmpHVt+tWe+vrB7RMs6AZjHRbpHTvZducwSZNbjEMszO9yeVHN5rdEeG8eKcaRI
-	 OvN2LJtM2TuLA==
-Date: Tue, 8 Dec 2026 16:24:26 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Michael McAllister <me@michaelmcallister.org>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, enderaoelyther@gmail.com, 
-	linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	lumag@kernel.org, markus.probst@posteo.de, mka@chromium.org, 
-	phone-devel@vger.kernel.org, quic_bgodavar@quicinc.com, shuai.zhang@oss.qualcomm.com, 
-	zhaojinming@uniontech.com
-Subject: Re: [PATCH v4 0/4] Bluetooth: qca: Power off WCN3950 safely
-Message-ID: <rmj4fkw5vfcm2zjuy2xaqhakapuazt76fikdjwtcmarrf32rzc@2dcqqxp5ffvx>
-References: <179484638195.54009.1916641645532262287.wcn3950-poweroff-v3-0@michaelmcallister.org>
- <hvwqozj3r7n7igxw5qogu7xxya4fkhqanb334sroj37ufzdizu@qarvtlkkulmj>
- <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+	s=k20260515; t=1796743471;
+	bh=O3IWCS1zOqGlK0U9RMMrRiYvnKW4C2hzUdKuROwSlBU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=IyOYWEHaaC4Rf4UrCoCqxPoSShlYL4/Fk9fwYnBUSE/ZvmEISVYs1TRpWqtrJOISn
+	 +Ny+bwwLP+CioNNMigzojxAumRX8MIapgVRfwj5apv24U0n864SRuAtnf5j7i+mUUg
+	 5V3MtJns104wtJMMgc5+re9E7D+noLj6Z6rTHNI2ltKlNgSa3bI2M9rWekE+2QUmiH
+	 K2cztlOBIWdwH1F3kO4KkuggfsGHA/8sfsM9VDrwEXS+T7zrm1wAjdx76P5xE3kN3x
+	 r+sQpmbjzWyBi+W1P+S49pruedZOw6LwG9bRBF9GbN/0PrUGeTALLafSFivBLHiiNy
+	 lz8GDfX4MV1DQ==
+Message-ID: <0436a455-f964-4225-a75f-13e4709a1a47@kernel.org>
+Date: Tue, 8 Dec 2026 16:24:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,30 +51,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+Subject: Re: [PATCH v3 0/2] iio: adc: ina2xx: Fix capture thread delay math
+To: Yu-Ti Kuo <yuti@eastwillow.dev>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ =?UTF-8?Q?Stefan_Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>,
+ Arnav Kapoor <kapoorarnav43@gmail.com>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+References: <20261208143119.679788-1-yuti@eastwillow.dev>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261208143119.679788-1-yuti@eastwillow.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 06:59:41PM +0000, Michael McAllister wrote:
-> Hi,
+On 08-Dec-26 15:31, Yu-Ti Kuo wrote:
+> Fix two delay calculation bugs in ina2xx_capture_thread() that can
+> stall the capture thread and hang buffer teardown.
 > 
-> On my Moto G10, turning Bluetooth off leaves its four regulator votes
-> enabled. This series adds the missing WCN3950 power-off handling and fixes
-> the UART teardown ordering needed to send the pulse safely.
+> Changes in v3:
+> - Put timespec64_add_ns() in patch 1 on a single line (Andy).
+> - Replace 1000 with NSEC_PER_USEC in patch 1 for consistency (Andy).
 > 
-> I've split the unregister/TX fix out as requested and rebased these four
-> patches onto the current Bluetooth tree, including Zhao's flush and close
-> changes. This series depends on that standalone fix.
+> Changes in v2:
+> - Split into two patches and shorten commit messages.
+> - Explain and add an inline comment for halving short sampling periods.
+> - Drop v1 Reviewed-by tag due to splitting the patch.
 > 
-> Tested as a module backport on my Moto G10 running 7.2.9: six Bluetooth
-> off/on cycles and driver unbind/rebind with Bluetooth both off and on.
-> The four regulator votes dropped to zero on every power-off, and Bluetooth
-> came back on each time. One firmware download needed a retry and recovered;
-> the original driver also needed retries in the same six-cycle test.
+> v2: https://lore.kernel.org/linux-iio/20261207141441.7488-1-yuti@eastwillow.dev/
+> v1: https://lore.kernel.org/linux-iio/20261201172037.107305-1-yuti@eastwillow.dev/
+> 
+> Yu-Ti Kuo (2):
+>   iio: adc: ina2xx: Fix 32-bit overflow in delay
+>   iio: adc: ina2xx: Avoid negative sync poll delay
+> 
+>  drivers/iio/adc/ina2xx-adc.c | 17 +++++++++++++----
+>  1 file changed, 13 insertions(+), 4 deletions(-)
+> 
+> 
+> base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+LGTM.
 
-Please send new iterations as separate threads, not replies to previous
-ones.
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-Bart
+-- 
+Kind regards,
+Joshua Crofts
+
