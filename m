@@ -1,74 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736754;
-	b=pzXNOoVZRYlkqSoOPsIj1UAIf3PmaclwDuFCMsh+0Y3f61GKj5sUxL3jGBtWmgUckzNq
-	 6b/KJQRJnzz8n2yohfSE/sg6B9SggBdBM7Kqe8czAHGAIVIJrmrPozVjjWkt4rOrb5ik/
-	 vuxvFKinv0dkRh0kqUmDRolGOgS0R3T24RdZAciFcmw1sPS4NJa/cvFjo3ZYEFEzlqJEy
-	 jibh5H4tNXMncOSXZU2AvWke4Nved8EtTSVtKKGqGnYcLj1kNqlOWLFl9KaYU+cUXX0Qz
-	 84ewxd8E6LRp4eaNG1SJ12iGHrGBjwOl3WVRU105hhHV/PL6aADMj6Oo/evTJnQDGNw==
+	t=1796736759;
+	b=yfBkyrLTuSJkbO2Rkg6tVi5qXxlu5q0OP/zFPi6DYncOEwNrUFcjb++Z2xALHLCweCvl
+	 CE5NVu3ozjvcw8D3Dh1vXF+/2Dz88uCfYbeWc77E7HQcgFqldr7tyWbfKPnVCxAHhhE70
+	 648KcHoYou6e8cH6GzNB5DBY1rxfMupnXSVb7Vmb2ozLDvAlKBic3c9KBhqHFU0hJLYA1
+	 TwBBcMFRT2a0s5quobXe5Fk9DcvKhCX4DYr/c9qWWXT2HcHn9ONZ6RDk5hW33exo1urrw
+	 ApQfjtHks96l4C0/6nzh8OBBJ1m/mKSusY3YPg/5MpNc0R1t8fg+SMuTvfvq98g1d0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736754;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=iF7V/y2mc6i74kmZB9p6+xZSf81hfEvCx+P487bav8Y=;
-	b=l53jJTOHk4c1EmtJYoOl5iRHlOfql+zKuK7xAA7++rUDpN70+r+oAH/qZIvcKWICUoKQ
-	 9ADF934+2LcaaQ30GAKtjbt1jBNNbne+oc6tyTDSA23nGZhb4Ir3oPS/WzhKDiD5g1b3u
-	 0UkOwomtEew80qAeHpQYO2xIujxFxoRhRsBSs2FJXmID++KvSTsfXrEyUt45QxyV0cCkv
-	 D7iVTE9E+MXJIoF6KJfUaxTfmAp2u64coQ5uEHbWvE+H7hJSkDIEyUPaLhxGTakQvjFVi
-	 kdQ6ghMIisXwSPLkUpF+tRylbugrUYCABs8wTt79JbkSc+a9d4MfL3tlKY6erZAR65g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736759;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=8Urfk3PbV9aHJAHNnK+58QLWTrXc6gr9NXgTI6qq8Bc=;
+	b=xw/ZBwlAFxlT6jmFpYyQPZ+KHUMHksCv3bMpIyULUBT+Gy65hCWiRf1RLPEfzFRKCTRt
+	 DzOCagzUT0EYsWGISuxHVFG3fV2ggdjivMf7s3H7h8LOIeYtVSvuhxhSTWYdffSxMyA52
+	 B8WdDKWVFz0e7J8399XyIaxT9ssEqE8Lh0MKXF4C2EE03/Bh5/toEhcmBg1cWzNvL3f9/
+	 rhv5dgBDkI2BrtynwskLAD6v3ZVGDSfwC0isQZeGoEams5boutZk+T9oYjjTr7iuRHyqj
+	 f0e5ESbr1jpL53Uyu2vgtDO6kbJR/p4QdWGnW7lCxJ7dHMx2oue7n3lduHZW+/afiPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=TtVa+9mz;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=KK4c7Tju;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=KbeynZK9;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6AE606A33E;
-	Tue,  8 Dec 2026 13:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E6AE606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD74606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BD74606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=TtVa+9mz;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=KK4c7Tju
-Date: Tue, 08 Dec 2026 13:32:31 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796736752;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iF7V/y2mc6i74kmZB9p6+xZSf81hfEvCx+P487bav8Y=;
-	b=TtVa+9mzYbIAw0BBtfF5YDfp0PBsGAf0zLmqRPO0YUkb6X3e92YramG/ZlclGc56RvUUsG
-	CixQFDFose5+6gmjN4wAlTrfLYDByF3qgvLwlyyyndGb7b1cLrK8/0MRcpOnuM2o3WYBbn
-	dodFf8uXUHjgD9YXuPcFXdt/u6FHuAKhyr5Y3oPomOyPbBqPWrxDkM49UV03HX/HopF1hc
-	ELzQ4UJxC8aaQQ7ZJMLphBB5IyRNn+Oyj+ECBhsd3wod2zX5DqXRmLKN6x4wAUXomd7Ev3
-	709WvYgktfsn2sfdvIaKGSgfa8i54P4OKnDjztCmv6qz78m+Uzi12s32RIMYyg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796736752;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iF7V/y2mc6i74kmZB9p6+xZSf81hfEvCx+P487bav8Y=;
-	b=KK4c7Tju9tDmyPEPbBPAT2YTkdQI1HWtN3bYvhZkIFr98CfVEV65tbgfs74WEcqTzJTkKh
-	vkNmDOoeFTXHUHCg==
-From: "tip-bot2 for Andrea Righi" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/core] sched/numa: Ignore stale task placement state
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>, Andrea Righi <arighi@nvidia.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- Ingo Molnar <mingo@kernel.org>, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261124070011.2498455-2-arighi@nvidia.com>
-References: <20261124070011.2498455-2-arighi@nvidia.com>
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=KbeynZK9
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94a7badcc59so438811985a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:32:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796736758; x=1797341558; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8Urfk3PbV9aHJAHNnK+58QLWTrXc6gr9NXgTI6qq8Bc=;
+        b=KbeynZK9IG8FNufbfP7M/Hv9xqRIQ3WuRql0vp5q3ucZ3GcRkrGwLw6/pwzwBui0kC
+         DyGw75jvEqDhVZiv8Zr4joghpn7Qno+p4EDKaYlOYWaKYX0eIgsjBUaKSXp1eD7Syp/Y
+         vjLHFq3nUsZLo6uP5anb0JXvT/e6dPbUfd4+6gJ1+kAz7/fW6YKuA+waZ+QUhpSzjgbU
+         TSRNumN2mjga4aWj4wu2TdPoIchLj0u7sQG8HlOsrZKjhKCB4YKIhHReXsCPFgl/ADkN
+         ZqiD2/AkF74iHrGUh9+wYJCWley7BRv+8OoJHqmn2MR7m3N1m7o/W68zugvgq1F+A51x
+         Z2Fg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796736758; x=1797341558;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8Urfk3PbV9aHJAHNnK+58QLWTrXc6gr9NXgTI6qq8Bc=;
+        b=mBHJ42+XqgGMCdeX5YcVBt0Y+BPEdOYFK6FqJQZebAARtxX0eqCRbOg4Xp1A5AgnTz
+         tqvDnQPOgNhqVOkvtMJ1EmSmzIpPjs9py3n/hIEhI0A/SoDjbTzamocytxd0JVJCnCFS
+         Ss+hwRl1tszXfE/IvGXrslMVFa1TSufPm9fKlkzYijx2dQbYFzgBMxxV/+8d76gHGn++
+         aa77DpTDuIf8DjL6X9/uyHJqD/pHqMeq3wl37osjknxFLzPi4cewGhedUZKpf+wqIjF2
+         jPRHWJ6X5x0bFIRwaAa4jiiLNcKHiNwliA55+uAiDsRymqO0GthPvFMxcn7ptLsvcR6z
+         RptQ==
+X-Forwarded-Encrypted: i=1; AL+hErEi/CMdBfLez+uHem/i80YmJWcfsRtuddeIUlofEPmuWwIIOQve+vCNjs/o9Fv58MT0pGAF83eq6TQ6Nis=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/C++8xQqLBIMAiPNOg1+E+zeb8IbG/xlb8NRVQZE65HAQlwL6y
+	nlSI39brcbWfRDsTzkxdn86cTpyDk7LYNXxWP83THT+/fb30w/MJZreUofBGPALgjjc=
+X-Gm-Gg: AZFdTZf5LQiYZRwHPtHuGL2ONGCEYl3KYzPJwmBkoJOBcdNB82+azWDGBV59OPVa4NZ
+	85HzUY1E/lEbVPe+8k/1lF7QlSF/8mjRmyORDO6uIf2Bz2Vr8MOXWzNRBOWj1U0RuL/0hi8iU8m
+	FUaLe+7jJIxc/A/g0pD/a1L7Rhi/kgiE3xhSvXCSLEilra5e0LioqQSPm7WYGR18XP968iJ7mYu
+	95O4RCNXo+hMau2ULObxgnAIg7/1QWATHeJVNsNhr78mLmFrAVp9lSGouNi+cr4BMua9xFKuLtk
+	pZQzyWUvPw5aNUfQTAYPsTiWetblTG7ZDToh7LvpGSX8XY1MSRC3TEPtfus66YtzcR2wFKeIzvk
+	V4boT2J5tZdoU30GGS1/bSp2L5ZvF18BHTe8RhdiGWbMeYHBAdOmYXce0OCRD6F/HX49IP31I8b
+	QrIBM1gTaHnL/n4taecnPH4gNFcWOsOfhyHELDwRfBkTqlxVGCrj4giUBRRMztonmSiuJnDiZJO
+	YSaEF8X4pgD/DfZK5OTzT6E0eHE2zc1A14z7lQMASg65qC/MTKsFnpGmzPJs8NRDtGc5D+4DeZ/
+	lmtCwtq0t8TNsxfXkh79aeoPx7PCEWWkY8LUzo8wT2SIAvYyX99+a0c1SQGCl/3KL5x/GKxVEms
+	M1Hv42t1695qqJOjZVxItsmk5xZVt2CU=
+X-Received: by 2002:a05:620a:6606:b0:949:6775:470c with SMTP id af79cd13be357-94a8267e33amr1899478385a.9.1796736757851;
+        Tue, 08 Dec 2026 05:32:37 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f5180a5sm1176045285a.38.2026.12.08.05.32.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:32:37 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xavJ6-00000003PUr-1QBI;
+	Tue, 08 Dec 2026 09:32:36 -0400
+Date: Tue, 8 Dec 2026 09:32:36 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <20261208133236.GU1074888@ziepe.ca>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
+ <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
+ <20261207161507.GP1074888@ziepe.ca>
+ <axfclvint6AYbKTb@FV6GYCPJ69>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,141 +119,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179673675114.2286038.3894239325453584125.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axfclvint6AYbKTb@FV6GYCPJ69>
 
-The following commit has been merged into the sched/core branch of tip:
+On Tue, Dec 08, 2026 at 02:13:03PM +0100, Jiri Pirko wrote:
+> Mon, Dec 07, 2026 at 05:15:07PM +0100, jgg@ziepe.ca wrote:
+> >On Mon, Dec 07, 2026 at 05:02:30PM +0100, Jiri Pirko wrote:
+> >> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+> >> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+> >> >> From: Jiri Pirko <jiri@nvidia.com>
+> >> 
+> >> [..]
+> >> 
+> >> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
+> >> >  name rather than 'ccel').
+> >> 
+> >> I renamed "ccel" format to "tcg-event-log"
+> >
+> >I'm not sure this is fully best, tcg-event-log is a data format
+> >
+> >but ccel/acpi/dtrm are who created the log, and userspace does need to
+> >know that, I think.
+> >
+> >Maybe tcg-event-logs is a new class and the format is the ccel ?
+> 
+> Does not sound good to me to have it as class. It is a format of data.
+> CCEL/DTRM/etc is then kind of a "profile". Describes what is encoded
+> within. I did asked Claude to do a little reasearch in this area, this
+> is the result:
+> 
+> +---------------------+------------------------+-------------------+-----------+
+> | Device              | Object                 | Format            | Profile   |
+> +=====================+========================+===================+===========+
+> | TDX guest           | firmware log, found    | tcg-event-log     | uefi-cc   |
+> |                     | through ACPI CCEL      |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> | Arm CCA realm       | firmware log, found    | tcg-event-log     | uefi-cc   |
+> |                     | through ACPI CCEL      |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> | TPM 2.0, UEFI       | firmware log, from     | tcg-event-log     | pc-client |
+> | machine             | ACPI TPM2 or EFI       |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> | TPM 2.0, Power      | firmware log, from     | tcg-event-log     | pc-client |
+> | guest               | linux,sml-log          |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> | SVSM vTPM, SEV-SNP  | firmware log           | tcg-event-log     | pc-client |
+> | guest               |                        |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> | TPM 1.2             | firmware log, SHA-1    | tcg-event-log-1.2 | pc-client |
+> |                     | only                   |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> | TPM 2.0, after an   | DRTM log, from the TXT | tcg-event-log     | intel-txt |
+> | Intel TXT launch    | heap                   |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> | TPM 2.0, after an   | DRTM log               | tcg-event-log     | arm-drtm  |
+> | Arm dynamic launch  |                        |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> | TPM 2.0, TCG D-RTM  | DRTM log, from the     | tcg-event-log     | tcg-drtm  |
+> | platform            | ACPI DRTM table        |                   |           |
+> +---------------------+------------------------+-------------------+-----------+
+> 
+> In future, there may be more formats to come, like tcg-cel-tlv,
+> tcg-cel-json and others.
+> 
+> Note that one profile may be allicable to multiple formats.
+> 
+> Makes some sense?
 
-Commit-ID:     3bab953996d3612d88379eda5a01d34234747f77
-Gitweb:        https://git.kernel.org/tip/3bab953996d3612d88379eda5a01d342347=
-47f77
-Author:        Andrea Righi <arighi@nvidia.com>
-AuthorDate:    Tue, 24 Nov 2026 07:59:07 +01:00
-Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Tue, 08 Dec 2026 14:23:12 +01:00
+I don't mind a 3rd classification enum, can probably use it elsewhere too
 
-sched/numa: Ignore stale task placement state
-
-NUMA balancing maintains the task placement state, such as
-p->numa_preferred_nid, p->numa_faults and the cache-aware footprint
-derived from them, from the hinting faults recorded by
-task_numa_fault(). None of this state is reset when NUMA balancing is
-disabled at runtime: task_numa_fault() bails out early and the state
-simply stops being updated, so it can become arbitrarily stale. Some of
-its users don't check whether NUMA balancing is enabled at all:
-
- - find_idlest_group() steers the slow wakeup path toward the preferred
-   node when there is spare capacity at the NUMA level;
-
- - the fbq classification in the load balancer, based on
-   rq->nr_numa_running and rq->nr_preferred_running, skips runqueues
-   whose tasks look ideally placed according to their preferred node.
-
-Gate both on the sched_numa_balancing static key, like the other users
-of the placement state. For the fbq classification return the same
-values as the !CONFIG_NUMA_BALANCING stubs, so a disabled NUMA balancing
-behaves as if it was not built in. The static key can change between
-the group and the runqueue classification of the same balancing pass,
-but any combination only makes the "rt > fbq_type" skip less likely, so
-no runqueue can be skipped incorrectly.
-
-Keep updating nr_numa_running and nr_preferred_running at enqueue and
-dequeue regardless: gating the accounting would leave the counters
-unbalanced for tasks enqueued and dequeued on opposite sides of a
-change.
-
-Switching kernel.numa_balancing from 1 or 3 to 2 (memory tiering only)
-has a similar issue. In that mode only the folios promoted from the
-slower tiers feed the placement state, but top-tier PTEs armed before
-the switch can still fault, and task_numa_fault() records them as if
-NUMA_BALANCING_NORMAL was still set, possibly migrating the task.
-Without NUMA_BALANCING_NORMAL, only record the faults that migrated the
-folio: this drops the leftover faults and keeps the promotions.
-
-Suggested-by: K Prateek Nayak <kprateek.nayak@amd.com>
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Link: https://patch.msgid.link/20261124070011.2498455-2-arighi@nvidia.com
----
- kernel/sched/fair.c | 33 +++++++++++++++++++++++++++------
- 1 file changed, 27 insertions(+), 6 deletions(-)
-
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 2318094..547ade1 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -4163,6 +4163,15 @@ void task_numa_fault(int last_cpupid, int mem_node, in=
-t pages, int flags)
- 	     !cpupid_valid(last_cpupid)))
- 		return;
-=20
-+	/*
-+	 * Without NUMA_BALANCING_NORMAL top-tier folios are not armed for
-+	 * hinting faults, the only top-tier faults are the folios just
-+	 * promoted from the slower tiers. Any other one was armed before
-+	 * NUMA_BALANCING_NORMAL was cleared, don't let it drive placement.
-+	 */
-+	if (!(sysctl_numa_balancing_mode & NUMA_BALANCING_NORMAL) && !migrated)
-+		return;
-+
- 	/* Allocate buffer to track faults on a per-node basis */
- 	if (unlikely(!p->numa_faults)) {
- 		int size =3D sizeof(*p->numa_faults) *
-@@ -12541,6 +12550,13 @@ has_spare:
- #ifdef CONFIG_NUMA_BALANCING
- static inline enum fbq_type fbq_classify_group(struct sg_lb_stats *sgs)
- {
-+	/*
-+	 * The preferred nodes behind nr_numa_running and nr_preferred_running
-+	 * are not updated while NUMA balancing is disabled, don't classify on
-+	 * stale values.
-+	 */
-+	if (!static_branch_likely(&sched_numa_balancing))
-+		return all;
- 	if (sgs->sum_h_nr_running > sgs->nr_numa_running)
- 		return regular;
- 	if (sgs->sum_h_nr_running > sgs->nr_preferred_running)
-@@ -12550,6 +12566,8 @@ static inline enum fbq_type fbq_classify_group(struct=
- sg_lb_stats *sgs)
-=20
- static inline enum fbq_type fbq_classify_rq(struct rq *rq)
- {
-+	if (!static_branch_likely(&sched_numa_balancing))
-+		return regular;
- 	if (rq->nr_running > rq->nr_numa_running)
- 		return regular;
- 	if (rq->nr_running > rq->nr_preferred_running)
-@@ -12851,17 +12869,20 @@ sched_balance_find_dst_group(struct sched_domain *s=
-d, struct task_struct *p, int
- 		if (sd->flags & SD_NUMA) {
- 			int imb_numa_nr =3D sd->imb_numa_nr;
- #ifdef CONFIG_NUMA_BALANCING
--			int idlest_cpu;
- 			/*
- 			 * If there is spare capacity at NUMA, try to select
- 			 * the preferred node
- 			 */
--			if (cpu_to_node(this_cpu) =3D=3D p->numa_preferred_nid)
--				return NULL;
-+			if (static_branch_likely(&sched_numa_balancing)) {
-+				int idlest_cpu;
-+
-+				if (cpu_to_node(this_cpu) =3D=3D p->numa_preferred_nid)
-+					return NULL;
-=20
--			idlest_cpu =3D cpumask_first(sched_group_span(idlest));
--			if (cpu_to_node(idlest_cpu) =3D=3D p->numa_preferred_nid)
--				return idlest;
-+				idlest_cpu =3D cpumask_first(sched_group_span(idlest));
-+				if (cpu_to_node(idlest_cpu) =3D=3D p->numa_preferred_nid)
-+					return idlest;
-+			}
- #endif /* CONFIG_NUMA_BALANCING */
- 			/*
- 			 * Otherwise, keep the task close to the wakeup source
+Jason
