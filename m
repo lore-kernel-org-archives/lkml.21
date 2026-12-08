@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796698409;
-	b=n3K4QrkiQDzkvJy9o5CMOfZ9QjcdqWs3ybkc+sbzdF+tdC4JEfSxHAbAPalu4okUhTZp
-	 52BurGBqLRk/EEmgzafKl9pm/eCMtq4Tk0pnaST2D0NwB6Zxn9jCGjSz13wmkGDXLMJ34
-	 ig5ZH28NQb9loy6Hgix5IR53bl1ITDkJIwMAEnCl8t8f3MnnRCzM5iWrK9lVYkVvGShpo
-	 og0mrmIN2AGiu2QrZGxXa2r6rrLx6qwTM7fucdqgfBb55IPw2lyhV0ZYfrz4PxZSILBV/
-	 T0uEaEQBFF6s2tClT2gva/E4BZ6BtKmv/Y/hK54hAEHrHA7lxRWT4KEnM2ImAYhXrhA==
+	t=1796698447;
+	b=ezDlcjAqYygJ8d54ReoaKZf5Oe2rkoBc8pLaybOFWs/+8CgnWLZgNV4qjAkf3NpRr2gf
+	 QICHXe6ZTGF7Dm0PobNkbQZRLJOkXlKrlsSaeGnJ5krWtI6/KqoEDtEwia33bQQeUpuY3
+	 zIDRc6zkRP4NyRsKr6wWSuAU9/5kpyUnZ2lCVD6nDH/9+PmLDFrg8mO93rxfM/PJfHJf/
+	 UUkg2kCmcUheAPTSEa2EVe99j8MP/4dOdr6WHlCyQu8jG2r/TJ4+Ss4XACi6FcIfY8i7h
+	 T3K9Mv5OWjQVoNF1weXhMS7AR42yo7sHlQ6zxu9izT5ybu4aQ+lsxyRLmtzrULxbRbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698447;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PxfXmLJ7qGMfv7RpzfzC19Q8U7asBL/zxasb1X+XUGk=;
-	b=K67Wk2ITyWhLscpVOJGIo1/ZzCC5F9PJsJ8AqNJqwHiyYx1xEkd6J4grlmxsh0rNTmes
-	 6t+sEiyzhhKee6TfW0JM2fLvAivtWfaFbFliykPtTbEpiUtrgvlXdapM5vUmBTL3R+MrG
-	 YnN+ZxrznPCdBE3NuzdjE5LupLl/2KVJBmcrbalV9eBBb+y9HiiHxGEVUuuMzvNMxA2in
-	 bhai4b7VaLd6NN4J9zKOchYC8V+MYgYQKFMgByEaM7NxlYGqLWDzXiZ4989nZEgilIhEp
-	 js4QUboUs1Qf9gftVpLSYXBC++3zEveOCDnacU1UhU8HbXPBkRMv6iIc1Srd6gdBI2g==
+	bh=kvjjFTC/UaSBLDbQ0DhINOtbiLosTvKuoeGea3N+ilI=;
+	b=2TVPeJNi+zELri/YPnf0MSFai8Kc+VvwhkXYjTwn6H2t3lqC8GuuKMdpVu6oTxr40+jr
+	 K1/JUI6IZ7T0NoqEymzRBYBfLBv/MM3ddJ1zfZ+o6zDiX75231vlx2rU29N854hj4StGZ
+	 ciERUWtWBtS0a4epNg4lz8kt5PLMDLgz4FJ0uUwFgfPCxFXxoL5QRw/qFzSXIZVRjDr0y
+	 zJ/P+m5MYOjXN5K9qeqdmztHymXNZJ/TTJGnPw6wBmCOyrW0mYomtx+cAE6ZT0Yv7iZkX
+	 saG6fnrb2NEZjr4bI5BWyDP01M26TXqCYRtnL+Pgn/2rxdFtio/zkWwUjeNZ6ghKxXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUyzuxXv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7x1Rz+d;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7437606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7437606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2291D606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2291D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUyzuxXv
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso3101425e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:53:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796698407; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7x1Rz+d
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb5e3cbf45so3486975e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:54:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796698445; cv=none;
         d=google.com; s=arc-20260327;
-        b=rhpP7wNVr6v58A0SQaz4oGfmew1gn27zxO3o2E6jhhl8LF+91r74z11ECvlNGXV2A5
-         1Rkx+fiX2ytuPKJ2E/seAt2PVrabTxZu+g+X6dd8DL//hYwP74dmZhMOCQYIyMU3ZXfg
-         X59RlUR1Ypx8qugXKOGk+Zrmuq+qUmD4BCwRLD2ueckiUbUecmzE3uWJDzrwQ7Hh2W/z
-         TafQPVKStQI1QXAOudvsoXufsVvDIuxB1McmvKThf6jHN3yHqFALnTQe3Mnh0E68QhWF
-         AvhHK2Lr5JHi0ZxnUvdFDMcc90DtgFY5/cwREApe7QmYiO9xwNn0gz4EJz/FB2U17St9
-         4BNA==
+        b=HetSLboKWTBv6CFEB9one7N3B1h5Roq8h2bYHobB/wvGRZMfKiupA2/oFnKLrUNiW7
+         kiWbYTlM11mV+09jEB56Jy0ejzEPmDZt5RQ0lXsJoMtUsj91KWVkl38DyJOqqfkS/Y4w
+         ghf63tnU95OnY8XTOJhNjQ9WKpQFCHI0bibzKi59tgJyHbXdpXyR4WqPwcwhi/fgUFIn
+         PFn6fGa8EtIBn5MidW8sIIqSEd1XukQEOHQ2cHDPX9BddkYkAkcHmcB9h6Ixu9R2wCmf
+         m78viOAhL9Sgnxk8StZLFZ6BSpb4FmYyL/8PrRydcOUe3JTVOUZ7hsWC2Z0SWOtc394p
+         zWaA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=PxfXmLJ7qGMfv7RpzfzC19Q8U7asBL/zxasb1X+XUGk=;
-        fh=gJ7O/nUz2VHsnbDLz7lZ5BIIpfc3aDpDuCz49saKl9I=;
-        b=Z2wBifEsM7IbwfIQzlW+FGEHkDltNYVi8LAFHR6IgCxU5cE1FAkh4W5A0lOzu7QjZV
-         gzJfoQk8A2DNACkAr/cjF1jwItoThT+DAiN7SAsuphZqj+zmp7ssxVxXGRdJ6fYTpukL
-         ehegKGtA7BKaPteTP1+l+5ULenwdkHpXc/+ZYQaAACAKHDHxa3eRhojjUsVrWRf/zc07
-         7gmD2VZF2jdSL7dq9E5tCzTM44d9/3Bz/GhJmaMn8+7MH7H1ENqX6PlRrPLvrY8C6KPR
-         BMHZ/OOxJQneiEz9I8COHkIFfIOZERquhVJoGWsaj9ASSl4eewgyfqMEpOVyOmoMzYnt
-         Hr0w==;
+        bh=kvjjFTC/UaSBLDbQ0DhINOtbiLosTvKuoeGea3N+ilI=;
+        fh=gSehDquuTUDT1Kj6CNh0k3Uig1Uu8LT89aVWXndvPa8=;
+        b=Hf4B9PNgstBODptXc7PGpw8pyU1QhOL6nU0cLx7VDTVN6QrMFmMS1lTAkWR6Veadr8
+         ZCRoRGIAaloR4R/pHKyA3VNzJFz+pC80ibTaBZLuUno7NIN+JtNJxcU/ga8zvEt0B1go
+         U0uuuLULHLX7DihCYgf7ERPeSaNuSDVGKp6gIwVvesc09Qji2u2gmYc/S81ZVE8fzYA2
+         zdVXwlHM2reXaOTiAyxiXDTBtKBsn1NvzeMSaJbTpXJz/e1uNtFjczeCpxVX6VPS16M9
+         pBxVDTqlgsEB5WAFkLRUyML0Ab/tool9VaOUB3BjXCPd+3J6x7GbxML665nJavwzTRFj
+         rJ9w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796698407; x=1797303207; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796698445; x=1797303245; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PxfXmLJ7qGMfv7RpzfzC19Q8U7asBL/zxasb1X+XUGk=;
-        b=WUyzuxXvQvGowOdjGw4/2bGW1BlmWDM9jQ7CiZaMy4LKLjL5t36n2tn93xfYLjG2dV
-         hXVoBlrzNyL2N5bKr+5Xo4ORtvdHQBZE+zcMvta0o0kILvc4kex4bciztnEW1kglNO7j
-         XDyilBCKVat2P1jud+VvAW93SBtmRVt7wGHDjPjXEyjxRgnSzeljEaqGG4pOyrPY032s
-         pNYdsmKxpAOGq5D8Yzkc/jdgUQEHqcmUw1u4GfSR3o0gGboyaKcEX0xi9bNTCUJKggij
-         pSozL5EsYCfhK19a2h6aqR6lJOCA87YtBtrlrABOBieplvAdIe8NBhqNJjoosuHRiMfD
-         VAeg==
+        bh=kvjjFTC/UaSBLDbQ0DhINOtbiLosTvKuoeGea3N+ilI=;
+        b=M7x1Rz+d+AaHKjYtztc6cbec414I45fVx/1oP0ayB0io3VBbLifDvXLtHkk1HjCdR4
+         g0DWPOmulZhCjs2EbAVv5qzrqTziqPys/DKBO73t9+T3HXprQvuyT8qDPeF+SCv3cPr8
+         rwiS+VxhS17uGWqzO7U/xTGpxh67OzhjNCypk49whxhqWxN1Qs6IfJi1qNZefSoLAG58
+         8B3g2dA2DX0u5L3J0zpm9s+2zJGWSCEt9LBfTwKaCbn2OpuaOsW5JOx8uGWptXbomcVI
+         Xb+SDtm8JeJ4TBOwIL1W+QLOIEFm8bxZFBZBVfkKGDKMrzj9B0ogP1jgjAss2J3SGfwQ
+         IHDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796698407; x=1797303207;
+        d=1e100.net; s=20260707; t=1796698445; x=1797303245;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PxfXmLJ7qGMfv7RpzfzC19Q8U7asBL/zxasb1X+XUGk=;
-        b=oXwBjLO2ON0By59V29lQ/T7U43HpRFrxx2Rioe2UDGaDnTWhcKjZVmrh+AJibneQRT
-         2zHpbYOAu2/n3BWmHinVyBUFTGEgSZVRqUlGhQ12yqkWquhDd2yYIVYkbZXiodS5MGGt
-         13vrRxAtTTknrzVfNz45aQwiOcmE3+t1ELeHJbFVxa29wZhUXXW8qctAlqXMX/qhlTtn
-         FVh/e1G9gqunYOEVarJpFhazb964+jHvoeFN0iVPjWAyJ+POpPzxWn6GS2GJGmkgcIgS
-         FD1h/39CQmuz0XWnmwP83rhFrsg3Hd+tlkKwCAvSOQ2LHc34aFdvQLxPWzcDY+ydoe3M
-         giOA==
-X-Forwarded-Encrypted: i=1; AL+hErHWWil3u3DX8sFM6QvApmnDCnDoQKh1Dnq9c5AgTx9RDhshFJB5797hXZUE4QlICZFCtr/5UvenLjzn1vw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QJQ/GSb+uhZd64+YeC8gLMWcIiQ6R6unD8LFLDiNY+AyhZ7rZ
-	gcXeYKvDrJJpiXZYFkZeWndDfPHKwOp6LbomKHd/ansU0XYbeavoDW3Jwno76XGOxlIA62/QQPo
-	t8zwjeWLT89OhS5ZFutkzN8qkKi6JHjk=
-X-Gm-Gg: AZFdTZdpColI/UayLT1KEY11OWhQk7fCvbHNZF2VYE+j4QlzCytyE2oFfbUawV6I48i
-	dx2mmvU/MmtIzNXcD8C8n1QnXmDUjpAvJDQ345Q2DoNIfdCRIb9sFusVSo8NWV1QU/GKXZrPqnh
-	A1XqaE1hMOC9KUarCGoYwugPXD45eSVQUrKCb7mWgd8KJwzuDkpWkp2P6/zGEbPeZc+2GovaA0C
-	i3V2alwU6YOhyGNB937M/7+UY25fnouOa8VXHtrvM/U1hw5zsWhusGZ8oiiVlGy2bz9FsABtGwO
-	C9cFl20NDLBoXx2F97D74UBIrg5Bn1dErFDUT5UZ20ErEKMq9Ci6BEGXBUu/QFvSxE0Q/02j0eo
-	APaAPmV/GTOCYk/Lvun62oTEWwUZhMz2lGxAjxg==
-X-Received: by 2002:a05:600c:6c05:b0:4bb:b39d:d447 with SMTP id
- 5b1f17b1804b1-4bbf10a4ec3mr130134915e9.1.1796698406983; Mon, 07 Dec 2026
- 18:53:26 -0800 (PST)
+        bh=kvjjFTC/UaSBLDbQ0DhINOtbiLosTvKuoeGea3N+ilI=;
+        b=JoUVeTIk+r4sxa2ExfCEgzz4ReZo3ugD75J3SGB7Mb/JiTzZKX58eDMzOwYioCiLbo
+         oEt8o1ZJHaMQ5+dKAqkfOuC5M5HGFv5aw9A9g71CvpjJXTv+y4N19VExkAgCdYAnpyWj
+         eLiYXZ3xL5CsLOsaFSzbrcVCQfBS15ZTImEzKpjkTe37baFE0uIcVpWAT1ccblb4DkFV
+         /dTTy6ebW/Irhh0zryo6iN9gQ0uvGDUeyDshGi/9+dbTT4iUL+V8mFw2H8kwB9Lr7k8Z
+         Dm+ya7V0Y7ad8TwuxCQazi/sUMjGAb7tiLJosdQNAqYd7TDYC5PIYjgPF6SV5MujtsL1
+         7jTw==
+X-Forwarded-Encrypted: i=1; AL+hErEKm21xAEGpIdRDh1aUWTMWiUE30cNK+6/av+a/uLVHIJ714Z014iBZO/EhARKlonau3iX8zLXeYfBAoyE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxvvOqgipe+cPTkcSYAW2yNk9NdLd/rac8P8xBL6gDQjnby1NJ
+	ezqCVneR1Zf9g6Nv9kFAZBg2U/rskQDhzahqpn60vnjIdjbATBi8m6wzElpMV9wlQhGixQDyWfp
+	9mYWnjhpgWwF0o1aITndgFmteIUjzQOA=
+X-Gm-Gg: AZFdTZeARfNfog5dG1f5MO1ajwyRW2avX3h/INcCKKOtfNFdaTqcyCG0i5tgBthCAhu
+	C9qTwHc+1nu57bM5oDyWZBf28roZ5Xx4Pxo91cPwueCLaegr8cmYvj/iJf69QbOrz0zclaQozjh
+	QWpimfVTIQ186WALlUan/iMCE+Ihr/9FS/RmhbpcGyEnUGLY5hDxnLXrpjkoDSJJL5gPlX3acDl
+	0scMePcH0K8JB8EgIj9Cm9qtefTNJZI33XuADwEnnt+I7u382PatWc6uJNPjeHlmQrMIKFFM2za
+	rewxLCgr3x2casH70Ec0XXqBImRvSzhNgH2dYe0d9YA3Vbdt+gGKL7FfLbakUMqSzNHqOJ5iEsN
+	WYlBetTFNF6w3lrfTRKXLL/6x0NZRnWy+ep7rrP0=
+X-Received: by 2002:a05:6000:18a3:b0:4dd:a1ee:20a with SMTP id
+ ffacd0b85a97d-4dda1ee026cmr2769291f8f.0.1796698445358; Mon, 07 Dec 2026
+ 18:54:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,13 +104,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207111801.3397360-6-chao@kernel.org>
-In-Reply-To: <20261207111801.3397360-6-chao@kernel.org>
+References: <20261207111801.3397360-6-chao@kernel.org> <20261207111801.3397360-7-chao@kernel.org>
+In-Reply-To: <20261207111801.3397360-7-chao@kernel.org>
 From: Zhiguo Niu <niuzhiguo84@gmail.com>
-Date: Tue, 8 Dec 2026 10:52:50 +0800
-X-Gm-Features: Aa3M54oKQYphvEGSGNruoJrERznYBiHamTylMlaHuXqiNhLwmrmmb4QF9T0sarE
-Message-ID: <CAHJ8P3+Wqc8YRQuuk=mKePg=kqWLSMR32n9XvfpKSOxh+TsouQ@mail.gmail.com>
-Subject: Re: [f2fs-dev] [PATCH 1/5] f2fs: fix to zero post-EOF data on disk in zero_range
+Date: Tue, 8 Dec 2026 10:53:27 +0800
+X-Gm-Features: Aa3M54qHVxpY6u78zCGASBYUoxQZBj72Li2WyD9BwxMUw4CE2AiaLVmR5A65Kxg
+Message-ID: <CAHJ8P3+qi0X_sY1aQk=RPMo8dmUZUs1BKX1J4_ZyF2hKX1Pr2w@mail.gmail.com>
+Subject: Re: [f2fs-dev] [PATCH 2/5] f2fs: fix to zero post-EOF data on disk in move_range
 To: Chao Yu <chao@kernel.org>
 Cc: jaegeuk@kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
 	linux-f2fs-devel@lists.sourceforge.net
@@ -123,64 +123,60 @@ Chao Yu via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>
 >
 > From: Chao Yu <chao@kernel.org>
 >
-> Commit fda0c0dcefc2 ("f2fs: do f2fs_zero_post_eof_page for all the time")
-> zeros and writes back post-EOF data of the last page when extending i_siz=
-e
-> via truncate, fallocate and write, however, f2fs_zero_range() w/o
-> FALLOC_FL_KEEP_SIZE still calls f2fs_zero_post_eof_page() w/
-> writeback=3Dfalse, so it only zeros cached page, then it zeros
-> [offset, offset + len) and extends i_size, but [i_size, offset) in the
-> last block was never zeroed on disk.
+> f2fs_move_file_range() may extend dst's i_size, but it calls
+> f2fs_zero_post_eof_page() w/ writeback=3Dfalse, so post-EOF data in dst's
+> last block is zeroed only in page cache. If the block isn't cached, e.g.
+> after a power cut, stale data on disk is exposed:
 >
-> So stale data in the last block can be exposed after i_size is extended,
-> e.g.:
+> 1. write 4096 bytes of 0x5a to dst; fsync
+> 2. truncate dst to 4080        // [4080, 4096) zeroed only in page cache
+> 3. checkpoint; power cut before data writeback
+> 4. after recovery, F2FS_IOC_MOVE_RANGE from src to dst [4096, 8192)
+> 5. [4080, 4096) of dst reads 0x5a
 >
-> 1. write 4096 bytes to file w/ 0x5a; fsync
-> 2. truncate to 4080 -> tail of the last page is zeroed only in pagecache
-> 3. checkpoint (i_size=3D4080 persisted); power cut before data writeback
-> 4. after POR: fallocate -z 4096 4096, or fallocate -z 4088 4096
-> 5. [4080,4096) or [4080,4088) exposes old data
+> The same happens when moving to dst [0, 8192) from a src w/ a hole in
+> [0, 4096): the hole is skipped, so dst's last block is kept.
 >
-> Let's call f2fs_zero_post_eof_page() w/ writeback=3Dtrue in
-> f2fs_zero_range() if i_size will be extended to fix this issue.
+> Let's call f2fs_zero_post_eof_page() w/ writeback=3Dtrue to zero it on
+> disk. invalidate_lock is held, so neither page fault nor readahead can
+> bring stale data back before blocks are exchanged.
 >
-> Note that even if truncation zeroes post-EOF data on disk when shrinking
-> i_size, stale post-EOF data may still exist on disk, e.g. it was left by
-> an old kernel, so it still needs to be zeroed when extending i_size.
+> Stale post-EOF data may also be left on disk by an old kernel, so it
+> needs to be zeroed when extending i_size anyway.
 >
 > Cc: stable@vger.kernel.org
-> Fixes: 5eced87b7d19 ("f2fs: fix to zero post-EOF data when extending file=
- size")
+> Fixes: 4dd6f977fc77 ("f2fs: support an ioctl to move a range of data bloc=
+ks")
 > Signed-off-by: Chao Yu <chao@kernel.org>
 
 Reviewed-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
 thanks!
 > ---
->  fs/f2fs/file.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
+>  fs/f2fs/file.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 >
 > diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-> index fcf326e3d19b..cfd5ffbfc324 100644
+> index cfd5ffbfc324..b15b556f4a40 100644
 > --- a/fs/f2fs/file.c
 > +++ b/fs/f2fs/file.c
-> @@ -1971,7 +1971,13 @@ static int f2fs_zero_range(struct inode *inode, lo=
-ff_t offset, loff_t len,
->         if (ret)
->                 return ret;
+> @@ -3618,10 +3618,11 @@ static int f2fs_move_file_range(struct file *file=
+_in, loff_t pos_in,
+>         filemap_invalidate_lock_two(src->i_mapping, dst->i_mapping);
 >
-> -       ret =3D f2fs_zero_post_eof_page(inode, offset + len, true, false)=
-;
-> +       /*
-> +        * If i_size will be extended, zero post-EOF data in the last pag=
-e
-> +        * and write it back, so that stale data in range of [i_size, off=
-set)
-> +        * won't be exposed after i_size is extended.
-> +        */
-> +       ret =3D f2fs_zero_post_eof_page(inode, offset + len, true,
-> +                                     !(mode & FALLOC_FL_KEEP_SIZE));
+>         /*
+> -        * Zero the cached data past the old EOF of dst, such as mmap sto=
+res
+> -        * past EOF, before the move extends dst over it.
+> +        * Zero post-EOF data in dst's last block and write it back, so t=
+hat
+> +        * stale data on disk won't be exposed once dst is extended, even=
+ if
+> +        * src has a hole there and dst's block is kept.
+>          */
+> -       ret =3D f2fs_zero_post_eof_page(dst, dst_end, false, false);
+> +       ret =3D f2fs_zero_post_eof_page(dst, dst_end, false, true);
 >         if (ret)
->                 return ret;
+>                 goto out_inval;
 >
 > --
 > 2.49.0
