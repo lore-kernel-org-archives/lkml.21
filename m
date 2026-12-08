@@ -1,60 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731056;
-	b=b1HXQNotQFcFXkSIqHz1jH7io5m2toypvKIJP0x9wN7LDb0DOxTZxizFuJI8ym+2AfZv
-	 QdLuj/LG2qUJZGUe2RXF7eIY3211mOqBcKiCoZPhtqvm1cmxKR06fMGeTqGcJYHiS17Yf
-	 18w5G56s24ZzlQIy+iBI6M4tA220gTRxdgKYBwhrSEv0U/d1yammeq2UoQRSeDzpis3yj
-	 G2z/K5duzD32do6jeWyfUWr8ksa1142PQPuhsF/3B60jLj6RpThAdWus4nB66F/J/p1yz
-	 p2gDItFA66Pe2qFof7kHsHNfA7AAY0HQGbi7HP2Uu2BpDUI8kDalj2Kg3k/ZsiDvk9w==
+	t=1796731071;
+	b=A+Bt0qr6pB+KNc5+V/bqvqitbFuoAjJxVhx9HykDAxQCR2CqdM4IgRTlJ6+fJ3kPqNKX
+	 WgQL2zli2IZ/6F8P6s65A/IryrbJy0vBGr0nOYNEudYs5nDsIP1RpPv/YvM0W0ic7fZKf
+	 E5g0ByN9K2c2U7hGZWUwEva1Kgoq+hEmk/XipzIjj5umOkGagLpM1t2TI6WTgAIqLl+d7
+	 VcyEgBJQUSvU4Zi9fbXR6OmIkrv43De8hUSESgLsUnErb2V9iRNVWnZO6HpkFbSnHbcbo
+	 UiilsAhGzuhG6lzSz/rpDDOomByDvvtYFeukR6RUbjnXBg2Zl+v+7LCGsQNl9UNWa5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731056;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zuAo+1w7ajN4Q4GLkt3qk8lAvRDCZRik+5htADtL8ZE=;
-	b=gVQCEyXzqcDmbg7ezLnbQHSHVfgmbbqJNqrqtWFb5fWyLygyp0U/2ZABNcgs/iGVi65Q
-	 TZuBFp5GMbk7PYdGj3EfcNVJACTIZ3/5IfVsJHuZ4+jGY5rfcjYy9eug3lfMlwwdwHs1z
-	 ZleeMjHAGm+P5pHJZBXlw6Wjq9DA8t8y5z+B/oNo872tey3QD8bPenWPmWj47Cx1KDdJ6
-	 VTJs3HCECKKOWcEB4zsLMH4hKe0m19W43tFzdZlFWFr/SBlvx0Q1n0CHEZR92MKtDjDhp
-	 eIaARu2HafpsL8XyFP7bUhLTAA532Ve+IcNtMWK7wioafgbyjm0YrAibUlLjKumizTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731071;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=DiYsj+Yz4MLYuFwo3HNfgF70HYB6QThXufIXx0SecP4=;
+	b=YpJANVrwPDATd89QVXSjVTvd6F1SEzWSb+9yTYObV0Qi4+xr3OHWHKj13UNHMVFTGYjs
+	 O7YzHS4jrodvrLnADnMpvs9JfHUwVLQt00T66u+xH60+JS4ELWsNvz6RHufWxRZ1xGJO4
+	 lz2KzhkAh7HMLBBmM9cUZMLYS+P8mIcW62cYiaXMLLSeJp5TxkYqGLbgIDtl6cxvGFq9O
+	 oD5x+PP836SEpmDTSTgRWSOV8cq+NFOlQijtMxhGFhi+12ZWWdwKEDBQkLtEo3ZoHsWEg
+	 2oDpqDJ1G1Ko9vLTity6qT9MsFTHiB3YeGUjzqWHpOUGDnv1N0/t+kTPDfahVd65oDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cw9Vq0jO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=JRm3JMzA;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2DD606A32F;
-	Tue,  8 Dec 2026 11:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A60606A698;
+	Tue,  8 Dec 2026 11:57:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A60606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cw9Vq0jO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAABB1F00A11;
-	Tue,  8 Dec 2026 11:57:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731056;
-	bh=zuAo+1w7ajN4Q4GLkt3qk8lAvRDCZRik+5htADtL8ZE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cw9Vq0jOwZ5jt40cdRgb4sWYhtP3b/xVvQf/7SXxeg5MZctbFDHJGQQi3jbZpbwRu
-	 Iq5lXKZ4E1zqECE3r6rDJ3z5hqo3pJ26irpxjjgp+f/lpISXf0Ss2mRYokUkHVSLPB
-	 8GOBmQT06PyhNbB229iQgYmBMWyOZ3W0rDRjVbI+Y+fBzOjpWVc5lqDD+kwvUUXrqW
-	 GPmJip6wLoHr7GJjwUDxf92hVgrP0rvs7hh8UvHvHFXfXyUggPBApUdRJSTpAsAW/8
-	 GPlucDh2HU/BjS6Ab+ldVOIM9CVV7SAahI7snQHiPnnoRSZ51yB8T560X1hcRglhQn
-	 rlaFkk5tsWBPA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	"Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
-	Hans de Goede <hansg@kernel.org>,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>
-Subject: [PATCH v2 7/8] Bluetooth: hci_bcm: Avoid dereferencing freed device in bcm_device_exists()
-Date: Tue,  8 Dec 2026 11:55:58 +0000
-Message-ID: <20261208115641.3436920-8-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
-References: <20261208115641.3436920-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=JRm3JMzA
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jkHXY6P75z8XrrZ;
+	Tue, 08 Dec 2026 19:57:49 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796731069;
+	bh=gly5+MWi2XMvPt2+PDkjtYZbnjPdb3p7W51CcyYKgKo=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=JRm3JMzA9zu1HeTCNO4i/eEnW0xRa5zP7fqJnQGhVPVok+1+VWEp8vvUusRIN11ag
+	 iOD12aouDcql+2gLzYZSMkUyPe1XtYTvqi+LV/TAWpLnrsYZLhNb7P3+WmzEqHyp+d
+	 MpgxvjtFkvoITrsXY1NXLAs5U0S9RVG82Kj7ka1srLj89V3MHGDBR48V2KfZEzbILA
+	 RKInCopU/JWtU9MR2lCWAhFxQCfoC0wB2KRM865IZmH6KVqzgv2iptwShZi9KfYGMi
+	 /1srNAvOJvBby9xZ4Ys3MvTapgWRrIbTOqHEi2iV5Th9pN7pmiPUPAtlYltBYkgeDv
+	 +MvSCjqtzkmgg==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6B8BvhLM038467;
+	Tue, 8 Dec 2026 19:57:43 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 8 Dec 2026 19:57:46 +0800 (CST)
+X-Zmail-TransId: 2af96b17f0baaca-328a9
+X-Mailer: Zmail v1.0
+Message-ID: <20261208195746503ELuv9mAP0O4BIZSHwMmVi@zte.com.cn>
+In-Reply-To: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn>
+References: 20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn
+Date: Tue, 8 Dec 2026 19:57:46 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,116 +72,100 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <dsterba@suse.com>, <linux-btrfs@vger.kernel.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, <neelx@suse.com>
+Subject: =?UTF-8?B?W1BBVENIIDQvNF0gYnRyZnM6IHJldHVybiBzdWNjZXNzIHdoZW4gdGhlIHdhaXRlZCBzdWJ2b2x1bWUgaXMgZ29uZQ==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6B8BvhLM038467
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Tue, 08 Dec 2026 19:57:49 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B17F0BD.001/4jkHXY6P75z8XrrZ
 
-bcm_device_exists() is used to verify whether a cached bcm_device
-pointer is still present on bcm_device_list after platform or ACPI
-unbinding.  However, with CONFIG_PM enabled, it dereferences device->hu
-before scanning the list, causing a use-after-free whenever the
-underlying bcm_device has already been removed and freed.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Pass the live struct hci_uart pointer into bcm_device_exists() and check
-hu->serdev directly without dereferencing the untrusted device pointer.
+BTRFS_IOC_SUBVOL_SYNC_WAIT with BTRFS_SUBVOL_SYNC_WAIT_FOR_ONE is meant
+to block until the cleaner drops the deleted subvolume and then report
+success, with the waited subvolume id copied back to user space.  The
+branch that does that checks `wait_for_deletion && refs == -1`, which
+can never be true: `refs` is initialized to -1 and only set when the
+root is found in fs_roots_radix, and the `!root` case returns -ENOENT
+before the check is reached.  When the root is found, `refs` holds the
+value from btrfs_root_refs() and a subvolume queued for cleaning has
+refs == 0, never -1.
 
-Fixes: 8a92056837fd ("Bluetooth: hci_bcm: Add (runtime)pm support to the serdev driver")
-Closes: https://sashiko.dev/#/bug/linux-047cc845-677e-473e-b1b6-9fc628888239
-Cc: stable@vger.kernel.org
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+As a result the ioctl returns -ENOENT after the cleaner is done, which
+is indistinguishable from a subvolume id that never existed.  This
+breaks the main use case of the ioctl: backup applications delete a
+subvolume, wait for the cleaning to finish and check the freed space;
+they get an error instead of success and cannot tell a completed wait
+from an invalid id.
+
+Return success when the waited subvolume is gone, and keep returning
+-ENOENT for an id that does not exist when no wait was started.
+
+Fixes: 6c83d153ed86 ("btrfs: add new ioctl to wait for cleaned subvolumes")
+Cc: stable@vger.kernel.org # 6.13+
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
+Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=-1) with a 2 GiB btrfs
+image created by mkfs.btrfs 5.4.1, using a static init as PID 1 that
+creates a subvolume, fills it with 8000 small files so that the cleaner
+has work to do, deletes the subvolume and immediately calls
+BTRFS_IOC_SUBVOL_SYNC_WAIT with BTRFS_SUBVOL_SYNC_WAIT_FOR_ONE:
 
-v1 => v2:
- - Collect Reviewed-by tag from Hans de Goede
+  base:  waited 32.7 s for the cleaner, then ret=-1 errno=ENOENT
+  fixed: waited 31.7 s for the cleaner, then ret=0
 
- drivers/bluetooth/hci_bcm.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+The elapsed time is spent inside the ioctl (1 s poll interval), so both
+runs did reach the waited-then-gone path; the subvolume id and the payload
+were identical in both runs, each run used a fresh image created the same
+way.
 
-diff --git a/drivers/bluetooth/hci_bcm.c b/drivers/bluetooth/hci_bcm.c
-index 161bcb435476..39525ecff09f 100644
---- a/drivers/bluetooth/hci_bcm.c
-+++ b/drivers/bluetooth/hci_bcm.c
-@@ -226,13 +226,16 @@ static int bcm_set_baudrate(struct hci_uart *hu, unsigned int speed)
- }
+ fs/btrfs/ioctl.c | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index 570f794..8f2a32d 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -5177,20 +5177,23 @@ static int btrfs_ioctl_subvol_sync(struct btrfs_fs_info *fs_info, void __user *a
+ 		up_read(&fs_info->subvol_sem);
  
- /* bcm_device_exists should be protected by bcm_device_lock */
--static bool bcm_device_exists(struct bcm_device *device)
-+static bool bcm_device_exists(struct hci_uart *hu, struct bcm_device *device)
- {
- 	struct list_head *p;
- 
-+	if (!device)
-+		return false;
-+
- #ifdef CONFIG_PM
- 	/* Devices using serdev always exist */
--	if (device && device->hu && device->hu->serdev)
-+	if (hu && hu->serdev)
- 		return true;
- #endif
- 
-@@ -331,13 +334,14 @@ static irqreturn_t bcm_host_wake(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
--static int bcm_request_irq(struct bcm_data *bcm)
-+static int bcm_request_irq(struct hci_uart *hu)
- {
-+	struct bcm_data *bcm = hu->priv;
- 	struct bcm_device *bdev = bcm->dev;
- 	int err;
- 
- 	mutex_lock(&bcm_device_lock);
--	if (!bcm_device_exists(bdev)) {
-+	if (!bcm_device_exists(hu, bdev)) {
- 		err = -ENODEV;
- 		goto unlock;
- 	}
-@@ -410,7 +414,7 @@ static int bcm_setup_sleep(struct hci_uart *hu)
- 	return 0;
- }
- #else
--static inline int bcm_request_irq(struct bcm_data *bcm) { return 0; }
-+static inline int bcm_request_irq(struct hci_uart *hu) { return 0; }
- static inline int bcm_setup_sleep(struct hci_uart *hu) { return 0; }
- #endif
- 
-@@ -536,7 +540,7 @@ static int bcm_close(struct hci_uart *hu)
- 
- 	if (hu->serdev) {
- 		bdev = serdev_device_get_drvdata(hu->serdev);
--	} else if (bcm_device_exists(bcm->dev)) {
-+	} else if (bcm_device_exists(hu, bcm->dev)) {
- 		bdev = bcm->dev;
- #ifdef CONFIG_PM
- 		bdev->hu = NULL;
-@@ -654,7 +658,7 @@ static int bcm_setup(struct hci_uart *hu)
- 	if (hci_test_quirk(hu->hdev, HCI_QUIRK_INVALID_BDADDR))
- 		hci_set_quirk(hu->hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
- 
--	if (!bcm_request_irq(bcm))
-+	if (!bcm_request_irq(hu))
- 		err = bcm_setup_sleep(hu);
- 
- 	return err;
-@@ -716,7 +720,7 @@ static int bcm_recv(struct hci_uart *hu, const void *data, int count)
- 	} else if (!bcm->rx_skb) {
- 		/* Delay auto-suspend when receiving completed packet */
- 		mutex_lock(&bcm_device_lock);
--		if (bcm->dev && bcm_device_exists(bcm->dev)) {
-+		if (bcm_device_exists(hu, bcm->dev)) {
- 			pm_runtime_get(bcm->dev->dev);
- 			pm_runtime_put_autosuspend(bcm->dev->dev);
+ 		/* Subvolume does not exist. */
+-		if (!root)
+-			return -ENOENT;
+-
+-		/* Subvolume not deleted at all. */
+-		if (refs > 0)
+-			return -EEXIST;
+-		/* We've waited and now the subvolume is gone. */
+-		if (wait_for_deletion && refs == -1) {
+-			/* Return the one we waited for as the last one. */
++		if (!root) {
++			if (!wait_for_deletion)
++				return -ENOENT;
++			/*
++			 * We've waited for the cleaner and the subvolume is
++			 * gone now.  Return the one we waited for as the last
++			 * one.
++			 */
+ 			if (copy_to_user(argp, &args, sizeof(args)))
+ 				return -EFAULT;
+ 			return 0;
  		}
-@@ -747,7 +751,7 @@ static struct sk_buff *bcm_dequeue(struct hci_uart *hu)
  
- 	mutex_lock(&bcm_device_lock);
- 
--	if (bcm_device_exists(bcm->dev)) {
-+	if (bcm_device_exists(hu, bcm->dev)) {
- 		bdev = bcm->dev;
- 		pm_runtime_get_sync(bdev->dev);
- 		/* Shall be resumed here */
++		/* Subvolume not deleted at all. */
++		if (refs > 0)
++			return -EEXIST;
++
+ 		/* Subvolume not found on the first try (deleted or never existed). */
+ 		if (refs == -1)
+ 			return -ENOENT;
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+2.27.0
