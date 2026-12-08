@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771872;
-	b=JmAvMr+EqfcS77W5L2uMxJsf2uxM48AQM9C4ISPy9C4ViNG+vfCvC2uCm6arc0oO0ypX
-	 083SOJtFxnjEGej/H6x3CEOa1RUnS1Z2WHxSNWQTJYf+cALAl6TA+gMJfG9ywRJo+3yFF
-	 fPfapMRqmZfW0/w1MVT5zNYPBqMP8clugGRh23GD71agAFwYq//edU6mj6xlzYayuqyJ+
-	 cLM8/KfxIJ7Bma20KkVOTZ/qiiYVhYngZQJMJvoh+Li90yLZLIOsuWoYC6iXH0FRRKapZ
-	 S8eYa40RWK/PAayl8hHNLnh+ZKPlv0F7QfZJneiTdx1ua2jQwoYg8SPiMnsvL9M3SAA==
+	t=1796771884;
+	b=gayUjiyHhZQD25MrSkiA6QYE2sJdOEUiWSJ1TWYbobaxhFKGi3KN6e5CJvBU910TAt5x
+	 YhNHYcG8FX7o5eGwmemYURCDsoKt6xyHuRBkgYaKC/r3xTdHX1yvAeRiNCGtPoSJjTJ7s
+	 oU0Buq1786DitKw9rqTZWZxHC9tGafzg4ekomGlBKhURwhZ+ilT0yo7vHo0pcJ8E+yVh5
+	 hbv5WxGnkciSypRATXz31WHVKTzeSYRh2sESpkS0y6moj6fy4p/cHouUjhhgLAiQ0Cnpa
+	 ZFMWehtoWCOFSxlpzyvKOpmgdy/icgZzDnzU5t06UbGhso7Ey4FI/4YFsta7gLLceSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771884;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-	b=r7zF4q1lOe7gmuSOgoSVPsEdj5ABG/dRFiVjNNZiirjlwjrR3o0EE9h2rNygtjW66b2x
-	 /geHQFdrtaNKHcchmtvlloaHcXwhFSM5ttFd7fgdenB3YUJ7PX+Z9s5KHC4b1ocu20i4s
-	 /7U5CuIWl52l8nMC6aJuSH/o0qQ7Rz54QyweQfONo258kIwKYfn0Bj1so4b9SEevRWSS/
-	 1td6W4SvDIcfkO4UozGQgrFmJliO+q846oNkHXX6WgjZVH6mPBSHxQHIWz+7lAhZzezbU
-	 LOqA3adNT4oi3zuyWeiqrhG7W9I1y89rdnc9uMbJRnOf6/wxjaOFZrq1czI5y45D8vw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=44t6MmKmzHh871bZqVn5KQgtXDcevzJ4BQ5YLxt8aW8=;
+	b=rNwl0Oj+t2XhneAZ+vgYHNS/iZTxQA4C25dzoj86W/4xtA+jcn76x1BjQZnErCR/zWjf
+	 tMlAZ+GgxmT/FZLi7f2omlZk2667cJHodfYSrwKEswUAnr9NR1RjNcLpg01t0i+4bmUt6
+	 53rkTcdzIHcN75HJDf+rLzLSXpvaeIcQFLhxnj5/nWC27Y6rK1dTcS2GtQY10hQbJz4LY
+	 bFE8ZzQVhKTEd13aplPvEN6KKPV/LxU02wH1vpLUCx1JNAc3Ibiordbjf8tS2Gd4hzzxX
+	 h0Gi3kF3Hv0sx8oVlk2dWydudUqbh0V2tgZy1yyRfdyJnoyexO4M2Mw/XG3VfDNvcFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wi3BuwYB;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XAFy1Oxp;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E666606A690
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E666606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011CE606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:18:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 011CE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wi3BuwYB
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8615687aa4eso1421553a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:17:51 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XAFy1Oxp
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b022afe9ecso378911fa.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:18:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796771871; x=1797376671; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-        b=Wi3BuwYBc/+1cSKzYYXziBLqtpL3kMU9F5siNGB+ouNMdsj02FigvRC/+S9RZewT+k
-         zq8zLGtzh1/JYzDphVZhwT3e7Ljb8ivDhOCgP7O1fMTP+tiAk2Z8Zgp6OFhou6WM3Di1
-         b04kc4GPO3lBstD5tvR3KGbT5iBXpPVPsUOzPX9qIf3HZairabMdaV9j/d3lKZd9/E2l
-         NQtScN/Gpy1S6TVbTXZp+R0Ag0GvafJDUkauoe1yUzegPT/64dcaVsqmRjFF95oaI/ck
-         j/hAMPt0ot+sz7gN6IjOr7XZ4lZNuT/5riEVadIynXJIdIgBWGrRcLkjevLnOxBgBViU
-         wGbw==
+        d=linaro.org; s=google; t=1796771882; x=1797376682; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=44t6MmKmzHh871bZqVn5KQgtXDcevzJ4BQ5YLxt8aW8=;
+        b=XAFy1OxpDJIPEsqPjsmOX017eaF/X6Sxomdp/B0r70XLYqBBoZ3EAchG4ZY5TYk88h
+         5FX0xRWqWxW6XAboDWEEoDqf7dG6arLVjipVFMvkmxTqRkcPfXaOaD324CkDGSUOyS/S
+         grTUf5Vr8uoqXMTwk/FcwgVQlubHU4OgyClS4q5An8afQ2fsXXwzxIFBaiKjmEV/vJmF
+         Vd/shaOj8WjBFZk8vNLV1REsh3rmCdcB2AUps94mz4To1KYpZEU9p+oEb7ntMXZxEqOw
+         Wo6KEAmRFKXqUDG8m1o6q9fXndRUbK/aK03SxZvdrVZ6B0ArFn7ajJBfU3Aodt+D10X9
+         aFEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771871; x=1797376671;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-        b=K0PANbK+gV8xNgVWwO73LG9eiZhxgPzhLzKWRH+Oi74vmof9sLaLkapbeTJCUy+1N6
-         woHYUSBdjxNUu1CcdLqrXfk8ylFrWMxHydz7oKdH3AqyrhMlh5LjCou9bNLdkyBdZ4mb
-         D1RPRpenYPRhZlmdKwP54Jp3YKoH58VdgFdWN0gi0a5ekR1joSgun1boHN+IC61Jw1Iz
-         yaE5YH5zGJuhAJRk+YADpWRC3d9mbHdjxjEyP1f/Jfa/DClAowP+YEU53tZYCilXrZRC
-         BIumfvFX6z3Q1V6p4eng10LYvxOSHp2eBjgnerWt+BbvPIo0xpAfOkFhPOI4z1CjvIBz
-         idtw==
-X-Forwarded-Encrypted: i=1; AL+hErH838o9q3VnFJxjX4uGgNxmS9lUUAaAy13mYhhoIv1i5mDx9MJdw+JY/KIWWmk3r4h/MMCazle+tTxYYBw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8L/b+EvixO+GdIXxqDw3xP8UX2wCos7vmiUWRlBkXPb/+11fNW
-	k82hjATyrQvr4fGlMZIBOD6rkxBM2PL86ijz+MaE/qudVGr9FyzwKbk7W9cKGbbPgynIwxOP+Fi
-	pUQ==
-X-Received: from oabsq3.prod.google.com ([2002:a05:6871:8283:b0:4ad:8f23:4d1b])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:8183:b0:71a:ee31:7b5b
- with SMTP id 006d021491bc7-71c1ae8a80fmr2897849eaf.3.1796771870791; Tue, 08
- Dec 2026 15:17:50 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:17:41 +0000
-In-Reply-To: <20261208231741.1857255-1-elkin@google.com>
+        d=1e100.net; s=20260707; t=1796771882; x=1797376682;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=44t6MmKmzHh871bZqVn5KQgtXDcevzJ4BQ5YLxt8aW8=;
+        b=DqNhxvdlxOz5XKdu6V6egOb8kKyiIsemuz5trtQlGkgy+magkLaVJ0qoWi0eiztYhL
+         vME3pzIZCjFwbNvzJcepXTCekTDcD8NFm+6h1V2f2vmSi0ZIermWhmx7DJsRzYVvWpSI
+         i9gAolUhit8x2QVtIyXbMdLjLml/RQ1TVVlnsQTpVUDqXFfnLS30tMaTUbLsx5wv/4vt
+         V0Pk9qyzTAkgiASF9fOrcs0FBvkyuoQSRehpb8haWfJ7dVk53XXsp93ah6SckJfacJh7
+         5n6VKmdZJ6GcfN94wcf9R7o9EmKiBlUS7J4hLoaZmNqvO+APEvcP2O06cEs+VLNKqfRZ
+         Sj4A==
+X-Forwarded-Encrypted: i=1; AL+hErEk23bHTK7HMMWr3P5ruX60m5KYNgDlYVEPmctmynagB6n8gbbXkf0t4fuq9XM0KA8dL/z826+Saa3qyoE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHAzlgfIencw3DlVHWoveVkzQuFRof1wG8XND/0QV01HxVbQh1
+	2/8nX8ICYIB/p2/sEGFdseEHqPJfzFVI1/pLvBGTxfmWFQ/aa3BnAN9CPIe+8sgmKnw=
+X-Gm-Gg: AZFdTZcMLTV1ICbdR4wqpMvgib2MCKwtjlRfWKRM2rNvexwzHFlnahg3L7tG232aru7
+	pWh6WGOOY6P58WmvRLvSfZNeLgHCbuYH5mqjyhZuR/DQcElUDv25lfHSiTc23xS0XAGX17eQG4H
+	0JLbdOs1JE3xWyykT4ztiW/NVwQLOzykIDjvdwrwsAaNiqpF7ZSbZgdOXcwMl3d8JOzZSyuzO2a
+	yJzTMUtfgboEwJ9U7z8jKSNuwlhMxrkVm82RcfxQIuDqI/LCZUX8peMoGrfA0GcvgTed0qdNgC3
+	itUBWp7N/3bj/xzMxq01mF5L/5VjncNYUavF47kKVWDN6qsCSzF8lNSzUFgHjPUzT/8eOFA4esZ
+	2kQcKTF0GYIpYMrlCsu3u2TUBDoMtKp0bA5eRmHybvlOx/4cOC8KTfB/gh2RS3+0vvIActltxdw
+	nFJh+Q7FBuvxu+Z3o40qZmaBvBOWJwNrwfG5hO7vToAwbHRw+YrHBshbsUCoCWolftess0DuZZ1
+	uz1GS5n08HFmcmr5B4jtBBzCVomL+QpI6L3g9w+z/2zfqrxVczYPvqlvtdN0B0zBq8lE2URfHqX
+	kOHO7LsvCqh3EpgWbuTEtqdPh1I7Vi5T4BhR68KSl+r9a3SC+H6DFu7tykOjgeOCcVx8FP7oVGA
+	svUU0iWxwkQayund3jslPqX0CyUA=
+X-Received: by 2002:a05:651c:e0cd:10b0:3ac:ddd5:55ee with SMTP id 38308e7fff4ca-3b0446b3a3dmr1414071fa.2.1796771882150;
+        Tue, 08 Dec 2026 15:18:02 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b045850edcsm977541fa.15.2026.12.08.15.18.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 15:18:01 -0800 (PST)
+Message-ID: <6d351d63-f2f5-4b11-9c11-d995bdaf93a8@linaro.org>
+Date: Wed, 9 Dec 2026 01:18:00 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,137 +90,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208231741.1857255-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208231741.1857255-3-elkin@google.com>
-Subject: [PATCH v2 2/2] usb: chipidea: udc: factor out free_req_tds() helper
-From: Elkin Cruz <elkin@google.com>
-To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 09/10] arm64: dts: qcom: purwa-iot-evk-camera-og0va1b:
+ Add DT overlay
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
+ <20261208-hamoa_evk-v4-9-dd77cb623734@oss.qualcomm.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261208-hamoa_evk-v4-9-dd77cb623734@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-_hardware_enqueue(), _ep_nuke(), ep_free_request(), and ep_dequeue() all
-open-code the same list_for_each_entry_safe() loop to free every td_node
-in hwreq->tds via dma_pool_free() and kfree().
+On 12/8/26 12:23, Wenmeng Liu wrote:
+> Enable the OmniVision OG0VA1B monochrome sensor via CCI on the
+> Purwa IoT EVK.
+> 
+> The sensor is connected to CCI0 bus 0 at I2C address 0x60, and
+> streams over a single D-PHY data lane on CSIPHY0. MCLK0 (GPIO96)
+> provides the 19.2MHz clock and GPIO109 drives the reset line.
+> AVDD and DOVDD are supplied from PM8010 L7M and L4M.
+> 
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 
-Factor this loop into a shared free_req_tds() helper (using
-list_del_init() and clearing node->ptr consistently) and remove the now
-unused local iterators.
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 
-No functional change intended.
-
-Suggested-by: Xu Yang <xu.yang_2@oss.nxp.com>
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
- drivers/usb/chipidea/udc.c | 42 +++++++++++++++-----------------------
- 1 file changed, 16 insertions(+), 26 deletions(-)
-
-diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
-index 91caaf83eea7..5ece754fe6f4 100644
---- a/drivers/usb/chipidea/udc.c
-+++ b/drivers/usb/chipidea/udc.c
-@@ -669,6 +669,18 @@ static void sglist_do_debounce(struct ci_hw_req *hwreq, bool copy)
- 	sg_free_table(&hwreq->sgt);
- }
- 
-+static void free_req_tds(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
-+{
-+	struct td_node *node, *tmpnode;
-+
-+	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
-+		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
-+		list_del_init(&node->td);
-+		node->ptr = NULL;
-+		kfree(node);
-+	}
-+}
-+
- /**
-  * _hardware_enqueue: configures a request at hardware level
-  * @hwep:   endpoint
-@@ -796,12 +808,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 	return 0;
- 
- err_unmap:
--	list_for_each_entry_safe(firstnode, lastnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, firstnode->ptr, firstnode->dma);
--		list_del_init(&firstnode->td);
--		firstnode->ptr = NULL;
--		kfree(firstnode);
--	}
-+	free_req_tds(hwep, hwreq);
- 	usb_gadget_unmap_request_by_dev(ci->dev->parent,
- 					&hwreq->req, hwep->dir);
- err_debounce:
-@@ -933,7 +940,6 @@ static int _ep_nuke(struct ci_hw_ep *hwep)
- __releases(hwep->lock)
- __acquires(hwep->lock)
- {
--	struct td_node *node, *tmpnode;
- 	if (hwep == NULL)
- 		return -EINVAL;
- 
-@@ -945,12 +951,7 @@ __acquires(hwep->lock)
- 		struct ci_hw_req *hwreq = list_entry(hwep->qh.queue.next,
- 						     struct ci_hw_req, queue);
- 
--		list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--			dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--			list_del_init(&node->td);
--			node->ptr = NULL;
--			kfree(node);
--		}
-+		free_req_tds(hwep, hwreq);
- 
- 		list_del_init(&hwreq->queue);
- 		hwreq->req.status = -ESHUTDOWN;
-@@ -1687,7 +1688,6 @@ static void ep_free_request(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct ci_hw_ep  *hwep  = container_of(ep,  struct ci_hw_ep, ep);
- 	struct ci_hw_req *hwreq = container_of(req, struct ci_hw_req, req);
--	struct td_node *node, *tmpnode;
- 	unsigned long flags;
- 
- 	if (ep == NULL || req == NULL) {
-@@ -1699,12 +1699,7 @@ static void ep_free_request(struct usb_ep *ep, struct usb_request *req)
- 
- 	spin_lock_irqsave(hwep->lock, flags);
- 
--	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--		list_del_init(&node->td);
--		node->ptr = NULL;
--		kfree(node);
--	}
-+	free_req_tds(hwep, hwreq);
- 
- 	kfree(hwreq);
- 
-@@ -1746,7 +1741,6 @@ static int ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	struct ci_hw_ep  *hwep  = container_of(ep,  struct ci_hw_ep, ep);
- 	struct ci_hw_req *hwreq = container_of(req, struct ci_hw_req, req);
- 	unsigned long flags;
--	struct td_node *node, *tmpnode;
- 
- 	if (ep == NULL || req == NULL || hwreq->req.status != -EALREADY ||
- 		hwep->ep.desc == NULL || list_empty(&hwreq->queue) ||
-@@ -1757,11 +1751,7 @@ static int ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	if (hwep->ci->gadget.speed != USB_SPEED_UNKNOWN)
- 		hw_ep_flush(hwep->ci, hwep->num, hwep->dir);
- 
--	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--		list_del(&node->td);
--		kfree(node);
--	}
-+	free_req_tds(hwep, hwreq);
- 
- 	/* pop request */
- 	list_del_init(&hwreq->queue);
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Best wishes,
+Vladimir
