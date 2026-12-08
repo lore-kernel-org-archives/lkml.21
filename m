@@ -1,60 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731042;
-	b=bW82mQ1r8huqwc9DzCXBWrmedksC4FBeU83UQMIoiPM/84ACt48kkZ/aO/GC59HG1shN
-	 aiP8ZRHuw71kW9j5BeA8nO7ecevqEypb7ap4Sha+15KRZsKCzPaJSbHT0pfCp/PAeOnhb
-	 VvjVYrddyW94puQuzt3mtiZymQJ9cqTbrtjHZ3+Mc6tRG0X5nUuegcvITT5OikVGYToo9
-	 VrTuodfVGT8/7Zvzm5ZL01v+iTTJJygxLCCBUDQ9pyma6Age4rBiMrdPa2YgNvLoPfY+X
-	 DQ8alxM6y0plC5dabUAqB8vz0hef3oEhuEbC8jyxqkp9+Ecj5ks8wM/SlXCB32Yn0WQ==
+	t=1796731060;
+	b=UQavma9w5MLCBuRo3cIG18x3WKWSTDMsjL0VMdbj/rf42xat/Vk/yNoKrj9Z1gL/9aEO
+	 QL1YSMSBdzkVwBaST5HfDsEvqsUEHlScGKyjPpc0CuGZejB0cCrwD5GJFO/EwDc2a4L3v
+	 0Mh5J2kTZodsiWBQF5nwB9Hmyj1gBUL/pJy36Dm720TXoZmp6+TYctPrEfc8yFvkS/eLa
+	 99siV2AxTbjo7xMfd/gT0M7jCDhxtF1x2IWZfjkIkD+6mos4r0WShmGVOKXmb3Y8eJ6OJ
+	 1mg3/rR4+sldwGfBpy08cBuGupZKNMFnEPCv1gj+fZdQjAlNX3b/nk2MyYk6Bc3n9vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731042;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NRbppk7wm4zRBgOXxtQIEWHGcfPxYF0ZoxxkRtNbWOg=;
-	b=3VJ8Q5jdFqOeHoCRAvqnTfS2ZaUYuoHAqCaetwqDUv77AEXAGKj5CiQvxGCmFhZZXy7H
-	 5EbRurz5RrGG8PiHV0LSwciNx1V+VNVISCJbdbLsAE5gDTtIYn/flZPdIZMf4aGEyxlCi
-	 kwIx20WqIKR3ksRvU6FmgtcnEDw+MUHY8MiqkhNXVFTT78xf1q/fMPAgnsXnb/m7Ir+tC
-	 Jq5lmnDT8wpNNSPaB6iz9Xxe22uc0g3rPwijhUvr398yX02UBB3Gzxh1NwcblBziAqx6Y
-	 ykvPF1bsNDRqqbM8N3uF7ngBIVBztK0juMM4rEKQn1WIPQSjjZoNd20qntuQuqGgkMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731060;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer;
+	bh=gG9rhunHPLnCV9Q0Jp81V9BwFXrMxqZEwYmXiVkXoM8=;
+	b=TbP56zP9ohlWW66iZhlniA3VIQc0SF6+/5IpWizJFoe+SgelsVLBexhP2Z2mWf0+ds/S
+	 Yanwml0D/fzykEDOd4Wy4Z5vXOxrJAae0uq1YzpqBvoJLHz0PlR0CqkmDv4hCOCKBcd4q
+	 NjfKhP+12Wd5XABnCX9eMed3/uxEaS48lQG2fbTdIeAD5UW7bZ6vsIBQh7x6I3pPgARuT
+	 ZA5ubD3Sy7doIil/U87O1ZF5E6n36+hr3zMO/Akv9yggZwUhwWP/UTss8BSIDv6Zv5gSV
+	 ptASaWLPDPCL3/TZEg/n927udIlp/vYhxLLE8MsUTWYYK7MdesgJinrqQ1HqiZrjnXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mC0vhc4U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="eh/gNtvG";
+	arc=none smtp.remote-ip=95.215.58.144
+Received: from mta1.migadu.com (out-144.mta1.migadu.com [95.215.58.144])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C94606A687;
-	Tue,  8 Dec 2026 11:57:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EC9606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28EC9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mC0vhc4U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8684F1F00A06;
-	Tue,  8 Dec 2026 11:57:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731042;
-	bh=NRbppk7wm4zRBgOXxtQIEWHGcfPxYF0ZoxxkRtNbWOg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mC0vhc4U11dkEu4Y0bCiz5GW9KV7VR4GoBz+ydVlMWhfkC2yFtFSZtuOtkWRghU7J
-	 pq891zizSx9IrK0+Ub+KugYRvflH6WDo0ISagT3gz9FhBUZmo6b7gQehe0XAkb1Cx/
-	 9lR5oPv3he6ePAG0y00pK6d+MMg6nZozp820Cbt00VyNBDmosEoAkGqkISaNX+hbSe
-	 rAZuMbXG1aV4r1ygxf3aIAhA6nyRkYuyKQ0E0pGRe+cyLz22WgaNecFDmMVQNU4uPQ
-	 kK9Hr365XgrtOaExOBdxA//wTZdJCauGvp1srsyJJ8THXbB12cmZo3kEhV3Zdi1oRk
-	 1I325lDazk6cw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Ho-Jeong An <tedd.an@intel.com>,
-	Kiran K <kiran.k@intel.com>,
-	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 5/8] Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
-Date: Tue,  8 Dec 2026 11:55:56 +0000
-Message-ID: <20261208115641.3436920-6-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
-References: <20261208115641.3436920-1-lee@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eh/gNtvG
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=LsErcvV3lFUE4GxV8FytZCebP62rpN3BaxioKWWgtPM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796731057; v=1; x=1797335857;
+ b=eh/gNtvGB89uHVtawiGxVEyK8p+gJG8Rp+YNeRc3jWOTRnO/VO9kiNO4lx+AUBRJEu5w3lz4
+ CwJL3MhzCb2rzdqCfWSYfdUelVN3Xz+lC/EUvjUKWmJUMD2bh/INxnZm9+7T6s437kjnK7BE5gG
+ mkWoEEYqSZ3OiNeHSA1sTUtI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b4b2cf6d579925e2;
+	Tue, 08 Dec 2026 11:57:37 +0000
+X-Mizu-Trace-ID: b4b2cf6d579925e2
+X-Migadu-Flow: FLOW_OUT
+From: Zqiang <qiang.zhang@linux.dev>
+To: paulmck@kernel.org,
+	frederic@kernel.org,
+	neeraj.upadhyay@kernel.org,
+	joelagnelf@nvidia.com,
+	urezki@gmail.com,
+	boqun@kernel.org
+Cc: qiang.zhang@linux.dev,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rcutorture: Wait for in-flight ->deferred_free() before final cb_barrier()
+Date: Tue,  8 Dec 2026 19:57:27 +0800
+Message-Id: <20261208115727.23565-1-qiang.zhang@linux.dev>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,74 +68,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-MSI-X interrupts are enabled during probe before data->hdev is
-allocated and assigned.  If the controller enters error or lockdown
-state during early boot and raises a GP0 interrupt,
-btintel_pcie_msix_gp0_handler() passes NULL data->hdev to bt_dev_err()
-and btintel_pcie_dump_debug_registers(), causing a NULL pointer
-dereference.
+The rcu flavor callback that has passed the torture_must_stop_irq()
+check inside rcu_torture_cb() but not yet reached cur_ops->deferred_free()
+can be interrupted or preempted(on PREEMPT_RT) across the entire cleanup
+sequence. it late re-queue itself behind cb_barrier()'s own callback,
+so the barrier missed it:
 
-Snapshot data->hdev with READ_ONCE() and fall back to dev_err() when
-hdev is not yet available.
+      CPU0                                         CPU1
+                                      rcu_torture_cb()
+                                        torture_must_stop_irq() == false
 
-Fixes: 190377500fde ("Bluetooth: btintel_pcie: Dump debug registers on error")
-Closes: https://sashiko.dev/#/bug/linux-a11bd1be-b0d1-41c6-a6f7-d3b186806471
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+rmmod rcutorture:
+rcu_torture_cleanup()
+  torture_cleanup_begin()
+  stop all kthreads
+  cur_ops->barrier()
+
+                                         cur_ops->deferred_free()
+                                         "insert this callback after
+                                          barrier's callback"
+                                       rcu_torture_cb() return
+
+  ->barrier() return
+
+  cur_ops->cleanup()
+  "for srcu the WARN may happen"
+
+  module text freed
+
+                                         fires into freed module text
+                                         when the rcu_torture_cb() is
+                                         invoked again
+
+This commit inserts a synchronize_rcu() before the final cb_barrier().
+not just rcu, the srcu and rcu-tasks all invoke callbacks under
+local_bh_disable(), so this wait should be synchronize_rcu() and not
+cur_ops->sync(), because an srcu or rcu-tasks grace period would not
+wait for these bh-wrapped readers. its wait any in-flight callbacks
+to complete and ensured that must_stop_irq is visible after the
+synchronize_rcu() return.
+
+Signed-off-by: Zqiang <qiang.zhang@linux.dev>
 ---
+ kernel/rcu/rcutorture.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-v1 => v2:
- - Rebase onto next-20261207 (no functional change)
-
- drivers/bluetooth/btintel_pcie.c | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index b157435d3e0b..cb23f2eb56c3 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -2617,6 +2617,7 @@ static void btintel_pcie_msix_gp1_handler(struct btintel_pcie_data *data)
-  */
- static void btintel_pcie_msix_gp0_handler(struct btintel_pcie_data *data)
- {
-+	struct hci_dev *hdev = READ_ONCE(data->hdev);
- 	bool submit_rx, signal_waitq;
- 	u32 reg, old_ctxt;
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index 68565d2ba6a0..77eb7b0c2b45 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -4730,6 +4730,8 @@ rcu_torture_cleanup(void)
+ 	if (rcu_torture_can_boost() && rcutor_hp >= 0)
+ 		cpuhp_remove_state(rcutor_hp);
  
-@@ -2638,15 +2639,25 @@ static void btintel_pcie_msix_gp0_handler(struct btintel_pcie_data *data)
- 		data->img_resp_cache = reg;
- 
- 	if (btintel_pcie_in_error(data)) {
--		bt_dev_err(data->hdev, "Controller in error state (boot_stage: 0x%8.8x)",
--			   data->boot_stage_cache);
--		btintel_pcie_dump_debug_registers(data->hdev);
-+		if (hdev) {
-+			bt_dev_err(hdev, "Controller in error state (boot_stage: 0x%8.8x)",
-+				   data->boot_stage_cache);
-+			btintel_pcie_dump_debug_registers(hdev);
-+		} else {
-+			dev_err(&data->pdev->dev,
-+				"Controller in error state (boot_stage: 0x%8.8x)\n",
-+				data->boot_stage_cache);
-+		}
- 		return;
- 	}
- 
- 	if (btintel_pcie_in_lockdown(data)) {
--		bt_dev_err(data->hdev, "Controller in lockdown state");
--		btintel_pcie_dump_debug_registers(data->hdev);
-+		if (hdev) {
-+			bt_dev_err(hdev, "Controller in lockdown state");
-+			btintel_pcie_dump_debug_registers(hdev);
-+		} else {
-+			dev_err(&data->pdev->dev, "Controller in lockdown state\n");
-+		}
- 		return;
- 	}
- 
++	if (cur_ops->deferred_free)
++		synchronize_rcu();
+ 	/*
+ 	 * Wait for all RCU callbacks to fire, then do torture-type-specific
+ 	 * cleanup operations.
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.17.1
 
