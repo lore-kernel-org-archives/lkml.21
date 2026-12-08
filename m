@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747676;
-	b=LbWTCKBlg0pVCclbR/EgJ6DKg7EaAxFTeq0WIsQwqHij0LBUwBhbxXcMYH6B0mt6Xu91
-	 KzZ0N5j66TmqKFFI9kDZFVMEC+oIsjK0mXHjd1u1hBwepe1uRPkyjFBmXekAnvFd7baS1
-	 eDCJsjrbcYk/24y5Fx6mUEUEe8w0ctDTUKu+x3qvkaMDWnCIcCbihaan1EK2TWdbWl/PE
-	 z5hQ+rl+W8CPCc2E8l7nVEWk8HVP0O0oQ3zqo/Hvn2DmIMUc1WFGi5o+mSyNRAotCS8MC
-	 qLt8G5/YuwGkL6wA0mBPLM3skVUwcukm/9vP1Ex6decaZtB1/NzIhl4j6nqrpSk72KA==
+	t=1796747736;
+	b=jkWY67cgUDkA4kBSJkOYVNTlfMGg/twAwrgrAMLe1/c5aQ4x7b0mdPOMeQnnRF4OJbK/
+	 uyMl+5FBApWtsMrHq5pEPbx9TGywu6RvEdEGjulapa45QZPgAqDrT72gOoR76K8NZD92R
+	 T6lhBO8gvLTe/kT7Kgl4cflPqrujspwwHCMw9Zewo3bAxcc5csBY9i5evqWFfkpZYlO6C
+	 0lhqXk1QizB/u8Crv3H+RXQauJlmEscjL8g2PF8RWdHZ0c4frjkN8ZhXJOkxydGSBz1On
+	 e3qDZ9+F97pz6cJ2u4Ol81l8HtF6x7nnSaQg2hL7x4T3HyhBG40RFqxYDhcN1U1meyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xtO5jZ6OLcQQPbkBZg6/l9T1Phpd0M6Y2t9bp6LUOqg=;
-	b=VbFEZNTbZKUOKwI6KjYCxDmU2P6u54P8cd5HsuNoNKgWpo3Q577XDzvJ9jYmmzXFVcbu
-	 tZEKOC+y5/LZPE1rdu9MumWdhyROXm0LnxawFHHUuf5XdeqkPBeXSGrCvX6yXwfw0QaKU
-	 uMFDUaH7D6VRcjuMgO5g6cThuYucg3N6ClOtIA0VFQ6Dl+/TubfIQHGEcKw7FdJNHB4CS
-	 fhyeFzmNWASfD00vAhyw6w/M/fpMP796sYETY2C3nZQuGnXYTlCocSkBXw8mNLjk7y0zI
-	 /BNl9V+FTepRsrfKD5B6NmI/W1Eo2dE2j5hqmBssdmZtPGSCjhljKwHDk9gyNqBqJqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747736;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k/Kz5bxZAOT4KTqtT+GhKE5WqdsOI09C2tHZa1/uVKo=;
+	b=TWD1q8IaluEIjti/wQBAhzqIqOdmdw1GvPzQm1WYGXfS7gUoEDoqRPW4vVYZ5kKSflyV
+	 CvB+LbI6louWj8Zrw5FOlJYsqt4F3+0iUiJxq8jHQHWCgwDK1KMT0GKiI1QS5ekdMKioF
+	 nUsilCFfyWN9sEXShBhPsZJPHVnZK3/nWDaqZwbhr+KvgADYkMNXc743tO2DO/vbBBlJG
+	 8BMPIMfVLsgPPKERlkpk3k1Vj0S0PT15ak4xU/FRdYaQlPjlJEleFR0420iBgtCfNwT7e
+	 ZDHI4W179LPHU6BF9zMsMRQZRvqkYQ7ztLdrPthn/3fyhsL2ZLgiUWjiGJ5inLABy2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=DTVdxE6C;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APQ36gDg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAFA9606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAFA9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E93606A31D;
+	Tue,  8 Dec 2026 16:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=DTVdxE6C
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-93a40a9a01aso140313985a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:34:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796747675; x=1797352475; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xtO5jZ6OLcQQPbkBZg6/l9T1Phpd0M6Y2t9bp6LUOqg=;
-        b=DTVdxE6CSLHLdyuRkvKPKEFnW2n+SkjTij5Q9hYgLRUk8RBgt9PSbg+MSHyxF7WHZT
-         iGUZMaCmkFHRVF6dH7cCWpHm9tjQzbTq1/mLM1f6QgKrl6cYE4OwQNF87JEusrHdzY+1
-         xescSyAYroTh8huGPT5nGJI/G87OGH+e+dd6GbR6fGBhZjEuu2xyMmCYGSsg7YQUJ3Fv
-         Wg8zX5qPIr8zPnMu9Y39DL3cv0UjXSDVFPBkx/3Tt6mmGLX1Mc9z/BLy/Bn6UdOGP2Yn
-         cKlPiTfvUiAFPMHnSIAdtMyH26TJG3Yws8a15TNHXQM8xDa3j56HzPTv+H9fe1D9FXad
-         OQ3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747675; x=1797352475;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xtO5jZ6OLcQQPbkBZg6/l9T1Phpd0M6Y2t9bp6LUOqg=;
-        b=GgtNcHFS8NWo84CW2oDEQA2OVf8cyqAfl2PqbZF3Z0jOhReu6YogL96PCspuszAge7
-         PNA8DVvBSOQzx9y9qthKPVhADNrfshIaJSyumtLeDOUOPzjZk0ifMZVwd3P4kt7hYy1x
-         K3Yz3NjRAmUMBj8ziJjcoaxtOnl5ZAbcxsJs69cxMZ/Wo1q37meshlHH33CJqhb1y/bV
-         IGB/oZPRviC4ByjzlMYGxPHGPZVRMyW713XUW4QJLRuRXHbPzPs64qsD170wwpViS7pM
-         2avvMxXyuUoULgxwsPUSKXFoeB58Tx72eOgcDb2tESRP/fSJ/kCsIO631RVpnpzMWXx+
-         xEvA==
-X-Forwarded-Encrypted: i=1; AL+hErGJ67yFiErcvXhFAAo08tdJeVUefysaiOsfxhdNH6tbf15io6Iipsr+XOseWQsSHq2ydyBpvT0+j5RiLn4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9L2OaX0npHtoQ1XqlY1UkdBQoZZ27etSz6jp8BmR4r0DRcdGyp
-	HWJLqfjpD8VJJYjyRVi/uQP/CGxEMYMsHXhHrXD1gpVZl+18h+EM6xG0zdXYkNO2lw==
-X-Gm-Gg: AZFdTZecboPXyJDmhVJMQngr7+543hT+JeOMaz4oVvFJgazu7DqyJm+HMiyT0/J0l28
-	oMUNED8J2Fav/qA8vhFgtHhLtFkTJNwAgTXwNuD2p7SjvpINDl137q4Cla0InL5V49TI4rwzFz9
-	INn2V6brVuDfm2J7uQC5JZ0JHCOB4ELaORdlnN5IP0dxd9rD5tCNnqJlaydip5IKZW9vPhTu37m
-	VUpyhH6blOE9zO5LeVYGUoZ811lKTb9oQYsvQnz0U4AoQQ7sd3dMTNWYftVQ+fmSqD3E3SRbV0s
-	8QT8qdwNBui70SRsXU0PpJXZbYel/+pSxtX8FH46y9VpaIB37oXbiqR7EoqhOidm/uMzxFETZEr
-	KiZLGXsKJ91XXD/qf/IzdOaP+PKz0zinSq8WI7PoLmp26Uhk1LB1N1f93RUFKG8fAaTm+azO5cl
-	IiZarVxb7yxtInyFt6Z3IVoWhSLjIJuFnYCU0FAQPtUdFj/1so6y4OMtQDwaNPQyTMsxj+4w5op
-	o9hu65MMTVPoZzafW1mFIrAxl+HppgRYdCh7W2ZeQCZtMwqZoJ/WthO7lcoh+IzL9FDw/uN2Hdk
-	YEbF93rbdYlt23jwLSV/nG+KAAso
-X-Received: by 2002:a05:620a:40d4:b0:93e:7ddb:4ee1 with SMTP id af79cd13be357-94ac2e64260mr16713185a.31.1796747674413;
-        Tue, 08 Dec 2026 08:34:34 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f47cd33sm1212416285a.11.2026.12.08.08.34.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:34:33 -0800 (PST)
-Date: Tue, 8 Dec 2026 11:34:31 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v10 1/6] usb: gadget: gadgetfs: fix ep0 request lifetime
- on unbind
-Message-ID: <e8969474-ace8-41ea-9812-ff6097ef6345@rowland.harvard.edu>
-References: <20261126-gadgetfs-ep0-v10-0-8add6d9cace2@gmail.com>
- <20261126-gadgetfs-ep0-v10-1-8add6d9cace2@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APQ36gDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E2C1F00936;
+	Tue,  8 Dec 2026 16:35:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796747736;
+	bh=k/Kz5bxZAOT4KTqtT+GhKE5WqdsOI09C2tHZa1/uVKo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=APQ36gDgzbJ0DLe8s2VHvAmH12zg0tQf76perjxaOsHH7mir8Vo49b66FhVeZlY+V
+	 KTR/Jp1+FIMb8jWJHhsZaO8LAYMUyH8LQddMlSv6IY+mEHneBhWTbLtRusLQT0ZBh6
+	 q6FZ9HDqj0cLMv4BEZDaTlmfvY7rtdMY5qorOIvHVYy3N+hDSUQNkH4Dg+hZFxcOIL
+	 QKDROieDwRYj8B5ISBv/ZtiVb93Y015uzsMF6ZZ7IBm70Dvmd5KS7ftQ+LXgUbIlw2
+	 aI9iKBQO5lwiM7/gToyOvrYRvNY2E4QXmVlIIlWPr7bG/d0G/GJ1ZW69cqV7DRuK26
+	 Z0ukVnTYd6gcQ==
+Date: Tue, 8 Dec 2026 10:35:34 -0600
+From: Rob Herring <robh@kernel.org>
+To: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
+	Tero Kristo <kristo@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	kernel@pengutronix.de, f.diener@pengutronix.de,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: soc: ti: add AM62 DEVSTAT syscon
+Message-ID: <20261208163534.GA449882-robh@kernel.org>
+References: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
+ <20261201-am62x-devstat-v1-1-f4ad99454fa2@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,174 +64,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126-gadgetfs-ep0-v10-1-8add6d9cace2@gmail.com>
+In-Reply-To: <20261201-am62x-devstat-v1-1-f4ad99454fa2@pengutronix.de>
 
-I'm sorry for taking so long to reply to this.
-
-On Thu, Nov 26, 2026 at 09:44:51PM +0900, Jing Lin via B4 Relay wrote:
-> From: Jing Lin <kayano050408@gmail.com>
+On Tue, Dec 01, 2026 at 03:45:18PM +0100, Ahmad Fatoum wrote:
+> The DEVSTAT register in the WKUP_CTRL_MMR0 module, at 0x43000030 on
+> the AM62x [1] and at 0x43010030 on the AM62L [2], holds the boot mode
+> configuration that the mask ROM evaluates to select the boot medium.
+> Software can rewrite it prior to a warm reset to boot from a
+> different medium next time, e.g. SD or USB DFU.
 > 
-> gadgetfs_unbind() frees the preallocated ep0 request after disconnecting
-> the gadget, assuming that no I/O remains active.
+> This readily matches syscon-reboot-mode, but lacks a binding for
+> its parent syscon.
 > 
-> With controllers such as dummy_hcd, disconnecting does not necessarily
-> drain ep0, so a delayed userspace response can leave dev->req queued
-> when it is freed.  This triggers the warning in dummy_free_request() and
-> a use-after-free when dummy_udc_stop() subsequently drains the endpoint
-> queue.
+> Add a dedicated binding for the register with an optional reboot-mode
+> child. syscon.yaml isn't extended instead, because it allows neither
+> simple-mfd nor child nodes. The AM62L gets its own compatible, because
+> its ROM supports a different set of boot devices.
 > 
-> Submit ep0 requests through a shared queue_ep0_req() helper that tracks
-> dev->ep0_req_queued under dev->lock and wakes dev->wait whenever the
-> flag clears.  Track dynamically allocated ep0 buffers separately in
-> dev->ep0_req_buf so clean_req() never frees descriptor storage inside
-> dev->buf.
+> [1] https://www.ti.com/lit/pdf/spruiv7
+> [2] https://www.ti.com/lit/pdf/sprujb4
 > 
-> In gadgetfs_unbind(), tear down non-ep0 endpoints first, then dequeue
-> any active ep0 request and wait under dev->lock with
-> wait_event_lock_irq() for completion to finish before freeing dev->req.
-> 
-> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-> Reported-by: syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=c73e1942197af9f54ca3
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jing Lin <kayano050408@gmail.com>
+> Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
 > ---
-
-Overall I like the way this looks.  But there are several relatively
-small issues that should be fixed.
-
->  drivers/usb/gadget/legacy/inode.c | 199 +++++++++++++++++++++++++-------------
->  1 file changed, 133 insertions(+), 66 deletions(-)
+>  .../bindings/soc/ti/ti,am62-devstat.yaml           | 54 ++++++++++++++++++++++
+>  1 file changed, 54 insertions(+)
 > 
-> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-> index cc059a6ee..911419a4e 100644
-> --- a/drivers/usb/gadget/legacy/inode.c
-> +++ b/drivers/usb/gadget/legacy/inode.c
-> @@ -140,6 +140,8 @@ struct dev_data {
->  					setup_abort : 1,
->  					gadget_registered : 1;
->  	unsigned			setup_wLength;
-> +	bool				ep0_req_queued;
-> +	void				*ep0_req_buf;
-
-Obviously the lines just above the ones you added declare several 
-boolean values as 1-bit bitfields.  Why didn't you do the same for 
-ep0_req_queued, and put it before setup_wLength along with the others?
-
-The efficiency (in terms of space or time) doesn't matter here; what
-does matter is consistency of style.  Inconsistent choices like this
-make the reader wonder why they were done that way.  For example, if
-ep0_req_queued were ever accessed outside the protection of the
-spinlock, that would be an excellent reason for making it a separate
-variable and not a bitfield.  But that's not the case here, and
-instead you force the reader to expend mental effort trying to
-understand something that doesn't have a real explanation.
-
->  	/* the rest is basically write-once */
->  	struct usb_config_descriptor	*config, *hs_config;
-> @@ -984,21 +986,39 @@ static inline void ep0_readable (struct dev_data *dev)
->  	kill_fasync (&dev->fasync, SIGIO, POLL_IN);
->  }
->  
-> -static void clean_req (struct usb_ep *ep, struct usb_request *req)
-> +static void dev_req_complete(struct usb_ep *ep, struct usb_request *req);
+> diff --git a/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+> new file mode 100644
+> index 000000000000..1a9b5d2fc68e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+> @@ -0,0 +1,54 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/soc/ti/ti,am62-devstat.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +static void clean_req(struct usb_ep *ep, struct usb_request *req)
+> +title: Texas Instruments AM62 DEVSTAT Syscon
+> +
+> +maintainers:
+> +  - Ahmad Fatoum <a.fatoum@pengutronix.de>
+> +
+> +description:
+> +  The DEVSTAT register in the AM62x and AM62L WKUP_CTRL_MMR0 holds the
+> +  boot mode configuration that the mask ROM evaluates to select the boot
+> +  medium. Software can rewrite it prior to a warm reset to boot from a
+> +  different medium next time.
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - ti,am62-devstat
+> +          - ti,am62l-devstat
+> +      - const: syscon
+> +      - const: simple-mfd
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  reboot-mode:
+> +    $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
+> +    description:
+> +      Reboot modes selecting the boot medium for the next warm boot
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    syscon@30 {
+> +        compatible = "ti,am62-devstat", "syscon", "simple-mfd";
+> +        reg = <0x30 0x4>;
 
-For a similar reason, don't do things like this: whitespace changes
-that have no connection with the purpose of the patch.
+Looks to me like the parent of this is already some form of 
+syscon/simple-mfd. And with a single function defined, this is not a 
+*multi* function device. 
 
-Yes, I know that Dave Brownell (who wrote this driver originally)
-liked to put extra spaces before the open parens and brackets in
-function calls and array subscripts, and I've been bothered by them
-too.  But going out of your way to change them just adds needless
-churn to the patch and makes it more difficult for readers to follow.
+So get rid of this intermediate node. If "syscon-reboot-mode" doesn't 
+accept "reg" instead of "offset", then make it accept that.
 
-If you're changing a line of code anyway, then fine -- go ahead and
-remove the excess spaces at the same time.  But otherwise just leave
-it as it is.
-
->  {
-> -	struct dev_data		*dev = ep->driver_data;
-> +	struct dev_data		*dev = req->context;
-
-Once you've made this change, why is ep an argument to the function at
-all?  It doesn't get used for anything.
-
->  
-> -	if (req->buf != dev->rbuf) {
-> -		kfree(req->buf);
-> -		req->buf = dev->rbuf;
-> -	}
-> -	req->complete = epio_complete;
-> +	/*
-> +	 * req->buf may also point into dev->buf, which holds the
-> +	 * descriptors; only the buffer allocated for the request may be
-> +	 * freed here.
-> +	 */
-> +	kfree(dev->ep0_req_buf);
-> +	dev->ep0_req_buf = NULL;
-> +	req->buf = dev->rbuf;
-> +	req->complete = dev_req_complete;
-
-What's the reason for this last line?  The value will just get 
-overwritten the next time setup_req() is called.
-
-Also, what's the purpose of making dev_req_complete() and
-ep0_complete() be two separate routines?  Can't ep0_complete() handle
-both jobs?
-
-Is it a question of whether or not to free the buffer?  That doesn't 
-seem like a good enough reason.
-
-> -static int setup_req (struct usb_ep *ep, struct usb_request *req, u16 len)
-> +static int setup_req(struct usb_ep *ep, struct usb_request *req, u16 len)
->  {
->  	struct dev_data	*dev = ep->driver_data;
->  
-> -	if (dev->setup_out_ready) {
-> -		DBG (dev, "ep0 request busy!\n");
-> +	if (dev->setup_out_ready || dev->ep0_req_queued) {
-> +		DBG(dev, "ep0 request busy!\n");
->  		return -EBUSY;
->  	}
-> -	if (len > sizeof (dev->rbuf))
-> -		req->buf = kmalloc(len, GFP_ATOMIC);
-> -	if (req->buf == NULL) {
-> +	if (len > sizeof(dev->rbuf)) {
-> +		dev->ep0_req_buf = kmalloc(len, GFP_ATOMIC);
-> +		if (!dev->ep0_req_buf) {
-> +			req->buf = dev->rbuf;
-> +		}
-
-This "if" statement looks wrong.  It doesn't do anything, since
-req->buf gets overwritten in the next line.  Also, shouldn't you
-return -ENOMEM somewhere here?
-
-> +		req->buf = dev->ep0_req_buf;
-> +	} else {
->  		req->buf = dev->rbuf;
-> -		return -ENOMEM;
->  	}
->  	req->complete = ep0_complete;
->  	req->length = len;
-
-> @@ -1482,7 +1532,11 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
->  		}
->  	}
->  
-> -	spin_lock (&dev->lock);
-> +	spin_lock(&dev->lock);
-> +	if (dev->ep0_req_queued) {
-> +		spin_unlock(&dev->lock);
-> +		return -EBUSY;
-
-I don't think -EBUSY is the right code.  We don't want to halt ep0; we
-just want to avoid submitting any requests so that the gadget will
-send NAKs back to the host until the user program has consumed the
-pending OUT data.
-
-Also, ep0_req_queued is the wrong thing to test because we want to
-continue sending NAKs even after dev->req has completed.
-
-Alan Stern
+> +
+> +        reboot-mode {
+> +            compatible = "syscon-reboot-mode";
+> +            offset = <0x0>;
+> +            mask = <0x3f8>;
+> +            mode-emmc = <0x48>;
+> +            mode-usbdfu = <0x250>;
+> +        };
+> +    };
+> 
+> -- 
+> 2.47.3
+> 
+> 
