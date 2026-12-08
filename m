@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754016;
-	b=aPv7ZGbGFpzfwuq73FN881VikWNjqxEV9xmHSiXRJfHNqMcYz1upfVQ6o8voj1C6Zrj6
-	 r36pED8i1seS1ttMJdpUjC+VQfxMMHHM1DiN1alpkykLmq8L3M0XAig5//PVF9redsKxh
-	 DECWAbw34AP8zYrcBJJUGsAOwbHbkBsj/GbjZsFcIaOS9eYAO0B/r1JVgBWlAAjb3rXfT
-	 JKQqeI8wKeYfbZ4LCWuSjt8cUhZ8a0eeNyQaIdm2f73zhjOUboUJK6s34yEVfjYFcoS5s
-	 +sQzt95nEL+c4hd2rqQzBvF+RrjE9Ox3T3hgmw3yueqPdBLeDO3dcDnklFQOIzn2VFg==
+	t=1796754026;
+	b=Ej4m5/0oZVsQomkMsNUedEsif+uLV/u2PchS2LCDVu5b9oT/JyECswGHWHsUWC5sdjNP
+	 RTT4t0a5K9jgCpvK8B2EYX/UoOwHJQk5dlBbU+0OivfImwaAKRNkiq8UNsVSgZygEqMrr
+	 ZxNpnulog6i3+L++e66Y3Ht+yzBw4dHc4QxIufy2arw82NAYeQAnEZCfYdg6/jYl7vYjy
+	 yy8sytYvDccjGAJ06py9sQ0HTiLTIbJEkniJLropzr4K00nvVlHiFJlJUtpq0/1ET7JNG
+	 0Bz+aXlq7QlpBeUGXLM8sGPEvoqi6PwXewv+h3KRvdeUUcI0xLnXeRP4O/1+qBw8p+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754026;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Izvguk0ySquxcQkfATm0WzQwZZCTAWYDIA7M32MTdWY=;
-	b=3eWjlk8aHTa6KUxG5u0Lg70la8+wsP/fyVTxvkXihL5+GdZNUim3DTwaro7Own8xVIgd
-	 63+AiiKsVQ7FUvIN/R8LNKmAtiHhbD4impTjXE7C2ASm7XjFp4faU9LYg2NDUlTJbDjef
-	 4fobR6zq67MWtn0Xvu5UEzPS2pZAML9nLZaxCje1ihB4IGFNfm0JwiR/9ngvx52G3EWqB
-	 hXHYA+0kLovGAW+7+kFXdQswGLqeUMWcCLBw8T/LV8mgWBnzIGaUFSRkD3x9VHfBpDErf
-	 Hto9xncZWqMjt3y5HmEFvc6gG31rzycN0f8MbLAuv6zadBw8deRBpC5T2Ig0Mx8Omhg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=R5zrS8vGNCKXpixmdNs7FHYTg+NtJx5LWWU4m5W9V5Y=;
+	b=RcyQ1l2UTPgKmjgAuGkRGl9l7yEgFq7SM+jfip5jhhT7kYy3cTvB/H3ZVCavZ/F8s7EU
+	 cIkRDiSe6ikwcAQVH0hbjdVrix0Nfhz3ForDoWCrrYlf30xi9Rv+lktCRXCHDUxsLPf5R
+	 s7EZRpTp2bfltKNYGEvkPGp63mXvYM30EHUqT7QhjkTvAd2jkoqsAjOOaCfand87nzORI
+	 yT/LXQHwiIdJCZJ+/RIGhaenzcuks7GPgQGtZFN3Be8bRzcBICRO4ZtD6Cq0synpA4wNA
+	 yBvjbsyEQU3EiMJj1D1c4zKH6/mkUZ8C1N1IsZW98i3cvafJe/PJ2F1Wvdbp1wNHNfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRyWB4ml;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GoTLdPob;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0C9606A31D;
-	Tue,  8 Dec 2026 18:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9076606A32F;
+	Tue,  8 Dec 2026 18:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRyWB4ml
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C07E1F0092B;
-	Tue,  8 Dec 2026 18:20:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GoTLdPob
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84D3E1F0092B;
+	Tue,  8 Dec 2026 18:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754016;
-	bh=Izvguk0ySquxcQkfATm0WzQwZZCTAWYDIA7M32MTdWY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YRyWB4mlBjZWz3c6fc+0zWzV4nh0tdIKjHd4whIHcOFTF21sApuYMULqoP55WLpvd
-	 b80rY0HRGngcuLpoe9sN5t4x/TFvtQTs2S+FBaYg/daMWJ1a06i30k4sE8NdKegmUr
-	 rNjtABSGjbq//DQaJzU2yqvXwBvNWyO3sxv14Pa+E+1NjniaXe7mu42bbHx0K6wUQZ
-	 draSb08u6wZaPGHfKisbY4nsp8VBZr4L+4lXK3coJoob4WpJhOjg6ZOnXJFNTIpQ/I
-	 smWt+fysZH1Jw9ifOfKo3VDxmjE1g2sfaA+5/3l7qYp65n3CsHod8kfCC5P2BkDFMX
-	 IBAM6Gm0qMQaw==
+	s=k20260515; t=1796754026;
+	bh=R5zrS8vGNCKXpixmdNs7FHYTg+NtJx5LWWU4m5W9V5Y=;
+	h=From:To:Cc:Subject:Date;
+	b=GoTLdPobHLZ4qRtueIx1zAcxCr1X3vxQ/qfVAP+5aD0K+XBTD9ISVdoH9RvFTdz7k
+	 wCGGjiHOjaaF5Ka+V0GwyXHFX9S4bRof2U7a+ScIOipRVRRm1IUYKCU68fOtA/U1Xr
+	 rgG75X9hc/upMMqPydgM5ZgYMZDeF5G7Whh1wmmT9SyG2WDhF6zmwNVaI4YCEQoeC8
+	 Ex1k/qAo1/ArganncQj07w4hx81IO0aWpG+eeDVI4Fna5jvC4mKwCC5z8BCsShuJS4
+	 xtFOLQ0Mdch43ieUJ0VfOZmjslQQUSGpPHBHUCg4/FrNByx+z7FJiEQPKOxseDl1b3
+	 O+PAJ6hH2KdAw==
 From: Sasha Levin <sashal@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Imre Kaloz <kaloz@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	soc@lists.linux.dev
-Subject: Re: linux-next: manual merge of the pci tree with the arm-soc tree
-Date: Tue,  8 Dec 2026 13:20:13 -0500
-Message-ID: <20261208182013.3354589-1-sashal@kernel.org>
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux-mips@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-next@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] MIPS: PCI: xtalk-bridge: use pci_assign_unassigned_bus_resources()
+Date: Tue,  8 Dec 2026 13:20:24 -0500
+Message-ID: <20261208182024.3355014-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axgEYSkgZi2EXzGJ@sirena.org.uk>
-References: <axgEYSkgZi2EXzGJ@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,52 +62,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 01:21:37PM +0000, Mark Brown wrote:
-> Today's linux-next merge of the pci tree got a conflict in:
->
->   arch/arm/kernel/bios32.c
+Commit 2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()") in the
+pci tree removes pci_bus_assign_resources(), after converting the
+callers that tree has. Commit 258a9415889d ("MIPS: PCI: xtalk-bridge:
+assign slots the PROM leaves unconfigured") added a new caller in the
+mips tree, so the driver no longer builds once the two trees are merged,
+as in linux-next:
 
-316c5d0daac1 ("ARM: orion5x: fold plat-orion/pcie.c and hw_pci into
-pci.c") folded pci_common_init_dev() into arch/arm/mach-orion5x/pci.c,
-so the bios32.c hunk of c72fca32f8d1 ("PCI: Add
-pci_bus_size_and_assign_resources()") has to follow it there. The pci
-tree also removes pci_bus_assign_resources(), so as it is
-multi_v5_defconfig doesn't build in next-20261208:
+  arch/mips/pci/pci-xtalk-bridge.c:701:2: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 
-  arch/arm/mach-orion5x/pci.c:1016:4: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+Call pci_assign_unassigned_bus_resources() instead, as the pci tree did
+for ftpci100 and Dino. It also sizes the windows of any bridges on that
+bus first, which does nothing when there are none.
 
-It builds again with this on top. It will need a mention to Linus in
-the pull requests too.
-
-Reported-by: kernelci.org bot <bot@kernelci.org>
+Fixes: 258a9415889d ("MIPS: PCI: xtalk-bridge: assign slots the PROM leaves unconfigured")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Build tested only (ip27_defconfig and ip30_defconfig, clang), I have no
+SGI hardware to boot it on. pci_assign_unassigned_bus_resources() is
+already in mainline, so this can go in through the mips tree by itself.
 
-diff --git a/arch/arm/mach-orion5x/pci.c b/arch/arm/mach-orion5x/pci.c
-index 2da278b94661f..f70a187c02e96 100644
---- a/arch/arm/mach-orion5x/pci.c
-+++ b/arch/arm/mach-orion5x/pci.c
-@@ -1005,15 +1005,14 @@ void pci_common_init(struct hw_pci *hw)
- 		/*
- 		 * We insert PCI resources into the iomem_resource and
- 		 * ioport_resource trees in either pci_bus_claim_resources()
--		 * or pci_bus_assign_resources().
-+		 * or pci_bus_size_and_assign_resources().
- 		 */
- 		if (pci_has_flag(PCI_PROBE_ONLY)) {
- 			pci_bus_claim_resources(bus);
- 		} else {
- 			struct pci_bus *child;
- 
--			pci_bus_size_bridges(bus);
--			pci_bus_assign_resources(bus);
-+			pci_bus_size_and_assign_resources(bus);
- 
- 			list_for_each_entry(child, &bus->children, node)
- 				pcie_bus_configure_settings(child);
+ arch/mips/pci/pci-xtalk-bridge.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
+index 8270073444933..1c5d7b10ff9db 100644
+--- a/arch/mips/pci/pci-xtalk-bridge.c
++++ b/arch/mips/pci/pci-xtalk-bridge.c
+@@ -698,7 +698,7 @@ static void bridge_setup_ppb(struct pci_dev *ppb,
+ 	pci_write_config_dword(ppb, PCI_PREF_BASE_UPPER32, 0);
+ 	pci_write_config_dword(ppb, PCI_PREF_LIMIT_UPPER32, 0);
+ 
+-	pci_bus_assign_resources(ppb->subordinate);
++	pci_assign_unassigned_bus_resources(ppb->subordinate);
+ }
+ 
+ /* Map devio window @win, at its own address, in memory or I/O space. */
+
+base-commit: da9099470a6f50142bdeecec6cd8922e58286fa3
 -- 
-Thanks,
-Sasha
+2.53.0
+
