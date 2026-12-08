@@ -1,86 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744454;
-	b=sL/Pyqusx5+8KHp9TyAvUUhzEEpoAzsNHa9p0Fw8nZef0upUEdaFVta4oK4tWkBqyKWU
-	 tTmRd3RrP23ChooNsd2Xp1CFJYG17d8YQ9SEiwf0yM/UHIGVMZcxab3M6gDIu3vGJSXRN
-	 nrx0KNHG41nXjiFmwifr7+vJLKs9TLZW0PL/zwJUmjPtcx+gj/bKal1wX26LxQariUeyv
-	 uJtWt329a2X/0loWN96Djx2qLQeVtK+2bkvBGKheGdsqdisbkUJTnGAVyirlrwHXIDPJc
-	 obHkPjgL/aYrzv5LJ8a8ApBIOvs0EaWf97EKHdHduWeE5/SY44U8BEcg+1tGIsPCPTw==
+	t=1796744488;
+	b=tGWVwcLJcBbSK9UYPfRvOm8PV18O7vRoH5ogSxdzv07CH6e99fLCyCnSnkS19iMo8IVj
+	 UyECRO78moegMWOUTpRjbU4OrHXgceDsh2BymUbHTUEsAOaUyoMRV/FLmU/CvULrEIRNr
+	 Vf1Tk5Z8Si5sqIjyyWGL0OuGA9m7tEb8rqCGYsyBDwseVBN8ohg8IxYjG1s1bB8ovScPO
+	 e/SK1KA5eiw0UutiKOGlUryh5tNus7Y+jg38ZAluaMucloHYH8/z/FQAloASLVGeC66oP
+	 vl4m2Bjez7tRWeVlWwiRPDfKBI9dDcttjfXInWdHW6K0bPooZ7slrgebAs5US49bxcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744454;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=lxVjQ4hO1Z66wWkhV5B72I0KUmu3QkORKdckVUsqeH4=;
-	b=y55Sgey21wCjXAE1+cwhBAAnV/cXECbC8arinFXlq/o+EOIcwBVyirjchGSlTS9WsAEW
-	 e19iNUrM76o7PABTXVmWcqal7RW8bzDC41ivcs8jLzP1WBWi7AdAl0guOpbBrltAwNbJG
-	 7io9V0kzDl4za59xRSKDDxxJpeEd0p924HLREZz4XqB4rnlYxfzB3YvyRkzF00NmFc2eq
-	 A9/aCYc2TgwJpKJfe9jl0HrdZ9+k94Wi6uzqxGcIazUA4jcloCaTyfVqdNzcdNznkqmJj
-	 B8X58VBJmnKH/wzl9D5yDW0mtwtnVz8RltoO5OiGUw0VovBkqEBp6q5CeIbAOkG9/sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744488;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nDUbDwN5y2UbSeZj48MyAkOvOtPmmlOVau7fE0vpULY=;
+	b=v4Dr3T9JZHyt0e/efwk5zAokkUnpZ90wlxd7yJkPIs/nFMucQvPUGzjelZccTtFlAik/
+	 UPBhYi4hMJMLVgQ1CA6t4hvTBCgi3LrFi2YngBgT9GrIQG+SHyJman/rBh2WIkPEInn4k
+	 Xn4qDl5QAs6OKjrKerYmn4kEKvP6dk/QqcStpZiKNy3HoW9B2PxOPYFaXvZmeMkVLd+JG
+	 6Zg3PAXBDzqEfhZgMLwiYIT2ZnmCc40zcffizLt1SIX9PLB7ggGEb54y2XHV8AGkM4wQJ
+	 3TEXBbmy2eYaYThpDQ4xI2P8LgARwBEeliUIXEJXwNnXboDK8h1wcgJksMZLbum6vTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=G9Qv6gJk;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kocDPjzk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17DE606A33E
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B17DE606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA35F606A32F;
+	Tue,  8 Dec 2026 15:41:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=G9Qv6gJk
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id auaJxd9SxAR1iaxJFxclC3; Tue, 08 Dec 2026 15:40:53 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id axJExzK4mDPUgaxJExspZS; Tue, 08 Dec 2026 15:40:53 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b182505
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
- a=VwQbUJbxAAAA:8 a=BZLYBcVZHIhoVdXYYtAA:9 a=CjuIK1q_8ugA:10
- a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=lxVjQ4hO1Z66wWkhV5B72I0KUmu3QkORKdckVUsqeH4=; b=G9Qv6gJk9OgRodguVJXwOvmdf1
-	wjOBVzL2ZWKTR2iQM9BpbM/aVNdZAyY1KkI5rZ/BBz9RKLu7RmzzUCrMedLOSkk5GEUPvvZLnPLik
-	GWjFy9Flf84Xk44xTP9L7BmCoeoEIdusAscbd84W1/EAUFhXJyMDItobQTqq5jinsDbiSGzGN1WvF
-	XjzYgUB1+Mgo71VHa0KZ1VkMqX9ZZmwzjJu6mcTJJNTJR730veCROEbhu8w6Cv+aIj9mPNAmfQ/mB
-	Am7ZBsumIEEPHIIA+CbJM2LgJVxtwp8gyXbdj+nyH9zMXOnLLFfHAmp8ddet3uuiAiOTD+TvQ7y+Y
-	zIi9udbw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54052 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaxJE-000000002Ku-145f;
-	Tue, 08 Dec 2026 21:10:52 +0530
-Date: Tue, 8 Dec 2026 07:40:51 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Lee Jones <lee@kernel.org>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Alan Cox <alan@lxorguk.ukuu.org.uk>,
-	Cavium Inc <support@cavium.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] watchdog: octeon-wdt: Serialise countdown and IRQ
- state with per-CPU raw spinlock
-Message-ID: <bd18e220-9d20-43a3-abf2-af049c310235@roeck-us.net>
-References: <20261208125014.4059679-1-lee@kernel.org>
- <20261208125014.4059679-4-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kocDPjzk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EB7A1F0092B;
+	Tue,  8 Dec 2026 15:41:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744488;
+	bh=nDUbDwN5y2UbSeZj48MyAkOvOtPmmlOVau7fE0vpULY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kocDPjzk9ix3OYUkbyoX8LJtvwWc+Tbr2xrJVq4OczT4VOQXCAvZzW3651T3Z66Cf
+	 M8QxNbxKup/TQrzn42/Od0VrlDrRa6xlYa7hxvzAUpHe0OneYHnTHYPUvRIPkhF6F5
+	 bfrXlvhBKzNKQryIE4vio0LF3Z/kmOVYUUUPo+qjFO+3Xp06zOqdbzfoWxHyYkontq
+	 OBeqIn6fTA8g69bVRrRohSbJifSrmaRQM/kIsJ3dkGlFHtcBG3zys7VXPtWUOG1c3J
+	 yRMSvUSWaDVCO1wBxJCiAZVcICukDYoqeoUv0KkuGwBqAEiNedl4NZZ04AH4+Z/iK/
+	 GUlnYFvN0Ghlw==
+Date: Tue, 8 Dec 2026 09:41:26 -0600
+From: Rob Herring <robh@kernel.org>
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: media: qcom,mahua-iris: Add Mahua
+ video codec
+Message-ID: <20261208154126.GA373793-robh@kernel.org>
+References: <20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com>
+ <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,52 +70,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208125014.4059679-4-lee@kernel.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaxJE-000000002Ku-145f
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:54052
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 26
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOPF0NaJIU8cckcz/xvmiIgjg8LEjfyUAhKLWGlQZ6E2wdnaPBNRcehIXIesSFvT9Ecn7c6rSNj/xHBWmHcJazLTRJXhFXG/8ljdHGuMWBgGLr/grh3A
- ZsavoYEaVHJ5DfKUb2yC1uele2RqgDvUvE62wHW2Q2I7e1nxeLUgrjuc28GL1r62NIq/qTG/+f/mSOctTBHN3ifedTwyNM2WnbBqmsuWMKpW5guHvYi7Ap2e
+In-Reply-To: <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
 
-On Tue, Dec 08, 2026 at 12:49:57PM +0000, Lee Jones wrote:
-> octeon_wdt_poke_irq() runs in hardirq context (IRQF_NO_THREAD) and
-> updates per_cpu_countdown[], disables the watchdog IRQ, and clears
-> irq_enabled_cpus without locking.  Concurrently, octeon_wdt_ping()
-> writes per_cpu_countdown[] and tests irq_enabled_cpus in process
-> context.  This allows octeon_wdt_ping() to miss the cleared bit and
-> leave the watchdog IRQ permanently disabled, or lose a countdown reset.
+On Mon, Nov 30, 2026 at 04:00:16PM -0800, Deepa Guthyappa Madivalara wrote:
+> Add a devicetree binding for the Iris3.9 video encoder and decoder block
+> found on the Qualcomm Mahua SoC. This is a single core derivative,
+> leveraging most of Glymur data with the clks, resets present only
+> for vcodec0 core.
 > 
-> Protect per-CPU countdown and IRQ-enable state with a per-CPU
-> raw_spinlock_t across the IRQ handler, ping, and CPU hotplug callbacks
-> so hardirq handlers on different CPUs never contend with one another,
-> use READ_ONCE()/WRITE_ONCE() for do_countdown and countdown_reset,
-> defer enable_irq() and panic() until after the lock is released, and
-> guard online-CPU iterations with cpus_read_lock().
+> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/media/qcom,mahua-iris.yaml | 200 +++++++++++++++++++++
+>  1 file changed, 200 insertions(+)
 > 
-> Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
-> Closes: https://sashiko.dev/#/bug/linux-1d98fa88-4055-42e9-b51b-69f0073793a8
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> diff --git a/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
+> new file mode 100644
+> index 0000000000000000000000000000000000000000..5a96fd4ea08422daf3eb0fa832a75a4994e86ffa
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
+> @@ -0,0 +1,200 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/media/qcom,mahua-iris.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm Mahua SoC Iris video encoder and decoder
+> +
+> +maintainers:
+> +  - Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> +
+> +description:
+> +  The Iris video processing unit on Qualcomm Mahua SoC is a video encode and
+> +  decode accelerator.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,mahua-iris
+> +
+> +  clocks:
+> +    maxItems: 6
+> +
+> +  clock-names:
+> +    items:
+> +      - const: core_iface
+> +      - const: core
+> +      - const: vcodec0_core
+> +      - const: vcodec0_iface
+> +      - const: core_freerun
+> +      - const: vcodec0_core_freerun
+> +
+> +  dma-coherent: true
+> +
+> +  interconnects:
+> +    maxItems: 2
+> +
+> +  interconnect-names:
+> +    items:
+> +      - const: cpu-cfg
+> +      - const: video-mem
+> +
+> +  non-pixel:
 
-Applied.
+Nodes go last in property ordering.
 
-Note that I split the patch into two parts: One as bug fix, and one
-to address panic_on_timeout handling in watchdog-next.
+> +    type: object
 
-Thanks,
-Guenter
+blank line
+
+> +    properties:
+> +      iommus:
+> +        maxItems: 3
