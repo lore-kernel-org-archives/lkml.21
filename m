@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698327;
-	b=5qC3sw30ClRRMCiD3TTFEeFW4h4ermPIaFxQ+2VyPAT+lsh5mHxrW7oqK6EjYqZJps7S
-	 yvU2vZfgcy/kb6SAnNlpXWvRTUYTmXFsJCR3d4ghr60NSVv34bbyncGFGZe7GyRV/FbGH
-	 Nk8c/udJOnOyS8AxrawKjiJvrbliuDnwsdwKzUQdHPF8pxMo0jK8mDFeTQdDZMJojdLQy
-	 kOZaHy6lbNR2X+rOj5UEtr91H0lPjij/+ucxFBC86tvEbhwhCi5fJfu+4YAeIwAdRITl3
-	 /Za5p9TulczeVZglJVbifBCC9cIslhIsjcGvIdorNsj++XodppS1InGFnwUL/YKpoIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698327;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KXR/KkUTxylnZVH3vz8n/dh+u54ABGhjNOU+mN3YdV8=;
-	b=ezlPBkv7V4EG1bezZCP2YAQGlBmXAO80npWrcF+yUCrguNKTGk4DaYc66DVoiXPh/8EW
-	 UKfPJ2iPBi1yG2QURRWvaDpIq/e7ctb97GZHSMClYWLga0Fx94GERJqqFXyOVk/8KXVm3
-	 4xAFNR/3BZzUJ8fYYb3KCx/EVCHBzPMLRsEiBh/mka9iEdbpTHpjVu/xNNDQzAYPS5jCy
-	 uIe7NlSYnCHcHUd6aGVuLCPI2fu6ClRRhbcLDmB0i7a7f+Ge+q8KDBqGzjY22P/vghimA
-	 PDkjyf4oIQ+FzIJJ9aMhhPZPRESmEqfAlvpxz7kqGzyzkJ/aoFALeFBcS3eP7J0esMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmWNoM0v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796698347;
+	b=ndHkXY94w9DLNy/MxDh9Uv6gFfvcpp/Z7j25f2QWQD4/3M/QLpsO41EzUz93m0fa66SD
+	 lmE0/VfoDbrEIk+rxJWanTp2Ax3wsIu8XEL70ALT1g7+Oe1siitJuTepdV8Va9YNdyTQ/
+	 uOi9G5GYkRXj6g+tUMfKmWIR3caqr+lM36ktdD5zZ2TlfJkBinM3QX/MB13XZYiq0aCYn
+	 HNxqYE4zoFGss9tr+Ssl6ZsDpGsmgOlay0oyFs7MBkjPjhEdjmeXgkWXIBDXTlAfvxeEj
+	 jMs1KyIM32rfBcpRYgcYYhmy98aBJfTivuyAClHo+/8p0AhVI78KHdl2SYf1nakTdnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698347;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Rl5BCiGWnotSBQnMm+hVPu5MGGzSvLtgzTlz89TEWW4=;
+	b=3es3vyHz2662BwDrgOubcQHj2AeFWLp0ANblmd5moRPViJ/YRh1euMxldD3AWfZBAVi1
+	 XDjrOr4kBxm0dLcBzzWFvZbwVy3pcFGByksD1837AW4ftbKTjo8YYRiLGm5RV6Kaf3rRW
+	 YoaPwAX++HGZ0QaVaTz+5aAM6aD2Wx9n7JbCiDOS1gBNgaKAjxs3fr8Tgi6WECG/P8xfv
+	 y7gB40G/+f1P94fUw3xLv9yEU5VTuhCtU53k4Na9Vag9mTMXvIAdPiNfFcioudbgePbuQ
+	 9zSxu3sHF+CEwg3La2Ipm3gawQdf1wR6Jprgqa9hahCwXaSCMTzw0SzXM9IpGDqTyAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8STr12L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA1D606A32D;
-	Tue,  8 Dec 2026 02:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A661606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A661606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmWNoM0v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A3471F0092B;
-	Tue,  8 Dec 2026 02:52:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796698326;
-	bh=KXR/KkUTxylnZVH3vz8n/dh+u54ABGhjNOU+mN3YdV8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jmWNoM0vkcshnNlye34izhpGGFsYSjYf9ahA6sMruesns+k4zin+o8+DWvLDYazPf
-	 wOqiR6KE5ezX1MmJZKQHBQCtLHIb7uCHlY/X2G4+N7SyAFCqcZth5owv/VRNukWo2g
-	 Dqrk6J+EZCk35CL6OL3N3AC5EEnqDtNLzu0L5+eP2M9QsjiEpOkZs8hUVYM0jXosog
-	 mI3/oXKSazZ4crZ7y36m8xF7RQC24L8nwX/j3NDqzsfZbN5KQPM8rq8j+IVejLoMsb
-	 beSRe7QuXM+V00GOGCcVZptxGQ4TAEWCWbq3cF6yMkB+FNBP8wabg0tG6JseELCu9n
-	 wXrsYVNGBspjg==
-Date: Tue, 8 Dec 2026 02:51:59 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Scott Collyer <scollyer@google.com>
-Cc: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
- Guenter Roeck <groeck@chromium.org>, David Lechner <dlechner@baylibre.com>,
- "Nuno =?UTF-8?B?U8Oh?=" <nuno.sa@analog.com>, Andy Shevchenko
- <andy@kernel.org>, Gwendal Grignou <gwendal@chromium.org>,
- chrome-platform@lists.linux.dev, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] iio: cros_ec: Restore sensor configuration on
- EC_HOST_EVENT_INTERFACE_READY
-Message-ID: <20261208025159.43a3b976@jic23-hlaptop>
-In-Reply-To: <20261207232146.3649746-3-scollyer@google.com>
-References: <20261207232146.3649746-1-scollyer@google.com>
-	<20261207232146.3649746-3-scollyer@google.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8STr12L
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3afebb70b8dso32127121fa.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:52:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796698346; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Bcg4a5RAy237mkszTy1j3KrJ2K/EMrpziUIkQay0I9xcV+vO3gJgBRt9/JzQdH3lgY
+         lUvFSJt9cIWyPEIe74QpVpWbeEtwuLeI8aY7OuL/46005BUEkcu3XPKgD+uqvi2kba4N
+         1JDxWe5220nYJii7OKuKXrY8+qo45r/q2JY0yi4B4IH1KAuPZ5qvuZ06jMk+YG7paMP6
+         KQEBJP0KRfv3IxZU477OjN7r5dgWmyhjVq2kZ5l3Yb1RV2Aqb/GR/nYMbRzO84hkrwvd
+         7vGxcZu7EcOIXJo8rObN0ocqJ6Xiw99Bq7EpbU/PRh0IhCBOC7K+IAqWgne/rfy89GL/
+         dU9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rl5BCiGWnotSBQnMm+hVPu5MGGzSvLtgzTlz89TEWW4=;
+        fh=8+8b40IRhU2Lmxjc+upZ4IU3QX8vpZPlLiLwLmKyrdI=;
+        b=Xg1UCPNSkGZMHlzJzzzzDi54gxbTPReXxLxmmNhV6PXjU13Nu8Qh6kKafl8JQgm5X/
+         6SMzJqnaqZOUncXS35J4Fs3Bnz6BvUfSbepj+ba81tFdSwg67mf9AdXSTqAj06yWCcNz
+         ZdvZo0+/X3bV+P1L0qPVe6Hr2J0/ZC93Frb+1NySmh8k+y9oJyayOkFRghMjd36ek1JC
+         GypHv+Ym+yYdq0s/TktkaOqsRWVg5mozCi2jAat8oU0Uhe/h7Qbb4+mMbtBmM2oYYEJm
+         pf/Dqd9HUJas6nr5DlYX35gRkCpJG42QvhCuIPuia4qSqjoQGc7IneWgEnDpJhzS4EeX
+         Wa9w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796698346; x=1797303146; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rl5BCiGWnotSBQnMm+hVPu5MGGzSvLtgzTlz89TEWW4=;
+        b=i8STr12LtUv3TNRsPp8ohNzWFAVQ8P9pXVLeUK7DZertgl9JE5C8NoaOL8KAq9KPKn
+         bUx7/ZPKKiOBtIaB9Mnu7cjYe1nhvBA5Jj/OXAjZ/ges4RiXq0zoiJ7Qh9+ov9INR64/
+         TCtLBFLD9sUXnQJh6wrsycZARK6T3TztqkZMUfLlc2182Z8yXRZgFXR2RlRlnQl+eaom
+         qU0rcRXSmXkM3sVLHvZGJeJAEYC2S/+QJOF1iUC/1smtY+DlEu/6hE98slQ+DCos90kr
+         EGNy3ZfiiZX8ezrBc25/dCEKO4j0yzIZlImXYOCnmfgEd6tIhIRtUpXS5/4eLTIcxCVm
+         zEOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796698346; x=1797303146;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rl5BCiGWnotSBQnMm+hVPu5MGGzSvLtgzTlz89TEWW4=;
+        b=g4KZMoKZ4JtUH6yWgcI/AbLXwC2Byx2qnoEXhsFrGEVt1zLeunI4v7lkiw+A9hQx3I
+         34wqprUQ8GAgAE0TfEX7x6ExDUpeVS36olKQhZWkHCMnferf4AfPVv00iAn4lagcmWYa
+         8VxYjZU6KLxJJVCqxAapcoy9SR4nn7Pxe9kloU9rvsv+drve5zNSZQzZ0UmaBcKsp8+C
+         JTihgOUYHmroG9jSxDFpcOOYLtrQq7feWqm1zYuEqRKTQlUtIBM6qbqfPsjTtkS9cV6c
+         Y8IxFJHbtWs18EPFcz6LUMwbmfdmmgf+PFczknRVVmchFcyvHY2qebyiOPKOOF3f6+c2
+         329g==
+X-Forwarded-Encrypted: i=1; AL+hErGyxiBgsF/PFw8fdAc6pDvtIed3xhKnQwg8/9/OTFKMAmFfc5YzxPd4dF+JcXca86VEqfB0uvzdC6F6Rag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWRE3+rFoycS7CldrdCt/nwDaQMPm1U0DPByKjD3bAAKBR3rFy
+	WVF9/Al0ZqYgsmC10GaSd7JfCtugKg6dXvC3BtB+6kePUiSSjcuQwgjRymYpe3WwF7Nn+Hzh8V6
+	Y3MvpQukWKHu4Tby4bwJsTd0q7zZW910=
+X-Gm-Gg: AZFdTZeOONGfE6Lu1OxAgxJ3ljn5ACuFXMJEgMQKvnea/UnkKND77tHooqdRuRyFLk1
+	EubTJlB5WpNmjfx6oJSeonSNcmCvUYc71MFSQVqA1QPyGl0jhuLUuPrkegclk5OMpe/F0QdIep0
+	yktTSTrc6DHPBLXAwJPutEIQXHbDcWDrane0OroM1EgPzPvt1Ri+ELjWC3+t+KjiHqPaXVBq1Tg
+	G0e5EzFZ0UbS7/GskPq7nL2wlQwCCu+Y5WCQiLnMIR1S6U67hDYbpFHVYoKLV1VrsDyJzoQ5VlY
+	b/uhRajLVG/sJCdGpU76PFD2DKGxOtKUyCPugpN531uwRYOKXolo0t6RZAEDGfgrGlzvj8yGFMT
+	fecuBbyOdEk7/FI8FX8SGJ9r7jqLE3dyb+LfVeJJeIpT+Vks2J+Y4MdahRBZ353iVIn+JOdh6ly
+	fmTOE5lPd1X8Z/LlHPztGKcYX0TXwbt0cUbht/tEpsJ/faFrBmNnkdluixHWGVUzB/bvePu0pmE
+	I3I4PxOi+Zd
+X-Received: by 2002:a05:6512:3087:b0:5c3:abc3:305f with SMTP id
+ 2adb3069b0e04-5c3abc33373mr125392e87.9.1796698345522; Mon, 07 Dec 2026
+ 18:52:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,89 +106,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261127165626.1352471-1-linmag7@gmail.com>
+In-Reply-To: <20261127165626.1352471-1-linmag7@gmail.com>
+From: Matt Turner <mattst88@gmail.com>
+Date: Mon, 7 Dec 2026 21:52:12 -0500
+X-Gm-Features: Aa3M54p7TB60EZtvsMVjeMfGVew_WcZ-9ZNKEMMP_LoOm70BiuaJyy7rOpFbMTA
+Message-ID: <CAEdQ38FmoG2iqqi0DK4Ci602WJutjgH+wU=SMDxeveAJscGiWQ@mail.gmail.com>
+Subject: Re: [PATCH v4 0/2] alpha: enable DMA CMA support
+To: Magnus Lindholm <linmag7@gmail.com>
+Cc: richard.henderson@linaro.org, linux-kernel@vger.kernel.org, 
+	linux-alpha@vger.kernel.org, m.szyprowski@samsung.com, kuba@kernel.org, 
+	u.kleine-koenig@baylibre.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon,  7 Dec 2026 15:21:46 -0800
-Scott Collyer <scollyer@google.com> wrote:
+On Fri, Nov 27, 2026 at 11:57=E2=80=AFAM Magnus Lindholm <linmag7@gmail.com=
+> wrote:
+> This series enables CMA for Alpha coherent DMA allocations and parses
+> early parameters before reserving the CMA area.
 
-> When an integrated sensor hub running ChromeOS EC firmware (such as an
-> Intel ISH or similar auxiliary sensor coprocessor) resets in-place while
-> the AP stays running (for example, following a firmware panic or a
-> host-initiated ISHTP reset), the firmware reinitializes its motion
-> sensors to default settings with sampling disabled (ODR = 0), then emits
-> EC_HOST_EVENT_INTERFACE_READY. Active userspace sensor streams stall
-> until clients close and reconfigure the sensors.
-> 
-> Cache each sensor's sampling frequency (ODR) and report latency
-> (EC rate) in struct cros_ec_sensors_core_state alongside the existing
-> cached range, and register an event_notifier callback at priority -2 in
-> cros_ec_sensors_core_register() for FIFO-backed sensors to replay the
-> cached range, EC rate, and ODR back to the sensor hub after
-> cros_ec_ready_event() (priority 0) and cros_ec_sensorhub_event()
-> (priority -1) complete. Unregister the notifier in
-> cros_ec_sensors_core_clean().
-> 
-> Signed-off-by: Scott Collyer <scollyer@google.com>
-Only real comment is a naming question.
+Tested on an ES47 (Marvel, 2 CPUs, 8 GiB), both on the
+dma_alloc_coherent_node_api tag and on for-next with CONFIG_JUMP_LABEL=3Dy.
 
-You could refactor stuff to make more re use of code, but it is perhaps
-not worth it.  To me this looks fine but I'll want input from those
-more familiar with cros_ec than I am.
+The default area ends up at 0x3f000000, just below Marvel's 1 GiB
+direct-map window. I hacked up a module that calls dma_alloc_coherent()
+on the tg3 for sizes from 1 byte to 12 MiB, on each CPU. Everything
+bigger than a page came out of CMA, zeroed, with a direct-map address,
+and the alloc/release counters in /sys/kernel/mm/cma matched. cma=3D64M
+and cma=3D0 did what you'd expect, and cma=3D16M@0x40000000 (above the
+window) fell back to SG mappings.
 
-I'm also curious as to whether similar applies to the cros_ec
-power monitor driver that is currently under review.
+On for-next, sysctl.vm.mem_profiling=3D1 enables its static keys from the
+new parse_early_param() call without complaint.
 
-> ---
->  .../cros_ec_sensors/cros_ec_sensors_core.c    | 80 ++++++++++++++++++-
->  .../linux/iio/common/cros_ec_sensors_core.h   | 10 +++
->  2 files changed, 86 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-> index d03e40c91582..3fbb9ea80161 100644
-> --- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-> +++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-
-> @@ -211,6 +214,58 @@ int cros_ec_sensors_push_data(struct iio_dev *indio_dev,
->  }
->  EXPORT_SYMBOL_GPL(cros_ec_sensors_push_data);
->  
-> +static int cros_ec_sensors_restore_range(struct cros_ec_sensors_core_state *st)
-
-See below. Perhaps needs a rename given how it is used.
-
-> +{
-> +	st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
-> +	st->param.sensor_range.data = st->curr_range;
-> +	st->param.sensor_range.roundup = 1;
-> +	return cros_ec_motion_send_host_cmd(st, 0);
-> +}
-> +
-
-
-> @@ -843,6 +916,8 @@ int cros_ec_sensors_core_write(struct cros_ec_sensors_core_state *st,
->  		ret = cros_ec_motion_send_host_cmd(st, 0);
->  		if (ret)
->  			break;
-> +		if (frequency >= 0)
-> +			st->curr_freq = frequency;
->  
->  		/* Flush the FIFO when a sensor is stopped.
->  		 * If the FIFO has just been emptied, pending samples will be
-> @@ -870,10 +945,7 @@ static int cros_ec_sensors_resume(struct device *dev)
->  
->  	if (st->range_updated) {
->  		mutex_lock(&st->cmd_lock);
-> -		st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
-> -		st->param.sensor_range.data = st->curr_range;
-> -		st->param.sensor_range.roundup = 1;
-> -		ret = cros_ec_motion_send_host_cmd(st, 0);
-> +		ret = cros_ec_sensors_restore_range(st);
-
-Given here it isn't being used to restore anything that was set
-previously, perhaps rename to _set_range()?
-
->  		mutex_unlock(&st->cmd_lock);
->  	}
->  	return ret;
-
+Tested-by: Matt Turner <mattst88@gmail.com>
+Reviewed-by: Matt Turner <mattst88@gmail.com>
