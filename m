@@ -1,71 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751889;
-	b=HQJZKTB92y4vojXTaTrWRFz2VyPi0WlbVgEI4w0HdHGf3UKuQT6TiW3xxDAUMRr0ptG5
-	 B3jeyrlkSvVf7N2srmzXZqCFL4FdQDJWCCVTxprqKMmGCxdEXLS/hSfVg1OUEkbLZtyzl
-	 M3GHrfvHdbM1jWk5sQT7cx39XEL0bF1ScR5dquGQHss9Ww654LntLd0UNESZhVXqKCsX0
-	 uV0cVyB0btTPmhpg4aLqRWpXctALXlKz3bWpj66pDllfghEUjsgDWJ1TVQpypqO8TPJ2c
-	 TbQLkDrvyqdfXVFS3i2qcy+hPaJBpTIlA2IlqizYrqSlxuCBidqO9z6Sc3cedp1D00A==
+	t=1796751939;
+	b=04jMmh+7cc/21dmZtgUGSNRMRvO5cYsaTq76hSzbbMHs/wN26ZtR+mFtXnL/OkBMHrMc
+	 PzxBwYl7aPFxFeC8lbZqowFcV4iz5vA3RfwLXZ8KscxxrYB2qG7yrdVGLpD16/65ZifH5
+	 ukUar0B+F3vEU3JId5P6C+EJBiwRCTwsRkhmQ8ejdTyy9oq893xBVQpobt0UDdmGpsdxW
+	 hGzesT7x6pUSgsvLJr//Fug0NXBIEWPLswYeYP0eqsjo+hLNBjh/FqPw4asV15Bhbw5Wn
+	 RNUTrPpBUiMcdSo/NNNeQat7NbVcuVtcZ4dgzJoA10cTb8HApuDxbxTQu3nCYxHYtzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751889;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=4pNRSZxbEFpi2Q9UUBQYichENyN8k45OnFrIKY4uZqw=;
-	b=ufOm3FnvJ/iAM8VJMs8bBZABLidsm+ZqSXekNvqclE83SUyFTsTyZNKHuF43ZXGmViEw
-	 Q7FODJKw8w2tOZpXXUnIiO9GDLQKrsdUo+vOzpMZwvPMgQvnWfANy8ZhkOjV1La/Zk/kJ
-	 nRvI6E9pBHRFAvk4GKuhRiyRmkc1m2B8yiyAxC7+EciDYDJaTIrDlKxFroSlwILlUUBJH
-	 mf5cKWV++q0q6OVJqjgf80FQs8EKh7+k7kRskq5IH6vtRYOGMfkUZhpAUpQQHo9A75nLe
-	 lyMzxV7nmnGbrVrfN/t7pIZy09+Atxj5AvKChongc6pHhWdamVCGXa5Y9Y1l8u0HgUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751939;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=Dbwogc6cJ7FeqcjFJelYo6vvtBrbARWEpjVOsJ6ol2Q=;
+	b=umhYqXoIWgSU+Tj8pHzux+KGMeS4rKTkETw8Y9vpq4oi/vrwOcHDUQjkiksdXnfoseIU
+	 7n7noxkEMHcYERLRqlOM7zjTQadHZcNXuDHv8jXOwJFgkL+RApYpyTLhM9RRi+lO5oRdU
+	 TdBm+xSvjSyKaM2t0CGaHMtfVd4mc/LpIvaf9rwpnz0HWQds57AgUFojuRhRABymzY+hq
+	 Ns90iMOHcuwCUXojkTv5CCGYNgR9+xQlJUcbvEzIDV63k+mylJX8uML7DiM3j5TFnnZUO
+	 pL0hpe9Xcjh/j5lB6l3AIqtncJ2Fkj0kSKpD03K++ngcuR9xTFWPZkyJhm1WNuSQUPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WBX7tBqP;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	dmarc=none header.from=paulson-ellis.org;
+	spf=pass smtp.mailfrom=em992990.paulson-ellis.org;
+	dkim=pass header.d=paulson-ellis.org header.i=@paulson-ellis.org header.a=rsa-sha256 header.s=s992990 header.b=jjbbBSgL;
+	arc=none smtp.remote-ip=158.120.85.99
+Received: from e3i355.smtp2go.com (e3i355.smtp2go.com [158.120.85.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D9F606A32F;
-	Tue,  8 Dec 2026 17:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76D9F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B9B606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B9B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=paulson-ellis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em992990.paulson-ellis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WBX7tBqP
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8464CA7232;
-	Tue,  8 Dec 2026 17:44:44 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 3178B80013;
-	Tue,  8 Dec 2026 17:44:39 +0000 (UTC)
-Date: Tue, 8 Dec 2026 12:44:38 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Nam Cao <namcao@linutronix.de>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
- linux-perf-users@vger.kernel.org, David Hildenbrand <david@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
- <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>, Justinien Bouron
- <jbouron@amazon.com>
-Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
-Message-ID: <20261208124438.1827522c@gandalf.local.home>
-In-Reply-To: <87o6avj02k.fsf@yellow.woof>
-References: <cover.1796634200.git.namcao@linutronix.de>
-	<456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-	<20261207110400.1032794d@gandalf.local.home>
-	<87o6avj02k.fsf@yellow.woof>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=paulson-ellis.org header.i=@paulson-ellis.org header.a=rsa-sha256 header.s=s992990 header.b=jjbbBSgL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=paulson-ellis.org; i=@paulson-ellis.org; q=dns/txt; s=s992990;
+ t=1796751936; h=from : subject : to : message-id : date :
+ list-unsubscribe : list-unsubscribe-post;
+ bh=Dbwogc6cJ7FeqcjFJelYo6vvtBrbARWEpjVOsJ6ol2Q=;
+ b=jjbbBSgLd7MFnE+gQY+NuPKBAsEh/o76WfbO+L8fR1l/koE3U7zAmKf5SLuIfKtXZh49/
+ sV5qL9HdhHcH2NKgqOXZXCKJWLGZdCPQ6NatGfrftxu2jtwkfR6ZhF9mz9KherLI8A1tR/e
+ BrTmkVEdwNntQIk9LGGWZnDcLT6ZPVIIUqTI9Z/cDu6+Etl1n6J9oO2GddTw+TuuVkTpuwz
+ ufUei0qi9Yid/0WsElwHPIBYildAsIBA3n0MOJy2KSnk/pljvB6KUvJlFBpmQVkTqIgt4FN
+ SIiJkT/GXCQfKltNcc2E0Ld/ylA2iXIvjzfk/UoqrSjENac2jZ23QtdkmSTQ==
+Received: from [10.133.246.224] (helo=mail-ed1-f50.google.com)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
+	(Exim 4.100.3)
+	(envelope-from <chris@paulson-ellis.org>)
+	id 1xazFu-FnQW0hQ0nOl-HK02
+	for linux-kernel@vger.kernel.org;
+	Tue, 08 Dec 2026 17:45:34 +0000
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so57726a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:45:34 -0800 (PST)
+X-Forwarded-Encrypted:
+ i=1; AL+hErEc8yuftnQwOu1Ju1TwVZTweMnebYRfrYqjY1lWPEVuOJaddE2YOafolcnze+Em166954qufHcdjl72+9U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzb3lGZnMF39FmdS48xgfaFgaszMdO7E15BUqxl4pR+e0TZas3
+	jo82DTOjr29odA8bSgzdZQYgRv6RETqpwXmPW0cwFkbpjLk1i8viii43rLS4if5JNOf1aL6ZWCP
+	Q3a7fmdUiB/f7rb7tPQvl7pAqptHki8E=
+X-Received: by 2002:a05:6402:4506:b0:6bd:5e2e:7b40 with SMTP id
+ 4fb4d7f45d1cf-6bd5e2e82a3mr2691478a12.8.1796751933388; Tue, 08 Dec 2026
+ 09:45:33 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,35 +71,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 3178B80013
-X-Stat-Signature: jwzmx1s5k7ib1msrrwynxtbpxmha331n
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18wCgzq9uHLiRefszk/4wisSD97jpVsHAE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=4pNRSZxbEFpi2Q9UUBQYichENyN8k45OnFrIKY4uZqw=; b=WBX7tBqPfJX6KsmgzPMNspa2Wzxj/Uqz0tL0XzzH4qwTdLReIJ8sPcn2ktQj8nHOFZ28uTFmgeOwTZ9OGQb8By61s6u3udXd3llKnKT8rymUNMHmpLqCKphtm1qSPcXAcMxAY1gs1A+8vIOZeGj4WNB29JuCyRzFFuiF4PCPftc=
-X-HE-Tag: 1796751879-830636
-X-HE-Meta: U2FsdGVkX19ujZnn9jfsdsipfeaegdoM42imtNcMs8CD6Dvy7rE2IR033EkxHybgmgiEdWfYnTfMOmTJdMnxCQ/+DDEKePc/F8sUCIsPwxu5w7r3iCJE5m21QWM4MftrPMxETozjbakIYDipov7os8LXx8/pM+wcLDVgeJv6umWlu88Phgf3GcLlRn0ai/+Oh9RitxBVa8qnauslq3UxrztkiqnKaHFHgZ+TM4bZzyFwhk73NVB01zIwjYJLQwQAXLIhA7GuqL3PjgatpJ0DI3y7f35fswSLrJy4ivMFVypW4bMzdhKWSMt7Zjiu/Npif5fLOfExdwsbnIwJ3WvBVTIwi5nGt41k9P/qJSfqBLaV+oMN20wx/SpVstzoBJBbjnMeDl1UQvBg1+zXvFqG7w==
+References: <58e11487-296b-4c95-b2e3-fbe60886a971@intel.com> <20261208104208.125856-1-dev@deq.rocks>
+In-Reply-To: <20261208104208.125856-1-dev@deq.rocks>
+From: Chris Paulson-Ellis <chris@paulson-ellis.org>
+Date: Tue, 8 Dec 2026 17:45:22 +0000
+X-Gmail-Original-Message-ID: <CAOo6X3_QfggPnw92NaGGm+bOhTpOkzHpLjqSK3wdEN=FvgxJcg@mail.gmail.com>
+X-Gm-Features: Aa3M54qXH5Fu7-4K8UwtUnqrSW82o-UDV9PkvhMZQnO6xo6PtcOHHa8I6KAAKtM
+Message-ID: <CAOo6X3_QfggPnw92NaGGm+bOhTpOkzHpLjqSK3wdEN=FvgxJcg@mail.gmail.com>
+Subject: Re: [PATCH v2] x86/cache: Restore AP cache state while bringing CPUs
+ online on resume
+To: Andre Eikmeyer <dev@deq.rocks>
+Cc: tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
+	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
+	linux-kernel@vger.kernel.org, rafael@kernel.org, linux-pm@vger.kernel.org, 
+	lukas@wunner.de, yu.c.chen@intel.com, Juergen Gross <jgross@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 992990m:992990a9tohFO:992990sIjReWnLp8
+X-smtpcorp-track: X5C8gjwGJQb-.E2UqiCKypVet.7PsiMgJny2w
 
-On Tue, 08 Dec 2026 15:53:23 +0100
-Nam Cao <namcao@linutronix.de> wrote:
+On Tue, 8 Dec 2026 at 10:42, Andre Eikmeyer <dev@deq.rocks> wrote:
+>
+> Chris Paulson-Ellis reported the same on a mid-2015 MacBook Pro and
+> proposed to set up the APs right away when the MTRRs of the boot CPU
+> changed across suspend. This patch does not add such a check. It
+> removes the resume special case, so resume takes the same path as CPU
+> hotplug.
 
-> Steven Rostedt <rostedt@goodmis.org> writes:
-> > BTW, there's been sever requests to me about timing the costs of page
-> > faults. I currently do it with hacks with kprobes and function tracing but
-> > it would be really useful if we could have a page fault entry and exit
-> > tracepoint for timing purposes.  
-> 
-> I think the best places for those tracepoints would be
-> kernel/entry/common.c so that we can avoid the work for every single
-> archs. We can create irqentry_exception_[enter|exit]() which would be
-> wrappers around irqentry_[enter|exit]() with the tracepoints.
-> 
-> That would be more involved, I don't think I want to include that in
-> this series.
-> 
+Hi Andre,
 
-No, but it would be a great second series ;-)
+I've tested your patch on my ancient MacBookPro11,4 and it works for
+me too, as you would expect.
 
--- Steve
+My conditional approach [1] was motivated by concerns about the
+correctness of making MTTR changes without disabling/enabling the
+cache that I described here:
+https://macbook-pro-resume-delay.pages.dev/journey#correctness-of-change
+
+I also note the comments about mttr_mutex in cache_ap_online() which
+suggest that MTTR changes are not expected on resume, again making me
+worry about the correctness of both of our approaches. Someone with
+more familiarity with the code than myself could perhaps offer their
+opinion?
+
+A bit further up in my document I described my own attempt to make
+sense of the history:
+https://macbook-pro-resume-delay.pages.dev/journey#delay-of-resume-changes-on-secondary-cpus
+
+I couldn't work out the motivation for why d0af9eed5aa9 waits until
+all CPUs are up before restoring the AP MTTRs, either from the commit
+message or from the mailing list discussions. It could be an
+optimisation, or could have been in some way necessary to fully
+satisfy the synchronisation constraints discussed in the commit
+message.  I don't know. If it was just an optimisation (this is my
+guess), then there is no information about how important that is.
+
+Regards,
+Chris.
+
+[1] https://lore.kernel.org/all/20260204-macbook-pro-mtrr-resume-fix-v1-1-25fc4326d06a@paulson-ellis.org/
