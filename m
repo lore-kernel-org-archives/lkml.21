@@ -1,70 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.195.24.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697627;
-	b=FfMZDYXwRmvfk5HOmvN9HHIVrVrn9vO6USmfveH1rGdT7OJTQxyYT9GW9xZvaMcvStIN
-	 kj53GGsnaLkN+gawajp9+UcR/9SNhMNslEjA2gtSbvSh2HGaDkwaAjtBfi2AkhsQN4nQQ
-	 dVXuQhMncaJKaN9IFeeY+zsqm2cxzVVkhlS0sjnnZDnT7rasnRw1LyQuJg3hDFX9731rv
-	 upk5jZ3Du7sewEo1pq0/njwcEsDLwwdcPI/d9o+eMow/7RyJyyVtoKKq9m/cE2lHRWINP
-	 xEA8k5DPl82LwL/xKjUy9Kek2EnlvguGiJEmGWaQXwwcKj1Z96Nc6OUFGqTC8EoSj7w==
+	t=1796697633;
+	b=s/X4jOJLk9O8WlsiP/CtYhpuw938ntYv87OxdyDNzjj/0r9oNUzC3A6UjF1LvfGnPf62
+	 MC+wgfnfR5ErH+w0nOBpcEV/5bwkPFi/UCDLXpxRfnkkIvVMUJ8Rn37NMDQKVAr7BgYCi
+	 S55CSzDekrkfSMkcSnaRJ1g2b25eqxltjtOHvrszCiH9O9UYQYjRLIqVc4jyi353IJgyE
+	 orJQDKi8AsmlV9iSv2+GGLvFOPZUL8BG4UWyR8P6Wd6e9wwtu5ys9JwvOSc2ZMRJKxz+1
+	 HpgNoEuvFrXhtgWki3MitZAecN7Z/tZh54s6aWp/qfjRJj/jK+0BwlbLcejXaKqn3xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697627;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=ZDKVyx7qQw8DxekyZ8HnOGLPgQ+Co1f/w9i5MLRo/Cc=;
-	b=5C90pk0eaCT2vBYRR8fGq/oiwpJczD3ddin4UPhHQIrj0RMc48zRfU7b7rHGsLTkBErG
-	 VJrgXyxttSxjgb4jRALPUnBUJrVDi9HGAfu1knNpjAsLXn6FOkDtsrQUiyei0ttq+zk6t
-	 mB1mGCVR499U+fG2Sl3QuofrZ4HSp19TMBl373gvCVKXujcUhk+A6smrDE5dYKufEBWIc
-	 yab+DZ5o4CiZsrhLjhTbLgMTLF+x72+2WLAeNLJQ2otPmLwaiQoJqgu2JorFZk2U8gAZJ
-	 1sUcrvAi+Yisi17lEzZatj/iZoHzrW7aTVzywa32uAeaqAAsmpACBfFgtIQAVp8kc1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697633;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=RQcERpqVDt4XiWg/+bo+v5uc5LQMIpK0hJxxBWqcl/g=;
+	b=4o4htPjGZuIAdAUug1uH/KBon8Ft73sUWxMoqilGQspzy6ZRxyVnfqlCMEppSCkgBAKT
+	 nkwuAdMNVU+CKWVIaE4+b0EW1XVCn32SHI/P1xaHEQM+97Ivqk+kRPRJw6ZDEn8TXHG4W
+	 9wZX5tBJeYz/MikfJ9LvdsStjLVqBf3jjpTBrx3WNgDHjOSF6NjcbRnBKH19ozg90w5Z1
+	 k5cAsYBfih6tbzYW4mncg/Zs9xLh4XQKKxVvbS1tryYzbLMk2c5dQ2VaoGNYwlJpRC8A0
+	 CslRVadPIumpHQuwtEiWzIYJdwAtvTXwblsDFUsHrQ3j/4Ao9siaV+d8ZaMdt99Ya/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seaslug.moe;
-	spf=pass smtp.mailfrom=rsend.seaslug.moe;
-	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=TLNUOszH;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=ZuTXzfaQ;
-	arc=none smtp.remote-ip=23.251.234.53
-Received: from e234-53.smtp-out.ap-northeast-1.amazonses.com (e234-53.smtp-out.ap-northeast-1.amazonses.com [23.251.234.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MCyMQvPR;
+	arc=none smtp.remote-ip=45.195.24.21
+Received: from mail-m2421.xmail.ntesmail.com (mail-m2421.xmail.ntesmail.com [45.195.24.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66844606A686;
-	Tue,  8 Dec 2026 02:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66844606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B60C606A335;
+	Tue,  8 Dec 2026 02:40:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B60C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=TLNUOszH;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=ZuTXzfaQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=seaslug.moe; t=1796697625;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=FTLc2ZHjvXNgiZPlPfbJPrlFTPR8XAZElZ5+bxPQ/Wo=;
-	b=TLNUOszHNnLI6BVwcYj2k4q64WayH4wkKSpKQM88czq2/TWsAKHjt7btCKVfXuZl
-	rNYKiafNJoX6zOz6jCrFSW6woSZuktdtvoO1qrSIwc5OfD4/2L20MEvmL1OoY4GSeQc
-	zSj3ZELzIvet4ihoqeLQOzWjTtC0Ug6BMmGB2N98=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796697625;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=FTLc2ZHjvXNgiZPlPfbJPrlFTPR8XAZElZ5+bxPQ/Wo=;
-	b=ZuTXzfaQsrC6EMAeqUYPFQSi6CDZ8Ehmlvow5liPPg92x8K9Yre3Ar6Ln7lJOdYE
-	UtLmiIBHmlWRPO/1YUqg55VANH5biI8jJSt2a2Ac6mEuU7XoKYQA08pM8U89D5jRfTG
-	Bm2xYOygE9NN6+RkJb5szxGVyM7kgsVGfXu/PDgs=
-In-Reply-To:
- <010601a25368ec07-187dc562-10ef-44ec-a7bf-006b407a4154-000000@ap-northeast-1.amazonses.com>
-References:
- <010601a25368ec07-187dc562-10ef-44ec-a7bf-006b407a4154-000000@ap-northeast-1.amazonses.com>
-From: Jiekai He <i@seaslug.moe>
-To: robin.clark@oss.qualcomm.com, lumag@kernel.org
-Cc: neil.armstrong@linaro.org, abhinav.kumar@linux.dev, 
-	jesszhan0024@gmail.com, sean@poorly.run, 
-	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] drm/msm/dsi: phy 7nm: derive the lane config from
- data-lanes
-Message-ID: <010601a25386110c-0bc67735-94b6-4449-bade-b5ae7319368b-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 8 Dec 2026 02:40:24 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MCyMQvPR
+Received: from [127.0.0.1] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70151bd16;
+	Tue, 8 Dec 2026 10:40:20 +0800 (GMT+08:00)
+Message-ID: <44c477b2-e311-4522-ad44-370e8b1b0dbf@rock-chips.com>
+Date: Tue, 8 Dec 2026 10:40:18 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,218 +48,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
-X-SES-Outgoing: 2026.12.08-23.251.234.53
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+To: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Cc: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Damon Ding <damon.ding@rock-chips.com>,
+ Yuanpai Zhang <ssp97@sakurapi.org>,
+ dri-devel <dri-devel@lists.freedesktop.org>,
+ devicetree <devicetree@vger.kernel.org>,
+ linux-rockchip <linux-rockchip@lists.infradead.org>,
+ linux-arm-kernel <linux-arm-kernel@lists.infradead.org>,
+ linux-kernel <linux-kernel@vger.kernel.org>
+References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
+ <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org>
+ <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
+ <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa25386000903a7kunm56f2afbc5782e1
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHUgZVkhMQk4eTxkYGhgZQlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MCyMQvPRemR24LE8wtrfeEmgbFXI/S9JoJdVtXSyMarf50nCItvUhbhEudA1uymfWVR+CSu9Cc6Sqplews4qNBdyyxSt2GGraEjfD0nNTnnvynrlNgdj5xDA5ULm0/t4K6e1WjYO5pyYCpUoyUp04oMqJhNtpwqFNodp1ZyCF9I=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=RQcERpqVDt4XiWg/+bo+v5uc5LQMIpK0hJxxBWqcl/g=;
+	h=date:mime-version:subject:message-id:from;
 
-LANE_CFG0/LANE_CFG1 hold the logical->physical lane map: one nibble per
-logical lane, each nibble holding BIT(physical lane), and a lane that is
-not routed reads 0. The downstream dsi_phy_hw_v4_0_lane_swap_config()
-packs the same per-logical-lane map into these registers the same way.
+Hi,
 
-The 0x21/0x84 constants the driver writes today are the four-lane identity
-map, and only match a link whose data-lanes are exactly <0 1 2 3>. A
-three-lane C-PHY link (Novatek NT36523 here, data-lanes =3D <0 1 2>) needs
-LANE_CFG0 =3D 0x21 and LANE_CFG1 =3D 0x04: the nibble for logical lane 3 is
-zero, meaning that lane is not routed. A link whose lanes are wired onto
-different physical lanes needs the corresponding nibbles instead of the
-identity map.
+On 12/7/2026 8:33 PM, Chiyuki Akatsuki wrote:
+> Hi Chaoyi,
+> 
+> Thanks for the review.
+> 
+> 1280x800 is came from the VOP chapter in the RK3308 TRM-Part2 (Revision 1.1, Aug. 2018),
+> although other sections of the datasheet/TRM mention 1080p.
+> 
+> Since there seems to be an inconsistency in the documentation,
+> could you confirm whether the RK3308 VOP hardware actually supports up to 1920x1080?
+> 
+> If 1920x1080 is the actual the limit, I will update to 1920x1080 in v2.
+> 
 
-LANE_CFG0/1 only describe that routing. Which physical lanes=
- are powered
-is programmed separately, in REG_DSI_7nm_PHY_CMN_LANE_CTRL0, =
-which
-dsi_7nm_phy_enable() writes as 0x1f for D-PHY and 0x17 for C-PHY; =
-this
-change does not enable or disable any lane.
+It seems there are two chip variants: RK3308/RK3308B
 
-Lane ordering (swap) is =
-programmed separately by the DSI controller
-(REG_DSI_LANE_SWAP_CTRL); this =
-register only mirrors which physical lanes
-each logical lane uses, as =
-downstream does. If DT has no data-lanes the
-four-lane identity map is used=
-.
+The two seem to differ in terms of maximum resolution, but
+unfortunately I can no longer find the records.
 
-The value is derived from the link's data-lanes rather than from a =
-per-SoC
-table or a separate lane-map binding: data-lanes is already parsed =
-by
-dsi_host_parse_lane_data() and already drives dlane_swap, so the PHY =
-lane
-config and the controller lane order share a single DT source. A =
-dedicated
-PHY-node lane map would only be needed if a board's PHY routing =
-cannot be
-expressed by data-lanes, or must be expressed independently of =
-the
-controller lane order. The controller-side lane order is dlane_swap; =
-this
-change does not touch it or dsi_phy_hw_v4_0_lane_settings().
+Since 1080P has been used in downstream kernels for a long time,
+I think it should be fine to use it.
 
-The DSI host only forwards the parsed map in the per-enable clock request;
-the 7nm PHY packs it into LANE_CFG0/1, so the register encoding stays in
-the PHY driver and the shared host code stays generation-agnostic.
+https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/gpu/drm/rockchip/rockchip_vop_reg.c#L1807
 
-The 10nm PHY packs LANE_CFG0/1 the same way and still writes the identity
-constants; it is left unchanged here because this change is verified on
-the 7nm PHY only.
+> Best regards,
+> Chiyuki
+> 
+> 
+> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> To: <thesnowfield@sakurapi.org>
+> Cc: "Sandy Huang"<hjc@rock-chips.com>, "Heiko Stuebner"<heiko@sntech.de>, "Andy Yan"<andyshrk@163.com>, "Rob Herring"<robh@kernel.org>, "Krzysztof Kozlowski"<krzk+dt@kernel.org>, "Conor Dooley"<conor+dt@kernel.org>, "Damon Ding"<damon.ding@rock-chips.com>, "Yuanpai Zhang"<ssp97@sakurapi.org>, <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>, <linux-rockchip@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+> Date: Mon, 07 Dec 2026 10:12:05 +0800
+> Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+> 
+>  > Hi, 
+>  >  
+>  > On 12/6/2026 7:17 PM, Chiyuki Akatsuki via B4 Relay wrote: 
+>  > > From: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
+>  > > 
+>  > > Add VOP support for the Rockchip RK3308 SoC: 
+>  > > - Internal RGB LCDC output interface. 
+>  > > - WIN0 (primary, with scaling) and WIN1 (cursor) planes. 
+>  > > - Max output resolution of 1280x800. 
+>  >  
+>  > Why? I think the maximum resolution should be 1920x1080. 
+>  >  
+>  > > 
+>  > > Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org> 
+>  > > Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org> 
+>  > > Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
+>  > > --- 
+>  > >  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++ 
+>  > >  1 file changed, 40 insertions(+) 
+>  > > 
+>  > > diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+>  > > index 72301e0a3..ebafdae4d 100644 
+>  > > --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+>  > > +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+>  > > @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = { 
+>  > >      .max_output = { 1280, 1280 }, 
+>  > >  }; 
+>  > > 
+>  > > +static const struct vop_output rk3308_output = { 
+>  > > +    .rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0), 
+>  > > +    .rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1), 
+>  > > +    .rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2), 
+>  > > +}; 
+>  > > + 
+>  > > +static const struct vop_common rk3308_common = { 
+>  > > +    .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
+>  > > +    .cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0), 
+>  > > +    .dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14), 
+>  > > +    .dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8), 
+>  > > +    .dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7), 
+>  > > +    .dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6), 
+>  > > +    .dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2), 
+>  > > +    .dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5), 
+>  > > +    .gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0), 
+>  > > +    .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
+>  > > +}; 
+>  > > + 
+>  > > +static const struct vop_win_data rk3308_vop_win_data[] = { 
+>  > > +    { .base = 0x00, .phy = &px30_win0_data, 
+>  > > +      .type = DRM_PLANE_TYPE_PRIMARY }, 
+>  > > +    { .base = 0x00, .phy = &px30_win1_data, 
+>  > > +      .type = DRM_PLANE_TYPE_CURSOR }, 
+>  > > +}; 
+>  > > + 
+>  > > +static const struct vop_data rk3308_vop = { 
+>  > > +    .version = VOP_VERSION(2, 7), 
+>  > > +    .feature = VOP_FEATURE_INTERNAL_RGB, 
+>  > > +    .intr = &px30_intr, 
+>  > > +    .common = &rk3308_common, 
+>  > > +    .modeset = &px30_modeset, 
+>  > > +    .output = &rk3308_output, 
+>  > > +    .win = rk3308_vop_win_data, 
+>  > > +    .win_size = ARRAY_SIZE(rk3308_vop_win_data), 
+>  > > +    .max_output = { 1280, 800 }, 
+>  > > +}; 
+>  > > + 
+>  > >  static const struct vop_common rv1126_common = { 
+>  > >      .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
+>  > >      .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
+>  > > @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = { 
+>  > >        .data = &rk3188_vop }, 
+>  > >      { .compatible = "rockchip,rk3288-vop", 
+>  > >        .data = &rk3288_vop }, 
+>  > > +    { .compatible = "rockchip,rk3308-vop", 
+>  > > +      .data = &rk3308_vop }, 
+>  > >      { .compatible = "rockchip,rk3368-vop", 
+>  > >        .data = &rk3368_vop }, 
+>  > >      { .compatible = "rockchip,rk3366-vop", 
+>  > > 
+>  >  
+>  > -- 
+>  > Best, 
+>  > Chaoyi 
+>  >  
+>  > 
 
-Link: https://lists.freedesktop.org/archives/dri-devel/2=
-026-November/616987.html
-Link: https://github.com/LineageOS/android_kernel_=
-samsung_sm8250/blob/lineage-24.0/techpack/display/msm/dsi/dsi_phy_hw_v4_0.=
-c#L146-L154
-
-Signed-off-by: Jiekai He <i@seaslug.moe>
----
-Changes in v3:
-- Correct the description of the constants: 0x21/0x84 are the identity map
-  and match only <0 1 2 3>; a three-lane link needs LANE_CFG1 =3D 0x04.
-- Note that LANE_CFG0/1 only route logical to physical lanes, while the
-  physical lane enables live in CMN_LANE_CTRL0.
-
-Changes in v2:
-- Forward the raw data-lanes map to the PHY in the enable-time clock
-  request and pack LANE_CFG0/1 in the 7nm PHY driver, instead of encoding
-  the register value in the shared dsi_host.c.
-- Drop the =
-lane_cfg0/lane_cfg1 fields from struct msm_dsi_phy; the PHY
-  reads the map from the clock request, as it does for bitclk_rate.
-
-The pre-existing REG_DSI_7nm_PHY_CMN_CTRL_0 locking issue raised by the
-first review is not touched by this patch.
----
- drivers/gpu/drm/msm/dsi/dsi=
-.h             |  3 +++
- drivers/gpu/drm/msm/dsi/dsi_host.c        | 12 =
-++++++++++++
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 20 =
-++++++++++++++++----
- 3 files changed, 31 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 93c028a12..9f170290c 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -136,6 +136,9 @@ struct =
-msm_dsi_phy_shared_timings {
- struct msm_dsi_phy_clk_request {
- 	unsigned long bitclk_rate;
- 	unsigned long escclk_rate;
-+	/* data-lanes from DT, PHYs with a lane crossbar encode them */
-+	u32 data_lanes[4];
-+	u32 num_data_lanes;
- };
-=20
- void =
-msm_dsi_phy_driver_register(void);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi=
-_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index b292dfd26..7a814d7e6 =
-100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ =
-b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -177,6 +177,7 @@ struct =
-msm_dsi_host {
- 	/* lane data parsed via DT */
- 	int dlane_swap;
- 	int num_data_lanes;
-+	u32 data_lane_map[4];
-=20
- 	/* from phy DT */
- 	bool cphy_mode;
-@@ -1824,6 +1825,10 @@ static int =
-dsi_host_parse_lane_data(struct msm_dsi_host *msm_host,
- 			"failed to find data lane mapping, using default\n");
- 		/* Set the number of date lanes to 4 by default. */
- 		msm_host->num_data_lanes =3D 4;
-+		msm_host->data_lane_map[0] =3D 0;
-+		msm_host->data_lane_map[1] =3D 1;
-+		msm_host->data_lane_map[2] =3D 2;
-+		msm_host->data_lane_map[3] =3D 3;
- 		return 0;
- 	}
-=20
-@@ -1842,6 +1847,9 @@ static int dsi_host_parse_lane_data(struct =
-msm_dsi_host *msm_host,
- 		return ret;
- 	}
-=20
-+	for (i =3D 0; i < =
-num_lanes; i++)
-+		msm_host->data_lane_map[i] =3D lane_map[i];
-+
- 	/*
- 	 * compare DT specified physical-logical lane mappings with the ones
- 	 * supported by hardware
-@@ -2403,6 +2411,10 @@ void =
-msm_dsi_host_get_phy_clk_req(struct mipi_dsi_host *host,
- 	const struct msm_dsi_cfg_handler *cfg_hnd =3D msm_host->cfg_hnd;
- 	int ret;
-=20
-+	memcpy(clk_req->data_lanes, msm_host->data_lane_map,
-+	       sizeof(clk_req->data_lanes));
-+	clk_req->num_data_lanes =3D =
-msm_host->num_data_lanes;
-+
- 	ret =3D cfg_hnd->ops->calc_clk_rate(msm_host,=
- is_bonded_dsi);
- 	if (ret) {
- 		pr_err("%s: unable to calc clk rate, %d\n"=
-, __func__, ret);
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c =
-b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-index 5d805a797..ec9785d71 =
-100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-@@ -969,7 +969,7 @@ static =
-int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
- 	void __iomem *base =3D =
-phy->base;
- 	bool less_than_1500_mhz;
- 	unsigned long flags;
--	u32 vreg_ctrl_0, vreg_ctrl_1, lane_ctrl0;
-+	u32 vreg_ctrl_0, vreg_ctrl_1,=
- lane_ctrl0, lane_cfg0, lane_cfg1;
- 	u32 glbl_pemph_ctrl_0;
- 	u32 glbl_str_swi_cal_sel_ctrl, glbl_hstx_str_ctrl_0;
- 	u32 glbl_rescode_top_ctrl, glbl_rescode_bot_ctrl;
-@@ -1110,9 +1110,21 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy =
-*phy,
- 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) =
-=3D=3D 0x20)
- 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
-=20
--	/* Configure PHY lane swap (TODO: we need to calculate this) */
--	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
--	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
-+	/*
-+	 * LANE_CFG0/1: one nibble per logical lane, nibble =3D BIT(physical
-+	 * lane) from data-lanes; a lane that is not routed reads 0.
-+	 */
-+	lane_cfg0 =3D BIT(clk_req->data_lanes[0]);
-+	lane_cfg1 =3D 0;
-+	if (clk_req->num_data_lanes > 1)
-+		lane_cfg0 |=3D =
-BIT(clk_req->data_lanes[1]) << 4;
-+	if (clk_req->num_data_lanes > 2)
-+		lane_cfg1 |=3D BIT(clk_req->data_lanes[2]);
-+	if =
-(clk_req->num_data_lanes > 3)
-+		lane_cfg1 |=3D BIT(clk_req->data_lanes[3])=
- << 4;
-+
-+	writel(lane_cfg0, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
-+	writel(lane_cfg1, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
-=20
- 	if (phy->cphy_mode)
- 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTR=
-L);
---=20
-2.47.3
-
-
+-- 
+Best, 
+Chaoyi
