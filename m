@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724035;
-	b=jo24NF6S1KvZff9kRS++nVdh5vq6McNVZZaiW5CRh7MorxSJAvJ3eXoTUwKsqoVtfAAa
-	 2kyzRipU4DiuA5/xkT1S5/T0Oog7ieszEMUrteJuchlHZq8DHDskOZpa+y2scmziYaSUv
-	 LefYvITQntHEvOd7y6VmXcq2imEFGDMSaETF6D6Ix3v7ldk1VrzQYdxer2NuH2gj5+/On
-	 +bbovkjoOCNdpcsol/rp3hsvb6HLbDzVTZpsQKTzm2+jTUxsOThtDijgw9N2kAK6oXYKM
-	 i92yLJlls/LnuyCDIq24uTw4aHS5lBTYqsFR9bRSfZ4vFC7/RMY6679EcRnOs8f99gA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724035;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796724062;
+	b=IVpIJGvWA7WSvtJmJEFck0eqdC3PmM0QfQb46xIIbWQ5tYGZbyW1BcJr6KlzS/HHmwhU
+	 yMilyQcqO/JrCIKe3hdoyjxmO3NSoPat1i4I24y0Gqt+8rvWT1F+l+pldQ7YkPX/K58Sj
+	 RJQPWshR+M9sez4BriJaTBJPcrJQ7XHwYmW48P+3tyZxleydYv0MfNJhXzEgOM0whp+ES
+	 qhFQs/hHIzHYKFsaqAl3dFsn6v3TLNpvMgcEXaIZYccXM4yBZ0xQTmcGIoMLBSz7OUhUu
+	 CsVMqmxBIjUg6I34U9H4qf0MVs7FrKyIRL4Ux30vDQcZtv3Fgvn2dV66U9eI6Nq/R/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724062;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=;
-	b=1mSckn6e+ct6Lpi51PraJS+QssfRqXawCN87qzoE2c4efyml0WNdWT2JmAkdM8pSJl29
-	 sYmMWal5nhtwq8vvB8XU0CIVwCsRx8B27cbFgnBFFjm3XSRnn0jo1JlYey+hRcNI06z3D
-	 tR9d1QPfEakEF6IyTfvixE0CGGUxrQcGs6+qtJ7cW5sS/KUOzOX4i2vuctYUwo3AzMq2G
-	 XH454lIGwosZROodb4VJxV/mxrfwoTf5tp/kbJrDKC+0jKMZzAHz67ebz1O+nB41RAFcS
-	 /wiUCDGa2SlefuAUw66rxL3R4Pd9/80vRuXHOOlUGopvtx+7GbvpfQPTcKP37aNfu6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ZrYwBTQj;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=grDhphZe/ujFsb8OCYgArxUheHXcQdq3Oag01aIA5ys=;
+	b=IxjfUWR+4qmubukqlCt2pIOqnOZTix1JQAUL16Vv+kABf+JyzoDN/ePqKQxGxKQ7NOCj
+	 mDliLEbez9TvW3EvYMp7Vf1x2uURcGDRodEdR/H+pgiZqbtwsCfjgFY5e5UgrMkwK0+jX
+	 KFv4lD9R8Mk3gB53XnkxwKmEe+HfcVTGKFzSMEWK21WbR5rN2HrZhPmxM4BpsAPfzLMdn
+	 1nC2HgzCiP3nb8RBNbCbbIysmLkEzRPbUQOdO5sAKvLCODNo6ndTp/9K4pDPhVyZhGkCs
+	 XGyE8JZzmgVzkgLXqjYZwLRDP6Mj28YuRB+Blw1DCjqyDgs+MBlUOQVeM1hFbSXeirg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d42ryC0N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2096C606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:00:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2096C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE32606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:01:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE32606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ZrYwBTQj
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so2860275e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:00:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d42ryC0N
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso3027517f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:01:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796724060; cv=none;
+        d=google.com; s=arc-20260327;
+        b=s6nM9J+CeaBIL5EeSulz7hi0RdNdpro8q7B/8VQUj83byjK0me8ExCiCKlwJY0OHBh
+         VyYrkPH604NHyIYdh8n2KDYvmOZi+YDI2sy1GRQEcmZEaYD1CX+qKqo8bhw4GXVjc7RO
+         RuNqzL7LNZCp6tWskm/uKnXVgOe1JmkLv01uoGNq7vUTDb5YT6kRVZYqzh2S2PszLMP+
+         OtPJZchP/vb0lDgZjoV6OZxRNQswDgRJFKxob44t++STFzrcTu5ojWvnvbmQpFZE6k2L
+         YaDIIVbKYnmXfoaLDtuiR4enfOZvR0mPEmojJ6BGl/dfDkkg4tyzKh+lSi4iRg7wdB5y
+         ZmBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=grDhphZe/ujFsb8OCYgArxUheHXcQdq3Oag01aIA5ys=;
+        fh=GOdQ9JUDebaM7boP2bqZUGD11HFxIlv0r+467GiiIkc=;
+        b=EzaI85OyYwOc8/f9jymkXUozMRGHHATnNCRVnLvlNO3/hKEAVEJwEco/XT0KaX6qmP
+         gQwUvUMM8hxbsbLNIcAIhIRpcaSrNd+elYIOIDu1O9L1LVl6G/Z0AbMD2F5Zf1wDA3ji
+         DHDb3iBhYG90U85dUVyQtBkx1FraZL9C3uyrWNxBW4bJKgbTFMmQvdDnt0XazsYAIKW+
+         X8TFgbPs0+adzJ/y7L7yrFYgFeboqdXMFdJc+eB0G0gwTHtPLIz4yN9+eNxydOmG/vpw
+         A3ycGaCALSs3jeTlZdgLuJpTXJVdFT80u8GQogsPOsi2krt/WU7pDzZut1bB0tT+6i1P
+         6hvA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796724033; x=1797328833; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=;
-        b=ZrYwBTQjiJDQ0Hp4ppOm6eXnXtlimE/y4xYkSFufMGhxb9Kk7mocBfDn9gPHJaOcbs
-         wGM1ckD1WZxnicqbT2lAUOHNmJcmc7LXGpiemvCGcsTAZnVUsC+EuA4eQN7IkAAgUhXC
-         dsTshOBB/lzeLaRraH5pTCAXgUuhSTTlyFsF4=
+        d=gmail.com; s=20260707; t=1796724060; x=1797328860; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=grDhphZe/ujFsb8OCYgArxUheHXcQdq3Oag01aIA5ys=;
+        b=d42ryC0NrivWDgDxY84Jr909apXw2+G6G0JOX7BObHG85EIyi0DnsvVgc4nYkjB2gN
+         XEjUZipQBuhhJoDt97xraegLxJVT0StcZWyqQkw6SjmfNk4LaQ0phkMrusRrmaMRoeAR
+         uRzO1/ECV3vjWnDAsoX1y17rQDcxriUzOajBeUCL73jHf3wAVPRH7YY1CGoCpoe8XkKR
+         tb7NnLEwhgSjt4scBvGz2dhSDGkXSVxMi/CytFJjQHa+anKxKUlnO0g37rucZSU7YLnE
+         gy2G5aF2yhzHWdn+3Ph2+WDpARLrdlUsHOqevUef+fGywn+D+S7vP2MiyvEtJ3eS702s
+         8Knw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796724033; x=1797328833;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=;
-        b=EC504Ti2UgGsbcaoKOv7thQGL+BNuQMHGxOCfjFWzzb5TOLYhgG03OhdRv+sCEBjl2
-         rBF8POiwSpBWsOcOr82o6JYzwovlxs58Es5Wp7PnyYsMfDzb+KTbbq06LxxBPARgDDfn
-         1uVgoUhqvZ61jRkL73UxXL3LXto7gdHIBLOez0ENsdqW8HJCbbjw8kGnB/685IMiPPvP
-         MDtCc80wgEzp7X57/MmDyLZ8ABT4LX2oBJj3kLs/CN1daJ4zw1vk7vXmODAgGIwa4ACL
-         lk26f0rka6jK7oKs5TPPpxoOuKiuI76K/tdZO/LIVXtUpmG80KD+qZ4wWxLVZkr/ut0b
-         6JAA==
-X-Forwarded-Encrypted: i=1; AL+hErHB0lpPjyuUrPNH3JGKm7cW/jGCpCkwfwUlQDOcJ5q/U60pEBjaMjnDtYSWgIN1u6+AHcMN/j82S8IkzSg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DYJpgn+e0i0t4Rd/izjDVnBVhNZNbItW1aF0Zzx3laE00e33y
-	t0X7TKGFQretn2ek6cyYFrBGnlV4yaRUX6vHdoAMJKKmeWMfwAscC8kyvanvxLwdbx0=
-X-Gm-Gg: AZFdTZdz3c2NUKvniSSaaBE1rSSh9IdWmrGvy940SYi48Ofqqj3hbcWqfuqRwe9NEtU
-	SEHBf9H29IvHGlHZoRWYRgiq/rA9R9bwcpj9SEqgIkcDxBNJBoK/5smoi86LML3b+DM0nZhnpQB
-	op170Ci8o+GS82G4/D2DjC0G60f+E+JdJfe41AR8puS0D9ouzsaOzm/qxmdpAHdcmNunJ23X/zV
-	AUD7grycoB9o4kUqSQcD98uIRcnJjTZ/PQuRyIFNxMYPiBON45w5n3ruFVs2DgQJB9NXLgSj2LJ
-	SsioAi6Z80mEKDWsnFlah5qzjA1Hh9UnqQLutfX2J7OoVRsJNtd1raJDAigqRiIGMW0i0a8JCf7
-	Rs1u/uoEn4dPoXD5CF0+8FBUf/f7GCASES314Zgbj+3KZnNsp6BlLd8nvsVlXH+DtwmYywOzEU9
-	5CZt9b4OsOZofLW5wALtNsMYMZ6T9g907plbeSpDtIUola9j1lqbnGiyLfzPj8f3fU6jdd+DWsp
-	WoYBDGXOZomiT441mIssfO8ocUqnsONbf4k6rzXbXchHdIwsYAq/FAPn1+jtKtmwhCqBDgx5m3j
-	9ZhQa1L+jTDu8yoaujqeW3wlwKy/lNsR3yKieGwxBsNyQy0GJYNS8uSR41lS7UhE/Gp5Xm/k18b
-	P5h1zTrHmx0VgNp/L4scYBwLmeyQfQiAwRDPLdTkAx8FBgui9YxzzMwcIyhcCOUp1mrloRBjR7Z
-	nQVdlE+woQbqQkZA4OUbfalYuklNSqxZtX
-X-Received: by 2002:a05:600c:6298:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bbeb8776a6mr257133235e9.11.1796724032228;
-        Tue, 08 Dec 2026 02:00:32 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30215sm65668905e9.6.2026.12.08.02.00.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:00:31 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Marek Vasut <marex@nabladev.com>
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	linux-phy@lists.infradead.org,
-	Pankaj Dev <pankaj.dev@st.com>,
-	Rahul Kumar <rahul.kumar05@st.com>,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
-	Christian Bruel <christian.bruel@foss.st.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
-	Rob Herring <robh@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	devicetree@vger.kernel.org,
-	kernel@dh-electronics.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: Re: [PATCH v5 2/2] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
-Date: Tue,  8 Dec 2026 10:59:18 +0100
-Message-ID: <20261208095959.2627931-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20260902141312.649406-2-marex@nabladev.com>
-References: <20260902141312.649406-2-marex@nabladev.com>
+        d=1e100.net; s=20260707; t=1796724060; x=1797328860;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=grDhphZe/ujFsb8OCYgArxUheHXcQdq3Oag01aIA5ys=;
+        b=QZCrSosmD0l4RojmO7r65Dc67v52rcG5iU3DBETa5EURUeVybe56NNSz3MLNmyHdCW
+         GbIzRrVxnggwaTymFY+jj9QEdwUUqP/PfmaRLH/dEmaeeYSDuY+Er8tKwdfBCXXVCAIs
+         LQKiqVgt2Mxh2pYrlEr2MdI8iEeMHcPfll/h+LT5xA3kaCVQqS6+A807KpWtYRq89ua6
+         8YBLoB1V4HwiPIvcz1hIEYzaor3F4L9f6CClsdSyNyW+tuAaXzUwY6ZF8Vu9tj67KZhf
+         gQWEYeE8z+zeBuB+e8GEUW0R4LwSsNX4BERAC3etHKmDOFMMcrWsr/zMOxd8Ahd7aOKp
+         IMqg==
+X-Forwarded-Encrypted: i=1; AL+hErHn6+zeaJ71+UA5tnhVA0qHDsAyRQZCwAcjzRf1pcWNAzVBRDy5wmETADxWUT/uGz3r3AQR5sF8FnidFLU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVEd6sK0kwgTcZNbgyxLBZB7B2eL7aggWlVCIMhpgOK6iHP7PA
+	zqdp4Tuc/BZQ2QH3hI/4h04HTRoOcRJJ6nJzYttgoHcmj6bMjN8MDYVN0avBt8pkFfgtNxfWm3u
+	le+VHAb/zWndpdmU+hVnrWY55j1wDa0g=
+X-Gm-Gg: AZFdTZfpRYvgjlhWIiCseGVyQXc2uIe6LHJb47VfTUFfd17sUamT4OAa8Ah44dH+PQz
+	MVUtq9PobzMjiV9pSbFZh11Y0DRmJmHVENTyVUVes9AHURctQO1Ac0fkuvGwlJyuqfiMCSe4r1o
+	I6RIQGLT+Em0dxl8HO2L/7C/O+FGbVF9PZQfreO2pq4z4rWeOhl9bxoFw0SyF82+DMqitrD1uWD
+	hYb7u6IVUQgrubvYy1B7nI4V7htj2zoUhbFR1t/41JDzV/A/oJIKFGoQ9MM5++C81eG+h2XKYpu
+	K2gAOUnRUmG7FFwSaMXCqFnuPJD4ppy4oWK71eXV1U8Jy1dHNxDKVdN7lBqGfLqHFCsene0RMzW
+	qtCt3E2SbCxYXCspzaxwG2Dl0z+6WhiUTV3rQskhuymdHfCDo3Ez0lfuh232d7+uYdbEU43/Nhl
+	ss4c9XgKIToqe0T+D+Ekr06r0OaVGU0P9zoD1XiDuuWVxsSqYpuV3Jvg==
+X-Received: by 2002:a05:6000:2904:b0:48e:d7c:4bc8 with SMTP id
+ ffacd0b85a97d-4d1e291e0a9mr27788320f8f.7.1796724059977; Tue, 08 Dec 2026
+ 02:00:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,16 +105,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796703590.git.baolin.wang@linux.alibaba.com> <d170c41d98620f40ccfdf7c59ac577eb520bcc94.1796703590.git.baolin.wang@linux.alibaba.com>
+In-Reply-To: <d170c41d98620f40ccfdf7c59ac577eb520bcc94.1796703590.git.baolin.wang@linux.alibaba.com>
+From: Nhat Pham <nphamcs@gmail.com>
+Date: Tue, 8 Dec 2026 17:00:47 +0700
+X-Gm-Features: Aa3M54pSFQGrEt4ZcVV4CGzgEP0QT6Ns3Cy9gDSFkfYNNm_IDUe3V8eI9ujdaB4
+Message-ID: <CAKEwX=OOPv_Xdf6XmOotfivpHa4jhpzDh8LxnrJHcU_9bS_Liw@mail.gmail.com>
+Subject: Re: [PATCH 1/4] mm: shmem: exclude swapin-error markers from swap usage
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, hughd@google.com, 
+	chrisl@kernel.org, kasong@tencent.com, baoquan.he@linux.dev, 
+	baohua@kernel.org, youngjun.park@lge.com, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Tested on the STM32MP257F-EV1: USB host through usb2_phy1, EHCI and
-the onboard hub.
+On Tue, Dec 8, 2026 at 12:30=E2=80=AFPM Baolin Wang
+<baolin.wang@linux.alibaba.com> wrote:
+>
+> shmem_partial_swap_usage() counts all XArray value entries as swapped
+> pages. This includes swapin-error markers, whose swap slots have already
+> been freed, inflating the swap usage reported by smaps and smaps_rollup.
+>
+> Count only values representing real swap entries with softleaf_is_swap().
+>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-4cc5f131-bf0e-4e62-ba50-77624c312=
+f3b
+> Fixes: 6cec2b95dadf ("mm/shmem: fix infinite loop when swap in shmem erro=
+r at swapoff time")
+> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
-Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-
-Marek, patchwork (linux-phy) marks this series as "Changes
-Requested" and the only review in the thread is the Sashiko one.
-I can test a v6 on the EV1 if that helps.
-
-Thanks and regards,
-Dario
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
