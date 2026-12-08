@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689666;
-	b=ZHPqd0Kyp6VEl4/X5h+FtutoPHoFQ7UNepoXVVl1CD8/Doz1fHTzP2v8hZZ/kJ/WgV1V
-	 3APq96g9Jx3MS+svfs8A3lJSQM5bMAaaAR8UiM63OC69OAB7NP19T7jgTAKygYNQmmWuU
-	 8cvRnU9UfCA6IVxulUxfi3glnYV/Eo3sE44OH7PAzvSTHzG1+KTcZmi3VdHiT24KMWFNM
-	 JOPgp7cChcYQ8Y93UKj4kKgtblxoT5X5c1AAPWZ0tCK+QuDs7VMEBDKs0+QC0b3GWEMFR
-	 ivaknESRMkiFowCTsbtB5dwcotRUZsSLswpNgR+4Wg4myTve0JnQX2JtQslLSU2TXoQ==
+	t=1796689668;
+	b=HjyF4Dqsnm4auTe2k9xx2Q4hs9aIXr+8kjuoDcSdS5ctabjcMjivPNu3ntlCuMJOg7o6
+	 XmNxdO+jdcvgJyZ6tCTB0BcCMNC2mfjr0YazZZ03b7ccnkYPZHK4gmcfAtUHfFLMEo5So
+	 H2DTgyQc42Xx4toxkxEhNcqO6nKxI6JCAhE3G517848wgyLfyolvoBkUPYL/jNQLcOd5K
+	 1GW+qnPQ5LDFGnNxP8dj2ly/iJ6nZpY1iskHmzdo1hW6HTviqXlX9JoMPW7zh1Nn7VkR4
+	 NQTIBuBAXPpMRCmFQkBXXLSPbhEwkVO5oRYJsIbkcofORNrJDXoj/07bgigkF8jpyMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689668;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=kExFi0OEs06A+BY5B3lB9VhDRGb8UHz5lfLQOYb52go=;
-	b=gm3QQeQs2ORhJfY6/eYeUCqG3iEKGpsEKBfmFQv8LJvO8Eu+ipFUpF8tUbVB6rr18+C4
-	 bBFWBQtxjneZW8sZzjFKSMSfQuXKRGtjtjkx4WlWJyD1KXrW4kKx22TTVjG5FWzrP2LQq
-	 8MdRvwe6HOIHgtGmE/9BGnMzknXan/ngvCHE8WaeIJROM3bx0LBqOPHIhRuR1vonzcmF3
-	 HOmY1btdoCyU5xcju89eMGDYoSYQlc3BV34LRUX/7RHYoxPeQ/eNcHt0gh8GLMbKexQ2i
-	 QoB1uqwEv+HZ85eswsDLLsEcKct2RoVHl//ufjCJR60vjr1diRujCwtANm3LpHJNA3Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=4Y8HY1YfbLT0OK8KyKMtFCXEDe/8JEDZyuGdiJSR0EM=;
+	b=S2prhRr7duWz4vidKgiTbCp3AmA8QAb4y32cih1kpFikBds/5Ckc+uvnuUMtKwXkuRFR
+	 bfi6TuMXqMFkrMBLwGpPWmauJ93FvWVcKYJcAzT84uxTEouxqYxHo7ouwvzKKgzj4PRxd
+	 uvU11gXK6fkxDxI6qDmjnYWUVRhqdmMK3GMXxO+loov72yh9pdEocC5usnFLVR5FOyFsE
+	 B8gARZSkgAh48ftTa5IKASnBo43lvN8pxbRlHRnLewzEhAwuIANXVvBTZklZ+jIRI1w2E
+	 4ic6z0gfgTeIVgacC9Igil/njiThcCE5OpbWehX4JvhnGhAq4ab/+4qP8vHq46VFCDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="pEvnl/Ye";
-	arc=none smtp.remote-ip=209.85.160.69
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XpwZczLq;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D02606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:27:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18D02606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7ED606A68F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7ED606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEvnl/Ye
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4eddb5e483fso220208fac.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:27:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XpwZczLq
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-458326d2d9aso4577558fac.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:27:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796689664; x=1797294464; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kExFi0OEs06A+BY5B3lB9VhDRGb8UHz5lfLQOYb52go=;
-        b=pEvnl/YeA2yCQgqAy3xaTsV6L4BNtND07LqeD9Od9wKYD69vPjUeT3HYuLqixYrL1p
-         irthkiCP7Opc1PsRIPt4mnPLjIpmEFAYhQOjHAsYMWu7ineCnDIEqssGuUfoPjtemy2Q
-         Hi9UuZ9BzTmNlLhJvVC5uPMtyDaY2je5/79ZpDmX/CKc65d7y9FEkLgBoTVhp8lXRDRn
-         lXCIHoCbRiQq8Xd2rWjpwaOIx+vN69e8oWPzh4QKlJdt5l3L+7Ax7ViNPtWx1mQKB/9R
-         6as6eknBF06f07MI0GxGi1tmyA92/zATs7Q1JJz5Nt4SyhDffGqdmlDwtwj1eyeuUei4
-         bwPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796689664; x=1797294464;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796689666; x=1797294466; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kExFi0OEs06A+BY5B3lB9VhDRGb8UHz5lfLQOYb52go=;
-        b=Hw+4usHxZYpP4OrwWR5sxHmoFVan6C6sMtkIeLLccgBuDs6BNqrvPADKi4A1QgOSmv
-         QafvOPHpkxJyjovh7UHE85j+K8jcjGPBWEcLPafYWGYwRkraLYO45U1INEBVylAT2evw
-         VfhUxvccx8ZwO+tSNuxBjC+y5RUzmMD0h9YGM6an88GrJg4HlIi8Vhv2PYL7rDWmFsTq
-         Jsrg3iko93kLwwgoAHXCHESEBvgP8VZb3U5Hq9EAitLM5PnNOYN9CQyuMBIJgRxkKHFQ
-         GSdo5j2i1GpPae0C/f4PgpJC9VaFjhH+jnhvIvTE70a34D38KX7Blu3fQLBJ9zZ5e9f+
-         yEVw==
-X-Forwarded-Encrypted: i=1; AL+hErGu3hDDlsUT2a7fSLkXsRxnMwz2C9Gx2B1VsAqPOfUerLibByPIfnlu2WlaYyhTutxn25c0iQo+6FmJzOU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHs8+aR8AFvZHe2JX1gkQO7VA+jrhMok6PyGivKb1NWnBxxBs19
-	ucOlI/nyLOizGX5qP0BnsCvLWqJm6t47Svuo9LFBGJEfGg9hi2PzI44A9QsLhDWhZICYyn0dRI9
-	2QpvR743a6xnvZx6jOqi+OymmuEsLMg==
-X-Received: from oapb10.prod.google.com ([2002:a05:6870:390a:b0:49d:ce0f:a25d])
+        bh=4Y8HY1YfbLT0OK8KyKMtFCXEDe/8JEDZyuGdiJSR0EM=;
+        b=XpwZczLqSYN+tXXUDaF4htyWB0511gaG3P+F/bER6nVSzkrRtK8h5jzbx/dvLonuP9
+         LsPi5VWUlc7gO516i69Pyq3UvKI3rEkKfzPSOhZ3/uFBWwI40fupxKxuZFV0DG4O3Fp3
+         WY40kHM/SrTWYQ5K8yKQkzRXbvlob9fFZn9Z5gfNyhue0a7tMrvlP8/L+3sHAhL3oih9
+         vjOl1hPEmzuzUaDVbE3DBcbYEHx7J+BOX/yG7nRnvlweweU6egX3omTL4pajgEtUt1ji
+         KuJHnVmP8QZWCRaa0RI+03qEhw7OHF5JlleafTNBNz3GNr36ATtiFhZ3nuR7mCrKz/mD
+         GK7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796689666; x=1797294466;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4Y8HY1YfbLT0OK8KyKMtFCXEDe/8JEDZyuGdiJSR0EM=;
+        b=YWNjqckjXaAkHwRN1SHuX0PfVZObgowgGqOzg/2GdD5XMWVVtiUEE9cxYFSlAUWqbk
+         XniTjJ7f8ElrRbFyAE2AMvyqi6+5V6tMr7bUOMmA7cC8eLYMY6oD+qegwEsGkr2vMPxs
+         NT5zJSH8JOlat5TTVn1J6KCzM3teSy7nNLuk49k2nTE081uuVG+s9SWSOki3+Nboc1M0
+         17AStyHpx5j6Q/P9RZ6uO4nN5GAa3DHcumiUyzDMF2oedps6vAslQAvPrRUZpysRGit7
+         aLL+O5V0FC3DxVTlETOjFR2Gs3+WyTpadFThPC8vUXAQwv4PGhg8XEm2c4tiTxMfGKpt
+         sGGw==
+X-Forwarded-Encrypted: i=1; AL+hErFwd3P30WARgC8uS7a+FKVPrkvRZ2D/6upuG3uGP2sww8D11Mrr87Ubvf0V9AQ2TWVXnYeSW9B0eNkZVFI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8wLQdgsxDfbT+PkvRMESQgSvVWoezuFxh52ifssgoVMzXxZLn
+	S4yKFyjrcrRGbBXs2nuA1S37ZEXVlYQDvlaMLMxLAU5nDI68B3fCcoHjX8vUtkjCgpEwteFIPeH
+	8fTU46Xo41Q9Flo/2k2FEL4tK6m41Dg==
+X-Received: from oanv14.prod.google.com ([2002:a05:6870:712e:b0:49e:54d:2fd1])
  (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6870:9f0e:b0:4a6:dc31:5301 with SMTP id 586e51a60fabf-4e3d5e2bf0cmr11003940fac.15.1796689663801;
- Mon, 07 Dec 2026 16:27:43 -0800 (PST)
-Date: Tue,  8 Dec 2026 00:27:00 +0000
+ 2002:a05:6871:d205:b0:48f:e0f6:bd61 with SMTP id 586e51a60fabf-4e3d72dac9dmr9591937fac.50.1796689666239;
+ Mon, 07 Dec 2026 16:27:46 -0800 (PST)
+Date: Tue,  8 Dec 2026 00:27:02 +0000
+In-Reply-To: <20261208002704.2542659-1-samagazaryan@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,16 +79,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261208002704.2542659-1-samagazaryan@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208002704.2542659-1-samagazaryan@google.com>
-Subject: [PATCH v6 0/4] i3c: add i3cdev module to expose i3c dev in /dev
+Message-ID: <20261208002704.2542659-3-samagazaryan@google.com>
+Subject: [PATCH v6 2/4] i3c: add i3cdev module to expose i3c dev in /dev
 From: Sam Agazaryan <samagazaryan@google.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
-Cc: Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
+Cc: Vitor Soares <vitor.soares@toradex.com>, Frank Li <Frank.Li@nxp.com>, 
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
 	Adrian Hunter <adrian.hunter@intel.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
 	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>, 
 	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
 	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
 	Jorge Marques <jorge.marques@analog.com>, 
@@ -96,365 +100,860 @@ Cc: Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>,
 	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
 	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
 	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org
+	linux-renesas-soc@vger.kernel.org, Sam Agazaryan <samagazaryan@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series adds i3cdev, an I3C device driver that gives userspace
-access to selected I3C targets through character devices, along with
-documentation and a small test utility.
+From: Vitor Soares <vitor.soares@toradex.com>
 
-v6 reworks the binding as discussed on v5. i3cdev is now an ordinary
-struct i3c_driver that binds only to the device classes in its ID
-table, starting with OCP Secure Firmware Recovery targets (DCR 0xBD).
-It no longer attaches to unbound targets, and the bus notifier and
-v5's first two patches are gone.
+Add a character device interface that gives userspace access to
+selected I3C targets. It is meant for targets whose protocol is best
+handled in userspace, such as OCP Secure Firmware Recovery: the
+recovery agent on the management controller decides when to recover a
+device and which images to load, and it follows new revisions of the
+spec without kernel changes.
 
-Why userspace
--------------
+I3C targets identify themselves, unlike I2C devices. During dynamic
+address assignment (DAA), each target reports a 48-bit Provisioned ID
+(PID), a Bus Characteristics Register (BCR) and a Device
+Characteristics Register (DCR), and the I3C core matches drivers on the
+DCR or the PID. i3cdev is an ordinary I3C device driver in that model:
+it binds only to targets that match its ID table, which starts with the
+DCR assigned to OCP recovery targets (0xBD), and creates one character
+device per bound target. MODULE_DEVICE_TABLE lets the module load when
+such a target appears. Where i2c-dev exposes a whole adapter and lets
+userspace address any device on it, i3cdev never exposes the
+controller, CCCs or DAA, and cannot reach targets bound to other
+drivers.
 
-OCP Secure Firmware Recovery [1] defines how a management controller,
-typically a BMC, recovers a device whose firmware is missing or
-corrupted. The device's ROM exposes a register interface over I3C,
-which must use DCR 0xBD, and a recovery agent drives it: it reads
-PROT_CAP, DEVICE_ID and DEVICE_STATUS, resets the device into recovery
-or flashless boot, pushes images through the indirect memory window or
-the FIFO, and activates them in one or more stages. Which of these an
-agent uses, when it triggers recovery and which image goes with each
-stage all vary by platform, and the BMC's userspace already makes those
-decisions. An in-kernel driver would need a new sysfs ABI that grows
-with the spec; v1.1 alone added multi-stage activation, flashless boot
-and the FIFO interface.
+Each bound target gets a /dev/bus/i3c/<bus>-<pid> node in the i3cdev
+class, so udev rules can grant access per target. The node supports:
 
-Andy suggested building such a driver step by step. The same command
-set also runs over SMBus and USB, where recovery agents already use
-i2c-dev and usbfs, so an agent implements the protocol once for every
-transport. The images, and the vendor commands that go with them,
-differ per device, so a kernel driver would mostly relay opaque data.
+- read() and write(), each a single private SDR transfer.
+- I3C_IOC_XFER(N), which issues N SDR or HDR transfers as one sequence,
+  with a repeated START between SDR transfers. OCP recovery needs this
+  to read a register: a write of the command code, then a read. Reads
+  report the number of bytes received in actual_len.
+- I3C_IOC_GET_CAPS, which fills in a size-prefixed, extensible
+  structure with the supported features, the transfer modes usable
+  with the target, the limits of one I3C_IOC_XFER call and the
+  longest SDR write and read the target and its controller allow.
 
-Other subsystems already split the work this way:
+One I3C_IOC_XFER call can carry at most 64 transfers and 64 KiB of
+data, which bounds the memory a call can allocate. SDR writes longer
+than i3c_device_get_max_write_xfer_bytes() allows fail with -EMSGSIZE,
+since the target is not required to accept writes longer than its MWL
+and the controller cannot move more than its buffers hold. SDR reads
+in I3C_IOC_XFER are checked the same way against
+i3c_device_get_max_read_xfer_bytes(), while read() asks for at most
+that many bytes, since it may return fewer than requested anyway.
+write() also fails with -EMSGSIZE above 65535 bytes instead of
+sending a truncated message. enum i3c_xfer_mode moves to the UAPI
+header so the kernel and userspace share one definition.
 
-- MCTP over I3C: mctp-i3c binds by DCR (0xCC) and provides the
-  transport as a network device. PLDM, SPDM and PLDM firmware update
-  run in userspace over AF_MCTP sockets.
-- NVMe: the nvme driver owns the controller and the I/O path. nvme-cli
-  downloads and commits firmware, and sends vendor commands, through
-  the admin passthrough ioctl.
-- fwupd updates many kinds of devices from userspace over generic
-  kernel interfaces such as hidraw, usbfs and drm_dp_aux_dev. The
-  kernel only provides the transport.
+When the target goes away, its node is removed and calls on file
+descriptors that are still open fail with -ENODEV.
 
-In each case the kernel owns discovery and transport, and the
-device-specific protocol and policy live in userspace. i3cdev does the
-same for I3C: the kernel provides transfers to explicitly bound
-targets, and the recovery agent implements the protocol.
-
-OCP recovery is not the only user. Meagan Lloyd described accelerator
-cards that plug into different server SKUs, where the I3C hubs and
-devices on the bus differ per SKU, so the hub setup has to be
-discovered and programmed from userspace at runtime instead of being
-fixed in devicetree [2]. Supporting that would mean adding the
-relevant IDs to i3cdev's table, with their own justification.
-
-How it differs from i2c-dev
----------------------------
-
-I3C targets identify themselves. During dynamic address assignment
-(DAA), each target reports a 48-bit Provisioned ID (PID), a Bus
-Characteristics Register (BCR) and a Device Characteristics Register
-(DCR), and the I3C core matches drivers on the DCR or the PID. i3cdev
-uses that model instead of exposing the bus:
-
-- It binds only to targets that match its ID table, so a node exists
-  only for device classes someone added on purpose.
-- Userspace never picks an address and cannot reach other targets, the
-  controller, CCCs or DAA.
-- Targets bound to other drivers are never touched. Drivers for other
-  device classes don't compete with i3cdev, so load order doesn't
-  matter (Frank asked about built-in vs module ordering on v4).
-- The module loads automatically through MODULE_DEVICE_TABLE when a
-  matching target appears.
-
-Andy asked for this to be a debug-only feature. Its main users are
-production recovery agents, which can't rely on debugfs, so v6
-instead limits what i3cdev can reach: only device classes in its ID
-table, and never the controller, CCCs or DAA. I haven't made
-CONFIG_I3CDEV depend on EXPERT, but I can if the maintainers prefer.
-
-Interface
----------
-
-Each bound target gets /dev/bus/i3c/<bus>-<pid>, documented in
-Documentation/userspace-api/i3c/i3cdev.rst:
-
-- read() and write(): one private SDR transfer each.
-- I3C_IOC_XFER(N): N SDR or HDR transfers in one sequence, with
-  actual_len reported for reads. OCP recovery reads registers with a
-  write and a read separated by a repeated START.
-- I3C_IOC_GET_CAPS: Alexandre asked on v5 for a way to discover what
-  the interface supports. It fills in a size-prefixed, extensible
-  structure with i3cdev's features, the transfer modes usable with the
-  target, the limits of one I3C_IOC_XFER call (64 transfers, 64 KiB)
-  and the longest SDR write and read the target and its controller
-  allow: the target's MWL and MRL, which OCP recovery targets are
-  required to report, capped by the controller's buffers. Reporting
-  the limits lets them be raised later without an ABI change.
-
-The ioctls use magic 0x07 with numbers 0x40 and 0x41, registered in
-ioctl-number.rst. They differ on purpose from the out-of-tree
-I3C_IOC_PRIV_XFER, so binaries built for out-of-tree versions of this
-driver get -ENOTTY instead of having their transfers misread. Both
-are matched by number, so I3C_IOC_XFER(N) can carry N in its size
-field and struct i3c_ioc_caps can grow.
-
-Not in this series
-------------------
-
-- new_id: it can be added later if needed, as Alexandre agreed.
-- IBI delivery to userspace: not in this series. IBIs are per-target,
-  so they could be added later, but that needs a design discussion,
-  real use cases and the maintainers' view on handing IBIs to
-  userspace. Bus-wide events such as hot-join stay in the kernel.
-- CCCs: not exposed. The core owns bus management such as DAA and
-  SETMWL. Direct CCCs to a bound target could be discussed given a
-  concrete need.
-- HDR through read() and write(): Frank asked for it on v4, and I
-  suggested an I3C_IOC_SET_MODE ioctl. It is not added: read() and
-  write() stay SDR, and HDR transfers go through I3C_IOC_XFER's mode
-  field. It could be added later behind a GET_CAPS feature bit.
-- Tainting the kernel on use, which Armin Wolf suggested on Meagan's
-  series: not done. i3cdev binds only to device classes in its ID
-  table and is meant for production protocols such as OCP recovery,
-  not as a debug back door.
-- Exclusive open: not added. Programs that share a target can
-  coordinate with flock(2), as the documentation describes.
-
-Testing
--------
-
-Runtime-tested in QEMU 11.1 on ast2600-evb, whose I3C controllers use
-the DesignWare driver, against QEMU's mock-i3c-target, with lockdep,
-KASAN, UBSAN and kmemleak enabled and i3cdev both built in and as a
-module. Covered: binding to a DCR 0xBD target and not to a DCR 0x00
-one, I3C_IOC_GET_CAPS, write-then-read with a repeated START, short
-reads reporting actual_len, the per-call limits, the read and write
-length limits, the documented error codes, removing the target with
-its node open, module load and unload, and four processes issuing
-transfers while the target was unbound and rebound. There were no
-lockdep, KASAN, UBSAN or kmemleak reports.
-
-Patch 1 was also tested on hardware: an AST2750 BMC (MIPI I3C HCI,
-DMA mode) running a 6.18-based vendor kernel with the patch
-backported, exchanging MCTP traffic with an I3C endpoint through
-mctp-i3c. The endpoint reports DCR 0x00, so it was bound with a local
-I3C_DEVICE() entry. All 4541 MCTP control and PLDM request/response
-exchanges completed. Each read was issued for the endpoint's MRL of
-255 bytes and ended early, at 11 to 126 bytes. rx_length_errors and
-rx_crc_errors stayed at zero, and the interface's rx_bytes equalled
-the sum of the read lengths, less the PEC byte, exactly.
-
-On an AST2600 BMC (DesignWare controller, 6.18-based vendor kernel),
-the DesignWare change was exercised through a downstream MCTP-over-I3C
-driver converted to actual_len, over six cold boots each with and
-without the patch. With the patch, about 550,000 reads were issued for
-256 bytes and all but one ended early, and steady-state MCTP traffic
-had no errors with either kernel.
-
-i3cdev itself has so far been tested only in QEMU. Testing against an
-OCP recovery target on hardware is in progress.
-
-Build-tested on arm64 (W=1, each patch) and 32-bit ARM (W=1), plus
-sparse, kernel-doc, UAPI header tests, htmldocs and tools/i3c.
-
-Tool use
---------
-
-I used AI coding assistants (Claude and Gemini models) for parts of
-v6: the struct i3c_driver conversion, the GET_CAPS and transfer-limit
-code, the documentation, drafts of the commit messages and this cover
-letter, the QEMU test setup, reviewing the series, and running the
-checks listed above. I reviewed, edited and tested all of it, and I'm
-responsible for it. Issues sashiko-bot found in v4 and v5 are credited
-in the changelog below.
-
-Note to Vitor: the original i3ctransfer commit in i3c-tools has no
-Signed-off-by. If you're OK with it, could you reply with your
-Signed-off-by or Acked-by for patch 4?
-
-Changes in v6:
-- Rebased onto i3c/next (7e0cef0dcbe0: v7.4-rc1 plus 17 commits,
-  including Shubham Patil's transfer-limit helpers).
-- Dropped v5 patches 1/5 and 2/5 (exporting i3c_masterdev_type and
-  adding i3c_for_each_dev()), which i3cdev no longer needs.
-- Patch 1/4 "i3c: use actual_len for read transfers" (was 3/5):
-  - In i3c_dev_do_xfers_locked(), zero actual_len before the transfer
-    and clamp it to len afterwards (Adrian Hunter asked for the clamp).
-  - Document actual_len as valid only if the transfer succeeded, and
-    have renesas set it only for reads that completed without an
-    error, since that driver returns 0 when a transfer fails.
-  - Count mctp-i3c rx_bytes from actual_len (sashiko-bot).
-  - Add a Fixes tag (Frank Li).
-  - Keep the mctp-i3c change in this patch, since it depends on the
-    controller changes (Adrian Hunter), and explain in the commit
-    message why i3cdev needs this patch (Jonathan Cameron asked the
-    same of Meagan's version).
-- Patch 2/4 "i3c: add i3cdev module to expose i3c dev in /dev" (was
-  4/5):
-  - Convert the bus notifier into a struct i3c_driver that binds only
-    to targets in its ID table, starting with the OCP recovery DCR
-    (0xBD), and autoloads through MODULE_DEVICE_TABLE. Nodes no longer
-    appear for every unbound target or on unbind, and the global device
-    list and attach lock are gone (Alexandre Belloni, Andy Shevchenko,
-    Frank Li, Greg Kroah-Hartman). The per-target state now lives in
-    drvdata, since i3cdev is the bound driver.
-  - Rename the SDR direction field from rnw to direction (Greg
-    Kroah-Hartman).
-  - Add I3C_IOC_GET_CAPS (Alexandre Belloni).
-  - Change the I3C_IOC_XFER number from 30, which collided with the
-    out-of-tree I3C_IOC_PRIV_XFER, to 0x40. Use 0x41 for
-    I3C_IOC_GET_CAPS, and register both in ioctl-number.rst.
-  - Limit one I3C_IOC_XFER call to 64 transfers and 64 KiB of data, as
-    Meagan Lloyd's series did. Reject SDR writes, and SDR reads in
-    I3C_IOC_XFER, that are longer than the target and its controller
-    allow, using Shubham Patil's i3c_device_get_max_write_xfer_bytes()
-    and i3c_device_get_max_read_xfer_bytes(). Meagan's series rejected
-    writes over the MWL. read() caps its request at the read limit,
-    since it may return fewer bytes anyway, and write() rejects more
-    than 65535 bytes instead of truncating. GET_CAPS reports the same
-    limits.
-  - Share enum i3c_xfer_mode between the kernel and the UAPI header,
-    replacing the I3C_XFER_MODE_* macros (Frank Li), and keep it in
-    the I3C driver API documentation.
-  - Validate the transfer mode before using it, don't touch user memory
-    while holding xfer_lock, rely on the core's new actual_len clamp
-    (patch 1) so copy_to_user() can't read past the buffer, and don't
-    mix goto with __free() cleanup (sashiko-bot).
-  - Declare __free() variables where they are allocated (Frank Li),
-    use unsigned loop indices, and include only the headers the driver
-    uses.
-  - Zero-length read() and write() return 0 without a transfer, and
-    the node is opened with stream_open(), so pread() and pwrite()
-    fail with ESPIPE.
-  - Name the class device after the target and create
-    /dev/bus/i3c/<bus>-<pid> from a devnode callback, instead of
-    putting '!' in the device name.
-  - Drop internals.h and use only the public device API. GET_CAPS
-    takes the transfer modes from i3c_device_get_supported_xfer_mode(),
-    so they follow the bus-mode restrictions added in 7.4.
-  - Rewrite the commit message and the Kconfig help text.
-- New patch 3/4 "docs: userspace-api: i3c: document the i3cdev
-  interface". v3 had one, and so did Meagan's series.
-- Patch 4/4 "tools: i3c: add i3ctransfer utility" (was 5/5):
-  - Follow the UAPI changes (rnw to direction, I3C_XFER_MODE_* to
-    enum i3c_xfer_mode) and add -C/--caps for I3C_IOC_GET_CAPS.
-  - Parse the mode per message, reject write blocks longer than 256
-    bytes instead of truncating them, and bound print_rx_data() by the
-    buffer length (sashiko-bot).
-  - Reject empty arguments and consecutive commas, use override CFLAGS
-    in tools/i3c/Makefile, add tools/i3c/.gitignore, and drop unused
-    headers.
-
-Changes in v5:
-- Updated Patch 2/5 ("i3c: master: add i3c_for_each_dev helper"):
-  - Dropped mutex_lock(&i3c_core_lock) around bus_for_each_dev() to
-    avoid lock inversion and deadlock with external callbacks
-    (sashiko-bot).
-- Added Patch 3/5 ("i3c: use actual_len for read transfers"):
-  - Clarified @actual_len kerneldoc in <linux/i3c/device.h>
-    (Adrian Hunter).
-  - Incorporated Meagan Lloyd's controller updates (adi, dw, cdns,
-    mipi-i3c-hci, renesas) so all I3C controller drivers populate
-    xfer->actual_len on reads without mutating xfer->len
-    (Adrian Hunter, Meagan Lloyd).
-  - Updated mctp-i3c to read xfer.actual_len instead of xfer.len
-    (Adrian Hunter).
-- Updated Patch 4/5 ("i3c: add i3cdev module to expose i3c dev in
-  /dev"):
-  - Unified the UAPI around struct i3c_ioc_xfer and I3C_IOC_XFER(N) in
-    <uapi/linux/i3c/i3cdev.h>, supporting both SDR and HDR modes via a
-    mode field and union { __u8 rnw; __u8 cmd; } (Frank Li).
-  - Added __u16 actual_len to struct i3c_ioc_xfer and updated
-    i3cdev_do_xfer() to copy actual_len bytes to userspace and write
-    actual_len back to userspace via put_user() on read transfers
-    (Adrian Hunter, Frank Li).
-  - Tracked active i3cdev instances in a private list (i3cdev_list)
-    instead of using i3cdev_set_drvdata()/i3cdev_get_drvdata() so i3cdev
-    never clobbers client drivers' dev->driver_data (Meagan Lloyd).
-  - Validated direction field and verified that reserved padding
-    pad[2] is zeroed (Greg KH).
-  - Clamped read()/write() byte count to type_max(xfers.len) (u16) to
-    prevent silent integer truncation and unbounded kernel allocations
-    (sashiko-bot).
-  - Used ida_alloc_max() capped to MINORMASK to prevent minor number
-    overflow (sashiko-bot).
-  - Added i3cdev_attach_lock mutex and idempotency check in
-    i3cdev_attach()/i3cdev_detach() to serialize concurrent
-    attach/detach calls (sashiko-bot).
-  - Updated bus notifier to handle BUS_NOTIFY_DRIVER_NOT_BOUND and
-    return NOTIFY_OK instead of raw errno values (sashiko-bot).
-- Added Patch 5/5 ("tools: i3c: add i3ctransfer utility"):
-  - Added tools/i3c/i3ctransfer.c (adapted from Vitor Soares's
-    i3c-tools) updated for struct i3c_ioc_xfer, supporting SDR and HDR
-    (-m, -c) modes and reporting actual_len bytes on reads
-    (Wolfram Sang).
-
-Changes in v4:
-- Dropped dev_open count tracking and used cdev_device_add/del with
-  mutex locking to prevent use-after-free on detach
-  (Greg KH, Wolfram Sang).
-- Fixed 32/64-bit UAPI alignment and added compat_ptr_ioctl.
-- Switched to dynamic minor allocation via IDA.
-
-[1] https://www.opencompute.org/documents/ocp-recovery-document-1p1-final-pdf
-[2] https://lore.kernel.org/linux-i3c/20260924-86692413bdae0e78a12c1425@linux.microsoft.com/
-
-v5: https://lore.kernel.org/linux-i3c/20260921230603.2518652-1-samagazaryan@google.com/
-v4: https://lore.kernel.org/linux-i3c/20260906202747.4041389-2-samagazaryan@google.com/
-v3: https://lore.kernel.org/all/cover.1582069402.git.vitor.soares@synopsys.com/
-RFC v2: https://lore.kernel.org/all/cover.1580299067.git.vitor.soares@synopsys.com/
-
-Sam Agazaryan (3):
-  i3c: use actual_len for read transfers
-  docs: userspace-api: i3c: document the i3cdev interface
-  tools: i3c: add i3ctransfer utility
-
-Vitor Soares (1):
-  i3c: add i3cdev module to expose i3c dev in /dev
-
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+Co-developed-by: Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>
+Signed-off-by: Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>
+Co-developed-by: Sam Agazaryan <samagazaryan@google.com>
+Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
+---
  .../driver-api/i3c/device-driver-api.rst      |   3 +
- Documentation/userspace-api/i3c/i3cdev.rst    | 257 ++++++++
- Documentation/userspace-api/i3c/index.rst     |  10 +
- Documentation/userspace-api/index.rst         |   1 +
  .../userspace-api/ioctl/ioctl-number.rst      |   1 +
- MAINTAINERS                                   |   3 +
+ MAINTAINERS                                   |   1 +
  drivers/i3c/Kconfig                           |  16 +
  drivers/i3c/Makefile                          |   1 +
  drivers/i3c/i3cdev.c                          | 550 ++++++++++++++++++
- drivers/i3c/master.c                          |  16 +-
- drivers/i3c/master/adi-i3c-master.c           |   5 +-
- drivers/i3c/master/dw-i3c-master.c            |   2 +-
- drivers/i3c/master/i3c-master-cdns.c          |   5 +-
- drivers/i3c/master/mipi-i3c-hci/core.c        |   2 +-
- drivers/i3c/master/renesas-i3c.c              |   3 +
- drivers/net/mctp/mctp-i3c.c                   |  12 +-
- include/linux/i3c/device.h                    |  21 +-
+ include/linux/i3c/device.h                    |  17 +-
  include/uapi/linux/i3c/i3cdev.h               | 112 ++++
- tools/Makefile                                |  13 +-
- tools/i3c/.gitignore                          |   3 +
- tools/i3c/Build                               |   1 +
- tools/i3c/Makefile                            |  58 ++
- tools/i3c/i3ctransfer.c                       | 385 ++++++++++++
- 23 files changed, 1446 insertions(+), 34 deletions(-)
- create mode 100644 Documentation/userspace-api/i3c/i3cdev.rst
- create mode 100644 Documentation/userspace-api/i3c/index.rst
+ 8 files changed, 685 insertions(+), 16 deletions(-)
  create mode 100644 drivers/i3c/i3cdev.c
  create mode 100644 include/uapi/linux/i3c/i3cdev.h
- create mode 100644 tools/i3c/.gitignore
- create mode 100644 tools/i3c/Build
- create mode 100644 tools/i3c/Makefile
- create mode 100644 tools/i3c/i3ctransfer.c
 
-
-base-commit: 7e0cef0dcbe0c561f09e8bbb950617ac36fb7dcb
+diff --git a/Documentation/driver-api/i3c/device-driver-api.rst b/Documentation/driver-api/i3c/device-driver-api.rst
+index 85bc3381cd3e..4f0ab70e9a91 100644
+--- a/Documentation/driver-api/i3c/device-driver-api.rst
++++ b/Documentation/driver-api/i3c/device-driver-api.rst
+@@ -6,4 +6,7 @@ I3C device driver API
+ 
+ .. kernel-doc:: include/linux/i3c/device.h
+ 
++.. kernel-doc:: include/uapi/linux/i3c/i3cdev.h
++   :identifiers: i3c_xfer_mode
++
+ .. kernel-doc:: drivers/i3c/device.c
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+index dbe462040999..690262c67951 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -81,6 +81,7 @@ Code  Seq#    Include File                                             Comments
+ 0x03  all    linux/hdreg.h
+ 0x04  D2-DC  linux/umsdos_fs.h                                         Dead since 2.6.11, but don't reuse these.
+ 0x06  all    linux/lp.h
++0x07  40-41  uapi/linux/i3c/i3cdev.h                                   I3C device interface
+ 0x07  9F-D0  linux/vmw_vmci_defs.h, uapi/linux/vm_sockets.h
+ 0x09  all    linux/raid/md_u.h
+ 0x10  00-0F  drivers/char/s390/vmcp.h
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ba948658a145..536606d75df8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12724,6 +12724,7 @@ F:	Documentation/driver-api/i3c
+ F:	drivers/i3c/
+ F:	include/dt-bindings/i3c/
+ F:	include/linux/i3c/
++F:	include/uapi/linux/i3c/
+ 
+ IBM Operation Panel Input Driver
+ M:	Eddie James <eajames@linux.ibm.com>
+diff --git a/drivers/i3c/Kconfig b/drivers/i3c/Kconfig
+index 7536f3740c94..7684c824f1f0 100644
+--- a/drivers/i3c/Kconfig
++++ b/drivers/i3c/Kconfig
+@@ -20,6 +20,22 @@ menuconfig I3C
+ 	  will be called i3c.
+ 
+ if I3C
++
++config I3CDEV
++	tristate "I3C device interface"
++	help
++	  Say Y here to give userspace access to selected I3C targets through
++	  character devices in /dev/bus/i3c/. Userspace can then issue private
++	  SDR and HDR transfers to those targets, for example to run the OCP
++	  Secure Firmware Recovery protocol.
++
++	  The driver only binds to targets that match its ID table, which
++	  currently covers OCP recovery targets (DCR 0xBD). It does not expose
++	  the I3C controller, CCCs or dynamic address assignment.
++
++	  This support is also available as a module.  If so, the module
++	  will be called i3cdev.
++
+ source "drivers/i3c/master/Kconfig"
+ 
+ config I3C_HUB
+diff --git a/drivers/i3c/Makefile b/drivers/i3c/Makefile
+index 9ddee56a6338..f5e783215f87 100644
+--- a/drivers/i3c/Makefile
++++ b/drivers/i3c/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ i3c-y				:= device.o master.o
+ obj-$(CONFIG_I3C)		+= i3c.o
++obj-$(CONFIG_I3CDEV)		+= i3cdev.o
+ obj-$(CONFIG_I3C)		+= master/
+ obj-$(CONFIG_I3C_HUB)		+= hub.o
+diff --git a/drivers/i3c/i3cdev.c b/drivers/i3c/i3cdev.c
+new file mode 100644
+index 000000000000..d1531d422afd
+--- /dev/null
++++ b/drivers/i3c/i3cdev.c
+@@ -0,0 +1,550 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) 2020 Synopsys, Inc. and/or its affiliates.
++ * Copyright (c) 2026 Google LLC
++ *
++ * Author: Vitor Soares <soares@synopsys.com>
++ * Author: Sam Agazaryan <samagazaryan@google.com>
++ */
++
++#include <linux/bits.h>
++#include <linux/cdev.h>
++#include <linux/cleanup.h>
++#include <linux/container_of.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/fs.h>
++#include <linux/i3c/device.h>
++#include <linux/idr.h>
++#include <linux/init.h>
++#include <linux/ioctl.h>
++#include <linux/kdev_t.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/overflow.h>
++#include <linux/sizes.h>
++#include <linux/slab.h>
++#include <linux/sprintf.h>
++#include <linux/string.h>
++#include <linux/types.h>
++#include <linux/uaccess.h>
++#include <linux/util_macros.h>
++
++#include <uapi/linux/i3c/i3cdev.h>
++
++/* DCR assigned to OCP Secure Firmware Recovery targets (OCP spec 8.4) */
++#define I3C_DCR_OCP_RECOVERY	0xbd
++
++/* Transfer modes that I3C_IOC_XFER accepts */
++#define I3CDEV_XFER_MODES	(BIT(I3C_SDR) | BIT(I3C_HDR_DDR) | \
++				 BIT(I3C_HDR_TSP) | BIT(I3C_HDR_TSL))
++
++/* Limits on one I3C_IOC_XFER call, reported by I3C_IOC_GET_CAPS */
++#define I3CDEV_MAX_XFERS	64
++#define I3CDEV_MAX_TOTAL_LEN	SZ_64K
++
++#define I3C_MINORS		(MINORMASK + 1)
++
++struct i3cdev_data {
++	struct i3c_device *i3c;
++	struct device dev;
++	struct cdev cdev;
++	struct mutex xfer_lock; /* serializes transfers against remove() */
++	int id;
++};
++
++static DEFINE_IDA(i3cdev_ida);
++static dev_t i3cdev_number;
++
++static char *i3cdev_devnode(const struct device *dev, umode_t *mode)
++{
++	return kasprintf(GFP_KERNEL, "bus/i3c/%s", dev_name(dev));
++}
++
++static const struct class i3cdev_class = {
++	.name = "i3cdev",
++	.devnode = i3cdev_devnode,
++};
++
++/*
++ * Reject SDR transfers longer than the target and its controller can handle
++ * in one transfer. The target is not required to accept writes longer than
++ * its maximum write length (MWL), it never sends more than its maximum read
++ * length (MRL), and the controller cannot move more than its buffers hold.
++ * A limit of 0 means neither side reported one.
++ */
++static int i3cdev_check_len(struct i3c_device *i3c,
++			    const struct i3c_xfer *xfers, unsigned int nxfers)
++{
++	u16 max_read = i3c_device_get_max_read_xfer_bytes(i3c);
++	u16 max_write = i3c_device_get_max_write_xfer_bytes(i3c);
++	unsigned int i;
++
++	for (i = 0; i < nxfers; i++) {
++		u16 limit = xfers[i].rnw ? max_read : max_write;
++
++		if (limit && xfers[i].len > limit)
++			return -EMSGSIZE;
++	}
++
++	return 0;
++}
++
++static int i3cdev_do_xfers(struct i3cdev_data *i3cdev, struct i3c_xfer *xfers,
++			   unsigned int nxfers, enum i3c_xfer_mode mode)
++{
++	int ret;
++
++	guard(mutex)(&i3cdev->xfer_lock);
++
++	if (!i3cdev->i3c)
++		return -ENODEV;
++
++	if (mode == I3C_SDR) {
++		ret = i3cdev_check_len(i3cdev->i3c, xfers, nxfers);
++		if (ret)
++			return ret;
++	}
++
++	return i3c_device_do_xfers(i3cdev->i3c, xfers, nxfers, mode);
++}
++
++static ssize_t
++i3cdev_read(struct file *file, char __user *buf, size_t count, loff_t *f_pos)
++{
++	struct i3cdev_data *i3cdev = file->private_data;
++	struct i3c_xfer xfer = {
++		.rnw = true,
++	};
++	u16 max_len;
++	int ret;
++
++	if (!count)
++		return 0;
++
++	/*
++	 * read() may return fewer bytes than requested, so rather than fail a
++	 * read longer than the target and controller allow, ask for no more
++	 * than that, and size the buffer to match.
++	 */
++	scoped_guard(mutex, &i3cdev->xfer_lock) {
++		if (!i3cdev->i3c)
++			return -ENODEV;
++
++		max_len = i3c_device_get_max_read_xfer_bytes(i3cdev->i3c);
++	}
++
++	count = min_t(size_t, count, max_len ?: type_max(xfer.len));
++
++	char *tmp __free(kfree) = kzalloc(count, GFP_KERNEL);
++	if (!tmp)
++		return -ENOMEM;
++
++	xfer.data.in = tmp;
++
++	scoped_guard(mutex, &i3cdev->xfer_lock) {
++		if (!i3cdev->i3c)
++			return -ENODEV;
++
++		/* The limit shrinks if the target rejoins with a smaller one */
++		max_len = i3c_device_get_max_read_xfer_bytes(i3cdev->i3c);
++		xfer.len = min_t(size_t, count, max_len ?: count);
++		ret = i3c_device_do_xfers(i3cdev->i3c, &xfer, 1, I3C_SDR);
++	}
++	if (ret)
++		return ret;
++
++	if (copy_to_user(buf, tmp, xfer.actual_len))
++		return -EFAULT;
++
++	return xfer.actual_len;
++}
++
++static ssize_t
++i3cdev_write(struct file *file, const char __user *buf, size_t count,
++	     loff_t *f_pos)
++{
++	struct i3cdev_data *i3cdev = file->private_data;
++	struct i3c_xfer xfer = {
++		.rnw = false,
++	};
++	int ret;
++
++	if (!count)
++		return 0;
++
++	/* A shortened write would deliver a truncated message to the target */
++	if (count > type_max(xfer.len))
++		return -EMSGSIZE;
++
++	xfer.len = count;
++
++	void *tmp __free(kfree) = memdup_user(buf, count);
++	if (IS_ERR(tmp))
++		return PTR_ERR(tmp);
++
++	xfer.data.out = tmp;
++
++	ret = i3cdev_do_xfers(i3cdev, &xfer, 1, I3C_SDR);
++	if (ret)
++		return ret;
++
++	return count;
++}
++
++static bool i3cdev_xfer_is_read(const struct i3c_ioc_xfer *xfer)
++{
++	if (xfer->mode == I3C_SDR)
++		return xfer->direction == I3C_DEV_DIR_READ;
++
++	return xfer->cmd & I3C_HDR_CMD_RNW;
++}
++
++static void i3cdev_free_bufs(u8 **bufs, unsigned int n)
++{
++	while (n--)
++		kfree(bufs[n]);
++}
++
++/* Validate the transfers passed by userspace before allocating anything */
++static int i3cdev_check_xfers(const struct i3c_ioc_xfer *xfers,
++			      unsigned int nxfers)
++{
++	enum i3c_xfer_mode mode = xfers[0].mode;
++	unsigned int i, total_len = 0;
++
++	switch (mode) {
++	case I3C_SDR:
++	case I3C_HDR_DDR:
++	case I3C_HDR_TSP:
++	case I3C_HDR_TSL:
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	for (i = 0; i < nxfers; i++) {
++		const struct i3c_ioc_xfer *xfer = &xfers[i];
++
++		if (xfer->mode != mode || !xfer->len ||
++		    memchr_inv(xfer->pad, 0, sizeof(xfer->pad)) ||
++		    (mode == I3C_SDR && xfer->direction != I3C_DEV_DIR_WRITE &&
++		     xfer->direction != I3C_DEV_DIR_READ))
++			return -EINVAL;
++
++		total_len += xfer->len;
++	}
++
++	if (total_len > I3CDEV_MAX_TOTAL_LEN)
++		return -EMSGSIZE;
++
++	return 0;
++}
++
++/*
++ * Set up the kernel transfers and their buffers. On error, the buffers
++ * allocated so far are freed.
++ */
++static int i3cdev_prep_xfers(const struct i3c_ioc_xfer *xfers,
++			     struct i3c_xfer *k_xfers, u8 **bufs,
++			     unsigned int nxfers)
++{
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < nxfers; i++) {
++		const struct i3c_ioc_xfer *xfer = &xfers[i];
++
++		if (i3cdev_xfer_is_read(xfer)) {
++			bufs[i] = kzalloc(xfer->len, GFP_KERNEL);
++			if (!bufs[i]) {
++				ret = -ENOMEM;
++				goto err_free_bufs;
++			}
++			k_xfers[i].data.in = bufs[i];
++		} else {
++			bufs[i] = memdup_user(u64_to_user_ptr(xfer->data),
++					      xfer->len);
++			if (IS_ERR(bufs[i])) {
++				ret = PTR_ERR(bufs[i]);
++				goto err_free_bufs;
++			}
++			k_xfers[i].data.out = bufs[i];
++		}
++
++		/* direction (SDR) and cmd (HDR) share the same byte */
++		k_xfers[i].cmd = xfer->cmd;
++		k_xfers[i].len = xfer->len;
++	}
++
++	return 0;
++
++err_free_bufs:
++	i3cdev_free_bufs(bufs, i);
++	return ret;
++}
++
++static int i3cdev_ioc_xfer(struct i3cdev_data *i3cdev, unsigned int cmd,
++			   struct i3c_ioc_xfer __user *u_xfers)
++{
++	unsigned int nxfers, i;
++	u8 **bufs;
++	int ret;
++
++	if (_IOC_SIZE(cmd) % sizeof(*u_xfers))
++		return -EINVAL;
++
++	nxfers = _IOC_SIZE(cmd) / sizeof(*u_xfers);
++	if (!nxfers || nxfers > I3CDEV_MAX_XFERS)
++		return -EINVAL;
++
++	struct i3c_ioc_xfer *xfers __free(kfree) =
++		memdup_user(u_xfers, nxfers * sizeof(*u_xfers));
++	if (IS_ERR(xfers))
++		return PTR_ERR(xfers);
++
++	ret = i3cdev_check_xfers(xfers, nxfers);
++	if (ret)
++		return ret;
++
++	/* Allocate the kernel transfers and their buffer pointers together */
++	struct i3c_xfer *k_xfers __free(kfree) =
++		kcalloc(nxfers, sizeof(*k_xfers) + sizeof(*bufs), GFP_KERNEL);
++	if (!k_xfers)
++		return -ENOMEM;
++
++	bufs = (u8 **)(k_xfers + nxfers);
++
++	ret = i3cdev_prep_xfers(xfers, k_xfers, bufs, nxfers);
++	if (ret)
++		return ret;
++
++	ret = i3cdev_do_xfers(i3cdev, k_xfers, nxfers, xfers[0].mode);
++	if (!ret) {
++		for (i = 0; i < nxfers; i++) {
++			if (!i3cdev_xfer_is_read(&xfers[i]))
++				continue;
++
++			if (copy_to_user(u64_to_user_ptr(xfers[i].data),
++					 bufs[i], k_xfers[i].actual_len) ||
++			    put_user(k_xfers[i].actual_len,
++				     &u_xfers[i].actual_len)) {
++				ret = -EFAULT;
++				break;
++			}
++		}
++	}
++
++	i3cdev_free_bufs(bufs, nxfers);
++	return ret;
++}
++
++static int i3cdev_ioc_get_caps(struct i3cdev_data *i3cdev,
++			       struct i3c_ioc_caps __user *ucaps)
++{
++	struct i3c_ioc_caps caps = {
++		.features = I3C_CAP_XFER,
++		.max_xfers = I3CDEV_MAX_XFERS,
++		.max_total_len = I3CDEV_MAX_TOTAL_LEN,
++	};
++	u32 usize, modes;
++
++	if (get_user(usize, &ucaps->size))
++		return -EFAULT;
++
++	if (usize < I3C_IOC_CAPS_SIZE_VER0)
++		return -EINVAL;
++
++	if (usize > PAGE_SIZE)
++		return -E2BIG;
++
++	scoped_guard(mutex, &i3cdev->xfer_lock) {
++		struct i3c_device *i3c = i3cdev->i3c;
++
++		if (!i3c)
++			return -ENODEV;
++
++		modes = i3c_device_get_supported_xfer_mode(i3c);
++		caps.max_write_len = i3c_device_get_max_write_xfer_bytes(i3c);
++		caps.max_read_len = i3c_device_get_max_read_xfer_bytes(i3c);
++	}
++
++	caps.xfer_modes = modes & I3CDEV_XFER_MODES;
++	caps.size = min_t(u32, usize, sizeof(caps));
++
++	return copy_struct_to_user(ucaps, usize, &caps, sizeof(caps), NULL);
++}
++
++static long
++i3cdev_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
++{
++	struct i3cdev_data *i3cdev = file->private_data;
++	void __user *uarg = (void __user *)arg;
++
++	/*
++	 * Match on the command number and ignore the size encoded in the
++	 * command: I3C_IOC_XFER(N) encodes the number of transfers there, and
++	 * a newer struct i3c_ioc_caps may be larger, with its size field
++	 * saying how much to fill in.
++	 */
++	if (_IOC_TYPE(cmd) != I3C_DEV_IOC_MAGIC ||
++	    _IOC_DIR(cmd) != (_IOC_READ | _IOC_WRITE))
++		return -ENOTTY;
++
++	if (_IOC_NR(cmd) == _IOC_NR(I3C_IOC_GET_CAPS))
++		return i3cdev_ioc_get_caps(i3cdev, uarg);
++
++	if (_IOC_NR(cmd) == _IOC_NR(I3C_IOC_XFER(0)))
++		return i3cdev_ioc_xfer(i3cdev, cmd, uarg);
++
++	return -ENOTTY;
++}
++
++static int i3cdev_open(struct inode *inode, struct file *file)
++{
++	file->private_data = container_of(inode->i_cdev, struct i3cdev_data,
++					  cdev);
++
++	/* Transfers have no file position, so refuse pread() and pwrite() */
++	return stream_open(inode, file);
++}
++
++static const struct file_operations i3cdev_fops = {
++	.owner		= THIS_MODULE,
++	.read		= i3cdev_read,
++	.write		= i3cdev_write,
++	.unlocked_ioctl	= i3cdev_ioctl,
++	.compat_ioctl	= compat_ptr_ioctl,
++	.open		= i3cdev_open,
++};
++
++static void i3cdev_dev_release(struct device *dev)
++{
++	struct i3cdev_data *i3cdev = container_of(dev, struct i3cdev_data, dev);
++
++	ida_free(&i3cdev_ida, i3cdev->id);
++	kfree(i3cdev);
++}
++
++static int i3cdev_probe(struct i3c_device *i3c)
++{
++	struct device *parent = i3cdev_to_dev(i3c);
++	struct i3cdev_data *i3cdev;
++	int ret;
++
++	i3cdev = kzalloc_obj(*i3cdev, GFP_KERNEL);
++	if (!i3cdev)
++		return -ENOMEM;
++
++	ret = ida_alloc_max(&i3cdev_ida, MINORMASK, GFP_KERNEL);
++	if (ret < 0) {
++		kfree(i3cdev);
++		return ret;
++	}
++
++	i3cdev->id = ret;
++	i3cdev->i3c = i3c;
++	mutex_init(&i3cdev->xfer_lock);
++	cdev_init(&i3cdev->cdev, &i3cdev_fops);
++	i3cdev->cdev.owner = THIS_MODULE;
++
++	device_initialize(&i3cdev->dev);
++	i3cdev->dev.devt = MKDEV(MAJOR(i3cdev_number), i3cdev->id);
++	i3cdev->dev.class = &i3cdev_class;
++	i3cdev->dev.parent = parent;
++	i3cdev->dev.release = i3cdev_dev_release;
++
++	ret = dev_set_name(&i3cdev->dev, "%s", dev_name(parent));
++	if (ret)
++		goto err_put_dev;
++
++	ret = cdev_device_add(&i3cdev->cdev, &i3cdev->dev);
++	if (ret) {
++		/*
++		 * The cdev may have become visible, and been opened, before
++		 * cdev_device_add() failed. Make further calls fail, as
++		 * remove() does.
++		 */
++		mutex_lock(&i3cdev->xfer_lock);
++		i3cdev->i3c = NULL;
++		mutex_unlock(&i3cdev->xfer_lock);
++		goto err_put_dev;
++	}
++
++	i3cdev_set_drvdata(i3c, i3cdev);
++
++	return 0;
++
++err_put_dev:
++	put_device(&i3cdev->dev);
++	return ret;
++}
++
++static void i3cdev_remove(struct i3c_device *i3c)
++{
++	struct i3cdev_data *i3cdev = i3cdev_get_drvdata(i3c);
++
++	/* Wait for any ongoing transfer, then make new ones fail */
++	scoped_guard(mutex, &i3cdev->xfer_lock)
++		i3cdev->i3c = NULL;
++
++	cdev_device_del(&i3cdev->cdev, &i3cdev->dev);
++	put_device(&i3cdev->dev);
++}
++
++static const struct i3c_device_id i3cdev_ids[] = {
++	I3C_CLASS(I3C_DCR_OCP_RECOVERY, NULL),
++	{ }
++};
++MODULE_DEVICE_TABLE(i3c, i3cdev_ids);
++
++static struct i3c_driver i3cdev_driver = {
++	.driver = {
++		.name = "i3cdev",
++	},
++	.probe = i3cdev_probe,
++	.remove = i3cdev_remove,
++	.id_table = i3cdev_ids,
++};
++
++static int __init i3cdev_init(void)
++{
++	int ret;
++
++	ret = alloc_chrdev_region(&i3cdev_number, 0, I3C_MINORS, "i3c");
++	if (ret)
++		return ret;
++
++	ret = class_register(&i3cdev_class);
++	if (ret)
++		goto err_unreg_chrdev;
++
++	ret = i3c_driver_register(&i3cdev_driver);
++	if (ret)
++		goto err_unreg_class;
++
++	return 0;
++
++err_unreg_class:
++	class_unregister(&i3cdev_class);
++err_unreg_chrdev:
++	unregister_chrdev_region(i3cdev_number, I3C_MINORS);
++	return ret;
++}
++
++static void __exit i3cdev_exit(void)
++{
++	i3c_driver_unregister(&i3cdev_driver);
++	class_unregister(&i3cdev_class);
++	unregister_chrdev_region(i3cdev_number, I3C_MINORS);
++}
++
++MODULE_AUTHOR("Vitor Soares <soares@synopsys.com>");
++MODULE_AUTHOR("Sam Agazaryan <samagazaryan@google.com>");
++MODULE_DESCRIPTION("I3C /dev entries driver");
++MODULE_LICENSE("GPL");
++
++module_init(i3cdev_init);
++module_exit(i3cdev_exit);
+diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+index 22f51df69cb6..d43702d3a376 100644
+--- a/include/linux/i3c/device.h
++++ b/include/linux/i3c/device.h
+@@ -14,6 +14,7 @@
+ #include <linux/kconfig.h>
+ #include <linux/device-id/i3c.h>
+ #include <linux/module.h>
++#include <uapi/linux/i3c/i3cdev.h>
+ 
+ /**
+  * enum i3c_error_code - I3C error codes
+@@ -38,22 +39,6 @@ enum i3c_error_code {
+ 	I3C_ERROR_M2,
+ };
+ 
+-/**
+- * enum i3c_xfer_mode - I3C xfer mode ids
+- * @I3C_HDR_DDR: DDR mode
+- * @I3C_HDR_TSP: TSP mode
+- * @I3C_HDR_TSL: TSL mode
+- * @I3C_SDR: SDR mode (NOT HDR mode)
+- */
+-enum i3c_xfer_mode {
+-	/* The below 3 value (I3C_HDR*) must match GETCAP1 Byte bit position */
+-	I3C_HDR_DDR = 0,
+-	I3C_HDR_TSP = 1,
+-	I3C_HDR_TSL = 2,
+-	/* Use for default SDR transfer mode */
+-	I3C_SDR = 31,
+-};
+-
+ /**
+  * struct i3c_xfer - I3C data transfer
+  * @rnw: encodes the transfer direction. true for a read, false for a write
+diff --git a/include/uapi/linux/i3c/i3cdev.h b/include/uapi/linux/i3c/i3cdev.h
+new file mode 100644
+index 000000000000..931b1a12c141
+--- /dev/null
++++ b/include/uapi/linux/i3c/i3cdev.h
+@@ -0,0 +1,112 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++/*
++ * Copyright (c) 2020 Synopsys, Inc. and/or its affiliates.
++ * Copyright (c) 2026 Google LLC
++ *
++ * Author: Vitor Soares <vitor.soares@synopsys.com>
++ */
++
++#ifndef _UAPI_I3C_DEV_H_
++#define _UAPI_I3C_DEV_H_
++
++#include <linux/const.h>
++#include <linux/ioctl.h>
++#include <linux/types.h>
++
++/* IOCTL commands */
++#define I3C_DEV_IOC_MAGIC	0x07
++
++#define I3C_DEV_DIR_WRITE	0
++#define I3C_DEV_DIR_READ	1
++
++/**
++ * enum i3c_xfer_mode - I3C xfer mode ids
++ * @I3C_HDR_DDR: DDR mode
++ * @I3C_HDR_TSP: TSP mode
++ * @I3C_HDR_TSL: TSL mode
++ * @I3C_SDR: SDR mode (NOT HDR mode)
++ */
++enum i3c_xfer_mode {
++	/* HDR modes are numbered by their bit position in GETCAPS byte 1 */
++	I3C_HDR_DDR = 0,
++	I3C_HDR_TSP = 1,
++	I3C_HDR_TSL = 2,
++	/* SDR uses a bit no HDR mode can take */
++	I3C_SDR = 31,
++};
++
++/**
++ * struct i3c_ioc_xfer - I3C ioctl transfer
++ * @data: Pointer to the userspace buffer with transmit or receive data.
++ * @len: Length of the data buffer, in bytes.
++ * @actual_len: Number of bytes actually received on a read (output).
++ * @direction: Transfer direction in SDR mode (I3C_DEV_DIR_WRITE or
++ *	       I3C_DEV_DIR_READ).
++ * @cmd: Command code in HDR modes (0x00-0x7f write, 0x80-0xff read).
++ * @mode: Transfer mode (enum i3c_xfer_mode). All transfers passed to one
++ *	  I3C_IOC_XFER call must use the same mode.
++ * @pad: Reserved for future extensions; must be zeroed.
++ */
++struct i3c_ioc_xfer {
++	__u64 data;
++	__u16 len;
++	__u16 actual_len;
++	union {
++		__u8 direction;
++		__u8 cmd;
++	};
++	__u8 mode;
++	__u8 pad[2];
++};
++
++/* Features reported in struct i3c_ioc_caps.features */
++#define I3C_CAP_XFER		_BITULL(0)	/* I3C_IOC_XFER is supported */
++
++/* Size of the first published version of struct i3c_ioc_caps */
++#define I3C_IOC_CAPS_SIZE_VER0	32
++
++/**
++ * struct i3c_ioc_caps - i3cdev capabilities
++ * @size: Size of this structure, in bytes. Userspace sets it before calling
++ *	  I3C_IOC_GET_CAPS; the kernel fills in at most @size bytes and sets
++ *	  @size to the number of bytes it filled in.
++ * @xfer_modes: Bit N is set if I3C_IOC_XFER can use transfer mode N
++ *		(enum i3c_xfer_mode) with this target. (1U << I3C_SDR) is
++ *		always set.
++ * @features: Bitmask of I3C_CAP_* features supported by the kernel.
++ * @max_xfers: Maximum number of transfers in one I3C_IOC_XFER call.
++ * @max_total_len: Maximum total length, in bytes, of the data buffers of
++ *		   all transfers in one I3C_IOC_XFER call.
++ * @max_write_len: Maximum length, in bytes, of one SDR write: the smaller of
++ *		   the target's maximum write length (MWL) and the
++ *		   controller's limit, or 0 if neither reports one. Longer
++ *		   SDR writes are rejected.
++ * @max_read_len: Maximum length, in bytes, of one SDR read: the smaller of
++ *		  the target's maximum read length (MRL) and the controller's
++ *		  limit, or 0 if neither reports one. Longer SDR reads in
++ *		  I3C_IOC_XFER are rejected, and read() asks for at most this
++ *		  many bytes. The target may still end a read early.
++ */
++struct i3c_ioc_caps {
++	__u32 size;
++	__u32 xfer_modes;
++	__u64 features;
++	__u32 max_xfers;
++	__u32 max_total_len;
++	__u32 max_write_len;
++	__u32 max_read_len;
++};
++
++#define __I3C_XFER_SIZE(type)	\
++	((((sizeof(struct i3c_ioc_xfer)) * (type)) < (1 << _IOC_SIZEBITS)) \
++	? ((sizeof(struct i3c_ioc_xfer)) * (type)) : 0)
++
++#define I3C_XFER_SIZE(N)	__I3C_XFER_SIZE(N)
++
++#define I3C_IOC_XFER(N)	\
++	_IOC(_IOC_READ | _IOC_WRITE, I3C_DEV_IOC_MAGIC, 0x40, I3C_XFER_SIZE(N))
++
++#define I3C_IOC_GET_CAPS	\
++	_IOWR(I3C_DEV_IOC_MAGIC, 0x41, struct i3c_ioc_caps)
++
++#endif
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
