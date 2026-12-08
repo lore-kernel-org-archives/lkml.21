@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796743366;
-	b=RbL4PC9hB7wNorIpFBvS/OBg+KVXkG4sv2Rw6AY4Gxu/mEJpAeFd4gQjmUlF2qoCD3R6
-	 DInVLaha0JU3SDnEPFShuYsiCo2l8s7oVSE7jjQcmt9lbtmnCXIEvmPWl4DYzkNECo3NK
-	 SGr+GQtBdHpz+5sV4a8uavounriFj3IyxAqj6a5Ges9bLr2RjXvA6c4hUszl1TZQwtyyS
-	 /BRH86vcjtUYeOPx31bUhPQ68DjE4+cKUr7dBn1tPfNFRWsky7GR2QhkjA53YZ3wtXPrg
-	 257ebzamJM1mj/s/q+gYvceneV09mq8NVbPDkRtwVF2b1vPa6cvBcpHQYrRdnBdKcxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=etvE98DtXSaxp6YoU26vHTaprWbti3pzlunLAPpbIWxvBDFn3cCl8Egckho184uTuP9x
+	 19TAbR50cSSb2r1MVXB0JAi3ASnJKbeAaLkR2t7r5ZJcXUSugGlIv+J/QkePKPJpyd2Ep
+	 WnR0VZMUedb+XXxI4/+xmt9z+u6NUUSh2iGDAC6ZH70FfFBELOgdNfZYemDues0y9LBmw
+	 SgZ/yh8PjBO531Ry5igoBns02sOKcSStNV8E5+I7hI9VAui8xkOW3UKPNKaXAP9PRq4c+
+	 7tmQHElKsZ4r9wfBrmPryt7KLUs1UFb86rAzhQwL516aHPFhqRksvboshDnQqPjzX1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796743366;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=jXJnG9KQwuQCsqzSnG0HvwHNvWxEj538u0XPJE5ojs8=;
-	b=uZ5L5bbSW0KpMTOdRWW3vtLfTNgqgwoM1EvaQorKoQyKu3vNvtcmBnd6FjcvxN07Z2D/
-	 ZELYM2G1ZbyC4+6hDig7Bgs3mtPEltS+tdpQo5olEQZDVoYgyDt7opj2ewcBBjJNoJsmn
-	 CWoI/SRvGNxDNbx+Tmd7IpqDLyep/+9pkNxLFVBMK/Wi4lxuZma/7YseHx6NFVy6yUvi1
-	 JlfQjPAI8F4gy8Pkk0HeCTVr3g1g2R2xS2YKPFm1AbxwoLRPfQRaeEvvdlRgD9sl1u01m
-	 kOFLepKPo5dJpivkUBM6cye8+BxYC/cWr5/Hc/+RKlD0reRbZGXH6sKXZRUtsaY9nQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HoJOev8uThJlvuExCK9y5u/kekwRVrzpbUEEb7Kf9WA=;
+	b=PU2zxYh9famF9i8VJqDvsNvJsVNn6+hF4rMM3YFUW1yr+qyWoo9d24b/KP7Q5jWQL7Ux
+	 iUWPKGZ/YiqyzK0ixdhiviD+1bSUtxKr0AeiftGhiah2qLZnqFnZQRNogUjF6ki8EWhOU
+	 YLir0VvcIooyzVg0RxLo6EDN4JZxP3Sp+v5vWl+Q1fD4QmaW5x1q95bX2Idm6+TGuazH6
+	 3veI5Oc8LKZZbjOMvC1gB7Us7R1rAkyBDTn3SmxzWxlp5+HCtHoPsjVc0xG/qcQzSJnZS
+	 7ze78Bz2voQrIDKWzIIfq4IztLS6t26YRmTMMq5NG7kko/DphJyeGojD0YNEzwBdq8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gnibKxRr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jfFGBFSI;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68AF606A687
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:22:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A68AF606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BD960A261A
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58BD960A261A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gnibKxRr
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-85ac281604dso2571141a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:22:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796743364; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Lw1K11wbKYPb8toC6QIv3V50IDJxNyIxAVY/A37lIwo/9e58mjHmD2LD4PD5busDh8
-         vEtpwIGLMAnMgoOexZD7O4msNjEW498hdH2dXlHi/Yy3bgjc3l8caPB9HWPrMBcAwDuO
-         M7Y00pnBs1Kr56abyUQ+P2BJdfK6Io54rjnU3qM6Po7A4H6oV3NA5Rf2WUbeCT1Ejd1Z
-         G8TFxhPgfBfpVukXJ6d+dJLvoUw+C0iFG+8T5yaOVOX08ghlqMM9QcRFWHjUja6vU9rL
-         iWZfvPUZbqAxNiJ0zpDc+l2unVJ3zyYr5GyMprjEal+FoH3fJcqxs5xbV6zue0RAALz7
-         uLYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=jXJnG9KQwuQCsqzSnG0HvwHNvWxEj538u0XPJE5ojs8=;
-        fh=7jbzZRoolA/lPrFCYto88KG4F64b7yOX9I8hDAuo+n4=;
-        b=A7oskxhe8jAgNCpgy/JYoSY0tYcxusHPS1NSIOhFWCRHr67awRjZwtAC6cyn94M2mh
-         74yALb5MaVamGQSUm+EZs5ZdvZ/RwlKEL0A30lrF0a8jUC2BUshEFmGSjX3PyJCvcpzN
-         wBAgEuNPO9pCpDVupQarXYAck8GiEeAn3bWpbcsY3RBvhvFFX9OTXwqNNAIz2oAfpRoz
-         cFkajxq+UVyuv5lHWmVc+5Coy/QgtzVFrLQeN8nItaXIFwzfUjihF5KEgCb4+fg8yd6x
-         cca/f4wS15o9EcMcTmcShZVKGjv47ahnTYauYJfeWjnZXu7RF5xMvE4+8bECgyzE/i9C
-         MXcQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jfFGBFSI
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1339cfa3dso463593a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:22:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743364; x=1797348164; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jXJnG9KQwuQCsqzSnG0HvwHNvWxEj538u0XPJE5ojs8=;
-        b=gnibKxRrC9mZ2hvjSdRM+UgelIRlLL7rvwwbmUFotu+O/OqKW2LU4AZzxlQZy6hlJL
-         /8Ax7ohXagLLhlrg38M3ljYfw2K1+rkttZiNVK0iQKuvMtfAADuFqLO/JpuRKYrE+kzH
-         Lahiz8VBPXkosIawBxay6NWfgN7bAGQKkIAhz8Kq77rNqqe7bNMvLbx9WmnlusrAD9cO
-         ndkSl+oGGajWsuhhGq2+UWFvBAPlyhTrU1SPIb9L0bItEb71+FSosD8DdGKtmXjivTW5
-         Kxvf0cy3ntuBqU4oWFPX5AafpDTlnQui+j67jlUVi4AmfdmSsdwMHlbImyfwkPFmE4KE
-         IQkA==
+        d=gmail.com; s=20260707; t=1796743365; x=1797348165; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HoJOev8uThJlvuExCK9y5u/kekwRVrzpbUEEb7Kf9WA=;
+        b=jfFGBFSIPondp/UAQqg10q8A94si1PuRQpfc6JvN8EaYEARgDosae6u4iBWmGf8NrY
+         G1NfMkX5FC1nDUbZTN/b+CDq8tOEpPP5w1PmfgjFfDeg/8eMqSsoTP5JZa2ElFpToxvU
+         MgnyL4UrhnQ/GQqIUmsvsR0BgH0HOYlLgYrsaEpdOotXNJ4G5IvOb+oNzh/BnqTADwDq
+         kBXo5el+2xPXlttiUCCt8NteWxLDXaCGAQdykuGke+Vpe3A6Jv6IrUI8UE2AfP1/SWzj
+         JTgEsfPJlpdgWMMgcYGOH/1o79LngQGcFj1cgg3X8rwlbyBvmDqzwL9oNguYmWHtlZ/V
+         ZUPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743364; x=1797348164;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jXJnG9KQwuQCsqzSnG0HvwHNvWxEj538u0XPJE5ojs8=;
-        b=ISjOes41MFrmMuhI+tk0Px4LeyvdOD0hdpbWqHzGRwdKnVuLEMHr++UCKSY0fsHAzD
-         /y1onh3XJAmZ/xiUftGMWKEPVT6bZIPZHZAdNGToXbNf5SMP96vlvCR6RnyGlLAW90Nd
-         6jHyT0CNvsMTXRi1Jg2V+MwHJhT08bcxuR77Yj2HA4ZfF+VSnPYtKRz+GtUQ+AqGu2FU
-         DYYpda12+YdL/GnBOv7t6IKt6LHlLaAbHVRDH0X07WoIVFT5jW+29ACYHZd4fgwdExmt
-         57AWQ4mym3QbMaNTjbGYfl75iQdxG4UogV1GnyM6xuexBsevVVSYKSkbDKdyH78SWBhB
-         FlMw==
-X-Forwarded-Encrypted: i=1; AL+hErFuGJjzD+K5YYr57xaO1qckYB/xSiX13r5Xky0UCelBy6MI74lWeq12cg1V+jmNYQn6oegin2Iv2AQ8Iw0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+B4a+lgq+JNswyfBWyOg/kMdqdR/H/rn4uRGomlvBOubqMzktT
-	TsJT2t5PYP2J1BEaC/PkrQyQCqnHIAh7G9etg06zCVFSDxCTgHy1pDEG/1dHddARuf/QfelBhnf
-	XBuGveLujyrEo/61za6Dast1ygdV2i7I=
-X-Gm-Gg: AZFdTZeX3tDAFTwnm/9HGegt+OuOmKh4LltaBx5Wp8fFLVQX0CrxfpCBC3PYAgsTktw
-	29YwbsaM8/MHfD2V5dzwDqfbSU39m0WGdWxxrlhgS6I/7kGVQ1V2G6i2sOkPl9igjrPMrUBP1J5
-	EB2ivDj39CIhP+5S38Xs4lruBV0WkWqv8+DklVMu2LvnM77d03gXTh46qWszvAkVfRdmW5vlwZX
-	VPHuqt63v3wSrCyrS2vTQuhvLEfNr6z5DHBODE4U7YH/87HMuAqe6PX/+SLn0oGFwgkzpOoTNoa
-	5txBKR06dpLCSLwIJEr6vZdPelQYjG6pDBZdnMsMW7acug4u40RGFQ85hBkddlVz+neiAc6Kk3P
-	PRzZMn8ZaPP9z77AtzkUq55AcjK6MUoozlLhtjHy8J2J2f2L/44j+sK+4A34=
-X-Received: by 2002:a05:6820:339b:10b0:71b:c1a8:c924 with SMTP id
- 006d021491bc7-71bf2072031mr8232510eaf.19.1796743364430; Tue, 08 Dec 2026
- 07:22:44 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 8 Dec 2026 07:22:43 -0800
+        d=1e100.net; s=20260707; t=1796743366; x=1797348166;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HoJOev8uThJlvuExCK9y5u/kekwRVrzpbUEEb7Kf9WA=;
+        b=227+4fqDVIy4ZDSia/z6g03L3YU78PhRjtXaB0+KICHk9RKNWtW+au1wyh9gcOj2dp
+         d4KB6KmHZ0fNeUPA/cjLbyMqO+HI/9jN/4rsYDrJVkW7elX57bD1Um4b9rAEJmYOsBjh
+         lhH84nucWLEvSmDIEWKbxNQyH+kJp3uRrqSBVlWudLfYh6JCrg/XPQJ+MXUjcKy4qjVN
+         HSGHETirl222e8dmicFSLc+Nhia+0XX3GyjxZpmMhoXKz3L07DJSfMXhGnHx4goDbIJK
+         ++m3jYVCrPODi+l0wvhVrFZvJ4i5sAe+xQMtfQB2GuKWG5yHYTThKN0QESGNnH2pMnCf
+         1KPw==
+X-Forwarded-Encrypted: i=1; AL+hErHA/vp79YmNkUKZIVeAboE/9HIR3ciooHfpyBS/Xp0mAChT7lPPC7UFV7TaaAijae/gRKeG22jbR3mW0bY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmEzxKHr10vpImvext1C0IBUwmhdBMjnVKHO/Vvwzs8s9ESuZZ
+	wQHWushg8uVhqK+xxkuVwKiLBb/GHFA3ZliKJthFab0mcxEX9U76guMI
+X-Gm-Gg: AZFdTZfubumNzbVm+UQUlXfzvsCOgDOCWcKOj7iw8ab87Z3QGtukrr9zEAhgux0Erfm
+	r2OnmsNQXmVBMWxFvsypKqgDfYdFzyQMT2pMfCy5oarjJo6iyedOQvHsKwWSuuu44uWfJhe4s82
+	NTkxZq7cg0t0o670XTU9l5u5mqmW340/xSyFANcT3vF02jVkehtfLVACBTb0GeCgYSLQSVyILC4
+	4o1zTsA3HVWmULuEeNJ7Gt/94uq/BfXaQjPO1JKvsS4s6A31H1TZtuCd1SyDNE1+UXvjfTsolg/
+	WmYVvnAK8xiidyFZ/LQZcPFdz6hGq7KLa797JsYTWN9h20Gr0O/cjCk38namkHaaQJmScXIdWxy
+	2zI8kTce4NlklQSDsZt2QOeamDk/cVBMdoqKtjl7gHjjL+o1Sg646oXTQk+a4H+L6W/BpbrEwUq
+	sAZ/FW7bBksyPAkaXbLcNUYamr4GbRrrt83V5kl+GmDUJ/4CVBlyl74PVKoMzogbUz/vYsvii1I
+	Bwo2AajwEhFL+Asj9B/VmF+dQN9f9hxd+ePPPg6EOM9fB9iVj3g6ZoacRv/r8awmTRLiRmL05kr
+	f+oDle0rBDQX/voN5x3EGDmELoLzwuc=
+X-Received: by 2002:a17:90b:2b4d:b0:3b3:a6b0:8991 with SMTP id 98e67ed59e1d1-3b5e06ef022mr12572274a91.60.1796743365192;
+        Tue, 08 Dec 2026 07:22:45 -0800 (PST)
+Received: from cryptic.lan ([2001:569:7077:be00:9ec1:8c50:6c3c:d1d2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f821229sm2396735a91.2.2026.12.08.07.22.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:22:44 -0800 (PST)
+From: Allen Pais <allen.lkml@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Allen Pais <allen.lkml@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Frank Li <Frank.Li@kernel.org>
+Subject: [PATCH v5 26/30] dmaengine: plx_dma: use channel BH helpers
+Date: Tue,  8 Dec 2026 07:19:43 -0800
+Message-ID: <d1e4dbf9f82b3455522d8bba07c89ad23184d18c.1796741956.git.allen.lkml@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796741955.git.allen.lkml@gmail.com>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,70 +102,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Yuhan Ren <kh05ifr4nd98@gmail.com>
-Date: Tue, 8 Dec 2026 07:22:43 -0800
-X-Gm-Features: Aa3M54qVMk1MoPR7mBra5rFeEpnRtI-wiOVu9uO8cwKX9HdqBH9JIyRimwzaxg0
-Message-ID: <CAOFUVe7JmbqJ5qspJ=bm3fow=Rw6=ze+eWGDzv+CJHaFQKZn5w@mail.gmail.com>
-Subject: [PATCH] configfs-tsm: Reset cached report blob lengths on free
-To: Alexey Kardashevskiy <aik@amd.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Lukas Wunner <lukas@wunner.de>
-Cc: Dan Williams <dan.j.williams@intel.com>, Tom Lendacky <thomas.lendacky@amd.com>, 
-	linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-When regenerating a TSM report in tsm_report_read(), the cached
-outblob, auxblob, and manifestblob buffers are freed and cleared to
-NULL, but their corresponding *_len fields retain the previous
-generation's lengths.
+Replace the device tasklet with the per-channel BH helper so completion
+callbacks run via dmaengine_*_bh.
 
-If a provider succeeds without populating an optional blob (for example,
-sev_report_new() or sev_svsm_report_new() returning 0 when a subsequent
-request receives an empty certificate table), report->auxblob remains
-NULL while report->auxblob_len stays non-zero. A subsequent read of
-auxblob then passes a NULL source pointer with a non-zero length to
-memory_read_from_buffer() in __read_report(), triggering a kernel NULL
-pointer dereference.
-
-Zero outblob_len, auxblob_len, and manifestblob_len when clearing the
-cached pointers in tsm_report_read().
-
-Fixes: 70e6f7e2b985 ("configfs-tsm: Introduce a shared ABI for
-attestation reports")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuhan Ren <kh05ifr4nd98@gmail.com>
+Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+Reviewed-by: Logan Gunthorpe <logang@deltatee.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
-Verified against mainline commit 36727e33dc6a ("myri10ge: fix arm64 build
-error").
+ drivers/dma/plx_dma.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Reproduced the NULL pointer dereference live on an AMD EPYC 9474F SEV-SNP
-guest (6.8 kernel, unmodified tsm/sev-guest) by populating a 4096-byte
-certificate table on generation 1 and returning an empty certificate table
-on generation 2, then reading auxblob (Oops in memcpy+0x8/0x10 <-
-memory_read_from_buffer <- read_cached_report <- tsm_report_auxblob_read,
-RSI=0, RDX=0x1000, CR2=0).
-
-Found during AI-assisted code review; root cause, bare-metal Oops
-reproduction, and fix were manually verified.
-
- drivers/virt/coco/guest/report.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/virt/coco/guest/report.c b/drivers/virt/coco/guest/report.c
-index ad400fbe53f0..ff3dd6065b5a 100644
---- a/drivers/virt/coco/guest/report.c
-+++ b/drivers/virt/coco/guest/report.c
-@@ -308,8 +308,11 @@ static ssize_t tsm_report_read(struct tsm_report
-*report, void *buf,
- 	kvfree(report->auxblob);
- 	kvfree(report->manifestblob);
- 	report->outblob = NULL;
-+	report->outblob_len = 0;
- 	report->auxblob = NULL;
-+	report->auxblob_len = 0;
- 	report->manifestblob = NULL;
-+	report->manifestblob_len = 0;
- 	rc = ops->report_new(report, provider.data);
- 	if (rc < 0)
- 		return rc;
+diff --git a/drivers/dma/plx_dma.c b/drivers/dma/plx_dma.c
+index 409898e92c320..00187327e86af 100644
+--- a/drivers/dma/plx_dma.c
++++ b/drivers/dma/plx_dma.c
+@@ -105,7 +105,6 @@ struct plx_dma_dev {
+ 	struct dma_chan dma_chan;
+ 	struct pci_dev __rcu *pdev;
+ 	void __iomem *bar;
+-	struct tasklet_struct desc_task;
+ 
+ 	spinlock_t ring_lock;
+ 	bool ring_active;
+@@ -241,9 +240,10 @@ static void plx_dma_stop(struct plx_dma_dev *plxdev)
+ 	rcu_read_unlock();
+ }
+ 
+-static void plx_dma_desc_task(struct tasklet_struct *t)
++static void plx_dma_desc_task(struct dma_chan *chan)
+ {
+-	struct plx_dma_dev *plxdev = from_tasklet(plxdev, t, desc_task);
++	struct plx_dma_dev *plxdev = container_of(chan, struct plx_dma_dev,
++						  dma_chan);
+ 
+ 	plx_dma_process_desc(plxdev);
+ }
+@@ -366,7 +366,7 @@ static irqreturn_t plx_dma_isr(int irq, void *devid)
+ 		return IRQ_NONE;
+ 
+ 	if (status & PLX_REG_INTR_STATUS_DESC_DONE && plxdev->ring_active)
+-		tasklet_schedule(&plxdev->desc_task);
++		dmaengine_schedule_bh(&plxdev->dma_chan);
+ 
+ 	writew(status, plxdev->bar + PLX_REG_INTR_STATUS);
+ 
+@@ -471,7 +471,7 @@ static void plx_dma_free_chan_resources(struct dma_chan *chan)
+ 	if (irq > 0)
+ 		synchronize_irq(irq);
+ 
+-	tasklet_kill(&plxdev->desc_task);
++	dmaengine_kill_bh(&plxdev->dma_chan);
+ 
+ 	plx_dma_abort_desc(plxdev);
+ 
+@@ -505,7 +505,7 @@ static int plx_dma_create(struct pci_dev *pdev)
+ 		return -ENOMEM;
+ 
+ 	spin_lock_init(&plxdev->ring_lock);
+-	tasklet_setup(&plxdev->desc_task, plx_dma_desc_task);
++	dmaengine_init_bh(&plxdev->dma_chan, plx_dma_desc_task);
+ 
+ 	RCU_INIT_POINTER(plxdev->pdev, pdev);
+ 	plxdev->bar = pcim_iomap_table(pdev)[0];
 -- 
-2.56.1
+2.43.0
+
