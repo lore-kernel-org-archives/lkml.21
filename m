@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738933;
-	b=QUQ3VpvE68P4qTFYWALeHbJV3Q6o+7Yayl6ItIkmv8wqiXPFf2wNqm5x88sCbjYHTUkf
-	 5o2JlMwpqxR0jNOTQZT3pGY+pfknAF+WPBH5SfMlrgipaOE2KmsabiVHryNVzpcW0Qch9
-	 ctr8IqGC325GPUN6eK60fC4drAAgWW6XeMHtC/7SX2HTBexZ/XkEp2lYnppQdkkRlcxhA
-	 4l6M3eKYioy+nV8E8Tnl/SRPj0g7ERjRoOAG86k7dKEV3g4s64SeYdoGOFXAHWfGAjjyC
-	 lGBscsn7PPuoKVK9lJ1hQE8Rv0N43Xzry1gxvazZOfTSkhmo1j5faP8Jye+qZk9RxLQ==
+	t=1796738961;
+	b=nPcpNByvK7LQ2UDjDy7uU9+wE0ocKBT7uE8ob+CrxVFDUHHeX769QAiF+bTB720BzVkE
+	 6zJa67ewVTEJJS6P/k48T11uJnFwuMqQq6MVY0AZFRlb/x+0JaZAYYtypN+SP0pfkiiw6
+	 6a/IXQHQfGEYajS7i6anZqnig+OT8Kd43gJt1z/bUdWZQRfwapT/H5txIytTXM1GrwLmV
+	 wRuHYsrRvK/y/HwnfIagjewsixhZ5Z2xc1vh+eEzJuDcRoRqQSoqDZ2HnASXmy7bmkrmm
+	 jVb3FRyggVEI6eXRafOG0Uu797rvEU7CS69DZoF8o5s8EMxZhY7RSfKNqX1o0hIA97g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738933;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=32eZ7cPI4xM7sPGiuPVtIcOrT5QVfUY2fECfDCEo1SE=;
-	b=wu59jQTgIOZCNKEc5sWJy1DgEzMG354/v2XmP3x8m/BjNBnCEK4h62Mr6gKHSfRpx0X+
-	 zUlYBzTKASLfvZiJbqn5UI3Ii2WZTETzTBDM33eK2wPD3TDIDlIbLnl6LLPuVSxet1cBF
-	 dndpJfH2rJ+M2Xl5ArRgl4QU+Ql9LM1mxUKqZCjElKoFPGTWxiAjuflb/oZ8ty66/kY43
-	 bSYVkx+9Qwx4g+SJqVtAmUams96e5ST54RUbez+wGbPyvzSCTvR1IRYNhY5vz4QR+vTxy
-	 egfalpd9o+6aIgJiTbTfMz0vKMwdE3o6ET2vqaY+LGcR3yiZT4IuHFdRnPtg81IEjww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738961;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=WmnW/RAx64CZuhm7scdubaJxum3PG2/GCkU+UTarsDI=;
+	b=qC2JdgBhNKeUFN/76qFQqE3mbQvz78kQcTODrn6y4RXKp0LIwHOdjak0BYeUVpNzUFGY
+	 XY5V+8aQ3UwMp+eoS1uz3X4mxFCBYEfu4x2+t6/r5nW59Ovgc+OKaIb0kraG2AkeBqK2W
+	 ST+w3rR4g36500lYiPmPOmEIb0srpL8AXvX1szy3KIwy/tlUsVYbRWOboe6AP5McP/qVz
+	 turPf3RhsqxgtiVfrDwPK9aE9Enr0kKnmcsMZwaj2Pt/91Za/J3smIHuxTp+5Iog/82SI
+	 X+685MgwSKeGpP3JbjU/VwqmRcDxRVCCpIvE3shGnMb8wR1lUNFpZhUr+CM3cKjNeKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="UTx/rovI";
-	arc=none smtp.remote-ip=91.218.175.141
-Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OHWjSNow;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B165606A68F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:08:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B165606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B510606A69B
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:09:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B510606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UTx/rovI
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=lbPugNAYCJeg79e3SgZuEBgIQTJUK1Q8uxIvHg5j8rg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796738931; v=1; x=1797343731;
- b=UTx/rovIjLlxsXiJQqBFKEM5kaEC6O74ilDIH+mDO9WJuxiY+He4P3MbxRag3T6RZaCwYjF0
- DWHu/hSV/ZiEQIU2IaZ1zP8I+LysyRF17WMaka5N4EM9TReAdYpOfqc6p4SGa2bvwZauLD7EFls
- qOdr3fT2u2QwHTSxsf+04xdM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id d3e63616636e8e1e;
-	Tue, 08 Dec 2026 14:08:51 +0000
-X-Mizu-Trace-ID: d3e63616636e8e1e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <89b558c8-2159-421a-a1a0-1a64c1e1cf67@linux.dev>
-Date: Tue, 8 Dec 2026 14:08:46 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OHWjSNow
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id BDC061A19CC;
+	Tue,  8 Dec 2026 14:09:18 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7F87860259;
+	Tue,  8 Dec 2026 14:09:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C2DB11EA162F;
+	Tue, 08 Dec 2026 15:09:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796738956; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=WmnW/RAx64CZuhm7scdubaJxum3PG2/GCkU+UTarsDI=;
+	b=OHWjSNowat/eWJB4CfodKed7of4Xk/fKFOUuOAzYCz4xxcDhulOy0jE5JwL3xPl6ZmBvFB
+	2IlfUGtxQB+yaO4QTmTkWuoxpDv22fIhB3ItwNvTsNRQQ0DELjawrRZZJditNiiWrlZ1Ml
+	mvTp5gm8MQR6B83nZYRIgCS90zEazLfwhz08SDxZU37sYvczLVNYcVrrOJdzCExA09aYDT
+	FgVxeJ5wED8oYFpNcgBfGbKabo2FDgZB6Lc5XOkHP8dIHaMa7xCGY9ICA9du7DKIbxh1Mw
+	amj8UHWVw3zqEAxbytsXSEpMO06VtPqGZaNIGV3idiVXk3AVobJZ/4LvX1uV9g==
+Message-ID: <53f7775e-0cf7-4352-b3aa-97dad3b694bd@bootlin.com>
+Date: Tue, 8 Dec 2026 15:09:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,50 +63,88 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] xfs: check the disk address for hardware atomic writes
-To: pdaejun@gmail.com
-Cc: daejun7.park@samsung.com, Carlos Maiolino <cem@kernel.org>,
- linux-xfs@vger.kernel.org,
- Pankaj Raghav Partha Sarathy <p.raghav@samsung.com>,
- Pankaj Raghav <pankaj.raghav@linux.dev>, "Darrick J. Wong"
- <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Dave Chinner <david@fromorbit.com>, linux-kernel@vger.kernel.org
-References: <20261112-xfs-hw-atomic-align-v2-1-c90394805e7b@samsung.com>
- <b1fba95d-97c8-44ae-a5be-6d2fba7e7e78@linux.dev>
- <b34aac03-0d43-4ed1-9561-cb6e0e9c582f@linux.dev>
- <20261113025544epcms2p575490538b97c26387515f8b5fc90c321@epcms2p5>
- <20261116073903epcms2p13ca5bac24c591ae487f0b30dc45b87f8@epcms2p1>
- <96330e94-d3c0-447c-aef0-7c56b24e122b@linux.dev>
- <fa86388b-0b47-4454-a7e9-82437d17c43c@linux.dev>
- <179660664425.4484.6406670266454183624@gmail.com>
- <cdc337c8-c9d2-4a58-a8bd-641d3ba3c4a9@linux.dev>
- <CAGMCw4w8E23k91P1yT1n6j2NS4WGeDfe57AtuTVRe80WHJphYQ@mail.gmail.com>
+Subject: Re: [PATCH v7 00/43] VKMS: Introduce multiple configFS attributes
+To: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com,
+ Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>,
+ Harry Wentland <harry.wentland@amd.com>,
+ Lucas De Marchi <demarchi@kernel.org>,
+ =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Nick Desaulniers <ndesaulniers@google.com>,
+ Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com,
+ victoria@system76.com, thomas.petazzoni@bootlin.com,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+ =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito@redhat.com>
+References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
+From: Louis Chauvet <louis.chauvet@bootlin.com>
 Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <CAGMCw4w8E23k91P1yT1n6j2NS4WGeDfe57AtuTVRe80WHJphYQ@mail.gmail.com>
+In-Reply-To: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/7/26 09:19, pdaejun@gmail.com wrote:
-> On Mon, Dec 07, 2026 at 07:54:49AM +0000, John Garry wrote:
->> So would that be for atomic writes whose length exceed the max
->> power-of-2 of the the AG size and also less or equal to HW atomic write
->> unit max?
-> Yes, only those. In my test that factor was 8 KiB (262142-block AGs)
-> and the HW max was 64 KiB. A 64 KiB write in AG 0 went to HW with v2
-> and would go to COW with the limit.
+
+
+Le 26/11/2026 à 12:28, Louis Chauvet a écrit :
+> VKMS have a wide range of options. The aim of this series is to introduce
+> many configfs attribute so VKMS can be used to test a wide range of
+> configurations.
 > 
-> mkfs.xfs 6.16 and later align the AG size to the atomic write max, so
-> these writes don't exist there.
+> PATCH 1-3 fix display and locking of the configfs attributes
+> PATCH 4-9 expose human readable strings from drm core
+> PATCH 10 is a fix for the default rotation value
+> PATCH 11 is ABI documentation
+> PATCH 12 introduce reference counting for vkms_config
+> PATCH 13 add a KUnit test for the device lifecycle
+> PATCH 14 added some error checks in plane configuration
+> PATCH 15 cleanup in plane_release
+> PATCH 16-17 change the display in configfs to be more readable
+> PATCH 18,19 plane name
+> PATCH 20,21 plane rotation
+> PATCH 22,23 plane color encoding
+> PATCH 24,25 plane color range
+> PATCH 26,27 plane format
+> PATCH 28 properly use zpos
+> PATCH 29,30 plane zpos
+> PATCH 31 back pointer to connector
+> PATCH 32,33 connector type
+> PATCH 34 preparation in connector initialization
+> PATCH 35,36 connector supported colorspace
+> PATCH 37,38 connector EDID
+> PATCH 39-41 dynamic connectors
+> PATCH 42,43 PATH property
+> 
+> PS: Each pair of config/configfs patch are independant. I could
+> technically create ≈10 different series, but there will be a lot of
+> (trivial) conflicts between them. I will be happy to reordoer, split and
+> partially apply this series to help the review process.
+> 
+> PS2: I am currently cleaning the IGT test series to validate all that,
+> it will be submitted separately.
+> 
+> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 
-ok, I see.
+To reduce the size of the series, I applied trivial patches and I will 
+split the series in two for the next iterations: fixing race conditions 
+then introducing new configfs.
 
-With the check in this patch, we ensure that the write is aligned to the 
-disk block to use HW atomics. That deals with atomic write boundaries, right
-
-I think so, as if the write is aligned wrt the fdisk block and we only 
-support boundaries which are a power-of-2, then we should never issue a 
-HW atomic write which straddles an atomic HW boundary.
+Applied:
+Documentation: ABI: vkms: Add current VKMS ABI documentation
+drm/vkms: Reset config->dev when the device creation fails
+drm/vkms: Add error handling in plane config creation
+drm/vkms: Simplify plane_release code
+drm/vkms: Explicitly display plane type
+drm/vkms: Use enabled/disabled instead of 1/0 for debug
 
 Thanks,
-John
+Louis Chauvet
