@@ -1,112 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735149;
-	b=gMKjAF32xdFj3QmTISibZGaOg7cVVPYaqWCuC/OGPFXBfcZbEt4S06jlty1vJ4Bmj2Kt
-	 C3jfZcircbY5e4pNSZdzSOj6H66YoTEtF6Z84iH86QJxKWr2Fz3Ih6ATN8CKhKpRsIVo9
-	 v4lLSFVtzoB8OyWHmztw9VswHLEFOyxogv4YpuDNKk1RfefX0lbe76QjjWtqSDNMLI60X
-	 YxQd5zjO+4eFLi2mwgUfac4bq8cDslvkmtMDfQOKTAhsbNrzlkdFsindsYZDqmuZdPLWZ
-	 z7hmhLCLEspL6+T/3XGy9lmq6i6cPxIUEx6I/FNHHoP19khgIOVrR2Jhd4UdwmBLnpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735149;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4pY1d/u3rvvWa54+WCws0pyZmIESXdAFOOYIYOrf67Y=;
-	b=jnfWxSK1+lhohSOkVQZ7zZxTqEBO+0pt7mSiZ9Em9663KVIn7tvtPWA4f3vL5aCYWU2+
-	 K+Hz+0Gd0BmfRngZ+n5rpoOW18cJkR33F/9OVyZpmk+44mdijDEcQyqn4n9SBmZP0xIIY
-	 NjqO18NZZ1rXImLQx2Boz2RLaqYiQvBJNWAut0a/ASSgw+u+/uLPzZPlUqfFGAy0Syy8F
-	 bO9NkmnJda49k3+MhlTNNcXufwNi/NT0gWxYp4y0iyyvsTP6bdjvgH64/YSAdGl8YMqNs
-	 zKCV8Qb4jzvzbuUTAL4INagOjCRDObyUXuLo3TitbLI+XqSeialpX4LzPBYtOaApwgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtBwOf2F;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Oe6rXO7E;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796735171;
+	b=FcB0V7DBpYG/HLKPFrTY46OeDJrjuaJgzbP974kjQ2VV5r+nN8kkd0EFmJ3qat2Iw+qJ
+	 xUo52+vhfm7bDsHzmysTpvrvwQKGohYO1Q4La+Ysk8I/Dv4bYi/aC6vQUNCETkC3r9RSg
+	 fvu/VgGfrj0FyVuEK5EZmFj94vIwSgieBoWPm0Ilah21Yo2Njhmla48zrYYRMSIockgUl
+	 OUBli6IiWucYK3riogxKs0+oOxgNGBmozAvqPOc2JnjfEW9V9V3AnGm+EK+GiJn2p3yrx
+	 dnrUXe/lr27l1KeN7K80xmmKYPTB9inBVbeS5CleHqE6B4Nb81NLuU4C/RK8dovGbng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735171;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+	b=Q6M9IQQ9/X3TIdxCq0L84lvY9Uw0D6FaoL5lQoxK8I9E9IIE6zyjh0c4XcP9Ab7mpDuT
+	 yrJk/mD6MNMGN2HgOzxZS3U7yKH8KT+whTKSwzVipA9KPRyGxJN1mb4z4esHqMd0SN/y8
+	 63ZQbLsN0VoHRbpRKbzoNNQ+bGZPA1CkS/kcSGQKvPBXPJs8B9XO8+jNz7m10pyMgldYx
+	 QPFG2mMAnzZgtQloZ90nRK5jMgoDdbs5YuGTz8s8hgp2/5/SbJyW2oZhMYj88N05/ej8V
+	 1I5Bcx9W5doecgBqrWBetO247/Ai/e17Ws2u0TFiZTyxv3YYgLNrpTvq9qReqKGW/vA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RjZVBf7g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DF2606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DF2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0661606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0661606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtBwOf2F;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Oe6rXO7E
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CQUVG3460384
-	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 13:05:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4pY1d/u3rvvWa54+WCws0pyZmIESXdAFOOYIYOrf67Y=; b=LtBwOf2FXoYh7Oof
-	oOk4TyfEeIg1eCVvF1lDbX2EN+RS6ammq3CaeLHYHMZFQ+VJlHUEOypxqn1Boj81
-	D7K5cfwjBrZAyt1EAT241gfrW2vnYDrCrkx2bt43KvdnTrBh6daq8zFEH1S6kogN
-	BoqsMNF/vqsWSB1XAz1DT0tkL2p+1NI+0kDEdKf9MGcZV+JDvIGsZA4gl2ONtzdk
-	p57AMApyywOiHTSXP+4pe0gJKMQ4JECYMHhHNlhxBePTWYvnlhoqArkiCA4IHSdg
-	ocf5gkkgxeHuIuMAcxyI4tNz0JJzuOoMVK/9yiKrWLKDYTj62hUq46/osDfx8m4r
-	x2G5FA==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3n90wq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:05:47 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e28c8219d9so1502967b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:05:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RjZVBf7g
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso1571417a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:06:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796735168; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nwm6qaCmJOG5LUj72/y07IOsDcmYUBvaip09htxZBXlZVrA81GoHMlmX8g4CsX27Dv
+         wY+sd78+xZT1qtvR9jqvCYnjSZr6hlJQLgI5aeNXamHTS+PTjvh6l0nLrrLwZK9QyMyk
+         6Rp5fhzkweXlJpgJDfhSS0Ikr4Ovd9t8QWWs+1DF0D+6cZNla6oXT5JL62ZL7kpySZlk
+         YK11EIiwWWJ8iUfbpkkceqWsVAE7arQv9dU2cf7reazuTL95/RiqcohM2nQT/BIs8A+9
+         //xIpqRWoNlkJcnSk4G3Zqk43fYfJfdA03N0Wr5b7dtdjcHPZNmVY3HT7jzkj+q4/0yj
+         gFAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        fh=EEOh3OC/UcJeujES+cisSARzNhYJBTbWzUsRRPpa7Q0=;
+        b=FvuX/C/s9VkwclWa9gt+tYn+1xUgr/o9981D2zzvKsTSL1I5g/RomdagjXHeWxiyiT
+         GkYQ6i/xPRUTMtMdDE3fovTwtBb7QHnIz+XQLiv9qn9BLjLHnf32Bk14s5HRurbkkUX4
+         Z2xptOEyKWNxwPXVuOXzzoQPnKh9xKJswWjLEu8Jn6hDoNgNcJXZr/U2QF0Swi/4Nmxy
+         gb2WpKsS/Enusq3/zWl0frlKGMA0BFxAwIgtik3i/y7IE5hl4NlFu0CT9Ak7itqAKQTU
+         IA8nouvGMgkmAY3S7nKuCbbZTmDqCqPuY5jKYkdmzy2BFcB2UOswqhUJ1IY+FEaw43DG
+         C+nw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796735146; x=1797339946; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=linaro.org; s=google; t=1796735168; x=1797339968; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4pY1d/u3rvvWa54+WCws0pyZmIESXdAFOOYIYOrf67Y=;
-        b=Oe6rXO7ExOtkULOn2fbHmTVyIPKXsmHNMwcNnVmCW7DEp6ttk0FFdPKsgE7I9X9s30
-         1ilbTu8YknJs9xWJgX7eM4QJMj/+rsmOxA0JrTYgUrQbD9OGwSFNH6+ZjMFrbGKDEduJ
-         nounV2kYfQcB/6jD5Le0NPZcV+qmylQuBPTNP8WhRhJU0rMZz8yucpkdQmrPfNjcy4oH
-         73euKyx5Zg3B3TQfSD4ut3D+H3TLSUlS/EWWf0N9QuP3pbMbYfxsAs69GmXnTGeR77Oo
-         C5Xl4FL2iQqrnLgwlxTgUwUKX2nykqm+pg3xuE+St69bQyeZQjlOI6+P3y19wU4yIwwC
-         mlxA==
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        b=RjZVBf7g84ghjwkL3hPkW1i29gMoXUoXolSkdhaZg1Acvxcs0yhb+UtVx2TQxtVe7i
+         6udLqPWdY81qMXeYkdTOXC4KT7/NzSE8lf2YhWv/62hbrBsxYGOebbS9s6SAdF/U4jXm
+         KO9z0LFOFD3yCDL7i4X03d0ynYVv9ISqrK7npAOjyslZOrHqod45ijBV8Blg9S7wRuEd
+         pWGXM+8d7VlXnLhYmKiUfPpL1/AEoDk0GSwx3Yn/laDMseAs4HyTJg4BnHpETwU2CeKe
+         4laaIiYXzG9TWX9+T6TEO9PlBuyyYTqEwThHIYYhqlX+wSIIl5P8Ut6hphDc60LuQzH8
+         vBXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796735146; x=1797339946;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4pY1d/u3rvvWa54+WCws0pyZmIESXdAFOOYIYOrf67Y=;
-        b=zYvV02PpX43rmgbLtlbGLIcQdMHWykXrMklLI7MbYrF2U7hBWtNODkAwzQTXwdfkzv
-         vm1dTV8A2m7s1RbVI3F0mfMdYnnClftAV7IusCtARlexgHuECFjfsUrwnXzmQfatUw4C
-         lnkoWblfJUvyvC45WbSdADjtQ0fmSIp7CbRoHY2jhOtaPWIHnwy9JizZnUAcBn6PbapT
-         QiIDgZsGCZmraelfKg1CsYKUck6RkB5LLjzHduPFP6Hkl/hglNFSzeDNYI69lkYAryUG
-         NjCWaf4gvRaTJ7UqJfmiOVLfLri+9/KlEQc2xeu21VAzE8eUYhtglr0piq/PXB6sA/D7
-         CNaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEaSwEygA5i7NbL4bbmiev7+dQr6VUeC0GeT8MjM/MTNZcYbIfXKxPQ/Hb5xis+sXZi1HqG2QkkTLmWuXk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8era6AhLAb1OzJzubEC68E9n4gPSj2RVhMZYPsD+Q7qOWPE3yr
-	L4hYytNgsZjwccV/EpPgMg7ih5SOve5d8NrXt/fjQ9MzjWwQxjKHxscjv0lubcnO6zo2JdUhKw5
-	syfND/5Ieh4kvk+FyvaKMJYq8azdbQhMGe0LZwL8PgRpfG7N6vtNKz7l3s87XJo5ceuQ=
-X-Gm-Gg: AZFdTZfs+6DtdQdIxKBETpfqrmpdOw8QKnVtWPQob1AtYmQjhoSt0aLYnnHvEEL8mtP
-	15b6FDKm1Y+2TLpDjvaGb/zMzqWv1+apndsz8IM3KPSPfU1rWRk5ymlbi7hCCz1/COzaUZsei6e
-	eANVd8kZ5zJd7+VmrW0ZuAADWWgpwyYKQLw9fxTcgx9iuqQfK4irsiAypPdIL3q2SrwIR3jIrWN
-	ZJX6+513lzyw46nDm0TcNZfvkrlN3w9y67h7eiDfcZPQFJfKw9ItPoKJhCBXzH8H1CA3QHzp+t1
-	e/xq1L8uQyF28YkqnpNF2uXJyEOWcKtjGD/0NPoXIFGFSJI4FXRo4fbBoO1f1NKZJt7NB3KxczN
-	VGGfqmyd5pI2+T5nSnfYWkXmm+ROtDqFIkGNsuWzoyZxiKlqD57LkFhA+WQYQKELp1050Mumymd
-	A6Usgx
-X-Received: by 2002:a05:6a00:301f:b0:8e0:6731:e686 with SMTP id d2e1a72fcca58-8e06731e7dcmr7610616b3a.38.1796735146108;
-        Tue, 08 Dec 2026 05:05:46 -0800 (PST)
-X-Received: by 2002:a05:6a00:301f:b0:8e0:6731:e686 with SMTP id d2e1a72fcca58-8e06731e7dcmr7610516b3a.38.1796735144783;
-        Tue, 08 Dec 2026 05:05:44 -0800 (PST)
-Received: from [192.168.1.9] ([106.222.232.26])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0d48f9ddcsm4359375b3a.53.2026.12.08.05.05.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 05:05:44 -0800 (PST)
-Message-ID: <f90923b1-4e61-4dd6-9069-5f7bcdfb0904@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 18:35:39 +0530
+        d=1e100.net; s=20260707; t=1796735168; x=1797339968;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        b=nz4w7zOHUttnDh5p2eO8TTcvrTA6uFHZJuYd7CaC5rqFOd6+W1dHi+OtRGwjrwnRKO
+         2BV6L3gWxWTKxBqb2PrcIT6B3fwO0f6dkdyC/Rky3HbtsZp6F1i7OZxDLan5CK6VvILZ
+         2fU0x1pUdaXHHntGeTIf94zL2N57lqKR+ilYKC7X6VBpz+uFxLvKWbDQJ++MmhGp5lHM
+         SMFMgCcTh3KlZ8xettasplUi+8/alr3aHos19Ck1Dy5V8IA6bQZUCVpbs+9D8bXusrTX
+         VtgKDzE08ewLhtLCfe4udorc6c9jvXMxJpZ4OQIreV9OII3FgSZcAKLgSoPP/GTZ27/r
+         JrfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYLo2InhK028uqqOvj0VmL2dwi2aX1l/eN9Flc5HkSBl75PhsTmTSYY2WpVAylOIqHeasA7PDGxZcVHR8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrYebWDGn2a3VRsYONU4srK9ptNiCm6uX6jd0cB7qVNNP+L85+
+	46eOFEBkzAgX88J9VUruFK+4Q6+4QmoaYr5BWUl72Ynx419U6ZUAt0nUIC1SnFfRwpNaFieRA3R
+	iBj/NyXnuxddvXT2jYPp7aWcZDVYrA8lyyRFG4u08QQ==
+X-Gm-Gg: AZFdTZciIAYCkcN9u9jqJe0nR9JZLaEPOYn8ps38aY2duvbBdppfkVSq+K6yQvax+gu
+	NPqLo1JMGyG2SokogQypfv6CVx9GZKcXXqfzhK4JUDpWHHF7V6xM1AHqFUYGnoMbIYSFwa9jO7Y
+	pZXbpk8Nw7Wehkg7dQogoRDez/wKHMTzbpeltwDP5aZu/QbYMUr6PO9qcfPuLEWks5DWVGS8fBr
+	A0scNfX9rBtsG0UtGkljE5WohpwNMnRmO+mMESjG1NtxER1LruOytphMSpDIGnlIJ0dni1UBQBy
+	g+4WBJNJqwpSDsxJWaW49ftDQfIoBuWLJ7+mtqxB/i5403WUENzhIoMtGDpgj6UiMBslR3KNfsF
+	6yudB7k6CXLo+l2pMPuUVS4Q+mn8BGwGVVfo3hBpjVzPfmOR3ZXa0rnqoWk6Tp4CiYysGw0H6ay
+	V7fDvFWEcMo7drWEA=
+X-Received: by 2002:a05:6402:2115:b0:6bb:579a:c506 with SMTP id
+ 4fb4d7f45d1cf-6bd699e1608mr1983827a12.2.1796735168126; Tue, 08 Dec 2026
+ 05:06:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,117 +104,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: qcs6490-rb3gen2: Add SPI3 QUP core
- bandwidth OPP
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, mukesh.savaliya@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261025-qcs6490-spi3-opp-table-v1-1-d0e0be6ed1b7@oss.qualcomm.com>
- <2e928aaf-0659-4bc2-b6f7-e2a0a5e8d3f1@oss.qualcomm.com>
- <b1097812-c7e8-4c02-9fbe-f95890425917@oss.qualcomm.com>
- <axMQPgprfD2-xKIT@zenbook>
-Content-Language: en-US
-From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-In-Reply-To: <axMQPgprfD2-xKIT@zenbook>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: j7Sntn8MXPXiPwJ77e0N1kg2MVuM7IB0
-X-Authority-Analysis: v=2.4 cv=WZ+Z+EhX c=1 sm=1 tr=0 ts=6b1800ab cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=NxfvnvK+/v+XDMYcam+ZmA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=iAxe8i1dHaof_JN7agMA:9 a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NCBTYWx0ZWRfX3gvvh15x0Zan
- TDPbY/uAVTJgTyUqdeDHTbz/wZkBYzrbfetcRlKnOaDIukTbewPPPa/YLdNOemno2Wg9TTjqBDs
- +FTGJ2E7Dq1Y+o8Mkx+6+LPQFwBmveU=
-X-Proofpoint-GUID: j7Sntn8MXPXiPwJ77e0N1kg2MVuM7IB0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NCBTYWx0ZWRfXyQdvnxXh9t5q
- YM5LP6IKHEyZ+2qvkkIl+fO7xIFnTqIiLnebUywmr5siPr6GKHMXyeGwUrean6JF4RaiTFBpro/
- 46DlNdMf4svxafpIaVfnHdXHWRNNKEZulKzvABaCg8h3Z118rOhCz9VxtKifabrEWcYFxGrOcxO
- gZZRUWOTBoXHFddMmkgHljFqP02cI0H1m32lB2/Gc7BsHFWi8rMZwZq/Yd4LGwsNH6/ErTPv+U9
- K7czbkJzKdC3u582s9649erLcH+6j8L1feKBtn2yEFwHlQM0gQrgb1bsLEPNQWqxRQpOYc30tfm
- +OtFPMiljYxaXsMPGNpYPfUw5TvJEBp/f94EU2vVrNsG7yUCX0hy4YZdBol1vJreRAaltmMzX/t
- epq3MFXhYCDVsjwqNFfylUXWyGRSYbPoEsvm3pA5/VQjS6q1aPxkdTNEARL1kDoe9rRQpsjcQwb
- 0rlUAl4nKaZC/ZKHymw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 clxscore=1015 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080044
+References: <20261122015729.2512645-1-penghuang@google.com>
+ <cover.1795462673.git.penghuang@google.com> <2b1ef28e12d12a1f894827b951910c1979d54d45.1795462673.git.penghuang@google.com>
+ <CAKfTPtAkNzqFbNsw2YKoNCsqzpC0wEs_LTrV0S_TU-FvDPu21g@mail.gmail.com> <20261208113623.GW2668564@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261208113623.GW2668564@noisy.programming.kicks-ass.net>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Tue, 8 Dec 2026 14:05:56 +0100
+X-Gm-Features: Aa3M54pxMqi-VatmQMXlzlcGyaamw5K2C5b-ozyYM4hylkZA37Ji3JPhO5RnSr0
+Message-ID: <CAKfTPtA2AjcrbKxesBuZaX+iM+k9JnO1efPyxd1m24Y7ACFLnw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] sched_ext, sched/fair: Drain blocked load on scx_switched_all
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Peng Huang <penghuang@google.com>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
+	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Tue, 8 Dec 2026 at 12:36, Peter Zijlstra <peterz@infradead.org> wrote:
+>
+> On Tue, Nov 24, 2026 at 02:35:13PM +0100, Vincent Guittot wrote:
+> > On Mon, 23 Nov 2026 at 21:13, Peng Huang <penghuang@google.com> wrote:
+> > >
+> > > Tasks that exit or migrate while sleeping queue their PELT load and
+> > > utilization in cfs_rq->removed rather than deducting and propagating
+> > > immediately. When scx_enable() switches all fair tasks to sched_ext,
+> > > switched_from_fair() only visits cfs_rq chains that still hold live
+> > > fair tasks, leaving unvisited leaf cfs_rqs undrained in rq->cfs.avg.
+> > >
+> > > Once __scx_switched_all is enabled, scheduler_tick() skips
+> > > sched_balance_trigger() and fair_sched_class is bypassed, freezing
+> > > blocked-load updates. Stale rq->cfs.avg.util_sum can then combine with
+> > > active RT/DL util_sum in update_idle_rq_clock_pelt() to exceed divider,
+> > > inflating rq->lost_idle_time and stalling rq_clock_pelt().
+> > >
+> > > Export __sched_balance_update_blocked_averages() and call it on each
+> > > CPU in scx_enable()'s per-CPU scx_switched_all() loop so pending
+> > > cfs_rq->removed entries and task-group propagations are drained cleanly.
+> > >
+> > > Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+> > > Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Peng Huang <penghuang@google.com>
+> >
+> > Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+> >
+> > > ---
+> > >  kernel/sched/ext/ext.c | 9 ++++-----
+> > >  kernel/sched/fair.c    | 7 ++++++-
+> > >  kernel/sched/sched.h   | 1 +
+> > >  3 files changed, 11 insertions(+), 6 deletions(-)
+> > >
+> > > diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> > > index 10de6bd865e8..f7c573092e17 100644
+> > > --- a/kernel/sched/ext/ext.c
+> > > +++ b/kernel/sched/ext/ext.c
+> > > @@ -9013,11 +9013,9 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+> > >                 static_branch_enable(&__scx_switched_all);
+> > >
+> > >         /*
+> > > -        * Detach the fair_server bandwidth reservation now that the switch
+> > > -        * is fully committed. In full mode (!SCX_OPS_SWITCH_PARTIAL) no
+> > > -        * task will ever run in the fair class, so give that bandwidth
+> > > -        * back to the RT class. The matching ext_server attach already
+> > > -        * happened earlier; this only releases bandwidth and cannot fail.
+> > > +        * Detach the fair_server bandwidth reservation and drain any
+> > > +        * remaining blocked or removed fair load now that the switch is
+> > > +        * fully committed and periodic fair blocked-load updates stop.
+> > >          *
+> > >          * In partial mode keep fair_server attached.
+> > >          */
+> > > @@ -9028,6 +9026,7 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+> > >                         guard(rq_lock_irqsave)(rq);
+> > >                         update_rq_clock(rq);
+> > >                         dl_server_detach_bw(&rq->fair_server);
+> > > +                       __sched_balance_update_blocked_averages(rq);
+> > >                 }
+> > >         }
+> > >
+>
+> I am a little confused; what guarantees this is called until
+> rq->has_blocked_load == 0?
 
-
-On 12/5/2026 12:42 AM, Bjorn Andersson wrote:
-> On Tue, Oct 27, 2026 at 06:18:50PM +0530, Viken Dadhaniya wrote:
->>
->>
->> On 10/26/2026 6:19 PM, Konrad Dybcio wrote:
->>> On 10/25/26 2:43 PM, Viken Dadhaniya wrote:
->>>> Short SPI transfers are sensitive to the bandwidth available on the QUP
->>>> core interconnect path. An insufficient vote delays Serial Engine
->>>> register and FIFO accesses, increasing command-dispatch latency.
->>>>
->>>> Add a dedicated SPI3 OPP table with the valid 75 MHz and 100 MHz
->>>> source-clock and RPMh power-domain OPPs. Add a 100000 kBps average and
->>>> peak vote for the QUP core interconnect path. This improves MCP2518FD CAN
->>>> payload throughput by approximately 38%.
->>>>
->>>> Limit the vote to SPI3 on RB3Gen2, where it serves the MCP2518FD CAN
->>>> controller and its frequent short SPI transfers. Other QUP/SPI instances
->>>> do not require this vote, so avoid raising their interconnect bandwidth
->>>> unnecessarily.
->>>
->>> You can solve the general problem OR you can do what this and
->>> create more work down the line. What if I connect a MCP2518FD
->>> on SPI4? SPI5? SPI6?
->>>
->>> Konrad
->>
->> I understand the concern about supporting this on other SPI instances.
->> Moving the MCP2518FD would require a board wiring change and corresponding
->> DT updates, which could include its bandwidth requirement. On RB3Gen2,
->> it is connected to SPI3, so this patch scopes the vote to that instance.
->> Other tested SPI clients do not have KPI issues, which is why I kept
->> this change specific to the current board configuration.
-> 
-> But the opp-table defines the acceptable frequencies on the bus and map
-> these to bandwidth and rail requirements.
-> 
-> Is this really a property of the particular PCB? Isn't this a property
-> of kodiak itself - while the selection of which frequency to operate on
-> is board specific.
-> 
-> Regards,
-> Bjorn
-
-Thanks for the question. The common Kodiak QUP OPP table already
-describes the supported source-clock frequencies and their rail
-requirements.
-
-This change adds a QUP-core interconnect bandwidth vote specifically for
-the RB3Gen2 SPI3 MCP2518FD use case. We observed a CAN throughput KPI
-issue with its frequent short SPI transfers; the 100000 kBps vote reduces
-Serial Engine command-dispatch latency and improves payload throughput by
-approximately 38%.
-
-We have not observed an equivalent KPI requirement for the other Kodiak
-SPI instances or their currently connected peripherals. Therefore, adding
-this vote to the common Kodiak QUP OPP table would raise bandwidth for all
-QUP clients without a demonstrated need.
-
-Since MCP2518FD is connected to SPI3 on RB3Gen2, the board-local SPI3 OPP
-table scopes this workload-specific bandwidth requirement to that
-instance.
-
-Regards,
-Viken
-
+Nothing but rq->has_blocked_load is not used scx_switched_all() case.
+This patch wants to make sure that the util_avg of the root cfs_rq is
+back to 0. __sched_balance_update_blocked_averages() will iterate all
+task groups up to the root and propagate the util_avg == 0
