@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761709;
-	b=Y4MX8UEQXRqMpCT9MzJ6HpulEnL5ZKZEw2ryq1dDZWgMrG46V/GYbYsjjZhd2bYy6bAk
-	 9+0IyfuUmk4cY1tLP16EVo7Lc0TAxqB9jAskfmTmIC6aPtEc36d0zIC12UmMnzqrSeL/V
-	 FwIXeUnBUr9fXpiMtWRPJ3W8MzsxqK3OurHyxTNFxWLIdEUHgRjYTEB77ypYt0XXltgH1
-	 fI6wmfs9G/o/lIA17309bx+sk+J3C1i9fTiqoDRgJNXl0pKy6SUzBWRgGyOknQngMS7pM
-	 81U/g3G3iC45bdfIEsChhPeDQ+skCzXMYVI+ZDHwUiAcNharoB49gz67bhEzFxX2KjQ==
+	t=1796761814;
+	b=W7OLVOcjnqBxw1KJBAIinKGlCI25NEMY4Y7ltZYQYT7gcsXvI2iXNDsCYEvpvqPfzmvS
+	 kBBGbKCFqhi7/dIcGVLwF7E2QVC8iajfDO1aIQz6G5aT2r6Bu/G5fGUMiItFOlVADV60L
+	 bXbFh7c4J3Zp9sQL+nNJsIuZQzS3zHutLtl2P/X/azpqQfSS9BS+fdvpp7xqz0Zxxtrcq
+	 e9dzRs/ZRtv/eG0DsrL5H+bJ/ngaSORuIbXxZ62B8rlRbYEbsez3k8Az/3UEbyETAFIHl
+	 Ul+AbfTSldFhsAwg2fTAKgK2Q0v+/zTDpf+NUOMr9ChqGtf9C1O8sqHlp4USul8Ym1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761814;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xgxl88Jtz8knEl88KMFZuBKgYvmMnJBjXOjmoA5Kq30=;
-	b=2wceKweTu8B/tkVHsK8HhAdg8LibXHAr0sK/fTgyKn5CMGcQ4DocDWjNn2dkjupm6BVZ
-	 Dk6YmtPS4+K7J4TQRbF1ONOK+Wz3zx7we6aUxon3TXewcreHjVm5ePzzUKPtSdlYQ3G5B
-	 UjnRqNsyQ89cubrTAngCYWyO14vxYpjH8wllssqoK1V/Atl9B68u0KWY4lFv/EjkGr1Ra
-	 QpKAG2KVrV+GexVk/GnnuTX+RvzOVb4d7lOH5S8TQOsSwGDiSZMAo7egPThbJ6IW3hd9A
-	 KqG4Hzigf1SQWif3oPpNEpQ/9mrKElY9y2EcXicknpJfuoPtfv3EdISoK5VNS0Te8rg==
+	bh=Q0xqjcQIBUYe8UmcDpYt9Ex087mqPov7vRC+vmXqJpo=;
+	b=ICtKCWiwD25PMoBw0ZmL3sVnggfbTx6iyLJtn1fmO+vqdYnLEMQphlKJZBkc9RvcHdRi
+	 tz6Ct0oh4ow630FPFchZWZf3lUTxsBkcf+seVuImszHzU0lJxjKt+ERzImt6OCYWxSkzo
+	 QMTMuZu40A5LLLNRMZO6Qbru5WpeHT25OuuLbi1iZ4AiYgwHv13HsGIEPbC/3UTMOyhkj
+	 HJkgZ6arRz5FzYOSVitaBBCdiDKTYVhUjd6r+eWLxEC1L2W9tGhgt1iqjB81UWMC0WVef
+	 7W/Tw8o21pFN4EfYvPKl1SUiMmyPQM848X543aJy395YPPvsyBjBSJEaxGZphmRIaxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OabQ7BVf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqnoQm0j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05588606A31D;
-	Tue,  8 Dec 2026 20:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5690B606A32F;
+	Tue,  8 Dec 2026 20:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OabQ7BVf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAED1F0092B;
-	Tue,  8 Dec 2026 20:28:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqnoQm0j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE73F1F0092B;
+	Tue,  8 Dec 2026 20:30:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761708;
-	bh=xgxl88Jtz8knEl88KMFZuBKgYvmMnJBjXOjmoA5Kq30=;
+	s=k20260515; t=1796761814;
+	bh=Q0xqjcQIBUYe8UmcDpYt9Ex087mqPov7vRC+vmXqJpo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OabQ7BVfrtaXZTiICtpa7gdUUvtUL4uNIS0NSImXlGAKUQoiZb8d6opIwmuHaAAmW
-	 CPgPLb3CKbmInro74GGtzmxRg/Op0gD8mRQLJM0QIbldWTIhboGfUfdijtx2hkFPtf
-	 N2cppCKaur0kxhnVh94GHHDrIItzaGqB+L0yZQear/b47EcXftz3TcvfzxUD419vRK
-	 xsd36s8iwVzokhZFLBFRXKcSQqAsCcLjlRpSFe+uQV2kNCmX46YDJWJKqII43bZato
-	 OtUq7WCUMPbfCED2mvc/FWWJStiuPWCE4xmyEV1d///HeTrVt25EC81rcDJtw9Cvfr
-	 69V/XHpDyePRA==
-Date: Tue, 8 Dec 2026 20:28:23 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Michael Reeves <michael.reeves077@gmail.com>
-Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-input@vger.kernel.org
-Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID
- transport
-Message-ID: <20261208-endorse-bazooka-046a83f79a0b@spud>
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
- <20261207-untrimmed-justice-525cc8fe8bed@spud>
- <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+	b=HqnoQm0jfRH4GhMvjVChxowEyY0Pw8K6TB2orMdqKTCxuKswH9XhEY5Mk1XGK2CiJ
+	 Nat9huC/36FiThLpUMCsicR0X2Xpxj4qMiKYNUAMPwYUmh2MbNVerrmJdMeRGNCevT
+	 K23BjO8q2nlncPJKFSclzEO+RGYN389gQXM3znNYaXtrEswucO6elmORQJ7Tomb3x0
+	 W8kJKxBL23UydMN6ZfGS2eaJBjefG1JcnV8pNtR3aw2Yd8vmdI+ZhewDfQAgiR7r4t
+	 i6Gtowog7vrjjQDAat5rwK+oetQCzZI428OOsgCbfiukgiCOvfQabbtZCYp/cKUAf5
+	 m98HvVfenBHLQ==
+Date: Tue, 8 Dec 2026 13:30:07 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Vineet Gupta <vineet.gupta@linux.dev>, ast@kernel.org,
+	andrii@kernel.org, daniel@iogearbox.net, bpf@vger.kernel.org,
+	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, linux-mm@kvack.org,
+	akpm@linux-foundation.org, chris@chrisdown.name, acme@kernel.org,
+	yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+	nsc@kernel.org, linux-kbuild@vger.kernel.org,
+	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
+ variable declarations
+Message-ID: <20261208203007.GA3637786@ax162>
+References: <20261207192655.247988-1-vineet.gupta@linux.dev>
+ <DNF2EAZH47YZ.COJV5I8150K5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,68 +64,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="A/tCulgK5j80ZAq0"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+In-Reply-To: <DNF2EAZH47YZ.COJV5I8150K5@gmail.com>
 
---A/tCulgK5j80ZAq0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Tue, Dec 08, 2026 at 04:25:56AM +0000, Alexei Starovoitov wrote:
+> On Mon Dec 7, 2026 at 7:26 PM UTC, Vineet Gupta wrote:
+> >
+> >  include/linux/compiler_types.h | 8 ++++++++
+> >  include/linux/percpu-defs.h    | 2 +-
+> >  2 files changed, 9 insertions(+), 1 deletion(-)
+> 
+> Nathan,
+> 
+> this is a prep for GCC build, so kinda in your domain.
+> pls ack so we can take it via bpf-next.
 
-On Tue, Dec 08, 2026 at 06:40:45PM +1100, Michael Reeves wrote:
-> Hi Conor,
->=20
-> On Tue, Dec 8, 2026 at 6:35=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
-ote:
-> > I'm curious here, where is the actual variance seen here?
-> > e.g. what causes a, for example, t8122-dockchannel-hid to see both trac=
-kpads
-> > with STM and without? Different SKUs of the laptop?
->=20
-> Yes, it depends on the laptop model/SKU. Specifically, whether the SKU
-> has a haptic touch trackpad (exposes STM and found in MacBook Air,
-> MacBook Pro) or traditional trackpad (does not expose STM and found in
-> MacBook Neo).
->=20
-> So, the SoC alone (i.e. t8122) isn't enough to tell, because it is a
-> device external to the SoC and Apple could pair any SoC with any
-> trackpad depending on what they want to do.
->=20
-> Their current lineup pairs less performant SoCs with the "cheap"
-> (non-STM) trackpad and more performant SoCs with the haptic (STM)
-> trackpad for business reasons, but this is just a heuristic and not
-> reliable enough, as a discussed by me with Krzysztof [1] and Yureka
-> with Rob [2].
+Sure, this seems reasonable.
 
-Yeah, I figured it was going to be something like that.
+Acked-by: Nathan Chancellor <nathan@kernel.org>
 
-This patch seems fine, but I would like the country code default moved
-in here I think.
-
+-- 
 Cheers,
-Conor.
-
->=20
-> [1] https://lore.kernel.org/all/CANpmGNufv4_PM=3D1D1E-KRNQOuCPj8k+sGUJ1Y2=
-HkkAtoSuL0Ow@mail.gmail.com/
-> [2] https://lore.kernel.org/asahi/20260925-apple-mtp-keyboard-final-v4-0-=
-304c267518f4@gmail.com/T/#mc53edc016ef1484c18e217b941b927bbf86f2cea
->=20
-> Thanks,
-> Michael
->=20
-
---A/tCulgK5j80ZAq0
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhoZwAKCRB4tDGHoIJi
-0iDwAQDwdtyX5Q2FQaEsvM5/Fzv9nB3B/4g04Qw9uQQYDCAmxQD/dHL9Ya9V60Nv
-yYm0yZp1AvsblcjcBv5x8OZmXc41/g8=
-=r4iH
------END PGP SIGNATURE-----
-
---A/tCulgK5j80ZAq0--
+Nathan
