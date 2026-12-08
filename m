@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720296;
-	b=yaSNvhOurq5iPK1sHD9WWB0MaAwjgm2t7B7sf2RidkCurv+bGy1G1cvr94W2vyqYyOLb
-	 p7tla6ZSdpaZ3Z0WsUnKipnn6ps17vFB3xsuGNE95w31J3EuULf+jv0m49aj/doZby4Vk
-	 5iOcPCRDQ2PE3SPZEqLaJ8u8SHbj2+su51vtRoHprDiswHaw0otbVPA8LYvY7D1QpX4RP
-	 gLTMzEwk0GoNYf8MlPUS2bDbVunNg81ikdd6m/nMsIFmL/DLOC9q1uf/o5iXeDKhJQ5tL
-	 uvhHnlUHciyvepyoh9nnBIrqIzqWmKqFFpU+5j+h+gk45LSR3xD86C/GWI8T4xCNW4w==
+	t=1796720303;
+	b=UifQSqqlABvoN7dQCy/OaSt5fGVWRKzws1O/GAdQOl/6UV2iNYSEPhq2S6kevTHtU/XN
+	 JwJF3d1mBmuciHUnJvoDhxqtSeoJLocm+C95mN+dkglXWMtX4ZL5wUA+h5YFGKZXaWS5a
+	 jVMWAcEz9yC7nlWPfxfh2GcDgMzaHJdrsQ26cx0Zbobaprv60TmDNfsiCkSGFvp2YxhRE
+	 p+cHFwvTVqzqfkAE5KV87Fg/owg77AFaRhBwl0acEqfh2UCFP+Qnx+gglk6HFLjA/1eFa
+	 wRmU7UcSoYtTqJnHKW4L317YPOsPsVe0BKlwecNTCgfcY0vlgfrVbOxUFl6ass9RAcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720296;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FCie8gBYNFbuELIOLihJmjMARRc/0w4lZLwv5x7lGgw=;
-	b=D8KhQ7z2czpAi+hpqxi3X/7YoQGVYi4i5Fe1jwKTxtpnwY2U5AdwR74NiGfGxktNKtRD
-	 u58Cb4VwbVTSmdBuqHdfK/46dkgDMqzWPpPtolcROFV1Ms+lo11hXfB7lzo6vLIC2OfpD
-	 QQO9w07dh6YV3waipg3gpxF+lC+RXuFMoMUNvnKjrFfRbwq3f4Q9y7QxCrvs1HjQNIt4c
-	 f/7b5Z0f+5CvVMLhEieAdkbzjWYI5nZt+wJzgP/W0gJYzUJ5hORLcHLrjI2huBvcN2CeU
-	 Nz3SY2oVLa5Y9UVr61fZlNV+9VC+XM0UjcROQJ1KNQzHL3G0a6DHdHiENfMspgRVIdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720303;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BmSEKSuXEX559msv7Df0PF6fgwcBcaEZrvwx8vH1KLE=;
+	b=3JcFJ8WA5knqeEWPF/k3klB5YySNPp8nvfHVneVqt0qguMt+5nDNMcqSHjoUwqga52/R
+	 YnPltcHlrln+Dgt1LNp0BOGLMYgeFkxan+PByDrjalXxVc4tm4v4fTRrNMXR0fbulblfb
+	 yj6DmsJ9HacXBDhnsFpcBLuniifi/adZENBI5R0U6eg0fNL6M/wxb2D5X7W6z2n84sp9I
+	 uH7MMp1zs3cofm9ie2Cs5+0toSUbVjf3S4yp+Uj1l+G7QVvPZUgcFN1heR/hzf5hkOwoI
+	 yasSa7iol3uKvPmY5/IUOlMfnLvc7tp1MHnCP/XqC+aHWuixcppDLiaLpygaiu3YzIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyFyViOG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGaDFT3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F04606A31D;
-	Tue,  8 Dec 2026 08:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C56B606A32D;
+	Tue,  8 Dec 2026 08:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyFyViOG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604B21F0092B;
-	Tue,  8 Dec 2026 08:58:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGaDFT3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B6D1F00A06;
+	Tue,  8 Dec 2026 08:58:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796720296;
-	bh=FCie8gBYNFbuELIOLihJmjMARRc/0w4lZLwv5x7lGgw=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=kyFyViOG78HiXW0H3LMYQTM6z+CXD10saKdWm3qb0PiwqSdfKuIbcE33jVZLYhf77
-	 C//dppUQTOCp8aGzdQ+72WPqlejkdASqIDNxgQ+3wMI4KgUcdC7iTKkyhygLRHAWCP
-	 p+Jb0CnyTZDyvjzcsqnuasZtQdQoheD4Is7piEPog4RhmCT/VQQ5IwevpUPCMkuRsJ
-	 G6UNDG3tmpWvffxrVSeSS7Ec6I/itHPBtUiVPNrqKmOokqRkzi9dh8PYPIjQe092iV
-	 i9kfaCWNUaNaNNPhKZE9y/n+Gveq5eZOIXJXOax8Ob4k8grdq5mXrPDUfyRl1LiCYg
-	 IVRTgFR02ct3Q==
-From: Thomas Gleixner <tglx@kernel.org>
-To: =?utf-8?Q?V=C3=ADtor?= Hugo Silva <vitorhg20080@gmail.com>,
- linux-riscv@lists.infradead.org
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Radu Rendec <radu@rendec.net>
-Subject: Re: [PATCH RFC 06/19] irqchip: Add Espressif ESP32-P4 interrupt
- matrix support
-In-Reply-To: <20261125233020.1380594-7-vitorhg20080@gmail.com>
-References: <20261125233020.1380594-1-vitorhg20080@gmail.com>
- <20261125233020.1380594-7-vitorhg20080@gmail.com>
-Date: Tue, 08 Dec 2026 09:58:12 +0100
-Message-ID: <871p7sjgij.ffs@fw13>
+	s=k20260515; t=1796720302;
+	bh=BmSEKSuXEX559msv7Df0PF6fgwcBcaEZrvwx8vH1KLE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iUGaDFT3msYDXopSB/T8/Q8dKkKDJahYoLFUygwiye1F8inwV4r9T9U23cZgdgrI8
+	 YbCcis/w2qHDSCmf2BI0gtYHuuXnYXzIZv+WtNiHIoy8VE+IYXe9vkgJfMdicUZHMQ
+	 b+I6o5aIng5UVrHCZKbYnlFptaDhk4GlW/+nFu8hKgU9FWLvTwofHmCEiOvKDgMiUN
+	 MsDeu5VhgjRmBhBj5jItj+s7/TGf2f/NXs2UBZ1118VUCeUd7rEtdd/SV7LaejaXwn
+	 xChhBi1DRatTZ2a+0X63BQB+Qn4Q4Wi562flFMoXZ6QysbdQ4hLuBmrWRXmcLQ9aK3
+	 ndrfTB87OntQw==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/6] f2fs: quota: fix to recheck quota flush after taking node_change in checkpoint
+Date: Tue,  8 Dec 2026 08:58:16 +0000
+Message-ID: <20261208085814.1779213-8-chao@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208085814.1779213-7-chao@kernel.org>
+References: <20261208085814.1779213-7-chao@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,136 +60,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25 2026 at 23:30, V=C3=ADtor Hugo Silva wrote:
-> Register a child IRQ domain for the ESP32-P4 interrupt matrix.
+From: Chao Yu <chao@kernel.org>
 
-I'm not seing much of a matrix here. That thing is an interrupt router,
-no?
+block_operations() flushes quota until __need_flush_quota() returns
+false, then takes node_change and rechecks F2FS_DIRTY_IMETA. However,
+block allocation w/ F2FS_GET_BLOCK_PRE_AIO only holds node_change, so
+it can dirty quota in between, and the F2FS_DIRTY_IMETA recheck misses
+it once the inode is synced:
 
-> Allocate a CLIC external interrupt input for each peripheral interrupt
-> and program the route when the interrupt is activated. Support
-> active-high level interrupts for source numbers 0 through 127.
+checkpoint                          write (F2FS_GET_BLOCK_PRE_AIO)
+block_operations
+ f2fs_lock_all
+ __need_flush_quota
+ : return false
+                                    prepare_write_begin
+                                     f2fs_map_lock(node_change)
+                                     f2fs_reserve_block
+                                     : dirty dquot, update i_blocks
+                                     f2fs_map_unlock(node_change)
+                                    f2fs_write_inode
+                                    : clear F2FS_DIRTY_IMETA
+ f2fs_down_write(node_change)
+ F2FS_DIRTY_IMETA is 0, go on
+do_checkpoint
+: persist new i_blocks w/ stale quota,
+  CP_QUOTA_NEED_FSCK_FLAG is not set
 
-See previous reply. Explain what this matrix thing is about and not
-which implementation details to used.
+After a sudden power-off, fsck.f2fs reports "Quota file is missing or
+invalid quota file content found." w/o quota_need_fsck flag in the
+checkpoint. It was hit by f2fs consistency test (fault injection +
+fsstress/fio/atomic write + periodic shutdown).
 
-> +#define CLIC_FIRST_EXT_IRQ	16
+Fix it by rechecking quota after taking node_change, and retrying the
+quota flush if quota is dirty, or quota_sem is held, e.g. quota file
+is written by f2fs_dquot_acquire(). The retry is still bounded by
+DEFAULT_RETRY_QUOTA_FLUSH_COUNT, and the recheck is skipped once
+SBI_QUOTA_SKIP_FLUSH is set.
 
-I've seen this define in the other driver already.=20
+Cc: stable@vger.kernel.org
+Fixes: db6ec53b7e03 ("f2fs: add a rw_sem to cover quota flag changes")
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+v2:
+- no changes.
+ fs/f2fs/checkpoint.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
-> +#define CLIC_LAST_EXT_IRQ	47
+diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
+index a8c98a2acc53..a5efc2a82224 100644
+--- a/fs/f2fs/checkpoint.c
++++ b/fs/f2fs/checkpoint.c
+@@ -1522,6 +1522,29 @@ static bool __need_flush_quota(struct f2fs_sb_info *sbi)
+ 	return ret;
+ }
+ 
++/* Like __need_flush_quota(), but don't clear SBI_QUOTA_NEED_FLUSH. */
++static bool __quota_flush_pending(struct f2fs_sb_info *sbi)
++{
++	bool ret = false;
++
++	if (!is_journalled_quota(sbi))
++		return false;
++
++	/* we gave up flushing quota, don't retry */
++	if (is_sbi_flag_set(sbi, SBI_QUOTA_SKIP_FLUSH))
++		return false;
++
++	/* quota is being updated, e.g. by f2fs_dquot_acquire() */
++	if (!f2fs_down_write_trylock(&sbi->quota_sem))
++		return true;
++	if (!is_sbi_flag_set(sbi, SBI_QUOTA_NEED_REPAIR) &&
++	    (is_sbi_flag_set(sbi, SBI_QUOTA_NEED_FLUSH) ||
++	     get_nr_caches(sbi, F2FS_DIRTY_QDATA)))
++		ret = true;
++	f2fs_up_write(&sbi->quota_sem);
++	return ret;
++}
++
+ /*
+  * Freeze all the FS-operations for checkpoint.
+  */
+@@ -1574,7 +1597,12 @@ static int block_operations(struct f2fs_sb_info *sbi)
+ 	 */
+ 	f2fs_down_write(&sbi->node_change);
+ 
+-	if (get_nr_caches(sbi, F2FS_DIRTY_IMETA)) {
++	/*
++	 * F2FS_GET_BLOCK_PRE_AIO allocates blocks w/ node_change only, so it
++	 * may have updated i_blocks and quota since the checks above.
++	 */
++	if (get_nr_caches(sbi, F2FS_DIRTY_IMETA) ||
++	    __quota_flush_pending(sbi)) {
+ 		f2fs_up_write(&sbi->node_change);
+ 		f2fs_unlock_all(sbi);
+ 		err = f2fs_sync_inode_meta(sbi);
+-- 
+2.49.0
 
-which defines CLIC_NR_IRQS 48=20
-
-Oh well.
-
-> +static const struct irq_chip esp32p4_intmtx_chip =3D {
-> +	.name		=3D "ESP32-P4 interrupt matrix",
-
-No spaces in the chip name. That confuses parsers.
-
-> +	.irq_mask	=3D irq_chip_mask_parent,
-> +	.irq_unmask	=3D irq_chip_unmask_parent,
-> +	.irq_set_type	=3D irq_chip_set_type_parent,
-> +};
-> +
-> +static int esp32p4_intmtx_domain_alloc(struct irq_domain *domain,
-> +				       unsigned int virq, unsigned int nr_irqs,
-> +				       void *arg)
-> +{
-> +	struct irq_fwspec *fwspec =3D arg;
-> +	struct irq_fwspec parent_fwspec =3D {
-> +		.fwnode =3D domain->parent->fwnode,
-> +		.param_count =3D 2,
-> +		.param[1] =3D IRQ_TYPE_LEVEL_HIGH,
-> +	};
-> +	unsigned int clic_irq;
-> +	int ret;
-> +
-> +	if (nr_irqs !=3D 1 || !fwspec || fwspec->param_count !=3D 2)
-> +		return -EINVAL;
-> +	if (fwspec->param[0] >=3D INTMTX_NR_MAP_REGS ||
-> +	    fwspec->param[1] !=3D IRQ_TYPE_LEVEL_HIGH)
-> +		return -EINVAL;
-> +
-> +	/* The IRQ domain core serializes allocation across the hierarchy. */
-> +	for (clic_irq =3D CLIC_FIRST_EXT_IRQ; clic_irq <=3D CLIC_LAST_EXT_IRQ;
-> +	     clic_irq++) {
-> +		if (!irq_find_mapping(domain->parent, clic_irq))
-> +			break;
-> +	}
-> +	if (clic_irq > CLIC_LAST_EXT_IRQ)
-> +		return -ENOSPC;
-
-You get creativity points here, but seriously?
-
-The whole point of hierarchical domains is that the child lets the
-parent domain(s) deal with an allocation request and let that fail when
-it can't be granted.
-
-Your overall design is flawed because you make the CLIC domain a mix of
-handling the fixed per CPU interrupts (0 .. CLIC_FIRST_EXT_IRQ - 1)
-directly and at the same time handle dynamic allocations for the
-external interrupts which come through the router.
-
-Instead of doing this all in one magic, which requires you to do these
-workarounds, seperate the per CPU interrupts out into their own domain
-which sits on top of the CLIC root domain.
-
-              | -- [PERCPU]
-      [CLIC]--|
-              | -- [EXTINT]
-
-The PERCPU and the EXTINT domains are those which are exposed via OF for
-mappings.
-
-Then allocations become:
-
-percpu_alloc()
-        if (fwspec->param[0] >=3D FIRST_EXT_IRQ)
-        	return -EINVAL;
-
-        set_percpu();
-        set_hwirq_and_chip();
-
-	alloc.param[0] =3D fwspec->param[0];
-        alloc.param_count =3D 1;
-	return irq_domain_alloc_irqs_parent(..., &alloc);
-
-extint_alloc()
-        if (fwspec->param[0] ...)
-        	return -EINVAL;
-
-        set_hwirq_and_chip();
-
-	alloc.param[0] =3D CLIC_ALLOC_DYN;
-        alloc.param_count =3D 1;
-	return irq_domain_alloc_irqs_parent(..., &alloc);
-
-clic_alloc()
-        if (fwspec->param[0] < FIRST_EXT_IRQ) {
-                set_domain_info();
-                return 0;
-        }
-        if (fwspec->param[0] !=3D DYN)
-        	return -EINVAL;
-
-	cld =3D domain->host_data;
-        hwirq =3D find_first_zero_bit(cld->exints, NUM_EXT);
-        if (hwirq >=3D NUM_EXT)
-        	return -ENOSPC;
-        set_bit(hwirq, cld->extints);
-        set_domain_info(...);
-        return 0;
-
-Or whatever fwspec param protocol you define here to communicate between
-percpu/exint and clic domains and all these hacks go magically away.
-
-No?
-
-Thanks,
-
-        tglx
