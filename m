@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691897;
-	b=4ywM91jmpGAnorWVpFHQyawfFVoQexQPuJkc655uyr5gB4ewtB4X5UMHk3XWg8WWJd+p
-	 dIi4gQ2UhJnVJAV1jOb4C0hAHWFihcJLLizTtTXOy1Afu74AbzhQNep6qdO7tof/s1Jl4
-	 aPAgLAzETKFYhlLOTSQVQExx36b3/D4EpT+OA24to4lw68XIzhHceKflPsry+NCmU0OEp
-	 BEFGcWD//KelE+NxPzeQGDCrX4xUGcNm+/sGtWK8WHcwXgnREfCEjyd+Vrc7qJRqszDqt
-	 8agXgYcI7I4mU7oWCbYZdnD8Y3ZedXcSccmCY2VhvdRdws7otIIJty8qrSOfHl5O+rw==
+	t=1796691899;
+	b=qpmFJy/RDKUc+JAq/dgCFf4lhGvX7OQ9AWUt2tOjycdRSpVSpZ7NFFBMTePbuvLTMVhw
+	 JininlyxirjAUAN24yZcnf4EnQ1SRDHOh309MtwsHJomEdRt9/+re5KCN49ZwFfOgYchr
+	 B2UUwSA+rDoG1MuJlQ1gGyo8S/CtL+tHgd1zbB3MNaOUkKbKskLOqdqwDkBDo8lTk8W76
+	 I0ce0taLCWBBo8FcufGLOL+Jh9Ymc095nQVyevNEv0bS4bJaLqpZMG32n0yqfLVZBOTBV
+	 PRDYgyxzlSkWnNpQ86IvGswF4uUm5PJNSWv7u6FrWv9COczDhyEgb+F0hSmUuika0HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691899;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OmBOTO2pudM7rxtGZWjXK1fPSe8MKyVU5mdM9KLwWvg=;
-	b=QcKlvh8Z75W2CrAwggsmdDh6+ZScmgr0TUhoYl8Kcce+naM1DLCVQL2ndsHQ+4Wmktjq
-	 02IijMDHdiwQrJp8N/KU26GRZQInCnZdoXePNy4PbsWqw+3sjw8liJwH82CUTefgQHtYV
-	 sNuCZgKMq1fRhkQUWoWHXnzh6TncLnJPcouN+y/zmWMx0t2OKVp/JVAugyaCsBEAkdDjU
-	 ihFTYT6VD9rcgGyCICZLvlBBCQc2h+BdDsnsiefiNjgmHQPoBnWjje8VOjgEcHJ2bD6V0
-	 Gro+tyQZ/Vdz+8puaEDpYWMqxmsSa3NjBP6ju0s9VIAKVNM4h1kG2z+IEP0eqY69I5Q==
+	bh=3+84WjNdr6P2rWNJhx894hUdfk11Y/0fugaf9JJPMV4=;
+	b=XfGbmXF7V8zY+b1KrS6VGHT8mPqil4KMzui/oW4nsURwS8XzzF3k+hOwXNvt6AdTqxXO
+	 5anUGM8F8ddjkCgez/a92z7Ovmn95MOdCBYIBigf4PAbQcutdRbBzKCMJ/OUIWvd2JP9p
+	 cvDWJYH04kZi5GXaiOd+OI5S8iLAVxGL3Smlco1K1DuHwb7H3nEJgNQhC6AUyWnWjgnF6
+	 gcBd2OvJ1nsYbC/QiSyelVUKMYbtRsOwofqyTLF9B8P7MkqQya96p1SrrrGGUY6r1xskb
+	 oZmgrRNI0Q0i6UnxU2qzje3+Aa/HeKwJjmpXZZ5/iXiElSkoNImIcDCkyW3hxdCwcxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNt7x6xk;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0lhEnA/Z";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 855D5606A688
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 855D5606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E7260A261D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:04:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E7260A261D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNt7x6xk
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3869f03af6aso524402eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:04:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0lhEnA/Z
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385d8a00598so5524325eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:04:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796691897; x=1797296697; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796691898; x=1797296698; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OmBOTO2pudM7rxtGZWjXK1fPSe8MKyVU5mdM9KLwWvg=;
-        b=iNt7x6xkD8r5DsQR3FyhrCs3SHzoGz0InWn+X1IUa+weEquIqvWLD1CLIc9MQhNBao
-         Hy1BXGLAjMec99UtGs2DdkY4k9lfDxaGvYhpZ70HeGUJSBderda4M9LWuByjtgfrFEnv
-         /zXoJzqt9sILuI1xs8mftVJ6qfqwUTVR0331KS1AGqZuCmik3jAJudD8ETSFKegwsC9/
-         nDeT87nH9rj+Odb3xXIrTXRt06Q1C8aH4GBv0qqd1NUzrnmizk+3eX3nJljegBHVQDwS
-         V1YjvsjqWiUiMGrgIhsKBfGLWfEFDZaaoB3TgDhxtseO0+bBJdqrUxevb3ZQQorEG32v
-         m37A==
+        bh=3+84WjNdr6P2rWNJhx894hUdfk11Y/0fugaf9JJPMV4=;
+        b=0lhEnA/ZJL2pxeIVx1jhonDD8naYkihymEboklan/cH1uyvDaHILucULSwhsbVLN7d
+         vJkUZc/Tru3n4fxyBNdpV/5HRPy1pxzs1Q5xOfTsGWSx+9zpGEjydbHA6B9KTWcJeuCi
+         WGkWMFCn8FfI74H7uh7PJ4WkILco2NUpZKcnRBbJmHF0uSPRDzGwGXqDmeXCdJL6agGQ
+         JdBnBp0AU2eTHU2yhMwWythEpYByRthrsNUH+uPmpmST9SVKULz5ix1areB+CqN1HTMv
+         /OjstOOL6hBGBZI76GAocBJNWRiwVPQu1rwnefbysMAZQnit9EQcEXKJ1jywvqDjWV4Y
+         p6BA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796691897; x=1797296697;
+        d=1e100.net; s=20260707; t=1796691898; x=1797296698;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OmBOTO2pudM7rxtGZWjXK1fPSe8MKyVU5mdM9KLwWvg=;
-        b=C94ugv+crAdvw7HJC9Xe9jw5MWA18vYSwxUtHFZEvC4rolL2vBVFAv8vrfMI19apA2
-         imvSqJYu7V56FYojR7Vgx5K97bZ0VcPLyCvdGodhO9xrPsoc7WzBwpw9CCNeK1Cj4PC7
-         03veJw12GiR7/ximKbl9QJ4+l0v/xL74/XqAj9KHxhYjb4odLsVfWfUzNkL3ywsMbyA+
-         OXWKxdo3e6J0jx85yJUynqQ4Ypw4BrB3nPeLYFMb6aLJrWCQYbP8It+49mK6Lnfckkjd
-         hmGvR7GREXlIb7k6ImXmrXAOcGmfd8DURtvYKmtVcOdFJu71X1kZFfiqVJp5IZaJCDD3
-         HXPw==
-X-Forwarded-Encrypted: i=1; AL+hErF4FvZQyFG+CRkFGhzVeGHxUbdKHoFSTR/1rWxpHIS0+6HuW8Vy1YjEbPbEW38oF/faJxfJbH4HwSDgKm4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTbhjqTUPv8Y7IiRlfNaSoERytksvtjegQv8EFzkfz98omTZYo
-	gKRccRE2VbiCKt0CsZcIZD8LFTYv1nS0ClQ8us9w2kAbfNBMLJKQGmbN
-X-Gm-Gg: AZFdTZc88yib+XkSsKflDeD7OHnqJj2R7Uh0L1qNIO3Cd4g0zR2esYUcZSfLipRc6rk
-	ikn8p7TAO/8K9pcDxvv63XF+JCePZ+lBjc9z2uofNKr6LtcCBvHIYFxmno0haqQ2cypHUWOD7Tx
-	4Wn4uwGdXdiSbcZvZjBgd/d3hHzqFYNaFhnJ6Nccp+vgr+EX9wMRmuyCTDCMlv94xCczH2cxpdd
-	d/0VbjCGC2djK2uKXLlZuNhShpnVFT4cEnP8t6Lfi8nPLYffNuTR0XxIyO+zdkQFYAlrk/gdp9F
-	ZlkblC3ClGHwxATawygLJtadHju55VRjzTFEsT8Mkdi2xLW90R/e9tEF4xmGh2AA336F9joszLd
-	jx+4yTaebWHSbnRwQcCLmDOyi/8Lah5k7Prjv/VipkG8Uu5zKtM6+5O4aT4DWNZAVhIKNybG+Hy
-	T60GbeVnVM93uV0akib1UlNpGJR+2xDYhai1z/EmrFWugh/yKuhn/J5YUhpTvgev6wHH1pnvJvC
-	sClO7iDdHu4TkRWHXnckMUWxc+ka3mTl8XWRp/9RVJuImKEZECHpKvQ+6NmGvg05otRG19NF8lu
-	7gc15t1u
-X-Received: by 2002:a05:7300:430a:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-389abf83f66mr1526850eec.13.1796691895787;
-        Mon, 07 Dec 2026 17:04:55 -0800 (PST)
+        bh=3+84WjNdr6P2rWNJhx894hUdfk11Y/0fugaf9JJPMV4=;
+        b=ZsguBFC2gVn9OjTfJQIgZ4I+CKf6s1ZQeH0ZYrh0RrKRXZc/kYIkiujUDOcmJmFWh6
+         wFYayO93n4li0PJ/+p12i7tjtaYA3I7Pm3FnZW77q59U33Oq4c/uDAtyQkW0sWa6+FR1
+         EXbXVbVpOrT7Eue1geFqXial+cB9b5TycrE056kugeJArFVPTsmO3mZplSA/kl9nZtt0
+         hieQEFVPitlG9XJ28jdipkE6jMfo5FYIJ0lgzrAGKAmMQZ5XUGdh0RkFD3AKoUXjXU2u
+         HzOOLZv3zLvYbKL3D22zu6uP+1ERCMk9wYRJXef/UahZprZ77u0NhhqGplXMlz3ZGonU
+         x/zg==
+X-Forwarded-Encrypted: i=1; AL+hErHjktCCkwsUrywMUBmcogLgHwD9JAy16o+xIYlknB7o+3ZugVOlR4RQaNVWJaCeqhXRxVyo+uWq+sJaeTE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBlxP7UnsYY03l20qRBTnMpj55gJwE9iMZ02UnxUKWnDlL2usD
+	AXRkr/PTUoqQ1kn8PH+v+FxxitLeBvKxbpEzb3462n2WSaYeNbq/qlnf
+X-Gm-Gg: AZFdTZdS0yO1VUF+VgVjvlAmk6qFAtCXZQv+5T2vrjSLP7efTSP8aZEEFmzQHMRuFM4
+	O6uuJ9ScY1TAh/dMM9H7zi/CR6jtMpkuPEDEulkHhTlF4Nlo2QT7SA2Hj8r37xBvycODkUKoP6N
+	uxJoFMglA2DmbqURu3VOt5dJJflSoc/KGl1EDRxCovUKDotEahl9DTwhFtM3je9M0nYio5KiWCp
+	hDytb9MzTQqgxnaDrZRurOY9bcZJvclakVYkxsfSWFft0tEVhTW/3zEfqjI6uAXAGPC+N9XW4sG
+	GhpcI/ccDkA0JKugZ+HkcXfRQ/4xmTJDrPzpcVgTh3eGdESnfAxE2lkSFO+IYJvLOWIjsbHvny0
+	a8D7SvXKobBABf5UCSW01T6PlWVlhdoRmMcd7OWtbXT6MV3bOBq0LqYNoaSBHvP05rXo+WA4mDd
+	7519sE6W0OulN2+f3uaa6e4e2EhgqOji+SAERg3zLqOzB9b0Cq+fU6IbZU839B2D5+ohXL+2g1I
+	QJejQrXUwAFpEDkhtubqpHIzb/aCjOM8IjW9s4u8D6qoPXF25/utUrLljZ5DsSaRuyin36T8nPf
+	3IXX2/WO66OAkQyz2y499sKVwxlriA==
+X-Received: by 2002:a05:693c:8951:10b0:387:702a:f166 with SMTP id 5a478bee46e88-387702af275mr7581280eec.18.1796691897657;
+        Mon, 07 Dec 2026 17:04:57 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm47846271eec.8.2026.12.07.17.04.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm47846271eec.8.2026.12.07.17.04.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:04:54 -0800 (PST)
+        Mon, 07 Dec 2026 17:04:56 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
@@ -98,9 +98,9 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
 	linux-kernel@vger.kernel.org (open list),
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v6 02/10] net: au1000: clear all-multicast mode when restoring hash filtering
-Date: Mon,  7 Dec 2026 17:04:40 -0800
-Message-ID: <20261208010448.2916600-3-f.fainelli@gmail.com>
+Subject: [PATCH net v6 03/10] net: au1000: disconnect the PHY before freeing the MDIO bus
+Date: Mon,  7 Dec 2026 17:04:41 -0800
+Message-ID: <20261208010448.2916600-4-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208010448.2916600-1-f.fainelli@gmail.com>
 References: <20261208010448.2916600-1-f.fainelli@gmail.com>
@@ -115,31 +115,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-MAC_PASS_ALL_MULTI remains set after IFF_ALLMULTI is cleared or the
-multicast list shrinks below the filter limit. Clear it when programming
-the selective multicast hash so unwanted multicast traffic is filtered
-again.
+Balance phy_connect() on probe failure and removal. Otherwise device
+and module references taken during PHY attachment leak, and the PHY
+retains an attached_dev pointer to the freed netdev. The attachment path
+uses PHY polling, so there is no PHY interrupt to release. Disconnect
+before unregistering the bus while its MDIO callbacks and MAC registers
+remain usable.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+PHY teardown can re-enable the MAC for MDIO even if the interface was
+never opened. Reset the MAC after PHY and MDIO bus teardown, before
+releasing descriptors and register mappings. Skip MAC control accesses
+when mac_enabled is clear, since stopping an already clock-gated MAC
+hangs MTX-1. This guard also covers the existing probe failure path:
+au1000_probe() resets and gates the MAC before register_netdev(), and
+registration failure reaches another reset in err_out. If no intervening
+MDIO access has re-enabled the MAC, that second reset must not touch its
+control register. Always clear the DMA descriptor control bits and TX
+state.
+
+Fixes: 0638dec01e89 ("[PATCH] net: au1000_eth: PHY framework conversion")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Reviewed-by: Simon Horman <horms@kernel.org>
 ---
- drivers/net/ethernet/amd/au1000_eth.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/amd/au1000_eth.c | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-index cd25248f4e3a..58bc8e1b539d 100644
+index 58bc8e1b539d..7063f9e5bc7c 100644
 --- a/drivers/net/ethernet/amd/au1000_eth.c
 +++ b/drivers/net/ethernet/amd/au1000_eth.c
-@@ -1042,7 +1042,7 @@ static void au1000_multicast_list(struct net_device *dev)
- 					(long *)mc_filter);
- 		writel(mc_filter[1], &aup->mac->multi_hash_high);
- 		writel(mc_filter[0], &aup->mac->multi_hash_low);
--		reg &= ~MAC_PROMISCUOUS;
-+		reg &= ~(MAC_PROMISCUOUS | MAC_PASS_ALL_MULTI);
- 		reg |= MAC_HASH_MODE;
+@@ -584,14 +584,17 @@ static void au1000_reset_mac_unlocked(struct net_device *dev)
+ 	struct au1000_private *const aup = netdev_priv(dev);
+ 	int i;
+ 
+-	au1000_hard_stop(dev);
++	if (aup->mac_enabled) {
++		au1000_hard_stop(dev);
+ 
+-	writel(MAC_EN_CLOCK_ENABLE, aup->enable);
+-	wmb(); /* drain writebuffer */
+-	mdelay(2);
+-	writel(0, aup->enable);
+-	wmb(); /* drain writebuffer */
+-	mdelay(2);
++		writel(MAC_EN_CLOCK_ENABLE, aup->enable);
++		wmb(); /* drain writebuffer */
++		mdelay(2);
++		writel(0, aup->enable);
++		wmb(); /* drain writebuffer */
++		mdelay(2);
++		aup->mac_enabled = 0;
++	}
+ 
+ 	aup->tx_full = 0;
+ 	for (i = 0; i < NUM_RX_DMA; i++) {
+@@ -603,8 +606,6 @@ static void au1000_reset_mac_unlocked(struct net_device *dev)
+ 		aup->tx_dma_ring[i]->buff_stat &= ~0xf;
  	}
- 	writel(reg, &aup->mac->control);
+ 
+-	aup->mac_enabled = 0;
+-
+ }
+ 
+ static void au1000_reset_mac(struct net_device *dev)
+@@ -1287,6 +1288,8 @@ static int au1000_probe(struct platform_device *pdev)
+ 	return 0;
+ 
+ err_out:
++	if (dev->phydev)
++		phy_disconnect(dev->phydev);
+ 	if (aup->mii_bus)
+ 		mdiobus_unregister(aup->mii_bus);
+ 
+@@ -1334,9 +1337,14 @@ static void au1000_remove(struct platform_device *pdev)
+ 	struct resource *base, *macen;
+ 
+ 	unregister_netdev(dev);
++	if (dev->phydev)
++		phy_disconnect(dev->phydev);
+ 	mdiobus_unregister(aup->mii_bus);
+ 	mdiobus_free(aup->mii_bus);
+ 
++	/* PHY teardown may have re-enabled the MAC for MDIO accesses. */
++	au1000_reset_mac(dev);
++
+ 	for (i = 0; i < NUM_RX_DMA; i++)
+ 		if (aup->rx_db_inuse[i])
+ 			au1000_ReleaseDB(aup, aup->rx_db_inuse[i]);
 -- 
 2.53.0
 
