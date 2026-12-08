@@ -1,87 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766282;
-	b=AOFNfa8IiMQGL64h/3PrAIvkDYFhavNVcHYXwBYioJz3q8RjI8cD6U2+UhV9MWbMP3V7
-	 vLXOnBIw13A82iraSsOu1NUSaRDBbbyqh2qvmooNPHW5I7d4M4XObtWlN/vbF4RCsRC5G
-	 am4pMDnXrFEkJqdvOm2SxASiWdaFYxdjRibl6zerz71zX+RWQiz5QIQEURuaABmSBbKmX
-	 Tyb3sahW0YOo/4rkMIOaDeZsQpnyjLfWIXyw2rnm8QftWPVvek+9ersLWySUySvtYhqmh
-	 FzAJGMoMm300UfCiznO8t6n7ONKPKBcaZn8x/0SKb7+aLCTslxkMsyVe/38qMI6KNAg==
+	t=1796766320;
+	b=F7B+54Okne5mWu6CCMWc3Lt7mVIts3TDln2uxMi9YL0y5N1ytW5KCQ4vPwOcBm8b3w3L
+	 ImWyKWVIWCaMc0ER7vT6f5qyNmQyhnjxvR8FGo7iuC/hczcVR54d9ULlvtt8xn3lQOxVL
+	 vModJqz+1XZIIyZRKMX+OFBaHGiJB8zS7Uey+PSKIVOcz4ngprih/UIErSvrO4UB0j45A
+	 ZnG9AbolVkEeTQ1lOveuJuhdlKkoLe4JunMGr8HFuAFlpVO3GTKQfGv2rozKO7OrFqZB7
+	 KrjwQ8fwhR8SX8bN6UHAPai6ESKbSpyjg2PhSB9P+B0FR7q0N+Df955agAK8PWL3/0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766320;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
-	bh=A2Av5itgUc97hsmE9Bi0qxzpo9X8hzNorX2uqdwgEB0=;
-	b=qDlaHEACqutuonoaHWLYqQ/uMPQvhFX4XB8REe/u2ZThluztTaDgQZRXL4A8YIsQXgFK
-	 G7WCr/lZONx4O5kvfDfEKjUkQWKni2po5uzZ/a6WzQvA5WIEAQdL+xqd+Dy9Fh9q3n/QU
-	 TadYZI2hHMZV68vh2KEjUjU7wsNmmrVfLfXXAg1yvmjfPo4ltDpZCu1wa0/YaVSrF6h9V
-	 nG0uwNTxQq5jkSjn/vh2EJsevyBUcODIw+VOGxZ/MnecdKvLeXac+eYxAO0/GhWIhAcHU
-	 SKTZuFvn0IuSbzyq7k2HL4ljVMa6zPtaU6VJIzDBinuxzVDee4epjATNrONMPl1Yngw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=lSc85BrZThqtn4XR6XqABXtqhGb2OTJxcsIPeP7XWw0=;
+	b=sZfZq/elBsFtNVbTKhgEuu10aTcppshReXhVmch33IjgVMK7S8m/Ev1o1UYsREvLuhIr
+	 6xJSy43g5ZsNx2AwUnaULZFzKVXk11RAodPxuo6PdH8i68gobXEADqnza7sAOaqXF6NJ8
+	 jAZRn9ydqgaFDi9CzP+1/pfOyT4LmCVtEhMyfws8Gt2ZSzMbEr8uSNHi4YhRGQdnep3j0
+	 Gwwzedz0j2cL/Tgc5MfKsTqp+iFy9V6pkQ+fuFQ1YmyUbuT4AapmiSd5wcKir+rTKqomF
+	 wKVsONl/jL19grqCwg7KSO0RfGcwFo9VeHs6U1IXFf2Vuj2eyn+m8vC94b+uZLenOvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7DupED1;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=goimuNrG;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D043606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D043606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1188606A333
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:45:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1188606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7DupED1
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e3b22e971so158507f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:44:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=goimuNrG
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71aca016fdcso337514eaf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:45:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796766281; x=1797371081; darn=vger.kernel.org;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=A2Av5itgUc97hsmE9Bi0qxzpo9X8hzNorX2uqdwgEB0=;
-        b=M7DupED1mHsGSZCc56Q0QkGdKA8VJbg7Y3S18F78yzMj9rMsXqFU0hdQxBorjiuZ9y
-         OI0kHE2sZR7tDJl/GX1lOB7rH0F+m6gZgcy5yHc8hwalkfu+hlWNVlIjNkxgdHyrRE9z
-         vgAk/ug4ibnJCJCZ1za5fMPBc+lRyotDAJoZZgvKyv0Ik3gyfrn6ttu5kHDEdfP0WiVz
-         psmWA7qEISOMUEO3Y2Ixpk+sGgl2gLLHBbRcXJPrwArT8fdleZsM33sbxAj/xwMBsTRd
-         jpx4FsUZtfnp8e4g6433vRIi8Fs4AUNjaiMdWTugxgW3txbebyUlK3vR4lW4y8z0qvUt
-         qdsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796766281; x=1797371081;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796766318; x=1797371118; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A2Av5itgUc97hsmE9Bi0qxzpo9X8hzNorX2uqdwgEB0=;
-        b=zzNgDCf1+UGHmHpn2vSVrydMYWViHj/mMX4t5sRQ5pbYmKxNRGrCnI3+hrY65DORZN
-         1QOB6g0+nwxOcfXXqbArFc5qX4EdMG6sSF9TZnv38lsbgU7GvEYza4G3XKtdFSxtzzDZ
-         zyiqcUVX8BCk1rmIx5Z/dXs+bq+nOTn9G+oCzzdzxBclW7KPIL0BXay67B6ufxm+mpCm
-         MINd+VoKNh19+EqQ3Ueibc094E08xUWNavDUHtPenIwlhxsutAIctbK4CeeV5PpNKCEL
-         kgnu2LEOqXYV9KyKhlzgc6Ed6NGFx90MtIszPb97Sr95dsydoHvFOtn5/gsJ1MB3y5v8
-         7mvg==
-X-Forwarded-Encrypted: i=1; AL+hErHj5R7HZdvwO2ZaIjTTusbvcrwpL9lVq80ckcOZlc/CwJGR2Tk0QZILLHgkqlej/3gU9fUf2k9O8jl5Yog=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdHCrLDcFba041xLAJ0TfowHKtgqS/wGi0PRA/bAGim0f7Xk9l
-	Gx2TAzmVht/OklLpk3Gg26YEC2SgF75Yr1i+N/4GcXMZcsPaJGuJ5uKA
-X-Gm-Gg: AZFdTZdMd+ySN6+hbCW5JNfCeWT3QXCMOizK761Dchav4iXjnrhm7opwKLj0Q/u7llF
-	bUybQ2RtpEr/jaQXnHB7/YYzGWq5JVsdxz01xKRj9yTcUcHIwPnQvu/4sAtotMPqu58FwLZfJaH
-	UZDn6KhbLyfJ0kFdEQOf3t6QH9sZR9D4E69Y26AR4zwL35MCTA4WWvhSsbL8hBv60Vw6VI9SNOL
-	9gJClX95xtxmetqUT+gHJAC834rc49asw0UU06w/JZrjNxanypYuFYGf/Q3WkWVf+/HN0Areoay
-	VTNCbrjojvG2Ke6oYwvXZ1rxyWU0lcNrKNEHWVtKmSMbHswyMdNCm1FRrgtoCF33mynGtAQuRTk
-	4rh5LI+h9yDR81SEAoo6aMBFN64YTtHh3bGnot89nhaQZuMdhGm4EaAz9K2PUATuSAIiWi0mYI9
-	NUxdw89TFH4AwmSqRyMbfBxi35i8kbQAGJI1z5iXfQscRTqHyWPM2alQu9twKD2JnlOi7w2WNZA
-	OHmyxx1HbkoEzn0evK7AO6Hkqx9I9liDwJENsrMUkPhz6hUSo7f1t0uFchdZ3E1hRqpDnDREFsF
-	gswlvRwFc1MX7cYs5cLyqp95aQTXjRi0PK/yuNJgncQXSOinuNlRFxgFv+ZNgPYFHtnvBK0yTQZ
-	JSvxyyUM6
-X-Received: by 2002:a05:6000:40c8:b0:4a4:14db:2348 with SMTP id ffacd0b85a97d-4e046ad66ecmr1311360f8f.35.1796766280455;
-        Tue, 08 Dec 2026 13:44:40 -0800 (PST)
-Received: from ?IPV6:2001:818:dc1d:c500:21cd:8ec9:48da:59ee? ([2001:818:dc1d:c500:21cd:8ec9:48da:59ee])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029c80c7csm1518310f8f.50.2026.12.08.13.44.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 13:44:39 -0800 (PST)
-Message-ID: <082900f0-c203-489f-b57e-ff26d8afd6e7@gmail.com>
-Date: Tue, 8 Dec 2026 21:44:37 +0000
+        bh=lSc85BrZThqtn4XR6XqABXtqhGb2OTJxcsIPeP7XWw0=;
+        b=goimuNrGxXKI/Yhc4yG53LtScSTV6zwlrzDtEkc0w/HnJTMsyCc8SiVDLQt/1KyTJ+
+         8WbJvoGIAVeAFMzkHilRX6RncAx05dbswFR7fFXJAbavjqgWx1OPA+VbUPHNU/KzIRix
+         S7UPfwgIiCPRg/S3qf8tVAcu8SywyAKIU6U1Nu/R7LZlK6MeC66mAN/+lRHu7J0bCohG
+         MJAQPNtTTx6pBfkqf4SXoj38EyHgKFFoZ8Og0X2TJ5t1nPMwRn8L6aKwvsedQ16qu8ID
+         hNSGlZDFT/b4lgKxIMOEIgulz9OQ5GBEMcyxZsWYlBgOFe6K7p9g6LhXnFCeZAcLJjwD
+         pu6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796766318; x=1797371118;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lSc85BrZThqtn4XR6XqABXtqhGb2OTJxcsIPeP7XWw0=;
+        b=XWaycD0Ju3vfcswXpsUhSUccRd0dVynbfbOmpqw7D11qJizo9+AY0KfpEq0tweConx
+         1Jdo3rQTS2cwAuiFctRrA0XFeS28KFhLEt0IDXr7G5ZmjYYrihOQRdpsRAy3SONlVOBg
+         sx/kiSwC+X0oDx/9xOlQE9bBfpj6vIt14L1SSvJufymGVgv78zJmpH2LZAFbm2e4nNat
+         szok+9SBtj78dYcnCTdrvL6GiL7dg8pRFKKoR08JCu8NIWx8wcJ49ex+c80lgvxO+HZ6
+         b3C4Lr088SKf5QkDVa/RIecGBAQe3cYJrw9fws9y2gLxcQr9X83bCLZkrqgRY54Be6//
+         MYAw==
+X-Forwarded-Encrypted: i=1; AL+hErGT5E2FrvZ51smG8zZJS5LyjRfsqPzJ3ModK2U8gHd4g78UlZ5Pai+WNFiAu/mxD205EBkyMArKiQ454ZU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yucdqhF3T3i781GROW+lBifQY+hnv22yttL1mzjK+nRyr6tsH
+	KoD5kcWla9P5Dp9sdG4UGhKlu5QyclA/IyvZupMiVbKYAMXvncY4BBs95DJhyQXzHmU+ce98Ehw
+	oHMStmlfQVg==
+X-Received: from oobcg15.prod.google.com ([2002:a05:6820:98f:b0:70b:8ae3:8a12])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:5614:b0:71b:193f:2eb1
+ with SMTP id 006d021491bc7-71c29594d02mr483120eaf.1.1796766318485; Tue, 08
+ Dec 2026 13:45:18 -0800 (PST)
+Date: Tue,  8 Dec 2026 13:45:08 -0800
+In-Reply-To: <20261206224731.3306351-19-namhyung@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,210 +78,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is
- wired
-To: MuXian Chen <a18165943161@gmail.com>,
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
- Mario Limonciello <superm1@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- Mario Limonciello <superm1@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
- Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, David Glushkov <david.glushkov@sntiq.com>,
- linux-pci@vger.kernel.org
-References: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
-Content-Language: en-US
-From: Diogo Sousa <diogogsousa@gmail.com>
-Autocrypt: addr=diogogsousa@gmail.com; keydata=
- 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
- hq9XZVX1eRVA
-In-Reply-To: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------lyCgxBdWHGbg06m6zSqkEtJR"
+Mime-Version: 1.0
+References: <20261206224731.3306351-1-namhyung@kernel.org> <20261206224731.3306351-19-namhyung@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208214508.2300690-2-irogers@google.com>
+Subject: Re: [PATCH v1 18/21] perf dso: Add lazy_lock for lazy symbol loading
+From: Ian Rogers <irogers@google.com>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Alireza Haghdoost <haghdoost@uber.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------lyCgxBdWHGbg06m6zSqkEtJR
-Content-Type: multipart/mixed; boundary="------------wPQmGz5lm4UUbkR0kEqWMHgL";
- protected-headers="v1"; hp="clear"
-Message-ID: <082900f0-c203-489f-b57e-ff26d8afd6e7@gmail.com>
-Date: Tue, 8 Dec 2026 21:44:37 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is
- wired
-To: MuXian Chen <a18165943161@gmail.com>,
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
- Mario Limonciello <superm1@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- Mario Limonciello <superm1@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
- Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, David Glushkov <david.glushkov@sntiq.com>,
- linux-pci@vger.kernel.org
-References: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
-Content-Language: en-US
-From: Diogo Sousa <diogogsousa@gmail.com>
-Autocrypt: addr=diogogsousa@gmail.com; keydata=
- xsFNBEzj++QBEADaeyllLa2R1Op95JHSKhMp+ocO/xb9MgTS4BmgE7ZTnWBMks+8iizppRKq
- Zr+9zzDvS+xf9LRnfGZpvcNnbhdSLIahmA0AZz0/phn3mdz1wtS5H4qdEC18eqmV0x/hzbNy
- 9PLoKyGVWbilCwhFohsFwfui95OGWpcb5W2MorBBqxlP73VaaUu3WnDHaQWMFkDt4fH5wF10
- oSf/TtR+VLqk5dzn3ud1KXTX0u50bbPbvSXupLE/LqZcxs/DFQDzUUcMfNQIvZHTrh70ZuGw
- rrayyO6oxAgvUyvejeQy+Px58JBM5jEWfHGtjVgbVH8gfRfQgo4X5eULk8UVDueb+Zoy+Gb8
- FiztAXei70/09RREPwFpx5DblMlYFRsx2K2LVcUmvbN0bbeKXYGpn19sXpToWxa8afxNcyVB
- Z60JggnhJjOhMzU1I8frtGPKXRSZGTYYhaZMf9sw9rHf3Lcxc4mvpKEaikKl3Fh9XLmkTKxz
- 278XkK4z5THNY4rKbJ8KNacIn+ooF6FWxarVFlJypq5CmQcFN8F9Ay1pLSI8tNf+KZi/Ef6O
- u4lMc1R8pjV/wZpEhkOgBkXJHLUue7S2H2+wb2LfaRT8vyjo0m+XR783fMnUMBhqe0E+sDia
- TwmyJ/7XXjUj9pFDvyDpa0W7XUk1MaTJOqvt/2/0/3Nym6FiiQARAQABzTREaW9nbyBNaWd1
- ZWwgR2FzcGFyIGRlIFNvdXNhIDxkaW9nb2dzb3VzYUBnbWFpbC5jb20+wsF9BBMBAgAnAhsD
- Ah4BAheAAhkBBQJSz5KJCAsJDQoIDAcLBhUKCQgLAgQWAwIBAAoJEN6T8FNssaHV6xkQAJII
- JSWjOLDhZZMqm4vQZAyPtlplUVt5zmLS9vmfachMVoQ8Iba/TD4qhp0SA/Sp06euFpCxiuiy
- c3SMwEFTMl7cdTDFYarBJhY5uePcBbNyXyCjWSJQv6sRx5r4TiDHwv3mFy2+l8TjpUrZIvqk
- GTz+HrL2hibPnH++uHcw7zU9XrIBInfE/KRGvuNt/WG9qE8I308lgqoMEjqKRf/Mnjz3WCny
- BbNu5K8GHtwy1SM/kEoG2mngAKNpqdmAv9SVu8QGbIC5RWlUDYYaXwMmMhnmvuoxqyrg9vtx
- cSzQPoYD/eAQrLRikyXNowRTGwKLiYSUcebve2y3mq/NtygBxLH5QFZCp2dsV2mz9Xho7uZA
- wDXH64IOujDc3IHTWVIJrtV3Og//Hhj0e1vvg7QqlBkNArPE+aGa6UeWiAqrz27mkx07SW5R
- pPa3CDn5uF2Jg//zVspgR51ELSGkv9MyyhwgMX7eKy0KSBK8IzsG7yJD1Y4ycZpSXRW+pn25
- 9ql8PNczm2XeWFXUDKzZLb5TG/obMUSHBWH0TxCLBgj7CBdPGbe58P4LcgU2Qtm7SSB3OFtM
- L1b6bAvGEMLDRbsn4hccQWu4Nw9gIEumdiZLRzuOLISYQ4xiK+B+ip/stQ0h9e1oirqriscf
- eXocONHWd6bp4WKG/7WVRSGTINJsCtAPzjgEZg8lHxIKKwYBBAGXVQEFAQEHQIt6DI+7mpmD
- aNTZeGsRiXp/gddHCpsAupTD0uHFhzt5AwEIB8LBfAQYAQgAJhYhBPOaBwll1Nou3oUKfd6T
- 8FNssaHVBQJmDyUfAhsMBQkHhM4AAAoJEN6T8FNssaHVsO0QALQgjTkHjxw14jPnKPZ8UcTN
- oMJV+ugGqqsKRQm6Ag8Lj3gUhXlgkcqt8R7YwbNB5PnSCGF5pvt2euigbgWd98PxHRDYPIyC
- E9455kDdfiD8PS8yNf/hWo5Iqz/5EEdAlYqPHE/RnpCtUXiIWndRMhyUwqXIeafGX1gwjWOm
- Ls3mmDQ/tVs3SgAdbt7noNUbBm1kNeCn4QOWAec13zhSnkq56FntuxpbeFVT+ZxoDhMFAlpW
- Kq8raJZ6kag87bM/L3QhJSj23YkW2Mt68IYVtk+7PcXwnOcRmYRuJIugw4lWhmzqjgUh4KBp
- xPqdG1+xNp1ivHUpTzmen5OE6feNOr5vj2+suy289Stt4kK6r5GEQKeuTw0AzMhAQ+YqI98a
- scSsGLGHSP2wFh+yqkhCRzJ34XM9aa96D/FWE8NEKpTStpCYi4IVh1E56LmLXvC5smhJX7D0
- lKPGvLriW/5I49MYkg22nJoHBanm7a++xCexA+W9+5PCog5sOK4IHeSJXuK+9rdlh9nF4Vug
- IPzQKkqvQooWGNhREw7AQw+98XypqrlC4ZHd6Vlj7/S+yiWWlkia1vNxIvSyLGGiQwoB16L7
- JhMwt3izozAX967ty0PfDWe2dY0+aWdATSme9G1ieV4sksiAYQ0yIzlzJOU4kLaKZ4SZuFc2
- hq9XZVX1eRVA
-In-Reply-To: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
+On Sun, Dec 6, 2026 at 2:47 PM Namhyung Kim <namhyung@kernel.org> wrote:
+>
+> diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+> index 15c59ed67c1d0cc2..9055a2d564cc13d6 100644
+> --- a/tools/perf/util/dso.h
+> +++ b/tools/perf/util/dso.h
+> @@ -324,6 +324,7 @@ struct auxtrace_cache;
+>
+>  DECLARE_RC_STRUCT(dso) {
+>         struct mutex     lock;
+> +       struct mutex     lazy_lock;
 
---------------wPQmGz5lm4UUbkR0kEqWMHgL
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+I'm concerned about the idea and name of a "lazy lock" (dso->lazy_lock /
+dso__lazy_lock()): it sounds like a try-lock or deferred-locking primitive
+with an unusual name, rather than a mutex protecting lazy symbol name
+loading.
 
-T24gVGh1LCBEZWMgMDMsIDIwMjYgYXQgMTA6MDI6MTRQTSAtMDgwMCwgTXVYaWFuIENoZW4g
-d3JvdGU6DQogPiBCaW5kaW5nIHRoZSBmdW5jdGlvbiBvbiBzdWNoIGEgYm9hcmQgaGFzIG5v
-IHVwc2lkZSBhbmQgYSByZWFsIGNvc3Q6IHRoZQ0KID4gcHJvYmUgcGF0aCBydW5zIGFjcDZ4
-X2luaXQoKSBhbmQgdGhlIHJ1bnRpbWUgc3VzcGVuZCBwYXRoIHRoZW4gZ2F0ZXMgdGhlDQog
-PiBhdWRpbyBjbG9jayAoQUNQX0NMS01VWF9TRUwgPSAwKSBpbiBhY3A2eF9kZWluaXQoKS7C
-oCBUaGUgYmxvY2sgc2hhcmVzDQogPiB0aGF0IGNsb2NrIGRvbWFpbiB3aXRoIHRoZSBIREEg
-Y29udHJvbGxlciBvbiB0aGUgc2FtZSBQQ0kgc2VnbWVudCwgYW5kDQogPiBIREEgY2FuIGVu
-ZCB1cCB3aXRoDQogPg0KID7CoCDCoHNuZF9oZGFfaW50ZWwgMDAwMDowNjowMC42OiBDT1JC
-IHJlc2V0IHRpbWVvdXQjMiwgQ09SQlJQID0gNjU1MzUNCiA+DQogPiBzb21ldGltZXMgd2l0
-aG91dCByZWNvdmVyaW5nLg0KDQpIaSBNdVhpYW4sDQoNCkkndmUgYmVlbiBjaGFzaW5nIHRo
-ZSBzYW1lIHJlZ3Jlc3Npb24gb24gYW4gQVNVUyBST0cgU3RyaXggRzE2IEc2MTRGUiwNCmFu
-ZCBwb3N0ZWQgYSBQQ0kgcXVpcmsgZm9yIGl0IGluIE9jdG9iZXI6DQoNCmh0dHBzOi8vbG9y
-ZS5rZXJuZWwub3JnL2FsbC8yMDI2MTAxNjEzNTA0Mi40NDkxNC0xLWRpb2dvZ3NvdXNhQGdt
-YWlsLmNvbS8NCg0KSSB0aGluayB0aGUgdHJpZ2dlciBpcyBhIHJhY2UgYmV0d2VlbiB0aGUg
-X1BTMCBtZXRob2RzIG9mIHRoZSBBQ1AgYW5kDQpIREEgZnVuY3Rpb25zLCBub3QgdGhlIGNs
-b2NrIGdhdGluZy4gSW4gQU1EJ3MgQ1BNQUNQVjQgU1NEVCwgZWFjaCBfUFMwDQpzZXRzIGl0
-cyBmdW5jdGlvbidzICJwcmVzZW50IiBmbGFnIGFuZCB0aGVuIGNhbGxzIGEgbWV0aG9kIHRo
-YXQgcG93ZXJzDQp1cCB0aGUgc2hhcmVkIGF1ZGlvIGJsb2NrIG9ubHkgaWYgZXhhY3RseSBv
-bmUgZmxhZyBpcyBzZXQ6DQoNCiDCoCBNZXRob2QgKF9QUzAsIDAsIE5vdFNlcmlhbGl6ZWQp
-wqAgLy8gQUNQOyBBWkFMIHNldHMgTTI3OSBpbnN0ZWFkDQogwqAgew0KIMKgIMKgIMKgIE0y
-NzggPSBPbmUNCiDCoCDCoCDCoCBNMjc2ICgpDQogwqAgfQ0KDQogwqAgTWV0aG9kIChNMjc2
-LCAwLCBTZXJpYWxpemVkKQ0KIMKgIHsNCiDCoCDCoCDCoCBBY3F1aXJlIChNMjdFLCAweEZG
-RkYpDQogwqAgwqAgwqAgSWYgKCEoTTI3OCBeIE0yNzkpKQ0KIMKgIMKgIMKgIHsNCiDCoCDC
-oCDCoCDCoCDCoCBSZWxlYXNlIChNMjdFKQ0KIMKgIMKgIMKgIMKgIMKgIFJldHVybiAoWmVy
-bykNCiDCoCDCoCDCoCB9DQoNCiDCoCDCoCDCoCAvLyBQb3dlciB1cCB0aGUgYXVkaW8gYmxv
-Y2suDQogwqAgwqAgwqAgLi4uDQogwqAgfQ0KDQpUaGUgZmxhZ3MgYXJlIHNldCBvdXRzaWRl
-IHRoZSBtdXRleCwgYW5kIE0yNzYgcnVucyBkZWJ1ZyBwcmludCBtZXRob2RzDQpiZWZvcmUg
-dGhlIGNoZWNrLCBzbyB3aGVuIHRoZSBQTSBjb3JlIHJlc3VtZXMgYm90aCBmdW5jdGlvbnMg
-aW4NCnBhcmFsbGVsLCBib3RoIF9QUzAgbWV0aG9kcyBjYW4gc2VlIGJvdGggZmxhZ3Mgc2V0
-IGFuZCBza2lwIHRoZSBwb3dlcg0KdXAuIEFuIEFDUElDQSB0cmFjZSBvZiBhIGZhaWxpbmcg
-cmVzdW1lIG9uIG15IGxhcHRvcCBzaG93cyBleGFjdGx5DQp0aGF0OiB0aGUgSERBIF9QUzAg
-c2V0cyBpdHMgZmxhZyB3aGlsZSB0aGUgQUNQJ3MgTTI3NiBpcyBpbiB0aG9zZQ0KcHJpbnRz
-LCBhbmQgdGhhdCBNMjc2IHRoZW4gc2VlcyBib3RoIGZsYWdzIHNldCBhbmQgcmV0dXJucyBl
-YXJseS4NClNpbmNlIHRoZSBTU0RUIGlzIEFNRCdzIENQTSBjb2RlLCB0aGF0IHdvdWxkIGFs
-c28gZXhwbGFpbiB3aHkgYm9hcmRzDQpmcm9tIGZvdXIgdmVuZG9ycyBhcmUgYWZmZWN0ZWQu
-DQoNCkl0IGFsc28gZml0cyB0aGUgcmVwb3J0cyB3aGVyZSBwbV9hc3luYz0wIHdvcmtzIGFy
-b3VuZCB0aGUgYnVnLiBJbg0KdGhvc2UsIHNuZF9wY2lfYWNwNnggaXMgYm91bmQsIHNvIGFj
-cDZ4X2RlaW5pdCgpIHN0aWxsIGdhdGVzIHRoZSBjbG9jaw0Kb24gZXZlcnkgc3VzcGVuZCwg
-YnV0IHRoZSB0d28gZnVuY3Rpb25zIHJlc3VtZSBvbmUgYWZ0ZXIgdGhlIG90aGVyOg0KDQot
-IE1FQ0hSRVZPIEpJQU9MT05HLCB0aGUgYm9hcmQgZmFtaWx5IHlvdSB0ZXN0ZWQgb246DQpo
-dHRwczovL2dpdGh1Yi5jb20vQ2FjaHlPUy9saW51eC1jYWNoeW9zL2lzc3Vlcy85NTAjaXNz
-dWVjb21tZW50LTU5NzMwNzQxNzUNCi0gSFAgT01FTiAxNi1hcDB4eHg6DQpodHRwczovL2dp
-dGh1Yi5jb20vQ2FjaHlPUy9saW51eC1jYWNoeW9zL2lzc3Vlcy85NTAjaXNzdWVjb21tZW50
-LTc0MzIxNTE2OTcNCi0gTXkgQVNVUywgd2hlcmUga2VlcGluZyBqdXN0IHRoZSBBQ1AgYW5k
-IEhEQSBmdW5jdGlvbnMgc3luY2hyb25vdXMgaXMNCiDCoCBlbm91Z2ggYXMgd2VsbC4gVGhh
-dCdzIHdoYXQgdGhlIFBDSSBxdWlyayBkb2VzLg0KDQpBcyB5b3VyIHRlc3Rpbmcgc2hvd3Ms
-IG5vdCBiaW5kaW5nIHRoZSBBQ1AgYXZvaWRzIHRoZSBidWcgb24gYm9hcmRzDQp3aXRob3V0
-IGEgRE1JQywgcHJvYmFibHkgaW5jbHVkaW5nIG1pbmUuIEJ1dCBib2FyZHMgaW4gdGhlIERN
-SUMgbGlzdA0KYXJlIGFmZmVjdGVkIHRvbzogdGhlIEhQIE9NRU4gMTYtYXAweHh4IGFib3Zl
-LCBhbmQgdGhlIE1TSSBSYWlkZXIgQTE4DQpIWCBBOVdKRywgd2hlcmUgRGF2aWQgc2VlcyBp
-dCBvbiB0aGUgbGF0ZXN0IEJJT1M6DQoNCmh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC8y
-MDI2MTExMDEyNTAyNS4yNzUzODYxLTEtZGF2aWQuZ2x1c2hrb3ZAc250aXEuY29tLw0KDQpU
-aGlzIHNlcmllcyBrZWVwcyB0aGUgQUNQIGJvdW5kIG9uIHRob3NlLCBzbyB0aGV5IG5lZWQg
-dGhlIFBDSSBxdWlyaw0KZWl0aGVyIHdheSwgYW5kIHRoZSB0d28gY2hhbmdlcyBkb24ndCBj
-b25mbGljdC4NCg0KT25lIGRhdGEgcG9pbnQgZm9yIHBhdGNoIDQ6IHRoZSBvd25lciBvZiB0
-aGF0IEhQIHJlcG9ydHMgdGhhdA0KYmxhY2tsaXN0aW5nIHNuZF9wY2lfYWNwNngsIHdoaWNo
-IGFsc28gbGVhdmVzIHRoZSBBQ1Agd2l0aG91dCBhIGRyaXZlciwNCmNhdXNlZCBoYXJkIHBv
-d2VyLW9mZnMgd2l0aGluIHR3byBtaW51dGVzIG9mIGJvb3QgKHNhbWUgY29tbWVudCkuDQoN
-ClZpamVuZGFyLCBNYXJpbzogd291bGQgQU1EIGJlIE9LIHdpdGggdGhlIFBDSSBxdWlyaz8g
-SXQgY292ZXJzIGV2ZXJ5DQpib2FyZCB3aXRoIGEgcmV2IDB4NjIgQUNQLCBpbmNsdWRpbmcg
-dGhvc2UgdGhpcyBzZXJpZXMgY2FuJ3QuIEkndmUNCmFkZGVkIEJqb3JuIGFuZCBsaW51eC1w
-Y2ksIHNpbmNlIHRoZSBxdWlyayBpcyBzdGlsbCBwZW5kaW5nIHRoZXJlLg0KDQpUaGFua3Ms
-DQpEaW9nbw0K
+If we do keep a separate lock here, naming it after the data it guards
+(e.g., symbol_names_lock or lazy_names_lock) would be much clearer. It's
+also worth considering whether we can avoid adding another unconditional
+struct mutex (40 bytes on x86_64) to every struct dso (including
+kernel/anon DSOs and runs with lazy loading off) -- for instance by
+keeping it in a lazily-allocated struct when lazy names are actually
+pending, or seeing if the dso__data_open_lock -> dso__lock(dso) dependency
+in __open_dso() can be broken instead.
 
---------------wPQmGz5lm4UUbkR0kEqWMHgL--
+> @@ -1149,9 +1149,9 @@ static struct symbol *dso__resolve_symbol_name(struct dso *dso, struct symbol *s
+>         if (!symbol_conf.lazy_load_symbols)
+>                 return sym;
+>         if (sym && symbol__needs_lazy_name(sym)) {
+> -               mutex_lock(dso__lock(dso));
+> +               mutex_lock(dso__lazy_lock(dso));
+>                 dso__load_symbol_names(dso, &sym, 1);
+> -               mutex_unlock(dso__lock(dso));
+> +               mutex_unlock(dso__lazy_lock(dso));
+>         }
 
---------------lyCgxBdWHGbg06m6zSqkEtJR
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+As Alireza also noted on patch 20/21, dropping dso__lock(dso) around
+dso__load_symbol_names() starts here: dso__load_symbol_names() reads
+dso__symtab_type(dso) without dso__lock(dso), while symtab_type:8 shares
+a 32-bit bitfield unit with mutable fields (binary_type, dbginfo_type,
+has_srcline, hit, annotate_warned, debuginfo_searched) updated under
+dso__lock(dso) in multithreaded perf top. Moving symtab_type out of the
+bitfield into an _Atomic u8 (matching binary_type) resolves this cleanly.
 
------BEGIN PGP SIGNATURE-----
-
-wsF5BAABCAAjFiEE85oHCWXU2i7ehQp93pPwU2yxodUFAmsYekUFAwAAAAAACgkQ3pPwU2yxodWF
-Sg//T0nxAstnw00gG0ewxB4iHoF6KDFz4F/6kIbhkBjgn8KWHTU81gpxFDQIU4p/hVz7g0mgtGlW
-3qIaJBBdZvpwyrRUddwYzNwHKdJmHoJ3tegIJV1GrmXXpF/58+kB/hiaUcegaVH7whkyy8TcnKif
-UVC2zSGv9Z1pCfzy6PrYmKh4EEqwGOtjbstzE++q31ANkvc/MAj5U22MvTAa0jgS8L0FdoS3H7AI
-TfQVwjX3sPAsr8twMyHnrBdGVX8Bnx5mP2US7Tkib5k6IQHSXmL5dGaO03PM3/EK83OqSNUoRrh4
-CDWB3i4P4jZtw2WDTB4L9miQYabTJCrYEhTnkplbzzqy5BN8tcTfprv6YS5OPuoYXj7AF2ZlwzAf
-TL0Dyks1K4Fb94LYN1OwJXFl7kxz/MTByv0XrkvHCgbX6qTuT2iNG7Ya5lap4m3rjS9AQX1cUPJ6
-doHy9y8sI1h1njr5Yd0sVqjIKYPyDjYAuw8Y0xdeIDaAb0jJ5gyN113e1yrFrAuqR/dbyypSqwAX
-EmiY4IfELP10N9QVHiK/NP44h/fj4CpFV/SA2MU9E4ubgdqvLLI2I2GxnXvYAtfpfQ8Pj8201ZnQ
-gw5UA79ZPGeYrLc0HOWI34eMdmOPiWrOwvKQHeTPXmJZiKJrMLqOcSFGOvjBHUv4dTqs6sUkdODK
-iqs=
-=1pDE
------END PGP SIGNATURE-----
-
---------------lyCgxBdWHGbg06m6zSqkEtJR--
+Thanks,
+Ian
