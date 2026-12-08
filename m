@@ -1,45 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796732959;
-	b=iOSUtFnOqfYMhdJp2BV4PM0MFFgxIgPTOxSX0jyATbhPkGw6I/eceqkpV2UMnSBBLOpC
-	 94moEm4paKmS7o0x0qIDfOaPIh9POrXoo2fGaYdDc5aOHZWreRp+SfBAZMcu/haTgNk17
-	 bdcothHVSAugKMPIobxwchl0PUey6XI2/Dx2JnVHfBXnKPGVGoSq5mWlnHwuHVhOmy0o3
-	 MhS+8iUAakDZ+JVO1a1WLukdFpfT3yNx7xCfwlPcW2Rzz6jdSJ0fZGy1R/AWy70G++k8q
-	 jDBhjm9NB2gd+A8mX8QjScHE0fAcSZN35nK1TqMemoGcZlPDIjDp9bu71BmBPTtetjg==
+	b=GdFZS73UtrUW9s1xodkSqUI0/sgU7MIhh5BhHPTrA8XO+HhL6D/vylCuiOX919wErr70
+	 tkbuN/RcZEEj5xaB+NYEcP6QZznflfHriyYGtFmroMBGhA8oARI5EJN9e7/JkxoGQtXMh
+	 6eolfrLSaH0JXxRqLQGgCRjIWmBJ4FD08CLJMy9MZaTeLBPoLO0B8gwy4euNdaQ4ctdsM
+	 dR4Q9vu/f5rTNbiJJ/6fW8/iQedrrpXonHV5LQj4vOE6bljvIMekaxnxL6/PC2xr4yFdW
+	 RAvt5q6VcQXVTWDCZa1EJqDMZao4prVcklcm9VBbGJMkBhI9hKyIE0Jzfk7/zIPX14Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796732959;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=4eB3or8b46SSDSVqpM6l5RptBzzQkNvXoTGq2UT47Mk=;
-	b=gtjFjUz69/htt5YwgamjfV4WYDr/DasFmFlNGs4vWfIAhbUSmgQYy7z7PoYYackiRVdG
-	 835JbVp9ix6I9/376tFuaLhBaW3Qt3vCpsuxOm+rPwFax3tdqMxoUwedS4HJ8xVG5b8Hx
-	 DP8T0T7bV9U03V2dfn5G2O2fWy4L87aguvaz51t3rZBwMrf9SgzB4ivfREdkJxOWs3udi
-	 tM7BusLkX+NqbcdfhyTpHz4C3uApHFTQhDBkMDSUN882fMV+0NVzjjXodIGfmn79r29sE
-	 guEu8IFbeOn7aWk1DnSVn7m7bERnD/oPfHH6ws482fHCs6hTAhjCaKf5vYpYYsnFacA==
+	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KRv8/f0rQj+Br1allAtd8r/w1kjyFNHZ8Diz2Ws+/WE=;
+	b=PkXxfrnkH+Ly4WGgLFYQ03r/WdcJHvIBzu6M4ResLcHAJYgdJvpGAoUzy/5FUfLXZ2i+
+	 Bqcp2Aa4rOvaQhgZhh3sZ4ArlPnzRUKF1xWi3JCJ0GpdQjFf9hHrHsTdr2+v7tywGFvqP
+	 BVD7gLZ1qMkFNHx3V8M6jTC515caPzD13MrzJlAfwZ54QH6o372iys9CVsmAJFUITtUuI
+	 IgtjNSPTFLKasIS7cfx5gVLfikbxeY1HRxCVnaWL3uquzZMyMeYnYmRJWvFcIPKDVYwoL
+	 xIeDGp/R9BT6IyXf3NIfeVO6upD2LgqwzOCI9b1bLHpAADVZjH+sJxHaaGdMJacm+ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cxW0bNFl;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=none header.from=deq.rocks;
+	spf=none smtp.mailfrom=deq.rocks;
+	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=pblg8TvP;
+	arc=none smtp.remote-ip=91.216.248.212
+Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DD0606A68D;
-	Tue,  8 Dec 2026 12:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6DD0606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53751606A339;
+	Tue,  8 Dec 2026 12:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53751606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cxW0bNFl
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702a07a31;
-	Tue, 8 Dec 2026 20:29:13 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=pblg8TvP
+From: Andre Eikmeyer <dev@deq.rocks>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
+	s=securedbylima-20251205; t=1796732950;
+	bh=QPr7TqhYcOp8AsCsqDQY0XjoKEYpsTXsHI24YIfIecs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=pblg8TvPEzJFSEp9S+uput7CDzvScTQS3hcmPctJ+v64ZGKOwVfmsoUGFLBkogXPG
+	 nEV56y64FLUrhwjrMaLgsTI2PEkU+mOTMhJvNzpYYdE12IYPaxWCcuRQ3JnoUULi8L
+	 87sGrPn8a4WnzxdOn/LUlmIpi9XlcbN7fvPwBOSFMPa8J4iLYz3jSduvZS8Lt2KXHy
+	 /1WV3TZnJuN1KTxxy85F0HuPXM6fDTT1+zl+/64vsu7iJuUSYZ9LXm7FMc5w2m7FV0
+	 +UHzU1/GgZf7us+jTiMyjb0KuVJa/c21G8/qfAY2a26sfJmxPVJYQiCLERZM/Zwi8f
+	 NLDkwPrzFdJCg==
+To: arend.vanspriel@broadcom.com
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	Sasha Finkelstein <k@chaosmail.tech>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Andre Eikmeyer <dev@deq.rocks>,
+	Yossef Osman <Yossef.Osman@proton.me>
+Subject: [PATCH wireless-next v4 4/6] wifi: brcmfmac: add the AWDL data path
+Date: Tue,  8 Dec 2026 13:29:00 +0100
+Message-ID: <20261208122902.176043-5-dev@deq.rocks>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208122902.176043-1-dev@deq.rocks>
+References: <20261208122902.176043-1-dev@deq.rocks>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,125 +69,231 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: mediatek: jpeg: set drvdata before
- video_register_device()
-Message-Id: <EDB16F7B-DEBB-4AD1-B960-F93E369B4388@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:29:03 +0800
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Bin Liu <bin.liu@mediatek.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa255a1256003a1kunm75e8e7f7164c6c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZH01JVk0fSR9ISUhKTEpOQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=cxW0bNFlUVTKrHk9iUlPMcI5PzJPz7nYTBUOBZq2drc2zquDnUGGvDPO77W9701COoU8NxZAHGZ3WDUIzWE8qFfgUkabrh+sthrHIunsylfSKq46zpEszYv9m+koK5uBVG3w2tw7ovC+hc671JbmNBQ2gst1bWzj7Jrt3RWflnQ=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=4eB3or8b46SSDSVqpM6l5RptBzzQkNvXoTGq2UT47Mk=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-mtk_jpeg_probe() registers the video device before it stores the driver
-data: video_register_device() is at
-drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c:1374 and
-video_set_drvdata() at :1380 (master 292ac9b693fa).
+The firmware passes AWDL data frames as 802.3 frames. An LLC/SNAP
+header with the Apple OUI (aa aa 03 00 17 f2 08 00) is followed by the
+AWDL data header 03 04, a 16 bit sequence number, two reserved bytes
+and the ethertype.
 
-Once video_register_device() has returned, the new /dev/videoN node can
-be opened and mtk_jpeg_open() runs with video_drvdata(file) still NULL
-(:1149).  It allocates the per-open context (:1154) and then calls
-mutex_lock_interruptible(&jpeg->lock) (:1158); struct mutex lock is the
-first member of struct mtk_jpeg_dev
-(drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h:217), so with jpeg
-NULL the mutex pointer itself is NULL and __mutex_lock() faults while
-reading the mutex.
+Let the AWDL network device send and receive plain Ethernet frames.
+brcmf_netdev_start_xmit() adds the headers and brcmf_netif_rx() removes
+them, so both count Ethernet frames. The addresses of received frames
+are moved so that they form an Ethernet header with the ethertype
+again, which keeps packet taps consistent.
 
-Trace from a v7.3 KASAN test kernel with an unmodified mtk_jpeg module
-built from the same source.  The open() came from a second CPU while the
-probe thread was held for 3 s right after __video_register_device() by a
-kretprobe test module:
-
- BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
- Read of size 8 at addr 0000000000000058 by task cat/92
- CPU: 1 UID: 0 PID: 92 Comm: cat Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  __mutex_lock+0x109/0x1500
-  mtk_jpeg_open+0x78/0x5e0 [mtk_jpeg]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000058
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-0x58 is where the lock->magic !=3D lock check in __mutex_lock() reads =
-the
-mutex (kernel/locking/mutex.c:625 of the test kernel).  Without the
-mutex debug options that check compiles out and the same call faults on
-the first read of the mutex, lock->owner at offset 0 in the trylock path
-(:111); either way the opening task is killed by the Oops.
-
-Store the driver data before the video device is registered, so that an
-open() always finds a set up mtk_jpeg_dev.  video_set_drvdata() only
-needs jpeg and jpeg->vdev, both set up earlier in the probe, so moving
-it above video_register_device() changes nothing else.  If the
-registration fails, the error path at
-drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c:1390 releases the
-vdev together with the driver data, so no additional teardown is needed.
-
-Fixes: b2f0d2724ba4 ("[media] vcodec: mediatek: Add Mediatek JPEG =
-Decoder Driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Tested-by: Yossef Osman <Yossef.Osman@proton.me>
+Tested-by: Aditya Garg <aditya.garg@linux.dev>
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
 ---
- drivers/media/platform/mediate...g/mtk_jpeg_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../broadcom/brcm80211/brcmfmac/awdl.c        | 87 +++++++++++++++++++
+ .../broadcom/brcm80211/brcmfmac/awdl.h        |  9 ++
+ .../broadcom/brcm80211/brcmfmac/core.c        | 17 ++++
+ 3 files changed, 113 insertions(+)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-mtk_jpeg module built from an unmodified v7.3 source: an open() of
-/dev/video0 from a second CPU while the probe thread was held for 3 s
-right after __video_register_device() by a kretprobe test module
-produced the report above in 3/3 runs.  With this patch applied the same
-test gave no KASAN report or Oops in 1/1 run, and the device registered
-normally once the probe continued.  checkpatch --strict is clean.  The
-probe order is the same on master 292ac9b693fa, where the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c =
-b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-index d147ec483081..b37ade38e66a 100644
---- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-+++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-@@ -1371,13 +1371,14 @@ static int mtk_jpeg_probe(struct platform_device
- 	jpeg->vdev->device_caps =3D V4L2_CAP_STREAMING |
- 				  V4L2_CAP_VIDEO_M2M_MPLANE;
-=20
-+	video_set_drvdata(jpeg->vdev, jpeg);
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
+index 7a2e000977e..148cd197486 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
+@@ -8,11 +8,25 @@
+  * an interface of type AWDL with interface_create and configures it through
+  * the awdl_* iovars. The AWDL interface has a network device but no cfg80211
+  * vif. Its interface events are handled here and not by cfg80211.
++ *
++ * The firmware passes AWDL data frames as 802.3 frames with an LLC/SNAP
++ * header with the Apple OUI and an AWDL data header:
++ *
++ *   aa aa 03 00 17 f2 08 00   LLC/SNAP, OUI 00:17:f2, protocol 0x0800
++ *   03 04                     AWDL data header
++ *   seq (le16) 00 00          sequence number, reserved
++ *   ethertype (be16)
++ *
++ * The network device of the AWDL interface sends and receives plain
++ * Ethernet frames. The header is added before frames are sent and removed
++ * from received frames.
+  */
+ 
+ #include <linux/etherdevice.h>
+ #include <linux/netdevice.h>
+ #include <linux/rtnetlink.h>
++#include <linux/skbuff.h>
++#include <linux/unaligned.h>
+ 
+ #include "core.h"
+ #include "debug.h"
+@@ -26,6 +40,14 @@
+ #define BRCMF_AWDL_IFIDX		2
+ #define BRCMF_AWDL_IF_TIMEOUT		msecs_to_jiffies(2000)
+ 
++/* LLC/SNAP with the Apple OUI and the start of the AWDL data header */
++static const u8 brcmf_awdl_llc[10] = {
++	0xaa, 0xaa, 0x03, 0x00, 0x17, 0xf2, 0x08, 0x00, 0x03, 0x04,
++};
 +
- 	ret =3D video_register_device(jpeg->vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret) {
- 		v4l2_err(&jpeg->v4l2_dev, "Failed to register video =
-device\n");
- 		goto err_vfd_jpeg_register;
++#define BRCMF_AWDL_SEQ_OFF		10
++#define BRCMF_AWDL_ETHERTYPE_OFF	14
++
+ /* The BSSID of all AWDL frames */
+ static const u8 brcmf_awdl_bssid[ETH_ALEN] = {
+ 	0x00, 0x25, 0x00, 0xff, 0x94, 0x73,
+@@ -284,6 +306,71 @@ int brcmf_awdl_del(struct brcmf_pub *drvr)
+ 	return err;
+ }
+ 
++/**
++ * brcmf_awdl_encap() - add the AWDL data header to a frame to be sent.
++ *
++ * @ifp: the AWDL interface.
++ * @skb: Ethernet frame, an 802.3 frame on return.
++ *
++ * Called in the transmit path of the AWDL network device, which serializes
++ * it.
++ *
++ * Return: 0 or a negative error code, the caller frees @skb on error.
++ */
++int brcmf_awdl_encap(struct brcmf_if *ifp, struct sk_buff *skb)
++{
++	struct brcmf_awdl *awdl = &ifp->drvr->awdl;
++	__be16 proto;
++	u8 *hdr;
++
++	if (skb->len < ETH_HLEN || skb_cow_head(skb, BRCMF_AWDL_HDR_LEN))
++		return -EINVAL;
++
++	proto = eth_hdr(skb)->h_proto;
++	hdr = skb_push(skb, BRCMF_AWDL_HDR_LEN);
++	memmove(hdr, hdr + BRCMF_AWDL_HDR_LEN, 2 * ETH_ALEN);
++	put_unaligned_be16(skb->len - ETH_HLEN, hdr + 2 * ETH_ALEN);
++	hdr += ETH_HLEN;
++	memcpy(hdr, brcmf_awdl_llc, sizeof(brcmf_awdl_llc));
++	put_unaligned_le16(awdl->tx_seq++, hdr + BRCMF_AWDL_SEQ_OFF);
++	put_unaligned_le16(0, hdr + BRCMF_AWDL_SEQ_OFF + 2);
++	put_unaligned(proto, (__be16 *)(hdr + BRCMF_AWDL_ETHERTYPE_OFF));
++	skb_reset_mac_header(skb);
++	return 0;
++}
++
++/**
++ * brcmf_awdl_decap() - remove the AWDL data header from a received frame.
++ *
++ * @skb: frame after eth_type_trans(), an Ethernet frame on return.
++ *
++ * The addresses are moved behind the AWDL data header, where they form an
++ * Ethernet header with the ethertype of the AWDL data header.
++ *
++ * Return: 0 or a negative error code for frames that are not AWDL data
++ * frames.
++ */
++int brcmf_awdl_decap(struct sk_buff *skb)
++{
++	__be16 proto;
++	u8 *eth;
++
++	if (skb->protocol != htons(ETH_P_802_2) ||
++	    !pskb_may_pull(skb, BRCMF_AWDL_HDR_LEN) ||
++	    memcmp(skb->data, brcmf_awdl_llc, sizeof(brcmf_awdl_llc)) ||
++	    skb_cow_head(skb, 0))
++		return -EINVAL;
++
++	proto = get_unaligned((__be16 *)(skb->data + BRCMF_AWDL_ETHERTYPE_OFF));
++	eth = skb->data + BRCMF_AWDL_HDR_LEN - ETH_HLEN;
++	memmove(eth, skb_mac_header(skb), 2 * ETH_ALEN);
++	skb_pull_rcsum(skb, BRCMF_AWDL_HDR_LEN);
++	skb_set_mac_header(skb, -ETH_HLEN);
++	skb_reset_network_header(skb);
++	skb->protocol = proto;
++	return 0;
++}
++
+ /* Called before the interfaces of the device are removed */
+ void brcmf_awdl_detach(struct brcmf_pub *drvr)
+ {
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
+index cf29b4f90f9..08e996f179e 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
+@@ -13,6 +13,8 @@
+ 
+ struct brcmf_pub;
+ struct brcmf_if;
++struct net_device;
++struct sk_buff;
+ 
+ /**
+  * struct brcmf_awdl - AWDL interface of a device.
+@@ -30,6 +32,7 @@ struct brcmf_if;
+  * @removing: interface_remove was sent, its interface event is awaited.
+  * @detached: the device goes away, no new AWDL interface is created.
+  * @ifp: the AWDL interface, NULL when there is none.
++ * @tx_seq: sequence number of the next data frame sent.
+  */
+ struct brcmf_awdl {
+ 	spinlock_t lock; /* AWDL state against the event worker */
+@@ -41,8 +44,12 @@ struct brcmf_awdl {
+ 	bool removing;
+ 	bool detached;
+ 	struct brcmf_if *ifp;
++	u16 tx_seq;
+ };
+ 
++/* Length of the LLC/SNAP and AWDL data header of AWDL data frames */
++#define BRCMF_AWDL_HDR_LEN		16
++
+ void brcmf_awdl_attach(struct brcmf_pub *drvr);
+ void brcmf_awdl_detach(struct brcmf_pub *drvr);
+ int brcmf_awdl_add(struct brcmf_pub *drvr, const u8 *mac,
+@@ -50,5 +57,7 @@ int brcmf_awdl_add(struct brcmf_pub *drvr, const u8 *mac,
+ int brcmf_awdl_del(struct brcmf_pub *drvr);
+ bool brcmf_awdl_if_added(struct brcmf_pub *drvr, struct brcmf_if *ifp);
+ bool brcmf_awdl_if_removed(struct brcmf_pub *drvr, struct brcmf_if *ifp);
++int brcmf_awdl_encap(struct brcmf_if *ifp, struct sk_buff *skb);
++int brcmf_awdl_decap(struct sk_buff *skb);
+ 
+ #endif /* BRCMFMAC_AWDL_H */
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
+index 5efaec7fc9a..859f97f8e98 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
+@@ -309,6 +309,15 @@ static netdev_tx_t brcmf_netdev_start_xmit(struct sk_buff *skb,
+ 		goto done;
  	}
-=20
--	video_set_drvdata(jpeg->vdev, jpeg);
- 	v4l2_info(&jpeg->v4l2_dev,
- 		  "%s device registered as /dev/video%d (%d,%d)\n",
- 		  jpeg->variant->dev_name, jpeg->vdev->num,
+ 
++	/* tx_bytes counts the Ethernet frame, the AWDL header is added here */
++	if (ifp->awdl) {
++		ret = brcmf_awdl_encap(ifp, skb);
++		if (ret) {
++			dev_kfree_skb(skb);
++			goto done;
++		}
++	}
++
+ 	/* Some recent Broadcom's firmwares disassociate STA when they receive
+ 	 * an 802.11f ADD frame. This behavior can lead to a local DoS security
+ 	 * issue. Attacker may trigger disassociation of any STA by sending a
+@@ -422,6 +431,12 @@ void brcmf_netif_rx(struct brcmf_if *ifp, struct sk_buff *skb)
+ 		return;
+ 	}
+ 
++	if (ifp->awdl && brcmf_awdl_decap(skb)) {
++		ifp->ndev->stats.rx_dropped++;
++		brcmu_pkt_buf_free_skb(skb);
++		return;
++	}
++
+ 	ifp->ndev->stats.rx_bytes += skb->len;
+ 	ifp->ndev->stats.rx_packets++;
+ 
+@@ -693,6 +708,8 @@ int brcmf_net_attach(struct brcmf_if *ifp, bool locked)
+ 		ndev->netdev_ops = &brcmf_netdev_ops_pri;
+ 
+ 	ndev->needed_headroom += drvr->hdrlen;
++	if (ifp->awdl)
++		ndev->needed_headroom += BRCMF_AWDL_HDR_LEN;
+ 	ndev->ethtool_ops = &brcmf_ethtool_ops;
+ 
+ 	/* set the mac address & netns */
+-- 
+2.56.1
 
