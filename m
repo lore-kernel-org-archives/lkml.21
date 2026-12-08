@@ -1,49 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741603;
-	b=V/J+tOiNewP/LCttCPbMBAZNiFcTMGutmnJnX+uGA6YEVnmOqWJlkgEVjBH07wWfvT9F
-	 Q4LV/cyJlMzDQ8+eOYeFUnyvkZcJRFVv/E65mVOK5ZOb2iIMx8BbY3e9tJob+oVA04SFr
-	 T1wVfvax/Q0lGkCkaFk33vjZRrEC8B02V2k7d5AmvgNJA51ZbQN2j+DKeaotRy6X3fy8B
-	 JpxszoG7qTyCIAxEdQH6uj0/LE+w4k85MIPzELaf1ZG1J9d8uTCgFpH9Debk6qDGclW6L
-	 QUZvU3hY0fD6gMvaieBCMBK65xymLUzRynQpeKEBZR1XBD5rq/xcMzqF3t09sWsz2PQ==
+	t=1796741607;
+	b=qbSUrlL4iaoJ9v0s9MxXQKQlU4wAtIKfInMheBoYS6k/FpZ1a5Ofw0x0/ILDmlyRp1O0
+	 6aiFfdpy3YEoNIpzZggqI/qj8+VXVhAr93/xKLS4RQFL/l0VXqUMU9fzKX5/FRuYxaFGc
+	 iP6Nh4aTxcO4LIbsvqQeNob0BZzbX5npHlXTxn/XeqKPi4z9kb2ZptbUoQxa+8TQ5s6pl
+	 QUzNGT1XvwDMP83s+/YIRNYKYGaSY822OhaAKJ5UksZZ80R86hmZCgUXTLOa2wwro+BQ9
+	 0NCnzsHFqUTc1oYOlIQjhE6QdokZySf/UIpRjkvOxweCVKpPUvEXfOFBlVxmbTJCs/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741603;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2U1ohA0sZnRD5U5GrBZ4rMdV7lrjT3tl0D7Q+Ke0FCU=;
-	b=QS90zK4ByHn0LY8q5aJbDi4DVFbKWGYvvPG+nOW0uVnNC5Et4b5taBiGiK4tWYgZFCis
-	 6SeT0oI9ZrLLgGzYJpbyuc6bDWi1zWyooTFigYOv+tboaYy2/TaNIPj5GOQmSBYqD1X/P
-	 ZDpjQo20AVeemaKwgyUo1aIxexcQnIPIO27Ko+GhNHLwfuzU9km/OB3TY7DlnMknKWxb7
-	 SY7dQ4c7Ir1Q1cCFTRikyAPGPgNiaEPj169/ziOUMwH0Y0vSYHZyZLVVTfc5Zhc+X6Tfe
-	 HWzcQ+3VYYvJJ1CTNAqUQNcgawD8EFBAU/W3ZLBUO4Z9BE5itThgI7C7CC7cl9SQ/VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741607;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
+	b=jJcwTO6n65eJHIysd/LnmMMpJ51nACy48ZW89LS+3p8XtynhAxrL92ySCP/47rmm9TRC
+	 RlSbOVctC+4ev8An8ZP/XXMaE2OduHjFOj1aldadA6LfrRooDbYZ7qSMu1aPd5Az27TLe
+	 o8Mo57h+17Omo0aTm9Vaeux5IazJ9rvQGj3wOS1mzgwUqTgvtSPUfrjYoVHBpLI0UkQ8g
+	 CKco7rplLwT1MV93356NZ2LdjcKbS2HS/3bo7CVMQLtLEQLrejG1LLvBjlFIJVYSUdar/
+	 c5NW4F4B8ZrwMJCdhhcTyxOQibiPNPRFTEL2tPKQpZ5pmvuiageX85dh5eActmXbpxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuedUQV6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JkAfDzMa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="MgJZlV/q";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2213D606A31D;
-	Tue,  8 Dec 2026 14:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C67B606A334;
+	Tue,  8 Dec 2026 14:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C67B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuedUQV6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4122F1F0092B;
-	Tue,  8 Dec 2026 14:53:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741602;
-	bh=2U1ohA0sZnRD5U5GrBZ4rMdV7lrjT3tl0D7Q+Ke0FCU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=iuedUQV6w9fV6h7iIfCRhN1yNKmqs2HtyFfs/akUhRJmI2OR0Bueb5JMfEX1f25WV
-	 3GBwHG9MXycIxcYulvROLKcxZOfmN+gpUPRdQ5KmhkFYv4iHQmjyxicSYkv0yaHwxM
-	 TbZjoDlUTcDhmojh6gGaR/xaGYvdOm6vaTEt/Xsx6/xMqGbIF+retsixL/HD7onnzW
-	 +fNtIJgpgN8HJtkCrezerZZS2CpYgaYXFvmknko3D1wyMMVy2zjnRFAmr12kNpCH32
-	 bk/4TUTM9REKkDu2iBQeHcYReGMplTb2a0tgIQijcX6nk/lPjtccXYQx6gh+vEWbki
-	 IQWHy3QcK5UQw==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:04 +0100
-Subject: [PATCH v3 12/33] fs/proc/task_mmu: don't clear VM_SOFTDIRTY on
- hugetlb VMAs
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JkAfDzMa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MgJZlV/q
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796741605;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
+	b=JkAfDzMau039BJNEvIFZK1TKuvYZAR+fDLr1nlQIp5RijDk1Hcpgrkozk6jbWcUvMtnGht
+	st6dIElHkiZA3wjqeO3pamHAxTuD6PhaO7oetAk0JN0/82b9bEjvYu8ZMqIBomq3DFhU7s
+	txcgKjUCMnNfnEiDZc+MN/2qSHS1tuCyCnznf0h8PSg7K28fNZQict4kzbd844OP8LX22p
+	4ScuBwV4/Z0/990n0d8KIAXSyIjwfr5N0qpGO2Cwevsqnbn9Vk1k5f9t+5IUUuwKhaZd6u
+	sGFGb6NgDvJudJbZm0IJzx3Kt6idWikhwGpmKfXqO6fz4dh0bI1Ugj8iNbHOAA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796741605;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
+	b=MgJZlV/quSCbTo5e8esTZujGW3WUu+m1nk4Ks33tpaO3W+yBrJLYMoOz0U36MeWnsEevz0
+	v7AxUj5i8UlNJVAQ==
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Alexander Shishkin
+ <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian
+ Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
+ David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Andrew Morton
+ <akpm@linux-foundation.org>, linux-mm@kvack.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Balbir Singh
+ <balbirs@nvidia.com>, Justinien Bouron <jbouron@amazon.com>
+Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
+In-Reply-To: <20261207110400.1032794d@gandalf.local.home>
+References: <cover.1796634200.git.namcao@linutronix.de>
+ <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
+ <20261207110400.1032794d@gandalf.local.home>
+Date: Tue, 08 Dec 2026 15:53:23 +0100
+Message-ID: <87o6avj02k.fsf@yellow.woof>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,115 +86,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-12-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2000; i=david@kernel.org;
- h=from:subject:message-id; bh=Lba8S/7c4V7uwlF+nHqzrj+LAO8DEBm4Gxb903aguQs=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCXcgttCHBeWqG0saH7y6tea+x/j9h/z9Y0KuNE/9
- dyuzd+udZSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRJzYMf2WWROy8mnPAUCra
- kP9jyZ9AUW2ex+Ut2XEbhOcxH096cZ6R4VTGk/wF/R9vxsf6GBwJa+zfnmbJyNkpOm8Bm1V8e3k
- FLwA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Type: text/plain
 
-hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
-("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
-vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
-clear_refs never clears the soft-dirty bits of hugetlb entries.
+Steven Rostedt <rostedt@goodmis.org> writes:
+> BTW, there's been sever requests to me about timing the costs of page
+> faults. I currently do it with hacks with kprobes and function tracing but
+> it would be really useful if we could have a page fault entry and exit
+> tracepoint for timing purposes.
 
-However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
-CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
-without VM_WRITE can then loop in __get_user_pages() until the task is
-killed, with the mmap_lock held for reading:
+I think the best places for those tracepoints would be
+kernel/entry/common.c so that we can avoid the work for every single
+archs. We can create irqentry_exception_[enter|exit]() which would be
+wrappers around irqentry_[enter|exit]() with the tracepoints.
 
-    __get_user_pages()
-    retry:
-      follow_page_mask()
-        follow_huge_pmd()
-          can_follow_write_pmd()
-            pmd_needs_soft_dirty_wp() is true
-          returns NULL
-      faultin_page()
-        hugetlb_wp()
-          set_huge_ptep_maybe_writable()
-            no VM_WRITE: the entry stays as it is
-        returns 0
-      goto retry
+That would be more involved, I don't think I want to include that in
+this series.
 
-Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
-treat hugetlb pages as soft-dirty.
-
-This has low urgency, as the loop can be killed.
-
-Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- fs/proc/task_mmu.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index d2a524c6ad4b9..de8eded04e32a 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1802,6 +1802,9 @@ static ssize_t clear_refs_write(struct file *file, const char __user *buf,
- 
- 		if (type == CLEAR_REFS_SOFT_DIRTY) {
- 			for_each_vma(vmi, vma) {
-+				/* hugetlb does not support soft-dirty tracking. */
-+				if (vma_is_hugetlb(vma))
-+					continue;
- 				if (!(vma->vm_flags & VM_SOFTDIRTY))
- 					continue;
- 				vm_flags_clear(vma, VM_SOFTDIRTY);
-
--- 
-2.56.1
-
+Nam
