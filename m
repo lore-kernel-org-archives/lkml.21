@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744899;
-	b=mBsCbzvCowogKwLxHMYzNa5uK35SmF8ANR2o/6drzKQUskxBaF3tJqBnb4qU+yrAm6j1
-	 9DDjRtlKpG4SByZEXtLi5tuUtPRurFsK91oyxAli6Yqk5UZwR4IYYSWOXdMOU/BhTXzfu
-	 5OXaNzsk7ayDmyp/rQoDae6+WiUOSXNB8q1ZABHs52M5w1b2Ni19LzzsVzTUnJlIJS0TN
-	 BR4rNL4nH7c53WQHXjWGWN7TpO4nM6hdolHqiyh5nC1RTgAm+q3YxuFETflU4Tkr3+W8E
-	 N4e/NIw5WDn9ySrp+nrOPVhPmQiduIPw4xXdhT+a9SfLLeMfhLETcqrhNrzfhtr+sPQ==
+	t=1796744936;
+	b=Uu4AyNKD3J1mpP1QoC7dMBa3ittDQuIzlQOPjdIQ3bWIaMcrWCZJOFZ+oPyemqONwtZs
+	 JvjpMkcgtm8Yt4HcRHT+occPH7wPlTGfu1s6y/KUVODs2SMYsyhcfDjTEcsUqMnZ6QZGz
+	 N6Z9nvBKTJzhMKhrlMHMs+vXBG2fXxhVnOoMV3MPCEMdN1aR3/f/5R/2RS2mwepkob4vh
+	 t1qiovJi08Coqy652h9YM6j9WaxThYu9Efuekm4w0Og6cqnX2WjfKlkpNvTbQPjX1dEwp
+	 cwiQ+whAkwTh6bk00WMu3ZcFqDAhYhuHlRj91bv5w7ztgEYh6cnkmR+maGh4qCCXSZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744899;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=WdRhqtm6uEs9DBjjC7IujVamhWrsjvmbyM1f0bw5pz0=;
-	b=LgSTGYGeRdB1IiENseb6nsWn41fYPMUiomN9ZhySxvYP5+sgaM7Bvto6B1Z75bNtUARm
-	 AkDND4H1N+NFTL1Vm5/erfzNhlyvcwZdexSBTlPUY4qOs9xDfQpzypteb2EFKmAvKd6NY
-	 k9CuEA8kACELOilTs6bx8dyKMe/4hxV+AOqSW9xbWZyajOHgz7/ltwRLa8LqI5o61nFPI
-	 cxX2hWlEj7N1Y7u7A5Bg34KOxGt8PYOxRZyP3KyFmBGE4qwbt35De6EKobNG0sMq3lA/V
-	 e08YngqbWC2okol1CHoh/xezldbNMugP45TE2DcEcxeGlLclg9937Qq7sfcgVsMQs5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744936;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+sqhGmj5MNN9Tcjz84QIE6whQSuZzlC5aLdRVDI+g7Q=;
+	b=haREs6dXoHSAjnWaUNFAC8BquHOAl53GmvmBwYoNau4CbBjlFi3rlKC6+JJKhC5PdM4L
+	 IkuFCKeXjoVsF9utVKoTvke82Cde1pnlTogGLS9P3yfYEs/9DQ08ymM23flVg6jY6VyOB
+	 crjycIvtrPldE6Bj8eyu1UliAYJZ4em9Mx/rMYINnyP9ziUGgduTl6S4bxBg++J0bH7nu
+	 i9EkmkN7Lx8dz2q6BAKBXpgJjQytAW1XHbqSmF3ffTOkSTSsKNxc2UAOmucNGJogNXYqO
+	 ThDnQUpwBgbucoCMVZayb91+PAHLg0wu8CYQ37KKxiOSNH0DO4ePGtxKcmGjEUFa3xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kZ4IF4XT;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lswAbPHD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D44606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:48:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07D44606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE01A606A31D;
+	Tue,  8 Dec 2026 15:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kZ4IF4XT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796744899; x=1828280899;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=D2tJaPCH15UjZRS76iSQ0ujGAygq5d3Ac6dmaBmh+WY=;
-  b=kZ4IF4XTNWB4sAeAJR6Ptcvikq8hEYwx2B/C2Cq1nGScGKTFZdBrmWVq
-   j1RcXnv1yJ67mgjg6B1S6XuNh4nGP/1ND07RP7z9m5YBX0DiNr4hP2Gs9
-   2ts4x1zAbeqc6iKsQJy264h1cX+KHZJpmdWgIH1aqHvfEwm4fC5rFJmhe
-   TdP+6d3oh1DyAO+i49HzzLpastiz4mnJQH07XPXd6/T+Xa9mg0hQlEoLp
-   /DX+sjU1Ry0nDf8LfZSDVVi0vLn+fJfI7JtdgrEJWfdr5iYZjCDWelC6S
-   MRZksZvIxb17H6ozO1LcJpV/tKb3iP8Mfsl9fyXLLDUzuEGIfuJ2Df2zq
-   A==;
-X-CSE-ConnectionGUID: mMdshHpKSS+RgZF+bmZTCg==
-X-CSE-MsgGUID: aHbVaRBwSi+NXYCwSOPVwg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="65773"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="65773"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:48:19 -0800
-X-CSE-ConnectionGUID: JR0HDJAcRWy3kllyDywmzg==
-X-CSE-MsgGUID: yg2Rj0niSNy89J4at3Gqjw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15019438"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:48:16 -0800
-Date: Tue, 8 Dec 2026 17:48:13 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] devres: update node debug info on in-place
- devm_krealloc()
-Message-ID: <axgmvbYslb72sFLL@ashevche-desk.local>
-References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
- <axFVq1Fy8RH4T9wt@ashevche-desk.local>
- <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
- <axKEOJQmHug5dS3I@ashevche-desk.local>
- <axKHziVVY2-pWpoH@hovoldconsulting.com>
- <axKfToclbs9z5hb7@ashevche-desk.local>
- <axKhbvNS0lyuM6oN@ashevche-desk.local>
- <axK3MOd2_xpJeyMt@hovoldconsulting.com>
- <4fsileyl3ifnkqyqjnuiegreqsrnizuz6ysbocv3jpved73jnp@twp2fdbkj3g4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lswAbPHD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB8D71F0092B;
+	Tue,  8 Dec 2026 15:48:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744936;
+	bh=+sqhGmj5MNN9Tcjz84QIE6whQSuZzlC5aLdRVDI+g7Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lswAbPHDv7oI16ukw2oivnQwx+p9Kz+I4+AlnhH1g7/OjqIVkKqTZk8ZiVj64dHcV
+	 yp4SBgE5WsCiYXk+Gspxu/cdB5aKjvAqCJuDHJkd4F6CPaJLczsOEc/tPz33u0jjfB
+	 0rzsG87PY2NLyn9KlGTiJatdF4srx7X/ZLvPmq8pSpaxjzPnsUDiro2rFcn0x3lqV7
+	 y/Yu1CLNItFv08h5tf350bqPNWx6nEnGTpsuYzr56/EFK258TWq2ZNwb6jf+lFxbtT
+	 qmAc4odK67mixHkfLslJsxPSabGoQTTp04ra6oc3bjkCLdGJzj8JOGVx0bJSsm3ZIf
+	 LScLe1JQTpmdA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Jiri Olsa <jolsa@kernel.org>
+Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, x86@kernel.org, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>, Alan Maguire <almagui@kernel.org>
+Subject: Re: [PATCH RFC bpf-next 02/31] kprobes: Make the kprobe hash table size configurable
+Date: Wed, 09 Dec 2026 00:48:52 +0900
+Message-ID: <undine-1796744932297589968-5d6707a40a1e2405@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261202123035.10335-3-jolsa@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org> <20261202123035.10335-3-jolsa@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,61 +58,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4fsileyl3ifnkqyqjnuiegreqsrnizuz6ysbocv3jpved73jnp@twp2fdbkj3g4>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 04:09:38PM +0100, Bartosz Golaszewski wrote:
-> On Fri, Dec 04, 2026 at 01:50:56PM +0100, Johan Hovold wrote:
-> > On Fri, Dec 04, 2026 at 01:18:06PM +0200, Andy Shevchenko wrote:
-> > > On Fri, Dec 04, 2026 at 01:09:07PM +0200, Andy Shevchenko wrote:
-> > > > On Fri, Dec 04, 2026 at 10:28:46AM +0100, Johan Hovold wrote:
-> > > > > On Fri, Dec 04, 2026 at 11:13:28AM +0200, Andy Shevchenko wrote:
+On Wed,  2 Dec 2026 13:30:06 +0100, Jiri Olsa <jolsa@kernel.org> wrote:
+> The kprobe hash table has 64 buckets, so with 20000 probes registered
+> each get_kprobe() call walks a chain of more than 300 entries on
+> average.
+>
+> On x86 the registration path calls get_kprobe() for each byte or
+> decoded instruction it has to check around the new probe, and most of
+> these lookups miss and walk the whole chain. It is also called on
+> every probe hit.
+>
+> This matters for attaching to inlined functions, where a few functions
+> specified by name can end up with thousands of kprobes.
+>
+> Add CONFIG_KPROBE_HASH_BITS with range 6-16. The default stays at 6
+> and is raised to 10 (1024 buckets, 8KB on 64-bit) with
+> CONFIG_DEBUG_INFO_BTF_INLINE.
+>
+> Time to register the probes with the kprobe_many_example sample
+> module [1] in a KVM guest, mean of 5 runs:
+>
+>   bits   buckets   table memory   20000 probes   50000 probes
+>      6        64          512 B         4.71 s        29.99 s
+>      8       256           2 KB         2.05 s         9.90 s
+>     10      1024           8 KB         1.39 s         4.63 s
+>     12      4096          32 KB         1.30 s         3.64 s
+>     14     16384         128 KB         1.28 s         3.41 s
+>     16     65536         512 KB         1.28 s         3.38 s
+>
+> With 10 bits the registration is 3.4 times faster for 20000 probes
+> and 6.5 times faster for 50000 probes. Bigger tables help only
+> with very high numbers of probes.
+>
+> [1] https://lore.kernel.org/bpf/20261109195827.1091410-1-jolsa@kernel.org/
+> Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 
-...
+This patch looks good to me from kprobes viewpoint.
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-> > > > > > Doesn't matter. We should not lie to the users of the traces. If size was not
-> > > > > > shrunk, it is not changed based on what the caller of krealloc() asked for.
-> > > > > > If you want to add that to the trace, it should be an additional field or
-> > > > > > so, not the lie. OTOH you can introduce memory shrinking support to krealloc()
-> > > > > > but I have no idea what will be a perception of any of these approaches.
-> > > > > 
-> > > > > I believe krealloc() can shrink, unlike devm_krealloc().
-> > > > 
-> > > > Do we have a test case for that? Because as I read the __do_krealloc()
-> > > > I see that *sometimes* (if some conditions happen)it might allocate a new
-> > > > buffer with a smaller size.  kasan_krealloc() in all three cases returns
-> > > > the same address back without any reallocation done.
-> > > > 
-> > > > Where am I wrong?
-> > > 
-> > > So, for krealloc() required alignment is hard coded to 1, so the only way to
-> > > shrink is to use __GFP_THISNODE, but node is also hardcoded to NUMA_NO_NODE,
-> > > so no, there is no way to shrink memory with krealloc().
-> > > 
-> > > Please, correct me, if I'm wrong.
-> > 
-> > You're right about reallocation, but it seems devm_krealloc() do fail to
-> > honour __GFP_ZERO when shrinking.
-> 
-> You mean growing? IIUC it should zero memory *beyond* the old requested
-> size when growing?
-> 
+Thanks,
 
-> I can send a fix if that's what you mean.
-
-But that should work. The question is about a corner case AFAIU, id est
-when the new_size is smaller than the old size and we just return the same
-pointer without zeroing the range between new_size and devres full size.
-
-        if (total_new_size <= total_old_size)
-		// here is the problem
-                return ptr;
+> ---
+>  arch/Kconfig     | 17 +++++++++++++++++
+>  kernel/kprobes.c |  2 +-
+>  2 files changed, 18 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/Kconfig b/arch/Kconfig
+> index 1163736de1f9..350144df6863 100644
+> --- a/arch/Kconfig
+> +++ b/arch/Kconfig
+> @@ -141,6 +141,23 @@ config KPROBES
+>  	  for kernel debugging, non-intrusive instrumentation and testing.
+>  	  If in doubt, say "N".
+>  
+> +config KPROBE_HASH_BITS
+> +	int "Kprobe hash table size in bits" if EXPERT
+> +	depends on KPROBES
+> +	range 6 16
+> +	default 10 if DEBUG_INFO_BTF_INLINE
+> +	default 6
+> +	help
+> +	  Size of the kprobe hash table as a power of two. The default
+> +	  of 6 (64 buckets) is enough for a small number of probes.
+> +
+> +	  Attaching to inlined functions can register thousands of
+> +	  kprobes at once, so the default is raised to 10 (1024 buckets,
+> +	  8KB on 64-bit) when the inline site information is available
+> +	  (DEBUG_INFO_BTF_INLINE).
+> +
+> +	  If in doubt, keep the default.
+> +
+>  config JUMP_LABEL
+>  	bool "Optimize very unlikely/likely branches"
+>  	depends on HAVE_ARCH_JUMP_LABEL
+> diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+> index f14f7ff45961..eba446e8ae37 100644
+> --- a/kernel/kprobes.c
+> +++ b/kernel/kprobes.c
+> @@ -50,7 +50,7 @@
+>  #include <asm/errno.h>
+>  #include <linux/uaccess.h>
+>  
+> -#define KPROBE_HASH_BITS 6
+> +#define KPROBE_HASH_BITS CONFIG_KPROBE_HASH_BITS
+>  #define KPROBE_TABLE_SIZE (1 << KPROBE_HASH_BITS)
+>  
+>  #if !defined(CONFIG_OPTPROBES) || !defined(CONFIG_SYSCTL)
+>
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
