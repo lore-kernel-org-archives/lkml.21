@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690982;
-	b=jimbCZ979CPjJe81HFLl7n8FKW/f8ZSJZb3vYJro/G1dgieFW1UNRZ3QAFkmPChnPWqL
-	 80B9YbA8j6LmX1g9nqv5wqvQYtuuqPolUEMQmHEXgQCEsVFjZuP9cMBSvsCY+6TfENnut
-	 raliJbulkH6WuCTxNnNVwbGFJCkSk7tlsolK9jvo+iOdmd71YkRsD3RDeU3c6VpcjMvAF
-	 22hAdsLjPuGfulZcKcNY+8Xa8y2GIfqedFB1diNtFx2tSlIiN9yu/2K+TP8Ftaeuw6r2C
-	 4SJvNqg9nXG7KgGKdurk7shOmTk1xj2URJTnC1T96GDvxvL2wC5Z/fTq5D+ktZKZPyw==
+	t=1796690984;
+	b=UxjiM2RZ1yu9J9tL59wGRNYbC84WfbSxcAS7lkv34m1CMgeoenxlpASvDV0owprNJCmr
+	 vUZr1aal77oNKkHbNwSTVekm6ZNUGBkOseCDsOGh9rMBBQo1Pdv8fCKi29eyJxa5pfjtG
+	 b17k+HSkie8fdK+W9xPRCQWtoOxYO8+9RHguLOSVTdlY9v+o0/uwYQmH4LkZCyvQW5dmE
+	 lmEmz81Qt2nLjm3QigHjRd/kgKkStBv83yQ6pJZj6vYzHAuBrUI88yAAw/hFu1wKcE5Di
+	 L021kpnMuQgujd3taL5gYhc8FtiK9a/rc9ozeKc0/qP4kk3uneT5WvKNlLa+sg9NvEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SAfEa7e40fPA63nvQsk8XZfRMbXdZ5xZVbY2234rs6s=;
-	b=pi61Y3xAe266hexUBu2dGszFDvrm8CgCBM7SqrcuL2hUoPEQlCqYM7QR2Fr2PNX779mS
-	 XPPlzUh6VFahytvA6lzJi6vpOynShE+k/edLgAZD5XXtFK9TnWrg7eCf1fl0o/OeiAk0Q
-	 mWJ6e6KLNXa9lK4lVTOVsWF+rEw9rGUAQfrmxVpFnnMeiW3J3tbHv2F3X31UeqQz9o2mg
-	 Te95urhUS/oJ25WELFTUl8EKHMy091K+3a9g6yWL41x3G2dyoUZyjbYXfYmUQtuW857a3
-	 PILH9+vqT6FREx5rrN8/dwdWe/zD3YJF011A/rCCuew3XxaxpeVBym36om2N/8fpqPg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BYzpEsygNTp6AP/hi06Z2lfFTenY+svhUSyEV2vE+LI=;
+	b=qL8yH/GTGkbEQrI3RKM3ECpxe1kusr046nz3j3aJN/GvbpAcEpby7qUj4nJls9pq23f/
+	 sS1jYpX4UG14AivfFyEsdvjUmD4YarMAEb0U+00upAQk/35oeyg/1eNAhIkz+aiudSkZg
+	 4A9OmFo6GQvbsuOfzZmipV4cgqbPc1j7+wh3sSZNITiUqi+RMWxmzJKM/XkLrwK39Hct7
+	 rifLbg5GBNbcj0bkbsvX1/CdZ5rV0wsfWSVoFX8asGhHJl0gliq7ItpLsXXj7L0TIYPTj
+	 Sj6kgDHT6Dqi/2nQMxImkDDKIDy6DD6ubxK4ITMmesGOyGmAXZWMzq3c0IfxU7XFepw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDUwxLi8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2jhbVrX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00330606A31D;
-	Tue,  8 Dec 2026 00:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9991606A336;
+	Tue,  8 Dec 2026 00:49:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDUwxLi8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842C71F0092B;
-	Tue,  8 Dec 2026 00:49:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2jhbVrX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0801F0092B;
+	Tue,  8 Dec 2026 00:49:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690981;
-	bh=SAfEa7e40fPA63nvQsk8XZfRMbXdZ5xZVbY2234rs6s=;
-	h=From:To:Cc:Subject:Date;
-	b=HDUwxLi8ubsxTtjrOg+55yvlDmSdcgenEsVQWA4zMusZ0VLqBTmrq891sJ+4jCJtI
-	 sldUp3oBc+xf9fe10ztLyj15SMCZI8CMBEZAGZAUqeHTJz9JNLTBxSWOyE+BanwY/i
-	 uM3/TPjNsXSZAAqWQI/9Ip8rtNG6cExATsIoS3ve0cWkw4XwVzpfmOZIWeIw/s3n4N
-	 K/bxTLSq8MTJYlzaoJR6+/6NrgaKXjS+jGu9TaV29bvFJ5kblEMiURz/gInh1b3I1V
-	 R9glYafYSCTFuYnpeoFIgbRnR+cMdD7KJTh23rw3lN1Hq4HGny/U8ouKv7Qi6yk7Hq
-	 FPL75t6o3RgxA==
+	s=k20260515; t=1796690984;
+	bh=BYzpEsygNTp6AP/hi06Z2lfFTenY+svhUSyEV2vE+LI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=C2jhbVrXXA1kA2+zXShWh32FINrmuWUR1ap/K+4UKjmtvQZKudu6IXsMcblIpZgC9
+	 RJbJFo/KazaCspKeJI2FCfrM8tXo4LYtC7nhpVWhlVeaBGu6zweCNTeN1ZLv55rDNs
+	 YkhC5Dp65373PGPhM4UKy8Zmu5LjoMZHgFl5g07bXJGLvMasf4HPJKjQac+AWNUJqQ
+	 RqDZ+y4l1LYJcX2EwvYv9N1XM1uKzgifzafpP+agOoZ4wmSa0XAXIEGyCXRehHqRRL
+	 GqC3czJXCvuj5FHXQZeZRfooUtmPIIboz+VLdv/hMJPPglau4UNelX61OmK/9D/gYa
+	 ZRKOZWc51QVQg==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>,
-	linux-perf-users@vger.kernel.org
+To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
 	Thomas Gleixner <tglx@linutronix.de>,
 	James Clark <james.clark@linaro.org>,
@@ -50,11 +49,15 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	Clark Williams <williams@redhat.com>,
 	linux-kernel@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v4 0/3] perf annotate-data: Cache the per-instruction data type resolution
-Date: Mon,  7 Dec 2026 21:49:33 -0300
-Message-ID: <20261208004936.13628-1-acme@kernel.org>
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	sashiko-bot <sashiko-bot@kernel.org>
+Subject: [PATCH v4 1/3] perf annotate: Guard the code-with-type setup in symbol__annotate_fprintf2()
+Date: Mon,  7 Dec 2026 21:49:34 -0300
+Message-ID: <20261208004936.13628-2-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208004936.13628-1-acme@kernel.org>
+References: <20261208004936.13628-1-acme@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,83 +71,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Hi,
+With --code-with-type, symbol__annotate_fprintf2() loads the arch and
+the debuginfo from &apd->he->ms unconditionally: when the selected entry's
+own leaf is unmapped (he->ms.map NULL) while a mapped callchain frame or
+branch target is annotated, map__dso(he->ms.map) dereferences NULL, and
+the ignored map_symbol__get_arch() return leaves apd->arch NULL with
+apd->dbg set, which annotate_get_insn_location() then dereferences.
 
-Three patches: patch 3 memoizes the per-instruction data type resolution
-in perf report/annotate, keyed on (dso, ip) - the walk is a function of
-the instruction, not of the sample, and the types it returns live in the
-dso's type tree, so every map of that dso can share one entry.
+Check the map and the map_symbol__get_arch() result before loading the
+debuginfo.
 
-Patches 1 and 2 have to come first.  Patch 1 fixes what has been wrong
-in the code-with-type setup of symbol__annotate_fprintf2() since it was
-added: an unchecked NULL map and an ignored map_symbol__get_arch()
-failure.  Patch 2 passes the annotated map_symbol down where the
-resolution goes through &he->ms while the disasm line it is handed
-belongs to the symbol being printed, which is not the same thing in the
-annotate browser once it navigates into a callee.
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/r/sashiko-outbox-254905@kernel.org
+Fixes: 7dbe89ca3d5496a3 ("perf annotate: Add --code-with-type support for TUI")
+Cc: Namhyung Kim <namhyung@kernel.org>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/util/annotate.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-- perf annotate: Guard the code-with-type setup in
-  symbol__annotate_fprintf2()
-
-- perf annotate: Pass the annotated map_symbol to the data type
-  resolution
-
-- perf annotate-data: Cache the per-instruction data type resolution
-
-What changed from v3
-(https://lore.kernel.org/r/20261207225036.17062-1-acme@kernel.org):
-
-The sashiko bot reviewed all three patches; each finding folded in:
-
-  - Patch 1: reworded the log - the NULL map is the selected entry's
-    unmapped leaf while annotating a mapped frame, not do_annotate().
-
-  - Patch 2: dloc.thread follows the annotated ms now, so a frame from
-    another process looks up globals in its own maps.
-
-  - Patch 3: the lookup runs before the debuginfo reload and the disasm
-    scan, so a hit skips them.
-
-What changed from v2
-(https://lore.kernel.org/r/20261207184316.2232-1-acme@kernel.org):
-
-  - Patch 1 split out as a cherry-pickable fix: the NULL map crash and
-    the ignored map_symbol__get_arch() failure, reachable on their own.
-
-  - Patch 2 carries the annotated map_symbol all the way: debuginfo and
-    cpumode follow it, not he->ms.
-
-Output byte-identical to the uncached build on the i7 capture (11,830
-lines for --sort cpu,type, 1,662 for --sort type) and on four
-multi-process captures; the data type, annotate and TUI tests pass with
-and without REFCNT_CHECKING=1.  On the 3.9M-sample i7 capture the per-CPU
-data type report goes from 27.0s to 10.0s and --sort type from 7.9s to
-7.0s.
-
-Disclosure: this series was developed with an AI coding assistant.  It
-read the resolution hot path and the annotate browser call chain, wrote
-the cache, the stats replay and the map_symbol plumbing, folded the v3
-review findings, ran the A/B comparisons, the identity checks and the
-REFCNT_CHECKING=1 build, and drafted the responses to the review.  I
-reviewed the code and the measurements.
-
-Thanks,
-Arnaldo
-
-Arnaldo Carvalho de Melo (3):
-  perf annotate: Guard the code-with-type setup in
-    symbol__annotate_fprintf2()
-  perf annotate: Pass the annotated map_symbol to the data type
-    resolution
-  perf annotate-data: Cache the per-instruction data type resolution
-
- tools/perf/ui/browsers/annotate.c |   1 +
- tools/perf/util/annotate.c        | 332 +++++++++++++++++++++++++++---
- tools/perf/util/annotate.h        |   6 +
- tools/perf/util/session.c         |   1 +
- 4 files changed, 313 insertions(+), 27 deletions(-)
-
+diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+index e270d16ce1778487..bd1c5a98a24d3d11 100644
+--- a/tools/perf/util/annotate.c
++++ b/tools/perf/util/annotate.c
+@@ -1636,9 +1636,9 @@ static int symbol__annotate_fprintf2(struct symbol *sym, FILE *fp,
+ 	};
+ 	struct annotation_line *al;
+ 
+-	if (annotate_opts.code_with_type) {
+-		map_symbol__get_arch(&apd->he->ms, &apd->arch);
+-		apd->dbg = dso__debuginfo(map__dso(apd->he->ms.map));
++	if (annotate_opts.code_with_type && apd->he->ms.map != NULL) {
++		if (map_symbol__get_arch(&apd->he->ms, &apd->arch) == 0)
++			apd->dbg = dso__debuginfo(map__dso(apd->he->ms.map));
+ 	}
+ 
+ 	list_for_each_entry(al, &notes->src->source, node) {
 -- 
 2.56.0
-
 
