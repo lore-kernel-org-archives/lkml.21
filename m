@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751176;
-	b=L3hZzDoo8xcfvyPpPvTbn7x42K/6jPF5d8dtZdqvpbTy71doHdo+zGEd+38tXaclQX54
-	 oVObAGg1Bj5zzCqrskLZwb/KbzkjfU7vzQLef2HILVyZLHPy1SEwcM4nxCRrkMF0UhF86
-	 F8m/cMxVYu2cZ60P27FBGglKUwrhi8aCyxHLqCgqWJ6PKGpChqjWELHeMfMpq3YqodGJY
-	 qfzRJJb+tG+kABucbUhN4zxhxAp++rMOf2kpy/dniB+y+cQ2YZi+EtiJihyixkI604Ns+
-	 RJMyRzdDOfdMUiI4wdlSRaIy6o+tPk/whrQ/V1FuMV0QIvBQvYULARdp2prFBY5dhTA==
+	t=1796751178;
+	b=MYhDs5W5AXsqvBOVMSslwxIUDIpmXVDNGFFt+RlYXaFLNT4Rl1w53zZ+pKy+Ho1kucOe
+	 j1xMVeu1MJF0ptxK0LHqrSIQMVtBJJF5GEapb4K8ZxgoCfnxvNUEA0799xxjvi6UaVXpj
+	 BwzpmFEtQjtH9P/hTCSxtPVooIymKFlcR9Bv2hYZ3NBZzbIMDEIOB72GhtMKZ+X6BeM/+
+	 jvvj0ys32hn6GfJltCzMU5Bxq4tYnXsMEAs4bc67e/lMpFJOP4IuE53nqYu8PSVyMH6L5
+	 6IDcmPisI0BkG0M92nOBBzh5YWcRvsdBl4KARi83vKOGL4EviDk2nZcd/zMX3hBT8Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751178;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=GQdg0aX+9MNimsshYQnD/3Ajlmx0AhJhziz6sEz/fQg=;
-	b=sLziMoDRucKGQeZi06s13brVi/nzx/j/tMg+2h1EOzwJ4nPtdxL9GJ86iwnRcM9PvY3w
-	 KVRGETtdSvkn2az+OsKwrXmRfRswEQZhqfYRHcetRqmIuvlfXLZ5txV0h89Wk/FU87fZA
-	 hqkDfKGkGT5oMshE0ouf5hDGs6NSDJGXPfEqbMVsJhV+P1K4mbPOIXGDeyxgzwKgha6LB
-	 A8Y6hLkA08o1y9Ex47dExbBtL5MbX4dYxztJ52w+riwM5sNNL/rW2GU61wiCv8SI/irvm
-	 BhrpjXk2bZ2Q8rYcEt1dp7O45rhJ43bzp50QPfbQGMcUrir8C38wTWNmlpP7iLvvagQ==
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RLQP6Vmom1ecBDGcThHmXXmnAr5JmZ77KyLNr7ONNdw=;
+	b=B8moXu2JJQmn1UgWIatyesqoYJRICYkL4Wg8QzNM/YHr2aSZm9Kw72irr8T5xMhhQCnK
+	 n0He+j2yzuRAOa0nPp5tnOpJiTX3hUyBlbdFVMxgcIMXlovUU2lbuynU0YZ+y4zptoNPy
+	 fNIrGGj/DdAeJqbe1xSwjwP54DweXo1FQtYAZop2Ogz+fK2TSONwZnNfrTTZiN8zgc70/
+	 nb3uc0AM+amhffrarXTkfMEMyrekOrtVVXzOkxHOqjYUP2nNBs8RiPyi27W/0lFRDPenL
+	 ++Zj66YBF7KqeJGNsiA4FkLG85pXQqagicPErIVlWe0SbVOwTeJzQ13r1UUE+R2r3Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZLLh3oG7;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zu88VQtS;
+	arc=none smtp.remote-ip=209.85.208.69
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com [209.85.208.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E278E606A681
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E278E606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E392606A68B
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:32:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E392606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZLLh3oG7
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso36687965e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:32:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zu88VQtS
+Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6b5654ad27fso7640a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:32:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796751174; x=1797355974; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GQdg0aX+9MNimsshYQnD/3Ajlmx0AhJhziz6sEz/fQg=;
-        b=ZLLh3oG79iWedm1Quc+AiLrBnCo8ZS29j6rB/4K65qeQK4PzDCe7aRl8Hv2JFZTVCk
-         lMJcLKcJYBWVhdvZbPkR3MLBa4oUHyjPz6ty67yY8hyLJrH00XTZ30SQs8Bm6msOLPv+
-         whbI99hFckfjIyP5WgUm7bAwm4xRg+V0bOc9dF1VwF6fySrTKs6REMJYXgxZLgnK1AmG
-         IhBXcEdIqcYwb3b6k4HClCgSJcBXtMb9regoME1JbVMWejWIu9tDiJqzf9+h4hdizAY4
-         VCymztaZ6tR1Qp9rwZYkKo7AitMdsmEkMzSRhddljx7Hq7tlza/Ale/DI+0APYhj2h63
-         K06A==
+        d=google.com; s=20260707; t=1796751176; x=1797355976; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RLQP6Vmom1ecBDGcThHmXXmnAr5JmZ77KyLNr7ONNdw=;
+        b=Zu88VQtSbV2nViVaLBeEZFYogyZVop0eCdoMw6B6SD/1HLocs/AuxOC0FL1BOWhcTi
+         UhFj0SXolWpzwakdDxhpwwX/Ml3bEaNJ6FJyic9Dbql2K/ECouuaOZjWLLEEYWL+UsmV
+         AzOo3+OBzDLSYFT0Iu+Kx1w7yV01Sv3FdZGyshWO2DHZiXxVM1bbY7BTTDIeejegRH3C
+         xOuFYpV0NMvQBLJLWLkqcjN4beRnYFVpYKIPxZSOJgXnzqtWpC6Kkz1661O8C4pbW7ZU
+         UD6FpEEqzUVla9pAQrrdY01I1opwUXO+XTgRT5ZF/atKr1JNG74wMLaPzGS+tdesxoxj
+         celA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751174; x=1797355974;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GQdg0aX+9MNimsshYQnD/3Ajlmx0AhJhziz6sEz/fQg=;
-        b=RQJUNfyCokyUd8uBlT/l1BRGDWCvEi01thVFVRh2FLZ0dMCtNIjGQoX8y9MthSEUA8
-         k8mVkJBlGpm2dyJXfrLxmLwj0V457yicjwEZZS4kJVOJgIM8FMc5mINOOyRKU6yxXQHi
-         1553F1RwUMmQ0Zs7TBAeOsX/UNsc5rOx2BX82kt4lasVA139C9k9P2Aecn8IrnJa+9an
-         TolmxvRTNbnLEiFnguiZR2vAo9NhZl1k1Pdt2eBp1tHfhiSP2hforgJF3xtenrGAlXsc
-         +HNgXzYSYs7WZG47TLf3KTPdHK5xI38s2uUquV5JoRI9vN19YNhklMMHRltSox8tRcOa
-         Ehjw==
-X-Forwarded-Encrypted: i=1; AL+hErEEbo2EHRvUathFGkDG0b5n1MEbfl/j5kXZRljczhHh7Qx6GB9XflTKkSd460YNrM5tB47SnEqsE+dZ7DI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kXbsvg5BQ54AHr4mVwKuXxgVuYfOGJeqtLtJ+Kk7qC2NioCAn
-	cT4X5Ow1B970IF1BcsoQmNBPDpbyVtW37nVy0ccLbjXi/CIaXRJpaf97iFoE1m0gmbw3KIZGAKp
-	ilq3F3lvVCF0LUg==
-X-Received: from wmgi21.prod.google.com ([2002:a05:600c:2d95:b0:4bb:7ad9:3047])
+        d=1e100.net; s=20260707; t=1796751176; x=1797355976;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RLQP6Vmom1ecBDGcThHmXXmnAr5JmZ77KyLNr7ONNdw=;
+        b=1C2M86UYuO9E3x8sHyPZG7aspeyJz3m2b952hqVvFZBhR2TzWYzrvC6nRqbiExxooa
+         38SNNDcY5Ul+jfjM0Qu1LCFkNLgQf+zuj2LFsjA3mq4J7j3iJopLd5nsNo0BQ27gGwvD
+         RSLNQPcSGZtZoF6+2G12yXDWh+uQbPDuhZzupPEtPovrudKc/ETBz3cwilf+gxFpAQbP
+         0UEtIqDoOU3xQd0sz+Mg8A+dPujMRPpuB8rWpAkbMG/oxvbrMayiafb+aTWNmezffjl7
+         vD739wAUWrrMZ2hpRmU6ZZAyaT8QeOO30Vt0Mtv/nMzZr5xWuloaocWMddHKM2ENriWH
+         WHOQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvUK+0rdQbDR4JRvfUb/AQFrZsLs5UOf33Y8zvXWCKd1j1K/79LLMgwr/VJmoCCxr7HefS5vB5wjbLFMU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6IEp1n7diKTRenUHit9hhqTX2SsdrbZByu77MqLxR6Ll0BGZ4
+	ziOUthbP9yQB/6zeSlaL5sNDd4J0lcMhTz9zR1gmIXaSJRyGiWFwMGql7xCyVw/zIiY5wb+rJQz
+	9OQg8O2qG4LWVHg==
+X-Received: from edl13-n1.prod.google.com ([2002:a05:6402:424d:10b0:6bc:9776:1b52])
  (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:4e55:b0:4b8:4af2:88b3 with SMTP id 5b1f17b1804b1-4bc0ed3d200mr379975e9.22.1796751174244;
- Tue, 08 Dec 2026 09:32:54 -0800 (PST)
-Date: Tue,  8 Dec 2026 17:32:45 +0000
+ 2002:a05:6402:1d55:b0:6bb:7b37:2e66 with SMTP id 4fb4d7f45d1cf-6bcc1c0cf35mr8210409a12.28.1796751175426;
+ Tue, 08 Dec 2026 09:32:55 -0800 (PST)
+Date: Tue,  8 Dec 2026 17:32:46 +0000
 In-Reply-To: <20261208173247.2014377-1-smostafa@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,51 +82,55 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208173247.2014377-1-smostafa@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208173247.2014377-3-smostafa@google.com>
-Subject: [PATCH v3 2/3] iommu: debug-pagealloc: Fix mappings starting at phys 0
+Message-ID: <20261208173247.2014377-4-smostafa@google.com>
+Subject: [PATCH v3 3/3] iommu: debug-pagealloc: Reject unaligned ranges
 From: Mostafa Saleh <smostafa@google.com>
 To: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
 Cc: joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, 
 	Mostafa Saleh <smostafa@google.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-__iommu_debug_map() warns and counts nothing when phys is 0, but unmap
-only skips the page that iommu_iova_to_phys() reports as 0 and
-decrements the others,
-Unmapping a multi-page mapping that starts at physical address 0
-therefore underflows every other page.
+__iommu_unmap() calls the unmap hooks with the iova and size before
+an alignment check which can lead to overflow.
 
-Drop the warning and skip only that page, as unmap does.
+Warn and skip unaligned ranges. __iommu_debug_map() only sees
+mapped ranges, which should aligned, so the check there is for
+consistency and hardening.
 
-Fixes: 7e84593795b3 ("iommu: debug-pagealloc: Track IOMMU pages")
+Suggested-by: J=C3=B6rg R=C3=B6del <joro@8bytes.org>
 Signed-off-by: Mostafa Saleh <smostafa@google.com>
 ---
- drivers/iommu/iommu-debug-pagealloc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/iommu/iommu-debug-pagealloc.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/iommu/iommu-debug-pagealloc.c b/drivers/iommu/iommu-debug-pagealloc.c
-index 5faf53aa29f9..348fc4c57ed2 100644
+diff --git a/drivers/iommu/iommu-debug-pagealloc.c b/drivers/iommu/iommu-de=
+bug-pagealloc.c
+index 348fc4c57ed2..4b49f89811ee 100644
 --- a/drivers/iommu/iommu-debug-pagealloc.c
 +++ b/drivers/iommu/iommu-debug-pagealloc.c
-@@ -102,11 +102,16 @@ void __iommu_debug_map(struct iommu_domain *domain, phys_addr_t phys, size_t siz
- 	phys_addr_t end;
- 	size_t page_size = iommu_debug_page_size(domain);
- 
--	if (!size || WARN_ON(!phys || check_add_overflow(phys, size - 1, &end)))
-+	if (!size || WARN_ON(check_add_overflow(phys, size - 1, &end)))
+@@ -105,6 +105,9 @@ void __iommu_debug_map(struct iommu_domain *domain, phy=
+s_addr_t phys, size_t siz
+ 	if (!size || WARN_ON(check_add_overflow(phys, size - 1, &end)))
  		return;
- 
--	for (off = 0 ; off < size ; off += page_size)
-+	for (off = 0 ; off < size ; off += page_size) {
-+		/* Unmap cannot tell PA 0 from an unmapped IOVA */
-+		if (!(phys + off))
-+			continue;
+=20
++	if (WARN_ON(!IS_ALIGNED(phys | size, page_size)))
++		return;
 +
- 		iommu_debug_inc_page(phys + off);
-+	}
- }
- 
- static void __iommu_debug_update_iova(struct iommu_domain *domain,
--- 
+ 	for (off =3D 0 ; off < size ; off +=3D page_size) {
+ 		/* Unmap cannot tell PA 0 from an unmapped IOVA */
+ 		if (!(phys + off))
+@@ -124,6 +127,9 @@ static void __iommu_debug_update_iova(struct iommu_doma=
+in *domain,
+ 	if (!size || WARN_ON(check_add_overflow(iova, size - 1, &end)))
+ 		return;
+=20
++	if (WARN_ON(!IS_ALIGNED(iova | size, page_size)))
++		return;
++
+ 	for (off =3D 0 ; off < size ; off +=3D page_size) {
+ 		phys_addr_t phys =3D iommu_iova_to_phys(domain, iova + off);
+=20
+--=20
 2.56.1.987.g2ec0ab4260-goog
 
