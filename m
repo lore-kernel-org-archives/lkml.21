@@ -1,50 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725869;
-	b=Ysv84mETghF6mNqOzpJ1c5e3/7nvSWicfTueFixFy2uZg9CiMf1ZFM8GGc1DLemNCKps
-	 /QbHV7Y5sjUnQv+OMpXI8mzMSv8PwW0kmZYVdH6WCCAWyHByF+0/UeEGYA7czfwpckRlo
-	 UzdaKUaPDrQatCCn0UC2GrbtTCE7P35YvilOXpYu+N4cFjfbv01pdQEfmQKREvsV3lYwm
-	 lQM43WCm4+gf0eq/MlfWxtA6YQWxcWNrGaIxyeQ6H36lFDl/5mZw1AKyhTr7cnTV9fltg
-	 4faYfXpr77NmwnT4Netz6O7Qm/Jm/9P+Tt666Suog7h2aTYZzu6tGo2qJp0fMiwkH5w==
+	t=1796725996;
+	b=LfbwD1l1nt/wuVlC+hLtyzWj9+MgUuSPef2AgTw5Iaiuy/zYqfhLDpmE+4fRTLJ+orBj
+	 PFXWOS+QGVr5uZx2Y32Dzv66Vr4MKfj5t3Y3dAaqt4CRgxOThI290PEY4YCTnHrUSjp3z
+	 VOiZxEAalzM3MqzTwE/HNk7G56kc+DWh9Ch8VuazoIG+7SKCrVrYwDCqkBeFw80Qyp2Oy
+	 B9uGJfXn9Uccz6/JNI1uv2DvHIrMyGAfBQgIabvRxQnmzoqoPBxhUATXMpw2WetxuGrVY
+	 Q1VcrMj+yhNU7cf5G4/Wbq+a6MhfEe0qtMP0RQ2yTNuRCUfuraGcIGRi/QnlmHTR2nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725869;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=daE0Vq3qvZs4hLwy+07oTBIN8V/qe/M/ll/4An31zNcMIVPPirPM2vx22INp8bYgXQ7M
-	 GOVOFVDN342GdXxZvkd5uwoDdntPJgeHxNiY1ZiVVQ2Aab6Uf+8x3L0x1mUIlXxxr/Ics
-	 lOvai+0k3qXQpNJlqerpgxDhykLiVpwrLdbWli1D8JNxEjX06CFAM64ZylTyM/P77Dgti
-	 i60PgXEDLBtiHNfVZ602a3/se293Fe6Vo6kSukibSPKcikyC76TpQf92E3BnxQ9EfmTck
-	 PDIIh3/1OyqmDssGnJnPXHjj7RI/21SeroitG8K9ycgxiI+Nzg1V+PJfEmVrk7HV26A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725996;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:CMS-TYPE:X-CPGSPASS:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=rV2gbajgk4dnLwAeeKF1YBpKKhkrHo183cxH//Ntq5w=;
+	b=1VYg3klheopetzM0bnmH5Dngyd3FFDOHSO9RkQFuIFC/iZCNN6b/vdA3/7MkCk+QknYH
+	 tZtPkJU7qJxZaYmizKRkOXgR+pxYGE1z8VYFQXABC3YVplNI4kpwBTwArQBkKXCFFcZ5y
+	 ZFqNEWhjW2d9K8vrwVlIBAArnBUM710ktKKxyRltDBd85OrFOxPTlY69oK442osZgS0GQ
+	 1gIQuxpgtVNhTPcucZraNnKVoFSVzQWip9VCfzhHruu4CmtWd9O61w8OIK6OHnr6rK7r8
+	 Cn3JoORgYnEmZe8515vI2pxEzU+sRd97EcfiQvbpwo3cojzOwzZJJYGj3iiDw/NH9qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DJkFoWem;
+	arc=none smtp.remote-ip=203.254.224.33
+Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93BF606A32D;
-	Tue,  8 Dec 2026 10:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A93BF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id C7B6E68D09; Tue,  8 Dec 2026 11:31:03 +0100 (CET)
-Date: Tue, 8 Dec 2026 11:31:03 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
-	Baolin Liu <liubaolin12138@163.com>,
-	Christian Brauner <brauner@kernel.org>,
-	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v6 02/16] iomap: add a helper to mark a range of a
- folio dirty
-Message-ID: <20261208103103.GC3525@lst.de>
-References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me> <20261208-b4-ntfs-delalloc-fixes-v6-2-90dd30989711@proton.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D86606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D86606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DJkFoWem
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261208103312epoutp032f65a71ff936407cc3aa1062ce25d04c~vQMVmqxMA2557025570epoutp03J
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:33:12 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261208103312epoutp032f65a71ff936407cc3aa1062ce25d04c~vQMVmqxMA2557025570epoutp03J
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796725992;
+	bh=rV2gbajgk4dnLwAeeKF1YBpKKhkrHo183cxH//Ntq5w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=DJkFoWemGgkwstSGGrJYE4VJl4GxsoujxoRYK9FyJDbD5ZZ1rRYLVlqOhEj/d8Hn+
+	 71tjK5MDX2S5dpJHtLWsK5GuboXKmyNTNDNQW9La8/8B2oHH9/8odtPySFbN0gpTgs
+	 D9RQDACIYjmvf7WzgFk5uVF0cP5XkPlJiQdA2fEc=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261208103312epcas5p4cff164cfae70173c67c0a74fad566129~vQMU_oCVj2452624526epcas5p4e;
+	Tue,  8 Dec 2026 10:33:12 +0000 (GMT)
+Received: from epcas5p2.samsung.com (unknown [182.195.38.93]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jkFfv3sp9z6B9m7; Tue,  8 Dec
+	2026 10:33:11 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103310epcas5p2b75eef0d5f9a482517fcdf7ae4c686fa~vQMTxeVzb1910719107epcas5p2E;
+	Tue,  8 Dec 2026 10:33:10 +0000 (GMT)
+Received: from ws2030076956.sa.corp.samsungelectronics.net (unknown
+	[107.99.235.31]) by epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103307epsmtip192bb6e728da31def5c5c7542853cffee~vQMQLmC713054330543epsmtip13;
+	Tue,  8 Dec 2026 10:33:06 +0000 (GMT)
+From: Irlanki Sandeep <irlanki.s@samsung.com>
+To: kuniyu@google.com
+Cc: alexei.starovoitov@gmail.com, ameryhung@gmail.com, andrii@kernel.org,
+	ast@kernel.org, bpf@vger.kernel.org, corbet@lwn.net, cpgs@samsung.com,
+	daeil2.hwang@samsung.com, daniel@iogearbox.net, davem@davemloft.net,
+	edumazet@google.com, g.pokhra@samsung.com, irlanki.s@samsung.com,
+	kuba@kernel.org, linux-kernel@vger.kernel.org, lorenzo@google.com,
+	madhan.raj@samsung.com, maze@google.com, motomuman@google.com,
+	ncardwell@google.com, netdev@vger.kernel.org, pabeni@redhat.com,
+	r.kumawat@samsung.com, raj.kumars@samsung.com, ramyashree.s@samsung.com,
+	sharmasagarika@google.com, sporeba@google.com, srihari.k@samsung.com,
+	ts413.lee@samsung.com
+Subject: [PATCH bpf-next v11 0/2] bpf: tcp: add ecn_init callback to
+ bpf_tcp_ops
+Date: Tue,  8 Dec 2026 16:03:54 +0530
+Message-Id: <20261208103356.495507-1-irlanki.s@samsung.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261127132411.2523201-1-irlanki.s@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,12 +87,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-2-90dd30989711@proton.me>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261208103310epcas5p2b75eef0d5f9a482517fcdf7ae4c686fa
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-065,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261208103310epcas5p2b75eef0d5f9a482517fcdf7ae4c686fa
+References: <20261127132411.2523201-1-irlanki.s@samsung.com>
+	<CGME20261208103310epcas5p2b75eef0d5f9a482517fcdf7ae4c686fa@epcas5p2.samsung.com>
 
-Looks good:
+Hi,
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+This series adds an 'ecn_init' callback to struct bpf_tcp_ops. A
+cgroup-attached BPF program can use it to choose the ECN mode (off,
+RFC3168, or AccECN) for each connection during the handshake. The
+net.ipv4.tcp_ecn sysctl stays the default: the program sees it through
+bpf_get_retval(), and out-of-range return values fall back to it.
+
+v10 -> v11:
+ - Correct the syncookie description in the commit message: the
+   request_sock is allocated, but without a listener (BPF CI).
+ - Add a comment at the tcp_ecn_create_request() call site explaining
+   why syncookies skip the BPF program (BPF CI).
+
+v9 -> v10:
+ - Split the selftests into a separate patch (2/2).
+ - Skip the ecn_init BPF call in tcp_ecn_create_request() for SYNs that
+   neither request AccECN nor carry ECE+CWR (Kuniyuki Iwashima).
+ - Sort variable declarations in reverse xmas tree order inside
+   tcp_ecn_send_syn() and tcp_ecn_create_request() (Kuniyuki Iwashima).
+
+v8 -> v9:
+ - Fix multi-line comment style in
+   selftests/bpf/prog_tests/bpf_tcp_ops_ecn.c (sashiko).
+ - Add copyright headers to both new selftest files.
+ - Update the bpf_get_retval() comment in net/ipv4/bpf_tcp_ops.c to
+   include ecn_init in the list of bpf_get_retval() users (BPF CI).
+
+v7 -> v8:
+ - Respin on top of bpf-next and convert from the legacy sock_ops
+   kfuncs to a bpf_tcp_ops struct_ops callback 'ecn_init' (Alexei
+   Starovoitov).
+ - Drop tp->ecn_mode, TCP_ECN_MODE_UNSPEC, tcp_ecn_mode_eff() and the
+   kfuncs; the prog is queried on demand during the handshake like
+   timeout_init()/rwnd_init(), which also enables per-peer decisions
+   on the passive side (Alexei Starovoitov).
+ - Clarify the per-application motivation (AccECN for latency-sensitive
+   apps vs bulk traffic on the same route) in the commit log (Alexei
+   Starovoitov).
+ - Drop the AccECN option kfunc to focus on ECN mode negotiation;
+   to be discussed separately.
+ - Replace the sockops selftest with a bpf_tcp_ops_ecn struct_ops
+   selftest covering IPv4 and IPv6.
+
+v6 -> v7:
+ - Document BPF_SOCK_OPS_TCP_LISTEN_CB timing window in kernel-doc
+   for both kfuncs: connections arriving before the callback runs
+   will use the sysctl value rather than per-socket overrides.
+ - Add fallback behavior note to commit message.
+ - Remove Suggested-by tag per maintainer guidance.
+
+v5 -> v6:
+ - Reject non-TCP sockets in both kfuncs with sk_is_tcp(). The TX
+   timestamping sockops callbacks run with is_fullsock set for UDP
+   sockets too, so tcp_sk() on them was an out-of-bounds write (sashiko).
+ - Fix selftest and comments: accepted children are cloned from the
+   listener and inherit ecn_mode/ecn_option (sashiko).
+ - Use standard multi-line comment style in the BPF selftests (sashiko).
+ - Document per-socket kfunc override precedence for tcp_ecn and
+   tcp_ecn_option in ip-sysctl.rst.
+ - Reword subject: the TCP_ECN/TCP_ECN_OPTION optnames no longer exist.
+
+v4 -> v5:
+ - Replaced setsockopt implementation with BPF kfuncs.
+ - Placed ecn_mode/ecn_option in the cold section of tcp_sock to avoid
+   polluting hot cachelines (suggested by Eric Dumazet).
+ - Updated Documentation/networking/net_cachelines/tcp_sock.rst.
+ - Removed userspace UAPI and documentation for the sockopt.
+ - Added new selftest for the kfunc implementation.
+
+v3 -> v4:
+ - Define TCP_ECN and TCP_ECN_OPTION in bpf_tracing_net.h to fix
+   BPF selftest compilation failure in progs/setget_sockopt.c (bpf-ci).
+
+v2 -> v3:
+ - Use READ_ONCE() when reading ecn_mode and ecn_option in
+   tcp_ecn_mode_eff() and tcp_accecn_option_eff() to prevent compiler
+   double-fetches (sashiko-bot).
+ - Move cookie_ecn_ok() to include/net/tcp_ecn.h and update syncookies.
+
+v1 -> v2:
+ - Remove unused variable 'net' in tcp_ecn_create_request() reported
+   by kernel test robot.
+
+Irlanki Sandeep (2):
+  bpf: tcp: add ecn_init callback to bpf_tcp_ops for per-connection ECN
+  selftests/bpf: add selftests for bpf_tcp_ops ecn_init
+
+ Documentation/networking/ip-sysctl.rst        |   8 +
+ include/net/tcp.h                             |   6 +
+ include/net/tcp_ecn.h                         |  16 +-
+ net/ipv4/bpf_tcp_ops.c                        |  21 +-
+ net/ipv4/tcp_input.c                          |  16 +-
+ .../bpf/prog_tests/bpf_tcp_ops_ecn.c          | 224 ++++++++++++++++++
+ .../selftests/bpf/progs/bpf_tcp_ops_ecn.c     |  57 +++++
+ 7 files changed, 338 insertions(+), 10 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_ecn.c
+ create mode 100644 tools/testing/selftests/bpf/progs/bpf_tcp_ops_ecn.c
+
+-- 
+2.34.1
 
