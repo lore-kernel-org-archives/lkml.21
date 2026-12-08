@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796722684;
-	b=iF3MPgR3SYZutGaOD/HQTmxP7if0T9Na9pStC9yEeItvfiHfA0pMEQiFOyzVsPTN+0Rl
-	 dripTDYPdzXz+plDAVJbAiqEf0d6XwgXmTDoTJqN46pWqvq6Q3bvYmSzf1TV/rqz7WDm3
-	 mAZsT3vlfhLxK6UhtMxZuYFp2f4lSoWWi84DAwhdj8IjBZsU5nPoF8BU4NmdYCblzFTis
-	 hT9jRDq6D/Cgg5c6rlvBOuqSMzBmjD/VG8ASMbHKnnQtqewipknm6h6KyWJoQTeBfREjo
-	 1VBC0FlGON3WIJHUuN2iSCbkmJwsaXqDOguHWbv2uhxWiEVE4uCroc+T+LbckAIP63Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722684;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796722704;
+	b=eWnAu2y5OrsgEmzJFL0rztwlVwtkExgj2N8d57P5yoBwcRouU1T6qtW+4NAqIdhG3RwZ
+	 CClzO3cGCoWoy5qjTavt7JyilOGPjBGdDF0fPyc7vPN3AxK1hfffsZ0q2UbQRvLMgnK0s
+	 5FmMcPC8toWcq/4PqE62ITfD+WZagLe2GRM7J6CDdlJQ/wusQwBajSwaayrGDf/wBM8ct
+	 yqUIUmFOHNlCy7gHta1+hPViV3iLvEuTpQEj4xlOaQaNErBLq5O+icBdLBuHGlQ7jw/7O
+	 Tt8xkJ8iicGwGWnEobsuh+t1O9Yhrma8/yRelN6j8J8SK9lPmt/JSgtXHbkyFqYDo0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722704;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=9FO+cLxE3NPw0LaJ3vi73udV+iFl3OvZYRaaaCuL0EA=;
-	b=aGvulZZldZ3IvgxLtjCKj+o4gE+rmEJCHg5E7Wv57FSmZ69AFOHe2qyKqs6lFAU60sD2
-	 Gcq5hL64zNCfc2V6DI5Cqswi6xRIzY/zkQIY5VLQ1Vmur28xiU245EVpWSHqCzXXLXiXk
-	 0DhW+tzq6j/Abt8Ea6K+aD5FtBHScJx9pcjy5X/ilmso1NQh21CYI/PvGzVXlg9Nh+gey
-	 7nr/r+5gIdDtvvSfFm5OFlNk0XF2hRf3ynpI4iHysnPu//VjJFcqVYxy2rMdbO/hEsXpf
-	 bpzui+0INzVYtzSn43SKaNIPywRO/QrWgzNFJiE3lSnkAOzV3cU/JYkN6YIIHTnO5MQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZzLXpWIy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=uxgw1U9YT5sHndeNu6sslta2avrl4Tqez5c0KqgJvC8=;
+	b=PkC9sDBUVOxhsSGfV9Mkz5XrEdH615H94BZYs0D/dwWRjULi9tDMP5VYFMSHFCRlfUJC
+	 3PAMCWopL7Pti6yrcg23A4rDmySyaD9qCEO+CGPwfVdGNMcj06PKipOB66rGw7X2ZvAoI
+	 3owXfNuZ8KEHxSWb9gQoxO6NrqdEx8arEt9ewphTi7uhn8pA4tHmGL6uNnblYzGRiy4Dn
+	 XPmo/Uoh409X1mGIFcUhSSvl/rOCrpWu+UyUiDyGPkRYmGPS9aVSJtYJo1qD/W0IlucBU
+	 +kmVUkeWj79jwwVC03m+M76muWQNYOZNdv8PEYL0FGJkaU2Rd+qbs+QogPg4NNyNJRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V92X6d9g;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F29A606A32F;
-	Tue,  8 Dec 2026 09:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F29A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C702606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C702606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZzLXpWIy
-ARC-Seal: i=1; a=rsa-sha256; t=1796722671; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ChiTIcj5t1qNYHTfVCG4S5Kjc2W9theGmVwXcbVXy0rgCXZ37PYKSdzoQmIvNiFt0Rgv0Dv7DjA8TEzKHR4DexEVFwFrqhxGSGiup9MHRw5h3Fn0F+IxN0imiTBBzpN7CwPFv8DUWG2reMJlMqspAB14NLlagGLlkKzqu3kasLY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796722671; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=9FO+cLxE3NPw0LaJ3vi73udV+iFl3OvZYRaaaCuL0EA=; 
-	b=ZXlS9g5s3ZL3urJO+2z5EZzrhfm0exZMA3XRZxZ+B/70GVRKnX3Q94q7wZrew9Dcqf2gpqus/9giE6xN8aitSHLgCBL4PzreBCKDPVChKXfrS2uez2rJIoRyshw/MRpgcg+pLohyIDW78OX30AckyEhLiFdB5oR8rXRqyX2lLEA=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ZzLXpWIyxj/owZW573YwUB1SuwIljoWc3fJNGL+Vx3HMTcfNDmOY1ItkQoI0u/tSU7AaBjzwIhyND00V3s7zIsd43NaBnvs6IXcQUAh9QVW/GHmmLDMiFvIxRFI9Yj1VAHbPDrgSC885AiMcqWgCLtU+w+qwHX+dyAJ/hfgM3xg=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=9FO+cLxE3NPw0LaJ3vi73udV+iFl3OvZYRaaaCuL0EA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796722667010716.2689683373992;
-	Tue, 8 Dec 2026 01:37:47 -0800 (PST)
-Message-ID: <65f59a49-ee59-4004-9547-ed295b548958@collabora.com>
-Date: Tue, 8 Dec 2026 10:37:41 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V92X6d9g
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B80KQdX3602239;
+	Tue, 8 Dec 2026 09:38:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=uxgw1U
+	9YT5sHndeNu6sslta2avrl4Tqez5c0KqgJvC8=; b=V92X6d9g/2PIH1J6IMPiuT
+	skAsfZK9GE4TyboAU2+5YkmUAdEBR6fPBRVwpBe3i5qx+AYmlPYYEsouH6ZKNNEc
+	NUBTCB+G3S4MZ0iH+x5Cqq4ApCXr+cf76q58TY6WTOzwfle5LKrRdPY3UWU2GGQG
+	WCLSBJafWW6RgSUFiaOpE9/xEk0PO3oh0eW/SMS4uN5GjPWU7YGrk56RHdhaqNjL
+	7msmL23Zq0ZSznOJD1MfkpzLuDzdDjgDAdRH1Zy+TuafJPR398UR1bUtcib2t8dH
+	MpeKgen1grb0q/qMg2cO+eroALZkQCSixEqJlEmRSRk4n7yl4OC+GwHzFgcUjFqA
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78u9t90-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:38:07 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88J3fp4102866;
+	Tue, 8 Dec 2026 09:38:06 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh9sq4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:38:06 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89c2Yf46596510
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 09:38:02 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6AB1020043;
+	Tue,  8 Dec 2026 09:38:02 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8CAC920040;
+	Tue,  8 Dec 2026 09:38:00 +0000 (GMT)
+Received: from [9.124.214.224] (unknown [9.124.214.224])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 09:38:00 +0000 (GMT)
+Message-ID: <354866e7-4ac7-4004-9b50-f3a17d371234@linux.ibm.com>
+Date: Tue, 8 Dec 2026 15:07:59 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,156 +87,133 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
-To: Hans Verkuil <hverkuil+cisco@kernel.org>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Kieran Bingham <kieran.bingham@ideasonboard.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
- Hans de Goede <hansg@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
- <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
- <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
- <13f3e977-ebcf-4713-991d-a1eb09c8ce75@kernel.org>
+Subject: Re: [PATCH 5/7] powerpc/numa: Consolidate associativity lookup in
+ parse_numa_properties
+To: Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Peter Zijlstra <peterz@infradead.org>, linux-kernel@vger.kernel.org
+References: <20261016110412.1380298-1-srikar@linux.ibm.com>
+ <20261016110412.1380298-6-srikar@linux.ibm.com>
 Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <13f3e977-ebcf-4713-991d-a1eb09c8ce75@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <20261016110412.1380298-6-srikar@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX6IttJJw0gSeo
+ t6S84ijAwd8i0mUQLspPnfECrX70BmxaI45eeKkdphN/pi3hSd0JRaUD8T/AmECt0J5i37iJTGh
+ lCWU/7k9d8tRqp2zzmj3x44Ti1UsQgzRbEzkMuAFqzBvChpgVXcr6wfTRaWz+LHB/mvBLSzPg6/
+ J8K38kRK93fClqMBn/vSPUKiN7tPSYyUiqjVzp6f/0V93cCqP4H1GZ7UQY+nE9QQ4jIcPBL428E
+ q7k4Fgyo1XMUcEwpcKKIwXQOIVjzeYEvaUuGRu8afhglkv1gMMapyTsqmmwXR7r0Plgrhp227/g
+ rW1O8dCC8uEOXl4lYlyh3Dki27GA2NUMADYqbMEbDe/k3KZ5CwKXcc0pMj2QSh21S4WEPsv4ppf
+ zL2ZxuwYrr2PlLLLcz3f4FZ5L7HdvPb9u+HULdKd8gf5k4FU/wbnFr1yDC+00Pq/vk35qg5zcZh
+ RwAiQYJNWJb8Z9DD0DQ==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b17cfff cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=k7X8_iN7eQHxbMp3URMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: CT-kecNrSmiok5lRfUbr2hv2lhSdIDiN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX/qwjiGJGosAi
+ EXTsxkj6OyXImB2m6GjtKpDwtIFDR45tXRFKsDVn7fauhNrF56ZC2i3vOo+EnDD2Y2weG7QjtmX
+ guCuj+4+EM7+yK5hMKqogVOrkIF2MMA=
+X-Proofpoint-ORIG-GUID: JGYqBq7GEWLQ1yPfFkQb9zQbj_MTy1-M
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 
-Hi Hans,
 
-On 12/4/26 15:02, Hans Verkuil wrote:
-> On 04/12/2026 14:12, Michael Riesch wrote:
->> Hi Mattijs and Hans,
->>
->> Thanks for this interesting work.
->>
->> If I may chime in here:
->>
->> On 12/3/26 11:36, Hans Verkuil wrote:
->>> [...]
->>>> This has been tested on a SK-AM69 board on top of the following series:
->>>> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
->>>> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
->>>
->>> Sorry for the late reply, I was ill for a bit, then very busy.
->>>
->>> So what I really want to see is an RFC post explaining the outlines of how this
->>> feature is designed.
->>>
->>> So not a patch series, that comes next. Just a high-level design document. And not
->>> just explaining the design, but also the reasons for making the choices that went
->>> into that design. I.e.: 'I decided to choose this method, because...'.
->>>
->>> The cover letter goes some way into that direction, but it is lacking the reasoning
->>> behind the choices. It also seems geared towards failing sensors. But what if a CSI
->>> bridge fails? A camera flash chip? A lens driver?
->>>
->>> A practical real-life example is also with FPGA devices where part of the video pipeline
->>> is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
->>> save power when the device goes into standby? Can this uAPI be used to signal that it is
->>> gone, and when the FPGA is reloaded later, that it is back?
->>>
->>> In other words, think big. And it is fine if we decide not to support certain use-cases,
->>> either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
->>>
->>> I have loads of questions: what about critical devices that must be present for the
->>> device to work? Who decides what is critical and what failures can be tolerated? If a
->>> device does not come up, how long do you wait before deciding it is broken? Can that
->>> be implemented in the media core or is that userspace that decides?
->>
->> With any recent camera/video capture hardware there are several
->> different use cases with different hardware requirements. To make this
->> future proof, we need to accept that only the user space knows which
->> devices are relevant and what (if any) the plan B is when plan A does
->> not have all the hardware it requires.
->>
->> If we accept the above, we don't have to try to be super smart about
->> which device is relevant in the kernel. All the kernel can do (and
->> should do) is offer the available hardware (where the availability
->> status may be distinguished, e.g., "present in DT + module loaded",
->> "hardware actually present", ...) and notify the user space about any
->> changes. Anything hardware related is still the kernel's job.
->>
->> With this in mind, the answers to your questions are
->>  - The kernel does not distinguish between critical and uncritical
->>    devices.
->>  - User space.
->>  - This likely depends on the hardware and thus is up to the device
->>    driver.
->>  - User space.
->>
->>> What happens when a device breaks after bring up: who decides when it is broken? And
->>> what can be tolerated and what failure is critical?
->>
->>  - The device driver.
->>  - This likely depends on the use case and thus is up to the user space.
->>
->>> And of course how to enable this mechanism. You chose a module parameter for the
->>> mc module, but that will enable it for all drivers that use the mc. I don't think
->>> that's right. It should be specific to the top-level bridge driver. A module parameter
->>> for that driver makes sense, and it can pass that on to the media device when it is
->>> created.
->>
->> Looking at the current situation, I would agree that this should be
->> something specific to the media device. Which AFAIK corresponds to the
->> "top-level bridge driver".
->>
->> However, please let us stop thinking about such a top-level bridge. The
->> assumption that there is always a thing like that in any recent hardware
->> does not hold. What entity would be the top-level bridge driver in e.g.
->> the RK3588 VICAP/ISP hardware? See the shared media controller
->> discussion that we had in Nice earlier this year. Let's expect e.g. the
->> rkcif driver and the rkisp2 driver to share a media device in the
->> future. Which module param would win in this case?
->>
->> Let us hide this behind a module parameter for MC, or a kernel config
->> option, or both. Default to non-tolerant behavior, naturally. And if
->> someone enables the fault tolerant magic, trust them to handle it
->> properly in user space.
-> 
-> So will you write the RFC? Or Mattijs? Or someone else? I want to see an RFC for
-> this feature, I've been asking for that for years. It's very frustrating that this
-> RFC is still not written.
 
-Mattijs and I will write a text-only (no patches) RFC and send it out.
-Let's continue the discussion in the new thread then.
+On 10/16/26 4:34 PM, Srikar Dronamraju wrote:
+> Refactor the CPU associativity lookup logic to reduce code nesting and
+> improve readability. Previously, the code had separate paths for VPHN
+> and device tree lookups with duplicated processing logic.
+> 
+> Consolidate the lookup into a unified flow:
+> 1. Try VPHN associativity if firmware supports it
+> 2. Fall back to device tree associativity if VPHN fails or unavailable
+> 3. Process the associativity information once, regardless of source
+> 
+> No functional change is intended. Both VPHN and device tree paths
+> continue to work as before, with the common associativity processing
+> performed in one place.
+> 
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+> ---
+>   arch/powerpc/mm/numa.c | 31 ++++++++++++++++---------------
+>   1 file changed, 16 insertions(+), 15 deletions(-)
+> 
+> diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
+> index ffdb07b995a8..c2aefb60ed5a 100644
+> --- a/arch/powerpc/mm/numa.c
+> +++ b/arch/powerpc/mm/numa.c
+> @@ -920,6 +920,7 @@ static int detect_and_enable_coregroup(const __be32 *associativity, int index)
+>   
+>   static int __init parse_numa_properties(void)
+>   {
+> +	bool vphn = firmware_has_feature(FW_FEATURE_VPHN);
+>   	struct device_node *memory, *pci;
+>   	int default_nid = 0, index = 0;
+>   	const __be32 *associativity;
+> @@ -951,17 +952,16 @@ static int __init parse_numa_properties(void)
+>   	 */
+>   	for_each_present_cpu(i) {
+>   		__be32 vphn_assoc[VPHN_ASSOC_BUFSIZE];
+> +		struct device_node *cpu = NULL;
 
-Best regards,
-Michael
+Can you name it as cpu_node please? other that that, it looks good.
 
-> 
-> Regards,
-> 
-> 	Hans
-> 
->>
->>>
->>> I wonder if it has to be even more granular, i.e. select it for a specific instance
->>> of a bridge driver device. That might be overkill.
->>>
->>> Regards,
->>>
->>> 	Hans
->>>
->>>>
->>>> Thanks,
->>>> Mattijs
->>>> [...]
->>
->> Best regards,
->> Michael
->>
->>
-> 
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+
+>   		int nid = NUMA_NO_NODE;
+>   
+> -		memset(vphn_assoc, 0, VPHN_ASSOC_BUFSIZE * sizeof(__be32));
+> -
+> -		if (vphn_get_associativity(i, vphn_assoc) == 0) {
+> -			nid = associativity_to_nid(vphn_assoc);
+> -			initialize_form1_numa_distance(vphn_assoc);
+> -			index = detect_and_enable_coregroup(vphn_assoc, index);
+> -		} else {
+> -			struct device_node *cpu;
+> -
+> +		associativity = NULL;
+> +		if (vphn) {
+> +			memset(vphn_assoc, 0, VPHN_ASSOC_BUFSIZE * sizeof(__be32));
+> +			if (vphn_get_associativity(i, vphn_assoc) == 0)
+> +				associativity = vphn_assoc;
+> +		}
+> +		if (!associativity) {
+>   			/*
+>   			 * Don't fall back to default_nid yet -- we will plug
+>   			 * cpus into nodes once the memory scan has discovered
+> @@ -971,13 +971,14 @@ static int __init parse_numa_properties(void)
+>   			BUG_ON(!cpu);
+>   
+>   			associativity = of_get_associativity(cpu);
+> -			if (associativity) {
+> -				nid = associativity_to_nid(associativity);
+> -				index = detect_and_enable_coregroup(associativity, index);
+> -				initialize_form1_numa_distance(associativity);
+> -			}
+> -			of_node_put(cpu);
+>   		}
+> +		if (associativity) {
+> +			nid = associativity_to_nid(associativity);
+> +			initialize_form1_numa_distance(associativity);
+> +			index = detect_and_enable_coregroup(associativity, index);
+> +		}
+> +		if (cpu)
+> +			of_node_put(cpu);
+>   
+>   		/* node_set_online() is an UB if 'nid' is negative */
+>   		if (likely(nid >= 0) && numa_enabled)
 
