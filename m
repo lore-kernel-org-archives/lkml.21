@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773511;
-	b=3N9df0hZym1Cfq9JUpaCj4Wtu9UANbhAWpUYzlF10r7+4dFqSVCGqhnftK5k84HFjSAR
-	 YYNOZqcCJ77WXYFdLSW3Pc04ljrIEfc9b0BGvvkDUVny78F0MYYCxZwN7X6s7zdjLJTub
-	 RFkoMLiFcyaY9Itj/hoC3I5lBEzlRiI47B8gfVlGEwt6x0/shuZP5m7GmusvFHSR3vbt7
-	 qec+XRquixVtS+c9oZVKpMlQqBve8DfOZjLhXX+cPD2jiihSILZnObs5VHUKehc/pS+BS
-	 p9odpb3L58fGprfpRxQMN9Jfg6ebtiFnuRA+5ZgHHOluEnbaN63fr8gsZ29/PwEQAug==
+	t=1796773568;
+	b=ZyoXLr+3e2mgE5Qj/kqkd3Szc7reW6saXTCMN8vpSERCovH5vVAuZjDy4xadBmSI/l+Y
+	 WKt8SM9k1OFjiRQyhu33M1aEdlHo6AEp55WBUOlp/YT51dxfGpffhOxEKvqwRxwz4Cen+
+	 effVmQx8rAIr7Cf+oJar0xJ5pPZH1faU5t9qD6TyZSEhTE7cNJOuZg/RJt+pGp2CQKEUX
+	 D9BSHZ0gqIptpYrRmBk7uSkCauZwcf86DWWLYWKouyzHuTHvW1tQRzLaOffbtPwuU5pUU
+	 khBKqkAg77nZQYNeKZ0nrVRykpbEBHrBLJYCSLxc6vsbrHsuSvukj2vwnYg22sxSu2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773568;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wKmsNhj8k+xXK/aa4Dlhc9izm1uQH9ZOaF/WWymAa3Q=;
-	b=FWq0RLPbHe/OyeNVRVpVj/mkT/xea4k0UuKIOJ2n7Dit7dxFtUTSYrGyw3jDtctws1GZ
-	 K3XlS0RylLYrwTMsUQpqrS1mZX/J29SBAWXNfPeFtyaj/xMMgxB4jZUEpBTl0C3faNJko
-	 xl8anE5lbtlcKkek3+0QZk+zxOOZRGLjK5gAEB62RcMPgbF8Ey8KbGjiKP54K2vdQz0WS
-	 IC8uxB+5luxg5TGooFfds8wYzooczMyh3lHpeuJrreZGIlNc6AoY0R6pwcnw7v+Mjw4r6
-	 FauJrABjHK/ql0T6C0x2XSi13/kGclDodNnML4rmPxqq8zLhR172728JiqUHvegFy6g==
+	bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
+	b=FIHgIvySYQWh7j9VgS2TNgFJuAOhLr0Uoaall7MnKdbPmv5/9ilYdBSDAnuMT59ErXIT
+	 /kCX1unmpizXFWe/HUTekHH1afhU+pdX+96qbLNO/v89YB5O1F7jV+2b943sLklvt7PJ5
+	 X9htXKd/PgntAPY6gHHKo+mFQDbD6Jpy9BOXE5HfGEdybrGNPbBdyIk3jUCDmakVvgeUt
+	 tUmhh7xcJPp2vTEUgL774fy1NLKJ22tnuFuTjxfljoOmmE6R4YEaTr1T6PDYz/4Kvwoa4
+	 r6ON6LKlQZA6+BQsEte+intFi5cGnqjLB8oE53+3B5+dYODqO8F1KK+rVX8HqPZYS5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xrua4Dsp;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K3w8SnCP;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8834606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8834606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA28606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:46:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA28606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xrua4Dsp
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a0f79047so522676eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:45:10 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K3w8SnCP
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5fdc87a66so630663c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:46:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773510; x=1797378310; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796773568; x=1797378368; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wKmsNhj8k+xXK/aa4Dlhc9izm1uQH9ZOaF/WWymAa3Q=;
-        b=Xrua4DspCwD7T2bwvmNw0e9vbuF28Tv1GlLYQJtTuMIEePQmgm5Y1o+5NTL5m6FRys
-         7tILPhnlvsfyesvYHZsSdG08pgsaMpYomxgUr92YPK8CBfvBDRKBWGfePMYHKAguhVob
-         U+cZRQsJoMf/3TPQvAdu35oQQKFdUwsQ2DFbq8cNmtmiSiHf75N8CbTFNjimpDMjkoYW
-         Euw6VO5su4Ag9BTIEKQqb4Qy8rr+MTYwwb9gcI/MXV62elQbqgr7szy2xxzb7A5cJh1p
-         LCnUBYL43hw+pLk8LBozR2ljlsqnXfFB+W6jXC/nD+PFVFDVgToiX5zpd6l1HSz0+SfQ
-         EwuQ==
+        bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
+        b=K3w8SnCPUV2DA9ZdxiQlljFk8NLD5Ku3v70Wjywh4GwPJx2vf1ZFKdIJQHKiKULPCg
+         rEoMFBjvAb47YmduDrioUGHhS9xpThiHfr8s9FR9Fs8tCoqlPMoAsQeQKFYdCIVeJ5Rr
+         C5zsadEdgCV32vIkl/4aRJdMJKPGcqJHJB9jrRwPLaF5Yyk367TTdEB6tFWWsMJf/Dy9
+         HwafNFYmlzCfnmT1is2oGq0VYyUq1jRd1JDRqPCkbxVvqc0JuSp/FQk7PHbuQptMeGOH
+         sAjmCh5lvZ1LDIQXipVL60280cPBvv85cFtiZME/TE7tmPlQ/cY05CvY3VOUZSrEjwzW
+         QChg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773510; x=1797378310;
+        d=1e100.net; s=20260707; t=1796773568; x=1797378368;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wKmsNhj8k+xXK/aa4Dlhc9izm1uQH9ZOaF/WWymAa3Q=;
-        b=sU/DMKO7Wckprgp35ASQddz0CmSWgWYZ6ZN/3pyliVlwN4oJ8jjdgCDO+qtt8j+gh0
-         Krg56dXDwpurxMDZgI5NcVubzWeJ6nnnMU1wTuzIpoM9AfEdnuEAhpvg2RQresQ93Kdq
-         p9D4/IspH5Ynhcfx6ie8jyUGPB2wVDXjzcNoljBThDyrxeBAn/70hkn7xiHEELnHIUrT
-         czujOfV87M8QjWtc2kzntCJTJFv3K/pEkp42uBIh1IVNjDU2tglqTpFpf5TrwrhK9Wz/
-         3i2eD6qkcXnElasd1iAwc0PMU4lcIlBmbTMuI+/mUhlNPodn15WsLr6bexUdmj3IsrvD
-         F/BQ==
-X-Forwarded-Encrypted: i=1; AL+hErGf6pxGXOAuZMhO6IhI2yKvt/r6dY9yIZ2zJDS/gsyHIF8ocq7mk5O77rv7pRl+vqTzElRO85t+u96WfN8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFryZ+2r82Y3GnjcLuUh7Gloyee/Sho8pESjH2G2+vIvseja6U
-	3iWpVIwL2uHcYFZZp0tcz7LiANPScPlbbZ0X9f02rVB8zMsyU8cHoKhB3+lhP6qvglVlZYlpjiP
-	HHw==
-X-Received: from dybmh6.prod.google.com ([2002:a05:7301:f06:b0:386:e30f:2e14])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:488a:b0:386:de41:be4e
- with SMTP id 5a478bee46e88-389bc61e879mr855484eec.27.1796773509647; Tue, 08
- Dec 2026 15:45:09 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:45:08 +0000
+        bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
+        b=zWDdFnH8R3WMXNqKf48IrYky2GvMgjPlQlV7Ui0lFXzEOyIoe6vfPPaPF8UII7CpgZ
+         aas7I/7T+2mvi6GPOe7ONvD/NbWHnGjMe7BV2iMMiIT02eQfHdIcD/uVbADrHpB/3ex0
+         EsnoD3vJiMITRZdAhY8kbX6NQClHPwmsjftNHQmpuY+KdnDWHkoOWL45VVQOsiFx2fUv
+         TqOu27BGUTApW/p9mGmURUbMouX8IxsTdo0P3GjcBiDiXvbuRBDVJD7nO1RObz7iQicI
+         vz4SHu1221q8X0Z0EQmKEKAoZPLNsko2SNyvCAq7Md3ItIjZ+75FpqrJiTV0e1OkGLyQ
+         Yyew==
+X-Forwarded-Encrypted: i=1; AL+hErGmrTrLLGNkTuZSYo2zkgQ4/o6ZK3x2ZjAcSo3RJju1LO3Vwi2dk9YPBD192izoHsRPvOYEEKQ1QuKso68=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gbcNKyPHuRE5sNviQOGlyEpqP/vEKBbZDdzJyDNhpeSII9ogt
+	HIM7XRwyuoMM30Ey4TuwqlA11Y86J31wkRxoFWx4vAerrxCWf8ZyGizrRlBChH41NCZRRiKInFh
+	1XA==
+X-Received: from dlgo1-n1.prod.google.com ([2002:a05:7022:b1c1:10b0:1b5:9ce:e6d5])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b056:20b0:1b5:709f:d510
+ with SMTP id a92af1059eb24-1b5fe85be6bmr682108c88.22.1796773567336; Tue, 08
+ Dec 2026 15:46:07 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:46:04 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,42 +77,32 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208234508.1912433-1-elkin@google.com>
-Subject: [PATCH] platform/x86/amd/pmf: clear TEE pointers on init unwind and deinit
+Message-ID: <20261208234604.1914264-1-elkin@google.com>
+Subject: [PATCH] soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup failure
 From: Elkin Cruz <elkin@google.com>
-To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, Hans de Goede <hansg@kernel.org>, 
-	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, llvm@lists.linux.dev, 
-	irogers@google.com, linux-kernel@vger.kernel.org, 
+To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com, linux-kernel@vger.kernel.org, 
 	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Commit 93103d56650d ("platform/x86/amd: pmf: Prevent
-amd_pmf_tee_deinit() from running twice") cleared dev->tee_ctx on
-tee_client_open_context() failure and in amd_pmf_tee_deinit(), but left
-the remaining unwind labels and shared-memory pointers uncleared:
+In qcom_llcc_probe(), if platform_get_irq_optional() fails with an error
+other than -ENXIO (for example -EPROBE_DEFER), probe returns directly
+instead of jumping to the err label. Because devres frees the allocated
+llcc_drv_data on probe failure, the global drv_data pointer is left
+dangling at freed memory: subsequent llcc_slice_getd() calls hit a
+use-after-free, and deferred probe retries fail immediately with -EBUSY
+at the if (!IS_ERR(drv_data)) guard.
 
-1. In amd_pmf_tee_init(), if amd_pmf_ta_open_session(),
-   tee_shm_alloc_kernel_buf(), or tee_shm_get_va() fails, the out_shm,
-   out_sess, and out_ctx paths leave dev->tee_ctx, dev->fw_shm_pool,
-   and dev->shbuf holding freed handles or ERR_PTR() values. During
-   hibernation restore, amd_pmf_restore_handler() ignores the return
-   value of amd_pmf_reinit_ta(), so a failed re-init leaves stale
-   pointers in struct amd_pmf_dev that later callers (such as
-   amd_pmf_tee_deinit() on freeze/remove or amd_pmf_invoke_cmd_enact())
-   double-free or dereference.
-2. In amd_pmf_tee_deinit(), freeing dev->fw_shm_pool without clearing
-   dev->shbuf and dev->fw_shm_pool leaves a dangling virtual address in
-   dev->shbuf; userspace IOCTL_AMD_PMF_POPULATE_DATA calls into
-   amd_pmf_populate_data(), which only checks if (!pdev->shbuf) before
-   dereferencing it.
+Additionally, resetting drv_data unconditionally to ERR_PTR(-ENODEV) at
+the err label turns a deferred probe into a permanent -ENODEV error for
+concurrent consumers calling llcc_slice_getd() before probe retries.
 
-Clear dev->fw_shm_pool, dev->shbuf, dev->session_id, and dev->tee_ctx
-across all error paths in amd_pmf_tee_init(), and clear dev->shbuf
-before tee_shm_free() along with dev->fw_shm_pool and dev->session_id
-in amd_pmf_tee_deinit().
+Jump to err on platform_get_irq_optional() failure and restore drv_data
+to ERR_PTR(-EPROBE_DEFER) when ret == -EPROBE_DEFER.
 
-Fixes: ac052d8c08f9 ("platform/x86/amd/pmf: Add PMF TEE interface")
+Fixes: c708b7141c6a ("soc: qcom: llcc-qcom: Handle errors from optional IRQ lookup")
+Fixes: 72d1cd033154 ("qcom: soc: llcc-slice: Clear the global drv_data pointer on error")
 Cc: stable@vger.kernel.org
 Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
@@ -125,55 +115,37 @@ then checked against linux-next (not runtime-tested on hardware).
 Thanks,
 Elkin
 
- drivers/platform/x86/amd/pmf/tee-if.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/soc/qcom/llcc-qcom.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/platform/x86/amd/pmf/tee-if.c b/drivers/platform/x86/amd/pmf/tee-if.c
-index 2ed2ea4abeb6..d14215adcdf1 100644
---- a/drivers/platform/x86/amd/pmf/tee-if.c
-+++ b/drivers/platform/x86/amd/pmf/tee-if.c
-@@ -508,6 +508,7 @@ int amd_pmf_tee_init(struct amd_pmf_dev *dev, const uuid_t *uuid)
- 	if (IS_ERR(dev->fw_shm_pool)) {
- 		dev_err(dev->dev, "Failed to alloc TEE shared memory\n");
- 		ret = PTR_ERR(dev->fw_shm_pool);
-+		dev->fw_shm_pool = NULL;
- 		goto out_sess;
+diff --git a/drivers/soc/qcom/llcc-qcom.c b/drivers/soc/qcom/llcc-qcom.c
+index d0d83a317adf..74ff016e9cd0 100644
+--- a/drivers/soc/qcom/llcc-qcom.c
++++ b/drivers/soc/qcom/llcc-qcom.c
+@@ -5877,9 +5877,11 @@ static int qcom_llcc_probe(struct platform_device *pdev)
  	}
  
-@@ -515,6 +516,7 @@ int amd_pmf_tee_init(struct amd_pmf_dev *dev, const uuid_t *uuid)
- 	if (IS_ERR(dev->shbuf)) {
- 		dev_err(dev->dev, "Failed to get TEE virtual address\n");
- 		ret = PTR_ERR(dev->shbuf);
-+		dev->shbuf = NULL;
- 		goto out_shm;
- 	}
- 	dev_dbg(dev->dev, "TEE init done\n");
-@@ -523,10 +525,13 @@ int amd_pmf_tee_init(struct amd_pmf_dev *dev, const uuid_t *uuid)
+ 	drv_data->ecc_irq = platform_get_irq_optional(pdev, 0);
+-	if (drv_data->ecc_irq < 0 && drv_data->ecc_irq != -ENXIO)
+-		return dev_err_probe(&pdev->dev, drv_data->ecc_irq,
+-				     "failed to get IRQ resource\n");
++	if (drv_data->ecc_irq < 0 && drv_data->ecc_irq != -ENXIO) {
++		ret = dev_err_probe(&pdev->dev, drv_data->ecc_irq,
++				    "failed to get IRQ resource\n");
++		goto err;
++	}
  
- out_shm:
- 	tee_shm_free(dev->fw_shm_pool);
-+	dev->fw_shm_pool = NULL;
- out_sess:
- 	tee_client_close_session(dev->tee_ctx, dev->session_id);
-+	dev->session_id = 0;
- out_ctx:
- 	tee_client_close_context(dev->tee_ctx);
-+	dev->tee_ctx = NULL;
+ 	drv_data->edac_reg_offset = cfg->edac_reg_offset;
+ 	drv_data->ecc_irq_configured = cfg->irq_configured;
+@@ -5909,7 +5911,7 @@ static int qcom_llcc_probe(struct platform_device *pdev)
  
+ 	return 0;
+ err:
+-	drv_data = ERR_PTR(-ENODEV);
++	drv_data = ERR_PTR(ret == -EPROBE_DEFER ? -EPROBE_DEFER : -ENODEV);
  	return ret;
  }
-@@ -535,8 +540,11 @@ void amd_pmf_tee_deinit(struct amd_pmf_dev *dev)
- {
- 	if (!dev->tee_ctx)
- 		return;
-+	dev->shbuf = NULL;
- 	tee_shm_free(dev->fw_shm_pool);
-+	dev->fw_shm_pool = NULL;
- 	tee_client_close_session(dev->tee_ctx, dev->session_id);
-+	dev->session_id = 0;
- 	tee_client_close_context(dev->tee_ctx);
- 	dev->tee_ctx = NULL;
- }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
