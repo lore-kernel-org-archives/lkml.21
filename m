@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766242;
-	b=pc+kxnRigXXk8j9cqHeVdwa4VYS+DvKB0tulnDjDdwrHlkTY58W6eYsXQdFazPra8G5Z
-	 6IlsovOCDeL4ipUAOCpmCk1gNuIg/Ae2xpRVQqvkWOAnaSiP/QQhIEhCf0eHKiLS590Cy
-	 4ScLFnW5WnDt0OTd+BhLXttuVOf6NZb9bLLslOEveF6STP90J9UxCINw3TXXU0lyB6rwF
-	 VJRf3sQFDvMzQerqC1OwIf1JMP+3qWSjE823rHN8f9eT8NHx05k1eP000usUNU3VsUd0b
-	 qps71FC2CXZffZ0znVjDtSqyFz/BML7q3LUho+cFPV98PcyLtBUVd+dmDT5pEAC/x6g==
+	t=1796766282;
+	b=AOFNfa8IiMQGL64h/3PrAIvkDYFhavNVcHYXwBYioJz3q8RjI8cD6U2+UhV9MWbMP3V7
+	 vLXOnBIw13A82iraSsOu1NUSaRDBbbyqh2qvmooNPHW5I7d4M4XObtWlN/vbF4RCsRC5G
+	 am4pMDnXrFEkJqdvOm2SxASiWdaFYxdjRibl6zerz71zX+RWQiz5QIQEURuaABmSBbKmX
+	 Tyb3sahW0YOo/4rkMIOaDeZsQpnyjLfWIXyw2rnm8QftWPVvek+9ersLWySUySvtYhqmh
+	 FzAJGMoMm300UfCiznO8t6n7ONKPKBcaZn8x/0SKb7+aLCTslxkMsyVe/38qMI6KNAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766242;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=OvwRJTR80gLb/jr4Lf+iHlRtDfZr73gTKNvsF+Z8BFU=;
-	b=tEXWr6ec8VSgEfNk3iYUmkYhGRrJvBUL29PXwj4E/kHChgo0iqJbsR8ZldrVGa0n1JaW
-	 qetUihHypWQq8UdbC9k3vLNK8EaZMjYNWDH1YCPgfGFTvdcU0pjBM2zVYtpE2+bTfK6U5
-	 61GOZaDnBIfh5ayjh708prEg0giBZOFmLADwPDIkunOC3isTU5r7tZ0iWBf3+5eSnr8N/
-	 9qdqZ0guUoVobH7gKde2Z17vhmyqKPX1N7mDyevLGWWAoj8U1PWY1snBfaHQNa/4UIfI3
-	 Ax63+LZOSboEITjZ9tgJGez1/Yt4lBbCZjf4cZrykrJLPeW7WsagXw7DzqAyH4riDBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766282;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
+	bh=A2Av5itgUc97hsmE9Bi0qxzpo9X8hzNorX2uqdwgEB0=;
+	b=qDlaHEACqutuonoaHWLYqQ/uMPQvhFX4XB8REe/u2ZThluztTaDgQZRXL4A8YIsQXgFK
+	 G7WCr/lZONx4O5kvfDfEKjUkQWKni2po5uzZ/a6WzQvA5WIEAQdL+xqd+Dy9Fh9q3n/QU
+	 TadYZI2hHMZV68vh2KEjUjU7wsNmmrVfLfXXAg1yvmjfPo4ltDpZCu1wa0/YaVSrF6h9V
+	 nG0uwNTxQq5jkSjn/vh2EJsevyBUcODIw+VOGxZ/MnecdKvLeXac+eYxAO0/GhWIhAcHU
+	 SKTZuFvn0IuSbzyq7k2HL4ljVMa6zPtaU6VJIzDBinuxzVDee4epjATNrONMPl1Yngw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cN6L6pBB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7DupED1;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A3A606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:44:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D043606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D043606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cN6L6pBB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DF81F00A06;
-	Tue,  8 Dec 2026 21:44:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766242;
-	bh=OvwRJTR80gLb/jr4Lf+iHlRtDfZr73gTKNvsF+Z8BFU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cN6L6pBByQk0KNAqpFUBOzHQQj/g0emKMaOKBCqX8fki77VbUzDj1a9cXU0o+cW09
-	 jWa51+7CQi8kJu/bkLhliWSYSClUM9LXVAUNlQqTby27k4iYC1XNPZWOr7Xd1Nmt0H
-	 KAOq2KOh0l7pZaMsKZSZUyC/fHasF9HxXy2uQOqootFrByfo0C6e3sgzJAWdpJLvzb
-	 5TvQ+p7Roy+78+75Q8qaCrM74TlJyJeymaUKPmNwe/WDZIPf43nIAjHw5FhnO5y730
-	 pkNqKMV9MXp87SnW4rS7H3ZHm70xrhsk1tUd6JPB/dhf9S0d6w08uIJPlAUsBHAfsR
-	 nsOrEKgjrBdAg==
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 47B1D198004A;
-	Tue,  8 Dec 2026 16:43:55 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 16:43:58 -0500
-X-ME-Sender: <xms:GnoYa5hh8JlBy5V5ROK8KG6YDLG2VV9jpW2s9xyD_vv3rPimMe_DLw>
-    <xme:GnoYawFh_Jp0rjVYKOa_xO3NL7TYCCNByfaxrSz6hvqUjAAX4SwNY0qXyyC8adUn8
-    8ZIqikAPoIhosPDBbChWWXUSIsGo5TSg4HXiT6Wbks_EuHYptxy-Hl5gQ>
-X-ME-Received: <xmr:GnoYa3M5XYBvxldayz1OYFqgd3TSrP8GO8QhpH5VV44F_B2RhHTAoQmmA1s>
-X-ME-Proxy-Cause: dmFkZTE9SCD45s1J/A1ovFZQ/6KExZi2+/ELhzLA+OuzXh8GGhaRZ89xm51wi08kJ3QAg+
-    XAe+uxeZPwybirzpeCw9TgTPOYHaqvCVzUxfyv3soMSi+/P0Qk0w48C7ASK//nrRpyFEmu
-    jk1WrA/sZqM6tHzW3aBs2mZGRU/w3FJ7BQ3lNBH0iM7j5U1oAU2sQT6meNvVTDpFEdacLz
-    jVqy46kp7ckTQn+zWbNaD/wPhoRGJIpCrHGZ8rTCp4cdH1bPXvDNL4UwPMUmj2P8xbIwVY
-    FCDGZbYanqP/qM4n/qmKiLkfHV7+i2owHJGQZ6PXDiN3eFgy3v8X5W6JVUBuTdRPrxkKHx
-    f93ONsBjy0TFVmeDks3IswZOLrfOn+1QXWY8rwJCbEn6fT/wVxXSU8ng0+tJhCR/nnbRlF
-    P36YgFOieXSiW51Ozys0zFqg9pFi2J6791yAtq3YduANAd8ccMKGWoI3xWcKUFWjzkjo9x
-    xXf796D5SLifJYaNZ+WcSZ4R0K3/Ghh0xoR6l9QQrMCg19voa7gFj3yX/NJTetWxyrKAEe
-    gTYFWSSqgxHA4bWOP9QBlrOAujYvwatHMaUkkQ1M+J59BvR4Gzxg9ADo8UI7D3lJijTqU5
-    nSjeu6cuAKrRSD54IvJv7U8oMuwt0+vm7CB583JG/zKtccdCPJNuoFSqzZDA
-X-ME-Proxy: <xmx:GnoYazM8KMX86Zy3eisl50heYdfpPrY2qR2DkU3L89BO6838GwPHfA>
-    <xmx:GnoYazXRTWxa1Y83PqIrN0LVDu5JnosbmyR9RJaaz3UNaXJh_LDGVQ>
-    <xmx:GnoYa-uzF60DHXzTdEPDzCmXbuEnj3THWXI9hTS4XafOzSwdw4XDdw>
-    <xmx:GnoYa81OocnAkzK4Lb9H5xveJUXLZopBYZxTESa3hmM33NpqilQcUQ>
-    <xmx:GnoYay46mUDmaHiS3GDAG9AIKqAsGCyGIsVJ0ielY8jGmHscQ5LqGCMn>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 16:43:53 -0500 (EST)
-Date: Tue, 8 Dec 2026 13:43:52 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Rik van Riel <riel@surriel.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, Dev Jain <dev.jain@arm.com>, 
-	Qi Wu <shijing.wuqi@linux.alibaba.com>, Harry Yoo <harry@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Mel Gorman <mgorman@techsingularity.net>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, Dmitry Ilvokhin <d@ilvokhin.com>
-Subject: Re: [PATCH 0/4] mm: page_alloc: compaction_capture() fixes
-Message-ID: <axh5MrOuj5xRJfvX@shutemov.name>
-References: <20261207182441.2810512-1-kas@kernel.org>
- <23dbfa903f133a435079f09f213644486dd7678c.camel@surriel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7DupED1
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e3b22e971so158507f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:44:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796766281; x=1797371081; darn=vger.kernel.org;
+        h=content-type:in-reply-to:autocrypt:from:content-language:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=A2Av5itgUc97hsmE9Bi0qxzpo9X8hzNorX2uqdwgEB0=;
+        b=M7DupED1mHsGSZCc56Q0QkGdKA8VJbg7Y3S18F78yzMj9rMsXqFU0hdQxBorjiuZ9y
+         OI0kHE2sZR7tDJl/GX1lOB7rH0F+m6gZgcy5yHc8hwalkfu+hlWNVlIjNkxgdHyrRE9z
+         vgAk/ug4ibnJCJCZ1za5fMPBc+lRyotDAJoZZgvKyv0Ik3gyfrn6ttu5kHDEdfP0WiVz
+         psmWA7qEISOMUEO3Y2Ixpk+sGgl2gLLHBbRcXJPrwArT8fdleZsM33sbxAj/xwMBsTRd
+         jpx4FsUZtfnp8e4g6433vRIi8Fs4AUNjaiMdWTugxgW3txbebyUlK3vR4lW4y8z0qvUt
+         qdsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796766281; x=1797371081;
+        h=content-type:in-reply-to:autocrypt:from:content-language:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A2Av5itgUc97hsmE9Bi0qxzpo9X8hzNorX2uqdwgEB0=;
+        b=zzNgDCf1+UGHmHpn2vSVrydMYWViHj/mMX4t5sRQ5pbYmKxNRGrCnI3+hrY65DORZN
+         1QOB6g0+nwxOcfXXqbArFc5qX4EdMG6sSF9TZnv38lsbgU7GvEYza4G3XKtdFSxtzzDZ
+         zyiqcUVX8BCk1rmIx5Z/dXs+bq+nOTn9G+oCzzdzxBclW7KPIL0BXay67B6ufxm+mpCm
+         MINd+VoKNh19+EqQ3Ueibc094E08xUWNavDUHtPenIwlhxsutAIctbK4CeeV5PpNKCEL
+         kgnu2LEOqXYV9KyKhlzgc6Ed6NGFx90MtIszPb97Sr95dsydoHvFOtn5/gsJ1MB3y5v8
+         7mvg==
+X-Forwarded-Encrypted: i=1; AL+hErHj5R7HZdvwO2ZaIjTTusbvcrwpL9lVq80ckcOZlc/CwJGR2Tk0QZILLHgkqlej/3gU9fUf2k9O8jl5Yog=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdHCrLDcFba041xLAJ0TfowHKtgqS/wGi0PRA/bAGim0f7Xk9l
+	Gx2TAzmVht/OklLpk3Gg26YEC2SgF75Yr1i+N/4GcXMZcsPaJGuJ5uKA
+X-Gm-Gg: AZFdTZdMd+ySN6+hbCW5JNfCeWT3QXCMOizK761Dchav4iXjnrhm7opwKLj0Q/u7llF
+	bUybQ2RtpEr/jaQXnHB7/YYzGWq5JVsdxz01xKRj9yTcUcHIwPnQvu/4sAtotMPqu58FwLZfJaH
+	UZDn6KhbLyfJ0kFdEQOf3t6QH9sZR9D4E69Y26AR4zwL35MCTA4WWvhSsbL8hBv60Vw6VI9SNOL
+	9gJClX95xtxmetqUT+gHJAC834rc49asw0UU06w/JZrjNxanypYuFYGf/Q3WkWVf+/HN0Areoay
+	VTNCbrjojvG2Ke6oYwvXZ1rxyWU0lcNrKNEHWVtKmSMbHswyMdNCm1FRrgtoCF33mynGtAQuRTk
+	4rh5LI+h9yDR81SEAoo6aMBFN64YTtHh3bGnot89nhaQZuMdhGm4EaAz9K2PUATuSAIiWi0mYI9
+	NUxdw89TFH4AwmSqRyMbfBxi35i8kbQAGJI1z5iXfQscRTqHyWPM2alQu9twKD2JnlOi7w2WNZA
+	OHmyxx1HbkoEzn0evK7AO6Hkqx9I9liDwJENsrMUkPhz6hUSo7f1t0uFchdZ3E1hRqpDnDREFsF
+	gswlvRwFc1MX7cYs5cLyqp95aQTXjRi0PK/yuNJgncQXSOinuNlRFxgFv+ZNgPYFHtnvBK0yTQZ
+	JSvxyyUM6
+X-Received: by 2002:a05:6000:40c8:b0:4a4:14db:2348 with SMTP id ffacd0b85a97d-4e046ad66ecmr1311360f8f.35.1796766280455;
+        Tue, 08 Dec 2026 13:44:40 -0800 (PST)
+Received: from ?IPV6:2001:818:dc1d:c500:21cd:8ec9:48da:59ee? ([2001:818:dc1d:c500:21cd:8ec9:48da:59ee])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029c80c7csm1518310f8f.50.2026.12.08.13.44.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 13:44:39 -0800 (PST)
+Message-ID: <082900f0-c203-489f-b57e-ff26d8afd6e7@gmail.com>
+Date: Tue, 8 Dec 2026 21:44:37 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,201 +91,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="i4yqahi43e5jjpgz"
-Content-Disposition: inline
-In-Reply-To: <23dbfa903f133a435079f09f213644486dd7678c.camel@surriel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is
+ wired
+To: MuXian Chen <a18165943161@gmail.com>,
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+ Mario Limonciello <superm1@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Mario Limonciello <superm1@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+ Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, David Glushkov <david.glushkov@sntiq.com>,
+ linux-pci@vger.kernel.org
+References: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
+Content-Language: en-US
+From: Diogo Sousa <diogogsousa@gmail.com>
+Autocrypt: addr=diogogsousa@gmail.com; keydata=
+ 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
+ hq9XZVX1eRVA
+In-Reply-To: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------lyCgxBdWHGbg06m6zSqkEtJR"
 
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------lyCgxBdWHGbg06m6zSqkEtJR
+Content-Type: multipart/mixed; boundary="------------wPQmGz5lm4UUbkR0kEqWMHgL";
+ protected-headers="v1"; hp="clear"
+Message-ID: <082900f0-c203-489f-b57e-ff26d8afd6e7@gmail.com>
+Date: Tue, 8 Dec 2026 21:44:37 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is
+ wired
+To: MuXian Chen <a18165943161@gmail.com>,
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+ Mario Limonciello <superm1@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Mario Limonciello <superm1@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+ Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, David Glushkov <david.glushkov@sntiq.com>,
+ linux-pci@vger.kernel.org
+References: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
+Content-Language: en-US
+From: Diogo Sousa <diogogsousa@gmail.com>
+Autocrypt: addr=diogogsousa@gmail.com; keydata=
+ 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
+ hq9XZVX1eRVA
+In-Reply-To: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
 
---i4yqahi43e5jjpgz
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--------------wPQmGz5lm4UUbkR0kEqWMHgL
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-On Tue, Dec 08, 2026 at 12:21:11AM -0500, Rik van Riel wrote:
-> On Mon, 2026-12-07 at 10:24 -0800, Kiryl Shutsemau (Meta) wrote:
-> > 
-> > Rik, patch 4 also covers what your RFC 5/5 [2] does: a non-movable
-> > request taking a whole movable block.
-> > 
-> There's some fun stuff in that area.
-> 
-> Running a web server benchmark with defrag_mode=1, I
-> see an average 25 unmovable/reclaimable allocations
-> in movable page blocks, every second!
-> 
-> I know a lot of those are freed pretty quickly, but
-> over time this just ends up spreading unmovable and
-> reclaimable memory all over the place.
+T24gVGh1LCBEZWMgMDMsIDIwMjYgYXQgMTA6MDI6MTRQTSAtMDgwMCwgTXVYaWFuIENoZW4g
+d3JvdGU6DQogPiBCaW5kaW5nIHRoZSBmdW5jdGlvbiBvbiBzdWNoIGEgYm9hcmQgaGFzIG5v
+IHVwc2lkZSBhbmQgYSByZWFsIGNvc3Q6IHRoZQ0KID4gcHJvYmUgcGF0aCBydW5zIGFjcDZ4
+X2luaXQoKSBhbmQgdGhlIHJ1bnRpbWUgc3VzcGVuZCBwYXRoIHRoZW4gZ2F0ZXMgdGhlDQog
+PiBhdWRpbyBjbG9jayAoQUNQX0NMS01VWF9TRUwgPSAwKSBpbiBhY3A2eF9kZWluaXQoKS7C
+oCBUaGUgYmxvY2sgc2hhcmVzDQogPiB0aGF0IGNsb2NrIGRvbWFpbiB3aXRoIHRoZSBIREEg
+Y29udHJvbGxlciBvbiB0aGUgc2FtZSBQQ0kgc2VnbWVudCwgYW5kDQogPiBIREEgY2FuIGVu
+ZCB1cCB3aXRoDQogPg0KID7CoCDCoHNuZF9oZGFfaW50ZWwgMDAwMDowNjowMC42OiBDT1JC
+IHJlc2V0IHRpbWVvdXQjMiwgQ09SQlJQID0gNjU1MzUNCiA+DQogPiBzb21ldGltZXMgd2l0
+aG91dCByZWNvdmVyaW5nLg0KDQpIaSBNdVhpYW4sDQoNCkkndmUgYmVlbiBjaGFzaW5nIHRo
+ZSBzYW1lIHJlZ3Jlc3Npb24gb24gYW4gQVNVUyBST0cgU3RyaXggRzE2IEc2MTRGUiwNCmFu
+ZCBwb3N0ZWQgYSBQQ0kgcXVpcmsgZm9yIGl0IGluIE9jdG9iZXI6DQoNCmh0dHBzOi8vbG9y
+ZS5rZXJuZWwub3JnL2FsbC8yMDI2MTAxNjEzNTA0Mi40NDkxNC0xLWRpb2dvZ3NvdXNhQGdt
+YWlsLmNvbS8NCg0KSSB0aGluayB0aGUgdHJpZ2dlciBpcyBhIHJhY2UgYmV0d2VlbiB0aGUg
+X1BTMCBtZXRob2RzIG9mIHRoZSBBQ1AgYW5kDQpIREEgZnVuY3Rpb25zLCBub3QgdGhlIGNs
+b2NrIGdhdGluZy4gSW4gQU1EJ3MgQ1BNQUNQVjQgU1NEVCwgZWFjaCBfUFMwDQpzZXRzIGl0
+cyBmdW5jdGlvbidzICJwcmVzZW50IiBmbGFnIGFuZCB0aGVuIGNhbGxzIGEgbWV0aG9kIHRo
+YXQgcG93ZXJzDQp1cCB0aGUgc2hhcmVkIGF1ZGlvIGJsb2NrIG9ubHkgaWYgZXhhY3RseSBv
+bmUgZmxhZyBpcyBzZXQ6DQoNCiDCoCBNZXRob2QgKF9QUzAsIDAsIE5vdFNlcmlhbGl6ZWQp
+wqAgLy8gQUNQOyBBWkFMIHNldHMgTTI3OSBpbnN0ZWFkDQogwqAgew0KIMKgIMKgIMKgIE0y
+NzggPSBPbmUNCiDCoCDCoCDCoCBNMjc2ICgpDQogwqAgfQ0KDQogwqAgTWV0aG9kIChNMjc2
+LCAwLCBTZXJpYWxpemVkKQ0KIMKgIHsNCiDCoCDCoCDCoCBBY3F1aXJlIChNMjdFLCAweEZG
+RkYpDQogwqAgwqAgwqAgSWYgKCEoTTI3OCBeIE0yNzkpKQ0KIMKgIMKgIMKgIHsNCiDCoCDC
+oCDCoCDCoCDCoCBSZWxlYXNlIChNMjdFKQ0KIMKgIMKgIMKgIMKgIMKgIFJldHVybiAoWmVy
+bykNCiDCoCDCoCDCoCB9DQoNCiDCoCDCoCDCoCAvLyBQb3dlciB1cCB0aGUgYXVkaW8gYmxv
+Y2suDQogwqAgwqAgwqAgLi4uDQogwqAgfQ0KDQpUaGUgZmxhZ3MgYXJlIHNldCBvdXRzaWRl
+IHRoZSBtdXRleCwgYW5kIE0yNzYgcnVucyBkZWJ1ZyBwcmludCBtZXRob2RzDQpiZWZvcmUg
+dGhlIGNoZWNrLCBzbyB3aGVuIHRoZSBQTSBjb3JlIHJlc3VtZXMgYm90aCBmdW5jdGlvbnMg
+aW4NCnBhcmFsbGVsLCBib3RoIF9QUzAgbWV0aG9kcyBjYW4gc2VlIGJvdGggZmxhZ3Mgc2V0
+IGFuZCBza2lwIHRoZSBwb3dlcg0KdXAuIEFuIEFDUElDQSB0cmFjZSBvZiBhIGZhaWxpbmcg
+cmVzdW1lIG9uIG15IGxhcHRvcCBzaG93cyBleGFjdGx5DQp0aGF0OiB0aGUgSERBIF9QUzAg
+c2V0cyBpdHMgZmxhZyB3aGlsZSB0aGUgQUNQJ3MgTTI3NiBpcyBpbiB0aG9zZQ0KcHJpbnRz
+LCBhbmQgdGhhdCBNMjc2IHRoZW4gc2VlcyBib3RoIGZsYWdzIHNldCBhbmQgcmV0dXJucyBl
+YXJseS4NClNpbmNlIHRoZSBTU0RUIGlzIEFNRCdzIENQTSBjb2RlLCB0aGF0IHdvdWxkIGFs
+c28gZXhwbGFpbiB3aHkgYm9hcmRzDQpmcm9tIGZvdXIgdmVuZG9ycyBhcmUgYWZmZWN0ZWQu
+DQoNCkl0IGFsc28gZml0cyB0aGUgcmVwb3J0cyB3aGVyZSBwbV9hc3luYz0wIHdvcmtzIGFy
+b3VuZCB0aGUgYnVnLiBJbg0KdGhvc2UsIHNuZF9wY2lfYWNwNnggaXMgYm91bmQsIHNvIGFj
+cDZ4X2RlaW5pdCgpIHN0aWxsIGdhdGVzIHRoZSBjbG9jaw0Kb24gZXZlcnkgc3VzcGVuZCwg
+YnV0IHRoZSB0d28gZnVuY3Rpb25zIHJlc3VtZSBvbmUgYWZ0ZXIgdGhlIG90aGVyOg0KDQot
+IE1FQ0hSRVZPIEpJQU9MT05HLCB0aGUgYm9hcmQgZmFtaWx5IHlvdSB0ZXN0ZWQgb246DQpo
+dHRwczovL2dpdGh1Yi5jb20vQ2FjaHlPUy9saW51eC1jYWNoeW9zL2lzc3Vlcy85NTAjaXNz
+dWVjb21tZW50LTU5NzMwNzQxNzUNCi0gSFAgT01FTiAxNi1hcDB4eHg6DQpodHRwczovL2dp
+dGh1Yi5jb20vQ2FjaHlPUy9saW51eC1jYWNoeW9zL2lzc3Vlcy85NTAjaXNzdWVjb21tZW50
+LTc0MzIxNTE2OTcNCi0gTXkgQVNVUywgd2hlcmUga2VlcGluZyBqdXN0IHRoZSBBQ1AgYW5k
+IEhEQSBmdW5jdGlvbnMgc3luY2hyb25vdXMgaXMNCiDCoCBlbm91Z2ggYXMgd2VsbC4gVGhh
+dCdzIHdoYXQgdGhlIFBDSSBxdWlyayBkb2VzLg0KDQpBcyB5b3VyIHRlc3Rpbmcgc2hvd3Ms
+IG5vdCBiaW5kaW5nIHRoZSBBQ1AgYXZvaWRzIHRoZSBidWcgb24gYm9hcmRzDQp3aXRob3V0
+IGEgRE1JQywgcHJvYmFibHkgaW5jbHVkaW5nIG1pbmUuIEJ1dCBib2FyZHMgaW4gdGhlIERN
+SUMgbGlzdA0KYXJlIGFmZmVjdGVkIHRvbzogdGhlIEhQIE9NRU4gMTYtYXAweHh4IGFib3Zl
+LCBhbmQgdGhlIE1TSSBSYWlkZXIgQTE4DQpIWCBBOVdKRywgd2hlcmUgRGF2aWQgc2VlcyBp
+dCBvbiB0aGUgbGF0ZXN0IEJJT1M6DQoNCmh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC8y
+MDI2MTExMDEyNTAyNS4yNzUzODYxLTEtZGF2aWQuZ2x1c2hrb3ZAc250aXEuY29tLw0KDQpU
+aGlzIHNlcmllcyBrZWVwcyB0aGUgQUNQIGJvdW5kIG9uIHRob3NlLCBzbyB0aGV5IG5lZWQg
+dGhlIFBDSSBxdWlyaw0KZWl0aGVyIHdheSwgYW5kIHRoZSB0d28gY2hhbmdlcyBkb24ndCBj
+b25mbGljdC4NCg0KT25lIGRhdGEgcG9pbnQgZm9yIHBhdGNoIDQ6IHRoZSBvd25lciBvZiB0
+aGF0IEhQIHJlcG9ydHMgdGhhdA0KYmxhY2tsaXN0aW5nIHNuZF9wY2lfYWNwNngsIHdoaWNo
+IGFsc28gbGVhdmVzIHRoZSBBQ1Agd2l0aG91dCBhIGRyaXZlciwNCmNhdXNlZCBoYXJkIHBv
+d2VyLW9mZnMgd2l0aGluIHR3byBtaW51dGVzIG9mIGJvb3QgKHNhbWUgY29tbWVudCkuDQoN
+ClZpamVuZGFyLCBNYXJpbzogd291bGQgQU1EIGJlIE9LIHdpdGggdGhlIFBDSSBxdWlyaz8g
+SXQgY292ZXJzIGV2ZXJ5DQpib2FyZCB3aXRoIGEgcmV2IDB4NjIgQUNQLCBpbmNsdWRpbmcg
+dGhvc2UgdGhpcyBzZXJpZXMgY2FuJ3QuIEkndmUNCmFkZGVkIEJqb3JuIGFuZCBsaW51eC1w
+Y2ksIHNpbmNlIHRoZSBxdWlyayBpcyBzdGlsbCBwZW5kaW5nIHRoZXJlLg0KDQpUaGFua3Ms
+DQpEaW9nbw0K
 
-I tried to reproduce it.
+--------------wPQmGz5lm4UUbkR0kEqWMHgL--
 
-On a 16G VM with memory filled and fragmented, and tmpfs create/unlink
-churn on top, I see the same. Most of them are requests that cannot direct
-reclaim: defrag_mode drops ALLOC_NOFRAGMENT for them right away since
-4c0ed883e051 ("mm/page_alloc: fix defrag_mode for non-reclaimable
-allocations"). Here that is GFP_NOWAIT mmu_gather batch pages on munmap,
-GFP_NOWAIT maple tree nodes and GFP_ATOMIC ext4 extent status entries. The
-rest fall back after reclaim and compaction fail.
+--------------lyCgxBdWHGbg06m6zSqkEtJR
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-4c0ed883e051 was about GFP_ATOMIC, but its check also lets GFP_NOWAIT
-fall back, and GFP_NOWAIT callers have their own fallback: the maple
-tree drops the lock and retries with GFP_KERNEL, mmu_gather flushes
-early.
+-----BEGIN PGP SIGNATURE-----
 
-Limiting the drop to __GFP_HIGH (diff below) cut the fallbacks by about
-90% in my runs where compaction could still make blocks. What is left is
-GFP_ATOMIC, and GFP_KERNEL requests after reclaim fails.
+wsF5BAABCAAjFiEE85oHCWXU2i7ehQp93pPwU2yxodUFAmsYekUFAwAAAAAACgkQ3pPwU2yxodWF
+Sg//T0nxAstnw00gG0ewxB4iHoF6KDFz4F/6kIbhkBjgn8KWHTU81gpxFDQIU4p/hVz7g0mgtGlW
+3qIaJBBdZvpwyrRUddwYzNwHKdJmHoJ3tegIJV1GrmXXpF/58+kB/hiaUcegaVH7whkyy8TcnKif
+UVC2zSGv9Z1pCfzy6PrYmKh4EEqwGOtjbstzE++q31ANkvc/MAj5U22MvTAa0jgS8L0FdoS3H7AI
+TfQVwjX3sPAsr8twMyHnrBdGVX8Bnx5mP2US7Tkib5k6IQHSXmL5dGaO03PM3/EK83OqSNUoRrh4
+CDWB3i4P4jZtw2WDTB4L9miQYabTJCrYEhTnkplbzzqy5BN8tcTfprv6YS5OPuoYXj7AF2ZlwzAf
+TL0Dyks1K4Fb94LYN1OwJXFl7kxz/MTByv0XrkvHCgbX6qTuT2iNG7Ya5lap4m3rjS9AQX1cUPJ6
+doHy9y8sI1h1njr5Yd0sVqjIKYPyDjYAuw8Y0xdeIDaAb0jJ5gyN113e1yrFrAuqR/dbyypSqwAX
+EmiY4IfELP10N9QVHiK/NP44h/fj4CpFV/SA2MU9E4ubgdqvLLI2I2GxnXvYAtfpfQ8Pj8201ZnQ
+gw5UA79ZPGeYrLc0HOWI34eMdmOPiWrOwvKQHeTPXmJZiKJrMLqOcSFGOvjBHUv4dTqs6sUkdODK
+iqs=
+=1pDE
+-----END PGP SIGNATURE-----
 
-Do you know which gfp flags your fallbacks carry? If it is mostly
-GFP_ATOMIC networking, this will not help much.
-
-For the ones that fall back after reclaim and compaction fail, the
-question is why compaction could not free a block.
-
-Johannes and I discussed a defrag_mode=2 that never drops ALLOC_NOFRAGMENT
-below pageblock_order: a request that cannot reclaim fails, the rest
-reclaim, compact and then OOM. That makes the problem easier to pin down:
-instead of a fallback you get an OOM right where it happens, and the
-report shows the caller, the gfp flags and the free lists.
-
-I hacked it up, the patch is attached. It does take these fallbacks to
-zero in my runs.
-
-The __GFP_HIGH change:
-
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5002,6 +5002,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- 		 */
- 		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
- 		    !(gfp_mask & __GFP_NORETRY) &&
-+		    (gfp_mask & __GFP_HIGH) &&
- 		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
- 			alloc_flags &= ~ALLOC_NOFRAGMENT;
- 			goto retry;
-
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
-
---i4yqahi43e5jjpgz
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment;
-	filename=0001-mm-page_alloc-add-defrag_mode-2.patch
-
-From 03fc9664a2a78dd4acf28864f2f9f62472d1f4eb Mon Sep 17 00:00:00 2001
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Date: Tue, 8 Dec 2026 13:33:40 -0800
-Subject: [PATCH] mm: page_alloc: add defrag_mode=2
-
-defrag_mode=1 still lets a request below pageblock_order take a page
-from another migratetype's pageblock:
-
-- a request that cannot direct reclaim, unless it is __GFP_NORETRY or
-  does not wake kswapd;
-- one that can reclaim, once its reclaim and compaction retries run out
-  without making a block of its own type;
-- what never carries ALLOC_NOFRAGMENT: alloc_pages_bulk(),
-  alloc_pages_nolock(), the reserve attempts of PF_MEMALLOC tasks and
-  OOM victims, the last attempt before the OOM killer and the
-  __GFP_NOFAIL retries.
-
-Each of them leaves a mixed block behind, and nothing reports it.
-Finding the callers, and why compaction could not make a block for them,
-takes tracing.
-
-Add defrag_mode=2, which keeps ALLOC_NOFRAGMENT below pageblock_order on
-all of them. A request that would have fallen back fails instead, or
-goes on to the OOM killer like any other request that reclaim cannot
-satisfy. The OOM report then shows the caller, its gfp flags and the
-free lists. Claiming a whole free block of another migratetype is still
-allowed.
-
-Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
----
- Documentation/admin-guide/sysctl/vm.rst |  8 ++++++++
- mm/page_alloc.c                         | 18 +++++++++++++++---
- 2 files changed, 23 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
-index 3cb0138e850c..c315cb20516b 100644
---- a/Documentation/admin-guide/sysctl/vm.rst
-+++ b/Documentation/admin-guide/sysctl/vm.rst
-@@ -156,6 +156,14 @@ defrag_mode
- 
- When set to 1, the page allocator tries harder to avoid fragmentation
- and maintain the ability to produce huge pages / higher-order pages.
-+An allocation still falls back to another migratetype's pageblock when
-+reclaim and compaction cannot make a block of its own type, or when it
-+cannot reclaim at all.
-+
-+When set to 2, an allocation never takes a page from another migratetype's
-+pageblock below pageblock size.  If reclaim and compaction cannot make a
-+block of its own type, it invokes the OOM killer; an allocation that cannot
-+reclaim fails.
- 
- It is recommended to enable this right after boot, as fragmentation,
- once it occurred, can be long-lasting or even permanent.
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index cd2c80343778..8cca7700c0bc 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5000,7 +5000,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- 		 * Not for __GFP_NORETRY: those have a cheap lower order
- 		 * fallback, so failing beats fragmenting.
- 		 */
--		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
-+		if (defrag_mode == 1 && (alloc_flags & ALLOC_NOFRAGMENT) &&
- 		    !(gfp_mask & __GFP_NORETRY) &&
- 		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
- 			alloc_flags &= ~ALLOC_NOFRAGMENT;
-@@ -5111,7 +5111,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- 		goto retry;
- 
- 	/* Reclaim/compaction failed to prevent the fallback */
--	if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT)) {
-+	if (defrag_mode == 1 && (alloc_flags & ALLOC_NOFRAGMENT)) {
- 		alloc_flags &= ~ALLOC_NOFRAGMENT;
- 		/* Retries went into making blocks, start the fallback afresh */
- 		if (order_defrag_promoted(order, ac)) {
-@@ -5296,6 +5296,9 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	if (unlikely(nr_pages - nr_populated == 0))
- 		goto out;
- 
-+	if (defrag_mode == 2)
-+		alloc_flags |= ALLOC_NOFRAGMENT;
-+
- 	/* Bulk allocator does not support memcg accounting. */
- 	if (memcg_kmem_online() && (gfp & __GFP_ACCOUNT))
- 		goto failed;
-@@ -5522,6 +5525,15 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
- 	if (!alloc_order_allowed(gfp, order, alloc_flags))
- 		return NULL;
- 
-+	/*
-+	 * With defrag_mode=2 no allocation takes another migratetype's page
-+	 * below pageblock_order, not even from the reserves or before OOM.
-+	 */
-+	if (defrag_mode == 2) {
-+		ac.alloc_flags |= ALLOC_NOFRAGMENT;
-+		fastpath_alloc_flags |= ALLOC_NOFRAGMENT;
-+	}
-+
- 	if (alloc_flags & ALLOC_NOLOCK) {
- 		/* Certain other flags could be supported later if needed. */
- 		VM_WARN_ON_ONCE(gfp & ~(__GFP_ACCOUNT | gfp_nolock));
-@@ -7087,7 +7099,7 @@ static const struct ctl_table page_alloc_sysctl_table[] = {
- 		.mode		= 0644,
- 		.proc_handler	= proc_dointvec_minmax,
- 		.extra1		= SYSCTL_ZERO,
--		.extra2		= SYSCTL_ONE,
-+		.extra2		= SYSCTL_TWO,
- 	},
- 	{
- 		.procname	= "percpu_pagelist_high_fraction",
-
-base-commit: ec6c8a0ab68ef39ba62c8965c25571f34380797a
--- 
-2.54.0
-
-
---i4yqahi43e5jjpgz--
+--------------lyCgxBdWHGbg06m6zSqkEtJR--
