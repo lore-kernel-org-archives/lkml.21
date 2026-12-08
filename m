@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796707802;
-	b=GLRSrk7J1iwyFYex0nA6KMDBY3zt6pemk6Q2kAb+tg9XMHgNYWaPr6Gir7SRfGLKc+fe
-	 L5r69jgPTMqZ1ZyeIejSjspMD7PlNyU1khau38UJi9Zm+6meJ1KLzQ7bZgOcDZLwnrdBh
-	 J87emL0qAZ+jTNd0/ncPKErIaR219xC0wPxzzLRvweOVq3dGqsVdfOcPKtVf8pqgAhwBB
-	 gEOttFDzOMV22Bld/JzEVZAQiyBgjGT6H+kxAW+9zZAjk1769sSZ5lNsQqFm9mqF+P8Tb
-	 26unIWK6F6CEUOsbsy5L44OwXiPno9Xkcclp4Ss1C8cb4mtyLxkpIfHFiXk6bz0PjKg==
+	t=1796707803;
+	b=E3yLNvdxG7UYP4FEm1r2fqdk1t9MCZadIoRYLiKuUt2Yy2OwtTeszKABaQbQa3o+1Wtu
+	 eZsYn4EffdqWD9ow9oiEnAZxHPyIJP99COZOQjkKvqwo2KSEaEKaicyP0uLM6PRca5zE8
+	 hf+xndJJCTLQWI4qUBHQ/hQbKMP/NHV+W0o/9kPzb1aGZrKBjZLshmW/Po3v1msQ0Ea7z
+	 VxX+D806vWOrtAnfKUWiAeKhwltP8cLxEh7a2Bi3SSSlZYuvlK68ovVq/pHLv5VOZFsn/
+	 KCuHTaZgZgkGzolh11dU6VQPnCIAFkFpm5E+4ngT/UbsBeKz0pLA4OeOBRgIsM7gDLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796707802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796707803;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xNpDOj66TFQtO3ioUJPLdr8I//rHoVb/1REXiuRRla8=;
-	b=ez5oD9YmvLRU0Te/RrCyeOR/ytijNC8Cyt9CiS/ZqL4thjrEZny47Yunru0ZPmqGxN69
-	 A5v3fvMB7fOvjxhiHwU0cTZSrnKLpCfALD2wyoK2XWAdgM6Ygc2NfRBix3lwZRoRN1BYM
-	 QGpWFjJomz8tsZh+Du9WB0u5EVAR3Hl/0Pyph7uWn5Vt0yp4vqU1w479WRm5zGDrhOLIw
-	 7rst84DwaxV/yZ3ZSqHFBuL3R8CGlCO1tVDl6bO1GN8S/I8K8QxMS7JxrQH1UEydCxjWR
-	 5l+QKAUD7SDKAfzS0W8KjFIEthjM3a3xPtz5yTMVy+1SuUbBepMrHpuP4aRdMyF2msA==
+	bh=HUXUif9xNFYUYzaOFeO4+UBTCmgWwDeGP4K0R9YA36g=;
+	b=qu3AxaIjHdLO+fbId0O0Y56VEt7yAURJFSkdcmkxDWnuxBTS7KlhncgIXDxetO9KWlFK
+	 YRFbBq2rnUnc57WJut3vDZFXxbLSYwjpU7REHGy3MQee/tRGXSM0ZFEyJXmxMTuegqa35
+	 Ovm28T/DGbolbeKiOfqal/KD8n3CfhsR4r3mIzDXVY/7aNRw/bAT7Fknv3DdqFkUj9pX0
+	 FcDImCQLOih/QPybPi4zHNeg7uZ14oz4q+zNnkfm7eWsIjF5IX+VsWpILqvmHB/Xp8Upg
+	 bBzMExAc41MdUKnyov4fmJ/JOJnphWWqhfLdpb90vD2ydet0YgJy7fTLoohiHQjPTlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bDjSJMOD;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aOvApkBN;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF56606A333
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:30:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF56606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD36606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:30:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CD36606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bDjSJMOD
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aOvApkBN
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796707798; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xNpDOj66TFQtO3ioUJPLdr8I//rHoVb/1REXiuRRla8=;
-	b=bDjSJMOD9NuDa55j1x/h59Xu5Zh1TkJKOpCk1LJP8ZJ6XYUxL8YvtrPKCfP9GvPOiqAVd7EE6L+0VezmkVl/HPeDpDE0TmbuphxDEWW+R3KQFherU0bHiBx/oeT/PlxNMRzd3TY7W6tiWDxWNWWKwfG2qAfgPu77YbPZdbKNuao=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R391e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XGfixNR_1796707795;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGfixNR_1796707795 cluster:ay36)
+	t=1796707800; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=HUXUif9xNFYUYzaOFeO4+UBTCmgWwDeGP4K0R9YA36g=;
+	b=aOvApkBNWmRLmlMpCiZjoVsUeXHgCQWBbHj7qOdBItcIJ5CTn6ToBUOpHbFkgUO0R1yG2LIxWuqZA06Qc+kOTjOId3YAhdxRcxqRfnc0/SbSF6VTM6iIT7A6wAX6r0Xd/3zRQRYQ6nFEmZ89JWQ0LIX2gBN50MEcRnxWzb+YvLg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XGfixNv_1796707798;
+Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGfixNv_1796707798 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 13:29:57 +0800
+          Tue, 08 Dec 2026 13:29:59 +0800
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
 To: akpm@linux-foundation.org,
 	david@kernel.org,
@@ -55,10 +55,12 @@ Cc: chrisl@kernel.org,
 	baolin.wang@linux.alibaba.com,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/4] various fixes for shmem
-Date: Tue,  8 Dec 2026 13:29:40 +0800
-Message-ID: <cover.1796703590.git.baolin.wang@linux.alibaba.com>
+Subject: [PATCH 1/4] mm: shmem: exclude swapin-error markers from swap usage
+Date: Tue,  8 Dec 2026 13:29:41 +0800
+Message-ID: <d170c41d98620f40ccfdf7c59ac577eb520bcc94.1796703590.git.baolin.wang@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796703590.git.baolin.wang@linux.alibaba.com>
+References: <cover.1796703590.git.baolin.wang@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,22 +72,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These are various fixes for shmem reported by sashiko, and most are hard
-to hit in practice, so there is no urgency. Please see the details in
-each patch. Thanks.
+shmem_partial_swap_usage() counts all XArray value entries as swapped
+pages. This includes swapin-error markers, whose swap slots have already
+been freed, inflating the swap usage reported by smaps and smaps_rollup.
 
-Did various shmem testing: swapin, swapout, swapin-error injection, and
-the mm selftests. No issues found.
+Count only values representing real swap entries with softleaf_is_swap().
 
-Baolin Wang (4):
-  mm: shmem: exclude swapin-error markers from swap usage
-  mm: shmem: poison the full folio range on swapin error
-  mm: shmem: retry swapin when the swap slot disappears
-  mm: shmem: avoid NULL pointer arithmetic for casefold flag
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-4cc5f131-bf0e-4e62-ba50-77624c312f3b
+Fixes: 6cec2b95dadf ("mm/shmem: fix infinite loop when swap in shmem error at swapoff time")
+Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+---
+ mm/shmem.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- mm/shmem.c | 47 ++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 34 insertions(+), 13 deletions(-)
-
+diff --git a/mm/shmem.c b/mm/shmem.c
+index c1f6e330bb45..43950f087701 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1286,7 +1286,8 @@ unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+ 			continue;
+ 
+ 		/* Account only clamped range as swapped. */
+-		if (xa_is_value(folio))
++		if (xa_is_value(folio) &&
++		    softleaf_is_swap(radix_to_swp_entry(folio)))
+ 			swapped += last - first + 1;
+ 		if (last == max)
+ 			break;
 -- 
 2.47.3
 
