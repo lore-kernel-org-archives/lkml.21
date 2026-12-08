@@ -1,52 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700611;
-	b=eF4AA/+hd1r+w8S08gt+VAKWRXdskyKuMxVlhys2HVDwTGCjJ/9zKouKM1T/zSxqd4WB
-	 6qdQvz6puAJQmHbvbhdGAg1+PTDRiqI6DIKUX8xBO1bHLcP7K4z+ZDjpL1/lb8UxLU0ZR
-	 hLNZ4YWKL8jF4nnvPTd2L2vjxE7Prqgtisl8N9sqE9q/xr0ACZSq/H2QH9/dX3aIiw8Ki
-	 rTn812QH9DWKS+R7iipAkJ/MoDowrz2/YGNbjDIIXX0UtjB9Du+zhuHayoq9I/4KwiYPT
-	 NJrmqOKSyack7ZaI5a2FXZTvkAnwzfYL3iqj+6e4l6MYCwnIazcGnSK33BLBzYhsRJQ==
+	t=1796700618;
+	b=Ddp1mzM6BHNag9WCnct0wQtX5z63B+Xuhtups/5rV08SMqX8H1mVdzu5W7xw4iYE8iAz
+	 8LB/zaGTS9kpZm7x2G6Cd658wFNpFwsjwV8DApZKT7Ip5zxVhqa+XfMilwf3H7M9mZ8v4
+	 Mvos2cXqU+2Nmnpz84sTt9O7RgzoAQKliB7WeTK0iR5kN2s+72gZejenmyVl6DrcPsNs+
+	 S50Jk4ltz3ywibOUeNB3z6LP2Efefm/wmhV60FZP1oGye7ytDCNY9br6zzFUOrg27p1S9
+	 nYmhCcAy2SOSSv4WYmhdH6AAF3cu24iHILeHnj0cULp51iqPE5mCgE1C8/QMxF8Jk9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700611;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:References:
-	 Content-Type:To:Message-Id:Cc:Subject:Mime-Version:In-Reply-To:
-	 X-Lms-Return-Path:Content-Transfer-Encoding:Date;
-	bh=FBl3//pzWyXdCKgWDfO0UENvI8rnXs61txzyns1RxJs=;
-	b=XMVXvbE0CTaRZb7/3soz7s2u4os4Q20vVwqeDiCvwVOBrbn+EeoO0oV1JhTI3awm/PQ6
-	 xjToBLryQoQ1M8lBHoKinDizt1zJbxkcMun5AgBVeFrOOEpnb1xUlWzSK9YYcXZKOqaWw
-	 SItCsGaw42IyPLPeV/GUZKJ7Shd0EBMgcXRSmuLykAYKaLqVLHPejiR51XGkUSDtdhEnI
-	 wIS3szIiKt0GYCg/h3Q/xa+J+KmpWbqhN5zbKfvPmE8kqDX35lK0E97hh8khI/n/f/h8S
-	 FVeMJXmOukraSmiuZT+FbYNJnWZaGW7BWZoSLMqVBxVUEzQINk4rN2kc4Y8jRou2IaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700618;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=qx1QKvy7yOkPLJiLQGAFA0p9sDX2KJ38p71//UyaLD8=;
+	b=OwwcqNfdMoTgBksTpOhd35l8vvRSHZnqUyBMlqcqRqBGK8MCpn5jJ9BioqK1XusEbjjw
+	 620naGsNS0cjtCqsn3FUC0VBwIXzre/sWtRLlQb1LaqXNKtU0E2kNif5wOu0csj0+q8Qf
+	 QY2aXJX6LCmJby6KAPOhN/h64f72Xrc3Cfb7fpzOnKKi0c1dW19CIjzO1zd8L9P24FKP5
+	 jVlWFo83hhaxI7gtE58p6IN3rwtiMSo8x1zeN9wu4ChVMywzZNAnJuw4/QNo35C+gorN9
+	 RD4Gmr2UvtmeleOzaegeNX5MGeaimIPuCDtBKgBunXHAyVb4fgivtXfSzq02whm9VDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.98
-Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=seaslug.moe;
+	spf=pass smtp.mailfrom=rsend.seaslug.moe;
+	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=fbzrbAQJ;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b="IWcW/QPB";
+	arc=none smtp.remote-ip=23.251.234.54
+Received: from e234-54.smtp-out.ap-northeast-1.amazonses.com (e234-54.smtp-out.ap-northeast-1.amazonses.com [23.251.234.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B4B606A32D;
-	Tue,  8 Dec 2026 03:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B4B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07628839|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0224452-0.000431395-0.977123;FP=12554799593666110581|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kIv56l2_1796700598;
-Received: from localhost(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kIv56l2_1796700598 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 11:29:59 +0800
-From: "Xiaolei Wang" <wangxiaolei01@kaihong.com>
-References: <20261201090717.2470936-1-wangxiaolei01@kaihong.com> <20261201090717.2470936-2-wangxiaolei01@kaihong.com>
-	<axacgvjxg6M6vZZk@apocalypse>
-Content-Type: text/plain; charset=UTF-8
-To: "Andrea della Porta" <andrea.porta@suse.com>
-Message-Id: <e457d7c64cc913174affb10b272225cc3cbe88a3.2b100a3c.5808.40e5.92bc.07c7fd743b31@feishu.cn>
-Cc: <linusw@kernel.org>, <florian.fainelli@broadcom.com>, 
-	<bcm-kernel-feedback-list@broadcom.com>, <daniel@dragonzap.com>, 
-	<iivanov@suse.de>, <andrea.porta@suse.com>, <phil@raspberrypi.com>, 
-	<linux-gpio@vger.kernel.org>, <linux-rpi-kernel@lists.infradead.org>, 
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH v2 1/2] pinctrl: rp1: use raw spinlock for gpio regmap
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8845F606A32D;
+	Tue,  8 Dec 2026 03:30:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8845F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=fbzrbAQJ;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=IWcW/QPB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=seaslug.moe; t=1796700616;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=x5BPq/zoyHAp2nSmpvj3uGrA2NH00a1LSKaooPH0iZ0=;
+	b=fbzrbAQJSNaa/Svm0TRcB49in3pUVyv/MmT03ccI6SYSNnGqGaBvsiTjYGSimExN
+	fdWX0+d+3Q5T/dAGc61QnPkmxgwr8JeZ+vnUlSd73G7jTZu8CtoHRxrmfCRF8hpZwmr
+	zWRVYJy0wtudMp3oSw3ufyYab/ZKJE2Gr9PAB3ek=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796700616;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=x5BPq/zoyHAp2nSmpvj3uGrA2NH00a1LSKaooPH0iZ0=;
+	b=IWcW/QPBAyuoxChhcrai14JEZ11PlbihH08lPpJ6PsWRWefNS5FSjt9JkA4zjY3p
+	P43yzQfq2VWufd4Hb5cdghqw6nBq9iMfoKebVWetvypAgI49wuHj5UTfzgDWkHBZuuj
+	Bx83/UYfF/rsp/0cm7ygAchAKW6/gxHs2bmb5fAE=
+In-Reply-To:
+ <010601a253503d82-779f5f0a-ad5d-4ce4-a12d-73995854c72b-000000@ap-northeast-1.amazonses.com>
+References:
+ <010601a253503d82-779f5f0a-ad5d-4ce4-a12d-73995854c72b-000000@ap-northeast-1.amazonses.com>
+From: Jiekai He <i@seaslug.moe>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run, 
+	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/msm/dpu: share one INTF start event for C-PHY
+ dual-DSI
+Message-ID: <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 8 Dec 2026 03:30:16 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,97 +72,400 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <axacgvjxg6M6vZZk@apocalypse>
-X-Lms-Return-Path: <lba+16b1779b4+b7d56b+suse.com+wangxiaolei01@kaihong.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 11:29:55 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.08-23.251.234.54
 
-Hi Andrea,
-Thanks for the review,
-> From: "Andrea della Porta"<andrea.porta@suse.com>
-> Date:=C2=A0 Mon, Dec 7, 2026, 19:42
-> Subject:=C2=A0 Re: [PATCH v2 1/2] pinctrl: rp1: use raw spinlock for gpio=
- regmap
-> To: "Xiaolei Wang"<wangxiaolei01@kaihong.com>
-> Cc: <linusw@kernel.org>, <florian.fainelli@broadcom.com>, <bcm-kernel-fee=
-dback-list@broadcom.com>, <daniel@dragonzap.com>, <iivanov@suse.de>, <andre=
-a.porta@suse.com>, <phil@raspberrypi.com>, <linux-gpio@vger.kernel.org>, <l=
-inux-rpi-kernel@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org=
->, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-> Hi Xiaolei,
->=C2=A0
-> On 09:07 Tue 01 Dec =C2=A0 =C2=A0 , Xiaolei Wang wrote:
-> > The rp1 gpio irq_chip callbacks run in atomic context: irq_set_type()
-> > is called with the irq descriptor's raw spinlock held, and the driver
-> > itself also disables preemption/interrupts while accessing the GPIO
-> > registers. =C2=A0On PREEMPT_RT, however, the gpio regmap is created wit=
-h the
-> > default spinlock_t, which becomes a sleepable rt_spin_lock. =C2=A0Writi=
-ng a
-> > register field from that atomic context therefore attempts to sleep and
-> > triggers a "sleeping function called from invalid context" BUG.
-> >=C2=A0
-> > This is reachable from ordinary userspace: requesting a GPIO line with
-> > an edge trigger through the GPIO cdev ioctl ends up in irq_set_type(),
-> > so any application using edge-detected GPIO lines hits it on an RT
-> > kernel.
-> >=C2=A0
-> > =C2=A0 Call trace:
-> > =C2=A0 =C2=A0__might_resched
-> > =C2=A0 =C2=A0rt_spin_lock
-> > =C2=A0 =C2=A0regmap_lock_spinlock
-> > =C2=A0 =C2=A0regmap_field_update_bits_base
-> > =C2=A0 =C2=A0rp1_gpio_irq_set_type
-> > =C2=A0 =C2=A0__irq_set_trigger
-> > =C2=A0 =C2=A0__setup_irq
-> > =C2=A0 =C2=A0request_threaded_irq
-> > =C2=A0 =C2=A0edge_detector_setup
-> > =C2=A0 =C2=A0linereq_create
-> > =C2=A0 =C2=A0gpio_ioctl
-> >=C2=A0
-> > Make the gpio regmap use a raw spinlock so its lock matches the atomic
-> > contexts the registers are accessed from.
-> >=C2=A0
-> > Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio supp=
-ort")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-> > ---
-> > =C2=A0drivers/pinctrl/pinctrl-rp1.c | 1 +
-> > =C2=A01 file changed, 1 insertion(+)
-> >=C2=A0
-> > diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp=
-1.c
-> > index dd0e85c2ca33..99566a25ecb4 100644
-> > --- a/drivers/pinctrl/pinctrl-rp1.c
-> > +++ b/drivers/pinctrl/pinctrl-rp1.c
-> > @@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpi=
-o_regmap_cfg =3D {
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.rd_table =3D &rp1_gpio_reg_table,
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.name =3D "rp1-gpio",
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.max_register =3D 0xb11c,
-> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0.use_raw_spinlock =3D true,
->=C2=A0
-> Shouldn't we use .use_raw_spinlock =3D true on rp1_pinctrl_rio_regmap_cfg=
- as well?
-The rp1 gpio_chip declares .can_sleep =3D false, which promises gpiolib tha=
-t
-the .get()/.set() callbacks may be called from atomic context (hardirq).
+For a bonded dual-DSI link both PHYs are driven from one clock source
+(dsi_manager.c selects the master and slave PHY usecases for exactly
+that), which keeps the two links in step only while each of them has a
+forwarded clock lane. C-PHY has none: each receiver recovers its clock
+from its own data stream, so a shared PLL fixes the frequency but not the
+phase, and the phase between the two links is set solely by when each
+stream starts.
 
-I'll add .use_raw_spinlock =3D true to rp1_pinctrl_rio_regmap_cfg in v3.
-Thanks
-Xiaolei
+The DPU starts the two INTF timing engines independently:
+dpu_encoder_kickoff() calls handle_post_kickoff() for every physical
+encoder, and each video encoder enables its own INTF timing engine there.
+Nothing ties the slave's start to the master's, so on C-PHY every stream
+start is an independent phase draw. Such an error is redrawn on every
+stream start and then holds for the session, which is consistent with what
+is seen: the two halves carry mismatched content, one vertically blurred
+while still live, the other stuck on a stale frame.
 
->=C2=A0
-> Regards,
-> Andrea
->=C2=A0
-> > =C2=A0};
-> > =C2=A0
-> > =C2=A0static const struct regmap_config rp1_pinctrl_rio_regmap_cfg =3D =
-{
-> > --=C2=A0
-> > 2.34.1
-> >
->=C2=A0
+Collapse the two start events into one: for a C-PHY bonded dual-DSI
+display in video mode, program INTF_REG_SPLIT_LINK to 0x3 (the split-link
+value the 2023 series uses) so the slave INTF derives its timing from the
+master, and start only the master's timing engine. Both INTFs then hold
+INTF_REG_SPLIT_LINK =3D 0x3 while only the master timing engine is enabled.
+
+The change is gated on the link really being C-PHY (msm_dsi_is_cphy(),
+reading the host's cphy_mode), on video mode, and on DPU 5.0+ where
+INTF_REG_SPLIT_LINK exists, so D-PHY dual-DSI and older platforms keep
+starting both engines exactly as before. Command mode clears
+INTF_REG_SPLIT_LINK; the command-mode INTF_CONFIG2 path is wired from DPU
+5.0 as well, so the clear also runs on 5.x/6.x and a stale value left by
+splash or a previous video session cannot leak into command mode.
+
+The split-link write comes from the 2023 DSC timing-engine series
+("[PATCH v1 12/14] drm/msm/disp/dpu1: revise timing engine programming to
+work for DSC"), which programmed the register from setup_timing_engine()
+but was never merged; mainline has neither the definition nor the write.
+This enables it for the C-PHY dual-DSI case.
+
+Verified on a Lenovo TB-9707F=
+ (SM8250) with a Novatek NT36523 C-PHY
+bonded dual-DSI panel. The INTF =
+timing-engine enable trace shows a single
+enable event (intf=3D1, the =
+master) and the register dump confirms the slave
+INTF's own timing-engine =
+enable stays clear (0x0 =3D 0) across the enable
+cycles, while both INTFs =
+report INTF_REG_SPLIT_LINK =3D 0x3. Leaving the
+slave's own timing engine =
+disabled does not disturb its output: the panel
+shows correct content in =
+both halves, which is what the split link is
+for - with the slave engine =
+off, the second half has no timing source of
+its own.
+
+The intermittent visual corruption itself was not reproduced during this
+verification window; what is verified here is the single start event and
+the register state.
+
+Link: https://lists.freedesktop.=
+org/archives/dri-devel/2023-January/388812.html
+Signed-off-by: Jiekai He =
+<i@seaslug.moe>
+---
+Changes in v2:
+- Pass split_link_en in struct =
+dpu_hw_intf_timing_params instead of
+  embedding struct split_pipe_cfg in =
+struct dpu_hw_intf.
+- Fix the commit message: post-kickoff runs from the =
+kickoff loop, not
+  from a vblank IRQ; the change does not touch merge_3d =
+or DSC merge; the
+  split-link write exists only in the unmerged 2023 =
+series.
+- Read cphy_mode through a host accessor instead of including
+  phy/dsi_phy.h.
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h   |  2 ++
+ .../drm/msm/disp/dpu1/dpu_encoder_phys_vid.c  | 23 +++++++++++-
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c   | 35 ++++++++++++++++---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h   |  1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c       |  1 +
+ drivers/gpu/drm/msm/dsi/dsi.c                 |  5 +++
+ drivers/gpu/drm/msm/dsi/dsi.h                 |  1 +
+ drivers/gpu/drm/msm/dsi/dsi_host.c            |  7 ++++
+ drivers/gpu/drm/msm/msm_drv.h                 |  5 +++
+ 9 files changed, 74 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h =
+b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+index 4942097e7..aafca9e30 =
+100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+@@ -28,6 +28,7 @@
+  * @h_tile_instance:    Controller instance used per tile. Number of =
+elements is
+  *                      based on num_of_h_tiles
+  * @is_cmd_mode		Boolean to indicate if the CMD mode is requested
++ * @is_cphy:		Whether the DSI link is C-PHY (needs the split-link fixup)
+  * @vsync_source:	Source of the TE signal for DSI CMD devices
+  */
+ struct msm_display_info {
+@@ -35,6 +36,7 @@ struct msm_display_info {
+ 	uint32_t num_of_h_tiles;
+ 	uint32_t h_tile_instance[MAX_H_TILES_PER_DISPL=
+AY];
+ 	bool is_cmd_mode;
++	bool is_cphy;
+ 	enum dpu_vsync_source =
+vsync_source;
+ };
+=20
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encode=
+r_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+index ba810f26e..a6e13fc00 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
+ncoder_phys_vid.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.=
+c
+@@ -254,6 +254,23 @@ static void programmable_fetch_config(struct =
+dpu_encoder_phys *phys_enc,
+ 	spin_unlock_irqrestore(phys_enc->enc_spinlock=
+, lock_flags);
+ }
+=20
++static bool dpu_encoder_phys_vid_uses_split_link(
++		struct dpu_encoder_phys *phys_enc)
++{
++	struct dpu_encoder_virt *dpu_enc=
+ =3D to_dpu_encoder_virt(phys_enc->parent);
++
++	/*
++	 * C-PHY has no =
+forwarded clock, so the two links only share a start
++	 * event if the hardware derives the slave's timing from the master.
++	 * Only bonded dual-DSI in video mode can use that, and only from
++	 * DPU 5.0 where the INTF split-link register exists.
++	 */
++	return dpu_enc->disp_info.num_of_h_tiles =3D=3D 2 &&
++	       dpu_enc->disp_info.is_cphy &&
++	       phys_enc->intf_mode =3D=3D =
+INTF_MODE_VIDEO &&
++	       phys_enc->dpu_kms->catalog->mdss_ver->core_majo=
+r_ver >=3D 5;
++}
++
+ static void dpu_encoder_phys_vid_setup_timing_engine(
+ 		struct dpu_encoder_phys *phys_enc)
+ {
+@@ -297,6 +314,8 @@ static void =
+dpu_encoder_phys_vid_setup_timing_engine(
+ 	}
+=20
+ 	=
+drm_mode_to_intf_timing_params(phys_enc, &mode, &timing_params);
++	timing_params.split_link_en =3D
++		dpu_encoder_phys_vid_uses_split_link(p=
+hys_enc);
+=20
+ 	fmt =3D mdp_get_format(&phys_enc->dpu_kms->base, fmt_fourcc=
+, 0);
+ 	DPU_DEBUG_VIDENC(phys_enc, "fmt_fourcc 0x%X\n", fmt_fourcc);
+@@ -662,7 +681,9 @@ static void dpu_encoder_phys_vid_handle_post_kickoff(
+ 		trace_dpu_enc_phys_vid_post_kickoff(DRMID(phys_enc->parent),
+ 				    phys_enc->hw_intf->idx - INTF_0);
+ 		spin_lock_irqsave(phys_enc->e=
+nc_spinlock, lock_flags);
+-		phys_enc->hw_intf->ops.=
+enable_timing(phys_enc->hw_intf, 1);
++		if (!dpu_encoder_phys_vid_uses_spli=
+t_link(phys_enc) ||
++		    dpu_encoder_phys_vid_is_master(phys_enc))
++			phys_enc->hw_intf->ops.enable_timing(phys_enc->hw_intf, 1);
+ 		spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
+ 		phys_enc->enable_state =3D DPU_ENC_ENABLED;
+ 	}
+diff --git =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c b/drivers/gpu/drm/msm/disp/dp=
+u1/dpu_hw_intf.c
+index ac82b69ae..582c185e9 100644
+--- =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c
++++ b/drivers/gpu/drm/msm/dis=
+p/dpu1/dpu_hw_intf.c
+@@ -42,6 +42,7 @@
+ #define INTF_DISPLAY_DATA_HCTL     =
+     0x064
+ #define INTF_ACTIVE_DATA_HCTL           0x068
+=20
++#define INTF_REG_SPLIT_LINK		0x080
+ #define INTF_DSI_CMD_MODE_TRIGGER_EN  =
+  0x084
+ #define INTF_PANEL_FORMAT               0x090
+=20
+@@ -240,6 +241,17 @@ static void dpu_hw_intf_setup_timing_engine(struct =
+dpu_hw_intf *intf,
+ 				(BPC8 << 4) |
+ 				(0x21 << 8));
+=20
++	/*
++	 * INTF-level split link: let the hardware derive the slave INTF's
++	 * timing from the master, so the two links have a single start
++	 * event instead of two independent timing-engine enables. Clear
++	 * it otherwise so a stale value from splash cannot leak.
++	 */
++	if (intf->mdss_ver->core_major_ver >=3D 5 &&
++	    intf->cap->type =3D=3D=
+ INTF_DSI)
++		DPU_REG_WRITE(c, INTF_REG_SPLIT_LINK,
++			      p->split_link_en ? 0x3 : 0);
++
+ 	DPU_REG_WRITE(c, INTF_HSYNC_CTL,=
+ hsync_ctl);
+ 	DPU_REG_WRITE(c, INTF_VSYNC_PERIOD_F0, vsync_period * =
+hsync_period);
+ 	DPU_REG_WRITE(c, INTF_VSYNC_PULSE_WIDTH_F0,
+@@ -590,8 +602,20 @@ static void dpu_hw_intf_disable_autorefresh(struct =
+dpu_hw_intf *intf,
+ static void dpu_hw_intf_program_intf_cmd_cfg(struct =
+dpu_hw_intf *intf,
+ 					     struct dpu_hw_intf_cmd_mode_cfg =
+*cmd_mode_cfg)
+ {
+-	u32 intf_cfg2 =3D DPU_REG_READ(&intf->hw, =
+INTF_CONFIG2);
++	u32 intf_cfg2;
++
++	/*
++	 * Command mode never uses the =
+split link; clear any stale value. The
++	 * command-mode path is wired from=
+ DPU 5.0 so this also runs on 5.x/6.x,
++	 * while INTF_CONFIG2 itself is =
+still only programmed on 7.0+.
++	 */
++	if (intf->cap->type =3D=3D INTF_DSI)
++		DPU_REG_WRITE(&intf->hw, INTF_REG_SPLIT_LINK, 0);
++
++	if (intf->mdss_ver->core_major_ver < 7)
++		return;
+=20
++	intf_cfg2 =3D DPU_REG_READ(&intf->hw, INTF_CONFIG2);
+ 	if (cmd_mode_cfg->data_compress)
+ 		intf_cfg2 |=3D =
+INTF_CFG2_DCE_DATA_COMPRESS;
+=20
+@@ -661,11 +685,12 @@ struct dpu_hw_intf =
+*dpu_hw_intf_init(struct drm_device *dev,
+ 		c->ops.disable_autorefresh =3D=
+ dpu_hw_intf_disable_autorefresh;
+ 	}
+=20
+-	/* Technically, INTF_CONFIG2 is=
+ present for DPU 5.0+, but
+-	 * we can configure it for DPU 7.0+ since the =
+wide bus and DSC flags
+-	 * would not be set for DPU < 7.0 anyways
++	/*
++	 * INTF_CONFIG2 is present from DPU 5.0 on. Wire the command-mode path
++	 * from 5.0 so it can also clear INTF_REG_SPLIT_LINK; the wide-bus and
++	 * DSC bits stay clear for DPU < 7.0 as before.
+ 	 */
+-	if (mdss_rev->core_major_ver >=3D 7)
++	if (mdss_rev->core_major_ver >=3D =
+5)
+ 		c->ops.program_intf_cmd_cfg =3D dpu_hw_intf_program_intf_cmd_cfg;
+=20
+ 	return c;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h =
+b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h
+index badd26305..9f8572f51 =
+100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h
+@@ -35,6 +35,7 @@ struct =
+dpu_hw_intf_timing_params {
+=20
+ 	bool wide_bus_en;
+ 	bool compression_en;
++	bool split_link_en;
+ 	u32 dce_bytes_per_line;
+ };
+=20
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c =
+b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+index da3556eb6..f47c0a748 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/dis=
+p/dpu1/dpu_kms.c
+@@ -614,6 +614,7 @@ static int _dpu_kms_initialize_dsi(str=
+uct drm_device *dev,
+ 			info.h_tile_instance[info.num_of_h_tiles++] =3D =
+other;
+=20
+ 		info.is_cmd_mode =3D msm_dsi_is_cmd_mode(priv->kms->dsi[i]);
++		info.is_cphy =3D msm_dsi_is_cphy(priv->kms->dsi[i]);
+=20
+ 		rc =3D dpu_kms_dsi_set_te_source(&info, priv->kms->dsi[i]);
+ 		if (rc) {
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
+index 3c9f01ed6..4b82f13bb 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.c
++++ b/drivers/gpu/drm/msm/dsi/dsi.c
+@@ -12,6 +12,11 @@ bool =
+msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi)
+ 	return !(host_flags & =
+MIPI_DSI_MODE_VIDEO);
+ }
+=20
++bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi)
++{
++	return msm_dsi_host_is_cphy(msm_dsi->host);
++}
++
+ struct drm_dsc_config *msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi)
+ {
+ 	return msm_dsi_host_get_dsc_config(msm_dsi->host);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..ce993faf1 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -123,6 +123,7 @@ void =
+msm_dsi_host_snapshot(struct msm_disp_state *disp_state, struct mipi_dsi_ho
+ void msm_dsi_host_test_pattern_en(struct mipi_dsi_host *host);
+ struct drm_dsc_config *msm_dsi_host_get_dsc_config(struct mipi_dsi_host =
+*host);
+ bool msm_dsi_host_is_wide_bus_enabled(struct mipi_dsi_host *host);
++bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host);
+=20
+ /* dsi phy */
+ struct msm_dsi_phy;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c =
+b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index b292dfd26..c4f2937a8 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_=
+host.c
+@@ -808,6 +808,13 @@ static bool msm_dsi_host_version_geq(struct =
+msm_dsi_host *msm_host,
+ 	       msm_host->cfg_hnd->minor >=3D minor);
+ }
+=20
++bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host)
++{
++	struct msm_dsi_host *msm_host =3D to_msm_dsi_host(host);
++
++	return msm_host->cphy_mode;
++}
++
+ bool msm_dsi_host_is_wide_bus_enabled(s=
+truct mipi_dsi_host *host)
+ {
+ 	struct msm_dsi_host *msm_host =3D =
+to_msm_dsi_host(host);
+diff --git a/drivers/gpu/drm/msm/msm_drv.h =
+b/drivers/gpu/drm/msm/msm_drv.h
+index eb4bbae85..257b73402 100644
+--- a/drivers/gpu/drm/msm/msm_drv.h
++++ b/drivers/gpu/drm/msm/msm_drv.h
+@@ -300,6 +300,7 @@ void msm_dsi_snapshot(struct msm_disp_state *disp_state=
+, struct msm_dsi *msm_dsi
+ bool msm_dsi_is_cmd_mode(struct msm_dsi =
+*msm_dsi);
+ bool msm_dsi_is_bonded_dsi(struct msm_dsi *msm_dsi);
+ bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi);
++bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi);
+ bool =
+msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi);
+ struct drm_dsc_config =
+*msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi);
+ const char =
+*msm_dsi_get_te_source(struct msm_dsi *msm_dsi);
+@@ -331,6 +332,10 @@ =
+static inline bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi)
+ {
+ 	return false;
+ }
++static inline bool msm_dsi_is_cphy(struct msm_dsi =
+*msm_dsi)
++{
++	return false;
++}
+ static inline bool =
+msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi)
+ {
+ 	return false;
+--=20
+2.47.3
+
+
