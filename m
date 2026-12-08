@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796754202;
-	b=A2UAxWyi1jy+p9ZuVtKMu1kX/+6cNNZpKH6d1EUb93SQFTvALNFn7oDJhWOTb5Xhne7Y
-	 fi2atYf+RJK/iq7GbIxTHpMn21CrFqWLQ5k58Sl7kil0i/90a717Tyr/bEKy2jdxkzmGJ
-	 Lejf5oeGs4Peony7FQ1q0jEe74kYime5Jt5ozqUqWlubU3LPaoMjVKiSaRENEvpHY2B9b
-	 ipDjyie92PxYhivvM6tNUxny81Az5BnIi44Sk8k1aDMItvIJrqpGnuYxN8mpCQDd8WcCK
-	 LqEpyBE3txWG40dsNG+YiisuCOzJERLAEnW6TIz1uVrr+XWx51U163MoT3ZUh1Sudug==
+	t=1796754234;
+	b=lUUDbI5lNbgFnh0qmOgm+9ta87af6gkoaqz4ugLE1E62hcMquqzpEAfc59zqidi7xHbk
+	 FfTcAyyYGSqW97YLg1Qwf8NvqAwnhfQazE63xeTeuc4svnvk9T1hRrsWZ6l1ffLZWqEF2
+	 VZ/DEpBCftSa7VgnGgpdPoXHsiI4aytTdbJLv0BWKz1W6rInBUzMmQfPHHc75H6xPx/Je
+	 zjprXJb5byCcW4lk8y300W6Q25Udklq5DOIshEjqLRSnpjOIbG/LwvRlqa+tjlOiLlCKX
+	 dcpCtD//fLXmJMqEjqctkS+lV8H3Sn+gSvfA5LZhLV+QrtUAvEZ00XelawkRTseylwQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754234;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
 	 Content-Type;
-	bh=Y2R2Xqtpsy+QEWIoQSvw2ZyLpl9d8Dp1TRjo3GUXQSA=;
-	b=F9HL7aIgElUF2oQ4XHZTKo6dYKYU6peuMPKr4KLHjcLjQHsOMUuOp74ZlyPu593JaFtw
-	 wPIOsSZ/59ldCcY7vnIehNnJuDaucQ04soHj/mxgcNwzzeaYAhFHdXoRPNgvPpFyp4o0c
-	 hxn+d7ghjbNm2S0JdkdJAdytH2KumTwMBc2ttVBvlObkFJm4H8ywZJnLoMx9BW7QgK09p
-	 ZcC3F83wvF1ZFvbTfz14CT61V+dOepMseWbxgBuDOBYdZ7mEKCNzVVL55SjioXYyAHPqz
-	 ar2IyUCZVgRgC+5vBe273ZSGmjC/AmiFkRFt7eZWzvYPWYlCFqKw0S6Ss0nnmrZDxjw==
+	bh=zHrzroLt1BjprS5ipX6u86fIHeOvmDBNDbjmhmHM7+0=;
+	b=kedJaPY6UHfEvY99x9hxM66DkXlILx6g4ppusRMZOKLoJHpP6mlhSwdRp0sUqyekKgjc
+	 3SLENqjTaXnaI5zR5E1y9FztTCeD719OKIs9tGap2IXYZZP6e7tKWsSYo/mnBBhxUboiu
+	 rV6M3pAb/Fpfof2r837IeXIxlhjAF5QrG/BB/UcPNIYDuol5vw2qbSQ0YBGsQcxXo8JZk
+	 /IMlv7PU+B41ickL0wVbK49p0dc3xb7kMDHWLi1QZ3aSAKp0tLGiRnReBYN1vF49Dcgou
+	 HcSuMe5iC0goqKeF4STtfgZynpwyP4naWKHlDgXuS5uyqJ/2GwizvVQocpMEyQ6ALWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojb0e7I5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FMJF//Ln";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A29606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A29606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BAD606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99BAD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojb0e7I5
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso103374a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:23:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796754201; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMJF//Ln
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so73686a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:23:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796754232; cv=none;
         d=google.com; s=arc-20260327;
-        b=qIzhVuQVCq5TKqPt9xZxJZXk4MQEcZPzTE1i6NT2CTggkxQal4+xhqQH0J8IuRJYwP
-         wMsxjo2w9wfFfPti4eFVYVHr/MvCqXj+/YUUIqQChwdq9vD13Opm5NmumN2LD0BPZLNC
-         Z3KPMPxixUho1ZJFGdiWbus5H93g0RnrxrCZ/XKa69OxrfWURqLUUBhC8Sdqrg79cWtd
-         ZYFgJzYEq+eQJx//3315MtDoQdL6t/VgClI+maTsqaK4FIOx1Xi1z38q9LFtZRERZzmd
-         1PWM/yNTSRP1qo/OAAvg1h8uOoMlQaWavBaKa6Jfp+AAHmKRn+x94z6c515y0HUsg07r
-         gC/w==
+        b=WLzDwqYvdr5Ncm5BVkJ43HJx+1PsIcqYw6EOtRJuqZ/AOH3I523PiUKuX3toXUxLi0
+         EZresBfm4ZLa0BwVf43AErTmlGZHP64a8OrJlciFPucEbRTF5r76sP8bir3kSoQMXDjm
+         vxbUbHPYCjJC+mzS8J0GEFJtPQvpve+6N3FtCKrliZdUwxKIF9zRsPMzPPwfmZVXGV2e
+         SvUjIl1qRI5EH//iq+bVa/bC6avv0cbG9d2Fug6/43sq0xBDKF0gd0RQTc2YVGJBsdki
+         3toGq2k49ujpNMt8p07zh2XntJwJlbvIzis74rK6INuWGoB6RSv8zqIvV9aMGQPJVVdz
+         iZCA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=Y2R2Xqtpsy+QEWIoQSvw2ZyLpl9d8Dp1TRjo3GUXQSA=;
-        fh=z1UlqjXmhAJAsdrJr0Hj99nbTmb34noFnTfD2HpjZtM=;
-        b=IrgXVlZaUJgr0OGPLLXpSyjXW+2cP7fMvHULDVTmSPNouJP9F1G/Gxgh9mQ+Lx31ra
-         ObM1tzcvkQMV0I4kfzaqmMjKqHNeNLWW0qUaGimaE4CIp6ReVM95eL28LZ5AlrYVOFyQ
-         yZJPIQfkxYEBuzsQoX6jQdOuBWcLPip2a0Yrdj5uhtKGG5SAvf4p+iz6aLQ6k8J0uYm4
-         YRbON1Vvzbgzad0wavy0QAeEdkpwuM1kyVXnljL4k8tsS9ybYoXr5+RQmV4yD/OzwZ7b
-         /JNbhMmMZHA355EdNw3KzAipEm4iYDBr+I48WYJTSMQNDsfQsu0391MWBBrxEAlld5Fc
-         VoIw==;
+        bh=zHrzroLt1BjprS5ipX6u86fIHeOvmDBNDbjmhmHM7+0=;
+        fh=6Agg6cyqB7vzbEoNwbS/9uy4zoqJgJgA/hOmM7Beh/E=;
+        b=KR7REWnQOs3afCr2/WyF5fd2Jt9bObHKa6dxAhqFlLST8Pzh0Ja3Nieo4WjFTxHUy1
+         dccQNI5oyge2011wC37cAwpMtE7svgg8ofA5gw758NvWMBu5A7/mGX0cyUPiIw3W1Qr6
+         nmGwrI6KxNf9j04Wk+gSstcQQFKSmmfEG8wI4H+IMnsqVojCoWEHOh5wnjoFwYdTXUFK
+         dsY+vzrLuBQwa4X0xm1QskH7zAw4m7jJVEkpsyx+GEfnNx8Stkg32ELH3DGDZxG+iZJZ
+         KPfIkA6LinZGRfb77k+386dbwrVjYxvs2uFAPXYl5bBLtzkjAC6jvEQICcf1tISQo6Td
+         c3Tg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796754201; x=1797359001; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796754232; x=1797359032; darn=vger.kernel.org;
         h=content-type:to:subject:message-id:date:from:mime-version:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Y2R2Xqtpsy+QEWIoQSvw2ZyLpl9d8Dp1TRjo3GUXQSA=;
-        b=ojb0e7I53BPRJfTVdmix2rJi+YQPX6ane8yaWbEDO8htcf/Kyqi5jujzX/CU+vgXEz
-         l1uI25Xc372oZorRMU4ltSpSbS66QyQZXhkMmm2K9a8w9DG3c2th2iwE9RDJJVZHmX7c
-         LxjSA/9EW0i12VzybAue/2mZgdKs7xK5iBRGw7NmJpIEqNBriHkEc6Xgdpql5fiM3lE9
-         lxgY9wfTq/cNWypOqu2xEv6CQidB/tRdYANApqzoi/yivcI7f8RYgo9y7ikQuVk06I0L
-         KG/01bu8lwNq+UxNTUxHq3R3Ef+bh9u9wbE7yAYVj4PjL2vTQJT0ExU8Mseo+Siq5NKy
-         DeIg==
+        bh=zHrzroLt1BjprS5ipX6u86fIHeOvmDBNDbjmhmHM7+0=;
+        b=FMJF//LnW2FXxxLENUH2KEW+PwRD7TfQxFEixh3V8MkavIzltVfyXtGugsVuISYvD7
+         y9H/ykzgv6GL4sK4NdG8wophLjPHo6NFh0WAd5+GQH0SFWMj9+z9fYutOD4qoogQH7Lo
+         BkdK3jwov8Nor/vtgN3+6HC+zjqRbyEtSMtMA2QtNpPY2f3WbZZiMrHWoy80rEssCFwC
+         l5SNo6b09CSMFCglJfGvavFWx7de064lqJUH56PA3xbKGSOrBIA4uUiK2YHq/vfM6apD
+         Ws6rC+iZICyQSPWHCgDemz7ZC40kaqGbJf5zOZVlz2FtCTjgiZBh6ZHN0f5u6amDJkQW
+         MKyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754201; x=1797359001;
+        d=1e100.net; s=20260707; t=1796754232; x=1797359032;
         h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Y2R2Xqtpsy+QEWIoQSvw2ZyLpl9d8Dp1TRjo3GUXQSA=;
-        b=CDucUTH9j6z+8dkSS/9404h+A5peFyXnhRSeBKHtBLCVSxuueXlB+ZwqAHHei778s/
-         nG9m1NdbER0l3fcPQ3pPmeq/WFP80q7wTXvctf3oDBm+p8pEeZIH/cuNd/OAKoe2ALpG
-         Y5Qq3JLiwQmlggReMtSE5V7/exidu5QqjBg12+VvqtCPOdaCDR39OV7c67JPAWDvtlQm
-         r4hLW0aB1A7Lbyzi+TqGXXkB4b/nMgJaVDEO66XniFchEoi1jH17Edi8zP+yy3MXNzkE
-         07PxFXfUvhY8KBhUvFOrXBnCS82s08BvvwgBe1mn+bbdGtAXRR8Fy9EtRqkyKg0ed42f
-         yn4g==
-X-Forwarded-Encrypted: i=1; AL+hErGVohF+zq4OMYdDSnDQ1xrzNlGANaNDW+Xz5fgZshoaewc6A/+EikN80oSacYsuoC+orT8ZteBjOsq+qss=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6CaLO1DPbrMJJAyBYYkyX2Deji6B7UNO6V/ypd8A+83OrQemV
-	AoTFDtb9Yq7P6Yc6tdwcG/nVI7805+huBmQ8isXWj+b0jWqOnQpmGYzHLcOXSiRrZOpERDZDFf/
-	IFI/qCMQkrtoEOP9YlKXjnT4NXe2goAg=
-X-Gm-Gg: AZFdTZegOmb+m+fL7WqQ9Xpu3mPIybTv5ZN/2mZmbgXamlxe2Z63sMLCHWHBPKKXUF8
-	RZfrCUzn5CRvE+x5+AXTxzFj5r4BaVd0D9Wjv2sHouYl68NDL6Fwe834BptYVVXWsVYyQElowbz
-	B1llbpRMbImKYY/WsLf85zGLmhFWPH7n7tqQLWVaNN9YTDDR/GU4FQcJM6lFzduUI1WfdISiCUK
-	NnU2noz0AfFLOSucK+Qn0VSNXGlbL7+NgjVVrwFk6+uyZeNm+4l4cpTL6X3R54auG+nbdyK3r2I
-	AYSC7Tcn1JlVCDhf6aC6E5rleJhxRmzymyzD+2G2r6/1p2+6GR/No9edmWcjHYPH7tezhUs3duj
-	/FiKi0rG5/wkugvlWYWAYYe5W1pC5pCzQv3RwKhGGJXiOCOVoe7Wf3hBFkXUjfb3C4A/PGn9p01
-	4CwCXNxSeSgicPoL/bilC1pEupaHKE9y84TXpI10kH3fIgn4kNEQ==
-X-Received: by 2002:a05:6402:3716:b0:6b6:eefc:ae7a with SMTP id
- 4fb4d7f45d1cf-6be5d6e7bc7mr10889a12.4.1796754200735; Tue, 08 Dec 2026
- 10:23:20 -0800 (PST)
+        bh=zHrzroLt1BjprS5ipX6u86fIHeOvmDBNDbjmhmHM7+0=;
+        b=ih0Ps6nN/6ZIWQbQHag24xvJrs7haQffm0BQTNDfxQ3nX5BWY+hjtVsY4/cIhXHvsw
+         aBqAABSMBfizb3B4Sl9Qqd/uzaLqidJpVQBWXqJx+dmh7ygcQvALAzdgDJUCxkNyle1/
+         MyWwgIRY3ttBAWyP8EFSFLRVBUOok1Lpj4gE0YabPHi3LYlVYiLD2sonCMLwNCwEr3Tk
+         mw4hEMKHhPqzJb/0vEktM4OoEAH0VGS7A0Y0CPtfnJyMNBK9OzeWVvyI2TJlNfGuaM+3
+         H9fGcF8jNt/GONDxav7Xtu3w2CFWcUUxHy5Z2/zy/LtuQGiLQ/OE0TBU3dIsLPonkj4B
+         DQzg==
+X-Forwarded-Encrypted: i=1; AL+hErFt1JO9YG+YIeP2kxX4+iXY8Dtj4pKLvAC5leaR4ppTY7T/ann5ARWSIvxaWe+aXWcBLP2Yi1Uf+JlnEYI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELgaZbfTVQpXd8QgOZ6q/lxJylQtBX8frC/I3tm7N2z7VGnyUc
+	FD2V9vFsfwR9lNdLFipPJhhOrtJMryNBA1g1lz0dDp+udB1OkoEMyYJcJZapXrVE3IxTnGPdnmC
+	WJ/NiX11o41nqyQkxTQMTXARJE+eZdDQ=
+X-Gm-Gg: AZFdTZdCuc8JuOw1tiQaq9gFlrbOztjfF2+9iM/cFRAX1ZMfF8skgI/VK4dJl8Z5eWO
+	nTJ5Z8FOq+OAi3JdNxG4uWmuTQQsFHBfMCV5vwHehhHXuIYrlzh4Sekv1HpsRkKQhccwgFvFDEW
+	pIJyJlqxJfVuJgCclsm3BfN7ERuzNnX9CH3TejmF/n8JMHmDWVyPakwCH2Nq289e4gN55T4mNP0
+	ROgEuwgzeWe51TLb1V0nC7FXwcelBuOI27v0ybEHU+SBKQXI47xZ0qktzU287McjGjLDXkpsfEb
+	ovEeUbRXdk8X3G4gBvEGbWgULjGBn5Lci4F+jNQVGVHxZ8ZyNZIlcghZDErGKYp5TeL6G2DGRoJ
+	jGUi6F4H2E8Yi5trk+OL14ADf3ga5sUl7BggIKN/lH+XnUDfTdFUP//Lcx1KiFNUbycQqK2WZb6
+	y0fDQ71jHWRAYaLqudQjMLjxz7FHWmq+IxYh+BuE1eJkuVlEEU
+X-Received: by 2002:a05:6402:548b:b0:6bc:186f:6486 with SMTP id
+ 4fb4d7f45d1cf-6bcc163ad87mr7736578a12.30.1796754231959; Tue, 08 Dec 2026
+ 10:23:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,10 +103,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Herman Semenoff <germanaizek0@gmail.com>
-Date: Tue, 8 Dec 2026 21:23:44 +0300
-X-Gm-Features: Aa3M54pJtJLQf1FEjuMP4uDcJamplGp-dezZWCD8jj8W3xny2HZOdea9WavyfpI
-Message-ID: <CAMnMt5bGq1UOhFruA_9obEEy3JfK=A3hvk4PXEA+r8v7FYjc4w@mail.gmail.com>
-Subject: [PATCH 1/6] netxen_nic: use RX-only NAPI poll for secondary MSI-X rings
+Date: Tue, 8 Dec 2026 21:24:14 +0300
+X-Gm-Features: Aa3M54rBIS0USpwQblpBWqRZaAPrf5ggkKfttL9ogtdYaxAOa2aBBOTIIKxhXoM
+Message-ID: <CAMnMt5b-r6A7o=SLadiHDqacc-u0gVFchofrphMEY-HL14m7Cw@mail.gmail.com>
+Subject: [PATCH 2/6] netxen_nic: allocate ring structures and buffer arrays on
+ device NUMA node
 To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>, 
 	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
 	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
@@ -115,19 +116,16 @@ To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-From be01738003578b8517877f4e7562bcc18986137a Mon Sep 17 00:00:00 2001
+From 8ab194bfa667c4fdc737f28292312d5b0e7e7ca1 Mon Sep 17 00:00:00 2001
 From: Herman Semenoff <GermanAizek@yandex.ru>
 Date: Tue, 8 Dec 2026 19:07:31 +0300
-Subject: [PATCH 1/6] netxen_nic: use RX-only NAPI poll for secondary MSI-X
- rings
+Subject: [PATCH 2/6] netxen_nic: allocate ring structures and buffer arrays on
+ device NUMA node
 
-nx_fw_cmd_create_tx_ctx() always binds TX completion interrupts to
-msi_index 0 (sds_rings[0]). Registering netxen_nic_poll() on every
-RSS status ring caused secondary CPUs to contend on tx_clean_lock and
-bounce tx_ring cache lines on every RX interrupt.
-
-Add netxen_nic_rx_poll() that processes only the receive status ring
-and register it for sds_rings[1..] in netxen_napi_add().
+Allocate tx_ring, cmd_buf_arr, rds_rings, rx_buf_arr, and sds_rings
+on the PCIe device's local NUMA node via dev_to_node(), kzalloc_node(),
+kcalloc_node(), and vzalloc_node() so hot descriptor and skb tracking
+arrays avoid remote NUMA memory traffic on multi-socket systems.
 
 Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
 against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
@@ -146,60 +144,92 @@ Back-to-back 6s single-stream comparison in the same router window:
 
 Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 ---
- .../ethernet/qlogic/netxen/netxen_nic_main.c  | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c | 11 +++++++----
+ drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c | 12 +++++++-----
+ 2 files changed, 14 insertions(+), 9 deletions(-)
 
+diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+index 8bc4e2b69569..006793d8d72b 100644
+--- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
++++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+@@ -184,8 +184,9 @@ int netxen_alloc_sw_resources(struct
+netxen_adapter *adapter)
+
+  struct netxen_cmd_buffer *cmd_buf_arr;
+  struct net_device *netdev = adapter->netdev;
++ int node = dev_to_node(&adapter->pdev->dev);
+
+- tx_ring = kzalloc_obj(struct nx_host_tx_ring);
++ tx_ring = kzalloc_node(sizeof(*tx_ring), GFP_KERNEL, node);
+  if (tx_ring == NULL)
+  return -ENOMEM;
+
+@@ -194,7 +195,7 @@ int netxen_alloc_sw_resources(struct
+netxen_adapter *adapter)
+  tx_ring->num_desc = adapter->num_txd;
+  tx_ring->txq = netdev_get_tx_queue(netdev, 0);
+
+- cmd_buf_arr = vzalloc(TX_BUFF_RINGSIZE(tx_ring));
++ cmd_buf_arr = vzalloc_node(TX_BUFF_RINGSIZE(tx_ring), node);
+  if (cmd_buf_arr == NULL)
+  goto err_out;
+
+@@ -202,7 +203,8 @@ int netxen_alloc_sw_resources(struct
+netxen_adapter *adapter)
+
+  recv_ctx = &adapter->recv_ctx;
+
+- rds_ring = kzalloc_objs(struct nx_host_rds_ring, adapter->max_rds_rings);
++ rds_ring = kcalloc_node(adapter->max_rds_rings, sizeof(*rds_ring),
++ GFP_KERNEL, node);
+  if (rds_ring == NULL)
+  goto err_out;
+
+@@ -253,7 +255,8 @@ int netxen_alloc_sw_resources(struct
+netxen_adapter *adapter)
+  break;
+
+  }
+- rds_ring->rx_buf_arr = vzalloc(RCV_BUFF_RINGSIZE(rds_ring));
++ rds_ring->rx_buf_arr = vzalloc_node(RCV_BUFF_RINGSIZE(rds_ring),
++    node);
+  if (rds_ring->rx_buf_arr == NULL)
+  /* free whatever was already allocated */
+  goto err_out;
 diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
 b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-index 67d9bf69f8f2..bea714563a07 100644
+index bea714563a07..62a265f577bb 100644
 --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
 +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-@@ -55,6 +55,7 @@ static void netxen_schedule_work(struct
-netxen_adapter *adapter,
-  work_func_t func, int delay);
- static void netxen_cancel_fw_work(struct netxen_adapter *adapter);
- static int netxen_nic_poll(struct napi_struct *napi, int budget);
-+static int netxen_nic_rx_poll(struct napi_struct *napi, int budget);
-
- static void netxen_create_sysfs_entries(struct netxen_adapter *adapter);
- static void netxen_remove_sysfs_entries(struct netxen_adapter *adapter);
-@@ -172,7 +173,9 @@ netxen_napi_add(struct netxen_adapter *adapter,
-struct net_device *netdev)
-
-  for (ring = 0; ring < adapter->max_sds_rings; ring++) {
-  sds_ring = &recv_ctx->sds_rings[ring];
-- netif_napi_add(netdev, &sds_ring->napi, netxen_nic_poll);
-+ /* TX completions are bound to msi_index 0 (sds_rings[0]). */
-+ netif_napi_add(netdev, &sds_ring->napi,
-+       ring == 0 ? netxen_nic_poll : netxen_nic_rx_poll);
-  }
-
-  return 0;
-@@ -2359,6 +2362,24 @@ static int netxen_nic_poll(struct napi_struct
-*napi, int budget)
-  return work_done;
+@@ -145,11 +145,12 @@ static inline void netxen_nic_enable_int(struct
+nx_host_sds_ring *sds_ring)
  }
 
-+static int netxen_nic_rx_poll(struct napi_struct *napi, int budget)
-+{
-+ struct nx_host_sds_ring *sds_ring =
-+ container_of(napi, struct nx_host_sds_ring, napi);
-+ struct netxen_adapter *adapter = sds_ring->adapter;
-+ int work_done;
-+
-+ work_done = netxen_process_rcv_ring(sds_ring, budget);
-+
-+ if (work_done < budget) {
-+ napi_complete_done(&sds_ring->napi, work_done);
-+ if (test_bit(__NX_DEV_UP, &adapter->state))
-+ netxen_nic_enable_int(sds_ring);
-+ }
-+
-+ return work_done;
-+}
-+
  static int
- nx_incr_dev_ref_cnt(struct netxen_adapter *adapter)
+-netxen_alloc_sds_rings(struct netxen_recv_context *recv_ctx, int count)
++netxen_alloc_sds_rings(struct netxen_recv_context *recv_ctx, int count,
++       int node)
  {
+- int size = sizeof(struct nx_host_sds_ring) * count;
+-
+- recv_ctx->sds_rings = kzalloc(size, GFP_KERNEL);
++ recv_ctx->sds_rings = kcalloc_node(count,
++   sizeof(struct nx_host_sds_ring),
++   GFP_KERNEL, node);
+
+  return recv_ctx->sds_rings == NULL;
+ }
+@@ -168,7 +169,8 @@ netxen_napi_add(struct netxen_adapter *adapter,
+struct net_device *netdev)
+  struct nx_host_sds_ring *sds_ring;
+  struct netxen_recv_context *recv_ctx = &adapter->recv_ctx;
+
+- if (netxen_alloc_sds_rings(recv_ctx, adapter->max_sds_rings))
++ if (netxen_alloc_sds_rings(recv_ctx, adapter->max_sds_rings,
++   dev_to_node(&adapter->pdev->dev)))
+  return -ENOMEM;
+
+  for (ring = 0; ring < adapter->max_sds_rings; ring++) {
 -- 
 2.55.0
