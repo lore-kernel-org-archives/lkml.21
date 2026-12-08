@@ -1,108 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719054;
-	b=wewJwED8erpeQ/cO5uCv/AF8rZsk8vhzQSBy/Gekhgri6mRmGFeCbtISshzxyBss5ugs
-	 TjyU3+Vz+T4gtS1jASuBdFo9jermUpgc+N2HF6QGcsZDYrqF8jJsJSxjDfP0cyG5jvBGs
-	 z5aaFLL4ZAXQ3Pbvw8xI/YVLZimrnZXtFtl549ANb1PKyG1lkmQkyJc2MZYhuKKleB9P1
-	 Fi4Joo/T0nxK4wIyp+JaoCvtSddUQCHZ3Vl3KCbfjr3FLtUqKV3/LGYQm6BcdnrxHHkpi
-	 R1kFFCcbrymWzAIbCVtBZ0RRgaa3cM1TnV9EX3nR6XZMkwZtl16vW0DoGFK/Sqa1nJA==
+	t=1796719067;
+	b=pqPpqnGVRp6XliKMwWAQ9POX6wBZhKoajHjQylzNpRpHqhfoJm6hRvJKEdg6fnK4/Dcn
+	 i0vZzJUErdRRxg8uOiD4jeaSH3jDwZALZhhJsptQoSTbhRFWeo4iPyQCzVQZWq6sb6GGi
+	 /jO8RSo3TSl1O/FYNeFUCwWlY1av/GpAbJ9cVPwpdnaG5J0aipXKTKm3fsLdUje1fsmgo
+	 JIy0Lsy6chsJAKl7uVg96AfGJ8xBVdpA3JFFIPdlfk9xJe1C7Yn2H7JhP77HeoeFdII4L
+	 RiQlh0rPELf6pswhgidEoKMoyXX0KvisZ8Rz7Z/ptq6VRvDc/TVmIN8jk8DEa/vyN9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719054;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=rYGOnm9Kstm7ndaRWo1r79b1lbYM2Tn4wo6SRlrbDlFr8UUaYibdRyC6evdclYNcEfZ+
-	 FhII/GRhxVDPwjgE6dnjSS2xUFK/CNUai3WXvw2J01O24AW0zDCN/fuR9MOv4QiIQa0VU
-	 wxUuuzpYsmxkzJbqeL0SwDVjZ2eRGsCetrKkdfGQU/KQ8VhOCzfWpotyEypuENUkQeA9o
-	 8GJJXcTFAZfb+POeoV6DrFlMHIJO2kMWZZuQBee91o6biiTimCd6QEk8HnWNG9QmCVkMd
-	 wCurhljoAGuE1+JEbyFfT6QkSwWBQDGA22shlfF/DPPn12ZhSlt2c01DHrx4pK7J/tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719067;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uQtMKiLF1bn9jnXrVvFHmN1cpCgirZA8Wet9bo4yeBI=;
+	b=CeVEN6DCm112dvLLBL7AezzQpZiLd55TilY927ekcWlRLBspvJ/EST0i9wlS84utzvzL
+	 94RGElvEU6vV3LG1mPix8GEWtYm7QGOdkSvATTaRNCi2yhQbvoHga1vFdz+aL9kRV91GP
+	 TCdGxEb3Km817i7rC35Uykp4uKwmFyub/vgg+VNsclHlvpb+EXgrs+Q1ukvMgciFKEjc1
+	 2j+XvGnP3mw6spFraYU8XTif9Nrw+J2mvAG4dl7ZNp0KP1EWmUozvBCGqZb+U0fzclVU7
+	 UmhzgcoQD3hjCsN6jraTiGBqVyS+QJ4xd2bf9uxe77vS+1eo9eOBcia1WjZqubKPQlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AiCHZwo0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pVNWuAMb;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="b3iXFHj/";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ujUxMZn6;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="B/bsmwGY";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="SW/Pa7Ey";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96C9606A691;
-	Tue,  8 Dec 2026 08:37:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96C9606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6288D606A69A
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6288D606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AiCHZwo0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pVNWuAMb;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=b3iXFHj/;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ujUxMZn6
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id AB7B7202FD;
-	Tue,  8 Dec 2026 08:37:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796719049; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B/bsmwGY;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SW/Pa7Ey
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796719066;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=AiCHZwo06QxPv1LmYuuuDYcIUKmXtnPz4LJAwXkjbHmd40EE5ydzJCFISd0RhJE2zICF2N
-	UkbwgtwdJS4M+CN4emiPdWc9Q+x1xkUJueoDsTdEzE/ZjSd2TS44oNm0eAh5vPQXbLBf1o
-	b1YTwk4Bz84M/E38nR7Vi66nQznAPk4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796719049;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=pVNWuAMb//LdXOIxI73bIz5iWC1dxAQ7tqJrQ9E2kVwp1nrdm8rz2jOXHE9g51yIEEnXbK
-	EwdNwDWl8gcU3cBQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796719048; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=b3iXFHj/VUePUd38oNI8TDcZvEY297AqQEkIUwFcM6JJqQA/SD1CWoAV9Lx5avYz8cuEj+
-	R2HFG5EzCJS+6bzLY7V+ACweEhV43+XwRrHPBDoiKz1AqagvYaI5nhKjbNvA8Gt0uEulOq
-	cloztV8JN7DVSTon5JCJxmFyMkRLibE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796719048;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=ujUxMZn6wbUv7+EJj4VPqPKZmBP0USlY0j0rU866zOCr0yk8nYi5SYAR5TJlSw5oejQi1T
-	oDeFKZ34VR37/6AA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5E004134C6;
-	Tue,  8 Dec 2026 08:37:28 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id bvzZDcjBF2viLQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 08:37:28 +0000
-Date: Tue, 08 Dec 2026 09:37:27 +0100
-Message-ID: <87h5gop3qw.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: J Sangster <jdsangster24@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
-In-Reply-To: <20261207165548.334403-1-jdsangster24@gmail.com>
-References: <20261207165548.334403-1-jdsangster24@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	bh=uQtMKiLF1bn9jnXrVvFHmN1cpCgirZA8Wet9bo4yeBI=;
+	b=B/bsmwGYoQxaGI2UaKkS4nasd8DZa602gUJQx+Wdl6/3XGWLC/sxhhVLfcdTHkpZlppuWI
+	n7W0kw7Ivi2t6STvflu+3/9mTZZEAZrMS/9xvoxKQS28dbG0nB1vnIk+JRB0m99n4ScGiR
+	MZjTCOtLc09/I0qCWkDZNnYeSAQfZ0o=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-450-vCBdUuNHNJ2-c5eYM3j9kw-1; Tue, 8 Dec 2026 08:37:44 +0000
+X-MC-Unique: vCBdUuNHNJ2-c5eYM3j9kw-1
+X-Mimecast-MFC-AGG-ID: vCBdUuNHNJ2-c5eYM3j9kw_1796719063
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a20e41008cso29413845e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:37:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796719063; x=1797323863; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uQtMKiLF1bn9jnXrVvFHmN1cpCgirZA8Wet9bo4yeBI=;
+        b=SW/Pa7Ey+4pJWVRUfvyTvWheQbTajsn+SjLy8jILe4DF9/JwbhRiGvq3kEQU08EZXL
+         /Upj8uhpWvSL8uBwq4bX3WhY5H1pIH2A3FCZNWtD/t4BZOga397bWKNnR7zr7Cw4V36+
+         clbnuK8j0HF+hFOlF57mET7IeJJ+27Q3/v3+3yJlbg2AOtupeKyog2+oZwWqgFVN9IdN
+         GYiapz4P9Y7gTHP01Tdr63przLwB37wEapbBbeDOgeRHrXwemqW9rMgCdcx/VejOlZP+
+         7HqTtx99OHyG4HoDygXyE6vY9npudcfrv8qvIqIFVvLsj78yL03dzanp0k2hplK12yH0
+         LVJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796719063; x=1797323863;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uQtMKiLF1bn9jnXrVvFHmN1cpCgirZA8Wet9bo4yeBI=;
+        b=13VMJrhWElVO0Egp9luIPMNAafzscsb4A5PdzaxghqwPxS7lOVseWoFQWbHO13pGNh
+         mse+F0F+ghUyy0l7zr88CupnuCL+SVqMM9Lc98ZTKP5wbl3viIvVejAzZ1E0DqOCJ0CS
+         8pr71QcqmFSkhv3lugFiot/toXJabRoJ6KWlSZnLNO4AFvEOoVtBDu3bQWt+VhFjufQT
+         i8Z3ApJEKoGDtQ+G5NFe1goHR4PO5l4OPwJ93My5ExCcu2MjGKEpZCx3NiNCJFuw+z4T
+         /I8D+KyLA84fXslURcSImXTPNq80A3XnWXw5ldkUGG4+843Vs45XCGW7MVDUpMRfTnxq
+         yi5w==
+X-Forwarded-Encrypted: i=1; AL+hErExqCrwNyOYnOfwgH045cmqa9L61CjPW378Ae5LFDcadSzKosuTkXIPprZmLUmxe303a89M389sZeprlFM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++hhKaxcFgcyQinwLGF44pnOJyAoy4l/MC405yaJIybEV4aqRC
+	IyN2F3K3ny+LRlh9tdKOsZebfkODfiZJoJfULSPquEu2iedRZ4iXE1Q2KV9FI5Ug70bInRHA/bl
+	BQus5GzN3mEFXq/TpP4vfvfIf4ILA0jqTfSWTdS/GWCFWIUhVyiDD60Tv6L2FUix8eQ==
+X-Gm-Gg: AZFdTZevRBC9IjAByM3qX2hJZoD/6QWTGdFEzYaobdHgN9+1Cl8f/qnUf4/RZ0cxoFW
+	os7pVD3nQjoEf+KQvP3wlJ1jincxeFuEorLPrxZurOHJtCNe/HhGJu2VB5fpj4cFvDAhhSCLFa7
+	1nE67Qqy6bwMJ02Y5/IDYTTUxlULEm0cVdBJFLWjx0jUhuxhmRBPqzuLeTxjnAYTI4XzXoooAr6
+	BNjn0+ClADwLFYYLizo0F3rOwSZS8vR5eveBk7jeHOdPHzoUw1l1Mw4Xla98jl6lFYWZ3i99aOs
+	vf9X5KWQIQ8ax2I7Bf3OcXgFJmT/RuYEmh52A+vN2cFZxscD2Bu67U8ceQ5SMGbSiZacJDIBAPi
+	HlcxAcZkuR1LVi/wVgulgvvrgxbBHFHe1Mi7q2THw
+X-Received: by 2002:a05:600c:3b04:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bbeb8bcf84mr248607775e9.28.1796719062910;
+        Tue, 08 Dec 2026 00:37:42 -0800 (PST)
+X-Received: by 2002:a05:600c:3b04:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bbeb8bcf84mr248607385e9.28.1796719062489;
+        Tue, 08 Dec 2026 00:37:42 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dbf82ff3adsm9147676f8f.19.2026.12.08.00.37.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 00:37:41 -0800 (PST)
+Date: Tue, 8 Dec 2026 03:37:38 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: Jiaming Fan <fan.jiaming@hotmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Yunjian Wang <wangyunjian@huawei.com>,
+	Zhao Gongyi <zhaogongyi@bytedance.com>, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/2] vhost_net: do not spin on TX errors that a retry
+ cannot fix
+Message-ID: <20261208033649-mutt-send-email-mst@kernel.org>
+References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
+ <20261207085801-mutt-send-email-mst@kernel.org>
+ <20261208024322.10786-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,70 +126,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208024322.10786-1-yanhaishuang@cmss.chinamobile.com>
 
-On Mon, 07 Dec 2026 17:55:48 +0100,
-J Sangster wrote:
+On Mon, Dec 07, 2026 at 06:43:20PM -0800, Haishuang Yan wrote:
+> [Resending with the lists on Cc, the first copy reached Michael only.]
 > 
-> Since commit c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer
-> unit matrix evaluation"), parse_audio_mixer_unit_v2() returns -EINVAL
-> when the bmMixerControls bitmap doesn't fit in the descriptor.  The
-> error propagates to the feature unit that takes the mixer as its
-> source: parse_audio_feature_unit() returns before building any control,
-> so the whole output path loses its volume and mute.  Before that
-> commit, the parser stopped at the overflow and returned 0, and the
-> units after the mixer got their controls.
+> On Mon, Dec 07, 2026 at 08:58:01AM -0500, Michael S. Tsirkin wrote:
+> > So we are trading a ton of performance for ... what exactly?
+> >
+> > You send a ton of bad packets, break your networking. Why is this an issue?
 > 
-> The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082) has two
-> such mixer units, 36 and 42: 3 input pins, 2 output channels and
-> bLength 16, i.e. no room for the 1-byte bmMixerControls that UAC2
-> requires (bLength = 13 + p + N).  They feed FU 29 (Headphones OT 21)
-> and FU 30 (Speaker OT 22).  Since the backport of the commit above
-> (v7.3.6) the card logs
+> Fair point for patch 1. It costs throughput in exactly the case the
+> retry was added for, and the case it fixes only hurts the guest that
+> sends the oversized frame. As Jiaming pointed out, Zhao Gongyi's tun
+> patch [1] makes tun reject such a frame with -EMSGSIZE, which both
+> handle_tx_copy() and handle_tx_zerocopy() already drop. So I will drop
+> patch 1.
 > 
->   usb 1-1: invalid channels for MIXER UNIT 36: input=3, output=2
->   usb 1-1: invalid channels for MIXER UNIT 42: input=3, output=2
-> 
-> and has no playback volume or mute at all.
-> 
-> Treat a missing or too short bitmap like a mixer without programmable
-> controls: parse the sources, but create no mixer controls, so the
-> bitmap is never read.  Unlike the parser before the commit above,
-> which stopped at the first input pin, all sources are parsed now, so
-> the feature units on the other input pins (on the AE-X, the mic
-> monitor mute/volume units 35/38/41/44) get controls as well.  The
-> limit of 256 matrix entries stays a hard error.
-> 
-> Fixes: c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: J Sangster <jdsangster24@gmail.com>
+> Patch 2 has no such cost: -ENOMEM still falls back to the single packet
+> path, and only -EINVAL/-EFAULT from vhost_net_build_xdp() are dropped.
+> The reason I still think it is worth having is that the same malformed
+> header is handled differently depending on sndbuf. With a limited
+> sndbuf, tun returns -EINVAL and vhost drops the packet. With the
+> default unlimited sndbuf (XDP batching), the descriptor is put back and
+> retried forever, so a single bad packet, e.g. from a guest driver bug,
+> stops that TX queue until the device is reset, and the worker spins
+> meanwhile. The guest only hurts itself, agreed, but the batching mode
+> should not turn a dropped packet into a dead queue.
 
-Applied now.  Thanks.
+Why not? It might make debugging easier.
 
-
-Takashi
+> If that is acceptable, I will send v2 with patch 2 alone (also fixing
+> the missing \n Jiaming noticed and the now unneeded vhost_tx_batch()
+> call before the drop).
+> 
+> [1] https://lore.kernel.org/netdev/20261129020508.70428-1-zhaogongyi@bytedance.com/
+> 
+> --
+> Haishuang
+> 
