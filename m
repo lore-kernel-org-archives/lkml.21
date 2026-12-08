@@ -1,64 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744488;
-	b=tGWVwcLJcBbSK9UYPfRvOm8PV18O7vRoH5ogSxdzv07CH6e99fLCyCnSnkS19iMo8IVj
-	 UyECRO78moegMWOUTpRjbU4OrHXgceDsh2BymUbHTUEsAOaUyoMRV/FLmU/CvULrEIRNr
-	 Vf1Tk5Z8Si5sqIjyyWGL0OuGA9m7tEb8rqCGYsyBDwseVBN8ohg8IxYjG1s1bB8ovScPO
-	 e/SK1KA5eiw0UutiKOGlUryh5tNus7Y+jg38ZAluaMucloHYH8/z/FQAloASLVGeC66oP
-	 vl4m2Bjez7tRWeVlWwiRPDfKBI9dDcttjfXInWdHW6K0bPooZ7slrgebAs5US49bxcQ==
+	t=1796744506;
+	b=4bmkriOfAaf9+9TKhdYorynaprharZwThtsSycgNihdVpcqg02e6ewO6OtQpWVbcXAk6
+	 hJVjeWg0ps5juxzTcySQrzSX9exQBWG9r+HQJQWQrnNRrgtOf63FbvJTfPfX4HJqQInaQ
+	 NiYMGVVNqBLkentVSZWipddSpUwmEXamogivzd7DqadtKc/j13LLwLjd9nVjgg56Y/8+j
+	 j57H3VVgCDf8FuUQXTFxu3P4S8owAfXJmzNec7tkDxAHYstuqBcWOLXcLgq4T036Zi4UX
+	 vWPJOjkffCNPgmfDQslU8mgnXqC3XjEzFPpaaAuf5nnKKFmSU6ZwkVxPU38A+83Ecyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744488;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nDUbDwN5y2UbSeZj48MyAkOvOtPmmlOVau7fE0vpULY=;
-	b=v4Dr3T9JZHyt0e/efwk5zAokkUnpZ90wlxd7yJkPIs/nFMucQvPUGzjelZccTtFlAik/
-	 UPBhYi4hMJMLVgQ1CA6t4hvTBCgi3LrFi2YngBgT9GrIQG+SHyJman/rBh2WIkPEInn4k
-	 Xn4qDl5QAs6OKjrKerYmn4kEKvP6dk/QqcStpZiKNy3HoW9B2PxOPYFaXvZmeMkVLd+JG
-	 6Zg3PAXBDzqEfhZgMLwiYIT2ZnmCc40zcffizLt1SIX9PLB7ggGEb54y2XHV8AGkM4wQJ
-	 3TEXBbmy2eYaYThpDQ4xI2P8LgARwBEeliUIXEJXwNnXboDK8h1wcgJksMZLbum6vTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744506;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=/kD5ISNQKG5lJRFW6suyuroKbEXxaKY6g/48mR/33MA=;
+	b=Sbrxe+WNv+sindJm1UX5I55zl4b0iOsOH4F2qR6j8vSikPZdcITa/MjBh7S5Ni3HM6EM
+	 3lo2xY5C6dJQ8rDG3yuks4c7YRVCVo3vtmWA92Mk+HKI3L8Jq6DtL7+qiD9s+WsSHT2m+
+	 DUmxdFJlnJhfKyfuC3EoggBzuPLiejC/IO+hJAoaUo+5kDlWzzipCRf+N2+NHTtl9Qt8z
+	 R/7F/NAhdrtyhLu7q/4uEK2rq9ue9E8S8bIHyFwYeiyjMbelsprW5xIzUS/0XMt9M7JhL
+	 g8L6DcV21FsZe56tSPv/Ov+nsKrIKm0QxriI8LnK8EaqzTZ/qUCJGS3mMOlhK1Sz5Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kocDPjzk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ocyosH71;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA35F606A32F;
-	Tue,  8 Dec 2026 15:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF464606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:41:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF464606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kocDPjzk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EB7A1F0092B;
-	Tue,  8 Dec 2026 15:41:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744488;
-	bh=nDUbDwN5y2UbSeZj48MyAkOvOtPmmlOVau7fE0vpULY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kocDPjzk9ix3OYUkbyoX8LJtvwWc+Tbr2xrJVq4OczT4VOQXCAvZzW3651T3Z66Cf
-	 M8QxNbxKup/TQrzn42/Od0VrlDrRa6xlYa7hxvzAUpHe0OneYHnTHYPUvRIPkhF6F5
-	 bfrXlvhBKzNKQryIE4vio0LF3Z/kmOVYUUUPo+qjFO+3Xp06zOqdbzfoWxHyYkontq
-	 OBeqIn6fTA8g69bVRrRohSbJifSrmaRQM/kIsJ3dkGlFHtcBG3zys7VXPtWUOG1c3J
-	 yRMSvUSWaDVCO1wBxJCiAZVcICukDYoqeoUv0KkuGwBqAEiNedl4NZZ04AH4+Z/iK/
-	 GUlnYFvN0Ghlw==
-Date: Tue, 8 Dec 2026 09:41:26 -0600
-From: Rob Herring <robh@kernel.org>
-To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ocyosH71
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso29845705e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:41:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796744504; x=1797349304; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/kD5ISNQKG5lJRFW6suyuroKbEXxaKY6g/48mR/33MA=;
+        b=ocyosH71sy8CQ7x3LusX1bj8134nLTI2vgSGPOc3rTnolcWQ2ZgD+HmTM22cfdvJEU
+         c4kxaj4A6SDmfuT5g8zbb9SJG6WhlihoTUE1H50Vi96MI7IVqv/wuPsAKOd9gPROQmu3
+         5LZqPjOufDxGMV49OBBeXjDR85bhYO2SZpVKj93BleuV8i6mDtf6STxQ5Mn0W6tYVsDR
+         YYuqYXT+087xBQ1HA8URkPbzrINNtQ1vWY4JJS3yCQxbroPyyOHB2Fy6JIwgRV6396k8
+         Kpt5sZrMnDw5aF122Nt6IBE8XCx44L4gdMrhy4gwRTGPXTkUy9QHklm9NlRNV0ofSSYj
+         x6Sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796744504; x=1797349304;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/kD5ISNQKG5lJRFW6suyuroKbEXxaKY6g/48mR/33MA=;
+        b=0GXY4FCgvTMQDwiOQgCNuHFGbbhQ96IYvfqoY0D/dD1zyvQFs1ky/cDuwg2k7H0HvK
+         QPLCIbfTVUgLcRz8R2uAYSjZHUlbW1Ua8MWereLqjSUWpm2B1IadqYBdPXadCBemXjRq
+         bFjkidNC1E8NiBD50X5+nfbneQjAmDmk3Wv5hEJgRPEnH6XEH80Gvbe9TPCxiIaSoMwu
+         wJ//dmjVdBciYszrmH2UFPLgva+91kSthQxOdk+FWHC0Uzm7o7gkLXsFXEcNtITy9fCx
+         C9J/LASYvtsF1f4FLQtXYuHc3d1vxtcVYkgiSMWOWkqPQbxpoViqB0JygQMO+xR30sES
+         Xc0g==
+X-Forwarded-Encrypted: i=1; AL+hErHb3e60GrzmwJCyO7M42sGaihVLUI/6+MswztRalIIHNtg8aQDYL50CzN4EarSN+3Sg7CTYKZnnplBELDs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9UcW2uYCR9RxbwzmJg1Mp06jU+Umc54wfgXWY/gEi+75rn/b7d
+	SBKqiX+6gfvXztRezVVtd4D79wZshQ5FpFDqJcvleauVCi92eqjS+Y4VVaWfIh0l1ro=
+X-Gm-Gg: AZFdTZelV/D/+a7MKFmk8b5ngm0vTd/TIwebmVkBp9FO/8VWi1X9HvZp7ANf7Tvh5Rx
+	64nukyuXBj+71qQF7kD8zIUuRHcLFMIdQYi0e9mKSeCecLuvuLthNon1h7os0hynqy29QeqC/Cw
+	fgeT8hgRILfFm8hgbn5SZR9ReWVJ24mrEkYTbeUWSW3qURGocquP52y1AQiIWM53O3+XCwYEisa
+	jpEmb7oDPHwtleesHpO/sVd2l03gC6RvrlPJBl0jE8X41Q/Gn/80zzwUJO+J6L1VxYx6JkU/TqU
+	B9FVjVEGa2YDWoyjHulgOuSOCfrP/x/6jrXHxqlcw4/bp2/wLC27taUGRgi6rNZ2hrXXjlMnPPM
+	Yb3lLROn6O5KBiF8nH1udW3vgx8mwiTJ8z/K633HKZDDI6VvHstYCnqn8gbkMB6XYinsi+stlIL
+	SMUX7og6Fq5au5+jYcgDDUqB1udEqMvi3HuH0FtMjX/Rsf/xUhK628krJxjeuT/0eoLOr8Nzlot
+	9s9Ff1S/a6YEHySVzclcvIYVyIqYIyz8H2nGfbBwBtl14RkG+LnVATNYluDq90XVNo+qWpJySJJ
+	tC7dOnN9rSGXV6og7gwmhL+YZbEqe5yMSR8=
+X-Received: by 2002:a05:600c:3104:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bbeb8c8fcamr310064285e9.12.1796744504379;
+        Tue, 08 Dec 2026 07:41:44 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c12652sm83922165e9.5.2026.12.08.07.41.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:41:44 -0800 (PST)
+Message-ID: <3b188c335f8bfbd68d6861de0d661a72bf001876.camel@linaro.org>
+Subject: Re: [PATCH v3 7/7] thermal/drivers/samsung: acpm-tmu: add
+ .get_trend()
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Alexey Klimov <alexey.klimov@linaro.org>, Tudor Ambarus	
+ <tudor.ambarus@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
+ Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Daniel Lezcano	 <daniel.lezcano@kernel.org>, Zhang Rui
+ <rui.zhang@intel.com>, Lukasz Luba	 <lukasz.luba@arm.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: media: qcom,mahua-iris: Add Mahua
- video codec
-Message-ID: <20261208154126.GA373793-robh@kernel.org>
-References: <20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com>
- <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
+Date: Tue, 08 Dec 2026 15:42:09 +0000
+In-Reply-To: <DNEPBYTHMCUT.1MHINXXD4EL0M@linaro.org>
+References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+	 <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
+	 <DNEPBYTHMCUT.1MHINXXD4EL0M@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,76 +112,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
 
-On Mon, Nov 30, 2026 at 04:00:16PM -0800, Deepa Guthyappa Madivalara wrote:
-> Add a devicetree binding for the Iris3.9 video encoder and decoder block
-> found on the Qualcomm Mahua SoC. This is a single core derivative,
-> leveraging most of Glymur data with the clks, resets present only
-> for vcodec0 core.
-> 
-> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/media/qcom,mahua-iris.yaml | 200 +++++++++++++++++++++
->  1 file changed, 200 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..5a96fd4ea08422daf3eb0fa832a75a4994e86ffa
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
-> @@ -0,0 +1,200 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/media/qcom,mahua-iris.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm Mahua SoC Iris video encoder and decoder
-> +
-> +maintainers:
-> +  - Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> +
-> +description:
-> +  The Iris video processing unit on Qualcomm Mahua SoC is a video encode and
-> +  decode accelerator.
-> +
-> +properties:
-> +  compatible:
-> +    const: qcom,mahua-iris
-> +
-> +  clocks:
-> +    maxItems: 6
-> +
-> +  clock-names:
-> +    items:
-> +      - const: core_iface
-> +      - const: core
-> +      - const: vcodec0_core
-> +      - const: vcodec0_iface
-> +      - const: core_freerun
-> +      - const: vcodec0_core_freerun
-> +
-> +  dma-coherent: true
-> +
-> +  interconnects:
-> +    maxItems: 2
-> +
-> +  interconnect-names:
-> +    items:
-> +      - const: cpu-cfg
-> +      - const: video-mem
-> +
-> +  non-pixel:
+Hi Alexey,
 
-Nodes go last in property ordering.
+On Mon, 2026-12-07 at 18:11 +0000, Alexey Klimov wrote:
+> On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
+>=20
+> So, the advantage of adding this implementation of ->get_trend() is
+> the lower temperatures, lesser number of irqs while maintaining the
+> same or better throughput (except for power_allocator case),
+> right?
 
-> +    type: object
+Yes, exactly.
 
-blank line
+> This should be added to commit description clearly.
 
-> +    properties:
-> +      iommus:
-> +        maxItems: 3
+Agree.
+
+For power_allocator specifically, it does not call get_tz_trend() at
+all (drivers/thermal/gov_step_wise.c is the only caller in the kernel),
+so the 0.50-0.51 vs 0.46-0.49 M iter/s difference is just run-to-run
+variance on the un-tuned 250 ms DT. I will state the benefits and that
+point more explicitly in the v4 commit message (and move this patch
+ahead of "fix IRQ storm" with Cc: stable so neither bisection nor
+stable sees the step_wise regression).
+
+> 1. Why THERMAL_TREND_STABLE is not used? Is it because you want to push
+> the temp down below trip temperature explicitly?
+
+That was an oversight. Looking at the logs, I can see that without
+THERMAL_TREND_STABLE, step_wise can never hold an intermediate cooling
+state right at the trip temperature and steps cur_state by +/-1 on every
+poll. In the v3 KASAN+lockdep trace with polling-delay-passive =3D <10>:
+
+  load / zone          cdev_update / updates
+  dual-X1 8 s, cl2     483 / 495 (98%)
+  all-core 60 s, cl2   3414 / 3417 (99.9%)
+  all-core 60 s, cl1   25 / 3438
+
+(In the corresponding non-debug 60 s all-core run, 22 of 57 hot samples
+read exactly 90 =C2=B0C.)
+
+In v4, acpm_tmu_get_trend() will return THERMAL_TREND_STABLE when
+sensor->temp =3D=3D trip->temperature (and RAISING if >, and DROPPING if <)=
+.
+
+> 2. Example. If in physical reality the previous temperature is 82 C
+> (let's say two second ago), the sensor->temp read one second ago contains
+> 81 C and trip temperature is 80 C, then this func will write
+> THERMAL_TREND_RAISING, however in reality it very much could be
+> THERMAL_TREND_DROPPING.
+> Why THERMAL_TREND_RAISING is used for such case?
+
+Because of what step_wise does with the trend in
+gov_step_wise.c:get_target_state() while a trip is active
+(throttle =3D=3D true):
+
+- THERMAL_TREND_RAISING  -> cur_state + 1 (more throttling)
+- THERMAL_TREND_STABLE   -> keep cur_state unchanged
+- THERMAL_TREND_DROPPING -> cur_state - 1 (less throttling)
+
+In your example (82 -> 81 =C2=B0C, trip at 80 =C2=B0C), reporting DROPPING =
+tells
+step_wise to reduce cooling even though the zone is still above the
+trip.
+
+On GS101 cluster temperatures jump by 15 K or more between reads,
+and hardware throttling at the 100 =C2=B0C hot trip temporarily dips
+the reading by a few degrees (say 102 -> 101 =C2=B0C). With the core's
+default two-sample delta, every small dip above the 90 =C2=B0C passive trip
+triggers cur_state - 1 and raises the CPU frequency again, and a flat
+reading (e.g. 99 -> 99 =C2=B0C) holds the current state unchanged instead o=
+f
+bringing the temperature back down.
+
+Comparing sensor->temp against trip->temperature steers the zone toward
+the trip setpoint instead: raise cooling while above it, hold when equal
+(in v4), and step down when inside the hysteresis band below it. This is
+similar to ACPI thermal's .get_trend() with tc1=3D0, tc2>0 in
+drivers/acpi/thermal.c and downstream gs_tmu_v2.c's gs_get_trend() when
+its vendor PI controller is off.
+
+> 3. FWIW, if you have base addr of TMU block, you can try to find register=
+s,
+> if they are present, for direct reads, that track so-called PAST
+> temperatures. Their names might be P(0~15)_PAST_TEMP0_1 and so on.
+> You can get up to 15 previous temperatures. I am afraid that some dancing
+> with calibration and trim data might be needed to get meaningful data out
+> of that.
+>=20
+> Is it worth to use them for getting the trend?
+> Or maybe ACPM has a call for this?
+
+There is no ACPM IPC call for a trend or temperature history.
+
+The downstream exynos_acpm_tmu.h protocol defines INIT, READ_TEMP,
+AP_SUSPEND, CP_CALL, AP_RESUME, THRESHOLD, INTEN, TMU_CONTROL,
+IRQ_CLEAR, EMUL_TEMP, HYSTERESIS, REG_READ and REG_WRITE.
+
+The PAST_TEMP1_0..15_14 registers exist in the downstream gs_tmu.h
+header, but gs_tmu_v2.c never reads them for temperature or trend (the
+only two references are offset bounds checks in its debug register
+read/write module parameters).
+
+As you say, using raw PAST_TEMP codes would also need per-probe
+calibration/trim conversion from firmware. More importantly, even an
+accurate multi-sample slope has the same control issue under step_wise
+as the two-sample delta above: once the zone is hovering or dipping
+while still above the trip temperature, a derivative-based trend tells
+step_wise to hold or unthrottle too early.
+
+Cheers,
+Andr=C3=A9
