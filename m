@@ -1,53 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745000;
-	b=et7c95Lyn4AwYLvJf1Lq+m+JgrrE//bMCbXtw1nYid0Aj+Bhbfzm+W9hwbrfIOr5Q/le
-	 tlHp4D8HGHV7OVf8I4SKw5SDUuQWwHJgcSAm5tZQ0EGnBjj8wjz9fpdthaPQ5XA9EFuZn
-	 2rTvb65EUN8F9JPG9dpU1feJ+3A04/TgrkWJsBzUEoUl3or4zhOFGd+GBr4VSTC+9qgeE
-	 ivsKpskZg8zxDTgIweHbyjLsdy4U0Qb2nmwuNFMDavyhPEtsg82WhnPOPsvrT4CWsExAt
-	 yVGpGbyr1QsBMRBg0k+8aQB/Vx4KSVw5Wc7CfYvCtCJQE3uDbnEYVlqvP5jMxoUEZEw==
+	t=1796745030;
+	b=5VRxAW1j/BQD0mKmUCPK6/eIV6OtuURoaIAU2v2aZYTC9nPN7IVtjmy54v6XwiyGhMI9
+	 uCydYg34F+puyUjRRRCqX6VQ9jkxrEIfCpEk/TF2xIEFtF/zzCOEeNOLEfuEXLq38O0IR
+	 cm3AG4Xom9CIBJVBpmYK4dw1EQqMTYw61nJNF9ctFm6hRJqGlMhGrpYzuK7D0ahdYIGZx
+	 mcTO8sNkPvJUWHUJcclmxNeiqxLMQHla6ileTWrjQXYGvkSTI8WtRZWOL9RdTHwcP1f9V
+	 ETBl6fvYQwY4DuDSrLjFit/miKxFgKG0lSoaaHWvqXZ4m3U0GFKm5kESK/M6PRVbEcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745000;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8E2/4HztQdtISEv5iP1zb+Y8AhsIS+HjZz2WTAIG3CU=;
-	b=GI9nLKtW5ZoCWUa0VntGIqetlLMqyjzH2nbtuuefWILpRYUbFM4TuttLN26C5EYL8s09
-	 B1yqUBB7RusgYFD+PlkhqqXI/yH565cX2nVStN6Xvan/Mb2vpLU60UzR4E5OGHS9mWrj4
-	 3knHCv6IACVFaTOpVbBNMi0c/0VKyOq7PEMrkbVrbNmC1M6cqRWXLk8Y9n73Opm8mUhTU
-	 Ge9hj+g1R99PQHgpvYHKj4NSkRWC/v+4FiQHk2VC45/BMVTihZegoZNhbFdfuv64QN6qg
-	 rbGC5LVnisc7uURf9QqnDDkpWVVYnYGIY2Mn2hm1v2RXa6tn3bLiwrtgpmRwTpylG9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745030;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=kSHkcKDNIbBvKLxqeGnLpBO/mZZ0FmIIuQOTUB/aIF0=;
+	b=p+XQ5fn5wUhTRaH9RjntHsry6UKEAQNtwdmTYzbrpZUSU1t8LxK1+IKmgbd3H1H7+Uu8
+	 bZISRYfGyh48SOnWZGUpUxY4i/oiOELDc6lL/9hh7QBiKerFHQg1cQKs4LpwAl8xCu0IN
+	 L3+3AxCKUN6eAIJJcHGbpPNRsUB5CWsnAC8BjljSM9Vf/RZTA2XyCjoQWrFJYqrCuiKVo
+	 StmRwRFx7q+5E/3ZKomWdYesgHkbCDjEbBzXYv8FxmlqF3nU65DwezjEri73y729kKkBW
+	 p6242oQHIG7eYiU67DJYcDw4fSv9ow+2p3wGDInX7R19vVesOGfJmVUwLWprL1cKwVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es9LJoNh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NZlyoZV4;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF84606A31D;
-	Tue,  8 Dec 2026 15:50:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F374606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F374606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es9LJoNh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E14C61F00936;
-	Tue,  8 Dec 2026 15:49:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745000;
-	bh=8E2/4HztQdtISEv5iP1zb+Y8AhsIS+HjZz2WTAIG3CU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=es9LJoNhtwtUP7vBpqslzLt0NYHc5ulY8dE3Y13r+CrKLckHap+GavhnBTG1PdbeN
-	 kyLatZbGTSR8tMv7uXC9P3515HJia+d9UYLaLF0+Mt4IofhGpPa1Jgu279SoHuWsVq
-	 RjZn8YKlxFtfa12F5dE7+3anO0JoVSDrHc4fChdm2T9Sqb3U5Zh5DeRdQIGw1O3t/9
-	 TNxQ2cyS7qRLRXH5HA8MMIBt6dLCKcKp5rRXvvqugicm4W5s1uV9ZjNYWvdYFWcxhp
-	 CjeK8rnD02X+BQ6D0YDw3qu41VdsrYM1nCyvYd9Bhj4BI8uuUvV02I4mZqdCbogqIX
-	 z2CaRzvXETocA==
-Date: Tue, 08 Dec 2026 05:49:59 -1000
-Message-ID: <5ce23cdb007c0c5d29bc26ab04a1f624@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 03/12] cgroup: refuse cgroup.kill below a threaded cgroup
-In-Reply-To: <20261204184041.1489976-4-shakeel.butt@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-4-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NZlyoZV4
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id agkdx91iDVK9UaxSYx0t7m; Tue, 08 Dec 2026 15:50:30 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id axSXx3jgXhDA5axSXxpqEp; Tue, 08 Dec 2026 15:50:30 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b182746
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=Bo2ZuUKFlzOLOdkHR5MA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=kSHkcKDNIbBvKLxqeGnLpBO/mZZ0FmIIuQOTUB/aIF0=; b=NZlyoZV4Bj/O
+	U+O2syOzG/siaCoP5s9jmbJg+pWZYlZPp/UcGxc/IoYFwnGV2neNsKlFA4DX7mB7hfAUTpfPH03mj
+	GZFJVM2IAHzBsDwn5MgmyeSvaj7br6fyQtgeWs/gJjii2vXA7LPIjHjY4TFFI25WoTn82CuuAc+WH
+	Tg/Lz+1y5PJhpK6kr7fJric6wP90hqxOpwzT7J9aLwvbVOmnCbctvqoOFTVrDZYrJHuiEOCqB5oMI
+	SL0ZCD+AG8ecDAVf5c+W1Pm1kmC9FQd0eyeFAf66pfkbHDSM6fRE9VE41pHOxTHkJJB8nK6J547dE
+	wiJfb0R6y5pH/n8fwn/5Dw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44262)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xaxSW-000000006ox-3jKd;
+	Tue, 08 Dec 2026 21:20:28 +0530
+Message-ID: <f53a5857-d46b-45ed-9c8e-1c3bb8615ef7@roeck-us.net>
+Date: Tue, 8 Dec 2026 07:50:26 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,22 +75,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/6] Add support for Advantech EIO MFD series devices
+To: Ramiro Oliveira <ramiro.oliveira@advantech.com>,
+ Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Helge Deller <deller@gmx.de>, Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-i2c@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ Wenkai Chung <wenkai.chung@advantech.com.tw>,
+ Francisco Aragon-Trivino <francisco.aragon-trivino@advantech.com>,
+ Hongzhi Wang <hongzhi.wang@advantech.com>,
+ Mikhail Tsukerman <mikhail.tsukerman@advantech.com>,
+ Thomas Kastner <thomas.kastner@advantech.com>
+References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xaxSW-000000006ox-3jKd
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44262
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 121
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfHgwIk3Iz9hBhSyUnpLzpci8qMnHGIqfJSLYVDuBXU/+wViHOwawrFn8achN/+XmftdRoYfTLggZDgtwyV+t2phpL9xlRbr8smXDkNT3TZ+oXltClPiL
+ adViNTNh358K5WO0Kk8JPqTUE8LWIlZZBMCKrd8l1dq2WrYdNdpzEhXyr4wK+hSNkWeCm9s1fwWDvgHXLZNXuhtgMtEbQfMUmEDfHl7eR5UVo00VhexqKote
 
-Hello,
+On 12/7/26 08:31, Ramiro Oliveira wrote:
+> This series implements a set of drivers allowing to support the
+> Advantech EIO-2xx series of devices.
+> This includes GPIO, hwmon, I2C bus, backlight controller, and watchdog driver.
+> This series of patches targets several different subsystems, but the MFD
+> subsystem is the main target.
+> 
+> Change in v3
+> - Rebased on v7.4
 
-On Fri, Dec 04, 2026 at 10:40:32AM -0800, Shakeel Butt wrote:
-...
-> -	if (cgroup_is_threaded(cgrp))
-> +	if (cgroup_in_threaded_subtree(cgrp))
->  		ret = -EOPNOTSUPP;
+Sashiko reports a whopping number of issues against this series.
+You'll have to fix or explain all of them before I even look at the
+actual patches.
 
-Can this test !cgroup_is_valid_domain(cgrp) instead of adding a new
-helper? Then cgroup.kill works only where cgroup.type reads "domain" or
-"domain threaded".
+Thanks,
+Guenter
 
-Thanks.
-
---
-tejun
