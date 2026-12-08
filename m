@@ -1,100 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796733635;
-	b=rfZpbCuBjRhPeyXEfv8Bt3OLjvzTqbSTaMAYPEFFz72oqCxFhb1pg8WqsrOQVa/+VTlF
-	 XGn/+S7RoIQjmQuZWQHtNxZei34Z0BblNd0AqNLlf6mjDTghEQUTPdU+cIeB0vvQTc0Y7
-	 CR6TzJmgPZLVuGSDRY/r8Xqp36grsPnUH08E5pdjZDa/0Uzyu83YefhWNF43IDZqDCmjb
-	 T6Dl1IslI+69s3mux4Rn+FIHchHVCnFQBhZu/XQQT0vt486dmxnEA4mqiRHJrnijT40HA
-	 uVVvunT/fWzbfgHs5jQW0J0AXiissNT6JV4qW/O/b2XwSuSvuBBMCxdj7acw3S4p5LA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733635;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796733711;
+	b=cEP2QMuw33/vfR/WlcWAqA6nM5TDlRZN+U2OyxLMDjNU7yydEuHlwObMZii6aVS6S/Q7
+	 bLihF4aFmP1WlsagTbPkNghyv4InuLAd9BwhBJlT5TR9vQc7k2qA39FO+XpbExm6R1vLb
+	 PC5UmwSEcQNgAofqmOhB4gVseCJDDz0tST7st/JLJdtUJeMKKnQLfk77CAmxTIIcymi4w
+	 6WT+h6fF+utkbI0IlOzy3sa8x74RrKt5tGrn2EEsXEOMiLSawTtlFP53Xmjmt6J0IYY7g
+	 URG1NDJVEetb2hlUP6B5/p0bnNUzlSItlEuOMZ9FDOw3h8MgHRm3W5nOdpcS7MdGuwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733711;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/fK2W2e9FfWVRzCqHkEqw6sgBvWUtzBvwxNU7fFQfUI=;
-	b=ZAa+64DJDwj/JW6XpE3qhvpZ1YxYj2vMcAm5OYCBXYDKtMAKzkq1TZF16ZZPsOwEoVQF
-	 amClzeFM3BIQEWdEYnGQ+++dMta6iqdtHtvtKNqB2bqfahXxwdEyx1slE8zAEz7O4BVZo
-	 alriiISzurQvSFMrdKfg7gBoAHGWam/xFJ02RvPx9bay40Us5XFay6zHYFhZe4bY2EMGV
-	 OiKFEi5vwSAZOAIhl+7Nhgfz9V0zF4SPVTU705peTK/JL+yozU3OF96hcJSGAX08LzV/7
-	 o5N2uJ0MPwRkIWFHOKIRtnRLcsc5Z2EvgHFZWSKyG4jBmQz/0XWlL9v5GRsICj9O3ew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eC/Wu63LEHoOrR1rhl2nwv/hq7CZhKJUG+jufkpztU4=;
+	b=EwSmmFk0xgVeaBrD1OVdVwJYL+G8hlVyyYpTJ/zhwrh98YoaSSfXIgX5SY+jVK3ZpBpo
+	 L/tEhjiUbLATRRRaIpKMA9hhyMhKTtLcZ6RIbNEdN1l1v5e196JtL80uvHlJay4W9186T
+	 l2Km8Zk5VxevlmBcIF7xxZy70OIG5MjcSdlUoD5G4MYq39At4e8FrzpcLpZPNTUxi+6q1
+	 u0nqWM3jjTCJ1+TaNW3T1zrj5fC1Zgfl7KYFpXwLedJTYzdOR3TIwg6U4PayVZBc9uXc1
+	 KMQtR9WQs1yMx6bhgEYNRoK1rRTdB6Pn8AZTZimICblIucDvjpyl7VnKQghL9zb6/Xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJgVDSeU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VfpCyZhc;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48CD606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48CD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A713606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A713606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJgVDSeU
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ccca948203aso2176552a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 04:40:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796733634; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OzVKg62biH9qThj4cIAo3u8OhJ8LEEWIQBqAusu6ii4023wr1v1CDWwmHX4KLMLLkN
-         ANDkaYbIgkk+3lhKMohlM80byqFR2K0otjTuTulV+t2d8gSIzHovdF9GH81G4SGXq7yF
-         e1Mr8y/4e3LeD0l80rtIcx4SxRAzuKxgj8MtlYZqujeSfpf7Y6rjttkvN6v1LDDyTIjJ
-         dQNiAKJsi/kNgjU3+bmpiu5gtiBNIwGnmweodYrXNzgu0yMskURzQbiJskOFPlbqNrED
-         7+1Yy3+vzFTnaSG9bsQ1Ad7Ooa+WWGVJ/vHEzQaDI9mjCicg56B7qrKydIIVcpmgeuTw
-         27Ow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/fK2W2e9FfWVRzCqHkEqw6sgBvWUtzBvwxNU7fFQfUI=;
-        fh=WrMl/aX5d+U1xtTYTITiT3aTJhChCBcCEYdrObhB6q4=;
-        b=phkrqj4E6WIdc+bkJX6z4ocOX0Eat+iSWerrNOAaj6zbh+oR9dziwIf+SxlVwNer/u
-         TvFNFpxBYlbe0vDGoci127BZVHSOgZcORFarhKfp4MHf4uS3lmAAKFsqj2i9RMbh1ZDB
-         8YMibakPISFR3eUD2rz0WWYWGB26DgSlzbD81eFz8Eqj+8Swq/dZLvX4g+wTbZgQ1xVa
-         /JMqmxp3cc8zEB+HgjCZ8/UAK7p4gzrbhZ9gQzOeGB/+SNMQ2xu6mw+UiO5MbrtGQOtc
-         M7EfMJjvq1PNIK4lLkA7XftGVgc49sty3+e6mGXgmusyPg+vr4EWt/BhZ/+78dZY9MAN
-         qohw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VfpCyZhc
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5572d0ab22so160359366b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 04:41:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796733634; x=1797338434; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/fK2W2e9FfWVRzCqHkEqw6sgBvWUtzBvwxNU7fFQfUI=;
-        b=CJgVDSeUMPmL4Wvw9DdMrxvd+ZwiNVYZXye3nPmhXMsIkx3LCdkrLKtGTCT5eELFxf
-         V5B9mIp7khrV9pkv9Gz/8bAPiXA3/1Gkl34C/rbJVKNUrOBVJPaOqBREGoZW0uC619WI
-         iw2y1PHpFHVU1EZb6ftnqc9lQOyN3eFal7iLF051/bVX9GDpctFZC3A8OjrrO0UtGeud
-         EO9o8mZ7Ll5xFF93dSYOxEie5Zy7cXALSoMwIl1MJVckG7J6FwdLkvwk8kuXZ6CLt/io
-         fxsC67RMUXOTCxlBNZFZg4NOFH4UOniflGlKQeobeQk1ogMMdDbUnBhZmCUEr1gL1kBF
-         pIVQ==
+        d=gmail.com; s=20260707; t=1796733709; x=1797338509; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eC/Wu63LEHoOrR1rhl2nwv/hq7CZhKJUG+jufkpztU4=;
+        b=VfpCyZhc3Kjyi7liDNb4wFda6WXFEHZg4bEp4kcPUQN4SKVruQiHNtjDocEYG1tGxu
+         u/26eLqtcWGQfUlgd1Rpd0ZkI9k0RRFp7gZVjBi33JCENiwp1zroofbszbi+P8s6qu3a
+         01n+h6GRG097pUXE1XmKkPRb2E3kRM5kfZje6ePXKnhJ/o2RVavzNb/3LTRPFvN5YLWY
+         nwmOkthBWx8hQNYRKPFluOIF9Fc7HV7anoTWdRCZrzLeG5i2qfSTwLoJsgWV0BtXtLt9
+         0nEqk743KxE7Q+R6VHeYdNbmHi9oS4qbww1JwQi4DO7sdW1/+XAUeVlP/S75dMP1AdK4
+         4ofA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796733634; x=1797338434;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/fK2W2e9FfWVRzCqHkEqw6sgBvWUtzBvwxNU7fFQfUI=;
-        b=s5L6iDe0CC3x45/qt8DBFlCe1zDDcW5RMhyJU7543JMhkGt1KcVPH/uXTGO2hmiA+H
-         SSpO3A7xC8SQPs/odftlBpIIYhDJ28LIs4HP+XnCln1T3Ra07yLGXzPCun0PMK9aFrHW
-         99yuFmnvmDEA4CWJ+AW3cVpoub8KXb5PS50/+35YEAomWifF/LE2HfEEvCvbgRS3n46G
-         BqR77FZpW3hKAdXyoe9/VdSdgfai8Ik9Nd0P3KnCgoqPvkOtb6UsWlE6+d1tUhxsw6Ng
-         yybERM5T+EHNJXLVaebhYWma8qLiJHroobDm6fA5oKy5cmsurk5SiHk99rKRJWiCSquw
-         GDGQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUhgvuGsR1bumkfLEYoqQSEloGVlwkkD6jZ3X/zwlgFO1gakEK2RcPvMgKHZ+fkTynLtkIgVTRIQVtjig=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFs/e14lOKOUGGlx7T5aXy89m07vYVGoDdsUSuKjOKGYOSEgEx8
-	6zWR7x+35nybLRbCHdMPY3+g9u94CSDSYXB3hZrPBbCPJ/JnhlvENNifMA255eq4v9p0SZs+3dZ
-	XwMfzaZ9+FDHdxEiIApiAmMZRpqPuhxY=
-X-Gm-Gg: AZFdTZe9+MOo71BmdNEmzzCSm1sY3ToVRVvSy8Z99E8tWPNuqAqpbbfqYEqRAw8aOgn
-	1P2HcUQFW5kQAFp4l1SSYG3QuuhBhGTq7b/Se+1DlfpFsBOIW9kl4TynWFxvEDeNqsFapww4bLL
-	rjmZahZGR5uPOwjSOoasuqqbhVKGOUoDD1IqI8dIFGJNFQxFzPNfBBL5FcmIOmBfXaJjkRCRPlD
-	DonYrWs7G3b3G/j+Bs75U6tNIvAsIW2TyV0TtMTR1hHMQ3HbwnRwKKWhtMOfqmzRKLcJBkDLUAF
-	KDHYPA9EELK0GwbVdGhl2jENTl/Uy24x4yPEDF+jBPz4padYAU+P95S7/pemkBLt21qCINF1qt/
-	jL7wAL+UjoUvCL6zdcrNVfCiAu0jXSqNlZ4d9
-X-Received: by 2002:a17:90b:250f:b0:3b7:e55b:c4cc with SMTP id
- 98e67ed59e1d1-3b7e55bd0femr4627332a91.3.1796733633782; Tue, 08 Dec 2026
- 04:40:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796733709; x=1797338509;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eC/Wu63LEHoOrR1rhl2nwv/hq7CZhKJUG+jufkpztU4=;
+        b=gr7GxoGb5V63ZrTzwA3Loek4VjW23RFWWYsutZ+/ARq7q7JV+EKYeShg2i2A1qQGPK
+         BEpURh9ZT5ZQTcap+7ZRwcvFwJ1oxFMHtU6AywFB+R1b9feD46hYhpI63nYp9XI32g23
+         C7THnGLR1ziwkRuNv1JCuSfjwSagIGwr86h93b5nmMy9o37TU2+pQT6gfva/T4BsYYyZ
+         bZftuMQ6VURIIx7SYIdGXhARALKPcGclF75i1Uf/uwaixrjETEVM00DulbgMYB9H61UF
+         C10ITMp9I8zCIA0TWQLH3QP1PDJ5kue00FUiqNPrlk7R1r+3AsQpXgv47kI6+mYBBIFg
+         ciBg==
+X-Forwarded-Encrypted: i=1; AL+hErFfR9SUgTrHmR5wJ1fXVQH47crw/DpM8IGJJtT0ADCtnySVSIdMO5Gz2SF3BAFMvcncOLAbyEZliE4UvP4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+u/+uzt8eYzbxW0uQPNgo9jJOg7betMJbRQV/MFCfGDrHf6nkB
+	z7g2l3Dd/WbCXNAFqygZhngGveSkexsWFYZxrtlSUPcpNlDXL548LBvB
+X-Gm-Gg: AZFdTZc3H5QPDLAXRPMVUay94Zf7FrGQBT0a5Oz3klPHzA4BusFUIovnPIVOuKFpCHr
+	XiWvlCkCrWWvTDTDTG19uLnD3I/6dMr7R/lPxsv51OiKWAVZFplCp29a1TNYqYC+Qot1un/s1xx
+	Fm8JWhXdupGlsf13WSH4rhRuYiVbS/T2xTcrYgzADPBkQM1GquT6Ygj+EN8RbqHPwKaFtBBZQpy
+	X0WHCFCloPBWRgqLmG3k3M9I6VgDiBoRN3d2fhij0AWh3L9MyfCf8B1AKGe56ex8Uu6eGFZN1xj
+	zODJRzLGBmLRJhnQnwLUoJ49/OKF1bxAUAfj35C+AilwwpptjPNZCS2sSmOeTcYfcUZG9OLZvN2
+	TCeedPBwMAw8Tug+H3NM0q7gAffxeYoqwdesoMp0GGgPH+KugSA54nrzoGzXww/VfIvHiZEWqja
+	JdYOLFmVGMG8VyBJ0zdWlWu/ODKxGUzOTJcedbZeQwCiZOSR40KTIddfA/4ntCY31e3acbZZstm
+	etnEQ1JWs2cJvWniGjb/TnLcO/aAlZm1/lnWfBhDtJxds7u7xrSNY3SJCyo9h8gvKsw7lhhy1ZT
+	XapufbdsURKOSTUn4ahpc6f7bWXPnGg4ASdL/plXmAFkBq3wqp3gHxkzOoukE+kiDYTUOgId0CN
+	A94R2BjvqHw==
+X-Received: by 2002:a17:907:2d24:b0:c55:699c:f193 with SMTP id a640c23a62f3a-c55699cf69bmr380510166b.48.1796733708497;
+        Tue, 08 Dec 2026 04:41:48 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b7624sm513146866b.5.2026.12.08.04.41.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 04:41:47 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v10 00/12] drm/tegra: Add support for Tegra20/Tegra30 8-bit CPU interface
+Date: Tue,  8 Dec 2026 14:41:29 +0200
+Message-ID: <20261208124141.181932-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,314 +110,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-9-bjorn@kernel.org>
-In-Reply-To: <20261204162723.755897-9-bjorn@kernel.org>
-From: Magnus Karlsson <magnus.karlsson@gmail.com>
-Date: Tue, 8 Dec 2026 13:40:22 +0100
-X-Gm-Features: Aa3M54q3gmP3kwhHZW8jmU8h21o0aICnCNpTKdvSR5hkJHXwfbDiulpTR9P624U
-Message-ID: <CAJ8uoz0BcDqjgSC6aHsMmJuMO51u1iRnOPNBLey_2Jwma_NSZw@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 08/15] xsk: Drop references of a run of
- buffers at once
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, 4 Dec 2026 at 17:32, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wrote=
-:
->
-> Currently, the AF_XDP provider drops the page pool reference of a
-> buffer inside the redirect, before the driver drops its own. A driver
-> that lets go of a page after its last buffer still holds the chunk
-> then, so the chunk returns later, on an extra empty descriptor. A
-> return in the middle of a poll also shows the RX ring and wakes the
-> reader.
->
-> Drop the references of a run of buffers from one chunk together, when
-> a buffer comes from another chunk or at the NAPI flush. A chunk that
-> this frees returns on the descriptor of the last buffer of the run. A
-> return while a run is pending ends the run first. Returns wait for the
-> flush of a poll that delivered to the socket, and go out at once
-> otherwise.
->
-> Only the queue NAPI delivers, so a run needs no lock and never
-> outlives its poll. A receiver that goes during the poll still gets its
-> run dropped before its RX ring goes.
->
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
+The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
+that closely resembles the MIPI DBI Type B protocol and is referred to as
+'8-bit CPU'.
 
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
+Add MIPI DBI bus support along with 2 DBI Type B panels used in
+LG Optimus 2X which work with the 8-bit CPU interface.
 
-> Notes (v2changes):
->     Changes in v2:
->     - New in v2, reworked from "xsk: Drop the references of a run of
->       buffers at once" of the v1 full series. The socket dropped its
->       reference to a buffer inside the redirect, before the driver was
->       done with the page, so a chunk that the driver lets go of after its
->       last buffer still came back on an extra empty descriptor. A return
->       while a run is pending ends the run first, so the run's last
->       descriptor is the last one reserved, and returns of a poll that
->       delivered to the socket wait for its flush.
->
->  net/xdp/xsk.c    |  2 +-
->  net/xdp/xsk_mp.c | 81 +++++++++++++++++++++++++++++++++++++-----------
->  net/xdp/xsk_mp.h |  2 +-
->  3 files changed, 65 insertions(+), 20 deletions(-)
->
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 33d4cbee658d..2e37f3b2f82f 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -468,7 +468,7 @@ static void xsk_flush(struct xdp_sock *xs)
->         struct xsk_mp *mp =3D xs->pool->mp;
->
->         if (mp)
-> -               xsk_mp_flush(mp);
-> +               xsk_mp_flush(mp, xs);
->         xskq_prod_submit(xs->rx);
->         /* The provider releases FILL as it takes it, see xsk_mp_take_fil=
-l() */
->         if (!mp)
-> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
-> index fa5e715233ad..4cf205fbe2e6 100644
-> --- a/net/xdp/xsk_mp.c
-> +++ b/net/xdp/xsk_mp.c
-> @@ -8,9 +8,11 @@
->   * span chunks. Each buffer of a packet that XDP redirects to the socket
->   * becomes one RX descriptor, at the address the device chose.
->   *
-> - * The socket drops the page pool reference of each buffer it takes. A c=
-hunk
-> - * goes back to userspace once nothing in the kernel uses it, if a buffe=
-r of
-> - * it reached the socket: the descriptor of the buffer that freed it car=
-ries
-> + * The socket drops the page pool references of the buffers it takes, th=
-ose
-> + * of a run of buffers of one chunk together, once a buffer of another c=
-hunk
-> + * comes or the NAPI poll ends. A chunk goes back to userspace once noth=
-ing
-> + * in the kernel uses it, if a buffer of it reached the socket: the last
-> + * descriptor of the run that freed it carries
->   * XDP_RX_CHUNK_RETURNED, or, when the device lets go of the chunk later=
-, an
->   * empty descriptor at the chunk does:
->   *
-> @@ -84,6 +86,13 @@ struct xsk_mp {
->          * file.
->          */
->         struct xsk_queue *fq;
-> +       /* Chunk of the last buffers the socket took in this NAPI poll, a=
-nd
-> +        * their number. Their references are dropped together, see
-> +        * xsk_mp_drop_pend(). Set only from the socket taking a buffer u=
-ntil
-> +        * the flush of that poll, or a return in between.
-> +        */
-> +       struct net_iov *pend;
-> +       u32 pend_nr;
->         /* Page pool of the chunks that went back to userspace and still =
-count
->          * against it, and their number, see xsk_mp_returned()
->          */
-> @@ -282,19 +291,24 @@ static void xsk_mp_publish(struct xsk_mp *mp, struc=
-t xdp_sock *xs)
->         xs->sk.sk_data_ready(&xs->sk);
->  }
->
-> -/* Drops the reference of the buffer of @niov that the socket took at th=
-e
-> - * last RX descriptor. Only the owner of the queue changes the count of =
-a
-> - * chunk that delivers to the socket, so this needs no atomic.
-> +/* Drops the references of the buffers the socket took from one chunk. O=
-nly
-> + * the owner of the queue changes the count of a chunk that delivers to =
-the
-> + * socket, so this needs no atomic.
->   */
-> -static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
-> -                           struct net_iov *niov)
-> +static void xsk_mp_drop_pend(struct xsk_mp *mp, struct xdp_sock *xs)
->  {
-> +       struct net_iov *niov =3D mp->pend;
->         struct xdp_rxtx_ring *ring;
->         atomic_long_t *count;
->         long left;
->
-> +       if (!niov)
-> +               return;
-> +
-> +       mp->pend =3D NULL;
->         count =3D netmem_get_pp_ref_count_ref(net_iov_to_netmem(niov));
-> -       left =3D atomic_long_read(count) - 1;
-> +       left =3D atomic_long_read(count) - mp->pend_nr;
-> +       mp->pend_nr =3D 0;
->         if (left > 0) {
->                 /* The device still uses it: its last put hands it off, o=
-nto
->                  * a descriptor that the RX ring keeps room for
-> @@ -307,8 +321,9 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struct=
- xdp_sock *xs,
->                 return;
->         }
->
-> -       /* Free: back to userspace with this descriptor, with the count o=
-f a
-> -        * free netmem
-> +       /* Free: back to userspace with the last descriptor of the run, w=
-ith
-> +        * the count of a free netmem. No return comes between a run and =
-its
-> +        * end, see xsk_mp_hand_off(), so that is the last one reserved.
->          */
->         atomic_long_set(count, 1);
->         mp->owed -=3D niov->mp_hand_off;
-> @@ -321,6 +336,17 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struc=
-t xdp_sock *xs,
->                 XDP_RX_CHUNK_RETURNED;
->  }
->
-> +/* The socket takes a buffer of @niov at the next RX descriptor */
-> +static void xsk_mp_take_buf(struct xsk_mp *mp, struct xdp_sock *xs,
-> +                           struct net_iov *niov)
-> +{
-> +       if (mp->pend !=3D niov) {
-> +               xsk_mp_drop_pend(mp, xs);
-> +               mp->pend =3D niov;
-> +       }
-> +       mp->pend_nr++;
-> +}
-> +
->  static netmem_ref xsk_mp_alloc_netmems(struct page_pool *pp, gfp_t gfp)
->  {
->         struct xsk_mp *mp =3D pp->mp_priv;
-> @@ -384,6 +410,7 @@ static bool xsk_mp_hand_off(struct page_pool *pp, net=
-mem_ref netmem)
->  {
->         struct net_iov *niov =3D netmem_to_net_iov(netmem);
->         struct xsk_mp *mp =3D pp->mp_priv;
-> +       struct net_iov *pending;
->         struct xdp_sock *xs;
->
->         niov->mp_hand_off =3D 0;
-> @@ -405,8 +432,19 @@ static bool xsk_mp_hand_off(struct page_pool *pp, ne=
-tmem_ref netmem)
->                 return true;
->         }
->
-> +       /* A NAPI poll that delivered to the socket shows the descriptor =
-with
-> +        * its flush, as when fbnic cleans its rings after its packets or=
- a
-> +        * program drops a packet. A pending run ends first, so that its =
-last
-> +        * descriptor stays the last of the run. A NAPI after its flush, =
-as
-> +        * mlx5 when it reposts, shows the descriptor at once, and so doe=
-s an
-> +        * owner outside the NAPI, which runs only while the NAPI cannot.
-> +        * Only the NAPI of the queue puts the socket on its flush list.
-> +        */
-> +       pending =3D mp->pend;
-> +       xsk_mp_drop_pend(mp, xs);
->         xsk_mp_return(mp, xs, niov);
-> -       xsk_mp_publish(mp, xs);
-> +       if (!pending && !xs->flush_node.prev)
-> +               xsk_mp_publish(mp, xs);
->         rcu_read_unlock();
->         return true;
->  }
-> @@ -760,10 +798,11 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp=
-_sock *xs,
->                         goto drop;
->
->         /* Room for the packet, and for a return of every chunk that the
-> -        * kernel owes after it, so returns never wait: those it owes, an=
-d one
-> -        * per buffer, as the device may keep the chunk of each
-> +        * kernel owes after it, so returns never wait: those it owes, th=
-e
-> +        * pending one, and one per buffer, as each may start a run whose
-> +        * chunk the device keeps
->          */
-> -       k =3D 2 * n + mp->owed;
-> +       k =3D 2 * n + 1 + mp->owed;
->         if (xskq_prod_nb_free(xs->rx, k) < k) {
->                 xs->rx_queue_full++;
->                 return -ENOBUFS;
-> @@ -782,9 +821,9 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_s=
-ock *xs,
->                                skb_frag_off(frag);
->                         len =3D skb_frag_size(frag);
->                 }
-> +               xsk_mp_take_buf(mp, xs, niov);
->                 __xskq_prod_reserve_desc(xs->rx, addr, len,
->                                          i + 1 < n ? XDP_PKT_CONTD : 0);
-> -               xsk_mp_drop_buf(mp, xs, niov);
->         }
->
->         if (!head_desc) {
-> @@ -800,13 +839,19 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp=
-_sock *xs,
->
->  /**
->   * xsk_mp_flush - give back chunks at the end of a NAPI poll
-> - * @mp: provider of a socket that received in this poll
-> + * @mp: provider of @xs
-> + * @xs: socket that received in this poll
-> + *
-> + * @xs comes from the flush list, as the provider may have dropped it as
-> + * its receiving socket during the poll, see xsk_mp_del_sock(). Its RX
-> + * ring stays until the poll ends.
->   *
->   * Context: the queue NAPI, from xdp_do_flush(), before the RX ring is
->   * submitted.
->   */
-> -void xsk_mp_flush(struct xsk_mp *mp)
-> +void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs)
->  {
-> +       xsk_mp_drop_pend(mp, xs);
->         xsk_mp_flush_returned(mp);
->  }
->
-> diff --git a/net/xdp/xsk_mp.h b/net/xdp/xsk_mp.h
-> index b2e3909f282f..3a83b615396b 100644
-> --- a/net/xdp/xsk_mp.h
-> +++ b/net/xdp/xsk_mp.h
-> @@ -13,7 +13,7 @@ int xsk_mp_bind(struct xsk_buff_pool *pool, struct net_=
-device *dev,
->                 u16 queue_id, u16 flags);
->  void xsk_mp_unbind(struct xsk_buff_pool *pool);
->  int xsk_mp_wakeup(struct xsk_mp *mp);
-> -void xsk_mp_flush(struct xsk_mp *mp);
-> +void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs);
->  void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs);
->  void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs);
->  bool xsk_mp_rx_taken(struct xsk_mp *mp);
-> --
-> 2.56.1
->
->
+Convert rgb, dsi, hdmi and sor to use atomic versions of
+drm_encoder_helper_funcs needed for bridge state requesting.
+Refactor and expand DC header. Add DC parametrization options
+needed for fine tuning by bridges. Make panel parsing by
+tegra_output_probe() optional and document optional DSI port. 
+Add 8-bit CPU interface in form of a bridge linking to RGB port.
+
+---
+Changes in v2:
+- convert enums in the dc header into definitions list
+- add check in RGB if bridge_state is not NULL, if yes, use default flags
+- inverted FLAG_PIXDATA_SAMPLE flag setup logic since default value is set to
+  be on NEGEDGE while v1 set default to be on POSEDGE
+- 8bit-cpu schema renamed to dbi, removed compaible and set as DC child
+- expanded list of required properties
+- 8bit-cpu bridge remodelled into dbi interface as DC child
+- improve gpio handling
+- rework attach to get drvdata from parent
+- add panel supplies description
+- split panel driver into per-panel drivers
+- get DBI interface from the patent directly
+
+I have deliberately left GPIO parsing from device tree since it seems to
+be the most convenient and mainstream method of working with GPIOs.
+
+Changes in v3:
+- rgb: fix default bus_flags to match original behavior
+- dbi-schema: remove compatible from required props
+  remove dc@54200000 wrapper from example
+  restrict dbi nodes for tegra20/tegra30 only
+- dbi: remove unused idx from tegra_dbi_priv
+  wrap dbi registration in dc with devm_add_action_or_reset()
+  separate dbi into separate object
+  export tegra_dc_commit() and trace_dc_readl()/dc_readl()
+
+Changes in v4:
+- reorder patches to avoid errors on checking dbi schema
+- dbi schema renamed to nvidia,tegra20-dbi for consistency
+- fix DC_DISP_V_PULSE0_POSITION_* > DC_DISP_V_PULSE1_POSITION_*
+- add MODULE_ALIAS
+- swap width and height in panels
+- dropped use of init-sequence and gpios
+- dbi driver reworked to use only DC to operate pins
+
+Changes in v5:
+- added commit modelling DBI bus (suggested by Mikko Perttunen)
+- hitachi and lg panels converted to mipi_dbi_driver
+- dc header refactored and completed
+- added commit documenting DSI controller port
+- added commit which converts drm_encoder_helper_funcs to use atomic
+  enable/disable
+- added commit which makes panel parsing in tegra_output_probe() optional
+- dbi command/data converted to enum
+- dc com pins are now backed up into drivers private structure
+- magic numbers replaced with pin defines
+- dropped tegra_dc_readl() from tegra_dbi_pin_set
+- tegra_dbi_pin_set() accepts boolean third argument
+- tegra_dbi_write() second argument converted to use tegra_dbi_dc_signal enum
+- used field_get() to extract pin value
+- extended comment regarding init sequence
+- nvidia,index > generic reg property
+- adjusted tegra_dbi_atomic_enable() to properly handle shadowed registers
+- switched to use of_drm_get_bridge_by_endpoint() since panels are auto-wrapped
+  into bridge now
+- added support for mipi_dbi_host_ops
+- added resource managed helper to register DBI device and provided to DC via
+  header
+- dbi.o built with all other tegra drm files
+
+Changes in v6:
+- improved descriptions of new framework
+- mipi dbi bus commit authorship was changed with Mikko's permission
+- panel commits swapped with mipi dbi panel conversion commits
+- fixed tegra_output_probe() for hdmi
+- added CONFIG_DRM_MIPI_DBI select into CONFIG_DRM_TEGRA
+- devm_drm_bridge_add() moved into bridge probe to avoid possible issues with
+  deferred panel probing
+- setting LDC pin to V Pulse 1 moved before GPIO pin reconfiguration
+- DC_CMD_STATE_ACCESS is set to read and write in tegra_dbi_atomic_disable()
+- platform_driver_register() does not error out if driver is registered
+
+Changes in v7:
+- reduce changes in the panels when converting to mipi dbi
+- dropped of_node_get() in devm_mipi_dbi_device_register
+- remove enable()/disable() operations and add prep prev bridge flag
+- drop add DC header changes, add only strictly needed by the dbi
+- dropped tegra_dbi_iface and reg_entry enums
+- dropped reg from struct tegra_dbi_priv, com_pin_backup converted to u32
+- interface dropped from struct tegra_dbi_interface and init call added
+- BIT macro converted to PIN_UNMASK in the tegra_dbi_pin_set()
+- init functions and tegra_dbi_interface structure moved before probe
+- tegra_dbi_atomic_enable() split into pre_enable() and enable() phases
+  to squeeze interface into existing framework
+- DC_CMD_STATE_ACCESS and setting active true moved into init functions
+- reg reading moved before bridge allocation
+- reg renamed to nvidia,interface
+
+Changes in v8:
+- return of_node_get() in devm_mipi_dbi_device_register
+- add mipi_dbi_write_buffer_multi() and mipi_dbi_write_seq_multi()
+- remove return doc from void function
+- replace disable() removal in panel with mipi_dbi_write_seq_multi() conversion
+- removed of_node_get() in tegra_dc_dbi_probe() for dbi node
+- switch to drm_bridge_clear_and_put() in tegra_dbi_host_detach()
+- add check if DC is idle before reconfiguring pins
+- restored original tegra_dbi_atomic_disable() operation from v5
+
+Changes in v9:
+- store dbi node pointed in the driver's private structure
+- add tegra_dbi_stop_dc() helper
+- clarify "Set LDC pin to V Pulse 1" comment
+- add check for next_bridge != NULL in enable and disable 
+- add probe, remove and shutdown directly into mipi_dbi_device_pm_ops
+- removed match and uevent wrappers
+- fixed function documentation
+- switched to imroved PIN macros (suggested by Mikko Perttunen)
+- switched encoder->crtc into conn_state->crtc
+- switched struct tegra_dbi_pin to plain u32
+- added unified tegra_dbi_init_interface()
+- added and documented nvidia,contiguous-rgb-pins property
+
+Changes in v10:
+- added driver check into mipi_dbi_bus_shutdown()
+- switched to PIN_VALUE_BIT and PIN_UNMASK_BIT macros
+- fixed drm helpers in encoder_disable calls of dsi, hdmi and sor
+- DISP_ALIGNMENT configuration moved into DBI bridge
+- added bus flag checks into rgb atomic_check()
+- in dbi base_color_size and disp_data_alignment are determined in
+  the attach callback based on bus_width
+- dropped nvidia,contiguous-rgb-pins property
+---
+
+Svyatoslav Ryhel (12):
+  drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to use MIPI DBI bus
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to
+    mipi_dbi_write_seq_multi()
+  drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
+  drm/panel: panel-lg-lh400wv3: Convert to mipi_dbi_write_seq_multi()
+  drm/tegra: dc: Add elements required by Tegra MIPI DBI
+  dt-bindings: display: tegra: Document Tegra20 DSI port
+  drm/tegra: output: Make panel parsing configurable
+  drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+  drm/tegra: rgb: Parameterize configuration based on bus flags
+  dt-bindings: display: tegra: Document 8-bit CPU parallel interface
+  drm/tegra: Add support for 8-bit CPU interface
+
+ .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  15 +
+ .../display/tegra/nvidia,tegra20-dsi.yaml     |   6 +
+ drivers/gpu/drm/Makefile                      |   2 +-
+ drivers/gpu/drm/drm_mipi_dbi_bus.c            | 270 +++++++++
+ .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 241 ++++----
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c     | 121 ++--
+ drivers/gpu/drm/tegra/Kconfig                 |   1 +
+ drivers/gpu/drm/tegra/Makefile                |   1 +
+ drivers/gpu/drm/tegra/dbi.c                   | 569 ++++++++++++++++++
+ drivers/gpu/drm/tegra/dc.c                    |   4 +
+ drivers/gpu/drm/tegra/dc.h                    | 129 +++-
+ drivers/gpu/drm/tegra/drm.h                   |   2 +-
+ drivers/gpu/drm/tegra/dsi.c                   |  57 +-
+ drivers/gpu/drm/tegra/hdmi.c                  |  33 +-
+ drivers/gpu/drm/tegra/output.c                |  52 +-
+ drivers/gpu/drm/tegra/rgb.c                   |  74 ++-
+ drivers/gpu/drm/tegra/sor.c                   |  64 +-
+ include/drm/drm_mipi_dbi_bus.h                | 148 +++++
+ 19 files changed, 1614 insertions(+), 283 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+ create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
+ create mode 100644 drivers/gpu/drm/tegra/dbi.c
+ create mode 100644 include/drm/drm_mipi_dbi_bus.h
+
+-- 
+2.53.0
+
