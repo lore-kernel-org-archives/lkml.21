@@ -1,99 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720569;
-	b=pBeYtdaaNnTkaXlastSfQVFH1BItSe3Z11ZSq9fvzBruPS2pxvJn5TeRAB3nkMLrarHi
-	 2DstsTgrOgAnJG2ga1zPKwkxsSaEjys2/qj+fUGfzCpVLQKnKvzZG2YQZ9G8+C1qMSsM4
-	 p7vtO6LA3ypiPEf8RZUlfyypCTYBN4BapynMTXNmXzVr4vjluZHZYT2283lTpEpX+XfsN
-	 W49pgncqF9HqhK5iCQKVPh/Ug7SwE0jKUGdWD1nmLPlM/RlxJbjqjUacl6qjg8PKzPEFr
-	 PRya3tq1U9BDtMTU2dVM/mMBNzKKj1WB7BREi6FRLdiK9ezyAuE+5FF1AUEHROUnglg==
+	t=1796720590;
+	b=TtL8mjvxEzVN2bpeWzWbV69csIvYfxaA2+icCdBZEd3c0bkaFkdh5BvxGznAspGsAX8H
+	 ojcokK+7JgvoNEMMi3biEAWp18y85TOlv8xaC2lAJcqEKsY+J9p3iGOzMJqXw8qdjqKgy
+	 iJEkpgk0RBBRaQ4wGj0ERvzSXzipcA468gNcSmbU/2ES0jBsF0Cq0R2jxKfGl8PKEXfyz
+	 dKZxj2O0cMKabvTExk9l8iDC4a10TQ7HyYVCYXGIneAzjopTHgI9B9M56HdnYs2zpJEcq
+	 g+M5DtFacj2+RTmopOtNe71grZ4XFxemd1z07pPx9+Gt6jjb38761VX0pmAEk7WkRZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720569;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e/6UqcMX5oJ90rcKfp7fn8ynVWU3q5GwrwEmlbqQdOc=;
-	b=Fj0EcmPGzNfoDNjXAXu86ak45nI+KBzFjEY3HcLMgJX1eSh1zE87Yfd6kxBCHOVtNTNK
-	 tgCFYwTe2Z+lVcS/9GTkDdX3shXlR2DfmVEIu+mR6oMCj5mL9Xsr3SVFMewUUOAvNVOWN
-	 7DVTO0qy/DqaHKljSIEH8kGDRMvXTQsbCqjeW57gusYjqGXyRU29e0h5CCpgolkxhMHiJ
-	 LPGj50sLseZC1LFCXsjau5nb/uFgbw5eAxNY0ZH9Ig/eHpLgEWurG4mBiq0JVegVVxylz
-	 SYe0u7vR7398e2MgidPFm8Gp9t7vbvQ2AlozsWUpZf09zbZT6Q3ba4WmzSYX8PpV8FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720590;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=AT1WUoeUMtcOEjqWG31+hZqNG9aKHe1B6VLCBWzeOPA=;
+	b=lq8REkwyB0bsERTjOBpAwZ7brrzs1ZFKhvw3OMezoX31mHwqV6RUen2Meb5/qUlFZZB/
+	 Vk2KQrDxlGtxT/fJE5FQfVvJWeQ1hjVZgJ7Xlu+dJaEezCmC2R2apFa2Qr2hE5Mx3uVKC
+	 iHaR1jQ+oW00WZE+oW1dMy8kkxBcfLXPCwz0xFwPwZ2k7B7zSIzVcSb6hB0OTB7IvebGR
+	 UNvRNfBDNmnmUUfiYOsoskrl0/BSDa3pAZpYLl40dsMrKEAmqPVNrGV6TL5FyJiiDy6BH
+	 kcTP5rOCTdGNA5KqDAFr/PdW6HCnxJc+GCOY+uvFk8c5hUbgiFyEsnhoRDXYZoiH9AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hRO5mim9;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dpddG3jn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eW0kEtNi;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4769D606A333
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4769D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C3A606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:03:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C3A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hRO5mim9
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso7694324eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:02:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dpddG3jn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eW0kEtNi
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88Gc0J135896
+	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 09:03:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=AT1WUoeUMtcOEjqWG31+hZ
+	qNG9aKHe1B6VLCBWzeOPA=; b=dpddG3jndKrZXTQlwhkQh77gEo5qab36yavvCu
+	k+Igr51BVt/RwBytjyh0GqJDow0tqvoIisly0f/5k7fXuIIWgHLwsO2e22FAeViL
+	WZ32aUZK4txzMvYNyYSktFU3Rb0qJJOgm2fvpi7F+Zc5eTjOtwCz79Aot+vp7Cf7
+	CzJLZEKkq5KIjhjkARyRCSMCwX15QreGBBkpudlk7vgu5I6pc6Z5/S49jYIAHoym
+	16Bmnopyh7yV36rE5cMPms+lbwwEaySfdcYE/4U6kI+Y5a/1dWSzNY4R5Fm+mYHs
+	FpAfddaS1qUsq9cAXGuQha/RyJX8wbjkOXr3OqPT0HTBmmVg==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee8905nf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:03:08 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e2273d58baso1427574b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:03:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796720567; x=1797325367; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e/6UqcMX5oJ90rcKfp7fn8ynVWU3q5GwrwEmlbqQdOc=;
-        b=hRO5mim9DFdzfca9xIPqCgcJsediQaVUobB/WRGhS5YFHtBOws+d5xR7V/TtP5D0bk
-         +Uzo4sdYfkoHy0ZxoqjPh4Fnh5pYL7mrdFzJlD7WJcI8oUlOpYjSEp5BtXjrkmYQvSS8
-         rewzSU/ncLXl9gw3JH4B3laBblI3z1f6qJsyKmw2EJVPQdX/BqIEs8sQXsBMVQJHV2dZ
-         6SjmrKHzj5R61+MondFM2dLODcfnrBL9MVU1Rox4LnmnR2OQxCHCUjhYmO5PHZzwnmkJ
-         2Oyf59v9CAfvtHNhiWECkTW5SRGTnOuD3/uvo4iobe15aC3EdcZCw/4cHdieMAa99Fer
-         CgqA==
+        d=oss.qualcomm.com; s=google; t=1796720588; x=1797325388; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AT1WUoeUMtcOEjqWG31+hZqNG9aKHe1B6VLCBWzeOPA=;
+        b=eW0kEtNiru1KnIkO0zyaRKEtHYne7nYNkKSY80b8YUNixL/aKfbNFJkgGV0a9NpXJ9
+         XdyZAAdEARZAtEc/sFXbRWd0Xv9+lnu2AjE0FYGiJUQm9r+6U49nQDMSfe+1qd4Y7ENi
+         HopqSzx8euRm0ND1ZJOFlYVvEVlWh+/7OMD+R40I4LewzFYv80oRiLyrVGeOxPo+x+Tk
+         mCoT/nxxxbWrPm0MBuMLniQVzGNGGWK+PEkqy74Bu3FONwNiB0mLUvxcfMSxOAek/bdq
+         Fyg+vZjEVbla80WSQ5GxrekFpMq7cMrBP9yri7wvi+6/+zsZ8Xq8ZPq40V4p1SQM1ZlF
+         tJYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720567; x=1797325367;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e/6UqcMX5oJ90rcKfp7fn8ynVWU3q5GwrwEmlbqQdOc=;
-        b=Tpva28DhDZFaik1UO1cAI22kIFJFiAcC3zoh77vPCl1WyoVvEeyNe7ExanXGiqGcJ7
-         3QiU9Uq0mVI30i3Y858FJ3bdn3iUN/6UWS3lD7DflhVXgmVEgaH1SSwDVPzrm3D10fp6
-         9UuxGrzMDKOCi9tPGmMGcIEP6qJhtjWO7TAtUc6+2k4w46x+ZvkPtW3+aLUZO7zOXXDM
-         UKCaFIb2pJ/IwDNpQReW+KaWNuSkDWLopWptfi9Flst0SpbEOClXxXwv72WhauKBzJoe
-         IzUEJtA6BRNCCsI0daMlN8Z3vL/+9q4EVQ7zAoN+uYtLnn66597QLyYEdSchqguKsgk2
-         g0Qg==
-X-Forwarded-Encrypted: i=1; AL+hErGekFTeoZZ1dR3hMzQbe27qHvPTjFVqBKbo6qyy1gFYjK/TiHAOKzcNCgTm3aSXCqTVV8Ee7GDjQzmwW9w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWPOKcV9WDqz3t/9UhvTHE4hRiCepMC8RaEd89N1uXo39tduQs
-	jhXreHk1Qja2mrwdDWHK+ZDEjo9ibaooiHKYQTVoBDyLQTM8jyRYcNMl
-X-Gm-Gg: AZFdTZetBNTT9ILhN/Zp68BjkyIA5sP1Nve2qCeimFV7ta+IKB2EsyorLg+j+HY/E7N
-	ymeepqpIzgMfoLtTDqF1uKMm6fFIY3zVjooZ/0kMpdPRpmNy8MWuQa8zT40phm3X+LG6u1hF7XB
-	G7DnemcWakUrQYOds7wN2HQiHcFHRXT/GcdVZUF3aGrda+LgFyk6z+5wlj5MZopikdL/iNjI9yf
-	dsuPbBB9/z0WMdTi+o2PbxDDjXn82h2dj6zCdAHR54/LtcazmeJdVzHD5nCmw5otMWwpKXN19yH
-	U+Jl7XZSaITWGinO/ccVnBCnVzzhK3Vum/J3UM5FczvKWbdXVvLYsFwaAevTGmd4aQbd1brYki3
-	nCOAbp01vuDLpgCb1bORmOW1ZM3OM4onf0qF2SSO2M96du1nb3ZqSvptbvuReG8zmrQy+/IvFHS
-	khVIJirJldJovIbFu44bomyvmqCcMkvPxxUm6oQhoH47q2io+MrqIun3wygcFR3j5Yv+0zpcu0L
-	5URtdGEew0Z+zWWC2iyXS6T/AjoputU3LNsBf7jWojzxx8Kf77YBqGbi0451LJyaM4Z3Koh8dmE
-	Xy3e5EeDj1zEnnoOHdNiZf2Ql/+FHpH8z1GHhCAYqHClT7x8RCtfDqqRtDWfEQ==
-X-Received: by 2002:a05:7300:430b:b0:386:b7d0:adb3 with SMTP id 5a478bee46e88-387521e1bcemr18163437eec.30.1796720567204;
-        Tue, 08 Dec 2026 01:02:47 -0800 (PST)
-Received: from shan-YTG-XXX.. ([23.151.104.234])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm46059854eec.16.2026.12.08.01.02.40
+        d=1e100.net; s=20260707; t=1796720588; x=1797325388;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AT1WUoeUMtcOEjqWG31+hZqNG9aKHe1B6VLCBWzeOPA=;
+        b=BnfMJ18yQqbDR+VoXmbLAxiD8DohCafxtll9c5bFdx/VD2oMBGr8GhmDC85duGH062
+         N8jUjNM5PhQ/lmV5vkygNr/v0NbQwhCMKTfnvOQUAfjCP6uJUB/jCPnAGs6ZV0FHN5dx
+         d/hHS0ZlkONJpO0gdUrfYf4NSRgS5t7w7XfmU+q0ZlNHqZ1ouEcifAEEgCU5K4r3T1BK
+         2VCzDOw/ZlPOdJL7PtH1ETRBGdQgaWzPveJhkmHodlr4Wjh6JfWUFSpB6VyWaN+Sf08G
+         +tU+DDlSbuBxkgMOHIiwdJksHvvB4LJZe3063AJ9Eri+5WTXg9P2wRY8cDB1IzGpCPXh
+         LdmQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhr4CvNGMwNPrFpUX6dtSD0yvg9N4lOzb7N6pGcdUTpMItiPt4Ks4HHCrfpmhnajZDjPrkkFyBbqhb5yA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8P6Q1AidgY2UrFEHsvtps2xbzJBbOFRZmualhI/3QJCVuMOfRk
+	KI8dDZbpUkzRWyKNdh7OK8YUPx70J+KagxOXXKdytJvaUllVU+MPoiI4bkjd9Tk7dF2Tw794JHB
+	PSnTra8C/6KWueZNkwNfW/2eNh1SKWQI3EULe+bI6gGNTmja3xl24hAtRqaZXxoZrnp0=
+X-Gm-Gg: AZFdTZcn8VF6kF/eylNaA5p6i6dutE/+2A3op5aaRcZCHowldkGeK7+7eMP+7xaE2bI
+	bVRJkRV5FbZ/bT994G8WhFkqJtfMhnvKXYtg71ff5T6aoRRgdhWrw7V7+Bv7V1KRvZrJ+n7V4TP
+	dGabgtHscQa9IMflF0BtNZF5uwGTUDkNeIkHvumk9Vud6wETbiyz1ANaN2QZcZ+YMe2orgiGBVT
+	pFixuO2Wmgtl5bfJGPT0TzYe/NEM0adU3RBpApPdF4PNoqwgFz+ktutqsqBCgSeBGIwqZmJp4Fw
+	6adtRI2nFTFq0eF35NGlNmyY9HEvbCA/ZsRUcvF75evQD6uuXEZvP9t9w7UtlUjblby0f2hWklE
+	mCIr4vsUrp+JedEnIaxr1ekPuHmkr8dBci3phEF5GQfLHHcPDQuNnckVzxCnHjiFf+kbJ8z86n/
+	ezQ8x0
+X-Received: by 2002:a05:6a00:174c:b0:8e1:9359:d4bf with SMTP id d2e1a72fcca58-8e19359dfd5mr5135886b3a.51.1796720587789;
+        Tue, 08 Dec 2026 01:03:07 -0800 (PST)
+X-Received: by 2002:a05:6a00:174c:b0:8e1:9359:d4bf with SMTP id d2e1a72fcca58-8e19359dfd5mr5135843b3a.51.1796720587326;
+        Tue, 08 Dec 2026 01:03:07 -0800 (PST)
+Received: from hu-nihalkum-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e430b06b43sm622260b3a.41.2026.12.08.01.03.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:02:46 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: lee@kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	quic_adharmap@quicinc.com,
-	sameo@linux.intel.com,
-	shanshanzhang711@gmail.com,
-	baijiaju1990@gmail.com
-Subject: [PATCH v2] mfd: qcom-pm8xxx: Use raw spinlock for SSBI regmap
-Date: Tue,  8 Dec 2026 17:02:33 +0800
-Message-ID: <20261208090233.214120-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Tue, 08 Dec 2026 01:03:07 -0800 (PST)
+From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Subject: [PATCH v3 0/6] Add CCI and CAMSS support for Glymur
+Date: Tue, 08 Dec 2026 14:32:58 +0530
+Message-Id: <20261208-glymur_camss_dts-v3-0-29cfeb218683@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,207 +115,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMLHF2sC/33NQQqDMBAF0KtI1o0kUaPtqvcoRWwcNWBMzahUx
+ Ls3Wmg30s3A/zDvLwTBaUByCRbiYNKobedDdAqIaoquBqpLn4lgQrIzS2ndzmZ0uSoMYl4OSFP
+ BWSIUy+JMEv/2dFDp107e7p/soB+9PPzKRuNg3bzPTnxr/yxMnDIqlVBQJlAk1flqEcN+LFplj
+ Qn9IZs5ia/DGU8OHOEdSB+8ilnEY1kdOOu6vgGeBoHiFAEAAA==
+X-Change-ID: 20260907-glymur_camss_dts-721052c08486
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Suresh Vankadara <svankada@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Christian Cortner <ccortner@gmail.com>,
+        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796720581; l=3936;
+ i=nihal.gupta@oss.qualcomm.com; s=20260608; h=from:subject:message-id;
+ bh=CVksk58QRGyPJS2FgKFzGCYEIpQIIkzF/D+Ln7uB8oc=;
+ b=ynw6jyPnQBLJbK0sFoYCBUvU4kKYJgLOn/L9S3xPtd4aSkiQICZwujW/SlXQe4LofajCllKaT
+ lDLGiILNTJGDSIpJtJIh9/MENB5Aaf/bRZ3NMsrcBWAZgi3Z0N0VgZq
+X-Developer-Key: i=nihal.gupta@oss.qualcomm.com; a=ed25519;
+ pk=DIbyFMNwqU/iMvU/0pCQp2wmRVgtHFBT3PcSu+A+Ncw=
+X-Proofpoint-GUID: kQ3C3SAbQNjiwwRwgtXina4wl8cp_4gn
+X-Proofpoint-ORIG-GUID: kQ3C3SAbQNjiwwRwgtXina4wl8cp_4gn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXxUrhYL1hY/xd
+ JdhvwXPd3c7HA6r5wTUj+seyZPRJ7YcDx+zkxmCsphpX7QBwG05o4t3qEta1ZDdCFsCxbprK6dE
+ /d9agHDmALylTo9EBnsBUfyUYbxRrOgNqFleCtIrjLjmJ6RR/p/Vhw9+vpY3Vg1FmPDRyvFLD0i
+ 9YqyElieYaLX62ZlGEczNI5kXQEq5IhUwK/EbwcFmAmkhzMdXxM0Yr60k98a6zuMFD9qLAUHA7X
+ TYo+QZBpyns4TsKTc2wKH+xby9PyK3EGh+zo64nUdTprdleNgW2MQOvbsyC/tHWnbA01mGvdItS
+ 26rgRyxC+Sc1DJWNnpcVCGbQATUEaKfIiUpWmtOYnt6Wzgr47c6EocWGyDuEK4whDuLl257PP8u
+ WjvZIdpfnWBntlAjTdYmU3TLR/XzHA8jwDKtWgyKGwAll3aoy7k/EkaBwORSEmeXcwW0yN/XFoH
+ yBoEH0fCtrWZfkJz1Cg==
+X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b17c7cc cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=PBrHX4ptYxmgKFWaDZIA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX63XpoOhMIJaM
+ jErM0fk9mHSRDMRG36XopZ7QqvbsUEYy8e9P/LsIg0tiVMWS4RS/ixug6pS6Haq15wxgiBtSDbF
+ jCXtods8Fhy4iH8hx8vuMPn7ANSZCag=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
+ lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080030
 
-The PM8xxx PMIC interrupt controller is a regmap whose .reg_read and
-.reg_write callbacks go through the Qualcomm SSBI bus.  The regmap is
-created with .fast_io = true and without .use_raw_spinlock, so it is
-protected by a spinlock_t; the SSBI bus serialises ssbi_read() and
-ssbi_write() with another spinlock_t; and pm8xxx_config_irq() takes a
-third spinlock_t, chip->pm_irq_lock.
+This series adds the camera device tree support for the Qualcomm
+Glymur SoC and enables it on the Glymur CRD board, which adds CCI
+support and enables the OV08X40 sensor via CSIPHY4.
 
-On PREEMPT_RT all three spinlock_t instances are rtmutex-backed
-sleeping locks, but they are taken from atomic context:
+This series has been tested using the following commands with OV08X40 sensor.
+- media-ctl --reset
+- media-ctl -d /dev/media0 -V '"ov08x40 6-0036":0[fmt:SGRBG10_1X10/3856x2416 field:none]'
+- media-ctl -d /dev/media0 -V '"msm_csiphy4":0[fmt:SGRBG10_1X10/3856x2416]'
+- media-ctl -d /dev/media0 -V '"msm_csid0":0[fmt:SGRBG10_1X10/3856x2416]'
+- media-ctl -d /dev/media0 -V '"msm_vfe0_rdi0":0[fmt:SGRBG10_1X10/3856x2416]'
+- media-ctl -d /dev/media0 -l '"msm_csiphy4":1->"msm_csid0":0[1]'
+- media-ctl -d /dev/media0 -l '"msm_csid0":1->"msm_vfe0_rdi0":0[1]'
+- yavta -B capture-mplane -c -I -n 5 -f SGRBG10P -s 3856x2416 -F /dev/video0
 
-- handle_level_irq() calls the irq_chip ->irq_mask_ack callback with
-  the raw desc->lock held, and from hardirq context.  This leads to
-  pm8xxx_irq_mask_ack() -> pm8xxx_config_irq() -> pm_irq_lock, the
-  regmap lock and ssbi->lock.
-- request_irq() -> __setup_irq() -> __irq_set_trigger() invokes
-  ->irq_set_type while holding the raw desc->lock with interrupts
-  disabled.  This leads to pm8xxx_irq_set_type() ->
-  pm8xxx_config_irq() and the same three locks.  __setup_irq() itself
-  is not modified; it is the caller that makes ->irq_set_type atomic.
-- ->irq_unmask is called with desc->lock held as well.
+Tested on a Glymur CRD, Mahua CRD and Kalambo CRD, where CCI1 I2C1 connect
+the OV08X40 RGB sensor on CSIPHY4.
 
-Taking a sleeping lock there triggers "BUG: Invalid wait context" /
-"sleeping function called from invalid context" on PREEMPT_RT.
+Fixes related to to use linear graph ports 0-2 by replacing port@3 with port@2
+for the third CSI2 PHY connection merged to linux-next.
+The matching Glymur driver data maps port@2 to hardware PHY id 4.
+Link: https://lore.kernel.org/all/20261203-glymur_camss-v5-0-960a6030ca6b@oss.qualcomm.com/
 
-Convert pm_irq_lock and ssbi->lock to raw_spinlock_t and switch the
-regmap to use_raw_spinlock, so the whole chain uses non-sleeping locks.
-Register the PMIC IRQ handler with IRQF_NO_THREAD so that it runs in
-hardirq context on PREEMPT_RT as well: it only reads the PMIC status
-registers and calls generic_handle_domain_irq(), so it must not sleep
-and must not be force-threaded.
-
-pm8xxx_read_block_irq() uses raw_spin_lock_irqsave() to keep the
-locking discipline of pm_irq_lock uniform.  The lock is shared with
-pm8xxx_config_irq() and pm8xxx_irq_get_irqchip_state(), which are also
-called from process context; taking it with interrupts disabled
-prevents the hardirq flow handler from preempting a lock holder on the
-same CPU.
-
-The critical sections only perform MMIO accesses and short udelay()
-polling, which is valid with interrupts disabled under a raw spinlock.
-
-Fixes: c013f0a56c56 ("mfd: Add pm8xxx irq support")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+Current series Depends-on: https://lore.kernel.org/all/20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com/
 
 ---
+Changes in v3:
+- Rebase on next-20261207; Resolved conflicts
+- Fix the CSIPHY4 endpoint port index to match the CAMSS port layout.
+- Drop Reviewed-by tag from patch 1 and 3.
+- Fix compilation: Update the CSIPHY regulator phandle reference from vreg_l1f_e1_0p82 to vreg_l1f1.
+- Drop the unnecessary clock-lanes property from the CSIPHY4 input endpoint.
+- Increase camera MCLK drive strength from 2 mA to 6 mA to avoid probe
+  failures on Kalambo CRD and banding issues on Glymur A16 when the
+  microphone is on - Jesse
+- Switch default CCI pin bias configuration from pull-up to bias-disable.
+- Link to v2: https://lore.kernel.org/r/20261015-glymur_camss_dts-v2-0-e7b1f403146f@oss.qualcomm.com
+
 Changes in v2:
-- Capitalize the subject line (Sashiko AI review).
-- Register the PMIC IRQ handler with IRQF_NO_THREAD so it runs in
-  hardirq context on PREEMPT_RT as well (Sebastian Andrzej Siewior).
-- Clarify the __setup_irq() call chain in the commit message
-  (Sebastian Andrzej Siewior).
+- Glymur CAMSS dt-bindings and driver merged into linux-next.
+- Rebased on next-20261014
+- Nodes without a unit address should be sorted alphabetically - Konrad
+- CAMSS node need to be sorted based on address - Konrad
+- Moved operating-points-v2 to before status - Konrad
+- Collect RB's and Tested-By tags from Konrad, Abel
+- Link to v1: https://lore.kernel.org/r/20260907-glymur_camss_dts-v1-0-6c2ced5ea5f9@oss.qualcomm.com
 
-Link: https://lore.kernel.org/all/20261207065439.18991-1-shanshanzhang711@gmail.com/
+Chnages in v1:
+Internally reviewed by Konrad Dybcio:
+1. [patch 1] Remove stray blank line above CAMSS node; keep blank line
+   between last property and first subnode
+2. [patch 2] Use preferred phandle list format for CCI: foo = <&bar>, <&xyz>
+3. [patch 4] Replace qcom,pm8008 with correct qcom,pm8010-i2c compatible;
+4. [patch 5] Move csiphy4 port@0 endpoint to SoC DTSI; reference by
+   label in board DTSI
+5. [patch 5] Reference camss_csiphy4_ep by label instead of redefining inline.
+
+Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+
 ---
- drivers/mfd/qcom-pm8xxx.c | 21 ++++++++++++---------
- drivers/mfd/ssbi.c        | 12 ++++++------
- 2 files changed, 18 insertions(+), 15 deletions(-)
+Jishnu Prakash (1):
+      arm64: dts: qcom: glymur-crd: Add PM8010 camera PMIC
 
-diff --git a/drivers/mfd/qcom-pm8xxx.c b/drivers/mfd/qcom-pm8xxx.c
-index 0c3634f46cf3..2be2e65cbd43 100644
---- a/drivers/mfd/qcom-pm8xxx.c
-+++ b/drivers/mfd/qcom-pm8xxx.c
-@@ -70,7 +70,7 @@ struct pm_irq_data {
- 
- struct pm_irq_chip {
- 	struct regmap		*regmap;
--	spinlock_t		pm_irq_lock;
-+	raw_spinlock_t		pm_irq_lock;
- 	struct irq_domain	*irqdomain;
- 	unsigned int		num_blocks;
- 	unsigned int		num_masters;
-@@ -83,8 +83,9 @@ static int pm8xxx_read_block_irq(struct pm_irq_chip *chip, unsigned int bp,
- 				 unsigned int *ip)
- {
- 	int	rc;
-+	unsigned long flags;
- 
--	spin_lock(&chip->pm_irq_lock);
-+	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
- 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, bp);
- 	if (rc) {
- 		pr_err("Failed Selecting Block %d rc=%d\n", bp, rc);
-@@ -95,7 +96,7 @@ static int pm8xxx_read_block_irq(struct pm_irq_chip *chip, unsigned int bp,
- 	if (rc)
- 		pr_err("Failed Reading Status rc=%d\n", rc);
- bail:
--	spin_unlock(&chip->pm_irq_lock);
-+	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
- 	return rc;
- }
- 
-@@ -105,7 +106,7 @@ pm8xxx_config_irq(struct pm_irq_chip *chip, unsigned int bp, unsigned int cp)
- 	int	rc;
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&chip->pm_irq_lock, flags);
-+	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
- 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, bp);
- 	if (rc) {
- 		pr_err("Failed Selecting Block %d rc=%d\n", bp, rc);
-@@ -117,7 +118,7 @@ pm8xxx_config_irq(struct pm_irq_chip *chip, unsigned int bp, unsigned int cp)
- 	if (rc)
- 		pr_err("Failed Configuring IRQ rc=%d\n", rc);
- bail:
--	spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
-+	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
- 	return rc;
- }
- 
-@@ -333,7 +334,7 @@ static int pm8xxx_irq_get_irqchip_state(struct irq_data *d,
- 	block = pmirq / 8;
- 	irq_bit = pmirq % 8;
- 
--	spin_lock_irqsave(&chip->pm_irq_lock, flags);
-+	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
- 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, block);
- 	if (rc) {
- 		pr_err("Failed Selecting Block %d rc=%d\n", block, rc);
-@@ -348,7 +349,7 @@ static int pm8xxx_irq_get_irqchip_state(struct irq_data *d,
- 
- 	*state = !!(bits & BIT(irq_bit));
- bail:
--	spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
-+	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
- 
- 	return rc;
- }
-@@ -482,6 +483,7 @@ static const struct regmap_config ssbi_regmap_config = {
- 	.val_bits = 8,
- 	.max_register = 0x3ff,
- 	.fast_io = true,
-+	.use_raw_spinlock = true,
- 	.reg_read = ssbi_reg_read,
- 	.reg_write = ssbi_reg_write
- };
-@@ -555,14 +557,15 @@ static int pm8xxx_probe(struct platform_device *pdev)
- 	chip->num_blocks = DIV_ROUND_UP(data->num_irqs, 8);
- 	chip->num_masters = DIV_ROUND_UP(chip->num_blocks, 8);
- 	chip->pm_irq_data = data;
--	spin_lock_init(&chip->pm_irq_lock);
-+	raw_spin_lock_init(&chip->pm_irq_lock);
- 
- 	chip->irqdomain = irq_domain_create_linear(dev_fwnode(&pdev->dev), data->num_irqs,
- 						   &pm8xxx_irq_domain_ops, chip);
- 	if (!chip->irqdomain)
- 		return -ENODEV;
- 
--	rc = devm_request_irq(&pdev->dev, irq, data->irq_handler, 0, dev_name(&pdev->dev), chip);
-+	rc = devm_request_irq(&pdev->dev, irq, data->irq_handler, IRQF_NO_THREAD,
-+			      dev_name(&pdev->dev), chip);
- 	if (rc)
- 		return rc;
- 
-diff --git a/drivers/mfd/ssbi.c b/drivers/mfd/ssbi.c
-index 551a18fcaa85..313251b2693e 100644
---- a/drivers/mfd/ssbi.c
-+++ b/drivers/mfd/ssbi.c
-@@ -65,7 +65,7 @@ enum ssbi_controller_type {
- 
- struct ssbi {
- 	void __iomem		*base;
--	spinlock_t		lock;
-+	raw_spinlock_t		lock;
- 	enum ssbi_controller_type controller_type;
- 	int (*read)(struct ssbi *, u16 addr, u8 *buf, int len);
- 	int (*write)(struct ssbi *, u16 addr, const u8 *buf, int len);
-@@ -236,9 +236,9 @@ int ssbi_read(struct device *dev, u16 addr, u8 *buf, int len)
- 	unsigned long flags;
- 	int ret;
- 
--	spin_lock_irqsave(&ssbi->lock, flags);
-+	raw_spin_lock_irqsave(&ssbi->lock, flags);
- 	ret = ssbi->read(ssbi, addr, buf, len);
--	spin_unlock_irqrestore(&ssbi->lock, flags);
-+	raw_spin_unlock_irqrestore(&ssbi->lock, flags);
- 
- 	return ret;
- }
-@@ -250,9 +250,9 @@ int ssbi_write(struct device *dev, u16 addr, const u8 *buf, int len)
- 	unsigned long flags;
- 	int ret;
- 
--	spin_lock_irqsave(&ssbi->lock, flags);
-+	raw_spin_lock_irqsave(&ssbi->lock, flags);
- 	ret = ssbi->write(ssbi, addr, buf, len);
--	spin_unlock_irqrestore(&ssbi->lock, flags);
-+	raw_spin_unlock_irqrestore(&ssbi->lock, flags);
- 
- 	return ret;
- }
-@@ -299,7 +299,7 @@ static int ssbi_probe(struct platform_device *pdev)
- 		ssbi->write = ssbi_write_bytes;
- 	}
- 
--	spin_lock_init(&ssbi->lock);
-+	raw_spin_lock_init(&ssbi->lock);
- 
- 	return devm_of_platform_populate(&pdev->dev);
- }
+Nihal Kumar Gupta (5):
+      arm64: dts: qcom: glymur: Add CAMSS and CSIPHY nodes for Glymur
+      arm64: dts: qcom: glymur: Add CCI definitions for Glymur
+      arm64: dts: qcom: glymur: Add camera MCLK pinctrl
+      arm64: dts: qcom: glymur-crd: Add ov08x40 RGB sensor on CSIPHY4
+      arm64: defconfig: Enable OV08X40 camera sensor driver
+
+ arch/arm64/boot/dts/qcom/glymur-crd.dtsi | 138 ++++++++
+ arch/arm64/boot/dts/qcom/glymur.dtsi     | 557 +++++++++++++++++++++++++++++++
+ arch/arm64/configs/defconfig             |   1 +
+ 3 files changed, 696 insertions(+)
+---
+base-commit: 97fd80e72107eb4fe55237750ebfd8de478e6b2e
+change-id: 20260907-glymur_camss_dts-721052c08486
+
+Best regards,
 -- 
-2.43.0
+Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
 
