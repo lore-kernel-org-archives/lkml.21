@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739269;
-	b=4DRkOmj/YJaJxlmLL4FKtNqizdCwjY1tTX1Xs+kV196ycA7Hs/8eqYopyYh0MI1YlBEX
-	 ru/PCiw/m5EjTr/Ac4HbMs1J5JM383k7v13b9XKdzcxi3BnqpoBvOa5vhCQMR0W/SOeDo
-	 7DHqjildfXFGOZ8L2SGgWbhN+CBkgIh0NHvYokzRkhyBdsdOD0PrLGLvL1DjQj8qmjFqx
-	 eQBpUrbOboIa9L6XVfkx/nDR9rWVdhlqJclNg7uUPIfvUeves2laxkOBrU7kLjSt4mWLS
-	 Cf9CQh7C9S40CFK/uzXoLQ+kioMCJgk9f+Al9Jibp28E+Z0bL2hQgCyFMZkS2IkO59w==
+	t=1796739365;
+	b=0P/8WCC5zEBdOiF7U+p/O7ys80MsnjqSF9BuM1Z/wXxZ7QtnRVjPm9u0ierhJ6u8dijN
+	 WsbPynxHseT8/8DoONcqb8PIQ9EbLJNbaZvZTOK5F4fxrCOlxgs+RfuXwLizFFJOkCHld
+	 3TTSQQpR99iX7HyUq99/PG6J90Ry1lfsEb4XQowhl6KY36P2hWEjU4x6z5HWei1/9FpXR
+	 uBNE0QIh6HSujgslSTjPLf31EJIztsdN/9B18gC/XSWTcP77pDNb++bEI6psqxjJkHgAQ
+	 CzZhhZPhbIJ2R9qFlP1gfzzZcYq2DFw8u/3skOf2Mj9bkCHebhX0o0FGbzsjjr6K3dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739269;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739365;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4Zs/P8XXBrbIsoR8/vFR7ipWXPV+kWo5xK0roj6bm7g=;
-	b=5oCDvHU0ISMZA2argXvKmy9mPV/u3da1mk7tOn8VzINIGM0UclljZem0EVFvKHtUb3Kx
-	 VcrQl3nx4vjWrxovqEvpR5eX1itz03MS1mPgaRPVQJLltY7Z9tyaedqk6xZcf1xwfMY1p
-	 7iKnUx6CpethME/+uDSQWvFwEBltudHG4PQbKUQO6PBPajKZHQqAmILS9KXC+QWvSsYUG
-	 Q8zmV5nMIwipp1CAayj21xi5YzHkt3vAAwLmFuWI6P3wo6Kh9MiKVkEV9lPuYnL3v9HKZ
-	 efya7JO0vmtOOATf+Jc9rPMXJOxqsWva/ucqFdu3w6v4yR1nAcc1U6m/7MOFS4dZC8g==
+	bh=u1fHd7E5umTPF7tnxATeUBYO00QegyW8SdfSpKLwlDc=;
+	b=ihCVpHsBpm3GzOLqVjhJu3aiMRWlg9h9+CYbcMmdP/d3OCqFwtsnXscX+NNoYPZby+K/
+	 TxAgM/PYGavfkNi2kXddTbOqa6AjVuPS/m481hDNUSaKlJwjfzezuy7EMOntgqAgYCdo9
+	 eFjFe0sphrWIxQ7XKlrs9nP1xrzrrNiZiWKsiQwRxzhUSogYTgiHJES6wgScXGeWXlwp+
+	 H46xAghKSHWSH5Cu0SVsxX27TURiu98hoVbKBs/Ou7IQ9Qbyg7+AxzYdLnGGTn6MMm/bn
+	 ZNUHJTdt9uGb7NnGB3WlN1rr3aGsxoAXkJeHTCaPIl6zXYg8jAthFSkbZiRSAWBFdMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=8bytes.org;
-	spf=pass smtp.mailfrom=8bytes.org;
-	arc=none smtp.remote-ip=85.214.250.239
-Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B63E0606A687;
-	Tue,  8 Dec 2026 14:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B63E0606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
-Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOMJMAVa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 30123244ACE;
-	Tue,  8 Dec 2026 15:14:27 +0100 (CET)
-Date: Tue, 8 Dec 2026 15:14:26 +0100
-From: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
-To: Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>
-Cc: Michael Roth <michael.roth@amd.com>, 
-	Liam Merwick <liam.merwick@oracle.com>, Vishal Annapurve <vannapurve@google.com>, 
-	Ninad Naik <ninadnaik07@gmail.com>, Joerg Roedel <joerg.roedel@amd.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	kvm@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, coconut-svsm@lists.linux.dev
-Subject: Re: [PATCH v5 7/7] KVM: selftests: Test the SNP APIC-ID-list GHCB
- request
-Message-ID: <axgQdZX9d_TedhUZ@8bytes.org>
-References: <20261208140420.2517613-1-joro@8bytes.org>
- <20261208140420.2517613-8-joro@8bytes.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A91606A689;
+	Tue,  8 Dec 2026 14:16:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOMJMAVa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A10B1F0092B;
+	Tue,  8 Dec 2026 14:16:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796739365;
+	bh=u1fHd7E5umTPF7tnxATeUBYO00QegyW8SdfSpKLwlDc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fOMJMAVaW/i/2oQq0Kvmt/qM+iOHKLQXnq4VB+8roQbvrDtsdkDrjqg56SbKsq7Rm
+	 Y4yoCivrRoGoI0lZnLwm0SR1uJGaijv6HPDUI1r3HXCHdt6GPNGYv/HyHPp7PdL/z1
+	 VFQVSvzA1luC7XCMblK3gQcPBBrMQVFbZKcuLGqCWZGAli1+Dg0UctYbtP5RES8rO1
+	 yw6Yr4jhEbKZ2vA6FReReDtsF2rx0ZXEwvfSd0TvIOYFnl8/c01Brs6wrafogXFxWj
+	 LrXyWvcj0lHX9PNlTu+jAbgvvkXzTtjhiiwIWSfNSIF2c1NpEKQ/D5934Zr5iBP4uL
+	 GM1tSbDUygEWQ==
+Date: Tue, 8 Dec 2026 14:16:01 +0000
+From: Lee Jones <lee@kernel.org>
+To: Ming Yu <a0282524688@gmail.com>
+Cc: Ming Yu <tmyu0@nuvoton.com>, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH v10 13/13] mfd: nct6694: Add Host Interface (HIF) eSPI
+ transport driver
+Message-ID: <20261208141601.GY12361@kernel.org>
+References: <20261118081625.2399247-1-a0282524688@gmail.com>
+ <20261118081625.2399247-14-a0282524688@gmail.com>
+ <20261126195807.GM38590@joneslee-macbookpro.roam.internal>
+ <CAOoeyxUKeXh0Npa67X-R39S2oFiBL3uKW7+4DXEAf7SsQVLU6A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,43 +61,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261208140420.2517613-8-joro@8bytes.org>
+In-Reply-To: <CAOoeyxUKeXh0Npa67X-R39S2oFiBL3uKW7+4DXEAf7SsQVLU6A@mail.gmail.com>
 
-On Tue, Dec 08, 2026 at 03:04:20PM +0100, J�rg R�del wrote:
-> From: Joerg Roedel <joerg.roedel@amd.com>
-> 
-> Check feature discovery through both GHCB interfaces and verify that
-> legacy SNP guests cannot invoke the event. Measure the BSP VMSA and
-> associate it after launch finish succeeds, as required by the SNP
-> vCPU state ABI.
-> 
-> Create vCPUs with sparse APIC IDs and check every descriptor entry and
-> the bytes beyond the descriptor. Verify that zero-page queries and
-> one-page requests at the 1024-vCPU boundary report the required size
-> without writing. Cover missing RAX and invalid buffers. Request eight
-> pages from a buffer with only one page mapped to verify that the request
-> succeeds when the descriptor fits and fails without writing when the
-> descriptor needs a second page.
-> 
-> Use GHCB protocol version 2 and a VMGEXIT memory clobber so the
-> compiler preserves access to the shared request and response. Use the
-> standard test-data allocator to keep GFN 0 out of the private launch
-> ranges, and pass the vCPU count as u64 to match vcpu_args_set().
-> 
-> Sashiko flagged the variadic type mismatch. Codex assisted with the
-> ABI review, test coverage and build verification. The test built with
-> GCC and Clang. Runtime testing requires an SNP host with /dev/kvm.
-> 
-> Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+On Fri, 27 Nov 2026, Ming Yu wrote:
 
-Actually this one also got:
+> Hi Lee,
+> 
+> Thank you for reviewing.
+> 
+> Lee Jones <lee@kernel.org> 於 2026年11月27日週五 上午3:58寫道：
+> >
+> ...
+> > > +#include <linux/acpi.h>
+> > > +#include <linux/bitfield.h>
+> > > +#include <linux/bits.h>
+> > > +#include <linux/interrupt.h>
+> > > +#include <linux/io.h>
+> > > +#include <linux/iopoll.h>
+> > > +#include <linux/irq.h>
+> > > +#include <linux/kernel.h>
+> > > +#include <linux/mfd/core.h>
+> > > +#include <linux/mfd/nct6694.h>
+> > > +#include <linux/module.h>
+> > > +#include <linux/platform_device.h>
+> > > +#include <linux/regmap.h>
+> > > +#include <linux/unaligned.h>
+> > > +
+> > > +#define DRVNAME "nct6694-hif"
+> >
+> > Don't define strings like this.  Use them in-place.
+> >
+> 
+> Will fix in v11.
+> 
+> > > +#define NCT6694_POLL_INTERVAL_US     10
+> > > +#define NCT6694_POLL_TIMEOUT_US              10000
+> > > +
+> > > +/*
+> > > + * Super-I/O registers
+> > > + */
+> >
+> > ... and this is a multi-line comment, because?
+> >
+> 
+> Will fix in v11.
+> 
+> > > +#define SIO_REG_LDSEL                0x07    /* Logical device select */
+> > > +#define SIO_REG_DEVID                0x20    /* Device ID (2 bytes) */
+> > > +#define SIO_REG_LD_SHM               0x0F    /* Logical device shared memory control */
+> ...
+> > > +static const char * const nct6694_chip_names[] = {
+> > > +     [NCT6694B] = "NCT6694B",
+> > > +     [NCT6694D] = "NCT6694D",
+> > > +};
+> >
+> > Remove this.
+> >
+> 
+> Will fix in v11.
+> 
+> > > +/*
+> > > + * Super-I/O functions.
+> > > + */
+> >
+> > Isn't this obvious by the nomenclature?
+> >
+> 
+> Will fix in v11.
+> 
+> > > +static inline int superio_enter(struct nct6694_sio_data *sio_data)
+> > > +{
+> > > +     int ioreg = sio_data->sioreg;
+> > > +
+> > > +     /*
+> > > +      * Try to reserve <ioreg> and <ioreg + 1> for exclusive access.
+> > > +      */
+> > > +     if (!request_muxed_region(ioreg, 2, DRVNAME))
+> > > +             return -EBUSY;
+> > > +
+> > > +     outb(SIO_REG_UNLOCK_KEY, ioreg);
+> > > +     outb(SIO_REG_UNLOCK_KEY, ioreg);
+> >
+> > How does this work then?  Is this self-incrementing?
+> >
+> 
+> No, both writes go to the index port. The chip only enters
+> configuration mode after 0x87 is written twice, the same as in
+> nct6775-platform.c.
+> 
+> > > +
+> > > +     return 0;
+> > > +}
+> > > +
+> > > +static inline void superio_exit(struct nct6694_sio_data *sio_data)
+> > > +{
+> > > +     int ioreg = sio_data->sioreg;
+> > > +
+> > > +     outb(SIO_REG_LOCK_KEY, ioreg);
+> >
+> > Remind me, why aren't we using regmap?
+> >
+> 
+> The Super-I/O ports are shared with other drivers, so each access has
+> to be wrapped in request_muxed_region() and the enter/exit sequence.
+> That's why I followed the existing Super-I/O drivers, e.g.
+> nct6775-platform.c, nct6683.c, w83627ehf.c, it87.c, gpio-f7188x.c and
+> w83627hf_wdt.c.
+> 
+> If you'd still prefer regmap here, I'm happy to rework it.
 
-Tested-by: Liam Merwick <liam.merwick@oracle.com>
-Reviewed-by: Liam Merwick <liam.merwick@oracle.com>
+Obviously this only makes sense if all of the drivers are using Regmap.
+I won't ask you for that level of rework as part of this submission.
 
-on v4, not sure where this got lost... Sorry about that.
-
--Joerg
+-- 
+Lee Jones
