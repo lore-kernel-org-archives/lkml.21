@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692813;
-	b=w94OtKnVMAJ5nlujLlvAsGbQt4sG59KL5UfATH5u8OX8npZ96tytp99Qnsdj3O+6z9Nx
-	 6/0XYh6dNyD5jVzawoerqBdmpHKlYx6qfDz3ZmXCcKtMyAlv8OUwHOJif6GBmNkP9tB6q
-	 StSblZPRbN88/RNoNjpgQ5wD83GZv5lvJ79OPZuzaRRBtn9kWwQE2RxoWoP7kpF57Yxaq
-	 pJK9s/PfBFO7y61PLjvGkk1a8to5auQGNSJRt9u8+7GysAyF6Y4bTFCyiPVMbsJbQHXnP
-	 CKQyfZ5IxzZ/YVSZ0w6AlPwnZoTdeRrBBp3X1949A1zxfhv4K3W2IKg6/yWo2agzTdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692813;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796692850;
+	b=I51+4+LkAn4z0FsEwlNKhx86el2zWIC3Uh5CdNVqjaukMEH1NopiqTKhkbk7OhYPsPzv
+	 GNC3R1ooQncy6aYLPM91mAbq6J3Jdgu063KPfb34NiP3jqKVPezkE/ND7z91XRbtWNAWf
+	 oarJ24HsrOr8v0yxY8z63xBkY0pbQ55Q7KNpEJ+uoGsB11pKfTw1NfMhfJTU9RBMFZXiI
+	 +AkPamLnw8calcjgRuNb41Cbl545AOQFoseHaWwJJ85Qw6nKenkRPBrccwBSL1O2XQxQt
+	 oR7dNegpj8ocDkKElCNTczqJtHYSXjJ4J/Qe+RvIJR3VvABSd+lD2ufjRkjr8qblMYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692850;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2MJzIlqDWpmfpD2diRpTCi/ak5as/69t+AhEYii4T/s=;
-	b=3rR4A6ELm8n1qzwdb1BAoe4BIaX/abNP7DPHr2jS3Cs3Vny3/QkuXztJsIs3vpenE4/D
-	 NslvV2aMUjaVki2y0dt5ubuXNPV7TLpQayQmHbn/v+lYARZGefE/e3hwuF4u5SVvMyjVg
-	 ZsuhJc0wVY1irVRTEcVy3bkYhKHwQW2KaXi5FT6dUlHMqIKhfjOBef6sIiKcaFQ4Fa4G2
-	 2g2F4WjE7qajaMkGA3JBE0oPOxVmbV/5VFKt0juf/bFb5fT64K2ld6a4taPxweZi6SI3G
-	 8qF5X7zkEIy9RMQAgyxo3h2XQUVkdj0vKWz+jktYTfaI6gnoGJmoeoJe87jcn40Jpjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=N9k55u4x;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ocHNtklOND1oPjQ0LSP/swaL1khDdM/2MIjjRjBD3fY=;
+	b=2D4fZyziz7fbBD8ZrsQy3z85wr0eywG2KBBxl5VN8oKM4W9SXqy1Rca+iohT2sM2yOIl
+	 kK1iduaqzYUtF2XbWaXTDE4caMjFNY+7fQ/7i205ks249W1O25TFwJtXT40ybFKZ3J44d
+	 QJzUjHo0O1G1o+5waFm0ucTTHGo5OysjpQbV8o893nZS29uFCJWGP4A8rhjthd3FTQClD
+	 TLV0SHE0Q16nCVAdk26/+80HPdgVjGvOdV1CnTgeNqEPq16ktAbZBigZN2JA0LlD0H3Af
+	 +UewLIkqx2SgEum33I7t+A8lq1iCz9FgWoVAPtxPbbz9lGEkCf3Tk68WBVR9C7lmXUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IrxF7Xvj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7B1606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:20:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7B1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828F7606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 828F7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=N9k55u4x
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d60183f9so313332c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:20:12 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IrxF7Xvj
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c553fbacdfbso258529566b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:20:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796692849; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kZvqNQTF3YUAXxjUSSC9chvGOvg9Vu72zNbuEpBbLpKyunqJ0K1rTqsGpSVOz/GQ0E
+         RmulnpaMKkLmwWqbOX7wmyGpYtVLfmQWblITV0wPWS+TizYQYmBKz0kPogLrhMbe34p0
+         aVdxLgGkodxbZ1RFeu5mH5ApS4alXN1u3BKH9+1EGbipAHFTzNxLkL8ihrZ3KhvXcp2o
+         +7+9/IiVN9k4rAh8oaRWS3FByASZGIUO12IxwVZC/+w5Shfoh2EBhk9taa93K9Kw4VZb
+         Kzl9C+K28wvscFniSA2XLYRGgsLE/BvW/4cS+UinDAz0DT/2F88a+bKHp2yWkE/p/xjd
+         JP4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ocHNtklOND1oPjQ0LSP/swaL1khDdM/2MIjjRjBD3fY=;
+        fh=3QSBaVTXkhr4uo0YSsKDGKP+bey4szNUSIQMoxYZD48=;
+        b=lKFHaPJ94xK98eLR00tDhgjH0tIzv7Stse76Oa9GshFDauJSInMZ9HnlLzPTO6NyMk
+         uUeKQb59xYk0KzZjSTGGAFRATMeC3g7g2Zr/4nBVs/NYD8Yk6dWj623zy3GjQvL1Y+3q
+         E7wnSh07IGNpx2HeLd0mBq5tqABlsJrb2210uPi3uYOlTWBhyZXJ1/GjlEQ2gT9rIROG
+         +4VrMGE39Riml5GyHRzfsQs7bkNmsatUtBftmdjxKpBZcwdk6OGU+WepDptFwB6tACFB
+         8xv5aBm32wyEM7wy73d1rrJgO43+fFa2eQWkosAISCNwqvRaBK9RivembHfeukUKy7+4
+         GDDg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796692812; x=1797297612; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2MJzIlqDWpmfpD2diRpTCi/ak5as/69t+AhEYii4T/s=;
-        b=N9k55u4xY5QLYADv5edz26O9DS15IbeYfpDienEgK5TbKYQTAvbWaedKuNPsE21X/Z
-         imksfAQAe1nRd3dAY+JCccCfjrRb8Zoxu4XoQ4P0WhND5GTmKOYirn/2rA7RTKAw43Kl
-         sNl5NFSCgq1Nkfu1PFzJ5Zvm0gS2HusYK2bVQ=
+        d=google.com; s=20260707; t=1796692849; x=1797297649; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ocHNtklOND1oPjQ0LSP/swaL1khDdM/2MIjjRjBD3fY=;
+        b=IrxF7Xvj13Uu0ahzO1PKxpmWBPdVRK0ICfqbHpfZTwzr5pJsbhOtHOVIEhENNEG7W8
+         eF4UXekfWAEVAD4sPmZ68FX2A9Q27FieNyoVwIjPb6/YmM4I/MJHl5zGGMS38O0JZZhV
+         4z/o29J6vkvkXjQHYyLbKnf3tpqj+m+eB7pEl/sivjb5OO0ybYXd01nZwKpXIXh+Miod
+         VBTFUevoquYRpSx/G3oZBKSKJtBrMMaHQE5NBAnGyI/IJMVgABL7vpuKjknps7HF/4rR
+         msWP8x4dH9VmyrUXq0uDZfZ0DtoHiHrsNlIdfw82kpwAD53nvz2bfZeUbsJBnk0AHsx4
+         zY1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796692812; x=1797297612;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2MJzIlqDWpmfpD2diRpTCi/ak5as/69t+AhEYii4T/s=;
-        b=NISHcLc+KSCCtYb5lBjjDZS0Sg/smYzA/5gMYsU32PSSTmXV4z+iwoDRoxOfjktZdk
-         6VBQfbAPzBgDW3OlDr1SXDD4HpAHcnCn3fjQZ0yG/zPobMYTOvGFz0msBLV4Dlm/N2aw
-         5ug/25IEEgN7QTb3mSf0+LWOMC2puvf/BTb27GiGh3WqcwsOPa1h9KIM8qGvKo0iyVyL
-         sfJDeNxo9/S832lNl29edwqWKMnDwRVXE62OEXLqiymh+QbhfC2gLm3bhaXqxBVLlPSx
-         7eDChD0F8XwOrmF3WYhmlbeEkke7/EgCtABGk4rvjOICUmdWCnSSrV/EJ6gcBbza4/qy
-         pdtw==
-X-Gm-Message-State: APuU4Z9/aFq2zP8rpGnp6Pm/626zzHFJws7+b9sFSF3hzF1/GNnMlaQl
-	WQV6azhORsVcs02O2ScwB/WL11Cddyd2xWigfA1a1bfB81lA2c0tpkfPeOwdcW4+KWN9q5tJpOK
-	N+L0TMMTpCQ==
-X-Gm-Gg: AZFdTZcCChZVS8hrKVmkX/bXfiekF4OCfzKjJ7RjedvAi9PYR5lu4o5FuInfA0wKBOe
-	ASErlMi4brYsgyLLv0NzXiqvW2wYq7pUfGXIe4iCAPi74BYTOhFhd9JUmn6X9zTL0jK7rtN/hJU
-	RQ4SjDP3Jwkj+FbNKT/zpzykvxLQoUX6HGC+oQjoPRhsZc7Go9gBU5vom5QOyWvkE7q5XV3DwSc
-	YpVVgOMltJiSe/XGBa2uVoFjlHxPVyXJ2XvXhcbADIHYYi9lXqsTeOtMEC92d5gtSB6TNyFLk/t
-	1niqFyyanxxH1v74XbItN/Oa30/vexNg8gAjkAIKoh8Z+ptHUjHY/0R0wlQKb1G/q9A3FTmv4Z0
-	iGE532On7FfVN62phVm5zgxYq6cGmWDUvMrmFE/xQxpu7qF+V0biM5fqCRq+7pkpmvny7GF3qNg
-	jiPwhMqlouTPZRI4jtslqvz8bULxzMd7SIqUAVzFrc49NQ8FPOrRsF8BjiaTenPKq2n/D100M31
-	CAPcfAY7orXQny96gtsDLuch7sTzBBOYOOhouJ8GSdVyCZsFHzNE91OgnFdd22msfSubm8K6+TW
-	YWaV/lCJCqx0p38lTx1OASRiCx1nwQZXdps8/1ePFHAE8onT5QY/C5vBE4HEuK3sJUc9TAHwtkG
-	hhYIeSC5iB4TD+n5Fp9zzi/TQBZOROCYH9EjdsejdpigYm09DSGo5/MQZbO1t70DS
-X-Received: by 2002:a05:7022:b150:20b0:143:3c9f:10a6 with SMTP id a92af1059eb24-1b5d705e4aamr10613222c88.4.1796692811685;
-        Mon, 07 Dec 2026 17:20:11 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6451976sm36467456c88.10.2026.12.07.17.20.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:20:11 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	ntfs3@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] fs/ntfs3: walk the attribute list under ni_lock in ni_query_ads()
-Date: Tue,  8 Dec 2026 06:50:07 +0530
-Message-Id: <20261208012007.3085505-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1796692849; x=1797297649;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ocHNtklOND1oPjQ0LSP/swaL1khDdM/2MIjjRjBD3fY=;
+        b=NPjM7mZQf0O2VGcRdJBi3DPlhohFZVsQNqyxRYZiuGOxy3XrIKl6QHPfLucIYPfGqN
+         OQvxj49QP7+wIDXVPLMIMam6AZSJrNH89A0ydI7pU8tgj1cvTAdp0YznsB/BKV0UxbSR
+         jfZFQgBOmZf21Mob5w0GEd5JH7I1NsIM2mLuUiI3UtOKxrgXdp0bxg+lqd5DkwpCC3J/
+         mQ9qKdw99i7EV/8W4HiHWly9cAlNBKY22HdvWeJOsHfPvZ8Pca60VVSWMZ0ZE1/rircq
+         A3h3/uP8CllYguXS+FuTzXQRDKhGqldluFkkyfM2SD55OITZ6pGE/oiTAlsH2AUQz3Bo
+         w44w==
+X-Forwarded-Encrypted: i=1; AL+hErG32jRzA2tpUjUar78O5AAiCqGGhalUzarinCV55w4Gelq+CGaI0P7+IiHvwVwOs8zGTpesIhDZm64MBPM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9UyRtRN6IHhgCtcGJ29lgZLLAMyAVDBiyU9tLNnPJQSCDszwHU
+	jFheaeOHKLhCH1+TU/CNAHibt7w00wgnCNhvULusUU4ABh17vKwuEhw88gjYjALHqVYNxn4YizU
+	/avHLFUxqB5lxKlvto5BgCU/FDvUcXlgFtTEGT2L1
+X-Gm-Gg: AZFdTZcdFs4vYBXUIYM9oDIzmuCSaC2KzxSSwJ+CmuBjNgU79klNCbUcrEoDwJI9sl2
+	uiqHcB+exoCuGf6MrLiah9Oh2/9mp8N8RRQXnNTx6SgPHw+Tfcs/iuzral6wRxOmSdbru888zIX
+	mEZJvvENwgcY6t9BJpzCHEDz0W7KMtynGtsBZMv4yLlglKuGeq55R++VVhR3oqbICRsTAOu9Dvc
+	sV6J5FQlmmGhDNHY+67tbApF/p5jV/iqtio0qQ9cL5tkF4Ro1C57uRk9vqVmxeT/qrIr6CpxjHW
+	cQBOvqJgw7AokJYIzmSEXybOV8oTV1GSrDQIbg0r347+bIWdYO38EGUDJg1yQMYEyIeKKsmy1Gc
+	HM6zUC5uZi+bFLdZpqR0+FhmVyBBQZqreMxJY4FfHxd9MQ5WxHkFXatsP1HNsTOrnTLhrRwg=
+X-Received: by 2002:a17:907:728f:b0:c55:678c:5cf0 with SMTP id
+ a640c23a62f3a-c55678c5ea5mr222531666b.13.1796692848584; Mon, 07 Dec 2026
+ 17:20:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,109 +104,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201061304.2825419-6-wusamuel@google.com> <87ik16kzg0.ffs@fw13>
+ <CAG2Kctrb0jgLONPzxjFtpE0O-dBtLTxh88oj8HXhLFC6gMeKqQ@mail.gmail.com> <87a4mgk6km.ffs@fw13>
+In-Reply-To: <87a4mgk6km.ffs@fw13>
+From: Samuel Wu <wusamuel@google.com>
+Date: Mon, 7 Dec 2026 17:20:37 -0800
+X-Gm-Features: Aa3M54raGqk3JXg4X5kwYdPipUC7XnxU6Y5eSteZDOdNfwGCj5BHgpywf1PXAvU
+Message-ID: <CAG2KctomkCODFiqH9Q=c=p6Um-4UrHdr9YPkpcPhw-kS9KD5cg@mail.gmail.com>
+Subject: Re: [PATCH 0/4] alarmtimer: Reject suspend earlier when alarm is imminent
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: John Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Miroslav Lichvar <mlichvar@redhat.com>, linux-pm@vger.kernel.org, rafael@kernel.org, 
+	kernel-team@android.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Reading "file:query_streams" lists the named $DATA attributes through
-ni_query_ads(), which walks the base inode's attribute list with
-ni_enum_attr_ex() and keeps the list entry pointer across
-ntfs_utf16_to_nls() and copy_to_iter(), but takes no lock.  Adding an
-attribute to the file, e.g. creating a stream, can reallocate the list
-in al_add_le(), and the walk goes on in freed memory.  One thread reading
-file:query_streams in a loop while another created streams of the file
-hit this in 5 of 5 runs on a plain volume; with the reader held in
-copy_to_iter() by userfaultfd, every time:
+On Mon, Dec 7, 2026 at 3:35=E2=80=AFPM Thomas Gleixner <tglx@kernel.org> wr=
+ote:
+>
+> On Mon, Dec 07 2026 at 12:10, Samuel Wu wrote:
+> > On Sun, Dec 6, 2026 at 10:59=E2=80=AFAM Thomas Gleixner <tglx@kernel.or=
+g> wrote:
+> >> On Mon, Nov 30 2026 at 22:13, Samuel Wu wrote:
+> >> >   alarmtimer: Bound wakeup source timeout on suspend abort
+> >> >   alarmtimer: Extract alarmtimer_get_next_delta() helper
+> >> >   alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
+> >> >   alarmtimer: Hold wakeup source on resume for imminent alarms
+> >>
+> >> I've applied the lot on top of other changes which fiddle in the same
+> >> area. So I had to adapt them. Can you please double check whether I go=
+t
+> >> that right?
+> >
+> > Thanks for rebasing and applying the patchset Thomas!
+> >
+> > tip/timers/core mostly looks good to me, except for how
+> > freezer_expires is cleared in commit 182ec6e98482 ("alarmtimer: Reject
+> > imminent-alarm suspend in PM_SUSPEND_PREPARE").
+> >
+> > The clear moved from alarmtimer_get_next_delta() to
+> > alarmtimer_pm_notify().
+>
+> On purpose. Because otherwise your resume mechanism which evaluates the
+> next delta would miss the freezer expiries, unless I'm missing
+> something. If so, we can happily keep it in next_delta().
 
-  BUG: KASAN: slab-use-after-free in al_enumerate+0x2f/0x150
-  Read of size 2 at addr ffff888049e53884 by task u6/9534
-   al_enumerate (fs/ntfs3/attrlist.c:147)
-   ni_enum_attr_ex (fs/ntfs3/frecord.c:281)
-   ni_query_ads (fs/ntfs3/frecord.c:3404)
-   ntfs_file_read_iter (fs/ntfs3/file.c:851)
-  Freed by task 9531:
-   al_add_le (fs/ntfs3/attrlist.c:336)
-   ni_insert_resident (fs/ntfs3/frecord.c:1514)
-   ntfs_iget5_flags (fs/ntfs3/inode.c:569)
+Agree. freezer_expires needs to be reset before the freezer phase sets
+freezer_expires, so pm_notify() is the natural place for that.
 
-Hold ni_lock for the walk.  Drop it around copy_to_iter(), which may
-fault (as ntfs_readdir() does), and after a copy walk the list again
-from the start: *pos tells how far the listing got.
+> > However, I see that alarmtimer_suspend() can also run after
+> > PM_HIBERNATION_PREPARE when using the "hybrid" HIBERNATION_SUSPEND
+> > option. So alarmtimer_suspend() can see a stale freezer_expire from
+> > the prior suspend/hibernate cycle.
+>
+> What a mess.
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+It complicates things...
 
-Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Tested with KASAN on d70570cf8003 (fs/ntfs3 identical to c3500c5ef648;
-applies to next-20261204) with our other stream fixes applied: the race
-above in 5 of 5 runs before, 0 of 5 after; the userfaultfd case 3 of 3
-before, 0 of 3 after.  Applies on top of the pending ni_query_ads()
-short-copy patch ("if (*pos < vbo) break;") and was tested there too.
-It does not apply on top of our own short-copy fix for the same function,
-<20261207143019.2691260-1-piyus@iiitd.ac.in>; if that one is taken instead, I will rebase.
-Reproducer available on request.
+> > Some idea like this in alarmtimer_pm_notify() should do:
+> >
+> > if (mode =3D=3D PM_SUSPEND_PREPARE || mode =3D=3D PM_HIBERNATION_PREPAR=
+E) {
+>
+> I don't think that works because HIBERNATION_PREPARE runs early before
+> hibernation freeze and then suspend_devices_and_enter() comes way after
+> the freeze and therefore does not provide a valid
 
- fs/ntfs3/frecord.c | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+Admittedly, I'm not as familiar with hibernate as suspend, but these
+should be the relevant pieces:
+1. alarmtimer_pm_notify() =3D=3D> clear freezer_expire
+2. freeze_processes() =3D=3D> set freezer_expire
+3. hibernation_snapshot() =3D=3D> snapshots & write (takes seconds)
+4. suspend_devices_and_enter() =3D=3D> reads freezer_expire
 
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index 16ac847de48d..95395fc52a08 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -3400,6 +3400,9 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t *pos, struct iov_iter *iter)
- 	 * Enumerate ADS.
- 	 */
- 	ni = ni->base;
-+	ni_lock(ni);
-+restart:
-+	vbo = 0;
- 	attr = NULL;
- 	while ((attr = ni_enum_attr_ex(ni, attr, &le, NULL))) {
- 		if (attr->type != ATTR_DATA || !attr->name_len)
-@@ -3407,8 +3410,10 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t *pos, struct iov_iter *iter)
- 
- 		if (!buf) {
- 			buf = kmalloc(PAGE_SIZE, GFP_NOFS);
--			if (!buf)
--				return -ENOMEM;
-+			if (!buf) {
-+				ret = -ENOMEM;
-+				break;
-+			}
- 		}
- 
- 		/* attr - named DATA attribute (ADS). */
-@@ -3435,8 +3440,20 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t *pos, struct iov_iter *iter)
- 		if (vbo + err > *pos) {
- 			size_t off = *pos - vbo;
- 			used = err - off;
-+			/*
-+			 * Do not hold ni_lock across a copy that may fault.
-+			 * The list may change meanwhile: walk it again after.
-+			 */
-+			ni_unlock(ni);
- 			done = copy_to_iter(Add2Ptr(buf, off), min(used, bytes),
- 					    iter);
-+			ni_lock(ni);
-+			if (done && done < bytes) {
-+				ret += done;
-+				*pos += done;
-+				bytes -= done;
-+				goto restart;
-+			}
- 		} else {
- 			done = 0;
- 		}
-@@ -3448,6 +3465,7 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t *pos, struct iov_iter *iter)
- 		bytes -= done;
- 		vbo += err;
- 	}
-+	ni_unlock(ni);
- 	kfree(buf);
- 	return ret;
- }
--- 
-2.34.1
+  HIBERNATION_SUSPEND does steps 1, 2, 3, and 4
+  SUSPEND             does steps 1, 2, and 4
+  HIBERNATE           does steps 1, 2, and 3
 
+Because userspace tasks stay frozen from step 2 onwards and
+freezer_expires is an absolute timestamp, I don't think the long gap
+in step 3 would invalidate freezer_expires.
