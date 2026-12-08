@@ -1,82 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713161;
-	b=wNn26FSkmHLBnWe2G34qY/vTUrM8tPkCQCa1Zxq3OpLV1KIdpsgyikA5vebdJVQrKiF0
-	 SCGi6NfilX3D4crg8GWoT0WtEayUfb9R+nmlL9R2I8kyJtpdJwQtW1aRRJHZn+BlbTzQb
-	 ciitFY9HVxTZO5FQjs1WQBsC61YQZ93iA7QDJYHBouchZ8CwarQFt/yaRz7O45SYws3jT
-	 CWIE3L2f8uyEVbjWj0W3mav1FsR3PObpBc4esDljDhL8SrcsO7fqqsQZJcswZZ32wv9Tc
-	 q94mut/nUPt0pT7wvcE/9irqaHt1L1ZoWZzJPwRRplt4z4SPUIHDoUrVYsC2X6E/0SA==
+	t=1796713232;
+	b=Ly8C62VxPcq8hg1zPHwlCwjsqfsmKAKRiNGrfqXltbw9ye4h1rw35nB/0L7ToU/V7kQG
+	 /aYKJcz0Z0KNyTGFtG5CPLrPnsGqw2CryxYA/MLEHzvZT+P+XnnywN4rhA9eIPB4ISVvw
+	 WgEvlUrqclkjnWr+5Ei62uRg3Azt1oBSkEIt1B/v1+SXSgnm3GYSPXzvY8lL+KMXF8pQE
+	 nZw4eFEAQTXP+JZQapUU9zrFz7WcL3Ka09GO+V1VnlSSAMvOEv0YqK0mFF9VVOCZ0fsFZ
+	 0JQnpIsJbZ4izSxOHMDfyvApXQ+6OnXq5s5qXxHtXw9KR1elJ/MBXIAmGyXWH+Epemg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713161;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=;
-	b=lV191+mraDw3Y2ycwwSWzrkgqku2nZmbMzMX9nZu1r4CLvYVRAHr1uv6WcN7a//2+Pn4
-	 ev+Vosp3g+bA6tCPFVuM8Akno+5Isma2pGNDp+qBszjnPV1xbeJeyFGz1Dy0CK5hPZ2om
-	 4EUL7wDdB3o4Rn3C+NXCfYWhmx3Dkb3mysFlql2zJ8bEyzjpyaQiEMUQuFrjE6tfC0RZY
-	 nYTBZ1P0ylILkJtjQf+Q8g1SL5MgzQouJew6QIEBZ94UJFq0yAPG55G0KPvDVCJqWkx9u
-	 sUZnNg8licRCZ7shYWehKf4VxnsD7ErL2GaGQ1LLDQnYMmbKgqAj4i53SNB6tDWYbmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713232;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=C4DifhWDPj8QHoRN3AweuN8rcbANaizwUqXnEYhDLkI=;
+	b=UZ7AmmflYxKa21IqI2UQZW8jj3fNaeSN/n1g3312fEE0gXBSBPjSkxPPPwCKXTScb/kx
+	 kjtGFsfFHoUk6KBk8xa6iUCVWoWIdGlrTY24NDDY+zrQOntNMgvYm74gRG3SKqRatodAw
+	 +2X2077uYpOk62tGZmxTqPJ5+V9wh4K+2XGTUMlubXxkJCQBhS//uy1jpZg7zx6SO0SbQ
+	 bypnlOXza0w34NpbWbgUXug5rhn45LUzJC+9KmBXHa+RQVlL925hCdnhS13flxGxzmXbs
+	 7tmqSwyVSUMtHk4+4ryiBV26yH1cCdiuDkSSDajqc/StpwiSpdfWaPO2AKwewbbUE3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=iewawPyM;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OMCIEiND;
-	arc=none smtp.remote-ip=104.30.0.203
-Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HmZ2eQVo;
+	arc=none smtp.remote-ip=209.85.215.228
+Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B1F606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B1F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB93606A68A
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:00:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCB93606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=iewawPyM;
-	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OMCIEiND
-DKIM2-Signature: i=1; m=1; t=1796713160; d=talkjune.com; mf=PGIxYXVqM3Jy
-	MnZuNzNhNGQyaDVsdjMza2U2cDZpaXl5NXJzYXEzMndoYnI3dXprajRxb2FAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:JSlHc907OQKtC/ePC9+HCKOpoX/2QliJtrq/ERYg+gfJy7z39oZq
-	Kdwk2sJGlpcIFrBMiNJOFf/xiUD8TV7oniU6Pa4A85DmjqatO9fcneTI5cqKNsLSme3xNwBw
-	mlzACDA0qNmDau0JqyoR7Dpl1d0l0nnc6DqGFVH1mo07VU7gyox3x3MSjwAlTd6WfgODxqXa
-	Qd5uosqk4HBI8hA+wKKguxmzAdQVGwrB2pVJ730T6q+mCv2g8wRsl4lQPf4VcyurM6L9mdAK
-	TkODcOgwqZvykD9UZi6llR4uDTJk0Dt0J3wh4JCU/pHmm1XNYCq+PyvWQdYdvkq4PioQBW6q
-	mw==;
-Message-Instance: m=1; h=sha256:UIdXqwJs6r2sMXYC39TH73z/MOshJHYLpDOKnJCY
-	UzU=:6x5JiWfDRImL37bo5oNnK2KQ/vdWZ21knDOPnW6d0Kc=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796713160; x=1797317960; bh=
-	HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=; b=iewawPyM4DKq6nmoSSokjS9GyrJ
-	kRImTPrK8bMUlqdG7bTr1j+NlqZOoCrEV3Qf4ipyxw1d7Q6ALiZVlcpFZlOoEK1tYqmuyDtP0OY
-	cCggbbNZKupaaQ/pXkUUfxyQ2o1Z8pbjvCKI/nBxboQnuVepr5ZI0eOjpFlrexKM+h4McOF72oR
-	wsrkI6vtV6uz4y7BVgMS+RzMuftsu1O7FN+j2CiOETHUna6vkA+YBOStoOTjurneKgdeFGBsogP
-	630WzX57PtNxbJY40aomedRvUIObBzHVI4GDHJR+cCYTW/DSGRv8E84V1Fvykx9rX1/uI2FCJvK
-	GETfag4356C2DaA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796713160; x=1797317960; bh=
-	HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=; b=OMCIEiNDWkPFpdHHkTQrw5cigBB
-	co9lBExR+qzAR5QNv2umFapa7aJgJlx+VMCXIKSzS2JdrXU0tlHnWPAPT6Egllng/+DdVgXWp17
-	64XwQkSkMlGvjY3Su3IdWiB0oCnObyB5UBy26zg215/QtHHCMyv2SWp1yE1ML8X3GuV8bpqHl+x
-	/o/nhtBbyoBVklxzfPLGaZCsJ6pkZUSPQtBAiwWW6sa02aI3l+AQxQcoucOtROnKF2+AySutXll
-	QuPpAJ7Rh1LbJlQHO8dBEqmj1/+byW1Z9lBuQ+B/khPx2ePuGfdo1RhDJRqk4hJDG2APOATmgx5
-	TWSf1ZayD7PQACw==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <IR3ZggtWOr8G4vzstbwRnCZPmgvXnk8y9xe9@talkjune.com>
-Date: Tue, 08 Dec 2026 06:59:11 +0000
-Subject: [PATCH] ocfs2: validate the extent list of a refcount tree root
-To: "Joseph Qi" <joseph.qi@linux.alibaba.com>, "Heming Zhao" <heming.zhao@suse.com>, "Mark
- Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, "Jiasheng
- Jiang" <jiashengjiangcool@gmail.com>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HmZ2eQVo
+Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-cdece95eca4so1829667a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:00:31 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796713231; x=1797318031;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C4DifhWDPj8QHoRN3AweuN8rcbANaizwUqXnEYhDLkI=;
+        b=JAR1xLjRL8u9B5jDoVrdy6AJNxrwvhT0AjYI36xkkKrGGsaLkgtsJpo8TnZrXVycCl
+         kerG6IW/zu1e/ecTmi3w2Ac9gDdw6Jj8F1a3JxNkm6XssJpHDFLOWrM7EXYTUyenFGsl
+         9zfVLfYqG4KZKzi3j77OxShWPQ0Gcf9CE/2NSbvCvWhcDPEXNkWhc0YReaorfPyY243o
+         XTrmL3W51UelkpQc/6dp1vY/9VicUpMg3WVCHv1XEdQ36OIWIC2tJ86Baps+nco5gXQb
+         3NVUqSUm9Th95HRE4ftKc/kRqDI3NLLKAEDCW9e3oj4NonJ6ibs8R9ANg5ryf0WAP35P
+         xeog==
+X-Forwarded-Encrypted: i=1; AL+hErH4MNo/9vwHlH65hg4/s05mp9kYExZJOvWN3S065Kt8Xy2aJoYHUsjPMnj7KfahFmUVYKVjBD8VAbSIXJo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIlKhJ9Vl3hoVOhp9IY+rwyczki4wshpK0GswD+D9yq4Xfi1ua
+	wuQi8+zHcp0VbYgevSdyYkC2cZPRRkelCK8XXe/l+m2CgoE2+5MGeJRe1e+jaaqSpNJlzjc7cih
+	EAdY88K91DjUQkIwStHw/GUrqiF7VdP/zMMKGdrsRz5S9/BhnJEG6yp+Uf8GnNXmjIOGEul2Exg
+	nhsS+5MLL0IMl++Z9Vgki1aJld8ArSrucQ7vdIGGdpTlEvmi9GoFsaAwwngCo75NXmefhhO9R4Z
+	AQkkyZmmt48/shpLMyo5rUXqglw
+X-Gm-Gg: AZFdTZczP2q2/2Ms8h2R9CrZ/xD3BTom/GJVMw5RRhsNBUy5NaVi8M08bykA8WnqkHi
+	jO944x/AOrxhAJt8RUIq+EocPfO3TMPgs28YrSyMP0hKIO/2RJMfd9foj5XXiiOzwUY2OyNO9g8
+	pqmkXlbRSyEqk8BISb4vkz/Napn4B+5LlnxeKDJ7pZKskpbAUPNkmWrz1FAR0StbABzaithlv1w
+	/q0XVpvhJDIk12mgdyLg9yI4XD+a2PyscOkcSv3k7XhZSZSurttvFGWqPiXI/D/TXR5AlcedQ/M
+	Gz4m0Wmj1U9u+UkgjJU49j5zpsgD7SMxmXS9342CaGd1pYYuKttlmGo1m44lvXQC46TGKMvv//9
+	zQFDfsGzVKnTaBAndgT6BOfcLJG3azgqpuGDRzyy/GETHWyXs54YlhJMPeVcd3AbRxLZ774U9jw
+	C+th1Q/mHo3g5mL++lpUsauulh8uswu6Z4M999U8IH+nOL
+X-Received: by 2002:a17:90b:2ec8:b0:3ac:403d:6239 with SMTP id 98e67ed59e1d1-3b5e0639499mr9749729a91.43.1796713230129;
+        Mon, 07 Dec 2026 23:00:30 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84f8c4976sm316474a91.4.2026.12.07.23.00.29
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 07 Dec 2026 23:00:30 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921e1950a0dso82551026d6.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:00:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796713229; x=1797318029; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C4DifhWDPj8QHoRN3AweuN8rcbANaizwUqXnEYhDLkI=;
+        b=HmZ2eQVoMKTKVDAxf1fwaO3C0W9ZXEMojrhMGCtOKRbKWrl8iH8GpdPSlRAxvkB4r5
+         Vgmhgu52jK/kP4HdE+5odE7V5h3faq/0fiUICoxOdT58M5VehUhRsmhZB58giq0pDCtR
+         Vg3iHhoioKjH8MP41XL4a8qFQic99cJRoNRoc=
+X-Forwarded-Encrypted: i=1; AL+hErHhpxB06IA1cIAdhd7hLFbLjnwYpQbsPwNWx2i4btztbFx34DpAzHK7neOEqdLrezm8iepA/6e1ASuFjKY=@vger.kernel.org
+X-Received: by 2002:a05:6214:29ee:b0:921:a41c:8c5c with SMTP id 6a1803df08f44-921e247a622mr171557396d6.38.1796713228521;
+        Mon, 07 Dec 2026 23:00:28 -0800 (PST)
+X-Received: by 2002:a05:6214:29ee:b0:921:a41c:8c5c with SMTP id 6a1803df08f44-921e247a622mr171556886d6.38.1796713227846;
+        Mon, 07 Dec 2026 23:00:27 -0800 (PST)
+Received: from vmware (c-73-71-201-56.hsd1.ca.comcast.net. [73.71.201.56])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm108428446d6.6.2026.12.07.23.00.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 23:00:27 -0800 (PST)
+From: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
+To: gregkh@linuxfoundation.org,
+	arnd@arndb.de,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Cyprien Laplace <cyprien.laplace@broadcom.com>,
+	Keerthana K <keerthana.kalyanasundaram@broadcom.com>,
+	Jerrin Shaji George <jerrin.shaji-george@broadcom.com>,
+	Ajay Kaher <ajay.kaher@broadcom.com>,
+	Alexey Makhalov <alexey.makhalov@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-kernel@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2 0/2] vmw_balloon: Add arm64 support
+Date: Tue,  8 Dec 2026 07:00:11 +0000
+Message-ID: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,175 +120,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-ocfs2_validate_refcount_block() checks rf_records of a refcount leaf
-but skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
-rf_list is checked by ocfs2_validate_extent_block().  It is not: that
-validator only runs on the extent blocks below the root, so l_count and
-l_next_free_rec of the root list are used as read from disk.
+VMware's hypervisor lets arm64 guests use the same I/O port based
+backdoor interfaces as x86 guests by executing HVC #0x86, which asks
+the hypervisor to emulate an x86 I/O port instruction. This series uses
+that mechanism to run the VMware balloon driver in arm64 guests, so that
+VMware can reclaim memory from them the way it already does for x86.
 
-ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from
-l_next_free_rec - 1 and __ocfs2_find_path() walks it up to
-l_next_free_rec, so a copy-on-write write or a reflink on a refcount
-tree whose root says l_next_free_rec =3D 0xffff indexes up to 1 MiB past
-the 4 KiB block, and an oversized l_count lets the extent tree code
-insert records past it.  With l_next_free_rec =3D 0, rec stays NULL in
-ocfs2_get_refcount_rec() and is dereferenced.
+Patch 1 adds arch/arm64/include/asm/vmware.h with the HVC #0x86
+definitions, a vmware_x86_inl() helper that issues the call, and
+vmware_hypervisor_detected(). Patch 2 uses them in the balloon driver.
 
-ocfs2_get_refcount_rec() also passes the leaf a root record points to
-straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
-OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by
-commit 4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount
-block validator") are skipped for it, and rl_used is used unchecked.
+The interface is as follows. Registers x0-x6 correspond to the x86
+AX, BX, CX, DX, SI, DI and BP, and w7 describes the instruction to
+emulate: bits [1:0] hold the access size, bit 2 selects IN rather than
+OUT, and bit 3 says the port number is in DX rather than an immediate.
+The balloon uses a 32-bit IN with the port in DX. This is not an SMCCC
+call: SMCCC uses HVC #0, and the hypervisor handles the two separately,
+so the arm_smccc helpers cannot be used.
 
-Check l_count and l_next_free_rec of a tree root when the block is
-read.  l_count is set from ocfs2_extent_recs_per_rb() when the root is
-created and never changes.  A root never has zero records on disk:
-ocfs2_remove_refcount_extent() turns it back into a leaf in the same
-transaction that removes its last record.  In ocfs2_get_refcount_rec(),
-also fail if no record covers cpos, which an empty leaf extent block of
-a deeper tree can still cause, and if the leaf is itself a tree block.
+Notes on the design:
 
-Jiasheng Jiang posted the missing !found check in January [1] without a
-reproducer; the images below are one.  Andrew pointed at the root list gap
-in Sashiko's review of the rl_used patch [2].
+ - Detection: VMware's arm64 firmware does not describe a balloon
+   device in ACPI, but it identifies the hypervisor in the ACPI 6.0
+   FADT Hypervisor Vendor Identity field as "VMware", the same way
+   arm64 Hyper-V does. vmware_hypervisor_detected() checks that field,
+   and the driver returns -ENODEV unless it reports a VMware guest.
+   The hypervisor does not implement the SMCCC vendor hypervisor UID
+   call, so arm_smccc_hypervisor_has_uuid() cannot be used. If a future
+   version adds it, vmware_hypervisor_detected() can check it as well,
+   as Hyper-V does.
 
-Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
-UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
-- root l_next_free_rec =3D 0xffff, copy-on-write of a reflinked cluster:
-    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
-    index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
-- root l_next_free_rec =3D 0, same write:
-    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-    RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
-- a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
-    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
-    index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
-    kernel BUG at fs/ocfs2/refcounttree.c:3278!
+ - The balloon protocol works in 4 KiB pages (each batch entry is a
+   4 KiB-aligned address with status in the low 12 bits), so on arm64
+   the driver depends on ARM64_4K_PAGES.
 
-With this patch, the same images are rejected when the refcount block
-is read, the write fails with -EROFS, and nothing is reported.  An
-unmodified tree root with two leaf blocks still works.
+ - On x86 the driver keeps its existing "inl" sequence, moved into
+   __vmballoon_call() next to the arm64 variant. The x86 behavior is
+   unchanged.
 
-Found and written with an LLM coding assistant.
+Changes in v2 (addressing Arnd's review of v1):
 
-Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengji=
-angcool@gmail.com/ [1]
-Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262=
-138902@linux-foundation.org/ [2]
-Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the t=
-ree.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
----
-Not in this patch: the extent list in an xattr value root (inode, xattr
-block or bucket) has the same two unchecked fields; a getxattr() reads
-past it and a growing setxattr() writes past it.  ZhengYuan Huang posted
-checks for it in April [3], which no longer apply after this year's xattr
-validators.  I have a version that checks it when the block is read,
-tested the same way, if that is wanted.  The crafted images are
-available privately on request.
+ - Move detection out of the driver into vmware_hypervisor_detected()
+   in asm/vmware.h, which checks the ACPI FADT Hypervisor Vendor
+   Identity field. Drop the DMI system vendor and SMCCC conduit checks.
+ - Move the HVC #0x86 asm out of the driver into vmware_x86_inl() in
+   asm/vmware.h.
+ - Drop the !CPU_BIG_ENDIAN dependency, which no longer exists on arm64.
+ - Explain the 4 KiB page requirement in the Kconfig help and commit
+   message.
+ - Retitle patch 1 to match its new contents.
 
-[3] https://lore.kernel.org/ocfs2-devel/20260423085520.2180830-1-gality369@=
-gmail.com/
+v1: https://lore.kernel.org/all/20261202213821.22333-1-jerrin.shaji-george@broadcom.com/
 
- fs/ocfs2/refcounttree.c | 51 ++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 48 insertions(+), 3 deletions(-)
+Catalin, Will: are you OK with patch 1 going through char-misc together
+with patch 2, which depends on it?
 
-diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 4f13b5a6fa..39a32b5628 100644
---- a/fs/ocfs2/refcounttree.c
-+++ b/fs/ocfs2/refcounttree.c
-@@ -147,10 +147,31 @@ static int ocfs2_validate_refcount_block(struct super=
-_block *sb,
- 	/*
- 	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
- 	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
--	 * in that case the same union bytes hold an extent list (rf_list)
--	 * instead, which is validated by ocfs2_validate_extent_block().
-+	 * in that case the same union bytes hold the root extent list
-+	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
-+	 * the extent blocks below the root, so check rf_list here.
- 	 */
--	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
-+	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
-+		if (le16_to_cpu(rb->rf_list.l_count) !=3D
-+		    ocfs2_extent_recs_per_rb(sb)) {
-+			rc =3D ocfs2_error(sb,
-+					 "Refcount block #%llu has an invalid l_count of %u\n",
-+					 (unsigned long long)bh->b_blocknr,
-+					 le16_to_cpu(rb->rf_list.l_count));
-+			goto out;
-+		}
-+
-+		if (!rb->rf_list.l_next_free_rec ||
-+		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
-+		    le16_to_cpu(rb->rf_list.l_count)) {
-+			rc =3D ocfs2_error(sb,
-+					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count =
-%u)\n",
-+					 (unsigned long long)bh->b_blocknr,
-+					 le16_to_cpu(rb->rf_list.l_next_free_rec),
-+					 le16_to_cpu(rb->rf_list.l_count));
-+			goto out;
-+		}
-+	} else {
- 		if (le16_to_cpu(rb->rf_records.rl_count) !=3D
- 		    ocfs2_refcount_recs_per_rb(sb)) {
- 			rc =3D ocfs2_error(sb,
-@@ -1126,6 +1147,7 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachin=
-g_info *ci,
- 	struct super_block *sb =3D ocfs2_metadata_cache_get_super(ci);
- 	struct ocfs2_refcount_block *rb =3D
- 			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
-+	struct ocfs2_refcount_block *leaf_rb;
-=20
- 	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
- 		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
-@@ -1179,6 +1201,14 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
-ng_info *ci,
- 			len =3D cpos_end - low_cpos;
- 	}
-=20
-+	if (!found) {
-+		ret =3D ocfs2_error(sb,
-+				  "refcount tree %llu has no extent record for cpos %u\n",
-+				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
-+				  low_cpos);
-+		goto out;
-+	}
-+
- 	ret =3D ocfs2_read_refcount_block(ci, le64_to_cpu(rec->e_blkno),
- 					&ref_leaf_bh);
- 	if (ret) {
-@@ -1186,6 +1216,21 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
-ng_info *ci,
- 		goto out;
- 	}
-=20
-+	/*
-+	 * ocfs2_validate_refcount_block() only checks rf_records of
-+	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
-+	 * carry it.
-+	 */
-+	leaf_rb =3D (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
-+	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
-+		ret =3D ocfs2_error(sb,
-+				  "refcount tree %llu has a tree block %llu as a leaf\n",
-+				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
-+				  (unsigned long long)ref_leaf_bh->b_blocknr);
-+		brelse(ref_leaf_bh);
-+		goto out;
-+	}
-+
- 	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
- 				      ret_rec, index);
- 	*ret_bh =3D ref_leaf_bh;
+Testing:
 
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
---=20
-2.53.0
+ - Built with W=1 and KCFLAGS=-Werror on v7.4-rc4 with GCC 15.2.0:
+   arm64 defconfig with VMWARE_BALLOON=m, and x86_64 defconfig with
+   HYPERVISOR_GUEST and VMWARE_BALLOON=m.
 
+ - Ran the driver in an arm64 guest with 4 KiB pages on ESX 9.1. The
+   guest has 8 GiB of memory. With a 5 GiB memory limit set on the VM
+   and a process allocating 5.5 GiB, the balloon inflated to about
+   771k pages (about 2.9 GiB). Once the guest was below the limit it
+   deflated back to 0, and it stayed at 0 after the limit was removed.
+
+ - VMware's internal ESX balloon test group was run against an arm64
+   guest with v1 of this series, and passed.
+
+ - x86 was only build tested.
+
+Origin: this is based on the VMware Photon OS arm64 patches by Cyprien
+Laplace and Keerthana K, linked from the individual patches.
+
+AI assistance: parts of this series were prepared with the help of LLM
+coding assistants, namely porting the Photon patches to current
+mainline, and reviewing the hypervisor call interface and register
+usage. I have reviewed all of the code and take responsibility for it.
+
+Jerrin Shaji George (2):
+  arm64: Add VMware hypervisor detection and I/O port helpers
+  vmw_balloon: Add arm64 support
+
+ MAINTAINERS                     |  1 +
+ arch/arm64/include/asm/vmware.h | 82 +++++++++++++++++++++++++++++++++
+ drivers/misc/Kconfig            |  6 ++-
+ drivers/misc/vmw_balloon.c      | 69 +++++++++++++++++++++------
+ 4 files changed, 143 insertions(+), 15 deletions(-)
+ create mode 100644 arch/arm64/include/asm/vmware.h
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.52.0
 
