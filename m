@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692536;
-	b=xJnafRJ1vr2A7uN3bsBeAB1V6PBpzseI+3qQtayzs0PPB20Rszl3oaq6oUYezO+kSRX6
-	 Cj0jb0bMfxGlOggu+DtYXRU7ORN6fv1Zoz0Lj5/QGAoBan4z4il9L1ISiincScJwgWyEr
-	 JeNequ7mr71zshNOHHqKTbukKzCvxEzfmLkEqIfSmn3wKESrGEldx3A+n0e0vvAnPPNEE
-	 WWk9OuZtIgDUWacJ59/WqPJIO3t2Zc90xvVkyPBSHXNtqvePI/VZYwJLSzve4e2Fqgc4O
-	 uATeFMvRMCdMdYCQNcap0YEpdVSkOT5RBKUonn/Y3FOU8QKBiApjoGt6tw1GPOM4I0w==
+	t=1796692552;
+	b=zIa7ebyQPyH1TXMyy4fMZMydVjV0H/je7l8sFBO6sX5iw8nOKTxg65eqQZO17mqbcO++
+	 V0vohF6rU9F6wzkEw7z61o4Wf3nJXjzFnprZFInONfLLh1JHPfiPOxO+kHKSlnWInVXRB
+	 I0sKpaW0Dlox/nDPu/tW9fH+oIGxquuetxe1MPxzONYld21z5bJ6weKOFL/NWIOPYvGKI
+	 fkI+35cllcmmghf8O+aeaw43bai8G2H4FeDT0feX1mqpUghRnTbzwVe2x+eXtoRCsZ0T8
+	 51xEwPn+5zrAldN5l/ODFZgE78LafgL0AK1WzLJCfGNmZ3QT8WNRu8Ue+wuM0b57icw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692536;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692552;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=jtgWlcO6gHTYTriwnFEkMFnOdwe8zuDpbeHKHWSLliY=;
-	b=KRAG5rKFfETdF3oVdqRu8U2WTKiXehglwj02ONzRHc8T3PSMtnItFntbK3g9JN5Ddz3b
-	 DorMdPSg7XLA/co1aAAJ7dVL4qxKFSzgcKauFamhqfnXWU8aPPAB/Crzfl/edJE2IUtYR
-	 qbxQoK+Nrbp4hKXB9NpxNKm2vpoFr+u/bBo5qneQiO413bnHWxuDY9wEuVMR0kELSZRVz
-	 KWod+zUNfMyiezXXAG2FU+EbRnivFjMUHRmVbhamlI1Zvwg8b+SF56B+A1Jydft/dqtiT
-	 /4rsLNtat0OZJrYPyC1urj78ykRMoIYzNxC+Xu7Ta+SC1bArxgpBlDNS8lectVyj8Pg==
+	 Content-Transfer-Encoding;
+	bh=j9bsx0jKYn5FUKBxGuNcHa281fbhZxGmCjfj3HrOROc=;
+	b=Twt98sKofLQImcKf6xgMt2dIPe7hUpUUxk+XKOV0/p+0IMGqV12QTgB4jHn8VQ1KkqGP
+	 +gNWuHu3FEiCnDyQ7Nu3kILz6T+24QhmFLx5kndJMtwK4FeohsM5EhHjKeEQYrQfYw36J
+	 7tHpYs5SmcpSQOcyLbnUBrb1CROUpRXVXOLseQZDEnHBltY30NlbuicBG/xOyC5VeLzDp
+	 wm+34vauVqnmQng1/FisRnNi8VQ13NdhzVdeW5mWq7g0tPgbNRtLbVk/Tcevq+eJfNjXb
+	 jKGlSwA6CsIi75DcnDHWL971vpDs/sSHhueRoPcNEvlQ36RsoiONHe3+7liIQITsOYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Flhjmwh1;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ELsdW1/M";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85DB606A31D;
-	Tue,  8 Dec 2026 01:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E85DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012B5606A31D;
+	Tue,  8 Dec 2026 01:15:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Flhjmwh1
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5244D120B11;
-	Tue,  8 Dec 2026 01:15:31 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id A13E820025;
-	Tue,  8 Dec 2026 01:15:24 +0000 (UTC)
-Date: Mon, 7 Dec 2026 20:15:21 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: song@kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org,
- tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
- catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
- kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Message-ID: <20261207201521.7db95063@robin>
-In-Reply-To: <undine-1796691122241716059-d89128f96377d57d@undined.local>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
-	<20261202121150.15e37fc8@gandalf.local.home>
-	<undine-1796261589185057774-8ff3144da289638c@undined.local>
-	<CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-	<undine-1796351292985256604-4bff1b4983af2813@undined.local>
-	<CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-	<undine-1796398914565982910-3410a3bada702b0f@undined.local>
-	<CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
-	<20261207150759.0c42485d@gandalf.local.home>
-	<CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
-	<undine-1796691122241716059-d89128f96377d57d@undined.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELsdW1/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0021F0092B;
+	Tue,  8 Dec 2026 01:15:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796692551;
+	bh=j9bsx0jKYn5FUKBxGuNcHa281fbhZxGmCjfj3HrOROc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ELsdW1/M4J4nImLO59i7vQjPQUruJySd4VEcmD4ZCViUpb97y5Xar5bkhgsUkPR3v
+	 M5xZFHFujko60UBdaDbqb3S+3paHFT83nCQiuRPE6JC/seJAG0xADPYIyjtVmjsd0X
+	 L6AshBpfSgAOW2OG7FtTPAi3UICWvoj+jFJe6YGDoVBMNwpQEViQf9L2MXpZQbWwsV
+	 gKU0Ufp6FCaFlWlUNfFhYLZGHUhXimE0uIiP4jGTM9qNam9AsSTIXw6kGGIdqUTUuv
+	 zs5PSnqTjz9GoBmuaB59ij1zc6kOAOUUWXoC16ZMavZ+3rbgY3hrnSCy9Lt3YBYeOl
+	 hjTN4Foz66AHA==
+Date: Tue, 8 Dec 2026 01:15:45 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Matti Vaittinen
+ <matti.vaittinen@fi.rohmeurope.com>, Matti Vaittinen
+ <matti.vaittinen@linux.dev>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kim Seer Paller
+ <kimseer.paller@analog.com>, Ariana Lazar <ariana.lazar@microchip.com>,
+ Rodrigo Alencar <rodrigo.alencar@analog.com>, Joshua Crofts
+ <joshua.crofts1@gmail.com>, Janani Sunil <janani.sunil@analog.com>, Alexis
+ Czezar Torreno <alexisczezar.torreno@analog.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+Message-ID: <20261208011545.63dfb548@jic23-hlaptop>
+In-Reply-To: <e6077e77-1fce-4316-8704-06fb04a84071@gmail.com>
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+	<02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+	<axaU_7h35oD_UNG_@ashevche-desk.local>
+	<297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
+	<axahl_Ad1Ren2Ytz@ashevche-desk.local>
+	<e6077e77-1fce-4316-8704-06fb04a84071@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,65 +76,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: A13E820025
-X-Stat-Signature: tbnswgaqyeu5oaranqgab3n9fp54ck8x
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+wfrVGg3UrlcO1MF1hxxBusd9elSRLBcM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=jtgWlcO6gHTYTriwnFEkMFnOdwe8zuDpbeHKHWSLliY=; b=Flhjmwh1WNL7mp/dpOWo22QVkLd5l387t7Pjd8jgwB2R/Ho4hddTYkJC84N/gssv20gwhKLR595mibf9GNgxwjk7Qk+jr0viC8CzedfDVJhLozekSBekYTYD2W9DXdtOSI5WTpQjCVoZCJCXBrwOFNOstnVtLNJ/XZYffAwsUp8=
-X-HE-Tag: 1796692524-353732
-X-HE-Meta: U2FsdGVkX19HBpSp1tGrcpip3U/tG7QzRiskHiHxPrqEOWatRlVctsuHWrr2Z6XgmALsmLonZbLSYfVvfdKdeaXs1YJK/sJ/2eYGIcqaWHF1pM9xJqCBoncYan/93Y2pLbTRWl9xx3aoET+8/mPgd1QDYIxrHox2GPPaIu//g3rHU6IcnoSj78s5BmoW60peyosjOaPMD6wUU1L9ElGl/9wbRvkkCIyl6nJVtdFd6y4E9GsB8+Jqtu6U1CKlYv6ZMsSgfvBxx4a00102Xcy40lm2vTGyOd6hZh8PxtJsAJQFkWPI8NegY7vBLgd/0ICMcv39B4F6ReueN7NWl0dKDdNU7AboDuoA
 
-On Tue, 08 Dec 2026 09:52:02 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On Mon, 7 Dec 2026 14:29:12 +0200
+Matti Vaittinen <mazziesaccount@gmail.com> wrote:
 
-> Hi Song,
-> 
-> On Mon, 7 Dec 2026 14:56:45 -0800
-> Song Liu <song@kernel.org> wrote:
-> 
-> > > You shouldn't need to look at the kernel/trace directory, as that's
-> > > something that shouldn't be bothered with it.  
+> On 07/12/2026 14:07, Andy Shevchenko wrote:
+> > On Mon, Dec 07, 2026 at 01:48:08PM +0200, Matti Vaittinen wrote:  
+> >> On 07/12/2026 13:14, Andy Shevchenko wrote:  
+> >>> On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:  
 > > 
-> > To confirm, we mostly need to look at ftrace.h and trace functions in
-> > arch/*. Is this correct?  
-> 
-> Not only ftrace.h and arch/* trace functions: we also need to cover the
-> inline helpers in non-tracing headers that are called from notrace code
-> or before ftrace's recursion protection is acquired.
-> 
-> For example:
-> - tracing_gen_ctx() / tracing_gen_ctx_flags() (used before
->   preempt_disable_notrace() and recursion checks) call
->   arch_local_save_flags() and arch_irqs_disabled_flags() in
->   arch/*/include/asm/irqflags.h.
-> - trace_test_and_set_recursion() uses current / current_thread_info()
->   before setting current->trace_recursion.
-> - is_kernel_text() (called via core_kernel_text() in MIPS
->   prepare_ftrace_return()) calls in_gate_area_no_mm().
-
-Probably best to convert them all to __always_inline as they are
-usually done in very hot paths anyway and this would be a performance
-improvement.
-
-> 
-> > > Well, notrace shouldn't need to be part of __always_inline as an inlined
-> > > function is never traced ;-)  
+> > ...
+> >   
+> >>>>    config BD79703
+> >>>> -	tristate "ROHM Semiconductor BD79703 DAC driver"
+> >>>> +	tristate "ROHM Semiconductor BD797xx DAC driver"  
+> >>>
+> >>> This...
+> >>>  
+> >>>> - * BD79703 ROHM Digital to Analog converter
+> >>>> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.  
+> >>>
+> >>> ...this...
+> >>>  
+> >>>> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
+> >>>> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");  
+> >>>
+> >>> ...and this have three (!) different texts. Please, unify to have
+> >>> the same or very similar one.  
+> >>
+> >> I suppose I can do this, although my personal opinion is that this is again
+> >> a _very_ silly requirement. I am wondering what artificial problem this
+> >> solves...  
 > > 
-> > It appears to me that __always_inline doesn't guarantee there is no
-> > out-of-line version of the function. There are multiple reasons for this:
-> > 1. An __always_inline function can be called via a function pointer, for
-> >    example, tcp6_gro_receive.
-> > 2. An __always_inline function defined in .c file can be called from another
-> >    file, for example, current_obj_cgroup.
-> > 
-> > Therefore, I think we still need notrace in __always_inline. 22/22 of v2 here
-> > actually includes this change. WDYT?  
+> > It solves these:
+> > - whenever we change one text, we may see that there is another that most
+> > likely needs an update
+> > - grep on the tristate makes it easier to find the driver without parsing
+> > Makefile
+> > - the same information in the `modinfo` makes user easily to see if the
+> > module at the config is the same that is mentioned in the module description.  
 > 
-> Agreed. If that happens, keeping notrace on __always_inline preserves the
-> existing guarantee that those helpers stay untraced.
+> Thanks for the explanation. I don't think I agree with the first bullet 
+> though.
+> 
+> For the second one, I think it is valid to some extent. I am not at all 
+> worried that people seeing:
+> 
+> tristate "ROHM Semiconductor BD797xx DAC driver"
 
-Sure, I have no qualms with adding notrace to __always_inline. Most of
-the time it's a nop anyway.
+FWIW  I really don't like wild cards. They'd be fine if device manufacturers
+didn't love to name new devices in the middle of what felt like a reasonably
+well defined range.
 
--- Steve
+Strong preference for a real part number and then weasel words like
+'and similar'.
+
+> 
+> and
+> 
+> Driver for the ROHM BD79703 and similar Digital to Analog converters.
+> 
+> or
+> 
+> Driver for ROHM BD79703 DAC et al.
+
+
