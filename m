@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738063;
-	b=ERgKp8FbnhlXTNoEpW7HAGbunRH+4HaOqg7Hor5agoZu9Osy5GT0LgnudwHXgVNsQnlG
-	 70lunQq95mYXaODGESwX64XySUmLcbfe0iwYvTwBnADzfuezWqRlrzsZ4fmtwnbEnE32h
-	 kc3YQxi1ZnnXKoc6pjU2i2lyfNsI8XOYlLcD297i+WZNOXDhgsUbYM/W7RYcI5GIaMTpO
-	 +aRzGBwEGC7GX5EUwdQiUDMQOaeCqyx9t/VJX1bnrZJbUVDz4oDG+hzyE0k6jpueOJtTe
-	 73vKbI7xG1eOEiqfP0MP4gzYMv7a0//Bhx2nNQ99as4AiP/M7MDJZQ7EtlkxbHMgNIQ==
+	t=1796738097;
+	b=Qq+XbbdpdJc55cuqGvWN/sgoZGqRVQlMKLiGnucHO3o44laSl+dViY2TU/Xjgz+0KhYk
+	 zsuM24m83unA4EM8l6Pev7P62fN4RMKP5m3y/CJdkoAQ7vqo46+WmHKUvVO3UzQiJR1Te
+	 b3oRbttjTyMWbXqbtl9U46gd7SIVCz84vfCVtlo805Fhe1cYjTJBWWoJNW0ICWiS3pbU+
+	 emFZ54fUD+0ulU1KQx/9y1Uxu8NoBcgfloJJQ2q38XjsI4Ss1h5RS3Z/lTV1t5L2szMMM
+	 vf8B6jiWgXEg4Hta07vItLGg3yHGYyiF8eViSbOPf6aM5hMnyGQUswJUiPJzYFbpaKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738063;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vY0qbRRgKf5FOgJKdTfld5E+cOmeVkO1AVYObLjMrLY=;
-	b=mg5h4NsnK4pHD6GSL4Qaauadky2tbwCub30kuwV8YepkhybyjuzvupQ1raV+IpH9spM4
-	 1tbJBArtcier9T0jaBezd66tgArOLIa6AETuLBCGLE7XF2SA9IPvSnC3LCcat5Jt5v1P9
-	 hv7X4D3KRfYeKdYvYZekGhwdp4CmL9bOlOg7SDNIZHDuRNIaUkwuFR28gfThqYvY+882m
-	 Euc3gM/SYgoz3yantsy8zeLAo+QhG4IQzCYDC0zYYF/Y+mlPcqkYwdPgybgcEUH+wTD5J
-	 zcbyiF7zeCZdWjrFQc4HGkDvw6q1+iq5foi7NcW0IuU5pNeBm6ssniQh9IzQhQSyVNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738097;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=h8j5EpTcGM+mOIiaoc65jxf1rS/GRZTJzSO5qdn7sKo=;
+	b=ZKI9Eu40ZGrsUXc2o792lJTiuQeJ+RuItyM64VbtOdYQPkwjhpHn3WIhu5HuFD/UEpfJ
+	 IZh0Da+U5FW+rjxHMZqo9xr/zvvAOvbS0WDKnjaJ1PYh2BaRqvqaPOhKY9y8MvOOxwHrF
+	 9/mwBcBwc9K7ivzgPXbmuMflxA4SbxRGnK2yHrJ91vp+4CUa6HBSlJ+mkH2FYFVVxZpaO
+	 6xEUTm4D01V4Y6djwmToKtRJCMhw3m9d4NlP8KVKTEBT8Ghs333uAWZ3BOe305MCE48xt
+	 j9wQj5k3H+RgDF8q5c9d6rg1flC9gtdqIgt6+RkIRHoHyN977rg9+xY9rBlocbVMViQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oj3auSje;
-	arc=none smtp.remote-ip=95.215.58.229
-Received: from mta1.migadu.com (out-229.mta1.migadu.com [95.215.58.229])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeeZqXGN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5001C606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5001C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4071606A32D;
+	Tue,  8 Dec 2026 13:54:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oj3auSje
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xsNAoFg6l3Pc5GuUz81hPZLDhQScghTVCze4Hy4Zoes=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796738060; v=1; x=1797342860;
- b=oj3auSjeRqc4RcpP0bTCrXGaMDWuMhk0WIXb3Zf2ww/yq+hRWwls5TmF+aRvnKxuva2VNw/u
- 2Fs7VgBUB9iCbK2T2p0rZgzj+U40SU1Bs0aRt1kEH13LbTvGRRg6RyCPO4DCrG4Jfifv7X14Pe3
- Lw0bZ7cUhMbnezJ4p+6tO0ag=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 881f54fa9cf711a0;
-	Tue, 08 Dec 2026 13:54:19 +0000
-X-Mizu-Trace-ID: 881f54fa9cf711a0
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8b5fedbe-1c38-45ed-acc4-255b5c7f68ca@linux.dev>
-Date: Tue, 8 Dec 2026 13:54:15 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeeZqXGN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67E591F00936;
+	Tue,  8 Dec 2026 13:54:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738097;
+	bh=h8j5EpTcGM+mOIiaoc65jxf1rS/GRZTJzSO5qdn7sKo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LeeZqXGN37SCrnIRONn8Fnfw873efmkuUmDn1TDqL2O++gzX1B7ecCB2tAx1mgW9r
+	 SAJJiWWqyXbNWf3X6aklD0HehA30Quv47o0hvPOi58SkwtF2eoWvccC7J10bYHjTVJ
+	 BQjLcOKahsjg9kKQlrSqGpyNkj5lXHnJDoU46E1g7ApceW5eFY4gzEnRd7gpcDdFhY
+	 M1XUdFn5uyAoQP8Gcz0hq2IWRDBhyoKpmqbO5h+KXSFdYt+3Z1S7WkeAwEirpbIasM
+	 U8xPhQZnDpkxdh6J4wl+wk5lbz7Z4lNMn/hIvl/5k/5xjgNkAxN8+gpjUHYZfWqj9f
+	 qvTjQ7XfYPAUA==
+Date: Tue, 8 Dec 2026 07:54:55 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jacky Chou <jacky_chou@aspeedtech.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Po-Yu Chuang <ratbert@faraday-tech.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH RESEND net-next v7 1/7] dt-bindings: net: ftgmac100: Make
+ Aspeed compatibles standalone
+Message-ID: <20261208135455.GA3751271-robh@kernel.org>
+References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
+ <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,106 +67,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org,
- kasong@tencent.com, shikemeng@huaweicloud.com, baoquan.he@linux.dev,
- baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org,
- yosry@kernel.org, chengming.zhou@linux.dev, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261207210723.703678-1-usama.arif@linux.dev>
- <CAKEwX=MWn_tE+mCkedWfr6wcaiT97supip5PV_YKsZ7GzvH4sA@mail.gmail.com>
- <CAKEwX=P+TKOw8nm2BY7zR-uEfa3AWkUNmg8EpjDk_Uper=_5UQ@mail.gmail.com>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <CAKEwX=P+TKOw8nm2BY7zR-uEfa3AWkUNmg8EpjDk_Uper=_5UQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
 
-
-
-On 08/12/2026 02:13, Nhat Pham wrote:
-> On Tue, Dec 8, 2026 at 5:04 PM Nhat Pham <nphamcs@gmail.com> wrote:
->>
->> On Tue, Dec 8, 2026 at 4:07 AM Usama Arif <usama.arif@linux.dev> wrote:
->>>
->>> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
->>> synchronous devices") made the allocator take free clusters before
->>> nonfull ones on non-synchronous devices, so that the slots of a reclaim
->>> batch are contiguous and their writes can be merged.
->>>
->>> With zswap, swapout normally doesn't write to the device, so there is
->>> nothing to merge. But slots still pin metadata: a cluster keeps its
->>> swap and memcg tables until all 512 of its slots are free, and the
->>> zswap xarray needs a node for every 64-slot range with an entry.
->>> Preferring free clusters spreads long-lived entries across the device,
->>> so the metadata grows with the device size rather than with the amount
->>> of swapped memory.
->>>
->>> On a Meta production host with a 256G swapfile behind zswap, replaying
->>> two hours of swap slot allocations and frees with free-first populates
->>> more than twice as many clusters as nonfull-first, ~180M of extra
->>> metadata, and it is still taking fresh clusters at the end. Left
->>> running, it would populate the whole swapfile, for 640M of swap tables
->>> alone.
->>>
->>> Let's treat zswap like a synchronous device and fill nonfull clusters
->>> first when it is enabled. Discard devices keep spreading their writes.
->>> The cost is that pages zswap still sends to the device, on a rejected
->>> store or on writeback, may merge less well.
->>
->> Guess who predicted we would need this? ;)
->>
->> https://lore.kernel.org/all/CAKEwX=ML2oK4+8aaz89GFNgq=AwmEdXusG_EtkDNY8cbLbGtAw@mail.gmail.com/
->>
->>>
->>> In a VM with a 768M swapfile and a mix of short- and long-lived swap
->>> entries, free-first ends up with all 384 clusters populated; with this
->>> patch, 129 are, against the 122 needed.
->>>
->>> zswap_is_enabled() can change at runtime, so evaluate the policy once
->>> per allocation attempt. Otherwise, a toggle between the two checks in
->>> cluster_alloc_swap_entry() could skip the free list entirely.
->>> ---
->>>  mm/swapfile.c | 21 +++++++++++++++------
->>>  1 file changed, 15 insertions(+), 6 deletions(-)
->>
->> Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+On Tue, Dec 08, 2026 at 09:57:44AM +0800, Jacky Chou wrote:
+> The aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac
+> compatibles are currently only valid when paired with the generic
+> "faraday,ftgmac100" fallback: if a node ever bound through the
+> generic entry alone, ftgmac100_probe() would set
+> rxdes0_edorr_mask/txdes0_edotr_mask to BIT(15) instead of the Aspeed
+> BIT(30), skip Aspeed clock setup, and leave the DMA mask too narrow.
 > 
-> Aaaactuallly, on second thought.
+> Make each of them a standalone compatible instead, so none of the
+> Aspeed compatibles require the generic fallback alongside them.
 > 
-> Say we have a system where some tenants use disk swap and some tenants
-> use zswap, relying on cgroup control to select the backend (so
-> zswap_is_enabled() == true).
+> Now that the Aspeed compatibles no longer need the generic fallback,
+> also constrain the clocks and clock-names properties per compatible
+> instead of leaving them generically optional: aspeed,ast2400-mac takes
+> exactly one clock, aspeed,ast2500-mac and aspeed,ast2600-mac take one
+> or two, and the plain faraday,ftgmac100 compatible takes none. Require
+> clock-names whenever two clocks are listed.
 > 
-> Would we disable Alex's optimization for the disk swap tenants? Do we want that?
-
-
-They would lose it, yes. I looked at a per-cgroup check, but I don't
-think it buys the disk tenants much.
-
-The policy only matters when a CPU picks its next cluster, and that
-cluster is then shared by every cgroup reclaiming on that CPU. With
-both kinds of tenants active, a disk tenant's batch still lands in
-whatever cluster the last zswap tenant picked, holes and all, and the
-zswap tenants' long-lived entries still strand the free clusters the
-disk tenants took. A folio-based check makes the outcome depend on who
-happened to need the next cluster, and adds a memcg hierarchy walk to
-the allocator for that which I have seen to be costly in other places.
-
-The disk tenants also don't end up worse off than before: from
-9a42aed48421 until Alex's fix, every device without discard was
-nonfull-first, so on these systems this keeps what 6.18-7.3 did.
-
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
+> ---
+> ftgmac100_of_match[] has had dedicated entries for AST2400, AST2500,
+> and AST2600 since commit 03a2aba50b2c ("net: ftgmac100: List all
+> compatibles"), so there is no known kernel + devicetree combination
+> where a node has actually bound through the generic entry and gotten
+> the wrong EDORR bit. This part is a binding correctness fix, not a fix
+> for an observed failure.
 > 
-> I wonder if it's worth it to do a per-cgroup check here? We already
-> passed the folio to cluster_alloc_swap_entry(), so we might be able to
-> do some best-effort check here?
-> 
-> (This is indeed getting really annoying to fix without vswap lol).
+> Note that arch/arm/boot/dts/aspeed/aspeed-g4.dtsi, aspeed-g5.dtsi, and
+> aspeed-g6.dtsi still declare their MAC nodes with the two-string
+> "aspeed,astXXXX-mac", "faraday,ftgmac100" compatible, so this will make
+> dtbs_check warn against those files until the redundant fallback
+> compatible is dropped there as well. That .dtsi change will be sent as
+> a separate series through the Aspeed/arm-soc tree, since dt-bindings
+> changes don't go through that tree.
 
-The mixed case is what vswap fixes properly, since zswap entries would
-no longer take physical slots at all. It is the proper fix for this
-problem and I feel something we really need for swap overall.
+For something like this, this binding change *should* go with the .dts 
+changes. But since it is arm32 and there's still a gazillon warnings, it 
+doesn't matter. Just make sure both land the same cycle.
 
+Rob
