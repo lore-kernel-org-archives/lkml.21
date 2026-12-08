@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741392;
-	b=mmY/4ZVXosp4XBLpzJZpjrrOvrtwOFEUidiygSOXsB1adp9oAEGoNGm91g/1kS7hLDts
-	 QasV5Uuf6Dou8bSboUhhCzd4a2yaURstVyieo/HLLWp4UXnrq1cy7ph5Fh8u83sfEmIR2
-	 g0y0Vj+E4xAUGtCmIqtv8szyY/vVtLqI+EQdKVMm0lbkNlkHuFarTo2wdrnE2C3HpjA00
-	 oxXYEDBjMLdJ+5uOgw9FHdu/KesPmRZOIGKyuI7L4o1kRw7/fVsXimJ+3AVcCcfHp7Nin
-	 gYVPkiPCRwFrJ7+dqbFIwzWFBZdgelxtp5Le4hGfO9aHMSXd717v4oytDWt9fzCpR2g==
+	t=1796741401;
+	b=HP9C32M5vh/X6dJSdy3UggMUqz+13x45Km1Klt07S47BJ1D/+EwodpL1RmRC07VbvDBx
+	 Jsie6O1ngUkWHekgN0nP/5CoCd98QKf0iWclV1sYImXtOiITGH515LeUsYfNFiKcoBEfP
+	 0qS6SBlHdm6o8UzAlqTgGjxuMXQZaiaz3fIdccFZF+tY7VM939JDjcK8OlAvquMn7OEBc
+	 DT0DIQojO/FAN4b0K4eJAR7XNHZCanky98FE0ai7R9Y8hDav87byiqC7sC8h9JvuETgJR
+	 VzWuVnrZJhU63dkcrElj5eDc2YhSD1ZnEJfFPuBpRgbIC6UtqqWsYiTE6X0LK90vcOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741392;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uKO3gyWJMxfk3gRABPSoqSP5r8T+aL8kssSYbBr0SvA=;
-	b=43OdITFRzv4PJIr4eRo5psOo7Ic4wAeBt941cqaa6lCEgK6Z8iJeytaT2XNSYHn2cKAk
-	 bh1CE9sV8jpJryCTdPtxjWgIl3Sv8ZI4Yw3S8W15yoCIc2q6uWRbIiyIYzGh4vvLmgey0
-	 4yj3xnw3Xt3VzSXKDgeot4ywYUHhuHumEC8gllf6KWPtQ1Qb1PFTPLSIF1HkG6xeRtIuK
-	 nWIS4nJQTyfqC8tYRSJ6KXOTwxc9D9vC4u6cIDoXsRjYyzYpIZCjmDqJdSact5rbIHml1
-	 LtYpBvnrv9J6mMLSQZzMgign1kqhAYwxqIR8rrIloxGDLVJV35u9d7xPNXj1TBjv5mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741401;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=8KBK9KGOUL1z3yrA9xcJUWhEyhDCkYrjiaE5w2t5ou0=;
+	b=vVJy/80du7J5RsNM517V6iILBIEedj7tEeqho0uie1SbhAozogGo6iDLagfOxIyGKb1a
+	 /EGnXc2Lig59Qg/LmsDoHWBw+JJhsODE6IUmjtUIukyKJ3f9K8hcLrPLnW5BdDUneQt9w
+	 IBAr9Nuuxm+IbgHREXl6SK61ZsVBDoOs751d+Ncp4qWWoxUziIzL/7wbMgSBOorPJrc+U
+	 AmSgBi9A82oVomlGof/9imuOU7+DZeOiWhTJjUyoBFqruK9mC+TFChBlNpzFcF5swmzLd
+	 3VDps9tTbOlZTy8qi2Oto5eUKy1geG02yt5hZkxWOs6kNIzsPlGw6dGnnVCHHT9xjbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyoYHbP9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A09606A33E;
-	Tue,  8 Dec 2026 14:49:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyoYHbP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D871F00A1D;
-	Tue,  8 Dec 2026 14:49:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741391;
-	bh=uKO3gyWJMxfk3gRABPSoqSP5r8T+aL8kssSYbBr0SvA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GyoYHbP9KloMnesIaz4NQUvIuTlZFDckM9/xAkYs0URuBEwq74dbPTf9qshlWxHLC
-	 Tl2UV/GO2AwvE6EDKJdY/+JICF17X2gQ/fEGDsfFo3sYdBazeeKHYevamlcZqaZK3w
-	 mUs+/Z80L+2uS8G8IA4wdhn4qsFWd6sigUVN3qsvwelua6w/bY13tj5yN/sz1Ie5Yt
-	 PXBRfwKVSBleaW+8c8AJq+U7eDMV/vclXwTLRVSkCxDnnUwvqWK0hwYqIHQbo7sOHS
-	 a78D9k439/CtC6N3D9+jS1fe73/kVhEUwF+4oFB/ErXwNn88gD9N3en5smEOA9LyAs
-	 pdj3Jc9w5AHxw==
-From: Sasha Levin <sashal@kernel.org>
-To: Greg KH <greg@kroah.com>
-Cc: Mark Brown <broonie@kernel.org>,
-	ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: linux-next: build failure after merge of the tty tree
-Date: Tue,  8 Dec 2026 09:49:49 -0500
-Message-ID: <20261208144949.2562130-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120839-debunk-ducktail-ce82@gregkh>
-References: <axbnubwZEwq3UnyG@sirena.org.uk> <20261207205946.962696-1-sashal@kernel.org> <2026120839-debunk-ducktail-ce82@gregkh>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8274606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:50:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8274606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862a543c4bcso5502967a34.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:50:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796741400; x=1797346200;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8KBK9KGOUL1z3yrA9xcJUWhEyhDCkYrjiaE5w2t5ou0=;
+        b=M+0q1D/EBll/G253BUc+urCwPeeD0tR6ITgJgY2KEE2L53WeJZEMUr06ofc/8gKKUX
+         e50YWwj6Nr3o1jEeruNS0fdPENfPDJ4MyeSG4VH2WUSENwdhLAu+GgrasWLlf4nAKEFn
+         fVzPAg4GpY9gDtCv0NLgr0r9G/fnn42fjFfpbP9B/0RCiAy4/7F8LNorRq/BeXhETKr6
+         AOKr/wXGaGcXQGjG5F/i1jkDUJmkyaaQsl27aQRu+6bK5KrVQuZLHjFizxg7Sysp2Qmr
+         s/2HbFHCM4t/bj1UjYs96frTgZ+rnxPEiP5TI4vVbkGoYVimhoUdNJib+l3Ol5nafrpe
+         Ochg==
+X-Forwarded-Encrypted: i=1; AL+hErFg3zv18OW2DZDaGf5YcZl3U7FkagGDGAVWejFE2HdEYfSmaxWiTORtnav7vC/wRALz2vOUkNX+gBnz5B0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG6n/RNYMED+zZoZOAlV4UXQPQld9EOxGcWJmaHm8bP4ebih9c
+	33wlF4mQWCOZ8w0YfJ5WY5MBrrAhdh7baDByb283vUtEekWWR2JDe39xBaDyCLXs4zqdCRD6lz7
+	D5VgS02ZTe+Z/VvAIeYxeKqvZN9p1OI55O3mw4iTLLD9L20Hn63UI66vd54Q=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,22 +58,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:1921:b0:523:dee6:7ae0 with SMTP id
+ 5614622812f47-57f208a4ce1mr14223258b6e.58.1796741399915; Tue, 08 Dec 2026
+ 06:49:59 -0800 (PST)
+Date: Tue, 08 Dec 2026 06:49:59 -0800
+In-Reply-To: <20261208144944.4015775-1-listout@listout.xyz>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b181917.f374d554.853e3.0013.GAE@google.com>
+Subject: Re: [PATCH] DEBUG: blk-mq: check freeze lockdep snapshot at unfreeze
+From: syzbot <syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com>
+To: listout@listout.xyz
+Cc: bdas@suse.de, linux-block@vger.kernel.org, listout@listout.xyz, 
+	syzkaller-bugs@googlegroups.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
-> So I shoudl apply this to the tty tree, right?  Let me go do that,
-> thanks!
+> From: Brahmajit Das <bdas@suse.de>
+>
+> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git 822ba3a89c78
 
-Sorry, I should have said: it won't apply to tty, Uwe is right. The
-list of device-id includes in scripts/mod only exists in the kbuild
-tree. tty still has the mod_devicetable.h catch-all there and builds
-fine by itself.
+Patch testing via #syz test is temporarily disabled.
+See https://github.com/google/syzkaller/issues/8122 for details.
 
-It's only needed once the two trees meet, so it has to be a fixup in
-Mark's merge, and a note to Linus in whichever of the two pull requests
-goes in second.
-
--- 
-Thanks,
-Sasha
+>
+> Not for merging. Debug patch for syzbot 0c1cc7a4dd90af186bc8.
+>
+> Check whether q->mq_freeze_queue_dying / q->mq_freeze_disk_dead change
+> between the last owner unfreeze (under mq_freeze_lock) and the lockless
+> read in blk_unfreeze_release_lock(), e.g. because a concurrent
+> blk_mark_disk_dead() started a new freeze at depth 0 and overwrote the
+> snapshot.
+>
+> Prepared with AI assistance (Claude). Build-tested only (block/blk-mq.o,
+> x86_64 defconfig + PROVE_LOCKING); not run.
+> ---
+>  block/blk-mq.c | 41 ++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 40 insertions(+), 1 deletion(-)
+>
+> diff --git a/block/blk-mq.c b/block/blk-mq.c
+> index 54ccfc43c27c..01a7704ac328 100644
+> --- a/block/blk-mq.c
+> +++ b/block/blk-mq.c
+> @@ -208,6 +208,32 @@ void blk_mq_freeze_queue_nomemsave(struct request_queue *q)
+>  }
+>  EXPORT_SYMBOL_GPL(blk_mq_freeze_queue_nomemsave);
+>  
+> +/* DEBUG syzbot 0c1cc7a4dd90af186bc8: snapshot as seen under mq_freeze_lock */
+> +static bool __blk_mq_unfreeze_queue_dbg(struct request_queue *q,
+> +					bool force_atomic, bool *disk_dead,
+> +					bool *queue_dying)
+> +{
+> +	bool unfreeze;
+> +
+> +	mutex_lock(&q->mq_freeze_lock);
+> +	if (force_atomic)
+> +		q->q_usage_counter.data->force_atomic = true;
+> +	q->mq_freeze_depth--;
+> +	WARN_ON_ONCE(q->mq_freeze_depth < 0);
+> +	if (!q->mq_freeze_depth) {
+> +		percpu_ref_resurrect(&q->q_usage_counter);
+> +		wake_up_all(&q->mq_freeze_wq);
+> +	}
+> +	unfreeze = blk_unfreeze_check_owner(q);
+> +#ifdef CONFIG_LOCKDEP
+> +	*disk_dead = q->mq_freeze_disk_dead;
+> +	*queue_dying = q->mq_freeze_queue_dying;
+> +#endif
+> +	mutex_unlock(&q->mq_freeze_lock);
+> +
+> +	return unfreeze;
+> +}
+> +
+>  bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
+>  {
+>  	bool unfreeze;
+> @@ -229,8 +255,21 @@ bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
+>  
+>  void blk_mq_unfreeze_queue_nomemrestore(struct request_queue *q)
+>  {
+> -	if (__blk_mq_unfreeze_queue(q, false))
+> +	bool disk_dead = false, queue_dying = false;
+> +
+> +	if (__blk_mq_unfreeze_queue_dbg(q, false, &disk_dead, &queue_dying)) {
+> +#ifdef CONFIG_LOCKDEP
+> +		WARN(disk_dead != q->mq_freeze_disk_dead ||
+> +		     queue_dying != q->mq_freeze_queue_dying,
+> +		     "freeze snapshot changed before lockdep release: disk_dead %d->%d queue_dying %d->%d owner %s/%d depth %d\n",
+> +		     disk_dead, q->mq_freeze_disk_dead,
+> +		     queue_dying, q->mq_freeze_queue_dying,
+> +		     q->mq_freeze_owner ? q->mq_freeze_owner->comm : "(none)",
+> +		     q->mq_freeze_owner ? task_pid_nr(q->mq_freeze_owner) : -1,
+> +		     q->mq_freeze_depth);
+> +#endif
+>  		blk_unfreeze_release_lock(q);
+> +	}
+>  }
+>  EXPORT_SYMBOL_GPL(blk_mq_unfreeze_queue_nomemrestore);
+>  
+> -- 
+> 2.56.1
+>
