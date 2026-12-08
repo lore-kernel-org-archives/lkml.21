@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744422;
-	b=NkBPXKaMIw24YNbzOxjx9+Ed30fHRxSPpw8rBljaCZtxjB0NQkl/DKuOtaXDmD0bfvmF
-	 Uxlv2enEO6t82f3kqbC4B+KPJG/jY8ZrtbDWF9Lb2vewcH7EijeW0eWTg9YljJKv0JyiE
-	 vtVlC7wVvM52x/Myj+dSyr35JrGH2LnELdc6uZyY3FAOl5uYdLtCgJ+u4cvLBtZ5YBHe2
-	 leMjvvOP2YTyYmcvL4WJ7wgmoNR/KBghxzeT/vZOo9gyJR2XYYQzqmvsiyp6cZ01PDvWW
-	 yvYsBTbn0q/LyanCYrgyNINtlfRCR3eff/ECPeWfFfTRsvdRDFX3pjS6p64tgCZZojg==
+	t=1796744454;
+	b=sL/Pyqusx5+8KHp9TyAvUUhzEEpoAzsNHa9p0Fw8nZef0upUEdaFVta4oK4tWkBqyKWU
+	 tTmRd3RrP23ChooNsd2Xp1CFJYG17d8YQ9SEiwf0yM/UHIGVMZcxab3M6gDIu3vGJSXRN
+	 nrx0KNHG41nXjiFmwifr7+vJLKs9TLZW0PL/zwJUmjPtcx+gj/bKal1wX26LxQariUeyv
+	 uJtWt329a2X/0loWN96Djx2qLQeVtK+2bkvBGKheGdsqdisbkUJTnGAVyirlrwHXIDPJc
+	 obHkPjgL/aYrzv5LJ8a8ApBIOvs0EaWf97EKHdHduWeE5/SY44U8BEcg+1tGIsPCPTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744422;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=beswsmnURKoxQs3tSCBrmLU/EU9j+HgTRfI6AuqBWOQ=;
-	b=gXvDL3RRceiEQ3CR8LLaaQKk+X3n7C+N+pFUWouDXs4k/NotOPKxAnI2n4I5ekVnsugg
-	 DsjeThS0lFJnUJKZAnlR/RL7NtB0G/EDTmERAa1apwesIiu1Y3Ib1mDAbxM+mqtcsb4iT
-	 wWKX/TT6Aw7+IjbsIeMc0wkFba+rg5EV0g+LIPEzk/XBmCEVd3pugof+mtr9JzozrK34c
-	 003r0KAlQAJW1HoWMAI9w/uIjnEwJw7IqtKU6Q66WNh+nkqm1rnSwG4Q68s8C/t0qBF+m
-	 K3h+TqCkvCi/OC9o4N+LRaDOqJ85eB/T6tih2EP/t6mkvHasM8okyq+43QZ0u2VwjSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744454;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=lxVjQ4hO1Z66wWkhV5B72I0KUmu3QkORKdckVUsqeH4=;
+	b=y55Sgey21wCjXAE1+cwhBAAnV/cXECbC8arinFXlq/o+EOIcwBVyirjchGSlTS9WsAEW
+	 e19iNUrM76o7PABTXVmWcqal7RW8bzDC41ivcs8jLzP1WBWi7AdAl0guOpbBrltAwNbJG
+	 7io9V0kzDl4za59xRSKDDxxJpeEd0p924HLREZz4XqB4rnlYxfzB3YvyRkzF00NmFc2eq
+	 A9/aCYc2TgwJpKJfe9jl0HrdZ9+k94Wi6uzqxGcIazUA4jcloCaTyfVqdNzcdNznkqmJj
+	 B8X58VBJmnKH/wzl9D5yDW0mtwtnVz8RltoO5OiGUw0VovBkqEBp6q5CeIbAOkG9/sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HIPuxaH/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=G9Qv6gJk;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE94606A68C
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:40:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17DE606A33E
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:40:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B17DE606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIPuxaH/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81B361F00A07
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:40:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744422;
-	bh=beswsmnURKoxQs3tSCBrmLU/EU9j+HgTRfI6AuqBWOQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HIPuxaH/8NG29egO2Ood9ZxdJktbwLWnQaPcN4A4ngu+nTTQdMbruhSb8f3h0xs3+
-	 nibNEslVxbU5W+HUoFswjuiI8talWM9BmJyIfBb+A5yZKj30AHsXMuJxw5fXwNUsIX
-	 tHwHR3Cjq7YX9KlOayHQG+K1+4ctnzz16gSuQg7tRGnQZAVKB63RpytupqIyvWoX3b
-	 ISsQD/EF6Uz6M22ajW0OgOz3nJKTxRnXYhL86deYi9uz2eEvk8binEapTzHI50ngik
-	 7FZx23jvF+1FKEXiYyvxgY7n3mM9v7QU75SH9+UuWRzIKmkiTdYrLb7RJcGi8i2fpX
-	 VhCZqOBC1piQg==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5545be03b2so444856266b.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:40:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGufTmN3SIVwP4WFxALe8uenMGW+wWVl0dTFHGxiiNwifGHtU527zUO+b8VhwAbVQ32AX6dkvUgyV5nu38=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Tq7V6/9/p36B8r3W9NsYl3nBVKQttqsZgN5o7K3GRmlDrBQBF
-	bZ2HfvqCUxDgw9hm4UKdrDNr4WZJCyJ7btZ1YOmbW/VQ1+WHNyyYB9tlq7aLBbgFjodzsHbzbje
-	4qSWyibLMEK007cSm9hhXAupfKplb1w==
-X-Received: by 2002:a17:907:d24:b0:c52:7560:ba91 with SMTP id
- a640c23a62f3a-c527560beddmr903388266b.44.1796744421180; Tue, 08 Dec 2026
- 07:40:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=G9Qv6gJk
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id auaJxd9SxAR1iaxJFxclC3; Tue, 08 Dec 2026 15:40:53 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id axJExzK4mDPUgaxJExspZS; Tue, 08 Dec 2026 15:40:53 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b182505
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=BZLYBcVZHIhoVdXYYtAA:9 a=CjuIK1q_8ugA:10
+ a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=lxVjQ4hO1Z66wWkhV5B72I0KUmu3QkORKdckVUsqeH4=; b=G9Qv6gJk9OgRodguVJXwOvmdf1
+	wjOBVzL2ZWKTR2iQM9BpbM/aVNdZAyY1KkI5rZ/BBz9RKLu7RmzzUCrMedLOSkk5GEUPvvZLnPLik
+	GWjFy9Flf84Xk44xTP9L7BmCoeoEIdusAscbd84W1/EAUFhXJyMDItobQTqq5jinsDbiSGzGN1WvF
+	XjzYgUB1+Mgo71VHa0KZ1VkMqX9ZZmwzjJu6mcTJJNTJR730veCROEbhu8w6Cv+aIj9mPNAmfQ/mB
+	Am7ZBsumIEEPHIIA+CbJM2LgJVxtwp8gyXbdj+nyH9zMXOnLLFfHAmp8ddet3uuiAiOTD+TvQ7y+Y
+	zIi9udbw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54052 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xaxJE-000000002Ku-145f;
+	Tue, 08 Dec 2026 21:10:52 +0530
+Date: Tue, 8 Dec 2026 07:40:51 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Lee Jones <lee@kernel.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Alan Cox <alan@lxorguk.ukuu.org.uk>,
+	Cavium Inc <support@cavium.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] watchdog: octeon-wdt: Serialise countdown and IRQ
+ state with per-CPU raw spinlock
+Message-ID: <bd18e220-9d20-43a3-abf2-af049c310235@roeck-us.net>
+References: <20261208125014.4059679-1-lee@kernel.org>
+ <20261208125014.4059679-4-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,233 +90,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261105212412.591931-1-elder@riscstar.com> <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4> <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
- <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com> <axeNsj2UpTgSCjji@debian>
-In-Reply-To: <axeNsj2UpTgSCjji@debian>
-From: Rob Herring <robh@kernel.org>
-Date: Tue, 8 Dec 2026 09:40:09 -0600
-X-Gmail-Original-Message-ID: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
-X-Gm-Features: Aa3M54oR1gQ9F46zV3fpZUaeOLipU4Kmmjubp6h10VoHJtxg7YRKv9ohQsVhdW0
-Message-ID: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Alex Elder <elder@riscstar.com>, bhelgaas@google.com, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
-	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Andrea della Porta <andrea.porta@suse.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208125014.4059679-4-lee@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xaxJE-000000002Ku-145f
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:54052
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 26
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOPF0NaJIU8cckcz/xvmiIgjg8LEjfyUAhKLWGlQZ6E2wdnaPBNRcehIXIesSFvT9Ecn7c6rSNj/xHBWmHcJazLTRJXhFXG/8ljdHGuMWBgGLr/grh3A
+ ZsavoYEaVHJ5DfKUb2yC1uele2RqgDvUvE62wHW2Q2I7e1nxeLUgrjuc28GL1r62NIq/qTG/+f/mSOctTBHN3ifedTwyNM2WnbBqmsuWMKpW5guHvYi7Ap2e
 
-On Mon, Dec 7, 2026 at 11:04=E2=80=AFPM Manivannan Sadhasivam <mani@kernel.=
-org> wrote:
->
-> On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
-> > On Mon, Dec 7, 2026 at 2:57=E2=80=AFPM Alex Elder <elder@riscstar.com> =
-wrote:
-> > >
-> > > On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
-> > > > On 2026-11-05 15:24 -0600, Alex Elder wrote:
-> > > >> Move the bulk of what happens inside of_pci_prop_ranges() into
-> > > >> a helper function that builds up the value to be passed to
-> > > >> of_changeset_add_prop_u32_array().
-> > > >>
-> > > >> This helper will be used in the next commit to build the ranges
-> > > >> property for a statically-defined PCI endpoint devicetree node
-> > > >> when it has a "pci-ep-bus" sub-node.
-> > > >>
-> > > >> Tested-by: Andrea della Porta <andrea.porta@suse.com>
-> > > >> Signed-off-by: Alex Elder <elder@riscstar.com>
-> > > >> ---
-> > > >>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------=
-------
-> > > >>   1 file changed, 83 insertions(+), 43 deletions(-)
-> > > >>
-> > > >> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
-> > > >> index 702675672fbc5..b202f45b3660b 100644
-> > > >> --- a/drivers/pci/of_property.c
-> > > >> +++ b/drivers/pci/of_property.c
-> > > >> @@ -8,6 +8,10 @@
-> > > >>   #include <linux/of_irq.h>
-> > > >>   #include <linux/bitfield.h>
-> > > >>   #include <linux/bits.h>
-> > > >> +#include <linux/ioport.h>
-> > > >> +#include <linux/slab.h>
-> > > >> +#include <linux/wordpart.h>
-> > > >> +
-> > > >>   #include "pci.h"
-> > > >>
-> > > >>   #define OF_PCI_ADDRESS_CELLS               3
-> > > >> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_=
-dev *pdev,
-> > > >>                                             ARRAY_SIZE(bus_range))=
-;
-> > > >>   }
-> > > >>
-> > > >> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_cha=
-ngeset *ocs,
-> > > >> -                          struct device_node *np)
-> > > >> +/*
-> > > >> + * Build a "ranges" property value that defines the mapping betwe=
-en
-> > > >> + * child and parent PCI address space for each of the given PCI
-> > > >> + * device's resources.
-> > > >> + *
-> > > >> + * Returns a dynamically allocated array of u32 devicetree cells,=
- or
-> > > >> + * a null pointer if allocation fails.  The cell array is built a=
-s a
-> > > >> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in h=
-ost
-> > > >> + * byte order.  It is suitable for use as the value of a PCI devi=
-ce
-> > > >> + * node "ranges" property passed to of_changeset_add_prop_u32_arr=
-ay().
-> > > >> + * The total number of cells in the array is returned in *count.
-> > > >> + *
-> > > >> + * Caller is responsible for ensuring the returned pointer gets f=
-reed.
-> > > >> + */
-> > > >> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *c=
-ount)
-> > > >>   {
-> > > >> -    struct of_pci_range_entry *rp;
-> > > >> +    bool bridge_device =3D pci_is_bridge(pdev);
-> > > >> +    struct of_pci_range_entry *entries;
-> > > >> +    struct of_pci_range_entry *ep;
-> > > >> +    u32 resource_count =3D 0;
-> > > >>      struct resource *res;
-> > > >> -    int i, j, ret;
-> > > >>      u32 flags, num;
-> > > >> -    u64 val64;
-> > > >> +    u32 first;
-> > > >> +    u32 i;
-> > > >>
-> > > >> -    if (pci_is_bridge(pdev)) {
-> > > >> +    if (bridge_device) {
-> > > >> +            first =3D PCI_BRIDGE_RESOURCES;
-> > > >>              num =3D PCI_BRIDGE_RESOURCE_NUM;
-> > > >> -            res =3D &pdev->resource[PCI_BRIDGE_RESOURCES];
-> > > >>      } else {
-> > > >> +            first =3D PCI_STD_RESOURCES;
-> > > >>              num =3D PCI_STD_NUM_BARS;
-> > > >> -            res =3D &pdev->resource[PCI_STD_RESOURCES];
-> > > >>      }
-> > > >>
-> > > >> -    rp =3D kzalloc_objs(*rp, num);
-> > > >> -    if (!rp)
-> > > >> +    /* First count how many resources will get a range property *=
-/
-> > > >> +    res =3D pci_resource_n(pdev, first);
-> > > >> +    for (i =3D 0; i < num; i++, res++)
-> > > >> +            if (resource_size(res) && !of_pci_get_addr_flags(res,=
- &flags))
-> > > >> +                    resource_count++;
-> > > >> +
-> > > >> +    entries =3D kzalloc_objs(*entries, resource_count);
-> > > >> +    if (!entries)
-> > > >> +            return NULL;
-> > > >> +
-> > > >> +    ep =3D entries;
-> > > >> +    res =3D pci_resource_n(pdev, first);
-> > > >> +    for (i =3D 0; i < num; i++, res++) {
-> > > >> +            u64 size =3D resource_size(res);
-> > > >> +
-> > > >> +            if (!size || of_pci_get_addr_flags(res, &flags))
-> > > >> +                    continue;
-> > > >> +
-> > > >> +            /* Record the size in the range entry */
-> > > >> +            ep->size[0] =3D upper_32_bits(size);
-> > > >> +            ep->size[1] =3D lower_32_bits(size);
-> > > >> +
-> > > >> +            /* Record the parent bus address from the resource */
-> > > >> +            of_pci_set_address(pdev, ep->parent_addr,
-> > > >> +                               pci_bus_address(pdev, first + i),
-> > > >> +                               flags, false);
-> > > >> +
-> > > >> +            /*
-> > > >> +             * For a bridge device, the child address matches the
-> > > >> +             * parent address (including its flags cell).  For an
-> > > >> +             * endpoint device, the (flags) cell contains the BAR
-> > > >> +             * number, and the two address cells are zero.
-> > > >> +             */
-> > > >
-> > > > The encoding of the 'ranges' property for an Endpoint node is not p=
-roperly
-> > > > documented anywhere. Even in the pci-ep-bus.yaml binding, only the =
-constraints
-> > > > of the property is documented, but not the actual encoding. So the =
-driver is the
-> > > > only place where this property gets a proper definition, which is w=
-rong. This is
-> > > > present even before this series, but since this series touches the =
-same code and
-> > > > tries to extend it, it is the high time the property gets a proper
-> > > > documentation.
-> > >
-> > > I agree with you.  The 3-cell "BAR addresses" are clearly different
-> > > from 3-cell PCI addresses, and I think it might have been helpful
-> > > to have had that better documented before I began.
-> > >
-> > > So I will take a shot at documenting this address type (and
-> > > the use of a PCI function's BAR number in its first cell) in
-> > > "pci-ep-bus.yaml".
-> > >
-> > > Is there anywhere else you think it should go?  I haven't really
-> > > reviewed this code for a month or so, but if it seems like the
-> > > code is lacking a good description of the format I'll try to
-> > > improve that as well.
-> > >
-> > > > Please update the 'ranges' property definition in pci-ep-bus.yaml t=
-o properly
-> > > > define the encoding. Especially, how cell 0 should be defined and c=
-ells 1/2
-> > > > should be zero.
-> > >
-> > > I'm not sure the last two of three cells is required to be 0x0.
-> > > It makes sense to do that, but it seems to me *someone* might
-> > > have a reason to use a different BAR-relative offset.
-> > >
-> > > (Maybe I'm missing something though--please correct me if that's
-> > > wrong.)
-> >
-> > I suppose we could also have more than 1 region defined within 1 BAR.
-> > I would tend to define that it is 0s though and we can relax it if
-> > someone needs that.
-> >
-> > But wait! We do document that the cells are 0 already:
-> >
-> >   ranges:
-> >     minItems: 1
-> >     maxItems: 6
-> >     items:
-> >       maxItems: 8
-> >       additionalItems: true
-> >       items:
-> >         - maximum: 5  # The BAR number
-> >         - const: 0
-> >         - const: 0
-> >
-> > The schema defines the encoding constraints which is better than any
-> > freeform text. So what is the ask here?
-> >
->
-> Maybe it is just me. Before reviewing this series, I went through the PCI=
- Bus
-> Binding spec and found the comprehensive documentation for the 'ranges'
-> property for bridges and then I looked into the pci-ep-bus.yaml and saw o=
-nly
-> constraints. So I went with the assumption that each property should have=
- the
-> freeform wording documentation apart from the constraints for human
-> interpretation.
->
-> But if you feel it is not necessary, then my above comment can be ignored=
-.
+On Tue, Dec 08, 2026 at 12:49:57PM +0000, Lee Jones wrote:
+> octeon_wdt_poke_irq() runs in hardirq context (IRQF_NO_THREAD) and
+> updates per_cpu_countdown[], disables the watchdog IRQ, and clears
+> irq_enabled_cpus without locking.  Concurrently, octeon_wdt_ping()
+> writes per_cpu_countdown[] and tests irq_enabled_cpus in process
+> context.  This allows octeon_wdt_ping() to miss the cleared bit and
+> leave the watchdog IRQ permanently disabled, or lose a countdown reset.
+> 
+> Protect per-CPU countdown and IRQ-enable state with a per-CPU
+> raw_spinlock_t across the IRQ handler, ping, and CPU hotplug callbacks
+> so hardirq handlers on different CPUs never contend with one another,
+> use READ_ONCE()/WRITE_ONCE() for do_countdown and countdown_reset,
+> defer enable_irq() and panic() until after the lock is released, and
+> guard online-CPU iterations with cpus_read_lock().
+> 
+> Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
+> Closes: https://sashiko.dev/#/bug/linux-1d98fa88-4055-42e9-b51b-69f0073793a8
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Well, PCI bus is a bit more complicated with all the fields in the 1st
-cell. It's fine if you want to add some descriptions, just don't
-repeat everything that's a constraint already.
+Applied.
 
-Rob
+Note that I split the patch into two parts: One as bug fix, and one
+to address panic_on_timeout handling in watchdog-next.
+
+Thanks,
+Guenter
