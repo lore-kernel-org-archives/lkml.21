@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695075;
-	b=yoEaJNCFOfIT8ymNwu9zmLBgFOhTCRAOlLamFGhemLntzzy2+CIwe17Vutv+njW8VCkp
-	 D88I9TNtCjNQXaqV7iEM4rX2Z51zArIr3wbERurrBKCR5WM0LO5gZdY8Rc5h3iRMa69YB
-	 dnmQQVLaSQy+WjVoHatIn6I9idcHKuiy1RfeeO1OwkIXc2YYCSr8TN1k1arSTtt3YMHGb
-	 3QHu1l5mHaBG21fgyiAYZ8TBJYIe8MbR6hZbNiYoyop8ShZbeQmGc9VaHzceE9PUGLUvL
-	 BrQWtYroQ79nG5fruzlnaO26Sc6YtZdSfxWyAW9PV0N+XVcz/cM/ifnvFB4q43wtelQ==
+	t=1796695077;
+	b=i0uQQEyxVnhTxUXIzRKdE/8cNk9O3uT882XCybGfASavCnMwOhvwxWsADfXX0SwzqFQy
+	 thOhC8xAgMiQj/P116MM74jRciShy3sBdkhEWrKSOX+E3ChFjjSMmRPGLLzMCzUcadM/f
+	 zMqQ+yr/MfQAW7bBFtPhpObSnunX7yatPc3+UMNdN4DACojtAHzCq1otcT1hf1mUWg3xX
+	 o4cQxQxgjDTgSzaLgbCN0WF7apWtM1eJ2yWOQZainUDL/8oRC5GYbTnx7xCxRNE4ifTeO
+	 kGXDI+3MRVsYqJIp6khs6WFFENxswHHYXeJGICyLqTEW3mQMQRbR9MwSxXQVVUeQEDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695077;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5SIbCKLbo1w8YGh5oVXw76cVvhxNyrnILNLSA5WrO0o=;
-	b=cjkWYXO7m2T1MGsG9a3Zf/IFXntiwgNwSY0jtdsv2qhxJYmv1LP4BRSJOxseUao+7lkQ
-	 BnDOgLHIu+Bk/SlCiZeV6sGvaGFZyZ1TD+T+sAURh8AJtBbPHrFRvSVmICvBCFIrEXwK6
-	 7lZBuxURjiJLnJGsPAiwtV3ZrUnY43j5CgfIOuZbVrjFSD6Qb/pxJ+OO8bkGk8cui8YPj
-	 fqjiQhCuxl1ZMMp/dsNgcHhvOwTNB5L6YMTFr8np94Ts7NooeDVOafh5wAX01Nu+JSlsn
-	 tdPAYgmnW2ICOyLQYZMbFli8oKRcJHU50PwpkPhQDqCnXn8svYwE1bNI7TEDN1AO4nQ==
+	bh=YgiL9PYeUdMsQQJdZ2R1QPV9MD8KIpSSIKhcXP8qDRU=;
+	b=w5bvMNufPAJqKsX4y4SaAmHnHxdfTCx6hKly6Gz7izubjQiKp9487HhVaeb1IX9wU4oB
+	 i9QAVnsiV/i6sr4AMS2PvFYNYSawYmf3cl6VlJBEy/KUMqgZax0M2fO8dXRkwQB0y2sBK
+	 GYgbI20XP81Zf9dNxkNCN8iWxBuHduZwsyTKZB0kzdNWzTWbFIaOdn3OH0PqJCVMAOuVn
+	 jYVHNE4oyfJdesdmDKpfcQk1aUfCMMaZYH/duLHJoZE4ZULz5jltw6cdiCIs6X4t0LaoN
+	 EPeeHIEUKnO3w9qhTmmGMnDfqsSk9gL6ff+sVsenrMzaxM2VBGsu6ViEEiZDXSja18Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,22 +24,22 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF930606A684;
-	Tue,  8 Dec 2026 01:57:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF930606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E914606A6AA;
+	Tue,  8 Dec 2026 01:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E914606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 8 Dec
- 2026 09:57:44 +0800
+ 2026 09:57:45 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Tue, 8 Dec 2026 09:57:44 +0800
+ Transport; Tue, 8 Dec 2026 09:57:45 +0800
 From: Jacky Chou <jacky_chou@aspeedtech.com>
-Date: Tue, 8 Dec 2026 09:57:45 +0800
-Subject: [PATCH RESEND net-next v7 2/7] dt-bindings: net: ftgmac100: Add
- AST2700 compatible
+Date: Tue, 8 Dec 2026 09:57:48 +0800
+Subject: [PATCH RESEND net-next v7 5/7] net: ftgmac100: Require phy-mode
+ for AST2700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-support_ast2700-v7-2-02c08cf464e5@aspeedtech.com>
+Message-ID: <20261208-support_ast2700-v7-5-02c08cf464e5@aspeedtech.com>
 References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 In-Reply-To: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
@@ -63,103 +63,49 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
  Dumazet" <edumazet@kernel.org>
 CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, Jacky Chou <jacky_chou@aspeedtech.com>,
-	"Conor Dooley" <conor.dooley@microchip.com>
+	Andrew Lunn <andrew@lunn.ch>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=2882;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=1341;
  i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
- bh=z/jDVnt1v+IO45QABPbJWPByU6w41vsX/US31ZBKHIw=;
- b=ljVL3RFRoIdtQK6EI8850HNjmvOWXeES2TCCwnvZHNe4tug/BDbIoTQQFaVWZq0n/BNnve+7D
- 8udBW3IlNHICBnPyRl2gS9EY6wOu6RuZoh7KENlW5eabzZTvuppl5p1
+ bh=1RAjtRaBnlESdbdb4uGZ6kTcr6R3XDz0Y1IoL5YzWHQ=;
+ b=2XccvEAHWERtgh24ppVbwezblJ0meXG8i5iLUTJo6BQxNu+7hW+pzdx8hjgcDYrYcEe9Q83Yd
+ jKD/EDLQtwSDOAlkY/3gx8L/eqoclqiEsKgs5nFJ8K7eGFlb8NYkMRr
 X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
  pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
 
-Add AST2700 to the FTGMAC100 compatible list and document that its
-RMII RCLK gate matches the earlier Aspeed SoCs. Allow the reset line
-for AST2700 as it follows the same reset requirements as AST2600.
+The driver currently defaults to RGMII when the "phy-mode" property
+is missing from the device tree. This default is no longer valid for
+AST2700, which also supports RMII via FTGMAC100_QUIRK_RMII_ENABLE.
 
-Require exactly one of "phy-mode" or "use-ncsi" in the device tree
-when the AST2700 compatible is used. The driver only enforces
-"phy-mode" when NC-SI is not in use: ftgmac100_probe_dt() takes the
-NC-SI path before ftgmac100_mii_probe(), where the AST2700 phy-mode
-check lives, is ever reached. Requiring "phy-mode" unconditionally
-would have rejected the valid use-ncsi configuration shown in this
-file's own first example.
+Make "phy-mode" a required property for AST2700 and fail probe with
+an error message if it is not specified, instead of silently
+defaulting to RGMII.
 
-Add aspeed,ast2700-mac as a standalone compatible, consistent with
-the other Aspeed compatibles.
-
-Extend the per-compatible clocks/clock-names validation to also cover
-AST2700, since it shares the same one-or-two-clock layout as
-AST2500/2600.
-
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
 ---
- .../devicetree/bindings/net/faraday,ftgmac100.yaml      | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-index 9d352e3686aa..95f4993939cf 100644
---- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-+++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-@@ -16,6 +16,7 @@ properties:
-       - aspeed,ast2400-mac
-       - aspeed,ast2500-mac
-       - aspeed,ast2600-mac
-+      - aspeed,ast2700-mac
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+index 9b7becb01726..5a578a62df67 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.c
++++ b/drivers/net/ethernet/faraday/ftgmac100.c
+@@ -1526,8 +1526,13 @@ static int ftgmac100_mii_probe(struct net_device *netdev)
  
-   reg:
-     maxItems: 1
-@@ -27,7 +28,7 @@ properties:
-     minItems: 1
-     items:
-       - description: MAC IP clock
--      - description: RMII RCLK gate for AST2500/2600
-+      - description: RMII RCLK gate for AST2500/2600/2700
+ 	/* Default to RGMII. It's a gigabit part after all */
+ 	err = of_get_phy_mode(np, &phy_intf);
+-	if (err)
++	if (err) {
++		if (priv->mac_id == FTGMAC100_AST2700) {
++			dev_err(priv->dev, "phy-mode is required for this SoC\n");
++			return -EINVAL;
++		}
+ 		phy_intf = PHY_INTERFACE_MODE_RGMII;
++	}
  
-   resets:
-     maxItems: 1
-@@ -79,12 +80,24 @@ allOf:
-           contains:
-             enum:
-               - aspeed,ast2600-mac
-+              - aspeed,ast2700-mac
-     then:
-       properties:
-         resets: true
-     else:
-       properties:
-         resets: false
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: aspeed,ast2700-mac
-+    then:
-+      oneOf:
-+        - required:
-+            - phy-mode
-+        - required:
-+            - use-ncsi
-   - if:
-       properties:
-         compatible:
-@@ -105,6 +118,7 @@ allOf:
-             enum:
-               - aspeed,ast2500-mac
-               - aspeed,ast2600-mac
-+              - aspeed,ast2700-mac
-     then:
-       properties:
-         clocks:
-@@ -124,6 +138,7 @@ allOf:
-                 - aspeed,ast2400-mac
-                 - aspeed,ast2500-mac
-                 - aspeed,ast2600-mac
-+                - aspeed,ast2700-mac
-     then:
-       properties:
-         clocks: false
+ 	/* Aspeed only supports these. I don't know about other IP
+ 	 * block vendors so I'm going to just let them through for
 
 -- 
 2.34.1
