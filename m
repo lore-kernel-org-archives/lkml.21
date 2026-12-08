@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694407;
-	b=Fw231f8zSs45AfvLg5xecrv32JtZDA4VbdbT18l7cD85d/UFkxYFy3ICgj09ev4W1Mxo
-	 R3a+BWtylogif81GLK/qITmGGrGYXJ7pkHNPu3OcblAz7WuBNkepANR0oCdeWK4kZttBA
-	 GneMS2vrPxEx123q6GyzSfiWMrvyY+7uG9tP9YkKl9wANvK1IxAXifEfo1eZXoW5t7zVD
-	 4Ep2+lWFqI7dBk1EOHGHVo9iT6XWQbyFftP/IaVSccPRUCrdWR97mU0ddbWzYJjhjml4H
-	 EtMTIAWfyS+gcMBH8thGEQVPHPi83wovXFFGBPIeOgbsKwrGjWFU4b0w6fLV12gg/yw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694407;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796694418;
+	b=ngktYwmlXXhlZJtxvwvCXE471NBeu54mCHGo5IA/u2eHPLO9WsRfL1hoQZmWeTf0TqMM
+	 pN86EWjMcKzzokbFjBIHWEENsiWIK7TJSUJ/JS2Gn3E5j7X5VeZzZ9vGS81AaU8FuBNDB
+	 qnuESJqahfCQN0RwEm2JZ9yUignVvhnoL+72mC4efmudunCkMeawiUat3UuMDCDHdiIrQ
+	 MIZm1wkd7S2jmdCj3j6nm+w1RendrqnezIxsVe8B7+bLph8bUSLknXC7A4aQLxQL4wzG3
+	 XAcsUBtpYJDp2XBPapKvsDa0gYhR4jzuDZPoNnW82yvb9e72fAy8FbbLjWGbBoYH1NQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694418;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
-	bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-	b=5oJG6gFf3zCvUf4HRTDFaCaoUrsXgFt9mBA8qy7OfZ50HQZjEm11Q9EWLPvkslAtZXW+
-	 lyyJHTScnkb1DPVjU1gAx+dJvQkMNXPxlzpZUPf11DSnhvfgyz3PrhNxqYXmklFSNMWEy
-	 XyyYJUeXcDs08eL84axue2fJeAqbK8xvH9eZYX+bNAb4PO55LL86vo5L6FIsT6Da+BBki
-	 wGNbqe+MBtC6X7nQ5ch2JRthxYjY9ThItzO4JmOcmpPxbSTv7zZ9SR66An7fJomC8Xhxp
-	 ukVAph/tc7ajCaRCzHn01OKvB7saNc3OYlpszmu2LYdfJ0lLV1IIu59pQPbcELL/yWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZYgbr9QB;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FdsVLvCXyEP1nMJNw4FeO3b/55jQTU7pNke427K5o3g=;
+	b=yixCcwLGPoRbl6p2J7ic+mZ3SYtwIr++j0N8yxFb6LgsZdIquo78R5PiIko4BtrKiszD
+	 MyLhRuSeBOB9/DXzC4SuDHsAvcvEXx/4ksqGHMnlMqmnv39IRiTIXMOdDmxhqELFZK+vI
+	 +R9fW/sGrpFRl75QNJZra6VtgUNSm59LqXj72A64kP4R5A7kL9RaHAG6vZUsHbj4Lawom
+	 tNxFutcXFe5NtQvu27zoSac4aJA5iqIskfZhETuLtEbPHG19tGkNX/gr0llTaeORqq5Pa
+	 /EsdVFjhJvH90UBng+1O4nkTAU2D+6Fyrw2z5qLVVNekreUoNfXztvn7SK38PPKKM2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilNYAMPl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4278606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4278606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448E6606A333
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:46:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 448E6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZYgbr9QB
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-91b937ecbb4so62179096d6.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:46:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilNYAMPl
+Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-67bfda43022so680927d50.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:46:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796694417; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Q5Fwl0uVKQFObWjelsWc9zyjLS6hioWy0UMsDQQfFvV6hGY5ThuiHnNYbnWuJWpAwz
+         4OKeX95zGcUDnXWkRkW9k+Gl3pHHcdmDavH47YluILlyBQvWLWfofAWUHSXEl43cZM13
+         lTPKYPaOX38IDDuJyg5JX+2pUrKt1MYeVM79YZewpJOUckTOmzc/ihjAfMOjFEzg67ia
+         yzz0qv1seRV7HkZgn0iXlEg/FmEKgyi8W9QAJfHPfxvNMaP16sIIH9qtawmOJdhxkWQF
+         HKoI77pWnLDejo+80GqwewYMlITQwabTqRDPkncLI91jn2IxlhpjgR3vfH+Huv8lQE7F
+         MH3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FdsVLvCXyEP1nMJNw4FeO3b/55jQTU7pNke427K5o3g=;
+        fh=lyTqTdhNzCbKZ70Xl5al+zClk7guP7zjSoPfryoy+Zs=;
+        b=K/ol2rSC2/iPTpZ3hyiiY7SW2ToFkl5WZse4GSXN05PRbn86NCkEOz7/1q1w8MjKyL
+         nFv1MitokG2VmUpOuzc3aJhkBMQy4lhRXpP9ZC2ID6oUxc+YE8mbE0x5fGI+J4FdhC9w
+         h8UoiWK85AusbzkE7p4lVnpI/LhctivmHxixDO20bY7u/8UDW0Ia2e7zVi/r8p8Iq2ib
+         Qz+B+r1WLTP3NFIvxcvIgPsZIO23druC+vOX1qfo+khKfsm+32hPmEVc4ITx2KZlmV+p
+         bwC2MIY/ZR/K2yDk/3r9SDxHknojNlDUbRJzUuAlWDeOUorkkYgdd0/cIwg0HWSvUxK6
+         3JxA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796694406; x=1797299206; darn=vger.kernel.org;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-        b=ZYgbr9QBd05PJ6uS2O+Ir4lqBFjKWO25O6oemfl6E1M63V4gtBO6iTa2jc+BHMAyok
-         RLxfQQ+wWVAlbAZkcPzc8xnTf2UDnsdSHKuiW9SAgyBodNKgjmdBWBkw15cQd2IZHc5P
-         3xKgZ2PdnP7P5Mo61vpLAD49y0vr7hbyl2uqYl3aVCwzmXqT2Z0C19Os6fXRPWtv1zge
-         +v7EQTCnSsIjqLdkEVd0fcM7HiV7lketfv6JNTjq26+4V+unh/Txy3+2O/Gs8raEefnz
-         i2abxgYDH44u02tn2L91beGCGhXdI0MiMl+hfXEHh6NOVLpvYjiBEjZNAjAJ/4duaPkB
-         vzwQ==
+        d=gmail.com; s=20260707; t=1796694417; x=1797299217; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FdsVLvCXyEP1nMJNw4FeO3b/55jQTU7pNke427K5o3g=;
+        b=ilNYAMPlj5mn824eV5/yta5yMhpg1UVY7G8RpHTAJHFGY5CCOs4jra7p+lWDJmv/+g
+         L2usfctMWL3TgLOohrf5VX0NhFO4ZdNWhHoQcRsXq3qAdRiKRoYUfK7ia9U8KaL0yIc8
+         +oKqCs8yNMmMbhrcU+x6w47TBTvWJ+NZ7pLLBFWH817UUIDPdDt0Be6RZCzQpAFXqqo8
+         T9SDkYgGS5J9eROUENWSlgxYhyld54PjNoRSKK4PlkRmV+TXgLnEbze1l7AsMlJ8PLIZ
+         OIpXsynL7i1W5DvhDwD5R/ouZW+W2f0IEyTLsTWY2f6l/k0kotakrUUcFmRAI2ZETZlR
+         z5NQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796694406; x=1797299206;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-        b=pS45W9KgHzc+EC4OLkTnhnmXeu2QohuwMXzWnPhXGi5MgPQJZsurajdyZriXN3GRwm
-         02sYEE7LvFRDeFleHnNRax81Dwziu+4tlA3/09OnO09LgFQ1qhm2o5ohdMqP0FLJedv9
-         9HZl8gx6yuP2FWI4WRJgNyNtjFK0cnzE5rkGk99WwVVLOvBZ/FREKd+xfUGIUgW3ezJE
-         1M3eUbQQepITm8vcCuQxj0/1zg/TLSDHdvHk/hzwkEdmj2tTYzlTQhPk5EQDyM2exFW/
-         O+0QRdNGudeuy1U7bYnR/nLlTCO/1g3mnd5mMfrlXO47lyhKdiA/dqN8SjpIP7JmVgvt
-         as3A==
-X-Forwarded-Encrypted: i=1; AL+hErGp25YlKcN3qDWQyJvm7edTaC/kJR0BYC1A9siK3iAXjtUl9Ii3Kff2jtXONvMiMxYBD51Uv1lhfZMOrR8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFS9VNf4Wnvh2L3mtpahHDBwrgO9fz9gRSlR0eQR3FazG9yQwtK
-	62qh4COX5nDFLt4cWVqs4caV7IY4r1xgQTxJMKmsnJwar/CK24Pz8t7zXxznaUl6lcBpxjzPsGB
-	KazzJlIaWmw==
-X-Received: from qvbqz15.prod.google.com ([2002:a05:6214:406f:b0:920:f726:dc37])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:8592:10b0:921:f099:cc93
- with SMTP id 6a1803df08f44-921f099d4c7mr91490446d6.35.1796694405662; Mon, 07
- Dec 2026 17:46:45 -0800 (PST)
-Date: Mon, 07 Dec 2026 20:46:45 -0500
-In-Reply-To: <20261129230558.612526-1-ansuelsmth@gmail.com>
+        d=1e100.net; s=20260707; t=1796694417; x=1797299217;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FdsVLvCXyEP1nMJNw4FeO3b/55jQTU7pNke427K5o3g=;
+        b=0uhQe9Pd6HxFZFFKd8eUdi9wmN8RIT9jckXXZ7lR0cBbdtWJQtA4FyXoAZuHydQiUu
+         qQ+fR1mxTWaPJWTySl4A4k4yCPftUWrn2jgP2/+D0RViuweOfRUJaanpYuFC8Iycgl2C
+         5anX5cY27b/bptRR9cCABsK1Oi7fH+yVIJdAqw/uem5K1XhG7zH49Y/seb/vdp82ipQ5
+         Q1sCprLfdy8r905Ghscv/Zw4Ae1tqUsd2ZVzAJXvCpgzJoQXQ1XP9Kw5++fco++4NTm4
+         WqEvFCCTsMuhpMrTzgkTfws/JzXrnVbOGB1Fu5RTbdz5HHs9zK9iuDQxpmB31kXl2zsX
+         5veQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGdjlwvOq9Enq/EpCOtyiBsu8qbbspot9CiTxBgr5GpIxYu9LJBqM1H9sgbBavMfuEfRCYDTbEBkWqfI8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJxlH2Nt6fn3LpLyIuSICQrO6NBLfvNXhI58vaK+mlVOU12FbI
+	WnWlj72SqB2/POsMswof85SRLgKvVvRLxgIwlVOT1FClAQahRWUhuWWr6nIHd9bj8GxV9aU+dbh
+	DRVbDVnbd5tGKu/CvzE4TI7m08b5qftlMhj5FdWD41hdCigo=
+X-Gm-Gg: AZFdTZccwvULQeTnGv+JucuoKJLUS0RnKBbX6YZcYTL3IHHWxsQSIyf73LFNGRy2uMO
+	VQhJo86ukKcjEV79phtGvDWXgKFHIiBOZKLyGWoTT3LwZc8Q58mvJYMUXyyKxidUPw2lOh3NtHV
+	Nce1wE4tItxUIXkBLvfG48DNAHGO2XChNhQow6hIUtvbO+T94SwOBZRbWQC+yDxw7A+hC78fuyn
+	2tZvRtOj++UKu5l3BcgzRVruLFNm9bASnpqcXVBqoTkRBU7xwPAV2P08ZQ1C9Nnwz8CnsUoUpYS
+	IBCuWzPgdS1uQNP4aAuDOj5Kqy017XsMUqfqfIfsLbSYqZUkYybUqyuvdfF55q07Kud6tBPrhtt
+	yLlPjuF8WViLckjxkm3ajeGoslHOVm49YVymv
+X-Received: by 2002:a05:690e:4385:b0:67d:c61c:f425 with SMTP id
+ 956f58d0204a3-67f724abb19mr2623422d50.101.1796694417135; Mon, 07 Dec 2026
+ 17:46:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,148 +103,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261129230558.612526-1-ansuelsmth@gmail.com>
-Message-ID: <willemb.53e17db4a3b1@google.com>
-Subject: Re: [PATCH net-next v23 00/15] net: pcs: Introduce support for fwnode PCS
-From: Willem de Bruijn <willemb@google.com>
-To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, 
-	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <20260701024009.13822-1-l1za0.sec@gmail.com> <092f7e08-a8f9-4ab9-9100-f0f194c830c0@gmail.com>
+In-Reply-To: <092f7e08-a8f9-4ab9-9100-f0f194c830c0@gmail.com>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Tue, 8 Dec 2026 09:46:41 +0800
+X-Gm-Features: Aa3M54qj76ycFsSMccxmJ7QiRZWLr6nzvCKjfPEtB1I-apVqt3pxe0yD17S5u9I
+Message-ID: <CAAwbnpfRPy=PBY+H8XV=W-EdA9gk0607dr2qeN__L7W8k6W8rQ@mail.gmail.com>
+Subject: Re: [PATCH] jfs: fix use-after-free in write_special_inodes
+To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Cc: shaggy@kernel.org, eadavis@qq.com, kees@kernel.org, koike@igalia.com, 
+	jfs-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Christian Marangi wrote:
-> This series introduce a most awaited feature that is correctly
-> provide PCS with fwnode without having to use specific export symbol
-> and additional handling of PCS in phylink.
-> 
-> At times there were 2 different implementation (this and the one
-> from Sean) but Sean agreed that this can be picked and used in favor
-> of his implementation as long as his case with race condition is
-> correctly handled.
-> 
-> ---
-> First the PCS fwnode:
-> 
-> The concept is to implement a producer-consumer API similar to other
-> subsystem like clock or PHY.
-> 
-> That seems to be the best solution to the problem as PCS driver needs
-> to be detached from phylink and implement a simple way to provide a
-> PCS while maintaining support for probe defer or driver removal.
-> 
-> To keep the implementation simple, the PCS driver devs needs some
-> collaboration to correctly implement this. This is O.K. as helper
-> to correctly implement this are provided hence it's really a matter
-> of following a pattern to correct follow removal of a PCS driver.
-> 
-> A PCS provider have to implement and call fwnode_pcs_add_provider() in
-> probe function and define an xlate function to define how the PCS
-> should be provided based on the requested interface and phandle spec
-> defined in fwnode (based on the #pcs-cells)
-> 
-> fwnode_pcs_get() is provided to provide a specific PCS declared in
-> fwnode at index.
-> 
-> A simple xlate function is provided for simple single PCS
-> implementation, fwnode_pcs_simple_xlate.
-> 
-> A PCS provider on driver removal must call fwnode_pcs_del_provider()
-> to delete itself as a provider.
-> 
-> ---
-> Second PCS handling in phylink:
-> 
-> We have the PCS problem for the only reason that in initial
-> implementation, we permitted way too much flexibility to MAC driver
-> and things started to deviate. At times we couldn't think SoC
-> would start to put PCS outside the MAC hence it was OK to assume
-> they would live in the same driver. With the introduction of
-> 10g in more consumer devices, we are observing a rapid growth
-> of this pattern with multiple PCS external to MAC.
-> 
-> To put a stop on this, the only solution is to give back to phylink
-> control on PCS handling and enforce more robust supported interface
-> definition from both MAC and PCS side.
-> 
-> This series introduce handling of PCS in phylink and try to deprecate
-> .mac_select_pcs.
-> 
-> Phylink now might contain a linked list of available PCS and
-> those will be used for PCS selection on phylink_major_config.
-> 
-> MAC driver needs to define pcs_interfaces mask in phylink_config
-> for every interface that needs a dedicated PCS.
-> 
-> These PCS needs to be provided to phylink at phylink_create time
-> by setting the .fill_available_pcs and .num_possible_pcs in phylink_config.
-> Helpers to parse PCS from fwnode are provided
-> fwnode_phylink_pcs_count() that will return the count of PCS entries
-> described in the firmware node and fwnode_phylink_pcs_parse() that will
-> fill a preallocated array of PCS pointer with the actual available PCS
-> (ignoring the one that still needs to be probed).
-> 
-> phylink_create() will fill the internal PCS list with the passed
-> array of PCS. phylink_major_config and other user of .mac_select_pcs
-> are adapted to make use of this new PCS list.
-> 
-> The supported interface value is also moved internally to phylink
-> struct. This is to handle late removal and addition of PCS.
-> (the bonus effect to this is giving phylink a clear idea of what
-> is actually supported by the MAC and his constraint with PCS)
-> 
-> The supported interface mask in phylink is done by OR the
-> supported_interfaces in phylink_config with every PCS in PCS list.
-> 
-> PCS removal is supported by forcing a mac_config, refresh the
-> supported interfaces and run a phy_resolve().
-> 
-> PCS late addition is supported by introducing a global notifier
-> for PCS provider. If a phylink have the pcs_interfaces mask not
-> zero, it's registered to this notifier.
-> 
-> PCS provider will emit a global PCS add event to signal any
-> interface that a new PCS might be available.
-> 
-> The function will then check if the PCS is related to the MAC
-> fwnode and add it accordingly.
-> 
-> A user for this new implementation is provided as an Airoha PCS
-> driver. This was also tested downstream with the IPQ95xx QCOM SoC
-> and with the help of Daniel also on the various Mediatek MT7988
-> SoC with both SFP cage implementation and DSA attached.
-> 
-> Lots of tests were done with driver unbind/bind and with interface
-> up/down also by adding print to make sure major_config_fail gets
-> correctly triggered and reset once the PCS comes back.
-> 
-> The dedicated commits have longer description on the implementation
-> so it's suggested to also check there for additional info.
-> 
-> It's worth to mention that OpenWrt is currently using this on
-> Mediatek SoC and QCOM ipq807x/ipq60xx/ipq50xx and Airoha are
-> already ported in staging tree for testing.
-> 
-> Also realtek is using this and proved to correctly work.
-> 
-> ---
-> Due to the introduction of Sashiko and the introduction of
-> the notifier, a major reorg of the different scenario and capabilities
-> parsing was needed. This is to make the bot happy (in theory, but
-> it never is) and try to improve the state of the code by
-> moving the capabilitis parsing to a centralized place trying to
-> address all the scenario in one place.
+On Tue, Dec 8, 2026 at 12:31=E2=80=AFAM Krystian Kaniewski
+<krystianmkaniewski@gmail.com> wrote:
+>
+> Hi Haocheng,
+>
+> I tested this patch on v7.1-rc3 with KASAN and lockdep. The 1 July
+> resend has the same code as the 6 May posting, and it still applies
+> cleanly to current mainline and jfs-next.
+>
+> The syz program from your mail did not trigger the bug here on either
+> kernel, so I used a loop that mounts six JFS images with nointegrity
+> (all of them then share dummy_log), writes to all of them and unmounts
+> them at the same time. On the unpatched kernel it hit the
+> slab-use-after-free in write_special_inodes() after about 280 seconds,
+> called from jfs_flush_journal() in jfs_umount(), with the jfs_sb_info
+> freed by a parallel unmount. With your patch the same loop ran 557
+> iterations, about twice as many as the base needed, without that
+> use-after-free or a lockdep report.
+>
+> Tested-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+>
+> The loop did not end cleanly, though. After iteration 557 four umount
+> tasks were blocked for more than a minute in jfs_flush_journal(), in
+> the wait for the last queued transaction to be committed (the
+> schedule() after add_wait_queue(&target->gcwait)). Two came through
+> jfs_umount() and two through jfs_sync_fs(). That wait comes before the
+> new LOG_LOCK() section, and syzbot reports the same hang, and the
+> assert after the 50 second flush loop, on kernels without this patch:
+>
+> https://syzkaller.appspot.com/bug?extid=3D139671f0b42887d37af9
+> https://syzkaller.appspot.com/bug?extid=3D4c8d1f29732a21567e4e
+>
+> Without your patch the loop hits the use-after-free first, so I read
+> this as an older bug in the shared log flush that the fix uncovers, not
+> as a problem of the patch.
+>
+> One more point about the syzbot tags. The recent crashes in this report
+> all have the stack fixed here, write_special_inodes() called from
+> jfs_flush_journal() in jfs_umount():
+>
+> https://syzkaller.appspot.com/bug?extid=3Dc732e285f8fc38d15916
+>
+> The crash in its original report came from the jfsCommit thread, a
+> different race that Tristan Madani's pending patch fixes [1]. On
+> current kernels that race shows up under other syzbot reports, which
+> his patch already tags. So I think this report belongs to your patch:
+>
+>   Reported-by: syzbot+c732e285f8fc38d15916@syzkaller.appspotmail.com
+>   Closes: https://syzkaller.appspot.com/bug?extid=3Dc732e285f8fc38d15916
+>
+> [1] https://lore.kernel.org/all/20260505123330.2822833-2-tristmd@gmail.co=
+m/
+>
+> Thanks,
+> --
+> Krystian Kaniewski
 
-Please address or respond to the high and medium sashiko findings.
+Hi Krystian,
+
+Thanks a lot for testing the patch and for the detailed analysis. I'm
+glad to hear that
+the patch successfully prevents the use-after-free issue in your test workl=
+oad.
+
+Regarding the hang in jfs_flush_journal(), I agree with your analysis
+that it is a
+separate pre-existing issue in the shared log flush path, rather than a pro=
+blem
+introduced by this patch. Thanks for identifying and pointing this out as w=
+ell.
+
+I also agree with your suggestion regarding the syzbot tags. I'll include t=
+he
+following tags in the patch:
+
+Reported-by: syzbot+c732e285f8fc38d15916@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3Dc732e285f8fc38d15916
+
+Thanks again for your testing and help!
+
+Best regards,
+Haocheng
