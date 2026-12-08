@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716240;
-	b=KJy624jCwQpITg2KWvyIwc8mTGTEGOFmj/kfQD9kccD/n41OLQ8vWMuY7aYUnQ1eklr3
-	 D2oOsiBSBI3Os/Xd3+7KP+x903x4V9n6SE6zdp0FHeuT8L70wN7IXHzFuB+MmMJnmTOwm
-	 Rc36MtA063yatPo3nVoCl0mnNSuTWkJJszCY/qrCz7xBEGKDKEuaEJcsLzeB31qpWrZ3z
-	 3e6sWLpUuEL/286krrTGIsGAxXKlYvBim0i9ylPaOhohPIVElNguuNgzHg3gDw6PJ0Fzh
-	 Xh3baJoVrizDRqTAFvUMSkOo4AFbEASR4rUfMtVeLdIVknHqIAH5hh2t9A9K9QhiE/g==
+	t=1796716364;
+	b=NLX1erkS08Hi4BfV76Rbp6xdnpt5o5MGvH1OF4p567sPzxYu8acnE72idRHs0VQb2j9p
+	 yhsdkJ14IW+faBB4m9H+NFkyRpwKxXsq2pxlqEqqsg/F1zleTnytVl2DXjb3R+/10+6c0
+	 GexxPiZcIBB0WQu+PagzBwCbnHrPQLU2GjbiUMy6uoXf7vLTtZRmlrhis33MeaR3UL7l7
+	 +JlEcgDW6sN5PSSOK6bHynIjwJv+3/hrxAwkvKloK3J7F1NJMrtFrMTCTnm6VIf1MX7j2
+	 UzrYyWqdddAnhRX9oZvDeuMNkmRKpfxQ9yHNviYBFVwu27JeKiKuisxvcfuMMbgRIAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716240;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ByP4cei9Eb+V+2mw8RgPsFCjexpxt1AoXs+D/6erf+o=;
-	b=K20q7pnI+2KHoy2aP2SCH9ZzJtBYNfTNyt/iYN3ZU3wvyiJgty2loMyPGG47vDNwS0p8
-	 ZG6UwZvWQ9iO2q8YAEgCOIIpvh5Ysn0LXL2H9+rc9K7bk6WFfhO3u6WGPpC4Eqdf6qMEn
-	 yg+LRW89UNjs2+USlLUSTzO18Im9sxVNqgB37x90vV69v14flJ5vgv8u9EE5+gtzKHc86
-	 N03Qi/Unv7MryuwDh9RRU674yPv9jAnhRJO9CXX2lGcoOBRuGE579I/+bMrTPqWl7pagt
-	 hzRy8JwLUimOvj1/UH3WdvQufauepIB2naYTQIeGywhJ9repNJitAFKqlOv050/W3gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LBzfgimweTTldmVWW82OBSyuV74hSEk4x0fE2AL6teU=;
+	b=1HykxJ63FuuAYqo33ap6lGTrkcFXweC3XZ0DZbBVKzjbSQYOhrZ6hKqj6LRBEwSJsX6D
+	 V7SJvpgfloa18MSP/IsvTf8gnIFaAGlaawca3hmNuEPtpo8630aPDFiAd+qke9rkfESHQ
+	 EhC42DJYn3IKV0mJ07A9P0TcW3q/5FhEjwcRQ1Bn3o9mfDPLgmQ65ti9eNnEDprYJD7Zb
+	 3F0KoI1GuoC3OxFnGgVH5DiUq9YogCLSKPUTnBIaVJWQ0cMoHMBOgVvdZOTc1YVdh6mnM
+	 RC+sIqQkY5CbA+8s3BZhYpZMisN0cuz97vEnevdlfbjgYnI8eaPUImlNok0aZTxL90Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Oq7YHkXt;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUtDPJsa;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E54606A32F;
-	Tue,  8 Dec 2026 07:50:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E54606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BEF606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97BEF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Oq7YHkXt
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUsu61749634;
-	Tue, 8 Dec 2026 07:50:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=ByP4cei9Eb+V+2mw8RgPsFCjexpxt1
-	AoXs+D/6erf+o=; b=Oq7YHkXtCkxeQo5mVD7i5r2OpS09JPyxCfPR2BtCxV7o1m
-	RapjTTNbtZpxwLUX3nP99lcs51G0kUtYTwRO4otvKIeK1TaTFjKZr+sTzJfLqqG6
-	QalIe2DqTTN2Ru/cLvCqXZUekiM5j0RnDsldeZG+KTFsbvqoj46qUhz3fv9/oekw
-	1JGEqAoDzki4ddV4CL+yiAuObvo7i9a5aYVbAdlnfkmB7P7gn7zeXhraFcxn2DSV
-	3I+dNrfx4kCsO3ZXUmiXOBG8ApYmNCQINXVA20iH7NXT9Eq46wOByxe6OErkYDtk
-	5lVtGHr8LJWBlEsaERuec/ug3JVnLhhGcVQW8Okg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7j7gd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 07:50:22 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B833jGp1872893;
-	Tue, 8 Dec 2026 07:50:21 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5h1ajy-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 07:50:21 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B87oJGh52494830
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 07:50:19 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8C94E20043;
-	Tue,  8 Dec 2026 07:50:19 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 338C620040;
-	Tue,  8 Dec 2026 07:50:17 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.218])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  8 Dec 2026 07:50:16 +0000 (GMT)
-Date: Tue, 8 Dec 2026 13:20:14 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
-        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 03/13] ext4: preserve convert pending extents when
- adding unwrit extents to es cache
-Message-ID: <axe2tkHcVQXRhA3v@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-3-4106968e4d15@linux.ibm.com>
- <7f08a6ab-8909-48a7-b2e2-b7455d23f49f@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUtDPJsa
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5be4fea434bso549974e87.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:52:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796716362; x=1797321162; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LBzfgimweTTldmVWW82OBSyuV74hSEk4x0fE2AL6teU=;
+        b=NUtDPJsaERgcIZjbRKqwfTDrj/Y+pDndT8kRFdLF/vM89i1vW3NGxfr5ejKkPQ6t8/
+         0A7IwBTkKbt9/CluGK69hUdIYKwL90DhU/ILtdGrds/MuV8+phj+koddEbvO28bmC9kZ
+         yldPJ4+a1HGtvGa10NBk1HJiayK4bL/kUUnNlHe5Rz7L3FxH+2FZtPbl1liFbo5O/5CU
+         fjm3MHpHim2xTfOt+p7D9QXYRqz9Fvi9Q2Iuhk6fvXpvCrhga1po6wdP+SQq3qyt5bfd
+         Rr4Z3JVtlCjrOwA94cRVP+q9XU+ZVu1heWi819CPa9btsIobYW+CEp7mdlAnRbf4qKr7
+         ElUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796716362; x=1797321162;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LBzfgimweTTldmVWW82OBSyuV74hSEk4x0fE2AL6teU=;
+        b=WJ/ID2pdAusmTV8f5xqXv5OjRzf+9Plpu79ft2O5xz/t0X8WmnDl8Vboa01J7gW8dE
+         /aDLI4Tzavnmfl/G8t6jI/vFi2K7Rzf7m6gRPr1kdGd7vdkn2AsmM45mLKMKZp1JwvQD
+         ak0DqQo/xuw/1oTfziDcUfeMD2xUC5rNUV0dP4hAiDDZDdVUli/dxGEDGEDobfL7oJ3W
+         EffeeAmGOlbg/M4B27ixvWyOlFrNaagV3RbBtQZn69N5D6AcCT/Rj4QYzQIJxcmC1757
+         ZPuu/yMgN3jBg4oEifkeMPhE4KPYfBEdc4H2zvu7AVTsABNVbdKvIf/ifi46Mi//XeqW
+         Jx7Q==
+X-Forwarded-Encrypted: i=1; AL+hErHYVaAUigq28Zjycqecw5B2eSN+Z06NsWKsZu/82yipeEhX7MSQGCAbvhct5y7a6RVL0q63CuLH3DfrRx4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1afUk3nEypuZm9UdefdZl81Gq3RUWLpqjWByQ9xlbiH1YDCq5
+	Cq++2IGhadeYKl+c040FbJhtY+wG4QEPPWMCIynJR5P7d6xwmiP8aELxRvjsHQFJ
+X-Gm-Gg: AZFdTZdFH4/Logecs4sqgMMfoF48IHEviJ1qapF2+eE68eXhXQvaBLCNOX5mGDwAnDG
+	S20cVAsHCbdy14tFRBEt1UeoG2qNbZXfCXlkBo1V9X7siTlZVtohbn/WIgVvdyJIcroIE/PJxDZ
+	BRjZ4/rAjfOM4NPu+dGNee+rZVcm5+WlI745DKuE2bnLLPmNi865U09zCWd3a/uTi0g6r0uPMOJ
+	Kg6h5wXt/n30V972UOhpPZEOHXR+r4xmZrnZzSvOV5ls0loBYhrSwwdMQX7SQfHEXZcN17Vr1zi
+	cf92wCW7HCcybdMqRSAfGcQuT/nDnRABd2rGxAoHwlKjWKulSs6BzFxOrujiH6VR6youWW3I3V9
+	38BwCb0qRh0oMYmRPQlRLVoojFbnVe/QrDCePD9FzrAO1crg0umZGhCARgki1Rb04WWELoBDaIJ
+	/IgcTFoMj4WvyYSuG5TLLxASMQNuru2x25LwxFR6p6JAIR0W8SrMtwbx6AhWlYfY9KBY+61YJLR
+	n+P1tK28TQEfNxXYAUUNLJFZnlXoTaPrw8/iNgDh2TtE3gBtuPRFoCgbXGQOcmKMy02xPzwJ7L+
+	lsBOuohZL2ysZqEJH/EV99kIwsZmCIQOHgbYVJAO3EQaJhJy2BY24HeQ6UYP4dC8Q2N+Lf5rZdy
+	37Xgwsaiw
+X-Received: by 2002:a05:6512:1189:b0:5c3:9c93:6281 with SMTP id 2adb3069b0e04-5c3a901670cmr423557e87.41.1796716361522;
+        Mon, 07 Dec 2026 23:52:41 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3a4cb10d9sm854312e87.33.2026.12.07.23.52.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 23:52:41 -0800 (PST)
+Message-ID: <0be23e40-2141-41dc-99f2-53919edfc1b0@gmail.com>
+Date: Tue, 8 Dec 2026 09:52:39 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,270 +93,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7f08a6ab-8909-48a7-b2e2-b7455d23f49f@huaweicloud.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfXwtHN4bDa8XLi
- IzsT4TEPNMVCAh4A+1q0MhHwrtKFQ53O17U+RMd7JAJTGGDiEkA27LXTkfGQyf61xgNgg5svhjX
- IDJPLdqB/vbmiEw2qoFmirUwvvYVaci+Ew2ML5FLHvZ7Yf3AGIbDZlYHSzN1xbs1HFWsKlsZwXx
- /5+S7+s3kBSkogKKzTuk02rDFtRJGSmk8UPcuhUJssfPd/+3pKdJIDgXqjCXHxjlIPy1NlYB8Zq
- No/y+lVp5w1uXfQQMpAnCZhkx9QBlkD/8ZJBdCmXxDO+zViP47O4UpmfaS6Bc11afVT6W5hjL1D
- Q+KwtPWbwjUfSD3uvI+3ATljATSEBcoAb04v2bH7t8rY7pnxe67Fx0N3sAZcUxwPP5ZHW68Fhuv
- eZr8ysjhhGPzAezCKseCNfUu/xoAaoERI/jurAVUA3jPs84JqaHdsb4Vv6MqL6aDJwC2Tr7fz1h
- TOMaQNzWHPxe2hJKp/g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX+xq7dUaVjwY5
- InaCXZTt7XzhzmQkXAL99/pH05LmXCtVSBHSo7WaQou0BdFeYHdl80IO+G0AfQr4Aq1h2Ls19ZJ
- T+WUVb3SRxboMPzclYvHSJHzbFnNqi0=
-X-Proofpoint-GUID: qB9tDNMHKD7vamqUheGiE-ajQ_R6VJR1
-X-Proofpoint-ORIG-GUID: 2mbirfeIyCHq7cBhGKNI4z9KYW2MG5xs
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17b6be cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=J4epVJ_KzD9PeYRzMeoA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080026
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
+ light sensor driver
+To: Jonathan Cameron <jic23@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Robert IJtsma <robertijtsma@gmail.com>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+ <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
+ <axafvRaD8vIEnxzP@ashevche-desk.local>
+ <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
+ <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
+ <axbbpqhi7GNlwPtV@ashevche-desk.local>
+ <20261208003049.64c21036@jic23-hlaptop>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261208003049.64c21036@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 08:54:46PM +0800, Zhang Yi wrote:
-> Hi Ojaswin,
+On 08/12/2026 02:30, Jonathan Cameron wrote:
+> On Mon, 7 Dec 2026 18:15:34 +0200
+> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 > 
-> Thank you for this series!
-> 
-> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
-> > ext4_es_insert_extent() interfaces overwrites the old range with the new
-> > extent type. This can cause a CONVERT_PENDING extent type to be lost when
-> > it is overwritten with unwritten extent.
-> > 
-> > This is undesirable because paths like falloc will call
-> > ext4_es_insert_extent() which removes all extents in the range and then
-> > adds the new unwritten es extent.
-> 
-> 
-> I don't understand here. I can't imagine how this happens. A normal
-> fallocate() can only insert an unwritten extent entry when it reaches
-> ext4_map_create_blocks(), but since I already added an early-return
-> path for unwritten extents in ext4_map_blocks() in 7f373083b45757, the
-> scenario you described should not reach ext4_map_create_blocks()
-> anymore. Am I missing something?
+>> On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:
+>>> On 07/12/2026 15:18, Robert IJtsma wrote:
+>>>> On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:
+>>
+>> ...
+>>
+>>>>>> +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
+>>>>>> +						     prev_time, val2,
+>>>>>> +						     &new_gain, &gain_in_range);
+>>>>>> +	if (ret)
+>>>>>> +		return ret;
+>>>>>> +	if (!gain_in_range)
+>>>>>> +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
+>>>>>
+>>>>> Why is it not a problem? new_gain is still supplied below...
+>>>>
+>>>> When the ideal gain needed to keep the scale constant at a longer
+>>>> integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
+>>>> sets gain_in_range = false and clamps new_gain to the minimum supported
+>>>> hardware gain (1x) so the integration-time change still succeeds without
+>>>> saturating. I'll add a brief comment and clarify the dev_dbg() message in
+>>>> v6 (and move 'i' into the for-loop header in probe).
+>>>
+>>> I think you're using this API for the exact purpose it was written for. I
+>>> see this exactly same usage pattern in all drivers using it. I don't think
+>>> there is anything exceptional here. Hence, I am not sure it warrants a
+>>> comment. (Not against one though, assuming people see it worthy. It's just a
+>>> bit 'meh' to me, if we end up replicating the same comment in all drivers
+>>> using this API. Especially so, because it seems to me this is the sole
+>>> purpose it exists.)
+>>
+>> Means that API is not ideal. Or this debug message is confusing and should not
+>> be put in the first place.
+>>
+>> Taking your comment, Matti, I tend to suggest dropping the debug message
+>> altogether. If we ever need that, the GTS APIs should do that for all users
+>> (if it's considered helpful).
+>>
+> Dropping the message works for me.  Longer term could indeed move it into
+> the call so everyone gets the 'unsolveable maths problem' message.
 
-Yes you are right, I just removed it and tested and I think we should
-not be hitting this anymore since falloc will always see CONV_PENDING
-extent as a normal unwrit extent and just return it back. This patch
-probably got carried over when I rebased on new changes. I will remove
-it.
+I am probably not the one debugging this if users see problems. ;) 
+Hence, I am not going to insist on keeping the debug message. My opinion 
+is that, dropping a debug message when driver does something which is 
+not quite what user asked for, "to ease driver code reading", might be a 
+poor tradeoff.
 
-Thanks, 
-Yi
+I was about to write that I think this was quite straightforward case, 
+where the integration time and gain are same for all channels. If that 
+was the case, then it should be pretty easy for user to see why the 
+scale changed.
 
-> 
-> Thanks,
-> Yi.
-> 
-> > To ensure this doesn't end up removing
-> > pending CONV_PENDING extents, we add logic in __es_remove_extent() to check
-> > if we are crossing any CONV_PENDING extent, in which case we don't cache
-> > the new unwrit extent.
-> > 
-> > Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-> > ---
-> >  fs/ext4/extents_status.c | 67 ++++++++++++++++++++++++++++++++++++++++--------
-> >  1 file changed, 57 insertions(+), 10 deletions(-)
-> > 
-> > diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
-> > index 28528f19be1d..75dd065106e4 100644
-> > --- a/fs/ext4/extents_status.c
-> > +++ b/fs/ext4/extents_status.c
-> > @@ -181,7 +181,8 @@ static int __es_insert_extent(struct inode *inode, struct extent_status *newes,
-> >  static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  			      ext4_lblk_t end, unsigned int status,
-> >  			      int *reserved, struct extent_status *res,
-> > -			      struct extent_status *prealloc);
-> > +			      struct extent_status *prealloc,
-> > +			      bool *preserve_conv_pending);
-> >  static int es_reclaim_extents(struct ext4_inode_info *ei, int *nr_to_scan);
-> >  static int __es_shrink(struct ext4_sb_info *sbi, int nr_to_scan,
-> >  		       int *nr_scanned);
-> > @@ -924,6 +925,7 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  	struct extent_status *es2 = NULL;
-> >  	struct pending_reservation *pr = NULL;
-> >  	bool revise_pending = false;
-> > +	bool preserve_conv_pending;
-> >  
-> >  	if (EXT4_SB(inode->i_sb)->s_mount_state & EXT4_FC_REPLAY)
-> >  		return;
-> > @@ -946,7 +948,8 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  	revise_pending = sbi->s_cluster_ratio > 1 &&
-> >  			 test_opt(inode->i_sb, DELALLOC) &&
-> >  			 (status & (EXTENT_STATUS_WRITTEN |
-> > -				    EXTENT_STATUS_UNWRITTEN));
-> > +				    EXTENT_STATUS_UNWRITTEN |
-> > +				    EXTENT_STATUS_CONVERT_PENDING));
-> >  retry:
-> >  	if (err1 && !es1)
-> >  		es1 = __es_alloc_extent(true);
-> > @@ -956,7 +959,10 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  		pr = __alloc_pending(true);
-> >  	write_lock(&EXT4_I(inode)->i_es_lock);
-> >  
-> > -	err1 = __es_remove_extent(inode, lblk, end, 0, &resv_used, NULL, es1);
-> > +	preserve_conv_pending  = status & EXTENT_STATUS_UNWRITTEN;
-> > +
-> > +	err1 = __es_remove_extent(inode, lblk, end, 0, &resv_used, NULL, es1,
-> > +				  &preserve_conv_pending);
-> >  	if (err1 != 0)
-> >  		goto error;
-> >  	/* Free preallocated extent if it didn't get used. */
-> > @@ -966,6 +972,15 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  		es1 = NULL;
-> >  	}
-> >  
-> > +	/*
-> > +	 * For now, to keep things simple we don't insert an unwritten extent if
-> > +	 * there are conver pending extents already in the range. Hopefully they
-> > +	 * will be cached once we finish the endio conversoin, however this can
-> > +	 * be implemented later if performance issues are noticed.
-> > +	 */
-> > +	if (preserve_conv_pending)
-> > +		goto skip_insert;
-> > +
-> >  	err2 = __es_insert_extent(inode, &newes, es2);
-> >  	if (err2 == -ENOMEM && !ext4_es_must_keep(&newes))
-> >  		err2 = 0;
-> > @@ -978,6 +993,7 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  		es2 = NULL;
-> >  	}
-> >  
-> > +skip_insert:
-> >  	if (revise_pending) {
-> >  		err3 = __revise_pending(inode, lblk, len, &pr);
-> >  		if (err3 < 0)
-> > @@ -1063,7 +1079,7 @@ void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  		}
-> >  		/* Check and remove all extents in range. */
-> >  		err = __es_remove_extent(inode, lblk, end, status, NULL,
-> > -					 &chkes, NULL);
-> > +					 &chkes, NULL, NULL);
-> >  		if (err) {
-> >  			if (err == -EINVAL)
-> >  				conflict = true;
-> > @@ -1502,7 +1518,8 @@ static unsigned int get_rsvd(struct inode *inode, ext4_lblk_t end,
-> >  static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  			      ext4_lblk_t end, unsigned int status,
-> >  			      int *reserved, struct extent_status *res,
-> > -			      struct extent_status *prealloc)
-> > +			      struct extent_status *prealloc,
-> > +			      bool *preserve_conv_pending)
-> >  {
-> >  	struct ext4_es_tree *tree = &EXT4_I(inode)->i_es_tree;
-> >  	struct rb_node *node;
-> > @@ -1513,6 +1530,16 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  	int err;
-> >  	bool count_reserved = true;
-> >  	struct rsvd_count rc;
-> > +	bool has_conv_pending = false;
-> > +	bool preserve_es = preserve_conv_pending && *preserve_conv_pending;
-> > +
-> > +
-> > +	/*
-> > +	 * Reset it, we will set it again based on if the range had a convert
-> > +	 * pending entry
-> > +	 */
-> > +	if (preserve_es)
-> > +		*preserve_conv_pending = false;
-> >  
-> >  	if (reserved == NULL || !test_opt(inode->i_sb, DELALLOC))
-> >  		count_reserved = false;
-> > @@ -1540,6 +1567,12 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  
-> >  	len1 = lblk > es->es_lblk ? lblk - es->es_lblk : 0;
-> >  	len2 = ext4_es_end(es) > end ? ext4_es_end(es) - end : 0;
-> > +
-> > +	if (ext4_es_is_convert_pending(es) && preserve_es) {
-> > +		has_conv_pending = true;
-> > +		goto next;
-> > +	}
-> > +
-> >  	if (len1 > 0)
-> >  		es->es_len = len1;
-> >  	if (len2 > 0) {
-> > @@ -1583,6 +1616,7 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  		if (count_reserved)
-> >  			count_rsvd(inode, lblk, orig_es.es_len - len1,
-> >  				   &orig_es, &rc);
-> > +next:
-> >  		node = rb_next(&es->rb_node);
-> >  		if (node)
-> >  			es = rb_entry(node, struct extent_status, rb_node);
-> > @@ -1597,8 +1631,14 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  		if (count_reserved)
-> >  			count_rsvd(inode, es->es_lblk, es->es_len, es, &rc);
-> >  		node = rb_next(&es->rb_node);
-> > -		rb_erase(&es->rb_node, &tree->root);
-> > -		ext4_es_free_extent(inode, es);
-> > +
-> > +		if (ext4_es_is_convert_pending(es) && preserve_es) {
-> > +			has_conv_pending = true;
-> > +		} else {
-> > +			rb_erase(&es->rb_node, &tree->root);
-> > +			ext4_es_free_extent(inode, es);
-> > +		}
-> > +
-> >  		if (!node) {
-> >  			es = NULL;
-> >  			break;
-> > @@ -1613,19 +1653,26 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  		if (err)
-> >  			return err;
-> >  
-> > +		if (ext4_es_is_convert_pending(es) && preserve_es) {
-> > +			has_conv_pending = true;
-> > +			goto out;
-> > +		}
-> > +
-> >  		len1 = ext4_es_end(es) - end;
-> >  		if (count_reserved)
-> >  			count_rsvd(inode, es->es_lblk, orig_len - len1,
-> >  				   es, &rc);
-> >  		es->es_lblk = end + 1;
-> >  		es->es_len = len1;
-> > -		if (ext4_es_is_written(es) || ext4_es_is_unwritten(es)) {
-> > +		if (ext4_es_is_mapped(es)) {
-> >  			block = es->es_pblk + orig_len - len1;
-> >  			ext4_es_store_pblock(es, block);
-> >  		}
-> >  	}
-> >  
-> >  out:
-> > +	if (preserve_conv_pending && has_conv_pending)
-> > +		*preserve_conv_pending = true;
-> >  	if (count_reserved)
-> >  		*reserved = get_rsvd(inode, end, es, &rc);
-> >  	return 0;
-> > @@ -1670,7 +1717,7 @@ void ext4_es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  	 * is reclaimed.
-> >  	 */
-> >  	write_lock(&EXT4_I(inode)->i_es_lock);
-> > -	err = __es_remove_extent(inode, lblk, end, 0, &reserved, NULL, es);
-> > +	err = __es_remove_extent(inode, lblk, end, 0, &reserved, NULL, es, NULL);
-> >  	if (err)
-> >  		goto error;
-> >  	/* Free preallocated extent if it didn't get used. */
-> > @@ -2288,7 +2335,7 @@ void ext4_es_insert_delayed_extent(struct inode *inode, ext4_lblk_t lblk,
-> >  	}
-> >  	write_lock(&EXT4_I(inode)->i_es_lock);
-> >  
-> > -	err1 = __es_remove_extent(inode, lblk, end, 0, NULL, NULL, es1);
-> > +	err1 = __es_remove_extent(inode, lblk, end, 0, NULL, NULL, es1, NULL);
-> >  	if (err1 != 0)
-> >  		goto error;
-> >  	/* Free preallocated extent if it didn't get used. */
-> > 
-> 
+I did a tad more reading and noticed that the scale is not shared, and 
+each of the channels has own gts-entry. I feel like I am trying to run 
+after a train which left the station already an hour ago... Yep, I know 
+I am late with this but - does the hardware have a per-channel gain 
+setting, or does the gain and integration time both affect all the 
+channels? (I think yes). Furthermore, I think that the reason for 
+per/channels gts-entries is the different "max_scale". I mean, both 
+possible gains and possible integration times are same for all channels, 
+but same gain and time pair will cause different scale on each channel.
+
+Thus, if time-change is compensated by a gain-change for one channel, it 
+gets compensated for all channels(?) I hope I got this right. And this 
+is why it is enough to do this compensation-hassle for one channel.
+
+I feel this is sub-optimal. The GTS should support this type of 
+device(s) better. As far as I understand, we really have just one set of 
+gains and times, and one gts-entry should suffice - we should just have 
+a way to have multiple max_scales associated with the times and gains.
+
+Oh well, definitely not a change to be requested at this phase of review 
+cycle. (But perhaps you feel like you'd be up to some more unpaid work 
+after this series is done?) :) 1I'd still ask for a comment here, why it 
+is sufficient to check just one channel's gts for scale compensation.
+
+But back to the print. I don't think removing the print is helpful. 
+Still, as I said, I don't think I will be the one debugging this, so I 
+have no reason to insist keeping it.
+
+What comes to moving the print in gts - I don't feel too strongly about 
+it, but there are 2 issues:
+
+1. In my opinion, it should be the driver author who decides if the 
+scale-change is worth notifying. Maybe we will have use-cases where this 
+is perfectly expected and valid? Currently the gts layer leaves all the 
+debugging decisions to be done in the driver. It's a clear split of 
+responsibilities. If we start adding prints to gts, we'll end up seeing 
+doubled prints (by caller and library) as well as debugs/warnings/errors 
+from library when the operation is actually normal for the driver.
+
+2. I believe the prints should include the device information, which is 
+not in the gts. This may not be as pressing issue as we currently only 
+export the devm_iio_init_iio_gts(). I still don't like requiring the 
+device information just for the prints.
+
+TLDR;
+- I'd like to have a comment saying why it is Ok to compensate 
+time-change for light channel only.
+- I don't object the print removal. (Although, I don't advice doing it. 
+Also, print is what 100% of drivers using this API do now, so why 
+breaking the habit here and making this driver the odd one?)
+- I don't like the idea of adding the prints in gts.
+
+> Robert feel free on this occasion to turn around a v6 responding to this
+> after perhaps 24 hours so Matti has time to come back.  It might just sneak
+> in this cycle but cut off will be somewhere in the middle of this week and
+> I don't guarantee to get back to any specific series before then!
+I have one more question about the driver now that I was reading it. Why 
+is the integration time and gain cached in driver data? I would assume 
+reading them from a register (driver uses regmap cache, right?) would 
+make this simpler. I suppose there is a reason, could this be mentioned 
+in a comment:
+
++struct tcs3430_data {
++	struct regmap *regmap;
++	struct iio_gts gts[TCS3430_NUM_CHANS];
++	/* Protects device configuration across multi-register updates */
++	struct mutex lock;
+
+/* Gain and time selectors are cached because .... */
+
++	u8 gain_sel;
++	u8 atime;
++};
+
+Thanks for the nice driver!
+
+Yours,
+-- Matti
+
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
