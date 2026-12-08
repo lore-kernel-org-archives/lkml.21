@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743364;
-	b=ChJbiJVdnelyPuxRRh8LmicbNh8mhYRjGsiRZ5cd0+d11qIZB0SKHL5V8jJ2eEf8GC1U
-	 XjiCC67liu8/bhpy2zINVIUbBPENYrGuA+nzFsoMbihU4P58OyFflAr2eLkGeg1Jrd8Ia
-	 4lDuPXCPVj2ytH+SS5O9sIuIJz+47aMlM8OsLyzmRM3fTxC5CyU+BM4yFN9pImufMjvn3
-	 cvm15uSumW6oW6dWuvdBoraMxa9mFIqHlARFcbmOGYzptt1hxg3JGNbmI0S/sEA3ULq1V
-	 EzgGf4ciIUO2Z4k8WV1TvO0sB5ua5GbYdgH04Ty3wHaQnYYbvj74amKl3xnsuFjGiFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743364;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796743366;
+	b=RbL4PC9hB7wNorIpFBvS/OBg+KVXkG4sv2Rw6AY4Gxu/mEJpAeFd4gQjmUlF2qoCD3R6
+	 DInVLaha0JU3SDnEPFShuYsiCo2l8s7oVSE7jjQcmt9lbtmnCXIEvmPWl4DYzkNECo3NK
+	 SGr+GQtBdHpz+5sV4a8uavounriFj3IyxAqj6a5Ges9bLr2RjXvA6c4hUszl1TZQwtyyS
+	 /BRH86vcjtUYeOPx31bUhPQ68DjE4+cKUr7dBn1tPfNFRWsky7GR2QhkjA53YZ3wtXPrg
+	 257ebzamJM1mj/s/q+gYvceneV09mq8NVbPDkRtwVF2b1vPa6cvBcpHQYrRdnBdKcxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743366;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=S1UVVFKn5GYH3nAXpZHfxv4vd5mDT6xnYkL7lYrY9+U=;
-	b=RW48CD1ICl6ElnhmJ5QxpErbOWEz4AoFP4Hs4tpVqX4gupSIzcVbqK4Mch/VMSfQdqT6
-	 tU5SJA8c2jM3soKtvq51WIsGUQuZALxtdMsStWlo1XsXk1LPfaSFarvhyssxq7oJUQeNo
-	 81Gv9JOJuEj+tj0dStwkUb5DdrEwbhRm68AYBggjpCNOrn/IS3lLbb5RazSQnvxxyuzPp
-	 M5dUyVNTXC2bzCXpxVxvYYgS4BfaxEWoBxracQ1Dj/B7pVm/t4ikR27eChMThL0Lvz8iq
-	 h0KIiJxDm3/8yN5nUY3uLVJ+1qqpfvluhHdgPXQAflgwiojT6lHxMyAla7O4wNxqBFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=jXJnG9KQwuQCsqzSnG0HvwHNvWxEj538u0XPJE5ojs8=;
+	b=uZ5L5bbSW0KpMTOdRWW3vtLfTNgqgwoM1EvaQorKoQyKu3vNvtcmBnd6FjcvxN07Z2D/
+	 ZELYM2G1ZbyC4+6hDig7Bgs3mtPEltS+tdpQo5olEQZDVoYgyDt7opj2ewcBBjJNoJsmn
+	 CWoI/SRvGNxDNbx+Tmd7IpqDLyep/+9pkNxLFVBMK/Wi4lxuZma/7YseHx6NFVy6yUvi1
+	 JlfQjPAI8F4gy8Pkk0HeCTVr3g1g2R2xS2YKPFm1AbxwoLRPfQRaeEvvdlRgD9sl1u01m
+	 kOFLepKPo5dJpivkUBM6cye8+BxYC/cWr5/Hc/+RKlD0reRbZGXH6sKXZRUtsaY9nQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O/5lmcey";
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gnibKxRr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9517B606A689
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:22:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9517B606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68AF606A687
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:22:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A68AF606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O/5lmcey
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso489937a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:22:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gnibKxRr
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-85ac281604dso2571141a34.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:22:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796743364; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Lw1K11wbKYPb8toC6QIv3V50IDJxNyIxAVY/A37lIwo/9e58mjHmD2LD4PD5busDh8
+         vEtpwIGLMAnMgoOexZD7O4msNjEW498hdH2dXlHi/Yy3bgjc3l8caPB9HWPrMBcAwDuO
+         M7Y00pnBs1Kr56abyUQ+P2BJdfK6Io54rjnU3qM6Po7A4H6oV3NA5Rf2WUbeCT1Ejd1Z
+         G8TFxhPgfBfpVukXJ6d+dJLvoUw+C0iFG+8T5yaOVOX08ghlqMM9QcRFWHjUja6vU9rL
+         iWZfvPUZbqAxNiJ0zpDc+l2unVJ3zyYr5GyMprjEal+FoH3fJcqxs5xbV6zue0RAALz7
+         uLYw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=jXJnG9KQwuQCsqzSnG0HvwHNvWxEj538u0XPJE5ojs8=;
+        fh=7jbzZRoolA/lPrFCYto88KG4F64b7yOX9I8hDAuo+n4=;
+        b=A7oskxhe8jAgNCpgy/JYoSY0tYcxusHPS1NSIOhFWCRHr67awRjZwtAC6cyn94M2mh
+         74yALb5MaVamGQSUm+EZs5ZdvZ/RwlKEL0A30lrF0a8jUC2BUshEFmGSjX3PyJCvcpzN
+         wBAgEuNPO9pCpDVupQarXYAck8GiEeAn3bWpbcsY3RBvhvFFX9OTXwqNNAIz2oAfpRoz
+         cFkajxq+UVyuv5lHWmVc+5Coy/QgtzVFrLQeN8nItaXIFwzfUjihF5KEgCb4+fg8yd6x
+         cca/f4wS15o9EcMcTmcShZVKGjv47ahnTYauYJfeWjnZXu7RF5xMvE4+8bECgyzE/i9C
+         MXcQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743363; x=1797348163; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S1UVVFKn5GYH3nAXpZHfxv4vd5mDT6xnYkL7lYrY9+U=;
-        b=O/5lmcey31VPGxAwPjT7ESatuUBN1D5DYSvPvsXd3b6z/Rw9+mjlfmvyAOvpPbw2jc
-         VtnHS85F2ycPr25WBE4rgJreUes+TSaQ+ROeW0lfoW4CcFucKcy6bhtAn+5/RgoC/ebt
-         4Ah0nnkWIC5XAP5SmLZoaVhYk3WU72Vde2ikLavo1wd+ya4iS4OLu4Q4dqnT8dnMrAMY
-         JROMI/efahLO5+M8d/H9bvx9xZlQWmPjVyd/kWTpq35OCQaLkupP0ko+Bn033uIiUN3i
-         vV62wqT1xXS6nw/StWjnw6TgdwX6axsHdGeSZTyiFCy0EAYo+vo/N0ez8rJlDwwWLLPB
-         Oi7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743363; x=1797348163;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=gmail.com; s=20260707; t=1796743364; x=1797348164; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S1UVVFKn5GYH3nAXpZHfxv4vd5mDT6xnYkL7lYrY9+U=;
-        b=pE1PCsEUcLbigAT2xp190xfEPeA7IvR3KdCy3ZlDdGhO2BjSPmJx0NAjFmsjbpuGyl
-         jvyfsk1iwXe/2tcvQuaXZL74Opmq1rgTEO/RSU3Rvafg/Zhjpi0tO9utTBQTyQupMdy5
-         3w9IBfnnAOuO0g0TFWMBuX4zK1vuwoFEp/EuGIy6r4brXEUz6RBesu3tFOKue+wQWol3
-         9RBD8UuXJRqkc3M3MSCcmiZTtnPDOUvHQpCyXf15bUDDq4MWKEvWY8AFsbh0hYeOYivc
-         DKwjlhM8wsn1XofJ9TofNbMaVKd2rw/Yk5m93h0HgMzOUZ4LaJQmEhE5aGO5l9g669Am
-         j00Q==
-X-Forwarded-Encrypted: i=1; AL+hErGgXeMTaJAO2tfx2eG3lWMFqky+YOMiL+3owPN+PA3TGGwKpLAhmV/m7jdZbHDjpO+J90NEKvbcBtGAdHQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4NHMhOs10xlPVJZwd1bzyVlaMXb26FiQwuEHdgsSATKGDSI5z
-	qQGhjA5E2GRQBF4FXvaz/MPfyAdZD68NMhG2MOYfDcM+89XZv1BsUON6
-X-Gm-Gg: AZFdTZe9MIR44EDQGoMx0a45g69oST8NPyLoX4HVRx940Yyy9wxiKd6xrcHj1Qja4dr
-	qf+yUtR4t8Gzue2JoCd2Uz+naUX9GTephu38G6IK5yxPVqqVRtQb/mfAv0BckaboQMKbjD10yHP
-	TJiSCK0kvq8bluZYuOYzwHrjdF4oBnbc37Kc/AqwBjehZtlLvmYOHovYe/Wr9pW/1HbpKjKdNOw
-	Vd4K5Uf6PnUETUG7O9+oNPhIx/VHW0nzMSBpK14V7Ckzs+7QAaiJQoV/CNVg0CTSj0MljYKB/VC
-	JxmP1d20tRaVM/b2ZEmiobRQrffIiivEN+5aoGKyHqLmQ6nVPfflUSI7s4IeevDhdku2w781rDl
-	5GCZ4ygS22Y6ZfktBBCYfKTinIC3MvbjZExiu9JYDm8u9t3oFolT0mXlUcFiNGBOAIas8mQvze9
-	XH6SwcpcnIgiKN9srPf2mpJm2DKt6KSKJCnH3oqeVofg1lMVH3jj8z8VpV69Ds7x8t/iC4GUKH/
-	CC2ZnMa+Aj5/YdNnoDilkADbROe4YIJ7kGn8EoEcmltRB75WgANIbCutR+ufOHTaBwMNIMF7Oou
-	aac4HNFzKf0oSc60FRG3rXFADXP/AiI=
-X-Received: by 2002:a17:90b:58c6:b0:3b5:32db:116 with SMTP id 98e67ed59e1d1-3b5e06a0844mr11719726a91.27.1796743362973;
-        Tue, 08 Dec 2026 07:22:42 -0800 (PST)
-Received: from cryptic.lan ([2001:569:7077:be00:9ec1:8c50:6c3c:d1d2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f821229sm2396735a91.2.2026.12.08.07.22.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:22:42 -0800 (PST)
-From: Allen Pais <allen.lkml@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Allen Pais <allen.lkml@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Frank Li <Frank.Li@kernel.org>
-Subject: [PATCH v5 25/30] dmaengine: mv_xor_v2: use channel BH helpers
-Date: Tue,  8 Dec 2026 07:19:42 -0800
-Message-ID: <46a1b04ca3f2fd039b39109e842d5678bdd2b77d.1796741956.git.allen.lkml@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796741955.git.allen.lkml@gmail.com>
-References: <cover.1796741955.git.allen.lkml@gmail.com>
+        bh=jXJnG9KQwuQCsqzSnG0HvwHNvWxEj538u0XPJE5ojs8=;
+        b=gnibKxRrC9mZ2hvjSdRM+UgelIRlLL7rvwwbmUFotu+O/OqKW2LU4AZzxlQZy6hlJL
+         /8Ax7ohXagLLhlrg38M3ljYfw2K1+rkttZiNVK0iQKuvMtfAADuFqLO/JpuRKYrE+kzH
+         Lahiz8VBPXkosIawBxay6NWfgN7bAGQKkIAhz8Kq77rNqqe7bNMvLbx9WmnlusrAD9cO
+         ndkSl+oGGajWsuhhGq2+UWFvBAPlyhTrU1SPIb9L0bItEb71+FSosD8DdGKtmXjivTW5
+         Kxvf0cy3ntuBqU4oWFPX5AafpDTlnQui+j67jlUVi4AmfdmSsdwMHlbImyfwkPFmE4KE
+         IQkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796743364; x=1797348164;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jXJnG9KQwuQCsqzSnG0HvwHNvWxEj538u0XPJE5ojs8=;
+        b=ISjOes41MFrmMuhI+tk0Px4LeyvdOD0hdpbWqHzGRwdKnVuLEMHr++UCKSY0fsHAzD
+         /y1onh3XJAmZ/xiUftGMWKEPVT6bZIPZHZAdNGToXbNf5SMP96vlvCR6RnyGlLAW90Nd
+         6jHyT0CNvsMTXRi1Jg2V+MwHJhT08bcxuR77Yj2HA4ZfF+VSnPYtKRz+GtUQ+AqGu2FU
+         DYYpda12+YdL/GnBOv7t6IKt6LHlLaAbHVRDH0X07WoIVFT5jW+29ACYHZd4fgwdExmt
+         57AWQ4mym3QbMaNTjbGYfl75iQdxG4UogV1GnyM6xuexBsevVVSYKSkbDKdyH78SWBhB
+         FlMw==
+X-Forwarded-Encrypted: i=1; AL+hErFuGJjzD+K5YYr57xaO1qckYB/xSiX13r5Xky0UCelBy6MI74lWeq12cg1V+jmNYQn6oegin2Iv2AQ8Iw0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+B4a+lgq+JNswyfBWyOg/kMdqdR/H/rn4uRGomlvBOubqMzktT
+	TsJT2t5PYP2J1BEaC/PkrQyQCqnHIAh7G9etg06zCVFSDxCTgHy1pDEG/1dHddARuf/QfelBhnf
+	XBuGveLujyrEo/61za6Dast1ygdV2i7I=
+X-Gm-Gg: AZFdTZeX3tDAFTwnm/9HGegt+OuOmKh4LltaBx5Wp8fFLVQX0CrxfpCBC3PYAgsTktw
+	29YwbsaM8/MHfD2V5dzwDqfbSU39m0WGdWxxrlhgS6I/7kGVQ1V2G6i2sOkPl9igjrPMrUBP1J5
+	EB2ivDj39CIhP+5S38Xs4lruBV0WkWqv8+DklVMu2LvnM77d03gXTh46qWszvAkVfRdmW5vlwZX
+	VPHuqt63v3wSrCyrS2vTQuhvLEfNr6z5DHBODE4U7YH/87HMuAqe6PX/+SLn0oGFwgkzpOoTNoa
+	5txBKR06dpLCSLwIJEr6vZdPelQYjG6pDBZdnMsMW7acug4u40RGFQ85hBkddlVz+neiAc6Kk3P
+	PRzZMn8ZaPP9z77AtzkUq55AcjK6MUoozlLhtjHy8J2J2f2L/44j+sK+4A34=
+X-Received: by 2002:a05:6820:339b:10b0:71b:c1a8:c924 with SMTP id
+ 006d021491bc7-71bf2072031mr8232510eaf.19.1796743364430; Tue, 08 Dec 2026
+ 07:22:44 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 8 Dec 2026 07:22:43 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,91 +103,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Yuhan Ren <kh05ifr4nd98@gmail.com>
+Date: Tue, 8 Dec 2026 07:22:43 -0800
+X-Gm-Features: Aa3M54qVMk1MoPR7mBra5rFeEpnRtI-wiOVu9uO8cwKX9HdqBH9JIyRimwzaxg0
+Message-ID: <CAOFUVe7JmbqJ5qspJ=bm3fow=Rw6=ze+eWGDzv+CJHaFQKZn5w@mail.gmail.com>
+Subject: [PATCH] configfs-tsm: Reset cached report blob lengths on free
+To: Alexey Kardashevskiy <aik@amd.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Lukas Wunner <lukas@wunner.de>
+Cc: Dan Williams <dan.j.williams@intel.com>, Tom Lendacky <thomas.lendacky@amd.com>, 
+	linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Replace the device tasklet with the per-channel BH helper so descriptor
-callbacks run through dmaengine_*_bh.
+When regenerating a TSM report in tsm_report_read(), the cached
+outblob, auxblob, and manifestblob buffers are freed and cleared to
+NULL, but their corresponding *_len fields retain the previous
+generation's lengths.
 
-Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+If a provider succeeds without populating an optional blob (for example,
+sev_report_new() or sev_svsm_report_new() returning 0 when a subsequent
+request receives an empty certificate table), report->auxblob remains
+NULL while report->auxblob_len stays non-zero. A subsequent read of
+auxblob then passes a NULL source pointer with a non-zero length to
+memory_read_from_buffer() in __read_report(), triggering a kernel NULL
+pointer dereference.
+
+Zero outblob_len, auxblob_len, and manifestblob_len when clearing the
+cached pointers in tsm_report_read().
+
+Fixes: 70e6f7e2b985 ("configfs-tsm: Introduce a shared ABI for
+attestation reports")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuhan Ren <kh05ifr4nd98@gmail.com>
 ---
- drivers/dma/mv_xor_v2.c | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+Verified against mainline commit 36727e33dc6a ("myri10ge: fix arm64 build
+error").
 
-diff --git a/drivers/dma/mv_xor_v2.c b/drivers/dma/mv_xor_v2.c
-index cad4d4fb51ac3..14d563ec6bf0e 100644
---- a/drivers/dma/mv_xor_v2.c
-+++ b/drivers/dma/mv_xor_v2.c
-@@ -139,7 +139,6 @@ struct mv_xor_v2_descriptor {
-  * @reg_clk: reference to the 'reg' clock
-  * @dma_base: memory mapped DMA register base
-  * @glob_base: memory mapped global register base
-- * @irq_tasklet: tasklet used for IRQ handling call-backs
-  * @free_sw_desc: linked list of free SW descriptors
-  * @dmadev: dma device
-  * @dmachan: dma channel
-@@ -158,7 +157,6 @@ struct mv_xor_v2_device {
- 	void __iomem *glob_base;
- 	struct clk *clk;
- 	struct clk *reg_clk;
--	struct tasklet_struct irq_tasklet;
- 	struct list_head free_sw_desc;
- 	struct dma_device dmadev;
- 	struct dma_chan	dmachan;
-@@ -290,8 +288,8 @@ static irqreturn_t mv_xor_v2_interrupt_handler(int irq, void *data)
- 	if (!ndescs)
- 		return IRQ_NONE;
- 
--	/* schedule a tasklet to handle descriptors callbacks */
--	tasklet_schedule(&xor_dev->irq_tasklet);
-+	/* schedule a bottom half to handle descriptors callbacks */
-+	dmaengine_schedule_bh(&xor_dev->dmachan);
- 
- 	return IRQ_HANDLED;
- }
-@@ -346,8 +344,8 @@ mv_xor_v2_prep_sw_desc(struct mv_xor_v2_device *xor_dev)
- 
- 	if (list_empty(&xor_dev->free_sw_desc)) {
- 		spin_unlock_bh(&xor_dev->lock);
--		/* schedule tasklet to free some descriptors */
--		tasklet_schedule(&xor_dev->irq_tasklet);
-+		/* schedule bottom half to free some descriptors */
-+		dmaengine_schedule_bh(&xor_dev->dmachan);
- 		return NULL;
- 	}
- 
-@@ -553,10 +551,10 @@ int mv_xor_v2_get_pending_params(struct mv_xor_v2_device *xor_dev,
- /*
-  * handle the descriptors after HW process
-  */
--static void mv_xor_v2_tasklet(struct tasklet_struct *t)
-+static void mv_xor_v2_tasklet(struct dma_chan *chan)
- {
--	struct mv_xor_v2_device *xor_dev = from_tasklet(xor_dev, t,
--							irq_tasklet);
-+	struct mv_xor_v2_device *xor_dev =
-+		container_of(chan, struct mv_xor_v2_device, dmachan);
- 	int pending_ptr, num_of_pending, i;
- 	struct mv_xor_v2_sw_desc *next_pending_sw_desc = NULL;
- 
-@@ -760,7 +758,7 @@ static int mv_xor_v2_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto free_msi_irqs;
- 
--	tasklet_setup(&xor_dev->irq_tasklet, mv_xor_v2_tasklet);
-+	dmaengine_init_bh(&xor_dev->dmachan, mv_xor_v2_tasklet);
- 
- 	xor_dev->desc_size = mv_xor_v2_set_desc_size(xor_dev);
- 
-@@ -869,7 +867,7 @@ static void mv_xor_v2_remove(struct platform_device *pdev)
- 
- 	platform_device_msi_free_irqs_all(&pdev->dev);
- 
--	tasklet_kill(&xor_dev->irq_tasklet);
-+	dmaengine_kill_bh(&xor_dev->dmachan);
- }
- 
- #ifdef CONFIG_OF
+Reproduced the NULL pointer dereference live on an AMD EPYC 9474F SEV-SNP
+guest (6.8 kernel, unmodified tsm/sev-guest) by populating a 4096-byte
+certificate table on generation 1 and returning an empty certificate table
+on generation 2, then reading auxblob (Oops in memcpy+0x8/0x10 <-
+memory_read_from_buffer <- read_cached_report <- tsm_report_auxblob_read,
+RSI=0, RDX=0x1000, CR2=0).
+
+Found during AI-assisted code review; root cause, bare-metal Oops
+reproduction, and fix were manually verified.
+
+ drivers/virt/coco/guest/report.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/virt/coco/guest/report.c b/drivers/virt/coco/guest/report.c
+index ad400fbe53f0..ff3dd6065b5a 100644
+--- a/drivers/virt/coco/guest/report.c
++++ b/drivers/virt/coco/guest/report.c
+@@ -308,8 +308,11 @@ static ssize_t tsm_report_read(struct tsm_report
+*report, void *buf,
+ 	kvfree(report->auxblob);
+ 	kvfree(report->manifestblob);
+ 	report->outblob = NULL;
++	report->outblob_len = 0;
+ 	report->auxblob = NULL;
++	report->auxblob_len = 0;
+ 	report->manifestblob = NULL;
++	report->manifestblob_len = 0;
+ 	rc = ops->report_new(report, provider.data);
+ 	if (rc < 0)
+ 		return rc;
 -- 
-2.43.0
-
+2.56.1
