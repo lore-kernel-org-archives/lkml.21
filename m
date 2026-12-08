@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746318;
-	b=oegNNKWHe2CeMXRybccu4bv+F43p4cEZZefcI+P2wIbqxikmCiDg5W6oJIc4mHPyYbWe
-	 59WlnGCTJHFR7Xzz7KO0sCmhQ9ziYXxBjtiPnBhxoTpLihxeeCraQdeWxUm7Uc5w8ZF+m
-	 s/i2rCOl2KVRVH2IqsWql0NuJW/Zuc/yhWp9Zo9yyw4Dj0hb2vlb5oizAfDQzs5UHNBLq
-	 xxCL5qfZxckI5z4maiCEWTnUJeaXgO+kSiheH3+tCa7ahrD8KAu+zRwCutFX0U2N7LQpC
-	 AojCm9DekVtNHTBmzdvMThVUntyticx+QX9rhL+1fJf8fuubmzrZQIsRdHpm0lRzpIg==
+	t=1796746325;
+	b=ZjD3KClmwc6BHd8K+yV2Fpz+4ZLsia95VKI4G3xxiVrYt9iWV/m0bwGyUpwOEcEP5XvK
+	 GCm8Mv17TGtsL1pfgfs6zN8v2I5T1s9C3wiko8ZrXxJteVtxO+GxK2QuwUDeaIPHwbq3s
+	 R6y3JhrR7lA+WyhF7AzNAQytPxsunjuGeVMg1w8sLpdo7Qren4gGs5Irdxbztc+Gefhw5
+	 RJfq0XS6JOzj1pnCTVYXCbGom/SR13MwLfq3L2VwcYZL0yOHd77GlwPRCPKQ0JpFWp3f0
+	 jYUex7ZPrSMidQ9wraN7JsA0YzeHGlEC9a65foa39mHfmDyTTcB0KwQtAO6N6qNkq4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746318;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3AVshb/as4/Owci9KIAyrWIfC/LSuXklFBPvmnUf0Y4=;
-	b=FYQcjAO4aStZH8FbzxBsYf1M6S4DZcxQys8dvSgzVo2t0ZSsJuu3h71F/YcpTikirE3h
-	 69JAOiswV9y4SVcNxblvZz+mXrFkKsnlZfASNWTXBJ+aVSRcsPQ9OGhEQZCxFoavY3CZp
-	 OfvLXaPy4wQipRqAYpyRt7a5xRpaTxb2L7/8kgNm2qGjqknzzqRLBEADJNoVYvFBHCQVf
-	 72KfP1DpM+IduGYi/3/Q0OWElL5TFSMxaEy+hu5WMZdWI+DoFy4Rzn2GN98AvkSMs3hUk
-	 Ez5xR7DrD1oQlYmKM0Q/wfgGGZExdSLFt6ZO3OX2g8DTY1hZ3q+91sCKUqdl07i0bEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746325;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=QE9saT0TxvRaDVUIAeQUIhJuATdj6tptA74QAG/B2Jk=;
+	b=paZSzuLQjZtdbKg+NDBuGFAc+piWCgskZKYV6GiytHE6lNC1WhpBXgFM0xzMV05ht/aE
+	 PNJA9hSRh9Tg+FKoOR0urulAnyG23a7b5t4pQscERvG0fq4TqXB6JGAGzfBzU1db25003
+	 vAqOkqP8pg58GenwzWbqjVjPm9206oVSDe5X3VreAd6Ol9OgTSqK3u/cFwD0BUH1/Hmn/
+	 GcYdHBuNIQ+HY/vBtP/v1Jkgu7DrETSCePDuZAtb8dtVmExIlGqkIL2a8g79Pe3W3zWn3
+	 aWg/guDxZrcAs16EYV0SltRgrwCufGAbfDBiXm1QCN3OX6NngEClsfOzgF0wSTsOqaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oWRfPALu;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C325A606A33F;
-	Tue,  8 Dec 2026 16:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C325A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=L2vD0h0e;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BD0606A338;
+	Tue,  8 Dec 2026 16:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54BD0606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oWRfPALu
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3F9181476;
-	Tue,  8 Dec 2026 08:11:49 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C92A13F86F;
-	Tue,  8 Dec 2026 08:11:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796746312; bh=O93JQ0+gh5jY/8vfQFPP7IYsV1uWS1r+bpIMpToEH2I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=oWRfPALuT/YnhpHqY3Sb37RoU4B+EbdtMaDFYnExsPzzV5MyThiissztmHi0XGcKG
-	 61/5DXLeEWluhfC2LQ1auDM6L7gPoU1NGTi4FUXzFN/FIlb365aAbQTVzuuLASiwIj
-	 So1iCSee6GRtG+nV0lBTfgEEuKxMJKj6hXsJL7HY=
-Message-ID: <fca7f532-4792-4f06-891a-89bf6d7745b3@arm.com>
-Date: Tue, 8 Dec 2026 17:11:46 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=L2vD0h0e
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jkP9r5CCQz9s1x;
+	Tue, 08 Dec 2026 17:12:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796746320;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QE9saT0TxvRaDVUIAeQUIhJuATdj6tptA74QAG/B2Jk=;
+	b=L2vD0h0eIN67blg045ySvebJ3QDNpNXfnKf3YrRVVyH/IIyTrD/ZGdjsXUOvEG+ujm23Gg
+	2qIjMGwJkLq3LT2ItH8Zaq82ef4AmQyPJVpp2qEGA04TgwxDa9lLz1aHtlrBcCo43s5bGu
+	gLvHzJY1EUxJvVQYQ5xeDocsZIcRtUu6QCUzUye4dnEuTImtoDDh6mTil/f8LN1cHgc7Qi
+	VPUIw3+fncQEYQnVFAFmuRdmcWYd1Oy742YP4KKup5Wabcm/pRxny4EtCAaRg0tmpHbWmq
+	CGWos3gkg5xIjr616ZFfEEaJ+R0DL1NK24T1LGAvzHRE75f9w7Tk8Ub/SMoSfw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev@vger.kernel.org
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	David Ahern <dahern@nvidia.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: [PATCH net-next v2 2/4] ipv6: check nexthop-object dsts under RCU and require their route
+Date: Tue,  8 Dec 2026 17:11:39 +0100
+Message-ID: <7130199338cdd4966b7493378147a2bf86f68c6e.1796746099.git.ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796746099.git.ralf@mandelbit.com>
+References: <cover.1796746099.git.ralf@mandelbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,62 +83,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Hans de Goede <hansg@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
- <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
- <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
- <5467354b-4403-4b60-bb8d-024dda9a5ece@arm.com>
- <2f6d2498-4b02-4d13-8d72-50af4db75f9f@sirena.org.uk>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <2f6d2498-4b02-4d13-8d72-50af4db75f9f@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jkP9r5CCQz9s1x
 
-Hi,
+ip6_dst_check validates a dst that carries a sernum, which only the
+per-CPU dsts of routes using nexthop objects do, against the generation
+of its device's netns. It does so before taking rcu_read_lock and
+without looking at rt->from.
 
-On 12/8/26 15:49, Mark Brown wrote:
-> On Tue, Dec 08, 2026 at 03:36:37PM +0100, Andre Przywara wrote:
->> On 12/7/26 17:41, Mark Brown wrote:
-> 
->>> It's a MFD series.
-> 
->> So you mean it's purely Lee's decision then?
-> 
-> The first four out of five patches are MFD patches so we need him to do
-> something with them.  Jerome only posted these on 27th November, just
-> over a week ago, so we're well within the usual responsiveness levels
-> for MFD here.
+Reading rt->dst.dev outside an RCU section races with the device being
+unregistered: dst_dev_put and rt6_uncached_list_flush_dev point the dst
+to blackhole_netdev and drop the reference on the old device, which a
+caller running preemptible, such as sk_dst_check, may be about to use.
 
-Fair enough, I was just worried that we miss the merge window with this 
-and the DT patches, which would be a shame, because I think everything 
-looks ready. Lee was already happy with v8, and was asking for a 
-"rebased resend", so I was hoping this would go quicker.
+Ignoring rt->from lets the dst validate after its route is gone.
+Deleting the route clears rt->from but does not advance the generation
+the dst is compared with, so its holders keep using it. The same will
+apply to a superseded dst kept on the uncached list: when its device is
+unregistered, the flush clears rt->from and points the dst to
+blackhole_netdev, whose netns generation can then match by chance.
 
->> Would it be fine if Chen-Yu takes just the binding patch from this series
->> through the sunxi tree, so that he can merge the DTs already? Or would that
->> create more headaches because that might collide at some point?
-> 
-> The binding patch is also a MFD patch so I'd expect if it's going to
-> conflict with anything it'll be other changes in the MFD tree, and that
-> does absolutely nothing to get the regulator patch applied since that
-> has a build dependency on the MFD code changes.
+Do the check under rcu_read_lock, read the netns with dst_dev_net_rcu
+and reject the dst once rt->from is cleared, as for other dsts.
 
-Yes, I am well aware that this wouldn't help with the regulator code and 
-thus the functionality of the platform in mainline, but keeping the DTs 
-out of tree for now creates a lot of prerequisites for future patches 
-(and there are already a lot, blame AI), which is getting somewhat 
-painful. Extending this state for another whole cycle doesn't sound very 
-tempting.
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+---
+New in v2.
 
-Cheers,
-Andre
+ net/ipv6/route.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 3786c1f2ec6f..24271463a5aa 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -1482,7 +1482,7 @@ static struct rt6_info *ip6_rt_pcpu_alloc(const struct fib6_result *res)
+ static bool rt6_is_valid(const struct rt6_info *rt6)
+ {
+ 	return READ_ONCE(rt6->dst.obsolete) == DST_OBSOLETE_FORCE_CHK &&
+-	       rt6->sernum == rt_genid_ipv6(dev_net(rt6->dst.dev));
++	       rt6->sernum == rt_genid_ipv6(dst_dev_net_rcu(&rt6->dst));
+ }
+ 
+ /* It should be called with rcu_read_lock() acquired */
+@@ -2831,9 +2831,6 @@ INDIRECT_CALLABLE_SCOPE struct dst_entry *ip6_dst_check(struct dst_entry *dst,
+ 
+ 	rt = dst_rt6_info(dst);
+ 
+-	if (rt->sernum)
+-		return rt6_is_valid(rt) ? dst : NULL;
+-
+ 	rcu_read_lock();
+ 
+ 	/* All IPV6 dsts are created with ->obsolete set to the value
+@@ -2843,8 +2840,10 @@ INDIRECT_CALLABLE_SCOPE struct dst_entry *ip6_dst_check(struct dst_entry *dst,
+ 
+ 	from = rcu_dereference(rt->from);
+ 
+-	if (from && (rt->rt6i_flags & RTF_PCPU ||
+-	    unlikely(rt->dst.rt_uncached_list)))
++	if (rt->sernum)
++		dst_ret = from && rt6_is_valid(rt) ? dst : NULL;
++	else if (from && (rt->rt6i_flags & RTF_PCPU ||
++			  unlikely(rt->dst.rt_uncached_list)))
+ 		dst_ret = rt6_dst_from_check(rt, from, cookie);
+ 	else
+ 		dst_ret = rt6_check(rt, from, cookie);
+-- 
+2.56.1
+
