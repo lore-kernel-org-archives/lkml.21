@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689333;
-	b=1l5mdv3yJfTgi5Rrs144QMPTBXoW/0bLG6MOiRFFARmqDM1kasG4TCFGNA3U+TLLBZwf
-	 rNAnPY4ThtawVG4j33iQWO4eeTjjwhNYO0mFIU6a58DVV8vxWkPqJz5tdWQhj5DBwKSLA
-	 AzrNq2bQyj8VRGL7jabgluToS0sBEruFKm2hL8I/Cv7ZuEDLCJVjeoswhd6IgWmGMsjTZ
-	 4ZEocl66Snm+Rz6xVlAXu9qJlXfCtfEyKN3yce1J9IEJju6/yKAaVqzBb/JkUuzRVpUNk
-	 +qqnGAranAQuYtBWLh+mt6oATXOD4L2CazzEDJcdx+pNCoTSqn8hGwviX9lipvZR9cA==
+	t=1796689382;
+	b=S35tSWxZ0Hy88aXB1AAKO4epe/xiaJLmOzPnVrHVfObzim5awFPJTLyFE1Svi6GrWQGE
+	 QcRePHnLnDJG73UTTM0c7LpE0hB3mqAnW3qGocYpI3Qc/LiQUMm1aRwo6qONvXKYiEgHt
+	 25ugLErEqgi4yM8A0lG2ymz7DGE6M2QQcT+V36uinfvMd8OcT8MerWBCBseHouQlpGfcW
+	 BsuqlVDc450XX8dwtNdkt7sIVaTn1zKFbmlA17mSVhsQfB9xmo6Y4lIl5/zBf8/tpdrND
+	 YtLMmTVH39X7WOqng634GavNxa7/KMaylMV9DbBZKd0GPhN2AV9eQxOjGjaVnpkbz3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689333;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dsHK1hLr4UpHW7NHc1xgq5S/IzzWmdh4lIDd2Hg9BVw=;
-	b=uqMnems0BCYrrgOJGNJorCugmvZd4l44BH+mZ8eRD+9Kn+S8btHX+Gkv2UZt/YS32HFw
-	 BY9nPa9cuRUufF1mN2MpO/Sgw6L/O5iyOqPsrkBG00m7I7ZWyhUq2s1EaAzfy9Up14dD0
-	 2VhB5wHrXlglBmRHulcvOWHSD1gSU3c411+IROLGOn9+PWUv2s28RSVUtoaa49xFBcbC2
-	 iB2zSXqbslSB2RyRNLfSV4JACiQj2MaZpyzGYng2y8iN7yU7yK/RyTn+4M6xtTAfnetmU
-	 lnxcF2tFo3i9o/JQhtyR7/1DbgvhM/Ke6R2n+Byjnz2HbaftIVROm/fpbpR8Lm1m8LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689382;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
+	b=Dp1KzMEXYMNk4bxYr+Tb4xT8rqb2mcgGaPM0l7vOWeWPHYyxSrSJO44M74xp/igZxtdV
+	 RL3fA9PgA9BcBDMjXlDv0c7fKDcjhiotzuM1HG9vXmej5FcTWdQcA1VL3akNOvvyQT4oe
+	 aLdOOpdUld4AFz/CLZ52e1EgTZHVaSHPtkwf9CJ0Pus46Vvf0fljwHw+OP7bKMhiPn9v8
+	 NPeNih/ZbR6uY3y4m6CFlRuoX6H85ityUuBn23EosPmRDQxy42Ua3nVHMm0MJJ0c5XIDb
+	 91KdnZsILk+i0DMk/SWGr4edVU/aB6LVAppb7SQ7w8G9LrHk6I/eRkB0jT03Z/U2JPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opRdnHEB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25588606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20526606A31D;
+	Tue,  8 Dec 2026 00:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opRdnHEB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A366B1F00A12
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:22:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 122061F00936;
+	Tue,  8 Dec 2026 00:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796689332;
-	bh=dsHK1hLr4UpHW7NHc1xgq5S/IzzWmdh4lIDd2Hg9BVw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=opRdnHEBr2+xGr3I4Hiw21FhII3nrgWCZkJetGNjB3NFReUQmYrsD8NJ+KUQiL1xd
-	 IqRmK7DskLCzfo05t2F6teLbkZzgK7nxwewSxrePFR6CnEOUx7jiYLm5dSx4pfjg21
-	 UFli/yhI3dRvWmSQUEqvaLDMyJp1BNxBtYy0pZg0LT6outlgxjlkAYtDY1bzr2JLOK
-	 tiKjz6RjrTmBdkOnzHI19Zh4MRBjhxSAnVCth7OzUc2ovTXLJpyAbCLUPjmqEyDcxe
-	 6wpRLKzkCOb+MwPBZNOF/tyE2NqdEcZsGgtZRKryOjEEjHtWvxwbltyxo8KM23LMG2
-	 wkZPZOECNhpgw==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so1258976e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:22:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH6mmstinOKYsCAkdnjKHRVlednY9+A6vbvE2QKVdvmQvPYLX8GBeOKn/9FlHznIMsxciQX8G+TxQe0myo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZp09LNxfpsxmt8zPq3gRhFwZG5apZRMNhZ2ZEV3Tg+/ur+XuB
-	l1GjEiU7JjoXIoqHyl1AV34PAhEhY4VR10oObhQLhKBSFSBpD8yh4FGgS2TjkuwezSF003gYiWA
-	UmE28cf8OL++O5tXcdXUDW0qZEXbuQWc=
-X-Received: by 2002:a05:6512:6384:b0:5c3:97bf:f3b8 with SMTP id
- 2adb3069b0e04-5c397bff57emr1323099e87.47.1796689331421; Mon, 07 Dec 2026
- 16:22:11 -0800 (PST)
+	s=k20260515; t=1796689382;
+	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=OqUd2uDYfm3ChSwRCBQ2ecxn5NNiLbeBo64zbSWzxMn00zeV8u+jjFCZEvrhj4fk2
+	 UIu4xsvrcCXWdgsFmkGyfYqcFL0kk/lo88ySk8YjNKVaFigXGZMX6r9zxYbhEBAWtG
+	 Gu8spdGt7CJt+HuUtbElFiPrbYnMSuun7FFw/8sVrHAhq4Vezyj7nQuP2naRAMivbW
+	 rfFAzNBFltajEbwXV80uSxijUePi6fGMIZd4OsItBy+YZV53YIf4qkEBkIbFPB5uxK
+	 gj+Q+4fQcAuytPiD1f3T7DQj+wl76tvGUQ1wnPgY19j11rMRT4TvvuRUm6vkoIl0N8
+	 VXZ5SImTr7BLg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,56 +49,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
-In-Reply-To: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 8 Dec 2026 01:21:59 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkPQotzvBkEgGxVBqr+teffF0ZA+ugcugSuFAQSEK-LxQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pugRaMy8HPGko9kYGJTX5Ga0PaD6D6bLHO4jfedcwRhRbqLcrHJtCTWMk
-Message-ID: <CAD++jLkPQotzvBkEgGxVBqr+teffF0ZA+ugcugSuFAQSEK-LxQ@mail.gmail.com>
-Subject: Re: [PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA SRAM
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, linux-pm@vger.kernel.org, 
-	Frank Li <Frank.li@oss.nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+From: Brian Masney <masneyb@kernel.org>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+ andriy.shevchenko@linux.intel.com, lee@kernel.org, 
+ mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+Date: Mon, 07 Dec 2026 19:22:53 -0500
+Message-Id: <179668937303.102703.17716783764338773590.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3126; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=tt5SUBzV885XNOVX5fGgmLgQ+cD+5iTRe2UOgbCwmHs=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfe9uXG7RYMb4fJV46pnlVTnJTe2B/G//i3mlqz2tC
+ TkgtO5ORykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABPhXMfIsCOogZfN8rP25NUb
+ W/6+CpIIePFgV1bf2jUVa25/DQm0jmFkuJdfJhp26+rUwpwz357wbml2FVh7QfRN/qp3/3i3R86
+ N4AUA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Hi Vinod,
+Hi Tian,
 
-On Mon, Nov 23, 2026 at 1:02=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
-rote:
+> Clock cleanup walks the parent chain with clk_unregister(), which
+> does not free the separately allocated providers. It also misses the
+> enable gate when divider registration fails before updating the chain
+> head.
+> 
+> Track each successful registration and use its matching destructor in
+> reverse order. Export the fractional-divider destructor for modular
+> LPSS users.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS devices")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> ---
+>  drivers/clk/clk-fractional-divider.c |  1 +
+>  drivers/mfd/intel-lpss.c             | 29 ++++++++++++++++++----------
+>  2 files changed, 20 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
+> index c8e00d75cd14..c8a480d0246b 100644
+> --- a/drivers/clk/clk-fractional-divider.c
+> +++ b/drivers/clk/clk-fractional-divider.c
+> @@ -330,3 +330,4 @@ void clk_hw_unregister_fractional_divider(struct clk_hw *hw)
+>  	clk_hw_unregister(hw);
+>  	kfree(fd);
+>  }
+> +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
 
-> Replace the LCLA ESRAM regulator with runtime PM of the SRAM device
-> owning the ESRAM34 power domain.
->
-> Use the existing LCLA SRAM phandle instead of the never-set
-> use_esram_lcla flag and the obsolete named memory resource.
-> The bool indicating if we use LCLA SRAM seems pointless, let's just
-> check if it's NULL or not. Simpler.
->
-> The old use_esram_lcla path was not used by any device tree, so removing
-> it does not break compatibility with existing DTBs.
->
-> Acquire the SRAM runtime PM reference when allocating a DMA channel,
-> before taking its spinlock, and release it when the channel is freed.
-> Descriptor preparation can run under a client's spinlock, so it cannot
-> synchronously resume the SRAM.
->
-> Acquiring a handle to the SRAM can fail and then we defer probe.
->
-> Since we can defer probe(), probe() and friends can't be tagged as
-> __init anymore, and it's better like this anyway.
->
-> Keep a stateless device link for system-sleep ordering without adding
-> a runtime PM dependency to the IRQ-safe DMA controller.
->
-> Suggested-by: Frank Li <Frank.li@oss.nxp.com>
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
+This would need to be a separate patch. Take a look at commit
+39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
+APIs"). clk_hw_unregister_fractional_divider() was added to
+include/linux/clk-provider.h, however it wasn't actually exported, and
+is not used anywhere. This looks to me that the original intention was
+this should be exported.
 
-Could you apply this patch for v7.5?
+> diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
+> index 29f30ef0da99..d703c7b85129 100644
+> --- a/drivers/mfd/intel-lpss.c
+> +++ b/drivers/mfd/intel-lpss.c
+> @@ -81,6 +81,10 @@ struct intel_lpss {
+>  	const struct intel_lpss_platform_info *info;
+>  	enum intel_lpss_dev_type type;
+>  	struct clk *clk;
+> +	struct clk *clk_root;
+> +	struct clk *clk_enable;
+> +	struct clk *clk_divider;
+> +	struct clk *clk_update;
 
-All runtime prerequisites are merged in other trees.
+The struct clk should be in the provider; these should be clk_hw.
 
-Yours,
-Linus Walleij
+>  	struct clk_lookup *clock;
+>  	struct mfd_cell *cell;
+>  	struct device *dev;
+> @@ -276,15 +280,16 @@ static void intel_lpss_init_dev(const struct intel_lpss *lpss)
+>  		writel(value, lpss->priv + LPSS_PRIV_SSP_REG);
+>  }
+>  
+> -static void intel_lpss_unregister_clock_tree(struct clk *clk)
+> +static void intel_lpss_unregister_clock_tree(struct intel_lpss *lpss)
+>  {
+> -	struct clk *parent;
+> -
+> -	while (clk) {
+> -		parent = clk_get_parent(clk);
+> -		clk_unregister(clk);
+> -		clk = parent;
+> -	}
+> +	if (lpss->clk_update)
+> +		clk_unregister_gate(lpss->clk_update);
+
+I think a cleaner way to clean this up is to register the clocks with
+devm_clk_hw_register_gate() or one of the other variants available.
+
+> +	if (lpss->clk_divider)
+> +		clk_hw_unregister_fractional_divider(__clk_get_hw(lpss->clk_divider));
+
+It looks like you'll need a devm_ variant created for the fractional
+divider, which should be a separate patch as well.
+
+Brian
+
+-- 
+Brian Masney <masneyb@kernel.org>
