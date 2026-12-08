@@ -1,53 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754993;
-	b=g7fZHdSkn/8jcSzwuJxDCMTgB4ZvIQqR4VMat7HCLFsNKyfvhE8bIPC9P1qamMzdY5tl
-	 CiLn7dSC1Z/tcMfApdhK79ohPAstHpE2LMt0k92SDqOotvilF8teXYaanz4Ysy+ypECT3
-	 W5p3Sr/kCIYcJ3M9mrwKpBSrYJt6hAM2ikDoeXlx4Z29bfWqeCoeHyxKJHrA+NYL1fzLt
-	 x91NlLL99LoOOkb8N++asrsn6yoUF+6HyTOEym3LGYS6EqKcYgBJg/8ix3aACo9xRhokR
-	 OX9+lBV0+qIbF0pE5t13lmLzuyqMtqCHeokJD1BxHEx+Gb5+6Xd1gRfC7UNRMqbxfeg==
+	t=1796755021;
+	b=diA0yN0wv4GhI3ojOBhFftmmyZBXW08d/1ix5tJhtrHPKdmC6YOjFqJ4ZGe9m5fL8Os9
+	 IRU13CaF+tu6V8yi3dq32+FH7wjpWLcG8y5HF5gkimZha7f/A8OODQawY+mgKxTB+uxEx
+	 ypujpwGqxw3N8X7erkHdBCEsEIA4exz1/wdgkaqJql6ExG+8yfrH5cDrS5wbsu333qv65
+	 T90/gKevVU879cN9VdNBu5mUETdWgFlsvBSWdeUkER9vjDmuE/8cjDhkaTyjDfV6nA21K
+	 ysLCbC6Qk3C48kVnZBvtdnpy4SHx7No1sOrl6RmXJTXm8x/dhrniK34CiByovlE4ooA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754993;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mPg9gVClBRHoINYLX1K33W0345UQPPkrZ2a7tu2NGiA=;
-	b=d/y1j4Bl1nzHDTdFESbvu3sAKOBHDHCkFXbOXZdtKchDuvd7ooYoFIFIJf3GlBblDI6H
-	 aBIiDlaUkg3lsNA0mo8cETsON+VtkL6dyqqp0dfq1YeC3UcyYSjkVREBBS5ffheL2SBGW
-	 oZ7RvMzMFYtY6hgl5cklFssa25tQM+SESmHl4OJKlZvj84UaHpKMYHjhcI5qTeMuUW+wU
-	 5X2cWfIcSUxtzS3nYSnrPo58kZw0djhytATOuR8SVcye1gattSBqOkIKgxFUmdVYetHaB
-	 5dEPs/TvF9ekSLzGvGQbwSsaBo/AFeBa0bMLlwQt1ZZQpPmmL9yT49Z0hm2Tw2C1dhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=n3UUSl20KCkfRLaKpEL3zjeyDVGnSPONKnSFQhRLlrQ=;
+	b=ciy6dp2EteC1MBpz1oy9eCeUTiPOa8fd8U+fikqXoYJhpgc45U8cQDpGUi6hHAxawzLJ
+	 EU2SaPWSNRfErESg21227I5hKWH+pMsvyoVOqo85JpYgo5S+qUi05YQKX53+mE/Jp02UD
+	 o72HpdpmUqlXu3uIZLBpyRzHx+JrVm9jYm1w+P9zlcWa00NyGMmGPx4F4Eb1aehj4HEa0
+	 ZMh53g+2Bfhw09rrjINMVgqpHxhJUuwfvJ5uQEvEUgiDGpfImOGV0lqkxBz0shJy6l/Ee
+	 H6mq3S2ek75ZKYwyhQXkAeKSTpXPXUJN4FBjt39w2KV5bURo0reN0xJOpzo1WOZ6RKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRn5sPsh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qT9WPQMG;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14416606A31D;
-	Tue,  8 Dec 2026 18:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A24606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95A24606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRn5sPsh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CAC51F0092B;
-	Tue,  8 Dec 2026 18:36:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754992;
-	bh=mPg9gVClBRHoINYLX1K33W0345UQPPkrZ2a7tu2NGiA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CRn5sPsh/ji9lYNqmfkUy7I6voYmNfQTuxD0B8m9L8ckU28FB0c1jo7+1Ko03av2x
-	 ynGqT7rpDe6xF4ceJvbUMQopDBajD5xBXDU20857LVzZmXjg6jjGC4icLDeN6Y9ESl
-	 Z7BQxuSveOTIGTrkotOFHB6w0qdtvzaaSu+8UVbyyOCrHW4Li3wMjJtAXgnpxWuC6d
-	 p2H4dQGERTI6Fo0VhhcimYkIc9hv+UztRykdbnpXYbndh1I0DAN/ws0oBjZC6layul
-	 jp4IvrvyctfBUppdwCvbQFCoiumlCHsrdvUhCgOTky/eYPmVK6jWBQlrP7/A5A8kEo
-	 yMAxnVhy4WvqQ==
-Date: Tue, 08 Dec 2026 08:36:31 -1000
-Message-ID: <2b4d6edf050b4cef91a689baf9a6e0e2@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
-In-Reply-To: <20261204184041.1489976-13-shakeel.butt@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-13-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qT9WPQMG
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so146506f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:37:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796755020; x=1797359820; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n3UUSl20KCkfRLaKpEL3zjeyDVGnSPONKnSFQhRLlrQ=;
+        b=qT9WPQMGpQSt9rwiaBack1Yx8NYE/XTZ3Etjsl4Lb2neaot1WYVPVBPJM0HECe7G0/
+         pzLv0TzW9anOKEhF64h8ogrL9p5BWtWuz5uGl9+UzBPVxwqMq6CvuWu95kwiTyqdQwR9
+         IP/Mphm8+KE6JNIDWe+ipuUSzhQKKLo2rSIpYhRpcQ4lhTcTxGft+EcgSnt5icKLhq4Y
+         GQJknOrG5soyifRpXL/kUHSp/c4DTkqztaE+kAc9RXGiHyVarY50a0msVY4W75Hfih3/
+         xn/lQTE3FD7rJl2ybYH8tF0oeZl+Z2hU3uenXydovO/nlW+4eZeW2ye8wWAAjLB3zjbC
+         2VZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796755020; x=1797359820;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n3UUSl20KCkfRLaKpEL3zjeyDVGnSPONKnSFQhRLlrQ=;
+        b=Acmg+xd2ZX68E3q+qYbjF3iY0A1epk+KKd6i+9Nc2DdXH+hhu83GpGaUS2apIFuRIv
+         mMSuY6FxiHQlhwLOhegoLs/fS/NpKk852A8dG1m88Lh6BoOKoKwLiD5eol/V19v6YXV/
+         N39itlKkScGcdRSWGbsk/wj0iGDRCBU1hUoqMtZTLiDSnmfhZDzpLrD/qAuvA7VzwMza
+         2L8fNvGMTz9lWKxeEUnznNGOPEupTpFY9BnTaglPA6pn1pXJmHAqf/kZDWHyd7OTZz4d
+         ZAoSe/8S3u/XkdOAP72ndPVHO0PQS2wX/X5Y4W+912edgGoweQRG+QLIs+TMCBWNuCLh
+         iX3w==
+X-Forwarded-Encrypted: i=1; AL+hErFeFE5Ejq46c3UhVBZeZTgbzpaBHfRfX3jdeARx0QWFcQCHpUH4kZCzHHZcvu/eXrMT38kw4jffLt7c82Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/wLkjwqRKkmiCnXPhkHAOMNWX4mqjy/aKIv00geX9Tk6/r9vd
+	Mm0iU/DS+FbOwFlwKoNBAPE7kNyg9cfSxIjWLvXqLw9kA+H/Fh162OKp
+X-Gm-Gg: AZFdTZfgqnQOBwkwY8IgeSMLelMvDrOBc28qqkkm9OBc3Xk/7Bo2df0bbQB1tmsbsTS
+	3JdCKGYgeUz+rGqa9TSjIZcK0bssyYycJhkLcK6s3cnYMgO7i8++4RtWG8ty4+REOq0VjWlIzWs
+	Mrz5Miu09x6jRcmuUGO/8Mv3rIDWqWf8QwIDxdbx0sr3fnvnZe8c7G7+XxrZxC/of7oQck1nylH
+	GP/oLMJF32EtXse2pysJtE5+qtbGGtOM6jNjHMUoUmTmSuy90n5QmnXL31JrcIBydvhqxhr4sJ+
+	aSf+DwGx2AlM08TTCIczCAppor7Za/0cv3qFLrJjp8fcKF5DfV/MGaOkz1WoGLPSU3GYt9s/RQh
+	UERvI7+bXIxU01k1nf7Lfgb/ejPRBe60l0jtA/dOnAXpmtcjkM4hSUQ/WzuBj3gsmTeV85S+HtF
+	71VrPsAVccMzJZ6AMEffG09N2wVPCOg4Yke2opwPfmC8/ZUaDpKfvd577ICa7fmHwBCUmSVwb17
+	836gsFZBrnlzI6pJir2vZqdmmShvjKwZMTQt1LNqGeI//v2Eza0P7d4pMY+DohCpi+ZL82cCi5O
+	D9UnC70eNBcCNoJxrCg=
+X-Received: by 2002:a05:6000:4545:b0:4b3:f000:1bdc with SMTP id ffacd0b85a97d-4e04aa168femr251239f8f.45.1796755019807;
+        Tue, 08 Dec 2026 10:36:59 -0800 (PST)
+Received: from kali ([37.114.146.79])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be57c3sm692122f8f.20.2026.12.08.10.36.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:36:59 -0800 (PST)
+From: Tabriz Hasanli <cybersec467@gmail.com>
+To: almaz.alexandrovich@paragon-software.com
+Cc: ntfs3@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/1] fs/ntfs3: validate target index entry in check_if_alloc_index/check_if_root_index
+Date: Tue,  8 Dec 2026 13:36:33 -0500
+Message-ID: <20261208183633.76477-1-cybersec467@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <e010d85b-62aa-47db-af91-fb43026c8b65@paragon-software.com>
+References: <20260831142344.472594-1-cybersec467@gmail.com> <20260831142344.472594-2-cybersec467@gmail.com> <e010d85b-62aa-47db-af91-fb43026c8b65@paragon-software.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,54 +97,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Hi Konstantin,
 
-On Fri, Dec 04, 2026 at 10:40:41AM -0800, Shakeel Butt wrote:
-...
->  - Set the new state of every cgroup in the subtree first, and walk the
->    tasks after that. Otherwise a task that this write already froze could
->    move to a cgroup that the walk hasn't reached and run again until the
->    walk gets there. A task frozen by an earlier freeze of a nested cgroup
->    can still run again if it moves while the states are being set, until
->    the task walk reaches it.
+Thanks for applying it.
 
-I don't think the two passes are needed. css_sets are what tasks migrate
-from and into, and that happens under css_set_lock. With the freeze state
-under css_set_lock too, a migration always sees a definite state on the
-destination and cgroup_freezer_migrate_task() applies it, and the walk
-applies the state of the css_set that the task is on at that moment. A task
-can't be missed either way.
+I noticed the applied commit is missing a Fixes: tag and
+Cc: stable@vger.kernel.org. The bug is in the original fs/ntfs3
+journal code and affects stable kernels, so these would help with the
+stable backport and CVE assignment. Would you mind amending the commit
+to add, before sending the pull request to Linus:
 
-A task which moves ahead of the walk can run again until the walk reaches
-its new cgroup, but that's a migration racing a freeze and, like with
-cgroup.kill, either order is fine. So, can this stay a single pass which
-sets the state and walks the tasks one cgroup at a time? That would take
-out walk_seq, cgroup_freeze_seq and the skipping of empty subtrees along
-with the frozen state races between the two passes.
+    Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+    Cc: stable@vger.kernel.org
 
-Also, as everything in cgrp->freezer is under css_set_lock now, can you
-move CGRP_FREEZE and CGRP_FROZEN there from cgrp->flags? I'd rather not mix
-flags with different locking rules in one field. Something like the
-following, which follows the names in legacy_freezer.c and replaces
-->freeze and ->e_freeze too:
-
-	/* cgroup->freezer.flags, protected by css_set_lock */
-	enum cgroup_freezer_flags {
-		/* cgroup.freeze of this cgroup is 1 */
-		CGRP_FREEZING_SELF	= (1 << 0),
-		/* the parent is freezing */
-		CGRP_FREEZING_PARENT	= (1 << 1),
-		/* all own tasks and all descendants are frozen */
-		CGRP_FROZEN		= (1 << 2),
-
-		/* the cgroup's tasks have to freeze */
-		CGRP_FREEZING		= CGRP_FREEZING_SELF | CGRP_FREEZING_PARENT,
-	};
-
-Thanks.
-
---
-tejun
+Thanks again,
+Tabriz
