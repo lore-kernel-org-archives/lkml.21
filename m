@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769405;
-	b=CCogvHqOD0cmvsKVwd1RsJjyZizkkJJowf38zLR3y/zbQAnl07CpaiO5QbgxsuG3C6Mr
-	 dDmwQVdE3swlVY0HDs9HU7WAoJ1y1VvOfLYGRygFZ0daBr5oIX2FVh551x3BfsBsS85cC
-	 anwo/L4yfWaZmXawILcm5RW5bIEdk0Z3kq1PDyL4VPYAQtkTByW3QSoAj/yTOhvhB0U+o
-	 rWzatz51n58yg/yMEHiH/UiSMWYjV4/sV4JMTRfYJSghU/VESjlHu2Gz5LE1EbYVh4B2f
-	 40il34zYjCmWGk76dxFsl7ZM9KJRD7SUzv8TVWsjKuoCpfhBLWwUxTJ4t8nJHl6uUCg==
+	t=1796769479;
+	b=LsOvVPo05mjnt3hS6vgrsSbmsQ9aeic8JtJ2KI8nxvtSP9jo0bQHDC7qV8OqFp0N1x7t
+	 98ejYg1J1zFOZMpu8RudJ0SKnQlD8SpDBG2uTNbVCSkfwKEc2+jbx3NXo2wTgMSlYw4Lp
+	 UmklfzGVXzp/wBdIB17BH8+s9We4Mgsdo4NYAENj10fjPY5wEF+hEtC3PtPqjmGoXvIjD
+	 HItOdMu+ZsvLYNFc5CjK7s0UuW8gYAAFYWieQbNztPaB3YxbgYt2qPyqJVwuY4ZF2G38A
+	 lorB74BAwna5INJB5a5lrM2YzV8NQuLW3rmssT8NkBNQt43ohrd9TxVGL11E4nvPolA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769405;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=yCtXb3FkLLMmf1F6KE2BmbroXBTkUEm6T+NMnB1yAdg=;
-	b=W5XtNNvHS1uGiUFMP66C/wzYZO479PyqQXAl/bM47Ej54y+BMjeN42zI+4OcgrQdry7k
-	 VBNA1g5ZKxWqCnA8UhUsMakVc1YK0fC4upuQdLYhT+Yr938DJ3gHWEsibc/kl0szdZC/r
-	 o/CyhyW6ATEt9Wn8pcfQYAkNUTNiLmeKSPVBH3ccv5HwxH+EXZOjH8wCE37rg0S7bQyua
-	 AvPeKKh2CbBJtf5sCDAWG2hQWlq6R3reinFek8k2u8P9ySYVuwOHH0/2R8IHSyyTZldnv
-	 4o6xExL+JoTxNoYSho7U7N6LxpBHcBXRwULI64a6esgIvP4xmSAe5aFzFa0tkS0GXwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769479;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=BBqLa2oFDzCPhi4fvK5VAT4SBjh76rmZmmzGuTcn1L4=;
+	b=SEC3xXw6matiNwrFsipfB8LvuyXnT1bphuTNj4hp7R0jE/aKp4JAzUlSEiJiLaXHjaZm
+	 lHjAfenP56m+vVdVmcZjsbyZMQUEvWQImPBrn5wsv20m+EQtf9Kc5PJYYBrifRIskDGPV
+	 i3CLq0UeO+f7kJnKVzImJ2Nfd6RdRcjAhSnPzzDD2RHvz4XDbYpb0i4nvZkQdOn2O72P0
+	 lrrYdrkH2mS9aktjljikRBQXgJDWGAYlAb3K7AKCnOqSVTajoITnPEd0tDAndqS3aiben
+	 sfN6ThI6aawO0DsqYKoJv1HESKe/3CA0AjE7PgGp+yulAs/ZAcQiXKN396mOpl2ZLZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naTZGg92;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SmKBvGkd;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D66606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C356E606A31D;
+	Tue,  8 Dec 2026 22:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C356E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naTZGg92
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98C01F0092B;
-	Tue,  8 Dec 2026 22:36:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796769405;
-	bh=yCtXb3FkLLMmf1F6KE2BmbroXBTkUEm6T+NMnB1yAdg=;
-	h=From:Date:Subject:To:Cc;
-	b=naTZGg92vEmK5x+ykxmTAEOkQnLIvXuvGCRtnApBMnrWN7IX5YM1/FETcKK+aP3ZZ
-	 lA+isAbDw0X5QLse3nLaP1iMfWvZ4tUf4QsZOLUKfucIfdmbLbawy43MibKSQ1mSp+
-	 dReWqSHo2zTefXdRsViu8A3Dsc3ND2/aXRaxq6Rv84y0LHKXIMh5T40hlf7/zId08Q
-	 KxU7EAr17snz5InYHX5hZnrYvorCsSvftnXkzoKBUhvps9Pi4Pnszfs9UV4O9KAsGm
-	 /j4LqI8zylk73JRb/i7UmI/zspwVIwQWsQW24kAmNkHorsFDU0Mf7DDKjikF/6ZciT
-	 GWQ065D2zFoMA==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-Date: Tue, 08 Dec 2026 22:36:35 +0000
-Subject: [PATCH] mm/slab: do not check the cpuset if !allow_spin in
- get_from_any_partial()
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SmKBvGkd
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L0AbZ246422;
+	Tue, 8 Dec 2026 22:37:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=BBqLa2
+	oFDzCPhi4fvK5VAT4SBjh76rmZmmzGuTcn1L4=; b=SmKBvGkd8AUJzvBdIN1O9Q
+	Jf4nf2rCpDR5YVqBqjbcWdFvWhB71FqyngHHMKQE9ZxKJ4i110xIUsQgkTNzpxuM
+	hm3Bd0lgsZnp1aSxnPSBP8vJNfpMaEM6w56xPABIOHf9y40/rCumDRDSfx1/8Vkh
+	f2NlKi9pB3k/x7eUXjwyqPHfKN1dRmmoj2C1dgZ0T6Q8NWMra3WCNAvrk3geG7u2
+	nK2uPtUTnq2QGh6PB0I2st6cIiQZ9fUHJKNZsbuEAPL/NmTolrHJo+/YT3+bnCGf
+	la77S0k3tkgqd7XhXtP8rhA+MDBtgShaxojugToqSWZcbbH+hwKo5/8oBrDVMjcw
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qrfnd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 22:37:40 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KnJJS523672;
+	Tue, 8 Dec 2026 22:37:40 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6je9a-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 22:37:39 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Mbd6h32899700
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 22:37:39 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E17165806E;
+	Tue,  8 Dec 2026 22:37:38 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6340C5803F;
+	Tue,  8 Dec 2026 22:37:38 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.77.162.217])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 22:37:38 +0000 (GMT)
+Message-ID: <a81770f167e11928b6625d69296d5f5e4fec6265.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] ima: Honor pcr=0 policy rules for buffer
+ measurements
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Gong Ruiqi <ruiqi.gong@huawei.com>,
+        Roberto Sassu
+ <roberto.sassu@huawei.com>,
+        Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+        Eric Snowberg <eric.snowberg@oracle.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>, Nayna Jain
+ <nayna@linux.ibm.com>,
+        linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Weng Jiaxuan	 <weng_jiaxuan@163.com>
+In-Reply-To: <20261207040424.2842841-1-ruiqi.gong@huawei.com>
+References: <20261207040424.2842841-1-ruiqi.gong@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 17:37:38 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,124 +101,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAHKGGGsC/yXMQQqDMBCF4avIrDsQA1btVaSLOB3t1JJIRkUQ7
- 27U5ffg/RsoR2GFV7ZB5EVUgk/IHxnQ1/meUT7JYI195tZUSOOsPKEP/0ADdrKi4aqsCyJyroP
- 0GyOn+Wo279s6tz+m6QzBvh+VGZ5CdQAAAA==
-X-Change-ID: 20261208-cpuset-nolock-fix-0e8795cccaaf
-To: Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Alexei Starovoitov <ast@kernel.org>
-Cc: kernel-team@meta.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, "Harry Yoo (Meta)" <harry@kernel.org>
-X-Mailer: b4 0.16.0
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: uU1dR-UWNV_bVza9_O_JRY_Dwv7IVC-s
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4MiBTYWx0ZWRfX+pKpAy3AeiiS
+ YagqX8wR7A/0rTsfABsMxZF64qE4HJc0wO+O0ceuyyTEltJR3WEvW3bFfTmr6yLH0gR3lwJeKDb
+ UyVsHwVNwb0//lkx+ykNvqv6bR64CvgS+lx3FqU4uVuO8ijhN3wpvLgekRs5AQ4G20EQhaQWOHk
+ bYG/Rj0mW/nbNln4/PCl48lUrnos/XzHE1eVLC/ErLDmfeLCWf5RF7FYWnY/PggmRw4uh3x3zyB
+ tCTmzfpb1CfarRdfxDIIrlcUUGUfttPiC/bnKMFIgxF8XwZ/eGNqMbjBkr/kj7dZMQo694mPswk
+ TSy9C/CTZzPiF4zU6GQZKp5Jpm3UeyCqfS6J1Zy/uE95vKTd89Z+zWTq+O+WdCHFHuqWY4ZOnOq
+ Ox2FupAPhrk6/TQDAwDLpLf4Se5SjjZxlGWVYU6NfjNR6HwnDmW1TkDHl3GxkvithjCJEm8QcVY
+ y9R/Yc5pmik8DOFKbtA==
+X-Proofpoint-ORIG-GUID: 7xN0U-yhMJ5rR43CNIHnj0AaY3lYhevU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4MiBTYWx0ZWRfXySKhangkGHGb
+ yVVNY1BU+lGCtvw6m7LIMiGWtZJU5SByvt6A/q57oguvWoplMVSflti+2VUC+67Ug3pCoPQS5Z5
+ +myO12m3T9CG+mEN5wiTuAAG+tIPPX0=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1886b5 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=i0EeH86SAAAA:8
+ a=Byx-y9mGAAAA:8 a=Yo_BlQ8-wFmzRArpqYkA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080082
 
-kmalloc_nolock() allocations may acquire a spinlock (callback_lock)
-when checking whether a NUMA node is allowed in the cpuset:
+Hi Ruiqi,
 
-  kmalloc_nolock()
-  -> ___slab_alloc()
-  -> get_from_any_partial()
-  -> cpuset_zone_allowed()
-  -> cpuset_current_node_allowed()
-  -> spin_lock_irqsave(&callback_lock, flags)
+On Mon, 2026-12-07 at 12:04 +0800, Gong Ruiqi wrote:
+> process_buffer_measurement() takes the target PCR as an int argument
+> and treats 0 as "no PCR given", replacing it with
+> CONFIG_IMA_MEASURE_PCR_IDX. PCR 0 is a legitimate index: it passes
+> INVALID_PCR() and ima_parse_rule() accepts a rule with pcr=3D0, setting
+> IMA_PCR on it. ima_match_policy() then writes that 0 back into the
+> caller's variable, and the fallback immediately overwrites it with the
+> default.
+>=20
+> As a result every buffer measurement governed by a pcr=3D0 rule lands in
+> the default PCR instead: critical data, keys, kexec cmdline, raw policy
+> writes, and the auxiliary blacklisted-hash record when the file's rule
+> says pcr=3D0.
+>=20
+> Have the callers pass CONFIG_IMA_MEASURE_PCR_IDX themselves and drop
+> the fallback, as process_measurement() already does. ima_match_policy()
+> only overrides the value when a matching rule carries pcr=3D, so the
+> callers' value stands as the default and no special value is needed.
+> ima_check_blacklist() passes the PCR of the file's rule and needs no
+> change.
+>=20
+> Fixes: e14555e3d0e9e ("ima: Make process_buffer_measurement() generic")
+> Suggested-by: Roberto Sassu <roberto.sassu@huawei.com>
+> Signed-off-by: Weng Jiaxuan <weng_jiaxuan@163.com>
+> Signed-off-by: Gong Ruiqi <ruiqi.gong@huawei.com>
 
-Calling kmalloc_nolock() in the critical section protected by
-callback_lock produces a lockdep warning:
+The code looks fine, but I'm not clear what the motivation is for this chan=
+ge.
+On PC Client platforms, PCR 0 is reserved for platform firmware measurement=
+s, so
+the kernel shouldn't normally be extending it.
 
-  WARNING: possible recursive locking detected
-  bash/125 is trying to acquire lock:
-  (callback_lock){....}-{3:3}, at: cpuset_current_node_allowed+0x8b/0x1c0
+Is there an actual use case for a pcr=3D0 rule, or was this found by code
+inspection? If there is a use case, please describe it in the patch descrip=
+tion.
+If the concern is only that the rule is silently redirected to the default =
+PCR,
+we should discuss whether honoring it is the right fix, as opposed to rejec=
+ting
+or documenting it. Note that file measurements already honor pcr=3D0, so re=
+jecting
+it would change existing behaviour.
 
-  but task is already holding lock:
-  (callback_lock){....}-{3:3}, at: arch_rethook_trampoline+0x0/0x60
-  [...]
-  Call Trace:
-   _raw_spin_lock_irqsave+0x3f/0x70
-   cpuset_current_node_allowed+0x8b/0x1c0
-   ___slab_alloc+0x334/0x750
+If we do make this change, please mention that existing pcr=3D0 rules will =
+start
+extending PCR 0, which may affect attestation or sealed secrets.
 
-Fix this by not calling cpuset_zone_allowed() in get_from_any_partial()
-when spinning is not allowed. kmalloc_nolock() is mostly called by BPF
-and it does not have much to do with the task like interrupt handlers.
+Also:
+- Please limit the line length to 80 columns (scripts/checkpatch.pl --max-l=
+ine
+length=3D80).
+- Weng Jiaxuan's Signed-off-by needs either a matching Co-developed-by tag =
+or a
+From: line, depending on who wrote the patch.
 
-While at it, restructure the loop to avoid complicating the if
-condition further.
+thanks,
 
-kmalloc_nolock() can now take partial slabs from nodes outside the
-cpuset of the current task.
-
-Link: https://lore.kernel.org/linux-mm/aw7BfOwVJ0ghUIHT@minisforum
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-8c5a158f-912b-470d-aec0-8abe8a5d329d
-Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
----
- mm/slub.c | 37 ++++++++++++++++++++-----------------
- 1 file changed, 20 insertions(+), 17 deletions(-)
-
-diff --git a/mm/slub.c b/mm/slub.c
-index c0068a7e4739..300c5053241a 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -4075,26 +4075,29 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
- 		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
- 		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
- 			struct kmem_cache_node *n;
-+			void *object;
- 
- 			n = get_node(s, zone_to_nid(zone));
-+			if (!n)
-+				continue;
- 
--			if (n && cpuset_zone_allowed(zone, gfp_flags) &&
--					n->nr_partial > s->min_partial) {
--
--				void *object = get_from_partial_node(s, n,
--								gfp_flags, ac);
--
--				if (object) {
--					/*
--					 * Don't check read_mems_allowed_retry()
--					 * here - if mems_allowed was updated in
--					 * parallel, that was a harmless race
--					 * between allocation and the cpuset
--					 * update
--					 */
--					return object;
--				}
--			}
-+			/* Avoid acquiring callback_lock in kmalloc_nolock() */
-+			if (allow_spin && !cpuset_zone_allowed(zone, gfp_flags))
-+				continue;
-+
-+			if (n->nr_partial <= s->min_partial)
-+				continue;
-+
-+			object = get_from_partial_node(s, n, gfp_flags, ac);
-+			if (object)
-+				/*
-+				 * Don't check read_mems_allowed_retry()
-+				 * here - if mems_allowed was updated in
-+				 * parallel, that was a harmless race
-+				 * between allocation and the cpuset
-+				 * update.
-+				 */
-+				return object;
- 		}
- 	} while (allow_spin && read_mems_allowed_retry(cpuset_mems_cookie));
- #endif	/* CONFIG_NUMA */
-
----
-base-commit: 57b34986b6968a1c8b76361e83f4586dbe586b18
-change-id: 20261208-cpuset-nolock-fix-0e8795cccaaf
-
-Best regards,
---  
-Cheers,
-Harry / Hyeonggon
-
+Mimi
