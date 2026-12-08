@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752690;
-	b=nrwT9VnZD15JXfm0dxj9SBdufGD5aIq927Dm6vwNUoODKGR4Z8/G0VnwSJovDtkYqcI4
-	 iNwfsZiH7RMavX8C1q3mEBPq1rhU1w7+PJgXEK6F5JMHsdA5RGxXhjav13TuklsHlH3xb
-	 nKadPMWmT4XuSiQ4f4AL2r6Pde87LA8tnXq+ZczjADpZwKzpY/L5aKBuYryXk+b9UzZAA
-	 u0ufhDPvAYQp+E6Bf7ri+vwSS5EemFSQ7TVDSIPHrs2MFOLhOdA5W006VaJXfP3ztXKV7
-	 4tGG7td/PgjNF86hvVZPge8M3hWmyTLJQ5X4o3w7DSTP3UUi34vR7UsnFG1Rizjs+SQ==
+	t=1796752697;
+	b=IZogyYmmoT06myS2I7l7V8lRMrx1RzujAXHmIvCsuRIO1ZiC7Ha+LZrCeOb7T0AttL2C
+	 WdiF8lKQV6tDC7gOa1eY+XDOz8llGlsKtKEV/cM3ikEXu0Ldd2d70ZKC4f82pfgZnyVky
+	 +gGjJ12ZnPccUx1RvNnMMufRBz3l45oltZPujm910F7by0dwtTYFOt9CYylu4YWIuhu3g
+	 IhMZnsIqdjZ0bYkbpSpQFH9w0RS2JffVoYw4xPD6BOVXAUl9DTWBtd0qWsFjwnh3x4jXu
+	 NlLUrB4W3S6YNTAVccylMThQ+Sp+ND/jP67dt6pt24PAhuZk+tMgNbz0gsNz/0UQKdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752697;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Wu/ZgQsM4b70cArvRGQNsV4nJV5LQmK/krZ/TYpt7gk=;
-	b=ZYsQ4vlEesyYf3Ty4+iaQhO0XZYix/iBUDK6/RMh8nvAnvZcE7dmCwNj+d92XHnDOpgE
-	 33W1kgsznsz0BT+U4h98nDYajmWJs1WpAcpLwB4VBwOh/1nlExia15Jz/JxLBfVdMnLHp
-	 Ss2gx5muCi6ERuaBJPjRqRyYM9mExI8sZdxa42jTV2Md/wuxBPLZaxmvV5N9kZD8SD8nr
-	 Lz8P/g8Tig/R774oiV3XHAdx15x5H5gyqAjcvWQuiucdUOQ/YHdEnqVWzzf35i3HQ8nNE
-	 mnGH0Mw0DW6tJJQIiM7DHFioxqcOin6zPWC0zMO+OTpN6YcCCe9liiKo+ZHwMZN0waw==
+	bh=YMMe+hI913AMIISUQKvYVU21MwDyyNnLVcp8QZgNLOs=;
+	b=YCcf1vHtrXmuxQpjXhIdQBJMfkdJW30vZZmWWDiG3BgAaoBESp5qpzz7RqtJCqtxSshH
+	 K+7PySCvl0HS9DQ6OMvkdkjTdoRwYvKNTYvXZ7v7joVOFVjgryHmFmyLVyD2PUvUjfL/u
+	 K0bWjdz2O/wat0eII+iHyKv/qHX+7AtO4xYzsTSjmHY8W0upOfSs0FU95SfwXKyF8S1ub
+	 NpRyJ0OzW4z+QzdzTpVZ7moTZU7WwCsOnIFUEMjBqNeGaPGIxRYP6qPTRPzzRPJzpxW/v
+	 jjNE7zvCXAcseMH0+NjtcQ1ksXbtWV3wf2yUuNDu2ieCoQdCtqmiLKkMOefss9Sjqhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="UaC/Nrw0";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nR5Vi9eb;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5B1D606A31D;
-	Tue,  8 Dec 2026 17:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B1D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3FDA3606A33F;
+	Tue,  8 Dec 2026 17:58:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FDA3606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaC/Nrw0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nR5Vi9eb
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B1A4C1476;
-	Tue,  8 Dec 2026 09:58:05 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E30061477;
+	Tue,  8 Dec 2026 09:58:13 -0800 (PST)
 Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9B6F03F86F;
-	Tue,  8 Dec 2026 09:58:06 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EA1023F86F;
+	Tue,  8 Dec 2026 09:58:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796752688; bh=0ovohFto24b6gTzyJZ3kvT53N6rNBDmTV6b2RFRZVe8=;
-	h=From:To:Cc:Subject:Date:From;
-	b=UaC/Nrw0jyamREs9H8UHjHITOkmPbshgi2h2pd9TvhOhI0JV8yQNKe6GyZhmxWzZN
-	 D9q0TWtDGVP536Y4wmMWyTrP6mGoJLrbpc5nagefWbkoquCVaNURU1XXZo7sq0aRPB
-	 vgWoQbTgqKVDsBxmuDJKOQw9FiPk5tPuywPijDvg=
+	t=1796752696; bh=Rb3kS1MyOFht5bwdGDizd02uNhAN5fX1WGDH7jhtf10=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=nR5Vi9ebwLNoSHKsAI5aZRXeF0A+IreHy6GjjgsE+Quwy9cPO6bppIhcH+6Zjn4Hq
+	 MUeOIM24o/+XUJOrXGtyKXVIx8nRf2SdSRRTxdyx3gVjO0ewh5e9wtC5Df2KjeFQ3l
+	 HvCzJNuryss0oXMVr3IKFDfJh6EnxZxoiZei21pM=
 From: Charvi Mehta <charvi.mehta@arm.com>
 To: linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -56,10 +56,12 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
 	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: [PATCH v2 00/27] media: add arm Mali-V76 video decoder driver
-Date: Tue,  8 Dec 2026 17:57:13 +0000
-Message-ID: <20261208175752.2626037-1-charvi.mehta@arm.com>
+Subject: [PATCH v2 04/27] media: mali-vpu: initialize decoder format state
+Date: Tue,  8 Dec 2026 17:57:17 +0000
+Message-ID: <20261208175752.2626037-5-charvi.mehta@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208175752.2626037-1-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,400 +71,479 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series introduces support for the Arm Mali-V76 Video Processing Unit
-(VPU), providing H.264 video stream decoding through the V4L2 stateful
-memory-to-memory interface.
+Describe the H.264 OUTPUT format and YUV420M, NV12M and NV21M CAPTURE
+formats supported by Mali-V76, together with its frame-size limits.
 
-The Mali-V76 offloads video decoding from the application processor. The
-host driver loads and manages the codec firmware, communicating with it
-through asynchronous message queues, interrupts and RPC requests. It also
-manages the firmware address space using the V76 internal MMU and controls
-hardware resources through the LSID and job-queue interfaces.
+Add source and destination format state to each decoder session. Point
+each port at its const format list in the variant and initialize both
+formats from variant defaults. Add the MVE format identifiers required
+by the format descriptors.
 
-The driver currently supports:
-
-- H.264 decoding through the V4L2 stateful memory-to-memory interface.
-- Multi-planar capture using V4L2_PIX_FMT_YUV420M, V4L2_PIX_FMT_NV12M
-  and V4L2_PIX_FMT_NV21M, with MMAP and DMA-BUF buffer support.
-- Variant-specific definitions of supported formats, frame sizes,
-  controls and hardware resources.
-- Explicit management of decoder and firmware states throughout
-  stream setup, decoding and teardown.
-- Asynchronous firmware loading and caching, with interrupt-driven
-  communication for commands, buffer completion and firmware events.
-- Separate control of OUTPUT and CAPTURE streaming, allowing CAPTURE
-  buffers to be reconfigured during dynamic resolution changes.
-- Decoder drain, end-of-stream and dynamic resolution change handling,
-  including source-change events and LAST buffer signalling.
-- Timestamp propagation and buffer metadata handling.
-- Firmware error and unsupported-stream reporting.
-
-The initial implementation supports a single active decoding session, with
-hardware resource management handled through the V76 LSID and job-queue
-interfaces. Support for additional codecs and concurrent sessions is
-outside the scope of this series.
-
-The series is based on media-committers/next.
-
-To simplify the testing a tree with the new patches on top has been made
-available at [1].
-
-[1] https://gitlab.arm.com/media/vpu/charvi/linux.git mali/v76/v2
-
-The driver requires arm/mali-vpu/V76/h264dec.fwb. The firmware has been
-published on linux-firmware:
-https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/commit/?id=4cd12df0116763d9f852451202c7f4623c0937b9
-
-The current validation targets are FPGA platforms and software simulation
-models. The hardware results below are from a pre-silicon Mali-V76
-implementation on proFPGA with an Arm Juno R2 host.
-
-SoC integration of a related IP variant is under evaluation. This series
-provides the common driver infrastructure intended for reuse by future
-SoC integrations, with variant-specific changes where needed.
-
-Changes
-=======
-v2:
-- Remove the private decoder controls, their UAPI header and firmware
-  option handling. Retain V4L2_CID_MIN_BUFFERS_FOR_CAPTURE.
-- Enable interlaced H.264 decoding on Mali-V76 and report the field order
-  on CAPTURE buffers.
-- Use firmware-parsed CAPTURE dimensions in TRY_FMT and S_FMT. Return
-  OUTPUT colorimetry on CAPTURE and reject OUTPUT S_FMT while CAPTURE
-  buffers are allocated.
-- Snapshot the CAPTURE format and minimum buffer count for REQBUFS, and
-  snapshot the format for CREATE_BUFS plane-size validation.
-- Keep the VB2 queue lock held across firmware-response waits while
-  releasing the session lock so the IRQ worker can process replies.
-- Preserve a pending drain across CAPTURE reconfiguration and suppress
-  EOS for the resolution-change LAST buffer during that drain.
-- Use vb2 DMA-SG cache maintenance, validate the full buffer mapping
-  against the firmware VA bounds and flush the active LSID after
-  unmapping buffers.
-- Correct L1 page-table permissions, handle absent L2 tables during
-  unmap and allocate MMU page metadata with kvzalloc().
-- Return failed deferred buffers with an error, reject missing firmware
-  buffer-ring records and destroy the in-flight XArray directly at
-  teardown without walking its buffer entries.
-- Fix the firmware-cache teardown race with asynchronous loads. Reject
-  new lookups during shutdown, wait for outstanding callbacks and
-  keep IRQ processing available until those callbacks finish.
-- Select firmware by hardware variant and load the V76 decoder firmware
-  from arm/mali-vpu/V76/h264dec.fwb.
-- Map only the 4 KiB VPU pages occupied by firmware text to avoid
-  overlapping BSS on kernels with 16 KiB or 64 KiB pages.
-- Validate firmware RPC payload sizes and allocation bounds, and
-  return the correct response size for each RPC.
-- Fix the ARM32 build warning by matching the firmware BSS bitmap
-  limit argument to its %zu format specifier.
-- Use device-based register helpers and direct bulk clock calls, rename
-  mali-vpu-vidioc to mali-vpu-v4l2 and clean up port and format naming.
-
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-Cc: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
-Signed-off-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
-Signed-off-by: Rathinavel Sankaralingam <rath.sankaralingam@arm.com>
-Signed-off-by: Shobhit Pandey <shobhit.pandey@arm.com>
-
-Testing
-=======
-The driver has been tested on Mali-V76 pre-silicon FPGA.
-
-Static tools like checkpatch, smatch, dt_binding_check, sparse, checkstack
-and Coccinelle run successfully with this driver.
-
-The driver has been tested with v4l2-ctl[2] and Gstreamer[3],
-v4l2-compliance [4] and Fluster [5].
-
-[2] v4l2-ctl -d /dev/video0 --verbose \
---set-fmt-video-out=width=1920,height=1080,pixelformat=H264 \
---set-fmt-video=width=1920,height=1080,pixelformat=NM12 \
---stream-mmap=4 --stream-out-mmap=1 \
---stream-from /media/CrowdRun_1080p.264 --stream-to decoded.yuv
-
-[3] gst-launch-1.0 -v filesrc location=/media/CrowdRun_720p.264 ! h264parse \
-! v4l2h264dec ! filesink location=decoded.yuv sync=false
-
-[4] V4l2 compliance was tested using v4l2-compliance 1.33.0:
-
-v4l2-compliance -d /dev/video0 --stream-from /media/CrowdRun_1080p.264 -s 200
-
-v4l2-compliance 1.33.0, 64 bits, 64-bit time_t
-
-Compliance test for mali-vpu device /dev/video0:
-
-Driver Info:
-        Driver name      : mali-vpu
-        Card type        : mali-vpu-decoder
-        Bus info         : platform:6f030000.video-codec
-        Driver version   : 7.4.0
-        Capabilities     : 0x84204000
-                Video Memory-to-Memory Multiplanar
-                Streaming
-                Extended Pix Format
-                Device Capabilities
-        Device Caps      : 0x04204000
-                Video Memory-to-Memory Multiplanar
-                Streaming
-                Extended Pix Format
-        Detected Stateful Decoder
-
-Required ioctls:
-        test VIDIOC_QUERYCAP: OK
-        test invalid ioctls: OK
-
-Allow for multiple opens:
-        test second /dev/video0 open: OK
-        test VIDIOC_QUERYCAP: OK
-        test VIDIOC_G/S_PRIORITY: OK
-        test for unlimited opens: OK
-
-Debug ioctls:
-        test VIDIOC_DBG_G/S_REGISTER: OK (Not Supported)
-        test VIDIOC_LOG_STATUS: OK (Not Supported)
-
-Input ioctls:
-        test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
-        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
-        test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
-        test VIDIOC_ENUMAUDIO: OK (Not Supported)
-        test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
-        test VIDIOC_G/S_AUDIO: OK (Not Supported)
-        Inputs: 0 Audio Inputs: 0 Tuners: 0
-
-Output ioctls:
-        test VIDIOC_G/S_MODULATOR: OK (Not Supported)
-        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
-        test VIDIOC_ENUMAUDOUT: OK (Not Supported)
-        test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
-        test VIDIOC_G/S_AUDOUT: OK (Not Supported)
-        Outputs: 0 Audio Outputs: 0 Modulators: 0
-
-Input/Output configuration ioctls:
-        test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
-        test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
-        test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
-        test VIDIOC_G/S_EDID: OK (Not Supported)
-
-Control ioctls:
-        test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
-        test VIDIOC_QUERYCTRL: OK
-        test VIDIOC_G/S_CTRL: OK
-        test VIDIOC_G/S/TRY_EXT_CTRLS: OK
-        test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
-        test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
-        Standard Controls: 2 Private Controls: 0
-
-Format ioctls:
-        test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK
-        test VIDIOC_G/S_PARM: OK (Not Supported)
-        test VIDIOC_G_FBUF: OK (Not Supported)
-        test VIDIOC_G_FMT: OK
-        test VIDIOC_TRY_FMT: OK
-        test VIDIOC_S_FMT: OK
-        test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
-        test Cropping: OK (Not Supported)
-        test Composing: OK (Not Supported)
-        test Scaling: OK (Not Supported)
-
-Codec ioctls:
-        test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
-        test VIDIOC_G_ENC_INDEX: OK (Not Supported)
-        test VIDIOC_(TRY_)DECODER_CMD: OK
-
-Buffer ioctls:
-        test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK
-        test CREATE_BUFS maximum buffers: OK
-        test VIDIOC_REMOVE_BUFS: OK
-        test VIDIOC_EXPBUF: OK
-        test Requests: OK (Not Supported)
-        test blocking wait: OK
-
-Test input 0:
-
-Streaming ioctls:
-        test read/write: OK (Not Supported)
-        Video Capture Multiplanar: Captured 826 buffers
-        test MMAP (select, REQBUFS): OK
-        Video Capture Multiplanar: Captured 826 buffers
-        test MMAP (epoll, REQBUFS): OK
-        Video Capture Multiplanar: Captured 826 buffers
-        test MMAP (select, CREATE_BUFS): OK
-        Video Capture Multiplanar: Captured 826 buffers
-        test MMAP (epoll, CREATE_BUFS): OK
-        test USERPTR (select): OK (Not Supported)
-                warn: v4l2-test-buffers.cpp(2227): Cannot test DMABUF, specify --expbuf-device
-        test DMABUF (select): OK (Not Supported)
-
-Total for mali-vpu device /dev/video0: 55, Succeeded: 55, Failed: 0, Warnings: 1
-
-[5] Fluster was run with
-
-GStreamer-H.264-V4L2 decoder:
-
-Running test suite JVT-AVC_V1 with decoder GStreamer-H.264-V4L2
-Ran 130/135 tests successfully.
-
-The failing tests:
-
-- 2 test vectors failed because FMO is unsupported.
-  Test vectors: FM1_BT_B FM1_FT_E
-- 2 test vectors failed because SP_SLICE type is unsupported.
-  Test vectors: SP1_BT_A sp2_bt_b
-- 1 additional test vector, CVFC1_Sony_C completes decoding but fails checksum
-  verification due to a stride-handling issue in GStreamer 1.28.9. GStreamer
-  replaces the driver-reported 150-byte planar chroma stride with 152 bytes,
-  causing the decoded chroma planes to be read incorrectly.
-
-Running test suite JVT-FR-EXT with decoder GStreamer-H.264-V4L2
-Ran 46/69 tests successfully.
-
-The failing tests:
-
-2 test vectors fail due to 10bit bitstream. 10 bit decoding support to be
-enabled in subequent patches.
-Test vectors: FREH10-1 FREH10-2
-
-21 test vectors failed because 4:2:2 is not supported in this driver.
-Test vectors:
-- FREXT1_TANDBERG_A
-- FREXT2_TANDBERG_A
-- FREXT3_TANDBERG_A
-- Hi422FR10_SONY_A
-- Hi422FR11_SONY_A
-- Hi422FR12_SONY_A
-- Hi422FR1_SONY_A
-- Hi422FR2_SONY_A
-- Hi422FR3_SONY_A
-- Hi422FR4_SONY_A
-- Hi422FR13_SONY_A
-- Hi422FR14_SONY_A
-- Hi422FR15_SONY_A
-- Hi422FR6_SONY_A
-- Hi422FR7_SONY_A
-- Hi422FR8_SONY_A
-- Hi422FR9_SONY_A
-- Hi422FREXT16_SONY_A
-- Hi422FREXT17_SONY_A
-- Hi422FREXT18_SONY_A
-- Hi422FREXT19_SONY_A
-
-Charvi Mehta (20):
-  dt-bindings: media: add Arm Mali-V76 VPU
-  media: mali-vpu: add Mali VPU platform driver
-  media: mali-vpu: register V4L2 decoder device and add querycap ioctl
-  media: mali-vpu: initialize decoder format state
-  media: mali-vpu: add V4L2 mem2mem and VB2 queue support
-  media: mali-vpu: implement format query ioctls
-  media: mali-vpu: implement TRY_FMT and S_FMT ioctls
-  media: mali-vpu: register decoder minimum-buffer control
-  media: mali-vpu: add firmware cache infrastructure
-  media: mali-vpu: load firmware for decoder sessions
-  media: mali-vpu: prepare firmware address space
-  media: mali-vpu: add firmware message transport
-  media: mali-vpu: handle firmware RPC requests
-  media: mali-vpu: add LSID hardware support
-  media: mali-vpu: add single session scheduler
-  media: mali-vpu: handle firmware interrupts
-  media: mali-vpu: start decoder firmware through LSID scheduling
-  media: mali-vpu: propagate buffer metadata
-  media: mali-vpu: handle firmware event responses
-  media: MAINTAINERS: add Arm Mali-V76 VPU driver
-
-Rath Sankaralingam (4):
-  media: mali-vpu: add MMU software page table manager
-  media: mali-vpu: implement vb2 buffer queue handling
-  media: mali-vpu: handle firmware buffer exchange
-  media: mali-vpu: handle fatal firmware error
-
-Shobhit Pandey (3):
-  media: mali-vpu: add decoder EOS and DRC handling
-  media: mali-vpu: handle firmware buffer parameters
-  media: mali-vpu: add stateful decoder state machine
-
- .../bindings/media/arm,mali-v76.yaml          |   70 +
- MAINTAINERS                                   |   10 +
- drivers/media/platform/arm/Kconfig            |    1 +
- drivers/media/platform/arm/Makefile           |    1 +
- drivers/media/platform/arm/mali-vpu/Kconfig   |   17 +
- drivers/media/platform/arm/mali-vpu/Makefile  |   18 +
- .../platform/arm/mali-vpu/mali-vpu-buffer.c   |  428 +++++
- .../platform/arm/mali-vpu/mali-vpu-buffer.h   |  110 ++
- .../platform/arm/mali-vpu/mali-vpu-controls.c |   67 +
- .../platform/arm/mali-vpu/mali-vpu-controls.h |   14 +
- .../platform/arm/mali-vpu/mali-vpu-dec.c      |  219 +++
- .../platform/arm/mali-vpu/mali-vpu-dec.h      |   26 +
- .../platform/arm/mali-vpu/mali-vpu-device.h   |   72 +
- .../arm/mali-vpu/mali-vpu-firmware-cache.c    |  563 ++++++
- .../arm/mali-vpu/mali-vpu-firmware-cache.h    |  193 +++
- .../platform/arm/mali-vpu/mali-vpu-firmware.c | 1532 +++++++++++++++++
- .../platform/arm/mali-vpu/mali-vpu-firmware.h |  278 +++
- .../platform/arm/mali-vpu/mali-vpu-formats.c  |   86 +
- .../platform/arm/mali-vpu/mali-vpu-formats.h  |   39 +
- .../platform/arm/mali-vpu/mali-vpu-lsid.c     |  275 +++
- .../platform/arm/mali-vpu/mali-vpu-lsid.h     |   58 +
- .../platform/arm/mali-vpu/mali-vpu-mmu.c      |  645 +++++++
- .../platform/arm/mali-vpu/mali-vpu-mmu.h      |  152 ++
- .../platform/arm/mali-vpu/mali-vpu-probe.c    |  376 ++++
- .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   |  648 +++++++
- .../arm/mali-vpu/mali-vpu-registers.h         |   84 +
- .../arm/mali-vpu/mali-vpu-scheduler.c         |  248 +++
- .../arm/mali-vpu/mali-vpu-scheduler.h         |   58 +
- .../platform/arm/mali-vpu/mali-vpu-session.c  | 1291 ++++++++++++++
- .../platform/arm/mali-vpu/mali-vpu-session.h  |  182 ++
- .../platform/arm/mali-vpu/mali-vpu-state.h    |  164 ++
- .../platform/arm/mali-vpu/mali-vpu-v4l2.c     |  420 +++++
- .../platform/arm/mali-vpu/mali-vpu-v4l2.h     |   17 +
- .../arm/mali-vpu/mali-vpu-variant-v76.c       |   90 +
- .../platform/arm/mali-vpu/mali-vpu-variant.h  |   63 +
- .../platform/arm/mali-vpu/mali-vpu-vb2.c      |  202 +++
- .../platform/arm/mali-vpu/mali-vpu-vb2.h      |   13 +
- 37 files changed, 8730 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/arm,mali-v76.yaml
- create mode 100644 drivers/media/platform/arm/mali-vpu/Kconfig
- create mode 100644 drivers/media/platform/arm/mali-vpu/Makefile
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-controls.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-controls.h
+---
+ drivers/media/platform/arm/mali-vpu/Makefile  |  4 +-
+ .../platform/arm/mali-vpu/mali-vpu-dec.c      | 16 ++++
+ .../platform/arm/mali-vpu/mali-vpu-dec.h      | 13 +++
+ .../platform/arm/mali-vpu/mali-vpu-formats.h  | 27 ++++++
+ .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   | 51 +++++++++++
+ .../platform/arm/mali-vpu/mali-vpu-session.c  | 88 +++++++++++++++++++
+ .../platform/arm/mali-vpu/mali-vpu-session.h  | 18 ++++
+ .../platform/arm/mali-vpu/mali-vpu-v4l2.c     |  7 ++
+ .../arm/mali-vpu/mali-vpu-variant-v76.c       | 63 +++++++++++++
+ .../platform/arm/mali-vpu/mali-vpu-variant.h  | 30 +++++++
+ 10 files changed, 316 insertions(+), 1 deletion(-)
  create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-dec.c
  create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-dec.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c
  create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
  create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.h
  create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-state.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.h
 
+diff --git a/drivers/media/platform/arm/mali-vpu/Makefile b/drivers/media/platform/arm/mali-vpu/Makefile
+index e56d245691dbc..2498553ba5ce4 100644
+--- a/drivers/media/platform/arm/mali-vpu/Makefile
++++ b/drivers/media/platform/arm/mali-vpu/Makefile
+@@ -2,6 +2,8 @@
+ 
+ mali-vpu-objs := mali-vpu-probe.o \
+ 		mali-vpu-variant-v76.o \
+-		mali-vpu-v4l2.o
++		mali-vpu-v4l2.o \
++		mali-vpu-session.o \
++		mali-vpu-dec.o
+ 
+ obj-$(CONFIG_VIDEO_MALI_VPU) += mali-vpu.o
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-dec.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-dec.c
+new file mode 100644
+index 0000000000000..d7eb04776c8d5
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-dec.c
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#include "mali-vpu-dec.h"
++#include "mali-vpu-session.h"
++#include "mali-vpu-variant.h"
++
++void mali_vpu_session_init_dec(struct mali_vpu_session *sess)
++{
++	const struct mali_vpu_format_caps *variant_fmts = &sess->vpu_dev->variant->fmt_caps;
++
++	sess->src_port.supported_fmts = &variant_fmts->dec_src_fmts;
++	sess->dst_port.supported_fmts = &variant_fmts->dec_dst_fmts;
++}
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-dec.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-dec.h
+new file mode 100644
+index 0000000000000..2514c897587c4
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-dec.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#ifndef __MALI_VPU_DEC_H__
++#define __MALI_VPU_DEC_H__
++
++struct mali_vpu_session;
++
++void mali_vpu_session_init_dec(struct mali_vpu_session *sess);
++
++#endif /* __MALI_VPU_DEC_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
+new file mode 100644
+index 0000000000000..13031809fdb4d
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
+@@ -0,0 +1,27 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#ifndef __MALI_VPU_FORMATS_H__
++#define __MALI_VPU_FORMATS_H__
++
++#include <linux/types.h>
++
++enum mali_vpu_codec_fmt {
++	MALI_VPU_FORMAT_CODEC_H264,
++};
++
++struct mali_vpu_format_desc {
++	u32 fourcc;
++	u16 mve_frame_fmt;
++	u16 codec_fmt;
++	u32 flags;
++};
++
++struct mali_vpu_format_list {
++	const struct mali_vpu_format_desc *fmts;
++	u32 num_fmts;
++};
++
++#endif /* __MALI_VPU_FORMATS_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
+new file mode 100644
+index 0000000000000..aed51eec6ca9c
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
+@@ -0,0 +1,51 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#ifndef __MALI_VPU_PROTOCOL_DEF_V3_H__
++#define __MALI_VPU_PROTOCOL_DEF_V3_H__
++
++/*****************************************************************************
++ *
++ * Communication protocol between the host/driver and the MVE firmware,
++ * the 'host interface'.
++ *
++ * MVE == MALI Video Engine
++ *
++ * Protocol version 3.1
++ *
++ * Note: Message structs may be expanded in the future; the host should
++ * use the 'size' of the message to determine how many bytes to
++ * read from the message queue, rather than a sizeof(struct).
++ *
++ * All multibyte integer fields in the shared-memory interface are little-endian.
++ * The driver supports only little-endian kernels and therefore accesses these
++ * fields in native byte order.
++ *
++ ****************************************************************************/
++
++ #define MVE_CHROMA_FORMAT_420 (0x1)
++
++/* format bitfield: */
++#define MVE_FORMAT_BF_C  (0) /* 3 bits, chroma subsampling   */
++#define MVE_FORMAT_BF_B  (4) /* 4 bits, max bitdepth minus 8 */
++#define MVE_FORMAT_BF_N  (8) /* 2 bits, number of planes     */
++#define MVE_FORMAT_BF_V (12) /* 2 bits, format variant       */
++/* formats: */
++#define MVE_FORMAT_YUV420_I420	((MVE_CHROMA_FORMAT_420  << MVE_FORMAT_BF_C) | \
++				((8 - 8) << MVE_FORMAT_BF_B) | \
++				(3 << MVE_FORMAT_BF_N) | \
++				(0 << MVE_FORMAT_BF_V))
++
++#define MVE_FORMAT_YUV420_NV12	((MVE_CHROMA_FORMAT_420  << MVE_FORMAT_BF_C) | \
++				((8 - 8) << MVE_FORMAT_BF_B) | \
++				(2 << MVE_FORMAT_BF_N) | \
++				(0 << MVE_FORMAT_BF_V))
++
++#define MVE_FORMAT_YUV420_NV21	((MVE_CHROMA_FORMAT_420  << MVE_FORMAT_BF_C) | \
++				((8 - 8) << MVE_FORMAT_BF_B) | \
++				(2 << MVE_FORMAT_BF_N) | \
++				(1 << MVE_FORMAT_BF_V))
++
++#endif /* __MALI_VPU_PROTOCOL_DEF_V3_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+new file mode 100644
+index 0000000000000..140b882bcb351
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+@@ -0,0 +1,88 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#include <linux/errno.h>
++#include <linux/minmax.h>
++#include <linux/mm.h>
++#include <linux/string.h>
++#include <media/v4l2-common.h>
++
++#include "mali-vpu-session.h"
++#include "mali-vpu-dec.h"
++#include "mali-vpu-variant.h"
++
++static int mali_vpu_set_default_port_fmt(struct mali_vpu_port *port,
++					 enum v4l2_buf_type type,
++					 u32 width, u32 height)
++{
++	struct v4l2_pix_format_mplane *pix_mp = &port->curr_fmt.fmt.pix_mp;
++	const struct mali_vpu_format_desc *fmt_default;
++	int ret;
++
++	if (!port->supported_fmts || !port->supported_fmts->fmts ||
++	    !port->supported_fmts->num_fmts)
++		return -EINVAL;
++
++	fmt_default = &port->supported_fmts->fmts[0];
++
++	memset(&port->curr_fmt, 0, sizeof(port->curr_fmt));
++	port->curr_fmt.type = type;
++
++	if (fmt_default->flags & V4L2_FMT_FLAG_COMPRESSED) {
++		pix_mp->pixelformat = fmt_default->fourcc;
++		pix_mp->num_planes = 1;
++		pix_mp->width = width;
++		pix_mp->height = height;
++		pix_mp->plane_fmt[0].bytesperline = 0;
++
++		/*
++		 * Use one byte per pixel as the default compressed sizeimage,
++		 * with a minimum of one page, aligned to a page boundary.
++		 */
++		pix_mp->plane_fmt[0].sizeimage = PAGE_ALIGN(max_t(u32, PAGE_SIZE, width * height));
++	} else {
++		ret = v4l2_fill_pixfmt_mp(pix_mp, fmt_default->fourcc, width, height);
++		if (ret)
++			return ret;
++	}
++
++	pix_mp->field = V4L2_FIELD_NONE;
++
++	return 0;
++}
++
++static int mali_vpu_set_port_defaults(struct mali_vpu_session *sess)
++{
++	const struct mali_vpu_framesize_caps *fmsz = &sess->vpu_dev->variant->frmsz_caps;
++	int ret;
++
++	ret = mali_vpu_set_default_port_fmt(&sess->src_port,
++					    V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
++					    fmsz->width_default,
++					    fmsz->height_default);
++	if (ret)
++		return ret;
++
++	return mali_vpu_set_default_port_fmt(&sess->dst_port,
++					     V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
++					     fmsz->width_default,
++					     fmsz->height_default);
++}
++
++int mali_vpu_session_init(struct mali_vpu_session *sess)
++{
++	int ret;
++
++	if (sess->role != MALI_VPU_DECODER)
++		return -EINVAL;
++
++	mali_vpu_session_init_dec(sess);
++
++	ret = mali_vpu_set_port_defaults(sess);
++	if (ret)
++		return ret;
++
++	return 0;
++}
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+index 7166c53236f1a..a4578a7f67a39 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+@@ -6,21 +6,39 @@
+ #ifndef __MALI_VPU_SESSION_H__
+ #define __MALI_VPU_SESSION_H__
+ 
++#include <linux/videodev2.h>
+ #include <media/v4l2-fh.h>
+ 
+ #include "mali-vpu-device.h"
++#include "mali-vpu-formats.h"
++
++/**
++ * struct mali_vpu_port - format state of a src/dst queue in a session.
++ * @curr_fmt: V4L2 format currently configured for the port
++ * @supported_fmts: Pointer to the immutable format list in the device variant.
++ */
++struct mali_vpu_port {
++	struct v4l2_format		curr_fmt;
++	const struct mali_vpu_format_list *supported_fmts;
++};
+ 
+ /**
+  * struct mali_vpu_session - holds per session state and resources.
+  * @vpu_dev: Reference to the parent device structure.
+  * @role: Role of this session.
++ * @src_port: Source (OUTPUT) port for this session.
++ * @dst_port: Destination (CAPTURE) port for this session.
+  * @fh: V4L2 file handle for this session.
+  */
+ struct mali_vpu_session {
+ 	struct mali_vpu_dev		*vpu_dev;
+ 	enum mali_vpu_session_role	role;
++	struct mali_vpu_port		src_port;
++	struct mali_vpu_port		dst_port;
+ 
+ 	struct v4l2_fh		fh;
+ };
+ 
++int mali_vpu_session_init(struct mali_vpu_session *sess);
++
+ #endif /* __MALI_VPU_SESSION_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
+index 14be64d977a38..a5e5ff030eab7 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
+@@ -37,8 +37,15 @@ static int mali_vpu_open(struct file *filp)
+ 	v4l2_fh_init(&sess->fh, vdev);
+ 	v4l2_fh_add(&sess->fh, filp);
+ 
++	ret = mali_vpu_session_init(sess);
++	if (ret)
++		goto err_v4l2_fh_deinit;
++
+ 	return 0;
+ 
++err_v4l2_fh_deinit:
++	v4l2_fh_del(&sess->fh, filp);
++	v4l2_fh_exit(&sess->fh);
+ err_free_sess:
+ 	kfree(sess);
+ 	return ret;
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c
+index 88224d30e5164..aa01ebbfda7aa 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c
+@@ -4,19 +4,82 @@
+  */
+ 
+ #include <linux/array_size.h>
++#include <linux/videodev2.h>
+ 
++#include "mali-vpu-formats.h"
++#include "mali-vpu-protocol-def-v3.h"
+ #include "mali-vpu-variant.h"
+ 
+ #define MALI_VPU_HW_PID_V76 0x56627
+ 
++#define MALI_V76_MAX_FRAME_WIDTH 8192
++#define MALI_V76_MAX_FRAME_HEIGHT 8192
++#define MALI_V76_MIN_FRAME_WIDTH 2
++#define MALI_V76_MIN_FRAME_HEIGHT 2
++#define MALI_V76_DEFAULT_FRAME_WIDTH 640
++#define MALI_V76_DEFAULT_FRAME_HEIGHT 480
++
+ static const char * const mali_v76_rst_names[] = {
+ 	"warm",
+ };
+ 
++static const struct mali_vpu_format_desc mali_v76_dec_src_fmts[] = {
++	{
++		.fourcc		= V4L2_PIX_FMT_H264,
++		.mve_frame_fmt	= 0,
++		.codec_fmt	= MALI_VPU_FORMAT_CODEC_H264,
++		.flags		= V4L2_FMT_FLAG_COMPRESSED | V4L2_FMT_FLAG_DYN_RESOLUTION,
++	},
++};
++
++static const struct mali_vpu_format_desc mali_v76_dec_dst_fmts[] = {
++	{
++		.fourcc		= V4L2_PIX_FMT_YUV420M,
++		.mve_frame_fmt	= MVE_FORMAT_YUV420_I420,
++		.codec_fmt	= 0,
++		.flags		= 0,
++	},
++	{
++		.fourcc		= V4L2_PIX_FMT_NV12M,
++		.mve_frame_fmt	= MVE_FORMAT_YUV420_NV12,
++		.codec_fmt	= 0,
++		.flags		= 0,
++	},
++	{
++		.fourcc		= V4L2_PIX_FMT_NV21M,
++		.mve_frame_fmt	= MVE_FORMAT_YUV420_NV21,
++		.codec_fmt	= 0,
++		.flags		= 0,
++	},
++};
++
+ const struct mali_vpu_variant mali_vpu_v76_variant = {
+ 	.fw_subdir = "V76",
+ 	.expected_hw_pid = MALI_VPU_HW_PID_V76,
+ 
+ 	.rst_names = mali_v76_rst_names,
+ 	.num_rsts = ARRAY_SIZE(mali_v76_rst_names),
++
++	.fmt_caps = {
++		.dec_src_fmts = {
++			.fmts = mali_v76_dec_src_fmts,
++			.num_fmts = ARRAY_SIZE(mali_v76_dec_src_fmts),
++		},
++		.dec_dst_fmts = {
++			.fmts = mali_v76_dec_dst_fmts,
++			.num_fmts = ARRAY_SIZE(mali_v76_dec_dst_fmts),
++		},
++	},
++	.frmsz_caps = {
++		.stepwise = {
++			.min_width = MALI_V76_MIN_FRAME_WIDTH,
++			.max_width = MALI_V76_MAX_FRAME_WIDTH,
++			.step_width = 2,
++			.min_height = MALI_V76_MIN_FRAME_HEIGHT,
++			.max_height = MALI_V76_MAX_FRAME_HEIGHT,
++			.step_height = 2,
++		},
++		.width_default = MALI_V76_DEFAULT_FRAME_WIDTH,
++		.height_default = MALI_V76_DEFAULT_FRAME_HEIGHT,
++	},
+ };
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
+index 3f932ea1143c1..a5c4eb0019e6e 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
+@@ -7,6 +7,31 @@
+ #define __MALI_VPU_VARIANT_H__
+ 
+ #include <linux/types.h>
++#include <linux/videodev2.h>
++
++#include "mali-vpu-formats.h"
++
++/**
++ * struct mali_vpu_framesize_caps - Variant-specific frame size capability.
++ * @stepwise: Stepwise frame size limits and increments supported by the hardware.
++ * @width_default: Default width used when userspace does not request one.
++ * @height_default: Default height used when userspace does not request one.
++ */
++struct mali_vpu_framesize_caps {
++	struct v4l2_frmsize_stepwise stepwise;
++	u32 width_default;
++	u32 height_default;
++};
++
++/**
++ * struct mali_vpu_format_caps - Pixel/coded format capability tables.
++ * @dec_src_fmts: List of formats supported on decoder OUTPUT queue (compressed bitstream in).
++ * @dec_dst_fmts: List of formats supported on decoder CAPTURE queue (decoded raw frames).
++ */
++struct mali_vpu_format_caps {
++	const struct mali_vpu_format_list dec_src_fmts;
++	const struct mali_vpu_format_list dec_dst_fmts;
++};
+ 
+ /**
+  * struct mali_vpu_variant - Variant-specific hardware capability descriptor.
+@@ -14,12 +39,17 @@
+  * @num_rsts: Number of reset controls for this variant.
+  * @expected_hw_pid: Expected hardware product ID read from the version register.
+  * @fw_subdir: Firmware subdirectory for this hardware variant.
++ * @fmt_caps: Format capability tables for encode/decode paths.
++ * @frmsz_caps: Frame dimension limits and defaults.
+  */
+ struct mali_vpu_variant {
+ 	const char * const *rst_names;
+ 	unsigned int num_rsts;
+ 	u32 expected_hw_pid;
+ 	const char *fw_subdir;
++
++	struct mali_vpu_format_caps	fmt_caps;
++	struct mali_vpu_framesize_caps	frmsz_caps;
+ };
+ 
+ extern const struct mali_vpu_variant mali_vpu_v76_variant;
 -- 
 2.43.0
 
