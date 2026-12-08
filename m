@@ -1,172 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=148.163.158.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796752459;
-	b=hgq21GeoNn89Fc4TcDebXoZ5QkqEH9halwjNoOWVPHZ2Fvgk+vz1DUtZKZ6pTAnJ5huZ
-	 ZPJZSBTQYx9aoaDH+xCiyWeBm2h83+8ziOK4RGdlEKTzkOCDhhNQ4G7gGNjfSPiVR59kT
-	 YOZpUQRxKv7i7Qffd0zF1IxstO1L3nuQQm+X0PXQVAR9l931xkATXhHeqf04PpLDHayqo
-	 j0NMFLZCv+U/5SxEkGocuGMhwAlS5TC/Nvm1mx85ToxZt923xzwX0NPS96jwqrcd1Xyva
-	 2QZICMmWnXYDpP7isP6ZRIZdPNLZXV3Mhnlc2lj9t67j1vcazBi9iS0QuK3pwARPEhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752459;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:CC:Thread-Topic:Thread-Index:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:msip_labels:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ld-processed:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Transfer-Encoding:
-	 MIME-Version:X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:Subject:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:Content-Type;
-	bh=Me+2+yboNqL+7hkMrsh8ol940AkySMQV43znVE8K8Gc=;
-	b=vvizys1Ei5bU1cDIMT7CUqH1GuQAPM8b1/8O0EadUcRvtiKDtE6ztr8epVlyerYefoYm
-	 K0H4yBGNE3prmeOLuKJ1nzAF75QooU0UITjCu7c1UxHR4vH9wJSXW/DgSN4yC17K17KzV
-	 2OXixOEGMN1Xb4yFpOwT6GCdeS4YfaXNHsgFtil+iqx20ws4MGkXBGK9uV6QRNeINKfME
-	 xDlWUd6eO8sfg4ZETmWC+8B8jrgUY16ebRSRoPmcGCOkGIn0Q8jaT8GGual7ljNIX2+U8
-	 n6wXM4IOH1jVQnK12Btf5QC81QEoPyg+LGiKaZUNKgjNiKZJnhIoUpxh5h6IuxudP0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uk.ibm.com;
-	spf=pass smtp.mailfrom=uk.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TezMxZEz;
-	arc=fail smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796752465;
+	b=vbIsPDtsnLPjiaBCPoaOzOc8wS0jaPTJh/O3hGTk1p8JH/yYeS1I6NinOi8hcZvsP9yq
+	 p7ZnH/3haC5v2ZjOGYy3bq1us1LVGsJmumASMtb6/s8YHHiCzzOKzmQl2Pw/Zfsfmof8m
+	 XIxCONLU3FEhcYxhVut5PHSkfefSqFKd3/Oo0z9KfefDAMd59OA1W2tORJcjfxMPApDEg
+	 N/V5h4ORo7O6w5QhvrTc7T5jbAa+jnVn6c3IBIRMPN1KC9Q49SV0w1ry50sTuP5jGSc6p
+	 coC6EFTpZBTagmCBTqJ60GAlADwLbxRYDFhnjWxc/UyUf5sUTebYOuI6WUaNkLT++ew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RO1GZtB82zOnFY3YLhT26ZGZB0/mc5JyXzmjnSQc77c=;
+	b=I1L0q+FYrYPx7INDgkIeMlphaBZsiQ4xFflCrLdjaW3eJClEJi59xAqlCKEs1fHoej2A
+	 L3ktN4Q+lMb0VHFP7fs6/DU5uO4uP0CxCXdtRfVzNrtpwPACg+mXqx8NxKIZ95ngbdj2P
+	 Z6X7rsvdcHrGd+qR+jzvDzStpW68hCBidL+iu7jBImJyT3iWV8XPeBe8PNDEpk5k2jm27
+	 AZIW4EvX23ggYAkwc+iulAoz+TH+a8aAuL50/LjcbNgOsOshsB6JF2puBPWQnQFKtqRby
+	 S1N3dUsFhMSfGXnpTM2DHIv9TkhzD3vCBWyX+f7Mpu5vCb8MikCd0SM6TUEKPNwq39A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=F6iOwEBJ;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B797606A32D;
-	Tue,  8 Dec 2026 17:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B797606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uk.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uk.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F534606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F534606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TezMxZEz
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8HUQ6K187626;
-	Tue, 8 Dec 2026 17:54:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Me+2+y
-	boNqL+7hkMrsh8ol940AkySMQV43znVE8K8Gc=; b=TezMxZEzxwxJKQs80q+jgW
-	1XwgAUvUTV9wmNI1l6GKjeZaNUi4Q1TLVmm4ILhUiwZ4t6429uzrYKiL+4danL0D
-	nn7kxYsH4ZT4zJoZepbjggURMTdf6C936NR4LGhmeJQg163OHAzqgUVAGZrf6ujH
-	5fiobKyALq0k922RAWNS7NGpvNhS3EKcF4TgpMtBVDRPUsQo5eTzre10D6lPPNil
-	pOvoO/l3evQ7XTd4dXqG97TKjNfkVmnfzBIThGb+gZtArfk+7q26uaMmJZKzYvLw
-	1PXVykmCc0UyWK0eFfTFZgDLdQGZzNls6ZLPsZnh+nOG32jn8VYWjAb2HQM8Y0Yw
-	==
-Received: from sa9pr02cu001.outbound.protection.outlook.com (mail-southcentralusazon11013059.outbound.protection.outlook.com [40.93.196.59])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7mgr8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 17:53:59 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H2Ko+AUZaHmG/6BrSvvTdRmhKeiASyEG5qQEfqd4Xt4FrJEnx8ZSy41Q+N+0iVyjCzmvx6rwD+s3AwRLNa3PY1Ji31znWJXsrBsONvNVnSNr/c7S5WAVY802tMrP5e8TYnZvQat4zz9LEEl+lopM7qTvA9PetP5cSoj8wyvLGZNxpXXQbGlKwKclayMxDOGMY4xLKvJeOcmo2RUpBCSVSjtLosiqqXPdmJm4bIoiJfw/cRcNNp1UMEAZu+Nt6d8azaR9UqQ6UcMB02nfPBe3ziFIsfmExn3ggZfjnB95F0U9yHs+PkO7n10+jAeyv0vici4edeR+TsDShwfCDaUgdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=H3FeqHreiub2AQy++AZr7Ardyw5lcj6bJFbVYvrqbHY=;
- b=tIGiFHjxZ9H+XzV3LV0D+M1VNoweeTQZK+X0xcWVjTMAlszeh3U/3Bw10dfIGdyftTyHXE2V8tLVgHyuiI8EhfVeHcJjqDQ38uyehSHxclQnfaiD1rPyMdgRIbOR4nQCE/CXbmmky5cYn9TVPj5uQO8B4IYhwhMdhBqdvlTXHYO0ds6XHUpaFEN3A0tvPsX9MdYYkfeo9AzZpByFl9U0lvj4+cpbA685wDT1GH0bVAHNBs9CNZWSfRreosIZkirvBkLZH+ajy6DhOc9wtAGgQpi/A5tmbhzJNIVpnM4JO7hGjvyzrm3p88vV1vE3rw9UwhlKe7r3aQfDDY8GVHrp+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=uk.ibm.com; dmarc=pass action=none header.from=uk.ibm.com;
- dkim=pass header.d=uk.ibm.com; arc=none
-Received: from MN0PR15MB5348.namprd15.prod.outlook.com (2603:10b6:208:373::21)
- by DS0PR15MB698571.namprd15.prod.outlook.com (2603:10b6:8:42a::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 17:53:55 +0000
-Received: from MN0PR15MB5348.namprd15.prod.outlook.com
- ([fe80::17a8:9348:a0d4:f28b]) by MN0PR15MB5348.namprd15.prod.outlook.com
- ([fe80::17a8:9348:a0d4:f28b%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:53:55 +0000
-From: Alexander Ainscow <AAINSCOW@uk.ibm.com>
-To: zhuyiming <zhuyiming@kuaishou.com>
-CC: "ademaria@cloudflare.com" <ademaria@cloudflare.com>,
-        Alex Markuze
-	<amarkuze@redhat.com>,
-        "carges@cloudflare.com" <carges@cloudflare.com>,
-        "ceph-devel@vger.kernel.org" <ceph-devel@vger.kernel.org>,
-        "idryomov@gmail.com" <idryomov@gmail.com>,
-        "jlayton@kernel.org"
-	<jlayton@kernel.org>,
-        "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-        "mchangir@redhat.com" <mchangir@redhat.com>,
-        "slava@dubeyko.com" <slava@dubeyko.com>,
-        "stable@vger.kernel.org"
-	<stable@vger.kernel.org>,
-        "xiubo.li@clyso.com" <xiubo.li@clyso.com>
-Thread-Topic: [EXTERNAL] Re: [PATCH 5/8] libceph: don't receive a reply that
- was revoked as it was handed over
-Thread-Index: AQHdhu95213iQBRlBU+20sP+kKHnWLdTZ6J8
-Date: Tue, 8 Dec 2026 17:53:55 +0000
-Message-ID:
- <MN0PR15MB534851D9ABFF2FFC3C48598BEC562@MN0PR15MB5348.namprd15.prod.outlook.com>
-References: <20261207-b4-libceph-revoke-fixes-v1-0-9afe8acaf610@uk.ibm.com>
- <20261207-b4-libceph-revoke-fixes-v1-5-9afe8acaf610@uk.ibm.com>
- <20261208083615.2325217-1-zhuyiming@kuaishou.com>
-In-Reply-To: <20261208083615.2325217-1-zhuyiming@kuaishou.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-GB
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=uk.ibm.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN0PR15MB5348:EE_|DS0PR15MB698571:EE_
-x-ms-office365-filtering-correlation-id: af31e20c-fa9a-4cab-7bec-08df55543a36
-x-ld-processed: fcf67057-50c9-4ad4-98f3-ffca64add9e9,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|4143699003|5023799004|22082099003|18002099003|3023799007|10067099003|56012099006|261021123027099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|38070700021;
-x-microsoft-antispam-message-info:
- I9f0coeJ0cem7jlDKSk9C9w9Z+rvk2LwEn117GJ24wMEC9+Ym3B/+/kaE88LZzQvxXwjesblU4uFsj2369RL57nJkeFMY09F4TvXtp9zfb0aqLH2kJTH4klb6Ob3jwm8xwyi4B6xVr3AGqjLh7BBguJ5KA50kifJi/fVQd/HkiJS+b9caNZYH+Dw0ZTMs2MV/uQXSP4fOUYcV5y1ktspsJgafPFEQXsK6MeFXvpQ8FjQGkQ5obEE4VflJA4flRwKSd1rydY4KJECcx1cZiK2H2785tE1YM7hjkLzJ2vj8gq4F6rxd/lHFjByZ0KCv+hEfEEGSCwsUxArngmJ1pkDPuvMCHTlqoejF3CjA8x8JgTdnmblbAQTL2DySEbhEKq20zCE64Ps0cPGU8Xr3YXoVhdFCopqyi71XYBKqLNe7ZBwlmde15PDVJpXF9jM+FprTP2cjaWmWMc2bA5HEBPymKl8TzvcLMMI5cph7qvrDR9WGRavxIQRo2fQiarXSU/tTEDh901gKulBNEkkoGVkxGykSaZhLwHsutrMVoKzElfu9QyXndEFqGtBbsAMyjSvDGDHCKZffShO1jgIgWu1Y5CWWBEEJ2iNDa4l0pNwnITyEtiQjsZ2V51ly5VBo5dmnPHZzE7ZTtKILNbrS0oXk764eGp+22feZXz3wtLdiiX+g/WnEcDKwdX8+Sur3ppY+ewySv8PhLuq9hroYKItN8jgB3sKjawWhD2VCIYimvg=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN0PR15MB5348.namprd15.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(5023799004)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261021123027099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?lvUhLTVVczKd34IvPBGqSkDRm/uDiZv91VzxIAEfADMZ4iQvLOZl49T+Qx?=
- =?iso-8859-1?Q?z98a3ytqxUsuVIQ030Nc5xHzMNJFwO3i1RCARJSlD1afwiQ9CzGx43BO3h?=
- =?iso-8859-1?Q?Oze5QQi2QfY5kSMM9n2V3iSfOiq1hSPdmGUucchLHbLDGJFR1X/Xe0D4RG?=
- =?iso-8859-1?Q?8uyzPM/RmlrFAZngI3NhBzTyjj4eYO/FdI28zMuIMMdn5+tgPIkuSC3ab2?=
- =?iso-8859-1?Q?JN5VrqU3AS8BbyLvMYKLG/lJYbe1o3eqeW3MQnd67jd9gXejzZthouqQCN?=
- =?iso-8859-1?Q?dhXhIG443z7IdUV6LhlazP6V1Q0WF0XwhTJ6OZya5aodCeXmDbqW6fF0ru?=
- =?iso-8859-1?Q?v3VPwYTZvkhiD+TIIUGPeaAN26YFhMlo2bA2QbyGKrGu/IXprotWicvtbo?=
- =?iso-8859-1?Q?6b8Kg/HBrRkl0Ilx2D1EXKcKh9YteLSXApjxcY08kgk4YqKbfH/zAFcQep?=
- =?iso-8859-1?Q?FgBT2Mbut5ntZcZ1ZzmDOTzfHI4swjqw+kMRWC8c60nwu6J4K7X/Mf5tEk?=
- =?iso-8859-1?Q?64gA3rSQVnww05jMMtrHh8qo0BnuPj+eIc85dSPRMv6tldLSeEYYz9w3ij?=
- =?iso-8859-1?Q?AKOx0Qbq74J6MJEV1t9ZhcZsKQ4kdZLhiHQj2b7FInDrkBKyxOMGkdGAh2?=
- =?iso-8859-1?Q?ke4qBiY/e/BenTiWUHrNa51M502OEhZkoLBDh2483jJLBTHpRevkIKvoOz?=
- =?iso-8859-1?Q?gRlySm6IhGR/5vQF6ATFbsSX/6qgjEXQ2+60FoNw4/jsrX5oqi/0yhnrLV?=
- =?iso-8859-1?Q?sCNFGH3Y0tkqFKJuOp+WYqBoUifWmv32u5hqQVClyjabqWD19pPHwYQt8n?=
- =?iso-8859-1?Q?nuoV056KLb1xWz4V4u8tXklU2kSjvrHJka1iX/a2aUpC0VuW16ROGjzCBg?=
- =?iso-8859-1?Q?IcM6s95sd43b1oGfSsT1IdaVyo0TkLAMLWvpwAP+vHDkJsVxaplK7RX05x?=
- =?iso-8859-1?Q?5TnsEzELKEPf+tLJqpOTkBvmCke7/69l0WMpCjeJ+qVN+RUFw3RBfuBsnn?=
- =?iso-8859-1?Q?lpWT2q+ulOioPQFQKI2oJwwksN/LDoNmzt1bAm9+NcHD4Xu6VK/0psKEjH?=
- =?iso-8859-1?Q?iJ9HXrZlav04MPES2WNyg8m7BQhilDEEHCY+Rn+qish26FRXjHQIHWcDLg?=
- =?iso-8859-1?Q?ldkibGzwzhgUk78GlGxqbpI5lLvHi5bqw3A6J4A503qVqMGnrleIVWVyaO?=
- =?iso-8859-1?Q?iJ1YohZCrpsyvPRWyzaePI8wzlJb2akiDOp3pqEL7KF++RKuJmHhnsHQV/?=
- =?iso-8859-1?Q?lc7/xq6awHc0yWk+Ky6IH5GWh9uy9NBHIqeauviCtjiwpwtC/bgJ0zcx0M?=
- =?iso-8859-1?Q?QwPVsd4OUCn5eBJ8vF+eNlQqaLyhgmH31oj28COlmYKu3vbGzuOkEdAUzE?=
- =?iso-8859-1?Q?kGUGuwp7aMBArNTDNfiHqh1GGLrnXfrWkc3u8Qinz9HFVqS83sqydSo2Me?=
- =?iso-8859-1?Q?zgfYFysy6UcHEp8pRQrZsnJyOBApSG1GAyucw6h4qA00bNao3gOdBugJ+E?=
- =?iso-8859-1?Q?/FCa/1RF8u9s6TPAArnXtzuYBXvza+ATgo2AkEQrkNA9DBDzVDPsFa7sPo?=
- =?iso-8859-1?Q?ynz9h0wY/AxZl7emVEbrtLw8xk0+lTqMgXpqsEOAMirKpBy5ZdYhXBKYjG?=
- =?iso-8859-1?Q?0BvVQXNpgLr54Vta+asEYJrAQTmHpxNSwd7xXVd/YDbN5PIwYgPmr7haSh?=
- =?iso-8859-1?Q?1TwoOCMPqk4zLgy/q7Ca2Cpfo3ApZIJ7QwIHJfsb6euNxeCXVlsN6W2zMp?=
- =?iso-8859-1?Q?Oc+rubDVn2979vbAqvVJ8lT1rC99YGK7OevMMO/Fs1l7v5?=
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=F6iOwEBJ
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-385c497bf94so5445119eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:54:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796752463; x=1797357263; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RO1GZtB82zOnFY3YLhT26ZGZB0/mc5JyXzmjnSQc77c=;
+        b=F6iOwEBJ9jQ4RrBlhLHmscEoWp8AtuGgPRMDJkb7Sw74GT7rHxEUKadwaaiy0zK7J8
+         Er1DEDQEqRCjJ8gm3jKc0f9d6+AvtKOOBx4jXrMQD6gVGHAQ1Fq+Z6CXMJITKXC62heh
+         e/hneGEZFp3SOYF7FQmCL3muuqFuXbQryHxL0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796752463; x=1797357263;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RO1GZtB82zOnFY3YLhT26ZGZB0/mc5JyXzmjnSQc77c=;
+        b=l/wvqmevkLeYgLSdyMLhL3yvTqVLdsuWXsm3oQ1y4/jJDAQWK57OjZU1qOGnZWkJ7X
+         CcaosiRHOlX2aeejfmHILdSjeuY8wwGiQ5xXPMvPxh8xWoeI/pHMlsZBn6KorUDHqTxg
+         ureNjxXzx3h9tZGhx9wq8sxRV7m+I+QWO9ToPuq5UrBlTTSnMrHvbrV78NvZyBHDE/3X
+         ceEOkjH+qersCMk/uXvBSfF8fbJCM1ueUVfvZWprpE6v5F1UTAk9oJJ/hdS4C55qj7NJ
+         BuwwePA6GJiHRD0dTcUCf2WuMg3pUfcG/5AaaLSs6yMqWtLEqKA5AKUDHSB/kDNS/Rqv
+         W2YQ==
+X-Forwarded-Encrypted: i=1; AL+hErHOu3dUf7xaAz98+toJDv0OBD/gSNZuRNubuWaDfY9b+ZRCiVF/xyw4f1O4W/CTtIKHn6V/y82AFXNsdZ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAuJ5F08wngDanDR7OubGaw23AKKleWW6AmNMZSdNSpz0UvVh4
+	gkFPjKdx84lRH68Z+es9jxDikNPYUzMHEHhdtW3xD0XY774VpXrJABXzqMM7H7VHrpU=
+X-Gm-Gg: AZFdTZdfNK3+B22uUwRoEtE24ja3SHawkUNwqXBgxz7J2gNiZM3aCBpvT18FnIiHnsz
+	jKL3QTF/nK2G7l9lhYpwmwRTixYjLlqlUXpeWBHMATt4D8yZfFG43gLlR+KGA2UQmhKWTcxycU3
+	howOf+cvB0jYNbTiKi5OL8K84Sqvq9uTUQxAr2j3zomZEY7JzYt9JzlTLGL+UQbp3WGmzCMOD7W
+	8j4c12quaI31J+tUKlzjZOQUD8smvKwMlpp64STlAHM2Sq7qvMtLoUjP4lB3bQhIVB66DT29FDQ
+	nIcV8aXaBIPrM/YL1YQMIMaUaGXe1VOpgCdskvjVRu39mS37H28g3la0mqNMwHuStRU6E2o40HV
+	XsAr4lt27nZ/sx/HnhLq2JzNSj/OXMX82M1JeSNVW5JJaYmLjfEHg2lfSq5y29tybzaHfAl/5c8
+	k0AOwDrPYcDJTabmUAfE4puIOgmR3aAgZ9R4BrywwxfEphLR7MZkASlDIQJLXcpoKPp4iFnO8n3
+	F8YXb3mbbSYPEtIL+t+JergaSO8DZEMSpyLdpgLNR3QpzUQ7L3sDomVbjebOiwoom/UzxRLt9R3
+	bxdfjgZ7KoQ4pOWPQ6JZaqe0IVIoUwJcnNc9DS/VZogaK56RG9zUbP1sZlcWU81XK+vwt/fTFDo
+	zxB02xJzKjIOyBNZhn70FfALLpLqF792nicrhqxFNnchmuR5fvgM0MhzYFuHhuW4o/TD1+Wbw/6
+	mid+mRehINtw==
+X-Received: by 2002:a05:693c:2212:10b0:389:b0dd:7f8e with SMTP id 5a478bee46e88-389bc5657e1mr200415eec.32.1796752463307;
+        Tue, 08 Dec 2026 09:54:23 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm56938238eec.8.2026.12.08.09.54.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:54:22 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: Hongren Zheng <i@zenithal.me>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH v2] usbip: check actual_length in RET_SUBMIT against the buffer length
+Date: Tue,  8 Dec 2026 23:24:17 +0530
+Message-Id: <20261208175417.488200-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -176,93 +97,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	ixCztj+2IusFZ3kPwYeVNb7mVt0P8bAZ6wRssDzvVZSmmRf9N7+SgX3AqkiLi9h5pj5HqaV4d9j+KOT1sZK4aGXAxpNwJ4/xVzskpJmNfiBnLniRKKh8TgZmgvfZTzP4yrkqsiEI14zrSIhMA2ir+ukyA9YA08WBkzYds0jyN95J9LBURMaLDLT3EsifLL9NI+CmFEhGTBAZ6uX5fXpK/kajNwcR+HEdHqI8NC+ZItO6v34sURpEo3w4sjKTBeZ0sbxaaxg3WHkIf3sWYh8J+MkeSiLfgs6oIiZBfF9LOm7XBxOWxIpjCm5HsamFFZeJzq2KPJfQkMvL+YzLKmPoYg==
-X-OriginatorOrg: uk.ibm.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN0PR15MB5348.namprd15.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: af31e20c-fa9a-4cab-7bec-08df55543a36
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 17:53:55.1542
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: fcf67057-50c9-4ad4-98f3-ffca64add9e9
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: EFwNZiJxBe1oa0YM6O53I1pCLp7vCIAk8Q/xLHkfsL5v+4rX6ys8W8dqceLC9eZJYpnwPO35FYs8FAGzcQqEgw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR15MB698571
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MiBTYWx0ZWRfX+B+vuaOqs+OI
- EcaEfAG9YISwrs0+su1Y3pGEDCHw2ApCfFeVYeeicJGp7TcIlRBjoFoIuq6K7f1HQn2hJYPMmEA
- DBEuEdPN8cisPWoHAHq7+zbbeR8nuDxY/TBuKuMJxFqzlw1LvhsYai+hr72SBF48WDcxECfRjIU
- SKWJPB/WEqvf8fexHHMXce4mXpFIF/eonD54vfgcFQ+c/rdL41Al0Kz98JNWjqXn6diyHK7mV4y
- iBDlygGRPetW7aDXGRG3qFB3hdRXtXFMcWBQK+0dcDYL9MJso4ft5MY7dcqaa8E2l86JclFok4o
- HRgRruWdO46gnlWiA1RWPjJEcIIZgGRkCCRIN7ebrYgDh3vTu5puvGZmvXBW9uVSNa298hzZsJt
- OPjwoEcC7+rFcGGO3RZ0j7BSLpMHcX1irory/qQ3bReq4Nprfe7OKhq4/HA27pUO/dpYGVeh8ra
- BnB3ySv8wiQUDt0KDqg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MiBTYWx0ZWRfX3r6j0qUJSNRD
- c0D8k1Eppp0wUN9MdqCITluqG/90HZM3ImwOVyzZHJoLsNDLO8zc1SJ1UMV+ePzwqAy0HdrJoaB
- 9Vb5J8Qe3HcDXTRx1X2pNopcXHjMu4M=
-X-Proofpoint-GUID: 7FoYSsf08nJLE2XaddJ4JgGUFerR33qR
-X-Proofpoint-ORIG-GUID: 3_a56-tFFlA3AOGGhL5NkeHkO2Me3uMK
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b184437 cx=c_pps
- a=wUEmejkcrq5hT7YoMv924g==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=Ge4pxA4D_km8hu1S:21 a=xqWC_Br6kY4A:10
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=d5z0G2qTkVJcAZeFXFYA:9
- a=wPNLvfGTeEIA:10
-Subject: RE: [PATCH 5/8] libceph: don't receive a reply that was revoked as it
- was handed over
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_02,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080062
-Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: 8bit
 
-Hi Yiming,
+usbip_pack_ret_submit() copies the server's actual_length into the URB
+for both directions.  usbip_recv_xbuff() checks it only for an IN URB
+with a positive length: an OUT URB returns before any check, and a
+negative length takes the "no need to recv xbuff" return.  Either way
+vhci_recv_ret_submit() gives the URB back with status 0 and that
+length.  With a server that answers cdc-wdm's GET_ENCAPSULATED_RESPONSE
+with actual_length -16:
 
-> Storing the handover state on struct ceph_msg looks racy if an OSDMap
-> update moves the request from osdA to osdB and reuses the same
-> req->r_reply (m):
+  BUG: KASAN: out-of-bounds in wdm_in_callback+0x302/0x560
+  Read of size 18446744073709551600 at addr ffff88802709e800
+   wdm_in_callback (drivers/usb/class/cdc-wdm.c:227)
+   __usb_hcd_giveback_urb (drivers/usb/core/hcd.c:1657)
+   usb_hcd_giveback_urb (drivers/usb/core/hcd.c:1741)
+   vhci_recv_ret_submit (drivers/usb/usbip/vhci_rx.c:108)
+   vhci_rx_loop (drivers/usb/usbip/vhci_rx.c:266)
 
-You're right, thanks for catching it.  The reply message goes with the
-request from one session to the next, so state kept in the message is
-shared by two connections that each hold only their own mutex.  I
-reproduced both of your cases with a test that moves the request
-inside the window:
+usbfs copies 16 KB of kernel heap to user space with such a length on a
+split bulk IN URB.  By the code, cdc-wdm's memmove writes past its
+buffer until it faults, and sisusb moves its write pointer back by a
+negative OUT length and sends what lies before its buffer.  Any usbip
+server a client has attached a device from can do this, or anyone who
+can tamper with the connection.
 
- - osdA still up: osdA's connection takes the message up after osdB's
-   has, or after the request has completed.
- - osdA's connection closed by the map update: its -EAGAIN path clears
-   osdB's hand-over.
+Check actual_length against transfer_buffer_length for every URB the
+server answers, before the direction test, and clear it on the iso error
+path as well: the URB completes with -EPROTO and no data, and the
+connection is shut down.
 
-With a delay added in the window, a KASAN build reading from a real
-cluster while the primary affinities change also hits the osdA-up
-case: osdA's connection goes on to receive into the message, and KASAN
-reports a use-after-free in __ceph_msg_data_cursor_init().
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
 
-> Could we track the pending handover and its withdrawal on struct
-> ceph_connection instead (e.g. a pending pointer + withdrawn flag,
-> cleared in ceph_con_reset_protocol())?
+Fixes: 05a1f28e879e ("Staging: USB/IP: add common functions needed")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+v2: check actual_length against the buffer length for OUT URBs too,
+before the direction test, and clear it on the iso error path (Sashiko
+review).  New subject.
+v1: https://lore.kernel.org/r/20261208171242.443879-1-piyus@iiitd.ac.in/
+Tested with KASAN on d70570cf8003 with a usbip server on a socketpair: a
+bulk OUT URB answered with actual_length -16 or 2048 (1024-byte buffer)
+completed with status 0 and that length on v1, with -EPROTO and 0 on v2;
+v1's IN cases, and normal and short lengths, behave as before.
 
-Yes.  I've reworked patch 5 that way for v2: ceph_msg_hand_over() notes
-the message in the connection, ceph_msg_revoke_incoming() marks it
-withdrawn there, and ceph_con_in_msg_alloc() checks and clears only its
-own connection's state.  A connection that finds its hand-over
-withdrawn, or that is no longer open, drops its reference and touches
-nothing else.  The alloc_msg() signature is unchanged.  With that the
-tests above pass, and the run against the real cluster is clean.
+ drivers/usb/usbip/usbip_common.c | 4 ++++
+ drivers/usb/usbip/vhci_rx.c      | 1 +
+ 2 files changed, 5 insertions(+)
 
-I'll send v2 shortly, with your Suggested-by on patch 5.
+diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
+index 100f8920624b..5797cc68d3c8 100644
+--- a/drivers/usb/usbip/usbip_common.c
++++ b/drivers/usb/usbip/usbip_common.c
+@@ -842,6 +842,10 @@ int usbip_recv_xbuff(struct usbip_device *ud, struct urb *urb)
+ 
+ 		size = urb->transfer_buffer_length;
+ 	} else {
++		/* actual_length comes from the server, for either direction */
++		if (urb->actual_length > urb->transfer_buffer_length)
++			goto error;
++
+ 		/* the direction of urb must be IN. */
+ 		if (usb_pipeout(urb->pipe))
+ 			return 0;
+diff --git a/drivers/usb/usbip/vhci_rx.c b/drivers/usb/usbip/vhci_rx.c
+index 741107a96466..b7d5ac5b0402 100644
+--- a/drivers/usb/usbip/vhci_rx.c
++++ b/drivers/usb/usbip/vhci_rx.c
+@@ -86,6 +86,7 @@ static void vhci_recv_ret_submit(struct vhci_device *vdev,
+ 	/* recv iso_packet_descriptor */
+ 	if (usbip_recv_iso(ud, urb) < 0) {
+ 		urb->status = -EPROTO;
++		urb->actual_length = 0;
+ 		goto error;
+ 	}
+ 
+-- 
+2.34.1
 
-Thanks,
-Alex
-
-Unless otherwise stated above:
-
-IBM United Kingdom Limited
-Registered in England and Wales with number 741598
-Registered office: Building C, IBM Hursley Office, Hursley Park Road, Winch=
-ester, Hampshire SO21 2JN
