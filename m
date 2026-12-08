@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697049;
-	b=YKX0jT+L43MQF+/eRPahdAMA0pR1GNR69oMo4XyUfEvT1q6brCZ3aXLWeJvI9YUMeCpY
-	 UT602DZXGjCrwZQDE6cuFUkqLca7RGAhh6Gn5ulnceZ4Gu2WEJGHJ5MXnPFc26+KE4Wx4
-	 nKEE3ekfnjajTXwhoFGU8HWfHcmQx8HXOaTTloWi9xJwPFqZzrJvXGEU4RcYlky7mGJOy
-	 P/bdApcYWRljHh1lJ/2t4eJu0WludQvQZxK6soDf+WimmQOY6vVWI/ALktIFtIb6zMxsp
-	 je+2g8Gc/4qOC2pMHILjm5eUiZN2M6A8GcSYpDEBJvgvID2qaoQgiXzWFU4fx4eQO7Q==
+	t=1796697158;
+	b=sv93XM1K3O8905T213dpkiZcvzHKAIBjV9DB57jFqF5/samKuGyr1QU9HXCGoZR3J5dC
+	 SiGfxWjwRer+FmAfZAkrJVD0ik+gLu59G9+h0nTgUcQLu5lKgxV+LvY0/EkJ6ny7aebsA
+	 AOyneFapZ6uNkoKIPchMiIwksqdSFPP4ZV0mNDP76m/GRc5O+nNLPay5WeY430ygbSYgT
+	 1f3X9g9+q5gaU+DsR2U0jOIG/1ymLWKbQ81AOnkU/z5twAxjmpj2b/xrkWzCqN+0NV7xI
+	 0wb8+rPw7gvZcprFYUm4x6qCK6g4iToz/mT/1DaLFKTA2cYtB7R5G8FoTJKYd8crF9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697049;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nYNp0Porsux7HsgIWSpL2U32V3/H5TlKXCpD+SGjmms=;
-	b=43mikzNzujrFFIrNGGRzPRF+RRnzf2z+NJTbvUqyGcZ3UTTZtqbl04EOQPBRgabCpXYd
-	 U1rA54m05Th6CdXbNzzLwxbe7XPL3qKJsQ93oaffbSmch6fZLgSwLxkhDgKH6fta5IQbq
-	 VncdzNtfa2We2CSK06mvWhaIWKFa3g5qVnFQoHf8uiJ0DG9rcd4dWrlo1IZY2yBML9e0h
-	 JhzeC2Fwiig1wPGbh4Gb8cf3MWVROk7iASAIRDUcyzev3gVXjuChkRSZ/JnJwn/4f/47I
-	 02Oj+sXpb9DHIBa8SeZJwaXyes9oaN7djrFOmBhC2hHSbs/qLkETW0itJpw2yhAv0lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697158;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=NIq4unWo2Y3W4yTmdlSA1Cy5htBIioxvTOgfwf9f3ec=;
+	b=Ise7ATdD6/2N5lDCbXMHy7qxxZmnybpHnPRUjJYwc1nEVmNjkbuEexg7hiUjIFMNOZdI
+	 1QR4F85KspM0/Z0o54NREuvDZVYjDN9KpCNm8RV0Fz7C5Lww+VQtWFAzdzz3pKSxQFBa4
+	 nG0THOl8KYkPqe8fhYclkgVN1aY4+06HAgwD+lEV12NX/ATdzQUcWZ2bI1z9Q4i2dFkaK
+	 Yw0zkbI2pPw8VIPsavRXrL+92ugXsjnOSQJb9m5qdDo65miB7GfYDPORRn5mVogm8W6N2
+	 HvygHaYC3+a1KwpjK3j0YCTaFvaIqJw3eBej1nt5Qg+lW9ga2cSBJ1pfC7g6ydA5lzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fTRMMJbz;
-	arc=none smtp.remote-ip=91.218.175.234
-Received: from mta0.migadu.com (out-234.mta0.migadu.com [91.218.175.234])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E664E606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:30:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E664E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fTRMMJbz
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=X5j+WIjR5LPuMfnlJwpiUHlUweWZ8S+wL4bxw582bpM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796697046; v=1; x=1797301846;
- b=fTRMMJbz7renL8NFbTPR1tbT63ypgBqKloAB8zutk4Hn6Xi6qdIY4HM4LE3tJvHY4ZVfLA6q
- xAV5bx9CldC8R0pkR6BXlSyFjJGQax6Cb3v6piv1iiA/Ml1lbwThVVTIKun73zIJzMRprrc1J85
- tn5HKPQW+fzPCiY2fw8EUSGg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1cce0eecd0494507;
-	Tue, 08 Dec 2026 02:30:39 +0000
-X-Mizu-Trace-ID: 1cce0eecd0494507
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Mel Gorman <mgorman@suse.de>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Kefeng Wang <wangkefeng.wang@huawei.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/8] sched/numa: Placement signal for memory that NUMA balancing cannot migrate
-Date: Mon,  7 Dec 2026 21:30:29 -0500
-Message-ID: <20261208023029.3779574-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CE04EB11-F03F-4C45-A5BC-F6950AD2B9C0@nvidia.com>
-References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev> <314B1CAB-97D6-4783-87A4-2069EC03A0D3@nvidia.com> <179666043235.2841792.13416252302668729373.b4-reply@b4> <CE04EB11-F03F-4C45-A5BC-F6950AD2B9C0@nvidia.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84824606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84824606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862ad1e3959so344736a34.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:32:37 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796697156; x=1797301956;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NIq4unWo2Y3W4yTmdlSA1Cy5htBIioxvTOgfwf9f3ec=;
+        b=eiHgpCJDY1xYfPbP3Cj9gKINFrevjzmXgQnOnur6irV2HX8nFcI31ZutzdxECcKV6g
+         yPkBw8bfvEKOU6zqYuWgRZiboPN8uXs5zWZyDvxwSw2HwkqUkhAMeHGWS9stuxcI1amd
+         uBmUNWAdbrJoBqQBxRj+sCDCVtSKeHTk9MpfRkrS1SUdS8W9M7Fw6ALwhMB+jf5hUY2x
+         yYqnIJQcBSC0S66JUMon5bEYBtFL9RNph6W7zw+6S0kRM4rxULtg7MmjWxAYSI+otEYl
+         Q3L/ptYcAae9wzkioHlNVjftcjzBTr/zC2d2k70WnnETl6rBU2MwlLTAoeaEoCOYxXhx
+         uVaA==
+X-Forwarded-Encrypted: i=1; AL+hErEvavT7hsx/nB1P5hjm4ck2ZtNj/Lj67RJ2cYTPQlcHu9NSIDhYjtWVJjnC5YCI+rMmMI0xDNYvRQ2fYDw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QIIE5J14FEMafnjxWrieqpYVcViXNuXH5Os1ihlYW45mGkZtf
+	MPhynAn7VZOnZelJ8HVYI8p1T9vyt9AQ+cB3QkgbIJqkYVPYpZ0E3jSTG9AuLxsIafRWtXb6NbO
+	aMp2TUF7NOK8Cf57vNCwLTGhnNPVk9/oUDm/Wmp1wY98HqDQqWxQDbm8EfP0=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,66 +58,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:83dc:10b0:71b:5db3:f1ce with SMTP id
+ 006d021491bc7-71bf21c7e63mr6903275eaf.67.1796697156520; Mon, 07 Dec 2026
+ 18:32:36 -0800 (PST)
+Date: Mon, 07 Dec 2026 18:32:36 -0800
+In-Reply-To: <9876d7dd-b48d-4f6d-9655-dcb27a87d545@huaweicloud.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b176c44.7375a9b9.1d867b.150d.GAE@google.com>
+Subject: Re: [syzbot] [ext4?] WARNING in ext4_destroy_inode
+From: syzbot <syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com>
+To: yi.zhang@huaweicloud.com
+Cc: adilger.kernel@dilger.ca, jack@suse.cz, libaokun@linux.alibaba.com, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	ojaswin@linux.ibm.com, ritesh.list@gmail.com, syzkaller-bugs@googlegroups.com, 
+	tytso@mit.edu, yi.zhang@huaweicloud.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 07, 2026 at 12:34:14PM -0500, Zi Yan wrote:
-> On 7 Dec 2026, at 11:20, Gregory Price (Meta) wrote:
->> On 2026-12-07 10:13 -0500, Zi Yan wrote:
->>> It is unclear to me how these “counted as faults” accesses can guide NUMA
->>> placement. It sounds to me that these accesses are used to identify
->>> tasks for your NUMA placement policy. Basically, you are trying to
->>> 1) identify which tasks are accessing DMA pinned memory, and
->>> 2) place these tasks based on their preferred node. Am I getting it right?
->>
->> My read of this is that since these pages are ignored, the preferred
->> node becomes the default placement for the task.  If these pages had
->> incurred faults, it would have migrated the tasks because the accesses
->> are highly concentrated there.
+> #syz test
+
+Patch testing via #syz test is temporarily disabled.
+See https://github.com/google/syzkaller/issues/8122 for details.
+
 >
-> OK, it matches my understanding.
-
-Yes, it is about CPU placement only; nothing is migrated.
-
-The samples do both of your steps. Counted into numa_faults[] like
-hinting faults, they make task_numa_placement() pick the node of the
-pinned, hugetlb or DAX memory as the preferred node, and the existing
-preferred-node migration and numa_group code use it unchanged; that is
-the reason for counting them as faults. Patches 5-7 then mark the tasks
-whose samples mostly hit such memory, and keep NUMA placement and load
-balancing from moving them out of the lowest NUMA domain around that
-node, since their memory cannot follow.
-
->> this seems... reasonable.  Though a lot of the sashiko feedback is
->> essentially "this is a highly inefficient way of doing this", which
->> a brief look at the code seems to reinforce.
-
-Agreed, the sampling walk does more per PTE than it needs to, the
-mmu_notifier_test_young() call under the PTL in patch 4 above all.
-
-> Maybe we can relax commit 03aa8e4f2732 to still allow faults on these
-> DMA pinned memory and use the faults only for task placement.
-
-For pinned anonymous memory that works in principle: drop the
-folio_maybe_dma_pinned() check in folio_can_map_prot_numa() and skip
-the migration attempt in do_numa_page(). That avoids the wasted
-migration cycles 03aa8e4f2732 is about, but every scan period the task
-still takes a hinting fault on each scanned page of memory that will
-never move. Testing the accessed bits from task_numa_work() gives the
-same per-node counts without changing the PTEs or faulting. I have not
-measured the fault variant.
-
-It does not extend to the other two cases:
-
-- hugetlb: task_numa_work() skips hugetlb VMAs, and there is no
-  prot_numa path for hugetlb, so hugetlb_change_protection() and
-  hugetlb_fault() would both need NUMA hinting support.
-
-- DAX: vma_migratable() rejects DAX on purpose, "DAX device mappings
-  require predictable access latency, so avoid incurring periodic
-  faults."
-
-That is the regression Gregory is worried about as well.
-
--- 
-Qiliang Yuan
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 07a62d8569d31..c477ffa6a16cb 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -4445,11 +4445,26 @@ static int ext4_iomap_map_writeback_range(struct iomap_writepage_ctx *wpc,
+>  	return 0;
+>  }
+>
+> +/*
+> + * Clear the disksize-grow-pending state if the discarded part of @folio,
+> + * i.e. [@pos, folio_next_pos(folio)), covers the zeroed EOF block which
+> + * straddles i_disksize.  The pending block is going away without being
+> + * written back, so no ioend can cover it anymore.
+> + */
+> +static void ext4_iomap_clear_disksize_pending_folio(struct inode *inode,
+> +		struct folio *folio, loff_t pos)
+> +{
+> +	loff_t pstart, plen;
+> +
+> +	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+> +	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
+> +		ext4_iomap_clear_disksize_pending(inode);
+> +}
+> +
+>  static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+>  {
+>  	struct inode *inode = folio->mapping->host;
+>  	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
+> -	loff_t pstart, plen;
+>
+>  	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
+>
+> @@ -4457,9 +4472,21 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+>  	 * Clear the disksize-grow-pending state if the zeroed EOF block
+>  	 * fails to write back and is discarded.
+>  	 */
+> -	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+> -	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
+> -		ext4_iomap_clear_disksize_pending(inode);
+> +	ext4_iomap_clear_disksize_pending_folio(inode, folio, pos);
+> +}
+> +
+> +static int ext4_iomap_error_remove_folio(struct address_space *mapping,
+> +					 struct folio *folio)
+> +{
+> +	/*
+> +	 * The zeroed EOF block that straddles i_disksize can also be
+> +	 * removed from the page cache without writeback.  Clear the
+> +	 * pending i_disksize state here, in case no ioend covering the
+> +	 * pending range is ever submitted.
+> +	 */
+> +	ext4_iomap_clear_disksize_pending_folio(mapping->host, folio,
+> +						folio_pos(folio));
+> +	return generic_error_remove_folio(mapping, folio);
+>  }
+>
+>  static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
+> @@ -4699,7 +4726,7 @@ static const struct address_space_operations ext4_iomap_aops = {
+>  	.release_folio		= iomap_release_folio,
+>  	.migrate_folio		= filemap_migrate_folio,
+>  	.is_partially_uptodate  = iomap_is_partially_uptodate,
+> -	.error_remove_folio	= generic_error_remove_folio,
+> +	.error_remove_folio	= ext4_iomap_error_remove_folio,
+>  	.swap_activate		= ext4_iomap_swap_activate,
+>  };
+>
