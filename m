@@ -1,85 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743824;
-	b=OLuc8FQBPgaAKRv0Ap0iz/rZFvGcjHd2m0yl/5YMZxa9zki+q1A370Zt9JdFrVkrJlBG
-	 lQQQ+wmSDwhPdC3/cLtmXpyG3YZFbB3R+a94i4X70F5ScLDUwdYwbFHvTj3DDr2cYmddc
-	 yd+fm+TN9SZgFxdUhLa71EFxt1AcxCky2BPl+MKFrBKCNy8z4hWLvuj4HpeyrslH+7s+D
-	 gWG2LVkANsM0QWAO63F/0/1T7RWfTazmw54pQ18QbGcOPqSV3jRHazFak2IxY118PK/t0
-	 R8X4EvRjc4lcmU32KY0Gr+jktUPyn17nErgDw7D+fl5mGD4gHPtzmTz6+UUFL5wf3gQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743824;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=qY1sHEgVNlTSIcf1nd+5teszzyjMXlv7cZ7AtcxyaBE=;
-	b=NYd0XAZHxNxoZ0zEWrSG7bOrvYMV4QEeWxdftHhOyxkYsnC5jaNknlsqkyEvYcYuGQCW
-	 hk5hTv+YBzGwXeSLH6a/u/1j1SpEPIgBfdeHC/cTCguzde4D4oSdpRkWJzJBV/DifpXPi
-	 PuwpyBY86ydJHQR3A4uvBpzaidxWe/ZpDNbiHgZHkL/SUQh6qv/fTPaaQ4aUiIvQz1Iit
-	 UaP9zK79MoZafTxsXwBfdvmhXHCpqn5qpxxRXAjyzLnXJsxHuHpMSCMRJ7DdXP2eGagce
-	 HCUG8bT+xe95b7I0Xtzn7+xwE6VS/mYuOnuKaZXUncec+wj+A+i8UsPpum+2R66poiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XOgS4xoV;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796743862;
+	b=Ee8WP70pmis0zDWUosy98dWhwNhqSPKyT+NAB690+toB6mzvXTuNcisnzJ6OEpk7KiVq
+	 7IlT+FJb1fVwOiwp/bvWA16epak1wd3aCFvLvrfrFaCdvfkyCjPoV5L/rl8AMGdNtlfqs
+	 BjW+NI0C1CE9ytLWekjGixSRSF4RP5RHPRHWghQU1bAtiNU0LRchf72AI+TLxhMAy6vAr
+	 aNTauVVljOIh54T/52GPGewAZ6NHpnZub6lw4lZfvyR6X1L60qkCuQumptqrpC+Fzri6n
+	 kZYn7ni2kZriW9sio743END2BpPPYKEuNdvulvGq4DGbWSClaWXR+tGW8iopvlp8KTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743862;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=vv1X2jpgaRxuf8hsZeLNNLdtpg2cimVpZFyEKq06dyY=;
+	b=R/cEL5PShdCFLeAqgvLNDvcz1GiMs16FB3KRagtxkIA1hSAyy/m/4a47OBjCJqhOLykV
+	 OfgQzBBccjNnBpNXOQeTIJ2EUdcWmqDh4MrRorGV9hRKbYlSfI1PTBbmN3E+uZgSNI8TA
+	 m8I8VFdmSBJlJYBj+dwDnVDH8fjyzIAOPZa4zPwC9WlK2gNann02L6pyexOrtuM/J3jNN
+	 ciFBMNXzXBL4gLJtJx6g/xJ/vCfcw9+BhR9RJh9uWKI1yGwQxr1CydLetSqXTv9eyhG9J
+	 cqBcddZvKtrHUxbmKTqhUsAhoCLzGoJQN0Tf4OjVWVKvuX5KWaWJzUyYJDfdxZw74iA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYyZrxYR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC13606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC13606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890CE606A31D;
+	Tue,  8 Dec 2026 15:31:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XOgS4xoV
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
-	by cmsmtp with ESMTPS
-	id aoF9xTHBQyb4Yax95xuivo; Tue, 08 Dec 2026 15:30:24 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ax95x38AKhDA5ax95xpIGa; Tue, 08 Dec 2026 15:30:23 +0000
-X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b18228f
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
- a=VwQbUJbxAAAA:8 a=601xgJYqw_oMrx_JFpIA:9 a=CjuIK1q_8ugA:10
- a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=qY1sHEgVNlTSIcf1nd+5teszzyjMXlv7cZ7AtcxyaBE=; b=XOgS4xoV2J9iRJxlNotu1S/VBh
-	0I4+FIUYaEZqEvd2LK+pKKw0OmP98Xhn8Dkm5SBJhYgajpKNBBqzHH99lcLbAS1VXrqI+Tnyyi3Xr
-	3hy0/A8pJEjNRGT9iQdZRdusvrQbib+iyqFiumXe2VFxUpp92apVw58YPOf+B+yvmhY+pMkeA6R9d
-	q2M4Q1CF3w6O9VsCUqJ/B0xyKt8WAo4GXQHS+U1fz8KrTOI7q6ThHM23A+UNtVFo5zkrfjUNfq+l6
-	ox9t3MiD3g/ezaVAV6T+tHeX+6IvFLAhSOaAdbhmkcOsN+mpWgVSnEHKeLgi6AH3HO9SqWidHEsal
-	IFw8SaSA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58400 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xax94-00000004Lbj-2g4n;
-	Tue, 08 Dec 2026 21:00:22 +0530
-Date: Tue, 8 Dec 2026 07:30:21 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Lee Jones <lee@kernel.org>
-Cc: Support Opensource <support.opensource@diasemi.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
-	Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
-	Primoz Fiser <primoz.fiser@norik.com>,
-	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] watchdog: da9063: Stop ping worker on system
- suspend
-Message-ID: <3121da61-ea52-491d-91c4-eb679042576e@roeck-us.net>
-References: <20261208125014.4059679-1-lee@kernel.org>
- <20261208125014.4059679-2-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYyZrxYR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796743862;
+	b=I1ygnJh5tDkOY/tfhzAxbi0aTrAJ0ROpIT+81fDUIHv74hJk4OlhLjMnaa0URHclf7bU
+	 wxU/ypIwLo9t024DIpj3RDdxyG7YzcOZkorZHB1S4QjFwCaDhSRl7tUUpPmBmiatBbVn3
+	 e8Pt9FKBsrmOBGOVZ1ORLnToVlljvQ6aqBZ1tihJosvhuVSt7BTyW0jRWiwmiQlEe1u4W
+	 pu23Q2MpdQciM9reTe8xjm78KfE8j86aUMMCJksQVA886sTb1Sc/30ExGtJxOmm3BQLuT
+	 5d3CTpwVZ4O7KNiJvVPuh9CzbDK0Ye03u5Lq1bd2hutMH+fDMVwrUTwt086jfFQoZfQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796743862;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=vv1X2jpgaRxuf8hsZeLNNLdtpg2cimVpZFyEKq06dyY=;
+	b=lu0ddhZUY0pgyoX3pqYz8VBqTTxz4TylURzihZm9LuEBC6rKIHnhbQQk42ukQLZvqAVr
+	 YrTcnubrhekterHe/Xa0G6Dex8NOeAuW1cRynG9zwLamWBy9UQecPrPHPyXnFVmwQYzUs
+	 Dx77BXME/D3IiXyq8zxSpV7em+8ECvlMy8SapwkRykwpfNgnvE6BRSCdb78ESAW0xdyIl
+	 UXPmf0uzm+R5imVZsZPq8iTcMGM167BaqkrXheVFfsi6zAYbEwcx8Q7Iv94yWHfXW3Bc8
+	 /ZFfS8yyweqr0+5xVM7+ttfmYiFKPn6mgvCbX5G+AKlcf9FMy8Y0lChTawLGaHTOrjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A3A171F0092B;
+	Tue,  8 Dec 2026 15:31:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743862;
+	bh=vv1X2jpgaRxuf8hsZeLNNLdtpg2cimVpZFyEKq06dyY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XYyZrxYRP9b79XdzhBXy//YlubeA0J+vaEKNI6UcFFUKAJ+ka0hHLc5wPV71io4VR
+	 GmEon1m73w/s9yV60L4Z3ABwSct2RVJKwQE1DDGDQ7X+ecWmzsdvgNSqjNiDtD+09H
+	 JkWP47j7nB4I5c6fvXjTGgFjoFI9sNqulXIbGykko6lKpIinvHb5qNDiLoFMBkKLrm
+	 yptGBVlsIwmQErGxws0fNmYuxbm/sa3Ydeng4DDXaidFNtS38dpS5sVZ+aOabYeWQH
+	 2x2BdcJhbMco2rsHT8mZ7wWTn/BqCl9WH6ANhEtCrw0X9IqAA6ovtRAiji75Xg24zE
+	 jxG0k+jSvIsMw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1ADF6513A4;
+	Tue,  8 Dec 2026 15:31:01 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH net 0/2] net: ethernet: mtk_eth_soc: fix PDMA transmit DMA
+ bookkeeping
+Date: Tue, 08 Dec 2026 15:30:33 +0000
+Message-Id: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,51 +84,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208125014.4059679-2-lee@kernel.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xax94-00000004Lbj-2g4n
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:58400
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 16
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFyAyzevfttY1q1ciLo/P1H0iv/Fpjg59EnpBu4IIdt8QQFIPnMEpW5UMMzEG5g5/o1WnknXKkBNwAw27zXe5GhVdwklb96gut5vtZh/TzlZXt6MJCyC
- F1bPmcBHZ2vNQcJIWIbA5WJzRPUsHqXaXAfPIIfdPz5EK6VdRpNuiTm75Ae4ic6//z2Yvh3+LRLKY+ps/GpBGZul1v7svEDQ/sd+gD/dif5uYTMMOYEzRvG2
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2MwQ7CIBBEf6XZsxuBxmL9FeNhoavFpNgAmiZN/
+ 12g0ePMvHkrRA6OI1yaFQJ/XHQvn4M8NGBH8g9GN+QMSqhOKnHGKelOCZyHidBzwv+gJUnqzan
+ tjYZ8nwPf3VLVV8gk3PYyvs2TbSrSghmKjCaQt2Opdv2x6uv088O2fQHRnzGArQAAAA==
+X-Change-ID: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
+To: netdev@vger.kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796743860; l=1333;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=UhbLsEaQUHVQmWrYMiilQG6j9zMkbW0M91md2AIbTwk=;
+ b=dL1ZZBX0Gfc3jPMJT3QaJ8VZZoyedCSbYLjX+ZCHLkbGS0XE4FFxwInWG3dE3oSkfIJFXn28I
+ Nur+dgOGpQXBL8BYTZUnBfhqqdSDig5XkASQLnGlEz0x2y0dsdQT5kP
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
 
-On Tue, Dec 08, 2026 at 12:49:55PM +0000, Lee Jones wrote:
-> da9063_wdt_probe() sets min_hw_heartbeat_ms and may set WDOG_HW_RUNNING,
-> and da9063_wdt_suspend() stops the watchdog when dlg,use-sw-pm is set,
-> but watchdog_stop_ping_on_suspend() is never called.  Because
-> system_state only switches to SYSTEM_SUSPEND after dpm_suspend() has
-> already suspended the I2C bus and returns to SYSTEM_RUNNING before
-> dpm_resume() restores it, the non-freezable watchdog kworker can issue
-> I2C transfers over a suspended bus.
-> 
-> Call watchdog_stop_ping_on_suspend() in da9063_wdt_probe() before
-> registering the watchdog device, and record the restart timestamp via
-> watchdog_set_last_hw_keepalive(wdd, 0) after da9063_wdt_start() in
-> da9063_wdt_resume() so watchdog_dev_resume() respects the 256 ms
-> reset-protection window on resume.
-> 
-> Fixes: a7ceca4398bc ("watchdog: da9063: optionally disable watchdog during suspend")
-> Closes: https://sashiko.dev/#/bug/linux-896288e5-bcfa-4a54-b0d6-ddb5d024eff1
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+PDMA packs two buffers in one TX descriptor. Keep the skb until its
+last descriptor completes, match each DMA mapping with its unmap call,
+and clear the saved lengths so ring teardown skips completed mappings.
+The first patch also corrects the shared mapping-error unwind, which is
+used by QDMA as well.
 
-Applied.
+These issues were identified by code inspection while developing the
+MT7620 port. With these two patches applied to net at 06fe740f7bec,
+mtk_eth_soc.o builds with W=1 and KCFLAGS=-Werror on little-endian MIPS
+and arm64. The standalone pair has not been run on hardware. Earlier
+WE826 tests covered a larger MT7620 integration tree, including active
+teardown with DMA API debugging. No MT7628 or QDMA hardware reproduction
+or DMA mapping failure injection is claimed here.
 
-Thanks,
-Guenter
+Codex assisted with analysis, preparation and validation.
+
+---
+Gleb Pesin (2):
+      net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
+      net: ethernet: mtk_eth_soc: do not unmap completed PDMA TX buffers twice
+
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 32 ++++++++++++++++++++++-------
+ 1 file changed, 25 insertions(+), 7 deletions(-)
+---
+base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+change-id: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
+
