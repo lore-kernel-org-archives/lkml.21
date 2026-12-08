@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697160;
-	b=weHZsACT3P0J1zycIqxnrFSRn+lG1io3m8FpENHEfBjtCiBfbD073AM3Z1jVehop7F8c
-	 2PGCQ7LmNpGL28gjC2gnntyLk+qSYLvAb9sMC2MmmLbbT1h3kfR5TYUvEhaWgjlcafZm9
-	 Y33agvdcVFJY4LQddbhc0xSwIdkv4FRkyzMKfh7LiFnX0q3b1XcqzP7iZ98fA9XVsqKjf
-	 j+zT96mu7qwaqTA9lYikyKms+Z/cgIVA72fERyeWV177Ah75JFwrwPII6xUv0GRzyAy22
-	 DIaCY2O/JpFgBaf+mPYKQPrECo9BKKEVrTrfrS1Yv8al5Ly6BwFhlfgYNjpunNV11KQ==
+	t=1796697218;
+	b=0CP1xiMV59PvYvKWEHt32TFhws3Qwy9nE/M/GFndmnHJTJH+Oo224pEfPZro5U709GFW
+	 8kl/fqNusDqfk+26jRXWC7ML8dhMNThOLUkpNettfAyKtUx7VLrOIHcIXGkcLKoH7u6bo
+	 VG2u8Fzse/gXnQMEIk9EpYvz5T4s76wVAk/5scVgFJpnYXZogZ9HHJ7iY0ik5dUHUf4au
+	 BiCG+4NaGU+wRNGSw1AzZ5bvrlUZDwyGE86uu5eMuV6ZGhXKRZhfPlLba62MdjIGoxdSW
+	 b/X0ZtjF0LrhMeNl9XoEuxnPghan3TiIFeax0IY//Zoa4hREXWualrFBX2ET5T7EygQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697160;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=WJIOT0AAekqiplVhKZT2nLGzgtR7UlPg7jZ6CF9iwVk=;
-	b=tiZq9FgACEuZukAM4mK8362TnUsVGfKLhhK9NKFX6lmhvpYCZn8vNZWKkA6CX7XssYDU
-	 0LStygxLLiMCiZS+uQO/GWF9HashRSAfC6hiqVoeAZAx3odVYH+3cZGvtHc4pv9Jyyula
-	 q95I59lWW+51FM6JbX4TWlnk05LQejckQWHRzzVrHNb9HVJyYGimu0YjtXZCnMwCWG6IT
-	 KWKmtZtReifJLG2KqX2HEdT3K4BdmlAmOe0/0aoYXf/0ls2Gtt+SxjDyrjk0rXjqJiTvy
-	 xS+rHt/iAbjxaYQztqZtX+jOYYEyKdwYP+IMFIEp713/EkQXgOOEk5AwquZ27iV/XIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=1WzasfvI4Chk5JC9v8M33iToWbdJnyGKwX/N/Pl7HKI=;
+	b=mNW+o0JCaTKIpRWdHPeV9YN1tUt1v0/zuNrd2F5HKtRZvokfrrWbEU07l0mlK+dmJ6Aj
+	 +TsIu5cpeib4aiJ3W1W3wZuunWGvi23rFKNSy/kE6vVtjZAymmwzuOby1V6wdoqLM6Ou9
+	 FK4QcEGwT1vGbUtN8h19Dy7AkwQGcb2r2ahQgmLxfzLteAtLCY+VqR3NFUa6pJwJYmfM7
+	 ZeLHIkYjm/9PjpZc0wcVKhhPCuSsuq9CsERfJ0pjVmwjKhMCHAdsUAELp1Jbzwtnty9T/
+	 SK/fLjHV2GJ3bzSRV4HEjwW1sQaK7ZLIpUqhqwGXjopd7N0Hz1A2e+e5z5oPQI0VOvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L9Z8od78;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D833606A335;
-	Tue,  8 Dec 2026 02:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D833606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jk2zl5RX7z1rqgv;
-	Tue,  8 Dec 2026 10:32:03 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id B5D3140B87;
-	Tue,  8 Dec 2026 10:32:29 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgC3npU7bBdruK_nAA--.37087S3;
-	Tue, 08 Dec 2026 10:32:29 +0800 (CST)
-Message-ID: <9876d7dd-b48d-4f6d-9655-dcb27a87d545@huaweicloud.com>
-Date: Tue, 8 Dec 2026 10:32:26 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95852606A333
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95852606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L9Z8od78
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f398eed127so27399615ad.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:33:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796697216; x=1797302016; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1WzasfvI4Chk5JC9v8M33iToWbdJnyGKwX/N/Pl7HKI=;
+        b=L9Z8od782tQE6ID+nCJ4KOsoAueTMhsOsfHxPVGSQE5q6TcbIlIRdHJ2+TWAVrVB55
+         cO8RP3xBTr/IGatX4GQJC8BntDPafOp0Rh/QYufVva2okGUguQFzV/pmAkvK+bK13HUC
+         Yp8dUt8xPOOkmEp7YHEPkBB9x+Njx7nb0bTTWWcD3Tbtv8CiHvs6TW90OOTQOACroODE
+         LVbq1gndcA6xxvxaGoS6UW527wCuG7g5j3JOVy6SLc42RW/KhCDkpAut+JPfKCyXi0Tf
+         vgXOPZ23k+kt06pTnJ8TQ0OqtXaPIn1T0b7D6fsXp3aG3QfsAWWe+tItHh3FVPPtFOBq
+         I/aA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796697216; x=1797302016;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1WzasfvI4Chk5JC9v8M33iToWbdJnyGKwX/N/Pl7HKI=;
+        b=zwnXUAHLoAAeGuQDy0L41pNeaDcHQiPMbMO+FmOtcG1hOJ0vu3ESprmJTJlIjp1qdW
+         RumlpPVQyz6u4EF7RlrDmLax1P5Lu7VZj15C8OJNG7AIIbCu2ocXtCaVKUlt2MMExDbm
+         IQ2b7KnmXlgCNQjuA3ZcCm152Lb1X/oINw0DryWt0NB9O313WoHE6Oak2vE93awb4vSP
+         Q5PbiiXlbmG9kT6P4M7CwO+1KoCYj67juzp9LDnaGtaM/GEV1keDJy0R+X8mSG33WEEz
+         iX7cuy13Ka0b5pBn1ElR4SYoUhU9iH2psl5EBe34Xubs3gYi7txUI95l8dWvi90E6RGH
+         DYqA==
+X-Forwarded-Encrypted: i=1; AL+hErGjuD4oAQ1c8y01Xq1IfeH//gOtklgeixPAnUjzj55jCfZ1jQ4itkxmsLJQrn0bfS6qKOFl/Vq80dPUepo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6V1fpTpxANoSnZYe8h3DS6CF8dG0iAsFG4YfxoasTY8Mrghhx
+	FATNZaTQ/ULa3KIkcI7NLch866fD0bKqo7j4LFznAAOi0/8QR9jp5NQCmoWbT26ag2jdtOCYv4A
+	3X0pTD2b59KEhcg==
+X-Received: from plld19.prod.google.com ([2002:a17:902:7293:b0:2f0:c19a:ffe7])
+ (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:dac9:b0:2ed:379:158d with SMTP id d9443c01a7336-2f1ba13a19dmr122342585ad.9.1796697215581;
+ Mon, 07 Dec 2026 18:33:35 -0800 (PST)
+Date: Tue,  8 Dec 2026 10:33:29 +0800
+In-Reply-To: <20261208023330.1546554-1-powenkao@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,104 +78,130 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [syzbot] [ext4?] WARNING in ext4_destroy_inode
-To: syzbot <syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com>,
- adilger.kernel@dilger.ca, jack@suse.cz, libaokun@linux.alibaba.com,
- linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
- ojaswin@linux.ibm.com, ritesh.list@gmail.com,
- syzkaller-bugs@googlegroups.com, tytso@mit.edu
-References: <6b15c535.5bcce40b.3b9993.0091.GAE@google.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <6b15c535.5bcce40b.3b9993.0091.GAE@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgC3npU7bBdruK_nAA--.37087S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF1fAFWDZF4ktw4UAF4fZrb_yoW5GFW3pa
-	4DKwnxCr4DJr1Dur4rXFW7Zw1j93ySqF48Za93GanxXF15A3y7KFW8Ka4j9FWUJ34DAw4x
-	Xr40krW8XF4rAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x
-	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8
-	ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUF1
-	v3UUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Mime-Version: 1.0
+References: <20261208023330.1546554-1-powenkao@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208023330.1546554-2-powenkao@google.com>
+Subject: [PATCH v2 1/2] scsi: ufs: core: Factor out TX EQTR preset measurement helper
+From: Po-Wen Kao <powenkao@google.com>
+To: linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
+	Brian Kao <powenkao@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, Bean Huo <beanhuo@iokpp.de>, 
+	Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, 
+	Peter Wang <peter.wang@mediatek.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-#syz test
+From: Brian Kao <powenkao@google.com>
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d31..c477ffa6a16cb 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4445,11 +4445,26 @@ static int ext4_iomap_map_writeback_range(struct iomap_writepage_ctx *wpc,
- 	return 0;
+Move TX EQTR steps 3-5 (applying settings, triggering UIC TX EQTR, and
+reading RX_FOM) out of the nested loop in __ufshcd_tx_eqtr() into a
+dedicated ufshcd_measure_tx_eqtr_fom() helper.
+
+This keeps __ufshcd_tx_eqtr() concise and prepares for repeating the
+per-preset measurement sequence in a subsequent patch. No functional
+change.
+
+Signed-off-by: Brian Kao <powenkao@google.com>
+---
+ drivers/ufs/core/ufs-txeq.c | 74 ++++++++++++++++++++++++++-----------
+ 1 file changed, 52 insertions(+), 22 deletions(-)
+
+diff --git a/drivers/ufs/core/ufs-txeq.c b/drivers/ufs/core/ufs-txeq.c
+index 6192512e29de..9e25f1acbd77 100644
+--- a/drivers/ufs/core/ufs-txeq.c
++++ b/drivers/ufs/core/ufs-txeq.c
+@@ -1055,6 +1055,55 @@ ufshcd_update_tx_eq_params(struct ufshcd_tx_eq_params *params,
+ 	rec->last_record_index++;
  }
-
-+/*
-+ * Clear the disksize-grow-pending state if the discarded part of @folio,
-+ * i.e. [@pos, folio_next_pos(folio)), covers the zeroed EOF block which
-+ * straddles i_disksize.  The pending block is going away without being
-+ * written back, so no ioend can cover it anymore.
+ 
++/**
++ * ufshcd_measure_tx_eqtr_fom - Measure TX EQTR FOM for a preset
++ * @hba: per adapter instance
++ * @pwr_mode: target power mode containing gear and rate information
++ * @h_iter: host TX EQTR iterator data structure
++ * @d_iter: device TX EQTR iterator data structure
++ *
++ * Execute TX EQTR steps 3-5 (apply settings, trigger UIC TX EQTR, read RX_FOM)
++ * for the current preset in @h_iter and @d_iter.
++ *
++ * Returns 0 on success, negative error code otherwise
 + */
-+static void ext4_iomap_clear_disksize_pending_folio(struct inode *inode,
-+		struct folio *folio, loff_t pos)
++static int ufshcd_measure_tx_eqtr_fom(struct ufs_hba *hba,
++				      struct ufs_pa_layer_attr *pwr_mode,
++				      struct tx_eqtr_iter *h_iter,
++				      struct tx_eqtr_iter *d_iter)
 +{
-+	loff_t pstart, plen;
++	u8 preshoot = h_iter->is_updated ? h_iter->preshoot : d_iter->preshoot;
++	u8 deemphasis = h_iter->is_updated ? h_iter->deemphasis : d_iter->deemphasis;
++	u32 gear = pwr_mode->gear_tx;
++	int ret;
 +
-+	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
-+	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
-+		ext4_iomap_clear_disksize_pending(inode);
++	/* Apply TX EQTR settings */
++	ret = ufshcd_apply_tx_eqtr_settings(hba, pwr_mode, h_iter, d_iter);
++	if (ret) {
++		dev_err(hba->dev, "Failed to apply TX EQTR settings (PreShoot %u, DeEmphasis %u): %d\n",
++			preshoot, deemphasis, ret);
++		return ret;
++	}
++
++	/* Trigger UIC TX EQTR */
++	ret = ufshcd_uic_tx_eqtr(hba, gear);
++	if (ret) {
++		dev_err(hba->dev, "Failed to trigger UIC TX EQTR for target gear %u: %d\n",
++			gear, ret);
++		return ret;
++	}
++
++	/* Get FOM */
++	ret = ufshcd_get_rx_fom(hba, pwr_mode, h_iter, d_iter);
++	if (ret) {
++		dev_err(hba->dev, "Failed to get RX_FOM: %d\n",
++			ret);
++		return ret;
++	}
++
++	return 0;
 +}
 +
- static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- {
- 	struct inode *inode = folio->mapping->host;
- 	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
--	loff_t pstart, plen;
-
- 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
-
-@@ -4457,9 +4472,21 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- 	 * Clear the disksize-grow-pending state if the zeroed EOF block
- 	 * fails to write back and is discarded.
- 	 */
--	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
--	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
--		ext4_iomap_clear_disksize_pending(inode);
-+	ext4_iomap_clear_disksize_pending_folio(inode, folio, pos);
-+}
-+
-+static int ext4_iomap_error_remove_folio(struct address_space *mapping,
-+					 struct folio *folio)
-+{
-+	/*
-+	 * The zeroed EOF block that straddles i_disksize can also be
-+	 * removed from the page cache without writeback.  Clear the
-+	 * pending i_disksize state here, in case no ioend covering the
-+	 * pending range is ever submitted.
-+	 */
-+	ext4_iomap_clear_disksize_pending_folio(mapping->host, folio,
-+						folio_pos(folio));
-+	return generic_error_remove_folio(mapping, folio);
- }
-
- static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
-@@ -4699,7 +4726,7 @@ static const struct address_space_operations ext4_iomap_aops = {
- 	.release_folio		= iomap_release_folio,
- 	.migrate_folio		= filemap_migrate_folio,
- 	.is_partially_uptodate  = iomap_is_partially_uptodate,
--	.error_remove_folio	= generic_error_remove_folio,
-+	.error_remove_folio	= ext4_iomap_error_remove_folio,
- 	.swap_activate		= ext4_iomap_swap_activate,
- };
+ /**
+  * __ufshcd_tx_eqtr - TX Equalization Training (EQTR) procedure
+  * @hba: per adapter instance
+@@ -1110,29 +1159,10 @@ static int __ufshcd_tx_eqtr(struct ufs_hba *hba,
+ 			if (!tx_eqtr_iter_update(preshoot, deemphasis, &h_iter, &d_iter))
+ 				continue;
+ 
+-			/* Step 3 - Apply TX EQTR settings */
+-			ret = ufshcd_apply_tx_eqtr_settings(hba, pwr_mode, &h_iter, &d_iter);
+-			if (ret) {
+-				dev_err(hba->dev, "Failed to apply TX EQTR settings (PreShoot %u, DeEmphasis %u): %d\n",
+-					preshoot, deemphasis, ret);
+-				return ret;
+-			}
+-
+-			/* Step 4 - Trigger UIC TX EQTR */
+-			ret = ufshcd_uic_tx_eqtr(hba, gear);
+-			if (ret) {
+-				dev_err(hba->dev, "Failed to trigger UIC TX EQTR for target gear %u: %d\n",
+-					gear, ret);
++			/* Steps 3-5: apply settings, trigger UIC TX EQTR, get FOM */
++			ret = ufshcd_measure_tx_eqtr_fom(hba, pwr_mode, &h_iter, &d_iter);
++			if (ret)
+ 				return ret;
+-			}
+-
+-			/* Step 5 - Get FOM */
+-			ret = ufshcd_get_rx_fom(hba, pwr_mode, &h_iter, &d_iter);
+-			if (ret) {
+-				dev_err(hba->dev, "Failed to get RX_FOM: %d\n",
+-					ret);
+-				return ret;
+-			}
+ 
+ 			ufshcd_evaluate_tx_eqtr_fom(hba, pwr_mode, eqtr_data, &h_iter, &d_iter);
+ 		}
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
