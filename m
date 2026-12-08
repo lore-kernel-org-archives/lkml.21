@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796738799;
-	b=qEsqZ9L6Lj4wdnhRWlO/2gvA4IQdWdPePDMn2nR3Nds+zfmBOcG1srinlSIBivYsUvak
-	 Oz87ciqvhTi00pJBqyAmcFOLM+H82DdYJvGO0D3yykRZ1TQ0TGGWTS3PYrVE0gMu/HsDA
-	 ITeyfwxcuVapUO839ntjp+LGxTyVBvD+WK4Etde10HhT4nuVgA+9aDhw/yDk1RYdmtdVy
-	 ZT7Q4z7l8Qvozkzy6dbpuKbI0xK0AwslqDUf3OMAh8rZ2rYxvklPtTcxTHreAuNl+pQsF
-	 JPLTptjx0SRXvutJSlfSJfW3LKdU1RunLBOPGM/RymNBkN8q1yKCzq43ok7CNsKJRfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738799;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796738812;
+	b=z4jiY3TeCy6+Fc6sLJ/QWA8kyDaCmYfLNBHmN8Bx6JlI9izMtDow0qgobTzScifzvxHI
+	 VLNbKrfmqV59RoR2F3gpVlCsjgkCWG1oAriFTk/3SQxpOE6s0cDB8bktkRVpt802Z8UgJ
+	 jUOa4H+swmYWSBMTM9E2CnU9nR6rHZXpHAxPQ0I0yv9EWCXgiwTxkcWgzYCWe/4TRBzJw
+	 Hk9IuAj6SeIhEQHUknAT2D9i7PjBU/lk/JICUYq4viV1GiGfJo0L1Etotw6R1M1z5CnAS
+	 ARqe7YENM0slBC93fS7PwBengwZP3HoSrLvCzbllTQUtZdb/pnJR8ydIIPRgk5QYpBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738812;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fax2hMySRTkdqWu29wdU4CnTHh2HWx+BHN3dARamiss=;
-	b=HBA5r50o6MVgl+W3HNFbkyaJ4ERFJWGEuFYNh7pkiqvVESAWPBcsgfsixyW8XylVc565
-	 C4YxHHeU+Dzxzgdd3XsEuRhVxDtx+TYwBQsNNOm6kx/PN/pqe4qiwQqbPxO7LDF8276SS
-	 7HJMtc5/g98b5/74kSLlrwzckYwhoFDnWPmrpzk/+i2LXccxDF+5q4qzGa9HYRgckiV4x
-	 HWqFEvMqbWDZuMHrkiTYHNgUwJDStJhCCrwcGaZmTL+QyO7hB4qjbMPyWyWdqo6S9Asu3
-	 /XIWDo+tYAfDG92kKhv4DUyjSBNw/hKoxGv8xy+n13ZGBW2U1nE/3SzvGFCKSLMsfXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMEYyhrh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
+	b=nJVL5woRperytRYwqc4p+o2S+2HkKjyML2i7/Kra0LcTP0RErhq83KU9AWqs3yVvyxWa
+	 5WZHJ9M4Dn+K1cA76XmWZ34Hsz07SdDCHijLvj+WzaUAn+M0fM5fDwx6qKNfi/X4jKjkb
+	 ZJ8gqp0s3UUN+5r97XnMZdYoR8rZBC6kr4NpKlEijWC4nyWOKPWmKi3pnAzRSA6njkqAy
+	 3SspqPwdF4u5iBpS0slGz+TKmS+fKJIVAkHcYGsmMS8jOUMmPfrAJ9htVvSQHs5Zsvxs5
+	 CXj3ebNKFFY/VoyRbX8B0cCs9LyGaOlndIrXfmkpS60MJ+kxgHTshdh/VRJHw2plq3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yPi4ottM;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D702606A6B0
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D702606A6B0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EE6606A6B2
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:06:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11EE6606A6B2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMEYyhrh
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso2237444a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:06:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796738798; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sZoYZzZbB3j3pxOijJr74KpUBO5U+LyKork/6/u5CA17TOZrtwMgR8a9CJCn0zyEEJ
-         D0mUDwyKF3DiJ0y1i+Pbk/XjbXnBZHcTv9phRA7qYtY5Dt0pbNep+vauR00dUEAJ1opz
-         TEnPCxrjM3eI+VnkhDWzQ7fHVOBiwu39dvBRJMDCJk0Yh6YLiONqpGJSiDKplaE+uq0g
-         zqtOIJjj19FOa5Ql+r/OadyLFFst+Vp1LzwKshQvPYP7ZoM4VsH/zq0vfFJAJBwdGHp6
-         H31fO7Q4e4NngmYvpbkNCjpuj0iTWCexENnV+6SBv0OX62ED4/qhSYa7A1v9Y139Eetj
-         QQBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fax2hMySRTkdqWu29wdU4CnTHh2HWx+BHN3dARamiss=;
-        fh=/oR5wj6CHEkN8vzYEtEuuJjj8pFoU4FFzcwbRo6tIQ0=;
-        b=jU8xXXW8puhNZ1tXcG7aFbnPKO37iTKtbfrhMjKIYILbhRpMxsIcygdPp9kMUymYNw
-         KDisQPn2ZuLL0lSHFq9EH1WJJ/d/Lqt6bESQ1AFEDts2PmMhF0WtTVdANc4ar/Z6/0ub
-         GLecLuWUrANM0uaYj7R626ksDRxaa6GG2Dj43w3ZYKI7a+hZbFpqcPq8xDXjPkIXS2kD
-         /W8Gm9PmGy2I04n7HQp9ZCYaynnBuOnCbLQY1Gw8c7vYq9NE8OUwHoz5A/0h4qVoxvLh
-         fe0E4D9y2sThml4nmiexLdl2hK0VA/DQ6cr1ImXwZKRcvSCsczslHabIwJErv5j8q/Xu
-         LLhA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yPi4ottM
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385c497bf94so4900780eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:06:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796738798; x=1797343598; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fax2hMySRTkdqWu29wdU4CnTHh2HWx+BHN3dARamiss=;
-        b=FMEYyhrhMT/z1CYdKF3SLwUuCtUIGQddhSGklGSOLK+74JKG8T8r9k/9OodXZJCOsS
-         kA+j0ElhAUm4NXIku2/QclBZ0VcECX8nzmcrLjxjXnwrxeJ2Z+d188ZRobiALvKOAP6t
-         1I1+If8OitvJ7xN5u5P0VuSvuUt/+TQimwxRtsyLLfqTQoWU5tukqTnYvPcs2q6P3Q2E
-         xAS0AoG0LmeKnxmx6CV6HzhuFzBNOKnA9lvVMznU2CaNQ/WEejEfsarQuZiTnH1nZEU3
-         wy5Bf8vfokwAP/Dvk3OsNITbRIH+c0EAOY2+7F2l+tr6CRo+l6ddXfti7Sy4xM5ttxyR
-         Tp0Q==
+        d=kernel.dk; s=google; t=1796738810; x=1797343610; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
+        b=yPi4ottMDisGlJtBh9dFP4qEDU/5bbMJXgDLXOTx3QA6/mb2q0A0uPzE/eNEC06m6t
+         TYrWHexa6A0BwG5SUE7DbgaqG3s0M+/XPjX7cuFYlieLT5Azmu/VIT4iup+S8crocFxp
+         tZt2CumVAirbnr2aPD4GtTIivdhqY4X2adnxZpzkyUP/s+HMm7kmJcROEJ1zf1Q0ltmZ
+         b9EFvOuQn98ghYEBqvMhZfA8hKan5ot2JQ1YcQ+0NsuTMllu6MPKsD7hkupj7PHlvtS8
+         o8P0mMplqdpIBN7XXuWqT4OZrfha+PcL/JKoZJHEsi7da6uXlBQu0PTREqhb8r0Mgsc+
+         h+rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738798; x=1797343598;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fax2hMySRTkdqWu29wdU4CnTHh2HWx+BHN3dARamiss=;
-        b=Vaptnxv7WZ9V0/HIQ9K5fHNE9orguy9B+VLBPqo22drnKZ4+mhjrjzwHTKF1yXO+GN
-         HS/rpjLKzZjpF5NVlUcFspnHyn3jfSB+3wCldHRHChLKavBFvZJpmy7anlpeRc7ZQrHM
-         wxcOLHpgfE3Bfz3dum2OG+VBiwaLav3XOrLU0Ub3u43lf7AOY2zToNOk0dkhjZw8pRrO
-         T6tov8P1lgVNAMNxO+UbCTarGaFKaDV3uphnm0DlPozA2Ph9o8/HJ7lq8mlX74AeAgtj
-         OLXlNthEuURvXYC14iQ3cXYqn3L+RFfoxepcbeOGA4Iln6BbWd7qIm11v0KSWPW/rAMl
-         Vk9g==
-X-Forwarded-Encrypted: i=1; AL+hErHDXSDs7MSOebR0SuD9KTKHiMMAXWjsswbdPdIGE5B1Yd3oqRodT/IqbVqMhRYxclZyH00xM8/FLkRq6Nc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+TiI4Wkneij4Fj8EXZ/2V3CQfFngm3XAo4uUkiD/lMx5pBo6S
-	ESmkcFnd8Tl9KHg88F5uiwPNU5/v6uYiPl8jMdbMh0398izz9bIbEJFUudVYgFtKFnGGTmV1oRA
-	cyEnufO3hkc7w/CSGpBPg7U62NBZyncQ=
-X-Gm-Gg: AZFdTZfxVVFV0ee0dolFgD6kN3yJnxY/1IOH+/pj7MolEvidmgZkkO7eMQ/gY5BUE/M
-	S3ZZe7EXttoWHVmURTySKlvw2zV/QTQ3TaKtzDrWIJqtumUA1E4t1DooEsi2C0c2KfPc7WXEkU3
-	YPG56yPCKlzbu1N0I4l039OJjeqyRbJnJPPwgoSiL64elsXPFM4pttI2XWdZ0Nlds1khKq8W+pu
-	FuCojpwjHiKZHtTNZHbnO5jJ3gf2kZBzUiDY5gTpb16cdIWMBBTcpkjVKWpPAA48XeFEmAue1U/
-	b+VLtGU3/zYwUtky/s7VUaiNAy0bhOyEg1EQJ22YM10MpL3U8TdsfHcqHFMIE9wmNMJbQwdLU7P
-	nhfZTYB8Luj69CeDAyNGOgnMncvbwXcgzX5RL8CWTMLvKwMGelbvmzYF0kTsOAz/5auqTXYNhY4
-	I9vShjkA5ji1RkqHiY7v04qoiUXFEqbUulJyGtvEdTOb8=
-X-Received: by 2002:a17:90b:578e:b0:3a0:516d:9f88 with SMTP id
- 98e67ed59e1d1-3b5e064cb37mr11932404a91.26.1796738798455; Tue, 08 Dec 2026
- 06:06:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796738810; x=1797343610;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
+        b=bdMV3IJzKOg23b7PBWI2h8Ovy4zyZaRqckF6uXwkzgbYUleALot4cki8GGBwfO6xoo
+         rn69JV8tS2IY12GY3p3id/g89zypGlPMNKpFIFiCmz+sE+TMNdO8K3qiG/LVTZY8KZmH
+         uRJsWsiqDLSK9APPgloAPf/wrsu3j3+ibd+xks1xBovPpFdGobmMVm4PrwZtmGKR8Zl1
+         DXeMyRfCqhXDbqTkBOiwNuBdBzpUzXV0VFR3F11mjAPGqcwUWYpgAHNC+iQKb425Nxqd
+         n9u1zOG91Yf4mex6Tumj5Z/G83IydHnGwqq3wqzx7WoQljD8JJykwadOuyV+QEOTT3uk
+         7x3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGpjjdVQa5mplik7aN+Fi75px/RxibOmoddago+nWTLH7vHODvFRZfMSmlFcdre5RHo86IXCQA7RJy1kKU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5CZ0eJ8ZQIOQIqVU0WPGJ4T0l2BEVCu+a1fZBCTDceqApse00
+	y54XUPf8dqqfp8OooVezZk5ABNE+PuciKH2JfUH0NXRrix6FV48Lu+uIwu8dwRcMZbE=
+X-Gm-Gg: AZFdTZeWJQXk15p+LdhTvSpUJhLLRbatlHbV31qihbo9n6VZ9ITpQfk1L9WDK/vlL4j
+	mBUk1UIGrrbvzy/uXQlsQZcrl5MMw811Buh818H+uzbSzK0qaaekObwNmPCRmp0ZZcKzebuV3vj
+	cV4t/yz3YnOznJ0YBOy9RcyEHOhTJ9qivA0A841b178y3Z0X9OQ0TVp8cDj6rtWd6wF1m+gdJkh
+	GfvW0cVa5KR2D9PZt+NEBGgICFvHXQFgdELK3VtLE5E7tWjN1abXS0GOZF+sXTuVa2d6OOJLoNB
+	gnhDnLCDnw+qxezdKivunaj+xezma3V6ipjj8EGl0UXt1lAZrVd3/xOs24de2nbE5P9ZFb8QjtU
+	rREOJr+Lh2SCy7UozMb2QEfW7Pcj9Dvxgf2FZNprDRPY797RI4MIvijFGF5vp/jc96USznhuHuz
+	HusOWyGPUUiVDckve5VimowJZMsoWg6X5B0NDF8WEf2yhN5LpO0n1wLnHCmhtXnKTQ+ZCjwrAyX
+	zBP+5sOeXs7h7ee1LgoD3Yzc6/+j9cia5dVkiI0kZNDQo2+ViAR6xu5AesDk+8Q1wADcx+YpS8g
+	TeQ4z1h49fudK/JEBiUatG75/WPDm61Wg5O1oQ6ncIzg1rNofUcUX2Y1A5aAtLlKdxJgWa8Bc2n
+	ZvrFwNJC/qHfb+J0cfk69m+vi9FKDgsRvrI22HIDAG5+QR6KPhM1CwykrFBe11bm8e/h+
+X-Received: by 2002:a05:693c:60c6:b0:387:30df:333 with SMTP id 5a478bee46e88-387521697bdmr14684551eec.11.1796738809893;
+        Tue, 08 Dec 2026 06:06:49 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm54974293eec.5.2026.12.08.06.06.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 06:06:49 -0800 (PST)
+Message-ID: <1ff5480a-a572-4ca5-bcfb-2a729e361309@kernel.dk>
+Date: Tue, 8 Dec 2026 07:06:48 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,94 +92,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com> <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
-In-Reply-To: <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
-From: =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>
-Date: Tue, 8 Dec 2026 15:06:27 +0100
-X-Gm-Features: Aa3M54p2e_S8wtR45y9Fo1ZFlQnHUjjkGG2d7KMI3-pbdVBtVcLD3eQRlfJMfTk
-Message-ID: <CAC8rN+ApTHr4wGCVZy1i4xxtk_FrKuyV_9VSO7qbrEVOa6yt3A@mail.gmail.com>
-Subject: Re: [PATCH net-next 06/12] net: phy: phy_mux: Support SFP cage ports
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, =?UTF-8?B?TWFyZWsgQmVow7pu?= <kabel@kernel.org>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
-	Gregory Clement <gregory.clement@bootlin.com>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, thomas.petazzoni@bootlin.com, 
-	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Christophe Leroy <christophe.leroy@csgroup.eu>, Herve Codina <herve.codina@bootlin.com>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
-	=?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com, 
-	Daniel Golle <daniel@makrotopia.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
-	Frank Wunderlich <frank.wunderlich@linux.dev>, Pietro Ameruoso <p.ameruoso@live.it>, 
-	Aleksei Sviridkin <f@lex.la>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
+To: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>,
+ Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>,
+ kernel-tls-handshake@lists.linux.dev, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+ Donald Hunter <donald.hunter@gmail.com>
+References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+ <179666322281.13885.3137418719651229732.b4-ty@b4>
+ <axgM71ja7qe_czQG@linbit.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <axgM71ja7qe_czQG@linbit.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Maxime,
+On 12/8/26 7:02 AM, Christoph B?hmwalder wrote:
+> On Mon, Dec 07, 2026 at 10:07:02AM -0700, Jens Axboe wrote:
+>>
+>> On Mon, 07 Dec 2026 00:39:20 +0100, Christoph B?hmwalder wrote:
+>>> As discussed in [0], this is the DRBD 9 rework series, for
+>>> for-7.x/drbd and linux-next, and later the block tree.
+>>>
+>>> The in-tree driver is DRBD 8.4. Development has continued out of tree
+>>> as DRBD 9 [1] for more than ten years, and the two have diverged a long
+>>> way. This series brings the in-tree driver up to DRBD 9: multi-peer
+>>> replication, a transport abstraction with a TCP transport, the new
+>>> state machine and meta-data format, and an optional DRBD 8.4
+>>> compatibility layer. The patches are grouped by topic. Some of them are
+>>> large, because they replace most of a file.
+>>>
+>>> [...]
+>>
+>> Applied, thanks!
+>>
+> 
+> Thanks Jens!
+> 
+> Just to make sure we're on the same page on how to proceed: can I
+> infer from the naming scheme (for-7.5/drbd) that you plan to include
+> this in the 7.5 merge window? Originally, I think the plan was to only
+> let these patches sit in -next for a while so they could get some
+> exposure, but I'm obviously also fine with it landing in 7.5 ;)
 
-Thanks for the series. I have a design question on this patch.
+You can't infer anything from where that goes, I just wanted it to get
+some exposure in linux-next. No current plans on including it, I'm going
+to let bug reports and you guys drive when it should land.
 
-> +static struct phy_mux_port *phy_mux_choose_port(struct phy_mux *mux)
-> +{
-> + struct phy_mux_port *port;
-> + unsigned long id;
-> +
-> + xa_for_each(&mux->ports, id, port)
-> + if (port->has_precedence && port->available)
-> + return port;
-> +
-> + xa_for_each(&mux->ports, id, port)
-> + if (port->available)
-> + return port;
-> +
-> + return NULL;
-> +}
+> Second question that ties into the first point: do you want fixes as
+> follow-up patches with Fixes: tags for the above, or should I continue
+> to send respins (v6+) if any findings show up?
 
-I understand that the userspace API and active port selection will come
-in a later series, and I'm not asking for them here. My concern is that
-phy_mux_choose_port() and the workqueue state machine put the selection
-policy in the core now, and that policy is specific to the hardware-
-switched case. Software-controlled muxes will need different policies, so
-hardcoding this logic and planning to correct it later seems like the
-wrong direction. Changing the core's structure later would be harder than
-settling the structure now.
+Either way is fine, I'd probably prefer follow-up patches for issues in
+the committed series, and then when you do v6 at some point we can
+replace the series wholesale with you having folded in the fixes.
 
-The example below is only meant to show the structure: the core keeps the
-port list, availability and activation, and each mux driver provides its
-policy and private state through a void *drvdata pointer. The
-hardware-switched mii-mux-auto driver would be the first user, and the
-later active-mux series would fill in the optional callbacks.
 
-Here's a rough sketch of the interface, signatures only:
-
-struct phy_mux_driver_ops {
-/* Called under RTNL when availability or mux state changes. */
-void (*update)(void *drvdata);
-
-/* Optional: called before the netdev is attached. */
-int (*prepare_attach)(void *drvdata);
-
-/* Optional, for active muxes: userspace asks for a port.
-* Return 0 to accept, or a negative error (e.g. -EOPNOTSUPP). */
-int (*request_port)(void *drvdata, struct phy_mux_port *port);
-
-/* Optional, for active muxes: report whether the driver can
-* switch to this port. */
-bool (*can_select)(void *drvdata, struct phy_mux_port *port);
-};
-
-struct phy_mux *phy_mux_register(struct device *dev, int max_n_ports,
-const struct phy_mux_driver_ops *ops,
-void *drvdata);
-int phy_mux_activate(struct phy_mux *mux, struct phy_mux_port *port);
-struct net_device *phy_mux_netdev(struct phy_mux *mux);
-
-Would this structure fit your plans for the complex port MUX work? If you'd
-prefer to keep the current structure, I'd be happy to understand why.
-
-Thanks, Nicol=C3=B2
+-- 
+Jens Axboe
