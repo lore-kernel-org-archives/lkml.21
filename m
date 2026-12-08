@@ -1,92 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703199;
-	b=FCk3oaeczpzAU4lPQxpECaYs3OIvqxCb7sUvdlrSIdKz1x4mvheItrLIgrK2JctI8UFo
-	 P2QRxOgK2HnOh6oveB3tuu6aIBClK2bwOJmDzP5RUnBVDyHj9SZU4iQSh4snRmzsVW3rj
-	 1m1ZrJbIaq2jwmnZB8VtjfC5Q2chnsoVVOih6oLoRpHzhh89gvLNl5fcOZ6Shtu1o8u92
-	 GxN+ByzA/5+QdCop+WAKm0pvWlEorOU+yIKEKJ0s2IsqYO4ociWWjc3EqmcWFEcXoLYwj
-	 WRLcFHRDVoUxk/DdtQVkR+a1Isi6HwCW7tvlaQNPaopqdeeQAuJywdvqhoo1UGZc3tw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703199;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796703287;
+	b=MbG1Sb/aV0/cuOlHsfbYmb/uwJROtcX+WyJUH2au8nJiELDfVjhlP6dJJUh5eG6qt2UH
+	 sVAZlUA5xU7O2ManDc8sgVt3KVRruijOgkTsErVDYFs7+7o2G7Jp5cnSLRXSZMlQWqPnF
+	 sGepmUL8R0GDYcoikqfEEovXKArMhTX6mlyTnsZNNWo0q/45NkDNfn1GkwOg8qRDtvc6a
+	 vOXBlEj/cMMH+7/UUAlKugej4VMH1VGODk8yRMxTp5PX4+Urs/rcCsFlvmkbhoKp88K93
+	 qhQfEYESk6LtlACgqJWpKo9tqWfIOZyplgJLMM9w8XOF4rx6nbWs8l46D/Opv6DXXEg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=Da8Kr7tshqyIH5YRkLBtPoZZ5DCNduYf82ZY+pZT2no=;
-	b=cYqMsx0iF3hJw61nAto/UO7zwQqxEF2cvPORu2f6xSiPW2TnHRwi938xLBoLqVjwNJFx
-	 7oJ8rbm3iSDbqx43rXwrJBaNDI+scSva8LQASMjPe8wrbaRA5OMRDok9YUYY59M8wchIz
-	 GLgYY9ZwohfiOo381/0zwaii+M0AvBcP7CAW+TFGm+S8dDCp0+FSt1Qz54I/AEigNVD7S
-	 E8KvdW7Ydyafm+7zTKZYDk9xvYn8R/Ut5gaJT5EMkEfK74REiR9kN9czOtJKndPL8icNk
-	 8O9UqQlgVYzGrFSnR4EGWamAALbu3B3LgOZqPA7OoLU4QXi5Fcj+N6pUI99oFt04f3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=qchQnVCJZcDLbSMB/I0VJ3XEyoQ59cdcnuQ/chtQIIA=;
+	b=cpFkh5cmyyz6q02Li7ueOfb6GhM89KPR8t2LpQ4t+NOF/izI8a42i0LubE1E/bSRTc9P
+	 xK2bm8bpYDJQHmeIo++XBFbPxNsPI1d1ZU7Rczc7huaf5fiEOmsLIbsX1w8E9/Nmg1hVH
+	 KMwixzDWRhRRIL28On9gCA30azA8cbr1mCK+WVI9sNv5PVcqxG3cUOs9120Koa4dDPzKp
+	 7q2at9KAhz2i7JgI9u4dovRI9DZ6JTs7ZpPI4kvNEqxtAmt6v0S1sRtbVSTmjof+HxXyW
+	 vmE4T0yauX6oQCCfef/mUlTzojdpylo5VaIyCZofg8eGKJghHXyd6156Q+di/wSbJKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubl6NMlq;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aCoiZNQ3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7641606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 04:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7641606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3017B606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 04:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3017B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubl6NMlq
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so1254636b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 20:13:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aCoiZNQ3
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so4523052a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 20:14:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796703285; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K0A5oSHdx7P3CXSYRW3OoxdyneUUhddeblYoIaYaJTJX7/loeZuMQXmLQQVJLFylu4
+         uYCaumzJIic/G0OS5OitTEZyyeMMQ2mg8d3QBOwx+gkxd3yd3wk9lxioA9s+7dupd8iR
+         uTyA86bjQkUU9cQLqCcUV8XqhG6SslmO6hQc2WSteZo/qeJPaRwWw/Q6kCcjcV3dnlku
+         4pPF95KjVfaO5s8tHB+SObTwRbw8mK0v+0A9nbcIezv3jQsMgXxvpR9BYHZJJVQhJoD1
+         pbkX2DQpo2qVAfR4gv+qYiQJ9sx1YioXZAwDPmjZ0iBcujRhj78i9CB3aghFjcUTeKWh
+         wF1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=qchQnVCJZcDLbSMB/I0VJ3XEyoQ59cdcnuQ/chtQIIA=;
+        fh=44ksMIo23uiYHPriRBv8WByv9RKGf4Q0F/qdAd7q7l0=;
+        b=cuZuaIXKeCpyBI4S6LnfXgFSkWs+gA/Oj/LZKPoQLtZFPj4MomKl29qmqQ6Mmw+ZJ8
+         qI9PMaSkd3KNlPamvj7pCi3ordmyx677IQNpkm6g/vhjxEh88e3ofhusz5+M8FD+i7uD
+         uGTrl2U7qeNagjJT0lJW9Zu4eYzIrdHrYoQFDq0q4piiiiGahvlIck9OnMEE1PGmFBP2
+         JpYQjgseAwNl2sSMGH60D753edkZkGDumnHfzCjsFvCZElT3KcqRa09YGZpdOz9mohv5
+         kOX0g1vdvO4ZI/rJBx6vAzjHznEGsY35CUzZVmHJHSEac16Qh4BIw4TLxFetz+D41I2C
+         HbQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796703198; x=1797307998; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Da8Kr7tshqyIH5YRkLBtPoZZ5DCNduYf82ZY+pZT2no=;
-        b=ubl6NMlqGyxqZyu4yH9eqLbx4HhlabOv2XyBMeI0tspGlAg8GPtOsGtBkthaRq/2GN
-         d2zdRI3//r/lzd/o9NrxgYbMcCkWTzGe2xMS1Q8jOCc3qLDjdICOTuKOSvoKFx05BCo8
-         I1ve8R77sqHbWgTVdLllZDifacDYem7PT5ITAxlhOXXwwue0LVqKj4G7vDxV6+RyTLXE
-         ulcSvq4jSWPOjU576QX3298susq3llcyDwuykjrVRJCyQSZI28qWcJxCMo3F1+gHmuDc
-         LU4d0X/TDxXhPFywo1QPOkVfBXmT0IyJYpr8XFD1FhGPBS5NtJoBdsHUTEguweROpfLw
-         uiAQ==
+        d=gmail.com; s=20260707; t=1796703285; x=1797308085; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qchQnVCJZcDLbSMB/I0VJ3XEyoQ59cdcnuQ/chtQIIA=;
+        b=aCoiZNQ3sOFv0E6okTAtwUDTKYiE++67TL79SrQqza3yChb8LteWYe4LIuTmn110fR
+         QfNLq6K13G/1c8hMvzJSfJmXwkzjvmsO3Uf6uVV4mrwepsLNGILEY1gRpcMB/18D5ELj
+         HNKRDvAOHY69dcypG0d87vmpYqfzevD5/cqMpvk1GVbfJ4MuCLKMiyrwEvD3oB35SNz+
+         Mjd5mz3HONJx/WpCeUGekvLCNgj8lSZvYmlmwWFfkZPBOM5B3o6rfspesIo2RUEFmApE
+         O3w4ZlHnrI95gF6gzfvVpmTDdN95qz+GCoOrR0LpX95UQoShqfNwA+X/ULKUL20xCJZn
+         we/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796703198; x=1797307998;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Da8Kr7tshqyIH5YRkLBtPoZZ5DCNduYf82ZY+pZT2no=;
-        b=Bwzc/JGbh895kxEvyzj6YSKHJGfxAdltXObxgyOut2y/9nHgYp40+X8sC6Yam1i8jN
-         ET5ePPbfNaYwHKvEVoC24449Vldzq29EThpLAind+UHauxwBCYtI7EYDNTGQ5gNNkQDD
-         pvUqF0BNCMXyFKHmljCBpEW1bw6S5W7ypbuTLNdbMOk9234JH3r52AQEgc8gN9nT+rTE
-         JuqAMRueMVhFO24tEWdNFGju0YmQ0Z1RVVVGB7tB/TFcV7aeq/vuKz+mIp9z59oFHWOT
-         wdq9LxAEM9Id+nRCPp1U5DfRIrqtZA4vOD0jmaUBUq7l+O4pgmQiHkGMDW9eu6fMdh06
-         hmQA==
-X-Forwarded-Encrypted: i=1; AL+hErH5qdx5NYiXKzKFqfn7Lbz9OEQJkv3lCwNMBEeIIUB5EkU1lRieirACLN+2I+74t+M0xyk5aJiIKiUMTB8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/f7/7Z7jXdv1IvhcwdP7NhFo9kTnEU7xPsWxCMp+5Dyt1pczu2
-	gyFpO0RGLv68VVfeKCQIiWvckLToaj9wYWqaEMWmaEJpGZ9HWs9yedPZ
-X-Gm-Gg: AZFdTZfoFNbocppf3PiDYHalzlH+XWgyaPPe0VwPy2YwHS3F7+/30YVteWSk/UhtjgF
-	4f4apCW706sMiiZVxuHKU6nn8nynZkQGdYFxQckkebx4Ct1+TxIAOnldC2ylAmTC+4xMsb91SQs
-	CslyT5799YLKHYGAVL8RkXWOUxKNWPwT2hvBRLNtn78l0UNZlrlcsj7gIfsyRdNMZwvZOsfPVGu
-	rF8a+5xJi01qQOtW8UViM8c+hjMbgFYLebvJ57vUhMD6Xdj4XxNlQhGdBKbStLtB1c5QiSMffhp
-	XdVobbv18iEALv4mnnTGCB/RF8onGczD2M9TPhfgbE83xZbX2gi3tU1t2sHcl9cUXUGsSHdebKU
-	zi9brlGeG1fbj6U61vaAKOOaqHC/07lEos58t04bUtOAEe/7JRiq7B+zML1mjGTrdwRITI6ZeWB
-	P0gi8zrLKRSD7cN+mZ6e4ukA/e/lO3cf+iYQvQC31Tl3yMyGdZd2DfdtNUYjLq5Q10NAtLE59kp
-	2MtPtbzQi4t5vHuvUq19esvjgdKr5etBputkVXLcI3C3g43eG3rAkxWmLMKe0L6+klvGBMqL/9U
-	sPJ2CwxTW2cPVbfNaQG7FprAMMRejo0N/5RmEW71
-X-Received: by 2002:a05:6a00:391d:b0:874:705d:f640 with SMTP id d2e1a72fcca58-8de2e0efe06mr10292719b3a.34.1796703198197;
-        Mon, 07 Dec 2026 20:13:18 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0c77eab9esm3581806b3a.11.2026.12.07.20.13.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 20:13:17 -0800 (PST)
-Subject: [PATCH iwl-net v2] ice: handle 200G PHY types in media type and PHY
- type dump
-From: Alex Guo <alexguo1023@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 04:13:11 +0000
-Message-ID: <179670319189.1332326.8872307673988752534@gmail.com>
+        d=1e100.net; s=20260707; t=1796703285; x=1797308085;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qchQnVCJZcDLbSMB/I0VJ3XEyoQ59cdcnuQ/chtQIIA=;
+        b=Jsu/DxX66mK7EfUiNmrqV1eQYE+7dcchmUD8L9Hl3ieCy0BZLiUjstPaGSgNUJTYdv
+         RejSM8cz2VSRJKsiK1mSfQ7SWMMjrqbcMKi1yIZOKGdsJ5SfXzbRi+RkHgP3C2Ez8iaY
+         0egiYVj1nQCnPuMbr699TPB1B1MISOB8i2NyosI6fbHrxcoUblMnKgKdLAsJLMHz67oI
+         SerVLyKvFsWbsew3gsW7FhXh1C9fBecN+jVqzItXTZ+zoGMJUlL0hVpofL1uxgeVMgrk
+         uCcFxN5mDAB/gZ8nK0yRecpCH9JlcHldiyAnju6QSnqDSeRFxHoVApmCJBb38v80fbzN
+         bmzA==
+X-Forwarded-Encrypted: i=1; AL+hErGtomFQGj/U3CVV7LXPIjdJKDplLLpATSegrXJ+pRjaT/UKewBfN3rU3bAMOjGvqvGvw1ZO1GYXSpqcdIQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeyhIMBQ0qMduKoIwbGYAvBhiqlpiJEGwtOASggyUT4q9VR4PZ
+	UbLrbYPkr1TcGhx/YS8wBMuo4hAVM3pyEYis2YUIWrNr4LB7ZTtKTWv5nNYMhCgDRrCtw/T5Ddn
+	kGFIk5/QXTNsL0N/JbLDSBJC6RxDi+90=
+X-Gm-Gg: AZFdTZelN1aiXv7BM4wkuTmfzEgJhIbz2xCULLiJ9PJr9dMxvKqaBsXvEhJ1xqgoxin
+	nZMX4NEHpV3B2hdzrjXW9JO5J9/4Aw4WvNP7ygQohN8Rvf/lIZi05CQFzv+BPR8idwWUOvHZu5F
+	KsOxGXC0dV80j/J+zNWAsHPeqf4yDE7jXzrZfkOd8gyITDGybh9WP2EZjSSJBpd/F907+n/qTfN
+	5rNNOjE+HhMWpSTB1uX2hnwf3Rtj9Wo//ziF1rZogXqeG5mWBvQ2KFro1XdBln1dfWLhsg7a8l5
+	Wq5Ri8lrV7sAWJ6ttpjz1xqmPMc9QXgd8fRpM9loQe+mQPvIjBFH6KzDkIXiSuiSCcEKZo5P5pJ
+	R3fCo9EHMzW81X36IDLBBks9MfdnJhyVM8OhbcV+OTYdxFpel1p4loZbrIjHo2KdJUUx6EB3qB3
+	Pqg/Hd3aSXq4v6hcnf2uDTjQ==
+X-Received: by 2002:a05:6402:3719:b0:6ba:b1cc:a16b with SMTP id
+ 4fb4d7f45d1cf-6bcc1f2b538mr6494947a12.19.1796703285389; Mon, 07 Dec 2026
+ 20:14:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,92 +103,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261207175250.1097664-1-lee@kernel.org> <e460478a-5bec-4539-953c-5fce80c176cf@kernel.org>
+In-Reply-To: <e460478a-5bec-4539-953c-5fce80c176cf@kernel.org>
+From: Muhammad Bilal <meatuni001@gmail.com>
+Date: Tue, 8 Dec 2026 09:14:34 +0500
+X-Gm-Features: Aa3M54rprSE-YBo0m2BgO5T9ksrb2MmYYh_yCpwyPFFy3XjCDikwsfvC50jxjQw
+Message-ID: <CADqcGBnXOEfQ4crfoVz05S6Mp4-06qeCQT6y-6bF_Pd3W+NXzg@mail.gmail.com>
+Subject: Re: [PATCH 00/10] platform/x86: Fix 10 critical and high bugs across
+ x86 platform drivers
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
+	"Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, Basavaraj Natikar <Basavaraj.Natikar@amd.com>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>, Jorge Lopez <jorge.lopez2@hp.com>, 
+	Kees Cook <kees+treewide@kernel.org>, 
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
+	Linus Walleij <linusw@kernel.org>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
+	platform-driver-x86@vger.kernel.org, Rong Zhang <i@rong.moe>, 
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Content-Type: text/plain; charset="UTF-8"
 
-ice_get_media_type() translates the PHY type reported by firmware into
-pi->phy.media_type. Commit 24407a01e57c ("ice: Add 200G speed/phy type
-use") added the 200G phy_type_high bits (ICE_PHY_TYPE_HIGH_200G_*), but
-did not add them to the phy_type_high switch here, so every 200G PHY
-type falls through to ICE_MEDIA_UNKNOWN.
-
-On an E830 port with a 200G link, phy_type_low is 0 and phy_type_high
-holds one of the 200G bits, so the media type becomes unknown. As a
-result ice_get_link_ksettings() reports PORT_OTHER without a media link
-mode, and ice_set_link_ksettings() returns -EOPNOTSUPP while the link is
-up, so the speed and advertised modes cannot be changed.
-
-Map the 200G PHY types the same way as their 100G counterparts: CR4 as
-DA, KR4 as backplane, SR4/FR4/LR4/DR4 and AUI4 AOC/ACC as fiber, and
-AUI4 as DA or backplane depending on whether a cage is present. This is
-the same omission that commit 2a6d8f2de222 ("ice: fix 200G PHY types to
-link speed mapping") fixed for the link speed translation.
-
-The same commit also did not extend ice_link_mode_str_high[], which
-still ends at bit 4. ice_dump_phy_type() walks all 64 bits of
-phy_type_high and indexes that array with every set bit, so with
-ICE_DBG_PHY enabled a 200G PHY type reads past the end of the array.
-Add the names of the 200G PHY types (bits 5 to 12).
-
-Fixes: 24407a01e57c ("ice: Add 200G speed/phy type use")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-
-    Changes in v2:
-    - Also add the 200G PHY types to ice_link_mode_str_high[] (Tony Nguyen).
-    - Drop Alice Michael from Cc; the address bounces.
-    - v1: https://lore.kernel.org/r/179665804477.1184304.5098156870738807181@gmail.com
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on E830
-    hardware.
-
- drivers/net/ethernet/intel/ice/ice_common.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
-index 90e01eb49ea2..f49197a3b7ba 100644
---- a/drivers/net/ethernet/intel/ice/ice_common.c
-+++ b/drivers/net/ethernet/intel/ice/ice_common.c
-@@ -84,6 +84,14 @@ static const char * const ice_link_mode_str_high[] = {
- 	[2] = "100G_CAUI2",
- 	[3] = "100G_AUI2_AOC_ACC",
- 	[4] = "100G_AUI2",
-+	[5] = "200GBASE_CR4_PAM4",
-+	[6] = "200GBASE_SR4",
-+	[7] = "200GBASE_FR4",
-+	[8] = "200GBASE_LR4",
-+	[9] = "200GBASE_DR4",
-+	[10] = "200GBASE_KR4_PAM4",
-+	[11] = "200G_AUI4_AOC_ACC",
-+	[12] = "200G_AUI4",
- };
- 
- /**
-@@ -605,14 +613,23 @@ static enum ice_media_type ice_get_media_type(struct ice_port_info *pi)
- 		switch (hw_link_info->phy_type_high) {
- 		case ICE_PHY_TYPE_HIGH_100G_AUI2:
- 		case ICE_PHY_TYPE_HIGH_100G_CAUI2:
-+		case ICE_PHY_TYPE_HIGH_200G_AUI4:
- 			if (ice_is_media_cage_present(pi))
- 				return ICE_MEDIA_DA;
- 			fallthrough;
- 		case ICE_PHY_TYPE_HIGH_100GBASE_KR2_PAM4:
-+		case ICE_PHY_TYPE_HIGH_200G_KR4_PAM4:
- 			return ICE_MEDIA_BACKPLANE;
- 		case ICE_PHY_TYPE_HIGH_100G_CAUI2_AOC_ACC:
- 		case ICE_PHY_TYPE_HIGH_100G_AUI2_AOC_ACC:
-+		case ICE_PHY_TYPE_HIGH_200G_SR4:
-+		case ICE_PHY_TYPE_HIGH_200G_FR4:
-+		case ICE_PHY_TYPE_HIGH_200G_LR4:
-+		case ICE_PHY_TYPE_HIGH_200G_DR4:
-+		case ICE_PHY_TYPE_HIGH_200G_AUI4_AOC_ACC:
- 			return ICE_MEDIA_FIBER;
-+		case ICE_PHY_TYPE_HIGH_200G_CR4_PAM4:
-+			return ICE_MEDIA_DA;
- 		}
- 	}
- 	return ICE_MEDIA_UNKNOWN;
--- 
-2.43.0
-
+Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
