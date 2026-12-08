@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735592;
-	b=siYaaF6pidskPDAPcows10cQ3h+++6sJP4JkMsfKvMeOpuAd3TpBzX10Q91/su8I9uFh
-	 ETqY/X7I3hfua9qD8aQ5wMBcnAzhHRwclKYTfwiMBrUFPv8OYpPvan4KMzwYihFNi9wZq
-	 bYtbHsVuNXDajoAr19tp0Sp3/rA3xN7NODCHVv3EM3lxlJbD32+TM6JvLf2EZziEdOhvg
-	 KFouN+OzqoK1FwVfzgpHv9PfzdAgWLYEOt5LXk8AIH6kdBaybFJZ0dGM/g7v0Z28fFLB7
-	 3C3Ms+HHITV0ndZKtaL4CxGP9ey3KWSDCxeAlJPB+3mxqDWaPQCvOjAq2pv+xrnTlbQ==
+	t=1796735594;
+	b=sHWjSayETuPvnQ3a21l2ZLo0gz2XZan3DAOhsJASLZ/+T+UMqZepO5SXduIGXUpaLN+e
+	 FdzW/D5g74ChPZlFWixnQ2h3SaZyQ1H//SgH9dWRtB0sqcWCr0yaJA47UWWEGb5P3VCif
+	 Ot5uGXGlMp1jud4aqhT9HJt/FmKPFOGE4IxjV9W91KhxQmM73Ri5xTvDcKkbNBHDqAfJM
+	 RCBBUlvb+Q5nhyCchOu7gznMxCu4CbHIRijjn9ruUtfbtAE0SpzSbul/OrLpNbOrAfblM
+	 Sud/dmb4IlcI9Az1J0zz8/ntV6bNHPdFQH622QOTI97XpRlBunNYnLCso32pwKpcnpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7KAVaa1sLD2v1vX47yQxS6DmSMBhZ+i+yeRzKrz1fhM=;
-	b=Zc/ja4nmT32YYAVA3l9MalmTueqzKmDNxAV7dWtWyZvFur47FJSsNg9JCXLkBoPL0Dgb
-	 f7r8mhtPFvrnocYDSqTtWpsChb7hVDFIgTh2Rskwh/Uq8O/kjN8gY7xkL83ezeCHHBiiR
-	 osGRY/7y0/IkSzBahJBzkvR4muK7KhlSZ/K2u4HjaiY4tX68dvZUEnScSX0RvYVxhy/zB
-	 9ta9OO99fnl4ALht5FwWMbWe3AF18il/VZNQPZY9CFjZFU/G41dNbUEwrrQK2FrMkkGWI
-	 b7+rfWIlNu9qH7zC0SK3dp55noib7g9EXduSUEYzqB+37w460hbjr/cM72UvfWfyOow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735594;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=XgOJoHTDiAQvIgTLnKZrM3mcQr4E9J8eHFPHmD9pWSQ=;
+	b=aEooTsc5nji661NQ6jrmEfxzzaCSBwcm0rbVqlax4EebwjPE/UREZyLTC3nIDvWeQscX
+	 6KbypeZrapgBCyKXfl7PY3nTLMsoegaBeY1WnFb7MOkQUu5KZM8dxOgDIU5MThDeflrNB
+	 v5n5UIJpBRUdUilFYUpqbsa9Pr2nC2xQoHioCYNa9LbxQu0DiRrV+NtkQ6kI2xF5yCuc9
+	 0+X/s8dz4+vP1jYAPz33cblO9WPgA/MOXuJkEZ67uCknYoi6H/zK4Iy8Ey/zZRTf99B9D
+	 NNpXWbFG/2HWFEYljeV7Pi4wAXvzayyunfquv4Nv2lMyg+i2+lTKajgrnqsRxWJCJ5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b="ki9EJrr/";
-	arc=none smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lyENIFQ/";
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6CC606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:13:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A6CC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE36F606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE36F606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ki9EJrr/
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so5393277e87.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:13:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lyENIFQ/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796735589; x=1797340389; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7KAVaa1sLD2v1vX47yQxS6DmSMBhZ+i+yeRzKrz1fhM=;
-        b=ki9EJrr/TzV3JTbbS+QQELYYTCjcIwiYeQuucdd5tIvzF8GPY5SnpqpqpDy1PY0KeU
-         Ks6D+jwk+a9WLytlnJQMEUBhyDLHLzsJrK4hcOnRFrabO8KkH/s+GiAwcQVXE6nrqe6w
-         qe++CCW86/XuFS76k+E9hq2tP+Pj+II0aq5KFVnsmGzaqpQb582WlUs57G7RwMsk4eTt
-         s0NbkiWxZWDZPEDBgCKN+aEWw/34ubzPF8roZI+33oaAiZgQrRnynQCEVviQKKyiM/U2
-         V7d/uJsCLp7qWtSagcm5QSeXl9Bbil+VX4p6QMJ0pIwIYEWNvf/292JUTy/mTZhF6NKJ
-         YWTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796735589; x=1797340389;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7KAVaa1sLD2v1vX47yQxS6DmSMBhZ+i+yeRzKrz1fhM=;
-        b=HUO6C70iBJGNr+atPvJMHmNH19q4WYq+/OL5KHY5AF34ITs413oHPcFywks2rfMxsl
-         7Tjwd93SkyhL/OI1ZYsGYeYeNARDCzfYsUiIta8bUmMev0+OsrhpXDgW1iBfwV5qLnza
-         KwKimj6QWfjjf0LC9ZGh9Ht5yCUag5UATuCK/O89rgL/XXpsROHgEl7tj9Fj9wgYfkWU
-         dXaMvwCVfGBpjLDQSFwHPZYPf+a2T0uBxEECt9AQFVYUJJMio68mEL1cjG+DVcC61rgn
-         kBmUEciM8ZOdqT4a3RmVOqH6o1wkZqveoBDBwnfvqinS7/tCjgkBSs9vkh371bfrhFcn
-         sTuQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPv7giSafWn5bxSQY7QCF5cEu0Xpdt0giNJKAqlDvWsc0FQo1xzRzL4bmuELdzGyekzLs7H/MGTarJwj4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFs5JnQqm9J+gnQf6ddroYfydCBVa/+qLp4wIv9fIpqfjRNaD6a
-	f/G8nzHps4t20P2uFp/ixG/u7h4aXC5H1l0JVO2Dv86C4WePvfTCoeQG47c14XOk4OM=
-X-Gm-Gg: AZFdTZdD0+uMHyB5W+o9YOt3RJFnfPSMWqbIChj/Emvg0KUEPyVNuUyrnbMdpWV11Sq
-	YNvOAqQAaFTjy5hIsZySHoHRhFJ52hKULNbHTP4XMmt8V4mVdcPpz3+2ApG/16rWuPt+sy3uREP
-	cTJZZvz07ZNtTp7X7/+RSXiW3LFUX/yOmOJR/2k7Dqhswc9g4gH3UCPMPCMeebO1DcIeubgz3BL
-	mNXBLdPhYrVhtCwdJJKVk6C8lAerhMo/ylDBiU8ImQqJnBVOavNK6BDiuLdt+6+InkN7lC8LRbT
-	ufxH0muQUSJ4oKQvPXOz+KsMSwtB2bIUY/RzPOovvL+dLwl+9UelmV2L2Ei/jvbPfEwQ2EXitTA
-	lVJb65NX9qNKc8Iu4cF6EYxF60rhhez/aatDE/WyYE8MspHwExVsGpqjzd56iWAfViAtXCXyx0V
-	9OuYW8garz+3H648ueOIbmNc9olRH5GROnTgfWH9E4HR+Qu/gUz0ua6XDKiW649CfMBAdF7DHIc
-	IVP7w7GlSa3TH/ZPrV6W3zmbfBX4mFa7K1uLgvxNma0QqT0tB7R4l4hbhugnwW6GvNQHYJ67muU
-	QaY4MvTZJxvt6kr5h5QewQ4Bn/+VI+iQ/zFYgGI=
-X-Received: by 2002:a05:6512:3a86:b0:5c3:a845:c32c with SMTP id 2adb3069b0e04-5c3a845c502mr710922e87.65.1796735589043;
-        Tue, 08 Dec 2026 05:13:09 -0800 (PST)
-Received: from localhost ([140.209.217.211])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c38fa28752sm2573430e87.76.2026.12.08.05.13.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:13:08 -0800 (PST)
-Date: Tue, 8 Dec 2026 14:13:03 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, linux-coco@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axfclvint6AYbKTb@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
- <20261207161507.GP1074888@ziepe.ca>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796735593; x=1828271593;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=XgOJoHTDiAQvIgTLnKZrM3mcQr4E9J8eHFPHmD9pWSQ=;
+  b=lyENIFQ/KjAdb0mjhm03CPb9S8TAMOGjqpEk/pQ+E+9d7EdPOpq6F+fu
+   UQDYZB9kICLO/HP1flFL0dQ2qWhcwrLtACBjEjh+rvq43khWA+qa+7uK2
+   vTH8/JyG+1OKSVh0qmFh60pDiZhbgavK5SCAuijXSD+UiirwY2gR/axRJ
+   symt0GNKGEN+M1t7HNriXDDgMTjw7Pmpj0IT87RoNXz+DMNOgJdqNH4VU
+   rSo6RVZVn984zHCkU27s97c7cyFZiU7UDXJpw0qKndgKIes3ee41H7FAU
+   N+cqc5cU71FZR4u45oBiAfgBjQVabuzTSNkRw7quspHv7SiW4zVj+qWiw
+   w==;
+X-CSE-ConnectionGUID: DphLLw1wSuKjIIcyaU1fEQ==
+X-CSE-MsgGUID: 82+OzShETs+UMYK+GZMOow==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5785895"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5785895"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 05:13:12 -0800
+X-CSE-ConnectionGUID: U6IKOLnZRXebKG8XJQ33Aw==
+X-CSE-MsgGUID: GBgJLOWfS8OVPLc+OYk4pA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14922492"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa006.jf.intel.com with ESMTP; 08 Dec 2026 05:13:07 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xav0B-000000000E1-2Wds;
+	Tue, 08 Dec 2026 13:13:03 +0000
+Date: Tue, 8 Dec 2026 21:12:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
+ power_off callback return void
+Message-ID: <20261208210308.jj2wRjgL-lkp@intel.com>
+References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,67 +106,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207161507.GP1074888@ziepe.ca>
+In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 
-Mon, Dec 07, 2026 at 05:15:07PM +0100, jgg@ziepe.ca wrote:
->On Mon, Dec 07, 2026 at 05:02:30PM +0100, Jiri Pirko wrote:
->> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
->> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
->> >> From: Jiri Pirko <jiri@nvidia.com>
->> 
->> [..]
->> 
->> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
->> >  name rather than 'ccel').
->> 
->> I renamed "ccel" format to "tcg-event-log"
->
->I'm not sure this is fully best, tcg-event-log is a data format
->
->but ccel/acpi/dtrm are who created the log, and userspace does need to
->know that, I think.
->
->Maybe tcg-event-logs is a new class and the format is the ccel ?
+Hi Nikita,
 
-Does not sound good to me to have it as class. It is a format of data.
-CCEL/DTRM/etc is then kind of a "profile". Describes what is encoded
-within. I did asked Claude to do a little reasearch in this area, this
-is the result:
+kernel test robot noticed the following build errors:
 
-+---------------------+------------------------+-------------------+-----------+
-| Device              | Object                 | Format            | Profile   |
-+=====================+========================+===================+===========+
-| TDX guest           | firmware log, found    | tcg-event-log     | uefi-cc   |
-|                     | through ACPI CCEL      |                   |           |
-+---------------------+------------------------+-------------------+-----------+
-| Arm CCA realm       | firmware log, found    | tcg-event-log     | uefi-cc   |
-|                     | through ACPI CCEL      |                   |           |
-+---------------------+------------------------+-------------------+-----------+
-| TPM 2.0, UEFI       | firmware log, from     | tcg-event-log     | pc-client |
-| machine             | ACPI TPM2 or EFI       |                   |           |
-+---------------------+------------------------+-------------------+-----------+
-| TPM 2.0, Power      | firmware log, from     | tcg-event-log     | pc-client |
-| guest               | linux,sml-log          |                   |           |
-+---------------------+------------------------+-------------------+-----------+
-| SVSM vTPM, SEV-SNP  | firmware log           | tcg-event-log     | pc-client |
-| guest               |                        |                   |           |
-+---------------------+------------------------+-------------------+-----------+
-| TPM 1.2             | firmware log, SHA-1    | tcg-event-log-1.2 | pc-client |
-|                     | only                   |                   |           |
-+---------------------+------------------------+-------------------+-----------+
-| TPM 2.0, after an   | DRTM log, from the TXT | tcg-event-log     | intel-txt |
-| Intel TXT launch    | heap                   |                   |           |
-+---------------------+------------------------+-------------------+-----------+
-| TPM 2.0, after an   | DRTM log               | tcg-event-log     | arm-drtm  |
-| Arm dynamic launch  |                        |                   |           |
-+---------------------+------------------------+-------------------+-----------+
-| TPM 2.0, TCG D-RTM  | DRTM log, from the     | tcg-event-log     | tcg-drtm  |
-| platform            | ACPI DRTM table        |                   |           |
-+---------------------+------------------------+-------------------+-----------+
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc6]
+[cannot apply to drm-misc/drm-misc-next drm/drm-next next-20261204]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-In future, there may be more formats to come, like tcg-cel-tlv,
-tcg-cel-json and others.
+url:    https://github.com/intel-lab-lkp/linux/commits/Nikita-Zhandarovich/drm-bridge-analogix_dp-Check-runtime-resume-before-accessing-hardware/20261207-184221
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261207154227.574409-4-n.zhandarovich%40fintech.ru
+patch subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
+config: arc-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208210308.jj2wRjgL-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208210308.jj2wRjgL-lkp@intel.com/reproduce)
 
-Note that one profile may be allicable to multiple formats.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208210308.jj2wRjgL-lkp@intel.com/
 
-Makes some sense?
+All errors (new ones prefixed by >>):
+
+   drivers/gpu/drm/exynos/exynos_dp.c: In function 'exynos_dp_probe':
+>> drivers/gpu/drm/exynos/exynos_dp.c:174:33: error: assignment to 'void (*)(struct analogix_dp_plat_data *)' from incompatible pointer type 'int (*)(struct analogix_dp_plat_data *)' [-Wincompatible-pointer-types]
+     174 |         dp->plat_data.power_off = exynos_dp_poweroff;
+         |                                 ^
+   drivers/gpu/drm/exynos/exynos_dp.c:65:12: note: 'exynos_dp_poweroff' declared here
+      65 | static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
+         |            ^~~~~~~~~~~~~~~~~~
+
+
+vim +174 drivers/gpu/drm/exynos/exynos_dp.c
+
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  145  
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  146  static int exynos_dp_probe(struct platform_device *pdev)
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  147  {
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  148  	struct device *dev = &pdev->dev;
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  149  	struct exynos_dp_device *dp;
+df5225bc9a87f15 drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-29  150  
+4dd10fbbeb9c337 drivers/gpu/drm/exynos/exynos_dp.c      Kees Cook                2026-10-28  151  	dp = devm_kzalloc_obj(&pdev->dev, struct exynos_dp_device);
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  152  	if (!dp)
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  153  		return -ENOMEM;
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  154  
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  155  	dp->dev = dev;
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  156  	/*
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  157  	 * We just use the drvdata until driver run into component
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  158  	 * add function, and then we would set drvdata to null, so
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  159  	 * that analogix dp driver would take charge of the drvdata.
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  160  	 */
+1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  161  	platform_set_drvdata(pdev, dp);
+1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  162  
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  163  	if (of_get_display_timings(dev->of_node)) {
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  164  		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  165  									dp->dev->of_node,
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  166  									DRM_MODE_CONNECTOR_eDP);
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  167  		if (IS_ERR(dp->plat_data.next_bridge))
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  168  			return PTR_ERR(dp->plat_data.next_bridge);
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  169  	}
+ebc9446135671b8 drivers/gpu/drm/exynos/exynos_dp.c      Rob Herring              2017-03-29  170  
+37e110625eeeaba drivers/gpu/drm/exynos/exynos_dp_core.c Javier Martinez Canillas 2016-01-29  171  	/* The remote port can be either a panel or a bridge */
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  172  	dp->plat_data.dev_type = EXYNOS_DP;
+6d4618ad04e1a14 drivers/gpu/drm/exynos/exynos_dp.c      Lucas Stach              2024-06-19  173  	dp->plat_data.power_on = exynos_dp_poweron;
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10 @174  	dp->plat_data.power_off = exynos_dp_poweroff;
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  175  	dp->plat_data.ops = &exynos_dp_ops;
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  176  
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  177  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
+90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  178  	if (IS_ERR(dp->adp))
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  179  		return PTR_ERR(dp->adp);
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  180  
+90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  181  	if (dp->plat_data.next_bridge)
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  182  		return component_add(&pdev->dev, &exynos_dp_ops);
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  183  	else
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  184  		return analogix_dp_finish_probe(dp->adp);
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  185  }
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  186  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
