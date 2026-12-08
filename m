@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757155;
-	b=fxg5+mxSSIyQ6M7IITt/pjzXaXjVnN+zn4ZW8M8QlhdZxxGy1/pI2MNbdeQSReK3R2VJ
-	 MmhWpqUATHN8QJz+qpYH19jCEIpJVvxMTNY4JxGGLurMrrk3n9r8q9df/9QR/1GLxKIL1
-	 XZiBW6vHwQok1KguFkWml1ipNVECng35I2d5FbI33v6xPcqzahAXYp8TwDjbctrg5aSSF
-	 3kBJzA7R11lnbNXyFY3dgmH5705rgBDmKFnkz+ipgimfJiNn4LB9FLjBV3wm02dnYl8zS
-	 bDu3wAwEJ/tjeJ6cK2krAT3m3jCvVDn4Dzqpag6jsC/62ybFQtobz7fRlAnCUgTUBVg==
+	t=1796757159;
+	b=lPLM5P7BWaJdOgWCa9YrGA3vc84zXuNim/z1ruNuOujOoz3bgfDvxhljs2i5BswvAMtG
+	 UMgQAMWsjI14amIe00fYY6IhU7+ZkN+d8Hws7Qujt+GdsRiSzpGt2HrarTGsZYFqwnQpk
+	 r5U11eVFihMfc0gveD0YGf7hUnK4F0sy0U9M9W4z15WF079TDLsGR+0KFIrBwAtgNfGwO
+	 0AxZHbdP+LEkMdWhNq/pdh8lJbctfmQNSeDmXl8+EaP9BnOLHNsNE8Gj3PKo7QbTixvCp
+	 PwhDRvscW0u0xGx0WRzeNfzwn6BbNaKo0tym9cAJZUybWGETuz7G2SU6L1nOb1Ik9dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757155;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O9bEGsU+mRxl1x38nssTmsEQZhDu2WR2rwqxaPTfhHw=;
-	b=CI5SFTizEJS1KUIAWid0IATb5SqUCH3g/3AyBDsCgsgJmZX3C2mbd5xy+JYKW8zaDjWg
-	 W/eJzTESDarujbBsTtjCGpEpBDjeGZ2HLvDJhUVb+MId4QJVQI4iiEu6IDt/UzzYYH6Yg
-	 QuZdu5Zon4LB7/0YuwB7OlHCIN9ZvAVLDWQgA/faiqRJiRTSZATUOl5cFK8jK9QiLdZAo
-	 O6rd8UtwJGlEVZES/8T6xbx3vKEmwsXoXf9wY0mpo2/2PG8MIL1gUmh1oev+NH6b3zrHA
-	 gg5wUJgTMf5dTCNeqFAU+yNEPYZ8ZLOINoiideP1lSyGgftmEXhEzsaxU4N5bFms0tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757159;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6kbCAv2+8I56sko4RgkFsL9RVp5EVi38E+aSmtDyLOo=;
+	b=igv3XsZJm0y3UO+3dR9yMpLFnaR1Y5yL5neNqKfGFEqxgeB4DL1IXKhNmGfQy3myAhYy
+	 qBG9bICjle2TwmdFHpVXMUJr06LfY3V1XkOD6Ft4sUtdiSuegG+f/dAS4cFS9GLoaT9G5
+	 0+QB6sMfl5Gemz0KXJd3VvW6mxjifCxVW0NNBX3RMpGCEXEef8qRz2rp2qHZ7Zycl/JNf
+	 a3709Pg/rGlpbglj44iAeWry6PvcYkEjDnlScpRZAxQ7s40bcA/dAc9WkZnzDbDTj8dsN
+	 JwZjFhUSPP0LegC1v8vu8owNXOpLDgiN5t1ff+OoBt3iCDOMMSwR0ziJ/7J/P99CXeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4OLxce8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9040B606A32D;
-	Tue,  8 Dec 2026 19:12:35 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VHQuWcLV;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41052606A31D;
+	Tue,  8 Dec 2026 19:12:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41052606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4OLxce8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B6B51F0092B;
-	Tue,  8 Dec 2026 19:12:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757155;
-	bh=O9bEGsU+mRxl1x38nssTmsEQZhDu2WR2rwqxaPTfhHw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=W4OLxce87+ZXKWrkfwUCbzdSpf08r7qgThbIFQw840Rx6Jc8FscCQVn9WowMXoEj3
-	 FIdMAG00evhieQLEIOwFwbvCWRk0+UOXFn1a5pYgbNjnHoYbjCooy44/+TIlqXVe2Q
-	 BGFjPS9q2QdbLo3pP0Q/hiJxsEyi/htqLjnMx5ldj9wFw05AG0xN6klWrj4VYCaDQM
-	 u8sgmY51g08JZF5/aIJKbrg/L4T0vMuN8aDMMJbf7hQy9oYr5VVLZfSYWg+/BI9obx
-	 H2fQVcG8FtfTqAxmZ3kawTYEr590slNLTOpCure5/TV2Ry2b2fTZ9Dw6QzZcwsnsb0
-	 a9E42XuwdFIrA==
-Date: Tue, 8 Dec 2026 19:12:31 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Frank Obergfell <frank.obergfell@bytesatwork.ch>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>, Nishanth Menon <nm@ti.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alexander Forsch <alexander.forsch@bytesatwork.ch>
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: ti: Add byteENGINE K3-am625
-Message-ID: <20261208-anthology-relocate-1d6e1298caf1@spud>
-References: <20261208135307.595603-1-frank.obergfell@bytesatwork.ch>
- <20261208135307.595603-2-frank.obergfell@bytesatwork.ch>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VHQuWcLV
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9B6661476;
+	Tue,  8 Dec 2026 11:12:35 -0800 (PST)
+Received: from [10.57.32.231] (unknown [10.57.32.231])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3AFC33F632;
+	Tue,  8 Dec 2026 11:12:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796757158; bh=Z0b+g5ywwJwoGdWJjFl3uSbu+f1cdH6DkleFpqN+nco=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VHQuWcLVGwFYowxb/3gs5IlZyPB0CBYqwAE/3hwPLIYDUufqmMkI6kjeLRPAiD2ms
+	 0YGILpn6oEfCt9QJzI7715ARNB967AIBS/ZoYGX6rEdZbHJQ8U/edjuFPqw5ITSlC9
+	 cHznL1ZkHq6rv73EDZxQLTu3jIiGKsbglwJzCdns=
+Message-ID: <bfdb49ab-4ae8-47ab-b978-4c3998fde5dc@arm.com>
+Date: Tue, 8 Dec 2026 19:12:34 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,27 +53,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="UCLFuK5vkx4XjJHp"
-Content-Disposition: inline
-In-Reply-To: <20261208135307.595603-2-frank.obergfell@bytesatwork.ch>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 1/8] dt-bindings: arm: Add support for Qualcomm TGU
+ trace
+Content-Language: en-GB
+To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
+ alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
+ konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
+ devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
+ songchai@qti.qualcomm.com, Rob Herring <robh@kernel.org>
+References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
+ <20261117073305.3854951-2-songwei.chai@oss.qualcomm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261117073305.3854951-2-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---UCLFuK5vkx4XjJHp
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
-
---UCLFuK5vkx4XjJHp
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhWnwAKCRB4tDGHoIJi
-0sblAQDc8RA1YWIIiz5k8iBjpn2gq/uA3uDVkJu8lwQn3yj67QD9GSkQtDt5W8lf
-NKs/oFuSdSd8ADTVsjEjoNsGeSP3GQ4=
-=TIAh
------END PGP SIGNATURE-----
-
---UCLFuK5vkx4XjJHp--
+On 17/11/2026 07:32, Songwei Chai wrote:
+> The Trigger Generation Unit (TGU) is designed to detect patterns or
+> sequences within a specific region of the System on Chip (SoC). Once
+> configured and activated, it monitors sense inputs and can detect a
+> pre-programmed state or sequence across clock cycles, subsequently
+> producing a trigger.
+> 
+>     TGU configuration space
+>          offset table
+>   x-------------------------x
+>   |                         |
+>   |                         |
+>   |                         |                           Step configuration
+>   |                         |                             space layout
+>   |   coresight management  |                           x-------------x
+>   |        registers        |                     |---> |             |
+>   |                         |                     |     |  reserve    |
+>   |                         |                     |     |             |
+>   |-------------------------|                     |     |-------------|
+>   |                         |                     |     | priority[3] |
+>   |         step[7]         |<--                  |     |-------------|
+>   |-------------------------|   |                 |     | priority[2] |
+>   |                         |   |                 |     |-------------|
+>   |           ...           |   |Steps region     |     | priority[1] |
+>   |                         |   |                 |     |-------------|
+>   |-------------------------|   |                 |     | priority[0] |
+>   |                         |<--                  |     |-------------|
+>   |         step[0]         |-------------------->      |             |
+>   |-------------------------|                           |  condition  |
+>   |                         |                           |             |
+>   |     control and status  |                           x-------------x
+>   |           space         |                           |             |
+>   x-------------------------x                           |Timer/Counter|
+>                                                         |             |
+> 						       x-------------x
+> TGU Configuration in Hardware
+> 
+> The TGU provides a step region for user configuration, similar
+> to a flow chart. Each step region consists of three register clusters:
+> 
+> 1.Priority Region: Sets the required signals with priority.
+> 2.Condition Region: Defines specific requirements (e.g., signal A
+> reaches three times) and the subsequent action once the requirement is
+> met.
+> 3.Timer/Counter (Optional): Provides timing or counting functionality.
+> 
+> Add a new tgu.yaml file to describe the bindings required to
+> define the TGU in the device trees.
+> 
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
