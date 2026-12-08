@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749906;
-	b=5YNJcdOddtTCZIXAXbqVff1SdKExmbkDvSD6rehRkJW8+iG+Q4Ziei1JToPJ8C4kTeR2
-	 FoBZ+5h19H4Nb5sTep9MmFs4iBMALT1OYJc+1OMqH/xJ3HgWeZ0bldvKw2HaNOwdejfB9
-	 Qa2dR8jyXnvMr+GXOkSBZ6xmLDDCaC27F6WEh8dfGcQBfhDVOvzPHonRmyCs139QTzoZA
-	 TfiAde7oETfdbHGLHq/TtftvjhuibhABV8h0U9//DtvFZdX6g/H8q78zSgaPnJKWFpMQD
-	 wJhe6Ttu+7w6Jq4YKCd2vDQdt0jq/1C4PiS5l6XmLwOCXGDsCh1Ek5Uh2HeDyk1hyYg==
+	t=1796749953;
+	b=gdk6S3NrCoXOYKJOAnYxpiM4GEzwpbldm5eleTmsMavuKyg2jpSKqPqLFjoBm1MRJDMl
+	 2xMSeEBHPlnI1lEgKNG9nGJ5xZtIKLV2QJS9YJ1RdsD69d+ab3Elsjk5aX+NIiT4YZzvP
+	 7y81WWpYIOxW/1eKRwH0XvA5N4GBYL2mc+OBBglNNYoT4LviwTMT9ohG1CGH40Pkuhd3q
+	 yt60apZ7zOP8A5AYTU7MAh20zi5PSxLGIfRYJ32tcIR6g8QB7mGLAX3gYr3QlGDpdpbe2
+	 WrB5qNMyXt7okftlb6ihC/RWe1BnEmXdnVYqqW3aWYeNY4p1F1PqyD03fe0b4AWKpsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749906;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FqV3UiUSwHkifxloUcuN51FDJ/dvTf7TFo/EH6oH9wk=;
-	b=ApW39dBbWzf9b8u1NeSCSJk1+7JLa70OXZpsAQzPA2Sm5z2mOF5L9EumxEE05Rt7sOdJ
-	 +Y1YkDVwu4Aiv7zkaj4AZyCoOO+VbSDNCVvwIELjtt/djinC7mQmItaOskILuWdBS+70g
-	 IPJzRd/beGNU8D0k03YZBHV9AYKYa7QqvE9TXMwWMGKwE5Az/f2XHQKBmVY2vTnu8VXR8
-	 DvzXzD4kEXZXHcvhpJjbngDbS6l649ph5DFGX8S8Be8DeKxBGVfvwxDn1OHNoRZ+WjsP2
-	 ix6xDrl4O1WdR6NA0OURRZ1AJVZ/dTIt6fqFiv7tBW7yRABJ0OktyJMeWa6APq8TvHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749953;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=nnYuS9kRXYa4p++gLVnkmVkGN5uNK+3zufwNrG4+vx8=;
+	b=wws/7PcKEj0x/jR2Ff323Oo4WRLPwGoqcLuaxbWZlmhhBdy3tiXqQKgtcCdv1TfRc6+S
+	 1ANNWSHA3xE83szGp1ii4n7xSUs9y2HWt69p6XmRnV32E4Et7oAClGsUNRk5TB4cNVkGZ
+	 BHzXbVrshJY005u079vJ/B5sKSv4vUPxznb0rAFrqABXdTscHHRCuEfwjFx5a3b0oW1jC
+	 EKHcuLZiHk5nxiHAJG189oZV4SyHt5XTjC6C3lapWeMU0OmhCEU3pjugVnXh4lzSiVyZF
+	 6BKQzZkiJ2Csj7jJccxHO5wO/cyqFaV3B+2U+U2G2py+4KdSZI/rr76Lc7bZsKLgYqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.ch;
-	spf=pass smtp.mailfrom=protonmail.ch;
-	dkim=pass header.d=protonmail.ch header.i=@protonmail.ch header.a=rsa-sha256 header.s=protonmail3 header.b=TRIaPBN3;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=i86KabUg;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D651D606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D651D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B40606A32F;
+	Tue,  8 Dec 2026 17:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B40606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.ch header.i=@protonmail.ch header.a=rsa-sha256 header.s=protonmail3 header.b=TRIaPBN3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.ch;
-	s=protonmail3; t=1796749903; x=1797009103;
-	bh=FqV3UiUSwHkifxloUcuN51FDJ/dvTf7TFo/EH6oH9wk=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=TRIaPBN3gBdfZDGh7XY7p5lXbic9b6bcdph9ZqFvWWM0KSuCTQZl33pYJQqLYITQA
-	 oLy60hH6vc7gi0I3J8n4FHSSBjnG0X6LLQEbMVmwnDjFAql/GO2KSG1oG54QBq76o1
-	 n2IdIe0wVo1uv87QuickD3ha+gCZ/maHlTqIYSdV/+o3Ex7+8rPjP6AHGhoh4Pa7Nk
-	 oJ+V+gTuF9EwqZbUU8VbovOMATf42x/Y/q8BZluALyHs5BKnnRVP+/xQUddAH+hPvj
-	 K08gFSaWu62aYzugxSzGn5/++Ar0s4yNMrAGEwG9OfhcvhEE/pCH7aczO8qaqMnL3I
-	 58BBcusg14j6w==
-Date: Tue, 08 Dec 2026 17:11:40 +0000
-To: Daniel Bozeman <daniel@orb.net>
-From: Vant0m <vantom@protonmail.ch>
-Cc: Jonas Karlman <jonas@kwiboo.se>, Shawn Lin <shawn.lin@rock-chips.com>, "finley.xiao@rock-chips.com" <finley.xiao@rock-chips.com>, Ulf Hansson <ulfh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, =?utf-8?Q?Alexis_Lothor=C3=A9?= <alexis.lothore@bootlin.com>, "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 1/2] pmdomain/rockchip: skip QoS operations for idle-only domains
-Message-ID: <G8-TLDaldDaTO-Pj_cGftoKbL9bUhh-e__rNgwAlmWy84F9ns8v3MogyunVsnY5_wiv1O-9SuMzX8dUjJbZM6fuvhrNhClKBcxgygxM0w9o=@protonmail.ch>
-Feedback-ID: 92171:user:proton
-X-Pm-Message-ID: be967720b4b01458d08ebd791b142424e77222b3
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=i86KabUg
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id F0DCD40E0279;
+	Tue,  8 Dec 2026 17:12:30 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id DWNM4t8HtY7V; Tue,  8 Dec 2026 17:12:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796749947; bh=nnYuS9kRXYa4p++gLVnkmVkGN5uNK+3zufwNrG4+vx8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=i86KabUgPiSBFTYzEqZ+sZVUjARrhG7RVRrPDvTOxEisxm9Nck5zsoEnrTK6dNgAy
+	 j0xB4Njk0GIhGaNI49Hn9jOEm7xv47S7Ol5woOPTm70ga/45L5IkbUwb/Wcvlf3JN8
+	 xHnDfqpP+ogUl0GwBPRYDt6JEZ7GAvvO4ZYWGaC9bDdBdLTHHZINeWgJG2V7VU58z3
+	 J8HIFQG6SXgXItWRo3nOoPzUqZrwMJaUqfZ2pRV3mXt822NgHVWeVazGnnFNiC+561
+	 Ilt8ltBZXe/FduYvqu3cQEKVy3exYDG/XTO1ZwmEwC0o4tCm5c9SKuTZixYrjupWV+
+	 mbxJeiqMpgLhAET/uVeQT9X52NTgCd8a333+TQp8x4f/LVsht6FAHkH3u8r3uRcjqJ
+	 jPCEw6U3IJ+fBawX64HOGJYEZzLLf40vkjhwUysdBD4bDzRKww3zk7efRBsvXbEiCT
+	 Z8n9/5uOcF/UoDv1fBL8WWsfiL1Q7LUNZJ3Gv/4h+G48/RlhSVak/p3InUAhhCBl5l
+	 zqwGaQtn66h0IAH2OZIIBXXHhUB7sDgrZb93WJ4v+YmT1woTaTR2YrsYKLnsDE0WQJ
+	 PJ8VP58h5Az1cc8ilDjcG8XAMt5SLseRBG8uDH60HskrBX9NXcvbCQE5rkzgh56tOx
+	 CNLoaIbM97x8jqzmQ/382C4s=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 2DD3640E0277;
+	Tue,  8 Dec 2026 17:12:17 +0000 (UTC)
+Date: Tue, 8 Dec 2026 09:12:14 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Zak Brighton Knight <zakbrightonknight@gmail.com>
+Cc: Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] x86/mce/amd: Don't poll unpopulated SMCA banks
+Message-ID: <20261208171104.GCaxg6KFLUHay4JvCf@fat_crate.local>
+References: <20261117003700.4155635-1-zakbrightonknight@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,52 +83,68 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+In-Reply-To: <20261117003700.4155635-1-zakbrightonknight@gmail.com>
 
-Hi Daniel, all,
+On Tue, Nov 17, 2026 at 12:37:00AM +0000, Zak Brighton Knight wrote:
+> By default, the MCE init code will attempt to set MCi_CTL for all MCA
+> banks on a CPU. This includes unused MCA banks which are read-as-zero
+> (RAZ) and writes-ignored (WI). The init code will check for this by
+> reading back the MCi_CTL register. If no bits are set, then the bank is
+> marked as "not initialized".
+> 
+> However, "not initialized" only affects the MCE sysfs interface and
+> later writes to MCi_CTL. The bank's "ctl" value is still set, and this
+> is checked in the MCE polling functions.
 
-On Tue, 28 Apr 2026 01:32:17 +0000, Daniel Bozeman wrote:
-> I can confirm the EPROBE_DEFER teardown crash is still
-> reproducible on your next-20260403-rk3528 branch (7.0-rc6)
-> with your conditional NO_STAY_ON fix applied. If you'd like
-> me to test a different approach or gather additional debug
-> output, just let me know.
+Except that this starts as a generic MCA issue where I would think that
+everyone needs a fix.
 
-Since v7.2-rc1, the mainline NanoPi Zero2 device tree enables the USB
-2.0 host with the GPIO4_B5 regulator as its PHY supply (ff660109f4,
-"arm64: dts: rockchip: Enable USB 2.0 ports on NanoPi Zero2"), the
-setup this series is for. v7.3.7 with the upstream DT dies at boot on
-my Zero2, also with clk_ignore_unused and pd_ignore_unused:
+> Normally this is benign, since an unused bank would return '0' for
+> MCi_STATUS. But in some cases, the MCi_STATUS register will have a value
+> with the "Valid" bit set. And this results in logging bogus errors.
+> They're determined to be bogus based on the combination of status bits
+> set. Also, they are logged from MCA banks that have an MCA_IPID value of
+> '0', i.e. reserved/unused.
+> 
+> Clear a bank's "ctl" value during SMCA init for unused banks. This will
+> save an unnecessary MSR read during normal operation, and it will avoid
+> logging bogus error values that may be present on some systems.
 
-  Internal error: synchronous external abort: 0000000096000010 [#1] SMP
-  Workqueue: pm genpd_power_off_work_fn
-  pc : regmap_mmio_read32le+0xc/0xa4
-   rockchip_pmu_set_idle_request+0xac/0x194
-   rockchip_pd_power+0x140/0x5ec
-   rockchip_pd_power_off+0x1c/0x64
-   _genpd_power_off+0x98/0x154
+But then it turns into an AMD-specific treatise due to the SMCA thing and MSRs
+which it defines, which is AMD only. And then I'm left confused - confusion
+which will be cleared only after looking at the actual diff...
 
-Alexis Lothor=C3=A9 (Cc'ed) reported the same fault on v7.3.5 in November:
-https://lore.kernel.org/linux-rockchip/DN1SU0VCVFX6.IMNIIA3I6N4E@bootlin.co=
-m/
+>  arch/x86/kernel/cpu/mce/amd.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/arch/x86/kernel/cpu/mce/amd.c b/arch/x86/kernel/cpu/mce/amd.c
+> index 1cc20b855b7e..9e6fe5798181 100644
+> --- a/arch/x86/kernel/cpu/mce/amd.c
+> +++ b/arch/x86/kernel/cpu/mce/amd.c
+> @@ -345,6 +345,10 @@ static void smca_configure(unsigned int bank, unsigned int cpu)
+>  	hwid_mcatype = HWID_MCATYPE(val.h & MCI_IPID_HWID,
+>  				    (val.h & MCI_IPID_MCATYPE) >> 16);
+>  
+> +	/* Skip init for unused banks */
+> +	if (!hwid_mcatype)
+> +		this_cpu_ptr(mce_banks_array)[bank].ctl = 0;
+> +
+>  	for (i = 0; i < ARRAY_SIZE(smca_hwid_mcatypes); i++) {
+>  		s_hwid = &smca_hwid_mcatypes[i];
+>  
 
-I carry the equivalent of your two patches, rebased on v7.3.7. Two
-Zero2 boards have booted reliably with them since, and a USB stick on
-the Type-A port is detected. On one board I also tried Jonas's
-conditional GENPD_FLAG_NO_STAY_ON instead of patch 1, still with
-patch 2: it reached userspace as well, in four boots. In both cases
-PD_GPU, skipped by patch 2, is never registered afterwards and the GPU
-driver fails to probe: harmless on this board, which has no display
-output, but maybe not on others.
+... and it clearly shows that it is an AMD-specific issue.
 
-I don't know which of patch 1 and Jonas's change is the better fix;
-that is for you to judge. I mostly wanted to say that a Zero2 with
-the mainline DT now needs one of them, and that both work here. If a
-new version comes, I'll gladly test it on both boards: after the last
-few weeks, they are used to it.
+So your commit message needs to be made AMD-specific.
 
-For both patches, as rebased on v7.3.7:
-Tested-by: Sylvain LE FLOCH <vantom@protonmail.ch>
+Some of the blurb which explains your observations on the machine would be
+good too.
 
-Thanks,
-Sylvain
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
