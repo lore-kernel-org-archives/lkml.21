@@ -1,103 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701950;
-	b=GGZ2J4n3Cbpr0KV42oCnSbX0Nad6qVL5FydgNqrSCLMgErHdEd9cJLJF2iU0jVYZDpLM
-	 TqSFdqzvD/RsNB10zSAJF7aNP6QEN16/9+RUAmARAGfhzwfH6xeRxT+0iedPA6fiLyODU
-	 PMkci7G34vbZXmX7gXy4SszKu0lp50BoSKg5waU7gYBKK58Rmbqr/7cec6v1FlL+LlIUs
-	 pE8CV/qV55yh6a2p6kJIv4jpvosDlvSke8jQIfVkmOrr3SJ0CPBXQtsW7kCUvrDJgGzOU
-	 X2myPgnNSgJlHnmBzhT7oZ/gOzdP5XDLsCUgUTsCt1sfp3E+5lDBG4SATOnOzP3FhKw==
+	t=1796701941;
+	b=QNDzKUPAp71gUo36PA3SjtW04/ffX93ITkSVraIkiN7cdxI5f0gnMg5vg/fcqB/87h9W
+	 Q03KODonhvB2jvL8JT9UgqrOy0l/vxmQaTheTnTaL4yvY89a7+bkJKAwJGIuQ2iWEOsh8
+	 ml/RzFMUC/H5vhkOVIjpHC/3MyURUhawLjDMbkp035zxfCY4rWYCnlJ+hYEPTy1cZrH8d
+	 k4nRqssRotgGgzCPWangOy2XQoGbXkRynucHxNL73YgvHhC13WvxzwMeHgwTQldQcIhVe
+	 d840wjdASwBy8PLdBmhb4NGJ66n4HPzk3/qW130QeuUif87jojFodtwzEHaBpBcyIkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
-	b=3WVB8n9O7xpwdiRjPH2TYfkcip6eYRxlP7wtc2qvhwa8xhDSD0HA1Sa5qq3qhl+JDBs1
-	 HVgKB8McKigXURiErrOLkCXpRRy04hM0SdmAf6JPIkU6EXiQHAj9n8feW8wK4I1jnQ2V3
-	 dWpfOv02vp0aQSu9r4++XwbA5Bg4TJnMG1Dh398HcNh5f00ELkO51PTKMgyOAnXsDDVQs
-	 rX+htrIhOOTcJqK9TMrUh08Jz6v9AcVjNtQuVUZqeqLRpX/LEcMNibLAUzIzCEwlj3/xE
-	 0obbAwTPCA2cof2IDTTA6mD7rAa2Pk4OXvSy81dDYn4Uv922GPT7ctsKLifARoOy1WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701941;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=9WMOeywPYheXx0a6iujOpch+glBKLvlVta4YlDChx2c=;
+	b=dbGNBTz90TISZNwcOCBeMvTySvLax4u7k8yblgW8dPyVVHuEyRSxuCJywIsYR6ZFLuUT
+	 +31l7z6uJaGLzmRLQOEUhq74WmdMc0WCUAM1CKGaJfUyPrq4qqzJ2yWJjh8l5bldR/Lez
+	 P7VNgKqzR3v+lgnhK/ieSWxaRhNin8c2BuZcSb0jlAVhPrInmAPNI0bRCsuVP3TW6TJD9
+	 NJUTRw+4OciHxMqH2VJkyLMSsEKOBMIWxnNmlRg0tOiPfMtbpQMA7E3h7pMeQcdsYc77L
+	 rDlVJDID302S30dcIshI/lGZYqOPwa7HFa9qIsQmU7mDVeHIxN3DV/yAKNcCfwMA08A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INWKmNnb;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QPP9gQ7T;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9129E606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9129E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE4F606A6AA;
+	Tue,  8 Dec 2026 03:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE4F606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INWKmNnb
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f041f88577so1991205ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:52:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701950; x=1797306750; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
-        b=INWKmNnbOw9zlAnk+bVbU72vcTUBSfQa4wLHtF7va3HdwFrwx0LKCerv9EEAgn37f/
-         6SBmABy9hPBLL49WA0J2/90M92LL6rbhG+UiUyCwnf73WQMydyKb36Q3qXB1SalgFv2y
-         VUbqhHlB+y7PL5vg9SNV2O+SeEirhXx+TkMiJ4cdDL6WCbpWtTsfkG5CB8cdxLiSKGEy
-         FFelr5J+ZEyA+JbQqh4eVJ7jtbIYxDY3Gki2g9/+aO34bmI1eJSQXULwM5MxmPlUkJPO
-         +x7gUP9rIOOuMJ6RqKDiTpCbbHXE24h6nR0FN1WwTUSgYvFWdlZ6uEPZ72PT4f/PCcc9
-         y1Bw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701950; x=1797306750;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
-        b=UEN+BKUNcTo70/rMqQ2VYfyqFMENkUWMJp2F4oe/7LA7XfnDrVESKe/riRgIo3WWX8
-         LQRJ3CdudxJVc1CC/gzUqMxKaKdEHM1u+h6xwXYXoCweu5RRw5YlM5JRdsbVv2QuSnem
-         JToIKODnDCSKSKu3k8FcsBPwZmCWud8zBkWRmrAzYR6ucZGsoUi9xjEPPFzxv9jiOFfg
-         ZoUFuJn6bgFxrj3eQMVYWfTZrYSoelx7M9dk0SJ32dj6zax3MauK30ypWazgDhpo9i+a
-         GOeIHvRLv9FWywqS9uOkA0YXnDefqfRuki+RjaWxc+HpqqX/+jJNGxTaAwiih48tD7xf
-         sEag==
-X-Forwarded-Encrypted: i=1; AL+hErF/ztAIPqwvzNnUSGxeMgGbHv0gp97ZnL7QNlM7USojG1k3RvhCfCg+ZAuBnJEGC2DZZpwukoZtTPskcx0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHJAENr3VqtDQHO5jhhgqA+VOd/64SJpJLBIqlY4QyCgA3oxkc
-	sWO63Y8T6uiM3L8dIy0C+KRBiI90dDxiQfw6cmcNOXbGxtHe5fHmjnXC
-X-Gm-Gg: AZFdTZdsSwQeFPYFgZxV+/8tyb2ZFFMpPFRaqITQ5HIvEVlWRqJayWkKvMikLBfAcXF
-	BThCZ4f/1N98hueaDwmkzbFCMZ5sX/ApkA0KUc2fDNBSwI8BLT0teTkDSAnekAvcwGXe3LgjeLI
-	4pXZ1qlzu666FxQ76cZMDoz/Ij9cmmXSaliidoJOGA6T/JmT1wFcclQqJL94OiEppqVlkK+If/Z
-	WDtgb2fzP7MuQj5HM4hELMHm93jheUUDN64sv/u8z1X70j6YBgXCBLDZxlkQ8A/dNTVj2YJ5neo
-	4MMURe19q6yFqPyEFQ6iCtbv7G4vOdQawye3UB+0y2uSrvyvgA9CopX56Td2QtKt+QtlDejpmEr
-	ZNF4kPRjaGqX56WluypraNWjY2eFx+yQf8Zck4EBBfXmCifJoS3RWs3AvTAMPCOTxUD4A179gh8
-	2morHKK+dDhDShzigK4YYhJBEJ2zW7YDJ0966MVCMF3WkgCFMI6FfJsf24RrPa2I+fVO0xf14xu
-	kmfdp614wfzPh3NBJjog7UQuPnJAVUv/Qi1cjEiOXJSwjOspGL4E6EYErPieTe65M5HVlg7PX2r
-	SEM0SiK2+SlW6TseENqffPsgWJn1WGk8YjZDKppmQqowlwJsVZAEBSpAisPCVuty77oWt60=
-X-Received: by 2002:a17:902:e80d:b0:2f1:639d:99d1 with SMTP id d9443c01a7336-2f1ba22a2f2mr127322195ad.57.1796701949885;
-        Mon, 07 Dec 2026 19:52:29 -0800 (PST)
-Received: from lipengfei28-ThinkStation-P368.mioffice.cn ([2408:8607:1b00:8:9507:148b:5e4e:9e0c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.52.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:52:29 -0800 (PST)
-From: Li Pengfei <ljdlns1987@gmail.com>
-X-Google-Original-From: Li Pengfei <lipengfei28@xiaomi.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	mark.rutland@arm.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	zhangbo56@xiaomi.com,
-	Pengfei Li <lipengfei28@xiaomi.com>
-Subject: [PATCH v9 5/5] selftests/ftrace: Add a stackmap basic functionality test
-Date: Tue,  8 Dec 2026 11:51:13 +0800
-Message-Id: <20261208035113.853398-6-lipengfei28@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208035113.853398-1-lipengfei28@xiaomi.com>
-References: <20261208035113.853398-1-lipengfei28@xiaomi.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QPP9gQ7T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9W
+	MOeywPYheXx0a6iujOpch+glBKLvlVta4YlDChx2c=; b=QPP9gQ7TA5lrMnXBWr
+	x7Jq35T/20JxpSl77UA0CjdPSFA42RKbZDhm/3xxWGcRItL8V5Ttu+G6CYGQJdo/
+	eWiJJT5Nmq4IH2OBY/54aI7dnEbrr/ewf5wFxkYbefPz4wxL5kzbyVLn+d4biBP+
+	CVOA+PGWjPiBbsxI7P7WrcQms=
+Received: from SYPC (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgB3Q3XVfhdrw85VKg--.31753S4;
+	Tue, 08 Dec 2026 11:51:51 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: linux-pci@vger.kernel.org
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	x86@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 13/13] PCI: Serialize ECAM registration with BAR resize
+Date: Tue,  8 Dec 2026 11:51:28 +0800
+Message-ID: <20261208035128.2801816-3-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208035128.2801816-1-hsyysy@163.com>
+References: <20261208035054.2801415-1-hsyysy@163.com>
+ <20261208035128.2801816-1-hsyysy@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,248 +71,101 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgB3Q3XVfhdrw85VKg--.31753S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXrWxXrW8Ar4kJF4DCr13XFb_yoW5ur1fpF
+	ZxZw1UKr18Wwn0qrsIvF48ur4fu3Z2gFy5GrWxKwnxZFnFyas2qr1Yya4j9F13XrWDArWa
+	qr4q93yDWF1DJaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U_PEhUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Rh2qmsXftjVpAAA3C
 
-From: Pengfei Li <lipengfei28@xiaomi.com>
+BAR resize temporarily releases the resources that share a bridge window
+and restores them if the operation fails.  If an ECAM region is
+registered during that window, restoring a BAR that now overlaps ECAM is
+rejected, and the driver may re-enable memory decoding to the stale
+hardware BAR address.
 
-Check that stacks are deduplicated, that a reset succeeds while tracing
-runs and clears the map but not the ring buffer, that the statistics
-match the map, and that free waits for open readers and the next map
-continues the generation.
+Add pci_resize_lock and hold it across the whole resize/rollback
+transaction.  pci_mmconfig_insert() and pci_mmconfig_delete() take the
+same lock before pci_mmcfg_lock, so ECAM cannot appear or disappear while
+a resize is in progress.
 
-Assisted-by: LLM
-Signed-off-by: Pengfei Li <lipengfei28@xiaomi.com>
+This covers every caller of the public pci_resize_resource() (sysfs, xe,
+i915 and amdgpu), not just the sysfs path.
+
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- .../ftrace/test.d/ftrace/stackmap-basic.tc    | 221 ++++++++++++++++++
- 1 file changed, 221 insertions(+)
- create mode 100644 tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
+ arch/x86/pci/mmconfig-shared.c | 4 ++++
+ drivers/pci/pci.c              | 7 +++++++
+ drivers/pci/rebar.c            | 2 ++
+ include/linux/pci.h            | 2 ++
+ 4 files changed, 15 insertions(+)
 
-diff --git a/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc b/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
-new file mode 100644
-index 000000000000..6ec7824e5022
---- /dev/null
-+++ b/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
-@@ -0,0 +1,221 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# description: ftrace - stackmap basic functionality
-+# requires: stack_map stack_map_stat options/stackmap options/stacktrace events/sched/sched_switch/enable
+diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
+index e1ed41fb0..123bc314e 100644
+--- a/arch/x86/pci/mmconfig-shared.c
++++ b/arch/x86/pci/mmconfig-shared.c
+@@ -1179,6 +1179,8 @@ int pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
+ 	struct resource *tmp = NULL;
+ 	struct pci_mmcfg_region *cfg;
+ 
++	guard(mutex)(&pci_resize_lock);
 +
-+# Check deduplication, that reset clears the map but not the ring buffer,
-+# that the statistics match the map, and the free and generation rules.
+ 	dev_dbg(dev, "%s(%04x [bus %02x-%02x])\n", __func__, seg, start, end);
+ 
+ 	if (!(pci_probe & PCI_PROBE_MMCONF) || pci_mmcfg_arch_init_failed)
+@@ -1259,6 +1261,8 @@ int pci_mmconfig_delete(u16 seg, u8 start, u8 end)
+ {
+ 	struct pci_mmcfg_region *cfg;
+ 
++	guard(mutex)(&pci_resize_lock);
 +
-+fail() {
-+    echo "FAIL: $1"
-+    exit_fail
-+}
+ 	mutex_lock(&pci_mmcfg_lock);
+ 	list_for_each_entry_rcu(cfg, &pci_mmcfg_list, list,
+ 				pci_mmcfg_lock_held())
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 0a40d4a71..4cf7f9b8e 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -39,6 +39,13 @@
+ 
+ DEFINE_MUTEX(pci_slot_mutex);
+ 
++/*
++ * Serialize BAR resize/rollback transactions with ECAM registration and
++ * removal.  ECAM can make the old BAR address invalid while it is
++ * temporarily released for a resize.
++ */
++DEFINE_MUTEX(pci_resize_lock);
 +
-+records() { awk '/^stack_id / { n++ } END { print n + 0 }' stack_map; }
-+hits() { awk '/^stack_id / { s += $6 } END { print s + 0 }' stack_map; }
-+max_ref() { awk '/^stack_id / { if ($6 > m) m = $6 } END { print m + 0 }' stack_map; }
-+first_gen() { awk '/^stack_id / { print $4; exit }' stack_map; }
-+stat_val() { awk -v k="$1:" '$1 == k { print $2 }' stack_map_stat; }
+ const char *pci_power_names[] = {
+ 	"error", "D0", "D1", "D2", "D3hot", "D3cold", "unknown",
+ };
+diff --git a/drivers/pci/rebar.c b/drivers/pci/rebar.c
+index 5bbdc9470..994d01778 100644
+--- a/drivers/pci/rebar.c
++++ b/drivers/pci/rebar.c
+@@ -300,6 +300,8 @@ int pci_resize_resource(struct pci_dev *dev, int resno, int size,
+ {
+ 	struct pci_host_bridge *host;
+ 
++	guard(mutex)(&pci_resize_lock);
 +
-+wait_for_worker_stopped() {
-+    tries=0
-+    while [ "$tries" -lt 100 ]; do
-+        state=
-+        if state=$(awk '/^State:/ { print $2 }' "/proc/$worker/status" \
-+                2>/dev/null); then
-+            case "$state" in
-+            T|t)
-+                return 0
-+                ;;
-+            esac
-+        else
-+            return 1
-+        fi
-+        sleep 0.01
-+        tries=$((tries + 1))
-+    done
-+    return 1
-+}
+ 	/* Check if we must preserve the firmware's resource assignment */
+ 	host = pci_find_host_bridge(dev->bus);
+ 	if (host->preserve_config)
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 5a31bbb54..718c7bfbb 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1530,6 +1530,8 @@ int __must_check pci_assign_resource(struct pci_dev *dev, int i);
+ int pci_release_resource(struct pci_dev *dev, int resno);
+ 
+ /* Resizable BAR related routines */
++extern struct mutex pci_resize_lock;
 +
-+worker=
-+free_pid=
-+
-+cleanup() {
-+    exec 3<&- 2>/dev/null || :
-+    [ -z "$free_pid" ] || wait "$free_pid" 2>/dev/null || :
-+    disable_tracing 2>/dev/null || :
-+    if [ -n "$worker" ]; then
-+        kill -CONT "$worker" 2>/dev/null || :
-+        kill "$worker" 2>/dev/null || :
-+        wait "$worker" 2>/dev/null || :
-+    fi
-+    echo 0 > events/sched/sched_switch/filter 2>/dev/null || :
-+    echo 0 > events/sched/sched_switch/enable 2>/dev/null || :
-+    echo 0 > options/stackmap 2>/dev/null || :
-+    echo 0 > options/stacktrace 2>/dev/null || :
-+    echo free > stack_map 2>/dev/null || :
-+}
-+trap cleanup EXIT
-+
-+disable_tracing
-+clear_trace
-+echo 0 > stack_map || fail "initial stackmap reset failed"
-+
-+echo 1 > options/stackmap
-+echo 1 > options/stacktrace
-+echo 1 > events/sched/sched_switch/enable
-+
-+# A sleeping loop: a busy loop on an idle CPU is rarely switched out.
-+(while :; do sleep 0.01; done) &
-+worker=$!
-+echo "prev_pid == $worker || next_pid == $worker" > \
-+    events/sched/sched_switch/filter || fail "could not filter sched_switch workload"
-+
-+enable_tracing
-+sleep 1
-+
-+# While the writer runs, reset only has to succeed. With it stopped and
-+# tracing off, reset must leave the map empty.
-+i=0
-+while [ "$i" -lt 5 ]; do
-+    tries=0
-+    pre_hits=0
-+    while [ "$tries" -lt 1000 ]; do
-+        pre_hits=$(hits)
-+        [ "$pre_hits" -ge 8 ] && break
-+        sleep 0.01
-+        tries=$((tries + 1))
-+    done
-+    [ "$pre_hits" -ge 8 ] ||
-+        fail "active writer did not reach 8 hits before reset (got $pre_hits)"
-+
-+    echo 0 > stack_map || fail "stackmap reset failed with active writer"
-+
-+    kill -STOP "$worker" || fail "could not stop reset workload"
-+    wait_for_worker_stopped ||
-+        fail "reset workload did not enter the stopped state"
-+    disable_tracing
-+
-+    echo 0 > stack_map || fail "stopped-writer verification reset failed"
-+    n=$(records)
-+    [ "$n" -eq 0 ] || fail "stopped-writer reset left $n records"
-+    n=$(stat_val entries)
-+    [ "$n" -eq 0 ] || fail "stopped-writer reset left stat entries $n"
-+    # Reset leaves old cookies in the buffer; drop them.
-+    clear_trace
-+
-+    kill -CONT "$worker" || fail "could not resume reset workload"
-+    enable_tracing
-+    i=$((i + 1))
-+done
-+
-+# Wait until some record is hit twice, i.e. reused.
-+i=0
-+while [ "$i" -lt 100 ]; do
-+    [ "$(max_ref)" -ge 2 ] && break
-+    sleep 0.1
-+    i=$((i + 1))
-+done
-+
-+kill -STOP "$worker" || fail "could not stop final reset workload"
-+wait_for_worker_stopped ||
-+    fail "final reset workload did not enter the stopped state"
-+disable_tracing
-+
-+entries=$(records)
-+[ "$entries" -gt 0 ] || fail "stackmap did not refill after active-writer reset"
-+ref=$(max_ref)
-+[ "$ref" -ge 2 ] || fail "no record reused after reset ($entries records, max ref $ref)"
-+
-+# Nothing records now, so every stored stack and every hit is counted.
-+n=$(stat_val entries)
-+[ "$n" -eq "$entries" ] || fail "stat entries $n, stack_map has $entries records"
-+n=$(stat_val successes)
-+[ "$n" -eq "$(hits)" ] || fail "stat successes $n, stack_map has $(hits) hits"
-+n=$(stat_val generation)
-+[ "$n" -eq "$(first_gen)" ] || fail "stat generation $n, stack_map has $(first_gen)"
-+
-+kill -CONT "$worker" 2>/dev/null || :
-+kill "$worker" 2>/dev/null || :
-+wait "$worker" 2>/dev/null || :
-+worker=
-+# Without the filter, this shell's own sleeps produce the switches below.
-+echo 0 > events/sched/sched_switch/filter
-+
-+# Stop the event before inspecting the fixed buffer and map contents.
-+echo 0 > events/sched/sched_switch/enable
-+trace_pairs=$(sed -n \
-+    's/.*<stack_id \([0-9][0-9]*\) gen \([0-9][0-9]*\)>.*/\1:\2/p' \
-+    trace | sort -u)
-+[ -n "$trace_pairs" ] ||
-+    fail "trace has no <stack_id N gen G> events after active-writer reset"
-+
-+# Every cookie left in the trace must match a current stack_map record.
-+for pair in $trace_pairs; do
-+    id=${pair%%:*}
-+    gen=${pair##*:}
-+    grep -q "^stack_id $id gen $gen " stack_map ||
-+        fail "trace cookie id $id gen $gen has no current stack_map record"
-+done
-+
-+# Reset clears the map only; the cookies in the ring buffer stay.
-+gen=$(first_gen)
-+before_records=$(grep "<stack_id" trace || true)
-+echo 0 > stack_map || fail "stopped reset failed"
-+[ "$(records)" -eq 0 ] || fail "reset did not clear the map"
-+after_records=$(grep "<stack_id" trace || true)
-+[ "$after_records" = "$before_records" ] || fail "reset changed the trace buffer records"
-+gen=$((gen + 1))
-+
-+# Trace until the map holds a record, for up to 10 s.
-+refill() {
-+    echo 1 > events/sched/sched_switch/enable
-+    enable_tracing
-+    i=0
-+    while [ "$(records)" -eq 0 ] && [ "$i" -lt 100 ]; do
-+        sleep 0.1
-+        i=$((i + 1))
-+    done
-+    disable_tracing
-+    echo 0 > events/sched/sched_switch/enable
-+}
-+
-+# free is refused while the option is enabled.
-+if echo free > stack_map 2>/dev/null; then
-+    fail "free accepted while options/stackmap is enabled"
-+fi
-+
-+# Disabling keeps the map, so the trace can still be resolved.
-+refill
-+echo 0 > options/stackmap
-+[ "$(records)" -gt 0 ] || fail "map released by disabling the option"
-+[ "$(first_gen)" -eq "$gen" ] || fail "generation is $(first_gen) after reset (expected $gen)"
-+
-+# free waits for a reader that opened the map, which still reads it.
-+exec 3< stack_map
-+(exec 3<&-; echo free > stack_map) &
-+free_pid=$!
-+# The waiting writer sleeps killable (D); an exited one is a zombie (Z).
-+i=0
-+st=
-+while [ "$i" -lt 100 ]; do
-+    st=$(awk '/^State:/ { print $2 }' "/proc/$free_pid/status" 2>/dev/null)
-+    [ "$st" = D ] && break
-+    sleep 0.1
-+    i=$((i + 1))
-+done
-+[ "$st" = D ] || fail "free is not blocked on the open reader (state '$st')"
-+[ "$(records)" -eq 0 ] || fail "a new reader still sees the map during free"
-+grep -q '^stack_id ' <&3 || fail "the open reader lost the map"
-+exec 3<&-
-+wait "$free_pid" || fail "free failed after the reader closed"
-+free_pid=
-+[ "$(records)" -eq 0 ] || fail "stack_map still has records after free"
-+[ -z "$(cat stack_map_stat)" ] || fail "stack_map_stat not empty after free"
-+
-+# Re-enabling allocates a map that continues the generation.
-+echo 1 > options/stackmap
-+refill
-+[ "$(records)" -gt 0 ] || fail "new map has no records"
-+[ "$(first_gen)" -eq $((gen + 1)) ] ||
-+    fail "generation after free is $(first_gen) (expected $((gen + 1)))"
+ int pci_rebar_bytes_to_size(u64 bytes);
+ resource_size_t pci_rebar_size_to_bytes(int size);
+ u64 pci_rebar_get_possible_sizes(struct pci_dev *pdev, int bar);
 -- 
-2.34.1
+2.56.1
 
