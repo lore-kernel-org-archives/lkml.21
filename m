@@ -1,107 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722407;
-	b=V19KPt7ajdadcxvs0cjLnftYiXOBK201lGuzZ7kyf4SISPJ23OD6J7hk7bk2nRVKIvhe
-	 uXb5TE61XR61l5uWOVnDyK0irSmAuCxNxpUrjoYKM7tJuUkhoODGmusyX0BLwkIBiJV9/
-	 6tFCjhtwNKoG0D8YMrNrrWXGNQaNAIC1yeW/kPr0wFMxiLJ93co7YmgNmCUAKIT1xXEC7
-	 urVzcXjO5wweSif/WGohRQA3bfzcG0snWATrNENycYaoHXwYQ1If7382shvYejsDgVRiQ
-	 wtcI0/t0yyjbQ9VF8lzwPRWpP9JGN7BygC0fJQo/p59IWPE0S4peIBCv60nGbn3FIgA==
+	t=1796722430;
+	b=yfB7vt0fvukp9py6rL6uyNHhch306vUv2oTQWeXHgaBN0fJCQoc/2lP0OG17aWt84ZlF
+	 OxHgxKGuyFvSVckQbJKfL2fiyOXZAZJr3kTLzdWteUiLHu3pOKgKH+GmQ9UqvlriSy3NH
+	 a9NReZrbznSr8OwoBT/2GO3Z8QX4d93NcFwjhsZKXD5itECNREmucsiK1u2EsbE94pOiP
+	 Ta/ZPKrudqL7Q342fJm0pqiPjE7cM2uGg61g7lx4h7d7XVxMr+kPQqlMkEr9l3QknMsXQ
+	 H64kHm4NrGCq+aMSBVEA3sb39eH13FIiGT4Lu4tjTfotd+KMEdpLXM0ZFKMMUGa0tAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722407;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:References:Content-Language:Cc:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YgfPbu/xZJqjKZ/hXnFqcq3HLTCGlwBEWIi7yg6vBeM=;
-	b=A40HAGDbauOoZfnJip3/0F/gag7BRvOG/j8S5GokgMB0asUmKEWTuRiqSX18hIJz5tqM
-	 Xo0zsIUCYICBz0f5YUZoHcCjDKypEgbXawnTQIoD5f1OHq0OdH32lRq9E5wKG6FuFx3JL
-	 ixtFAhP4qxOYd8jFjusnGII15L0uzBATI4vBhLJZ2g2OoPjTHOO1hW/NispXbDAGl7qPj
-	 kHXz0d3hlmlya69Nt7VxldCGuhA5q4sI3bLVAqf61numsZkVWjwEBKue57Pj9laYzGvqo
-	 ytQYl5D2FPdC1frGhK1+20GKb1391xBBJ+t7d5lR4l0GCx+otIk0uBkJ+UD9XpwpH8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722430;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=OfQpCrgO6tPqMkIUIfp139fEgY1e32QwCP3871chfw8=;
+	b=qXuOe6EgN27WPWS/M2WlmHEpMCuEuqnEwBQQ/hKc5O5JZU2fitys1XCma0r/OnjSld1U
+	 G/ablUWCA171MU6nozvIlQQwxeRjC0xuAsmxN+J0nFpX7ismp5xhGx21xPG1kfBU9Ic3S
+	 5cQOVYkZGWHwJK4dVeFKVblC5P15gVNxFqW7jH1Hn6grPUgUH6lVhtJ5hKJrA4t9UxDH8
+	 Q90OA7LyhL7whugYCSL8LdyxTIY/1IVzzfkFvugTbpDOHLWHejXGqIWrSglXaHcAZKTR8
+	 +loVIisVh+l5GqDC/2sNRx1o3Zn7LwQbTuu/AqjQhFUMb6uGXMeV+qMYl6hZTxPMGSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Y/Ju0wMu";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rAAC8IMt;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B14qrmIP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A18606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:33:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4A18606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F81606A31D;
+	Tue,  8 Dec 2026 09:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y/Ju0wMu;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rAAC8IMt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796722405;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YgfPbu/xZJqjKZ/hXnFqcq3HLTCGlwBEWIi7yg6vBeM=;
-	b=Y/Ju0wMuPX/Iz7Xw6fkKnGeZ3EnhnzGUdgBdjLZz/jfpE/TL6FsZRK+kWwhN3vCGhw17Rl
-	Jed4ujo12h0twYSGWcJls7LpzECGxiL/v/UZcRPr6pv21kxLyW7FY9PVd3ZgCWa3dgQbXs
-	SXc0jwcCKShvWtViSiOUBB6k1uHGIVo=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-55-OCUWmdeIPmqtCDxhsgJ8ow-1; Tue, 8 Dec 2026 09:33:24 +0000
-X-MC-Unique: OCUWmdeIPmqtCDxhsgJ8ow-1
-X-Mimecast-MFC-AGG-ID: OCUWmdeIPmqtCDxhsgJ8ow_1796722403
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4903fc8537aso2810585f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:33:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796722403; x=1797327203; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:cc
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YgfPbu/xZJqjKZ/hXnFqcq3HLTCGlwBEWIi7yg6vBeM=;
-        b=rAAC8IMt9keAWZixfa1Pn3ewVSTnWKPr5ZbxoIJOOm81w7cUs3Vcn54qHD5caNnJ8g
-         qv8ThAnM6TmdqLQ17GlcJelOl38X/gV8tCGxVd5l/QCx1C1UcEt4CAgDZb5c4mp3QfK1
-         ZQj4U3W078r1yG8OZBEEbzjFpel+yvWopaLL180EJgciBIWPyLhiLFdlxQBClEx7JrW6
-         V38s6hKENOSC1I55zR9YCmEwkE/TbultH4jZYMYFCbkIDRzn88UQ7OgDzaBhLzOdlSAC
-         b171ASUQBZ8b1krKly1Q6//7IwbDKF5mkmcaJLvKehK6qdEO9WqT/mNI0UUebUFj112c
-         j2EA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796722403; x=1797327203;
-        h=content-transfer-encoding:content-type:in-reply-to:from:cc
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YgfPbu/xZJqjKZ/hXnFqcq3HLTCGlwBEWIi7yg6vBeM=;
-        b=bgMzzgyP5Z8L42EuQMq1CNyTF4iIsn5CxwwdE/JB5EXQVaFmZpKdabwLaCLlqdODXg
-         4KEUQ8TDbcPQs048MmkocfWyJZaMC795SCdn9YBVVlfgj8T6tvkhHPHfA6V4bshG4ce3
-         MVvwrYPx04VfJYJF8oYUBEnv42ycAmO4nDiPvBRHqV3aywWIXcuDzDbjlPv9h7r2qwI7
-         xvtBDsf6wQhzFMomnBS+BCRHWn8ajRd62xRW6v3wNytmYO1gVdbMlDDON/dudLIyw7ie
-         u1oEopU/Sbn/h5xz3d9JnOxdVzjqteAiu5Kuyh/ejpsOvQnZ+/Dca1SEzDuTvdoHgq0O
-         Gt1w==
-X-Forwarded-Encrypted: i=1; AL+hErERNe5YoT77hEJP66Ujvw1zNPS6bci8zFqGSfJeiUfHSpsuU0ajccFyfJVarIPUfQOdZ1pgcrnWtF/ADAY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEISGAl1gWiz9KPcBogzhHn1PiToOxJXhnXSuiBHP91U7HmKY3h
-	OOwQh3kcnmV9rfuQejyP/tKaD07NU1Sl9Bmo1w304123gb5OKczv/yR6OEXUUzBKO+62t+y+Bxh
-	P/5cITKt2k9uTUw83QOVixxD7DmB6RI+4iXUYvf130gSUaqEM57KMI4a7OVvbtwmhMg==
-X-Gm-Gg: AZFdTZfVAjQZyC1VLSxv7g8+7MkufL9Aa88ZD06dfhBdT9pvi2+AnHZqpcCVNOFPx5F
-	uH2c4ZkSdpGxZJGgiXTxcvgAnjwFxoL9+l6Zx2FOzfh5rdr1xxXMQ/p1DmsrG2noco+h8e26olW
-	RoG5wx4EQPRuE2ScSv8TfYYvQpoOwN3Rj2kCsfHwOPZ8lSSQwRPKjkGRAwsRVR581kiqE2DUjY8
-	97kQcyjCzH1bkEDVulsJ4uItptDA2ZNc3DCIIAi4K+KGfy1w9nRYv3j2oGzFCMmVfc6F8wiEga8
-	8I7cgVjpnaNlHWFxyIalG0SEtSwq9K13YaP/M+jFk0aMI7cjzZ514N82txpcZu4lpYYTM1w9rFI
-	FvWGxi4Fl96c63FIczRSYfenq7H7H+pnPhtwPCIhF2Rnv8IDOCIMJJWYWwBfYKo7BLjGhxn+Zon
-	oUZY2PEhhC+laz3u+Fr+FIFZT3TDkgAbxLUgF1ceXT3PE=
-X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr25741697f8f.9.1796722402951;
-        Tue, 08 Dec 2026 01:33:22 -0800 (PST)
-X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr25741665f8f.9.1796722402576;
-        Tue, 08 Dec 2026 01:33:22 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm28740944f8f.23.2026.12.08.01.33.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 01:33:21 -0800 (PST)
-Message-ID: <0a590691-3437-475d-99aa-205705f81370@redhat.com>
-Date: Tue, 8 Dec 2026 10:33:20 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B14qrmIP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69681F00936;
+	Tue,  8 Dec 2026 09:33:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796722430;
+	bh=OfQpCrgO6tPqMkIUIfp139fEgY1e32QwCP3871chfw8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=B14qrmIPGhYg1jxL2FIq+z/sIPb8zvwFdZ+mxGIS4tGjCBshknfdwtU+uSVbMGHII
+	 03srFODB1RaT4aifFW6A4q8btPMbA/Nl0EZeDGDHQZpGaS9ON7Vm4HaigcPkoTkb/0
+	 cvJ2kT9bivl6VIW+WPDLDi3Mwqmgnchu8YN/duj6CeHPDk8J59ADUWxJFBpncz4wnt
+	 +qngkXC7Yk9jQF8cmlIaR7eeU1KKhwOVTU377+GTBUJBZT8puuErXLV9mDmIhVxHkN
+	 QNF3b9Q1xH9YdQAi4b6pp0yRTiCMfI1PqGQoJ1niI/VlDgvvfoqu8YvUFcGVVcf9kW
+	 qCF4deLfxbVEA==
+Message-ID: <0eb20b2d-c0c2-49cb-aa69-999a44a82d4c@kernel.org>
+Date: Tue, 8 Dec 2026 10:33:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,57 +52,87 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v7 0/4] bnxt_en: Make RING FREE more robust
-To: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
- selvin.xavier@broadcom.com
-References: <20261202185628.847699-1-joe@dama.to>
- <axImmkblZClXc2pc@devvm20253.cco0.facebook.com>
-Content-Language: en-US
-Cc: netdev@vger.kernel.org, Joe Damato <joe@dama.to>, kuba@kernel.org,
- kalesh-anakkur.purayil@broadcom.com, edumazet@google.com,
- andrew+netdev@lunn.ch, horms@kernel.org, linux-kernel@vger.kernel.org,
- davem@davemloft.net
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <axImmkblZClXc2pc@devvm20253.cco0.facebook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH] regulator: qcom_spmi: Initialise OCP work before
+ requesting its IRQ
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261208003712.568282-1-ericyunlinchiang@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261208003712.568282-1-ericyunlinchiang@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/4/26 03:34, Joe Damato wrote:
-> On Wed, Dec 02, 2026 at 10:56:21AM -0800, Joe Damato wrote:
->> Greetings:
->>
->> On two production systems, I saw the following dmesg pattern:
->>
->>    NETDEV WATCHDOG: transmit queue 0 timed out 6073 ms
->>    Resp cmpl intr err msg: 0x51                  x20
->>    hwrm_ring_free type 1 failed                  x12
->>    hwrm_ring_free type 2 failed                  x8
->>    AMD-Vi: IO_PAGE_FAULT  x3
->>
->> Since v6, I searched our fleet logs and found the same pattern, a TX
->> timeout followed by RING_FREE failures, on two more hosts.
-> 
-> Aright, I think I replied to everything Sashiko had to say. IMHO it
-> suggested some changes that are good for followups in net-next.
-> 
-> I suppose Broadcom can decide how to proceed here after reviewing Sashiko's
-> complaints?
-> 
-> Making the free path more robust turned out to be much trickier than I
-> originally thought it would be.
-> 
-> I think if this series is not acceptable, I will probably abandon this work
-> and move on to other things, so I don't expect to spin a v8 on this one.
-> 
-> I totally understand if this is not acceptable as-is or has bigger picture
-> issues (e.g. do we really wanna disable DMA if the FW misbehaves and make the
-> device unusable unless it is rebound ?).
-> 
-> In that case though I'll prob move on to other stuff and keep my fingers
-> crossed that the FW can be improved instead. Either way lmk.
+Hi,
 
-@Pavan, @Michael: can you please TAL here?
+On 8-Dec-26 01:37, Eric Yun Lin Chiang wrote:
+> The OCP interrupt handler queues ocp_work, but the IRQ is requested
+> before the work is initialised. An interrupt in between queues an
+> uninitialised work. On detach it is the other way round: devres
+> releases in reverse order, so the work is cancelled while the IRQ is
+> still live, and a late interrupt can queue the work again to run after
+> vreg has been freed.
+> 
+> Initialise the work before requesting the IRQ.
+> 
+> Fixes: e92a4047419c ("regulator: Add QCOM SPMI regulator driver")
+> Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+> ---
+> Found while proposing a devm-helpers change; Hans de Goede pointed out
+> that setting up the source before the work is a driver bug and asked
+> for the drivers to be fixed [1].
 
-FYI my take is this could be net-next material.
+Thanks, patch looks good to me:
 
-/P
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+
+Regards,
+
+Hans
+
+
+
+> 
+> Tested: built with allmodconfig W=1 for x86_64 and ARM, no new
+> warnings. Not tested on hardware; I do not have a board with this PMIC.
+> 
+> [1] https://lore.kernel.org/r/7c433036-fb74-4428-974d-fe8ae3e7de8e@kernel.org
+> 
+> This change was prepared with the help of an AI coding assistant
+> (Claude); I reviewed it and stand behind it.
+> 
+>  drivers/regulator/qcom_spmi-regulator.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/regulator/qcom_spmi-regulator.c b/drivers/regulator/qcom_spmi-regulator.c
+> index 5624a93f0..1bc40f3f2 100644
+> --- a/drivers/regulator/qcom_spmi-regulator.c
+> +++ b/drivers/regulator/qcom_spmi-regulator.c
+> @@ -2006,6 +2006,11 @@ static int spmi_regulator_of_parse(struct device_node *node,
+>  		vreg->ocp_irq = 0;
+>  
+>  	if (vreg->ocp_irq) {
+> +		ret = devm_delayed_work_autocancel(dev, &vreg->ocp_work,
+> +						   spmi_regulator_vs_ocp_work);
+> +		if (ret)
+> +			return ret;
+> +
+>  		ret = devm_request_irq(dev, vreg->ocp_irq,
+>  			spmi_regulator_vs_ocp_isr, IRQF_TRIGGER_RISING, "ocp",
+>  			vreg);
+> @@ -2014,11 +2019,6 @@ static int spmi_regulator_of_parse(struct device_node *node,
+>  				vreg->ocp_irq, ret);
+>  			return ret;
+>  		}
+> -
+> -		ret = devm_delayed_work_autocancel(dev, &vreg->ocp_work,
+> -						   spmi_regulator_vs_ocp_work);
+> -		if (ret)
+> -			return ret;
+>  	}
+>  
+>  	return 0;
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+
