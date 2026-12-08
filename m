@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.55
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762321;
-	b=vtOZzqjt3RLRqE2BbDDJGDCRDZSlqvSdGWCcqZXKvk0EDxPmGsoYSGcb0UvzSQ9Yg9ak
-	 YXluICBbHDDNdJ4XZbm3lCwLZI8Lwm0Yr5ZNFPWxEVH5pwJN/SPQkdR4jj6lLivp+VrQ1
-	 57WPccVZ+OoSQOV7umtmOj+OOR3CrULubXv58VmuX4w0chPS87z0XQLplSIf+fkziVgDc
-	 UI8HlYrXp3Vq4HQN7r+T9E3OcPL+xjh1BoyOS2CtaywK/BZzT9gHhDIxGJBpR66qe6n9c
-	 d7vjN0xhmftxbyO/bBOTaSs9SSDZV1bRkwafx5Tan7i6FwiFdyS5RoYSWGq0cQPs4bA==
+	t=1796762367;
+	b=Ahe6yi4YBDZVNrMdr+UibGUx8Gz82HVkRixfr+EnUXVpKNtEKilArS46vZ8pzY0AEZRb
+	 MuIGceHUL/ZKJVabodSyS8Hg7ZmlsRuKrC05hFh0CqwCUkKWgfrQxsQuLaqC5WYJTrkfu
+	 J6DWEKeJMXaXtN8ejjXC80i5NUN42TQDN6ueYYfMxaGVLPUUwLysBvv0P1bQatdoQd1by
+	 6LpJKhjwCtBp0BT/lIrSvK41s4dsmj4k5kQ3+ycwY9wt+o0iT71UuxzZ1Bz0OkfLWnJeG
+	 JXx5H6uGJ9El/70KdGyGyT685E5XEfDTdX+pOuJe50y1bmgcPDJa7JctwhoU3Q9L9Qg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762321;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PI1jiltUQasy70NhUlL0Btw6lCTpZKl013XGt1ufiFw=;
-	b=LQk1KpZNiWSbkDYxNt7fcV5Y13ONLVvuMm+6xdySuKMyhcqM2Yo05suPq+1hA0lzl8d2
-	 d3O0WRVOJ8vEtzoAjulVNUs1R6P9kzqUnZ6otTCtcl9mpJtfWQzbbBq1CHWrDctIp598w
-	 U4U6w2dC2u64nLHImJJ45YH1vGX+73f3Q+pEIUwFg+ebPRbJpuJR9sBwllmEJhsgdb11k
-	 hluxnuKPEyFnaT9NMeylNiHyRTUBFq9hcBSzKhK8yOCiHzwdXE4lOneZx7vIWEATFObrR
-	 LkxAV1rCeJczRXB+4ZilYOwe8wT1geO33vruR0MoFzjNWvTP3ivw3aTjFT+WAN6cjDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762367;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pYcOrUhd7Y0kEsDf27DuQcPhdGtU7WdjvShwdx/Mn1I=;
+	b=odjaQLu9PEklqNkcdKaJjf4uFPtrmKlg97aygJ5BfqC1dwY4CHW7nzYf2kv0Q9ZLESdu
+	 0EXLu2NGCN4DBB+H5vkWGPQCzsw1PUDffFEBK2yrQessAuF1YMGYpKCktG3MCeYauruqO
+	 BX7O0bgVFfDN4ZgbKbVW5BjnYIIDf+Ey3euUStDS8M7p8A7clM9Tg4M/bS05973QYhZ8D
+	 lYKnhbV+nXPCXDJBdth8/8H6hKQrzePx1g+YWHQCpvxFKCreJJ86I/0UimCm8KapQ/cJ1
+	 NCiuo5Kx2bTwmUkxFdLPXGXeQcnYooPXBv6kXNJIlh+2jXb86cOfXlMQZPF2/+c/9Uw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DHYV58Yt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.55
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013055.outbound.protection.outlook.com [40.93.201.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbuUoHXS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B24E606A33A;
-	Tue,  8 Dec 2026 20:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B24E606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC496606A339;
+	Tue,  8 Dec 2026 20:39:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DHYV58Yt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hdA/G6yCUKm+om9K3Fwr44coh2Lxjb7bx1wzQ6nKhO9aTNs2ez/fNGKzZSapdVK61QvM1x3Y70f76LhgpS3B7KT6YW+c4Juj3bpa6LgtPmSVpuJxAG9CIhtybQ9ApCFLMfRnhURqY9qsziDfqvdBtETRY7WkWa05HSep3IEXBlUx7iaFmEaqaIXaK47c+nN0qsaNhWxx/P229yIrY9KbGLlBTy/0Qf5vNZ0N5HA56+57NlzJIUkTiwXBdery+WpPdLQZyIVX4a5LZOUgQr9v+CS43I+DM3aNEVsPUznqQyQtDX/Ufsrxb0foCMF7yrdw400WpnzDPfUd1NyiYnn30Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PI1jiltUQasy70NhUlL0Btw6lCTpZKl013XGt1ufiFw=;
- b=MA6g3Ym3r0EEeMGRJOHIFxNnlfRlbUYGnX3qvKZ1oQ+PBoKTndMeFNNvHd1ggKPeMZQFaaFHlxPJvL+PCNTRK+9C+tsM9LHprzVz0IJCoxOt/TxRgxwgPQpD7h44oH2SCQoQBQ1wxeLTeaw94tlx7D8atHjWedeS5rM+MRMkSr6ie2K1SQjdnVPcBKouj6Fax9wOOOAy+S7Rk+512UkApWSvzyV4e/9sdw9htcLsG6purO5l7sZi4udiCJ/IupxeKs09RLKEE1mzc5vfrml/HSIalLxKO38CWh94lHLI4bk/4gt67Y2+az2HaPVp/K0EL5xMzMT+RQNgs6GFov7BtQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PI1jiltUQasy70NhUlL0Btw6lCTpZKl013XGt1ufiFw=;
- b=DHYV58YtqSFRtAbcYvR9RoNXVDgCoSOweE1fyKaohUzYxcUwcNNKxZamYiaB2moAgz+mrfQeaa35wSLqDQdOnTdAnb6/sy4MosDpZ/h8E1S75kVI4ZNhzzw+OMjXk10iIVAFXkSFhhgTocK0SM1nBMdljgLVlcOsh9NWEsCsaddMjqPZ0FLJ5G02BnfWkbEc/J+maU8TbWK6+SvXBYtxSLw0D4Zt6CJki/Hv4LU/i7hejODczW+e/p4OMWxTdlsfG6WeLLDpvkb3NNMOOZ6bjl+oxA5TKyhISnIFslIMj2wMMg3Y5tfY+OuxKmOUnK9thOmdbc0wi9418zCJiapgZA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by LY0PR12MB991900.namprd12.prod.outlook.com (2603:10b6:404:215::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 20:38:37 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Tue, 8 Dec 2026
- 20:38:37 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Rong Zhang <i@rong.moe>
-Cc: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	David Lee <david.lee@trailofbits.com>,
-	James Ye <jye836@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes while sysfs is disabled
-Date: Tue,  8 Dec 2026 21:38:33 +0100
-Message-ID: <20261208203832.1813551-2-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
-References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com> <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com> <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com> <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe> <20261207210156.3639516-6-aambrozewicz@nvidia.com> <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe> <20261208172701.523788-2-aambrozewicz@nvidia.com> <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL2P290CA0002.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::12) To PH7PR12MB5974.namprd12.prod.outlook.com
- (2603:10b6:510:1d9::19)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbuUoHXS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796762367;
+	b=H55x/yocbiaVZwZnhO/vHFRfBpWdqVWqZjyrVTGnibEyK0CjUe/SNMTe/rFQT1SBjScb
+	 Vr+rxrwA2cteH8S//DSs3WjpHE2OQoKsGYvjpnMJuV5OKiEni8SQ7osDcbWTd4qUbUY3c
+	 GB2BLVZM8iDJUeQiigYqU5c7t5IsuYOwidcsKl+3BPc7W4iqnzst9/RHJ5meDwpCCfYv5
+	 kozS1IVtPJ/lIwrptsO9v91AkGTu484ee3OPS1MFjyH7RIx9kb9hu0+4d+Mpu+Xn1hRUO
+	 bQyDc5v9PqXPuvGspbgtNwf0OjHLPzmUQAv3OWJEqkYKE3C1IxuP7/hzIjgye9zOtxA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796762367;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pYcOrUhd7Y0kEsDf27DuQcPhdGtU7WdjvShwdx/Mn1I=;
+	b=AV6Q1cpMNb2zq4ZHYq1gPZiLfqP5qUF0609RYwhYdvh6mFFMHsol9YauJNEiQYpNVaWL
+	 bTjz1t+TNIxOS+D0m+S7tLBbmQLUFmCC/opmUgq6sYHbz5is9w94nh+kN8YEcgJ8rpg1/
+	 0nwx6918lYt8IuWnlztkRlU7mUmMdDPrCzMh9ZrJt2tcOESBwu9ad3MQCd3pIkBjnRUxI
+	 rGV2GjRk98grG1hb/aOYalUaleBfe2hcsB+aEitqrJFhTqYZpcWm3L2W9zzHQbi3v3xTa
+	 dLaEvMOHbzKouyEgCOpf4Dg0VlPGnwj+9b5ukHCmtEFnQ4SzafA64UbKx4txHI7olfQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 378231F0092B;
+	Tue,  8 Dec 2026 20:39:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796762367;
+	bh=pYcOrUhd7Y0kEsDf27DuQcPhdGtU7WdjvShwdx/Mn1I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jbuUoHXS8VmJs+H78z9SOEwd9nki9eni1x/JR8MaRqax3i+igarSG8WW1OsIvE7MR
+	 btcNDWcZVsGD2oYl4TWpwr0SoDgzjFI4RAopNknspbrarQcf9mKfgww+c/3BUjQIKV
+	 kqYS0BxFEGEKWVhWrukC6HkK1RC0wnxsD73MH4K1WY9NdBi8HE/wm3wzD+sQ64XoB3
+	 t3s0Nll5ITKQ6iYT99+D94Xhnyo6R4YnXGFfmVna3HcJb0OFB2dzmJh18hB6Cb9Nhb
+	 HQu6XY+vNajtcsYJjdGO9/wfrTDD5reGL9WYkdeBuY+JayBWvz/oxZCjrZtsY5xqmG
+	 cPJxQLhsppQ6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B95F551595;
+	Tue,  8 Dec 2026 20:39:25 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 20:33:26 +0000
+Subject: [PATCH RFC net-next 1/8] net: phy: add a driver for the MT7620
+ embedded PHYs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,81 +83,299 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|LY0PR12MB991900:EE_
-X-MS-Office365-Filtering-Correlation-Id: c8c60f21-0c8e-4028-5a13-08df556b3c50
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026121527099003|261021121427099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	KgBq0/WBO+7YL8imLAXZjhPhRijKxaEe2jK/1yM0lFSjqbJCcSepRC11mKTJHvW8ooaFD6odqY0JbQdkxkSe/nfoxQjMLL+ZnQuXi9UXAXcmI4ogBCrCGVrhm4glDGyyc2fM03zulF/PWCDELmT/uFXwFmAZRNvHGlljfubsKoqEePEhKSVI6zTZVz2n2Dg9y0idWqJmZN4kbk/YJRp/9j0BzRG+gDx7CgwfXR/UueGfx70g9EIFFnxc8Ge4ASOooPU1GZ8+F3E1JPFElYqqD79gs1xv4L3pNvMOS9dTfFFPnaXGSycg5HvDF2Jh2FB7ZplCRxn5CYMdNvhkwLMHW4XxwKPIYrAjRV2AKWj1m3r2EzgtFkitysJ5I7DXAEDAZ7NPY+n3qAr58iXT2IR3bZO2rsaNkvlpQyd9EvI6hwvGwSLUh2sLZ4osKFrSthRIjhmGP9N2AHFuK/DKtkqp+gveTDfSKgigzTMqasNGn3CJwS8qwD7itkpAvmX1oRGlReeIS/8Z/gPDOWRp9ExVvxDeBWxow3E4GHxKS1eMq8OpvSr1PGFkOVOb8MoEKPLjRuEiRlnKFzABDIcxrK5t29m0+VT9zzy+5vjt1OD4N1OIOa350moyLvvnpwj02cOA6HxPlWuQigZ2Y1ETSe/+XODDu4moyFwYVYHXR0mUIOc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261021121427099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?V0d7uvS5JcH14Fc9W9xy4U3OuCuPhsLGMYxnI+JFaiKlAC/cKFKLaN57QXKA?=
- =?us-ascii?Q?N8zJbVx9Mo3xQBpJvgSuvH0RfG6B3+KcrtPREqRM4feXFIoVoQ3W9fPX8J/t?=
- =?us-ascii?Q?QaAMOT4+xS8dTcBEnqjCeYP8BAeD6XnNsc0Xzl/HUmnU4YlnnxpV6Nu+Qcma?=
- =?us-ascii?Q?AwiGwizDeL5Zxj12+DocpLhgH6dTMu7JM/324BY5nu2sL+N4y7ywt9YmUj2y?=
- =?us-ascii?Q?gIhGbf7PlTanhX7oepAvP8FTp6dTZwczWUXsWkeNu7qLkzezte2MwIzk8Y7+?=
- =?us-ascii?Q?Iiu36mMtw/KfOQip6if7pw2KSheab2FsNp5O5n55v/zTQvi9M1ychbPBn26p?=
- =?us-ascii?Q?uSRq07KTt2IYC46DtOqQ8+x5H5dxvZCUC0To+v/v90leJQWPpPCjaVsZeXtP?=
- =?us-ascii?Q?LBLlAhzZ4s/RkvoiM9OZqeWjqK8G8QoRaM1SETrUIGypl8+WIBZfH5BSnzL0?=
- =?us-ascii?Q?TqKNq96vU0dxiX9fQ6lNGfg0OVgqE6BdycSQa6IMmnAwSK8UIdUuLdJ+CDlz?=
- =?us-ascii?Q?RU801qYCj+uAj6LPbtD2DW/AkPa5cLLtN4y88UgVMycqGkcBKOZEGFdV09qh?=
- =?us-ascii?Q?+8pZDNWkI+SNdw8CFFp565tifWuvbvThrGNCS/45VWe6F9umvR0dIOgZCshL?=
- =?us-ascii?Q?edLjZYd3a06rFWq+lJ/Gq7pdokniDNUBOcg8sbp9DWlFMn+UfR411g+KEq95?=
- =?us-ascii?Q?wV4Lp8Lk65cilt/Ozx5uaqG85ej2rm/U1ALMEqueBTtNYZx+OobtltzEkc5b?=
- =?us-ascii?Q?mo+4S1LB/khPSOkKv0AQrmNIFEosvlupHNVZZDTercdbZk0QAiS/pyt3lJsF?=
- =?us-ascii?Q?OVmDzPKF1B5asd/mfgnngzIHO5mBynzCuYDM5dCOZke/wxitNpTMj5AQYKLI?=
- =?us-ascii?Q?Axq60M3VvTmWZ1yPLlC6hLxK6cLGtQAnjEp7sV2+ZDAmgXy+4p5ld6peThts?=
- =?us-ascii?Q?Cl4uKqd9BOaZ5P3bSd76lGfju7ZqsQCdmXuOgfJyr5t4xQ3bt2nPWUNOjLT8?=
- =?us-ascii?Q?3F1sUioFsZAxIB4UBTSuR73ScrZz1tFq3dzpuqm7WkHWruyP3YCTPLv2DLhx?=
- =?us-ascii?Q?vCgr3b24PRQTgL2oqSNuTe1E4Xjf9+Bb1MuZBo/TjrYS01TwAipPKvFZWWSO?=
- =?us-ascii?Q?DyEnYr1vYYoj+jO1DgSfnywNLG0hl7J8i/22NV9S6jlbC58Og4KTpuNPGxEy?=
- =?us-ascii?Q?z3Nkje8Vj4EVZLYgc2sDkC3LZnQIPbNQ3V+9qPoQECXzKgSRo3SKJ3FVkSdL?=
- =?us-ascii?Q?0TiO8hGN+PXs7VWOez8hzt6AigQI4C2j5kRMV+PLAQrsJEnyoOBJf3d/9wJC?=
- =?us-ascii?Q?LZfNOIiCUHur7qk9BuY7S5RUtNvX+PgXsKjUMRzfPwQhGZjMnnm7t66ub/TB?=
- =?us-ascii?Q?SLfVXI3M7PXRIJKpjggD0vmVuWmu4bLS4NKwXvk/orBGTg6o4aRAavFZraAu?=
- =?us-ascii?Q?8WrIyKwi30Yt6GsPxGwLC+Wwr+pxVABMUYLxpchyuW7slgNhH9F9Trv/J40M?=
- =?us-ascii?Q?FjjDXCFavy9wtpqIr9bc2Ra3DDRsh5fb9rnyvFIzlrpo7AmwBe238GMfY08m?=
- =?us-ascii?Q?F3qIxYu4qATjzSF92LtyfGSG/AjsPOR/xTyqy5rzXukyAVkrVA3/IL8RrqHm?=
- =?us-ascii?Q?k2RyBeV2qQDakJfWRrd9aANOi+EggijRY5PYKibO+N0aZbMyp1vT/zVZMjyn?=
- =?us-ascii?Q?RgMKrSgtKZVIhgCsrBibeIRLN3qbYpmBGsTxZFoKlRDQXJgO9Iki73HPZ1ag?=
- =?us-ascii?Q?ELxeuRoNmA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c8c60f21-0c8e-4028-5a13-08df556b3c50
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:38:37.3436
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vR92rLJO576K5Nl7FTyFmBgvgoJ/IMZYulBi+sUCTITvZoCZgpv9hskr9ILn35FE8qcrWmKZdPM7/6DIZFriVg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB991900
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
+References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
+In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+ SkyLake Huang <SkyLake.Huang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, 
+ "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796762364; l=8035;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=ZcKx/2MfvIGhd80SQRy8SbknumKagPzL9zNIAOzk/s0=;
+ b=vPcZKW1qc/Pj/RIDwbFdzsDe1CyWps+9pxPC82/3pkDVNJvOaMNexATXA7xCLqGLsyb6ltF0j
+ da4Z2ap+dN+C3rpAHO5tIHS69nnjEWHdMZLvGneXczF9buNCOTpT0XM
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Rong,
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-On Wed, Dec 09, 2026 at 01:58:13AM +0800, Rong Zhang wrote:
-> Usually it's preferred to avoid back-and-forth changes as long as you can
-> rearrange patches to get rid of them. For example:
->
-> Your PATCH 1: leds: class: Refuse sysfs writes once unregistration has started
-> Your PATCH 3: leds: trigger: Do not attach a trigger to an LED being unregistered
->   My PATCH 2: leds: multicolor: Adopt guard() for mutex
-> Your PATCH 2: leds: multicolor: Refuse multi_intensity writes while sysfs is disabled
->   My PATCH 1: leds: multicolor: Adopt sysfs_emit_at() everywhere
->   My PATCH 3: leds: multicolor: Update brightness when reading multi_intensity
-[...]
-> Does the order make sense to you?
+The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
+tuning values that depends on the SoC package, written partly to global
+registers behind PHY address 1 and partly to each PHY.
 
-Yes. I plan to use this order in v2, with Cc stable on your guard()
-patch, since our 2/3 needs it in stable.
+Add a PHY driver for them. PHY package state makes sure the global
+registers are written once; the sequence holds the MDIO bus lock across
+page selection, restores the page on errors, and is only marked done
+when every write succeeded so that a failed attempt can be retried. The
+per-port part uses the phylib paged accessors. The package is taken
+from the SoC information.
 
-> You can keep my tags anyway.
+The tuning values come from the Ralink initialisation sequence used by
+OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
 
-Thanks, I will.
+The ID matches the PHYs observed on an MT7620A ECO 6; other revisions
+have not been verified.
 
-Adrian
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ MAINTAINERS                   |   1 +
+ drivers/net/phy/Kconfig       |  10 +++
+ drivers/net/phy/Makefile      |   1 +
+ drivers/net/phy/mt7620-ephy.c | 175 ++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 187 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b6331b007ae7..be89e141c5c8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17057,6 +17057,7 @@ F:	drivers/net/phy/mediatek/mtk-ge-soc.c
+ F:	drivers/net/phy/mediatek/mtk-phy-lib.c
+ F:	drivers/net/phy/mediatek/mtk-ge.c
+ F:	drivers/net/phy/mediatek/mtk.h
++F:	drivers/net/phy/mt7620-ephy.c
+ F:	drivers/phy/mediatek/phy-mtk-xfi-tphy.c
+ 
+ MEDIATEK I2C CONTROLLER DRIVER
+diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
+index 30e9d22c8d1a..c52a25c98993 100644
+--- a/drivers/net/phy/Kconfig
++++ b/drivers/net/phy/Kconfig
+@@ -366,6 +366,16 @@ config MOTORCOMM_PHY
+ 	  Currently supports YT85xx Gigabit Ethernet PHYs, YT861x PHYs
+ 	  integrated in YT921x switches, and YT8821 2.5Gbps PHYs.
+ 
++config MT7620_EPHY
++	tristate "MediaTek MT7620 Fast Ethernet PHYs"
++	depends on SOC_MT7620 || COMPILE_TEST
++	select PHY_PACKAGE
++	help
++	  Support for the five integrated Fast Ethernet PHYs in MT7620.
++	  The driver configures shared analog registers and per-port tuning,
++	  selected by the SoC package reported by the MT7620 SoC information
++	  driver.
++
+ config NATIONAL_PHY
+ 	tristate "National Semiconductor PHYs"
+ 	help
+diff --git a/drivers/net/phy/Makefile b/drivers/net/phy/Makefile
+index 579066a638f0..7374917264a6 100644
+--- a/drivers/net/phy/Makefile
++++ b/drivers/net/phy/Makefile
+@@ -83,6 +83,7 @@ obj-$(CONFIG_MICROCHIP_T1_PHY)	+= microchip_t1.o
+ obj-$(CONFIG_MICROCHIP_T1S_PHY) += microchip_t1s.o
+ obj-$(CONFIG_MICROSEMI_PHY)	+= mscc/
+ obj-$(CONFIG_MOTORCOMM_PHY)	+= motorcomm.o
++obj-$(CONFIG_MT7620_EPHY)		+= mt7620-ephy.o
+ obj-$(CONFIG_NATIONAL_PHY)	+= national.o
+ obj-$(CONFIG_NCN26000_PHY)	+= ncn26000.o
+ nxp-c45-tja-objs		+= nxp-c45-tja11xx.o
+diff --git a/drivers/net/phy/mt7620-ephy.c b/drivers/net/phy/mt7620-ephy.c
+new file mode 100644
+index 000000000000..a07d1b47bfda
+--- /dev/null
++++ b/drivers/net/phy/mt7620-ephy.c
+@@ -0,0 +1,175 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT7620 integrated Fast Ethernet PHYs.
++ * Tuning values from the Ralink initialization sequence used by OpenWrt
++ * gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
++ */
++#include <linux/module.h>
++#include <linux/phy.h>
++#include <linux/sys_soc.h>
++
++#include "phylib.h"
++
++#define MT7620_PHY_ID		0x03a29400
++#define MT7620_PHY_COUNT	5
++#define MT7620_PHY_PAGE		0x1f
++
++struct mt7620_ephy_shared {
++	bool bga;
++	bool initialized;
++};
++
++static int mt7620_ephy_read_page(struct phy_device *phydev)
++{
++	return __phy_read(phydev, MT7620_PHY_PAGE);
++}
++
++static int mt7620_ephy_write_page(struct phy_device *phydev, int page)
++{
++	return __phy_write(phydev, MT7620_PHY_PAGE, page);
++}
++
++static int mt7620_ephy_init_shared(struct phy_device *phydev)
++{
++	static const struct {
++		u16 page;
++		u8 reg;
++		u16 bga;
++		u16 qfn;
++	} tuning[] = {
++		{ 0x4000, 17, 0x7444, 0x7444 },
++		{ 0x4000, 19, 0x0114, 0x0117 },
++		{ 0x4000, 22, 0x10cf, 0x10cf },
++		{ 0x4000, 25, 0x6212, 0x6212 },
++		{ 0x4000, 26, 0x0777, 0x0777 },
++		{ 0x4000, 29, 0x4000, 0x4000 },
++		{ 0x4000, 28, 0xc077, 0xc077 },
++		{ 0x4000, 24, 0x0000, 0x0000 },
++		{ 0x3000, 17, 0x4838, 0x4838 },
++		{ 0x2000, 21, 0x0515, 0x0517 },
++		{ 0x2000, 22, 0x0053, 0x0fd2 },
++		{ 0x2000, 23, 0x00bf, 0x00bf },
++		{ 0x2000, 24, 0x0aaf, 0x0aab },
++		{ 0x2000, 25, 0x0fad, 0x00ae },
++		{ 0x2000, 26, 0x0fc1, 0x0fff },
++		{ 0x1000, 17, 0xe7f8, 0xe7f8 },
++	};
++	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
++	int i, oldpage, ret, restore;
++
++	/* Global analog registers are accessed through PHY address 1. Keep
++	 * the bus locked across page selection, tuning and page restoration.
++	 */
++	phy_lock_mdio_bus(phydev);
++	oldpage = __phy_package_read(phydev, 1, MT7620_PHY_PAGE);
++	if (oldpage < 0) {
++		ret = oldpage;
++		goto unlock;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(tuning); i++) {
++		ret = __phy_package_write(phydev, 1, MT7620_PHY_PAGE,
++					  tuning[i].page);
++		if (ret)
++			break;
++		ret = __phy_package_write(phydev, 1, tuning[i].reg,
++					  shared->bga ? tuning[i].bga :
++					  tuning[i].qfn);
++		if (ret)
++			break;
++	}
++
++	restore = __phy_package_write(phydev, 1, MT7620_PHY_PAGE, oldpage);
++	if (!ret)
++		ret = restore;
++unlock:
++	phy_unlock_mdio_bus(phydev);
++	return ret;
++}
++
++static int mt7620_ephy_config_init(struct phy_device *phydev)
++{
++	static const u16 local[] = { 0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313 };
++	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
++	int ret = 0;
++
++	/* Retry failed initialization; do not retune the other active PHYs
++	 * when one port is reattached or resumes from power down.
++	 */
++	phy_package_lock(phydev);
++	if (!shared->initialized) {
++		ret = mt7620_ephy_init_shared(phydev);
++		if (!ret)
++			shared->initialized = true;
++	}
++	phy_package_unlock(phydev);
++	if (ret)
++		return ret;
++
++	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
++	if (ret)
++		return ret;
++
++	return phy_write_paged(phydev, 0xa000, 16, local[phydev->mdio.addr]);
++}
++
++static const bool mt7620_ephy_bga = true;
++static const bool mt7620_ephy_qfn;
++
++static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
++	{ .family = "Ralink", .soc_id = "mt7620a", .data = &mt7620_ephy_bga },
++	{ .family = "Ralink", .soc_id = "mt7620n", .data = &mt7620_ephy_qfn },
++	{ }
++};
++
++static int mt7620_ephy_probe(struct phy_device *phydev)
++{
++	const struct soc_device_attribute *soc;
++	struct mt7620_ephy_shared *shared;
++	int ret;
++
++	/* The integrated MDIO bus uses the hardware's base address zero. */
++	if (phydev->mdio.addr >= MT7620_PHY_COUNT)
++		return -EINVAL;
++
++	soc = soc_device_match(mt7620_ephy_soc_match);
++	if (!soc)
++		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
++				     "MT7620 SoC identification unavailable\n");
++
++	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
++				    sizeof(*shared));
++	if (ret)
++		return ret;
++
++	shared = phy_package_get_priv(phydev);
++	phy_package_lock(phydev);
++	shared->bga = *(const bool *)soc->data;
++	phy_package_unlock(phydev);
++
++	return 0;
++}
++
++static struct phy_driver mt7620_ephy_drivers[] = {
++	{
++		PHY_ID_MATCH_MODEL(MT7620_PHY_ID),
++		.name		= "MediaTek MT7620 PHY",
++		.flags		= PHY_IS_INTERNAL,
++		.probe		= mt7620_ephy_probe,
++		.config_init	= mt7620_ephy_config_init,
++		.read_page	= mt7620_ephy_read_page,
++		.write_page	= mt7620_ephy_write_page,
++		.suspend	= genphy_suspend,
++		.resume		= genphy_resume,
++	},
++};
++module_phy_driver(mt7620_ephy_drivers);
++
++static const struct mdio_device_id mt7620_ephy_tbl[] = {
++	{ PHY_ID_MATCH_MODEL(MT7620_PHY_ID) },
++	{ }
++};
++MODULE_DEVICE_TABLE(mdio, mt7620_ephy_tbl);
++
++MODULE_DESCRIPTION("MediaTek MT7620 Fast Ethernet PHY driver");
++MODULE_LICENSE("GPL");
+
+-- 
+2.53.0
+
+
