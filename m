@@ -1,79 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.67
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796711104;
-	b=xvL9CPIQp/amwuslbYzcLi4RHdO34Q5mu2tUtprtbFT/C5Kpm8xRmFl5ZOgjO5YJvkZC
-	 XeoerjQqfYwcEe2EHAfzeGP+IV55FFxI6RxTGdiYsAudL2ER8M5C1ZUjvp3JTqjCH2cCf
-	 6kiDa7TbbkNb9qLlBLSA07KPSVJFx73IkouiykeTsfpaA263VM/NU0CuDUX3kfa8RTrK7
-	 oRHYrHJzJImbVGAVNM0dFF3Cj9vDX52/E8DBeSKa/AaEwmWiPHqNjpN72b8Uuqc9xkqIb
-	 GYXXTU2DWjhTLj1j6oRvgiVyoEHOB8iLz/LirEQVyC/25+mSJgUcG3yTxfJxcUk975A==
+	t=1796711214;
+	b=qdBQRp8CY/rI9NiOo1iIWxkLtinFIVkyP4u+rRPD91CXtE1GjHJYvkkaELy7/dFUeWMJ
+	 CMoq7uLJJVNMK2gy5WGyNI7i5TLLHRJ0y79Byh5zIBfFlSMK8cHGgjL/KfuN2sv/61Scl
+	 51vGOHgNjyvzmp9MqPRwhSMjZ8EMNbDVrm7M6m+R8vIwV8GRVlEMDTXY3vju3J9f8VdRG
+	 5bZg3sWU2kRy1aDdkNZBYnHv1jnHH/m6jBsWAK3O2CbHILbd2tj8qC7bDX0z0LXQAPY/p
+	 Kona7Ob5ZbfjvRMMR4/iF7OMhdeCxw0IN0lcr5fZbYhqtamUNHdWp/6D5/85VfG/LRw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711104;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X69cl5BPkeKE54yVPv3s8PKl9o843oLAof4ziNlOZWI=;
-	b=SCWo7DDHN5q4R99NNLW5ChOK1JbhmLsyu5/wlUywWnYynreZwm84XxNDyHafo8e2ABPq
-	 StDOI3LGEsPxTNNt37/FXc69IYbXRmBRU1l4KTheCjhFCFv70X4b2h0KJ9uAV9dQRThTF
-	 Lyzkky+lHmLNhE1OVbD3PlmzgqZDG2w4NOQeSkIUX867ZGGVcEOq8AIo3316Yd9ZTFBZl
-	 Fiya8TUG+WQ0/Jx7F1TvVp7FmbVS0TBclOWC50/sAsy3AynuzZvaSr2FfhDpl4zmdcpy2
-	 mBvncVZYUfQRS0zqTPgUPcfG61Lb9fgdod2QMD32QPW9eVllVvILRGYIUiRyXjMENUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711214;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tg9/+YPfW5INaPpb2/aQ4c+Fv+6qAAaN5CZC1t8vyUU=;
+	b=lROAj3lcU0PQ3iI52Lpty4/mjbHtCxfmhAXouLe9S0iLM+oCLc+r4RU8Vx5ZmWtEhmDc
+	 P/Ex3qDwo8KlEE9+nw0OQCPGZFT04Wc6oybjGKOebRo0U2bFOWwGOGAXnZLnMqkIYfj4M
+	 jZ3oDfOTuyOkhGJVhGMZFhJmQE71crHdZh4X2Xt5m8Ahl4B013K04glMBtVboyhSHM8q8
+	 6LYBV3AMF0UwWrntMxfJGXBNsKNyghqeBE+++KFrbXpFzbpkiAtXPX5XyVX5EqA4E1wUN
+	 YMd+Pao9GR/asY1MMyenAeriRUYR0TpyrahhjH3gma0U0gS/av+VQ0noRmJNxlE7w6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkN0AUyS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=VWEl+0nl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.67
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010067.outbound.protection.outlook.com [52.101.84.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62045606A6A6;
-	Tue,  8 Dec 2026 06:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A470606A31D;
+	Tue,  8 Dec 2026 06:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A470606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkN0AUyS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796711104;
-	b=sv9dxRzHGpcQmGrDG8xv4rDpw+N9sonKEUASIBkTL35G6uladYe5Rc36QiYHrm9tzwAM
-	 YCO+r2NN2u+9xzv7ZuRAwGJJk46ObZyf7olGZyF+twL+lho44HQmUyRFyllIBq9DJH5tC
-	 cvT9YRIY6NpNNwmRjLMZmg5pRXVDriWVT552hCmYvoj58ikIcJfWFi5FCibOHRsyspqia
-	 5qqo1mBzTHzQ0Ns31/grjPE2U3rb2I7Sg4cG39B4lZ+PHtmiCiylKGzXuM5GgtYe6EEF5
-	 90W+wlD/WFKtn++NucomLUSIkVlFu1TH/V96OFavzdYQ+Xw7ZUqCPxtKenu9dI4Nodw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796711104;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X69cl5BPkeKE54yVPv3s8PKl9o843oLAof4ziNlOZWI=;
-	b=3OP0Fin9f/IJyerA4NEEoBgw12X3aCLN+nhTV/gd0Ehepe05hBZoQpD27zf0rqnB8ybj
-	 PRrBzwjC/TdjHYGjaA8ABQ1uMjRpDt7vYYlIv0XRyR6g4nKVW+lWH2BTim4PkB5RFgtE1
-	 vhryapKFXk+xVza5Fk61oeO/kr/enwjlJKBaAD2OiIvzbc+R/FoTdPq42CwCeItIjbNI4
-	 zLw/MH/0pW9qcahnQwGbMkSpxJw46u0aiRUJnSDVc08ViNWrjpz8w5FpGtpvX2oYITrYO
-	 qpI2P6sunMiiejKTjXa+gKgyRBGvVWzMjIksahblVBFUavfyQwLOxolxHMzbzlsns+Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1ADCD1F00936;
-	Tue,  8 Dec 2026 06:25:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796711104;
-	bh=X69cl5BPkeKE54yVPv3s8PKl9o843oLAof4ziNlOZWI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dkN0AUySLjOHTfXeKZvsQr7FVwn9t8Wz/7+KPCWs+yHHE6UQGWAdX9EFtMDSTcjSD
-	 yNkgwBoGlKxBMNKgBfaVZqGQv3KPGWV6SqG/lc3OvDarPDaX5sPwYpyR8Zponn/pOM
-	 7KcK7LlfiTvjZxQTI7a+kjLHiTNW60A+qyvhErG48SXEWrWd7VbVFa8ckklCPIAkkV
-	 ihpnnW2GMUIbbomkkVOo3KCTol4y4gWFnwbUUtHSDRrbQjsHSOGUkISbX/g7b2jHIT
-	 qnLrTGIEhO/lB5Qe6hi0zugMhpbzVGhmMaL1xwmeW45SmBr1IICTCbzlmwuhtN+3xI
-	 5FCpF7r0b06GQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 978F151198;
-	Tue,  8 Dec 2026 06:25:01 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 09:25:02 +0300
-Subject: [PATCH v12 3/4] mtd: rawnand: Add Cortina CS7542 controller
- support
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=VWEl+0nl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DNHFgOhT1ZHPN4upyYw/ZuW4xelwvyboJNGo60A+DnNwp6YsC6x54YsSFRGHHrNXK80nNbMW0iHOoCZ7GDNztWjy4S47mRKUEl4Dg9qs06imKnpdTVZ6iGhYOYU2CcKydpdXqMurcVSP0oBZyFVH/doCNcplMnft+CPEmjLWShIkmg6e0g9IF1kx5Iq4ICQ97BYVGxey76SQ6CNeWmUtLC0rrPUZYpggS7m4RXVyGjQ28qnvdaQGY40ueHu+h6PJ9lALDyrmkw8G2/KW1qLGK2ltJK3o02WAkGcn2jbPsrfu2ic8/aXo9GP/QZ25LMfEX8FrjiSgwzmZ9r4d8hxQDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tg9/+YPfW5INaPpb2/aQ4c+Fv+6qAAaN5CZC1t8vyUU=;
+ b=y0v7RxoCh0kpRNbqlKFMBmdzHtoxktpjthEe28XkNooCExbe52J0Zya6VGKnsJ81kk9qsWD5lrzAm8oVdhtJEoEYi1dTlFdYMWfFl+dCBb78KxZkiIuBX3g8rMiUCXn17xjgAZmZijhHlx8PMh7ZisSfeUbC0KwiYGthTehfvPm9pljpJA6iJAqPX+oawn9Qi9oJBb0oeyQOMojjcpOWx/l39gwXbmrvYHERZc4BQYhYXAXZ2MlnDnXgaZd6PMBut+EU6rK7m6tdPqvH1eWm1gllrqDr8FmLSqO5lGJzJbn1P3Z5qNf6V1KxszifRYBLNp2aThGRLyah/8XgOgj3rg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tg9/+YPfW5INaPpb2/aQ4c+Fv+6qAAaN5CZC1t8vyUU=;
+ b=VWEl+0nlYQtnNfscKGmyHiWmRdc4woIYH0QYTfyKWgltm9MgDeBclqBRx3w/CUiPrBKeGrV+Z8tbg+OsRmyYjQ7atbhaenVxUunAUlKq2osBVRmMIQVy4OLHtqHe2vHfVow025OqIPXp6lGFOn4nPemnWZa1q/av3e35Who4A0vlqbT7pQXDVLEi9SKfi+QigZ8EH0QSet1siXt0IF2FxxSD9vxBhGs3LiGH4ayDBr4QAWQSiR7CsFVWBlLBk9uzOHXKnVRXkbzZ4rFlF3Dbbjsc7ZeG5tXb14Rx47CHq4vg97295ifrto1ee4yUoUqRcdKrg46FusR0AybSmAV3Gw==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by GV1PR04MB479987.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 06:26:49 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 06:26:49 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>, Clark Wang
+	<xiaoning.wang@nxp.com>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "Daniel Baluta
+ (OSS)" <daniel.baluta@oss.nxp.com>, "frieder.schrempf@kontron.de"
+	<frieder.schrempf@kontron.de>, Rob Herring <robh@kernel.org>
+Subject: RE: [PATCH net-next V3 2/7] net: enetc: netc-blk-ctrl: factor out
+ common link MII protocol helpers
+Thread-Topic: [PATCH net-next V3 2/7] net: enetc: netc-blk-ctrl: factor out
+ common link MII protocol helpers
+Thread-Index: AQHdhi1JPihEBRTvck2TqWkWXQLnLrdSqrvg
+Date: Tue, 8 Dec 2026 06:26:49 +0000
+Message-ID:
+ <AS4PR04MB9338AB301AE678E6756E0F4988562@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
+ <20261207092735.3028324-3-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261207092735.3028324-3-xiaoning.wang@oss.nxp.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|GV1PR04MB479987:EE_
+x-ms-publictraffictype: Email
+client-request-id: 93783c9e-97dd-4741-8690-3d798f23eb94
+request-id: 27055ab9-e32b-45c8-4128-08df54f43da8
+x-ms-office365-filtering-correlation-id: 27055ab9-e32b-45c8-4128-08df54f43da8
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|19092799006|1800799024|366016|376014|7416014|4143699003|11063799006|18002099003|22082099003|3023799007|10067099003|56012099006|261022105027099003|261026140227099003|261028144727099003|261009223027099003|38070700021;
+x-microsoft-antispam-message-info:
+ 0RuWUwaHOjFjswQ+dnCDK3AOBw1sp+RgjFFPEkCslQ1jBFW1QvAHrzsfSuWb1xMGtmR/DomkhdJfyaIb2FAqet7lmIT0xYwAKNBSw45F50wG3rUbwlM6FvsYreeHNnjhhXjNo2dq6mYPAIsxol80LHz9LybliPUHQ3QLwsAk3IUwOxb9dlWy4yVT4d3uS7COndfPTzUf/reQu2Gt4URI+gFC1bh5wywtmaC8LiJUA1Y/67DNn1HUKeByF7dF4tcIahkUq0fF5HLS9RtDfAsd+g+ZogXW33oqLIgDHgge0rxW7vIyjgrTLU1s/hjexM4J/arSuGcfbYS0URk0fSyiuzVhS20UhuXkLjNziTnFv4V/DXsMxMMX1oGCjV+YHyp0u8mMVOjNj9ubFPAYEUxfUXu+vPPln4Jp5MkIK3qnj8BoOH71+XWO5pCT9e8ua3GeE3COwoFYjhpDHclP/P87hnLIrzviciJIVqB567alx45cVaxBrPor0fqPRVGbryWYpROVb/MckqDGVIBT+rHu/IDgnrq2qwbhLh6Ujw/2v8O/YTX4VQuN6f6TEu2wYMfF4KF4bU0hi4zRx2dj4W7CxOWSdAnOyUiWJMhyLXv4clMw7+N40mC4caD/8pGgSZuegfViTRDK/DA+1OU66wfjLUrh+2Lqg9Ej88cTz+dHfqjsuqNyHLNq0maJI2rgGgRLAcXQxGT9r2CKAWpexJZ3ehmnB4QginkcHPBd5J9vQzI=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(1800799024)(366016)(376014)(7416014)(4143699003)(11063799006)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261028144727099003)(261009223027099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?bEI6A/cVGVgu28eB4zxhZRu/JH8GWBx1NqSMtelnqDICwW72Lt6toy8xGLz6?=
+ =?us-ascii?Q?QFbCmBaU3va/yoL68zM1ZSSuAt/2yeiJcrAeUy26QSZx/S7nWwHi+SaHtc57?=
+ =?us-ascii?Q?SpNFogcgYj/vGJC8Lemi0sq5gEMecRdceKtlxx31pQlaVqcMmirxXPkC698J?=
+ =?us-ascii?Q?7vVs1v48uGpss/w+rSG3Mr/RmkEz9Id/OLonQ+mYDZVjfMUU7sE8foQ5vv30?=
+ =?us-ascii?Q?VxirVF9sNlWcsWztkBj5i3/2PTOYrgh23huYJXd5dhcqDhD7cbPugt/hvU22?=
+ =?us-ascii?Q?kiU9XjOLnG3ocXWbEdNPBR7mzy6iE8TAEKUvGmQxr5hbEIeJz7SsecWSWEDN?=
+ =?us-ascii?Q?9ixMFcf4RIajgdRoYeXTyD1qtN8mkmL682+lmYZn5qh25WaWAfMiKBku+JFc?=
+ =?us-ascii?Q?osLyIwp/cuIZCnZsb2EQ9Tu82+w6xr5eLkys497+4t8YLv3FhH/pFlEXDtBZ?=
+ =?us-ascii?Q?eFcZDpCyw/WyCWQCTQaIKwCdTDBPBsQ+l3uP2FfMFk1idcgyRoiP1G1+U80i?=
+ =?us-ascii?Q?0uvYX6z+5QLIORfGTgdXOjkjNdLULpCGNtljyhgoV2ibuxa5YzBQraXQqQs5?=
+ =?us-ascii?Q?2Jh6R4PxHRL+lp0RUC7qaxcM51jpalwU8hN7ezBZoyf6d2OZgAZrOhoEk+Fd?=
+ =?us-ascii?Q?g60oiZ/WMNOKASIzUldopEiHSeCrYEDA6zkBLtgOIqyUu0J+KY2XCCu2E/T1?=
+ =?us-ascii?Q?OL7LtNOkMn92WIeknq8W+clxJOGC78uuxC0kX1jLDu1ifumkY9dK3ygap9oP?=
+ =?us-ascii?Q?UAxE3XN6M5Qe/LSD/bPJ49LJWH2LN4TB+pRf2JbuTGysPbLWc1JifM3Qaes5?=
+ =?us-ascii?Q?YEGm29txIvsi0zI/qRB0nWzfsHMXNn+STxup6/2V3JfbhqJycYHyFtAfZBFj?=
+ =?us-ascii?Q?64JU8MgX94RtlSk5ZaY/k83mrdVMvC/yPxK8yvoeaCKb1mpR2ggZT4Q7ENs5?=
+ =?us-ascii?Q?CNwvV7xa4RzA2bRLE3S3GHCtjsXjGGvaZDUUdaScqyocHboQrXlB628M3Rsr?=
+ =?us-ascii?Q?pYKc4xyU+YFEW50HITflrQUw+rb+SsOH8oftgFzLRTYCf8Q8322tVz/KVRXs?=
+ =?us-ascii?Q?YAnJ/pMjGrfd+kqSfDdD5KrD3NsrzkUu3CLhTBkDCstEtux+y0fFpdpjPkGt?=
+ =?us-ascii?Q?Rl33IfL2hUTaRb0SmnhkWrFEAWpYdmsQzG/NX4w0LF7CRd1iHuL+tglA1BSM?=
+ =?us-ascii?Q?7g3v3CEREh9ZRHzdAAJl+ZisRqKUa9whIatGD04nL4wjBH+j2LCRgNirHKaQ?=
+ =?us-ascii?Q?2OKHCUTSAw3zlEG021HDfer3PEjX+47KUsn8Oy4OPjuI6ttBHCAarAu9Xe1E?=
+ =?us-ascii?Q?8JRanS+zm9Kj89MfIt6B6X/Dlz9XsF3m6Q0CXUy/7N5/Gm+bDFGFkjw3trcj?=
+ =?us-ascii?Q?w8JTrPTWs6sl9kx9Au14rxZcP1lZ+J2pjlX88ulp2cpFBODxHfzG/FSRbNhU?=
+ =?us-ascii?Q?gNoItFKc5g3CmZnu4zrK9bHS4zJZTFDAEt9ZdwvkdVTP8WZVREONZz67x/vt?=
+ =?us-ascii?Q?dYHet6Xt1K9vEjBuPRu8VKGFRvOUZCm7UNgksqW1odZp+VlBCBJg/MeZeXVu?=
+ =?us-ascii?Q?gHbrONsa4EcLY4m7YmTNIUpGqouHl62Mp+fAAIWw7mysg2ozik1CCBdbwFv+?=
+ =?us-ascii?Q?Tww4srYVGGQAYB8ZtOj7T+ZDGCOJrUrCx2QvLrvrkWt0RpYtxOQR2/AG1mF5?=
+ =?us-ascii?Q?4LREy4Vc8/GcN45nUUyP9lggFPIKq/e1CiuEZt4ztO2WoEB6?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,881 +156,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-b4-cs7542-nand-v12-3-b28d2a8032e0@gmail.com>
-References: <20261208-b4-cs7542-nand-v12-0-b28d2a8032e0@gmail.com>
-In-Reply-To: <20261208-b4-cs7542-nand-v12-0-b28d2a8032e0@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796711099; l=27589;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=m7svpjY7CmFC3SBx1JGRxpKMl5n4ppr8KEyq/CxhFvQ=;
- b=Uw19KnjEJkH+eOhQHclaIiUyzAKqzWGsA5i5R8zNqnKTF4xY9mPeJcbbKTxpNfjeCb/e7qW8R
- boMnrGLaxlMANdssxCWFALniIruBpFyHzy8loyGJpvDEuFkBZt+DeII
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 27055ab9-e32b-45c8-4128-08df54f43da8
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 06:26:49.2987
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: DFPFUpsLjxl70dPj6WzjHhHeGHt+7nR0CoRPYsQVPDUNIoCTjYcFObJ7YOk1xGFn2bcORdkslX9PJUadEVE/Tg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB479987
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+> +static int netc_of_get_link_id(struct netc_blk_ctrl *priv,
+> +			       struct device_node *np)
 
-Add programmed-I/O support for the CS7542 NAND controller. Use the
-NAND operation parser to validate complete instructions and populate
-the native command, address and data registers. Transfer the requested
-bytes directly between the controller and the NAND core's buffer.
+I think naming it netc_of_get_enetc_link_id would be more appropriate.
 
-The controller resets its PIO state between sub-operations. Keep data
-transfers in the command sequence. This lets the NAND core use Change
-Read Column for subsequent ONFI or JEDEC parameter-page copies.
+> +{
+> +	const struct netc_devinfo *devinfo =3D priv->devinfo;
+> +	unsigned int i;
+> +	int bus_devfn;
+> +
+> +	bus_devfn =3D netc_of_pci_get_bus_devfn(np);
+> +	if (bus_devfn < 0)
+> +		return bus_devfn;
+> +
+> +	for (i =3D 0; i < devinfo->num_links; i++) {
+> +		if (devinfo->links[i].bus_devfn =3D=3D bus_devfn)
+> +			return devinfo->links[i].link_id;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
+> +
+> +static int imx95_netcmix_get_mii_prot(struct netc_blk_ctrl *priv, u32 *v=
+al,
+> +				      u32 fixed_links_mask)
 
-The flash controller owns the registers, clock and shared reset. Look
-up the NAND target below the NAND interface node. Keep the existing PIO
-accesses and hold the shared resources for the life of the controller.
+Since this helper is dedicated for i.MX95, I think the fixed_link_mask is
+unnecessary. You can check the link id inside this function.
 
-Reset the controller at probe and program its default asynchronous bus
-timing. Keep the AXI clock rate fixed while the timing is in use.
-Poll the controller and the NAND R/B pin with distinct timeouts.
-
-Keep the existing 256-byte Hamming step and OOB layout used by Almond+.
-Disable the on-host Hamming and BCH engines for software ECC and for
-raw NAND operations. The initial driver supports one 8-bit target on
-either of the two hardware chip selects.
-
-The flash controller is fixed. An open MTD device pins its module, but
-sysfs unbind bypasses that reference and can release the live
-controller state. Suppress manual bind/unbind until the MTD devices
-can be detached safely.
-
-Only probe the shared controller when it describes an enabled NAND
-interface. A parallel or serial flash configuration may omit it.
-
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- drivers/mtd/nand/raw/Kconfig       |  11 +
- drivers/mtd/nand/raw/Makefile      |   1 +
- drivers/mtd/nand/raw/cs752x_nand.c | 773 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 785 insertions(+)
-
-diff --git a/drivers/mtd/nand/raw/Kconfig b/drivers/mtd/nand/raw/Kconfig
-index 1f4053e53..d4796a7f1 100644
---- a/drivers/mtd/nand/raw/Kconfig
-+++ b/drivers/mtd/nand/raw/Kconfig
-@@ -12,6 +12,17 @@ if MTD_RAW_NAND
- 
- comment "Raw/parallel NAND flash controllers"
- 
-+config MTD_NAND_CS752X
-+	tristate "Cortina Systems CS7542 NAND controller"
-+	depends on OF && HAS_IOMEM
-+	help
-+	  Support the CS7542 controller with programmed I/O, software ECC, and
-+	  hardware Hamming ECC compatible with existing Almond+ firmware.
-+	  Transfers use bounded polling and the native command sequencer.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called cs752x_nand.
-+
- config MTD_NAND_DENALI
- 	tristate
- 
-diff --git a/drivers/mtd/nand/raw/Makefile b/drivers/mtd/nand/raw/Makefile
-index 619760138..3562f8940 100644
---- a/drivers/mtd/nand/raw/Makefile
-+++ b/drivers/mtd/nand/raw/Makefile
-@@ -71,3 +71,4 @@ nand-objs += nand_micron.o
- nand-objs += nand_sandisk.o
- nand-objs += nand_samsung.o
- nand-objs += nand_toshiba.o
-+obj-$(CONFIG_MTD_NAND_CS752X) += cs752x_nand.o
-diff --git a/drivers/mtd/nand/raw/cs752x_nand.c b/drivers/mtd/nand/raw/cs752x_nand.c
-new file mode 100644
-index 000000000..e82e25481
---- /dev/null
-+++ b/drivers/mtd/nand/raw/cs752x_nand.c
-@@ -0,0 +1,773 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/kernel.h>
-+#include <linux/slab.h>
-+#include <linux/module.h>
-+#include <linux/sched.h>
-+#include <linux/platform_device.h>
-+#include <linux/reset.h>
-+#include <linux/mtd/mtd.h>
-+#include <linux/mtd/rawnand.h>
-+#include <linux/mtd/partitions.h>
-+#include <linux/bitops.h>
-+#include <linux/err.h>
-+#include <linux/unaligned.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/jiffies.h>
-+#include <linux/ktime.h>
-+#include <linux/of.h>
-+
-+#define CS75XX_PIO_TIMEOUT_MS	100
-+#define CS75XX_PIO_WORD_TIMEOUT_US	10000
-+#define CS75XX_STATUS_POLL_US	20
-+#define CS75XX_NAND_RESET_TIMING	0x00041703
-+
-+#define FLASH_STATUS		0x08
-+#define FLASH_NF_ACCESS		0x28
-+#define FLASH_NF_COUNT		0x2c
-+#define FLASH_NF_COMMAND	0x30
-+#define FLASH_NF_ADDRESS_1	0x34
-+#define FLASH_NF_ADDRESS_2	0x38
-+#define FLASH_NF_DATA		0x3c
-+#define FLASH_NF_TIMING		0x40
-+#define FLASH_NF_ECC_STATUS	0x44
-+#define FLASH_NF_ECC_CONTROL	0x48
-+#define FLASH_NF_ECC_OOB	0x4c
-+#define FLASH_NF_ECC_GEN0	0x50
-+#define FLASH_FLASH_ACCESS_START 0xa4
-+#define FLASH_NF_ECC_RESET	0xa8
-+#define FLASH_FLASH_INTERRUPT	0xac
-+#define FLASH_NF_BCH_CONTROL	0xd0
-+
-+#define NF_ACCESS_EXTADDR(x)	((x) & 0xff)
-+#define NF_ACCESS_WIDTH8	(0x0 << 10)
-+#define NF_ACCESS_WIDTH32	(0x2 << 10)
-+#define NF_ACCESS_CE_ALT	BIT(15)
-+
-+#define NF_CNT_CMD(x)		((x) & 0x3)
-+#define NF_CNT_ADDR(x)		(((x) & 0x7) << 4)
-+#define NF_CNT_DATA(x)		(((x) & 0x3fff) << 8)
-+#define NF_CNT_OOB(x)		(((x) & 0x3ffU) << 22)
-+#define NCNT_EMPTY_OOB		0x3ff
-+#define NCNT_EMPTY_DATA		0x3fff
-+#define NCNT_EMPTY_ADDR		0x7
-+#define NCNT_EMPTY_CMD		0x3
-+
-+#define FLASH_START_REGREQ	BIT(0)
-+#define FLASH_START_CMD(x)	(((x) & 0x3) << 12)
-+#define FLASH_RD		0x2
-+#define FLASH_WT		0x3
-+
-+#define ECC_RESET_ECC_CLR	BIT(0)
-+#define ECC_RESET_FIFO_CLR	BIT(1)
-+#define ECC_RESET_NF_RESET	BIT(2)
-+
-+#define FLASH_INT_REGIRQ	BIT(0)
-+
-+#define ECC_CTL_CODESEL(x)	(((x) & 0xf) << 4)
-+#define ECC_CTL_EN		BIT(8)
-+
-+#define ECC_STS_STATUS(v)	((v) & 0x3)
-+#define ECC_STS_ERRBIT(v)	(((v) >> 3) & 0xf)
-+#define ECC_STS_ERRBYTE(v)	(((v) >> 7) & 0x1ff)
-+#define ECC_STS_DONE		BIT(31)
-+#define ECC_NO_ERR		0x0
-+#define ECC_1BIT_DATA_ERR	0x1
-+#define ECC_1BIT_ECC_ERR	0x2
-+#define ECC_UNCORRECTABLE	0x3
-+
-+#define FLASH_STATUS_NSTATE_MASK	(0x0f << 8)
-+
-+struct cs752x_nand_host {
-+	struct nand_controller	controller;
-+	struct nand_chip	chip;
-+	struct device		*dev;
-+
-+	void __iomem		*iobase_fl;
-+	u8			cs;
-+	bool			use_hwecc;
-+
-+	u8			*ecc_calc;
-+	u8			*ecc_code;
-+};
-+
-+/* The controller sequences complete transactions; do not split CMD/ADDR. */
-+struct cs752x_nand_op {
-+	u32 command;
-+	u64 address;
-+	unsigned int ncmds;
-+	unsigned int naddrs;
-+	const struct nand_op_instr *data;
-+	unsigned int waitrdy_timeout_ms;
-+	unsigned int delay_ns;
-+	bool wait_ready;
-+};
-+
-+static inline struct cs752x_nand_host *to_host(struct nand_chip *chip)
-+{
-+	return container_of(chip, struct cs752x_nand_host, chip);
-+}
-+
-+static inline u32 fl_readl(struct cs752x_nand_host *h, u32 reg)
-+{
-+	return readl(h->iobase_fl + reg);
-+}
-+
-+static inline void fl_writel(struct cs752x_nand_host *h, u32 reg, u32 val)
-+{
-+	writel(val, h->iobase_fl + reg);
-+}
-+
-+static int check_flash_ctrl_status(struct cs752x_nand_host *h)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = readl_poll_timeout(h->iobase_fl + FLASH_STATUS, val,
-+				 !(val & FLASH_STATUS_NSTATE_MASK),
-+				 CS75XX_STATUS_POLL_US, 1000000);
-+	if (ret)
-+		dev_err(h->dev, "FLASH_STATUS busy: 0x%x\n", val);
-+	return ret;
-+}
-+
-+static int wait_reg(struct cs752x_nand_host *h, u32 reg, u32 bit, const char *what)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = readl_poll_timeout(h->iobase_fl + reg, val, val & bit,
-+				 CS75XX_STATUS_POLL_US, 2000000);
-+	if (ret)
-+		dev_err(h->dev, "%s timeout\n", what);
-+	return ret;
-+}
-+
-+static void reset_ecc_bch_registers(struct cs752x_nand_host *h)
-+{
-+	fl_writel(h, FLASH_NF_ECC_RESET, ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR);
-+	fl_writel(h, FLASH_FLASH_INTERRUPT, FLASH_INT_REGIRQ);
-+	fl_writel(h, FLASH_NF_ECC_RESET, ECC_RESET_ECC_CLR);
-+	fl_writel(h, FLASH_NF_BCH_CONTROL, 0);
-+	fl_writel(h, FLASH_NF_ECC_CONTROL, 0);
-+}
-+
-+static void cs752x_nand_reset_fsm(struct cs752x_nand_host *h)
-+{
-+	fl_writel(h, FLASH_NF_ECC_CONTROL, 0);
-+	fl_writel(h, FLASH_NF_ECC_RESET,
-+		  ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR | ECC_RESET_NF_RESET);
-+}
-+
-+static int cs752x_page_op_begin(struct cs752x_nand_host *h)
-+{
-+	int ret = check_flash_ctrl_status(h);
-+
-+	if (ret) {
-+		cs752x_nand_reset_fsm(h);
-+		return ret;
-+	}
-+	reset_ecc_bch_registers(h);
-+	return 0;
-+}
-+
-+static int cs752x_nand_words(struct cs752x_nand_host *h, u8 *buf,
-+			     unsigned int len, bool write, u64 deadline)
-+{
-+	u32 value;
-+	unsigned int i;
-+	int ret;
-+
-+	if (len % sizeof(u32))
-+		return -EINVAL;
-+	for (i = 0; i < len; i += sizeof(u32)) {
-+		u64 now = ktime_get_ns();
-+		u64 timeout;
-+
-+		if (now >= deadline)
-+			return -ETIMEDOUT;
-+		if (write)
-+			fl_writel(h, FLASH_NF_DATA, get_unaligned_le32(buf + i));
-+		fl_writel(h, FLASH_FLASH_ACCESS_START,
-+			  FLASH_START_REGREQ | FLASH_START_CMD(write ? FLASH_WT : FLASH_RD));
-+		timeout = min_t(u64, DIV_ROUND_UP_ULL(deadline - now, NSEC_PER_USEC),
-+				CS75XX_PIO_WORD_TIMEOUT_US);
-+		ret = readl_poll_timeout(h->iobase_fl + FLASH_FLASH_ACCESS_START,
-+					 value, !(value & FLASH_START_REGREQ),
-+					 0, timeout);
-+		if (ret)
-+			return ret;
-+		if (!write)
-+			put_unaligned_le32(fl_readl(h, FLASH_NF_DATA), buf + i);
-+	}
-+	return 0;
-+}
-+
-+static int fill_hamming_oob_data(struct cs752x_nand_host *h)
-+{
-+	struct nand_chip *chip = &h->chip;
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	u8 *ecc_calc = h->ecc_calc;
-+	int eccsteps = chip->ecc.steps, eccbytes = chip->ecc.bytes;
-+	int i, j, ret;
-+
-+	ret = wait_reg(h, FLASH_NF_ECC_STATUS, ECC_STS_DONE, "ecc gen");
-+	if (ret)
-+		return ret;
-+	fl_writel(h, FLASH_NF_ECC_CONTROL,
-+		  fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_EN);
-+
-+	for (i = 0, j = 0; eccsteps; eccsteps--, i++, j += eccbytes) {
-+		u32 v = fl_readl(h, FLASH_NF_ECC_GEN0 + 4 * i);
-+
-+		ecc_calc[j]     = v & 0xff;
-+		ecc_calc[j + 1] = (v >> 8) & 0xff;
-+		ecc_calc[j + 2] = (v >> 16) & 0xff;
-+	}
-+	return mtd_ooblayout_set_eccbytes(mtd, ecc_calc, chip->oob_poi, 0,
-+					  chip->ecc.total);
-+}
-+
-+static int hamming_correct(struct cs752x_nand_host *h, u8 *buf, int page)
-+{
-+	struct nand_chip *chip = &h->chip;
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	u8 *ecc_code = h->ecc_code;
-+	int eccsteps = chip->ecc.steps, eccbytes = chip->ecc.bytes;
-+	int eccsize = chip->ecc.size;
-+	int i, max_bitflips = 0, ret;
-+	u8 *p = buf;
-+
-+	ret = wait_reg(h, FLASH_NF_ECC_STATUS, ECC_STS_DONE, "ecc gen");
-+	if (ret)
-+		return ret;
-+	fl_writel(h, FLASH_NF_ECC_CONTROL,
-+		  fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_EN);
-+
-+	ret = mtd_ooblayout_get_eccbytes(mtd, ecc_code, chip->oob_poi, 0, chip->ecc.total);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; eccsteps; eccsteps--, i += eccbytes, p += eccsize) {
-+		u32 sts, ctl;
-+		int step = i / eccbytes;
-+
-+		fl_writel(h, FLASH_NF_ECC_OOB,
-+			  ecc_code[i] | (ecc_code[i + 1] << 8) | (ecc_code[i + 2] << 16));
-+		ctl = fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_CODESEL(0xf);
-+		fl_writel(h, FLASH_NF_ECC_CONTROL, ctl | ECC_CTL_CODESEL(step));
-+
-+		sts = fl_readl(h, FLASH_NF_ECC_STATUS);
-+		switch (ECC_STS_STATUS(sts)) {
-+		case ECC_NO_ERR:
-+			break;
-+		case ECC_1BIT_DATA_ERR:
-+			if (ECC_STS_ERRBYTE(sts) >= eccsize || ECC_STS_ERRBIT(sts) >= 8) {
-+				mtd->ecc_stats.failed++;
-+				break;
-+			}
-+			p[ECC_STS_ERRBYTE(sts)] ^= BIT(ECC_STS_ERRBIT(sts));
-+			mtd->ecc_stats.corrected++;
-+			max_bitflips = max(max_bitflips, 1);
-+			dev_dbg(h->dev, "page %d step %d: 1-bit data error corrected\n",
-+				page, step);
-+			break;
-+		case ECC_1BIT_ECC_ERR:
-+			mtd->ecc_stats.corrected++;
-+			max_bitflips = max(max_bitflips, 1);
-+			dev_dbg(h->dev, "page %d step %d: 1-bit ecc error\n", page, step);
-+			break;
-+		case ECC_UNCORRECTABLE:
-+			mtd->ecc_stats.failed++;
-+			dev_dbg(h->dev, "page %d step %d: uncorrectable\n", page, step);
-+			break;
-+		}
-+	}
-+	return max_bitflips;
-+}
-+
-+static int cs752x_nand_wait_ready(struct cs752x_nand_host *h,
-+				  unsigned int timeout_ms)
-+{
-+	const struct nand_interface_config *conf;
-+	u32 value;
-+
-+	/* R/B can remain high for tWB after a command has been issued. */
-+	conf = nand_get_interface_config(&h->chip);
-+	ndelay(NAND_COMMON_TIMING_NS(conf, tWB_max));
-+
-+	/* nflash_rbIn_d is the sampled NAND R/B input, not the FSM state. */
-+	return readl_poll_timeout(h->iobase_fl + FLASH_STATUS, value,
-+				 value & BIT(26), CS75XX_STATUS_POLL_US,
-+				 (u64)timeout_ms * 1000);
-+}
-+
-+static int cs752x_nand_hwecc_op(struct cs752x_nand_host *h,
-+				const struct cs752x_nand_op *p)
-+{
-+	struct nand_chip *chip = &h->chip;
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	bool write = p->data->type == NAND_OP_DATA_OUT_INSTR;
-+	u64 deadline;
-+	u32 count, access;
-+	int ret;
-+
-+	ret = cs752x_page_op_begin(h);
-+	if (ret)
-+		return ret;
-+	fl_writel(h, FLASH_NF_ECC_CONTROL, ECC_CTL_EN);
-+	count = NF_CNT_DATA(mtd->writesize - 1) | NF_CNT_OOB(mtd->oobsize - 1) |
-+		NF_CNT_ADDR(p->naddrs - 1) | NF_CNT_CMD(p->ncmds - 1);
-+	access = NF_ACCESS_WIDTH32 |
-+		 NF_ACCESS_EXTADDR(((p->address >> 16) << chip->page_shift) >> 27);
-+	if (h->cs)
-+		access |= NF_ACCESS_CE_ALT;
-+	fl_writel(h, FLASH_NF_COUNT, count);
-+	fl_writel(h, FLASH_NF_COMMAND, p->command);
-+	fl_writel(h, FLASH_NF_ADDRESS_1, lower_32_bits(p->address));
-+	fl_writel(h, FLASH_NF_ADDRESS_2, upper_32_bits(p->address));
-+	fl_writel(h, FLASH_NF_ACCESS, access);
-+	/* Data and OOB share one transfer budget. */
-+	deadline = ktime_get_ns() + CS75XX_PIO_TIMEOUT_MS * (u64)NSEC_PER_MSEC;
-+	ret = cs752x_nand_words(h, write ? (u8 *)p->data->ctx.data.buf.out :
-+				       p->data->ctx.data.buf.in,
-+			       mtd->writesize, write, deadline);
-+	if (!ret && write) {
-+		u64 ecc_start = ktime_get_ns();
-+
-+		ret = fill_hamming_oob_data(h);
-+		/* ECC completion has its own timeout. */
-+		deadline += ktime_get_ns() - ecc_start;
-+	}
-+	if (!ret)
-+		ret = cs752x_nand_words(h, chip->oob_poi, mtd->oobsize, write, deadline);
-+	if (!ret && p->wait_ready)
-+		ret = cs752x_nand_wait_ready(h, p->waitrdy_timeout_ms);
-+	if (p->delay_ns)
-+		ndelay(p->delay_ns);
-+	if (ret)
-+		cs752x_nand_reset_fsm(h);
-+	/* Read ECC registers remain live until the caller corrects the data. */
-+	return ret;
-+}
-+
-+static int cs752x_nand_pio(struct cs752x_nand_host *h,
-+			   const struct cs752x_nand_op *p, u8 *buf,
-+			   unsigned int len, bool write)
-+{
-+	u64 deadline;
-+	u32 value;
-+	unsigned int i, step = write && len ? sizeof(u32) : 1;
-+	int ret;
-+
-+	ret = cs752x_page_op_begin(h);
-+	if (ret)
-+		return ret;
-+	fl_writel(h, FLASH_NF_COUNT,
-+		  NF_CNT_OOB(NCNT_EMPTY_OOB) |
-+		  NF_CNT_DATA(len ? len - 1 : NCNT_EMPTY_DATA) |
-+		  NF_CNT_ADDR(p->naddrs ? p->naddrs - 1 : NCNT_EMPTY_ADDR) |
-+		  NF_CNT_CMD(p->ncmds ? p->ncmds - 1 : NCNT_EMPTY_CMD));
-+	fl_writel(h, FLASH_NF_COMMAND, p->command);
-+	fl_writel(h, FLASH_NF_ADDRESS_1, lower_32_bits(p->address));
-+	fl_writel(h, FLASH_NF_ADDRESS_2, upper_32_bits(p->address));
-+	/*
-+	 * Explicit row cycles are in ADDRESS_1/_2. Match the vendor erase
-+	 * and OOB register-PIO paths, which leave aperture EXTADDR zero.
-+	 */
-+	fl_writel(h, FLASH_NF_ACCESS,
-+		  (write && len ? NF_ACCESS_WIDTH32 : NF_ACCESS_WIDTH8) |
-+		  (h->cs ? NF_ACCESS_CE_ALT : 0));
-+
-+	/* The PIO transfer has one budget, independent of the NAND R/B wait. */
-+	deadline = ktime_get_ns() + CS75XX_PIO_TIMEOUT_MS * (u64)NSEC_PER_MSEC;
-+	for (i = 0; i < max(len, 1U); i += step) {
-+		u64 now = ktime_get_ns();
-+
-+		if (now >= deadline) {
-+			ret = -ETIMEDOUT;
-+			goto out;
-+		}
-+		if (write && len)
-+			fl_writel(h, FLASH_NF_DATA, get_unaligned_le32(buf + i));
-+		fl_writel(h, FLASH_FLASH_ACCESS_START,
-+			  FLASH_START_REGREQ | FLASH_START_CMD(write ? FLASH_WT : FLASH_RD));
-+		/* Poll without sleeping and measure the remaining wall-clock time. */
-+		ret = readl_poll_timeout(h->iobase_fl + FLASH_FLASH_ACCESS_START,
-+					 value, !(value & FLASH_START_REGREQ), 0,
-+					 DIV_ROUND_UP_ULL(deadline - now, NSEC_PER_USEC));
-+		if (ret)
-+			goto out;
-+		if (!write && len)
-+			buf[i] = fl_readl(h, FLASH_NF_DATA) >> ((i % 4) * 8);
-+	}
-+	ret = p->wait_ready ? cs752x_nand_wait_ready(h, p->waitrdy_timeout_ms) : 0;
-+	if (p->delay_ns)
-+		ndelay(p->delay_ns);
-+out:
-+	fl_writel(h, FLASH_NF_ECC_RESET,
-+		  ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR | ECC_RESET_NF_RESET);
-+	return ret;
-+}
-+
-+static int cs752x_nand_exec_subop(struct nand_chip *chip,
-+				  const struct nand_subop *subop)
-+{
-+	struct cs752x_nand_host *h = to_host(chip);
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	struct cs752x_nand_op p = {};
-+	unsigned int len = 0, i;
-+	u8 *buf = NULL;
-+	bool write = false;
-+	int ret;
-+
-+	for (i = 0; i < subop->ninstrs; i++) {
-+		const struct nand_op_instr *instr = &subop->instrs[i];
-+		unsigned int off, j;
-+
-+		p.delay_ns = max(p.delay_ns, instr->delay_ns);
-+		switch (instr->type) {
-+		case NAND_OP_CMD_INSTR:
-+			p.command |= (u32)instr->ctx.cmd.opcode << (p.ncmds * 8);
-+			p.ncmds++;
-+			break;
-+		case NAND_OP_ADDR_INSTR:
-+			off = nand_subop_get_addr_start_off(subop, i);
-+			p.naddrs = nand_subop_get_num_addr_cyc(subop, i);
-+			for (j = 0; j < p.naddrs; j++)
-+				p.address |= (u64)instr->ctx.addr.addrs[off + j] << (j * 8);
-+			break;
-+		case NAND_OP_DATA_IN_INSTR:
-+		case NAND_OP_DATA_OUT_INSTR:
-+			p.data = instr;
-+			write = instr->type == NAND_OP_DATA_OUT_INSTR;
-+			off = nand_subop_get_data_start_off(subop, i);
-+			len = nand_subop_get_data_len(subop, i);
-+			buf = write ? (u8 *)instr->ctx.data.buf.out + off :
-+				      instr->ctx.data.buf.in + off;
-+			break;
-+		case NAND_OP_WAITRDY_INSTR:
-+			p.wait_ready = true;
-+			p.waitrdy_timeout_ms = instr->ctx.waitrdy.timeout_ms;
-+			break;
-+		}
-+	}
-+
-+	if (!p.ncmds && !p.data) {
-+		ret = cs752x_nand_wait_ready(h, p.waitrdy_timeout_ms);
-+		if (p.delay_ns)
-+			ndelay(p.delay_ns);
-+		return ret;
-+	}
-+
-+	if (h->use_hwecc && p.data && p.ncmds == 2 && p.naddrs >= 4 &&
-+	    !(p.address & 0xffff) && len == mtd->writesize)
-+		return cs752x_nand_hwecc_op(h, &p);
-+
-+	/* The register engine starts a reset command in write mode. */
-+	if (!p.data && p.ncmds == 1 && p.command == NAND_CMD_RESET)
-+		write = true;
-+	return cs752x_nand_pio(h, &p, buf, len, write);
-+}
-+
-+static const struct nand_op_parser_pattern cs752x_nand_patterns[] = {
-+	NAND_OP_PARSER_PATTERN(cs752x_nand_exec_subop,
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(false),
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(true),
-+			       NAND_OP_PARSER_PAT_ADDR_ELEM(false, 5),
-+			       NAND_OP_PARSER_PAT_DATA_OUT_ELEM(false, NCNT_EMPTY_DATA),
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(true),
-+			       NAND_OP_PARSER_PAT_WAITRDY_ELEM(true)),
-+	NAND_OP_PARSER_PATTERN(cs752x_nand_exec_subop,
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(false),
-+			       NAND_OP_PARSER_PAT_ADDR_ELEM(true, 5),
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(true),
-+			       NAND_OP_PARSER_PAT_WAITRDY_ELEM(true),
-+			       NAND_OP_PARSER_PAT_DATA_IN_ELEM(false, NCNT_EMPTY_DATA)),
-+	NAND_OP_PARSER_PATTERN(cs752x_nand_exec_subop,
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(false),
-+			       NAND_OP_PARSER_PAT_ADDR_ELEM(true, 5),
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(true),
-+			       NAND_OP_PARSER_PAT_WAITRDY_ELEM(true)),
-+	NAND_OP_PARSER_PATTERN(cs752x_nand_exec_subop,
-+			       NAND_OP_PARSER_PAT_WAITRDY_ELEM(false)),
-+};
-+
-+static const struct nand_op_parser cs752x_nand_op_parser = {
-+	.patterns = cs752x_nand_patterns,
-+	.npatterns = ARRAY_SIZE(cs752x_nand_patterns),
-+};
-+
-+static int cs752x_nand_exec_op(struct nand_chip *chip,
-+			       const struct nand_operation *op, bool check_only)
-+{
-+	unsigned int i;
-+	int ret;
-+
-+	if (!op->ninstrs || (op->cs && !(check_only && op->cs == UINT_MAX)))
-+		return -EOPNOTSUPP;
-+
-+	for (i = 0; i < op->ninstrs; i++) {
-+		const struct nand_op_instr *instr = &op->instrs[i];
-+
-+		switch (instr->type) {
-+		case NAND_OP_ADDR_INSTR:
-+			if (!instr->ctx.addr.naddrs || instr->ctx.addr.naddrs > 5)
-+				return -EOPNOTSUPP;
-+			break;
-+		case NAND_OP_DATA_OUT_INSTR:
-+			if (instr->ctx.data.len % sizeof(u32))
-+				return -EOPNOTSUPP;
-+			fallthrough;
-+		case NAND_OP_DATA_IN_INSTR:
-+			if (!instr->ctx.data.len ||
-+			    instr->ctx.data.len > NCNT_EMPTY_DATA)
-+				return -EOPNOTSUPP;
-+			break;
-+		case NAND_OP_WAITRDY_INSTR:
-+			if (!instr->ctx.waitrdy.timeout_ms)
-+				return -EOPNOTSUPP;
-+			break;
-+		case NAND_OP_CMD_INSTR:
-+			/* The PIO path resets the FSM between command sequences. */
-+			if (instr->ctx.cmd.opcode == NAND_CMD_READCACHESEQ ||
-+			    instr->ctx.cmd.opcode == NAND_CMD_READCACHEEND)
-+				return -EOPNOTSUPP;
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+
-+	ret = nand_op_parser_exec_op(chip, &cs752x_nand_op_parser, op, true);
-+	if (ret || check_only)
-+		return ret;
-+
-+	return nand_op_parser_exec_op(chip, &cs752x_nand_op_parser, op, false);
-+}
-+
-+static int cs752x_nand_read_page_hwecc(struct nand_chip *chip, u8 *buf,
-+				       int oob_required, int page)
-+{
-+	struct cs752x_nand_host *h = to_host(chip);
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	int ret;
-+
-+	h->use_hwecc = true;
-+	ret = nand_read_page_op(chip, page, 0, buf, mtd->writesize);
-+	h->use_hwecc = false;
-+	if (ret)
-+		return ret;
-+	ret = hamming_correct(h, buf, page);
-+	if (ret == -ETIMEDOUT)
-+		cs752x_nand_reset_fsm(h);
-+	return ret;
-+}
-+
-+static int cs752x_nand_write_page_hwecc(struct nand_chip *chip, const u8 *buf,
-+					int oob_required, int page)
-+{
-+	struct cs752x_nand_host *h = to_host(chip);
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	int ret;
-+
-+	h->use_hwecc = true;
-+	ret = nand_prog_page_op(chip, page, 0, buf, mtd->writesize);
-+	h->use_hwecc = false;
-+	return ret;
-+}
-+
-+static int cs752x_nand_attach_chip(struct nand_chip *chip)
-+{
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	struct cs752x_nand_host *h = to_host(chip);
-+	int ecc_total, ret;
-+
-+	/* The data port transfers four bytes per register write on an x8 bus. */
-+	if (chip->options & NAND_BUSWIDTH_16 ||
-+	    mtd->writesize + mtd->oobsize > NCNT_EMPTY_DATA ||
-+	    mtd->writesize % sizeof(u32) || mtd->oobsize % sizeof(u32))
-+		return -EOPNOTSUPP;
-+
-+	chip->ecc.read_page_raw = nand_monolithic_read_page_raw;
-+	chip->ecc.write_page_raw = nand_monolithic_write_page_raw;
-+
-+	switch (chip->ecc.engine_type) {
-+	case NAND_ECC_ENGINE_TYPE_NONE:
-+	case NAND_ECC_ENGINE_TYPE_SOFT:
-+		ret = check_flash_ctrl_status(h);
-+		if (ret)
-+			return ret;
-+		reset_ecc_bch_registers(h);
-+		return 0;
-+	case NAND_ECC_ENGINE_TYPE_ON_HOST:
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/*
-+	 * The hardware also has Hamming-512 and BCH engines. This driver
-+	 * implements the Hamming-256 format used by the existing flash.
-+	 */
-+	if ((mtd->writesize != SZ_2K && mtd->writesize != SZ_4K) ||
-+	    (mtd->oobsize != 64 && mtd->oobsize != 128) ||
-+	    (chip->ecc.placement != NAND_ECC_PLACEMENT_UNKNOWN &&
-+	     chip->ecc.placement != NAND_ECC_PLACEMENT_OOB) ||
-+	    (chip->ecc.algo != NAND_ECC_ALGO_UNKNOWN &&
-+	     chip->ecc.algo != NAND_ECC_ALGO_HAMMING) ||
-+	    (chip->ecc.size && chip->ecc.size != 256) ||
-+	    (chip->ecc.strength && chip->ecc.strength != 1))
-+		return -EINVAL;
-+
-+	ecc_total = mtd->writesize / 256 * 3;
-+	/* The standard Hamming layout reserves the last 24 or 48 OOB bytes. */
-+	if (ecc_total > (mtd->oobsize == 64 ? 24 : 48))
-+		return -EINVAL;
-+	/*
-+	 * The page callbacks generate and write ECC for every step. Partial
-+	 * programming needs to leave the ECC of untouched steps erased so a
-+	 * later write can program their data and ECC together.
-+	 */
-+	chip->options |= NAND_NO_SUBPAGE_WRITE;
-+	chip->ecc.placement = NAND_ECC_PLACEMENT_OOB;
-+	chip->ecc.algo = NAND_ECC_ALGO_HAMMING;
-+	chip->ecc.size = 256;
-+	chip->ecc.bytes = 3;
-+	chip->ecc.strength = 1;
-+
-+	h->ecc_calc = devm_kzalloc(h->dev, mtd->oobsize, GFP_KERNEL);
-+	h->ecc_code = devm_kzalloc(h->dev, mtd->oobsize, GFP_KERNEL);
-+	if (!h->ecc_calc || !h->ecc_code)
-+		return -ENOMEM;
-+
-+	mtd_set_ooblayout(mtd, nand_get_large_page_hamming_ooblayout());
-+
-+	chip->ecc.read_page	 = cs752x_nand_read_page_hwecc;
-+	chip->ecc.write_page	 = cs752x_nand_write_page_hwecc;
-+
-+	return 0;
-+}
-+
-+static const struct nand_controller_ops cs752x_nand_controller_ops = {
-+	.attach_chip = cs752x_nand_attach_chip,
-+	.exec_op = cs752x_nand_exec_op,
-+};
-+
-+static int cs752x_nand_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cs752x_nand_host *h;
-+	struct nand_chip *chip;
-+	struct mtd_info *mtd;
-+	struct reset_control *reset;
-+	struct clk *clk;
-+	u32 cs;
-+	int err;
-+
-+	struct device_node *controller __free(device_node) =
-+		of_get_available_child_by_name(dev->of_node, "nand-controller");
-+	if (!controller)
-+		return -ENODEV;
-+
-+	if (of_get_available_child_count(controller) != 1)
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "one connected NAND target is supported\n");
-+
-+	struct device_node *flash __free(device_node) =
-+		of_get_next_available_child(controller, NULL);
-+	if (!flash || !of_node_name_eq(flash, "nand"))
-+		return dev_err_probe(dev, -ENODEV, "missing NAND chip node\n");
-+	err = of_property_read_u32(flash, "reg", &cs);
-+	if (err || cs > 1)
-+		return dev_err_probe(dev, -EINVAL, "invalid chip select\n");
-+
-+	h = devm_kzalloc(dev, sizeof(*h), GFP_KERNEL);
-+	if (!h)
-+		return -ENOMEM;
-+	h->dev = dev;
-+
-+	clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "AXI clock\n");
-+
-+	err = devm_clk_rate_exclusive_get(dev, clk);
-+	if (err)
-+		return dev_err_probe(dev, err, "hold the NAND clock rate\n");
-+
-+	reset = devm_reset_control_get_optional_shared_deasserted(dev, NULL);
-+	if (IS_ERR(reset))
-+		return dev_err_probe(dev, PTR_ERR(reset), "flash reset\n");
-+
-+	h->iobase_fl = devm_platform_ioremap_resource_byname(pdev, "regs");
-+	if (IS_ERR(h->iobase_fl))
-+		return PTR_ERR(h->iobase_fl);
-+
-+	cs752x_nand_reset_fsm(h);
-+	err = check_flash_ctrl_status(h);
-+	if (err)
-+		return err;
-+
-+	/* Use the controller's default asynchronous bus timing. */
-+	fl_writel(h, FLASH_NF_TIMING, CS75XX_NAND_RESET_TIMING);
-+
-+	nand_controller_init(&h->controller);
-+	h->controller.ops = &cs752x_nand_controller_ops;
-+
-+	chip = &h->chip;
-+	mtd = nand_to_mtd(chip);
-+	chip->controller = &h->controller;
-+	h->cs = cs;
-+	nand_set_flash_node(chip, flash);
-+	nand_set_controller_data(chip, h);
-+	mtd->dev.parent = dev;
-+
-+	err = nand_scan(chip, 1);
-+	if (err)
-+		return dev_err_probe(dev, err, "NAND scan failed\n");
-+
-+	/* Register polling can sleep. Do not expose a panic-write path. */
-+	mtd->_panic_write = NULL;
-+
-+	err = mtd_device_register(mtd, NULL, 0);
-+	if (err) {
-+		nand_cleanup(chip);
-+		return err;
-+	}
-+
-+	platform_set_drvdata(pdev, h);
-+	return 0;
-+}
-+
-+static void cs752x_nand_remove(struct platform_device *pdev)
-+{
-+	struct cs752x_nand_host *h = platform_get_drvdata(pdev);
-+	struct nand_chip *chip = &h->chip;
-+
-+	WARN_ON(mtd_device_unregister(nand_to_mtd(chip)));
-+	nand_cleanup(chip);
-+}
-+
-+static const struct of_device_id cs752x_nand_dt_ids[] = {
-+	{ .compatible = "cortina,cs7542-flash" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, cs752x_nand_dt_ids);
-+
-+static struct platform_driver cs752x_nand_driver = {
-+	.driver = {
-+		.name	= "cs752x_nand",
-+		.of_match_table = cs752x_nand_dt_ids,
-+		/* Fixed flash has no safe manual detach with active MTD users. */
-+		.suppress_bind_attrs = true,
-+	},
-+	.probe		= cs752x_nand_probe,
-+	.remove		= cs752x_nand_remove,
-+};
-+module_platform_driver(cs752x_nand_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("NAND flash driver for Cortina CS7542");
-+MODULE_ALIAS("platform:cs752x_nand");
-
--- 
-2.53.0
-
+> +{
+> +	struct device_node *np =3D priv->pdev->dev.of_node;
+> +	int link_id, mii_proto;
+> +	u32 reg =3D *val;
+>=20
+>  	/* Update the link MII protocol through parsing phy-mode */
+>  	for_each_available_child_of_node_scoped(np, child) {
 
