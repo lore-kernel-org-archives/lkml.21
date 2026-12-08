@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758211;
-	b=LEmCl+LyNTpoyDWaZypGYru0m2Y/zHW1/p/arsuLnTsvgvYX9syeRWT0lwJNgfBoWmsM
-	 YBKozaICHMAcCrGl3GBJp2tEn09eKCM+lV1Y/SUrt5zDEFFdq0wnuSEBLN72idvh7xmPB
-	 0jCRWhuyYET7FW0ym5TZAcAF6yuLFiiW2uTUAYy6BA1Lc6/OGtLIUZ3ou43M8XNzbSB51
-	 RFQD3Xyt7/Wik9dZoE+wJiW2u4CND6PDWpVSksD1ymmynfuNjjCNVquIOms8LJMybaggn
-	 XKQK5MldNgylE91P+UlFKeD2ltGETBlzrel9cAjpVlCgtGvQmVLEVtvkrIzdelWCBLQ==
+	t=1796758285;
+	b=CpBHdqWMk4RX/zGnPKuPE++Yhz3vAp5pzaWNwWyeVLiVdkmz8HGlhkICimUjOqEqniBb
+	 0mbPNTyqapUUm6IHzgaVpu8hUpvWIdZ3U2UAJXSKEnvuS4xy6i5Ew1j6+futcPxp5julY
+	 DN/mSGwd/N6sAiOeRpz7tCa/NdMKuvb2lVQBKA35PVj8Ek+zEOf/wsrRV7k2g+KtuV6jL
+	 tB5YNM4EIT7Y7/UgKqYKNBdHy4/RTBodY8CkqRrZmgT+sUP0jf4Pi/SZjiq6+UzXMBUaP
+	 29WN5KN97Boahn3McQhap+SLBqtQS6/9ESlDKAAcpD0PgMnnRW9vg8CZBOPpBlHfS3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758211;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yXSD1+p/aOpZpKGJIVCm7eabF9Bww/FrjS7HSubrWNc=;
-	b=XlGe2WJPUI9PsOyWSv2ZAtAYIj2/7QrCWnh115+dW1nR0P1IF24IKVjJ9CFcS55q1hsx
-	 w9vEor50U2zRCTAMIC9osiioq7szANv8v+EgslaPuoJmRkmR40MGI/p+LJeKUfKFGrz/j
-	 1V0zZQxK1/ipzUL05K8eZ4sF8EW9j2YcN2xSOGDfhhZYC/7nbauzAY1ZPZ4xqVzQGRwcq
-	 Y4bZxYjV5SW+jTsfh39KLDBRb6z9jLJ/owNapkX5QHyJleUWbuKoUFjN9MxIca7PY9FzG
-	 h4XQjinSpR1pFiYPmYV3+l7AEGvJLXVB5TTqqrqKHTq4Qv0qZj8o2eT1Fb7Da4YBhYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758285;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=8wNYiJkmMmo6pwJPEs5d84UkRXe/2x0aBIyhe12wlNk=;
+	b=TlMkC+CXpX0lt7vR7KTUFKruYNCPq8EvntdxLadpfvLZh6DrHskroe036l7j7n9RF3zm
+	 IPfNhOpKzCJZfy3j4kX0vHuJRTfypUDGp/RdTXq+lk94l1teH8Lrj6JystHFh41CULI3/
+	 OwXaX68K6YlFtsZB1a5Mbax2xliPSL6IEQxyqIaMUIpdvpNbCLy2BRwH+F6f9psQglRBV
+	 6NUHPvnhCrITj+cFCby1jDQpKRXp/pmpDna67rQAWnQZGomxaIzuD1v6n/JtTT3C1eqaP
+	 L9Oz6iEjcxgra3iAWmWUsZ/A49I9Ioh+9yxsqywPo04KXn3hWpngbs4Zpfl/y9PLo4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="n/mnJl9O";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Imgk2Nx6;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SZ4XR8A5;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256D5606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:30:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256D5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B177B606A31D;
+	Tue,  8 Dec 2026 19:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B177B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n/mnJl9O;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Imgk2Nx6
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8IqLwP3066523
-	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 19:30:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	yXSD1+p/aOpZpKGJIVCm7eabF9Bww/FrjS7HSubrWNc=; b=n/mnJl9ORrC/qSqw
-	/xENkJUZ4pRuJxTqpiPkNCaEBRfKETavnlR4ynwPzaoZSkPOmEY42agu0cKxVc6o
-	AQyXWSDW2Qjj3Q1pzs+8DqNmmOkRhYXks377/urhtv71EohUx2AY6yRHHaDeSbHc
-	DFYKGAhfYvOQodSLcJbOBJGT3FYPwIwFWRdJioNX8DDhF+i+uInrVjzxZ81GhFgf
-	7m7XhRrQM8qNPqocZtN2v2IpZHmb21DW/cf0WFtA60Zghn2mrnuKoc6yicuD6xHm
-	xsZwM3IHhtDgPQWvlKFo5kUq0TMuCDjhM8J0aDCqic5dnapZllyugenc2aBNncql
-	94JdUw==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jebeabcxj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:30:10 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d8f1605f88so31486137.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:30:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796758209; x=1797363009; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yXSD1+p/aOpZpKGJIVCm7eabF9Bww/FrjS7HSubrWNc=;
-        b=Imgk2Nx6Xrz4GHfG6BJEvJtR1oDMyWktzcEXTfCxG8JvZ+xY1O98XAhkccOdMUeGOF
-         Qx+60EAvKPtByQw1Bf22dfmOWKCI//7t0GajfMuuSUp4N4JPgvMZ2TK45dEtkhuQwPKA
-         a0ZCcZb4CsrX29Je27EGIJQFNpuOONTkxr3Ra9sgGs+JcZdNDW7Q+UzCi0rdZ/I8biPL
-         TJxgw0bhxZ8xYx9Gmp9Q4Hr+73WYKQW8/6vah0alK2DXIkeXgy2+jouQ98bOnTLSxn3g
-         NbJOalvKDujXhFI90DA8ck/m0ojYg6KGkHrLYLtR+RYJyFnhbhZi+32XCmRH0DSAocT/
-         pSOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758209; x=1797363009;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yXSD1+p/aOpZpKGJIVCm7eabF9Bww/FrjS7HSubrWNc=;
-        b=SCK40pZEMZhem6MhvFBnhlInoRn+qdt/faOwefNPKMiwzEJaaxyw0mxbxqLQHxPcnM
-         +APuckt19oKwxe99zOUHyeply2IxLeBhqoln8azHAa5bxuHyiBBl269DXXT+LJ2FhXH3
-         l6+st5dCMom7tZBGxRGYSkYSxxoKnMFpB6OQyQSLvMQ8VutOQsaQ7Ie5wTceY2S90hI/
-         H4tvoj8ue8u3Jd997i+2t2E/hNiwer2z9WkBwkgsOCHNEtCd2UCIiiGx7lEQ/mm301Z+
-         hPpxv21sNb02+FmXoES/eIpSrS+l5XGinYqaDxwibP+upkW7xBZoq98FL4P02LDMJU2v
-         177Q==
-X-Forwarded-Encrypted: i=1; AL+hErGIsVnsl9eWTUSsnULuLM3wuXrRyckMmi0WBitFlx3EQRikRlJ3UrQv7tVFj6otbDCI9yE4qU8c8j5a8CU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYtq6HaayukeB+Dkdz4bkfwEzqXbW63qc6yXSz1JeqU9ueCy6B
-	4tIyPW3kW6ccbXGA8V41xi9mCqW0+Fa6mm21XaQR93nbv59wgCJu4rxYwFhHqqALalFha7o5KBq
-	t+yeCLEGCxAkweoLliQ2MFQvTghyg+1BZdwP/wqV7iWMdcQJmPKJZPV7kO2xJosjH7VW/b+npwy
-	Y=
-X-Gm-Gg: AZFdTZe5cBYNX8R99Yb5mnPRwPRc73xgUSH8qOAAhukv+A9FoHqnDSaM9Zyj5iJBvFM
-	GtS7T/602WLGRGsUwFaNvZyOdu2z0wUIYY/ExuLhH0wHYRUiuya2IhI+fYegNJfPjwF44AsYsmU
-	dQ8+Z8NzYqKQdPYZWuXvoG4StfS6peBiuFNvE8965QLNgSZdatdCEkf/MZKPnnmpLIbZmQUoDS8
-	MuyivixY8cnYsBU758N9BQcHF6cFqpyOZIVb4ntBQ2yG0ielUhqmNsukzAXce+geK3xVpdWDJFZ
-	iaVCy6Wk+LwLmE6TxFhOwSrDEX67FBeGaUTLp8HGGI721TEWtcxYO50UFmZQbyNYAX6kRA4NJS9
-	k+xj0BOjxF8Vdr4tGdI+H7xXNfSMO7LQB9mrUC+SwVF0oMflcOCZc6NpT
-X-Received: by 2002:a05:6102:688c:b0:7db:2856:2dc3 with SMTP id ada2fe7eead31-7db48fc19c0mr144060137.29.1796758209204;
-        Tue, 08 Dec 2026 11:30:09 -0800 (PST)
-X-Received: by 2002:a05:6102:688c:b0:7db:2856:2dc3 with SMTP id ada2fe7eead31-7db48fc19c0mr143964137.29.1796758208106;
-        Tue, 08 Dec 2026 11:30:08 -0800 (PST)
-Received: from [127.0.1.1] ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad849sm974050f8f.49.2026.12.08.11.30.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:30:07 -0800 (PST)
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 21:29:50 +0200
-Subject: [PATCH v3 4/4] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7:
- Describe the Embedded Controller
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SZ4XR8A5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:From:Reply-To;
+	bh=8wNYiJkmMmo6pwJPEs5d84UkRXe/2x0aBIyhe12wlNk=; t=1796758284; x=2112118284; 
+	b=SZ4XR8A5w/9XDVkq/KRBP4QD9VsulbAK8TUq4gI1i7dywXrM6eCID1JBqKDad/IE71Y1kNy+lO6
+	fM5/WPB7x5Wqx3D+/j0c5zwBvjYuNUTMFXFIuctqzULpBmN5N2NxPCviAUEcm5jGWe9lBAP5iSm0A
+	kjWVjBXH6/EhEvDZztIor+InUBlpIHoJDnM26gBVGc69Zefa47ENytv4NkvFS/mF22u1s0SXbrbJh
+	qoWHzsmSQp1CgI45foeeWKOSfWzwXOspgisQOsQTJNiiDFdIgjvmnxRM1NKu0dEJiSgfOtz9JUkyi
+	EuNPPBku4e3Oh+eFJ8o07ABmo4Z2QagiBfFA==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xb0uH-00000003cRA-0TX9;
+	Tue, 08 Dec 2026 20:31:21 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Subject: [PATCH v11 00/16] syscalls: Add a shared table for all archs
+Date: Tue, 08 Dec 2026 16:31:24 -0300
+Message-Id: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,128 +62,198 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-t14s-gen7-ec-v3-4-1cd317a26c74@oss.qualcomm.com>
-References: <20261208-t14s-gen7-ec-v3-0-1cd317a26c74@oss.qualcomm.com>
-In-Reply-To: <20261208-t14s-gen7-ec-v3-0-1cd317a26c74@oss.qualcomm.com>
-To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>,
-        =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        platform-driver-x86@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Hans de Goede <johannes.goede@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1879;
- i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
- bh=vPJYo6J+bT4TpxLqA3/Es0jINXmft0N8ccso7tuTlUQ=;
- b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrGFq0Mm8wLj2Z1PgBgLmpCigouFWXLlQLmdBjv
- oYsRlyKW6KJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxhatAAKCRAbX0TJAJUV
- Vqr/D/0QDfAyug2lhr5Ym2SjOYpuFuWTow7i0LmSH0Rr+xG7mT4aj/fvS3nboaWsY8nQERNXVRO
- uIpJZeH0G3xb35pOrxCT2WQ/PXqkmsiIZgvaClyzNodOmHdf4iihlCccJ8NGKJBYs/a3YrWrTeW
- dU2RJseCzK2dz5qnHmsGJUWrrkzsqAP8NrObQeITAY30SEkXthJ4lmTTiJVcfuWNKGzBQcoSAWj
- 01EfFqRGkHSrGAxDL+mZ4liWIBxjvS7jKIkP8fRqYTlbdoUu/l3Qp1kVXJajBihTCPhTFtBPduF
- 2gPMpsZoZbZiy/o/fYTJffjEnnlhjvbhSBISY+ElwIgvl/F0jlixZRTtyu4b5hNTI8Ruv1CL73+
- yaHjKxjXKfnIljlyohlqIeHq4V7gUxWtyXl0eGi7P19Olu04E9zlTMGftJ2vX2Qd7TaI4o35r/s
- PHVINtHJ8hylmogpQEmTPJ+Sr369eW/StqzRGDTvsmQtVB/0JYOEufXWvuoSNiUOXNEZdXJRWuQ
- jaEFXb/8cGpqKRZijo1Ebk+oAsKCEvhxs9e4OPvlyxydWPDkU0xilAMAjRi3m6KLylmRN1Yn2S6
- /Lz/hLpaPg9qXEftkFYkEpYaXzFosjdVhiADQb+28KfnqiQG1CSTC08NRJlaLyWbu1k8h9yRGZF
- 0MKUgWn6OC/uUgw==
-X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
- fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3MCBTYWx0ZWRfX0gOgcjKPIS0b
- afKhwc0wKKPG+RYL2qpfDrVpwH/S7pevvmdxIRs2CSxTubNJN3vVBkQOnzQvmzJ2lCptrM3sd8c
- LXl08I8SZOknzcrEUFViKCmALQnQKNoIX85YZqvtepcKyC/tPTIaEqcOPx6NnpcTNvrFPa7RXMx
- e8OpCS5zV9F91OHCskAUtmN6zAcKMCOKPnn97czyKUrKSFWb8fwCRh68WtWahSAMPS2R6jqR1vL
- f3ODggHYFpgF5YpeBb67hcE1kiEaMECVMvnbwx5PmH6vKbVGr9WE1z9eKhQGnZiJVihRDIooppy
- lKrLd9lFJ+m9HWG34yvsLjjI2IkyiYLDmVO5d2LUAVHGUTaw4zKhYhHTWYKhUgVW5j/n+q6jXHz
- hVuYFhDPd1wETxUZihaabeAKcZcZR1zS90wcg2vDJs1j0c05+a2pr2p4S/lX+nGfH8q7OJcISsp
- WZyf3bzx2sxcH40MUrA==
-X-Authority-Analysis: v=2.4 cv=UePE26SN c=1 sm=1 tr=0 ts=6b185ac2 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=-ko0rdnKxUD0urDMsK4A:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3MCBTYWx0ZWRfXxSLcUWoYHVDb
- vWVCD+q1zN+XgppxCV7CdzittcXmwBoPn9yacwxA97cVDw9uiWldExK/7Ls/DR2vNGd7ZrDh336
- 6xH1yVRYia10j16opguYTlP7QyuVq70=
-X-Proofpoint-ORIG-GUID: JDH86JJ7bZLKYn5oJCaB14wiDBTXyJp6
-X-Proofpoint-GUID: JDH86JJ7bZLKYn5oJCaB14wiDBTXyJp6
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 bulkscore=0 adultscore=0 spamscore=0 malwarescore=0
- priorityscore=1501 phishscore=0 impostorscore=0 suspectscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080070
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43S207DMAwG4FdBvaYodk4OV7wHQiinboGyorZUT
+ NPenXRIrCgt4tKR8/2W5VM1xD7Fobq/OVV9nNKQukMuAG5vKr+3h12sU8gPFTJUTKOox+5wfK2
+ H4+Bt2z6P1rWxNkjOOXConKvyz/c+Nunzwj4+fdfDh3uJfpypuWOfhrHrj5fcCea+vxMmqFltv
+ ORAJJAH+5B2tk32zndv1Rwx4RLR6wjOiAyigRiFhqZA+BUhtoHwjGgvpEXuJXOyQMQCAVxHxIw
+ ICgzR2CBYgch/IDIjPHDiBrVXzBSIWiBI64jKSBMClySk8g0UiL4iBjZ2omdE+EANRY6q3Aktk
+ Y1JKCMsYlDM2wA8Foj5QQCYXEdMRigAakkkg/EFAmyhgNm4tjxJbbU30QXDWKN+Mefz+QupKgV
+ XOQMAAA==
+X-Change-ID: 20260724-tonyk-syscall_table-928bbb1b26bb
+To: Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmanon <arnd@arndb.de>
+Cc: Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-kbuild@vger.kernel.org, kernel-dev@igalia.com, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ linux-alpha@vger.kernel.org, linux-s390@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev, 
+ linux-mips@vger.kernel.org, sparclinux@vger.kernel.org, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, Ingo Molnar <mingo@redhat.com>, 
+ Magnus Lindholm <linmag7@gmail.com>, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
-The ThinkPad T14s Gen 7 has its embedded controller at 0x28 on QUP
-i2c9 (ACPI \_SB.IC10). It uses a different command protocol than the
-Gen 6 one, so describe it with the Gen 7 compatible. Its interrupt is
-GPIO 66, as on the Gen 6, but the firmware describes it as edge
-triggered, active low. Using a level trigger makes the handler fire
-continuously while the EC holds the line low, with no event pending.
+While implementing a new syscall, we need to wire up it's number to the arch
+table. Since syscall number 403, all architectures are on sync regarding the
+number (except alpha), which make things a lot easier but more repetitive as
+well. Have a look at commit b36d4b6aa88 ("arch: hookup listns() system call"),
+with 15 lines of mostly:
 
-This provides the EC hotkeys, LEDs and keyboard backlight.
+  +470    common  listns                          sys_listns
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+There's already a "common" table shared with a bunch of archs at
+`scripts/syscall.tbl`, but due to historical reasons some archs will never be
+able to move to this table and share all the numbers.
+
+The generic table starts from 403 (clock_gettime64), the first common syscall.
+
+I've compile tested for arm32, arm64, s390, mips, sparc and alpha by comparing
+the syscalls_*.h and unistd_*.h files generated before and after this patchset.
+For most of cases the files are identical, for the few cases that they are not,
+there's a note in the commit explaining why they are equivalent.
+
+This patchset depends on recent alpha commits (from "alpha: fix saved registers
+in page-fault oops dumps" till "alpha: use generic CPU device registration
+until") that can be found at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/lindholm/alpha.git
+  branch: for-next
+
+Thanks!
+	André
+
+Changes in v11:
+- Fix typos at syscall_common.tbl
+- Fix bug in the ABI regex, where when no --abi was giving as argument, no line
+  would be matched in the file.
+- Added syscall_common.tbl to perf build files, for incremental builds
+- Link to v10: https://patch.msgid.link/20261119-tonyk-syscall_table-v10-0-a7c9ebd900f6@igalia.com
+
+Changes in v10:
+- New patch for synchronizing perf with the new common table
+- Fixed missing oabic entry for sys_syscall
+- Reworked --common-offset option to make the syscall numbers look like #define
+  syscall (<offset> + <nr>) instead of the final number
+- Rebased on top of new syscall alpha patches
+- Link to v9: https://patch.msgid.link/20261105-tonyk-syscall_table-v9-0-8d1275885d9c@igalia.com
+
+Changes in v9:
+- arm: get arm32 back. The local syscall table entries was splitted making
+easier to deal with OABI, OABI with compat and EABI.
+- Link to v8: https://patch.msgid.link/20260918-tonyk-syscall_table-v8-0-0e2d60cad13e@igalia.com
+
+Changes in v8:
+- syscall.tbl: Fix clone3 entries for nios2 and openrisc.
+- arm: Dropped arm32 from patchset for now, till we figure a good way to deal
+  with OABI issues
+- mips: Removed common file (syscall_n.tbl) for syscall_n32.tbl and
+  syscall_n64.tbl
+- alpha: Fix __clone3 entry
+- Link to v7: https://patch.msgid.link/20260917-tonyk-syscall_table-v7-0-f4cd8f8e3265@igalia.com
+
+Changes in v7:
+- mips: Fix rules to make it rebuild when tables file change
+- mips: Update unistd_%.h rule to new table files
+- arm: Add back syscalls from 403 to 423. arm can't use the common table
+definition for those syscalls, because the common table defines compat entry
+point for some of them, and arm32 does not. On arm32 with OABI, this will cause
+linking issues.
+- Replace mktemp -p with mktemp, to make it more portable
+- Link to v6: https://patch.msgid.link/20260828-tonyk-syscall_table-v6-0-fdd358456cf1@igalia.com
+
+Changes in v6:
+- Rebased on top of 7.3-rc0: new syscall fchroot()
+- Fix compliance with POSIX shells
+- Add $(syscalltbl_common) to the prereq build files, so the build is triggered
+if the common table changes
+- v5: https://patch.msgid.link/20260812-tonyk-syscall_table-v5-0-3d383927c609@igalia.com
+
+Changes in v5:
+- Add archs lists to Cc
+- alpha: Change custom alpha_syscall to __syscall
+- mips: Use "common" for all ABI tables
+- mips: Kept it as a single table for n32/n64
+- Fix bug introduced by mixing --offset and --compat-offset
+- v4: https://patch.msgid.link/20260812-tonyk-syscall_table-v4-0-748d0229ad40@igalia.com
+
+Changes in v4:
+- Replace cln3 with clone3 in the ABIs
+- mips: Get rid of custom mips ABIs (o32, n32, n64) and use 32 and 64
+- mips: Unify n32 and n64 tables
+- Add alpha to the syscall party, along with it's adaptations
+- Remove --no-compat option and define SYSCALL_WITH_COMPAT() macro for archs
+that need it
+- v3: https://patch.msgid.link/20260807-tonyk-syscall_table-v3-0-7c45a23c50b5@igalia.com
+
+Changes in v3:
+- Removed x86 for now, let's wait till x32 is dropped
+- Added much more archs
+- v2: https://patch.msgid.link/20260727-tonyk-syscall_table-v2-0-95d4f1ee471f@igalia.com
+
+Changes in v2:
+- Managed to move to the real first common syscall: 403 (clock_gettime64)
+- Added -no-compat option to be used with x86_64
+- v1: https://patch.msgid.link/20260724-tonyk-syscall_table-v1-0-9c53188423da@igalia.com
+
 ---
- .../qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts   | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+André Almeida (16):
+      syscalls: Make --abis parsing more robust
+      syscalls: Create unified partial table for all archs
+      scripts/syscall.tbl: Use the common table
+      s390: Use the common syscall table
+      sparc: Use the common syscall table
+      mips: Remove duplicated syscallnr.sh
+      mips: Get rid of custom mips ABIs for syscall tables
+      mips: Use the common syscall table
+      syscalls: Add an option for offsetting the common table
+      alpha: Define entry point for set_mempolicy_home_node syscall
+      alpha: Use the common syscall table
+      syscalls: Avoid matching substrings in the ABI parsing
+      arm: Reorganize syscall table and separated the ABIs
+      arm: Use common syscall table
+      perf: Add an option for common table for build_tables()
+      perf: Synchronize syscall tables with shared table
 
-diff --git a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-index c4b4eddf5e4e..a5ebb0f3a5bc 100644
---- a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-+++ b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-@@ -612,6 +612,24 @@ ptn3222_fpr: redriver@4f {
- 	};
- };
- 
-+&i2c9 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	embedded-controller@28 {
-+		compatible = "lenovo,thinkpad-t14s-gen7-ec";
-+		reg = <0x28>;
-+
-+		interrupts-extended = <&tlmm 66 IRQ_TYPE_EDGE_FALLING>;
-+
-+		pinctrl-0 = <&ec_int_n_default>;
-+		pinctrl-names = "default";
-+
-+		wakeup-source;
-+	};
-+};
-+
- &lpass_vamacro {
- 	pinctrl-0 = <&dmic01_default>;
- 	pinctrl-names = "default";
-@@ -886,6 +904,12 @@ edp_bl_reg_en: edp-bl-reg-en-state {
- 		bias-disable;
- 	};
- 
-+	ec_int_n_default: ec-int-n-state {
-+		pins = "gpio66";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
- 	kybd_default: kybd-default-state {
- 		pins = "gpio67";
- 		function = "gpio";
+ arch/alpha/kernel/syscalls/Makefile                |  14 +-
+ arch/alpha/kernel/syscalls/syscall.tbl             |  49 --
+ arch/alpha/kernel/systbls.S                        |   1 +
+ arch/arc/kernel/Makefile.syscalls                  |   2 +-
+ arch/arm/kernel/entry-common.S                     |   4 +-
+ arch/arm/tools/Makefile                            |  15 +-
+ arch/arm/tools/syscall.tbl                         | 153 ++--
+ arch/arm64/kernel/Makefile.syscalls                |   4 +-
+ arch/arm64/tools/syscall_32.tbl                    |  69 --
+ arch/csky/kernel/Makefile.syscalls                 |   3 +-
+ arch/hexagon/kernel/Makefile.syscalls              |   2 +-
+ arch/loongarch/kernel/Makefile.syscalls            |   4 +-
+ arch/mips/kernel/scall64-n32.S                     |   1 +
+ arch/mips/kernel/scall64-n64.S                     |   1 +
+ arch/mips/kernel/syscalls/Makefile                 |  28 +-
+ arch/mips/kernel/syscalls/syscall_n32.tbl          | 735 +++++++++---------
+ arch/mips/kernel/syscalls/syscall_n64.tbl          | 707 ++++++++----------
+ arch/mips/kernel/syscalls/syscall_o32.tbl          | 827 ++++++++++-----------
+ arch/mips/kernel/syscalls/syscallnr.sh             |  26 -
+ arch/nios2/kernel/Makefile.syscalls                |   2 +-
+ arch/nios2/kernel/syscall_table.c                  |   1 -
+ arch/openrisc/kernel/Makefile.syscalls             |   2 +-
+ arch/openrisc/kernel/sys_call_table.c              |   1 -
+ arch/riscv/kernel/Makefile.syscalls                |   4 +-
+ arch/s390/kernel/syscall.c                         |   2 +
+ arch/s390/kernel/syscalls/Makefile                 |  12 +-
+ arch/s390/kernel/syscalls/syscall.tbl              |  49 --
+ arch/sparc/kernel/syscalls/Makefile                |  12 +-
+ arch/sparc/kernel/syscalls/syscall.tbl             |  69 --
+ scripts/Makefile.asm-headers                       |  11 +-
+ scripts/syscall.tbl                                |  69 --
+ scripts/syscall_common.tbl                         |  84 +++
+ scripts/syscallhdr.sh                              |  86 ++-
+ scripts/syscalltbl.sh                              |  49 +-
+ tools/perf/arch/arm/entry/syscalls/syscall.tbl     | 153 ++--
+ .../perf/arch/mips/entry/syscalls/syscall_n64.tbl  | 707 ++++++++----------
+ tools/perf/arch/s390/entry/syscalls/syscall.tbl    |  49 --
+ tools/perf/arch/sparc/entry/syscalls/syscall.tbl   |  69 --
+ tools/perf/check-headers.sh                        |   1 +
+ tools/perf/trace/beauty/Build                      |   3 +-
+ tools/perf/trace/beauty/syscalltbl.sh              |  38 +-
+ tools/scripts/syscall.tbl                          |  69 --
+ tools/scripts/syscall_common.tbl                   |  84 +++
+ 43 files changed, 1883 insertions(+), 2388 deletions(-)
+---
+base-commit: 4f179e458484ddf7deb8b94eb406873304fae048
+change-id: 20260724-tonyk-syscall_table-928bbb1b26bb
 
--- 
-2.54.0
+Best regards,
+--  
+André Almeida <andrealmeid@igalia.com>
 
