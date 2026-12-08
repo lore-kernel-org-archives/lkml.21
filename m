@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711536;
-	b=TZ0HbUsEs5Aa5LC3i1579ZRrlNUetvbb03X0/sdjBZRPPhQ+qg4xmkA1AxB75r+TFj/t
-	 ZglwL65zdPBO3NbU5DFNZTpzVji93X/rzORZ5VAPCk4B/H3Yr1eqlLcEDxvOddL5IucjI
-	 JMXUXhdfMEvhmqhaO7cPCJwtCeqCOq2pmgGdRiAW/i6tdT+NZqvGNh3rxAkN+uMOkUl8K
-	 SRnHoe+kwFkCqxgieIF95pRL0xz6CNowKcCYb9qDJBYekjFVf+dRn8/oSakDbJM2u3NJm
-	 0EfaYN/ypWNDnMBIZVBKA+Po3nuO8rai2AigBVd0U+Dw1Xg5SOFLlatyUvLgpve/+CA==
+	t=1796711543;
+	b=q4LPlZw83oZYQN4eCJBmiiHz7JGxUKoBvTC/GFF/yQyWZow8Hi/9+DzC3xgANnD6kXZ5
+	 fr1TxjR57+KTc9giDw/QRwCA4vcECnyn3EypZ+BIYK7p8MAjm/rSfiNEgVMerHXP82N52
+	 ddYcxi9/+ImFGwc3ZdjBavpoNYJw0fKxQSQ6gNA2oB8PM8iXp12/Ib01Y8DEMswPWzmCQ
+	 FWptRCwz6IWKc+MtFu9nLefz9yJZI8Utes/bA/VgUua66s2nMxZ7YeIJ3+JeDtYVx0FUA
+	 +AdE+HHpsIgXGlYXyQb+SCjGedLkQ+DTmVBozGSMEYkq2y6DpRkSNlzc5rLScPjz1KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711543;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NwNtpQIK86A1cneqwhoybRcuAeVV8KNFiRSvuwllSNE=;
-	b=469IFz7Meai+eXN+thv37Lt0fQF2i35CtBvO9ikAEEMGf+H4B+U75fMAK8Z0haYwPIqR
-	 q3DQRiSDVZPocBgCHIjaPDo8nvmDWJOosg6ZEmZMJkbXuRcHiiGn+uGez9rvnUPb8GgjW
-	 4HDFHpGIbk4ctgzar95JmwqlNU5oMT1xYAn/CFH6TQ+pVEbUqoSWvslvgOiyiC79B5UrH
-	 YAdSU2lS9JixGVA0oLBP5nQdFEdiOid42youI/RGW3ZTAeWDOCXn1CqA77MDa89j+rl7h
-	 6MG/8veDxy6OJwbYVrQaAnTVSR+2ZChFdp4gRtVZgz5ef+8wOqi2xZaWuGAFc+mzS4w==
+	bh=Kmh92suz5vEjPc8TbvTHc08sWmlPn6CnbmLT5habT/E=;
+	b=JXfz+jxv1V+e2yQee3gpUY5qkRjGFYLJ+trasWQBsgsF4Sk5PK65Xz1cqMyiukTgH8VW
+	 lMykJAuObQ3B8rXP0AqsnFfZUM/C2OEbEaoFRHlit98pSuTJE7odygWYhvQekBXWDz0UW
+	 fGz29IhsGaPKgNVEblkRu5hY7iDbwMygDBcD4B84WJhsOZ2nGspDsLH6TpDg92kE4yRMg
+	 jIx42LkMq7+ANOQPjW4CoQFxtm9uNy1fwQmIYrFtIvSjH1gL5e5SqFb2yfM/PV1KrGH0M
+	 yYTdF/bsEpCqwx6/AB5ay8GU12hVAVfEh0IT3vpqyH7Vtph8xYWR6BHE2otrpKNBhGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajb5zfHJ;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05ikQ81L;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D13606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:32:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D13606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5EC606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:32:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5EC606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajb5zfHJ
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso337470b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:32:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05ikQ81L
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so1997309a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:32:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711536; x=1797316336; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796711542; x=1797316342; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NwNtpQIK86A1cneqwhoybRcuAeVV8KNFiRSvuwllSNE=;
-        b=ajb5zfHJLVTTwPwGg2Sw3pMhbCwRuqZO5TSzqDBHQeqaRleRgmTQ/ab4hAHICSsOwz
-         wU2inu2NJx74J1w9/nYuDApLZ1dHBoZnQoGdkp/17sYXqWCTUbBXUb8mceNy/kVwVi3U
-         PjfP3vPfHy0If8WdApDhMhFAn04mIKNWmsRBWSYV/AvfARx8mZcaZOK9y0HSD/KV1M5E
-         4tWvEn5gERumeEyx/ie7FUOZMwuhHB/1Aaobz8I4H8uLg7iV/6TRZJbV8pyfy53o3xao
-         4FqADLrjNv0IsjTYlr0jV9Q105eZcFNFVl6j1QmdVt2bN+jcGUz5v/BnsHxzC8S9WGE7
-         bK0A==
+        bh=Kmh92suz5vEjPc8TbvTHc08sWmlPn6CnbmLT5habT/E=;
+        b=05ikQ81LJg/Hoapvw2ox9g+Z2ZM/1irPAZvDUhbmVxWzmHNA25rx86f54+KdXfD+0s
+         5kRwPXh6AwlqD+HAGDufc4e4kJKJapunBg62IB+cW3jSpIA/TBbltvWDzA+XqiQ0hKid
+         OaQ2R/NFiDmIqBkBXBOmgH4XVKpHElY1O7Ag8AGxOJEs0vJug3+CvbGJpeaNW+2gFLfd
+         ZAW8nbw4kOveSOd0G+Vh85r+lOPeuFB5MoRP5LhML29G/dBecXxhNw0sgUDvH6tZnXcN
+         hQoDQRklgzMWrmd9zdNlfmyfhbTbmAzu6RfNRvSsYTNQqjAf3zpXoLY/U4PBaJn3UucI
+         9BmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711536; x=1797316336;
+        d=1e100.net; s=20260707; t=1796711542; x=1797316342;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NwNtpQIK86A1cneqwhoybRcuAeVV8KNFiRSvuwllSNE=;
-        b=sQdVABnm1PeUFefJfz0315Ov5kqeSXneI/mQY4qNBOC9Jf2cSucQtoqIfAgjdiQlyF
-         hTmfeh1WyZ6Ei3vvXVDcmZx5EpPcaJede7kapAL0uzp9HSnq39QsntpCslswbJwUV6Gj
-         lW/APtphkR5febYeD0xAcNXXPpv1sJVeRHa33bMRkQfAsGC68yPlTqzrPV+ctX2UUCGq
-         UNlg345rvU15Yj4GIPPnoR2BgNiA31aROa3NoRTw1+syK6PGlXIqjTsjFpJFK8V9uwpi
-         yTA4XrUmp3RcvYONHrpyTEf7n9frF/k2Px3PoOTV4xwgUjBvc3FN+LK7EdBSivXO1S5s
-         2vEg==
-X-Forwarded-Encrypted: i=1; AL+hErEelVjUB72fEx31bhMHGFBBvJGVTQCRWn66E0w/OhBiOawGwrIYweaszlI2DzcU9LuYN7NJfivDXB42cLI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBZDFvTgnkzSRNGgruB5V/yms5K163g/6MReBXg+zj2eGkGm3n
-	nmBHUXBXArUhHZm0IUL/4jttnjsR/tEQsCbp6nA+hUmLwxS4hrP7o96Y
-X-Gm-Gg: AZFdTZcMepJUraAECS5DYjcdX/D4O1xwHZhAE6W5ZI01xraBsB2i9/WR7ZVx7IsDaXQ
-	uHrrsr+qQeznFCKcO92PiiKlr3I1LztxMYPCZbFQizsvUHuxqk6/p0HSISfrStWhI+uwM6BRTe3
-	jqZT+LrXem2mVfGJfLaiX54FlWPUDiqkLGmvbiODRSm4gx0/3kaxuUeY7KnCQAhYokcehX1n29i
-	Pre5mx9mPTfq4d+X5ugLX0qGGNCriXW/VnUVVDLpHX0+EKi8q0XIMLz6ofU8SBf2fV2DyM8hPRc
-	BO4cVV1l3mYzHlIF24i8iSGM7a6aYbVwaZLspsI4ZQ13Ki+koKbSSYaBWvBWAXr6Y60r2VJ7tny
-	UqUS+MlToStPhhIHLMrEsNgMmWumA0JXpxHbBj88DvvAZL4n9OgRU8a/HeeLoYH1iZ1wwlMgUpV
-	MV2hZNpOoJG5ztr+FUbt38DhlYbvDNynuni7d4G6vAxtRbTcVGB3Iw3GwoM7vHUJXCnaUWDCHFs
-	p68gB4H0ITHMmqKAl9kizfbcTvX/pan1UvAwcI8vvYYP7tXR7JPOh0hB12hpMYh7m3U44PLPmkt
-	cGfnCF7bIsWibpww++Eo/b3wDd443eW8DewrvILd3bl0WdeF8nx7cZxS/0b9iiROdYbRYYo12b1
-	Vn8XPc16KAxSY9w==
-X-Received: by 2002:a17:90b:384c:b0:3b4:fcba:8c50 with SMTP id 98e67ed59e1d1-3b84bd5b361mr1124402a91.23.1796711535757;
-        Mon, 07 Dec 2026 22:32:15 -0800 (PST)
+        bh=Kmh92suz5vEjPc8TbvTHc08sWmlPn6CnbmLT5habT/E=;
+        b=dz3NsayHL4SJRNuGTWWK73Lx1LDS9M6XItyLk0DzDM4D0UsF9ot/r9PCpCbtHcJVlI
+         r5UszZr4YTszy1xGeABYv5lv2otQ56m5Wa/AxnjE9CWwty6MEk5xAjpKhvBi0YD317Yb
+         UeOdbe77Dwh0FvswxLP2AZpfwmIR9TeB5xGEqDFZPQ57GAtZamEpdBdDLEIGLPQm5o5y
+         zj40k/eJJv7NT2IPYjxma+0yducNA+CFSbH9ZEA2rxXVlyyhxnBAg4kVsLfU9LUT0rrh
+         QwRaEki8vUep/o459N4zmqGhzvz2At8w+cGPy6CxWh6xSYqJGPzomzgBlSwUQLOML+SB
+         Ny/w==
+X-Forwarded-Encrypted: i=1; AL+hErFaOH4jmFfu8KdbWuvmwUnpCDFfpHBnW48Gf5/jE24jh0Z822xX+/QyUu58I+S8MucqWJtVR1U4Ptz7de4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjx8wkj+82xHtOma8PSzNQ3aT0e2i94YwsZAgSVYk1+kLC8jKm
+	cFZRoaSqHvOs3m+zDyEGT+wuJA9qoSHNAqusSFng0Z5ybFyMipJEWdsr
+X-Gm-Gg: AZFdTZdvsgFBO11G10grpd+JIWm4CUYbR6IArOdk7aX+owwOEgVli9TlYpAgABocGf3
+	GiCGdI5uGPS4KUohu5L4LfhPcPzueeZ96128KMWSV6AY3mnmPkYvmsZp3G/iNh10tipEA7FRO/2
+	lEHxgeXDIfESQbNIceXRp8/CA9GZdvSmIcVj3B8J3YO4ewrLKeoMQREczJfZKMlz9IYWxaZkXnz
+	aeh1HgerdX6b1c3qONROP3Oxpq4TDzrI5B0076pfqYJGLWkbUxblyNbHi1V9uBaxex2EevbKlrC
+	425O1pzGzWsJeZmj0BadjxdCX1CqWwT7mm512G/yTmIfRwHHilZgKtPIRiLVRDGMiqZnY6fDS5p
+	Qwk7iytUpCaqBVBRRz2amk32eg4Nbzzf5v3+NZ2D9E0RITJgUDwPvgCYPBzYC20k2M8FEAJIa85
+	MmQJ/Lr5mz7x8TMLX9qk04VezuTBhotcn8P317sGgknT2ucnOjn4fBUZ4Mw49kIm5UZn5tL6ll4
+	lemE+70oO3GNLaGKRa/g8r2SwW+hRS7iOcJN8ChzCOikdA7a6WBtWH6I6+4p680j42saNweniQr
+	PmbA97uhvwty6eNcz1w3FaTEoRalFHJvpO6FiqI6wtaLkTmnzlxIN6xIidVFgpthNQkZnUyinAR
+	My3w7JKp/869Asg==
+X-Received: by 2002:a17:90b:3807:b0:3b3:cab4:5060 with SMTP id 98e67ed59e1d1-3b5e0657961mr12592951a91.17.1796711542034;
+        Mon, 07 Dec 2026 22:32:22 -0800 (PST)
 Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bcfca7dsm2585574a91.1.2026.12.07.22.32.11
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bcfca7dsm2585574a91.1.2026.12.07.22.32.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 22:32:15 -0800 (PST)
+        Mon, 07 Dec 2026 22:32:21 -0800 (PST)
 From: Zhao Li <enderaoelyther@gmail.com>
 To: Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
@@ -87,9 +87,9 @@ Cc: Mat Martineau <martineau@kernel.org>,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Zhao Li <enderaoelyther@gmail.com>
-Subject: [PATCH 2/3] Bluetooth: L2CAP: keep ERTM state when cloning a frame fails
-Date: Tue,  8 Dec 2026 14:31:40 +0800
-Message-ID: <20261208063141.40033-3-enderaoelyther@gmail.com>
+Subject: [PATCH 3/3] Bluetooth: L2CAP: keep ERTM state when resending a frame fails
+Date: Tue,  8 Dec 2026 14:31:41 +0800
+Message-ID: <20261208063141.40033-4-enderaoelyther@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208063141.40033-1-enderaoelyther@gmail.com>
 References: <20261208063141.40033-1-enderaoelyther@gmail.com>
@@ -104,105 +104,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-l2cap_ertm_send() updates the queued skb and the channel before it
-clones the skb for transmission. If skb_clone() fails, the loop stops
-with tx_send_head still at that skb, but the FCS stays appended, so
-the next attempt appends another one, corrupting the frame length and
-eventually exhausting the reserved tailroom; CONN_SEND_FBIT is already
-cleared, so l2cap_send_i_or_rr_or_rnr() does not send the final bit in
-an RR either, while the frame's control block keeps final set for
-whichever later attempt succeeds; last_acked_seq already equals
-buffer_seq, so l2cap_send_ack() takes the acknowledgment as sent and
-neither sends an RR nor arms the ack timer.
+l2cap_ertm_resend() counts the retry in the queued skb and clears
+CONN_SEND_FBIT before it copies or clones the skb for retransmission.
+If that allocation fails, the function clears the retransmission list
+and returns, but the retry stays counted, so the frame has spent one of
+its max_tx attempts without being sent; CONN_SEND_FBIT is already
+cleared, so the final bit that answers the peer's poll is lost, and the
+peer has to poll again when its monitor timer expires.
 
-The peer then has to recover through its monitor or retransmission
-timer.
+Count the retry in the local control copy, which the function already
+uses, and update the skb's control block and CONN_SEND_FBIT only once
+the copy or clone exists.
 
-Build the control field in a local copy, as l2cap_ertm_resend() already
-does, and update the skb's control block, CONN_SEND_FBIT and
-last_acked_seq only once the clone exists. When the clone fails, remove
-the appended FCS, using the per-frame flag that decided the append.
-
-Fixes: 18a48e76640c ("Bluetooth: Refactor l2cap_ertm_send")
+Fixes: e1fbd4c19a5c ("Bluetooth: Add implementation for retransmitting all unacked frames")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
 ---
-Tested in QEMU/vhci with a test hook for allocation failure. The send
-path preserved frame length and ERTM state after a failed clone.
+Tested in QEMU/vhci with a test hook for allocation failure, with
+patch 1 applied but not patch 2. The resend path preserved the final
+bit and retry count.
 No new W=1, sparse or Smatch diagnostics.
 
 AI assistance was used.
 
- net/bluetooth/l2cap_core.c | 32 ++++++++++++++++++--------------
- 1 file changed, 18 insertions(+), 14 deletions(-)
+ net/bluetooth/l2cap_core.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 1a8926db5ef0..9677c6f76ecc 100644
+index 9677c6f76ecc..319ee3d382b3 100644
 --- a/net/bluetooth/l2cap_core.c
 +++ b/net/bluetooth/l2cap_core.c
-@@ -2162,7 +2162,7 @@ static void l2cap_streaming_send(struct l2cap_chan *chan,
- static int l2cap_ertm_send(struct l2cap_chan *chan)
- {
- 	struct sk_buff *skb, *tx_skb;
--	struct l2cap_ctrl *control;
-+	struct l2cap_ctrl control;
- 	int sent = 0;
- 
- 	BT_DBG("chan %p", chan);
-@@ -2179,19 +2179,15 @@ static int l2cap_ertm_send(struct l2cap_chan *chan)
- 
- 		skb = chan->tx_send_head;
- 
--		bt_cb(skb)->l2cap.retries = 1;
--		control = &bt_cb(skb)->l2cap;
--
--		if (test_and_clear_bit(CONN_SEND_FBIT, &chan->conn_state))
--			control->final = 1;
--
--		control->reqseq = chan->buffer_seq;
--		chan->last_acked_seq = chan->buffer_seq;
--		control->txseq = chan->next_tx_seq;
-+		control = bt_cb(skb)->l2cap;
-+		control.retries = 1;
-+		control.final = test_bit(CONN_SEND_FBIT, &chan->conn_state);
-+		control.reqseq = chan->buffer_seq;
-+		control.txseq = chan->next_tx_seq;
- 
--		__pack_control(chan, control, skb);
-+		__pack_control(chan, &control, skb);
- 
--		if (control->fcs) {
-+		if (control.fcs) {
- 			u16 fcs = crc16(0, (u8 *) skb->data, skb->len);
- 			put_unaligned_le16(fcs, skb_put(skb, L2CAP_FCS_SIZE));
+@@ -2252,11 +2252,11 @@ static void l2cap_ertm_resend(struct l2cap_chan *chan)
+ 			continue;
  		}
-@@ -2201,8 +2197,16 @@ static int l2cap_ertm_send(struct l2cap_chan *chan)
- 		 */
- 		tx_skb = skb_clone(skb, GFP_KERNEL);
  
--		if (!tx_skb)
-+		if (!tx_skb) {
-+			if (control.fcs)
-+				skb_trim(skb, skb->len - L2CAP_FCS_SIZE);
+-		bt_cb(skb)->l2cap.retries++;
+ 		control = bt_cb(skb)->l2cap;
++		control.retries++;
+ 
+ 		if (chan->max_tx != 0 &&
+-		    bt_cb(skb)->l2cap.retries > chan->max_tx) {
++		    control.retries > chan->max_tx) {
+ 			BT_DBG("Retry limit exceeded (%d)", chan->max_tx);
+ 			l2cap_send_disconn_req(chan, ECONNRESET);
+ 			l2cap_seq_list_clear(&chan->retrans_list);
+@@ -2264,10 +2264,7 @@ static void l2cap_ertm_resend(struct l2cap_chan *chan)
+ 		}
+ 
+ 		control.reqseq = chan->buffer_seq;
+-		if (test_and_clear_bit(CONN_SEND_FBIT, &chan->conn_state))
+-			control.final = 1;
+-		else
+-			control.final = 0;
++		control.final = test_bit(CONN_SEND_FBIT, &chan->conn_state);
+ 
+ 		if (skb_cloned(skb)) {
+ 			/* Cloned sk_buffs are read-only, so we need a
+@@ -2283,6 +2280,10 @@ static void l2cap_ertm_resend(struct l2cap_chan *chan)
  			break;
-+		}
-+
-+		bt_cb(skb)->l2cap = control;
+ 		}
+ 
++		bt_cb(skb)->l2cap.retries = control.retries;
 +		if (control.final)
 +			clear_bit(CONN_SEND_FBIT, &chan->conn_state);
-+		chan->last_acked_seq = chan->buffer_seq;
- 
- 		__set_retrans_timer(chan);
- 
-@@ -2217,7 +2221,7 @@ static int l2cap_ertm_send(struct l2cap_chan *chan)
- 			chan->tx_send_head = skb_queue_next(&chan->tx_q, skb);
- 
- 		l2cap_do_send(chan, tx_skb);
--		BT_DBG("Sent txseq %u", control->txseq);
-+		BT_DBG("Sent txseq %u", control.txseq);
- 	}
- 
- 	BT_DBG("Sent %d, %u unacked, %u in ERTM queue", sent,
++
+ 		/* Update skb contents */
+ 		if (test_bit(FLAG_EXT_CTRL, &chan->flags)) {
+ 			put_unaligned_le32(__pack_extended_control(&control),
 -- 
 2.56.1
 
