@@ -1,121 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796740227;
-	b=KI2x7LDu3zJz3aOXUb3vLQRjX6ONJGFtKnWiyk3SyJWlkFMwCr8OLSHLp27Tb75uMZJt
-	 4vLHMa3eTaNVZ2UzvPwj1gBEmVSvXBwhwuykDsi9PPSSJ34vO6RGjbXJDrwxGs/Xn2KRj
-	 ZOiT5DIyXaFytOSOqpt7LxglWMAMva1crjLzSHl/i88uuNFebz7hwJppok7h/WJumKVyf
-	 V91OaHimXXCx++XQ8oTnLIWbuZ/ALa5yI6PvQFjZGcoKInh1KJ+AAM9wQL0h3XTLGGTTM
-	 ObyaWYsFGZ6ZVJug4Jkzldz8K7VJNwiOhB6+ZbVvaDGRYbflWiABk+SQiw3DnVErV4w==
+	t=1796740237;
+	b=cHs9TWJuVHViNTCbFbubH+Cyw2EK89HoNTVHFJzlNN3UDhFqyHMf5kRbKk0cqqFuLx+s
+	 j72/88+2CIoaAFsRoE7eb30BrsqJSWeJ27ntCodw8kjQ62NnyFGxdwfcoTiKZqBgYgtEK
+	 Nb2k3MRirP2WsasBtd3W05HHYLClfppr83WyIc58KjmgYxVE9r/8d0e5XY3qSlFa7ekBl
+	 d8+OB+pEXvoKZLwWz9XoEp4/fr7OY4DJP4Is8Cri3hjvF/2MvcDhWu9DSiV05l0t0yba6
+	 5EQ2wGBpiZYZJtzpCRSQ1OdDY7+Ltx7cnqynafwY52hYo9ipTMsdi8plsLNMWR7CEOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740227;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FudNo0w4GmNx9R3ysv3L2UWaF8anpER4DTuM13Rk/wg=;
-	b=yJRDV3aOpMc3ehdBJZEoJ8ckHunC8DfTGgvym1z9351pPrejvVoS5OMKxB3VuMx581BQ
-	 n1/AKrS+AoZZIApXmPG6nDcGQpFLTUEAU02qGcpijf6Txuy0DWhMABH708WjnIRMqoXHh
-	 QEecT+oN7bqOrcRLB6YMYXv0DkLo2iCCz9io05IZoDYe6+3WnLUihIH+BWhR3Rpt2kqhZ
-	 toJdz+IfxcqzvMZf8VVvuPeQeHh3zonQJQcrWgpOjnHwfOpysp5S5Sq9Z0oWQqOfzV66y
-	 ircUmPjuIr/F/bq5KjLCIOXdOXqHg3zVhKfiNhKlfFVQYWNOrzCvO0UqsIvgAWrrWmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740237;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bawRspt704HRhhKTEbWecsuOfESDX+F2X4/V43cYlmM=;
+	b=wBrqCcE4zBXNQ0RWqCZLFFuxfGZmnhlhde79If2vo8RlZBibURkCLtzOmu0GKo4rqEZ1
+	 Zs2ciBRtMyyXSSFf6WCmJYrZDl7mC80suQNq0yOXXCgmb1EWI06kiAmCETtsyizxL/eJd
+	 ImG8yUYx2gSglWqrvOusqJ0qPLuyBzkDa5K/BSKFboOOF1YspMDPTy7lzJlWieSVMo2PU
+	 1K04W6rWugnTv18NIp9SLSViZYxuc8tsJYfmRGOftDIkW1Yq/nnkKaq/oMDoifPU5B7qt
+	 wBus/JOHC1gvbwMh1vpa2UIhWCNvOdINqQSyQCfbCWm4ZtEvkOrBnu42yCU8uqkb7Qw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g8zLL6A+;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nsw2o2WB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HiNl0e5l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.42
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011042.outbound.protection.outlook.com [40.93.194.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34803606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:30:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34803606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349C8606A31D;
+	Tue,  8 Dec 2026 14:30:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 349C8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g8zLL6A+;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nsw2o2WB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796740226;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FudNo0w4GmNx9R3ysv3L2UWaF8anpER4DTuM13Rk/wg=;
-	b=g8zLL6A++j6XXcAYM4RMjNl1nPp5Fd5jf/Yj+KLhAhaer3GZ5f03hcRpqs83KSiMCkrtd7
-	JHPOih9ehy/MA7ccwOjCQQcBzneOmCSfM+oKUR8GE1KlqIg0uajPAwGM++neu2tHFdcuAQ
-	GEfAt3T/1d3AXi+QPasJ9V/GOTfiLtM=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-49-THprqz0-NM6aMw79DeynEQ-1; Tue, 8 Dec 2026 14:30:24 +0000
-X-MC-Unique: THprqz0-NM6aMw79DeynEQ-1
-X-Mimecast-MFC-AGG-ID: THprqz0-NM6aMw79DeynEQ_1796740223
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4d16be33341so3445016f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:30:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796740223; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G7yOVwBe4gQLBtLrg6uo7ZsKLTJW9RhwuRqhLGdOUmEDBa7++1PB3Fi1YjzVIjOOZL
-         4hJVGRdsEwDxZLs43arUtgV10zGqW+fKuEvybdtSNIKDFl0I2qugzeOTOFShGPzNnXWy
-         Gm+Gqu4CvK86NfBpywSb+ASFZOEn3Z6XzmDPuDLjJd77/ldk6VhF7+2MVAKnGSvpUU2Y
-         6z0Nm/dykgS9khRP1oi4aW0yWboHICF693lfm2d85Od8vrDVOfVh7a4JCuBpAH7Ah91w
-         iUi4cpTtIWCiAYqkcVonh0/f9qkts5tcqRlXN3t5jGTdhQkzi+/1W/txretiVj+CfSQV
-         HhQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FudNo0w4GmNx9R3ysv3L2UWaF8anpER4DTuM13Rk/wg=;
-        fh=5RgsdYCJxUhZ8XSK+ATaDt3weWv5PKLLBKuvSa7qjQA=;
-        b=Us5DFSNOqcxGWKCsOlxRTrA9syA0oa0vU0FM4qBR3QmjiXSIqCIL2S7WWhV2yr0e01
-         KytdhAYjto3wcyVSnQ3NLYbO96g2fU2PwCbpdvErh1RvlMv1yx8i76v+YJHBzjj6Ncbf
-         lpgwmbkY5KwIedDAZ5+Rwj/D0BDZpBhCafzoPs+EaJgDa7ymG8vzLabBmCG144lvbpWb
-         8VnnD8ZzvqvgWaX7Nw5W0S4W+yXJkntu9/gHlHDwyJw6t3H45mgEqWPvQMu5ShW+/u84
-         j6vswanoJdkrjTQC/to//W2UncSBSV6vATCesLiJbXYhPteLvMjrWr0xgvC2qHrePhsz
-         psMw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796740223; x=1797345023; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FudNo0w4GmNx9R3ysv3L2UWaF8anpER4DTuM13Rk/wg=;
-        b=nsw2o2WBLADTcptVfMehCb/rzAwHjNqC/Lgz7OtECCntUDPRY0S3VxnZeSs8e3vf7/
-         xCEhV0s9cPkZ6xGVKoD1anHusg92Nt7EE29p7a1PR4/M2iXAJlFDY8do4I9koziOSmXr
-         DaxGg3CONknIEBugaoZMg2vPkp0N6b9cG9MSzr9ettE72pNG/CkMWN1VD3XkKMc22o0Q
-         9xXVKGX8XCp8/mD/jJEZj4nQS2Xk0ucjcPAu66xOkCI6lgB2T/88o9mSS0FzlIphD29m
-         rHDqXwKx6QSrbKe2vFOiYAKyUFk1KcXRxEv9oZN6oeach/yrywiiSNQipD3u36lwF2Ev
-         6G1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740223; x=1797345023;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FudNo0w4GmNx9R3ysv3L2UWaF8anpER4DTuM13Rk/wg=;
-        b=XCejA37d109Jt+brkNOpXp3QIRvYmhL+1vGYixRuVa4z5HnG6NROdaDtCRLYdDlT1S
-         0mHu9v8lYSJ9zjwW3Yo0MUOQyZcRpWgOv9gk7u5UKJmNWDZScmuT3HcVcb+4wycEOHhd
-         ja/9Z4Avn54fxGdpijpXCEEnlXt4EPsfVsMll1NgRoVSIKjDYo1OXlSw6tRYoS/yiGq7
-         3Qk7tM2+Yegvitjk83xNYZSDkgL1LHvelwRJ2ZQ6HK+UUBTzx30VL91OpFVnb+cSvtvl
-         ghlkyrdriafOQSK9IXEy8VsN5KtctWLZKSCej7Jd9Uxof+k2V1Jq0nNcqHuNEQ8Q/PJU
-         a+dQ==
-X-Forwarded-Encrypted: i=1; AL+hErFYwPEalKeU4acEm2p3BNIWduyX53v6ulzrn+5okUWn5dshzjSYywnlHZV5ICD7sEdES8OXV1YhZDowJbU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++xoNznbKIwzUuYAslWHSnEoY6BluZtkhPs0vjshUgYnYk1UXv
-	ExZg+ESusQ2xxU2cJ6EL4BYR6QS39Q2PJfh5/h17UJO+XGDlzlRZwLEybcLmEW6TAD8rN98/Ebs
-	lVnHnvUdLyg1iX3Zn2RJ/ZcsOG/AJ28lrIe9AMjZps+Vton099rIimoswySmJSGbAo3Z5UoVWUg
-	4SrpE4ZvUp693ginnwp64KTLo4vJek+TPqR+tQh+La
-X-Gm-Gg: AZFdTZf1Rm+pXyTEohOzAeXJX68n3X+m4KXmSIgi1uGxeud66HPyNdTW5i1nzJF/ecs
-	kcnigXP7D+RnkoUnTsNdNXSKfjKYyK06ToGUJ4UfUOlfmZRWLsPfXMbN7HTXG+bNlD9B/dg+Ic6
-	deV2hHdsoVQPZe2XvYCwOFOrvJ8oCWTufj5S2EFVS2NLvTjX7GTDqpsmRgL4QCPr0f5a/Tm4EBj
-	MSHWz2ZGJZ8RMOyMw==
-X-Received: by 2002:a05:600c:34d2:b0:4bb:8701:bb14 with SMTP id 5b1f17b1804b1-4bbeb879de4mr279811795e9.5.1796740222755;
-        Tue, 08 Dec 2026 06:30:22 -0800 (PST)
-X-Received: by 2002:a05:600c:34d2:b0:4bb:8701:bb14 with SMTP id
- 5b1f17b1804b1-4bbeb879de4mr279811205e9.5.1796740222384; Tue, 08 Dec 2026
- 06:30:22 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HiNl0e5l
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SnkZlyC7+Jb2lrocplRVP6wZfEiAJ3DGRgh8wSIys1c0VIRCY1WY051bYkXxFfjgXOs2+wYLqphbUTtUEjMB0xuVaChLR6Y5nL1SfnK2kE8o35+0C3UwA3poO4ISqFHUEIrXjeIhlnmdg3ACe+4Us99uclxKwb8plRJmlzmZgGAfS6uioWKXe7v6FVA9v7d+KgXWtc1PLG6jOnp3WpeG8mYQyMZPcPaG+1VywmPZ6T+a4ASvoKFP/J6ecy0z4hvKcEfU8dbhXUDZ7BgzrehsbY3yhl3WgOtbm9fXRraeefJZZaDlkseklcBpPO9POZbZQETswMhXc1IUCXk6zMQ55w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bawRspt704HRhhKTEbWecsuOfESDX+F2X4/V43cYlmM=;
+ b=EzLJD+POQdh7c6fEwPRJ4o4SWzxnQJbBU5zB1sY6Ymp6eOxy4lf2wZN/R4cyhy5WBGhssYYBBGZ8XhT/Op2iJVvcjsumDi76Bx47z1daDuO+isIMd+lp7AIbs8LHGiRowxPRz548Sgr2nG4ZTyASycr3Gv6tEVqJF8GMkmNtk3dtmQoETWL3Hw9wIXOytlEzI0D1c3NHfWlkUosZuyh6pFiSRFyCpyx0TpL2fI7Iargwd/NCYY1/NA6eVyV/DlzVe4hgAVVK+vlZrrvSpL7CQ2wRf4ZeP8LU2tieFMfJW22MbbBmwy6HPs+JQryTU0I2md4EzB+jLSu4zq/FXUJdFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bawRspt704HRhhKTEbWecsuOfESDX+F2X4/V43cYlmM=;
+ b=HiNl0e5lyOUIWpErLL/eV2/5n0DCXMlE9OjCh5QzpVIFXqth0xJA5x5iSiQ07O0qVPsdltkuitwlRdJiFZcBoVNs1jT46MnXjcVqNKEARlXYh4sklj/hg3ba1sf+FlX4jAc2U+Vdosppr1seShmVrvqiomwG5mjEByFYQkPF3Ck=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SN7PR12MB8131.namprd12.prod.outlook.com (2603:10b6:806:32d::12)
+ by PH7PR12MB5653.namprd12.prod.outlook.com (2603:10b6:510:132::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 14:30:31 +0000
+Received: from SN7PR12MB8131.namprd12.prod.outlook.com
+ ([fe80::c2dd:62c5:67fe:aa46]) by SN7PR12MB8131.namprd12.prod.outlook.com
+ ([fe80::c2dd:62c5:67fe:aa46%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 14:30:31 +0000
+Message-ID: <b7658aa4-52ef-446c-8a0e-91d776496d2c@amd.com>
+Date: Tue, 8 Dec 2026 08:30:28 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] x86/sev: Handle DR7 accesses in the #VC handler after
+ GHCB teardown
+To: Ashish Kalra <Ashish.Kalra@amd.com>, tglx@kernel.org, mingo@redhat.com,
+ bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+ nikunj@amd.com, Srikanth.Aithal@amd.com
+Cc: kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <4f8dc645aafd49c65dfa5456f097b4d3122862e4.1796158168.git.ashish.kalra@amd.com>
+From: Tom Lendacky <thomas.lendacky@amd.com>
+Content-Language: en-US
+Autocrypt: addr=thomas.lendacky@amd.com; keydata=
+ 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
+ WiyqywZI5g==
+In-Reply-To: <4f8dc645aafd49c65dfa5456f097b4d3122862e4.1796158168.git.ashish.kalra@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BL1PR13CA0444.namprd13.prod.outlook.com
+ (2603:10b6:208:2c3::29) To SN7PR12MB8131.namprd12.prod.outlook.com
+ (2603:10b6:806:32d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,137 +143,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125233020.1380594-1-vitorhg20080@gmail.com>
- <20261125233020.1380594-5-vitorhg20080@gmail.com> <874icojjtu.ffs@fw13>
-In-Reply-To: <874icojjtu.ffs@fw13>
-From: Jesse Taube <jtaubepe@redhat.com>
-Date: Tue, 8 Dec 2026 09:30:09 -0500
-X-Gm-Features: Aa3M54qS__LqYpuQ080vflZemKkevoHtemAOiHTTRdSZTyBOHD6FuQyVMxNl5xU
-Message-ID: <CADRr4bfg4gx8RvhAzXwKf1bnO7cz=2Rh2gRsghFSc5-V+SvUHw@mail.gmail.com>
-Subject: Re: [PATCH RFC 04/19] irqchip: Add Espressif ESP32-P4 CLIC support
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: =?UTF-8?Q?V=C3=ADtor_Hugo_Silva?= <vitorhg20080@gmail.com>, 
-	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Paul Walmsley <pjw@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR12MB8131:EE_|PH7PR12MB5653:EE_
+X-MS-Office365-Filtering-Correlation-Id: 15d3101f-6308-4949-5fa3-08df5537cfd2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	n97EngcpWElIzp9vwdDdAtNCf8obx2vXY17sPRpD07qTEtGZMzI4oZWvM+j2sYMcskcE8yb5iPu1zfMfTKcSYHyiG+k1wcBpUx0XF/wesCCicU9qdOs5E9btvZ2FAIXDmJ4oFI3ziP23D9xyQ6BTwsgkBiofofsQYKXEKaSObyWFWG+YawiXzrdbAhlXyxAbKdmQk01e4AKBQ4QzG4gQPrWJ7XSbTF4UXvpJ20KTJR8z/qiDdePl8Mh2FwK1mwROvHFXaC0rJYNdsSRhyuKad8Lhk7RV0sLhGgPa+7KJg5fpyMA9zfWs27xFtOAx+nrglFDHkPdRmg77bD088DVjCNzVXzHhA5CimSzoQcu4Trb+jbYr+Anbs6N62uGc9+amWyoElaD/T+Xp90g1gcXewa2wHJkFph5VE1ql9myM5jhv5iZETMvkP0CcSMKcjupF178t713Da8J2Cpew6GX803KJ+xdFOHR4K/EcFv/wldWzoEeW7C7Y06KdVQX+1cLwJy7sn0K7iP3jwPsn+8AoX38S1VvkCn+3QhQKKU5fTkPfC5sOZiDiFbcM81kQlSvEG8hYjSofLqkGSdqKWj8D034YWcxaXK0sZ3zxW94sIj4e600QO2wuTec81zL/Zpxw6fPgKkDJFmWQmef0qs3WmXBYCAq8fs2RYWaGZbufGy8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB8131.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T2laWkRWQWVmRWpjVExtcHNheUpKVCtrNzFYK2dWOXAyTkFjR2p5NWlmVWJl?=
+ =?utf-8?B?OStxNU4rOXM2Z0wzbXc4M2Z6TnlhVU0zeTh6OSt4aHVPQ0hGU2RUeS9UWVdw?=
+ =?utf-8?B?RkNJMnNvODY5Y1hhMDdHcWl2WGhJeFlqNmVBRHBsdG1jRjNsMDBieitmc01W?=
+ =?utf-8?B?NDZLYzkxMGNPV1FmcFNJVWJZbnpVYzJWZFl1WitkUUtkczZieDBNbUdZZGNO?=
+ =?utf-8?B?RDQ0dXBmQ0M5MHNrTnZwbzBrditETlNjQXViOG52WDlqUDhTNlZIZWIyN2Jq?=
+ =?utf-8?B?Rk9mUWMrV2xvaE9WWDVORmlpQ2JLbVdsL1M4RkpRWFk0NEp3Ly9xRW9INlow?=
+ =?utf-8?B?K01NVGpWUnMvUUdIeUNxTlcrWDNoaFNGUytjOGEyWTIrTEV3ZmZvenRwSlh0?=
+ =?utf-8?B?WEk1UGZWL1NCMTY3bC92UGE2dG1NVlRNVmlzcXhCQ3dEd2pRbnFabE9hZTBV?=
+ =?utf-8?B?Um5CeU9pck5ITWo5cXZ5UFhFOTI4M1BDWlhNbkRnTXluVVpjdHlwOXpHZTB2?=
+ =?utf-8?B?RmpUVHdMY1lQb0JINmlWWEpKeGJvU3NGSnpuMGc2YitLQlVRREtlWlpDeEpY?=
+ =?utf-8?B?Mkl3NUZ4Y3prS3NZZVFselRLemdKb3BBNEh2Z3NnOHBtTklPbFVBQUhYUEN1?=
+ =?utf-8?B?RzAzMDZ4d0xMQkZkNEFaTzVlQmZiaUQ1K3VWOUxnYkVqdGFtT0FrVEg5dFlL?=
+ =?utf-8?B?TkoxWS93ZFo4UHhuVktqZU13aTgvaFp3R1BqRUYzd2RrNnJXWTBqc01yQnJ2?=
+ =?utf-8?B?OWFuT3l6Z2ZvdG1SVWx6T3VSa2lLUndOTVZ1d0hYN2FycmIvNlJubWFvOFRs?=
+ =?utf-8?B?RkVRT0oyNmpvOHdTT1R6WlkxdWhVait1YUJWbzRwSVd6TVU1QTRRTEkvWk54?=
+ =?utf-8?B?aEllZUFOTHNhLy85dlhJN3RINWFCSzhxK1l1VVc0ck1Gb3dsZlZvVHdSUEZI?=
+ =?utf-8?B?WVRnZFh6S2FGODVvTzU2Z0lQb0cwaHJFT2tsQS9UNFJFaU5SVzNNd2RLZm1y?=
+ =?utf-8?B?eGo2RnAxUGY3M2Z3V2s0dUJRV0pDdXZQeVJEYTc0ejNSQnBoQmRXUTNHZE9z?=
+ =?utf-8?B?WWx6QkxYdlFYK0xDSEt3SDhGMitSNHlLNG1CRnV0eVFKRmtid1NpUlI0TCtN?=
+ =?utf-8?B?MXBleHpMV0xESTdBWTRyeFdpaVlaUzlRQnpxYkpEZDRHb2JYbVB6dGtoS0Na?=
+ =?utf-8?B?TGw5SmV6dExBZ0JhcDYrOVJiYW1ERWdxZ0llakY4VDZTb21iUWh4Zk8wTWpQ?=
+ =?utf-8?B?cFZMZktrWjRHRDNSNUdHOE8va0t2amx5UGw2NllFRlorbHEyUmhmZ2JvUjQ2?=
+ =?utf-8?B?TllMcFoyTVB6U0FVeFpzNG1Fd0EzNEVUcXFITlI4RERJUDczWUc3WDJ3ZXlM?=
+ =?utf-8?B?NkNTRjJZeXlzVTdGei95eE9FZHdOTW0zcEIxTTV3bkROUVVhUUQyakJLeG9t?=
+ =?utf-8?B?cS9uNWdtdW9xV1F2b3ZGZjZWeVRZRE1tRDJkMGhxREI0VXpoSDNUdU9YR1d2?=
+ =?utf-8?B?YzBZc1hmV2lHalhXNytscHRVcVJHcTFKS0JFYk53ZEFDQ1k0RlNtM1RjaUdo?=
+ =?utf-8?B?a042UGRQeDNkbDJoNUpDN2w1Ynl6d1lOMXMxYjdYNWFwclpJdzF3dXVtam01?=
+ =?utf-8?B?Y0pCMGxLaDdwTE9zb2x3NGpHNUhDYWoyeVZRbzFUQ09ER29GZ0F4MjA3alBN?=
+ =?utf-8?B?MDFmdCswSWZmc0ZTT2tOV05hS2NnNUpBdHhzdUpGS0pvNFdIam1uYXh1Nkg2?=
+ =?utf-8?B?Y2kwVW1LQnA5eU04Mk9ITWxHU1dUU3M1WmpJUlRPZEpaWEJYRE9LOUtqN09i?=
+ =?utf-8?B?S2pPekNYVmxyaXVGSXVEdHh6ZDBiVC9DQU53SWZsbFRzK2hWb0NrVHJjdG16?=
+ =?utf-8?B?RjJvYXV2OGx5RGsvOHBwbTNNLy9ReVgyTG1TZHVaYmpRdmhtTHVPTzhxYjdj?=
+ =?utf-8?B?a2VHU2VmSnUzWE01eEJ3MjhsTUNQYnozckljQnlHWG1XU1did09HTzJaeTBJ?=
+ =?utf-8?B?ZFE5R2F2NU92MlhabjY4THo4L3M1U04vZldQOGt1b2dYQTBVeHl1OTk5SHZG?=
+ =?utf-8?B?bW93Vm81WEdSZ2hPd0FnN1JuaFlXUkxReFp6dnVFcE5WTzVCY0xWZEpLMWJ1?=
+ =?utf-8?B?VDJ0bGJGd0RxaEhHb2VYa1QySHcySmpnZ2VxOGxmTFZFZkRIaXZPQkc3Zzkx?=
+ =?utf-8?B?OWFSMmN6MHhhVllhTTBCNVZiMzNWRDJRZWx2a1MxM28xa3pITkloWHlpSVNr?=
+ =?utf-8?B?alNaaTY0UjkyOWV5V1BtWDN3Q0M5QmhTSkRnT0JVaUx0N2puZmcrQkJBR0lz?=
+ =?utf-8?Q?CFmyU6JIgWfpFs5HvX?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 15d3101f-6308-4949-5fa3-08df5537cfd2
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB8131.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:30:31.1725
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HPa8kP0zXe43t/fRL7dmh70Cr5wl+LOEkDdPZ493DnyrhWOzQ69CexEUc6VWCXBWGV2Zjcl0W7ZOXNJziVgt4w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5653
 
-On Tue, Dec 8, 2026 at 3:31=E2=80=AFAM Thomas Gleixner <tglx@kernel.org> wr=
-ote:
->
-> On Wed, Nov 25 2026 at 23:30, V=C3=ADtor Hugo Silva wrote:
-> > Register a hierarchical IRQ domain for the ESP32-P4 CLIC. Handle
-> > per-CPU software and timer interrupts and support active-high level
-> > triggering on the 32 external interrupt inputs.
->
-> This tells _what_ the patch is doing, which can be seen from the
-> code. It should tell something about the chip and potential oddities to
-> look for.
->
-> > Tested on the Waveshare ESP32-P4-Module-DEV-KIT hardware.
-> > Verified that the CLIC handled local timer interrupts from the
-> > CLINT and external interrupts routed through the interrupt matrix.
->
-> We assume that this tested when you submit new code. Nobody cares which
-> board you used and what you verified.
->
-> Also this is mumbling about an interrupt matrix, but I can't find even
-> the word matrix anywhere in the code.
->
-> > AI assisted with driver development, validation and testing.
->
-> Put that below the '---' seperator
->
-> > --- /dev/null
-> > +++ b/drivers/irqchip/irq-esp32p4-clic.c
-> > @@ -0,0 +1,178 @@
-> > +// SPDX-License-Identifier: GPL-2.0-only
-> > +/*
-> > + * Espressif ESP32-P4 Core-Local Interrupt Controller
-> > + *
-> > + * Author: V=C3=ADtor Hugo Silva <vitorhg20080@gmail.com>
-> > + * ESP32-P4 Technical Reference Manual, section 2.9.2 (CLIC)
-> > + * https://documentation.espressif.com/esp32-p4_technical_reference_ma=
-nual_en.pdf
+On 12/1/26 15:00, Ashish Kalra wrote:
+> From: Ashish Kalra <ashish.kalra@amd.com>
+> 
+> machine_kexec() calls hw_breakpoint_disable(), which writes DR7. On
+> SEV-ES/SNP guests that do not have DebugSwap enabled, DR7 accesses are
+> intercepted and delivered to the guest as a #VC exception, which is
+> normally serviced through the GHCB.
+> 
+> By the time machine_kexec() runs, snp_kexec_finish() (called from
+> native_machine_shutdown()) has already converted the per-CPU GHCBs and
+> the boot GHCB back to private, set boot_ghcb to NULL and cleared
+> sev_cfg.ghcbs_initialized. The DR7 write therefore raises a #VC that
+> dereferences a NULL GHCB pointer and the kexec fails.
+> 
+> Before commit 3645eb7e3915 ("x86/fred: Fix early boot failures on
+> SEV-ES/SNP guests"), __sev_get_ghcb() returned the per-CPU GHCB in this
+> window. That page had already been converted back to private, so the
+> hypervisor could not read the request nor write a response, and the
+> guest treated its own stale GHCB contents as a successful reply. The DR7
+> write was silently dropped and the kexec only worked by accident. Since
+> that commit, __sev_get_ghcb() returns the now NULL boot_ghcb instead.
+> 
+> The GHCB MSR protocol cannot help here: apart from CPUID, it has no
+> request that corresponds to an intercepted instruction, so a DR7 access
+> cannot be forwarded to the hypervisor without a GHCB.
+> 
+> Instead, once the GHCBs have been torn down, handle the #VC without a
+> GHCB: verify that it is a genuine DR7 access and complete it locally,
+> returning the reset value for reads and dropping writes. This is safe
+> because, without DebugSwap, the hypervisor only tracks the DR7 value and
+> cannot load it into the encrypted VMSA, and the kexec'ed kernel writes
+> DR7 again in cpu_init(). Only DR7 accesses are currently handled this
+> way; any other #VC in that window terminates the guest with a new,
+> specific reason code instead of dereferencing a NULL GHCB.
+> 
+> Fixes: 3074152e56c9 ("x86/sev: Convert shared memory back to private on kexec")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
 
-As far as I can tell the ESP32-P4 CLIC is the same as the RISC-V CLIC
-it would be better to add this as a platform agnostic driver.
-The RISC-V CLIC is here https://github.com/riscv/riscv-fast-interrupt
-By using the CSRs instead of the CLINT and adding a generic RISC-V CLIC
-the only platform-specific driver needed would be the UART.
-The rest could easily be tested individually with QEMU.
+Minor below, but:
+
+Reviewed-by: Tom Lendacky <thomas.lendacky@amd.com>
+
+> ---
+> v4:
+>  - Check that the instruction really is a DR7 access with
+>    vc_check_opcode_bytes(). (Tom, Sashiko AI review)
+>  - Terminate if DebugSwap is enabled, as DR7 accesses are not
+>    intercepted then. (Sashiko AI review)
+>  - Handle the NULL GHCB returned by __sev_get_ghcb() instead of
+>    open-coding the teardown check before it. (Tom)
+>  - Rename vc_handle_exception_no_ghcb() to vc_handle_no_ghcb() and
+>    make it return bool; vc_no_ghcb is already the early-boot #VC
+>    entry point. (Tom)
+>  - Rename GHCB_TERM_NO_GHCB to GHCB_TERM_VC_NO_GHCB. (Tom)
+> 
+> v3:
+>  - Handle the DR7 access in the #VC handler once the GHCBs have been
+>    torn down (decode it and complete it locally) instead of skipping
+>    the DR7 write at the hw_breakpoint_disable() call site. Any other
+>    #VC in that window terminates the guest with a new reason code.
+>    (Boris, Nikunj)
+>  - Drop the Suggested-by/Reported-by/Tested-by tags since the fix was
+>    reworked.
+> 
+> v2:
+>  - Move the check into hw_breakpoint_disable() through a new
+>    snp_hw_breakpoint_disable() helper.
+>  - Drop CC_ATTR_GUEST_DEBUG_VIRT and read DebugSwap from sev_status.
+> 
+>  arch/x86/coco/sev/vc-handle.c     | 35 +++++++++++++++++++++++++++++++
+>  arch/x86/include/asm/sev-common.h |  1 +
+>  2 files changed, 36 insertions(+)
+> 
+> diff --git a/arch/x86/coco/sev/vc-handle.c b/arch/x86/coco/sev/vc-handle.c
+> index 954df836ac65..a233ea5c867e 100644
+> --- a/arch/x86/coco/sev/vc-handle.c
+> +++ b/arch/x86/coco/sev/vc-handle.c
+> @@ -873,6 +873,39 @@ static __always_inline bool vc_from_invalid_context(struct pt_regs *regs)
+>  	return is_vc2_stack(sp) && !is_vc2_stack(prev_sp);
+>  }
+>  
+> +static bool vc_handle_no_ghcb(struct pt_regs *regs, unsigned long exit_code)
+> +{
+> +	struct es_em_ctxt ctxt;
+> +	long *reg;
+> +
+> +	/* Without a GHCB, only DR7 accesses are currently handled */
+> +	if (exit_code != SVM_EXIT_READ_DR7 && exit_code != SVM_EXIT_WRITE_DR7)
+> +		goto fail;
+> +
+> +	if (sev_status & MSR_AMD64_SNP_DEBUG_SWAP)
+> +		goto fail;
+> +
+> +	if (vc_init_em_ctxt(&ctxt, regs, exit_code) != ES_OK)
+> +		goto fail;
+> +
+> +	if (vc_check_opcode_bytes(&ctxt, exit_code) != ES_OK)
+> +		goto fail;
+> +
+> +	reg = vc_insn_get_rm(&ctxt);
+> +	if (!reg)
+> +		goto fail;
+> +
+> +	if (exit_code == SVM_EXIT_READ_DR7)
+> +		*reg = DR7_RESET_VALUE;
+> +
+> +	vc_finish_insn(&ctxt);
+> +
+> +	return true;
+> +
+> +fail:
+> +	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_VC_NO_GHCB);
+
+I know this is a __noreturn routine and that's why the compiler probably
+doesn't complain, but just seems odd to not have a "return false" here.
 
 Thanks,
-Jesse Taube
+Tom
 
->
-> This link is stale by the time the patches hit mainline.
->
-> > +static struct irq_domain *esp32p4_clic_domain __ro_after_init;
->
-> What's this pointer for? It's assigned in probe() and nothing uses it.
->
-> > +static int esp32p4_clic_domain_alloc(struct irq_domain *domain,
-> > +                                  unsigned int virq, unsigned int nr_i=
-rqs,
-> > +                                  void *arg)
->
-> You have 100 characters. Get rid of the line breaks as far as possible.
->
-> > +static void esp32p4_clic_handle_irq(struct pt_regs *regs)
-> > +{
-> > +     unsigned long hwirq =3D regs->cause & ~CAUSE_IRQ_FLAG;
-> > +
-> > +     if (generic_handle_domain_irq(esp32p4_clic_domain, hwirq))
-> > +             pr_warn_ratelimited("ESP32-P4 CLIC: unhandled IRQ %lu\n",=
- hwirq);
->
-> The interrupt is not handled because it is not mapped. So the pr_warn()
-> is fine, but shouldn't you mask it as it might come back forever if unmas=
-ked.
->
-> > +static int __init esp32p4_clic_init(struct device_node *node,
-> > +                                 struct device_node *parent)
-> > +{
-> > +     struct irq_domain *domain;
-> > +     void __iomem *base;
-> > +     unsigned int hwirq;
-> > +     int ret;
-> > +
-> > +     base =3D of_iomap(node, 0);
-> > +     if (!base)
-> > +             return -ENOMEM;
-> > +
-> > +     domain =3D irq_domain_create_hierarchy(NULL, 0, CLIC_NR_IRQS,
-> > +                                          of_fwnode_handle(node),
-> > +                                          &esp32p4_clic_domain_ops, ba=
-se);
-> > +     if (!domain) {
-> > +             ret =3D -ENOMEM;
-> > +             goto err_unmap;
-> > +     }
-> > +
-> > +     ret =3D set_handle_irq(esp32p4_clic_handle_irq);
-> > +     if (ret)
-> > +             goto err_remove_domain;
-> > +
-> > +     esp32p4_clic_init_irq(base, IRQ_M_SOFT);
-> > +     esp32p4_clic_init_irq(base, IRQ_M_TIMER);
-> > +     for (hwirq =3D CLIC_FIRST_EXT_IRQ; hwirq < CLIC_NR_IRQS; hwirq++)
->
->   for (unsigned int hwirq ....)
->
-> > +             esp32p4_clic_init_irq(base, hwirq);
-> > +
->
-> Thanks,
->
->         tglx
->
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
->
+> +}
+> +
+>  static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_code)
+>  {
+>  	struct ghcb_state state;
+> @@ -882,6 +915,8 @@ static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_co
+>  	bool ret = true;
+>  
+>  	ghcb = __sev_get_ghcb(&state);
+> +	if (!ghcb)
+> +		return vc_handle_no_ghcb(regs, error_code);
+>  
+>  	vc_ghcb_invalidate(ghcb);
+>  	result = vc_init_em_ctxt(&ctxt, regs, error_code);
+> diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev-common.h
+> index 01a6e4dbe423..b0a64a49875c 100644
+> --- a/arch/x86/include/asm/sev-common.h
+> +++ b/arch/x86/include/asm/sev-common.h
+> @@ -209,6 +209,7 @@ struct snp_psc_desc {
+>  #define GHCB_TERM_SECURE_TSC		10	/* Secure TSC initialization failed */
+>  #define GHCB_TERM_SVSM_CA_REMAP_FAIL	11	/* SVSM is present but CA could not be remapped */
+>  #define GHCB_TERM_SAVIC_FAIL		12	/* Secure AVIC-specific failure */
+> +#define GHCB_TERM_VC_NO_GHCB		13	/* #VC that can't be handled without a GHCB */
+>  
+>  #define GHCB_RESP_CODE(v)		((v) & GHCB_MSR_INFO_MASK)
+>  
+> 
+> base-commit: 75b8262a97abcb972ef897dad5f94d425157b635
+
