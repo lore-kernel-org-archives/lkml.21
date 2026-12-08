@@ -1,68 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711342;
-	b=UpdatiHofnkFypwdSMS6lu0vAxJnjp69OULj6OgzkJ2NLDQtm2pkiKN65m54Fg0kie8X
-	 5OF1U3Tzwp5fFSOzj67tlKpUhnfvoVTvNqajBgdnPHnaGg+bmOiPW1v6/v+UU1O9JuSxZ
-	 /b98KKKdiwKBUUbghjXEOfRHK2QyvL3l1KdlYbLackPQFPExA+jZUgbClDseuiSfCNuS4
-	 Nlg27wdutHAFD1wuxQwAQpPxmJax8te56+44iu0ipCk/eazg6rc8tvMOOz3TVgfy6UOQS
-	 9rNtKZSIBd/STN7/67j3cGMLR2GX6rQ+y5TxeXqHOYhXkfg/OyC29E1s/pYBcwRIPMg==
+	t=1796711343;
+	b=J7OUYIASZUD3IQfxO99kU5OQaAy54O7gcnHBE31vumo63Tud5kaNQAhpM4e2lZheLB8E
+	 SIq6ZpdiYs2gdi8V6C65RHU9qOfHzefY91vlpl9XkBMJ29HEaYUBCxqwTHIIK42fqW92E
+	 BQnINonZdBdxMowztW1pOuyXF70hoKddZ1R44eh65OFE+9gffbK5gJdNvLBXyvzA8fYe2
+	 5PuMd8odlHuq9XA2SrrgkBDibqTlb2mbGiruFw8GVftXgENHWkwpnB2b2gqaLe0s6/EDI
+	 uFrI/dcTgLxiaGo53tUSN1lxEFNi5xseiQ7VoYTMn/lSTCn6KpVX7hZaWW5sJmNPLWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711342;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EO7HrGAmcTJZ/lCldioS0MVvaATAHbe+nTHJbRk3rvg=;
-	b=4O9b8/ffkwLOtsGvsymcZ2cfNR/wkzwj3GS9MXEfC6/Jf/5Yi1YeiW3CXa4WaCEQsIvP
-	 hYdvOsRdvLG78KjNe/oB+yGCr9+22HochqKebL5I+BkwimBzBUYumNGMRnEpBYINoVC9x
-	 r2u7XTpx4qm62YFQopGnxlTcc0LROZvznLiD0+bLRU+IDnnvmOcWwkcq2SyzxsM6+leJ8
-	 V3BLMqikBQugd8xixJYt6qtXDuaZVr913FuzAKlT/zNxwdkX9ACvdcR0BZpOhYD/IMm3V
-	 EPZVOIZBa29V1s44UA/ZlaQ6Tu7YSweiJnQQReH0dGyV0vXcm9p3M3P8W6xxfNIa82Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711343;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=HYL/w6cuEAl4hEe+gtn3TdWQqmBre0g0nhndz2kikww=;
+	b=LK83tS3tLxPb2AusnNxevqos5FNgmi4YLUiKX0zk3CH0DY+ZuL0oJJcnkzWpbsW3a9lv
+	 gd2yFFv8vZrM3oPEutIYP4vC+XMsllwaGeMKDrjrmDNl1ZeECMaHlljXFTctgoEZXz+s1
+	 uyBt8bgUuGsJZ9rHutUIoLlN4M2LydCOcUQ0Eb8srNeN5R+50lFjtp9+bnjUwVAP+OZ0U
+	 pPYP/dnCAHB0p4nSDri8/92AfMgOMQcOYDKNmEJXZ7WNVFss5+TkdDOfrda4OMBV4mV+7
+	 8eVYxU+aXwMDBhkxjGnT//2bgS7LQbZznMxFGb0j91Iq4EnywXcAUBrca35iLD5tEKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CZovBT68;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="FctpM7u/";
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51950606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:29:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51950606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BAE606A338
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27BAE606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CZovBT68
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FctpM7u/
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386c336eab8so687620eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:29:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796711342; x=1828247342;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=EO7HrGAmcTJZ/lCldioS0MVvaATAHbe+nTHJbRk3rvg=;
-  b=CZovBT68GX40NKvNVo5dNWs/PMVWzNdinYnFr8DZjGiiAPoSpkx+TcLs
-   VquKgQU8ze+yM5lHqzcWm/tU727MXXlTAq6jrEgmHKpmu1uk/EpHKFcmd
-   gweV/4+wGdqOZ0ZxJ67kNoXSAsmjXVAmpgwxybOgIpvxNNxPM8Ic79uQ3
-   XDO0kxKNQePr7XlKycEbGkwpmcxj1WYa8K19Hqlop8sebEOjGy0xBMtuT
-   /XZirMSWi5ZKFKD2+xbzh9OmXBaIP46bZlLEYTF3WvvL2eAhxUajSpZcU
-   0sdmaCA9Rb9tlAFWlCkFoAQD/AvWv7xvI/NTmbTgrgw+Fx2MCHyoA4gYc
-   Q==;
-X-CSE-ConnectionGUID: nsK1Sfi4SbSVwl6xzBIt1A==
-X-CSE-MsgGUID: tZ2ZAkM9T36uXD5tzIvI0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5545941"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5545941"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:29:01 -0800
-X-CSE-ConnectionGUID: KzPbBm+/S8CQIjYVmo09kw==
-X-CSE-MsgGUID: JlRG+dZHTPCyG3UfCU47Jg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15492409"
-Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:28:53 -0800
-Message-ID: <494288bc-2f54-4094-8076-ed94fefa3968@intel.com>
-Date: Tue, 8 Dec 2026 14:28:50 +0800
+        d=linaro.org; s=google; t=1796711342; x=1797316142; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HYL/w6cuEAl4hEe+gtn3TdWQqmBre0g0nhndz2kikww=;
+        b=FctpM7u//CZc/V6wMHZxOQ7aXZTeSyoYHzSpG7HqB5dusDOyBj3dFrQeINysisojd0
+         y2RTfbPyDlRXknD9Rfc0f1+Jav4aOQJdBQKEOaD6F/ErlKZ/7fivlj+HF/qhk4kp8VUE
+         ItfPLXmO5vj5P//XQm19knOeIYjR/ccdL6kPRoXqHswWLvXxa3zidmGVO19NX3edH9j8
+         5gWzCPej3WJDV2JecYCwCbA3a4rKW7+QlfLRgsqhBDgH7ONkQuKFXhFoIBKeumTXeBtW
+         YR3rjU+26ndtSPUViVKUgvK8bC7D0uxroIHf3jfgjRumDFT+FCcruqB/iewetwqJ+yfL
+         sIVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796711342; x=1797316142;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HYL/w6cuEAl4hEe+gtn3TdWQqmBre0g0nhndz2kikww=;
+        b=BwNdJf9bdnsxKYZhXFrnIo1Gt1zyZpXfhaJVf8ynPBqX6t2cqD8Kh4nyEM36TJs3/X
+         HgcQrAaPxB/2QiEj9aEbRXgOW20xJdMiurJ7cd44uGlEljCtKp+4FYI6sbOIYJ2x3E4y
+         qepB6t3JnPeGWScJ9hd7b5UXAJD/3RXV1FHsUo70SuZYcb/snIVqtn6K1G6RUMlw7p9q
+         TNs8MQfQs7JpL+0fG8jt5DbS0XeNvnOh2S05K3BOv9VXfBmb4/vpaa4BxvYXXE/E/RjP
+         RZ6pcsZUGzlpi38kYPJWeGacFa2S8nzTunmDho2+rVA5L+IYoAgsh+P2j938jJONlPQO
+         h33g==
+X-Forwarded-Encrypted: i=1; AL+hErEaRpAUGxBj1WPvO5zVKi0XNon/jTJttFSerOTD4JL44qVsipyzIt16WRXjxQtaHdvxTaGWH4ZenNkhAEo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnk5wcqZji1p70LFwgnX8iJ3kklEX82cl8dL7In5y7vPOGeBfy
+	3P26mxXGt7dcUIaPrGwpKK6exsIDCUWQNgku6UXCk5CgCeDSA3ZdDnh+AyQKBHa4ApMB7x0z38G
+	neMQT
+X-Gm-Gg: AZFdTZcyY1uYfosL1ceWeQlPQrodFzTDOmMnoB6cmF0t0yh7wLcyJcUIOXJlMKZCR7l
+	LravioaAdTNIdtU++pOgvyWzVrnQMa6I8GYWlc70W5ypeJmNBd7thDXqFm8nb/oOD2oAIv5eUz+
+	3YIbAg1dTGEqF5N3lMHpWdwdFK8hQxcXmZNbpe4YPG30vpxYjxef17Vfla+0qn2J8UDH1QOJQBU
+	c6qy6B/083bWf0qcKILphD2b0WG7M1SZbna8p+QLqV5Sib09KJRBcYgJ6JKEJgm/uX8ix7UKNB6
+	yA0kzOtKgWgFPn4KriCj0oY1OdXf6qzh+U0IFnA/0tCrSRb5Yy7sYv8EWQ0ET48R7hZ6BHDTwv7
+	pkAQexfu8IcWUNzGy7Gr4WLBqET8tRG8PGFP4yUapeITcG52lSMTuS9rzHG+AGD7bvbO/H2wofi
+	RSED2NWhGtXSXoVon7Gx1ZmGQltFHxYvg4kRfdrwGMHyi87WgdGm/DaKtgipqEofNn02kzZwY1E
+	k/vN/Qlb/tM6mn8V4Yqh4WBHgeIqOooNuDV6KuCcp0Y+nIFk8UQsyBWrqSSiR+sQSB1Ywk+/AWU
+	pddbEDJiHHI5/NPNWT8iJ7YNLoldwYOpeuqZQywkHtFykcCTiA==
+X-Received: by 2002:a05:693c:65cd:b0:386:ac78:a2c4 with SMTP id 5a478bee46e88-389abfeabddmr1728230eec.17.1796711341841;
+        Mon, 07 Dec 2026 22:29:01 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm49208603eec.27.2026.12.07.22.29.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 22:29:00 -0800 (PST)
+Date: Tue, 8 Dec 2026 11:58:58 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Cc: rafael@kernel.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] MAINTAINERS: Add myself as cpufreq reviewer
+Message-ID: <axejqgU72nVuYqCi@vireshk-B250M-D3H>
+References: <20261208061140.48723-1-zhongqiu.han@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,103 +97,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/15] PCI/TSM: coco/tdx-guest: Implement TDX-Connect
- PCIe TDISP (phase2)
-To: Xu Yilun <yilun.xu@linux.intel.com>
-Cc: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "tglx@kernel.org" <tglx@kernel.org>, "mingo@redhat.com" <mingo@redhat.com>,
- "bp@alien8.de" <bp@alien8.de>, "hpa@zytor.com" <hpa@zytor.com>,
- "Hansen, Dave" <dave.hansen@intel.com>, "kas@kernel.org" <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "jgg@nvidia.com" <jgg@nvidia.com>, "nicolinc@nvidia.com"
- <nicolinc@nvidia.com>, "aik@amd.com" <aik@amd.com>,
- "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
- "seanjc@google.com" <seanjc@google.com>,
- "pbonzini@redhat.com" <pbonzini@redhat.com>, "Gao, Chao"
- <chao.gao@intel.com>, "Verma, Vishal L" <vishal.l.verma@intel.com>,
- "Tian, Kevin" <kevin.tian@intel.com>, "Peng, Chao P" <chao.p.peng@intel.com>
-References: <20260924041032.1096569-1-zhenzhong.duan@intel.com>
- <de1262f3-4097-4aa0-bcee-0dad05ec5538@intel.com>
- <IA3PR11MB9136465096B2B1D5152C1E1C92422@IA3PR11MB9136.namprd11.prod.outlook.com>
- <f8102f9d-118a-4255-a332-11aabd47b7fe@intel.com>
- <aw1U5ujSeVQr0XbJ@yilunxu-OptiPlex-7050>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <aw1U5ujSeVQr0XbJ@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208061140.48723-1-zhongqiu.han@oss.qualcomm.com>
 
-On 11/30/2026 6:50 PM, Xu Yilun wrote:
-> On Thu, Nov 26, 2026 at 04:15:03PM +0800, Xiaoyao Li wrote:
->> On 11/26/2026 11:11 AM, Duan, Zhenzhong wrote:
->>>> 3. TDG.TDI.MMIO.ACCEPT requires TDI to be in the ASSIGNED/ACCEPTED/RUN
->>>> state.
->>>>   After TDI is bound by host via TDH.TDI.BIND, the state is BOUND. It
->>>> requires
->>>>   guest to call TDG.TDI.RD read the TDI_GET_BIND_SESSION_ID, which changes
->>>> TDI
->>>>   from BOUND state to ASSIGNED.
->>>>
->>>>   This is a hard dependency for TDG.TDI.MMIO.ACCEPT not to fail and it's
->>>> not
->>>>   mentioned in patch 12 where the call to read TDI_GET_BIND_SESSION_ID is
->>>>   added.
->>>>
->>>>   The SESSION_ID is used to ensure the host doesn't bind a new TDI after
->>>>   guest attests the TDI without guest's awareness because the SESSION_ID
->>>> is
->>>>   verified in the following TDG.TDI.START. And making the read of
->>>>   TDI_GET_BIND_SESSION_ID to change the state machine of TDI from BOUND to
->>>>   ASSIGNED, make it mandatory for the implementation.
->>>>
->>>>   But it doesn't make sense to assign additional semantic to a metadata
->>>> reading
->>>>   behavior in a specific phase. Instead, we want to propose introducing a
->>>> new
->>>>   dedicated TDG call, e.g., TDG.TDI.LOCK, which needs to be called by the
->>>> guest
->>>>   to lock the TDI after it's bound by the host, and it returns
->>>>   TDI_GET_BIND_SESSION_ID on success.
->>> What TDG.TDI.LOCK locks? 
->>> Or is it essentially a renaming of TDG.TDI.RD(TDI_GET_BIND_SESSION_ID)
->>> to make the state transition(BOUND -> ASSIGNED) explicit?
->> It's not a rename of TDG.TDI.RD(TDI_GET_BIND_SESSION_ID), but a replacement of
->> the semantic of transitioning the TDI from BOUND to ASSIGNED.
-> I have concern that we need to explicitly expose TDX module internal
-> state to the guest, though without the proposal the internal state can
-> still impact the guest if it doesn't do attestation as expected: The
-> evidence hash verification fails if TDG.TDI.RD(TDI_GET_BIND_SESSION_ID)
-> is not executed.
+On 08-12-26, 14:11, Zhongqiu Han wrote:
+> I've been actively reviewing cpufreq changes across the core, governors
+> and drivers, and will continue to do so.
 > 
-> To the guest, the correct way is to get the bind session id (like an epoch)
-> first, then retrieve evidences. Otherwise, the guest can't tell if the
-> host unbinds & rebinds the TDI during/after attestation and finally accepts
-> a different TDI from what is attested. So the internal state doesn't
-> impact the happy path and the guest can pretent it doesn't exists.
+> Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+> ---
+>  MAINTAINERS | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> But now we want explicit the BOUND to ASSIGNED state, I have to wonder
-> if the ASSIGNED state is really necessary. The TDX module uses it to
-> ensure that the evidence matches the bind session, but I don't see it
-> fully reaches the goal. It prevents rebind before attestation, but it
-> can't prevent rebind during/after attestation. And it doesn't have to,
-> the final TDH.TDI.START catches all the rebind attempt.
-> 
-> So could we just drop the ASSIGNED state, a sane guest knows what to do
-> to prevent attack. It can also choose to be lazy to do no attestation
-> and just accept, the TDX module can't prevent that.
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 0b3804f6b3a5..b9f86c425593 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -7085,6 +7085,7 @@ F:	drivers/cpufreq/virtual-cpufreq.c
+>  CPU FREQUENCY SCALING FRAMEWORK
+>  M:	"Rafael J. Wysocki" <rafael@kernel.org>
+>  M:	Viresh Kumar <viresh.kumar@linaro.org>
+> +R:	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+>  L:	linux-pm@vger.kernel.org
+>  S:	Maintained
+>  B:	https://bugzilla.kernel.org
 
-Drop the ASSIGNED state sounds good to me. This provides more flexibility to
-software implementation.
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-So the new proposal is, drop the ASSIGNED state of TDI and
-TDG.TDI.RD(GET_BIND_SESSION_ID) on longer advances the state machine but only
-returns the BIND SESSION ID. And it is guest's responsibility to read BIND
-SESSION ID as early as possible (or before the attestation), to catch the case
-where host VMM rebind a new TDI after previous attestation.
-
-If no objection, I will take this proposal to internal TDX module team.
+-- 
+viresh
