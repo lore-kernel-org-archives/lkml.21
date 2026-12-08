@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756787;
-	b=s6XhCooQlNxlcXDuN47Bl9cYuY3yvDy6ywZSsNf7VF5uR/TVBwOWBf7nIfdKQwL45ufk
-	 HfBpmdBcAPl2bHVQ8wNwGzwBX8iCSCtSnR1H9BoXicA/nzF2Jy9cpHY0UD1vVk2nzX21k
-	 F5aGSfTWeszW1MUDN1bE4Hlg5H3kcIpz8fH7wYJTzyOXynG2iI3PEXXQlT+IW5Aaco93c
-	 uyvukqj0o3dg9H93OOcHc3Vk0jwVJTlZ2k8mBYu8kmqq/DBalNRVf09H3wIiRVjaZjYhb
-	 OFR2cgjZwC1A42oKGGnPoWNdykyBfW8QM8i3vVmlOp0C5fcGj7G6Qs8ZY5+91dvKPxw==
+	t=1796756777;
+	b=qH26bV7ahQD362AzSOvfk0wwdXmdkR3I8bR7/vmv6hwoG04pcaIG1fkMndTt2e6y1yA4
+	 TDF30WopL6QvcsUxmsL6rRkELIrtOrrM6KEKYcQk2ND252JxfAyze8yg8CiN71PMPFIUC
+	 KPF8chh+0GD3i97GIWHGU9NGGynHWQ4C8JO2GLHJqkT2yfZ4pb+e2wOQvwjaaBrDKNPu5
+	 7+NM/mot5aNGyxRzqCCBWa4Y+FV8NF58PPlU4wQRFAyZJ9bCCQ03Jqwf+7Y07GooD16ot
+	 jn/uiqrH/me2WR0Mep4II5Wi16/Ovvk+2VfDMDGNAut/sETW4xZf8p/YEiDiOG0lPWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756787;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EpjMqvWWkBmpGFoRRGf7q6zd4CL1e9r9KZonqwmx6YY=;
-	b=ZIBYMucRthTTbuWbdwD9rSjENnxA51tEs5+19+h+APRXIarYS39IRpkjE7XUMCridEGk
-	 G6zrgpo0nQ2omxY6iAS8SXd+Ds6tEbNTe7GtiBoeHV8fTK3nb8xLmdNni+w+SYWRYGFHU
-	 FC3y4p6K6GN3QaQLkxtIQm024OqaPt0OtMc2tkQw9qjOltgXp0L/XhXhBngcJxqL06We/
-	 0XGe20YpvejzvUxF2v+/VPiba9hSSMZLWSvvR3q25dq2EHUtk2kxp7pmVrwVmJHbnezoM
-	 r8veq9OEHLQdBQTF/YJpNBaqqu4apEV1D7O3mxGtRUX4tOM7g7HUMmw87Dw8YzNxA7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756777;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xifnkUi5b/pmYwWU4i+SKRXlHIvaUjdDfcrp1xdo6jw=;
+	b=Of/iT/WEKHBLpzaRAk8V5aofP+st79L9XAaLJ9dGF7LcPaCIX39bYF/VMu6Q7/Ih8wke
+	 2tbkVE4JrhejX0pxhylDs5e+8bJn598H0SdR+YLd7zgGpsH9Yp820fasLNULyvjknoyBP
+	 IT45wHARl47DRlPmweM4/YL53xgURAwZUjyr+r5rxjDbYyxbO4Qy7sgFWDKzqTaNi/bxZ
+	 3AUCvP+zask+d8aM4xAmwDsa36xrixLbAT3HGprpeVd1boY+Zp0FXhYbrzR/PIkOR3qon
+	 iVJkmiqHyxdo+pbGPfIk048IizNdx5A7waQPbArOyKlidrpuE4HKNjurmK/wL5R2+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Drep/K59";
-	arc=none smtp.remote-ip=91.218.175.6
-Received: from mta0.migadu.com (out-6.mta0.migadu.com [91.218.175.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=j0yHUw9W;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E9FE606A6AD
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E9FE606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04729606A33A;
+	Tue,  8 Dec 2026 19:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04729606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Drep/K59
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5cpYTLVZcVZtTvUU2NR/mm6PnurV/1MNJm8KPm8qnho=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796756785; v=1; x=1797361585;
- b=Drep/K59BmpguxNP3SRW2Xw1NqwAuKZh9sPW3kTTKeVGfPh8AwQbUSWzW0gzUTkRImK2mhAi
- wH9nwIdbuwO2uqXniZxF4cPjToKO33f/BCD5ypzIkoNLP2rzcy7yge0ZXWCJgH1Geqeq7Q1Mg8z
- xla800ZUleYvUR2EghsTk1uU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4a8b19674ad7e1f1;
-	Tue, 08 Dec 2026 19:06:25 +0000
-X-Mizu-Trace-ID: 4a8b19674ad7e1f1
-X-Migadu-Flow: FLOW_OUT
-From: Ze Huang <huang.ze@linux.dev>
-Date: Wed, 09 Dec 2026 03:05:35 +0800
-Subject: [PATCH 1/4] dt-bindings: pinctrl: canaan,k230: Describe the APB
- clock
+	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=j0yHUw9W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1796756742;
+	bh=xifnkUi5b/pmYwWU4i+SKRXlHIvaUjdDfcrp1xdo6jw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=j0yHUw9WyKp+cUp/m3Xfq/BQ/N7pKA8Y0JLH9FAgDmZmEpp5+jtyTCYQmGiT3Yske
+	 CnTNg7tDRnnvLmbJYR8mWyFFzoTQZpCLwUbFfpk0/HsYjQRo7U7tvOmUXhucodL3xx
+	 EvsYFuEpjNqvGnvFAJpPyjAPd5QNhebZjNh073Uc=
+Received: from simon-Latitude-5450.fritz.box ([129.217.186.243])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B8J5awo012048
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 8 Dec 2026 20:05:41 +0100 (CET)
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+        bpf@vger.kernel.org, Simon Schippers <simon.schippers@tu-dortmund.de>
+Subject: [PATCH net-next v8 2/4] net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
+Date: Tue,  8 Dec 2026 20:05:29 +0100
+Message-ID: <20261208190531.72492-3-simon.schippers@tu-dortmund.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,66 +70,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-1-1412e6c93649@linux.dev>
-References: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-0-1412e6c93649@linux.dev>
-In-Reply-To: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-0-1412e6c93649@linux.dev>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Ze Huang <18771902331@163.com>, 
- Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
- Ze Huang <huang.ze@linux.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796756753; l=1202;
- i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
- bh=5cpYTLVZcVZtTvUU2NR/mm6PnurV/1MNJm8KPm8qnho=;
- b=EpP3gInF0mYgs+yvckXwQD+0vQrbwR9UUbTK8ijMuJCxm/NfPkaC9kLzr7lalhG7f5PTw5pgK
- 8x3fp1VbKCwD3xVckGcAGMXnFBf6+5SLSHrrPmTrUxyWXQgx2nRpvVD
-X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
- pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Describe the clock used to access the IOMUX registers. Leave it
-optional to allow existing DTBs without a clock specifier.
+From: Jesper Dangaard Brouer <hawk@kernel.org>
 
-Signed-off-by: Ze Huang <huang.ze@linux.dev>
+Virtual devices with IFF_NO_QUEUE or lltx are excluded from BQL sysfs
+by netdev_uses_bql(), since they traditionally lack real hardware
+queues. However, some virtual devices like veth implement a real
+ptr_ring FIFO with NAPI processing and benefit from BQL to limit
+in-flight data and reduce latency.
+
+Add a per-device 'bql' bitfield boolean in the priv_flags_slow section
+of struct net_device. When set, it overrides the IFF_NO_QUEUE/lltx
+exclusion and exposes BQL sysfs entries (/sys/class/net/<dev>/queues/
+tx-<n>/byte_queue_limits/). The flag is still gated on CONFIG_BQL.
+
+This allows drivers that use BQL despite being IFF_NO_QUEUE or lltx to
+opt in to sysfs visibility for monitoring and debugging.
+
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Tested-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 ---
- Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml | 7 +++++++
- 1 file changed, 7 insertions(+)
+ Documentation/networking/net_cachelines/net_device.rst | 1 +
+ include/linux/netdevice.h                              | 2 ++
+ net/core/net-sysfs.c                                   | 8 +++++++-
+ 3 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
-index 0b462eb6dfe1..e7b7cdd3d872 100644
---- a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
-@@ -21,6 +21,10 @@ properties:
-   reg:
-     maxItems: 1
+diff --git a/Documentation/networking/net_cachelines/net_device.rst b/Documentation/networking/net_cachelines/net_device.rst
+index 7620d3fcb8dce..f11a78d95e326 100644
+--- a/Documentation/networking/net_cachelines/net_device.rst
++++ b/Documentation/networking/net_cachelines/net_device.rst
+@@ -170,6 +170,7 @@ unsigned_long:1                     change_proto_down
+ unsigned_long:1                     netns_immutable
+ unsigned_long:1                     fcoe_mtu
+ unsigned_long:1                     xdp_from_upper
++unsigned_long:1                     bql                                                                 netdev_uses_bql(net-sysfs.c)
+ struct list_head                    net_notifier_list
+ struct macsec_ops*                  macsec_ops
+ struct udp_tunnel_nic_info*         udp_tunnel_nic_info
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 694b6d29f6807..d59ed08e89891 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -2110,6 +2110,7 @@ enum netdev_reg_state {
+  *	@change_proto_down: device supports setting carrier via IFLA_PROTO_DOWN
+  *	@netns_immutable: interface can't change network namespaces
+  *	@fcoe_mtu:	device supports maximum FCoE MTU, 2158 bytes
++ *	@bql:		expose BQL sysfs although the device is IFF_NO_QUEUE or lltx
+  *
+  *	@net_notifier_list:	List of per-net netdev notifier block
+  *				that follow this device when it is moved
+@@ -2537,6 +2538,7 @@ struct net_device {
+ 	 *	upper and can't be replaced or removed through this device.
+ 	 */
+ 	unsigned long		xdp_from_upper:1;
++	unsigned long		bql:1;
  
-+  clocks:
-+    description: APB clock for the IOMUX registers.
-+    maxItems: 1
+ 	struct list_head	net_notifier_list;
+ 
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 5c0402389c6d1..33561b46b592c 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1977,10 +1977,16 @@ static const struct kobj_type netdev_queue_ktype = {
+ 
+ static bool netdev_uses_bql(const struct net_device *dev)
+ {
++	if (!IS_ENABLED(CONFIG_BQL))
++		return false;
 +
- patternProperties:
-   '-pins$':
-     type: object
-@@ -108,9 +112,12 @@ additionalProperties: false
- 
- examples:
-   - |
-+    #include <dt-bindings/clock/canaan,k230-clk.h>
++	if (dev->bql)
++		return true;
 +
-     pinctrl@91105000 {
-         compatible = "canaan,k230-pinctrl";
-         reg = <0x91105000 0x100>;
-+        clocks = <&sysclk K230_SYSCTL_IOMUX_APB_GATE>;
+ 	if (dev->lltx || (dev->priv_flags & IFF_NO_QUEUE))
+ 		return false;
  
-         uart2-pins {
-             uart2-pins-cfg {
-
+-	return IS_ENABLED(CONFIG_BQL);
++	return true;
+ }
+ 
+ static int netdev_queue_add_kobject(struct net_device *dev, int index)
 -- 
-2.56.1
+2.43.0
 
