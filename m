@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744079;
-	b=zs08UpnfsP9vv3lkaJhhUQYq/f1ZTefaZbdt0MXYwO9u0b87Lmk8UcijdhUokIY1M+hs
-	 bB6elF3QSZF0fFsSP1ZImIxDiNySDQBiGyZfFagQQcUf4cGaH/i1ePty8BaMaGufZhSfA
-	 V44KYXpoXwb1bPf0GymGZ9JYYTzaSO8+Sa6yQEeIzZo287QqjyJtkyhu6H3CjzRxBbBdr
-	 5dZbg1s7tC30AW0YNmiocSCMC0SlbkcIxFdpdG0oeUnhF8ufEZpS5msqMry4/+mPjqHb0
-	 2WVzP2WqfrxoIA4IPj0qfwFU4lnScFwpY1xZ3cq65kGwWFV34zkxJxYf2AeSRwE/85w==
+	t=1796744088;
+	b=qtpnG2GyisMGHCRvbvChmPlTj+MbYCFXOs4P6HW7Powe6H7eRPkmGl8a6Tp5BLDfqlUl
+	 goViAxdbJeLgLt+LPbFkEdqQflOdVbFAViZxsKm06cZYGmditpMyO80IQXQUqp7qI23P7
+	 1irt92Nw6YXc9cD8x4D52DIPZ/Rx7EyD8mvA0NpZySFe8Ag/zKy+P/H8Ge3n5t3ddiZie
+	 xyL5WITjpNSwnxph2wr4cI4LhONzfPprAh7qVl9Hd5y8Oj5fWVLYKLqK/eTlS8xeP2k0C
+	 SdU9SAES4fjaAlWeIWQSEJQRVYnTSz+nx5wTW7FBM9kcRscCGN09ocnErVCwlp9iAwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744088;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=Vm9VA+lgtmBm9q6mlD2XFawu00y0T31Jq9Pqot6Uh0c=;
-	b=2gztRnSemk0b0eJMVy4Mf/O6R9LtSutMHw3jlVdlQGjpUzYWJOKMJBowGWX9D2PlVQWk
-	 SeagyOMStTgezVY2yo//YthZ3E6weZPG7EVHsSX+qPlpyAYrL4TfFDHzCqU+9cSLUohqO
-	 UGyrjef8kfH11vOG49/3htb/AnDD81UWfyH2dKzN/VklplJvFcxUmQTPO/NWtcMpeGmai
-	 fCqCDKFQBVgN8NkligWx1oPCeMyrHXgXY7GEOPWYgTSBYb7aXQ7bG79PdJEFYfe0KFt1G
-	 0ewJrg+BztlXQyuBkiiPiwC9Xdc58oDSQBOfIcDcJJIxBlmXs84ydwt31mDJZYyElGg==
+	bh=hLJ3YTBnhMbBYcPGplvro2wO66ZVEdO86owcdYCp1Oo=;
+	b=la0xfL/Z2WW/HD5VInOAG+cAXSfdzmS4acc03FK5HupMDJZP/O8hm6hLpw7QDJXBMjk5
+	 7CkedSZpFPc48OtFe0B/uCOiPqtyu92HzbfOX1LX4ap3v85dzEyZsCw5oGoopv3IjKlLI
+	 h2I3w40vQl6ym/wO39pTKb4E/hnqa2hm+rskA82ym6jnlMwwbaJH9v/7+7ullZurCr4uz
+	 eQdyVCMIs2HuVEDmRmcVU3X6wiHc7+d6nFam7JBjB2erLkVOAWnuBz9xnn2a4Qypf1TZD
+	 Dv8FBg5LwvQVp+EPLSZVYE7h5JMnMlLjqnbNqQ9AUV+VUcMnjMC4OIFO4+baHtseGeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VTFWgPxN;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QQ16pAgU;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1933160A2623;
-	Tue,  8 Dec 2026 15:34:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1933160A2623
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B43606A695;
+	Tue,  8 Dec 2026 15:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B43606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VTFWgPxN
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QQ16pAgU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vm
-	9VA+lgtmBm9q6mlD2XFawu00y0T31Jq9Pqot6Uh0c=; b=VTFWgPxNEewEJCgvkX
-	tZ7Z1lcK0lGK+DQJnn/IeV47zAszM+wd4w2xluj/OqFrBBOHEt9i/GLCS84/NLHG
-	7nFC3SPm6/o+9wqy9knL6fmvi4gjSkTqfYTm3xKF+MF9qcGBGjKUwPArvv+q87Gg
-	OC2NcXnKpCGYSHUpkB3lDcgzE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=hL
+	J3YTBnhMbBYcPGplvro2wO66ZVEdO86owcdYCp1Oo=; b=QQ16pAgUAI31VHtuOJ
+	qpQBF/T7LOiCF56oOj9cCA4gYx3oYMlVzKsBl9bH9PFaSwijnwxE5HY4GAhn7ylC
+	0dmd4qe57jx2qXI8Mv8RN5MXgKLmn4Pv64Y6636dlV1PJY/rguukI/wYav6TH2Yc
+	harH2x/kshU9fYC3DI5DVU3pk=
 Received: from SYPC (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgCnH55wIxhrpnZ8Kg--.24172S4;
-	Tue, 08 Dec 2026 23:34:10 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgC3D0NMIxhrWJcdKw--.55975S6;
+	Tue, 08 Dec 2026 23:33:35 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -54,13 +54,12 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 13/13] PCI: Serialize ECAM registration with BAR resize
-Date: Tue,  8 Dec 2026 23:33:43 +0800
-Message-ID: <20261208153343.3327713-3-hsyysy@163.com>
+Subject: [PATCH v4 04/13] PCI: Add pcibios_request_resource() hook
+Date: Tue,  8 Dec 2026 23:33:01 +0800
+Message-ID: <20261208153307.3326815-5-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208153343.3327713-1-hsyysy@163.com>
+In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
 References: <20261208153307.3326815-1-hsyysy@163.com>
- <20261208153343.3327713-1-hsyysy@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,128 +70,194 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgCnH55wIxhrpnZ8Kg--.24172S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXrWxXrWUAF1kCr4kKr1xXwb_yoWrCryfpF
-	Z8uw4jyr1rWw13WrsIyr18Zr4fZ3Z2gFyUJFWxGwnxZF17Cas2qr1FyFyj9F1fXrWDArWY
-	qrWq93yDWF4DJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U_PEhUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hLF+WsYI3IYrQAA3X
+X-CM-TRANSID:PigvCgC3D0NMIxhrWJcdKw--.55975S6
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtryDCw17uFWDAFW7JF1UWrg_yoWxAw4xpF
+	Z7Ga9xCr48Xr1fJws5Aw1kCFsa9ws2vrWaqrW3Jwn3Cay7AFyxtF4UAFyUuw15A3yDKr1Y
+	qFZ0yw1UWFWDAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ul_M-UUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7g+88GsYI08T-QAA3c
 
-BAR resize temporarily releases the resources that share a bridge window
-and restores them if the operation fails.  If an ECAM region is
-registered during that window, restoring a BAR that now overlaps ECAM is
-rejected, and the driver may re-enable memory decoding to the stale
-hardware BAR address.
+Some architectures reserve apertures that must not be claimed as device
+MMIO even before the aperture is inserted into the resource tree.  Add a
+weak hook that performs the request, so the architecture can serialize
+the reservation check with the insertion, and use it in
+pci_claim_resource() and pci_revert_fw_address().
 
-Add pci_resize_lock and hold it across the whole resize/rollback
-transaction.  pci_mmconfig_insert(), pci_mmconfig_delete() and the
-late_initcall pci_mmcfg_late_insert_resources() take the same lock before
-pci_mmcfg_lock, so ECAM cannot appear or disappear while a resize is in
-progress; pci_mmcfg_running_state is updated under that lock too.
+Use the hook for BARs and bridge windows.  A downstream bridge window
+that contains a reserved aperture can otherwise be restored between an
+architecture's overlap scan and its resource insertion, nesting the
+aperture under the window.  An architecture that needs to allow a
+particular window to contain an aperture can implement the hook
+accordingly.
 
-This covers every caller of the public pci_resize_resource() (sysfs, xe,
-i915 and amdgpu), not just the sysfs path.
+The default implementation just calls request_resource_conflict(), so
+behavior is unchanged for architectures that do not override it.
 
 Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- arch/x86/pci/mmconfig-shared.c | 19 +++++++++++++++----
- drivers/pci/pci.c              |  7 +++++++
- drivers/pci/rebar.c            |  2 ++
- include/linux/pci.h            |  2 ++
- 4 files changed, 26 insertions(+), 4 deletions(-)
+ drivers/pci/setup-bus.c | 19 ++++++++++++-------
+ drivers/pci/setup-res.c | 40 ++++++++++++++++++++++++++++++----------
+ include/linux/pci.h     | 12 ++++++++++++
+ 3 files changed, 54 insertions(+), 17 deletions(-)
 
-diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
-index 08ee50cd1..fe6319601 100644
---- a/arch/x86/pci/mmconfig-shared.c
-+++ b/arch/x86/pci/mmconfig-shared.c
-@@ -822,14 +822,21 @@ static int __init pci_mmcfg_late_insert_resources(void)
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index ed16ef7c2..4826b035f 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -1461,9 +1461,10 @@ void pci_bus_size_bridges(struct pci_bus *bus)
+ }
+ EXPORT_SYMBOL(pci_bus_size_bridges);
+ 
+-static void assign_fixed_resource_on_bus(struct pci_bus *b, struct resource *r)
++static void assign_fixed_resource_on_bus(struct pci_bus *b, struct resource *r,
++					 int resno)
  {
- 	struct pci_mmcfg_region *cfg;
+-	struct resource *parent_r;
++	struct resource *parent_r, *conflict;
+ 	unsigned long mask = IORESOURCE_IO | IORESOURCE_MEM |
+ 			     IORESOURCE_PREFETCH;
  
--	pci_mmcfg_running_state = true;
--
--	pr_debug("%s() pci_probe %#x\n", __func__, pci_probe);
--
- 	/* If we are not using ECAM, don't insert the resources. */
- 	if ((pci_probe & PCI_PROBE_MMCONF) == 0)
- 		return 1;
+@@ -1471,9 +1472,12 @@ static void assign_fixed_resource_on_bus(struct pci_bus *b, struct resource *r)
+ 		if (!parent_r)
+ 			continue;
  
-+	/*
-+	 * An async or deferred probe may resize a BAR while this runs.
-+	 * Hold pci_resize_lock so the resize cannot observe ECAM in the
-+	 * middle of being inserted; pci_mmcfg_running_state changes under
-+	 * the same lock.
-+	 */
-+	guard(mutex)(&pci_resize_lock);
-+	pci_mmcfg_running_state = true;
+-		if ((r->flags & mask) == (parent_r->flags & mask) &&
+-		    resource_contains(parent_r, r))
+-			request_resource(parent_r, r);
++		if ((r->flags & mask) != (parent_r->flags & mask) ||
++		    !resource_contains(parent_r, r))
++			continue;
 +
-+	pr_debug("%s() pci_probe %#x\n", __func__, pci_probe);
-+
- 	/*
- 	 * Attempt to insert the mmcfg resources but not with the busy flag
- 	 * marked so it won't cause request errors when __request_region is
-@@ -1272,6 +1279,8 @@ static int __pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
- 	struct resource *tmp = NULL;
- 	struct pci_mmcfg_region *cfg;
++		if (!pcibios_request_resource(resno, parent_r, r, &conflict))
++			return;
+ 	}
+ }
  
-+	guard(mutex)(&pci_resize_lock);
-+
- 	dev_dbg(dev, "%s(%04x [bus %02x-%02x])\n", __func__, seg, start, end);
- 
- 	if (!(pci_probe & PCI_PROBE_MMCONF) || pci_mmcfg_arch_init_failed)
-@@ -1380,6 +1389,8 @@ int pci_mmconfig_delete(u16 seg, u8 start, u8 end)
+@@ -1484,8 +1488,9 @@ static void assign_fixed_resource_on_bus(struct pci_bus *b, struct resource *r)
+ static void pdev_assign_fixed_resources(struct pci_dev *dev)
  {
- 	struct pci_mmcfg_region *cfg;
+ 	struct resource *r;
++	unsigned int i;
  
-+	guard(mutex)(&pci_resize_lock);
+-	pci_dev_for_each_resource(dev, r) {
++	pci_dev_for_each_resource(dev, r, i) {
+ 		struct pci_bus *b;
+ 
+ 		if (resource_assigned(r) ||
+@@ -1495,7 +1500,7 @@ static void pdev_assign_fixed_resources(struct pci_dev *dev)
+ 
+ 		b = dev->bus;
+ 		while (b && !resource_assigned(r)) {
+-			assign_fixed_resource_on_bus(b, r);
++			assign_fixed_resource_on_bus(b, r, i);
+ 			b = b->parent;
+ 		}
+ 	}
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 376f09630..51fe5eeaa 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -138,6 +138,7 @@ int pci_claim_resource(struct pci_dev *dev, int resource)
+ 	struct resource *res = &dev->resource[resource];
+ 	const char *res_name = pci_resource_name(dev, resource);
+ 	struct resource *root, *conflict;
++	int ret;
+ 
+ 	if (res->flags & IORESOURCE_UNSET) {
+ 		pci_info(dev, "%s %pR: can't claim; no address assigned\n",
+@@ -161,12 +162,17 @@ int pci_claim_resource(struct pci_dev *dev, int resource)
+ 		return -EINVAL;
+ 	}
+ 
+-	conflict = request_resource_conflict(root, res);
+-	if (conflict) {
+-		pci_info(dev, "%s %pR: can't claim; address conflict with %s %pR\n",
+-			 res_name, res, conflict->name, conflict);
++	conflict = NULL;
++	ret = pcibios_request_resource(resource, root, res, &conflict);
++	if (ret) {
++		if (conflict)
++			pci_info(dev, "%s %pR: can't claim; address conflict with %s %pR\n",
++				 res_name, res, conflict->name, conflict);
++		else
++			pci_info(dev, "%s %pR: can't claim; overlaps a reserved aperture\n",
++				 res_name, res);
+ 		res->flags |= IORESOURCE_UNSET;
+-		return -EBUSY;
++		return ret;
+ 	}
+ 
+ 	pci_dbg(dev, "%s %pR: claiming\n", res_name, res);
+@@ -200,12 +206,21 @@ resource_size_t __weak pcibios_retrieve_fw_addr(struct pci_dev *dev, int idx)
+ 	return 0;
+ }
+ 
++int __weak pcibios_request_resource(int resno, struct resource *root,
++				    struct resource *res,
++				    struct resource **conflict)
++{
++	*conflict = request_resource_conflict(root, res);
++	return *conflict ? -EBUSY : 0;
++}
 +
- 	mutex_lock(&pci_mmcfg_lock);
- 	list_for_each_entry_rcu(cfg, &pci_mmcfg_list, list,
- 				pci_mmcfg_lock_held())
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index a9d111c8e..84c36256a 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -39,6 +39,13 @@
- 
- DEFINE_MUTEX(pci_slot_mutex);
- 
-+/*
-+ * Serialize BAR resize/rollback transactions with ECAM registration and
-+ * removal.  ECAM can make the old BAR address invalid while it is
-+ * temporarily released for a resize.
-+ */
-+DEFINE_MUTEX(pci_resize_lock);
-+
- const char *pci_power_names[] = {
- 	"error", "D0", "D1", "D2", "D3hot", "D3cold", "unknown",
- };
-diff --git a/drivers/pci/rebar.c b/drivers/pci/rebar.c
-index 5bbdc9470..994d01778 100644
---- a/drivers/pci/rebar.c
-+++ b/drivers/pci/rebar.c
-@@ -300,6 +300,8 @@ int pci_resize_resource(struct pci_dev *dev, int resno, int size,
+ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
+ 		int resno, resource_size_t size)
  {
- 	struct pci_host_bridge *host;
+ 	struct resource *root, *conflict;
+ 	resource_size_t fw_addr, start, end;
+ 	const char *res_name = pci_resource_name(dev, resno);
++	int ret;
  
-+	guard(mutex)(&pci_resize_lock);
-+
- 	/* Check if we must preserve the firmware's resource assignment */
- 	host = pci_find_host_bridge(dev->bus);
- 	if (host->preserve_config)
+ 	fw_addr = pcibios_retrieve_fw_addr(dev, resno);
+ 	if (!fw_addr)
+@@ -236,14 +251,19 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
+ 	}
+ 
+ 	pci_info(dev, "%s: trying firmware assignment %pR\n", res_name, res);
+-	conflict = request_resource_conflict(root, res);
+-	if (conflict) {
+-		pci_info(dev, "%s %pR: conflicts with %s %pR\n", res_name, res,
+-			 conflict->name, conflict);
++	conflict = NULL;
++	ret = pcibios_request_resource(resno, root, res, &conflict);
++	if (ret) {
++		if (conflict)
++			pci_info(dev, "%s %pR: conflicts with %s %pR\n",
++				 res_name, res, conflict->name, conflict);
++		else
++			pci_info(dev, "%s: firmware assignment %pR overlaps a reserved aperture\n",
++				 res_name, res);
+ 		res->start = start;
+ 		res->end = end;
+ 		res->flags |= IORESOURCE_UNSET;
+-		return -EBUSY;
++		return ret;
+ 	}
+ 	return 0;
+ }
 diff --git a/include/linux/pci.h b/include/linux/pci.h
-index fdab350fe..020014420 100644
+index e726730c1..4ba2df86a 100644
 --- a/include/linux/pci.h
 +++ b/include/linux/pci.h
-@@ -1542,6 +1542,8 @@ int __must_check pci_assign_resource(struct pci_dev *dev, int i);
- int pci_release_resource(struct pci_dev *dev, int resno);
+@@ -1234,6 +1234,18 @@ int pcibios_alloc_resource(struct resource *root, struct resource *res,
+ 			   resource_size_t max, resource_size_t align,
+ 			   resource_alignf alignf, void *alignf_data);
  
- /* Resizable BAR related routines */
-+extern struct mutex pci_resize_lock;
++/*
++ * Architecture-specific versions may override this (weak).  Claim @res
++ * in @root.  Return 0 on success, or an error code with @conflict set to
++ * the conflicting resource (or NULL if the range is reserved by the
++ * architecture, e.g. ECAM on x86).  This lets arch code serialize the
++ * check and insertion against its reservations.  @resno identifies the
++ * resource, so the architecture can distinguish a device BAR from a
++ * bridge window.
++ */
++int pcibios_request_resource(int resno, struct resource *root,
++			     struct resource *res, struct resource **conflict);
 +
- int pci_rebar_bytes_to_size(u64 bytes);
- resource_size_t pci_rebar_size_to_bytes(int size);
- u64 pci_rebar_get_possible_sizes(struct pci_dev *pdev, int bar);
+ /* Used only when drivers/pci/setup.c is used */
+ resource_size_t pcibios_align_resource(void *data, const struct resource *res,
+ 				       const struct resource *empty_res,
 -- 
 2.56.1
 
