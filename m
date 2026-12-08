@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771423;
-	b=JI0R7DWXjTbSlfqAyztO6q5Eye+3Mk60Wgg98+7povYq0li7YJ4d2INEkcg0Gqjxxovv
-	 9vBp8TKO4Ik3nJj/wCTbt3f6nQj9r9XkipH6I+d8ztCAmCbh5KHvzwouac6IlNHm2RpoV
-	 JQf0W7+VuGrQufb7XdOD9jwk3wutp1jrtrYpO5mpP47yb6ljthhKfz7cyQr5hYbYqWyou
-	 499+GjWZbytvAQ4M7hMos++QsZBb0soJhoKWUj+yHuPthsKbROCA+S2sLWfHpICEj/xIn
-	 kQ5oMsz7puJiw8woyTf1H00VOxhkJgbCN6jvnt4xTf0TNeeSBYRnYoMN27SX9VUGGgA==
+	t=1796771468;
+	b=Gv6y92j0u/1OmEw0OkcQTr2MXCBo46AjCEnulFDq7KKv0tp4b+PcKmp9TFolYAZzyakl
+	 proXgE1vG4EkSUjXwcHKj0Je3OqNEQ2MxZO7nxv3lWWKOj4NGYFdMJcBsy1lak7hQcg7Q
+	 eg+d79yL7iwajwReyvRDomNN5obPCEgEsX0Ije1DtV7szKP0mIdqRGh7NNgPPezU2lbnt
+	 poT/dUq0Xo0beKIhJScgsz5pei4MxVgE36osn5EM4OZIcewukqUpvqPY9qEMPiTb0IiVo
+	 yw3lfRQfMIrUAb2sPhFUspGb17nnuTVdZdYf9lgjvSa59H3QWHIwo/holEbPKSeZfig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771423;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=Cv1nHrVx+F2X8WGj3YeJ2eYnF4AtCXvOQyyrcNIBIjw=;
-	b=shR3kV4YTe0aBuDgYJyM3LCiU1vCKRjKpGgWlVoKKXO0SyUz5n6VXJQ9pUsediDzN9hc
-	 e6GF9SghprMrfQT5ppbzdme8sOdO9rpk4a2SoqSo+JuWqNcvCpayP+KyoXKW7HuyR72n4
-	 ItqPWRlkWGCv+V8uz8Sk/zxtwyDgQjBWSvAPnbliM/5/k0Tj2OUwGY9zJLKYnY2GC8e3R
-	 UNFIuHQTR+n2zbSkPYQ1rZlIG0PTAshJhiu8Mf+VYBP7Pcbh+Bc9JiWVaT2BXIbwTJNYt
-	 mpD5cUbv5Eo2Y5oON5JiFi5ZbOXDWqajbWbpP3nDdKC9ZOfym62ZES9ukgDFI4WZARQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771468;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=y2CymURSUm5HV7whqoBPDhAzjvY7Y0xJIWa4XIEyhzk=;
+	b=a9XiH6AtOwMkMP7u8L45dOTE83XivnlpazkA5731Ig7z+nKuLskstTIGmjM2unIYQxkr
+	 vOJP8HmwsdQTBAd12ZIFPWrpNykEPrZh5JwdBkq5TU7l0PR5DC/u+246a8RSbK515F6uu
+	 0hrZRKeMIlwfIzhOBrJRWXAe2FqvFrCb4x5z0AHEMJsKopt4DWeh8BvuTiYeoKJJ7lp1a
+	 QyJduA8ZnPfxVeFCh7jaFmwmrloTqR8zeMz4ACkZB8fzqDS+xplysWceMH93eM5mbQtr3
+	 afdityiVDW+ggKbPtLVycBzMXcXxsNHlSSOxzs7WShNmbofubMPWI6k2aEI4XrDAcyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lXbYdRIl;
-	arc=none smtp.remote-ip=209.85.222.50
-Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=xoyyU7LO;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09EC7606A682
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09EC7606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC24606A32F;
+	Tue,  8 Dec 2026 23:11:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC24606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lXbYdRIl
-Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99edbaa94b1so40459241.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:10:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796771420; x=1797376220; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Cv1nHrVx+F2X8WGj3YeJ2eYnF4AtCXvOQyyrcNIBIjw=;
-        b=lXbYdRIlIJiPd+cBPNcNJsaYAVNgA6sm8mVHwwEZPgKtf3zU+nf1IBq8LudL6w3iox
-         LtSgSxz633xd9/s4fM4Mv0dKKx9V7EK6/tLuB0GfDBY91uA3u5LkpaCskTzCOoiViGFN
-         Rnn0IuoKtWhxYjyYBVNdGOeCUJaf7YMQChrPNcOpMEe8c3Z65AeoG/2W6Q/aVe/rimWE
-         O1CWvx4dity9nSIEaOOwyyN9sFWF0+UinJw6ndsiSj1R9yleSVV0rqh+tyrtpGuOX+5j
-         XfJjLOvYtkbASvx99GezTwA55vnw47/iHO108TAhPhlO//yHKB6bNjj3cWSYx/JfRg6m
-         7MyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771420; x=1797376220;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Cv1nHrVx+F2X8WGj3YeJ2eYnF4AtCXvOQyyrcNIBIjw=;
-        b=unqd6t086NuoZ4ZTNF7rsZkGlJSDvINLrsu0iUtQOZQtw+WDk6wtaaD6QC3sA4G2NS
-         qYIng25cxzvEQmAREskNcPdDGg2wg72uC7upP9RzAhVAYM0NXqfG/jJDWHarTeTBNrgr
-         zU5P2gRhh6vnvwq3LFKdq28FVyhRQVEdljS9HyfRT4iKzZImzO2UZcpMHgVQHUwnA8Bd
-         FLnB537yokiYdunjCL9ExpKf7JiUZIH/Mv+jiSPjrKC3DX5FcaFQX0zjcvavI+GMwJ7g
-         iarZaKnkIkQodByhBFdslyW0TY2YVoM+GPlaZxXzQ3vP5qt60gvPG2l7LW9ypdhx9BqB
-         p7VA==
-X-Forwarded-Encrypted: i=1; AL+hErFnsWYwk1if+MozeSHBVyNLHkjChIdSHrB1rr/TeAkfqcMe86inxuXh8MFe3+0qj/0VsyP9GVCpclBapgg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFofsrkxJfR0jCIlucjByo39icojvJEpxE+6A04xHWC3vWnTYmf
-	yZV9Gn9TOVflgF5lQs5yFbGq77vAA43WxA+FT9p0/P+fLAsti4CBcIfD
-X-Gm-Gg: AZFdTZfd736O9OcGy2sODxXXHSHxIW0pn1Vca0BWGVpayp1tqEsC1/fpjIFgJ67jZpD
-	erRUrNe8MTU6JctnHyHDTTOzr1XNpe3Z9apm9Oew9k/VGd17Y2zzgxznZNUe+lUzyAfuHdK2PQc
-	+ERhMzB/Tfnz//kyMSbgN0kBA/MoA0XTzPEzZVNwS9YoYLLn8q1rJsB7baRZEF+SfH3SqfKZXU6
-	2vPirU9WuqakGAsZRgycNTEoQ6IiYreu2l6X6BDQeb6E49mlYkq6oYA7W44OeL5SGiav9zloTHS
-	cLmp2c31zTcwRnqDMMCK0fvWRQH7keGE6k+eBTYXeEFg7kOwcwfw0Jc1HGdM5TknfCgejbhnyJ8
-	6LLHp+0jO/yDlfhPNatEY4rL1CVKe9HD8IUGUcsWsTaC7oOpuHZeH3EeViLc66jE8xXoCo2o5gM
-	3OpjC8EDj3Dxw5GMDIQhG0I0ofSW0Rv5G7puGDTsFibN8cNYOV5/Xl5xcaskMn+EtiLB+rygMh7
-	oeDYP2bmXoFtXqpJIGG50zIrTaNBBtLiKGUVAzub7d1VGOcFcPwlqeAmh87bGLF8o+XgBBGGYgu
-	fG+tGYThezT5bGhzRzYjkBX/YF5jBHfrJmV9sfY9BZkcvobH2b21I/9YZGqnuJr9c3dixHwP/RO
-	m1P18B3pNOCbUwbxJunk9K0VWkJLmBksAXQ==
-X-Received: by 2002:a05:6102:390d:b0:7cc:32ce:4c51 with SMTP id ada2fe7eead31-7db48f40295mr427766137.8.1796771419619;
-        Tue, 08 Dec 2026 15:10:19 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484c6e67sm331503137.6.2026.12.08.15.10.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 15:10:19 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 15:09:52 -0800
-Message-Id: <DNFQAUOXNSK2.2IV1C3OHBZ1JO@gmail.com>
-Cc: <kernel-team@meta.com>, <linux-mm@kvack.org>,
- <linux-kernel@vger.kernel.org>, "Sashiko" <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] mm/slab: do not check the cpuset if !allow_spin in
- get_from_any_partial()
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Harry Yoo (Meta)" <harry@kernel.org>, "Vlastimil Babka"
- <vbabka@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter"
- <cl@gentwo.org>, "David Rientjes" <rientjes@google.com>, "Roman Gushchin"
- <roman.gushchin@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>
-In-Reply-To: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
-References: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=xoyyU7LO
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B136CA167B;
+	Wed, 09 Dec 2026 00:11:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796771464; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=y2CymURSUm5HV7whqoBPDhAzjvY7Y0xJIWa4XIEyhzk=;
+	b=xoyyU7LOsXOS6tDcU5GtUqpd0YHNHAd2j6FUczFcrEQ++W/ly1sX7Lumf1nJLD6ETiTqXZ
+	1UbrYxD+KnpY2e/WNcu695QHvsAFeogVkEYAinjVej/ZCGjU0OgdjlaDey7wgTF/XwwU08
+	VdDxiz915R5fj1ZtMcnBSL8fXvJADkhgGVCwtvA+hN72OKlMvsQXuoMySUfIrmM2jGmLIF
+	kmZ1PNMLpjiivs/e6POLr2vSR1YbTVAmn9GzUBD3RNqMNB2Mmeh/QZCw581oDr0EL+cZD1
+	Nzjdsz5yru+vrPGDquVrlYbtD2FWhnMhJbSdr89lkdSY4qI9rqyPW0MZzpYwKA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,10 +53,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 00:11:01 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Harry Bit <idleassetsd@gmail.com>
+Cc: theo.lebrun@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ conor.dooley@microchip.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net: macb: subtract TX ring DMA base when
+ computing TBQP index
+In-Reply-To: <20261208160357.61923-1-idleassetsd@gmail.com>
+References: <20261208160357.61923-1-idleassetsd@gmail.com>
+Message-ID: <434aa25307e5272bd49344b5ad03d22f@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 08, 2026 at 02:36 PM Harry Yoo (Meta) <harry@kernel.org> wrote:
-> +			/* Avoid acquiring callback_lock in kmalloc_nolock() */
-> +			if (allow_spin && !cpuset_zone_allowed(zone, gfp_flags))
-> +				continue;
+Hi Harry
 
-Acked-by: Alexei Starovoitov <ast@kernel.org>
+On 8.12.2026 17:03, Harry Bit wrote:
+> In macb_tx_restart(), TBQP holds the lower 32 bits of the current TX
+> descriptor DMA address, not a ring offset. Dividing it directly by the
+> descriptor size gives the wrong index unless the ring base is aligned
+> to the ring byte size.
+> 
+> For example, with ring_dma = 0x4000, slot = 8, desc_size = 24, and
+> tx_ring_size = 512:
+>   queue_readl(queue, TBQP) = 0x4000 + 8 * 24 = 0x40c0
+>   tbqp = 0x40c0 / 24 = 690
+>   macb_tx_ring_wrap(ctx, 690) = 178 (expected 8)
+> 
+> Subtract lower_32_bits(txq->ring_dma) from TBQP before dividing.
+> 
+> Found by code inspection while bringing up Phytium PE2204 GEM (not hit
+> on hardware). Compile-tested on arm64.
+> 
+> Fixes: 5ad7f18cd82c ("net: macb: Restart tx only if queue pointer is 
+> lagging")
+> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
+> ---
+
+> [...]
+
+I ran into the same issue on RP1 (Pi 5 / CM5, 24-byte descriptors) and
+added an equivalent fix to the Raspberry Pi kernel [1].
+
+[1] 
+https://github.com/raspberrypi/linux/commit/65e933d3e2f0a90aeea5931d841de32043a572f5
+
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+
+Thanks,
+Nicolai
