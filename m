@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717885;
-	b=YCOqGuwkLOAeloZxgKh3/dgNXDPstN4YSFwh8I/OW+nQGFiA7+E50dxd09O+muOn4WCD
-	 rOKo1PXEWp9hlkit5zxJtmpy1sRwrYko1/tI7bB6l3M3jG0c1epFEQlnif6IhYqjO5e8H
-	 dtgpcL8BP3EDwECmOY7aIcxol3/nEikfJ24jgyFbX1+aXTsiyjLRTOFC/2AqPgf/HPHgN
-	 sUuFEY8HKAG1QDoFYWfusXfLPBJQVAzq2O9CK9us4JtYkI0Ovs7OUvdPu39ecd2Eg5Dzx
-	 9ze+bk8JzT/brGNuoL6gSLZUfHdFrofjHzXGU1pzEiTx3Ju6nHBEsHiTZ4AFHG7B4eA==
+	t=1796718235;
+	b=G1yyFkA4UbYRwtoYyHkXdxdNBKWbEViwsKIae/1ZIUr0QkpKmrxmVLL2fVfgzHqnBmKt
+	 FpkMV/VscShMadEWlViYgga4hSrpNVagNQR4hCOXTBiIq3f5KpCEef8HrJPjryozpWsDt
+	 p7dDgP47xuwFieWqcH1cRwzDwucBcn7aBHHT6EKN4YmPWq1NtzChNLn5ZNq+rBCezQ8uL
+	 rmVLvhHdk6R52/Za4DhyeakbS3XP2egtRgIGqJay0CaRE5T2BwMs8x+CxwqrrcKtEEgjY
+	 /JUcB0wd26eoGiGuiwygqCXeLKABJyby/7JuQek7vn4LouvHvZV86xwLqAHVbsEfq7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717885;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=T1HHdYNrQPi/C4Cr4ch539H6rQHZ2DDCqw3I4jQrnhA=;
-	b=h/UcYfayeXBdLvuYkSU+ibrux7VPTt/skBd6O47LX+mST7mQhEDAVqiaFW/rKDGTo/w6
-	 44URCwGNMQd0SxfSR2qqq0j/e9hn5M24yNt8cDqeT5ZY2T6ynFDfMABOHYyoi7faQUsEP
-	 YaG1XIrBNMWOAnchZOAmi1F1IrwYIDDp/wOS3vY8eQUZqZQT4JrYez77xG1LkYmZ3RXhV
-	 MihJvZzk1NvS9gu+bXRK4UrGvAv/rdoKI3am0B/LVFQWyHaDGbUTqZiQRB0C06EgYlksd
-	 L0+DpXcDrK+X+Ir6/tkXZosSMGiZiWl5VKgVGKxD9ExABr5LnIZU0QdxXZSFvyv3gxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718235;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=C60R7CM9aU7/Sg09uNQmu9YIbrpJsaZ+A+yrJHeeHn0=;
+	b=Ac14BsOoMTZ/uTAHUx88hrmhnDfFm42MdxJNuuLnSqjGiqCxEsM1eqm1MaTW6Svngzqp
+	 Mu5ZP87x4B8Cq+hlTvDaD8LDVBjcCKBGLMaa5VWzBnu928Mg511NkVDKDtYcgEMbdjNn/
+	 bdnVzOcOywHHkUx4SqTKpgs+nbt8US6MfSanQNlARGAbCnrNTyrlvgBjmrgGCu5rEpbUE
+	 i7JOS4YOMUK44RW/c/kTM6BI9+fvweWtcw1QRL65SsasIXwxh5fed1mNxIyZakQt673vB
+	 xheiyobXOqvxI9Hh8NlFO1hYHTmdTFiNcxH9zQQoLWD6UX3ht/GsFDLvAxpc39t+jEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mNSrJvCn;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=iZN8Q1Ar;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FD0606A31D;
-	Tue,  8 Dec 2026 08:18:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82FD0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E33606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E33606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mNSrJvCn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796717885; x=1828253885;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=T1HHdYNrQPi/C4Cr4ch539H6rQHZ2DDCqw3I4jQrnhA=;
-  b=mNSrJvCnAac56kTsUEo5pGKYardHQbCsDZRVRuFAdfD+V8mGR/kqDC5W
-   E3BCdADeNaANjBTBYH2ckQyve7lo47JoDHPUflDverkkIimWgIwWfCxZo
-   tB9Pu9XX6aPyQohMwe8SIPJ3VfXrtDDkCv0WRiwT17eKROb7QFtQJaOrM
-   O+WVjhwxkek7m52tGJ1laSz61hrvI2mC8Jk7sCdsuBd1ch4fp3q+P4C6q
-   ICqjw94EwDKDI8WSfIQY6LjgZ+Ddpu6NWRpDq746IjOUnHn1jFIesN7J6
-   zabhYSw3lH5buRjYDO4trdewxuy7P8UfygzabkB4jhnmMyZpUWF2AO5ao
-   Q==;
-X-CSE-ConnectionGUID: ftZMcdrZS+aYFAg/q1YP1A==
-X-CSE-MsgGUID: miUaX9RHRRmQ6rgFme4k7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5655552"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5655552"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:18:00 -0800
-X-CSE-ConnectionGUID: 2AzVo5boTBe5U5iIbTt3Mw==
-X-CSE-MsgGUID: 5snAyjDFR0Wq0EjFikEXpA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15173162"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:17:51 -0800
-Message-ID: <e3963c84-ca6d-4bb5-9f86-f18819335919@linux.intel.com>
-Date: Tue, 8 Dec 2026 16:17:49 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=iZN8Q1Ar
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id DEDD280E23;
+	Tue, 08 Dec 2026 09:23:51 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dspKR4o4PIIT; Tue,  8 Dec 2026 09:23:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1796718231; bh=vkk5gX7OhEJiARGVYA9xScCMNc8VIAPdrBp9dRWGyGo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=iZN8Q1Arulz+6be4wShuSBvS+KqB07i9UjmTi6IipGjMIZUJ2+0ub1OIB50cWMF29
+	 hNgIOgfitPVjd1zFSLrHii1MXQDQYiZXq7py+w14HyctUkCrxvt/hLyFpcuTwH3f2F
+	 2Rp8eHwlXtm4+J3wW9hdwSWJ2BkE1I8TgA2mkNqqN+ctH57fPHxhcyJL/7+0qbNhzv
+	 gKQrWYLTwlQjif4u/H+p64p2WGgvYBmCdYKG1Rp2dTNxpTIFghcskSAjblJr7mtlvC
+	 OKRD7fZ0Ds27XouAmT8ivT3Bhhrn6ItdLFjIpZhzXEvcHVav6yXr7885q8/Z0twV84
+	 ++I7iQ7d5Peug==
+Message-ID: <338ae81b-49ab-4f30-81a1-5b753c24923c@disroot.org>
+Date: Tue, 8 Dec 2026 08:23:45 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,68 +62,92 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/12] perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and
- HBM event formats
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-7-zide.chen@intel.com>
+Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix watchdog not
+ detecting all stalled sub-schedulers
+To: Tejun Heo <tj@kernel.org>
+Cc: sched-ext@lists.linux.dev, void@manifault.com, arighi@nvidia.com,
+ changwoo@igalia.com, linux-kernel@vger.kernel.org
+References: <20261207124356.3756630-1-maghasi@disroot.org>
+ <90637c4072ae2acea9574e77aaaf8256@kernel.org>
 Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261205032253.258646-7-zide.chen@intel.com>
+From: Masoud Aghasi <maghasi@disroot.org>
+In-Reply-To: <90637c4072ae2acea9574e77aaaf8256@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-I'm good on the changes, but Sashiko gave some optimization suggestions, It
-makes sense. Please check.
+On 08/12/2026 01:37, Tejun Heo wrote:
+> Hello, Masoud.
+> 
+> On Mon, Dec 07, 2026 at 12:43:55PM +0000, Masoud Aghasi wrote:
+>> Continue scanning the remaining runnable tasks and online CPUs after
+>> requesting a scheduler exit. This allows independent stalled
+>> schedulers to be detected during the same watchdog pass.
+> 
+> I'm not sure the watchdog should trigger multiple times at once. A sched
+> that's missed in one pass gets caught by a later one, and if things get bad
+> enough in the meantime, the lockup handlers kick in anyway. We also don't
+> want to overwhelm the machine with these detections.
+> 
+> Is there a practical case where this makes an impactful difference?
+> 
+> Thanks.
+> 
+> --
+> tejun
 
-On 12/5/2026 11:22 AM, Zide Chen wrote:
-> IMC on SPR/EMR/GNR/SRF and HBM on SPR have only 32-bit counter control
-> registers with an 8-bit umask. However, their types inherited
-> SPR_UNCORE_COMMON_FORMAT(), erroneously setting event_mask_ext and
-> exposing non-existent extended umask bits 32-55 in sysfs.
->
-> Redefine SPR_UNCORE_MMIO_COMMON_FORMAT() using skx_uncore_format_group
-> without event_mask_ext, and switch spr_uncore_hbm to use it. This
-> narrows the sysfs umask attribute from "config:8-15,32-55" to
-> "config:8-15" to match hardware specs.
->
-> Fixes: 85f2e30f987e ("perf/x86/intel/uncore: Add Sapphire Rapids server IMC support")
-> Fixes: f8a86a9bb5f7 ("perf/x86/intel/uncore: Support HBM and CXL PMON counters")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index 9e164beb32c5..14232ef4f77b 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -5926,8 +5926,11 @@ static struct uncore_event_desc spr_uncore_imc_events[] = {
->  	{ /* end: all zeroes */ },
->  };
->  
-> +/* 32-bit MMIO counter control registers (4-byte stride, no upper dword) */
->  #define SPR_UNCORE_MMIO_COMMON_FORMAT()				\
-> -	SPR_UNCORE_COMMON_FORMAT()
-> +	.event_mask		= SNBEP_PMON_RAW_EVENT_MASK,	\
-> +	.format_group		= &skx_uncore_format_group,	\
-> +	.attr_update		= uncore_alias_groups
->  
->  static struct intel_uncore_type spr_uncore_imc = {
->  	SPR_UNCORE_MMIO_COMMON_FORMAT(),
-> @@ -6024,7 +6027,7 @@ static struct intel_uncore_type spr_uncore_cxldp = {
->  };
->  
->  static struct intel_uncore_type spr_uncore_hbm = {
-> -	SPR_UNCORE_COMMON_FORMAT(),
-> +	SPR_UNCORE_MMIO_COMMON_FORMAT(),
->  	.name			= "hbm",
->  };
->  
+Hi Tejun,
+
+Thanks for the review.
+
+I think there are a few points worth considering:
+
+- This change only affects the error path, after we've already detected
+a buggy scheduler. Also, since sub-schedulers commonly share the same
+implementation, I think there's a reasonable chance that if one stalls,
+others may stall as well. The normal path, when schedulers are working
+as expected, remains unaffected. The additional overhead is incurred
+only when we're dealing with stalled schedulers, in exchange for
+detecting and handling them sooner.
+
+- As I understand it, the sched_ext lockup handlers are primarily
+intended to recover from CPU livelocks. However, when a CPU has a
+runnable task that its child scheduler never dispatches, the CPU can
+still execute other tasks, including the idle loop, and service
+interrupts. In that case, the lockup detectors won't help; this is
+exactly the kind of stall the sched_ext runnable-task watchdog needs to
+handle.
+
+- Consider a per-CPU hierarchy with one root and 31 child schedulers on
+a 32-CPU system. With the default 30-second watchdog timeout and
+15-second watchdog interval, if all children stall around the same time
+and only one is handled per watchdog pass, the last child may remain
+undetected for roughly 8 minutes (30 seconds until the first detection,
+followed by up to 30 additional 15-second intervals). I tested this
+scenario and observed the expected delay.
+
+- I agree that triggering multiple exits can increase the overhead of
+scx_dump_state(). Perhaps there are ways to mitigate that cost without
+giving up the ability to detect multiple stalled schedulers in one
+watchdog pass:
+
+  - Skip schedulers that are already aborting, and stop scanning once
+the root scheduler is aborting. This also avoids redundant processing
+while an abort is being propagated through the hierarchy.
+
+  - Introduce a limit on the number of stalled schedulers handled in a
+single watchdog pass, if we want to bound the amount of work done in one go.
+
+  - Use dump_all_tasks=false for child-scheduler stall exits, while
+retaining the current full-system dump behavior for root errors and
+other error cases.
+
+  - This one is just an idea but maybe we can make scx_dump_state()
+CPU-aware, so that a child scheduler's dump, only collects CPU state
+from CPUs relevant to that scheduler, rather than scanning every
+possible CPU?
+
+For more common configurations, such as a root with none or only one or
+two child schedulers, skipping already-aborting schedulers and stopping
+the scan when the root aborts should also keep the additional work limited.
+
+What do you think?
