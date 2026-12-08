@@ -1,48 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696853;
-	b=YQTTEkxVib0/4doglbSazMGTJJVMXoFTvGqJSz2Cs0uabgMrN3HibQJEwx5pUPVzGf+V
-	 LFkfJRKkdOQFoIqIFOof08epMUVpAg1nMxbrJrWsGuCUckJZREgURAUSH9plj/Lf+tpEZ
-	 /SB/JkPWB2NZWd1BejJ7l2gwSG0mNAJV5bne2cLt6Ra4su4cPnSTz5kKZeoD0najAbVaw
-	 z+krtcm/qFy83kAE99Do8krDr0wGYsOLpVmj+Eu4TaT0zKSsVSYaenhyrnqgPokJzGg8v
-	 73i9PFh8Htn0V+oH+ML2dCRFkMffYmJt/Tw9OZgPUjwY20RaFE9gU3Na/ZiLfE7Z2nA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696853;
-	h=DMARC-Filter:DKIM-Signature:Mime-Version:User-Agent:Cc:Subject:
-	 In-Reply-To:X-Lms-Return-Path:Content-Transfer-Encoding:To:From:Date:
-	 Content-Type:References:Message-Id:X-Original-From;
-	bh=3i6F968wG+xW/EBWDSA0+SEvdOlcDZWVDYY0D9xV7OY=;
-	b=LU/kRtKe8Vt33l9qsu8E5oSxVfKD49KJf+Q8+XROGRDML4orvwDkDS8Kb9lfYInqIvph
-	 M0I3cPIcfVsguv4xzvKTW4lf/RemnZYKqzDAxaKQcptJAZoGi/P6P2oXK6GNPCt4f3A9a
-	 YPs5b8w6zCLVYm8HAZvZhnAHQQOsAhCSDZ4wHBaUYKJ75x2TCiJZkq4tWg3cxvLmzLoLv
-	 b4+hAQCHxasNKsfcWms+SVqK12QoW5H4i0law+f2/NcmBKnA/sMBeLuqtFhrKmESkDK+o
-	 BtpOmkavjnW8R8EWj5c0S6hZ4I1luFS6iGHjujRxxt2UqiJ2aMw6EvMaRtmwuqNE/jg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="fwn/W3nS";
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796696897;
+	b=x9E1hK0U8MK4kke80/fH0/mPDJlgFqnDC+SAolDSg2cSYYcP4VHjXoWw9XuS8cgQgsbw
+	 j18aMJKH8DEM3gkMzsPykRaY4CIdky/CA3VdTt5/MKfHfWY/MrArILSV/UGMTNsfUdLlF
+	 7QusS079kQhKYzQJ2q5sui2FqFXNdsLZQ5CR14TbNcM9zkKfqYaPW+QIp2Y8/iOXEUf3a
+	 UkwdlpGjlWyBagdgaLxqmK66H7mn2y+Zf3x3YMx1qTr8fisgqX2BCyc20gCEYCQ862Mih
+	 ygT7g2EcB4yF1Qm8voDWOwM1HB1JJMb1TDmztlEFIg8mIvaRz5/XFw2BONvkzRdTYvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696897;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=BD8dsY0kXJjb/I0ew0hAVC/n4P7J/2mD05QYFtr7+Ek=;
+	b=2cMSNRjcIaUlAJMHkblLCGZebfa039Y4hlCXe2W85N/aI6ET6aVQFiW2RkAdw+ySBZCT
+	 ga9BB2BbBPiobty7BiGR7kV3fhQ1vtLtUXNW/mJiq3j+4dac8GtPf+HHR8MaddB9ujFii
+	 k3CrUEyY4QGRPvFFSsefPDVUz6DfEr5v4O1lshe1zj+7kVPMhgU4VUYkx2djVJ/37uCVt
+	 xzVIsF+WWLyzEAeVeesdkZ20A/wnSEOCY1nPehFntkTXWvpkK3UqngLeuQHAEX6Q0BPl4
+	 LRIMN78ZrgE7OCG4D3WEl8/HswvTmCh1nO3YnPbGqwcAK9aDq9gHhKsthkqX6KA98Ig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZwVyH4bN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B6B606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B6B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A07606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:28:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=fwn/W3nS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796696847; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=3i6F968wG+xW/EBWDSA0+SEvdOlcDZWVDYY0D9xV7OY=;
- b=fwn/W3nSV9DJwm1NiFkozuSLXh5i4DUDZVROCVfz4t3cKzD+vkoosJ1LmJBYgquKIlHCfM
- gaSJmufuApN5rkZEQu93V424m/BdyD0L62NNwEGQaWV/oG56SOBigkNFD4ZnheINojCN7D
- 0rmYvrrXgD588cB3h68Ub8UeDC2rnneQHss1CmLlrXHxF49m9O8I9Sc825h/BS+2A7nHE3
- 29wMtYkgcTYKTJTxD2rrl5RFyJhCqOjGiPJljuhw710z7A2TspVXktszKowmt7d57P8Tog
- 5tXdB7dMw+7Av2RAKXEZBMS4SgWsByME6G0l2Agd8dEnyHZSc4MDt7uGWZqAig==
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZwVyH4bN
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so4014a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:28:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796696895; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Bq/2jg4QsyDs38t49mHz2ffJlS34SI2WBvMaijf4utZT/nzId/BmM089Re+uULGZTe
+         6S/tQtEIPTvG0oDPar6KknPOjtAHDw4GZSSH6gYq0rIGo4ww8XZmTofqr8bJ1XI9pLJq
+         8FVr85MUUymDuGV6vKtXU2VJC1HH2/e1K9mpZdXMonaKPfsFhnDHFHD6vgUIz0/jI/vY
+         lsH6VJq2qKr52WcFteYgIHvBcnqv2cNyivZ0FYWC3EPYh7/yF8g5oNQIkCCRaR1TlLo/
+         yqmjDC3lxxDRFXNKcPsXv7Ve3E+wtEoKuKgRrxW4K4PhHaDncdEoPEerRF/jonGYtBrr
+         fbYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BD8dsY0kXJjb/I0ew0hAVC/n4P7J/2mD05QYFtr7+Ek=;
+        fh=K8dgd6qUyt+fJGN5IZsPWDDmEUp5yDU0DK1SkTbd2bw=;
+        b=B/DLl3HWsg0j7DixFVNHRDISkE/3lT32hjX3DCRcBLoYqhY1e4cma/cJfMkAdt/1D9
+         tnhqMRG77UOy344rLaNkmKIc/evSDQ5TFRC2LrCsFj/FUed9Ak7dIW9oY3rsKWP2EKdJ
+         pLf8ksn5iUeCszYZOIKCebHyKBF//lNfQdEJk6FFnDTTv1EEo+h0BfVauCog1bQPCIdf
+         tBhOKstctRNy3R1pKuUTPJG99U0xNLllHXGTsXF7h8D2/lkxnuabvz3LIE+QGNZgP3O5
+         v7v3i8dTjkLG2DHRi47yyHS//+IQbhBHVxYR5IOvot2syiikqmKhpft3CotTOjGYTkME
+         E9Eg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796696895; x=1797301695; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BD8dsY0kXJjb/I0ew0hAVC/n4P7J/2mD05QYFtr7+Ek=;
+        b=ZwVyH4bN2LMEMhCNuUv4YNNGtjHtVlvCSuFnskaa0JAoH5IZGklKFumjAeHBVSaVcS
+         jdMWkDuHejtD78Lb2J5LqC6EsoNEYJh2H0TOBCV0HYL/187m4293UX1gNBQjmBeoRkn+
+         sEtHniw3RGSSPu2OzENL5Clh7SJ/KivvtiR299uTKWyPqiIH2dzojKDtqksCX6yzu9Uc
+         I1xL0JHfqZXwrexCkHW3+7KlJVUocsMOawnMGtPAJaQ48tvjbpYSlrIrgV5dpXQdR2dJ
+         1sHUinzaBxBQvx/lxhpdHBZkPmM+P3Jto2SfUWoxffmRZL7O6gc1QmW1rIuMbini/jdp
+         zPGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796696895; x=1797301695;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BD8dsY0kXJjb/I0ew0hAVC/n4P7J/2mD05QYFtr7+Ek=;
+        b=jOcXm1VrYF0dVm//Mis9Oxc3+neHMiOngug3W3woW45wTUpxASdPu8eDp9K9TkLlDj
+         lfO93E1vH0EcgNTWInhDzBFMbJyj1EP0Sj3ESyGepgdaBzR/uowcpexxqE3cl0KW0pEQ
+         z0vuzY+SeAZvHHDR7UvGQ7a1Bj6aeX3CYX4IWY3EluLPvp47kb4HL/p2PxnTTwahkd9W
+         LGkEhVof6UlWOFSFv58uFi1HJZp191iUcj9DFLBf8ZhNonf2TUBhscJ+Ig+PLGcILJ08
+         X0Q4rtwU3wh+u9rERZB43Mo3WpraFGb1zDJihBtRrXwYMPDpgA4GW19sMDmNMp1MVBbY
+         E3iQ==
+X-Forwarded-Encrypted: i=1; AL+hErEbaEVXzadiJ7hlzRIc024UKlhBNe8h0/teP6vsuir+SuEo1ha0Mb9lcQ0sKKWqjJn4lpYnGx7EX17xtcg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM7QKmfS4QGuzsB81V+C5Gt7e1uoBLO6Gwhtvj0LzBC2NpkDBf
+	Wd55dyaBbbDmrb0BIKH5raaFfxyTDLqfXvlbmgGvWiXvH6XjagUxF9nFuAPdgp4uqofbZIXYz/z
+	lS1PloK8M99/bU4lWxdAHmariV9mFThO6Czt8Vtnn
+X-Gm-Gg: AZFdTZfXioYqdXAPfn4AyZ+ZcS3rmc3iHia0Qw13FoUXjrcoZocVDLCNzhqA6w+ZNmd
+	PqKdIbDgY229BEZcFvn1jrAgC3TjjZHk+7mk0o5z+Z0BWbSuUTrYMM6giDYVe1haLZ/d/Oos5/d
+	z+Vbc4aWdMfHThKaOxuuLSwbI77pdU0DvOsEgJxwWRF0kG4EGF7DJ9tZMoxi8SAIc6buKObDBwJ
+	KQRcQPkfMsP3N9svE0SN9ngzB3JOiNg+XcTGP3KmsExq3kRT9+FrUekLwu2WMPqfFZqbIrGeuUl
+	BfgTpIPDJaRR8OvQIAKzSWNKJOY3u/XS6CmMP5WGN/0gHGrA7EYIOcSJ56h+wRpWPg/gVJ3BHWy
+	fJX6PBruDYBCwMaa1K3FUbHs1T2AR02oF1Bem
+X-Received: by 2002:aa7:c693:0:b0:6bc:c231:f8e1 with SMTP id
+ 4fb4d7f45d1cf-6bd6e115e76mr19245a12.22.1796696894942; Mon, 07 Dec 2026
+ 18:28:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,45 +103,29 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, 
-	"Jason Wang" <jasowangio@gmail.com>, 
-	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>, 
-	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
-	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] tun: reject oversized skb head allocations
-In-Reply-To: <willemb.30d4ad4cfe4a3@google.com>
-X-Lms-Return-Path: <lba+26b176b0d+3fb046+vger.kernel.org+zhaogongyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-To: "Willem de Bruijn" <willemb@google.com>, <netdev@vger.kernel.org>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Date: Tue, 8 Dec 2026 10:27:02 +0800
-Content-Type: text/plain; charset=UTF-8
-References: <20261129020508.70428-1-zhaogongyi@bytedance.com> <willemb.30d4ad4cfe4a3@google.com>
-Message-Id: <3efaf039-32a3-4738-a016-88814bc2aa36@bytedance.com>
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+MIME-Version: 1.0
+References: <20261204114249.2115343-1-powenkao@google.com> <20261204114249.2115343-3-powenkao@google.com>
+ <e8aa089030931b5678cbae3790b19db603c12a04.camel@iokpp.de>
+In-Reply-To: <e8aa089030931b5678cbae3790b19db603c12a04.camel@iokpp.de>
+From: Brian Kao <powenkao@google.com>
+Date: Tue, 8 Dec 2026 10:28:03 +0800
+X-Gm-Features: Aa3M54r28l6JfXp69HSNUdaJICh9au6CXpd1V0qXt91vMZHacl9p-opPZE594Rk
+Message-ID: <CA+=0d2ZBOQG9j_+xbabU8ir2zsg+4JAU-9X3s1saEJQ+3akj-g@mail.gmail.com>
+Subject: Re: [PATCH 2/2] scsi: ufs: core: Support multi-run FOM averaging
+ during TX EQTR
+To: Bean Huo <beanhuo@iokpp.de>
+Cc: linux-scsi@vger.kernel.org, Konstantin Vyshetsky <vkon@google.com>, 
+	Randall Huang <huangrandall@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+	Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, 
+	Peter Wang <peter.wang@mediatek.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Willem,
+On Tue, Dec 8, 2026 at 6:32=E2=80=AFAM Bean Huo <beanhuo@iokpp.de> wrote:
+> should Pre-Coding be enabled if RX_FOM[7] is set in any run?
 
-On 12/8/26 10:14 AM, Willem de Bruijn wrote:
-> Please also fix the same pattern in tap_alloc_skb() and
-> packet_alloc_skb(). Separate patches, but as one series.
-
-Thanks for the review. I'll send v2 as a three-patch series, with one
-patch each for tun, tap, and AF_PACKET.
-
->> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> 
-> This was introduced in commit ce7c7fef1473 ("net: tun: change
-> tun_alloc_skb() to allow bigger paged allocations") (ae6db08f8b56 for
-> af_packet and 37dfe5b8ddeb for tap).
-
-I'll use ce7c7fef1473 for tun, 37dfe5b8ddeb for tap, and ae6db08f8b56
-for AF_PACKET in the respective Fixes tags.
-
-Gongyi
+Good point! enabling pre-coding unnecessarily is much less harmful than
+missing it. Will switch to that in v2.
