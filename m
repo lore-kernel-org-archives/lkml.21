@@ -1,89 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694544;
-	b=XPSZeLTDy/hdErLXjubNa6bdhcM05TTAaqxXZ5FOUICRHsQqc6mbXL18UHwhZoTVB5ve
-	 dcHaamb6DCctsasZ3LuETnKPU/IxRsFOID4jVn4cF2TyG/qONeKSQfOiQ650uo/gcz63t
-	 TnXTSaXQxxpDE2XHfg8yZ7TNftdpNiAnRIJYRhYbBgKHF1LC7ru1iDu/UJ1vOlsctWHY9
-	 5FNxzh+RhvuyrWEoTfxQwOW8ZFcCUmUqaOo1PwknY3uY2UuOq/2Ap/xc3N14V70M0+0VS
-	 WJwkhq5/yxCScOxR1hHkmK8IBLYrh0GypjO14bm6wD2QU/bIt92orqi3/WHhlXipBWw==
+	t=1796694568;
+	b=j71EQO0eryGkRZNG/LtsIbiTZiA4/mXZ4xiaJpQDRoy/wVDtRtvD8HDLqsTXW/SNNokn
+	 /UyzJfDHa8GDAJZ2I0BAcYMxwU5Ha2exiH1NgNuGhHxTp8aywOTZmVjUBWCdnmZj5Jpdb
+	 pN2aNhUmK568UQNnyvYBJvuy0zeKReS2+w5P5U2oYo+SetM6Ck0TLzI0phiWBxtO884/d
+	 KWRXQ9A4BoBquDrx0nLNRPBsaQNFkXQZJ7K6oFC0raOv/9Y6jM4QDMnNTye9i7+S6MZKc
+	 n0JNOF/87/AAkEctHsarebk7XPouwB9IFGYVsk5TQ7bZuy8/qFOEJO2HZbb+VaaaAZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694544;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FUrvd67B70NFP8/+7Qb1CIO2G2YfFIq5W8HqUprb1+Y=;
-	b=bP/LRj/vVT3RHM9WvgDpFAjrGXf2ZuTQm1XNmbtnrxBcGcwoXxu+PThpHK0YA/fj98gB
-	 zDiMQemX58lZ0OGuzTbabRPPVFg0vfzNyO92vQ3sBhtve9Ro6ZYCCihykFJZm1zEWGJgz
-	 HJoZe77vkbzkB1rtUCcrEnI/QjK4vq/tTtswX1XHxc9MHWLImI5StoPgozQQzAjPCgaFt
-	 laXOhIV6+Qaftuy0dvMJh98P5Rl9eYP8/9xVEPQ4f1xThZD0OY6vsKgFs9S5s/n+sXPe9
-	 xltSy/8wEOjXXU7eELkzaZJnIYoSF/nVtWFeQ1zdK/ZysG54qM/Sa+j+REDP0CrRPcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694568;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
+	b=iSg29OMoZx2pb+puZyy9mey2suipD69/0Xuv8PQ4K3Xg3rZQI4u+jR+TqU4W2d10kf+x
+	 qkwdOCvIcubWP1c2B88SVMrdA8Suoz2kRI7wgZVHP4HCZVe0OiQ6KDs1w0vZfJto6nUKQ
+	 4YNxZ0933M2VfKVIT6L7MU8ZpQ+sY6tTnU0FHqycc+tdQ/qDBs1+tkBkn+lkpKRdEOjD8
+	 Lnjz/FMnOlePsfPL7hCco8Pg5V32dUC49nJhN1x7ZmOanNWbMy64v/6b0/ACUELUAU/GN
+	 OMFNJD0OQuktp/k9HoUshzzkir4I2RJ59YoXstF4CvY4ci9q0xcOGacTjDxJ1O8LXGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=k62XiwzY;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E68A606A32F;
-	Tue,  8 Dec 2026 01:49:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E68A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADA2606A31D;
+	Tue,  8 Dec 2026 01:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=k62XiwzY
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796694540; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=FUrvd67B70NFP8/+7Qb1CIO2G2YfFIq5W8HqUprb1+Y=;
-	b=k62XiwzYtRU6ikSWdbujrytomIAeL5HPBsjPdbUQuWIfOHXY5c7/0Yk0ETkYb5gp20cEtG+4fRH3rm/mC4LR3Ts7cE/OqT/Hf5ZDKL1+FG3XkYDkWobNHYKuYfifCzt7xHHDd68TZzShVKu0JhByqpud8Y0thkiZkC48icyuHL4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGe-0Kn_1796694535;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGe-0Kn_1796694535 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 09:48:57 +0800
-Date: Tue, 8 Dec 2026 09:48:55 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Cenk Yilmaz <cenk@deepfinresearch.com>,
-	Zhang Peng <zippermonkey@icloud.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
-	Sasha Levin <sasha.levin@oracle.com>,
-	Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>,
-	Hugh Dickins <hughd@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] mm/rmap: don't defer TLB flushes when unmapping
- lazyfree folios
-Message-ID: <axdiBzPmIHfhV2bb@U-V2QX163P-2032.local>
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
- <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
- <axYoKCwjbuCTFRfP@U-V2QX163P-2032.local>
- <9a405012-8bd5-40b8-9c89-db0d2decaf5f@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339801F0092B;
+	Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796694568;
+	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=fkSHxfFSprt+0Gv+6Yy1qQFtT1bBZ3e1MYs96JBWAzSxIpS/qIZP7EFXVk0E7HOmL
+	 1rPw3DrQi6MggquIwmRrvD++IzKygCVSa4sPojbdXbBB35nZyK+V/ZNd3QIMUK+MZi
+	 4V+i0ATxwwp2KMEYsfhzgZAN4iNoaJ2NyB6mOOCt7forWdREU63YFH8BdpaoJbwPI/
+	 rhJhgYT2CeZcLdRZ9fkhOX8+0qXLpUWZ5uRmEiW+ytn37yP82dkG678M8GLmE8Y33P
+	 IFr4TQaG+sWniejHev06vM5QAJnIiX6Fn+5+Xc46DismMUrt+vHuTL/okCdlwkqc9J
+	 Ht51DMRsxXBlA==
+Content-Type: multipart/mixed; boundary="===============7534714861185836303=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,127 +49,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9a405012-8bd5-40b8-9c89-db0d2decaf5f@kernel.org>
+Message-Id: <9b1c4bca38daf1234599e12225a5575502aaa57bbc83e3348e038918d3ccbbb9@mail.kernel.org>
+In-Reply-To: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
+References: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
+Subject: Re: [PATCH bpf-next 1/6] libbpf: Deduplicate VARs, respecting DECL_TAG
+From: bot+bpf-ci@kernel.org
+To: stephen.s.brennan@oracle.com,bpf@vger.kernel.org,linux-arch@vger.kernel.org,linux-debuggers@vger.kernel.org,linux-doc@vger.kernel.org,linux-kbuild@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-modules@vger.kernel.org
+Cc: atomlin@atomlin.com,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,arnd@arndb.de,daniel@iogearbox.net,da.gomez@kernel.org,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,jolsa@kernel.org,corbet@lwn.net,memxor@gmail.com,mcgrof@kernel.org,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,petr.pavlu@suse.com,rdunlap@infradead.org,samitolvanen@google.com,shuah@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.s.brennan@oracle.com,yonghong.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
 
-On Mon, Dec 07, 2026 at 10:11:45AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/7/26 04:29, YinFengwei wrote:
-> > On Tue, Dec 01, 2026 at 05:25:05PM +0100, David Hildenbrand (Arm) wrote:
-> >> When reclaim discards a lazyfree folio, it clears the PTE but delays the
-> >> TLB flush. Until flushed, mapping a new folio into the now-none PTE
-> >> can leave some CPUs still reading from the old folio while others
-> >> already write to the new folio.
-> >>
-> >> This is hard to trigger in practice and would mostly look like a weird
-> >> use-after-free bug in an allocator that uses MADV_FREE, but it can be
-> >> reproduced reliably with three threads pinned to different CPUs:
-> >>
-> >> (1) Thread A populates the pages, MADV_FREE's them and then
-> >>     MADV_PAGEOUT's them.
-> >> (2) Thread B reads all pages to keep TLB entries cached and verifies the
-> >>     content of pages published by thread C.
-> >> (3) Thread C waits until mincore() indicates that a page is no longer
-> >>     present, writes a new value to it, and publishes it to thread B.
-> >>
-> >> Thread B can then read the old value after the new folio was mapped and
-> >> the content updated.
-> >>
-> >> One way to handle it would be adding conditional flushes to
-> >> do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY and
-> >> UFFDIO_MOVE ... essentially anywhere we install new anonymous folios,
-> >> which would mean that these places flush quite frequently on concurrent
-> >> reclaim.
-> >>
-> >> To perform targeted flushes, we'd have to keep some PTE markers behind,
-> >> which is also rather nasty and not an easy fix.
-> >>
-> >> So let's not defer the TLB flush for lazyfree folios, which includes
-> >> folios in VM_DROPPABLE mappings.
-> >>
-> >> To avoid flushing if the folio was redirtied or has additional
-> >> references, perform all non-deferred TLB flushes only once we know that
-> >> we won't restore the PTEs, right before removing the rmap.
-> >>
-> >> The downside is that we no longer batch TLB flushes when discarding
-> >> lazyfree folios, which harms performance, but is the right thing to do
-> >> for now.
-> >>
-> >> Fixes: 854e9ed09ded ("mm: support madvise(MADV_FREE)")
-> >> Cc: stable@vger.kernel.org
-> >> Acked-by: Zi Yan <ziy@nvidia.com>
-> >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> >> ---
-> >>  mm/rmap.c | 14 ++++++++++++--
-> >>  1 file changed, 12 insertions(+), 2 deletions(-)
-> >>
-> >> diff --git a/mm/rmap.c b/mm/rmap.c
-> >> index 038435994b99a..7459722d22d9f 100644
-> >> --- a/mm/rmap.c
-> >> +++ b/mm/rmap.c
-> >> @@ -2218,6 +2218,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
-> >>  	struct mmu_notifier_range range;
-> >>  	enum ttu_flags flags = (enum ttu_flags)(long)arg;
-> >>  	unsigned long nr_pages = 1, end_addr;
-> >> +	bool flush;
-> >>  	unsigned long pfn;
-> >>  	int ptes = 0;
-> >>  
-> >> @@ -2243,6 +2244,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
-> >>  
-> >>  	while (page_vma_mapped_walk(&pvmw)) {
-> >>  		nr_pages = 1;
-> >> +		flush = false;
-> >>  
-> >>  		/*
-> >>  		 * If the folio is in an mlock()d vma, we must not swap it out.
-> >> @@ -2329,11 +2331,17 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
-> >>  			 * architecture must guarantee that a clear->dirty
-> >>  			 * transition on a cached TLB entry is written through
-> >>  			 * and traps if the PTE is unmapped.
-> >> +			 *
-> >> +			 * If we don't defer the flush, we flush only once we
-> >> +			 * know that we won't restore the PTEs below. We never
-> >> +			 * defer the flush for lazyfree folios: if we discard
-> >> +			 * them, the PTE will be none, and a page fault could
-> >> +			 * map a new folio while stale TLB entries still exist.
-> >>  			 */
-> >> -			if (should_defer_flush(mm, flags))
-> >> +			if (!folio_test_lazyfree(folio) && should_defer_flush(mm, flags))
-> >>  				set_tlb_ubc_flush_pending(mm, pteval, address, end_addr);
-> >>  			else
-> >> -				flush_tlb_range(vma, address, end_addr);
-> >> +				flush = true;
-> >>  			if (pte_dirty(pteval))
-> >>  				folio_mark_dirty(folio);
-> > Dumb question:
-> > For the arch which doesn't support ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH, coud
-> > we delay tlb flush after the pte_dirty() check?
-> > 
-> > My understanding is that the ditry state of folio could be lost if other CPU
-> > ditry the clean folio through stale TLB entry after the pte_ditry() check but
-> > before the TLB flush.
-> 
-> Note that pte_dirty() operates on the pteval we already obtained through
-> get_and_clear_ptes().
-> 
-> So the order doesn't matter.
-> 
-> The important part is that get_and_clear_ptes() makes sure that that dirty bit
-> cannot get lost and that we flush before folio_remove_rmap_ptes() while holding
-> the PTL.
-Yes. Before folio_remove_rmap_ptes with PTL is key. Thanks a lot for
-detail explaination.
+--===============7534714861185836303==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Regards
-Yin, Fengwei
+> libbpf: Deduplicate VARs, respecting DECL_TAG
 
-> 
-> As long as we flush before the folio_remove_rmap_ptes() under page table lock,
-> writeback code will spot the folio is mapped and try walking the page tables to
-> rw-protect.
-> 
-> -- 
-> Cheers,
-> 
-> David
+TL;DR: btf_dedup_vars() may merge a split-BTF VAR into a base VAR, which
+btf__distill_base() rejects with -EINVAL, so resolve_btfids could fail
+out-of-tree module builds.
+
+> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+> --- a/tools/lib/bpf/btf.c
+> +++ b/tools/lib/bpf/btf.c
+
+[ ... ]
+
+> +static int btf_dedup_vars(struct btf_dedup *d)
+> +{
+
+[ ... ]
+
+> +		d->map[id] = id;
+> +		if (id >= d->btf->start_id) {
+> +			for_each_dedup_cand(d, entry, h) {
+> +				cand_id = entry->value;
+> +				cand = btf_type_by_id(d->btf, cand_id);
+> +				if (!btf_is_var(cand) || !btf_equal_common(t, cand) ||
+> +				    btf_var(t)->linkage != btf_var(cand)->linkage ||
+> +				    count != starts[cand_id + 1] - starts[cand_id])
+> +					continue;
+> +				for (i = 0; i < count; i++) {
+> +					struct btf_var_tag *a = &tags[starts[id] + i];
+> +					struct btf_var_tag *b = &tags[starts[cand_id] + i];
+> +
+> +					if (a->name != b->name || a->kflag != b->kflag)
+> +						break;
+> +				}
+> +				if (i == count) {
+> +					d->map[id] = cand_id;
+> +					break;
+> +				}
+> +			}
+> +		}
+
+Can a split VAR now be merged into a base VAR here, since cand_id is not
+restricted to cand_id >= start_id?
+
+Before this patch VARs were self-canonical, so a split DATASEC only ever
+referenced split VARs.  After remap, a split DATASEC entry can point at a
+base VAR id.
+
+btf__distill_base() does not handle that.  btf_add_distilled_type_ids()
+rejects any reference from a split type to a base type whose kind is not
+on its list, and BTF_KIND_VAR is not on it:
+
+		default:
+			pr_warn("unexpected reference to base type[%u] of kind [%u] when creating distilled base BTF.\n",
+				*id, btf_kind(base_t));
+			return -EINVAL;
+
+btf_add_distilled_types() has no VAR case either.
+
+This sequence exists in-tree.  scripts/Makefile.btf adds --distill_base
+to RESOLVE_BTFIDS_FLAGS for KBUILD_EXTMOD builds, and scripts/gen-btf.sh
+runs pahole with --btf_base vmlinux (with the 'var' feature, so per-CPU
+variables are encoded) and then resolve_btfids.  In resolve_btfids,
+finalize_btf() calls btf__dedup(obj->btf, NULL) followed by
+btf__distill_base().
+
+For example, an out-of-tree module with a static DEFINE_PER_CPU(int, x)
+whose name, type and linkage match a vmlinux per-CPU variable would have
+its VAR merged into the vmlinux VAR.  The module's .data..percpu DATASEC
+then references a base VAR, distillation fails with -EINVAL, and
+resolve_btfids aborts with "FAILED to distill base BTF", failing the
+module build.  Any other caller of btf__dedup() followed by
+btf__distill_base() on split BTF would hit the same thing.
+
+The commit message does not mention that split VARs can be merged into
+base VARs.  Later commits in the series make this more likely:
+5b88780736e3 ("kbuild, btf: Add global variable BTF as a tristate")
+enables pahole global_var, so common names such as 'static int debug' get
+BTF, and 8d41401d58da ("resolve_btfids: Split global variables into a
+separate BTF file") allows DATASEC entries pointing at base VARs
+(vsi[j].type >= start_id).  No commit in the range updates
+btf_add_distilled_type_ids() or btf_add_distilled_types(), and
+finalize_btf() still runs btf__distill_base() before the split.
+
+Should split VARs only be matched against candidates with
+cand_id >= start_id, or should the distill code be taught to carry
+referenced base VARs into the new split BTF?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47961478421
+--===============7534714861185836303==--
