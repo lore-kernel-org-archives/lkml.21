@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753084;
-	b=tkEIQJ3npRvHSc4PhW8yuMAUDUiA4nMr0FuvI66ILdv7Fs4P0DFi8ezrAGNUfgj4E3kA
-	 vFpqRKItg2xxiKL1IfiveVjO0kJxQAVRbWg+q3D/YxPQtHKB1ts26fOvU+/pRRMEe98/7
-	 E1T3R4dTpJobRj/7TlsHxoQFwwn1SQgOO+z+l2CeRBv3Alyakg7T46RcghS/9/mOBhXRe
-	 1nVlgsuJcHNW9HfZW/iI2lQ8rkxnzqbGQNvKE6tkhGhpIHEaVR8e0ap/VXjmtiuvqtORf
-	 kmuE9LnQ83aspmj2wCqt7JgkbgPwJRaAKn1G49Fk0VsUXpOlCbrVEFS5tLQxDraYlMQ==
+	t=1796753122;
+	b=RFZFu4mRKmB21qw61flpjJeZtbZ1pZUPks53SMdQgmu7ROYnyLU00DNUKPY4+lDP5iKi
+	 BH2ifoVS1ui5SDwIflkCuQfSZ6sqpZhS4jdM/jEuQ50/+hW/rEEv+OTcZRxTzBqsPLTlY
+	 wwkabrdn2ICHVkd6O+Pbzi1FdMqJ1KC75I4F0cSpO/uQgT0YBaLMh+09tbaZNKuYqTdnh
+	 ZLXmO3E6LSH8Vj/hYxRxEShVxrzEJph41ooHhtP4Y70sjzN0GLmWQKPPkrdXXjgpb5QNG
+	 AJ2w7DairlQYmhoSMPLrX1xEwWH7DJhZAeVNC5SePaqwqdWudlhmLuDibTvS7E56eBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753084;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=R2j/LSDZb0vTEamHlQwlT1dbirntzbiqoNGFvbKaL/4=;
-	b=GDuTvXUluNaAh0wUmCNGMSrEWpiVdmfAQAZwjxzNsfImou0EETkx6AC+OCsY8Oq4Bh/Z
-	 0wV3lN8hCvK3Sutch8GPS1QFRKp5Ch8EP6PY8HP/js+SUkAHPTHbirJXwsyC7uUTVvxFS
-	 e3bGbvwFYt99fHpSkqJUtXH/jw/Ie2zwFS4Nkfvj8vv1adriOlfVgls5bi9QJ+xYtf79R
-	 by2pFmHIQF42hdJvCaN/d0wzCzSdRo37vMDibJ/7Y5Cuk9eRpLuRjK0B+v089V5fzh/DH
-	 ultQ/fQqsXNp6QO7rn1/two41z9XeBcjbxaMfvISzWxER9clrzqi5ewxzpBWmkf/MZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753122;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1a2o8rFw9SqQ8guLbDvskRx3LlLQuQhr7sZkDndhvdE=;
+	b=oXfgopDDNxm6dd53gmG4hR6u0ZSCKANWmFeXIqekdMGLCqAFryvhBIuyFI0Q/xWFEKV6
+	 x+md485B04+t2vbAXq9/R9I1R45u+a1yKvFyFtXBNCeA2eKqnJ8ug0UXHuOzp0YcMWs50
+	 1O0mL8k0Uw3YWSX6gbr9O0TeqniH5JpgDO/FJB2S7jjW2k4YiErgcTUukyQP5Z4sWcjgK
+	 3PZP/31b8ooFl/GCexsuJQSYgRCe/hCXe/FJQRsVk1nEV8zxGYYbHfiXlzs/njZDsE84A
+	 KlltqE81Xwi2732R8RdAQiva/g4OnKfygPfYENfD/tnP1tItvizfm+IiUjeIgqlAnoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nIM4+rqq;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkW1zGZa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B0F606A32D;
-	Tue,  8 Dec 2026 18:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04B0F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970C8606A31D;
+	Tue,  8 Dec 2026 18:05:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nIM4+rqq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796753084; x=1828289084;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=R2j/LSDZb0vTEamHlQwlT1dbirntzbiqoNGFvbKaL/4=;
-  b=nIM4+rqqyENwwgBtZKW6bfhbY7OBvDiyHkDHRLgw8SoGmnh09DNcRyco
-   xUkNHD5aA7B6u+dV3lfYqxMiXaSTJaexNDFFj4SNHIr6N/5Zu9QxLvDwF
-   6qh1bllQdi1caxR7mHp6BVqi6YC0kWNAT4qTTR2qNY8lqEbGEezqKuelH
-   pXhsKzFVjDGzR5+4FTY3dxCtlDdIwz3d16srGFKKSIfS6gmDrfezeqNY0
-   PBi87Nk0HfMrjm7rB3ELl/a8KDySUJhNaK8nJPKeVomc5AFzkqSKTjgXx
-   WyscFN0AdUiAudl11gddCG47FDZk4Xp8dpv/ILpc72m4gXIJrugnpocPL
-   A==;
-X-CSE-ConnectionGUID: qEIJKPB4QBel8LLRKflEpQ==
-X-CSE-MsgGUID: fH3RQFymQUeYGoUMRkTveA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5562305"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5562305"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 10:04:43 -0800
-X-CSE-ConnectionGUID: JkLQJUcXRKiZP8CU1dC3pQ==
-X-CSE-MsgGUID: +s7/VPaTSkuKdWCG9s3mQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="17024269"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 10:04:39 -0800
-Date: Tue, 8 Dec 2026 20:04:37 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, lee@kernel.org,
-	mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
-Message-ID: <axhGtbg89qDLDYCC@ashevche-desk.local>
-References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
- <179668937303.102703.17716783764338773590.b4-review@b4>
- <axe6Jo5MI-cCixrU@ashevche-desk.local>
- <axg4hnUdVvF_EgEd@x1g10>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkW1zGZa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC97B1F0092B;
+	Tue,  8 Dec 2026 18:05:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796753122;
+	bh=1a2o8rFw9SqQ8guLbDvskRx3LlLQuQhr7sZkDndhvdE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dkW1zGZafiVU2a1LQksEJVyKVF9fHzD6KTuHvc4SRLW/UfYZLiIZ7j52uLYM3Pxlh
+	 CN2l/0YPKBPU8OIACk/ECSkOnAS9JdJY02z+9wfKrXf+8BgPvGZGMKBmRGmIGOdmpS
+	 kE4vAPlPIB9ErEvfYuQfSzD18MENUmgBEP3YBQdYjN4yzXKmnbrY9WZMXBqHGQNbdL
+	 bgs6E0/RK0w2JwCrmnyjdsEzKBUpPg9YexmTbLhCFE3hPja0NGTYCPZmDmHn5YW3sG
+	 Uc13amQu9d8JJIJcNNv+u4KGMSurkKG6yDl0m4JF8idoUdQnJChZX+O+o3BUC4S7eI
+	 Hxh5tUlLjiS5g==
+Date: Tue, 8 Dec 2026 18:05:20 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>, John Erasmus Mari Geronimo
+ <johnerasmusmari.geronimo@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, "Matthew Wilcox (Oracle)"
+ <willy@infradead.org>, Mark Brown <broonie@kernel.org>,
+ linux-iio@vger.kernel.org, linux-next@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: temperature: max30210: include linux/interrupt.h
+Message-ID: <20261208180520.1c32ea80@jic23-hlaptop>
+In-Reply-To: <4311f58d-9479-490e-a484-defc407995eb@kernel.org>
+References: <20261208141042.2466839-1-sashal@kernel.org>
+	<4311f58d-9479-490e-a484-defc407995eb@kernel.org>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,57 +65,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axg4hnUdVvF_EgEd@x1g10>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 12:04:06PM -0500, Brian Masney wrote:
-> On Tue, Dec 08, 2026 at 10:04:54AM +0200, Andy Shevchenko wrote:
-> > On Mon, Dec 07, 2026 at 07:22:53PM -0500, Brian Masney wrote:
+On Tue, 8 Dec 2026 15:26:42 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-...
-
-> > > > +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
-> > > 
-> > > This would need to be a separate patch. Take a look at commit
-> > > 39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
-> > > APIs"). clk_hw_unregister_fractional_divider() was added to
-> > > include/linux/clk-provider.h, however it wasn't actually exported, and
-> > > is not used anywhere. This looks to me that the original intention was
-> > > this should be exported.
+> On 08-Dec-26 15:10, Sasha Levin wrote:
+> > The driver uses irqreturn_t, synchronize_irq() and
+> > devm_request_threaded_irq() but does not include <linux/interrupt.h>.
+> > It gets the header indirectly, through <linux/regulator/consumer.h>,
+> > <linux/suspend.h> and <linux/swap.h>.
 > > 
-> > Maybe because it was never needed in the current design?
+> > The pagemap-headers tree in linux-next removes the swap.h include from
+> > <linux/suspend.h> ("headers: Remove swap.h from suspend.h"). With the
+> > two trees merged, an x86_64 allmodconfig build fails:
 > > 
-> > I think the patch is bogus. It states that providers are allocated separately,
-> > which for instance is not true. It's a subtree with the following link
+> >   drivers/iio/temperature/max30210.c:231:8: error: unknown type name 'irqreturn_t'
+> >   drivers/iio/temperature/max30210.c:241:24: error: 'IRQ_NONE' undeclared (first use in this function)
+> >   drivers/iio/temperature/max30210.c:825:23: error: implicit declaration of function 'devm_request_threaded_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
 > > 
-> > Root clock (per device) <-- Enable gate <-- Fractional divider <-- Update gate
+> > Include <linux/interrupt.h> directly.
 > > 
-> > If it fails at any stage of the creation, it removes them in reversed order
-> > (from a deepest *successfully registered* child to a parent).
+> > Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
+> > Signed-off-by: Sasha Levin <sashal@kernel.org>
+> > ---  
 > 
-> The clock consumers are freed, but not the providers. Look at the call
-> to clk_register_fractional_divider() in drivers/mfd/intel-lpss.c. First
-> this should use the clk_hw variant so that the consumer is not in the
-> provider. But that's a separate issue, so back to the leak.
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
 > 
-> There are calls to clk_unregister(), however that only frees the clk
-> consumer. It doesn't free the clk provider, so the struct clk_hw still
-> exists. The provider for the fractional divider needs to be freed with
-> a call to clk_hw_unregister_fractional_divider().
 
-So, now what I get the whole leak is in missed kfree(hw), that's being
-called by clk_hw_unregister_fractional_divider(). Is that correct?
+Ah.  Whilst Sasha's patch was first, I saw Mark's version first and already
+picked that up!  Thanks though for quick fix for this.
 
-> Using the devm_ variants here is the most straight forward fix for the
-> provider leaks.
-
-There is no devm for fractional divider.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Jonathan
