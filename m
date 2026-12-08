@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796699222;
-	b=a0IbVNKIsJ/ZSAz57Vu28Dh2+n1KZVjnabcJxUB+krM2xrno+vNU7j/Ina00Z3nPDqwd
-	 Y1VXbLwtvVWkxaCvjq5awTcb8DF+8vtfWVx1XmPMOm6HdetLlUZ47OkvM1d7jFUXnlfnp
-	 P5xAMOcHzNnb4CTJmclmkmR0EXSIDMiokZ8VytIDn+HvWEnRQQp/onDeKRGqNwuwcZDyn
-	 /tCG3+NSmzjlZb9vhXd0hjtjYSNfBgSqmFs2TGFDuuk2W+k7RM7Dyq0Th9dtlvjTnjuMt
-	 vQu5vumePUpWY+kQu2TvdCApt9dTsH4TgpVF6Dns+Z7EmzjhzcYjwlhp8wbrfZy+qSg==
+	t=1796699444;
+	b=CvF/7Vxu7ehxMAqgnnKG/aMNwZsdIG2CyYESfYxk70cgjgB55jhI/oA/joMd1wWMPNc7
+	 AcI1PbjSQJGa4xuN2AtnIPlYHjlJBzSz43sZIcFxHb7fgOBy2FnXsipMKq+aeIoDF5iUG
+	 Ad+QL6wiz11xpLdcZTSODXcglTHVRvfqu284XNkYUtHdZOx5hNptmlAkIQ5w7e1YVaItn
+	 hYPok/XGqgm8urPIHH9Cg12SvFWVWluPmpuR6SMoOobWW9OTCVe0yqhgqDjrvWoh11hfE
+	 Wtbmiw7RDyzNBDJKkSxn6MDG/hXpZm14Vlr/BN90s6PU/HBQbi/nDp28OAEG6qdY3ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796699444;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vHv2ZXAxDvXeOe2q2hO9SOaKqi63pe5fZs74mTbLQ3I=;
-	b=MZQsLaGpvxYPPspxUZolVZAaySssWqz68Esi2fakEuNnvzJHIZoQZ2Pr9EbqFHg6jnv+
-	 M6efWtQ83pyqFmk/bFOy/4MLgrWQEjBrrdhLMJU+qApsrkLGZLaYIAeLeaRll7iS6hyjs
-	 jCbhAW1Ico7BvR9pZl/u8byjDeqYol14hyxNP24fwbA8tksVNEjuElACtdPStiuW8ahmX
-	 FHjR0/hb0brlJxmEeMWaqy3OSoZwGaRioQc/VMquKXAC+2RovnfH3xaYzNvu8dAiHgb1q
-	 t+4EWZpN6ZWp1hS3m5jBCQFguPJ218w17WHDdigs46UvUHG7IRn7SAXvQIxh3ey5t4w==
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=s8PefN/o9/cuGrV2Os1+feUHQBtdsqgtKKIwVX4ZS/A=;
+	b=eHLyy1rr38iXiiQkrpZ1bhAAsITNfkwtNsI4QhvM1EBln1b/O/EdXeXnq0CQL4cqvGmV
+	 /QwSSEaTiUbuNwPmzQwVzhB8oZWdoS26o8Nus2kQBDrmL7PcUY64dZyQBRLXibckcBpeA
+	 K62WhidcfygVkJxoTYSy6/1tD+l4ZiDLwnmHFPjNzWViWlEV8wZUgqlnYMKVdduZaa++b
+	 j7l5FcTpiVaQmtGW2xd4ghPs0ditBvitRKxu+QnzKGyaB2zLasySI7FEbvZBqYNiCIdtu
+	 fig+WYQRCELK+NoiDhbR/egXEESYelC9Drhq833Q8ir7/p3vgrt1zIa3UK+WDHNSCSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="M7W/GiMl";
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Tm8nHbUV;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BECD606A31D;
-	Tue,  8 Dec 2026 03:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BECD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30071606A31D;
+	Tue,  8 Dec 2026 03:10:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30071606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=M7W/GiMl
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Tm8nHbUV
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796699218; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=vHv2ZXAxDvXeOe2q2hO9SOaKqi63pe5fZs74mTbLQ3I=;
-	b=M7W/GiMlwLDkj89HtD3H9yhx7Uu6pE8GMa+fVcSfvdVRdJHB1q7W8qyu+HymB7W3aFz/6SGQTyIU/95Jb68taSJgN9z6ZIduuIswaBVEPFXsyqLNKpSGUgUbJhoCUxHER+S+HVjtotUuopHnQnkzkuINgyoTt7pfkMLoT7CqjuM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGex78S_1796699217;
-Received: from 30.221.120.113(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XGex78S_1796699217 cluster:ay36)
+	t=1796699440; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=s8PefN/o9/cuGrV2Os1+feUHQBtdsqgtKKIwVX4ZS/A=;
+	b=Tm8nHbUV34rnGxehYKPCGBjNTG6MxPgtqO2LxbR20B6ylCjHAvlQc9MkV+AAodO8h0ShoikCH7mPQVReASYJ14k7bIQsyhGejYk/oGh9czPtYrvPcg5poUOJByIxwMejSrYDaizmd+auyP8s9WRzhTrX4M7TvcsVA+XQoZ/bIcE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XGex90B_1796699439;
+Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGex90B_1796699439 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 11:06:58 +0800
-Message-ID: <52fd1bf1-4f2e-bdf6-ee70-a4a3f0c13def@linux.alibaba.com>
-Date: Tue, 8 Dec 2026 11:06:57 +0800
+          Tue, 08 Dec 2026 11:10:40 +0800
+Message-ID: <220040d8-642d-40e3-966b-a15875be1bde@linux.alibaba.com>
+Date: Tue, 8 Dec 2026 11:10:38 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,96 +53,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:102.0)
- Gecko/20100101 Thunderbird/102.15.1
-Subject: Re: [PATCH 06/10] RDMA/erdma: Reserve QP XArray slot before
- publishing QP
-Content-Language: en-US
-To: Lee Jones <lee@kernel.org>, Kai Shen <kaishen@linux.alibaba.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Yang Li <yang.lee@linux.alibaba.com>, Wei Yongjun <weiyongjun1@huawei.com>
-References: <20261207115153.2995616-1-lee@kernel.org>
- <20261207115153.2995616-7-lee@kernel.org>
-From: Cheng Xu <chengyou@linux.alibaba.com>
-In-Reply-To: <20261207115153.2995616-7-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/shmem: skip fault-around during hole punch
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Matthew Wilcox <willy@infradead.org>, Chris Mason <mason@kernel.org>,
+ Gregory Price <gourry@gourry.net>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
+References: <20261207230805.3005925-1-kas@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261207230805.3005925-1-kas@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
 
-On 12/7/26 7:51 PM, Lee Jones wrote:
-> erdma_create_qp() publishes the QP pointer in dev->qp_xa before
-> initialising the queue resources, delayed work, spinlock, and hardware
-> QP.  Concurrent callers of erdma_qp_get_by_qpn() can obtain a reference
-> to the half-initialised QP and trigger a use-after-free if a later step
-> fails and erases the XArray slot without waiting for active references.
+On 12/8/26 7:08 AM, Kiryl Shutsemau (Meta) wrote:
+> While punching a shmem/tmpfs hole, page faults in the range wait in
+> shmem_fault() for the hole punch to finish. Read faults try fault-around
+> first, though: filemap_map_pages() maps the faulting page and the pages
+> around it while they are still in the page cache, and shmem_fault() is
+> never called.
 > 
-> Reserve the QPN slot with a NULL (XA_ZERO_ENTRY) placeholder, initialise
-> qp->lock before create_qp_cmd(), and publish qp into dev->qp_xa only
-> after creation succeeds.
+> A reader that keeps faulting ahead of the hole punch remaps the pages
+> before shmem_undo_range() gets to them. The hole punch must then walk the
+> file's VMAs to unmap each of these pages, while holding i_rwsem.
 > 
-> Fixes: 155055771704 ("RDMA/erdma: Add verbs implementation")
-> Closes: https://sashiko.dev/#/bug/linux-83e9972d-bce3-4d00-8044-acebffa7e8cc
+> Consequently, any user that can read the file can make a hole punch, and
+> writers of the file, stall. Many mappings of the file make each walk
+> slow: with 20000 of them and such a reader, punching a 64 MiB hole takes
+> 16 seconds instead of 10 milliseconds.
+> 
+> Give shmem its own ->map_pages() that leaves the fault to shmem_fault()
+> when the fault-around range overlaps the hole being punched. shmem_fault()
+> then waits if the faulting page is in the hole, and maps only that page
+> otherwise.
+> 
+> Like the check in shmem_fault(), the new one can race with a hole punch
+> that is just starting. That is fine: racing faults only need to be rare.
+> 
+> Fixes: f00cdc6df7d7 ("shmem: fix faulting into a hole while it's punched")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 > ---
->  drivers/infiniband/hw/erdma/erdma_verbs.c | 12 +++++-------
->  1 file changed, 5 insertions(+), 7 deletions(-)
-> 
 
-Hi Lee,
-
-create_qp() is synchronous, so a normal caller cannot use the QP before
-the call completes. The proposed race seems to require another thread
-to use its QPN while creation is still in progress. Could you clarify
-the expected path that does this, and how it races with the create
-error path?
-
-Thanks,
-Cheng Xu
-
-> diff --git a/drivers/infiniband/hw/erdma/erdma_verbs.c b/drivers/infiniband/hw/erdma/erdma_verbs.c
-> index 8f2d28422a37..04e44d031c56 100644
-> --- a/drivers/infiniband/hw/erdma/erdma_verbs.c
-> +++ b/drivers/infiniband/hw/erdma/erdma_verbs.c
-> @@ -1067,7 +1067,6 @@ int erdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
->  		udata, struct erdma_ucontext, ibucontext);
->  	struct erdma_ureq_create_qp ureq;
->  	struct erdma_uresp_create_qp uresp = {};
-> -	void *old_entry;
->  	int ret = 0;
->  
->  	ret = erdma_qp_validate_cap(dev, attrs);
-> @@ -1088,13 +1087,11 @@ int erdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
->  	init_completion(&qp->safe_free);
->  
->  	if (qp->ibqp.qp_type == IB_QPT_GSI) {
-> -		old_entry = xa_store_irq(&dev->qp_xa, 1, qp, GFP_KERNEL);
-> -		if (xa_is_err(old_entry))
-> -			ret = xa_err(old_entry);
-> -		else
-> +		ret = xa_insert_irq(&dev->qp_xa, 1, NULL, GFP_KERNEL);
-> +		if (!ret)
->  			qp->ibqp.qp_num = 1;
->  	} else {
-> -		ret = xa_alloc_cyclic_irq(&dev->qp_xa, &qp->ibqp.qp_num, qp,
-> +		ret = xa_alloc_cyclic_irq(&dev->qp_xa, &qp->ibqp.qp_num, NULL,
->  					  XA_LIMIT(1, dev->attrs.max_qp - 1),
->  					  &dev->next_alloc_qpn, GFP_KERNEL);
->  	}
-> @@ -1141,12 +1138,13 @@ int erdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
->  		qp->attrs.rocev2.state = ERDMA_QPS_ROCEV2_RESET;
->  
->  	INIT_DELAYED_WORK(&qp->reflush_dwork, erdma_flush_worker);
-> +	spin_lock_init(&qp->lock);
->  
->  	ret = create_qp_cmd(uctx, qp);
->  	if (ret)
->  		goto err_out_cmd;
->  
-> -	spin_lock_init(&qp->lock);
-> +	xa_store_irq(&dev->qp_xa, QP_ID(qp), qp, GFP_KERNEL);
->  
->  	return 0;
->  
+Make sense to me.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
