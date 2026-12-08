@@ -1,69 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721750;
-	b=yzyzIbI57e0pU83wtzSneakr/mhCAq34vvWa6+OzLwTwjwpAkDcNfc0a+KrKL31yHPN9
-	 JiRjBRXHQUyyxEluf3eiyvfHQgIdDT6BWjErJDeU6rN1ZiQZeAoXmCHDs4OL3drXiwOgG
-	 rdt3VCzlDgWc9i78Z404hdnPv7iZhx5ejJFui5/3HPcDy47SR01kwY+UFYhCNqml9m9g4
-	 zjcwTEzaxfHu37z86U5QxObf3Id3V3AJFDptpzJXCfhJpprK4CQZdU+/Iqp11h0AcHzTe
-	 +xLTHog1TplsMcqNhbj89xMIoVAsVpb+vIGSO7APrJ1QsWc/GmrqvIp6A2MLnP/pGqA==
+	t=1796721816;
+	b=rR2UC2SrWkav0iz/I1hkwIqE+CDYFrMJP3qVr6H7D4kl6ZmrGRBxADhXAlzZEzo5ENxA
+	 QnVM5NiE9TbLUhq/s+SzSc4ftwT6tjZAP8l1NKedsoCdZfooY2a0to8SEWKQ32XF8pXSz
+	 XZBi70nKb28aWgm9GsiSgTj+e+fmZrDJ4V+kNQZLyjpcnzOH62mdO9ceHQrUDPQHNA6Lx
+	 jGVerP1r0WZ4xX7YfrE59csO56ytOJKR23p7t+FONuIvzB5h6DWok8WDYPrDgnOuvjITx
+	 Swq/y6r++/90U5uGU7dHDZq+Y9/S/GFFFjmAk27YCjIwGb7TKgQVXR8167XjjKt7K0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721750;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5MSF4wMeZkfXOmGScMumtlmye720Fb4CryRjioiyZbM=;
-	b=HXlazYKsLmMc697pq7WGlLpbcDkm22q3+3RH/MjlNbbRBpVTZWkOXSuJyUgLL0Wzqy48
-	 5RoBz8K5u0Ec0/9U327dK6iJx5dvM3eBu6/dShk5Royv9uCHChjZtGLB3ZVAo0ADXMdM4
-	 G//leLSbwDnFfQ3J1znkVyIwIywQs25mVBlDT/fHCfOvNN5Phgd2u2ooShwSfaL5LCcy4
-	 cq7cKsrqK+ftry2mEp6ulfyFzU1YOOZtOoYgqDK4i+WUD+6VwlfPZWwnTGrC35KfXs309
-	 rB5EJw+/Q9hQAFAgWw+9ktO8bj16NbccR1WploY+QKGnZlR4n5ZPft4c+sJC0rC3UlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721816;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=FvbHDHr+k2GwQ2NnT6iZrlCfB0ICxtPOeADdThnJ51M=;
+	b=XI/Gfjw4as61XPkCbswUxMn9xZPEjTzXNeR5SYybve1K5r/XmtKSCok5bggkm8DpEcmm
+	 xpsRega9Jo2cPq1zRwHLNhyE4F82rPpnQanVB7fRD89ekr777eMLZPETpIfQaknE2Cuan
+	 J7Q1C/WVBh8MVJT0u62xm0/WVYPxtYs/LXzieATOnvCDuneOe9IcjRwSi7l+snfQfxXSi
+	 U91ppErnYKnpcAO1clzbwnvcWZ+ruSQTDJtnJfMCRhNvWz+Wda4nrZSM7OFg4ja1L1gHJ
+	 3D41yVNmgpka16+o056rOYQ0sRrYMsMndqeE1OBIjEoiFnNAmVPxnCuD9+ceeRs4Uuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pr+HlQqW;
-	arc=none smtp.remote-ip=95.215.58.226
-Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="R4/9bgPS";
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AB6606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36AB6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46645606A31D;
+	Tue,  8 Dec 2026 09:23:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46645606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pr+HlQqW
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2sM1VjlXMkh53OdSi2MqjQND1G3wMiQZxRakzPJwuVk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796721748; v=1; x=1797326548;
- b=Pr+HlQqWOHuz9JILM63FcEaWqnJgXz5RsfVzMSf5gFNfhUKcxr5Vf9O4JAGfTbKfUc4zr5j/
- sdNFfkZCWYQUfRAUFpQMKzuWjx09cCGMJ9PD9Ia0x7CIa+Udp8hMndnNHmwbs7kN2rzrUGHkzHk
- yBXjGWNorSSZ+8w+MNN4+l4A=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 12a26268498157a7;
-	Tue, 08 Dec 2026 09:22:28 +0000
-X-Mizu-Trace-ID: 12a26268498157a7
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: Bart Van Assche <bvanassche@acm.org>,
-	axboe@kernel.dk
-Cc: hch@lst.de,
-	Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
-	cuitao@kylinos.cn,
-	linux-block@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=R4/9bgPS
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jkD6W3YCfzNlb8;
+	Tue, 08 Dec 2026 10:23:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796721811;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FvbHDHr+k2GwQ2NnT6iZrlCfB0ICxtPOeADdThnJ51M=;
+	b=R4/9bgPSR9HnS7EFDX+h3TiCSY3mHgUIgYtBm+/ZMgVS1vZVsjJLblr/GEThzpBk8W+DT4
+	kLOKJUpii2245VX7cndipDikvR0ILTGSagkL4msBNNwqofXCyCQe5/nvCnIwOIwqG4EJ1e
+	QArRxWxO0mefjBalUYd9NdcUU9ZlJnvnuy5pgQ4ulQ905xU4oJm+cXRi+P9d+FRS7TwwIm
+	NV7bzOXieoel8bgoD1XE8AyfHLNapudKV619ewOrKlppB86GGtpwixtzeat5vWhoANAzHL
+	LPjKqPmJdk3iJtZro97V4cw1LoM1SFj1QI+BjY+zez3em+HK5yUyXZBdKDoLsw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
 	linux-kernel@vger.kernel.org,
-	cui.tao@linux.dev,
-	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH v12 2/2] loop: report only the first unsupported-fallocate failure of each mode
-Date: Tue,  8 Dec 2026 17:22:02 +0800
-Message-ID: <20261208092202.618500-3-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208092202.618500-1-cui.tao@linux.dev>
-References: <20261126054223.176824-1-cui.tao@linux.dev>
- <20261208092202.618500-1-cui.tao@linux.dev>
+	dahern@nvidia.com,
+	andrea.mayer@uniroma2.it,
+	antonio@mandelbit.com
+Subject: Re: [PATCH net-next 1/2] ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
+Date: Tue,  8 Dec 2026 10:23:21 +0100
+Message-ID: <20261208092324.20122-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179647386079.3146.11342277645201573853@kernel.org>
+References: <4ce33518174bd6b736b3535b3e3ede02c6d23184.1796382820.git.ralf@mandelbit.com> <179647386079.3146.11342277645201573853@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,75 +85,34 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jkD6W3YCfzNlb8
 
-From: Tao Cui <cuitao@kylinos.cn>
+On Sat, 05 Dec 2026 12:31:00 +0000, netdev-bot+sashiko@kernel.org wrote:
+> > +/* Drop a reference after a grace period, so that RCU readers that found the
+> > + * dst without one can still use it and take their own.
+> > + */
+> > +static void rt6_dst_release_deferred(struct rt6_info *rt)
+> > +{
+> > +	call_rcu(&rt->dst.rcu_head, rt6_dst_release_rcu);
+>
+> [Severity: Medium]
+> Should this be call_rcu_hurry() rather than call_rcu()?
+>
 
-A fallocate failure that the backing file does not support is reported
-by the block layer when the request completes.  The limits clear is
-now deferred to a work item, so concurrent failures can all report
-before the first clear commits, while loop/011 expects exactly one
-console report.  Count the first failure of each mode as reported and
-complete repeats of that mode quietly; the report state resets when
-the backing file is detached.
+Yes, I'll switch to call_rcu_hurry in v2.
 
-Tested with PROVE_LOCKING enabled: loop/011 stays at exactly one
-console report, and the concurrency sweep and the mkfs/unbind stress
-run clean.
+> Before this patch, these callers inherited the allocation reference. They
+> paid one dst_release() and one hurried grace period per clone.
+>
+> They now pay an extra refcount increment and decrement here, plus one
+> extra RCU callback per packet on top of the final dst_destroy_rcu.
+>
+> The commit message only says the reference "is dropped after a grace
+> period instead". Could it also mention this extra per-packet cost for
 
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
- drivers/block/loop.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+Will add a sentence about the additional RCU callback cost payed by
+ip6_route_output users that hit KNOWN_NH clones.
 
-diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 44eccc3df9fa..ad43096c1375 100644
---- a/drivers/block/loop.c
-+++ b/drivers/block/loop.c
-@@ -45,6 +45,11 @@ enum {
- 	Lo_deleting,
- };
- 
-+enum {
-+	CLEAR_LIMITS_REPORTED_ZERO_RANGE,
-+	CLEAR_LIMITS_REPORTED_PUNCH_HOLE,
-+};
-+
- struct loop_device {
- 	int		lo_number;
- 	loff_t		lo_offset;
-@@ -67,6 +72,7 @@ struct loop_device {
- 	struct list_head        rootcg_cmd_list;
- 	struct list_head        idle_worker_list;
- 	struct rb_root          worker_tree;
-+	unsigned long		clear_limits_reported;
- 	struct timer_list       timer;
- 	bool			sysfs_inited;
- 
-@@ -322,8 +328,15 @@ static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
- 	 * We initially configure the limits in a hope that fallocate is
- 	 * supported and clear them here if that turns out not to be true.
- 	 */
--	if (unlikely(ret == -EOPNOTSUPP))
-+	if (unlikely(ret == -EOPNOTSUPP)) {
-+		unsigned int bit = (mode & FALLOC_FL_ZERO_RANGE) ?
-+			CLEAR_LIMITS_REPORTED_ZERO_RANGE :
-+			CLEAR_LIMITS_REPORTED_PUNCH_HOLE;
-+
- 		loop_clear_limits(lo, file, mode);
-+		if (test_and_set_bit(bit, &lo->clear_limits_reported))
-+			rq->rq_flags |= RQF_QUIET;
-+	}
- 
- 	return ret;
- }
-@@ -1088,6 +1101,7 @@ static void __loop_clr_fd(struct loop_device *lo)
- 	filp = lo->lo_backing_file;
- 	lo->lo_backing_file = NULL;
- 	spin_unlock_irq(&lo->lo_lock);
-+	lo->clear_limits_reported = 0;
- 
- 	lo->lo_device = NULL;
- 	lo->lo_offset = 0;
 -- 
-2.43.0
-
+Ralf Lici
+Mandelbit Srl
