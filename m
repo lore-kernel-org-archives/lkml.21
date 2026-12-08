@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796695689;
-	b=znxluQ8NQWqIxWHHc7/+1K7YiHYQYlz1R4z937gYa3Qlvss0i//Bmz/ZPi2De7jVhAAC
-	 idsT1uPCLu3RWgxHnkcIVvQpDtlYnQVOIlPWHW6ldp0Ny1bb6BgYFyY4TT3ZJDSlvFyJE
-	 WrKzk4ylSEBwnLfy44kivbIi80mbW2c4PQev4Zal4sl8RvPC4iUOdyrxGxIBwCZ5F+p49
-	 cL4MbSFtRojzDvt2wI/XlLBddd5mEhIuF0kGEC0W2c7cH+w/qm80QXQ9DYRwgpo+nC2gF
-	 JysqiQRqZ9YsTAtxZg6zoNFNqoaTlDVfzNC2xnHHscIUWZlliS+UrlysyVYrqbnManA==
+	t=1796695690;
+	b=QH9b7dClemWyujMajRvUzsvpWsue+CnN63yGV7saFncF9ivM63EpUi9VHA0obyiat7OD
+	 RUiYNXu0XRqfnTQHVn67UMl5OmqfjqDnGRiwcX0TvhStUIiHhzNzbI2KThJj1nV70q8vU
+	 Az6Km1KSFYE32xfyhBejtVKQ/reIhcSPhl1qMbRFn+wcG95Dcg3N4fFYl0i4zUNbBnf9r
+	 5KdXZHb+4srWSnjnVjL/WSRiLq0+XObqr0b1whAfdHi2/r78qmvwyFIA/Kki/q3cdVPTp
+	 0C4OhAPLbQuJBXqDPgQ1CEWyp18RZH3wx4ESlhQxzomUPGsn70eItbHJXB1wwP4Kuew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695690;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xfVoRTRlbtlYlK4Y6HjuooYQNg7C7rhkroz/GYhqdYo=;
-	b=C3cMkz/upOkR5/ncztR+WTVCbBYnjPqN57EBG6wDNp69MhZxqHPrHu3Md5tK0P0NgRg7
-	 IkmW9wDoP7qsTYQJrmLCnBCVLe9rG5svxy0F5z63ztvVOYFJtEKivMjSrbQVqaQRLXWlU
-	 v8hmA/lOVp8hoUZoZOus59cT0aRrNnW0VfKUbtfuMSXfylM0BRztNgJsu/rnURIRbpr2B
-	 8fvlilG9+cDKrjstmQ+YdNM9x4+3o1kaVFD5zHW2d+UuKjzK/hpEYq3I1l8RDql5e55KA
-	 2imwXoNz8xip9sv6rTAMfYoRBi4VEOQ3xk9mCDU9xNJqZV/oEM+gGSwy3ecPek72SxA==
+	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
+	b=OG6IEbrH828Qy+2fXRzLJPgstlaukM2hHjGicHnsHcHUC+ZZuTF9fACFNRL1nmsPwBZ+
+	 zAXxoXCOK4kdFPBhn62fMNhz7g4otqYmwkrwNjx42qZ2gOFR0UQvFlcH7DYDoNzHe097S
+	 YcBIQ+fYT2upA8yYmM4o7zI2f3rCB8fp0OrzA5nX643U4FkcN0XI/ui3NC7YF6BJMyYYJ
+	 fpvvRHla8cwBeY7waKQsOdcFqyQ29MZxm5EuBORwChrWJ1ULfdmYcA/kp/lPW4GbNrjqW
+	 pwXnzi0Hah0z+KmunYcCqHbdGxFDr9ynavkLnJlNTHqsMdEHhBxntOc2rQ1s6Pau1fg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fTI/z2QL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+Fvq8qn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DE4606A686;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF5C606A690;
 	Tue,  8 Dec 2026 02:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTI/z2QL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+Fvq8qn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796695689;
-	b=JHQa8Z42ZgR8kpLm3IkZy+UseOUX+CROmCi2UVYgrq0W+6piaHBGzr3IgNpILnqOUuwf
-	 Gf6Ue9AoX38nZYVHZxECUrHDLZ1uS7bJd+nomitVBdPLaM1UDR50TdKMtAklBEFo0/YqK
-	 Uw5pjYqJtOidLTHui6FQ23KHzamolulBTgPfQlPez75rdRD8uJLWqwRdMzYBEAQN/H0uS
-	 GIFWjt/2xFsFsZfjdw2u1Yhq30MoF+z1K3bjqVccMV/B/KRCw1WLyCObYMLnS/WRRRoIq
-	 FiIPQxsxtocWnyNI9yH3JiM8KtMBLuh5WINNHkLpzR8CQ7e3BiZQdZHogSBLUpicV3A==
+	b=vHmxHkcSdE9Dn7VrjNiSG80mOK4Ig5hHnRlUWda6hZr5R47DoLMQKsmCc5I9ifESLhek
+	 mm0CHJZX2TxSdbQG5s5NQKNZEaxkkEpq/QgAl0sdLjisxVUOf25SYouXaLy8v9SIUb+KC
+	 wGM7ykRrz9tZNsCBut8gRZ1d9dlZMuvekoCVkBADSdkvHoXdNo/shZ/6XvipIrCHLwpSr
+	 4emoexx7ck+prqORO+GnEucnrkdo1SUgjT79fn7wk3j8Fzdx/UizAmHvF1oYlJpmriixo
+	 KtWYqeRwbSDlVgHI21CV+2DnQ3L8FXlxAeCKPeg5uEWPugWOoSVReuYyzngGDxXKdWw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796695689;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xfVoRTRlbtlYlK4Y6HjuooYQNg7C7rhkroz/GYhqdYo=;
-	b=n9060TKfrBxkXUUBUQAyIMitHKzNy1UtIUfWNRejPbzl1ZvaEiTPHRUZXzwAgLy8pzzf
-	 JsfKhcssXYM1REk/BMxMWfRQtIy89AUGz8PisDUvt7gJCFmGye3zzAPyHH9JFoefZhZvd
-	 PAsOIJ6wnHggZ0Nt8j86J4JRCV1xQO9rnOTMXfJYbONyOc8ASHxKPwD5UfgsdhEbFywFo
-	 G7t0AeJCn0sQyMj6Bal5dQAbidX28tvHNwzYQ5abqAxPLcCJF65VmK4vkZNWbkP4efFko
-	 EY0hvXF2yxXAjTbJmd7j9/ouCVCRDo9GmGfBtbZcA5CFkGEqkJfS2GnHJIue22e84bA==
+	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
+	b=V1PzwQc+Ejoh6XrKItfzBeV7onlwv0CbB8pSR+2+Aj/8uiZKUgiFofVnVrJr09HGPMo+
+	 6NLL/4/8WtrT/aDhkOROgsCZMVvpDHBN6XZEDLNQR0LLlJxNLOd63xCbt9jAzrgqBqibE
+	 koE4VbbOX0Ama4f70SH5W+3Tc6JrSZXN/P94nw5w52Mimowp7l8IFw/NUhk5xByUzcavh
+	 VKX7ISCQGkOWJjbmS3PaN0OeXA3zH9dnYNeKhp0yYAtorv64yYw5e8Pug2SZkjiVq0VAK
+	 MZOUhNodw98r3clOHP/NOo7rvKMaj7AukL4E+jyO4EkOS/TuLqLZU9yUJXPnW6hZlbQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2563B1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id C8FEF1F00936;
 	Tue,  8 Dec 2026 02:08:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796695689;
-	bh=xfVoRTRlbtlYlK4Y6HjuooYQNg7C7rhkroz/GYhqdYo=;
+	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fTI/z2QLZ2ojDNIN1F84iMw8EOsMVw9PEgnAgwjVsXw5o+tmCIO3NSsNhL4TT+lmM
-	 i2pkKuFWvZ9W8lgm5/EG5ReAYP3PAKbYTAnjTivo9TXFKex9tpJDGPjN3uD2dkkDoZ
-	 SliaIA37KRLn8b51mB3f/BwkDLjqJ8/Kdv7bpCVysd0L/mk5kl2r2EluGpttP97WAr
-	 +fNmbOv/DBjY+3LKiW3N6vF1Dr6QFgOof3CdQR117eAxuZ6LcZ1R/b7eIyfQtAmMc8
-	 AL5X2MOEk3qf1Le/u28piUlh9jF3Y9vEcVdpmQCwpnb92dSUECtG4BqUTvy311aYgU
-	 SwQQWLPDm4VTQ==
+	b=I+Fvq8qn95vj7uMJy61rOCg2P4CNp2gPvIIVWInbNUuiSvI5ie2IAzLak0rXeJ79j
+	 BdYEWfZd2dTSeVHiI1HIcfV/odxtgeXeBRdrtj11gIDkN93CCX7+Oj+stB6mglT4Tj
+	 Ez1v1DvivUc3sd0hL7pvyzR7uoasxiLZI/4rSj7lH7H6PYMWS/9C7Vt3hCxBehdPbC
+	 r1OTjQ0fguxH03dTZQa42mbryIHe2sJqccYnNNjuJpcIISkXNgXjNfl5lT1DUHvE3E
+	 AGeLTEXe3lBKTE3VWPhUA6rj2cTGrYNeh5WaqZ9wYYaTZWB6AAcfwWYabQK1ChP9o5
+	 ByMKxI3TkCmxg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A4B5C51099;
+	by lkml.kernel.org (Postfix) with ESMTP id D06635109D;
 	Tue,  8 Dec 2026 02:08:07 +0000 (UTC)
 From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Date: Mon, 07 Dec 2026 20:07:16 -0600
-Subject: [PATCH 04/11] iio: frequency: admv1355: support low baseband
- common-mode voltages
+Date: Mon, 07 Dec 2026 20:07:17 -0600
+Subject: [PATCH 05/11] iio: frequency: admv1355: add suspend and resume
+ support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-admv1355-driver-v1-4-4d025b50725c@analog.com>
+Message-Id: <20261207-admv1355-driver-v1-5-4d025b50725c@analog.com>
 References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
@@ -99,11 +99,11 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=6173;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=2865;
  i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=ANeYW7EjScBekQ63syGuP6cELwsnBVvS5SWIpFGSgYc=;
- b=5m/8045me946IfyxkaXmn6bTRQky1tFD5Pl7VN3TcVdrOIeKxiuBY4tvSNGg2KLQ+dEElKTWD
- Ih2l19mgF2ECJNC3Yhw7h66IUQVo3vJsAOc/3IHCrr6SckoVoy5+Jbi
+ bh=NNwuDclQeT0dReUK09QGjpl4fgc9xQJfZzm5xdYnmxg=;
+ b=Ge2mr/A/ModDt0auO11RapE+BK+bHKvUt8N1SirYqd2Kemz+2y7grX/KpzgYopwe5o5FOWWJ/
+ SzxGsuz1t7rAIeHe/YGgtn3mhv5I4czC4WOHNAglh0zywRGd5R3IoSs
 X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
  pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
 X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
@@ -114,191 +114,97 @@ Content-Transfer-Encoding: 7bit
 
 From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-When the baseband I/Q inputs are driven with a common-mode voltage of
-0.5 V or less, the mixer gate bias and the baseband switches must be
-configured manually, following the datasheet Table 19. Above 0.5 V the
-device adjusts the bias automatically.
+Disable the chip on system suspend, by setting CEN low and the CHIP_PD
+power-down bit, and enable it again on resume. The supplies stay on, so
+the register contents are retained and nothing needs to be restored.
 
-Read the baseband common-mode voltage from the adi,baseband-vicm-microvolt
-property and, when it is 0.5 V or less, apply the manual settings for the
-nearest 50 mV step. The mixer gate bias is shared by all inputs, so the
-property only applies when adi,input-mode selects the baseband input.
+The SPI power-down bit is used in addition to CEN, so the chip is also
+disabled on boards where CEN is not driven by a GPIO.
 
 Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 ---
- drivers/iio/frequency/admv1355.c | 103 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 101 insertions(+), 2 deletions(-)
+ drivers/iio/frequency/admv1355.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
 diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
-index 6ef86a72b427..4e579077a428 100644
+index 4e579077a428..5393bee27768 100644
 --- a/drivers/iio/frequency/admv1355.c
 +++ b/drivers/iio/frequency/admv1355.c
-@@ -59,6 +59,9 @@
- #define ADMV1355_REG_LON_TAP		0x306
- #define ADMV1355_REG_ADC_OUT		0x30D
- #define ADMV1355_REG_IF_ENABLE		0x602
-+#define ADMV1355_REG_MIXER_GATE		0x700
-+#define ADMV1355_REG_BB_SW_NMOS		0x702
-+#define ADMV1355_REG_BB_SW_PMOS		0x703
- #define ADMV1355_REG_LO_X4_FILTER	0x800
- #define ADMV1355_REG_LO_X3_FILTER	0x801
- #define ADMV1355_REG_LO_X1_FILTER	0x802
-@@ -124,6 +127,14 @@
- #define ADMV1355_IF_COMPLEX_EN_MSK	(ADMV1355_IF_HIGH_FREQ_EN_MSK | \
- 					 ADMV1355_IF_LOW_FREQ_EN_MSK)
+@@ -25,6 +25,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/notifier.h>
++#include <linux/pm.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/spi/spi.h>
+@@ -87,6 +88,7 @@
+ #define ADMV1355_TEMP_SENSOR_PD_MSK	BIT(7)
+ #define ADMV1355_ADC_REF_PD_MSK		BIT(3)
+ #define ADMV1355_RF_HS_PD_MSK		BIT(1)
++#define ADMV1355_CHIP_PD_MSK		BIT(0)
  
-+/* ADMV1355_REG_MIXER_GATE */
-+#define ADMV1355_MIXER_GATE_SELECT_MSK	BIT(5)
-+#define ADMV1355_MIXER_GATE_MSK		GENMASK(4, 0)
-+
-+/* ADMV1355_REG_BB_SW_NMOS / ADMV1355_REG_BB_SW_PMOS */
-+#define ADMV1355_BB_SW_SELECT_MSK	BIT(5)
-+#define ADMV1355_BB_SW_MSK		GENMASK(4, 0)
-+
- /* ADMV1355_REG_RF_BAND_PHASE_Q */
- #define ADMV1355_RF_BAND_SELECT_MSK	BIT(7)
- #define ADMV1355_LO_PHASE_Q_MSK		GENMASK(6, 2)
-@@ -159,6 +170,11 @@
- #define ADMV1355_TEMP_SCALE_NUM		5000
- #define ADMV1355_TEMP_SCALE_DEN		6
+ /* ADMV1355_REG_GAIN_LUT_BYPASS */
+ #define ADMV1355_GAIN_LUT_BYPASS_EN_MSK	BIT(0)
+@@ -1415,6 +1417,7 @@ static int admv1355_probe(struct spi_device *spi)
  
-+/* Baseband input common-mode voltage */
-+#define ADMV1355_BB_VICM_MAX_UV		1550000
-+#define ADMV1355_BB_VICM_MANUAL_MAX_UV	500000
-+#define ADMV1355_BB_VICM_STEP_UV	50000
-+
- #define ADMV1355_LO_FREQ_MIN_HZ		(8850ULL * HZ_PER_MHZ)
- #define ADMV1355_LO_FREQ_MAX_HZ		(27500ULL * HZ_PER_MHZ)
+ 	st = iio_priv(indio_dev);
+ 	st->spi = spi;
++	spi_set_drvdata(spi, indio_dev);
+ 	st->half_duplex = spi->mode & SPI_3WIRE ||
+ 			  spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX;
  
-@@ -254,6 +270,31 @@ static const struct admv1355_lo_filter_table admv1355_lo_filter_table_narrow = {
- 	.band_high_mhz = 18000,
- };
+@@ -1512,6 +1515,42 @@ static int admv1355_probe(struct spi_device *spi)
+ 	return devm_iio_device_register(dev, indio_dev);
+ }
  
-+struct admv1355_mixer_gate {
-+	u8 gate;
-+	u8 nmos;
-+	u8 pmos;
-+};
-+
 +/*
-+ * Manual mixer gate bias for the baseband input, needed for a common-mode
-+ * voltage of 0.5 V or less, indexed by VICM in 50 mV steps. See datasheet
-+ * Rev. A Table 19.
++ * Disable the chip while keeping the supplies on, so the register contents
++ * are retained across suspend.
 + */
-+static const struct admv1355_mixer_gate admv1355_bb_mixer_gates[] = {
-+	{ 0x02, 0x0A, 0x00 },	/* 0 V */
-+	{ 0x03, 0x0B, 0x00 },	/* 0.05 V */
-+	{ 0x04, 0x0B, 0x00 },	/* 0.1 V */
-+	{ 0x05, 0x0C, 0x00 },	/* 0.15 V */
-+	{ 0x06, 0x0C, 0x00 },	/* 0.2 V */
-+	{ 0x07, 0x0D, 0x00 },	/* 0.25 V */
-+	{ 0x08, 0x0D, 0x00 },	/* 0.3 V */
-+	{ 0x09, 0x0E, 0x00 },	/* 0.35 V */
-+	{ 0x0A, 0x0E, 0x00 },	/* 0.4 V */
-+	{ 0x0B, 0x0F, 0x00 },	/* 0.45 V */
-+	{ 0x0C, 0x0F, 0x00 },	/* 0.5 V */
-+};
-+
- struct admv1355_state {
- 	struct spi_device *spi;
- 	struct regmap *regmap;
-@@ -267,6 +308,8 @@ struct admv1355_state {
- 	u64 lo_rate;
- 	struct gpio_desc *reset_gpio;
- 	struct gpio_desc *enable_gpio;
-+	/* Manual mixer gate bias for the baseband input, NULL if automatic */
-+	const struct admv1355_mixer_gate *bb_mixer_gate;
- 	struct notifier_block nb;
- 	/* Serializes multi-register sequences and read-modify-write cycles */
- 	struct mutex lock;
-@@ -1205,6 +1248,20 @@ static const struct reg_sequence admv1355_init_seq[] = {
- 	{ ADMV1355_REG_IF_DSA, 0x00 },
- };
- 
-+static int admv1355_set_mixer_gate(struct admv1355_state *st,
-+				   const struct admv1355_mixer_gate *mg)
++static int admv1355_suspend(struct device *dev)
 +{
-+	const struct reg_sequence seq[] = {
-+		{ ADMV1355_REG_MIXER_GATE, ADMV1355_MIXER_GATE_SELECT_MSK |
-+		  FIELD_PREP(ADMV1355_MIXER_GATE_MSK, mg->gate) },
-+		{ ADMV1355_REG_BB_SW_NMOS, ADMV1355_BB_SW_SELECT_MSK |
-+		  FIELD_PREP(ADMV1355_BB_SW_MSK, mg->nmos) },
-+		{ ADMV1355_REG_BB_SW_PMOS, FIELD_PREP(ADMV1355_BB_SW_MSK, mg->pmos) },
-+	};
++	struct admv1355_state *st = iio_priv(dev_get_drvdata(dev));
 +
-+	return regmap_multi_reg_write(st->regmap, seq, ARRAY_SIZE(seq));
++	guard(mutex)(&st->lock);
++
++	gpiod_set_value_cansleep(st->enable_gpio, 0);
++
++	return regmap_set_bits(st->regmap, ADMV1355_REG_POWER_DOWN,
++			       ADMV1355_CHIP_PD_MSK);
 +}
 +
- static int admv1355_setup(struct admv1355_state *st)
- {
- 	unsigned int id_l, id_h;
-@@ -1252,8 +1309,15 @@ static int admv1355_setup(struct admv1355_state *st)
- 	if (ret)
- 		return ret;
- 
--	return regmap_write(st->regmap, ADMV1355_REG_IF_ENABLE,
--			    admv1355_input_en[st->input_mode]);
-+	ret = regmap_write(st->regmap, ADMV1355_REG_IF_ENABLE,
-+			   admv1355_input_en[st->input_mode]);
++static int admv1355_resume(struct device *dev)
++{
++	struct admv1355_state *st = iio_priv(dev_get_drvdata(dev));
++	int ret;
++
++	guard(mutex)(&st->lock);
++
++	ret = regmap_clear_bits(st->regmap, ADMV1355_REG_POWER_DOWN,
++				ADMV1355_CHIP_PD_MSK);
 +	if (ret)
 +		return ret;
 +
-+	if (!st->bb_mixer_gate)
-+		return 0;
-+
-+	return admv1355_set_mixer_gate(st, st->bb_mixer_gate);
- }
- 
- static int admv1355_get_chip_addr(struct admv1355_state *st)
-@@ -1295,6 +1359,37 @@ static int admv1355_get_input_mode(struct admv1355_state *st)
- 	return 0;
- }
- 
-+static int admv1355_get_bb_vicm(struct admv1355_state *st)
-+{
-+	struct device *dev = &st->spi->dev;
-+	u32 vicm;
-+	int ret;
-+
-+	if (st->input_mode != ADMV1355_INPUT_BASEBAND)
-+		return 0;
-+
-+	ret = device_property_read_u32(dev, "adi,baseband-vicm-microvolt", &vicm);
-+	if (ret == -EINVAL)
-+		return 0;
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to read adi,baseband-vicm-microvolt\n");
-+
-+	if (vicm > ADMV1355_BB_VICM_MAX_UV)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "baseband VICM %u uV out of range\n", vicm);
-+
-+	/* The mixer gate bias is set automatically above 0.5 V */
-+	if (vicm > ADMV1355_BB_VICM_MANUAL_MAX_UV)
-+		return 0;
-+
-+	st->bb_mixer_gate =
-+		&admv1355_bb_mixer_gates[DIV_ROUND_CLOSEST(vicm,
-+							   ADMV1355_BB_VICM_STEP_UV)];
++	gpiod_set_value_cansleep(st->enable_gpio, 1);
 +
 +	return 0;
 +}
 +
- static void admv1355_power_off(void *data)
- {
- 	struct admv1355_state *st = data;
-@@ -1331,6 +1426,10 @@ static int admv1355_probe(struct spi_device *spi)
- 	if (ret)
- 		return ret;
- 
-+	ret = admv1355_get_bb_vicm(st);
-+	if (ret)
-+		return ret;
++static DEFINE_SIMPLE_DEV_PM_OPS(admv1355_pm_ops, admv1355_suspend,
++				admv1355_resume);
 +
- 	ret = devm_mutex_init(dev, &st->lock);
- 	if (ret)
- 		return ret;
+ static const struct spi_device_id admv1355_id[] = {
+ 	{ "admv1355" },
+ 	{ }
+@@ -1528,6 +1567,7 @@ static struct spi_driver admv1355_driver = {
+ 	.driver = {
+ 		.name = "admv1355",
+ 		.of_match_table = admv1355_of_match,
++		.pm = pm_sleep_ptr(&admv1355_pm_ops),
+ 	},
+ 	.probe = admv1355_probe,
+ 	.id_table = admv1355_id,
 
 -- 
 2.43.0
