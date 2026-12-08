@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796752092;
-	b=zROepx2Tk7j6ZnfgWXZypxOoh/p624Tapt+keNdRDLwvjOoYpxDdN2lhlYsGVK+rcXwm
-	 aWRxn2hp+7kDcdHjkcalsTyti8OsUWBKelMWasHPMFjyg1JAcqFv4iNhTOfbY26hwidJY
-	 CW/s+BYZWbpGpKRdRX6jYGOTo6TKgHy3zSIaIBWK0a/uvzjlS2LP5D+7AYPG5Hkkkj0nJ
-	 aCmjK94xH57/axEp9i15v0m52ew59sWhc+NCq2YjsWSefKBCrYv+lucPM47t02bOV78Wn
-	 uDuSS92zIZk+ejye+9UV3BQbtE2Vc9wkdjb1DmIlkkC+kx4wScSYNMyy3ruygluCVLA==
+	t=1796752198;
+	b=AC/YZx9AoGA5Pu9KOFDEWaO32jiYIcJT3WZFdjQ30H4dnJOvmOCn4Gt6MtoAHJbvA06w
+	 gpbXAHPlyCQE7pNXj5wIWnsez8OLpNSirgXpmFt0JlLoIXwkELYaVZcnAH+kErEOW45us
+	 10SGYO8toBLBZ/gekMTGME/KVr/MQSOZJ8f9+QHaSe13d/KUxeBYCQtqsxT4AY07+WQI/
+	 t/F8WVtUIJWbD3n3T3noREA3PNPwRuwzPnOOpvWrgskC0jabn/9wYlyyt878QCwLcYP9L
+	 L1MjJQ/JQaOuKIegC7/Uc9QO4F7yuJGRYVnm5KBW/sEf3ZEJaKhf3Gn2rTQO1a+co2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752198;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=77gH+ADMc1Hx8H1KeVdlT7qjmBNSDpzADzY808FJY+s=;
-	b=kvXujpx2EkZdhewM+Iaj3qxSPxOSpx+DnU5IeS4Kwr6/HNqcr9fP2NMd+M5kNU0XOVZ4
-	 MO7pdpIy6AGJf3Y0f4/HTz7hmkMKymlE2qleFJk8h0jlORFXdswSDinYc5Xe7pAAXpI6J
-	 45IgaYvnYCZUpz2Q3JmIXn4Cbg/CSbmEZOA30CY9aVgbHQxqQSWnl0ToGc2EkheaNpxtm
-	 axTjCkFRNQljOkKNyIPeCxBVEcNZNqhsfkN6u+7mwycJp0A5UBDfGnFARn8rH0PrE4oNf
-	 cn2C9smPcuBDQZ3EMu+pebW9EUzwEft0ntWzHpNmfEzy1KgmOZz0JnRzHorS7zGUKFQ==
+	bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
+	b=Nu17IxG371HxESSf+9XWImTZvcayPJgB+Gf9puyEoLSillIv3BPs9H611CQMnzBdyem1
+	 UiJ2W3BLHQy8karQVGqB7QhhmEgliouziyFATqF6kQh/uKb3vIaf4smVWbKNqCuF53/u1
+	 DIt45WGvab9Jt3V8AFnMAFLF1yehwhB7GSFECCaQUTCwnVAs1m7AIFf1dY+VU0gL1Rd+q
+	 d2CEesWpCdjaa2aZJ5QgWbcicJOmpxgv99+C2uAVe1pTVUDsnBOVFddVQVVNAeZjQYczK
+	 tTzPynTUqwCdq4XV7FJA8xPRG/jeYALxLeLscSiT1cb5LZHq4nLQnpCgyj4OUDcA1dg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Irun/9K7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uHFUjxXb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932DE606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932DE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2244606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:49:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2244606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Irun/9K7
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-717080a2d50so8694eaf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:48:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796752091; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uHFUjxXb
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8629ef48703so55593a34.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:49:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796752197; cv=none;
         d=google.com; s=arc-20260327;
-        b=S4l5/HWNq7U49i9GGPkXghNrBScuuofjl8hEj5lomnwndgVg1EVx+9DYg2irmwghCy
-         UTSm/OgXTDmwYg17fS0XJ0r4F6QKCWGmhSEaKrFDbeJAxTTs6KUMbGU3XnOlNXfXWWSS
-         /qtH8q2Yd5bfuXA6dTrt5dIp6xAnnyw3N/2sUQSJR9fpcN4fvaKG+xIub02fCSBEWEQF
-         /p2sYIRBAz/07kR6UiIh2VF+mGmL/L938AZj2HzPf08X0/b0cYGXEIVQHkds+5k5X127
-         FjWTy/sBjF9fVAB5QFxwCOEca97r+vOIObe8wFq1VxAUjhfGpoBiiKNY7uTZ5rSBaZqP
-         k47w==
+        b=VLLa8+8FulfeQ3iEsvOUK7CCuwdImknCSAuKCOVBysJpKS6B/LS4RYR3J+hB7H2Hh8
+         JfVLH5jcuOhepm1FcwQRL809m1c1kztPwPpClSk7GQmJsJ/q6B6upGXejwVv7mSVp0+w
+         Pin5P3LXlrqwdkIwMjWD2yeBVxiEGec9i6mZEMs/DIpkQBW5EJEGt9X2kbDnBX2nyHj7
+         RIhgiI7KxC2UoAOD1iHGduNLH2xSh7BM5dQ/FqIQiYT+QKYc5NJq3sw8JE+slnfOwMWB
+         9QdAgSIk7BHHTQgMKfYXIsgCzB3Qu2onZB2XTHm1NjdAGOqk4/iDBQulDoaVYjEomBvq
+         6xdA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=77gH+ADMc1Hx8H1KeVdlT7qjmBNSDpzADzY808FJY+s=;
-        fh=qhaiywVnh/TpV4B9RPO5eywY7l4ya3PBfNrGv4rL0I0=;
-        b=Ce7qxigh3HSWjmQCoH2KngpvmLeHpU+x1VyElDmgyQyjjmKwDErqwMHbkNGMDLgbzf
-         tKWsYMYwj8epY+asj3kZE+XN6oGW6EJegzcyZqjNvgJf2GJ+hfkz1wpPsUX3uG9FgWZn
-         CF2mNXvTD/dJw/LyuykXvBhQkfO+moyj84rxvNavg4Q7F5VtQ+wnB4RD8qhz1a7Ha7V3
-         yJCPQzQxkLHH4AmCm/aQ/0c4EXAZmBgS8e2rK9Ggz2AHQeV3y0o/843EC/slXGz/lF+i
-         E92ZZZktdbkkb2YRc9liz9KTYbUnIYh5To5/zxT4jILhRCKnrYapqF8K8QBUYFwM3qd4
-         DuQQ==;
+        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
+        fh=reiQq1bKEq1C34IWS4ebzUYEuFwjHZiU7M84NsgtOS4=;
+        b=jeQ9IPSoaEGUCns0FUiayNCYh45vCyAEz/zRa+CCEBzIYjr3Pywa53AHbdHORpYXf2
+         +xsU9bSYW0UKM06VhzCh2rat50G11PsNbGGK6INbCVje7tThnvFGUc+t+yqcFwnYQLUp
+         OBJDeHqCyrzNolIt1ImW7cuXOujRiBmaVkrCxvdkvOHaCfJyQXplhSY2Nc8q9aBS2yTp
+         sAGq0VZI6HaLKwLydoCm93GXJETwqYOLwTtp1XIMqZZAFoADIgHi+uU4dCjCPMXTp5mS
+         gindY1Hq77vp/fh1HVMtirS2ZzHtsBb2YqWE+AGtc6IRqV6/htpzqHEhNTQolBTGzO/x
+         HHHA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796752091; x=1797356891; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796752197; x=1797356997; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=77gH+ADMc1Hx8H1KeVdlT7qjmBNSDpzADzY808FJY+s=;
-        b=Irun/9K7EYBe+fDAXcm2qiu1S+Dw5YPqrEneC6J6ngB/B1AKbY6F899aM+SiZup9eR
-         Lx38raYtjc6sCwSDwvzknjdx0UN4p6cSfZeEg28pC6POg8kx3Oj52d+bINSS/9NJD5u1
-         RGFKIUtHahjTklXp8zXSCNhTff61a3EkiqyE/a6PkAJpHodnvmNd2fSwc3lvjqhNicpN
-         yx+2JACUGIxGIYsl486X1zjKxr4J6i9H2PUdCiAL2ky1lNDAXvNikL9/p4GcQRbwM1KS
-         htkBzOAdfH7m1io9KHUlz9LPqz4fklXULB5ao73R7+7EV5uq3+XIXH2qug9+L4X3Tpxo
-         wMbw==
+        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
+        b=uHFUjxXbbMqQK2oG2dVFuUwr13zXtLZT7KNWCbH339dpXDpSknrqO3SxcsdtLhL54c
+         RJsNkvJGl3k5pgkTJRg4D6BYFjCSYQWx51atOB4xPbkytiXJgFo7BCmp4nMJGBXSh3DK
+         gUuFxXPJoFmtKSGJqh4MwbG9foihKGrbnpWsGDQNkWN7rMT4xpdgxa1D0JeARDpoJD+N
+         zlkCdc/lJQjx6Zz0zpIYkyUnGePGcZ8hdxJbf6MiAT2KvQ6vQXUZlEt6H8u1ufwFXytR
+         vqrQx8pqzGTgDiKcGe5EXsP4hmLEu06qpspLtImKLaa4GdFOuDmJupuPCCX/W19vkwch
+         7EQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796752091; x=1797356891;
+        d=1e100.net; s=20260707; t=1796752197; x=1797356997;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=77gH+ADMc1Hx8H1KeVdlT7qjmBNSDpzADzY808FJY+s=;
-        b=tO09sHZ2od8GfGUZ8YlVek8oGGlGesuXOFG0SwqDoCzpndvCNOlL0NJrdULt+auRS8
-         Ii/5GYxBkLpok7DJ8wDapF23g9pVOQv1cGwq/WxT7j2GaPzqbguIGqgmt7luWxcrIPmz
-         +Iig7+zql3hJJtOMEAqMhlAwzpafUm64fD/7sJdVsjzuhkB3PneQkISRvk1sWki2Lgal
-         XkAjYwyAxU4/YDsJxpm9GB6BZX9lxwHrBxaY3p511hd8USH4mJ+lWOsQmMxzcfbYVua1
-         cI/FYpVYe8YAP8BVdjw01deKcLKRl6l9GoHyJnyGPXYa0XcKH1x7S7Pr7g0rqrsMLUvh
-         ym4w==
-X-Forwarded-Encrypted: i=1; AL+hErE6yizXDDjBEvj6NFVVjQDm9iIBxvSH3lRj9JZxn1UdYajC6lS8u+ax9hEDIbAdHe4tiX2igbjujhAJJIk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9W8sPaqDUGlgik4wCeRyoChexJtI+nZxz7g+lpLvw6NqPt4kBP
-	w/9Lq93doDQCNEL675ijmhY6Mx0ZqVS1vBZxBeDf2hQde1Hl1Y1xTmWpBhySBQgXZCchXTUDstr
-	ch3YBiGm/yqWwbpQpoBGGCsx0kc96CT4=
-X-Gm-Gg: AZFdTZd4fRyvlhWi2Nr/BvjE1h78xYiIq/SsVFA2M+yQrKBtd+TXcdK85+2DPn49QIm
-	X0Sh9ke9rj/+GIpN9nH6aoxzyZN31qUMB7CniSilLITfnuEaUReYSiz3cokPOWFnsGh1q/Oogu9
-	YyLg8vyl5HMGgn85R1blQ9XsSDdArMvLa0Lh5/qvOOlN5M/icjf2Fy2lUAjzjjmHbRhoxPVbNE8
-	Eg1iRct0fWYNktWVr1PyNH5tfGcUEP061IMs/x+eq+/CWDFDDfPfpVdO+CuTa3eIIPLc0HO8o2R
-	VxxaneTkGZobqdWeYt1YJ6MvNTfJTGp/nUc0caX87g8JUYPwerQrrEkXLDHawZFkzL3dI3CLzw0
-	5R4CiyoRI3S5+NhefBSVqI0fxXG+hWX16oTcOqxqvigwXcKZXnCNgUQ8aAyjcLEIOlfyjw9osaw
-	0JprEXmI1xtQdB6ag9zb88meFgcmS7QhSsKnzOQEkj1ebhnGeJxeJMZVo7WMed2zE=
-X-Received: by 2002:a05:6820:c2c9:10b0:71a:fcbf:248f with SMTP id
- 006d021491bc7-71c29c19d9amr170613eaf.65.1796752091382; Tue, 08 Dec 2026
- 09:48:11 -0800 (PST)
+        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
+        b=wrkGQ9E77R3SN47UON1FR0gy4T2Iesse4Uznv2MssqdvdvS9Xrhfb0odmkGV2RTYzx
+         4AjI3AWACdfu4PgiqyKTPVs1kb/SKUIIfUUknlZhcdHUXrPW/XlGJo+fr/xAeqDaJ05p
+         T5PYOc1UoNINXG/xMu+rLBY8ctvVtf2votRL/4La/ll4EER/Bjixr4lWmHq0WM1hNLOp
+         YdIM7ZOQ/XQmNjMgoADInlDJUmUudULjuirbPoip614uApx2wewRlJ0q+76TJH8/WUW8
+         lxi9vmm4PBzaojkm2Hn0MCrraN3bOdL5uz6I2K50Vc7HJoCUZehvB3eg4kdmU0Gw+WSN
+         g5DA==
+X-Forwarded-Encrypted: i=1; AL+hErEfYW97Wz5g+v+aaudzbiMl1gt0/M5ZUFRcws1V9g1Udx4zTEWQnLOxKEPyGfVpZmTtTIsGY6knE/Ksd70=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UWZ7iD2AXcE9q9wAfRlJZ4nIOjoCZ5X2NUt+aINZxDGaoo9R1
+	epSIwx5KC1COvH/nKhwrr9eqiIThPdE1nC4WDoct0SC6JG+iYLQZpWHs6ndNokCqPAQzPAH7Iqe
+	DhIPyHAhXu4hCSb2U2tY2zWSd3o+NuHY=
+X-Gm-Gg: AZFdTZcq9tp2iLK85rnaGQE/QNRRCi/5A2fcOkIuBd7khjBGMj7LI+kBuRxQUESDneq
+	5x8JKbTIZ6dzgFHPYHkzV8pCZ3vkudEQl15BeDNWr4TAGJVnwS7XPOh625Ci3OT7+am8q/plF/0
+	fh/TrZflk9SP5bC1eL5/ZETbEkua4KxZnEnlus2HlLfmjJPm+7efU9qhxIoNMbMCr/y+U/2okQB
+	nZLVO7V9hU0bWLeIoskrvGqz6B7vF9BopCdQwws5tEO+KFaeq00BXxoSsmPWiH9Zr/RENTVCXku
+	2ZSxgKWWxxC8kBsfPs20pbWvX1pSqW/tvgI4aErlsgDLfh7+/VTTeD1wg7icRSdPYbf24Ws5uyp
+	R7EXwMvdmI1XaP/VaZvaOoCcUmd4hl7nSC1eLTRXcrbPK1NUBKZic3V/rs4Boff3jHsuQkacolz
+	SfAzpiMa/eaiGPt6VvEInN5nohF+U8uS3K+3VEEWD6iRmQ9Cqy1HlcrOb0J2VPIFU=
+X-Received: by 2002:a05:6830:4491:b0:844:4959:e840 with SMTP id
+ 46e09a7af769-8643c43d5e3mr33381a34.21.1796752196738; Tue, 08 Dec 2026
+ 09:49:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,14 +104,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com> <20261208-mt7620-pdma-net-20261208-v1-2-870182e54926@gmail.com>
-In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-2-870182e54926@gmail.com>
+References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
+In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
 From: Jie Feng <hjf3108@gmail.com>
-Date: Tue, 8 Dec 2026 09:47:34 -0800
-X-Gm-Features: Aa3M54oU1QYwHMvNjqOSDi4ECmiPAMHK0IofnIleGGTLHJMC6asZIk4xFUixMIM
-Message-ID: <CABOQOSW78WRzWsqFuwVrr51tuoozhN-iFRJz2JSi+2_f=MuibA@mail.gmail.com>
-Subject: Re: [PATCH net 2/2] net: ethernet: mtk_eth_soc: do not unmap
- completed PDMA TX buffers twice
+Date: Tue, 8 Dec 2026 09:49:20 -0800
+X-Gm-Features: Aa3M54q8QQ19Cwa4OpScCCnnIO3ucniArC6-wUKb_gEQbSyNt9cV7Un1Q2_LyPQ
+Message-ID: <CABOQOSUJSJHMUfSDo1nKGVfmY-x+d0bE1DdcOHMxFbgXAZOtKA@mail.gmail.com>
+Subject: Re: [PATCH net 0/2] net: ethernet: mtk_eth_soc: fix PDMA transmit DMA bookkeeping
 To: dormancygrace@gmail.com
 Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
 	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -126,50 +125,40 @@ Content-Type: text/plain; charset="UTF-8"
 On Tue, 8 Dec 2026 at 09:46, Gleb Pesin via B4 Relay
 <devnull+dormancygrace.gmail.com@kernel.org> wrote:
 >
-> From: Gleb Pesin <dormancygrace@gmail.com>
+> PDMA packs two buffers in one TX descriptor. Keep the skb until its
+> last descriptor completes, match each DMA mapping with its unmap call,
+> and clear the saved lengths so ring teardown skips completed mappings.
+> The first patch also corrects the shared mapping-error unwind, which is
+> used by QDMA as well.
 >
-> On PDMA, mtk_tx_unmap() decides what to unmap from the lengths stored
-> in the tx_buf, but only clears the flags and the data pointer when it
-> is done. A buffer that has been completed by mtk_poll_tx_pdma() keeps
-> its stale address and length until the slot is reused.
+> These issues were identified by code inspection while developing the
+> MT7620 port. With these two patches applied to net at 06fe740f7bec,
+> mtk_eth_soc.o builds with W=1 and KCFLAGS=-Werror on little-endian MIPS
+> and arm64. The standalone pair has not been run on hardware. Earlier
+> WE826 tests covered a larger MT7620 integration tree, including active
+> teardown with DMA API debugging. No MT7628 or QDMA hardware reproduction
+> or DMA mapping failure injection is claimed here.
 >
-> mtk_tx_clean() walks the whole ring when the interface is closed or
-> the hardware is reset, and unmaps every such buffer a second time.
+> Codex assisted with analysis, preparation and validation.
 >
-> Clear the lengths once the buffers have been unmapped.
->
-> The lengths only exist with CONFIG_NEED_DMA_MAP_STATE, so this is
-> limited to configurations that keep DMA unmap state. Found by code
-> inspection; not reproduced on hardware.
->
-> Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 > ---
->  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 2 ++
->  1 file changed, 2 insertions(+)
+> Gleb Pesin (2):
+>       net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
+>       net: ethernet: mtk_eth_soc: do not unmap completed PDMA TX buffers twice
+
+You might want to send this in too:
+https://github.com/dormancygrace/net-next/commit/c865cc487e7008aabd7a6616be5515b7541a657d
+
+I can drop this from my patch series in v2.
+
+>  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 32 ++++++++++++++++++++++-------
+>  1 file changed, 25 insertions(+), 7 deletions(-)
+> ---
+> base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+> change-id: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
 >
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index afc92e39c5fa..1d60af957d1e 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -1432,6 +1432,7 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
->                                                dma_unmap_addr(tx_buf, dma_addr0),
->                                                dma_unmap_len(tx_buf, dma_len0),
->                                                DMA_TO_DEVICE);
-> +                       dma_unmap_len_set(tx_buf, dma_len0, 0);
->                 }
->
->                 if (dma_unmap_len(tx_buf, dma_len1)) {
-> @@ -1439,6 +1440,7 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
->                                        dma_unmap_addr(tx_buf, dma_addr1),
->                                        dma_unmap_len(tx_buf, dma_len1),
->                                        DMA_TO_DEVICE);
-> +                       dma_unmap_len_set(tx_buf, dma_len1, 0);
->                 }
->         }
->
-Reviewed-by: Ho Jie Feng <hjf3108@gmail.com>
+> Best regards,
 > --
-> 2.53.0
+> Gleb Pesin <dormancygrace@gmail.com>
 >
 >
