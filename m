@@ -1,71 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766176;
-	b=Xroio1AxNfj+0phxQQHH4TxoLSAEQy4tTUCN76Qmr+3geLxyfdmBnMeIQKmVR7eIu7pt
-	 iIGgMoeI9lD1QvNdXEYCHuh7sMN5c3l9zGuvYSVvgdPgbSTT1qZOdfyY8Vt9mH9o9Tp0A
-	 Jcccf+wmb+NVFNfzZrjRnyC+PR6XDwfEsnxAUA3InQFu2K5Lsfwpbei60cgBPsp4LZwJV
-	 WNWzedduvPFYoxQ7ae+MYrg2DTN7ybzUn5E1D2Tn2RsjYctSwpoy+S3TEQ46hbEeWVZVr
-	 i+x4Q9ErAgCLrHlDc6L2pXvaarlnJIAv5XhwC9yocXCdQjQ7LW4E4vBHyrYL4WDqG0A==
+	t=1796766199;
+	b=wdYT1PrHkD1/n5C9Mf4jrn8tbzQK5gCiazeCNj+NSauG3NFba0QdhD2rkGIepir6MH7l
+	 xx7X1YMVs7x6oJZXPTuTzvAhnps5t3bdXagT0q2T8OwNDfSiwLI+DHbXjNidmgS36mAN7
+	 bhoBNBOUNhB3s+5HlaXDZ01zNoLSecJ4G9uiui1Ic7IKpxSfL0n4YVGlqrdUai6y1Vp44
+	 MqySE/QwaHIwoPMGSRIKO9T9t1v72prDGNxG6Erg9jwZhPUMPGSJQvlk8tvBIk9IdDzwh
+	 sD3VXQft1AGaswTxHps1YK9GJ/o8fnLkLc+vSdmZkE8mxVD6T4PZQrVa7SeEGzGM0lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766176;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3kYVhBZ+N4JT6SDtKS4NfqdjRn7Z4Mt5/QJIXEWj4vM=;
-	b=WqpEVUiAp1wtGKE/+xWlYUBGAfYbDPQF81lXMPoOyOdKq+Q33fvsmQ7qq9GsMmuzhd4E
-	 te8s8OPXTeeyfQCXDRJaYEhkkhBFB6+7Ft9zvV/lS8tVJpokHqKhScoe3/0xJojEV9HWW
-	 z1clb0VzAhXsLGUbLuvHuawDW+JfFEPJjkhLjaIhQvmk8ec5+enDr5cPcl5pS6YO7LKTC
-	 Xm+ULCXaJV4ahS/wItFdQ05JbdjgrZ8CK2XQA41OihQR2XJkomt5D8hOawszskpGbZUBs
-	 nAxOxa5jPtSIs3Ii7CVQmLCtatdv/xXmLDbuv65md/QjQmno71U90c8cpn1KEVlP0Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766199;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZNlq1uDai8QEs/bXueZVDLcwcj79UrUs6LHq1kyfjrU=;
+	b=euFxzj/5Bpn9TRP9okO1T3zksO4ymwhvO9CshnVQmn0sOuiRsTrIxi+Dx4Dntpxi4aIY
+	 PpCEgYrd7lgNf3DV6SMcT3rvJjAQPnY8dj5a/faz8WBAPo6yDimYUnpYZBAj57G67NCYx
+	 vl9fZonWJyZk9sfVQpeV7eb52NiiKRv0rWTMbmENJSoYXfn3ESRmbsbB9GW3RzCbzbjck
+	 RLi4Klo0z1x5QCN/FP1LZMqxKRnDql4rZdWq8zIQTIbIm955QPtzcdlqOImKacYJmVIc6
+	 0FwkWuMtn0KgSYsUsiLCfamp6w7JxjtaPAW68K7wKJfIS4GC0zMclGT/aBky9nnqt0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="a/WMBjtR";
-	arc=none smtp.remote-ip=91.218.175.226
-Received: from mta0.migadu.com (out-226.mta0.migadu.com [91.218.175.226])
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VVhpuycn;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B68606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B68606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFEA606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CFEA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a/WMBjtR
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=OCuRKrEWe9I7JWWtkLBhijPMb9P/OAHF5UNZVYV2JtQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796766172; v=1; x=1797370972;
- b=a/WMBjtROa/d/vC6ajKS9upHQfGDOqhhA02LpDiyKTWDEpyiXUbrKxhSocUUvUCWm34v9hKa
- HTzLipdybLvSe/0itCl+R17yh4/OUn5KElCxAM4xzF8bS90DD4AnCRhLTAN9ylUOS2tX9zTbMgc
- PVpZefkG/ET6SMT4bwFFVZ3k=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 542a2c32f37bf861;
-	Tue, 08 Dec 2026 21:42:51 +0000
-X-Mizu-Trace-ID: 542a2c32f37bf861
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	shikemeng@huaweicloud.com,
-	nphamcs@gmail.com,
-	baoquan.he@linux.dev,
-	baohua@kernel.org,
-	youngjun.park@lge.com,
-	alex@ghiti.fr,
-	hannes@cmpxchg.org,
-	yosry@kernel.org,
-	chengming.zhou@linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Cc: Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
-Date: Tue,  8 Dec 2026 13:42:48 -0800
-Message-ID: <20261208214248.2212252-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VVhpuycn
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8629fc8ad64so158993a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:43:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796766197; x=1797370997; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZNlq1uDai8QEs/bXueZVDLcwcj79UrUs6LHq1kyfjrU=;
+        b=VVhpuycnJftBWuH+6s0wPi2BbVwhfWezUZF077X9kp8yGRQEQ/adaA7zP4kaZSoCRV
+         HdCaOOsHppiugqiwwZDNde2kmC5MXIgY5AD2NVZrvvoNltwJC5MZ7PA9tIllxhPuqbPf
+         zKYYTSObEEVF6sonCz2d6mndFhLekjPQlDikY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796766197; x=1797370997;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZNlq1uDai8QEs/bXueZVDLcwcj79UrUs6LHq1kyfjrU=;
+        b=xhCszTnH470UF/4fmd09CQq4qBIw1NeZSgJ7a9jAcdEFA8aSROXrgWNhAiWmpWHRth
+         V1NlfEMCWjzZjbiV4z/B5pqb4NeyZPsbpQCWLAHM2btheZT1q9+AQXsmcZyjRYAnYK0/
+         SKyCVzieB9JxqO10fayKQLV/9sxMVxmpX6VFBtHiNPpW2EzxSUDSE2ODBHDM+Uo8v3tm
+         8cH1ILT9mJM+ks312PHlsdW748+ZC5POLWduzpKi7OuFeLcPKZ2yVebTfhKnd7YRHLOB
+         onzWZqb9Aax1I6nsblwp5LEf7mNellswJLwoqduQimLaxSxFWVfGthw7SpSFoIAMTWzo
+         zj0g==
+X-Forwarded-Encrypted: i=1; AL+hErESFFBLSjEqZ6uD8/fhpPWclabZ71aaqhuNxFNoV/STtBjrdujgiU2eqwHGb6u2QSCsB6cP5KZs6wvSVgo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sEXLWgadVdzKMIX6gIwKBl8B69EheVb5Xz7DwiBY0Y1+ugxFa
+	JvYlSGaipfVPzWKFuevcfEFudIirLzOHNYMZIzMmFA22kXF5G16OOWp7zecR/fG4mGHk0ZNjV/o
+	c3/x1qyA=
+X-Gm-Gg: AZFdTZfMLLyAEW1OuToCWOm7+8ROh2ArciY59L6Nhj/J8olP109IfDWl66kBpRKroP7
+	k/JE8txVd92fq2eQLw95AZWqms7HKPvD6vlk9Xo5nBhHcUvG2nqVjg++YfZDvG3q6T4b0yVCRld
+	JY9u5zFjMyc8Tq7LRdffcd3kyJchDf63SoRyH0C9WKOM0rJBRP9uJtj5h89yR3mrq1icUjsCiWz
+	hGNAMpNN7SwIaLQe8eI4t3Sf161a6yu8vhXVhjJK4YURCu0qSadR1IeIHUIGdaI0elSaPWvped8
+	4NPujFKm0FreIo6gRlGCWfcHcaioBpqF+5Gn5ykEMTWNiEp/hmdSPjoXuMVu7/Bsw7xyv2FU/4L
+	dsz3MiKSj/GdGpM86HTevwQTQ91VtBo7IGsKqqr/Yt6Tu5blBbjEMybuhPI+QOHKJuPRKrw65ip
+	DQ9IGl83LhQU36yt/mtQGv8Q7qAdewqUMipmFGcyskSqme3VUXID1ExdP9+coWJ2RGYWQtWaLaB
+	xwTbCIodJr11nAnu01I9GdwhDaY7SsC+YRE/ViYgLy2C7Jmc1/BqQH9JphOzkqn0L9XPXLI2Cjl
+	svrfKazkYWazyZLhucnIxhnK7S6l7ko1cw9pxA==
+X-Received: by 2002:a05:6830:3499:b0:862:8364:7962 with SMTP id 46e09a7af769-8643c46c2a9mr524137a34.23.1796766197422;
+        Tue, 08 Dec 2026 13:43:17 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55d5b2sm375750a34.1.2026.12.08.13.43.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 13:43:16 -0800 (PST)
+Message-ID: <21fefc4f-ce71-4363-99fe-2f1a8fb6e03e@linuxfoundation.org>
+Date: Tue, 8 Dec 2026 14:43:15 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,239 +90,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] usbip: usbip_host: remove legacy rebind_store in
+ favor of drivers_probe
+To: Lucas Pascal <lucas.pascal@pqshield.com>
+Cc: jeffinphilip14@gmail.com, gregkh@linuxfoundation.org, i@zenithal.me,
+ shuah@kernel.org, valentina.manea.m@gmail.com, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ syzbot+af76b01c9a0f0ab60fb0@syzkaller.appspotmail.com,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <eeb557fb-7ae5-42f6-8167-83c3828169ef@linuxfoundation.org>
+ <20261127151513.356045-1-lucas.pascal@pqshield.com>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261127151513.356045-1-lucas.pascal@pqshield.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
-synchronous devices") made the allocator take free clusters before
-nonfull ones on non-synchronous devices, so that the slots of a reclaim
-batch are contiguous and their writes can be merged.
+On 11/27/26 08:15, Lucas Pascal wrote:
+> On 9/26/26 13:49, Shuah Khan wrote:
+>> I want to know your test setup. Can you reproduce this with usbip host and
+>> running bind command from the tool?
+>>
+>> Also send me the error messages.
 
-With zswap, swapout normally doesn't write to the device, so there is
-nothing to merge. But slots still pin metadata: a cluster keeps its
-swap and memcg tables until all of its slots are free, and the zswap
-xarray needs a node for every 64-slot range with an entry. Preferring
-free clusters spreads long-lived entries across the device, so the
-metadata grows with the device size rather than with the amount of
-swapped memory.
+> 
+> Hi Shuah, Jeffin,
+> 
+> We hit a crash in do_rebind() on production servers, with the usbip
+> tool and no fuzzing involved. In our case the pointer is not NULL but
+> dangling: stub_probe() saves the usb_device in busid_priv->udev without
+> a reference, and nothing clears it when the device is disconnected.
+> 
+> Our servers export USB debug probes with usbip, each probe connected
+> through external powered USB hubs. When a probe stops responding while
+> exported, closing its usbip connection makes usbip-host reset it; the
+> reset fails and the hub driver disconnects it. The "usbip unbind" that
+> follows writes the busid to "rebind", and do_rebind() passes the freed
+> usb_device to device_attach().
+> 
+> Kernel log, trimmed ("usbip detach", then "usbip unbind -b 1-3.3.4"
+> started at 08:24:36.9; 3-2 is the vhci_hcd side, on the same host):
 
-On a Meta production host with a 256G swapfile behind zswap, replaying
-two hours of swap slot allocations and frees with free-first populates
-more than twice as many clusters as nonfull-first, ~180M of extra
-metadata, and it is still taking fresh clusters at the end. Left
-running, it would populate the whole swapfile, for 640M of swap and
-memcg tables alone.
+I no longer have your patches in my inbox. Please resend them describing
+the problem and your proposed fix in your own words. Please include how
+you found the problem, how to reproduce this.
 
-Let's fill nonfull clusters first for folios that swapout is unlikely
-to write to the device: zswap is enabled and either writeback is
-disabled for the folio's cgroup, or the zswap pool isn't full and
-memory.zswap.max isn't 0 for the cgroup or an ancestor. Checking
-writeback alone would miss the host above, whose workload has writeback
-enabled but writes nothing to the device. Everything else keeps
-free-first, including cgroups that swap to the device with
-memory.zswap.max=0, and hibernation, which has no folio. Discard
-devices keep spreading their writes. Pages that zswap rejects for other
-reasons, or writes back later, may merge less well.
-
-This is best effort: the current cluster is shared by all folios
-swapped out on that CPU, or on the device for rotational disks, so the
-check only decides where the next cluster comes from.
-
-zswap's state and the cgroup settings can change at runtime, so
-evaluate the policy once per allocation attempt. Otherwise, a change
-between the two checks in cluster_alloc_swap_entry() could skip the
-free list entirely.
-
-Suggested-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
-v1 -> v2: https://lore.kernel.org/all/20261207210723.703678-1-usama.arif@linux.dev/
-- Keep free-first for folios that will likely be written to the device:
-  cgroups with memory.zswap.max=0 and swapout while the zswap pool is
-  full, unless the cgroup has writeback disabled (Nhat)
-- Restore free-first for hibernation, which has no folio
-- Drop Nhat's Reviewed-by, since the patch changed enough (hope
-  thats ok Nhat and you are ok to put Reviewed-by again if it
-  looks good to you).
----
- include/linux/memcontrol.h |  5 +++++
- include/linux/zswap.h      |  6 ++++++
- mm/memcontrol.c            | 19 +++++++++++++++++++
- mm/swapfile.c              | 22 ++++++++++++++++------
- mm/zswap.c                 | 28 ++++++++++++++++++++++++++++
- 5 files changed, 74 insertions(+), 6 deletions(-)
-
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index c683b1a15ae5a2..aaed2c5232e182 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -1971,6 +1971,7 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
- void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
- void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
- bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg);
-+bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg);
- #else
- static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
- {
-@@ -1989,6 +1990,10 @@ static inline bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *m
- 	/* if zswap is disabled, do not block pages going to the swapping device */
- 	return true;
- }
-+static inline bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg)
-+{
-+	return false;
-+}
- #endif
- 
- 
-diff --git a/include/linux/zswap.h b/include/linux/zswap.h
-index 94746fb71bb65c..2b2962f42334ac 100644
---- a/include/linux/zswap.h
-+++ b/include/linux/zswap.h
-@@ -34,6 +34,7 @@ void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg);
- void zswap_lruvec_state_init(struct lruvec *lruvec);
- void zswap_folio_swapin(struct folio *folio);
- bool zswap_is_enabled(void);
-+bool zswap_folio_skips_device(const struct folio *folio);
- bool zswap_never_enabled(void);
- bool zswap_is_present(swp_entry_t entry, unsigned int nr);
- #else
-@@ -69,6 +70,11 @@ static inline bool zswap_is_enabled(void)
- 	return false;
- }
- 
-+static inline bool zswap_folio_skips_device(const struct folio *folio)
-+{
-+	return false;
-+}
-+
- static inline bool zswap_never_enabled(void)
- {
- 	return true;
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index b75a61ddeded58..5891ec6d242b9e 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -6462,6 +6462,25 @@ bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
- 	return true;
- }
- 
-+/**
-+ * mem_cgroup_zswap_max_is_zero - check whether memory.zswap.max disables zswap
-+ * @memcg: memcg to check, or NULL
-+ *
-+ * Unlike obj_cgroup_may_zswap(), this ignores current usage.
-+ *
-+ * Context: RCU or a reference must keep @memcg alive.
-+ * Return: true if memory.zswap.max is 0 for @memcg or one of its ancestors.
-+ */
-+bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg)
-+{
-+	for (; memcg && !mem_cgroup_is_root(memcg);
-+	     memcg = parent_mem_cgroup(memcg))
-+		if (!READ_ONCE(memcg->zswap_max))
-+			return true;
-+
-+	return false;
-+}
-+
- static u64 zswap_current_read(struct cgroup_subsys_state *css,
- 			      struct cftype *cft)
- {
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index d59fa82208620a..dc0a60c7894686 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -1025,12 +1025,20 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
- /*
-  * Prefer a new cluster over a nonfull one if the device needs discard, to
-  * spread out the writes, or if it is not synchronous, to keep the slots
-- * of a swapout batch contiguous so that its writes can be merged.
-+ * of a swapout batch contiguous so that its writes can be merged. Folios
-+ * that zswap keeps off the device don't need that, so fill nonfull
-+ * clusters first for them to keep the swap metadata compact.
-  */
--static bool swap_prefer_free_cluster(struct swap_info_struct *si)
-+static bool swap_prefer_free_cluster(struct swap_info_struct *si,
-+				     struct folio *folio)
- {
--	return (si->flags & SWP_PAGE_DISCARD) ||
--	       !(si->flags & SWP_SYNCHRONOUS_IO);
-+	if (si->flags & SWP_PAGE_DISCARD)
-+		return true;
-+	if (si->flags & SWP_SYNCHRONOUS_IO)
-+		return false;
-+	if (folio && zswap_folio_skips_device(folio))
-+		return false;
-+	return true;
- }
- 
- /* Try use a new cluster for current CPU and allocate from it. */
-@@ -1174,6 +1182,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
- 	struct swap_cluster_info *ci;
- 	unsigned int order = likely(folio) ? folio_order(folio) : 0;
- 	unsigned int offset = SWAP_ENTRY_INVALID, found = SWAP_ENTRY_INVALID;
-+	bool prefer_free;
- 
- 	/*
- 	 * Swapfile is not block device so unable
-@@ -1203,7 +1212,8 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
- 	}
- 
- new_cluster:
--	if (swap_prefer_free_cluster(si)) {
-+	prefer_free = swap_prefer_free_cluster(si, folio);
-+	if (prefer_free) {
- 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
- 		if (found)
- 			goto done;
-@@ -1215,7 +1225,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
- 			goto done;
- 	}
- 
--	if (!swap_prefer_free_cluster(si)) {
-+	if (!prefer_free) {
- 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
- 		if (found)
- 			goto done;
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 6a66b898ab4706..70a0504203f439 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -129,6 +129,34 @@ bool zswap_is_enabled(void)
- 	return zswap_enabled;
- }
- 
-+/**
-+ * zswap_folio_skips_device - check whether a folio will stay off the device
-+ * @folio: folio about to be swapped out
-+ *
-+ * This is a hint: zswap_store() can still reject the folio for other reasons.
-+ *
-+ * Context: @folio must be locked. Does not sleep.
-+ * Return: true if zswap is enabled and either writeback is disabled for the
-+ * folio's cgroup, or the zswap pool isn't full and memory.zswap.max isn't 0
-+ * for the cgroup or an ancestor.
-+ */
-+bool zswap_folio_skips_device(const struct folio *folio)
-+{
-+	struct mem_cgroup *memcg;
-+	bool ret;
-+
-+	if (!zswap_enabled)
-+		return false;
-+
-+	rcu_read_lock();
-+	memcg = folio_memcg(folio);
-+	ret = (!READ_ONCE(zswap_pool_reached_full) &&
-+	       !mem_cgroup_zswap_max_is_zero(memcg)) ||
-+	      !mem_cgroup_zswap_writeback_enabled(memcg);
-+	rcu_read_unlock();
-+	return ret;
-+}
-+
- bool zswap_never_enabled(void)
- {
- 	return !static_branch_maybe(CONFIG_ZSWAP_DEFAULT_ON, &zswap_ever_enabled);
--- 
-2.53.1-Meta
-
+thanks,
+-- Shuah
