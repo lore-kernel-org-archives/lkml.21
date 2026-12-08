@@ -1,74 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768486;
-	b=zW74jo/Nuz0cpfhv+mK7YB7wT9OXlKpnUdo4rzeJHS2C64W8jbfgtdjDBvb0J2XJOTGA
-	 0ideMs09c89HFrLqUWMF9m1vLLF+auxmUfpDHwOsNc8EHscWh9YgCXJ0BoNoOe6wodws7
-	 9WDMb8CJcvfOZSE4yk24QUA02+NMdxgQVg5TcGisOm5ezNGk/GjohZY65BX1I3iiuQunc
-	 xkcZ0tkC+hbo1ugB5XvvcwwVNG8kcYQoYps7qR3CHOGfIpbk78NadGnv4E6PDdIwYdRDQ
-	 IUTb2NMBk1IFQJNtYyqB0ESsAV244iUFxh5m2WESspPF/oKevoE3Sxnsbj1S4264+Cg==
+	t=1796768495;
+	b=OhnIwdqQ01jpaK1fIKGqbdM1W3KH9dPqF5G/44ZaW7SxUIuRBKYoMYBIRDhNHr9r2z0P
+	 3MzPNxwLeekye30jW9W0B3tk/LR9wANc2JQPKZk9GeZu+a1iXTspwHBjR6C2Hd5mCIVlZ
+	 4RvzI4Hs1Y15l3kGS7QP3yaOUtv6uTjBZaZFWjYmqThgx60UMFnunrsgB2ob7iYkc0DV/
+	 eNmadP6JmSJTydNtb0Q4zVTpCc5LNR+jMz0unAilp4XH1RioDCP0aIBXErARZA/AIWHow
+	 UXcbVVtGOYrg2gxkk6pCQ54dws10lrRB1tKWupGRIPgSz3QcYJMf5wWbmdxJ7lQiTjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768486;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=efkQeEnxg4VQbTB8bVufARbUWUHvFT0T2JhIQFRTOXQ=;
-	b=yfTyzNLbeLVqKK+95NgdPlCyvlOEkPK6YoGrwsrbq7FgXP+NDHAFUaug0OUhlPi0ltSD
-	 3MQjEcIntMCuKZVbSnni1LuPbwu3cNkwhS2EG33wGJ4TUOqi+BbNiHuClAntgIEMQs4lX
-	 l103N3yFMByxABfUqMY5l28VqXCcHwXkrjeC+HpNlhVcX5n1GImk/kXFqKomrKG2ZL2Gg
-	 W6O5pDl3MyrdSp3MMoUPk53V5SdzCttsNslFe9X8LL+klgKbi7j3V0/LvVMH/jr5yU//1
-	 ZtjK20cdrilc+OI13VT5VSFrIu4Xv9v3P0MRg/OAcuZret222g6birtN4TaEngyw99g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768495;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JlaqZ30Y8g4RwuMYlAwBjJQCUPpXrMYXj1n2SEuQNQ8=;
+	b=o8Bny90zm2IkJViBPkDXTqVTfXQq4wBzSs5Ei7aObMesu1F3cb2UCE04v7zxl7ii8H9B
+	 xyANOTFYYJsv/l1aW5BJjWv6eV8YUviJHF87Cszb2UmGUGgFiVlRZdtDAqAIZEWbsEJx5
+	 lKxi9gCbmyGv6C0UXCrXWxOvuh5SUJfP7kCUfZYEtM1wfnrVb1h4mGvRR5mcdnuRN/RrB
+	 K/WeBis9OhU91QAR0awrt2wNh+y5jaafk5tb9WxC8SrITTtJwIpHc8YJuCeRwyYqwhba6
+	 9ih3cYfqMlz/ajAXmALum+rplS7Ldj+8JrGPAk7p1aUxy/R77A5A7E5zKIilGiDyM/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcMuwDCj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1X55AOZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF27606A31D;
-	Tue,  8 Dec 2026 22:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA16606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:21:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcMuwDCj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E951F0092B;
-	Tue,  8 Dec 2026 22:21:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1X55AOZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87201F00A07;
+	Tue,  8 Dec 2026 22:21:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768486;
-	bh=efkQeEnxg4VQbTB8bVufARbUWUHvFT0T2JhIQFRTOXQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NcMuwDCjdprsKmrTReuN8zI16CRN0gTkfoSFodhXgA1ZjHJoZXgmxHIW7trwKAZze
-	 dXTW7JTcd9xDrctB7C0bVQxVhVuu9mukh+e5cnjSuQjSpdNZ+63iM0C80D7m/Fb72k
-	 f9AiaZ50/NeU1RxhZZAsl2DhV6VVwsb4WGAywHJGzz6xRqMKcwFGOWgOUZ4cT1xkGB
-	 OEzyRKm20X3OiHWZp9IZM4G70J5bcBkXpQqkn03Fcx6jkjNgsIVslGKB/gMSMTc9L+
-	 lGxqDcnNJSVlSJG/ru9ZB39ewmLAwkpmjyLE9rmePY6wQDGfGjjek1w5Em11Qo0Y7L
-	 oVCvkW5VGwgUQ==
-Date: Tue, 8 Dec 2026 23:21:18 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
-	Hans Zhang <18255117159@163.com>, Keith Busch <kbusch@kernel.org>,
-	mx2pg@pm.me, Lukas Wunner <lukas@wunner.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Mahesh Vaidya <mahesh.vaidya@altera.com>,
-	Ricardo Pardini <ricardo@pardini.net>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Rob Herring <robh@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Myron Stowe <myron.stowe@redhat.com>, Jon Mason <jdmason@kudzu.us>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 2/3] PCI: Configure Root Port MPS after scanning its
- hierarchy
-Message-ID: <axiC3mGLlW1q0Toh@ryzen>
-References: <20261020122854.1500883-7-cassel@kernel.org>
- <20261208212255.GA1593242@bhelgaas>
+	s=k20260515; t=1796768495;
+	bh=JlaqZ30Y8g4RwuMYlAwBjJQCUPpXrMYXj1n2SEuQNQ8=;
+	h=From:To:Cc:Subject:Date;
+	b=j1X55AOZLjZaavdoV74QJlpDGQFkz4KVdcxJdw4s1hs+NAcYt+hGKl0MnawhRTQPr
+	 rxs/4anM4RCmMLm8UplriOmNfOWezf2UUWhyuWcYkBU5lvBWhzm5+TFfGFmQDs0Fq7
+	 ZkdiMCz+zgAmc8YuJzooJAy1B/VrXbBuS+oIzlNanFfFIZBqdH27OSTLyNOkp5BUwy
+	 +BrIR2kdq2lQ7JYKd2ikZ1GAzUPVWBIfhr2/YkYUXzY7uTiFJBntVewxK3eaFi6ON1
+	 Qj49DhL0RchMrovZe6zLFMM65X9lrFi/QG7SXaXJholjePGDc4y9r2DXNOHxsf0vhw
+	 rkdTcfbToFpLg==
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 3EF8C198004A;
+	Tue,  8 Dec 2026 17:21:31 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 17:21:32 -0500
+X-ME-Sender: <xms:6oIYa5z8vwtJqh2n5qVtuz_ufjD7vTa17Y0sZXyBZSH_U2WeXOUApg>
+    <xme:6oIYa1EhtGJQkNXTtc90ut8AGJH7gdMWSLIl1iNHksYbDQG2wWcdWKisfoSs_O1kr
+    12TOUXZKLb80FsbVVEjuWayQM7UgZAZVud2VYsCg4nYSRImPalQBLs>
+X-ME-Received: <xmr:6oIYa-sunpnA_o3KO9mFNh7Yeai_RICLYdgkR7yHoVH-4CH-987AsY4uCgo>
+X-ME-Proxy-Cause: dmFkZTF5iNIAzOw8NsU6UZ6mLVXEU97g7+RKunyrbRvmj6gv1+qNzpC5rQoKyPImPAL45E
+    /qt2O/kPjcs+WcwGHHHK62/j7dreYwbJQPAXyDYFJi3voZAaFEPZzRf/+e3F0ZwNIdVzBn
+    Q4L+cgWPfhZjGZgB0fxbbxJn0dW4Y27fxvdKznjsHsreoarRY6fuTrBZvCl9NdOcxchebB
+    h2vprrFH6pfK9Mf6MZIVG93wUuNXJmML1pHt4r+iqzutDadKVSBJT9xaSQnWnBlvK4d/f7
+    xA7eyqEkmxbBJHQJmf5rV7+MxTlmFHTBl+HMwZ0t2cSPpXDED4H2KMB0Y/gSuCyFWHJKjj
+    JvpIOxx5JGFhBE4MAwkJefAIZ5DZtEt7QCsxbvxBLq7vczD04YgRTjXCCcLqSi/BZqbZXB
+    AlPbyMcI6KJNn03D6N2Law82KZuqTejkoxhGP+piOApz/eGt6jxsAutf48epQjSpSH7Md4
+    017CGuFhFnqRfASe4DVp/I2M4WiXfr8JzIesiZt0lXuyKSVrsaqrxHwqsU1kmfaDpDLinG
+    2NKnYkiCbn9tla7KoDmGqblrKJbHATas3Jz8tOvFUZNPxI3aGsO6WsGO0VkaGAQI5zKl4s
+    tCoQN/0uLi/ZGF4V6q+syCao+SBQVqpFlRyu6Xlfo+ctlX+xfaAZFeNKPRMw
+X-ME-Proxy: <xmx:6oIYa1BZ08MZeWJKY6IfWqM53SedGKkKtGHEalqRsi4zXo0bnY9DcA>
+    <xmx:6oIYa5B9hT-8INsFDccwXpwVhfIDj0Ws09o5dDsjg0MSmAKJhX311w>
+    <xmx:6oIYa_qnZMbLygb2xn7klI4_wwPjakAwW35EFUlUoIRftOaLerXnag>
+    <xmx:6oIYa0Ev11d6sLYpRPZuXEF6u2vZPL0F5vedT3GZNwepBLtxKGakXg>
+    <xmx:6oIYazsDavsP-IhfvwtGWgJiloSAWMctxmF3eCrYggkdwCYsi34cBaUx>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 17:21:30 -0500 (EST)
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Zi Yan <ziy@nvidia.com>
+Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Dev Jain <dev.jain@arm.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com
+Subject: [PATCH] mm: page_alloc: add no_partial_pageblock_steal()
+Date: Tue,  8 Dec 2026 14:21:25 -0800
+Message-ID: <20261208222127.3297234-1-kas@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,51 +93,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208212255.GA1593242@bhelgaas>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 03:22:55PM -0600, Bjorn Helgaas wrote:
-> On Tue, Oct 20, 2026 at 02:28:56PM +0200, Niklas Cassel wrote:
-> > With the default MPS strategy (PCIE_BUS_DEFAULT), pci_configure_mps()
-> > only matches each device's Maximum Payload Size (MPS) to its upstream
-> > bridge.  Root Ports have no upstream bridge, so their MPS stays at
-> > whatever firmware or the hardware default (128 bytes) left there, and the
-> > hierarchy below them inherits that value even if the Root Port and all
-> > devices below it support more.
-> > 
-> > Once the hierarchy below a Root Port has been scanned, and before drivers
-> > are bound, set the Root Port and every device below it to the largest MPS
-> > they all support, even if that is more than firmware programmed.  Do this
-> > from pcie_bus_configure_settings(), which the host bridge, ACPI and
-> > hotplug paths call after scanning, and from pci_rescan_bus() and
-> > pci_rescan_bus_bridge_resize(), which don't.
-> 
-> I can't parse that last sentence.  Which don't what?  Maybe this needs
-> to be split into two sentences, one for
-> pcie_bus_configure_default_mps() and another for
-> pcie_rescan_configure_default_mps()?
+__rmqueue_claim(), compaction_capture(), __compact_finished() and the
+two watermark checks all open-code the same test:
 
-pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
-pcie_bus_configure_settings().
+    (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order
 
+It is one rule: under ALLOC_NOFRAGMENT, a request may not take part of
+another migratetype's pageblock.  Give it a name and document it in one
+place.
 
-If splitting the sentence:
+No functional change.
 
-Once the hierarchy below a Root Port has been scanned, and before drivers
-are bound, set the Root Port and every device below it to the largest MPS
-they all support, even if that is more than firmware programmed.
+Suggested-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+---
+Zi suggested the helper and its name in the review of [1]; Vlastimil
+asked for it as a separate patch.
 
-The host bridge, ACPI and hotplug paths call pcie_bus_configure_settings()
-after scanning, so do this there, in pcie_bus_configure_default_mps().
+[1] https://lore.kernel.org/all/20261207182441.2810512-3-kas@kernel.org/
 
-pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
-pcie_bus_configure_settings(), so make them call
-pcie_rescan_configure_default_mps(), which does the same for every Root
-Port hierarchy a rescan may have added devices to.
+ mm/compaction.c |  3 +--
+ mm/page_alloc.c | 14 +++++++-------
+ mm/page_alloc.h | 12 ++++++++++++
+ 3 files changed, 20 insertions(+), 9 deletions(-)
 
-Tell me if you want me to respin.
+diff --git a/mm/compaction.c b/mm/compaction.c
+index 7312f7515c53..aba9f274d847 100644
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -2366,8 +2366,7 @@ static enum compact_result __compact_finished(struct compact_control *cc)
+ 			return COMPACT_SUCCESS;
+ #endif
+ 		/* An ALLOC_NOFRAGMENT request may only claim a whole block */
+-		if ((cc->alloc_flags & ALLOC_NOFRAGMENT) &&
+-		    order < pageblock_order)
++		if (no_partial_pageblock_steal(cc->alloc_flags, order))
+ 			continue;
+ 
+ 		/*
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index cd2c80343778..0598f66cfc22 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -755,8 +755,8 @@ compaction_capture(struct capture_control *capc, struct page *page,
+ 	 * pageblock_order only its own migratetype, or a whole block to
+ 	 * claim. Do not hand out what they would refuse.
+ 	 */
+-	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
+-	    order < pageblock_order && migratetype != capc->migratetype)
++	if (migratetype != capc->migratetype &&
++	    no_partial_pageblock_steal(capc->alloc_flags, order))
+ 		return false;
+ 
+ 	/*
+@@ -2415,7 +2415,7 @@ __rmqueue_claim(struct zone *zone, int order, int start_migratetype,
+ 	 * i.e. orders < pageblock_order. If there are no local zones free,
+ 	 * the zonelists will be reiterated without ALLOC_NOFRAGMENT.
+ 	 */
+-	if (order < pageblock_order && alloc_flags & ALLOC_NOFRAGMENT)
++	if (no_partial_pageblock_steal(alloc_flags, order))
+ 		min_order = pageblock_order;
+ 
+ 	/*
+@@ -3694,8 +3694,8 @@ bool __zone_watermark_ok_mt(struct zone *z, unsigned int order,
+ 			continue;
+ 
+ 		for (mt = 0; mt < MIGRATE_PCPTYPES; mt++) {
+-			if ((alloc_flags & ALLOC_NOFRAGMENT) &&
+-			    mt != migratetype && o < pageblock_order)
++			if (mt != migratetype &&
++			    no_partial_pageblock_steal(alloc_flags, o))
+ 				continue;
+ 			if (!free_area_empty(area, mt))
+ 				return true;
+@@ -3726,8 +3726,8 @@ bool __zone_watermark_ok(struct zone *z, unsigned int order, unsigned long mark,
+ 			 long free_pages)
+ {
+ 	/* Serving an ALLOC_NOFRAGMENT request needs __zone_watermark_ok_mt() */
+-	VM_WARN_ON_ONCE(order && order < pageblock_order &&
+-			(alloc_flags & ALLOC_NOFRAGMENT));
++	VM_WARN_ON_ONCE(order &&
++			no_partial_pageblock_steal(alloc_flags, order));
+ 	return __zone_watermark_ok_mt(z, order, mark, highest_zoneidx,
+ 				      alloc_flags & ~ALLOC_NOFRAGMENT,
+ 				      free_pages, MIGRATE_MOVABLE);
+diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+index 58386512ea03..3ea75a1225c6 100644
+--- a/mm/page_alloc.h
++++ b/mm/page_alloc.h
+@@ -63,6 +63,18 @@
+ /* Flags that mean GFP_ATOMIC */
+ #define ALLOC_MASK_ATOMIC (ALLOC_NON_BLOCK|ALLOC_MIN_RESERVE)
+ 
++/*
++ * Under ALLOC_NOFRAGMENT, a request may not take part of another
++ * migratetype's pageblock: that would mix types in the block.  It may
++ * take another migratetype's free page only by claiming a whole free
++ * block, i.e. at pageblock_order or above.
++ */
++static inline bool no_partial_pageblock_steal(unsigned int alloc_flags,
++					      unsigned int order)
++{
++	return (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order;
++}
++
+ /*
+  * Structure for holding the mostly immutable allocation parameters passed
+  * between functions involved in allocations, including the alloc_pages*
 
+base-commit: ec6c8a0ab68ef39ba62c8965c25571f34380797a
+-- 
+2.54.0
 
-Kind regards,
-Niklas
