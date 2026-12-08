@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796725671;
-	b=Z1hx5DABjYy/xJ1FnqAD5L0CmB911PLcET9W9Wm+LRrXVGsraJle97KeGhRKxctq6uXO
-	 BLZqcKjkGS2WR1K8r38si9y7gAgv6/3brLbe7Z/ewO3Ouae6tMDZywx3fbWur6D9fyt+e
-	 bqbHxRGlmhQc7+iouuBb1QceDc9nLSFGurXlmxZkHMnf9stikTdP5CfNsXx+zVcb3Y2Kl
-	 YsuxCPIE2mfe5mFSvdb3KU/Zbb+cy5R2Q3pZ/qiC+p+rGUxEHeDbWSIAl/4yesR6lp8At
-	 KVX9gJ8Smevvp1wE5oi/LCJ/eacg/YwRJGsr5qjd2tSOkRuToR944tCpA43hCoGhPeA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725671;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Z/9Gs3cVoJtikz1JGijXT/7GuXVb+eQzvatbVvyI2I4=;
-	b=44qKDuMOZBDr6Ky1b1W4pv69DkJPzXzcID+2Nw6S1oJOYVzluQO2semRWzTHswvWTZAc
-	 NcAFW8q1pNUDiaHVemFa9x5vICKaB3CWTlrg6isds8QKLdXxJo2gg/Yscut4oTqKdqx8m
-	 GzO16qKCC7egmy8z1Q35G7Jz1Re5MW/mZFsPVb85wG+eNmwsijuQzUh/ZKdR0+rfV+htm
-	 xKCLb86qT/ae8tUSzm9Y1Z8KLvQfSeYB8v+5vNN8EsQw7vqvSS1PfJfGDXcHycHzjAJXu
-	 ow+WX+mJ9bntxmc1FtK35+VH7B+J0syHRy9fz5nasGl9j1+SWRxp0LG/wC67eQ7LuFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xdGTbsIg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796725692;
+	b=IZVninE5jALMOpuUduNrPYfaXPWBa/lTYHn+6MhYgCBoO+Ah67iZML4g1Mvs6tvTD396
+	 Z9YNTZ6BQrQz/MylQ1dYAetY9LXpzJ9sq53VVto8mgn4gw3s7DlPp8K0vzAkAXDCLjMt4
+	 X/BfxgmEgFHdzDMslwzkbqMCJlPDouc/g9pR1GJ+ue+rQE18BYUcFKTSQDBG1VYM8OX9V
+	 Ux75L85ogz0WIJglSRmiKMiGGxXi2BZBGcbfcyIscHMAAc8HeeD1SZMjYDUPVL79Hs+D1
+	 DxhLCJp4XN3RkbMRlcIA2Eyg6sQ90ohBE2kSB3ns3CoJYKBioEryCiye1GVEiAg3JUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725692;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=RLUl0fB46JNQR7XnHt3UM0ObyT8xeEX17UabzzwbAJs=;
+	b=BjeLkRN2CCwxMjewzALRMBeKBkPXbd9PgVtjLIHNSd2+W6YQMg00TPBcBtDoaP5M9tbK
+	 iJGLYL0QIY48SgRLEUVynI/Y5zORkKTLH4CUn41W5NKvXJL6yEho+mdwtmKWPUuqRfRRd
+	 Cvok/6k9ea/eTvDUJKd3geYhwhDnld4XH/6CbT4tGeHF0V1C0xRnTuYPgSqEslcxwsCy8
+	 R4IKn7L+okfS+PGlcz9D6QiIov9BiwJdYpjpqaZzVWVwTGWpYfD/VEoNUnPxaGDNAo1Zn
+	 Hgfe+mQuW83VatXg9iEfgdk/hyfaglV9Qwkke0wW7LAhJ9g5n+VmrJwVkVPOcT6wUSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	arc=none smtp.remote-ip=212.77.101.9
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24FB606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:27:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E24FB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xdGTbsIg
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-92106d5371dso8550666d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:27:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796725670; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IPXOTs5ZC1r4S9xpqxNp2f4IyWhV7idgue7wiDgIpLLfTP9kQAv0jsDmYna/sYuGTj
-         1XF/tuX0jfoA1u/7DznTlYNjjwBtZL4zp+3D8SI75MQ5VZxVUsFiywSJYhfk45soDE3q
-         JqF6Irvc3qnq2RarhzISMg6w7ceLZgAFnkCI4gTygCgZZEqdM4rAt8tdFimy07x+6zvm
-         Bh49hYlIHtxg2aZsw9W00bsX7vcMqVpWI+vdopBTw88OIoJxP0SfpB0wjUcI2FSZAzAK
-         KVlM12w6Ir4tRUCWTq8F9BBJ7FleeTUU7jOJZMvyAuNZLRCXXsUvvxA2ild0r07RvqlT
-         1mbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Z/9Gs3cVoJtikz1JGijXT/7GuXVb+eQzvatbVvyI2I4=;
-        fh=dk9E9GkcewJGAc3KW1Rz/06iUT1cyl6pTPMdnkETyzg=;
-        b=b0ugrpR/hjOF3TTOJDOMq/jIQqywvVU0l+C/AHJ1oijiEMbpRhH+ilBfnmzf6Dq3y+
-         x4n1jLUQgTCmZOe+ZoJ7Gm4ecMsEwpGQXBBV2P61+MHZ3AVf2NqEb4Qsyn0d/smxAN65
-         VO928Iv3x2fQKsjqMK9Oq9Eu0shKwrnN7B95YW8xGbyQJkvRFqBNmenPunuzjpS1X6dP
-         o4kLGamTWeh2O2ftQN1TdyrkBWTz53aBReMYkn6MJ3eZ/vjqTn9iV/E3qZ+u2G1eT/Ue
-         dLxJ88BUznKq9cKzFYdDC+2F/Do2I5JEOKTWdcCdemWEIX7a64e7YOw6eNbiZZYy+OeV
-         K5Vg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796725670; x=1797330470; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z/9Gs3cVoJtikz1JGijXT/7GuXVb+eQzvatbVvyI2I4=;
-        b=xdGTbsIgdbtNQ6KhKaaiYozON0ckEij32q/R5yyAhZ7O0jdogJHOpXvVW+bqfPsg10
-         LR4gOsVO2JDD2Fa9X16zPvQ0hDRkNDCRClMXIIB1TtPVpsMUoEi7NEYJb+JZuNQzcId8
-         SvafxLtO1t4ebNwpXP7915khG27JIXYmGxedXAAioUn1dLvvBdBokk2xU1QkgHquX9DL
-         kZw63YLA6LlhJtKD3wX4ajFuPB+mBDupPYFneuQbaJsD/4oZshQrwdyBX4+UIMBiFKUg
-         o6X/VIJwG+kAde2LX32A7NHzl8PSgpAet7JVd1N7Vpa6gCCqFWQ/BxzQuXDjvpRlW1fk
-         +VSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796725670; x=1797330470;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Z/9Gs3cVoJtikz1JGijXT/7GuXVb+eQzvatbVvyI2I4=;
-        b=T6wvfJqQVIWs15LnvaSOykIBohbpXomCV53zAnUsZHuLsseS2we1SUdJxtEHhtqIPN
-         3vUbAF3JYthaK8C/UWzTWHat1Q5zxtVSYqQ593Jhp6AQa4iFn4QqvRV71V3N8oiUc/T2
-         2yE3LFjaZSOxpXvrOufe/vwSoF2+f8L4wRIgJUoLV5+IZHkP2u9EyheVZi4cKROXNSFn
-         wjWDGwU/3mKA63QIDS4ZoOUrtdlY5nPsGRwCs9gfH0CzWLD5JvNtTRtuAwuTjAa1gAkl
-         pGKMhHI/w2eoqN5V+UTZLeeJY9mSzPst/92z8IXZjaZvbMipKAJhwuHIxpw5gw1OYauY
-         /2dw==
-X-Forwarded-Encrypted: i=1; AL+hErEzJWfxbIJiMMS1s+xSn3AyGNgzJdIeD4Qm6UnD14Lvht7RRIOcriZ28+60PMAlo2/SM3qCLWEZLzBOiLA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlJ2/nPh/SWUn49LeBf4q4U6EeK5jCk65LCj8+uc05dmBgWaGb
-	DFK86gWy1ZiLQq3/tu1hw3oe8n76kdtAFxpSJV4oxWfJPAouEk+TIdMkb08xiJ8NGHzm1hv3YjB
-	OH3xEdGdR/XQeZOLcqaG8m4gv9WFk4VA=
-X-Gm-Gg: AZFdTZcZS6x9x+dz+AzUyr61qCWXlJFjWWmy17wOngMUVuC3lX+TwV+dDrmw3SsyynG
-	/LCZ5yYt5jWP3HZcwfEOx+snNBYjcHz1nVN3Ft/4ICMDbx4vTpIKJ7H/CXj81OS56eRdTryuT3v
-	Yg4XHgF4gVS8BGet74WwI1Im2UCjYSKvs/F1hnRTWLvspK6nqQf4t5Ujk1e42rStBHBNTQV03IE
-	xXlEuBXGQUoIjfeozTn4d35VbW/uhIhB5ve3mTz9istT62xUbfRy3CLq5TQc4CktQ9HTBr7PNLi
-	vEXlkWfCEqPCeymSzcEz12H6Bhh8UWOr60pceIgl0xCupCW8heIC9SSNoocd7WJ0bGtYhI5fUvK
-	PfqcH4IUghMIBaqHbCL9AF07k9Ahgb2bBMV8JcSPNlBDXBKpywr5z+MfhlmhAS7TnjSRI1AIyAM
-	qHviaICl2SNCLtdTlybipMzwxKc2CEdDD7M99tYWjtOHAt0OIHXCZ/uuw67nvGCt7OtCDRrS0V6
-	0+Y7otWM0JXqJM66AOvgQQQQ+rCCN8jrL1H/8wyd8gXdvvsQUvcWJ1wEw==
-X-Received: by 2002:a05:6214:300a:b0:921:d9d7:a15c with SMTP id
- 6a1803df08f44-923b47f9173mr31428916d6.11.1796725669871; Tue, 08 Dec 2026
- 02:27:49 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC67606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC67606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+Received: (wp-smtpd smtp.wp.pl 46562 invoked from network); 8 Dec 2026 11:27:52 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796725672; bh=RLUl0fB46JNQR7XnHt3UM0ObyT8xeEX17UabzzwbAJs=;
+          h=From:To:Cc:Subject;
+          b=cDWWz8xAHTDiJk+Rtko7o+3UI+cISk9T69PBjGbC7be13iTaGrV4W56oHxL3tGRPu
+           tj427MAVBLh+NmIez9Xv3XAGSshWDKJe5EkeCbxPt8qYHg2dcnZO6HjPxhg6iEnXbE
+           PzAatc56IWlDXN103jQkLxVlu+7qHvrercmOXMesCORn+H2jzNBPQEz2z8+73gjNrb
+           f3w11LgcsTMznG6/6Ynry6X1TUsUH6wQUGC1dUQQlF63RENXx/WYBFmzpBhESN4COX
+           BU3+1sCKJQh7CRTxXJ46CdScfqxv9tFXH0AE8zpuKhfCkOm9kusILocYSGKqi4Ems4
+           9uEn5oCb3XfUQ==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <david.laight.linux@gmail.com>; 8 Dec 2026 11:27:52 +0100
+Date: Tue, 8 Dec 2026 11:27:52 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <axfbqM9a1IV-qRjg@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+ <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+ <axbZLf14HnDcko0K@wp.pl>
+ <20261207181941.3384cac2@pumpkin>
+ <20261207133246.566a3ae9@gandalf.local.home>
+ <axcMzCDtSkvU_6Oo@wp.pl>
+ <20261207151259.6856a23e@gandalf.local.home>
+ <axcevklltJ7smt4e@wp.pl>
+ <20261207233121.3be2a7f0@pumpkin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,49 +82,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206001844.14858-1-ms1qaz@gmail.com> <20261206001844.14858-3-ms1qaz@gmail.com>
- <sashiko-outbox-252017@kernel.org> <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
- <e6c831b7-f297-4548-bdec-8771a97d173f@suse.com>
-In-Reply-To: <e6c831b7-f297-4548-bdec-8771a97d173f@suse.com>
-From: Mateusz Sikora <ms1qaz@gmail.com>
-Date: Tue, 8 Dec 2026 11:27:39 +0100
-X-Gm-Features: Aa3M54p_fTRb1eoeF3PPoP9T8ovVpobsvr23refwsMSCebpkj66fLVEyiaV8Pdw
-Message-ID: <CAJVRaEXnCNJB5ngR-bPP1bSAOHWKQ=ca-waCTWjU0c46EUjyzg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
-To: Oliver Neukum <oneukum@suse.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org, 
-	Johan Hovold <johan@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207233121.3be2a7f0@pumpkin>
+X-WP-MailID: 31fa0ee5a2eb124ea1c7a3d6100abef2
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [kdNE]                               
 
-On 08.12.26 11:13, Oliver Neukum wrote:
-> If you really want to do this efficiently, use three passes
->
-> 1. usb_block_urb() on everything
-> 2. usb_unlink_urb() on everything
-> 3. usb_kill_urb() on everything
+On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:
+> On Mon, 7 Dec 2026 22:01:50 +0100
+> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> 
+> > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:
+> > > On Mon, 7 Dec 2026 20:45:16 +0100
+> > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > >   
+> > > > > Now, I forgot what's the issues to doing sorttable and removing weak
+> > > > > functions to module code at build time. That would remove the need for this
+> > > > > patch set.    
+> > > > 
+> > > > One possible reason is the build-time overhead. It has to be done for
+> > > > any build module (or some program has to be run to filter modules
+> > > > without weak symbols).  
+> > > 
+> > > That wasn't the reason I had. It needs to do the work at runtime too
+> > > (sorting the tables). The overhead of this is really small for build time.
+> > >   
+> > > > 
+> > > > What I'm proposing is essentially like:
+> > > > 
+> > > > #define __weak		__attribute__((__weak__)) notrace  
+> > > 
+> > > Yeah, but this then does make it impossible to not trace weak functions
+> > > that are not overridden. It may not be a big deal for you, but it removes
+> > > the tracing scope.  
+> > 
+> > Yes, that would make them impossible to trace. But we are talking about
+> > only ~30 functions. All but four of them either return a default value
+> > or have an empty body. It might also be possible to make those four
+> > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
+> > that.
+> 
+> Aren't those the functions that are overridden my a real function (with the
+> same name).
+> The ones that aren't overridden still get called and you might want to
+> trace them..
 
-Thanks. Sashiko asked about the same window on v2 [1], which only
-unlinks and then kills. I couldn't measure a difference with a CH340
-receiving continuously at 921600 baud, but blocking first closes it,
-so v3 will do the three passes.
+Well, yes, my concern is the cost of keeping those few functions
+traceable.
 
-> I would very much welcome if you could centralize this
-> in usbcore so that we can share the code.
+> I'm not sure whether you can use a weak symbol inside a loadable module
+> as a stub for one that may be in the kernel.
+> I'm pretty sure that works for userspace shared libraries.
 
-Sure. As usb-serial and cdc-acm both keep their read urbs in an array,
-I'm thinking of two helpers in urb.c:
+FWICT a weak function defined in a module can only be overridden
+by a strong definition at module build time. So from the .ko file
+we already know whether the weak or strong definition is used.
 
-  void usb_kill_urbs(struct urb **urbs, unsigned int count);
-  void usb_poison_urbs(struct urb **urbs, unsigned int count);
+What is causing the problem, and being root issue here, is that
+the linker leaves the weak function's code and its corresponding
+entry in symtab.
 
-Both would do the three passes. usb_kill_urbs() unblocks the urbs at
-the end, while usb_poison_urbs() leaves them blocked until
-usb_unpoison_urb(), as usb_poison_urb() does. v3 would add them in a
-first patch and use them in usb-serial on close, suspend and
-disconnect. Would you like cdc-acm converted in the same series, or as
-a follow-up?
+Regards
+Stanislaw
 
-[1] https://lore.kernel.org/all/20261207194052.24897-3-ms1qaz@gmail.com/T/#u
-
-Mateusz
+> David 
+> 
+> 
+> > 
+> > > There's already work to remove notrace from inline, we  
+> > 
+> > FWICT there are tens of thousands of inline functions, so that is
+> > indeed a big deal. But weak functions in modules, IMHO, are not.
+> > 
+> > > don't need to add it to something else if there's a better method.  
+> > 
+> > I hope that method will be simple and fast (no code is the simplest
+> > and fastest code ;-)
+> > 
+> > Regards
+> > Stanislaw
+> > 
+> > > > [But have to deal with possibility that __weak can be used on data,
+> > > > so introduce __weak_func define and use it for module weaks functions]
+> > > > 
+> > > > This should eliminate the need for handling of weak functions in 
+> > > > modules, both at build time and at module load time.  
+> > > 
+> > > -- Steve  
+> 
