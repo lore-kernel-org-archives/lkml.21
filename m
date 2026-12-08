@@ -1,49 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741907;
-	b=mQOg31Ry58mpDjc/prz5Bog1FdXTBJk4g8PUX5JcS1LCOQH66M/7HDDUTZj9sy1l+iHi
-	 4znpxnmQVhFuToDZXHOqqFVPcxzGiWZPDEQEvMC7MfGFCDqjomIjwt10gYx14aWTn6FoX
-	 3RdDMLsZYuYBfXIsIbw5H6b67SdrrUEdEw4hpY1TQH71DcUmYNIKbbfIZDXlImuDFkMln
-	 pMsScpXzFogJAjyW9pZg+gpXHNF0H+yWJI6ITnfIiXsgVKFafI4jsM5TOQQC1fdPJOVwr
-	 WSoKaH8bUYbtgDJ4AvNQ+XanKmnGyjn13qeWzc0eo8xye4c7WjgtteTtI34oBMh3Gqw==
+	t=1796741953;
+	b=iMMCXN9OiB+vr/uiCPnUr3aw4+Id5IsFPavremCHHnpg7zZkU2HsrkZ36GTdZG4fsxQY
+	 GvPLtUdXx2ynUygBaLjXm4rboojM3EgsNzlgH/BGY0mg0D8FssNpgcXQQf3do2JCbreFn
+	 BMVOE2MICTEh+Es35JegqEZo63tXTli/FUe0OABBLKT0NIxpFeC2kIwiMbUxL76PxIoBB
+	 n91VZSwl9VGAnAytpSityoUKiYb3AQ75QeMVhV3uh2vDrmEs+3M9E79y/jV9I+5quV5ax
+	 3gUgRWZ2+qyGhFi4sZxdVU8tz1bTgHuPVKL2UdtD8NjSq1btN5DKiy8YKUYyF5JFeGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741907;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JTiYHggSgEL+YH3VkqekVDLGJtqBYBekjTCjr/SNxsM=;
-	b=e89zn3Irnz9Dcdi8cUI2YpTuwf6wMMQ2GGMzC+lrYrRUlOZGUrdGuO4ATYTSijGyG3zz
-	 ue2C2Kbs8rmxavXD8lo1+0WCl5B/GKBUAgXqNktfiKUXgvVIGhYUeoGmvmrNy2FqlD8Ym
-	 rQMv2cd73mCQswpMzd+L3oFPdHAiw6ENwNvSbftGiFuB81iNhGZmxqX8liSBQcPeqspgp
-	 XFowvkFFHzg0sETkfnLj2fH+PGkO6zkNR6WHgkBtT5YgnanZpAl6H59q+nJFs4CqlGs2T
-	 G9EUBM+jtgCL+FZYa7sS10Ou6fhLK3+fvTRXWlnBB+ego8PB5AE0QmtLyK/kAZfRfWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741953;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vEeIuG/OP9MY6HlGaa0gjwi0RTcPQT67RjgihrlvWjM=;
+	b=MRK4to0wZGloCRI5H9AUMS/E5T+3Ri1L1TrG3WJMvmdLBBzcaGcuGO1YCGHepcKAsOE/
+	 NTiOEY+Ln8p6ATrKrS/ffWObnpfHM7aMvw6faUaqJnxrBMdbr6KdJOC1arcSoYjifq0NN
+	 aLrWrMVXi5tIez5XpRg2zo0EuE6DbMSohvGaBHLIjAgy8oaRKv0hJ6t78U29/ptO3S33M
+	 n99B66Nv4FY8RaVl48OvG5lMuclrOjVlbLnI/KNYNNQfRjJnHnSe33P2ceAztQMZyuotm
+	 /0vwLFrxWsKCPy0FQyx4Cxi7fkDhH1tUYVkeIl4UQFVmYCGYW+BBOfSBosTmCpfuy2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUsJAZLV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDmZjWKX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9202C606A336;
-	Tue,  8 Dec 2026 14:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C237606A32D;
+	Tue,  8 Dec 2026 14:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUsJAZLV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029C21F0092B;
-	Tue,  8 Dec 2026 14:58:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDmZjWKX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADBDC1F00A04;
+	Tue,  8 Dec 2026 14:59:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741907;
-	bh=JTiYHggSgEL+YH3VkqekVDLGJtqBYBekjTCjr/SNxsM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LUsJAZLV7CbWydJOpEiYtrVSfc+xVlmk2NVCpdd1EooIDTqlpAM6WfNs7ANuQW4Fx
-	 9060ID7C5qoDZEEckM9eezPFdd7wr3vjvHIkk69v8+Z+XxjJ9lR6FSIvRiV/u+DDku
-	 ASJpW14YTUnE73+k0fPpyLRYNyQKikjrUO8S79MrisxC9DRmr6Y7j2uDcWpyqjBmTe
-	 Cz2BRAjNj892xVML1mWsrTMprCbmNlvuYkOYuZBqwu1UcXGRXiaBiGAWjBskRofoHp
-	 655q/CPZWYQhoxWkCjZwgg5deqCBS7Licea8FWXmCIQ4JrMDWCkCHljCvWw8cJ8Y5E
-	 8UNb/oaPc4eyQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:25 +0100
-Subject: [PATCH v3 33/33] mm/hugetlb: resolve protnone faults without a
- uffd bit
+	s=k20260515; t=1796741952;
+	bh=vEeIuG/OP9MY6HlGaa0gjwi0RTcPQT67RjgihrlvWjM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=MDmZjWKXkzvy2f2PA/klNyze2T/s1urFpcc9bs+KZBtuMniZMp4a7ejOCAotuhWx1
+	 k9ysnfHTXME+/a2POPNaUXO/NFOSNJRJLsS1wGu8ngy+d79RRj6qA7nUTxQAs7YBLu
+	 wglVsqYRbRbYjwhQ0BO/IoS/ItGYfpdJUSNrq+TN2/un873VtUriJ9nBIUN+TvfTlT
+	 m8EhoUPHA6Qm3SkiXxWKDFL3tOUtLJL0VE5ZWhyHexrRsSoAGBTyB2gcFBfz6xjo9d
+	 fzEcdo8FHgNGBMqx43+/OFPtAgGI5+wKXJyYWFAOUNgbDHduyr7aIeakTKENJYeQPZ
+	 GX3k8i70XA7vg==
+Message-ID: <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
+Date: Tue, 8 Dec 2026 15:59:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,138 +51,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-33-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3147; i=david@kernel.org;
- h=from:subject:message-id; bh=VG/N2rhVR81z4BKnqw1UuJxH062vrKfAihLGEsIkoco=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJKW+3Rc6cq0i4cR5m/edL1qvCj1Wa8lvWXNzqYJD+
- 0fWYq17HaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAExEn4GRYfMblwkxLL/vH5gz
- 81aTwTMrN6uaHq8A7uRVzm1++2cIWTD8Zpt4ec087Sf39u8LnJIe37XjUUx4UMg2ptSogw2qE8T
- mcgEA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
+ QMan and BMan
+To: Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Anthony Pighin <anthony.pighin@nokia.com>,
+ Madalin Bucur <madalin.bucur@nxp.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>,
+ Camelia Alexandra Groza <camelia.groza@nxp.com>,
+ "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ lkml <linux-kernel@vger.kernel.org>
+References: <20261203160158.766599-1-anthony.pighin@nokia.com>
+ <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
+ <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+ <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
+ <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+Hi Vladimir,
 
-hugetlb_fault() only restores the protection of protnone entries that
-have the uffd bit set, assuming that accessible VMAs cannot have other
-protnone entries. If such an entry existed nevertheless, any access to
-it would result in an endless fault loop.
+Le 08/12/2026 à 14:41, Vladimir Oltean a écrit :
+> On Thu, Dec 03, 2026 at 08:14:07PM +0100, Christophe Leroy (CS GROUP) wrote:
+>>>>> +/*
+>>>>> + * QMan and BMan access their private memory without snooping the CPU
+>>>>> + * caches, so no line of it may be held in a cache once the hardware is
+>>>>> + * given the region.
+>>>>> + */
+>>>>> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
+>>>>> +{
+>>>>> +#if defined(CONFIG_PPC)
+>>>>> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
+>>>>> +#elif defined(CONFIG_ARM64)
+>>>>> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
+>>>
+>>> Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
+>>> is what we need, not necessarily invalidate (there are no subsequent reads).
+>>>
+>>> Note that we already have this distinction in the existing dpaa_flush()
+>>> and dpaa_invalidate() macros. These are only implemented for PPC, however.
+>>> I am not requesting you to reuse these macros on arm64, because that
+>>> would create a larger change than the minimal fix for the issue.
+>>> But once cache maintenance operations are also implemented on arm64,
+>>> dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
+>>> dpaa_invalidate(). And while on PPC they map to the same primitives
+>>> (hence the latter being mapped to the former), on arm64 they don't.
+>>
+>> On powerpc, shouldn't dpaa_invalidate() call invalidate_dcache_range()
+>> instead ?
+>>
+>> Christophe
+>>
+> 
+> Good question. You've made me open some PowerPC manuals and look this up :-/
+> 
+> On PPC we have:
+> 
+> Instruction  Function                   write dirty line to mem?                              invalidate line from cache?    supervisor privileged?
+> dcbf         flush_dcache_range()       y                                                     y                              n
+> dcbi         invalidate_dcache_range()  only if Memory Coherence Required (WIMGE = 0bx01xx)   y                              y
+> dcbst        clean_dcache_range()       y                                                     implementation-defined         n
+> 
+> On e500v2, e500mc, e5500 and e6500, dcbst is implemented identically to dcbf.
+> 
+> On arm64 (A53, A72), we have:
+> 
+> instruction    function                   write dirty line to mem?             invalidate line from cache?    supervisor privileged?
+> dc ivac        dcache_inval_poc()         just surrounding areas of range      y                              y (EL1)
+> dc cvac        dcache_clean_poc()         y                                    n                              n if SCTLR_EL1.UCI=1
+> dc civac       dcache_clean_inval_poc()   y                                    y                              n if SCTLR_EL1.UCI=1
+> 
+> The dpaa_invalidate() and dpaa_flush() helpers are there to help us
+> annotate what kind of data cache maintenance operation is conceptually
+> required (without a clear 1:1 mapping to assembly). In particular, we
+> perform dpaa_invalidate() on those structures where HW is a producer
+> and SW is a consumer, and dpaa_flush() where SW is a producer and HW a
+> consumer:
+> 
+>                   CPU core
+>              read  ^    | write
+>                    |    v
+>                    Cache
+>   dpaa_invalidate()^    | dpaa_flush()
+>                    |    v
+>          QMan/BMan software portal
+> 
+> Note that the lines dpaa_invalidate() touches should by construction
+> never be dirty.
+> 
+> In practice, on ppc, flush_dcache_range() maps to dcbf which already
+> both flushes and invalidates, so it achieves both dpaa_invalidate() and
+> dpaa_flush() behaviours simultaneously. So there's no correctness issue.
 
-We are not aware of a way to trigger this: paths that drop the uffd bit
-(fork(), mremap(), unregistering) restore the protection, and
-remove_migration_pte() only drops the uffd bit for writable migration
-entries, which cannot be created from protnone entries.
 
-Let's be defensive and make any protnone entry in an accessible VMA
-accessible again, unless it is an RWP fault that has to be reported to
-user space, like do_numa_page() does for small folios.
+Thanks for the explanation.
 
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust comments and description ]
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+By the way, looking at all the discussion around this patch I understand 
+that it shall not be applied as is to soc/fsl tree, right ?
+
+Summary I get from b4 adds a Signed-off-by yourself which I think is 
+unrelated, and I also noted you rejected the Tested-by: from Anthony, 
+which is also weird.
+
+$ b4 shazam -l 20261203160158.766599-1-anthony.pighin@nokia.com
+Grabbing thread from 
+lore.kernel.org/all/20261203160158.766599-1-anthony.pighin@nokia.com/t.mbox.gz
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 15 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
 ---
- mm/hugetlb.c | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
-
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 55f72f852fbf1..89474df227a40 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6380,32 +6380,33 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
- 	}
- 
- 	/*
--	 * Protnone hugetlb PTEs with the uffd bit are used by
--	 * userfaultfd RWP for access tracking. Plain PROT_NONE (without the
--	 * marker) is not an RWP fault and is not expected on hugetlb (no
--	 * NUMA hinting), so let normal hugetlb fault handling proceed.
-+	 * Protnone hugetlb PTEs with the uffd bit are used by userfaultfd RWP
-+	 * for access tracking. Without the bit there is nothing to report, so
-+	 * just make the PTE accessible.
- 	 */
--	if (pte_protnone(vmf.orig_pte) && vma_is_accessible(vma) &&
--	    huge_pte_uffd(vmf.orig_pte)) {
-+	if (pte_protnone(vmf.orig_pte) && vma_is_accessible(vma)) {
- 		spinlock_t *ptl;
- 		pte_t pte;
- 
- 		/* Sync: drop hugetlb locks before blocking in handle_userfault() */
--		if (userfaultfd_rwp(vma) && !userfaultfd_rwp_async(vma))
-+		if (huge_pte_uffd(vmf.orig_pte) && userfaultfd_rwp(vma) &&
-+		    !userfaultfd_rwp_async(vma))
- 			return hugetlb_handle_userfault(&vmf, mapping, VM_UFFD_RWP);
- 
- 		ptl = huge_pte_lock(h, mm, vmf.pte);
- 		pte = huge_ptep_get(mm, vmf.address, vmf.pte);
--		/*
--		 * TODO: fix all cases where uffd PTE bits remain in VMAs that
--		 * are no longer registered with uffd.
--		 */
--		if (pte_protnone(pte) && huge_pte_uffd(pte)) {
-+		if (pte_same(pte, vmf.orig_pte)) {
- 			unsigned int shift = huge_page_shift(h);
- 
- 			pte = huge_pte_modify(pte, vma->vm_page_prot);
- 			pte = arch_make_huge_pte(pte, shift, vma->vm_flags);
--			/* huge_pte_modify() preserves _PAGE_UFFD; drop it on resolution */
-+			/*
-+			 * huge_pte_modify() preserves _PAGE_UFFD; drop it on
-+			 * resolution.
-+			 *
-+			 * TODO: fix all cases where uffd PTE bits remain in VMAs
-+			 * that are no longer registered with uffd.
-+			 */
- 			pte = huge_pte_clear_uffd(pte);
- 			pte = pte_mkyoung(pte);
- 			/*
-
--- 
-2.56.1
+   ✓ [PATCH] soc: fsl: qbman: flush the private memory before enabling 
+QMan and BMan
+     + Tested-by: Anthony Pighin <anthony.pighin@nokia.com> (✓ 
+DKIM/nokia.com)
+     + Fixes: 1f9c0a77278b ("soc/fsl: Introduce DPAA 1.x BMan device 
+driver") (✓ DKIM/nxp.com)
+     + Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com> (✓ 
+DKIM/nxp.com)
+     + Link: 
+https://lore.kernel.org/r/20261203160158.766599-1-anthony.pighin@nokia.com
+   ---
+   ✓ Signed: DKIM/nokia.com
+---
+Total patches: 1
+---
+  Base: base-commit 0df89587a56e0f0392a9d5380334fb87ec4f2690 not known, 
+ignoring
+Application de  soc: fsl: qbman: flush the private memory before 
+enabling QMan and BMan
 
