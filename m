@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729190;
-	b=GUcr3t/UeU42dlnlMNDiAyz4nxmLeM1GHYAV1Bo2ZQ9yl6TicSgvhnu1pYIO3tCULAv0
-	 NwYcxi2sDCg5envFCtpPstKbiCspaHiBFfObLuGgQQkZSuBWLowsncdc0p9fmj/TIgU0j
-	 UCjjpNK+4Rr0z7CXtm6n92XKe8P963aX/SArNTGl5mA2mde2M/l6bIu6unbJYIOZOI3fU
-	 gQ9JA9eB0QN2f60i87/SKigEE5/G52wLlPiBA5eQMA+QvkMi44YuEPoelKkr1eIW4XKxo
-	 k9toOksu/Ygc6l3vxayNGJNw26C94apBchYvQCSch+knmuCI9rWw1yY9aSeE65Pcjrw==
+	t=1796729221;
+	b=k8XgCkRcwzD/HBpE5TppmyAxjV0LSiOEXiS+fnS0TLh9ioMNSni94bWyDG+DZwCNrnYQ
+	 wEGSXWIkJna/cfeq1yOweSaEq4UvOGhNY78un4evN3MqmySMMmOKuMpDRsl6k97Oac/0s
+	 Bm2/rBb7Y4kLtEVLpafVC3W01/BYOiRCSsmpc02zxN7HKriGhvV82/Q6YTnAnY9bzYib0
+	 Vutj+ajUkYtcSgXwBfEkCgZJc1rs9obLul6NAj1mPrEvxdztrDRzY/0w4w1OHOZxNzOwd
+	 Pu1bXQnJBvZPxnJcyB0mARqP7gMln1F/vU/vNNWfoIct344tnOR1vsnCGkuwf5cAxvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729190;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=khbIaCwGDMDYOetLDUF7PSTSYAqSfd7ZRYDBo5PFyy8=;
-	b=QcQgqm6TxdpuDFgQCBcYWcK2wt7CksF/K+SMK8ZT4Q7Li967MjDcxw2TtzTRVsl5WTw/
-	 yY8RnM1rPugG3b/0wHIEQcCqirfKlH/Lhmqte/BTn7MRtVM7vcWSG4fswrM/oV2mcM43M
-	 7YWAdPZFoZuiolrk+TjcuqOzsB9/AdomPJT9pxl277i4Lfy1zmEpcM/LzkXx9CY+FDS1G
-	 c/ueUmCFdOUiH2hprk4+dGZ21apRdlLjyt3LCc4HDbTa+4Eun3j+982sx8ie3TGmF0W/N
-	 t6rCMvcrsrkuFfIQd3pYM5nmdRjapdSI1ih+T5nj+1cCijd9/iHNIpWZSCLtc9MLrEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729221;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=eMS+dCpASmg+izQR4yPHfyy403mRNhkArQwV4TfKNus=;
+	b=BYxJAZKN3/MJcG6cnG3tDCSAfrRFrxK8CAAF3BpB/3+/2GS2K8VxlRe+ECuYEXEQEG16
+	 EtW2jgVWnuPYKjExUoTnizp1pWmyyh9Hi3RcaO/sN80uUKMK49c90zBf3qWj9H6vfTMgo
+	 t+zPshqT6BMyERroVRHOm7MJZ98d114D3PKtwpAnJYp2wsDJjQayYBO6+eoAZKrPGiKlI
+	 8Hm8fwT7SseUNcDi9sa496CJqx5zJ881PPE3SdH90wUK914ecehZsWZ9TDxsYz8ZKw7zF
+	 4KoFcJY4WFRnIXlRUD4jnhFcg5zpjOS/5rYngbQoQvSQirM/hi+OdZnZk4YqWHZxYYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CONBvew2;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8DonMkG6;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=GYCC4bUg;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9E2606A31D;
-	Tue,  8 Dec 2026 11:26:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA9E2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8800606A31D;
+	Tue,  8 Dec 2026 11:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8800606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CONBvew2;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8DonMkG6
-Date: Tue, 8 Dec 2026 12:26:26 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796729188;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=khbIaCwGDMDYOetLDUF7PSTSYAqSfd7ZRYDBo5PFyy8=;
-	b=CONBvew2YGtnfC+LBj/4T4ENMy4oaPLWgb2g+HyPtsYmsomGVbiKZCed9ImWd+fQHbxmv+
-	xHLB7sSge8AedspKvM749pe5q9vsKbQpKmgAvowCZKuirBznWKoT1PkgA6XvDjfJmSNA66
-	y4VVyLd+gAcFCMkOxlIqeXf16e6uE8IV8xN5Wa/A3V9GmACFhwk5BzaREIf8SIe4AGipdE
-	XVLfoiqWeFQbfg3/urbqzwdqP1K3+8d5rd5wx3LthP5KZIsuhdZdwtrL7z+8MKY3LZ6aBk
-	Qox4BPtH3QZ5GIomavTUWih4Sn0SEFpUKGwz5AY7PX88H72IYbsMqUkDRyR4+w==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796729188;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=khbIaCwGDMDYOetLDUF7PSTSYAqSfd7ZRYDBo5PFyy8=;
-	b=8DonMkG6LgZ1IgjgfuUYO5hqWuTz8M0JsmARb2ZqZP0mDtePTdpusoh9bf66N8sZNMiwiY
-	nCSg1wNQkNqy+oDw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: ShanShanZhang <shanshanzhang711@gmail.com>, mfd@lists.linux.dev,
-	linux-rt-devel@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Abhijeet Dharmapurikar <quic_adharmap@quicinc.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Jia-Ju Bai <baijiaju1990@gmail.com>, Lee Jones <lee@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: Re: mfd: qcom-pm8xxx: use raw spinlock for SSBI regmap
-Message-ID: <20261208112626.dXrmhoSe@linutronix.de>
-References: <20261207065439.18991-1-shanshanzhang711@gmail.com>
- <a9a99a20-1a30-48fb-870b-308dc87d4183@web.de>
- <20261208090406.214377-1-shanshanzhang711@gmail.com>
- <d7f436eb-6764-4e59-b082-2d38da91cf6f@web.de>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=GYCC4bUg
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=eMS+dCpASmg+izQR4yPHfyy403mRNhkArQwV4TfKNus=; b=GYCC4bUgdgA9pxMzA/KURyC4wF
+	J5XMBA+oLNk6Jhslh/+65+A4Ju60TCU6/OIZ2IhSMvd4I4GZzCAmrSlB1uaH3QDwotPGHreEwXzaw
+	TabQYeuhuyqU3jsva7c/NW8s9Ly4pi84itnQgVzL8DRIXLRnZzmJptHZlpgJbmk/oa0baNLHxwjK7
+	FeicYUoCBE16+bA3pooBF60BwvCOhucxYIDbOLwL8E/VZDEcld0N+xtcjZOq2/HEWwBIZ8XLJjvPT
+	vjWi1iSRAQR0F6x5Mjl0uMjt/mzOUYmIlsn0uPZdFVGokFYPxO4Vy+/3Km4OIN/BNWgXng78sbUhM
+	R1PCOZXQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xatLQ-0000000HK6L-3Ij8;
+	Tue, 08 Dec 2026 11:26:53 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id E575D30120E; Tue, 08 Dec 2026 12:26:50 +0100 (CET)
+Date: Tue, 8 Dec 2026 12:26:50 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org,
+	co+6bf73c6ff8ad908c@bugs.sh
+Subject: Re: [PATCH] perf/core: Snapshot cgroup pmu_ctx set across
+ perf_cgroup_switch()
+Message-ID: <20261208112650.GU2668564@noisy.programming.kicks-ass.net>
+References: <20261208081151.347658-2-bestswngs@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,25 +76,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7f436eb-6764-4e59-b082-2d38da91cf6f@web.de>
+In-Reply-To: <20261208081151.347658-2-bestswngs@gmail.com>
 
-On 2026-12-08 12:05:32 [+0100], Markus Elfring wrote:
-> > I would use it in a separate cleanup patch that converts the whole
-> > file to the guard() API.  This patch is a PREEMPT_RT bug fix and I
-> > want to keep it to the lock-type conversion only, so I have not
-> > applied guard() here.  I'm happy to send a follow-up cleanup if you
-> > think it is worth it.
-> The desire is evolving also for wider applications of scope-based resource management,
-> isn't it?
+On Tue, Dec 08, 2026 at 12:11:52AM -0800, Weiming Shi wrote:
+> perf_cgroup_switch() brackets ctx_sched_out() and ctx_sched_in() with
+> perf_ctx_disable() and perf_ctx_enable() using EVENT_CGROUP, where
+> perf_skip_pmu_ctx() skips any pmu_ctx with !pmu_ctx->nr_cgroups. Inside
+> that bracket, perf_cgroup_event_disable() can drop pmu_ctx->nr_cgroups
+> to 0 via event_sched_out() consuming event->pending_disable or
+> merge_sched_in() disabling an inactive pinned cgroup event. Subsequent
+> EVENT_CGROUP walks then skip that pmu_ctx, leaving scheduled-out
+> non-cgroup per-CPU events inactive and leaking pmu_disable_count. On
+> x86, a later active hardware event never gets hw.idx assigned by
+> x86_pmu_enable(), so x86_pmu_del() accesses hw.idx == -1:
+> 
+>   BUG: KASAN: wild-memory-access in x86_pmu_del (arch/x86/events/core.c:1818)
+>   Write of size 8 at addr 1fff88806c829440 by task cgroup_pmu_test/129
+>   Call Trace:
+>    x86_pmu_del (arch/x86/events/core.c:1818)
+>    event_sched_out (kernel/events/core.c:2503)
+>    group_sched_out (kernel/events/core.c:2536)
+>    __perf_event_disable.part.0 (kernel/events/core.c:2724)
+>    event_function (kernel/events/core.c:320)
+>    remote_function (kernel/events/core.c:96 kernel/events/core.c:76)
+>    ...
+>    event_function_call (kernel/events/core.c:157 kernel/events/core.c:348)
+>    perf_event_for_each_child (kernel/events/core.c:6529)
+>    _perf_ioctl (kernel/events/core.c:6751)
+>    perf_ioctl (kernel/events/core.c:6768)
+>    __x64_sys_ioctl (fs/ioctl.c:52 fs/ioctl.c:598 fs/ioctl.c:584)
+>    do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+>    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> 
+> Mark each disabled pmu_ctx in pmu_ctx->cgrp_switch during
+> perf_ctx_disable(), do not skip it in perf_skip_pmu_ctx(), and clear
+> cgrp_switch in perf_ctx_enable().
+> 
+> Fixes: f06cc667f799 ("perf: Optimize perf_cgroup_switch()")
+> Cc: stable@vger.kernel.org
+> Reported-by: <co+6bf73c6ff8ad908c@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 
-I can't even parse this.
 
-_IF_ the maintainers of the driver/subsystem think it is worth it it
-could be done in this patch since all locks are touched anyway.
+How about something like so? This makes is less about
+perf_cgroup_switch() and more about perf_skip_pmu_ctx() filter
+conditions.
 
-> Regards,
-> Markus
+Note that we have the exact pattern with EVENT_GUEST as well; except of
+course that condition is currently unlikely to change between
+disable/enable.
 
-Sebastian
+---
+
+It is possible for the perf_skip_pmu_ctx() filter conditions to change
+between perf_ctx_{dis,en}able()), causing an imbalance in
+perf_pmu_{dis,en}able() calls.
+
+Therefore mark each disabled pmu_ctx and double check the state on
+enable.
+
+Signed-off-by: Peter Zijlstra <peterz@infradead.org>
+---
+
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index b52348eca6ef..e21abd652350 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -972,6 +972,7 @@ struct perf_event_pmu_context {
+ 
+ 	/* Used to identify the per-cpu perf_event_pmu_context */
+ 	unsigned int			embedded : 1;
++	unsigned int			disabled : 1;
+ 
+ 	unsigned int			nr_events;
+ 	unsigned int			nr_cgroups;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index b9053434ad0a..9f465d022f51 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -807,8 +807,8 @@ do {									\
+ 	___p;								\
+ })
+ 
+-static bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_ctx,
+-			      enum event_type_t event_type)
++static inline bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_ctx,
++				     enum event_type_t event_type)
+ {
+ 	if ((event_type & EVENT_CGROUP) && !pmu_ctx->nr_cgroups)
+ 		return true;
+@@ -831,8 +831,11 @@ static void perf_ctx_disable(struct perf_event_context *ctx,
+ {
+ 	struct perf_event_pmu_context *pmu_ctx;
+ 
+-	for_each_epc(pmu_ctx, ctx, NULL, event_type)
++	for_each_epc(pmu_ctx, ctx, NULL, event_type) {
++		WARN_ON_ONCE(pmu_ctx->disabled);
++		pmu_ctx->disabled = 1;
+ 		perf_pmu_disable(pmu_ctx->pmu);
++	}
+ }
+ 
+ static void perf_ctx_enable(struct perf_event_context *ctx,
+@@ -840,8 +843,18 @@ static void perf_ctx_enable(struct perf_event_context *ctx,
+ {
+ 	struct perf_event_pmu_context *pmu_ctx;
+ 
+-	for_each_epc(pmu_ctx, ctx, NULL, event_type)
++	for_each_epc(pmu_ctx, ctx, NULL, 0) {
++		if (!pmu_ctx->disabled) {
++			/*
++			 * Warn if we would want to enable a context that
++			 * wasn't disabled first.
++			 */
++			WARN_ON_ONCE(!perf_skip_pmu_ctx(pmu_ctx, event_type));
++			continue;
++		}
++		pmu_ctx->disabled = 0;
+ 		perf_pmu_enable(pmu_ctx->pmu);
++	}
+ }
+ 
+ static void ctx_sched_out(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t event_type);
