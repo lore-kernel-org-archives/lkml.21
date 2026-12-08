@@ -1,64 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737434;
-	b=SGcQ1yl6DD/uORA/0tT56pM3pZj67s8hG92eHqNAH3M0IcThLP1hf5V39h1NIpVdsdlu
-	 rf+IU+aF0z2hVUzi+7/2Awh/Jdfz4o6DbvGIlruzLewRN8nB0mky+iGS4vRRVjT1bDOaU
-	 PU/KEteZVITjC0J7O3Q9yishcfCbZP1D9tiqIneptskFMHUtkd6CU8Yb752sgyaVDS/iC
-	 4kPDZWx4+JsBWQDIA0gbbsmab9BNoVtv9QsMZswdmsWnBps8nGah40KlAey9PrH0RkH7A
-	 exDeWr3LzEHTbL/UIJ1CMBb0N6je2IRXGT44b53dUGgB0lELkrZetKXzjN0LDcf7p+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737434;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=GHvC9WaX6hJC4VewlKOol6bwcA4wDo1rZ5vlEr/rm8E=;
-	b=NznNnXQeo4g+cI3bSYjDgxWrnFT/h6nknx3EH+iqDAaSAc093VGskUnj/4mKXT47kFNP
-	 fQNcqNAI71HLwLurp2LNViDQPHzA4jOX/rEMDs6GZNjKR59iVTTo+jzADwYB8brA5KlRT
-	 iMOiTzf6xOJ3FohI/TEdFXOBZy8rTxl89/oaRgL1AEf35FAsYRl+DK/dEjBEdvNeoaRQJ
-	 19BBifONoJ20ABlqBALDO1dIUM6E12c0DVUlo572+gdoGA+JzaRAQrF7HfpDTIPYw5EV3
-	 LY4iSqxKVUmHh425Wpfx7SRIZ/m75Z52WZCETp09TqLUhVu+RnDQtH7wL0ZAa5B8y4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI+zDK0h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796737447;
+	b=TsT4czkwyXBofBpnEymUHgFQj4sZEmStkZuMecvuPSsptcDe6UMLpsDEP50AldZALa9S
+	 XLFJALVEQBTOI3GJmEU/z/0PhHxXTmW+xFszf12gByfNmk0l1bqKIWXruFDEWqI6hSrn2
+	 /SFTQFiU6XjYL7xJTCvQlCFaxRew9mxXJLqm13hc5OQRbIM+ho+FxC2aJaVjGy94Q493e
+	 HiZh3VKjuwT0QbWBFAAIWC4rro4VO/mMvcFK02DF1ldfzEdLKjbLRqXByneXnaGxEbfGD
+	 NugsqJdm9mrX63HUQVWXFDzeV6Y6oCoJfMKn0DX202k2x5s7fa2gpBhZ+gmHDkqJD6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737447;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Reason;
+	bh=ZMPRIAL0b0UCiXkQtSWZHrawq1sdrly/AXfa8ftE+40=;
+	b=emmC5CyEv6bMtni8tHYsyGe8WXl1wy+Coc5LanuoDx8FkeHLaC+ko6+mdKMDtm+2Wpb9
+	 xmeD9XvSDgFybS8K85DnhcUc2+4+olSOQ0r+L8Vio13pR7nmsSM0QYGOvCAooyuKCi9te
+	 Db17i9Ud1hDGPepncblVPvOH/5buw+jDc4v9h+1QqUono+gZ0ysCPl9y1OAadXQMUkpYW
+	 b8moq7i0EEatr53jeNs0am1WbwNHp1KnCjB5aGgbwHMj4qsHO7nx2pKvoIcG5rc9EZSZj
+	 /IpqGJkW9wVn67vsqRC2b413DV1vSPm1b00APeKlE969dLz7k9i4pEuO1qncLyPJ5MQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=qKt1FLu0;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=BiY5bDUQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61DD606A32D;
-	Tue,  8 Dec 2026 13:43:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FE4606A32D;
+	Tue,  8 Dec 2026 13:44:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FE4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI+zDK0h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275981F00A04;
-	Tue,  8 Dec 2026 13:43:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796737433;
-	bh=GHvC9WaX6hJC4VewlKOol6bwcA4wDo1rZ5vlEr/rm8E=;
-	h=Date:From:To:Cc:Subject;
-	b=YI+zDK0h66AQItMQVT/YWQS0sYD1Q0quj6e1V//r+VrQ9jFiR1lAnzUnB5+0UzBBy
-	 ltnFmfgfaARRPJrjmQA6ywVE32hTUkUKaxeMSSV0EbuuUAHyzLEQwXVtzOOBwVqZ5R
-	 YdiT05+raF0tVWpQs1cUaFFAX3qhE/dTOCNlNyVnPB4dFLNHAe0DwwauCPvPVTzkDA
-	 jN+mZBfyPr3BaGSsEuiTa6nLAcQlU9WBWIbX3tWeJjlVU9onx0o3LtyfV0n6Zw14UL
-	 PbpE/mKH8CurEPexNzMP0bKYLg4syLvnWIEErvcJtz6neHyMIOFJfj1C1qQBAVOxTx
-	 1ibGat0AD6ReQ==
-Date: Tue, 8 Dec 2026 13:43:47 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>,
-	Aveline Noir <jm5905938@gmail.com>,
-	Benjamin Cheng <benjamin.cheng@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Horatio Zhang <hongkun.zhang@amd.com>,
-	Ian Rogers <irogers@google.com>, Jesse Zhang <Jesse.Zhang@amd.com>,
-	John Fisher <jfisher84@gmail.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
-	Shahyan Soltani <shahyan.soltani@amd.com>,
-	Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>,
-	Sunil Khatri <sunil.khatri@amd.com>,
-	Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Subject: linux-next: manual merge of the drm tree with the origin tree
-Message-ID: <axgJk_jmwZad3j_t@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=qKt1FLu0;
+	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=BiY5bDUQ
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CFcJX2693942;
+	Tue, 8 Dec 2026 07:43:52 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PODMain02222019; bh=ZMPRIAL0b0UCiXkQtS
+	WZHrawq1sdrly/AXfa8ftE+40=; b=qKt1FLu02RSsNKOS+nZ1oHFbZXxm1f8z0y
+	HOZUcrTpV/CMJ0MC0+l/gHOzeSVf7v0c/GPmwJXYGbSgsxYC/nJ9qn4414Djz4nc
+	7J6p0648UwOdPpg/A8MJv9cb61oQ/PqTSXxEhzqxskjYD1TTV0EW2WF2Z7ReYgBa
+	lkJoHkT56KtrEfiXa2X0HLyWWvPBuBM/KcvBObqaLeXEXxBHoVnEHkY7VKhPW9uo
+	LDB3sNtVRWNdSksdenYzyimVe7DeFGXgFRo1JBaafNq0ZRmZtl7a8ldNiso184JR
+	Nc8e/XMx9ZLiAH6p8YCV3EQiOfRnKoADrwW2H66/l2r/CrNulEbQ==
+Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11020079.outbound.protection.outlook.com [52.101.46.79])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jcfx1vd43-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 07:43:52 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=g1oEzpefVc4koqnlkeUEEunSmOKeWFEP1/BQQobMhR0t0uJHaQDabXFEG42g8F6g40VojjZL7OBV90kkJSa1vJKiUZKneDiiABVT+6+6aJzqNLo7pwdIaVu8rKKwXpJlMHf3ef34e4vYqWfjxFlq8m91j0/RJc7ycffGJOoMjoMbNO8QzFajsdzY5gXh3vwe0zI2je/ulxRzFaH2XUmRIQ/Bpr++cXU3OaSATugL61RVqLL9o6w5mbxOY+tl9WiEXFFevC9UvSFVT7O2s9XeONGMKRNBVtEIq9hsmNqnMJFEBTqiwfQAHEPgwWmNxMQIMtEr4qLC48pfYD2/wTz3gA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZMPRIAL0b0UCiXkQtSWZHrawq1sdrly/AXfa8ftE+40=;
+ b=MzciVVDCjZuUsR66YbXnhBsBdj7IOI41KbJWEysnGkvUpk4BnQ4lxphdfAEoKzHUD/BpNDAurD+Thfbv3Vd7Y/73AMe8sJTG/OF/Vy7WUXvJbstbCUZdVdY2J3fqUcw2IPHu8bMm8YGvtnkYpChBUaaVGtMsNpwAMTe5TZLAc2fDaNrv743g8FaqKnMoDRrijheIxwFyesMY6ChB0I1uncMDqwKqp/0VYIWORnxKNRjKU0ziWadRq51KzqrqTgslcqLgQpHRBPaByG1uvq8NsKSBX2vQQRTogFE9T3yArOAxMcjdhomcFd99VSRavuZC+oRZ7VEbjypmyGh1W73UCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZMPRIAL0b0UCiXkQtSWZHrawq1sdrly/AXfa8ftE+40=;
+ b=BiY5bDUQ/YJBo9S1x0awfsusegl+g2920mm5lW7JDwZn8SVth2grXhZE1+SJWHTzamIUO/YMFQDFOuixdmvK1N4i3TVmyoZ22SKnJG/PNr1SQbDnpvrFE1V8dMf0XPXByKrF1AUsUGFssOB78wSxl4sqgTBwWEPuYHszx7KMV1c=
+Received: from MW4PR04CA0143.namprd04.prod.outlook.com (2603:10b6:303:84::28)
+ by SJ2PR19MB7415.namprd19.prod.outlook.com (2603:10b6:a03:4cb::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 13:43:45 +0000
+Received: from BY1PEPF00026964.namprd05.prod.outlook.com
+ (2603:10b6:303:84:cafe::99) by MW4PR04CA0143.outlook.office365.com
+ (2603:10b6:303:84::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 13:43:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ BY1PEPF00026964.mail.protection.outlook.com (10.167.244.148) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Tue, 8 Dec 2026 13:43:44 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id A4C10406543;
+	Tue,  8 Dec 2026 13:43:42 +0000 (UTC)
+Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 8B72E820273;
+	Tue,  8 Dec 2026 13:43:42 +0000 (UTC)
+Date: Tue, 8 Dec 2026 13:43:41 +0000
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: broonie@kernel.org, lgirdwood@gmail.com, hansg@kernel.org,
+        patches@opensource.cirrus.com, perex@perex.cz, tiwai@suse.com,
+        cezary.rojewski@intel.com, liam.r.girdwood@linux.intel.com,
+        peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com,
+        kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev,
+        linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 3/5] ASoC: arizona-jack: Undo the rev A MICD
+ workaround when disabling jack detection
+Message-ID: <axgJjX47X1tmp0JJ@opensource.cirrus.com>
+References: <20261208111622.1453-1-shyckless@gmail.com>
+ <20261208111622.1453-4-shyckless@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,431 +135,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ZLZ/9d/I7DHApo67"
-Content-Disposition: inline
-
-
---ZLZ/9d/I7DHApo67
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261208111622.1453-4-shyckless@gmail.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF00026964:EE_|SJ2PR19MB7415:EE_
+X-MS-Office365-Filtering-Correlation-Id: f8362a01-e102-4360-1d17-08df55314760
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|61400799027|36860700016|23010399003|376014|7416014|82310400026|16102099003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261021135927099003|261022075727099003|261026140227099003|261022105027099003|261009223027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	RPkkPS0g85WWFa1Gc+T1vAUJP8dQ8TP0hah0E59Lf0Uv02Wu9wtAInqHvKSw2R9IsacalGcYb6HFEmBnH9hyZDLXaqDXKnui8SQyYzVAPCs/KtOEzmwToOAsQgr5JAVFSknoBv1ubsjEnL0686dGyMPtvNnGRjg15Y3mhYHiVHY1LvUqUum3axhTzQWCq4n6Gs4sOs1owEFFKABo4U1cXSaQlD0XStwCZnoetefCvKaSXCdTfa5iU+09Jnnfxi+MyPMrybmCOae17RpLtcca0y74RwfeFe/RwXECIVZe2FUQV+I4OCjPwNlvCczCHpZgD0GFzho2Ox69DQtEXzqDdITOhqkaWZOFrB6AB6MEYCrnt3fjK0rIAwhRpQo2K9IcC7EH1ZRFdMetoXI76V0Zl9/du9a2kPteHyTZvW5/CtWKOz4fuy/YOayfK5g76iS4x5Yp7AgdOzUwdSlC75IkXgA5ECl4pZuN1gyWpEX+a62J0DYK+F+mqTe8D8e2dnvrKB3z3pYNeIhEJp9VdbzkSZ+zEPtjzWE6SICvhYkvEQSLRmZkazLlOuMSstXh6R4K56VWAjhlGwSnuDz3DL0ngr2PSvDiLxyIDBi4UO2rp/b0pj1JPw4IlEF8UYbzP5vMK31VT0kMEVXJQGO6+CVrfPVXohBvq6jyn6lMPuatcJdG6Brq+fSczf0dy/p6qZRClhWhdHooHetYU+aZfIyBwQ==
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(61400799027)(36860700016)(23010399003)(376014)(7416014)(82310400026)(16102099003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261021135927099003)(261022075727099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	TztCRzOHsa3PW37T1F3FdoJER5CrSPJGzQnROxqNP/vDxbVO1M2+6go5DYmw6EkFo4DSDvxu9Y3utY5cPRx/OhLuEepELpEfSDz0mzkLDHjFMP1WTACM6zcJoeldgn2c3g35nsbSQEh95FxRIj5uPWYrHgufaIFLMc2WCxx5AHt5mRqVjOemFQ6nlHnUYF+tQvZPv7z2sJ1THyiY4X6zAizZ3rzb0xS0dn+XgC2FSL2Y/rqqitrOHCDFUrl4HfgjVGju1j4EMI0K5P4P2M3nJUDNoN+6m0txJlIfqvhsF53rTJZighcxEV6Nwh4boZpUt7/Pyoj4Et0WEIyXZqc1CFPrHtMLR7Y0jTJme0RVQoBv2sU4UMaQUbyZDodssglfuFAyI5LaQVituwHXDrKm/1vVRYr0aHDw2n+y4OhFb2uO45Y1hIp8kBRPKna9GBfI
+X-Exchange-RoutingPolicyChecked:
+	Y/45cX+WTMixzxQNKufE6pZF7V84rOXGBVvFISqZbNlS0guZf5ZJp2pVTpDZaZuI0wBEBdP7k3fbsJXfMtwsQuFWBjExAXHykATEqxjh6t9RMPSx0d0pns4PV4+aJSUVBu4lC8+CJPdOyrIdkC72WoQF/z0laLaC1CsCQp/74E1e1pe8D9OxhpMHcxvSlAyse9XJhd15+s5n4XXOYHKJ8KbdLymzbGxFp8WB4hZhvOzqRmgEPishFZlRsUezxGEQqDxPoOYYLheBi0SLKjAKx7J6E8yZzWS+c5YIaP2SwRzA/L60WPk2cmOkF8B6WvCwx/zqveggdwn3bNX2O5S7mw==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:43:44.5930
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f8362a01-e102-4360-1d17-08df55314760
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BY1PEPF00026964.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR19MB7415
+X-Proofpoint-GUID: q1hmTfShSZjy31hXOyEphndNIyvMOZxs
+X-Proofpoint-ORIG-GUID: q1hmTfShSZjy31hXOyEphndNIyvMOZxs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NyBTYWx0ZWRfX0eGmsDfe+7Ht
+ RXf/mdE+2MQBw8EwxCW6RyZo+PuQIXtsvtFaTCVdluDdpxwsDkDvW0yQDaxkIDaGySBTftQD0ji
+ IlegL6U1GzaUnuhbm9/Xebc2Gv41+cc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NyBTYWx0ZWRfX0JNg7dSmBsNd
+ ryj+rpv47KZR7LYVLwfy55zNpY9d89mDkFejf2jKT9BlAZuW+Tg5YS/yFbtjgRJlRk2f6/eUZNF
+ aY61CJxlQGlhJ0kigYQRmk7w2xLExEqi0CW9SI9Gtg8DcMwN9AcE16ZBupvI+9lruSRh+yePTsr
+ vYNQMnMpFe+iqHlH4OLn+mEKrXl2LNvnjsiA80lO06TGDGhMAZA/r1AIyf/8jCECtUvSaG4g1Es
+ IChYqf4uvXDKp/nlO4GLyI73kyQMi2uOm0YQkwdr2DrWjJed15LnYU3ATmIebsOoZdGWc+4SuKk
+ JZXIoKN2whteRwfb3VdY3G6zDgBV0lD76e5ESHiTbEL0CGsjy6GIFsg6WV/8NqPe1zatxPNP7x0
+ vKq/oxDDmRTTNWHgFYX4FhGP6UMkecDRAOi/z+0PfNfDvRe8E7oYCa4K5QX85xx/Cm5CnXb9G2F
+ h+eHbuyfa0hzFbm7RJA==
+X-Authority-Analysis: v=2.4 cv=CeCdd7rl c=1 sm=1 tr=0 ts=6b180998 cx=c_pps
+ a=8R92SGvJzS8WgIKP7Y8NHg==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=8r0yTO5pHM02ktoppnQA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Reason: safe
 
-Hi all,
+On Tue, Dec 08, 2026 at 07:16:20PM +0800, Wong Steve wrote:
+> diff --git a/sound/soc/codecs/arizona-jack.c b/sound/soc/codecs/arizona-jack.c
+> index 5e888c40c6e4..72eb8b448194 100644
+> --- a/sound/soc/codecs/arizona-jack.c
+> +++ b/sound/soc/codecs/arizona-jack.c
+> @@ -1444,6 +1444,17 @@ static int arizona_jack_disable_jack_detect(struct arizona_priv *info)
+>  	if (ret < 0) {
+>  		dev_err(arizona->dev, "Failed to disable micd on remove: %d\n", ret);
+>  	} else if (change) {
+> +		if (info->micd_reva) {
+> +			const struct reg_sequence reva[] = {
+> +				{ 0x80,  0x3 },
+> +				{ 0x294, 0x2 },
+> +				{ 0x80,  0x0 },
+> +			};
+> +
+> +			regmap_multi_reg_write(arizona->regmap, reva,
+> +					       ARRAY_SIZE(reva));
 
-Today's linux-next merge of the drm tree got a conflict in:
+Probably nicer to factor out the sequence from
+arizona_stop_mic() rather than duplicate it.
 
-  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-
-between commits:
-
-  2fb5a4572c769 ("drm/amdgpu: remove the now-redundant runtime SPM VMID upd=
-ate")
-  5d4a24ec3ba55 ("drm/amdgpu: fix amdgpu_vm_bo_insert_map to let bo gets up=
-date")
-  f64ad63b551bf ("drm/amdgpu: identify the root PD by pointer in amdgpu_vm_=
-bo_needs_update")
-  ba56c52af8fd8 ("drm/amdgpu: bind the SPM VMID's page table to the reservi=
-ng VM")
-  3ea615c8dc434 ("drm/amdgpu: rename amdgpu_vmid_alloc/free_reserved to _sp=
-m")
-  9ec91b35baba4 ("drm/amdgpu: wait for pending page table updates before sw=
-itching a VM to CPU updates")
-  e419e52cad769 ("drm/amdgpu: skip the PASID TLB fence for the UALink NPA V=
-M")
-  22763a52e0894 ("drm/amdgpu: keep PRT mappings off the VM state lists agai=
-n")
-  55ca06a52a091 ("drm/amdgpu: don't wait for the SPM VMID's jobs under the =
-VMID manager lock")
-  d6048b741ad18 ("drm/amdgpu: clear vm pts upon a vm->generation mismatch")
-  d397f95f63cc0 ("drm/amdgpu: rewrite all PTEs of the BOs after a VM reset")
-  892f46c7ae709 ("drm/amdgpu: fix TLB invalidation fence handling v4")
-  2f538f57501a7 ("drm/amdgpu: fix the error handling of amdgpu_vm_init_enti=
-ties()")
-  75cf2be28b95d ("drm/amdgpu: don't take a per VM kernel BO for a page tabl=
-e")
-  3940c19c6371c ("drm/amdgpu: clear the entire mapping when partially unmap=
-ping")
-  1686421350c18 ("drm/amdkfd: preserve the byte address when removing retry=
- faults")
-  b03a5b1e3cce7 ("drm/amdgpu: fix NULL deref in error path")
-  d2a44d97c3c68 ("drm/amdgpu/vm: reserve TTM_NUM_MOVE_FENCES in amdgpu_vm_l=
-ock_pd")
-  74cbb11c96b95 ("drm/amdgpu/vm: stop using amdgpu_bo_fence")
-  8c0cb48e0ce27 ("drm/amdgpu: initialize r in amdgpu_vm_bo_update()")
-  2d5be782e120d ("drm/amdgpu: unlink userptr bo_vas under the notifier_lock=
-")
-  549d9688bf8f1 ("drm/amdgpu: clear root PT after setting vm->is_npa =3D tr=
-ue")
-  d4d073a5b61e7 ("drm/amdgpu: Unbind SPM VMID before freeing VM page tables=
-")
-  c3645daaf2668 ("drm/amdgpu: Make first-level trap state GPUVM-owned")
-
-=66rom the drm tree and commits:
-
-  e441fff5cfd47 ("drm/amdgpu: clear root PT after setting vm->is_npa =3D tr=
-ue")
-  07b8608a4c356 ("drm/amdgpu: unlink userptr bo_vas under the notifier_lock=
-")
-  a66d93ac6e1cc ("drm/amdgpu: initialize r in amdgpu_vm_bo_update()")
-  27612b9588d38 ("drm/amdgpu/vm: reserve TTM_NUM_MOVE_FENCES in amdgpu_vm_l=
-ock_pd")
-  677cb870c2be3 ("drm/amdgpu: fix NULL deref in error path")
-  f37d2c36832eb ("drm/amdkfd: preserve the byte address when removing retry=
- faults")
-  8b899b15cb3f2 ("drm/amdgpu: clear the entire mapping when partially unmap=
-ping")
-  566ed98e48be7 ("drm/amdgpu: fix TLB invalidation fence handling v4")
-  de0f2a6eabd01 ("drm/amdgpu: fix the error handling of amdgpu_vm_init_enti=
-ties()")
-
-=66rom the origin tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index 3a3c101d32f38,1a90f1b057ce8..0000000000000
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@@ -45,6 -45,7 +45,7 @@@
-  #include "amdgpu_xgmi.h"
-  #include "amdgpu_dma_buf.h"
-  #include "amdgpu_res_cursor.h"
-+ #include "amdgpu_trap.h"
-  #include "kfd_svm.h"
- =20
-  /**
-@@@ -162,7 -163,7 +163,7 @@@ amdgpu_vm_bo_lock_lists(struct amdgpu_v
-  		/* No extra locking needed, protected by the root PD resv lock */
-  		amdgpu_vm_assert_locked(vm);
- =20
-- 		if (bo->tbo.type =3D=3D ttm_bo_type_kernel)
-+ 		if (amdgpu_bo_is_vm_bo(bo))
-  			return &vm->kernel;
- =20
-  		return &vm->always_valid;
-@@@ -230,7 -231,7 +231,7 @@@ static void amdgpu_vm_bo_needs_update(s
-  	 * idle state.
-  	 */
-  	lists =3D amdgpu_vm_bo_lock_lists(vm_bo);
-- 	if (bo && bo->tbo.type =3D=3D ttm_bo_type_kernel && !bo->parent) {
-+ 	if (bo =3D=3D vm_bo->vm->root.bo) {
-  		vm_bo->moved =3D false;
-  		list_move(&vm_bo->vm_status, &lists->idle);
-  	} else {
-@@@ -584,6 -585,41 +585,41 @@@ uint64_t amdgpu_vm_generation(struct am
-  	return result;
-  }
- =20
-+ /**
-+  * amdgpu_vm_spm_update - bind the SPM VMID's page table base to @vm
-+  *
-+  * @adev: amdgpu device pointer
-+  * @vm: vm to check against the SPM reservation
-+  *
-+  * The SPM VMID is fixed (adev->vm_manager.spm_vmid), so its page-table-b=
-ase
-+  * register must track whichever VM currently holds the reservation inste=
-ad
-+  * of being set per-job like a normal VMID. Bind it to @vm's real root PD
-+  * address if @vm holds the reservation; otherwise do nothing, since @vm =
-is
-+  * not the one that could legitimately change the current binding.
-+  *
-+  * @vm's root PD must be locked by the caller.
-+  */
-+ void amdgpu_vm_spm_update(struct amdgpu_device *adev, struct amdgpu_vm *v=
-m)
-+ {
-+ 	struct amdgpu_kq_vmid_mgr *id_mgr =3D
-+ 		&adev->vm_manager.id_mgr[AMDGPU_GFXHUB(0)];
-+ 	uint64_t pd_addr;
-+=20
-+ 	if (!adev->vm_manager.spm_vmid || !adev->gfxhub.funcs)
-+ 		return;
-+=20
-+ 	mutex_lock(&id_mgr->lock);
-+ 	if (vm->reserved_vmid[AMDGPU_GFXHUB(0)] !=3D
-+ 	    &id_mgr->ids[adev->vm_manager.spm_vmid] || !amdgpu_vm_ready(vm)) {
-+ 		mutex_unlock(&id_mgr->lock);
-+ 		return;
-+ 	}
-+=20
-+ 	pd_addr =3D amdgpu_gmc_pd_addr(vm->root.bo);
-+ 	amdgpu_gmc_bind_vmid(adev, AMDGPU_GFXHUB(0), adev->vm_manager.spm_vmid, =
-pd_addr);
-+ 	mutex_unlock(&id_mgr->lock);
-+ }
-+=20
-  /**
-   * amdgpu_vm_validate - validate evicted BOs tracked in the VM
-   *
-@@@ -611,7 -647,6 +647,6 @@@ int amdgpu_vm_validate(struct amdgpu_de
- =20
-  	dma_resv_assert_held(vm->root.bo->tbo.base.resv);
-  	if (vm->generation !=3D new_vm_generation) {
-- 		vm->generation =3D new_vm_generation;
-  		amdgpu_vm_bo_reset_state_machine(vm);
-  		amdgpu_vm_fini_entities(vm);
-  		r =3D amdgpu_vm_init_entities(adev, vm);
-@@@ -626,9 -661,18 +661,18 @@@
- =20
-  		vm->update_funcs->map_table(to_amdgpu_bo_vm(bo_base->bo));
-  		bo_base->moved =3D true;
-+=20
-+ 		if (vm->generation !=3D new_vm_generation) {
-+ 			r =3D amdgpu_vm_pt_clear(adev, vm, to_amdgpu_bo_vm(bo_base->bo), false=
-);
-+ 			if (r)
-+ 				return r;
-+ 		}
-+=20
-  		amdgpu_vm_bo_needs_update(bo_base);
-  	}
- =20
-+ 	vm->generation =3D new_vm_generation;
-+=20
-  	/*
-  	 * As soon as all page tables are in place we can start updating them
-  	 * again.
-@@@ -782,14 -826,12 +826,12 @@@ bool amdgpu_vm_need_pipeline_sync(struc
-   * @ring: ring to use for flush
-   * @job:  related job
-   * @need_pipe_sync: is pipe sync needed
--  * @emit_spm_needed: does the caller need to emit spm
-   * @emit_gds_needed: does the caller need to emit gds
-   *
-   * Emit a VM flush when it is necessary.
-   */
-  void amdgpu_vm_flush(struct amdgpu_ring *ring, struct amdgpu_job *job,
-- 		     bool *need_pipe_sync, bool *emit_spm_needed,
-- 		     bool *emit_gds_needed)
-+ 		     bool *need_pipe_sync, bool *emit_gds_needed)
-  {
-  	struct amdgpu_device *adev =3D ring->adev;
-  	struct amdgpu_isolation *isolation =3D
-@@@ -798,8 -840,6 +840,6 @@@
-  	unsigned vmhub =3D ring->vm_hub;
-  	struct amdgpu_kq_vmid_mgr *id_mgr =3D &adev->vm_manager.id_mgr[vmhub];
-  	struct amdgpu_vmid *id =3D &id_mgr->ids[job->vmid];
-- 	bool spm_update_needed =3D adev->gfx.rlc.funcs->update_spm_vmid &&
-- 		job->spm_update_needed;
-  	bool gds_switch_needed =3D ring->funcs->emit_gds_switch &&
-  		job->gds_switch_needed;
-  	bool vm_flush_needed =3D job->vm_needs_flush;
-@@@ -813,7 -853,6 +853,6 @@@
-  		gds_switch_needed =3D true;
-  		vm_flush_needed =3D true;
-  		pasid_mapping_needed =3D true;
-- 		spm_update_needed =3D true;
-  	}
- =20
-  	mutex_lock(&id_mgr->lock);
-@@@ -823,7 -862,6 +862,6 @@@
-  	mutex_unlock(&id_mgr->lock);
- =20
-  	gds_switch_needed &=3D !!ring->funcs->emit_gds_switch;
-- 	spm_update_needed &=3D !!adev->gfx.rlc.funcs->update_spm_vmid;
-  	vm_flush_needed &=3D !!ring->funcs->emit_vm_flush  &&
-  			job->vm_pd_addr !=3D AMDGPU_BO_INVALID_OFFSET;
-  	pasid_mapping_needed &=3D adev->gmc.gmc_funcs->emit_pasid_mapping &&
-@@@ -837,10 -875,6 +875,6 @@@
-  	emit_fence =3D vm_flush_needed || pasid_mapping_needed ||
-  		cleaner_shader_needed;
- =20
-- 	*emit_spm_needed =3D spm_update_needed;
-- 	if (spm_update_needed && emit_fence)
-- 		*emit_spm_needed =3D false;
--=20
-  	*emit_gds_needed =3D gds_switch_needed;
-  	if (gds_switch_needed && emit_fence)
-  		*emit_gds_needed =3D false;
-@@@ -880,9 -914,6 +914,6 @@@
-  	if (pasid_mapping_needed)
-  		amdgpu_gmc_emit_pasid_mapping(ring, job->vmid, job->pasid);
- =20
-- 	if (spm_update_needed)
-- 		adev->gfx.rlc.funcs->update_spm_vmid(adev, ring->xcc_id, ring, job->vmi=
-d);
--=20
-  	if (gds_switch_needed)
-  		amdgpu_ring_emit_gds_switch(ring, job->vmid, job->gds_base,
-  						    job->gds_size, job->gws_base,
-@@@ -1189,7 -1220,8 +1220,8 @@@ int amdgpu_vm_update_range(struct amdgp
-  	if (!unlocked && !dma_fence_is_signaled(vm->last_unlocked)) {
-  		struct dma_fence *tmp =3D dma_fence_get_stub();
- =20
-- 		amdgpu_bo_fence(vm->root.bo, vm->last_unlocked, true);
-+ 		dma_resv_add_fence(vm->root.bo->tbo.base.resv, vm->last_unlocked,
-+ 				   DMA_RESV_USAGE_BOOKKEEP);
-  		swap(vm->last_unlocked, tmp);
-  		dma_fence_put(tmp);
-  	}
-@@@ -1815,7 -1847,6 +1847,6 @@@ static void amdgpu_vm_bo_insert_map(str
-  				    struct amdgpu_bo_va_mapping *mapping)
-  {
-  	struct amdgpu_vm *vm =3D bo_va->base.vm;
-- 	struct amdgpu_bo *bo =3D bo_va->base.bo;
- =20
-  	mapping->bo_va =3D bo_va;
-  	list_add(&mapping->list, &bo_va->invalids);
-@@@ -1824,7 -1855,8 +1855,8 @@@
-  	if (mapping->flags & AMDGPU_VM_PAGE_PRT)
-  		amdgpu_vm_prt_get(adev);
- =20
-- 	if (amdgpu_vm_is_bo_always_valid(vm, bo) && !bo_va->base.moved)
-+ 	/* PRT mappings have no BO and are kept off the state lists */
-+ 	if (bo_va->base.bo && !bo_va->base.moved)
-  		amdgpu_vm_bo_needs_update(&bo_va->base);
- =20
-  	trace_amdgpu_vm_bo_map(bo_va, mapping);
-@@@ -2623,6 -2655,7 +2655,7 @@@ void amdgpu_vm_set_task_info(struct amd
-  int amdgpu_vm_init(struct amdgpu_device *adev, struct amdgpu_vm *vm,
-  		   int32_t xcp_id)
-  {
-+ 	struct amdgpu_bo_va_mapping *mapping, *tmp;
-  	struct amdgpu_bo *root_bo;
-  	struct amdgpu_bo_vm *root;
-  	int r, i;
-@@@ -2631,6 -2664,8 +2664,8 @@@
-  	for (i =3D 0; i < AMDGPU_MAX_VMHUBS; i++)
-  		vm->reserved_vmid[i] =3D NULL;
- =20
-+ 	vm->trap_obj =3D NULL;
-+=20
-  	amdgpu_vm_bo_status_init(&vm->kernel);
-  	amdgpu_vm_bo_status_init(&vm->always_valid);
-  	spin_lock_init(&vm->individual_lock);
-@@@ -2698,10 -2733,28 +2733,28 @@@
-  		dev_dbg(adev->dev, "Failed to create task info for VM\n");
- =20
-  	amdgpu_bo_unreserve(vm->root.bo);
-+=20
-+ 	if (amdgpu_trap_is_enabled(adev)) {
-+ 		r =3D amdgpu_trap_alloc(adev, vm, &vm->trap_obj);
-+ 		if (r)
-+ 			goto error_free_trap;
-+ 	}
-+=20
-  	amdgpu_bo_unref(&root_bo);
- =20
-  	return 0;
- =20
-+ error_free_trap:
-+ 	amdgpu_bo_reserve(root_bo, true);
-+=20
-+ 	list_for_each_entry_safe(mapping, tmp, &vm->freed, list) {
-+ 		list_del(&mapping->list);
-+ 		amdgpu_vm_free_mapping(adev, vm, mapping, NULL);
-+ 	}
-+=20
-+ 	amdgpu_vm_put_task_info(vm->task_info);
-+ 	dma_fence_put(vm->last_update);
-+=20
-  error_free_root:
-  	amdgpu_vm_pt_free_root(adev, vm);
-  	amdgpu_bo_unreserve(root_bo);
-@@@ -2867,8 -2920,21 +2920,21 @@@ void amdgpu_vm_fini(struct amdgpu_devic
- =20
-  	amdgpu_amdkfd_gpuvm_destroy_cb(adev, vm);
- =20
-+ 	/*
-+ 	 * Free trap state before reserving root. amdgpu_trap_free()
-+ 	 * uses drm_exec to lock the page directory internally; calling
-+ 	 * it after amdgpu_bo_reserve(root) would deadlock on the same
-+ 	 * ww_mutex.
-+ 	 */
-+ 	if (vm->trap_obj)
-+ 		amdgpu_trap_free(adev, vm, &vm->trap_obj);
-+=20
-  	root =3D amdgpu_bo_ref(vm->root.bo);
-  	amdgpu_bo_reserve(root, true);
-+ 	/* Wait for the jobs which might still use the reserved VMID */
-+ 	if (vm->reserved_vmid[AMDGPU_GFXHUB(0)])
-+ 		dma_resv_wait_timeout(root->tbo.base.resv, DMA_RESV_USAGE_READ,
-+ 				      false, MAX_SCHEDULE_TIMEOUT);
-  	dma_fence_wait(vm->last_unlocked, false);
-  	dma_fence_put(vm->last_unlocked);
-  	dma_fence_wait(vm->last_seq_flush, false);
-@@@ -2878,6 -2944,13 +2944,13 @@@
-  	dma_fence_put(vm->last_seq_flush);
-  	dma_fence_put(vm->last_tlb_inv);
- =20
-+ 	/*
-+ 	 * Unbind the fixed SPM VMID before freeing the root page table.
-+ 	 * This also invalidates translations cached for that VMID.
-+ 	 */
-+ 	for (i =3D 0; i < AMDGPU_MAX_VMHUBS; i++)
-+ 		amdgpu_vmid_free_spm(adev, vm, i);
-+=20
-  	list_for_each_entry_safe(mapping, tmp, &vm->freed, list) {
-  		if (mapping->flags & AMDGPU_VM_PAGE_PRT && prt_fini_needed) {
-  			amdgpu_vm_prt_fini(adev, vm);
-@@@ -2909,10 -2982,6 +2982,6 @@@
- =20
-  	dma_fence_put(vm->last_update);
- =20
-- 	for (i =3D 0; i < AMDGPU_MAX_VMHUBS; i++) {
-- 		amdgpu_vmid_free_reserved(adev, vm, i);
-- 	}
--=20
-  	ttm_lru_bulk_move_fini(&adev->mman.bdev, &vm->lru_bulk_move);
- =20
-  	if (!amdgpu_vm_stats_is_zero(vm)) {
-@@@ -3009,12 -3078,30 +3078,30 @@@ int amdgpu_vm_ioctl(struct drm_device *
-  		return -EINVAL;
- =20
-  	switch (args->in.op) {
-- 	case AMDGPU_VM_OP_RESERVE_VMID:
-+ 	case AMDGPU_VM_OP_RESERVE_VMID: {
-+ 		int r;
-+=20
-  		/* We only have requirement to reserve vmid from gfxhub */
-- 		return amdgpu_vmid_alloc_reserved(adev, vm, AMDGPU_GFXHUB(0));
-- 	case AMDGPU_VM_OP_UNRESERVE_VMID:
-- 		amdgpu_vmid_free_reserved(adev, vm, AMDGPU_GFXHUB(0));
-+ 		r =3D amdgpu_vmid_alloc_spm(adev, vm, AMDGPU_GFXHUB(0));
-+ 		if (!r && !amdgpu_bo_reserve(vm->root.bo, true)) {
-+ 			amdgpu_vm_spm_update(adev, vm);
-+ 			amdgpu_bo_unreserve(vm->root.bo);
-+ 		}
-+ 		return r;
-+ 	}
-+ 	case AMDGPU_VM_OP_UNRESERVE_VMID: {
-+ 		struct amdgpu_bo *root =3D vm->root.bo;
-+=20
-+ 		amdgpu_bo_reserve(root, true);
-+ 		/* Wait for the jobs which might still use the reserved VMID */
-+ 		if (vm->reserved_vmid[AMDGPU_GFXHUB(0)])
-+ 			dma_resv_wait_timeout(root->tbo.base.resv,
-+ 					      DMA_RESV_USAGE_READ, false,
-+ 					      MAX_SCHEDULE_TIMEOUT);
-+ 		amdgpu_vmid_free_spm(adev, vm, AMDGPU_GFXHUB(0));
-+ 		amdgpu_bo_unreserve(root);
-  		break;
-+ 	}
-  	default:
-  		return -EINVAL;
-  	}
-
---ZLZ/9d/I7DHApo67
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYCZIACgkQJNaLcl1U
-h9Aiowf7B3fiMbJaZPWukoc8Z3kr1GxY2QydxKCIe5usTKGy8IUpGU7dlbGvhs/X
-rS1vaLIPa1YzFVG0Ke60zrWSgJOYSZZOWEFG+LRM7fR4c/LawZD3jeJUJB+9zi4Q
-22r9+E8LuJNrlEhGG0f/HXSRNA+pNNGbj+KUcP36+9/h4mNTWrbgIb/il4TbYfdN
-5Up+vMOdOIpDdTK7QNH6XkjnbshEuleY/rCnRZrkMNy2ZxTO5FYZSzl5ndEit/Jv
-kLMh4suTC56vYfNe+PHqVSaubKap0ymTPc9HrUuM4PPt/AOFUPV+3UkXfGcVC/5P
-yD/dDZOSsryW8aVECkYWcSttYSst7A==
-=IvAv
------END PGP SIGNATURE-----
-
---ZLZ/9d/I7DHApo67--
+Thanks,
+Charles
