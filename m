@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764907;
-	b=tO/e1gxO2mW7NganYWs2/M/GNwUBF3MrvuzUmIXNIBwlQ3omzjAEuybONB5Rt+LBD+gH
-	 QTptVLSy/it0JVRefPJsE/LDEqAqI/E245h16d0FFqWF6bNlWhtGde50fdlK88B1fWYPF
-	 X187g7RPt1LXuPkMTeKvFfYyp+I+wlfa03r/tBsX7gPjxV9hMxf+CecM6yA3vtyWSdd4N
-	 L7dPUPhEAD4GE30REmoNQPTxg6Fq3mqVF+DneUAGYnJsnsHWL0QNsRvPJnpfm5Lxwcd2A
-	 ttgl8iUjV0pe00Xid7nV0g/NSYarAANN5akKCwoUNycBrGZ5yLM5Y7T66geWFeDr6kA==
+	t=1796764918;
+	b=E3Dwv1jc/JNsT8aYefk7S9hp/ZETTIJyb3O2+sKnjuo2UbI+FLYI4jwDVE0Z22HyVchj
+	 WXtV7MqdYRoBV65qIE1B7H0NuUQQixo1sYF2oTO6BteBPiGt9057lLV+7XT5OKvLxuvPg
+	 ZAouhUUlB3nFPvMD3vMcyV+j/Y/Vpv9t8hMfD0lLPCGhwoTmkzb2mju8laPILJnBRPW3G
+	 CsS4WZertS9j56vwYZFjW+JT9EIXxzSiMsf+7+MX7LcYm74Gw3+SjxVSet/XCNnPR5MxK
+	 RWXQQttYU4ZPizfa6Fghogq3PUVJkNLjIO3zP3FP4eKY9+chmscc1WosEkLFV0NQGNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764918;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yZFQWjO+OXNLBx8pA9Vzxu7lp4QWCA58glBoZ1liHP4=;
-	b=j2ZQp+8etPQswIQQg0hdZSjr8FCaMeguTl+1eZevxrNpiVxic0mkG2jrY95/Q9V/Ae+t
-	 uOTAfqM7HnCBkkbHnYx8OnVbqzGaEgcOC2kZn+8350iF2OBPErcfpe5Dr1Ww2T3UUrFgK
-	 esd8yzlJ3oB/LFjupKLBBnX0S8SW8SFZFJuVdkf5PSE0CjhZ8/QQWPuHE4ofu6BqCmJy5
-	 tkc5JBWw71Gye4EILMc1ke+53tR4g+CCV/PHLaeTRQLyPl9/70HhXXoL6Wanw0stloCtE
-	 DQS3Fb55Wh2jr7PWNYa2X8MnZbsDbFtTw41yw/C2wJrMeQfnP/5qXBc2kkwgzF6iv7Q==
+	bh=YLhIkSG/e+2IMMjLWzPmg0arWcfS9RClxVZ5HTifhd4=;
+	b=2JznGS4jRtryz/UXaqKhbWuz+vcW3HaUnKrMI2eSuGdAa3es5pT3IztttD7hUl980V2+
+	 3os7EZDVf3Xi9UZYGMSL+YSc6i7XrYiA//bLaC9cXp252Sp9j8HbPmBznF25wjEsPFx+m
+	 HUL9jj7EuS1xTc/t08jT1qVI4sLVyD7hRGzz5P5X3yYKn5VzFiPn1GKgU49uTIMXTX6It
+	 DZBg+dLbcbpChw6p4pD7+MSyJ2NSednF90hdAHQ+RdkcONraX6qon3MVLZHv+ha13JLk2
+	 wm5xXKyyR3ZfVrJxpqbybzz7TphBdslMMRKBBZu/pvRkhXx8SLhfNNjuncFC3FjXPWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+J4KlTd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFdElwZ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15118606A333;
-	Tue,  8 Dec 2026 21:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517DE606A339;
+	Tue,  8 Dec 2026 21:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+J4KlTd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55C521F00A06;
-	Tue,  8 Dec 2026 21:21:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFdElwZ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C29731F0092B;
+	Tue,  8 Dec 2026 21:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764906;
-	bh=yZFQWjO+OXNLBx8pA9Vzxu7lp4QWCA58glBoZ1liHP4=;
+	s=k20260515; t=1796764918;
+	bh=YLhIkSG/e+2IMMjLWzPmg0arWcfS9RClxVZ5HTifhd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g+J4KlTdlUzMRzjs0gKYyO2SJryTzMo4Edv4goFeSeLvQlAoF4dk8jf73FzCkd03O
-	 KrrnAQ3RysNUEWN2vaJaqrX/67T351htAY/btmY6nP47gh4u6RqjbY/GoUVupcVUs/
-	 SjXpxlEWLy3Q9DpcI4wxwYd9IFDFtYqMzGG/pDr/tdF1qpcAfM6VSxFuuO2dJP0cUE
-	 yeFnOasddIw6QffHtWDqKELeOYjNSQ7PL0d17pPlDLKVAvAsH0SphSQIUraZG5f096
-	 Ti4Q2gcLOVIMTXAFQ26fg9jvyokcirL/NSS3ZvLy9B/3bUbqNQDMTMQ7vi0bzyBty5
-	 rSGrpmmo1DC0w==
+	b=TFdElwZ8vgJ0kbHrECcdrQZ+WBt40JxA1R49+LNi4sCiq0U1bHlrEWi1D3fsgbRaP
+	 KuQouPOH9tQVJN0EuB9GUe8ChF9uO7ysLKSaaPfiJr2M6vfcwHBO4CBBBtmK/IU6B2
+	 3/RMIJSDy52P6u4BgWElxfoEcMiLal2NLMFlicTJVi0Fdf9QPCF/6mjwkN/lhKoWJv
+	 EfWrq5ZQLp5Rv5i22/gQVDlrW15bh1CUxVjgBDvP4Dw8GoRaFWREm9XFMrU4qsjVo/
+	 muJp409vrbp3hSGacgI+JofdUjPNCE+H0KTgxyszhJnkftciRLrFbEsArcdN8R4EPy
+	 IJPEb1kVxht0w==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -52,12 +52,22 @@ Cc: rostedt@goodmis.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	rcu@vger.kernel.org
-Subject: [PATCH v4 12/31] srcu: Make the fast notrace read-side helpers __always_inline
-Date: Tue,  8 Dec 2026 13:20:04 -0800
-Message-ID: <20261208212023.2149318-13-song@kernel.org>
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	Guo Ren <guoren@kernel.org>,
+	linux-csky@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org,
+	Yoshinori Sato <ysato@users.sourceforge.jp>,
+	Rich Felker <dalias@libc.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	linux-sh@vger.kernel.org
+Subject: [PATCH v4 14/31] powerpc, csky, mips, sh: Make the current accessors __always_inline
+Date: Tue,  8 Dec 2026 13:20:06 -0800
+Message-ID: <20261208212023.2149318-15-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -72,112 +82,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-srcu_read_lock_fast_notrace() and srcu_read_unlock_fast_notrace() are
-used by tracepoints, and their comments say they cannot be traced. They
-are plain inline functions, as are srcu_check_read_flavor() and the
-Tiny SRCU versions of __srcu_read_lock_fast() and
-__srcu_read_unlock_fast() that they call, and the Tiny SRCU
-__srcu_read_lock(), __srcu_ctr_to_ptr() and __srcu_ptr_to_ctr() that
-those call. An out-of-line copy of any of them is untraced only because
+ftrace_test_recursion_trylock() reads current->trace_recursion before
+it knows whether it is safe to trace, so reading current must never be
+a traced call. On powerpc, get_current() is a plain inline function. On
+csky, mips and sh, current comes from the generic get_current(), which
+calls current_thread_info(), and current_thread_info() is a plain inline
+function. An out-of-line copy of any of these is untraced only because
 inline implies notrace.
 
-Make them __always_inline, which implies notrace.
-srcu_read_lock_notrace() and the Tree SRCU __srcu_read_lock_fast() and
-__srcu_read_unlock_fast() are already notrace. No functional change.
+Make them __always_inline, which implies notrace. On the other
+architectures that support the function tracer, current is a register
+variable or get_current() is already __always_inline. No functional
+change.
 
-Cc: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: Frederic Weisbecker <frederic@kernel.org>
-Cc: rcu@vger.kernel.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Guo Ren <guoren@kernel.org>
+Cc: linux-csky@vger.kernel.org
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org
+Cc: Yoshinori Sato <ysato@users.sourceforge.jp>
+Cc: Rich Felker <dalias@libc.org>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: linux-sh@vger.kernel.org
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/srcu.h     |  8 +++++---
- include/linux/srcutiny.h | 12 +++++++-----
- include/linux/srcutree.h |  2 +-
- 3 files changed, 13 insertions(+), 9 deletions(-)
+ arch/csky/include/asm/thread_info.h | 2 +-
+ arch/mips/include/asm/thread_info.h | 2 +-
+ arch/powerpc/include/asm/current.h  | 2 +-
+ arch/sh/include/asm/thread_info.h   | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/srcu.h b/include/linux/srcu.h
-index a56fbe7bbcaf..929e76540f80 100644
---- a/include/linux/srcu.h
-+++ b/include/linux/srcu.h
-@@ -487,7 +487,8 @@ static inline struct srcu_ctr __percpu *srcu_read_lock_fast_updown(struct srcu_s
-  * Used by tracing, cannot be traced and cannot call lockdep.
-  * See srcu_read_lock_fast() for more information.
-  */
--static inline struct srcu_ctr __percpu *srcu_read_lock_fast_notrace(struct srcu_struct *ssp)
-+static __always_inline struct srcu_ctr __percpu *
-+srcu_read_lock_fast_notrace(struct srcu_struct *ssp)
- 	__acquires_shared(ssp)
- {
- 	struct srcu_ctr __percpu *retval;
-@@ -651,8 +652,9 @@ srcu_read_unlock_fast_updown(struct srcu_struct *ssp, struct srcu_ctr __percpu *
-  * Used by tracing, cannot be traced and cannot call lockdep.
-  * See srcu_read_unlock_fast() for more information.
-  */
--static inline void srcu_read_unlock_fast_notrace(struct srcu_struct *ssp,
--						 struct srcu_ctr __percpu *scp) __releases_shared(ssp)
-+static __always_inline void
-+srcu_read_unlock_fast_notrace(struct srcu_struct *ssp,
-+			      struct srcu_ctr __percpu *scp) __releases_shared(ssp)
- {
- 	srcu_check_read_flavor(ssp, SRCU_READ_FLAVOR_FAST);
- 	__srcu_read_unlock_fast(ssp, scp);
-diff --git a/include/linux/srcutiny.h b/include/linux/srcutiny.h
-index 47a368f945e3..0645767b5f55 100644
---- a/include/linux/srcutiny.h
-+++ b/include/linux/srcutiny.h
-@@ -89,7 +89,7 @@ void synchronize_srcu(struct srcu_struct *ssp);
-  * __srcu_read_unlock() must be in the same handler instance.  Returns an
-  * index that must be passed to the matching srcu_read_unlock().
-  */
--static inline int __srcu_read_lock(struct srcu_struct *ssp)
-+static __always_inline int __srcu_read_lock(struct srcu_struct *ssp)
- 	__acquires_shared(ssp)
- {
- 	int idx;
-@@ -104,23 +104,25 @@ static inline int __srcu_read_lock(struct srcu_struct *ssp)
+diff --git a/arch/csky/include/asm/thread_info.h b/arch/csky/include/asm/thread_info.h
+index fdd4f8ad45ac..a253a1e7d14d 100644
+--- a/arch/csky/include/asm/thread_info.h
++++ b/arch/csky/include/asm/thread_info.h
+@@ -42,7 +42,7 @@ struct thread_info {
+ #define thread_saved_lr(tsk) \
+ 	((unsigned long)(((struct switch_stack *)(tsk->thread.sp))->r15))
  
- struct srcu_ctr;
- 
--static inline bool __srcu_ptr_to_ctr(struct srcu_struct *ssp, struct srcu_ctr __percpu *scpp)
-+static __always_inline bool __srcu_ptr_to_ctr(struct srcu_struct *ssp,
-+					      struct srcu_ctr __percpu *scpp)
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
  {
- 	return (int)(intptr_t)(struct srcu_ctr __force __kernel *)scpp;
+ 	unsigned long sp;
+ 
+diff --git a/arch/mips/include/asm/thread_info.h b/arch/mips/include/asm/thread_info.h
+index 2707dad260dd..9c7ad32177f6 100644
+--- a/arch/mips/include/asm/thread_info.h
++++ b/arch/mips/include/asm/thread_info.h
+@@ -64,7 +64,7 @@ extern struct thread_info *__current_thread_info;
+ register struct thread_info *__current_thread_info __asm__("$28");
+ #endif
+ 
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
+ {
+ 	return __current_thread_info;
  }
+diff --git a/arch/powerpc/include/asm/current.h b/arch/powerpc/include/asm/current.h
+index bbfb94800415..035cb715b75a 100644
+--- a/arch/powerpc/include/asm/current.h
++++ b/arch/powerpc/include/asm/current.h
+@@ -12,7 +12,7 @@ struct task_struct;
+ #include <linux/stddef.h>
+ #include <asm/paca.h>
  
--static inline struct srcu_ctr __percpu *__srcu_ctr_to_ptr(struct srcu_struct *ssp, int idx)
-+static __always_inline struct srcu_ctr __percpu *__srcu_ctr_to_ptr(struct srcu_struct *ssp, int idx)
+-static inline struct task_struct *get_current(void)
++static __always_inline struct task_struct *get_current(void)
  {
- 	return (struct srcu_ctr __percpu *)(intptr_t)idx;
- }
+ 	struct task_struct *task;
  
--static inline struct srcu_ctr __percpu *__srcu_read_lock_fast(struct srcu_struct *ssp)
-+static __always_inline struct srcu_ctr __percpu *__srcu_read_lock_fast(struct srcu_struct *ssp)
- 	__acquires_shared(ssp)
- {
- 	return __srcu_ctr_to_ptr(ssp, __srcu_read_lock(ssp));
- }
+diff --git a/arch/sh/include/asm/thread_info.h b/arch/sh/include/asm/thread_info.h
+index 471db5173036..55b2b12c321e 100644
+--- a/arch/sh/include/asm/thread_info.h
++++ b/arch/sh/include/asm/thread_info.h
+@@ -63,7 +63,7 @@ struct thread_info {
+ register unsigned long current_stack_pointer asm("r15") __used;
  
--static inline void __srcu_read_unlock_fast(struct srcu_struct *ssp, struct srcu_ctr __percpu *scp)
-+static __always_inline void
-+__srcu_read_unlock_fast(struct srcu_struct *ssp, struct srcu_ctr __percpu *scp)
- 	__releases_shared(ssp)
+ /* how to get the thread information struct from C */
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
  {
- 	__srcu_read_unlock(ssp, __srcu_ptr_to_ctr(ssp, scp));
-diff --git a/include/linux/srcutree.h b/include/linux/srcutree.h
-index 93b76e543894..f3a485d23892 100644
---- a/include/linux/srcutree.h
-+++ b/include/linux/srcutree.h
-@@ -381,7 +381,7 @@ __srcu_read_unlock_fast_updown(struct srcu_struct *ssp, struct srcu_ctr __percpu
- void __srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor);
- 
- // Record SRCU-reader usage type only for CONFIG_PROVE_RCU=y kernels.
--static inline void srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor)
-+static __always_inline void srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor)
- {
- 	if (IS_ENABLED(CONFIG_PROVE_RCU))
- 		__srcu_check_read_flavor(ssp, read_flavor);
+ 	struct thread_info *ti;
+ #if defined(CONFIG_CPU_HAS_SR_RB)
 -- 
 2.53.1-Meta
 
