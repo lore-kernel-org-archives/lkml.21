@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727206;
-	b=MWQYHVxA5yBRsvOk2wlbYrZNmdpl8zdFw6Q0Biv1DfW5XTFsbHzYAT8RbgidXj5yUdlh
-	 hI0HtvfcqH0sreYRtLycPNTLfJEte2KYmzsrHtmMXQrCJQquM6pWxwUiJ0vXGaqPETtfF
-	 2+8M8idKKQt9IaskqTXhAEf9Gn2cGfJot5Nf51LKIf9kjJJ7qBfZ4LPXA/apbZsu/PmUr
-	 HlCQuqeSwLFnL8FG3VODonVUTF9CDK2oeVBGjjzIbFqpJaW0kl8Jdg/ajxlJaE5vARoIe
-	 hgDEVE9ZnbYx8b6LAaMDvpHtNtqbv+88hconWRs+QXL9m9pT9Ejx7e+inBFimrJFTBg==
+	t=1796727249;
+	b=Z2O/uHgS5oViWLm9IVnxMLMvYd/r8b9JCOAEKCYhFMtyAv3jXW6QXNVQktFybdAHaXZc
+	 TxNVkr06SgCz6SrFKyk9SKkxepCuvhVE4jHrdkMKQ2ho9pJMIjNRsp59VgC6XOiHp3W1N
+	 za9YpbFGb2A/q1BVGBG3q2C3krxNJknyd5sORE17/Wq9+GxRaAf6lB8rlfpfuQCX3GCSg
+	 shsnM4XKABBAM3nWMGZkhKkI9d/Ni9WPOoWWCuHRKfyG2AFrQCm/2LfJcdGBsWG78xFKS
+	 F79EZ1K/t/3X2cBo2sf9IMxHkhnTibyf9cdA9r14qkTmb2DEO4WJF8RRXiPVeygcoNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727206;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mcHtBI76Rs9F7GDFn+ogbO8KOp6NlNOmBcNR5uQLgN0=;
-	b=xDl/b0AgnIBp7P4o1y6mTXn5ZyOoOmQecPoSmdHpfmETqcCle1oX3A81/1WLx0HkAi58
-	 7gj3b0LFIPFfJ0wBWT0q2K6fYVSzsPJ4bWLtlAI6bwuWXVpeCB1JAsWRdxUoZojQBPGa8
-	 h6UJaccdxl0ZqpqGkWgvYDfUHkVxFz9X7D3jgArru2P+LHNK3kVJdCIxhBaym3CU2Al9L
-	 hEgjmX1SPQVc6BUORv06hH1LJ4I1Tt9n7Wp3aQ40TaWpK/oK3t4jdgYqZmN20jyfaElxu
-	 ARgLRFpcuALEJbPwkG/xGxMJGEJJ657t+tI5U1VjNfVY1D8cJBq0UmAtmFg6UZZZq8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727249;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Cgvh1cTTiLzW7HpNBkaJBRU7BU20Eerq/kFLGCKWmzA=;
+	b=JpBHqAZwGEV6e+5hKOO51DsX9quGeupajrc0B3wtBdnM1iVaTzypd/S9mI++2G9TzEu7
+	 I0qWqxIiUEv1X1/04eFX844RCJKrYPn2iPhHNv2MwK7jwzGtMHAU8qNKfpJaeSam/qKuB
+	 1XzvrvEC+x9Rwjvnz7Y27JINM3kTP+aj5nHSOwFOn9RpSLgqvPyEFjyI9GWmZkvBsrMnX
+	 /oybpcajlWpNOU7zClFaHfDxw2IPor/ZPe60OL3sZF3U0jt4YPU+7nkPSW8xwePR9/8op
+	 AiY8zaJqNRLj4GIPSYTzax0sVMt6Os5JT5rvN1ClE87sk6+kLKRGuUY7FPy8QO+mqwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oJ//Vaz1";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4EE606A31D;
-	Tue,  8 Dec 2026 10:53:26 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Yenv0iou;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CA5D606A32D;
+	Tue,  8 Dec 2026 10:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CA5D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJ//Vaz1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C001F00A04;
-	Tue,  8 Dec 2026 10:53:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796727206;
-	bh=mcHtBI76Rs9F7GDFn+ogbO8KOp6NlNOmBcNR5uQLgN0=;
-	h=From:To:Cc:Subject:Date;
-	b=oJ//Vaz1Z8CJ5NRJgfvbOnVpCKMElK0INi3Bz1ijVAslAKKiXPn4C0odbLfESDyLb
-	 9m/kfUgZFArGrsx85htk3MxPwv6/+wSnd6jNMDULSMM4jeZSkQQZHnsYbOuDD/R/y6
-	 vdeXKxJVvC9n361mWqGPELgRf1CWTcJLkQxxpOLFhNO1wBNQb8oaVrL6NPX5GswyeL
-	 GEOyY4z7SeXiPp1zHz2fSIA+Xc4RrFs5GpYVYxmy4iEGqdJVVt40cf0X853JGmJ12L
-	 cfpeDPw9EkF0Yvae0LfSC7zzJMoO5kY2M+lmdopxmu5hU+2WxMdvADGhybVrzrh9qv
-	 tUMS7bo6NtD1A==
-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-To: niklas.soderlund@ragnatech.se,
-	paul@pbarker.dev,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	sergei.shtylyov@cogentembedded.com,
-	mitsuhiro.kimura.kc@renesas.com
-Cc: claudiu.beznea@tuxon.dev,
-	netdev@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] net: ethernet: ravb: Stop TX queues synchronously before freeing the rings
-Date: Tue,  8 Dec 2026 12:53:19 +0200
-Message-ID: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Yenv0iou
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9D5121476;
+	Tue,  8 Dec 2026 02:54:04 -0800 (PST)
+Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3C8343F86F;
+	Tue,  8 Dec 2026 02:54:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796727247; bh=Qlh6n3koUQKl0HjHV5VE7JcNSbNSRsvseKnQGOdPynY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Yenv0iouXJ9DO5PTQJ1nBFBWtvJvNuXl9CePco6OSiaVLIor4POrgFYyWM4OY0Uf0
+	 HjO1QYJ98i4VvXBgOJcAAWhgp75PDPagJaa6cmr4BHeluqDfrfVJz5iJ8AlITVl/tH
+	 KGJkIaUXhrOL4cQo+/jIIClRGqNXi1DhavowWFXE=
+Date: Tue, 8 Dec 2026 10:53:55 +0000
+From: Wei-Lin Chang <weilin.chang@arm.com>
+To: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] KVM: arm64: nv: Remove unmapped guest stage-2
+ mapping entries
+Message-ID: <bbkmswyluqtjcnmxgozbrmkz2f74vpxymfs52ouemncdgag2mo@hrehcmfew2l4>
+References: <20261202001335.2306714-1-coltonlewis@google.com>
+ <20261202001335.2306714-2-coltonlewis@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,120 +65,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202001335.2306714-2-coltonlewis@google.com>
 
-From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+On Wed, Dec 02, 2026 at 12:13:34AM +0000, Colton Lewis wrote:
+> kvm_pgtable_stage2_unmap_tracked() can be called with a size smaller than
+> a tracked block mapping (for example, from a TLBI RIPAS2E1IS range or a
+> TLBI IPAS2E1IS with a 4kB TTL hint on a 2MB block).
+> kvm_pgtable_stage2_unmap() clears the entire block in the shadow stage-2
+> page table, but kvm_remove_guest_s2_mappings() only removes tracking
+> entries fully enclosed by the unmap range, leaving a stale
+> kvm_guest_s2_mapping entry behind in guest_s2_mappings.
+> 
+> Partially overlapping entries cannot be removed unconditionally, because
+> the tracked range may instead contain smaller page mappings in a child
+> table (such as under dirty logging) that remain valid outside the
+> unmapped range.
+> 
+> On a partial overlap, look up nested_start in the shadow page table with
+> kvm_pgtable_get_leaf() and remove the tracking entry when no valid PTE or
+> child table remains at its tracked granule size (!kvm_pte_valid(pte) &&
+> kvm_granule_size(level) >= map_size). Since kvm_pgtable_stage2_unmap()
+> has already unlinked any empty child tables, a single lookup at
+> nested_start is enough to tell whether the entire tracked range is empty.
+> 
+> Fixes: 5491980c1a41 ("KVM: arm64: nv: Track guest stage-2 mapping removal")
+> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+> ---
+>  arch/arm64/kvm/nested.c | 37 ++++++++++++++++++++++++++++++++-----
+>  1 file changed, 32 insertions(+), 5 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 78d5b18dbd2d6..3dcf2ea54873e 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -928,6 +928,27 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
+>  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappings);
+>  }
+>  
+> +/*
+> + * Each tracked range [nested_start, nested_start + map_size - 1] is aligned
+> + * to one host stage-2 granule. After kvm_pgtable_stage2_unmap() unlinks any
+> + * empty child tables, an invalid leaf at or above that granule level means
+> + * neither a block mapping nor a child table remains in the tracked range.
+> + */
+> +static bool guest_s2_mapping_unmapped(struct kvm_s2_mmu *mmu,
+> +				      gpa_t nested_start, size_t map_size)
+> +{
+> +	kvm_pte_t pte;
+> +	s8 level;
+> +
+> +	if (!mmu->pgt)
+> +		return true;
+> +
+> +	if (kvm_pgtable_get_leaf(mmu->pgt, nested_start, &pte, &level, 0))
+> +		return false;
+> +
+> +	return !kvm_pte_valid(pte) && kvm_granule_size(level) >= map_size;
 
-Testing suspend to RAM on RZ/G3S with an SSH connection active led to a
-crash once (see the stack trace above). The crash was later reproduced
-by running suspend/resume in a loop with an iperf3 server running and
-an SSH connection active; it took ~2 hours of testing to reproduce it.
+Nice, I did not recognize we can check the level returned from the walk
+while considering this method.
 
-ravb_suspend() calls ravb_close() directly, without going through
-dev_close(), so the qdisc stays active while the device is closed.
+> +}
+> +
+>  void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu *mmu, gpa_t nipa,
+>  				  size_t size)
+>  {
+> @@ -944,18 +965,24 @@ void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu *mmu, gpa_t nipa,
+>  
+>  	node = interval_tree_iter_first(&mmu->guest_s2_mappings, nipa, nipa_end);
+>  	while (node) {
+> -		unsigned long nested_start;
+> +		unsigned long nested_start, nested_end;
+> +		size_t map_size;
+>  
+>  		next = interval_tree_iter_next(node, nipa, nipa_end);
+>  		mapping = container_of(node, struct kvm_guest_s2_mapping,
+>  				       nested);
+>  		/*
+> -		 * Tracking must be conservative on removal, only remove
+> -		 * mappings that are within the unmap range.
+> +		 * Remove the tracking entry if it is fully enclosed by the
+> +		 * unmap range, or if a partial unmap left no shadow mappings
+> +		 * anywhere in its tracked range.
+>  		 */
+>  		nested_start = s2_mapping_to_nested_start(mapping);
+> -		if (nipa <= nested_start && nipa_end >= mapping->nested.last) {
+> -			interval_tree_remove(&mapping->nested, &mmu->guest_s2_mappings);
+> +		nested_end = mapping->nested.last;
+> +		map_size = nested_end - nested_start + 1;
+> +		if ((nipa <= nested_start && nipa_end >= nested_end) ||
+> +		    guest_s2_mapping_unmapped(mmu, nested_start, map_size)) {
+> +			interval_tree_remove(&mapping->nested,
+> +					     &mmu->guest_s2_mappings);
+>  			interval_tree_remove(&mapping->canonical,
+>  					     &kvm->arch.mmu.guest_s2_mappings);
+>  			kfree(mapping);
+> -- 
+> 2.56.1.911.g883d8bcb20-goog
+> 
 
-ravb_close() stops the TX queues at the beginning, but ravb_poll()
-unconditionally wakes up the TX queue it serves through
-netif_wake_subqueue(). If a NAPI poll runs after the queues were stopped
-but before napi_disable(), the queue is woken up again. A packet sent
-afterwards (e.g. a TCP ACK from the delayed ACK timer) then reaches
-ravb_start_xmit() after ravb_ring_free() has freed the TX rings, leading
-to a NULL pointer dereference on priv->tx_skb[q]:
+Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
 
-Call trace:
- ravb_start_xmit+0xb4/0x7b4 (P)
- dev_hard_start_xmit+0x90/0x140
- sch_direct_xmit+0xe8/0x31c
- __dev_queue_xmit+0x414/0xe34
- ip_finish_output2+0x430/0x574
- __ip_finish_output+0xac/0x184
- ip_finish_output+0x34/0x120
- ip_output+0x6c/0x108
- __ip_queue_xmit+0x168/0x41c
- ip_queue_xmit+0x14/0x20
- __tcp_transmit_skb+0x540/0xe34
- __tcp_send_ack.part.0+0xe0/0x174
- tcp_send_ack+0x28/0x38
- tcp_delack_timer_handler+0x9c/0x108
- tcp_delack_timer+0x14c/0x198
- call_timer_fn.constprop.0+0x24/0x80
- expire_timers+0xa0/0xd8
- run_timer_base+0x124/0x144
- run_timer_softirq+0x1c/0x44
- handle_softirqs+0x144/0x2c0
- __do_softirq+0x14/0x20
- ____do_softirq+0x10/0x1c
- call_on_irq_stack+0x30/0x48
- do_softirq_own_stack+0x1c/0x28
- __irq_exit_rcu+0xa8/0x118
- irq_exit_rcu+0x10/0x1c
- el1_interrupt+0x40/0x60
- el1h_64_irq_handler+0x18/0x24
- el1h_64_irq+0x78/0x7c
- console_flush_one_record+0x2cc/0x390 (P)
- console_unlock+0x7c/0x150
- vprintk_emit+0x210/0x2a4
- dev_printk_emit+0x90/0xbc
- __dev_printk+0x3c/0x88
- _dev_info+0x60/0x88
- dpm_run_callback.constprop.0+0x64/0x134
- device_suspend+0x148/0x464
- dpm_suspend+0x160/0x280
- dpm_suspend_start+0x74/0x7c
- suspend_devices_and_enter+0x70/0x764
- pm_suspend+0x1f8/0x2c4
- state_store+0x8c/0x110
- kobj_attr_store+0x18/0x2c
- sysfs_kf_write+0x7c/0x94
- kernfs_fop_write_iter+0x134/0x1cc
- vfs_write+0x358/0x414
- ksys_write+0x68/0xfc
- __arm64_sys_write+0x18/0x24
- invoke_syscall+0x54/0x10c
- el0_svc_common.constprop.0+0xc0/0xe0
- do_el0_svc+0x1c/0x28
- el0_svc+0x30/0x198
- el0t_64_sync_handler+0xa0/0xe4
- el0t_64_sync+0x198/0x19c
- Code: f945b2c0 1ac20869 1b028d29 1ad30921 (f821781a)
- ---[ end trace 0000000000000000 ]---
- Kernel panic - not syncing: Oops: Fatal exception in interrupt
- Kernel Offset: disabled
- CPU features: 0x0,80000000,00800050,02300a02,0800e21b
- Memory Limit: none
- ---[ end Kernel panic - not syncing: Oops: Fatal exception in interrupt ]---
-
-The TX timeout work cannot restart the queues in this window, as it
-requires rtnl_lock(), which is held by all callers of ravb_close().
-
-Call netif_tx_disable() after NAPI is disabled and the TX timeout work is
-cancelled, so that the TX queues are stopped synchronously with any
-in-flight transmission and cannot be woken up anymore before the rings are
-freed.
-
-The fix was tested by running suspend/resume in a loop for ~17 hours,
-with an iperf3 server running and an SSH connection active.
-
-Fixes: c156633f1353 ("Renesas Ethernet AVB driver proper")
-Cc: stable@vger.kernel.org
-Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
----
- drivers/net/ethernet/renesas/ravb_main.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-index 5a07cc0180d8..89ee2baf145c 100644
---- a/drivers/net/ethernet/renesas/ravb_main.c
-+++ b/drivers/net/ethernet/renesas/ravb_main.c
-@@ -2386,6 +2386,8 @@ static int ravb_close(struct net_device *ndev)
- 		napi_disable(&priv->napi[RAVB_NC]);
- 	napi_disable(&priv->napi[RAVB_BE]);
- 
-+	netif_tx_disable(ndev);
-+
- 	/* Free all the skb's in the RX queue and the DMA buffers. */
- 	ravb_ring_free(ndev, RAVB_BE);
- 	if (info->nc_queues)
--- 
-2.43.0
+Thanks,
+Wei-Lin Chang
 
