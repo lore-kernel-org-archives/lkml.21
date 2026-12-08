@@ -1,75 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763113;
-	b=1oL4mGRQNB5BPgjmuCxSjqhFZVpQggqCEQVeWHjMcZ3zXeZn6HWpAXsgh+IogXmQpG+X
-	 dpGjO+L47gZ6Fv2T/VRLqfGKR4NAuI9CkAVpf5X567kBEeujR2GDvP269i/5aoZQfJ6bW
-	 xf/chOcWi/lGT2ldp1iQHlOPmg628s113RLNn8b4IouBd9xNWwuV6pua0IusAfLtB3HqY
-	 3ZkFyVAKaC0zwqbysgLCLqPfcDuiSo3oDaYUX6rL4nZqeCQuNWzZBTbUXQhfgEPHpsooD
-	 3r0gZm2vziKCurOQmwFUP9smpEWPID/3xbzWBYKQPPosXslme45IXuhecaRRCG0llUA==
+	t=1796763115;
+	b=ks5TxkCVxr5o63QQYvqYpv0TmC2Bbc5NC05Y4/BU3nlHzAydD37pqxrqg+/8pMKViRq8
+	 pBNEKxWgdXVu/TH3FS+C4UNeEGaecfId3VdP+NwcLn5LBGeB5CXcOMB0lYuTlEIcExE0U
+	 2pxXm7Uf8QVBbYgnLTiF8ZcPjMDf3225YgdH7d6k1NCZ/gMtI+GyMr8x6w+ni5xTaFUvG
+	 l2el06vhMHn+Vubq8Dpkc429DQy7acKS3+DZfPptAZdVVjwqXMrCVR0BEdILN+Y0AP6cy
+	 ODkjO5jTEuN6o1pPUsAfRn0XF7n4QArj5SGFLqrFNuMbUjMgeIkZkV4Rood5jtLR+0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763113;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=2W1yoj9tN+7VnBBZsCuDAZFXmRTSZX/hUHl7kLGGr2g=;
-	b=DWj8A1SWAUp5oZhp+SQA954w+/bSI67/xLg0cJUaBwIW6GHxwnUvJcE/AZX//ZhZaCJ5
-	 Q1UeBGZTZ0kyzEjhA4ocwClve+j242ZeHnWmsKtMTrZ8R7uZQaxbR5O3mgHBEtAiSYHUA
-	 dMwqDLk9jSsaRThHfOKb7E+0xz07lWW4cBIV2c8ve6gzZyXPA32x9Cu2roY8t+q2ATr6F
-	 wKZpoiiviXYYgWPSb8l/xNd58Nzd4VzT/YCOLMWxFqJn2DwB/RXRA2QJv6g/AUdD9BMkW
-	 P7hbXVoQCLFJiSvN/vTDL0lpLu+/38MNLQCtdtPM51ZE3z9kCQ8Ku9vfIrBHlQ+uLzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763115;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:X-Report-Abuse:
+	 Feedback-ID:X-smtpcorp-track;
+	bh=275HUaa+4cpCk7PO96L+w9/qvXToexCvRJ94lWyTsGk=;
+	b=22Hk8xj9fFSKvOM2fJ6c9wg2H2Fhp1CINyLm/EL4lGjIixZzonKU8owG14/clFXRDhBT
+	 h9mNazHuZURuqJ6yYoHrFWwMGOuUrmr7qHvpmKU7GesMIF50wGrvlIVs5jhk7zaTQ45x+
+	 9rtcqp5NvMTiVGxS+VntKP1UE0npewcMQJ+GOA3r7H9WvqlevJYTAZ+pTuSQ3zYmUWzzi
+	 UDRr28gRNUWvHyUeEbIiCu2RSElUi9Y7CgO5DE0qUMPHkoFQoMEF2OhJj8QniSqoy6Lq0
+	 anLgAuoVJftoaZqcIdtyUGaE94w+Hk7VU70NE3p7sw1zUVrye5sLU+9wFnJAYs8CRFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XksvOIfU;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=paulson-ellis.org;
+	spf=pass smtp.mailfrom=em992990.paulson-ellis.org;
+	dkim=pass header.d=paulson-ellis.org header.i=@paulson-ellis.org header.a=rsa-sha256 header.s=s992990 header.b=HQp7nNZm;
+	arc=none smtp.remote-ip=158.120.85.99
+Received: from e3i355.smtp2go.com (e3i355.smtp2go.com [158.120.85.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7769606A33C
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:51:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7769606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FE2606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:51:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FE2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=paulson-ellis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em992990.paulson-ellis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XksvOIfU
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a0f79047so262089eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:51:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=paulson-ellis.org header.i=@paulson-ellis.org header.a=rsa-sha256 header.s=s992990 header.b=HQp7nNZm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796763112; x=1797367912; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2W1yoj9tN+7VnBBZsCuDAZFXmRTSZX/hUHl7kLGGr2g=;
-        b=XksvOIfU9GquRTGvShnIAZHEGNIBhCcFpIhaMHWozKYs8xmtpfwuiV+Mv5adblxJ+a
-         /gwcYQuJzUNhAYcdr0OLiIugOzS+X33tX4rgar4kLmmyT+n58hJAvgWZYNAj6qjCAF6b
-         1Fk4GfIPe2NMfdFCxOJt2mWw7uPY0HPeV7ZbsXPc84vOvda2r5l4ntVJSayq4AInyNq0
-         DK0Z6NSCxQtC2zelobrrBOp3bCl/iq4cfwbtokttjfPgVUk88edMzMljmwneKRieKMKx
-         WSdPLNQbjb1VcKGl1spdmzrPNvmPnBjRb6C/LsM7n024vxGFLOsap7AyKNyPNBMDOTop
-         Va5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763112; x=1797367912;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2W1yoj9tN+7VnBBZsCuDAZFXmRTSZX/hUHl7kLGGr2g=;
-        b=2TVK4fhwF6jkdSTYz/JsrhQJksurW1eDhsgUs2MPs/9jlXpfievUG2s9E+1xmGPMNS
-         BhFlnceRitP5axV3IMtvhvydGvZW1wpLBb6y5VUbKOhtFCDa5p5+KWHhHeHY1Fb5F17/
-         uPXGvU8bQqMneMug8SMl5RuPjjkxe8ZpuUFKQo/gX792ulNNmDVwVAnFsJ0SY73MupQj
-         Ixcx5doGWtICZ7f4DKQI6eSiiqCmHoF/WPjMKeHJgUcvw+/EQ+WeA3jNhgLRVYkXqonD
-         OLckIqfiAoMOoY7G/r7yyguIahj5nD8odIUBknvagED28VtsjzLaSvZuJGshEDJQBknH
-         OKYQ==
-X-Forwarded-Encrypted: i=1; AL+hErELATYdNuiGT1n+h6FdgBGYVZxnNhiuTN/B+6Okn5RYanBJu3jcjNqppnjIYhW3KH4K7403xlOn1+iWhv0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtUUU6wswHuwJDc5inSgnoCp/cnrwcV+99OOKSR7XWplLxqfrp
-	6EjAmIOL7qmZ82+o6q5PiIZfNBC2wfK06aZWLDrvVA8E6Y5/C7GLFnIR+y8XQpoLbgJIn4YcEUf
-	wYj+MYA/ViQ==
-X-Received: from dycoi2.prod.google.com ([2002:a05:7301:da82:b0:385:900:c492])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2213:10b0:376:b957:c08
- with SMTP id 5a478bee46e88-389bc5ab91dmr483387eec.9.1796763111682; Tue, 08
- Dec 2026 12:51:51 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:48:59 -0800
-In-Reply-To: <20261208204900.2063768-1-irogers@google.com>
+ d=paulson-ellis.org; i=@paulson-ellis.org; q=dns/txt; s=s992990;
+ t=1796763106; h=from : subject : to : message-id : date :
+ list-unsubscribe : list-unsubscribe-post;
+ bh=275HUaa+4cpCk7PO96L+w9/qvXToexCvRJ94lWyTsGk=;
+ b=HQp7nNZmZP6dtaAxmzssXtb5PMdXguIaUk8noUgzA5uOHgNXyavHJNmKyvZgu4ACb1us6
+ WnQJIc2b7A09V2DY6GeHshKgWOJbCnJYQJ9O90yKPkSorf6cDYDH8Q4l4dyeiVFANHEXJWF
+ OzyWtAJCmLfR4qLEuCBsor00vSgl9syC9YTq9qaT520bzJxs/DlrDw4dRq67p0ojpnqX9NA
+ 5R02/k8cF3MY4pFauN+WMkYGYT1pKDusL5EukPDvzjiUEy1jx4TLtCN0qNBtAgKZ0mrMg0v
+ tE+mvtXFCMMOQMX1X60btv2TUf9JxE5vx0/gGT1jWHW3F0h5TUVs7EQa7X2Q==
+Received: from [10.133.246.224] (helo=mail-ed1-f52.google.com)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
+	(Exim 4.100.3)
+	(envelope-from <chris@paulson-ellis.org>)
+	id 1xb2A4-FnQW0hPkRS7-gCKY
+	for linux-kernel@vger.kernel.org;
+	Tue, 08 Dec 2026 20:51:44 +0000
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so287877a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:51:43 -0800 (PST)
+X-Forwarded-Encrypted:
+ i=1; AL+hErHlwn7m5LTCJnyxGxwqfiqWRdzZc3MDMuJvpc9VeR3ccbNFRfnrG986GcZTYCnMF0Gn4IGviYxIFDDM9iY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkh3f9lH/rF9Kub2IM86RkpuEXyzzaZWr2jyVMS/U1coMJwt1I
+	cwWH2uZHVoPaCBeiPuHl6ZgVrsNuAf+VE/o7u2NSDLmOVRLz/jWGvPok/EETgTZKQaCm57VviEc
+	rio0K0B4xBKdF0nMVPjCo/h8fh9ulgls=
+X-Received: by 2002:a05:6402:370f:b0:6bb:b38b:5295 with SMTP id
+ 4fb4d7f45d1cf-6be65e2a83fmr230033a12.11.1796763103256; Tue, 08 Dec 2026
+ 12:51:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,215 +70,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208204900.2063768-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208204900.2063768-11-irogers@google.com>
-Subject: [PATCH v3 10/11] perf build: Depend on lib*-headers instead of
- archives in prepare
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+MIME-Version: 1.0
+References: <58e11487-296b-4c95-b2e3-fbe60886a971@intel.com>
+ <20261208104208.125856-1-dev@deq.rocks> <CAOo6X3_QfggPnw92NaGGm+bOhTpOkzHpLjqSK3wdEN=FvgxJcg@mail.gmail.com>
+ <20261208192546.41b29c47@kait2en-mbp15-1>
+In-Reply-To: <20261208192546.41b29c47@kait2en-mbp15-1>
+From: Chris Paulson-Ellis <chris@paulson-ellis.org>
+Date: Tue, 8 Dec 2026 20:51:32 +0000
+X-Gmail-Original-Message-ID: <CAOo6X3_5a3FXk_yq7Yk5k12uSrZkb8kV+Qn6JK3oCE6YqEv+gw@mail.gmail.com>
+X-Gm-Features: Aa3M54rj3YgdHaZnkyo1L_B9UQUgZziek5SYXw1I5V8g1XtRlXeRMq4yKoAcD-Q
+Message-ID: <CAOo6X3_5a3FXk_yq7Yk5k12uSrZkb8kV+Qn6JK3oCE6YqEv+gw@mail.gmail.com>
+Subject: Re: [PATCH v2] x86/cache: Restore AP cache state while bringing CPUs
+ online on resume
+To: =?UTF-8?Q?Andr=C3=A9_Eikmeyer?= <dev@deq.rocks>
+Cc: tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
+	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
+	linux-kernel@vger.kernel.org, rafael@kernel.org, linux-pm@vger.kernel.org, 
+	lukas@wunner.de, yu.c.chen@intel.com, Juergen Gross <jgross@suse.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 992990m:992990a9tohFO:992990sIjReWnLp8
+X-smtpcorp-track: 9z477YIlNyQe.3MVDJJIQ5StH.tRx-MQgjuio
 
-All five internal tools/lib libraries (libapi, libbpf, libperf,
-libsubcmd, and libsymbol) expose standalone install_headers targets that
-install (and for libbpf, generate bpf_helper_defs.h) headers without
-compiling any C objects. Previously, tools/perf/Makefile.perf made the
-prepare target depend on the full $(LIBAPI), $(LIBPERF), $(LIBSUBCMD),
-and $(LIBBPF) archives, made $(LIBPMU_EVENTS_IN) depend on $(LIBPERF),
-and made $(LIBPERF_UTIL_IN) and $(LIBPERF_BENCH_IN) depend on
-$(LIBSYMBOL) (since commit 96e808e5671d ("perf build: Move libsymbol
-dependency out of prepare step")), serializing compilation of perf's
-objects and pmu-events behind library compilation even though
-compilation only needs headers.
+On Tue, 8 Dec 2026 at 18:25, Andr=C3=A9 Eikmeyer <dev@deq.rocks> wrote:
+>
+> Re changing the MTRRs without disabling the cache. The hotplug path
+> disables it.
 
-Split out phony libapi-headers, libbpf-headers, libperf-headers,
-libsubcmd-headers, and libsymbol-headers targets that run only
-install_headers, and have each $(LIB*) archive target depend on its
-corresponding lib*-headers target (removing install_headers from the
-archive recipe so headers are installed once without racing):
-- Make prepare depend on libapi-headers, libperf-headers,
-  libsubcmd-headers, libsymbol-headers, and (under LIBBPF_STATIC)
-  libbpf-headers.
-- Make $(LIBPMU_EVENTS_IN) depend on libperf-headers instead of
-  $(LIBPERF) so pmu-events generation and compilation start immediately
-  in parallel with libperf and bpf-skel-prepare.
-- Remove $(LIBSYMBOL) from $(LIBPERF_BENCH_IN) and $(LIBPERF_UTIL_IN)
-  now that prepare provides libsymbol-headers (which also fixes
-  single-object builds like util/symbol.o from a clean output dir).
-- Update tools/perf/bpf_skel.mak so BPF object compilation depends on
-  $(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h (when $(LIBBPF) is set)
-  instead of $(LIBBPF), since $(LIBBPF) is no longer built before
-  util/Build and bench/Build run.
+Yes. The only difference is that as each AP is brought up the CPUs
+that are _already_ up don't have their caches disabled and re-enabled
+(with no further MTRR changes). You're saying that this is not a
+requirement, which sounds right. You're also saying that if it's good
+enough for CPU-hotplug, then it's good enough for resume. Fair enough.
 
-All link targets ($(OUTPUT)perf, libperf-gtk.so, perf-%, and the Python
-extension) already depend on $(PERFLIBS) / $(PERFLIBS_PY), which still
-depend on all full library archives.
+> If you are fine with it, could you give your Tested-by?
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/Makefile.perf | 63 +++++++++++++++++++++++++++++-----------
- tools/perf/bpf_skel.mak  |  2 +-
- 2 files changed, 47 insertions(+), 18 deletions(-)
+Tested-by: Chris Paulson-Ellis <chris@paulson-ellis.org>
 
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index 636093fdb435..ca2e63e0bd60 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -619,7 +619,7 @@ build := -f $(srctree)/tools/build/Makefile.build dir=. obj
- $(PERF_IN): prepare FORCE
- 	$(Q)$(MAKE) $(build)=perf
- 
--$(LIBPMU_EVENTS_IN): FORCE $(LIBPERF)
-+$(LIBPMU_EVENTS_IN): FORCE libperf-headers
- 	$(Q)$(MAKE) -f $(srctree)/tools/build/Makefile.build dir=pmu-events obj=pmu-events
- 
- $(LIBPMU_EVENTS): $(LIBPMU_EVENTS_IN)
-@@ -627,7 +627,7 @@ $(LIBPMU_EVENTS): $(LIBPMU_EVENTS_IN)
- 
- # The $(LIBPERF_UTIL) dependency is to ensure bpftool and vmlinux.h
- # aren't racily built for bench/bpf_skel/bench_uprobe.bpf.c
--$(LIBPERF_BENCH_IN): FORCE prepare $(LIBSYMBOL) | $(LIBPERF_UTIL)
-+$(LIBPERF_BENCH_IN): FORCE prepare | $(LIBPERF_UTIL)
- 	$(Q)$(MAKE) $(build)=perf-bench
- 
- $(LIBPERF_BENCH): $(LIBPERF_BENCH_IN)
-@@ -645,7 +645,7 @@ $(LIBPERF_UI_IN): FORCE prepare
- $(LIBPERF_UI): $(LIBPERF_UI_IN)
- 	$(QUIET_AR)$(RM) $@ && $(AR) rcs $@ $<
- 
--$(LIBPERF_UTIL_IN): FORCE prepare $(LIBSYMBOL)
-+$(LIBPERF_UTIL_IN): FORCE prepare
- 	$(Q)$(MAKE) $(build)=perf-util
- 
- $(LIBPERF_UTIL): $(LIBPERF_UTIL_IN)
-@@ -752,12 +752,13 @@ bpf-skel-prepare:
- prepare: $(OUTPUT)PERF-VERSION-FILE \
- 	arm64-sysreg-defs \
- 	bpf-skel-prepare \
--	$(LIBAPI) \
--	$(LIBPERF) \
--	$(LIBSUBCMD)
-+	libapi-headers \
-+	libperf-headers \
-+	libsubcmd-headers \
-+	libsymbol-headers
- 
- ifdef LIBBPF_STATIC
--prepare: $(LIBBPF)
-+prepare: libbpf-headers
- endif
- 
- $(OUTPUT)%.o: %.c prepare FORCE
-@@ -836,46 +837,73 @@ endif
- 
- $(patsubst perf-%,%.o,$(PROGRAMS)): $(wildcard */*.h)
- 
--$(LIBAPI): FORCE | $(LIBAPI_OUTPUT)
-+libapi-headers: | $(LIBAPI_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBAPI_DIR) O=$(LIBAPI_OUTPUT) \
- 		OUTPUT=$(LIBAPI_OUTPUT)/ DESTDIR=$(LIBAPI_DESTDIR) prefix= subdir= \
--		$@ install_headers
-+		install_headers
-+
-+$(LIBAPI): libapi-headers FORCE | $(LIBAPI_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBAPI_DIR) O=$(LIBAPI_OUTPUT) \
-+		OUTPUT=$(LIBAPI_OUTPUT)/ DESTDIR=$(LIBAPI_DESTDIR) prefix= subdir= \
-+		$@
- 
- $(LIBAPI)-clean:
- 	$(call QUIET_CLEAN, libapi)
- 	$(Q)$(RM) -r -- $(LIBAPI_OUTPUT)
- 
--$(LIBBPF): FORCE | $(LIBBPF_OUTPUT)
-+ifdef LIBBPF_STATIC
-+libbpf-headers: | $(LIBBPF_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBBPF_DIR) FEATURES_DUMP=$(FEATURE_DUMP_EXPORT) \
- 		O= OUTPUT=$(LIBBPF_OUTPUT)/ DESTDIR=$(LIBBPF_DESTDIR) prefix= subdir= \
--		EXTRA_CFLAGS="-fPIC $(EXTRA_CFLAGS)" $@ install_headers
-+		install_headers
-+
-+$(LIBBPF): libbpf-headers FORCE | $(LIBBPF_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBBPF_DIR) FEATURES_DUMP=$(FEATURE_DUMP_EXPORT) \
-+		O= OUTPUT=$(LIBBPF_OUTPUT)/ DESTDIR=$(LIBBPF_DESTDIR) prefix= subdir= \
-+		EXTRA_CFLAGS="-fPIC $(EXTRA_CFLAGS)" $@
-+endif
- 
- $(LIBBPF)-clean:
- 	$(call QUIET_CLEAN, libbpf)
- 	$(Q)$(RM) -r -- $(LIBBPF_OUTPUT)
- 
--$(LIBPERF): FORCE | $(LIBPERF_OUTPUT)
-+libperf-headers: | $(LIBPERF_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBPERF_DIR) O=$(LIBPERF_OUTPUT) \
- 		OUTPUT=$(LIBPERF_OUTPUT)/ DESTDIR=$(LIBPERF_DESTDIR) prefix= subdir= \
--		$@ install_headers
-+		install_headers
-+
-+$(LIBPERF): libperf-headers FORCE | $(LIBPERF_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBPERF_DIR) O=$(LIBPERF_OUTPUT) \
-+		OUTPUT=$(LIBPERF_OUTPUT)/ DESTDIR=$(LIBPERF_DESTDIR) prefix= subdir= \
-+		$@
- 
- $(LIBPERF)-clean:
- 	$(call QUIET_CLEAN, libperf)
- 	$(Q)$(RM) -r -- $(LIBPERF_OUTPUT)
- 
--$(LIBSUBCMD): FORCE | $(LIBSUBCMD_OUTPUT)
-+libsubcmd-headers: | $(LIBSUBCMD_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBSUBCMD_DIR) O=$(LIBSUBCMD_OUTPUT) \
-+		OUTPUT=$(LIBSUBCMD_OUTPUT)/ DESTDIR=$(LIBSUBCMD_DESTDIR) prefix= subdir= \
-+		install_headers
-+
-+$(LIBSUBCMD): libsubcmd-headers FORCE | $(LIBSUBCMD_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBSUBCMD_DIR) O=$(LIBSUBCMD_OUTPUT) \
- 		OUTPUT=$(LIBSUBCMD_OUTPUT)/ DESTDIR=$(LIBSUBCMD_DESTDIR) prefix= subdir= \
--		$@ install_headers
-+		$@
- 
- $(LIBSUBCMD)-clean:
- 	$(call QUIET_CLEAN, libsubcmd)
- 	$(Q)$(RM) -r -- $(LIBSUBCMD_OUTPUT)
- 
--$(LIBSYMBOL): FORCE | $(LIBSYMBOL_OUTPUT)
-+libsymbol-headers: | $(LIBSYMBOL_OUTPUT)
-+	$(Q)$(MAKE) -C $(LIBSYMBOL_DIR) O=$(LIBSYMBOL_OUTPUT) \
-+		OUTPUT=$(LIBSYMBOL_OUTPUT)/ DESTDIR=$(LIBSYMBOL_DESTDIR) prefix= subdir= \
-+		install_headers
-+
-+$(LIBSYMBOL): libsymbol-headers FORCE | $(LIBSYMBOL_OUTPUT)
- 	$(Q)$(MAKE) -C $(LIBSYMBOL_DIR) O=$(LIBSYMBOL_OUTPUT) \
- 		OUTPUT=$(LIBSYMBOL_OUTPUT)/ DESTDIR=$(LIBSYMBOL_DESTDIR) prefix= subdir= \
--		$@ install_headers
-+		$@
- 
- $(LIBSYMBOL)-clean:
- 	$(call QUIET_CLEAN, libsymbol)
-@@ -1129,6 +1157,7 @@ FORCE:
- .PHONY: clean config-clean strip
- .PHONY: shell_compatibility_test please_set_SHELL_PATH_to_a_more_modern_shell
- .PHONY: .FORCE-PERF-VERSION-FILE TAGS tags cscope FORCE prepare bpf-skel-prepare
-+.PHONY: libapi-headers libbpf-headers libperf-headers libsubcmd-headers libsymbol-headers
- .PHONY: python_perf_target
- 
- endif # force_fixdep
-diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
-index 7b7edf506509..e19ba8a49ee3 100644
---- a/tools/perf/bpf_skel.mak
-+++ b/tools/perf/bpf_skel.mak
-@@ -95,7 +95,7 @@ else
- endif
- 
- # Consolidated Pattern rule for $(dir)/bpf_skel/
--$(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(LIBBPF) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
-+$(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(if $(LIBBPF),$(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
- 	$(call rule_mkdir)
- 	$(QUIET_BPF_CC)
- 	$(Q)$(BPF_CC) -g -O2 \
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Regards,
+Chris
