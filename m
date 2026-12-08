@@ -1,53 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745326;
-	b=c9E6aiAWFNBrCMZFSPI7ML4+iwZWXWLRrgYzOiOzEQMqrnkZcBXr8AgIQs5guUzqSFfR
-	 zUzdrxo2o+85QYSEZAOxcrKpKqEUPB957R6kp2m2cTbYxt6YAW80rdzvj7kgBtwEABW4O
-	 tSW5DBxfsgUIWGIn25X2bZwTcelPk1H1tgymgm7dM2iAIYp3/f1cAUwwClU2P9gs+dz8F
-	 JqlYQZ5QEfJxhtNOV2eP06UHRXl5USrh2y9vTciAgEUU52zkrKFjrRK+huSJlOH++2h9e
-	 I3mP8DUg+tT6eIWoH/fmS9+K0WftI+YCmkqP2AdRYMuern/m0UJJ282ft3JJzbuS0TQ==
+	t=1796745345;
+	b=DCThGNRIHnO+p91Vd6n4xo5gCQFoDCeT0KzYm25smufaSQ8DFCoFvMO2Rk1kcEDsWAMt
+	 uBfXnZImLCzruG326suTbQDCb5hgPQ2euGpVYSOH1kmu/JjwiGuI6RYf0CnljdcH2koE+
+	 U9wmzpXkJrYRads9DM6AthJmfwHDS6iqKSXHa0leCIZ9h1bNDr03Tb1HtoGh6WuVJ5nRV
+	 JEm6PWfBqX9ze0YiF8f0uh1N9nuKelBo2MzZQOqr/CceMHERAzocoe5wIUGK11WG7jsL+
+	 D6m9oLpL5QFHd4ZvDLzFHzGkUqaUQJH2a2l4fB/jNE/aw6aRHy0Uz4ZPsG66ddT6Zag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745326;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=F9BY1FJ93j3T//x1HuPhfRSvKZxbzhDX8fYGcyMhXkE=;
-	b=XH/6eTtcU4HRd5mo16/pNLLchrhlgaIJsqztwO+6jI+dWSojSBi7o1uoCtJVPyblV/ox
-	 osBY/yDkgvIatSzs5TJc5s8FOLWtbkTKoa+5x2ZieFdHRLGBlCQwJLl1eyheabCMujrXS
-	 C1fdZAYPgENMe+jlBu/WdXdxytTEInhriDPHKoZK6t1Bza3FCMRpZjIOmfwKOqRDnjjSM
-	 wt1KZxzBeoP4xKQI5NbuLM1bmJWXpCpyDnM55s2KFRO4W0gxiysGK5lV1rWVxVu/iO3EW
-	 C1G/gRJTcpvVjrekkgmiz0vvsnsvfu14lomTUYPxgwW3NOxvFDi0O4YnFK1CTKg24PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745345;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=d01U1hx5JGaQfREQKAUu0tIVOdqVD4FXXwIEg7KpPEY=;
+	b=Gbkp3Yr8jQFzpCSRdQQQcQyuZL8NinEweswmFP9CWw+FMR9nWU4JZsdAVelii//H5igW
+	 U2Yk8bxlhySOv9IgpoohahObadMA+MC9GKub9EOoH4wuJzbukwPQoIGdyfXRU0IHch+r/
+	 /ZZwUOal9VQq6t3EvKuChgPiy/vkJDes4OuNxVCsM3h3LwFzra0SHyyhHlOQ+W8f9rLG6
+	 F89bIdv0LQV3gabwELk/a1SylXmGe1Myy50iDFcjHKxJZsqScZJBeS3reK74mvJg8aZ8p
+	 HMtOKedjdNTh0dXeNcoMkEYPw1j0c1rRoMyT8usT4DiXrbYncPKboeROUH8oQDSi7MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ujoyJ8wJ;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=POzWv0dO;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80923606A31D;
-	Tue,  8 Dec 2026 15:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80923606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C49A606A685
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C49A606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ujoyJ8wJ
-Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702ddf003;
-	Tue, 8 Dec 2026 23:55:22 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: ath11k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 3/3] wifi: ath11k: validate wmi_mac_phy_caps and bounds in service ready ext
-Date: Tue,  8 Dec 2026 23:55:18 +0800
-Message-ID: <20261208155518.34544-4-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
-References: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=POzWv0dO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796745344;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=d01U1hx5JGaQfREQKAUu0tIVOdqVD4FXXwIEg7KpPEY=;
+	b=POzWv0dOuIh8oQA21k7hBJR+PsdKQoc0yVDhXMgxGxP/u3ik1SpjQ0DhVAh5cxml6vdTF9
+	TvvfGnv6mKBCYLX6akRHvs4TYe4nuzYfvhpavhlHZ22tYz/G8dj3RBLtThL34Khna7zzON
+	S7u8N9DUxIidK4SExYq53MjyppRvj/s=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-248-56YM6GApMp6hTeSPY59uDQ-1; Tue,
+ 8 Dec 2026 15:55:40 +0000
+X-MC-Unique: 56YM6GApMp6hTeSPY59uDQ-1
+X-Mimecast-MFC-AGG-ID: 56YM6GApMp6hTeSPY59uDQ_1796745338
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5D5E1192FDD0;
+	Tue,  8 Dec 2026 15:55:38 +0000 (UTC)
+Received: from gmonaco-thinkpadt14gen3.local (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E0EEB195608B;
+	Tue,  8 Dec 2026 15:55:35 +0000 (UTC)
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-trace-kernel@vger.kernel.org
+Cc: Gabriele Monaco <gmonaco@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Nam Cao <namcao@linutronix.de>
+Subject: [PATCH v2 0/2] rv: Adapt handle racing preemptions in nrp
+Date: Tue,  8 Dec 2026 16:55:05 +0100
+Message-ID: <20261208155507.242272-1-gmonaco@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,106 +79,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2565ddebf03a1kunm1e5642b07760
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUwaVkxDQ08dHUtCHUwdSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
-DKIM-Signature: a=rsa-sha256;
-	b=ujoyJ8wJwB/LTvDsx8cwVpTFnhY029XRpt+diqUwP2ZxyHkawQN6mrrkDwtbQavCgGO+f+B5EAQhIhzSZygkvGycBJutOToX36reMCJfXxEjkdQYy3Jjybsbb410MTaiVFNrMqFuRD7uqbE1GB0eGZR563CJRx6cyT14JsY45Eg=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=F9BY1FJ93j3T//x1HuPhfRSvKZxbzhDX8fYGcyMhXkE=;
-	h=date:mime-version:subject:message-id:from;
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-ath11k_wmi_tlv_svc_rdy_ext_parse() processes TLVs in arrival order. If
-WMI_TAG_SOC_HAL_REG_CAPABILITIES arrives before the
-WMI_TAG_MAC_PHY_CAPABILITIES array (or when that array is omitted),
-svc_rdy_ext->mac_phy_caps is still NULL when
-ath11k_pull_mac_phy_cap_svc_ready_ext() is invoked. Because
-ath11k_pull_mac_phy_cap_svc_ready_ext() does not check wmi_mac_phy_caps
-for NULL, it immediately dereferences mac_phy_caps->pdev_id and panics
-the kernel in softirq context.
+As Prateek pointed out and Andrea validated, the schedule_entry event
+may be seen before the set_need_resched event that caused the
+preemption. This rare race can occur because the schedule_entry is
+emitted before taking the rq lock and is now emitted after the flag is
+visible. [1]
+The nrp model expects a strict order and catches this as a violation.
 
-In addition, ath11k_pull_mac_phy_cap_svc_ready_ext() iterated up to
-hw_caps->num_hw_modes without bounding by svc->n_hw_mode_caps, and
-indexed wmi_mac_phy_caps + phy_idx without checking phy_idx against
-svc->n_mac_phy_caps.
+Add a branch to handle this inverted order. Essentially allowing a
+preemption provided the set_need_resched is visible before being done
+scheduling (switch out or sched_exit if there was no switch).
 
-Pass svc_rdy_ext directly (matching ath12k), check wmi_mac_phy_caps for
-NULL, bound hw_idx by min(hw_caps->num_hw_modes, svc->n_hw_mode_caps),
-and reject phy_idx >= svc->n_mac_phy_caps.
+The nrp model is now transformed to a HA to validate the TIF is set
+during preemption. This triggers a useless timer cleanup callback.
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
- drivers/net/wireless/ath/ath11k/wmi.c | 25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+The first patch in this series skips the cleanup callback when not
+necessary.
+The second patch is the main change described above.
 
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 6695b3f..43f2cba 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -366,24 +366,26 @@ static int ath11k_pull_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
- 
- static int
- ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
--				      struct wmi_soc_mac_phy_hw_mode_caps *hw_caps,
--				      struct wmi_hw_mode_capabilities *wmi_hw_mode_caps,
--				      struct wmi_soc_hal_reg_capabilities *hal_reg_caps,
--				      struct wmi_mac_phy_capabilities *wmi_mac_phy_caps,
-+				      struct wmi_tlv_svc_rdy_ext_parse *svc,
- 				      u8 hw_mode_id, u8 phy_id,
- 				      struct ath11k_pdev *pdev)
- {
-+	struct wmi_soc_mac_phy_hw_mode_caps *hw_caps = svc->hw_caps;
-+	struct wmi_hw_mode_capabilities *wmi_hw_mode_caps = svc->hw_mode_caps;
-+	struct wmi_soc_hal_reg_capabilities *hal_reg_caps = svc->soc_hal_reg_caps;
-+	struct wmi_mac_phy_capabilities *wmi_mac_phy_caps = svc->mac_phy_caps;
- 	struct wmi_mac_phy_capabilities *mac_phy_caps;
- 	struct ath11k_base *ab = wmi_handle->wmi_ab->ab;
- 	struct ath11k_band_cap *cap_band;
- 	struct ath11k_pdev_cap *pdev_cap = &pdev->cap;
--	u32 phy_map;
-+	u32 phy_map, num_hw_modes;
- 	u32 hw_idx, phy_idx = 0;
- 
--	if (!hw_caps || !wmi_hw_mode_caps || !hal_reg_caps)
-+	if (!hw_caps || !wmi_hw_mode_caps || !hal_reg_caps || !wmi_mac_phy_caps)
- 		return -EINVAL;
- 
--	for (hw_idx = 0; hw_idx < hw_caps->num_hw_modes; hw_idx++) {
-+	num_hw_modes = min(hw_caps->num_hw_modes, svc->n_hw_mode_caps);
-+	for (hw_idx = 0; hw_idx < num_hw_modes; hw_idx++) {
- 		if (hw_mode_id == wmi_hw_mode_caps[hw_idx].hw_mode_id)
- 			break;
- 
-@@ -394,11 +396,11 @@ ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
- 		}
- 	}
- 
--	if (hw_idx == hw_caps->num_hw_modes)
-+	if (hw_idx == num_hw_modes)
- 		return -EINVAL;
- 
- 	phy_idx += phy_id;
--	if (phy_id >= hal_reg_caps->num_phy)
-+	if (phy_id >= hal_reg_caps->num_phy || phy_idx >= svc->n_mac_phy_caps)
- 		return -EINVAL;
- 
- 	mac_phy_caps = wmi_mac_phy_caps + phy_idx;
-@@ -4918,10 +4920,7 @@ static int ath11k_wmi_tlv_ext_soc_hal_reg_caps_parse(struct ath11k_base *soc,
- 
- 	while (phy_id_map && soc->num_radios < MAX_RADIOS) {
- 		ret = ath11k_pull_mac_phy_cap_svc_ready_ext(wmi_handle,
--							    svc_rdy_ext->hw_caps,
--							    svc_rdy_ext->hw_mode_caps,
--							    svc_rdy_ext->soc_hal_reg_caps,
--							    svc_rdy_ext->mac_phy_caps,
-+							    svc_rdy_ext,
- 							    hw_mode_id, soc->num_radios,
- 							    &soc->pdevs[pdev_index]);
- 		if (ret) {
+[1] - https://lore.kernel.org/lkml/arqhnt6lW8qiCo19@gpd4
+
+To: Steven Rostedt <rostedt@goodmis.org>
+To: linux-trace-kernel@vger.kernel.org
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Andrea Righi <arighi@nvidia.com>
+Cc: Nam Cao <namcao@linutronix.de>
+
+Gabriele Monaco (2):
+  rv: Skip HA auto cleanup for monitors without a timer
+  rv: Adapt handle racing preemptions in nrp
+
+ Documentation/trace/rv/monitor_sched.rst | 49 ++++++++++++++++++---
+ include/rv/ha_monitor.h                  |  5 +++
+ kernel/trace/rv/monitors/nrp/Kconfig     |  6 +--
+ kernel/trace/rv/monitors/nrp/nrp.c       | 55 ++++++++++++++++++++++--
+ kernel/trace/rv/monitors/nrp/nrp.h       | 48 ++++++++++++++++++++-
+ kernel/trace/rv/monitors/nrp/nrp_trace.h |  4 ++
+ kernel/trace/rv/rv_trace.h               |  2 +-
+ tools/verification/models/sched/nrp.dot  | 20 ++++++---
+ 8 files changed, 168 insertions(+), 21 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-2.34.1
+2.56.1
 
