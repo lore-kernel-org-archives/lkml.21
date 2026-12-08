@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715161;
-	b=iWHgNLvl8cBzhJ/qsVGiRxgW5i1P8HQ6akcr844Enln7weEW2HqxUMVzjITD1Pxr6AUp
-	 H//WlF1RaHPCeR3ZdxQKKAqDSEx+Zx9Cy1QhMtYDYiZvfM2XhTbWgYUIoN++SECefmlkH
-	 BPnsgieK0eY1llcjkewLDy/EpjANdSr0sRqCwCks8fnXVwif3oSl4vDdNUbnEmVBz+9sR
-	 2ZoLu44c5ZBJLFkga0Y5Yqjbn4+BC3SA6Y4FXQ57KvQsrC3Bvtw9giZ7+Xo9j8oQyNaEd
-	 k0D4x07TJNEjfIYSAugwjq9wxqFOz1YHP9aviBl9wuPr+Vl36yKlccL0T8CpNusnYbw==
+	t=1796715164;
+	b=V3WDS8MmqMTr5sFl63rLwdVXZRqdaJj7X68D1II26fm8H1pwVqmxvNODbACeucgWWVot
+	 qEP8km9du2zf6ey5KxHYjk2uoqLV/Ocn4QDGJ+/fAUwbMnGEgua+PXkctKDLlfqyE+yf4
+	 V80i4QGf3yX8zPx0vygukfqlWydo4HHJDd9/M7xMoCiYgOIzk8VRVQUz19cCvIKzv2ZPQ
+	 o5BM5K5I+egQzrCrD+TrL/oECAGCSME1OgqnbM44+OlzDxNVCfIGkhFINB4bIT1OQrZIK
+	 kRIsoXS7ZdkLuEpk1ud0xigoOSoW9IYaoB5ZzNlbqVct5FrQ6pqx497/WrtOqfBnMSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715161;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=dVoiYRuMK20rI24w2hrysjNjSGJnOKCRC/QD9MSE4Us=;
-	b=OkKbbz1X1ywBVhx440gDhgeKIYAcAp93+fAqEmKI1UOSt8DhSHBXdUV1UdjjkTwOAN8h
-	 /UnDHnEy1A2sU0HNsmzo6OujAI9iqWOysIFSxdA1R1AxBQmaXRHU8NRPKjVYKuXbcWlxo
-	 qx/Exu2gQvOnQ9H/A2kbO41ETiplihZ5ETPxlEZG4Ao/nwVarVHNnBwNlVML22U8hQJQ0
-	 cMrjNqkmPPS5061wVEvvQd2nVgb7ksrSKmQb3l+TGh2sW9AnnXkWV/1icGKENkU0DvLdg
-	 fOLGsUg5s4AFSEHS+W8vQNkocHpROfsZpZxKkMEPQiN1rJkDsC07MKyVbzIOSZpKx6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715164;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0HybB3yNfQ2JCadpMIK7brCm14bLGjghTvWfiPte2k4=;
+	b=UHO0jFKA04jZEi8tpe6dqxKSpVjA2/rgdWX6G/cxzNImiHuU+e1cC3AsSjpRev+z3GaO
+	 wxrPrQgOrRi5krzFIvr4QQnrafnIzvOkWTBYv8dWEMkfp6HcUbxFHa4fhc0cln8nHqgP+
+	 9m2taopeWwZGaVR7P9JIdykvr2EVms/XRSl4/KfExCrAvWpZntMcvaLYEdB+lW9xS5axi
+	 lx/X1KQDGstjZBIg+sUz1dy1hsDIxZ0zc8eoSEgb4LeH3KvcL11gkMxuB8ixrmvltkfLg
+	 lyaFXggt/QfVv2VcIJW44JmQjzDglirXM6r+eFo6kLfdsGuApV8DWz39yeYNdy0Fd3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeyRWT+U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vK5uvj6p;
+	arc=none smtp.remote-ip=91.218.175.41
+Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CEA3606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D13606A339
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:32:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D13606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeyRWT+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7901F00A13;
-	Tue,  8 Dec 2026 07:32:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796715161;
-	bh=dVoiYRuMK20rI24w2hrysjNjSGJnOKCRC/QD9MSE4Us=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=CeyRWT+UqoSsOLDb5Yk3CZMS0WJeRq+nesrbdkzrMut2jA1aZm+H2N1Ay70Yinu7r
-	 pCSAOF6bP78/XQC/wzii/3MtF7AExKIl1BZRhhk1N40gtZNUvuKrqOtT+C7PjUnPET
-	 Hsv7D6AsVwGrUGcsZ53kx2AnhomQcdMYNtaKfkIf2SFtEb+R5DFZOmtynzbnlEzgUO
-	 TwS3OvzMb9qnCecZEWDITLzR6tkS7v5XNY3XjTHopmwWSj8Bq1Z6/2CJnEw2nizUQx
-	 nKk4TP5Aiq/cmEKsCGQJttvWfxWZzgxnRKjep/IX4TvyJZzKiBoxlB9kC5bfw599p4
-	 H1Xt2v1aSd20A==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Sascha Bischoff <sascha.bischoff@arm.com>, Marc Zyngier
- <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Radu Rendec
- <radu@rendec.net>, Timothy Hayes <timothy.hayes@arm.com>, Catalin Marinas
- <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, "Rafael J.
- Wysocki" <rafael.j.wysocki@intel.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Fuad
- Tabba <fuad.tabba@linux.dev>, Sascha Bischoff <sascha.bischoff@arm.com>,
- Sashiko AI <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v4 00/13] irqchip/gic-v5: Fix misc IRS and ITS host
- driver issues
-In-Reply-To: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com>
-References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com>
-Date: Tue, 08 Dec 2026 08:32:37 +0100
-Message-ID: <877bhkjkh6.ffs@fw13>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vK5uvj6p
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Naxe3XsOYOs72ZwppRc7jU4HFQu7QW1YvZgPe3NBILk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796715161; v=1; x=1797319961;
+ b=vK5uvj6p00dnpEfnkv2/r/zX7qz3gicbDAgolCmCt91fWO2o2w8MfWtXQSF77T52ENdMHXbv
+ XXsUNCE4nlz61iicthBojrvhlNHvIYnzel/d008SIN/EenkBBvKc2npYhL9XmTizpn/QBu73qE/
+ 2W4LF7WOB2CP7eX7TWV5i7z8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c33775679eef33ae;
+	Tue, 08 Dec 2026 07:32:41 +0000
+X-Mizu-Trace-ID: c33775679eef33ae
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8e02ce6b-a999-4ac7-95b8-4ed05e463043@linux.dev>
+Date: Tue, 8 Dec 2026 15:32:21 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,32 +58,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf] bpf, sockmap: Disable the stream parser
+To: bpf@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ Jakub Sitnicki <jakub@cloudflare.com>, Sechang Lim <rhkrqnwk98@gmail.com>,
+ Mattia Meleleo <mattia.meleleo@coralogix.com>, Michal Luczaj <mhal@rbox.co>,
+ Kuniyuki Iwashima <kuniyu@google.com>, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261208070355.151149-1-jiayuan.chen@linux.dev>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261208070355.151149-1-jiayuan.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 25 2026 at 14:40, Sascha Bischoff wrote:
-> This series fixes issues in the GICv5 host IRS and ITS drivers.
->
-> The ITS invalidation serialisation fix addresses Sashiko's report of a
-> race between event and device invalidation commands [1]. The other
-> patches fix IRS allocation and routing, ITS table selection and cache
-> maintenance, ACPI coherency handling, and resource cleanup. The IRS
-> synchronisation change prepares for upcoming KVM callers.
->
-> Since v2, Fuad reported missing cache maintenance and L1 invalidation
-> when allocating an L2 device table, as well as unsafe table cleanup
-> after a hardware timeout [2]. This revision includes his L2
-> device-table cache-clean patch and fixes for L1 invalidation and the
-> host ITS timeout paths. The L2 IST timeout patch is deferred at
-> Lorenzo's request while he reworks the approach.
 
-I wanted to pick this pile up, but stumbled over the following:
 
-    1) All but patch 3 have a Fixes tag
+On 12/8/26 3:03 PM, Jiayuan Chen wrote:
+> The stream parser of sockmap keeps producing bugs, and the fixes for
+> them keep uncovering new ones [1].
+> 
+> The parser has been there since sockmap was added, and a verdict prog
+> could not be attached without one. Commit ef5659280eb1 ("bpf, sockmap:
+> Allow skipping sk_skb parser program") dropped that requirement, a
+> verdict prog alone is enough now. We are not aware of any user of the
+> parser today. It also clones every skb, which is expensive and does not
+> fit sockmap's purpose of forwarding in the kernel.
+> 
+> Mark BPF_STREAM_PARSER as BROKEN, so it can't be enabled anymore.
+> Attaching a BPF_SK_SKB_STREAM_PARSER prog then fails with -EOPNOTSUPP,
+> as it does today on a kernel built without the option. The rest of
+> sockmap is not affected.
+> 
+> There is no Fixes tag on purpose. This does not need to be backported,
+> older kernels can keep the parser as it is.
+> 
+> The selftests that use the parser are removed only to keep CI working.
+> The rest of the cleanup, including the kernel code, will be done in
+> bpf-next.
+> 
+> [1] https://lore.kernel.org/bpf/DNATQZRSALHZ.3VEYGIOVIMDFN@gmail.com/
+> 
+> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-    2) Patches 4,5,6,8,9,12,13 have a cc:stable. The others not..
 
-That's confusing at best and I have no idea what's the plan here.
-
-Thanks,
-
-        tglx
+CI failed. I didn't run the tests after my last modification.
+ 
+pw-bot: cr
