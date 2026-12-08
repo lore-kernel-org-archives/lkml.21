@@ -1,78 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796731795;
-	b=QUHJ6uusCAwXkmiOLpegozpfsPQXKv1XcmVC5fXOu8N+s7D/gTY1S2RrDw89oqVWcQfB
-	 1oC0ocARaaYdduToHRNz3mY7X8gvib1uqLpW3s/E3qckKLIgC0XzR9tTAXK/WH+42Ljdi
-	 JZG06pN/+rcpeR4VliKg3DxRNHGFb+Dnkhk7u9t0pw1eYenC3vshePW+HQJJ3675ZpdL7
-	 m6nhPmRQ45iB4COBWWPe47XoYGX8EpFgYrIf6csO6J48zlfiSf5VkL41JYyHPh2mO/SHH
-	 mtvzdTqVrtHM6p1x5WXDvXrDR36HZ96b3qWR7FhB+nPbpYmOP9aTjcEy5hZu5kBA/0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731795;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
-	b=zngKZvHdral16TmHYKzRQ9SWuIgqGsZEQ3DsqDxwo7Qb4etcLBw89U5jqf844O6v4O4C
-	 7AS1nK0d86l5itD/PPxbUB1YtnNEWbBIPLHa4m0rjTE/wbt6+u6NAhP5E4e2ntgwIklP4
-	 mAik4LYYGsJgYQA/r9JrnU4/Za1jyMImoJHlkyzaIyiUId8eJ5MCRvIl+Iyurd7zUWQ3J
-	 rIaFmC7P+q6Qudfg7hbzBy2LiQBfS17/jd0aFsAbuQAEO+TDRKpzWscgbXf9kZVOGvfrg
-	 PsNy9VG/QfccgtIJWRD4TdKOaFVo3wsEGn1WljGll8DO75W5H/+ZLgIcnRn9S5/SzCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F4306Nx/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC97C606A32F;
-	Tue,  8 Dec 2026 12:09:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4306Nx/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796731795;
-	b=GzvbfT/GcM+uTp30Njd6lSPrbWkVOfCd5QwdSPzgVBxHpXvU0hev0HviOgVcG6mESfdM
-	 haxm/hWHhHSlyDhYUgLICXes+PmcNa/oujiLGaEvrXBh7UJC6j6bWmgC9ATA1+VVRvQi0
-	 lD1pPKs+vdMOUyrIElbf9ktFPUL39Fs2K8KgG+Av/CdLSo1zxWlLAZ1PSk+bRpfTpr/Rl
-	 WDaCD3O1xga2ag3M7pjEgu+rO68eEPLluulAuGx6jjSFRnIpfm9Z4n22L5iuASDT2J+sV
-	 zVbKLTK07r/vn5Rg0YHjDz8hGF8V/KZLggo7o1n2SEqG2mQ7nDrzAile6hM1b270XhA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796731795;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
-	b=o5hPXyy3iNVRrSoPuEOGJpZ4sZknp88D9blQ32b5cJ/yaIKfPK4MpOkLIEe71GZXjHwv
-	 cLbyP5bTpFRBcmzkwxMtn1WC6UtCNIb1XKq5Wk7uU+wOXbjL3uVHL+CZO/JAG3IwwWwcv
-	 zJIFR+7NWIEJXvlOToFiLcEPNRiC3D2EhdXSltcQ71xxFXyHe7MzcH3Lk95vsK6w5OxAR
-	 X6KDbjZwpxWVeN9aOLqpp4azBSf40oQt1H5bj5GrabxtO7yudYcF1jJj2uORy2IpvD1nd
-	 Yhuq155oLkEE1djU6N00ykScriR9M1dj5XTOpEMgwXPbcgSYhlUJCo6zNhu7p/ASMxw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796731857;
+	b=kzQ+A63Ked+JmWzWgKTIuHsT39OfzSCeFnkYr2AdOu+ZkCnlaH0NjU849u7R/uGRKQBu
+	 R7rlDAFx3kPRsCOpEQHcRJl81UfFz7rj2bHVGZGZwFi8I4geLzoh6Mjo5bFJZ7tdLoAvv
+	 ejEEhf79wwVsjVNHR5obdd7gmjnRLixJcyAsAncQBn0FJfX5aigzqa/KEUCyW1MUk95xF
+	 Qfhy0RuX/iVH7Slp8R1iRTCriJyQmYWAXrDYfzE7hUn/GmrspmPGVHL1lyDs47UP7qzaQ
+	 bnqxIkdHHgk2kGQojw53aPUn7YOsJXjH22X77wjjydalIZgsItq6BBrlHXXihn9+5Cw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731857;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=d8PiexdK9Xli2rGKkLj27N/oZnAeqyEINowgVXGV3qA=;
+	b=Z8pN7vf00W/ZVdw0A9+DsMmK4K7b0K8UMjiqZB0HpAta371y15zO2NI+toZFTYU6Dwt+
+	 5Yz9Ca7iUxTy27bGd+tFMDW5HWzzDNUsHd+wZvO9fRde9WR4m19OEhskMaC/IujVlS56V
+	 8euh+VWoe1iJoYUokMibLajMEmf01J7A5HDoNP4w4uTgCbbD9bgIAseAVII0KHCyi6Lc/
+	 pPm2RnL9ilvkJ81gkeWiNjdYGXflUIaI7iuzMSohC9zScBu5sKhkO61e2Vi741clNUi1O
+	 t5eDZnZ2+5ZwXlnelGIze3VIxWJ8QOJDgTHfcLGQJZNUlBcgKDu9A+ZVn4QHDeWffrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="DxjC/8Eg";
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 06AA51F0092B;
-	Tue,  8 Dec 2026 12:09:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731795;
-	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=F4306Nx/nCvm9ycw4sd+7KYHmiN95mXg95nYdcWS2+/gOF6c2iaWBb6ilrCffLwH8
-	 dE8VgqbuoBd0mXztk/j2f7bnUzpBJMg5Zs9oFoBjtTUoE9MEURGoHfLm1RZpDuXK2r
-	 tz1+mggqzituCiCwyHa303I4iPqCpLJZhue0jc2L5Giz9wufRe2HN1CjhyhbvT3PQA
-	 iTa2X1M7yqo4rbBu0ewTeIqtR6Idzkzyl8DkkSIcm/CnSoKdydvsI/zf71V7aHPN5C
-	 uQPMpAheXApWyt6eloqsUNigToejfWOUTPNm6JnAjPJceqJEE4uTLPQspGm31pAfNF
-	 F4zL0JJlWuvDw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 87A28512F2;
-	Tue,  8 Dec 2026 12:09:54 +0000 (UTC)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1_via_B4_Relay?= <devnull+sariorkunemin.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:09:54 +0300
-Subject: [PATCH] usb: dwc2: don't drain one word too many from the RX FIFO
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A63606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:10:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=DxjC/8Eg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=d8Pi
+	exdK9Xli2rGKkLj27N/oZnAeqyEINowgVXGV3qA=; b=DxjC/8EgK+7WlwD5EaMb
+	5x7AG4NnZMtk/qpWwTjJ3aNU0+ByDAt5yt2NECgpT6e7jk5XuN8xApfMW1lGey7n
+	678REsMh4MdeumdrW/+IRkVTZpu/L6x8jfsU1KdLfkFL1Sysw68k+tWy7fbA8SgP
+	WPoK6eZvrOuWAzDWu0YcSrA8mNYNlgru/guRwTHLA5gb3y4OpaPpftZKRTG1EtST
+	rXy57FNEFxEhd/0kaKxNrmbpxc9u35jYSTFLM0qwO+FGasF43/qGoObU3/S1y2qg
+	pjSDIAVI7qXQlSIQyOm8gJTNqg3ubA1S4WI056gWZAJTIiVeYSEVJNFD2OCZxq4f
+	eA==
+Received: (qmail 2297162 invoked from network); 8 Dec 2026 13:10:54 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 13:10:54 +0100
+X-UD-Smtp-Session: l3s3148p1@uj/mOx5ixJMujnsb
+Date: Tue, 8 Dec 2026 13:10:53 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 06/13] mmc: renesas_sdhi: Guard host->cmd access in
+ internal DMAC issue work
+Message-ID: <axfzyZp-fm0N20Cj@shikoro>
+References: <20261123191703.179283-1-lee@kernel.org>
+ <20261123191703.179283-7-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,76 +68,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-dwc2-rx-drain-v1-1-8ad7a9051cd6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBA0auQWTsJUCLGqxgXFAYdF2gGtU0Id
- y/W5Vv836CSMFU4qwZCX678LAPmoCDeQ7kRchoGq+3RWH3CtESLsmKSwAVJO+ezn0KaPIzmJZR
- 53X+X69/1Mz8ovn8T6H0DoLnqmnEAAAA=
-X-Change-ID: 20261208-dwc2-rx-drain-e0447f73ad37
-To: Minas Harutyunyan <hminas@synopsys.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Haofeng Li <lihaofeng@kylinos.cn>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796731794; l=1851;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=klevGYjEkzU8ZjFqsLgqQEUtQC806xf5pyec8dL38UQ=;
- b=O0Q2/pQNSapx77fN3qyvKhUMC9vRc9eb75JznIb7DWEIoQiYnGhVF7blfs/UHNXOD9hlwblGT
- 6qLuLFI1hknBofDKI6bjpE+NJ2PuWrOTrXVo/DGS3FC6I3OC1L/wJy/
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-X-Endpoint-Received: by B4 Relay for sariorkunemin@gmail.com/20261103 with
- auth_id=1408
-X-Original-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Reply-To: sariorkunemin@gmail.com
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="knGXi/rv7LhRHf28"
+Content-Disposition: inline
+In-Reply-To: <20261123191703.179283-7-lee@kernel.org>
 
-From: Orkun Emin Sarı <sariorkunemin@gmail.com>
+--knGXi/rv7LhRHf28
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-When an OUT packet is larger than the space left in the request,
-dwc2_hsotg_rx_data() reads DIV_ROUND_UP(max_req, 4) words into the
-request and then drains DIV_ROUND_UP(size - max_req, 4) more words.
-If max_req is not a multiple of 4, the word holding the last bytes of
-the request also holds the first dropped bytes, so the total is one
-word more than the packet holds. For example, a 64-byte packet with one
-byte of request space left reads 1 + 16 = 17 words from a 16-word
-packet. The extra read takes a word from the next packet, and later
-packets on that endpoint stay out of step with their GRXSTS entries.
+On Mon, Nov 23, 2026 at 07:15:50PM +0000, Lee Jones wrote:
+> renesas_sdhi_internal_dmac_issue_work_fn() unmasks TMIO_STAT_DATAEND and
+> dereferences host->cmd without holding host->lock or checking that
+> host->cmd is still non-NULL.  If tmio_mmc_reset_work() times out and
+> clears host->cmd under host->lock after tmio_mmc_cmd_irq() queues
+> host->dma_issue, or if unmasking TMIO_STAT_DATAEND allows a concurrent
+> data-end error completion to clear host->cmd via
+> tmio_mmc_finish_request(), evaluating host->cmd->error triggers a NULL
+> pointer dereference.  Unmasking TMIO_STAT_DATAEND outside host->lock
+> also races with concurrent updates to host->sdcard_irq_mask.o
 
-Drain only the words of the packet that have not been read yet.
+Doesn't that apply to the sibling as well?
 
-Found with AI-assisted code review (Claude Code).
+> Acquire host->lock across renesas_sdhi_internal_dmac_issue_work_fn() and
+> bail out if host->cmd has already been cleared, matching the sibling
+> system DMAC implementation.
 
-Fixes: 44969e9a46ff ("usb: dwc2: truncate PIO RX FIFO reads to the request's remaining space")
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
-No reproducer was run and the fix is not runtime-tested. Build-tested
-with LLVM=1 W=1 and USB_DWC2=m, USB_DWC2_PERIPHERAL=y.
----
- drivers/usb/dwc2/gadget.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+In general, this seems to be a good idea. But the sibling acts on
+host->data, not host->cmd. Or does this mean 'host'-access in general?
 
-diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 6c8a9f05ff..cb3bc920a8 100644
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -2334,7 +2334,7 @@ static void dwc2_hsotg_rx_data(struct dwc2_hsotg *hsotg, int ep_idx, int size)
- 		 */
- 		dev_dbg(hsotg->dev, "%s: packet %d > request space %d, dropping %d\n",
- 			__func__, to_read, max_req, to_read - max_req);
--		drain = DIV_ROUND_UP(to_read - max_req, 4);
-+		drain = DIV_ROUND_UP(to_read, 4) - DIV_ROUND_UP(max_req, 4);
- 		to_read = max_req;
- 	}
- 
+> Fixes: c330601c9c93 ("mmc: renesas_sdhi: take DMA end interrupts into acc=
+ount")
+> Closes: https://sashiko.dev/#/bug/linux-57271e16-2f7e-4151-a686-57ab2474f=
+e6f
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/mmc/host/renesas_sdhi_internal_dmac.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>=20
+> diff --git a/drivers/mmc/host/renesas_sdhi_internal_dmac.c b/drivers/mmc/=
+host/renesas_sdhi_internal_dmac.c
+> index 0c3967f758c2..6831fc34cd22 100644
+> --- a/drivers/mmc/host/renesas_sdhi_internal_dmac.c
+> +++ b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
+> @@ -450,6 +450,13 @@ static void renesas_sdhi_internal_dmac_issue_work_fn=
+(struct work_struct *work)
+>  {
+>  	struct tmio_mmc_host *host =3D from_work(host, work, dma_issue);
+>  	struct renesas_sdhi *priv =3D host_to_priv(host);
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&host->lock, flags);
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261208-dwc2-rx-drain-e0447f73ad37
+The sibling uses spin_lock_irq(). I think it should be updated to use
+spin_lock_irqsave() as well.
 
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+> +	if (!host->cmd) {
+> +		spin_unlock_irqrestore(&host->lock, flags);
+> +		return;
+> +	}
+> =20
+>  	tmio_mmc_enable_mmc_irqs(host, TMIO_STAT_DATAEND);
+> =20
+> @@ -462,6 +469,7 @@ static void renesas_sdhi_internal_dmac_issue_work_fn(=
+struct work_struct *work)
+>  		if (test_bit(SDHI_DMA_END_FLAG_ACCESS, &priv->dma_priv.end_flags))
+>  			queue_work(system_bh_wq, &priv->dma_priv.dma_complete);
+>  	}
+> +	spin_unlock_irqrestore(&host->lock, flags);
+>  }
+> =20
+>  static bool renesas_sdhi_internal_dmac_complete(struct tmio_mmc_host *ho=
+st)
+> --=20
+> 2.56.1.750.gf70dc682cf-goog
+>=20
 
+--knGXi/rv7LhRHf28
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX88kACgkQFA3kzBSg
+Kbbx6g//UCPl16GN49FIB7jnW+CcOhqbqkDLKfcjCrKk9LTRw1Zay3/ahH/EsQfZ
+W8HEt+MIx0cuzeexXY2fkJTDQWd3SjwSmBtgOn1vWdo5/SDqQvKiuiIHQNPY/fbp
+jPfuqKkEoOoVM6iyEmaaw6OzUAO3iZ1TVBBaR+S5PBnFQeUaDYTWS35Nfl2wwbkD
+MtfxFFb5dOIsexiCapqGiJntmfbhv2P77PVncqINmr6MAi6MOH7qeFK0OeUghR7w
+WliA0KFTD86MZ8wRfhS5mKoQtyB3T5vGlQHMu14h+mCG//dCqjZAPRaIzKPa3myD
+oFPIS2ZKFfFE04v1BSyMGplio3+E+iTRz7GhgN/F5T+eRwM/KHvBGpIemRPoaxQ9
+r5iibfXFJI97JslZTZHgXeV7HWYzbVLeM8qF/uB9xwzVQyaWP8b5JdZ6R3gq1252
+pS1JM05nM3oDEJakMqXDhQ5dLVhDti+CqEN3fj7vkHj0+2fteL/kLnjUcy01VpcI
+mqAU3b/iAwHixRw1mXlYuldtVhoGJ2IPNaVRA4vRfeYNF/oB+bRMBwqNgkHdCwrb
+ELxEI2mBJTC/sCiQW6rw5YGgJZdPT9Ni315JHxldzwCrvceGziFJaq3S6vKRfyZw
++4kU6ISdzS1gyFyKOrSDgOpIvaNjUodobubY8AZW3cxC5oZW/rI=
+=Yxe4
+-----END PGP SIGNATURE-----
+
+--knGXi/rv7LhRHf28--
