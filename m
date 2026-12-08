@@ -1,22 +1,24 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.59
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761048;
-	b=Fu3bL9I6CZNb/SwVM9IowFBbYizz5tUdiz1z3v+S0sq1Vawd3+SsaTMheDtGTG8WVL1W
-	 XLuovQh3Elbts7GVyLfRzQewKK1JFOyx9IdOJTamlfJ551KI0+yl+59tLq3Ym2HABc1kX
-	 9oav6xqA5SeYwWd76yLadK8oJm6vz0nmau8y+NhkOcs4EePU0zzRFIolZM1Gc5esgwNBg
-	 ir0on4R2d64bBPs4UQNXtP3XnEm7bgEMEduHRDW1mZrpBhLWYXUJgKbaybB9Ki40E6kxb
-	 r+zKD49Snq9WX8OGnc8Ni4RFVQOiId3fAf0GKEEJMPTgFOLyJjLIO+3IewV0VKQvGPA==
+	t=1796761107;
+	b=a8FQlOpPJZpyFNWNRSo2BTYwGq/xUUhZ95nWRQsx1P7tDmfudUFGcGZ44yHX6PLsIDEN
+	 IR8QR2lOg0LjKx74j5lctzTQVKQjhenl84tlr9+lNYFQ9tOYhpmIkIlCk/nOKH9nfR9i2
+	 zz/PveQhU9XuUiJf/4hT9Lgj86yWdE4TUGv7CkMb6Twg+PgVjjBVC2XHIbJSWyMwYQrR4
+	 /XD5Sew0iymz1/c8VNbdzFfQ0Cx49oePU4K8ibM7VrR/F7jn+aTyAqlxkzh1TFFn16DoR
+	 Ja+bx8S9slwOx/qj9nBu9DJPiRsI7JCUW05q3o0uW7x6c3alCfT54MPTJrRHOGl/81A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761048;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761107;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -24,82 +26,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=n+W1jg2c47Z0oP0hOdMaW0NX6zxokKyI6gLsbLAFEy8=;
-	b=UilKdCDryRyj5HjRO0tdyxnJ0TWh1piipEAGm69W/gi/O1GLBfPYo6pCeBG6lFEHcoJX
-	 EZsjTy9uCHiP2wTGdBsMU6AOLAAZB3kvsFBg4M0hj+wHYUT8y9mHKIFtD6570rktUf6pn
-	 fS3hcruRQppmws4Is/fBygdClwdHCNijD9wTTzAJc6XI8+8NME9cr8tlkEE7hSQPQYQlm
-	 K6I6Q3DtVqayEeXC1wbHbYkExHnHagOZJJULMZfEFNVE7l2+sO705AR93/KxeTyHrD3ea
-	 QFiqQ8iiUx6rnbGCIm1sdY/dN8lnO9ISI3JX2MB31qYtMDN9lj1wnuHchZuTkNjoGmg==
+	bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=;
+	b=yK0jh5qo0czGe1fExCPkEzCgn30fg7VNyG4Mi/78M+RU1heOeWdgx+2XJEa5CrWkUcx+
+	 fXj8rg/f94G6mhmAVBg7bt2wF3dLR7Tb1cEzmjvEyooVAI9xqwTK1SMxt8751ZtY8b1jh
+	 rOHmn02yqDkYZ5xkIK54tPj0xhvbTPN23vd0hAbhSwivISzeetsQQaHV8fpMFNPz0Ag8z
+	 JrZbMq7ttIUHOX8moaNZvwTi6etw3azT+IdAZ3683ethLrfmapNNDnODSMjtiITrmobKN
+	 1qEh7RoQ6IIIZ5BTDzOlv3HGjwNNPLrUmsYtdmKga55Hut1fyHuZNhhdIdztDexutpg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GdRmg9iO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.59
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010059.outbound.protection.outlook.com [52.101.193.59])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b="FC5/nlpx";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.4
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013004.outbound.protection.outlook.com [52.101.72.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B098606A32D;
-	Tue,  8 Dec 2026 20:17:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B098606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAD1606A686;
+	Tue,  8 Dec 2026 20:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFAD1606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GdRmg9iO
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=FC5/nlpx
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CTdxJnNTwMNseIwhT3goPBuG35RLvZqYrCoqZElbLW1FConxLvTY33FKQ5sSHv8x9mBcddAUdz+bUfPMzAGsa7K80O5L5alR4Wmg5ZSm2fyL0JfysL7id2VQjSzl5JX+2H6F8fipHi8Geuf6Bzd2o1nfLa5D3INjZYUX4srYmlQkqcENv6Ls7CSmPjjpD3paqfWfRRvaGfGtZ6u/XzcHWTpPbuXkS1u6YVQg8PC5An+HTyhAdKXBua7FYlApgWUvnfhXBkz6sze2gy5OCfjzGYicXh2CU7z64oO5nwLZr05zgmcBTBxmgz7uHXCBOECi5klvJZCFHC0gin4fBtjngQ==
+ b=JEHgSr5geFxUXnzi2++neLdlp3/9WsxeE6Cgetp9zUZcccea+Q/Ae3xchgyR+FU+qAMskO1cuLMGLSWZbe4KYlqrv3ohH5taqkLhj8v74toAO/64VojG3cj76Qy3591/HJbZzQ+pZQTLjJOwvQOH+r24VKJy3km90x3Gi+fgqOi84jVe9U2j+lX4+F2NnlXMso4GWt/Q2YrjXerFMrJn8Lg0XLYmhVWmVsE0yXsa9lGh8Uw2kS7eaehs/H/CMV9rLdKTc80roYL4Evn5Gd+2ddeTMTC6HXyeM2Ki0kCMGbi9y3Uf46zolRvJhG84hD8mvoVx5wv6Q72mcADssMxVIg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=n+W1jg2c47Z0oP0hOdMaW0NX6zxokKyI6gLsbLAFEy8=;
- b=P1F3F9FrSmSCJy26qBClsjZFvftFXt7FQpZnBHDCoRqZbwbsoBTyaQFouElWYjXayGGXStNp1OYas0JGselm/BYlNV5BUjoGw9WhrqY+5/KJdG+yrOFNwjrgJauL0XJ5vHP6d2X82OxKaSS3lICOi7Bej28coqNHfzPeechRex8Cv472pS7IGT4lTt7CIRSO9VVYOq8qvqoSUJiPmaflcqcw6yKZw44rH4zlyBjqkvywZcnnfscNzlpTnWP2mp94+URcIQsSKrgjcYYe7FqmEt3c682eVzg3iC1iF7AMJ0taTG5JSy1Zp+FwXDwiko3qXkQpSJuZI3R41VMXfbAiYw==
+ bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=;
+ b=vOGRuN3NBdveoTa5kmIw2211mL0mUYQQmF6tm+AM/r/P0wSAKb3iyt5MnVOPGMwsUFqtmXiJ7HhLtJPakt8ifVqmg8aOLeEltSq/GnGJc0HcvSi8Sz1tEmDS2BMbIUPp2108Bdp+AfpumEmh1OZzS/1WClEIfKTeKv60sum2hnSrs4i2sGAX25NvTdjBuOGRpUpJ8M2SR2pyfen813CqX9e8yicq9Utm6YG0RO+Nn6lGaf11XJoPu3NyT3/VhXnGtmSZYgpUFu8xfnBvt/iFeXinDqU5CElge7yqxaoRQBsv8Yedkdt6ySZz4WRIxfOcU4sXuG9nnWJdwsJSnQHQxA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=n+W1jg2c47Z0oP0hOdMaW0NX6zxokKyI6gLsbLAFEy8=;
- b=GdRmg9iOvYmaFhSmDbYNxKmLr3GbO7Ae6Q2Vzx1S8LRoxKpATYZjEm/yRs/R/Ax8JSQERWsRUFQaQb6jcwNfTrB7u1UK6419RHeuXpP81RXaSkVyDNf13Hi4CfD4iz5Rzawt2Dq2w1WayiEQoguOsmv9pjta8Z24rwcFTJV9WP3TYiUDdFTVSgPyDpk/obOhzJf5+XJAYjib/u+h8nlR0/VUIdnyshKOXcWwy1MWxn/o613EcDQz4x8b7jfHACOqOdocMgA3KKIjxNVLoTx7DvWPQQP5LAu+v9KdTrpFVfUThjY8GzAa5OIfoZNNPLZS0Amtwt5atvG8yDYn4hDF5w==
+ bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=;
+ b=FC5/nlpxYddCREgb/hy25bkzn8RZ/x4OxYgLDNP/1nzX8xkR/KrYa0HKpiKwGKrwEiI8V9ygR+Rn5XGORNgjXxg1bYVD0jJtKYH+WIRThEIOjOnOxRqwB7ZLNJw7cY6ECbkDb26j5pEUrSIJrYdZTqLTJ9CFAliQTFuZlCdZ7imyHn8BGH0QiGMMr26TD23881xsP6PRyqhT0eC4Twd413dH91bNIDbN7DC4XV5w2AhG8qzoc1iF0M6OwUOqJUut2OTAuydoGxGNmj8VaZ78hhIWTkXDQbyZrILvWDP5L1anjalqrOCjF1vedUXGEPlFF2XnV80X8RZPporPKpC2jA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by FT1PR12MB183566.namprd12.prod.outlook.com
- (2603:10b6:170:2b::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 20:17:19 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 20:17:17 +0000
-Date: Tue, 8 Dec 2026 16:17:16 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
-	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
-	sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <20261208201716.GA1125654@nvidia.com>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261113160838.2512652-9-jiri@resnulli.us>
-X-ClientProxiedBy: YT3PR01CA0144.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:83::30) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM0PR04MB6900.eurprd04.prod.outlook.com (2603:10a6:208:17d::10)
+ by AMBPR04MB245885.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 20:18:24 +0000
+Received: from AM0PR04MB6900.eurprd04.prod.outlook.com
+ ([fe80::7fda:8431:ca1b:b023]) by AM0PR04MB6900.eurprd04.prod.outlook.com
+ ([fe80::7fda:8431:ca1b:b023%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
+ 20:18:24 +0000
+From: Vladimir Oltean <vladimir.oltean@nxp.com>
+To: linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Scott Wood <oss@buserror.net>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Madalin Bucur <madalin.bucur@nxp.com>,
+	Anthony Pighin <anthony.pighin@nokia.com>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] soc: fsl: qbman: fix race between finding and filling an RCR entry
+Date: Tue,  8 Dec 2026 22:18:02 +0200
+Message-ID: <20261208201803.645869-2-vladimir.oltean@nxp.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208201803.645869-1-vladimir.oltean@nxp.com>
+References: <20261208201803.645869-1-vladimir.oltean@nxp.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AS4P189CA0038.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dd::10) To AM0PR04MB6900.eurprd04.prod.outlook.com
+ (2603:10a6:208:17d::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,229 +103,179 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|AMBPR04MB245885:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|FT1PR12MB183566:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2b2d9aeb-578c-4ae1-f3b7-08df55684194
+client-request-id: 7cb3dc21-6e9f-4b2c-84a1-d30b2e60c667
+request-id: be3761c0-8072-400c-1b0e-08df55686947
+X-MS-Office365-Filtering-Correlation-Id: be3761c0-8072-400c-1b0e-08df55686947
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|5023799004|11063799006|4143699003|6133799003|261009223027099003|261021121427099003|261021135927099003|3023799007|18002099003|22082099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261022115727099003|261022105027099003|261022113327099003|261028144727099003|261022075727099003|10067099003;
+	BCL:0;ARA:13230040|19092799006|10070799003|1800799024|23010399003|366016|376014|11063799006|6133799003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261022075727099003|261009223027099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	bkGpiTgIaVMe35fGw36F2iOS1NVVrlFGSb/O7sWacwZqeUrHmKThunxW8BrJvjwmPg8ninXAv24RDUE7eTXX0qDFcY/9mpZZCLNPeX4KSjdCK5znyTN8LGRMVkFnsYZ+RCIv9QmRh+vkOTt+ewU1EeZ2qGhjOucfjfAr9pfktKeI3yxyDD5mZtPHrr5VVa7RqrafPri+6NdGimQh0bYe503uTA48/2Oc+SbCmVrc1mDURc1UD+o9gxJyX1irAN26BnA/8q6Im7PGAG5h6YAixcSxfY1avYwjeGFpp6rJgxEDHjmqwlaI203UJHYTx73rk6/PgRKqjzrdM9ZCn5g9ixMclP6YJKH69D/4EFWtck6RFnO8XWa320PfQLU2EvWfenObmdfoQFRlLPF+RMsavO2bbJAFKDjeMoXBre7PAs2u96oeCUkQwhO8SFlzpSIAWHy/6cZrIl5Iro7sKx4mXhWlAfPFii+62HGdYjXZmHwLWPu7QoZeRb+2HivTYCF0Xu93A4qo8/U4+eIFcoGtJUYBLsGbu5nX3obQacc1ifDG142lm2vX6MvMJAb16oPw9hJTrKLpgwxMS9hhZA/Aw3x146BT0Ei4h7JwsI0NVP8dmbEZBsHABiKG5FOMiwg4gV8yRGPEDO5sGT/2RDagcoJ8EQ8L4e/YhRHtl4aO1bg=
+	pnfnhhwGaO4IsWETpgJp9eyXFVQAdUQPGhnw+Is0LHM837G9lF4WXM/lJxVH8BglFvrBD7CVwKcDkc+u+Eu54DWaaH82tVyJVlR8eIPEwPITKmqJXhq0cZeHLVe7eQP9F7gKwVb5zE9kNu2ZhsV0gk5jXv0+gzfnxG+usNGzoxOjCfcTcH2kN4NQBO7BkQq0mXctyXbwtkSnHyr3Lq2/d+HvaHT1xuSpbu8Dc4y2lZLAn29s+wJ7Zmy06ih4xok/mVfUF1fCGowCbIgdSU/KO/D6qtPK/0261MnH53jlgiS869TfwaJCiF0e3MIvyvW39jftlicmKzPiGRmjA+iwXoIXcpZ+xy7NMdCKV94idbX5FIMGfi//s04ffVnavy7JlA8d6Ao6J3KGLJjvqmqgWe9SyzY3S52KwKkBR4w6n0ysdpalqMIgB/kWjp99AmGXBXxU1qIyvMpLg1eZvVAIQuVTrfBVBJ7cAVCrSfRePqhjTGwWdigXCnFE8I9oLDchdTt4wL3HXAc99Kbl3rOje1EZOCkG/wgly9mquDqKOXbGT2ZhtFUmWoqx89rzwi2MocL42DAypuEA6P0QvqmHX8WiB5Qrt/Hq75aU8Dd2NkCryNI/r3jljeTWQPffOFlj1xbGvXPk9mIgM585OnCKREqO0m1GHw7QMqAaJX952tI=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(261021121427099003)(261021135927099003)(3023799007)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003)(261022113327099003)(261028144727099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(10070799003)(1800799024)(23010399003)(366016)(376014)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261022075727099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?C20Q2AgB2wuYEjINwrGdheUgMwsonamEDkr3f+E5WRhFKOpkk5ClEGaPIdzc?=
- =?us-ascii?Q?5nFbSWDQ47uXarKgnXVvw4uKLUfPa6phbqwRfcs8tpZhkldVmRJzGDWFbbuS?=
- =?us-ascii?Q?kfXwFGdA+1PIl8cG/lgUYkhUdtL25f6ZZo7scO8ybiQH5C6QVl9vsp5Kt1pm?=
- =?us-ascii?Q?ISrcbMfJRGSQ/3pNIm8k4dU+x3bh2lfvHdPaWKZTEL30QzB8s9x5HXcUI3Ho?=
- =?us-ascii?Q?dUVG+tYdbqddJcvBTO1Mzxn2GE6HhfQnH+Sw9ZY5rp8l0d1QB6DAQTdmN203?=
- =?us-ascii?Q?BWHZ/QTaAPAdgsShFDS2eW4WjKqHSbPnEN24ruqCs9xc5iBRDPQGBEnk78bb?=
- =?us-ascii?Q?lq5QFLhuq2KjZsyj2R6abiQ6eM7wvT874UXJdE4CK6dmyTfb8C+wmRe6orUA?=
- =?us-ascii?Q?tmYc8a5uCKRpcJFDnd6mMPM8aJuwUrFfZrOx9/DsMtpUgMmURjMCa4jSXgJN?=
- =?us-ascii?Q?/82zciqrFW231Ae72W5cuUDb0gCKeWw4VmGV1tU+RgkE++AKSx65Bhhv1jcf?=
- =?us-ascii?Q?54V1OnFwJHNEdqKcmA0QVMB6p2t+Bs2zdaQ3XcPxq7+rtOAZSCNX6CjgWJqT?=
- =?us-ascii?Q?sjhnZBZjA8qGeii6oLWG/JaBi8VDhRORli4DATsk0uRZmCjFV4htFtUbjDfs?=
- =?us-ascii?Q?7Os8ir5q5jbmB3gliRMRRDfWO4A9uz+Sj0lZx6sFWzNnIcr1xOJxkSRzP7FI?=
- =?us-ascii?Q?8l7X1q5eJMeplex+QV8LDjptEAMLNExd6bRXa2Xo+B7fUDW7gbqhtLsjNdzp?=
- =?us-ascii?Q?BDUes4Z47Ky+wBLoz8yL6DaVOjlAxPj1iKvf5wXeOIfqEFtwNmgIbe4Zlerx?=
- =?us-ascii?Q?5b70p66b5qw5grdDHYIuUn09noc3jpGFlsx8KGQWao/JC95Lek4L+DBKSc5P?=
- =?us-ascii?Q?bXTSPoST26scpkAC5PSyemurYOKHxbzvCXwsASLMefBcVvU8DMBlkWs8vf7+?=
- =?us-ascii?Q?FOcUoVMT+lVIEdn8vThAHYrQTel76q0mDYWWfRbGXH2ogLCGG+N8pu3wUHRm?=
- =?us-ascii?Q?EbTifG0Wu56aQankG4r6Nq5We2l+6jBppqr3Tg91e5iE0VwCqe+D7GVVwLzf?=
- =?us-ascii?Q?AZQrsSwi19NTpLL3i8KOrDizbfBS/yBfAPwVJn34MFu35Thi6oSE28qzPgYt?=
- =?us-ascii?Q?D1bgzBrQFTgPI1Q15QaOCqaj6DxPyfFjGFojXB+OJbrg5GpGnmRiy5wezOUh?=
- =?us-ascii?Q?I9PkAjtaO8352k0eBncWAbdWiWXWB/MJ4znhrdRNN2TJgC6X4C8wLpRrqBO6?=
- =?us-ascii?Q?DmMlihtCf3VPpQYM9iWqX4NpP2GQc4BuR2PjGuxWphWF6Le2vvgUqEDmUw0N?=
- =?us-ascii?Q?STMDd85uSYxQGgSe+w15IDobecdsRkzaEDs9/R1ZKV8BfcXDe17xpLVqdcVS?=
- =?us-ascii?Q?Q6TRIVZqTnI/dy+Q3XKtY3F2mjggOYsNjHpnzj1duVNqKQpGWB6BBgmV+5Ru?=
- =?us-ascii?Q?v5X75+Yaq/uSx7GyJsozH3Zp4R2HCTP7hTb28RcsSntDWg+C9n8x5XT0RXVG?=
- =?us-ascii?Q?myf69Irv6czMwTGyEhKmehZQZg+W/KdBJvlfIkt02lKqFrHZcGWTdW0qtu6+?=
- =?us-ascii?Q?3YbPSlPKYbE96Rpg825bVl1OSBokybvzGqY2Efx9892dbaeQVZI4GX6At1Eo?=
- =?us-ascii?Q?w73LkzjhNZvsYMnw6bps6GvoiNHziSVHHoJDPy8pUx2wJzNfr7FM347GE43W?=
- =?us-ascii?Q?a2ft4fmmR+NAiCrUpH7xMLOaRwa4tybYigsAVdwkgQ0SJVcC?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2b2d9aeb-578c-4ae1-f3b7-08df55684194
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+	=?us-ascii?Q?HCx9JDtRFykHVAxGnQyaHET3IK44wF2ummar0TIBXQGbxG9eqkat4lseR2n0?=
+ =?us-ascii?Q?285ZY0GTrYJNUKEHce718XsB1duom51tvQXZ1Sa3eGYAhwJzoxy7Y/NhHSdi?=
+ =?us-ascii?Q?oUDoRmiwuJygn4Ud8+XHqfqKFGRX3xzKatfCY+LCSxotvOfgn9QwU/Z4I+aO?=
+ =?us-ascii?Q?dolPVN8ggsLXemEnoSjEQKGrWIKHC+F2DXceN6IvjK2IvbkbiiKjhCKzMrjz?=
+ =?us-ascii?Q?PFcGq7ov9K4z4KhkU2JBECbjB9+CIrs0LAs9odvN5IrbdqG+wYfgDAB1pysn?=
+ =?us-ascii?Q?SwvewtNFc58HbQJwBk7H7rTj23vId4F/VB0fUHNMpmCbjc7UeSxabOiNrzej?=
+ =?us-ascii?Q?8uCPVJ075E8cfYxZ1yCZ52zFVSN6Zdl8H2Be7HWvnSSVtYKqUu7K9Tyztgza?=
+ =?us-ascii?Q?VNCFj5q3n5bcHn1T4Ae9j6rqRP3EdCuHJfBjzGHKgprc8MWLL+2BWjWHKFwd?=
+ =?us-ascii?Q?OlrVPmyCCP2a6nsWCe6cAfQ1fGewhQtnLq7ICvgL5US0YWsgd1zshf4ivfxl?=
+ =?us-ascii?Q?dMlHAHpyvdOiL3RxnRLfDACWZuVfIAkEtf2wSGtxGGwSohH3PJ3+AB2BuSP7?=
+ =?us-ascii?Q?O2gKNJg02sH64hna5RP+nqDkb7HnhuWpCfakj/cNG20/74r85k50ttChE/pb?=
+ =?us-ascii?Q?AW+UYn+Oc4FIzHvPjBgVIdrlM3AGuc7VLgVqP1RdZp7nU46d30p3eeehdYtt?=
+ =?us-ascii?Q?x9tOaHdXQ/Q73Hf27VUq2Odb+p2aVQZ20r4hJIWhlpE1z8eE2z1Y0TcmaE/x?=
+ =?us-ascii?Q?xowW7FBZAP16NYwEUJ0AcHuV2gU8K3DDRSWq9FY4BX0HI3dYOfx1ozzM/lxB?=
+ =?us-ascii?Q?tFz3f9HH65h5Q0pxZX1a7x5vRo2nbMVhKTReAXFMK8B78xC/BG6OWRUv8U96?=
+ =?us-ascii?Q?LyoBUQWCt0fNTUoSL1GEbLd5Fy2yk1Ad3M9LF9Y4df5UoD7x/LUqX9KBaP1j?=
+ =?us-ascii?Q?MTZxMgu2h8X9YpEoekrScraU9svPQRqHVPKrQCLfvHyrFI1AhsRmjbUya4Fg?=
+ =?us-ascii?Q?kfOw0y19VoU0kSq+TGGfO2gBTU99Jjt1UfnLNgeKJKY7Ptjp1NGdiD+V3Rv0?=
+ =?us-ascii?Q?KQPdA6yJvbcGtt0rONk5bW/putGZ5LetrPR9yEAVW8Zo3FJWBlQnpYCbYy5f?=
+ =?us-ascii?Q?Q2BpDmJleVKM9/g25jtaY+/+BI9uj9J0bShaNvyq5S2BwKQXSJwInz1alaI2?=
+ =?us-ascii?Q?baR5MDfURb7uCRT8PJ8iC7TMAG7aDxZqAf56mVPY0cowMBmHsJlJ90QQpSVs?=
+ =?us-ascii?Q?2j0LuITh9XPLu14YQRH83dwcB1RQXsz4KhGvYkwDe7gpKr7KMTmK5MKcATyb?=
+ =?us-ascii?Q?7myT51YOmnqz7XqyDrKzKRihiub3CPwO0W0riNWoX1kVFNlseDAjEGzpIUB5?=
+ =?us-ascii?Q?tBECr0x30nNjEh2vz+3qBlw7n/onnyzovs4dEcN5OT0yP0UbeMFzyUJceUvj?=
+ =?us-ascii?Q?eDTkZ7jKh/CAAhZKDGJBaCInt7/9yNqLTW9FUd/3BLpd4amhiOuLOHTGLMeQ?=
+ =?us-ascii?Q?iuWiotvL9FzL2I+rDI9hEm8UtHJzLoqcCl//TMdHxKHljomM62neELaDEzs8?=
+ =?us-ascii?Q?TAXDMyeXIeajo5K7+Yr1PFPVnu9w4Oc1sSh0gvzIdVDEy+T8JHF2uBy9Qhtu?=
+ =?us-ascii?Q?wfhvSsNMEdrLx6/pqTEfZKc3CB1AkCWuMDzm1NVv6LHwJHAJkbLgfNJIg4WF?=
+ =?us-ascii?Q?boHoPak5lXR+d/hAUPGJ2N3c+w6c3Z9TuLxGQoUkL8U2hvDQAUGKrJRzzKqj?=
+ =?us-ascii?Q?br47gsLWH80xZZWR01cbMI3FhpsUY9Sf1jL6YaH75+GoV0Zoc8t6jfwzRIHA?=
+X-MS-Exchange-AntiSpam-MessageData-1: hMxZHctWSgyNOQ==
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: be3761c0-8072-400c-1b0e-08df55686947
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6900.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:17:17.7219
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:18:24.2724
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GuMwzEEaHSX87s1yMc1W0oSmzaIe1JzthKwpVVSWh5h2cCvt1ZyCSPMCJ5h0lA0Z
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB183566
+X-MS-Exchange-CrossTenant-UserPrincipalName: tmB5sweFZ8BgzipoLRTR+AebdxYxiqDp262mGr/kDx6Ot/uI9yRtF1drvXTPd4GSSG8lwoi6YL7oT9EYjnPGfQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB245885
 
-On Fri, Nov 13, 2026 at 05:08:37PM +0100, Jiri Pirko wrote:
-> From: Jiri Pirko <jiri@nvidia.com>
-> 
-> Define the TDX attestation family and reserve family ID 2. Add its ABI
-> snapshot, registry entry and generated kernel and UAPI files.
-> 
-> The ABI is intentionally specification-first. The generated descriptor
-> is linked with the provider implementation in the following patch.
-> 
-> Assisted-by: Cursor: GPT-5.6 Sol
-> Assisted-by: Cursor: Claude Opus 5.5
-> Signed-off-by: Jiri Pirko <jiri@nvidia.com>
-> ---
-> RFC->RFCv2:
-> - generated the kernel files into drivers/virt/coco/tdx-guest/
-> - dropped the family's priv lifecycle hook
-> - generated an extension fill in place of a stub fill
-> - wrote the spec as op trees and records
-> - numbered every enum member
-> - moved the generated UAPI headers to include/uapi/ctlv/
-> - documented every item of the spec
-> - put each field's doc above its generated helpers
-> - gave the legacy and DICE Quote formats as evidence-vendor-format
->   values
-> - said message instead of wire
-> ---
->  .../ctlv/abi/ctlv-attestation-tdx.yaml        | 21 ++++++
->  Documentation/ctlv/abi/families.registry.yaml |  1 +
->  Documentation/ctlv/families.yaml              |  1 +
->  Documentation/ctlv/generated-files.yaml       |  7 ++
->  .../ctlv/specs/ctlv-attestation-tdx.yaml      | 25 +++++++
->  MAINTAINERS                                   |  1 +
->  .../coco/tdx-guest/ctlv_attestation_tdx_gen.c | 65 +++++++++++++++++++
->  .../coco/tdx-guest/ctlv_attestation_tdx_gen.h | 44 +++++++++++++
->  include/uapi/ctlv/ctlv_attestation_tdx_gen.h  | 42 ++++++++++++
->  include/uapi/ctlv/ctlv_families_gen.h         |  1 +
->  10 files changed, 208 insertions(+)
->  create mode 100644 Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
->  create mode 100644 Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
->  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.c
->  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.h
->  create mode 100644 include/uapi/ctlv/ctlv_attestation_tdx_gen.h
-> 
-> diff --git a/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml b/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
-> new file mode 100644
-> index 000000000000..f8dc3c085c71
-> --- /dev/null
-> +++ b/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
-> @@ -0,0 +1,21 @@
-> +# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
-> +%YAML 1.2
-> +---
-> +# Checked-in ABI snapshot of the ctlv-attestation-tdx family, from
-> +# Documentation/ctlv/specs/ctlv-attestation-tdx.yaml, written by
-> +# "make -C tools/ctlv regen".
-> +#
-> +# Updating the file is how a UAPI change gets reviewed; an update that
-> +# removes or renumbers anything, narrows a bound, or makes a member required
-> +# is an ABI break, whatever the file says afterwards.
-> +family: {name: ctlv-attestation-tdx, id: 2, inherits: ctlv-attestation}
-> +enums:
-> +  evidence-vendor-format: {quote: 1, quote-dice: 2}
-> +records:
-> +  device-info:
-> +    id: 0x00010000
-> +    fields:
-> +      mrconfigid: {number: 1, type: binary, length: 48}
-> +      mrowner: {number: 2, type: binary, length: 48}
-> +      mrownerconfig: {number: 3, type: binary, length: 48}
-> +fills: {device-info: device-info}
-> diff --git a/Documentation/ctlv/abi/families.registry.yaml b/Documentation/ctlv/abi/families.registry.yaml
-> index 7a5c6af29565..0f55cc4f2e35 100644
-> --- a/Documentation/ctlv/abi/families.registry.yaml
-> +++ b/Documentation/ctlv/abi/families.registry.yaml
-> @@ -6,3 +6,4 @@
->  families:
->    - ctlv
->    - ctlv-attestation
-> +  - ctlv-attestation-tdx
-> diff --git a/Documentation/ctlv/families.yaml b/Documentation/ctlv/families.yaml
-> index dbb0243b873d..27bafae3ca66 100644
-> --- a/Documentation/ctlv/families.yaml
-> +++ b/Documentation/ctlv/families.yaml
-> @@ -16,3 +16,4 @@
->  families:
->    - ctlv
->    - ctlv-attestation
-> +  - ctlv-attestation-tdx
-> diff --git a/Documentation/ctlv/generated-files.yaml b/Documentation/ctlv/generated-files.yaml
-> index 00a56634805d..e78997f13334 100644
-> --- a/Documentation/ctlv/generated-files.yaml
-> +++ b/Documentation/ctlv/generated-files.yaml
-> @@ -23,3 +23,10 @@ families:
->        uapi-header: include/uapi/ctlv/ctlv_attestation_gen.h
->        kernel-header: drivers/attestation/generated/ctlv_attestation_gen.h
->        kernel-source: drivers/attestation/generated/ctlv_attestation_gen.c
-> +
-> +  - name: ctlv-attestation-tdx
-> +    source: Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
-> +    outputs:
-> +      uapi-header: include/uapi/ctlv/ctlv_attestation_tdx_gen.h
-> +      kernel-header: drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.h
-> +      kernel-source: drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.c
-> diff --git a/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml b/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
-> new file mode 100644
-> index 000000000000..0093015b4991
-> --- /dev/null
-> +++ b/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
-> @@ -0,0 +1,25 @@
-> +# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
-> +%YAML 1.2
-> +---
-> +# The attestation device of an Intel TDX guest: Quotes of its TDREPORT, the
-> +# CCEL event log, MRTD and RTMR0 to RTMR3.
-> +family: ctlv-attestation-tdx
-> +inherits: ctlv-attestation
-> +
-> +enums:
-> +  # Fills ctlv-attestation's evidence-vendor-format.
-> +  evidence-vendor-format:
-> +    # An Intel TDX DCAP Quote, from the host's quoting enclave.
-> +    - quote
-> +    # A DICE-based TDX Quote, an EAT in a CBOR Web Token.
-> +    - quote-dice
-> +
-> +records:
-> +  # Fills ctlv-attestation's device-info.
-> +  device-info:
-> +    # MRCONFIGID of the TD, the ID of its non-owner configuration.
-> +    mrconfigid: binary(48)
-> +    # MROWNER of the TD, the ID of its owner.
-> +    mrowner: binary(48)
-> +    # MROWNERCONFIG of the TD, the ID of its owner's configuration.
-> +    mrownerconfig: binary(48)
+Software interacts with the BMan through a thing called Software Portal
+(struct bm_portal). There are enough such portals that the driver keeps one
+affine to each CPU, and the locking scheme is such that get_affine_portal()
+calls get_cpu_var() (this disables task preemption and thus migration) and
+local_irq_save() avoids hardirq/softirq context from trying to acquire
+the same portal. The created context ensures nobody else may
+concurrently interact with the portal as long as they keep using the
+same affine scheme.
 
-I think we should do something more standardized for this.
+One of the things that the BMan software portal contains is the Release
+Command Ring (RCR) with 8 entries, used by bman_release(). Software is
+the producer and BMan the consumer, so bman_release() has logic to wait
+for rcr->available to be updated, indicating that the ring may hold the
+new RCR entry. If the RCR is not available, bman_release() relinquishes
+the software portal before retrying. If available, bm_rcr_start() gives
+the RCR entry that is available for writing.
 
-In ARM land I think these three are combined into the Realm
-Personalization Value (RPV).
+The problem is that bman_release() relinquishes the software portal even if
+an RCR entry is available, to quickly re-enter another atomic section which
+actually performs the RCR write outside the "do {} while (--timeout)" loop.
 
-AI tells me that AMD has the same thing, it is called HOST_DATA.
+In the window between the first and the second atomic sections, another
+bman_release() call on the same software portal can run concurrently (the
+calling context may be from the task that runs dpaa_eth_probe() -> ... ->
+dpaa_bp_seed(), so both preemptible and interruptible). This second
+bman_release() will find the same RCR entry "r" to be available, as
+returned by bm_rcr_start().
 
-The general concept is the "personalization value" which is
-information the VMM can set at startup and remains immutable, and
-reported by the signed evidence.
+The preempt/interrupt train could continue, but let's assume the second
+bman_release() call, which interrupted the first, manages to enter the
+second critical section, populate and commit the RCR entry.
+bm_rcr_pvb_commit() increments rcr->cursor by calling rcr_inc().
 
-I strongly guess all of this should be made trivially visible to
-userspace via sysfs or something so that scripts can see the value and
-change what the boot does. But I really don't know what people imagine
-using them for in Linux. We can defer deciding on sysfs till later
+Execution resumes in the first bman_release() context, and this still
+has a hold on the 'r' local variable (representing an RCR entry already
+committed). What's really problematic is that bm_rcr_pvb_commit() does
+not take this 'r' local variable, but it re-reads rcr->cursor, which was
+already advanced earlier by rcr_inc()!!
 
-But for the yaml, I guess these should be their own evidence kind
-"personalization" ?
+So an RCR entry that nobody wrote anything valid to got committed to BMan.
 
-Intel, why did you make three values? ARM provides 64 bytes, AMD
-provided 32 bytes and TDX provides 48 bytes, but weirdly split.
+Not to mention that by writing to 'r', the interrupted bman_release()
+zeroes the verb byte (including the valid bit) of an entry that was
+already committed, so if BMan hasn't consumed it yet, it no longer looks
+produced and the portal may stall.
 
-Would it be reasonable to concatenate yours into a 48 byte
-personalization value so we have a fairly consistent uAPI?
+If the race condition happens quickly after boot (like, during the first 8
+dpaa_bp_add_8_bufs() calls), the rcr->cursor committed by the preempted
+bman_release() call will be undefined (probably all zeroes, so this will
+release 8 buffers with address zero to BMan pool 0; but can also contain
+stale entries from a previous boot). These will come back to the FMan
+which will DMA received frames on the interface that uses BPID 0 to this
+physical address and will then hand over the invalid buffer addresses
+into receive FDs, crashing rx_default_dqrr().
 
-There is a similar generalization, in the next patch you added the
-non-extendable MR "mrtd" but that is the same thing as ARM's RIM
-and AMD's "LD"
+If the race happens later than that, the stale contents of rcr->cursor,
+from 8 bman_release() calls ago, will be recommitted to BMan, resulting
+in even more hard-to-debug chaos. The same buffer will be present twice
+in BMan, so depending on timing of received traffic, it might happen that
+FMan acquires the second buffer (to put data in it) while its first
+reference was already freed by the network stack, or still in use.
 
-In all three cases the values are reported in the signed evidence, not
-sure the use case of exposing them separately to userspace..
+Not to mention that in the second atomic section, the rcr->available
+indication from the first section is meaningless now, so bman_release()
+may end up overflowing the ring.
 
-But if we do then they should all be exposed and I think we should
-mark them in a similar way so a userspace can uniformly discover the
-launch digest. Maybe they are evidence not MRs..
+Then there's the angle that instead of nested bman_release() calls,
+simple thread migration is a problem of its own, because one
+bman_release() call ends up working on two portals. The second section
+fills the RCR entry at the index taken from the old portal, but commits
+whatever entry the new CPU's portal cursor points to. That entry was
+never zeroed or filled by this call.
 
-Jason
+The fix seems to be rather simple: if bm_rcr_start() gave us a valid RCR
+entry, keep a tight grip onto the atomic context until we commit it to
+hardware. No two-step process. The vaguely-similar-in-principle
+qman_enqueue() does the same thing when "eq" is non-NULL.
+
+The issue was found through static code analysis, although the
+underlying problem is grave and hard-to-debug enough to warrant treating
+it as a 'stable' candidate, plus the risk of regressions is low.
+
+Fixes: 1f9c0a77278b ("soc/fsl: Introduce DPAA 1.x BMan device driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+---
+ drivers/soc/fsl/qbman/bman.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/soc/fsl/qbman/bman.c b/drivers/soc/fsl/qbman/bman.c
+index f22eff294122..d929c2ce8a5e 100644
+--- a/drivers/soc/fsl/qbman/bman.c
++++ b/drivers/soc/fsl/qbman/bman.c
+@@ -752,19 +752,17 @@ int bman_release(struct bman_pool *pool, const struct bm_buffer *bufs, u8 num)
+ 		if (avail < 2)
+ 			update_rcr_ci(p, avail);
+ 		r = bm_rcr_start(&p->p);
+-		local_irq_restore(irqflags);
+-		put_affine_portal();
+ 		if (likely(r))
+ 			break;
+ 
++		local_irq_restore(irqflags);
++		put_affine_portal();
+ 		udelay(1);
+ 	} while (--timeout);
+ 
+ 	if (unlikely(!timeout))
+ 		return -ETIMEDOUT;
+ 
+-	p = get_affine_portal();
+-	local_irq_save(irqflags);
+ 	/*
+ 	 * we can copy all but the first entry, as this can trigger badness
+ 	 * with the valid-bit
+-- 
+2.53.0
+
