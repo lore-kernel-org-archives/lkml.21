@@ -1,49 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731504;
-	b=2VcXcBCw9xk8kHcdR9lNphqUqxD558GNrkxka06tDo2wdVEcTaI5UAdfhoQurybZ+YAU
-	 /45i6H3vjSeDZQMOW+VzkCUkDGT3d5wlfO5MKD7WZ1uXlx63KJqaQhjgdBKYjbZk+MeoT
-	 PLHCoEPnD/miPWUo3LvaBgFCPZ3BUwzSdrtjZ3vBzM9L1DNO7BmafjvI56qAljidtzcYx
-	 yXEqjn1uNRAsN7KTG6qmXceE5F7f3xNXjW8LRmWars1nGzCdppytLDCCvh7hLvywkYhVu
-	 9+YaaDqMDUKPCpbls4A0Ebiw2N7yBaYg6ZgYT8V+hWHIXnFmQ5rDlnZ5wUKQPMLJAJQ==
+	t=1796731743;
+	b=u9W+IMrPtjU/OOWUk24ofhC6zUZbaWdinwGK26J+SCyHbQ8TFokpE4sSIFShHRM1ynx9
+	 BfG4BKHQt5suimA7C82BENskG1CwZ2XDpkuJ2lU6Pe+vul5fFjuApyOiOgeB1X+da0hLZ
+	 fBmuGAddJGYI4Q0+PiI5btvNjOCxy2USDYhkg+o/5VgqPh2/W5Bf6I5pTgb+8s6QatYno
+	 k/exzifH/LbrOc1/ZdnY47N8HQnHj4E63RIMrG9CWIjKiCBlMFaNqqlQXxyrjT5ElezKd
+	 MPrZKH4CdLlCVMUy3DFzsFGMq7SG/0ty/MwAeGRciYU24/eQAHWFPml71Jps9nRPYrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731504;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gzaG48L+QkLahBZyqqB+gooKVsVuTOmVqdhFrJTvzd4=;
-	b=Ke4OPpBWOGRE/0iwJstcsCwJGL5SxIbtC6JZeacKsc7ArpBZsL8Dpu1bJl74Pdu0dt8K
-	 59G6iGXNDntPJMmy0pDoB+eQAkEHsp6HsqDNlhWbXX6nGeYMqFIhX3t8HuQ3WD3DyA9xC
-	 hmhwFWKQ+0pAcDXPt1Ms0Xtsy30PCtkRPnmj66IWvmiZXzGSbmhHyyf+4SH85fbXpKsJ5
-	 UwOEF8c6zsKBNSflg5uhcLIHNI8BqwoodrfybMgXeaH22KDoOKNBiMl2T3b8qILXAU3/3
-	 Ug+NwCdNbj6F4J52vSFsVnBddsQNvRXRBoBT98DJkwul8xJYlmuytFgpLoiIUSqBNOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731743;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=fpgOPM1QxntGhH/DB8QPnXJy7etCIK6vRVeny1RVaIg=;
+	b=c745I8WDjlI3gR5S44XtKJK0xPmJACTDqXpltAv324w3DXJO/lhmAJZUEfY8Ffr5IGkD
+	 +r4yuaD02ywmI9VL67njVlsh3LfcgBFg5QzmCqblBhljdaeUN//VIhscT9dZNi+WxQ13L
+	 83QXH5zzE66ahj4WOuElPTuMJ3TFX3Vh724/r4kwm8J8rmodKQkX+asbqEdDiZF3s3lPF
+	 EmeLM7UmWqE39la7sp9gSlhfCOMAuznz6Pgi9ynraEmc/8lImG2krIO1/8moXiWcirSUO
+	 mG7iul28Dp3ga8AR73SmW8ZJaHFgm580cuz1XZ3cYJNvCyp1qlLTxHvCIAhBVj/SJ/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7tNZXWc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PT+3tlvl;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E449C606A68C;
-	Tue,  8 Dec 2026 12:05:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C20A606A330;
+	Tue,  8 Dec 2026 12:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C20A606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7tNZXWc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 866541F00A15;
-	Tue,  8 Dec 2026 12:05:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731503;
-	bh=gzaG48L+QkLahBZyqqB+gooKVsVuTOmVqdhFrJTvzd4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=O7tNZXWcL6MYedFjA40MsFPUDYiIJXy33tYgwrglBWi5D+GlSiUv52SsswlwxHh4m
-	 QLaRcYExvBJg0rzgbtGqeoH1trcda5teYG5GslxgK8bXv0GA0qMrTgau/1Emotqgud
-	 KbOe+9IpsYNq7Ak7Vrd5Mtq4Xmggfr0Vq1rDVhP0ycn7WynRW2jMN38BD6B5/krM7W
-	 c9dz4N0UCgzLq4tf1r28BAJo7JlzH8GsoKQ+g5MuoPCfNbcSWoQn1VJKaZEq9PSqfE
-	 8bllOJj0W8qNA31fHKFrqMAGRDO2RWT8jFHSIHrldVIu90H9DhDS/nflCOsWN0EhU7
-	 Zdx60muh8im/Q==
-From: Christian Brauner <brauner@kernel.org>
-Date: Tue, 08 Dec 2026 13:04:30 +0100
-Subject: [PATCH v3 4/4] selftests/landlock: add a TSYNC test with a sibling
- in vfork()
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PT+3tlvl
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=fpgOPM1QxntGhH/DB8QPnXJy7etCIK6vRVeny1RVaIg=;
+	b=PT+3tlvl+D2OFGA4Wk2lXNoQlzivvuhwHXbOoE4xB0P+8mNEOIztqetBYbf2eJS3FOz0cn2HB
+	0TOGf8GYV7NQjosL7iSMp+CYktfau3LkZFpjGHVwWmtLylidHKjk1GWJPTkZJ6jdoAvVUIzI9qD
+	MUYtRZr85LB/4cDc/LKcuH4=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jkHlX2L7sz1cyPT;
+	Tue,  8 Dec 2026 20:07:20 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 30A5C4057A;
+	Tue,  8 Dec 2026 20:08:54 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 20:08:53 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
+	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <bp@alien8.de>, <tan.shaopeng@fujitsu.com>,
+	<gshan@redhat.com>, <jic23@kernel.org>, <fenghuay@nvidia.com>,
+	<will@kernel.org>, <zengheng4@huawei.com>, <x86@kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH v8 3/8] fs/resctrl: Do not allocate a monitor context when releasing limbo RMIDs
+Date: Tue, 8 Dec 2026 20:08:48 +0800
+Message-ID: <20261208120853.4042454-4-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208120853.4042454-1-ruanjinjie@huawei.com>
+References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,183 +75,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-work-landlock-tsync-v3-4-1ae3f5699eff@kernel.org>
-References: <20261208-work-landlock-tsync-v3-0-1ae3f5699eff@kernel.org>
-In-Reply-To: <20261208-work-landlock-tsync-v3-0-1ae3f5699eff@kernel.org>
-To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
- Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, 
- Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4179; i=brauner@kernel.org;
- h=from:subject:message-id; bh=BjY7Sx+HY6nnugzx+fZxlnY4K5Bn7MgRuHGX1wBSAM0=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrF/Jej1ycidZu38oQMXJP3rEaqPYBx+rhSyDkD
- wM02LWoLrqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxfyXgAKCRCOsFbVPuyx
- LZKbD/9msivhXwvee7c2Aao1E/Cko1UlVnToonxK8+7nCFrGbqVyRABsJVqf+TQ7V2ddTpcovzr
- vypqjyLwQq7Rg9Q1zalZkwz3dezkE/mXuX/Ao2w0ZEEObqzeSiIB8+j3q7YgETKzcav9aMDayl6
- 4++umF8W2Q1CcH6820WZ6u5kk3qf9qrLb780ci2RguuqPrPYcj0LCnxBqymP36mGr56edFydgQe
- oYZj/K7E1vIfnmHWU1BJjaC4o0ZmJ1454+WyyzGCxk/1d150I77ZqNuR5H0YVum2jEEBHnn1KWy
- g5WSkV71siBvbO5ctJRHdTSufkzGw7rE6TCAldC48A3aKM2G15FoM70niDNy0297LW/z5OJ4/Hf
- zcMj4Q+siAo6WbyKWjy+bz0uiBmcxhgPTbqv4SPJgqnKZOFSu3WXTWHygdbYWpzfJEEwS3CV5er
- bj4PPDAWmD5uPZ/5gWhdx0I8sg/eK9sT895OJh+ML19H04oqEM5iohYbGIDa8B0tgo0R6acVhci
- DvXKw/P/vpRNe/EtKnzQ8msQoYWD9HRxg9ipIAomSo91KZs9BhjlXe4IhZUWZzk9fiB4tjP3uPc
- rpsONSoKi+z+LFS3rtQNhRapdZ+gZyBsqablhsRnNdA0zbXm2tmoevhvposf5u9JLR/T07yLjjD
- AOFf3oZTTwufHJA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Add a test where a sibling sleeping in vfork() holds up a TSYNC
-operation:
+Busy RMIDs of a monitor domain are normally released by the limbo
+handler once their cache occupancy drops below the threshold. When a
+domain goes offline, its busy RMIDs are released without checking
+occupancy, since the domain is going away and the RMIDs would otherwise
+never return to the free list.
 
-- the operation waits until the vfork() child exits
-- another process can read /proc/<pid>/stat in the meantime
+On the monitor domain offline path, __check_limbo() allocates the
+monitor context that an occupancy check needs before it scans the busy
+RMIDs, but without using it, and returns early when that allocation
+fails. Then the caller destroys the domain's monitoring state, including
+the bitmap that records which RMIDs are busy, so nothing can clear those
+bits afterwards and the busy counts never reach zero. Those RMIDs never
+return to the free list and, where the RMID depends on the CLOSID, the
+dirty count of their CLOSID never decreases. The allocation can also
+wait for a monitor to become free, which stalls the CPU offline path on
+a context that is not going to be used.
 
-The second check fails as long as TSYNC holds exec_update_lock.
+Only MPAM systems are affected. An architecture that can always read an
+RMID allocates nothing for the monitor context, so the allocation can
+neither fail nor wait there.
 
-Tested-by: Lee Seong Hyeon <ihopenre@gmail.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Move the release of busy RMIDs into a separate function that does not
+take a monitor context and leave the occupancy check to __check_limbo().
+
+Fixes: e557999f80a5 ("x86/resctrl: Allow arch to allocate memory needed in resctrl_arch_rmid_read()")
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Reviewed-by: Ben Horgan <ben.horgan@arm.com>
+Cc: James Morse <james.morse@arm.com>
+Cc: Reinette Chatre <reinette.chatre@intel.com>
 ---
- tools/testing/selftests/landlock/tsync_test.c | 110 ++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
+ fs/resctrl/internal.h |  2 +-
+ fs/resctrl/monitor.c  | 72 ++++++++++++++++++++++++++++---------------
+ fs/resctrl/rdtgroup.c |  2 +-
+ 3 files changed, 49 insertions(+), 27 deletions(-)
 
-diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
-index 2b53596c986e..7d05fcf27acd 100644
---- a/tools/testing/selftests/landlock/tsync_test.c
-+++ b/tools/testing/selftests/landlock/tsync_test.c
-@@ -6,10 +6,12 @@
-  */
+diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
+index e62a277dee85..1c85e06f09bf 100644
+--- a/fs/resctrl/internal.h
++++ b/fs/resctrl/internal.h
+@@ -405,7 +405,7 @@ void cqm_handle_limbo(struct work_struct *work);
  
- #define _GNU_SOURCE
-+#include <fcntl.h>
- #include <linux/landlock.h>
- #include <pthread.h>
- #include <signal.h>
- #include <sys/prctl.h>
-+#include <time.h>
+ bool has_busy_rmid(struct rdt_l3_mon_domain *d);
  
- #include "common.h"
+-void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free);
++void release_limbo_rmids(struct rdt_l3_mon_domain *d);
  
-@@ -319,6 +321,114 @@ TEST(tsync_interrupt)
- 	EXPECT_EQ(0, close(ruleset_fd));
+ void resctrl_file_fflags_init(const char *config, unsigned long fflags);
+ 
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index 7fe0e32a916f..0aac9bf3647c 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -124,21 +124,45 @@ static void limbo_release_entry(struct rmid_entry *entry)
+ 		closid_num_dirty_rmid[entry->closid]--;
  }
  
-+/* How long a sibling in vfork() holds up a TSYNC operation, in ms. */
-+#define VFORK_STALL_MS 2000
-+
-+static long long now_ms(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * 1000LL + ts.tv_nsec / 1000000;
-+}
-+
 +/*
-+ * Sleeps in vfork() until the child exits; the child signals @data first.
-+ * Closes @data afterwards, so the readers see EOF instead of blocking if
-+ * vfork() or the child's write failed.
++ * Release the RMIDs that are marked as busy for this domain without
++ * checking their LLC occupancy. Cache lines may still be tagged with
++ * these RMIDs and will be accounted to the next user of each RMID.
 + */
-+static void *vfork_sibling(void *data)
++void release_limbo_rmids(struct rdt_l3_mon_domain *d)
 +{
-+	const int *ready_fd = data;
-+	const struct timespec stall = {
-+		.tv_sec = VFORK_STALL_MS / 1000,
-+	};
-+	pid_t child;
++	u32 idx_limit = resctrl_arch_system_num_rmid_idx();
++	struct rmid_entry *entry;
++	u32 idx, cur_idx = 1;
 +
-+	child = vfork();
-+	if (child == 0) {
-+		/* One for the TSYNC caller and one for the reader. */
-+		if (write(*ready_fd, "..", 2) != 2)
-+			_exit(1);
-+		nanosleep(&stall, NULL);
-+		_exit(0);
++	for (;;) {
++		idx = find_next_bit(d->rmid_busy_llc, idx_limit, cur_idx);
++		if (idx >= idx_limit)
++			break;
++
++		entry = __rmid_entry(idx);
++		clear_bit(idx, d->rmid_busy_llc);
++		if (!--entry->busy)
++			limbo_release_entry(entry);
++		cur_idx = idx + 1;
 +	}
-+	close(*ready_fd);
-+	if (child > 0)
-+		waitpid(child, NULL, 0);
-+	return NULL;
 +}
 +
-+/*
-+ * A sibling in vfork() holds up a TSYNC operation until its child exits.
-+ * Readers of the process must not have to wait for that.
-+ */
-+TEST(sibling_in_vfork)
-+{
-+	const int ruleset_fd = create_ruleset(_metadata);
-+	long long start, tsync_ms, read_ms;
-+	int ready[2], result[2], status;
-+	pthread_t sibling;
-+	pid_t reader;
-+	char c;
+ /*
+  * Check the RMIDs that are marked as busy for this domain. If the
+  * reported LLC occupancy is below the threshold clear the busy bit and
+  * decrement the count. If the busy count gets to zero on an RMID, we
+  * free the RMID
+  */
+-void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free)
++static void __check_limbo(struct rdt_l3_mon_domain *d)
+ {
+ 	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
+ 	u32 idx_limit = resctrl_arch_system_num_rmid_idx();
+ 	struct rmid_entry *entry;
+-	bool rmid_dirty = true;
+ 	u32 idx, cur_idx = 1;
+ 	void *arch_mon_ctx;
+ 	void *arch_priv;
++	bool rmid_dirty;
+ 	u64 val = 0;
+ 
+ 	arch_priv = mon_event_all[QOS_L3_OCCUP_EVENT_ID].arch_priv;
+@@ -161,30 +185,28 @@ void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free)
+ 			break;
+ 
+ 		entry = __rmid_entry(idx);
+-		if (!force_free) {
+-			if (resctrl_arch_rmid_read(r, &d->hdr, entry->closid,
+-						   entry->rmid, QOS_L3_OCCUP_EVENT_ID,
+-						   arch_priv, &val, arch_mon_ctx)) {
+-				rmid_dirty = true;
+-			} else {
+-				rmid_dirty = (val >= resctrl_rmid_realloc_threshold);
+-
+-				/*
+-				 * x86's CLOSID and RMID are independent numbers,
+-				 * so the entry's CLOSID is an empty CLOSID
+-				 * (X86_RESCTRL_EMPTY_CLOSID). On Arm the RMID
+-				 * (PMG) extends the CLOSID (PARTID) space with
+-				 * bits that aren't used to select the configuration.
+-				 * It is thus necessary to track both CLOSID and
+-				 * RMID because there may be dependencies between
+-				 * them on some architectures.
+-				 */
+-				trace_mon_llc_occupancy_limbo(entry->closid, entry->rmid,
+-							      d->hdr.id, val);
+-			}
++		if (resctrl_arch_rmid_read(r, &d->hdr, entry->closid,
++					   entry->rmid, QOS_L3_OCCUP_EVENT_ID,
++					   arch_priv, &val, arch_mon_ctx)) {
++			rmid_dirty = true;
++		} else {
++			rmid_dirty = (val >= resctrl_rmid_realloc_threshold);
 +
-+	disable_caps(_metadata);
-+
-+	ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
-+	ASSERT_EQ(0, pipe2(ready, O_CLOEXEC));
-+	ASSERT_EQ(0, pipe2(result, O_CLOEXEC));
-+
-+	reader = fork();
-+	ASSERT_LE(0, reader);
-+	if (reader == 0) {
-+		char path[64], buf[4096];
-+		int fd;
-+
-+		close(ready[1]);
-+		close(result[0]);
-+
-+		/* Waits for the vfork() child and for the TSYNC call to start. */
-+		if (read(ready[0], &c, 1) != 1)
-+			_exit(1);
-+		usleep(200 * 1000);
-+
-+		snprintf(path, sizeof(path), "/proc/%d/stat", getppid());
-+		start = now_ms();
-+		fd = open(path, O_RDONLY | O_CLOEXEC);
-+		if (fd < 0 || read(fd, buf, sizeof(buf)) <= 0)
-+			_exit(1);
-+		read_ms = now_ms() - start;
-+		if (write(result[1], &read_ms, sizeof(read_ms)) !=
-+		    sizeof(read_ms))
-+			_exit(1);
-+		_exit(0);
-+	}
-+	ASSERT_EQ(0, close(result[1]));
-+
-+	ASSERT_EQ(0, pthread_create(&sibling, NULL, vfork_sibling, &ready[1]));
-+	ASSERT_EQ(1, read(ready[0], &c, 1));
-+
-+	start = now_ms();
-+	EXPECT_EQ(0, landlock_restrict_self(ruleset_fd,
-+					    LANDLOCK_RESTRICT_SELF_TSYNC));
-+	tsync_ms = now_ms() - start;
-+
-+	ASSERT_EQ(sizeof(read_ms), read(result[0], &read_ms, sizeof(read_ms)));
-+	ASSERT_EQ(reader, waitpid(reader, &status, 0));
-+	ASSERT_EQ(1, WIFEXITED(status));
-+	ASSERT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
-+	ASSERT_EQ(0, pthread_join(sibling, NULL));
-+
-+	/* The TSYNC operation waited for the sibling... */
-+	EXPECT_LE(VFORK_STALL_MS / 2, tsync_ms);
-+	/* ...but reading /proc/<pid>/stat didn't wait for the operation. */
-+	EXPECT_GT(VFORK_STALL_MS / 2, read_ms);
-+
-+	EXPECT_EQ(0, close(ready[0]));
-+	EXPECT_EQ(0, close(result[0]));
-+	EXPECT_EQ(0, close(ruleset_fd));
-+}
-+
- /* clang-format off */
- FIXTURE(tsync_without_ruleset) {};
- /* clang-format on */
-
++			/*
++			 * x86's CLOSID and RMID are independent numbers,
++			 * so the entry's CLOSID is an empty CLOSID
++			 * (X86_RESCTRL_EMPTY_CLOSID). On Arm the RMID
++			 * (PMG) extends the CLOSID (PARTID) space with
++			 * bits that aren't used to select the configuration.
++			 * It is thus necessary to track both CLOSID and
++			 * RMID because there may be dependencies between
++			 * them on some architectures.
++			 */
++			trace_mon_llc_occupancy_limbo(entry->closid, entry->rmid,
++						      d->hdr.id, val);
+ 		}
+ 
+-		if (force_free || !rmid_dirty) {
++		if (!rmid_dirty) {
+ 			clear_bit(idx, d->rmid_busy_llc);
+ 			if (!--entry->busy)
+ 				limbo_release_entry(entry);
+@@ -843,7 +865,7 @@ void cqm_handle_limbo(struct work_struct *work)
+ 	if (cpumask_empty(&d->hdr.cpu_mask))
+ 		goto out_unlock;
+ 
+-	__check_limbo(d, false);
++	__check_limbo(d);
+ 
+ 	if (has_busy_rmid(d)) {
+ 		d->cqm_work_cpu = cpumask_any_housekeeping(&d->hdr.cpu_mask,
+diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+index 208382306bc6..0d80f9d97d96 100644
+--- a/fs/resctrl/rdtgroup.c
++++ b/fs/resctrl/rdtgroup.c
+@@ -4603,7 +4603,7 @@ void resctrl_offline_mon_domain(struct rdt_resource *r, struct rdt_domain_hdr *h
+ 		 * the RMID as busy creates RMID leaks if the
+ 		 * package never comes back.
+ 		 */
+-		__check_limbo(d, true);
++		release_limbo_rmids(d);
+ 	}
+ 
+ 	domain_destroy_l3_mon_state(d);
 -- 
-2.53.0
+2.34.1
 
