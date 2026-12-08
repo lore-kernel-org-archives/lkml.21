@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723897;
-	b=lfyZpTBKLQcLCQ2SoVebMfDNrPnE911vdcJfwpv0cPFvIdSg+Ce7VtL22RWz5ZuICzkN
-	 U3kui5uam9WoK4JDOjRglT001516qdeX9yG38XNAgSgeLpOu2RbdjtjDO61L/yQeTi3q4
-	 fIUfC451glsaw9n4ek7AVg0bu+jUHdDZLX8lp97YGNvy+bT5Wm3wd70iE63WOgqdsW2HG
-	 5+zGBzpT0EpMf1XngqZY7eqMMa1NTZirwfiniatWpHWt9o3DV6b8KGgrseGoap1JTNds+
-	 7mGK8OSFC0Wqy4fWRz7bq76QEZnJA+tzWnv5VRgtDlD0mmDEjUBib7Wtv4feBWSrgOg==
+	t=1796723909;
+	b=f1Fj+jG6nRpM4Ldlij7Mos5jEoCw1UdICpUibIu9wNazp4dBGnIW4NKrgzMc+UPsYjjq
+	 MFvfDexJwHa+eo8sdBWnrdPIGP0v4ZGp5b54RLdVxltEMMTardxKFnI8fwdRj/apXUXr6
+	 e65ViwCmXyQWSI/ipXpzA/TJD93zGdYgTgaPUoW3RTFdovJNhR37qiLF5iqWiD54NmNPF
+	 /FzEMUqltIjRR0WQMS3z5o+I81qNhajc8Lpq9DdcH6pRPvoaN2TU6irBuwJX6yvSpAC9V
+	 03tOMZYihkVHyTwiCI2X6tCdGqaztd1VX4GiJvUoUAYfVP6SZoxPoHiCgwYe3w9VNLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723897;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=XCdLjCepNGBu0bQyaPUWT14Lk8Ff/iWUQTVfXXPY1j0=;
-	b=2Cq/J3qO5UDOZ8s73AjK9P8tKI/BZRorflxNoCwvZK0BfqFJlFVdNVDhLBVxaafjcqCW
-	 Xqhts2x+lp0HUT3Ert01Zcr3Yb8QR+09/H2zNLv3rvZvJGMxhx3LJYLOW2J00NwwjywuY
-	 uhST/SAbv3/NxFUGMmi7KOwieipZacG/RCIa1pVyHMxfCF2ziSphgTTJAlgxglUAYFkf6
-	 i7UQZLrcEY2keFrqlwHw0FBMGaBZEXO+waz+zNmLZnwQFnEtrNxXXZ2o+mBw0xlr8K+nZ
-	 GQSAiBg9WnRaN5poMLB0Dza+ywzeMsNfLC1ngZoYpOQ9ubde9pd/LOc1h83v1S00x5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723909;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OMSgtlFiIwhRsB8vOKX1hPnxxxCaOkOetA6hLKOJBJg=;
+	b=c3ljlJTwl3u4Zb4xBrwTqcq7lfv/0uHy1p08wb60MilQePgzviABOzUVA53FXCHhi74J
+	 vBBeYss5sOZO5w1RMKfAgld5zhAmUoTK6smmS7IbFj/60A+gqgIEyubFMEAVaSA41reul
+	 KFBRLSthNdNgkVtkANmDDvmc3ZCQzyBOqca9aXi5FVj+LHijnNIn0Ba7BCCxD+PpWoFBk
+	 Ho6o9b7jI6/8iWD1CvmJeZDLNaCtKf+J9J7RiTwPE+VtMoj/vnXkXu7J7AWIPnRjO+GS7
+	 CefLsXovqmbIsnAMpcLLMZrS5xU99b6smCbyZogg4s1wAeifz+j9NP0ehBdnttqayDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jOZNHZkt;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nyabtrp1;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0AE606A31D;
-	Tue,  8 Dec 2026 09:58:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B0AE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06B4606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:58:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06B4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jOZNHZkt
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUqqd1381882;
-	Tue, 8 Dec 2026 09:57:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=XCdLjCepNGBu0bQyaPUWT14Lk8Ff/i
-	WUQTVfXXPY1j0=; b=jOZNHZktktUHb/rK29hfGD7n+fLRiF+rxkYMooaqlSpvKF
-	KFZAFOC2GxvkQ5mM0XOE/CRbd8WoFishkns7QMSGtGpAlvuaTAcO7rY3fo6g3jxa
-	N9yj+Ef6FrxKZFEy7WCrufIjK7lgfW52S0Ue5zK2Bpr1l6TmJYpDcRwsNJgJSUcV
-	28bx199usFq2CeQxEyntu+K9J9gJQs1aLRM0Jk11dZpnQ3uxkA0y7NHlfPVsfJAi
-	k/EJLnlL/U+2I2Qxy0S4Vf+yHTpWAp+ZPHClwGp4ByIRdky2xh6mSTt6SItuLDlU
-	/J1eqMDRmbpqcbkZl/T7FWL6OFTuAxIGzW7EWY0A==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qnj5p-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:57:57 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88ZZgd2906815;
-	Tue, 8 Dec 2026 09:57:56 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpt20d-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:57:56 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89vs9M7799172
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 09:57:54 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B06EA20043;
-	Tue,  8 Dec 2026 09:57:54 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1F6BF20040;
-	Tue,  8 Dec 2026 09:57:52 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.218])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  8 Dec 2026 09:57:51 +0000 (GMT)
-Date: Tue, 8 Dec 2026 15:27:49 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
-        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 10/13] ext4: add tracepoints for extent split and
- convert
-Message-ID: <axfUneWlKyvBc54V@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-10-4106968e4d15@linux.ibm.com>
- <a9181b5d-dcab-4bc1-a1f1-f1cd9d7146fa@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nyabtrp1
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b5912156e9so783419a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:58:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796723908; x=1797328708; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OMSgtlFiIwhRsB8vOKX1hPnxxxCaOkOetA6hLKOJBJg=;
+        b=Nyabtrp1jAQjNKQBoh6wQ+iMUCHYuJlUEoIYLq3PiYq2aPTmanR3Z6yUOZeeKU1me1
+         gAfPb2uCXEE5Fws+S0nvS3iQHqDycNj0SKBTXutTtTM24F9vV3d/J7N5pfuzzJOiRTcO
+         cz0AM+1/TDTtTkYODHSAzTyGEk+7aWCE61+Vngel45hUHBmihxAq4xcYYuGGkgnX+Z5q
+         a4lEoFDZzc6ORT474WbrfOgIRlAlgOinUP1fCOzHvQ+rZwZ8ctUxYxdGrrx6u+ZaMu6a
+         /ia+/csffjYLnlOI6gfggvUDlt7cv+uqJthY6H/eNvGrQipQnidFgizj5PakmJObhJKB
+         wVlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796723908; x=1797328708;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OMSgtlFiIwhRsB8vOKX1hPnxxxCaOkOetA6hLKOJBJg=;
+        b=OdpDY07zkH+Tci2C08adjLNenHUJkzXajFRLBOY3JH5PjV1T3qTahFZ7q5cWuAvfgv
+         nqMShv6AQj8AplNUdrucC0Lc9dZKwkqsDbjDAOzSEG/vWDCc8opk3Q53WarSnEh9wwvL
+         2+1trcPaCADtDDZ0Y+IeYQJdlTDIgHonWZQIcT/M/JANzBzjunlj8dmSOAywH4viN+iV
+         4AZkMfZTZSaaoTgH+xqMkNEPe0bsp/WBHAm2gOMWuIzcfmDWNIyHK0i/bp/u+duFU5b3
+         4c5my4lYjHmhnTebDviAKPGJPt5tUg0hVtT8BnPZ979VSqNcKuh2huoB3X3nAq2ZHTgf
+         iFNg==
+X-Forwarded-Encrypted: i=1; AL+hErHFJ7rGbaCzplzbTpsYwiOqskgGE17iNV6arVzi0UatPcBYTwY8cE1BkhXthx7u3LRNKx2xDgsDdb/Hj0s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXhqJ4TQhqTCfH0gOZ+EFMZVmqw3nCgxOIXxDtESCchwOCrwSe
+	MOlIw1foYxocqa4ssP1V0WKmrqtKWq9DGWt6DqAMvT0dNRa+dhY5IJxY
+X-Gm-Gg: AZFdTZd/uyfA7DP2hfxWIuVefeYYJHMgHqfv8cVo0iCny2mMAgyZe8pi9kt/OYuOzy1
+	Myxj+eXKq3BpGM2pYw7vQl+WtW9H6p7DzRgNnSpwSZWO2WYTUo0yzA3hQZtY+VPM8EWNMIKQN8Y
+	HMcMtVHhF/Mfm1wZ/hawEKjGjtLaFIaXVfd5XS3GnYBxpDkO9v+D5GRsuDJMIns4FfntRhoRWUr
+	eIZ9KduwhrDNyTA7sUdwfoH2j+Xtl9bYhrDg/mnok2AkCDs4fd+dCrIb7VFKAAPeFIJprqPOvO8
+	poCpENyat871i5jVBVIfsMk9EDwSurkKNXPIzHUP4k+TVC9+F7FcOLKiqqftwlHxxu9QcxsrfiE
+	eZwbTmTu6QdOLjbIu0umJPRt5dDArGnae/my8hv9w6xsENWT5/jXwLD/TVK3S4YCeGpLAhlZKj1
+	/U/qROD58EEyVRL/zHX7dOLTrsJqFnT3BUA2nO61G/6mAeQtylncsggZ9vKDFmvGZmwNLY9/ok2
+	K3ngktljgr+vJQuFbPTLCirkk0s8uQC87Mzp4FTgMcUMj5XOs8FI2NzX0pjeZq2WoOk7pmlCd0n
+	zss9swD3RzFC0/r9I30qqxp8eA==
+X-Received: by 2002:a17:90b:3c11:b0:3b5:dd3e:8fc8 with SMTP id 98e67ed59e1d1-3b60df58a06mr14996188a91.0.1796723908210;
+        Tue, 08 Dec 2026 01:58:28 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef66sm7470217b3a.10.2026.12.08.01.58.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:58:27 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Qiang Yu <yuq825@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	lima@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Li Sheng <wirsbf@gmail.com>
+Subject: [PATCH] drm/lima: serialize heap buffer expansion with bo->lock
+Date: Tue,  8 Dec 2026 17:58:22 +0800
+Message-ID: <20261208095822.2975972-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,158 +101,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a9181b5d-dcab-4bc1-a1f1-f1cd9d7146fa@huaweicloud.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: bGEWNkABuS3eQWsNWoQbCmZ9gDkI_0lr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX4QSgN4lweJWp
- 5cIej5+0aFUDMSjTfzImZ87GoPyXTx/egTXweYEFlxu+RP71kAv4pntEabWUyZqbT44X3X+fL5Y
- qiQLHg/EgQWB9136Ni1/9W/2ACtcPXcY5R3eOjJgpzpz89YUbHz9XQ3Uhctiue79eI3o19+3FpX
- MvkwKANVMCHXNR3O2z1JNuqqdBgSMrPNj2rxZy2yzgRmkIf8Ts45VCjvHw7p7/vw2NRtLbCYSC4
- ANFOZ7kAstdrtYxyck/zTLg3S5UzhA2vtAIO51oTpzaqYd6cZwSo6JZFEMwHNqueoLOHpwQzrPt
- rt0LOhUPt8GSukTKpUWqkTfN5DK6QKS6gzTGv4AIauWJu+c1+o1As8z1Nr8he0wB15RJQAoWSWq
- azmbPXGL3lMpqO9q2louItoNU1MNcruKytX53U6LH8/uQQTsFs7Siqu/7INyYZC+SuADHvtxB7O
- u3ItDeSiyVVJkNta69g==
-X-Proofpoint-ORIG-GUID: V94YaS8D9-WzWdhuSFf7wAHoobk-qsdl
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX+u4RpDFGKUTT
- A8eseNaEtUFsM/fz5lQPJokh2YonVRCP1/6QIVy1Axh44DO7yb+P4dU10i2yLqgZo2fuAFRB04u
- Pp8Dt7Wtpp/iSWix87zJrZpgG9CB01g=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b17d4a5 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=LHXf7TEXL4xZiHKTrRMA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 04:02:10PM +0800, Zhang Yi wrote:
-> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
-> > Add some useful tracepoint to track how the extent split, conversion and
-> > zeroout fallback behave. Also add a tracepoint to track conlicts in extent
-> > status cache.
-> > 
-> > Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-> > ---
-> >  fs/ext4/extents.c           |  29 +++++++
-> >  fs/ext4/extents_status.c    |   2 +
-> >  include/trace/events/ext4.h | 189 ++++++++++++++++++++++++++++++++++++++++++++
-> >  3 files changed, 220 insertions(+)
-> > 
-> > diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> > index b816e9edb041..0f5d9f3c42a9 100644
-> > --- a/fs/ext4/extents.c
-> > +++ b/fs/ext4/extents.c
-> > @@ -3390,6 +3390,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
-> >  			pblk = ext4_ext_pblock(ex);
-> >  			err = ext4_issue_zeroout(handle, inode, lblk, pblk,
-> >  						 len);
-> > +			trace_ext4_extent_zeroout(inode, ee_block, ee_len,
-> > +						  ext4_ext_pblock(ex),
-> > +						  is_unwrit, lblk, pblk, len,
-> > +						  err);
-> >  			if (err)
-> >  				/* ZEROOUT failed, just return original error */
-> >  				return err;
-> > @@ -3402,6 +3406,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
-> >  			pblk = ext4_ext_pblock(ex) + (map_end - ee_block);
-> >  			err = ext4_issue_zeroout(handle, inode, lblk, pblk,
-> >  						 len);
-> > +			trace_ext4_extent_zeroout(inode, ee_block, ee_len,
-> > +						  ext4_ext_pblock(ex),
-> > +						  is_unwrit, lblk, pblk, len,
-> > +						  err);
-> >  			if (err)
-> >  				/* ZEROOUT failed, just return original error */
-> >  				return err;
-> > @@ -3421,6 +3429,9 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
-> >  		len = map->m_len;
-> >  		pblk = ext4_ext_pblock(ex) + (map->m_lblk - ee_block);
-> >  		err = ext4_issue_zeroout(handle, inode, lblk, pblk, len);
-> > +		trace_ext4_extent_zeroout(inode, ee_block, ee_len,
-> > +					  ext4_ext_pblock(ex), is_unwrit,
-> > +					  lblk, pblk, len, err);
-> >  		if (err)
-> >  			/* ZEROOUT failed, just return original error */
-> >  			return err;
-> > @@ -3519,6 +3530,9 @@ static struct ext4_ext_path *ext4_split_extent(handle_t *handle,
-> >  			goto try_zeroout;
-> >  	}
-> >  
-> > +	trace_ext4_extent_split(inode, map, ee_block, ee_len, flags,
-> > +				unwritten);
-> > +
-> >  	goto success;
-> >  
-> >  try_zeroout:
-> > @@ -3882,6 +3896,9 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
-> >  	struct ext4_extent *ex;
-> >  	struct ext4_extent converted_ex;
-> >  	unsigned int ee_len;
-> > +	ext4_lblk_t old_ee_block;
-> > +	unsigned int old_ee_len;
-> > +	bool old_unwrit;
-> >  	int split_flag = 0, depth, err = 0;
-> >  	bool did_zeroout = false;
-> >  
-> > @@ -3897,6 +3914,9 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
-> >  	ee_block = le32_to_cpu(ex->ee_block);
-> >  	ee_len = ext4_ext_get_actual_len(ex);
-> >  
-> > +	trace_ext4_split_convert_enter(inode, map, ee_block, ee_len, flags,
-> > +				       ext4_ext_is_unwritten(ex));
-> > +
-> >  	/* No split needed */
-> >  	if (ee_block == map->m_lblk && ee_len == map->m_len)
-> >  		goto convert;
-> > @@ -3933,6 +3953,10 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
-> >  		if (err)
-> >  			goto err;
-> >  
-> > +		old_ee_block = le32_to_cpu(ex->ee_block);
-> > +		old_ee_len = ext4_ext_get_actual_len(ex);
-> > +		old_unwrit = ext4_ext_is_unwritten(ex);
-> > +
-> >  		if (flags & EXT4_GET_BLOCKS_CONVERT)
-> >  			ext4_ext_mark_initialized(ex);
-> >  		else if (flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN)
-> > @@ -3952,6 +3976,11 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
-> >  		if (err)
-> >  			goto err;
-> >  		ex = &converted_ex;
-> > +
-> > +		trace_ext4_extent_convert(inode, map, old_ee_block, old_ee_len,
-> > +				old_unwrit, le32_to_cpu(ex->ee_block),
-> > +				ext4_ext_get_actual_len(ex),
-> > +				ext4_ext_is_unwritten(ex), flags);
-> 
-> This looks a bit odd here. You defined three temporary variables, but
-> old_ee_block and old_ee_len are actually the same as the values obtained
-> from the latest ex. I guess you probably wanted to print the extent
-> information before the conversion and the extent information after the
-> conversion and merge (if it happens), right?
+lima_heap_alloc() drops dma_resv_lock and then unmaps, frees, and
+replaces bo->base.sgt (or frees it and sets it to NULL on error) and
+updates bo->heap_size without holding bo->lock. Concurrent
+lima_vm_bo_add() or lima_vm_bo_del() on another VM sharing the heap BO
+(e.g. via PRIME import) accesses bo->base.sgt and bo->heap_size under
+bo->lock, which can result in a scatterlist use-after-free, a NULL
+pointer dereference, or stale GPU MMU mappings.
 
-So I mostly want to show the old extent and how it got converted. I
-didn't want to include the merged extent's information since that was
-confusing me when I was debugging some stuff, but then in some other
-cases the merged extent might be more useful. 
+Hold bo->lock across bo->base.sgt replacement, error cleanup, GPU VM
+mapping via lima_vm_map_bo_locked() (preserving the bo->lock -> vm->lock
+ordering), and the bo->heap_size update. Also guard against a NULL
+bo->base.sgt in lima_vm_bo_add() if an earlier expansion failed.
 
-I did end up moving this code around a bit hence it is messy, I'll
-refactor the variables and the trace text for better clarity.
+Fixes: 6aebc51d7aef ("drm/lima: support heap buffer creation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
 
-Thanks,
-ojaswin
+Note: While looking at this code, I also noticed a separate issue: if a
+shared heap BO grows across a block-table boundary in one VM,
+lima_vm_bo_del() on another VM uses the updated bo->heap_size and can
+dereference a NULL vm->bts[pbe].cpu in lima_vm_unmap_range(). I kept
+that out of this patch; happy to follow up with a separate patch once
+you let me know whether you prefer guarding vm->bts[pbe].cpu, tracking
+per-VM mapped size, or disallowing heap BO sharing.
 
-> 
-> Thanks,
-> Yi.
-> 
-> 
-> 
+ drivers/gpu/drm/lima/lima_gem.c |  6 +++++-
+ drivers/gpu/drm/lima/lima_vm.c  | 19 +++++++++----------
+ drivers/gpu/drm/lima/lima_vm.h  |  2 +-
+ 3 files changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/lima/lima_gem.c b/drivers/gpu/drm/lima/lima_gem.c
+index 97e1dc541..bafeac786 100644
+--- a/drivers/gpu/drm/lima/lima_gem.c
++++ b/drivers/gpu/drm/lima/lima_gem.c
+@@ -69,6 +69,8 @@ int lima_heap_alloc(struct lima_bo *bo, struct lima_vm *vm)
+ 	if (ret)
+ 		return ret;
+ 
++	mutex_lock(&bo->lock);
++
+ 	if (bo->base.sgt) {
+ 		dma_unmap_sgtable(dev, bo->base.sgt, DMA_BIDIRECTIONAL, 0);
+ 		sg_free_table(bo->base.sgt);
+@@ -87,12 +89,13 @@ int lima_heap_alloc(struct lima_bo *bo, struct lima_vm *vm)
+ 	*bo->base.sgt = sgt;
+ 
+ 	if (vm) {
+-		ret = lima_vm_map_bo(vm, bo, old_size >> PAGE_SHIFT);
++		ret = lima_vm_map_bo_locked(vm, bo, old_size >> PAGE_SHIFT);
+ 		if (ret)
+ 			goto err_out2;
+ 	}
+ 
+ 	bo->heap_size = new_size;
++	mutex_unlock(&bo->lock);
+ 	return 0;
+ 
+ err_out2:
+@@ -101,6 +104,7 @@ int lima_heap_alloc(struct lima_bo *bo, struct lima_vm *vm)
+ 	kfree(bo->base.sgt);
+ 	bo->base.sgt = NULL;
+ err_out0:
++	mutex_unlock(&bo->lock);
+ 	sg_free_table(&sgt);
+ 	return ret;
+ }
+diff --git a/drivers/gpu/drm/lima/lima_vm.c b/drivers/gpu/drm/lima/lima_vm.c
+index c1b75b15c..809fdf68c 100644
+--- a/drivers/gpu/drm/lima/lima_vm.c
++++ b/drivers/gpu/drm/lima/lima_vm.c
+@@ -109,6 +109,11 @@ int lima_vm_bo_add(struct lima_vm *vm, struct lima_bo *bo, bool create)
+ 		return -ENOENT;
+ 	}
+ 
++	if (!bo->base.sgt) {
++		err = -ENOMEM;
++		goto err_out0;
++	}
++
+ 	bo_va = kzalloc_obj(*bo_va);
+ 	if (!bo_va) {
+ 		err = -ENOMEM;
+@@ -280,20 +285,18 @@ void lima_vm_print(struct lima_vm *vm)
+ 	}
+ }
+ 
+-int lima_vm_map_bo(struct lima_vm *vm, struct lima_bo *bo, int pageoff)
++int lima_vm_map_bo_locked(struct lima_vm *vm, struct lima_bo *bo, int pageoff)
+ {
+ 	struct lima_bo_va *bo_va;
+ 	struct sg_dma_page_iter sg_iter;
+ 	int offset = 0, err;
+ 	u32 base;
+ 
+-	mutex_lock(&bo->lock);
++	lockdep_assert_held(&bo->lock);
+ 
+ 	bo_va = lima_vm_bo_find(vm, bo);
+-	if (!bo_va) {
+-		err = -ENOENT;
+-		goto err_out0;
+-	}
++	if (!bo_va)
++		return -ENOENT;
+ 
+ 	mutex_lock(&vm->lock);
+ 
+@@ -308,15 +311,11 @@ int lima_vm_map_bo(struct lima_vm *vm, struct lima_bo *bo, int pageoff)
+ 	}
+ 
+ 	mutex_unlock(&vm->lock);
+-
+-	mutex_unlock(&bo->lock);
+ 	return 0;
+ 
+ err_out1:
+ 	if (offset)
+ 		lima_vm_unmap_range(vm, base, base + offset - 1);
+ 	mutex_unlock(&vm->lock);
+-err_out0:
+-	mutex_unlock(&bo->lock);
+ 	return err;
+ }
+diff --git a/drivers/gpu/drm/lima/lima_vm.h b/drivers/gpu/drm/lima/lima_vm.h
+index 3a7c74822..729ab896d 100644
+--- a/drivers/gpu/drm/lima/lima_vm.h
++++ b/drivers/gpu/drm/lima/lima_vm.h
+@@ -59,6 +59,6 @@ static inline void lima_vm_put(struct lima_vm *vm)
+ }
+ 
+ void lima_vm_print(struct lima_vm *vm);
+-int lima_vm_map_bo(struct lima_vm *vm, struct lima_bo *bo, int pageoff);
++int lima_vm_map_bo_locked(struct lima_vm *vm, struct lima_bo *bo, int pageoff);
+ 
+ #endif
+-- 
+2.56.1
+
