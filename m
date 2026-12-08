@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761529;
-	b=zSJbPKmV00iL22fBGTxkCOt4nTWt+vQsBGFtVhzwuqKzZJbhDb/vIvWpBtAipvmrRbsj
-	 IhndfAjc0PlnMDpk5avhyQm1fI8T1XPBVXKGEJ4PeMu2YiOCIf8uyaeVPGDZQNLojosqe
-	 jsyOB7FgEd6hwXNn62HvXfNh8YC3OglQIu0Cdfzt4O2eB3jrJHK9YWywEutetXnUiyLpJ
-	 gaolYtqqGEdQADJzJHxGwF8B/pNGHJPKTAlaJBmVwNTbVgKBPe5Z6ztoyw9ba1NEUHFFP
-	 /CMLY7ffFD0Y+ReP2aLfFro3nY/kFMNNKyQC3dj61QkvO/tVAycblNBGKxlMWoXALJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761529;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=58nNd21tudChxwn2VU1oVdMjKIwhNg+1rSk8d9w6QrE=;
-	b=klkiOG1nPWA4yM43UyeXqw5wjlLL1VYwdOV1kbMCi3skAcn8Z72fbgYWrencVafc0SoM
-	 grtzc2KAYu5Tlvq5RWEHSc/QeZQHCZ4/Nm3pEIExgYnca6HBpUwvXhLu96T4yDo1bPkbt
-	 AWWZot6F6h3AJuGnrrv57rXuJ1pYjAvxuQKM/RJQZwMO3PKMdZTx67HGjvhK7iEHnjSzk
-	 sM32SqrMdc+ouHp1rhCDZB+o9SvZH5+jN1WuY4cPXLvgLdpuuE7JrRUDZkMt8o0GH0LrB
-	 dCxBcgzFKGbpdKYX2tT4fMSqV+FO43Ui3KNpwa8rdeapSUErL4HcrUrepIX9famUuaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uOc/GdZb";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796761588;
+	b=wPAVmKD/zA9WzYFsTVWTuL+DBDCkWWxO5PHuCATsj2pgFomtXhIipl8BIt8z25yMOuxs
+	 EHd84FMWJAz6/zCdNZJtjlGA9dR2nEGlW0Rp+oNWqnA1wDXbdU+cuPqkEWggo1L/S7/i4
+	 0HnEyNbNOll10GP6xuHLkSdLxOLl8OYI/afF71J5QDbqNOlhizkeIQzKqLNkMMvfvTliH
+	 0bB6P7Mi3hpMG5SfR6Vnp1ev414vBalWnYBrO9Zo15OSrzX4bg1NT1/EsWHO8N9JyD015
+	 F+pa6y+tRBWcY8CTaPesRNw23ICjrGOBJoiGOxfVceXVyKkyBFoVRrr2tjwrHen+5rA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761588;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zHKvI2DpIZFHm64hiVdQogxCuMWsb4yEmZiVhwjXtcg=;
+	b=KOATslQvo8zKndvPwErjtua3348NFSLIb09si8DsUtz2z9qx0WYelxnpPBkdPk7KVT6J
+	 lIdfLOgTKbWnM2QKJmFROlsGQe/vbTUGxeYYw3D1HdjK718abPAvfzggcW4pVH/L1pS7w
+	 pKCbFp8t5pEHUMk8nxeutvs3oz+BZlU6wgba7Sbv9a0uJybLRZ28kmOqGPRMGvXF6GNpd
+	 5HUd8/6NQ+WN1J3d5Ei/Vs9DMsMdczPQa3EmgKEDGKYHLMSlvpIIi8SatWyeMfBorIlvo
+	 uMAH1ly33VD/cgYuiFl4vEgw9Fu4CHW+4BNLnjggPd5myQlLfMBYcizibJyXulrPQ3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy8MYebd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1E7606A333
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:25:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F1E7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4BA606A32D;
+	Tue,  8 Dec 2026 20:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOc/GdZb
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4d26094beso2716197b3.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:25:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796761528; cv=none;
-        d=google.com; s=arc-20260327;
-        b=auwt9CZRQ3WABT3eUkBByTOg85vgwAC7fex/oc+IRZx3wsvpAPSokY3UZ9QdUCqVnF
-         bY6jLdN3YEEan1R5l9vKVmch1tqXJm0uiX6NBfu5gkj9H6ZV4PJ55BfA/c6avp0lwzBn
-         1R5Rnw3is9WhjZU4NKhdbAhg8RZ7SKlbkXT8WfJknlYh8Z8UO8JyXDwK0D3pTX+ectMr
-         T9BtokUUJgrgCi2DH1Wmigptxia+GJWYmyhnSLvXrrJ1bt7wXbULi8D5tTHLB08IUx1d
-         m2hzrm4myqr0IYh8X2yRRJ+yqbf/TuNsCHJA9jUhhoRgUOuC+sjq4Ccwx1mQ3sA7d6Qa
-         qTGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=58nNd21tudChxwn2VU1oVdMjKIwhNg+1rSk8d9w6QrE=;
-        fh=w6D+136tW4qbEBLEjd4oIStDgnLn792Cq73nBjDPKb8=;
-        b=oDc22c1mmMk6GGeY23qAjJNicuKJEF13546ZNeA1u9Xx7fdKjXk7cUw9BP1ChzlFW9
-         MaFm0fPjVlyY/knj7Kz1OfRyxZAAtIZzY0VholScQw9eN3ybB452TQ1TVXuXWMPIwAp/
-         cEPnDbK9C8YDCuaykWWHNcGC1DlHvE/W+GvI2aqJeNAExg/YYb4/A4483Sb5Sv+eO3R2
-         HbpMPH9ZKtatSeXL3NiDWxRmxdZMzdLUXyVaFMnk6vHj6zqhhF6qg3ZbklhLwlkhyXCA
-         xxcWCX5u+rzYlSl0waYUe9RRHTjilRtwGUgjidYSa1PcplkjFApf6tk3r1NvfBVH07Bv
-         P1Ew==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796761528; x=1797366328; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=58nNd21tudChxwn2VU1oVdMjKIwhNg+1rSk8d9w6QrE=;
-        b=uOc/GdZbCc2YtB5aga+t/XpgiPbWNKSGmNYLLo7pJTaK4VJ1wCfAG+U9BJtQyBbXFm
-         QfJgJ2f8ahvy6a8sWpkURx3oMJX3/X1VyyWRGWqI+qwK+Yh98z6Q0Ab0cfQ4uX0PcU1x
-         POltacMNkpE+BJ4FWGqaUoi4lOcrivhi7ohHV41Q4BIWz1uyIrw6tAQD9hE2qEPE2JZ1
-         iwPyZb7WRqLKrsdDmqrJRRV1FpmH8rEK4d5finl1eZHBLj75QDwlXJKkskytHonQL2M7
-         TYmmB2MbhjGPtTlfzHv3DuyPzmMZzwwPrbDxKtY7QA3RpcrBzDlJCa0gMHDbd6Clq351
-         YPVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796761528; x=1797366328;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=58nNd21tudChxwn2VU1oVdMjKIwhNg+1rSk8d9w6QrE=;
-        b=aL46+dekYFhGIuMitRvJEv499y3f3YWEnDTuKvXpzCG86G+S5JDABp+QRrS8hMXQMR
-         yYn8b0vsEfjinj5s2VJXhUVqk45g1yGKvgc048Os1UrTQKSbXdJDO5g380l4G2hgZ84s
-         LqwhadI7O5GQ9Rs5pJO7neZgDx6vsXf1SPM3G2ORjWMkZADW0wjCVy1TnI3yK0X01yCN
-         bbuy5v5ywLqvcN+u9id+Q2hJdAJyie1bZVnHfm4LQvFKaxawMatKHPvNKuR81LlmoNbW
-         OQbSNfMTbFQ/E0bwAhhNYJtAxE7aiyYnCuKGNhWtHya009WKYloa5/cpJmtUgywwsS4S
-         9Hog==
-X-Forwarded-Encrypted: i=1; AL+hErE2M+iPiNJTgQWZVFVEB1sE3A5XHA+wU5jwjjKc7ckdeE3Lz0btYNZkd4eYYF2qirhpnCwA1QREqbpfgpg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbdb8wGzoSDfb6h66sfuALuz30oFY/C0E/ZB5U4czvPH70B2rA
-	GCGVueEElqAYTJII00/jJL7IgaFUkihJDTw9riCilNHDi4IAYnS+te0i3jNK6E2hMOZEo8QPx2Y
-	9b1M/X9ghryQ10vIA9RPujixLqt3WW1I=
-X-Gm-Gg: AZFdTZfCLOQjumf3Z+k1AWG9gOreUMg/E3JfcnpHDO4PVNwRVVoixBhvDxQoeX4dMMd
-	6NEmc2Rtsdr5986ZQzMhLxoNRUP+EiHAzuPfAMTV6ysBsGwifuFYHi38TU/20zJLqmX6HafvZV8
-	iEeWrSpZ8L9EvPN68tvBRXeiPZZE3XKhUJsWJJvyJuZA1fszazm/7+VtuTThJ+m1GDnhSaujTJo
-	XMCllevVKi/hDbcDwtjawwKzCDYLaw593BSacU4mhxjbWq8hoBmoVgeAr24sHu+aEf39uiig89u
-	ZPzNFZo5yupuH6ydLbT+PYVAgymDW9uGpeJubl19XbcTRCsAd03RAwg15BsdEcCHHjFsgYpOxH/
-	1al7mw82NqEOQ1+dEiAEyJhi/o6AQjtSAxJtA0VZ6fCq3tCfMz5fcNqjfqf/bFlklfxN7LkZL0P
-	Oh9JxjpOQp1fLI+tSfhqp8VCjFxJJ8ayJd4FlKFPrkWAj16gftKi5rlyuI
-X-Received: by 2002:a05:690c:6e87:b0:8b4:cba5:fd6d with SMTP id
- 00721157ae682-8b735b9f8efmr1735337b3.66.1796761528100; Tue, 08 Dec 2026
- 12:25:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy8MYebd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A5A1F00A06;
+	Tue,  8 Dec 2026 20:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761588;
+	bh=zHKvI2DpIZFHm64hiVdQogxCuMWsb4yEmZiVhwjXtcg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Xy8MYebd58qAqMkY5bTShDbhlYiSL63W4hi3sWI2MCMC6+nbbQrZ+YXK1K6iLXPrT
+	 W6EdqLw7n4ehGZZyAi8FoYVgbP6w7Tw3Yc24ShBt1+H3FrM3jPqtQpNPs0nqBv1cp2
+	 XPYoUtMFa5UJRKkgE4ZsBQH/8FRPWSy6YXIlPydHQI39h4jM1RtQZEM2CgyK5MCWRD
+	 ktfhr9XHSPb3Vn1+Sf70/zF0pHjWhnHN/SGyKrtlHwp9gZy/ONyt26YTM+NmvtRFxq
+	 cD0fG3384j+6AskxOK3ZUdb1kVkyOrCgKAPAJdHFUWBhVB2/+4O53uuHxVz240xFRU
+	 TYrk0mAIN+f9w==
+Date: Tue, 8 Dec 2026 20:26:23 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Michael Reeves <michael.reeves077@gmail.com>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties
+ schema
+Message-ID: <20261208-snarl-unexposed-f932930fd875@spud>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
+ <20261207-haven-arrive-8f07b1223590@spud>
+ <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,54 +68,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208114537.148960-1-dev@deq.rocks> <CABBYNZKeaFbpbnMER7DhwRLEk3sAJ-7bME86JHPhtuZrEh19eQ@mail.gmail.com>
- <AD0424DA-599B-4B64-9A8E-058CB009E37B@deq.rocks> <CABBYNZK_8iKesVQ5ZdxYigOKVLiL2yaRq2GeOL+P0n1vwka=kQ@mail.gmail.com>
- <20261208210552.5c93cb2e@kait2en-mbp15-1>
-In-Reply-To: <20261208210552.5c93cb2e@kait2en-mbp15-1>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Tue, 8 Dec 2026 15:25:15 -0500
-X-Gm-Features: Aa3M54oq3ttWCWqQtLvyXpY2YMY-Sgx4SagtO2_vhUkYZExtuxAioRUZeD3FZIA
-Message-ID: <CABBYNZLg0WUGeZ_XRqq5pMWRZ-JRQ10wx9+NY8J+VrN6yan=JQ@mail.gmail.com>
-Subject: Re: [PATCH v4 0/3] Bluetooth: hci_bcm4377: resume after ACPI S3 and ASPM
-To: =?UTF-8?Q?Andr=C3=A9_Eikmeyer?= <dev@deq.rocks>
-Cc: sven@kernel.org, marcel@holtmann.org, j@jannau.net, neal@gompa.dev, 
-	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Raymond Berger <ray.berger@archive.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="BVsVK2eHraS7k4wU"
+Content-Disposition: inline
+In-Reply-To: <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+
+--BVsVK2eHraS7k4wU
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi Andr=C3=A9,
+On Tue, Dec 08, 2026 at 06:24:07PM +1100, Michael Reeves wrote:
+> Hi Conor,
+>=20
 
-On Tue, Dec 8, 2026 at 3:05=E2=80=AFPM Andr=C3=A9 Eikmeyer <dev@deq.rocks> =
-wrote:
->
-> On Tue, 8 Dec 2026 11:39:34 -0500
-> Luiz Augusto von Dentz <luiz.dentz@gmail.com> wrote:
->
-> > Also, typically I only agree
-> > to ignore low-severity issues; you must try to clear everything else
-> > with Sashiko.
->
-> I understand and respect your opinion on this. But at this point I am
-> out, because that would add around 200-250 lines of code and comments
-> for actually rather simple fixes. V4 only exists because Raymond's
-> clanker found something that doesnt happen on my 9,1 but on his 9,1 for
-> reasons unknown (Omarchy/modified kernel?). Now Sachiko found something
-> in this possibly unneccessary fix and we are already at v4. I feel a bit
-> like a ping-pong ball between AIs. What they say may all be correct,
-> but it isn't the fun it should be. I mean Linus could be my younger
-> brother.
-> Oh well...I will leave this to others and touch grass instead.
+Please try to cull less context in the future.
 
-Well if those 200-250 lines would prevent another vulnerability report
-I would take it. And yes, I totally agree it is no longer 'fun' to
-submit contributions and deal with a ton of corner cases that only
-occur on a full moon of a Friday the 13th, but that is the world we
-live in. Don't get me started on having rounds over rounds of review
-to get through even simple fixes and I have to read all of them, but
-in my experience 90+% is accurate so I can't let it pass as if it
-never happened.
+> On Tue, Dec 8, 2026 at 6:32=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
+ote:
+> > What does "non-localised" mean? That whatever the device reports is
+> > accurate, and the populating this means the device does not report
+> > accurately?
+>=20
+> No, the device here does not report anything at all. This property is
+> filled by the bootloader.
 
---=20
-Luiz Augusto von Dentz
+Well yeah, I wouldn't expect the property to be needed if the device did
+report it. My question was about if other devices didn't require this
+because they did report it.
+
+> 0 is the default value to mean that the HID device has no specific
+> localization ("Not Supported" in the spec [1]), i.e. that the specific
+> localization is either unknown or irrelevant.
+>=20
+> In the specific case of Apple hardware, it means that the bootloader
+> hasn't been able to determine the localization of the specified
+> device, or that the device is not localized.
+
+The thing with defaults is that it means that any device without the
+property has the default behaviour, which you're prescribing to be
+that there is no localisation or that the localisation cannot be
+determined.
+I think I would expect the default to be set on a per device basis
+rather than globally, presumably the default for some other device could
+well be something specific.
+
+> > I dunno enough about USB HID to know why this is needed, but it is odd
+> > to me that something like this has only become required now.
+>=20
+> This isn't for USB HID (which can report it at runtime). It is just
+
+Well ain't that confusing.. I think you need to reword your commit
+message explicitly to cover that the intended use for this is non-USB
+devices that cannot report it. As-is, it looks to someone like me that
+this is intended for USB HID!
+
+> the HID country code according to the USB mapping table [1], which non
+> USB HID transports (here Apple DockChannel) use but can't necessarily
+> query from the hardware.
+>=20
+> It is needed now, because for Apple DockChannel HID devices, there's
+> no way to find out the localization at runtime, and it must be filled
+> in the DT by the bootloader (which Apple does for macOS, too).
+>=20
+> It's unprefixed in a common hid.yaml schema per Rob and Krzysztof's
+> feedback on earlier versions. [2] [3] (in [3], Rob is referring to
+> [4]).
+>=20
+> [1] Section 6.2.1 of
+> https://www.usb.org/sites/default/files/documents/hid1_11.pdf
+> [2] https://lore.kernel.org/all/3b5ac166-17aa-4418-bdb8-c7b9de22b991@kern=
+el.org/
+> [3] https://lore.kernel.org/all/20261006160049.GA2406717-robh@kernel.org/
+> [4] https://lore.kernel.org/all/20260925121638.9F4B51F000FF@smtp.kernel.o=
+rg/
+>=20
+> Thanks,
+> Michael
+
+--BVsVK2eHraS7k4wU
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhn7wAKCRB4tDGHoIJi
+0gptAPwLrtI4+2Dq8lXbmcHrAgmGtCAbT/TFhFj4f8xqyj3H7wD+IgH35p47xW/z
+n6p5Vlw+toPJ0jTynX4NgenA49Ru3Q0=
+=WeYA
+-----END PGP SIGNATURE-----
+
+--BVsVK2eHraS7k4wU--
