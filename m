@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751405;
-	b=kuUXvaWjjPXWfBVEIgQPbYbNHxa8xEIuihKhMFEDQsZ7+46tZJTtPY15scb5nhqGQNfj
-	 ML219mdX92cC0fmRcEIPPjuDPoPspd+kdrQDOUaioo3rgl4HGegl/cP7d1cMK+wtfVhy8
-	 2rpUgXAWS42+8+IWO4EMeP1Sa8VvXgRveE7//uMiVyG5TcJCq2EEluzGdlDrgl3SQ6IZ0
-	 1ycj+vohWsU65II7LHjJjTufhGw8pu49DK3dAwnCR9xlplrSG04ZhQsFTOxm03NZWExP3
-	 3/yQE4j367LG4hEBsW3akSAkUGUwUfxe6aNHPGXTX+nfAn9IBQZwrElTIE9+YCAnEYg==
+	t=1796751466;
+	b=HN6K2kb2vbW9XOT5xj0zUfd7k5JbWulWKurqsYBory6IQo8PeKXiYAk8efHnK1Wni5Ot
+	 DL6u1P0B/ghli50upr2t+lIffPPOqkZrKVL+Z4T7212hnGD73so5G4RQb2HP3IOVMPOBS
+	 ++WuET4mnE3ImyJUy/c4Bgz0G8/YOZQP8oWN/x/DXpCFqD3I4Jruvvx6+32VDBPDyE47z
+	 52zsimwE7IGxGb+v2MjkiRrZgCwRcgp/8zFWgoqzqjkqrEY+EhUMOmKSKWTrNRUhC/aBf
+	 nZriuszuDJQsftMvCX3LLD/rfLwg6WgqevmlJ9+9IV9KHHD7Dxrt0QiXRJ90NCNhbxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SVGYO8IqMvdL6vmuHbd35RDrLj2PeyBFu08dSf5zk9Q=;
-	b=LDWYs54KezK+pJQQz2iM2zLvrZ+6xm6mFUUTYKAd7bYNr0PVRQUVOKKC/eilXYRuFrNq
-	 hpPVB2uLqUMhpVUkt/8KiKhjmwO/SmZFJG9RCRuCBpGG/wPTp40h50Owk92bfNvMo47C2
-	 012MN8QKAHaY6hqXPT5CVAYShUa55mqVQK/6B4Avsjgseq6L/eGuhYN5M8/bUQUglLHcZ
-	 I1L9pKWw55FZbvlpntuR80jClCXQ7YCVgaiO6chchDO8r8kVYsN+3N592zMZ+Md7Q8YKP
-	 8Jeqwe0WLKv8NqBHsAIH4zrx5ks8+tj3H3tnttyEGoPMKGxkyhYPjpOX0jm17WNYV5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751466;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=xKLP7gcUp2vE1Q18glogmCgSpDOWLtkXGbWeFCtWGAk=;
+	b=tJzrKGqahkGcy/mmJ8tjQ7jVOd9B5DMiINKhrAPaNoG8Gfh+SrwhQYGnFqwcLVy+8Tgu
+	 gIzpPrJlzc66E2YkSbc5+SqU1dFGtgiBd40FMDPzdud7Qjj+3A/uc1uaDOHyai0aX1qL/
+	 2WUa+8J8cQaLReAs4rVq0l6RxoE1DAD1LlLVbyhZVLub4KwSEOMcWrYjW+YBcfdmHLv7e
+	 kPvftSeo/jc0tKq8Z2FAFnNW33+B4ED7m/zX6JU1dC0nCfmW4KaQR9Bv4QN+X6gcFssyJ
+	 ungHK/3Ra3YJ9xx6LkT53ZgYYTVf7/xoCUB9fqOI8kEVghBXZau037doUeXPXBIBFkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2PEbQIM;
-	arc=none smtp.remote-ip=74.125.225.75
-Received: from mail-wr2-f11.google.com (mail-wr2-f11.google.com [74.125.225.75])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ADIvGl7S;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5270A606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:36:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5270A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61318606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61318606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2PEbQIM
-Received: by mail-wr2-f11.google.com with SMTP id ffacd0b85a97d-4a4afca056bso65077f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:36:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796751404; x=1797356204; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SVGYO8IqMvdL6vmuHbd35RDrLj2PeyBFu08dSf5zk9Q=;
-        b=j2PEbQIMf3UissXlNohpultC7lXLUWyURN3NIYUbUhHQEGUoatblWYgUJGGc/oSHoB
-         TXUF8jVwBHH/cGCRjPBAKyQvogcbTVYIL0PhhKla3OiPlpZgiF9Sl7et/bZix/CTYzz7
-         Z5VasfypVyBNzNpNFeZcfKiGC9UAwin0dKKNWs1INiSyFZgKLhM3XAP89g5p/APDpLZO
-         I0GlLwv9ba4dX5scUCY9URKGxjyTpfooGNHmm3v/PdXRwAfq4kxKa655N9lrsSv4eUS9
-         frAJvClqYgHFe9t59QO3Vw3Ot2v+O+kqAbpURRr+4dxTowSE75BtV4hHZDoGpLIf5Tzs
-         tfVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751404; x=1797356204;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SVGYO8IqMvdL6vmuHbd35RDrLj2PeyBFu08dSf5zk9Q=;
-        b=n7kWdSzh0CAWECuZF6XdY3eoi7mzoQAc8dzb/Cbkr34VuBez0kylLH/90S70EtMzQY
-         XohU7JDEKd9oyOUJgVaYPuYGL2sQgDIkipKpfcDQF2Xcc3RUOhPUWx2t1a7Hv1mYpJHF
-         ndp8F94u5AUjJngcYyfWH2A0f1DrJvHgpkilKXrjmOY7xEQlZmy9MprZqTrqUHoSb8iM
-         zq50JF9+fzIQW+bTgKSL4/3eCgF/k2FavDCjKUDIeqagnGKQhu08+WK4qLTD6KV5/vPi
-         JE1zQEe//KLNl944IMfVWsOcEFnE+zRd7Rky9mCVZLTJ7XtoXPewxtT8AMVIG+gI9V1N
-         I1KQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9rK3Wao2JW0ECwXPX0tRygU3YIkwR67tjiEwvBVEGhV8cw5fJFo2r/hPy5RMkyzjUqCcV5JPTP7QCO4M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7ttEVAbFHjDOprsjTwgAAFbS9acnJKazoziGhOcpgq+mJrYNH
-	KK5L7tG/ZC2+LS9a251K2yadLxzSs2ZTm8P8TNC3JDeqpLH/+j+T5tIz
-X-Gm-Gg: AZFdTZcIrt4rbSg1aJveVcAMNvHUgvhoSp1M7c4gFZlr1AQIpWmOMVvId8iUENyVJfQ
-	zjceCAX7Rdp/WsqnzGxeq/i6u7/p1NIneIeYunPj47NHqTIIb54Qw2l4eb2PYv9IVFDom+XS2PC
-	oZ2+XVl4T5b/zvJbXhi/GcOH/JCDr1vbyAPkZexOWGw7io0s6+/sPqxbsrkyoqS+ucJ9EIjNPXx
-	TgcYJGl9aLvuGZ4WkHWg8Qo7B/7JZjS1EC66Qck/iUD83XQIHbAX0GMvKzQgXJ2fDOfRVBL7FFh
-	HoS1msv4n8tTlh87Df6aA0TJ2Ouc4dVxvr9wRH/DNWTgX9mbMCA3cXSobReHdVl0Md+izWiIEBJ
-	B2fYBBGuys6piVlIyL8wsO62P74rBrfVBB76M+1WctdU/tEtzTIqW4/gxvm5Qf98fMB0jPifaxQ
-	GZdK/uqrX4+FalZ53mX7mLqyWQAg5m31LMba/f7pVaGYj9QNk3WnHgLvNqkqSYva4aea+8viRKp
-	cw7c61aHAJVYiRG6KhIFaFRPvhJxOP1qvBbORNkQw5+eldRD9I1lCqFj34vJ+a8QHIaa5Bd19LM
-	i5j5EnDDOG7NKrbSBrSWCxktR4Tf5ZXZYw==
-X-Received: by 2002:a05:6000:2997:10b0:48e:3bc4:a367 with SMTP id ffacd0b85a97d-4e04940bdbamr78574f8f.33.1796751403469;
-        Tue, 08 Dec 2026 09:36:43 -0800 (PST)
-Received: from 192.168.1.53 ([182.182.201.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1993sm386990f8f.41.2026.12.08.09.36.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:36:43 -0800 (PST)
-From: Shehryar Ahmad <shehryar.amd@gmail.com>
-To: jic23@kernel.org
-Cc: radu.sabau@analog.com,
-	Antoniu.Miclaus@analog.com,
-	Dragos.Bogdan@analog.com,
-	Michael.Hennerich@analog.com,
-	Nuno.Sa@analog.com,
-	Robert.Budai@analog.com,
-	andy@kernel.org,
-	dlechner@baylibre.com,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux@analog.com,
-	stable@vger.kernel.org,
-	shehryar.amd@gmail.com,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>
-Subject: [PATCH v2] iio: imu: adis_buffer: fix buffer ordering for IIO core demultiplexing
-Date: Tue,  8 Dec 2026 22:35:16 +0500
-Message-ID: <20261208173601.40035-1-shehryar.amd@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ADIvGl7S
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261208173743euoutp01e3fad3f53fd6fad0185f1b04baa60865~vV__7J8EE0455504555euoutp01J
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:37:43 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261208173743euoutp01e3fad3f53fd6fad0185f1b04baa60865~vV__7J8EE0455504555euoutp01J
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796751463;
+	bh=xKLP7gcUp2vE1Q18glogmCgSpDOWLtkXGbWeFCtWGAk=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=ADIvGl7Sh8vl73cKXNGEhemAptBkQRTpAiaEKsNwNlSRHlExh+5ddg+bYZDYOZiBf
+	 LLFqATCwWJFI2bINkYFLzXrgaxY/FVaGSBfqocvDHzJpTIlm4wta4pY3SPjufjscVI
+	 L37J5+PKwLj9WGO3UniX5z622FLuYiTr2fX8+w28=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208173742eucas1p22c451723cb77d198af195b12804b8a15~vV__Xyhy71326013260eucas1p2w;
+	Tue,  8 Dec 2026 17:37:42 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208173741eusmtip273a34a44af1b84b9bc16ad4ab4afa4c4~vV_9f8oDT2437224372eusmtip2R;
+	Tue,  8 Dec 2026 17:37:41 +0000 (GMT)
+Message-ID: <adb42737-8b59-498f-858a-604663dbb10a@samsung.com>
+Date: Tue, 8 Dec 2026 18:37:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,47 +64,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 0/5] phy: Add the StarFive JH7110 Innosilicon HDMI
+ PHY
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob
+	Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+	Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Emil Renner
+	Berthing <kernel@esmil.dk>, Hal Feng <hal.feng@starfivetech.com>, Dominique
+	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, Marek
+	Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng
+	<zhengxingda@iscas.ac.cn>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua
+	Peisach <jpeisach@ubuntu.com>, Byron Stanoszek <gandalf@winds.org>, OOHehir
+	<oo.hehir@gmail.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261208173742eucas1p22c451723cb77d198af195b12804b8a15
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71
+X-EPHeader: CA
+X-CMS-RootMailID: 20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71
+References: <CGME20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71@eucas1p1.samsung.com>
+	<20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
 
-Fix adis_update_scan_mode() to iterate in scan_index order. The adis
-library constructs the SPI transaction in channel array order, while the
-IIO core demultiplexes the buffer in scan_index order, causing data to
-land in the wrong slots.
 
-Signed-off-by: Shehryar Ahmad <shehryar.amd@gmail.com>
-Fixes: aacff892cbd5 ("staging:iio:adis: Preallocate transfer message")
-Cc: stable@vger.kernel.org
-Tested-by: Radu Sabau <radu.sabau@analog.com>
-Reviewed-by: Nuno Sá <nuno.sa@analog.com>
----
-Addressing v1 at [1].
-Added fixes tag, and tags from RFC.
 
-Link: https://lore.kernel.org/all/20261124213118.63979-1-shehryar.amd@gmail.com/ #[1]
+On 11/24/26 10:53, Michal Wilczynski wrote:
+> This series adds the HDMI PHY driver for the StarFive JH7110 and shares
+> the pre-PLL code it has in common with the Rockchip RK3328 Innosilicon
+> HDMI PHY.
+> 
+> Up to v5 it was part of the JH7110 display series [1]. It is split out
+> as Vinod suggested, so it can go through linux-phy on its own; the rest
+> continues as v6 of "drm: starfive: jh7110: Enable display subsystem".
+> Nothing here depends on the display series. The display series depends
+> on this one: its HDMI subsystem binding references the PHY binding from
+> patch 1, and it needs the PHY driver at runtime.
+> 
+> [1] https://lore.kernel.org/all/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com/
+> 
+> The JH7110 has the same Innosilicon PHY as the RK3328, offset by 0x100
+> because it sits behind the HDMI controller in a shared register block.
+> Patch 2 factors out the pre-PLL config format, table lookup,
+> determine_rate, recalc_rate and the pre-PLL programming; patch 3 moves
+> Rockchip onto it; patch 4 adds the JH7110 driver. Pixel clock tables,
+> post-PLL and analog config stay SoC specific.
+> 
+> Patch 3 should be a no-op for Rockchip - same writes, same order, same
+> values - and RK3228, whose pre-PLL is at different addresses, keeps its
+> own register code and shares only the lookup. I have no Rockchip
+> hardware, so it is build tested only (arm and riscv). A Tested-by would
+> help.
+> 
+> Patch 5 adds MAINTAINERS entries for the common Innosilicon HDMI PHY
+> library and for the JH7110 binding and driver.
+> 
+> Testing
+> =======
+> 
+> Tested on a VisionFive 2 v1.3B together with the display series, using
+> modetest: all 42 modes the sink advertises work, with pixel clocks from
+> 25.175 MHz up to 297 MHz. Display off/on at an unchanged pixel clock
+> and unbinding/rebinding the PHY driver work too.
+> 
+> Every commit builds for riscv and arm.
+> 
+> Changes in v8:
+> - Address the Sashiko review findings (Vinod):
+>   - Fix the fractional dividers of eight JH7110 pre-PLL table entries
+>     (25.175 MHz, 25.2 MHz and the six *.75 MHz rates) so that each
+>     entry produces the rate it describes; the 25.2 MHz entry
+>     (640x480@60) came out at 25 MHz and the others did not read back
+>     as a table rate
+>   - Avoid 32-bit overflows in inno_hdmi_phy_pre_pll_recalc_rate() and
+>     log the actual VCO rate
+>   - Make the JH7110 bias and RX enables follow the pixel clock prepare
+>     state, keep the cached rate across disable, and wait for the pre-PLL
+>     to lock when .set_rate runs on a prepared clock, so re-enabling at
+>     an unchanged rate works
+>   - Power the post-PLL down while its dividers are written
+>   - Drop the unused inno_read() and register macros, and use the
+>     macros instead of raw values
+>   - Get the reference clock and register the clock provider through
+>     devres so teardown runs in reverse probe order; drop .remove
+> - Add a MAINTAINERS entry for the common Innosilicon HDMI PHY library
+> - Link to v7: https://lore.kernel.org/r/20261106-jh7110-inno-hdmi-phy-v7-0-d49368303800@samsung.com
+> 
+> Changes in v7:
+> - Point the binding example comment at the hdmi-subsystem binding's new
+>   location in bindings/display/starfive/, where the display series moved
+>   it
+> - Rebased onto v7.4-rc1
+> - Link to v6: https://lore.kernel.org/r/20261028-jh7110-inno-hdmi-phy-v6-0-f3379684d97e@samsung.com
+> 
+> Changes in v6:
+> - Split out of the JH7110 display series (Vinod)
+> - inno_read() returns the regmap_read() error and recalc_rate checks it,
+>   instead of a failed read turning into a zero divisor (Vinod)
+> - Bound the pre-PLL and post-PLL table walks with the table size instead
+>   of relying on a sentinel (Vinod)
+> - Lowercase hex in the JH7110 pixel clock table (Vinod)
+> - New patch 5: a MAINTAINERS entry for the JH7110 HDMI PHY, moved out of
+>   the display series' entry
+> - Rebased onto v7.3, collected tags
+> - Link to v5: https://lore.kernel.org/all/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com/
+> 
+> ---
+> Michal Wilczynski (5):
+>       dt-bindings: phy: Add starfive,jh7110-inno-hdmi-phy
+>       phy: Add common Innosilicon HDMI PHY helpers
+>       phy: rockchip: inno-hdmi: Use the common Innosilicon PHY helpers
+>       phy: starfive: Add jh7110-inno-hdmi-phy driver
+>       MAINTAINERS: Add entries for the Innosilicon and JH7110 HDMI PHYs
+> 
+>  .../phy/starfive,jh7110-inno-hdmi-phy.yaml         |  49 ++
+>  MAINTAINERS                                        |  13 +
+>  drivers/phy/Kconfig                                |   8 +
+>  drivers/phy/Makefile                               |   1 +
+>  drivers/phy/phy-inno-hdmi.c                        | 359 +++++++++++++
+>  drivers/phy/rockchip/Kconfig                       |   1 +
+>  drivers/phy/rockchip/phy-rockchip-inno-hdmi.c      | 169 +------
+>  drivers/phy/starfive/Kconfig                       |  20 +
+>  drivers/phy/starfive/Makefile                      |   1 +
+>  drivers/phy/starfive/phy-jh7110-inno-hdmi.c        | 561 +++++++++++++++++++++
+>  include/linux/phy/inno-hdmi-phy.h                  |  88 ++++
+>  11 files changed, 1126 insertions(+), 144 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261028-jh7110-inno-hdmi-phy-83e5cfa643e3
+> 
+> Best regards,
 
- drivers/iio/imu/adis_buffer.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Hi Vinod
 
-diff --git a/drivers/iio/imu/adis_buffer.c b/drivers/iio/imu/adis_buffer.c
-index 9d317b627eb..5a3d054ed5b 100644
---- a/drivers/iio/imu/adis_buffer.c
-+++ b/drivers/iio/imu/adis_buffer.c
-@@ -112,10 +112,10 @@ int adis_update_scan_mode(struct iio_dev *indio_dev,
- 		spi_message_add_tail(&adis->xfer[j], &adis->msg);
- 	}
- 
--	chan = indio_dev->channels;
--	for (i = 0; i < indio_dev->num_channels; i++, chan++) {
--		if (!test_bit(chan->scan_index, scan_mask))
--			continue;
-+	iio_for_each_active_channel(indio_dev, i) {
-+		chan = iio_find_channel_from_si(indio_dev, i);
-+		if (!chan)
-+			return -EINVAL;
- 		if (chan->scan_type.storagebits == 32)
- 			*tx++ = cpu_to_be16((chan->address + 2) << 8);
- 		*tx++ = cpu_to_be16(chan->address << 8);
+Gentle ping on this series. v8 addresses all the Sashiko findings you
+pointed to in v7. Is there anything else needed from my side for it to
+be picked up?
+
+Best regards,
 -- 
-2.56.1
-
+Michal Wilczynski <m.wilczynski@samsung.com>
