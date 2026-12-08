@@ -1,54 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.228.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796755127;
-	b=cJB55pqQ0xjIocLjojtAFLfiD3eTUQICB/hSNKPUD7yaaCPLqgpyzaWBUxGMKwA152et
-	 4mW7UM9bJ6Hb64wgQcJoYIrHQHsIhhcLQlknhM+5KWiFQsPzGZ6nWYV+/IGNcwVDS2plD
-	 L9h6JecAOTU+h/l6bzXi2MAvKDStNUC4zH44pmBWAMvUIfudD2/KflR/I96R8kBj084c7
-	 2jJ4RfZOsot1YhVH0G6p6wOyy0iMYIUNIVLDINVYVZecPZDbfz3RAs1pK2SXLHlXbyt2K
-	 M5LYJ+7jGSW0b+h+mJHgkvCR5MEeofyoXLqECKM6oMa+Cf1tAGzOtI0YPF+wa7NmzbA==
+	b=XwuyVeK5AUcKGytMirLVZ4ZYfpzpV+6nuJpF47dzhE5Uwqjd4PdmCgeNlhG1HZjcjtPk
+	 xJ8IWYBe4n8xx02ldP9U8RD4tFsb8Md0klBx0DRCyIZ8vfqLqu/YHFatZT+ycgQyMcgIY
+	 kTmNl0HRnEB8DwVj1jZsoZacUjW+8fXuf5bKRtgPi+4Lg0v5gwCMTOFZdmOEAjgwS3awo
+	 1a3KDvEn2AwHL784jl0oW6vF+Gm0gkmce6Gf1WEnaytYI/MaZmD/0ocpLUdi0SJqMuuGq
+	 S1T+3EpEJIMVWuKHSgNZcduCg8allBJCQfdYIisj+ZZu3N1UMeA5SXdmnGBcFG2N7aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796755127;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yac65avu5UzgIg6+qs1seK4JmzwAdLoduO93r8+uRso=;
-	b=JJdPKE2bR3+YNY1olPC55f0gwQp0zpsH6adjEaPRSdZBSs0igK54q2veL7u/qtlGwgCU
-	 8XMLNwTu+wzAOjqqP9lc4eC8P+qBGx8uWxOGLOaYBf953b0bBiunfQCHIw3iFk7+lcAym
-	 ykJaiau6X4HqH94WpbUms0/qcNaNz6TZ+Kpr0vwy52xtQNkvRDCRGqIhejORZS18uzysH
-	 PMgqbHaO+tH7WOgMMO+Exfkph+Lx8mnwIEAGJT8S+9viUa4MjcS5X7Z08b9i0uVJxD/po
-	 nvd+djAXeSnxN/lKcOvqdbvZi724f9z/YuzovSM1E5L+w5d7YBgPxbQgbzU/3Yt3dtg==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rWiXt4P4h3ldIixR2EXntobnkCWxeMj0Ftd2ont09N0=;
+	b=2DHrW1y39siLXj25vNSGf3wtL9FiaatQEINh7Fp8LwLXY1AIuQDi4pnwcRlmQVWLTTfL
+	 PNRSQzY4EzjQpKhOWifyY5SeaW/fs6iGX1s2lyXha2f7Xrh440lU6lkC4DgErKawis3UI
+	 cieZKg/zlmAiOh3bWGYeQIWWdFiWNTTClKQFeoQj4dNCjcQIhEh9aWcd6D75L1BDrvBPM
+	 5m68gIV0F1YpyPg5boMXZ3lo5vCDx9ixTxvA8H07BKi/1UIKrrPRHrL+Rzq8igU3pAodY
+	 4nS94gnssovOZRWXuS8MY0flc/O4mA46KtGsg5RLK61r+0hjIITZQXB7uJBk4wxP/7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=otTqeCrA;
-	arc=none smtp.remote-ip=91.218.175.158
-Received: from mta0.migadu.com (out-158.mta0.migadu.com [91.218.175.158])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDsGVh7f;
+	arc=none smtp.remote-ip=74.125.228.136
+Received: from mail-ej2-f8.google.com (mail-ej2-f8.google.com [74.125.228.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCCE606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCCE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CAC606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24CAC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=otTqeCrA
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=olmDU2zk5cBFBYbRmWqlP187b3FAaGIbrX1KHi/Hhlw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796755122; v=1; x=1797359922;
- b=otTqeCrAsUHYax28ULo+mDueS4UuWP0Ns/K1IjJ3O+uKyAnSMlY9DNJJRHGFTuyukJ6MIl06
- OWXv6T/CdVs+1Qyke+dHhXvHMmgyx3TL2yicO8tgj+2RdNN1GqD7u5Ic9zbigmuPHdNQwgmdTp8
- k4VdreXjWED/5HMJVCU3ufE8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d8bc69b3f7464fe0;
-	Tue, 08 Dec 2026 18:38:42 +0000
-X-Mizu-Trace-ID: d8bc69b3f7464fe0
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <cf1b8697-4a6f-45f3-8b44-e2b56f0887dd@linux.dev>
-Date: Tue, 8 Dec 2026 18:38:40 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDsGVh7f
+Received: by mail-ej2-f8.google.com with SMTP id a640c23a62f3a-c5248dd785eso2142966b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:38:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796755125; x=1797359925; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rWiXt4P4h3ldIixR2EXntobnkCWxeMj0Ftd2ont09N0=;
+        b=hDsGVh7fLl8eLITQUFuGHswmPgd6BnL43WJ/xAODIMJzm/blowa5MyntG/99MTnc9M
+         D9kaiRhDnncWHoF+em6x2tGQbiaixPX8BZblYbYhSJ6TULZgwk4ON1zt6+ZliohmnsKC
+         PULs2fwzStJBP6L1LTFkGnZ++9cLKor+jQGjFESm326gHmqqFfb7I2LKCIpfLNa1Hfmf
+         9iOlsou/e1k4/q1xB7Q+K/099Eo9PXFIbVfnWBDc/uhnKbNGsw37DElqUCjntunT7NsK
+         EKZ2n7gDDD4jgyjTCwC1WyxK+OauRCSH16Tz5FFusI7JIo2Sg23Yp5KEaK5CY0feq4xN
+         eYOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796755125; x=1797359925;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rWiXt4P4h3ldIixR2EXntobnkCWxeMj0Ftd2ont09N0=;
+        b=ZaJq70wqBA6FNH2clV1Hb3WFuWNQPL6zi4Kjag3l0TcIuPAq4pUeLr+SyMyvw6jf2t
+         L9qHmzoslDRNNt3mNbs1ARBx/8IIyH8R1Qxi46y2uv/4pOMUqPgvhlW2yvroa2W42ruG
+         s9L0wrDVhmiMA+Sz/FZAHAVAyZ7BhKjGWQfG0RQwLzeVwqsF46Shos5p4SZhEIv3/CsT
+         J63R8ZQw4VtwL4Hkc59WiDNv7+v6ZW7blnpLWAQ1pKxn2uNPcTuBQP4XikV9MgM3NtLK
+         7H9HZHhIuJiwUVP6V2P8e26MkRWZDC4OauD2MSDsirqyOD55e2r0Unvz1W+CsSJYYYZw
+         okDg==
+X-Forwarded-Encrypted: i=1; AL+hErGE5CjvoPtdBvqUUvNBFg01mVpRTkDNk/O3PPVwwAl1wcPDrRbJ133KrTnF1KWX0B82qFQZDdZGhQ+k8Zs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9T4WbXUQ5m4YS8cwgoDd9nwGjECzsm8hJW1IWtp9H8LmNWt678
+	GClxJYnAbXUuxB3Ia5hz4+Dvg2UkOO2yRCFqvrdzYKLiVxhi+zjZ+g/+
+X-Gm-Gg: AZFdTZcm/LwbfWBIstAOFDA8dKfa4w4iev/q60h5L00iCllNRZt9zSxgxEmAjKf6NEZ
+	pxGzAkSZhlJkwqYZ+WuyBywCw47rj+SGfkpDF2wvHOSX1ALPsf/UW81AKeHDyOcXHsbLhQ0S1or
+	/fyW1koJ6QEaApH68sCWKpF+pwwNZP4Yq9I1tBI+KIKA5bfuLdQQzmh+cJc8HrweurhxIoS8p6v
+	Ce2B12OGV/NPwwWo/BcVKzmBMF8TKM7rizIKoZ8wOTgEnFAlqZcDwl3KWaT0zL5xihfmu9UK2Kc
+	7q00qO1UAbnr54/v41SCSEAVR3o5245eFQTxvd8M8J7tP8ko4hd8/AcT8h7bdNQSjaenmN4Lqjx
+	4wHgjwS7QZA9iBhj7sUfQ4/7/WUcwEligiojpYMoiacY0fakbxP7EGrbMwysW82+3KLfLnKnuGR
+	hFxCJnRd6F7V+d+EPRvvkflXUl5B1i9xIPB8NL2XphMPKVYlKi60Vp8i7d+L5TmeIrK0Ohajpnn
+	K/raYeuypGi5DmIAOCeKNFKaeUbPtAS0iJuceG1BSIUwpGZ4/mROqb1a2OV3keUOtTEaELAD9zt
+	x8cCPQS1KFpNjy9TOekBzNlCRFwubDQ4zMfFxG648Jaxsm5fBrlgw7aosfrFJ/frzPi2l5awXyS
+	XAuAw0HfcMhz/Z11DiKjYEYJ0sg==
+X-Received: by 2002:a17:906:b791:b0:c55:7e1e:c956 with SMTP id a640c23a62f3a-c559648d196mr21700266b.23.1796755125195;
+        Tue, 08 Dec 2026 10:38:45 -0800 (PST)
+Received: from zhongyuan-p1.home (2a02-a46e-9226-0-9e29-88a5-c0df-31d6.fixed6.kpn.net. [2a02:a46e:9226:0:9e29:88a5:c0df:31d6])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c51eb9sm1182866b.62.2026.12.08.10.38.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:38:44 -0800 (PST)
+From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+To: xz.ca.cn@gmail.com
+Cc: robin.clark@oss.qualcomm.com,
+	lumag@kernel.org,
+	abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/6] drm/msm/dpu: various dpu resource allocation/release mismatch fix
+Date: Tue,  8 Dec 2026 19:36:45 +0100
+Message-ID: <20261208183645.15030-1-zhongyuan026@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261026-msm-dpu-res-clean-v2-0-3d864435186e@gmail.com>
+References: <20261026-msm-dpu-res-clean-v2-0-3d864435186e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,144 +108,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org,
- kasong@tencent.com, shikemeng@huaweicloud.com, baoquan.he@linux.dev,
- baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org,
- yosry@kernel.org, chengming.zhou@linux.dev, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261207210723.703678-1-usama.arif@linux.dev>
- <CAKEwX=MWn_tE+mCkedWfr6wcaiT97supip5PV_YKsZ7GzvH4sA@mail.gmail.com>
- <CAKEwX=P+TKOw8nm2BY7zR-uEfa3AWkUNmg8EpjDk_Uper=_5UQ@mail.gmail.com>
- <8b5fedbe-1c38-45ed-acc4-255b5c7f68ca@linux.dev>
- <CAKEwX=PHyL16_ZVbozH6vcQpdqP-J2T0wUaNjhifEHq6H0qVkQ@mail.gmail.com>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <CAKEwX=PHyL16_ZVbozH6vcQpdqP-J2T0wUaNjhifEHq6H0qVkQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+On Mon, Oct 26, 2026 at 05:25:41PM -0300, Xi Zhang wrote:
+> This series fixes various resource de-allocation issues in DPU
+> resource cleanup code. Aim is more reliable mode set, in particular
+> when multiple displays/encoders are connected, to avoid blue screen
+> or snowy dsc displays.
 
+Hi Xi,
 
-On 08/12/2026 09:58, Nhat Pham wrote:
-> On Tue, Dec 8, 2026 at 8:54 PM Usama Arif <usama.arif@linux.dev> wrote:
->>
->>
->>
->> On 08/12/2026 02:13, Nhat Pham wrote:
->>> On Tue, Dec 8, 2026 at 5:04 PM Nhat Pham <nphamcs@gmail.com> wrote:
->>>>
->>>> On Tue, Dec 8, 2026 at 4:07 AM Usama Arif <usama.arif@linux.dev> wrote:
->>>>>
->>>>> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
->>>>> synchronous devices") made the allocator take free clusters before
->>>>> nonfull ones on non-synchronous devices, so that the slots of a reclaim
->>>>> batch are contiguous and their writes can be merged.
->>>>>
->>>>> With zswap, swapout normally doesn't write to the device, so there is
->>>>> nothing to merge. But slots still pin metadata: a cluster keeps its
->>>>> swap and memcg tables until all 512 of its slots are free, and the
->>>>> zswap xarray needs a node for every 64-slot range with an entry.
->>>>> Preferring free clusters spreads long-lived entries across the device,
->>>>> so the metadata grows with the device size rather than with the amount
->>>>> of swapped memory.
->>>>>
->>>>> On a Meta production host with a 256G swapfile behind zswap, replaying
->>>>> two hours of swap slot allocations and frees with free-first populates
->>>>> more than twice as many clusters as nonfull-first, ~180M of extra
->>>>> metadata, and it is still taking fresh clusters at the end. Left
->>>>> running, it would populate the whole swapfile, for 640M of swap tables
->>>>> alone.
->>>>>
->>>>> Let's treat zswap like a synchronous device and fill nonfull clusters
->>>>> first when it is enabled. Discard devices keep spreading their writes.
->>>>> The cost is that pages zswap still sends to the device, on a rejected
->>>>> store or on writeback, may merge less well.
->>>>
->>>> Guess who predicted we would need this? ;)
->>>>
->>>> https://lore.kernel.org/all/CAKEwX=ML2oK4+8aaz89GFNgq=AwmEdXusG_EtkDNY8cbLbGtAw@mail.gmail.com/
->>>>
->>>>>
->>>>> In a VM with a 768M swapfile and a mix of short- and long-lived swap
->>>>> entries, free-first ends up with all 384 clusters populated; with this
->>>>> patch, 129 are, against the 122 needed.
->>>>>
->>>>> zswap_is_enabled() can change at runtime, so evaluate the policy once
->>>>> per allocation attempt. Otherwise, a toggle between the two checks in
->>>>> cluster_alloc_swap_entry() could skip the free list entirely.
->>>>> ---
->>>>>  mm/swapfile.c | 21 +++++++++++++++------
->>>>>  1 file changed, 15 insertions(+), 6 deletions(-)
->>>>
->>>> Reviewed-by: Nhat Pham <nphamcs@gmail.com>
->>>
->>> Aaaactuallly, on second thought.
->>>
->>> Say we have a system where some tenants use disk swap and some tenants
->>> use zswap, relying on cgroup control to select the backend (so
->>> zswap_is_enabled() == true).
->>>
->>> Would we disable Alex's optimization for the disk swap tenants? Do we want that?
->>
->>
->> They would lose it, yes. I looked at a per-cgroup check, but I don't
->> think it buys the disk tenants much.
->>
->> The policy only matters when a CPU picks its next cluster, and that
->> cluster is then shared by every cgroup reclaiming on that CPU. With
->> both kinds of tenants active, a disk tenant's batch still lands in
->> whatever cluster the last zswap tenant picked, holes and all, and the
->> zswap tenants' long-lived entries still strand the free clusters the
->> disk tenants took. A folio-based check makes the outcome depend on who
->> happened to need the next cluster, and adds a memcg hierarchy walk to
->> the allocator for that which I have seen to be costly in other places.
-> 
-> Hmmm I would think there is some degree of per-reclaim-batch (which
-> will belongs to the same cgroup, i.e same swap backend)
-> CPU-stickiness, no? Otherwise Alex's optimization wouldn't work in the
-> first place...
-> 
-> 
->>
->> The disk tenants also don't end up worse off than before: from
->> 9a42aed48421 until Alex's fix, every device without discard was
->> nonfull-first, so on these systems this keeps what 6.18-7.3 did.
-> 
-> Yeah it's no worse off than before Alex's fix. Would be nice if we can
-> get best of both worlds though :)
-> 
+I hit the blue screen case on SM8550 too (Xiaomi 13 Ultra, out-of-tree
+board support: command mode DSI panel with DSC on CTL_0/LM_0/LM_1, DP
+over USB-C on CTL_1/LM_2/LM_3), and tested patches 1-4 and 6 on
+next-20261207. I left out 5/6 because my tree already carries Beat
+Liechti's "drm/msm: fix CTL/LM swap on color management changes" v2,
+which touches the same check.
 
+Reproducer: one compositor commit (KWin) that switches the panel off
+and changes the DP mode, so DP moves onto CTL_0/LM_0/LM_1, then a
+second one that switches the panel back on while changing the DP mode
+again.
 
-You are right, a reclaim batch comes from one cgroup, so
-the cgroup that fills the current cluster usually picks the next one
-too.
-The check only runs when a CPU needs a new cluster, not for every slot.
-And zswap_store() already walks the hierarchy for every folio in
-obj_cgroup_may_zswap().
+- Without the series: the monitor turns blue and every frame ends in a
+  vblank timeout (29 to 47 after the first commit, 79 to 95 after the
+  second, in two runs). Patches 1-8 of Dmitry's "drm/msm: fix SMMU
+  fault dumps" v5 alone do not change that.
+- With the series: no vblank timeouts and no DPU errors, both outputs
+  show a picture. 10 DPMS off/on cycles of the panel afterwards: no
+  errors, and the panel image is clean (no DSC corruption).
 
+Tested-by: Zhongyuan Zhang <zhongyuan026@gmail.com> # SM8550 (Xiaomi 13 Ultra), DSI cmd + DSC, DP
 
-I will send a v2 doing what you suggested.
-
->>
->>>
->>> I wonder if it's worth it to do a per-cgroup check here? We already
->>> passed the folio to cluster_alloc_swap_entry(), so we might be able to
->>> do some best-effort check here?
->>>
->>> (This is indeed getting really annoying to fix without vswap lol).
->>
->> The mixed case is what vswap fixes properly, since zswap entries would
->> no longer take physical slots at all. It is the proper fix for this
->> problem and I feel something we really need for swap overall.
-> 
-> Yeah no arguments from my end :) The core of the issues is really just
-> the weird coupling of backends which have completely different optimal
-> allocation strategies. Vswap (assuming we set it up right) just solves
-> it at the root of the problem...
-
-Completely agree!
-
-
+Thanks,
+Zhongyuan
