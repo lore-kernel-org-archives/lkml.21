@@ -1,74 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698586;
-	b=iHn6rrS7LdhfcblMk58amsVELWV9WGiG3WH3nef+2Cm1fkg5q80JxTVWQMlDihY/diUj
-	 QKODixQIWh/xgNccwj1jf4g5ADbhltU6fpf+YrYvaSucgl13RakSiy2aNBoEp29CtjntF
-	 QHFmIJDZB3sbFV1DTE31p19Z/OjFChmsnns7uxIFuWc9qlRfU4Sj4TssJfZtkEpC1JROV
-	 XlcNI4KPpkMUrbMoM8XrdDrTWivMgwg17aLidQsM+YyIzXtSaiGl1sso2SKB9xVB/cA26
-	 IDkeP4tzO48bD3KgT46SonJgGVy+TJ/CNipfgMTNOSfYql5p7UABOhw2vk6UNaQCt3w==
+	t=1796698633;
+	b=GoWzjBywe6sFtyosHtKph44JojjQi2aOEYPnrtFMrsGZvUbdPOnQxjSMrnlvCeREEgbc
+	 UbYztAl4O9z4TeLJe6EkMgpDWdUdggBLg5v1z+N4NBX9pzA8SxUV+o2aHJLtZOrdsOH4u
+	 BQW8GtJm9NGxriyIXh/nLBAK7DxjMlEvOMQ8YpZMdxpsQxCTLJICr9CEsbjAgHvJbr66T
+	 ryHeCfeBs/TPAiqiCQCUrCNnYhcuDDYyBlTHKb80TeDxxfASNxfZxnBibiNsA5U56GDEn
+	 iB2tJIV98LkvIXjoJGOgaA30EUvwwQmKr8HWIYAqwy7XVdnKsGyRGe0vEBNv2DvaMOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698586;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=2HFtcno5gd2dKGSZr4fJiTQrJo5fnDDEy32qy9ddYdo=;
-	b=N/B4WX9FaKOsrEdMK5rH4RwN5Sf45v/Nd7aCtAwNOkDmqN8J9v+Vv5rPbyZ5GLORP1QP
-	 EPT3O3ER8iIGVcx6Ankfcjxbqh4Y1TJ39egg7Rs6gi+CYnBTE7U9I5E93FQI16s5GhTm4
-	 gfo5Sw7bWBPwso3kZ9Pqo0SROa2qP2K3RqykbLyIDL0QxoUV9y9qKe29fNyyOCyAYsnME
-	 W7yuuBiNw0rmZsEubW7b5mJbU3NgoB/EZe5h1hXRjUKF6dgwM3nEkefbxe9wenyrosozW
-	 N8iz1g7mN31jY40HThmXah/uuYeUve8ix6PsX67OPKhSMhGzqoLLpOdtN7xAEOSYEtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698633;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=d6cCsf7IM/XtHYclwIY+hG2U6rN+6Kv9LevdegFaV38=;
+	b=lXpkilNEd5N8cdGNoQshb0E+kCBpDnIZk2wslmfo7CdrS/nHOPP3k7EozinZeVd7ceJ4
+	 NCZmmIfX9QA0+vK5vhhLHEKkT48LUUX3GZuIycOp6dXzbWwgNxWxlz/ADD/AzrRn3umbe
+	 9YakiqgzGm6ZwGOx6CXlmAnSTidptKuGYm0TyDC3mfy4fCEcicHTbhKMZ3SOCLhllAgix
+	 K6juK3EynwQGsL3QYiweHo6NzfDD8gu59OVUrRarVrXXWHF01EmEN9YKplwwdZIbh2Ymr
+	 U0myaUt9TWKddpX9v8Sa7js7SjXVCN2LuTFlV3iN/e2xH3Jjy7GgPpligTD616BAJdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VYtwwTIw;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cyoJlPrC;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D932606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D932606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1216606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1216606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VYtwwTIw
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495c71055bso75770585a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:56:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cyoJlPrC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796698585; x=1797303385; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2HFtcno5gd2dKGSZr4fJiTQrJo5fnDDEy32qy9ddYdo=;
-        b=VYtwwTIw14zLcUSpNotmVA51zz9nEI62XG49nn40bYBzsTnc3v769DPAr7kGW4Fx/k
-         4K2QUjqxX4oIDZKbnhiItxPVjk7U/GCyqO6OrMoCWGpk8RVCDAobaik6TRJ0ciqzsQZu
-         VYhIwZzyF1nJKf+UW7AUl5/Wt10TpnYeZyvViqoDhtUJHJ1wo8pSiRxr6xWNrLVbdRHn
-         8ySW9T/Oo7jpe7NRF99kN/pnXnEdLjpMly1qBBh6GEZLvXQ1TDIzDiBoB2UvyS3Ft7lz
-         nM+ufTCFauw4B2wqEbs2MoLO9PTiol83he3c8guJDL/TWAmTqQthNjpWDY7vhb507DDe
-         WY7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796698585; x=1797303385;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2HFtcno5gd2dKGSZr4fJiTQrJo5fnDDEy32qy9ddYdo=;
-        b=zE5SRkZmXEQKvEJ4TNXDotqTa2cRIKgteXBk8V8Tv6kmhtLLMfY7tnDJbTtcfqQy7R
-         1zuAgrGC5iLsFqEuSLCDgVkTlFCbxPoCdVyjq7g8AX3pIKkZg0nixs0SpvupK9Rt1Ivi
-         9qnpSSpuZNOh98hodQ6NsXfF3E0PGTPUoS1jEz00qc06laGYbhtdjDAJr3tTBLH/mzBm
-         uADRP/BBbYuiXagUL2egHzeL0fYTBDFL4PiuV2p6AgENLnG+Cutvm1Qhn1XQ3jqEJEJZ
-         rH5ePfxFQCHtbpETM6nAR8QdojAfdigvRs8tQv7L20eD/XwP4UrKD+Utm6em3V6EXCy7
-         bqRw==
-X-Forwarded-Encrypted: i=1; AL+hErFyAW9uIUp/ZMntD4v1XyWTLeWx6cVYoFx9cdfTVtU4DY54dC53kxKRb6EqLGy4zT1a5dJpZhL15aNfRro=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mob/hFD7iyKRZrcGmXMuNqOEHP+7Ny6fehr0/ZKaTcsKrDO7d
-	neoh7v0mfRy9FVve/lmeJgzgHY5LSr0Tll3yoGYWWxHGIXdASTQ/otnWFw9P2Dro/a6oNsiC+/+
-	IGdnyZOGpnw==
-X-Received: from qkbec47.prod.google.com ([2002:a05:620a:486f:b0:945:c41b:315e])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4625:b0:94a:e52:b566
- with SMTP id af79cd13be357-94a8279b7b8mr1991258985a.28.1796698584925; Mon, 07
- Dec 2026 18:56:24 -0800 (PST)
-Date: Mon, 07 Dec 2026 21:56:24 -0500
-In-Reply-To: <20261201071121.258-1-zhaofeng2@cmss.chinamobile.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796698632; x=1828234632;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding:in-reply-to;
+  bh=d6cCsf7IM/XtHYclwIY+hG2U6rN+6Kv9LevdegFaV38=;
+  b=cyoJlPrCOGarc42RqkeqV6JqW7JEYj/iqsEq4mhGGm3h2v3VMCQI6R25
+   s5tyoLg8dvVBzcGdooZhnnI+Wl+CnaIgXu1gZjJfv85ylPPgTi2YKzMm8
+   0gi/EiLqxb/Ea4nGFjE+m6PHCSVpvFbvgGgCXWMBbNqCVfWqSb+PPBC2Y
+   CdMSfUfKx0TF8qnHhfUp6U3rxuI4KKywJDXZwexCuojglm9lEO5WRfBt1
+   cVs3E2KlR/9ot7RrZ+SN9/Sh03xSPN3hCP0l6zCAcqS0tR1KDhzDVGiCj
+   y1HYJIdDDX3stgEcuwAcLGCQkRJrj9DCTsbvX/FzL1gudd9MPdjh5JMG9
+   g==;
+X-CSE-ConnectionGUID: mfZ58D5GSeKau7iR51JRcg==
+X-CSE-MsgGUID: f62dxUgESBWhDGMGnFsh1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5490811"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5490811"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 18:57:12 -0800
+X-CSE-ConnectionGUID: Q1ByVAUIT/O0HHDylnJkVw==
+X-CSE-MsgGUID: 5HH3slwgQoeMXxAzHQ9Zsg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15332584"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 18:57:08 -0800
+Date: Tue, 8 Dec 2026 10:57:05 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>,
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>, llvm@lists.linux.dev,
+	ljs@kernel.org, yi1.lai@intel.com
+Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
+ a queued writer
+Message-ID: <202612080935.7463565b-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,50 +86,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <179610001649.3146.6303117369174207988@kernel.org> <20261201071121.258-1-zhaofeng2@cmss.chinamobile.com>
-Message-ID: <willemb.13d3372e8d1b2@google.com>
-Subject: Re: [PATCH v2] net: ethernet: sunplus: spl2sw: fix OF node leak in spl2sw_probe()
-From: Willem de Bruijn <willemb@google.com>
-To: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>, netdev-bot+sashiko@kernel.org
-Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>, Wells Lu <wells.lu@sunplus.com>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
 
-zhaofeng2 wrote:
-> From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
-> 
-> Hi,
-> 
-> Thanks for the second look.  Both in-scope High issues were already
-> addressed by a follow-up patch sent later the same day:
-> 
->   "net: ethernet: sunplus: spl2sw: fix further OF node leaks in
->    probe and remove"
->   Message-ID: <20261130071505.1232-1-zhaofeng2@cmss.chinamobile.com>
-> 
-> It drops port_np on every exit from the loop body (the two continue
-> paths, the three goto out_unregister_dev paths, and after each
-> successful iteration), drops phy_np on the -EPROBE_DEFER and
-> init_netdev error exits, and drops mac->phy_node both in the
-> out_unregister_dev unwind and in spl2sw_remove().  It applies on top
-> of this v2.
-> 
-> You are also right that the v2 commit message line about the
-> post-loop error paths being "covered" only referred to the
-> eth_ports_np reference; the follow-up patch covers the phy-handle
-> references on those paths as described above.
-> 
-> The remaining pre-existing issue (net_device registered before the
-> driver-private fields, phydev and NAPI instances are set up) is a
-> probe-ordering problem unrelated to the OF leaks; fixing it means
-> deferring register_netdev() until after the NAPI/phy setup, which is
-> beyond this series.  I can look into it separately if the maintainers
-> want it addressed.
 
-Please fold the follow-up and the v2 spl2sw_probe() patch into a single
-clean new thread (not in-reply-to) targeting [PATCH net-next]
-(currently OPEN), keeping the Fixes tags and CC the maintainers from
-scripts/get_maintainer.pl. 
+Hello,
 
-pw-bot: cr
+kernel test robot noticed a 31.0% regression of fxmark.ssd_btrfs_DWAL_128_directio.works/sec on:
+
+
+commit: 38bd80d9177fe074c62293387f2f284aa306e5e5 ("[PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer")
+url: https://github.com/intel-lab-lkp/linux/commits/Lorenzo-Stoakes-ARM/locking-rwsem-don-t-let-readers-retain-the-lock-past-a-queued-writer/20261126-221443
+patch link: https://lore.kernel.org/all/20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org/
+patch subject: [PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer
+
+testcase: fxmark
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 256 threads 4 sockets INTEL(R) XEON(R) PLATINUM 8592+ (Emerald Rapids) with 256G memory
+parameters:
+
+	nr_threads: 2c
+	disk: 1SSD
+	media: ssd
+	test: DWAL
+	fstype: btrfs
+	directio: directio
+	cpufreq_governor: performance
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/202612080935.7463565b-lkp@intel.com
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261208/202612080935.7463565b-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
+  gcc-14/performance/directio/1SSD/btrfs/x86_64-rhel-9.4/ssd/2c/debian-13-x86_64-20250902.cgz/lkp-emr-2sp1/DWAL/fxmark
+
+commit: 
+  05441d697f ("Merge tag 'cocci-7.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jlawall/linux")
+  38bd80d917 ("[PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer")
+
+05441d697f7f9a92 38bd80d9177fe074c62293387f2
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+    441.35 ±  6%     -10.6%     394.54        fxmark.ssd_btrfs_DWAL_128_directio.iowait_sec
+      6.98 ±  6%     -10.6%       6.24        fxmark.ssd_btrfs_DWAL_128_directio.iowait_util
+      9.31           -10.3%       8.35 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_sec
+      0.15           -10.3%       0.13 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_util
+      1.50           -21.4%       1.18        fxmark.ssd_btrfs_DWAL_128_directio.softirq_sec
+      0.02           -21.4%       0.02        fxmark.ssd_btrfs_DWAL_128_directio.softirq_util
+   1395077           -31.0%     962636 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works
+     27859           -31.0%      19209 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works/sec
+     32961 ±  5%     -42.5%      18968 ±  7%  fxmark.time.file_system_outputs
+      8165 ±  5%     -24.5%       6164 ± 12%  fxmark.time.voluntary_context_switches
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
