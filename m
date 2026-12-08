@@ -1,87 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770033;
-	b=cSFZUAMddbD9aTHTYwyncYDbd/Bz1wEG3TDmhiGMVUGIvN7Y/04xMfr5rH4n0Xd+G1TY
-	 QKBIui36yhwtByB+B9Caz7lOpebusz4AyHAxZgE59MjMs+Vgd4xSYHraIfys4sPwrlXCH
-	 qi5ZpM/5lc4ShgMLPchERK68t6OYGH8EInB7IHAlv5Ds5HUoDeL6jYS8FWHJHn4WLnO06
-	 e5TSLzuqkLBBuP/hDkcqsZNp2vtQufwegknHaA0zFi2esa3fXe3xQs8B338JlYctsLj+B
-	 9xgKIJzJMPt/rbYAfgy7szzWBcCClEqrkhcE+GSRUq+F7yq5qa1qjDdjR9F/x4mcB3w==
+	t=1796770248;
+	b=tsFNxYHlr2VZ9gMKgmoVQRnf6TmSHF8HT4Xz2ycVanyXF16aEyfiF80fdzXkhVhPQOMw
+	 KM2yGmBi/4ABZQQkqptY7l3xWUZ1pN9eIP8y8/6c8uvvxnEey0gaVchIpNRm4XTT3fH07
+	 zqviLwWFgmM8mKPKUFhMa+lz1kQ4TgKmFkxr8lZJuQMI9od5Lgf2YY0PRO2Ws+sl5J86R
+	 R36/27DB4NrqhpnYaegl07WcuEMDE5zT6UGiUz+8KSj/vEVJMYOAMJgj4V5CXzTNT3MlY
+	 Dn/Qxyzi485wzJjH+NE0u5bIIn2Qkmzxj/RRq7BuioeonhUYV7zoluQ9T4zhA7Kd6Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LYryCcs5TOvbUNuFeGIGFMwFiEKB1dwVNNittKpwnbE=;
-	b=ZW3d7JP5ZztQEkVUh/1DM1W9KHdi9A0twn5xDaxKEe8W0mPZ+VyMAXZ0ICFESY2dJDll
-	 9aaD5OknAME3UO//9lOmguSk8u6o43yb612gE0BMGA6fjqZyuE2kXVIpWYBC1rUweLXnC
-	 0xp/fUbCMX1Aby3zpFlXtP23NlzdhnJjtA3j7L8J/dVR5EWYYrheh/IOoAifzAxgx3BGG
-	 +H1jw4aBKiOFUyEmqj0w+QsMr1f6CRcq14U30xr63cXpvzVmO9UQ0p2wSyDGavnRacp23
-	 zawa9e2y8ISwD37epoBiDz1ExUTGqdWZYcde6FMp4hY3bO7ySw7JU8tntyoesnAyUdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770248;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=+cGitJzU5hQnZVfIL/z23SLCp6bMiXCBMwPF8HZyBgg=;
+	b=WZhJ8FlEt8ee4AAQgyNEqd6Kvo2Hdn6pSm3aeScIYjI4zZm0pERVGJqIr6B8l0BayCjJ
+	 Gts6eMcDODgfGoqR6RAQn4pDJQ/ZZOUOVgGP34yPbssjkTadH/WyGCA5P5kMgOQwPJhtU
+	 mApUhF+6NXfAPuEY64Slon3hlQ/i89TYCrO/JUnbqrqBhJKwo353ooUBy2IzKGLLJv7TI
+	 Oy/TDP6ZyZq9EuufXnwQasac16z8Ux6LCAYg1aIpNfUuRQuSPl+RPVsellz9G5l128ZHO
+	 pE2nVf+CSUg8+MtLW0aRhs4C1Y442gMw5wUj7Fg5HqF4koR3+PJ0g9yuY+PoD0rN9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="SyD6H/6b";
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Np8du9hD;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED7A606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED7A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E07606A31D;
+	Tue,  8 Dec 2026 22:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SyD6H/6b
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c39b7b65c3so22143e87.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 14:47:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796770031; x=1797374831; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LYryCcs5TOvbUNuFeGIGFMwFiEKB1dwVNNittKpwnbE=;
-        b=SyD6H/6b3M12dkmXR+J4dIy+EdSnC78Ocq+wGshj/PaLjFc3dEpp9TpYeHhUjjs2ro
-         3awoXcqrJggqqOqtcnEfngyo9bN+N+b5yUeysmkE89ltYHPSW+s3uBTxKKtzKKS5WENH
-         XFCXXt7sa2ukPun8AbGMQ5X73NzfFditoVdVIQGkEijTToXrjflzc2/L3nY53CAor4ja
-         VwAOrvE6mUZNBUKno/c50Aoja1vWIFsKaENMKkFjXh80PxHSBd2Yg8tI9iti+02mrLhc
-         9iDnDES9ZbfN5ZRBDQx3lJea5EfuK8tBDKjBnIzE173Q70rp6fV/NNGBFjRQRGPzKHHo
-         igjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796770031; x=1797374831;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LYryCcs5TOvbUNuFeGIGFMwFiEKB1dwVNNittKpwnbE=;
-        b=AOV7cfVc1OOvu7ZFHwP99wFjoDfGSkVFC8bHBeNR/xmhGDEkk6p1V652v8zTFI3T4m
-         1QizBh3UjZuvWG5lmudUUv4jWfG80yst6FKeM/ihwumW/ZnzLKbBL0xRChacUk3X+isr
-         y18rFQvRUfH6ZqGrzWEilTP2slnpurIqjKYh1tPUMAu3eGQj55grTu6ExB+Zyee8nHn6
-         y+TlX3jIn0gZcAk11Y5KIAP42cTOetzXnSs/K0z4CpuE9PaPgJLXkvw1VB0f1NztAUnr
-         6QZe7vM1xtKjh7KeLOGgr/zllVNKFRVEPqs/zmUbdwCvzad1iLBa3kL8Q2smcTMakRI2
-         jUkQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnBlLj3oWdukFP+wU6Zr8hwaZ/8rJAJMYja1a8H52n6mniL0qBUsT+sgHvetjltnkqtXgHGFrMaML4XL0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHD3vy5EHGtro7PmwevhxctCTvr0LwOrkaw50FR68SzEqk2reKE
-	JI9xftawARWrhg36MJ3Pt1KSZNfQ/P0Pw23hDRUDi50MT71Vw9Ravcabjgp57fAHIuQ=
-X-Gm-Gg: AZFdTZeCY1mv0Zyo5exED2MjwaF05CzQsp2zLJl7YUAwwykwSqYkZt53cOHvb5iNVRj
-	9Biv0ePAdUTj0if2djoHxUwT7CabC8knD1G6l8z3KhLlBAWTxYOZcqefMJtoy4ABmnmd1B4QFBd
-	mVU61hhzWB5CHiN+5y9JKjMivneCA2fRE5U4pM0WAlwcYFO82Zf/7Ahyi+y6zCKURVYznVPpghp
-	2uDWZXLY+ImebokOCXklvf5q6KysaLQjwkXqOeEoYbSDn7JX7px5FORXUG97zRJbzl9c97bpCAy
-	9D/2PZxyWuDI1f9DbkgZYpSHHcf/DT9T80KCieckTSBympysO5BiJ2p7obf4lVNDh3yAngf3jmt
-	UhGY6PHAoBRZG4lzJoKE0076cDXkNxTWCYRXrT7G5kpUktKN3Y3qK6AUtVMdjAH7md0lFHMXyeq
-	mW4nOY6lVnXkB/9u7VwjeVdgOLI1G/v58ExjqeN/590/838ugrmAJMb8gY9max6OCUB03hMMLfb
-	vhgKGGrg1hB2c+eHd/1o3SEYMEvhVeDj0mtdriUtaX8RXPJZFudHDCOnePfy9cXJiYzjIeAFIfY
-	HNLPIq3j9ypMt3wIhGP+oNvqeiyJzP5AaEQUgJDlxTK0j+IpV7+EQmcVVV7RlnBrjNs/KpiBvBS
-	tNNcQkg==
-X-Received: by 2002:a05:651c:c08c:10b0:3b0:3c4c:4808 with SMTP id 38308e7fff4ca-3b0447ec69fmr1475181fa.2.1796770031238;
-        Tue, 08 Dec 2026 14:47:11 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b045743736sm952631fa.2.2026.12.08.14.47.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 14:47:10 -0800 (PST)
-Message-ID: <393df700-9db7-4d4c-9c9e-e79948becdb5@linaro.org>
-Date: Wed, 9 Dec 2026 00:47:09 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Np8du9hD
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8MldgP847385;
+	Tue, 8 Dec 2026 14:50:34 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=+cGitJzU5hQ
+	nZVfIL/z23SLCp6bMiXCBMwPF8HZyBgg=; b=Np8du9hDi5P5FPC2bLZF0FFEOzg
+	wWQaRxxtuf1OixR3fEng62EUkSSJfCR62vLbSyjPp4QDK1wcJ1PUtKbmtOqlrntH
+	umMEQabC3G/jK5wMP/zMKJrHDuDNywPjF4vSawTApsZET6p7MtwqhowgKCxiOQES
+	Vav4RglhCsRe6v92MDPlBr4wxFijlQdrGz2yXVCYvU6nEVtAyuv+72MgRNGhZu2U
+	riiV5RU2fy+xeppLEoDd7QmhZPuodnDGrGcUrcF+FlId26cVKDvMyQICqYryZwJ0
+	td+wEvizF40Otx7eeBGRRo5kucHBYZE1Y1zo+z9Asp1ESlAeF0mP6KZ3fkw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jeehgnm0v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 08 Dec 2026 14:50:33 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 8 Dec
+ 2026 22:50:20 +0000
+Date: Tue, 8 Dec 2026 14:50:20 -0800
+From: Todd Freed <toddfreed@meta.com>
+To: Daniel Zahka <daniel.zahka@gmail.com>
+CC: <patchwork-bot+netdevbpf@kernel.org>, <netdev@vger.kernel.org>,
+        <davem@davemloft.net>, <andrew+netdev@lunn.ch>, <bjorn@kernel.org>,
+        <borisp@nvidia.com>, <cratiu@nvidia.com>, <dsahern@kernel.org>,
+        <dtatulea@nvidia.com>, <edumazet@kernel.org>, <idosch@nvidia.com>,
+        <kuba@kernel.org>, <john.fastabend@gmail.com>, <leon@kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>, <pabeni@redhat.com>,
+        <raeds@nvidia.com>, <rrameshbabu@nvidia.com>, <sd@queasysnail.net>,
+        <saeedm@nvidia.com>, <shuah@kernel.org>, <horms@kernel.org>,
+        <tariqt@nvidia.com>, <weiwan@google.com>,
+        <willemdebruijn.kernel@gmail.com>
+Subject: Re: [PATCH net v7 0/9] psp, tls: don't send offloaded contents in
+ cleartext
+Message-ID: <axiJrI6liK5j3erj@devvm71050.cco0.facebook.com>
+References: <20261124010601.3995693-1-toddfreed@meta.com>
+ <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
+ <DNFEMH96QA20.K1JGIG413420@gmail.com>
+ <CADh2yMwgZwed8FCHKJJyf-w=zpu-JYbXkvUtD+gu=Damh1t0kQ@mail.gmail.com>
+ <DNFKWNVUALC1.3EI4SK8S4ODWK@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,35 +87,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 06/10] arm64: dts: qcom: hamoa-iot-evk-camera-imx577:
- Add DT overlay
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
- <20261208-hamoa_evk-v4-6-dd77cb623734@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261208-hamoa_evk-v4-6-dd77cb623734@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <DNFKWNVUALC1.3EI4SK8S4ODWK@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4MyBTYWx0ZWRfX9dqZiYySUCMz
+ IRfqAgHx+xRNYDUGb/hHE/dKvJ3MsHk80iCRL9GcIysqI08RREo5g1cLqOsyXIOIHQcOAkyQxKN
+ lLrCIQQrMyR0wa64w1cXr3U98efis6c=
+X-Authority-Analysis: v=2.4 cv=Vapir1p9 c=1 sm=1 tr=0 ts=6b1889b9 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22 a=eCL691sO_mA3zyWXniIA:9
+ a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-GUID: -PbKaRfc_5-nD9idhHGrRTaSyZoO8CNU
+X-Proofpoint-ORIG-GUID: -PbKaRfc_5-nD9idhHGrRTaSyZoO8CNU
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4MyBTYWx0ZWRfX2JLn+RK305wJ
+ pxLg+15wHOJeiB9B5sezFkJjCQEqs5MOZqK1Kt492JdBh5DeejCaxv/hn/99nKH1Kvz5AP543pX
+ Uervgtd37SZF9WwTkQX44RF9Ui6n+49rqklVmucoSeqM0DNzB8e6NF4a7lXPM2XRxT1r2x9jtyR
+ caqJoKye0ZOTvx8lnkNN75imvdKvHYlssC4AyAKmfQklCAKnK9TJchOagF17ElgdSxEBBZ0Pzgc
+ bM3A1rNwHoNa1l57FivCo6LfwC0m+G/kd0a9tSh6/WKAljRTxQqQYVZcHmAw4A03zwi4DrB+U0p
+ QdSIip8H7u22vR0yISPoNFfFtDki8lG2YyqtDrHzdWhlAl//DegDv6V3ss97q6l1nzbHnRAdMYb
+ PViKfJKT90hCXueSl1Dpo+X2pZ2Wtxm75U+7pjMeBAsNRgOtFbcBJEH31nbLEM++UuQMc6Wfaxy
+ jg0I3Ohn1mKFUG5VpqA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 
-On 12/8/26 12:23, Wenmeng Liu wrote:
-> Enable IMX577 via CCI0 on Hamoa IoT EVK.
+On Tue, Dec 08, 2026 at 13:56, Daniel Zahka wrote:
+> > The drop isn't intended as uAPI. ip6 extension headers support can
 > 
-> The Hamoa IoT EVK board does not include a camera sensor by default.
-> Add a DT overlay for the optional Arducam 12.3MP IMX577 Mini Camera
-> Module, connected to CSIPHY1 over a 4-lane MIPI CSI-2 D-PHY link,
-> clocked from MCLK1 and powered from the CAM1 3.3V supply.
+> My interpretation of the selftest patch is that it is asserting this as
+> part of the uapi now.
 > 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> > still be added in net-next. The selftest(s) would be changed to check
+> > sent-encrypted instead of not-sent.
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+hmm. Is there some change I should make?
 
--- 
-Best wishes,
-Vladimir
+To my way of thinking, the tests exist to verify that actual behavior
+matches expected behavior. That would be accurate in this case. It's
+natural that a future behavior change would entail changing selftests,
+no?
+
+-Todd
