@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718684;
-	b=WO20RicAxTuxfqwFAM7Y/P39D7Ijc9+3By2lcoxLoT1HlTjj0B1I3kRxuOMq+NiuvklO
-	 Yht0x5h2B/79uF0NW4kSr7wFlMGGUaZ/uoEzfr2ZJ3J98OLyeH61ykoC3Z2TX1HrtNykH
-	 o5pdS/eUy9ndKdqdI8pQmY2GjYMNmMIhhqoqDB7xUMTBaR39lK0XPQiH5VxkBdFIucAZK
-	 z2Y2bWrg03YKjl+/v8tQGDmBfTHWe4xLAAP8w2sBfguVFur0bOAT9V6bF3djw6qvQHYXe
-	 mjhf0eIKJQx3S6PExKoOY7IhsVrnCUeNqLm1TJxhzTJny5DfXFs+JHdwScTLDF0i7jA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718684;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
-	b=x3pjzd0e2WYpnm9aqxyWKLr4TcxSa43NFvxbhMM9gH0QzcKD4+Nh8LyEuGEWe0tCyXQM
-	 8vIgOMV19qJkIMod5oMI2O5yisNb2qTgMCI6Xvm/x+Q8uqmv9XOb08bOf3+xqngUzlRFw
-	 1p8mbkznd7jFsvFdly+8RWjBTaixNSMkEQQ/vo+wEF6Zynen9kfOMWTssXCubZaj2j71I
-	 AAXv5Cqla1X4GSCVtCVYv1QbMxNZPWjdSA3sAAye692x83mG5kx6vRLLLOPGaHEn8dHAQ
-	 yXo0g9wTHoYD/+vlzhnGHqsqvcA7WnCK0srA0JaZYq7sNB/CWxyZugw9V3Y9xEOL/3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="nRS/zJfK";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796718692;
+	b=4naV2GzHIxpObwQnonEOP0JPvUJxlS2AB8sRPiCplwRhOCalr9mB4NXWx4cKFH/FdXqk
+	 Uu7BjRdJkzKwNEuj+KUl4utWxkopXBvn1/Jvqhdl0R70RRdXNi8vcshhnYPVTqRi7NtkX
+	 5MV0W8UPSdcgJDAnG+pOVhk1UWUeVPNoa0cCyiI5ORQCR23r+unfQcuQvDcC6Ab82961d
+	 SB+IlFy1apJexOxPhIXtAomXGIqtJxqMKCWi2kHy3WbQbd2u/e8aZ/DmZwW5uBMWrYNFi
+	 dFU0GJlsy+OQa00bxZ96CXOY3+rkaMT2KIrNFOZjeHXDBDuF/Q10s/c53VpjL/1JdFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718692;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=+AmXj5DOrS6+ZhNdEvzz3dL9O4LHP2XUEMSzmNvFAu0=;
+	b=LBVYnkpF0bG8SRqBBpZJFKVLUcVMDQx5VWoNhCJO+Tpbf+JiP1RS7Y/+9YvRLdXI2cRb
+	 0J4MffgvgVO+3h3RW2Id7S80t/o0uFKHGl9ci6xvVxbL+A/Fz8pVu0QPFBd4rZ4/j3lQy
+	 1re+Z2AsciST2LIgLbOcg5F59hfuF54G6kPc3V+SHJMNK5EvCo8ESaxJsOi/AQ4pesphx
+	 3aU5EqCzgRsdlEeyk8hDUILcFrSF+Zr1jYro7C+M+8aaauyC/pNOZNFju5lIQyfHW1YXo
+	 Qv5yELeqUO/JCxg0sZRqfD6iJSoZrkFw+v/ibs9i7NuvEZgYrQ6AfQEIXhefbwA1mOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lGRU3aO3;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241D8606A6B1
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 241D8606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E679606A698;
+	Tue,  8 Dec 2026 08:31:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E679606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=nRS/zJfK
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so4804003a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:31:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796718681; cv=none;
-        d=google.com; s=arc-20260327;
-        b=seu1NZrZ3TaMVu78vGNGreS7mWNTxLAgNqpwaiH5X0v2/gKB4NTpPwTsOBESehQfc4
-         jxxerKtpe33XuBnwyzmfEqUxO7Tj0Kh27IThX97tpzNhS9k8zmecI8OQ0qZCo/Z11VWH
-         VGZMrvKqIBK3TmK8mGZlr0OEGzjN0bOvBJZjw3N9oLr2LT0o83hbKrtEyamH0BXj1s9X
-         F8t7LryMM5eBvIaMUhb6Ku9T+xL19yI0kteD/aqd6KK2luw8MddRKJ3NdoEwQ41CQRsY
-         5J2RP2Ko8d2YEhxtVWqH9SPnUE+rXJkKAYV4/4PZnKXXxR2CynbpgSboey8FyHyZKdWT
-         Garg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
-        fh=4azvh1XYg5HyhToiNhHkaW/exnTGQOZh5F2rDUEjtnI=;
-        b=F8ckeQ0lLTebNvkghw4CYvM+11IJDFCdiBH/NcabFFReVefNd80fJX8xASRWTTmDPq
-         z+X1GKWZDMgf95BW05bE6/DpSKi/nkX1kGpxGuThjJVh34CG+t/46YFXAf3J21xhYVpb
-         TV/y+z6aDDmYiq9Z3BFAIqKvihxtBIRcZHm9rhPJFq7hr9N2hrQl5fGEu4JMh+9BsFNS
-         C764BPVu/eHTvb8GGfP6oVa7rKTpzFHcgovgwVXNrlsfvILVXkL2pMPMI8zwbwfk9DKm
-         nXXd4M8IJof5g1Og/O/gj90AtxlANZXZg4e6SCkWi0nMtPkM2Ipx7iQ4qQ6nSJpit/8l
-         kDyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796718681; x=1797323481; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
-        b=nRS/zJfKqyfKpOP7+UzUyzPTES4RSKz36plEiqY3YFZ7O4ti08VgsaiqQrlOAZ028/
-         9SRWLmvOJP14XznhzzUXoeqvgVkWuMxZLdFyso0B5eFtPkEygtDDahaSm++AXUVk/m4A
-         jCnHmEIoLercC/4L1Lf5shBMyuuClwuRMpXCWD7qmUtd3I5iLaQK8t4XDjtk0X6RmM+M
-         P0qKk9eEZZCZr8U+zuWtlOVEOQBsZZtbAZzBPvpOdUDNsyCglMjHAmii6oTmXEWTm0+d
-         Os9xdL7SrUzZYeYafADAZl/m5G2Z1JTYM4iF0W74Mcsn0rIo9j0xntdw6kyA8HzbS9IZ
-         Kx/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796718681; x=1797323481;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
-        b=oEwMwhhJtzNFYEb5ppeONWPmpqhxgqoCpUkrzX0GRZ0NLR7axh0u6NG1BVtoiucBZc
-         XchO/NCHjQGrx5cGu168cQdsXB/jgKAp08l87TdIZnTDOpdbFtcwGM3FppESZ3QmJ2R8
-         j/O8JFYvncmC4K6Lv1TbowyF0IAcqEoxJnN7x8H0bTxPjlO2Uw4kjRtiXajhA0bSYHLc
-         AgDBLHVkWEhrfsa65yWuvJ+LKl68edlpnBCX/aVEHtQQBGAn1J2mIV+CjpwbrRWlS3Sn
-         zgFaRRLmMzboPcQAU5zO2SYkdz7IO7AULBhe7j6xAZAZjn8X1/ZjkLm6zHPjYLGP+YqZ
-         7T/g==
-X-Forwarded-Encrypted: i=1; AL+hErEWpZqSSxMZPwwzGpA9la4XRRS1PtKv1XlA3xRimgd0soeGqKJjFruvzXf3bgq+9PsHJDCXI57S/fMEOfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfvK6HNx9mivjFbSpqNNMpz09DkVF/ihK7kpA58yO3DC1klv4Z
-	yqjMKTQCkHbXkzXPzBlZ0gxAQB/7dVdKG52nAiK6QUxKaCbNnM6f63EMy3uMEiRaQQoQvHMu4z6
-	5FOFtlWOlzDY2n7zLkHJVFjEymVaO/PXfFLN0XAfp6Q==
-X-Gm-Gg: AZFdTZfpJ+i+5BUPF2fLbr+baTPCFxNpII5HG5AZZFBxAAFAbl15PDL58NSVMP+E1nZ
-	wEB6TrfxarlNGNt3WqeSH1ll2fuKOS1Lr2u57FXDbCTrvEFk4u224QBV1IzLbY4X5e5p/g0i3jX
-	pNk+G7YRVG92CsEh37fAR4c70i4TAv2Bm4OLdZccd4/THfck7iGVzik30BZId23Hrat9CzC8+cY
-	Zox8i6CEC9P7oA/WyWCjAzzNSyziml4pGhU/64ZrBeST2lMsmH57bWsk09IsDH4cSy6FqAonhVf
-	4paPMk8eEDhTaQz6eMPfbnUsy0G7yjYgu6rO12aedYmCCiR7PKqVt7ASQlYtlxNdcfA83r7/WRR
-	S0cJZ1/XpYQBjGMvKxUWK42u/rDRmJCnpb4FlZTs/xGv0RIfYH+kStosvvNr8tlMOkYAgA/RW8k
-	zzMw82H1oFoMIkYhK7llnrcq+3lz0=
-X-Received: by 2002:a05:6402:4505:b0:6bc:7784:9499 with SMTP id
- 4fb4d7f45d1cf-6bcc1142942mr7435071a12.38.1796718681360; Tue, 08 Dec 2026
- 00:31:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lGRU3aO3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=+AmXj5DOrS6+ZhNdEvzz3dL9O4LHP2XUEMSzmNvFAu0=; t=1796718691; x=1797582691; 
+	b=lGRU3aO32AAvVPtJbJM26PG8tLQwrClhUrJC7bKTdxpcq/rO7nqNOcglrsIQjlsruiDdjnbUdKS
+	1YHjvh47NOLKaJ4itSEappOulFFR6aYEhHLoe/k6q/r0TSRah0Fm1Hkg60EniiMVnBQF+GsIcdCAX
+	CzFU8KHP9TDNs+9L5uTWmuNw4UVmK6FrFARui0rAdXNAZe2j9mla6iYmYbBb9uM4jdzzVlQJWz2WJ
+	D0d+i4lrNa0Ozmjmz4FSENXP/WZ5in76dj6AXCI6nhyuEmG5j8Mrfl9lCsZLD84Yrlf/+jzMFvM6N
+	ipqUC+lJkIlqbWGMqlPC9Ca/AC26b/UgUnCQ==;
+Received: from [167.220.238.219] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xaqbi-005w1B-QI;
+	Tue, 08 Dec 2026 03:31:31 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Date: Tue, 08 Dec 2026 13:47:25 +0530
+Subject: [PATCH v2 07/15] firmware/arm_ffa, cpu/hotplug: Update name to
+ match the hotplug state
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,64 +64,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-ceph-drop-stale-wanted-v1-0-763882859c5f@clyso.com> <20261207134752.1539059-1-amarkuze@redhat.com>
-In-Reply-To: <20261207134752.1539059-1-amarkuze@redhat.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Tue, 8 Dec 2026 09:31:10 +0100
-X-Gm-Features: Aa3M54qGAYIetgp-oXhEFO6zo38xVvFGyHW9ZcH76Nts2c_85mWqs-uAqLptw84
-Message-ID: <CAOJNxRJ-zHuCexaxDOw1GMhvkYO26593kRvZFHTZuy2H7w3PeQ@mail.gmail.com>
-Subject: Re: [PATCH 0/2] ceph: tell the MDS when a closed file no longer wants
- Fr or Fw
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	=?UTF-8?Q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-fix-cpuhp-state-names-v2-7-c358f263e6de@csail.mit.edu>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
 
-Hi Alex,
+The per-CPU interrupt callbacks are registered at CPUHP_AP_ONLINE_DYN,
+but the state is named "ffa/pcpu-irq:starting". This is misleading
+because the 'starting' suffix denotes the earlier, interrupts-disabled
+STARTING section, and not the ONLINE section.
 
-Thanks, you are right on both points.  I reproduced with two noshare
-mounts and test-only injection.
+Rename it to "ffa/pcpu-irq:online", following the naming convention
+documented in Documentation/core-api/cpu_hotplug.rst.
 
-1) With the close update delayed and a reopen for write in the
-window, the MDS took the reopen first and then the older update:
+No functional change intended, except for the update to the name string,
+which gets reflected in sysfs output and instrumentation.
 
-  wanted pFscr -> pAsxXsxFxwb
-  wanted pAsxXsxFxwb -> -
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+---
+ drivers/firmware/arm_ffa/driver.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This predates the series: the delayed check after a write-close has
-the same window since ceph_check_caps() stopped taking s_mutex.  v2
-adds a patch that queues the cap messages of an inode one at a time
-and sends the latest 'wanted', so the delayed update now carries
-pAsxXsxFxwb and the MDS keeps it.
+diff --git a/drivers/firmware/arm_ffa/driver.c b/drivers/firmware/arm_ffa/driver.c
+index ae8cc3a2ba2e..47429830afa3 100644
+--- a/drivers/firmware/arm_ffa/driver.c
++++ b/drivers/firmware/arm_ffa/driver.c
+@@ -2048,7 +2048,7 @@ static int ffa_init_pcpu_irq(void)
+ 	if (!drv_info->notif_pcpu_wq)
+ 		return -EINVAL;
+ 
+-	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:starting",
++	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:online",
+ 				ffa_cpuhp_pcpu_irq_enable,
+ 				ffa_cpuhp_pcpu_irq_disable);
+ 
 
-2) Confirmed too: after the failed allocation the requeued check sent
-nothing, and the writer stayed at ~50 ops/s for over 75 s.  This goes
-back to the original cap code.  v2 adds a patch that sets
-CEPH_I_FLUSH_FORCE and requeues the inode at the front, so the update
-reaches the MDS ~5 s later.
+-- 
+2.43.0
 
-v2 also skips caps holding Fc, which removes the one extra cap
-message per file v1 sent for cold reads.  Write workloads send the
-same number of cap messages as before.
-
-Thanks,
-Xiubo
-
-On Mon, 7 Dec 2026 at 14:48, Alex Markuze <amarkuze@redhat.com> wrote:
->
-> Hi Xiubo,
->
-> The wanted-only update is prepared under i_ceph_lock but sent after the
-> lock is dropped. A reopen can send new write wants and respond to a revoke
-> before the older close update is queued. If the issue sequence has not
-> changed, the MDS can then replace the new wants with the old reduction,
-> so a write can wait for caps until a later update or the renewal retry.
-> Please ensure an older update cannot override newer demand, including
-> across revoke responses.
->
-> Also, if allocating the close update fails, __prep_cap() has already
-> changed mds_wanted. The requeued check can then skip the update, leaving
-> the reader's old wants on the MDS and the other writer without buffered
-> caps. Please keep the update retryable after allocation failure without
-> losing newer wanted caps or prematurely acknowledging a revoke.
