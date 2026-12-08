@@ -1,88 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744758;
-	b=RMQzw//utMVkXH6asNoUL0BG8e/dcvmI32vBnnc8MR5CWPfBhaPZ4h+jarCRyVDc2o9q
-	 x1szukU9zlHg4o2OvtxyHXWflZcQdxXT5l7cQGGGxAUvr2BcYDmVAnYp9XdtcTaY/o6TQ
-	 I1tG/seimtOycDLwdcrZLMDnVTg9re5EdFzQg1aXLZGWvSwkrAiS8mxFy8Nqgqopodcnv
-	 /LAZcHMSA7iCppBJRwDyA4W3cm9/ABqrhwYiUgpHe5Z3SypJVRQw/5dX0W0r/dqM4y/+R
-	 9/ra5rdnCKFCRR4KcXLephOzD8zkXKX0cwUJHI+sy90gic+eig9IxVuSCCpvVGGVW5Q==
+	t=1796744767;
+	b=b9Fw8b2cIKQ5dKMD8rpmRzk/r/eIeyIs2hCZiBMiN1/oL5IbIcv8NApvvriAioXczDLY
+	 FLmXqOqFsNmFFLUIB5j69wgRZwg1f1Jwo+aOmN0/7E/HkYj2trxXENm1ki5CdpcMRSPBU
+	 2TzbgUMOzSuRkux/b5tXLy7hTwT8y+/B7u0AiIzVqJnbeKUIw2TLI0vevGAABxrvTR3Vk
+	 v8F+WJmIjsZ45+c8aRwR24/WBUR4dXvRza1i/FNJFwYX+4IPHFobopTXBVGNZZ+S6LBgs
+	 qiwlQM2CJVvpAsgItmMYM7IjgrvQv5JF3TxKKpo10148fo7dGqBzlZhH1whO7SIMX1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744767;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
-	b=wv8s1InV7SeQ5JQ2ElOrF2lvRfGLwtVlYT29SQa7IBFlL8A/qWLuiiXm035PmMsCyp22
-	 n+Fn+rBgi1muVlAoYgh8oWlXb9i1qvWParbPYf9MfLjxd+rUQNR/Nj0D05VkLd7aVnll4
-	 O3XXgKKhWNWmNZvzOu3Dw3P4SNadszkQk9YIg/97noB/Xv/CVVCNFghHZSu9hC+o6oX1D
-	 oKSAZa9fhrEM9xV6S1Sgk5EdtTiIdQylKPcinRdcwisx0qIRM2xQUff1kViNApqGYSHg2
-	 FJhe9c4cORV1LLxZEMbgQBT4R0e+BJ9DYwYul0JAsUlkkQ3+wtXUxwEOHsZAhXlbafg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
+	b=z+v8SmkBJQjz7sYzOGeoLMPasXwx01orheJfvjhKggECADWGQp4p2BaGU0AwsVQRpi11
+	 65tdNhfNUIun7lUQsz80S5ML6rQ3cig1KIV2cPhWegCHQZTVMJiR9hMTAHCIBasC3bq8m
+	 yT5bilTyJSC3DS7VwDFNew3Po2JZEhFb04ryXrjVhODnN+WB4jyGlhIqXMKh+HfcWuUmY
+	 8qwCVarDh+1fixV05XRTrQf3JwP3SjmWzyto/GqnVCF9MqW5lzRvkx0dTYnbnzJIOkRZQ
+	 OP8MNyYd/I7qVZyS0r//SV8LihhljpMjnm0fM00tn8RwshmNpIUJKQ6pNDN582EIlvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MSn33OeO;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ZOEzu/Y0";
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C794606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C794606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB7E606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB7E606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MSn33OeO
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4b467581b98so36143915e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:45:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZOEzu/Y0
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5276e8e301so442569266b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:46:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796744756; x=1797349556; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796744766; x=1797349566; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
-        b=MSn33OeOoJUYGlRa6dmHM0fH2GvPKX7O+sqQbH8isP+Qp82WcMXtybCYNw3riMgizf
-         /9Oi4qN/7wA6QZUVnhKa7y4O337m0YFmggihUMb1Lj/S/b8661/9YxpIMKpWnEdXC3tr
-         s1EraKIuJos4L9ibc5YXLYl61rfJFBLOIOrhohYy3s/MwtnwCscv2OSwAneqS85T5n+t
-         vQkKxsl+fFV2MxFNOpUA3Y1F88d4deaKKhiFB6zedtEHH5K3cR/EJfRKzyHpHdAgVWCs
-         Wti//UHYg02E+K2CrEMMrKkZC7Jaw6gOFrHCLl2KpQfISAAt8PLAwtQLe/Amo7lDq7Sw
-         dDkQ==
+        bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
+        b=ZOEzu/Y0SCapX1T/Y272CepzFUNUSXADYDBXp1SaHXDc7efp1539Baa2ZgAoPPA+dg
+         UzwiFLaK9Ce6mQBQDFv2rdtRb59nvVrPtn+44EXClEoRyH9cR6vdcco/fL/kbsASMWUL
+         JAU7kh73pLc6mPoI2ttPhKCzPsVaYlbNHyCYrTYJ1pIO63+6c0ALUHg9TXYanvBF6eHL
+         ISjzxyKYsiG5f76OwOpc50/ciT8jtx/IVhaeXqG8M/94xyUB7cbvrVEhwoPdpiNxN20D
+         9/D9+5H1s5a28u4XCthwAUGQzL/uqbf53LiSnS/lL8agth4y9hm96YAXMllikVE80vR1
+         6ADA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744756; x=1797349556;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796744766; x=1797349566;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
-        b=DSaMi1KtPxZDweemZGD3qLt7wCyR8ziQhqZwQpGuz2KUsbPp99cp02HlhJ++g+eqGK
-         C1TtUy224pTPWdQG95lARRKbkq+ZvhJrCbft0V+W3R5MUfW4y6UVvhhMHqUeaWHyNdnt
-         heBi21gmE+69NAv6CY8k7uf0th6/u+Lz2Ta5g6k6oUSfJWk0yLSY6JZuQI0IcVCzogXY
-         9BTGRCen12Xm2F/cbP+lYmLZkVIzcg+Q5aL+CQC8yLhR4kyzX5ZdRlquiuwer+2fNK9w
-         sguu2ebycxvHODBcfbdPdI/b3CsUHryxtpeOLCeyq1qByoZGsokBeBFjIfT3ALOLlwGQ
-         s83A==
-X-Forwarded-Encrypted: i=1; AL+hErEa+o6VKQQOxcKx3aEIfeCS63J8FeZgWBfmEm5QnzHdImZO4Wvvt7ERNq6SC/8yVre0ggspSy7G7g7T1po=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8iJyY4IHVi9C9kzfRfZlzKjMtSUKkykALuhca4SmjsVNmnQs4E
-	DQw4KP/lk+FooRW6Iw/q4+GLFjrVHkgiohjXVAIOVeSjICCmbNa4fAQiJ+vZciAYSL8=
-X-Gm-Gg: AZFdTZdcpWYmZ/UtEhKGcsAc+R0VqSa9zaU9bYkwparsUWwKQ0gtDCCuYehhC+ZXNUN
-	og2/ECHeoq9yUvtc2G+3i8qGKz6zl0MC+22HtbJTf9r1+xJOKBSrDq+iTHKhNQ/jgwcpXAQgFwe
-	QEfm6EA3xkmcuc9rXJR1scEk8YNXJ6z9sV3fMip8wdqqmdlLeO+YYjv+HuuFFhvytTURdjdNYzI
-	zUkktNFeAF7E5kcLKK8jHO9FxbgHVCJHrMbsK9+7/vZAL546ahqCxifkISK7apf3JXzeJPqE1eU
-	XILlSfywje2CrISVEwr/9b4h2M05b6MUVi6G4b+uV6+p4u/PyI+Rh772j5Y1wAEic67jRTjY/55
-	aIzSxyGz/xiTaa+Y018GefZA2SyQs+87mJSCVll01Vp70He2u1AvbnN84K+D2iL29JGBdcaU2/l
-	G9IcsVXzSUZeUaVIjpfpK/8t0yaVuXZ0+iy2XP7DU++FjoHOiN30wYjx+luBza08nbkvL02JFtr
-	5OIqEVdCuvsLGx1I8TKm8uKgxIhwlCqU3T3wVmm0SAnH39oBbWgMHXlm23WGVwfFVaHwSCPblkT
-	j3U15baiUr7M4Dcc5Rr6EzQhWnZlh2Qg0oQcScPNs9/iEnvZCAAnnMdF/6Sk+7eY
-X-Received: by 2002:a05:600c:8b67:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bbeb8dc36emr256779345e9.16.1796744756504;
-        Tue, 08 Dec 2026 07:45:56 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a155csm52170875e9.0.2026.12.08.07.45.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 07:45:54 -0800 (PST)
-Message-ID: <48dcc9e2-74a7-46a8-8701-6233d251c0ea@suse.com>
-Date: Tue, 8 Dec 2026 16:45:54 +0100
+        bh=P6BASZEm/UHe7qrBEqxP9oabWrZa67qrboGtS0WL9Z0=;
+        b=JiHUD26Psqo4ZXJOrsJv9Wza0tPyU+l9d34HNR24YczTQBHZxfH7agTgy0/An4up8+
+         +4ZV3gCHi9HBpdK0VLrFHIV43iN47u1yVD6MdgFGPfigJuw5aAFyOynCY39jyb77oMT0
+         MexxbeiVAkwbtH5tkle0G+ydKISWjpCpC0EOG3iKp/UtZSXfb5qtt5ONKWEGe/kmDf48
+         wEDW89BxfPDKVf+Nqx9pZ5Nmcw5B12yI8u7Ge9gzSptnP4+66tTk7mzx2iraz+6hU9XD
+         W+S9+AIGg3Hch9KTsS9TlUO1QwnnmfJdwTM5yypa3EBYFc78vSWBzSByYlu5y4TFFj7n
+         8Igg==
+X-Forwarded-Encrypted: i=1; AL+hErFAotcjsmW2HzPp7GpPhw8sMnMdwhbaeAIkViA9YbBqPGUwfGXO1GrM8KnlSDTgjfwriu2X+YIijeecNgc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jgNnMwPBZIGbOqu9WIGMldc3V3Sp+IgOljrXlkzXNd1kOHNv0
+	cx7K+7zp5Hs6/UYp05vxnXWteu9CnrYRGd2b1Z7ku4HlH3mJhjkdOjJ4eM9h7Uq1ETtQJGsy/l0
+	0QT1uetgSVQrWQkeLcF32qA==
+X-Received: from ejcdp13.prod.google.com ([2002:a17:906:c14d:b0:c55:9076:da8a])
+ (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:d0b:b0:c49:9383:a28 with SMTP id a640c23a62f3a-c5585c68299mr143109866b.35.1796744765548;
+ Tue, 08 Dec 2026 07:46:05 -0800 (PST)
+Date: Tue,  8 Dec 2026 15:46:01 +0000
+In-Reply-To: <20261208154602.828769-1-vdonnefort@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,69 +78,180 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] ftrace: Drop weak function locations of modules
- when loading them
-To: deduce@gmail.com
-Cc: Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
- Stanislaw Gruszka <stf_xl@wp.pl>, David Laight
- <david.laight.linux@gmail.com>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-References: <20261004-ftrace-mod-bsearch-v2-0-c1de73e72e73@gmail.com>
- <20261004-ftrace-mod-bsearch-v2-2-c1de73e72e73@gmail.com>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261004-ftrace-mod-bsearch-v2-2-c1de73e72e73@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261208154602.828769-1-vdonnefort@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208154602.828769-2-vdonnefort@google.com>
+Subject: [PATCH v2 1/2] ring-buffer: Let the reader spin on head page update
+From: Vincent Donnefort <vdonnefort@google.com>
+To: rostedt@goodmis.org, mhiramat@kernel.org, 
+	linux-trace-kernel@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
+	linux-kernel@vger.kernel.org, leitao@debian.org, 
+	Vincent Donnefort <vdonnefort@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 10/4/26 9:51 PM, Lawrence Lin via B4 Relay wrote:
-> From: Lawrence Lin <deduce@gmail.com>
-> 
-> Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
-> adding weak function"), ftrace_module_enable() calls test_for_valid_rec()
-> for every ftrace record of a module being loaded. For a module address,
-> kallsyms_lookup() scans the whole symbol table of the module, so loading a
-> module costs O(records * symbols), all of it under ftrace_lock. amdgpu.ko
-> has 16821 records and about 67000 symbols, and commit 4099b98203d6
-> ("ftrace: Fix softlockup in ftrace_module_enable") already had to add a
-> cond_resched() to this loop because of it.
-> 
-> Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
-> mcount_loc table") fixed vmlinux at build time, noting that the real
-> solution is to not add a weak function into the ftrace table in the first
-> place. Modules are not covered by it, and still have such locations: a
-> weak function in virt/kvm that arch/x86 overrides inside the same kvm.ko
-> keeps its mcount location but has no symbol. In an x86_64 distribution
-> build of v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has
-> any.
-> 
-> Do the same for modules when they are loaded. In ftrace_process_locs(),
-> after the locations are sorted, find for each symbol of the module, by
-> binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
-> and zero the locations no symbol marked. ftrace_process_locs() already
-> skips zeroed locations, so no record is created for them, and
-> ftrace_module_enable() no longer has to test every record. This costs one
-> bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
-> time.
+When a writer hits the head page, it needs to move it. The update
+happens in two steps: first it swaps the HEAD link for UPDATE and then
+swaps the following from NORMAL to HEAD. However, if a stale
+cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
+find HEAD directly and allow swapping.
 
-Ideally, I think that build-time logic similar to that implemented in
-ef378c3b8233 should be applied to modules as well. In modules,
-__mcount_loc entries for unused weak functions could similarly be reset
-by setting them to 0 and canceling the corresponding relocations by
-changing them to R_NONE. This approach would have the advantage of
-performing the processing only once at build time and using the same
-logic for vmlinux and modules. Unfortunately, it looks like this would
-require some non-trivial reshuffling of the tools that post-process
-vmlinux and modules, namely sorttable.c and tracepoint-update.c, and I'm
-not sure how well it would turn out.
+This is where things get hairy. If an outer update is interrupted before
+setting HEAD, a nested writer finishes the update first. Another CPU
+running trace_pipe can swap that newly installed head page with its
+reader page. Now back to the outer writer. It resumes and tries to swap
+the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
+fatal for the ring buffer.
 
+To prevent the race, mark the newly moved head links with HEAD_UPDATE
+(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
+outer writer exits rb_handle_head_page(). This effectively keeps the
+reader spinning.
+
+Fixes: 77ae365eca89 ("ring-buffer: make lockless")
+Reported-by: Breno Leitao <leitao@debian.org>
+Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
+Cc: stable@vger.kernel.org
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+---
+ kernel/trace/ring_buffer.c | 67 ++++++++++++++++++++++++++++----------
+ 1 file changed, 49 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index a5a0adc934fa..f9283aca2468 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -1306,6 +1306,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_time_stamp);
+ #define RB_PAGE_NORMAL		0UL
+ #define RB_PAGE_HEAD		1UL
+ #define RB_PAGE_UPDATE		2UL
++#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
+ 
+ 
+ #define RB_FLAG_MASK		3UL
+@@ -1455,6 +1456,15 @@ static int rb_head_page_set_head(struct ring_buffer_per_cpu *cpu_buffer,
+ 				old_flag, RB_PAGE_HEAD);
+ }
+ 
++static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
++					struct buffer_page *head,
++					struct buffer_page *prev,
++					int old_flag)
++{
++	return rb_head_page_set(cpu_buffer, head, prev,
++				old_flag, RB_PAGE_HEAD_UPDATE);
++}
++
+ static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
+ 				   struct buffer_page *head,
+ 				   struct buffer_page *prev,
+@@ -3708,18 +3718,23 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
+ 				       RB_PAGE_HEAD);
+ 
++	/* We have interrupted an update */
++	if (type == RB_PAGE_HEAD_UPDATE)
++		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
++					       RB_PAGE_HEAD_UPDATE);
++
+ 	/*
+ 	 * type can be one of four:
+-	 *  NORMAL - an interrupt already moved it for us
+-	 *  HEAD   - we are the first to get here.
+-	 *  UPDATE - we are the interrupt interrupting
+-	 *           a current move.
+-	 *  MOVED  - a reader on another CPU moved the next
+-	 *           pointer to its reader page. Give up
+-	 *           and try again.
++	 *  NORMAL      - an interrupt already moved it for us
++	 *  HEAD	- we are the first to get here.
++	 *  UPDATE |    - we are the interrupt interrupting a current move
++	 *  HEAD_UPDATE
++	 *  MOVED	- a reader on another CPU moved the next pointer to its
++	 *		  reader page. Give up and try again.
+ 	 */
+ 
+ 	switch (type) {
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_HEAD:
+ 		/*
+ 		 * We changed the head to UPDATE, thus
+@@ -3782,8 +3797,8 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	new_head = next_page;
+ 	rb_inc_page(&new_head);
+ 
+-	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
+-				    RB_PAGE_NORMAL);
++	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
++					   RB_PAGE_NORMAL);
+ 
+ 	/*
+ 	 * Valid returns are:
+@@ -3794,7 +3809,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 *               the page forward again.
+ 	 */
+ 	switch (ret) {
+-	case RB_PAGE_HEAD:
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_NORMAL:
+ 		/* OK */
+ 		break;
+@@ -3808,7 +3823,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 * set the head up, then more interrupts came in
+ 	 * and moved it again. When we get back here,
+ 	 * the page would have been set to NORMAL but we
+-	 * just set it back to HEAD.
++	 * just set it back to HEAD_UPDATE.
+ 	 *
+ 	 * How do you detect this? Well, if that happened
+ 	 * the tail page would have moved.
+@@ -3825,15 +3840,11 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 		    buffer_tail_page != next_page)
+ 			rb_head_page_set_normal(cpu_buffer, new_head,
+ 						next_page,
+-						RB_PAGE_HEAD);
++						RB_PAGE_HEAD_UPDATE);
+ 	}
+ 
+-	/*
+-	 * If this was the outer most commit (the one that
+-	 * changed the original pointer from HEAD to UPDATE),
+-	 * then it is up to us to reset it to NORMAL.
+-	 */
+-	if (type == RB_PAGE_HEAD) {
++	/* If this commit set the UPDATE link, reset it to NORMAL */
++	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
+ 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
+ 					      tail_page,
+ 					      RB_PAGE_UPDATE);
+@@ -3842,6 +3853,26 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 			return -1;
+ 	}
+ 
++	/*
++	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
++	 * to HEAD, effectively releasing the reader.
++	 */
++	if (type == RB_PAGE_HEAD) {
++		struct buffer_page *prev_page = next_page;
++
++		do {
++			/* Interrupts might have moved the head further  */
++			while (!rb_is_head_page(new_head, &prev_page->list)) {
++				prev_page = new_head;
++				rb_inc_page(&new_head);
++			}
++
++			/* Try to release the reader */
++			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
++						    RB_PAGE_HEAD_UPDATE);
++		} while (ret != RB_PAGE_HEAD_UPDATE);
++	}
++
+ 	return 0;
+ }
+ 
 -- 
-Cheers,
-Petr
+2.56.1.987.g2ec0ab4260-goog
+
