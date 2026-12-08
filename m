@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734616;
-	b=KHAGCNmqZFeEE7yXNk+hXWRQQA026vqGukmDPkf0uggOrAUN24omkPNAGmA9UWUiEx4s
-	 eOM0ojPrmzWSh3UaBRzOMNi5/bWZYtHNBgFUk2jfNCLzMElFLJv5F6n3PWwQer1iQHsaU
-	 kxEbwkpS4C44uEBNc+wC4YuLvrK7qUBgfhNslWHUrSPPi9zVObszYDqHVXX/S8sjUbFzN
-	 PCFAICwTBeh8BY/zkeXduBA2JFZ/S7QFTr86rUApL6k09b6fNZqiip2UnZBuUFfB+DE6k
-	 slwVJBtoz711Qhtdt307pIiBENP7/6AKFZ0AbEC2+EGMXPqWuna4xsRYHrRxwpGVlIw==
+	t=1796734640;
+	b=GG7AQzLnZu8AzQpanRJnqKt/ULdLxp5XQehIO8U5m5yyu1fc8kBUIiH+BY04CR2BYnJh
+	 d/UGdgW75Ueu85PkTQj32hkWd6ThjDtSBerBV70QG1GfyI77rFipapKbd41zSpKCYu0mH
+	 R8vhJsIaJcEPo68alW5eJN3v8Xl8pvFp8BKuXYj+WoKcjd/B23nRArcnBmRmFdb1s49JN
+	 +WNtMVpEk0NEcq7of7s6MVWFKnuxoUbs1FmtarubXcOraHI2t6QDdaoMdQusn3Hzy/wnn
+	 /AvYQwapHjHVsakZ0HZ3WmT0/IZUE1QRvvy/odO2DkbTk+Fag1Nnbi5j9JwXLP+HkEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734640;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=o4QfJFlaP67ljVQB8C3bUzK52+6nHHN/CNNlMwIigLc=;
-	b=XMjEcWr9AdtsIf/wPCozql6q6znw+kBr+CRC0it3qtdsHxPQxtKk/vmXML7nPLXYcW63
-	 co1vHkLalQuMjgVkapxV+Z1RicfUtk53s6g6Yqzdma5rj7byNGclyKqt1q665zRdR1Chv
-	 mRKyofPtZhCaORrJ7QlYE8snd48aZP3ozh0rkzsUggOqMh/GK3w0QW6pIQbManJ+4XU6h
-	 81lOyHa0D/VqAukBmVCJeU7b1cGvMVQMqBxCGF9GCOZ5zjs7nLkdVZUbCQybNieTZCiEK
-	 lWLaAvUG6V7mRNnlTlroElHngkpIbQdxUpx9OoZc3m8sxV2eM0xOPtCNXtFsMCRShKg==
+	bh=Dw6jxLyWLk8ND8iVuhV4L5hfXThKA0g76PAcMC3UX5E=;
+	b=Ti6cX3BRpLuN+0lSBl4h8pLsDW3z3pC2fIHgyY3dpglUk9lGYTIHeVxykP7O1sjcU/rf
+	 +frw7YsDGnw9t2tyFBze4v9P99vdk8ZaPWk1977acE5iWolUeblkuMURT5FzVTK5JSRnP
+	 vzqyPl9wXf16TGg8VoqJOil3GDItUex+XSC4m5yMbMuB6ZietYmfKaIdrOfY0P/aEddVX
+	 KPB98Z6nIx4ZO77gGahfTWdDxsTVoULPRbzPI+1y1mIKVKIfqqmCLaWbCg3Qq4UR1bghh
+	 PO2p89NsAdHrtKJpv2QAOVeoUtl3hUjyV5XjAPDEYHzCblOYd03E4VbdxO7ETRfUL1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKflcKrP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xt+gHgvQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89CA606A31D;
-	Tue,  8 Dec 2026 12:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA33F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKflcKrP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90D771F0092B;
-	Tue,  8 Dec 2026 12:56:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xt+gHgvQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC601F0092B;
+	Tue,  8 Dec 2026 12:57:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734615;
-	bh=o4QfJFlaP67ljVQB8C3bUzK52+6nHHN/CNNlMwIigLc=;
+	s=k20260515; t=1796734639;
+	bh=Dw6jxLyWLk8ND8iVuhV4L5hfXThKA0g76PAcMC3UX5E=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZKflcKrPM9vVedbCjrvU8dcRbtY9NwYJ/qBL3V4q4u0XtIZYjXRaD7Ar1PjcceBaO
-	 N0xPKUndIJDShGBk1+qJwKo2Qkv6XdXyIrho/EnAHSffMh+ybLVa8SxFUmVYCKR2pW
-	 SeKwpckFAYQEd4EU0KPP/KA68s6ukKY79uHFtA919aFCcjFow0M+klaeB4ZOBYYTwD
-	 tRGeZDBe6KIBn733qQJruKP4bP0mclko0Yy7cpgYX1sz6A6bWrQjIMJTu13ya/ihjx
-	 +tfC7yohPMtd5sRBEsFE1cwFv72OHQ4d/21Hlu8M0Qlp/W33UpdiYsWz6C2qHP2/xi
-	 jaKqhdqLpz28A==
-Message-ID: <80809f66-dfdc-4bd1-a23f-bd80d72bfa5c@kernel.org>
-Date: Tue, 8 Dec 2026 13:56:29 +0100
+	b=Xt+gHgvQ5/piNd4AmL28g8QcD9FCxulIVkbyQryZ0xN5U9hJ2wWyi0NInX8SngRJr
+	 4YtQF/gQZXiQ/m16gxtaWWhNvNN7Luq1N9j2T0NlbqMNCI3GNqONaDrFj1wnfUcrCB
+	 F6wRtT5G3GGObcBJLT1PSO+VfEp+Dp8nDa6p+WdfETO1XxxFNDkwTYBUvnJK6XoguI
+	 cbgsLqD1N+NiIbnWfGtbFhlsCJw+nlx1GWvvFODCRtCX6IFesHdWjzMuIQWVS/3bM1
+	 BtRKZexk4PDQaZvpuVXAOU8gf3QT8qDTbn31tG75Cf12lpHfX+8N/FIimCnrqH103K
+	 ClhZTe0jXQxnQ==
+Message-ID: <0e005a2a-8413-4ee7-84b1-fc6f1ace45ed@kernel.org>
+Date: Tue, 8 Dec 2026 13:57:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,47 +52,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 21/35] hugetlbfs: don't skip private VMAs when
- unmapping on truncation
-To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador
- <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
- Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-21-9bbeabb555d2@kernel.org>
+Subject: Re: [PATCH v2 22/35] mm/hugetlb: serialize private faults with
+ truncation
+To: David Carlier <devnexen@gmail.com>
+Cc: muchun.song@linux.dev, osalvador@kernel.org, akpm@linux-foundation.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-22-9bbeabb555d2@kernel.org>
+ <20261204173314.142518-1-devnexen@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,43 +105,23 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-21-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261204173314.142518-1-devnexen@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/3/26 12:37, David Hildenbrand (Arm) wrote:
-> When truncating a file or punching a hole, hugetlb_vmdelete_list() unmaps
-> the range from all VMAs that map the file. It skips VMAs whose VMA lock it
-> cannot trylock, which is fine for shared VMAs: remove_inode_hugepages()
-> unmaps their page cache folios later.
+On 12/4/26 18:33, David Carlier wrote:
+> Hi David,
 > 
-> However, private VMAs that own their reservations have a VMA lock as
-> well, so, for example, a concurrent page fault or MADV_DONTNEED in such a
-> VMA makes us skip that VMA, and nobody unmaps its anonymous folios or, on
-> truncation, its uffd-wp markers later.
+> What about the case where a page cache folio already exists? For a write
+> fault in a MAP_PRIVATE VMA, hugetlb_no_page() maps it and calls
+> hugetlb_wp() without the invalidate lock or an EOF recheck. If truncation
+> runs after the lookup, the folio is found unmapped afterwards and the anon
+> copy stays mapped beyond EOF.
 > 
-> Consequently, they stay mapped beyond EOF after a truncation, or inside a
-> punched hole.
-> 
-> We only need the VMA lock here for PMD table sharing, which synchronizes
-> on the shareable lock. We already hold the i_mmap lock in write mode.
-> 
-> Let's fix it like commit da48afefa78d ("hugetlbfs: fix unmapping folios
-> from private VMAs") did for hugetlb_unmap_file_folio(): only take the VMA
-> lock for VMAs with a shareable lock, and always unmap other VMAs only
-> under i_mmap lock.
-> 
-> This has low urgency, as it requires racing with e.g., a page
-> fault in the private VMA.
-> 
-> Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+> Taking the invalidate lock before filemap_lock_hugetlb_folio() for private
+> mappings would cover it, what do you think?
 
-Thinking about this, the better solution is likely to use the invalidate lock
-more ...
+yes, and probably we should use the same mechanism to fix #21.
 
 -- 
 Cheers,
