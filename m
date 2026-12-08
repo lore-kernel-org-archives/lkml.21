@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763106;
-	b=nDv23tQCskNMveb9Jry4QwO+ArXnOcdxXy9DMXyfQ4TA6kRI2gCDPqJJOcdlneCdi9QT
-	 vV6UFUlkL/ckVIz+4zxjb15nBhxRfvT9p+9OaeFvGgSx010/993b+6/MU9qZmXoDdZ727
-	 xNeq2VdoG/PjLjHlvVYuJKW5UzDijpT6YPflXnUUTBu/sNkpgoRsj1P4yhF7LeiygNOAx
-	 oV3tfcC+nVQ83YdPU3bggY84ogp8g+IcWKecl3ROrRe33Wk8uPJzyjTgrp/+rW1PvfSIT
-	 fD3g/FRNHLhpxtstb8BgEcYIJBezj5b5gcuU5c2lXRpxtWYhHe/IeBgYlcqTL437hwA==
+	t=1796763111;
+	b=HXkjN7VGqfL9jt67hQnQjb8G2FI7Aha6/cPLf3+No5s1+TGiHS3XzNJDShQAQYMRTBj4
+	 sy8mDppTKi3SxVhr6gFGvTq9rKzPjz7Sy01xHAVNhgWu3ljv55Gp0FJZ0Ls7dnbawYj+v
+	 igALKZ0uhZ29sP01TLTUriDtKcYYDyUYILhgM8wg2g86kl4atdhvvSDMA/kD+RJ+DBrv4
+	 9TeVxKP/0x9EVdGPMZGw9kvOn1IfPRUaJyrEXZMLbjraNUEH0+JH1Jvn66guWHbqN74yY
+	 s0ZCE5HXSoEdjnSLZhq/AWo5AecLDnDPMjh/+ajc6Qu/yAeGmM8dojPT5xp5p9aperA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=lR5SU3hU+zDeo/5J3CB2q2uFXzPWNT3xExD0hMIKoJA=;
-	b=e1KgcDA7xd3d3NAYlsDvttORh5Acwl+dCTEiQ8eqE1GIireMogKOtkXbPbp3CC1isoAg
-	 BVg+cO4AM5NaLlxdBgRiyeW9DcQpGghWukWvKqjwgdLKxeydygUKikp3cRyKngHDGE3yQ
-	 qaocTd2Xgl22iwZNSYPwdqrjWRlHSsKNIb6j5TV+U25U91HfI+aSiEsCwF8lw2tILF4ym
-	 qybL0duIz7L/A/z14kIzu1tI8mvlOsrd7QsfxK7tEip9B5CpJsnyUBzrxtrrDuG5sO0FX
-	 t4PBK1L8UY/wez4yJ1aMWa4Ma4/eRRt25DqswaqcS3xnDtt+FnK4Lgd4zkqhag+14+g==
+	bh=/cGqKd/d/Ig8+OJCVfxDBBfCLNBLhDPkdhqnN2siSgI=;
+	b=PXDey7+oK1FvcCIuc9aymIv8lTPr8E+fIgOaQuzveQ3qi7024RhjDe2feAWupP93eNpN
+	 fjsl+rpFjkgG00AcFgM2Mh037Ha/ZrlGnnyAeK7DAAk9GDLVzvmtDUUBjh8oMyF9LTj5X
+	 BW6H6C1r9ntb44AnaF1VwE+IRHzWnOpCCOz1pKVe1ejEXeDhTwcicA7eOEBOqozB1zG8W
+	 uHmkELrn5Uivqb1F5cFcQUgyUKjxmKQ3LOMIsLNlhkgtjYhqlwUB7MN+Riu6wByD5oUc1
+	 AusX3CaE3Jndx7j6QqRz/JtEsmR5OUczQrBsPHggNthVKtV1lxUSrp273MMvbaSGbUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cLQJxB6U;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DjbIb5ON;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CC7606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CC7606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EDF606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50EDF606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cLQJxB6U
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so334101eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:51:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DjbIb5ON
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-6df538053fcso125183eaf.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:51:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796763105; x=1797367905; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796763110; x=1797367910; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lR5SU3hU+zDeo/5J3CB2q2uFXzPWNT3xExD0hMIKoJA=;
-        b=cLQJxB6U/5hzrZfFerzMyCrjprFeyrUlR5xSNCN0y7NkuM4S+T0/Te6fzJHh8LvyFE
-         S9HIimHce2kuvwM5f6GsA+kGWxeAocMO31KYx38qrQyzepxLxBln93M4W/Ej0C8WxJ8x
-         UyHgQ9D33GaS40xEp0n7VzH/8Mvf0ym+UsJm0Ri+f1e2lvQHguDWjTvCvY+j/b5RgDgU
-         X8ynSrvWxms1CI4DfDV2gPR2tuQGva9AR28nZflf1G/MGu+v+Y6fLaM9JD0mQvPi4MqI
-         nD1v0CDrhDXdROBtUFQaMQtZMoN2t4wyWUPrqSIXs71TWMGDRxK33FzUA1HbwXANui5k
-         cgWA==
+        bh=/cGqKd/d/Ig8+OJCVfxDBBfCLNBLhDPkdhqnN2siSgI=;
+        b=DjbIb5ON3+i5BD4IK9p16tB8fXCSAdknTgxJo3QCAaxWGRdm871g78zho23QkKn+gL
+         oyQuzr4trO3FnZ0Sf88R8N5oxDxPyQ7w4WBjGAtAlUXLeiJUZ7bcGu05l8BYQ9v+JhfH
+         7OqlnlceJgKZ4kwulcztg7AbLXwvYUg3iq7aGoikW8dyvMhw3k8VV+oZdEMxki1vqZu5
+         nE0UOjm+inN8/SipvmaN2nIn38IyPAzwqQgRuMcdRRZ1Bm2eZbIQivtWfOdkJlP+6JpR
+         0r6o1GR6xaO4ryEB4RKeytevIOjRlDMLybYhPENsEztq0uVAKUWsYYQ5oDxPDtNBTi68
+         i0Zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763105; x=1797367905;
+        d=1e100.net; s=20260707; t=1796763110; x=1797367910;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lR5SU3hU+zDeo/5J3CB2q2uFXzPWNT3xExD0hMIKoJA=;
-        b=iwmBhVC4LJ7dtsrQwYLfMZ0mw8w1VmFWi8+zDE+5gwsHn4BR7+R/Nl0pOjVoqrYWc1
-         FjHXQgQIY6Cwgf/1oU6MS1T+LxaFRR+J8/3TEbCALYLZrZDtdjeC734pEwp7Uz46oFMK
-         6XbspDRJmtXOzbr567551Bk2/xMcXKz18Mvy97oU/pSWcCDghADZIlJOlQHUEL/Pb7zp
-         KMYwk/daA8vxU0kP74nNEwg+Jq6Kf/zDvmtPz/h4QKm5p19EPhSeZMbLft/JDy49rfXN
-         F9NpRs/6VWm/IiAan8y2gR1X/SudUwOUpFXA1c6U3yIL6HAxhi0v4e+zqyLBu0R3UuaI
-         MMbw==
-X-Forwarded-Encrypted: i=1; AL+hErE+C4llD+whPze3WfPQy+yo+eGrcKZwj5rbLJ5HvVTiWgBfx8mh58mWbpQJcKMOnuydqUGadQnqZ6xPnxs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LtpR5IHh3lrxHyeUb9kj4mMA2/tJ8lDyZzQBIiQJisiIVFdTI
-	RfIb//wR0Nwn3EM/om5q1hGttcwXeaMmYgNeDvAFDwbrxULvYuKOO578xkp7SnG79xV1FG9DrO9
-	lfFfOeT/gVg==
-X-Received: from dlbrc10.prod.google.com ([2002:a05:7022:ea8a:b0:1b2:6421:f4fb])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4653:b0:143:2719:f800
- with SMTP id a92af1059eb24-1b5fe8d489emr254861c88.40.1796763104797; Tue, 08
- Dec 2026 12:51:44 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:48:57 -0800
+        bh=/cGqKd/d/Ig8+OJCVfxDBBfCLNBLhDPkdhqnN2siSgI=;
+        b=isCkhF59w70OdAtO08ZpAKOMnVdSesIlQfSlDzog2WDrdLLN4m8vr1bNvwAwiuclfA
+         eKaUstyTYHD7lRR43BLBv40JBsmBWDQKUnf//yOexCYVw+beQo7h5jCvPhhtd8+NEKtG
+         If8jtWMRLWICyydpZTb7IJQg9KueImobpCYCLHWmHopSgEX/UehdNx+irEQ5F8bVea4n
+         XBJI6znwmASunr1SRNZfpS2pwYwJXVtawg+hc3eMUSo8dHidLpUVcIGJJ6EfFZo3d0SF
+         K0Bd0ZLxFGzdezEkM4YxWByi7w6aU6fVWBhNF2lEaGkS3EdAz8g9o6OhBohfJoCQ1DKa
+         FVRw==
+X-Forwarded-Encrypted: i=1; AL+hErF+yYKqTJreKlkKV7dSsfFbe7XZPpGPitWcEHQoMmc6jUITX5EHmwskXL+OhdiIhq2yLGDkcozwjJD+I28=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+JvpatXtpntpcFfY6J1h9CNmO+/uxxyPWwMfAUFcfIckwn69s3
+	MgyrivMOZL3CxczVC68+sZMD5Bq3gXLryoeqXX/UuLKSpiI1UHbbQgTHzzlYL+ZvowATxeq6B/z
+	1fXW/DEariA==
+X-Received: from oohx11.prod.google.com ([2002:a05:6820:c7cb:b0:70a:c89b:d13a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:3388:10b0:71a:f498:3054
+ with SMTP id 006d021491bc7-71c29a4ace7mr410477eaf.21.1796763110157; Tue, 08
+ Dec 2026 12:51:50 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:48:58 -0800
 In-Reply-To: <20261208204900.2063768-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208204900.2063768-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208204900.2063768-9-irogers@google.com>
-Subject: [PATCH v3 08/11] perf build: Batch metric JSON generation in pmu-events/Build
+Message-ID: <20261208204900.2063768-10-irogers@google.com>
+Subject: [PATCH v3 09/11] perf build: Run pmu-events tests in parallel with jevents.py
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -91,155 +91,45 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Replace the 136 per-model, per-output rules for amd_metrics.py,
-intel_metrics.py, and arm64_metrics.py in tools/perf/pmu-events/Build
-with three stamp-gated batch invocations using --output-dir:
-- $(GEN_DIR)/x86/amd-metrics.stamp (6 AMD models, 12 JSON files)
-- $(GEN_DIR)/x86/intel-metrics.stamp (42 Intel models, 84 JSON files)
-- $(GEN_DIR)/arm64/arm64-metrics.stamp (20 ARM models, 40 JSON files)
+Currently $(EMPTY_PMU_EVENTS_TEST_LOG) and $(METRIC_TEST_LOG) are
+prerequisites of $(PMU_EVENTS_C), forcing jevents.py (and subsequent C
+compilation of pmu-events.c and pmu-events-string.c) to wait for the
+test-empty-pmu-events.c generation and diff check to complete first.
 
-Scope each stamp rule's source JSON prerequisites to its own vendor
-model directories plus mapfile.csv (alongside $(JEVENTS_SRC_MANIFEST) so
-file additions/deletions still retrigger generation), and move the
-JEVENTS_*_MANIFEST variable definitions above the stamp rules so Make
-expands them on the prerequisite lines.
-
-To keep incremental builds accurate and crash-safe:
-- Remove any pre-existing stamp and touch $@.tmp before running
-  $(PYTHON), then rename $@.tmp to $@ on success (and remove $@.tmp on
-  failure) so the stamp's mtime is never newer than the generated JSON
-  outputs and interrupted runs never leave a stale stamp behind.
-- Force stamp regeneration via $(wildcard ...)/$(filter-out ...) if any
-  expected generated JSON file is missing.
-
-On a local build, all 136 generated JSON files are produced in ~0.5 s
-wall time (87 ms AMD, 121 ms ARM64, 503 ms Intel in parallel) with
-byte-for-byte identical output.
+Move $(EMPTY_PMU_EVENTS_TEST_LOG) and $(METRIC_TEST_LOG) onto
+$(OUTPUT)pmu-events/pmu-events-in.o instead so the tests run in parallel
+with jevents.py and C compilation while still gating the pmu-events
+link step.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/Build | 60 +++++++++++++++++++++++--------------
- 1 file changed, 38 insertions(+), 22 deletions(-)
+ tools/perf/pmu-events/Build | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
-index 9b47a826ca0f..227b02ff0bb4 100644
+index 227b02ff0bb4..8bcf7223ed73 100644
 --- a/tools/perf/pmu-events/Build
 +++ b/tools/perf/pmu-events/Build
-@@ -85,6 +85,10 @@ else
- SRC_JSON	:= $(SRC_COMMON_TEST) $(shell find $(SRC_DIR)/$(JEVENTS_ARCH) $(FIND_SRC_EXPR))
- endif
+@@ -233,13 +233,14 @@ $(EMPTY_PMU_EVENTS_TEST_LOG): $(EMPTY_PMU_EVENTS_C) $(TEST_EMPTY_PMU_EVENTS_C)
+ 	$(call rule_mkdir)
+ 	$(Q)$(call echo-cmd,test)diff -u $^ 2> $@ || (cat $@ && false)
  
-+JEVENTS_GEN_MANIFEST := $(OUTPUT)pmu-events/jevents-gen-files
-+JEVENTS_SRC_MANIFEST := $(OUTPUT)pmu-events/jevents-src-files
-+JEVENTS_EMPTY_SRC_MANIFEST := $(OUTPUT)pmu-events/jevents-empty-src-files
+-# Dependencies for jevents.py
++# Dependencies for jevents.py. Test logs run in parallel with jevents.py and
++# C compilation, gating pmu-events-in.o instead of pmu-events.c.
+ JEVENTS_DEPS := $(SRC_JSON) $(GEN_JSON) $(JEVENTS_SRC_MANIFEST) $(JEVENTS_GEN_MANIFEST) \
+-		$(JEVENTS_PY) $(METRIC_PY) $(EMPTY_PMU_EVENTS_TEST_LOG) $(METRIC_TEST_LOG) \
+-		$(JEVENTS_FLAGS_FILE)
++		$(JEVENTS_PY) $(METRIC_PY) $(JEVENTS_FLAGS_FILE)
+ 
+-# Finally, the rule to build pmu-events.c using jevents.py. All test
+-# and inputs are dependencies.
++$(OUTPUT)pmu-events/pmu-events-in.o: $(EMPTY_PMU_EVENTS_TEST_LOG) $(METRIC_TEST_LOG)
 +
- # Python to build the generic legacy cache events
- LEGACY_CACHE_PY	=  pmu-events/make_legacy_cache.py
- LEGACY_CACHE_JSON = $(GEN_DIR)/common/common/legacy-cache.json
-@@ -94,59 +98,74 @@ $(LEGACY_CACHE_JSON): $(LEGACY_CACHE_PY)
++# Finally, the rule to build pmu-events.c using jevents.py.
+ $(PMU_EVENTS_C): $(JEVENTS_DEPS)
  	$(call rule_mkdir)
- 	$(Q)$(call echo-cmd,gen)$(PYTHON) $(LEGACY_CACHE_PY) > $@
- 
--# Python to generate architectural metrics
-+# Python to generate architectural metrics (batched per generator so each
-+# script parses vendor-scoped event JSONs once and writes both
-+# extra-metrics.json and extra-metricgroups.json for every model).
- GEN_METRIC_DEPS := pmu-events/metric.py pmu-events/common_metrics.py
--# Functions to extract the model from an extra-metrics.json or extra-metricgroups.json path.
--model_name = $(notdir $(patsubst %/,%,$(dir $(1))))
--vendor_name = $(notdir $(patsubst %/,%,$(dir $(patsubst %/,%,$(dir $(1))))))
- JEVENTS_AWK := $(or $(AWK),awk)
- 
- ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),x86 all))
- X86_MODELS := $(shell $(JEVENTS_AWK) -F, 'NR > 1 && $$0 !~ /^$(pound)/ && NF >= 3 { print $$3 }' $(SRC_DIR)/x86/mapfile.csv | sort -u)
-+SRC_X86_JSON := $(filter $(SRC_DIR)/x86/%,$(SRC_JSON))
- 
- # Generate AMD Json
- ZENS := $(filter amdzen%,$(X86_MODELS))
-+SRC_ZEN_JSON := $(foreach x,$(ZENS),$(filter $(SRC_DIR)/x86/$(x)/%,$(SRC_X86_JSON))) $(SRC_DIR)/x86/mapfile.csv
- ZEN_METRICS := $(foreach x,$(ZENS),$(GEN_DIR)/x86/$(x)/extra-metrics.json)
- ZEN_METRICGROUPS := $(foreach x,$(ZENS),$(GEN_DIR)/x86/$(x)/extra-metricgroups.json)
- GEN_JSON += $(ZEN_METRICS) $(ZEN_METRICGROUPS)
-+ZEN_METRICS_STAMP := $(GEN_DIR)/x86/amd-metrics.stamp
-+ZEN_METRICS_MISSING := $(if $(filter-out $(wildcard $(ZEN_METRICS) $(ZEN_METRICGROUPS)),$(ZEN_METRICS) $(ZEN_METRICGROUPS)),FORCE)
- 
--$(ZEN_METRICS): pmu-events/amd_metrics.py $(GEN_METRIC_DEPS)
-+$(ZEN_METRICS_STAMP): pmu-events/amd_metrics.py $(GEN_METRIC_DEPS) $(SRC_ZEN_JSON) $(JEVENTS_SRC_MANIFEST) $(ZEN_METRICS_MISSING)
- 	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) $(SRC_DIR) > $@
-+	$(Q)$(call echo-cmd,gen)rm -f $@ && touch $@.tmp && \
-+		($(PYTHON) $< --output-dir $(GEN_DIR) \
-+		$(subst $(space),$(comma),$(strip $(ZENS))) $(SRC_DIR) && \
-+		mv -f $@.tmp $@ || { rm -f $@.tmp; false; })
- 
--$(ZEN_METRICGROUPS): pmu-events/amd_metrics.py $(GEN_METRIC_DEPS)
--	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) $(SRC_DIR) > $@
-+$(ZEN_METRICS) $(ZEN_METRICGROUPS): $(ZEN_METRICS_STAMP)
-+	@:
- 
- # Generate Intel Json
- INTELS := $(filter-out amdzen%,$(X86_MODELS))
-+SRC_INTEL_JSON := $(foreach x,$(INTELS),$(filter $(SRC_DIR)/x86/$(x)/%,$(SRC_X86_JSON))) $(SRC_DIR)/x86/mapfile.csv
- INTEL_METRICS := $(foreach x,$(INTELS),$(GEN_DIR)/x86/$(x)/extra-metrics.json)
- INTEL_METRICGROUPS := $(foreach x,$(INTELS),$(GEN_DIR)/x86/$(x)/extra-metricgroups.json)
- GEN_JSON += $(INTEL_METRICS) $(INTEL_METRICGROUPS)
-+INTEL_METRICS_STAMP := $(GEN_DIR)/x86/intel-metrics.stamp
-+INTEL_METRICS_MISSING := $(if $(filter-out $(wildcard $(INTEL_METRICS) $(INTEL_METRICGROUPS)),$(INTEL_METRICS) $(INTEL_METRICGROUPS)),FORCE)
- 
--$(INTEL_METRICS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
-+$(INTEL_METRICS_STAMP): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS) $(SRC_INTEL_JSON) $(JEVENTS_SRC_MANIFEST) $(INTEL_METRICS_MISSING)
- 	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) $(SRC_DIR) > $@
-+	$(Q)$(call echo-cmd,gen)rm -f $@ && touch $@.tmp && \
-+		($(PYTHON) $< --output-dir $(GEN_DIR) \
-+		$(subst $(space),$(comma),$(strip $(INTELS))) $(SRC_DIR) && \
-+		mv -f $@.tmp $@ || { rm -f $@.tmp; false; })
- 
--$(INTEL_METRICGROUPS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
--	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) $(SRC_DIR) > $@
-+$(INTEL_METRICS) $(INTEL_METRICGROUPS): $(INTEL_METRICS_STAMP)
-+	@:
- endif
- 
- ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),arm64 all))
- # Generate ARM Json
- ARMS := $(shell $(JEVENTS_AWK) -F, 'NR > 1 && $$0 !~ /^$(pound)/ && NF >= 3 && $$3 ~ /^arm\// { print $$3 }' $(SRC_DIR)/arm64/mapfile.csv | sort -u)
-+SRC_ARM_JSON := $(filter $(SRC_DIR)/arm64/arm/%,$(SRC_JSON)) $(SRC_DIR)/arm64/mapfile.csv
- ARM_METRICS := $(foreach x,$(ARMS),$(GEN_DIR)/arm64/$(x)/extra-metrics.json)
- ARM_METRICGROUPS := $(foreach x,$(ARMS),$(GEN_DIR)/arm64/$(x)/extra-metricgroups.json)
- GEN_JSON += $(ARM_METRICS) $(ARM_METRICGROUPS)
-+ARM_METRICS_STAMP := $(GEN_DIR)/arm64/arm64-metrics.stamp
-+ARM_METRICS_MISSING := $(if $(filter-out $(wildcard $(ARM_METRICS) $(ARM_METRICGROUPS)),$(ARM_METRICS) $(ARM_METRICGROUPS)),FORCE)
- 
--$(ARM_METRICS): pmu-events/arm64_metrics.py $(GEN_METRIC_DEPS)
-+$(ARM_METRICS_STAMP): pmu-events/arm64_metrics.py $(GEN_METRIC_DEPS) $(SRC_ARM_JSON) $(JEVENTS_SRC_MANIFEST) $(ARM_METRICS_MISSING)
- 	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call vendor_name,$@) $(call model_name,$@) $(SRC_DIR) > $@
-+	$(Q)$(call echo-cmd,gen)rm -f $@ && touch $@.tmp && \
-+		($(PYTHON) $< --output-dir $(GEN_DIR) arm \
-+		$(subst $(space),$(comma),$(strip $(notdir $(ARMS)))) $(SRC_DIR) && \
-+		mv -f $@.tmp $@ || { rm -f $@.tmp; false; })
- 
--$(ARM_METRICGROUPS): pmu-events/arm64_metrics.py $(GEN_METRIC_DEPS)
--	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call vendor_name,$@) $(call model_name,$@) $(SRC_DIR) > $@
-+$(ARM_METRICS) $(ARM_METRICGROUPS): $(ARM_METRICS_STAMP)
-+	@:
- endif
- 
- # Track input file lists via write-if-changed manifests using GNU Make's
-@@ -164,9 +183,6 @@ $(PMU_EVENTS_OUT_DIR):
- 	$(Q)mkdir -p $@
- 
- GEN_JSON_REL := $(patsubst $(GEN_DIR)/%,%,$(sort $(GEN_JSON)))
--JEVENTS_GEN_MANIFEST := $(OUTPUT)pmu-events/jevents-gen-files
--JEVENTS_SRC_MANIFEST := $(OUTPUT)pmu-events/jevents-src-files
--JEVENTS_EMPTY_SRC_MANIFEST := $(OUTPUT)pmu-events/jevents-empty-src-files
- 
- _jevents_dry_run = $(or $(findstring n,$(firstword -$(MAKEFLAGS))),\
- 			$(findstring q,$(firstword -$(MAKEFLAGS))),\
+ 	$(Q)$(call echo-cmd,gen)$(PYTHON) $(JEVENTS_PY) --compress=$(JEVENTS_COMPRESS_ARG) \
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
