@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743301;
-	b=vGZyXq4adjWlUiHIoLTA8e8+slHoJHTnB+RX4VQ1e2OscsA4sky1/un9wmQ0tWx07RVC
-	 BKy5ageIIfhXQwvLrrQtFeqhkMdfuOUfKonSKALQUId6ZkiaImWY2nUmyMoqdN2aVHnJC
-	 95Ef2C6k7MwSkNPNtvhgomEg8Q4o5qFDgH6htAVvTfCwD/83Ba8bUrFXVRnOXOdXOUovm
-	 ahgYE1Dfbnri13Ha/l96S+LHUc/LCTLxhI1pTCVaHSlCDjyHfKq2ZWJMBcUxnLl8f+4Bt
-	 3hR4qsjy9FhgfWY4OsUmyHOEe6XMu2lURAKqSzsPcvlp8xCHggYAO/phyANid6Qp7AQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743301;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796743303;
+	b=FC8VYC30XsilAkFZE3ilp9IL69a1uMehLsuMjjMdhDymaE2K1x9cd/CpNS4nXeou93BR
+	 hGHPT1MFD3q690rVz0W5H/wa455mTsXTscwZP8qcQHSAjK6sAjZ2u872Hx1EAlbeD83uQ
+	 u1sN4rhJuP9B1p2pKr9yOlgEhSOz8WWQwrEI86XNGPlzK7ToCNjEIj0PGN6BkgRpHAsOL
+	 b0kLjFQ0jplnrI2YxeUnXM8GzZSN5LzeIkh3wZiBVZMeRDrg37SYa4TduHWj8cr4Q29ay
+	 TYxSbxpzBOf5UUNw+piOxnhpd12j/2k24U+xEygpkWXG8zNj95Fotr3ZUHIGi+RrxrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743303;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6tsJuE+iMmSgFwZNjj10TDPXWO7Iq9JW/E6jRdbaSbk=;
-	b=3QqbcMSjC9GjTpioqMlA2T5Q6DGmimQrB9rqtEuMAJzq1DZRQtas4d2DcGqKQEW0xQ4s
-	 ddbwKIDPNj4FAw7WlTxInR2T2hsyqXxhkdHhAA6HUXhtrxZm2CHs7bY7sWCPA0XbCJSET
-	 558Y0mUa4Lm5pi7KvNuFjrzZyeQAcRYBJXuk372yxEduLTOOJ8WjKy+X2IxGRLzhw7LPK
-	 /yilUzcmOzZptZ3Yhxnqx5woYK0XRGIKEmTD8mxaEIz7R6Ut95W1JdjZ6CA+gKe8ZM7f2
-	 1qFzvMQDyZrRvbZtB6MNZfUItJihpmy/ZUFp3Z/9azNplPUk7viZaFhoXKEdC5KxDIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=OqzPxk4+73Gi7gc0P9rhnLcbdEwEpUUcHwnIwCT1Gg0=;
+	b=qB1rBPxHCJsYWdK5d/WDdrWgBEQ1DUomYDly9XrQiDBFsKtIvNWfO9G6Gpqe4wdrvvM3
+	 cP2RC/qIq+K5GtjOw8y2Dbo0y9/qa2o1+VGfpt2FvQEO74i2kMDk911Kt8N63sveV+e9j
+	 CeAKUCnt/QmYjevftUs3QcvJaep8uDBZvoYh+fwgY+IFee2U7Ilm2XbYF5QAavMDFb+BH
+	 3GKmF08Ej+gobd5zPDO2DwmRF1z8GcnFuuOWN1bwuNHHcEO3E7Q9jo1UAYIh0g4TFdD2B
+	 DAU463ouwPkFsX1RaVM/mlDCGz4tX9cHzfNA1FFyGtRTlYBZbS8cvLbRCpOkBotSHrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QwFOHteu;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCTTGBiu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 184D1606A68E
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 184D1606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80115606A68C
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80115606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QwFOHteu
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc751eddf25so2629287a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:21:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCTTGBiu
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71c180e6d00so831712eaf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:21:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796743301; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cI8KO4XA+h6Tg8dSJpKWdw8KY9M8I+d3rKyCMfzUq3p4J/WyT3kyvKKLOhPfWp97AQ
+         mP2I98TVOz0j4Ewfkj7f9GgirTaHYjiNU+jaB8I4tvYNkgsBqCdUi2cWrZSO2gisN+dq
+         x9SBmgnP5Gs57fFdWsEIEqdc5wtgUMZjHYcDpVmLIZKccLo/CegLobwWa6IIrG1gjETU
+         +47fgaAIhfMBFAcA9unxiqU5kPc7A93++tuLT0cKqylH/9AyQ/3UL7+NKnrCYMgH34xb
+         EjgQZJ2ipqct6i8NDvYNChUQUqNFpdforc1xlqM0gTqs2fqysdaV8oOKZOeDF7FcnrEU
+         fhGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=OqzPxk4+73Gi7gc0P9rhnLcbdEwEpUUcHwnIwCT1Gg0=;
+        fh=jJgGxsC474GW4XnLLzzQkePlMtQLuPaybav/JFs97aY=;
+        b=mp5rqETddpIfJV62ax+ww4lvMG5T8cRGicPNlG6AzxsjcnYg6vZv/RXEeYTiyNQvKu
+         lDB9E7H1HuifdLWBYAy85L/xkSG5jWH6iEpTa+XQCtUuDsDHBCPp512FBklZBJm1hai2
+         cBZki4MtK/KVOZ+tD2Tk4Hd5lm8iyB1jO8Qxpwlz/hywH0Fanh991i0kjV6X4ezoqoAA
+         spPSNlXxJ/VZcvwFdGBvSoSc6fau34C5FWhYMSLVRGShwbRC2HyZZ8nUdK89GkSUTaCL
+         QFgy7Q030ci0NuYKJLD53J+FXQdaYWQzanEWcSglsLPK0PUEpx+h90tDSmWuQAyGTeQv
+         qlXQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743300; x=1797348100; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6tsJuE+iMmSgFwZNjj10TDPXWO7Iq9JW/E6jRdbaSbk=;
-        b=QwFOHteuxwv2oyC290UAYVL6QCDBlXnpni5nEkFG0WNqSpQ6NBZ7Fdijt9xmgZ2SZA
-         GjHatWACUvS3fDr7n1txh/Zaf4F4OxWaF8Qo+URMYp9tBvyi4/Q1KVZoCEwTfqVcWWAM
-         o5yryaoIB8v3ifoVQaZ3sD71jJEm3yXLVGgeVeHIOzzO9CuEdmOAqCA1c3SKYyoq0eGy
-         ayVEhOvYGhhDHYQ0HvHCVgsDsN/d8WdcX8a9eLwTWQcoeCq60L5FCJRH0KelNhE+ixRi
-         WhUjBZ73DamgfcKyMsbmHNbRLv7C/wNhKgKUrYa0Hfq/A+OPaUrjbPdnSv20fYeQdGpI
-         YZqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743300; x=1797348100;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=gmail.com; s=20260707; t=1796743301; x=1797348101; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6tsJuE+iMmSgFwZNjj10TDPXWO7Iq9JW/E6jRdbaSbk=;
-        b=asjY6coYyJkK0xAuI4kCGAABVTOfnKXVDt7lv/QDPcReJKBfFvmizxv4PDd/Ir/CfF
-         Ukj24VsqliC1s2C3dBQ/CZgBV+oJksbuLlIZhPJh+5Dbc8yMV9/ayIY9e9KPzxx4ZUHC
-         XUOL+jGLAminc/4xtdLJEvC1h6btkSkn6EfZBlbpBAufigsFACqEAaOrFLPI5lNsxOgK
-         yCUCVYEAuOMQIE61RZZKqszJlPmU+K2Cad4B+Oo5mVDDu3e213+6t5gJ4YkdASYM8XbK
-         4nkshEgysNcsrmiPTbn3RQGRYZwxNFELnfQ6X7yWVsrF+DJ2DwNauIdUsZsh/xRQRSJu
-         DulQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoy3HixEI7SwC9C0OrxlBZu5R7rDCasDxw2C9girpYkh/ruYlhrguDbYO5JIoHxn6Z12lU+uL00FwoA68=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEptc2rXxwFuW3UMcJHls8mBnZWT7IxDs/jfemive8+Wx8yWtl9
-	uMDbEjuOS+9tm4dzGWMvaNaNPOFE69h6bOqzi8gzDcTM3+qeAjx4TBx+AI5mqQ==
-X-Gm-Gg: AZFdTZccmPwD/Ae3jbFu6PmB7VtrnO5f1v7HIQJUMfO/RliUVCveNnu8NV5Dt1HCfyS
-	uKiakgE53cCATELaN1mIF8gP9T6x3DxOcBDwMIbd+Po+Ml2kqIDY2u2wwdBnF0f2xN0KUYLSglp
-	74FgxK6HwWixsX5s7z1ZYaGl/EYCVSsXP+a4PdSVDwofOny+nbAzMFYee59wwfSdjvcxVDP80mi
-	tiRrlWMK5WEXrHr9pWBEDmga7/OwhcbO/goFflu3iTQjoVKajscfdIBsV6CXAeJGSjZ2xTaxhFC
-	b4RSZTEOZKVw6hKvDBB6lLdct4L2whVzf9ZZuYattvOiaD5ynfbggQRkrPRhsxNTptAoJ9a9UOk
-	LY3RisVhkitOGDO1hYsKbM7crUf+NpjUdfz5WpdifufG22PTWCd5c3lmSSWuPRCu6kgL8VL932U
-	5h104dfErZcGYriGp0zG6jw/72eaaxDETEknrWkb3BB+Pkvj0v3h1UtFW44BGCLJKLUXocFc7Hr
-	aN0xcxxGFP4SKmFRIrcXepVcyQRbbUd9ssxoBO5ZvxteMOABOZAonRpnr1tELdDI3kq0suJsizv
-	x68wp/aJ/k+GsUE2m5zZuFIx34NV+rXH
-X-Received: by 2002:a17:90b:288c:b0:3b7:e592:9817 with SMTP id 98e67ed59e1d1-3b7e5929832mr8109260a91.34.1796743300250;
-        Tue, 08 Dec 2026 07:21:40 -0800 (PST)
-Received: from cryptic.lan ([2001:569:7077:be00:9ec1:8c50:6c3c:d1d2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f821229sm2396735a91.2.2026.12.08.07.21.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:21:39 -0800 (PST)
-From: Allen Pais <allen.lkml@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Allen Pais <allen.lkml@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Frank Li <Frank.Li@kernel.org>
-Subject: [PATCH v5 06/30] dmaengine: ep93xx: hook callbacks via dmaengine BH
-Date: Tue,  8 Dec 2026 07:19:23 -0800
-Message-ID: <7114c56bee73b2068affd9443bcd7ea04f3cf74b.1796741956.git.allen.lkml@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796741955.git.allen.lkml@gmail.com>
-References: <cover.1796741955.git.allen.lkml@gmail.com>
+        bh=OqzPxk4+73Gi7gc0P9rhnLcbdEwEpUUcHwnIwCT1Gg0=;
+        b=uCTTGBiuej7P6hnBaN3cB/GSxBfgA3EUQbkBZ3I4ZAaSUJ5HrEyVlTyfT8ioJDBq/2
+         OzuUB2yVFhJ5Mx4TTaVnvdz/nydBsIgboYydlsF/x4EUXIurXxCdxRnE3ZyZjcYW0s4m
+         23ngKZTlBFG8E4ZmVu8E6GINXR2czbb74AmkDkC36sywc5MdT5CSrFDX4OQJkI2R+c0P
+         YIgyvqp4tWeFbaSrGyHASPr7Q5FixaRJM8IcbRXrHRZNXbkMmp7xuxY+J8oMMz0X6mdd
+         a6WjCoEpARWPfchUxGI0DZ1QFtLX2sObEEM9v8lEMKmjyluG0CeiFTsjNAhM6vgjEayW
+         tqMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796743301; x=1797348101;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OqzPxk4+73Gi7gc0P9rhnLcbdEwEpUUcHwnIwCT1Gg0=;
+        b=v4wLGlrDy82kDvHlXm2Yl8G/KfrYexYNBa4eLAZY+Fd41gc761IzYnzKf0kHSEkbI4
+         d9p1/gmtWoarNkA1phWMmD+/lrCx4IhX2+BKmBcpTZ4Ak/Px8Cp9ArR/xRtxecj3xmOW
+         tQ7d0X2EAjPtJctCzmCrgDzfeoCGqYAvOdRsYF1Da7B2Zz9S3S01IH7r/cq4AfX9TtoR
+         GeQlac6M7dvSzQkyOiKbBpUwaBm+J59U7FEQiAYANcV7qU2qI7+gjmgWoTLa1Z1XH2RC
+         pJOAZRv3ibNybaBToRmGzSQ4abZc609ZNWKuoWbbE7WYcqNh3HGtU/dlKJPz8dLm6fyv
+         YXYQ==
+X-Forwarded-Encrypted: i=1; AL+hErExoSgcZ9VDlJJJMup8hysZ2KuUca1UXbzHmY7BOOTane56FRuuciPkQE3vVYfWUMqc0UCcwWScSj0E3Aw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Yz8PVD5+jMTSylJP01fy8G8tYYrjNUYN/p2Pm2x3D3QAAu62N
+	cGdlNKAsrXEI0Hf82l+ZyAKWnYuQ7BaG/0/D8VSKBdsr2z0yhyhsGDG5O/ZVMsTsULbT4QuxUCi
+	v9TX44mC+ue5NgdrbncdCbirST14wlXk=
+X-Gm-Gg: AZFdTZceJcQDvfY0a0c0TT3qdIvpVz3FnggRBm5FGiHIA0OZt2BYcbTs3QYSagT5Qya
+	CV2ehn03wQs2m2B8N4pmRVfo4WdKkcxyAhgg33P6ycL/T5WOEjPrB00Yds0oMfjBWrzGEollGyC
+	nffhK01xUOo1YMPbIb5BxLVxHgNdXI/TaU7VxSLZhuZB7kHkCXay2dOWic4XLsTVlp/oDCGfudJ
+	i9aYqDFRR+UdM2cbTIpK9BUza3Lvz7A5/46uzj3SD29dCV93lPQ5NrfKxqILL9LsRPuBuzLrn1J
+	G/QyRhdqIFjXVEggYoeYPs1tFw/Z3G9/2lZMA9x76Bqnls45c7NOS3CvCSqD1BYbA9DQcsPKgzy
+	u/WDmZFMEFo9baViPwwjitaE=
+X-Received: by 2002:a05:6820:f029:b0:71a:e7ba:8aef with SMTP id
+ 006d021491bc7-71bf1ad5ce7mr11293046eaf.13.1796743301350; Tue, 08 Dec 2026
+ 07:21:41 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 8 Dec 2026 07:21:40 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,74 +103,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Yuhan Ren <kh05ifr4nd98@gmail.com>
+Date: Tue, 8 Dec 2026 07:21:40 -0800
+X-Gm-Features: Aa3M54ryCldI5Q6HYsg8gYN5RE8WZmWc9hYoVjHslJWwlF-03BrU4CzhVP3D1ZA
+Message-ID: <CAOFUVe6kJ4GSFeFEm2La04av2KO49UX0Gw0nrpqH_0WgNFBBVQ@mail.gmail.com>
+Subject: [PATCH v2] x86/sev: Fix string I/O count and retry in vc_handle_ioio()
+To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org
+Cc: Tom Lendacky <thomas.lendacky@amd.com>, Joerg Roedel <joro@8bytes.org>, 
+	Ashish Kalra <ashish.kalra@amd.com>, "H. Peter Anvin" <hpa@zytor.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Replace the per-channel tasklet with the shared dmaengine BH helper.
-The handler continues to run in softirq context while dmaengine owns
-the common scheduling and teardown mechanism.
+vc_handle_ioio() has two bugs when emulating string I/O ((REP) INS/OUTS)
+instructions.
 
-Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+For non-REP string I/O, op_count is set to 1 and regs->cx is left
+unchanged, yet vc_handle_ioio() still evaluates:
+
+  ret = regs->cx ? ES_RETRY : ES_OK;
+
+Because non-REP INS/OUTS ignores rCX, any non-zero regs->cx causes
+vc_handle_ioio() to return ES_RETRY instead of ES_OK. rIP stays on the
+instruction while rDI/rSI advances on every #VC exception, repeating the
+I/O past the single operand until it faults.
+
+For REP-prefixed string I/O, op_count is declared as unsigned int,
+truncating 64-bit regs->cx to 32 bits before clamping against
+ghcb_count. When regs->cx is a non-zero multiple of 2^32, op_count and
+exit_info_2 become 0, regs->cx is not decremented, and vc_handle_ioio()
+loops in ES_RETRY indefinitely without making forward progress.
+
+Set ret to ES_RETRY only inside the IOIO_REP branch when regs->cx
+remains non-zero after decrementing (ret is already ES_OK at this
+point), and widen op_count and ghcb_count to u64 so 64-bit repeat counts
+are not truncated before clamping.
+
+Fixes: 25189d08e516 ("x86/sev-es: Add support for handling IOIO exceptions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuhan Ren <kh05ifr4nd98@gmail.com>
 ---
- drivers/dma/ep93xx_dma.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Changes in v2:
+- Only assign ret = ES_RETRY when regs->cx is non-zero, as ret is already
+  ES_OK (Tom Lendacky).
+- Widen both op_count and ghcb_count to u64 to keep min() type-matched
+  without min_t() and maintain reverse Christmas tree declaration order.
 
-diff --git a/drivers/dma/ep93xx_dma.c b/drivers/dma/ep93xx_dma.c
-index cbfe74fc8d71e..89439a58cf104 100644
---- a/drivers/dma/ep93xx_dma.c
-+++ b/drivers/dma/ep93xx_dma.c
-@@ -167,7 +167,6 @@ struct ep93xx_dma_chan_cfg {
-  * @dma_cfg: channel number, direction
-  * @irq: interrupt number of the channel
-  * @clk: clock used by this channel
-- * @tasklet: channel specific tasklet used for callbacks
-  * @lock: lock protecting the fields following
-  * @flags: flags for the channel
-  * @buffer: which buffer to use next (0/1)
-@@ -196,7 +195,6 @@ struct ep93xx_dma_chan {
- 	struct ep93xx_dma_chan_cfg	dma_cfg;
- 	int				irq;
- 	struct clk			*clk;
--	struct tasklet_struct		tasklet;
- 	/* protects the fields following */
- 	spinlock_t			lock;
- 	unsigned long			flags;
-@@ -796,9 +794,9 @@ static void ep93xx_dma_advance_work(struct ep93xx_dma_chan *edmac)
- 	spin_unlock_irqrestore(&edmac->lock, flags);
- }
- 
--static void ep93xx_dma_tasklet(struct tasklet_struct *t)
-+static void ep93xx_dma_tasklet(struct dma_chan *chan)
- {
--	struct ep93xx_dma_chan *edmac = from_tasklet(edmac, t, tasklet);
-+	struct ep93xx_dma_chan *edmac = to_ep93xx_dma_chan(chan);
- 	struct ep93xx_dma_desc *desc, *d;
- 	struct dmaengine_desc_callback cb;
- 	LIST_HEAD(list);
-@@ -853,12 +851,12 @@ static irqreturn_t ep93xx_dma_interrupt(int irq, void *dev_id)
- 	switch (edmac->edma->hw_interrupt(edmac)) {
- 	case INTERRUPT_DONE:
- 		desc->complete = true;
--		tasklet_schedule(&edmac->tasklet);
-+		dmaengine_schedule_bh(&edmac->chan);
- 		break;
- 
- 	case INTERRUPT_NEXT_BUFFER:
- 		if (test_bit(EP93XX_DMA_IS_CYCLIC, &edmac->flags))
--			tasklet_schedule(&edmac->tasklet);
-+			dmaengine_schedule_bh(&edmac->chan);
- 		break;
- 
- 	default:
-@@ -1415,7 +1413,7 @@ static struct ep93xx_dma_engine *ep93xx_dma_of_probe(struct platform_device *pde
- 		INIT_LIST_HEAD(&edmac->active);
- 		INIT_LIST_HEAD(&edmac->queue);
- 		INIT_LIST_HEAD(&edmac->free_list);
--		tasklet_setup(&edmac->tasklet, ep93xx_dma_tasklet);
-+		dmaengine_init_bh(&edmac->chan, ep93xx_dma_tasklet);
- 
- 		list_add_tail(&edmac->chan.device_node,
- 			      &dma_dev->channels);
+Verified against mainline commit 36727e33dc6a ("myri10ge: fix arm64 build
+error"); compiled arch/x86/coco/sev/vc-handle.o with W=1.
+
+The non-REP insb overrun was reproduced live on a bare-metal AMD EPYC
+9474F SEV-SNP guest (6.8 kernel, where vc_handle_ioio() is identical): a
+CAP_SYS_RAWIO userspace test executing a single non-REP insb (0x6c) at
+guard - 8 with RCX = 1 advanced RDI by 8 bytes and faulted on the
+PROT_NONE guard page with SIGSEGV while RCX remained 1 (standalone C
+reproducer available on request). The 64-bit REP truncation livelock was
+verified by code inspection.
+
+Found during AI-assisted code review; root cause, bare-metal
+reproduction, and fix were manually verified.
+
+ arch/x86/coco/sev/vc-shared.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/arch/x86/coco/sev/vc-shared.c b/arch/x86/coco/sev/vc-shared.c
+index 58b2f985d..bf9120029 100644
+--- a/arch/x86/coco/sev/vc-shared.c
++++ b/arch/x86/coco/sev/vc-shared.c
+@@ -320,10 +320,9 @@ static enum es_result vc_handle_ioio(struct ghcb
+*ghcb, struct es_em_ctxt *ctxt)
+ 		/* (REP) INS/OUTS */
+
+ 		bool df = ((regs->flags & X86_EFLAGS_DF) == X86_EFLAGS_DF);
++		u64 sw_scratch, ghcb_count, op_count;
+ 		unsigned int io_bytes, exit_bytes;
+-		unsigned int ghcb_count, op_count;
+ 		unsigned long es_base;
+-		u64 sw_scratch;
+
+ 		/*
+ 		 * For the string variants with rep prefix the amount of in/out
+@@ -382,10 +381,11 @@ static enum es_result vc_handle_ioio(struct ghcb
+*ghcb, struct es_em_ctxt *ctxt)
+ 				regs->si += exit_bytes;
+ 		}
+
+-		if (exit_info_1 & IOIO_REP)
++		if (exit_info_1 & IOIO_REP) {
+ 			regs->cx -= exit_info_2;
+-
+-		ret = regs->cx ? ES_RETRY : ES_OK;
++			if (regs->cx)
++				ret = ES_RETRY;
++		}
+
+ 	} else {
+
 -- 
-2.43.0
-
+2.56.1
