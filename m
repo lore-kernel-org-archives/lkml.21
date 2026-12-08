@@ -1,68 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716054;
-	b=PhchW5MpAMl5s1U4+meh0EQ1jXr8h48ZWCBazLfXMynZSG07CUVH/9pxer9ic4oB6jt9
-	 BTQjSqC08m2MTf7w5rmA3oC+T75F3kk8THt3objzF/rRdRV5b7mmgwaBK7PFEYzBEcbGh
-	 m13LO2BUF9p++kW/t1R5Lw3N49Nl/yDVdkEwEChSYLNIjs9WvzbgEDJYuDh/rHeiwV5NU
-	 icYGzYx4Zk/9+2oiMuzKhfTFAqUgZl22G95yPQpAN7ZsLzLPWhCqX62gWD+IAMAb9Jgtc
-	 qQjgn9kZp070syYvGFADG3EWhDKY6nedZumbeSeuwje3tBqXCfHm8kKfayk+GAAI1lg==
+	t=1796716197;
+	b=AJVTJ+0t1ApF1Ku2FuJdHQLoyuLegxCgzK4nLGa4r38RjANm7OkvxRLQyqE040Ai8YsO
+	 7a6U4/gBTFS0I2nwgKb93gQFQ48o/75pvi1OUc5o0yo820/kx/ONH6I0PKQQ2vIYg7y1F
+	 kbUYtM0GCvTkR7VOs+0pmdiVkzsvMM5M9M9z4rL0wAzgdZsHI0mdD1oFs0ioMSnAOM+UF
+	 HcEq4AJfCGzAd5w8mLbX6kU6x5YirKMjMFFldiuN9vuAUAOIgWghYLPOEcb9/JYb7d8S0
+	 J9y6r0wEPHCp4DK8K9L6y32Iv4Qksf/Qv2sHCi4zw4l+K4VZiEghnCPMrEkcbYUoVmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716054;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=C8KDkxrian1LNB7UbkW+4ZJ0qkJh+D4fIN8y9LYTdzc=;
-	b=z5VXJ9yhnfVVupftxOR/mdgB4pcXCGXaateHhyoyltByJZ410qiVzySsuhusNxQgxjGe
-	 prSKl0ivHFqlqQPnR3itvazdYsy2irj762c/5dKV4gp6h9MPp5M3pQyOzel41528p7K8K
-	 n2XtXkDRAiXj7V4lGM+XIX7unq1YktfCwRDFKLhq05aBvOaxntaPnG78dP9OzOodO1BKE
-	 HB86rSTeCkpMSrWmGf5A4jEwY6mvVrj9ZZZZw7yjT5l/cUEx03JCouf/rOgDZtJBo4TYi
-	 iX4/Ty4NC4P7G1lJozJsy7ns54IsyO8/TZBtveq81YtiOmbQlKHI1iDgpehm6HPeBiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716197;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Lv7uSCVSSP/mNn7OTMFC+iuAjXxwG4tqwqNkIAedPcA=;
+	b=dCxw9eCNNyzlykaWqB49OSo+b2ZEUH/j1cU+foudHy+hQG/j/1mUe2wt5s1QMjmfFP8N
+	 d7nmVuhkT8kiQm1hrJGqKeLvqrDDLOUumd1NoYeJZBtfzyr7UMNHbAadlWv2eqf7dih/k
+	 17hH7UaZapbQK9/d28NwjuvCnzsM1Axv7r/dI5A/XNr6a4ctBip1kh5QKlL4RNodyktqn
+	 lO3ayMt5tDOzymB+7FM8mtUVUVNl4hBT3GAACXk7xGKOqPSxNzDZ70/cD0aq3XZ6tdPa8
+	 CfdLXURJwgbm6HvCXBxIp4m8II6sGcPRhhzkp6ely2cFvgZ2aU8Qr/8eY+mOE2Co9bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MeLiBu4d;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ebLbe9eq;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NhEZXr+X;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B36606A682;
-	Tue,  8 Dec 2026 07:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B36606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC51606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:49:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC51606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MeLiBu4d
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ebLbe9eq;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NhEZXr+X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796716195;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=Lv7uSCVSSP/mNn7OTMFC+iuAjXxwG4tqwqNkIAedPcA=;
+	b=ebLbe9eqZBBpC8r3mBCAyGqRYQzoH1Fb0m24SzLemvLbtJAiAt+P22MjWmwiLaJkF1ZM0i
+	rVOIx14o4xn0mRSJxPIzeKViChJC28usqmDcaOwSEtGl2zZGXhdOlxkPsk6uZ07jM8iQHh
+	m9DCoNjvCeKd1Oz40F0t0LW9TczCJBg=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-80-74hE3YpmPUCQXCu9oZ_H2Q-1; Tue, 8 Dec 2026 07:49:53 +0000
+X-MC-Unique: 74hE3YpmPUCQXCu9oZ_H2Q-1
+X-Mimecast-MFC-AGG-ID: 74hE3YpmPUCQXCu9oZ_H2Q_1796716192
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4aae099f5baso2388839f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:49:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796716052; x=1828252052;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=C8KDkxrian1LNB7UbkW+4ZJ0qkJh+D4fIN8y9LYTdzc=;
-  b=MeLiBu4dVa/4AsWXFNiubrgKvTB2AmfpnYr7goj8qBSEuJTSSGZFMuXD
-   B5O0KDh3HOlxbeXdrkmqUEP00xIxmPROyZTseCNv4spev92lffaEBk+Yk
-   bko7R95jx69VkN5qpw2b8Diepj8RtwIX4ElwXHBpctURi+xqpq0C73dYi
-   jnAfKyf+RoG63VvehlHSl/g6i5wjQRyS3WWTrnADgYwm5BOGhTUQX2aJb
-   hzvBDUlN/ibs6haqtTC1djqRlADwsmgq6NYQG93AWWqBBWN12EyN+Ulzl
-   WKVoE/yOql8mO49s9pOzLloau882It0wrBkeEd74upwRw9gKqIjGJJPe6
-   w==;
-X-CSE-ConnectionGUID: bVEWIbN4QLGBwzQsx1wFNA==
-X-CSE-MsgGUID: LN3O1kVsSfWYUnRNBtDg6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5658967"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5658967"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:31 -0800
-X-CSE-ConnectionGUID: kWfEoQg9SX2dhNER+Mtmpw==
-X-CSE-MsgGUID: wdL+xNgBR56MSvcXpg8M2A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15206678"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:29 -0800
-Message-ID: <279526ed-8aae-4840-b653-eab82926af4b@linux.intel.com>
-Date: Tue, 8 Dec 2026 15:47:26 +0800
+        d=redhat.com; s=google; t=1796716192; x=1797320992; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lv7uSCVSSP/mNn7OTMFC+iuAjXxwG4tqwqNkIAedPcA=;
+        b=NhEZXr+XEGSKTSU58PoAcIzrwk2q9t+XFUIjdLmtX+ucPYtmfT5l9+crxooXx6QRSN
+         wUto03oxC4yevfV3tvMMrLriL+N8ctYuruokFmnTrl4IDHcoQx8MZPU0gI7HNfydxG4f
+         UzbE0bRIo/U3Lk4sZo1SiyPtEmPiViKrr6I8Dy2kgVcq2TkwiRbiou6+uUL4ohbEerpi
+         sQU3goOm6Rb7RIv/bLwWwM0lJthbNiuAOjyLn6O6AutBrH3hZJ2FB8jgiNUY4MtcZdgm
+         ptmprAsYFsPXGrCd/JgTlO6vI/tSSTDwKi7ZRde6xkdwHGjRGlXUc+ign2HmsgtbWlaO
+         uFjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796716192; x=1797320992;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lv7uSCVSSP/mNn7OTMFC+iuAjXxwG4tqwqNkIAedPcA=;
+        b=UktV3sxvSx99OMhKKOSnHTeoEVeUQ6ZM6OgpRT105ovE3BBZ8PkOf9WbfyRk4XWCHe
+         SEsagRVvs9Q99UO1IRYzZzNn8viuRUbj+Rnk85+0eQ8xuCukldJHiWFjZj6V6m3V2PZx
+         xvSqLdCEhUnER8P7cq4DXhjNSzaKAyyNOlVl9YozUyoaCSEXRv9TjhBx3OWxR73NAf+X
+         yHkA+eM23Xb8mrgRyseRhyeNLFhn6ysshcAYatxRC0sz8hOyR/KuavHGDkjvjIDxxfGr
+         FnRrDzKXPCBdD4BH2LEuMWd0zeklbaC1pjU+53pnfX5cCCnBYODKRAPBkZsgz3TwqeD4
+         IMgA==
+X-Gm-Message-State: AB4q+uEnm4Z4Wmn3M9zNi6hAsQogdb6KIEXbcQ528aFvkMjluY4at/hQ
+	7Ta7xDLXRY6x82L+3J4i5LCaotX3gs7KUPD4t/WtiSHSTn6v/Go11MOR5DUBOR8GLN5q0f+mrj4
+	BKnasCGYjRA7/Yhdg8pZ6Nwy4cSU70y7BPJqy4+HuQZK0VO9pXPmPK8EgMmq8WsjvLQ==
+X-Gm-Gg: AZFdTZexqBemeZHrCxwqXN65+7KU83NYLDtyft7+RT7T2DBBFZLKLaPGI2vHrJj2Tj1
+	Lj24mEFsoUxgTaZJVvYNYXOWsdNVJT1WLWRxW50ys6L6abVY1mnlvKKczN+GlfgBipsfYz8jdW7
+	RvjMn4wXEpf6xuNNcg9iCUqArO6PW+bzNHr+tRBkmpQTKrbm2SFtGwYbqiAMZ87LY+W9m/DLouh
+	bvtDfuT6E5Lfq8cuidcodY4bqfsXbcEssoNMyQLUW5cCBwFL1ZrbfVNLdIoGTMABYTfb5XajSFq
+	Rgx5UbXldFeUumQLa1LYPnYgNI8E3lwKpkULLk3PX787480Uf3O/Qpsp/KpxH3rnFWuZQy17ISt
+	Ew3PPnUNgTbBrjm9nSXoeU3zl3mtPnsle1QeB8uU0yNGP
+X-Received: by 2002:a05:6000:2308:b0:4dd:4e9b:95fb with SMTP id ffacd0b85a97d-4dd4e9b973dmr4212213f8f.53.1796716192455;
+        Mon, 07 Dec 2026 23:49:52 -0800 (PST)
+X-Received: by 2002:a05:6000:2308:b0:4dd:4e9b:95fb with SMTP id ffacd0b85a97d-4dd4e9b973dmr4212186f8f.53.1796716192024;
+        Mon, 07 Dec 2026 23:49:52 -0800 (PST)
+Received: from [192.168.0.9] ([47.64.115.217])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f3635csm29374087f8f.26.2026.12.07.23.49.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 23:49:51 -0800 (PST)
+Message-ID: <c8e2e8ff-a6dd-4108-a2fd-6385f93bbb9e@redhat.com>
+Date: Tue, 8 Dec 2026 08:49:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,232 +111,243 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/12] perf/x86/intel/uncore: Replace CTL_OFFS8 box flag
- with type flag
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-4-zide.chen@intel.com>
+Subject: Re: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not
+ only hibernation
+To: "Kim, Dongwon" <dongwon.kim@intel.com>, David Airlie
+ <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ Gurchetan Singh <gurchetansingh@chromium.org>, Chia-I Wu
+ <olvaffe@gmail.com>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
+ Jiqian Chen <Jiqian.Chen@amd.com>
+References: <20261207111654.524381-1-thuth@redhat.com>
+ <SJ0PR11MB671733A05DCF2CF9728FC875FA572@SJ0PR11MB6717.namprd11.prod.outlook.com>
 Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261205032253.258646-4-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
+From: Thomas Huth <thuth@redhat.com>
+Autocrypt: addr=thuth@redhat.com; keydata=
+ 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
+In-Reply-To: <SJ0PR11MB671733A05DCF2CF9728FC875FA572@SJ0PR11MB6717.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Am 07.12.26 um 19:27 schrieb Kim, Dongwon:
+> Hi,
+> 
+>> Subject: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not only
+>> hibernation
+>>
+>> This patch fixes a problem that occurs when doing a S3 suspend of a VM that
+>> has a virtio-gpu device:
+>>
+>> The virtio-gpu device does not advertise PCI_PM_CTRL_NO_SOFT_RESET,
+>> virtio_pci_suspend() handles suspend-to-RAM through the same
+>> virtio_pci_freeze()/virtio_pci_restore() path as hibernation. That path calls
+>> virtgpu_freeze(), which resets the device, and
+>> virtio_device_restore() resets it again on resume. Such a reset destroys all
+>> resources on the host side.
+>>
+>> However, the objects on obj_restore_list are only unreferenced and recreated
+>> when vgdev->hibernated is set, and that flag is only set from the
+>> PM_HIBERNATION_PREPARE notifier. After an S3 cycle the guest keeps using
+>> resource IDs the host no longer knows about, and the first use after resume
+>> fails with VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID for SET_SCANOUT,
+>> RESOURCE_FLUSH and TRANSFER_TO_HOST_2D:
+>>
+>>   [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203
+>> (command 0x103)  [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]]
+>> *ERROR* response 0x1203 (command 0x104)
+>> [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203
+>> (command 0x105)
+>>
+>> Whether the objects have to be recreated depends on whether the device is
+>> reset, not on the kind of system sleep. virtgpu_freeze() always resets it, so
+>> always unreference the objects before the reset and recreate them in
+>> virtgpu_restore() and on the freeze error path.
+>>
+>> This leaves vgdev->hibernated without users, so remove it and reduce the PM
+>> notifier to the check that refuses hibernation with virgl 3D.
+>>
+>> Fixes: 78e434bdc0ab ("drm/virtio: Add PM notifier to restore objects after
+>> hibernation")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Thomas Huth <thuth@redhat.com>
+>> ---
+>>   drivers/gpu/drm/virtio/virtgpu_drv.c | 15 +++------------
+>> drivers/gpu/drm/virtio/virtgpu_drv.h |  1 -
+>> drivers/gpu/drm/virtio/virtgpu_kms.c | 16 +++-------------
+>>   3 files changed, 6 insertions(+), 26 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c
+>> b/drivers/gpu/drm/virtio/virtgpu_drv.c
+>> index 52c174f9bff7f..32d82da93bc1e 100644
+>> --- a/drivers/gpu/drm/virtio/virtgpu_drv.c
+>> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+>> @@ -185,14 +185,6 @@ static unsigned int features[] = {  };
+>>
+>>   #ifdef CONFIG_PM_SLEEP
+>> -static void virtgpu_hibernation_restore(struct virtio_gpu_device *vgdev) -{
+>> -	if (vgdev->hibernated) {
+>> -		vgdev->hibernated = false;
+>> -		virtio_gpu_object_restore_all(vgdev);
+>> -	}
+>> -}
+>> -
+>>   static int virtgpu_freeze(struct virtio_device *vdev)  {
+>>   	struct drm_device *dev = vdev->priv;
+>> @@ -205,8 +197,7 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+>>   		return error;
+>>   	}
+>>
+>> -	if (vgdev->hibernated)
+>> -		virtio_gpu_object_unref_all(vgdev);
+>> +	virtio_gpu_object_unref_all(vgdev);
+>>
+>>   	flush_work(&vgdev->obj_free_work);
+>>   	flush_work(&vgdev->ctrlq.dequeue_work);
+>> @@ -231,7 +222,7 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+>>   	return 0;
+>>
+>>   err_resume:
+>> -	virtgpu_hibernation_restore(vgdev);
+>> +	virtio_gpu_object_restore_all(vgdev);
+>>
+>>   	drm_mode_config_helper_resume(dev);
+>>
+>> @@ -252,7 +243,7 @@ static int virtgpu_restore(struct virtio_device *vdev)
+>>
+>>   	virtio_device_ready(vdev);
+>>
+>> -	virtgpu_hibernation_restore(vgdev);
+>> +	virtio_gpu_object_restore_all(vgdev);
+>>
+>>   	error = drm_mode_config_helper_resume(dev);
+>>   	if (error) {
+>> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h
+>> b/drivers/gpu/drm/virtio/virtgpu_drv.h
+>> index f3bbbe4468bf1..98c05ea49f389 100644
+>> --- a/drivers/gpu/drm/virtio/virtgpu_drv.h
+>> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
+>> @@ -289,7 +289,6 @@ struct virtio_gpu_device {
+>>   	bool has_host_visible;
+>>   	bool has_context_init;
+>>   	bool has_blob_alignment;
+>> -	bool hibernated;
+>>   	struct virtio_shm_region host_visible_region;
+>>   	struct drm_mm host_visible_mm;
+>>
+>> diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c
+>> b/drivers/gpu/drm/virtio/virtgpu_kms.c
+>> index 1d4d3bf46a202..b113c7a0f524c 100644
+>> --- a/drivers/gpu/drm/virtio/virtgpu_kms.c
+>> +++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
+>> @@ -145,19 +145,9 @@ static int virtio_gpu_pm_notifier(struct
+>> notifier_block *nb, unsigned long mode,
+>>   						struct virtio_gpu_device,
+>>   						pm_nb);
+>>
+>> -	switch (mode) {
+>> -	case PM_HIBERNATION_PREPARE:
+>> -		if (vgdev->has_virgl_3d) {
+>> -			DRM_ERROR("S4 not allowed when VIRGL is
+>> enabled\n");
+>> -			return notifier_from_errno(-EPERM);
+>> -		}
+>> -
+>> -		vgdev->hibernated = true;
+>> -		break;
+>> -
+>> -	case PM_POST_HIBERNATION:
+>> -		vgdev->hibernated = false;
+>> -		break;
+>> +	if (mode == PM_HIBERNATION_PREPARE && vgdev->has_virgl_3d) {
+>> +		DRM_ERROR("S4 not allowed when VIRGL is enabled\n");
+>> +		return notifier_from_errno(-EPERM);
+>>   	}
+>>
+>>   	return NOTIFY_DONE;
+>> --
+>> 2.56.1
+> 
+> The reason the restore was gated on hibernation only is that the
+> original intent was for S3 not to reset the device at all, since the
+> host resources should survive a suspend. Dmitry raised the same point
+> when my old patch was posted:
+> 
+>    https://lists.freedesktop.org/archives/dri-devel/2025-July/514490.html
+> 
+> QEMU can do this today with "x-pcie-pm-no-soft-reset=true", but only
+> when virtio-gpu is on a PCIe port, since QEMU only adds the PM
+> capability there; on conventional PCI there is no PM cap, so the kernel
+> cannot tell and always resets.
 
+Ah, that's good to know, thanks for the pointer! Unfortunately, the 
+capapbility seems to be disabled by default, so I assume that in most cases 
+this NO_SOFT_RESET won't be set for VMs.
 
-On 12/5/2026 11:22 AM, Zide Chen wrote:
-> Setting UNCORE_BOX_FLAG_CTL_OFFS8 during runtime box initialization
-> requires custom init_box callbacks, leading to unnecessary custom ops.
->
-> Counter control register stride is a static architectural property of
-> the PMU type, not dynamic runtime state of a box instance. Replacing
-> UNCORE_BOX_FLAG_CTL_OFFS8 with a 1-bit ctl_offs8 field in struct
-> intel_uncore_type is not only more accurate, but also allows the stride
-> to be handled in a more generic way.
->
-> Since all discovered PCI types have an 8-byte stride, set ctl_offs8 = 1
-> in uncore_update_uncore_type(), and set it in all other types whose
-> boxes currently carry the UNCORE_BOX_FLAG_CTL_OFFS8 flag.
->
-> This allows spr_uncore_mmio_offs8_init_box() and the associated ops
-> to be dropped, paving the way for more generic handling of 8-byte
-> stride MMIO boxes in DMR and other future platforms.
->
-> No functional change intended.
->
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore.h           |  7 +++---
->  arch/x86/events/intel/uncore_discovery.c |  2 +-
->  arch/x86/events/intel/uncore_snbep.c     | 31 +++++++++---------------
->  3 files changed, 15 insertions(+), 25 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore.h b/arch/x86/events/intel/uncore.h
-> index c8dfa2d21bfd..c88949387b7c 100644
-> --- a/arch/x86/events/intel/uncore.h
-> +++ b/arch/x86/events/intel/uncore.h
-> @@ -91,6 +91,7 @@ struct intel_uncore_type {
->  	unsigned num_shared_regs:8;
->  	unsigned single_fixed:1;
->  	unsigned pair_ctr_ctl:1;
-> +	unsigned ctl_offs8:1;	/* counter control registers are 8 bytes apart */
->  	union {
->  		u64 *msr_offsets;
->  		u64 *pci_offsets;
-> @@ -197,10 +198,8 @@ struct intel_uncore_box {
->  #define CFL_UNC_CBO_7_PER_CTR0			0xf76
->  
->  #define UNCORE_BOX_FLAG_INITIALIZED		0
-> -/* event config registers are 8-byte apart */
-> -#define UNCORE_BOX_FLAG_CTL_OFFS8		1
->  /* CFL 8th CBOX has different MSR space */
-> -#define UNCORE_BOX_FLAG_CFL8_CBOX_MSR_OFFS	2
-> +#define UNCORE_BOX_FLAG_CFL8_CBOX_MSR_OFFS	1
->  
->  struct uncore_event_desc {
->  	struct device_attribute attr;
-> @@ -327,7 +326,7 @@ static inline unsigned uncore_pci_fixed_ctr(struct intel_uncore_box *box)
->  static inline
->  unsigned uncore_pci_event_ctl(struct intel_uncore_box *box, int idx)
->  {
-> -	if (test_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags))
-> +	if (box->pmu->type->ctl_offs8)
->  		return idx * 8 + box->pmu->type->event_ctl;
->  
->  	return idx * 4 + box->pmu->type->event_ctl;
-> diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/intel/uncore_discovery.c
-> index 99a1b974b14f..75fd3e52c540 100644
-> --- a/arch/x86/events/intel/uncore_discovery.c
-> +++ b/arch/x86/events/intel/uncore_discovery.c
-> @@ -585,7 +585,6 @@ int intel_generic_uncore_pci_init_box(struct intel_uncore_box *box)
->  	if (!box_ctl)
->  		return -ENODEV;
->  
-> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
->  	return pci_write_config_dword(box->pci_dev, box_ctl,
->  				      GENERIC_PMON_BOX_CTL_INT);
->  }
-> @@ -746,6 +745,7 @@ static bool uncore_update_uncore_type(enum uncore_access_type type_id,
->  		break;
->  	case UNCORE_ACCESS_PCI:
->  		uncore->ops = &generic_uncore_pci_ops;
-> +		uncore->ctl_offs8 = 1;
->  		break;
->  	case UNCORE_ACCESS_MMIO:
->  		uncore->ops = &generic_uncore_mmio_ops;
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index 35212195b379..e0be7a35baec 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -4176,7 +4176,6 @@ static int skx_upi_uncore_pci_init_box(struct intel_uncore_box *box)
->  {
->  	struct pci_dev *pdev = box->pci_dev;
->  
-> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
->  	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
->  				      IVBEP_PMON_BOX_CTL_INT);
->  }
-> @@ -4326,6 +4325,7 @@ static struct intel_uncore_type skx_uncore_upi = {
->  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
->  	.event_mask_ext = SKX_UPI_CTL_UMASK_EXT,
->  	.box_ctl	= SKX_UPI_PCI_PMON_BOX_CTL,
-> +	.ctl_offs8	= 1,
->  	.ops		= &skx_upi_uncore_pci_ops,
->  	.format_group	= &skx_upi_uncore_format_group,
->  	.attr_update	= skx_upi_attr_update,
-> @@ -4338,7 +4338,6 @@ static int skx_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
->  {
->  	struct pci_dev *pdev = box->pci_dev;
->  
-> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
->  	return pci_write_config_dword(pdev, SKX_M2M_PCI_PMON_BOX_CTL,
->  				      IVBEP_PMON_BOX_CTL_INT);
->  }
-> @@ -4361,6 +4360,7 @@ static struct intel_uncore_type skx_uncore_m2m = {
->  	.event_ctl	= SKX_M2M_PCI_PMON_CTL0,
->  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
->  	.box_ctl	= SKX_M2M_PCI_PMON_BOX_CTL,
-> +	.ctl_offs8	= 1,
->  	.ops		= &skx_m2m_uncore_pci_ops,
->  	.format_group	= &skx_uncore_format_group,
->  };
-> @@ -4848,7 +4848,6 @@ static int snr_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
->  	struct pci_dev *pdev = box->pci_dev;
->  	int box_ctl = uncore_pci_box_ctl(box);
->  
-> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
->  	return pci_write_config_dword(pdev, box_ctl, IVBEP_PMON_BOX_CTL_INT);
->  }
->  
-> @@ -4885,6 +4884,7 @@ static struct intel_uncore_type snr_uncore_m2m = {
->  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
->  	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
->  	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
-> +	.ctl_offs8	= 1,
->  	.ops		= &snr_m2m_uncore_pci_ops,
->  	.format_group	= &snr_m2m_uncore_format_group,
->  };
-> @@ -4917,6 +4917,7 @@ static struct intel_uncore_type snr_uncore_pcie3 = {
->  	.event_mask	= SKX_IIO_PMON_RAW_EVENT_MASK,
->  	.event_mask_ext	= SKX_IIO_PMON_RAW_EVENT_MASK_EXT,
->  	.box_ctl	= SNR_PCIE3_PCI_PMON_BOX_CTL,
-> +	.ctl_offs8	= 1,
->  	.ops		= &snr_pcie3_uncore_pci_ops,
->  	.format_group	= &skx_uncore_iio_format_group,
->  };
-> @@ -5450,6 +5451,7 @@ static struct intel_uncore_type icx_uncore_m2m = {
->  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
->  	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
->  	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
-> +	.ctl_offs8	= 1,
->  	.ops		= &snr_m2m_uncore_pci_ops,
->  	.format_group	= &snr_m2m_uncore_format_group,
->  };
-> @@ -5549,6 +5551,7 @@ static struct intel_uncore_type icx_uncore_upi = {
->  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
->  	.event_mask_ext = ICX_UPI_CTL_UMASK_EXT,
->  	.box_ctl	= ICX_UPI_PCI_PMON_BOX_CTL,
-> +	.ctl_offs8	= 1,
->  	.ops		= &skx_upi_uncore_pci_ops,
->  	.format_group	= &icx_upi_uncore_format_group,
->  	.attr_update	= icx_upi_attr_update,
-> @@ -5981,6 +5984,7 @@ static struct intel_uncore_ops spr_uncore_pci_ops = {
->  
->  #define SPR_UNCORE_PCI_COMMON_FORMAT()			\
->  	SPR_UNCORE_COMMON_FORMAT(),			\
-> +	.ctl_offs8		= 1,			\
->  	.ops			= &spr_uncore_pci_ops
->  
->  static struct intel_uncore_type spr_uncore_m2m = {
-> @@ -6020,25 +6024,9 @@ static struct intel_uncore_type spr_uncore_mdf = {
->  	.name			= "mdf",
->  };
->  
-> -static int spr_uncore_mmio_offs8_init_box(struct intel_uncore_box *box)
-> -{
-> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
-> -	return intel_generic_uncore_mmio_init_box(box);
-> -}
-> -
-> -static struct intel_uncore_ops spr_uncore_mmio_offs8_ops = {
-> -	.init_box		= spr_uncore_mmio_offs8_init_box,
-> -	.exit_box		= uncore_mmio_exit_box,
-> -	.disable_box		= intel_generic_uncore_mmio_disable_box,
-> -	.enable_box		= intel_generic_uncore_mmio_enable_box,
-> -	.disable_event		= intel_generic_uncore_mmio_disable_event,
-> -	.enable_event		= spr_uncore_mmio_enable_event,
-> -	.read_counter		= uncore_mmio_read_counter,
-> -};
-> -
->  #define SPR_UNCORE_MMIO_OFFS8_COMMON_FORMAT()			\
->  	SPR_UNCORE_COMMON_FORMAT(),				\
-> -	.ops			= &spr_uncore_mmio_offs8_ops
-> +	.ctl_offs8		= 1
->  
->  static struct event_constraint spr_uncore_cxlcm_constraints[] = {
->  	UNCORE_EVENT_CONSTRAINT(0x02, 0x0f),
-> @@ -6126,6 +6114,7 @@ static struct intel_uncore_type spr_uncore_upi = {
->  	.event_mask		= SNBEP_PMON_RAW_EVENT_MASK,
->  	.event_mask_ext		= SPR_RAW_EVENT_MASK_EXT,
->  	.format_group		= &spr_uncore_raw_format_group,
-> +	.ctl_offs8		= 1,
->  	.ops			= &spr_uncore_pci_ops,
->  	.name			= "upi",
->  	.attr_update		= spr_upi_attr_update,
-> @@ -6276,6 +6265,8 @@ static void uncore_type_customized_copy(struct intel_uncore_type *to_type,
->  		to_type->num_shared_regs = from_type->num_shared_regs;
->  	if (from_type->constraints)
->  		to_type->constraints = from_type->constraints;
-> +	if (from_type->ctl_offs8)
-> +		to_type->ctl_offs8 = from_type->ctl_offs8;
->  	if (from_type->ops)
->  		to_type->ops = from_type->ops;
->  	if (from_type->event_descs)
+> I'm not against restoring the objects on S3 as well -- it's clearly
+> needed for hosts that don't advertise NO_SOFT_RESET, and on hosts that
+> do, this code is never reached. But shouldn't we also look at fixing
+> this on the QEMU side, i.e. have QEMU advertise NO_SOFT_RESET for
+> virtio-gpu regardless of the bus type, so that S3 doesn't destroy the
+> host resources in the first place?
+If I got that right, that NO_SOFT_RESET bit is advertised via a capability 
+in the extended PCIe config space, isn't it? If so, I'm sorry but then it 
+only exists for PCIe devices, but not for normal PCI devices.
+
+So basically: For QEMU's pc-i440fx machine (which does not have PCIe), this 
+bit cannot be set. But for the q35 machine, it can be enabled.
+
+So what we likely can do to improve the situation on the QEMU side: Enable 
+this bit by default for the q35 machine, since it's still disabled by 
+default there and the most users likely are not aware of the switch. WDYT?
+(But for the i440fx machine and q35 of older QEMU versions, we still have to 
+include my patch here to fix the problem).
+
+  Thomas
+
