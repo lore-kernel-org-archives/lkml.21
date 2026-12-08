@@ -1,50 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796699208;
-	b=XU9y90SzyJbLgaHs0qlQggq9dCuDchPaS4QFPbM+k0P/6fjuLJRBuI4u28JXC/2M+x8P
-	 /DaXN1rNtWcmrg4hKQ0m2kJamEOZh1b/8YvbP5WYKCw5nOiaxbe/+JamFDrAiYY6uLD7g
-	 aXUdFCAgUeFwsm2jjrFY26LDlMd0qiqHlfHieNDq2Z67XT9NNyRd09ajkrXKJ/kbi+dcr
-	 jjyeZmXMT8QI/29N+uNfLoUXaQNUR5ux0/wvJw0VykPCpoYra7PwqBU1ZPfFJuOrilD/q
-	 LuHUWBqU/zlAZ2bAd2oPeKBR+S3kfTkGMoKCEWSNMLfLKcHxsgeW5SuyFexAwfyCW5w==
+	t=1796699222;
+	b=a0IbVNKIsJ/ZSAz57Vu28Dh2+n1KZVjnabcJxUB+krM2xrno+vNU7j/Ina00Z3nPDqwd
+	 Y1VXbLwtvVWkxaCvjq5awTcb8DF+8vtfWVx1XmPMOm6HdetLlUZ47OkvM1d7jFUXnlfnp
+	 P5xAMOcHzNnb4CTJmclmkmR0EXSIDMiokZ8VytIDn+HvWEnRQQp/onDeKRGqNwuwcZDyn
+	 /tCG3+NSmzjlZb9vhXd0hjtjYSNfBgSqmFs2TGFDuuk2W+k7RM7Dyq0Th9dtlvjTnjuMt
+	 vQu5vumePUpWY+kQu2TvdCApt9dTsH4TgpVF6Dns+Z7EmzjhzcYjwlhp8wbrfZy+qSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699208;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=7Vj7+Xc6OL5liRu6spvQWEe+Nnvyn5Uy1AyJKh/s3CQ=;
-	b=OhXlhFfDbQVyZvuZHEMUgPqgYLQgscgvuSj9nL/bfuSE+p8a5SqCdKzJcpSeSZrYwfO9
-	 23SmgZJQ7sFbqeu5S39whE3RtdQV9mW3yNiOdUN97TfK3+XzdckYxYux6Qib7d6/5tRNM
-	 NyAWikrk3Vx9TXoNgc3SLp+olr9dMFV1xSBtVKAIVhcQwZABkOYA7VYCu1wUjzHaXE0ys
-	 RMI6wikEDGLbPQ5yHZtKzpIS0iSQTM2r+A9AbNEiuqwZ2c6+P822rAOnof9snHVBBWSgs
-	 /HNLkxVX1n2sPquolQaY6SQTmHo/qlPWzya01lRbDrJgbXy+ZXyHjU5YFHtGacfFT0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796699222;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
+	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=vHv2ZXAxDvXeOe2q2hO9SOaKqi63pe5fZs74mTbLQ3I=;
+	b=MZQsLaGpvxYPPspxUZolVZAaySssWqz68Esi2fakEuNnvzJHIZoQZ2Pr9EbqFHg6jnv+
+	 M6efWtQ83pyqFmk/bFOy/4MLgrWQEjBrrdhLMJU+qApsrkLGZLaYIAeLeaRll7iS6hyjs
+	 jCbhAW1Ico7BvR9pZl/u8byjDeqYol14hyxNP24fwbA8tksVNEjuElACtdPStiuW8ahmX
+	 FHjR0/hb0brlJxmEeMWaqy3OSoZwGaRioQc/VMquKXAC+2RovnfH3xaYzNvu8dAiHgb1q
+	 t+4EWZpN6ZWp1hS3m5jBCQFguPJ218w17WHDdigs46UvUHG7IRn7SAXvQIxh3ey5t4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3B23606A31D;
-	Tue,  8 Dec 2026 03:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B23606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8AxXdA+dBdr058mAA--.14070S3;
-	Tue, 08 Dec 2026 11:06:38 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAx1cw3dBdrA2o6AA--.20769S2;
-	Tue, 08 Dec 2026 11:06:32 +0800 (CST)
-Subject: Re: [PATCH v4 0/6] LoongArch: BPF: Add private stack, exceptions,
- large stack and arena support
-To: George Guo <dongtai.guo@linux.dev>, chenhuacai@kernel.org
-Cc: hengqi.chen@gmail.com, guodongtai@kylinos.cn, bpf@vger.kernel.org,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261201095106.468000-1-dongtai.guo@linux.dev>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <13fabaf7-4c4e-6209-e78d-6486c465e889@loongson.cn>
-Date: Tue, 8 Dec 2026 11:06:31 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="M7W/GiMl";
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BECD606A31D;
+	Tue,  8 Dec 2026 03:07:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BECD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=M7W/GiMl
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796699218; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=vHv2ZXAxDvXeOe2q2hO9SOaKqi63pe5fZs74mTbLQ3I=;
+	b=M7W/GiMlwLDkj89HtD3H9yhx7Uu6pE8GMa+fVcSfvdVRdJHB1q7W8qyu+HymB7W3aFz/6SGQTyIU/95Jb68taSJgN9z6ZIduuIswaBVEPFXsyqLNKpSGUgUbJhoCUxHER+S+HVjtotUuopHnQnkzkuINgyoTt7pfkMLoT7CqjuM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGex78S_1796699217;
+Received: from 30.221.120.113(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XGex78S_1796699217 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 11:06:58 +0800
+Message-ID: <52fd1bf1-4f2e-bdf6-ee70-a4a3f0c13def@linux.alibaba.com>
+Date: Tue, 8 Dec 2026 11:06:57 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,88 +53,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261201095106.468000-1-dongtai.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:102.0)
+ Gecko/20100101 Thunderbird/102.15.1
+Subject: Re: [PATCH 06/10] RDMA/erdma: Reserve QP XArray slot before
+ publishing QP
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJAx1cw3dBdrA2o6AA--.20769S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7tF4rCFWkJrW8Zr17Xr1kZwc_yoW8uF4Upa
-	nrZ39Fkr4UGw1xuayUAa1Igr1SyF95JFWxGa1rtry5tr1DZ3WjkFyxWF4q9F90k34Ykw1F
-	v34xCFWjqasxGagCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUBjb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYI
-	kI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWU
-	AwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMx
-	k0xIA0c2IEe2xFo4CEbIxvr21l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
-	Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67
-	AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8I
-	cVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI
-	8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v2
-	6r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jepB-UUUUU=
+To: Lee Jones <lee@kernel.org>, Kai Shen <kaishen@linux.alibaba.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Yang Li <yang.lee@linux.alibaba.com>, Wei Yongjun <weiyongjun1@huawei.com>
+References: <20261207115153.2995616-1-lee@kernel.org>
+ <20261207115153.2995616-7-lee@kernel.org>
+From: Cheng Xu <chengyou@linux.alibaba.com>
+In-Reply-To: <20261207115153.2995616-7-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 5:51 PM, George Guo wrote:
-> From: George Guo <guodongtai@kylinos.cn>
+
+
+On 12/7/26 7:51 PM, Lee Jones wrote:
+> erdma_create_qp() publishes the QP pointer in dev->qp_xa before
+> initialising the queue resources, delayed work, spinlock, and hardware
+> QP.  Concurrent callers of erdma_qp_get_by_qpn() can obtain a reference
+> to the half-initialised QP and trigger a use-after-free if a later step
+> fails and erases the XArray slot without waiting for active references.
 > 
-> This series adds the following features to the LoongArch BPF JIT:
+> Reserve the QPN slot with a NULL (XA_ZERO_ENTRY) placeholder, initialise
+> qp->lock before create_qp_cmd(), and publish qp into dev->qp_xa only
+> after creation succeeds.
 > 
->    - private stack
->    - 2 KiB of stack for programs, the same as on x86-64 and arm64
->    - exceptions (bpf_throw)
->    - sign-extending loads from arena (BPF_PROBE_MEM32SX)
->    - atomics on arena pointers (BPF_PROBE_ATOMIC)
+> Fixes: 155055771704 ("RDMA/erdma: Add verbs implementation")
+> Closes: https://sashiko.dev/#/bug/linux-83e9972d-bce3-4d00-8044-acebffa7e8cc
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/infiniband/hw/erdma/erdma_verbs.c | 12 +++++-------
+>  1 file changed, 5 insertions(+), 7 deletions(-)
 > 
-> The series is based on 7.4-rc5 with the following patches applied:
-> 
->    1. My 1 fix patch:
->       LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
->       https://lore.kernel.org/loongarch/20261118071444.10258-1-dongtai.guo@linux.dev/
-> 
->    2. Tiezhu's 1 optimization patch:
->       LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
->       https://lore.kernel.org/loongarch/20261118081201.10498-1-yangtiezhu@loongson.cn/
-> 
->    3. Tiezhu's 4 feature patches:
->       LoongArch: BPF: Support instructions array, indirect jumps and calls
->       https://lore.kernel.org/loongarch/20261123043907.20225-1-yangtiezhu@loongson.cn/
-> 
-> "LoongArch: BPF: Allow programs 2 KiB of stack" needs the stptr fix:
-> stack stores beyond the signed 12-bit offset range use stptr.{w/d}.
 
-I tested this series on Loongson-3A6000, all related
-BPF selftests passed:
+Hi Lee,
 
-$ sudo ./test_progs -t struct_ops_private_stack | tail -1
-Summary: 1/4 PASSED, 0 SKIPPED, 0/0 FAILED
-
-$ sudo ./test_progs -t verifier_large_stack | tail -1
-Summary: 1/18 PASSED, 1 SKIPPED, 0/0 FAILED
-
-$ sudo ./test_progs -t tailcalls | tail -1
-Summary: 1/43 PASSED, 0 SKIPPED, 0/0 FAILED
-
-$ sudo ./test_progs -t exceptions | tail -1
-Summary: 1/119 PASSED, 0 SKIPPED, 0/0 FAILED
-
-$ sudo ./test_progs -t verifier_ldsx | tail -1
-Summary: 1/24 PASSED, 0 SKIPPED, 0/0 FAILED
-
-$ sudo ./test_progs -t arena_atomics | tail -1
-Summary: 1/11 PASSED, 0 SKIPPED, 0/0 FAILED
-
-$ sudo ./test_progs -t libarena | tail -1
-Summary: 2/45 PASSED, 0 SKIPPED, 0/0 FAILED
-
-$ sudo ./test_progs -t jit_insns | tail -1
-Summary: 2/52 PASSED, 0 SKIPPED, 0/0 FAILED
-
-Tested-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-Acked-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+create_qp() is synchronous, so a normal caller cannot use the QP before
+the call completes. The proposed race seems to require another thread
+to use its QPN while creation is still in progress. Could you clarify
+the expected path that does this, and how it races with the create
+error path?
 
 Thanks,
-Tiezhu
+Cheng Xu
 
+> diff --git a/drivers/infiniband/hw/erdma/erdma_verbs.c b/drivers/infiniband/hw/erdma/erdma_verbs.c
+> index 8f2d28422a37..04e44d031c56 100644
+> --- a/drivers/infiniband/hw/erdma/erdma_verbs.c
+> +++ b/drivers/infiniband/hw/erdma/erdma_verbs.c
+> @@ -1067,7 +1067,6 @@ int erdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
+>  		udata, struct erdma_ucontext, ibucontext);
+>  	struct erdma_ureq_create_qp ureq;
+>  	struct erdma_uresp_create_qp uresp = {};
+> -	void *old_entry;
+>  	int ret = 0;
+>  
+>  	ret = erdma_qp_validate_cap(dev, attrs);
+> @@ -1088,13 +1087,11 @@ int erdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
+>  	init_completion(&qp->safe_free);
+>  
+>  	if (qp->ibqp.qp_type == IB_QPT_GSI) {
+> -		old_entry = xa_store_irq(&dev->qp_xa, 1, qp, GFP_KERNEL);
+> -		if (xa_is_err(old_entry))
+> -			ret = xa_err(old_entry);
+> -		else
+> +		ret = xa_insert_irq(&dev->qp_xa, 1, NULL, GFP_KERNEL);
+> +		if (!ret)
+>  			qp->ibqp.qp_num = 1;
+>  	} else {
+> -		ret = xa_alloc_cyclic_irq(&dev->qp_xa, &qp->ibqp.qp_num, qp,
+> +		ret = xa_alloc_cyclic_irq(&dev->qp_xa, &qp->ibqp.qp_num, NULL,
+>  					  XA_LIMIT(1, dev->attrs.max_qp - 1),
+>  					  &dev->next_alloc_qpn, GFP_KERNEL);
+>  	}
+> @@ -1141,12 +1138,13 @@ int erdma_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
+>  		qp->attrs.rocev2.state = ERDMA_QPS_ROCEV2_RESET;
+>  
+>  	INIT_DELAYED_WORK(&qp->reflush_dwork, erdma_flush_worker);
+> +	spin_lock_init(&qp->lock);
+>  
+>  	ret = create_qp_cmd(uctx, qp);
+>  	if (ret)
+>  		goto err_out_cmd;
+>  
+> -	spin_lock_init(&qp->lock);
+> +	xa_store_irq(&dev->qp_xa, QP_ID(qp), qp, GFP_KERNEL);
+>  
+>  	return 0;
+>  
