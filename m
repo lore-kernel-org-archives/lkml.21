@@ -1,119 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=116.50.58.190
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796724610;
-	b=uFy6Rq+9lbgvQuR8uF/F9ZSNVZfa96mLQjfQm6brOdK7njjIjDxxIaG2q7KRprQDzKCg
-	 fdpXMSu4Jb1CMPxzjolylevoHOBc+/a4bcWRfcmoxImv61uMclFpdcWHGnfUeE6b0YSGw
-	 h5W6jEdlyXnWicVyUWWWx0Yq+qL8fv5PcExM3RBcYu4Dhi2Lpb5yyrFQV4Npz8gtskvkL
-	 I0BgZ8MugsLNpukh6W7bFaFT2Vk/dDOlpLsMyT/JAxQMXDiHxrozF6sdAEKNAsbKpsLrJ
-	 pflA8IbghqmVK4bfcHU9y+/XwMtg2iLLMiUdhQ+kR37+8PPIsIdRR7pf0DBlcNaqMcg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724610;
-	h=DMARC-Filter:Received:Received:Received:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-MailControlDKIMCheck:
-	 X-Forcepoint-DLP-Email:X-MailControl-OutInfo:X-Scanned-By:
-	 X-Mailcontrol-Refers-To:DKIM-Signature;
-	bh=AlN1Pp0Ba7phPXO7cfdgG/fUnRYzBg69xMsuTdyOmbE=;
-	b=o5lP+61YFq4HJqeslgFej541HTS1HvcY2XZRt8C9Fg/ILjlzNmBWy1WGNokkhM84Te6T
-	 lHt90hZiUxkUCsacj8nf4mpj/x+1gMEGdcVvNnLrlrXP1HUSgcSwya5ZcHc43dE5OrBtL
-	 D0F8YjW3ZBXd3zQH+IXuFLqIvHPm+F8pRxh6jxSfj+1zY3mua7yJ5MQuN4lfg+Pt6W5Do
-	 U4Tpd3HSJ+ZGfAnupb9RUftZaubFv/hx/l46JnNBoCxRw8dTlFjunzCJXa5Zt1XUvSGwo
-	 GWDS41LxjPJa94Qn1WK+a6Q3zqVzJmEbr+8RWp3UwGci7eaT4m5IS70hTMq1rxQmtZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lycorp.co.jp;
-	spf=pass smtp.mailfrom=lycorp.co.jp;
-	dkim=pass header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=google header.b=nqZdhMcm;
-	dkim=pass header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b="a+6ENrL/";
-	arc=fail smtp.remote-ip=116.50.58.190
-Received: from cluster-m.mailcontrol.com (cluster-m.mailcontrol.com [116.50.58.190])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796724799;
+	b=TF7GprahpREf1jEP2g2MoEQ5SzVeMJd4ImJ23yOt4kii30jWMs0+NHocS04X4Z+vwdO9
+	 XY8c5KtiXZsAZsBX6GDwe+ycpDYpElCFUhN3MRTMAf0SnlVvX7LW9QdW/poqTOrOOx4/T
+	 iPoGylYIjJAfUcWHkYD1gHkbAaGJoAQO194/1epO64FQdsMQxfA54MMXElAQbugWZoIyU
+	 m0xoiLg3yIjuR/syBjY3wjc02s4Kks9fnJMxaD4exZD9whF8iJfrB532SUUcCEhEoOTwy
+	 RSoSnqV2jDId+V7ztBDsF7GlRi0RYvYD6FNe8TvtNzSRv6RAYuvf4jWmqpUwGqmdvBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724799;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q60f6aRIQEurB9koOFHE+WTEV6m4U4AOxgYuYCYcNXk=;
+	b=TjFY6YT96JcHmAr0e6NL5qxYlCoBppxX4ck+iAUYAwOBgmdRzQmAUahBsGO0zYNMNZnj
+	 XUquWoMB8mTqblzM9IK9m5CbxRoHFAbB8rGUjJtfwPiSTP9F/3If5sLEF3gftSR6x/Umm
+	 wdvK+Di/M2wiC0gwUiwmsNnjEZ5hr2ehwgyfwl74UPlVNQGk5vuXMZcLizntOCw+RmtGw
+	 tWG4EIz5j/xMaPUijOHW3dzEJkyqC0mXqxQUSQseWJLSjDA0D16FZ+F6gVi1bbDDMTjid
+	 +Q2qKgK/pFEF1hgn0PAV3I0r9+b1K/llcs1klRQxqlWdqvhVSl3DvMd98E4IWc+NdiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=WVZrI3QX;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFBF606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFBF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lycorp.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lycorp.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD22606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD22606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=google header.b=nqZdhMcm;
-	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=a+6ENrL/
-Received: (from mailcontrol@localhost)
-	by rly12m.srv.mailcontrol.com (MailControl) with ESMTP id 6B8AA4GZ1368404
-	for linux-kernel@vger.kernel.org; Tue, 8 Dec 2026 10:10:04 GMT
-Received: from rly12m.srv.mailcontrol.com (localhost [127.0.0.1])
-	by localhost (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B8A9ukX1366665
-	(TLS bits=256 verify=OK)
-	for linux-kernel@vger.kernel.org; Tue, 08 Dec 2026 10:10:04 +0000 (UTC)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by rly12m.srv.mailcontrol.com (MailControl) id 6B8A9uSi1366659
-	for linux-kernel@vger.kernel.org; Tue, 8 Dec 2026 10:09:56 GMT
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by rly12m-eth0.srv.mailcontrol.com (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B8A9sIE1366525
-	(TLS bits=256 verify=OK)
-	for linux-kernel@vger.kernel.org; Tue, 08 Dec 2026 10:09:56 +0000 (UTC)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f052777c7cso63364365ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:09:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796724594; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e8/HS9s51Dpo9aUG9iibGDcJwX50yhBT+ObT0zcQAjiyBFy9yyixwRI27/aw4GPG9j
-         TGRIf1M+kAG9EJpjtw9RH2OnJ9mAIeuAUkEfAF7LHWiZ4aUcESwWDJJaO6A47KaomxB9
-         waFH18v3TaEjdiTgKolq4KU5hukTpbgfv+qrS0D4wN9xh2cmmsyNDu/eebZMJDbQLiJO
-         PWvwFYScv1XhRl9d0a3SyXLkEl1pYOWq7wrtb/qxUycM4gKBXf9aQNJyTsXXX6FBMm9j
-         JNhBBboCpxxFfEa5LnRULhp7JikO1sSLobd5d52BdpxpKl8ERU0WLoEFH8EqZDkVk25c
-         HIqw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AlN1Pp0Ba7phPXO7cfdgG/fUnRYzBg69xMsuTdyOmbE=;
-        fh=fxd1iLqXbbJIrz8zy3FJjeU2MGNYma3jCdhWowaRWRU=;
-        b=gn0grRbcLsMOg8hgmbTZnM0ISHS2/NHTfzcbk9uqSGqp61FsoIih4gUYyxEM0h81ZN
-         7D1VkVYVoYt6tknyQod+c/sh+jSJOCUSFYYaOnVDYszIgSNk80E2lwijETNvOZCI8IIY
-         RBYT+YAXkLkdPRJJgG1U9nOUS6tQIK2r3jiO5N6d+WtlkmymJE9YEBVU/KnfsMEQiLXt
-         yNnYFMe1/FaTi2y+5cgCmS9A86tVIquDd4Gyhvs+lpYn5Yj40Tl9pHZ6zecYY5PtzzrO
-         mIyIB7WyRa4baAnbcpdcu5UA1IS6Kh+SvVClELkOI17/G8HHiF+NgSMn6HzmQ83BH8XW
-         JTUA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=WVZrI3QX
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso6230005e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:13:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lycorp.co.jp; s=google; t=1796724594; x=1797329394; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AlN1Pp0Ba7phPXO7cfdgG/fUnRYzBg69xMsuTdyOmbE=;
-        b=nqZdhMcmDNVkogwcjrRsc+u9SxTPrys/uV1c27O84G3p9nftWIQsLZb8fEL1GUA5hz
-         9Dd9/BmAt4kgIgyYCzajOpmKr4+53DV5aDWI0ntehMsbvLkBtKuE/BqwlvD8DwrDr2fO
-         N8fLp6dq7zDOjp4LGCWioHK6+3zyQNzjcO8x6+SZYfMByD0jkBHA2l2fsebTKzAuu95s
-         8XtSaYhJ+oZHiMCnjIkClXiYLyAkbUJOHKkbW730Fmriis046VPgnAvkYSA03l+fq6Zv
-         mHJHLxn6K8/5yDWMD2ZG8JXtOSvyLm6IEPNGsPC0EhJK40F0pxxyIuXKjnCS5hiL8/hz
-         JlBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796724594; x=1797329394;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1796724797; x=1797329597; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AlN1Pp0Ba7phPXO7cfdgG/fUnRYzBg69xMsuTdyOmbE=;
-        b=eMhZ9AMpWBbeeFvYddN6zdQTUoYMfn+HQoYbMTyI3U67HA++4hTBg6EW7vNI060o3C
-         LkJzsUrwKywo2cuwUp3A+Ay16BfuRVyG7tz2KY9EsCFrn/uCUGVMeykkVdhfAox+WDWK
-         afhNuoU4Ve9TutyU80TZSAvEn9IUFRNO/V8M4fDweN/8TSqQKlk4hl1Ckh5Oudynso3H
-         wbK8HepWQpZcgYojsipNM/BDvvNAvR8VR4Yuc1rLNOukd+VcWIrD7xY6V6ahNuGK8VI7
-         0flVwOGZsvxHK8hAQlEFCWFGfEtd5wqEMnXJJwRvKMwrWGRMKKS62iniFamM1Lza81dn
-         Fzyw==
-X-Forwarded-Encrypted: i=1; AL+hErHnOuIAPSOW/F1USNq3na0kbQ/U2G6hQbMNeZo2Xvq38MXqEsxjVEm1bCsYWdOO9maAMuq4Pwl1wQSTJ+M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJAW8X7GrqCiK6p/iBxJIHuiocQ4sm7Hp1JITTSj6OBvAJ1DxR
-	h+r7gJksdClCKyJ9QFKS0P0egUTiMLrvVEtnDy2mnFhxkPnI2MoEHunvdN2ys2NPTfunwx4D5CL
-	0HymZxJLkUGhMepY90k1XUsdWkfjk7O4qu/O9aqcY0Ad1QLCDeMM3f8soCf9ZXB/NJpfb3UaCCh
-	StZUpFLO4C78hrVPJjRixOqTjCQiAZNincprwurpvpGfWODEA5xQrz6uUVJVNUJCYIeN4=
-X-Gm-Gg: AZFdTZdqsBG7ZArD9KmD3SBNHGz4Tb2UB0FkuUbzYWle7hnGx6Emjxd4e9fIZSdGlMA
-	xxS9r2D6e4YYc96YsdL21+9qMIjLZFa1LmU+xZfl74v9eDn4Nj4uu381Qxr5907E9DFM1heufKp
-	hqsPrt8ogLejjYxYSFy40liU5U0KvYJFdzgaDvibJ87ywWzq7PDp7UoiZRLlM=
-X-Received: by 2002:a17:903:32d0:b0:2ed:379:1596 with SMTP id d9443c01a7336-2f1ba131cafmr145342975ad.19.1796724593951;
-        Tue, 08 Dec 2026 02:09:53 -0800 (PST)
-X-Received: by 2002:a17:903:32d0:b0:2ed:379:1596 with SMTP id
- d9443c01a7336-2f1ba131cafmr145342675ad.19.1796724593581; Tue, 08 Dec 2026
- 02:09:53 -0800 (PST)
+        bh=Q60f6aRIQEurB9koOFHE+WTEV6m4U4AOxgYuYCYcNXk=;
+        b=WVZrI3QXh+w7qPuRVMpfvspJ6CSvviKN6bS00sNZuUqQF1WOToguMNTYZ6euDeW4Ab
+         Q+nOjUYFTZEdL0tKpOf3am3UiIfOKHZBpusVNEi/D3G2rqbtO2ICPWCy0xRLSGT2vy7q
+         H6LQkUjNJUPey7moe0omlkdKEFq1zI8jScYhGQBb9mxrLFbAExVHDE61RWWCRMCedFCg
+         hSeKmbEALK62z79pD+gzWRtm3/306SWo6JaBYBF1Wvt/MOA1UfCVViB7/jsboMpsG2gK
+         cGogaMgs1ytGCVSX+eZ3P2tjGuqK12TzUyo3HNu5qf5w91YRPsHfkZeSjWqUiSD0tCHU
+         FiIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796724797; x=1797329597;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q60f6aRIQEurB9koOFHE+WTEV6m4U4AOxgYuYCYcNXk=;
+        b=QP/pmZcu54jLGmt7Lgo0VgdSUd1EdjcHb5l/ZBr0Rx8pIaxBfQRX8M6zKCOLXwYaUL
+         wCxqSx6FPIK2OVlkO8tZz3JC5VaGuO+wYW/b/6PxQwMLpRMhwzgR5N6JT/iCQ4TtHmvn
+         hOwr26yE9o/iNnq30RBY9/tGv9jGZUzILpGBw7BBPa1LbMOvPGkv7ooz85e4LtZbx85u
+         yEFOZrDOZ1pufk4ZD4npf/whVtALw37TE1XvonY8h3WYNV2BNLnsHSzQnSa9+o4FCHBr
+         W72MTlsLAJHa1iWqca7qVm8sbmTuamlF6+9HfeDuyqBsL6cRSbPMS+iFc9M0fHHhqeo7
+         ifPQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+t2tieRlTEiplrsTuYlk+t8ndkXgdEUVp3Znoo1FTWh9773ZGDXVkSNFtXIdFhno7hcDCo5ekik4uoXs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Ku8pZY9UQUr0CtSqj/+kTCfHeNW6xR/dsgeQbSZPsLB00pJU+
+	UrUNfsVABDdVfKPQHvey42ShpMk/dCbqWM5GevEuVhI7RGqMxJHp8rvum+HpQRhkREJdnwxZhkP
+	L9BD3
+X-Gm-Gg: AZFdTZeFB1Xj+4aIHL0wZo9l7jAreBDFfCxkNpyLtTxUdCL8U4NUkD+G8buszHQ1SzN
+	tOcJbMNej4Wa5d/XhE1aDFjzBKOlf9Y714U0gEC4cI0aX5i+fqgjlRLSnUoCUrSUzci41OtfCAR
+	66iPAviekTD5XbU0qoQf61H8JfcfADVvLuhIOx62f87JA8oAQsdyyvL6z3sJlUf5pyoz1Er/+gS
+	Md1B677T4eHYt4GirP6B4iRPMT7wRRm8MevywChxJrQHs9US0caFUYAWUf89sjRaDWDP/IkFNkP
+	2cKTlFSXEqsJ7gmDNpffde69JVzgPXWptuEUW7EgBI8MLUpn7a3mqySYaYcx9j6eIfhMS4fB8Uo
+	zfPrFyYBHmKDPlwzKhJDIzY6xHAh6YNGRHi+hvMCEu6rBx3sLMv2xNBAHHJs12uq22tGfJg/Wet
+	kuLcs6/5GyrGHWZdyqcaXYWJvS29iYt/0Cb6ywIFhRIWY/3B0XMEr3g+TDKr/93ytS/IalBtVNg
+	x9iA6s3Wk/XaYaeRmxNw3vd3+nssVeh7q8SZUdBNqfOp8HRCetkLaIwn5LyPQZFQex8Xk2clY/J
+	CTjf5736wtBP33UbpKjRA9/Kdnb3a7uQTkkcH85DkLWC3NEPYnSqTGHRANmhIYPQ0crsk+5J040
+	xQhd1yO6cyh/etg==
+X-Received: by 2002:a05:600c:6612:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bc06bc3956mr42698645e9.12.1796724796894;
+        Tue, 08 Dec 2026 02:13:16 -0800 (PST)
+Received: from ?IPV6:2001:a61:137e:e901:6a99:fef6:17d:44ba? ([2001:a61:137e:e901:6a99:fef6:17d:44ba])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba19desm50285115e9.3.2026.12.08.02.13.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 02:13:16 -0800 (PST)
+Message-ID: <e6c831b7-f297-4548-bdec-8771a97d173f@suse.com>
+Date: Tue, 8 Dec 2026 11:13:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,49 +94,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207102116.70518-1-kenta.akagi@linecorp.com>
- <20261207102116.70518-2-kenta.akagi@linecorp.com> <20261208091643.GC1483@lst.de>
-In-Reply-To: <20261208091643.GC1483@lst.de>
-From: Kenta Akagi <kenta.akagi@lycorp.co.jp>
-Date: Tue, 8 Dec 2026 19:09:42 +0900
-X-Gm-Features: Aa3M54o0AcbSVnRGOLh0yI7ZCjBWCqgnbhtnIXvgxtYpx8AecNongYIbsAoGO_s
-Message-ID: <CAHAfc0dHo6JmatDrVRJcaDX4H8HAvFQvy=GO4a36XyuGO76jtw@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
-To: Christoph Hellwig <hch@lst.de>
-Cc: Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
-        Ibrahim Hashimov <security@auditcode.ai>,
-        Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
-        linux-kernel@vger.kernel.org, gerencia@idkmanager.com,
-        mlombard@arkamax.eu, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-MailControlDKIMCheck: cGFzcyBseWNvcnAuY28uanAgW3Bhc3Nd
-X-Forcepoint-DLP-Email: DLP-Accept
-X-MailControl-OutInfo: MTc5NjcyNDYwMzpGUEtleTEucHJpdjpzacCqYN6mGKOScBfBBhx5eWpV9VSZhDt7gic3MrU7HvvV+dxpn9bb2q2fx6PV2PeTL/7PeCDVA5Fn0pYY8IQsDguQjXczs4FZ7XiyOpjMQ3MjSWDGBz9dcK5YD2yzYVw+rLF5ih/7+mulFtZ3JvEJAo7P0kaSE9LNZLoeR1Ib11c7ifUqkxYtfuppdHtbnhi6++eH6v40Kfk98qdcrklwHilkZleSisV7dIsSNDqwG6Efu6gGeEmCdQSN/4gHiAaDeS19VgXf6tQsqlcMfIE1wFLClPt43Omjif4g9Z/YebdZVJr/On/dxv891VzwDlChBgG2gcWaUjheQazV2HS3
-X-Scanned-By: MailControl 20261030100711 (www.mailcontrol.com) on 209.85.214.200
-X-Mailcontrol-Refers-To: 6B8A9ukX1366665
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lycorp.co.jp; h=mime-version:references:in-reply-to:from:date:message-id:subject:to:cc:content-type:content-transfer-encoding; s=fpkey82084-1; bh=AlN1Pp0Ba7phPXO7cfdgG/fUnRYzBg69xMsuTdyOmbE=; b=a+6ENrL/h8KQ1hS0jIKKXpnEKfBPOg4y/ka1PL1FEleyT3ecA+lPg6nza/1HrvseQQRyKSf56q4Ijv0U5lK/SeW3IWoQWjkXPWZhdFCbsgEzYoDvd8Lbvv23MbzqvgvS8cwMU75DOP0mK1KX3loJfDr5ubUBbCGjYghYOI0Szquy9KYObZd3iL5Wm5xmkC+D0PSbJNWQCBwQ+B1pu5ImhS1a+foOKbBp/+zz/1PlfftEP3N98BobVHiXElq2TmHliSr6IMivFrg43M5OmXGR/EJcZZWg7P4JSdKgrtofhCPz1BEqUNAtLuhp3yF6hLFxaYFjePWRNtYVOwFZmzSzAQ==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
+To: Mateusz Sikora <ms1qaz@gmail.com>, sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org, Johan Hovold <johan@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
+References: <20261206001844.14858-1-ms1qaz@gmail.com>
+ <20261206001844.14858-3-ms1qaz@gmail.com> <sashiko-outbox-252017@kernel.org>
+ <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-2026=E5=B9=B412=E6=9C=888=E6=97=A5(=E7=81=AB) 18:16 Christoph Hellwig <hch@=
-lst.de>:
-...
-> Can we please calculate the NVMET_TCP_MAX_MDTS based off
-> NVMET_TCP_MAXH2CDATA?  And also add comment on why they are set to
-> the same value based on your commit message?
->
+On 06.12.26 11:23, Mateusz Sikora wrote:
 
-Got it, so you mean something like this:
-+static u8 nvmet_tcp_get_mdts(const struct nvmet_ctrl *ctrl)
-+{
-+ int page_shift =3D NVME_CAP_MPSMIN(ctrl->cap) + 12;
-+ return ilog2(NVMET_TCP_MAXH2CDATA) - page_shift;
-+}
+> I haven't measured EHCI or OHCI yet. I'll see if I can get an older
+> board with both running and check the 64 ms estimate there. cdc-acm
+> poisons its 16 read urbs one at a time in the same way on close and
+> suspend.
 
-Or would something like this be preferable?
-+#define NVMET_TCP_MAX_MDTS     (const_ilog2(NVMET_TCP_MAXH2CDATA) -
-12)  /* 4 MiB with CAP.MPSMIN =3D=3D 0 */
+Yes, and that is inefficient. At the time that was written,
+the modern methods were not as readily available.
 
-I'll also add a comment.
+> The last row is usb_serial_generic_close() calling usb_unlink_urb() on
+> every read urb before the usb_kill_urb() loop. If you think it's worth
+> it, I can add that as a separate patch in v2 and do the same before
+> the usb_poison_urb() loop used on suspend.
+If you really want to do this efficiently, use three passes
 
-thanks,
-akagi
+1. usb_block_urb() on everything
+2. usb_unlink_urb() on everything
+3. usb_kill_urb() on everything
+
+I would very much welcome if you could centralize this
+in usbcore so that we can share the code.
+
+	Regards
+		Oliver
+
