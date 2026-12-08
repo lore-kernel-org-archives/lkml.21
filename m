@@ -1,71 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736401;
-	b=dEBDTy+oikHuY3Hcr2HaBtvThTKQQ0UES2hBfpYanKfSbGopNbNmR0/jhw3LARDLVFzW
-	 zDfMpHhnGzal2GIdJaN9d+asoWoixWs5o1b1wpL9u27tSEOvz9S2Bd+lqJyx3l/BlHqiZ
-	 4Ac05nTWhhlGTJ1XIWeNuJ4q90ldYvn1Zhbta5x1nEKD/pXHptTQSkbpaYt2v1Upm4ihn
-	 GW35CnUMywzDztm6/sbpgJ01Umo5FHgekH2bWqJ1qi4Vhf0tYkESclALdIWXfZkxzEZhq
-	 C9/XUFg3J6gZmZJsWeG8e/jMcwFGLbeIjpvsihU4HdclPq3xN2MYi9ncgjjpiKOZU+g==
+	t=1796736476;
+	b=snbG4MqFA+8MXTby9Yj9Onrg9Lz+osk+3f9uFk1veInGTp/LZVmiybeDyoKmdIW9eamj
+	 qm4OfSbWVLFnxLeuUGc3imJbU0hByviAWQ2oJQ2rubPTgxaTIvQ6cgrXQSHoA/XjLrkzV
+	 Yniu3ZXhskT36Cd2sxIW4nII+uO1ZExZTt1JAETnL3fEzu/54hDLS/EQsXMfwFpAx59NM
+	 6WLxw89mURdEqCuRxzcV6dXvhcNoNoUtYS9UwaElIJhOls8BZj2yifg/YUDR8HD5oXtxG
+	 5FqnqIMmTk/3Q/9i4FT8jk52pLaRZKr87NmfK/xdK9auT/SuZp3pfzxtK6Tg30K+m5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736401;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Language:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=dL9q3HaziSe9FbHQps8HA9s4YJWqcqPmIwrRWy4UF08=;
-	b=HBwELQ+GZlsPipG4r/EiOmu1GRcHky4AtaVBC2IhBZOQs+DJneQHqXlaSgkUJd1NwgZ3
-	 cLU6foaFWPaJ3N6lyfhQA631Jb8ahROtpBbwXy6vMrqiuBwuFC4MCAk0Muzen0jnoYRkP
-	 l8uRL4MQD0d19omqeu7nwe380iCPS00G3dANUAaVg4axPIiKRbA+yZbyVn2/hIjboZbcQ
-	 KnxyMOmfg/LGRcbnSD+kRj7uuhaRlNLVEU9lkxBw0Bt5xqN585RcVFZIESYBhsoBidwZl
-	 BNDkMIRl4cGxy8AQhHOq6etx84hJsc+shduVLje/QhyMB7AcsRMM2nmtPwDEc2YQuDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736476;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	b=pe0BoxNU1vCYRp0Lx3edD57hIrrLRmvayBcHBt8xDvwQxcNHQCVcS/kjEKQ3ixGKyM0D
+	 ZyIKbPx2rjbJzhK9V3z42DI3mTz5gi04KKwjklzBZ7CIT46M+K6oapfztkOebzKKO6Hmp
+	 kWgx8npfjP2kZpgzQRsUwLCPikKqWpAMmqwkiuCbsUs9rHbCc3c+9a9FCSjXAsmVt2wKi
+	 KnY0pFagG3n1D5+AxegGme06kJaub4iYNKGpzIqnaFsB88ZJqX2a0rpkA36Ay/Ra3y5ep
+	 iCtAe1cp/D7WTaGKP89tqna/i640TU74DFYz5kHb5vNu3OpsdV5rsmHvr+3b1uqOUeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ODy3HyeM;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mApV0AMc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F238E606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F238E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDAF606A32D;
+	Tue,  8 Dec 2026 13:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ODy3HyeM
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=dL9q3HaziSe9FbHQps8HA9s4YJWqcqPmIwrRWy4UF08=;
-	b=ODy3HyeMejr9cTs/bqJrU6rkrdLHLcZjUd6SbhK60V5NMixCxX3WwmIMMXbI359/J22RU0YeM
-	/QqgwxwA5lxFBwQbXVD55skqrPEu8Zy89MBe2ap4hxYIL8tafz4ny9mrhQdYzWt+cDWOnpEa1cj
-	iPwN1/BqkEN/zxb00MCUelc=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jkKTH2LsrzRhTn;
-	Tue,  8 Dec 2026 21:25:07 +0800 (CST)
-Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id BC1AD2017D;
-	Tue,  8 Dec 2026 21:26:35 +0800 (CST)
-Received: from [10.174.178.219] (10.174.178.219) by
- whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 21:26:34 +0800
-Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap
- with a build-time check
-To: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
-	<radu@rendec.net>, <sascha.bischoff@arm.com>, <oupton@kernel.org>,
-	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
- <20261208130904.643-3-yuzenghui@huawei.com>
-From: Zenghui Yu <yuzenghui@huawei.com>
-Message-ID: <cad2ab15-8059-41ef-8b4e-6f5ebb0f143c@huawei.com>
-Date: Tue, 8 Dec 2026 21:26:33 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mApV0AMc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547181F0092B;
+	Tue,  8 Dec 2026 13:27:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796736476;
+	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mApV0AMcfLFGhQBjBuceOK19Ms6tvFgBUu/RaqiUpFLKYBfI8V/8bd+Rxdv2YT/gP
+	 vDaDtUuC4uxDZr+SxAnunzZFl3aZ6i4A8VR7mkZxbuM+SXjJLLLaUY1fg6SinS0Efn
+	 RbJAQrM88f1Xs27yA2Pldlfxuu8zf9Xt4Hc9HBi1zjjR6Oyp9ULgCgP8rhcBj0QC5q
+	 5HvZFLvlK22QC5k66v3vOVVjvViVA6CHyXkuGL0SV031npso0IefPqwVq/F1PBZSia
+	 ecgbN0nM7hDdyvus+QCstsz/ITqqdgfZH0VouL2q+gvggQV6DlcSAC2AEGF77IX7p9
+	 p33gdenRRDVJw==
+From: netdev-bot+sinfo@kernel.org
+To: Zhi-Jun You <hujy652@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sujuan Chen <sujuan.chen@mediatek.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net v3] net: ethernet: mtk_wed: fix double free with
+ mtk_wed_free_rx_buffer
+Date: Tue, 08 Dec 2026 13:27:54 +0000
+Message-ID: <179673647489.3307.14211419385270325265@kernel.org>
+In-Reply-To: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+References: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,25 +69,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261208130904.643-3-yuzenghui@huawei.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- whupemo200006.china.huawei.com (7.152.185.252)
 
-On 2026/12/8 21:09, Zenghui Yu wrote:
-> @@ -317,9 +313,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
->  	 * number of IDs.
->  	 *
->  	 * For 1-level tables, we should support a number of bits that
-> -	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
-> -	 * the level 1-table gets too large and its memory allocation
-> -	 * may fail.
-> +	 * is >= min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
-> +	 * the table small. The worst case is checked at build time, see
-> +	 * GICV5_IRS_LINEAR_MAX_ID_BITS.
+Hi!
 
-s/GICV5_IRS_LINEAR_MAX_ID_BITS/GICV5_LINEAR_IST_ID_BITS_MAX/
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-My hands clearly need a fixup...
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
