@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796752198;
-	b=AC/YZx9AoGA5Pu9KOFDEWaO32jiYIcJT3WZFdjQ30H4dnJOvmOCn4Gt6MtoAHJbvA06w
-	 gpbXAHPlyCQE7pNXj5wIWnsez8OLpNSirgXpmFt0JlLoIXwkELYaVZcnAH+kErEOW45us
-	 10SGYO8toBLBZ/gekMTGME/KVr/MQSOZJ8f9+QHaSe13d/KUxeBYCQtqsxT4AY07+WQI/
-	 t/F8WVtUIJWbD3n3T3noREA3PNPwRuwzPnOOpvWrgskC0jabn/9wYlyyt878QCwLcYP9L
-	 L1MjJQ/JQaOuKIegC7/Uc9QO4F7yuJGRYVnm5KBW/sEf3ZEJaKhf3Gn2rTQO1a+co2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752198;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
-	b=Nu17IxG371HxESSf+9XWImTZvcayPJgB+Gf9puyEoLSillIv3BPs9H611CQMnzBdyem1
-	 UiJ2W3BLHQy8karQVGqB7QhhmEgliouziyFATqF6kQh/uKb3vIaf4smVWbKNqCuF53/u1
-	 DIt45WGvab9Jt3V8AFnMAFLF1yehwhB7GSFECCaQUTCwnVAs1m7AIFf1dY+VU0gL1Rd+q
-	 d2CEesWpCdjaa2aZJ5QgWbcicJOmpxgv99+C2uAVe1pTVUDsnBOVFddVQVVNAeZjQYczK
-	 tTzPynTUqwCdq4XV7FJA8xPRG/jeYALxLeLscSiT1cb5LZHq4nLQnpCgyj4OUDcA1dg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uHFUjxXb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796752274;
+	b=vOJdEpv0bd+hyaLDraOZLXqfILHxVf7nudnpbytwSQ9t48w4kLIRmbA8JRhrTsdJGyrE
+	 G7R2oMK/5d/tO7iSe0pn/0CdMD/QBZbxGj/j1/Xct8KsxK3JxPKNyKWecw1ZM31tob7WO
+	 mTLHnsmjbIxn50Jdca39C6m/Edu/o+C/kf5sAfzGPHwtYzIYXHYY50Ssk7xM4jm4ZNRwv
+	 A4PctavieTDQB6z+lid0PYrgU8VUAevY0yaA3tTohdZKbWdA62me2PpKnQr28468nSJLk
+	 WMZS+9HKiXBsBLs0bN4rgzUw11nEAyoT5tJ2SZACk6z4rZl7xK77eKlE/4W+p6zaqDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752274;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0iqz2/t9/4gOcuRCVsYxe1Bjg+m0IVgsSXYsk0FrrpI=;
+	b=qabQd4qmEpKe7KIhs2D8FGWTTCaxlzWbRgzYf+RxH31jAl+KD6r6jhnx5Aj3FyUCtksg
+	 zu9Wek6SqoAWV1WGnQvgT5eZonwwObKwRv0AIQhG2iUORt/osJXxJJPn1f0bQNKh+JduL
+	 efZLhepA4AkhRniHOTFowZSHvpAO6nEnSmJj+vCcY0fe8mrwuqAsf2rOmlrlv51kkDth4
+	 xhacuNOQM8l6FU20l6ZNl6F+YWHmz1ykJDvUcmNy8uvaycaPOkNrjhV8C0tBxyomX4Ydd
+	 cX32iYYYbDaAhAh/gaUxOYCsr/c5CYvHJZIxwlMgU4O7PhhBEsGH44S8cD6htpz1RoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgEyYagR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2244606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:49:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2244606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5FB606A330;
+	Tue,  8 Dec 2026 17:51:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uHFUjxXb
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8629ef48703so55593a34.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:49:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796752197; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VLLa8+8FulfeQ3iEsvOUK7CCuwdImknCSAuKCOVBysJpKS6B/LS4RYR3J+hB7H2Hh8
-         JfVLH5jcuOhepm1FcwQRL809m1c1kztPwPpClSk7GQmJsJ/q6B6upGXejwVv7mSVp0+w
-         Pin5P3LXlrqwdkIwMjWD2yeBVxiEGec9i6mZEMs/DIpkQBW5EJEGt9X2kbDnBX2nyHj7
-         RIhgiI7KxC2UoAOD1iHGduNLH2xSh7BM5dQ/FqIQiYT+QKYc5NJq3sw8JE+slnfOwMWB
-         9QdAgSIk7BHHTQgMKfYXIsgCzB3Qu2onZB2XTHm1NjdAGOqk4/iDBQulDoaVYjEomBvq
-         6xdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
-        fh=reiQq1bKEq1C34IWS4ebzUYEuFwjHZiU7M84NsgtOS4=;
-        b=jeQ9IPSoaEGUCns0FUiayNCYh45vCyAEz/zRa+CCEBzIYjr3Pywa53AHbdHORpYXf2
-         +xsU9bSYW0UKM06VhzCh2rat50G11PsNbGGK6INbCVje7tThnvFGUc+t+yqcFwnYQLUp
-         OBJDeHqCyrzNolIt1ImW7cuXOujRiBmaVkrCxvdkvOHaCfJyQXplhSY2Nc8q9aBS2yTp
-         sAGq0VZI6HaLKwLydoCm93GXJETwqYOLwTtp1XIMqZZAFoADIgHi+uU4dCjCPMXTp5mS
-         gindY1Hq77vp/fh1HVMtirS2ZzHtsBb2YqWE+AGtc6IRqV6/htpzqHEhNTQolBTGzO/x
-         HHHA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796752197; x=1797356997; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
-        b=uHFUjxXbbMqQK2oG2dVFuUwr13zXtLZT7KNWCbH339dpXDpSknrqO3SxcsdtLhL54c
-         RJsNkvJGl3k5pgkTJRg4D6BYFjCSYQWx51atOB4xPbkytiXJgFo7BCmp4nMJGBXSh3DK
-         gUuFxXPJoFmtKSGJqh4MwbG9foihKGrbnpWsGDQNkWN7rMT4xpdgxa1D0JeARDpoJD+N
-         zlkCdc/lJQjx6Zz0zpIYkyUnGePGcZ8hdxJbf6MiAT2KvQ6vQXUZlEt6H8u1ufwFXytR
-         vqrQx8pqzGTgDiKcGe5EXsP4hmLEu06qpspLtImKLaa4GdFOuDmJupuPCCX/W19vkwch
-         7EQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796752197; x=1797356997;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
-        b=wrkGQ9E77R3SN47UON1FR0gy4T2Iesse4Uznv2MssqdvdvS9Xrhfb0odmkGV2RTYzx
-         4AjI3AWACdfu4PgiqyKTPVs1kb/SKUIIfUUknlZhcdHUXrPW/XlGJo+fr/xAeqDaJ05p
-         T5PYOc1UoNINXG/xMu+rLBY8ctvVtf2votRL/4La/ll4EER/Bjixr4lWmHq0WM1hNLOp
-         YdIM7ZOQ/XQmNjMgoADInlDJUmUudULjuirbPoip614uApx2wewRlJ0q+76TJH8/WUW8
-         lxi9vmm4PBzaojkm2Hn0MCrraN3bOdL5uz6I2K50Vc7HJoCUZehvB3eg4kdmU0Gw+WSN
-         g5DA==
-X-Forwarded-Encrypted: i=1; AL+hErEfYW97Wz5g+v+aaudzbiMl1gt0/M5ZUFRcws1V9g1Udx4zTEWQnLOxKEPyGfVpZmTtTIsGY6knE/Ksd70=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UWZ7iD2AXcE9q9wAfRlJZ4nIOjoCZ5X2NUt+aINZxDGaoo9R1
-	epSIwx5KC1COvH/nKhwrr9eqiIThPdE1nC4WDoct0SC6JG+iYLQZpWHs6ndNokCqPAQzPAH7Iqe
-	DhIPyHAhXu4hCSb2U2tY2zWSd3o+NuHY=
-X-Gm-Gg: AZFdTZcq9tp2iLK85rnaGQE/QNRRCi/5A2fcOkIuBd7khjBGMj7LI+kBuRxQUESDneq
-	5x8JKbTIZ6dzgFHPYHkzV8pCZ3vkudEQl15BeDNWr4TAGJVnwS7XPOh625Ci3OT7+am8q/plF/0
-	fh/TrZflk9SP5bC1eL5/ZETbEkua4KxZnEnlus2HlLfmjJPm+7efU9qhxIoNMbMCr/y+U/2okQB
-	nZLVO7V9hU0bWLeIoskrvGqz6B7vF9BopCdQwws5tEO+KFaeq00BXxoSsmPWiH9Zr/RENTVCXku
-	2ZSxgKWWxxC8kBsfPs20pbWvX1pSqW/tvgI4aErlsgDLfh7+/VTTeD1wg7icRSdPYbf24Ws5uyp
-	R7EXwMvdmI1XaP/VaZvaOoCcUmd4hl7nSC1eLTRXcrbPK1NUBKZic3V/rs4Boff3jHsuQkacolz
-	SfAzpiMa/eaiGPt6VvEInN5nohF+U8uS3K+3VEEWD6iRmQ9Cqy1HlcrOb0J2VPIFU=
-X-Received: by 2002:a05:6830:4491:b0:844:4959:e840 with SMTP id
- 46e09a7af769-8643c43d5e3mr33381a34.21.1796752196738; Tue, 08 Dec 2026
- 09:49:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgEyYagR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D351F00A10;
+	Tue,  8 Dec 2026 17:51:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796752274;
+	bh=0iqz2/t9/4gOcuRCVsYxe1Bjg+m0IVgsSXYsk0FrrpI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kgEyYagRnX08EvHWg8Zb1K8+Mmz7lHKdXh4Ko+IvzA8sl9HZd+luC5htUpCWGUhSw
+	 uyDSOG+z8SWQjRb5MfiwCslMcfy+djs47ERNlEsFwQnqdhCLH0BBTvPuZnK1bqzgRO
+	 BVw1TStnCXvpjUbVxdZb1m0+OpyYrtVu96+8US3WGqlo69/YznZvuud6zTKzlpJ3TT
+	 axT2WZptJRSxhVKlB+GtESsPU4jp0kxNojIsGESg/koTuuf+YWO0YsE2yE1XqTyMv0
+	 Jju6NVLJnYvUXeZlwPJNw2gkLm+WWJqNzRgOPPZUbVySP70PU5ZnQzyp+8a+L7QHK8
+	 jOb53Nwua4u6g==
+Date: Tue, 8 Dec 2026 17:51:12 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+	Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Andy Whitcroft <apw@canonical.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Andrea Arcangeli <aarcange@redhat.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Guillaume Morin <guillaume@morinfr.org>, Yang Shi <shy828301@gmail.com>, 
+	James Houghton <jthoughton@google.com>, Rik van Riel <riel@surriel.com>, 
+	Lance Yang <lance.yang@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>, 
+	Kiryl Shutsemau <kas@kernel.org>, Christian Brauner <brauner@kernel.org>, 
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>, Hongbo Li <lihongbo22@huawei.com>, 
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+	Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+	David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v3 32/33] mm/hugetlb_cgroup: charge faults to mm->owner
+Message-ID: <axhDBkyFMnas_mW5@thinkstation>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-32-c58829b0625c@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,61 +84,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
-In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Tue, 8 Dec 2026 09:49:20 -0800
-X-Gm-Features: Aa3M54q8QQ19Cwa4OpScCCnnIO3ucniArC6-wUKb_gEQbSyNt9cV7Un1Q2_LyPQ
-Message-ID: <CABOQOSUJSJHMUfSDo1nKGVfmY-x+d0bE1DdcOHMxFbgXAZOtKA@mail.gmail.com>
-Subject: Re: [PATCH net 0/2] net: ethernet: mtk_eth_soc: fix PDMA transmit DMA bookkeeping
-To: dormancygrace@gmail.com
-Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stefan Roese <sr@denx.de>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-32-c58829b0625c@kernel.org>
 
-On Tue, 8 Dec 2026 at 09:46, Gleb Pesin via B4 Relay
-<devnull+dormancygrace.gmail.com@kernel.org> wrote:
->
-> PDMA packs two buffers in one TX descriptor. Keep the skb until its
-> last descriptor completes, match each DMA mapping with its unmap call,
-> and clear the saved lengths so ring teardown skips completed mappings.
-> The first patch also corrects the shared mapping-error unwind, which is
-> used by QDMA as well.
->
-> These issues were identified by code inspection while developing the
-> MT7620 port. With these two patches applied to net at 06fe740f7bec,
-> mtk_eth_soc.o builds with W=1 and KCFLAGS=-Werror on little-endian MIPS
-> and arm64. The standalone pair has not been run on hardware. Earlier
-> WE826 tests covered a larger MT7620 integration tree, including active
-> teardown with DMA API debugging. No MT7628 or QDMA hardware reproduction
-> or DMA mapping failure injection is claimed here.
->
-> Codex assisted with analysis, preparation and validation.
->
+On Tue, Dec 08, 2026 at 03:50:24PM +0100, David Hildenbrand (Arm) wrote:
+> We can bypass hugetlb cgroup limits when a kernel thread faults in
+> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
+> charges the hugetlb cgroup of current, and kernel threads usually live
+> in the root cgroup, which has no limit.
+> 
+> For example, a KVM's async page fault repeats a fault of a vCPU that
+> just failed at the limit in a kworker, which then charges the root
+> cgroup:
+> 
+>     vCPU thread                     kworker
+>     ===========                     =======
+>     __kvm_mmu_faultin_pfn()
+>       hva_to_pfn(), FOLL_NOWAIT
+>         hugetlb_alloc_folio()
+>           charge fails
+>         KVM_PFN_ERR_NEEDS_IO
+>       kvm_setup_async_pf()
+>                                     async_pf_execute()
+>                                       get_user_pages_remote()
+>                                         hugetlb_alloc_folio()
+>                                           charges the root
+> 
+> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
+> allocate or reserve for an mm, like memcg does. If we don't allocate for
+> a specific mm, we use current->mm, again like memcg. Unlike memcg, which
+> falls back to the root cgroup, we fail the charge if the mm has no owner
+> (anymore), as we would otherwise bypass the limits again. As mm->owner
+> depends on CONFIG_MEMCG, nothing changes without it.
+> 
+> This changes the charged hugetlb cgroup in these scenarios:
+> 
+>  (1) Kernel threads that fault on a user mm, such as KVM async page
+>      faults, kvm_xen_set_evtchn() in the irqfd work item and
+>      iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
+>      of the root cgroup.
+>  (2) vhost kthread workers, which join the cgroups of the task that
+>      created them, now charge the cgroup of mm->owner.
+>  (3) With cgroup v1, threads of a process that are in different hugetlb
+>      cgroups now all charge the cgroup of mm->owner.
+>  (4) Processes that fault on the mm of another process, such as a
+>      userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
+>      /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
+>      target's mm->owner instead of their own cgroup.
+> 
+> ... which should just be the right thing to do.
+> 
+> This has low urgency, as it only affects hugetlb cgroup limits. Let's
+> not CC stable, as this might not be particularly easy to backport.
+> 
+> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
-> Gleb Pesin (2):
->       net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
->       net: ethernet: mtk_eth_soc: do not unmap completed PDMA TX buffers twice
 
-You might want to send this in too:
-https://github.com/dormancygrace/net-next/commit/c865cc487e7008aabd7a6616be5515b7541a657d
+Looks good to me,
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
 
-I can drop this from my patch series in v2.
-
->  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 32 ++++++++++++++++++++++-------
->  1 file changed, 25 insertions(+), 7 deletions(-)
-> ---
-> base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
-> change-id: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
->
-> Best regards,
-> --
-> Gleb Pesin <dormancygrace@gmail.com>
->
->
+-- 
+Cheers,
+Harry / Hyeonggon
