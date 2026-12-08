@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763083;
-	b=KRsv768OrW3o9Yge8PebpzJgq3b7VTBoCvY13UfUrhfg4gecAC79MvgDjs8YklYJVJKi
-	 7uT9ptiKKFE+kyVWE6DWu/a0SRL2xLQS/gPhzsn+mPLFjvnk8nmjSgUv6b53a7l6HsHs4
-	 +HVTDJtZd5hiwjb9/KPHAzTIGZZnP8u2eg2jHQnnray8VHEnQxIqUoM2IhoRsoPoGLDD+
-	 ufPtcaq2qcuJsqxelkpLfN8wPGkouTQyZnhQ42iRz3RzocWN6ND+h4UNdQPf5Cda3EicS
-	 XQDusoTEbwkA7wyGzMVwGnECJT16EihqG5Y/Z5JDeCjr9TdcOODNNoG0lFO/dnc0AKA==
+	t=1796763089;
+	b=aBQMNY60Trvlhk2z3SsjuwnVLolq6u4Vik5DQ5cf/iRYYXcfkLvQX6WVlp8dqQmSwqZd
+	 gY8yRWJ3h3vwZ7uF8etxPPmRETH4lwa7pXpFatUM81vQT5kdZ4s/jyDsMvA3qPMTIR7jC
+	 pBqZojhx8glInPm7aln+QihTrhb5K7Z2zU7+9ObWeMe99qWuJNLP3NkVlH7BCijf0Yrtc
+	 rcqSsbsiZDvrT/q7PdMsY5w8vjStNYpmBNZ9iASz5R+FDeK96ksft9E6pOFzqRIDRKSuJ
+	 qmUbHvLY0EKlZB6vIirKFEP19GucZobPaAg50qobV1KmiLd6LEzG9qnaxpfN0O1oOaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763089;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=z4zznYnWZmg5imGyiAo54o+JL/+ELC0YqHIYE7cGckk=;
-	b=YSTh6yLpbAiL6l1hvyHiVaDhvczjHeGDf0OhiI6H5/y2wMoQbpLYbwM/7yoqp1HTqwPw
-	 Cajqb8sL9qf5wFlAFKYe4eLYhpnQrZK8APfnqhhaNzNN65qhxnjKCzmbvHKZjMuL9KQIZ
-	 EtUXhWXkApD1gJuBe1kdq8miW/oERQh2Ix9y0+dnVBFA7Mcp5vlboABhl+6tiChRrPrl/
-	 8crVfnC7dC5f0QKmS0sqyLC/zaRgSfMxj3U+8APiHosy49D6dkOZ6tJ4IzccdALcJ0yqw
-	 QVfgDqg0lVDysGlLB8cEA5Hgdy0NQru8esiq8N6PGwF39eEOhegN7beX/I2qtjZcpVg==
+	bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
+	b=MQTShkR6NmDKUvdb/KzRHaSxmcG99O1nT9gUe6Eu/VJzDd2aN8TCOfp2zha2zGYVl5zb
+	 IcVnqo+iYdxJ2N5kZtxt9xQ8IRI9Zh9h++KsY1bZvoxlGSMtSQ97+s931kHF2ZPCiTzyV
+	 iNGk7bwQQYqkDVu0OdZHFaHvg7bt1jgZ8NFGOmH9Ks1pRH0gGXtzGzDeTGg9vASgD9K3F
+	 VyFe+w6qJ42mHVghGbhdAcPFEIss7izOQrMYnXtgwcSwI4LY8O8f08fXMkD55/fnR2t6+
+	 oqz8b8oGeX2FCk+6wirq0MzYz987IUo9ENGupGhe1YwSMYfP+fECooUYzwgjpcClz3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cbyNqUdh;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsLYl4q9;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255A1606A335
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 255A1606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F586606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F586606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cbyNqUdh
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b588e4bd7fso347941c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:51:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsLYl4q9
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-387568f8f14so223614eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:51:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796763082; x=1797367882; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796763088; x=1797367888; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=z4zznYnWZmg5imGyiAo54o+JL/+ELC0YqHIYE7cGckk=;
-        b=cbyNqUdhBjgqq/TvPuDsQGTf+TeWIE8EyIDbBTcapKewCMmfybDmZ8gQlKRcO9LmYN
-         qgBmem6SgsxIRdAOQXTI1i7F0HaaiAnPN47KLHGnCVL/rQc6cp4I1eyBDovEBWW5xw2l
-         At1Cn3egpekuy8qAQ5bbh68xJNDhpYhp/UvY1YpDfc7pZFVjPnIzE8PmkQYh/4iO+qrt
-         JsgGs51dXHU+2BPvPZrJ1N3za/Li1fgvKKmCyOZSwl9GqFY0IVrGUZfSyZy/XWd0GEkK
-         KV09a/GNPB9ZPuuh0CFIIRkTHRay6la6a3vP7rXT3suCCpq6FWJHmE5NCr8zMRT30NhB
-         d5IQ==
+        bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
+        b=QsLYl4q9Uu9b38Gu1YpHy4sLXN5vEc34YP9cZm5fyBahblBJLcuOgA02N+oS1+sXmY
+         9R7Kf5PsqCDEa8X4wGnoiU5fMFhFL5zfYEVWzQBIB+24YFt2lqN8/t+4GdcXbtiGayFS
+         tCVd6pbCPNbqvdXu4tHxFFULcmEHKFJ3ONGsOqsYWfFLRfX8VmhcsYieGBSEYVOiyPvw
+         bIW34u1ITbR2FCk0BM9Mv8Y1lerDs6FW7o3zx1AcWSucatB8TJ1Ae98BUgwJ1IqmYahD
+         /HISwnfbqOBxTKbxIEghN6KrZv1Ru+DXGwQDegYeLvYvgJt7nQ1Xf8grE0ybFcLC/1QQ
+         Oh9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763082; x=1797367882;
+        d=1e100.net; s=20260707; t=1796763088; x=1797367888;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=z4zznYnWZmg5imGyiAo54o+JL/+ELC0YqHIYE7cGckk=;
-        b=p1FYk/5WUx7lnIefesM//uLJ8SqP8NHwzCj4xmGWiWe4D/vT+PKYiQ38l6Jv8TNZhk
-         hJ/ekhZF71gGs0xvxijLr+5Qt8rSXx3UkY0fsxcJWS9tAMplNVuHxt4cs7PvFKvmTJug
-         pE8T25gWrsAGOneJNI30d+H6+LoQlU5Y7BdtjW5Jz0WT0mhH6sO5KPhTnGa7pXEyhyxw
-         pS64CdZXRy+kAJ9m31Awk4EF9U4syFUmOyULgSsw52JpChLUHnpeVWtJxbYdOS51fq9p
-         QdfNIAqGuGgyeBC4rSlE7gtlMcjjSfUoQ5rST1HVo0WTSkY8sciOS40Otiaanrc0cPiU
-         Ulpw==
-X-Forwarded-Encrypted: i=1; AL+hErHRVQZ3g0NjrMw8iNaGBcSJhw+3E4Ziv0eLgZmK/OUkBSdDJXhjYLq5dDy+KTqz7avMq53dnqU8/1IBCt8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4gRl+gKnhXM7xoNQXUZHOHsPDVFcPKofDA5kStXxSpaO2CgIw
-	hOvaSe3poEItUdow0PAZZiJ0YZOt4k/2hbK9Cjy6+lMR7LwrejTXXp02r88IbY0TI9P8qLZ4631
-	Dm3Yd7xNOdA==
-X-Received: from dlfz2-n1.prod.google.com ([2002:a05:701a:8442:10b0:1a7:f7dd:f258])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:ca08:b0:1b3:a22e:b74d
- with SMTP id a92af1059eb24-1b5fe88634bmr315858c88.34.1796763081947; Tue, 08
- Dec 2026 12:51:21 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:48:52 -0800
+        bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
+        b=fe8I41IW4CVytE9AVJN0Ml0HUsuLu6Ksm5OahyieBa3CN7btQH7bbUKda8pTXf+7C+
+         3d/bZxHCw3sg7RyFLG1kkB8jSe+fojLDjcE5hrpp9l+lgIhXfcpYWl4IIeMSIsq1+ZEO
+         tR8WEp/5CyLk/kLJnyEfB1nEByRLmn3J+FV5csRGmDkuoo8ElXwyBI7Sxsx8Xwn+aMYL
+         i5ljBUVEhZ3pI/8Dfssl2PR8PonKKwJ+vSJOIdad/SqWOpajFLg2p2bZeUQMLGucnaW3
+         cmU1xKt1D93SZ0IybDVEjHVO6CtrT1IJQxcGlk+aGm/tFPuwgT9wnNJpiaWOXQBq8GFp
+         RrrA==
+X-Forwarded-Encrypted: i=1; AL+hErGs4Y9fd1CM5OxxIRIoKZPtWyTvYqfIV+LBvQ84KN+yKFkXv8mKNHEpyue/Nh+9ushswU06DgZUTNOo9Ig=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEH2mTk7QYqiKm6TyHXFq21XZ9nFXShSFZgN/GFQb71Of0G3ugQ
+	2pupykrM12n3TuPpdsKiE+KVhOzltXn+eMPINHqg4COeVrQhZPsVLn89n8Rpw2yBc+4w57XQEQ+
+	d5PStk14c1w==
+X-Received: from dyaw20-n1.prod.google.com ([2002:a05:693c:4154:10b0:381:e4bb:7fb7])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf8d:b0:383:f646:9feb
+ with SMTP id 5a478bee46e88-389bc23be53mr535211eec.2.1796763087156; Tue, 08
+ Dec 2026 12:51:27 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:48:53 -0800
 In-Reply-To: <20261208204900.2063768-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208204900.2063768-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208204900.2063768-4-irogers@google.com>
-Subject: [PATCH v3 03/11] perf jevents: Replace ftw() with in-memory tree map
- and ignore backups
+Message-ID: <20261208204900.2063768-5-irogers@google.com>
+Subject: [PATCH v3 04/11] perf jevents: Support --gen-dir/--gen-manifest overlay
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -92,341 +91,145 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Refactor the repeated os.scandir()/ftw() passes and the stateful
-is_leaf_dir_ignoring_sys() helper in tools/perf/pmu-events/jevents.py
-into a single in-memory map of (arch, parents) -> {filename: path}
-populated by scan_arch_tree() and emitted by process_model_files().
-Grouping directly by parent directory also avoids misfiling JSON files
-that sort alphabetically after a sibling "sys" subdirectory.
+Previously jevents.py required all checked-in and generated JSON files
+to live under a single starting_dir, forcing out-of-tree builds to copy
+over a thousand checked-in JSON and CSV files into $(OUTPUT) before
+generating pmu-events.c and pmu-events-string.c.
 
-Harden directory and file discovery against backup and stray JSON files
-that previously broke builds by reusing metric.IsValidDirName() and
-metric.IsValidJsonFilename():
-- Skip hidden entries (including Emacs ".#*.json" lockfiles) and
-  directories containing dots (e.g. "skylake.bak/").
-- Skip multi-dot backup JSONs (e.g. "cache.bak.json", "cache.orig.json")
-  and git mergetool backups ("*_{BACKUP,BASE,LOCAL,REMOTE}_<pid>.json");
-  no checked-in file under pmu-events/arch/ matches these patterns.
-- Record JsonEvent.source_path so duplicate-event assertions report
-  both conflicting file paths.
+Add optional --gen-dir, --gen-manifest, and repeatable --gen-file CLI
+options so generated JSON files can be overlaid directly from a
+separate output directory without copying checked-in sources:
+- Ignore leftover generated filenames (legacy-cache.json,
+  extra-metrics.json, extra-metricgroups.json) in starting_dir when
+  --gen-dir is supplied.
+- When --gen-manifest or --gen-file is given, read only listed files
+  from --gen-dir so stale files left over from earlier builds are
+  ignored, validating both architecture and parent directory components
+  via metric.IsValidDirName().
+- Standalone invocations without --gen-dir remain unchanged.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/jevents.py | 184 +++++++++++++++----------------
- 1 file changed, 88 insertions(+), 96 deletions(-)
+ tools/perf/pmu-events/jevents.py | 79 ++++++++++++++++++++++++++++++--
+ 1 file changed, 75 insertions(+), 4 deletions(-)
 
 diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 50bfce7d07d4..9a481d824a30 100755
+index 9a481d824a30..2e72f5a8fef9 100755
 --- a/tools/perf/pmu-events/jevents.py
 +++ b/tools/perf/pmu-events/jevents.py
-@@ -91,6 +91,19 @@ _valid_keys: Set[str] = {
-     'ThreadMask', 'UMask', 'Unit',
- }
- 
-+
-+def _parents_match_model(parents: Sequence[str], model_arg: str) -> bool:
-+  """Return True if directory components match the --model filter."""
-+  if model_arg == 'all':
-+    return True
-+  models = model_arg.split(',')
-+  check_depth = models[0].count('/')
-+  if len(parents) <= check_depth:
-+    return True
-+  prefix = '/'.join(parents[:check_depth + 1])
-+  return 'test' in prefix or 'common' in prefix or prefix in models
-+
-+
- def file_name_to_table_name(prefix: str, parents: Sequence[str],
-                             dirname: str) -> str:
-   """Generate a C table name from directory names."""
-@@ -978,6 +991,7 @@ class JsonEvent:
-     legacy_cache_config = int(jd['LegacyCacheCode'], 0) if 'LegacyCacheCode' in jd else None
-     self.name = jd['EventName'].lower() if 'EventName' in jd else None
-     self.topic = ''
-+    self.source_path = ''
-     self.compat = jd.get('Compat')
-     self.desc = fixdesc(jd.get('BriefDescription'))
-     self.long_desc = fixdesc(jd.get('PublicDescription'))
-@@ -1118,6 +1132,7 @@ def _read_json_events_impl(path: str, topic: str) -> Sequence[JsonEvent]:
-   metrics: list[Tuple[str, str, metric.Expression]] = []
-   for event in events:
-     event.topic = topic
-+    event.source_path = path
-     if event.metric_name and '-' not in event.metric_name:
-       metrics.append((event.pmu, event.metric_name, event.metric_expr))
-   updates = metric.RewriteMetricsInTermsOfOthers(metrics)
-@@ -1134,24 +1149,22 @@ def read_json_events(path: str, topic: str) -> Sequence[JsonEvent]:
-     _json_cache[key] = _read_json_events_impl(path, topic)
-   return _json_cache[key]
- 
--def preprocess_arch_std_files(archpath: str) -> None:
-+def preprocess_arch_std_files(arch_std_files: Dict[str, str], arch: str) -> None:
-   """Read in all architecture standard events."""
--  for item in os.scandir(archpath):
--    if not item.is_file() or not item.name.endswith('.json'):
--      continue
-+  for filename, full_path in sorted(arch_std_files.items()):
-     try:
--      for event in read_json_events(item.path, topic=''):
-+      for event in read_json_events(full_path, topic=''):
-         if event.name:
-           _arch_std_events[event.name.lower()] = event
-         if event.metric_name:
-           _arch_std_events[event.metric_name.lower()] = event
-     except Exception as e:
--        raise RuntimeError(f'Failure processing \'{item.name}\' in \'{archpath}\'') from e
-+      raise RuntimeError(f"Failure processing '{filename}' in arch '{arch}'") from e
- 
- 
--def add_events_table_entries(item: os.DirEntry, topic: str) -> None:
-+def add_events_table_entries(path: str, topic: str) -> None:
-   """Add contents of file to _pending_events table."""
--  for e in read_json_events(item.path, topic):
-+  for e in read_json_events(path, topic):
-     if e.name:
-       _pending_events.append(e)
-     if e.metric_name and not any(e.metric_name == x.metric_name and
-@@ -1184,11 +1197,15 @@ def print_pending_events() -> None:
-   first = True
-   last_pmu = None
-   last_name = None
-+  last_path = None
-   pmus: Set[Tuple[str, str]] = set()
-   assert _args is not None
-   for event in sorted(_pending_events, key=event_cmp_key):
-     if last_pmu and last_pmu == event.pmu:
--      assert event.name != last_name, f"Duplicate event: {last_pmu}/{last_name}/ in {_pending_events_tblname}"
-+      assert event.name != last_name, (
-+          f"Duplicate event: {last_pmu}/{last_name}/ in {_pending_events_tblname} "
-+          f"(from '{last_path}' and '{event.source_path}')"
-+      )
-     if event.pmu != last_pmu:
-       if not first:
-         _args.output_file.write('};\n')
-@@ -1201,6 +1218,7 @@ def print_pending_events() -> None:
- 
-     _args.output_file.write(event.to_c_string(is_metric=False))
-     last_name = event.name
-+    last_path = event.source_path
-   _pending_events = []
- 
-   _args.output_file.write(f"""
-@@ -1279,24 +1297,12 @@ def get_topic(topic: str) -> str:
-     return 'metrics'
-   return topic.removesuffix('.json').replace('-', ' ')
- 
--def preprocess_one_file(parents: Sequence[str], item: os.DirEntry) -> None:
--  if item.is_dir():
--    return
--
--  # base dir or too deep
--  level = len(parents)
--  if level == 0 or level > 4:
--    return
--
--  # Ignore other directories. If the file name does not have a .json
--  # extension, ignore it. It could be a readme.txt for instance.
--  if not item.is_file() or not item.name.endswith('.json'):
--    return
--
-+def preprocess_one_file(parents: Sequence[str], filename: str, path: str) -> None:
-+  """Add strings and metricgroup descriptions from a JSON file to BigCString."""
-   assert _bcs is not None
--  if item.name.endswith('metricgroups.json'):
-+  if filename.endswith('metricgroups.json'):
-     metric_tblname = file_name_to_table_name('pmu_metrics_', parents[:-1], parents[-1])
--    with open(item.path, encoding='utf-8') as f:
-+    with open(path, encoding='utf-8') as f:
-       metricgroup_descriptions = json.load(f)
-     for mgroup in metricgroup_descriptions:
-       assert len(mgroup) > 1, parents
-@@ -1307,49 +1313,30 @@ def preprocess_one_file(parents: Sequence[str], item: os.DirEntry) -> None:
-       _metricgroups[metric_tblname][mgroup_bytes] = description
-     return
- 
--  topic = get_topic(item.name)
--  for event in read_json_events(item.path, topic):
-+  topic = get_topic(filename)
-+  for event in read_json_events(path, topic):
-     if event.name:
-       _bcs.add(event.build_bytes(is_metric=False), is_metric=False)
-     if event.metric_name:
-       _bcs.add(event.build_bytes(is_metric=True), is_metric=True)
- 
--def process_one_file(parents: Sequence[str], item: os.DirEntry) -> None:
--  """Process a JSON file during the main walk."""
--  def is_leaf_dir_ignoring_sys(path: str) -> bool:
--    for item in os.scandir(path):
--      if item.is_dir() and item.name != 'sys':
--        return False
--    return True
--
--  # Model directories are leaves (ignoring possible sys
--  # directories). The FTW will walk into the directory next. Flush
--  # pending events and metrics and update the table names for the new
--  # model directory.
--  if item.is_dir() and is_leaf_dir_ignoring_sys(item.path):
--    print_pending_events()
--    print_pending_metrics()
--
--    global _pending_events_tblname
--    _pending_events_tblname = file_name_to_table_name('pmu_events_', parents, item.name)
--    global _pending_metrics_tblname
--    _pending_metrics_tblname = file_name_to_table_name('pmu_metrics_', parents, item.name)
--
--    if item.name == 'sys':
--      _sys_event_table_to_metric_table_mapping[_pending_events_tblname] = _pending_metrics_tblname
--    return
- 
--  # base dir or too deep
--  level = len(parents)
--  if level == 0 or level > 4:
--    return
-+def process_model_files(parents: Sequence[str], files: Dict[str, str]) -> None:
-+  """Emit event and metric tables for one model (or sys) directory."""
-+  global _pending_events_tblname
-+  global _pending_metrics_tblname
-+  _pending_events_tblname = file_name_to_table_name('pmu_events_', parents[:-1], parents[-1])
-+  _pending_metrics_tblname = file_name_to_table_name('pmu_metrics_', parents[:-1], parents[-1])
-+  if parents[-1] == 'sys':
-+    _sys_event_table_to_metric_table_mapping[_pending_events_tblname] = _pending_metrics_tblname
- 
--  # Ignore other directories. If the file name does not have a .json
--  # extension, ignore it. It could be a readme.txt for instance.
--  if not item.is_file() or not item.name.endswith('.json') or item.name.endswith('metricgroups.json'):
--    return
-+  for filename, path in sorted(files.items()):
-+    if filename.endswith('metricgroups.json'):
-+      continue
-+    add_events_table_entries(path, get_topic(filename))
- 
--  add_events_table_entries(item, get_topic(item.name))
-+  print_pending_events()
-+  print_pending_metrics()
- 
- 
- def _metricgroup_table_fields(metric_tblname: str) -> Tuple[str, str]:
-@@ -2188,25 +2175,6 @@ def main() -> None:
-       return path
-     raise argparse.ArgumentTypeError(f'\'{path}\' is not a valid directory')
- 
--  def ftw(path: str, parents: Sequence[str],
--          action: Callable[[Sequence[str], os.DirEntry], None]) -> None:
--    """Replicate the directory/file walking behavior of C's file tree walk."""
--    assert _args is not None
--    for item in sorted(os.scandir(path), key=lambda e: e.name):
--      if _args.model != 'all' and item.is_dir():
--        # Check if the model matches one in _args.model.
--        if len(parents) == _args.model.split(',')[0].count('/'):
--          # We're testing the correct directory.
--          item_path = '/'.join(parents) + ('/' if len(parents) > 0 else '') + item.name
--          if 'test' not in item_path and 'common' not in item_path and item_path not in _args.model.split(','):
--            continue
--      try:
--        action(parents, item)
--      except Exception as e:
--        raise RuntimeError(f'Action failure for \'{item.name}\' in {parents}') from e
--      if item.is_dir():
--        ftw(item.path, list(parents) + [item.name], action)
--
-   ap = argparse.ArgumentParser()
-   ap.add_argument(
-       '--compress',
-@@ -2232,6 +2200,7 @@ such as "arm/cortex-a34".''',
+@@ -2186,6 +2186,34 @@ def main() -> None:
+           'blocks indexed by (block_id << 16) | sub_offset (e.g. zlib,none)'
+       ),
+   )
++  ap.add_argument(
++      '--gen-dir',
++      type=dir_path,
++      default=None,
++      help=(
++          'Optional root directory of generated JSON files laid out in the '
++          'same <arch>/... hierarchy as starting_dir, overlaid without copying '
++          'checked-in source JSON files'
++      ),
++  )
++  ap.add_argument(
++      '--gen-manifest',
++      default=None,
++      help=(
++          'Optional file listing generated JSON paths relative to --gen-dir '
++          '(whitespace-separated); when given, only listed files are read '
++          'from --gen-dir so stale files are ignored'
++      ),
++  )
++  ap.add_argument(
++      '--gen-file',
++      action='append',
++      default=[],
++      help=(
++          'Generated JSON path relative to --gen-dir (may be repeated); '
++          'behaves like entries in --gen-manifest'
++      ),
++  )
+   ap.add_argument('arch', help='Architecture name like x86')
+   ap.add_argument('model', help='''Select a model such as skylake to
+ reduce the code size.  Normally set to "all". For architectures like
+@@ -2200,6 +2228,8 @@ such as "arm/cortex-a34".''',
    ap.add_argument('output_file', nargs='?', default=None)
    ap.add_argument('output_string_file', nargs='?', default=None)
    _args = ap.parse_args()
-+
++  if (_args.gen_manifest or _args.gen_file) and not _args.gen_dir:
++    ap.error('--gen-manifest and --gen-file require --gen-dir')
+ 
    if _args.output_file:
      _args.output_file = open(_args.output_file, 'w', encoding='utf-8')
-   else:
-@@ -2271,7 +2240,7 @@ struct pmu_table_entry {
- """)
-   archs = []
-   for item in os.scandir(_args.starting_dir):
--    if not item.is_dir():
-+    if not item.is_dir() or not metric.IsValidDirName(item.name):
-       continue
-     if item.name == _args.arch or _args.arch == 'all' or item.name == 'test' or item.name == 'common':
-       archs.append(item.name)
-@@ -2280,18 +2249,39 @@ struct pmu_table_entry {
-     raise IOError(f'Missing architecture directory \'{_args.arch}\'')
+@@ -2254,7 +2284,8 @@ struct pmu_table_entry {
+       arch: collections.defaultdict(dict) for arch in archs
+   }
  
-   archs.sort()
--  import concurrent.futures
--  tasks = []
--  def collect_json(parents: Sequence[str], item: os.DirEntry) -> None:
--    if len(parents) == 0:
--      return
--    if item.is_file() and item.name.endswith('.json') and not item.name.endswith('metricgroups.json'):
--      tasks.append((item.path, get_topic(item.name)))
-+  arch_std_files: Dict[str, Dict[str, str]] = {arch: {} for arch in archs}
-+  arch_model_files: Dict[str, Dict[Tuple[str, ...], Dict[str, str]]] = {
-+      arch: collections.defaultdict(dict) for arch in archs
-+  }
+-  def scan_arch_tree(arch: str, path: str, parents: Tuple[str, ...]) -> None:
++  def scan_arch_tree(arch: str, path: str, parents: Tuple[str, ...],
++                     skip_generated: bool) -> None:
+     """Populate arch_std_files and arch_model_files from a directory tree."""
+     assert _args is not None
+     for item in sorted(os.scandir(path), key=lambda e: e.name):
+@@ -2264,15 +2295,55 @@ struct pmu_table_entry {
+         next_parents = parents + (item.name,)
+         if len(next_parents) > 4 or not _parents_match_model(next_parents, _args.model):
+           continue
+-        scan_arch_tree(arch, item.path, next_parents)
+-      elif item.is_file() and metric.IsValidJsonFilename(item.name):
++        scan_arch_tree(arch, item.path, next_parents, skip_generated)
++      elif item.is_file() and metric.IsValidJsonFilename(
++          item.name, skip_generated=skip_generated):
+         if len(parents) == 0:
+           arch_std_files[arch][item.name] = item.path
+         elif len(parents) <= 4:
+           arch_model_files[arch][parents][item.name] = item.path
+ 
++  skip_src_generated = bool(_args.gen_dir)
+   for arch in archs:
+-    scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', ())
++    scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', (), skip_src_generated)
 +
-+  def scan_arch_tree(arch: str, path: str, parents: Tuple[str, ...]) -> None:
-+    """Populate arch_std_files and arch_model_files from a directory tree."""
-+    assert _args is not None
-+    for item in sorted(os.scandir(path), key=lambda e: e.name):
-+      if item.is_dir():
-+        if not metric.IsValidDirName(item.name):
++  if _args.gen_dir:
++    if _args.gen_manifest or _args.gen_file:
++      gen_rel_paths: list[str] = []
++      if _args.gen_manifest:
++        with open(_args.gen_manifest, encoding='utf-8') as f:
++          gen_rel_paths.extend(f.read().split())
++      gen_rel_paths.extend(_args.gen_file)
++      for raw_rel in gen_rel_paths:
++        rel_path = raw_rel.strip().replace('\\', '/')
++        if not rel_path:
 +          continue
-+        next_parents = parents + (item.name,)
-+        if len(next_parents) > 4 or not _parents_match_model(next_parents, _args.model):
++        parts = rel_path.split('/')
++        if len(parts) < 2:
++          raise ValueError(f"Invalid generated JSON relative path '{rel_path}'")
++        arch = parts[0]
++        if not metric.IsValidDirName(arch):
++          raise ValueError(f"Invalid generated JSON architecture in '{rel_path}'")
++        if arch not in arch_model_files:
 +          continue
-+        scan_arch_tree(arch, item.path, next_parents)
-+      elif item.is_file() and metric.IsValidJsonFilename(item.name):
++        parents = tuple(parts[1:-1])
++        if any(not metric.IsValidDirName(p) for p in parents):
++          raise ValueError(f"Invalid generated JSON directory in '{rel_path}'")
++        filename = parts[-1]
++        if not metric.IsValidJsonFilename(filename):
++          continue
++        full_path = os.path.join(_args.gen_dir, rel_path)
++        if not os.path.isfile(full_path):
++          raise FileNotFoundError(f"Missing generated JSON file '{full_path}'")
 +        if len(parents) == 0:
-+          arch_std_files[arch][item.name] = item.path
-+        elif len(parents) <= 4:
-+          arch_model_files[arch][parents][item.name] = item.path
++          arch_std_files[arch][filename] = full_path
++        elif len(parents) <= 4 and _parents_match_model(parents, _args.model):
++          arch_model_files[arch][parents][filename] = full_path
++    else:
++      for arch in archs:
++        gen_arch_path = f'{_args.gen_dir}/{arch}'
++        if os.path.isdir(gen_arch_path):
++          scan_arch_tree(arch, gen_arch_path, (), skip_generated=False)
  
-   for arch in archs:
--    arch_path = f'{_args.starting_dir}/{arch}'
--    preprocess_arch_std_files(arch_path)
--    ftw(arch_path, [], collect_json)
-+    scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', ())
-+
-+  import concurrent.futures
-+  tasks: list[Tuple[str, str]] = []
-+  for arch in archs:
-+    preprocess_arch_std_files(arch_std_files[arch], arch)
-+    for parents in sorted(arch_model_files[arch]):
-+      for filename, full_path in sorted(arch_model_files[arch][parents].items()):
-+        if not filename.endswith('metricgroups.json'):
-+          tasks.append((full_path, get_topic(filename)))
- 
-   with concurrent.futures.ProcessPoolExecutor(max_workers=_parallel_worker_count(len(tasks)),
-                                               initializer=_init_worker,
-@@ -2300,8 +2290,12 @@ struct pmu_table_entry {
-       _json_cache[(path, topic)] = events
- 
-   for arch in archs:
--    arch_path = f'{_args.starting_dir}/{arch}'
--    ftw(arch_path, [], preprocess_one_file)
-+    for parents in sorted(arch_model_files[arch]):
-+      for filename, full_path in sorted(arch_model_files[arch][parents].items()):
-+        try:
-+          preprocess_one_file(parents, filename, full_path)
-+        except Exception as e:
-+          raise RuntimeError(f"Action failure for '{filename}' in {list(parents)}") from e
- 
-   assert _bcs is not None
-   use_blocks = bool(_args.output_string_file) and _args.compress[0] != 'none'
-@@ -2352,10 +2346,8 @@ struct pmu_table_entry {
- """)
-     _args.output_file.write('const char *pmu_events__get_string(uint32_t offset);\n\n')
-   for arch in archs:
--    arch_path = f'{_args.starting_dir}/{arch}'
--    ftw(arch_path, [], process_one_file)
--    print_pending_events()
--    print_pending_metrics()
-+    for parents in sorted(arch_model_files[arch]):
-+      process_model_files(parents, arch_model_files[arch][parents])
- 
-   print_metricgroup_tables()
-   print_mapping_table(archs)
+   import concurrent.futures
+   tasks: list[Tuple[str, str]] = []
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
