@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712098;
-	b=KtqNjjNu311Xvi7rYeVX0yx2rDniUGxXUbIC/5FGHN3btENfsuR6/xDfnsw4D5AN0VhH
-	 Vw6Xhy1sCLIGzhItZ66/pyO/ZGJNlJNxlJ/gr9Pox2sdfYN5df5mUkx+LoOVAJr9FVi+4
-	 9eQtwUgXUKmqkEOSLS6myiOc2AG4pP72K7rf38Sn9Sp5uqjnJzioHzshDioHO30UFDX1Z
-	 10VbIuhll25VD578SN0+Kp7ApWILXdASNi2NkEuvfFRaE22rSTabHWkFpKX6UPC72L59s
-	 NaACWCDCr+VsZSJhjR5eOLJpcAopqmYoSx4aB2knqUull7DhN71waWelPTZLtc319nw==
+	t=1796712122;
+	b=RMdSyFGxqsRg0ReQeWHLnx7GUdrVVszjamKX2I32J+4MvsKouG0hxzT4XrQPUaW0B1tb
+	 +ULof9I/SiemlC4QWAtMKataSY6pWpRiJ/GFfKxCkhVfwHFKj8kH7ltzxjKh9I5cdJX33
+	 MJLFUq+PQIiwkjudY1HiM2POD3EQFu8ya+qBEISm1u6wNaVO8A2P1/UfJpbBl69+q7rBp
+	 AHAUXlpMArHPfz+THEMtOKtl23jn9D8JDnX1T9DGdoIiBwR2a8evZFr9/IK4KmbfoXU9E
+	 ZSHkpvJ4cogsCBCGMN+MIE7rIAxMjGTfZUsHswQ4MyQL5wnRbF2AqrlvyCBhCTh5UXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712098;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Mime-Version:Content-Type:To:
-	 Cc:X-Lms-Return-Path:X-Original-From:References:Subject:Message-Id:
-	 In-Reply-To:X-Mailer:Content-Transfer-Encoding;
-	bh=74/qOwZWC5WGRVGwp3tqjNLd4knWpJEbsKke1v1QqBg=;
-	b=y5oM1PjPN1H7m5tIIumwcnEoVnqXJeJkX4LpeyxEat8uiyOPnBqs/FYVOS9jOvjfvlA/
-	 hKvUqnHE6sUfMa4wC3hid8TP938TLHTVC+0lYlNsqjk2Ndq3e3Mi+bmG7dUZzIySUgein
-	 0pZG06yrzrLca2kPl+a+uRuKQTFYbUGYSLV9oEvDQhDtVFhr9QtIYX0SVkl+1J7ns6cBy
-	 ze+vCx5H10FLucKTrkGasN+6MyvmmrtdUzkBM47V/P5isGiy3TsGPUezcS3bw1urZcDpg
-	 ZZbry5FFCcNRwTAGegEmwRGLaWT/sPMD+Zb6H4wBH9v8IhacD1IjAd4EXdzhsyteFZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712122;
+	h=DMARC-Filter:DKIM-Signature:Subject:Message-Id:Mime-Version:
+	 Content-Transfer-Encoding:To:Cc:References:X-Mailer:From:In-Reply-To:
+	 Date:X-Original-From:X-Lms-Return-Path:Content-Type;
+	bh=WtCiZ+EzwWZwGQvOdc0b3QkMP2N2iNPDuy8F1TBjgcg=;
+	b=W+vxMpWdeRhsmPNdDA4x3DKyGSOuxsrBJBLsVNx9giKF4dKcqwZzVKRNsvqvlnjy6G6V
+	 yqT3ldkKBupavR7LksRCZhr8aLlhp0XRiJ0UKnI7ys8GI0uHwccPKXwigCF1V0BXwQTjv
+	 qmsGnfz0/cXc2im7C7miWSPnA/CZKqwht0Ahl+Rb2U8Ae7q13oGzpK7W0d5EpVNvAGLcw
+	 AknXehTw54VOombpwI3tHtcJuF3xElY7j1YD1j/fHk6qRfUBUnEr/XcC7vJSI3CDcmROU
+	 2ge9jHmGDBK4AdDgZ0CngCkhZkOjkAv9Nxg0fIonZFpqsZHK6UGUwb/zWdJDrXDSRjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=KrDvZf0X;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VEsZbBjg;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03754606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03754606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F92606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:42:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F92606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=KrDvZf0X
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VEsZbBjg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796712086; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796712116; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=74/qOwZWC5WGRVGwp3tqjNLd4knWpJEbsKke1v1QqBg=;
- b=KrDvZf0XdoHHM/8UuA5CucT9VFeP9PMf2DOnwcmWxMFjmq0BoOI/MCntsUndYlRHCvGKEP
- Kx82CBx/bUBja2IsuVURXucDAWa6zLvjspX1PpjlYvdpaqXPm05+yoKxWysibJfzqxBVeF
- HRXyjZn1jZvhABMwrpDo4/Sn2EN5sPskJDRNyS9bXxARCRJlmLatRWl6C5eHO7Wtlg+n5L
- svJN7y3ZqFARfrWSfjEKsrDik1LeYgjhxN/gvhavPyG/6s3BSQJoUbii6/Prh+0sLTci5K
- WMe4p2GtD3b8DKl2tkW8DSOOh4X5Jr0FH9Ay9vvX6+qqbKoF8Qwd2t5KHGIJDw==
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Date: Tue,  8 Dec 2026 14:40:39 +0800
+ bh=WtCiZ+EzwWZwGQvOdc0b3QkMP2N2iNPDuy8F1TBjgcg=;
+ b=VEsZbBjgLbQbMKVelLni0um9b4v21g+8Q9lsZlbI7bKo+qTfusiaSeUoXJmbFMXjvchTpt
+ GpVMn4Ug6D7VY09f9idXFacRTFQjp+17qwQHRqgLepO/hzNRC53tiNpC83yLQnqpzE4+Ya
+ pw6rnHQ6nbkiZJQbCyo3DFkKCbDDvt5CZs5gFrfDzyCRwRsc6RgkPGNj2V0mTirNRGN0fO
+ GzjGjVkoLVZL9ORbmnMQsj4f/hqPzkECklm7DonEEVvrfsyEf1YMloBq6izIGuM6tWgWzo
+ VsMyJJFdph0A9penAD9EihqDQkcqteovEOH4BkskfgRhb7wANcj2vilG8StkHg==
+Subject: [PATCH net v2 2/3] tap: reject oversized skb head allocations
+Message-Id: <20261208064041.21819-3-zhaogongyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +54,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 To: <netdev@vger.kernel.org>
 Cc: "Willem de Bruijn" <willemb@google.com>, 
 	"Jason Wang" <jasowangio@gmail.com>, 
@@ -65,57 +65,46 @@ Cc: "Willem de Bruijn" <willemb@google.com>,
 	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
 	"Narcisa Vasile" <narcisav.kernel@gmail.com>, 
 	<linux-kernel@vger.kernel.org>
-X-Lms-Return-Path: <lba+26b17a694+c7466d+vger.kernel.org+zhaogongyi@bytedance.com>
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
 References: <20261208064041.21819-1-zhaogongyi@bytedance.com>
-Subject: [PATCH net v2 1/3] tun: reject oversized skb head allocations
-Message-Id: <20261208064041.21819-2-zhaogongyi@bytedance.com>
-In-Reply-To: <20261208064041.21819-1-zhaogongyi@bytedance.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Transfer-Encoding: 7bit
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+In-Reply-To: <20261208064041.21819-1-zhaogongyi@bytedance.com>
+Date: Tue,  8 Dec 2026 14:40:40 +0800
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b17a6b2+9f843c+vger.kernel.org+zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 
-tun_alloc_skb() moves payload beyond the page-fragment capacity into
-the linear head without checking the resulting allocation size.
-If the head exceeds KMALLOC_MAX_SIZE, kmalloc_reserve() retries
-without __GFP_NOWARN for tasks eligible for pfmemalloc reserves. This
-can trigger a warning and panic when panic_on_warn is enabled:
+tap_alloc_skb() moves payload beyond the page-fragment capacity into
+the linear head. If the resulting allocation exceeds KMALLOC_MAX_SIZE,
+the retry in kmalloc_reserve() for pfmemalloc reserves can warn.
 
-  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x111/0x140
-  Call Trace:
-   kmalloc_reserve
-   __alloc_skb
-   alloc_skb_with_frags
-   sock_alloc_send_pskb
-   tun_get_user
-   tun_chr_write_iter
+Check the final aligned head size, including headroom and
+skb_shared_info, before calling sock_alloc_send_pskb(). Return
+-EMSGSIZE through the existing error path for oversized heads.
 
-Reject requests whose aligned head, including headroom and
-skb_shared_info, exceeds KMALLOC_MAX_SIZE with -EMSGSIZE before
-allocation.
-
-Fixes: ce7c7fef1473 ("net: tun: change tun_alloc_skb() to allow bigger paged allocations")
-Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
+Fixes: 37dfe5b8ddeb ("net: tap: change tap_alloc_skb() to allow bigger paged allocations")
+Suggested-by: Willem de Bruijn <willemb@google.com>
 Cc: stable@vger.kernel.org
-Cc: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: Narcisa Vasile <narcisav.kernel@gmail.com>
 Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 ---
- drivers/net/tun.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/tap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 95bda80bed255487c58bf40574b9a70910c9ac90..fa2780424e32af3afad823ac29a9a0854b9b1322 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -1570,6 +1570,9 @@ static struct sk_buff *tun_alloc_skb(struct tun_file *tfile,
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index 86af3b926c2a5b0c617beadb1994f607417ddbbb..a18ac782d11d86e589569e2fc1a80a572f7921e7 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -559,6 +559,11 @@ static inline struct sk_buff *tap_alloc_skb(struct sock *sk, size_t prepad,
  
  	if (len - linear > MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER))
  		linear = len - MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER);
-+	if (unlikely(SKB_HEAD_ALIGN(prepad + linear) > KMALLOC_MAX_SIZE))
-+		return ERR_PTR(-EMSGSIZE);
++	if (unlikely(SKB_HEAD_ALIGN(prepad + linear) > KMALLOC_MAX_SIZE)) {
++		*err = -EMSGSIZE;
++		return NULL;
++	}
 +
  	skb = sock_alloc_send_pskb(sk, prepad + linear, len - linear, noblock,
- 				   &err, PAGE_ALLOC_COSTLY_ORDER);
+ 				   err, PAGE_ALLOC_COSTLY_ORDER);
  	if (!skb)
 -- 
 2.39.5 (Apple Git-154)
