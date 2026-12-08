@@ -1,75 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745936;
-	b=SxFGCYdlYZyw6Vj/M315olAoQGL1ZdVDZYtU3pgdazGPkFYn/b20is1c9kfhsQO2lVlo
-	 RO4TpHDeuEZ7LQ2hWlU6WwFgPObTSzs005rJy5QKu6fEMCJczYAoh47pOLv2lkmoHJZui
-	 tsdYNesp6firWHt98iuP315hPrQYPBFcuBWOOrF5IARJEu0kh/3SWw5lxuEdUTZyrtCij
-	 eeuG8ESRW+UFmQJeuQ28L4/xEjzqBKgBTyR+I/iOCnaM2VngcG4vLVWRvQlnm8JZP9ief
-	 brYMPA7GwZk2fmoF369cpIywHtU3zTbX59KgRSm9IMboWtsY73B1/M3CnG+aCotB99A==
+	t=1796745951;
+	b=s+U/W1iPPB4v/8dEzX/a1L7l0a+/ai9MvtmPfy4kNpEYez38RNhkTvS8/JzpSTcytZcX
+	 ULtdqIRUFWboFCFYu4Gakwx6AAN8RRa34JsdlHZ/fJ+9ozp0O24MIlY9hkDWS5YezkClz
+	 jA6ny7QjPf6SyTfF774N8PDEMrKiG1SkH3bQ29TuCpF5H3qPhptZsV7PFzF1aW7LvykqL
+	 /aGz/B/1zZ1zaZnT0w7tbBg5WPDyvnOVnpqBZ1bJbihuxkpBIxqBmH0vjHo18PcI2jmw1
+	 Y4BbN8ro/a4lBfNLQ64P1Wp6iVTaWdLXqtSMHHx3MtfbSklOnObwQF6ALFuBzV58Ujw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745936;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=m6awbEEazH0qkmYx3m6Ja0xYj74PqnOtHcnde4LT9Ks=;
-	b=eWHf8YvwdV0U2puiK/49FuCxPLhzRtMcjk0kQ6VPOFP9n4H/2FFMlurIsZHamPoujkkd
-	 cCgVTgEDiyfKD/tTya5F69CRF31N0Vg1K264dFYG6HCpaDM8lZ4okMenB5Cm4eYChAe4x
-	 rGgcRhay14qrj5P9SLmqK3lkb7YNV+o0vOhZQom9gS7kZjvGSNSEGZzf+x7/iM/OKIIRO
-	 gtQf/UydiGcx7tWm4HgNkVaCID6xS/OV9jW3Nhjk2VRGdiHZaV+lftquot9jB8CiodvQz
-	 80oJBKxOy4h/1anAit7Zs1BdvuDenBi8IyvhO9DEir1nUkKFV7mc2tFmNjpuJbh1hXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745951;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+OGzRhKDmZgUEY0voiBxcLn1mOuGqfVcJeowqb14w7I=;
+	b=5qMy3w7VF/VOpOk6vFfZCC006YMH7tZ7SufbaKQCOhkzAqZAP+AOsRWPJe1DWfwdxzqv
+	 HoqDkDw7QttoXmjoUp7/GQT7S8kdzPw4bzogkz2KgDBbX5Cel00XjuY8rVQvxI/lkRAG6
+	 uyFdckmoxtb9AMsWAG2pCmsNM4ZeR8TTlZrn6hevIPV7R3DuDsYMQtIRRzN4P352S5Nz7
+	 SvTD2q7tXKSxDghfb+jKpXa2IkHdHkm7ToK9+/ZUJmGccJpWxfeBBVmm07aD4Do4boR6B
+	 g4cbtUMY5cmnqkj2cHGI//oWGznoBHu7E9/8aLSZX8jq9OV1qAvIBs3WASURVc2CD7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H1qwoVft;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FDBjCbG6;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428E3606A31D;
-	Tue,  8 Dec 2026 16:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428E3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B736606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B736606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H1qwoVft
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0173140E0279;
-	Tue,  8 Dec 2026 16:05:33 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id r9GA33blsidh; Tue,  8 Dec 2026 16:05:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796745928; bh=m6awbEEazH0qkmYx3m6Ja0xYj74PqnOtHcnde4LT9Ks=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H1qwoVftZwwBEaWOTxwu6oHU5n8XumK9bERggrfECjdZXzn70TE+vWAWN66e/1jcl
-	 6dX8oqEBdV8utkJ+G/tPQIGCA8lZT9U+UGgNt9+bgGCBdsFMvI0F/gfh6Tk9Bplwgt
-	 lI2xYxrYiMhaSmmLLmAvFKgTDgR242wEfzJ3VQGUOcKoCZU+dx0lA0wjaF6RP2OhMN
-	 iuWodneRPJgkffrjU5Ki1EBl/v+MW6EHgJ/Mjs32UFSe8ldMOiwO/kaEp0nKwhTPty
-	 jNkZCn3wwBd3LfBCGWgXFbq8NMqqfmqQ1U2utX1+G8/NXa6E7rR0VN/Qzn82uQNVa0
-	 kd/AYBMnMIN8jcV1j1LXRIjovNv8ma2BqdSXEvx1mgd78laRrLTzwDST/1uPYbB+e8
-	 0cJVlg/8Aqzhp7c2t7n75MQJaDqT1d8RIuSUalr9lJXGORl1E8SIkaV/9ZlB+jzYc3
-	 PFdeO10nysp2lH0L0rp2SjjG9XcX6Ybjpv5Kait6s6Av6RzLaaXANV+4XUEDfvrqvs
-	 ZjYhOPRQ5QMxAxV8rtqyWEa/DXnRAky9R/ZQVk21Wvc8iBlv2RUSz0OgHuZY3Z/lQV
-	 0iSsqF+EXG0NTSVtXZVFqL6qjwPQicMZAm1esn3m8ZdVxwUAj6bWO2thZcdmG3W2t6
-	 xNEaMG4hR6F7TcJESDpMHz2o=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5034440E026E;
-	Tue,  8 Dec 2026 16:05:23 +0000 (UTC)
-Date: Tue, 8 Dec 2026 08:05:20 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Rounak Das <rounakdas2025@gmail.com>
-Cc: Dinh Nguyen <dinguyen@kernel.org>, Tony Luck <tony.luck@intel.com>,
-	linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC/altera: Refactor exit paths in altr_portb_setup()
-Message-ID: <20261208160520.GAaxgqwAQEruA7ko_U@fat_crate.local>
-References: <20261001171556.57548-1-rounakdas2025@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FDBjCbG6
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso54966365e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:05:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796745949; x=1797350749; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+OGzRhKDmZgUEY0voiBxcLn1mOuGqfVcJeowqb14w7I=;
+        b=FDBjCbG6yUshfoJfqh6rdT71/FKhCOjHJ+myUMzI4btnFgT6JBPOwjg3VPnNKVGPgt
+         WFbqxh5C6za7/Vls1C5O1rHynZMsPWN7gQQUVJCw7b8H5BDf+61xc2INMzE8pCH3PD4h
+         SA3zmJosYarIJppJ3q6bTo7N8K569ED+OcghUqqLTGhXDCBTkKWTubTg6H7yJvgw9j4Z
+         mbfbGAqimKew0ENf1Mxd99Y3tr1fT6mOCb6scI5XmVWqlFOR6eoKjNofsY0jcbIbYbyc
+         3w5DCsSHY6MY4noQezK2k8KaBrUOMBTiE4uOrY0rmkv15d/hvi1aoKh6qMaTLmDJ/2XR
+         xCYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796745949; x=1797350749;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+OGzRhKDmZgUEY0voiBxcLn1mOuGqfVcJeowqb14w7I=;
+        b=SkFEf/3s4n5hsDB0OaOkHrbIolT98oEOnK4OoBTUWowY3ysg/OzSuu+bN71m697+jK
+         j9lJ8na7ynZhKhHRTd5L8mzslMxaa5CtvkOIBlIUjmsBwByP2cr7qZFxWYdxOssa6IgI
+         bSV6/3fNLFIy++4ZLPDIAaCEz+kMirTva54uoPYipiq5i78ckWLftXDuqPDE9hAGd8Zb
+         BYxI//tdffCU/yxwmfPmTIdHxtOVGmfz+zfLBou9D8cwJ4N+HRq253gD/yAOKN7dalrH
+         TL3ZHCp+u5OBu06uByDgH4WV9jgZTfYtzV17Cot+UfLGDYS/mlB3akWMQRFVHhJpYfay
+         F2Ug==
+X-Forwarded-Encrypted: i=1; AL+hErEvWMw7s22onvsK+dqmoFYHOUsumK4SRNZScfCAVeHdL8uZvbwN/+W+SRNOljzS6jQBUxGEckFZVrOeE60=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/fDcUICHzF5n+F/Zir2Grvlt6saWFYRApGDXtjrvswt6L6vFq
+	bJJDju6QAGV+ym4iq5Uu2AX11VfyPwsDxCOq51E1eCUqM7Y6K9wcK4zDKV33OUUvfEA=
+X-Gm-Gg: AZFdTZcLdwnoYa3YCeGYIkBHokQzFdKeWHDXu3igy7DCP/1be8SrtXdxEDevfFOjBhp
+	5STx7GRyeLpR+mMdCtlYMYc47Jx5sznjZQ7fQJTx7xbvYr/cj+2/darhDQcr7x+MBKIzm2mRGcV
+	aceMAU8nmBrQtxL3TveeP5K781eQbRTzmflhQL07vgFE3AgzxgPDPqFIcJPCruZO83uhGRsf95I
+	HQ6CjSSO8N7tVs4qshcc4phuNwQ9fevVSoruoxCGshEbCDa4B5/Q8nlCYCsr3dsrmwtH1elsqA/
+	sKQwrXVeCZ8zZ/jZhhi6PNxCLTZqFnmh9Jm3fCJeneZLXA0f/6rZwDMIauGV0IABDcCIt1STwwg
+	6utHWhX2eVW22eeKbkvR98filmMCH6ozEAewgMpeAjAVaa+/mMT6eN/hDSPZPdeh95OZ7TX+tny
+	y/HGcUs2nKMGYVv9SCxVwPxsOXWt/L2+9w17seFK3RpT0oROD85oX4YVnSX0OzRvbWgYtDkGTI3
+	041DlP+3GWizBlAw/Vva6SKHnjbvNFMIU6/G/R3ipFe7vdlrUBnhZWC8rnKebG5+MzH85ARAgfQ
+	ONbySCMiYiKfnNBcl8pqjGpPIl202f3aB5rV
+X-Received: by 2002:a05:600c:4f84:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bbeb84cd78mr285443565e9.7.1796745948811;
+        Tue, 08 Dec 2026 08:05:48 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c5206bsm82717095e9.13.2026.12.08.08.05.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 08:05:48 -0800 (PST)
+Message-ID: <14ece239-497a-49ce-8d95-d789432aa142@linaro.org>
+Date: Tue, 8 Dec 2026 18:05:44 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,84 +92,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261001171556.57548-1-rounakdas2025@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba
+ mailbox bindings
+To: Douglas Anderson <dianders@chromium.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Lucas Wei <lucaswei@google.com>, Joonwon Kang <joonwonkang@google.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Subhash Jadavani <sjadavani@google.com>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Brian Norris <briannorris@chromium.org>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ Juan Yescas <jyescas@google.com>
+References: <20261207221902.1761867-1-dianders@chromium.org>
+ <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Oct 01, 2026 at 10:45:56PM +0530, Rounak Das wrote:
-> @@ -1534,26 +1526,22 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
->  	dci->dev_name = ecc_name;
->  
->  	/*
-> -	 * Update the PortB IRQs - A10 has 4, S10 has 2, Index accordingly
-> +	 * Arria10 lists four interrupts (PortA SBE/DBE, PortB SBE/DBE),
-> +	 * Stratix10 lists two (PortA, PortB).
->  	 */
-> -
-> -	/* Using compatibles to determine the IRQ Index */
-> -	if (is_s10)
-> -		altdev->sb_irq = irq_of_parse_and_map(np, 1);
-> -	else
-> -		altdev->sb_irq = irq_of_parse_and_map(np, 2);
-> +	altdev->sb_irq = irq_of_parse_and_map(np, is_s10 ? 1 : 2);
+Hi, Douglas,
 
-How is that making it more readable than before?
+> +  The "host" of an MBA instance has full access to everything in the MBA
+> +  instance. It can access its own private set of "host" MBA registers, the
+> +  "global" MBA registers, and all of the "client" MBA registers.
 
-Are we trying to be slick here so that we can confuse future readers like me?
+would it worth to specify that the global registers are read only?
 
->  	if (!altdev->sb_irq) {
->  		edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB SBIRQ alloc\n");
->  		rc = -ENODEV;
-> -		goto err_release_group_1;
-> +		goto err_release_group;
->  	}
->  	rc = devm_request_irq(device->edac->dev, altdev->sb_irq,
->  			      prv->ecc_irq_handler, IRQF_TRIGGER_HIGH,
->  			      ecc_name, altdev);
->  	if (rc) {
->  		edac_printk(KERN_ERR, EDAC_DEVICE, "PortB SBERR IRQ error\n");
-> -		goto err_release_group_1;
-> +		goto err_release_group;
->  	}
->  
->  	if (is_s10) {
-> @@ -1561,21 +1549,21 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
->  		rc = of_property_read_u32_index(np, "interrupts", 1, &altdev->db_irq);
->  		if (rc) {
->  			edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB DBIRQ alloc\n");
-> -			goto err_release_group_1;
-> +			goto err_release_group;
->  		}
->  	} else {
->  		altdev->db_irq = irq_of_parse_and_map(np, 3);
->  		if (!altdev->db_irq) {
->  			edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB DBIRQ alloc\n");
->  			rc = -ENODEV;
-> -			goto err_release_group_1;
-> +			goto err_release_group;
->  		}
+cut
+> +
+> +properties:
+> +  compatible:
+> +    const: google,lga-mailbox-array
+> +
+> +  reg:
+> +    items:
+> +      - description: Host registers (not accessible to client)
 
-So here irq_of_parse_and_map() succeeded.
+why an AP-inaccessible host region is described?
 
->  		rc = devm_request_irq(device->edac->dev, altdev->db_irq,
->  				      prv->ecc_irq_handler, IRQF_TRIGGER_HIGH,
->  				      ecc_name, altdev);
->  		if (rc) {
->  			edac_printk(KERN_ERR, EDAC_DEVICE, "PortB DBERR IRQ error\n");
-> -			goto err_release_group_1;
-> +			goto err_release_group;
->  		}
+> +      - description: Global registers
 
-Here you go to release the group but nothing does irq_dispose_mapping().
+if both items stay, maybe add reg-names too?
 
-And looking at that driver, nothing does any IRQ disposing on the error path
-so that probably should be the next auditing that needs to happen here to make
-sure everything is unwinded properly...
+> +
+> +  ranges: true
 
-Thx.
+ranges: true allows any number of entries. A maxItems: 1 would document the
+single client region
 
--- 
-Regards/Gruss,
-    Boris.
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 1
+> +
+> +patternProperties:
+> +  "^mailbox@[0-9a-f]+$":
+> +    type: object
+> +    description:
+> +      Each sub-node is a single-channel mailbox in the array. Mailboxes in
+> +      the array are spaced 0x1000 bytes apart starting at offset 0x0 of the
+> +      client register region mapped by `ranges`, so a mailbox at offset
+> +      `index * 0x1000` corresponds to entry `index` in the global registers.
+> +
+> +    properties:
+> +      reg:
+> +        maxItems: 1
+> +        description:
+> +          Offset and size of this mailbox's client register window within
+> +          the region mapped by `ranges`. Must be a 0x1000-byte aligned
 
-https://people.kernel.org/tglx/notes-about-netiquette
+can we make the dt schema check this constraint?
+
+> +          offset matching the mailbox's index in the array.
+> +
+> +      interrupts:
+> +        maxItems: 1
+> +
+> +      "#mbox-cells":
+> +        const: 0
+> +
+> +      google,rx-payload-words:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 256
+> +        default: 0
+> +        description:
+> +          The number of 32-bit words in each mailbox message from the remote
+> +          processor. May be 0 for doorbell-only. If not specified this is
+> +          assumed to be 0.
+
+("If not specified this is assumed to be 0"); default: 0 already says that
+
+> +
+> +      google,tx-payload-words:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        minimum: 1
+> +        maximum: 256
+> +        description:
+> +          For queue-mode only, the number of 32-bit words in each message we
+> +          send to the remote processor. This is only for queue mode where we
+> +          need to divide up the message buffer into chunks.
+> +
+> +      google,mba-queue-mode:
+
+so google,tx-payload-word implies google,mba-queue-mode but
+google,rx-payload-word doesn't.
+
+Would it be cleared to encode the convention directly, e.g.
+google,tx-queue-payload-words,
+google,rx-queue-payload-words,
+google,rx-payload-words
+
+Or maybe have a single convention property, e.g.
+google,mailbox-mode = "rx", "tx", "half-duplex", "rx-queue", "tx-queue",
+and google,payload-words.
+
+cut
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    soc {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
+> +
+> +        mailbox-array@5240000 {
+
+mailbox-array isn't a generic node name. Shall we use mailbox?
+
+
+> +            compatible = "google,lga-mailbox-array";
+> +            reg = <0x0 0x05240000 0x0 0x00010000>,
+> +                  <0x0 0x05250000 0x0 0x00010000>;
+> +            ranges = <0x0 0x0 0x05260000 0x00020000>;
+
+if host, global and client regions are always contiguous within
+an instance, we could have a single reg covering the whole block.
+Is the layout fixed?
+
+> +
+> +            #address-cells = <1>;
+> +            #size-cells = <1>;
+> +
+> +            mailbox@0 {
+> +                reg = <0x0000 0x1000>;
+> +                interrupts = <GIC_SPI 250 IRQ_TYPE_LEVEL_HIGH 0>;
+> +
+> +                #mbox-cells = <0>;
+> +
+> +                google,tx-payload-words = <4>;
+> +                google,mba-queue-mode;
+> +            };
+> +
+> +            mailbox@1000 {
+> +                reg = <0x1000 0x1000>;
+> +                interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
+> +
+> +                #mbox-cells = <0>;
+> +
+> +                google,rx-payload-words = <4>;
+> +                google,mba-queue-mode;
+> +            };
+> +
+> +            /*
+> +             * Mailboxes at 0x2000 and 0x3000 are allocated to another
+> +             * processor, so they are omitted here.
+> +             */
+> +
+> +            mailbox@4000 {
+> +                reg = <0x4000 0x1000>;
+> +                interrupts = <GIC_SPI 254 IRQ_TYPE_LEVEL_HIGH 0>;
+> +
+> +                #mbox-cells = <0>;
+> +
+> +                google,rx-payload-words = <8>;
+> +            };
+> +
+> +            mailbox@5000 {
+> +                reg = <0x5000 0x1000>;
+> +                interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH 0>;
+> +
+> +                #mbox-cells = <0>;
+
+direction isn't described for non-queue mailboxes. This could be
+doorbell-only, variable size TX or half duplex.
+google,mailbox-mode and google,payload-words would work here too.
+
+Cheers,
+ta
+
