@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796705535;
-	b=vy5E0bx/ObjzddjDMIyEg3PN0KvQMoQRbc8TszTjI5UtoDHI+IRtIEVZIyp+Ch3dd9ow
-	 2tL/w4w+IKeVXdUfXGR1AKqZlSq97bjOcEfQjg4pMLRPSuEayxlvZGy1H0hCSV/2wDsUh
-	 6gCWtCaCiy0B5GSvP1yKyBP+aHqKchS1XP19iRHdmdZQ41MpRNcP1ObB8N4PQ8BEypmLQ
-	 H5BGP9Exsfz37Zaq7822r0sFzwK9n2V1FkD2VonqjQQOfGA8ap/uiyIIAht/M3eQYfsUH
-	 L7JGI46k55EjD4zy5ULYkFMHCb/rFOWVfJ/AV4JtrV4EGvB4/Zs8M5v5q5r0nKq2a5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796705535;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=0PEYj6v2TJoKBDB+s/YgeVVYC3os3bdkWiRXUFQNiLE=;
-	b=Fo4X70lIKBmFDOH0SnZiE19fyQUtrQUn7UEoS6DeVCNR0i4DmP2F0OU2Yd0U5gnWevUe
-	 YZ6voGxrDuZ6T27XjeavgdYej+7uzjyTKc13siMTvVvrhKq55mJP9rmed9EnTsoTlEghv
-	 g8KZnuPGU2KuWQPeQXGni56TG34VPJvn7mOSprCvCP9y/u+Z0sSDTbdd/2hCCuBtNpUJk
-	 TY1AYmNY9bE1Ot3glGtmeOqVythwNReWEWnpdipm1jXZ0kUe7ABxD+Wgh4fM/8wwGmfiY
-	 uzG/7kNvB3xCf0s1JxqrRRKyCGg4ra/WjbCbZWsqV2EYxDY57GBTY3GojBBhWuO8sRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr0uNI0c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767DA606A32D;
-	Tue,  8 Dec 2026 04:52:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr0uNI0c
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796705535;
-	b=PRZ+DUWDyd0VOrBEAK8hDcQATNkegpzLbvA6xW1U2vBoW6XYHBms0nxDdGjevZFlPfTZ
-	 79M5P4LbS+Dta47Ul6cx/KHsuFf42bsttJbc4lssN71WjGtLpu0Rr+gyvTjwu/06J+jsD
-	 IwJbcO76qlWmFc4Trv55Er6zgp8B3enRsp9nm5+nM4aR/RTzv6XP5F4UHRkjicflMaFEV
-	 yGHkWp2ATVWm1GGFXDVormsL1ys1ZvuSIbScpP0pOdK/nn6Gf1bZ/UZcmP5saOGXW3JCy
-	 QcPeWCl7htmLErnJEHWfcAQmdFAT+b0xBRvsb+hbly9oROuNWsWZqIhMehw77WZxldQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796705535;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0PEYj6v2TJoKBDB+s/YgeVVYC3os3bdkWiRXUFQNiLE=;
-	b=Xrqip/TyETL84YGe1HSLCe+trNsf3IkVdoNnV527e52LgMyYmJf7q/WGQ9d03n+dti6Q
-	 mIYA9TIreuyxhL1TxANFdRtPI5ZYUfQf0rzzkXc5skA5S0yGm51np7Rk+m9nKwMQRwWf2
-	 b7jHAyUtWpFaJcdQ5kEoFS6UlVOn6X6fOHjPgR3VkVxE4qPWZwOMSJAekGaXnes4A5kav
-	 EA2Q66PeMqHNR+SXP1R8x9T0kWIYlcGQY5OiBL2NEpJbltVcpWrON/aLSPZUXBrhybsVM
-	 RqNJi8XDKNJMSpk3X+QOYxud9T97xf7H3hrF/9elVNhxXjzxn9xGyPJGqZbCCMPdw1Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796705802;
+	b=JCAG70l0gsnBo0BTPmwChmI1eigPs5H7ooPJp8fFVXjfsFmnvQwXJK2+xbq7mzREOv9J
+	 2oFmK1RTvZh9cNTZwBibjxy0qf9U2SdMzwOTf5SQXvy+L8p9gjsvgbgQlsKEak4LBfcFW
+	 wV8gwt1GKJd2/l+dUM/AtPGJfOn+kXVnldHif65Bce+bKDfiNNxDWhHoSLa/ThgKR9ZK3
+	 ma7YLAqDWno0ST0qXnJ4kMwYZfWVj7FxC7rWhofG/UbqZDayMLWWQwpOBh1/00HxX1tOZ
+	 bxJVViCAQloIRwmcbVVcbMXaJH4Erb3MpqtC6/BX/iu832/yBGFH87UjpEomyRZXzFw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796705802;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=8dEeP385eHJsWJI5ioWuOnvdn5wISJ76mWvh22EFPoE=;
+	b=KWYl2ktJtrPv1KrN0m7C835Gpbi0SGJr9w58dbWr7I1NweWThR1KWQavoI5GPsll/YXN
+	 Ns7ssfooVf8MbgwrzSccnCbshIAnTqdU41Bf4ilIZFElJv17IW2EjcawPm6FDSOhXN9rO
+	 NSY4p1YXbfXkH6pgNLyboElJrNCfTuGc+MH4elmqQ9IMovCDLFKet8KmO6eAFvD8V8U6v
+	 q7x49V1PKycPfbpZBj+d0q4gEuONdshEywFfitm2+zAvG7AMMZMsR9niYHENzv5vY0nyB
+	 YGHOeKKXZ8X+fCdZQE4BeQoy5RuIP1YTIzVLhTKs38sCjy7VdLnBREGpvvAnknEoc/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b="dD3UY/l/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mAFHIEyt;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 446111F0092B;
-	Tue,  8 Dec 2026 04:52:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796705535;
-	bh=0PEYj6v2TJoKBDB+s/YgeVVYC3os3bdkWiRXUFQNiLE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Jr0uNI0cpQelQme/9/aA3EcWlZQuLt0J2F73s8zSGDJpyuhyIBImD1AyjU12wA3KX
-	 /T5Ls1ETvtreoQgfKtfdFIV0wYknXkAcI296HyAKpdBuOBeXCUDGU6DQbmT1QKFvhS
-	 F9VRD5fTq9q7/k3hR798/af2/p6eCgkWtaPPRo731FuXts4az38oNPPNpnVf726Hdv
-	 /h/dOajSnPol8dx+BFUYBTl5Pc+rN5YpzSaps+N5xfvqdWVHqMORgxPVd+a3PrF4QA
-	 0j4R/5QwkzMB9ckobHjk49FYjtYz2xtkZ6pGtekCgqsEdOH5qoyILLsd6LA+R21LAH
-	 K+9VUJU0cbzBw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B7E3251136;
-	Tue,  8 Dec 2026 04:52:13 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH v2 0/2] libceph: fix OSD request re-targeting on PG merges
-Date: Tue, 08 Dec 2026 05:52:05 +0100
-Message-Id: <20261208-libceph-pg-merge-retarget-v2-0-7ea502e5aad4@clyso.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63818606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 04:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63818606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=dD3UY/l/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mAFHIEyt
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id A56337A02D8
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:56:41 -0500 (EST)
+Received: from phl-imap-06 ([10.202.2.83])
+  by phl-compute-10.internal (MEProxy); Mon, 07 Dec 2026 23:56:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm1;
+	 t=1796705801; x=1796792201; bh=8dEeP385eHJsWJI5ioWuOnvdn5wISJ76
+	mWvh22EFPoE=; b=dD3UY/l/XoVtFF1SaF7JuVyk8/LdKIvNzWJKBl6htAWGNkdG
+	ci4HY+EyHgRlzkI3FGhAPWJSQiI5eMJVzubOaKbzPF+QegWb+rSgTS0778IStBGo
+	r7c5HXeMWuugxsSTP5EMGCTRkT2n3DbO7VLs9xpSt18ehEZo5TUTH99ZBuiJYSCN
+	Nl0pnTHTPeDNR2r1HOd8caF21IaLMa1ZQuVS1FoOpkkIgIYC+c9QdUCGd0bee2uv
+	PiSZcejR9aDuWStMCveNg7y9Fs67HccBLadGhrxRH3lU+orhYEKrjKgE/Sy9YTf6
+	ULld/7YwmgV0tGmPd/20LPUAU8Yr2B/9gKdRgg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796705801; x=
+	1796792201; bh=8dEeP385eHJsWJI5ioWuOnvdn5wISJ76mWvh22EFPoE=; b=m
+	AFHIEytxqQ3yz0urdM+Keu/9OtkIzFkrI1AxKk1ONHeKrkKhfjxvg0WosArxVhLV
+	f+W/iLi+AjZbGeAoapp/6FHfb+0iOeAx5yLcM5xN7Riz6RybHPEjRbl9WkPFaPYo
+	0v5ZYSmx0pHiwA1jL0Z1Wakx2GERJ9XUa6dgT5rMm5kiTzJnh6ZsE6PrnWIC6pTp
+	hlbDKFjZO7CGvXxQVzlag00MLDKW2t7++FgePECeh0s9rG6+znfqwwI1L88//aHG
+	lJR8uiMGK1tDir+gg03dQ/OLH+84Y6FITJ47s8ixAHyjH9ElUyuGmch+ZtEjiQvM
+	qTa5lXESMQDExI+QT+wYQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796705801; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:K+k/1k0N1hxg+/0Rgy5fn8mzIyK0rEcMkSi3LeqmmuMLp+n
+	3oypNHJnxLczNy9+145V276ZUBkNtYoaGUTcdkHKkvlwtAGXuWs2TJniV+Vvtf9L
+	Mu36/pF9yaEsaAvrb8yUIF2ZA1hhyX1V55CqJxU0E3nZbCI6zG3godzO9b6ROtwp
+	/ynLHWrFhVoYtDbY+mnSnxOjfZlfZYVDHsx+wlF+ypdc3xiMTuT5qs69DeWUU/rU
+	mWhFNv/PdXuZ/nTGmb2c/KiEtcXZwBIFxpqbH8p13UXnWT09FnRlSw6U+VMycstQ
+	hqVzMBvfCKDW9tQ57Gk9VrPRxjLKcy7KwZeGQGA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:dptJbXOKT8pJs8Rbu317z72845GH/5HHFsB4+moUrHY=:oUvtAXtwPyyix4RHYZOVOBt4x0IKZe7nvFIYHT2JFlc=;
+X-ME-Sender: <xms:CI4Xa-v3h1ofXdvW7pi0W-tNJ5flK-nuV1GUGMJk_CMsraDsVIZMCA>
+    <xme:CI4Xa-SE1Oby1Aa1CX_kExRRcpOkXPs4VspMxXkS65fAf5TRAGqgXzfissP6owyh7
+    TwmKsy5eopfP1w3ukc2kVUDM-UrZ-2mK93dnTCqAT_r2-0h2wA4oFo>
+X-ME-Proxy-Cause: dmFkZTEzXrQSsGLons6ZTcVfcGSld1kdTCebxDg9LXpPY5eQZBTUwUu98TlYmDA/Rqzto/
+    EgEa/EpR4ASmpgCCRIFsKt3kvBqj08huqytoJR69H2c2I4gxxdpg2qm8zhAGJN8J70o+sY
+    fmJMKfFOBRiyVEq9fMjof4GZiopZ7HzM5Q2GqU7vXyrWl2PmqVUEAzDc+MtqQPnEMGLVXv
+    r/oRuoqXxhyYrYpfD6EdjWmbBOvC1scspUR1tyA18cKPWI/gVHpFYy3HYbRWPpMeTqbDTG
+    nvRIZEmZQOZ8E9485DFrZ2tLV/ttLib1ch0tIXRhcaxptE7hDybNDwyTJ/xx3KdftQsmQd
+    K8WmkzSbd23FUwAys8uqZkw7A1x0O0QmFPu31QVN30q/s+qmkIZA8V9cYaSYxak0+Z4Oc0
+    qXJOyykBMK+WZwnv5sxNdZHuga1ST7mA4gQf735EVzkzwKYxu4Yjgd1NJ7PPnqrmfKvmRr
+    bZK83+feht0IBgYuBZMSidUHNlTH2NQuSIy0hW48GOOZfniIukWKkTQYUWIoa+6+PVCf4t
+    ftukzyRrK91mg1TmsUNFc7efHY27IvUsK4oA1YSXdl1JlSTACouL8IHSQQiIXbMYG+7LFS
+    6KXn7ajXYDf7uHx1V8XutdxrClrRphCr0sbhafOJaAgp4Zgng/zy0w155ZwA
+X-ME-Proxy: <xmx:CI4Xa02lzCEb_cZL18wqrY4TN_1M_cesKWYOZlQckGCQaYCPim2sZQ>
+    <xmx:CI4Xa6jdN7iHqf_XHeW7VHRCcpqZ4deckun_PbqfWqcicmrd4Xu5HQ>
+    <xmx:CI4XawZkuS_m2WtL1w02HU7YmmN-4VUps_ASDA9wpFKArrzJ3buRqg>
+    <xmx:CI4XayThgWbdylYQe50m0aId3IUInX1jcMVgR3CkOh6PI7HF0OKk9Q>
+    <xmx:CY4XazvZRLieKVZ8Jnk3TMeUBjTsbTCjFf4_FgOMhOskh0BncWZoCy0z>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id C06572400098; Mon,  7 Dec 2026 23:56:40 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,89 +115,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: A6vm6oozXlsJ
+Date: Tue, 08 Dec 2026 13:56:09 +0900
+From: "Takashi Sakamoto" <o-takashi@sakamocchi.jp>
+To: "Daniel von Mitschke" <hello@danielvonmitschke.com>,
+ "Takashi Sakamoto" <takaswie@kernel.org>
+Cc: linux1394-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
+Message-Id: <aad455ac-69aa-4077-a9cf-fc069cb73f71@app.fastmail.com>
+In-Reply-To: <20261207194510.2318-1-hello@danielvonmitschke.com>
+References: <20261207194510.2318-1-hello@danielvonmitschke.com>
+Subject: Re: [PATCH] firewire: sbp2: use coherent DMA for the management ORB login
+ response
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NTQ6CMBCFr0K6toZOxKIr72FYwHSAMUCbthIJ4
- e4WvICrly/vbxWBPFMQ92wVnmYObKcEcMoE9vXUkWSTWEAOV6VAy4EbJNdL18mRfPI9xTpplLq
- 4lTnkrTZAIvWdp5Y/x/az+nF4Ny/CuA/uiZ5DtH45zme15/75mZVUEi6gdVGiMQofOCzBntGOo
- tq27Qtzwr9V1AAAAA==
-X-Change-ID: 20261127-libceph-pg-merge-retarget-7598020f7d2e
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: =?utf-8?q?Niclas_M=C3=BCller?= <n.mueller@mueller-it.de>, 
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796705531; l=2545;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=GBmhoHShrde0Nxr9Gx2lk4OOpra/Hz4OH78/9iJl+gw=;
- b=zPN2q1A4CT+oZl7+NnpNS/J4DoU8oAAPIvUK/PYomVtE8bAQU9Lk0H2nzpuYnOuvSgvaLz9c6
- OOaQYnfh1byAxuFzXDe7j2uI78Xbrb7Tc3Su6gCSQ36LzuSGI64fJBL
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
 
-A kernel client never re-targets an in-flight OSD request after a PG
-merge if the merge target has the same primary, so the request is
-resent forever to a PG that no longer exists and the read hangs.
+Hi,
 
-Alex pointed out a related gap: calc_target() checks the force resend
-epoch of the base pool only.  When a request goes to a cache tier, a
-pending merge in the tier, or the monitor backing it off, starts a new
-interval without changing pg_num or the acting set.  A replica drops
-the balanced or localized reads sent before it, and the client never
-resends them, so they hang if the merge is cancelled.  Patch 1 also
-checks the force resend epoch of the target tier; patch 2 is the merge
-fix from v1.
+Thank you for catching the issue.
 
-Tested on a vstart cluster with a CephFS mount:
+On Tue, Dec 8, 2026, at 04:45, Daniel von Mitschke wrote:
+> On systems where DMA is not cache-coherent, logging in to an SBP-2 device
+> over a PCIe FireWire controller (observed on the Raspberry Pi 5, BCM2712)
+> fails: the management ORB for the login completes, but the login response
+> read back by the driver is corrupted. The response carries the command
+> block agent base address and the login ID, so with a bad response no
+> further ORBs can be sent and the device never becomes usable.
+>
+> sbp2_send_management_orb() obtains the response buffer by calling
+> dma_map_single() on &orb->response, a field embedded in the larger
+> kmalloc()'d struct sbp2_management_orb that the CPU accesses while the
+> DMA is in flight. On a non-coherent platform this is unsafe:
+> &orb->response is not a cache-line exclusive buffer, so the required
+> cache maintenance can corrupt the DMA'd-in response.
+>
+> Allocate the response buffer with dma_alloc_coherent() instead, copy it
+> into orb->response once the ORB has completed, and free it. This makes
+> login reliable on non-coherent platforms; on cache-coherent platforms
+> the behaviour is unchanged.
+>
+> Signed-off-by: Daniel von Mitschke <hello@danielvonmitschke.com>
+> ---
+>  drivers/firewire/sbp2.c | 13 +++++++------
+>  1 file changed, 7 insertions(+), 6 deletions(-)
+>
+> diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
+> index 1a19828114cf76..4b163b356063ce 100644
+> --- a/drivers/firewire/sbp2.c
+> +++ b/drivers/firewire/sbp2.c
+> @@ -554,6 +554,7 @@ static int sbp2_send_management_orb(struct 
+> sbp2_logical_unit *lu, int node_id,
+>  	struct sbp2_management_orb *orb;
+>  	unsigned int timeout;
+>  	int retval = -ENOMEM;
+> +	__be32 *resp_coh = NULL;
+> 
+>  	if (function == SBP2_LOGOUT_REQUEST && fw_device_is_shutdown(device))
+>  		return 0;
+> @@ -563,10 +564,9 @@ static int sbp2_send_management_orb(struct 
+> sbp2_logical_unit *lu, int node_id,
+>  		return -ENOMEM;
+> 
+>  	kref_init(&orb->base.kref);
+> -	orb->response_bus =
+> -		dma_map_single(device->card->device, &orb->response,
+> -			       sizeof(orb->response), DMA_FROM_DEVICE);
+> -	if (dma_mapping_error(device->card->device, orb->response_bus))
+> +	resp_coh = dma_alloc_coherent(device->card->device,
+> +				      sizeof(orb->response), &orb->response_bus, GFP_NOIO);
 
-- data pool merged from 128 to 32 PGs while the mount was idle:
-  before the series 2-3 of 200 reads hang (both when the client
-  applies every incremental map and when it jumps to a full map),
-  after it 200/200 complete.
+The GFP_NOIO flag is not strictly required in this function, since the call is
+made from kernel threads without holding any spinlock.
 
-- writeback cache tier over the data pool, read_from_replica=balance,
-  16 reads of objects in the tier's merge source/target PGs held in
-  flight while the tier's pg_num_pending went down and was backed off
-  by the monitor:
+sbp2_send_management_orb()
+<-sbp2_login()
+  <-workqueue
+<-sbp2_reconnect()
+  <-workqueue
+<-sbp2_remove()
+  = fw_driver.remove()
 
-                          reads done   stuck
-    testing                  9/16      7, all on the replica
-    merge patch only         7/16      9, all on the replica
-    tier patch only         16/16      0
-    both                    16/16      0
+Could I ask you to investigate and test whether the flag is appropriate here?
 
-  With the tier merge completing instead, testing completes 2/16 and
-  the merge patch alone or both 16/16.
+> +	if (!resp_coh)
+>  		goto fail_mapping_response;
+> 
+>  	orb->request.response.high = 0;
+> @@ -634,8 +634,9 @@ static int sbp2_send_management_orb(struct 
+> sbp2_logical_unit *lu, int node_id,
+>  	dma_unmap_single(device->card->device, orb->base.request_bus,
+>  			 sizeof(orb->request), DMA_TO_DEVICE);
+>   fail_mapping_request:
+> -	dma_unmap_single(device->card->device, orb->response_bus,
+> -			 sizeof(orb->response), DMA_FROM_DEVICE);
+> +	memcpy(orb->response, resp_coh, sizeof(orb->response));
+> +	dma_free_coherent(device->card->device, sizeof(orb->response),
+> +			  resp_coh, orb->response_bus);
+>   fail_mapping_response:
+>  	if (response)
+>  		memcpy(response, orb->response, sizeof(orb->response));
+> -- 
+> 2.54.0
 
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
-Changes in v2:
-- New patch 1: also check the force resend epoch of the target tier,
-  so balanced/localized reads on a tier replica are resent across a
-  pending or cancelled PG merge in the tier (Alex).
-- Patch 2 (merge re-targeting) is unchanged.
-- Link to v1: https://patch.msgid.link/20261127-libceph-pg-merge-retarget-v1-1-2427758cdd1c@clyso.com
-
----
-Xiubo Li (2):
-      libceph: check the target tier's force resend epoch
-      libceph: re-target OSD requests on PG merges
-
- include/linux/ceph/osdmap.h |  4 ++++
- net/ceph/osd_client.c       | 46 ++++++++++++++++++++++++++++++++-------------
- net/ceph/osdmap.c           | 24 +++++++++++++++++++++++
- 3 files changed, 61 insertions(+), 13 deletions(-)
----
-base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
-change-id: 20261127-libceph-pg-merge-retarget-7598020f7d2e
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+Anyway, I'm traveling until next Monday, so sending any proposed change
+will be delayed until then.
 
 
+Thanks
+
+Takashi Sakamoto
