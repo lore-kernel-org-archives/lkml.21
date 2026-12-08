@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796759734;
-	b=S2RKIIhmhRTYd7bKAQSCyWKrgTjBV5xUCyhPZBV6CHRHK/MqfXhfidzB8aN5gNqE6AEx
-	 9zgHFioNItHvLU6iVftTkg/TfUtGvRBmRJhozoiwXZ1QJrYMRn7PzKR8CLO3eJjDAbr10
-	 VLiH2dW1j9u9qGDJw0T9CQfd3wE9lpUpiOqMJAESF8pJUE7XKg+iy/GnIHKmrLA51U6wE
-	 2jkBIObGfY0/tOijUdQ6z411SQ+ChhoxvnADBaYTUzJTAAm6Sgyz6TGhyGKfVhMge7K3F
-	 +AghKmhPr40+o9T/gy5a8bpoIcDhfLTjfyy+i+U1ZntOKRg/eM8YM7rvO66jLCdSJvw==
+	t=1796759733;
+	b=Ss01bKl8CPO2qMXmH0GtzrhxYJoPW9LZS9coSX5JmQ3OYInerBwqexo8Zo9bJODY1R3T
+	 +rHdT5J0IspohN5kU+C5FClNqbYMVG1+lrSSvdlJ9y8peT1dKDmLLH6ekjq4zoZi8TXE+
+	 +zfz+wtcwY0qhKWns/Kp9ZvnNrn8AEzo78tS3E0RjMfdfmTU9r/FwOBHxH9gw8sDOfyp4
+	 5RJzcpDfI18YAkP7B1tepvxe7tHohD5bkvxAiw8JJg6XfxFGdY8a0s1xZdPZicE9i/bJ1
+	 Ms4MrvDGlZrm3+D6oam4y5E5n/KMv88nnHLcaMvPHpD/o6bYFvdyPBfITqrwgWR/mRw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759734;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1Fyt3JYR4a4pV/uEpOXHgZgyt59LgJq5z6/fdKTmIRE=;
-	b=H7MqInlyv02LY39P1xqPk3JmmWG9sFhQpVvSiMq6OOZup2aYNrL6Ld7HYLHBUOsfLt/6
-	 mCwvxfYNM2SFETx0DQHuTskUSeIg3i685sxYMnAo4/YbNWhchr+U98vZGhMpkqulYZ1ZP
-	 uP1hXgpPn05WWOmm/UmmDMjgDX8LpHoH01335zS2R1GB7mhC1okpQy/UcxmVmQHuS8nzP
-	 P2mGlk6IzCvDZ8OAJpSQtxAlaBFL98JKUIL6ZuKqz53auktsRiF+fDm4FDy5AcmViBQqG
-	 O4BBS9yiYgs6Ba1C+Ak6WOZW1i23v+7I5sUEixaqFaYU7pGJDjNPnZ02wTHkgNdXGOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759733;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=pRXdyT52wwV3OJRxA48B/g5IFsPThURJSpyA4r35e9g=;
+	b=hfRFbTj/5lneLYCpYulkJEv4TIoo/OAld/KTDLEbIsx61b+a0HEZF/mGg9n/dKFLsx9G
+	 DQbtJRB2hi4gk1Ssoc+YZJtlKHwlFrvk9SsORkeRBBPUT1Ce8P4c2O4ZUn0Z7gnnqzY3T
+	 3CR9Tb3vnU7Qpcsi6RUjp01kudoAieWyj0VvOyeEzkAHPyeGgrlpuM3CTF+NeS+NNm0fp
+	 sZfGjOyOpZzcB7SJJKtHJ/6LBphgI3NCcbOGQgXpbzDzSl66BD/UVl0XLlJsBt3E9YJWf
+	 XpIp55vcU0TRpaIEjGc1qgZ2z2krRoB1IcGWxsyzzOeEPf3udT20t9aGm1KehiD/FXg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7ei9iIf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQT5UqZQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76236606A338
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD13A606A31D;
+	Tue,  8 Dec 2026 19:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7ei9iIf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQT5UqZQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796759734;
-	b=ZKOkZz/wBOKXzRLK/6zhHqZ/Gh4uRXBKYMuqTR+XLtbQIuqCYPOlIroglnNLqxTLCrQp
-	 mHRl2jt26Q+JyGpik3fhpCJn1nIN222ypXEEGLpm017saJzORZ+VGNKRjAcCCQxlEwbJT
-	 CKqrzc2ZXJqgr38vJyqaTXwFrTiQvbGg9tCzqpmnCXv8ORCTqMyJYGxi/1jpmf/mML5tt
-	 PYNOJ6KSD1/NwxbS9KzOjo6wsoMxkPVrdpZhdZHwJKpnMC417hwhryq/rn7QKnOAGemeG
-	 lFuBPTzIPfXCrRT91U7Q+D7r1XwG5ilbvTv0slc6nxkRbV5iqmQNjzvYFjUTomH57zg==
+	t=1796759733;
+	b=WA1RMkXc22Cpewqo2QCOrR1sZ/4T4z1tKZthUkf5+Mldca4wMuet63Esq13xqTCi5noJ
+	 /A+Au5lv9ubxffZr6P3gvKP36kFXt9Kn6vgL0CPrfwOhDelRhRuOv9zGGDZGiXSJyKT84
+	 DgiIJz1Iwj6D0NaGYnmHwQJZrBeAjg5xqmABYE55PAUUnJzl4woYOkb83du1lMHUR07BY
+	 DRN1ki6SMfLtUogViuUmJAxFtXnhAUlI40u3DqFhP8j20+CCFznsVgK1o0PBrJgPsdaTv
+	 nSEkRZOQ7XmfsxYdk98xuRDC/ohrXB63TNDZik+Ask7xyxquOZKVrAdokyVR6o7xp9A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796759734;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1Fyt3JYR4a4pV/uEpOXHgZgyt59LgJq5z6/fdKTmIRE=;
-	b=qg3B7XBuE2g7kVKYEKBcjS1z791ynOcETI1OkdeMOX3u4WVJx8Bn+Khxea2fbjkVwIJ7
-	 RBpId6Apat1ZaaedhNc0MegUfMcFBmRZPv5+ygP+HF5YYu4+J4oAQxJpp7tNXJHJpPQb3
-	 VUsmTxOXW7jNHfj/QZM/St8q0AmN3yQVSUvJq1czVOoy51w9MMwifS7tQF7zgGKqDbEjm
-	 yHJa0GhYg8GP/ATVUURv+jIK5bADqOL9+Mt/Yx+WMaRYIY8qcGTWWyTMoGYOhw/XYzidI
-	 KsS9ki1I7xmNmNHoKPDcNGWywyv/ZE12quDSoxjilWj+mhhIJOtt6PHbgAbOUIu/36g==
+	c=relaxed/relaxed; t=1796759733;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pRXdyT52wwV3OJRxA48B/g5IFsPThURJSpyA4r35e9g=;
+	b=MDLA3ImHeMWF2GXRRZRC19Y5NZDBsCRYoSL3cmi4yZz1MuZZ4KWoQi3/vH0rZx98mHq8
+	 vgBg01ecp4/n2NKGwUbz7Fu3kSBKbDIX8f+hfizWXAMszrFtBBAFWCCMMzXgOcm9z2PxF
+	 oNPceuMa4Ueucn7l8qtLGAsAe+aIlhdAhpHu/PM68BH/3d+lymI6sthIo31kDAaFGQGUf
+	 Rfh4gzmHCFNOUqsC4zD90Ddjb/UlV/ggDNzSklYhrtqraC5HDlOkHfAAlfsVV5YGQ60Jb
+	 P4MGPJbE20Onx58Iy2lBrJe0cROVEAFEyKC37Wl7q8goB13RNSRBwSLRL0slQ/6QAbg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7E4971F00A04;
-	Tue,  8 Dec 2026 19:55:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B53791F0092B;
+	Tue,  8 Dec 2026 19:55:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759734;
-	bh=1Fyt3JYR4a4pV/uEpOXHgZgyt59LgJq5z6/fdKTmIRE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a7ei9iIfKVAEO3qnSHRoMTQkVOLZTMTT6brTI6PM1VfM18/XCsficTC+jw70A7DB8
-	 va40cOCdtoDmgSFO8hClqOsN9Akc7m1CmOGG2KGmh0gVcALk7a7iOyNwlViffGlg5Y
-	 lj5xwO5q+4u8qB5YU8ope02enXKRnrSYFdOG4YLxDSPtW18K57NZM462mXybZANqLg
-	 n8J03H/T5596A0wQl5y3eRKJYYQX9Ewuv6NDgqnwfz3ZAQAM7N26aWZUhUr6JtZRKe
-	 cwHb2JFQRtkeGkrxinOiEVpfhcIbV8w1dhHZkrY3Hv4oeARF+G85nOlJ1bWXV+baUr
-	 VR5cmhrGAi6Zg==
+	s=k20260515; t=1796759733;
+	bh=pRXdyT52wwV3OJRxA48B/g5IFsPThURJSpyA4r35e9g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YQT5UqZQoTXAKnMb/4s4TrUshmNRFZOWfdNf/YxmFk1LJ7bHhbfmhldMBGqYFjDeQ
+	 otbe1k/FnsfvJMhURv1+0MbHTd3keLyjevMIQBusPf00122L34JsnDP2GP4BM8/6XC
+	 /AKG3y5gOTCss2ArC0oKWrRYvkI3b7hUbvGQF2XyyZ7gF9NgPbRFIwfpjsi7TK1zWY
+	 wmifkuEXs9KTMp8sYN8mfjZ4ODesCt/u9UI7fRll05ncV5jOv2yuKohmcWR/juNiAR
+	 wqrlmw4RaKPniP9hgX82xZT3SG8c+V7UKhpmFXoOkXQIkX4TFD7Z4+DeOmxR5ou8Wi
+	 2grysGVoLEh1g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0A6C651525;
-	Tue,  8 Dec 2026 19:55:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3F62351521;
+	Tue,  8 Dec 2026 19:55:32 +0000 (UTC)
 From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
-Date: Tue, 08 Dec 2026 19:55:25 +0000
-Subject: [PATCH 2/2] drm/xe: Return the mapping error from xe_dma_buf_map()
+Subject: [PATCH 0/2] drm/xe: Fix dma-buf import of large system-memory BOs
+ behind an IOMMU
+Date: Tue, 08 Dec 2026 19:55:23 +0000
+Message-Id: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,74 +85,79 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-xe-dmabuf-segsize-v1-2-e2c3d54001b5@bagus.my.id>
-References: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
-In-Reply-To: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKtgGGsC/yXMSwqDMBRG4a3IHRswEUS7Fekgjz96C7UlV0UU9
+ 95Yh9/gnIMEiSH0KA5KWFn4M2XosiA/2mmA4pBNpjKNNlWrNqjwtm6JSjAI75ld8LaO8I2uKXf
+ fhMjb/9k/b8viXvDzNaLz/AEPTIVedQAAAA==
+X-Change-ID: 20261208-xe-dmabuf-segsize-d9dca3fec613
 To: Matthew Brost <matthew.brost@intel.com>, 
  =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
  Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>
 Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Bagus Hanindhito <hanindhito@bagus.my.id>
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Bagus Hanindhito <hanindhito@bagus.my.id>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796759732; l=1552;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796759732; l=2333;
  i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
- bh=Cv9b7psIspTl9D2rarmp046pG+7yDyF8KBaAmLU1EMo=;
- b=DNwzcNrGDj16yBIQxKolHuhqGau1i0NtLbEiNj3OrrZv4vI3pRFkhaTeaEQJJ4F954wZ2v5g2
- HEHYkohQm+oDBxN1QuJfNLewH/tH4rHa10YA0mt6oOfPoIjekJ2ht+w
+ bh=0BU9DCzRJOOjDOH5aQKmLTr29/vX5gON1HhUgh5D/Gc=;
+ b=s5TDJHkWXUdlNhuYbWWuArK08NIQGeO1g4q8GMRyYC6wD/CKb/2O2TA8qkTMemnEZ0dbyYXfV
+ aGRrhacsHefDCEnp6V2bcwCKrRiaU4YQEb0m9xAi+dwvMnIU5dWX02c
 X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
  pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
 X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
  auth_id=1807
 X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
 Reply-To: hanindhito@bagus.my.id
-Content-Transfer-Encoding: 7bit
 
-From: Bagus Hanindhito <hanindhito@bagus.my.id>
+With two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation mode,
+an 8 GiB host USM allocation in a Level Zero context that spans both
+GPUs cannot be used from the second GPU. The first GPU exports the BO
+and the second imports it; xe_dma_buf_map() builds the sg table with
+drm_prime_pages_to_sg(), whose segments can come close to 4 GiB, and the
+boundary padding in iommu_dma_map_sg() overflows sg->length.
 
-xe_dma_buf_map() returns -EBUSY when dma_map_sgtable() fails. The error
-reaches userspace from DRM_IOCTL_XE_VM_BIND when the BO being bound is
-an imported dma-buf whose attachment gets mapped during validation.
-For VM_BIND, -EBUSY means that a user fence is still busy, and
-userspace drivers retry the ioctl on it: Intel's compute runtime
-retries without limit, so a mapping that cannot succeed leaves the
-process stuck in the retry loop.
+On 6.17 this leaks IOMMU PTEs and floods the log with "DMA PTE ...
+already set" (the IOMMU side is fixed by commit 1c8f6308e557
+("iommu/dma: Catch scatterlist length overflows"), which turns it into
+-EINVAL). xe then returns -EBUSY from VM_BIND, which the compute runtime
+retries forever. On drm-tip (7.4.0-rc5) there is no leak, but the
+process still spins in VM_BIND -> xe_dma_buf_map() until it is killed
+(56 minutes in one run).
 
-Return the error from dma_map_sgtable() instead.
+Patch 1 caps the segment size with xe_sg_segment_size() of the
+importer, as xe already does for its own TT sg tables. Patch 2 returns
+the real mapping error instead of -EBUSY, so that a mapping failure is
+reported instead of retried.
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
+Bug report: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
+
+The fix is in xe only. An alternative is to cap the segment size in
+drm_prime_pages_to_sg() for all drivers, but that function only knows
+the exporting device, while the boundary that matters is the
+importer's.
+
+Tested on drm-tip 7.4.0-rc5 (64148b3cf): with the series, host buffers
+of 1 GiB to 24 GiB (17 runs, including 3 rounds of 8/12/16/24 GiB)
+copy correctly to and from the second GPU with no DMAR errors or
+warnings, and host<->GPU bandwidth is unchanged from 1 to 12 GiB on
+both GPUs. Without it, the second 8 GiB run after boot hung as above.
+Patch 1 was also tested backported to Ubuntu 6.17.0-41. The series
+builds on drm-xe-next with W=1 and CONFIG_DRM_XE_WERROR.
+
 ---
- drivers/gpu/drm/xe/xe_dma_buf.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Bagus Hanindhito (2):
+      drm/xe: Limit the sg segment size of dma-buf mappings of TT BOs
+      drm/xe: Return the mapping error from xe_dma_buf_map()
 
-diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-index 1339b0b48..da40beb79 100644
---- a/drivers/gpu/drm/xe/xe_dma_buf.c
-+++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-@@ -158,8 +158,9 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
- 			return ERR_PTR(r);
- 		}
- 
--		if (dma_map_sgtable(attach->dev, sgt, dir,
--				    DMA_ATTR_SKIP_CPU_SYNC))
-+		r = dma_map_sgtable(attach->dev, sgt, dir,
-+				    DMA_ATTR_SKIP_CPU_SYNC);
-+		if (r)
- 			goto error_free;
- 		break;
- 
-@@ -181,7 +182,7 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
- error_free:
- 	sg_free_table(sgt);
- 	kfree(sgt);
--	return ERR_PTR(-EBUSY);
-+	return ERR_PTR(r);
- }
- 
- static void xe_dma_buf_unmap(struct dma_buf_attachment *attach,
+ drivers/gpu/drm/xe/xe_dma_buf.c | 33 ++++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
+---
+base-commit: 56925d330c59897ce5b2e17d1b958f6dcedd4e23
+change-id: 20261208-xe-dmabuf-segsize-d9dca3fec613
 
--- 
-2.51.0
+Best regards,
+--  
+Bagus Hanindhito <hanindhito@bagus.my.id>
 
 
