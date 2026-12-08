@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796742292;
-	b=1MGvdChFCAksVWdE4EGyuDcuKUlbviZ8vjxSZyvM6UTovpGJ3WhzNp4FlpoDsqkOhSGQ
-	 dRqoofHQNrseq3Nrfkf/KrvN/IRYOkdudBLDMY2dYH6EiBT7xLqCIuCJUWj/1X8K4Tvc9
-	 f92Bgustm+Qa1ryiCbGfkhCIKs6AUVmOpiUbMPRlFtFBcujLYWcnY31MCJm8d0vJMy5r1
-	 Dt2rqFEf6JSytU1+wBmQEvXYhTmUMRCWBuWoNPEKvG3Pd3LykdNGrEaEYhNOL0OKddSDa
-	 PvLuOK58J+qAnivf65bfuo+dAAtjta9CtMJSnz6EMAzpS4mJnZ9BpZBK3C1fG3EYy8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HgK0jiQ4oNdlwzaSYEUjzrFod2YP+CDwVxUUKRVUr9Y=;
-	b=BKsZssdKwPQtBnUuDdB9akp3X2Nf62nftKEgUdAoZLIwM25eqPkoBp6MLoT2BhXnMpya
-	 D3mX7cwi1YAhlrdUFbzCRyWNkdct+6SPeSuF79cL3LE2lutJ6UGT58lkESvc+fVu6hATb
-	 OdRw3r2zTUJhCpznfMxdvZGIiPOfPc557NNCEhU5uXq6KXTXmPYzsw7MQ3+byEg+Hkz3m
-	 /phkXdkEdxTH0tzrjo3wwJhCYXO7cVw+jzGFC+gwK8rjwbiT7+BRh2Yp1KINMxbJXS9el
-	 9eiULh1Gk6rtHbpttmzKjHy1i8FCYEvrFGwsptID0zUhYosoKjdp94kmoGhNp11aNZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=SoKifkYu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796742368;
+	b=w1b8TN9V/5YihwFP+9YQmTNteczjyKPyf1byqOekzULHJLDxHDjDEs697riOQ5nye3AK
+	 TzxfLyvyRovCgiRTdsl3ZhvvftUfj1cE/aNTQVEk6mP/BboDVbGPa1GOLGyXzGd+qxR2R
+	 jil/8r8uQUMF5OcmGxkk7Uc3HbXqJc6OEYs3vUsibpiDt9X2dkBWnwW5V0GP2/ZqkD6Be
+	 Bra3+dVoP4HvDQHtiE5MWAMOfuXeLle5ipw/poCsl9Q7Wv06C15nGL83vY+cDIEgTvZrN
+	 zI339A6ICN1BMozE2+r32cmKv6OKr/8hWBd3emk4gdoaUKCaNpE5K7yCIsdoR5+uV7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742368;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=anT5F/e3RcbVQkJxnSs8Pdz3DD5u5KXgbcG78p1Np70=;
+	b=vyMu/sP/FfOMvScEnmmwq8aRQVvZ2rDkuQHmtnSYB24Y90g9f/e4ihR9EBAlST1v9UCX
+	 GJHI9gCsKieWGiaKwEzdUiGKAV37IpbFNLctVrWevwSxZ7W71yNx2N+azMK6MmRsPC51l
+	 HugfSZhTzBpNEat8q3w0iXm5h7gEtj6DtyPwaAzH9UFDFeXRgbmsVQJsPIYcRQbYd3sak
+	 rPwjLHB4S6S5dPLa46yve53kzAoZejPrWlu5QWmenYi9PTMMOILJNN0/pUAH7xNRpPPiK
+	 HwZgUrEhuImZbQ32L/QEarsbtSpZlAiAj3uJIu8OexJgEn8a1v7lH9HDEvoNzFjJo2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WH20xrOs;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9E1606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF9E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82902606A31D;
+	Tue,  8 Dec 2026 15:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82902606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=SoKifkYu
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so1572682e87.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:04:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796742290; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h7kHojedXBXbFFoT+XaUr+QCV93IL1sHhbiQjwnKxbVrYlh5S1tp5oWtdpLVQkppdW
-         ouwqZm6nZNno5tXqTkR9IgiIv9n13Tw6mnnKvM29+MPIr1eh7cysdyfXKL56UP6BskvQ
-         6AthGHqwxdoTZBAUaLCyp91sUG4nk4ht+vuWkV5nOfT4Sw3X8JrA2T0eZ2hK+9xZ4IOF
-         1iMEuA+o59KYua0ZFwhMpbP1JXdB8f90nCKaVvEhgh2jKQ/45lRe9Gpj1/GnXZgACflA
-         LoEZx+BkvcZHoKGHfl8IUJAw1PHTKTTopmnZWL5dQHBaF2NFaXbLsr61ZY4wFRJFb7DV
-         nF/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HgK0jiQ4oNdlwzaSYEUjzrFod2YP+CDwVxUUKRVUr9Y=;
-        fh=Amb3FquTv6W1+XTTu2Yie2oO19EFh1yV9Ah/rMJaRRI=;
-        b=oe5kzHCaRmBRBnrH8UmJCWfZW+6HxADNJ+SzlGP6/c9Bi1iK0JEsu638ZtmolsCvuv
-         PC33KiJEa0H6tDdJmPa6Y0CAuxQwVKtVmFY6ypQBtXssSEL3X7vZ6VfZqSJXkf8yStk1
-         arEH16hiyTzyxcHmEgnOGQa5lT4gONYYEKNu+LuC0at01+Hvt37XRBIj5QDfUf3wSosF
-         usTLLh71XIrXuNEyRcUs9bg4uOHHrVObFd0vKSBk/sSFR4H/ePQITz/kRUj8cwJlNw/0
-         NxlnSQSGfUh/nMTRjrgiqtKcRbpUEBBRI4233jDEy1ibVa5QFxOz0IOKZGIMlTHFzAOo
-         dI+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WH20xrOs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1796742290; x=1797347090; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HgK0jiQ4oNdlwzaSYEUjzrFod2YP+CDwVxUUKRVUr9Y=;
-        b=SoKifkYuoEWax6ZdbfEIkct5FYCsDeqONLgvFuml1GzqKdcYZd3QRPyU0YJRobeyDG
-         X84osOx0hEGus1FOoRBHLlqbg4k4ZNdNfMYLItfbo65vCVmwzSd7KecMC0tYvRki/YxT
-         F921k/6Aff6Jbk+wiA4o7OEDNnzAYOvEtFa2/FLB8RrmUUBmEwwAqO/JGHNVQ6Ws5CtU
-         kUYbKompCPb4a0o273njERuBDsIHb/4C1dYdhyX3HLQOOGm+f/sLzM2Ue0CuptSi6WPA
-         cyRt5qFgoOXW9soMopRAWGwtXZdwWh96+If4fwAxQb5/SfuppP6KRVocj2fOwJyOs66H
-         HsEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796742290; x=1797347090;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HgK0jiQ4oNdlwzaSYEUjzrFod2YP+CDwVxUUKRVUr9Y=;
-        b=zuwrlqLC+a7vl77fVhhgDy4psVNI/iIOZucCoGjaNSiY4SOhjzZTPeTqeI8dG7gGT3
-         Oa6QnSB6BSdWO7JtuIuye01PD+yajN5KSaJOpDeyP9Nu+9rVJJl924o/Ixve+j6aGaK5
-         zS1NmIrYTb0QnXY3ays/3eYLAN4hGdyXR2l/MI/p2/8Dj9eQKh0AUt0c70djXtnN2L8k
-         4m2kfluCcyMIVAHArI7udJo9ZRM2UdEKXDS+krNzDud5cyo7sOaPA/r2Qf4f1uNSb72z
-         RygDGHsajpfE7RDKlQyjOfiweT6ds+aMZl+xJgXmb79VSQIHJqj1bUlJtFQYo6NdS+m9
-         DCgw==
-X-Forwarded-Encrypted: i=1; AL+hErG2exDK7kpkTyZTKTTUcFfI8UxXWFhx+QQSJdoCmrxmUevx2PjmNOwXqCmLggMOAUMKAvxoCFWTi+EqYI4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqo6Kyjoe2YPHeV+h9g5182ldarJ9tEF4y0eanP3bipgR0t4uv
-	2oYktguqf/zNc4yYexDvcQ13HVFRWiWW0giAqk5l5d8SfK1lUkoKBwbaoXmZVM61C04r3zhIwhV
-	POJpkOfVCbWvvoOxMRXwHuC2Xdyt92xdmAk2vodnUpA==
-X-Gm-Gg: AZFdTZfxBOfTsyKVy+5GGx0mCl3mnrEBYDMDDv0WBLeDOZtE22oVAmUrDSmytQzk4Ok
-	q01g/JlH2R2BCTcqaQOhc1hYrVzs5zIMkCQZk8igVoFu5Oqsu+WE4nf2BvVGiC/c69f6tSUlGKq
-	YKLnxuBqPmn9gZ65X+T4YtM85smxr86TZMhgdBG827R56JJgTM1d6R2OcRqA56Lmk2PWtcavRuX
-	bhXPnFCpulEMlRR+/GKJKFvJ0CWdsaXp1Wov5OY/IRej7vki4EeOXNHt5MeWwecj1fzCM9kafKL
-	MqQBSznfrmVUW6L/L5VlGQrjEe3iaFiocSd/eSn4SOMeNdGad7f78FoYfFydPiGhQSqjSE3MIj2
-	sLS3c5Fxs3whKA/UGhmfY+hb1ZTK9ygexZfWMO1pdTklTcR2L/MCs5CJZSlxZy3qFg2gaS41K3H
-	S5OlVdCdjLT9//yLei7e1fkWKd1Svtsvjha31y1wT6Ki8nj+IZOTcusyur
-X-Received: by 2002:ac2:4e07:0:b0:5c3:a467:93b8 with SMTP id
- 2adb3069b0e04-5c3a46794f6mr1408508e87.45.1796742289838; Tue, 08 Dec 2026
- 07:04:49 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796742368; x=1828278368;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=anT5F/e3RcbVQkJxnSs8Pdz3DD5u5KXgbcG78p1Np70=;
+  b=WH20xrOscmbz0E4A4j9i8pMp4sOQqI37+KFbIyEGb+sdzhMuMJXYjqwe
+   Fjq5bFjKiVcelQz/xIyPJiYVxiSbqs6vOAitIQ6ff65FExMsYDBRIvOdK
+   rwKtDQuTMrsXtzDbA57fuvqqyhcE19nb0V7jIxgBPT13JXr1ChWNOjaK3
+   WdiWJh5jriW1vtwLBGYw7emVnP9auubvr21s+I/Z80iKK/kE53ReLbXY3
+   02lgd7ed+zO9MXexdSomRub1Pba62mPv+F5U7px6SV8tg8l6ugLkG19px
+   6+5uloDx8hYBQcjZa3CPWxhhi+6y2jedzZb1WB4oHWTBGvv8dqyRWVXTI
+   w==;
+X-CSE-ConnectionGUID: N3cU20F5R8W6wv3XidAVSA==
+X-CSE-MsgGUID: N2Y05AlVR6St5+twcdgE6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5590852"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5590852"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:06:07 -0800
+X-CSE-ConnectionGUID: cerv9xtTSEK9W868sfRjAw==
+X-CSE-MsgGUID: a5fOS9doT2Ki5L7AfRLKwA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14798791"
+Received: from smoticic-mobl1.ger.corp.intel.com (HELO mdjait-mobl) ([10.245.244.210])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:06:04 -0800
+Date: Tue, 8 Dec 2026 16:05:57 +0100
+From: Mehdi Djait <mehdi.djait@linux.intel.com>
+To: Matthew Laux <matthew.laux@gmail.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hans Verkuil <hverkuil@kernel.org>, Mehdi Djait <mehdi.djait@bootlin.com>, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	Paul Kocialkowski <paul.kocialkowski@bootlin.com>
+Subject: Re: [PATCH v8 01/12] media: tw9900: Disable regulator on runtime
+ resume failure
+Message-ID: <axgbqPIT46OmZJ6u@mdjait-mobl>
+References: <20261125194951.19072-1-matthew.laux@gmail.com>
+ <20261125194951.19072-2-matthew.laux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,175 +82,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207121017.2781650-1-anup.patel@oss.qualcomm.com> <20261207121017.2781650-2-anup.patel@oss.qualcomm.com>
-In-Reply-To: <20261207121017.2781650-2-anup.patel@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Tue, 8 Dec 2026 20:34:37 +0530
-X-Gm-Features: Aa3M54r3J4axYTi4J2IwV0Ao8I9-tR9AbGrm51wQlP7k1OP3xFPig8_ALvPfoIU
-Message-ID: <CAAhSdy0Lgk-f7t5vrJdKA3Z-Kn-RX5VtVZTpuu=zRTNjK4bjWA@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] RISC-V: KVM: Use cond_resched_rwlock_write() in kvm_riscv_gstage_unmap_all()
-To: Anup Patel <anup.patel@oss.qualcomm.com>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>, 
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, kvm-riscv@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Clement Leger <clement.leger@linux.dev>, Can Qi <qican5708@163.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125194951.19072-2-matthew.laux@gmail.com>
 
-On Mon, Dec 7, 2026 at 5:40=E2=80=AFPM Anup Patel <anup.patel@oss.qualcomm.=
-com> wrote:
->
-> The kvm_riscv_gstage_unmap_all() may take longer time when clearing a
-> large G-stage page table so allow kvm_riscv_gstage_unmap_all() to drop
-> mmu_lock and yield (just like kvm_riscv_gstage_unmap_range()).
->
-> Also, detach kvm->arch.pgd and kvm->arch.pgd_phys under mmu_lock before
-> unmapping and yielding to avoid a use-after-free on pgd.
->
-> Fixes: e9bf49bbc422 ("RISC-V: KVM: Fix G-stage page table memory leak on =
-VM destroy")
-> Reviewed-by: Clement Leger <clement.leger@linux.dev>
-> Co-developed-by: Can Qi <qican5708@163.com>
-> Signed-off-by: Can Qi <qican5708@163.com>
-> Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
+Hello Matthew,
 
-Queued this patch for Linux-7.5
-
-Regards,
-Anup
-
+On Wed, Nov 25, 2026 at 01:49:40PM -0600, Matthew Laux wrote:
+> If writing the initialization registers fails, put the chip back in reset
+> and disable the regulator before returning the error. Fixes this warning:
+> 
+> WARNING: drivers/regulator/core.c:2657 at regulator_put+0x61/0x70
+> RIP: 0010:regulator_put+0x61/0x70
+> Call Trace:
+>  <TASK>
+>  release_nodes+0x46/0xd0
+>  devres_release_group+0x11f/0x150
+>  i2c_device_remove+0x41/0xb0
+>  device_release_driver_internal+0x19c/0x200
+>  bus_remove_device+0xca/0x140
+>  device_del+0x160/0x3e0
+>  device_unregister+0x17/0x70
+>  v4l2_device_unregister+0x9c/0xd0 [videodev]
+>  usb3hdcap_release+0x26/0x40 [usb3hdcap]
+>  v4l2_device_put+0x37/0x60 [videodev]
+>  release_card_device+0x51/0x90 [snd]
+>  device_release+0x37/0x90
+>  kobject_put+0x8e/0x210
+>  snd_card_file_remove+0x174/0x190 [snd]
+>  snd_ctl_release+0x14d/0x160 [snd]
+>  __fput+0xe6/0x2a0
+>  __x64_sys_close+0x3d/0x80
+>  do_syscall_64+0x120/0x1610
+>  ? do_syscall_64+0x15e/0x1610
+>  ? irqentry_exit+0x7b/0x590
+>  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+> 
+> Fixes: 918b14a26b12 ("media: i2c: Introduce a driver for the Techwell TW9900 decoder")
+> Cc: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
+> Signed-off-by: Matthew Laux <matthew.laux@gmail.com>
 > ---
-> Changes since v2:
->  - No need to do call_rcu() in kvm_riscv_mmu_free_pgd()
->    with MMU write lock held.
->  - Avoid use-after-free on pgd in kvm_riscv_mmu_free_pgd().
-> Changes since v1:
->  - Address sashiko's comment by doing call_rcu() in
->    kvm_riscv_mmu_free_pgd() with MMU write lock held.
->  - Address sachiko's comment by adding yield to
->    kvm_riscv_gstage_unmap_all().
-> ---
->  arch/riscv/include/asm/kvm_gstage.h |  4 +++-
->  arch/riscv/kvm/gstage.c             | 18 ++++++++++++++++--
->  arch/riscv/kvm/mmu.c                |  8 +++-----
->  3 files changed, 22 insertions(+), 8 deletions(-)
->
-> diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm=
-/kvm_gstage.h
-> index 9a20bd795159..aa21c1f9ef9c 100644
-> --- a/arch/riscv/include/asm/kvm_gstage.h
-> +++ b/arch/riscv/include/asm/kvm_gstage.h
-> @@ -16,6 +16,7 @@ struct kvm_gstage {
->         unsigned long vmid;
->         pgd_t *pgd;
->         unsigned long pgd_levels;
-> +       void (*flush_tlbs)(struct kvm *kvm);
->         void (*flush_tlbs_range)(struct kvm *kvm, gfn_t gfn, u64 nr_pages=
-);
->         void (*yield)(struct kvm *kvm);
->  };
-> @@ -85,7 +86,7 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage,=
- gpa_t addr,
->  bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
->                                   gpa_t start, gpa_t size, bool may_block=
-);
->
-> -bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage);
-> +bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage, bool may_bloc=
-k);
->
->  bool kvm_riscv_gstage_wp_range(struct kvm_gstage *gstage, gpa_t start, g=
-pa_t end);
->  bool kvm_riscv_gstage_age_range(struct kvm_gstage *gstage, gpa_t start,
-> @@ -120,6 +121,7 @@ static inline void kvm_riscv_gstage_init(struct kvm_g=
-stage *gstage, struct kvm *
->         gstage->vmid =3D READ_ONCE(kvm->arch.vmid.vmid);
->         gstage->pgd =3D READ_ONCE(kvm->arch.pgd);
->         gstage->pgd_levels =3D kvm->arch.pgd_levels;
-> +       gstage->flush_tlbs =3D NULL;
->         gstage->flush_tlbs_range =3D NULL;
->         gstage->yield =3D NULL;
->  }
-> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-> index c9641cf5d62e..8aba426a3290 100644
-> --- a/arch/riscv/kvm/gstage.c
-> +++ b/arch/riscv/kvm/gstage.c
-> @@ -507,7 +507,7 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *=
-gstage,
->   * kvm_riscv_gstage_unmap_range() only clears leaf PTEs and leaves the
->   * page tables in place, so it cannot be used to tear down a G-stage.
->   */
-> -bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage)
-> +bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage, bool may_bloc=
-k)
->  {
->         u32 level =3D gstage->pgd_levels - 1;
->         pte_t *pgd =3D (pte_t *)gstage->pgd;
-> @@ -517,9 +517,23 @@ bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *g=
-stage)
->         if (gstage_level_to_page_size(gstage, level, &page_size))
->                 return false;
->
-> -       for (i =3D 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++)
-> +       for (i =3D 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++)=
- {
->                 flush |=3D kvm_riscv_gstage_op_pte(gstage, i * page_size,=
- &pgd[i],
->                                                  level, GSTAGE_OP_CLEAR);
-> +               if (gstage->flush_tlbs && gstage->yield && may_block &&
-> +                   (need_resched() || rwlock_needbreak(&gstage->kvm->mmu=
-_lock))) {
-> +                       if (flush) {
-> +                               gstage->flush_tlbs(gstage->kvm);
-> +                               flush =3D false;
-> +                       }
-> +                       gstage->yield(gstage->kvm);
-> +               }
-> +       }
-> +
-> +       if (flush && gstage->flush_tlbs) {
-> +               gstage->flush_tlbs(gstage->kvm);
-> +               flush =3D false;
-> +       }
->
->         return flush;
->  }
-> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-> index 1f86f80dac9b..c2a151974166 100644
-> --- a/arch/riscv/kvm/mmu.c
-> +++ b/arch/riscv/kvm/mmu.c
-> @@ -832,12 +832,12 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
->  {
->         struct kvm_gstage gstage;
->         void *pgd =3D NULL;
-> -       bool flush =3D false;
->
->         write_lock(&kvm->mmu_lock);
->         if (kvm->arch.pgd) {
->                 kvm_riscv_gstage_init(&gstage, kvm);
-> -               flush =3D kvm_riscv_gstage_unmap_all(&gstage);
-> +               gstage.flush_tlbs =3D kvm_flush_remote_tlbs;
-> +               gstage.yield =3D riscv_mmu_resched_rwlock_write;
->                 pgd =3D READ_ONCE(kvm->arch.pgd);
->                 /*
->                  * Keep pgd_levels unchanged for lockless walkers that al=
-ready
-> @@ -845,12 +845,10 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
->                  */
->                 WRITE_ONCE(kvm->arch.pgd, NULL);
->                 kvm->arch.pgd_phys =3D 0;
-> +               kvm_riscv_gstage_unmap_all(&gstage, true);
->         }
->         write_unlock(&kvm->mmu_lock);
->
-> -       if (flush)
-> -               kvm_flush_remote_tlbs(kvm);
-> -
->         if (pgd)
->                 call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free=
-_pgd_rcu);
->  }
-> --
-> 2.43.0
->
+>  drivers/media/i2c/tw9900.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/i2c/tw9900.c b/drivers/media/i2c/tw9900.c
+> index 60c102aba750..e07924faa84b 100644
+> --- a/drivers/media/i2c/tw9900.c
+> +++ b/drivers/media/i2c/tw9900.c
+> @@ -624,13 +624,20 @@ static int tw9900_runtime_resume(struct device *dev)
+
+Could you please add a patch to convert this function and others to use
+the guard(mutex)() from <linux/cleanup.h> (this driver has some rather
+ugly locking patterns)
+
+>  	ret = tw9900_write_array(tw9900->client, tw9900_init_regs,
+>  				 ARRAY_SIZE(tw9900_init_regs));
+> +	if (ret) {
+> +		if (tw9900->reset_gpio)
+> +			gpiod_set_value_cansleep(tw9900->reset_gpio, 1);
+> +		regulator_disable(tw9900->regulator);
+> +		mutex_unlock(&tw9900->mutex);
+> +		return ret;
+> +	}
+>  
+>  	mutex_unlock(&tw9900->mutex);
+>  
+>  	/* This sleep is needed for the Horizontal Sync PLL to lock. */
+>  	msleep(300);
+
+Could you please verify if this sleep is really needed.
+
+I clearly remember needing this when upstreaming this driver but it
+would be really nice if you confirm it (it may be specific to the hw I
+was using at that time)
+
+--
+Kind Regards
+Mehdi Djait
