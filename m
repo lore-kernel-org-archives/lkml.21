@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727913;
-	b=f3IavUPYieVM6S1120eZ81e4itdh4yRy4yH6CM/0pcLRR9Jg7obm3Eff+EvIaF3XtDEC
-	 sdFv6JYVo6Y+eMDb1oD8GIWKHZVROvTRy2gQ+0JS6m4kH4EwTUq17f103ZVZso2ljQqHi
-	 IapK9yOypx9c58dAUAwklADLXYFw1yzcT92q3FutTv5I+BWC8AsLW/8cGeLhNQiq2Lp0h
-	 2VWfvdBCXHWldbJCfsrgKXUwkkISAh06Bvqnha4LNJcBZiOWpCqnAjThdh2dCM6yg3WWZ
-	 hm5V56K9tY+GThK3ql9mYlB5IiEDsAw7uWKlVJmU4sH6478bozPT4nr6dQ6h2MCinyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727913;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=b2T+mocrJwCwUjrnxgn1bl3yEhF1zDWstQ3mundF5cU=;
-	b=DaYJ3bDd9+jwyqB+ZS0cDfxoFOVc6ra4Um3HEiVL/2csbCGbAFFHR/FlO3PAn06H3Zkd
-	 7137eLMUmsP8lFpFkWEyup7WWOOAUvOu8yaFDPxkpL2z/Ps9aXu4pqyIYUMWqfB57gPot
-	 CyTBfbgt3OviuVjt7o91nqxEc+ftQvENGI3I4wUtO595vPSCQ7Geii6Xeg6ftVQn4BdS0
-	 bTORf3erXCjZ7mCYZ4fQtCqcKnNScYbm3l8Hx/Hf/eBuqdmxBZ3W9QPZXUrSFzTSxRXFT
-	 KZtjyHWwi/8H/yYh7N/2h88zIuioBtYOUITzugU8UZLHgjVUtAjL1+PjDN69vca1GnA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dRl/ytXG";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796727921;
+	b=caPZFAAKyj8D3IR6dxUbje/CMLuet4y0lNXdgxlQTFnNNG1HskSOQPhsnZCFz6bLgEkS
+	 d10lFs8fpQA848EXXYsuz4vPKVffVwJqURCQkms8lTkN/OSKmd9b5cpOCV42mKeT7aHa0
+	 D3KDAQY1jfFJMGu7x/pmhv3wwhMaveLNDk61jXGobs80KNc0tnppc7VJdLN48CPWxMwr6
+	 nRoygKKXkn3cKQQhapDpQk2by57k97FM+ft22QkEWFSQ97qSOGLlY/ZRpZNdh5mFQp8uK
+	 yiuM+y/+eTMBrX8YB0m5OXOhVrUIywqb2gXBTPVMgkmQBsSbuSvhLYFTvAobL+FLr0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727921;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/nc/fC0P8JJt2dulq6zGDWsKCGU7c7GXAYRl/gpsArw=;
+	b=owitwutDN3uOz7b4p+LIFdvdJOkMvNiNDg6r+mF4mNCeSheJuirWvDSesMWpdOvrz0LQ
+	 6NUUJOSMP/acBpKRSl5SKvtj9Gop/8VaRsirVAbmVe1fhs6T9ipwWSLwFbZA0JxBeaJ/y
+	 YZPkVLDgHpJOp+kSR1ylz+WbrCLYDI4RXKBCGEMXNu5cURTXZrhr2Hk/pY98mfPL7gIWx
+	 23uJWcX1bAH4fC8id9IXrmLgiBfSiEjKzuIY411nll+nffchEjuA5OoGaK6Yl5oHmjkkA
+	 6rAAF3m1zpZwHfjfv/4JNqulPkd+cFJVHdKG+g/E8ii+4zEmq8KNHMcufoZFB+YmwuQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu8opsL9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78065606A32D;
+	Tue,  8 Dec 2026 11:05:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu8opsL9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796727921;
+	b=mqSQsuTPA39Gaxe+1nPDcK6O+kH7WdTa9LIGDCV5k8mJ5o25owRkiQLkunDbZSKmim3K
+	 7VIHIIbhv/UBdraRElJYhzKgyAMXhz5CxG940xiY/VCxotFCPKyCo/THh/Z1wLLJu1OCJ
+	 LlhPYqNdmOp4RKS5AdR6+2C9w4/wcXCWbc68oaVQH+z8/2SxFQJ8HYfQRFkss6DP4ATno
+	 31DEqcxXlxDD9qprBoW1dECEID453W6QDRCHihERWpSvchxWGq3mn1pvVagAtsAnAlLEX
+	 B3A4RmSRNz6kHQN0TPQpV7cD9VRKsC3e7wjf0Prs/lgBSVhXUWsh2GSruKZM0d7+5YQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796727921;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/nc/fC0P8JJt2dulq6zGDWsKCGU7c7GXAYRl/gpsArw=;
+	b=gDcageoImJMCZh1g8PATSdQQrBofO2xldf+F0PPjW5zh+B7O0n03yiyiwYp5rphI+/ij
+	 zGfMuKS7OTS7qEA9xorLnlO6b034jxQi16gRImlNbKb2EE9cZ3jy+Usg/ZiBTPWaRBXr7
+	 WVqZJ/lCxy1B6x0di2rrqL6cnmEYQGs5VP03Pv1p+VDdioWVRlR1Q/WvMPoSztG+xtY8U
+	 ILoh8d18nOKmtCXiBuZ0HHh2fBBQmxQhKTY7zP93QhMf8lhOeYDydjs4W8PjdUH4dtVca
+	 B1l2UyMy5aOePjHtpD4e8xmEpfIifOGdKPz5RM+xv2/LM39QOJ/ueFb9OM5b2b4aXFw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70620606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70620606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRl/ytXG
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso39350335e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:05:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796727912; x=1797332712; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b2T+mocrJwCwUjrnxgn1bl3yEhF1zDWstQ3mundF5cU=;
-        b=dRl/ytXGia3AHQDtokD9N741yjRaGv3SyskwB1MWpNsKtU0OV6HIOBzMT73o5JDVuh
-         X9piWdItyqmxqOfbyHdgw/S8yWxjVXRTWazWgecMtd1+I92DVN2ySOuIA3UIQBjSCMss
-         y/t/+S2C8jM8eTQL697WTAaghhXO9wEc6QB/cZ3VOdJ8RL75YWvr3xMTln6Z+ZHD1FLP
-         24MAV8rfpH6i3mGMD765tlqZCJWYRrWDt32nhZEI8UcW8QWOIiEFa4M3yNOJA5TrUm8G
-         y7zRweN2t1A9erwi1KiVQe9zawV6Rs2Z0s0cG0LRrj3rBgTaVy0sNqGyV8YdGQkeSL2+
-         5x4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796727912; x=1797332712;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b2T+mocrJwCwUjrnxgn1bl3yEhF1zDWstQ3mundF5cU=;
-        b=rlh+TImjb+SxutuzgnG/tZ3213NAsfEqHiJEo14yr3RzYXick23i9Jh1T8CBxlQybt
-         idqgtTOK0bSCVZBncR6pOniBGzh99VTEdzOMhgZ0CD4+mVU7IAlgI345myhzZ6t25QJV
-         n2puFucjNH7GwNFll2A0WfLJGDH0qkUQBwbL2VfMIwhdDH0vo3aOKY2vvS6ng16atsnQ
-         FldpKrCCySAlGlaVHSCJdOgtrf84+VsOtEawPzqqIiaBNG72wA6WBjmME7xxFSpWcShY
-         lUBxHNc+LN3EZjaLsm0MUHRPFCyB3D6xVja4hgoX1s6N+Rf1qVviMKNCdZ3yruSHhBxi
-         9p+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGZyqGoFw++jPz73GG14QwQQYmOUXbMBSREJHwZM5MfNgWIPohzEA12Y+ODdGELxsUl2n/iVM2DwYX4KiM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Xumzzg3nlfLJ1jyR4XMK/J5D5NUK9NieQjinZSPX/W1FUFPhL
-	qrpJktEYtUx+Ahxsoz9Kq9HhT2ukF5fkjpOf8Y9za83G5T8EdIWcbqx1
-X-Gm-Gg: AZFdTZfKQ3N4k/PT7zCkapNDJKJPBhqL9QT5nCKXIrtSRZBqcJlK1gPjxa9oNmJP8DS
-	3AysuCdmxPlvCe00md1AJO3Hur7R7o/4BLIHwX+HPEHsUrn5xy0cRs1s5evuRy+xoZznkKr7Q38
-	2kpJPP5MVh6K7WmucrMT5m93neUcZ5eSGdKcSsHqJOugf0aUWb24nl5qGBKA92LAHZ43V6+fw2B
-	aki8Gm8m21Fbrtv0N4u5IuG602qeuRM1hCFEmH+4CwpvdL2091HtU9J3PYJGC9b3a1aLVMCLhd4
-	9ZAWpknlyYQphY4b5iMkdjcL35yMxbBDr4qgI9PArMN1r74ZMcgNbVozHCJbbyyiNiIhXGy+OWl
-	+bCdYhg8/iVluARoj3h7CvuduGuFpEgnFvGViLhNCcwoGg6ubxAo8+hfTKdigsw2/bchM5jZhtr
-	dBbT4IvmDQvBZFVXW3STKmlAFgGyFSKNLxcJGx+5mQv0xQ/Sr5EwlCVKVi96xtSWY3H2MFKCI9w
-	lUJVMP2VJ4I7A/1i5pbhyuiecUIIe8waFQRuIxqwvUy8mx0ALhixLKVlL2WjoLf1yI/BtzMs/RX
-	7rjyhHk66c4hFK7VUKENFYDIjkExfem/RSJOX3p4hyaW3TDK4KxV8asQRjmQ7TV3
-X-Received: by 2002:a05:600c:1d1f:b0:4bb:68b9:f610 with SMTP id 5b1f17b1804b1-4bbeb850fb4mr262350855e9.9.1796727911681;
-        Tue, 08 Dec 2026 03:05:11 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07c52957sm45296395e9.2.2026.12.08.03.05.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:05:11 -0800 (PST)
-Date: Tue, 8 Dec 2026 11:05:10 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Geert Uytterhoeven" <geert@linux-m68k.org>
-Cc: "Graeme Harker" <graeme.harker@gmail.com>, "Finn Thain"
- <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, "Wolfram Sang"
- <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and
- ndelay()
-Message-ID: <20261208110510.5f99370c@pumpkin>
-In-Reply-To: <db8bc56e-4bb5-451f-9e84-461f02bc57c4@app.fastmail.com>
-References: <20261207183029.02ba4658@pumpkin>
-	<20261207193340.1754503-1-graeme.harker@gmail.com>
-	<b7efd7a0-640f-4e41-9558-4e4a83cc0755@app.fastmail.com>
-	<20261208091303.7b0dd369@pumpkin>
-	<db8bc56e-4bb5-451f-9e84-461f02bc57c4@app.fastmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by smtp.kernel.org (Postfix) with ESMTPS id 98F7B1F0092B;
+	Tue,  8 Dec 2026 11:05:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796727921;
+	bh=/nc/fC0P8JJt2dulq6zGDWsKCGU7c7GXAYRl/gpsArw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Fu8opsL93UF6Z5Tk2kuryOKP5mxHYj82eec564uFqi4/4Ov/5IrrUyTcN/GL5TOPs
+	 bCSCmuy8KoT+d2xbF6bToZXvMOoqvyTX7VirlpOt7hBsDXObsWYpV2cXp59komR7Vu
+	 5RXJis3ukKLPgOwmotGKwo80FO3CYyKIQff12KUZ1Vn16v2dbVRatiN6tP67ZxNJ1w
+	 jNVpiYosQ8/j0g8ZDOqK0nfXNQ8iIKUcRusUvFa84iqlxr65zM4O73HUnxGBRmV6zW
+	 uJub83mq0Y6Mc60/jjUXQ/NA7eJB5+2YSczE8su9MDe2CzzoTJYO7/PcXzS84WvZsk
+	 Objx9BbZRhE6w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0BA48512CF;
+	Tue,  8 Dec 2026 11:05:20 +0000 (UTC)
+From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
+Subject: [PATCH wireless-next v2 0/4] wifi: brcmfmac: Add support for 6 GHz
+ operation
+Date: Tue, 08 Dec 2026 11:05:16 +0000
+Message-Id: <20261208-6ghz-v2-0-0b38e2811716@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,66 +84,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WNzQ6CMBCEX4Xs2ZoWtPycfA/DoZQV1kAxXUSU8
+ O4WPHn8MjPfLMDoCRmKaAGPEzENLkB8iMC2xjUoqA4MsYy1UioRumk/wmT1OUtNlViLEKoPjze
+ ad80VXuSxQ2bhcB6h/MX8rO5ox021DVricfDv/XZS++z/YVJCClnlRqd4UonJL01vqDvaoYdyX
+ dcvGvC27rkAAAA=
+X-Change-ID: 20261113-6ghz-a8d587ab3cce
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: asahi@lists.linux.dev, linux-wireless@vger.kernel.org, 
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+ linux-kernel@vger.kernel.org, Michael Reeves <michael.reeves077@gmail.com>, 
+ Daniel Berlin <dberlin@dberlin.org>, Yureka Lilian <yureka@cyberchaos.dev>, 
+ Neal Gompa <neal@gompa.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727918; l=2223;
+ i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
+ bh=9kAwzZaNAZqVanPiPf4iEHrvmJJ3BtJwyQm3A7l57yo=;
+ b=CyP99OhNVw1U7XMa7zTxTh1Tk3njLxQbp4isxwXINfm99hhKu9pSHe3FzmJU0cFWHUmDFRBIQ
+ vRfmtOQ5AzuAbna0ixV+EJJFxvf+Bh8KhDlBfbHmqjkhZyIoT/29IGz
+X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
+ pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
+X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
+ with auth_id=1442
+X-Original-From: Michael Reeves <michael.reeves077@gmail.com>
+Reply-To: michael.reeves077@gmail.com
 
-On Tue, 08 Dec 2026 10:43:38 +0100
-"Geert Uytterhoeven" <geert@linux-m68k.org> wrote:
+Hi Arend, all,
 
-> Hi David,
->=20
-> On Tue, Dec 8, 2026, at 10:13, David Laight wrote:
-> > On Tue, 08 Dec 2026 09:26:15 +0100
-> > "Geert Uytterhoeven" <geert@linux-m68k.org> wrote: =20
-> >> I2C:
-> >>=20
-> >>     drivers/i2c/i2c-core-base.c:#define RECOVERY_NDELAY             50=
-00
-> >>     drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY);
-> >>     drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY / 2);
-> >>     drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_ND=
-ELAY);
-> >>     drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_ND=
-ELAY / 2);
-> >>     drivers/i2c/i2c-core-base.c:            ndelay(RECOVERY_NDELAY / 2=
-);
-> >>=20
-> >> 5000 is rather large here. As this is just used for recovery, I am
-> >> wondering if using mdelay() and increasing to 6 ms would make sense.
-> >> But most m68k machines do not have I2C. =20
-> >
-> > Aren't you mixing us and ms here? =20
->=20
-> Oops, skipped too many digit triplets; udelay() and 6 =C2=B5s indeed.
+This series adds support for 6 GHz (Wi-Fi 6E) operation to brcmfmac.
 
-How about:
+It includes HE capability advertisement, 6 GHz chanspec and band
+handling and PNO version 3 support. The PNO support is required to avoid
+channel-number collisions with 2.4/5 GHz during scheduled scans.
 
-#define ndelay(ns) \
-	(statically_true(!((ns) % 1000) || (ns) >=3D 2500) ? udelay(DIV_ROUNDUP(ns=
-, 1000)) : ndelay(ns))
+It is adapted from our downstream work in the Asahi kernel by Daniel
+Berlin, but reworked to make the code cleaner and more maintainable.
 
-No one should care about the extra delay - it could always happen
-(and probably does).
-I do remember some system (forgotten what) where the delay loop wasn't
-actually calibrated properly at all.
-It was all fine because the function call took far longer than any of
-the requested delays.
+As I don't have a 6 GHz AP to test with, Yureka Lilian tested this
+series on my behalf, on her Apple Silicon M3 Mac (BCM4388). Connection
+and use of a 6 GHz network was successful, without regressions on 2.4 
+GHz or 5 GHz operation.
 
-David
+Thank you for your time,
+Michael
 
->=20
-> Gr{oetje,eeting}s,
->=20
->                                                 Geert
->=20
-> --
-> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m6=
-8k.org
->=20
-> In personal conversations with technical people, I call myself a hacker. =
-But
-> when I'm talking to journalists I just say "programmer" or something like=
- that.
->                                                             -- Linus Torv=
-alds
+Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
+---
+Changes in v2:
+- Rebased onto latest wireless-next.
+- Picked up Reviewed-by tag from Neal Gompa.
+- Fixed sparse & kdoc warnings.
+- Fixed various minor issues raised by Sashiko review.
+- Wrap lines to stay within 80 columns.
+- Link to v1: https://patch.msgid.link/20261113-6ghz-v1-0-0b9a67e413a9@gmail.com
+
+---
+Daniel Berlin (2):
+      wifi: brcmfmac: Add support for 6 GHz chanspecs
+      wifi: brcmfmac: Add support for the 6 GHz band
+
+Michael Reeves (2):
+      wifi: brcmfmac: Advertise HE capabilities
+      wifi: brcmfmac: Add support for PNO version 3
+
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c         | 513 +++++++++++++++------
+ .../broadcom/brcm80211/brcmfmac/cfg80211.h         |  14 +
+ .../broadcom/brcm80211/brcmfmac/cyw/core.c         |   4 +-
+ .../broadcom/brcm80211/brcmfmac/fwil_types.h       |  68 +++
+ .../net/wireless/broadcom/brcm80211/brcmfmac/p2p.c |  14 +-
+ .../net/wireless/broadcom/brcm80211/brcmfmac/pno.c | 153 +++++-
+ .../net/wireless/broadcom/brcm80211/brcmfmac/pno.h |  45 +-
+ .../net/wireless/broadcom/brcm80211/brcmutil/d11.c |   7 +-
+ .../broadcom/brcm80211/include/brcmu_d11.h         |   3 +-
+ .../broadcom/brcm80211/include/brcmu_wifi.h        |   1 +
+ 10 files changed, 643 insertions(+), 179 deletions(-)
+---
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
+change-id: 20261113-6ghz-a8d587ab3cce
+
+Best regards,
+--  
+Michael Reeves <michael.reeves077@gmail.com>
+
 
