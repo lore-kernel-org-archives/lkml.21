@@ -1,66 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756777;
-	b=ps/YcYesFhkKgYt1y+h3TpxhIBDzI1OjePmD+Qo+A1AVx60jn/qXMY+tw0GZrj89SMDA
-	 7OlEd1xEaXpSy1pTeYH7pyuL1i7TtvSJzr0CsBZCmjfmz54nKNxpYuW4anc+2faT90/3w
-	 NI9WaANR1ztSSgiiEsqXmvGj5pelDR2XHKzJvpAgqj/1esiIk3ibjAjMjIQxtWZSpeNTX
-	 qMVJKPsSLO91vwCqZwt1oHV2Ry5BwF2bDtKkCCxnFOsbZorGmc5bt/6Vwq78ERK5+mRaq
-	 AHG6W8b5y33GhmV2T71fMlfBf0Ys3TuLymLT3lbEh85ZpHFRuWruLFA/QntJEBAr+ew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756777;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BKraP2i8AaxpaX/MobqwCWpfPiLaFTxRdPUV9oj6IKI=;
-	b=Qm83P1Q65NQw2cYPflgSv4MpmDTRP0hpn34c+y8pCP+3FdcpxXcz5yVe7f69IZvfhJ7u
-	 pIZRtlXsNpGDuD2iSpuhx6FdkIf2ESs2RbhFtkxMU5cb0gC/U7UZvko+3sHEGW2g6Yjkv
-	 +NwwKALjNw11vRErtjyCmfXSROtBORnfgM8k7XDFNdmg7HmQRAb2Ydy09gn3uBw6euOEO
-	 4afubg5eeIG1UURTZO5Bzw5YGrlIpCc+61+pjbFI93khFIO0evKZn3WexraMFwz1WSGgE
-	 VUEKMhrT4wt3t4g4wrX+F+xsksM5jHhy34YHah+8GAVKQN/u2CoTehxqRy0Frd8EK9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=M3+9LDUg;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796756785;
+	b=aghx8+7aYtAt4xUIGt+w/gQI8fFZjyaRD0cqP/3oIs1bwPJ36JvliwchDFQ894HH0LUM
+	 SI/V1xbUunI9Mj78dxLqipEGmjfngH71uFe1ZKsI6hGz3ARieOVrQbXf0t9B+gprnOVXa
+	 pe0qtKyuW7Yc4JrwLCgH+aEQ2w8ceOpygZwQyhkPyZ9/lnSeW9GbJ48l0H/CKkOIPkZ3r
+	 w5ILNDwbMZrtxK4Dw87R37Pmj2Ckra14uEke2+BY72Q72hL5FrkwG35ORJ3n5/Hg0Ttez
+	 tMkkebGl4Hh/oQ4Xjbhu8PSV1p3M6CnhYZmd9uO/rAGeenAufCw+ja+LhPwAY3PDRzg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756785;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=rZ+OuVnj9/2S6dkarkO9LKiU0O3PZhf/GuPBvrjQP6k=;
+	b=NLhyfgjnSwxwwtYyHByQABaoM7tOS5M4Zq/jxjs9DE+nTKD3DRuAeM5r1hXF5Ums/Nif
+	 V6HCPqq+GQw+/00ST9LAlkaAp7Q7nDBTyEHYG6doeNLRiYIqOtB5nZZ/XJkYWISNKEYZP
+	 8PPera6qIkEGRAiDg7tTBl+80YJZ0/rkCaP8IUInFN9PpMKyiqYoF0KqNhPrXHn5ICmZ1
+	 BfkEhRV+x7Crrd2zTT6i925hHLd5+DESg8CW5NKp++9U2bfhwVBpOdrhfGydIFavSlVmI
+	 uidObhdqSofEedODsImMMmprkqwCYy2tzSyhGoc+R1CRQG4YzBljA7sutYqqAhQcxTg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cllR3GS3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046C5606A335;
-	Tue,  8 Dec 2026 19:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 046C5606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6ACF60A2606
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6ACF60A2606
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=M3+9LDUg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1796756741;
-	bh=BKraP2i8AaxpaX/MobqwCWpfPiLaFTxRdPUV9oj6IKI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M3+9LDUgLFBEKoaLE42agrZJSpa5w7EEEYGPDA0CnEeU/uMfLD+L+MZdK/6ajRazc
-	 nXRPFG/wKq+yz42Yhy5rg0/paD3j0V8AN0iwgpXe3kqAthZ+j4T85riB16xU963SQ8
-	 W+uPXW1icHXoN9XR3e+/uc8WFVJGJoB8iEbrIKIU=
-Received: from simon-Latitude-5450.fritz.box ([129.217.186.243])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B8J5awm012048
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 8 Dec 2026 20:05:40 +0100 (CET)
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-        bpf@vger.kernel.org, Simon Schippers <simon.schippers@tu-dortmund.de>
-Subject: [PATCH net-next v8 1/4] net: dql: add completion coalescing for software interfaces
-Date: Tue,  8 Dec 2026 20:05:28 +0100
-Message-ID: <20261208190531.72492-2-simon.schippers@tu-dortmund.de>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
-References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cllR3GS3
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso2243915a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:06:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796756783; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nhJJkse2oR/V7hRog3+AFQX7laZWy/REzbc+2Ni8lA2fLd4B6mrJXSpCRuIzh/QnDN
+         lPsL49XfP18+JUoQPByIOVrJcJtMDS9AcxkRq0UnMKK9BO09r0c4w2rWdvvhJW5P7m65
+         WW1bUn3jgQbhslgrbNYKAxmijIJJTOZzhE52oei+4T9kIN1WZVGEisOyNkXK73f+oa3q
+         p3UDiXiU5jj0JuuA7BCf5sbn2Rn62FbQOtO1/GATrTnxlHadO7gd4zmloP3eC3nIpdZj
+         JwbkXwVRWvuaQ8wBoKxj5BxaMf04eWX5LHZ2PlKJL80bmV8eiwtuG/wwvhd5TcDPm6ru
+         af0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=rZ+OuVnj9/2S6dkarkO9LKiU0O3PZhf/GuPBvrjQP6k=;
+        fh=rgZouRiWeFH/xIVXUJbtSe4pfMfsjNGyTWawFBU9dIg=;
+        b=F6mv99j0y2eDHKPygVeYCt1pweAQPeCzwHrZkOdvP2zhe82jvmzbpKqHpPKD0rB0g7
+         7OK1A9MzySjGwjgkkQB/iQRL8qdVQuQUSPsSWBKvyjyKzvI0Dh6FjZ0kLSIOhS6KYaKN
+         ts8+an/m8gD8v4PgXtrUV6oPwpTOxR/ZBAJWe4Uv4U4r4czH2BuWtWEn/0kAQD/OEAWI
+         E0O/WWCGKB0REYMO1yWs0fT7QDCR48sEPjgMKLEaoTUitko3OVqOlsnpuu9ZOKfFe7x/
+         +/0KFq7Em1s0oHzcqtYe03I6/12AT7dMCRWj+8O/NxYYQbSg/3zKX+4+62JQ+b9JzHzN
+         PMlA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796756783; x=1797361583; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rZ+OuVnj9/2S6dkarkO9LKiU0O3PZhf/GuPBvrjQP6k=;
+        b=cllR3GS3e+O1Y36h2F7nmkbJDpHApvlE3Yaak/Xec0ouX3B2I+hCMQ/zXpC2Yq/dKS
+         QdskOAV9R7UOjRU2G+NSfo7Oqq0GvZElHf6eYXCbOFFJaNji+rw9T0/q8Ujgdu6f063x
+         mCDVN1fwY2uKS+rBIHDnudrlR4PglCsZ73P8pWmnVIL3qq0sCareQNuPQLmLpCrpUqwp
+         CZwfKmvlPsvw36fzb6w3/2ju/AhG1/zyIrTmrA6arsDsaPxv/qS70rtnGprnJzI9dfdD
+         6uTbOJg5iNH80dDTvtxI1P9ne1gEpPphu9dlDhxNTw28t7FxLQlOClrCCgI2tUnaZLnm
+         kyBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796756783; x=1797361583;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rZ+OuVnj9/2S6dkarkO9LKiU0O3PZhf/GuPBvrjQP6k=;
+        b=h3JU2tmojzFR/SZt0yJs56NdeueWZ/QdsE4FIhhqMNrc0hSHKmGPYCm9ZP9q45fPWV
+         8Cmq80s03rscjU/JTpGE7pINXGGV10fTOYN/jN6JjR40rwLHI9iTTtVjLzc52vojIgPY
+         a7/uLnp19+YDwQ70INvn+rw7hIXKUcmyFbU9ZOseXbnjSp4PnFryiak5o1X/xNudHl9l
+         iOgnK07TO6Mwai4j7LwacLQabwXId6ryICZX8/ceYhmUlK2iDr75ClUwmfAIDYe06n9g
+         AqGuMtbRGR31as/NbxdGAwfbC5mbkcI4VkFkgqoc9hx4awGZQqUlJBSTm/MqzPoYNpjw
+         aGIg==
+X-Forwarded-Encrypted: i=1; AL+hErGRUGZ1mUrYmh7V2Q9agRgI3Hekb2sleTalxw6+29VOtlLHQBBybP7HfR3HE5VHcy/zllNi9fIujBJe3Ew=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEstarp4Pan5lE/NOZaLoY0F6wg1CvoE/VK5LmEI/cWPRrmldP8
+	EHIFwXE+UQR2Qfb+pRPQx+m6sTgOmYg4SETp80vS/bv+Ver6DLkMqQq4lMJxTkxhUlJRIGEpWVV
+	VbLfRuYDeU/uutwFqrHiRDIfUvUPl9Bo=
+X-Gm-Gg: AZFdTZcpFHUHRx8vand275yGSCBfwEchEfzRF3R37mX7qrhm1eBYuBI9n0IpkfljllZ
+	LNkYanbjAikRkfJUsXeFSzNhH0F4YaF8cRmNjDcQ3DMY1DfItJTeO10p1M39l0mDnr/Hy8vOpRq
+	F3JyyHWY0YoZy0VnkcF5q9J4b4bdB5mO371pihklvhxxtdFeoSORbqtiDqmvOpDXz2Xd6gMAqFC
+	hqd4pthtWnVVd9aPwWJ/j30IqKs//4qyRMzKF8+Nl6ytr0A1wxHGjWM3C5ihfn/KWqXrThGkk+z
+	lncmmd1V1kHojzH+EommX5VQaHOX5NJA7yKYADmOfGmAA4AX0U1nwNOE4ah0BU9b2yVkxkU8aFM
+	j+yYFMBwa0dF3Ce5bdKJJNvvlQd3zNa8n512SnsNsJeQP0e8phzhV
+X-Received: by 2002:aa7:c609:0:b0:6bb:20b8:3c4d with SMTP id
+ 4fb4d7f45d1cf-6bd69d2c460mr1877727a12.5.1796756782656; Tue, 08 Dec 2026
+ 11:06:22 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 8 Dec 2026 11:06:21 -0800
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 8 Dec 2026 11:06:04 -0800
+From: nishikinor@gmail.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,274 +106,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 8 Dec 2026 11:06:21 -0800
+X-Gm-Features: Aa3M54rMG3Umz7hnyy-dlXARQWP9G2zmoi6ek1qp5ZNNDLuiXHYUkqHgC5ytW7Q
+Message-ID: <CAAX1dv7OV0uKf1QkOveTaa1Ozf-QgEPKZJWPtsvg4T5X+rh1dg@mail.gmail.com>
+Subject: [PATCH] KVM: x86: Skip kvm_mmu_new_pgd() in kvm_set_cr3() under
+ nested TDP
+To: seanjc@google.com, pbonzini@redhat.com
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Software interfaces like veth or tun have no completion interrupt and
-complete packets one at a time. DQL sizes the limit from how much completes
-per dql_completed() call, so reporting every packet drives the limit down
-to two packets. Add dql_completed_batched(), which batches completions and
-passes them to dql_completed() periodically. dql_completed() is unchanged,
-so hardware drivers are not affected. A queue uses one of the two, not
-both.
+When an L2 guest runs with nested TDP (Nested NPT or Nested EPT),
+vcpu->arch.mmu points to vcpu->arch.guest_mmu (mmu_is_nested(vcpu) is
+true), whose root.pgd and prev_roots[].pgd cache L1's nested_cr3 or
+EPTP rather than L2's stage-1 CR3.
 
-Completions accumulate in coal_pending and are flushed once the per-queue
-window coal_usecs (0 by default, which disables coalescing) has elapsed or
-more than limit are pending. A held-back batch cannot stall the queue, as
-a queue stopped by BQL has more than limit in flight, so its last
-completion always flushes.
+While nested_svm_load_cr3() and nested_vmx_load_cr3() properly skip
+kvm_mmu_new_pgd() when nested TDP is enabled, kvm_set_cr3() calls
+kvm_mmu_new_pgd(vcpu, cr3) unconditionally whenever CR3 changes.
 
-The inline part of dql_completed_batched() runs per object and only adds
-to coal_pending while the batch stays within a step, a power of two
-between limit/16 and limit/8 objects, and within limit. It touches
-coal_step_shift, coal_pending and limit, all in the completion cache
-line, and neither the clock nor jiffies. When the batch crosses a step,
-the out-of-line __dql_completed_batched() reads the clock and flushes if
-the window has elapsed, so the window is noticed up to one step late.
-The step is recomputed after each flush, as the limit only changes
-there. A coarser step was not measurably faster but raised the limit.
+If L2 triggers kvm_set_cr3() while nested TDP is active (e.g., via an
+L0-emulated 32-bit task switch or CR3 write), L2's CR3 value is passed
+as the lookup key to fast_pgd_switch() on vcpu->arch.guest_mmu.  A
+match against guest_mmu.prev_roots[] switches guest_mmu.root.hpa (and
+on VM-Enter, hardware nested_cr3 / EPTP) to a different cached Shadow
+NPT/EPT root without reloading L1's actual nested_cr3 / EPTP.  In
+addition to executing with the wrong stage-2 root, a subsequent NPF
+walks L1's active NPT/EPT via kvm_mmu_get_guest_pgd() while linking
+child shadow pages into the mismatched guest_mmu.root.hpa via
+__link_shadow_page(), persistently corrupting that cached root.
 
-Without a window the step is 1, so every completion is flushed. With
-stall detection it is 1 as well, and held-back completions update
-last_reap once per jiffy, so a batch held over an idle period does not
-count as a stall. After a gap long enough to count as a stall, the
-completion is flushed instead, so the stall is still detected. With a
-larger step, last_reap would go stale between steps, and a slow trickle
-after a burst, with the limit still high, would count as a stall at every
-step. So stall detection makes completions slower, as each one reads the
-clock.
+Skip kvm_mmu_new_pgd() in kvm_set_cr3() when mmu_is_nested(vcpu) is
+true.  Shadow-on-shadow nested paging (nested TDP disabled) uses
+root_mmu (mmu_is_nested(vcpu) == false) and continues to invoke
+kvm_mmu_new_pgd() as before.
 
-dql_completed() reads num_queued, which consuming the objects does not
-order. __dql_completed_batched() therefore issues an smp_rmb() before a
-flush, pairing with the producer's write barrier after dql_queued(), so
-callers need no barrier per object.
-
-Timestamps are local_clock() in units of 1024 ns, which avoids a division
-and makes the window ~2.4% longer than configured. The 32-bit value wraps
-every ~73 minutes, which unsigned subtraction handles. Cross-CPU clock
-drift can at worst flush a batch early.
-
-The new fields take the place of stall_max and stall_cnt in the
-completion cache line. Both move to the enqueue cache line, which has a
-hole after stall_thrs and 8 free bytes at the end, and are only written
-when a stall is detected. A flush reads stall_thrs from that line, where
-dql_completed() reads num_queued anyway. sizeof(struct dql) is
-unchanged.
-
-Co-developed-by: Jesper Dangaard Brouer <hawk@kernel.org>
-Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
-Co-developed-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
-Signed-off-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
-Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
+Fixes: 50c28f21d045 ("kvm: x86: Use fast CR3 switch for nested VMX")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhuoqian Lyu <nishikinor@gmail.com>
 ---
- include/linux/dynamic_queue_limits.h | 49 ++++++++++++++++--
- lib/dynamic_queue_limits.c           | 77 ++++++++++++++++++++++++++++
- 2 files changed, 123 insertions(+), 3 deletions(-)
+Notes:
+- Per Documentation/process/security-bugs.rst and
+  Documentation/process/generated-content.rst, this issue was
+  identified during an AI-assisted static code audit (Google
+  Antigravity / Gemini) of arch/x86/kvm/ and manually verified
+  line-by-line against the kernel source; therefore it is submitted
+  publicly with the fix only and without an exploit or reproducer.
+- No standalone reproducer was built.  The fix was compiled (zero
+  warnings) and regression-tested on bare-metal AMD EPYC 7313P running
+  Linux 7.4.0-rc6+ (36727e33dc6a7655d52370afb22696a0b418d70c) with
+  kvm_amd nested=1 npt=1.  The following KVM selftests passed:
+    svm_nested_soft_inject_test
+    svm_nested_efer_test
+    svm_nested_shutdown_test
+    svm_vmcall_test
+    nested_tdp_fault_test
+    nested_invalid_cr3_test
+    nested_dirty_log_test (Nested TDP disabled & enabled)
 
-diff --git a/include/linux/dynamic_queue_limits.h b/include/linux/dynamic_queue_limits.h
-index 808b1a5102e7c..54daf9e6b88cb 100644
---- a/include/linux/dynamic_queue_limits.h
-+++ b/include/linux/dynamic_queue_limits.h
-@@ -25,6 +25,8 @@
-  *      on the object limit and how many objects are already enqueued
-  *    dql_completed - called at completion time to indicate how many objects
-  *      were retired from the queue
-+ *    dql_completed_batched - used instead of dql_completed by queues that
-+ *      retire objects one at a time, batches them for dql_completed
-  *
-  * The dql implementation does not implement any locking for the dql data
-  * structures, the higher layer should provide this.  dql_queued should
-@@ -39,6 +41,7 @@
- #ifdef __KERNEL__
- 
- #include <linux/bitops.h>
-+#include <linux/types.h>
- #include <asm/bug.h>
- 
- #define DQL_HIST_LEN		4
-@@ -53,6 +56,10 @@ struct dql {
- 	/* Stall threshold (in jiffies), defined by user */
- 	unsigned short	stall_thrs;
- 
-+	/* Reported to user, written only when a stall is detected */
-+	unsigned short	stall_max;		/* Longest stall detected */
-+	unsigned long	stall_cnt;		/* Number of stalls */
-+
- 	unsigned long	history_head;		/* top 58 bits of jiffies */
- 	/* stall entries, a bit per entry */
- 	unsigned long	history[DQL_HIST_LEN];
-@@ -74,16 +81,22 @@ struct dql {
- 	unsigned int	min_limit;		/* Minimum limit */
- 	unsigned int	slack_hold_time;	/* Time to measure slack */
- 
--	/* Longest stall detected, reported to user */
--	unsigned short	stall_max;
-+	/* Completion coalescing, see dql_completed_batched() */
-+	unsigned int	coal_pending;		/* Held-back completions */
-+	unsigned short	coal_step_shift;	/* log2 of window check step */
-+	unsigned short	coal_usecs;		/* Window in us, 0: off */
-+	unsigned int	coal_last_flush;	/* Last flush, in ~us */
-+
- 	unsigned long	last_reap;		/* Last reap (in jiffies) */
--	unsigned long	stall_cnt;		/* Number of stalls */
- };
- 
- /* Set some static maximums */
- #define DQL_MAX_OBJECT (UINT_MAX / 16)
- #define DQL_MAX_LIMIT ((UINT_MAX / 2) - DQL_MAX_OBJECT)
- 
-+/* Maximum coalescing window, bounded by the width of ->coal_usecs */
-+#define DQL_COAL_MAX_USECS		USHRT_MAX
-+
- /* Populate the bitmap to be processed later in dql_check_stall() */
- static inline void dql_queue_stall(struct dql *dql)
- {
-@@ -152,6 +165,36 @@ static inline int dql_avail(const struct dql *dql)
- /* Record number of completed objects and recalculate the limit. */
- void dql_completed(struct dql *dql, unsigned int count);
- 
-+bool __dql_completed_batched(struct dql *dql, unsigned int pending);
-+
-+/*
-+ * Record number of completed objects on a queue that completes objects one at
-+ * a time, such as a software queue without a completion interrupt. The objects
-+ * are collected and passed to dql_completed() together once ->coal_usecs has
-+ * elapsed or more than ->limit are pending, so that the limit is not sized from
-+ * a single object.
-+ *
-+ * Returns true if dql_completed() was called.
-+ */
-+static inline bool dql_completed_batched(struct dql *dql, unsigned int count)
-+{
-+	unsigned int shift = READ_ONCE(dql->coal_step_shift);
-+	unsigned int old = dql->coal_pending;
-+	unsigned int pending = old + count;
-+
-+	/* Read the clock in __dql_completed_batched() only once per step of
-+	 * limit/16 to limit/8 objects, to save cycles. More than ->limit
-+	 * pending always goes there and flushes, as the queue may be stopped.
-+	 */
-+	if (likely((old >> shift) == (pending >> shift) &&
-+		   pending <= dql->limit)) {
-+		dql->coal_pending = pending;
-+		return false;
-+	}
-+
-+	return __dql_completed_batched(dql, pending);
-+}
-+
- /* Reset dql state */
- void dql_reset(struct dql *dql);
- 
-diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
-index acef6a35ba3dd..78107b4c7866b 100644
---- a/lib/dynamic_queue_limits.c
-+++ b/lib/dynamic_queue_limits.c
-@@ -10,6 +10,7 @@
- #include <linux/dynamic_queue_limits.h>
- #include <linux/compiler.h>
- #include <linux/export.h>
-+#include <linux/sched/clock.h>
- #include <trace/events/napi.h>
- 
- #define POSDIFF(A, B) ((int)((A) - (B)) > 0 ? (A) - (B) : 0)
-@@ -187,6 +188,79 @@ void dql_completed(struct dql *dql, unsigned int count)
- }
- EXPORT_SYMBOL(dql_completed);
- 
-+/* local_clock() is in ns.  Shifting by 10 (dividing by 1024) instead of
-+ * dividing by NSEC_PER_USEC (1000) is close enough for a coalescing window and
-+ * avoids a division, at the cost of a window ~2.4% longer than configured.
-+ */
-+#define DQL_COAL_NS_TO_USECS_SHIFT	10
-+
-+/* Slow path of dql_completed_batched(), for a batch of @pending objects that
-+ * crossed a step of limit/16 to limit/8 objects or holds more than ->limit
-+ * objects
-+ */
-+bool __dql_completed_batched(struct dql *dql, unsigned int pending)
-+{
-+	unsigned int usecs = READ_ONCE(dql->coal_usecs);
-+	unsigned long now_j;
-+	unsigned int now;
-+
-+	if (!usecs)
-+		goto flush;
-+
-+	/* Always flush more than ->limit, as the queue may be stopped */
-+	now = local_clock() >> DQL_COAL_NS_TO_USECS_SHIFT;
-+	if (now - dql->coal_last_flush < usecs && pending <= dql->limit)
-+		goto hold;
-+
-+	dql->coal_last_flush = now;
-+flush:
-+	dql->coal_pending = 0;
-+
-+	/* dql_completed() reads ->num_queued, which is not reached through the
-+	 * completed objects. Pairs with the write barrier with which the
-+	 * producer publishes an object after dql_queued().
-+	 */
-+	smp_rmb();
-+	dql_completed(dql, pending);
-+
-+	/* Check the window once per step of limit/16 to limit/8 objects,
-+	 * which is often enough relative to the limit. Without a window the
-+	 * step is 1, so that every object is flushed. With stall detection it
-+	 * is 1 as well, so that every object takes this slow path and keeps
-+	 * ->last_reap current. Each then reads the clock, so stall detection
-+	 * makes completions slower. Setting stall_thrs, or coal_usecs to 0,
-+	 * in sysfs also sets the shift to 0.
-+	 */
-+	if (usecs && !READ_ONCE(dql->stall_thrs))
-+		WRITE_ONCE(dql->coal_step_shift, fls(dql->limit >> 4));
-+	else
-+		WRITE_ONCE(dql->coal_step_shift, 0);
-+
-+	return true;
-+
-+hold:
-+	/* With stall detection, which sets the shift to 0, keep last_reap
-+	 * current for dql_check_stall(), once per jiffy. After a gap that
-+	 * counts as a stall, flush instead so that it is detected.
-+	 */
-+	now_j = jiffies;
-+	if (!READ_ONCE(dql->coal_step_shift) && dql->last_reap != now_j) {
-+		unsigned short stall_thrs = READ_ONCE(dql->stall_thrs);
-+
-+		if (unlikely(stall_thrs) &&
-+		    time_after_eq(now_j, dql->last_reap + stall_thrs)) {
-+			dql->coal_last_flush = now;
-+			goto flush;
-+		}
-+		dql->last_reap = now_j;
-+	}
-+
-+	dql->coal_pending = pending;
-+
-+	return false;
-+}
-+EXPORT_SYMBOL(__dql_completed_batched);
-+
- void dql_reset(struct dql *dql)
- {
- 	/* Reset all dynamic values */
-@@ -200,6 +274,8 @@ void dql_reset(struct dql *dql)
- 	dql->prev_ovlimit = 0;
- 	dql->lowest_slack = UINT_MAX;
- 	dql->slack_start_time = jiffies;
-+	dql->coal_pending = 0;
-+	dql->coal_step_shift = 0;
- 
- 	dql->last_reap = jiffies;
- 	dql->history_head = jiffies / BITS_PER_LONG;
-@@ -213,6 +289,7 @@ void dql_init(struct dql *dql, unsigned int hold_time)
- 	dql->min_limit = 0;
- 	dql->slack_hold_time = hold_time;
- 	dql->stall_thrs = 0;
-+	dql->coal_usecs = 0;
- 	dql_reset(dql);
- }
- EXPORT_SYMBOL(dql_init);
+ arch/x86/kvm/regs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
+index 3621f1a47..a71d33ff0 100644
+--- a/arch/x86/kvm/regs.c
++++ b/arch/x86/kvm/regs.c
+@@ -336,7 +336,7 @@ int kvm_set_cr3(struct kvm_vcpu *vcpu, unsigned long cr3)
+ 	if (is_pae_paging(vcpu) && !load_pdptrs(vcpu, cr3))
+ 		return 1;
+
+-	if (cr3 != kvm_read_cr3(vcpu))
++	if (cr3 != kvm_read_cr3(vcpu) && !mmu_is_nested(vcpu))
+ 		kvm_mmu_new_pgd(vcpu, cr3);
+
+ 	vcpu->arch.cr3 = cr3;
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
 2.43.0
-
