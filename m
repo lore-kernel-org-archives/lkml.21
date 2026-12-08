@@ -1,49 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759607;
-	b=YQG5a8mtXM6aM7PLxI2ku8zU6XglbbHHzx67gwxpt5tl11MRy/7jNsFwAiudqH+cS7+C
-	 sfpy9tb3niBVaAWjsWgSrE/kNZF6i1BPGI8S+ZGb6fBOblsgQURGLuy6P8T9x4eJOjA/6
-	 3N959FK6dDL77AyU/ymjb7PfJoiZt5R86vIOcWIEqcZt1kS8myb1tPOD4fBtRe7qpxgO6
-	 k6VATzoE4hbTZ1bo2eMSLy09lKfHwUownzk4UHcaQEdwTbKg2OM65JxaIfiZl89IloDuC
-	 j+ln/gAQt8ACocdgkY+/X5TueDqYSMN5mVhZKo8eRJ9BJTK8Ron0QmGSDIgKXEde9jA==
+	t=1796759647;
+	b=zANFsEbHk1kWp60SvPdyr5TunK9QsH6hRJaD0wcW6qYhFqM403T0bChfDd1dTU5pxuGK
+	 6h+Q9swlJMw5ajIh20zrwHrBr56PpV8D6H+q9lvGjQlcPSmiZXF83unbf1lLX8RJfKeax
+	 P+IcRZCduohE4gsBYEDTPdc70e7fieHoRSRvrT5gFAasOYH1oHlfZwSoiHGoLKgfYwcTz
+	 TEajFNc+p7YIwtFT70r07BWPAi8s9IBin5/U0kNzm29xnP6Vt0EGn3OURPSsH2Lc0X8cD
+	 E3HPpQFBCE+bsO6ayAZ/h3DbMLyG0w8yR8fGv0sYwEUJCeJNnSqv6QqBKW5FmYEfGyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759607;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=z/hE/AfJ4J39+CzbXAi9DPlPT1lyM0Qumd5PqQYpLwQ=;
-	b=Z9D5EXkKgJBQDQWrViQhPubxuE5SmKSpOrjZSAyGuJ3z3CYiNRHDlBFqe5ssf2dcLU1i
-	 0Ldj/pAl8JVM0oMCvkJheD+kwd3ItebQwkX095DqZ0/j83ILQxqnK1mLSp+Qfjx64CYH5
-	 y+4NMRno1Vw3/i77k3p+MhwjUKxbzDWiLNRZ1H5FSRUxUH/lKjAnD1Ze3eeM7kbSQ7mCi
-	 SO88SSXjF1LZ8zDq/jRiMaoqYE7XTcD0hI/RgPOEOBcKYU2FbwJEDLagODZOzF5J1cS8N
-	 wTqON41wykeeGV36ECo260vc5idPhZwkWWZ7MxC5qEiuiZX5yTRO3EactyF2+uCjWog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759647;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+	b=3jPcFzLHSEFeS1rdMNRfxZrv9BWsj3KZU+uH7cuNMGrYgQyd8pf2LCVRbMrLOwWu0usU
+	 rGuVpWvCK4zWcep3gHIXhRpgULe10+9ntAPYdr/7v1DdsD39N5BlJCXhKc+hGQWnRkPpZ
+	 IEiE9GHsZfyfBg8agJtR0EwlsMXkM4SU4L8zzLJQbPGELTj0Wejpbot/XZjcRoACNEoZg
+	 xgu6JMnccxAyShuvSHTneqn6em7xPemNLCQZTKnlJqJhIBAfLEGXp6savUYpEn+rLStvA
+	 Vj7odFp0N5k9K9xtY8tqm8lxWkE3K5V19TcsMyAmUT6+imAVn8eMwl/Ve9lGGU9x4FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YeIueVBC;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F0F3606A68E
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:53:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0F3606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaPRil0N;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7A2606A338
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B7A2606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YeIueVBC
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1ED451476;
-	Tue,  8 Dec 2026 11:53:16 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.91.218])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 021303F632;
-	Tue,  8 Dec 2026 11:53:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796759598; bh=kS56fCD00/jkqsX7OZK0qgIqnjoCX3AbeTzDcbrAtLs=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
-	b=YeIueVBCtqKgg96jZGbYaKAg+GcM1RHisIh6KwG2Pk6R2VpRy3INqlPTBILJpz04U
-	 9M6KO9zQXA+97DpQjuV43mT2rpJ2AVkLp4ZP9fMuX84DzZNzXukyEbrJArGwupqmpC
-	 NOhlcAbVFwKh3bsy1U6GY5XB4H9ryIA9wbD9u+j8=
-Message-ID: <a3f3175c-f8a4-4adf-a4ff-a6f6229112e5@arm.com>
-Date: Tue, 8 Dec 2026 19:53:15 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaPRil0N
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso1299695e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:54:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796759646; x=1797364446; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+        b=IaPRil0Ng/YAEvyYllfqek+eCSU70MLzzjPX9fyX556RVRKCQjVmtoYrYDyVEyHjsn
+         BVZ4qtryL8xpJn9sGc0EFIwvk5WuGiT0IqeE/+e/bI2IHBDpt9jmDEiRIMa6SFYX4Wql
+         Hst6kn/hgouOVo4mPXunW1lLMUC8a+dw/ZeU/UfurHZJpSgWvbesLhlLlV5WfDSgbZpt
+         H784DmMvRIPGKJNmeSfqaNec2LFMgpfq987mJLg4JdWyq9W2XdokmkBjFeAZIEkKQ3pm
+         CsvR9sWgvW+Q6OZSTZkdYE/pGVyJ2Y4chDu6IVAQHbB87J5+r7Wyj82Cq1pPoO0jm4xV
+         fPYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796759646; x=1797364446;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+        b=Xyl6z+azO+g33EJUO1D46efWaGKtkzr79XQfKp9jwMoyeRnyi/Yf+7/PXOArMOccHU
+         2U1wUsQto0xdDnABe+vm8DT1BAVECQIFqHuRBWtdqoRFKQ8T8zkwafCJDCL5wkAWbCZ0
+         wCdLFS8pZS00d881cm23G1cvwhVn34ekTyGUAaLbBGEwV7UIDIIUFGJbiYeQUiVwiibR
+         qTrme1Rtv6t1taH5JSSJe+RN6jZPWRM28Uae6qGNhx12m5MYRB/3o+vY8TNYRK+wvbKT
+         jnXBYSZPcPWoBA6Wrx3S6CNbqe/O0SVofiJeu0pDbkNh1l4ceh5a2FtHKGi2dzG8x2Lk
+         jNqA==
+X-Forwarded-Encrypted: i=1; AL+hErHtfNfz0sz8uLVmbqu3GvtzKDDaGEiev/W3QJwQGSyg6JrbOoMfidiHjZfqPQmIzoO182wFF7+miaWVWjI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+27KyMG51o0OC/JEReHTaROLM2peL9YDrh+P9nTBiuubOj/yCR
+	Stzok7quFasQ7Mg7MTRxA93Z7XngT+OPljuPuiIh58tS4y7ijKhrWLWo
+X-Gm-Gg: AZFdTZerbsl0azLvPPIzVAfJ4Zom1uOpK18q0Gl62M4xPVYPpOC5f+r2czHBFoZqipV
+	iJjSGDN27lmclcACf0/SSjSa7tu5RSQ4pTPYPxOlmbaB52pV6YMKHtIqfhUnjUi3qYJ/2r+3HT9
+	Ko9rxA7ULNeRxUElVkWU19C2CLa99AYJOSKmzXRGUj8kdtzFp6CWFaAQBwK9Rl05RJ3FR+5gtBD
+	K3DWMghTlE0Gx1aISMLONG6RIV0DdDy/A6jVLmDQKn+hf5yOCq95QGNxs1jFx3e+qd4CVPmqKg7
+	AWVSdbw7LYV2PAo3mSrzTzfPG0i37suKA3AFZVMswN+1QYfGJSkaKYf/S8B0+/ebS1McLEEPc7x
+	Q/0X1IWzgXeso5fiUWOoeXlTvgo+xEvihR/qnQSF1zIh/zQwTCuNT42urm5fBZit4yuU8JUTIk+
+	wjbAL0vbGP4ctW7kSRKEVnUxGgdAYDMFPTuts1DKByA2teq/flaSxQhavqcAe3cOMLRdalYpQEd
+	YQA20PF5uxrtz8gGoSFc5eYqj1WCIGZs9naxetrV21FcvyRHRjMTYg+S+V5LQWrcJi6BKR5TBvd
+	baVhGwrZ+vqqeaslN4Et2NKVPQ==
+X-Received: by 2002:a05:600c:3489:b0:4bb:6ac0:6dc1 with SMTP id 5b1f17b1804b1-4bc0ecc5628mr7053525e9.2.1796759645540;
+        Tue, 08 Dec 2026 11:54:05 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be63ddsm870728f8f.19.2026.12.08.11.54.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 11:54:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,87 +86,77 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
-From: Ben Horgan <ben.horgan@arm.com>
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Ping Li <leeonion.muyu@gmail.com>, james.morse@arm.com
-Cc: sashal@kernel.org, andre.przywara@arm.com, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, fenghuay@nvidia.com
-References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
- <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
- <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
- <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
-Content-Language: en-US
-In-Reply-To: <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Tue, 08 Dec 2026 20:54:01 +0100
+Message-Id: <DNFM4W2RM276.UN05XYTP6XMG@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Theodore Y .
+ Ts'o" <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Alexander Viro"
+ <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan
+ Kara" <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J
+ . Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
+ <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, "Lauri
+ Gates" <lauri.gates@gmail.com>, "Christoph Hellwig" <hch@infradead.org>,
+ "Dave Chinner" <dgc@kernel.org>, <linux-btrfs@vger.kernel.org>,
+ <linux-xfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <ntfs@lists.linux.dev>,
+ <linux-nfs@vger.kernel.org>, <linux-api@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
+ FS_COMPR_FL/FS_ENCRYPT_FL
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Eric Biggers" <ebiggers@kernel.org>, "koraynilay" <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-4-koray.fra@gmail.com>
+ <20261207213003.GF1010416@google.com>
+In-Reply-To: <20261207213003.GF1010416@google.com>
+
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Reinette,
+On Mon Dec 7, 2026 at 10:30 PM CET, Eric Biggers wrote:
+> On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
+>> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
+>> _masks API upgrade for fs/ntfs ([1] and newer versions).
+>
+> Do we really need yet another way to request the same information?  To
+> check whether a file is encrypted we already have FS_IOC_GETFLAGS,
+> statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
+>
+> Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
+> for fscrypt,
 
-On 08/12/2026 19:17, Ben Horgan wrote:
-> Hi Reinette,
-> 
-> Thanks for taking a look. Apologies for adding the extra resctrl context so late.
-> 
-> On 08/12/2026 17:45, Reinette Chatre wrote:
->> Hi Ben,
->>
->> On 12/8/26 8:52 AM, Ben Horgan wrote:
->>> Hi Ping,
->>>
->>> On 22/10/2026 07:23, Ping Li wrote:
->>>> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
->>>> taken, but every other failure path of mpam_mon_sel_lock() returns
->>>> -EIO.
->>>>
->>>> Encode the error with ERR_PTR(-EIO) in the guard class, so that
->>>> ACQUIRE_ERR() reports -EIO as well.
->>>>
->>>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
->>>> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
->>>
->>> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
->>> the commit message to include a possible user visible effect where resctrl treats unknown errors as
->>> success on monitor read.
->>
->> EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
->> "Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
->> that indicates something that can recover. 
-> 
-> The mon_sel_lock can only fail to be taken if the MPAM-Fb interface is being used and the call is in a non-preemptible
-> context. This should never happen in the existing code but the error is returned to be defensive against the callers
-> being changed or a new interface to MPAM being added. There was previously some consideration of using a perf interface
-> which would likely fail the check.
-> 
-> Given this do you still think a error other than -EIO should be returned for mon_sel_lock failure? If this is thought of
-> as being called from an invalid context then -EINVAL makes sense but if its thought of as broken code maybe -EIO is ok.
-> 
-> What do you think? If you want to go with -EIO but if you want to go with another error code or think this needs more
-> discussion then I'll ask Will to drop this patch for the moment.
-
-I've asked Will to drop that patch. No need to rush this.
+Yes, sorry, I missed that detail in the flag table, I'll fix it in v8.
 
 Thanks,
+koraynilay
 
-Ben
+> yet this patchset makes ntfs return it for NTFS encrypted
+> files (which are unrelated to fscrypt).  If it is intended to have a
+> filesystem-specific meaning then the documentation should say so.
 
-> 
-> 
-> If EBUSY indeed implies a recoverable, as in
->> "try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
->> could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
-> 
-> Is there a reason that resctrl treats unknown error codes on monitor reads the same way as success? Would you consider
-> letting unknown error codes just return 'Error'?
-> 
-> Thanks,
-> 
-> Ben>
->>>
->>> [1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
->>
->> Reinette
-> 
 
+> - Eric
+
+
+
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxhgWQAKCRDmj22qf5IG
+XObXAQC1EML+WkIwRSIwpunYTDXuZGtP61IEuCtVSlgtWrUdRAEAr0ykZyqSbM9m
+yXV2fYhSqXGPCMdejOai0l1IFTTvzw0=
+=WXzj
+-----END PGP SIGNATURE-----
+
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1--
