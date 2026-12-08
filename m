@@ -1,84 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761262;
-	b=CI/4UAtA/178nZJ7OAuK8DD2Mx0xGJ5SywzK46Q/NOTtgpO4O1Sf2vsyKpVKcfhelREz
-	 PkwIoIJ5IdkD0DakMHIJDFWxLbdTFGfLzgpuc/+lt4Q69DyQHU0BfuwPhjLi2Lxol68cE
-	 anYjh0adBcHE7UHSQ7+YlDpFLCdamc9ZpwHycyBHdb69MAeYUEv8jUK1VyhbmCuO1XJFU
-	 O2shlWJ8YwrwY3H4aB92n7Gds0Q3PIq2kcUIRU+YniBihzZ6oZP5OsjPrrBwrsC+aFvFx
-	 T6WVe41aVBBwl4zlPcou6VHpqJEwFXklQ1ITg1jXsWDRYH2QudLGq286qWwTpDFbMLQ==
+	t=1796761404;
+	b=hwVjKiYIYsjn92LPIdsrWBeurqWyc8LuyimK2JXbWiCiEdzGG1daYKz3NOoHEVi/dsZF
+	 l3ag43DIluEy+UNiEh/CTcTEu17i9qsH1Efp7r020MSIgKxaA09d/3IGqiN1ob+yf/bzr
+	 pYgBD4mucxUe0x+Bv0hVjSj+kkOw5cnOh8U/9hReu3H68DPid6bkhly79hcUBMvGVVqhr
+	 9Cqz5zbwBzyHW2EMvFWa1k7LFLF9KxM8/KQ12lkrbpHyxB50I6wwTBmdzbg0PIyNBeNaS
+	 zKHzy3KNOSVkcWyx8eIUJw9HjMlI0aX5/YAB89lLtL7ZvYv7Y/fEyhNMWQsCaTwWWXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761262;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=THMu05MBsahANcmSb1mp1+WOuMxw/jPz5MrWkANX+n4=;
-	b=XRq4S4MgpXxSqpOY2DBGOTA1FRCt6gi+LbWVwf5mONo72CJ+XLVirhlrET2GcJHJdmb0
-	 fm91D0yQlKuDUYO9R/DVSKHhUCbq52lJqOcXfEa1r/laKkRZa/j9qQCCWoojCfjydGcoE
-	 Twf5qAYt1A4U5rZg1WBzYRWpdLnemcorClA6uoAKpcqpo4BFhQlQKL2msNtHBr15A3PYK
-	 WENrkEO7q08jSS8zp0xixcgOvNy6466w+Vcqnz2pgjGCAGrs5ZXIV3y1pSacZEpk0s7fh
-	 8QZJmgSKGOFyCLUeeB2QM8Dhsja7jvSnDBOlKaMB0PUtDr2LIlCufCPJgsK6iqRJXqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761404;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jsbb4VGkHTr7oFaIMrXY/loaA/9Yk5wt1hNeDZuF3XE=;
+	b=BqSgNYbMIm9xgXCRlOYHDgGtH69VAqQaVhtWP9TNpRWysYyigkshnihINHQqsayDU7x0
+	 /ncK3WWo+PXGfVzaq2elMwTIgbQvGw2QfHHts8hElrP5XsYZi2JTysYUR1LFtO9PA52Uf
+	 fqLyxJy9EmKNSjW0WQJvpGs0+/gEIjl7l7f5U48/2aH4Vn3aK4H2s8hgsfnNMifisevQA
+	 HL7mkxWWor30jftGGzFL3OnUN05UjAZJBjjTWPlRlRzCWjN6LyeOsuF0jtTr6N/q15MoM
+	 pAYo64r8X20Feo1wRhwL8C7RfBU2LjoTk7AZ78M49cQtMzFz66+F0/xWkTvIWryimJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=M9nLDqP0;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3RA4PGq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A34606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74A34606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3F9606A31D;
+	Tue,  8 Dec 2026 20:23:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=M9nLDqP0
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id aun9xdCcRAR1ib1gMxfSrD; Tue, 08 Dec 2026 20:21:02 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id b1gLx83RHDPUgb1gLx0lvt; Tue, 08 Dec 2026 20:21:02 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1866ae
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=QyXUC8HyAAAA:8
- a=J_uAHEruYwMJBbodZd8A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=THMu05MBsahANcmSb1mp1+WOuMxw/jPz5MrWkANX+n4=; b=M9nLDqP0w2J8NG1oan2TvybtPO
-	dH1a6TZthfyqmDGHgY9SG527zXGxY8FSzcB2GrTlPke28QW48jOmOGIs1Z6GgOYnEIGCkRFGaXUuf
-	67l/me258wLjI3NDF9ooiUudYiltC5c0k6GcUAIWuThWW1vtUnEBMpiw8GNITd7G4zLHnKNibREa1
-	8sl5KrdO30Zq5QQXF9YikZ0MimY2ZfJYtl1ZHPds73zfBXDCO5nqDSJmrZK4OSa71OBMfd5tvbob6
-	UOAhOTpZvf79eFcv4cXXWXFkEQbk1w62ARRHVYKnMA4ivdHWJopY4mzQtxDzcKJ0bE2NnwkEseaDc
-	W86u5Jpg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35652 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xb1gK-00000002Nba-2Us1;
-	Wed, 09 Dec 2026 01:51:00 +0530
-Date: Tue, 8 Dec 2026 12:20:59 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Dawid Glazik <dawid.glazik@linux.intel.com>
-Cc: Cosmo Chou <chou.cosmo@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: (pmbus/mp9945) Add support for MP9946
-Message-ID: <afd15339-8dcd-41a9-973f-8a13bd5b889e@roeck-us.net>
-References: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
- <20261208154214.4116969-3-dawid.glazik@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3RA4PGq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 407211F00936;
+	Tue,  8 Dec 2026 20:23:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761404;
+	bh=jsbb4VGkHTr7oFaIMrXY/loaA/9Yk5wt1hNeDZuF3XE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=h3RA4PGqs0GyuzGkMoMGpgPotmOpXpQGKrLlRaft7+uPy+hSJmpPaBjov43ZK7g9U
+	 Nkj+o6zVFxubV1pUU5sXhRmcMgqgnwHI6oqtTtXmtddcugjY/Zvoo7UHycMAAcsooN
+	 H90CYtlerEjF+/dgKzPsPcWpaOhB8hbGZsk6E/M3VphCw3SDkPJss4NUnpK1lGrHZr
+	 l0MVB+NOzk/uNUiveKQadWZdD6JTctTNbrRlF2XWsjlaqBazUEaTDXelNxyrPVAT60
+	 lk4erM33tyKHxi8hZkNtPISQBuUx1CEf+ASUnA5ds9RHtLMwsg4keO1XrDNPgOX8wW
+	 rdc3wd+hOmT+Q==
+Date: Tue, 8 Dec 2026 20:23:17 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Srirangan Madhavan <smadhavan@nvidia.com>
+Cc: Alison Schofield <alison.schofield@intel.com>, Bjorn Helgaas
+ <bhelgaas@google.com>, Dave Jiang <dave.jiang@intel.com>, Davidlohr Bueso
+ <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>, Vishal Verma
+ <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Li Ming
+ <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>, Alex
+ Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
+ alwilliamson@nvidia.com, Sai Yashwanth Reddy Kancherla
+ <skancherla@nvidia.com>, Vishal Aslot <vaslot@nvidia.com>, Manish Honap
+ <mhonap@nvidia.com>, Jiandi An <jan@nvidia.com>, Richard Cheng
+ <icheng@nvidia.com>, linux-tegra@vger.kernel.org, Alejandro Lucero Palau
+ <alejandro.lucero-palau@amd.com>, Jonathan Cameron
+ <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v18 02/19] cxl: Share CXL port upstream PCI device
+ lookup
+Message-ID: <20261208202317.5cf6a4a2@jic23-hlaptop>
+In-Reply-To: <20261205041453.3946529-3-smadhavan@nvidia.com>
+References: <20261205041453.3946529-1-smadhavan@nvidia.com>
+	<20261205041453.3946529-3-smadhavan@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,40 +72,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208154214.4116969-3-dawid.glazik@linux.intel.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xb1gK-00000002Nba-2Us1
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:35652
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 13
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLZXwbg7gHExVKTW56mrugT5yswTAqbZb2EomYdbUyOPFNDa4bm/OQZ+M5kKIHNyd9HPrS+9JKnxx7RfnpZ2mwXdHdK7hF8OvnWys4c5kO6jIGPxVwv/
- VKns1/wyJ5ajjp8IJAemt4V4RvQFbkprczOiaj1u3NTHxJbce92jGZquRY9pRUb4FF8Iq/vD5J+sDEdxwpVQB66EkC/pv01R0TJ1O7Yc6uwhbHdeMH2cucl6
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 04:42:14PM +0100, Dawid Glazik wrote:
-> The MP9946 is a 20A single-phase digital step-down converter for
-> VR14.Cloud. It has the same PMBus register map as the 40A MP9945, so
-> the existing driver can be used as is.
+On Sat,  5 Dec 2026 04:14:36 +0000
+Srirangan Madhavan <smadhavan@nvidia.com> wrote:
+
+> read_cdat_data() resolves a CXL port's upstream device to its backing PCI
+> device. HDM cache updates need the same mapping.
 > 
-> Add it to the device ID tables and the documentation.
+> Factor the lookup into cxl_port_get_uport_pci_dev() and return a referenced
+> PCI device to make caller ownership explicit.
 > 
-> Signed-off-by: Dawid Glazik <dawid.glazik@linux.intel.com>
+> Use automatic reference cleanup in read_cdat_data(), as suggested by
+> Li Ming, so early returns release the PCI device reference.
+> 
+> Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+> Reviewed-by: Richard Cheng <icheng@nvidia.com>
+> Reviewed-by: Li Ming <ming.li@zohomail.com>
 
-Applied.
+A small thing below.
 
-Thanks,
-Guenter
+> diff --git a/drivers/cxl/core/pci.c b/drivers/cxl/core/pci.c
+> index 125abb36df7f..1dd16d0f17f6 100644
+> --- a/drivers/cxl/core/pci.c
+> +++ b/drivers/cxl/core/pci.c
+
+>  
+> @@ -606,30 +614,15 @@ void read_cdat_data(struct cxl_port *port)
+>  	 * bytes for the DOE header. Table data starts afterwards.
+>  	 */
+>  	buf = devm_kzalloc(dev, sizeof(*buf) + length, GFP_KERNEL);
+> -	if (!buf)
+> -		goto err;
+> -
+> -	table_length = length;
+> -
+> -	rc = cxl_cdat_read_table(dev, doe_mb, buf, &length);
+> -	if (rc)
+> -		goto err;
+> -
+> -	if (table_length != length)
+> -		dev_warn(dev, "Malformed CDAT table length (%zu:%zu), discarding trailing data\n",
+> -			table_length, length);
+> -
+> -	if (cdat_checksum(buf->data, length))
+> -		goto err;
+> +	if (!buf || cxl_cdat_read_validate(dev, doe_mb, buf, &length)) {
+
+If !but should neither free it nor print an error message.
+Obviously original code did both but let us tidy that up whilst here.
+The reason we don't print messages on allocation failures is they only
+happen in extreme circumstances and if they do the allocation code is
+very noisy about why!
+
+
+	if (!buf)
+		return;
+
+	if (cxl_cdat_read_validate()...
+
+> +		/* Don't leave table data allocated on error */
+> +		devm_kfree(dev, buf);
+> +		dev_err(dev, "Failed to read/validate CDAT.\n");
+> +		return;
+> +	}
+>  
+>  	port->cdat.table = buf->data;
+>  	port->cdat.length = length;
+> -
+> -	return;
+> -err:
+> -	/* Don't leave table data allocated on error */
+> -	devm_kfree(dev, buf);
+> -	dev_err(dev, "Failed to read/validate CDAT.\n");
+>  }
+>  EXPORT_SYMBOL_NS_GPL(read_cdat_data, "CXL");
+
