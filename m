@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741865;
-	b=knN1EGPkiZxPuYuJLJvM9izrDD/L2zlqnll8oL7EIcnAKYqlN1kaKxy1XlA+hCu4QbFB
-	 otjnCqTrAeY3bguLT1+Sbk9xQ7BK9+HEi2kqPpDMYnNpaeIcfQ/9UHGzPRU+5Qv8yvwc8
-	 V7lftF8w2ijrGyxPUlT8TBKghhNfM/cXrvNcEYaVPPTpiFtYnrM+0lK6vt1NjuZnbF20N
-	 c450/silvlxYVge+a75nTsFyCr21Q2qG/BJR2h7G49SyitjpBDBj+FVYJn6W9/z8DGFPn
-	 IC4bhAoaWPWsa4pQdV5NshnJXzZTjAnqkpt907hStXnfDxwxoTLHSegzVo153nzSshw==
+	t=1796741872;
+	b=VOtlcsXBwy6YzMwAfr6LqUHjePaQSsvG00uAKXkG9N92ZA+TKYwjCUegOn/fzmfwpZ0o
+	 /tTuXIfr7ege9m4s0TE462XOtbLuY/zi5bczFtM1F16zJNV+FnaangM2iG4XPlLmlAbhy
+	 lIvQI2nzS3QsMUWJTp6+7+pFdqj0aUvrNhQhEozkYkATJ+vUxD1Y1XxhDA6DJt06x4VeE
+	 kTCuK3500ey5ECgiNEPKLRkNz5/wBC2vxqtQKTOrB+0LDkzgdCWlHfw0zUVqbyYaane2i
+	 bX6ZIRaeL6BfICxU1H/g4a0gEgQIrfxbTx+FMXHe61Wdamn1uCkB/eDHowVxoLbCyXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741865;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=h6LRbYqNp/e2cU/MhR/9lLysyy5MR/s6d51otWb5eUc=;
-	b=U/bj6JnzJ6DTsRRcuCtd2rYbCxRJAlR2jcThrQ/qu2V/ylCILhFKXQQdIKpCQV0KiXC1
-	 dbJkDW54TkF0D3kZzRIYrlN4QQZd4FMEiPufdCyMhfnpq3rccTo/YmjSzKdmSMOs0cWHZ
-	 8F22wygTwp170f54DcGVh7d5sg7Fe6gmn4yQWRD8zmRJY5rly7Ru5zB5p6/IReeMJ5m+A
-	 gn/NzJHJwMaxTC85LdGOLVHLEpyC0qvz8F4Ji2NZc0x6AXDnj+49B2wuAeXB05UV5QbZK
-	 a6eAhKcVnE1PTvkjNbuHZ3V1bDW2VkPOuKsvH/iG9TcLI53mAClOVOADv5+xapb84YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ms1kVVX5q7PHSVGw0leDLu0/pOE9f96nQGuFwkBe6uI=;
+	b=Li6Ux0CzuY2jZMxMhxfCHMUFdbomgN9Mrw0JwOe9wJoyLm2PUFjHYV7pWCNgcqFzg5k/
+	 L01qaoXWzaien9SrzqpcjjmemVW5NPFemoFcSPUBqNj+7805mO9jQMYnzNDNE/Wj5DvZA
+	 XDffOw9ypvbR96C3SGKTU2+xW0i7dtShKJQ5l9QOKO/qYJRbAdYd4h1G/rn5KxeiDACg5
+	 4tuoyLwWGD1LmtV8P2kP3C6BRF+gcawmCSzeqc8VKhVvcrANfqabQw3whAfU4o+/LBzHr
+	 hnRoHMSvMzPlxlWMEfiNiM2sFdp3m9LjyzRqvlAQra7vKJPk0IhN2RZi20H3U7V/VzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lddo/RdL";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="KFP/dbzF";
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86BE606A32D;
-	Tue,  8 Dec 2026 14:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2A1606A690
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:57:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2A1606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lddo/RdL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41FAC1F0092B;
-	Tue,  8 Dec 2026 14:57:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741865;
-	bh=h6LRbYqNp/e2cU/MhR/9lLysyy5MR/s6d51otWb5eUc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Lddo/RdL82e/OFlMczTBBFHnsE/O5z5lVQiNKo89l7bJku1nDmteD2QuW2UTFyosN
-	 Ohck7wxdVIiMaXr1nilDc0ZbclPMppbYP75O0SGOguryWe4R1RdHRjaJ6fx3Z0Gf6s
-	 IW0mQDTBXavycz1LM9uy0LXFIgW7ZZ3BMTgjQQ1Tmme/ZBrSqhuD5EdgRUv1wEmL75
-	 EBItPSknIdP88FjQJ830X2xuh2SR1vqufRfInQ+FdARrWx7PdwlgugdeB3ivii230n
-	 pOAF+VVSFEHrUvkn+UWsJ5SVcuXLeJ/miOapq3dNE59kuJq0l55fi5Kc3kFWBxgG5d
-	 FymuILGDdpkVQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:22 +0100
-Subject: [PATCH v3 30/33] mm/hugetlb: stop accounting HugetlbPages once PMD
- tables were shared
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KFP/dbzF
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c52763ecaa5so44062566b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:57:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796741870; x=1797346670; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ms1kVVX5q7PHSVGw0leDLu0/pOE9f96nQGuFwkBe6uI=;
+        b=KFP/dbzFWJleeZ12md2L/36ZEmVuzMbBgNRxIPHhOPYX0kKk9xVIz4k5zzCeyg0wJ3
+         ZV4hCqbl48pfzwsmycakExasTFME6zHMnqJbgj0yul0sTMzl6Gp3vYB85c5OvfP2/V5Y
+         V9nRqI1HV7/YMGb/VwSWVNMBJKLNgn8tCTPs3wPHTM/Jyaei2E1Wd24Ftw7Tmaqr0Xcp
+         CE0KH9MnJ3fid6AFzm/wvQfuA1XFRhilxeM/7kg7OVx+3JiUnTpLDVDvl+Mut9dtiyIK
+         iORwt7fiZhm1bulxOGEcOCX954/UEWnTZWBw0hAKBKok5r7vlIxjUgblI2xcjjuWcqU5
+         FdVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796741870; x=1797346670;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ms1kVVX5q7PHSVGw0leDLu0/pOE9f96nQGuFwkBe6uI=;
+        b=ltMVPyOhsFRZ+j9vHcYs786TeN8JJ/x4MgilcpDUqaoUKC1wfgICpcarwb+95TfF6H
+         OiE4S4OA7H3t75hRUCakW1YunvbeA5Te+qXg2RPZTPGWbNzt9yv7FkyKx4myLi5xIDBK
+         N8p6GG+vCQQsVK7iD4sbt477JPQ44m2ZVl/th2vip9nbXnS8xo84/cI2SWKOwkSY6yaB
+         Ki1aafGJtKzVR8zCfKpZ0znJa4TP5zf48T7StToAnfJrVWBR7tBBqDfbETbBZxHmBkNq
+         CM6KuKIvWKSnwSb12h8bWHw7d0YhEoP7FzYKdiqspG4KOYH79OsEtybeoFxkcTY+RQnd
+         5+6g==
+X-Forwarded-Encrypted: i=1; AL+hErHd9M1zpB8mxjjrhSPqqo75en7mgrOx/it321kLiGCxKUNKm+noi9/Dl+Fyy8RZADih1wsqtYf24JEcJJ8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKaupcdYeETrorNLnz6AyhIeev+zxXTfgwmIjzZd5WQR3fdlnr
+	BOgQzXupAUTwC6gWjFBlntByQFe++D8nxeGNo/5mjbqO//Iwm5yQqdAsd+uWkOOG+kry0V+KmlO
+	N+w==
+X-Received: from ejcup33.prod.google.com ([2002:a17:907:cca1:b0:c55:71bf:94d2])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:9603:b0:c51:f967:649c
+ with SMTP id a640c23a62f3a-c52624e2ae8mr1012831866b.8.1796741870077; Tue, 08
+ Dec 2026 06:57:50 -0800 (PST)
+Date: Tue, 08 Dec 2026 15:56:51 +0100
+In-Reply-To: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,132 +79,91 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
+X-Mailer: b4 0.14.3
+Message-ID: <20261208-mte-better-tco-v1-5-58c53f87610a@google.com>
+Subject: [PATCH 5/8] arm64: Limit nofault TCO section to single access
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-30-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3230; i=david@kernel.org;
- h=from:subject:message-id; bh=DwV6T254BuOQmhDkjlexBFgOWAMoiVN/z8EeCLW2x30=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJKWYN+3h/X+0eePNBAf/HUE2i/ff/nK28qNi1XoB7
- e2mK440d5SyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjAR57mMDKfaZ8evsr4a6LbN
- YZnFRxbOnF9yU8p57CXnG0p72p9NV2RkeHhkwsK1y/KWcK+7oWDJMDel0OOmxA3XsC+yp5W41Rc
- JMwAA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: quoted-printable
 
-Sharing hugetlb PMD tables can leave HugetlbPages in /proc/<pid>/status
-too low or too high, or make it underflow: when (un)mapping a folio in a
-shared PMD table, we only adjust mm->hugetlb_usage of the MM we process,
-not of the other sharers.
+Commit e60beb95c08b ("arm64: mte: Enable TCO in functions that can read
+beyond buffer limits") guarded the __raw_{get,put}_mem() calls in
+__{get,put}_kernel_nofault() using PSTATE.TCO to prevent asynchronous
+tag check faults on the untrusted address.
 
-Accounting this precisely is not worth it for a statistic, so let's just
-give up: once an MM shares a PMD table, set mm->hugetlb_usage of both
-MMs to LONG_MIN / 2, and report negative values as 0. Later updates
-cannot realistically make it positive again, as PMD table sharing is
-64-bit only.
+Then, commit 94902d849e85 ("arm64: uaccess: avoid blocking within
+critical sections") hoisted the evaluation of the pointer expressions
+((dst) and (src)) out of the TCO-guarded section but left the derefs
+(*(dst) and *(src)) inside it.
 
-Document that HugetlbPages is 0 once a process shared hugetlb PMD page
-tables.
+As a result, those execute with PSTATE.TCO set (under async/asymm MTE),
+suppressing KASAN tag checks on the caller's regular kernel buffer.
+Instead, read (resp. write) the kernel value before (resp. after) the
+__mte_enable_tco_async() (resp. __mte_disable_tco_async()) call.
 
-This has low urgency, as it only affects a statistic. Let's not CC
-stable.
+The generated code goes from
 
-Fixes: 5d317b2b6536 ("mm: hugetlb: proc: add HugetlbPages field to /proc/PID/status")
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+     50: nop                // static_branch(b 0x78)
+     54: ldr     x9, [x20]  // untrusted load (*src)
+     58: str     x9, [x19]  // regular store (*dst)
+     5c: nop                // static_branch(b 0x80)
+     ...
+     78: nop  // ALTERNATIVE(msr tco, #1)
+     7c: b       0x54
+     80: nop  // ALTERNATIVE(msr tco, #0)
+     84: b       0x60
+
+to the single-instruction section (excluding the branches):
+
+     50: nop                // static_branch
+     54: ldr     x9, [x20]
+     58: nop                // static_branch
+
+The next commit removes the superfluous branching and alternatives.
+
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- Documentation/filesystems/proc.rst | 3 ++-
- mm/hugetlb.c                       | 9 ++++++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ arch/arm64/include/asm/uaccess.h | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index bcbcb41814d96..8696359b06498 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -268,7 +268,8 @@ It's slow but very precise.
-  VmPTE                       size of page table entries
-  VmSwap                      amount of swap used by anonymous private data
-                              (shmem swap usage is not included)
-- HugetlbPages                size of hugetlb memory portions
-+ HugetlbPages                size of hugetlb memory portions (0 once the
-+                             process shared hugetlb PMD page tables)
-  CoreDumping                 process's memory is currently being dumped
-                              (killing the process may lead to a corrupted core)
-  THP_enabled                 process is allowed to use THP (returns 0 when
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 670f98cb95846..38e081f60a691 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -4768,8 +4768,9 @@ void hugetlb_show_meminfo_node(int nid)
- 
- void hugetlb_report_usage(struct seq_file *m, struct mm_struct *mm)
- {
-+	/* Negative once the MM shared PMD tables, see huge_pmd_share(). */
- 	seq_printf(m, "HugetlbPages:\t%8lu kB\n",
--		   K(atomic_long_read(&mm->hugetlb_usage)));
-+		   K(max(atomic_long_read(&mm->hugetlb_usage), 0L)));
- }
- 
- /* Return the number pages of memory we physically have, in PAGE_SIZE units. */
-@@ -7346,6 +7347,12 @@ pte_t *huge_pmd_share(struct mm_struct *mm, struct vm_area_struct *vma,
- 				(pmd_t *)((unsigned long)spte & PAGE_MASK));
- 		hugetlbfs_pmd_sharing_inc(file_inode(vma->vm_file));
- 		mm_inc_nr_pmds(mm);
-+		/*
-+		 * (Un)mapping folios with shared PMD tables would require
-+		 * updating statistics of all MMs. Instead, give up accounting.
-+		 */
-+		atomic_long_set(&mm->hugetlb_usage, LONG_MIN / 2);
-+		atomic_long_set(&svma->vm_mm->hugetlb_usage, LONG_MIN / 2);
- 	} else {
- 		ptdesc_pmd_pts_dec(virt_to_ptdesc(spte));
- 	}
+diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uacc=
+ess.h
+index 63749429356a..ab76e3f89be1 100644
+--- a/arch/arm64/include/asm/uaccess.h
++++ b/arch/arm64/include/asm/uaccess.h
+@@ -296,10 +296,12 @@ do {									\
+ 	__label__ __gkn_label;						\
+ 	__typeof__(dst) __gkn_dst =3D (dst);				\
+ 	__typeof__(src) __gkn_src =3D (src);				\
++	type __gkn_val;							\
+ 	__mte_enable_tco_async();					\
+-	__raw_get_mem("ldr", *((type *)(__gkn_dst)),			\
++	__raw_get_mem("ldr", __gkn_val,					\
+ 		      (__force type *)(__gkn_src), __gkn_label, K);	\
+ 	__mte_disable_tco_async();					\
++	*((type *)(__gkn_dst)) =3D __gkn_val;				\
+ 	break;								\
+ __gkn_label:								\
+ 	__mte_disable_tco_async();					\
+@@ -390,8 +392,9 @@ do {									\
+ 	__label__ __pkn_err;						\
+ 	__typeof__(dst) __pkn_dst =3D (dst);				\
+ 	__typeof__(src) __pkn_src =3D (src);				\
++	type __pkn_val =3D *((type *)(__pkn_src));			\
+ 	__mte_enable_tco_async();					\
+-	__raw_put_mem("str", *((type *)(__pkn_src)),			\
++	__raw_put_mem("str",  __pkn_val,				\
+ 		      (__force type *)(__pkn_dst), __pkn_err, K);	\
+ 	__mte_disable_tco_async();					\
+ 	break;								\
 
--- 
-2.56.1
+--=20
+2.56.1.987.g2ec0ab4260-goog
 
