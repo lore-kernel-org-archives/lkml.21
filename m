@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721746;
-	b=WBAqLumQ82l7G1qMnJyxcYxunuVo7GPbsl005RNAIUp4fTxkjZnqGgLCDqTgy1PmAGNd
-	 lDGdVlWQfEe4aCjl4nLWrkaeZWiFdAOf5Ci0bcgQ67pTtCSZCzyOkcWKWtbeiR2MT/E/2
-	 JfI9bXgzcq8AZE3T5XQs28IXdmsTgZL1axbajeNQg2wDsxRSbWdvLNzlkMEntI66uar5F
-	 SQYawj/DF3phwXwD/ufe/sj+pqzqwdO3MYBeIyt7AnJSAyY5rzLVKn8g0nhMihxojImGB
-	 i7qFdtdTWVtpEuP2P+COzC5aCBI1iQxKJ9yCT/lcV26OTqj/aA4l7gKACtOzJ42JS0Q==
+	t=1796721750;
+	b=yzyzIbI57e0pU83wtzSneakr/mhCAq34vvWa6+OzLwTwjwpAkDcNfc0a+KrKL31yHPN9
+	 JiRjBRXHQUyyxEluf3eiyvfHQgIdDT6BWjErJDeU6rN1ZiQZeAoXmCHDs4OL3drXiwOgG
+	 rdt3VCzlDgWc9i78Z404hdnPv7iZhx5ejJFui5/3HPcDy47SR01kwY+UFYhCNqml9m9g4
+	 zjcwTEzaxfHu37z86U5QxObf3Id3V3AJFDptpzJXCfhJpprK4CQZdU+/Iqp11h0AcHzTe
+	 +xLTHog1TplsMcqNhbj89xMIoVAsVpb+vIGSO7APrJ1QsWc/GmrqvIp6A2MLnP/pGqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721750;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q86p/Lc43LNAcywZAk8JkPjTbppU5BmEfLE4rsnRpXc=;
-	b=i6U6WWbw8qrH8SjLJLlRhjqxf28CXMdWAVo11FVQjYJY5gk+/b1CWZi+9yuF7nU0erHl
-	 9dhRHrU9i6GfPwKvAll9vR9Aw3G5qnL1pdBgYyPxOuGMoUIxAHDz/8KiLLIAOSF6kPuSB
-	 hA5j5QnOOOvf96n6FOJvfKu7FqHPd7W4zmhyEHK9BLJkluhFv/LMjQtpMwBHEG/gSflgY
-	 5yvNCXyIPwygtX8Q1crj6ZJ+63ENMw+U/OYvsfecTLUHC9yrA+hAhpb4C2fM+WEQNMl1F
-	 /0JzuIUcYO1mcI89iFvE0clwuDGGzavGLFjxN5A8FQ6V0cpUMFXGC69K4MbJ0tSmcDw==
+	bh=5MSF4wMeZkfXOmGScMumtlmye720Fb4CryRjioiyZbM=;
+	b=HXlazYKsLmMc697pq7WGlLpbcDkm22q3+3RH/MjlNbbRBpVTZWkOXSuJyUgLL0Wzqy48
+	 5RoBz8K5u0Ec0/9U327dK6iJx5dvM3eBu6/dShk5Royv9uCHChjZtGLB3ZVAo0ADXMdM4
+	 G//leLSbwDnFfQ3J1znkVyIwIywQs25mVBlDT/fHCfOvNN5Phgd2u2ooShwSfaL5LCcy4
+	 cq7cKsrqK+ftry2mEp6ulfyFzU1YOOZtOoYgqDK4i+WUD+6VwlfPZWwnTGrC35KfXs309
+	 rB5EJw+/Q9hQAFAgWw+9ktO8bj16NbccR1WploY+QKGnZlR4n5ZPft4c+sJC0rC3UlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rp9uj+MO;
-	arc=none smtp.remote-ip=95.215.58.221
-Received: from mta1.migadu.com (out-221.mta1.migadu.com [95.215.58.221])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pr+HlQqW;
+	arc=none smtp.remote-ip=95.215.58.226
+Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DBF606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:22:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15DBF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AB6606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:22:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36AB6606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rp9uj+MO
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pr+HlQqW
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=63K1zJ4EBxp+VIzxBCJVK7sF/YnSGUwzSTNfapsfCYo=;
+DKIM-Signature: a=rsa-sha256; bh=2sM1VjlXMkh53OdSi2MqjQND1G3wMiQZxRakzPJwuVk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796721744; v=1; x=1797326544;
- b=rp9uj+MObnOLfQ7QMci4UBo/eoYMPi7ckkYCz9tngPatI2nr5sRj+AwwOZg0+JYEsOseKBqK
- 4evWRnEmi+63Cw8oN89vxo/F9wTqyeS/Jh7r8suy6UH2QPU1WSDm/eINveg3RSV0/nOKm4XheWz
- z4s18ATABQtkf+y0nUT0Kk6s=
+ t=1796721748; v=1; x=1797326548;
+ b=Pr+HlQqWOHuz9JILM63FcEaWqnJgXz5RsfVzMSf5gFNfhUKcxr5Vf9O4JAGfTbKfUc4zr5j/
+ sdNFfkZCWYQUfRAUFpQMKzuWjx09cCGMJ9PD9Ia0x7CIa+Udp8hMndnNHmwbs7kN2rzrUGHkzHk
+ yBXjGWNorSSZ+8w+MNN4+l4A=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a106ade19a623335;
-	Tue, 08 Dec 2026 09:22:24 +0000
-X-Mizu-Trace-ID: a106ade19a623335
+Received: by smtp.migadu.com with ESMTPS id 12a26268498157a7;
+	Tue, 08 Dec 2026 09:22:28 +0000
+X-Mizu-Trace-ID: 12a26268498157a7
 X-Migadu-Flow: FLOW_OUT
 From: Tao Cui <cui.tao@linux.dev>
 To: Bart Van Assche <bvanassche@acm.org>,
@@ -57,9 +57,9 @@ Cc: hch@lst.de,
 	linux-kernel@vger.kernel.org,
 	cui.tao@linux.dev,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH v12 1/2] loop: defer the queue limits clear to a workqueue
-Date: Tue,  8 Dec 2026 17:22:01 +0800
-Message-ID: <20261208092202.618500-2-cui.tao@linux.dev>
+Subject: [PATCH v12 2/2] loop: report only the first unsupported-fallocate failure of each mode
+Date: Tue,  8 Dec 2026 17:22:02 +0800
+Message-ID: <20261208092202.618500-3-cui.tao@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208092202.618500-1-cui.tao@linux.dev>
 References: <20261126054223.176824-1-cui.tao@linux.dev>
@@ -77,186 +77,72 @@ Content-Transfer-Encoding: 8bit
 
 From: Tao Cui <cuitao@kylinos.cn>
 
-loop_clear_limits() calls queue_limits_commit_update() directly from
-the loop workqueue that processes the request.  That does a non-atomic
-struct assignment to q->limits without freezing the queue, which races
-with lockless readers of q->limits on other CPUs, such as bio splitting
-reading max_hw_sectors and the discard path reading
-max_hw_discard_sectors, letting them observe torn values.  The trigger
-is a discard or write-zeroes request on a loop device whose backing
-file does not support the corresponding fallocate operation.
+A fallocate failure that the backing file does not support is reported
+by the block layer when the request completes.  The limits clear is
+now deferred to a work item, so concurrent failures can all report
+before the first clear commits, while loop/011 expects exactly one
+console report.  Count the first failure of each mode as reported and
+complete repeats of that mode quietly; the report state resets when
+the backing file is detached.
 
-The code already has an XXX comment saying this should move to a
-workqueue.  Do that: queue a dynamically allocated work item on a
-workqueue shared by all loop devices.  The work item pins the backing
-file and the disk with references, and holds lo->lo_mutex while it
-checks the binding and updates the queue limits, so an unbind or a
-rebind can not race with the update and the loop_device can not be
-freed while the work item runs.  The work item skips the update when
-the device is no longer bound to the pinned file, and uses the
-lo_mutex -> limits_lock -> freeze order that loop_set_dio() and
-loop_set_block_size() already use.
+Tested with PROVE_LOCKING enabled: loop/011 stays at exactly one
+console report, and the concurrency sweep and the mkfs/unbind stress
+run clean.
 
-Tested with PROVE_LOCKING enabled: loop/011, the concurrency sweep and
-the mkfs/unbind stress run clean, both standalone and as part of the
-series.
-
-Fixes: 5f75e081ab5c ("loop: Disable fallocate() zero and discard if not supported")
-Suggested-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 ---
- drivers/block/loop.c | 94 ++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 78 insertions(+), 16 deletions(-)
+ drivers/block/loop.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 194f51d9dab6..44eccc3df9fa 100644
+index 44eccc3df9fa..ad43096c1375 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -94,6 +94,7 @@ struct loop_cmd {
- static DEFINE_IDR(loop_index_idr);
- static DEFINE_MUTEX(loop_ctl_mutex);
- static DEFINE_MUTEX(loop_validate_mutex);
-+static struct workqueue_struct *loop_clear_wq;
+@@ -45,6 +45,11 @@ enum {
+ 	Lo_deleting,
+ };
  
- /**
-  * loop_global_lock_killable() - take locks for safe loop_validate_file() test
-@@ -222,26 +223,79 @@ static void loop_set_size(struct loop_device *lo, loff_t size)
- 		kobject_uevent(&disk_to_dev(lo->lo_disk)->kobj, KOBJ_CHANGE);
- }
- 
--static void loop_clear_limits(struct loop_device *lo, int mode)
-+/*
-+ * Information passed from lo_fallocate() to loop_clear_limits_workfn().
-+ * @lo_backing_file holds a reference to prevent that the backing file is
-+ * freed and its address is reused by another backing file before
-+ * loop_clear_limits_workfn() has finished.
-+ */
-+struct loop_clear_limits_work {
-+	struct work_struct	clear_limits_work;
-+	struct loop_device	*lo;
-+	struct file		*lo_backing_file;
-+	int			mode;
++enum {
++	CLEAR_LIMITS_REPORTED_ZERO_RANGE,
++	CLEAR_LIMITS_REPORTED_PUNCH_HOLE,
 +};
 +
-+static void loop_clear_limits_workfn(struct work_struct *work)
- {
--	struct queue_limits lim = queue_limits_start_update(lo->lo_queue);
-+	struct loop_clear_limits_work *w = container_of(work,
-+				struct loop_clear_limits_work, clear_limits_work);
-+	struct loop_device *lo = w->lo;
-+	struct queue_limits lim;
-+	bool changed = false;
+ struct loop_device {
+ 	int		lo_number;
+ 	loff_t		lo_offset;
+@@ -67,6 +72,7 @@ struct loop_device {
+ 	struct list_head        rootcg_cmd_list;
+ 	struct list_head        idle_worker_list;
+ 	struct rb_root          worker_tree;
++	unsigned long		clear_limits_reported;
+ 	struct timer_list       timer;
+ 	bool			sysfs_inited;
  
--	if (mode & FALLOC_FL_ZERO_RANGE)
--		lim.max_write_zeroes_sectors = 0;
-+	mutex_lock(&lo->lo_mutex);
- 
--	if (mode & FALLOC_FL_PUNCH_HOLE) {
-+	/* Skip the update if the device is no longer bound to that file. */
-+	if (lo->lo_state != Lo_bound ||
-+	    lo->lo_backing_file != w->lo_backing_file)
-+		goto out;
-+
-+	lim = queue_limits_start_update(lo->lo_queue);
-+	if ((w->mode & FALLOC_FL_ZERO_RANGE) && lim.max_write_zeroes_sectors) {
-+		lim.max_write_zeroes_sectors = 0;
-+		changed = true;
-+	}
-+	if ((w->mode & FALLOC_FL_PUNCH_HOLE) && lim.max_hw_discard_sectors) {
- 		lim.max_hw_discard_sectors = 0;
- 		lim.discard_granularity = 0;
-+		changed = true;
- 	}
-+	if (!changed)
-+		queue_limits_cancel_update(lo->lo_queue);
-+	else
-+		queue_limits_commit_update_frozen(lo->lo_queue, &lim);
- 
--	/*
--	 * XXX: this updates the queue limits without freezing the queue, which
--	 * is against the locking protocol and dangerous.  But we can't just
--	 * freeze the queue as we're inside the ->queue_rq method here.  So this
--	 * should move out into a workqueue unless we get the file operations to
--	 * advertise if they support specific fallocate operations.
--	 */
--	queue_limits_commit_update(lo->lo_queue, &lim);
-+out:
-+	mutex_unlock(&lo->lo_mutex);
-+	put_disk(w->lo->lo_disk);
-+	fput(w->lo_backing_file);
-+	kfree(w);
-+}
-+
-+/*
-+ * The queue limits can't be modified from inside lo_fallocate() since that
-+ * would require freezing the queue while a request is being processed.
-+ * Hence defer the queue limits update to a work item on loop_clear_wq.
-+ * The work item holds references to the backing file and to the disk so
-+ * that both stay alive if the device is unbound or removed while the work
-+ * item is pending, and holds lo->lo_mutex while updating so that unbind
-+ * and rebind can not race with it.
-+ */
-+static void loop_clear_limits(struct loop_device *lo, struct file *file,
-+			      int mode)
-+{
-+	struct loop_clear_limits_work *w;
-+
-+	w = kmalloc_obj(*w, GFP_NOIO);
-+	if (!w)
-+		return;
-+	w->lo = lo;
-+	get_device(disk_to_dev(lo->lo_disk));
-+	w->lo_backing_file = get_file(file);
-+	w->mode = mode;
-+	INIT_WORK(&w->clear_limits_work, loop_clear_limits_workfn);
-+	queue_work(loop_clear_wq, &w->clear_limits_work);
- }
- 
- static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
-@@ -269,7 +323,7 @@ static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
+@@ -322,8 +328,15 @@ static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
+ 	 * We initially configure the limits in a hope that fallocate is
  	 * supported and clear them here if that turns out not to be true.
  	 */
- 	if (unlikely(ret == -EOPNOTSUPP))
--		loop_clear_limits(lo, mode);
-+		loop_clear_limits(lo, file, mode);
+-	if (unlikely(ret == -EOPNOTSUPP))
++	if (unlikely(ret == -EOPNOTSUPP)) {
++		unsigned int bit = (mode & FALLOC_FL_ZERO_RANGE) ?
++			CLEAR_LIMITS_REPORTED_ZERO_RANGE :
++			CLEAR_LIMITS_REPORTED_PUNCH_HOLE;
++
+ 		loop_clear_limits(lo, file, mode);
++		if (test_and_set_bit(bit, &lo->clear_limits_reported))
++			rq->rq_flags |= RQF_QUIET;
++	}
  
  	return ret;
  }
-@@ -2213,10 +2267,15 @@ static int __init loop_init(void)
- 		goto err_out;
- 	}
+@@ -1088,6 +1101,7 @@ static void __loop_clr_fd(struct loop_device *lo)
+ 	filp = lo->lo_backing_file;
+ 	lo->lo_backing_file = NULL;
+ 	spin_unlock_irq(&lo->lo_lock);
++	lo->clear_limits_reported = 0;
  
--	err = misc_register(&loop_misc);
--	if (err < 0)
-+	loop_clear_wq = alloc_workqueue("loopc", WQ_UNBOUND, 0);
-+	if (!loop_clear_wq) {
-+		err = -ENOMEM;
- 		goto err_out;
-+	}
- 
-+	err = misc_register(&loop_misc);
-+	if (err < 0)
-+		goto wq_out;
- 
- 	if (__register_blkdev(LOOP_MAJOR, "loop", loop_probe)) {
- 		err = -EIO;
-@@ -2232,6 +2291,8 @@ static int __init loop_init(void)
- 
- misc_out:
- 	misc_deregister(&loop_misc);
-+wq_out:
-+	destroy_workqueue(loop_clear_wq);
- err_out:
- 	return err;
- }
-@@ -2254,6 +2315,7 @@ static void __exit loop_exit(void)
- 		loop_remove(lo);
- 
- 	idr_destroy(&loop_index_idr);
-+	destroy_workqueue(loop_clear_wq);
- }
- 
- module_init(loop_init);
+ 	lo->lo_device = NULL;
+ 	lo->lo_offset = 0;
 -- 
 2.43.0
 
