@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716424;
-	b=JUsrbx2H1VHMB1WVB5kK9MSeSnPJZVc91mpuOCbWf65w4ubKXSHEHmqpL0KYe+UwZgoz
-	 qrGXMojdAmZL+hEwW92Vr/3QHCiPosWLmGQe7x6FbCFawF6QSrMfbdZx9rnKuY7CaqFjg
-	 w2P/IKmwGBxd9aR2OJU549ngvWgxKV5gExBO6SyUwErWRzXY1LcT5pnar98oHhIFHsfxb
-	 5w8WZnUHUrhGfzOhEEtzSOd5bV01EJtNKd4eMO4mj04PQQB5tL8fUfL7RCDeAe5KJNkMJ
-	 i9Bfwcg4/TkkDtn+bJ2v9MG8VZZxtKr3XZCbG045k9BsYZCA68QqmoirCDjPhnUshXw==
+	t=1796716455;
+	b=PtWmWCv4FU+fLnTvf8hRApkBHlG7GQLvyYP2a6hLrtMGguvPnGeAufkPcO0mXEyhua0e
+	 Z7zBJ78NlnTChNdT6Q8KuOTqlK1HYF+hcAzczv8LdgseWlyRCOdk8m5g4ERPwrKjZm9f1
+	 0Tn0lum0P0Tsz1MBZEWK0ugIz+U3fuSTeLa3aJD9Kh/KutoReV9X2ySQOd8PqhUnsQa9h
+	 y4Vj1oerRouPyQqJnummlIZy0lc4Q2khqUV4pdOPv7SOKFYSWrpwaS26nrGMovHt42p6a
+	 ns80y2oh5eQI6vlNAaqfEHhPkg+bqf7OmptX3bXaT1G4TH7ZWSSFzXreBLl4VCEJwTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716424;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=F3/ZVcql6ZTJOQEF1J0E6cdVXT6gE3Z0L2MYoCG4bCk=;
-	b=W41dMHGnrPgLoLNK6xnhFnWY5ZDWHTMs4ybNyXqcLbxQAJ6gAQmVVUoi5A2WvoOzx3s1
-	 8Ov8XtMVL5sJp9N5n1GOlrT/V63FP0UIUX8nE1/zPMv2/3OuRlmSlWDeYIxTuirYGJJD/
-	 j1XeEEPpiCPDAeOUXpaR1V73I4y1VT8sdxTyZ8ikN5ai48A1F4FUNUhh1G/EjYj9mEz3M
-	 MHuT8OzbYMwG4FF0vvOa+g4lYsthlQR4UY/6r9AVHzXMmrmtx2LOhBFMAC+ECIMvlPWJr
-	 COgapBp7xFdJ5nZ9D525+/EDG2wHnixyBcm5tUI5tAUdagwFhMCQTIXvFAN3/c5sRhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716455;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=hkJGFBJHoDbxvkYHZ+UkRZURoLf7RTHjT4OFBns+y78=;
+	b=MZdGNmkvicgYDmHI2wsGWx0ivLnDNLqnqP6yPEDf/Ou63LHUI3zXKR/kjFUGD+gR0Sbr
+	 vBLXAK2glxY6HJxqXjo97NxJDISKwDlgaQI+uSBSMd1c37smZNwJeu2KRBbHBtdEp5Z+j
+	 gDsQXQW5PNZc6AJZTvCqPXH8Ca2NsIjcxLTLwl374BjloxdxzrArOYpgaw3dTIxKgycmP
+	 Eeu2VrlvGC+HHGCl16Iq5bSioajxJ28iB+LcJMEMH//+N0Oq99i6OTrXgp/oG+1RrNYJT
+	 CYjZ61Z1pQsU2s5AnxnhHN1Z4mGcGOtbWx3FDVZUakCm3gEsvflglbPWPFZpSuBQShw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kcUUDfRP;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=norik.com;
+	spf=pass smtp.mailfrom=norik.com;
+	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=HKr7PA2K;
+	arc=none smtp.remote-ip=46.19.12.180
+Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3B4606A31D;
-	Tue,  8 Dec 2026 07:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3B4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EADF606A32D;
+	Tue,  8 Dec 2026 07:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EADF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kcUUDfRP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796716424; x=1828252424;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=F3/ZVcql6ZTJOQEF1J0E6cdVXT6gE3Z0L2MYoCG4bCk=;
-  b=kcUUDfRPx9uk+BjiERqFZfrv9CwHI81R2zdV4vTSPIb26nNANXd7vPXI
-   P0/ekmbSuhK9hUU+z4JI49cZl4P/KPJYkKVnGy0TQUG5WOZihfOa73AxS
-   xBOxZyekLhZ3xVirsHZDN9hkY0ibt/tSE4FY9ZQiqA3sdW3U85Ag3OtBt
-   4iTsPoNnchAKc/egQe2jPnLBAKu8oxW4ZoMHoC3cWFtg33whYz3sO6TDg
-   F4id9NKzH6aEd623uLWAHbBzRm4sVUdIXY1WNkfIrO5JFgOj+X+H5OvzS
-   kdzg+WN5BLiTV/eVw3J6rlADo1aZcQFHQ2SduCS1PJJW86hKGRSl93z5o
-   Q==;
-X-CSE-ConnectionGUID: hNcEMXCWSc6ZbsjLAmTI7g==
-X-CSE-MsgGUID: Fb/dETuuTV2Zz4j6AhwDwg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5508548"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5508548"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:53:43 -0800
-X-CSE-ConnectionGUID: c9WWiQduQ3qyqSDVKIuzfg==
-X-CSE-MsgGUID: eHHcp4LsRs+K5kLSRx+krw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15382624"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:53:41 -0800
-Message-ID: <5bd7188f-dce4-4335-ae3c-62fc8bde65ee@linux.intel.com>
-Date: Tue, 8 Dec 2026 15:53:38 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=HKr7PA2K
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=hkJGFBJHoDbxvkYHZ+UkRZURoLf7RTHjT4OFBns+y78=; b=HKr7PA2KibThkNJ7SBycAzsQ8m
+	cdq+1sttp/6MlDlM22UPIy5Fo9FeRKFzXQKEo8lO1wpFMuVoy0kW5W+QTmXRH4qWkHQQm03casNsC
+	OLA+Oft6xg9HjrwhEgIu4zlW7KFMtgztIs0XSd4UyXjnrOoRaXxJtpfPMYmHDo1P6Pzd285aVCfI6
+	gu964XvdHDdMlzhyDAe5S6Vu1041SAthBuHUdKAuZDy51IQYDZWEM9DFexman1/ZpijpPeDtXEQ9j
+	Cv+nYaDH/WZGkISW0naNs8CmIgP64s3+yd0g7bXchn5BtQGVbPz6ObUZH8H4CLqRLkOyyH3pgdqQc
+	LiC2zZ2g==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:37664 helo=and-HP-Z4..)
+	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <andrej.picej@norik.com>)
+	id 1xaq1X-0000000GtRY-1HQK;
+	Tue, 08 Dec 2026 08:54:05 +0100
+From: Andrej Picej <andrej.picej@norik.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>,
+	Nathan Morrisson <nmorrisson@phytec.com>,
+	Yannic Moog <y.moog@phytec.de>,
+	Yashwanth Varakala <y.varakala@phytec.de>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	upstream@lists.phytec.de,
+	Andrej Picej <andrej.picej@norik.com>
+Subject: [PATCH 0/3] drm/panel: simple: Use datasheet timings for POWERTIP PH128800T006-ZHC01
+Date: Tue,  8 Dec 2026 08:53:38 +0100
+Message-Id: <20261208075341.1718159-1-andrej.picej@norik.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,77 +91,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/12] perf/x86/intel/uncore: Fix DMR MMIO counter control
- stride
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-5-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261205032253.258646-5-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
+X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+The panel-simple mode of the POWERTIP PH128800T006-ZHC01 (66.5 MHz,
+1368x824 total) is below the minimum values of the panel datasheet.
+Patch 1 switches it to the datasheet timings (72.4 MHz typical).
+
+The i.MX8MP overlays pin VIDEO_PLL1 to 7 times the old pixel clock, so
+patch 2 sets it to 7 x 72.4 MHz. Patch 3 fixes display glitches of this
+panel on the phyBOARD-Polis, the same way as for the ETML1010G3DRA.
+
+Patches 2 and 3 depend on patch 1.
+
+Tested on phyBOARD-Polis i.MX8MM, phyBOARD-Pollux i.MX8MP (both
+overlays) and phyBOARD-Izar AM68. The Libra RDK FPSC i.MX8MP overlay
+is not tested; it gets the same VIDEO_PLL1 rate as its ETML1010G3DRA
+overlay already uses.
+
+Andrej Picej (3):
+  drm/panel: simple: Use datasheet timings for POWERTIP
+    PH128800T006-ZHC01
+  arm64: dts: imx8mp: phytec: Set VIDEO_PLL1 for PH128800T006 panel
+  arm64: dts: imx8mm-phyboard-polis-peb-av-10-ph128800t006: Fix display
+    glitches
+
+ ...phyboard-polis-peb-av-10-ph128800t006.dtso | 38 +++++++++++++++++++
+ ...ibra-rdk-fpsc-lvds-ph128800t006-zhc01.dtso |  8 ++--
+ ...hyboard-pollux-peb-av-10-ph128800t006.dtso |  8 ++--
+ .../imx8mp-phyboard-pollux-ph128800t006.dtso  |  6 +--
+ drivers/gpu/drm/panel/panel-simple.c          | 27 ++++++-------
+ 5 files changed, 63 insertions(+), 24 deletions(-)
 
 
-On 12/5/2026 11:22 AM, Zide Chen wrote:
-> Unlike Sapphire Rapids and Granite Rapids, where MMIO counter control
-> registers are a mix of 32-bit (4-byte stride, e.g. IMC) and 64-bit
-> (8-byte stride, e.g. CXL) layouts, all Diamond Rapids MMIO uncore units
-> use 64-bit counter control registers spaced 8 bytes apart.
->
-> Because DMR MMIO types do not set ctl_offs8, uncore_pci_event_ctl()
-> addresses counter control registers with a 4-byte stride instead of 8.
-> As a result, counter 1's configuration is written to the upper 32 bits
-> of counter 0's control register, leaving counter 1 unprogrammed and
-> corrupting counter 0.
->
-> Rather than defining dozens of static intel_uncore_type structures
-> solely to set .ctl_offs8 = 1, introduce uncore_types_set_ctl_offs8()
-> to set the flag across an uncore type array.
->
-> Fixes: 6daf2c35b835 ("perf/x86/intel/uncore: Add IMH PMON support for Diamond Rapids")
-> Fixes: 66e2075426f3 ("perf/x86/intel/uncore: Add CBB PMON support for Diamond Rapids")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index e0be7a35baec..e73c028c9415 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -6991,6 +6991,15 @@ int dmr_uncore_pci_init(void)
->  	return 0;
->  }
->  
-> +static void uncore_types_set_ctl_offs8(struct intel_uncore_type **types)
-> +{
-> +	if (!types)
-> +		return;
-> +
-> +	for (; *types; types++)
-> +		(*types)->ctl_offs8 = 1;
-> +}
-> +
->  void dmr_uncore_mmio_init(void)
->  {
->  	uncore_mmio_uncores = uncore_get_uncores(UNCORE_ACCESS_MMIO,
-> @@ -6999,6 +7008,8 @@ void dmr_uncore_mmio_init(void)
->  						UNCORE_DMR_NUM_UNCORE_TYPES,
->  						dmr_uncores);
->  
-> +	uncore_types_set_ctl_offs8(uncore_mmio_uncores);
-> +
->  	dmr_uncore_iio_free_running.num_boxes =
->  		uncore_type_max_boxes(uncore_mmio_uncores, UNCORE_DMR_ITC);
->  }
+base-commit: ee632742ae09863a6c0f2d6b12c3d20fd93fa255
+-- 
+2.34.1
+
