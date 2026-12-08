@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749456;
-	b=wyr+fNZSTqy8tV+UKL19d9yA3xARfBRajzGLcCayfbY+bQoGiHKqYRfX0PtuhbIu1OPh
-	 rGPvvkbPKFuU6Jh7zj9zpMesuWh2QZj17vQey8Ch05HCwpWN+OxxVr3e3iEs4BGllOjCB
-	 OGEUrt+ghCjYez7hCYYd8pEDH38swaqFK275oJo69bHEzJ2OOFBskk2FdWUP5gCXBFCQy
-	 6oJ8kVhBYOL9TgzGHAAfwSlQfZynN9Zex96MZBRHVCEfxz6UlZ30K4ssEC171UG3t7vPT
-	 vjj8LyMICqsr0YEEbthZr2WyT/dwkqqtnm0jJbn4+CXMapQHU+G1Vp8PsqcnYAo3Log==
+	t=1796749449;
+	b=PZpSNUaaxC+G0zqTMVedq8ydu/A9t7TFT0RdSOFD8po8/FfKz51QmUtgGtU82Ozy27Aq
+	 FoBEl13bvTUxzvn1jzGD79KC9Uq+l4mBGeNfivSkglaW1BMSYyXODrLtJC5bzrzFamKO4
+	 +YzWOsMqgxAl7koYDzt3r/040oWPi/R2ATRK/XQsLHst/15gE0sKWiWmW3sinQQDYwb//
+	 N+ILwFqEp79jnaQpPpB+ePnzDlAoxp3N/GD2LZXbI0SwPkE+qYAQD5b+gP3f6brf9fFY0
+	 sh/yMY41aOtHZMj2vvTVEbmzMHf8tJdIc3i0rWWWayJ+shXA5LeahhNuiZU4n80E6ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749456;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=/dObT6CUrFQh7k7t+FLPY13MQh4nE7XihLTJhoGEnlw=;
-	b=wLk9TspS1bSWL4bexvOLKwwxXgtuHnzK+GGvaC6n06PZCvAfnOPFVYjpY1XCyWJl3C9H
-	 u3X5ayJ8OmuPTJ5U8o5lsF1WfWfSdQ0odQ0fTw4uNJNwm/zOqFajHVLFpqGCDrw32wVbS
-	 3XVmU8/BXnL86A6zlnBkVSI83Dp5v/Kpd4WwUNnpWsQSLVUv3sEKziszjuq0c+6nt93SA
-	 ULB1f3lrd7aOa07MBlB/YdS0yJHjJau8g44SQ3b6u0+QnMPRYXMDpiQUA6xGr8nksFu3B
-	 LiRfPAjndOQ2bsmEtdPEQD8jT4DsSxNaVDE/WAo11Iq44PyeADOnCsLLOpDszW8ts7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749449;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=jk5VWamGHSoVq6314RWXfVpz/EcYG3bwuaaqZaPhgvY=;
+	b=XAS6Jr4RCSEXth7D6+bT42/X0j6OJJgeMkBWMxxAiPxVElnqLnNmaPPNfeFPBbd2Dir0
+	 lOh0bSyaFtTVreXOJI/S6ghFDt4c14VQrA0lIdD4Yn3a6FhS7a2UMZFYshcfKaeco080f
+	 OI3e24wYWA+A7wIxqV0+IL0p6coQiWf+hPgYNMniBVuDf1JXXw3UUkjgdUAbt6gthYsSK
+	 Rymm6BydMInAtyPQVSvPtB/EIgurVqXXAvernAT5IKy/tv49ozP6iEgcJerFQ/6czzZ8u
+	 fd+X+9+guqV9XapWTdhDvO9tx814jpFfzeFRTtLDIun76W3oPyMIFqABsO/K9AH0IRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=MwGtn+TE;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJXIWgbG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C2F606A335;
-	Tue,  8 Dec 2026 17:04:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C2F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B1E606A31D;
+	Tue,  8 Dec 2026 17:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=MwGtn+TE
-Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702efd0de;
-	Wed, 9 Dec 2026 01:04:10 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 2/4] misc: fastrpc: restrict fdlist cleanup to DSP-owned DMA handles
-Date: Wed,  9 Dec 2026 01:04:06 +0800
-Message-ID: <20261208170408.51847-3-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208170408.51847-1-hujt25@mail2.sysu.edu.cn>
-References: <20261208170408.51847-1-hujt25@mail2.sysu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJXIWgbG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B561F0092B;
+	Tue,  8 Dec 2026 17:04:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796749449;
+	bh=jk5VWamGHSoVq6314RWXfVpz/EcYG3bwuaaqZaPhgvY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TJXIWgbGYOFcrFjsCUzo901mgJTWevLKrTgs5+lCAgFLTgpyFMDZ7s9gddml/DNRD
+	 BNnKJrI7rI9e9Hf+YMy8Nyl1jXfOXNNdHmZdAseYex5izut/5oueiIgZVr6ay8eZW3
+	 /1Pi0T0TNJTQa8OwlczdMJMZt7EvXODMhJZF4OHKh4Qu2y3/N5aouYPmrLAQ8aklz6
+	 qfVESDbx8GS/PiAM+zeWMjA/6lPe4J6vJaSCeuCwjcMqZN6ETanDXthqHS606BxzVs
+	 3gyT2q9CHjAaPuoQZ+qRNqVlMbL9Sgurps5ZzFHtUjk2O6QfGRfH8kgdkm4x8eebU2
+	 7rpwLQbcCWvog==
+Date: Tue, 8 Dec 2026 12:04:06 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, lee@kernel.org,
+	mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+Message-ID: <axg4hnUdVvF_EgEd@x1g10>
+References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+ <179668937303.102703.17716783764338773590.b4-review@b4>
+ <axe6Jo5MI-cCixrU@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,192 +61,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2569cdc7f03a1kunm39e22d45a228
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTxlOVhgfT09PSx4fSk8aHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
-DKIM-Signature: a=rsa-sha256;
-	b=MwGtn+TEr7FnJFqtTDZ0pHGDSVPlkfqPJpTzE8I80NDRcL/u4jBQvnCCrSkmXK+hurIO2U1bNfdV6rrqhZYWRzz4sQ91SuyxLxG8bAUWmd55J5JegTMI/EFIGV0+EzbR5Qw3JnPGNzzc7I9e45OFwnJrK5dYCUxkALpMEuiadDs=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=/dObT6CUrFQh7k7t+FLPY13MQh4nE7XihLTJhoGEnlw=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axe6Jo5MI-cCixrU@ashevche-desk.local>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-In fastrpc_put_args(), the cleanup_fdlist loop reads file descriptors from
-the DSP-writable shared buffer ctx->fdlist and calls
-fastrpc_map_lookup(fl, (int)fdlist[i], &mmap, false) followed by
-fastrpc_map_put(mmap).
+Hi Andy,
 
-This has three problems:
-1. fdlist cleanup is only meant to release DMA handle maps attached for
-   arguments at index >= ctx->nbufs (which fastrpc_context_free() does not
-   put). However, fastrpc_map_lookup() matches any map on fl->maps,
-   including maps owned by ctx->maps[0..ctx->nbufs - 1],
-   FASTRPC_IOCTL_MEM_MAP, or fastrpc_init_create_process(). A DSP placing
-   such an fd (or repeating the same fd multiple times) in fdlist drops
-   references it does not own, causing a deterministic use-after-free /
-   double-free when fastrpc_context_free() or fastrpc_req_mem_unmap_impl()
-   subsequently puts the same map.
-2. Calling fastrpc_map_lookup() with take_ref=false returns a raw pointer
-   after dropping fl->lock, allowing a concurrent fastrpc_put_args() or
-   unmap to free the map before fastrpc_map_put(mmap) executes.
-3. fdlist[i] is read twice from DMA memory without READ_ONCE() and
-   blindly truncated from u64 to int.
+On Tue, Dec 08, 2026 at 10:04:54AM +0200, Andy Shevchenko wrote:
+> On Mon, Dec 07, 2026 at 07:22:53PM -0500, Brian Masney wrote:
+> > 
+> > > Clock cleanup walks the parent chain with clk_unregister(), which
+> > > does not free the separately allocated providers. It also misses the
+> > > enable gate when divider registration fails before updating the chain
+> > > head.
+> > > 
+> > > Track each successful registration and use its matching destructor in
+> > > reverse order. Export the fractional-divider destructor for modular
+> > > LPSS users.
+> > > 
+> > > This issue was found by our static analysis tool under development.
+> 
+> ...
+> 
+> > > +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
+> > 
+> > This would need to be a separate patch. Take a look at commit
+> > 39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
+> > APIs"). clk_hw_unregister_fractional_divider() was added to
+> > include/linux/clk-provider.h, however it wasn't actually exported, and
+> > is not used anywhere. This looks to me that the original intention was
+> > this should be exported.
+> 
+> Maybe because it was never needed in the current design?
+> 
+> I think the patch is bogus. It states that providers are allocated separately,
+> which for instance is not true. It's a subtree with the following link
+> 
+> Root clock (per device) <-- Enable gate <-- Fractional divider <-- Update gate
+> 
+> If it fails at any stage of the creation, it removes them in reversed order
+> (from a deepest *successfully registered* child to a parent).
 
-Track DSP-owned DMA handle maps with a boolean flag on struct fastrpc_map
-set only when fastrpc_create_maps() attaches a DMA handle
-(i >= ctx->nbufs). Add fastrpc_map_claim_dma_handle() to atomically
-locate and clear is_dma_handle under fl->lock, transferring the single
-DSP-owned reference to the caller so duplicate fdlist entries,
-non-DMA-handle maps, and concurrent responses cannot drop foreign
-references or race with fastrpc_free_map(). Remove the now-unused
-take_ref parameter from fastrpc_map_lookup() so it always acquires a
-reference under fl->lock, and read fdlist[i] once with READ_ONCE() and
-bounds-check it against INT_MAX.
+The clock consumers are freed, but not the providers. Look at the call
+to clk_register_fractional_divider() in drivers/mfd/intel-lpss.c. First
+this should use the clk_hw variant so that the consumer is not in the
+provider. But that's a separate issue, so back to the leak.
 
-Fixes: 8f6c1d8c4f0c ("misc: fastrpc: Add fdlist implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
- drivers/misc/fastrpc.c | 63 ++++++++++++++++++++++++++++++++----------
- 1 file changed, 49 insertions(+), 14 deletions(-)
+There are calls to clk_unregister(), however that only frees the clk
+consumer. It doesn't free the clk provider, so the struct clk_hw still
+exists. The provider for the fractional divider needs to be freed with
+a call to clk_hw_unregister_fractional_divider().
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 27eb762..2396565 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -251,6 +251,7 @@ struct fastrpc_map {
- 	u64 len;
- 	u64 raddr;
- 	u32 attr;
-+	bool is_dma_handle;
- 	struct kref refcount;
- };
- 
-@@ -433,7 +434,7 @@ static int fastrpc_map_get(struct fastrpc_map *map)
- 
- 
- static int fastrpc_map_lookup(struct fastrpc_user *fl, int fd,
--			    struct fastrpc_map **ppmap, bool take_ref)
-+			      struct fastrpc_map **ppmap)
- {
- 	struct fastrpc_map *map = NULL;
- 	struct dma_buf *buf;
-@@ -448,11 +449,9 @@ static int fastrpc_map_lookup(struct fastrpc_user *fl, int fd,
- 		if (map->fd != fd || map->buf != buf)
- 			continue;
- 
--		if (take_ref) {
--			ret = fastrpc_map_get(map);
--			if (ret)
--				break;
--		}
-+		ret = fastrpc_map_get(map);
-+		if (ret)
-+			break;
- 
- 		*ppmap = map;
- 		ret = 0;
-@@ -465,6 +464,32 @@ static int fastrpc_map_lookup(struct fastrpc_user *fl, int fd,
- 	return ret;
- }
- 
-+static struct fastrpc_map *fastrpc_map_claim_dma_handle(struct fastrpc_user *fl,
-+							int fd)
-+{
-+	struct fastrpc_map *map, *found = NULL;
-+	struct dma_buf *buf;
-+
-+	buf = dma_buf_get(fd);
-+	if (IS_ERR(buf))
-+		return NULL;
-+
-+	spin_lock(&fl->lock);
-+	list_for_each_entry(map, &fl->maps, node) {
-+		if (map->fd != fd || map->buf != buf || !map->is_dma_handle)
-+			continue;
-+
-+		map->is_dma_handle = false;
-+		found = map;
-+		break;
-+	}
-+	spin_unlock(&fl->lock);
-+
-+	dma_buf_put(buf);
-+
-+	return found;
-+}
-+
- static void fastrpc_buf_free(struct fastrpc_buf *buf)
- {
- 	if (!buf)
-@@ -881,7 +906,8 @@ static dma_addr_t fastrpc_compute_dma_addr(struct fastrpc_user *fl, dma_addr_t s
- }
- 
- static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
--			      u64 len, u32 attr, struct fastrpc_map **ppmap)
-+			      u64 len, u32 attr, bool is_dma_handle,
-+			      struct fastrpc_map **ppmap)
- {
- 	struct fastrpc_session_ctx *sess = fl->sctx;
- 	struct fastrpc_map *map = NULL;
-@@ -955,6 +981,7 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
- 			goto get_err;
- 		}
- 	}
-+	map->is_dma_handle = is_dma_handle;
- 	spin_lock(&fl->lock);
- 	list_add_tail(&map->node, &fl->maps);
- 	spin_unlock(&fl->lock);
-@@ -975,10 +1002,10 @@ get_err:
- static int fastrpc_map_create(struct fastrpc_user *fl, int fd,
- 			      u64 len, u32 attr, struct fastrpc_map **ppmap)
- {
--	if (!fastrpc_map_lookup(fl, fd, ppmap, true))
-+	if (!fastrpc_map_lookup(fl, fd, ppmap))
- 		return 0;
- 
--	return fastrpc_map_attach(fl, fd, len, attr, ppmap);
-+	return fastrpc_map_attach(fl, fd, len, attr, false, ppmap);
- }
- 
- /*
-@@ -1056,10 +1083,14 @@ static int fastrpc_create_maps(struct fastrpc_invoke_ctx *ctx)
- 
- 		if (i < ctx->nbufs)
- 			err = fastrpc_map_create(ctx->fl, ctx->args[i].fd,
--				 ctx->args[i].length, ctx->args[i].attr, &ctx->maps[i]);
-+						 ctx->args[i].length,
-+						 ctx->args[i].attr,
-+						 &ctx->maps[i]);
- 		else
- 			err = fastrpc_map_attach(ctx->fl, ctx->args[i].fd,
--				 ctx->args[i].length, ctx->args[i].attr, &ctx->maps[i]);
-+						 ctx->args[i].length,
-+						 ctx->args[i].attr, true,
-+						 &ctx->maps[i]);
- 		if (err) {
- 			dev_err(dev, "Error Creating map %d\n", err);
- 			return -EINVAL;
-@@ -1259,10 +1290,14 @@ static int fastrpc_put_args(struct fastrpc_invoke_ctx *ctx,
- cleanup_fdlist:
- 	/* Clean up fdlist which is updated by DSP */
- 	for (i = 0; i < FASTRPC_MAX_FDLIST; i++) {
--		if (!fdlist[i])
-+		u64 fd = READ_ONCE(fdlist[i]);
-+
-+		if (!fd)
- 			break;
--		if (!fastrpc_map_lookup(fl, (int)fdlist[i], &mmap, false))
--			fastrpc_map_put(mmap);
-+		if (fd > INT_MAX)
-+			continue;
-+		mmap = fastrpc_map_claim_dma_handle(fl, (int)fd);
-+		fastrpc_map_put(mmap);
- 	}
- 
- 	return ret;
--- 
-2.34.1
+Using the devm_ variants here is the most straight forward fix for the
+provider leaks.
 
+Brian
