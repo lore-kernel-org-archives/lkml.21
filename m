@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712833;
-	b=IhagTOU1jyt5WqQ9CxLcBXMinCyOSm7QjBA7g9u7JKMuFrubHNCfqK7KOhrJjEU0HQjv
-	 N4bTfGF28iDM+Uo/vLbsLjp2p9IQaEPANXpAGNjF9rIXsREBf523IB40QOVxEvdSKo/E4
-	 7Khtj0O9sQFCatERRonXuYDs/FwV+QRL3rGJOJQrDmJln5vQGE9MiNNZTJZ+7mzRQvCeh
-	 gF9qvffInoLJPZ9cbO68klVgXNfVlKEYw8So6o37ZopuyZlHyk8CqAuhKjox3z4fYnbaj
-	 Pj2A1sK+5BkGpqTO8BCqUBQsZLeRxFOG6+B7nLANqyUX25ZP26TPa8enlx6ShaCd5eA==
+	t=1796712843;
+	b=I7BUf2Gm115sADV8RpiLtsm/CEsHnYjAU7goC1JYRW+zE0E2V6bQIfl0pY4SzxRf3e9E
+	 mm2m8WZCXPKhg8dADq3e8tur/kdu8AKMh7Vzrx+l9j3d2T2pLYq9IrIOULHOrKkf0TGu7
+	 p826rQZ7Smc4WMOGo0wPqSgJb4pCHAGOfDVF9i41q0Lss75slvYfu1FdPb8dEDVKVfGQC
+	 nSONcP+gn0vgf3eT/13QRY+z/6Zg7525J3Bc/ooYenepxid44K/eGnBjNcYIxOW8cMTWz
+	 ur82n5EVk9pkVkuXkbU5o4Tq7kxuCd2VcrEwyO1KR6D9eRzQBBY80XvxzmbZUMuBZqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712843;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sx2VmraKS1zjxH1i9eFiGtyna37jYRvsYrPOd0OgLbI=;
-	b=lrVLLAUcj8MJuESapCXgh+p4d0KKD20kboOj8RcBNZKCWolIrbTpOwTExQchB+wBWMgI
-	 JI2LH7VgMIuwvxWCyrJU6aewWctsU44V8712rVqJHTlo56tSb0zy3upQfM2Rb0otSHvUv
-	 t6UJso74yxrD21xF5vQjlcc6BlNHxgv5xgyQuW4PqfyZT6h4087NpldSm3Z0gZvaVv4ni
-	 tgREB+TFCG7bDRnw4jph4w+XqFMfVO2j8yetNM+LsIhHZ0GYQTR1VH6OERPais8cfdjf7
-	 eZo725iTbcB3nMfqoLgcJwZO6w3I/zmL1Nt6t50vh74ZAyXQxOvcYrcIIIi94HtbX8Q==
+	bh=2A9V2exbnBgPswvDOvyTu8fZ+pzZT9SXFXdNepbTpHk=;
+	b=pi7tyO6XjAnNuHtjOZIav4Fsy6EWsQ0h84qivvkajdRzmkDo7paY+/m0VLU+DP5VHP5Y
+	 wdMitPZRVbLiYOIb0NSNJPXhF3euPUUHtb8WGvNSrmmLQdFl2ywxRHQDBX4DcPB4dNF2w
+	 PGEPR/m2yGeiCjMiPS7Jq08oeQUKB1DiVXLB4IPKQ5NfDFnqP+KmWac1/3pt44m3x9/Iw
+	 YqrdIE3eXApVjPqWtYmTeRwIVhzUilRzfdpqmsN7S+fghzgZBk4YZYFq5c+5/vQNrL1+H
+	 BaSBKRDYLjkIZMY2ZmgQS5ASBslolnyiGcFvBdmyDim/XODfADdyXoR6Tient6yCp6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=mdpBdxBI;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DzvyXwC6;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42498606A335;
-	Tue,  8 Dec 2026 06:53:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42498606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765C7606A32F;
+	Tue,  8 Dec 2026 06:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 765C7606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=mdpBdxBI
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DzvyXwC6
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796712830; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=sx2VmraKS1zjxH1i9eFiGtyna37jYRvsYrPOd0OgLbI=;
-	b=mdpBdxBISR3jvIJTX9+gPVQwCvdLQaji8ChTawKdUOY2qX3DHXsxTNW5iDvXYef0Frdcx8yuanNqoh2u9z3Y73yooBpxky7z5aXXzbg8R6SF8L3UFpjLskDqlVO9uyuL+jtwXMV0beKqznX60P0gxETfcnDMBXD36/bTASUlnKM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R591e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJP3_1796712827;
-Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJP3_1796712827 cluster:ay36)
+	t=1796712839; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=2A9V2exbnBgPswvDOvyTu8fZ+pzZT9SXFXdNepbTpHk=;
+	b=DzvyXwC6RXTfQLfraM2q6QZ4eXie/DD/wOwAW6euzKHowN6s3phf4mpCK+A38gs6cmqsy3HONv8QzZHE5kMbuuYkse1muzwlX8lX93MtJuMzRdCCpKdGx+EEzPF6qFSZ1294ko+mWJZIg06hiu24w/xvVJPCnj/AyCG60UGW0Ds=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJSv_1796712835;
+Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJSv_1796712835 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 14:53:48 +0800
+          Tue, 08 Dec 2026 14:53:56 +0800
 From: Shuai Xue <xueshuai@linux.alibaba.com>
 To: Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
@@ -70,9 +70,9 @@ Cc: Steven Rostedt <rostedt@goodmis.org>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 02/13] riscv: Add KUnit test for stack trace start frames
-Date: Tue,  8 Dec 2026 14:53:12 +0800
-Message-ID: <20261208065323.35358-3-xueshuai@linux.alibaba.com>
+Subject: [PATCH v8 07/13] riscv: ftrace: maintain valid frame records in ftrace_caller and return_to_handler
+Date: Tue,  8 Dec 2026 14:53:17 +0800
+Message-ID: <20261208065323.35358-8-xueshuai@linux.alibaba.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
 References: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
@@ -87,216 +87,136 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+Frame-pointer unwinding across RISC-V ftrace trampolines currently loses
+frames or reads uninitialized stack memory:
 
-stack_trace_save() and return_address() depend on the first frame reported
-by arch_stack_walk(), but no test checks their frame numbering.
+  * In ftrace_caller() (mcount-dyn.S), SAVE_ABI_REGS saves the traced
+    function PC (t0), return address (ra), and caller frame pointer (s0)
+    into struct __arch_ftrace_regs without creating stack frame records
+    or updating s0.  Any ftrace callback called from ftrace_caller()
+    therefore links directly to the traced function's caller fp, causing
+    stack unwinders (including reliable unwinding for livepatch) to
+    silently skip both the traced function and its immediate caller.
 
-Add a test that calls both through a chain of three noinline functions
-and compares the symbol of the result with the function expected for
-each skip count or level.
+  * In return_to_handler() (mcount.S), SAVE_RET_ABI_STATE allocates
+    FREGS_SIZE_ON_STACK bytes, writes only ra, s0, a0, and a1 at low
+    offsets, and sets s0 = sp + FREGS_SIZE_ON_STACK.  The 16 bytes at
+    s0 - 16 are never initialized, so unwinding from inside
+    ftrace_return_to_handler() reads uninitialized stack memory as a
+    struct frame_record.
 
-Require FRAME_POINTER because the stack-scanning walker cannot provide an
-exact start frame.
+Fix both trampolines:
 
-Depend on KUNIT=y rather than KUNIT so the boolean test cannot be built
-into vmlinux when CONFIG_KUNIT=m (such as under allmodconfig), which
-would fail to link against kunit.ko.  Building the test as a module
-would also append " [stacktrace_test]" to sprint_symbol_no_offset()
-results.
+  1. Modelled on arm64's ftrace_caller(), reserve space for two frame
+     records above struct __arch_ftrace_regs in SAVE_ABI_REGS: one for
+     the traced callsite ({s0, ra}) and one for ftrace_caller ({fp, t0}),
+     and point s0 at ftrace_caller's frame record.  Keep FREGS_S0(sp)
+     holding the original caller s0 and restore both s0 and sp in
+     RESTORE_ABI_REGS.
 
-Link: https://lore.kernel.org/r/20261010132712.46931-2-kmehltretter@gmail.com
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-[Shuai Xue: depend on KUNIT=y to avoid link failure with CONFIG_KUNIT=m]
-Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Tested-by: Shuai Xue <xueshuai@linux.alibaba.com>
+  2. Drop the bogus s0 adjustment in SAVE_RET_ABI_STATE so s0 continues
+     to point at the caller's valid frame record (matching arm64's
+     return_to_handler()), and export return_to_handler_end so the
+     reliable unwinder can identify tasks currently executing inside
+     return_to_handler().
+
 Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>
 ---
- arch/riscv/kernel/tests/Kconfig.debug     |  12 ++
- arch/riscv/kernel/tests/Makefile          |   1 +
- arch/riscv/kernel/tests/stacktrace_test.c | 142 ++++++++++++++++++++++
- 3 files changed, 155 insertions(+)
- create mode 100644 arch/riscv/kernel/tests/stacktrace_test.c
+ arch/riscv/include/asm/ftrace.h |  4 ++++
+ arch/riscv/kernel/mcount-dyn.S  | 24 ++++++++++++++++++++----
+ arch/riscv/kernel/mcount.S      |  2 +-
+ 3 files changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/arch/riscv/kernel/tests/Kconfig.debug b/arch/riscv/kernel/tests/Kconfig.debug
-index 40f8dafffa0ab..9622f2dc96300 100644
---- a/arch/riscv/kernel/tests/Kconfig.debug
-+++ b/arch/riscv/kernel/tests/Kconfig.debug
-@@ -42,6 +42,18 @@ config RISCV_KPROBES_KUNIT
+diff --git a/arch/riscv/include/asm/ftrace.h b/arch/riscv/include/asm/ftrace.h
+index e5026cd8f022f..7a6f3bcc4bec3 100644
+--- a/arch/riscv/include/asm/ftrace.h
++++ b/arch/riscv/include/asm/ftrace.h
+@@ -239,4 +239,8 @@ static inline void arch_ftrace_set_direct_caller(struct ftrace_regs *fregs, unsi
  
-          If unsure, say N.
+ #endif /* CONFIG_DYNAMIC_FTRACE */
  
-+config RISCV_STACKTRACE_KUNIT_TEST
-+	bool "KUnit tests for RISC-V stack trace start frames"
-+	depends on KUNIT=y && STACKTRACE && FRAME_POINTER && KALLSYMS
-+	help
-+	  Check that stack_trace_save() starts at its caller and skips exactly
-+	  the requested number of frames through a known call chain, and that
-+	  ftrace_return_address(), which CALLER_ADDR1 and up are built on,
-+	  returns the caller it was asked for. This catches a stack walker
-+	  that exposes its own implementation frames to its users.
++#if !defined(__ASSEMBLER__) && defined(CONFIG_FUNCTION_GRAPH_TRACER)
++extern void return_to_handler_end(void);
++#endif
 +
-+	  If unsure, say N.
-+
- endif # RUNTIME_TESTING_MENU
+ #endif /* _ASM_RISCV_FTRACE_H */
+diff --git a/arch/riscv/kernel/mcount-dyn.S b/arch/riscv/kernel/mcount-dyn.S
+index 26c55fba8fec7..e39d6e0145c91 100644
+--- a/arch/riscv/kernel/mcount-dyn.S
++++ b/arch/riscv/kernel/mcount-dyn.S
+@@ -71,7 +71,13 @@
+ *
+ * Here is the layout of stack for your reference.
+ *
+-* PT_SIZE_ON_STACK  ->  +++++++++
++* orig sp           ->  +++++++++
++*                       +  ra   + --+ // callsite frame record (caller ra)
++*                       +  s0   + --+ // callsite frame record (caller fp)
++*  s0 (new fp)      ->  +++++++++
++*                       +  t0   + --+ // ftrace_caller frame record (traced pc)
++*                       +  fp   + --+ // ftrace_caller frame record (callsite fp)
++*                       +++++++++
+ *                       + ..... +
+ *                       + a0-a7 + --++++-> ftrace_caller saved
+ *                       + t1    + --++++-> direct tramp address
+@@ -82,7 +88,7 @@
+ *                       +++++++++
+ **/
+ 	.macro SAVE_ABI_REGS
+-	addi	sp, sp, -FREGS_SIZE_ON_STACK
++	addi	sp, sp, -(FREGS_SIZE_ON_STACK + 4 * SZREG)
+ 	REG_S	t0,  FREGS_EPC(sp)
+ 	REG_S	x1,  FREGS_RA(sp)
+ 	REG_S	x8,  FREGS_S0(sp)
+@@ -104,8 +110,18 @@
+ 	REG_S	x16, FREGS_A6(sp)
+ 	REG_S	x17, FREGS_A7(sp)
+ 	mv	a0, sp
+-	addi	a0, a0, FREGS_SIZE_ON_STACK
++	addi	a0, a0, FREGS_SIZE_ON_STACK + 4 * SZREG
+ 	REG_S	a0, FREGS_SP(sp)	// Put original SP on stack
++	/*
++	 * Create frame records for the traced function callsite and
++	 * ftrace_caller so stack unwinding from ftrace callbacks sees
++	 * both the traced function (t0) and its caller (ra, s0).
++	 */
++	REG_S	x8, (FREGS_SIZE_ON_STACK + 2 * SZREG)(sp)
++	REG_S	x1, (FREGS_SIZE_ON_STACK + 3 * SZREG)(sp)
++	REG_S	a0, (FREGS_SIZE_ON_STACK + 0 * SZREG)(sp)
++	REG_S	t0, (FREGS_SIZE_ON_STACK + 1 * SZREG)(sp)
++	addi	s0, sp, FREGS_SIZE_ON_STACK + 2 * SZREG
+ 	.endm
  
- endmenu # "arch/riscv/kernel runtime Testing"
-diff --git a/arch/riscv/kernel/tests/Makefile b/arch/riscv/kernel/tests/Makefile
-index 407e7e6c28dcb..9ca4135bffb50 100644
---- a/arch/riscv/kernel/tests/Makefile
-+++ b/arch/riscv/kernel/tests/Makefile
-@@ -1,2 +1,3 @@
- obj-$(CONFIG_RISCV_MODULE_LINKING_KUNIT)	+= module_test/
- obj-$(CONFIG_RISCV_KPROBES_KUNIT)		+= kprobes/
-+obj-$(CONFIG_RISCV_STACKTRACE_KUNIT_TEST)	+= stacktrace_test.o
-diff --git a/arch/riscv/kernel/tests/stacktrace_test.c b/arch/riscv/kernel/tests/stacktrace_test.c
-new file mode 100644
-index 0000000000000..bb299a1067732
---- /dev/null
-+++ b/arch/riscv/kernel/tests/stacktrace_test.c
-@@ -0,0 +1,142 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Check where stack_trace_save() and ftrace_return_address() start. */
-+#include <kunit/test.h>
-+#include <linux/ftrace.h>
-+#include <linux/kallsyms.h>
-+#include <linux/module.h>
-+#include <linux/stacktrace.h>
-+
-+#define RISCV_STACKTRACE_DEPTH 16
-+
-+static noinline unsigned int
-+riscv_stacktrace_leaf(unsigned long *entries, unsigned int skip)
-+{
-+	unsigned int count = stack_trace_save(entries, RISCV_STACKTRACE_DEPTH, skip);
-+
-+	barrier();
-+	return count;
-+}
-+
-+static noinline unsigned int
-+riscv_stacktrace_middle(unsigned long *entries, unsigned int skip)
-+{
-+	unsigned int count = riscv_stacktrace_leaf(entries, skip);
-+
-+	barrier();
-+	return count;
-+}
-+
-+static noinline unsigned int
-+riscv_stacktrace_outer(unsigned long *entries, unsigned int skip)
-+{
-+	unsigned int count = riscv_stacktrace_middle(entries, skip);
-+
-+	barrier();
-+	return count;
-+}
-+
-+static void riscv_stacktrace_check_skip(struct kunit *test, unsigned int skip)
-+{
-+	static const char * const expected[] = {
-+		"riscv_stacktrace_leaf",
-+		"riscv_stacktrace_middle",
-+		"riscv_stacktrace_outer",
-+	};
-+	unsigned long entries[RISCV_STACKTRACE_DEPTH];
-+	char symbol[KSYM_SYMBOL_LEN];
-+	unsigned int count;
-+
-+	count = riscv_stacktrace_outer(entries, skip);
-+	KUNIT_ASSERT_GT(test, count, 0U);
-+	sprint_symbol_no_offset(symbol, entries[0]);
-+	kunit_info(test, "skip=%u first=%s count=%u\n", skip, symbol, count);
-+	KUNIT_EXPECT_STREQ(test, symbol, expected[skip]);
-+}
-+
-+static void riscv_stacktrace_skip_zero(struct kunit *test)
-+{
-+	riscv_stacktrace_check_skip(test, 0);
-+}
-+
-+static void riscv_stacktrace_skip_one(struct kunit *test)
-+{
-+	riscv_stacktrace_check_skip(test, 1);
-+}
-+
-+static void riscv_stacktrace_skip_two(struct kunit *test)
-+{
-+	riscv_stacktrace_check_skip(test, 2);
-+}
-+
-+static noinline void *riscv_return_address_leaf(unsigned int level)
-+{
-+	void *addr = (void *)ftrace_return_address(level);
-+
-+	barrier();
-+	return addr;
-+}
-+
-+static noinline void *riscv_return_address_middle(unsigned int level)
-+{
-+	void *addr = riscv_return_address_leaf(level);
-+
-+	barrier();
-+	return addr;
-+}
-+
-+static noinline void *riscv_return_address_outer(unsigned int level)
-+{
-+	void *addr = riscv_return_address_middle(level);
-+
-+	barrier();
-+	return addr;
-+}
-+
-+/*
-+ * ftrace_return_address(n) is what CALLER_ADDRn expands to. Like
-+ * __builtin_return_address(n), level 0 is the caller of the function that
-+ * uses it.
-+ */
-+static void riscv_return_address_check(struct kunit *test, unsigned int level)
-+{
-+	static const char * const expected[] = {
-+		"riscv_return_address_middle",
-+		"riscv_return_address_outer",
-+	};
-+	char symbol[KSYM_SYMBOL_LEN];
-+	void *addr;
-+
-+	addr = riscv_return_address_outer(level);
-+	KUNIT_ASSERT_NOT_NULL(test, addr);
-+	sprint_symbol_no_offset(symbol, (unsigned long)addr);
-+	kunit_info(test, "level=%u caller=%s\n", level, symbol);
-+	KUNIT_EXPECT_STREQ(test, symbol, expected[level]);
-+}
-+
-+static void riscv_return_address_level_zero(struct kunit *test)
-+{
-+	riscv_return_address_check(test, 0);
-+}
-+
-+static void riscv_return_address_level_one(struct kunit *test)
-+{
-+	riscv_return_address_check(test, 1);
-+}
-+
-+static struct kunit_case riscv_stacktrace_cases[] = {
-+	KUNIT_CASE(riscv_stacktrace_skip_zero),
-+	KUNIT_CASE(riscv_stacktrace_skip_one),
-+	KUNIT_CASE(riscv_stacktrace_skip_two),
-+	KUNIT_CASE(riscv_return_address_level_zero),
-+	KUNIT_CASE(riscv_return_address_level_one),
-+	{}
-+};
-+
-+static struct kunit_suite riscv_stacktrace_suite = {
-+	.name = "riscv-stacktrace-skip",
-+	.test_cases = riscv_stacktrace_cases,
-+};
-+
-+kunit_test_suite(riscv_stacktrace_suite);
-+
-+MODULE_LICENSE("GPL");
+ 	.macro RESTORE_ABI_REGS
+@@ -130,7 +146,7 @@
+ 	REG_L	x16, FREGS_A6(sp)
+ 	REG_L	x17, FREGS_A7(sp)
+ 
+-	addi	sp, sp, FREGS_SIZE_ON_STACK
++	addi	sp, sp, FREGS_SIZE_ON_STACK + 4 * SZREG
+ 	.endm
+ 
+ 	.macro PREPARE_ARGS
+diff --git a/arch/riscv/kernel/mcount.S b/arch/riscv/kernel/mcount.S
+index da4a4000e57ea..779f16772dc41 100644
+--- a/arch/riscv/kernel/mcount.S
++++ b/arch/riscv/kernel/mcount.S
+@@ -31,7 +31,6 @@
+ 	REG_S	s0, FREGS_S0(sp)
+ 	REG_S	a0, FREGS_A0(sp)
+ 	REG_S	a1, FREGS_A1(sp)
+-	addi	s0, sp, FREGS_SIZE_ON_STACK
+ 	.endm
+ 
+ 	.macro RESTORE_ABI_STATE
+@@ -76,6 +75,7 @@ SYM_FUNC_START(return_to_handler)
+ 	mv	a2, a0
+ 	RESTORE_RET_ABI_STATE
+ 	jalr	a2
++SYM_INNER_LABEL(return_to_handler_end, SYM_L_GLOBAL)
+ SYM_FUNC_END(return_to_handler)
+ #endif
+ 
 -- 
 2.39.3
 
