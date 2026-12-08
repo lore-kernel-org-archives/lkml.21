@@ -1,70 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692552;
-	b=zIa7ebyQPyH1TXMyy4fMZMydVjV0H/je7l8sFBO6sX5iw8nOKTxg65eqQZO17mqbcO++
-	 V0vohF6rU9F6wzkEw7z61o4Wf3nJXjzFnprZFInONfLLh1JHPfiPOxO+kHKSlnWInVXRB
-	 I0sKpaW0Dlox/nDPu/tW9fH+oIGxquuetxe1MPxzONYld21z5bJ6weKOFL/NWIOPYvGKI
-	 fkI+35cllcmmghf8O+aeaw43bai8G2H4FeDT0feX1mqpUghRnTbzwVe2x+eXtoRCsZ0T8
-	 51xEwPn+5zrAldN5l/ODFZgE78LafgL0AK1WzLJCfGNmZ3QT8WNRu8Ue+wuM0b57icw==
+	t=1796692669;
+	b=P/snylXECECkf9/zGxFERPe2W7+zIOu3b/IuY9M2xD6a4PDQkLgrVEtj+p2TcNkHkRrM
+	 Qvd+mD4TwGvIFSDyCW4u55V3JVLi2gW9DP/KXNdO7J4ULC3dMitQxtvnFURuhskC96R+N
+	 fENiB1OScMXGEs7kxJLwgtNH2zwbu7OePGdob7z8431BpfSJ5sl4vQH6l4hnjSR6fzRlX
+	 x31R0PuiUtPaqmpM3pr7e1tC/Xqu2Th6//ATAcQcfRdi91olrYw3KF3KDjjhWZ8gm91z9
+	 XnVpKhCUWuht3iKBsSZNgd6ygANc+RZdKjlK90TXiEEGkh6rTv+FlW0WuotovTyWukw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692552;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=j9bsx0jKYn5FUKBxGuNcHa281fbhZxGmCjfj3HrOROc=;
-	b=Twt98sKofLQImcKf6xgMt2dIPe7hUpUUxk+XKOV0/p+0IMGqV12QTgB4jHn8VQ1KkqGP
-	 +gNWuHu3FEiCnDyQ7Nu3kILz6T+24QhmFLx5kndJMtwK4FeohsM5EhHjKeEQYrQfYw36J
-	 7tHpYs5SmcpSQOcyLbnUBrb1CROUpRXVXOLseQZDEnHBltY30NlbuicBG/xOyC5VeLzDp
-	 wm+34vauVqnmQng1/FisRnNi8VQ13NdhzVdeW5mWq7g0tPgbNRtLbVk/Tcevq+eJfNjXb
-	 jKGlSwA6CsIi75DcnDHWL971vpDs/sSHhueRoPcNEvlQ36RsoiONHe3+7liIQITsOYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692669;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+j41PYUxp8qqxSIRvTb9fp5IZIC7HuCC1yv3nXuJrlM=;
+	b=Enrz/vRNVv4LjMvbhqjuryObGaRNJJ2WiuWcOg0EDEmpXxlqq7YDZKC0iwx6PBjPLc9a
+	 /2ujY7R8SqzDD9Qm1HVwv9dnDgAqX/HWMp/li3F++l7wb5B5TUfJ0VjpSWDo2OlAIdNiO
+	 Xn+QVexgTnZ1+j7SCOW3Uzi3Rs2rhG8BnjvpRHGlmlFt8G+o9Fynpof9UCOTbcwIULbtm
+	 vT1Y0+UONdNilUAUAydrfaQ0ILqSQA4ds4eFUYFU6+61TX085HA8lvdKPVzmYkumMnbxm
+	 pd28+Q9mwgf1FAW8fPUdZlI7o5Y9v1+v+z7GpmPvkogiFtpGHqEE2UDi3LLA6Vy+DoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ELsdW1/M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngvQWAE1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012B5606A31D;
-	Tue,  8 Dec 2026 01:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1D0606A338;
+	Tue,  8 Dec 2026 01:17:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELsdW1/M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0021F0092B;
-	Tue,  8 Dec 2026 01:15:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngvQWAE1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006B01F00936;
+	Tue,  8 Dec 2026 01:17:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796692551;
-	bh=j9bsx0jKYn5FUKBxGuNcHa281fbhZxGmCjfj3HrOROc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ELsdW1/M4J4nImLO59i7vQjPQUruJySd4VEcmD4ZCViUpb97y5Xar5bkhgsUkPR3v
-	 M5xZFHFujko60UBdaDbqb3S+3paHFT83nCQiuRPE6JC/seJAG0xADPYIyjtVmjsd0X
-	 L6AshBpfSgAOW2OG7FtTPAi3UICWvoj+jFJe6YGDoVBMNwpQEViQf9L2MXpZQbWwsV
-	 gKU0Ufp6FCaFlWlUNfFhYLZGHUhXimE0uIiP4jGTM9qNam9AsSTIXw6kGGIdqUTUuv
-	 zs5PSnqTjz9GoBmuaB59ij1zc6kOAOUUWXoC16ZMavZ+3rbgY3hrnSCy9Lt3YBYeOl
-	 hjTN4Foz66AHA==
-Date: Tue, 8 Dec 2026 01:15:45 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Matti Vaittinen
- <matti.vaittinen@fi.rohmeurope.com>, Matti Vaittinen
- <matti.vaittinen@linux.dev>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kim Seer Paller
- <kimseer.paller@analog.com>, Ariana Lazar <ariana.lazar@microchip.com>,
- Rodrigo Alencar <rodrigo.alencar@analog.com>, Joshua Crofts
- <joshua.crofts1@gmail.com>, Janani Sunil <janani.sunil@analog.com>, Alexis
- Czezar Torreno <alexisczezar.torreno@analog.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
-Message-ID: <20261208011545.63dfb548@jic23-hlaptop>
-In-Reply-To: <e6077e77-1fce-4316-8704-06fb04a84071@gmail.com>
-References: <cover.1796635514.git.mazziesaccount@gmail.com>
-	<02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
-	<axaU_7h35oD_UNG_@ashevche-desk.local>
-	<297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
-	<axahl_Ad1Ren2Ytz@ashevche-desk.local>
-	<e6077e77-1fce-4316-8704-06fb04a84071@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796692669;
+	bh=+j41PYUxp8qqxSIRvTb9fp5IZIC7HuCC1yv3nXuJrlM=;
+	h=From:To:Cc:Subject:Date;
+	b=ngvQWAE1VH2qMn62KfQs6Zd7FyLgQUhjwTw9JE/6eyh0+zmu1uniGWUq1xe/fJHEf
+	 WiCUo/ii170uKKp8qrRjXLGCD1+qFu8t5PXSAyBVg9Z9o5NXToE+tADvaSJHm7VhLN
+	 7uz4uV9vXuBRI1mI9RcLoFsOfiViQ36har6B8lGLldUKFcfSCjQZeYyu+4vvOj0HT7
+	 ++KiH8jtZeYo4apw+n+CsHINVDoTJTA+oe/THiiHA8WnvO6WYOIrWuFsYYrXyRI5re
+	 yhNWsq/+/BD9th+mMTcPVhusIZGuMUpHtLlq0i6NycQJcn3Rf0bc+EogiwwGj82RiA
+	 1rixE3bddbnDw==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Athira Rajeev <atrajeev@linux.ibm.com>
+Subject: [PATCH v1 0/8] perf tests data: Add build id and list tests
+Date: Mon,  7 Dec 2026 22:17:35 -0300
+Message-ID: <20261208011743.17148-1-acme@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,70 +65,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 7 Dec 2026 14:29:12 +0200
-Matti Vaittinen <mazziesaccount@gmail.com> wrote:
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-> On 07/12/2026 14:07, Andy Shevchenko wrote:
-> > On Mon, Dec 07, 2026 at 01:48:08PM +0200, Matti Vaittinen wrote:  
-> >> On 07/12/2026 13:14, Andy Shevchenko wrote:  
-> >>> On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:  
-> > 
-> > ...
-> >   
-> >>>>    config BD79703
-> >>>> -	tristate "ROHM Semiconductor BD79703 DAC driver"
-> >>>> +	tristate "ROHM Semiconductor BD797xx DAC driver"  
-> >>>
-> >>> This...
-> >>>  
-> >>>> - * BD79703 ROHM Digital to Analog converter
-> >>>> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.  
-> >>>
-> >>> ...this...
-> >>>  
-> >>>> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
-> >>>> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");  
-> >>>
-> >>> ...and this have three (!) different texts. Please, unify to have
-> >>> the same or very similar one.  
-> >>
-> >> I suppose I can do this, although my personal opinion is that this is again
-> >> a _very_ silly requirement. I am wondering what artificial problem this
-> >> solves...  
-> > 
-> > It solves these:
-> > - whenever we change one text, we may see that there is another that most
-> > likely needs an update
-> > - grep on the tristate makes it easier to find the driver without parsing
-> > Makefile
-> > - the same information in the `modinfo` makes user easily to see if the
-> > module at the config is the same that is mentioned in the module description.  
-> 
-> Thanks for the explanation. I don't think I agree with the first bullet 
-> though.
-> 
-> For the second one, I think it is valid to some extent. I am not at all 
-> worried that people seeing:
-> 
-> tristate "ROHM Semiconductor BD797xx DAC driver"
+Hi,
 
-FWIW  I really don't like wild cards. They'd be fine if device manufacturers
-didn't love to name new devices in the middle of what felt like a reasonably
-well defined range.
+The coverage analysis showed that the data pipeline around a recording
+- archiving, the build id cache, buildid-list filters and inject - and
+several perf list options had no shell test coverage.  This series adds
+data_pipeline.sh; no production code changes.
 
-Strong preference for a real part number and then weasel words like
-'and similar'.
+  - archiving a recording, buildid-cache --missing and --purge-all
+    (1-3).
+  - buildid-list --with-hits filtering and --kernel-maps listing (4-5).
+  - inject -b with a build id list and the --known-build-ids override
+    (6-7).
+  - the perf list options, including the task-clock software encoding
+    and --details (8).
 
-> 
-> and
-> 
-> Driver for the ROHM BD79703 and similar Digital to Analog converters.
-> 
-> or
-> 
-> Driver for ROHM BD79703 DAC et al.
+The full script passes its 8 checks as non-root.  The isolated coverage
+gain is 172 lines.  The local review findings are fixed in place: the
+empty-map and failed-option cases fail instead of skipping, --details
+no longer keys on an AMD IOMMU-only format attribute and two dead
+checks were dropped.
 
+The tests were developed with an AI coding assistant (OpenCode): it
+drafted the tests, processed the local review findings and ran the
+validation above.  Every commit was reviewed and run here before posting.
+
+  perf tests data: Archive a userspace workload recording
+  perf tests data: Check build-id cache missing entries
+  perf tests data: Purge an isolated build-id cache
+  perf tests data: Verify buildid-list with-hits filtering
+  perf tests data: List kernel map build ids
+  perf tests data: Inject build ids into a recording
+  perf tests data: Override injected build ids from a list
+  perf tests data: Check perf list options
+
+ tools/perf/tests/shell/data_pipeline.sh | 460 ++++++++++++++++++++++++
+ 1 file changed, 460 insertions(+)
+ create mode 100755 tools/perf/tests/shell/data_pipeline.sh
+
+-- 
+2.56.0
+
+  perf tests data: Archive a userspace workload recording
+  perf tests data: Check build-id cache missing entries
+  perf tests data: Purge an isolated build-id cache
+  perf tests data: Verify buildid-list with-hits filtering
+  perf tests data: List kernel map build ids
+  perf tests data: Inject build ids into a recording
+  perf tests data: Override injected build ids from a list
+  perf tests data: Check perf list options
+
+ tools/perf/tests/shell/data_pipeline.sh | 460 ++++++++++++++++++++++++
+ 1 file changed, 460 insertions(+)
+ create mode 100755 tools/perf/tests/shell/data_pipeline.sh
+
+-- 
+2.56.0
 
