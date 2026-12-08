@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796695688;
-	b=lNCyHaMuT6TFRhImwJz/gnPbeNLKZB0Gp6bqa0fVttq3t6gKrU9yvwFOl+UJcg9ZrYpJ
-	 hLeHTOqzvBdHrJfvAeN68awAN/U1czZyxTjfsBLA7QUOJfmzTAnadHlETjOmq/zjhCNQw
-	 hACcaCgblm+z8EpE7C6QRwhTpyz9MWh9HeDikjJdk41TXQ8smwCj8p3dTDxuYrLm3oSCv
-	 HFKK/mBABkXRFSl9owrHPtpN4oZeSLNO4KjqsKDRMTDgFyBDiuyNjThyzC+7g0ZcFe4JO
-	 Xf16g+OTfXT8NRlwihvro0iFURQU3HB1l/RRTkIQNHSqH1T6Kv1jRPXFjHyD1LShImQ==
+	t=1796695694;
+	b=fcEKvLwF/xPwnpAYU85n7gsEB7BSItFj8JF5TIDw4Pw/sGEB2YGsocurdKvFdhVl6j5q
+	 nkJqcJF+snLpL1TyhgXuHq+3UoH5IEc96WadlKqxJJ1wAXeM4IGTsWWIgzMbY2vl2nfN/
+	 ZDngpxLb/TNs2tzZQDO90LN3rEi0B4mU9keeuW8pcujsPZnwhRglsU2bLymFZKYg6LFhi
+	 mXnJIpLqEScrX+28aP3K0gZEvnn+aC1M/CC+Ju9OxcafljGm9/W07Nr+QcINie+gCCZtB
+	 3D0AcTIl3dtPPpZhdm4t+CIo2hPyQLjFMvnFeyebWgZoQQgCEKf+lPQlwhNe9lAa+oA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695688;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=mq+dH4GOogaCsX5y+/fgq6fixDy0AnTPoyCFknu1A0o=;
-	b=EDb/2TFNMG1WVNKQ9XwlBgcMbjJfbtH56cmLXig0GUMM3DaLZWJH8FImks+s/cBf4Tpo
-	 cQ+Wji1kXbwOeqierRucs05OD1EnPFVYu5+PjfXScrrLIdsKGgmn/q21Khpu0TaUY6zOo
-	 CPfJkadFMohPiMvCb9xHqTtn6ml54sMj0Ghb9kKs/iPXpe152WzR/IRrROHVtLGo+mxPx
-	 TBP22AvLKAfsh67Wk5rRCviizBTRmHhgCxekOCbHr5q9qOcH6of0Gm16hoVDRkWep3VBx
-	 nZtPtnmtl1VP4aY8+nDUEqaPtq9ytZ1vnjoWFgSxMKrarNCoGusNXZceEPz40Ax1uZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695694;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uHpcmD/AHbGWrPmaXQJNee17o2+GCLT0OV0lWcGLq5I=;
+	b=2Gl63n6iVjiNl7xdcCy5PCdZB3qe+KWyfAULNCCds7gVK0zcHHyB3r8CAI0lOJsv2Qty
+	 BFZuIOjher5WRLSkCOY1BKUdQlvP6uFRfkTokxvnzJOoztoZzPwMtag7h2KZufAaAZGST
+	 b7Kc7tCyolerf9fPC4jknCcbsAp6clX2jOd7gH+7SSrVUMIRjOHtcXbT84Y0dNlYjcmZ7
+	 FaoK7oT8wM/HefopBA8ZkxIPFgE8GNkQURjJMSB2dUtgHQB/t0njkJIXT2gXkUv2ow7OF
+	 JeSyU6Ps8nbRvXEEv6cYOfhHc4vD7Mm1k1bnVCb5jMBkYRGd7IIAYOMdnN8yYttYj8Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnhi9qre;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0QiCKes;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFBE606A31D;
-	Tue,  8 Dec 2026 02:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A98B3606A33C;
+	Tue,  8 Dec 2026 02:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnhi9qre
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0QiCKes
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796695688;
-	b=jWFuSQu3kB+rtBe/ZH7J9MRXBAtHyc0JiQsgMOHFGSOnkgg0uqJ2xKagTfik5FURqsGK
-	 YYTNW2gRrya1GND2NhJDWIESEH1fcYQusP323J6HuhN1VaoY1ZmF+5AKf91l3ArDoiHZ5
-	 EbK5Svzs6jLOFufzxlRECcySGl7C0Xs5opU6oDyq2wbvqRAq53EFzFowS5GlJELQByAzf
-	 2FP4gWiB0c42Mc31egS5yY10VGOikOqHgyLfdr4+53c/uC9FDTELGyLKkhzGcCU17JAr4
-	 GbVSP4UdCEycEa5Ro7iEmR3ZUG+Gqfouz7B401k4mk0eMyIgh3uKxthFGaw2zmNu+FQ==
+	t=1796695694;
+	b=FiHm1Fc6HIwAQAtAZWjeSVHkXSO1ZBtOa6VJOyIl5+gZpCPiqzZFQQffv8OVeXZpdZyT
+	 WZTB4dDpsPxrCjUd2DYlDUGKwJB3zDWCGY41il9NiTSgvNaHhMDr+ylJNHraCSonjuGPu
+	 8+DiMdzDyULTvYYdqT3u/NXZ9F7xaDYaGkqBqSgqvP0XBZ3TzXlXiYP0POna/svbVj0kU
+	 vOdDapCH+tPzb/dSLhl4MOL5pBd5eHAQhaayc/hpBNXojrvmjIL8v4HpJVC3aW1n0rU5L
+	 gOH3LeSXGbJui4KPiX+RTljeMutw0JKi83IBHk7yCRUVDrizZl5h1INu9C35oWNtFUw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796695688;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=mq+dH4GOogaCsX5y+/fgq6fixDy0AnTPoyCFknu1A0o=;
-	b=A6SwjQfLq3+ZR6NLnSWDMzXfy04ZOspHg+j6pM+TBuXoQt49eDZVkMfP6SYXQ1mTTkqf
-	 q5QwFSVgp+Oy3jNKFnErtoq7MEiXFlm3yBLBHMm4TenQVFHuu0/DCNIS3/fU779mDXtj2
-	 fIawBaAA3TiP6BkKqNnf+V3rgRTFoyk8CR4i2Zl3KXsv6VgGN/bAaNJWK4OoygQtplkIy
-	 3dhxq0q1B+nVcLqmMOpj7t/7PEzfGMyXKByARuxrnanOYY03Xy0iOqCtSRR6o5JZsnxYw
-	 1rFryzEVueTCepQsV9DcxhlEv9hSGWqPbyIrU0dcK5yDb09o820v4pWouDSDKwow30g==
+	c=relaxed/relaxed; t=1796695694;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uHpcmD/AHbGWrPmaXQJNee17o2+GCLT0OV0lWcGLq5I=;
+	b=Yd21esTsmRlFSwOTPIJVbdfZlQCHfMSAzTnSlpWEo/KadNklg4aEuDHDDWTujErFE9l3
+	 ML9mPHzUoKkmRn74tSGHEimZhq9WLejJXnDxryr0zxPw9mVNrkEDwXBhtYODn4QOXebZH
+	 QR8p9/LlL13t65C8mw76ebTJg3rg200WxtcwDy3w0IQi2TZf+gX1qUdX2sl8ioFwMotqY
+	 bjeM6CK01PjPyTgAqTFpSShyd++pRMKkNsZB/m48pFXjP4rph8jhAWiw7fLZB5b1ZQ+Ij
+	 LaOOXAsgBlhQMY2O7mrky9+J9wulR6IL3Xrr3utSge2VD6wB4bddlwC9yKO+ZlMcS6w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8EC231F00936;
-	Tue,  8 Dec 2026 02:08:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 08CD81F00A04;
+	Tue,  8 Dec 2026 02:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796695688;
-	bh=mq+dH4GOogaCsX5y+/fgq6fixDy0AnTPoyCFknu1A0o=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=lnhi9qrePZb6d5sAoofyN6AgwO4R03KMfa6KmM/7J+ymuaDb7YD3GT6ZK43z7GXX+
-	 O4wy2nhioztxwxHjhaJSw+YCtg68wqtdpNp4tU5SUusWJOinMRoUf1FKrhFw8o2eHK
-	 ZMvYOTsx5RaInqL9yjNXyB0fXB/TZoTcEf7Z8KOrqemJCF4/QLKvq4yKxjKYFAZ4Tm
-	 yIW4W3zOyp+TtcC8O8CS3DKg6GggtK3o8ITAu9Mq+Q4jTCNhSlU/IqNX+4DKjIXbf3
-	 U9kJj4rDZ+DExvaQtETDUgI98T9oMr//1JvRYNsIfxDBkFmTR+L5VC9tKlhUNx3Kc9
-	 FsSoMEc4uec4Q==
+	s=k20260515; t=1796695694;
+	bh=uHpcmD/AHbGWrPmaXQJNee17o2+GCLT0OV0lWcGLq5I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=O0QiCKes59S+1u1qz20oIJMKB0LEUGXztR34fYkytTH9sRLIRFb2xXKWRmxdd+lbj
+	 benCMXuKWC/FrZNiA0Q2vV/phEaJRmx3D5W/BqBHqNJJ02RQndpT3lQoJqXyuiNi2W
+	 cxbjybHP/SD+UCrepEIXMBtDe8j9RVQbyLlKahAusRClaVcPZtCCL0Qx/Ci5Gsk4l1
+	 LA4j3gnCm0LPMZ8aHxk2+0HBjXqcfpfp2f2TRVjTbYSt4AA0PMNShiTBHZvPmADrrT
+	 QIRE5CJDW7Jii4GdqgPqadBcTEEPloJssjtHud6lF5rD5LZ9OLQKP//+O8NfSNdyGZ
+	 PH/1oB9HYvxow==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E1B745108D;
-	Tue,  8 Dec 2026 02:08:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3501B510A5;
+	Tue,  8 Dec 2026 02:08:08 +0000 (UTC)
 From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Subject: [PATCH 00/11] iio: frequency: add support for the ADMV1355
- upconverter
-Date: Mon, 07 Dec 2026 20:07:12 -0600
-Message-Id: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+Date: Mon, 07 Dec 2026 20:07:19 -0600
+Subject: [PATCH 07/11] iio: frequency: admv1355: add filter and gain LUT
+ support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAE9mF2sC/yXMQQrCMBBA0auUWRtwUqPBq4iLdDLVEYwyqaEQe
- vfGdvkW/1fIrMIZrl0F5SJZPqkBDx3QM6QHG4nNYI/2jGhPJsR3wd45E1UKqwmBLoTkRu89tOq
- rPMq8HW/33fk3vJim/waWZQWW2ANWcwAAAA==
-X-Change-ID: 20261124-admv1355-driver-aac7c1c5f888
+Message-Id: <20261207-admv1355-driver-v1-7-4d025b50725c@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
  linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-doc@vger.kernel.org
@@ -102,101 +99,1035 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=4264;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=30922;
  i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=MBNowkeBV+857Fy+PgYyQ0bSxdNmOGT3UbrCoECjK5k=;
- b=EXmUs816yj5BZ+/8FOI3wLv3GAlGPaC+75wmTT6Nj8WDTQFv9A0ZxZORAXVNnyYfY+RkXDGyI
- tashjDa+3W1AS3GhAKrCIu/rx5XZDt3tYWgWIyh+VMYXtNXEsDUAjsk
+ bh=Ng5VSKuhUNicu65BteYJGrVZvPCTVmOGBN53J/sdrNI=;
+ b=pD/IVD0KAOEw+7LonsOlHNIfQzHbc//SA9lIEm5nrFuaz+O2IWWbQrbBPNQ5BloEruQPU/57p
+ UjghdDIXDeTAOu4DagUFj5/ydRZlUe+I3sG5PQtpsfwl2mPeYhyWrdz
 X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
  pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
 X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
  with auth_id=561
 X-Original-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 Reply-To: rodrigo.alencar@analog.com
+Content-Transfer-Encoding: 7bit
 
-The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
-with tunable filters and I/Q phase/offset trims, low and high band RF
-chains with filters and attenuators, a temperature sensor, and two
-lookup tables (LUTs) for fast switching of its settings.
+From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-The channels follow the signal chain: the RF output (out_altvoltage0),
-the LO input (in_altvoltage0) with I/Q children for the phase trims and
-nulling offsets, the temperature sensor (in_temp0), and the complex IF
-input (in_altvoltage1) with I/Q children for the IF attenuators. The
-input is selected by the adi,input-mode property, and the IF channels
-are left out with the baseband input. Existing ABI is used where it
-fits: hardwaregain for the attenuators, calibphase and calibbias for
-the LO trims, and filter_type, extended with "narrowband", for the LO
-filters.
+The device has two lookup tables (LUTs) for fast switching of its
+settings, with the entry selected by the ADD_F/ADD_G balls, an SPI
+pointer, or an internal state machine stepped by the ADD_F4/ADD_G5 balls,
+and optionally applied on the LOAD pin edges:
 
-What is left custom, documented in generic terms in
-sysfs-bus-iio-frequency-admv1355:
+- the filter LUT, with two pages of 32 entries, each one covering the
+  LO filters, RF band, mixer band and sideband, LO phase and nulling
+  offsets, IF fine-adjust attenuators, RF filters and GPO_F outputs.
+- the gain LUT, with 67 entries covering the DSA1/DSA2 states and the
+  GPO_G outputs.
 
-- band (low/high), on the RF output and the complex IF input: the
-  chains overlap in frequency, so the selection cannot be derived from
-  a frequency attribute.
-- sideband (lower/upper), on the LO input: it depends on the IF
-  frequency plan, unknown to the driver.
-- calibbias_calibration, on the LO input: runs the automatic LO
-  nulling. The temperature sensor shares its ADC, so the nulling runs
-  again after a temperature read.
-- filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
-  datasheet gives no cutoff frequencies for the RF filters.
-- filter_preset and hardwaregain_preset, for the LUT entries.
+Load the LUTs through the firmware upload interface, named
+<iio device>:filter_lut and <iio device>:hardwaregain_lut. Each blob has
+a header with a magic number, a CRC32 and a format version, followed by
+the LUT configuration: the pointer source, the state machine parameters,
+the LOAD pin usage and the GPO output enables. The header is followed by
+all the LUT entries, both filter LUT pages included, so the blobs have a
+fixed size.
 
-The LUT contents and configuration are loaded through the firmware
-upload framework, as iio:deviceX:filter_lut and
-iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
-filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
-enables the LUT, and writing -1 disables it. While a LUT is enabled,
-the settings it controls read back the applied values, and writing them
-returns -EBUSY, except for the RF filters, whose bypass overrides the
-LUT until the next filter preset.
+Uploading only loads a LUT, and is rejected while the LUT is enabled.
+Each LUT entry is a preset, selected and enabled through the filter_preset
+device attribute, as the filter LUT controls settings of all the
+channels, and the hardwaregain_preset attribute of the RF output:
 
-The LO input clock is optional, as the LO source is not always a clock
-provider. Without it, userspace writes the LO frequency, used to set the
-LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
-long clock rate, so the LO frequency has to be written there.
+- writing a preset selects the entry through the SPI pointer, and the
+  filter LUT page for the filter presets 32 to 63, then enables the LUT.
+  With another pointer source, the entry selected by the pointer is
+  applied instead.
+- writing a negative value disables the LUT.
+- reading returns the entry being applied, from the LUT pointer
+  readback, whatever the pointer source, or -1 while the LUT is
+  disabled.
 
-Documentation/iio/admv1355.rst describes all the attributes and the LUT
-blob format. Feedback on the ABI is welcome, as I am not entirely happy
-with it!
-
-This patch series was created with AI assistance, using Claude Code with
-the Claude Opus 5.5 model.
+While a LUT is enabled, the channel attributes of the settings it
+controls return the values applied by the LUT, read back from the
+device, and writing them, or running the automatic LO nulling for the
+filter LUT, returns -EBUSY.
 
 Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 ---
-Rodrigo Alencar (11):
-      dt-bindings: iio: frequency: add adi,admv1355
-      iio: frequency: admv1355: add driver
-      iio: frequency: admv1355: add temperature sensor support
-      iio: frequency: admv1355: support low baseband common-mode voltages
-      iio: frequency: admv1355: add suspend and resume support
-      iio: frequency: admv1355: add automatic LO nulling
-      iio: frequency: admv1355: add filter and gain LUT support
-      iio: frequency: admv1355: add wideband LO filter settings
-      iio: frequency: admv1355: add RF filter control
-      iio: ABI: add docs for admv1355 sysfs entries
-      docs: iio: add documentation for the admv1355 driver
+ drivers/iio/frequency/Kconfig    |   3 +
+ drivers/iio/frequency/admv1355.c | 784 ++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 786 insertions(+), 1 deletion(-)
 
- Documentation/ABI/testing/sysfs-bus-iio            |   32 +-
- .../ABI/testing/sysfs-bus-iio-frequency-admv1355   |  102 +
- .../bindings/iio/frequency/adi,admv1355.yaml       |  160 ++
- Documentation/iio/admv1355.rst                     |  547 ++++
- Documentation/iio/index.rst                        |    1 +
- MAINTAINERS                                        |   10 +
- drivers/iio/frequency/Kconfig                      |   18 +
- drivers/iio/frequency/Makefile                     |    1 +
- drivers/iio/frequency/admv1355.c                   | 2791 ++++++++++++++++++++
- 9 files changed, 3659 insertions(+), 3 deletions(-)
----
-base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
-change-id: 20261124-admv1355-driver-aac7c1c5f888
+diff --git a/drivers/iio/frequency/Kconfig b/drivers/iio/frequency/Kconfig
+index 6f9b79885827..fdbc5bc228d8 100644
+--- a/drivers/iio/frequency/Kconfig
++++ b/drivers/iio/frequency/Kconfig
+@@ -144,6 +144,9 @@ config ADMV1014
+ config ADMV1355
+ 	tristate "Analog Devices ADMV1355 Microwave Upconverter"
+ 	depends on SPI && COMMON_CLK
++	select CRC32
++	select FW_LOADER
++	select FW_UPLOAD
+ 	select REGMAP
+ 	help
+ 	  Say yes here to build support for Analog Devices ADMV1355
+diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
+index 89e8e456e097..ff9f805a6a68 100644
+--- a/drivers/iio/frequency/admv1355.c
++++ b/drivers/iio/frequency/admv1355.c
+@@ -12,11 +12,13 @@
+ #include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/container_of.h>
++#include <linux/crc32.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/device-id/of.h>
+ #include <linux/device-id/spi.h>
+ #include <linux/err.h>
++#include <linux/firmware.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/kstrtox.h>
+ #include <linux/limits.h>
+@@ -29,6 +31,8 @@
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/spi/spi.h>
++#include <linux/stddef.h>
++#include <linux/string.h>
+ #include <linux/sysfs.h>
+ #include <linux/types.h>
+ #include <linux/unaligned.h>
+@@ -45,12 +49,29 @@
+ #define ADMV1355_REG_NVM_READ_DATA	0x07C
+ #define ADMV1355_REG_NVM_REFRESH	0x07E
+ #define ADMV1355_REG_POWER_DOWN		0x13E
++#define ADMV1355_REG_FILTER_SM_STEP	0x200
+ #define ADMV1355_REG_FILTER_LUT_EN	0x202
++#define ADMV1355_REG_FILTER_LUT_MODE	0x203
++#define ADMV1355_REG_FILTER_SM_RESET	0x204
++#define ADMV1355_REG_FILTER_SM_STOP	0x206
++#define ADMV1355_REG_FILTER_LUT_SELECT	0x207
+ #define ADMV1355_REG_FILTER_LOAD_EN	0x208
++#define ADMV1355_REG_FILTER_SPI_POINTER	0x209
++#define ADMV1355_REG_FILTER_SM_START	0x20A
+ #define ADMV1355_REG_FILTER_READBACK	0x220
++#define ADMV1355_REG_FILTER_LUT_POINTER	0x240
++#define ADMV1355_REG_GAIN_LOAD_EN	0x281
++#define ADMV1355_REG_GAIN_SPI_POINTER	0x282
++#define ADMV1355_REG_GAIN_SM_STEP	0x283
++#define ADMV1355_REG_GAIN_SM_OFFSET	0x284
++#define ADMV1355_REG_GAIN_LUT_EN	0x285
++#define ADMV1355_REG_GAIN_LUT_MODE	0x286
++#define ADMV1355_REG_GAIN_SM_RESET	0x287
++#define ADMV1355_REG_GAIN_SM_STOP	0x289
+ #define ADMV1355_REG_GAIN_LUT_BYPASS	0x28A
+ #define ADMV1355_REG_DSA_BYPASS		0x28B
+ #define ADMV1355_REG_GAIN_READBACK	0x293
++#define ADMV1355_REG_GAIN_LUT_POINTER	0x298
+ #define ADMV1355_REG_RF_LPF_BYPASS	0x2A0
+ #define ADMV1355_REG_RF_HPF_BYPASS	0x2A1
+ #define ADMV1355_REG_ADC_MUX		0x2A7
+@@ -64,6 +85,8 @@
+ #define ADMV1355_REG_MIXER_GATE		0x700
+ #define ADMV1355_REG_BB_SW_NMOS		0x702
+ #define ADMV1355_REG_BB_SW_PMOS		0x703
++#define ADMV1355_REG_GPO_OE_L		0x780
++#define ADMV1355_REG_GPO_OE_H		0x781
+ #define ADMV1355_REG_LO_X4_FILTER	0x800
+ #define ADMV1355_REG_LO_X3_FILTER	0x801
+ #define ADMV1355_REG_LO_X1_FILTER	0x802
+@@ -74,6 +97,8 @@
+ #define ADMV1355_REG_LON_OFFSET_Q	0x809
+ #define ADMV1355_REG_IF_DSA		0x80A
+ #define ADMV1355_REG_LO_DOUBLER_BAND	0x80C
++#define ADMV1355_REG_FILTER_LUT		0x900
++#define ADMV1355_REG_GAIN_LUT		0xE00
+ 
+ /* ADMV1355_REG_SPI_CONFIG: each field is mirrored in the upper nibble */
+ #define ADMV1355_SOFT_RESET_MSK		(BIT(7) | BIT(0))
+@@ -91,6 +116,26 @@
+ #define ADMV1355_RF_HS_PD_MSK		BIT(1)
+ #define ADMV1355_CHIP_PD_MSK		BIT(0)
+ 
++/* ADMV1355_REG_FILTER_LUT_SELECT */
++#define ADMV1355_FILTER_LUT_PAGE_MSK	BIT(0)
++
++/* ADMV1355_REG_FILTER_LUT_POINTER */
++#define ADMV1355_FILTER_LUT_POINTER_MSK	GENMASK(4, 0)
++
++/* ADMV1355_REG_FILTER_SM_START */
++#define ADMV1355_FILTER_SM_WRAP_MSK	BIT(5)
++#define ADMV1355_FILTER_SM_START_MSK	GENMASK(4, 0)
++
++/* ADMV1355_REG_GPO_OE_L / ADMV1355_REG_GPO_OE_H */
++#define ADMV1355_GPO_G_OE_L_MSK		GENMASK(7, 6)
++#define ADMV1355_GPO_F_OE_MSK		GENMASK(5, 0)
++#define ADMV1355_GPO_G_OE_H_MSK		GENMASK(2, 0)
++#define ADMV1355_GPO_G_OE_MSK		GENMASK(4, 0)
++#define ADMV1355_GPO_G_OE_L_BITS	2
++
++/* ADMV1355_REG_GAIN_SPI_POINTER / ADMV1355_REG_GAIN_LUT_POINTER */
++#define ADMV1355_GAIN_LUT_POINTER_MSK	GENMASK(6, 0)
++
+ /* ADMV1355_REG_GAIN_LUT_BYPASS */
+ #define ADMV1355_GAIN_LUT_BYPASS_EN_MSK	BIT(0)
+ 
+@@ -180,6 +225,24 @@
+ #define ADMV1355_TEMP_SCALE_NUM		5000
+ #define ADMV1355_TEMP_SCALE_DEN		6
+ 
++/* Filter LUT: two pages of 32 entries, each mirroring 0x800 to 0x80C */
++#define ADMV1355_FILTER_LUT_ENTRIES	64
++#define ADMV1355_FILTER_LUT_PAGE_SIZE	32
++#define ADMV1355_FILTER_LUT_ENTRY_SIZE	13
++#define ADMV1355_FILTER_LUT_UNUSED	7
++#define ADMV1355_FILTER_SM_MAX		31
++
++/* Gain LUT: 67 entries with the DSA states and the GPO_G outputs */
++#define ADMV1355_GAIN_LUT_ENTRIES	67
++#define ADMV1355_GAIN_LUT_ENTRY_SIZE	2
++#define ADMV1355_GAIN_SM_STOP_MAX	0x7F
++
++#define ADMV1355_LUT_MODE_MAX		2
++
++#define ADMV1355_FILTER_LUT_FW_MAGIC	0xAD1355F0
++#define ADMV1355_GAIN_LUT_FW_MAGIC	0xAD135560
++#define ADMV1355_LUT_FW_V1		0x0001
++
+ /* Baseband input common-mode voltage */
+ #define ADMV1355_BB_VICM_MAX_UV		1550000
+ #define ADMV1355_BB_VICM_MANUAL_MAX_UV	500000
+@@ -283,6 +346,84 @@ static const struct admv1355_lo_filter_table admv1355_lo_filter_table_narrow = {
+ 	.band_high_mhz = 18000,
+ };
+ 
++/**
++ * struct admv1355_filter_lut_fw - Filter LUT firmware format
++ * @magic:	ADMV1355_FILTER_LUT_FW_MAGIC
++ * @crc:	CRC32 of the data following this field
++ * @version:	Firmware format version
++ * @mode:	LUT pointer source: 0 for the ADD_F balls, 1 for the SPI pointer,
++ *		2 for the filter state machine
++ * @load_en:	Apply the LUT outputs on the LOAD pin rising edges
++ * @sm_step:	State machine step, in two's complement, must not be zero
++ * @sm_start:	State machine start value, from 0 to 31
++ * @sm_stop:	State machine stop value, from 0 to 31
++ * @sm_wrap:	State machine wrap setting
++ * @gpo_oe:	Output enables of GPO_F0 to GPO_F5, bits 0 to 5
++ * @reserved:	Must be zero
++ * @entries:	LUT entries, the 32 entries of page 0 followed by the 32 entries
++ *		of page 1, each one an image of Register 0x800 to Register 0x80C,
++ *		where byte 7 is unused
++ */
++struct admv1355_filter_lut_fw {
++	__be32 magic;
++	__be32 crc;
++	__be16 version;
++	u8 mode;
++	u8 load_en;
++	u8 sm_step;
++	u8 sm_start;
++	u8 sm_stop;
++	u8 sm_wrap;
++	u8 gpo_oe;
++	u8 reserved[3];
++	u8 entries[ADMV1355_FILTER_LUT_ENTRIES][ADMV1355_FILTER_LUT_ENTRY_SIZE];
++} __packed;
++
++/**
++ * struct admv1355_gain_lut_fw - Gain LUT firmware format
++ * @magic:	ADMV1355_GAIN_LUT_FW_MAGIC
++ * @crc:	CRC32 of the data following this field
++ * @version:	Firmware format version
++ * @mode:	LUT pointer source: 0 for the ADD_G balls, 1 for the SPI pointer,
++ *		2 for the gain state machine
++ * @load_en:	Apply the LUT outputs on the LOAD pin rising edges
++ * @sm_step:	State machine step, in two's complement, must not be zero
++ * @sm_offset:	State machine offset, in two's complement
++ * @sm_stop:	State machine stop value, from 0 to 127
++ * @gpo_oe:	Output enables of GPO_G0 to GPO_G4, bits 0 to 4
++ * @reserved:	Must be zero
++ * @entries:	LUT entries: DSA2 (bits 7:4) and DSA1 (bits 3:0) states,
++ *		followed by the GPO_G0 to GPO_G4 output states
++ */
++struct admv1355_gain_lut_fw {
++	__be32 magic;
++	__be32 crc;
++	__be16 version;
++	u8 mode;
++	u8 load_en;
++	u8 sm_step;
++	u8 sm_offset;
++	u8 sm_stop;
++	u8 gpo_oe;
++	u8 reserved[4];
++	u8 entries[ADMV1355_GAIN_LUT_ENTRIES][ADMV1355_GAIN_LUT_ENTRY_SIZE];
++} __packed;
++
++/* LUT configuration, applied when the LUT gets enabled */
++struct admv1355_lut_cfg {
++	u8 mode;
++	u8 load_en;
++	u8 sm_step;
++	union {
++		/* Filter state machine start and wrap, as in Register 0x20A */
++		u8 sm_start_wrap;
++		/* Gain state machine offset */
++		u8 sm_offset;
++	};
++	u8 sm_stop;
++	u8 gpo_oe;
++};
++
+ struct admv1355_mixer_gate {
+ 	u8 gate;
+ 	u8 nmos;
+@@ -328,11 +469,22 @@ struct admv1355_state {
+ 	struct mutex lock;
+ 	/* Mixer input (enum admv1355_input_mode), set by the devicetree */
+ 	u8 input_mode;
++	/* LUT configurations, applied when the LUT gets enabled */
++	struct admv1355_lut_cfg filter_lut_cfg;
++	struct admv1355_lut_cfg gain_lut_cfg;
+ 	/* Chip address set by the CHIP_ADD0 and CHIP_ADD1 balls */
+ 	u8 chip_addr;
+ 	bool half_duplex;
+ 	/* The LO input frequency follows the rate of the LO input clock */
+ 	bool lo_clk;
++	/* LUT state, when enabled the LUT outputs override direct settings */
++	bool filter_lut_en;
++	bool gain_lut_en;
++	/* The LUT contents and configuration are loaded */
++	bool filter_lut_loaded;
++	bool gain_lut_loaded;
++	bool filter_fwu_cancel;
++	bool gain_fwu_cancel;
+ 	u8 buf[3] __aligned(IIO_DMA_MINALIGN);
+ };
+ 
+@@ -447,6 +599,92 @@ static int admv1355_set_lo_filters(struct admv1355_state *st, u64 rate)
+ 				  rate_mhz >= table->band_high_mhz);
+ }
+ 
++static const struct reg_sequence admv1355_filter_lut_off_seq[] = {
++	{ ADMV1355_REG_FILTER_LUT_EN, 0x00 },
++	{ ADMV1355_REG_FILTER_LOAD_EN, 0x00 },
++};
++
++/*
++ * Take the RF LPF and HPF settings from the bypass registers (direct), or
++ * from the filter LUT, keeping the direct settings in place.
++ */
++static int admv1355_rf_filters_direct(struct admv1355_state *st, bool direct)
++{
++	int ret;
++
++	ret = regmap_assign_bits(st->regmap, ADMV1355_REG_RF_LPF_BYPASS,
++				 ADMV1355_LPF_SELECT_MSK, direct);
++	if (ret)
++		return ret;
++
++	return regmap_assign_bits(st->regmap, ADMV1355_REG_RF_HPF_BYPASS,
++				  ADMV1355_HPF_SELECT_MSK, direct);
++}
++
++static int admv1355_filter_lut_on(struct admv1355_state *st)
++{
++	const struct admv1355_lut_cfg *cfg = &st->filter_lut_cfg;
++	const struct reg_sequence seq[] = {
++		{ ADMV1355_REG_FILTER_SM_STEP, cfg->sm_step },
++		{ ADMV1355_REG_FILTER_SM_START, cfg->sm_start_wrap },
++		{ ADMV1355_REG_FILTER_SM_STOP, cfg->sm_stop },
++		{ ADMV1355_REG_FILTER_LUT_MODE, cfg->mode },
++		/* Restart the state machine from zero */
++		{ ADMV1355_REG_FILTER_SM_RESET, 0x00 },
++		{ ADMV1355_REG_FILTER_SM_RESET, 0x01 },
++		{ ADMV1355_REG_FILTER_LOAD_EN, cfg->load_en },
++		{ ADMV1355_REG_FILTER_LUT_EN, 0x01 },
++	};
++	int ret;
++
++	ret = regmap_update_bits(st->regmap, ADMV1355_REG_GPO_OE_L,
++				 ADMV1355_GPO_F_OE_MSK, cfg->gpo_oe);
++	if (ret)
++		return ret;
++
++	ret = admv1355_rf_filters_direct(st, false);
++	if (ret)
++		return ret;
++
++	ret = regmap_multi_reg_write(st->regmap, seq, ARRAY_SIZE(seq));
++	if (ret)
++		return ret;
++
++	st->filter_lut_en = true;
++
++	return 0;
++}
++
++/*
++ * Disable the filter LUT, so that the settings it controls follow their
++ * direct settings again.
++ */
++static int admv1355_filter_lut_off(struct admv1355_state *st)
++{
++	int ret;
++
++	if (!st->filter_lut_en)
++		return 0;
++
++	ret = regmap_multi_reg_write(st->regmap, admv1355_filter_lut_off_seq,
++				     ARRAY_SIZE(admv1355_filter_lut_off_seq));
++	if (ret)
++		return ret;
++
++	ret = admv1355_rf_filters_direct(st, true);
++	if (ret)
++		return ret;
++
++	ret = regmap_clear_bits(st->regmap, ADMV1355_REG_GPO_OE_L,
++				ADMV1355_GPO_F_OE_MSK);
++	if (ret)
++		return ret;
++
++	st->filter_lut_en = false;
++
++	return 0;
++}
++
+ /*
+  * The settings of Register 0x800 to Register 0x80C are read back from the
+  * values applied by the device.
+@@ -487,6 +725,9 @@ static int admv1355_set_rf_band(struct iio_dev *indio_dev,
+ 
+ 	guard(mutex)(&st->lock);
+ 
++	if (st->filter_lut_en)
++		return -EBUSY;
++
+ 	/* The mixer band must follow the selected RF signal chain */
+ 	ret = regmap_assign_bits(st->regmap, ADMV1355_REG_RF_BAND_PHASE_Q,
+ 				 ADMV1355_RF_BAND_SELECT_MSK, band);
+@@ -573,6 +814,9 @@ static int admv1355_set_sideband(struct iio_dev *indio_dev,
+ 
+ 	guard(mutex)(&st->lock);
+ 
++	if (st->filter_lut_en)
++		return -EBUSY;
++
+ 	return regmap_assign_bits(st->regmap, ADMV1355_REG_LO_BAND_PHASE_I,
+ 				  ADMV1355_LO_SIDEBAND_MSK, sideband);
+ }
+@@ -643,6 +887,9 @@ static ssize_t admv1355_write_calibphase(struct iio_dev *indio_dev,
+ 
+ 	guard(mutex)(&st->lock);
+ 
++	if (st->filter_lut_en)
++		return -EBUSY;
++
+ 	ret = regmap_update_bits(st->regmap, reg, mask, field_prep(mask, val));
+ 	if (ret)
+ 		return ret;
+@@ -723,6 +970,10 @@ static int admv1355_run_lo_nulling(struct admv1355_state *st)
+ 	if (ret)
+ 		return ret;
+ 
++	/* The filter LUT controls the RF band and the LO nulling offsets */
++	if (st->filter_lut_en)
++		return -EBUSY;
++
+ 	ret = regmap_read(st->regmap, ADMV1355_REG_RF_BAND_PHASE_Q, &val);
+ 	if (ret)
+ 		return ret;
+@@ -765,7 +1016,8 @@ static int admv1355_lon_restore(struct admv1355_state *st)
+ 
+ 	val &= ADMV1355_LON_EN_MSK | ADMV1355_LON_Q_SELECT_MSK |
+ 	       ADMV1355_LON_I_SELECT_MSK;
+-	if (val != ADMV1355_LON_EN_MSK)
++	/* Not in use, or the filter LUT controls the LO nulling offsets */
++	if (val != ADMV1355_LON_EN_MSK || st->filter_lut_en)
+ 		return 0;
+ 
+ 	if (admv1355_lon_check(st))
+@@ -799,9 +1051,277 @@ static ssize_t admv1355_write_lon_calibration(struct iio_dev *indio_dev,
+ 	return len;
+ }
+ 
++static const struct reg_sequence admv1355_gain_lut_off_seq[] = {
++	{ ADMV1355_REG_GAIN_LUT_BYPASS, ADMV1355_GAIN_LUT_BYPASS_EN_MSK },
++	{ ADMV1355_REG_GAIN_LOAD_EN, 0x00 },
++};
++
++static int admv1355_gain_lut_gpo_oe(struct admv1355_state *st, u8 oe)
++{
++	int ret;
++
++	ret = regmap_update_bits(st->regmap, ADMV1355_REG_GPO_OE_L,
++				 ADMV1355_GPO_G_OE_L_MSK,
++				 FIELD_PREP(ADMV1355_GPO_G_OE_L_MSK, oe));
++	if (ret)
++		return ret;
++
++	return regmap_update_bits(st->regmap, ADMV1355_REG_GPO_OE_H,
++				  ADMV1355_GPO_G_OE_H_MSK,
++				  oe >> ADMV1355_GPO_G_OE_L_BITS);
++}
++
++static int admv1355_gain_lut_on(struct admv1355_state *st)
++{
++	const struct admv1355_lut_cfg *cfg = &st->gain_lut_cfg;
++	const struct reg_sequence seq[] = {
++		{ ADMV1355_REG_GAIN_SM_STEP, cfg->sm_step },
++		{ ADMV1355_REG_GAIN_SM_OFFSET, cfg->sm_offset },
++		{ ADMV1355_REG_GAIN_SM_STOP, cfg->sm_stop },
++		{ ADMV1355_REG_GAIN_LUT_MODE, cfg->mode },
++		/* Restart the state machine from zero */
++		{ ADMV1355_REG_GAIN_SM_RESET, 0x00 },
++		{ ADMV1355_REG_GAIN_SM_RESET, 0x01 },
++		{ ADMV1355_REG_GAIN_LOAD_EN, cfg->load_en },
++		{ ADMV1355_REG_GAIN_LUT_EN, 0x01 },
++		{ ADMV1355_REG_GAIN_LUT_BYPASS, 0x00 },
++	};
++	int ret;
++
++	ret = admv1355_gain_lut_gpo_oe(st, cfg->gpo_oe);
++	if (ret)
++		return ret;
++
++	ret = regmap_multi_reg_write(st->regmap, seq, ARRAY_SIZE(seq));
++	if (ret)
++		return ret;
++
++	st->gain_lut_en = true;
++
++	return 0;
++}
++
++/* Disable the gain LUT, so that the RF gain follows its direct setting again */
++static int admv1355_gain_lut_off(struct admv1355_state *st)
++{
++	int ret;
++
++	if (!st->gain_lut_en)
++		return 0;
++
++	ret = regmap_multi_reg_write(st->regmap, admv1355_gain_lut_off_seq,
++				     ARRAY_SIZE(admv1355_gain_lut_off_seq));
++	if (ret)
++		return ret;
++
++	ret = admv1355_gain_lut_gpo_oe(st, 0);
++	if (ret)
++		return ret;
++
++	st->gain_lut_en = false;
++
++	return 0;
++}
++
++/*
++ * The LUT presets are the LUT entries: writing a preset selects the entry
++ * through the SPI pointer and enables the LUT, writing a negative value
++ * disables it. Reading returns the entry applied, whatever the pointer source,
++ * or -1 while disabled.
++ */
++static int admv1355_parse_preset(const char *buf, int max, int *preset)
++{
++	int ret;
++
++	ret = kstrtoint(buf, 10, preset);
++	if (ret)
++		return ret;
++
++	if (*preset > max)
++		return -EINVAL;
++
++	return 0;
++}
++
++static ssize_t admv1355_read_preset_avail(struct iio_dev *indio_dev,
++					  uintptr_t private,
++					  const struct iio_chan_spec *chan, char *buf)
++{
++	return sysfs_emit(buf, "[-1 1 %lu]\n", private);
++}
++
++static ssize_t admv1355_read_filter_preset(struct iio_dev *indio_dev,
++					   uintptr_t private,
++					   const struct iio_chan_spec *chan,
++					   char *buf)
++{
++	struct admv1355_state *st = iio_priv(indio_dev);
++	unsigned int page, ptr;
++	int ret;
++
++	guard(mutex)(&st->lock);
++
++	if (!st->filter_lut_en)
++		return sysfs_emit(buf, "-1\n");
++
++	ret = regmap_read(st->regmap, ADMV1355_REG_FILTER_LUT_SELECT, &page);
++	if (ret)
++		return ret;
++
++	/* The LUT pointer only selects an entry within the page */
++	ret = regmap_read(st->regmap, ADMV1355_REG_FILTER_LUT_POINTER, &ptr);
++	if (ret)
++		return ret;
++
++	return sysfs_emit(buf, "%lu\n",
++			  FIELD_GET(ADMV1355_FILTER_LUT_PAGE_MSK, page) *
++			  ADMV1355_FILTER_LUT_PAGE_SIZE +
++			  FIELD_GET(ADMV1355_FILTER_LUT_POINTER_MSK, ptr));
++}
++
++static int admv1355_set_filter_preset(struct admv1355_state *st,
++				      unsigned int preset)
++{
++	const struct reg_sequence seq[] = {
++		{ ADMV1355_REG_FILTER_LUT_SELECT,
++		  preset / ADMV1355_FILTER_LUT_PAGE_SIZE },
++		{ ADMV1355_REG_FILTER_SPI_POINTER,
++		  preset % ADMV1355_FILTER_LUT_PAGE_SIZE },
++	};
++	int ret;
++
++	if (!st->filter_lut_loaded)
++		return -ENODATA;
++
++	/* While the LUT is enabled, the entry switch is immediate */
++	ret = regmap_multi_reg_write(st->regmap, seq, ARRAY_SIZE(seq));
++	if (ret)
++		return ret;
++
++	if (st->filter_lut_en)
++		return 0;
++
++	return admv1355_filter_lut_on(st);
++}
++
++static ssize_t admv1355_write_filter_preset(struct iio_dev *indio_dev,
++					    uintptr_t private,
++					    const struct iio_chan_spec *chan,
++					    const char *buf, size_t len)
++{
++	struct admv1355_state *st = iio_priv(indio_dev);
++	int preset, ret;
++
++	ret = admv1355_parse_preset(buf, ADMV1355_FILTER_LUT_ENTRIES - 1,
++				    &preset);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&st->lock);
++
++	if (preset < 0)
++		ret = admv1355_filter_lut_off(st);
++	else
++		ret = admv1355_set_filter_preset(st, preset);
++	if (ret)
++		return ret;
++
++	return len;
++}
++
++static ssize_t admv1355_read_gain_preset(struct iio_dev *indio_dev,
++					 uintptr_t private,
++					 const struct iio_chan_spec *chan,
++					 char *buf)
++{
++	struct admv1355_state *st = iio_priv(indio_dev);
++	unsigned int ptr;
++	int ret;
++
++	guard(mutex)(&st->lock);
++
++	if (!st->gain_lut_en)
++		return sysfs_emit(buf, "-1\n");
++
++	ret = regmap_read(st->regmap, ADMV1355_REG_GAIN_LUT_POINTER, &ptr);
++	if (ret)
++		return ret;
++
++	return sysfs_emit(buf, "%lu\n",
++			  FIELD_GET(ADMV1355_GAIN_LUT_POINTER_MSK, ptr));
++}
++
++static int admv1355_set_gain_preset(struct admv1355_state *st,
++				    unsigned int preset)
++{
++	int ret;
++
++	if (!st->gain_lut_loaded)
++		return -ENODATA;
++
++	/* While the LUT is enabled, the entry switch is immediate */
++	ret = regmap_write(st->regmap, ADMV1355_REG_GAIN_SPI_POINTER, preset);
++	if (ret)
++		return ret;
++
++	if (st->gain_lut_en)
++		return 0;
++
++	return admv1355_gain_lut_on(st);
++}
++
++static ssize_t admv1355_write_gain_preset(struct iio_dev *indio_dev,
++					  uintptr_t private,
++					  const struct iio_chan_spec *chan,
++					  const char *buf, size_t len)
++{
++	struct admv1355_state *st = iio_priv(indio_dev);
++	int preset, ret;
++
++	ret = admv1355_parse_preset(buf, ADMV1355_GAIN_LUT_ENTRIES - 1, &preset);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&st->lock);
++
++	if (preset < 0)
++		ret = admv1355_gain_lut_off(st);
++	else
++		ret = admv1355_set_gain_preset(st, preset);
++	if (ret)
++		return ret;
++
++	return len;
++}
++
+ static const struct iio_chan_spec_ext_info admv1355_rf_ext_info[] = {
+ 	IIO_ENUM("band", IIO_SEPARATE, &admv1355_rf_band_enum),
+ 	IIO_ENUM_AVAILABLE("band", IIO_SEPARATE, &admv1355_rf_band_enum),
++	{
++		.name = "hardwaregain_preset",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_gain_preset,
++		.write = admv1355_write_gain_preset,
++	},
++	{
++		.name = "hardwaregain_preset_available",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_preset_avail,
++		.private = ADMV1355_GAIN_LUT_ENTRIES - 1,
++	},
++	/* The filter LUT controls settings of all the channels */
++	{
++		.name = "filter_preset",
++		.shared = IIO_SHARED_BY_ALL,
++		.read = admv1355_read_filter_preset,
++		.write = admv1355_write_filter_preset,
++	},
++	{
++		.name = "filter_preset_available",
++		.shared = IIO_SHARED_BY_ALL,
++		.read = admv1355_read_preset_avail,
++		.private = ADMV1355_FILTER_LUT_ENTRIES - 1,
++	},
+ 	{ }
+ };
+ 
+@@ -973,6 +1493,9 @@ static int admv1355_write_rf_gain(struct admv1355_state *st, int val,
+ 
+ 	guard(mutex)(&st->lock);
+ 
++	if (st->gain_lut_en)
++		return -EBUSY;
++
+ 	return regmap_update_bits(st->regmap, ADMV1355_REG_DSA_BYPASS,
+ 				  ADMV1355_DSA1_MSK | ADMV1355_DSA2_MSK,
+ 				  FIELD_PREP(ADMV1355_DSA1_MSK, dsa1) |
+@@ -1023,6 +1546,9 @@ static int admv1355_write_if_gain(struct admv1355_state *st,
+ 
+ 	guard(mutex)(&st->lock);
+ 
++	if (st->filter_lut_en)
++		return -EBUSY;
++
+ 	return regmap_update_bits(st->regmap, reg, mask, field_prep(mask, code));
+ }
+ 
+@@ -1155,6 +1681,9 @@ static int admv1355_write_calibbias(struct admv1355_state *st,
+ 
+ 	guard(mutex)(&st->lock);
+ 
++	if (st->filter_lut_en)
++		return -EBUSY;
++
+ 	ret = regmap_write(st->regmap, reg, (u8)val);
+ 	if (ret)
+ 		return ret;
+@@ -1310,6 +1839,255 @@ static int admv1355_lo_clk_notifier(struct notifier_block *nb,
+ 	}
+ }
+ 
++/* CRC32 covers the firmware data following the crc field */
++static bool admv1355_lut_fw_crc_ok(const u8 *data, u32 size, size_t crc_end,
++				   const __be32 *crc)
++{
++	return crc32(0, data + crc_end, size - crc_end) ==
++	       get_unaligned_be32(crc);
++}
++
++static enum fw_upload_err admv1355_filter_fwu_prepare(struct fw_upload *fwl,
++						      const u8 *data, u32 size)
++{
++	const struct admv1355_filter_lut_fw *fw = (const void *)data;
++	struct admv1355_state *st = fwl->dd_handle;
++
++	scoped_guard(mutex, &st->lock) {
++		if (st->filter_lut_en)
++			return FW_UPLOAD_ERR_BUSY;
++
++		st->filter_fwu_cancel = false;
++	}
++
++	if (size != sizeof(*fw))
++		return FW_UPLOAD_ERR_INVALID_SIZE;
++
++	if (get_unaligned_be32(&fw->magic) != ADMV1355_FILTER_LUT_FW_MAGIC ||
++	    !admv1355_lut_fw_crc_ok(data, size,
++				    offsetofend(typeof(*fw), crc), &fw->crc) ||
++	    get_unaligned_be16(&fw->version) != ADMV1355_LUT_FW_V1)
++		return FW_UPLOAD_ERR_FW_INVALID;
++
++	if (fw->mode > ADMV1355_LUT_MODE_MAX || fw->load_en > 1 ||
++	    !fw->sm_step || fw->sm_start > ADMV1355_FILTER_SM_MAX ||
++	    fw->sm_stop > ADMV1355_FILTER_SM_MAX || fw->sm_wrap > 1 ||
++	    fw->gpo_oe & ~ADMV1355_GPO_F_OE_MSK ||
++	    memchr_inv(fw->reserved, 0, sizeof(fw->reserved)))
++		return FW_UPLOAD_ERR_FW_INVALID;
++
++	return FW_UPLOAD_ERR_NONE;
++}
++
++static enum fw_upload_err admv1355_filter_fwu_write(struct fw_upload *fwl,
++						    const u8 *data, u32 offset,
++						    u32 size, u32 *written)
++{
++	const struct admv1355_filter_lut_fw *fw = (const void *)data;
++	struct admv1355_state *st = fwl->dd_handle;
++	unsigned int i, j;
++	int ret;
++
++	if (offset)
++		return FW_UPLOAD_ERR_INVALID_SIZE;
++
++	guard(mutex)(&st->lock);
++
++	if (st->filter_fwu_cancel)
++		return FW_UPLOAD_ERR_CANCELED;
++
++	/* The LUT contents are only replaced while the LUT is disabled */
++	if (st->filter_lut_en)
++		return FW_UPLOAD_ERR_BUSY;
++
++	st->filter_lut_loaded = false;
++
++	for (i = 0; i < ADMV1355_FILTER_LUT_ENTRIES; i++) {
++		for (j = 0; j < ADMV1355_FILTER_LUT_ENTRY_SIZE; j++) {
++			if (j == ADMV1355_FILTER_LUT_UNUSED)
++				continue;
++
++			ret = regmap_write(st->regmap,
++					   ADMV1355_REG_FILTER_LUT +
++					   i * ADMV1355_FILTER_LUT_ENTRY_SIZE + j,
++					   fw->entries[i][j]);
++			if (ret)
++				return FW_UPLOAD_ERR_RW_ERROR;
++		}
++	}
++
++	st->filter_lut_cfg = (struct admv1355_lut_cfg) {
++		.mode = fw->mode,
++		.load_en = fw->load_en,
++		.sm_step = fw->sm_step,
++		.sm_start_wrap = FIELD_PREP(ADMV1355_FILTER_SM_WRAP_MSK, fw->sm_wrap) |
++				 FIELD_PREP(ADMV1355_FILTER_SM_START_MSK, fw->sm_start),
++		.sm_stop = fw->sm_stop,
++		.gpo_oe = fw->gpo_oe,
++	};
++
++	st->filter_lut_loaded = true;
++
++	*written = size;
++
++	return FW_UPLOAD_ERR_NONE;
++}
++
++static void admv1355_filter_fwu_cancel(struct fw_upload *fwl)
++{
++	struct admv1355_state *st = fwl->dd_handle;
++
++	guard(mutex)(&st->lock);
++	st->filter_fwu_cancel = true;
++}
++
++static enum fw_upload_err admv1355_gain_fwu_prepare(struct fw_upload *fwl,
++						    const u8 *data, u32 size)
++{
++	const struct admv1355_gain_lut_fw *fw = (const void *)data;
++	struct admv1355_state *st = fwl->dd_handle;
++
++	scoped_guard(mutex, &st->lock) {
++		if (st->gain_lut_en)
++			return FW_UPLOAD_ERR_BUSY;
++
++		st->gain_fwu_cancel = false;
++	}
++
++	if (size != sizeof(*fw))
++		return FW_UPLOAD_ERR_INVALID_SIZE;
++
++	if (get_unaligned_be32(&fw->magic) != ADMV1355_GAIN_LUT_FW_MAGIC ||
++	    !admv1355_lut_fw_crc_ok(data, size,
++				    offsetofend(typeof(*fw), crc), &fw->crc) ||
++	    get_unaligned_be16(&fw->version) != ADMV1355_LUT_FW_V1)
++		return FW_UPLOAD_ERR_FW_INVALID;
++
++	if (fw->mode > ADMV1355_LUT_MODE_MAX || fw->load_en > 1 ||
++	    !fw->sm_step || fw->sm_stop > ADMV1355_GAIN_SM_STOP_MAX ||
++	    fw->gpo_oe & ~ADMV1355_GPO_G_OE_MSK ||
++	    memchr_inv(fw->reserved, 0, sizeof(fw->reserved)))
++		return FW_UPLOAD_ERR_FW_INVALID;
++
++	return FW_UPLOAD_ERR_NONE;
++}
++
++static enum fw_upload_err admv1355_gain_fwu_write(struct fw_upload *fwl,
++						  const u8 *data, u32 offset,
++						  u32 size, u32 *written)
++{
++	const struct admv1355_gain_lut_fw *fw = (const void *)data;
++	struct admv1355_state *st = fwl->dd_handle;
++	unsigned int i, j;
++	int ret;
++
++	if (offset)
++		return FW_UPLOAD_ERR_INVALID_SIZE;
++
++	guard(mutex)(&st->lock);
++
++	if (st->gain_fwu_cancel)
++		return FW_UPLOAD_ERR_CANCELED;
++
++	/* The LUT contents are only replaced while the LUT is disabled */
++	if (st->gain_lut_en)
++		return FW_UPLOAD_ERR_BUSY;
++
++	st->gain_lut_loaded = false;
++
++	for (i = 0; i < ADMV1355_GAIN_LUT_ENTRIES; i++) {
++		for (j = 0; j < ADMV1355_GAIN_LUT_ENTRY_SIZE; j++) {
++			ret = regmap_write(st->regmap,
++					   ADMV1355_REG_GAIN_LUT +
++					   i * ADMV1355_GAIN_LUT_ENTRY_SIZE + j,
++					   fw->entries[i][j]);
++			if (ret)
++				return FW_UPLOAD_ERR_RW_ERROR;
++		}
++	}
++
++	st->gain_lut_cfg = (struct admv1355_lut_cfg) {
++		.mode = fw->mode,
++		.load_en = fw->load_en,
++		.sm_step = fw->sm_step,
++		.sm_offset = fw->sm_offset,
++		.sm_stop = fw->sm_stop,
++		.gpo_oe = fw->gpo_oe,
++	};
++
++	st->gain_lut_loaded = true;
++
++	*written = size;
++
++	return FW_UPLOAD_ERR_NONE;
++}
++
++static void admv1355_gain_fwu_cancel(struct fw_upload *fwl)
++{
++	struct admv1355_state *st = fwl->dd_handle;
++
++	guard(mutex)(&st->lock);
++	st->gain_fwu_cancel = true;
++}
++
++static enum fw_upload_err admv1355_fwu_poll_complete(struct fw_upload *fwl)
++{
++	return FW_UPLOAD_ERR_NONE;
++}
++
++static const struct fw_upload_ops admv1355_filter_fwu_ops = {
++	.prepare = admv1355_filter_fwu_prepare,
++	.write = admv1355_filter_fwu_write,
++	.poll_complete = admv1355_fwu_poll_complete,
++	.cancel = admv1355_filter_fwu_cancel,
++};
++
++static const struct fw_upload_ops admv1355_gain_fwu_ops = {
++	.prepare = admv1355_gain_fwu_prepare,
++	.write = admv1355_gain_fwu_write,
++	.poll_complete = admv1355_fwu_poll_complete,
++	.cancel = admv1355_gain_fwu_cancel,
++};
++
++static void admv1355_fwu_unregister(void *data)
++{
++	firmware_upload_unregister(data);
++}
++
++static int admv1355_fwu_add(struct admv1355_state *st, struct iio_dev *indio_dev,
++			    const char *lut, const struct fw_upload_ops *ops)
++{
++	struct device *dev = &st->spi->dev;
++	struct fw_upload *fwl;
++	const char *name;
++
++	name = devm_kasprintf(dev, GFP_KERNEL, "%s:%s",
++			      dev_name(&indio_dev->dev), lut);
++	if (!name)
++		return -ENOMEM;
++
++	fwl = firmware_upload_register(THIS_MODULE, dev, name, ops, st);
++	if (IS_ERR(fwl))
++		return dev_err_probe(dev, PTR_ERR(fwl),
++				     "failed to register %s upload\n", lut);
++
++	return devm_add_action_or_reset(dev, admv1355_fwu_unregister, fwl);
++}
++
++static int admv1355_fwu_register(struct admv1355_state *st,
++				 struct iio_dev *indio_dev)
++{
++	int ret;
++
++	ret = admv1355_fwu_add(st, indio_dev, "filter_lut",
++			       &admv1355_filter_fwu_ops);
++	if (ret)
++		return ret;
++
++	return admv1355_fwu_add(st, indio_dev, "hardwaregain_lut",
++				&admv1355_gain_fwu_ops);
++}
++
+ static int admv1355_check_spi(struct admv1355_state *st)
+ {
+ 	struct device *dev = &st->spi->dev;
+@@ -1672,6 +2450,10 @@ static int admv1355_probe(struct spi_device *spi)
+ 					     "failed to register clock notifier\n");
+ 	}
+ 
++	ret = admv1355_fwu_register(st, indio_dev);
++	if (ret)
++		return ret;
++
+ 	indio_dev->name = "admv1355";
+ 	indio_dev->info = &admv1355_info;
+ 	indio_dev->channels = admv1355_channels;
 
-Best regards,
---  
-Rodrigo Alencar <rodrigo.alencar@analog.com>
+-- 
+2.43.0
 
 
