@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716001;
-	b=2lyRYpjReZnTcVSE13CVGxxR5Kzs8yfPUqkA5XbFMTTeTzHFOtLo8XDJtqXIkmJdoXGJ
-	 Zmux9xUkkBjIVnEWTxJzvjy+z1O7A1++zTt2adjlRwg9PHPzxw3Y7d4ye1QScEvZaIo52
-	 vqd8ws9bnrl8P1s7avJLt+YjIRp7agaJ0xGj2WXX2/io/rkfVAk9/myi2Vk5eebCA7Jb2
-	 hCInmuMwJyw9KQa+VEVLDWINzODE6w7NeOnuYk8xoyqXeEloHfpB9snSZhhl2TOz9VM5a
-	 ulW5GHKtdR7XmN40cWnxz+wpQSxWHlecMIu4awoUvS7nMv1er6hC08cIAgXIgJ0EtMA==
+	t=1796716045;
+	b=kKMKrlQ0tF9pCnU716WhVkAnT6CT7upaQ0QBK3LsiC/6Dg1ml9f26dHY2T/jbPdmCLMa
+	 BsNOx2prBRR8c++A5OguoKER3+FE7p93JVb4dhO35tfaYuyXIg8xkx3e0JkPbxtOGtdCY
+	 FiI4NxRGbw8ZKA6uBM3GezYbb2eV1KF0Jp9LTNCcjioUmC4s7/j4GbM1fz2UXX3fTQ8gW
+	 slzKiioGvlyQUOopeGy04PGSdXgx8lT0FJTfGlQgidHjbK0EDufJ+uvDD/wdPefU2qEH6
+	 I012A+vrQJJeab4aN2FwT/PaCjWBbF3WxSlbGJLfRy6fcgPS+dzZrjRtAm+CG5GxYlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716001;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=b5/yG63yW5f3xn7P4lUFWHG4hMNqVLWUEDm/5KSJB4Q=;
-	b=oQ7z/5/1nIRlbeXQ4INheDM6xmm2qywpA+v8hUfpVukNLaqzzxch2dD+v0quPOSZcVqS
-	 uwmedKMrXP0N02vdqz4o9ezPYQ4E9+7htz4uMd5iany69ck+aXDWXbdfQjtmG3iDhhw+a
-	 Lx5azkDT+sY9PTWiI0vcpHVFG94KxVX02xCqb2bihZyl9eYyOXjJImWT5Ruq+DJZ2a8HH
-	 uJrT18NnVrC5V0KXYQ9EPXjuuWrUEO/FI21TbEXj58a8u7Cg4talBNBjZ2gbLdPu5aYkv
-	 8igaeUHWMjJpH8Y09/en2399BLP6B9I+Tr8B1IlNJejOXaj+c3+b1S7CffW2BdLOY7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716045;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=;
+	b=RdYtLvQXD7I+LBf1qgjPswDp+PApexerz/nHfrj5VId8VfzbcdSLB5xUWGpeelvEA3gc
+	 vOoIbAfz5cv0cu6AF4vxJNqFGQdFyf4H11UczjcpAAZ0+SZPsyIBPyHlsfIZTyGXAYXYL
+	 m/W/nBtNYxdhiW9MkXksTq0yyUKBdb8/96pC3JNTFGA3vcnc89TRovHswMJBjK9HaHx7T
+	 Rd3YGxw3OmaZsE9jBBoyJixqWeub5//R7cgYM2aqmZ8FjpJ2yKrCRViwEvwIr5uTT6+cm
+	 udwBaXYLQuguyjlBR8PIbK+ZHZF0yU0wCu0tkRqk2hBEENgf6YE5prreLlkSwvHTRvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MKS0z8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hCDYHOXT;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=VXqGG+hN;
+	arc=none smtp.remote-ip=104.30.0.203
+Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D2D606A31D;
-	Tue,  8 Dec 2026 07:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B52606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B52606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MKS0z8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40BE21F00936;
-	Tue,  8 Dec 2026 07:46:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796716001;
-	bh=b5/yG63yW5f3xn7P4lUFWHG4hMNqVLWUEDm/5KSJB4Q=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=l8MKS0z85PBLV0g62P78i33fJZivLxcZXdlD49T9qxrUS/2MmF+CdXNb6VRR0rty5
-	 hlIWJLaSylMM5ZTa+WgVgZeFYACSjW6Gs+qTu6ZkZmkwgF6qfhro34ro46qU1yG7im
-	 CvA4+GUc7I2eqIBZ3n3Zi305XnMY7Ma0+u4e0y0KHx1e4Vi/umV5Xb581nThY/lMiT
-	 NQj9z9LBYrqnhyH5EuzzQFJW3c+8msMc8hnkq9ggtw/WryAczzocBm1QXzONn6yDEg
-	 N+INN0jZajrzvy4Wk5Rvaj+1g6x4XtsugQNqnnWJBCHtI08Kp/a7DRJwPRoNoDbCcz
-	 INaMbBOyGWXWw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: =?utf-8?Q?V=C3=ADtor?= Hugo Silva <vitorhg20080@gmail.com>,
- linux-riscv@lists.infradead.org
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Radu Rendec <radu@rendec.net>
-Subject: Re: [PATCH RFC 04/19] irqchip: Add Espressif ESP32-P4 CLIC support
-In-Reply-To: <20261125233020.1380594-5-vitorhg20080@gmail.com>
-References: <20261125233020.1380594-1-vitorhg20080@gmail.com>
- <20261125233020.1380594-5-vitorhg20080@gmail.com>
-Date: Tue, 08 Dec 2026 08:46:37 +0100
-Message-ID: <874icojjtu.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hCDYHOXT;
+	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=VXqGG+hN
+DKIM2-Signature: i=1; m=1; t=1796716044; d=talkjune.com; mf=PGIxYXVqM2R0
+	ZDdjeno0bDJ3aGZ2aDNueHk0cW5nYmppdTZ5aXNiYXM3N3hxbG91Y3M2d2FAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:b8NrlZSqgOrSyO5BH/Vmx6XjTOZGiV/rqKdgzLqqMzc/hkRe7s8c
+	ojPBHeO1/Pjze0gzB8ArX50MFVLzVnnZthuhrhrNkr5S897SYJ6Op3ohS2T/rK83BXfXZZ4+
+	efgYcTmc4GRbhFDBNTmF3sbAgHFEeHIhjCqEqel38xaFFs7xy+BYYWIxO2ouA/WRzVWy9Jb8
+	YZQ6tI9/ChhUgPR7jUAT+UGBF6HDj0KDIzb4yNBtO5FBDE2DC+TJlFVpAGRSr5kbkQVxNd9m
+	2dfC85/JxM+tiA/QxMuUFEP9A+3srm1XYVb4pIWB6/BatacAifpKNFm52Qm3fgf7qCWBw3ah
+	+Q==;
+Message-Instance: m=1; h=sha256:xR/kpUVsWTsQbiLRp0+Jn7nZc0IQ3CPT5arJM+N2
+	rSc=:FfAhJJhV5Drrf1/D2j0ESD6SFQ4sEN4Aq2oajG2w9Dk=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796716044; x=1797320844; bh=
+	qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=; b=hCDYHOXTyPn8B5+Yz2OmMkoS0L4
+	ggsSLJuiWUhsUTI1fklFcUUKfApTFX7QAh7TpwGwXJPS/nlbZ+9IaCa4CBDxF0ZkUwDfZpb01oB
+	7x7xFwkc2ncp+7LR63aa6hQpX3TD1cJ53jd32gUHOPwhuCSIQr1/iUXsz62UMZrFYayCQvDfJdr
+	Xs+yUuVaQ1VbQjVxD8ONGJ7Jq86q5LLsZIVMe8r33fbjzOTL8fdYRMSe9o5EnPFeg9h+bIb65aq
+	xQE0g7GIh6Nyo/1Xv9n1t+6LoQQTuQGYegrBWeIvtdLs5sAh3xy1OC5WMAHt4ul0ugHfEtFEsXJ
+	6NKt4BjnKyAPleA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796716044; x=1797320844; bh=
+	qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=; b=VXqGG+hNKX8WfWSzZvIKfKd8jrG
+	4NzofeB6kX9HHTcZP9JxTbq9A69+5A25mLJHrAINfkqQ41083ucC7iP/o3M0HxKn9sI36x1vxWo
+	yRuclVd6XnnjFoot1KYWEdHzfCqMnXePrASvdeoHjSTHoP9dnk/lt0q/Aa2xDJ39TIRCiE+kKBw
+	ZYecKpOyCJWBtcTtleCdaVHMHsB4cJoAjzlULdhZ7r2K63lvF77uguvucjv4AtSoYD18AIQvPvz
+	g1AtErj4xC3dOibKdn8oQ+O4fIT39nYDpxNtjaUR4gJQoJmt8x0mAV66MzZeJQ011JtlOpl7Qdh
+	ysR3Utvwrg7FJIg==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <UwUdHjkL0q1iJ75f3uv0sjLS7qVlTFAO07W6@talkjune.com>
+Date: Tue, 08 Dec 2026 07:47:21 +0000
+Subject: [PATCH v2] ocfs2: validate the extent list of a refcount tree root
+To: "Joseph Qi" <joseph.qi@linux.alibaba.com>, "Heming Zhao" <heming.zhao@suse.com>, "Mark
+ Fasheh" <mark@fasheh.com>, "Andrew Morton" <akpm@linux-foundation.org>, ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, "Jiasheng
+ Jiang" <jiashengjiangcool@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,97 +88,186 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25 2026 at 23:30, V=C3=ADtor Hugo Silva wrote:
-> Register a hierarchical IRQ domain for the ESP32-P4 CLIC. Handle
-> per-CPU software and timer interrupts and support active-high level
-> triggering on the 32 external interrupt inputs.
+ocfs2_validate_refcount_block() checks rf_records of a refcount leaf
+but skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
+rf_list is checked by ocfs2_validate_extent_block().  It is not: that
+validator only runs on the extent blocks below the root, so l_count and
+l_next_free_rec of the root list are used as read from disk.
 
-This tells _what_ the patch is doing, which can be seen from the
-code. It should tell something about the chip and potential oddities to
-look for.
+ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from
+l_next_free_rec - 1 and __ocfs2_find_path() walks it up to
+l_next_free_rec, so a copy-on-write write or a reflink on a refcount
+tree whose root says l_next_free_rec =3D 0xffff indexes up to 1 MiB past
+the 4 KiB block, and an oversized l_count lets the extent tree code
+insert records past it.  With l_next_free_rec =3D 0, rec stays NULL in
+ocfs2_get_refcount_rec() and is dereferenced.
 
-> Tested on the Waveshare ESP32-P4-Module-DEV-KIT hardware.
-> Verified that the CLIC handled local timer interrupts from the
-> CLINT and external interrupts routed through the interrupt matrix.
+ocfs2_get_refcount_rec() also passes the leaf a root record points to
+straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
+OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by
+commit 4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount
+block validator") are skipped for it, and rl_used is used unchecked.
 
-We assume that this tested when you submit new code. Nobody cares which
-board you used and what you verified.
+Check l_count and l_next_free_rec of a tree root when the block is
+read.  l_count is set from ocfs2_extent_recs_per_rb() when the root is
+created and never changes.  A root never has zero records on disk:
+ocfs2_remove_refcount_extent() turns it back into a leaf in the same
+transaction that removes its last record.  In ocfs2_get_refcount_rec(),
+also fail if rec is NULL (which an empty leaf extent block of a deeper
+tree can still cause, without rejecting valid lookups below the leftmost
+leaf's e_cpos), and if the leaf is itself a tree block.
 
-Also this is mumbling about an interrupt matrix, but I can't find even
-the word matrix anywhere in the code.
+Jiasheng Jiang posted a NULL-deref check in ocfs2_get_refcount_rec() in
+January [1] without a reproducer; the images below are one.  Andrew
+pointed at the root list gap in Sashiko's review of the rl_used patch [2].
 
-> AI assisted with driver development, validation and testing.
+Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
+UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
+- root l_next_free_rec =3D 0xffff, copy-on-write of a reflinked cluster:
+    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
+    index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
+- root l_next_free_rec =3D 0, same write:
+    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+    RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
+- a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
+    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
+    index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
+    kernel BUG at fs/ocfs2/refcounttree.c:3278!
 
-Put that below the '---' seperator=20
+With this patch, the same images are rejected when the refcount block
+is read, the write fails with -EROFS, and nothing is reported.  An
+unmodified tree root with two leaf blocks still works, including
+emptying the leftmost leaf and then reflinking a cluster below the
+remaining leaf's e_cpos.
 
-> --- /dev/null
-> +++ b/drivers/irqchip/irq-esp32p4-clic.c
-> @@ -0,0 +1,178 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Espressif ESP32-P4 Core-Local Interrupt Controller
-> + *
-> + * Author: V=C3=ADtor Hugo Silva <vitorhg20080@gmail.com>
-> + * ESP32-P4 Technical Reference Manual, section 2.9.2 (CLIC)
-> + * https://documentation.espressif.com/esp32-p4_technical_reference_manu=
-al_en.pdf
+Found and written with an LLM coding assistant.
 
-This link is stale by the time the patches hit mainline.=20
+Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengji=
+angcool@gmail.com/ [1]
+Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262=
+138902@linux-foundation.org/ [2]
+Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the t=
+ree.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+Changes in v2:
+- Check !rec instead of !found in ocfs2_get_refcount_rec(): when the
+  leftmost leaf of a multi-leaf tree empties via
+  ocfs2_remove_refcount_extent(), l_recs[0].e_cpos is non-zero and a
+  later reflink below it validly leaves found =3D=3D 0 with
+  rec =3D=3D &el->l_recs[0] so ocfs2_adjust_refcount_rec() can lower the
+  leaf's rf_cpos.  Thanks to Sashiko AI review for catching this.
+- Verified with a regression test that empties the leftmost leaf of a
+  2-leaf tree and reflinks a cluster below the remaining leaf's e_cpos
+  (failed with -EROFS on v1, succeeds on v2), plus re-ran the crafted
+  image tests.
 
-> +static struct irq_domain *esp32p4_clic_domain __ro_after_init;
+Not in this patch: the extent list in an xattr value root (inode, xattr
+block or bucket) has the same two unchecked fields; a getxattr() reads
+past it and a growing setxattr() writes past it.  ZhengYuan Huang posted
+checks for it in April [3], which no longer apply after this year's xattr
+validators.  I have a version that checks it when the block is read,
+tested the same way, if that is wanted.  The crafted images are
+available privately on request.
 
-What's this pointer for? It's assigned in probe() and nothing uses it.
+[3] https://lore.kernel.org/ocfs2-devel/20260423085520.2180830-1-gality369@=
+gmail.com/
 
-> +static int esp32p4_clic_domain_alloc(struct irq_domain *domain,
-> +				     unsigned int virq, unsigned int nr_irqs,
-> +				     void *arg)
+ fs/ocfs2/refcounttree.c | 50 ++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 47 insertions(+), 3 deletions(-)
 
-You have 100 characters. Get rid of the line breaks as far as possible.
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6fa..717dbfb6c0 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -147,10 +147,31 @@ static int ocfs2_validate_refcount_block(struct super=
+_block *sb,
+ 	/*
+ 	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
+ 	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
+-	 * in that case the same union bytes hold an extent list (rf_list)
+-	 * instead, which is validated by ocfs2_validate_extent_block().
++	 * in that case the same union bytes hold the root extent list
++	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
++	 * the extent blocks below the root, so check rf_list here.
+ 	 */
+-	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
++	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
++		if (le16_to_cpu(rb->rf_list.l_count) !=3D
++		    ocfs2_extent_recs_per_rb(sb)) {
++			rc =3D ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_count of %u\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_count));
++			goto out;
++		}
++
++		if (!rb->rf_list.l_next_free_rec ||
++		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
++		    le16_to_cpu(rb->rf_list.l_count)) {
++			rc =3D ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count =
+%u)\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_next_free_rec),
++					 le16_to_cpu(rb->rf_list.l_count));
++			goto out;
++		}
++	} else {
+ 		if (le16_to_cpu(rb->rf_records.rl_count) !=3D
+ 		    ocfs2_refcount_recs_per_rb(sb)) {
+ 			rc =3D ocfs2_error(sb,
+@@ -1126,6 +1147,7 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachin=
+g_info *ci,
+ 	struct super_block *sb =3D ocfs2_metadata_cache_get_super(ci);
+ 	struct ocfs2_refcount_block *rb =3D
+ 			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
++	struct ocfs2_refcount_block *leaf_rb;
+=20
+ 	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
+ 		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
+@@ -1167,6 +1189,13 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
+ng_info *ci,
+ 		}
+ 	}
+=20
++	if (!rec) {
++		ret =3D ocfs2_error(sb,
++				  "refcount tree %llu has an empty extent list\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci));
++		goto out;
++	}
++
+ 	if (found) {
+ 		ret =3D ocfs2_get_refcount_cpos_end(ci, ref_root_bh,
+ 						  eb, el, i, &cpos_end);
+@@ -1186,6 +1215,21 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
+ng_info *ci,
+ 		goto out;
+ 	}
+=20
++	/*
++	 * ocfs2_validate_refcount_block() only checks rf_records of
++	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
++	 * carry it.
++	 */
++	leaf_rb =3D (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
++	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
++		ret =3D ocfs2_error(sb,
++				  "refcount tree %llu has a tree block %llu as a leaf\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
++				  (unsigned long long)ref_leaf_bh->b_blocknr);
++		brelse(ref_leaf_bh);
++		goto out;
++	}
++
+ 	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
+ 				      ret_rec, index);
+ 	*ret_bh =3D ref_leaf_bh;
 
-> +static void esp32p4_clic_handle_irq(struct pt_regs *regs)
-> +{
-> +	unsigned long hwirq =3D regs->cause & ~CAUSE_IRQ_FLAG;
-> +
-> +	if (generic_handle_domain_irq(esp32p4_clic_domain, hwirq))
-> +		pr_warn_ratelimited("ESP32-P4 CLIC: unhandled IRQ %lu\n", hwirq);
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+--=20
+2.53.0
 
-The interrupt is not handled because it is not mapped. So the pr_warn()
-is fine, but shouldn't you mask it as it might come back forever if unmaske=
-d.
 
-> +static int __init esp32p4_clic_init(struct device_node *node,
-> +				    struct device_node *parent)
-> +{
-> +	struct irq_domain *domain;
-> +	void __iomem *base;
-> +	unsigned int hwirq;
-> +	int ret;
-> +
-> +	base =3D of_iomap(node, 0);
-> +	if (!base)
-> +		return -ENOMEM;
-> +
-> +	domain =3D irq_domain_create_hierarchy(NULL, 0, CLIC_NR_IRQS,
-> +					     of_fwnode_handle(node),
-> +					     &esp32p4_clic_domain_ops, base);
-> +	if (!domain) {
-> +		ret =3D -ENOMEM;
-> +		goto err_unmap;
-> +	}
-> +
-> +	ret =3D set_handle_irq(esp32p4_clic_handle_irq);
-> +	if (ret)
-> +		goto err_remove_domain;
-> +
-> +	esp32p4_clic_init_irq(base, IRQ_M_SOFT);
-> +	esp32p4_clic_init_irq(base, IRQ_M_TIMER);
-> +	for (hwirq =3D CLIC_FIRST_EXT_IRQ; hwirq < CLIC_NR_IRQS; hwirq++)
-
-  for (unsigned int hwirq ....)
-=20=20
-> +		esp32p4_clic_init_irq(base, hwirq);
-> +
-
-Thanks,
-
-        tglx
