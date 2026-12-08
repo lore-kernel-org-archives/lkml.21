@@ -1,45 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732435;
-	b=vQWTpXuGv7TTbA8oFTx26uQO3KihdBhdCkEDX/OaEBri4F13D5sL/3YWD/TVGXI8espU
-	 7FKu8GcqmiWrmjRC5r+FF0iw2hYkXj9RysfDA0r56iJWN1Emsc1+Ls8msFIN0PN2Wytmj
-	 ryoaBo0bpDJmyfgXvT16Wr8WpX0QUZ336GnEYMV8WEsbkoYMLWzNasUcJwT8NxUkgJtGc
-	 JpEd1Gblr0Vc3dHHeeALOWZSMHPi3mpQzomgHrZoNPZiDVp2mnnYqHtiG+unc3cRdGcFH
-	 DohFiCz1ibsA1+dLc38ee158jc0r3pywxXjBrNT+QPM6JoKZQXHJIsFsx/WdAIiV9HA==
+	t=1796732483;
+	b=qEBjWMlvmMuqAaHOLAViF+jJPhqciePJkJEVqzM4HDd8eH4Re4SsS/UbWziHKz+ngH7I
+	 8tLRkCJMfhSKoQL8to1sB4hyBMxuceqIFAL0VqQ6QrQZT0ZdHVviPZL6zWfFBgKg1FyvI
+	 s4a2ZuKtrJzyzdKPl2LhLTSV/pdjRepCCszxJNSuOKCF+yGFwb0qHywyaxI0hvptLJfxl
+	 vs7mtzbzqamB3JA7dNBM5tlLN/XM+XWT4I7OxYkGDLrAuCtDNsmpvE4WPw5vhqEOmLswL
+	 q08FVz8C3vWMCwL8PerLNPiOSjSeTKNjF/3raOEZJ47whuxq04yAMhjmNh+MXc1r4lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732435;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=0qI0lg+6yT1InLou+XocS/Cd8WZYqwu0wOWwKkc5CGI=;
-	b=O4tZKcfDd3KssXJ4N3J4akC7/PE8Uq6+3YZq+1Zhis/4xOnacJyNIr1EbxRXnk1kKnbL
-	 fJlaqCxD2iKe0eYXDRa0G4ay7sKBYnZ32r7xj9rl3nwJtgP2i3rWyMcOxxRoYDjmyxx3y
-	 BxDUJn8Uqo4CsYgf7fFvcoAsdIGxeI04i92vSdS1KSxeoPxE0hGg09TqOfAL5KAUgliyI
-	 wwGjBb/sJxiNdA+/55l0FrZjfnB5vPrS64r/V1x0LF/LsiZba7hElKfXfo82J0N0vVPxV
-	 H37K5Z8VbzTcjoNWJOnHj8sJqssgowEkwrbgzbx1E6qHuT00OkByDpv5nw8wbgIwj+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732483;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=xj1AS1pRjCTAFbDQoV7yVhWYeQVfD6BVAMQj0Omy9jM=;
+	b=NTXZ+OUIoQcZN0vz6pePy9QcFwgMg6MdkWpNkXQ1Xekl4gvJPY95IefG2RbvILRMSo9o
+	 IRs0SIeJup6Lp3H4nvfYyhQWXtwz5xgNiihbrT3bW/1wn5DDi75AKejiaE6AfeojvdS8g
+	 HjdlrzAxW0TNjjgyrYzyLIt7OOqSg7G5FbtVlVRpmzm/3nsicbkOjXxLCGCIBhDMTYknM
+	 hC4d2MPnmznYMXvTJdxMAeBJwtmeRO6G/Q053SD6hWfmG/IK/2Wb3oD7HjElLJI3HwzsA
+	 H3HL0UsBwa023NVlgf164KKXB11hwNRAb3YLizjciVp6Qzslf35xBiMmLYB+QQd2Tew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bWLt+gMj;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mG4Mqc25;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F93606A31D;
-	Tue,  8 Dec 2026 12:20:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F93606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755BA606A31D;
+	Tue,  8 Dec 2026 12:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bWLt+gMj
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7029da6b4;
-	Tue, 8 Dec 2026 20:20:29 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mG4Mqc25
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246B61F00936;
+	Tue,  8 Dec 2026 12:21:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796732483;
+	bh=xj1AS1pRjCTAFbDQoV7yVhWYeQVfD6BVAMQj0Omy9jM=;
+	h=From:Subject:Date:To:Cc;
+	b=mG4Mqc25ThI/vVgJew2FnsRmu/jVzIPW/JHe4s3qha4uSWP/ud50KHxiQ4NEE2JKT
+	 jUENg/3c1sEDz9sizMxE5OdLpvAOG7ixVkqOvR/Tl7dNLxSsr9QDlzvypOX7lBB3av
+	 kmeiBvamCuVTGngrPD9t1kDZQjA1vLXbpX1Yn2HbBxfSc+Wlluq18pqLZQk8VAaiC6
+	 HHgTX29RSQAKvPet8c7Rw1BXsPBTHWo2IAEgTE4/9NmmeFKxkexEMHqEfr2//GdKj/
+	 85nKAvRkzXHZHLanxmYEoAKkA3W62M44iRgKuXWH99KhgQDrlKiBX04gXUtUSnL9/a
+	 gzJNP5ZZ1vu+w==
+From: Hannes Reinecke <hare@kernel.org>
+Subject: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+Date: Tue, 08 Dec 2026 13:21:02 +0100
+Message-Id: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,164 +52,132 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH net] net: wan: pc300too: request irq after the ports are set
- up
-Message-Id: <AF615ABC-67A9-4961-AE7D-53EA4BC02465@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:20:18 +0800
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Krzysztof Halasa <khc@pm.waw.pl>,
- netdev@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25599241203a1kunm30fe77171644f0
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGEhOVkofGk5KS05CHRgeQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=bWLt+gMjsxL7AAW1hQSqeZLf6Df3ASysJ7k0is70UxolwKGXwlscdP3XNJ1P22ql9ZRnFyjPbHQYOrQ+ng8xtcjLHFUxTk9RlnyBUY3vHGJzrcgh9ItLxayiQKG1/AnUYqesrALoiHO+mVtpUeQrPU7YtWExg8ohA1Ehr7IPEGM=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=0qI0lg+6yT1InLou+XocS/Cd8WZYqwu0wOWwKkc5CGI=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAC/2F2sC/4XOTQqDMBAF4KuUrJuSxPzZVe9RuohxosGikhSpi
+ HdvdGVR2uV7MN+bCUUIHiK6niYUYPDRd20K+nxCtjZtBdiXKSNGmKSUEVzWqe9xA2PwbYUHjkn
+ uSGEsLbUVKN31AZx/r+b9kXLt46sL4zox8KX9pS0gFk5bVeY5kwC3BkILz0sXKrRwg9gS2REhE
+ qEpgCu4JYrxHSH/EnL5gmhmeK6oMMWOUFtCHhEqEQA8086BEUx9EfM8fwB7MopmfAEAAA==
+X-Change-ID: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796732478; l=4531;
+ i=hare@kernel.org; s=20260619; h=from:subject:message-id;
+ bh=xZuz2+ejiZYz7jcGzkEXaH28ZBnr1hkU9oXHtBRQyn4=;
+ b=b39igRIjQxSFe9SOBTZobB9h6n3Xjwk90djpF5C2IDMnZcoHE78BBeTXrurPiSVqJDAY9YKum
+ WBmr553ELlFAkRN19KyznIeO136YjAyoH25WsdaEpaCfUg78ZH6QiMZ
+X-Developer-Key: i=hare@kernel.org; a=ed25519;
+ pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-pc300_pci_init_one() requests the shared interrupt line before the ports
-are initialized: request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300",
-card) is at drivers/net/wan/pc300too.c:414, while
-spin_lock_init(&port->lock) is at :435 and port->card =3D card at :444
-inside the port loop that starts at :428 (master 292ac9b693fa).  card
-comes from kzalloc (:303), so port->card is still NULL in this window.
+Hey all,
 
-request_irq() queues the handler and starts the line before it returns
-(request_threaded_irq() at kernel/irq/manage.c:2137 calls __setup_irq()
-(:2197), which runs irq_startup() at :1773), so sca_intr()
-(drivers/net/wan/hd64572.c:339) can run at any moment.  When ISR0
-reports bits for a port (:347), disable_intr() (:69) evaluates
-sca_inl(IER0, port->card) (:71): the load of card->scabase, which sits
-at offset 0x10 in card_t (drivers/net/wan/pc300too.c:89), dereferences
-the NULL port->card.
+the current NVMe authentication code is using a hand-crafted key
+structure; idea was to have the initial implementation with a minimal
+set of dependencies.
+(And me not having a good grasp on how to use the kernel keyring :-)
+That had the drawback that keys always had to be specified on the
+nvme-cli commandline, which is far from ideal from a security standpoint.
 
-Trace from a v7.3 KASAN test kernel with an unmodified pc300too module.
-The interrupt arrived on CPU 1 while the probe thread was held for 1.5 s
-right after request_threaded_irq() by a kretprobe test module:
+So this patchset switches the authentication code over to use
+'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
+(namely argument to 'nvme connect') remain the same, but the key data
+is converted into keys which are stored as a new key type 'dhchap' with
+a random UUID as description in the .nvme keyring.
 
- BUG: KASAN: null-ptr-deref in sca_intr+0x8a/0x120 [pc300too]
- Read of size 8 at addr 0000000000000010 by task init.sh/77
- CPU: 1 UID: 0 PID: 77 Comm: init.sh Tainted: G           O        7.3.0 =
-#1 PREEMPT(lazy)
- Call Trace:
-  <IRQ>
-  sca_intr+0x8a/0x120 [pc300too]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  handle_irq_desc+0x60/0x80
-  irq_work_single+0x94/0x110
-  irq_work_run_list+0x46/0x60
-  irq_work_run+0x18/0x30
-  __sysvec_irq_work+0x51/0x210
-  sysvec_irq_work+0x6b/0x80
-  </IRQ>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
- Kernel panic - not syncing: Fatal exception in interrupt
+With this I have updated the dhchap arguments to 'nvme connect' and
+the configfs interface to either be the keydata (ie the original
+interface), a key description, _or_ a key serial referring to a
+pre-populated dhchap key in the kernel keyring. This allows for external
+provisioning of keys and avoids the security risk from having to specify
+the key data on the kernel commandline.
 
-On a kernel without KASAN the same load faults in sca_intr(); the Oops
-happens in interrupt context, so the kernel panics.
+The entire patchset can be found at
+git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
+branch dhchap-keyring.v8
 
-Request the interrupt after the port loop, so that sca_intr() always
-finds initialized ports.  card->irq is stored only once request_irq()
-has succeeded, and dev->irq now reads pdev->irq directly.  The failure
-paths follow the new order: if request_irq() fails, the card pointers
-the loop stored are cleared and pc300_pci_remove_one() releases the
-mappings; if register_hdlc_device() fails, the failed port and the ports
-after it, which were never registered, are cleared, and
-pc300_pci_remove_one() unregisters the ports that were registered and
-frees the interrupt.
+As usual, comments and reviews are welcome.
 
-Found by a static analysis of probe() ordering in network drivers.
-
-Fixes: 7517c1b78759 ("PC300too alternative WAN driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hannes Reinecke <hare@kernel.org>
 ---
- drivers/net/wan/pc300too.c | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+Changes in v8:
+- Included fixes from sashiko
+- Separated out 'psk' and 'dhchap' keytype in separate files
+- Link to v7: https://lore.kernel.org/r/20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-pc300too module built from an unmodified v7.3 source: a test-only stub
-module fakes the PCI device (MMIO on reserved memory, a virtual shared
-IRQ) and fires the interrupt while the probe thread is held for 1.5 s
-right after request_threaded_irq() by a kretprobe test module; this
-produced the report above in 5/5 runs. With this patch applied the same
-test gave no report and both hdlc ports registered normally in 2/2 runs;
-the negative-control module was built from an earlier copy of this patch
-whose only difference is two explanatory comments.  checkpatch --strict
-is clean. The probe order is the same on master 292ac9b693fa, where the
-patch applies.
+Changes in v7:
+- Fixup next round of issues from sashiko
+- Modify to use key_serial_t instead of 'struct key' to pass key references
+- Include suggestions from Martin Belanger
+- Link to v6: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v6-0-5082a49715ab@kernel.org
 
-A reproducer is available privately on request.
+Changes in v6:
+- Fixup next round of issues from sashiko
+- Fixup kbuild robot issues
+- Link to v5: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v5-0-81eefb4c0724@kernel.org
 
-diff --git a/drivers/net/wan/pc300too.c b/drivers/net/wan/pc300too.c
-index a91564e..131be70 100644
---- a/drivers/net/wan/pc300too.c
-+++ b/drivers/net/wan/pc300too.c
-@@ -410,14 +410,6 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
- 	/* Enable interrupts on the PCI bridge, LINTi1 active low */
- 	writew(0x0041, &card->plxbase->intr_ctrl_stat);
-=20
--	/* Allocate IRQ */
--	if (request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300", =
-card)) {
--		pr_warn("could not allocate IRQ%d\n", pdev->irq);
--		pc300_pci_remove_one(pdev);
--		return -EBUSY;
--	}
--	card->irq =3D pdev->irq;
--
- 	sca_init(card, 0);
-=20
- 	// COTE not set - allows better TX DMA settings
-@@ -433,7 +425,7 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
- 		port->chan =3D i;
-=20
- 		spin_lock_init(&port->lock);
--		dev->irq =3D card->irq;
-+		dev->irq =3D pdev->irq;
- 		dev->mem_start =3D ramphys;
- 		dev->mem_end =3D ramphys + ramsize - 1;
- 		dev->tx_queue_len =3D 50;
-@@ -448,9 +440,25 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
- 			port->iface =3D IF_IFACE_V35;
-=20
- 		sca_init_port(port);
-+	}
-+
-+	if (request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300", =
-card)) {
-+		pr_warn("could not allocate IRQ%d\n", pdev->irq);
-+		for (i =3D 0; i < card->n_ports; i++)
-+			card->ports[i].card =3D NULL;
-+		pc300_pci_remove_one(pdev);
-+		return -EBUSY;
-+	}
-+	card->irq =3D pdev->irq;
-+
-+	for (i =3D 0; i < card->n_ports; i++) {
-+		port_t *port =3D &card->ports[i];
-+		struct net_device *dev =3D port->netdev;
-+
- 		if (register_hdlc_device(dev)) {
- 			pr_err("unable to register hdlc device\n");
--			port->card =3D NULL;
-+			for (int j =3D i; j < card->n_ports; j++)
-+				card->ports[j].card =3D NULL;
- 			pc300_pci_remove_one(pdev);
- 			return -ENOBUFS;
- 		}
+Changes in v5:
+- Fixup issues found by sashiko
+- Link to v4: https://lore.kernel.org/r/20261120-dhchap-keyring-v4-v4-0-5f8c7d9926ee@kernel.org
+
+---
+Hannes Reinecke (15):
+      nvme-auth: modify nvme_auth_transform_key() to return status
+      nvme-keyring: use user_describe()
+      nvme-keyring: drop nvme_tls_psk_revoked()
+      Documentation/security/keys: fixup function name
+      nvme-common: Separate out keytype 'psk'
+      nvme-keyring: add 'dhchap' key type
+      nvme-auth: switch to use 'struct key'
+      nvme: parse dhchap keys during option parsing
+      nvmet-auth: parse dhchap key from configfs attribute
+      nvme: allow to pass in key description as dhchap secret
+      nvme-auth: allow to specify the key by key serial
+      nvme-auth: wait for authentication to finish when changing keys
+      nvme-fabrics: allow to pass in keyring by name
+      nvme-auth: allow to update pre-provisioned keys
+      nvmet-auth: do not allow to change pre-provisioned keys
+
+ Documentation/ABI/stable/sysfs-nvme  |  10 ++
+ Documentation/security/keys/core.rst |   2 +-
+ MAINTAINERS                          |   6 +-
+ drivers/nvme/common/Kconfig          |  13 ++
+ drivers/nvme/common/Makefile         |   4 +
+ drivers/nvme/common/auth.c           | 232 +++++++++++++--------------
+ drivers/nvme/common/keyring.c        | 202 ++++++++++-------------
+ drivers/nvme/common/keytype_dhchap.c | 300 +++++++++++++++++++++++++++++++++++
+ drivers/nvme/common/keytype_psk.c    | 124 +++++++++++++++
+ drivers/nvme/host/Kconfig            |   2 +-
+ drivers/nvme/host/auth.c             | 167 +++++++++++++------
+ drivers/nvme/host/fabrics.c          | 162 ++++++++++++++-----
+ drivers/nvme/host/fabrics.h          |  12 +-
+ drivers/nvme/host/nvme.h             |   6 +-
+ drivers/nvme/host/sysfs.c            | 289 ++++++++++++++++++++++++++-------
+ drivers/nvme/host/tcp.c              |  23 ++-
+ drivers/nvme/target/Kconfig          |   3 +-
+ drivers/nvme/target/auth.c           | 220 +++++++++++++++----------
+ drivers/nvme/target/configfs.c       |  82 ++++++++--
+ drivers/nvme/target/nvmet.h          |  15 +-
+ drivers/nvme/target/tcp.c            |  13 +-
+ include/linux/nvme-auth.h            |  17 +-
+ include/linux/nvme-keyring.h         |  49 +++++-
+ 23 files changed, 1429 insertions(+), 524 deletions(-)
+---
+base-commit: 68099cf27253a8c89d703a282d3d811446d9453b
+change-id: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+
+Best regards,
+-- 
+Hannes Reinecke <hare@kernel.org>
 
