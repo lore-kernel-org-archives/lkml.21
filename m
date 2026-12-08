@@ -1,61 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694951;
-	b=q2+WpcsFYbvDWbcCp+dwA+RSJIMcyU+mt3rq7wqfUHXH3R8LEO7MSL6UaFbPxtYdz5UG
-	 +23iTltOEZHZFALO1XOYWDX18JqYWJiQdODFZTjYnW+z2ReADUiZDU11q6ukrpo7CwiTU
-	 3LEfB8c9/PighE4Um6Uy0KXC7VrV3vpKiDTlJ3qHsFR4LKkqt1+lAJPfsnx6EJCFkmHM7
-	 IRAOUevhvEbB28AlRXehCsk5+XiFBVExjN2eUH60ggbmsjB2zdMBJtWWk/bJ7RtG9C7LN
-	 8hssQNYSNyHSIwOllm4H9Vn2udRyYIfqe5XBNpZWD7TbEBTUt0hvt92QhuUgxY4u9rQ==
+	t=1796695064;
+	b=Yh/5jV+taxg5PLaI8mn3EJ+XES/LmMEb2++UczlXzuX+fTHtnrtEnQs7hSng7DuF9Hya
+	 sriFYyQwYg6tnpmoXGJzb/FE2suXiN0BIKVrJg+wP/t/GskHuqk/U3sfJiyqMJmyO1iDt
+	 BsUgtdbmHWO5NbTD8VzjboNWiUT5kUheYu683YPyGM47n1ddZ8eq8v4xgCN2p7WiXMis/
+	 BxNEhRqdLTjWWLFqMRXwVQmoHlTM7rdI1Xjq2tCWS+Yl2g1hcbCMUPk3bL3XIh3himFQH
+	 4EF9yQw/1rZU6TY+OWokZfyySjT1fsWoypcFU4H3tJry5ekxAoz7Rpkx0P1rnj+dbaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694951;
-	h=DMARC-Filter:DKIM-Signature:To:X-Original-From:User-Agent:Received:
-	 Reply-To:Cc:From:Date:Mime-Version:In-Reply-To:
-	 Content-Transfer-Encoding:References:Subject:Message-Id:Content-Type:
-	 X-Lms-Return-Path;
-	bh=8m2qn58bN/mF8EcvWnySKga7oi1zNJVZj2IBKTQPJrA=;
-	b=m39kmHglIyCBOGbKhYI1wRDZUm9Q79M+b8QRUSCgb8YyNzxaO+j3jSTbbjzDhS80YSJz
-	 wCZ7KA6QOhzVZkihk3uDvZX2jhl8ZpFpkHrx+OKJ10tTLPQi+ymfLBc62uL9Pipa2Jr6y
-	 2+EnOgjwMCZWgA3v2FaOppUxE1PmL2eLpJAjg46au+K+BQ9R3m9oSEFpDm+6BUqvTnsg7
-	 ZxFRzPniPyAILqkS3yvsUvUorUjPdkTiQbE3A4Iai+AGYyoLPTG/B82yz60CoXqtS3I2u
-	 OwtbNbxBhUUwLr0jQwOtgb8mgEcrkngKVr5upFXnQVXg7Sltsw5Aip5S+TpAQ7BqLzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695064;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kR1oON+fIflNhMkBPCccGDBgWadd8E1dAJaoPi07oao=;
+	b=j4beim0AQp5o7B9Ya7/RQV3Y/arCStx1x3Mg/1EwCh4LTPFnnM1SZKY1ppslzvpT193B
+	 DfND3Nd6MxMjfBlsMVN6RVE79MhHdjoEWFN09QWi0rv7etXLs7C39u93gXeVfgRDd5wdq
+	 yIZNcKv0uCKshXf/zPAkofv3bYsPB/2/o3p9kRkqu3S7cI0lekXHAQmadXoNFa5avcpg/
+	 9PPSPjEw24TIlRYJ82uvpM20p7napq1z5oE+J02bp51PM7irEaBKjE760f6SOJ/TqWwVu
+	 +JPJSGI1Y/jgX8DJYSR6TnhGKd0cjE6NXbWn0qbR7geIW2BX/YRsSfMAc2uKg5QMGWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=acNwVRm5;
-	arc=none smtp.remote-ip=209.127.231.60
-Received: from va-2-60.ptr.blmpb.com (va-2-60.ptr.blmpb.com [209.127.231.60])
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=JjWocOaP;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08444606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:55:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08444606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975C9606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975C9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=acNwVRm5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796694944;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=8m2qn58bN/mF8EcvWnySKga7oi1zNJVZj2IBKTQPJrA=;
- b=acNwVRm5vOisPdurBEewu30GluifU+bfj+JR4yMaskHffXsFODdaDLx+t8ECypCYMPxFvx
- XSxXmGXhQFBaKrO2Bz/2oSrUyq3godYEjsrwvhQZk0PY5nrkiOFS/8d2Wxia1RPd0RmprA
- rx6fJKdLLxNJrnPYFfzKlDcGvaRuVnN7aojz4DdCITqSTK0c5j7UbNe9zVDv5dSt44pwG6
- 9ks33rWb/hDS37iUYgpecTU/1kEicluskChyEJNlwDLHVFWtIyTg6j4BqWS6zgMRbkI9P/
- J/QGGE52rA/6JyN2HAFzyDm9TYFiGu0zcjGmrCNpzyqO4m8ny1wNG2ksQ2tUrw==
-To: "Fengnan Chang" <changfengnan@bytedance.com>, 
-	"Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>, 
-	"Josef Bacik" <josef@toxicpanda.com>, "yu kuai" <yukuai@fygo.io>
-X-Original-From: yu kuai <yukuai@fygo.io>
-User-Agent: Mozilla Thunderbird
-Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 01:55:43 +0000
-Reply-To: yukuai@fygo.io
-Cc: <linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, "Christian Brauner" <brauner@kernel.org>, 
-	"Christoph Hellwig" <hch@lst.de>
-From: "yu kuai" <yukuai@fygo.io>
-Date: Tue, 8 Dec 2026 09:55:39 +0800
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=JjWocOaP
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so4813271c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:57:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796695063; x=1797299863; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kR1oON+fIflNhMkBPCccGDBgWadd8E1dAJaoPi07oao=;
+        b=JjWocOaPn8897+xPpno9Nt9EjHjmthcz6quaTwXXDfv4nNloCisbELQ7cU78Q434Lv
+         +F9Sxze4bChTxs2TUMmOExE1qqIbkkup2FyCDV6B9jA9TLSczkDX+Jl/6cIGj0W8NsP8
+         T/yGdLJNP7rQmfHko0P3wjzewehOMuK6Un50c=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796695063; x=1797299863;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kR1oON+fIflNhMkBPCccGDBgWadd8E1dAJaoPi07oao=;
+        b=xzyCKVBoIAC8nZfBq+jIwYhT/kvajWhTBh1/HMr+A3cvq+SI5fETMi3GqMtIjjUmsb
+         HXuKfiyJtePmXXXTP78awecjUUeNMpUjuu95YoajIxRq64OTERW6JOpwT7mkQT97hZUV
+         WwI6WQZ1AWX/YYDFDkC+GXTzquiLVOJ5r+R2a0PaCzxfSNVGDJOwXoVu0dt4ZETlblM2
+         dXrlTwXnL/CcPTNJZKxOvQZQTMKB5+St8F9lORKrZ3FnNxO09LJPhFzV3cmzAY2S2SOP
+         t0thrQQTK8wnI6/HBSlB42m8qT6AgTIk4V5gBwgHL+B0ZxihPwEoMqxRXiUUsjwzqz2m
+         3x4Q==
+X-Gm-Message-State: APuU4Z+OhVhxDoF9lkoL/fk0lC/PbxCAljJRae84P5cgmS/aJI3xdi2H
+	cg/b1ZoFWq8AiCFLyk9F1taQag6sx7bSyk2tm8xvslhEE9bRNrGDQ1Q2RG53ZcvotVOsx49QTLD
+	J/WS8WQW2ow==
+X-Gm-Gg: AZFdTZfnBg4zC6xkB5eE3ZetU9KglTPM0TnimOB7+yLbYWw1j7WuPIYjlhqWwWMTCWk
+	a1fM/93FO1GlO7E18zLpAYJjwAWM+VslpXtXLBuXeEylYhl6GfH6HNk8zWVigdoTswzJSRwIaGF
+	zyhxOWYO4fF8kivuNsWz2mpkKXLXpT+y228h4ATIcgfh5R+iv0CvYStvlZ9nEu6ew9oPIbU+qyw
+	Bx/fBD67DmZ4kfkebtHVL7K/r0Nr9o9Sc6IvRxaN3wTbHPbZJHDUDyMT2cTXY2pMA1x7h9fjOub
+	infHd700QcfJNKzV5qjStqQ4MTIR2wC2cgNuVAtH93IW/opPCCPmwqDhS2PAgbh62Uvw0XHp3Wr
+	ihYwFNvRy4x8wmjSNK9GK9W2jacanWnEofcYmIsJ0gjuQFEcf6WbV8UUbJsulOyxsS8DasK0ky6
+	n3Vp/Itl1aG3Zx7x4jkBEhnmdh7j9BxcVeteyjSkjfmSu0yPL2runVEKVklppb34dEiSbOKs1zf
+	+hp8P03DL10P4BVeTJfvUnDpr6bm2Q5lW/LjboI2mj6UhFvjgRTTiBO2fyoTo4Rm/3I+/qJ3JVL
+	lXpYYYtm6JBspi50hAmZBFbNp1U6OteE9NooIvnC5LBqqWtFPxWDgOpEKe93CqJTsbHXU4wuC3k
+	iaESkUz9s5wcoscJG+rrPjBFS6YohAFTZV0jddb8lzQwFqFAp9QDS8SHpMSZRpPTx
+X-Received: by 2002:a05:701b:450e:20b0:16c:3408:760b with SMTP id a92af1059eb24-1b5d71283abmr12228703c88.32.1796695062599;
+        Mon, 07 Dec 2026 17:57:42 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm40001302c88.1.2026.12.07.17.57.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 17:57:42 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	ntfs3@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] fs/ntfs3: bound the client records copied from the restart area
+Date: Tue,  8 Dec 2026 07:27:38 +0530
+Message-Id: <20261208015738.3129989-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,115 +91,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <cover.1796614246.git.changfengnan@bytedance.com>
-Content-Transfer-Encoding: quoted-printable
-References: <cover.1796614246.git.changfengnan@bytedance.com>
-Subject: Re: [PATCH 0/3] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
-Message-Id: <c847e709-7a5a-4661-b760-1cc920cf6628@fygo.io>
-Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b17639f+875077+vger.kernel.org+yukuai@fygo.io>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi,
+When the restart area's client_off is not offsetof(struct RESTART_AREA,
+clients), log_replay() copies ra_len - client_off bytes of client
+records to ra->clients, 0x40 bytes into a buffer of log->restart_size
+(the system page size minus ra_off) bytes.  is_rst_area_valid() bounds
+ra_off + ra_len by the system page size, but with client_off below 0x40
+the copy ends past the buffer.  Mounting a crafted image whose restart
+area has client_off 0x10 and ra_len 4048:
 
-=E5=9C=A8 2026/12/7 14:16, Fengnan Chang =E5=86=99=E9=81=93:
-> Since commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP"),
-> BLK_CGROUP=3Dy is on in every MEMCG=3Dy build with BLOCK=3Dy.  As reporte=
-d
-> earlier (see Link below), that costs IOPS on single-core io_uring 4K
-> random reads: in the tests below, v7.4-rc4 with that commit reverted and
-> BLK_CGROUP=3Dn gets 2.3-13.6% more IOPS than v7.4-rc4.  This series
-> reduces that cost.
->
-> Patch 1 lets bio_associate_blkg() find and reference an existing blkg
-> inside a single RCU read section.  Patch 2 sets the blkg lookup hint
-> when the I/O path creates a blkg, so the radix tree walk is skipped; the
-> hint still covers only one disk per cgroup.  Patch 3 checks bio/request
-> adjacency before the more expensive blk_rq_merge_ok(); it touches only
-> block/blk-merge.c and doesn't depend on the other patches.
->
-> Test setup: 2x Xeon 8457C, PREEMPT_RCU, t/io_uring 4K random reads
-> pinned to one CPU, raw NVMe block device (polled QD512 and IRQ QD128),
-> and polled QD512 on ext4 and xfs files, from the root cgroup and from a
-> non-root cgroup (blkio on v1, io controller enabled on v2).  All kernels
-> were built with the same compiler (gcc 8.3): v7.4-rc4, rc4 plus patch 1,
-> 1-2 and 1-3, and rc4 with that commit reverted and BLK_CGROUP=3Dn, withou=
-t
-> and with patch 3.  Each comparison uses two boots of each kernel
-> (forward and reverse kernel order), with 3 runs per case per boot.  The
-> averages of the two boots are mostly within 0.5% of each other (at most
-> 2.1% apart).  Instructions per I/O were taken with perf stat on the test
-> CPU.  The per-patch numbers in the patches are each against the previous
-> kernel.
->
-> Whole series, IOPS change against v7.4-rc4:
->
->                        non-root cgroup      root cgroup
->                         v1       v2         v1       v2
->    raw bdev, polled  +10.9%   +10.6%      +5.0%    +4.7%
->    raw bdev, IRQ      +6.6%    +5.1%      +3.6%    +3.0%
->    ext4, polled       +7.9%    +7.6%      +3.3%    +2.8%
->    xfs, polled        +6.0%    +6.2%      +3.5%    +3.9%
->
-> Patch 3 isn't specific to BLK_CGROUP, so to see what BLK_CGROUP=3Dy still
-> costs, this compares the series against v7.4-rc4 with that commit
-> reverted, BLK_CGROUP=3Dn and patch 3 applied:
->
->                        non-root cgroup      root cgroup
->                         v1       v2         v1       v2
->    raw bdev, polled   -1.1%    -2.5%      -1.4%    -1.0%
->    raw bdev, IRQ      -2.6%    -4.1%      -2.8%    -2.3%
->    ext4, polled       -2.9%    -1.2%      -2.8%    -0.2%
->    xfs, polled        -2.8%    -3.4%      -1.5%    -1.2%
->
-> On BLK_CGROUP=3Dn, patch 3 alone gives 1.5-1.8% on raw bdev IRQ, 0.6-1.3%
-> on ext4 and about 2% on xfs; raw bdev polled doesn't change measurably.
->
-> The v1 ext4 numbers are less certain than the rest.  When the kernel
-> with the whole series was tested again, its v1 ext4 IOPS were 2.4% lower
-> at the same number of instructions per I/O, and I don't know why.  The
-> table against v7.4-rc4 and the numbers in patch 3 have the higher
-> result, the table against BLK_CGROUP=3Dn has the lower one.  With the
-> lower one, patch 3 would gain only 0.1-0.3% on v1 ext4 instead of
-> 2.6-2.7%.
->
-> Step by step, raw bdev polled against BLK_CGROUP=3Dn without patch 3:
->
->                        non-root cgroup      root cgroup
->                         v1       v2         v1       v2
->    v7.4-rc4          -11.1%   -12.0%      -6.5%    -6.6%
->    patches 1-2        -4.9%    -5.8%      -4.9%    -4.6%
->    patches 1-3        -1.4%    -2.7%      -1.9%    -2.2%
->
-> What is left in a non-root cgroup on v2 is spread over several places.
-> In the raw bdev polled profile, finding the css and the blkg takes about
-> 2.0% of the cycles, the io controller's per-bio iostat update about 1.3%,
-> and rcu_read_lock()/rcu_read_unlock() about 1.2% more than with
-> BLK_CGROUP=3Dn.
->
-> Link: https://lore.kernel.org/r/20261203130234.3718286-1-changfengnan@byt=
-edance.com
->
-> Fengnan Chang (3):
->    blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
->    blk-cgroup: set the blkg lookup hint when the I/O path creates a blkg
->    block: check request adjacency before blk_rq_merge_ok()
->
->   block/blk-cgroup.c | 46 +++++++++++++++++++++++++++++++++++++++++++++-
->   block/blk-merge.c  | 11 +++++++++--
->   2 files changed, 54 insertions(+), 3 deletions(-)
+  BUG: KASAN: slab-out-of-bounds in log_replay+0x205f/0x8c30
+  Write of size 4032 at addr ffff88804e0b4040 by task hunt/9480
+   log_replay (fs/ntfs3/fslog.c:4179)
+   ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
+   ntfs_fill_super (fs/ntfs3/super.c:1470)
+  The buggy address is located 64 bytes inside of
+   allocated 4048-byte region (log_replay, fs/ntfs3/fslog.c:4167)
 
-Does following patchset fix this performance problem? IO fast path no longe=
-r create
-or reference a blkg anymore:
+On our 7.4-rc5 build FORTIFY_SOURCE caught it first ("memcpy: detected
+buffer overflow: 4032 byte write of buffer size 3984") and hit BUG().
 
-[PATCH v4 0/3] blk-cgroup: store blkcg in bio before blkcg_mutex=20
-conversion - Yu Kuai <https://lore.kernel.org/all/20260920092351.2434283-1-=
-yukuai@kernel.org/>
+Fail the replay when the client records do not fit.
 
-It's been a while, I'll resend this reviewed set soon.
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
 
->
---=20
-Thanks,
-Kuai
+Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Needs a crafted image.  Tested with KASAN on d70570cf8003 (fs/ntfs3 as in
+mainline c3500c5ef648): 2 of 2 mounts hit this before (also with
+linux-next's fslog.c), 0 of 3 after; the rw mount now fails with EINVAL.
+The same image with ra_len 4000 (the copy just fits) behaves the same on
+both kernels.  Reproducer available on request.
+
+ fs/ntfs3/fslog.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+index bb8d40bb5869..8241992cf77d 100644
+--- a/fs/ntfs3/fslog.c
++++ b/fs/ntfs3/fslog.c
+@@ -4175,6 +4175,13 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+ 	if (t16 == offsetof(struct RESTART_AREA, clients)) {
+ 		memcpy(ra, ra2, log->ra_size);
+ 	} else {
++		/* The client records move to ra->clients, at offset 0x40. */
++		if (offsetof(struct RESTART_AREA, clients) +
++		    le16_to_cpu(ra2->ra_len) - t16 > log->restart_size) {
++			err = -EINVAL;
++			goto out;
++		}
++
+ 		memcpy(ra, ra2, offsetof(struct RESTART_AREA, clients));
+ 		memcpy(ra->clients, Add2Ptr(ra2, t16),
+ 		       le16_to_cpu(ra2->ra_len) - t16);
+-- 
+2.34.1
+
