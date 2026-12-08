@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731995;
-	b=KI4I49bxIgGR3dc+GdKvYTKPzdgBlwYlIlzl6Y5EP27wv4D90sQ1Sq5B9OmT5hjn1wJ0
-	 Wrv83pGHd1TDGNnk7cdJO6j3Z4BgFW3upAaKwvPrt0NOe1oVMZX+kqQCYDof1bE12OhMK
-	 StsggXji8eh33SGsYVQzQCaCiT8woZb/QmXrngS9wJ7wgUHNgrvm2Dy71qRnNPPupFdie
-	 hY4NzQ1CoTVVe0GpQNye1sgfENGtpUaZrCgfpzI7daFHuwE4PBIkiYjTCuTg458pdp+uz
-	 TGGJKBPsgtpojUfFwr0LU/wmvEsAwFobfymptkD4Uq/+OFD/z4CwDYBxyvLU6Td+hSA==
+	t=1796732051;
+	b=j60zoHEHKZTXnrzQWhK2bLxa8Y/tZzG0So6k88FmN5yrNg8kyqoszSHfeIsod7Re2vj6
+	 fHdmkhlBDG9mDzcudiLcnHgl8Y1DCWu9Pjzv5Ld7WS1QpvNtJDZJA7cOk2bSZoGEkn30N
+	 qCqNC/ZITHJU5YWFE/zco990/ZKJ2MzoPdR/rNlfkfmt5JDN2UY/MSK/bPXrZ4Q7J3fl0
+	 yAPn+tK5YBun26c5cdeyJRjGx2TkopyQFxIrpLHeft+FnjfmunYfOxiykYN4wWVghqPpX
+	 heyyQNmto9smZWnIiWJM1hxs4Zfg0Kh+mH5d6Z6F1XeQ37A+LY/mxCOx/sCgYHjSAQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731995;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=jWXNrXaVc4d/G+QisuZLvnc66uKaE9peu/JpuSycX6Y=;
-	b=17p01wkyXAWR8DiEkAZcLfexnzGmfdv1ekET67qZB9RlqL7s1q1taQ2QdBM7lGhRHtsQ
-	 p0Q61Roi399QYxGZGFHtGYryuhpBYcEan+bd1aGyRYpKLSiKfK53GAOwv8ZWPIowELaJi
-	 zdRiDU6OuyMkXr5zBDD0Gdm5Lr9zLonzPRqcY4OdPSI1H77oyoXUAg7TrR0B4cLBWrobJ
-	 zqjuNlNOOOTb9WmDCm9IkxyaosHO0H2uDoLinWOsoBbxkYJqfvmo+cGHwLTahfi8fW5IG
-	 CLyBLPjqLgwYVs/HmS1NqLVVyQrMSgAc7YkB0RN9lkoG1kxabE8aeaqbbgys1pRMUAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732051;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Xuz+bh0qoHLyKW+VHDISibJPpd9shnZGefvjdsaFdYw=;
+	b=qq1AzvEPBBFicB6T8DQVqq1Zt5uBsf51JpXAbqmJoulM/iadQYqw52ibjwZxVeEv4it1
+	 00IgbOgvMWF6i4oNoEDku8S6nD7usLv9rV34MbCIf7dcg8POo1+1I6x2DnfmdT2xD5lmG
+	 wKoIl6w9BwQOhrVLTK17PP6YS4x62OWxDckM4u++wa+aTT9xovWV9xT13vzhfcsY/xOV2
+	 0058KCBiRHyzxiypIut705uEKsPdBVpldYPdrkZIRqXll89CNYGKF6oeeZLo3Q8RFpHlt
+	 KVCL6NVPSOPMqfARGZUD81kXQAvldc9oMWFROAtmxSBoifwQRpzPtb6ZYcjKTjmgt6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7GuJlrh;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miKBoWO5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14D9606A687
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14D9606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722AE606A31D;
+	Tue,  8 Dec 2026 12:14:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7GuJlrh
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4dddb4066baso415068f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 04:13:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796731993; x=1797336793; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jWXNrXaVc4d/G+QisuZLvnc66uKaE9peu/JpuSycX6Y=;
-        b=f7GuJlrh0tmNpsOtFpUPSDJPLuRuCCSOiLRgOdNg2+o/JuFv1f1fY0kpcGydIimCMz
-         efLSPELTHuLYtKM2kf7AV4VaTh5ZvbMARy0LwFP4ZoMRAOweblBVxzONNZob+K29ly5y
-         5UVpbSfiaixrG4i8aePFIYWsU9chmX5sgxmySw63hkWd/WP66tDjVgeLPTOfA93Y5Etc
-         CC14lUxd3m8HHRMh3Zq+gKwmjkmncqc6WyQYADDmc/cqPHFTWCjHp8L01XXdixPWV8yA
-         oayLeAwORp5OAAJHAG6KjcSLssXnJPexMDcI+aJnbZowLYSGgx2Q1CJ6CgYBDqR3DIZY
-         vjuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796731993; x=1797336793;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jWXNrXaVc4d/G+QisuZLvnc66uKaE9peu/JpuSycX6Y=;
-        b=QnUhJsFhlRfDcrmUby+s93mvsLjDKnQBAQzWYluedVUUmYlsX2gpC2XBfowWf6sbH6
-         3XaJucpIqs9z47EILi7MiB6K/N1+cPqIYx9EujQVjhVBUDj7BBjlQfJJoEJOHSLxYg4C
-         4lNuaAt4zJs/Eoi/fUgm/i55C8JSzXLeMsfY9zD6Z8mTnF1eQFJWjaxYRVLG6tuNEAo/
-         FdodDmYvCF+RTeeTVEsBk77WHzY5e5koLCraI4Gp1pj7YviLhNw6eX5rS+OhYVXE8uen
-         vd5RTNh1BmLjiAxr5RRqU2S161pjdtGiHLWDOObq/Au8VL126YBMKtOXjWEVFaOFm0g+
-         V64g==
-X-Forwarded-Encrypted: i=1; AL+hErGxLXLPlI0SlGGpns2s+y5Ek7fFTiXBwkN/suOQ2zBpDedYCtdPATP/zzKdOzHIFbZ9nSUI2j2W2fe9Abs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGD2sBX+3R6ydkr37RddWjYNMmZ3PA/iIhQx343iO86D+raek81
-	5KekI09qirmP9QdnCMPD/wm8uu9ICVbQI1wo7FKupXwqL1H3Su+jQ/ejdXRbzP6cKeXCoMKWRRU
-	ePBTjBI/9JpiB4A==
-X-Received: from wrpg13.prod.google.com ([2002:adf:f3cd:0:b0:48f:c51a:3a5f])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:4a08:b0:499:527f:ce55 with SMTP id ffacd0b85a97d-4dd83ddb9bamr5588261f8f.27.1796731993036;
- Tue, 08 Dec 2026 04:13:13 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:13:09 +0000
-In-Reply-To: <20261208120928.224840-1-jpiecuch@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miKBoWO5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8D511F00936;
+	Tue,  8 Dec 2026 12:14:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796732051;
+	bh=Xuz+bh0qoHLyKW+VHDISibJPpd9shnZGefvjdsaFdYw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=miKBoWO5bK/Ed30xHhQUyv9yEvrjPQTtSiv7QGmJRi3YBZ/iv1/g9qiPEYIpa3QYX
+	 +FONn4tHPbeGVMZDU7AT9YThbCJl8Bgbz4YODFo04GnW2IRC1KGfPxr6xQjaxQJLXT
+	 O21pNgd5MlFm6f3HjE9cyAcqsTrTIKZY0mowYx8PYjTzhw3UMShi7Zmr65E1lHzgtz
+	 AU0zw4o3eu3Wn9tS34PvyXqUn44Ab2sPmMv/ynj9ChyN+G3aFHbZb0PblZUks+yfh0
+	 ogyiXBeV1FQYGnNfWA7AghPzIJGVNBO5tAb0/NCJxnr3ygwx8rhKhJR4BRGQXCJe1F
+	 dsgrGhmYUyx0g==
+Message-ID: <sashiko-outbox-256423@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
+ <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,178 +60,113 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208120928.224840-1-jpiecuch@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208120928.224840-4-jpiecuch@google.com>
-Subject: [PATCH 6.18.y v2 3/3] sched_ext: Fix this_rq() assumptions in
- dispatch kfuncs
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Tejun Heo <tj@kernel.org>, Andrea Righi <arighi@nvidia.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kuba Piecuch <jpiecuch@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 12:14:10 +0000
 
-From: Tejun Heo <tj@kernel.org>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] net: stmmac: qcom-ethqos: Fixes tag cites wrong commit
+  5c2215167d12
+- [Low] net: stmmac: qcom-ethqos: commit message cites wrong loopback
+  clear path
+- [Low] net: stmmac: qcom-ethqos: redundant core_type check in
+  qcom_ethqos_probe()
+- [Low] net: stmmac: qcom-ethqos: use stmmac_do_callback() in
+  qcom_ethqos_dma_reset()
+--
 
-[ Upstream commit 3dd52416e44a70bc993adb96d2e0d71b9ea21359 ]
+commit 41f78021eb0a32b97cfebfe0f7e09c485a4969d9
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-Under core scheduling, dispatch runs from within the core-wide pick and can
-target a sibling rq, so ops.dispatch() may execute on a CPU different from
-the dispatched rq's. Several kfunc paths assumed the two always coincide:
+> net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
+>
+> After a functional safety error (TXUES), stmmac_reset_subtask() performs
+> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
+> the SerDes. When dev_open() calls stmmac_reset() shortly after
+> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+>
+> Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
+> before each DMA reset, providing an internal clock reference independent
+> of the external PHY. The loopback is cleared by ethqos_fix_mac_speed()
+> on subsequent link-up.
 
-- scx_dsq_move() decided whether an rq lock is held by testing this_rq()'s
-  rq flags and lock-danced accordingly. A dispatch for a sibling took the
-  unlocked-context branch and acquired the source rq lock on top of the
-  already held dispatched rq lock which could deadlock.
+[Severity: Low]
+Is this description of how loopback is cleared still accurate?
 
-- scx_bpf_sub_dispatch() dispatched this_rq() with its stashed
-  sub_dispatch_prev, which is NULL when dispatching for a sibling.
+ethqos_fix_mac_speed() no longer exists, and neither
+ethqos_fix_mac_speed_rgmii() nor ethqos_fix_mac_speed_sgmii() touches SGMII
+loopback.  Since 834c72ca306c ("net: stmmac: qcom-ethqos: move loopback
+disable to .mac_finish()"), loopback is cleared in ethqos_mac_finish_serdes=
+()
+via plat_dat->mac_finish rather than on link-up.
 
-- finish_dispatch(), scx_bpf_dsq_reenq() and scx_bpf_dsq_nr_queued()
-  resolved SCX_DSQ_LOCAL to this CPU's local DSQ rather than the dispatched
-  rq's. The latter two are callable from other rq-locked operations too,
-  where SCX_DSQ_LOCAL now likewise resolves to the op's rq. This changes
-  behavior also without core scheduling, e.g. for ops.enqueue() running a
-  remote wakeup on the waking CPU, and is intended: which CPU happens to
-  execute an operation is incidental, the op's rq is what it is operating
-  on, and the resolution now matches the insert side where SCX_DSQ_LOCAL
-  dispatches land on the task's rq.
+> Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety I=
+RQ")
+> Co-developed-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+> Signed-off-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-Use the rq tracked by scx_locked_rq(), which is set to the dispatched rq
-around ops invocations and NULL in unlocked contexts.
+[Severity: Low]
+Does the Fixes tag cite the right commit?  5c2215167d12 ("net: stmmac: Add
+driver support for common safety IRQ") only added common safety IRQ handling
+without touching dwmac-qcom-ethqos.c, and qcom_ethqos_set_sgmii_loopback()
+did not exist there, which would break automated stable backports.
 
-Fixes: 4c95380701f5 ("sched/ext: Fold balance_scx() into pick_task_scx()")
-Cc: stable@vger.kernel.org # v6.19+
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ jpiecuch: The bug affects 6.18.y because balance_scx() runs
-  balance_one() for SMT sibling rqs under core scheduling since commit
-  7b0888b7cc19 ("sched_ext: Implement core-sched support"). Adapted path
-  to kernel/sched/ext.c, kept scx_breather(), and dropped the
-  scx_bpf_sub_dispatch() and scx_bpf_dsq_reenq() hunks which do not exist
-  in 6.18.y. ]
+Should this cite 3c466d6537b9 ("net: stmmac: qcom-ethqos: enable SGMII
+loopback during DMA reset on sa8775p-ride-r3") instead?
 
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
- kernel/sched/ext.c | 45 ++++++++++++++++++++++++++-------------------
- 1 file changed, 26 insertions(+), 19 deletions(-)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..e1c8451d5371d 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -632,6 +632,25 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_pri=
+v,
+>  	ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE_SGMII=
+);
+>  }
+> =20
+> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
+> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. a=
+fter
+> + * a safety error brings the link down). Without this loopback, the DMA
+> + * reset bit never auto-clears and the reset times out.
+> + */
+> +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat =3D priv->plat;
+> +	struct qcom_ethqos *ethqos =3D plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +
+> +	if (priv->hw->dma->reset)
+> +		return priv->hw->dma->reset(priv->ioaddr);
+> +
+> +	return -EINVAL;
+> +}
 
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index e22b8326a966..bd1d84f8179b 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -2082,7 +2082,7 @@ static void finish_dispatch(struct scx_sched *sch, struct rq *rq,
- 
- 	BUG_ON(!(p->scx.flags & SCX_TASK_QUEUED));
- 
--	dsq = find_dsq_for_dispatch(sch, this_rq(), dsq_id, p);
-+	dsq = find_dsq_for_dispatch(sch, rq, dsq_id, p);
- 
- 	if (dsq->id == SCX_DSQ_LOCAL)
- 		dispatch_to_local_dsq(sch, rq, dsq, p, enq_flags);
-@@ -5818,9 +5818,8 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- {
- 	struct scx_sched *sch = scx_root;
- 	struct scx_dispatch_q *src_dsq = kit->dsq, *dst_dsq;
--	struct rq *this_rq, *src_rq, *locked_rq;
-+	struct rq *p_rq, *src_rq, *locked_rq;
- 	bool dispatched = false;
--	bool in_balance;
- 	unsigned long flags;
- 
- 	/*
-@@ -5836,19 +5835,23 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- 		return false;
- 
- 	/*
--	 * Can be called from either ops.dispatch() locking this_rq() or any
--	 * context where no rq lock is held. If latter, lock @p's task_rq which
--	 * we'll likely need anyway.
-+	 * Can be called from either ops.dispatch() holding the dispatched rq's
-+	 * lock or any context where no rq lock is held. If latter, lock @p's
-+	 * task_rq which we'll likely need anyway.
- 	 */
- 	src_rq = task_rq(p);
- 
- 	local_irq_save(flags);
--	this_rq = this_rq();
--	in_balance = this_rq->scx.flags & SCX_RQ_IN_BALANCE;
- 
--	if (in_balance) {
--		if (this_rq != src_rq)
--			switch_rq_lock(this_rq, src_rq);
-+	/*
-+	 * Under core scheduling, dispatch can run for a sibling rq, so the
-+	 * locked rq is not necessarily this CPU's.
-+	 */
-+	locked_rq = scx_locked_rq();
-+
-+	if (locked_rq) {
-+		if (locked_rq != src_rq)
-+			switch_rq_lock(locked_rq, src_rq);
- 	} else {
- 		raw_spin_rq_lock(src_rq);
- 	}
-@@ -5860,7 +5863,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- 	 */
- 	scx_breather(src_rq);
- 
--	locked_rq = src_rq;
-+	p_rq = src_rq;
- 	raw_spin_lock(&src_dsq->lock);
- 
- 	/*
-@@ -5876,7 +5879,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- 	}
- 
- 	/* @p is still on $src_dsq and stable, determine the destination */
--	dst_dsq = find_dsq_for_dispatch(sch, this_rq, dsq_id, p);
-+	dst_dsq = find_dsq_for_dispatch(sch, locked_rq ?: this_rq(), dsq_id, p);
- 
- 	/*
- 	 * Apply vtime and slice updates before moving so that the new time is
-@@ -5889,14 +5892,14 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- 		p->scx.slice = kit->slice;
- 
- 	/* execute move */
--	locked_rq = move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
-+	p_rq = move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
- 	dispatched = true;
- out:
--	if (in_balance) {
--		if (this_rq != locked_rq)
--			switch_rq_lock(locked_rq, this_rq);
-+	if (locked_rq) {
-+		if (locked_rq != p_rq)
-+			switch_rq_lock(p_rq, locked_rq);
- 	} else {
--		raw_spin_rq_unlock_irqrestore(locked_rq, flags);
-+		raw_spin_rq_unlock_irqrestore(p_rq, flags);
- 	}
- 
- 	kit->cursor.flags &= ~(__SCX_DSQ_ITER_HAS_SLICE |
-@@ -6328,6 +6331,10 @@ __bpf_kfunc void scx_bpf_kick_cpu(s32 cpu, u64 flags)
-  *
-  * Return the number of tasks in the DSQ matching @dsq_id. If not found,
-  * -%ENOENT is returned.
-+ *
-+ * %SCX_DSQ_LOCAL resolves to the local DSQ of the rq the current scheduler
-+ * operation is locked to - e.g. the rq being dispatched for in ops.dispatch() -
-+ * or the calling CPU's when no rq is locked.
-  */
- __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
- {
-@@ -6344,7 +6351,7 @@ __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
- 	}
- 
- 	if (dsq_id == SCX_DSQ_LOCAL) {
--		ret = READ_ONCE(this_rq()->scx.local_dsq.nr);
-+		ret = READ_ONCE((scx_locked_rq() ?: this_rq())->scx.local_dsq.nr);
- 		goto out;
- 	} else if ((dsq_id & SCX_DSQ_LOCAL_ON) == SCX_DSQ_LOCAL_ON) {
- 		s32 cpu = dsq_id & SCX_DSQ_LOCAL_CPU_MASK;
--- 
-2.56.1.987.g2ec0ab4260-goog
+[Severity: Low]
+Can this use stmmac_do_callback(priv, dma, reset, priv->ioaddr) instead of
+dereferencing priv->hw->dma->reset directly?  That matches stmmac_reset() in
+hwif.c and also checks priv->hw->dma for NULL.
 
+[ ... ]
+
+> @@ -951,6 +970,8 @@ static int qcom_ethqos_probe(struct platform_device *=
+pdev)
+>  		plat_dat->serdes_powerup =3D qcom_ethqos_serdes_powerup;
+>  		plat_dat->serdes_powerdown  =3D qcom_ethqos_serdes_powerdown;
+>  	}
+> +	if (plat_dat->core_type =3D=3D DWMAC_CORE_GMAC4)
+> +		plat_dat->fix_soc_reset =3D qcom_ethqos_dma_reset;
+
+[Severity: Low]
+Is this core_type check needed?  qcom_ethqos_probe() unconditionally sets
+plat_dat->core_type =3D DWMAC_CORE_GMAC4 earlier in the same function, so
+plat_dat->fix_soc_reset can be assigned unconditionally.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-safety_fix=
+-v1-0-ff8edc23f44c@oss.qualcomm.com?part=3D1
