@@ -1,49 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740603;
-	b=G9fLHCrY5aWoAJlmizfK3FTR6U/EZgEkaEy6jTyk6srBkOvWC/rBIqvtIKPQ4gtTha3R
-	 jZr/9atE31VWCTsRhmuzNLcl3V5xBiA6CqG7QqkqM42lMUjA9qAEG+2o3r2GbwIoPslOd
-	 GAgb1Wuld0xzo+rucbtZwKR4UsInTwtnlPsIy4AkrpqbsZa+hXoBqnkVwSX/4djhE/L+U
-	 t9PPCb15ZHdckt2LO6OZMcWYFZmWsfgxNJcvodTsI+Lcd5iWwJ7kNaNFyT6QiezsOzDdG
-	 zuCreP6yBVHbDodL6yGZ1xVgamqSd7nb2urM/L/nsgXtDNL6VggHOoXwWO3hQh80ZlA==
+	t=1796740638;
+	b=Uui+HetnCQ1G/fWZSE1NwSz/9V5U6MoHQrRaPYneDC+Wp3tO2Gu7kWkWcygrEeO7shm5
+	 FGs8ULYjqVFHSAyRzeeO292u4EFHrSLUjQh+p75+lPSLW8ofi7D+R5ksbgVKEQ5+TxgFm
+	 kqfbuJDViXx3n28RSXZCaKJErWczcshMasBqpy3ng/SiYGHMNu1m4IdDPwjzuxOD7CyjS
+	 iGDbKY7UfJcjBBRh5NZGq9uFMs11VLeGqDMiQs81WelwsYL1M4DGPX9gHlc09WA4fuL2P
+	 /2Qs70mFgjfJ3LsgXlTVo0uIP9MILhM2ReORCkDKlAJbaKfIIwZbxNcsSZ9S8ckdnSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740603;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=P05LIOl6uXCl336nzL0LNt6gSuwbFTuLv16DjQ8kq1Q=;
-	b=cAPVEqVMMPY6jC4mAsxC6XVP7JpH5yms3qiDlEcGDIsg23+lOnUCtC/lz0pHBQUcGtGs
-	 tbOoiUgedrw/LaMgJ5E87usdzx0VxETlPEhDFN1SCCrz/o2JHXO/pYwaa2NoCbwimEcTj
-	 BNt3VNg+bxs46BnADY9ld4m9pqeShzuCpxsVlh74QSWnS96HnykYSCg860bIBWWgZAKzV
-	 g9UZ5lWXLx7KyJmtUGp7vSqkspzN0wk6Up3bKeKKwSZJ7bIUHpu3CG0CbrAndgL/DLdeP
-	 XdPd8YQuNyRXVslTB1eZ2RD4bQGQmhty8zjal3RU5LukNXy0vvg/bUCoBw7BPjcZwQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740638;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Cq3jLZ5dbVQ2JgYp0iGAnilgx2cUCe2DyjSa8+fduVQ=;
+	b=MCoq6yqsmtKtuJcFpxHN32mrLRGfhVZ487IoZZQ6cL1/eskeGFiEwrHIbm/YnWcwNG0j
+	 NedX+PZQvMViIak2tE8hZm45JwBD6hHSCrT4vAiTOVouqexTxDeESdsoWTXtpDdSrODx1
+	 UVmb14BKUrXiNmT4NaNA3db8gZb31e2ohIfsZKJIRTjvVlnorp4VgVugZFJN8fXGya354
+	 /NqzGFr1AAKtLh+kW38A96bCNXP4U67j/GuUdkPGh0A1CkQiQY2ZNMjYP4UCWCb/3y1T/
+	 UR9ne7ID7Z+jKQNwp17ylCIWcmEDsdww5dj18/hbusoLdN4C7KMKFIeY4HPbEkM6TGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rEJcJ5Yj;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2009606A31D;
-	Tue,  8 Dec 2026 14:36:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2009606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9XVYyFY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43124606A333;
+	Tue,  8 Dec 2026 14:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rEJcJ5Yj
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4EF971476;
-	Tue,  8 Dec 2026 06:36:39 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E04833F632;
-	Tue,  8 Dec 2026 06:36:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796740602; bh=1IXGI+bhfepbUqcjf6aHGhCp5hpZgmwDQ9b6GeNmd3A=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rEJcJ5YjJXquvFQJUWmy7pMElIjrN4rS3lcyFxeJvlEqJhx6cqt8sgqpAgvHv/lo0
-	 WXnVOdbio97hHILHbDR7FxHQsb55FZPq3fBuBywpX0g9q+rmtcCBZGRLIXg7rg1DqK
-	 psXfO4JjOFXW5GjviH3gdBXV7C7MsulWKuJhGAcM=
-Message-ID: <5467354b-4403-4b60-bb8d-024dda9a5ece@arm.com>
-Date: Tue, 8 Dec 2026 15:36:37 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9XVYyFY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3B01F0092B;
+	Tue,  8 Dec 2026 14:37:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796740637;
+	bh=Cq3jLZ5dbVQ2JgYp0iGAnilgx2cUCe2DyjSa8+fduVQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Z9XVYyFY+zl7KAUH/MJ7JTiTK9R6W0HQTTx9hszgUtmFyw14fTERqJt8uIVm+2Vga
+	 TKUxDCr+r1IJjra3s3CGbED+QCmejqo3/3rn9FsGyf/zXPgrDaF1NTIc+ENChuJ/yz
+	 MmcdjhUTQMgB5KF/FHlawKIS6HSo2P88uM9D2OSU=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,46 +46,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Hans de Goede <hansg@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
- <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
- <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/2] docs: coding-assistants: Tell assistants to search
+ the lists for an earlier fix
+From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org, 
+ arighi@nvidia.com, rostedt@goodmis.org, tj@kernel.org, 
+ konstantin@linuxfoundation.org, ljs@kernel.org, 
+ laurent.pinchart@ideasonboard.com, kernel-team@meta.com
+In-Reply-To: <f538b63fff4c976a2d33d35d9986743e21568d6e.1796704776.git.chris@chrisdown.name>
+References: <cover.1796704776.git.chris@chrisdown.name>
+ <f538b63fff4c976a2d33d35d9986743e21568d6e.1796704776.git.chris@chrisdown.name>
+Date: Tue, 08 Dec 2026 14:37:09 +0000
+Message-Id: <179674062993.79773.12632156565287114476.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3696;
+ i=konstantin@linuxfoundation.org; h=from:subject:message-id;
+ bh=Tb1AhASkpiVzf8+HYtzma7IZalLTHp0Dfri1t2kNT2E=;
+ b=owGbwMvMwCW27YjM47CUmTmMp9WSGLIlxCQKknzXPzukFHTiCa/9zs2X924888F6/zv29SZHV
+ zR/W/hMtqOUhUGMi0FWTJGlbF/spqDChx5y6T2mMHNYmUCGMHBxCsBELoQx/C9M17r1/Q0fkzvv
+ V8WKjHe3vwQvMTxz35Wv5E4ZV9MqgX8M//S+3eaoPLh65zGBrcXHr1vJCF6xm/jFvK239VJRh01
+ BJQMA
+X-Developer-Key: i=konstantin@linuxfoundation.org; a=openpgp;
+ fpr=DE0E66E32F1FDD0902666B96E63EDCA9329DD07E
 
-Hi,
-
-On 12/7/26 17:41, Mark Brown wrote:
-> On Mon, Dec 07, 2026 at 05:20:23PM +0100, Andre Przywara wrote:
->> Hi Lee, broonie,
+> This would have helped recently with a sched_ext fix [0]. In that case,
+> the LLM checked that v7.4-rc5 still had the bug, wrote a reproducer and
+> fix, and the patch was applied shortly minutes after it was posted.
+> Unfortunately it then was backed out shortly afterwards because a fix
+> for the same bug had been on the list since May and was acked in June
+> [1].
 > 
->> On 11/27/26 11:37, Jerome Brunet wrote:
->>> This patch series adds support for the X-Powers AXP318W PMIC, which is
->>> used recently on new boards with Allwinner SoCs (the A733).
+> Obviously this isn't really deterministic, but in my tests with a few
+> existing pending patches that aren't in the tree, this does seem to
+> cause Claude Code to notice that it is doing work that's already on the
+> list.
 > 
->> Is there any chance you could take this series and put it in next?
->> If I understand correctly, you were fine with it, there was just a conflict,
->> which Jerome fixed by rebasing on -rc2?
-> 
-> It's a MFD series.
+> Link: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home [0]
+> Link: https://lore.kernel.org/r/20260624091648.271891-1-quzicheng@huawei.com [1]
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  Documentation/process/coding-assistants.rst | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+>
+> diff --git a/Documentation/process/coding-assistants.rst b/Documentation/process/coding-assistants.rst
+> index 562ebf3114da..95ee1d7a1a30 100644
+> --- a/Documentation/process/coding-assistants.rst
+> +++ b/Documentation/process/coding-assistants.rst
+> @@ -54,6 +54,15 @@ these steps:
+>     attempting to create a reproducer to demonstrate it. Lacking it may cause
+>     the report to be ignored, as many unverified bug reports sent to maintainers
+>     happen to be invalid. Stop here if it finally looks wrong.
+> +#. Before writing a fix, search the mailing list archives for an earlier
+> +   report or fix of the same bug. This is important, because patches that were
+> +   posted but not merged do not show in the git tree. You can use
+> +   ``lei q -I https://lore.kernel.org/all/`` to search for them, and use
+> +   ``b4 mbox`` to fetch a thread. Search for the names of the functions
 
-So you mean it's purely Lee's decision then?
+I think `lei` is unlikely to be installed locally, so I would replace
+`lei q` with a curl call:
 
-Would it be fine if Chen-Yu takes just the binding patch from this 
-series through the sunxi tree, so that he can merge the DTs already? Or 
-would that create more headaches because that might collide at some point?
+    #. Before writing a fix, search the mailing list archives for an earlier
+       report or fix of the same bug. This is important, because patches that were
+       posted but not merged do not show in the git tree. You can use:
 
-Cheers,
-Andre
+       curl -sG -A 'coding-assistant/1.0' https://lore.kernel.org/all/ \
+            --data-urlencode 'q=QUERY'
+
+       which returns a short list of matching messages. Keep the ``-A`` option:
+       lore.kernel.org may refuse search requests that use curl's default
+       User-Agent. Combine these search terms:
+
+       - ``dfn:path/to/file.c``: patches that touch a file
+       - ``dfhh:function_name``: patches that change a function
+       - ``abcdef123456*``: the start of the ID of the commit that introduced
+         the bug, as used in Fixes: tags (keep the ``*``, because tags may use
+         more than 12 characters)
+       - ``d:YYYYMMDD..``: skip messages older than this date
+
+We should also instruct the agent to use --minimize with the b4 call,
+because that will help significantly reduce the amount of the model
+context the mbox will consume:
+
+       To read a thread from the results, use ``b4 mbox --minimize -o- MESSAGE-ID``.
+       If b4 is not available, fetch the whole thread as an mbox directly::
+
+       curl -s -A 'coding-assistant/1.0' \
+            https://lore.kernel.org/all/MESSAGE-ID/t.mbox.gz | zcat
+
+       or a single message from ``https://lore.kernel.org/all/MESSAGE-ID/raw``.
+       MESSAGE-ID is written without the angle brackets.
+
+       If an earlier report or fix exists, stop here and tell the user about
+       it. If the archives could not be searched, say so explicitly.
+
+-K
+
+-- 
+Konstantin Ryabitsev <konstantin@linuxfoundation.org>
