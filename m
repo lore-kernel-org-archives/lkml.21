@@ -1,73 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765310;
-	b=u1W71HBisNcpPjgOXqbt99by3AXOqMPzMDWIBrRSdGI88fcCEPeTQZ9NtiCEpaxCKV3V
-	 GlHzgxr1GSEAkgJ/R6dhWxtPe/J29+nbF4henZZz6W130KVKlEwif3W8HelyXf5AK27S7
-	 VTksFKonB7f5kOoYFsU6Fu0AHsiQI8kFe0+tKnROJThlkFSB6xiK8HGcATPdn2xUc5dzY
-	 HAC7FHe4xg1IPCJRrVRSo3bjucXiwCmlri+TIqJXD2Uc9I7BXRhuiJacp0G6JExUdYqeK
-	 usLI65DoDIILkJp3Oiy/JaHuhBXor+YdVRYyJYUhw/efhiYzLV5Cm9uaeQ0Uyq/OXcw==
+	t=1796765323;
+	b=2U0ske/F7GpSaBZlxht0MjBh8cEmSKGB3kGTWIjUCizDcoc5IpsxhGf6g98i3NHY7N+l
+	 PXibBejnZgWVXrf3ZOc6GzaS4GDQKCkKd7WlAScE1ifDH7zdBHy7dCALbY3OvEWp67qpZ
+	 i8ZzEU4h7YFtRXqkx3spj7jKz2OSJOk7fjXFgl7ahpFva6qroFWRUFWYfG4jMJ3eO+36W
+	 YH0OzqJPYrN/8VTGQxK2avBHowM/8M0TFzVhYF5RsJE6frWPE+u78tGtrlW6Mn5FROujq
+	 1AZ+ZLQZd3AFCFIH2yoUHIx9LFer7kQFgZdP1OdBPU3/2JEW/9utwP4RsF9vjEe5n1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765310;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=tnIa20wDSuzO5C6ExBReFixA+xnq4C0j6BJvYY3Oflk=;
-	b=oc+XX/6CRxLBa//4yS/CGg9nlRiC3MAzzp/oIEpMhwNFOuALFL2wCbMinOOQci96gZ12
-	 a/WB21pqZ9VMUVO8HAJjvn5lVO5bbaknZgfqrhjCkR2083gAAIRffuYihtqWDU10aQLBG
-	 0cd3a6ZUaCNnHjp7v7lunywRNwMEwslD88orAMVYUXD7d5uTHZfwqFiEDT1m69BjDXNdZ
-	 AwoxYHjrx1qfVyvoBI+nhQtpOcifLOrU0fMc2T46d8SC55DWV/zZ36A4+wzgivvd7gHU+
-	 aE7jDafyNWCgKjP22TNqKhQun3eUrCbbKaa4Tnv3+I95PLfYGY8PZgUIEcZd0YIlAsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765323;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=GCxcnpyJOkhkCnFTSDXAWaoaYklrYlGkAc5QZu77HWw=;
+	b=h5uP0SfzICebr/e6M5apDU2JOsChxHk3UDag5BgIWg5Y2t3OunYlDFOEXrEmiNf28p75
+	 6LEXVKhqDyp8AVn9BuNsSL5ER9ViDbD4NoagVXv+uOXMADxsut4+mBTo086x4ExbELm6G
+	 vufnYAOGWwVqVp4UJIbnxJ+rj5oFT3ojrRc6P24bhfvwifw4nhNC4GNamVd20vzDSl492
+	 v4iwp8NlQ1BYGo6zg5Um17ImADvqpTAFRn3AsERjLIZgHBXRDaYNq+hOmD2N37PhYnYQA
+	 dtR7UqpQrD0/W4QzVy9CLAUxesssjoclpnnpxN0tr8t5cbNOicWOM+rsOtL2svqigUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mprVmFPK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="HmG/N+IM";
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AAC5606A334;
-	Tue,  8 Dec 2026 21:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2927B606A32D;
+	Tue,  8 Dec 2026 21:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2927B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mprVmFPK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A214C1F00A11;
-	Tue,  8 Dec 2026 21:28:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765310;
-	bh=tnIa20wDSuzO5C6ExBReFixA+xnq4C0j6BJvYY3Oflk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=mprVmFPKaFr9oi2awaLkK8+g2JleUV8hMcceeQfg4RJI6ep0qboc01w6spVIIHamY
-	 j/c2D50OadXnEt9g/u2WmeOcWHU7KJoq9+vUlSsTBpuZtU+Ui5KN64Xv2EuX3DzjfK
-	 urq7Rnj4gltgKZlZDI6wofG22cvlb4Ou5fG7r4F0ouEiYWVeF6DpTUCU/P0ev1++yM
-	 shwtuFez4h3kEsotit8N9W4ZkkLrEn5kAQ3ZFwVAkZp5zENBMjFzX4gIDBDpWsrmpv
-	 mGCR58og14z0kBOeZdIAceWo28Q9+sq/xv2FuKYX8u/hmh1qwExzkzpqhm4mdAkoGT
-	 1o6NfCmWEPLDg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 28E12780043;
-	Tue,  8 Dec 2026 16:28:29 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:29 -0500
-X-ME-Sender: <xms:fHYYa_3UPs08Fbq4W7W-KjbcN3j8lrOu6qAdNVxBxq7h0s_WLEV4Mg>
-    <xme:fHYYa47R5nHcqv81k6rbzjqMTZe86mEwLzGm_lY0DOgZCeR9DP4FCHfiRRn7Gb_ax
-    wjgTup7ej-PoY-K21rKkYf4NnPqGmtdjXh96CCwQlKS63ofR5Uyelc>
-X-ME-Proxy-Cause: dmFkZTF9VP4PPz/tYZOpnSRrn1RPwwCeklsJ8zUq1c7LxnEiliLM40EPxT4RUXpUaqSGQz
-    4adNt0PFEipy5bTyR5HtzX3xY+SLNIy17pKYedO13tEeDo5nwTyxfS/eDm/8dx74ez6tGq
-    5lHkVKG1r5eS3sEkh3XoVaFjYUNO2bbOytdiYx+/C3+QrF4kk0fLXKfcrPBHjD7KZq4ntW
-    HMsPQgrdGcenfoVsh85xXhbHYaUx7XRxbEcM78g2RtoN0F8+t2CTwufKX+FU/TcQNLAmXJ
-    lvRNIS8A2DJZ52QWWuT5iFjHEOUuR/QKYJSXIXBeTYG15AqnOou1Ou57uIh6iMNSW0yOll
-    RvVNvDHp+fXY86RdtjE6Mepuy8YWqIRXZ7LZ7OHFyG1n5kdUIgRICWHq/J6SvMmhiAe6Yn
-    bPaZIbodp1qjB9k+vCule52rcDL0c5AbhSryksgY4T7xdNrb6kqxv/V6ReGPgR5clNyx+y
-    c+xAj9CuMUt6sjqsiZB+3nzQfB6AoiQURvVjV75i3+P9HWPBiLnecC4dLGBMHnRU7EvLUh
-    TY3YyMaPUueILslUhujWgWJIyLcucfGZU1a0gv7+F7rtuUsiGpM9klfmB5HyHL0Pd+0knO
-    Z+clsGPmOD540NGZXrsT/+ZDe2Q6dUZQNgr8bfq8QgdNXM20cs0OcbFXOX7w
-X-ME-Proxy: <xmx:fXYYa2AdcNTlbNGvLzli5_pZDepi2Bo7Qpg0tDHwhgfKrST3z32mVA>
-    <xmx:fXYYaxTLE8SEQzkICAVPlD7bWii5Ab5jgcSGtC8tqVYlSwZ-11X6Zw>
-    <xmx:fXYYayefFgHJknB5pUcgVReyNSjiJNsXHJJ60z2mgmW2OtP8BOvB0w>
-    <xmx:fXYYa8pjMZnqkh0Hpr_aws6gH50ZO0KBinh82I5N_qaB_QYu8jzO0A>
-    <xmx:fXYYa6Y7uZ5YFgHFz0ayyj7pIg-sHZXLM0bDHDmn_qbfj1Iogeqe-kwD>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id CA22FF60088; Tue,  8 Dec 2026 16:28:28 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HmG/N+IM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796765323; x=1828301323;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=Bv+KzTZ7ajWXaAJYrISPUVby8tYrRRd91UqawHuu8Wg=;
+  b=HmG/N+IM8Tmms4w8UYjm8eEHKkbOTT0YfP/0AtK2aJSMyp3Qnm+4auag
+   ivcq0h61wLwlp6J5luTqGn4blNO0zbLr/6tQ71IgF9MLFKQ28tdhaxJ7E
+   hESKqNH68os65qC6ueiYN9FJDc/qlkWGr63MxPUCBjCU22CO8yytlwmpo
+   2MAFrAX0+V+22rs03c/HgO/9L+yglVMq+uLYP+XnV3R1eVg1EbUU89i8B
+   F7IIh6CZ/a4GhTCVmJX3fxyS0/i4HyxjLbrioVbJdi/1RAUzYT3vZQYCI
+   bKbZ9ojq/3Mn6f6NRHLED12x+ZCfGWdPqGjo/2c7K3EDUKLvJMU0dkUhQ
+   w==;
+X-CSE-ConnectionGUID: AnbAV0YDSf6nmzDxjNwQXA==
+X-CSE-MsgGUID: 88FNyXWFS/Go6U3Karo3XA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="70071"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="70071"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:28:43 -0800
+X-CSE-ConnectionGUID: m2hyJS4VQR2tQxFDYE5vAA==
+X-CSE-MsgGUID: 4yEFIo75QmG+me3T0iJwMg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15227665"
+Received: from vverma7-desk1.amr.corp.intel.com (HELO [192.168.1.200]) ([10.125.108.202])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:28:43 -0800
+From: Vishal Verma <vishal.l.verma@intel.com>
+Subject: [PATCH 0/2] Update Vishal Verma's maintainer entries and email
+Date: Tue, 08 Dec 2026 14:28:28 -0700
+Message-Id: <20261208-b4-vishal_maint_update-v1-0-0ec55310424b@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,59 +75,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A62GmMU3vmcs
-Date: Tue, 08 Dec 2026 16:28:07 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
- "Rik van Riel" <riel@surriel.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev, linux-mm@kvack.org
-Message-Id: <20261208195337.14861-4-mason@kernel.org>
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
-Subject: [PATCH bpf-next v4 3/7] tsacct: don't read the leader of a reaped thread
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QqEIBCF4VeJuU4wWyJ6lYgYdaqJslCLIHr3d
+ bfLD875bwjkmQI02Q2eTg68uYQiz8BM6EYSbJNBSVUVStZCf0RaTbj0K7KL/bFbjCSMrC1WpUa
+ rB0jn3dPA1z/cdq/DoWcy8VeD5/kClKbg1XoAAAA=
+X-Change-ID: 20261208-b4-vishal_maint_update-c08da63badbf
+To: nvdimm@lists.linux.dev
+Cc: linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal@kernel.org>
+X-Mailer: b4 0.17-dev-e5168
+X-Developer-Signature: v=1; a=openpgp-sha256; l=717;
+ i=vishal.l.verma@intel.com; h=from:subject:message-id;
+ bh=Bv+KzTZ7ajWXaAJYrISPUVby8tYrRRd91UqawHuu8Wg=;
+ b=owGbwMvMwCXGf25diOft7jLG02pJDNkSZS369+us3PYK8HOufPkquKGUOcGiT+BWU99r8yjOA
+ 6H/6ks7SlkYxLgYZMUUWf7u+ch4TG57Pk9ggiPMHFYmkCEMXJwCMJE1LYwMv3InRws8O9w1aYWD
+ pHxFS+0F1/7ETMs1ccybXm75On0BG8NfkQfCy7lrhV5IOYr8T4wKmG0SOyWy8anxuX79196PkkP
+ 4AQ==
+X-Developer-Key: i=vishal.l.verma@intel.com; a=openpgp;
+ fpr=F8682BE134C67A12332A2ED07AFA61BEA3B84DFF
 
-taskstats causes a use-after-free if a process exits while the stats of
-one of its threads are being read.
+My Intel email will stop working soon.
 
-bacct_add_tsk() reads the start time of the thread's group leader. But
-taskstats only holds a reference on the thread itself, so the leader can
-be reaped and freed in the meantime.
+Update .mailmap to point at my kernel.org address. Move myself from M:
+to R: roles for NVDIMM, DAX, and CXL.
 
-The fix used here is to read the leader under RCU, and only if the
-thread hasn't been reaped. A race with exec can still give the wrong
-time, as before, but it can't read freed memory.
+I expect this can go in via the NVDIMM tree with acks from CXL.
 
-Fixes: 0e0af57e0e91 ("taskstats: version 12 with thread group and exe info")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
 ---
- kernel/tsacct.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Vishal Verma (2):
+      mailmap: Update Vishal Verma's email address
+      MAINTAINERS: Move Vishal Verma to reviewer for CXL, DAX and LIBNVDIMM
 
-diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-index 48320684c7c01..d8e941674fb13 100644
---- a/kernel/tsacct.c
-+++ b/kernel/tsacct.c
-@@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
- 
- 	/* calculate task elapsed time in nsec */
- 	now_ns = ktime_get_ns();
--	/* store whole group time first */
--	delta = now_ns - tsk->group_leader->start_time;
-+	/* store whole group time first, or tsk's own if it's been released */
-+	rcu_read_lock();
-+	delta = now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_time;
-+	rcu_read_unlock();
- 	/* Convert to micro seconds */
- 	do_div(delta, NSEC_PER_USEC);
- 	stats->ac_tgetime = delta;
+ .mailmap    |  2 ++
+ MAINTAINERS | 10 +++++-----
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261208-b4-vishal_maint_update-c08da63badbf
+
+Best regards,
+--  
+Vishal Verma <vishal.l.verma@intel.com>
 
