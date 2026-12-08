@@ -1,74 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698315;
-	b=q4HzniEWrPJjGeYj/cLkbfVT8s644+7mY3tJkvxh5u4dsr+opUvSTfQn8ZxpfAude4qT
-	 UwjpoI5uzRocqwPH3TI+Iw2UP/m8rSRNN2NgMQT/albIi9NLwXNf6jnnImrSdNwuiX6Xp
-	 q8+9NzQXOyP1DS2PgmQMvmVjBJvffgxLJalKWc1on4DC+IWvKIkA5jZbUBNLVs33cMDGY
-	 ErCzaFH7Mr9x4xMpEN8K8hPMUQzFAKMMvZm3o5MhufRGEQH6OOGDk7wlZ7nVBRVdA1XZt
-	 4GFiy7Wiop1hRLUHgVa0LakG+g1FisnqkxbuY64Dm4ds+1513iQUkAtbanaxO5febgw==
+	t=1796698327;
+	b=5qC3sw30ClRRMCiD3TTFEeFW4h4ermPIaFxQ+2VyPAT+lsh5mHxrW7oqK6EjYqZJps7S
+	 yvU2vZfgcy/kb6SAnNlpXWvRTUYTmXFsJCR3d4ghr60NSVv34bbyncGFGZe7GyRV/FbGH
+	 Nk8c/udJOnOyS8AxrawKjiJvrbliuDnwsdwKzUQdHPF8pxMo0jK8mDFeTQdDZMJojdLQy
+	 kOZaHy6lbNR2X+rOj5UEtr91H0lPjij/+ucxFBC86tvEbhwhCi5fJfu+4YAeIwAdRITl3
+	 /Za5p9TulczeVZglJVbifBCC9cIslhIsjcGvIdorNsj++XodppS1InGFnwUL/YKpoIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698315;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=3DvyRZuk+iCkHdvJvPucnyp/LmPN/P8Hojx4hwJ7WAQ=;
-	b=Ddkf3H52VGTYQKnU69x1IHq+5kasoW6AbVmmzwhGzeOa9oj006nqAFe9cz38BVNAoDXi
-	 mXqF0cYAVofcRxUWtCyE+nKAAIhoJQBJG2vzy1+/FJsFde4QzhS7rbxomnzFQmDYRXKQz
-	 MtfJ7gXbPc9BO1ytTOhkTnMyyyVD/ILjzJbdpQ7UqhDBPCFDdbAFxZmcMd5heDtwUOZP9
-	 CGwIO5Yn3zk/izKJFF9C0fApZUtXWeARVXtlJfY7QFhtbvs67sh4YjH463vF2rvBvFL2G
-	 YsVi6Ddpvi4wgF25Nylr+XrfW5EZpPxQLcyz+Vx5+ZdffpQfKMvcEmllI5pVsxi2Q+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698327;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KXR/KkUTxylnZVH3vz8n/dh+u54ABGhjNOU+mN3YdV8=;
+	b=ezlPBkv7V4EG1bezZCP2YAQGlBmXAO80npWrcF+yUCrguNKTGk4DaYc66DVoiXPh/8EW
+	 UKfPJ2iPBi1yG2QURRWvaDpIq/e7ctb97GZHSMClYWLga0Fx94GERJqqFXyOVk/8KXVm3
+	 4xAFNR/3BZzUJ8fYYb3KCx/EVCHBzPMLRsEiBh/mka9iEdbpTHpjVu/xNNDQzAYPS5jCy
+	 uIe7NlSYnCHcHUd6aGVuLCPI2fu6ClRRhbcLDmB0i7a7f+Ge+q8KDBqGzjY22P/vghimA
+	 PDkjyf4oIQ+FzIJJ9aMhhPZPRESmEqfAlvpxz7kqGzyzkJ/aoFALeFBcS3eP7J0esMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LdK0azni;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmWNoM0v;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6B0606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6B0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA1D606A32D;
+	Tue,  8 Dec 2026 02:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LdK0azni
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796698315; x=1828234315;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=HEYqzP9NbQbbsUzMqDnHxWwMwEnUxyWz+jZ5ZxcAUsM=;
-  b=LdK0azni6UKCrU+YEbbCg0RaHsRH+VGt4G1h+zjrKLLORrxlfxR9drCf
-   Gk2SLW6SJYfwhdaJxsGg5+2OXLBY5kIauNnw0UbmnJrb1puqBgbKzHO/d
-   fJijKUFfu4Tcz3E5iAW+rvByX/rqfESPu1q0VjK69FrH5uTro8QV1BLx3
-   Tu11hJDfyiJJe/pPPqPNVzGC4cXDFJie02RGZray7jOIUfjoGwKOkKp3v
-   kPWfQq1ZI2EIRit2lXK81UODpw8wb+UKT3k+iLisMKGvu+BQHfG4t0pNV
-   eLaSNMxStzBqF/z5k9ciYEXTImFafD+HFI4fenUYzvZDlql/BoOcYrKxK
-   Q==;
-X-CSE-ConnectionGUID: RqrvBqweT46VamIwN1sa1Q==
-X-CSE-MsgGUID: GIzYJo3nRaqjiZTMEdId3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="57948"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="57948"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 18:51:55 -0800
-X-CSE-ConnectionGUID: Wiy3ZeqIQrWdDUghe2eIDw==
-X-CSE-MsgGUID: a4P7qpcyStSsXVX5NqncjA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14987154"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 18:51:52 -0800
-Date: Tue, 8 Dec 2026 10:51:49 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	linux-kernel@vger.kernel.org, yi1.lai@intel.com
-Subject: [linux-next:master] [smpboot]  28d0d40c57:
- stress-ng.sigtrap.ops_per_sec 4.5% regression
-Message-ID: <202612081050.67fcc894-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmWNoM0v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A3471F0092B;
+	Tue,  8 Dec 2026 02:52:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796698326;
+	bh=KXR/KkUTxylnZVH3vz8n/dh+u54ABGhjNOU+mN3YdV8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jmWNoM0vkcshnNlye34izhpGGFsYSjYf9ahA6sMruesns+k4zin+o8+DWvLDYazPf
+	 wOqiR6KE5ezX1MmJZKQHBQCtLHIb7uCHlY/X2G4+N7SyAFCqcZth5owv/VRNukWo2g
+	 Dqrk6J+EZCk35CL6OL3N3AC5EEnqDtNLzu0L5+eP2M9QsjiEpOkZs8hUVYM0jXosog
+	 mI3/oXKSazZ4crZ7y36m8xF7RQC24L8nwX/j3NDqzsfZbN5KQPM8rq8j+IVejLoMsb
+	 beSRe7QuXM+V00GOGCcVZptxGQ4TAEWCWbq3cF6yMkB+FNBP8wabg0tG6JseELCu9n
+	 wXrsYVNGBspjg==
+Date: Tue, 8 Dec 2026 02:51:59 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Scott Collyer <scollyer@google.com>
+Cc: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
+ Guenter Roeck <groeck@chromium.org>, David Lechner <dlechner@baylibre.com>,
+ "Nuno =?UTF-8?B?U8Oh?=" <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, Gwendal Grignou <gwendal@chromium.org>,
+ chrome-platform@lists.linux.dev, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: cros_ec: Restore sensor configuration on
+ EC_HOST_EVENT_INTERFACE_READY
+Message-ID: <20261208025159.43a3b976@jic23-hlaptop>
+In-Reply-To: <20261207232146.3649746-3-scollyer@google.com>
+References: <20261207232146.3649746-1-scollyer@google.com>
+	<20261207232146.3649746-3-scollyer@google.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,66 +65,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+
+On Mon,  7 Dec 2026 15:21:46 -0800
+Scott Collyer <scollyer@google.com> wrote:
+
+> When an integrated sensor hub running ChromeOS EC firmware (such as an
+> Intel ISH or similar auxiliary sensor coprocessor) resets in-place while
+> the AP stays running (for example, following a firmware panic or a
+> host-initiated ISHTP reset), the firmware reinitializes its motion
+> sensors to default settings with sampling disabled (ODR = 0), then emits
+> EC_HOST_EVENT_INTERFACE_READY. Active userspace sensor streams stall
+> until clients close and reconfigure the sensors.
+> 
+> Cache each sensor's sampling frequency (ODR) and report latency
+> (EC rate) in struct cros_ec_sensors_core_state alongside the existing
+> cached range, and register an event_notifier callback at priority -2 in
+> cros_ec_sensors_core_register() for FIFO-backed sensors to replay the
+> cached range, EC rate, and ODR back to the sensor hub after
+> cros_ec_ready_event() (priority 0) and cros_ec_sensorhub_event()
+> (priority -1) complete. Unregister the notifier in
+> cros_ec_sensors_core_clean().
+> 
+> Signed-off-by: Scott Collyer <scollyer@google.com>
+Only real comment is a naming question.
+
+You could refactor stuff to make more re use of code, but it is perhaps
+not worth it.  To me this looks fine but I'll want input from those
+more familiar with cros_ec than I am.
+
+I'm also curious as to whether similar applies to the cros_ec
+power monitor driver that is currently under review.
+
+> ---
+>  .../cros_ec_sensors/cros_ec_sensors_core.c    | 80 ++++++++++++++++++-
+>  .../linux/iio/common/cros_ec_sensors_core.h   | 10 +++
+>  2 files changed, 86 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
+> index d03e40c91582..3fbb9ea80161 100644
+> --- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
+> +++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
+
+> @@ -211,6 +214,58 @@ int cros_ec_sensors_push_data(struct iio_dev *indio_dev,
+>  }
+>  EXPORT_SYMBOL_GPL(cros_ec_sensors_push_data);
+>  
+> +static int cros_ec_sensors_restore_range(struct cros_ec_sensors_core_state *st)
+
+See below. Perhaps needs a rename given how it is used.
+
+> +{
+> +	st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
+> +	st->param.sensor_range.data = st->curr_range;
+> +	st->param.sensor_range.roundup = 1;
+> +	return cros_ec_motion_send_host_cmd(st, 0);
+> +}
+> +
 
 
+> @@ -843,6 +916,8 @@ int cros_ec_sensors_core_write(struct cros_ec_sensors_core_state *st,
+>  		ret = cros_ec_motion_send_host_cmd(st, 0);
+>  		if (ret)
+>  			break;
+> +		if (frequency >= 0)
+> +			st->curr_freq = frequency;
+>  
+>  		/* Flush the FIFO when a sensor is stopped.
+>  		 * If the FIFO has just been emptied, pending samples will be
+> @@ -870,10 +945,7 @@ static int cros_ec_sensors_resume(struct device *dev)
+>  
+>  	if (st->range_updated) {
+>  		mutex_lock(&st->cmd_lock);
+> -		st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
+> -		st->param.sensor_range.data = st->curr_range;
+> -		st->param.sensor_range.roundup = 1;
+> -		ret = cros_ec_motion_send_host_cmd(st, 0);
+> +		ret = cros_ec_sensors_restore_range(st);
 
-Hello,
+Given here it isn't being used to restore anything that was set
+previously, perhaps rename to _set_range()?
 
-kernel test robot noticed a 4.5% regression of stress-ng.sigtrap.ops_per_sec on:
-
-
-commit: 28d0d40c57d1907dd7ca476fe21ce6adf382897b ("smpboot: Allow restricting per-CPU threads to a CPU mask") https://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git master
-
-testcase: stress-ng
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 256G memory
-parameters:
-
-	nr_threads: 100%
-	testtime: 60s
-	test: sigtrap
-	cpufreq_governor: performance
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/202612081050.67fcc894-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261208/202612081050.67fcc894-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
-  gcc-14/performance/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-spr-r02/sigtrap/stress-ng/60s
-
-commit: 
-  3fbf8c2407 ("powercap: Hold control_type->lock when removing a zone ID")
-  28d0d40c57 ("smpboot: Allow restricting per-CPU threads to a CPU mask")
-
-3fbf8c2407de1233 28d0d40c57d1907dd7ca476fe21
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-     30054            +5.2%      31611        stress-ng.sigtrap.nanosecs_to_handle_SIGTRAP
- 4.359e+08            -4.5%  4.162e+08        stress-ng.sigtrap.ops
-   7281952            -4.5%    6952418        stress-ng.sigtrap.ops_per_sec
-    202.86            -9.5%     183.62        stress-ng.time.user_time
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>  		mutex_unlock(&st->cmd_lock);
+>  	}
+>  	return ret;
 
