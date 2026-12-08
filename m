@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796764571;
-	b=zfIxDxoyK2OHFLcoRpZde47PUQQwG2OxrHBBIWQBJRY8iWPojGvXXaixvIU7QvuuCPhB
-	 i00yTLss89BEzxrtJg5lHWiuNlYfJJ9SEHscupo7Q9rb+OJtHdQXpzkUqt3ImFFarxtUu
-	 skS5bD+7lykBum5HbgNm/W9+QwRpe1Dk+hgtE2bf1QczNM1nL3fvHpuZ6hp9Ab8AInVMj
-	 49CqI3KE1X3SYtWzM3k5UizN0vXDth3+mITM+tgf8gDCAD5f0Uj2I/yk0cX7896wX7SbG
-	 hru7k9VUA3TXY29y3P8SAL6UOvhpHHI1DMtCIF5CNKV1xvwgb7ZcSZ8UhWdyl6MU1mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764571;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8G7ELx1QBd1rLhKTir5K2+bTaeOoAPo2qNIAafC5yL4=;
-	b=k4nbJoZ6tQHo/9qj4lXtc4vdQXpvePxffJKfYP1UMSOZ8No7MASvNb3b0BmfOd5AQNoK
-	 Y0oE16vy0fBOCjHhJwSvW95aG9X5YJykG6/kBGUHTrWLXeRm4j7ufpgt2iHm9Q/0JgUTX
-	 fxHXnVUYkj54gI9Vf77olElid8V2Iz22WBMRDMeifkWFFqx85S/Poj8zvy7KQgpnF2Bd7
-	 o1jtHuvfH+7CgA0XGp8NNEiA+cIm3AswOmr+yOHDS/owmC85I8VLBT8IvJ//Ichczeb9s
-	 1sLgrszM4XojIbYFnhdnfzdYO6nd/8X6iNAHEBK+KpTEELazw3fMfL1UXcHsS1NQ4mg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgGeKBEr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796764604;
+	b=wTaFCD0j7Xrpcr9KXet+ynGTtwrTlGUBIHigTpeqetNP/qlM0PGHmZ3m8HLq/u/aSoD2
+	 vA80jXclIfjeVSPGkT9EkfLhJC3Lah1pYDrOAPQhTZCIYtgQphe7sQMcvs2x5/Icc11Ho
+	 c3521/RIEy2VhOVHBEVaOHNxPlz71znJFLfUjU+IHiISftDtvzQTATK4rIeVeXnkj8M+J
+	 dtUGXrpprdDF/4HKhVwxBms/Z/Sn8rf5ShQGmgXQP+vIYZa6olhk48cKSMdvvC3XWi7gP
+	 hBQtVqgKDUKRmuD+nhyVQvo0KOVidP+qRVwauJcdsbQmIFkqe1f7im7q7JEUDNzpqXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764604;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
+	b=mNJyXL9OxZf2rmeILWdXbTFJ4zGsOMXgetLc+Sv52B/eZYemwr5RpS1ChmjSMsab16ld
+	 CZrwwXCpFsmxPTAtGLia04/n2CgQpmlBeHaVhf1exAeh9alhZTGYRonJrPipang17NPan
+	 tT/QKdmH5LUHriJYRkTIW4mWg/1EH524HfyXmIitrLPWVgEbjtdhVYFkyz4RwmyYmhLvl
+	 WFNCg3CrwsFT6Ze0aiqoszcC7ilNBt1l4OJYWBvYw6Y9A9wBCTrYbTSxD3lD6K8MeoUk7
+	 6m+PA5WeQY+az/K7i9yXXHMnDHUyGNjKriQXJVCGbh2YTs0zHXtlASu74POHn5hXTKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A25A606A31D;
-	Tue,  8 Dec 2026 21:16:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8198E606A32F;
+	Tue,  8 Dec 2026 21:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8198E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgGeKBEr
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796764570;
-	b=R5S9PiYttTbouNgJWVHGnwanSVGu9tm6CNfWUzAooIHGS4HonOndUazk3L0TdugvCa98
-	 cEpTFdrIuvHpGie0V+3Gbx+ZXjueKy974fVV93LPy2MaZPa3dwMOxiOsIrI9SxudrvATH
-	 vBWhHO5ziJ23z1WZm73vb05JQmlcR1yNZfeQgy73+qYska9OlqKd/rEOb8GCJ+Yk9Q5ZJ
-	 8PM8Aa1VBbE1o5P8U2fq90r7hpEalDuzvkyFThiqR4LMCQbNgV02/AK6/wR/iDoWCnb+9
-	 lmJ22+yrH2lXq5AP0KTZ+aO3CKfCXlJd/Mq3cZOs8ykKyasMsLgjXEzCzN5/eoA+trQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796764570;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8G7ELx1QBd1rLhKTir5K2+bTaeOoAPo2qNIAafC5yL4=;
-	b=f/D82Dhrk0wvtc6YgDeWwwvallEFUNSvoJJkKEkVAD55Y6Oi5K8xuS5QJ1KtKIuk4Tjc
-	 Odjtf3eZim2hdOB5e9veIcWKVJkAhu1bHvy4reSLxrMdb9pqq74Y6KQuqIPdB4WIy/ZnI
-	 vee3AXKh325bQM/RN2nIhTh8yHNtZ3oPp20BWmaNaWsbIAqP09f4saBqNtDlbXodjmaf0
-	 UZSi/SpFcB/TUSnuugxtAEVwJpy8cmfswaJ5uhwVPlIJZ2Vqi8eOfCUJSvpb/frfq1BhQ
-	 SBjaFXV1b4R27YHiyEePdKTEgaB7uMKQaLHFLr1K0R0P5YkhcPZA7NvvQfgCtLfoTjQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796764601;
+	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=H4q2723aDwygt+E8MWO5DBv62mxKvkf0TS9Agfsi+oZoS41qJvPiw8Nwo0ZBTMsAC
+	 t4EWalN6nUE8MUnzvzSuT8te+kJO6veKAA69oZoL62WTNTqVgO6MqQICwXECKoDUDK
+	 /fSODEd5DCZ3x0BgpMIatMJpK+c7pXGRnnpqWrr4+AdUb2WDHdR6WJnn69XAzukT2B
+	 GczkjpncqVFJQO4NT9WaybNYieQdxR+9N44vNGRJTetETtK6ONIzYtOFvBBrOoGM5G
+	 Hu+x7rT+1NT+N7hGLaqC1AHJTfgb+bwbeKa4ElT3a9OCorLfGaEZ6QYZtUTHhjMHwk
+	 NBvUzzcIRYjzg==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 494661F0092B;
-	Tue,  8 Dec 2026 21:16:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764570;
-	bh=8G7ELx1QBd1rLhKTir5K2+bTaeOoAPo2qNIAafC5yL4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CgGeKBErBFEIR8rTotfrbMy7ucL4/KyrApOZnTi+vAma0/0UXaoS/McZeR0ToJv3E
-	 XNvX3yc7etJNyaEin+jTn9/b/i4KhQ4k3tagZ5TICVsd/7a/Jpc7NaA1KSrwbavgnj
-	 x/EjWImpkeclYshK4SGt7TWcE/ntKSAceTygSI+HTM9m7KffsKX6Uui+GbNom7sPE9
-	 obMhqb6y0nl5v3jWF8N/MkrvwOKtsngWwmlobhcM7gcxvTlihSOgkLhYk1n2KKb7SB
-	 DlxqBgxyC6SAgcwKZLlRcH7yAebIVMQhjVrWL5X86BEGFGWgrfaz2XIvd3TJ6DlKMH
-	 vpWSFM06o0VLA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C9B77515CD;
-	Tue,  8 Dec 2026 21:16:09 +0000 (UTC)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1_via_B4_Relay?= <devnull+sariorkunemin.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 00:16:09 +0300
-Subject: [PATCH] ext4: don't enable verity on inodes using the buffered
- iomap path
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B689117E0035;
+	Tue, 08 Dec 2026 22:16:39 +0100 (CET)
+Message-ID: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
+Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Frank Li <Frank.li@oss.nxp.com>, Benjamin Gaignard
+	 <benjamin.gaignard@collabora.com>
+Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com, 
+	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com, 
+	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
+Date: Tue, 08 Dec 2026 16:16:37 -0500
+In-Reply-To: <axhjzQESlCqvTVr-@SMW015318>
+References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
+	 <20261208165810.58657-2-benjamin.gaignard@collabora.com>
+	 <axhjzQESlCqvTVr-@SMW015318>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-TQe7KWdvkX5fYb+4ztJt"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,80 +91,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-ext4-verity-iomap-v1-1-63635f0b4fbd@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMzQ5FMBBA4VeRWZukrUbEq4jFYDASP2l7xY14d
- 8XyW5xzgmcn7KFMTnC8i5d1idBpAu1Iy8AoXTQYZXJtVIF8BIt7jMIfZZ1pQ22JepU1NusIYrc
- 57uV4n1X92f+aidvwjOC6bgpuWSp1AAAA
-X-Change-ID: 20261208-ext4-verity-iomap-14aaf03b43da
-To: Theodore Ts'o <tytso@mit.edu>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>
-Cc: Eric Biggers <ebiggers@kernel.org>, fsverity@lists.linux.dev, 
- linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796764569; l=1600;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=Dp75kjidrR8YldQmpCJyZPeXMUNrGu5HefBks/cWLxs=;
- b=83si7jf+ue434YP2t5jsJFWppp85MdPwLN8Wj6ebgM+D5oiUBvaHku2yYNMTC9nzFyuVhZQ3z
- 9WGHSY7e0VpDwrGnITU0gsZI6tVhM3iT6ougbPheT/TBmh1Rg9i5I1S
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-X-Endpoint-Received: by B4 Relay for sariorkunemin@gmail.com/20261103 with
- auth_id=1408
-X-Original-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Reply-To: sariorkunemin@gmail.com
-Content-Transfer-Encoding: 8bit
 
-From: Orkun Emin Sarı <sariorkunemin@gmail.com>
+--=-TQe7KWdvkX5fYb+4ztJt
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ext4_enable_buffered_iomap() skips inodes on file systems with the
-verity feature, but the feature can be set later with
-EXT4_IOC_SET_TUNE_SB_PARAM. Inodes already set up keep ext4_iomap_aops.
-FS_IOC_ENABLE_VERITY on such an inode then writes the Merkle tree with
-pagecache_write(), which calls ->write_begin. ext4_iomap_aops has none,
-so the kernel calls a NULL pointer.
+Le mardi 08 d=C3=A9cembre 2026 =C3=A0 14:08 -0600, Frank Li a =C3=A9crit=C2=
+=A0:
+> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
+> > The codecs implemented for G1 hardware do not use the `hantro_reg`
+> > structure to describe registers bitflieds, unlike the codecs
+> > developed later for G2.
+>=20
+> And empty line between paragraph
+>=20
+> > This patch changes how hardware bitfields are described to unify
+> > the coding style across the Verisilicon driver.
+> > It also introduces a new way of programming the hardware: all values
+> > are first written to memory and then copied to the hardware in a
+> > single operation.
+>=20
+> Are you sure that tolerate difference write order to register?
 
-Reject these inodes in ext4_begin_enable_verity().
+The ip only tolerate raster order for the register writing, this has been a
+common source of bug, similar to skipping a register, even if not useful
+for the specific codec used in the current operation.
 
-Found with AI-assisted code review (Claude Code).
+>=20
+> > This new approach will be used in the next generation of hardware
+> > to improve performance.
+>=20
+> why? I suppose should be similar if use writel_relaxed().
 
-Fixes: bdcbb0f19e92 ("ext4: partially enable iomap for the buffered I/O path of regular files")
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
-Regression in v7.4-rc1 only. Needs the buffered_iomap mount option and
-CAP_SYS_ADMIN to set the verity feature at runtime. No reproducer was
-run; build-tested with LLVM=1 W=1 and FS_VERITY=y.
----
- fs/ext4/verity.c | 4 ++++
- 1 file changed, 4 insertions(+)
+I guess we don't know what we are doing, and the doc says use that only if
+you know what you are doing. But to be fair, for codec we really want to go
+the shadow buffer direction as it open up bunch of optimization, including
+programming the register in ram ahead of the completion IRQ.
 
-diff --git a/fs/ext4/verity.c b/fs/ext4/verity.c
-index 56fe3e5b33..645ff5a6a8 100644
---- a/fs/ext4/verity.c
-+++ b/fs/ext4/verity.c
-@@ -83,6 +83,10 @@ static int ext4_begin_enable_verity(struct file *filp)
- 	if (IS_DAX(inode) || ext4_test_inode_flag(inode, EXT4_INODE_DAX))
- 		return -EINVAL;
- 
-+	/* pagecache_write() needs ->write_begin, which ext4_iomap_aops lacks */
-+	if (ext4_inode_buffered_iomap(inode))
-+		return -EOPNOTSUPP;
-+
- 	if (ext4_verity_in_progress(inode))
- 		return -EBUSY;
- 
+Nicolas
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261208-ext4-verity-iomap-14aaf03b43da
+>=20
+> Frank
+>=20
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
 
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+--=-TQe7KWdvkX5fYb+4ztJt
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
 
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxhztQAKCRDZQZRRKWBy
+9Ce/AP47i7+4b6wY1KaBkkN7d6I06AZBUTP3Z0T7n5nKgcNajgEAwNatqhUyj2YX
++EVIgiugqQWeQ29SyFw8SrzpFK0Y4wE=
+=sReH
+-----END PGP SIGNATURE-----
+
+--=-TQe7KWdvkX5fYb+4ztJt--
