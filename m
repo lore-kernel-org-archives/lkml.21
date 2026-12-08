@@ -1,135 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767265;
-	b=ymn0yFIAF9GgpXK+SrY0/E1ugdsJ04IcrHnPDrJzm23U80RYH58HHDPY2FHcq01uiJxk
-	 PC5q2I4IeOTBhideK0NwQ0/qhdzmGkbfE69QpDuiqXdU/5YqgeHdHHXfCv13a5qaOssXj
-	 vxEdtCeT8REwkaAueeIfq/emIXOSUZesm55YTiUSkT1l4e9igTAlgfCxz5+404ykQdTj7
-	 bG45KDlBe75aGxHePoB20i5ZEsFRo380IsUTaQ4COjhV3PsVna0Ltvvw1H9S+N3Fx4jSP
-	 ViSgMXedu401bnI3hb59V8c8KUmXpQ0waHLy+csRYNl+YJ1QR98HETh+YDzMB38zAYA==
+	t=1796767432;
+	b=d2HFWvv5l17AePoF+VZVuklW7ScQ9DjbXUMus89CO7dTkt/OTYMoBRdqa1p/yR/4aH/T
+	 Gm7e/ZOnTb2unVbrsJT8e3Zp7+amOMrfGhsWntY0tHZnyLSMByyBNckjIkAb5BqvmTPiB
+	 9FUdT7rydHnyjRL+5C/DDjUkO/BdYgkALfJwFPtMt0YlZeehBQUsoyZXM1dIv/XvhoPFY
+	 1/bRxmUtgU5sEDKGAullrs4Q4Y4RAn2Yck5e+jgXZn0T0qmslW758sXrOx5VUVuTwhOXw
+	 EQLO403dmL26M1a0ZMiq9uIgzdHMJbAdujMl4CKnmfpOP396gvDc7ekZqkECzqVfEfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767265;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=;
-	b=zgEQmr+WLyJeRZYzYeU1o4VY8sKLZxSm0EyZx+qarTLJ4Bp9EB7friIJoj6lvGUmwgpf
-	 bb6bFKz7WB9LlO9FIb9bc5XA+SqkRlqjOL9ErFyoczJGA5UJvgVyVIayOBIoCBDuitcQw
-	 KM1wJha8RJBaifbF4pf9D1U2+4ZgmtX7HofesTPD1cNKDZ/Wj4eq66YZIhx1iXISwXWA8
-	 HcdtxJ0K6TZeMzzwToFcLIa8BeKKsBMiiJALCke0b+QewCh/weRLDds0c3y52MPu6sPEI
-	 x1LSmfuSQSG0eR7AOiHxWADUtBUuDlSHMJBVEEBoFc/U3ndVs64aWByzyZc72BbehGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767432;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ID5kmdfF+2UA2P/xi+urB1rrKN6+Mg+QB+r+cyxF/2c=;
+	b=I5EsKHE/H5oFd1PJo3JeHbMe0v97cQJ19wsygQAqW+ddmu2J2z5LQi+sexUB6zYmI+MT
+	 Wz4VNnF4VZXS1fRViPtiieIylQPYNFF3luU79O1bdcR/FyihSZXChkblUYtRuH/g6I6PG
+	 7SUn0Nuu9Y9Oq7UqZWDKx6RhOCS/TDlN+6JXs/u4aJvMGnXohEyziuRprNJXIE2ZF6Sug
+	 gGCG0s/HYCGzU+3UY9z3pVjXuYr2FDlwoClgneoAkZZwtxDBTXe4Ydkhd0Ha2M1b2Wh0j
+	 Dmd0Et1IHjPYoZyFgFyU+Qo6/Q34lvdyqnvg7OAqFKr6WMd9OjqVCWNbdq9VMw9w4nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b="rO/XJQ0H";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fzn178b6;
-	arc=none smtp.remote-ip=103.168.172.151
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zp79n6xt;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E54606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E54606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B72606A31D;
+	Tue,  8 Dec 2026 22:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rO/XJQ0H;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fzn178b6
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3D625EC0466
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:01:03 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 17:01:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796767263;
-	 x=1796853663; bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=; b=
-	rO/XJQ0HbQdM3yLj8zg0p4zktfAwIvgwzF4SzVlyPjwZ7dCyTe6wBcrkKO1C+A7Y
-	a9Any2wcZGwDInfYA3N2yw0Y4JQzg8fzFbyo6of4cqxVFpqtBXYmfTCB+Bvo31Fq
-	QjTJ9CfCLOUcM1IR6pEe6duIQCGLwCKW8uod8a1ihIp8viGSGTFChhpqjzARjnXT
-	yz3rYztcCJDjsDvqMFweJN5dmFB1RUtAQ+MawWSfzXggC0quQptqk81KemihrGjF
-	oq03UG+F6aVh8ccP9jVSkZAG4z3j3rUBIN8P1WHv/p4gTgErHVv9tCaPRVhi350O
-	FtB+6gLuvhPa5fAtuh0qEw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796767263; x=
-	1796853663; bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=; b=f
-	zn178b66bY1XxMRRk090FTkIWWKN4lDKXkpVV4ujzThzrNhUqhhFcb2DsLvW/wH1
-	kldtrE2IP0zhmQv2/AYpXWDNJ3ch0XIBzf+qAQzOSLTkAHtuiGzVdFoDz/PY29d6
-	MXaPUvt+luAN07HyRbkSob09YaDOms9ECMVV63QC/tH9Hp7uHWrr1uyaoVr3hiXC
-	iozYwQYYeef5FWGL9aBUHafNcU8FzjyP1nHp1W8vjFdoScSVKcXjHotQo0RYDwAW
-	jFTdDK0Ckziw3fFrO7vu/gSXJOjmbMG1f2AnDMpR2PI4HBQwQ83SllkQpWFXcrrZ
-	ccJ3f7SbXKujtxiTWBmSg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796767263; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:rMGY61+guKkFk8f0VGFs7AuO4hzUU4rduVh8oTNQcVSd5xY
-	kLCpVnqJMLgnoe359qwZGNs/3IKec7BIdGJ8r+VhAvE181Tmvxt8Z/ptgGC52G3f
-	xzy0B40pImh8W3Cvq7OZiJd6INoVCuhjcmBjV1RqVLb3dEmRSCavoLoat+JX2lqU
-	+JF8Ax2Wo4+d3dqs7HYxoRn3RtHuezUNmFCW9Qs8VlZti0lMipjeCSQSSjfg01Jh
-	tCSRCqWDL3j21HqMEI413EnRbpWcpe9fcl4vAvgJl8eCTQ0B+goe4L1UU1vNlwyP
-	M/gs02yIKW+Cd04fOQZ33LPOaykYuLXHbaUm8aQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:RrRWzlBJ7DjaiEKHzr1GSfVrOewrEM4C/QciwIKTtXg=:SUFXlGt7+FqDSLD6uYMW3zpobmsNPY6sQQqC+obn/t0=;
-X-ME-Sender: <xms:Hn4YazTCnLSapD2CB1lvZy_6gY7wznFXY0ynIWoXZUId2hYGz1_RQw>
-    <xme:Hn4Ya_dAz_8x-118HtFtuzvQotCSbzRAuxWgPjp2WmxwQU2W1IgmuCVlUtkexw4YD
-    AZQLexdVaTsisyLlOSxVPyxzypenCODoNEsofgInODmar1_3MTACSUm>
-X-ME-Received: <xmr:Hn4Ya_dFEEKQ__36b_NjDUNAvCmP0Myibye_z2v5I1gzD9CQw8mRG9eXFggggdwtIN1uwonFAj5enIsSHqiBNwekTr4HfT4wKg>
-X-ME-Proxy-Cause: dmFkZTGETxZGktXBvm/JCDB2tp7dtXDsPt9OfSeS2BHuRCEp3vJcohutHcH7kt4n4VnA2z
-    GK/83W7mBdhdYxvbwEOU/phYHI5vXwiQQVMU0QsnNLqMgUCKsVR1RLNMkHEXnMcMpu7S+C
-    6uYtQvjiVnP6/jomOmW1ijzPlpU6XyNh1Qdj/6Ux3vtgRhkgX1jbfp+4+JcvGLVrgyX1SS
-    ppcZGzRZ5MArNmTtkhUjUE30Nt8CfW25uM+tHmIbLneTlMOh+B7gaB/snJDTsfF25b3DBH
-    g3FHswB09GyBs9B804ePo+fVnqrhRUK4KoUJ7NXlCGY3LtGckszp2p0LqMDFRD8+FY4IFR
-    aIkAxz+UVY9bMVeuLGnUqBMr0Hx/Prd8ulCbevzVKQTwRqBY8aqqDBbuSknfL/UHfjKDIC
-    EPAWmkBcsUt96LhhsX5xNSkko+NQzFcQs6qVphcQZKcKbD4v9vmHj0ZV8zU5cYtRgVykBd
-    KDb/X5AVS9+tw4JIoVqb+I9xD+Zhgq2YbKhdP/xZOIuU0gyvYSZxIUcbqt2XQ1VHFoFwHa
-    hAI7hDeaSW+ZotqYeuWy0BXdBkZtysJubIXmWO2dSYPhpvbllQtrRj1qSot7bMgYSZpXy/
-    qLC+mReErPciNfyp3U1zq6UGRtdAKTWbqt38LCT0efpcNUIp3Et1GA1LE7DA
-X-ME-Proxy: <xmx:Hn4Ya99Ppg6Bs1NZOhuEFKsqs2PeicpP6XMAzDotgnfQQ9s7NWlfXw>
-    <xmx:Hn4Ya3N7xfYXTyx7nAUlwviv3eL9V0Lwwvd1WxOcTKY9AWwDKEjZlg>
-    <xmx:Hn4YazV5HWlNEzh7ihn3c9YhN0OnIHtbbDem9WfjM-cH42tSPMPL9Q>
-    <xmx:Hn4Ya_j4BIvrjvNXGSQ_tKcCC1VPfLxI9UPV5ACkTByVLoYAm8dHzQ>
-    <xmx:H34YaxBU4hXp9vDh2QT8NleMG13yeaJycStOD53dEK8W4SoqFuN3Birs>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 17:01:01 -0500 (EST)
-Date: Tue, 8 Dec 2026 23:00:59 +0100
-From: Janne Grunau <j@jannau.net>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Gary Guo <gary@garyguo.net>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>, k@chaosmail.tech,
-	asahi@lists.linux.dev, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
-Message-ID: <20261208220059.GC998229@robin.jannau.net>
-References: <cover.1796745115.git.nico.antinori.7@gmail.com>
- <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zp79n6xt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id CA6ABC08C98;
+	Tue,  8 Dec 2026 22:04:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DA15660259;
+	Tue,  8 Dec 2026 22:03:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 053C611ED0139;
+	Tue, 08 Dec 2026 23:03:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796767423; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ID5kmdfF+2UA2P/xi+urB1rrKN6+Mg+QB+r+cyxF/2c=;
+	b=Zp79n6xtmeZ8thCft9nEEuZfHiUKrSs6Dt4jzTJH9McNAQ8mlMvx05LQnu4XK9lIr75Aek
+	Ud7hAkZXBmx5Gj8w4nXSWQvAtk96IhU8QMCdX+ogh2OGVtgyvXRdQeteqEYNiK+/XbOSHm
+	CrgqYYsxTc3CtRdk6mUNEM1Il5ikwSucqBijBX0rHUVzzT+NixiwDxf17qvMmMLqV4+UT7
+	Y//JAHp1/aPM49ckfxJcLEkAuC99iaGX+aUYWOBgrEMtpfwwgl7s2iWgeS1fF6B16Rrc8o
+	8pJRNQNBL+Scp8Uk9bLiiXuPDV7ZgvTKVjHCbYnUDzlaqu4+sLvGeN9vMj+vsQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
+Subject: Re: [PATCH v3] mtd: serialize dynamic partition registration with
+ removal
+In-Reply-To: <20261129-submit-mtd-partition-publication-v1-v3-1-add0dd55fbc8@gmail.com>
+	(James Hilliard's message of "Sun, 29 Nov 2026 10:22:54 -0700")
+References: <20261129-submit-mtd-partition-publication-v1-v3-1-add0dd55fbc8@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 23:03:39 +0100
+Message-ID: <875wx377lw.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,46 +74,131 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 08, 2026 at 07:10:01PM +0100, Danilo Krummrich wrote:
-> On Tue Dec 8, 2026 at 5:09 PM CET, Nicolás Antinori wrote:
-> > This patch series implements a safe abstraction for platform device
-> > registration (with `platform_device_register_full()`), following the
-> > `Registration` pattern used elsewhere where dropping the guard
-> > unregisters the device.
-> >
-> > This would be used by the Asahi Linux AOP (at the moment downstream)
-> > driver [1] to register subdevices. The series consists of two patches:
-> 
-> Is there an RFC of this driver? What does it do? Why does it need to register
-> platform devices? Can't this use auxiliary or mfd?
+On 29/11/2026 at 10:22:54 -07, James Hilliard <james.hilliard1@gmail.com> w=
+rote:
 
-The driver hasn't been posted yet. It is co-processor with several
-attached sensors (lid angle, ambient light, gyro, accelerometer) and in
-control of the microphone array. It uses a mailbox and Apple's RtKit
-framework and communicates via mailbox registers and shared memory with
-the main processor (drivers/soc/apple/{mailbox,rtkit}.c).
+> If a flash driver is unbound during BLKPG_ADD_PARTITION, removal can
+> find a new partition before its device is registered or while the ioctl
 
-The audio device for the microphones together with the complex protocol
-used to communicate with the co-processor makes this a bad fit for mfd.
-There is already a MFD driver for another co-processor on Apple silicon
-platforms (SMC). The MFD maintainer accepted that only reluctantly. The
-protocol and sub devices are simpler in this case.
+I am so tired of those endless stupidly fuzzed situations.
 
-The audio device is the primary reason why platform devices are
-convenient. Audio samples are transmitted via dma engine connected via
-the standard "dmas" devicetree property.
-The setup of the audio device is platform specific and the audio driver
-uses its compatible to differentiate.
+> is creating its sysfs files. An open master can also accept a new
+> partition after teardown. With CONFIG_MTD_PARTITIONED_MASTER, the same
+> race is possible if partition parsing fails after the master is visible.
+>
+> Allow dynamic partition updates only after registration succeeds. Use
+> the master's ioctl mutex to finish any active update and close admission
+> before teardown, without holding the partition-list mutex across the
+> bad-block scan or add notifiers. Both native and compat BLKPG already
+> hold the ioctl mutex; direct callers take it in the exported helpers.
+>
 
-The ambient light sensor needs device specific calibration data which
-ideally is passed via a devicetree property (it currently isn't).
+...
 
-The functionality certainly could be implemented via auxiliary but I
-think the devicetree bindings are easier handle if separate
-functionality gets their own device nodes.
+> --- a/drivers/mtd/mtdcore.c
+> +++ b/drivers/mtd/mtdcore.c
+> @@ -692,7 +692,7 @@ static void mtd_check_of_node(struct mtd_info *mtd)
+>  }
+>=20=20
+>  /**
+> - *	add_mtd_device - register an MTD device
+> + *	__add_mtd_device - register an MTD device
 
-Janne
+We already have add_mtd_device, mtd_device_add and yet another version,
+I don't think I can survive another so badly named helper. Please don't
+use __ as a prefix.
+=20
+>   *	@mtd: pointer to new MTD device info structure
+>   *
+>   *	Add a device to the list of MTD devices present in the system, and
+> @@ -700,7 +700,7 @@ static void mtd_check_of_node(struct mtd_info *mtd)
+>   *	zero on success or non-zero on failure.
+>   */
+>=20=20
+> -int add_mtd_device(struct mtd_info *mtd)
+> +static int __add_mtd_device(struct mtd_info *mtd)
+>  {
+>  	struct device_node *np =3D mtd_get_of_node(mtd);
+>  	struct mtd_info *master =3D mtd_get_master(mtd);
+> @@ -866,7 +866,7 @@ int add_mtd_device(struct mtd_info *mtd)
+>  }
+>=20=20
+>  /**
+> - *	del_mtd_device - unregister an MTD device
+> + *	__del_mtd_device - unregister an MTD device
+>   *	@mtd: pointer to MTD device info structure
+>   *
+>   *	Remove a device from the list of MTD devices present in the system,
+> @@ -875,7 +875,7 @@ int add_mtd_device(struct mtd_info *mtd)
+>   *	if the requested device does not appear to be present in the list.
+>   */
+>=20=20
+> -int del_mtd_device(struct mtd_info *mtd)
+> +static int __del_mtd_device(struct mtd_info *mtd)
+>  {
+>  	int ret;
+>  	struct mtd_notifier *not;
+> @@ -914,10 +914,64 @@ static void mtd_set_dev_defaults(struct mtd_info *m=
+td)
+>  	} else {
+>  		pr_debug("mtd device won't show a device symlink in sysfs\n");
+>  	}
+> +}
+> +
+> +static void mtd_set_partition_updates(struct mtd_info *master, bool allo=
+wed)
+> +{
+> +	guard(mutex)(&master->master.chrdev_lock);
+> +	master->master.partition_updates_allowed =3D allowed;
+> +}
+> +
+> +static void mtd_init_partition_updates(struct mtd_info *master)
+> +{
+> +	if (!master->master.partitions_initialized) {
+> +		INIT_LIST_HEAD(&master->partitions);
+> +		mutex_init(&master->master.partitions_lock);
+> +		mutex_init(&master->master.chrdev_lock);
+> +		master->master.partitions_initialized =3D true;
+> +	}
+> +	mtd_set_partition_updates(master, false);
+> +}
+> +
+> +/* A directly registered master has no partition parser to wait for. */
+> +int add_mtd_device(struct mtd_info *mtd)
+> +{
+> +	int ret;
+> +
+> +	if (mtd_is_partition(mtd))
+> +		return __add_mtd_device(mtd);
+> +	if (device_is_registered(&mtd->dev))
+> +		return -EEXIST;
+> +
+> +	mtd_init_partition_updates(mtd);
+> +	ret =3D __add_mtd_device(mtd);
+> +	if (!ret)
+> +		mtd_set_partition_updates(mtd, true);
+> +
+> +	return ret;
+> +}
+> +
+> +static int mtd_del_master(struct mtd_info *master)
+> +{
+> +	int ret;
+> +
+> +	ret =3D del_mtd_partitions(master);
+> +	if (ret || !device_is_registered(&master->dev))
+> +		return ret;
+> +
+> +	return __del_mtd_device(master);
+> +}
+
+Maybe you can split this into smaller chunks because it's hard to
+review. I probably makes sense like that, but I would like to separate
+the code refactoring from the fixes. Fine to have the fixes in a second
+or third patch only.
+
+Thanks,
+Miqu=C3=A8l
