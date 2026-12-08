@@ -1,83 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771846;
-	b=ExiUNz3jyhO6YcgNjAYNVJcP5c2aZYTt0Im4JCjKWhg/d98qNZVhcpArtOehJ9RXtxBM
-	 HGEJxO3rWoC5oQnhS8c4FNqGfGAhvFPNBy+W2z7OJ62cNURbGxudsAkep2d0diW1rzDjt
-	 Iu7BLUO0goiFYFHsrYJf28AirhZ3uUAXy076mBLHtBROguzDv9ogfDITqAh1nJIebOhX+
-	 EFzdqSe978LLAk7YQATYbdXkdkiQM7o6qgz7pe8cx0DdyRPuFTRMsZyvIVUBYslueF4t+
-	 oz9dkTn9iyiM6/OycJ/8KOpkKzaGxigbVN8uVG9+Dn6LEgRlH5x1JXEi6la3zxXZoSg==
+	t=1796771869;
+	b=mdFEg0r/CmD1erD1mizh7weVOenYV7yawqkzMUV+cSJG/urozVJhk/5ojRgih6zh5/st
+	 gncYzTvv/hJOeil6uEK1vAmlxQaT6cTIE/V9MlQTq+OpGP/P8Gjxr6eZuO2NoUmbKQYuu
+	 4553kiDeEdh/5oIjezQKD4rweZH8iq8m2bkUUerHWN7eM6gjKAloEJ9a7yh7Ut/3VCRSx
+	 DpbHTQxJmIcgTjfSXy7IeXyiWXDQz8E8qWyuyNe2OUtSQBAPwJj8iqpBAKG6O68JuSV0k
+	 vUHl6qLJuul4JZ8sUoJ52hhrEdF+uia+ae5XPVKgxFw1oZNoWM+GtHJ0PvHA7FNQcQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771846;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=1IXxKC7SKu3/OSe4CrjVGdCr9krwENPZZGMv53ibzkk=;
-	b=cA2B12T/3CjG7dHvhZl9yf0AkzTKO+If0b4nCEK40gure2Mgf0isHhtBeDiZ0a9H3BQF
-	 5TPl8YqRY+Qpcnmc2lKxJyjfcOx7eG9k2bJnWRM6BTGQnSgY5wzdysPwLFIMHH7MKz3HB
-	 XAJqtsc04aImXTOznSj0BbqYakGV98SMNmg2dhwPDEfYU6WPYYQQwgevqnlMQbCcLDGqO
-	 k1u/L1Qzb1WIQxP69b1ceVYIyD8lJobgxQVnX++hgS+CJvm0/VVxpcxx2Hep+Exd4ckzx
-	 wrYv5NW97h71S8yDJPMhYMHgiX5mB9/J3T0Ho8GVHTbQzn/h7RxZK8vYg6O6XaQrMwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771869;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=6uDpWoOyo1IA1dgFkBWfyDuw/oTcDmDiOX4xSVol7jk=;
+	b=XeJasBp+B+obi1OYV/0mdp/t/iHOIJxEcAoVgs+XemFfGSGaElJLYYuLJscbTsALGVsk
+	 L1tiFkiI5P1YNWnEKsspi5TUKa/T+phgyEF9vElfzlxSmbzFIjvgYx7mSn3ASYrz3PuW2
+	 62Q4BVcsm9BIt7uB34K4Nf9yMb5gJjMzhkgZ5ex/VrRBlmSgtMoT39/ZazIin+xQEyvim
+	 AvEcech5kwdAKtcAH1hantNYJcdnV6FbVTnNK77NIxR+vjIaTaI2VbayYv0PN3WS8K/p+
+	 ekBBATXW0AI6B18yGzWQjrId/HNqjamoHauyuqVnp0/BONNP20uaSgTenUq7s0CW1kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="fG+/9GOK";
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VIuWqV+y;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911A8606A6A7;
-	Tue,  8 Dec 2026 23:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 911A8606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830EF606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 830EF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=fG+/9GOK
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jkZcX4HHVz8vT3;
-	Wed, 09 Dec 2026 00:17:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796771836;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1IXxKC7SKu3/OSe4CrjVGdCr9krwENPZZGMv53ibzkk=;
-	b=fG+/9GOKGd9FPzwCmCFfEb694SMlgzwfB+XuNM/xxZcHyjsyK0EId85MCnm7iANtJMKQQO
-	qkhmhNtzbOypQuKknv50bLmAqds8mCeN9jrSM34Cr1UdaJopPKEXUg9nYAdZvCNpX4VaJd
-	uCz4DVCWZXNn07CiBgXU95T/03EWCw7KvLsxEwEC9D1BzDImzaFRcGeAvJCQ37RMItftDR
-	JHAzMrl1YiBYrcV7nKttTDCUifV+qwaYGDQL8e85SK77zNAKdspOjkk9Zq4GnHImVIIXV4
-	9k7jISx7gLV49Fja5Ap6zcbSw0G9OZ4LSzFbjaKx8RoF7vaPIXFDTEJmcrAb/w==
-From: Oancea Catalin <john3@mailbox.org>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: [PATCH v6 3/5] perf/core: Do not start a throttled event from perf_adjust_period()
-Date: Wed,  9 Dec 2026 01:17:05 +0200
-Message-ID: <20261208231707.58243-4-john3@mailbox.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208231707.58243-1-john3@mailbox.org>
-References: <20261208231707.58243-1-john3@mailbox.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VIuWqV+y
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8643093d8a2so328214a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:17:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796771867; x=1797376667; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6uDpWoOyo1IA1dgFkBWfyDuw/oTcDmDiOX4xSVol7jk=;
+        b=VIuWqV+yYgpLsVVrQw4N2Ry5vkUKxnUO3yWe7Ix0pjcAsA+wlY00DD/TxG1E7CXw/Z
+         aJRTLb5WeWXBMx2BBLvgYCqK1Rlym4+AVCJG088GMaDu3zpg2o6hBMLpt9+G6FiPU7Vd
+         J9T/VZEh7O3TBpmCXE5Uk6xfoqtTVCM80MRKtHImkkvuYWki+Au84KP5VE7hzPIfENEj
+         F4hD4DYT+oNj+PkqT9JPJmSMI2p1tLLqk3J3xQHiIg90riLU4oEqwG4Vs+0knV99YPQ0
+         cifsXrxrkl+stpqHK7OxXCF+dgqowhAunJfjQLX8GCr9+c5RGLmyFUhJwhdC6jSTjqZu
+         aNSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796771867; x=1797376667;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6uDpWoOyo1IA1dgFkBWfyDuw/oTcDmDiOX4xSVol7jk=;
+        b=n3kJNAk7TUNfJTM2I51QFAZ4fyPIl4uL6WkoWWqUz+jUDcAyDnv90KOFrUyXJLpldU
+         7g6F/GXERkf+GTk6Zxj4hhMMU9Tb3TAwW4gc+ZgyUWCGYom+H4PqyMHLBkCtdXlURuVY
+         WpwVwTe9G2pN0/ObVmRVi1yBOI3rJ+vHq5z13xFya3WnXpYFIo9/Ss1pQva2sMtsy2Rm
+         2i+A3M2W4Y0CyiI2Wp3UZ4SrSAJrZ0earFjv5W00vhBLpBwtrei1nfie5g/tlW/tuqoR
+         mXZjqrfjYE4Sn0DCoZSvAgTCSO+Efiz8UmNZjyJxV3lAcL7aIyDm1Cyb1CMOdZvGtvIV
+         cUdw==
+X-Forwarded-Encrypted: i=1; AL+hErGKGlfikVsf2t282dv+ZKBjKzijRxzvSMoaZd4wLvcu6ZlYFzO7+XNXuVvz9Bb1YXH8V79pear64QpdOTA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CYY5x52MibKlYi52q65jHLHDXgJ/OIlNft+cztFo1G+eFW005
+	7BdPyLbO5UZrJ3udgujK0gHjF+FGnVbg8q6GK3DGiDsd+uj5Dlsg/yKzjygjWuFsgriK894r8lJ
+	Nbw==
+X-Received: from oiup1-n2.prod.google.com ([2002:a05:6808:e301:20b0:4f5:9441:17f1])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:5388:b0:564:3fe1:2f87
+ with SMTP id 5614622812f47-57f93b4b569mr846034b6e.4.1796771867237; Tue, 08
+ Dec 2026 15:17:47 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:17:39 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,96 +75,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: d5uez5hup15sqs9xmf4kxfahuje84cqs
-X-MBO-RS-ID: 09eb843260920fe9378
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208231741.1857255-1-elkin@google.com>
+Subject: [PATCH v2 0/2] usb: chipidea: udc: fix enqueue error cleanup and
+ deduplicate TD freeing
+From: Elkin Cruz <elkin@google.com>
+To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Xu Yang <xu.yang_2@oss.nxp.com>
+Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-__perf_event_account_interrupt() throttles an event, which stops it,
-and then adjusts the period of an event in frequency mode. When the
-period left is more than eight times the new period,
-perf_adjust_period() stops the event and starts it again. The event
-then counts with its throttle mark set, and the next unthrottle
-starts it a second time.
+Changes in v2:
+- Patch 1/2: drop unnecessary hw_ep_flush(), TD_TERMINATE writes,
+  prevlastnode hoist, and wmb() on hw_ep_prime() failure, and return 0
+  directly at the done label, per Xu Yang.
+- Patch 2/2: (new) factor the repeated TD-freeing loop across
+  multiple functions into free_req_tds() as a separate non-stable
+  cleanup patch, per Xu Yang.
 
-Tell perf_adjust_period() that the event is stopped already, as the
-tick does for an event which it has stopped itself. The period is
-still adjusted.
+v1: https://lore.kernel.org/r/20261125222212.1434148-1-elkin@google.com
 
-This was found in review. The x86 drivers do not get there: they set
-the period up before they report the overflow, so the period left is
-not above the period, and one adjustment lowers the period by an
-eighth at most. Judging by the code, s390 cf_diag events do get
-there, because they keep the period left at the value given at open.
-That was not tested.
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
 
-With the condition forced by a test-only change, in a KVM guest on a
-Ryzen 9 7945HX: without the fix the event is started and the next
-unthrottle warns in x86_pmu_start(); with it, 150 forced cases and no
-warning.
+Thanks,
+Elkin
 
-An AI coding assistant (Claude Code) was used in the analysis and in
-writing the patch.
+Elkin Cruz (2):
+  usb: chipidea: udc: clean up bounce buffer and DMA mapping on enqueue
+    error
+  usb: chipidea: udc: factor out free_req_tds() helper
 
-Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-Reported-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-Closes: https://lore.kernel.org/all/ce0ace09-9e77-4082-9909-1d59e987401b@linux.intel.com/
-Signed-off-by: Oancea Catalin <john3@mailbox.org>
-Cc: stable@vger.kernel.org
----
-New in v6. Dapeng found this in his review of v5 2/8.
+ drivers/usb/chipidea/udc.c | 50 +++++++++++++++++++++-----------------
+ 1 file changed, 28 insertions(+), 22 deletions(-)
 
-I could not reach it on x86. All x86 handlers, PEBS and IBS included,
-set the period up before perf_event_overflow(), software events keep
-the period left at or below zero, and hrtimer events are not in
-frequency mode.
-
-Of the other architectures, s390 cf_diag gets there by the code:
-cfdiag_event_init2() sets the period left once, from
-attr.sample_period, frequency mode is not rejected, and each
-adjustment lowers the period by an eighth. I have no s390 machine and
-did not test that.
-
-The test of the changelog: for every third event which was just
-throttled, the period left is set far above eight periods before the
-adjustment. Without this patch x86_pmu_start() warns at the next
-unthrottle. With the generic handler (clearcpuid=perfmon_v2) it was
-159 forced cases and no warning. The runs were on the whole series
-with the restart of patch 5 switched off, so that the event is
-throttled in the overflow path.
-
-Stable trees which do not have 67b34211a9eb ("perf/core: Use the
-elapsed period for frequency-mode period adjustment") have
-hwc->last_period as the third argument of that call. Nothing else
-differs there.
-
-The fix covers the event which was throttled in this call. A sibling
-which a group throttle stopped earlier would get here with a return
-value of 0, if its driver still reported an overflow for it. The x86
-handlers skip a counter which is not active: in the forced runs of
-patch 2 no overflow of a throttled event was accounted.
-
- kernel/events/core.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 687bdc015489..b09bde73d36f 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -10914,8 +10914,12 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
- 
- 		hwc->freq_time_stamp = now;
- 
-+		/*
-+		 * An event which was throttled above is stopped. Tell that to
-+		 * perf_adjust_period(), which would stop it and start it again.
-+		 */
- 		if (delta > 0 && delta < 2*TICK_NSEC)
--			perf_adjust_period(event, delta, period, true);
-+			perf_adjust_period(event, delta, period, !ret);
- 	}
- 
- 	return ret;
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
