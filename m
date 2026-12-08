@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697249;
-	b=Nnx6Y9pDfqGXY+Ou13AN492j9T1ork8nk1w9dcAUy+vqPeKTzK6eL+cffk4YjvVqLfQU
-	 M7WU1mShvKrDMy6WsMTGIlNndoVZXCqSj5dHBpk5ug3ySPgyyIfPPpVjURg67Ay+pAHpc
-	 mNS4/iCJdkRX62HVAUzBxpfzA0MguscYpbYsJxmzSHOaOP0jboI5BhE4FkwDf8bMqQAQm
-	 66lnIkn5ZkIYU6mQqoCxb3+vLiE4nAVwT7Z4WqtPUx6K98fs24dbN5kp0wjlHro4I5w+f
-	 83b46cQnnB6zkH8W0TM3k/i3eQw6IiZ01kAdcpPAd4gBTiYjfkFuhn8nm/0Ns5HOGzA==
+	t=1796697280;
+	b=Y72AKJMi51rCg8LlilgnOxO0q+Xi+IUlS9WMKDGX3aUWXjKimXpvcKyr6RC+zak6bSkZ
+	 hsgpI6ZdDr5nfjwRvDM/f5B9+EyqIRWJiJNDBFpc56wdbuTf6dM5M0UtegZnMQ8FYfM8H
+	 jwrCe5ImXX4YOHgEEWDWQuY5VOT+hWxTPQcnZZkKnbsRd6wgp+Slk8HBDCrv926Ylx5tW
+	 hFD2GXw80b1oUucGHS8jUO5eyAb9G/XNo7TP52tgyTnyq0dbAZGrg767ouEYZXI+3iAEa
+	 kCtS2WVRonPNhGmMCXWRAXjQS3lF5kaG2aLXXkEeiE/IKVLfufPs0b0Nem2CBBtzyUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697249;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697280;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=eE4rbZ30Fj9V4nflJU4pyKJgyzn6gXG7vArpd7/XALg=;
-	b=EUVUoWWeN5lboyViV7Xvb4hH+HYU0XMc8D13jjfl5eJCn44aYEA3s6OQXeBdNwRYFZJ2
-	 Tgtwu4GgWfNo6FJI333mOqL/8QfrG/pzwO0eBDZAwATNsOZubq7ylH3CP8ucyo1kHdUyU
-	 Hx0862xKENNHJvvGQB/U3PR/WJ2i3cQ9PVSplQef6x3u9HN/pCKtAs+4Gy6n1LakINdAt
-	 tDLgTB8HGwF7HRJKzda6cZ5ysD715MQ4wosTd/ckRbamGW0szae2EqNSvrSAVB87iWBTX
-	 Aoo0XW1pquNsxHTeC5x5ncvILkvzbeCs5Sk/VjfEUh9Sguae1qbuYW1c8y29YqthBaA==
+	bh=+T+t+32JP1GaJ0hnwlvazQZHizOwB3y+78T3eEJ4jDs=;
+	b=FSHEHHxB9TQ5r06fx0nt+FyDIn7CzrAuPKVbf5DDLXdeM6vHDGOEvgWYoLL8Cbfnulsf
+	 GDve3V5c3a5gSIAWe2HbDA1rwzvMxxLOlqJQkg2O8x74ZluloOzSEmEm7wGpmDrCQ+h3L
+	 DKE3JqifPwRLVdEnXRf9Udrs6d47dQJi8SJStp92xTEy5P2BzCrQI21i2ddmu1d7aGBaY
+	 dPogc9uwKkKQuf5EdLj03NO5AUJLRstPk6+bj3bVGTn8XuukY8dJWwVWAzKjXo1c6JBgW
+	 dU7DUxKc0TN9IIYYCBLBmJwRGntkWyjKjLL91jgyblI4KaAesiVd5ugeopn4JyeycBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NSuoZSDI;
-	arc=none smtp.remote-ip=95.215.58.181
-Received: from mta1.migadu.com (out-181.mta1.migadu.com [95.215.58.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey0dkqlw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B35606A686
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B35606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D55F606A32F;
+	Tue,  8 Dec 2026 02:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NSuoZSDI
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mv/0Va2qH04jtyF49KSbZDRHUtGrOO5X95kjbhBuGX8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796697246; v=1; x=1797302046;
- b=NSuoZSDI8dnIHoxm3zhJSsu9YwCHrVv+L0IbTDyNd1go+oEyFP6F0mb7gswNMkuPhNMn0vSa
- hcEC6NBzZX/foO0shmD87B926a+jSvqSCV99QReZr7euPECpHVlcn+aRlAN4QG4AmT+xLGb5RVb
- IgBQp6uUFYo2STa9XbiPi5j4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ce80e763e33370f6;
-	Tue, 08 Dec 2026 02:34:06 +0000
-X-Mizu-Trace-ID: ce80e763e33370f6
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Mel Gorman <mgorman@suse.de>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Kefeng Wang <wangkefeng.wang@huawei.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/8] sched/numa: Placement signal for memory that NUMA balancing cannot migrate
-Date: Mon,  7 Dec 2026 21:33:56 -0500
-Message-ID: <20261208023356.3798598-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179666974051.2841792.680661504294918838.b4-reply@b4>
-References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev> <314B1CAB-97D6-4783-87A4-2069EC03A0D3@nvidia.com> <179666043235.2841792.13416252302668729373.b4-reply@b4> <CE04EB11-F03F-4C45-A5BC-F6950AD2B9C0@nvidia.com> <179666974051.2841792.680661504294918838.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey0dkqlw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F97B1F0092B;
+	Tue,  8 Dec 2026 02:34:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796697279;
+	bh=+T+t+32JP1GaJ0hnwlvazQZHizOwB3y+78T3eEJ4jDs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Ey0dkqlwOuqXX8up0dlifTQJhlP8MkWk5qzVqUQ+BOHhZKVWfRRpeDtfquwpTniZK
+	 FEOJybg+7gTrY1/u9VHf5dwZDnaDYnqcLNVXmkucLSx1RMdqkpxi3WLU5+p0B1v1bf
+	 gQYoNA8FKDwN5qdW8tDsSfm6qBUpnuCpCT7ZBny//utxYTd2s82u0sIHQDYp0TTTLQ
+	 FrXwMY0dpHM9m6JZUkQO9ovDvSIcX3O6aO+EwtKNp3Ui6Hn3t8gCooZeHGiPpQBE85
+	 l34XOwVwP7eFSd6z2Ns7a3enz7ywhkDXm1PrXOEeRbNXRL9dlo0VPJzpfn8jADEHY2
+	 zIfWGPZDEEmuQ==
+Date: Tue, 8 Dec 2026 02:34:32 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Aurelie Fontaine via B4 Relay
+ <devnull+aurelie.fontaine.tdk.com@kernel.org>
+Cc: aurelie.fontaine@tdk.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/6] iio: magnetometer: ict1531x: :add pulsed mode and
+ sampling frequency attribute
+Message-ID: <20261208023432.1dbf7960@jic23-hlaptop>
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-3-e64942d73e49@tdk.com>
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+	<20261207-iio-mag-ict1531x-v1-3-e64942d73e49@tdk.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,31 +65,237 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 01:55:40PM -0500, Gregory Price (Meta) wrote:
-> On 2026-12-07 12:34 -0500, Zi Yan wrote:
-> > Maybe we can relax commit 03aa8e4f2732 to still allow faults on these
-> > DMA pinned memory and use the faults only for task placement.
-> > 
+On Mon, 07 Dec 2026 15:17:11 +0100
+Aurelie Fontaine via B4 Relay <devnull+aurelie.fontaine.tdk.com@kernel.org> wrote:
+
+> From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 > 
-> I'd considered the same, along with DAX mappings.
+> Add Pulsed mode support for ICT-1531x. It configures sampling data rate
+> with the available frequencies: 200Hz, 100Hz, 50Hz, 20Hz, 10Hz and 5Hz.
+> The sampling frequency value 0 is kept for Single-Shot measurement mode.
+
+Good, so we have a self clocked mode, but have to poll for data ready?
+I guess that is why we have the hrtimer trigger complexity.
+
+Don't do that, use a local timer to poll at a suitably faster rate
+than we expect new data.  I guess you want a trigger here to be able
+to also use other triggers like the sysfs one?  That is fine, it is
+easy enough to check if it is your own trigger or not and change
+behaviour to match.  Note you will have to register a custom
+trigger that polls the data ready register.
+
+Various related comments inline.
+
+Thanks,
+
+Jonathan
+
+
 > 
-> Although that might cause other performance regressions.
+> Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> ---
+>  drivers/iio/magnetometer/ict1531x.c | 136 ++++++++++++++++++++++++++++++++++--
+>  1 file changed, 130 insertions(+), 6 deletions(-)
 > 
-> There's a lot of space to introduce huge regressions here.
+> diff --git a/drivers/iio/magnetometer/ict1531x.c b/drivers/iio/magnetometer/ict1531x.c
+> index bc7ea859998b..82379cd8135c 100644
+> --- a/drivers/iio/magnetometer/ict1531x.c
+> +++ b/drivers/iio/magnetometer/ict1531x.c
+> @@ -93,6 +93,7 @@ struct ict1531x_state {
+>  	struct regulator *vdd;
+>  	struct iio_mount_matrix orientation;
+>  	struct iio_sw_trigger *sw_trig;
+> +	int odr;
+>  	int frame_cnt;
+>  	struct ict1531x_data sample __aligned(IIO_DMA_MINALIGN);
+>  };
+> @@ -112,6 +113,15 @@ static int ict1531x_do_single_meas(struct ict1531x_state *st)
+>  	return 0;
+>  }
+>  
+> +static int ict1531x_start_pulsed(struct ict1531x_state *st)
+> +{
+> +	unsigned int val;
+> +
+> +	val = ICT1531X_MODE_CTRL_MODE(ICT1531X_MODE_CTRL_MODE_PULSED) |
+> +		      ICT1531X_MODE_CTRL_ODR(st->odr);
+> +	return regmap_write(st->map, ICT1531X_REG_MODE_CTRL, val);
+> +}
+> +
+>  static irqreturn_t ict1531x_read_data(int irq, void *handle)
+>  {
+>  	struct iio_poll_func *pf = handle;
+> @@ -126,11 +136,13 @@ static irqreturn_t ict1531x_read_data(int irq, void *handle)
+>  
+>  	guard(mutex)(&st->lock);
+>  
+> -	/* launch single measurement */
+> -	ret = ict1531x_do_single_meas(st);
+> -	if (ret) {
+> -		dev_err(regmap_get_device(st->map), "single measurement error %d\n", ret);
+> -		goto exit;
+> +	/* launch single measurement if pulsed mode off */
+> +	if (st->odr < 0) {
+> +		ret = ict1531x_do_single_meas(st);
+this will depend on the trigger selection rather than odr.
+> +		if (ret) {
+> +			dev_err(regmap_get_device(st->map), "single measurement error %d\n", ret);
+> +			goto exit;
+> +		}
+>  	}
+>  
+>  	ret = regmap_bulk_read(st->map, ICT1531X_REG_FRAME_CNT, &st->sample, sizeof(st->sample));
+> @@ -232,8 +244,92 @@ static const struct iio_chan_spec_ext_info ict1531x_ext_info[] = {
+>  	{ },
+>  };
+>  
+> +static const unsigned int ict1531x_mode_freqs[] = {
+> +	[ICT1531X_MODE_CTRL_ODR_100Hz] = 100,
+> +	[ICT1531X_MODE_CTRL_ODR_50HZ] = 50,
+> +	[ICT1531X_MODE_CTRL_ODR_20HZ] = 20,
+> +	[ICT1531X_MODE_CTRL_ODR_10HZ] = 10,
+> +	[ICT1531X_MODE_CTRL_ODR_5HZ] = 5,
+> +	[ICT1531X_MODE_CTRL_ODR_320HZ] = 320,
+> +	[ICT1531X_MODE_CTRL_ODR_200HZ] = 200,
+> +};
+> +
+> +static ssize_t ict1531x_samp_freq_show(struct device *dev,
+> +				       struct device_attribute *attr, char *buf)
+> +{
+> +	struct ict1531x_state *st = iio_priv(dev_to_iio_dev(dev));
+> +	unsigned int freq;
+> +
+> +	scoped_guard(mutex, &st->lock) {
+> +		if (st->odr < 0)
+> +			freq = 0;
+> +		else
+> +			freq = ict1531x_mode_freqs[st->odr];
+> +	}
+> +
+> +	return sysfs_emit(buf, "%u\n", freq);
+> +}
+> +
+> +static ssize_t ict1531x_samp_freq_store(struct device *dev,
+> +					struct device_attribute *attr,
+> +					const char *buf, size_t count)
+> +{
+> +	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+> +	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	unsigned int sampling_frequency;
+> +	int odr;
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	if (kstrtouint(buf, 10, &sampling_frequency))
+> +		return -EINVAL;
+This will all change when you base decision on which trigger is selected.
+The one that is running of the data_ready status bit (and polling for that)
+or an external trigger.
 
-Agreed, and that is why the series only reads accessed bits: no PTE is
-made PROT_NONE, nothing faults and nothing is migrated.
+> +
+> +	/* set odr to -1 if sampling frequency is 0 for single shot in trigger */
+> +	odr = -1;
+> +	if (sampling_frequency == 0)
+> +		goto exit;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(ict1531x_mode_freqs); ++i) {
+> +		if (ict1531x_mode_freqs[i] == sampling_frequency) {
+> +			odr = i;
+> +			break;
+> +		}
+> +	}
+> +	if (odr == -1)
+> +		return -EINVAL;
+> +
+> +exit:
+> +	scoped_guard(mutex, &st->lock) {
+> +		st->odr = odr;
+> +		if (iio_buffer_enabled(indio_dev) && st->odr >= 0) {
+> +			ret = ict1531x_start_pulsed(st);
+> +			if (ret)
+> +				return ret;
+> +			/* init frame count for ignoring 1st value */
+> +			st->frame_cnt = -1;
+> +		}
+> +	}
+> +
+> +	return count;
+> +}
+> +
+> +/* do not advertise 320Hz because it is not possible with single measurement */
+> +static IIO_CONST_ATTR_SAMP_FREQ_AVAIL("0 5 10 20 50 100 200");
+> +static IIO_DEV_ATTR_SAMP_FREQ(0644, ict1531x_samp_freq_show, ict1531x_samp_freq_store);
+> +
+> +static struct attribute *ict1531x_attributes[] = {
+> +	&iio_const_attr_sampling_frequency_available.dev_attr.attr,
+> +	&iio_dev_attr_sampling_frequency.dev_attr.attr,
 
-The scheduler side is where a regression could still come from. The
-samples can change the preferred node of any task that touches such
-memory, as hinting faults would. The new restriction only applies to
-tasks whose samples mostly hit memory that cannot move: they are not
-moved out of the lowest NUMA domain around their preferred node, and
-within it they are balanced as usual. In the cover letter runs, copy
-loops over that memory, which want bandwidth rather than locality,
-change by -14% to +0%, and hackbench takes 0.957 s against 0.959 s.
+These need to become trigger characteristics given how this device works
+and your desire to support other triggers effectively (the 0 case).
 
--- 
-Qiliang Yuan
+If they were staying here though you'd use read_raw_avail() callback
+and appropriate bits to have the core register them.
+
+> +	NULL,
+No comma for a terminating entry. We never want anything after this.
+> +};
+> +
+> +static const struct attribute_group ict1531x_attribute_group = {
+> +	.attrs = ict1531x_attributes,
+> +};
+> +
+>  static const struct iio_info ict1531x_info = {
+>  	.read_raw = &ict1531x_read_raw,
+> +	.attrs = &ict1531x_attribute_group,
+>  };
+>  
+>  #define ICT1531X_CHANNEL_TEMP(_index, _addr)				\
+> @@ -294,17 +390,43 @@ static const unsigned long ict1531x_scan_masks[] = {
+>  static int ict1531x_enable_buffer(struct iio_dev *indio_dev)
+>  {
+>  	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	int ret;
+>  
+>  	guard(mutex)(&st->lock);
+>  
+> +	/* start pulsed mode if odr is configured */
+> +	ret = 0;
+> +	if (st->odr >= 0)
+> +		ret = ict1531x_start_pulsed(st);
+
+As below. Base it on the trigger set, not a magic odr value.
+
+> +
+>  	/* init frame count for ignoring 1st value */
+>  	st->frame_cnt = -1;
+>  
+> -	return 0;
+> +	return ret;
+> +}
+> +
+> +static int ict1531x_disable_buffer(struct iio_dev *indio_dev)
+> +{
+> +	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	ret = 0;
+> +	/* stop pulsed mode if odr is configured */
+> +	if (st->odr >= 0) {
+
+See above, this will be based on which trigger not the magic value of 0.
+
+> +		val = ICT1531X_MODE_CTRL_MODE(ICT1531X_MODE_CTRL_MODE_SLEEP) |
+> +		      ICT1531X_MODE_CTRL_ODR(st->odr);
+> +		ret = regmap_write(st->map, ICT1531X_REG_MODE_CTRL, val);
+> +	}
+> +
+> +	return ret;
+>  }
+
+
