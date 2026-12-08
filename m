@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796695690;
-	b=XSGM7Ow4GQ5u1GmSMoDPyHRrasqA5YwwoeQ2hq+TzNIATw77lR0jwyCqD9W/PVoyX1rR
-	 oz7691oIe6JyWJLGOo2CTjJ1ZBH3qpcX51ttboYFAjho6ne3lnTGslWKyOv1STAOGhrYv
-	 rXM0drxUztJzMbbGULR+aX8SGNPwRIYY2ZX2ZtBz3jPxTKfDSxzDCUctaCP0poiB190BI
-	 rbZdQEp3xZIVHyEwqZH5XiReupNpM3B//8TbK2Kib126ex1EttElf/BbvS2tzhpjaw2la
-	 nPHITTg1AZGx+LkClPChh90Q2WMuomZA+KsHR3EpE8NKvPDLG6dN0Rv0mNLfPFpE5oQ==
+	t=1796695692;
+	b=XQfHpeKO5MGerqV7mKVlcxyFMWlismKCuPH/O/7vqQPEk041iYhs0ywqG1fIkllSPMUY
+	 YKu/BxuaVuffDIPe3QNxtvNcrV6WQcGx8bycaf/P/JpJ3yZ2pJ/GYjOO/advTqTYRWLif
+	 F8x/pUP9bfWvVwo+4l3QURImQWgY0UiF15C68Ao1ugzzPW7EsqKltCNWad/IVSkTHa5cI
+	 BPYWlideO5gYiTbEtOSUtqxnboYH7ZFpMB1RN1M9GQF8JSU9YwFVaNfTcbg2loRmKp0/j
+	 lbTIvaN1Fhtq3uTqyEGPU5PqPHgyaJxoN7p71LgQuI8fzMfpwBEWNP32YPKFvNdnb6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695692;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EkE4D1RGJR+awU5AbRTZ+eDl/gARkIM4rH20NZJsUQE=;
-	b=hMD6KW4VVP3BnQ6bgg6AVBirTs2O+wKXr6xsxsTndZ2eA3ejZKx/GgV3Qecav7k1PsWj
-	 VE4aDAaUi2P7wiwyUwcW4Iv7+jOT1+GnpTS6OCPL4Yflxx86Zfjy2AUBMejBHnpqCLkBl
-	 nckJDNKIqgcmQUTAZpc1/SKLwjiwNPJgzP+Oq083Yme7TaQwsSjlO38eJ9a6LbqEPl9pw
-	 wwYBnW0JnCbv9uWgj2L2R9ufu6CBWiXhj2lHEOjBnJgqMdduUNY5IaVgFPiFe3DJEuYw9
-	 9Me0jGNI+TDfjOlUjDQUPNapWrhw65UmhF26Q1gvOt8nG2KAljZfSXkakxvGuuxUXng==
+	bh=KWh1/3TpyaByhbM9sEBk26OfIrhacyJDi5xYScVcnBg=;
+	b=Q+ZU69Uu5rabRECgaxQussklTrNecMNmktHNRVMpY3ZaGo+BAGPSUenQ4EsUD+KZFZXg
+	 db297yEVXbtTdDVQQ47ZQL1H5F1avy4Q3IkoDmJrc9kAqh/8sOzj6T3aZm6wp+8a1jz+Z
+	 co/hFOoTA+YBvWrt0NZStggAbu+H8NTZZpx27YFFpP43JiFgo8aBLsvAVaBk5SAlKJNwF
+	 vsfDynycJanQ4TqOdpVhkRXwsu85fV6ztz3ASLqs9+HTxPxBipAty3XCdngjYr4wz73cR
+	 cfnVogCMuK6Z+myMrMK5/tUnKuaIPUZKTbf39KYMcv+5uBf1uQM7dYohllmpXFmFscg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bw46EYVb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AqP/lVAw";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703A3606A6A3;
-	Tue,  8 Dec 2026 02:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F4260A261A;
+	Tue,  8 Dec 2026 02:08:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bw46EYVb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqP/lVAw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796695690;
-	b=tQc20Wzr+o5c/ARAFnCst31fiEQREm05KJMtquGhDLukmPimWfAUbEeZIJNkl66nNeLw
-	 TXJG6BR834sPh4ITARQ3g1xx1g76+DNfyVzYE+bmgLwuUEtfs2OvRWsI69ociKf5R56QD
-	 Q+i+13ZwLO19nA+/bKdf/MnK35cRC9sYDS818dIbevhaSSM+zK170E65dsva/G3qcSVBp
-	 x0Y00LWxooUuAT6BfFguFte6T5+xRwQ4x/08nLBU7Y9FQCbPs80HdT5blILvSVm/dLjDM
-	 de5Pi+5allkDKNDiHKBsFLrE8vgdxc2dvNgoYj+bp/piU71SRPMsOv2w4GnkjugTDqg==
+	t=1796695691;
+	b=pMYAbFuecqiRMHlRe3uXEm5ercgVljW+X+VGJUp/bO3egW+zOQ6tx/6qDK2J6/8yw3Ss
+	 8omCU1LirQfFSpz4BWaktGZ/opeVt4N5j+okexXKl0KOlT0JbbtpeQvE58Ph66/OW13Xz
+	 Nxxq1b0Suv6I4ltUnYbci8CpFDT2hR8ULosyrO7bfYF6Wy5X1EuK/CKGZ6f/sn+/Qy/cX
+	 UAu+ZbKOHt7MQMXOMDfDpTa0NGajcFNZ3STiUhagFWCu0zN+LGFmSAw3ml3noTd0M+YoQ
+	 S5LCwkLpLQcE4VPSF4lFL+itOo0+2q3JHDIn8drTdg5v+YBP81jghEadRmzV/yqOPew==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796695690;
+	c=relaxed/relaxed; t=1796695691;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EkE4D1RGJR+awU5AbRTZ+eDl/gARkIM4rH20NZJsUQE=;
-	b=NA7hPUN7LrMpiB7XFQLYNMWUUEG0QeSTi8s7Emdein/5cNosgyD4s+AQIQj2ZEdv6+VM
-	 dthYTT/mAUuhjAFrDSmLOVZCHwb8fXbpT06g8J3rGAREVu7kP6GRUk6zVF7Hof/T6nBSS
-	 vR59n3x5en5i55lcp01G4y/EChPBkkqfVPh4lklevPH++bn1mDLG4pgScLYzH9lBrzG/a
-	 ctfxk68y2P631KZWLb5va+iZmUxarRZHIIH1S+axxHyY7rgPZ5cl7CeqwWU+a1CWJRDRe
-	 ndzx/Y+snydEO1YF6TT/2wrIR2PNa+ZaVOP0u/HCzG4iJ9i3ESqD0YfsdhkEhTSIbcQ==
+	bh=KWh1/3TpyaByhbM9sEBk26OfIrhacyJDi5xYScVcnBg=;
+	b=d9AQlC+DT+sk+4KLl48uoW+Ged4+jtzIYtOKy4dA3/Mvv/FAmeghsSrYViQEVX7NL/za
+	 WFKPNG3LjljDKeJ8z8K6dGQ4tHD6q4UxOsTL0PIK9tqJam54Fj3GHiAVa9FxFEfqGG6ol
+	 Z0DGgvx/VN0sEhzm0jhz2osA/qwqtmkFnQpNzEEr8Nqrmn/ZE86U9j6XgUFemzPX9ecuf
+	 Rgl6yAC6lSwjUwJTDeYlbO//2NZAmqHfLAZulSF1XyrzKWsIYmY5AUqSXAKoHG0rtF+oC
+	 pQNdFtwvSChIVDNaswlCI2D57ncbe9suxtCE7QzVK9Elg1d/4DBcYNj69MN3m79e+DA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EEA901F0092B;
-	Tue,  8 Dec 2026 02:08:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E06A61F00A07;
+	Tue,  8 Dec 2026 02:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796695690;
-	bh=EkE4D1RGJR+awU5AbRTZ+eDl/gARkIM4rH20NZJsUQE=;
+	s=k20260515; t=1796695691;
+	bh=KWh1/3TpyaByhbM9sEBk26OfIrhacyJDi5xYScVcnBg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bw46EYVbTOv0hiQwEvPNt0yBSL0pGbpMPNGEOnLVs4ImW6q2p/mJgA1pxCxrm6d9Q
-	 Q8x/VeYpeYzbZ9xujfRSahJS6mxRk1na+vzLTfz/W+1IYpL11cR6nbQjD5HTbwKdof
-	 /v/aeFlenecyJgELkXFr0ezL5NHzsUqxG5H46pkj2fd9C7a0vqaiyEhSvih4uCcQ3t
-	 5MGkMulbDyieB8JwuwCe0eVnzKpTmK8IqssutWZpkI/hzn06o0BZqyOLID7SHr1Ppa
-	 1RQG/16xCPkr5AwVMsOJR9rN9l0BpuLiBtbe0Z2Cl7YQ9SSwvY+P8aq6ufIVdLXv1k
-	 Er/hDNaPvm9cw==
+	b=AqP/lVAwOzleDcEZ3szoIzPPgeo+3Vrt9kST02Bzxi0vvWYJNqy9WqwNGZzF+ESmv
+	 X6laMy9UHuXPMqSKHjpxE5p7gUSQ55OyZvzPBKPiHd6SIbFsjvB/Z1YAQjvKwGjM5Y
+	 5B6W4PHcJKXlSctBoISUON0/Pj8pvpiRYNLtZY3jdFQ7oTVFUKCy02cRgGlkySl8Sd
+	 llPB43M+t6H4X+qbX7MBKc08JZFSp7qBKnT/KQVWSz5gMdkJazmluLJRYmnfABZyAW
+	 ckLyShNDlEDoH0CjTg/pb+Q8srpb2mtN97lC8BiXfWnPgWODHGGo84veKcRnlshPrT
+	 0rAwqdloSEZOA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7A4B351095;
-	Tue,  8 Dec 2026 02:08:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8FB71510AC;
+	Tue,  8 Dec 2026 02:08:08 +0000 (UTC)
 From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Date: Mon, 07 Dec 2026 20:07:15 -0600
-Subject: [PATCH 03/11] iio: frequency: admv1355: add temperature sensor
- support
+Date: Mon, 07 Dec 2026 20:07:21 -0600
+Subject: [PATCH 09/11] iio: frequency: admv1355: add RF filter control
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-admv1355-driver-v1-3-4d025b50725c@analog.com>
+Message-Id: <20261207-admv1355-driver-v1-9-4d025b50725c@analog.com>
 References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
@@ -99,11 +98,11 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=7523;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=8090;
  i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=0Ihpgobtr+tOYCPW4j0Dhn9YNC6Ye4R87uNw0+XmkVs=;
- b=7LM4TL39gu0cqdiC60XsGjVogzNI23/hhjUjhP42B6wd1+IqkbZdJOX/ACQGuS/+kOZBmuk4B
- iv/N480ZfD1DLGVLQqk+Lt1EbaS/ZGPBe3S08hBbtSXZSpnM7I5O5+j
+ bh=LGMY5XVwlv5AIyxZd2+jYGsgJjFJyXV9JUu1RBT/Xk0=;
+ b=FOlUGbw/RI8BI9NVASzlVSkyKR7SGcFWzGb+Vr/bFOLIfCxREwgy/uIcmej/VBKrn9PBA/7MZ
+ fcMmH8YcGdnACDSYB6Ia2yp6Um9faWfhl3Zeumx6QQrXlvpvI+IXZkZ
 X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
  pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
 X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
@@ -114,212 +113,263 @@ Content-Transfer-Encoding: 7bit
 
 From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-The device has an on-chip temperature sensor, measured by the internal
-ADC, which is shared with the automatic LO nulling.
+The RF signal chains have tunable filters to help with sideband
+rejection: a low-pass filter in both bands, with 16 settings, and a
+high-pass filter in the high band, with 64 settings. The datasheet only
+specifies that the cutoff frequency is inversely proportional to the
+setting, with no characterization of the cutoff for each setting. The
+driver kept them at the widest setting, unless set by the filter LUT.
 
-Add it as the in_temp0 channel, with a processed value in milli degrees
-Celsius, T = 173 - 5/6 * ADC_CODE. Each read sets up the ADC for the
-sensor, as described in the datasheet Rev. A, takes the conversion
-result, disables the ADC, and restores the LO nulling and power-down
-settings it changed, even if the conversion fails.
+Add the filter_low_pass_raw and filter_high_pass_raw attributes to the
+RF output channel, with their available ranges, to set the filters
+through the bypass registers, which have the full resolution. As the
+cutoff frequencies are not known, the standard 3dB frequency attributes
+cannot be used, so add unscaled variants.
 
-The sensor and the ADC reference are only needed for the conversions,
-so keep them powered down otherwise.
+Unlike the other settings controlled by the filter LUT, the RF filters
+keep their bypass while the LUT is enabled: writing a filter setting
+then overrides the LUT entry for that filter, until a filter preset is
+written again, which takes the filters back to the LUT. Otherwise,
+reading a filter setting while the LUT is enabled returns the setting
+applied by the LUT, which the LUT entries hold with a lower resolution,
+scaled back to the bypass register range.
 
-Co-developed-by: George Mois <george.mois@analog.com>
-Signed-off-by: George Mois <george.mois@analog.com>
 Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 ---
- drivers/iio/frequency/admv1355.c | 107 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 106 insertions(+), 1 deletion(-)
+ drivers/iio/frequency/admv1355.c | 188 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 187 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
-index bd2f4ceeed0d..6ef86a72b427 100644
+index af95f8a8ed54..d92655f67c1f 100644
 --- a/drivers/iio/frequency/admv1355.c
 +++ b/drivers/iio/frequency/admv1355.c
-@@ -52,7 +52,12 @@
- #define ADMV1355_REG_GAIN_READBACK	0x293
- #define ADMV1355_REG_RF_LPF_BYPASS	0x2A0
- #define ADMV1355_REG_RF_HPF_BYPASS	0x2A1
-+#define ADMV1355_REG_ADC_MUX		0x2A7
-+#define ADMV1355_REG_ADC_CTRL		0x300
-+#define ADMV1355_REG_ADC_LON_CTRL	0x302
- #define ADMV1355_REG_LON_SELECT		0x305
-+#define ADMV1355_REG_LON_TAP		0x306
-+#define ADMV1355_REG_ADC_OUT		0x30D
- #define ADMV1355_REG_IF_ENABLE		0x602
- #define ADMV1355_REG_LO_X4_FILTER	0x800
- #define ADMV1355_REG_LO_X3_FILTER	0x801
-@@ -76,6 +81,8 @@
- #define ADMV1355_NVM_REFRESH_STEP2	0x54
+@@ -96,6 +96,7 @@
+ #define ADMV1355_REG_LON_OFFSET_I	0x808
+ #define ADMV1355_REG_LON_OFFSET_Q	0x809
+ #define ADMV1355_REG_IF_DSA		0x80A
++#define ADMV1355_REG_RF_FILTER		0x80B
+ #define ADMV1355_REG_LO_DOUBLER_BAND	0x80C
+ #define ADMV1355_REG_FILTER_LUT		0x900
+ #define ADMV1355_REG_GAIN_LUT		0xE00
+@@ -145,9 +146,19 @@
  
- /* ADMV1355_REG_POWER_DOWN */
-+#define ADMV1355_TEMP_SENSOR_PD_MSK	BIT(7)
-+#define ADMV1355_ADC_REF_PD_MSK		BIT(3)
- #define ADMV1355_RF_HS_PD_MSK		BIT(1)
- 
- /* ADMV1355_REG_GAIN_LUT_BYPASS */
-@@ -90,11 +97,25 @@
+ /* ADMV1355_REG_RF_LPF_BYPASS / ADMV1355_REG_RF_HPF_BYPASS */
+ #define ADMV1355_LPF_SELECT_MSK		BIT(4)
++#define ADMV1355_LPF_BYPASS_VALUE_MSK	GENMASK(3, 0)
  #define ADMV1355_HPF_SELECT_MSK		BIT(7)
  #define ADMV1355_HPF_BYPASS_VALUE_MSK	GENMASK(5, 0)
  
-+/* ADMV1355_REG_ADC_MUX */
-+#define ADMV1355_ADC_MUX_TEMP		0x01
++/*
++ * ADMV1355_REG_RF_FILTER, only used through the filter LUT: the HPF value is
++ * applied multiplied by 4, and the low band LPF value, from 0 to 7, by 2.
++ */
++#define ADMV1355_RF_HPF_MSK		GENMASK(7, 4)
++#define ADMV1355_RF_LPF_MSK		GENMASK(3, 0)
++#define ADMV1355_RF_HPF_LUT_SCALE	4
++#define ADMV1355_RF_LPF_LB_LUT_SCALE	2
 +
-+/* ADMV1355_REG_ADC_CTRL */
-+#define ADMV1355_ADC_EN_MSK		BIT(3)
-+#define ADMV1355_ADC_CLK_EN_MSK		BIT(0)
-+
-+/* ADMV1355_REG_ADC_LON_CTRL */
-+#define ADMV1355_LON_AUTO_EN_MSK	BIT(2)
-+#define ADMV1355_ADC_RESET_MSK		BIT(1)
-+
- /* ADMV1355_REG_LON_SELECT */
- #define ADMV1355_LON_EN_MSK		BIT(5)
- #define ADMV1355_LON_Q_SELECT_MSK	BIT(1)
- #define ADMV1355_LON_I_SELECT_MSK	BIT(0)
- 
-+/* ADMV1355_REG_LON_TAP */
-+#define ADMV1355_LON_RESET_MSK		BIT(1)
-+
- /* ADMV1355_REG_IF_ENABLE */
- #define ADMV1355_IF_HYBRID_EN_MSK	BIT(3)
- #define ADMV1355_IF_HIGH_FREQ_EN_MSK	BIT(2)
-@@ -133,6 +154,11 @@
- /* IF DSAI/DSAQ: 0 dB to -1.5 dB in 0.1 dB steps */
- #define ADMV1355_IF_DSA_STEP_UDB	(MICRO / 10)
- 
-+/* Temperature in milli degrees Celsius: 173000 - 5000 / 6 * ADC_CODE */
-+#define ADMV1355_TEMP_OFFSET_MDEG	173000
-+#define ADMV1355_TEMP_SCALE_NUM		5000
-+#define ADMV1355_TEMP_SCALE_DEN		6
-+
- #define ADMV1355_LO_FREQ_MIN_HZ		(8850ULL * HZ_PER_MHZ)
- #define ADMV1355_LO_FREQ_MAX_HZ		(27500ULL * HZ_PER_MHZ)
- 
-@@ -166,6 +192,7 @@ enum admv1355_chan_idx {
- 	ADMV1355_CHAN_LO,
- 	ADMV1355_CHAN_LO_I,
- 	ADMV1355_CHAN_LO_Q,
-+	ADMV1355_CHAN_TEMP,
- 	ADMV1355_CHAN_IF_COMPLEX,
- 	ADMV1355_CHAN_IF_I,
- 	ADMV1355_CHAN_IF_Q,
-@@ -176,6 +203,7 @@ static const char * const admv1355_chan_labels[] = {
- 	[ADMV1355_CHAN_LO] = "lo",
- 	[ADMV1355_CHAN_LO_I] = "lo_i",
- 	[ADMV1355_CHAN_LO_Q] = "lo_q",
-+	[ADMV1355_CHAN_TEMP] = "temp",
- 	[ADMV1355_CHAN_IF_COMPLEX] = "if_complex",
- 	[ADMV1355_CHAN_IF_I] = "if_i",
- 	[ADMV1355_CHAN_IF_Q] = "if_q",
-@@ -640,6 +668,13 @@ static const struct iio_chan_spec admv1355_channels[] = {
- 	},
- 	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
- 	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
-+	[ADMV1355_CHAN_TEMP] = {
-+		.type = IIO_TEMP,
-+		.indexed = 1,
-+		.channel = 0,
-+		.address = ADMV1355_CHAN_TEMP,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_PROCESSED),
-+	},
- 	[ADMV1355_CHAN_IF_COMPLEX] = {
- 		.type = IIO_ALTVOLTAGE,
- 		.indexed = 1,
-@@ -791,6 +826,71 @@ static int admv1355_read_calibbias(struct admv1355_state *st,
- 	return admv1355_filter_readback(st, reg, val);
+ /* ADMV1355_REG_ADC_MUX */
+ #define ADMV1355_ADC_MUX_LON		0x00
+ #define ADMV1355_ADC_MUX_TEMP		0x01
+@@ -1069,6 +1080,154 @@ static ssize_t admv1355_write_lon_calibration(struct iio_dev *indio_dev,
+ 	return len;
  }
  
-+/* ADC configuration for the temperature sensor, see datasheet Rev. A p. 76 */
-+static const struct reg_sequence admv1355_temp_start_seq[] = {
-+	{ ADMV1355_REG_ADC_LON_CTRL, ADMV1355_ADC_RESET_MSK },
-+	{ ADMV1355_REG_ADC_CTRL, ADMV1355_ADC_EN_MSK | ADMV1355_ADC_CLK_EN_MSK },
-+	{ ADMV1355_REG_LON_TAP, ADMV1355_LON_RESET_MSK },
-+	{ ADMV1355_REG_POWER_DOWN, 0x00 },
-+	{ ADMV1355_REG_ADC_MUX, ADMV1355_ADC_MUX_TEMP },
-+	{ ADMV1355_REG_ADC_LON_CTRL,
-+	  ADMV1355_LON_AUTO_EN_MSK | ADMV1355_ADC_RESET_MSK, 1000 },
++enum admv1355_rf_filter {
++	ADMV1355_RF_LPF,
++	ADMV1355_RF_HPF,
 +};
 +
-+static const struct reg_sequence admv1355_temp_stop_seq[] = {
-+	{ ADMV1355_REG_ADC_LON_CTRL, ADMV1355_ADC_RESET_MSK },
-+	{ ADMV1355_REG_ADC_CTRL, 0x00 },
-+};
-+
-+static const unsigned int admv1355_temp_saved_regs[] = {
-+	ADMV1355_REG_ADC_LON_CTRL,
-+	ADMV1355_REG_LON_TAP,
-+	ADMV1355_REG_POWER_DOWN,
-+	ADMV1355_REG_ADC_MUX,
-+};
-+
-+static int admv1355_read_temp(struct admv1355_state *st, int *val)
++/* Read back the RF filter setting applied by the filter LUT */
++static int admv1355_read_rf_filter_lut(struct admv1355_state *st,
++				       enum admv1355_rf_filter filter,
++				       unsigned int *val)
 +{
-+	unsigned int saved[ARRAY_SIZE(admv1355_temp_saved_regs)];
-+	unsigned int code, i;
-+	int ret, ret2;
++	unsigned int band, data;
++	int ret;
++
++	ret = admv1355_filter_readback(st, ADMV1355_REG_RF_FILTER, &data);
++	if (ret)
++		return ret;
++
++	if (filter == ADMV1355_RF_HPF) {
++		*val = FIELD_GET(ADMV1355_RF_HPF_MSK, data) *
++		       ADMV1355_RF_HPF_LUT_SCALE;
++		return 0;
++	}
++
++	ret = admv1355_filter_readback(st, ADMV1355_REG_RF_BAND_PHASE_Q, &band);
++	if (ret)
++		return ret;
++
++	*val = FIELD_GET(ADMV1355_RF_LPF_MSK, data);
++	if (!FIELD_GET(ADMV1355_RF_BAND_SELECT_MSK, band))
++		*val *= ADMV1355_RF_LPF_LB_LUT_SCALE;
++
++	return 0;
++}
++
++/*
++ * The RF chain filters are set by an unscaled value: the higher the value,
++ * the lower the cutoff frequency. The LPF is in both RF bands, the HPF only
++ * in the high band.
++ */
++static ssize_t admv1355_read_rf_filter(struct iio_dev *indio_dev,
++				       uintptr_t private,
++				       const struct iio_chan_spec *chan,
++				       char *buf)
++{
++	struct admv1355_state *st = iio_priv(indio_dev);
++	unsigned int val;
++	bool bypass;
++	int ret;
 +
 +	guard(mutex)(&st->lock);
 +
-+	for (i = 0; i < ARRAY_SIZE(admv1355_temp_saved_regs); i++) {
-+		ret = regmap_read(st->regmap, admv1355_temp_saved_regs[i],
-+				  &saved[i]);
++	switch (private) {
++	case ADMV1355_RF_LPF:
++		ret = regmap_read(st->regmap, ADMV1355_REG_RF_LPF_BYPASS, &val);
++		if (ret)
++			return ret;
++
++		bypass = val & ADMV1355_LPF_SELECT_MSK;
++		val = FIELD_GET(ADMV1355_LPF_BYPASS_VALUE_MSK, val);
++		break;
++	case ADMV1355_RF_HPF:
++		ret = regmap_read(st->regmap, ADMV1355_REG_RF_HPF_BYPASS, &val);
++		if (ret)
++			return ret;
++
++		bypass = val & ADMV1355_HPF_SELECT_MSK;
++		val = FIELD_GET(ADMV1355_HPF_BYPASS_VALUE_MSK, val);
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	/* Without the bypass, the setting comes from the filter LUT */
++	if (!bypass) {
++		ret = admv1355_read_rf_filter_lut(st, private, &val);
 +		if (ret)
 +			return ret;
 +	}
 +
-+	ret = regmap_multi_reg_write(st->regmap, admv1355_temp_start_seq,
-+				     ARRAY_SIZE(admv1355_temp_start_seq));
-+	if (!ret)
-+		ret = regmap_read(st->regmap, ADMV1355_REG_ADC_OUT, &code);
-+
-+	/*
-+	 * Disable the ADC and restore the previous state, which also powers
-+	 * down the sensor and the ADC reference, even if the conversion failed.
-+	 */
-+	ret2 = regmap_multi_reg_write(st->regmap, admv1355_temp_stop_seq,
-+				      ARRAY_SIZE(admv1355_temp_stop_seq));
-+	for (i = 0; i < ARRAY_SIZE(admv1355_temp_saved_regs) && !ret2; i++)
-+		ret2 = regmap_write(st->regmap, admv1355_temp_saved_regs[i],
-+				    saved[i]);
-+	if (ret)
-+		return ret;
-+	if (ret2)
-+		return ret2;
-+
-+	/* T = 173 - 5/6 * ADC_CODE, in degrees Celsius */
-+	*val = ADMV1355_TEMP_OFFSET_MDEG -
-+	       (int)DIV_ROUND_CLOSEST(code * ADMV1355_TEMP_SCALE_NUM,
-+				      ADMV1355_TEMP_SCALE_DEN);
-+
-+	return IIO_VAL_INT;
++	return sysfs_emit(buf, "%u\n", val);
 +}
 +
- static int admv1355_read_raw(struct iio_dev *indio_dev,
- 			     const struct iio_chan_spec *chan,
- 			     int *val, int *val2, long mask)
-@@ -801,6 +901,8 @@ static int admv1355_read_raw(struct iio_dev *indio_dev,
- 	int ret;
++/*
++ * Set the bypass, which overrides the filter LUT setting until a filter preset
++ * gets written again.
++ */
++static ssize_t admv1355_write_rf_filter(struct iio_dev *indio_dev,
++					uintptr_t private,
++					const struct iio_chan_spec *chan,
++					const char *buf, size_t len)
++{
++	struct admv1355_state *st = iio_priv(indio_dev);
++	unsigned int val, data;
++	int ret;
++
++	ret = kstrtouint(buf, 10, &val);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&st->lock);
++
++	switch (private) {
++	case ADMV1355_RF_LPF:
++		if (val > FIELD_MAX(ADMV1355_LPF_BYPASS_VALUE_MSK))
++			return -EINVAL;
++
++		data = FIELD_PREP(ADMV1355_LPF_BYPASS_VALUE_MSK, val) |
++		       ADMV1355_LPF_SELECT_MSK;
++		ret = regmap_update_bits(st->regmap, ADMV1355_REG_RF_LPF_BYPASS,
++					 ADMV1355_LPF_BYPASS_VALUE_MSK |
++					 ADMV1355_LPF_SELECT_MSK, data);
++		break;
++	case ADMV1355_RF_HPF:
++		if (val > FIELD_MAX(ADMV1355_HPF_BYPASS_VALUE_MSK))
++			return -EINVAL;
++
++		data = FIELD_PREP(ADMV1355_HPF_BYPASS_VALUE_MSK, val) |
++		       ADMV1355_HPF_SELECT_MSK;
++		ret = regmap_update_bits(st->regmap, ADMV1355_REG_RF_HPF_BYPASS,
++					 ADMV1355_HPF_BYPASS_VALUE_MSK |
++					 ADMV1355_HPF_SELECT_MSK, data);
++		break;
++	default:
++		return -EINVAL;
++	}
++	if (ret)
++		return ret;
++
++	return len;
++}
++
++static ssize_t admv1355_read_rf_filter_avail(struct iio_dev *indio_dev,
++					     uintptr_t private,
++					     const struct iio_chan_spec *chan,
++					     char *buf)
++{
++	switch (private) {
++	case ADMV1355_RF_LPF:
++		return sysfs_emit(buf, "[0 1 %lu]\n",
++				  FIELD_MAX(ADMV1355_LPF_BYPASS_VALUE_MSK));
++	case ADMV1355_RF_HPF:
++		return sysfs_emit(buf, "[0 1 %lu]\n",
++				  FIELD_MAX(ADMV1355_HPF_BYPASS_VALUE_MSK));
++	default:
++		return -EINVAL;
++	}
++}
++
+ static const struct reg_sequence admv1355_gain_lut_off_seq[] = {
+ 	{ ADMV1355_REG_GAIN_LUT_BYPASS, ADMV1355_GAIN_LUT_BYPASS_EN_MSK },
+ 	{ ADMV1355_REG_GAIN_LOAD_EN, 0x00 },
+@@ -1216,8 +1375,9 @@ static int admv1355_set_filter_preset(struct admv1355_state *st,
+ 	if (ret)
+ 		return ret;
  
- 	switch (mask) {
-+	case IIO_CHAN_INFO_PROCESSED:
-+		return admv1355_read_temp(st, val);
- 	case IIO_CHAN_INFO_HARDWAREGAIN:
- 		if (chan->address == ADMV1355_CHAN_RF)
- 			return admv1355_read_rf_gain(st, val, val2);
-@@ -1089,7 +1191,10 @@ static int admv1355_nvm_init(struct admv1355_state *st)
++	/* Also take the RF filters back from their bypass */
+ 	if (st->filter_lut_en)
+-		return 0;
++		return admv1355_rf_filters_direct(st, false);
  
- /* Minimum settings from datasheet Rev. A Tables 20 and 21 */
- static const struct reg_sequence admv1355_init_seq[] = {
--	{ ADMV1355_REG_POWER_DOWN, ADMV1355_RF_HS_PD_MSK },
-+	/* The temperature sensor and the ADC are only powered for conversions */
-+	{ ADMV1355_REG_POWER_DOWN, ADMV1355_TEMP_SENSOR_PD_MSK |
-+				   ADMV1355_ADC_REF_PD_MSK |
-+				   ADMV1355_RF_HS_PD_MSK },
- 	{ ADMV1355_REG_FILTER_LUT_EN, 0x00 },
- 	{ ADMV1355_REG_FILTER_LOAD_EN, 0x00 },
- 	{ ADMV1355_REG_RF_LPF_BYPASS, ADMV1355_LPF_SELECT_MSK },
+ 	return admv1355_filter_lut_on(st);
+ }
+@@ -1340,6 +1500,32 @@ static const struct iio_chan_spec_ext_info admv1355_rf_ext_info[] = {
+ 		.read = admv1355_read_preset_avail,
+ 		.private = ADMV1355_FILTER_LUT_ENTRIES - 1,
+ 	},
++	{
++		.name = "filter_low_pass_raw",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_rf_filter,
++		.write = admv1355_write_rf_filter,
++		.private = ADMV1355_RF_LPF,
++	},
++	{
++		.name = "filter_low_pass_raw_available",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_rf_filter_avail,
++		.private = ADMV1355_RF_LPF,
++	},
++	{
++		.name = "filter_high_pass_raw",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_rf_filter,
++		.write = admv1355_write_rf_filter,
++		.private = ADMV1355_RF_HPF,
++	},
++	{
++		.name = "filter_high_pass_raw_available",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_rf_filter_avail,
++		.private = ADMV1355_RF_HPF,
++	},
+ 	{ }
+ };
+ 
 
 -- 
 2.43.0
