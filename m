@@ -1,102 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738760;
-	b=m2zp6tqOMnXrilRZD4/iX06zJM60A1SMe88Z3cI6Q9RvV6i4E9P89aL6K0xPm0R9TXEM
-	 ETsXP2Se2DG5iXqYCMA19jVeD10X5hvKXPN6qrz0yZKbIK9HtGa/NAqzqhHCK7uPpS8JS
-	 Y/anotfEG0gKiuldXTvVZh9zeVpqESNakz05ZNrBtaGEfQxy1N1FJFvlZi/avHE9iOoVB
-	 kaZhAiFOx802YTSlyV4vKFlp3mB2qAmsPqU3uyxmAqNhmcLU/Ehp8diG8wYXI0egG2K7S
-	 a6Q8Cdw8o62Mizl4GffSiqVEGkink3x6ecZ9DvXxTikELVnvdfUhL4VKaelS3WT4Epg==
+	t=1796738788;
+	b=03jTVTgsHrMCMq76uQtCm/LupyS+FxmAZ5UKIfxmNtsbunVUwtW/frwplI29Hlw/5BRG
+	 8zFe2ugUjPttWr6qZixXxO8uNJGsUs0p+MDmozgWxMNp3FthnHKAdU5BNk0gYHYMIoae1
+	 iOS9NVCcZViWSjCMPsUSSA4rGhxM5Na4KYdoGOwH+JhZ5vs7X+JO6LRRinccYsn5G9PfK
+	 aXBFfmMzcxPH7M54SgcP/HJkIJjc3d+vAvitq7y3PKttop5ERxvAtxoNdGp3pIuzygIHE
+	 BMiZq+XWRiqEr2LIqKnGGsW7gwCO/yr+SCrFv/NBdKPzaFvsJl/GIjQrN1cMr3zdIaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=H8G/8nq5XcenVQkR64Sw6E08habeypU8KCYWni3HG7Q=;
-	b=ds3OAzHxYkT65WuF0hzvHbaqZ6vNlvyGIobTHDpd/kr5HkZcROul/3B9Ndb69q9Bn/0N
-	 kGpmRO8vYSSSlBE7cX9zH+p6zd0aUGJbYLKjBl2CedhSnhDFYko5SLsLMllYcAze9MlM6
-	 XUUm0vw1GLnhYvh/Pwkm4MuuF7k1oV5tejTK0WY0tpYP8xqmKO9vNo1U81VSrpRk4C1YC
-	 P/w5iXPxn1VP3Z+lP5LHjzBGHsc6GvsTPBEG3bdSibpAlwMy/JNSsPRLvJ90qQm3S0FNP
-	 4/IPp9XIRxVINUJ6wmaFboHR1TebcyGPXbwta8fQ9f6Tz7M3ByjIZkKVHwMt3WVqnbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738788;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y2yJ9Mh6uVHjt1GlvzzVI+TCt01vNHJNw3QpV8R5+NQ=;
+	b=bbABRuQOXI7TOHSPjRVYV326M1qZvIeNwry80xNPL1rDIWjlYkVnZtKMcq/Z0NybZfyH
+	 DxT7V+vIb/5HATcLSF/WdDD6TZTQq5HZCB3M/0bXUy4wV1Kur13fp+bnUW/ukrfs39ue6
+	 9UgFVsF+cc7zaw9vIGTSUjBPv5oy2FPARBTGIHyzRacsC9GmLrOhE7/E78iMLOgIc27Bv
+	 738dWB67irXUiWVzkxbjSRaKYyld1NpR0IYE6wJt4utcuKgzzQevuy5RpOOqQ+7Mu7nAg
+	 fAPnCO5qzqSKRk3KxHD/AgMzKjBtfQoaD6whwLqF2L35L7WSu9Vkr8CvdzMEB/gW1/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjG0Gm+M;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clNKgZJi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327C7606A684
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327C7606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB01606A68D;
+	Tue,  8 Dec 2026 14:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjG0Gm+M
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0458cc9easo46093715ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:05:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796738759; x=1797343559; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H8G/8nq5XcenVQkR64Sw6E08habeypU8KCYWni3HG7Q=;
-        b=wjG0Gm+MOsvowoUv2I9Wjc3+AkdG1Q1R7vFd5n3mmgjFvVhx1iPY9NWWy6wR2S8QRb
-         jqfmySX4Bvscf84vC6IuTHZhk/v4mTbHlLLIqTG/ZVSRF8uZfMx9RfZ2Ebd8bZRRB/aS
-         J1DKLrsK6VjgtbIRJ6TEGdIZHTKbx25GOQHlYCumRxELW4ltOFNiPO3PuYLXM8g0o4Ap
-         m7brf7Mew60NxHqOiP/iWZOLk1D11+UAwt8vPzP0HVa4FOs0ZLdW7T0eZk2RukrBNFdV
-         nn9G5LzCYaGCIbt3M9SHCu868gpoCqDvsM7SfqgrFc3rY6ljZNQPoHFBpmjtVNSS6lc8
-         IpGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738759; x=1797343559;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H8G/8nq5XcenVQkR64Sw6E08habeypU8KCYWni3HG7Q=;
-        b=EHlMpPBksXw+yezREnnydt8YBQretIB8LcpTDCzp+xhVVUwKOtkyncH/7rwaUq6mby
-         1U/ABkRIgUwz7bOyxy15HxtPzSfftAgWsM+gb1wvVtiouy+J2QwUUuZZpqXQeGGIahXh
-         g48T/ZmmEcCwWZNGdQTVROhxcbjT2cyrvMKmPQjrgTQfKPr5+iuZtwMHZOJMhmRJzLfy
-         iBxAWB4rreahJ+nQTHpOY13H4EEZLiAkI7ccuD/iLUBdKq4dhpvIj0f/b9fkXkKGPpY8
-         YHFoakoaJBcU9h7qF44x6dTj5hs7QCJD/lcXsbYVLC8HfIG2jK2OheG+54ZQDuZgUYz7
-         C/Ow==
-X-Forwarded-Encrypted: i=1; AL+hErFGcCkiZY8DGE+cDkVUMUZ5znHPQv9dryPl7dj4ajfUWlguyMlOCls8uLLnL0s01J+1483jURCQ5KGrLQY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVBt0QiCfSgu8enrzT5hoWdeYJSz/hV2ZifTh9tol2eQVZXOBO
-	dKcQ5h5fczCCpslTO+Q3EuRD3uTfPg/UAFU8Jl7g9VonSYH5STQbJwmx
-X-Gm-Gg: AZFdTZc6E8WKwEozq6KyK6ryaTnORY16eVHCR2OBAjFb8LbXFAX6R8oX1S2YPeo+ikp
-	qqF5amlbfDu6zThMAnOe7vOhVsUf8ycG4U0W7ZFzusVw5Ece/5lGlNhoCBzlp5d5/iJ8H1/vS1t
-	Kgp7fbVpphNwKsSUsq0lHQVDQ8g3HgYMjMVbAXEx1Q7k/rVEeGhp0YSGerQoO7B18Mzg3pkKdKN
-	clRFUn/L22v9iMj5r6PJ10wFfCSjdzcEMS1uLqEJl1GajaU7lUNiSOr/yaG14Aoo4Jsr67m2IOb
-	4eV6Vsrqj5hewX9SL2wy3PAjAmOKuYHpk9VmHNJ0vJpNHSVDT6674TlxJQUadx6IatVkYQJRKMK
-	CgIemdTowOoDjkIfalvoRfrCW/k2K5aSnfGp0bNDp4AFbM2Mr/UOODdUOAwta5OgUMimsPiDaJS
-	gODL7/th1vDIZi1RcBIdLbLvQBv0UDQMdKBcZRS5LUBn2s1Q0VpBEaRLMy5vjRDQ6AMXqFFVyrY
-	cYq/UTxdJK42KH2q9jygWl4CQ9iDcuX7KpvYptYYYnH4XQc6+dmokoLcbjIz3v/QYviJLWAtX4N
-	xQ+XY7m+fvRPzvH5eqfM6AAWt0hoHMXWWQIBVV09j10f7DvGI80GbsSjpQuV
-X-Received: by 2002:a17:903:324d:b0:2e2:dd98:59e8 with SMTP id d9443c01a7336-2f1b9eb4cd3mr129535905ad.3.1796738759290;
-        Tue, 08 Dec 2026 06:05:59 -0800 (PST)
-Received: from gmail.com ([220.85.166.190])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e842sm71303605ad.4.2026.12.08.06.05.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:05:58 -0800 (PST)
-Date: Tue, 8 Dec 2026 23:05:54 +0900
-From: Youngjun Park <her0gyugyu@gmail.com>
-To: Barry Song <baohua@kernel.org>
-Cc: Youngjun Park <youngjun.park@lge.com>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12 1/3] mm: swap: introduce the swap tier as a swap
- priority
-Message-ID: <axgOwnOPFp1GHCCB@gmail.com>
-References: <20261202084826.2131931-1-youngjun.park@lge.com>
- <20261202084826.2131931-2-youngjun.park@lge.com>
- <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clNKgZJi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A711F0092B;
+	Tue,  8 Dec 2026 14:06:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738788;
+	bh=y2yJ9Mh6uVHjt1GlvzzVI+TCt01vNHJNw3QpV8R5+NQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=clNKgZJiL9Jb2uZpYcFaJjNPyehmh9qGNncD4IxUyiOom6e+dEwY9iHV2EDIafXux
+	 WhZk+L0Lw0AJuaorQFqVjfLBRrjCyH+ZvbtuXzcXFAH/oLOLdfizFBK3OfQb3b+UQa
+	 C5mA6mRod1dRYZNLH299fAN9RfhDSFEeRP72lmUP8vEAycrKmLn9f97eXfHnPYOj0q
+	 er8zGFlvLoXXV+5dMor4EUkV+ipE1Bkb6oi7gqJm7TvcgYyLasEPeP85vAOWggQnvk
+	 71Eraq3YcVc5lle84RNVAJprN/gReHqkwMOQFLKLR2Nw0QTP4G1HLOs2wktkZ/uMWQ
+	 QSXMmYW3fRUMw==
+Date: Tue, 8 Dec 2026 14:06:20 +0000
+From: Lee Jones <lee@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Abhishek Sahu <absahu@codeaurora.org>,
+	Andy Gross <agross@codeaurora.org>,
+	Archit Taneja <architt@codeaurora.org>,
+	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
+	Bastian Hecht <hechtb@googlemail.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	Brian Norris <computersforpeace@gmail.com>,
+	David Woodhouse <David.Woodhouse@intel.com>,
+	Gabor Juhos <j4g8y7@gmail.com>,
+	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
+	Harvey Hunt <harveyhuntnexus@gmail.com>,
+	Hui-Ping Chen <hpchen0nvt@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-mtd@lists.infradead.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Md Sadre Alam <quic_mdalam@quicinc.com>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Richard Weinberger <richard@nod.at>,
+	Stephen Boyd <sboyd@codeaurora.org>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Vipin Kumar <vipin.kumar@st.com>, Viresh Kumar <vireshk@kernel.org>
+Subject: Re: [PATCH 00/10] mtd: nand: Fix 10 critical and high bugs across
+ NAND drivers
+Message-ID: <20261208140620.GW12361@kernel.org>
+References: <20261207133948.3527519-1-lee@kernel.org>
+ <87se086p5y.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,50 +81,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
+In-Reply-To: <87se086p5y.fsf@bootlin.com>
 
-On Tue, Dec 08, 2026 at 04:25:48PM +0800, Barry Song wrote:
-> On Wed, Dec 2, 2026 at 4:48 PM Youngjun Park <youngjun.park@lge.com> wrote:
-[...]
-> > +static inline short swap_tier(struct swap_info_struct *si)
-> > +{
-> > +       return si->prio;
-> > +}
->
-> I'm having a hard time understanding why a priority is a tier and
-> a tier is a priority. Treating the two as interchangeable seems
-> rather counterintuitive to me.
->
+On Tue, 08 Dec 2026, Miquel Raynal wrote:
 
-Hi Barry! Thanks for the review.
+> Hi Lee,
+> 
+> On 07/12/2026 at 13:38:53 GMT, Lee Jones <lee@kernel.org> wrote:
+> 
+> > These issues were reported by Sashiko.
+> >
+> > This series addresses ten critical and high issues across Ingenic,
+> > Qualcomm, QPIC, Renesas FLCTL, FSMC, and Nuvoton MA35D1 NAND drivers,
+> > grouped by driver.  The fixes cover ECC register offsets, return codes,
+> > and buffer bounds, raw read and bad-block error handling, command
+> > descriptor validation, DMA completion and unmap paths, and per-chip
+> > subpage buffer allocation.
+> 
+> Thanks for addressing those. I believe patches 2, 4, 5, 7, 8 are fine
+> (at least), there is a bit of rework required on the others so I'll let
+> you set up a v2 for that.
 
-Up to v10, a tier was defined through a sysfs interface. Here the
-helper simply says that a tier is the set of swap devices with the
-same priority.
+Would you like me to submit the whole set again, or just the reworked ones?
 
-As I have defined it, a tier is one group of swap devices with the
-same service speed. Devices in a tier are used round-robin(possibly changed when we introduce interface)
-, and ordering exists only between tiers. A swap priority already works
-this way, so each priority is a tier.
-
-If it still feels counterintuitive, could you point me to which part?
-
-> Would it be possible to drop the tier abstraction entirely from
-> the code for now? We could simply have something like:
-[...]
-> This would make the code more intuitive. We can always introduce
-> a proper tier abstraction later when there is a concrete need for
-> one.
-
-After working on the swap tier concept through v10, I settled on
-defining a tier by the priority itself. I think this also lines up
-with the per-priority allocation queue from Kairui and Lian.
-
-My use case would still work without the tier abstraction. But I have
-been proposing it as a use case of swap tiers all along, and I think
-the current proposal fits it well.
-
-What do you think?
-
-Thanks,
-Youngjun
+-- 
+Lee Jones
