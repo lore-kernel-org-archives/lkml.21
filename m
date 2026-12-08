@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796720718;
-	b=Kf032VNKL6K28Vv05HH06XPFeoggga6QYgRTTyPz9h26WGf+QPTnAY79H7a+nwqXAevN
-	 REa4GuB7DTTMTiqVDYNynpZkI1MVvQLj0mqtCPmiyUx01BJTMBAAa/nd1aC1hEdtxc3vV
-	 ItgcBcGbGQNZvecIKGnHh4K4YcSXeaxP2sB/0oBqIjyUZCT6taAUmPGgqIfPthhrJSina
-	 lDnzbYzZDhNgluCif1YEzI/u52kj3I57dtB2X6ryRlWbwNdWmT7SdM9PdiPIWjrhkegNu
-	 RfmT1PIU8U/4pLAVPlFCpFDGxFwEjETgb9aYOuBRHe++KJ2dlAzWe1Xg0in4zLfowIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720718;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Wdr8pAeeFFpLv0z/aJyJBrP6RCVY1f6JCGZvU0tPGvU=;
-	b=GQeG0GykEB+Is4kdMU2CVway66IrV9nfCgTTe4+5NCtbmgo6q7KGVPTf1ypKvPZ0clIs
-	 469kfh3vJO+1bxOX9OlXLWVrdhxVdAT4VRh2WmGAk7o2QIQrgOrKZU9+cdNqFJOpfcP1t
-	 D9W8VnUNPmDPeRoOQQwM/5T64j9qBQfgej4SjKOxkMP1lksAQ2dEe7B30uhBgASZyPqMB
-	 7jnw2llgKkPVm7JLFM8zlY6wshm0sccbZH9GU204WgGRtCUnQ4dplm+0ymqxYDJNJ+qvO
-	 zccff0Od6aMfP2J8wLJPXtNQawibm+iZMbRyKTkaznj7zpCK8I0sV9YZTeFv3gOY78Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agYWycmE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BA8606A334;
-	Tue,  8 Dec 2026 09:05:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agYWycmE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796720718;
-	b=0+z482uxU9jX/JnpVoGjTB+OG4B3Ihj2s/1VMJ8ty327r/zlY7W1yTSBDmipSIvKciwE
-	 g3ivBOYYJduDWHxt6o9oTiLi3ZYiv9G6K0uChJUGXv9XdgCIb8RdPG1vzYtPPSPSTfOwf
-	 +tZu+gxa3pLSDfnG0SNeBKKqfjFbBivfoKOP4EMX5pbl68xGzmL+O9mBb6SNkTqkn7c96
-	 YspdWb0eU5oPKX+gianpbnnntV5wkNPy7vKtUutlb+2ig3W9r46G4BSLVmAc8JXdo4Qqu
-	 l2L2+WrBjFQHrLxGHpgS1r1FcYT6p4kuioOFFLU2wIIA592KvUeZc9boZJoETTmyFTQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796720718;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Wdr8pAeeFFpLv0z/aJyJBrP6RCVY1f6JCGZvU0tPGvU=;
-	b=gobZ5cjjIJi2flZkryHD8Jspv4VONRxIuA8LiRhzAzRYtUJ1S19lvQgTfqJH4//2Txef
-	 gXHA1H4/1macu8ZGbgnQB5l0kU1XavHwvD0NE4wobVTveJyr1BQIBt02BZZdUHFHXlSq+
-	 bk7aHPPoa6yllKE73SVBCfQGg55RC04CgZhlF3aQtGBkCXODHgWlYqXLs96mn2QHnEInp
-	 GuaPzQ7hFSlEtwgwb8SxOJrklKIBw3ofro1wbmI6DI/D0JyxRyBJwqCvFeIgDc6nCYdFR
-	 ot6Tz9KGL4HmxDdiFRbmkzmHDhRNlYUncdrqSrs6klri9hjaHAF4eUYQlkZEHp5nuVw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796720751;
+	b=zXsZIqzWn+BYIZGc0BBJVMA7znNN3S/1VSLGuRawr8W+Tzoul6nBCHDh0D3lDSDy7Ii9
+	 4VuWyet7Xp6GVj5efDjF5KoQTjYnr+dbszcOMSv9yG1amXWEplsTpBvpba/w6ekZSzX5m
+	 PLKdt18Prh+j865qCUhP7d5eL4N+l6jdJRiOONNTwdOU3JwTsxnFRL7gebj9Zld+Fv8Bd
+	 iyoU5OnNRVERzwlf9GUbFzIOzBEXh1wlzbgDtNsNzoMO03IqHDbfQ/BauAGXzn7nZY1z6
+	 uQv4L7JDIJBODKG+5HN0MVrHYi2kQRgtJJlMm3V+N7ksQ2aDR4WvzVCllW5U6lYJKMw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720751;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=0b67bnPUsDR4HtZd0Eoiyncbg6f3ZPtM1NvEtuPBicI=;
+	b=4nxHjiofJa7FW6sznenfQGM+L37fF7NZJ0swNW7iDUhio7R5EwGpf7chgtiFkGUwv2AM
+	 xl4WJHZpH0Bnx9nP5TyV/hkVAgPGrTV6xrTZe4w7NatGDDiAiD5elZHfcL2tBnysaY1ej
+	 0dg0Vjf9d3re5XOkpHpF3PDQ9jB1IIl8KbRJSJDpTjlqjFGqWg104pVtjtpzALBjVePeQ
+	 KC64Kuk9oOrF21OFerASte5EA12FB95Ow9xqxc68xZAm/xmujbOAGL2eVk1RIBTrsmQOU
+	 bgUdqKqEQBkmcr2+ejS53pYxy/h04mFESgyXZ6qQHsW/9qpuWGmuSiVy7lJjDZ7J1yQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KTZUzSYX;
+	arc=none smtp.remote-ip=95.215.58.169
+Received: from mta1.migadu.com (out-169.mta1.migadu.com [95.215.58.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 20C7F1F00A04;
-	Tue,  8 Dec 2026 09:05:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796720718;
-	bh=Wdr8pAeeFFpLv0z/aJyJBrP6RCVY1f6JCGZvU0tPGvU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=agYWycmEdeu9PwoJSAiAUDl/FbWuLvCw9ol1mNKewYDQcKiIX2HafmPJiknt96zM3
-	 nLRKKzrOeP0Edbe1CveEFbE5kl2NHKxq0UMerXbM1glO8h9MJGZTsqU+rsn14TKrxC
-	 4gWuT1tqzDAL3oKEur+K4yUyUMac3M+CGpjF6cuzqMIzWTWLO57JobUlAqjfKPLP6k
-	 V/XeWXrfvbUflU2/woJOr/UOmTEjls36IILB7ylfD/mgIO/f1y9X2B4RUpnUsiu8K6
-	 6IlH1suzo2JddcXHLtTV5WPWChZNRZfXkjTlco9CBdw263XZiw7aVrsVNKvVyqQ6pe
-	 ywgj/YXaVBclw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9E18951237;
-	Tue,  8 Dec 2026 09:05:17 +0000 (UTC)
-From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Date: Tue, 08 Dec 2026 17:06:02 +0800
-Subject: [PATCH v2 2/3] kunit: fix NULL pointer dereference when filtering
- on module
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87269606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87269606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KTZUzSYX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7tgYNRdwTx17dIOJJ0peaAojbiqMsrSbW5UJ7M5fo+4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796720748; v=1; x=1797325548;
+ b=KTZUzSYX/JBeiMZavU6kbjgygKwLOgW4U+lxvd3nXWZklsgGmwT9tZUhIWCPqwRpfgsCdfgQ
+ dlf+YWtWd7wHOt4Lnu7EPgOwGVHj2OEdEepD/5eV/cXAFjaY7gFO53OKrguhsJlD6UiNo3AH/EB
+ N4bmxYy7hihTmhhlW5hsIxmE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e23b378782e5125f;
+	Tue, 08 Dec 2026 09:05:45 +0000
+X-Mizu-Trace-ID: e23b378782e5125f
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c35549daeaso5688e87.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:05:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHl90bbcaP0uJDyEGmfp027+BeCkIMrknGT+GTKGQFj38GJkyjmgrmbZACggopTkzWbqNXgwMeqoyqNe9A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9hUXBovwknkg0rHNA5EX3Ghiu1WrfseyM2Z1oWiuP4dwrImMl
+	nwZpMjo7uOOHgAIh781nBADtKSm0ndJqJv11I0L3uJ92XLdlYNI2+HfvGoBYYl78h2VSZRUVZ7R
+	Fs4sXBkCgEmZcidmKZGf2qPGTORQS4Jp/TM5H72G4
+X-Received: by 2002:a05:6512:3e11:b0:5c3:858a:6fcc with SMTP id
+ 2adb3069b0e04-5c3ab6c98dfmr66927e87.29.1796720744809; Tue, 08 Dec 2026
+ 01:05:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,70 +66,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-kunit-attr-v2-v2-2-f40884465e4c@qq.com>
-References: <20261208-kunit-attr-v2-v2-0-f40884465e4c@qq.com>
-In-Reply-To: <20261208-kunit-attr-v2-v2-0-f40884465e4c@qq.com>
-To: David Gow <david@davidgow.net>, 
- Brendan Higgins <brendan.higgins@linux.dev>
-Cc: linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, 
- kunit-dev@googlegroups.com, Aveline Noir <jm5905938@gmail.com>, 
- Rae Moar <raemoar63@gmail.com>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Miao Tianzhong <3514767322@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796720760; l=1335;
- i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=3A4HSo8hElU+PTfSrxlrstQPbYWIyO8dWM6yB40HxA0=;
- b=Ik76drPhecEIpRiXSdhwEns8EERSis14AbhjFcefoYRjT2hp9+YMLBGD0xq1/EXVOjl63P11q
- Ek4cObF42bGBCu+0meR0sIofwo1RkRdSVu7DcbkUSQMkyFqv9TPSMQk
-X-Developer-Key: i=3514767322@qq.com; a=ed25519;
- pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
-X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
- auth_id=1791
-X-Original-From: Miao Tianzhong <3514767322@qq.com>
-Reply-To: 3514767322@qq.com
-Content-Transfer-Encoding: 7bit
+References: <20261203132517.428942-1-fuad.tabba@linux.dev> <20261203132517.428942-2-fuad.tabba@linux.dev>
+ <ml5zhp7s6ilqx47bpyzo65jirqdc5rfhpnhl7anaukew2eomiy@ljsro7fmwitd>
+In-Reply-To: <ml5zhp7s6ilqx47bpyzo65jirqdc5rfhpnhl7anaukew2eomiy@ljsro7fmwitd>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Tue, 8 Dec 2026 09:05:08 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTxse7tBjk-_S9uvaPpufZY5VwGzzzwzgHHSCmpCpM9p9Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rACt3-NwJyvwg4Zj2p1d-ZBXNJ3hwka4MNewn1RYXRa3yCHyXtKTkkZr0
+Message-ID: <CA+EHjTxse7tBjk-_S9uvaPpufZY5VwGzzzwzgHHSCmpCpM9p9Q@mail.gmail.com>
+Subject: Re: [PATCH 1/2] arm64: mm: Mask the TLBI operand in kpti_map_pgtbl()
+To: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>, 
+	Vladimir Murzin <vladimir.murzin@arm.com>, Carl Worth <carl@os.amperecomputing.com>, 
+	Linu Cherian <linu.cherian@arm.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Miao Tianzhong <3514767322@qq.com>
+Hi Anshuman,
 
-kunit_filter_attr_tests() looks at the attribute of the test, the suite
-and the default value.  A test case without a module_name (or a suite
-whose first test case has none) gives a NULL value, and
-attr_string_filter() passes it to strcmp(), which dereferences NULL and
-panics.
+On Tue, 8 Dec 2026 at 04:43, Anshuman Khandual
+<anshuman.khandual@arm.com> wrote:
+[...]
+> > diff --git a/arch/arm64/mm/proc.S b/arch/arm64/mm/proc.S
+> > index 12aacc74f7647..e122622838ff3 100644
+> > --- a/arch/arm64/mm/proc.S
+> > +++ b/arch/arm64/mm/proc.S
+> > @@ -252,7 +252,7 @@ SYM_FUNC_ALIAS(__pi_idmap_cpu_replace_ttbr1, idmap_cpu_replace_ttbr1)
+> >       str     xzr, [temp_pte, #8 * (\level + 2)]      // break before make
+> >       dsb     nshst
+> >       add     pte, temp_pte, #PAGE_SIZE * (\level + 2)
+> > -     lsr     pte, pte, #12
+> > +     ubfx    pte, pte, #12, #44
+>
+> Might be better to add an inline comment here explaining how
+> the VA bits get extracted for TLBI operation in non-TTL mode.
+> Because significance of these magic numbers 12 and 44 might
+> not be obvious to someone reading these assembly code later.
+>
+>         ubfx    pte, pte, #12, #44       // VA[55:12], TTL = 0
 
-The handshake tests and the Rust KUnit tests in the tree leave
-module_name unset, so a kernel with those tests built in panics when it
-is booted with kunit.filter=module=<name>.
+Agree, I'll add it if I respin.
 
-Treat a NULL string attribute as an empty string, which is the default
-used for the module attribute.
+> >       tlbi    vaae1, pte
+> >       dsb     nsh
+> >       isb
+> > --
+> > 2.47.3
+> >
+>
+> Otherwise LGTM.
+>
+> Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
 
-Fixes: 529534e8cba3 ("kunit: Add ability to filter attributes")
-Cc: stable@vger.kernel.org
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Tested-by: Aveline Noir <jm5905938@gmail.com>
-Signed-off-by: Miao Tianzhong <3514767322@qq.com>
----
- lib/kunit/attributes.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/lib/kunit/attributes.c b/lib/kunit/attributes.c
-index d430fa198bb0..0e823ba32acd 100644
---- a/lib/kunit/attributes.c
-+++ b/lib/kunit/attributes.c
-@@ -159,6 +159,9 @@ static int attr_string_filter(void *attr, const char *input, int *err)
- {
- 	char *str = attr;
- 
-+	if (!str)
-+		str = "";
-+
- 	if (!strncmp(input, "<", 1)) {
- 		*err = -EINVAL;
- 		pr_err("kunit executor: invalid filter input: %s\n", input);
-
--- 
-2.56.1
-
-
+As always, thanks for the reviews!
+/fuad
