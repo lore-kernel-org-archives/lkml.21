@@ -1,61 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701710;
-	b=F8xaNOkCDb6NO3Sp3Hm3m1YEAlbQPlHF27nXVElqYH23tx+MIwx+qmaVk+QGFGaHwnBL
-	 8/FEvsMs/6MQ8cSewJFFA3koI920jqAHaMZBOo+w8j0dDHXopv7ccdOaqheq/HqXu5Swm
-	 LDyVBS2BU0rk79Rejt1dgM/G5ugB6Mu7LQCMIZPJCWRU4LaGfAJEl26tvpYY1BmKtYcEC
-	 MSDaEWZZwsu2WVoYRLWGTS8V2PwPhU1BKzW3IkywCatLBEGVf0JPKnVesTeEXXN8BO1oS
-	 OnFkVXJt/ghJRyfcnaKuvObi39xtkJd6wGV4TFOp5fDPjhpMBuD74tPZ6QYDC1BN0PQ==
+	t=1796701752;
+	b=WCN2wJYqJMzIh1EZfkYi65nHxGVlVinQcpzlLTfAAW3yyQtAWSgYWKKih2rJVzRWDH26
+	 HSvhfQHbkyFRIjWolGOY84UTtweIx3jbb1xkDYtkMb5uLIIU+nfnvzbwLr2Ki03q0mOUh
+	 W5WzCzp4wV5nzk9Pt3g8YN6etKulUGCo+d8i+gzhUNq1RVUMdMq3vHXEpM7maVsACJaVI
+	 uZcMDIPMWd+FQufDRcacwrzctso89vYuEmuU/dxxc6vpUbynXmXkoXPcEpWNt4FcpfkhL
+	 klhUlbj51XF7z0jzfoeogbigYg1+K8QF8DzpyhO23JUSbi0m+nXRCkYbnOOcYmSKw4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701710;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=zPtZ0IkCsGAfqEoU5f7iWsHiENtFZUlSTppz5r8pfgk=;
-	b=lB2Yr6Hi1PFrQdA0rc6vH/0tYYmypDFFjm65yAdwKfW3u0cHGr1VBIbbRcZvB2zpxlh9
-	 jzANECL9xymsxuxZlCdMKoPGN/8zl0QeFupz9UmZP7p9wfq51Gq4K2HranJKwRghsvMVC
-	 qcD1coUP5RtvkHxO4+ri/RsbHan1tMD4D9TPnWk7lYtivYRHY3RM8UfYsxprZ5yUq+T4J
-	 fNOOpdns7nUXXzQdssKPjiAEpZRXv38NrinUPRFr8nLR1EteRr+vO3CuGCFmUZKi38trs
-	 YKp5GVPK0xwSMWfISlf2lM/i9S3HP/Z1HDd9IzPCm6atseqrBUeIYScjN/josbF1hDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701752;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IyXmZb29jdNkHIvXLeRBSyzO7cjLXeObqolFvDnscs4=;
+	b=c02qNvF6+gLHcSxCvxVFGlfm6SZYcZGx1CpaMLkGI+XYsXCEg7wC4yoBqU8jd4guKg2P
+	 KKV7ju+vfMOaSD+i1DApv0WncL4JY5c+xONhzd1mTzo1kFOa/80VKdc6wuBBrtcCTy4eX
+	 WFDT4MHmehrQrFgxaJT8ccHmJYibE5i0YlYOU2D5otPAlXvrXx+VrcCf/bLRssmCZHzpZ
+	 agtRSa6W1B+HbuUbKi6N0oNqfLRSjiHQq+Y++BieivULRNghH0qG0YVwGXmQc/YO+2U5C
+	 sdEmfZ8TzFqDwC83goiPKqDkL0cT+tynNjJl+bRIb87BtABpRe7/HQWmB+xAd9dG58Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hygon.cn;
-	spf=pass smtp.mailfrom=hygon.cn;
-	arc=none smtp.remote-ip=101.204.27.37
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DF33606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:48:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF33606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jk4gl0PVJz3tLX;
-	Tue,  8 Dec 2026 11:48:19 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jk4gh6fLzz3tLX;
-	Tue,  8 Dec 2026 11:48:16 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id F0CED10724;
-	Tue,  8 Dec 2026 11:48:11 +0800 (CST)
-Received: from qiuzhiteng-2U-Workstation.hygon.cn (172.25.64.90) by
- cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Tue, 8 Dec 2026 11:48:16 +0800
-From: Zhiteng Qiu <qiuzhiteng@hygon.cn>
-To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>
-CC: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
-	<joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
-	<gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>, Xin Hao
-	<xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, Yuan
- Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>, Jianyong Wu
-	<wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>, Yibin Liu
-	<liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, <linux-mm@kvack.org>,
-	<linux-kernel@vger.kernel.org>, Zhiteng Qiu <qiuzhiteng@hygon.cn>
-Subject: [PATCH v8] mm/migrate: don't batch the TLB flush when there is nothing to batch
-Date: Tue, 8 Dec 2026 11:48:10 +0800
-Message-ID: <20261208034810.2845727-1-qiuzhiteng@hygon.cn>
-X-Mailer: git-send-email 2.51.0
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=dCTdgQoW;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3206F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3206F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=dCTdgQoW
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so28218155e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:49:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudlinux.com; s=google; t=1796701750; x=1797306550; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IyXmZb29jdNkHIvXLeRBSyzO7cjLXeObqolFvDnscs4=;
+        b=dCTdgQoW/txnBthE8KqOTjAyfT3mVYJzzwU61fn2u3krb0UmuKTl7jYMx2mE9JR3We
+         WK+cduH7l+Prm4dkQEKvA1ZRMBurv1B3bWtOj4YkF8AfI2Rh4edEIc246pjYXIqWchCL
+         hAD2nyDOhGD7LR5x8NwTg4Pl996dY86ksIkFyGTnJUd+QJDLzFMnIDa6infWHI6YoA/Y
+         vFhWG5xZ4psAW84DrescGptJ1FyGgbwjwYN3A8owGlll4V+aSIi+QvHBAc/vjAxHidZt
+         YGVtRVlhk+5Cp7mvVISF6LgAjNkDlzQdiNSJCkK7IuHldGzhDGN22aSr7jQCIfscdb6Q
+         isDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796701750; x=1797306550;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IyXmZb29jdNkHIvXLeRBSyzO7cjLXeObqolFvDnscs4=;
+        b=dhIBYE3cYxiHVsSY9l6IH8/3RmAAdvE/JOkL5fZEr/y8Zh/M6VXpl3lwGzjuuZjx5u
+         Tncc2FPr4CmjbS+Jkk3+9KKPUf6DmV5n8AHb+FC1sWyaErHXNaI2jMirvEQQXoEXziWT
+         X14nhKZqvK3BwWDX5zsR3W6PHyfuIXCqLZFppBMHnQ6pEufruiVOxlnK+earlLQ71zFx
+         cZcn3e5DiP4uoqnWandnh/Zn2/rso8kAaZfinF+gB8HAZPiSa0HtVVat2I9EE+J6nh6q
+         OQ8pJgSXmjKnteRu3VXC6lMa1GDxbMNqpuurRif8HEyvs0MgcA7jmpnR+LP2PQpfhZ3h
+         GRrA==
+X-Forwarded-Encrypted: i=1; AL+hErF3aFZ3xKNXQls1+Q7BPLlrDDsOp0UluR45Jj16cxrJiRnX+v+2Z+m8yAQDxKP2HKetQCFeAKqMfWWVFLs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ExR1z49qM7hIh/zjg7KekjUIR9mnfgNetjBObK74IVBly0o3Y
+	N/8hc9qYr7Z+FvBIUj6SpU1hOXbVlqknqnwuybv4gHhiwOQnsZxz3aqFcgipHUf3Y2k=
+X-Gm-Gg: AZFdTZfQi3O3G+krElEunwZtl0IyQzMx0WX1BwPiUA1L6jv/PsGeEg8MWp2XXyesuVT
+	h/NqTo6NTa4CTKL5ldJAuI8e9XVlGiGtbIqcF2JAepPrhmLCtQIH8q4ZUmr86oG9CUuhMFBysny
+	sytAYWRrFfQ3XpBz+gCuGuwklWVsa/xRJN4p6Llx07G1s2yPEgQBPy4tiBMvqcedTtifeGifjRX
+	t9X2jeuKxwKgjQZX7zYmqio/Old/VEDH/0eztRWvSX2K0Ey18NvZnmpnS4lyeM8cQo6QN14TPkq
+	DiQsbaMxhVlgiCWSBt04XDiXCyYMTMDdxdlYN6IZ5KJCKPyq3pOYLbA98Cn1IiJrgXMLgcD62KS
+	vgJqun+XrPA8IgautMyY82fZO9g0AFlcYg5Mh9/fM7B/NoaSUloNs/T3UviQCEWZ+uu3KbuZ3Tw
+	0aBMW9977gG6gWUFfw1NznDQzfZxZHuhOLP9NDgsXpgRJEH6VsPD36smEoGQ/QqSpQwlpuxWMi4
+	yrwmPpl8oDADI6J62cynBXoACk3rDysXIfybQbCTInIm4h5Ap0/mh9sDCnXMdYyEZD0gs1mkkvW
+	6NLVzuruysiKDodfeG74Vwegzg==
+X-Received: by 2002:a05:600c:c8c:b0:4bb:e7e2:ad1b with SMTP id 5b1f17b1804b1-4bbeb8bda06mr259701125e9.6.1796701750611;
+        Mon, 07 Dec 2026 19:49:10 -0800 (PST)
+Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07bf4d26sm12809955e9.1.2026.12.07.19.49.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:49:10 -0800 (PST)
+From: Andrey Misiurov <amisiurov@cloudlinux.com>
+X-Google-Original-From: Andrey Misiurov <andrey.misyrov@gmail.com>
+To: krzk@kernel.org
+Cc: thorsten.blum@linux.dev,
+	linux-kernel@vger.kernel.org,
+	amisiurov@cloudlinux.com,
+	stable@vger.kernel.org
+Subject: [PATCH] w1: therm: restore kstrtoint() parsing in alarms_store
+Date: Tue,  8 Dec 2026 04:49:05 +0100
+Message-ID: <20261208034905.894692-1-andrey.misyrov@gmail.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,164 +97,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
- (172.23.18.114)
 
-NUMA balancing migrates one folio at a time. Since commit 7e12beb8ca2a
-("migrate_pages: batch flushing TLB"), asynchronous migration has used
-TTU_BATCH_FLUSH even for these single-folio migrations. Deferring the
-flush can leave the mm with a pending batched unmap. The next
-change_pte_range() call in the NUMA scanner can then flush the whole mm
-through flush_tlb_batched_pending(). Concurrent migrations can set the
-pending state again as the scanner walks the page tables.
+From: Andrey Misiurov <amisiurov@cloudlinux.com>
 
-Repeated full-mm flushes can prolong the scan, leaving
-mm->tlb_flush_pending raised for longer. On x86, pte_accessible() then
-treats PROT_NONE PTEs as accessible, so migration must flush those PTEs
-too. On the test system, which lacks INVLPGB, arch_tlbbatch_flush() does
-a full TLB flush.
+Commit 761fcf46a1bd ("w1: therm: Fix off-by-one buffer overflow in
+alarms_store") fixed the overflow by dropping the strcpy() copy, but
+it also replaced kstrtoint() with simple_strtoll() on the sysfs
+buffer. That changed which input is accepted:
 
-Choose the unmap flags in migrate_pages_batch(). For asynchronous
-migration, retain TTU_BATCH_FLUSH if the current task already has a
-batch to flush, even if it covers another mm. Query that state with
-try_to_unmap_flush_pending(). If no flush is pending and only one small
-folio remains, omit TTU_BATCH_FLUSH when folio_maybe_mapped_shared()
-is false. This lets try_to_migrate_one() flush a present PTE directly.
-Keep batching when more than one folio remains or the folio is large
-or possibly shared.
+- a leading '+' is rejected: "+25 30" and "25 +30" no longer work;
+- a bare '-' is taken as 0: "25 -" sets the alarms to "0 25";
+- junk after the second value is ignored: "25 30abc" sets "25 30";
+- a huge value wraps: "18446744073709551615 30" sets "-1 30".
 
-The bare-metal results below compare the baseline with v5 on a two-socket
-Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
-same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
-topology fixes.  The benchmark combined pointer chasing and allocations
-across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
-pages.  For each seed, both kernels ran for 180 seconds with NUMA
-balancing on and 180 seconds with it off.
+alarms_store() returns the full count on a parse error, so the write
+reports success and only the kernel log shows that nothing changed:
 
-             Throughput (million operations/s)       TLB IRQs/migrated page
-             balancing on       balancing off           balancing on
-  seed       base        v5      base        v5          base        v5
-  1013      17.41     27.88     26.85     26.98         207.5      29.8
-  1019      18.46     29.12     26.60     27.08         199.7      26.1
-  1021      25.57     28.33     27.08     26.85         181.0      29.1
+  # cd /sys/bus/w1/devices/28-665544332211
+  # echo "10 20" > alarms
+  # echo "+25 30" > alarms
+  # cat alarms
+  10 20
+  w1_slave_driver 28-665544332211: alarms_store: error parsing args -22
 
-With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
-across the three seeds.  With balancing off, the changes were +0.5%,
-+1.8% and -0.8%.  The last two columns divide the system-wide increase
-in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
-in numa_pages_migrated in /proc/vmstat over the same run.
+Copy the buffer with kmemdup_nul(), which leaves room for the NUL
+terminator, and parse it with strsep() and kstrtoint() as before.
 
-Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
-Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+Fixes: 761fcf46a1bd ("w1: therm: Fix off-by-one buffer overflow in alarms_store")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
 ---
-Changes in v8:
-- Rebase onto mm/core for-next-fixes at 23762a6174f7. As David
-  suggested, use try_to_unmap_flush_pending() in place of reading
-  current->tlb_ubc.flush_required directly. The helper provides the
-  disabled-config stub, so drop the local #ifdef.
+Found while reviewing a backport of 761fcf46a1bd.
 
-Built the x86-64 kernel and modules with batched unmap flushing enabled,
-and eight UML objects, including mm/migrate.o and mm/rmap.o, with it
-disabled. In a two-node KVM guest, the uninstrumented kernel migrated
-a single page to node 1 with its contents intact. Traces from the same
-guest configuration showed:
+Tested on 6.12 with a small 1-Wire bus master module that emulates
+a DS18B20. Before the patch "+25 30" fails with -EINVAL and
+"25 30abc" is accepted as "25 30". After it "+25 30" sets "25 30",
+"25 30abc" fails with -EINVAL, and "25 30" and "-55 125" work as
+before.
 
-- Writeback: in the initial async batch, the first folio returned -EBUSY
-  without queuing a flush. The second page's PTE was flushed directly.
-  The page reached node 1 intact and no flush was pending at batch end.
-  The verdict uses the initial batch because move_pages() can retry
-  the first folio synchronously.
-- Eight-page batch: an earlier folio queued a flush. The eighth page's
-  PTE flush was deferred, and the pending state cleared at batch end.
-  All eight pages reached node 1 with their contents intact.
+ drivers/w1/slaves/w1_therm.c | 25 +++++++++----------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-In a separate 192-vCPU KVM benchmark with a 60 GiB working set, v5
-throughput with NUMA balancing enabled changed by -6.6%, -0.1% and
-+5.5% across the same three seeds.
-
-David's review: https://lore.kernel.org/r/67d6514f-13c0-4dab-82b2-58fb2c04d71e@kernel.org
-v7: https://lore.kernel.org/r/20261205103115.2552729-1-qiuzhiteng@hygon.cn
-v2-v6 changelog: https://lore.kernel.org/r/20261205062847.2517357-1-qiuzhiteng@hygon.cn
-
- mm/migrate.c |   40 +++++++++++++++++++++++++++++++++++++---
- 1 file changed, 37 insertions(+), 3 deletions(-)
-
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 7841968dd1f528e519d6eeeb4cc45229b06f2777..3f10c2fe8353b5db4d7c4f480f41ef4e7c1e484e 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -1229,9 +1229,39 @@ static void migrate_folio_done(struct folio *src,
- 		folio_put(src);
- }
+diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
+index d8751b29f420..e2e6cbf3fca1 100644
+--- a/drivers/w1/slaves/w1_therm.c
++++ b/drivers/w1/slaves/w1_therm.c
+@@ -1852,17 +1852,15 @@ static ssize_t alarms_store(struct device *device,
+ 	struct w1_slave *sl = dev_to_w1_slave(device);
+ 	struct therm_info info;
+ 	u8 new_config_register[3];	/* array of data to be written */
+-	long long temp;
+-	int ret = 0;
++	int temp, ret;
+ 	s8 tl, th;	/* 1 byte per value + temp ring order */
+-	const char *p = buf;
+-	char *endp;
+-
+-	temp = simple_strtoll(p, &endp, 10);
+-	if (p == endp || *endp != ' ')
+-		ret = -EINVAL;
+-	else if (temp < INT_MIN || temp > INT_MAX)
+-		ret = -ERANGE;
++	char *args __free(kfree) = kmemdup_nul(buf, size, GFP_KERNEL);
++	char *p = args;
++
++	if (!args)
++		return -ENOMEM;
++
++	ret = kstrtoint(strsep(&p, " "), 10, &temp);
+ 	if (ret) {
+ 		dev_info(device,
+ 			"%s: error parsing args %d\n", __func__, ret);
+@@ -1871,12 +1869,7 @@ static ssize_t alarms_store(struct device *device,
  
-+static enum ttu_flags folio_migrate_ttu_flags(struct folio *folio,
-+		enum migrate_mode mode,
-+		struct list_head *new_folios)
-+{
-+	if (mode != MIGRATE_ASYNC)
-+		return 0;
-+
-+	/*
-+	 * Keep batching the tail if the current task already has a batched
-+	 * unmap flush to complete, possibly for another mm.
-+	 */
-+	if (try_to_unmap_flush_pending())
-+		return TTU_BATCH_FLUSH;
-+
-+	/* A batch with multiple folios can benefit from a batched flush. */
-+	if (!list_is_singular(new_folios))
-+		return TTU_BATCH_FLUSH;
-+
-+	/* Keep the existing flush behavior for large folios. */
-+	if (folio_test_large(folio))
-+		return TTU_BATCH_FLUSH;
-+
-+	/* A shared mapping can have more than one PTE to flush. */
-+	if (folio_maybe_mapped_shared(folio))
-+		return TTU_BATCH_FLUSH;
-+
-+	return 0;
-+}
-+
- /* Obtain the lock on page, remove all ptes. */
- static int migrate_folio_unmap(struct folio *src, struct folio *dst,
--		enum migrate_mode mode, struct list_head *ret)
-+		enum migrate_mode mode, enum ttu_flags ttu,
-+		struct list_head *ret)
- {
- 	int rc = -EAGAIN;
- 	int old_folio_state = 0;
-@@ -1345,7 +1375,7 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
- 		/* Establish migration ptes */
- 		VM_BUG_ON_FOLIO(folio_test_anon(src) &&
- 			       !folio_test_ksm(src) && !anon_vma, src);
--		try_to_migrate(src, mode == MIGRATE_ASYNC ? TTU_BATCH_FLUSH : 0);
-+		try_to_migrate(src, ttu);
- 		old_folio_state |= FOLIO_WAS_MAPPED;
- 	}
+ 	tl = int_to_short(temp);
  
-@@ -1858,6 +1888,7 @@ static int migrate_pages_batch(struct list_head *from,
- 	LIST_HEAD(unmap_folios);
- 	LIST_HEAD(dst_folios);
- 	bool nosplit = (reason == MR_NUMA_MISPLACED);
-+	enum ttu_flags ttu;
- 
- 	VM_WARN_ON_ONCE(mode != MIGRATE_ASYNC &&
- 			!list_empty(from) && !list_is_singular(from));
-@@ -2020,7 +2051,10 @@ static int migrate_pages_batch(struct list_head *from,
- 
- 			cond_resched_tasks_rcu_qs();
- 
--			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
-+			ttu = folio_migrate_ttu_flags(folio, mode,
-+						      &new_folios);
-+			rc = migrate_folio_unmap(folio, dst, mode, ttu,
-+						 ret_folios);
- 			/*
- 			 * The rules are:
- 			 *	0: folio will be put on unmap_folios list,
-
-base-commit: 23762a6174f7c187362a51e959693a73970c43b3
+-	p = endp + 1;
+-	temp = simple_strtoll(p, &endp, 10);
+-	if (p == endp)
+-		ret = -EINVAL;
+-	else if (temp < INT_MIN || temp > INT_MAX)
+-		ret = -ERANGE;
++	ret = p ? kstrtoint(strsep(&p, " "), 10, &temp) : -EINVAL;
+ 	if (ret) {
+ 		dev_info(device,
+ 			"%s: error parsing args %d\n", __func__, ret);
+-- 
+2.43.7
 
