@@ -1,54 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739119;
-	b=1pvB3PA4fDGF3vDRSZMOp6HDIRx5wMWSdJkZacievHobqj0BFzi4k6V60ZI6zwNnHgD9
-	 ZJgbmoKpnt3Y6Xq0lbGe9gTtak+io8zYE1H+d6huKjXM+9q8LfToVghz+thln5n/i8p6o
-	 0f48sSpIULFd4gBsGpgZj0NHBRpB6faS0e1x1B3d84vxEct8SU/ye+apJVi7++Q7oObSl
-	 rp4gvWTdRJarg3ZagP0a7ZjlxCJkNJiHzDS98vl2FhW2kvWuydqjh/S1gy1epwZ8wglPS
-	 E/Kuo8EM8XFoZ544vRNorY43VLahTmfoNVCyEScuhyOfxvWCianwtQg5mhqDEfRcmAA==
+	t=1796739153;
+	b=UUfiYpBz0kTgAgXug2kGbYIYOwrT24eyEY60KvD31eB3zHZ32l5k5cyM0qfwLBL3UnRr
+	 WHrdGKHk90kAc8r6+WmOGc0G5CvrSf8HEvxo4qgO0riOSRTtWwXjtJ/bcbw799Uu8OoEv
+	 PdF8Bmp9bUcSX1QwTWI4jfFOXwHqmJtB4bpuCbiMRPUOxHRUVRmJv8ClykiMKIBfsRGVo
+	 HZlhC5OQ7N805mU5GGc7cFm3KL9jADZ2rjCogJYfkwsEbLdIg/cXTRtf71noFe1Jj4DPy
+	 82tsrKQRdlbi6T2cOZybuSFFKwIbojTn0yAYOoxm+99R7LJbvYZOXqknZBbdNLqk56g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739119;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ShSkNZwzm+j6W/XUcvC05/S856JiBELhEAJOgoBtqkc=;
-	b=tFOS4FCpype5dQl1KssIr+NhWleD7CIuoO+eA5BZD+vCKimjID5p2ShwKkrchnNplD6H
-	 xQkeVyTMPKWR7NaE4muMV0kWAZ1Ged1784rSJ1POTrOAliMDkzufcsj7ZPM2r58Ktycbg
-	 EX6141ppalswr2M9215uABZo+nbZE8Ldk9RjzD3izGZ9WjueUwH3c6kRU8dunTZ+KY5ku
-	 ciPt+MMaykUK+oMbEGWHAQhxHSkTh6l73ePYgkVLO4iHcgT+kq+E3JrNcfGF1IIiFFhQf
-	 8t/v0owuoldJ/yb9JiPPIUH8SZakEkaeSF5F4pB6om+z4kG5aqggkaYxdrkOOj3hZQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739153;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Flag;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=RSuMKi11Yl8p/T15QYydyF2MDWs5o8wGGyvEcN6VfDagPoD/Cql0yt6p3J/forBa3tBy
+	 9tEzwFs0lBkr3QZsEbDYX+oEPVWi++jycEqX6ruNjg06x85MF+n4/a9pM4T4bLHYdqIf8
+	 ruAWlNiu0oWS/RIxP/xfRWheNWEfqZQscLvhNfm7dCMF4Lt6GiM+91Zt3lMaQm0m2gXXm
+	 R3JF2331ogGWv6kirjwqvC672bwE+qo+xG5y2xJXLFKMUeToCPrAzxpdEDBK1XP8ZWYwU
+	 iH13k4/8EUwegJK5DezC3vSHz6NFqXJKoTp85/wtZRosYIOKMfUdltcYDvNBSRpapig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/XPAWCb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=stWcb2xN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C3G7JU17;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=cRnQ54Zp;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AT79++vf;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EE2606A33F;
-	Tue,  8 Dec 2026 14:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544F2606A685;
+	Tue,  8 Dec 2026 14:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 544F2606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/XPAWCb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D41D01F0092B;
-	Tue,  8 Dec 2026 14:11:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739118;
-	bh=ShSkNZwzm+j6W/XUcvC05/S856JiBELhEAJOgoBtqkc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N/XPAWCbpxHc2lyqL+Mt47lOlU5uzkELyFd6epnI7nbNx+83c6VVw46dIpKCtD/m0
-	 oyB2jtL+LdBp8nAsbeprhX4m/HhRGURSNdTK/yDKeRdne1CDXicV3xaGnc6SmsxGl7
-	 R8Qt4dtqJBtYLkNLxmVFicJWqbh9Wpc5Y+5VAW2B27Oc3G50Pa1CNYpSVW7mmVEZua
-	 7uVZXc3YEqHq7E2geGQTkHTuGp7hde2MDHEXgTIkX9yUY1o5XyF+2pF4bHKLjENYhC
-	 Eoo3Y9Xs15/hWsKG33Jjndg+3DAX2qcX0ZqvdAm/IbRWnDdQjsRLavtjQnjnZBoeAc
-	 iw+Pb8e3n5D0g==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and breakpoint removal
-Date: Tue, 08 Dec 2026 23:11:54 +0900
-Message-ID: <undine-1796739114040293775-c43b1a8fe156f7f5@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261207095620.GI2668564@noisy.programming.kicks-ass.net>
-References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com> <20261205000123.GQ2883950@noisy.programming.kicks-ass.net> <undine-1796463508258332281-3fedcc702673a312@undined.local> <20261207095620.GI2668564@noisy.programming.kicks-ass.net>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=stWcb2xN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C3G7JU17;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=cRnQ54Zp;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AT79++vf
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 50D5B1FF52;
+	Tue,  8 Dec 2026 14:12:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796739151; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=stWcb2xNSt63iLs5Bm3XOt4Jfh5ri4iwYxUY6N1dE6jYEvtFHv1dto9EiZF9OmcAHyIJYO
+	R5sJ411ZPwdioMmbqlxDNKKJHPtCIbtBDGaNWVER3NMoZtBy7l78Ll0lEIEsMe/rJTE/2c
+	hNTO+a/hVydQrFTgdcKaX73D38hNJMA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796739151;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=C3G7JU17Yv4e5gA7K4GWlgmTQvd3NSxRDWlXKNEmQGHVwMdstpH0tfQcWAeNiAfa3BRAiS
+	40vfS71Ro1/YUEBA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796739150; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=cRnQ54ZpaFe6nom5Tp1Lv2A9NqNU7XxU7Tl1vfVu9ZBmzn4GCmqa4IThdmqXi6E5DukUTt
+	iGtm9mZMxiFS5j/UJLEBkLoh3fwxWOccpAeoSihEW8q3pEMFoZIbW81uMrQA0R9l4Ur1G4
+	vZH50c/x+5cs9Wnxmn6x8lo/meEfO6A=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796739150;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=AT79++vf820g1JsAi39uhlhUphwLWwg+BE/WkHpVHsaRfRijMVxKNsqDq/sKebSeGZD5PR
+	EpuCWYMOADEL11Bg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E828A134C6;
+	Tue,  8 Dec 2026 14:12:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id ZLN1LE0QGGtiEgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 14:12:29 +0000
+Date: Tue, 08 Dec 2026 15:12:29 +0100
+Message-ID: <87jyljoo8i.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: bentiss@kernel.org, jikos@kernel.org
+Cc: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
+	tiwai@suse.com,
+	perex@perex.cz,
+	linux-input@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v10 0/8] the Topping M62's and E2x2 OTG's vendor controls, on the component framework
+In-Reply-To: <87tskwxemd.wl-tiwai@suse.de>
+References: <20261018205711.168291-1-mikhail.v.gavrilov@gmail.com>
+	<877bjdai6n.wl-tiwai@suse.de>
+	<CABXGCsPhMF8PsP0T-p09Ao_eBvMAE9DM2-2ug+XTRF1kcrA-qw@mail.gmail.com>
+	<87tskwxemd.wl-tiwai@suse.de>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,70 +120,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com,suse.com,perex.cz,vger.kernel.org];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -10.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On Mon, 7 Dec 2026 10:56:20 +0100, Peter Zijlstra <peterz@infradead.org> wrote:
-> On Sat, Dec 05, 2026 at 06:38:28PM +0900, Masami Hiramatsu (Google) wrote:
-> > On Sat, 5 Dec 2026 01:01:23 +0100, Peter Zijlstra <peterz@infradead.org> wrote:
-> > > On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
-> > > > Hi,
-> > > > 
-> > > > This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
-> > > > in kernel/events/uprobes.c (both reported by Sashiko).
-> > > > 
-> > > > The previous version is here:
-> > > >  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
-> > > > 
-> > > > Changes in v2:
-> > > >  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
-> > > >    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
-> > > >    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
-> > > >  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
-> > > >    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
-> > > >    stuck on mm (reported by Sashiko AI review), and use
-> > > >    test_bit_acquire() as suggested by Oleg.
-> > > > 
-> > > > 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
-> > > >    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
-> > > >    but the lockless fast path returns 0 without a paired acquire barrier.
-> > > >    On weakly-ordered architectures, a concurrent caller can observe
-> > > >    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
-> > > >    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
-> > > >    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
-> > > >    and converts handle_swbp() for consistency.
-> > > > 
-> > > > 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
-> > > >    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
-> > > >    failed or never ran, uprobe->arch.insn remains zero-initialized or
-> > > >    unvalidated, and error cleanup, unregistration, or
-> > > >    uprobe_apply(..., false) can overwrite an existing third-party
-> > > >    software breakpoint (such as GDB) with zeroes. Patch 2 sets
-> > > >    MMF_RECALC_UPROBES first and then returns early if
-> > > >    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
-> > > > 
-> > > > Both patches are based on v7.4-rc5.
-> > > > 
-> > > > Thank you,
-> > > > 
-> > > > Masami Hiramatsu (Google) (2):
-> > > >   uprobes: Add missing read memory barrier in prepare_uprobe()
-> > > >   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
-> > > > 
-> > > >  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
-> > > >  1 file changed, 24 insertions(+), 10 deletions(-)
-> > > 
-> > > Thanks!
-> > 
-> > Peter, can you give me your Ack, or will you pick these in -tip tree?
+On Wed, 02 Dec 2026 09:37:14 +0100,
+Takashi Iwai wrote:
 > 
-> I had queued them for tip and just pushed them out. Hope that works for
-> you.
+> On Tue, 01 Dec 2026 23:28:44 +0100,
+> Mikhail Gavrilov wrote:
+> > 
+> > On Mon, Oct 19, 2026 at 7:17 PM Takashi Iwai <tiwai@suse.de> wrote:
+> > >
+> > > Mikhail, this can't work for upstreaming.  You expanded your series in
+> > > the very last day of the 7.3 quite significantly.  That makes all
+> > > patches mandatory to be reviewed again, and it means that it's not for
+> > > 7.4 but for 7.5 in the next year.
+> > >
+> > > And for 7.5 stuff, now is the worst time for review, as the merge
+> > > window for 7.4 was opened today.  So either have patience for the
+> > > future, or try to fit with the kernel development cycle.
+> > >
+> > 
+> > Hi Takashi,
+> > 
+> > A gentle ping on this series for 7.5. v10 still applies to your
+> > for-next without changes.
+> 
+> See why it's not good to post a large series at a wrong timing? ;)
+> 
+> About the patches: I haven't heard from HID maintainers about the two
+> HID patches yet.
+> 
+> Jiri, Benjamin, is it OK to take this series for 7.5 via sound tree?
+>   https://lore.kernel.org/all/20261018205711.168291-1-mikhail.v.gavrilov@gmail.com
 
-Thank you very much!
+Another ping to HID people.
 
->
+If no objection comes up, I'm going to merge the series in this week.
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
+thanks,
+
+Takashi
