@@ -1,145 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720131;
-	b=1ArI8zEGng4i+JDBn4B8Kb0lob3YhEM1AmsDDfllvYr04rrUkG3qlYnZ6aY99guulmP6
-	 XQzIn8xaznsrUj5IAVQ2SRShLOOXLpm5s3YKf6547wIQwVUKwv/ih4hYthnLSqeDTqs1V
-	 X6bn6k29ep1OidELnXhhNAoXTMHbzsrrTB7GDLndi6KzrX5+ObcaC0hIAISw5FvRBdQSR
-	 wA3DgTDdXD5+gCOdNjgps0yhrTdFMzBcP8CXp8ULEOIMlSb/XmApvjlcR/3BCjmuvLzC7
-	 OI7XFQr7sRLuMOPx7yia8tMpLcbiM3pQysn4BnRvn688hVD//3MuILe744QFr8iyf1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720131;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796720132;
+	b=rhE1+5U6YU7mzVUKnxQhYUs9dxpzgIHnMU/YK6CNIO/VnfhuwTkItRQrVqXKEtv6GMj9
+	 TT2mSSwKIcXC1hQ26t+WFsetMdyXd5abIqJKmqRmysqxdcxmEfOHPrJkfJejAAoVq/GW/
+	 E39MpxReDAAB3G7XMD/Ol3pNV3T/NrA+MeDP7IfLV6PLBdpz+mFUYANWwX3sfiDA5w1oP
+	 qgM6D+nSS7oIozBRvARPuoZtRAaxSYVvHIyPNtAWjICDzKTWZu2oHa1bAk0224Bq+GfOg
+	 D+9uL3T1w9VneJalJweMk0MX27a+u9DJKCC+Lv0YbfQ0oC0CzfdKQ/8UPqycXDF3ddQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720132;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-	b=CNgFhuDLYZ6Vwmwb/LMLxhx33mV7H5j/M1+XgClzWwVFPUDXk8TJ6PfrT5KeYaaMsFw2
-	 y+gS8S5mBFUW6h4326/kc7PClqMVMV+srxTXcNG7shN+EKfQ6tyofbOGMib83NvW0RjyD
-	 H6BKJLhXlnUH9jxwvwjlHM5nkKIKBH8C0nv5F/9lCWIiS/YtrgQOp4YR7NVEqmFGmfIvB
-	 D6uejdmHJ2cX3vIX3Kiv7vcIGa1yPjsjt2xQoG1krg3sfPjzx0Zz4jqObwIHd6nu93vJq
-	 A6bk6caLVA8Qkd670YB7uldblPSIQ+c2vdbavxgjNoXqkMW+ph1zFlsS2tHqCM2LYeQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+AwdVHR;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TEDABAXsb3MpQYsgw1N3Ett33CSXYR/ESrt7NvjWA1w=;
+	b=up3Ebt5BecO3DFsG26INXXDX7w3106L4i4Ee2LfhSjijSBurNGF0ZT5dN6P9nUyyjRO2
+	 EVHWuS9nCN7bw3yR8U1/VWMztHGMk3heKb2IN0fOgNL94DA/M5qRp5I/tDJh6J1+ZZHro
+	 bJko6857f+1gFJBQ2e2MoP0hrfmfgv/+FLNACd0LSVhVmUL6QhcT4UHT8gcpU+2RnXG2I
+	 85T3CboSfcQXAEsQ2CkRUQKyPLaca/F2DcVhB4jiE45PQqC4kBD4Q9IrQwhzUJ4Z53A9m
+	 y63nQjXv4CKueV+IVOWIuAsEpTu1lz9OppQ3l+q+y6wzPt5st4o9cny18NPRCHL4Tzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QOkISFSu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F9AF606A681
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F9AF606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC484606A697
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC484606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+AwdVHR
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-387486ad5abso7682460eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:55:30 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QOkISFSu
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67db5e13b0cso4131723d50.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:55:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796720131; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hks7/bwUgqzK/AdmoY010JCraw5lYCnRWKjPiNIqsHmEZTO2d6wpSbA/iQziQH25Hk
+         Dm8wsaCoJg1oPk5RDZ98mwZG1Wcti7wGdfZZt/s1GBq1LXKwRET03IZCkl1vTyZbw+MV
+         aGlTwEwiSqOaYGUK54/1agbOGMCs4/1eJ1JM4RrYdBrKbZnbwoFwUJeahdFmb0a7pkj3
+         EBkrhN8+v/qKVpR2yXgyPVerCSjKIU9IleTAza181c2DE2AVm8fsqdR9Cp6bAe3ctwNr
+         8dmFcr25q5OgZgPDYvbiN9bAQymfWvZ0mS+RCqu0t3iDgOPGcSn1AEMg8tmvwyvIfMGd
+         m+eg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TEDABAXsb3MpQYsgw1N3Ett33CSXYR/ESrt7NvjWA1w=;
+        fh=aZwSsXLFmKKwmpigR9sxMd0RrV7ZgsOGoXYh1QS8RzA=;
+        b=P45mEdOzNj99BRe/5gJyMy80Lvj+G4VCNsByGUW23N/m3/2u6kBBZDuDGsNK8oIqcv
+         h77OOzNmUtqLT01yqvRHrKllLe0epRN5ux5UM15Nb4eH9xmO0OUAjf9ZlROkp/kmkH5J
+         5+naTeXLC9KA9LajsI5oJsiOa12pT1s3Id0qgpNpNlYii7uElprrbIwPndiKM13UKRto
+         NIA+bcNRpH3ASqsUYwoG+HtRwPEZn7g69FhHz6OZZ9ojVrp0UOXY2Fjqr7IyiEUtSKjF
+         ud6/6u6hr2GTji1C9vNMRL0e5TX4t4iGZS0OAUoBXqilKGqEgawoKvfzyqCOG9gkuvDC
+         G3cw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796720129; x=1797324929; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-        b=q+AwdVHRius8tDAeVKTyjmaYYOGs1/SlmITZMuKKrxG76yuKt+WUEEZpfDyHKFoTlQ
-         h8Yz+NfHAX9xHa1lqB9kqZFSh8kulZBHDBNsqfLWRjbuBYc35zwMQbbmW1fnpQXnKg9d
-         6darqmRZKdPt/1zg3x6tp2V4bHSGgrghs1ERuMwKpdeMPgfzIb/GtesW4Pri8cPCo9Jm
-         +55RpzqkA04J4VAdTm2Q98DC/2sECk4W6jXgVWIDPZnrpQZSPK4oLCwTJhLFRALpPkOf
-         9a4BDRXVs3HLydE4lWlS61WXLhjs6VxyzHbAciUJENpycG2hPEypVJd5TtYRYNwoLy32
-         BC3w==
+        d=chromium.org; s=google; t=1796720131; x=1797324931; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TEDABAXsb3MpQYsgw1N3Ett33CSXYR/ESrt7NvjWA1w=;
+        b=QOkISFSuD3ZgCymNG4Gub4XWo5zmzzCoajXcawk/QSC8dOvHGxoePR/M4jrLpcy3z9
+         0Vrrn1f0/vaj2LU20dupwkuDzEc/9DVaILvg89UgFhLm7LAXgujjD21UskOTlQdeNr6Q
+         EkEuMnUc/L5vBTD5ae72TWvRuGEldxl9yrkuY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720129; x=1797324929;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-        b=atVlypaUXtGDuDz+R/XKEmIDgmq+yfLdmylrclRUikkeJggJLCe+XXoN1flCcdU3nX
-         Jbmy8KBlAKXOzln/iNws7iZb49A33zLSPOgOdmG9DT3tQfUligtsBWonN+FH+TIha65N
-         AXHrZNJ8/JPE+34MrS1s4OWx3+pg8Sk9smsLD+lSY9pNJMgUKEsedBgeyyMMj/xxr5bC
-         3b55cJnKnE8LUMlPrOsmg9KsXjM40KtpmDAfGX+upQuwKD2sPuSUi3322lKkmxC2QBbk
-         4m9vuEaJeZNs/DUAARxk7S6RRuB8logOEkgKVGkzi8YdxQrcSsrs3Ia9hJXYf3znJJ07
-         tUfw==
-X-Forwarded-Encrypted: i=1; AL+hErG9tcFBRbn4WmHvvuWMbi2hPMnWuGj9fAFIh0O3QyBQyiEjhwMRmnWjLSZK9gamA3T/Q89f8RSv2D7rlLE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uES5lXynx0UKd/6tGjp72fg3suoeTObttasdDhVD3buVZFoKPU9
-	OMMmTiEssa6OmlsF7K+LLfOCtDcnBXJNoLmX5xnU1N3PIODB8oS3rxY=
-X-Gm-Gg: AZFdTZcChOL/Yv4trBC//EW3L6nn/v23LXHAHNjrziF3FhU47vQEexT5O4en0Fga8w0
-	in0aFdnKih/sqc/RuEbkqEcxLLH/5IV3ViO3yMDSZIeXch8AoIsPyZkDFapKSFHdBEoQwd5StsZ
-	0X/NNH6+uCdaYMREgrr4pEj0qSrhLrGWS4j8PDgdTS/ORmOORQ1srMtlljW2HYXRTilEaNlErxL
-	XMdTgaot2rfIkCk0OgMVrxXZ1/ekZEWEsHeK8j3Q+9idgBqmsa/mCbnXwIyAf1/fEd0HHoWNW3x
-	GSRPYlafKCufdZahMWIRdP/LSzWdCKUjs6Wc+fHqbRkzKc0OvYIM7PYGZQK7HkORYNzibRdtet2
-	Xg7+hqkShLCsrOs8rGiK5h0rUXmC3X/pc53y94D8gPjYqJT5xIBsHUrDeUBtdf8MgJbT4mo4ylG
-	PVQf77n9pFBP0xAYlO/nH61uA7nlGlwrEiVLVcS7BiDfWkauZkLMXPPQHGSxVzVJeg6XVt/5lHv
-	EfF5glVRAxoHdIjOI0CF3bA3Lvp9qGn86zFcRE5GdOzuP7ncnzwI0yJcKdUH4jl8682LLF4E8Ha
-	P+Q+OenkOMPm+wTk6pQen1ee7FXF57gm07EyZQwGlKyc0n0SsOgvNDJ+O5aPeMG5qw==
-X-Received: by 2002:a05:7300:6d2c:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38751fe24b0mr18970076eec.2.1796720129270;
-        Tue, 08 Dec 2026 00:55:29 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm56475527eec.19.2026.12.08.00.55.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 00:55:28 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: jic23@kernel.org
-Cc: alexandre.belloni@bootlin.com,
-	andy@kernel.org,
-	asahi@lists.linux.dev,
-	atharvatiwarilinuxdev@gmail.com,
-	bhelgaas@google.com,
-	bp@alien8.de,
-	brgl@kernel.org,
-	dave.hansen@linux.intel.com,
-	dlechner@baylibre.com,
-	dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com,
-	griffin@kroah.com,
-	hansg@kernel.org,
-	hpa@zytor.com,
-	ilpo.jarvinen@linux.intel.com,
-	j@jannau.net,
-	jarkko@kernel.org,
-	jmorris@namei.org,
-	keyrings@vger.kernel.org,
-	lee@kernel.org,
-	lenb@kernel.org,
-	linusw@kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux@roeck-us.net,
-	mfd@lists.linux.dev,
-	mingo@redhat.com,
-	neal@gompa.dev,
-	nuno.sa@analog.com,
-	paul@paul-moore.com,
-	pavel@kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	pv4k@odayny.com,
-	rafael@kernel.org,
-	roberto.sassu@huawei.com,
-	serge@hallyn.com,
-	sidemantoine@gmail.com,
-	sre@kernel.org,
-	sven@kernel.org,
-	tglx@kernel.org,
-	wim@linux-watchdog.org,
-	x86@kernel.org,
-	zohar@linux.ibm.com
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Date: Tue,  8 Dec 2026 03:55:06 -0500
-Message-ID: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261206225510.5bda292a@jic23-hlaptop>
-References: <20261206225510.5bda292a@jic23-hlaptop>
+        d=1e100.net; s=20260707; t=1796720131; x=1797324931;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TEDABAXsb3MpQYsgw1N3Ett33CSXYR/ESrt7NvjWA1w=;
+        b=lLIAJLOPs5/TBSc+GKlW8P3W0xipdPPiZYeUgg9W53m9D29Epkk64W7unjwY9voGw2
+         u6lusy6xfOFeweAGiiBD22IDIOw359dNJPVgKLudLUTY7A/Rw8rL5UStWyA/PA2TM47p
+         wUpmzF4lK7TrE6nXKgADMP7hPnNcKN1wO0DO5FFDnM12fWynViF2+JraDi96NVPzStC1
+         vZwvqZ0ZZGbpgw4WZR02XHKn/m5fJS+pYa2IUKaostNIGYkiqbUEg4b8YtRVXCzGzrat
+         RPhRgP84JGWNCRbHMeDpfUoss/U6ozK0UC+PdYniB9rdvCNvpc5X7sIx20JbTU/hzLkw
+         H7mw==
+X-Forwarded-Encrypted: i=1; AL+hErEFWiOxqO3YYXesH3IgncX2H7Q8/VdFSwJSZgrGiw0EvT7S2eN7ODGpfxNoot7EmILYOY7T2/sRa+SFVE8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0dS1vXmgth9ppCgp9JTE7H7xmb4Gdk8hurzXhd/Hiqp3MIzPB
+	TeGUc3UhvdXwrTWmJZNrXAvcmK8WpRbtzP39x7kHOSp9GJfleqePSQAZk5pst7r1Y/JkIDo2nXt
+	HW9s6qDUDcj+G7VjpyFP25C195Jc3867AYPZWtSel
+X-Gm-Gg: AZFdTZc9WgWxA4wjs57b8lcsuv+lk4gOtkNn+8hR8ZqWDPGAgNS75HhiQ1mJSnRnDXo
+	1a3h7eFmqcsoKRW6jk37jwgtIITU4bfw1R+nhJ2BNzjvfdFd0933AxmTi0JtbqQxqZ1q2ZURIf7
+	yeanyTSjTuExgYoEUA38YvsZ9wIm31qT6Ylx5Z4DQCzvNnyxMzG/A5BXOghUV1NSvbM7p7zwakJ
+	7rcaeUe6V3M1THiOrBlBREuymG9kaexAAXA7LZtqN7kJlWq89CCJGADR+oP0YQp9Nfd2VtiKfFF
+	52pffZoyCGVC2AkNmy0MYzM6rw0giPIHGLiId4SDpwcfenfuqmPVSaBeI+XLW2AuL+OOIVkDSUh
+	oIExeRmqJz1RyfqLVENppmSVW4NB6EUNB7M/Nrw==
+X-Received: by 2002:a05:690e:144b:b0:67d:bbf9:11d6 with SMTP id
+ 956f58d0204a3-67f7241ca97mr5192095d50.60.1796720130851; Tue, 08 Dec 2026
+ 00:55:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -149,17 +101,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261123072951.2239442-1-wenst@chromium.org>
+In-Reply-To: <20261123072951.2239442-1-wenst@chromium.org>
+From: Chen-Yu Tsai <wenst@chromium.org>
+Date: Tue, 8 Dec 2026 17:55:20 +0900
+X-Gm-Features: Aa3M54q_QuGNNzVMpoYRvTGb9DEhXBc5Wj1TVmmU2aZUdQrj-wdIJMQE3jVoJpk
+Message-ID: <CAGXv+5H+RP6Q5p_e_eReLnqE54m_e0Zsw0sG5OrP7=YqRvp6=A@mail.gmail.com>
+Subject: Re: [PATCH RESEND] drm/exynos/gem: Drop extra "0x" prefix in front of
+ "%pad" format
+To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+	Kyungmin Park <kyungmin.park@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> This turns up quite a bit with devm_ actions added to unregister it again.
-> Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-> I would be a little more complex as it would need to allocate storage for
-> the two pointers needed to unregister but not too hard and there
-> are a lot of devres examples that do this to copy.
-> 
-> If that's for some reason not acceptable outside this driver you could
-> still have a local version.
+Inki,
 
-I agree that this should be a devm_ action but IMO it should be a separate patch
-outside of this patchset, as it does not really make sense for a generic change to
-be in a driver addition.
+Ping?
+
+On Mon, Nov 23, 2026 at 4:29=E2=80=AFPM Chen-Yu Tsai <wenst@chromium.org> w=
+rote:
+>
+> The recent size_t format string fix for exynos DRM driver left the "0x"
+> prefix in front of "%pad" format around. Since the pointer format output
+> already provides "0x" prefix, this ends up adding an extra prefix.
+>
+> Drop the redundant "0x" prefix".
+>
+> Fixes: 3470274dca48 ("drm/exynos: fix size_t format string")
+> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+> Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+> ---
+>  drivers/gpu/drm/exynos/exynos_drm_gem.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/exynos/exynos_drm_gem.c b/drivers/gpu/drm/ex=
+ynos/exynos_drm_gem.c
+> index 0208c9259572..acb8def747de 100644
+> --- a/drivers/gpu/drm/exynos/exynos_drm_gem.c
+> +++ b/drivers/gpu/drm/exynos/exynos_drm_gem.c
+> @@ -80,7 +80,7 @@ static void exynos_drm_free_buf(struct exynos_drm_gem *=
+exynos_gem)
+>                 return;
+>         }
+>
+> -       DRM_DEV_DEBUG_KMS(dev->dev, "dma_addr(0x%pad), size(0x%zx)\n",
+> +       DRM_DEV_DEBUG_KMS(dev->dev, "dma_addr(%pad), size(0x%zx)\n",
+>                           &exynos_gem->dma_addr, exynos_gem->base.size);
+>
+>         dma_free_attrs(drm_dev_dma_dev(dev), exynos_gem->base.size, exyno=
+s_gem->cookie,
+> --
+> 2.56.1.831.g720f3f5937-goog
+>
