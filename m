@@ -1,120 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761479;
-	b=ZJyU/EEVxh2e52+1J332TxilelK7DycM0SABDIFM2xiT+724452JmXvmwbbPHyz5Nd7w
-	 KJooWcuYMbtLIyOZbN6NqGaBJtZjgXVVz30jIxHgvt/8iHPxp5nL8Xw6fj7zQOI+NrX30
-	 mfdVh5O2Lnw6tfW9ctJaJlMWLWX8E7xXMmV/DxmOL/HFWizoRnAdFHVODx3e3y9PTwZdw
-	 tK7Oae5GEbMimJXGOlAgiDC3eSxBjWtaUwXPKtbAtlm+VVT8UvJYDymsO6OHdr3lsNc5u
-	 VjieGP3aavOe3k/4/abzBF9wSiKQlAWuoG34Rj5KhnJCiUHpfMpNKa9XvdN8kWYGEJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761479;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=SGFJmDjxbn59RjP7+Xv4oxeDS9O75ZkF8dXBqdr4GO8=;
-	b=ErZor8P+wKJUFHZSZ6kVySOYL2e1I0aqFi88uJrTn12DAI2bpxDjzd6lgoIb22vjKw+S
-	 1+WRGeBeQv7ouo51UWYRkDH6WVOV6YENLW/hAWFyWxY13Ve17dJPzi9qSfPto1IOh2NNQ
-	 J+kNObYJT+asN+rA0PnqeSj1Yzt74wmiOobiIj5UHHGUN1PzunJuYPdzEXHzj/05HJ18a
-	 TITpmGQWyQmoQYO5XX3RPobWYR595+o39NheXxrtC3/EUOlYBDK7EMiGV6mOghOrI8QLR
-	 1La5o/C29RqtoJUvl73qGThBXg7biJ+i7xeI0QwintrVlUzJo2bRZqv0NLwZS9Mj03A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ownmail.net;
-	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=jXGm+SzJ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i8Geg7z1;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796761480;
+	b=4glG1f1cUOjO+yhr0GtyLKsaWiB6rjiZzYhjc2f8jSaV6OTR5WMnAwomguBE6KP/upVN
+	 DSe+qXfgtC9GX9xz1JjAWBdZMZN5RWeyz313cNmt4Ajis5VUzKYoKU8dgzdIu3qB8r0wq
+	 NkbwNgWmz0WjrMSjDvMNOc9qxYEDizBCGwl74dyLKxPYR05Huj4jqzxsZR94BzvkmeZo/
+	 8Xb5KltGUaaTRAv7cQ9IYpkoWJjUHtDLaBnromPBuGaYojmRwGLTkRCI06072BCG9rp1w
+	 BcJSsiVKQDoIxYsIBwqi3eIlQ6FaS2qFA4RJPzeMmRWpUmXn2mgr0OI+Cp1mUGT0wHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761480;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y4mgMr50lSfrURPFB+ZXuH558ScDiY8tZjvNqYcPvks=;
+	b=hu/z9cXZu950LFVusR9ee1ZBGaXklWEx5bdr4G8RaJEcd+KTbT368dyV23fwNaVt9bQp
+	 UOtxGQ8y7YpbtaLGLycM9kt+XKNgF7I+02VmDhOLhdZ0Pgj+0x09ONSjuv4pes60tRDZH
+	 bXTZXZ45S/ekQKg8dbhlnfUJ2RxPFzq6TGhAVL82f7DOtHhxthcs5Hl18aFFgD7PZjVYH
+	 dNab08PL75c37E68DG9QvrRXcV4Hsd6t23poY/8TJiRz0CrDSqzntOHIxBqQpzW5Lwavg
+	 s42FVmo/PzLj9CY4sgWHR+4XpRRBmeOtA2Ej3+xxB4nh4PtmFxbwqSYO9b5wxLREtLw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUJbz8K0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C17606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C17606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476F1606A33C;
+	Tue,  8 Dec 2026 20:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=jXGm+SzJ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i8Geg7z1
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id E50E8EC1444
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:24:32 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Tue, 08 Dec 2026 15:24:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
-	cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm1; t=1796761472;
-	 x=1796847872; bh=SGFJmDjxbn59RjP7+Xv4oxeDS9O75ZkF8dXBqdr4GO8=; b=
-	jXGm+SzJT482t9I9i7fEJUgVN51bhgMaJ001Mj+tn89dWKXQ91p4erCVnbNGBGga
-	ODoZi+/iHNnHcdhFfc/YV2WG6wG11A7WnpB7GUs55K3aXEiB9cahSAPxB4p4liVj
-	eP2b33n0u8jpwNt9ir4k3+IJOy1GH9HrpDqiLhe8h293qvyfcFqA2lmzhw/AVbW8
-	BhjK+FmUK1jRkMBjOqFSO4RmdAiRftTJLGNCzNrluo5DoWkbiw/Fw1RT1N5ahbRl
-	uvgpP63IiOMXk0XgBwre2HvXgsYfUWfiInVp4zzgGfYbS1QivIB5xYp5h7vxLmdk
-	T4sQ7WH+rsRiWT0mYQa6ow==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:date:date:feedback-id:feedback-id:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796761472; x=1796847872; bh=S
-	GFJmDjxbn59RjP7+Xv4oxeDS9O75ZkF8dXBqdr4GO8=; b=i8Geg7z11gEp/wF+5
-	okq4zBOIj/ffEZ/zzZdCTYVQMhPepVKKwXyeA8926XVopLV4j1IaiKVaPWQ7IVEz
-	WqAnC4F/ExXUvYX6P9KtC1BlfCG5yvcZgCjCxLt2kWsdQz0NntoUtZuxqiLOM0B3
-	TQ6ppJX7/zNJdRhlWOS2ZqjetHjz2+B3VTkGcT+7i3c7k3zSjKwIg72q7J9sVydK
-	HVUAKCX6z+sveR4gLFkuUg2jluNDuJS6Iphkgtis8AccZGiwn4tkUE093M+nkI5f
-	Eg87Z4HtHKNmH0rqDWGwi94DQOpJw4bVT7clWNn+bGgcrsYQ33ZvenZ2yHKflhps
-	qMRqg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796761472; d=ownmail.net;
-	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:YSCx7F7sLiNojm/DMfKVSxcxHe+FyRPB89nU9saTPR0523o
-	BsvoS+EZHM/TkZ9Ka1rhQ0iTBhlEHso9Rc/1mzC7Mz24I0dDxrULbNGHywt0eV2Q
-	dS8LU5oXiCaHXtIqlpLh+Q1+275wY2Clwy2rzPAFzQRYmI7K6+++DdVZrMTmLEWC
-	V7PRBao6cj5xJvvNxUyImz3QOJ7fv26oJd8j2nqwny6XUI+BVxNEvRT+eLYNcLli
-	4pTufoWGrG9GhryB9ZzDCo2i5SvUCzA5IK6YpQJrEQE7yNDQzyArHERAuV3rLVhm
-	XCuLfPOcDYk+9aOiAc8560tXf2bIIufmDE+FXVg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,date,feedback-id,from,in-reply-to,
-	message-id,mime-version,references,reply-to,subject,to;
-Message-Instance: m=1; h=sha256:lddAyJRY/2iRAT0SydnDejm91VBxNR+iSPQS+UpxVY4=:cOCe/7zSBSa3jlTyHMcEXwGoSbComrzMTRp3gu9FvAk=;
-X-ME-Sender: <xms:gGcYa6cpn8b4MJjLXYfNTNpHk_kviiAPi1CMoZfhpYL7k4-c1Hvltg>
-    <xme:gGcYa7LaxG9fpkyqmsb3BZvTzZx1tfTfhGTH6SeaG5BlFonAkiUJ2t9PArKVqlJiS
-    hu4cJBi28dOjeO1-Loj-XeMidfPTGuowWllTL52tR2Im-Wixg>
-X-ME-Received: <xmr:gGcYaxJ1h-fLv5SvoPduFXRjYsOuRVCChLOoPPv_cq7UsTwskGwiu2hAWRc7-FlOtlxcP7rnCCA5ztdhti2_UCNZqXpBNIk>
-X-ME-Proxy-Cause: dmFkZTFvc/Z0x8u9ehYEr2yHWXdbuDvHgRuq1VV0VwkkPPRu5113Xe6KiIy0bPpHBaoHCB
-    bhJmqSU0i3IK9Yk++ETgAVvi2Wx6V9SvXMaNmjCyHuG3A/RUnFepqCxRn98SAa97HnUZt5
-    tXuRLs5kl5IRIFB9sdi+w98V5K+0MgABA1zsMERmgJq7Zyd+WGc0O8bw/GO50dMWQXP6qk
-    evl8yMkD/qY13JcBvRE7CJOM6V7WVo9K2JMeKZk1xVzBoXZch/q9+YTxvDRR2PrJzU2Rgl
-    MxdaOoe2gq0m2TruMXJIfqxe80vxPif8VWAyPYrP4EZAjfLXXcpeNvY/hHo+qPxaEJN3DY
-    y+9KYU+fBb2kGhSSnm4lUJSOPUFJH1zVA9tqV6vVMLLM9agzmVd4jfu+Js0ZQ4vIqcbPQl
-    PKz0/DHTbN9uQX1/v+414oqb/SToqvsafIijbJdjVe3WrwQF8HoRQTyq+c4KTvNA5zt20n
-    Dh1OW1TBdorBEazP1AZt72FBY7T2i6pyDpMNlPtYhZ8uv8av7hxol1qaMozRAxKpr+pOjT
-    MphyUAouW6MBUjb1e5TIAxcdh5MS3/akX2oEVjH87rcrrz6r0k+IPWDoghT6gmd20aVHT0
-    NV3f1BNgKSt5uEv3h9pDQMq6sv7zDlaDkoDDzNhkMd+XDAzi/FrfkemhefIQ
-X-ME-Proxy: <xmx:gGcYa9GF6DgEoqQwk3RLMsbblf2gYrQ88cZ405w3aJ2CfLAw9Hz34A>
-    <xmx:gGcYa2m1C18Wl9F40I4cjPzN3iUWubiOl70qIEJHNxMCraRYEN5NMg>
-    <xmx:gGcYa6KAbwkr7n7wNx9C581T1M1DcQMTqfn7dQL77a1Xt3G3xPGfzQ>
-    <xmx:gGcYa3ZaYlLeJUl_o9UUQoBJy1dSE0qpZifTuxLCiO7jmU8xnYuS-A>
-    <xmx:gGcYa4Prvaj_KTrTVSwhmS0mvIxPnYu6ykB7g4NcBdpA8bjoUM-xocPx>
-Feedback-ID: i9d664b8f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA for
- <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 15:24:32 -0500 (EST)
-From: NeilBrown <neilb@ownmail.net>
-To: linux-kernel@vger.kernel.org
-Subject: [PATCH 7/7] procfs: drop parent lock for d_alloc_parallel() in iterate_shared()
-Date: Wed,  9 Dec 2026 07:23:10 +1100
-Message-ID: <20261208202401.4038405-8-neilb@ownmail.net>
-X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
-In-Reply-To: <20261208202401.4038405-1-neilb@ownmail.net>
-References: <20261208202401.4038405-1-neilb@ownmail.net>
-Reply-To: NeilBrown <neil@brown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUJbz8K0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796761479;
+	b=01lq3xFXhc+KZIpMQuawypvfN9ahhYeey/J/TvGXo0AqTU59AbRVlrRIoPVvH8FdQPrx
+	 4v9SF3VxQGdQtStVCr6kA2pWSa8VIbaPmsCEjcsLHdl6iXx/NqkrJ2U/5WLZ5asqoizqj
+	 /vmay6SwSeqPCD48VdTBNG2L7a3AtJos16fgSnkF1QDXSofcVXEB2+Wphn4yZkrdptpI3
+	 oScbNNbAuZHyppPAS9IvGjUAjr0qsMLS9AXIEkN91V5M3LFfsy78Fi7EiNvZrWdw86SIR
+	 Rgz6bbYUtHl/pKWm8FgbNTUpR1KoHT4k2GkLklaRVF2SDIJGtaktLGgT4FOwq6DMSzQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796761479;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y4mgMr50lSfrURPFB+ZXuH558ScDiY8tZjvNqYcPvks=;
+	b=q82ZehaMakj2T+RPQsvEamnnHYk4UbKsErtoKuw5VkxPXJddosvGQeypFQgL4m89PEEI
+	 PRBOqjIhDY6KS8NoVcQmTlsfFmtQj0kte6lca7+vjx4/49ijkJ/XiMOZeAZmLoFzrm2CA
+	 vz9Jvy21D/YkbD4Ua6Flbu82QXqrJPOgNWEA0YPlHQLVtXI+3mTjoZVPNvlBCIxkBGXzl
+	 AYyC1rLmA9aa/dwX+9wdfy2/+wqrmF/j15ouRY9BRXqYfU2ALmrnAXc7yUzHe520BmB47
+	 /IkTjCLd7K4qYIPcPEBNvQpXtJVMzh24UgMiRVzfKFVVb/HY6ZfiBiJ2E4JV/eSlxRQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D41171F00A07;
+	Tue,  8 Dec 2026 20:24:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761479;
+	bh=Y4mgMr50lSfrURPFB+ZXuH558ScDiY8tZjvNqYcPvks=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=UUJbz8K086KWJBtgyRG2NRWOYk/iYHIycVC6Pvg3wqdEtLpy+iZMQZMKuUYfdfuos
+	 1w8AotxsRxkhahe1KNPajY0d0BjJkLVajWYnA8kmjZJBLvRye/uEn/FlYHnw/su3J7
+	 3jOrQ5Iyo4WWNDHn6jcarn+ayOcuMP/DUshnAruUNNYbeCvqDQwJGm2HkzHdfZeqhU
+	 HWErX/Cxgb1otfNNO7Ey4CRbrMt0yWiQICGcz1gDhTOHI6I41XMVmHBL7K88jTT3YJ
+	 r/TbMZg70+3tMApJ4HWTZjEm5YgxGVGQ+k5HzeJd0aFv/WyBt05mM8E4VGGp8HzuM8
+	 N6fYUKF3CSYCw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5C9FC5154F;
+	Tue,  8 Dec 2026 20:24:38 +0000 (UTC)
+From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
+Date: Wed, 09 Dec 2026 04:24:31 +0800
+Subject: [PATCH v9 01/19] mm/memcontrol: allow update of LRU statistic
+ without holding LRU lock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,147 +83,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-mglru-fg-v9-1-9a20fce0c70d@tencent.com>
+References: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
+In-Reply-To: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
+To: linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+ Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+ Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+ Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+ Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
+ Ehab Ababneh <ehab.ababneh@intel.com>, 
+ Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
+ Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
+ Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+ Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
+ Aveline Noir <jm5905938@gmail.com>, linux-kernel@vger.kernel.org, 
+ cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
+ Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Ridong Chen <ridong.chen@linux.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=2011;
+ i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
+ bh=QynBJfdaa/sFwF+BQ1CMao8O32YlJ/FMth5MT4ifFyE=;
+ b=eBP8GkWrwqt+qDP/FZHRT/doOPMABDeMbC6HX1PIQcjhCsBamFz7+HuSRegVSZvuFvSXc3bCw
+ jVvgwAdIUQHDXYZX7ZTriX0ZIeGYmYlAiDz/UqTT942MCr3fyVRY1Zq
+X-Developer-Key: i=kasong@tencent.com; a=ed25519;
+ pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
+X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
+ with auth_id=562
+X-Original-From: Kairui Song <kasong@tencent.com>
+Reply-To: kasong@tencent.com
+Content-Transfer-Encoding: 7bit
 
-From: NeilBrown <neil@brown.name>
+From: Kairui Song <kasong@tencent.com>
 
-When procfs finds a name during iterate_shared() that isn't in the
-dcache it *must* add it so that it can have a stable inode number to
-report (inodes are only accessible via the dcache in procfs).
+To enable moving file pages in folio_mark_accessed directly and lazily
+for MGLRU, allow updating the LRU statistic atomically without holding a
+lock. It may cause temporary counter underflow, which should be fine as
+the counter is eventually consistent and only serves as an estimate.
 
-It uses d_alloc_parallel().  A planned change to locking will make it
-unsafe to call d_alloc_parallel() while holding the directory lock.
+Use a standalone helper and leaves __update_lru_size() with its lockdep
+assertion to the lock holders, which may batch the updates [1].
 
-Other filesystems which prime the dcache in iterate_shared() use
-d_alloc_trylock() which is safe but can fail if it races with ->lookup.
-As procfs cannot handle failure we need something different.
-
-procfs doesn't *need* the parent to be locked.  There are no shared data
-structures accessed that don't have their own locking.  So it is safe to
-drop and re-take the parent lock.
-
-So if it is not in the dcache, unlock the parent and use
-lookup_noperm_unlocked() to find child dentry with a call to ->lookup.
-
-By doing this, procfs effectively delegates locking decisions to
-lookup_noperm_unlocked(), which will be changed when the planned locking
-changes happen.
-
-A consequence of this is that when a child isn't in the dcache, more
-work is done.  ->lookup has to parse the name and find the details -
-details which proc_fill_cache or proc_sys_fill_cache already have.
-This should be a modest cost, and after the locking changes are made we
-could restore the current behaviour if needed.
-
-Other code that drops and retakes the lock in iterate_shared() needs to
-be careful to check S_DEAD which could be set while the lock is
-dropped.  This is not needed in procfs as the flag is never set.
-
-Note that in the case of an error from lookup_noperm_unlocked(),
-proc_fill_cache() will return the name with inaccurate ino/type details
-while proc_sys_fill_cache will above the readdir.  This is a
-pre-existing difference of long standing which I have chosen to leave
-as-is.  I doubt it is of any consequence.
-
-Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://lore.kernel.org/20261029204157.117879-1-joannelkoong@gmail.com [1]
+Link: https://lore.kernel.org/linux-mm/387237c3-c2f8-4782-9ba6-481f459cf7f2@linux.dev/
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- fs/proc/base.c        | 28 +++++++++-------------------
- fs/proc/proc_sysctl.c | 38 ++++++++++++--------------------------
- 2 files changed, 21 insertions(+), 45 deletions(-)
+ include/linux/mm_inline.h | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 7685660c3624..5cf9e73cc6c8 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -2107,28 +2107,18 @@ bool proc_fill_cache(struct file *file, struct dir_context *ctx,
- 	ino_t ino = 1;
- 
- 	child = try_lookup_noperm(&qname, dir);
-+	if (!child) {
-+		inode_unlock_shared(dir->d_inode);
-+		child = lookup_noperm_unlocked(&qname, dir);
-+		inode_lock_shared(dir->d_inode);
-+	}
- 	if (IS_ERR(child))
- 		goto end_instantiate;
--
--	if (!child) {
--		child = d_alloc_parallel(dir, &qname);
--		if (IS_ERR(child))
--			goto end_instantiate;
--		if (d_in_lookup(child)) {
--			struct dentry *res;
--			res = instantiate(child, task, ptr);
--			d_lookup_done(child);
--			if (unlikely(res)) {
--				dput(child);
--				child = res;
--				if (IS_ERR(child))
--					goto end_instantiate;
--			}
--		}
-+	if (d_really_is_positive(child)) {
-+		inode = d_inode(child);
-+		ino = inode->i_ino;
-+		type = inode->i_mode >> 12;
- 	}
--	inode = d_inode(child);
--	ino = inode->i_ino;
--	type = inode->i_mode >> 12;
- 	dput(child);
- end_instantiate:
- 	return dir_emit(ctx, name, len, ino, type);
-diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
-index eeebf813668e..688d5895864a 100644
---- a/fs/proc/proc_sysctl.c
-+++ b/fs/proc/proc_sysctl.c
-@@ -689,34 +689,20 @@ static bool proc_sys_fill_cache(struct file *file,
- 	ino_t ino = 0;
- 	unsigned type = DT_UNKNOWN;
- 
--	qname.name = table->procname;
--	qname.len  = strlen(table->procname);
--	qname.hash = full_name_hash(dir, qname.name, qname.len);
--
--	child = d_lookup(dir, &qname);
-+	qname = QSTR(table->procname);
-+	child = try_lookup_noperm(&qname, dir);
- 	if (!child) {
--		child = d_alloc_parallel(dir, &qname);
--		if (IS_ERR(child))
--			return false;
--		if (d_in_lookup(child)) {
--			struct dentry *res;
--			inode = proc_sys_make_inode(dir->d_sb, head, table);
--			res = d_splice_alias_ops(inode, child,
--						 &proc_sys_dentry_operations);
--			d_lookup_done(child);
--			if (unlikely(res)) {
--				dput(child);
--
--				if (IS_ERR(res))
--					return false;
--
--				child = res;
--			}
--		}
-+		inode_unlock_shared(dir->d_inode);
-+		child = lookup_noperm_unlocked(&qname, dir);
-+		inode_lock_shared(dir->d_inode);
-+	}
-+	if (IS_ERR(child))
-+		return false;
-+	if (d_really_is_positive(child)) {
-+		inode = d_inode(child);
-+		ino  = inode->i_ino;
-+		type = inode->i_mode >> 12;
- 	}
--	inode = d_inode(child);
--	ino  = inode->i_ino;
--	type = inode->i_mode >> 12;
- 	dput(child);
- 	return dir_emit(ctx, qname.name, qname.len, ino, type);
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index 27c7bba542bc..02a09a2aaf6c 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -55,6 +55,23 @@ static __always_inline void __update_lru_size(struct lruvec *lruvec,
+ 				NR_ZONE_LRU_BASE + lru, nr_pages);
  }
+ 
++/*
++ * __update_lru_size() for callers that don't hold lru_lock, so can't rely
++ * on it disabling IRQs.
++ */
++static __always_inline void __update_lru_size_lockless(struct lruvec *lruvec,
++				enum lru_list lru, enum zone_type zid,
++				long nr_pages)
++{
++	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
++
++	WARN_ON_ONCE(nr_pages != (int)nr_pages);
++
++	mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
++	mod_zone_page_state(&pgdat->node_zones[zid],
++			    NR_ZONE_LRU_BASE + lru, nr_pages);
++}
++
+ static __always_inline void update_lru_size(struct lruvec *lruvec,
+ 				enum lru_list lru, enum zone_type zid,
+ 				long nr_pages)
+
 -- 
-2.50.0.107.gf914562f5916.dirty
+2.56.1
+
 
