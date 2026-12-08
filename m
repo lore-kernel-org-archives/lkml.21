@@ -1,69 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717032;
-	b=1uMqKqgPq01JWMCAWTamGkK67a6Q+rCyCAPPBdUKzzu0IUWlbaVS+KQQ6jXRoWQCz+6E
-	 O2k1M5ziM17go+dG4xE1Ium7kPEyThLg7KbKYnPmRahB5SWw0tOFYPX88BI9xM8D8BMW8
-	 kX/adhSW5pX/bPF9XaTNcwkdv3cAFADX/HCv+4aYk4Uy0b+AOJmmD0R05g8jtbNJSr2N5
-	 VD6gkmj072Ic+m9HPzVQwcsqMC6WuQH+fytdRvUJE59/Tt0BQz7pBm14TggkWJBkmk0fh
-	 pW8wPU0iUsZg9QA8iU0NQ+02OWwoG0G0yt+Ytc+P4Voj3YUbe4d4Rqgx/5aUX9l0Dvw==
+	t=1796717091;
+	b=RWKoYYYcKZ3gYOZtOWu6jdQ16hFbz819dgLxcbaiSoOJrpa3WSpfFG9wvMJ5Alwv2GJW
+	 ux2vRL85FxUN4lqNOFtgYUNznO7OtQd6Ap7fe5bSPUNqvw5+4g0E/qVT2e8rq+xi9Ty1K
+	 MVs75loku95BTWRql3SayAuDeqoWByH1sUgstFhb4wne4bctWxK46GKfGAd8/AMjAP6ez
+	 knBBPtDB0yF5qayXo2SvW3TlqJsRbze/guxiXNi+4Gmpvm+EHVJbORWiKIJ9P0dIY21PS
+	 SQC8c2pUvv/pmfIM6oZl4OR7l062B1g+2w/VVkBggqj2ppWhFwjnDMbmyb9MmxVgUaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717091;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lHbTTqGpsnw6Nj9WTcGQ/KE+rzHXTTJa5FjGMO/rxaE=;
-	b=rI079iTK3hZ0RDijQxHDr/UlcDULjoeQF09Zjz4e6urXFPaXEMXtnZ666p99V3KBcggN
-	 yZ9QYL4SgPG5RkFB2KHYTCVnG0aD2J95aOv4m2b6+dU4VQwzGam6vfLZ69xMbttTVYhbC
-	 y3rV3Ox0tAlCniJSwbMeOjubw1anNBypXv4QeXsupqSQMp5+qMzyqhu60naH2/WNeIlK+
-	 nUhYbl1NQcfdsOMVma6H+gOxAfDg54OCCeoHg/EvN9HeNynR+9HYVbn9Ve1UcaeAcKNOb
-	 coRdrHKDdvKothVp3TGADc3BsDX3RXNmbYkGgZYrxREFfz22o/wJsOFkWT6bHFGR6Qg==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=e3mA1B2weIOfGaMZ81qH1HrFaroKrBFdj8j8jtRUVMY=;
+	b=ApY9ZLW2KhVlsfxfAG8by4nOc7AMp7YYUHcLveuF94RXfnreFTDHRm0zbSBJ6TwkPD/9
+	 +Tw7RUib2k+a4UrCe3c5CgH2jzEC8n6v4stRXABTeqJlWgfhrQTasL+ffp7C7b42mIRvX
+	 HNHjPS3yJxYYn3KNuObor9WTiCNAJn3yV3RcD31D2iAdacB4JgmMbvAMm8JvG4qm92OsW
+	 QEmboDAucndCaA9EUEFt+PmHwoObkviUvipVMcTkgcdLjecBqGMidzQvqrODGDTNj0CDG
+	 mxJhUT/dBh2ot3reyYlVXp30OM3TUh5KdGAuN0RWSWv52oz0ZRZJblU1kN7mA/M+w+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y99gGGF2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3G7qpZU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A807F606A31D;
-	Tue,  8 Dec 2026 08:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8DD606A32D;
+	Tue,  8 Dec 2026 08:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y99gGGF2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E8101F0092B;
-	Tue,  8 Dec 2026 08:03:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3G7qpZU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA3B1F0092B;
+	Tue,  8 Dec 2026 08:04:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717032;
-	bh=lHbTTqGpsnw6Nj9WTcGQ/KE+rzHXTTJa5FjGMO/rxaE=;
+	s=k20260515; t=1796717090;
+	bh=e3mA1B2weIOfGaMZ81qH1HrFaroKrBFdj8j8jtRUVMY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y99gGGF2Hhw2cnX8AG3JBKKBZQIE6AndvsxsBNIiHk8ZhynMPYR8PNdT5OoHIgso6
-	 rVhGm4dIqo+YgkhlNk8ztevLSmA56J0/y66ScSTVM7+IhFyWMMFt3QKGjJdCjS3kEI
-	 ZQf+U2uaAOSbDGkO5+HwgROvW2YW44eqsiFADIQwl47NLv4AOuWCKBERolQYLWlMQ6
-	 G4FtMzdEujX8/SAZPJCEGTbSlLv+uPnmwukBL7EbReWQ5rGNFlWIgJC78AfjNZIeWz
-	 +fcmAIdiqfZ9Hdac0E0MksygMCT08VoIfbIqQ7QVD77ygR6E2mWzoBabdxzriXooL8
-	 8dox0/eZnksiw==
-Date: Tue, 8 Dec 2026 08:03:45 +0000
+	b=C3G7qpZUL+EKfsbnuLtVy6cR2NWuA6Ib22HozCSsfjaPGDfQs8pzTFn3s2f+Jg/BW
+	 jtqBJKjY1SJ7LNLiyRe0nIiKYqx9U2cSrt2EFYvVDFv79ExrA10Z2KI9SIZUwTsRPG
+	 SZgXqGv8Yb4W+KiuasQRhZY0vdFw5AFGqPnNcJNQmIogFxSh4Iy/drFWCDPuURG2uH
+	 +V5883Lk4Fo8Uw6PQE9UzHSNqN2rWSbsMmf+4MFsrXfOE7g5RwSFwsRj9xW/aw+FwY
+	 9hmiu5X94l+6LQWwOyvX1s/jAxaofOgN0M4pIIVIomnhJcdiKEwTxYlwOlTRWfeIAP
+	 zfdULKYwoQk2w==
+Date: Tue, 8 Dec 2026 08:04:45 +0000
 From: Lee Jones <lee@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: linux-kernel@vger.kernel.org, "Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Dave Jiang <djiang@mvista.com>, Dave Peterson <dsp@llnl.gov>,
-	dave_peterson@pobox.com, Dinh Nguyen <dinguyen@kernel.org>,
-	Doug Thompson <norsk5@xmission.com>,
-	Hanjun Guo <guohanjun@huawei.com>, linux-acpi@vger.kernel.org,
-	linux-edac@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Qiuxu Zhuo <qiuxu.zhuo@intel.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Sergey Temerkhanov <s.temerkhanov@gmail.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	Thor Thayer <tthayer@opensource.altera.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	Ying Huang <huang.ying.caritas@gmail.com>
-Subject: Re: [PATCH 00/14] EDAC: Fix 14 critical and high bugs across EDAC
- core and drivers
-Message-ID: <20261208080345.GI12361@kernel.org>
-References: <20261207191843.1919506-1-lee@kernel.org>
- <20261207211648.GAaxciQLL8GrIjIwok@fat_crate.local>
+To: Selvin Xavier <selvin.xavier@broadcom.com>
+Cc: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+	Devesh Sharma <devesh.sharma@broadcom.com>,
+	Doug Ledford <dledford@redhat.com>, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 01/10] RDMA/bnxt_re: Validate SGE count in
+ bnxt_re_post_srq_recv()
+Message-ID: <20261208080445.GJ12361@kernel.org>
+References: <20261207115153.2995616-1-lee@kernel.org>
+ <20261207115153.2995616-2-lee@kernel.org>
+ <CA+sbYW3q49U0_RZp_MM4bK3qweYkjHAiy-4o-iO4Zd2zus_qXQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,21 +63,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207211648.GAaxciQLL8GrIjIwok@fat_crate.local>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CA+sbYW3q49U0_RZp_MM4bK3qweYkjHAiy-4o-iO4Zd2zus_qXQ@mail.gmail.com>
 
-On Mon, 07 Dec 2026, Borislav Petkov wrote:
+On Mon, 07 Dec 2026, Selvin Xavier wrote:
 
-> On Mon, Dec 07, 2026 at 07:17:12PM +0000, Lee Jones wrote:
-> >  drivers/edac/i82875p_edac.c   |  9 ++--
-> >  drivers/edac/thunderx_edac.c  | 79 +++++++++++++++++++++--------------
-> 
-> Those two are orphaned, you can ignore them. Versalnet has a set in flight
-> which should be fixing all Sashiko complaints, and the others have
-> maintainers who I'm hoping will holler.
+> On Mon, Dec 7, 2026 at 5:22 PM Lee Jones <lee@kernel.org> wrote:
+> >
+> > bnxt_re_post_srq_recv() copies wr->num_sge entries into the fixed-size
+> > stack array wqe.sg_list without validating wr->num_sge against
+> > srq->qplib_srq.max_sge.  Posting an SRQ receive work request with more
+> > SGEs than supported overflows the kernel stack.
+> >
+> > Reject negative or oversized wr->num_sge values with -EINVAL and set
+> > *bad_wr before calling bnxt_re_build_sgl(), matching bnxt_re_post_recv().
+> >
+> > Fixes: 37cb11acf1f7 ("RDMA/bnxt_re: Add SRQ support for Broadcom adapters")
+> > Closes: https://sashiko.dev/#/bug/linux-226287cf-d29a-408d-acc1-de866781e4c7
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> >  drivers/infiniband/hw/bnxt_re/ib_verbs.c | 7 +++++++
+> >  1 file changed, 7 insertions(+)
+> >
+> > diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
+> > index 92d8995b5895..2237d6d37280 100644
+> > --- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
+> > +++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
+> > @@ -2394,6 +2394,13 @@ int bnxt_re_post_srq_recv(struct ib_srq *ib_srq, const struct ib_recv_wr *wr,
+> >                 /* Transcribe each ib_recv_wr to qplib_swqe */
+> >                 wqe.flags = 0;
+> >                 wqe.num_sge = wr->num_sge;
+> > +               if (wr->num_sge < 0 || wr->num_sge > srq->qplib_srq.max_sge) {
+> > +                       ibdev_err(&srq->rdev->ibdev,
+> > +                                 "Limit exceeded for SRQ Receive SGEs");
+> > +                       rc = -EINVAL;
+> > +                       *bad_wr = wr;
+> > +                       break;
+> > +               }
+> Similar changes were done in 7.4 cycle (commit 1894ed9a664d). Only the
+> wr->num_sge < 0 is missing in the commit. Can you update?
 
-Sorry which Sashiko issues are being fixed by Versalnet?
+Sure.  Bear with me.
 
 -- 
 Lee Jones
