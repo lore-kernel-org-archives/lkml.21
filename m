@@ -1,88 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738812;
-	b=z4jiY3TeCy6+Fc6sLJ/QWA8kyDaCmYfLNBHmN8Bx6JlI9izMtDow0qgobTzScifzvxHI
-	 VLNbKrfmqV59RoR2F3gpVlCsjgkCWG1oAriFTk/3SQxpOE6s0cDB8bktkRVpt802Z8UgJ
-	 jUOa4H+swmYWSBMTM9E2CnU9nR6rHZXpHAxPQ0I0yv9EWCXgiwTxkcWgzYCWe/4TRBzJw
-	 Hk9IuAj6SeIhEQHUknAT2D9i7PjBU/lk/JICUYq4viV1GiGfJo0L1Etotw6R1M1z5CnAS
-	 ARqe7YENM0slBC93fS7PwBengwZP3HoSrLvCzbllTQUtZdb/pnJR8ydIIPRgk5QYpBw==
+	t=1796738842;
+	b=ZF2/LAIDCKlT/tXlsonaYAwbzPKzTYaFzSsBTC905tH+fa1egX6dzgffMXUouejhHPzX
+	 y3gw7G8oAfqBWdN/k5PCrE7dGEGY/Wk16sGSx12vktE6Xoxi442hiSYubunbyg6rZXa5D
+	 SwWIJbN9jNEAEFT2eWVw+4eKx4HCTWEC5K8L9G8uL4YMm5sYJntJDnnQDSiNdpWExMrw4
+	 bhdWwt+aNf3RwfyWRbO3Z3H1XUnYbV+oYUdK9CwUlRMPtblntWdUOm0IdGEBT8ot/ZGPu
+	 JiHnn3Id0rj2ARH/g1J8pO+kGpJs5WFErYk9op7Tq4e5poSQTPGZFkrk4oaApG/Ucaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738812;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
-	b=nJVL5woRperytRYwqc4p+o2S+2HkKjyML2i7/Kra0LcTP0RErhq83KU9AWqs3yVvyxWa
-	 5WZHJ9M4Dn+K1cA76XmWZ34Hsz07SdDCHijLvj+WzaUAn+M0fM5fDwx6qKNfi/X4jKjkb
-	 ZJ8gqp0s3UUN+5r97XnMZdYoR8rZBC6kr4NpKlEijWC4nyWOKPWmKi3pnAzRSA6njkqAy
-	 3SspqPwdF4u5iBpS0slGz+TKmS+fKJIVAkHcYGsmMS8jOUMmPfrAJ9htVvSQHs5Zsvxs5
-	 CXj3ebNKFFY/VoyRbX8B0cCs9LyGaOlndIrXfmkpS60MJ+kxgHTshdh/VRJHw2plq3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738842;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=CZEIJuPxy6ruYjNmQh3DHOolQkLsYkaOUE0uVsbORfQ=;
+	b=yYyNjSClOUP+7suvQGhp1jpZ8L60jG4NJQgktK2jdLCdcDHRQW1BVMGfuqyweKjmx1YW
+	 hI/NjvLwhP5hlS8i30z+p15Kvb8BygX7ofqx2wOvHlmyMLw8LlzqPAyPF7d9qJZK/2Rjy
+	 Z54biNOyaDX2GsRRIq1cY0wCSsqqF2P+pdF5We6LtA0Izvwzx60EFMlwHizuzbPlZkd0I
+	 Pnw7NdclVSuTj/6qwmZLZMtXSbaMLcK3+aMOttq/3DVG7qOvkpRNx359M0D3aCKswSUSg
+	 iYjU77xRITqgWJXbSPJQnKoLDlFjLWPs575i39z9/Hxl+lOUpnHQGY4+IP0sSx3mv1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yPi4ottM;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=YpvcJvu6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=FxPxuSwt;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EE6606A6B2
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:06:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11EE6606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E531606A699;
+	Tue,  8 Dec 2026 14:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E531606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yPi4ottM
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385c497bf94so4900780eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:06:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796738810; x=1797343610; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
-        b=yPi4ottMDisGlJtBh9dFP4qEDU/5bbMJXgDLXOTx3QA6/mb2q0A0uPzE/eNEC06m6t
-         TYrWHexa6A0BwG5SUE7DbgaqG3s0M+/XPjX7cuFYlieLT5Azmu/VIT4iup+S8crocFxp
-         tZt2CumVAirbnr2aPD4GtTIivdhqY4X2adnxZpzkyUP/s+HMm7kmJcROEJ1zf1Q0ltmZ
-         b9EFvOuQn98ghYEBqvMhZfA8hKan5ot2JQ1YcQ+0NsuTMllu6MPKsD7hkupj7PHlvtS8
-         o8P0mMplqdpIBN7XXuWqT4OZrfha+PcL/JKoZJHEsi7da6uXlBQu0PTREqhb8r0Mgsc+
-         h+rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738810; x=1797343610;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
-        b=bdMV3IJzKOg23b7PBWI2h8Ovy4zyZaRqckF6uXwkzgbYUleALot4cki8GGBwfO6xoo
-         rn69JV8tS2IY12GY3p3id/g89zypGlPMNKpFIFiCmz+sE+TMNdO8K3qiG/LVTZY8KZmH
-         uRJsWsiqDLSK9APPgloAPf/wrsu3j3+ibd+xks1xBovPpFdGobmMVm4PrwZtmGKR8Zl1
-         DXeMyRfCqhXDbqTkBOiwNuBdBzpUzXV0VFR3F11mjAPGqcwUWYpgAHNC+iQKb425Nxqd
-         n9u1zOG91Yf4mex6Tumj5Z/G83IydHnGwqq3wqzx7WoQljD8JJykwadOuyV+QEOTT3uk
-         7x3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGpjjdVQa5mplik7aN+Fi75px/RxibOmoddago+nWTLH7vHODvFRZfMSmlFcdre5RHo86IXCQA7RJy1kKU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5CZ0eJ8ZQIOQIqVU0WPGJ4T0l2BEVCu+a1fZBCTDceqApse00
-	y54XUPf8dqqfp8OooVezZk5ABNE+PuciKH2JfUH0NXRrix6FV48Lu+uIwu8dwRcMZbE=
-X-Gm-Gg: AZFdTZeWJQXk15p+LdhTvSpUJhLLRbatlHbV31qihbo9n6VZ9ITpQfk1L9WDK/vlL4j
-	mBUk1UIGrrbvzy/uXQlsQZcrl5MMw811Buh818H+uzbSzK0qaaekObwNmPCRmp0ZZcKzebuV3vj
-	cV4t/yz3YnOznJ0YBOy9RcyEHOhTJ9qivA0A841b178y3Z0X9OQ0TVp8cDj6rtWd6wF1m+gdJkh
-	GfvW0cVa5KR2D9PZt+NEBGgICFvHXQFgdELK3VtLE5E7tWjN1abXS0GOZF+sXTuVa2d6OOJLoNB
-	gnhDnLCDnw+qxezdKivunaj+xezma3V6ipjj8EGl0UXt1lAZrVd3/xOs24de2nbE5P9ZFb8QjtU
-	rREOJr+Lh2SCy7UozMb2QEfW7Pcj9Dvxgf2FZNprDRPY797RI4MIvijFGF5vp/jc96USznhuHuz
-	HusOWyGPUUiVDckve5VimowJZMsoWg6X5B0NDF8WEf2yhN5LpO0n1wLnHCmhtXnKTQ+ZCjwrAyX
-	zBP+5sOeXs7h7ee1LgoD3Yzc6/+j9cia5dVkiI0kZNDQo2+ViAR6xu5AesDk+8Q1wADcx+YpS8g
-	TeQ4z1h49fudK/JEBiUatG75/WPDm61Wg5O1oQ6ncIzg1rNofUcUX2Y1A5aAtLlKdxJgWa8Bc2n
-	ZvrFwNJC/qHfb+J0cfk69m+vi9FKDgsRvrI22HIDAG5+QR6KPhM1CwykrFBe11bm8e/h+
-X-Received: by 2002:a05:693c:60c6:b0:387:30df:333 with SMTP id 5a478bee46e88-387521697bdmr14684551eec.11.1796738809893;
-        Tue, 08 Dec 2026 06:06:49 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm54974293eec.5.2026.12.08.06.06.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:06:49 -0800 (PST)
-Message-ID: <1ff5480a-a572-4ca5-bcfb-2a729e361309@kernel.dk>
-Date: Tue, 8 Dec 2026 07:06:48 -0700
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=YpvcJvu6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=FxPxuSwt
+Date: Tue, 08 Dec 2026 14:07:16 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796738839;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CZEIJuPxy6ruYjNmQh3DHOolQkLsYkaOUE0uVsbORfQ=;
+	b=YpvcJvu67ExyqqW5x2LZBWAyw0LbftW5W0CbQ5dnQMjMT9C6DWkoJFw6aJfTSm3elWnf9z
+	g0+rqIEjEcNGm2ZzepCu1OqQPAxWEzspHnxlbwcaABfJdKsEWKcWUpg9UG026c87UKzhk6
+	Vg8pbbjAvO9f5g+QwtD8JUWX8g2FDCmwcJ9MWu+p0O+v76bflaQsLLiqYg22Es4QIILQ2s
+	4HzcLUwQRu7AP5Kj5GOc1IvNO3RCYTv/iFxL9my6zJs7TjJt6Skigwb2ZUxhnTAd0iNWPO
+	9u2OrzdSCp6n6W07+RwyL59suXbBJAe2xv8l+AnVDa30S2zVNNleUkUO/abuNQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796738839;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CZEIJuPxy6ruYjNmQh3DHOolQkLsYkaOUE0uVsbORfQ=;
+	b=FxPxuSwttT101FED/NAxFT6AT2q3kLDeRjtznDPnQR7HA31yk4dHofcoXrDc4MafgaW3Mu
+	EMQC20g9yqD0R5Cw==
+From: "tip-bot2 for Andrea Righi" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: sched/core] sched/numa: Only pick a fair task as a swap partner
+Cc: Vladimir Vdovin <deliran@verdict.gg>,
+ Peter Zijlstra <peterz@infradead.org>, Andrea Righi <arighi@nvidia.com>,
+ Ingo Molnar <mingo@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261124070011.2498455-4-arighi@nvidia.com>
+References: <20261124070011.2498455-4-arighi@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,70 +79,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-To: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>,
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- Donald Hunter <donald.hunter@gmail.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
- <179666322281.13885.3137418719651229732.b4-ty@b4>
- <axgM71ja7qe_czQG@linbit.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <axgM71ja7qe_czQG@linbit.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Message-ID: <179673883629.2286038.5797297398153684717.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/8/26 7:02 AM, Christoph B?hmwalder wrote:
-> On Mon, Dec 07, 2026 at 10:07:02AM -0700, Jens Axboe wrote:
->>
->> On Mon, 07 Dec 2026 00:39:20 +0100, Christoph B?hmwalder wrote:
->>> As discussed in [0], this is the DRBD 9 rework series, for
->>> for-7.x/drbd and linux-next, and later the block tree.
->>>
->>> The in-tree driver is DRBD 8.4. Development has continued out of tree
->>> as DRBD 9 [1] for more than ten years, and the two have diverged a long
->>> way. This series brings the in-tree driver up to DRBD 9: multi-peer
->>> replication, a transport abstraction with a TCP transport, the new
->>> state machine and meta-data format, and an optional DRBD 8.4
->>> compatibility layer. The patches are grouped by topic. Some of them are
->>> large, because they replace most of a file.
->>>
->>> [...]
->>
->> Applied, thanks!
->>
-> 
-> Thanks Jens!
-> 
-> Just to make sure we're on the same page on how to proceed: can I
-> infer from the naming scheme (for-7.5/drbd) that you plan to include
-> this in the 7.5 merge window? Originally, I think the plan was to only
-> let these patches sit in -next for a while so they could get some
-> exposure, but I'm obviously also fine with it landing in 7.5 ;)
+The following commit has been merged into the sched/core branch of tip:
 
-You can't infer anything from where that goes, I just wanted it to get
-some exposure in linux-next. No current plans on including it, I'm going
-to let bug reports and you guys drive when it should land.
+Commit-ID:     af472be82873f9e0f184a44ec22aabb3a88c9577
+Gitweb:        https://git.kernel.org/tip/af472be82873f9e0f184a44ec22aabb3a88=
+c9577
+Author:        Andrea Righi <arighi@nvidia.com>
+AuthorDate:    Tue, 24 Nov 2026 07:59:09 +01:00
+Committer:     Ingo Molnar <mingo@kernel.org>
+CommitterDate: Tue, 08 Dec 2026 15:00:05 +01:00
 
-> Second question that ties into the first point: do you want fixes as
-> follow-up patches with Fixes: tags for the above, or should I continue
-> to send respins (v6+) if any findings show up?
+sched/numa: Only pick a fair task as a swap partner
 
-Either way is fine, I'd probably prefer follow-up patches for issues in
-the committed series, and then when you do v6 at some point we can
-replace the series wholesale with you having folded in the fixes.
+When NUMA balancing migrates a fair task, task_numa_compare() considers
+the task currently running on the destination CPU as a swap partner and,
+if it picks it, migrate_swap() moves that task to the source CPU.
 
+The task running on the destination CPU may belong to a different
+scheduling class: an RT or deadline task, or, with sched_ext in partial
+mode, a task owned by a BPF scheduler. Moving such a task is wrong for
+two reasons:
 
--- 
-Jens Axboe
+ - its placement is driven by its own class (push/pull for RT and
+   deadline, the BPF scheduler for sched_ext), which fair would override;
+
+ - the swap is weighed on task_h_load(cur), but the load average of a
+   task outside the fair class isn't updated, so the decision is based on
+   whatever load the task had when it left fair.
+
+Treat a task outside the fair class like a kthread: never swap it, but
+still allow the migrating task to move to the destination CPU alone.
+
+Fixes: fb13c7ee0ed3 ("sched/numa: Use a system-wide search to find swap/migra=
+tion candidates")
+Reported-by: Vladimir Vdovin <deliran@verdict.gg>
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Acked-by: Balbir Singh <balbirs@nvidia.com>
+Link: https://lore.kernel.org/r/20261002124559.10367-1-deliran@verdict.gg
+Link: https://patch.msgid.link/20261124070011.2498455-4-arighi@nvidia.com
+---
+ kernel/sched/fair.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index d387946..ea90e0c 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -3223,8 +3223,14 @@ static bool task_numa_compare(struct task_numa_env *en=
+v,
+=20
+ 	rcu_read_lock();
+ 	cur =3D rcu_dereference_all(dst_rq->curr);
++	/*
++	 * Only swap with a fair task: the placement of a task in any other
++	 * class is driven by that class, and its load, which the swap is
++	 * weighed on, isn't tracked by fair. Moving the task alone to the
++	 * destination is still allowed.
++	 */
+ 	if (cur && ((cur->flags & (PF_EXITING | PF_KTHREAD)) ||
+-		    !cur->mm))
++		    !cur->mm || cur->sched_class !=3D &fair_sched_class))
+ 		cur =3D NULL;
+=20
+ 	/*
