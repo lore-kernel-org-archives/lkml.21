@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695076;
-	b=kShmiOjzUWfOZ7nifG9wcMm5uRyFaElJZMPsa56gwK7lRDCDKpRBsUAqeeXzhQRH/oXg
-	 wTRL8gJix4cOYbPZDjnnxZn/eaQDsYbdhYG+2i2+9VX+92kEBaaB37nFhSijhYcLbnyYB
-	 sDe3nJvEEfv6I3S8xIgtcaC8/cZyoN1gsVA0EUjGHvbvbdv0PqlKHGYjdBtUqBRAFB/mc
-	 fDOe6Y1U6GQBFNl3PDWW/7qFm2vMVPzBkL+R/JYBfijPXhMn/Bcc3yclK3nl0thOOD6dK
-	 yA1wt+i4sPz+IwnnjQJG4GDbbHj5zoQH1+Kx13KBXWaGWbFj1Gc9VDciP2r+l82LRPg==
+	t=1796695077;
+	b=qSF/cDbtgtWNnk9r0Ka+fyotInvt6ncr3EWeOSSz1ywLD4HC72AkTQ5o1EMdLpI6UHZ1
+	 ZZBaHDsBSy5YxeIQKijFE1rkXZbCyaOi87j2DiQE1+3OwQOV4WFB0JCG+sGbv62S1oYxy
+	 GmCKjw+8xG4hJ2beXXpv2bcm7z3ln5gmZBYysoHwRMoORVGs3XmdUN45evy+dC3+Ev28/
+	 6h2bZu2GtAiGHItETQr/J2y1QgxXPBPo/GO/hiWczLho3A4SfmtaKGJBZL7Di90IBEaMI
+	 AvIWphYPpmbQr9NTOGMhp1SWgo2fJlBVxB/oh2aqunP3xfSXU/uSpMiMEfOoqAG0LRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695077;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LyXFiOgSd/gS7t17gC6C4jnHNJdK0hrmfTDD2nscfFE=;
-	b=Zfyyq4JC4M8rIMJUg7zCvq2wHFJgiORk18lxm4Pt0kKGooXo4Xo2aYkmkJwjp5YDr3DM
-	 km0mbjX2SuXAGdgHCfA3rN4+G4h3QCr4R+VRldtcNtufxO/Vu24H/6SpvquARuJqisnPP
-	 +V4euIMGHMWxHhdNqZ+2Q34+lKz++tnc/AYtrj4Ie6izt36CFFXSNOxAJsKGzZShcJp7b
-	 NhHKauDjSX80jvyQI7M20sa391NMxJ0j0F2qrP7Y+NN7OlpIMQyJcecphnlDi6/o5ay5s
-	 nyC2KgeItPXsl0Tkye9TePW58zzqA+fC9Fo2z2U24cpqXNxKUold7WDCEIWpycJnowQ==
+	bh=AwHc+ndn/oysQVWVndGRb3Cr63wvdmsQpBTORe0DyXs=;
+	b=Vr8fkMG5Jcbi8N7Lsa33n5GBASTA9X0/cpsbPlJuZevdRfXfY0uPxkVYX0ecz9WayX/j
+	 jfSut1xxUQGRKqusYQf1rSU9KxogAahtnsGuJMC0/NLA3jH/8GEECXr4Piv8I+vbyACd/
+	 zcuNXcB49cZF+70Z6DjOeEuYpJbl7ki8CfEsZhVZQT3OIlOXU6pLj9sUq8Bh/8pkz3t37
+	 SnOvHx2qkVtOtjvKCbiH0EzG8QsEYMdd0bKds+LOkqmDGYwuzQ/k731/2zieKt5rM6hMQ
+	 UNJySZ6zLhBSlYyJThSvTaQMs02i9YaUshlq1kAxt42Pa9KHXiR5jREvRiDyur3sKWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,22 +24,22 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66AF606A697;
-	Tue,  8 Dec 2026 01:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D66AF606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88EEC606A69A;
+	Tue,  8 Dec 2026 01:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88EEC606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 8 Dec
- 2026 09:57:44 +0800
+ 2026 09:57:45 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Tue, 8 Dec 2026 09:57:44 +0800
+ Transport; Tue, 8 Dec 2026 09:57:45 +0800
 From: Jacky Chou <jacky_chou@aspeedtech.com>
-Date: Tue, 8 Dec 2026 09:57:46 +0800
-Subject: [PATCH RESEND net-next v7 3/7] net: ftgmac100: Add AST2700
- compatible support
+Date: Tue, 8 Dec 2026 09:57:47 +0800
+Subject: [PATCH RESEND net-next v7 4/7] net: ftgmac100: Enable AST2700 RMII
+ support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-support_ast2700-v7-3-02c08cf464e5@aspeedtech.com>
+Message-ID: <20261208-support_ast2700-v7-4-02c08cf464e5@aspeedtech.com>
 References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 In-Reply-To: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
@@ -62,71 +62,125 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
  Kallweit" <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "Eric
  Dumazet" <edumazet@kernel.org>
 CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Jacky Chou <jacky_chou@aspeedtech.com>,
-	Andrew Lunn <andrew@lunn.ch>
+	<linux-kernel@vger.kernel.org>, Jacky Chou <jacky_chou@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=2037;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=4258;
  i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
- bh=Fhi2QQE0gYXCC0ZbXJOZaqvp8cju90o459tkZDIGBG4=;
- b=eU7Drf1lBV3xGLoud14Dj8vsD/e9P+UlQNvpv4/vBxgfbp9RdGVqxKVm+mmPpxQr+TkJNuAwi
- hmgI/3eH3JeCnTTrG3lEU83QfxBLaOuK9nlXRuM9Lq5F/hcVw8a6KWc
+ bh=QOof8Ln5197tONi246cNMG5Jj+NA5lrKsaTcXlkqcQ8=;
+ b=B2RJx4gl5jPt3Cjqol18XUg1qbuy5mVSABrriGl2LwIIxpoCApPmlEkFnMP6I7l4G/QDvcI6F
+ XI549J1vvb2Am1UPp3oIX4owMAmmNG696fAZoTeWmTsI+UBHr6AhHOT
 X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
  pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
 
-Add match data for the Aspeed AST2700 FTGMAC100 controller and wire
-its compatible string into the OF match table. This lets AST2700 device
-tree nodes bind to the ftgmac100 driver.
+Set the RMII enable bit when an AST2700 port uses RMII so the MAC is
+programmed for the selected interface mode. Describe the requirement as
+a match-data quirk instead of checking the MAC generation in the data
+path, allowing later compatible controllers to opt into the behavior.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+phydev is always populated by the time this runs: ftgmac100_start_hw()
+is only reached once the device has been opened, and
+ftgmac100_probe_dt() always attaches a phy_device before
+register_netdev() can succeed -- via a discrete PHY ("phy-handle"), a
+"fixed-link" node, or NC-SI's internal fixed 100Mbit PHY
+(ftgmac100_probe_ncsi()). Any failure in that setup aborts probe before
+register_netdev(), so an opened AST2700 netdev always has phydev set.
+This mirrors the same assumption ftgmac100_reset_and_config_mac()
+already makes for every Aspeed SoC earlier in the open path.
+
 Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
 ---
- drivers/net/ethernet/faraday/ftgmac100.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 21 +++++++++++++++++++--
+ drivers/net/ethernet/faraday/ftgmac100.h |  1 +
+ 2 files changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index 6d2fe5c2f390..67b1fa464a42 100644
+index 67b1fa464a42..9b7becb01726 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -37,7 +37,8 @@ enum ftgmac100_mac_id {
- 	FTGMAC100_FARADAY = 1,
- 	FTGMAC100_AST2400,
- 	FTGMAC100_AST2500,
--	FTGMAC100_AST2600
-+	FTGMAC100_AST2600,
-+	FTGMAC100_AST2700
+@@ -41,8 +41,11 @@ enum ftgmac100_mac_id {
+ 	FTGMAC100_AST2700
  };
  
- struct ftgmac100_match_data {
-@@ -2017,7 +2018,8 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 
- 	if (priv->mac_id == FTGMAC100_AST2400 ||
- 	    priv->mac_id == FTGMAC100_AST2500 ||
--	    priv->mac_id == FTGMAC100_AST2600) {
-+	    priv->mac_id == FTGMAC100_AST2600 ||
-+	    priv->mac_id == FTGMAC100_AST2700) {
- 		priv->rxdes0_edorr_mask = BIT(30);
- 		priv->txdes0_edotr_mask = BIT(30);
- 		priv->is_aspeed = true;
-@@ -2131,6 +2133,10 @@ static const struct ftgmac100_match_data ftgmac100_match_data_ast2600 = {
- 	.mac_id = FTGMAC100_AST2600
- };
- 
-+static const struct ftgmac100_match_data ftgmac100_match_data_ast2700 = {
-+	.mac_id = FTGMAC100_AST2700
-+};
++#define FTGMAC100_QUIRK_RMII_ENABLE	BIT(0)
 +
- static const struct ftgmac100_match_data ftgmac100_match_data_faraday = {
- 	.mac_id = FTGMAC100_FARADAY
+ struct ftgmac100_match_data {
+ 	enum ftgmac100_mac_id mac_id;
++	u32 quirks;
  };
-@@ -2142,6 +2148,8 @@ static const struct of_device_id ftgmac100_of_match[] = {
- 	  .data = &ftgmac100_match_data_ast2500 },
- 	{ .compatible = "aspeed,ast2600-mac",
- 	  .data = &ftgmac100_match_data_ast2600 },
-+	{ .compatible = "aspeed,ast2700-mac",
-+	  .data = &ftgmac100_match_data_ast2700 },
- 	{ .compatible = "faraday,ftgmac100",
- 	  .data = &ftgmac100_match_data_faraday },
- 	{ }
+ 
+ /* Arbitrary values, I am not sure the HW has limits */
+@@ -79,6 +82,7 @@ struct ftgmac100 {
+ 	void __iomem *base;
+ 
+ 	enum ftgmac100_mac_id mac_id;
++	u32 quirks;
+ 
+ 	/* Rx ring */
+ 	unsigned int rx_q_entries;
+@@ -355,6 +359,12 @@ static void ftgmac100_init_hw(struct ftgmac100 *priv)
+ static void ftgmac100_start_hw(struct ftgmac100 *priv)
+ {
+ 	u32 maccr = ioread32(priv->base + FTGMAC100_OFFSET_MACCR);
++	/*
++	 * Only reached once the device is open, so a phy_device is already
++	 * attached: a discrete PHY via "phy-handle", a "fixed-link" node, or
++	 * NC-SI's internal fixed 100M PHY.
++	 */
++	struct phy_device *phydev = priv->netdev->phydev;
+ 
+ 	/* Keep the original GMAC and FAST bits */
+ 	maccr &= (FTGMAC100_MACCR_FAST_MODE | FTGMAC100_MACCR_GIGA_MODE);
+@@ -383,6 +393,11 @@ static void ftgmac100_start_hw(struct ftgmac100 *priv)
+ 	if (priv->netdev->features & NETIF_F_HW_VLAN_CTAG_RX)
+ 		maccr |= FTGMAC100_MACCR_RM_VLAN;
+ 
++	if ((priv->quirks & FTGMAC100_QUIRK_RMII_ENABLE) &&
++	    phydev->interface == PHY_INTERFACE_MODE_RMII) {
++		maccr |= FTGMAC100_MACCR_RMII_ENABLE;
++	}
++
+ 	/* Hit the HW */
+ 	iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
+ }
+@@ -1942,7 +1957,7 @@ static int ftgmac100_probe_dt(struct net_device *netdev,
+ 
+ static int ftgmac100_probe(struct platform_device *pdev)
+ {
+-	const struct ftgmac100_match_data *match_data;
++	const struct ftgmac100_match_data *match_data = NULL;
+ 	enum ftgmac100_mac_id mac_id;
+ 	struct resource *res;
+ 	int irq;
+@@ -1987,6 +2002,7 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 	priv->netdev = netdev;
+ 	priv->dev = &pdev->dev;
+ 	priv->mac_id = mac_id;
++	priv->quirks = match_data ? match_data->quirks : 0;
+ 	INIT_WORK(&priv->reset_task, ftgmac100_reset_task);
+ 
+ 	/* map io memory */
+@@ -2134,7 +2150,8 @@ static const struct ftgmac100_match_data ftgmac100_match_data_ast2600 = {
+ };
+ 
+ static const struct ftgmac100_match_data ftgmac100_match_data_ast2700 = {
+-	.mac_id = FTGMAC100_AST2700
++	.mac_id = FTGMAC100_AST2700,
++	.quirks = FTGMAC100_QUIRK_RMII_ENABLE,
+ };
+ 
+ static const struct ftgmac100_match_data ftgmac100_match_data_faraday = {
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.h b/drivers/net/ethernet/faraday/ftgmac100.h
+index 4968f6f0bdbc..8c35c895b146 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.h
++++ b/drivers/net/ethernet/faraday/ftgmac100.h
+@@ -167,6 +167,7 @@
+ #define FTGMAC100_MACCR_RX_BROADPKT	(1 << 17)
+ #define FTGMAC100_MACCR_DISCARD_CRCERR	(1 << 18)
+ #define FTGMAC100_MACCR_FAST_MODE	(1 << 19)
++#define FTGMAC100_MACCR_RMII_ENABLE	BIT(20)
+ #define FTGMAC100_MACCR_SW_RST		(1 << 31)
+ 
+ /*
 
 -- 
 2.34.1
