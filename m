@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745584;
-	b=BDqKRE6jzjIhFuesV4HeMUfQ13kN+Vt997K2yJMTCfqmBVSj7R4yBjyzChoZnEjXqaz+
-	 Focm+rb/hcI9qjDb1N+J7D3LV8SxhzbfJ3cQXpyQgWd1ZkG85h+pq6hTlxjkXtrmlJuv5
-	 s9MKK5b/4IRGUz9DrO1/dMh4VoJYoar/ccA0wMLRlodR4xVh2pbtp0noALKfavsAMHgge
-	 bwEWDpNk/BieCRAKlE3lA8etwvPa/qse0LCmFpEIERPKwCYpLH/Jbvl11JYE3dbTfE2wG
-	 gjqp5kMt7Dg+kPfDXyuTHOwJvm0KdNPNUl3IpOJDAlWOj/67O5Uzj67RStHw83z1hJw==
+	t=1796745619;
+	b=MmWfN/vAJkJrqOGI54OBgBvWbLG6VnyXnMrdIh4wx6yAFcK1WljMGhzr7vl3/ysMwfhu
+	 WT2B/a6gLpmLx23wwe2czsgRWCy8/PY7FFeNFW+8Qez/k4LN52sPfCmk6BBeLbGjkg8Xc
+	 IoT8NpsYfuNpNhR4pigwVc29gBWLbFMuHXB1my342pz0U2IARBNp66L/chlfWLCm4L80d
+	 EiAPhOiZVJ4zJhuXaHMJA4pxanpUoCDCJrouHa2fESXQAs4gTghFC/2VgO8tXfAmh/bUL
+	 2grPBX/87NoJbdZ+AlklPLzVCo9CEzCA70lEt1UDwzGisSav5RZLrlolrn2EyXmU3yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745584;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PbBc8MHZ29xacNhZ4WlLaBjYj6Xf+LlPVIbGoPM2sbk=;
-	b=mTzz8FfvVQsanVTcjtVsrOY1qYC1EHyyWBKWWIsHtcllPS139CyeMycVkifdecofaSHR
-	 embEFjaaoMeX3AGw3XzfKRtwe2cNDtDlCFwBYHwZ2jeopJ4G8BPyOiQQFe/nG7J2BHc1p
-	 TDHsf418qCoYT1jYsvLHs+mAP0Uo45bI6AlUbZ92+o18BpoYDmu/k1GSfcW2088QXWjza
-	 DpP0dQ+ajiBheJh4hoU/oqqD/VTQJb/MunGJwx38xxFDLD/7RruQEa5Baf8gpfW96kWMp
-	 X1xXZooArf9crgCL0DT0awP3jAGuOM3ZbHiqcFWGJB3udEKChA3ZCR0pNLw8KF4KFYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745619;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TRKS4AZuZqDGLZ96LAqYo8cQVV4X3UMbCSypdrUdUdg=;
+	b=Se9fxzMOQrE6VwXbAcAXsGyuf03J5Eym+MvK9H1ulwX95I0frneQt9XtvAcw+ySGm8o+
+	 JCyrCP8XcSgw0v4L5mvxmGyE9+2r696s0QR0ZOg0gDGpC7JWObAoRtXZmFhUr55C8wN0O
+	 LySDpGPRXbqDh/ZNDtwerChloNUYpaPTkPLKVfxRvettW4qily356MwL6Qh3RYiFn/s2n
+	 iTNfFG/Da+hylGVIWIMzBGXD5X3M7/2wjB1wc/Radayl3ZdQH5021BS9JBCQWwknl5pBn
+	 BvbrjwazXFfOG/TmYaE5ObyMoi/b/5+Uk31HENV/EZS4G6Wcx6Z8EzFlDWS/BdbhLWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VksQGdBm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQXbH39l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8637C606A334;
-	Tue,  8 Dec 2026 15:59:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C7D606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VksQGdBm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED031F0092B;
-	Tue,  8 Dec 2026 15:59:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQXbH39l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56C9E1F0092B;
+	Tue,  8 Dec 2026 16:00:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745584;
-	bh=PbBc8MHZ29xacNhZ4WlLaBjYj6Xf+LlPVIbGoPM2sbk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VksQGdBmramOu6zMD72yitUOKhBsvORkLRmeqKmHwVX2lVCW+LJidkQmf4LQE/7p5
-	 WbXpIxdtyJOsYCIv7Edry05NN1rqPF5yyFhPF0QA8rBDCH/3AAUDDCrvv1stcMZhv1
-	 HcSbuhiAMvrYhwN1JNi3zDZhJHn0dwaV/lN5IPUHudVXWWvE8S14G64cJU0lFig2tv
-	 X/BNS8Boi8MTdLE4oGSuRei/byuyvoGdmgXvs1AQ5VmV99I70A7XcRqKDmYR50Hvxr
-	 eVlbVxMl5jMEJI95hwUSYDd25VfJsU0ImevUDWkuI1H4qyZUKXpgagl4ljAALkYBoX
-	 eLzwaAAQtvacg==
-Date: Tue, 08 Dec 2026 05:59:43 -1000
-Message-ID: <f9bf86a3423adcc0fba70ccf6a645b50@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 04/12] cgroup/freezer: check own tasks and descendants for the frozen state
-In-Reply-To: <20261204184041.1489976-5-shakeel.butt@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-5-shakeel.butt@linux.dev>
+	s=k20260515; t=1796745618;
+	bh=TRKS4AZuZqDGLZ96LAqYo8cQVV4X3UMbCSypdrUdUdg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JQXbH39l/KKjEIz/f7EJXsd1U3cgAG0JqoUmeLxFCt8h+pNHDfm1uARVzb2eVudUN
+	 gqdI+lG/Ra+QTRHKlTaRqD6GE/z/EtD9rjb7CtM7YyF2voO6fqOmXKhXWU7zPp7bdi
+	 vhuDNTzNNTXEU78SEJuXb3Ivsw/kEOotvAfs1tlv8BiLDux/tNwM+vRL2SVOGdG6Cg
+	 Rm3HESHp9t4wCu3bw4bVLnGsMAbN6XP4J+dir7YFVFypxz+gr4KM1pnLp9XHdWS62I
+	 lqxx2ljo5sW0zuOT4a4GixHOtwJTGhipaKWDRvbMxLWt5YJJxcfzETZSEa1m6CCpXq
+	 9uNjfqfoEDjNw==
+Date: Tue, 8 Dec 2026 16:00:16 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Junseo Lim <zirajs7@gmail.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/slub: cap the number of sheaves in each barn
+Message-ID: <axggXZKGbHx-nUXi@thinkstation>
+References: <20261208140254.6380-1-zirajs7@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,11 +57,41 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <20261208140254.6380-1-zirajs7@gmail.com>
 
-Applied 4 to cgroup/for-7.4-fixes.
+Hi Junseo,
 
-Thanks.
+On Tue, Dec 08, 2026 at 11:02:54PM +0900, Junseo Lim wrote:
+> During __pcs_replace_empty_main(), the per-CPU sheaf lock is released
+> while an empty sheaf is refilled. Other tasks can enter the same path
+> and obtain or allocate more sheaves before the first task returns. The
+> recovery paths then put those sheaves into the barn without enforcing an
+> overall limit. Although this recovery path is uncommon, a userspace
+> workload can trigger it repeatedly, causing the barn to grow well beyond
+> its intended limits.
 
---
-tejun
+Can this grow without bound?
+
+> Limit each barn to 20 sheaves, counting its full, empty, and partial
+> sheaves.
+
+I don't understand why we need this new rule (total # of sheaves <= 20).
+Why enforcing MAX_FULL/EMPTY_SHEAVES isn't enough?
+
+> When the barn is full, a newly returned full sheaf replaces an
+> empty one if available; otherwise it is flushed and freed.
+
+Same here. Why do we need this 'eviction' mechanism to solve the problem?
+
+IMHO it's enough for barn_put_full/empty_sheaf() to handle this by
+racily reading nr_empty/nr_full to solve the problem (just like what
+rcu_free_sheaf() does now) or am I missing something?
+
+> Fixes: 2d517aa09bbc ("slab: add opt-in caching layer of percpu sheaves")
+> Signed-off-by: Junseo Lim <zirajs7@gmail.com>
+> ---
+
+-- 
+Cheers,
+Harry / Hyeonggon
