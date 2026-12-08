@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735594;
-	b=sHWjSayETuPvnQ3a21l2ZLo0gz2XZan3DAOhsJASLZ/+T+UMqZepO5SXduIGXUpaLN+e
-	 FdzW/D5g74ChPZlFWixnQ2h3SaZyQ1H//SgH9dWRtB0sqcWCr0yaJA47UWWEGb5P3VCif
-	 Ot5uGXGlMp1jud4aqhT9HJt/FmKPFOGE4IxjV9W91KhxQmM73Ri5xTvDcKkbNBHDqAfJM
-	 RCBBUlvb+Q5nhyCchOu7gznMxCu4CbHIRijjn9ruUtfbtAE0SpzSbul/OrLpNbOrAfblM
-	 Sud/dmb4IlcI9Az1J0zz8/ntV6bNHPdFQH622QOTI97XpRlBunNYnLCso32pwKpcnpA==
+	t=1796735606;
+	b=oD5he7rVB6j8Z6H4Vvf4TRh1PUJL9wPNBXeTnupRjgFy7xm+QntEFRg7tszeZBQ4Wmua
+	 iczUhRb7/kwS3HDFWhb7gFbD3Qlzup2ZjXjN3xDeOtcHQi+BaKnXakx5LgXtwYzwgBCgX
+	 klVT3DWnJ4wNjr1qJDU89KggNwOZCD7uLih0OddPKhxmPzAh5iel6jaj1G+lb4FoKOMN+
+	 zGYW51gnHsZhMofXf9iyCG45MYc9Qldk8NGwNFvRe5pNO3rJfR1zhR7f1SeSZYwR8KxIP
+	 ETI23K5hyYgon1LG7itV5jczQi9uOFdrckMr9qjZAjc9goHOBCGD04npSfJeERLWtgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735594;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=XgOJoHTDiAQvIgTLnKZrM3mcQr4E9J8eHFPHmD9pWSQ=;
-	b=aEooTsc5nji661NQ6jrmEfxzzaCSBwcm0rbVqlax4EebwjPE/UREZyLTC3nIDvWeQscX
-	 6KbypeZrapgBCyKXfl7PY3nTLMsoegaBeY1WnFb7MOkQUu5KZM8dxOgDIU5MThDeflrNB
-	 v5n5UIJpBRUdUilFYUpqbsa9Pr2nC2xQoHioCYNa9LbxQu0DiRrV+NtkQ6kI2xF5yCuc9
-	 0+X/s8dz4+vP1jYAPz33cblO9WPgA/MOXuJkEZ67uCknYoi6H/zK4Iy8Ey/zZRTf99B9D
-	 NNpXWbFG/2HWFEYljeV7Pi4wAXvzayyunfquv4Nv2lMyg+i2+lTKajgrnqsRxWJCJ5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735606;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TVtpyI80l+d3WKT5xe/xzFSPw/xBedMQc8B5t+mjmxM=;
+	b=LnvCNjLi2Y3GwuaY9ERiHX64D6RODEadLlV3s5R/i7CguIs7vNRJRRwy8BUDviOyJpH/
+	 nqXO3IlrSyzJVVpH92TLUO7zQlEpcKViJBdjQe6RWwVblYE3koqb/C7WoHRQvo9SCNnwh
+	 jiudu++Q3+BFU4Cb00Mg9z9kHPbGwgCaLsseojO508daGHJtJLLxc36xynD4oiKzMT+80
+	 0P6R1A08qlqEByuZvWY02aTOfmGm4eBjqQPPpen2TI8wRnbG0OD5whsubpgKJXtR2MR0g
+	 kuFE5IMBQCuauTIJXz0t7tGPyVCxaBQNxkQunGxqgRzrN4VH02g/PapMcRailkUFSfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lyENIFQ/";
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkU6+uGF;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE36F606A33B
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE36F606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75538606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:13:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75538606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lyENIFQ/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkU6+uGF
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso482022b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:13:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796735593; x=1828271593;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=XgOJoHTDiAQvIgTLnKZrM3mcQr4E9J8eHFPHmD9pWSQ=;
-  b=lyENIFQ/KjAdb0mjhm03CPb9S8TAMOGjqpEk/pQ+E+9d7EdPOpq6F+fu
-   UQDYZB9kICLO/HP1flFL0dQ2qWhcwrLtACBjEjh+rvq43khWA+qa+7uK2
-   vTH8/JyG+1OKSVh0qmFh60pDiZhbgavK5SCAuijXSD+UiirwY2gR/axRJ
-   symt0GNKGEN+M1t7HNriXDDgMTjw7Pmpj0IT87RoNXz+DMNOgJdqNH4VU
-   rSo6RVZVn984zHCkU27s97c7cyFZiU7UDXJpw0qKndgKIes3ee41H7FAU
-   N+cqc5cU71FZR4u45oBiAfgBjQVabuzTSNkRw7quspHv7SiW4zVj+qWiw
-   w==;
-X-CSE-ConnectionGUID: DphLLw1wSuKjIIcyaU1fEQ==
-X-CSE-MsgGUID: 82+OzShETs+UMYK+GZMOow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5785895"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5785895"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 05:13:12 -0800
-X-CSE-ConnectionGUID: U6IKOLnZRXebKG8XJQ33Aw==
-X-CSE-MsgGUID: GBgJLOWfS8OVPLc+OYk4pA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14922492"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 08 Dec 2026 05:13:07 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xav0B-000000000E1-2Wds;
-	Tue, 08 Dec 2026 13:13:03 +0000
-Date: Tue, 8 Dec 2026 21:12:37 +0800
-From: kernel test robot <lkp@intel.com>
-To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org,
-	Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
- power_off callback return void
-Message-ID: <20261208210308.jj2wRjgL-lkp@intel.com>
-References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+        d=gmail.com; s=20260707; t=1796735606; x=1797340406; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TVtpyI80l+d3WKT5xe/xzFSPw/xBedMQc8B5t+mjmxM=;
+        b=FkU6+uGFB87O+3kqGoFUsnj/2a+O1/GMODK6NPU8Rrkx2Q2wPcRlkiFlZ1Tgf9IPXq
+         LVWah/1/96C0MpI0HqHXep8y0q8GLjAreVwmoyYI5YpsN8uUwyM/6Mtm5KOoNP89wdWJ
+         PLEKfnBx3wVFf6jMe3lv98EV9HxNv23rnIHa9i4GyIJgs7P+WbrZdDarfLY18AFNThVV
+         ZdeTK8z/kcWYaJspMZr5Ry0bbIcRORnpkAGwUBFSER+1/GZn5QIYkKdJkzLZ5rTk78iY
+         2h8qc3p6/+3xJtL7UWbs2jrNl9+uh/wRV86+rAnFCa0LvoKMketO8uDiDpy53SHW6RNf
+         5EbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796735606; x=1797340406;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TVtpyI80l+d3WKT5xe/xzFSPw/xBedMQc8B5t+mjmxM=;
+        b=WeKIH45DTxzBOXPocqk2QKBW1ngBWT6mb5cFRuSfvDYyYoP/edp0aI0+9/WEIQATOI
+         TwrEhJjXBBGw72ButadPYqgKH04ya3aJhL8yV133wO1wUlxE8t6oQkVMiZDzgTYMAj0l
+         I/Pj24sf2SUiD/kkrBMgqr8qqGzjtLlWpDP27p52gTr11I9cZ4d91+9nZjwtocxtUKHh
+         gIs6K7BPgE4dOAWMi+fbYNFF9ceRk+5U9r5u/ALjk5pL4eHgwV7OdAGD6WA9aKwS6Mdx
+         22u6bFFYrRJ3ulhqbo/vz+Nst0lIm5xYjvW0+ZMnE8eKlMyJaOb3zajALXqcIX85t4i5
+         K7tg==
+X-Gm-Message-State: APuU4Z/tzdYva7do3nSBeCk9rqRIfxV5yZsnRNnBrjBAFKddCtjkSObu
+	/f19VK4/fHRl0KUqqY0Ou5T50jDOYIJsHIomKgTA0hrPJco0oo9iN7GQ
+X-Gm-Gg: AZFdTZcuuJBoAlr38hzxmC6f87YzSRfM+CLVBJbAtUMO+zQ5jEKyAGDlMBSA15O7Zc3
+	keu58zcqUrS5KyQetRka5hsFAF0PZeaK6EUuUIxjcLKeqsAh3eiGLztyFdhbh0EFhESrdLadxjt
+	RkTb1aYs9jWewNgHb5mNcGPiiioeqwqaHS3hSnc552DWVD+a+WXtwPBr7Yuv/kAb0WnbH+a73Uj
+	9sONIBXmxasM3DZfkSKxkTC97RQ1x3pT130kxwXd9S4l3yZU6SV7KP3YTFexIpIKglRrNyzJ04T
+	8IAK/pvJ0diEW8L0CsiPmdJQ4PLou7e/GZzugDswQw512jUX5u8UNzPQoLapLYFAcx6KY0PxtGx
+	TuAn7mxYMHq6X3+YPZDvLHKCpvfYM/DHihwZ2NRso9NN/IRzrOimm8hNFdI9Snio1n96b0Qltxk
+	iN8lIFOyT4ZESLJuFJojYfeTEPuPxSmU8IVLoOsCNrSoboIpEnwgB8+XUOtWmhAGV/FyksWp8VF
+	mxgvLbG8Osv1QtS/jsibNhXqomwtD3Rcs4gggRvjy2PXYtLZEBTpu+FCLsuxcHOVxz7nrWt8HAO
+	ipHPM9lcdss7J2urJMuQvFuV9CB81hwr3IqD+SJZ5fnJxhIf9eXq
+X-Received: by 2002:a05:6a00:1acb:b0:8a0:5eff:ad5b with SMTP id d2e1a72fcca58-8e39fa23377mr1836417b3a.33.1796735605745;
+        Tue, 08 Dec 2026 05:13:25 -0800 (PST)
+Received: from localhost.localdomain ([103.178.205.185])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8dfb3cc7b48sm5629946b3a.46.2026.12.08.05.13.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:13:25 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: sreekuttan2156239@gmail.com,
+	tiwai@suse.de
+Cc: linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	perex@perex.cz
+Subject: Re: [PATCH] ALSA: hda: Validate codec address in get_response
+Date: Tue,  8 Dec 2026 13:13:00 +0000
+Message-ID: <20261208131300.3777-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261205093729.3271-1-sreekuttan2156239@gmail.com>
+References: <20261205093729.3271-1-sreekuttan2156239@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,90 +98,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+Content-Transfer-Encoding: 8bit
 
-Hi Nikita,
+Hi Takashi,
 
-kernel test robot noticed the following build errors:
+My other patches were reviewed, but this patch has not been reviewed yet. 
+Could you please check if you received it?
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc6]
-[cannot apply to drm-misc/drm-misc-next drm/drm-next next-20261204]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Here is the lore.kernel.org link for reference: 
+https://lore.kernel.org/all/20261205093729.3271-1-sreekuttan2156239@gmail.com/
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Nikita-Zhandarovich/drm-bridge-analogix_dp-Check-runtime-resume-before-accessing-hardware/20261207-184221
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261207154227.574409-4-n.zhandarovich%40fintech.ru
-patch subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
-config: arc-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208210308.jj2wRjgL-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208210308.jj2wRjgL-lkp@intel.com/reproduce)
+Thanks!
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208210308.jj2wRjgL-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   drivers/gpu/drm/exynos/exynos_dp.c: In function 'exynos_dp_probe':
->> drivers/gpu/drm/exynos/exynos_dp.c:174:33: error: assignment to 'void (*)(struct analogix_dp_plat_data *)' from incompatible pointer type 'int (*)(struct analogix_dp_plat_data *)' [-Wincompatible-pointer-types]
-     174 |         dp->plat_data.power_off = exynos_dp_poweroff;
-         |                                 ^
-   drivers/gpu/drm/exynos/exynos_dp.c:65:12: note: 'exynos_dp_poweroff' declared here
-      65 | static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
-         |            ^~~~~~~~~~~~~~~~~~
-
-
-vim +174 drivers/gpu/drm/exynos/exynos_dp.c
-
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  145  
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  146  static int exynos_dp_probe(struct platform_device *pdev)
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  147  {
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  148  	struct device *dev = &pdev->dev;
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  149  	struct exynos_dp_device *dp;
-df5225bc9a87f15 drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-29  150  
-4dd10fbbeb9c337 drivers/gpu/drm/exynos/exynos_dp.c      Kees Cook                2026-10-28  151  	dp = devm_kzalloc_obj(&pdev->dev, struct exynos_dp_device);
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  152  	if (!dp)
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  153  		return -ENOMEM;
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  154  
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  155  	dp->dev = dev;
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  156  	/*
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  157  	 * We just use the drvdata until driver run into component
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  158  	 * add function, and then we would set drvdata to null, so
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  159  	 * that analogix dp driver would take charge of the drvdata.
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  160  	 */
-1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  161  	platform_set_drvdata(pdev, dp);
-1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  162  
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  163  	if (of_get_display_timings(dev->of_node)) {
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  164  		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  165  									dp->dev->of_node,
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  166  									DRM_MODE_CONNECTOR_eDP);
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  167  		if (IS_ERR(dp->plat_data.next_bridge))
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  168  			return PTR_ERR(dp->plat_data.next_bridge);
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  169  	}
-ebc9446135671b8 drivers/gpu/drm/exynos/exynos_dp.c      Rob Herring              2017-03-29  170  
-37e110625eeeaba drivers/gpu/drm/exynos/exynos_dp_core.c Javier Martinez Canillas 2016-01-29  171  	/* The remote port can be either a panel or a bridge */
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  172  	dp->plat_data.dev_type = EXYNOS_DP;
-6d4618ad04e1a14 drivers/gpu/drm/exynos/exynos_dp.c      Lucas Stach              2024-06-19  173  	dp->plat_data.power_on = exynos_dp_poweron;
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10 @174  	dp->plat_data.power_off = exynos_dp_poweroff;
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  175  	dp->plat_data.ops = &exynos_dp_ops;
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  176  
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  177  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
-90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  178  	if (IS_ERR(dp->adp))
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  179  		return PTR_ERR(dp->adp);
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  180  
-90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  181  	if (dp->plat_data.next_bridge)
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  182  		return component_add(&pdev->dev, &exynos_dp_ops);
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  183  	else
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  184  		return analogix_dp_finish_probe(dp->adp);
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  185  }
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  186  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sreeraj
