@@ -1,98 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711543;
-	b=q4LPlZw83oZYQN4eCJBmiiHz7JGxUKoBvTC/GFF/yQyWZow8Hi/9+DzC3xgANnD6kXZ5
-	 fr1TxjR57+KTc9giDw/QRwCA4vcECnyn3EypZ+BIYK7p8MAjm/rSfiNEgVMerHXP82N52
-	 ddYcxi9/+ImFGwc3ZdjBavpoNYJw0fKxQSQ6gNA2oB8PM8iXp12/Ib01Y8DEMswPWzmCQ
-	 FWptRCwz6IWKc+MtFu9nLefz9yJZI8Utes/bA/VgUua66s2nMxZ7YeIJ3+JeDtYVx0FUA
-	 +AdE+HHpsIgXGlYXyQb+SCjGedLkQ+DTmVBozGSMEYkq2y6DpRkSNlzc5rLScPjz1KQ==
+	t=1796711661;
+	b=QkigN3xUY8wjCoDXKdG9o8HbpTtPQYchkA6LNpcDft9rK3aEL1Kbgnj4anqaeh00E3Cc
+	 4ubhMT4Lc5XhIrUinM6EdjQwAoKDudiZ9r6cp5HtIbu9jyMImqrnc2UQSIa57xrTMb3Gt
+	 WFkG57OLCp/wWbhGz1hfGHSlupybQL/es6Rrk3gNUH8U7yXmSB9sxrUOuJoXJececgxHo
+	 SvJA4vJaUJM8soqyzwyBz8TF14r+NoQYdp55Dv+SD9PcV0Lu4zL2trJQgqAA1g7RzRqvH
+	 Hx+BVhy90hai0gbe416DiwSx1PxnsmHqoPZwS8TCi+EMz58GxP7VUbm2pZnjRELWhUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711543;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kmh92suz5vEjPc8TbvTHc08sWmlPn6CnbmLT5habT/E=;
-	b=JXfz+jxv1V+e2yQee3gpUY5qkRjGFYLJ+trasWQBsgsF4Sk5PK65Xz1cqMyiukTgH8VW
-	 lMykJAuObQ3B8rXP0AqsnFfZUM/C2OEbEaoFRHlit98pSuTJE7odygWYhvQekBXWDz0UW
-	 fGz29IhsGaPKgNVEblkRu5hY7iDbwMygDBcD4B84WJhsOZ2nGspDsLH6TpDg92kE4yRMg
-	 jIx42LkMq7+ANOQPjW4CoQFxtm9uNy1fwQmIYrFtIvSjH1gL5e5SqFb2yfM/PV1KrGH0M
-	 yYTdF/bsEpCqwx6/AB5ay8GU12hVAVfEh0IT3vpqyH7Vtph8xYWR6BHE2otrpKNBhGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711661;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=v5riitbomrNesP2/6wuaZDsGShryCfN0vCOsa23Iahg=;
+	b=ilKKKNYRZr+orbq9pyhP0dgyhdqU2YaLap3hMjV4+/a7OpPOz6Av8ebk/TAjlaexyG8P
+	 iN66cy9XtZT5ODjOizGZluBnPQixdra1rw4vr0OoMd3npCgW1UqPgHoYnY0+kEfa1aG6S
+	 lxYc01L9jVT+iEGFm4F24Ufs3sVrHdyShdByH7LpSs4e223wyHvw75J6wukRcu9bRW3+P
+	 2qBNTjqbN7wOEkSUZD2KyoHFU0x1ERCMgpAn8BmBab5B8o02AMDd5pPMRhWDK9uDPhECy
+	 O3tHI475Ub5ukf3+7LONQROtzgBuD8bjYnd+dKEdpAdBXEQZYNNdBdVmWa9vFJTkSiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05ikQ81L;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CG0++QMl;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5EC606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:32:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5EC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77684606A31D;
+	Tue,  8 Dec 2026 06:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77684606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05ikQ81L
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so1997309a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:32:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CG0++QMl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711542; x=1797316342; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kmh92suz5vEjPc8TbvTHc08sWmlPn6CnbmLT5habT/E=;
-        b=05ikQ81LJg/Hoapvw2ox9g+Z2ZM/1irPAZvDUhbmVxWzmHNA25rx86f54+KdXfD+0s
-         5kRwPXh6AwlqD+HAGDufc4e4kJKJapunBg62IB+cW3jSpIA/TBbltvWDzA+XqiQ0hKid
-         OaQ2R/NFiDmIqBkBXBOmgH4XVKpHElY1O7Ag8AGxOJEs0vJug3+CvbGJpeaNW+2gFLfd
-         ZAW8nbw4kOveSOd0G+Vh85r+lOPeuFB5MoRP5LhML29G/dBecXxhNw0sgUDvH6tZnXcN
-         hQoDQRklgzMWrmd9zdNlfmyfhbTbmAzu6RfNRvSsYTNQqjAf3zpXoLY/U4PBaJn3UucI
-         9BmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711542; x=1797316342;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kmh92suz5vEjPc8TbvTHc08sWmlPn6CnbmLT5habT/E=;
-        b=dz3NsayHL4SJRNuGTWWK73Lx1LDS9M6XItyLk0DzDM4D0UsF9ot/r9PCpCbtHcJVlI
-         r5UszZr4YTszy1xGeABYv5lv2otQ56m5Wa/AxnjE9CWwty6MEk5xAjpKhvBi0YD317Yb
-         UeOdbe77Dwh0FvswxLP2AZpfwmIR9TeB5xGEqDFZPQ57GAtZamEpdBdDLEIGLPQm5o5y
-         zj40k/eJJv7NT2IPYjxma+0yducNA+CFSbH9ZEA2rxXVlyyhxnBAg4kVsLfU9LUT0rrh
-         QwRaEki8vUep/o459N4zmqGhzvz2At8w+cGPy6CxWh6xSYqJGPzomzgBlSwUQLOML+SB
-         Ny/w==
-X-Forwarded-Encrypted: i=1; AL+hErFaOH4jmFfu8KdbWuvmwUnpCDFfpHBnW48Gf5/jE24jh0Z822xX+/QyUu58I+S8MucqWJtVR1U4Ptz7de4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjx8wkj+82xHtOma8PSzNQ3aT0e2i94YwsZAgSVYk1+kLC8jKm
-	cFZRoaSqHvOs3m+zDyEGT+wuJA9qoSHNAqusSFng0Z5ybFyMipJEWdsr
-X-Gm-Gg: AZFdTZdvsgFBO11G10grpd+JIWm4CUYbR6IArOdk7aX+owwOEgVli9TlYpAgABocGf3
-	GiCGdI5uGPS4KUohu5L4LfhPcPzueeZ96128KMWSV6AY3mnmPkYvmsZp3G/iNh10tipEA7FRO/2
-	lEHxgeXDIfESQbNIceXRp8/CA9GZdvSmIcVj3B8J3YO4ewrLKeoMQREczJfZKMlz9IYWxaZkXnz
-	aeh1HgerdX6b1c3qONROP3Oxpq4TDzrI5B0076pfqYJGLWkbUxblyNbHi1V9uBaxex2EevbKlrC
-	425O1pzGzWsJeZmj0BadjxdCX1CqWwT7mm512G/yTmIfRwHHilZgKtPIRiLVRDGMiqZnY6fDS5p
-	Qwk7iytUpCaqBVBRRz2amk32eg4Nbzzf5v3+NZ2D9E0RITJgUDwPvgCYPBzYC20k2M8FEAJIa85
-	MmQJ/Lr5mz7x8TMLX9qk04VezuTBhotcn8P317sGgknT2ucnOjn4fBUZ4Mw49kIm5UZn5tL6ll4
-	lemE+70oO3GNLaGKRa/g8r2SwW+hRS7iOcJN8ChzCOikdA7a6WBtWH6I6+4p680j42saNweniQr
-	PmbA97uhvwty6eNcz1w3FaTEoRalFHJvpO6FiqI6wtaLkTmnzlxIN6xIidVFgpthNQkZnUyinAR
-	My3w7JKp/869Asg==
-X-Received: by 2002:a17:90b:3807:b0:3b3:cab4:5060 with SMTP id 98e67ed59e1d1-3b5e0657961mr12592951a91.17.1796711542034;
-        Mon, 07 Dec 2026 22:32:22 -0800 (PST)
-Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bcfca7dsm2585574a91.1.2026.12.07.22.32.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 22:32:21 -0800 (PST)
-From: Zhao Li <enderaoelyther@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Mat Martineau <martineau@kernel.org>,
-	Gustavo Padovan <gustavo@padovan.org>,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhao Li <enderaoelyther@gmail.com>
-Subject: [PATCH 3/3] Bluetooth: L2CAP: keep ERTM state when resending a frame fails
-Date: Tue,  8 Dec 2026 14:31:41 +0800
-Message-ID: <20261208063141.40033-4-enderaoelyther@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208063141.40033-1-enderaoelyther@gmail.com>
-References: <20261208063141.40033-1-enderaoelyther@gmail.com>
+	d=codeconstruct.com.au; s=2022a; t=1796711658;
+	bh=v5riitbomrNesP2/6wuaZDsGShryCfN0vCOsa23Iahg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CG0++QMlBxAH6j8P3/KiHgJXw7Xc+43mpDIZfBFumZDna1TXX4THhfEpV6ZXbj1CD
+	 je90UWDH2qRvEEzv9k6aVCRKJUkFVQizVo8sVC+eul5mJjFeW/ys4Sm/SJJAhboDAS
+	 0vmOZAMnAq85SwstPJvImqIGvnwnLg/5o6T4U7Qzmz1g9J943mTu1819nwEdOmFj+z
+	 YftvIjGQ8hnAb0eIQ1te/ChJMOIWgfn10LisDM7sbJMBcJHAUgDnKgT04cLh0GCzPQ
+	 VemYBPUSFCDvHyFV7xge4g2K39cO4+SsDdYhDyI7ZSK+/0mNpA8uYPSyZDiDgyEWXQ
+	 Za91Pv7HJj+EA==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 7E2F0601B3;
+	Tue,  8 Dec 2026 14:34:17 +0800 (AWST)
+Message-ID: <4bfc55e55aaa4bfc231cd544e85f49ed2f11a58d.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v10 13/16] ARM: dts: aspeed: anacapa: Remove LTC4287
+ power monitors
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Colin Huang <u8813345@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski
+	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
+	 <joel@jms.id.au>, Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+	 <billy_tsai@aspeedtech.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	colin.huang2@amd.com, Carl Lee <carl.lee@amd.com>
+Date: Tue, 08 Dec 2026 17:04:16 +1030
+In-Reply-To: <20261029-anacapa-devlop-phase-devicetree-v10-13-26ee3cf9d9d0@gmail.com>
+References: 
+	<20261029-anacapa-devlop-phase-devicetree-v10-0-26ee3cf9d9d0@gmail.com>
+	 <20261029-anacapa-devlop-phase-devicetree-v10-13-26ee3cf9d9d0@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,75 +75,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-l2cap_ertm_resend() counts the retry in the queued skb and clears
-CONN_SEND_FBIT before it copies or clones the skb for retransmission.
-If that allocation fails, the function clears the retransmission list
-and returns, but the retry stays counted, so the frame has spent one of
-its max_tx attempts without being sent; CONN_SEND_FBIT is already
-cleared, so the final bit that answers the peer's poll is lost, and the
-peer has to poll again when its monitor timer expires.
+On Thu, 2026-10-29 at 21:38 +0800, Colin Huang wrote:
+> From: Carl Lee <carl.lee@amd.com>
+>=20
+> The LTC4287 power-monitor nodes in the Anacapa DTS overlap I2C
+> addresses used by other devices on the same buses.
 
-Count the retry in the local control copy, which the function already
-uses, and update the skb's control block and CONN_SEND_FBIT only once
-the copy or clone exists.
+This needs elaboration. Why were they added to the devicetree then? Is
+this another problem of variation between hardware revisions?=20
 
-Fixes: e1fbd4c19a5c ("Bluetooth: Add implementation for retransmitting all unacked frames")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
----
-Tested in QEMU/vhci with a test hook for allocation failure, with
-patch 1 applied but not patch 2. The resend path preserved the final
-bit and retry count.
-No new W=1, sparse or Smatch diagnostics.
+Andrew
 
-AI assistance was used.
-
- net/bluetooth/l2cap_core.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 9677c6f76ecc..319ee3d382b3 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -2252,11 +2252,11 @@ static void l2cap_ertm_resend(struct l2cap_chan *chan)
- 			continue;
- 		}
- 
--		bt_cb(skb)->l2cap.retries++;
- 		control = bt_cb(skb)->l2cap;
-+		control.retries++;
- 
- 		if (chan->max_tx != 0 &&
--		    bt_cb(skb)->l2cap.retries > chan->max_tx) {
-+		    control.retries > chan->max_tx) {
- 			BT_DBG("Retry limit exceeded (%d)", chan->max_tx);
- 			l2cap_send_disconn_req(chan, ECONNRESET);
- 			l2cap_seq_list_clear(&chan->retrans_list);
-@@ -2264,10 +2264,7 @@ static void l2cap_ertm_resend(struct l2cap_chan *chan)
- 		}
- 
- 		control.reqseq = chan->buffer_seq;
--		if (test_and_clear_bit(CONN_SEND_FBIT, &chan->conn_state))
--			control.final = 1;
--		else
--			control.final = 0;
-+		control.final = test_bit(CONN_SEND_FBIT, &chan->conn_state);
- 
- 		if (skb_cloned(skb)) {
- 			/* Cloned sk_buffs are read-only, so we need a
-@@ -2283,6 +2280,10 @@ static void l2cap_ertm_resend(struct l2cap_chan *chan)
- 			break;
- 		}
- 
-+		bt_cb(skb)->l2cap.retries = control.retries;
-+		if (control.final)
-+			clear_bit(CONN_SEND_FBIT, &chan->conn_state);
-+
- 		/* Update skb contents */
- 		if (test_bit(FLAG_EXT_CTRL, &chan->flags)) {
- 			put_unaligned_le32(__pack_extended_control(&control),
--- 
-2.56.1
-
+>=20
+> Keeping these nodes may cause incorrect probing/binding attempts.
+> Remove them to avoid address conflicts.
+>=20
+> Signed-off-by: Carl Lee <carl.lee@amd.com>
+> ---
+> =C2=A0.../aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi=C2=A0=C2=A0 | 42 -=
+-----------
+> ----------
+> =C2=A01 file changed, 42 deletions(-)
+>=20
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
+> evt2.dtsi b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
+> evt2.dtsi
+> index f546a7b5786a..5c0d874fa24a 100644
+> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
+> @@ -83,30 +83,6 @@ gpio@24 {
+> =C2=A0					"RPDB_FAN7_PRSNT_N_R",
+> "RPDB_FAN8_PRSNT_N_R",
+> =C2=A0					"", "";
+> =C2=A0			};
+> -
+> -			power-monitor@42 {
+> -				compatible =3D "lltc,ltc4287";
+> -				reg =3D <0x42>;
+> -				shunt-resistor-micro-ohms =3D <150>;
+> -			};
+> -
+> -			power-monitor@43 {
+> -				compatible =3D "lltc,ltc4287";
+> -				reg =3D <0x43>;
+> -				shunt-resistor-micro-ohms =3D <150>;
+> -			};
+> -
+> -			power-monitor@44 {
+> -				compatible =3D "lltc,ltc4287";
+> -				reg =3D <0x44>;
+> -				shunt-resistor-micro-ohms =3D <250>;
+> -			};
+> -
+> -			power-monitor@45 {
+> -				compatible =3D "lltc,ltc4287";
+> -				reg =3D <0x45>;
+> -				shunt-resistor-micro-ohms =3D <250>;
+> -			};
+> =C2=A0		};
+> =C2=A0
+> =C2=A0		i2c@1 {
+> @@ -177,24 +153,6 @@ gpio@24 {
+> =C2=A0					"","",
+> =C2=A0					"","";
+> =C2=A0			};
+> -
+> -			power-monitor@40 {
+> -				compatible =3D "lltc,ltc4287";
+> -				reg =3D <0x40>;
+> -				shunt-resistor-micro-ohms =3D <150>;
+> -			};
+> -
+> -			power-monitor@41 {
+> -				compatible =3D "lltc,ltc4287";
+> -				reg =3D <0x41>;
+> -				shunt-resistor-micro-ohms =3D <150>;
+> -			};
+> -
+> -			power-monitor@45 {
+> -				compatible =3D "lltc,ltc4287";
+> -				reg =3D <0x45>;
+> -				shunt-resistor-micro-ohms =3D <250>;
+> -			};
+> =C2=A0		};
+> =C2=A0	};
+> =C2=A0};
