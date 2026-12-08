@@ -1,111 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698475;
-	b=CtJ9ZyJVVRYZOlJZwZPIvorYxYn2Y3sd29NAEfL03xd2G2v5hHWeFLXGJWZ/EnGlbGJG
-	 pSrVsM08l3dpsCS9Agy4uLjaAAd16FJNZb4jb56WVsB9C8j9TSonsHIqvF62LsKtpaelN
-	 qAirE6y4TPNzCDE+YPI+Tgp6C4A3uaQIliGlqax8ifDkYGxK/A6JB2Y5Rrs7/0Ksl0neb
-	 /CNKnlnUTDq3boRQUNTjzrSxSOvEj0xhTiTcqP0xT3qF7zsOLLyvou0oaJbR68KdP/Txo
-	 DoSX3SxvNyauyopqHG7hErLqbu7CMYjGYq6LIy/dsNFcg5eXujiI6Q6WgjbRFvfk1VA==
+	t=1796698586;
+	b=iHn6rrS7LdhfcblMk58amsVELWV9WGiG3WH3nef+2Cm1fkg5q80JxTVWQMlDihY/diUj
+	 QKODixQIWh/xgNccwj1jf4g5ADbhltU6fpf+YrYvaSucgl13RakSiy2aNBoEp29CtjntF
+	 QHFmIJDZB3sbFV1DTE31p19Z/OjFChmsnns7uxIFuWc9qlRfU4Sj4TssJfZtkEpC1JROV
+	 XlcNI4KPpkMUrbMoM8XrdDrTWivMgwg17aLidQsM+YyIzXtSaiGl1sso2SKB9xVB/cA26
+	 IDkeP4tzO48bD3KgT46SonJgGVy+TJ/CNipfgMTNOSfYql5p7UABOhw2vk6UNaQCt3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698475;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=P12en6PHvZzMz0rGBGt0/q5nmh4t9jkT5QgVM2nIpVU=;
-	b=dm7WP58dhU/7I5oeLEErIFiztcUr/CWgUpPqpDd8tOGGMpm3SZZy5HKM7nCCtmDa1iv0
-	 5eSL7pZA80uGtBiUoGnTX4eyy/EGxKvjDD76jWstGMTYi9mKhJbSNBLTC3qPH8bdBzQH6
-	 rg+Wb1gYcTiqPIFVw6g7rldYv10aPcWRbUWwXZIFeC/xyvd4FJCvG+ZSXAJYNz+HcnJBh
-	 xmoHclMtkRbz6MfoJGLEwQ4ky5HkoL5bM39KL5oyxyQQbWRD3pMCqDkm+VItvX0K+I9EJ
-	 mzamRRjJNrqgC01eWlqEJWrG4dYKa4nHzrz8s2tO8Mts4eT2pzyYRvxcJ5OxrhcX7DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=2HFtcno5gd2dKGSZr4fJiTQrJo5fnDDEy32qy9ddYdo=;
+	b=N/B4WX9FaKOsrEdMK5rH4RwN5Sf45v/Nd7aCtAwNOkDmqN8J9v+Vv5rPbyZ5GLORP1QP
+	 EPT3O3ER8iIGVcx6Ankfcjxbqh4Y1TJ39egg7Rs6gi+CYnBTE7U9I5E93FQI16s5GhTm4
+	 gfo5Sw7bWBPwso3kZ9Pqo0SROa2qP2K3RqykbLyIDL0QxoUV9y9qKe29fNyyOCyAYsnME
+	 W7yuuBiNw0rmZsEubW7b5mJbU3NgoB/EZe5h1hXRjUKF6dgwM3nEkefbxe9wenyrosozW
+	 N8iz1g7mN31jY40HThmXah/uuYeUve8ix6PsX67OPKhSMhGzqoLLpOdtN7xAEOSYEtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=novasilicon.dev;
-	spf=pass smtp.mailfrom=novasilicon.dev;
-	dkim=pass header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=ipSYs1WN;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LF2iOJkz;
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VYtwwTIw;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C4B606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C4B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=novasilicon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=novasilicon.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D932606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:56:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D932606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=ipSYs1WN;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LF2iOJkz
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id C9CF81D00296
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:54:34 -0500 (EST)
-Received: from phl-imap-09 ([10.202.2.99])
-  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 21:54:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=novasilicon.dev;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796698472; x=1796784872; bh=P12en6PHvZzMz0rGBGt0/q5nmh4t9jkT
-	5QgVM2nIpVU=; b=ipSYs1WN4VMQAVsMVrjmip9scoANheiex3RArZ52WexO2yfT
-	yIzHjuuHPMOuNQALVsOYxhvNgf/DKrD3OapzTxDzjc8dDiNRzFvyG+4DdNFGJqm4
-	F3Biiz+Z4AyM9pBzK5T6UXiB5oXD5JH4CcNIeIPorkv8KJWOJqJtc/DIXUS2HeOb
-	uLQsStkjljyGIYpc2JvEPr9qHItBAdyitiO0w8ZgxQ87w2cbWvEvuXuOrTos2R8n
-	/Cw1YIPXZu1aPvIFKgHs5JXU7vu4OxOvGmlZJjyDU2HBjPQdjbhjI3sKLS3y5dZv
-	df9qy19Cj68a+WU7OC1t/pg/CL6h5nNtjB6RfQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796698472; x=
-	1796784872; bh=P12en6PHvZzMz0rGBGt0/q5nmh4t9jkT5QgVM2nIpVU=; b=L
-	F2iOJkzWMeombZfA9Kz3SBY420rhJZKAz0LgbbIIKd7vqEF+o9OkDcL9TZZHieq6
-	N+M74Ev4zMW1YP/KtYgOF9k7sw99LlEfZ9AMCUg+mxSg/xbdPGRiDLv8GIrhzQ64
-	c0qBG177FXXMZcCem7TG5KUmKtBooRlguKeXf3mETF0N8mzqbs014K2J7qh2BK5k
-	jgQHCN1FZdgNTJGZTydToJ1o2gupxYKcY9vgoehfobz579YJofG+gqcQq/VCwzQe
-	tOohgre6QHRKgFTNJQ6YdZM3KrlFMDcsRzj5UdjxP6E51gfzRRMdjcirRVDTHnX5
-	4c0Q09jm8v67Pdi9Vv3Zw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=novasilicon.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796698472; d=novasilicon.dev;
-	mf=PGpvaG5hdGhhbmNAbm92YXNpbGljb24uZGV2Pg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:oTO5QuyvtkJL6z1Z5Bluue2UR0B7UGgk5419jWDe8SasxvN
-	INyXK+/N+7ulW93yRAf0fqi9BP9OvAIro9+KlJ8Wx++3Tb6FN9d7bN8tIBscXhi4
-	h3r/j00EPKcM65HCdUT0mqKGf7QAWp+oboJAjC6Yza2+mNZxZ5y5HdVA9o6Xaarg
-	f7q5rl3J52P/stqbCz0YJ7yeU1QsEefMqa3ngD0r0hEnXop8Zzdl6JpJRPfCPn7v
-	yicrSUd3IwEIXvlZrD3z2d6rPJPmpQ9hMZ8xz2Ug2rc/XvPTzRYcZ3dA2FLJxfaF
-	vSahYzql+1sAd4eete80M0VPEtRTWHu9oJQzPiA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ucWBkrIEbpGE9X172OCjN6/BV1oM+pgj5JAt40M3e8g=:CDafEs5rHDGV5auftYo4EgBdMBA3z/qahAEOC5yeQyA=;
-X-ME-Sender: <xms:ZnEXa6AtEAycWd9rQtoul_JY_oVm3wTxiRnqZV8XfWvhYQTc_koONg>
-    <xme:ZnEXa_UA8FYYDP2tsbACfv-QmcdCD9glX6BmmsE7Lu3AZ2vYfI4TN9EpicbZ9XmhM
-    6_IVyPNZkFtBEJ8XtZr5UMG4rdZM8AZjJH2mU-reCyMFm2HpD5wscI1>
-X-ME-Proxy-Cause: dmFkZTE5TuW1LZsv02zXCNKcLVv+mQc2LgBirIlKEFcKqqvCX3gaQA+VfHEU8ip9IbTByE
-    kMxOpI7bxVe+/UCpiqDtpN8tz0ymhJBKKWzzAGgJPAOblulbIlhOt/Z/8XFz3L75+gYqDC
-    TZCc1YgT/jkbpEdfWPl3VMu8CPZFVKlOJD1y7fDkiHARVtH30kHv5JNUmtLdYcicJqM7Bf
-    JAsmNxMEgqnPOCJRlftu7AgXWvh2z2fgRj35qqDDtAK0/t63IyGbd3LiWoqG6Q4JcdATV6
-    ZaaBCCyrJOX3aAQMZNoS4gwAvN1pj4Gj7bm5f4mAqFoOcL5vMg9rvyei8WqDL3z0ffHXG4
-    DMD6cI6fWdL0J+SVLghsNSXulAy9y7ocYivDYPNZUOAhij2YIvTRPt+ABUcHGapj90Rkzt
-    fBIHoX5TpShAXkV15Iw8Z5EarS4RZ2JCEmfKYli+zj7EguHmqj4subHZfAASvK85Zp4REX
-    ewfx9oBd2GkQaKjUsIwUk2IOf5gFczaOtj4Z0ySFeWkks1Q5TZi1eLiD/yp6pqSDi59T8h
-    6Txe6TMxLor3nKmUsjxIYoNoJkscjmfCzuKGnrJS6b8hTcLd4KzY+fPcsRBtDNkKPRCG/a
-    wV3lk98WV6E6mNxV1XIjgKJ7vMwnBVvkiR2siECSsTExFDvEFqvWYT22dcxw
-X-ME-Proxy: <xmx:ZnEXa7hAMxYvaoxu3N2M0TcXtHheV-Q4yYkwbPrkqu8HxcSAuZfs0g>
-    <xmx:ZnEXaz4tm5Xyc9GBhkUoP5XIcEf6dLs7XYWqnwgX39Afzph4MBaXBQ>
-    <xmx:ZnEXa2ne858Ie6F8aMav6c0pi-9Mc6ROi6W-shBWZ03qWuheAPNOng>
-    <xmx:ZnEXa8Py5p4ubr1DlhkrgWi63In4UK_tgjIY2H3rRFedp8uaCmpzwQ>
-    <xmx:aHEXa5wSba9_S4OeWfEgYDfOmuhbcqQyahc8LM7jYlrATU-3en2Jp9tp>
-Feedback-ID: i6dae4aba:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id C55803020086; Mon,  7 Dec 2026 21:54:30 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VYtwwTIw
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495c71055bso75770585a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:56:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796698585; x=1797303385; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2HFtcno5gd2dKGSZr4fJiTQrJo5fnDDEy32qy9ddYdo=;
+        b=VYtwwTIw14zLcUSpNotmVA51zz9nEI62XG49nn40bYBzsTnc3v769DPAr7kGW4Fx/k
+         4K2QUjqxX4oIDZKbnhiItxPVjk7U/GCyqO6OrMoCWGpk8RVCDAobaik6TRJ0ciqzsQZu
+         VYhIwZzyF1nJKf+UW7AUl5/Wt10TpnYeZyvViqoDhtUJHJ1wo8pSiRxr6xWNrLVbdRHn
+         8ySW9T/Oo7jpe7NRF99kN/pnXnEdLjpMly1qBBh6GEZLvXQ1TDIzDiBoB2UvyS3Ft7lz
+         nM+ufTCFauw4B2wqEbs2MoLO9PTiol83he3c8guJDL/TWAmTqQthNjpWDY7vhb507DDe
+         WY7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796698585; x=1797303385;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2HFtcno5gd2dKGSZr4fJiTQrJo5fnDDEy32qy9ddYdo=;
+        b=zE5SRkZmXEQKvEJ4TNXDotqTa2cRIKgteXBk8V8Tv6kmhtLLMfY7tnDJbTtcfqQy7R
+         1zuAgrGC5iLsFqEuSLCDgVkTlFCbxPoCdVyjq7g8AX3pIKkZg0nixs0SpvupK9Rt1Ivi
+         9qnpSSpuZNOh98hodQ6NsXfF3E0PGTPUoS1jEz00qc06laGYbhtdjDAJr3tTBLH/mzBm
+         uADRP/BBbYuiXagUL2egHzeL0fYTBDFL4PiuV2p6AgENLnG+Cutvm1Qhn1XQ3jqEJEJZ
+         rH5ePfxFQCHtbpETM6nAR8QdojAfdigvRs8tQv7L20eD/XwP4UrKD+Utm6em3V6EXCy7
+         bqRw==
+X-Forwarded-Encrypted: i=1; AL+hErFyAW9uIUp/ZMntD4v1XyWTLeWx6cVYoFx9cdfTVtU4DY54dC53kxKRb6EqLGy4zT1a5dJpZhL15aNfRro=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mob/hFD7iyKRZrcGmXMuNqOEHP+7Ny6fehr0/ZKaTcsKrDO7d
+	neoh7v0mfRy9FVve/lmeJgzgHY5LSr0Tll3yoGYWWxHGIXdASTQ/otnWFw9P2Dro/a6oNsiC+/+
+	IGdnyZOGpnw==
+X-Received: from qkbec47.prod.google.com ([2002:a05:620a:486f:b0:945:c41b:315e])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4625:b0:94a:e52:b566
+ with SMTP id af79cd13be357-94a8279b7b8mr1991258985a.28.1796698584925; Mon, 07
+ Dec 2026 18:56:24 -0800 (PST)
+Date: Mon, 07 Dec 2026 21:56:24 -0500
+In-Reply-To: <20261201071121.258-1-zhaofeng2@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,143 +77,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AzhAA40iDbGw
-Date: Mon, 07 Dec 2026 21:54:10 -0500
-From: "Johnathan Chan" <johnathanc@novasilicon.dev>
-To: 70sp <70sp@protonmail.com>, "Laurence Oberman" <loberman@redhat.com>,
- tobias.laas@posteo.de
-Cc: "Thorsten Leemhuis" <regressions@leemhuis.info>,
- "Baolu Lu" <baolu.lu@linux.dev>, "Bart Van Assche" <bvanassche@acm.org>,
- "Lu Baolu" <baolu.lu@linux.intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Joerg Roedel" <joro@8bytes.org>, "Damien Le Moal" <dlemoal@kernel.org>,
- "Jens Axboe" <axboe@kernel.dk>, regressions@lists.linux.dev,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- "David Woodhouse" <dwmw2@infradead.org>, "Will Deacon" <will@kernel.org>,
- "Niklas Cassel" <cassel@kernel.org>
-Message-Id: <7ba600ae-656b-4bb8-af69-cf28c022b1e1@slotpi09m36>
-In-Reply-To: 
- <mEStaAe060mxlGEykVSPwUbNwvKyYIPJ1D_SaA8YJFSAP7sWV_o7pt7bKjk_-s_y6gMHdbq8u6dECQjigRASsktL8lvxWep5syPEIkfuXoA=@protonmail.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
- <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
- <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
- <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de>
- <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com>
- <8be5db5c24af59ff7f83a1b9de978953@posteo.de>
- <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
- <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de>
- <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com>
- <mEStaAe060mxlGEykVSPwUbNwvKyYIPJ1D_SaA8YJFSAP7sWV_o7pt7bKjk_-s_y6gMHdbq8u6dECQjigRASsktL8lvxWep5syPEIkfuXoA=@protonmail.com>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block:
- Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <179610001649.3146.6303117369174207988@kernel.org> <20261201071121.258-1-zhaofeng2@cmss.chinamobile.com>
+Message-ID: <willemb.13d3372e8d1b2@google.com>
+Subject: Re: [PATCH v2] net: ethernet: sunplus: spl2sw: fix OF node leak in spl2sw_probe()
+From: Willem de Bruijn <willemb@google.com>
+To: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>, netdev-bot+sashiko@kernel.org
+Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>, Wells Lu <wells.lu@sunplus.com>, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On 07.12.2026 16:01, =C5=A0imon Posp=C3=ADchal wrote:
-> Tobias should post it formally since he made the final touches. If he
-> doesn't want to, I'll be happy to do it.
+zhaofeng2 wrote:
+> From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+> 
+> Hi,
+> 
+> Thanks for the second look.  Both in-scope High issues were already
+> addressed by a follow-up patch sent later the same day:
+> 
+>   "net: ethernet: sunplus: spl2sw: fix further OF node leaks in
+>    probe and remove"
+>   Message-ID: <20261130071505.1232-1-zhaofeng2@cmss.chinamobile.com>
+> 
+> It drops port_np on every exit from the loop body (the two continue
+> paths, the three goto out_unregister_dev paths, and after each
+> successful iteration), drops phy_np on the -EPROBE_DEFER and
+> init_netdev error exits, and drops mac->phy_node both in the
+> out_unregister_dev unwind and in spl2sw_remove().  It applies on top
+> of this v2.
+> 
+> You are also right that the v2 commit message line about the
+> post-loop error paths being "covered" only referred to the
+> eth_ports_np reference; the follow-up patch covers the phy-handle
+> references on those paths as described above.
+> 
+> The remaining pre-existing issue (net_device registered before the
+> driver-private fields, phydev and NAPI instances are set up) is a
+> probe-ordering problem unrelated to the OF leaks; fixing it means
+> deferring register_netdev() until after the NAPI/phy setup, which is
+> beyond this series.  I can look into it separately if the maintainers
+> want it addressed.
 
-Hi all,
+Please fold the follow-up and the v2 spl2sw_probe() patch into a single
+clean new thread (not in-reply-to) targeting [PATCH net-next]
+(currently OPEN), keeping the Fixes tags and CC the maintainers from
+scripts/get_maintainer.pl. 
 
-Thanks everyone for pushing this forward, and Tobias especially for
-the testing and the bisect.
-
-Tobias, I agree: please go ahead and post it, and treat my earlier
-patch as superseded by yours.
-
-=C5=A0imon, thanks for offering. If Tobias would rather not send it, I'm
-also happy to post it as a v2 with his ID list and the corrected
-Fixes: tag, with Tobias as Co-developed-by (Tobias, I'd need your
-Signed-off-by then). Whichever of us Tobias prefers is fine with me.
-
-Tobias, your bisect also shows that my Fixes: tag was wrong. It
-should be c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()"),
-as Bart's patches already have. That commit removed the recomputation
-that limited a domain's superpage level to what all DMAR units
-support. The changelog of my patch also blames 7c204426b818, so that
-paragraph needs the same correction if you reuse it.
-
-Since your version builds on mine, you're welcome to add these above
-your own Signed-off-by:
-
-    Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
-    Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
-
-but I'm happy either way. If you keep my code or changelog text,
-please carry over the Assisted-by: LLM tag from my patch too.
-
-In case they're useful, here are two other reports of the same 0x0c
-fault (HD Audio on an ASRock Z97 board, and a dGPU plus AHCI SSD on a
-Crystal Well MacBook Pro):
-
-    https://bugs.debian.org/1112627 (archived, no fix)
-    https://github.com/omacom/omarchy/issues/12550 (open)
-
-Once it's posted I'll test it on my i5-4690K (Z97, iGPU 8086:0412
-enabled, AHCI) and reply with a Tested-by.
-
-Thanks,
-Johnathan
-
-On 2026-12-07T16:01:07Z, 70sp wrote:
->> Hi Tobias and others
->>=20
->> Thanks for bisecting it, that matches the Fixes: c376a3456d8b tag in
->> Bart's patches. The hang at a98db518dde2 looks like an intermediate
->> state within that series rather than a separate problem.
->>=20
->> To try to summarize where this stands, as I read the thread:
->>=20
->>   - Root cause: on Haswell with the iGPU enabled, the igfx DRHD has
->>     no superpage support but the BIOS leaves CAP.SLLPS set on the
->>     default DRHD. Since c376a3456d8b (v6.13) superpages are no longer
->>     masked across DRHDs, and since 9b8b84879d4a (v6.17) block I/O
->>     produces 2 MiB mappings by default, which exposes it.
->>   - Scope: only with the iGPU enabled (Tobias's test with the iGPU
->>     disabled is clean).
->>   - Workaround: intel_iommu=3Don,sp_off.
->>   - Fix: a quirk disabling superpages in that configuration. There
->>     are three variants on the list (Bart's capability check,
->>     Johnathan's/Tobias's PCI fixup by device ID, =C5=A0imon's), all of
->>     which fix Tobias's system.
->>=20
->> Remaining steps, as I see them:
->>=20
->>   1. Lu: pick the preferred variant.
->>   2. =C5=A0imon or Bart (Lu asked =C5=A0imon to repost formally): pos=
-t it as a
->>      proper [PATCH] with Fixes: c376a3456d8b, Cc: stable, and the
->>      Reported-by/Closes tags for both reports.
->>   3. Tobias: confirm the final version on the Haswell system.
->>=20
->> I'll check the final version is a no-op on my Coffee Lake system
->> when it's posted, and pick it up for our downstream backports once
->> merged. Otherwise I'll step back and leave the rest to the IOMMU
->> folks.
->>=20
->> Regards,
->> Laurence
->
-> Hello,
->
-> Tobias should post it formally since he made the final touches. If he=20
-> doesn't want to, I'll be happy to do it. I would feel like stealing hi=
-s=20
-> and Jonathan's work if I did so otherwise.
->
-> Honestly this issue is so dragged (my regression thread is the oldest=20
-> and it's like 8 months old) that we don't really need any more=20
-> confirmations. If the patch works on Tobias's system (I cannot test on=20
-> mine right now), just send it. It either gets approved or rejected. Th=
-e=20
-> patch is very simple and definitely better than what I generated (whic=
-h=20
-> was approved by Lu).
->
-> Please, Tobias, if it works, go for it.
->
-> Thank you.
->
-> Best Regards,
-> =C5=A0imon Posp=C3=ADchal
+pw-bot: cr
