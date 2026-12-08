@@ -1,62 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690390;
-	b=XPMJ06G7PbKdsE9gMQd8Jpptn1ipOO560rxKsw+DrZRZ473aOhnNDJsiFDUFJkbHfG12
-	 zlIUMaUOgwv2h6guzafGQfBSiLvmSoFE2VGV9s8uxQV1iG82e56PykvqL4ou9Rda9JdKQ
-	 lER8drMx0muzvCj2rVzMURXF0PGbHlGVjoyVD9O+g4dki48PEpKBfroRTCS4+hEvV85p1
-	 hgQkNHm+t8sULLJZ4fEMGBfmSIjwyo8ZPnk1exUuj/M/cMU6X/VCkBhd3rGqA7dbXbnaL
-	 QJY/4lKXhY6dSvkf4oHZyi2zYrnTqYpzFvX1gZAVk3ZZ7I4U6BMXPAyCcwvSPt+PcWw==
+	t=1796690426;
+	b=N5lylrgcgh9xyrkToBkZbcU0r14imiO2mlrr4hv0cO28KNH+od6xVRPtC3QzhfMVgsgY
+	 Zxod0uQ0h8iyVWTJUW6g7nNBO3eefNMQDcDSOCM3KoWbJLxXLebXkid4auxluit7ZbXJA
+	 cUSApCyiDX8IjR2W5wjTgkMMJ/9mHIl+l8ulqKDm2Pg+nYPeGr17tj4G9USmPhCgPOjPv
+	 lfMglaOaiqcAeYvDip6UZfxeZ9bMTfJqsVuvIkwdIIZciG9mH36t29BD6CMK8J9BrMovS
+	 k/pxCjMZynCEkp4acr91lchlzhPh3BnKE6NMhaxZHSGCAYsx8GZzFUQRPlMOlZmGePg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690390;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Ii5WCxB+x0H+k0vGigp9kUQT6vTW6Z9FZZU9jKqeWQs=;
-	b=0BHLhoyevUix8pd5cibulwO2p3oEYV59Nw23l98OjHDUTUzLUwVI2joa2U6c+OSD/SKl
-	 a3VqS0hLfIjQRfijJRa71dsHwntyQN7iA94scRtWHQiCOX4Toqnbu1uzgNoWqErnipJWf
-	 JoQ1Cr7F5yM4kK9koXZJde3UNk0okok3uVQ5efzQTHS3lj3jVYICzhpwFsnu3mne8HNpe
-	 75CTF8M2zVsgimzoDPg3HlUqhVzPW9Ysyvbq+/7Igl7A2h9ic0Ebbr96hKU8UY2SyXkaX
-	 KwLw97/7+dtiBbS8+SFWVNB9hSecTv62Gu7RDicbWYN88n+wrKDumcevygI/+B+jpgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690426;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=iErYeBgwPPaWQ+YGzkXXJpgIil/OOgfL5oau0EnXHi0=;
+	b=I+BAE1XZabPLNBm7iQWi4kiZzU5HlPnIjy1JVYlwqtQcDKirkrRPiiWUo2nVdeXV65uX
+	 7/bHq5+3CgeayQPFlqoRO9r1HuJ5lhSimkekRFXbZU1rXFd2PDaVjPVNyTsasmBQxANuV
+	 0j6pBE3n02p+1wuB4L9z6vZhEScjTfylRm8PpR37CzsqAq5gqSPplLBPhRgSRdcUJNkdY
+	 69MDgDBlQtxl1lQYXFfh8Vt3ZYpRWU6Q6LrZpMfOEtDxhn4IQivMIwVt9Fk/KrxfSU237
+	 f2YC7WnphsyiyUaTPr4T8YLDGsJ4XtkPRMUxKVa1vIQ5n6hLf6FpLTwF6fFortyGKQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=fyCzeR3d;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4397606A32F;
-	Tue,  8 Dec 2026 00:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4397606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=NDHszGqB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WJ5grBW+;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C308B606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C308B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=fyCzeR3d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=Ii5WCxB+x0H+k0vGigp9kUQT6vTW6Z9FZZ
-	U9jKqeWQs=; b=fyCzeR3dZYLiCwEi+O1hIA1ZAqlqekootFvpK7pza+CGfVsHAk
-	eJAw1h1lWS+bbF7iWkzC7hQsI6ZzR3G0tbJX/zul+ZMIMRynvAEv0ZGmAAlhBOV4
-	hggl2Cqdy51UdILeknlPcm8tw88V/QlDGZc+hyzSk/cCUQGkxFaF9tF+o=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.183.134])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgB39DjKURdrAco6AQ--.1643S6;
-	Tue, 08 Dec 2026 08:39:46 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: dmitry.torokhov@gmail.com
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	zeknes0202@163.com,
-	26rote@gmail.com
-Subject: [PATCH v5 4/6] Input: aw86927 - add support for Awinic AW86937
-Date: Tue,  8 Dec 2026 08:39:36 +0800
-Message-ID: <20261208003938.641444-5-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208003938.641444-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261208003938.641444-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=NDHszGqB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WJ5grBW+
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 00ABB1400122
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:40:25 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 19:40:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796690424; x=1796776824; bh=iErYeBgwPP
+	aWQ+YGzkXXJpgIil/OOgfL5oau0EnXHi0=; b=NDHszGqBeUDWwduRYamijFtSoC
+	YdAJNAWMQUz2+hQxW9qqFf3v+jnSQeNzIJxQJ8h4A/gUz3PVxqIOYiJ/bdwnI/Tl
+	r60e7D/dZGjYqkF4RUIMSVaReA4gjFv/WP1HdmuY+OFVdrMG6dOi6PPU171p+cNn
+	SsESYZWL+IPP9+SLQWUR45lkoMydQkSCKfZM0/etk3/Fdbpxc1iU1RnyEahqm00r
+	U/Ba8f5SYHZm+II0NP4dZpDSrMA3zGDznNqeux6LaDjlJgErvw5s4L3WhdGaQTVH
+	DN3HQZGn/N1vx9tVvNab1k2cB7g5xmvVEb0feDspBgG/3wu4rgPU8HknU+8Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796690424; x=1796776824; bh=iErYeBgwPPaWQ+YGzkXXJpgIil/OOgfL5oa
+	u0EnXHi0=; b=WJ5grBW+fcVmUibqTlqc1GyktfMDELN4GB9rcInoeq7FzYKF2XO
+	k99lkZP1q0jSbkLogoJb13dgRTpTvuwk0SzWwZuUDdqBtWje/B0cDTQOKLQqmYyw
+	ZYXylxTPhJDGfzTQWj3TwG2rzWMsFcjEVv6I4WGf28dfqFSwZXfrccoyacg02rvu
+	KTAruhLenE3SQo8MIaNm+JKXKnqAynHvnT/QNtgrLj927bvQIeY6HZYZiuvt12gE
+	j6kOUpz9BYrupCXx8khMVAzbTOzfbxixukK8GNsfz18d0YgKq3jbycRnwtXwkhSi
+	DVKR/XaOj5w2bOJ0tcw1Xe2MN1j3Fd+rQxA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796690424; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:n/LE5VYQpAR6tqpQW2aArAAKRx088x34y5P0DB8G8JQL+HU
+	sGF0tdOopV0aJKsfy2cgQb8Lfeo5C5QBApjOmRmWOk2ViNSOAVZvO9+0awtvDpZ5
+	+uBJc8gOv/KLga3zuuPTk66idQnAzCnR5Xc+yQRzlT0S+i+b1+ucsjP6OAmeBcS1
+	dGycb8TmJyE+rTBif+mXw+Snkr/x0yfseE7aJIBKS1lX+yB0bYLRlqGaFCGs+uCO
+	Ugd4A2c+Qb3sCSYSyqKiYV6Y5J10pu68bl0a2j3hNnegKwRGrDEso4gLgO8cqY/b
+	wvKYxaL1twYe2T3K+t79DMlMz8TtdLGtdo1SozQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:IkV44uoBybUI9acyck2sET7Ahmp5JRoz8APw2I/7F3E=:0DeSyO1Ydkp2CQZvgTxoJTujli94zhoZ6MrCNRxxSDM=;
+X-ME-Sender: <xms:-FEXa-qFPya8EiXqmoQoYZuuzttiNba-9_c3nf2ScglK_PRiojcFBw>
+    <xme:-FEXa9_x5VhD5OuJdv8m9gnt5WaqeRjInS2Qa7PtNfwcGHjyfOJMuAwJzkAmub_Z9
+    gLjVeWU-COxvYfk8dhNJ-zhx_PUMzQWY1RQRHCt75NgnhLwtZM>
+X-ME-Received: <xmr:-FEXa31a-WeQRmmAzBzGWoOGQNsklEjZhr4rwvQfqlYN3l3KB6FYYoJO-hFGvHHSy6uenwp-uO4FW0NvkfpJooT82g>
+X-ME-Proxy-Cause: dmFkZTEcfWUVx77iLvu4eDS5fnDbwdYKuaxAqRmP8kOJw5M51yaiLz/bMdwcQzcpQxwdNp
+    KsI3eRc/Pd12GOBVOapX2sDmgB+nKxBMtYGS7630o8He+FGED9m0FyXMfZsior/8DH+yLk
+    58ZWeY4+h8+T4ef/oRzdu+Ed70y5DzX344pkU1OlQpyPAI9NpHuEHyIkn8Xg306rUIm00n
+    ALlqrrqDxx1la/ZNnI3I9e/Rc1UqX7s9+LuXz4rwUNTk81NPNMXOt9F9lKDAikfNRj1bIr
+    A/V21iMUhTsc573OUzzPkPnt111SCGoUDD8khDMkanhjMOa+jdAHgYFhE9PkJfba8cYhKC
+    OVezz3LLuMYm/UzQIk3D8R7mDA+h45F1zxsxfx4h8khFNmbBaTUC/gxnCn4lImQSarUaga
+    Hcz4DvFgV1DjU7SA64YWSVUffot/rUsUKCZ8DHE39IFmssktky3Qxq+KWJyrLmjHmh4NVz
+    F/yoKqDfgCDZDi/v/2N98TLUvp9RGtRicq1chl/KnRHj3BiJPmkL7dwFGUoq9vQVqo60fM
+    rBxaSxJpGzqAyO2tFa0whAAI8skjdpoTy0ZULE9b3A4VVt6VKwXQeYxsR2goskgdCayLAp
+    J8/+Gxjm4WEZcBAI4mKVGLvT1A5Iiix6GOb3kpEMULo3bdry0P0/teZ+eC1Q
+X-ME-Proxy: <xmx:-FEXawl9b8hZYNh8MSd8Jv1tmuqyOJUgvuKsk7u3i67MLicWygswyw>
+    <xmx:-FEXa03wP9oggDvcjckyxhQAgPj5xv-U6t_gU2X2KF79huEJExy8QA>
+    <xmx:-FEXa_hFh8e41J91LVu0UHxjV0MJChgUUVM0nivHpMTZjcp4QxWtrw>
+    <xmx:-FEXayXe0-IoGFNOoDf-WT34jOkIntKt4YYrgOKJG0YEULJBA1KQlg>
+    <xmx:-FEXa6MMffIzO-W_Y5v-9xzO4r9g-g2dcvK90FkmffJGhFPkhoRQv8Dq>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 19:40:23 -0500 (EST)
+Date: Tue, 8 Dec 2026 09:40:19 +0900
+From: Greg KH <greg@kroah.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>, ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-serial@vger.kernel.org, linux-kbuild@vger.kernel.org,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: build failure after merge of the tty tree
+Message-ID: <2026120839-debunk-ducktail-ce82@gregkh>
+References: <axbnubwZEwq3UnyG@sirena.org.uk>
+ <20261207205946.962696-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,75 +127,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgB39DjKURdrAco6AQ--.1643S6
-X-Coremail-Antispam: 1UD129KBjvJXoW7uF4fCF15Zr1kuw1UGw4xtFb_yoW8XrWfpF
-	yDGr4qyFWYqFWUKws7tr1jvFy3C347WFZrK39I93W2qwnxWw4rKF1vg3yxZr1UKrWUGF4f
-	Aa97GF1UuanrJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2
-	z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2
-	IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4U
-	McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUtVW8Zw
-	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
-	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64
-	vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_
-	Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0x
-	vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j5cTPUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREOB2sV8CO1HgA8sj
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207205946.962696-1-sashal@kernel.org>
 
-The AW86937 reports CHIPID 0x9370 and is register compatible with the
-AW86938 as far as the boost setup is concerned, so it joins that branch of
-the haptic initialisation.  Detection stays by CHIPID, so the existing
-AW86927 compatible keeps working as fallback.
+On Mon, Dec 07, 2026 at 03:59:46PM -0500, Sasha Levin wrote:
+> On Mon, Dec 07, 2026 at 05:07:05PM +0000, Mark Brown wrote:
+> > Caused by commit
+> >
+> >    d3b245616fff4 (serdev: handle devices without an ACPI or device tree node)
+> >
+> > I have used the tree from next-20261204 instead.
+> 
+> This is a semantic conflict with the kbuild tree. Since 3727d0f61858
+> ("devicetable-offsets: Include the needed device-id headers instead of
+> the catch-all") and the matching file2alias change, scripts/mod lists
+> the device-id headers one by one, and the new serdev.h isn't on the
+> list.
+> 
+> Adding it in the merge fixes arm64 allnoconfig here:
+> 
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> 
+> diff --git a/scripts/mod/devicetable-offsets.c b/scripts/mod/devicetable-offsets.c
+> index 1ff2fdac71eb3..8aa00a2cd32ed 100644
+> --- a/scripts/mod/devicetable-offsets.c
+> +++ b/scripts/mod/devicetable-offsets.c
+> @@ -43,6 +43,7 @@
+>  #include <linux/device-id/scmi.h>
+>  #include <linux/device-id/sdio.h>
+>  #include <linux/device-id/sdw.h>
+> +#include <linux/device-id/serdev.h>
+>  #include <linux/device-id/serio.h>
+>  #include <linux/device-id/slim.h>
+>  #include <linux/device-id/spi.h>
+> diff --git a/scripts/mod/file2alias.c b/scripts/mod/file2alias.c
+> index 0f1c93e8cfe80..fbebd441f275a 100644
+> --- a/scripts/mod/file2alias.c
+> +++ b/scripts/mod/file2alias.c
+> @@ -162,6 +162,7 @@ typedef struct {
+>  #include "../../include/linux/device-id/scmi.h"
+>  #include "../../include/linux/device-id/sdio.h"
+>  #include "../../include/linux/device-id/sdw.h"
+> +#include "../../include/linux/device-id/serdev.h"
+>  #include "../../include/linux/device-id/serio.h"
+>  #include "../../include/linux/device-id/slim.h"
+>  #include "../../include/linux/device-id/spi.h"
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
----
- drivers/input/misc/aw86927.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+So I shoudl apply this to the tty tree, right?  Let me go do that,
+thanks!
 
-diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
-index 53e48406d..b2a343ec7 100644
---- a/drivers/input/misc/aw86927.c
-+++ b/drivers/input/misc/aw86927.c
-@@ -146,6 +146,7 @@
- #define AW86927_CHIPIDH_REG			0x57
- #define AW86927_CHIPIDL_REG			0x58
- #define AW86927_CHIPID				0x9270
-+#define AW86937_CHIPID				0x9370
- #define AW86938_CHIPID				0x9380
- 
- #define AW86927_TMCFG_REG			0x5b
-@@ -182,6 +183,7 @@ enum aw86927_work_mode {
- 
- enum aw86927_model {
- 	AW86927,
-+	AW86937,
- 	AW86938,
- };
- 
-@@ -588,6 +590,7 @@ static int aw86927_haptic_init(struct aw86927_data *haptics)
- 		if (err)
- 			return err;
- 		break;
-+	case AW86937:
- 	case AW86938:
- 		err = regmap_update_bits(haptics->regmap,
- 					 AW86938_PLAYCFG1_REG,
-@@ -750,6 +753,9 @@ static int aw86927_detect(struct aw86927_data *haptics)
- 	case AW86927_CHIPID:
- 		haptics->model = AW86927;
- 		break;
-+	case AW86937_CHIPID:
-+		haptics->model = AW86937;
-+		break;
- 	case AW86938_CHIPID:
- 		haptics->model = AW86938;
- 		break;
--- 
-2.53.0
-
+greg k-h
