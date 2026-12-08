@@ -1,87 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771764;
-	b=Pj75X2oR0PpGFuWtop8iWmFQ3EvLADSPCIaAPSIb3aAjRsUghfZU4QkJJa46ELsv5Em6
-	 IUS/razBTHdjWsZvIPwInWsdrRw4hUSJl8izK6fD1cBI5cyLSGVr/nr5E922OW3J2XJY+
-	 7rghmaUAzf7tOWA7O9dpcwfSLzGl4VI9rqLglrJ5ePu9rXh1M7aoaAnzKhPpc3OvxeD5f
-	 dhtScJdPwT4lWxNHbB9mIqMFTyxQ4bB3ocbpDMk9uTbboYw59/5GsB0L6f3Q5Fk0gz2kp
-	 wE+NBzYH7EAPB8WpOSknfVXb6jQCjQUQvAv05mLh7vG3UDmijIKEj+gKa8jw2cgjaTw==
+	t=1796771836;
+	b=tjKusoHzyJYqNAhx7VRdf8ErmlOz2v8aCCK42DO0IBlRG0IspoJTvgx50oTyTCBXOvDN
+	 ocjgD676EhftlAEI8ZrGKHUBTCBXmVUvhCEkQY9KVmllFD4q5zAVGApX1xxCT5+WxH0hj
+	 4L2a5zVUCESa0HoUr4amztgbDvoWUuFFQqvP+PtlshsS5pFZ+LB/KiLA0L4L7spe81aoA
+	 EaMqErrVZJbiBUWlqaOOvPYXQJ/ZlPRyczw4kNt56v3EMth0/1EnngYM8iC39DXcuW6ZI
+	 G0H+Kr2CtDY5SZyMeenVbpp20eo9DLt1hbcaEGlxv4gDm1kYGHWDZEFH4YiQKDvwWtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771764;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=B4/M5o5aiKZ2A+JUUwD40reUsqocl+zKuNspSiDfbmM=;
-	b=aqmh59WFt7/w2nQ+5F1Gn5iILRnw75aPyq+Mhf2PEoOIu+0nPjHr99wHSRA8/R6gsytK
-	 Z+Yioq97knJ9DqO4S4OIs+IJhUq59dvfmsjpdafl/g5IgtpKDlOm1K7K78dHs5P1tUPkP
-	 KvpBv14k6X7Jsb3hgdG5WVT6E63njbAH724meJK4f9a3UuiXZt0uHVlQCEWj5RB6hj2Qv
-	 zgJO/DZknzhkfmyK2JsQuCo4B8yTRVqiaouHzAAEWu5R6jkik099QkU+pxp/Isq2G7CSq
-	 BSNjoEWqI4XQEj6UOg4l820+p+koQbcM0sD8Zn65Uc3U0ydH0UYzemb61/ejdhIPsfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771836;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=Km17M6e7VQ+bMDl/DPcyvS8CDwxURFNgkPw18pnk09U=;
+	b=zFcBA+0A6Dk3LdB6TfAoobrcy5+Dq9aedEoHNT+dljD1gGE+ehmFczS4bTrXqXEnlIiw
+	 m1Y/ScdDQlhC+n6UVGJXsDqvqxrhwNqaFdLYuINdwRh3eCYsHk6d1VAxmdtI7axox/JYp
+	 jEUJ2NliNgtoIAjU7fSt6H27LEK26lPAvjbDTe8rZ2E7G1PD/H8kBds4jt31KNqrHgYr5
+	 GJdn3ea7tm8SO8f13rk89kAghwYuQpngDdvH7iGx5bDXCSiuOTsyLsiihOn5PZGOInd7H
+	 3YxuACCyEmZ/8d5j6nB/xaFzfJiWuy7/QteUKxNVV0R47z+mQEeu9qrR+iZa2KR11/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KGPGZh9x;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DLFZHyku;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3BB606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC3BB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5318E606A31D;
+	Tue,  8 Dec 2026 23:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5318E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KGPGZh9x
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3af959b569aso303571fa.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:16:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796771762; x=1797376562; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B4/M5o5aiKZ2A+JUUwD40reUsqocl+zKuNspSiDfbmM=;
-        b=KGPGZh9x3h1cnQp/B+/w6vfXUcZu1b5yfCEHsp/keifM4XxBKlqdgoJYmUdL3IWSRu
-         CCXRsEbfsP8utURdA1+Yj40L9FtLpUcxMX2iht+Qo2rZ2kgZznaGAUOkNlAiwrzAOcAi
-         ARWAy1OnbWAXC7rmtl3qPlgaa7eTvDwzMMO30o2BHx3lWj3l1Gpb4HFGmksUaiwPSElJ
-         3iPbRiL/IXX5JHhD38/vIAHuIhvQoplouhKwBj1dBkQtRnvvVBsjmXqFlumJQAxiHkoe
-         In89PsQbvVGatX2CLh4QH4emCSGBamOT/WSzhNBrwT9uBNdWuH7gW73hvQGlhbTVMTBT
-         PBcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771762; x=1797376562;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B4/M5o5aiKZ2A+JUUwD40reUsqocl+zKuNspSiDfbmM=;
-        b=oVTa2YpAt3+jPtkZVU+Y0T9n8m2uSujYmHNkvb0aYO5IbYQVQaHwbjIVyRnFh4r1z1
-         Rsw4w23JvCPkz+d3QeDlxghZaYbqcB+bVZdjeLID3POZxQOn8pyxhAvrYR2x/d9VwED8
-         lg7Rd3ntCTPNc0joOrGK4Z9ze/l9F/HI6jJt15onX5xUPnMoxgMn+A0GKeHmxfxuNgQo
-         94eVejB1nUdW3BYBge7jU2KFJqTvge78SWZuScegnVWwh1M/acVudEJQub05WnlP2deF
-         6LrIIwqsfhFIMreDX0SXbDPB00VTiM4umEMwLKPnluLBynz614cClTWjbLpVrZW64m2A
-         DGsA==
-X-Forwarded-Encrypted: i=1; AL+hErGONyPaUuUX3bp/Vo780mSIhT71TJhiE+mSiKV45DrTOVDWJlHq8/ejGbsYvoCIjSJn1M1FmYZnRMrb3QQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUh76U6Sg5kqR8U1S8reQqWkzBv2YtPwo03M1qPOnQIAgFvckP
-	sG2uY8yAprvyv+K0iMaxpESr9GMr5PMlzYeeWc8xd617tAj+oqFe61L7t94n0niC5AU=
-X-Gm-Gg: AZFdTZeb5mk6Gn/5lGLOJ4mr2v+IEgfKtzyO+IrR19oegkyx/1N5VAU7/KoC2RrQmk1
-	/sUIt7+V7TLMx0gLY/t7KvRz5n8JO6fXSyC1vnJLGFFCRNl74GhVXtzkCfvdgDsewg6EH5wTEeP
-	/JP0TwcsFSuRz2n/sznzKYZ/16CCIxei23qXTQENSIgAqneJLlfxWZ3k1lFFAnsow1ZRsruIcow
-	w4c22q2F/iXE8ev26iT2UhUIMfPHWbhCyfzC8PgrKCBf6rE63NuDfxlpvTxbK6Wc6PuwiDf0f1a
-	9sKJyK11rJ5gNqdNFuWAM+1nRs1cNjnXAyK5e6FhkMrFpo/lwW5J3hYxRqIlttsVdjdlZuclU2h
-	aZ5io6H68BjZFBB+m7oB4HSKMYiwvDnKx0TSlMV9BoCK4sFqv42BVHbGoTaY0QFGCgAgws9OZzq
-	qqz1T9tQa9NLjEmP0+lWA7q/HzJiD1nkbjaEa8XJzZToZ+oI8Pux0GXHtddfYRwdgjieFKE/nI8
-	1hx318CVIIV6lobb1dRSrElLDHjTPJ2b1BtycHqqTLeXZeflhwFDrJGzvdzjk0NLYPB9ygkUaBn
-	bWNZRuu9slj2gaf3pU78498EfM2BzceA/5nmJWnA/Njo0zWqDK/l2vqviBTzhPy9fZ4bMhT9G67
-	s3MoIvA==
-X-Received: by 2002:a05:6512:b9b:b0:5c1:7a17:6f69 with SMTP id 2adb3069b0e04-5c3b4bec044mr251136e87.6.1796771762029;
-        Tue, 08 Dec 2026 15:16:02 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45964c3sm204140e87.29.2026.12.08.15.16.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 15:16:01 -0800 (PST)
-Message-ID: <063dcfe3-3dd6-427c-8754-78c7aece3e8a@linaro.org>
-Date: Wed, 9 Dec 2026 01:16:01 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DLFZHyku
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jkZcR0FpdzKqW2;
+	Wed, 09 Dec 2026 00:17:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796771831;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Km17M6e7VQ+bMDl/DPcyvS8CDwxURFNgkPw18pnk09U=;
+	b=DLFZHykuUSautp1AEowrK9QvOJtHWg/xUFdeK+dgTUKGdYZHojzveNeX/cZQe9DOKEYL7S
+	ZRKqOKfWFLcOL4pDYPH99PZ9P0WSLs4ZtC8aKf3ergUMkZQP2F5eEjAFVyvFf0nlyBgDS0
+	OCLuSPhv2TWckGqYTgGZecQwuFUcVGVRRhpQQx+Xb+mbQJ+rO3wztE92DySAM9D57Dlsq9
+	vEWdpiN/XXa1zNY42b4QNQKjl8Gx9eYnvD0ENzJ3FrrlqkTOsw8Cp46iy73X0OLuvwIiFf
+	PNIotrt7kb9gaZ2h8MWlVJd5gN1JyZ0i3qA2inV9b63ynCuSKCcNgRlSzkB+Sg==
+From: Oancea Catalin <john3@mailbox.org>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: [PATCH v6 0/5] perf/core: Throttle a group outside the PMU interrupt handler
+Date: Wed,  9 Dec 2026 01:17:02 +0200
+Message-ID: <20261208231707.58243-1-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,189 +84,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 07/10] arm64: dts: qcom: purwa: Add camss node
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
- <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: i1y6ju1knx7d7gdp7znu14bw7cmbbuxw
+X-MBO-RS-ID: c37cf0fa3d3b24b5f28
 
-On 12/8/26 12:23, Wenmeng Liu wrote:
-> Add node for the X1P42100 camera subsystem.
-> 
-> The X1P42100 CAMSS is a cut-down variant of the X1E80100 (Hamoa)
-> CAMSS. Compared to X1E80100 it has:
-> - 2 x CSIPHY (CSIPHY0 and CSIPHY4) instead of 4
+Since 9734e25fbf5a ("perf: Fix the throttle logic for a group") a
+throttle stops the whole group, from inside the PMU interrupt handler.
+The x86 handlers test cpuc->active_mask while they walk the counters,
+so they skip a group member which was just stopped, also when its
+overflow is pending in the same interrupt:
 
-CSIPHYs 0-5 clocks are found in the camcc-x1p42100.c driver,
-please confirm that there is just two CSIPHYs on the Purwa SoC.
+ - amd_pmu_v2_handle_irq() warns "New overflows for inactive PMCs";
+ - x86_pmu_handle_irq() notices the overflow in a later NMI, or never;
+ - handle_pmi_common() does not set the period up again, and the event
+   stops sampling until it is scheduled in again.
 
-However X1E80100 CAMCC also provides 6 CSIPHY clocks...
+v5 changed the three handlers. Peter asked for a fix which does not
+depend on the drivers and sent a sketch which throttles the group
+from an irq_work. This version is built on that sketch.
 
-> - 1 x IFE instead of 2
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-> ---
->   arch/arm64/boot/dts/qcom/purwa.dtsi | 103 ++++++++++++++++++++++++++++++++++++
->   1 file changed, 103 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/purwa.dtsi b/arch/arm64/boot/dts/qcom/purwa.dtsi
-> index 4348dd3d1dc5909ed16fc8963c2ecdf90f9f05a3..1f37512cef5cef0b1dd94350a42a11481e40cc89 100644
-> --- a/arch/arm64/boot/dts/qcom/purwa.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/purwa.dtsi
-> @@ -9,6 +9,9 @@
->   #include <dt-bindings/clock/qcom,x1p42100-videocc.h>
->   
->   /delete-node/ &bwmon_cluster0;
-> +/delete-node/ &camss_csiphy1_in_port;
-> +/delete-node/ &camss_csiphy2_in_port;
-> +/delete-node/ &camss_csiphy4_in_port;
->   /delete-node/ &cluster_pd2;
->   /delete-node/ &cpu_map_cluster2;
->   /delete-node/ &cpu8;
-> @@ -19,6 +22,8 @@
->   /delete-node/ &cpu_pd9;
->   /delete-node/ &cpu_pd10;
->   /delete-node/ &cpu_pd11;
-> +/delete-node/ &csiphy1;
-> +/delete-node/ &csiphy2;
->   /delete-node/ &gpu_opp_table;
->   /delete-node/ &gpu_speed_bin;
->   /delete-node/ &iris_opp_table;
-> @@ -39,6 +44,104 @@
->   /delete-node/ &thermal_gpuss_6;
->   /delete-node/ &thermal_gpuss_7;
->   
-> +&camss {
+Patch 2 is that change. As in the sketch, the event which reaches the
+limit counts on until the irq_work, and the irq_work stops the whole
+group. I had planned to stop that event at once. Dapeng pointed out
+that the events of a group have to stop together, which is what
+9734e25fbf5a was for:
+https://lore.kernel.org/all/65b360c3-32f4-4c91-9d8c-b3b658943acc@linux.intel.com/
 
-There is no good reason to keep the Hamoa CAMSS device tree node and
-then completely rewrite it.
+It differs from the sketch in five points. An event which overflows a
+second time before the irq_work has run is stopped at once: with a
+short period it would keep the CPU in its handler, as Dapeng wrote.
+A tick can come before the irq_work: the irq_work then does nothing
+if a new period of the limit has begun, and it counts the throttle
+again, because the tick may have used up the count. The tick
+unthrottles a group when any of its events is throttled, not only
+the leader. A sampling hardware event which the irq_work stops gets
+its period set up again at the unthrottle (PERF_EF_UPDATE and
+PERF_EF_RELOAD): it was stopped while it ran, and on the i7 below its
+counter is now and then past an overflow whose interrupt got lost.
+And where there is no interrupt for irq_work the group is throttled
+in the overflow path as today, because the irq_work would run from
+the tick, which unthrottles right after it.
 
-Basically the single inherited property is status = "disabled";
+Patch 1 gives the throttle mark a field of its own. A group can be
+throttled in part now, and the mark tells which events to start.
 
-Please delete &camss node and write the new one for Purwa, also it
-will give much better description of camss_csiphyX_in_port nodes.
+Patch 3 keeps the period adjustment from starting an event which was
+throttled a moment before.
 
-> +	compatible = "qcom,x1p42100-camss";
-> +
-> +	reg = <0 0x0acb7000 0 0x2000>,
-> +	      <0 0x0acb9000 0 0x2000>,
-> +	      <0 0x0acbb000 0 0x2000>,
-> +	      <0 0x0acc6000 0 0x1000>,
-> +	      <0 0x0acca000 0 0x1000>,
-> +	      <0 0x0acb6000 0 0x1000>,
-> +	      <0 0x0acf6000 0 0x1000>,
-> +	      <0 0x0acf7000 0 0x1000>,
-> +	      <0 0x0acf8000 0 0x1000>,
-> +	      <0 0x0ac62000 0 0xf000>,
-> +	      <0 0x0acc7000 0 0x1000>,
-> +	      <0 0x0accb000 0 0x1000>;
-> +	reg-names = "csid0",
-> +		    "csid1",
-> +		    "csid2",
-> +		    "csid_lite0",
-> +		    "csid_lite1",
-> +		    "csid_wrapper",
-> +		    "csitpg0",
-> +		    "csitpg1",
-> +		    "csitpg2",
-> +		    "vfe0",
+Patch 4 does the same for __perf_event_stop(), which starts an Intel
+PT or CoreSight event again when its address filters change.
 
-One IFE, but 3 CSID I/O regions, that's odd...
+Patch 5 is for the event which patch 2 stops at once. Stopped ahead
+of its group, it counts less than its siblings, which is again what
+Dapeng objected to. With a kernel cycles leader at a period of 2000
+and one sample per tick, a counting cycles sibling counted 26.2
+million in 10 seconds in the guest below and its leader 19.5 million.
+Patch 5 starts such an event again with the longest period, so that
+it counts on without interrupting until the irq_work stops the group.
+The two then count the same, as on mainline. The PMU has to say which
+events can be restarted like this, and only x86 does so far. It
+leaves out PEBS events and events with an auto counter reload mask,
+whose counters the hardware reloads. With the generic AMD handler the
+two differ on mainline too, and still do; the numbers are in the
+notes of patch 5.
 
-Does it make sense to remove the unused (and never tested?) CSIDs
-from the scheme?
+v6:
+ - Redone on Peter's sketch. v5 2/8 to 5/8 (the check in the
+   accounting and the three handlers) and 8/8 are gone.
+ - v5 1/8 is gone too. The group throttle and the unthrottle in
+   __perf_event_period() both run with interrupts off now, so the
+   first cannot come in the middle of the second.
+ - Patch 1 is v5 6/8 with READ_ONCE() and WRITE_ONCE() (Sashiko,
+   Dapeng), the field in a hole of the struct, and the xchg() of
+   v5 7/8.
+ - Patch 3 is new, for a case Dapeng found in review of v5 2/8.
+ - Patches 4 and 5 are new.
+ - No Reviewed-by is carried over: the patches which had one are gone
+   or merged.
+ - Rebased to 7.4-rc6 and tested again.
 
-> +		    "vfe_lite0",
-> +		    "vfe_lite1";
-> +
-> +	interrupts = <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>,
-> +		     <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>,
-> +		     <GIC_SPI 431 IRQ_TYPE_EDGE_RISING>,
-> +		     <GIC_SPI 468 IRQ_TYPE_EDGE_RISING>,
-> +		     <GIC_SPI 359 IRQ_TYPE_EDGE_RISING>,
-> +		     <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>,
-> +		     <GIC_SPI 469 IRQ_TYPE_EDGE_RISING>,
-> +		     <GIC_SPI 360 IRQ_TYPE_EDGE_RISING>;
-> +	interrupt-names = "csid0",
-> +			  "csid1",
-> +			  "csid2",
+v5: https://lore.kernel.org/all/20261205133221.3294-1-john3@mailbox.org/
+v4: https://lore.kernel.org/all/20261203113922.77972-1-john3@mailbox.org/
+v3: https://lore.kernel.org/all/20261203062703.15346-1-john3@mailbox.org/
+v2: https://lore.kernel.org/all/20261201163432.44692-1-john3@mailbox.org/
+v1: https://lore.kernel.org/all/20261124211146.61378-1-john3@mailbox.org/
 
-Same comment as above.
+Tested on 292ac9b693fa (7.4-rc6):
 
-> +			  "csid_lite0",
-> +			  "csid_lite1",
-> +			  "vfe0",
-> +			  "vfe_lite0",
-> +			  "vfe_lite1";
-> +
-> +	clocks = <&camcc CAM_CC_CAMNOC_AXI_RT_CLK>,
-> +		 <&camcc CAM_CC_CPAS_AHB_CLK>,
-> +		 <&camcc CAM_CC_CPAS_FAST_AHB_CLK>,
-> +		 <&camcc CAM_CC_CPAS_IFE_0_CLK>,
-> +		 <&camcc CAM_CC_CPAS_IFE_LITE_CLK>,
-> +		 <&camcc CAM_CC_CSID_CLK>,
-> +		 <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
-> +		 <&gcc GCC_CAMERA_HF_AXI_CLK>,
-> +		 <&camcc CAM_CC_IFE_0_CLK>,
-> +		 <&camcc CAM_CC_IFE_0_FAST_AHB_CLK>,
-> +		 <&camcc CAM_CC_IFE_LITE_CLK>,
-> +		 <&camcc CAM_CC_IFE_LITE_AHB_CLK>,
-> +		 <&camcc CAM_CC_IFE_LITE_CPHY_RX_CLK>,
-> +		 <&camcc CAM_CC_IFE_LITE_CSID_CLK>;
-> +	clock-names = "camnoc_rt_axi",
-> +		      "cpas_ahb",
-> +		      "cpas_fast_ahb",
-> +		      "cpas_vfe0",
-> +		      "cpas_vfe_lite",
-> +		      "csid",
-> +		      "csid_csiphy_rx",
-> +		      "gcc_axi_hf",
-> +		      "vfe0",
-> +		      "vfe0_fast_ahb",
-> +		      "vfe_lite",
-> +		      "vfe_lite_ahb",
-> +		      "vfe_lite_cphy_rx",
-> +		      "vfe_lite_csid";
-> +
-> +	interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-> +			 &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
-> +			<&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
-> +			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-> +	interconnect-names = "ahb",
-> +			     "hf_mnoc";
-> +
-> +	iommus = <&apps_smmu 0x800 0x60>,
-> +		 <&apps_smmu 0x820 0x60>;
-> +
-> +	power-domains = <&camcc CAM_CC_IFE_0_GDSC>,
-> +			<&camcc CAM_CC_TITAN_TOP_GDSC>;
-> +	power-domain-names = "ife0",
-> +			     "top";
-> +
-> +	status = "disabled";
-> +
-> +	ports {
-> +		camss_csiphy4_in_port: port@1 {
-> +			reg = <1>;
-> +		};
-> +	};
-> +};
-> +
->   &camcc {
->   	compatible = "qcom,x1p42100-camcc";
->   };
-> 
+ - Ryzen 9 7945HX as a KVM host, guest with KASAN and lockdep, with
+   the PerfMonV2 handler and the generic one (clearcpuid=perfmon_v2).
+   Mainline warns "New overflows for inactive PMCs" with the
+   reproducer as root and as uid 65534 (perf_event_paranoid at 2);
+   with the series there is no warning in 6 boots.
+ - Same guest: groups with hardware and software leaders, periods
+   from 1 to 20000, frequency mode, and PERF_EVENT_IOC_PERIOD in a
+   loop. No kernel warning, no group left stopped, no THROTTLE
+   record without an UNTHROTTLE after it.
+ - Core i7-14700T, bare metal: the same group tests, PEBS and BTS
+   leaders, perf test. Mainline loses samples of a group member in
+   handle_pmi_common() (99974 and 27001 samples per second for two
+   cycles events with periods of 20000 and 20011); with the series
+   both get the same (100158 and 100103). No kernel warning.
+ - Ryzen 9 7945HX, bare metal, one boot per kernel and handler.
+   Mainline warns "New overflows for inactive PMCs" with the
+   PerfMonV2 handler and gives the warnings in x86_pmu_stop() and
+   x86_pmu_start() with both. With the series there is no kernel
+   warning in either boot and no group is left stopped.
+ - The windows which an NMI still has were forced with a test-only
+   change, in the guest and on the i7; the numbers are in the notes
+   of patches 2 and 5.
+ - Patch 4 was tested with Intel PT on the i7. I have no machine
+   with CoreSight.
 
+Only x86 was tested.
+
+Oancea Catalin (5):
+  perf/core: Keep the throttle mark out of hwc->interrupts
+  perf/core: Throttle a group from an irq_work
+  perf/core: Do not start a throttled event from perf_adjust_period()
+  perf/core: Do not start a throttled event from __perf_event_stop()
+  perf/core: Do not stop an event ahead of its group at the rate limit
+
+ arch/x86/events/core.c     |  18 +++
+ include/linux/perf_event.h |  18 +++
+ kernel/events/core.c       | 239 +++++++++++++++++++++++++++++++++----
+ 3 files changed, 254 insertions(+), 21 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-Best wishes,
-Vladimir
+2.56.1
+
