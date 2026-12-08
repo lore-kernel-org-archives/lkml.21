@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713754;
-	b=R3rv0f99Tbx7x2rjdRv/QtjcrValLHHJdrVG34EZ+6tUq6D0RHP+8BlC/Fps76CABoR0
-	 IKgcqdBw+hbBlZiEj3/a+L9w+iY4oxOx4dCQ6sMcXnyuHsBSUwJM/L9WWD/8d949PIKaV
-	 OqGW7QH++ZlvYRY75op7/dGbGKlSQYXZzKjTcARklpYw+pUAVw1CKIAlP5yEo/ZRRfVZi
-	 /vZArqIFtVPB23zlaeR+anqBt4jcaC3s//4LqkqKFgqdlaVpkntin03LVO1JMo8PkII5x
-	 xzFFPriBqDorcpIUx/5lt6UYxUfF/5towHVO+LT4GPElJLHmqFmP5LKbuqlytDsUNAA==
+	t=1796713995;
+	b=n344erLcOtEKnnMsb4dIsUvcKBQfebzqEDbCU0OzJEAvoaWx0zaairIgEc5Ewhhx9Xa8
+	 czjcZjjACBi2uhGwQdOKAXLzzQruumstIeY+hjBgO8JPB9jB4BrEW0+mXU/12eD87BmFX
+	 ihqW4PFdrGJh+P3uu7vG4Gz+li5Fkod5pyL5Nap4EJ+Y6tMMlBIoZb4TiB7maSr2G8xEi
+	 whpmgUG8wdsi/k2z1FAc8eFmx7i5yBRK7GL20VA8DZIzqSHQcNCM3yCp30mKnBUosdeVP
+	 Ki3E2pn4qvvbRKBejxXZYG4Jffn6VKCPuAll1wAE7HCw4J3R2Bsj7VP1K39C48rnfwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713754;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:X-Lms-Return-Path:
-	 X-Original-From:To:Cc:Subject:Content-Transfer-Encoding:From:Date:
-	 User-Agent:Mime-Version:In-Reply-To:Content-Type:References;
-	bh=pJynuqwgMI795QkpNCMW0mM3b9BvZ2aFS0GV8Yh0n+o=;
-	b=pbGfUTQbnTd2H5b/m7vhjTO8Nz6wsDmAnJ7KpVJcWkhTHpIfplchL6ARC9r33qJlTwZk
-	 c5EVZ687j7tSfm3SMrBMcHd3vLP3YjVgesFpYsfcY//wwBzjtW3tQ0uXkD8WBOVaug5kT
-	 nxMKDE8Xmvj8yp57VSryYSnLh5MqWb++U6PQ4YiiHcO8Suar0ZIRe3GNtHNTZ8PrubaRa
-	 bkJVi6tjDC5scCBsj/lz2BCDs5qfWe6GI5pPX73+llZ9mXxOKwG4B28ZdTUBrHNzWRFdX
-	 SlIwlfqS7aMibhDkPqvnTDwtjB3mURmYUEHPop/sb6Pe8g/gx2W1Kp7vj7EgAF+L8Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713995;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=JJCie7ZIxIAPDGXyxiPm0IgWlPHDYSBpyeNKo6rucH8=;
+	b=mBV9YjDHrCuzVQykYrV30aBmnYLs5JKZPDWAMcolYk2DlpXFAxoZvQ2QlDLNTzqKBgZ3
+	 kUGoWaKdI93PhNjNhhiUqD5KdFKC0LgbzkyRtndfrO0N1KDQ5WC8uH1NoOwSa59EDMvpu
+	 cMkkWQbjFRIhOaj5TvB+gC6OjD7XrrtT5K3E7cFVEkyv3adlrS79UB79bNI6DLVDGzPt4
+	 v7dLOKpci39zn6bGWQEFINDAk3cciNCd+bQhwHzjzpoPdvxbEL7/LYxiZ2qti/sz91n2m
+	 9gXN7gpNy+yS7QNSj1aJNojTzZb/RZk3nA6gNEbBq6ASX4/7ymWOM8ht7deoMKEj67w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=H1rNaajJ;
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=v7NEBqQb;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6C4606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:09:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F6C4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF73606A32D;
+	Tue,  8 Dec 2026 07:13:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF73606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=H1rNaajJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796713745; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=pJynuqwgMI795QkpNCMW0mM3b9BvZ2aFS0GV8Yh0n+o=;
- b=H1rNaajJ6Gp8YMxD2GCbo7p9E9SL9wSCfymXXgk9q4BAMI0MUUAoiGVdXCimD0nrzegQ/G
- uxGySarv9MXNGZtqGNAHbhUs43hXK6Tbvq19Y4wC3yXFHjAzITfPPYqaMErrajdoxtojYi
- lwTG1IIQIIxzPZcldbqp0prWi+5OckD6W+7YCpNvCmWhppM7iYQQMDaJ2nvZjbteXLQfxx
- hhq/sBgQ81p83yTj3OXpF/gLJt54J0VabI3NgTzApazw2dMBd26nHd4U2H6MV8Uk6sehhf
- yW/To9MiYqjtZhJt+lbmOlTdmJdyPWWo4ECOpGXUNx3Onagxl4O0xfLuscftow==
-Message-Id: <6cbf0581-2278-4983-9d09-f3fdae45d1fa@bytedance.com>
-X-Lms-Return-Path: <lba+26b17ad0f+64fd3b+vger.kernel.org+changfengnan@bytedance.com>
-X-Original-From: Fengnan <changfengnan@bytedance.com>
-To: "Tejun Heo" <tj@kernel.org>
-Cc: "Jens Axboe" <axboe@kernel.dk>, "Josef Bacik" <josef@toxicpanda.com>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, "Christian Brauner" <brauner@kernel.org>, 
-	"Christoph Hellwig" <hch@lst.de>
-Subject: Re: [PATCH 0/3] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
-Content-Transfer-Encoding: quoted-printable
-From: "Fengnan" <changfengnan@bytedance.com>
-Date: Tue, 8 Dec 2026 15:08:50 +0800
-User-Agent: Mozilla Thunderbird
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=v7NEBqQb
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B86OVZK2410724;
+	Tue, 8 Dec 2026 07:12:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=J
+	JCie7ZIxIAPDGXyxiPm0IgWlPHDYSBpyeNKo6rucH8=; b=v7NEBqQbFrAE0SdCp
+	Oqr38c6g5tqF9OsfchkrPhl2Sx/fi6PJ6BL/gM6NQ0oJjZht2IYd2CyNLRPbDE55
+	7DbDfwVLNug+DhWYfmXmqD5q6xccF+sK3gPfdhqLvM0lxlxfDogmNYTQBhkJLMSL
+	gsazs0k9HBR1TR7rHjBq306gJBoQOs4XcMX8gWkOg7ngVoLyCZQiQ+A5YyZWJWI2
+	AMvoPQK1s032/F+MdZUjzZ+4EBBXW70Sb+FH1RAUkI69pzNoEl9sOYl9dc5qfqCU
+	vaiRo24tt200RjkkPoUN9/EJP00oWYD59GAJhtI4nuhrxqGZqaZy9Q39K8oRJH9F
+	QeBjQ==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ff0dxc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Tue, 08 Dec 2026 07:12:58 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 07:12:55 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Date: Tue, 8 Dec 2026 12:42:21 +0530
+Subject: [PATCH v2 2/2] drm/imagination: Add padding field check for GPU
+ info query
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,86 +69,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <5f07fab20114f1acef8f9c8cfde817d3@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-References: <cover.1796614246.git.changfengnan@bytedance.com> <5f07fab20114f1acef8f9c8cfde817d3@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261208-dev_query_ioctl_fix-v2-2-7a878323c189@imgtec.com>
+References: <20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com>
+In-Reply-To: <20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Frank Binns <frank.binns@imgtec.com>,
+        "Matt
+ Coster" <opensource@mtcoster.net>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        Brajesh Gupta
+	<brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=927;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=pJxUxpI6giJYucGQkmtaJ31wvQGjDalK7My5sYZG87Y=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrF63vZ3GAi9YOTgGix3Tncbi7bjlP4m9oic5eH
+ mubLUmTvguJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaxet7wAKCRDQJndZfgLx
+ cKRmEACzYlY/UGLcThfU/ig1Cihuv+x8gYV+v1/kqO6e8mqL4BJLgP79BA4xvv8mkYfubuVQPD1
+ ShCZgXrW6DWc30AJ0ekiG2PAoGCFvcmi9UmZbo84m6ScgMF2Sxqa7LKjbf4akdZXg9/54glpmRZ
+ Ki22UsMy3wKmwp8FmGESJ1rJ3B1zSv2N3k3iFEhbOTJoLjTrYLKwcmTQVJgOOZFp2JlGhoxiLF/
+ gT6FiLkhC1LnmpiGsxu8y5im5lkVUPBGh4xF47F+FLs9GI7OA4va0KSEQpb6JS+oQIAO3E8xphq
+ g1yu7GZQTdBpSfkEUV+Gghh0bf7LyEw99mnzlGbihwsqNUU6i3pkMW2I+sZ5nlTEmVNxsF0SPqN
+ Hy4n+L5+eGh12pQDQKWJLpI9VP/HgrqGCGUk7M5PiaJ7ybWeZv+3Q1AQf6Aq1z3VvCMuiHVnEgp
+ 92SCkN4efPVrK9TK6JkQuFjA4UY98MDxOO9Krrh8FE9FileBm5/yiH/w90KSJ7jc8511wub0txw
+ kXRkm7Z6JE0aTw0rSTcxI4OyQv3XoQnzzL0ZzFwCsNHHCj8KOrvEa+XW1i6u712vvZ7DDBflCs/
+ VUO2olk10yV/Miht33R+HCyEjcGvE1MG9CMTm3jADc5wiSjHIyqkpgQr723ltfHreOJBAEsH+nA
+ x9xVp8+jbFUG10A==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=dtZOmFg4 c=1 sm=1 tr=0 ts=6b17adfa cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=b8V_V5aJ3SLQabpvMZMA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX6Ap3ipFY+BNd
+ WYlE6W3kJJ3OKX5fknbGKpTDtT8suv1XjkzTrCOazhyi4PyGMH22e+W2R3xjpzsN8PRlZuHPXPQ
+ q1okdZyVK3mLjbv4XXird5ZV+HKVugSfXTEWXn7/zxFtMF8dKLIkYhcR7lrr3TZLrNtsQoLW0Jo
+ VcRbS4Rtcwnerr86Z6dSpCaazYQCkaGh5VCCGyM7Jp2WwI2nlMG3nBipISmF27rT76m6tS4kEkP
+ XPmzYFIRWZsQk/Bk5KPG4Hq44ifl5RoR94+s8fPiAWgHtI1vghyRBMVgYa4/OjggjdFND5g4O2/
+ ir9TKyi3+xqEHQPsJQShnwOAkIlQHMLhKdUNA9iR1MZxpjUA7sATAM8vrcPKCQbfxbNgN1XoDsA
+ BIQ85VT0hYQ0t6BU3y4BRLO4si7nYPqQ3VAyJkdOXuINjhySonmy7N7FzRKP7VVJM1ErZSMWEmo
+ FFaM+032HKL24OI1aUQ==
+X-Proofpoint-GUID: cWcC7WX5_C1xqHQtRy_Hv0tiD4U29A8v
+X-Proofpoint-ORIG-GUID: cWcC7WX5_C1xqHQtRy_Hv0tiD4U29A8v
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX556AlDK/WkX4
+ VJXI315K/huj4fCGxw/8X0APSfKGsJMkfxlYR2IhxABLTgXQwnhxQYKj7l/LVW3TTC5Dy07CTKC
+ Ycp6ujGT1LmR7A3bxLQSaFFciNhBR2I=
 
-Hi Tejun,
+Update pvr_dev_query_gpu_info_get to check and handle the non zero
+padding field.
 
-=E5=9C=A8 08/12/26 09:42, Tejun Heo =E5=86=99=E9=81=93:
-> Hello, Fengnan.
->=20
-> On Mon, Dec 07, 2026 at 06:16:43AM +0000, Fengnan Chang wrote:
->> As reported
->> earlier (see Link below), that costs IOPS on single-core io_uring 4K
->> random reads: in the tests below, v7.4-rc4 with that commit reverted and
->> BLK_CGROUP=3Dn gets 2.3-13.6% more IOPS than v7.4-rc4.  This series
->> reduces that cost.
->=20
-> A bigger point. While the root blkcg is the only one, can't most of this =
-be
-> turned off with a static key? Skip the association and leave bio->bi_blkg
-> NULL until the first non-root blkcg is created, and treat NULL as the roo=
-t
-> blkg where it's used. It's fine to have some inaccuracies when the first
-> blkcg comes online. That should remove most of the overhead when blkcg is=
-n't
-> in use.
+Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+---
+ drivers/gpu/drm/imagination/pvr_drv.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Agreed. I'll add this in v2. But it doesn't help once there is a non-root b=
-lkcg,
-e.g. on container hosts, so I'd like to keep the active-path changes as wel=
-l.
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
+index 2d522a8e46ad..566d5d373862 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.c
++++ b/drivers/gpu/drm/imagination/pvr_drv.c
+@@ -365,6 +365,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_dev,
+ 		return 0;
+ 	}
+ 
++	err = PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
++	if (err < 0)
++		return err;
++	if (gpu_info._padding_c)
++		return -EINVAL;
++
+ 	gpu_info.gpu_id =
+ 		pvr_gpu_id_to_packed_bvnc(&pvr_dev->gpu_id);
+ 	gpu_info.num_phantoms = rogue_get_num_phantoms(pvr_dev);
 
->=20
->> Patch 1 lets bio_associate_blkg() find and reference an existing blkg
->> inside a single RCU read section.
->=20
-> This adds a fast path next to the existing one. blkg_tryget_closest() sti=
-ll
-> has its own RCU lookup and a miss in the new path repeats it, and the roo=
-t
-> and non-root cases are now told apart in two places. Can you restructure =
-the
-> existing path so that there's one lookup path which does this, instead of
-> two parallel ones?
+-- 
+2.43.0
 
-Yes, I'll restructure it.
-
-
->=20
->> Patch 2 sets the blkg lookup hint
->> when the I/O path creates a blkg, so the radix tree walk is skipped; the
->> hint still covers only one disk per cgroup.
->=20
-> It'd be better to keep the hint more up to date. With this, it's set only
-> when the I/O path creates a blkg and never follows which blkg is actually
-> being looked up.
-
-Right, I avoided updating blkcg->blkg_hint directly in blkg_lookup()
-because blkg_destroy() relies on queue_lock to prevent a destroyed blkg
-from being written back after it clears the hint.
-
-However, Yu Kuai's v4 series [1] removes blkg_hint and the radix tree,
-and stores the blkcg in the bio instead of the blkg.  I posted numbers
-for it in my reply to Kuai.  The static key and patch 3 make sense
-either way, but patches 1 and 2 would have to be redone on top of it.
-Do you want v2 based on v4, or on the current code?
-
-[1] https://lore.kernel.org/all/20260920092351.2434283-1-yukuai@kernel.org/
-
->=20
->> Patch 3 checks bio/request
->> adjacency before the more expensive blk_rq_merge_ok(); it touches only
->> block/blk-merge.c and doesn't depend on the other patches.
->=20
-> This one looks fine to me.
-
-Thanks.
-
->=20
-> Thanks.
->=20
-> --
-> tejun
