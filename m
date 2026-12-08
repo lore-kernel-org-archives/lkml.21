@@ -1,71 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711661;
-	b=QkigN3xUY8wjCoDXKdG9o8HbpTtPQYchkA6LNpcDft9rK3aEL1Kbgnj4anqaeh00E3Cc
-	 4ubhMT4Lc5XhIrUinM6EdjQwAoKDudiZ9r6cp5HtIbu9jyMImqrnc2UQSIa57xrTMb3Gt
-	 WFkG57OLCp/wWbhGz1hfGHSlupybQL/es6Rrk3gNUH8U7yXmSB9sxrUOuJoXJececgxHo
-	 SvJA4vJaUJM8soqyzwyBz8TF14r+NoQYdp55Dv+SD9PcV0Lu4zL2trJQgqAA1g7RzRqvH
-	 Hx+BVhy90hai0gbe416DiwSx1PxnsmHqoPZwS8TCi+EMz58GxP7VUbm2pZnjRELWhUw==
+	t=1796711681;
+	b=my0FsAu1pfUR+jlEnFo8WD0KRV3q54YGatQBGISZRnTFU8bP37XiVDPv8TP5bfBskILZ
+	 YkWyFrKQBxWCwAgFpx7Ugasve3tNmsoLDLdp6L3YnVA96JdF96v+eJYuSFB1WkUZhReRF
+	 7NQJXazmBHz6ZGsuzyrVHvkwzuLSJSPCGPRMoHARsOBEfyKQ3ihs9C7n6A03ShgO7FDjq
+	 H+JUv6WBNM7dDPbGOO/gZtCYAmuoFDdJQPoluRtOnJCRSoIuR8UD95fMlh6Gl6aXM6i62
+	 TYepxlwXLc1deCkrYWno5vAqIe+5Bg7PSeYLYVhbg8mTP5kO7D759K7sLfZRETrQfsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711661;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=v5riitbomrNesP2/6wuaZDsGShryCfN0vCOsa23Iahg=;
-	b=ilKKKNYRZr+orbq9pyhP0dgyhdqU2YaLap3hMjV4+/a7OpPOz6Av8ebk/TAjlaexyG8P
-	 iN66cy9XtZT5ODjOizGZluBnPQixdra1rw4vr0OoMd3npCgW1UqPgHoYnY0+kEfa1aG6S
-	 lxYc01L9jVT+iEGFm4F24Ufs3sVrHdyShdByH7LpSs4e223wyHvw75J6wukRcu9bRW3+P
-	 2qBNTjqbN7wOEkSUZD2KyoHFU0x1ERCMgpAn8BmBab5B8o02AMDd5pPMRhWDK9uDPhECy
-	 O3tHI475Ub5ukf3+7LONQROtzgBuD8bjYnd+dKEdpAdBXEQZYNNdBdVmWa9vFJTkSiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711681;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WyLemj6xCtn1jsWs8Lu9mu97oOgd0lIZUDBXngwKO8o=;
+	b=D36VI+kLKXBB52n9DhAwNndbBejzjw222jRejpPxjgBpU6QEGF0v7qXP5gG1MZ/KGkug
+	 Z7gOcSGBO2rf8ozfl0DeIRIZDHZMAXjk+XqGD4cpyEA3S4i/nJdz2WP+I1HbFkSLe8v64
+	 +Xt0el2T2mOlWy7dcbs+6HB5613g1jaP2h7I9BwyaPf/SqpAmMxikVjLQWzeb9Op5Yhdk
+	 ofEV4MvTKu9yidx/SQldmcxdtMpITcKTGiULXU7vRMEZmkz6K7zsW8XUMsj2Hde7mvGsg
+	 udG5StnBdh/wrVb9wNfb4mDqS0zVO2/sqgXxZoP7eqPhz6Sa0Y6v0owj6zsXbK86z8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CG0++QMl;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C+ZLuL6w;
+	arc=none smtp.remote-ip=91.218.175.161
+Received: from mta0.migadu.com (out-161.mta0.migadu.com [91.218.175.161])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77684606A31D;
-	Tue,  8 Dec 2026 06:34:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77684606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDF5606A339
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDF5606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CG0++QMl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796711658;
-	bh=v5riitbomrNesP2/6wuaZDsGShryCfN0vCOsa23Iahg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CG0++QMlBxAH6j8P3/KiHgJXw7Xc+43mpDIZfBFumZDna1TXX4THhfEpV6ZXbj1CD
-	 je90UWDH2qRvEEzv9k6aVCRKJUkFVQizVo8sVC+eul5mJjFeW/ys4Sm/SJJAhboDAS
-	 0vmOZAMnAq85SwstPJvImqIGvnwnLg/5o6T4U7Qzmz1g9J943mTu1819nwEdOmFj+z
-	 YftvIjGQ8hnAb0eIQ1te/ChJMOIWgfn10LisDM7sbJMBcJHAUgDnKgT04cLh0GCzPQ
-	 VemYBPUSFCDvHyFV7xge4g2K39cO4+SsDdYhDyI7ZSK+/0mNpA8uYPSyZDiDgyEWXQ
-	 Za91Pv7HJj+EA==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 7E2F0601B3;
-	Tue,  8 Dec 2026 14:34:17 +0800 (AWST)
-Message-ID: <4bfc55e55aaa4bfc231cd544e85f49ed2f11a58d.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v10 13/16] ARM: dts: aspeed: anacapa: Remove LTC4287
- power monitors
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Colin Huang <u8813345@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski
-	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
-	 <joel@jms.id.au>, Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
-	 <billy_tsai@aspeedtech.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	colin.huang2@amd.com, Carl Lee <carl.lee@amd.com>
-Date: Tue, 08 Dec 2026 17:04:16 +1030
-In-Reply-To: <20261029-anacapa-devlop-phase-devicetree-v10-13-26ee3cf9d9d0@gmail.com>
-References: 
-	<20261029-anacapa-devlop-phase-devicetree-v10-0-26ee3cf9d9d0@gmail.com>
-	 <20261029-anacapa-devlop-phase-devicetree-v10-13-26ee3cf9d9d0@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C+ZLuL6w
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SIcq3aNYMUB7yMBndcYFgxrH0PhQis+wx3ZvOgDRymE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796711677; v=1; x=1797316477;
+ b=C+ZLuL6wdxzMHz6XtA6Xf44ZjzgDd/1JPc43ZZgYgXZIiDTtKjmHEhJfcgWbm1BQ0wIaJFxO
+ vtDiwED2wHzXm9ZnAROJQxX4NL9e8sL0YU+aD2/bdd1YE54LWOmVFQROSe3tNHiJ68TaBBmDq7g
+ rDBzivpBbemZuNOaJEi+QZFI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f1a529be294ca7dd;
+	Tue, 08 Dec 2026 06:34:37 +0000
+X-Mizu-Trace-ID: f1a529be294ca7dd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <71356bbd-62fa-4bb5-a8ae-9f311f92317b@linux.dev>
+Date: Mon, 7 Dec 2026 22:34:31 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,89 +58,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
+ is busy
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, oleg@redhat.com, peterz@infradead.org,
+ mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
+ liam@infradead.org, ljs@kernel.org, surenb@google.com, david@kernel.org,
+ vbabka@kernel.org, jannh@google.com, hughd@google.com, kees@kernel.org,
+ mingo@redhat.com, tglx@kernel.org, x86@kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Martin Kelly <martin.kelly@crowdstrike.com>,
+ Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
+References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
+ <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
+ <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
+Content-Language: en-US
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+In-Reply-To: <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-10-29 at 21:38 +0800, Colin Huang wrote:
-> From: Carl Lee <carl.lee@amd.com>
->=20
-> The LTC4287 power-monitor nodes in the Anacapa DTS overlap I2C
-> addresses used by other devices on the same buses.
+Sounds good. I'll pick this up.
 
-This needs elaboration. Why were they added to the devicetree then? Is
-this another problem of variation between hardware revisions?=20
-
-Andrew
-
->=20
-> Keeping these nodes may cause incorrect probing/binding attempts.
-> Remove them to avoid address conflicts.
->=20
-> Signed-off-by: Carl Lee <carl.lee@amd.com>
-> ---
-> =C2=A0.../aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi=C2=A0=C2=A0 | 42 -=
------------
-> ----------
-> =C2=A01 file changed, 42 deletions(-)
->=20
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
-> evt2.dtsi b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
-> evt2.dtsi
-> index f546a7b5786a..5c0d874fa24a 100644
-> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
-> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
-> @@ -83,30 +83,6 @@ gpio@24 {
-> =C2=A0					"RPDB_FAN7_PRSNT_N_R",
-> "RPDB_FAN8_PRSNT_N_R",
-> =C2=A0					"", "";
-> =C2=A0			};
-> -
-> -			power-monitor@42 {
-> -				compatible =3D "lltc,ltc4287";
-> -				reg =3D <0x42>;
-> -				shunt-resistor-micro-ohms =3D <150>;
-> -			};
-> -
-> -			power-monitor@43 {
-> -				compatible =3D "lltc,ltc4287";
-> -				reg =3D <0x43>;
-> -				shunt-resistor-micro-ohms =3D <150>;
-> -			};
-> -
-> -			power-monitor@44 {
-> -				compatible =3D "lltc,ltc4287";
-> -				reg =3D <0x44>;
-> -				shunt-resistor-micro-ohms =3D <250>;
-> -			};
-> -
-> -			power-monitor@45 {
-> -				compatible =3D "lltc,ltc4287";
-> -				reg =3D <0x45>;
-> -				shunt-resistor-micro-ohms =3D <250>;
-> -			};
-> =C2=A0		};
-> =C2=A0
-> =C2=A0		i2c@1 {
-> @@ -177,24 +153,6 @@ gpio@24 {
-> =C2=A0					"","",
-> =C2=A0					"","";
-> =C2=A0			};
-> -
-> -			power-monitor@40 {
-> -				compatible =3D "lltc,ltc4287";
-> -				reg =3D <0x40>;
-> -				shunt-resistor-micro-ohms =3D <150>;
-> -			};
-> -
-> -			power-monitor@41 {
-> -				compatible =3D "lltc,ltc4287";
-> -				reg =3D <0x41>;
-> -				shunt-resistor-micro-ohms =3D <150>;
-> -			};
-> -
-> -			power-monitor@45 {
-> -				compatible =3D "lltc,ltc4287";
-> -				reg =3D <0x45>;
-> -				shunt-resistor-micro-ohms =3D <250>;
-> -			};
-> =C2=A0		};
-> =C2=A0	};
-> =C2=A0};
+On 12/7/26 8:30 PM, Alexei Starovoitov wrote:
+> On Mon, Dec 07, 2026 at 10:30 AM JP Kobryn <jp.kobryn@linux.dev> wrote:
+>> Are there any plans or would any help be needed to move this series along?
+>> I wanted to share that I tested this series as of e34ea5098071 on
+>> bpf-next/for-next.
+> 
+> Thanks for testing.
+> I didn't get to v2 yet, and you have the rebase already,
+> so pls take it over.
+> Don't care about authorship. Feel free to tweak patches the way you like.
+> 
