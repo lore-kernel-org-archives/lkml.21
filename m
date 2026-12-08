@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=153.126.138.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693277;
-	b=fXV7Na5JgN5KzpyIXUgKEQu9OD+e2Xe5zTdiplAjCuYYA6JxMj5fbZja+iD3sJmJm/XH
-	 ZE5VB14F5zdN2wN9eqJVYbxknVOptCJ3O7+Jq6/615VsLfLHJd/yxInaAJpruGJAdRD3a
-	 Pdp/SAZSi8qxG3CRp1+PY40N3I+erg7HCwj3OUGgtYYbyK9LKC1EP1sS0EIFHAdbYGPgh
-	 sMgJ+ioaWJjYMAYCr8FdB75eEn2QQhHzEkYChWXU4o1QhxDiEHaZ59iIAzVWpeYmt/d1l
-	 U3GDi25wokNDSLuuPAffHNW7Fx0viHa6rTDwLlMJZvqc+KixdisG/trsnilDuq3Qbiw==
+	t=1796693327;
+	b=VTWGuaeDACVYCSJ+xTxwi+0T2JIOyr+NYPM+tqMZ2ZUEf/gMY9uaht6sv9UYwnT7mrmh
+	 Y7wiXPyW/KIbJ8azzOitGhkFdUQcZtnDW/WXwHXdCTeKz+WAF5uNymUeeMrPkv5gc8gG2
+	 b7Ua5Q6GjcZbvaoG93UvFWU0j3MNo0HDZkgYgqPNHlS+nax6ihGcqaH3IUcDYaPQcGRwg
+	 3v6EqePIHxBrAf5VmKHUTNNR7jC8HOxkNC7Bocw4Dz5V7hzYU8znu7vOWzcfR9JKsRfWl
+	 yAHS/Xqq6laQKo3OTNO5QXnMNMbuIAN1ylJNrmYcTBrG6CtxKooSBw6tzmysLyKwqpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693277;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=na+oFW2Pb/vjl0YOXkWFSP1+YoNsruDI41ZHUU1qksE=;
-	b=yDu5nkUq+NEqOTfmyhAtXniEeenxAzpv8LIGXaIztmib/fIFYV3AlnqgleB4LnxH/CPQ
-	 2uP5vHZ3LH7YErymwYE4cnlPUBd2/hDpYjRMhOM+FmjG98QZlvOCbGHINe/5N36BJ02az
-	 LVRyKQkAX+PR8BDipJMVfW6s7W/1OcjOpupEupBdD+0jhQw5inYQldmlBF7LhzLFTVuKM
-	 IAthna+QxBlzdp/XryKV/AkF+9YoNMZbdSH2aiJtxLQXHOGK+J7l97/KETMfodCypv7tg
-	 A6fpkEmVBpgMao0cRQYkRQj9NaQWxC1Dwyf5yPNvixPYGtkfBwJnB10tIETaiAXMk9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693327;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
+	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
+	bh=+c3hsSJed0td+v+YNhzHV8dTk8edo8QQwueMDFYXLVg=;
+	b=nvYZj0N5hldsYqfB0b3rcxLzMf1CFjtFazFF0eBr3QZQujePWp7KmNa/qBB1cgnB47zk
+	 2OuibWKgAmAb650vB0Gy9rJ0wWRu14D3VPWiNrYHd/e6SPbss63aQMMyQEVC9Fco1yTYu
+	 +ICf4M++wBCUgoetF7rIWizmMBrpIVzen0brPFxfIcsBxipR5Warx5MogcxahDMWpf8r9
+	 TA5ABpsZRikHKEhvi/dueQFnWRFysNLWK1MWDGj2/pay0wdhg6fI7aCq6+Kdxql2U28Ah
+	 8RwixN0wcVTSFWF52Sf0AY1Fv4nW0RinlVs4tqVGTMgcpo4Vbvjptl4v6AYQI0FrZsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrAhu1Fd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=knowledgelink-corp.jp;
+	spf=pass smtp.mailfrom=blh4s.4329448.manager.combzmail.jp;
+	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=ksF4yppg;
+	arc=none smtp.remote-ip=153.126.138.209
+Received: from blh4s.4329448.manager.combzmail.jp (blh4s.4329448.manager.combzmail.jp [153.126.138.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5941606A335;
-	Tue,  8 Dec 2026 01:27:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2FC606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:28:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D2FC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=knowledgelink-corp.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4s.4329448.manager.combzmail.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrAhu1Fd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C3E1F0092B;
-	Tue,  8 Dec 2026 01:27:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693277;
-	bh=na+oFW2Pb/vjl0YOXkWFSP1+YoNsruDI41ZHUU1qksE=;
-	h=From:To:Cc:Subject:Date;
-	b=UrAhu1Fdw8A9pVeJvF4NB3YOKruUWsnqFTeO0B/oUSMxn586JBbfd/ZEPXCCgYnAh
-	 giTDnC/cHMvqf9Z2vlLsuT8wPEEX4cP/8LLRAotEi5QS7ex8ZqA5iMfJMR4vAeg39i
-	 oIiYc18XCB6YV3/gYthCcdZI9yDTskVXyUhdN9saHXNlcdT3aQ0yVPnzuw1LEw5CTl
-	 zwrBefBFufowkWf72vd9XL0w87E9RUziaThwnmH6d4DM+wVTtKqvEHcoWM5IezSHac
-	 vf+P4yGS+zHqjiskP8hEeuxZStk7+Fsw0xODVPOODpo82dUQXd67XrQMuef3I86nsF
-	 Nu+axtHBUuu2Q==
-From: Sasha Levin <sashal@kernel.org>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: Benjamin Coddington <bcodding@hammerspace.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Daejun Park <daejun7.park@samsung.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Mark Brown <broonie@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	linux-next@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] pnfs/blocklayout: include linux/pagemap.h in extent_tree.c
-Date: Mon,  7 Dec 2026 20:27:55 -0500
-Message-ID: <20261208012755.2570332-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=ksF4yppg
+Received: by blh4s.4329448.manager.combzmail.jp (ESMTPstandard, from userid 0)
+	id 4jk1Zc4fZWz1T; Tue,  8 Dec 2026 01:28:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
+ h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
+ List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
+ sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
+ bcc: bcc: mime-version: content-type: content-transfer-encoding:
+ content-id: content-id: content-description: content-description:
+ resent-date: resent-date: resent-from: resent-from: resent-sender:
+ resent-sender: resent-to: resent-to: resent-cc: resent-cc:
+ resent-message-id: resent-message-id: in-reply-to: in-reply-to:
+ references: references: list-id: list-id: list-help: list-help:
+ list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
+ list-post: list-post: list-owner: list-owner: list-archive: list-archive;
+ q=dns/txt; s=tps-dkim; t=1796693131; x=1796721931;
+ bh=+c3hsSJed0td+v+YNhzHV8dTk8edo8QQwueMDFYXLVg=;
+ b=ksF4yppgjAdzyaiVclqf5fPhxJzh6qgkMX5nTQIf82zc/ep1BCpGsLXAdJSurYrIVWv6U9HP2
+ lYc4JhVHlquzTBml3ZSTTJV29XKeU8aZfGjdbTVs4yMB0GHccb5Hf++2Qc9P2ZxuVDRzYh1qBiE
+ Kbt+tKdSSY6T1qCYRtKehVsMoSgE4sVoN+ovachWeU8gvqgzNCFV1stmEJ/PyGIRhEgBBnt0Suf
+ nFZLwm/rFfKnSXbf8X3uCjtem+BAcTtgdrgJbgz0XstGG5LRN3XngbdT7JHSSSJE6HkxMoLGLWy
+ CvZ4nIftUNFkC9OvdUIA7QszHrmae72jgdjm7je/MMxw==
+Content-Transfer-Encoding: base64
+X-Listid: Publication-5e79a59f32704dff94d6dca80d28ccdd
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,56 +65,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Ip-Auth:
+ deeu72eccnfbc8bfc0e18b0160070aa831bxd1444e54eb42i561c147l-ca06a116e637
+From: =?UTF-8?B?56We55Sw772c5LiA6Iis56S+5Zuj5rOV5Lq644OK?=
+ =?UTF-8?B?44Os44OD44K444Oq44Oz44Kv?= <info@knowledgelink-corp.jp>
+To: linux-kernel@vger.kernel.org
+Subject: =?UTF-8?B?56S+6ZW344Gu5Lya56S+44Gu44CM44Ko44O844K5?=
+ =?UTF-8?B?44CN44CB44GE44Gk6L6e44KB44G+44GZ44GL77yf?=
+ =?UTF-8?B?44CQ57WM5Za26ICF6ZmQ5a6a44K744Of44OK44O8?= =?UTF-8?B?44CR?=
+Message-ID: <6hHXhe8PxS0mBVQIZP5MQM-1796693007793@knowledgelink-corp.jp>
+Date: Tue, 08 Dec 2026 01:23:27 +0000
+Content-Type: text/plain; charset=utf-8
 
-Commit f770d34f7112 ("pnfs/blocklayout: report data lost to a failed
-LAYOUTCOMMIT") made ext_tree_mark_committed() call filemap_set_wb_err(),
-which is defined in <linux/pagemap.h>. extent_tree.c does not include
-that header and only gets it through <linux/nfs_fs.h> and
-<linux/nfs_page.h>.
-
-The pagemap-headers tree in linux-next removes the pagemap.h include
-from both of those headers ("nfs: Remove pagemap.h from includes"). With
-the two trees merged, the block layout driver fails to build when
-CONFIG_NFS_FSCACHE is disabled:
-
-  fs/nfs/blocklayout/extent_tree.c:756:17: error: implicit declaration of function 'filemap_set_wb_err' [-Wimplicit-function-declaration]
-
-With CONFIG_NFS_FSCACHE enabled, <linux/nfs_fs.h> still pulls the header
-in through <linux/netfs.h>, so allmodconfig builds do not show it.
-
-Include <linux/pagemap.h> directly.
-
-Fixes: f770d34f7112 ("pnfs/blocklayout: report data lost to a failed LAYOUTCOMMIT")
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Closes: https://d.kernelci.org/i/maestro:e6c2e817bbb13b4860911e73ce6c66ae2729dd90
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-The header change is 5d5e31b22113 ("nfs: Remove pagemap.h from
-includes") in the pagemap-headers tree. next-20261207 has it but not the
-new caller yet, so it still builds; the current NFS linux-next branch
-(3e1999173432) merged with it does not.
-
-Built fs/nfs with both trees merged (x86_64 defconfig, and allmodconfig
-with NFS_FSCACHE off) and on the NFS branch alone.
-
- fs/nfs/blocklayout/extent_tree.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/fs/nfs/blocklayout/extent_tree.c b/fs/nfs/blocklayout/extent_tree.c
-index aa657be6cf989..c80324283483e 100644
---- a/fs/nfs/blocklayout/extent_tree.c
-+++ b/fs/nfs/blocklayout/extent_tree.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) 2014-2016 Christoph Hellwig.
-  */
- 
-+#include <linux/pagemap.h>
- #include <linux/vmalloc.h>
- 
- #include "blocklayout.h"
-
-base-commit: 3e19991734326332c736e24c9b47b2cffb8f9e42
--- 
-2.53.0
-
+44CACuOAgOODq+ODvOODq+OCkuaxuuOCgeOBn+OCieOAgeekvuWToeOBr+i+nuOCgeOCi+OBqeOB
+k+OCjeOBiwrjgIDjgIzov7fjgo/jgarjgY/jgI3jgarjgaPjgZ/jgIIK44CACuOAgOOBk+OCjOOB
+vuOBp+OBqzQsODAw56S+5Lul5LiK44G444Gu5pSv5o+044GL44KJ5YiG44GL44Gj44GfCuOAgArj
+gIDigJzlh6HkurrigJ3jgpLluLjli53pm4blm6PjgavlpInjgYjjgosK44CA44Or44O844Or44Gu
+44Gk44GP44KK5pa544KSCuOAgArjgIDmrKHjga7mnJ3npLzjgYvjgonlrp/ot7XjgafjgY3jgovl
+vaLjgacK44CA5YiG44GL44KK44KE44GZ44GP5LiB5a+n44Gr44GK5Lyd44GI44GX44G+44GZ44CC
+CgrilI/igKYgT3ZlcnZpZXcg4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm
+4oCm4oCm4oCm4pSTCuOAgArjgIDjgIzjgYLjgYTjgaTjgYzovp7jgoHjgZ/jgonjgIHjgYbjgaHj
+ga/lm57jgovjga7jgYvvvJ/jgI0K44CACuOAgOOAgOOCqOODvOOCueOBq+mgvOOCieOBmuKAnOWH
+oeS6uuKAneOCkgrjgIDjgIDluLjli53pm4blm6PjgavlpInjgYjjgovjg6vjg7zjg6vjga7jgaTj
+gY/jgormlrkKCuOAgOOAgOOAgOOAgOOAgOOAgOOAgOOAgOKAleKAleKAlQrjgIDjgIDml6XjgIDm
+mYLjgIAxMuaciDnml6XvvIjmsLTvvIkxMzowMC0xNTowMArjgIDjgIDjgIDjgIDjgIDjgIAxMuac
+iDIz5pel77yI5rC077yJMTM6MDAtMTU6MDAK44CA44CA44CA44CA44CA44CA4oC75YaF5a6544Gv
+5ZCM44GY44Gn44GZ44CCCuOAgArjgIDjgIDkvJrjgIDloLTjgIBab29t54Sh5paZ6ZaL5YKs77yP
+5a6a5ZOhMTAw5ZCNCuOAgOOAgOS6i+WLmeWxgOOAgOODiuODrOODg+OCuOODquODs+OCr+OCu+OD
+n+ODiuODvOeqk+WPowrjgIAK44CA44CA6Kmz57Sw44Gv44GT44Gh44KJCuOAgOOAgGh0dHBzOi8v
+a25vd2xlZGdlLWNvLmpwL3J1bGUvCgrilJfigKbigKbigKbigKbigKbigKbigKbigKbigKbigKbi
+gKbigKbigKbigKbigKbigKbigKbigKbigKbigKbigKbigKbigKbilJsK44CACuOAgArjgIDlpJrj
+gY/jga7npL7plbfjgajjgYroqbHjgZfjgZnjgovkuK3jgacK44CA44GT44Gu44KI44GG44Gq44GK
+5oKp44G/44KS44KI44GP5Ly644GE44G+44GZ44CCCuOAgArjgIDjgIDjg7vjgqjjg7zjgrnjgYzo
+vp7jgoHjgZ/jgonjgIHlo7LkuIrjgYzlpKfjgY3jgY/okL3jgaHjgosK44CA44CA44O75pyd56S8
+44Gr6YGF44KM44Gm44GP44KL56S+5ZOh44GM44GE44Gm44KC44CB6Kqw44KC5L2V44KC6KiA44KP
+44Gq44GECuOAgOOAgOODu+WQjOOBmOODn+OCueOBq+OAgeavjuWbnuiqrOaVmeOAguOBneOBruW+
+jOOAgeiHquW3seWrjOaCquOBq+OBquOCiwoK44CA56CU5L+u44KC44CB44Kv44Os44OJ44KC44CB
+6KmV5L6h5Yi25bqm44KC6Kmm44GX44Gf44CCCuOAgOOBneOCjOOBp+OCguaUueWWhOOBr+e2muOB
+i+OBmuOAjOe1kOWxgOOBr+S6uuasoeesrOOBquOBruOBi+OAjeOBqOaEn+OBmOOBpuOBhOOCi+OA
+ggrjgIAK44CACuOAgOOBneOCk+OBquOBiuaCqeOBv+OCkuino+axuuOBl+OAgeaIkOaenOOCkueU
+n+OBv+WHuuOBmeS8muekvuOBq+S4gOWkieOBleOBm+OCiwrjgIDmnKzos6rjgpLjgaTjgYTjgZ/j
+gIHjg6vjg7zjg6vjgaXjgY/jgorjgpLjgYrkvJ3jgYjjgZfjgb7jgZnjgIIKCuOAgArigJUg44K7
+44Of44OK44O844Gn5b6X44KJ44KM44KL44GT44GoIOKAlQoK44CA44O744Or44O844Or44KS5aKX
+44KE44GZ44Go56S+5ZOh44Gv6L6e44KB44KL44Gu44GL77yf44G444Gu562U44GICuOAgOODu+OA
+jOWnv+WLouOBruODq+ODvOODq+OAjeOBruaxuuOCgeaWuQrjgIDjg7vjgIzlrozlhajntZDmnpzj
+gI3jga7mjIfnpLrjgavmm7jjgY3mj5vjgYjjgovmlrnms5UK44CA44O744Ko44Op44O85pmC44Gr
+5LiK5Y+444GM44GL44GR44KL44CM5LiA6KiA44CNCuOAgArjgIAK44CA44GE44Ga44KM44KC44CB
+57+M5pel44Gu5pyd56S844GL44KJ6Kmm44GX44Gm44GE44Gf44Gg44GR44KL5YaF5a6544Gn44GZ
+44CCCuOAgArjgIDoh6rnpL7jga7ntYTnuZTjgavluIzmnJvjgpLmjIHjgaTjgZ/jgoHjga7msJfj
+gaXjgY3jgpLlvpfjgonjgozjgosK44CA5YaF5a6544Go44Gq44Gj44Gm44GK44KK44G+44GZ44Gu
+44Gn44CB44Gc44Gy44GU6KaW6IG044GP44Gg44GV44GE44CC44CACuOAgArjgIAKXy9fL18vXy9f
+L18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fLwoK44CA5LiA6Iis56S+5Zuj5rOV
+5Lq644OK44Os44OD44K444Oq44Oz44KvCuOAgOadseS6rOmDveWNg+S7o+eUsOWMuuelnueUsOWw
+j+W3neeUujEtOC0zCuOAgOOCu+ODn+ODiuODvOeqk+WPo++8mjAzLTUyNTYtNzYzOAoK4oCm4oCm
+4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm
+4oCm4oCm4oCm4oCm4oCmCuOAgOODoeODvOODq+ahiOWGheOBjOS4jeimgeOBquaWueOBq+OBr+OB
+lOi/t+aDkeOCkuOBiuaOm+OBkeOBl+OBvuOBl+OBpgrjgIDlpKflpInnlLPjgZfoqLPjgZTjgZbj
+gYTjgb7jgZvjgpPjgIIK44CA44GK5omL5pWw44Gn44GZ44GM5LiL6KiYVVJM44KI44KK5omL57aa
+44GN44KS44GK6aGY44GE6Ie044GX44G+44GZ44CCCuOAgArjgIDphY3kv6Hjga7op6PpmaTkvp3p
+oLzjga/jgZPjgaHjgokK44CAaHR0cHM6Ly9mYy1rbm93bGVkZ2VsaW5rLWNvcnAuanAvbWFpbC8K
+Cl8vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy8K
