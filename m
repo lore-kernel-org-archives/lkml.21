@@ -1,96 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746513;
-	b=Z66Af+7aAaSn9G3QdBnod6Rvf1+FdTpEYwMwsgfnotlT+4qQMr6A1jgdqbKhXcWGZi+F
-	 3Tb4AdMhnJfa+4U5Rb+Wc1TuO5+yx67ZnZ5TnnamhKUEeLadjkK5qYAuILNmXpwKVo503
-	 jj4rn1GzuXvmbt4JuT5i76zYiVniqXD+UfDipLlBPHeh+y4cDYRM+U9O54AHatGYDfnv/
-	 CYp71eD0ZhxaytJhWTRl1GRv0hvaeGqhT9hKYybAosZfpkE+MX6DcIWlL0xZKGDjrR0Ux
-	 yrE3K0ap9soA7vZRzGzWPux1l/ltugdQJmp8AfXZhGhsxk7Qs9N6nE+FXpXxnjSjp5A==
+	t=1796746533;
+	b=CFSgWu26gOR00qpgWfhdeAyrUqCYwJfodxRxgHJ7aKf8yDq+rEqgv0ihnA3fBzBErUeb
+	 6qECcpd3CqofzEjCQS5iVl8heavNAXGmU/KLF5zKa4/qoFoC/kCCyhKaWlAjdudydo8w4
+	 Nf5XDEAk7zpuRQSXhkEGKNJ5k0EeBe4MyALSP+VL6RnLfM3q6X1rSNJOM0jLLG7QjMIkS
+	 o9Y8Mzfs1HEjXgmAGKpcqhDc97c3e+6GUdfZjEdTY+spoHUEhJoQKyPau+riUbQmBg/fh
+	 4w/1r+CO9ehDbtTpGlxJ+foBWtYS+nTLoRrS86lWbmThTXU0klgHyiWZFgoP0Z8Kq4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746533;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AxE8jApA3UO+H00wEJV1EmXpwkTW/d8XJP5tYtgsLK0=;
-	b=vID0hTUyKA96AhCJEcYPGDDNCP3DEyyBVJmLkny88teMPpURtwyx4FhoTQ85FZ0LYxRo
-	 FCNofcrwTFxyjKA9ALTIV9ybMzWdXGMdjT7C1qwPfyp2xMpwbf8iSkKsW9m2/RXvgHXmC
-	 iP12bl60mEtmmFga6ecjrzPWgbr1IPczGb/5VblxK8SnIHF8GV3mSjCv1H1iFV4MgJVHI
-	 j9+OLrbqMsVlfN7V8cqShtx3talb5m1McWo+TYvEI/mJ5HXmkMYzF7b/EehcNvvqKeIYM
-	 W+csGrvJlsNkUPpbnPA0wfEvoaWYPSryblt4rwswIWHe9P7cvHL2p3S+lZThUoS49Vw==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
+	b=i7b5g/uj8CKkMOwWqhi+AcvQ7NeQepoGeEav4tyeDGGDWUry0snCVURXPF/T9kr9iIXs
+	 YiaNrOOcLHtQaYdFX7bx50LgubFREf7SJjddpQ+kBDF7D2FBZAStbc0Va3TNIxNgHncE8
+	 q10L6/ecf8HC40lfX1WEdiM2arXiY/026VOKOxVP95q4jOshBf34kCywnW2xfQw3Am/mk
+	 rZiUVhX6diRHMDpaSHGSYP7TIhMEQmsJkX/XDkB9IZZs7hyP0dxh5xFbjyHnedc0VyW2X
+	 YULdboH7fvXuVMLqFeyT+xEV2JWoIxWwmtwTMRuPPAbyJACbEwh0sgUbZgtRiyT1M3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hammerspace.com;
-	spf=pass smtp.mailfrom=hammerspace.com;
-	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=fHFh5NPk;
-	arc=none smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSK1s921;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1051D606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1051D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D728C606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:15:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D728C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=fHFh5NPk
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-862a19300b7so5027a34.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:15:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSK1s921
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so706062c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:15:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hammerspace.com; s=google; t=1796746512; x=1797351312; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AxE8jApA3UO+H00wEJV1EmXpwkTW/d8XJP5tYtgsLK0=;
-        b=fHFh5NPkhHVNOqc80vZebY/l9Gt0jHldescw1MqZlE8PMujQOakRKeotyT4+JDMvk8
-         kVs2TTgM4klRh4wY+NYpJkxGy9EpM/fgUHZgRqjil3mjZBgRPNPf2MYpmMV5f3/dZt6z
-         Zc8YnC2XmRIbzzauJGf4ZuDU870SZBq/H95I9b1ajQrqUoklSNPTYtt4wSy/y2ZwvBRz
-         FC2/RIrpCw+4KT404GoAeizsa+iqlu5bpzaQm8A//Tj86clY3bzKxaML0TxUgmTsW+62
-         r9hTW3wLZOXI4hiQppxxmVFdO2mPcc0MtQVnsq/SHuJo5qeAQitKT/4pN95AovUIrB/q
-         gd0w==
+        d=gmail.com; s=20260707; t=1796746532; x=1797351332; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
+        b=nSK1s921KlsB3zsBJ5mM/7rGZwM50CIyKsHNwLJL1Vh0U3OZsKukVKS83zuJ04DQf9
+         xVJrn1fAonKZv9BhL9jH6h36K26nN9CKY1fC8FNhBMN7l+N/XZsY8ZL7QmH8gqwq/qUt
+         +eQvKiqCvq38Cyh+FoAXmvKbvNZF5UAreUQ/lQL6scCzjKYl/1wx2UDU1KR9VETWyRk8
+         CMen7ftSYdKgOxQM36o2YO0GklrsAW7Ksx9azknPjkk9vhQUrQDVhi2m97IqTHeMdBrw
+         xKwD/A23YfNoyyGqeMMzWPvtcG7Ufjk4FwqJRev4FlB8U/UokbtyYprMmLdNPDCUsG2h
+         4cRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746512; x=1797351312;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AxE8jApA3UO+H00wEJV1EmXpwkTW/d8XJP5tYtgsLK0=;
-        b=CEIjET7iZk3oe4MZd07eDzSWlTci5iulK/2qcih/jxJCemGGmK2Vzru1UtNa0XIPTn
-         MiY+2dtpkP+4Vnzw91OVA3T5OTmqJFepiuHsxXBieCKv8IMBeXcZhCUgdM83TcWPxPTK
-         SN6grsoy57e4x4zsHL2cCIQIbqjixXLOIIHuktdVjSW7e7OW9VTZaqgiVs2T9O7J9BEp
-         rIB+CDbAVyDIs3SarMh8yIdPb9eIe4+3P4aHNZB3OdLxtsOP7saP9H4clcmuG/xm34xE
-         AulB2SEdTb5Rq7q3M64DbxEj0CVxCQ/G4BhQhmsmSC/HP49HA+hY7U96h9EWAnbvEuME
-         7JKw==
-X-Forwarded-Encrypted: i=1; AL+hErGmBn+oCkfN6SrwrP9zS9ZANEMvrRTS78AaCUxt6kXrnNH4K3m+cIuAMdFnq81TDD8NI8hiH+5+uMt6Lo0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9JkVld24cEwfZ4f5dAv+keHYeDNgUHagFSWaoqym+7cAsUaYEW
-	lb4rxsmH6I4tWvPVNT4xBNENHDUXlFMrq4vXP2Bog6U6OphQOEBk4dEoqCGlbUrY6j4=
-X-Gm-Gg: AZFdTZeQBhzdFSmFap+1/H1/hOL9mZ5XVcktp/4ldOpOAtEyGoE2UtZ70Ho2TW647z+
-	TTZjoYKxVCJNPo0V38V8belpmOnKEP6WcK/nNUr3oPrFN+eSS1IVEWTeuMcqEnA7u2zKGyoeG1W
-	JkTsyZjTXidoGANMzhfOkaT/sPcLkD81qhY0PbBNJDxPbBy6VTOAe/OfMN2bY731i1eooChK9Tn
-	sPuCb7PJ3I2pyWF8WLpit7P2yi4DcOPX7bSg7cnR2jVxjJ9p7GxW+n0FyfTDkUdb310EsuaiJ7N
-	CicCqKu/7xk243cuMBMqabAGC6bd+pVKpCD8mnzm7cW8kasfefC6W7C2FBFDvU63+BTRsNBRSR3
-	IoqaYDe3KeIUNycyTKMPJyyxSbFb2X2thPjPr1/yTKzogzJj9tlmarDgMnGH8hPmq3d2/Y3gacn
-	TEm1u3IP4760YtCT8cYCAoWoTvm/62qBQblNQ7tjVteea0BpN3f4S1or856F65rz57+L5EOgFl+
-	30YOsBWbt+rOjP61cjJZoChTf5eU63WQ4teNwX5nhLQwNaRNLwI8IEZNthn0z+vDIIeoJTROIHT
-	a6QfJpJFIvCEfOOcmhEpHJ3I8QZux1lT7BDbXpNpPKCKMmqFvKXQtR+Pa3Le8tb3vYVcrxRS
-X-Received: by 2002:a05:6820:c602:10b0:6e4:1587:d2b9 with SMTP id 006d021491bc7-71c299e746emr49517eaf.35.1796746511889;
-        Tue, 08 Dec 2026 08:15:11 -0800 (PST)
-Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8312e24sm14329943a34.17.2026.12.08.08.15.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:15:11 -0800 (PST)
-From: Benjamin Coddington <ben.coddington@hammerspace.com>
-To: Qing Ming <a0yami@mailbox.org>
-Cc: trondmy@kernel.org,
-	anna@kernel.org,
-	olga.kornievskaia@gmail.com,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nfs4: only remove switch members in nfs4_test_session_trunk
-Date: Tue,  8 Dec 2026 11:15:09 -0500
-Message-ID: <20261208161509.621435-1-ben.coddington@hammerspace.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208132521.1098556-1-a0yami@mailbox.org>
-References: <20261208132521.1098556-1-a0yami@mailbox.org>
+        d=1e100.net; s=20260707; t=1796746532; x=1797351332;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
+        b=T3H/fFM3Gju+0rYQ/d8K4u/LTvjaGBgi3SMTzF+IIL0aD+a56HtPd+bNFkOvdsUV1y
+         qj/fosfpU6irebzEadE3C3uZPTrUZnRpgZNzYf41JEFqbyoiUvAMPr1Kdmj4hUM/8Ozk
+         TNHI70dSbINC2Q5igg9KY89Uk//6gqN/JsBADC39eZRHLZ+IVwp2oh0RTxGs4Y8TRlk3
+         L7erW7m6Y4/NV5aVJKdTGzGJm81trgCB4fzrmqQpzIxNMNB0cMGu1IRC/gI9mnMe1g1b
+         aM8ChOrZf3SV0R7bBCOazILDcUs3TFiRaipmUlHnaonvC8ZcqMfqfcjmoUoYJNQTVjX3
+         PNlA==
+X-Forwarded-Encrypted: i=1; AL+hErGxVyFciZ8cf3dZ+NzH5P1nyRjl3805A14/zFseqq3nTWbyuMCUw8VTmrxBtWdJP5yq/B2MTK73aIpEMPc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+giF64nHOjWPORsqb9LmNYn1owWyt9W4FSM+7+q0sW/FhH5o6h
+	+oKHQBlaS47QX7NikxHw1/UoKY+Dr5bjifMzdEhEqoXWHCZKvoJ9oTI=
+X-Gm-Gg: AZFdTZeFsAA91wnaP6rWHL00j58+a01CVL3Q64VwCWrkX4fmW9zhzw75G3G7IJHkW14
+	QT+QW2+0eHvhPOMjvfqz/8Own1rHSIkbKnJaKM40Njt/mycMM9mC4ytbUUDL5e+OUcRkZVv8vAb
+	Em2/QwJ/Javre7Le78tYIGfLa/jdu4Qq+8FL+1JwT+q1ZqOKFUlnbnaTNxg3XqstEtKqY/WVdu7
+	75N+BnW1hwbzc8eLLjwo0rqegv/MzEmM1zyoK+fGSgqP4zC9tKOA4IT2lNNHuJbUp+plQEoec2m
+	j5l0/CI9iJ/OHf43OHa8AhGUz/C2qdaJpjlrNPfRzNAgCtph3MTr3yBr3exTOyaDY3JgdO/8l3J
+	LCnBhYDzrgTMJ1MenJEU33qC4cFtSqhYwZxn2fw+sFiMFFssvH/mGVKCLDm5cG/qkCEEPdEaTNp
+	mbLoVL2ADwnvtcUNQ0LYo8nmuGMifl8cQdfQ97vs2nqblIOW+T2Or9fLvQTXX+FnFsuzTn+PdOo
+	tQVQ127YP9jMNwXAhZapTb0CUCy/l+L1x3d+alMVHz9ffcWdjXYo7xF5mXLLqP/GKR3j26t/VYU
+	g1VyKI5mGYJ/PtOAcq/KRo2zpUrJNtF2qsDRBx9QgN9NBfwhaEiR0O0N9z3AXJg91k5hjBQ/Yun
+	/EcHox4A85BtM6Ggm4uUKQqFG
+X-Received: by 2002:a05:701b:231b:b0:1b2:67f9:43cb with SMTP id a92af1059eb24-1b5f3859a6cmr2655473c88.17.1796746531845;
+        Tue, 08 Dec 2026 08:15:31 -0800 (PST)
+Received: from localhost ([186.158.238.108])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm43578189c88.15.2026.12.08.08.15.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 08:15:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,39 +88,202 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 13:15:26 -0300
+Message-Id: <DNFHHJ607RXV.155FQVKFOTYCI@gmail.com>
+From: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>
+To: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>
+Cc: "Alexandre Courbot" <acourbot@nvidia.com>, "Alice Ryhl"
+ <aliceryhl@google.com>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Benno
+ Lossin" <lossin@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Boqun Feng" <boqun@kernel.org>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ <k@chaosmail.tech>, <asahi@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
+Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
+X-Mailer: aerc 0.20.0
+References: <cover.1796745115.git.nico.antinori.7@gmail.com>
+In-Reply-To: <cover.1796745115.git.nico.antinori.7@gmail.com>
 
-On 8 Dec 2026, at 8:25, Qing Ming wrote:
+On Tue Dec 8, 2026 at 1:09 PM -03, Nicol=C3=A1s Antinori wrote:
+> The implementation was tested with a mock module and devices an in the
+> Asahi tree as well with a M3 MBP. I will reply to this message with the
+> code of the mock module and the logs to keep the cover letter concise.
 
-> A malicious or compromised NFSv4.1 pNFS flexfile server can serve
-> layouts that name 2 data server devices with overlapping but
-> non-identical address sets.
+Tested on a Raspberry Pi b3+. Here are the logs (I added some prints in
+the Drop implementation of Registration that are not present in the
+series, also removed timestamps from dmesg):
 
-I don't think this one needs a malicious server.  Two ff devices with
-overlapping multipath address sets will do it, as long as the trunking
-test then fails for anything other than DELAY (a connect timeout, a
-server-owner mismatch).  I'd drop the threat model from the changelog
-and just call it a race between concurrent DS connects to the same
-nfs_client.
+$ sudo modprobe ./test_subdevices.ko
+rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: paren=
+t probe
+rust_platform_subdevice_child rust_platform_subdevice_child.3.auto: child p=
+robe with Some(ChildDeviceData { _channel: 1, _endpoint: 11 })
+rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: child p=
+robe with Some(ChildDeviceData { _channel: 2, _endpoint: 12 })
+rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: child p=
+robe with Some(ChildDeviceData { _channel: 3, _endpoint: 13 })
+rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: finis=
+hed parent probe
 
-Leading with "a malicious server" tends to end the review before it
-starts.  The client trusts the server it mounted -- a malicious server
-can already hand you whatever data it likes, hang every process that
-touches the mount, or wedge state recovery, so "it can also crash the
-client" doesn't move anyone.  A race that a normal multihomed setup
-can hit on a flaky network is a much easier sell, and it's the more
-accurate description anyway.
+$ echo -n "rust_platform_subdevice_child.3.auto" | sudo tee /sys/bus/platfo=
+rm/devices/rust_platform_subdevice_child.3.auto/driver/unbind
+rust_platform_subdevice_child rust_platform_subdevice_child.3.auto: rust_pl=
+atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 1=
+, _endpoint: 11 })
 
-> +	else if (status != -NFS4ERR_DELAY &&
-> +			rpc_clnt_xprt_switch_has_addr(clnt,
-> +				(struct sockaddr *)&xprt->addr) &&
-> +			!list_empty(&xprt->xprt_switch))
+$ sudo rmmod test_subdevices
+rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: rust_=
+platform_subdevice_test: parent unbind
+platform rust_platform_subdevice_child.3.auto: Unregistering...
+rust_kernel: Unregistered device
+rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: Unregis=
+tering...
+rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: rust_pl=
+atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 2=
+, _endpoint: 12 })
+rust_kernel: Unregistered device
+rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: Unregis=
+tering...
+rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: rust_pl=
+atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 3=
+, _endpoint: 13 })
+rust_kernel: Unregistered device
+platform rust_platform_subdevice_parent.2.auto: Unregistering...
+rust_kernel: Unregistered device
 
-rpc_clnt_xprt_switch_has_addr() is the wrong test here.  The only time
-the tested xprt is already in the switch is when we're probing an
-offlined member, and there has_addr() is always true.  I think testing
-xprt's membership in place of has_addr() fixes it without the extra
-condition.
+And the code:
 
-Ben
+use kernel::{
+    device::Core,
+    driver,
+    platform::{self, Child, PlatformDeviceId, PlatformDeviceInfo, Registrat=
+ion, Root},
+    prelude::*,
+};
+
+const PARENT_DRIVER_NAME: &CStr =3D c"rust_platform_subdevice_parent";
+const CHILD_DRIVER_NAME: &CStr =3D c"rust_platform_subdevice_child";
+
+#[allow(missing_docs)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[repr(C)]
+pub struct ChildDeviceData {
+    pub _channel: u32,
+    pub _endpoint: u8,
+}
+
+struct ChildDriver;
+
+impl platform::Driver for ChildDriver {
+    type IdInfo =3D ();
+    type Data<'bound> =3D ();
+
+    fn probe<'bound>(
+        pdev: &'bound platform::Device<Core<'_>>,
+        _id_info: Option<&'bound Self::IdInfo>,
+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+        // SAFETY: Registered as `ChildDeviceData` in the parent
+        let data =3D unsafe { pdev.platform_data::<ChildDeviceData>() };
+        dev_info!(pdev, "child probe with {data:?}\n");
+        Ok(())
+    }
+
+    fn unbind<'bound>(pdev: &'bound platform::Device<Core<'_>>, _this: Pin<=
+&Self::Data<'bound>>) {
+        // SAFETY: Registered as `ChildDeviceData` in the parent
+        let data =3D unsafe { pdev.platform_data::<ChildDeviceData>() };
+        dev_info!(
+            pdev,
+            "rust_platform_subdevice_test: child unbind with {data:?}\n"
+        );
+    }
+}
+
+struct ParentDriver {
+    _children: KVec<platform::Registration>,
+}
+
+impl platform::Driver for ParentDriver {
+    type IdInfo =3D ();
+    type Data<'bound> =3D Self;
+
+    fn probe<'bound>(
+        pdev: &'bound platform::Device<Core<'_>>,
+        _id_info: Option<&'bound Self::IdInfo>,
+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+        dev_info!(pdev, "parent probe\n");
+        let mut children =3D KVec::new();
+        for i in 1..=3D3 {
+            let data =3D ChildDeviceData {
+                _channel: i,
+                _endpoint: (i + 10) as u8,
+            };
+            let info =3D PlatformDeviceInfo::<'_, Child<'_, _>>::new(
+                CHILD_DRIVER_NAME,
+                PlatformDeviceId::Auto,
+                pdev.as_ref(),
+            )
+            .set_data(&data);
+            children.push(Registration::try_new_full(info)?, GFP_KERNEL)?;
+        }
+        dev_info!(pdev, "finished parent probe\n");
+        Ok(ParentDriver {
+            _children: children,
+        })
+    }
+    fn unbind<'bound>(pdev: &'bound platform::Device<Core<'_>>, _this: Pin<=
+&Self::Data<'bound>>) {
+        dev_info!(pdev, "rust_platform_subdevice_test: parent unbind\n");
+    }
+}
+
+struct SampleModule {
+    _parent_driver: Pin<KBox<driver::Registration<platform::Adapter<ParentD=
+river>>>>,
+    _child_driver: Pin<KBox<driver::Registration<platform::Adapter<ChildDri=
+ver>>>>,
+    _parent_device: platform::Registration,
+}
+
+impl kernel::Module for SampleModule {
+    fn init(module: &'static ThisModule) -> Result<Self> {
+        let child_driver =3D KBox::pin_init(
+            driver::Registration::<platform::Adapter<ChildDriver>>::new(CHI=
+LD_DRIVER_NAME, module),
+            GFP_KERNEL,
+        )?;
+
+        let parent_driver =3D KBox::pin_init(
+            driver::Registration::<platform::Adapter<ParentDriver>>::new(
+                PARENT_DRIVER_NAME,
+                module,
+            ),
+            GFP_KERNEL,
+        )?;
+
+        let info =3D PlatformDeviceInfo::<'_, Root>::new(PARENT_DRIVER_NAME=
+, PlatformDeviceId::Auto);
+        let parent_reg =3D platform::Registration::try_new_full(info)?;
+
+        Ok(Self {
+            _parent_driver: parent_driver,
+            _child_driver: child_driver,
+            _parent_device: parent_reg,
+        })
+    }
+}
+
+module! {
+    type: SampleModule,
+    name: "rust_platform_subdevice_test",
+    authors: ["Nicolas Antinori"],
+    description: "Rust platform subdevice registration sample",
+    license: "GPL",
+}
+
