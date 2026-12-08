@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751652;
-	b=wO41kTc3fCOORoTxrm/3Ehx8A6aLg5dxrU2y1Am2D5Bg8RHYl/8zzKj4hSAOMSbiidok
-	 N6WgztBZKcAYrDfSL74ZMxNMBXNL9k6WESsZuTv3z+9EZQ+pyi7p/OloM82/JRs/Wrz9r
-	 8UJkyKmRRU6I+h2cgiFXVMz1NdvaM24fxYcJKFQmkM4WrZ3tEE1NXtuKgseGCqpp4qm0Y
-	 QZyESPz7DFj8eL/NorI1cCdLmd2PBJtrn1afYcAlLmqNmiNgdq8MHwnjcHgpDPDVIW2IP
-	 tWdR8xYQxf+aoEIHvImk/wpiimABTfblmHcZ6eGoa16y33qQn3XJ2fzH0KtlYleQYBg==
+	t=1796751654;
+	b=epBinzgrNf6ZilWXEMfjw8sw82h8b1KGAQg9qskXHoUiHQGv7D4/lnc5WXJxqjZvNvnS
+	 D4U2vZgWX7nu75H4pSqicd4xUuAOKkz+qGIkky63Uof+zAobVGkIPsSJDr30GhWziZA7+
+	 0dFhDmoxx3GUIvor9Ps1nped0I9zonGS+vScm050/jm173foRbnvw7vvUHs2l4hwnERX4
+	 OUEBqEjhVbJ1BBsb0j9XsavTv5/tIzSmNSnzrN5gtLI1xzyUKG/JSitJyM7qE8EReliDI
+	 N0GLgfavrdFSZ/Xcz90VOkUj60m61mnuN5zOZnI+NthfgZKkw6GzzBoPhOexnOdZhzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751654;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=FPz/EBYyeDh2I6eTeQWujmJYccqz4NmWa8bpT2US9+0=;
-	b=p4XAfdOFZIbvaSj/J9HSu7XaxOBLjdn1qQrDKjA7OP3JShcdTI3U6RXJZpDFcDc2bIzi
-	 xRFxdsLskaVzHhSLwQtFkPnC/DrxMq3iwkCIZIzROj3SWw6H+xC+HxSHoqPoVe/MVXMI3
-	 cNTkNOJS/tfUJzYR25gBQvF0LolkB1BvyhIYXcVMqlHu/tKvwQF0fJy23u0rdOx0KCDKe
-	 pj7M/eFi5BgtLbTiBkKT/QztsV4Z8wrxaWQG5aWYEMVD5M7LDw4hto1ZhHtYtNEd5KPQz
-	 o/iO+Yd05nP2dd1TOO6kqvcVLJhYsS/vMxk5Gy/KL+Ji3sIsEyjmZiAQp38krMVJuOQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vaUXZXhJ2/oR81S1DBpoHyAoxq+8DQTxky6ZNrKwTVk=;
+	b=nLBvMJsFvIz5ju1Wrws0x71ipMZnz9thQiZlz5Aw8szNs9/g6FgasUTuiMjM9VSVk+ce
+	 +Oxqgi5DnJ47r3mL0ah5Pe8oCQeT++jAkC+6eBKdqPZfY2MB90HnvGiomhXlpR/1R8iJ/
+	 KM5ZI1rk+0gabv398PuoGQcs+QIXmJfYxd3eBqtX3y87Frz4WIvV8wZ82baPXz1M60cih
+	 1gyVwaBSrk8lVXAgUhGXelJ+NsqUX4R9eoAK1/HeU7X3NEgGiExbxdDjWX/5H/3UXuLNO
+	 /Es7H547/wBOjNTywVwTfUIlrVwVM/vIq6bn457G5fPEherqxB+8GqPzfQOIM1qvhzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="hFF/YAIB";
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fXNn8y/u";
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D95606A339
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D95606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE528606A6A0
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:40:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE528606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hFF/YAIB
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4a7de733fa9so5569029b6e.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:40:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fXNn8y/u
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f02ee04378so817875ad.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:40:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796751651; x=1797356451; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FPz/EBYyeDh2I6eTeQWujmJYccqz4NmWa8bpT2US9+0=;
-        b=hFF/YAIBLbxTl8eWmhvBpldchhICeb+u/pC9XNOlgEy2+kpufOA7FET+G/rLCg6D3T
-         gRYe2zfauB/aIsDPz3ErE8HvuYFxu03VrbbSe/G1tXw7XAQPm/9p4ydsBEytFIlEAwpo
-         +rOkns5PhCUTzyQCiLiC3AQiGdDn/iGEryKht8fGVWOmQXt3G+6n67Ywfp3a31QLY16f
-         56OpZVLcIY0ni5PBKbA6ZdVVob+oHKUkNFFO38VB/MQ4rUXcvY/m9smhDdcM0wkwOCQO
-         AFMlvCAAVgxjrXieawYUKtIJomQrcxN5UbGaxUkbdNZb+qRC+JVIXXcPO6ZHyEwVXwkI
-         doFQ==
+        d=gmail.com; s=20260707; t=1796751653; x=1797356453; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vaUXZXhJ2/oR81S1DBpoHyAoxq+8DQTxky6ZNrKwTVk=;
+        b=fXNn8y/u/IWwlsSkLpEMWGvXgw0S+WQZxqC3cL9FxVlnIgHgTaaTDhgrJMZd2sVX+s
+         8rtX+O3dYEqSaPENXFgzDdhkMUvWUg/0ZdfJY429mRbNsvqzQXcMyBkGYiGsJpfP2T+G
+         g3/uHgagEjMdF9zRHt949Lvoe2vlC9hLO82w0hS4qK7QJgZA7HyNF2K5OtNoPX5tAU4H
+         uhzDmN3oSEK18t/MpaA/3ZlkV/BLwQ9Hpma7VXAYuY2xVW1BFevlnZ/uGiXV9XkS+5Xm
+         d2cgt2QrjFu1Ge8wSUOTQAwdXygQhCtbnCB/fy2Drn6HRCrLHn1kqTPpMvh3AbLju1KG
+         95xA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751651; x=1797356451;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FPz/EBYyeDh2I6eTeQWujmJYccqz4NmWa8bpT2US9+0=;
-        b=fh8w0XVhiiq39Cg95n0zlNjEFY89+SVXp6OKW2jdep/mBY1X9ikOJXnCeRq63jYr4V
-         xTCpIgeYXAVch0beKqIAkNmzhG5GeCbGIaD7BktLOAAnr2YvDRRVxgyqERDbHhrf05Mh
-         rs+NINTnA66tL8T0CNfOboZSVeDGeutWWaAvOU0/LkrvR7pe54p3cVP+IKWhLBJf6e+s
-         VNjfp7P15DANf1EKkZI8599fsoKur6CU4W6i5O2s0lrImLqkS75iv4bCZdRlIba94SPt
-         pB1GKtt2gCyYGPuaS1qcEN6adb4s5f9NUJUmUZzen8gKZF+f94Q7gjSq39h8PD/McHAT
-         kXMA==
-X-Forwarded-Encrypted: i=1; AL+hErG+b1laKsA67bI8ow4zapVtfMapMdtkvY0bqx31vzw53ggaqBaOMJn/OohdfXkLHsZLPcfSYBilWLPf4ww=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tbcNWZDXFrPyGnFDirN2x2OqYUli+H7P2yQ3keefkplCUvnyF
-	nxpO+N6wl6F4NyXdJsSJs3JZsJpyobmIjDh5cPR3fJ2tmGrZO85mIc6b2afq4sdSMBiVNejk1iN
-	EejsJLMm59wdpQ8txlZnKbGX6YYu73g==
-X-Received: from iocou8-n2.prod.google.com ([2002:a05:6602:c308:20b0:9e3:4b87:936d])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:13c7:b0:4d6:90f3:74a3 with SMTP id 5614622812f47-57f93efe462mr65848b6e.46.1796751650357;
- Tue, 08 Dec 2026 09:40:50 -0800 (PST)
-Date: Tue,  8 Dec 2026 17:40:49 +0000
+        d=1e100.net; s=20260707; t=1796751653; x=1797356453;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vaUXZXhJ2/oR81S1DBpoHyAoxq+8DQTxky6ZNrKwTVk=;
+        b=IBR2dMBEWcwqPZ9HtRA3EIu1K3f11afAyeqDTfYcTbGQFLiGnMjuuhURzx8PSZHxgO
+         9pp/HlAXfknayBK57LGkuQi58oW/djYTGcQR/b7t00yGlbW/Ltc/hbe2jxuvyfPTpnFd
+         mSaWxOHgUROOLwsK98idNCt9COuU9KsiTABuFvSc9XXp/wnI6cCJnGbTYRKE+r0OrOjx
+         GybWcMHBQ8dnNWKmyAi5bHCJOgw0dJQbCs580RtpGU2wbzzxszIGSGX+VLZ70WmAOroK
+         4KzZcGAVIfOkR9uNHGhYloDsp2i6icvnNhPFPAoob5uuy2N08WQh0TmIyX/79rr+cs1+
+         wN8w==
+X-Forwarded-Encrypted: i=1; AL+hErGBjm1czmeErBu4/be6oHbDY9QV9gW5MVIQR1EgIn+Dhb484A4enr35ztt7AIWPxfNk8X2E0UN62GIcp+E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCv3axvmMrNMFNRsHeOkvEdC0aJaLF1Uwc0c7X7pTErYa/8Vz1
+	AaAbh1c3fnVAtg3DJw7c0GZC76mGYH3riaWEws39aENfoGzBvtBKxCU=
+X-Gm-Gg: AZFdTZe8gOrET5Y/imEZb0BgoH3xYgoru6uDt9p1Q5Uz+ryg+uBQruCGy4fXJ/44hAq
+	Iqg+KHpZhajCEPJh8vtWqzidgasTME3AIacK99cF8WVIcCqEhF8z8g5/rfOXKH1Ap5PfhyEhl7+
+	Fkf0oRI6yvrkD2uaFYie0GZWt+SQt0QBEmM5sdER0AOMEY/Gcbq7wIzEjVIYv7+Jfm9x49Pf5xR
+	7kgZlNxwHND5ujByE7GrVpebth4YBbohC+zfcXvxpYD12/hznRxIol+Unl+DORZk+vEZedNa1Y4
+	Y8djMe/q7z0OYg+9SuVbqauNRLoPDHiXktU90wx1D4BLDPFbsSNNXJaVZ3zGZk8GB+VjztVyA42
+	/yFj2V6dyvkMiioPdXprGbp+sliAB+g+eF5Zp/GYDcAwbfCl2dfgaJOwrP8sZjHVBlnJb7vJ5il
+	3R8YuuHUm3HaNB35a/1OvkiD3N6lsiWTmJvlCxcq+HWQMLG7xrn0w4N6pNWhaZhDe1+qdG28BIC
+	CjufQcN/9VWdNDXm/Tp2ZwEPgRfpBkpOpT2FSwYh/k8c0+bIkshbu9XIsvHR1tZA3u5fxyP6VT5
+	Cc4ufrB6tDuIqZQcQ0I7j6z3vudNd/Mzw/4/KUY2A4VPX0KEyNJgDAzn8hbMetUG0Z/C
+X-Received: by 2002:a17:903:41c2:b0:2ed:3ca1:848d with SMTP id d9443c01a7336-2f1ba168915mr150176525ad.25.1796751653346;
+        Tue, 08 Dec 2026 09:40:53 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79904d6sm70903155ad.76.2026.12.08.09.40.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 09:40:53 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Sean Wang <sean.wang@mediatek.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/3] dmaengine: mediatek: mtk-uart-apdma: Fix channel unregistration on remove
+Date: Wed,  9 Dec 2026 01:40:45 +0800
+Message-ID: <20261209.dma.179674684729.76181.9303558247913646915.1@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
+References: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,75 +104,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208174049.1624612-1-zhenwenliang@google.com>
-Subject: [PATCH v2] fs: order the i_readcount increment before the
- break_lease() check
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	linux-fsdevel@vger.kernel.org
-Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	Mateusz Guzik <mjguzik@gmail.com>, linux-kernel@vger.kernel.org, 
-	Alexander Aring <alex.aring@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-A read-only open increments i_readcount and then calls break_lease(),
-which returns before its smp_mb() when the inode has no lock context;
-that check is an acquire load, which orders only later accesses, not the
-earlier increment. So on weakly ordered CPUs a racing
-generic_add_lease() can miss the new reader while the opener misses the
-new context: a write lease is granted although a read-only open is in
-progress. The lease side is already ordered by its smp_mb().
+mtk_uart_apdma_remove() calls mtk_uart_apdma_free(), which deletes every
+channel from mtkd->ddev.channels, before dma_async_device_unregister(),
+which finds the channels only by walking that list. The dma<N>chan<M>
+channel devices are therefore never unregistered and their
+chan_dev->chan pointers are never cleared. After root unbinds the driver
+or removes the module, devres frees the channels while those devices
+stay in sysfs, so any local user who reads their in_use, memcpy_count or
+bytes_transferred attribute reads freed memory. The channel devices and
+their per-CPU counters also leak, and a later bind that gets the same
+dma_ida id fails with -EEXIST.
 
-The window is narrow: the first lease or lock on the inode, a read-only
-open on a built-in filesystem, and no barrier from LSM or fanotify hooks
-(not audited). Add smp_mb__after_atomic() after the increment.
+Unregister the DMA device before calling mtk_uart_apdma_free(), as the
+probe error path already does, so that the core unregisters every
+channel device while the channels are still on the list and still
+allocated.
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
+Static refcount analysis identified the problem. An LLM assisted with
+code review and patch drafting.
 
-Fixes: 087adb4f0f91 ("vfs: dodge smp_mb in break_lease and break_deleg in the common case")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Fixes: 9135408c3ace ("dmaengine: mediatek: Add MediaTek UART APDMA support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
-v2: add comments in generic_add_lease() on the barrier pairing and on
-why writers need no barrier, as suggested by Mateusz Guzik.
-v1: https://lore.kernel.org/r/20261205132700.3482493-1-zhenwenliang@google.com/
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_ARCH_MEDIATEK=y CONFIG_SERIAL_8250_MT6577=y CONFIG_DMA_ENGINE=y CONFIG_DMA_OF=y CONFIG_MTK_UART_APDMA=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: on MediaTek SoCs with the UART APDMA node (mt8183, mt8186, mt8192, mt8195 and others), root unbinds mtk-uart-apdma through sysfs or removes the module; after that any local user can read the stale dma<N>chan<M> attributes.
+Allen's DMA bottom-half conversion also touches this driver. It changes
+how bottom halves are stopped and leaves channel unregistration order
+unchanged.
+https://lore.kernel.org/r/89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com
 
-Reproduced on Linux 7.0.0-1018-gcp (Google Axion, Neoverse-V2, 4 CPUs) with
-a userspace test on tmpfs: F_SETLEASE(F_WRLCK) succeeded while an O_RDONLY
-fd stayed open, 277 times in 1,581,000 attempts. Not tested with the fix
-applied (the test machine cannot boot a patched kernel).
+Arina Kharlamova's UART APDMA patch fixes runtime PM accounting during
+channel allocation. This patch changes driver removal.
+https://lore.kernel.org/r/20261201-s2p-c03-v1-1-1db0d74a538c@mbzuai.ac.ae
 
- fs/locks.c | 3 +++
- fs/open.c  | 2 ++
- 2 files changed, 5 insertions(+)
+ drivers/dma/mediatek/mtk-uart-apdma.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7f..9a32eec 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -1977,6 +1977,9 @@ generic_add_lease(struct file *filp, int arg, struct file_lease **flp, void **pr
- 	 *
- 	 * We also add a barrier here to ensure that the insertion of the lock
- 	 * precedes these checks.
-+	 * Pairs with smp_mb__after_atomic() in do_dentry_open() for readers.
-+	 * Writers need no barrier there: atomic_inc_unless_negative() in
-+	 * get_write_access() is fully ordered on success.
- 	 */
- 	smp_mb();
- 	error = lease->fl_lmops->lm_open_conflict(filp, arg);
-diff --git a/fs/open.c b/fs/open.c
-index bb484b0..f3a7596 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -957,6 +957,8 @@ static int do_dentry_open(struct file *f,
+diff --git a/drivers/dma/mediatek/mtk-uart-apdma.c b/drivers/dma/mediatek/mtk-uart-apdma.c
+index bf242c4c262f..d1d3a3a20fc1 100644
+--- a/drivers/dma/mediatek/mtk-uart-apdma.c
++++ b/drivers/dma/mediatek/mtk-uart-apdma.c
+@@ -579,10 +579,10 @@ static void mtk_uart_apdma_remove(struct platform_device *pdev)
  
- 	if ((f->f_mode & (FMODE_READ | FMODE_WRITE)) == FMODE_READ) {
- 		i_readcount_inc(inode);
-+		/* Order before break_lease(); pairs with generic_add_lease() */
-+		smp_mb__after_atomic();
- 	} else if (f->f_mode & FMODE_WRITE && !special_file(inode->i_mode)) {
- 		error = file_get_write_access(f);
- 		if (unlikely(error))
+ 	of_dma_controller_free(pdev->dev.of_node);
+ 
+-	mtk_uart_apdma_free(mtkd);
+-
+ 	dma_async_device_unregister(&mtkd->ddev);
+ 
++	mtk_uart_apdma_free(mtkd);
++
+ 	pm_runtime_disable(&pdev->dev);
+ }
+ 
