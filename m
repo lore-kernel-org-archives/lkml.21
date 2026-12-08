@@ -1,45 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689382;
-	b=S35tSWxZ0Hy88aXB1AAKO4epe/xiaJLmOzPnVrHVfObzim5awFPJTLyFE1Svi6GrWQGE
-	 QcRePHnLnDJG73UTTM0c7LpE0hB3mqAnW3qGocYpI3Qc/LiQUMm1aRwo6qONvXKYiEgHt
-	 25ugLErEqgi4yM8A0lG2ymz7DGE6M2QQcT+V36uinfvMd8OcT8MerWBCBseHouQlpGfcW
-	 BsuqlVDc450XX8dwtNdkt7sIVaTn1zKFbmlA17mSVhsQfB9xmo6Y4lIl5/zBf8/tpdrND
-	 YtLMmTVH39X7WOqng634GavNxa7/KMaylMV9DbBZKd0GPhN2AV9eQxOjGjaVnpkbz3w==
+	t=1796689410;
+	b=Zvw/D+ehrKlYmpnifv0uuU7SRQhC9GKmMYnD6Wy6I5EZnDKAtxEIzi6P7yiE+Oz5bRf1
+	 JsOpsyrMPUOIADnSCUoQidOhWPWwUYjeUClJ4DG0V00J8CwRMfItevGk/B45cmnDWrMwN
+	 fnASTNXEUKvPOVEskMF9Now54j6FgxYRqXQqoauuCUufv1RUL4+D8EXp8GYI5OPN20fxl
+	 W/ZXmZGkDTwqGV36Y3NxySBrvQJYkH3vwljVc8pOwtr7PKFzyVoMVcGazjSlGPqN0rTp0
+	 ii1uDV8cQJvxwb4jSMLlR0ZO1DrqVRUud8Map7pwkFu6S7x0f0mvpmYVcSMCULyZGNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689382;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
-	b=Dp1KzMEXYMNk4bxYr+Tb4xT8rqb2mcgGaPM0l7vOWeWPHYyxSrSJO44M74xp/igZxtdV
-	 RL3fA9PgA9BcBDMjXlDv0c7fKDcjhiotzuM1HG9vXmej5FcTWdQcA1VL3akNOvvyQT4oe
-	 aLdOOpdUld4AFz/CLZ52e1EgTZHVaSHPtkwf9CJ0Pus46Vvf0fljwHw+OP7bKMhiPn9v8
-	 NPeNih/ZbR6uY3y4m6CFlRuoX6H85ityUuBn23EosPmRDQxy42Ua3nVHMm0MJJ0c5XIDb
-	 91KdnZsILk+i0DMk/SWGr4edVU/aB6LVAppb7SQ7w8G9LrHk6I/eRkB0jT03Z/U2JPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689410;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=ydVveT/QE5E15AuZHenYtPeL7ppfl5GILLUHUmxM4gA=;
+	b=MD7xGZBXaEUFRt8xCwJJnK1t2v/hDb1DRVPQ8TQzwVjPhQzisskTurt2Y8gpYwEWN6R3
+	 HnUPpiYt6u3ZJZyNWX6nrEgONRGK72kx19DjCw5Oy45x/7cDKLlKBnb/hqZuk1Ohjx31R
+	 oavxkrl02eZJsoRLYIFEmOVouzg43SnZ+mmjeE5RtgWQ35L+jQgOC7fKSZIt2lVIFnpRT
+	 4q+H5WIJ8snODxO8bMYdqZ8faRciGqmdX7Xl0S5y6LlxOzI9ZcTWjlhZP7Hiy4veUvDHH
+	 JMHXL7LY3qHvlrcJrPDgMYwjKwDVXysvyfXfkJb/VKjTulVAOg5xVg/GMijKopBVzqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20526606A31D;
-	Tue,  8 Dec 2026 00:23:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 122061F00936;
-	Tue,  8 Dec 2026 00:23:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796689382;
-	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=OqUd2uDYfm3ChSwRCBQ2ecxn5NNiLbeBo64zbSWzxMn00zeV8u+jjFCZEvrhj4fk2
-	 UIu4xsvrcCXWdgsFmkGyfYqcFL0kk/lo88ySk8YjNKVaFigXGZMX6r9zxYbhEBAWtG
-	 Gu8spdGt7CJt+HuUtbElFiPrbYnMSuun7FFw/8sVrHAhq4Vezyj7nQuP2naRAMivbW
-	 rfFAzNBFltajEbwXV80uSxijUePi6fGMIZd4OsItBy+YZV53YIf4qkEBkIbFPB5uxK
-	 gj+Q+4fQcAuytPiD1f3T7DQj+wl76tvGUQ1wnPgY19j11rMRT4TvvuRUm6vkoIl0N8
-	 VXZ5SImTr7BLg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC3D606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEC3D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-949680e6d83so350070485a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:23:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796689409; x=1797294209;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ydVveT/QE5E15AuZHenYtPeL7ppfl5GILLUHUmxM4gA=;
+        b=NC0sbXKmwKyFIJnQkHuMqEKYu2SBBJr4aniAk3fFgMyLp4jZ/XO2tWa2GisGFAabZM
+         vzhTuOFT5lozIklotC0WfPz4mW8OQrSwlvbsoTjtIKD4yQIu65uxJTzWN6eJRrXTc2pw
+         akss5zo7S++m/3t8lIhbf3QkbDPZoUW2PnUL8ncW4y8KkJMUorpPqAwIPyK9KmXGNR5Y
+         /S6cHJ3Cn5jlca79xULHMMFIcuWlbwb9ql0N4Rws7xQ5wnJpreQvR4xuvnT25kAsWXHC
+         BDiRnFKKWpNHme+RvLz7LYi8555hCVsh8PKbcXBRZrbwb3XESuQZXYDMNyFu1jToL1pU
+         rnFg==
+X-Forwarded-Encrypted: i=1; AL+hErGG+Hf4Gu3GlcrsVcCqf+m1/V5YUZEe2jIc/smeXyHwzakCFQTvRsgRgE/IG2AJxmIuf+9DFDT6/STThb0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/W4D76c3m8n4n5L+Ab86Gx6IJ+QQgCj+LBKyQpZ9A8Jm0r/jeJ
+	eXYN2QIf4vIImGyoA3l5Ughpk3TOUFrHtSt05CZweZTIN8YxCP87/KPy
+X-Gm-Gg: AZFdTZcO+SHu/2nl5PoLBhj5O+NzL5ggTc6mfjX8yiI3YONu+z5bXjqwb23dy05aLnw
+	gLWJaremPD8HOHERMzXnupyBLNjaFsVwMN1LUNAC2wrRptQmtwnBpfRw97YPvsIJL2SgV91s/yY
+	tm1mb+El+v9lhJ6ZtVSYkvzk7deZBSTgAxr3WA1itbhBkkyHMLpyiZZ8vxI525X3frAhQdaSAyU
+	QKjReg8yLRXQaRF0f2WM5y+RoEwa2oej2Kpp6i/EBG7nb1QEtD70d+Vtlc3WHXSvgBCNz1SSwdI
+	6Rna8kMJHrEY1YfnIsqLK0JNi/T76N0Y9oPQtZUZULZLrJuCyoYvfQcAXn7i1vkxCxijZEJ3PRn
+	3CQsYkspld8c5IPDinnwa57x2w3mCOhdA0t0F9WIQpmhrUInvUgpiPUXvd91LUU/GgnpRmIxu8o
+	BBJM6YBtYvrX4KliwsAn1IW/zhrYcIIUtByfVMt77bLRZHqevOnDrwG8UekR++VvKpfuJl5v7aH
+	lC0hMz81JcpR14gfldtbQIZfMa2YMNpvoBY6bHcg0d/mHIyEluLD38OUCJX3TxkqqC3SUtq7nP5
+	2Mq9xr+g1k3RMK7yzqh4b8ORccyMvL8jiODsJJ5tT0qjswyXBczzwdTMrpvCTSq3Nl2KLZTK8YS
+	D4lmSD7h2AZPiNVp2kDpNNEMfqz84giav5lB1sOP1kNZr3lyLr6rPrg5T19NOVepim6z2yz0ilG
+	zyHkdqIHrE0GPjURDG/tO02Z0=
+X-Received: by 2002:a05:620a:4606:b0:949:a254:706a with SMTP id af79cd13be357-94a827d7337mr2046744685a.14.1796689408709;
+        Mon, 07 Dec 2026 16:23:28 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4b93efsm1046287685a.20.2026.12.07.16.23.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 16:23:28 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Subject: [PATCH iwl-next v3 0/4] e1000: phylink for the Intel CE4100 GbE
+Date: Mon, 07 Dec 2026 19:23:19 -0500
+Message-Id: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,111 +80,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
-From: Brian Masney <masneyb@kernel.org>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- andriy.shevchenko@linux.intel.com, lee@kernel.org, 
- mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
-References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
-Date: Mon, 07 Dec 2026 19:22:53 -0500
-Message-Id: <179668937303.102703.17716783764338773590.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3126; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=tt5SUBzV885XNOVX5fGgmLgQ+cD+5iTRe2UOgbCwmHs=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfe9uXG7RYMb4fJV46pnlVTnJTe2B/G//i3mlqz2tC
- TkgtO5ORykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABPhXMfIsCOogZfN8rP25NUb
- W/6+CpIIePFgV1bf2jUVa25/DQm0jmFkuJdfJhp26+rUwpwz357wbml2FVh7QfRN/qp3/3i3R86
- N4AUA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/12NQQ6CMBBFr0K6tmamhKa48h7GRSlTqRAgFCuEc
+ HehbpTlz8x7b2GeBkeeXZKFDRScd127jfSUMFPp9kHcldtmAoRERMkJAYD31dy4tuZ5mRljclV
+ om7ON6Qeyboq+G3Pvhrc0jez+vfhX8SQz7rr9t3J+7IY5pgNGIlYE4KESkAMXSNKiUSg1XEdqt
+ K7PJYUoD+IXT4+42HDQyirIMEtl+oev6/oBvR2TFAYBAAA=
+X-Change-ID: 20261116-e1000-phylink-9d5ccc98baf9
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-Hi Tian,
+The GbE of the Intel CE4100 family (PCI 8086:2e6e) has an RGMII
+interface, which can also run as RMII, and its own MDIO controller.
+e1000 only handles a PHY it drives itself, so a MAC wired straight to a
+switch port fails to probe, and a PHY on the bus never gets its own
+driver.
 
-> Clock cleanup walks the parent chain with clk_unregister(), which
-> does not free the separately allocated providers. It also misses the
-> enable gate when divider registration fails before updating the chain
-> head.
-> 
-> Track each successful registration and use its matching destructor in
-> reverse order. Export the fractional-divider destructor for modular
-> LPSS users.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS devices")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> ---
->  drivers/clk/clk-fractional-divider.c |  1 +
->  drivers/mfd/intel-lpss.c             | 29 ++++++++++++++++++----------
->  2 files changed, 20 insertions(+), 10 deletions(-)
->
-> diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
-> index c8e00d75cd14..c8a480d0246b 100644
-> --- a/drivers/clk/clk-fractional-divider.c
-> +++ b/drivers/clk/clk-fractional-divider.c
-> @@ -330,3 +330,4 @@ void clk_hw_unregister_fractional_divider(struct clk_hw *hw)
->  	clk_hw_unregister(hw);
->  	kfree(fd);
->  }
-> +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
+This series lets the device tree describe the link. Patch 1 documents
+the node, patch 2 hands a fixed link to phylink, patch 3 registers the
+MAC's MDIO bus and attaches a PHY through phylink, and patch 4 disables
+EEE, which the MAC cannot do. Without these properties the link is
+handled as before; E1000 now selects PHYLINK.
 
-This would need to be a separate patch. Take a look at commit
-39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
-APIs"). clk_hw_unregister_fractional_divider() was added to
-include/linux/clk-provider.h, however it wasn't actually exported, and
-is not used anywhere. This looks to me that the original intention was
-this should be exported.
+Tested on two CE5300 boards, on a backport to 7.3: one with an RTL8211E
+(1G and 100M, MTU changes, ifdown/ifup, VLAN filter and offload changes,
+pause, autoneg restart, PHY LEDs offloaded to the netdev trigger), and
+one wired to a BCM53125 switch with a fixed link (1G through the switch,
+STP). v3 ran again on both with lockdep and CONFIG_DEBUG_ATOMIC_SLEEP,
+without warnings: the same tests (VLAN changes on the switch board
+only), MTU changes while the PHY was read over MDIO or renegotiated the
+link, and three suspend/resume cycles through pm_test (devices), after
+each of which the link came back. SIOCGMIIREG for register 32 now fails
+with -EINVAL. Wake-on-LAN can't be enabled on these boards, as the PCI
+function can't wake the system, so suspend with WoL and PCI error
+recovery were not tested.
 
-> diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
-> index 29f30ef0da99..d703c7b85129 100644
-> --- a/drivers/mfd/intel-lpss.c
-> +++ b/drivers/mfd/intel-lpss.c
-> @@ -81,6 +81,10 @@ struct intel_lpss {
->  	const struct intel_lpss_platform_info *info;
->  	enum intel_lpss_dev_type type;
->  	struct clk *clk;
-> +	struct clk *clk_root;
-> +	struct clk *clk_enable;
-> +	struct clk *clk_divider;
-> +	struct clk *clk_update;
+---
+Changes in v3:
+- 1/4: dropped "managed: false" (Krzysztof).
+- 2/4: suspend, resume and PCI error resume check netif_running() and
+  call phylink under one rtnl_lock() (Sashiko). phylink is stopped on
+  suspend whatever the WoL setting, so a PHY's state machine doesn't
+  poll MDIO in D3hot (Sashiko). phylink_up uses READ_ONCE() and
+  WRITE_ONCE() (Sashiko). A failed phylink setup no longer pulses the
+  PHY reset (Sashiko). open() leaves the carrier to phylink_start()
+  (Maxime).
+- 3/4: the MDIO accessors refuse register numbers above 31 (Sashiko). A
+  failed MDIO bus registration doesn't pulse the PHY reset either.
+  Resume initializes the PHY again before phylink resumes. An mdio node
+  without phylink is still refused: e1000's own PHY code scans and
+  resets the PHY, so the bus would have two owners.
+- Link to v2: https://patch.msgid.link/20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev
 
-The struct clk should be in the provider; these should be clk_hw.
+Changes in v2:
+- 1/4: phy-handle and mdio no longer depend on each other, and phy-mode
+  also lists rmii, which the MAC has. The driver still refuses rmii with
+  a phy-handle or a fixed-link, and an mdio node without either. The
+  fixed-link example says the switch adds the RGMII delays (Andrew).
+- 2/4: dropped the bool in struct e1000_hw that duplicated the phylink
+  pointer (Maxime). phylink is destroyed after the PHY reset in remove()
+  and the probe error path. The phy-mode error no longer names phylink
+  (Maxime). Probe drops the carrier before registering the netdev.
+  e1000_down() clears TCTL_EN under phylink_lock, and a link-up during
+  a reset no longer enables TX again (Sashiko).
+- 3/4: the MDIO bus is registered for an mdio node with a fixed-link
+  too, and the phy-handle can point to any bus (Maxime, Andrew). An mdio
+  node with neither is refused, since e1000's own PHY code would drive
+  the bus too. phylink is set up before the bus.
+- Link to v1: https://patch.msgid.link/20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev
 
->  	struct clk_lookup *clock;
->  	struct mfd_cell *cell;
->  	struct device *dev;
-> @@ -276,15 +280,16 @@ static void intel_lpss_init_dev(const struct intel_lpss *lpss)
->  		writel(value, lpss->priv + LPSS_PRIV_SSP_REG);
->  }
->  
-> -static void intel_lpss_unregister_clock_tree(struct clk *clk)
-> +static void intel_lpss_unregister_clock_tree(struct intel_lpss *lpss)
->  {
-> -	struct clk *parent;
-> -
-> -	while (clk) {
-> -		parent = clk_get_parent(clk);
-> -		clk_unregister(clk);
-> -		clk = parent;
-> -	}
-> +	if (lpss->clk_update)
-> +		clk_unregister_gate(lpss->clk_update);
+---
+Joseph Telaak (4):
+      dt-bindings: net: add the Intel CE4100 GbE
+      e1000: use phylink for a CE4100 fixed link
+      e1000: attach a CE4100 PHY through phylink
+      e1000: disable EEE on a CE4100 PHY under phylink
 
-I think a cleaner way to clean this up is to register the clocks with
-devm_clk_hw_register_gate() or one of the other variants available.
+ .../devicetree/bindings/net/intel,ce4100-gbe.yaml  |  90 +++++
+ MAINTAINERS                                        |   1 +
+ drivers/net/ethernet/intel/Kconfig                 |   1 +
+ drivers/net/ethernet/intel/e1000/e1000.h           |  17 +
+ drivers/net/ethernet/intel/e1000/e1000_ethtool.c   |  36 ++
+ drivers/net/ethernet/intel/e1000/e1000_hw.c        | 141 +++++++-
+ drivers/net/ethernet/intel/e1000/e1000_hw.h        |   6 +
+ drivers/net/ethernet/intel/e1000/e1000_main.c      | 369 ++++++++++++++++++++-
+ 8 files changed, 641 insertions(+), 20 deletions(-)
+---
+base-commit: 2c78a44e7cc8b2a45634d0979d8472d55fc8dc3f
+change-id: 20261116-e1000-phylink-9d5ccc98baf9
 
-> +	if (lpss->clk_divider)
-> +		clk_hw_unregister_fractional_divider(__clk_get_hw(lpss->clk_divider));
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
 
-It looks like you'll need a devm_ variant created for the fractional
-divider, which should be a separate patch as well.
-
-Brian
-
--- 
-Brian Masney <masneyb@kernel.org>
