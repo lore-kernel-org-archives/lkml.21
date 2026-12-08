@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753941;
-	b=1ZQdKuSJnDUgeN4Q0jCZAAQU0ue8uH17r8KrI1y4GKURA1JjFMqxKG7V9EehrIl9XHh6
-	 r6CM4XOp9eH1Iw5aOBp+zte+lRaj6y9XNz5gCN378MxFs59RAfBZ7EVkMawGJXhVrWIqF
-	 AFSH6g+V4WtltyTcG5ZxgflmXKwiUuNKyoxeTQf2SdFyY+HWUxP+rcnKsFDH39UyeHAhf
-	 IFwm9Q+EaqQJTgsZbu5bNZUqGi5XO3SmMhnLXm9KFTROyEE3nK6xutmupm8t0IbKLqDvr
-	 gmVGJAnHiWAiTjNiXf+E5yVT0vv5Mw3TYF0nEXsBnFga/05sbUzIGzg5gmszqB+7uwg==
+	t=1796754016;
+	b=aPv7ZGbGFpzfwuq73FN881VikWNjqxEV9xmHSiXRJfHNqMcYz1upfVQ6o8voj1C6Zrj6
+	 r36pED8i1seS1ttMJdpUjC+VQfxMMHHM1DiN1alpkykLmq8L3M0XAig5//PVF9redsKxh
+	 DECWAbw34AP8zYrcBJJUGsAOwbHbkBsj/GbjZsFcIaOS9eYAO0B/r1JVgBWlAAjb3rXfT
+	 JKQqeI8wKeYfbZ4LCWuSjt8cUhZ8a0eeNyQaIdm2f73zhjOUboUJK6s34yEVfjYFcoS5s
+	 +sQzt95nEL+c4hd2rqQzBvF+RrjE9Ox3T3hgmw3yueqPdBLeDO3dcDnklFQOIzn2VFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753941;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=U1rLAfPrrFoEPabL5I73RzZ4Lu5BYJRqs/WMO884U9M=;
-	b=Kgxz0s4LK7HpHJjygxTdaavSZCE7y1jJlvQnmNgilXKNV5BO5QARydZouhk/pCSvV1zs
-	 /o+FPouq7mfdqrnWKTI5m8yP8ZeQCXJljRTshWJM737uirNS9iPr7Lnw3UGXcpELraQhz
-	 4Ns5P1ODk0qmS3up1G1bgslhkTKL027Ek9m2W2DmrlENSNfc1sVo2zye200C5leXuLS8o
-	 rRpknp0oIIqKXNm4yLI8xf+VT9zptQ8wHqjf50VcVJ+SB5C+DKPr5y4U1RUiLZkZAApMI
-	 K8XrxqylJxrMQfqSL/d6kcXLwln6kW1yPqJEhKSLcbtBzIZD1MVmAJqshUHDS+dVeTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754016;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Izvguk0ySquxcQkfATm0WzQwZZCTAWYDIA7M32MTdWY=;
+	b=3eWjlk8aHTa6KUxG5u0Lg70la8+wsP/fyVTxvkXihL5+GdZNUim3DTwaro7Own8xVIgd
+	 63+AiiKsVQ7FUvIN/R8LNKmAtiHhbD4impTjXE7C2ASm7XjFp4faU9LYg2NDUlTJbDjef
+	 4fobR6zq67MWtn0Xvu5UEzPS2pZAML9nLZaxCje1ihB4IGFNfm0JwiR/9ngvx52G3EWqB
+	 hXHYA+0kLovGAW+7+kFXdQswGLqeUMWcCLBw8T/LV8mgWBnzIGaUFSRkD3x9VHfBpDErf
+	 Hto9xncZWqMjt3y5HmEFvc6gG31rzycN0f8MbLAuv6zadBw8deRBpC5T2Ig0Mx8Omhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWY3SZ3A;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRyWB4ml;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CD5606A698
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:19:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8CD5606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0C9606A31D;
+	Tue,  8 Dec 2026 18:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWY3SZ3A
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-170135e43c7so173406c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:19:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796753940; x=1797358740; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U1rLAfPrrFoEPabL5I73RzZ4Lu5BYJRqs/WMO884U9M=;
-        b=OWY3SZ3A7cl9mXsQxfeAuQvRmneS/TrAluw3v+krkyLq+hFg9WSJPlHxDTCFIG7AhW
-         dbHs1DtJzogPXEKvALtqkXfwBZuNKI7nJIIeUMBja2QamCK8F8/B6qiXErodhOzpm0Wu
-         9iXw21yZ6qHaLM6SkLE+zSjox6QSXXnfjvB/uMCWPOIzzXSHihKu6vAvwXyQkrL2EF1W
-         gxwQOcf6ZYp3ZgJtc+Eg6jGyHeqF7/UwVclUzvTdqCNNAkxR+Wu7faOwTSLXKNr6eu0S
-         wpKZWhNa/pEZjC+3Tl6BAfYwbPXmLwDpjS6LyLbULbuda07bZJw1O4x4IK1p0YW8Dsus
-         jlYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796753940; x=1797358740;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U1rLAfPrrFoEPabL5I73RzZ4Lu5BYJRqs/WMO884U9M=;
-        b=OIEhPWaZGRQ4UgOUvBsWoKpbHoBGESwIFR8x3j4gP5kanw9N3QwfRdRnmErhiYTbUg
-         k2KeqxfeSrLW3XlKKmpS/g3iQmPW1f6B6FJ5iO9WlMILhTG5bCI30NOh+izUEiaJeMGJ
-         5wCsVQqkyxV7YOj3Z148GWCt+WatGs/gtsioVx9jjEzIjZWg6rG4O9PfKktem54BwkL6
-         bTRDpLqCCGXaIpyfP+xKNKTNJleYGhszpYcioHtZu5fL1X15WXQu1BMbcalu8DABQQ/u
-         +lqFPjZiTLPHUZ1yM2EzsS4PjsiIW9N0CisTC+zGibTrWomuGB1pyLfAnb0mbrS37Iml
-         nq8A==
-X-Forwarded-Encrypted: i=1; AL+hErH26t4iILZPl0XnniS5PTfEYXZLRANNPlOAoNFQYD+0aUGrtqvRwBoAeusdbYkwZjkmt74tXxSdQhkpjqA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8b/TifVpVqaL/jbkkTNIaCyFn2Rx3q/4VRtxkdW9Nvc4OBUHN
-	pcDToIa0OiFPjMvihvZargtWCzCitdQGFCBKSJh/P2wduFKCE7+O0vCr
-X-Gm-Gg: AZFdTZfBWCF4Y0OYLmRROL6rtUeZVUHa19bXTSvVbzlB7A6tOy+VW/jQ1870EK0J4i4
-	a7LT8jQedcTbx3zNE5ZLoTqEympa5jfM9TSJfqysclfrDu6DkLi5WQm4XL+5wtv5r3rBkf1UDd1
-	qG9YjSSketqdDG1hydUA777gk7ZKazzHnrPFhYXqAMH9ffahrspqohlE3O6JVLf9xMbUIWoBHI4
-	e7tvjzP+4Kq3bOeFDWV/MHl9ID3kEW/5tG4zuzXK9TyQ0boVSgPOgZQMSubsfupOsoJxSM1jINz
-	FggZAJv/nLAvHMWo6zNM9u/u6dEnQRBISxm+IULxUHHlUp8Z/FVpL+6ciCLofQH9GZvSD/NgaKx
-	vsJMCFVWNlDdu/ujzV5jHTjttbzZgxNCaFAleGbQPz6E5RnI3iZLosWQWG5mWQSvI13C2Yf+MQo
-	EgVCT7Ar2U5N/VZrSivyWPgl+1mJm/G9WTPv7D+EKqn6BzRhnOYt6FesWSq+By8/Rshjy+nyqSh
-	/iQKU6Qrz+aQZ9dauIAh9wiGFLIT0nazmUZEGobOAkjdpiGOLOAxHl2/GscfI1/v/2/+ESWpAu1
-	B+Iq8flrk9ChSB7MD81JBHsEmL8UTyRx8HNFxr4DB9jZOcq0mSmdTwRxFXkgmnD2fS8=
-X-Received: by 2002:a05:7022:3f07:b0:19b:39f4:88c9 with SMTP id a92af1059eb24-1b5fe8209a5mr4344c88.10.1796753939542;
-        Tue, 08 Dec 2026 10:18:59 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a1780sm171853c88.1.2026.12.08.10.18.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:18:58 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 2/2] ip6mr: Take mrt_lock when filling the output list of a new MFC entry
-Date: Tue,  8 Dec 2026 10:18:49 -0800
-Message-Id: <20261208181849.4155628-3-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261208181849.4155628-1-praneethb2002@gmail.com>
-References: <20261208181849.4155628-1-praneethb2002@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRyWB4ml
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C07E1F0092B;
+	Tue,  8 Dec 2026 18:20:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796754016;
+	bh=Izvguk0ySquxcQkfATm0WzQwZZCTAWYDIA7M32MTdWY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YRyWB4mlBjZWz3c6fc+0zWzV4nh0tdIKjHd4whIHcOFTF21sApuYMULqoP55WLpvd
+	 b80rY0HRGngcuLpoe9sN5t4x/TFvtQTs2S+FBaYg/daMWJ1a06i30k4sE8NdKegmUr
+	 rNjtABSGjbq//DQaJzU2yqvXwBvNWyO3sxv14Pa+E+1NjniaXe7mu42bbHx0K6wUQZ
+	 draSb08u6wZaPGHfKisbY4nsp8VBZr4L+4lXK3coJoob4WpJhOjg6ZOnXJFNTIpQ/I
+	 smWt+fysZH1Jw9ifOfKo3VDxmjE1g2sfaA+5/3l7qYp65n3CsHod8kfCC5P2BkDFMX
+	 IBAM6Gm0qMQaw==
+From: Sasha Levin <sashal@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	soc@lists.linux.dev
+Subject: Re: linux-next: manual merge of the pci tree with the arm-soc tree
+Date: Tue,  8 Dec 2026 13:20:13 -0500
+Message-ID: <20261208182013.3354589-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axgEYSkgZi2EXzGJ@sirena.org.uk>
+References: <axgEYSkgZi2EXzGJ@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,68 +66,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ip6mr_update_thresholds() reads mrt->maxvif and mrt->vif_table[] to
-fill the output interface list of an MFC entry. Its comment says that it
-is called under mrt_lock, which mif6_add() and mif6_delete() hold while
-they change these fields. ip6mr_mfc_add() takes mrt_lock when it updates
-an existing entry, but not when it fills a new one.
+On Tue, Dec 08, 2026 at 01:21:37PM +0000, Mark Brown wrote:
+> Today's linux-next merge of the pci tree got a conflict in:
+>
+>   arch/arm/kernel/bios32.c
 
-Since commit a4c98421720a ("ip6mr: Replace RTNL with a dedicated mutex
-for MFC."), MRT6_ADD_MFC holds only net->ipv6.mfc_mutex, so the MIF
-table can change while a new entry is filled. No harm is known to
-follow: an MFC entry can point to a deleted or reused MIF index even
-with the lock held, because mif6_delete() does not update existing
-entries.
+316c5d0daac1 ("ARM: orion5x: fold plat-orion/pcie.c and hw_pci into
+pci.c") folded pci_common_init_dev() into arch/arm/mach-orion5x/pci.c,
+so the bios32.c hunk of c72fca32f8d1 ("PCI: Add
+pci_bus_size_and_assign_resources()") has to follow it there. The pci
+tree also removes pci_bus_assign_resources(), so as it is
+multi_v5_defconfig doesn't build in next-20261208:
 
-Take mrt_lock for a new entry too, as the previous patch does for IPv4.
-The existing-entry path already takes it in the same context.
+  arch/arm/mach-orion5x/pci.c:1016:4: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 
-This was found by code inspection after a static analysis tool flagged
-the IPv4 twin (Clang context analysis checking the locking rule in the
-comment of ipmr_update_thresholds(); an LLM was used to turn the comment
-into a rule).
+It builds again with this on top. It will need a mention to Linus in
+the pull requests too.
 
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+Reported-by: kernelci.org bot <bot@kernelci.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Notes:
-    Changes in v2:
-    - Retargeted to net-next, as Ido Schimmel suggested: this is not a fix.
-      No Fixes tag or Cc: stable, and the changelog no longer claims a bug.
-    - Added Ido's Reviewed-by.
-    
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23) on
-    next-20261204, and applies to net-next. Not runtime-tested.
-
- net/ipv6/ip6mr.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index bf478ad071b1..e435838ea2e6 100644
---- a/net/ipv6/ip6mr.c
-+++ b/net/ipv6/ip6mr.c
-@@ -1524,7 +1524,9 @@ static int ip6mr_mfc_add(struct net *net, struct mr_table *mrt,
- 	c->mf6c_origin = mfc->mf6cc_origin.sin6_addr;
- 	c->mf6c_mcastgrp = mfc->mf6cc_mcastgrp.sin6_addr;
- 	c->_c.mfc_parent = mfc->mf6cc_parent;
-+	spin_lock(&mrt_lock);
- 	ip6mr_update_thresholds(mrt, &c->_c, ttls);
-+	spin_unlock(&mrt_lock);
- 	if (!mrtsock)
- 		c->_c.mfc_flags |= MFC_STATIC;
+diff --git a/arch/arm/mach-orion5x/pci.c b/arch/arm/mach-orion5x/pci.c
+index 2da278b94661f..f70a187c02e96 100644
+--- a/arch/arm/mach-orion5x/pci.c
++++ b/arch/arm/mach-orion5x/pci.c
+@@ -1005,15 +1005,14 @@ void pci_common_init(struct hw_pci *hw)
+ 		/*
+ 		 * We insert PCI resources into the iomem_resource and
+ 		 * ioport_resource trees in either pci_bus_claim_resources()
+-		 * or pci_bus_assign_resources().
++		 * or pci_bus_size_and_assign_resources().
+ 		 */
+ 		if (pci_has_flag(PCI_PROBE_ONLY)) {
+ 			pci_bus_claim_resources(bus);
+ 		} else {
+ 			struct pci_bus *child;
  
--- 
-2.25.1
+-			pci_bus_size_bridges(bus);
+-			pci_bus_assign_resources(bus);
++			pci_bus_size_and_assign_resources(bus);
+ 
+ 			list_for_each_entry(child, &bus->children, node)
+ 				pcie_bus_configure_settings(child);
 
+-- 
+Thanks,
+Sasha
