@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722374;
-	b=zEIPI9bBKnT1OK53W1C7xUk5RbzPDbqADsJxdd7bQjAAqTh2cE3sEjDkqgsUYHEOu5mp
-	 /l1yZrB8efqsV+Jqxcey+hJd7obi/aX66WbtvwRv3vMeUHgU/0s2Ro+yxonrGFxsWqm6M
-	 DcGXdxAEIaSAptIki2QVilGRqv24QZSPVwPybCA6O512+4Tsm7pBYzZzY2c0k78f5V/K9
-	 ps2AuSC1tb2h6aXiB4yoTQvyQpNimFDfaBY5sFR1Bq/DnWYQBkblpw8V69tXFniHvLHXC
-	 DlU8VY1i/Sygwd+uED4AcWdEr3rJLeTpfj9hM/JyjPKjHX9GwDSV+S9inJqszj7vrFA==
+	t=1796722380;
+	b=NsR4RSHHez2gXZeEQxsHls1jjv/6L/J7so4GqME3EgefYDyVDf8/9dhznfUCt3W3oimE
+	 B/gj54DJKPg6F7PCVIYDZeKYHnWIycPnT7u+TDKDojDLtIAye7bmp4h/egcawnFYVcy4f
+	 Q44gFLIKfTK/q1okCcn8bG8GCN0wMDLmdmpJrTY8clm1/5tvq1HlgLls1j2ZFk/xvTud2
+	 c5l8Ih+U+bXmXIuXcIoV2nJ6LZ53HZDPVU1QnonyDhRcwOO2zvnevxUbQALNRJVzChLrV
+	 45oetwHJwX3GqdczprvrkMK/vNzY9madDCURRf8QiSrYAwaGoxZDBUqJr3h8Cja/SCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722374;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2UAJrczkLbuYA4lZHebbosBRalsRnW0bg4adU8xrsN0=;
-	b=c4jLZdBLuFiP2rGrERaqqC2+A3uFxB4tsLtngoynpzN34kquZ3jMfsG6Iph61+U6Ay6e
-	 Ltuf4+Y2IxlZ4n9wfnyKMmXx5zEmtJthqU4x+3eh0DPVaAskIfAPp7tnO/ESDaFu/JH50
-	 4mYN54Itr9DNOjzYOXR/Ys8HtxI2gICCtWgurVWSSdpYsQoW2EoevHOaiwQZkdb/Kjdux
-	 57A9RGUckYh0kfAjY3yIQQqGXu9mGVamqhjf4ju/9TQpzLXH7928AonhV2uMSYSgsusdp
-	 zESBd1wo9u1CmJew0WxKIBy79fgdMUrtuABRmMjD2Trvq0v/ba8DS/YAcS9OjfJJI9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722380;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=yJmrQzAx4wN4F/jAnDfgY93SNa8DduYwAf5Cl09+g+Y=;
+	b=O9yIfuXIwf9WdjpBZN4+JScQ8TQiUg3Y7KNcB3is9OI6Wg/V4FGZMF8xUArhBbq949uO
+	 74XRqLc0FeY1+mQsAPBrVMYJJ/DL/Wtv495YTJt2S7Ap4jAeSCN6NkLabg2jfEL+PgTQj
+	 RzG8i52/eA15OKjfEGDZcKTE+WsxVp06VhllCsi3RZpQFcIn2yE7hjPzzrPn/8qsl7DJn
+	 7uW9Xy6Zmk6U6qvqynaYzqcYWXbiDB8IZpmoHnM8YCXNkPnpDPmoE9vtBkMJwLAH2zo/c
+	 0tGfH3P4JmPpvsWsyMy6YH9OiDvpRok69TQrB879kc9aVrFmmgXxPWoyaZQ+ucRA57g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us+iRZVs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KHHF4zRj;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 058A9606A31D;
-	Tue,  8 Dec 2026 09:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9A5606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F9A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us+iRZVs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95341F00936;
-	Tue,  8 Dec 2026 09:32:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796722373;
-	bh=2UAJrczkLbuYA4lZHebbosBRalsRnW0bg4adU8xrsN0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Us+iRZVsxvSGJiM/NuLguGLQcJHDgfnAK3SgKIA5tIT/XgkgJS6UH/chiabrySTGF
-	 lpqr08JI4Ix1yT5kRhfW3Gb7+7py+VPAXnsdbAJXvJQanFzaY+gsi1G+DE7Y9pGmdB
-	 hsg4H5Due1Hu5USqYKPMtw7XdNqS7U+FvZ+0vP8s5R5v7l+Zebdf+K7JCiaLWiinVo
-	 HQt3zViXYIfl+qLvd6+k3QEx78WpHM4LxW6xWdZqAvK5dLzJgYkwg6VbLa+6oFW9ME
-	 u+zQkKYiIQJhNPCK/OmQA9REEf3KJCaqRfjDr2qKji37HqiahTqr9YXqVp+EcREaKZ
-	 esPhQ+Q3wGSlw==
-Message-ID: <be429aad-4840-4e56-91f0-a63b9b9b3ea0@kernel.org>
-Date: Tue, 8 Dec 2026 10:32:51 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KHHF4zRj
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUd5Z1380880;
+	Tue, 8 Dec 2026 09:32:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=yJmrQz
+	Ax4wN4F/jAnDfgY93SNa8DduYwAf5Cl09+g+Y=; b=KHHF4zRjl/BhcZOzluza8S
+	3gM1hoaG33ky4q54ZtA7lZc6F28wHQf0Hf6egBb4OT2v9idoBeOUAduThjQ5hKeZ
+	GtagBLkD/zeAYYk8/0J+hD+WjqqPeHmp7KEWH6eN9BeZRuV9b9DK+PHrtI65y++E
+	ZK0fFRy7KKw639/ZRzV2sT2hecyPvFaelH22oJNngCaTyB2GPekO84QHgiN8x0BT
+	+oLMvwDpGPuN8+kfCiUMuSmCfQgWuDeFfNDIShwPxeoZ29aDZLn0wVNIVxn6t006
+	7OX5sCAGoTqwD0iUsWL5G/dmdQm5CtLbGqojnk8GMrAtmmN+8wEaf2zcxoZA2Sjg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qnfg3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:32:45 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88PdXd3029640;
+	Tue, 8 Dec 2026 09:32:44 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxsjtm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:32:44 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89WehD39387430
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 09:32:40 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 95B8420040;
+	Tue,  8 Dec 2026 09:32:40 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B5D3A20043;
+	Tue,  8 Dec 2026 09:32:38 +0000 (GMT)
+Received: from [9.124.214.224] (unknown [9.124.214.224])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 09:32:38 +0000 (GMT)
+Message-ID: <87ad96ee-7dc3-4700-b8ae-198903634214@linux.ibm.com>
+Date: Tue, 8 Dec 2026 15:02:37 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,243 +86,103 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] power: supply: adc-battery-helper: Initialise work
- before psy registration
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
- Sebastian Reichel <sre@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208003717.575670-1-ericyunlinchiang@gmail.com>
- <20261208003717.575670-2-ericyunlinchiang@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261208003717.575670-2-ericyunlinchiang@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 3/7] powerpc/numa: Factor out coregroup availability check
+To: Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Peter Zijlstra <peterz@infradead.org>, linux-kernel@vger.kernel.org
+References: <20261016110412.1380298-1-srikar@linux.ibm.com>
+ <20261016110412.1380298-4-srikar@linux.ibm.com>
+Content-Language: en-US
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <20261016110412.1380298-4-srikar@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: j1w7HZbZlWRtPz9Hqi2hQxQqg3Brmpkv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX57azbM5kMiva
+ lKE1a4CcUl0d0Ikv96VfzR0x0jZb8beVNw2XPYTnmCiWcnqRkvse9XJjvf5VXNwdpdbtsJUSFyS
+ Ptf3XQy0AVsUUw37aep0I6B4H1UnvqMHRkrISmiJlqiDl82IiMoymPEoZPc6jbI3402Rj+oRIxZ
+ iDnoJdxUn4Fivx2R7kMb0DkokttJEz0HXyI0uIU4FQkmsLIv0S5yAiPSYnyCfXIPsdOqS/hC/I6
+ lUpNCpzDD1gF9MhQpMx3fS5TziPWVLZLaxEbd3QElfhtImsR9/rcxyG2RiQZY5T0z69fGwWCVZL
+ GSSyxz8TRKgYtVH8p78wL+vQUHrnsf0gsaSTPvGQa5NL9s++0tiB2siBdbmYHxsvXNbn4E6xdbf
+ OjKHng+LoVJwwsOz7beyjBeAVYMtL4BDRyrZ9wnFyubjlCAkm304hVxr6Ph7+Gq1SO6LbeLyW3+
+ 1qGSQKJCBzfZ4JeS/ng==
+X-Proofpoint-ORIG-GUID: Mq9mrhvCmoiUMSepy__vHqAegUA4jtxj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX2W3lX5/YLuTg
+ 24dM1Cbq54La6+PcojYQirhinHjJcplDfVUFt6berecWIuyCtP81pmqz5bbngn47P9RD8Dqq1mS
+ XkqbY2vwW4TD0Wy8LJk9IUx2y27rcQ0=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b17cebd cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=ifmmklreyHHmJdlyXOgA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 
-Hi,
 
-On 8-Dec-26 01:37, Eric Yun Lin Chiang wrote:
-> adc_battery_helper_init() is documented to be called after registering
-> the power supply, but it sets up what the power supply callbacks use.
-> A supplier change in between makes external_power_changed() queue an
-> uninitialised work, and a get_property() in between takes an
-> uninitialised mutex and calls a NULL get_voltage_and_current_now(). On
-> detach devres releases in reverse order, so the work is cancelled while
-> the power supply is still registered, and a late supplier change can
-> queue it again to run after the driver data has been freed.
+
+On 10/16/26 4:34 PM, Srikar Dronamraju wrote:
+> Coregroup information is present in the associativity hierarchy when
+> there is an associativity level beyond the primary NUMA domain.
 > 
-> Split the helper. adc_battery_helper_init() now takes the device, sets
-> up the callback, lock and work, and is called before registering the
-> power supply. The new adc_battery_helper_start() takes the registered
-> power supply, checks its battery info and starts polling. init() leaves
-> the work disabled and start() enables it once help->psy is set, so a
-> supplier change before start() cannot run the work with a NULL psy;
-> start() polls right away, so the dropped event loses nothing. Convert both
-> users; ug3105_battery used this order before it switched to the helper.
-> external_power_changed() now takes the device from its own psy argument,
-> since help->psy is only set by adc_battery_helper_start().
+> Factor out the check for the presence of the coregroup associativity
+> level into a helper so that it can be reused when determining
+> coregroup availability.
 > 
-> Fixes: 6a93f5433397 ("power: supply: Add adc-battery-helper")
-> Fixes: dcf1e7b73797 ("power: supply: ug3105_battery: Switch to adc-battery-helper")
-> Fixes: 8c5795fe5527 ("power: supply: Add new Intel Dollar Cove TI battery driver")
-> Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+> No functional change intended.
+> 
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+
+one nit below.
+
 > ---
-> Hans, this follows your review of the devm-helpers change [1]. I kept
-> the API change small: the existing init moves before registration and
-> loses the psy argument, and the psy-dependent part becomes a new call.
-> I also considered keeping adc_battery_helper_init() where it is and
-> adding an early call for just the lock and work, but get_property() can
-> run before init too and needs get_voltage_and_current_now(), so the
-> early call would have taken most of init's arguments anyway. With the
-> signature change, a caller still using the old order fails to build
-> instead of silently keeping it.
-
-Thank you for all you work on this! Patch looks good to me:
-
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
-
-
+>   arch/powerpc/mm/numa.c | 13 +++++++++++--
+>   1 file changed, 11 insertions(+), 2 deletions(-)
 > 
-> Tested: built with allmodconfig W=1 for x86_64 (all three files) and
-> ARM (adc-battery-helper and ug3105_battery; intel_dc_ti_battery is x86
-> only), no new warnings. Not tested on hardware.
-> 
-> [1] https://lore.kernel.org/r/7c433036-fb74-4428-974d-fe8ae3e7de8e@kernel.org
-> 
-> This change was prepared with the help of an AI coding assistant
-> (Claude); I reviewed it and stand behind it.
-> 
->  drivers/power/supply/adc-battery-helper.c  | 31 +++++++++++++++-------
->  drivers/power/supply/adc-battery-helper.h  |  4 ++-
->  drivers/power/supply/intel_dc_ti_battery.c | 10 ++++---
->  drivers/power/supply/ug3105_battery.c      |  8 ++++--
->  4 files changed, 38 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/power/supply/adc-battery-helper.c b/drivers/power/supply/adc-battery-helper.c
-> index 6e0f5b6d7..8cad8ca3f 100644
-> --- a/drivers/power/supply/adc-battery-helper.c
-> +++ b/drivers/power/supply/adc-battery-helper.c
-> @@ -34,8 +34,10 @@
->   *    the battery driver's data struct.
->   * 2. Use adc_battery_helper_props[] or add the above properties to
->   *    the list of properties in power_supply_desc
-> - * 3. Call adc_battery_helper_init() after registering the power_supply and
-> - *    before returning from the probe() function
-> + * 3. Call adc_battery_helper_init() before registering the power_supply and
-> + *    adc_battery_helper_start() after registering it, before returning from
-> + *    the probe() function. Until adc_battery_helper_start() the work is
-> + *    disabled; external_power_changed() calls before then do not queue it
->   * 4. Use adc_battery_helper_get_prop() as the power-supply's get_property()
->   *    method, or call it for the above properties.
->   * 5. Use adc_battery_helper_external_power_changed() as the power-supply's
-> @@ -43,8 +45,8 @@
->   * 6. Use adc_battery_helper_[suspend|resume]() as suspend-resume methods or
->   *    call them from the driver's suspend-resume methods.
->   *
-> - * The provided get_voltage_and_current_now() method will be called by this
-> - * helper at adc_battery_helper_init() time and later.
-> + * The provided get_voltage_and_current_now() method may be called by this
-> + * helper as soon as the power_supply is registered.
->   *
->   * Copyright (c) 2021-2025 Hans de Goede <hansg@kernel.org>
->   */
-> @@ -250,7 +252,7 @@ void adc_battery_helper_external_power_changed(struct power_supply *psy)
->  {
->  	struct adc_battery_helper *help = power_supply_get_drvdata(psy);
->  
-> -	dev_dbg(help->psy->dev.parent, "external power changed\n");
-> +	dev_dbg(psy->dev.parent, "external power changed\n");
->  	mod_delayed_work(system_percpu_wq, &help->work, SETTLE_TIME);
->  }
->  EXPORT_SYMBOL_GPL(adc_battery_helper_external_power_changed);
-> @@ -264,14 +266,12 @@ static void adc_battery_helper_start_work(struct adc_battery_helper *help)
->  	flush_delayed_work(&help->work);
->  }
->  
-> -int adc_battery_helper_init(struct adc_battery_helper *help, struct power_supply *psy,
-> +int adc_battery_helper_init(struct adc_battery_helper *help, struct device *dev,
->  			    adc_battery_helper_get_func get_voltage_and_current_now,
->  			    struct gpio_desc *charge_finished_gpio)
->  {
-> -	struct device *dev = psy->dev.parent;
->  	int ret;
->  
-> -	help->psy = psy;
->  	help->get_voltage_and_current_now = get_voltage_and_current_now;
->  	help->charge_finished = charge_finished_gpio;
->  
-> @@ -283,6 +283,18 @@ int adc_battery_helper_init(struct adc_battery_helper *help, struct power_supply
->  	if (ret)
->  		return ret;
->  
-> +	/* The work needs help->psy, adc_battery_helper_start() enables it */
-> +	disable_delayed_work(&help->work);
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(adc_battery_helper_init);
-> +
-> +int adc_battery_helper_start(struct adc_battery_helper *help, struct power_supply *psy)
+> diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
+> index df3b51a1beb4..7cb37cb0c5db 100644
+> --- a/arch/powerpc/mm/numa.c
+> +++ b/arch/powerpc/mm/numa.c
+> @@ -889,6 +889,16 @@ static int __init numa_setup_drmem_lmb(struct drmem_lmb *lmb,
+>   	return 0;
+>   }
+>   
+> +/*
+> + * Coregroup info is present in associativity property just after
+> + * primary_domain_index. In dedicated LPARs, coregroup info is present only
+> + * if primary_domain_index is third from the last or earlier.
+> + */
+
+make it as always inline? compile might, but maybe good to do.
+
+> +static bool has_coregroup_level(int index)
 > +{
-> +	struct device *dev = psy->dev.parent;
+> +	return index > primary_domain_index + 1;
+> +}
 > +
-> +	help->psy = psy;
-> +
->  	if (!help->psy->battery_info ||
->  	    help->psy->battery_info->factory_internal_resistance_uohm == -EINVAL ||
->  	    help->psy->battery_info->constant_charge_voltage_max_uv == -EINVAL ||
-> @@ -299,10 +311,11 @@ int adc_battery_helper_init(struct adc_battery_helper *help, struct power_supply
->  	help->intern_res_avg_index = 1;
->  	help->intern_res_poll_count = 1;
->  
-> +	enable_delayed_work(&help->work);
->  	adc_battery_helper_start_work(help);
->  	return 0;
->  }
-> -EXPORT_SYMBOL_GPL(adc_battery_helper_init);
-> +EXPORT_SYMBOL_GPL(adc_battery_helper_start);
->  
->  int adc_battery_helper_suspend(struct device *dev)
->  {
-> diff --git a/drivers/power/supply/adc-battery-helper.h b/drivers/power/supply/adc-battery-helper.h
-> index 4e42181c8..37ef2f2c9 100644
-> --- a/drivers/power/supply/adc-battery-helper.h
-> +++ b/drivers/power/supply/adc-battery-helper.h
-> @@ -10,6 +10,7 @@
->  
->  #define ADC_BAT_HELPER_MOV_AVG_WINDOW_SIZE		8
->  
-> +struct device;
->  struct power_supply;
->  struct gpio_desc;
->  
-> @@ -45,9 +46,10 @@ extern const enum power_supply_property adc_battery_helper_properties[];
->  /* Must be const cannot be an external. Asserted in adc-battery-helper.c */
->  #define ADC_HELPER_NUM_PROPERTIES 7
->  
-> -int adc_battery_helper_init(struct adc_battery_helper *help, struct power_supply *psy,
-> +int adc_battery_helper_init(struct adc_battery_helper *help, struct device *dev,
->  			    adc_battery_helper_get_func get_voltage_and_current_now,
->  			    struct gpio_desc *charge_finished_gpio);
-> +int adc_battery_helper_start(struct adc_battery_helper *help, struct power_supply *psy);
->  /*
->   * The below functions can be directly used as power-supply / suspend-resume
->   * callbacks. They cast the power_supply_get_drvdata() / dev_get_drvdata() data
-> diff --git a/drivers/power/supply/intel_dc_ti_battery.c b/drivers/power/supply/intel_dc_ti_battery.c
-> index 5414e8ea4..405aba95e 100644
-> --- a/drivers/power/supply/intel_dc_ti_battery.c
-> +++ b/drivers/power/supply/intel_dc_ti_battery.c
-> @@ -363,14 +363,18 @@ static int dc_ti_battery_probe(struct platform_device *pdev)
->  
->  	platform_set_drvdata(pdev, chip);
->  
-> +	ret = adc_battery_helper_init(&chip->helper, dev,
-> +				      dc_ti_battery_get_voltage_and_current_now,
-> +				      charge_finished);
-> +	if (ret)
-> +		return ret;
-> +
->  	psy_cfg.drv_data = chip;
->  	chip->psy = devm_power_supply_register(dev, &dc_ti_battery_psy_desc, &psy_cfg);
->  	if (IS_ERR(chip->psy))
->  		return PTR_ERR(chip->psy);
->  
-> -	return adc_battery_helper_init(&chip->helper, chip->psy,
-> -				       dc_ti_battery_get_voltage_and_current_now,
-> -				       charge_finished);
-> +	return adc_battery_helper_start(&chip->helper, chip->psy);
->  }
->  
->  static DEFINE_RUNTIME_DEV_PM_OPS(dc_ti_battery_pm_ops, adc_battery_helper_suspend,
-> diff --git a/drivers/power/supply/ug3105_battery.c b/drivers/power/supply/ug3105_battery.c
-> index ff29a3ab6..6eebfb0b1 100644
-> --- a/drivers/power/supply/ug3105_battery.c
-> +++ b/drivers/power/supply/ug3105_battery.c
-> @@ -152,6 +152,11 @@ static int ug3105_probe(struct i2c_client *client)
->  	/* Datasheet says 8.1 uV per unit for the current ADC */
->  	chip->ua_per_unit = 8100000 / curr_sense_res_uohm;
->  
-> +	ret = adc_battery_helper_init(&chip->helper, dev,
-> +				      ug3105_get_voltage_and_current_now, NULL);
-> +	if (ret)
-> +		goto stop;
-> +
->  	psy_cfg.drv_data = chip;
->  	chip->psy = devm_power_supply_register(dev, &ug3105_psy_desc, &psy_cfg);
->  	if (IS_ERR(chip->psy)) {
-> @@ -159,8 +164,7 @@ static int ug3105_probe(struct i2c_client *client)
->  		goto stop;
->  	}
->  
-> -	ret = adc_battery_helper_init(&chip->helper, chip->psy,
-> -				      ug3105_get_voltage_and_current_now, NULL);
-> +	ret = adc_battery_helper_start(&chip->helper, chip->psy);
->  	if (ret)
->  		goto stop;
->  
+>   /*
+>    * If hierarchy extends beyond primary_domain_index + 1, then next
+>    * level corresponds to coregroup.
+> @@ -899,8 +909,7 @@ static int detect_and_enable_coregroup(const __be32 *associativity, int index)
+>   		goto out;
+>   
+>   	index = of_read_number(associativity, 1);
+> -
+> -	if (index > primary_domain_index + 1) {
+> +	if (has_coregroup_level(index)) {
+>   		coregroup_enabled = 1;
+>   		return index;
+>   	}
 
