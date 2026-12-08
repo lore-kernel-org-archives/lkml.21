@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757452;
-	b=mSHuW8lYz4+SiEyJxIvxyJ7H/IkhQCsx6602udzpZgCZYDAF25uaPW6taEUo2xNyQKFK
-	 DgbVqD2KWpuYPei3AiwftaIABUNtmfPUqAREZRjcYh75R855MCFJLikxeuOVWmQ3xDhhA
-	 bQQOU7x70xU49qhT5bzb/fM9jO1Wu+c9SvO4ND5H6e4fczshHrljl/+bLFQ/1362kupf4
-	 YaSkSJkfpaqye3qI6iuZFj1ZaD+HyGzIzURm6p761VyUvlZPcdG9puEg5uO8RyAPPOIii
-	 6g5XwU3ug/OCIy773leMDp6fCGcQrIxiobOvmqtABzF+O/Giw/Fdz/o6snc581I7kAQ==
+	t=1796757646;
+	b=okNAVU3VM7E2l6jIT/fnn2MvFo3U2OfhYdHnwBuh1eyypsm28hCuv6j1jwHATIY//QXR
+	 vLwrKxbwVrcHcljRyHO7/UZ+OQJRnGA4bR+hjZSQgmyKyZfFm8h1ajMdgn9UGcBmfD778
+	 yxoLNa55Jnb/8TdAV7HNzn1jpa9UuTSGPRg35Gez1fMpRNeAj9E/X/eGoa0MUCxgwRWfL
+	 Pp+NxhbjiOnObG04x+Lk0V3FnEpV+Bxx60cEH0oZ7VCgm5pL52WnDDiZav3jbXxo2Fb24
+	 a2Vjccql+TNTaqx5OwOy6y8IvBmRDIaQ6891Yy4QhYR5Kg3s42iNsgyuvm2FTkpWmeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757452;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
-	b=MGl54xSEGuZJyaOL5WS0HQAg2cK25CncGVpeeerW+pDLuVJAT4JeBvD5jBt8E9TBcGqK
-	 V/Y390bDBQcduC7gLmHt4un9szhieQb7alM0lIxaIlBt989T9bX7OUVhX/4U0sTgx/fNv
-	 p8LN5eb1lZPkLcZxRtLYOsbF7pOTOsLBMfVqms/te+7jPnsbv9CxNycUSjXramrwYLSpZ
-	 rDOHhc6e02K3h+rzMZoe6FPS577NPGLOhkiG3np/sqZ+3wetkRq+9d2UkIvC750BTBArW
-	 PG+ZT8nk96e+gJZ6u2mP57y2dvajZNQvQY6SWc4DLf+lYa2XKfrfD6fbQetOTE9pCDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757646;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=CHOavRBWqMv4XgetpcRnWlEI+Z0ulPhNZuTzM6BHF3U=;
+	b=SufNvzXNx32zR9NLpYinclag6DqvoVIKcKIY1g31GyDWAeV1JAsGyldXov5zNTa7I1QZ
+	 e7uPczHXuBohj39WBaLit0B3KAkM6VZ79jQy9NXRAqVNPIbqApRhSGN4ipqdhx6H/Z2ri
+	 ScBnsmChfsjcCOCKhqyVOegw57NQYCPeSL3q8LqaBJVJRiRT157p7lPvOWSEJfICyx64J
+	 4jI5Gv9JMgJ0qW1XtG7/RaGDS7E/11t2B9gIwRZ4Kn9DC68SWlXCO5GQKo4SsiMlMBmPf
+	 Bzjz+nMTwTQYAJ6GmYVcNahRdil6Y8jdYAszVrVaBF9qMKrFir6aCavoaKhpeprt5Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 868A5606A333;
-	Tue,  8 Dec 2026 19:17:32 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WnoW05ka;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C28C2606A31D;
+	Tue,  8 Dec 2026 19:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C28C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E594E1F00A06;
-	Tue,  8 Dec 2026 19:17:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757452;
-	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CkR9lo+0gNwhwaeNz5iHqr7zCOFVm28QbXhNNKlTHdc0+jo1uNrqr7T9CTgDZ6vRA
-	 JQKYmmN3gL3N/4dUC+H4cblGM1hkz72gUsU/AjTJoNYr/SKEeH79thBQMhCSJro1b8
-	 szHMvKDjywVv6p+1qYPMRjJC7SwjsoTSX+83rkwt/qmtIrVW6bAsOf8ZkeR0v5ErPX
-	 6Gr3+NqnuJt+0NyUCBAiIQARAteHdmvE4puMbY31CUkuLuDPAlhISt9W15e6opd5Gr
-	 KwXAkv6M5venJ0m7v7JhnT++W7hFntBdtfpxAuJXUt3f1SKRnDht1wY1ZTLKvnjYmI
-	 nRfCnQgflun0A==
-Date: Tue, 8 Dec 2026 20:17:21 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Greg KH <greg@kroah.com>
-Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
-	ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: linux-next: build failure after merge of the tty tree
-Message-ID: <axhXwbxl2zFsK0yj@levanger>
-Mail-Followup-To: Nicolas Schier <nsc@kernel.org>, Greg KH <greg@kroah.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
-	ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-References: <axbnubwZEwq3UnyG@sirena.org.uk>
- <20261207205946.962696-1-sashal@kernel.org>
- <2026120839-debunk-ducktail-ce82@gregkh>
- <20261208144949.2562130-1-sashal@kernel.org>
- <axg1EsXcg5uv1Cud@monoceros>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WnoW05ka
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44E4C1476;
+	Tue,  8 Dec 2026 11:20:42 -0800 (PST)
+Received: from [10.57.32.231] (unknown [10.57.32.231])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D16FB3F632;
+	Tue,  8 Dec 2026 11:20:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796757645; bh=Q7rsy71rFSosHaEj/o9bYJ1DJ+UekfwCKuwgg4IwYw8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WnoW05kak/Y2G1FJWe5irxURkIaNAHHEMVlgNcRrIXRtcF5H30BrNGi7E7i1BIC6E
+	 eW450A2xO7J2Sjey4kPyHFFxvKyMmVXWugv8GYNDOWK2T3SKuU4c8B3mfaLDBa9hsI
+	 1WF6sArVq+Xl2Uc9zOMzeRg1a9VUFn8dmKmOcbfA=
+Message-ID: <d299db24-c140-45e8-b712-700be8ef2324@arm.com>
+Date: Tue, 8 Dec 2026 19:20:41 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,79 +53,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="X8PPNBSG9Pvu2XW1"
-Content-Disposition: inline
-In-Reply-To: <axg1EsXcg5uv1Cud@monoceros>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 4/8] qcom-tgu: Add signal priority support
+Content-Language: en-GB
+To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
+ alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
+ konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
+ devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
+ songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
+References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
+ <20261117073305.3854951-5-songwei.chai@oss.qualcomm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261117073305.3854951-5-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+On 17/11/2026 07:33, Songwei Chai wrote:
+> Like circuit of a Logic analyzer, in TGU, the requirement could be
+> configured in each step and the trigger will be created once the
+> requirements are met. Add priority functionality here to sort the
+> signals into different priorities. The signal which is wanted could
+> be configured in each step's priority node, the larger number means
+> the higher priority and the signal with higher priority will be sensed
+> more preferentially.
+> 
+> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
+> ---
+>   .../ABI/testing/sysfs-bus-amba-devices-tgu    |   7 +
+>   drivers/hwtracing/qcom/tgu.c                  | 211 ++++++++++++++++++
+>   drivers/hwtracing/qcom/tgu.h                  |  79 +++++++
+>   3 files changed, 297 insertions(+)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> index 798a0e51e27a..3be0b912c937 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> @@ -7,3 +7,10 @@ Description:
+>   		Accepts only one of the 2 values -  0 or 1.
+>   		0 : disable TGU.
+>   		1 : enable TGU.
+
+...
+
+>   
+> +#define tgu_dataset_rw(name, step_index, priority, reg_num)              \
+> +	(&((struct tgu_attribute[]){ {                                   \
+> +		__ATTR(name, 0644, tgu_dataset_show, tgu_dataset_store), \
+> +		step_index,                                              \
+> +		priority,                                                \
+> +		reg_num,                                                 \
+> +	} })[0].attr.attr)
+> +
+> +#define STEP_PRIORITY(step_index, reg_num, priority)              \
+> +	tgu_dataset_rw(reg##reg_num, step_index, priority, reg_num)
+> +
+> +#define STEP_PRIORITY_LIST(step_index, priority) \
+ > +	{STEP_PRIORITY(step_index, 0, priority), \
+
+nit:
+
+	(struct attribute*[]) {				\
+	 STEP_PRIORITY(step_index, 0, priority), 	\
+
+> +	 STEP_PRIORITY(step_index, 1, priority),  \
+> +	 STEP_PRIORITY(step_index, 2, priority),	 \
+
+...
+
+> +	 NULL                   \
+> +	}
+> +
+> +#define PRIORITY_ATTRIBUTE_GROUP_INIT(step, priority)\
+> +	(&(const struct attribute_group){\
+> +		.attrs = (struct attribute*[])STEP_PRIORITY_LIST(step, priority),\
+
+and:
+		.attrs = STEP_PRIORITY_LIST(step, priority),	\
 
 
---X8PPNBSG9Pvu2XW1
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+With those addressed
 
-On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-K=F6nig wrote:
-> On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
-> > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
-> > > So I shoudl apply this to the tty tree, right?  Let me go do that,
-> > > thanks!
-> >=20
-> > Sorry, I should have said: it won't apply to tty, Uwe is right. The
-> > list of device-id includes in scripts/mod only exists in the kbuild
-> > tree. tty still has the mod_devicetable.h catch-all there and builds
-> > fine by itself.
-> >=20
-> > It's only needed once the two trees meet, so it has to be a fixup in
-> > Mark's merge, and a note to Linus in whichever of the two pull requests
-> > goes in second.
->=20
-> Alternatively if one of the two commits is considered stable (or can be
-> made stable) that one can be merged into the other tree to reduce the
-> burden on Linus and the one creating the PR description because then git
-> gets it right by its usual magic.
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-Thanks for the suggestion!
-
-
-Greg, I pushed tag
-
-  kbuild-mod-devicetable-deprecation-cont-7.5
-
-to
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
-
-which could be merged into your tree and then Sasha's fix can be
-applied.
-
-
-Otherwise, if you can provide something stable from the tty tree, I can
-happily pre-merge this into kbuild for v7.5 instead.  I think that would
-be even cleaner than using the kbuild tag mentioned above, as we should
-get better bisecting compatibility.
-
-
---=20
-Nicolas
-
---X8PPNBSG9Pvu2XW1
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsYV8AACgkQB1IKcBYm
-Eml3qRAArwwNr1lan762/bXtqLSB2AzHpu+xZamdbtyZM095lNj5h6cA1McqCgtP
-RRbGMUYMhOp2hY5/hyN1a0nIIvwM9c+AfB2DU7FjnykDg6OLluUzH6VoD6in2oED
-aXX2mR80utPJwHpTVUVaEDfbtvRHqOeTgFlhUdoF6nEsEiOjU5iPzcMSdbjpLk6t
-OkBc+Ry+Z/1Rlt/2SDWfeaP55gIR1zxLt9Py7+5/Zp+vuZtrCH4KSE7672unEgXo
-wPl58jJWsH2I1tXTmhG+1Fgqzh9VXY4fJLtQaS4uWVpdQkMKnmTwD1KVLEVDs6zq
-FxJEItlJnuABFey3qjxbxS5/draxuT8PEAzxwcL4ENvmLa8LOOzzI0Cna3AB1SFL
-CBLQYdqmFlvqTdGedH4x6E1ypBZp4WZldhnz0NiDFyBl+GsKBoSefPrwf62bxyol
-gJ8h3HgmnjRgA2/vOGn6xrcQ9TBuL+JfrUSYernUlhQuomsIOWEd9NbQu7wMe7HR
-AKmANLVhqLaZYH8fbOXAnTkQIOmYaHxLsX78lNEZ+SPuQ89MZ8yapOB6dXlCo08L
-inS0K9GKfUpTO/AbOvFqVqnsyKzA9Q4KYNKFOQH7C2HCetwiDbED7r72wD9ycVxY
-hTxMkEqNofOPwn9Y57PiZiBRHiyfnPe6Eo2kaKmkYJ8PajH3Dbw=
-=XPkc
------END PGP SIGNATURE-----
-
---X8PPNBSG9Pvu2XW1--
