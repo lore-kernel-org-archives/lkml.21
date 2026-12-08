@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.132
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721503;
-	b=Eoms/A528+g+x325vxVIxWErRvmBZwaTgxP/8zZCxk5ZbSQZYu8TDEbGBfof2AW60WQd
-	 PqEpHVWlBlEhHxnKMaqQxjTmxa1d9b5aKETXFzHJ+NO3iDthFarkv3mfz8orSntrHXxsT
-	 KUQISKBLbiSiMlumCNTrwFS67ICEESvol2APC+pHjcxHwJHUB6doEUIQs+h6huDqRm4OK
-	 eaWo1789p4IELt3SU5JYx9zSfdhjaV60HTI3a7kCuDQoeOxoWDUiYft8anwqSsw88lY8c
-	 QaLBSOAzWgSlNh2Z1DrPVrLTXgLvTYq1OZvpZAXpJIEtf0TghL+CdSiFPcgqfGAyIqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721503;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R4BX1c0i7Zd8vEyVcrzaM28ytY3ca0IBrzKjfmiSHYI=;
-	b=ULk6tDf0hzrVrYe6v0JCCQttxsHQsvzwaMPowccdvcMaz9CCV4DQnL/sIsUlKw85nanr
-	 k58e6IBvvf5GJb1YZ98i7VBGpFAIwCq1bbSrSR9WlpW//qRZuhmVsj1NVrWh5FLggf/6q
-	 4vUv97sba7Oy0Oq06ORbrOfVpTxdeGEGiTx9OQD5Z071nyY8Vchc7OuVm14dpTlmM4bRg
-	 qGtoZ2e6/SHtlselWO4G4hiblCYTlytcFS9RXTbnBhms+HYK87pPhReyRtlr7YswjvlB3
-	 QRTmnYpGWFBI1xn9JV/KAWEfcKePBwsuAcuXl8FnnDxBnJiAYfoGKqjP8Y807TDVl2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZpWsgKFQ;
-	arc=none smtp.remote-ip=95.215.58.132
-Received: from mta1.migadu.com (out-132.mta1.migadu.com [95.215.58.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796721525;
+	b=icgMpKTYf76iQ5c7FvzpGslWZtB/8mY50PzXAlZuzppH56vBFeo8LG0XzJyavHbLVVQg
+	 SWQwB5fA8pH9oOVIgNC7pZFUtxWRHGCMhNtfs4HG7I2mY/WI48LaD483SiqWEW/cIZr+I
+	 6tvLA/HS8rvoC2QD57pDB+YxrmA6WF2rJ52KJu5QJqcPfRqRvh1/ULizHJ3UB/eV5udui
+	 9qUJrB5gEHVR3CF92cTv9KpT5xjRRpD4sm428P/y39DQpxLUiEhAs1DOSQ+LVrIE08eua
+	 Pv/LVDFCWm+s7Z50fIGzq7krA8GclSZClbTOhRCMwbDtkwDf89Wcbukm9G0pQZywYLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721525;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4YeWNKkd9yP6NHMEm2W5Ej2Eha2qdE8NxbOjvq/SW88=;
+	b=Ze2PtL8BNjCYEDR4tEYAD5FSuk4NReyVHPSVfD1QlGladiGrrG+DpBm6VBd1Z+DxyyIX
+	 e28iiRJ4jCXfLhwGhzOD1Z2d8l4JFDMIjHv0qYFWjTLFWX8KPeGcelsT9Q7n2+mvHC592
+	 6B6intvYTxr2q3QnhMX/g64KDajlJV2rfLPPNHXwtSUh8FU5WSLUTvg22KqOGPTDT0OaB
+	 Tg9fyDYg4Oq6qCBbB4h5AXOaj/wI7yzZtr3NsWEcvniD5Lq4ymgXPduwJI3xgo1KW2FAN
+	 Pur0OR+N/blyXnHeNUKHfHMdToKIXaj5GjlVPfV3qKlqGxWHnx8/DLnpmWfCIK4qtxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aAbCCpJy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AAA606A31D;
+	Tue,  8 Dec 2026 09:18:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aAbCCpJy
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796721525;
+	b=ceW3/zggNgpoh2lrm54vaXWptyr6qQHWJmSblqv1e4E7plCQSBxUtJ+eGuoY78HB8zH8
+	 ZVHeH3H5RVbw7Wemf77GnPN2ouQPD5LzHZxBVXEu4X/8f9CZdpStoKgPmfhAXH3hlZWgR
+	 YDXlPwYJyqyAPyPnISzsbwT8kJQQXuqEaTBNnahrrCmn5ISzB8UwHQ6sZv9BHh7aUBhNm
+	 4nkZgdWtJQDg7S4gtc8rm+xdwsBkv7NnjrKhP6gOIUQqy7NC4GCr0BUPq2kwg+Ms2fJRX
+	 gI1HESqaoL1RT2cau4Uid0UQcHGv5+7JT+/FfVUgwJZ3hImOEuzPeOB/GX25FGSznAA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796721525;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4YeWNKkd9yP6NHMEm2W5Ej2Eha2qdE8NxbOjvq/SW88=;
+	b=ON22QDKwdgMVnck0wcaIDsxrl0dcDAYa7QSqiBkdfLpu8t1XxohVxFUScMArQei27TaR
+	 wlr05LJR05Vt0OhNqCfAMkOEAnW/ajsjeb4oMx4Uz1JnJg+IONrA1XOqobsDTgrAynQoD
+	 edx1tFr6hA7oIuWW/tYm9jfmk4TNX7nIlShpGDMf1d7xr79o2h6I09mtsKPAiQHHgwC4E
+	 lZZ/WQFgkldFwLgIloOQsjUpzObJzvBA0EPnfk899wl6GvGDhWhRDWHWBRdFHNU3dPFwy
+	 tMpms4COhl2mDxbkNp79N5kgYF/tqBuePcJ8mSD5cVvkjE1LUX67ifAtLwqf76a5qAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE50606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AE50606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZpWsgKFQ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GaG6i7R0UIgsIRprl8vZ+jN2EoacPaCNhTlk8rDreFQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796721500; v=1; x=1797326300;
- b=ZpWsgKFQQi/qn2F3eg+qChqfoltzLAM9YZgTwdH8TJr/9Dwt3eg+PL3pYXYtJHvPNkXF+8CG
- QxfmGE0USHF/XCtkZ60IxUDOHpOB0Sf3n0d+FjgC1J3rdpJqQD3o7cLS3pls7vb2bxme+RKxz70
- 9Ay3kERZAxMopSjtZq6XeWww=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6e1680693f2bfd5c;
-	Tue, 08 Dec 2026 09:18:20 +0000
-X-Mizu-Trace-ID: 6e1680693f2bfd5c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <02a688a0-e9f4-48b0-944f-74709c656caf@linux.dev>
-Date: Tue, 8 Dec 2026 17:18:11 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id A01F81F00A10;
+	Tue,  8 Dec 2026 09:18:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796721525;
+	bh=4YeWNKkd9yP6NHMEm2W5Ej2Eha2qdE8NxbOjvq/SW88=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aAbCCpJyWyx5kmmsIRNtNCL3cujRYQxbEMQy/2GQCumyHqUZKJcNu9/DmLef3otKz
+	 H2qkO8WaAgBxiWrKBKRjWOPJLT0jH7ks78RctsLlJd2+AkiN+NB5TQHjF9C7f4O/S5
+	 g6lUmYHq5b4VV9Cr0plNt/o1VpkdT0bErtG+ynfLthjonAZCIK5VRUSpRBeaqL0iG+
+	 7UFcrto+dpTGg/ZzCz7Ne8ie6ALCKrzL/Kvi6IUE9Hd4RvG8dw6FjtLgAxbi07D/1j
+	 QjjJ01tpDCDgJrJYL+IDm71ndgYvcUS1eskKtFAQwpm5OTWi7IrBlSYuXJCsXndpIq
+	 ZUDyq2mU/p6Dg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2730A51243;
+	Tue,  8 Dec 2026 09:18:44 +0000 (UTC)
+From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
+Date: Tue, 08 Dec 2026 17:18:25 +0800
+Subject: [PATCH 1/2] dt-bindings: spi: add ambarella,cv75-spi
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,118 +82,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, hch@lst.de,
- Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: Re: [PATCH v11 1/2] loop: defer the queue limits clear to a workqueue
-To: Bart Van Assche <bvanassche@acm.org>, axboe@kernel.dk
-References: <20261126054223.176824-1-cui.tao@linux.dev>
- <20261207095341.479013-1-cui.tao@linux.dev>
- <20261207095341.479013-2-cui.tao@linux.dev>
- <01066314-66f7-4f78-a611-bea97eacde77@acm.org>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <01066314-66f7-4f78-a611-bea97eacde77@acm.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-cv75-spi-v1-1-f445f8090c65@ambarella.com>
+References: <20261208-cv75-spi-v1-0-f445f8090c65@ambarella.com>
+In-Reply-To: <20261208-cv75-spi-v1-0-f445f8090c65@ambarella.com>
+To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
+Cc: Serge Semin <fancer.lancer@gmail.com>, Long Zhao <zl020895@163.com>, 
+ linux-kernel@vger.kernel.org, Long Zhao <longzhao@ambarella.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796721522; l=1111;
+ i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
+ bh=/e0aU3g57m5TLGmZfq4bWMWCZcrQ+pO91g+hZSf4mgQ=;
+ b=yJeAba1cIkIpanHGljFsyHfRMj4AYWgy4zIxuZ52Tp4uPbeI6nZVugGm7pihWdNatS9izpb/p
+ Ek/8uOP2QNgBuPz85k0j2WPWWMG6YdmGX+eCb0yJHTvcl+2qCUpH6on
+X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
+ pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
+X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
+ auth_id=903
+X-Original-From: Long Zhao <longzhao@ambarella.com>
+Reply-To: longzhao@ambarella.com
+Content-Transfer-Encoding: 7bit
 
-Hello, Bart,
+From: Long Zhao <longzhao@ambarella.com>
 
-Thanks for the review.  The rework is quite a bit simpler now.
+Add the Ambarella CV75 compatible string to the Synopsys DW APB SSI
+binding. The block is Ambarella IP with a DW-like register map, so it
+is described as a DW APB SSI variant.
 
-在 2026/12/8 02:37, Bart Van Assche 写道:
-> On 12/7/26 1:53 AM, Tao Cui wrote:
->> +struct loop_clear_limits_work {
->> +    struct work_struct    clear_limits_work;
->> +    struct loop_device    *lo;
->> +    struct request_queue    *q;
->> +    struct device        *disk_dev;
->> +    struct file        *lo_backing_file;
->> +    int            mode;
->> +};
-> 
-> disk_release() is what calls both blk_put_queue(disk->queue) and
-> lo_free_disk(disk), and neither lo->lo_disk nor lo->lo_queue changes
-> after loop_add(). Holding a reference on lo->lo_disk via
-> get_device(disk_to_dev(lo->lo_disk)) and releasing it with
-> put_disk(lo->lo_disk) already keeps lo, lo->lo_disk, and lo->lo_queue
-> alive, so w->q (with blk_get_queue()/blk_put_queue()) and w->disk_dev
-> are redundant.
-Agreed.  The work item now holds a single disk reference, released
-with put_disk(w->lo->lo_disk) after the update.  w->q and w->disk_dev
-are gone.
-> 
->> +    /* Fast skip without holding lo_mutex across the freeze below. */
->> +    if (data_race(READ_ONCE(lo->lo_state)) != Lo_bound ||    /* unlocked */
->> +        data_race(READ_ONCE(lo->lo_backing_file)) != w->lo_backing_file)
->> +        goto out;
-> [...]
->> +    memflags = blk_mq_freeze_queue(w->q);
->> +
->> +    /*
->> +     * Re-validate after the freeze: the device may have been unbound
->> +     * or rebound while the drain was running.  The pinned reference
->> +     * keeps the comparison stable.
->> +     */
->> +    if (data_race(READ_ONCE(lo->lo_state)) != Lo_bound ||    /* unlocked */
->> +        data_race(READ_ONCE(lo->lo_backing_file)) != w->lo_backing_file) {
-> 
-> There are two issues with skipping lo->lo_mutex here:
-> 
-> - lo->lo_backing_file is read lockless with READ_ONCE(), while
->   loop_assign_backing_file() and __loop_clr_fd() write it without
->   WRITE_ONCE().
-> - Because re-validation happens after blk_mq_freeze_queue(), an unbind
->   followed by a rebind or LOOP_CTL_REMOVE between the fast check and
->   queue_limits_start_update() causes this work item to freeze a newly
->   rebound queue or a dying/removed queue (__loop_clr_fd() leaves
->   max_write_zeroes_sectors and max_hw_discard_sectors non-zero), only to
->   cancel the update afterward.
-> 
-> Why not acquire lo->lo_mutex around the update and release it before
-> put_disk() and fput()? loop_set_dio() and loop_set_block_size() already
-> use the same lo_mutex -> limits_lock -> blk_mq_freeze_queue() lock
-> order. Holding lo->lo_mutex prevents concurrent unbind, rebind, and
-> removal, removes the data_race(READ_ONCE(...)) checks and double
-> validation, and lets the freeze/commit/unfreeze sequence collapse to
-> queue_limits_commit_update_frozen().
-> 
-Done.  lo->lo_mutex is held across the binding check and the update,
-and released before put_disk() and fput().  The lockless reads and
-second validation are gone, and the freeze/commit/unfreeze sequence is
-replaced with a single queue_limits_commit_update_frozen() call.
->> + * Hence defer the queue limits update to a work item.  The work item pins
->> + * the backing file and the request queue so that both stay alive if the
->> + * device is unbound or removed while the work item is pending, and
->> + * lo_free_disk() drains the clear workqueue before freeing the
->> + * loop_device.
-> 
-> This comment is stale after switching to the shared loop_clear_wq:
-> lo_free_disk() no longer drains a clear workqueue; the disk device
-> reference is what keeps loop_device alive.
-> 
->> +    /* Works on lo->workqueue can queue more clear work. */
->>      if (lo->workqueue)
->>          destroy_workqueue(lo->workqueue);
-> 
-> This comment is also a leftover from v10 when lo_free_disk() destroyed
-> lo->clear_wq. Please drop this hunk.
-> 
->> +    destroy_workqueue(loop_clear_wq);
->>      unregister_blkdev(LOOP_MAJOR, "loop");
->>      misc_deregister(&loop_misc);
-> 
-> Since loop_init() allocates loop_clear_wq first, please move
-> destroy_workqueue(loop_clear_wq) to the end of loop_exit() (after
-> idr_destroy()) to keep teardown in reverse order of initialization.
-> 
-All fixed.
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
 
-Thanks，
-Tao
+---
+Cc: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org
+---
+ Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-> Thanks,
-> 
-> Bart.
+diff --git a/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml b/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+index 95a5bd894e93..d4f4a7b9c8c9 100644
+--- a/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
++++ b/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+@@ -48,6 +48,7 @@ properties:
+       - description: Vendor controllers which use snps,dw-apb-ssi as fallback
+         items:
+           - enum:
++              - ambarella,cv75-spi
+               - mscc,ocelot-spi
+               - mscc,jaguar2-spi
+               - sophgo,sg2042-spi
+
+-- 
+2.34.1
+
 
