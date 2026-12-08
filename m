@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718315;
-	b=KrZ8CpZMR7OVm21wrML/yRFPzJRy+U2B2E9ygkvdOap5Et0lHm3trlokdPz4iDRwt3IS
-	 OPzQ1WV3BA2k64USAQrOKl5L/FJKemOZZuxGsDnwwgY2m9B0OypETubHEOpEUDEVG6vSF
-	 qceQwT1NXLDIuq+0UmC2EU/lxn8QnqkleJu/Gq1Hy31BXKtCyQdRJ4XhZ1DafcltTIkqK
-	 7/MobAXk4O7AuZHM/jzS/WHGaIGm5f7yNQ+9R9q53B1sa0YNHZDSFDf1ohH7d9DAZLneT
-	 M5PZHwG2FtJ3O/17YpZe5E2qXFeLxMy9yas8AB66PD1pQG8y5E6EfR/mmYlNVRlo8OA==
+	t=1796718362;
+	b=B3QA0gcfWOHAWkEDI8YZlfuYv6jEQq9ZgE//7s/cjZu6eUJVdkYMGAHTX2hukE9+p2GC
+	 8J5Yw09885Af+EBO+VgjvuNdopGHC/ie20cs2kFJJdrmom5ECwz1Gns6F7WBwOBLPjEVq
+	 PGZGo2uIuezWC1VoKVBhHBdNiOUmXpBQj5/co0ZlA6pl+Vhcd6u2xSSOhBPaXKGFooy6I
+	 nq7qttbdfsCv/bB1VYH/i5RGg7jxteMoq913MyAzUTM4oG59YX78Cnc4X2XAEmoYGNJX2
+	 ammYSCdn0/XpSUfU2Mh1aekjAnY1t/wPDj/B8lJ2BfJ4MSR5J60YMCrbdIrfS37qaXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718315;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=4Cna1RHGA1vc5JW97cqUH12X6+vp/KXfuxFFWZHc5Bk=;
-	b=veBRTnhoFMS4JTndt0ltJlPUJxDarAMlAva5fmt5UKZcPRs+s8tpt//o62rzYZg8s0QS
-	 rD+x7cBBKKDKa+g3xcbxqFkp02WIV8CuT0A5SUs6+JKHFD9EAPcO1rkkqt+EONStYBbJq
-	 CIJRrLgktYHzx/SZWM3Pc4zwGU24z5I2mf0CowL4cEzeLWR4lcSfYxRDPSSlnP5dRMPLw
-	 uAcs/CKdRAiB/7GmHyim+Qn8s9SKKGfln3kBEpkGWKGxohL5iQm4J1uJghbNBcQrShaQe
-	 xo8MI9HC22mpNFR2kRFd34hHgQZy0Pzvvovz6bb23nPp4QGCIz3f0PB7St+PGXOTJDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718362;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=GkB1nVMN3RCYfXUobRG7ZaXDVgYd7Qs9SeN5jrYo6V8=;
+	b=RBMWoVFiC7wrQlbfGX1BO3BJbPh5KkMV6mhf6Yj/QlmU27dXU/QRZUfTR6/oHJiwt6Gi
+	 yze4FEh5/SwblhfxMQCF/yThtZvbxqADa1jY8h0qwYFh6Jg6pYOmwYgXyCpa0jEQAVikT
+	 N+Q02XbbORm/SHii5xgmJU8qK5TBlG9C1w+CT3BOh53W/P8+sLcZeTbYRGpY8c4Egw4o9
+	 6ZgVV2VCpS9ryCMXpEJHPE8Z27nmelzug9f/zSoDENfMV9Tk5dZsJc+UpB98Gh6aNC7j4
+	 8tX798ldWCe5RHJmyADM8K2HDhR6w9Be4VMZVnilCOmbp0Ln38VhQe+o/AARfmlIy8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljouuVEP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962EF606A334;
-	Tue,  8 Dec 2026 08:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962EF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B413F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796718315; x=1828254315;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dcrDL5jToVbIUJVXNhBAN+3lVVlxuLA9FTnJB2L+JsI=;
-  b=gU9LClaSuqBNqv5QG1fIUwD2MuaJ8iEGTzb0E6wtz/SaxGQTL8khzt7X
-   UCdVj+zda59xwtPUmqg9NTptOFpxrxEv2c7qm3cZN1tv+iEqjTzEXsuAd
-   Fq2RQ6DD3jcjZxNjD2upVpDA56DHjZmaQpJem/q6YBjTdE5BS6xOcw8vW
-   B9sIfAqUI8tIPUrpxmSo+ZduqqyEz9R7GpvA05t7LwPdrszxEZBcxdD8e
-   GV6UqYcW3gUQSZlpBz1v4bXxMQUFaz92H3Z7FM5W4QKgc02vlbV2OROmX
-   1SqdQVTM/W69j0bUd7+mb+a5f8kuF3+40E0zqiLmIZUf0n4L8AexQ8rcU
-   A==;
-X-CSE-ConnectionGUID: HTZ0zfFbS72dOG9VrcKQEw==
-X-CSE-MsgGUID: QnA3PQYfT0GlKjVSeTUwSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="233769"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="233769"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:14 -0800
-X-CSE-ConnectionGUID: WbvKs7IAQa6aHfvwdgm46A==
-X-CSE-MsgGUID: 1Q8T5mi5S2eNZ87m6C/1DA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14858960"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:09 -0800
-Date: Tue, 8 Dec 2026 10:25:07 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: rodrigo.alencar@analog.com
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
- upconverter
-Message-ID: <axe-4wL5EUjIg81y@ashevche-desk.local>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljouuVEP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCAC1F00A13
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:26:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796718362;
+	bh=GkB1nVMN3RCYfXUobRG7ZaXDVgYd7Qs9SeN5jrYo6V8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ljouuVEPl4G+1Bj0yx/n6YNfU7DT6X0UdcnurXcTeVNMDzaYbc2UzhatZsvorjA9F
+	 1Zcodp0FRcuY62iUklstg0dLAEpF7oKMF0W/m8B9I3RvVWZmw2tBaQPPk1qefOQrqX
+	 5YuIkg1FqWFXtxEqmTN+iEvY1owO69tLpiXG6WfWnpuEC5PMKHQ6M0yUaGuV49eGLJ
+	 4POiRwitmCACCEQpnlWIfwRrGyUbHAPKK/irAyBYfh5ToWLEqcykaGWOaos95hGj6U
+	 wkwd26RYMPLWE0Ed7zKTas7aBdEDCosTX62m7zOcC57YnOnPv21IMVYH44dqK9uFQQ
+	 5RN45S13TS4MQ==
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94962d80d34so268991285a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:26:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEJEOPmJvlSFdndoVbdWyDwru69xao2AKYFaJ8347uZAON/QJ/BYW29xRZYvAkjPU4w8dwdh4/kIFashrA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8a+W5xy+ns7Ymz9Og7PHvo7t8hfNJw7EN7qf0AaYRsv8UDbOHW
+	xELEIAEIB4WC5LRE8arBJFofzpSTtQTc3HRnXM/3Z6VATJa71HrRS1wwhmaQFT/1DExnVqSSNxb
+	b1Y5QUQFzSOdi1XVqClz+8bgnxzuWr2M=
+X-Received: by 2002:a05:620a:4385:b0:93f:2236:a61 with SMTP id
+ af79cd13be357-94a82ddc571mr2024114785a.61.1796718361597; Tue, 08 Dec 2026
+ 00:26:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,66 +59,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261202084826.2131931-1-youngjun.park@lge.com> <20261202084826.2131931-2-youngjun.park@lge.com>
+In-Reply-To: <20261202084826.2131931-2-youngjun.park@lge.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 8 Dec 2026 16:25:48 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
+X-Gm-Features: Aa3M54r7ZQr92rVLZNhCk7QwGhEeGPEIE_P1U1W2K4n6wJzDCAasLpXcMdliUm8
+Message-ID: <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
+Subject: Re: [PATCH v12 1/3] mm: swap: introduce the swap tier as a swap priority
+To: Youngjun Park <youngjun.park@lge.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 08:07:12PM -0600, Rodrigo Alencar via B4 Relay wrote:
-> The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-> with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
-> with tunable filters and I/Q phase/offset trims, low and high band RF
-> chains with filters and attenuators, a temperature sensor, and two
-> lookup tables (LUTs) for fast switching of its settings.
+On Wed, Dec 2, 2026 at 4:48=E2=80=AFPM Youngjun Park <youngjun.park@lge.com=
+> wrote:
+>
+> Per-cgroup swap device selection needs a notion of swap tier. Devices of
+> one priority are used round-robin and different priorities are strictly
+> ordered, so a priority already works as a tier. Add swap_tier() and
+> SWAP_TIER_MAX (no limit) to say so in code, instead of adding a separate
+> tier structure.
+>
+> No functional change.
+>
+> Suggested-by: Chris Li <chrisl@kernel.org>
+> Signed-off-by: Youngjun Park <youngjun.park@lge.com>
+> ---
+>  mm/swapfile.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+>
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index d59fa8220862..95928d9f85da 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1427,6 +1427,18 @@ static bool get_swap_device_info(struct swap_info_=
+struct *si)
+>         return true;
+>  }
+>
+> +/*
+> + * A swap tier is a swap priority: devices of the same priority are used
+> + * round-robin and different priorities are strictly ordered.
+> + * SWAP_TIER_MAX means no tier limit.
+> + */
+> +#define SWAP_TIER_MAX  SHRT_MAX
+> +
+> +static inline short swap_tier(struct swap_info_struct *si)
+> +{
+> +       return si->prio;
+> +}
 
-Why a brand new driver?
+Hi Youngjun,
 
-> The channels follow the signal chain: the RF output (out_altvoltage0),
-> the LO input (in_altvoltage0) with I/Q children for the phase trims and
-> nulling offsets, the temperature sensor (in_temp0), and the complex IF
-> input (in_altvoltage1) with I/Q children for the IF attenuators. The
-> input is selected by the adi,input-mode property, and the IF channels
-> are left out with the baseband input. Existing ABI is used where it
-> fits: hardwaregain for the attenuators, calibphase and calibbias for
-> the LO trims, and filter_type, extended with "narrowband", for the LO
-> filters.
-> 
-> What is left custom, documented in generic terms in
-> sysfs-bus-iio-frequency-admv1355:
-> 
-> - band (low/high), on the RF output and the complex IF input: the
->   chains overlap in frequency, so the selection cannot be derived from
->   a frequency attribute.
-> - sideband (lower/upper), on the LO input: it depends on the IF
->   frequency plan, unknown to the driver.
-> - calibbias_calibration, on the LO input: runs the automatic LO
->   nulling. The temperature sensor shares its ADC, so the nulling runs
->   again after a temperature read.
-> - filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
->   datasheet gives no cutoff frequencies for the RF filters.
-> - filter_preset and hardwaregain_preset, for the LUT entries.
-> 
-> The LUT contents and configuration are loaded through the firmware
-> upload framework, as iio:deviceX:filter_lut and
-> iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
-> filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
-> enables the LUT, and writing -1 disables it. While a LUT is enabled,
-> the settings it controls read back the applied values, and writing them
-> returns -EBUSY, except for the RF filters, whose bypass overrides the
-> LUT until the next filter preset.
-> 
-> The LO input clock is optional, as the LO source is not always a clock
-> provider. Without it, userspace writes the LO frequency, used to set the
-> LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
-> long clock rate, so the LO frequency has to be written there.
-> 
-> Documentation/iio/admv1355.rst describes all the attributes and the LUT
-> blob format. Feedback on the ABI is welcome, as I am not entirely happy
-> with it!
+I'm having a hard time understanding why a priority is a tier and
+a tier is a priority. Treating the two as interchangeable seems
+rather counterintuitive to me.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Would it be possible to drop the tier abstraction entirely from
+the code for now? We could simply have something like:
 
+static inline short memcg_max_swap_prio(struct mem_cgroup *memcg)
+{
+...
+}
 
+static inline short folio_max_swap_prio(struct folio *folio)
+{
+struct mem_cgroup *memcg =3D folio_memcg(folio);
+
+return memcg_max_swap_prio(memcg);
+}
+
+This would make the code more intuitive. We can always introduce
+a proper tier abstraction later when there is a concrete need for
+one.
+
+Thanks,
+Barry
