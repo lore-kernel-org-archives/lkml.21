@@ -1,63 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738178;
-	b=e7QH0qr2Wv3mDIUcYXMN+WFI3pfeUq3DRXVwtz3nKBnGRhIq1QMKzDqXafmgTM9KF/4A
-	 Lgf9W4OQzK8kQzGKZuALJHa2zWlkGNT1wb7JU4Y238O+HrAPrNZjTbLmA+qr4Rj/xE9nE
-	 QC5bIgnnOw63MFwLEWSsFULvCQVORQckOV9z3HAgL26vBe49t3IWeQCTQngO5QNhS69tF
-	 +57EhCEUPc8bQAV4EKmc0/aJQGEmz3iFf05MmzLGcCi1+fUMw7td1MpJQMqgRK4fLYBvd
-	 VyRmGUR6ioMq3yQ77yjgW91j+oKZKz2GSs9feSIT79PNfmIiMdi9GPBy+UewjnljJgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738178;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Y07yn0/e0BuRsETavAdNDJeYfwAyDZUeOy7Jqhzep5E=;
-	b=OdZbVRk9jNNXIsLrNlAN8EH0VBmQ9q0A4tYeXu5CRufkqCCpA1OkaPl5CmG7TZexoMn9
-	 p/GQwUrFgviTu0QSGdY5n8FpwfyZ8Jo68+b5YzLVCkUpZQASBLyYUBodZlCyXKub6xMKG
-	 C88afBiZBTIkt1nj5eZdp9JZbEavFvglqI8fCgHSdL5dL/+sNzBHKI4a7L6vQk1ASGvHH
-	 xG8zlOMrjbNd1wsJUUyKzPeTjkTQo0EFDyqfya1FfucdG4RmilxL6+dWK2eAWPJ5CCM0y
-	 zqYIJcpCBBzYqqCDDMjmt2TJcRGIHX6skRhn8uUA6V07r4VU1xrVvxY9hLVB3CvxIXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=V7ZyOAjo;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796738232;
+	b=sDP5t0AiBbi/5gEUJkvd0WTARRKEEukf7GhR3jaAg57C4rL4+VgH0mrgy+GRqatCuDp2
+	 5DxK+uxuEjELMnCEhVHL3aZqfrACnq+sNUUXIv90PeqZiqYkpeZ4cmodamHRLeFWLP2Z1
+	 O2d1PfwzqhMSAvaAaqXNvi8/TwSZw1B3PNCjW5crKpBU5iuymd3L/OdxSoH6PKJYDYsHX
+	 Lzm0dcJZgpGSrbvXbtxUskAwRkrmeK0Bn4d3Jf8AixhwjdN4VJzZkwIsyT7PQ8aVnKSEW
+	 ywsTXoNIEL9yaYXZQDrL89mq1c9Ao9WJgn6j11qQ35j/e/cQXxuOEGmfNZlz2B8G7OA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738232;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1OMJT87/5wAMeXaQSQfJOvwAL0fIlF0Wv8tZcn6Ux98=;
+	b=xgSrtKvedKIX8CpdmtOkSPVrCKKVp+7aRcd261051npWlq8qz1p59DPyDneeqfwUhawJ
+	 t9hub0kXt5Vm7iTb2Xkod370C/lQfG3ceSFQOzc1035oV9WoIQEZXDqOZf+Z7TDbYlbz9
+	 MKJ00UiF77S9WQTFqvdFD6JVvFmX5WcGp5/dojd/rReBskr2c5YIHnJvsGM+d5RgunYDF
+	 HpEg8KPinL78lfUgGhFQVZ2GhVQtjZsS22jahsDIEE2GfDaKTUKQbAywUydOcW2AwRr2+
+	 CExFvFt0/8Zb6msWInHShKhkQzmDcj/uIvFXB30iA5NDvoua0mD2o+rD6k5c4kaGK6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dvaIfiNT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.30
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010030.outbound.protection.outlook.com [52.101.61.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DD1606A31D;
-	Tue,  8 Dec 2026 13:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DD1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E538606A31D;
+	Tue,  8 Dec 2026 13:57:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E538606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=V7ZyOAjo
-Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 546A1160BF9;
-	Tue,  8 Dec 2026 13:56:14 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id AEF4C20028;
-	Tue,  8 Dec 2026 13:56:09 +0000 (UTC)
-Date: Tue, 8 Dec 2026 08:56:08 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Chris Mason" <mason@kernel.org>
-Cc: mhiramat@kernel.org, petr.pavlu@suse.com,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] tracing: Reject event references on coming
- modules
-Message-ID: <20261208085608.51ea3c7f@gandalf.local.home>
-In-Reply-To: <20261207201254.15208-4-mason@kernel.org>
-References: <20261207201254.15208-1-mason@kernel.org>
-	<20261207201254.15208-4-mason@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dvaIfiNT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CSAcKjwc/PYjxPe18EtipXVK3zm2mW2bbdu5haJC0NSpnMVn28j44msmo/kJz0XR2noWiKxEWnzGiaeimM8tk+hj/kD8wNb5AMxB0Wi1NVMmZzkPdBr22AHRsHgm1RbG/DSdV19esB9IFA1a9Cy9v4htRXvL6y10S/Zyoc955hXk2q6tPCLxAD5nHissIlfZxEoGolCNGHR+H9LS6Sdpibj0a6dKIlcrZbEXYbkoH/lfyp6bydBOTqHU0MhK5p9l5cCenGhQFBctq9kkYgLWkgEZ0Khh8Qd51s/nn53lECY7BIrDE7QabgWzI7AAVUo3bPFay7ZHdhJO+/2cWYYE5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1OMJT87/5wAMeXaQSQfJOvwAL0fIlF0Wv8tZcn6Ux98=;
+ b=L5oclZPlva5zYIpvVkk0dKW5jKEm/MCiK5AOOGFpNMtxxqawNTVEB0S/a7JYXzg271+XudjKhI+nnB/rjj0vh9HV/9JhMK902N4Og2ImAVgHFmccL0jnq8jk+iiCQUbdlGWLATEaO65kJPopmu1C8eUFDnBdp0XtWhh6uIcPdrr6yvX4zF92BpYGuFfpbONO+AstgL83hcD8P8yBcy+U7l+C9m2mE87tgXcMJTdYaIFOtqUgmH6g97h5XZt6NljR2fO2krJrJX8WS1CTFi9wJcVm5s6S91gqwGLy3skorYgvYpi7M6ndydl8n+EvJGU2RgjEqBeagZAzBLyPrXShOg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1OMJT87/5wAMeXaQSQfJOvwAL0fIlF0Wv8tZcn6Ux98=;
+ b=dvaIfiNT3VEjKnCInQbnkrknCIh1D0OoOjvtaOdhwFNtSOlfdjYop7u5i0IodQDi5cIapGKUiDSlODnIuM0za6P0x4m8Tb4A94FczwJI1WUqzMQCqcsChgo5TQQxvXalkT9wEn2d3Zknrk1Q54wCzLCHiQZ2iniTGev88JLnRtJNiPOI08v5UGpbF9pTAfNjn1XThVMTgeqNC1giv9zda8HYS9+QtLckgjpzY2nVbb2a+gBfst42qCDaBZojhQPWD/e6d7O0MnDZ+L6/879BWhh4jKzYXHJgq+wbqq6myf6884C3D+F9cyqLFeYoexeRTLV77lOF1gdQUfMX2gnuFA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4SPRMB0040.namprd12.prod.outlook.com (2603:10b6:303:186::22)
+ by PH8PR12MB999321.namprd12.prod.outlook.com (2603:10b6:510:40e::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Tue, 8 Dec
+ 2026 13:57:09 +0000
+Received: from MW4SPRMB0040.namprd12.prod.outlook.com
+ ([fe80::c804:9fea:ed28:49ac]) by MW4SPRMB0040.namprd12.prod.outlook.com
+ ([fe80::c804:9fea:ed28:49ac%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 13:57:08 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 22:57:05 +0900
+Message-Id: <DNFEJLWDOW20.3341RML0KKYUB@nvidia.com>
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Miguel Ojeda" <ojeda@kernel.org>
+Cc: <a.hindborg@kernel.org>, <airlied@gmail.com>, <aliceryhl@google.com>,
+ <bjorn3_gh@protonmail.com>, <boqun@kernel.org>, <dakr@kernel.org>,
+ <daniel.almeida@collabora.com>, <gary@garyguo.net>,
+ <linux-kernel@vger.kernel.org>, <lossin@kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <simona@ffwll.ch>, <tamird@kernel.org>,
+ <tmgross@umich.edu>, <work@onurozkan.dev>, <yury.norov@gmail.com>
+Subject: Re: [PATCH] rust: bitfield: add conversions to Bounded of matching
+ width
+References: <DNBKVL3QL7XO.3F5PAQD13SCZH@nvidia.com>
+ <20261208111242.14077-1-ojeda@kernel.org>
+In-Reply-To: <20261208111242.14077-1-ojeda@kernel.org>
+X-ClientProxiedBy: TYCPR01CA0140.jpnprd01.prod.outlook.com
+ (2603:1096:400:2b7::10) To MW4SPRMB0040.namprd12.prod.outlook.com
+ (2603:10b6:303:186::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,52 +102,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: AEF4C20028
-X-Stat-Signature: 44g1q9mf3gg687iqgp7yh4r9o3yioix6
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/9Y6W2Fd+Oaz3tlVzzPGyBcphYjtFrxM8=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Y07yn0/e0BuRsETavAdNDJeYfwAyDZUeOy7Jqhzep5E=; b=V7ZyOAjogm9NC4GxHXVKT/lqpFtHGHfNRsH9OKK68E1uqpZVO/+Q+EOioSyhSEB640BuCZHn8ryKJYu860KJuQwGRR6GzTC6UuNC8++CbmBcA0o0CtvYcZqHHIdPiC/ZBCHTk+MyW1ZLETJZnkKS98bCarzZsax10PFsLlaq1As=
-X-HE-Tag: 1796738169-357368
-X-HE-Meta: U2FsdGVkX1+udRb1pREaLSEAwX6Rh8GrPrHyyQ/POKdt8L0PQD7CeGCGSxK8fpBufjPR9A5TD0vvgrqJm9DmRiCR6G9EiSSkp3CMTGrkeI2DwBvty04TaSDJJkc8B042a0oHBhYZwRto8487FmkEoySbko8pz+iF8f6+NIx7XoBuaxIInrw3kJDy78D2wObuqQgxH07dvalYASHLrBo5kz6pxngHWuwljGmojIeyJaiUu1sxlSPf4s3XxBBC13LvVnfppjI6YLGEjj6PzPpwD+zKtjvfr4udssqBC3lIAWn6xxQtvkQ0wf5v0dl8YYBmqpwEVvcf3Z0NW3w5JOYNgrt8EBp7KDKW
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4SPRMB0040:EE_|PH8PR12MB999321:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3071d339-99aa-4127-3e13-08df55332664
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|23010399003|366016|1800799024|376014|7416014|4143699003|11063799006|22082099003|18002099003|56012099006|10067099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	msTODM0uuoBN1Mc2lUy9qo7xGhv9LQd+wrFqxNYNVjucyicEsCIjGp4UBTnpEnLQVuK9OrL16gOxrG9xWyRI4Mh5LSirmiwhwPEai0A5mXrFQAr7nnP96hEtwW0Z08fDjnK1GieUVxAkfM31LirHJ2FdeuK/B0yK3BjKO37TD1gnTvVAvUAs97XMXW6hhE85UFAhGC7g4KZg8Iyudg7vOwhGTSivgY1pCZsfFapdllFpV07dsaciBhs9peKirzvdR/K8l+AkhuYx3fVk4aEaeGVwNoKwow251zBLmbb73vF9n1iIljdgYGVtjKcCC0FaOfVR1QOSkd/UKUAK0hHSbrwEPzXJHK/TNZTalrUlLAhAV8oq3HYVuM0/WcYaBFJ7fez2cf66zQHpcaxVEz7nxe6o3IYUl0NNHpI6+VfVvYOJbjxwIGMwvOfOVQwwaXrCRoABkj7luq3LQNbq6/qF7/3pI9xVpuXFyqbMN+26SfJsbSBYhOhlpL8Ap6EXMfSrS1qcRBww4aTD/3imwd8F0hxU3oo82kCGBW33BmZySU+rYceyHkdpyO4W4PANRDUAGOUEN+eKgEupv05kJU0MAaWUj0vLWRqAsCLwUL9sTb/hpH1qbMomGTCbJ18svbTUqcCepus+9l+nU/ghhKzp8xAS+Gb0rVeXP4/L17FLMz4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4SPRMB0040.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(366016)(1800799024)(376014)(7416014)(4143699003)(11063799006)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Nm01cWFEamZvWi9kWkFtK3hieW5zS0p6cEFoWERBOGtjMnVVTEtnNTgwUGVi?=
+ =?utf-8?B?QU5aTlVHcTI2NTdXZlUyTFdZWGRaV01OV1lmUHNTZmFKQ0JRWkNKYThjais0?=
+ =?utf-8?B?akd6SktVQmZ1WjYwNytrYTFtWS8ydTFtcUM5M2ZUSmJsR0lZdG1vZ08yNkFk?=
+ =?utf-8?B?WmFaeUhoOUtaZ1FOMmptdDZVSEpyRmRyc25ZeVltc29UeDdYNWhFLzJTeEs5?=
+ =?utf-8?B?UWVTUk9XY1gwcnRHdCtHclRTQ3R0OVhxWjc3ekUxUjVhZFUrbFdCVmVzUWJQ?=
+ =?utf-8?B?dmZDT2JnTCtFTEIzckd5NkxERTNQSGd1RHNkb2JFVW16V01jREtwMnJjdGc1?=
+ =?utf-8?B?b3FWc3RIRnJ0azJ6RDNuYWtnNDN0Mmt0RjFkK0oyaDBVcjZwUU9weHdtUzZN?=
+ =?utf-8?B?TS9FT296SWZ6UGdMeC9CUjBkR2grZXpvTFBOdU8rdGFEYnB2dzFFMEthQkxj?=
+ =?utf-8?B?VDI0QnVpUEpmVitjVlYyTXI3MlYyaUlmMVhuSXpSb0wzMVVIWTJFU1FWNjlN?=
+ =?utf-8?B?N0FtaHkzVnZIRW5xdS9BRVY1RU1iaFk4SDlja2FmK1pGcnAxd3pIdXhXRGkr?=
+ =?utf-8?B?MUhPbHMvSXUrZWpZd3MwREl4WHNQUmdicVJWd0h2ZVl0SkdnZnVLT3VXbmZF?=
+ =?utf-8?B?NlcrQVFTV2kzNjFMWVhVM3R3Unlqb3BVc3ZLU1lXZGlEVmovcW1BMlNJeU9K?=
+ =?utf-8?B?Q1k3ajVDc3A0eWIrejhRT3VDZHJZVVR6TnI2VnpxK2E0RE9XYmNRV3V2U3d0?=
+ =?utf-8?B?R0E4NFRGc1AxL2t6ek9lU21oT21ZbGc1Unh5ajZBQ2wxYXJXRlE4bGh4bWVH?=
+ =?utf-8?B?Z3M3STRqR1VYZkdjdkNNVFZhQmNKVXI2QUczQVZMVGhUd0NSMlp6dlpuRy9x?=
+ =?utf-8?B?d3VEMUtVRjBQSC9TUE1sY2dRNWU5VW9yN0VBQ3hNWjVtL085VzhTMmMxQmtM?=
+ =?utf-8?B?SENIYlJaMHJhZ21mRzFTaVczVWk4TVg4MUVCRXBZZGZiNzRFcVBHb3QrVTRr?=
+ =?utf-8?B?aFluMko3aUF0ZVlFOHVvejFYTE50K0gzeGxqajl5WVN1bEJEdnhjTlVIQm9C?=
+ =?utf-8?B?Q0o0bTRBK3lGbFpaQ0w2WHllQnBtekxPQURYNmw5YVJMQm9EdnRBVzNZenEw?=
+ =?utf-8?B?ZU1yV3ZTWHBUYTF2VVdUcGNHQ05yeU5MUjFkMnk4dS9GKzVmaEZNM2Z0Q2pa?=
+ =?utf-8?B?Z1JzK1ppZ3AzYXRMR2x4QXFUU1R5UzJkbXVpMThQalJrc1VRM1JCSlFGendi?=
+ =?utf-8?B?bGdoT2FXM1dkd2gremc0S0NIVm5qOVV4SncrWEV2bStJeW5aNHg2ZlJCNnZo?=
+ =?utf-8?B?Q0FZSFhFdkFHb2t0RDV0d2VFNDNSSVZEd3VoR2dSNS9KaTJybnUwMkZDQk1o?=
+ =?utf-8?B?QlFRUDhqUU8xRU54NXFobjdXdk9ydkZtZ3Y4bmFYeHVIU2JrblFXa01pd3NC?=
+ =?utf-8?B?bzZiRlBtNHFqNFVxVXgzcDlLRXdaeHZTQjl4UmwyZHZRMjBhQks1VTRFNmpq?=
+ =?utf-8?B?cUVhNUhNVjhhOE1nNysvNmFSUWFXZGJwYWo4b2tsVDZvb0MvTVdFaytsZVp6?=
+ =?utf-8?B?USs1YnY0Z0FEbXBvU0RVOXE1NHM5NkgzQklqZG9xcS9XU09aOElEYWNpWEVO?=
+ =?utf-8?B?REJBVGtzN3JMSVNreFcyYm5RelhNNlpxZk1uRWlsQW02UkdrSzVFSmJ2ZFFX?=
+ =?utf-8?B?Q3M4dGliWVFvVUV2b0NUeHQxLzNoU01aRnVjT0JVQmdCUldVL3J2Y0ZNVUZ0?=
+ =?utf-8?B?R2NmVmgrYjhXTU4yY2ZKK2lNYnpDUWYzNVRocXhkdEVleERaTmJsQWQxanRY?=
+ =?utf-8?B?alhoN2RYVlJ1cUcyQVU1elVZSFNWZy81R1pvY2JlVEZKd25zOUFWcjZycnla?=
+ =?utf-8?B?S3JFOFpMVHo1Y1ZMNXVpY1FUU0luVC9sMElVeno0enhqT3ZyR2czNmYvY1Zn?=
+ =?utf-8?B?Z3R5VHh5Y2VsTXBTUHZVUkFkeXVZVG5aek95WGlaK0hVeDhTVTdiYzdhcmsw?=
+ =?utf-8?B?N2x1T1Yrb2V5OUIyMUJ6Ty94SW43MnozUTA2V1ozaVVGNVBiYjJnRVErVngr?=
+ =?utf-8?B?aWthQlc5YUw1SVpxU1kxUkhKejQ0bmV6cExmU0x3QlFHM0IwbTh1UWJnY1NS?=
+ =?utf-8?B?WVcrcGloYnUySHIxN3l0L3RrR25ibmUyNW92LzNEK2ExM1FnbW9uQ3FjVkty?=
+ =?utf-8?B?c1FYeldSdE9uNU1XWnU3N29lYWlpSy9mUzE1U3JGdzlUM0ttRTZGMkU0UmdL?=
+ =?utf-8?B?emdJSXFPMzVLRDU0V0FFUFdlUXhNTEprRFoycFAyRG1hSitGSE5MYWRJY3Q2?=
+ =?utf-8?B?eVZ2djBNTTVXWkhHME9nTFptNlVwVlIxY3pYSXI4dVliYnpoZnI0bG82TDZR?=
+ =?utf-8?Q?UfjYSNfQn9x6D0SNFR/INLB5TdgstI/20+3f/qH/9IaFz?=
+X-MS-Exchange-AntiSpam-MessageData-1: 0BA03fTfd1gXzQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3071d339-99aa-4127-3e13-08df55332664
+X-MS-Exchange-CrossTenant-AuthSource: MW4SPRMB0040.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:57:08.7391
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GkjAyyRtBm9eAwVAfHHYw5MDIgfyZCU76we22j33wLM04QWgAaR+Vo0yaohRkeTvrJujNPkwvt7zxw7HY+TLaw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB999321
 
-On Mon, 07 Dec 2026 16:42:27 -0500
-"Chris Mason" <mason@kernel.org> wrote:
+On Tue Dec 8, 2026 at 8:12 PM JST, Miguel Ojeda wrote:
+> On Fri, 04 Dec 2026 11:04:11 +0900 Alexandre Courbot <acourbot@nvidia.com=
+> wrote:
+>>
+>> Unexpected features seem to keep getting added, but I cannot predict
+>> what the future flow will be. The module is general enough (all things
+>> numeric) that we can expect it to grow further imho.
+>>
+>> My proposal is in the interest of making things more efficient/less time
+>> consuming for upstream Rust maintainers, but if the current flow is
+>> deemed to be fine then that works for me as well.
+>
+> Ok, I have set up the `num-next` branch, so if you think it would be
+> useful to use it, then please feel free to do so!
 
-> --- a/include/linux/trace_events.h
-> +++ b/include/linux/trace_events.h
-> @@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
->  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
->  		return trace_event_dyn_try_get_ref(call);
->  	else
-> -		return try_module_get(call->module);
-> +		return !strong_try_module_get(call->module);
->  }
->  
->  sta
+Thanks! Since it's up let's use it and see if this works well.
 
+>
+> I didn't request it for linux-next, but if you decide to start using it,
+> then I am happy to (and in that case please send the `MAINTAINERS` patch
+> to add the `T:` field).
 
-Hmm, does this break cached events for modules? There's a feature to enable
-events within a module when it gets loaded:
+Probably a good idea; in the past we had things (like `cv!`) that could
+affect other subsystems. I'll send a patch.
 
- ~# cd /sys/kernel/tracing
- ~# echo '*:mod:trace-events-sample' > set_event
- ~# cat set_event
-*:*:mod:trace_events_sample
- ~# modprobe trace-events-sample
- ~# cat set_event
-sample-trace:foo_bar
-sample-trace:foo_bar_with_cond
-sample-trace:foo_bar_with_fn
-sample-trace:foo_with_template_simple
-sample-trace:foo_with_template_cond
-sample-trace:foo_with_template_fn
-sample-trace:foo_with_template_print
-sample-trace:foo_rel_loc
-sample-trace:foo_timer_fn
+>
+> (I took one of the `num` patches a moment ago, since it was simple and
+> already Acked-by, but if you prefer to take that one yourself, I guess
+> we could still do it.)
 
-I need to add a selftest to test this feature.
-
--- Steve
+No that's great, thanks for taking it!
