@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749195;
-	b=0KzhVMTVT9pTOx1GMAqIgM1cJ2Kd4NKnhuhXW02bJCxIem2TyFVg0kC1nkqf4x+B9FV1
-	 Jtvq6wjkIa8DDMLqoXRrYks5nAAZ3+kkwjTJzv0VBV2Mth5BOnIZPRqSpkrT2S6vWYg1q
-	 XxC6bPDAKDaaL7aB/CM9eB0M9mogSDJcDqevZt2vrUPqEIEf4kHgBo62jpao6qk7tV0Jq
-	 acbGwmKWqqeaifUTRM0JzGP5N9AaqG+oFF2lZ7106EKN9FUcIsj55WPIxKHC+ZnJIYJ+f
-	 JhJWGv/qt6sr5V+vI2/w2fKaOw31ovbSJDxQf6Usahwht3xv1DduLoYwunJGnSK4qJA==
+	t=1796749197;
+	b=2ky5eP8DGz7vvOWEMI5TAwseVZecMAzFSV3Smd6JLHMxbjw6JWtRffU4wpejbNRwA/St
+	 ZoYoIoovkrF2PtTXLMnVVK9Z7wHlFjSbyIQDTdedGry+5DXKeHFoVW9ePARQibDOHILsv
+	 ynSMdSMuqf6Rew7jL287rmo9bQe3EQr85sDVW9k1skF1VcyW6hoJrtlsNXel93boBTo8D
+	 GETlmscRN0IWcMLWwN2CQzcwytE/tq6LMuiqj/LK4dZZCKLmJ/kjIu7vUG+XNRkwUc7KM
+	 tqHluWde0zBrkygUJ98xhYUrODDweBt5B4Bypvi7DOp57T3DgX5I8wk+htsc+9mPf3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749197;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PCpfOPcUzDh6ywF+H25fyGWgsbhJUUAJ0DErlO9FAWE=;
-	b=Poibb6FHSQZB6qUqJwz7kSYbv1QKgtj2XJqRnKs2GovUoSKnei9izQXcviWIeyIITCQy
-	 7uNx1/4sjtrcMPCW0Xg0SUG2rpPjjnYG2KYqVCPeizf/0jQycmqmCrkPyHveMJjy2VxAh
-	 +XAYl0kd/NZZFTpiZFP0vkfb8+S7uo3fy3EelJ11l0aWnrt5nOBrdD+sx/EFwW1dvV/vD
-	 gmhbuodrc27+5CI5Yxs5sdTkzzR/aRaraj1mZZKu+kCTP9YsZOO2HWA7wZKQrLAt7w8BC
-	 0wtYU/ipvsjFnwPYDIHVl3C0b9PBLCVOk3uji+MwFS2wveIwVCkG/K6Abx7Czsb/I7Q==
+	bh=XHZ7+dCsj6hE+VBfFed5eOhJaJyUAohJ8BMyY7zhi2I=;
+	b=SxdZOtiwpKOIpLuGP0bqT6aXt520Y1QzpFclTnqxZw+0l2U6l9bv66yVJryKzNGbx3ZA
+	 AzfKaYNk8HIokT88X6BAGdLV+oPvbsX3Xxm/dRoKzFHEtOGqT38b940BAQdJDhG3oIeBr
+	 fuchgn1WJgySExL4JK/l7lboQJnENzg5e8h5kNKMEM5gA+szj4KqwQjeEm5I8OKk0QlAf
+	 td6VW2kfnZt9/lzsmnLJGICoRuPwFSXA77m4ZK+7TmvroGgD6/MIfAMvAZR1jjPpylEsJ
+	 luxl6PXVm2xiqIOi0R5osocB19wEkkhIsRapRZgiVBUuTD9FRpCIRCYOxbFqOz5IeIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y11UgohS;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwZoM3oY;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA0B606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAA0B606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16049606A682
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16049606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y11UgohS
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38692f62b22so9729930eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:59:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwZoM3oY
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385d8a00598so6643897eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:59:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796749194; x=1797353994; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796749195; x=1797353995; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PCpfOPcUzDh6ywF+H25fyGWgsbhJUUAJ0DErlO9FAWE=;
-        b=Y11UgohSUtogNjfWy0SA11mmav6vHJ4gcmmaq3ynpw9bTJPZ3cck4TYpNUGmf9+rlZ
-         CNSq4h3m4f3VFGjPoqvlmjem67HKCQRXpRJmBSRP6owZFECQJjmqYusOjbvotXFK7Yju
-         +LkSXaKC/oUzWbZB+X/mseWSSOPvjjyN4ZUZ8HEESzEVTdjFrXCzA5Ucwdh6wm+vc+24
-         6br6Ivm04Bho+qMisQNquAFiumE+9CsVDHAz3YrN3qvJWv16X7QzqaX7hbCUsrRng12Q
-         UNKwx3SjiSqnmRaQMJBdqUiUhhn5eJ0ys6FltapftgnW/CAhd0ce6y1oOO/ghsAIGLKK
-         RxBA==
+        bh=XHZ7+dCsj6hE+VBfFed5eOhJaJyUAohJ8BMyY7zhi2I=;
+        b=YwZoM3oYA/C+OQRMMt482Q/5izfS+0jyMDXXqLjAfBD08efAom+xSIu6wK5LBZfa+E
+         e47dWr5U0KcJFgFoiTvNLYaOChgOdjBTpMtjJruKsiG+gaQmEF8Ss6Zm4Gs33eGZ28Qw
+         8eFTEzQe3XEVDSOCkIerVeFAPigvxbO2enS5RqzKGFTTkSE2ioVDQxH/3qtM/JXd34ZP
+         OumG2eu3p37noXZdxymtjZfAfliE2b/7lg3Yd8BWDREiVDx6KeISAu5oaqY73R4fqsBU
+         e9RkX2VVWLh5s00Xl7EwR8NkPwYPXoafn9+xpbzYjExHFndK1lbiD8deDvfAvusTrno5
+         WyiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749194; x=1797353994;
+        d=1e100.net; s=20260707; t=1796749195; x=1797353995;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PCpfOPcUzDh6ywF+H25fyGWgsbhJUUAJ0DErlO9FAWE=;
-        b=o3Uem59bMYjjNUONXJ6I4RomIG4YuMvXQI6bI9D6IxSYjuZwoWsea63o5WFm+z+sgN
-         Zj308QnZiDdhaAmD2v1Gcr3I5OSFDRoimWMDiFB6aSgBwzjMuTGUB5cj1oczv9NLjISh
-         gygXDRj1IjlxOK1vo+7BTupcbyX37+nEr5kBZm4jsPzbz3sRB9aD2v55SaNvqUV3oFFp
-         cMYFkeZV/aJ35dbfpwQ4qzkbNOJPuLP1X9Lk+kpaMmRMcNR431xpQOh/GcK3DdA7p70X
-         b6yDxib6OrOJpaBlwWeD9TYxgcrsHKOVfoBJrdksLOSIZcstRCdPFuo8qDIwY+G5RXnX
-         XS7g==
-X-Forwarded-Encrypted: i=1; AL+hErHwryOZ+0yGJC40Onp9XAnn6Wo796/8tbpCcpMDfWXoulwo801pt7D7fm6CIQULqrePoQ1nI2VAJz7Z9cM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgikgVxJ0x5JYSFX6RIQetlfFKS1DxQZOii9z5LLwTjLgBhE91
-	GiCDrfX+fHNRcO0WExR1lV16Vew0ZRLfvsQaD1m/7VWfFnqvhGpq93x7
-X-Gm-Gg: AZFdTZeoA1BEWg+qK1ofpHAzKVbp1h3DTQ/CEZNs71EUiu6N9ffNglVZPEAZnq+VaTN
-	ynr1MtGXeDT5gf40w6NqcOi140scCB24D7/BRgJ7AybTihncGiE4YVWU2Zksy87oS6J9lhXdO8T
-	YDQnkxgJbOFXC66tnEKnlobc0U4fLBdZ3HaRnT/ZuQyYPZwhCzm+K70bMCyKHtSpSwGSWR9DnAA
-	k0l4aSH4anIaC4r6XaUr7FXD6SGxSnxce9Uz2BMDXg22sExIzsnYDYx5SLDkTh9ySKMJK3z6k9X
-	2tEVgia/Qh7Rs9h/rS9CC29U6wdHBUYI7ory5dK83xdm7wtEoeG5qPDi8GqHQ2173L1shKbS8BI
-	qbVIvWrkfvmzeiMtH2fIl9nGXRRh5m6pgcDsbyyyuEjqQwTM11vVWt0RLr9xhY51JpPKOmO1MKM
-	S64f63Boquz1lBOYTv2XUSh3L7SaE+eiH5bv76m8B4apeG+72O8xspuquHWEPlyCsQnLg4oyRK5
-	uEVdfYWmJtkx24T/UQQ2SSvUU3sOcVFikyJba8yhTcDHVhcvcO4LLkCBUNEI+2rFpBS2tMt0QxE
-	i/7nc/YtWuljJa7E0uS+XfkRiDMn4FcCP8l2DI5m3616FJnwgMXaS3Pb9d7sDXIV838mPMe11eA
+        bh=XHZ7+dCsj6hE+VBfFed5eOhJaJyUAohJ8BMyY7zhi2I=;
+        b=RElQSwcCvVUcxsDEi2yclzsBYJ7wRPYntAtJ3bgFhKRLbaJ7BgSZJ6zpqb+KKPv8nh
+         tBhqEu9MZVIQItbCFaXSc96BVTWBD7QrC762bQrFwoRLT5j6C2iNXB63l2nO4vokKEvS
+         KAj3y8MPlnBUCoP3RwOXtTgZ1lSZymbhfVg5vtZNF6pyYLP2M+yFpBz6Xpp/VGd+0SY1
+         6WNSuaYARw9xJFEfkmu7eoY6TbGxej5pV0+LvWPFUNhC1OQJ4mGpJcEcWF97qlgsMieL
+         hQB1iqYXRAiVyg+Do9LGMb8Ul9dUk5raKg6TJiy/+H9pUPHR7N5EtbKeSlvN98e2VF6e
+         6M8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHjIianGvoSKXn3NPdlYEoo8M+vDn4ge+Aqo0BAKfs1YmXPjeXPLHQ5laF2USDycc7yZUf696V787VvH3Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbnVosNYXB017MBOL2R2ELccyoKVLMuqbNYJEPNb2kaQajqeEV
+	1d5bTqc+bJ+e4g+oKSsrBPfs0A9C7w2DbALkKyhuG9cj0kiHz0hZjioQlY6FVi1h
+X-Gm-Gg: AZFdTZcEoatAKT/1EzxjlUQ4U9eHV1+13C6MiL5en+2rXpEZx+CnyS3YMZOoi0k22n0
+	6MR1uc67GyyAAClmGirM4mq1L70RFbqGeC1QGpfVtGTEzyI3PirtgrEjbrRlkhGI6oXBmpgXL2e
+	FgGSmGsQVhkMZbSpBZ75lRJNNwiUxm6JPuwV6IcqWIdw2lOo/yaHzArqmmZ59JTpo9//AbP+IkF
+	KzRO1fRJMYk0Ifa4nAiJA8TRjiHg5HhynUg6ldzrUgewsm6AVDiGPofIz89Gax1Dl8cAyuEvTDu
+	o0YlUyaQbxqt0uSjleFTHwuPDBCNoDFvqNicwbdL/yWEi1ND26+Zq3qJK4tT2ESlVsICFWG3fG3
+	62QjNWTF3s+NuGFVtLGfOUUbH6K4/7IKm6qAYs9zSxsYhwN2W4NelccDDenAC4e0zUYCml5rcVv
+	OV3ipfR3Zf5z9SqmkuINiysDxuYZ/OyuqFRvZvcKoXunHmiWs1E7ibTjtCfOmiaFoylfNTv3+hN
+	mHHAjFzNcmnJZ3jsRRZktaBQpxdb/ESY4QGrhuik1pY/IaEzRwzbfXNDdTCsS+8GtX4gjFvYSeA
+	/SCFiZLD6GS4cuqIED/qmpHtgsiq+l6GEPiKPSBEf6MudnWjDg0kqDTenDsXWGyHAN9EVC2HNQI
 	=
-X-Received: by 2002:a05:693c:8641:20b0:387:1be3:2c1b with SMTP id 5a478bee46e88-389bc520f3amr96420eec.15.1796749193579;
-        Tue, 08 Dec 2026 08:59:53 -0800 (PST)
+X-Received: by 2002:a05:7301:2508:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-389bc22a3f9mr131174eec.1.1796749194767;
+        Tue, 08 Dec 2026 08:59:54 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm51987381eec.6.2026.12.08.08.59.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm51987381eec.6.2026.12.08.08.59.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:59:53 -0800 (PST)
+        Tue, 08 Dec 2026 08:59:54 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Heiko Stuebner <heiko@sntech.de>
 Cc: Rob Herring <robh@kernel.org>,
@@ -91,11 +91,10 @@ Cc: Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v4 1/4] dt-bindings: soc: rockchip: grf: Add RV1106 compatibles
-Date: Tue,  8 Dec 2026 16:59:45 +0000
-Message-ID: <20261208165948.1280063-2-weihong.guan@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 2/4] ARM: dts: rockchip: Add support for RV1106 and RV1103
+Date: Tue,  8 Dec 2026 16:59:46 +0000
+Message-ID: <20261208165948.1280063-3-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208165948.1280063-1-weihong.guan@gmail.com>
 References: <20261208165948.1280063-1-weihong.guan@gmail.com>
@@ -112,48 +111,1821 @@ Content-Transfer-Encoding: 8bit
 
 From: Simon Glass <sjg@chromium.org>
 
-Add the compatibles for the general register files of the Rockchip
-RV1106: the main GRF, and the per-bank GPIO IOC blocks used by the pin
-controller.
+Add the devicetree files for the Rockchip RV1106, a Cortex-A7 SoC
+aimed at IP cameras, and its RV1103 package variant, which has fewer
+pins and no GPIO2 bank. The pinctrl data comes from the vendor kernel in
+the Luckfox Pico  SDK [1] at commit 824b817f8 (a Linux 5.10.160 kernel
+tree).
+
+[1] https://github.com/LuckfoxTECH/luckfox-pico
 
 Signed-off-by: Simon Glass <sjg@chromium.org>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Tested-by: Vladislav Leonov <vlad@zlab.su>
+Assisted-by: Claude:claude-opus-5.5
 Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
 ---
-(no changes since v3)
+Changes in v4:
+- List all four arch timer PPIs, as the other Cortex-A7 Rockchip SoCs
+  do: with only 13 and 14 a 32-bit kernel outside hyp mode takes the
+  physical counter as its clocksource, while the vDSO reads the
+  virtual one
+- Limit each GPIO bank's gpio-ranges to the pins that exist (Jonas)
+- Name the GRFs that the syscon node groups, in a comment (Jonas)
+- Add default pinctrl to the eMMC, SD and SFC nodes (Jonas)
+- Use the GIC's first reg address as its unit address
+- Drop rockchip,rk3588-saradc from the SARADC compatible: the binding
+  takes rockchip,rv1106-saradc alone (dtbs_check)
+- Drop Vladislav's Tested-by, as the patch changed
 
 Changes in v3:
-- Use a separate compatible for each GPIO IOC block, since their
-  register layouts differ
+- Use the per-bank IOC compatibles
 
 Changes in v2:
-- Drop the grf-cru clock-controller child and use the syscon-only
-  group for the main GRF, since the CRU now provides the MMC phase
-  clocks
-- Use a single gpio-ioc compatible for the per-bank IOC blocks in
-  place of the ioc and pmuioc regions
+- Take the MMC drive and sample phase clocks from the CRU and drop the
+  grf-cru node
+- Give each GPIO bank a syscon for its own IOC block, referenced by a
+  rockchip,grf phandle in the bank node
+- Add gpio aliases, which the pin controller and gpio drivers use to
+  identify the bank; the rv1103 removes the gpio2 alias
 
- Documentation/devicetree/bindings/soc/rockchip/grf.yaml | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/arm/boot/dts/rockchip/rv1103.dtsi        |   16 +
+ .../arm/boot/dts/rockchip/rv1106-pinctrl.dtsi | 1398 +++++++++++++++++
+ arch/arm/boot/dts/rockchip/rv1106.dtsi        |  339 ++++
+ 3 files changed, 1753 insertions(+)
+ create mode 100644 arch/arm/boot/dts/rockchip/rv1103.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rv1106.dtsi
 
-diff --git a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
-index e94c83d7c..e9009c219 100644
---- a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
-+++ b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
-@@ -65,6 +65,12 @@ properties:
-               - rockchip,rk3588-vo1-grf
-               - rockchip,rk3588-vop-grf
-               - rockchip,rv1103b-ioc
-+              - rockchip,rv1106-gpio0-ioc
-+              - rockchip,rv1106-gpio1-ioc
-+              - rockchip,rv1106-gpio2-ioc
-+              - rockchip,rv1106-gpio3-ioc
-+              - rockchip,rv1106-gpio4-ioc
-+              - rockchip,rv1106-grf
-               - rockchip,rv1108-usbgrf
-           - const: syscon
-       - items:
+diff --git a/arch/arm/boot/dts/rockchip/rv1103.dtsi b/arch/arm/boot/dts/rockchip/rv1103.dtsi
+new file mode 100644
+index 000000000..025fde5bf
+--- /dev/null
++++ b/arch/arm/boot/dts/rockchip/rv1103.dtsi
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
++ */
++
++#include "rv1106.dtsi"
++
++/ {
++	compatible = "rockchip,rv1103";
++
++	aliases {
++		/delete-property/ gpio2;
++	};
++};
++
++/delete-node/ &gpio2;
+diff --git a/arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi b/arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi
+new file mode 100644
+index 000000000..289634f5a
+--- /dev/null
++++ b/arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi
+@@ -0,0 +1,1398 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
++ */
++
++#include <dt-bindings/pinctrl/rockchip.h>
++#include <arm64/rockchip/rockchip-pinconf.dtsi>
++
++/*
++ * This file is auto generated by pin2dts tool, please keep these code
++ * by adding changes at end of this file.
++ */
++&pinctrl {
++	adc {
++		/omit-if-no-ref/
++		adc_pins: adc-pins {
++			rockchip,pins =
++				/* adc_in0 */
++				<4 RK_PC0 1 &pcfg_pull_none>,
++				/* adc_in1 */
++				<4 RK_PC1 1 &pcfg_pull_none>;
++		};
++	};
++
++	avs {
++		/omit-if-no-ref/
++		avs_pins: avs-pins {
++			rockchip,pins =
++				/* avs_arm */
++				<1 RK_PA2 2 &pcfg_pull_none>;
++		};
++	};
++
++	clk {
++		/omit-if-no-ref/
++		clk_32k: clk-32k {
++			rockchip,pins =
++				/* clk_32k */
++				<0 RK_PA0 2 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		clk_refout: clk-refout {
++			rockchip,pins =
++				/* clk_refout */
++				<0 RK_PA0 3 &pcfg_pull_none>;
++		};
++	};
++
++	dsmaudio {
++		/omit-if-no-ref/
++		dsmaudio_pins: dsmaudio-pins {
++			rockchip,pins =
++				/* dsmaudio_n */
++				<1 RK_PD3 7 &pcfg_pull_none>,
++				/* dsmaudio_p */
++				<1 RK_PD2 7 &pcfg_pull_none>;
++		};
++	};
++
++	emmc {
++		/omit-if-no-ref/
++		emmc_bus8: emmc-bus8 {
++			rockchip,pins =
++				/* emmc_d0 */
++				<4 RK_PA4 1 &pcfg_pull_up_drv_level_2>,
++				/* emmc_d1 */
++				<4 RK_PA3 1 &pcfg_pull_up_drv_level_2>,
++				/* emmc_d2 */
++				<4 RK_PA2 1 &pcfg_pull_up_drv_level_2>,
++				/* emmc_d3 */
++				<4 RK_PA6 1 &pcfg_pull_up_drv_level_2>,
++				/* emmc_d4 */
++				<4 RK_PA5 1 &pcfg_pull_up_drv_level_2>,
++				/* emmc_d5 */
++				<4 RK_PA7 1 &pcfg_pull_up_drv_level_2>,
++				/* emmc_d6 */
++				<4 RK_PA1 1 &pcfg_pull_up_drv_level_2>,
++				/* emmc_d7 */
++				<4 RK_PA0 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		emmc_clk: emmc-clk {
++			rockchip,pins =
++				/* emmc_clk */
++				<4 RK_PB1 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		emmc_cmd: emmc-cmd {
++			rockchip,pins =
++				/* emmc_cmd */
++				<4 RK_PB0 1 &pcfg_pull_up_drv_level_2>;
++		};
++	};
++
++	flash {
++		/omit-if-no-ref/
++		flash_pins: flash-pins {
++			rockchip,pins =
++				/* flash_trig_out */
++				<2 RK_PA6 6 &pcfg_pull_none>;
++		};
++	};
++
++	fspi {
++		/omit-if-no-ref/
++		fspi_pins: fspi-pins {
++			rockchip,pins =
++				/* fspi_clk */
++				<4 RK_PB1 2 &pcfg_pull_up_drv_level_2>,
++				/* fspi_d0 */
++				<4 RK_PA4 2 &pcfg_pull_none>,
++				/* fspi_d1 */
++				<4 RK_PA3 2 &pcfg_pull_none>,
++				/* fspi_d2 */
++				<4 RK_PA2 2 &pcfg_pull_none>,
++				/* fspi_d3 */
++				<4 RK_PA6 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		fspi_cs0: fspi-cs0 {
++			rockchip,pins =
++				/* fspi_cs0n */
++				<4 RK_PB0 2 &pcfg_pull_up>;
++		};
++	};
++
++	hpmcu {
++		/omit-if-no-ref/
++		hpmcum0_pins: hpmcum0-pins {
++			rockchip,pins =
++				/* hpmcu_jtag_tck_m0 */
++				<1 RK_PB2 3 &pcfg_pull_none>,
++				/* hpmcu_jtag_tms_m0 */
++				<1 RK_PB3 3 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		hpmcum1_pins: hpmcum1-pins {
++			rockchip,pins =
++				/* hpmcu_jtag_tck_m1 */
++				<3 RK_PA7 4 &pcfg_pull_none>,
++				/* hpmcu_jtag_tms_m1 */
++				<3 RK_PA6 4 &pcfg_pull_none>;
++		};
++	};
++
++	i2c0 {
++		/omit-if-no-ref/
++		i2c0m0_xfer: i2c0m0-xfer {
++			rockchip,pins =
++				/* i2c0_scl_m0 */
++				<1 RK_PA3 2 &pcfg_pull_none_smt>,
++				/* i2c0_sda_m0 */
++				<1 RK_PA4 2 &pcfg_pull_none_smt>;
++		};
++
++		/omit-if-no-ref/
++		i2c0m1_xfer: i2c0m1-xfer {
++			rockchip,pins =
++				/* i2c0_scl_m1 */
++				<4 RK_PA1 4 &pcfg_pull_none_smt>,
++				/* i2c0_sda_m1 */
++				<4 RK_PA0 4 &pcfg_pull_none_smt>;
++		};
++
++		/omit-if-no-ref/
++		i2c0m2_xfer: i2c0m2-xfer {
++			rockchip,pins =
++				/* i2c0_scl_m2 */
++				<3 RK_PA4 3 &pcfg_pull_none_smt>,
++				/* i2c0_sda_m2 */
++				<3 RK_PA5 3 &pcfg_pull_none_smt>;
++		};
++	};
++
++	i2c1 {
++		/omit-if-no-ref/
++		i2c1m0_xfer: i2c1m0-xfer {
++			rockchip,pins =
++				/* i2c1_scl_m0 */
++				<0 RK_PA5 1 &pcfg_pull_none_smt>,
++				/* i2c1_sda_m0 */
++				<0 RK_PA6 1 &pcfg_pull_none_smt>;
++		};
++
++		/omit-if-no-ref/
++		i2c1m1_xfer: i2c1m1-xfer {
++			rockchip,pins =
++				/* i2c1_scl_m1 */
++				<2 RK_PB0 2 &pcfg_pull_none_smt>,
++				/* i2c1_sda_m1 */
++				<2 RK_PB1 2 &pcfg_pull_none_smt>;
++		};
++	};
++
++	i2c2 {
++		/omit-if-no-ref/
++		i2c2m0_xfer: i2c2m0-xfer {
++			rockchip,pins =
++				/* i2c2_scl_m0 */
++				<1 RK_PA0 2 &pcfg_pull_none_smt>,
++				/* i2c2_sda_m0 */
++				<1 RK_PA1 2 &pcfg_pull_none_smt>;
++		};
++
++		/omit-if-no-ref/
++		i2c2m1_xfer: i2c2m1-xfer {
++			rockchip,pins =
++				/* i2c2_scl_m1 */
++				<4 RK_PA7 4 &pcfg_pull_none_smt>,
++				/* i2c2_sda_m1 */
++				<4 RK_PA5 4 &pcfg_pull_none_smt>;
++		};
++	};
++
++	i2c3 {
++		/omit-if-no-ref/
++		i2c3m0_xfer: i2c3m0-xfer {
++			rockchip,pins =
++				/* i2c3_scl_m0 */
++				<2 RK_PA6 5 &pcfg_pull_none_smt>,
++				/* i2c3_sda_m0 */
++				<2 RK_PA7 5 &pcfg_pull_none_smt>;
++		};
++
++		/omit-if-no-ref/
++		i2c3m1_xfer: i2c3m1-xfer {
++			rockchip,pins =
++				/* i2c3_scl_m1 */
++				<1 RK_PD3 3 &pcfg_pull_none_smt>,
++				/* i2c3_sda_m1 */
++				<1 RK_PD2 3 &pcfg_pull_none_smt>;
++		};
++
++		/omit-if-no-ref/
++		i2c3m2_xfer: i2c3m2-xfer {
++			rockchip,pins =
++				/* i2c3_scl_m2 */
++				<3 RK_PD1 3 &pcfg_pull_none_smt>,
++				/* i2c3_sda_m2 */
++				<3 RK_PD2 3 &pcfg_pull_none_smt>;
++		};
++	};
++
++	i2c4 {
++		/omit-if-no-ref/
++		i2c4m0_xfer: i2c4m0-xfer {
++			rockchip,pins =
++				/* i2c4_scl_m0 */
++				<2 RK_PA1 5 &pcfg_pull_none_smt>,
++				/* i2c4_sda_m0 */
++				<2 RK_PA0 5 &pcfg_pull_none_smt>;
++		};
++
++		/omit-if-no-ref/
++		i2c4m1_xfer: i2c4m1-xfer {
++			rockchip,pins =
++				/* i2c4_scl_m1 */
++				<1 RK_PC2 4 &pcfg_pull_none_smt>,
++				/* i2c4_sda_m1 */
++				<1 RK_PC3 4 &pcfg_pull_none_smt>;
++		};
++
++		/omit-if-no-ref/
++		i2c4m2_xfer: i2c4m2-xfer {
++			rockchip,pins =
++				/* i2c4_scl_m2 */
++				<3 RK_PC7 3 &pcfg_pull_none_smt>,
++				/* i2c4_sda_m2 */
++				<3 RK_PD0 3 &pcfg_pull_none_smt>;
++		};
++	};
++
++	i2s0 {
++		/omit-if-no-ref/
++		i2s0_pins: i2s0-pins {
++			rockchip,pins =
++				/* i2s0_lrck */
++				<2 RK_PA1 2 &pcfg_pull_none>,
++				/* i2s0_mclk */
++				<2 RK_PA2 2 &pcfg_pull_none>,
++				/* i2s0_sclk */
++				<2 RK_PA0 2 &pcfg_pull_none>,
++				/* i2s0_sdi0 */
++				<2 RK_PA5 2 &pcfg_pull_none>,
++				/* i2s0_sdo0 */
++				<2 RK_PA4 2 &pcfg_pull_none>,
++				/* i2s0_sdo1_sdi3 */
++				<2 RK_PA7 2 &pcfg_pull_none>,
++				/* i2s0_sdo2_sdi2 */
++				<2 RK_PA6 2 &pcfg_pull_none>,
++				/* i2s0_sdo3_sdi1 */
++				<2 RK_PA3 2 &pcfg_pull_none>;
++		};
++	};
++
++	lcd {
++		/omit-if-no-ref/
++		lcd_pins: lcd-pins {
++			rockchip,pins =
++				/* lcd_clk */
++				<1 RK_PD3 1 &pcfg_pull_none_drv_level_4>,
++				/* lcd_d0 */
++				<1 RK_PC7 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d1 */
++				<1 RK_PC6 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d2 */
++				<1 RK_PC5 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d3 */
++				<1 RK_PC4 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d4 */
++				<1 RK_PC3 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d5 */
++				<1 RK_PC2 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d6 */
++				<1 RK_PC1 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d7 */
++				<1 RK_PC0 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d8 */
++				<2 RK_PA0 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d9 */
++				<2 RK_PA1 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d10 */
++				<2 RK_PA2 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d11 */
++				<2 RK_PA3 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d12 */
++				<2 RK_PA4 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d13 */
++				<2 RK_PA5 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d14 */
++				<2 RK_PA6 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d15 */
++				<2 RK_PA7 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d16 */
++				<2 RK_PB0 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d17 */
++				<2 RK_PB1 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_den */
++				<1 RK_PD0 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_hsync */
++				<1 RK_PD1 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_vsync */
++				<1 RK_PD2 1 &pcfg_pull_none_drv_level_3>;
++		};
++	};
++
++	lpmcu {
++		/omit-if-no-ref/
++		lpmcum0_pins: lpmcum0-pins {
++			rockchip,pins =
++				/* lpmcu_jtag_tck_m0 */
++				<1 RK_PB2 4 &pcfg_pull_none>,
++				/* lpmcu_jtag_tms_m0 */
++				<1 RK_PB3 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		lpmcum1_pins: lpmcum1-pins {
++			rockchip,pins =
++				/* lpmcu_jtag_tck_m1 */
++				<3 RK_PA4 4 &pcfg_pull_none>,
++				/* lpmcu_jtag_tms_m1 */
++				<3 RK_PA5 4 &pcfg_pull_none>;
++		};
++	};
++
++	mipi {
++		/omit-if-no-ref/
++		mipi_pins: mipi-pins {
++			rockchip,pins =
++				/* mipi_lvds_ck0n */
++				<3 RK_PC0 2 &pcfg_pull_none>,
++				/* mipi_lvds_ck0p */
++				<3 RK_PC1 2 &pcfg_pull_none>,
++				/* mipi_lvds_ck1n */
++				<3 RK_PB2 2 &pcfg_pull_none>,
++				/* mipi_lvds_ck1p */
++				<3 RK_PB3 2 &pcfg_pull_none>,
++				/* mipi_lvds_d0n */
++				<3 RK_PC2 2 &pcfg_pull_none>,
++				/* mipi_lvds_d0p */
++				<3 RK_PC3 2 &pcfg_pull_none>,
++				/* mipi_lvds_d1n */
++				<3 RK_PB6 2 &pcfg_pull_none>,
++				/* mipi_lvds_d1p */
++				<3 RK_PB7 2 &pcfg_pull_none>,
++				/* mipi_lvds_d2n */
++				<3 RK_PB4 2 &pcfg_pull_none>,
++				/* mipi_lvds_d2p */
++				<3 RK_PB5 2 &pcfg_pull_none>,
++				/* mipi_lvds_d3n */
++				<3 RK_PB0 2 &pcfg_pull_none>,
++				/* mipi_lvds_d3p */
++				<3 RK_PB1 2 &pcfg_pull_none>;
++		};
++	};
++
++	pmic {
++		/omit-if-no-ref/
++		pmicm0_pins: pmicm0-pins {
++			rockchip,pins =
++				/* pmic_sleep_m0 */
++				<0 RK_PA4 1 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pmicm1_pins: pmicm1-pins {
++			rockchip,pins =
++				/* pmic_sleep_m1 */
++				<0 RK_PA3 1 &pcfg_pull_none>;
++		};
++	};
++
++	pmu {
++		/omit-if-no-ref/
++		pmu_pins: pmu-pins {
++			rockchip,pins =
++				/* pmu_debug */
++				<1 RK_PA1 3 &pcfg_pull_none>;
++		};
++	};
++
++	prelight {
++		/omit-if-no-ref/
++		prelight_pins: prelight-pins {
++			rockchip,pins =
++				/* prelight_trig_out */
++				<2 RK_PA7 6 &pcfg_pull_none>;
++		};
++	};
++
++	pwm0 {
++		/omit-if-no-ref/
++		pwm0m0_pins: pwm0m0-pins {
++			rockchip,pins =
++				/* pwm0_m0 */
++				<1 RK_PA2 1 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm0m1_pins: pwm0m1-pins {
++			rockchip,pins =
++				/* pwm0_m1 */
++				<1 RK_PD2 6 &pcfg_pull_none>;
++		};
++	};
++
++	pwm1 {
++		/omit-if-no-ref/
++		pwm1m0_pins: pwm1m0-pins {
++			rockchip,pins =
++				/* pwm1_m0 */
++				<0 RK_PA4 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm1m1_pins: pwm1m1-pins {
++			rockchip,pins =
++				/* pwm1_m1 */
++				<4 RK_PC1 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm1m2_pins: pwm1m2-pins {
++			rockchip,pins =
++				/* pwm1_m2 */
++				<3 RK_PD3 2 &pcfg_pull_none>;
++		};
++	};
++
++	pwm2 {
++		/omit-if-no-ref/
++		pwm2m0_pins: pwm2m0-pins {
++			rockchip,pins =
++				/* pwm2_m0 */
++				<0 RK_PA1 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm2m1_pins: pwm2m1-pins {
++			rockchip,pins =
++				/* pwm2_m1 */
++				<2 RK_PA6 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm2m2_pins: pwm2m2-pins {
++			rockchip,pins =
++				/* pwm2_m2 */
++				<1 RK_PC0 3 &pcfg_pull_none>;
++		};
++	};
++
++	pwm3 {
++		/omit-if-no-ref/
++		pwm3m0_pins: pwm3m0-pins {
++			rockchip,pins =
++				/* pwm3_ir_m0 */
++				<0 RK_PA2 1 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm3m1_pins: pwm3m1-pins {
++			rockchip,pins =
++				/* pwm3_ir_m1 */
++				<1 RK_PB0 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm3m2_pins: pwm3m2-pins {
++			rockchip,pins =
++				/* pwm3_ir_m2 */
++				<1 RK_PD0 3 &pcfg_pull_none>;
++		};
++	};
++
++	pwm4 {
++		/omit-if-no-ref/
++		pwm4m0_pins: pwm4m0-pins {
++			rockchip,pins =
++				/* pwm4_m0 */
++				<1 RK_PA1 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm4m1_pins: pwm4m1-pins {
++			rockchip,pins =
++				/* pwm4_m1 */
++				<2 RK_PA7 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm4m2_pins: pwm4m2-pins {
++			rockchip,pins =
++				/* pwm4_m2 */
++				<1 RK_PC1 3 &pcfg_pull_none>;
++		};
++	};
++
++	pwm5 {
++		/omit-if-no-ref/
++		pwm5m0_pins: pwm5m0-pins {
++			rockchip,pins =
++				/* pwm5_m0 */
++				<0 RK_PA5 3 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm5m1_pins: pwm5m1-pins {
++			rockchip,pins =
++				/* pwm5_m1 */
++				<2 RK_PB0 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm5m2_pins: pwm5m2-pins {
++			rockchip,pins =
++				/* pwm5_m2 */
++				<1 RK_PC2 3 &pcfg_pull_none>;
++		};
++	};
++
++	pwm6 {
++		/omit-if-no-ref/
++		pwm6m0_pins: pwm6m0-pins {
++			rockchip,pins =
++				/* pwm6_m0 */
++				<0 RK_PA6 3 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm6m1_pins: pwm6m1-pins {
++			rockchip,pins =
++				/* pwm6_m1 */
++				<2 RK_PB1 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm6m2_pins: pwm6m2-pins {
++			rockchip,pins =
++				/* pwm6_m2 */
++				<1 RK_PC3 3 &pcfg_pull_none>;
++		};
++	};
++
++	pwm7 {
++		/omit-if-no-ref/
++		pwm7m0_pins: pwm7m0-pins {
++			rockchip,pins =
++				/* pwm7_ir_m0 */
++				<1 RK_PA0 3 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm7m1_pins: pwm7m1-pins {
++			rockchip,pins =
++				/* pwm7_ir_m1 */
++				<1 RK_PB1 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm7m2_pins: pwm7m2-pins {
++			rockchip,pins =
++				/* pwm7_ir_m2 */
++				<3 RK_PC6 2 &pcfg_pull_none>;
++		};
++	};
++
++	pwm8 {
++		/omit-if-no-ref/
++		pwm8m0_pins: pwm8m0-pins {
++			rockchip,pins =
++				/* pwm8_m0 */
++				<3 RK_PA3 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm8m1_pins: pwm8m1-pins {
++			rockchip,pins =
++				/* pwm8_m1 */
++				<1 RK_PC4 3 &pcfg_pull_none>;
++		};
++	};
++
++	pwm9 {
++		/omit-if-no-ref/
++		pwm9m0_pins: pwm9m0-pins {
++			rockchip,pins =
++				/* pwm9_m0 */
++				<3 RK_PA2 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm9m1_pins: pwm9m1-pins {
++			rockchip,pins =
++				/* pwm9_m1 */
++				<1 RK_PC5 3 &pcfg_pull_none>;
++		};
++	};
++
++	pwm10 {
++		/omit-if-no-ref/
++		pwm10m0_pins: pwm10m0-pins {
++			rockchip,pins =
++				/* pwm10_m0 */
++				<3 RK_PA4 5 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm10m1_pins: pwm10m1-pins {
++			rockchip,pins =
++				/* pwm10_m1 */
++				<1 RK_PC6 3 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm10m2_pins: pwm10m2-pins {
++			rockchip,pins =
++				/* pwm10_m2 */
++				<1 RK_PD1 3 &pcfg_pull_none>;
++		};
++	};
++
++	pwm11 {
++		/omit-if-no-ref/
++		pwm11m0_pins: pwm11m0-pins {
++			rockchip,pins =
++				/* pwm11_ir_m0 */
++				<3 RK_PA5 5 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm11m1_pins: pwm11m1-pins {
++			rockchip,pins =
++				/* pwm11_ir_m1 */
++				<1 RK_PC7 3 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		pwm11m2_pins: pwm11m2-pins {
++			rockchip,pins =
++				/* pwm11_ir_m2 */
++				<1 RK_PD3 5 &pcfg_pull_none>;
++		};
++	};
++
++	rtc {
++		/omit-if-no-ref/
++		rtc_pins: rtc-pins {
++			rockchip,pins =
++				/* rtc_clko */
++				<0 RK_PA0 4 &pcfg_pull_none>;
++		};
++	};
++
++	sdmmc0 {
++		/omit-if-no-ref/
++		sdmmc0_bus4: sdmmc0-bus4 {
++			rockchip,pins =
++				/* sdmmc0_d0 */
++				<3 RK_PA3 1 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc0_d1 */
++				<3 RK_PA2 1 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc0_d2 */
++				<3 RK_PA7 1 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc0_d3 */
++				<3 RK_PA6 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc0_clk: sdmmc0-clk {
++			rockchip,pins =
++				/* sdmmc0_clk */
++				<3 RK_PA4 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc0_cmd: sdmmc0-cmd {
++			rockchip,pins =
++				/* sdmmc0_cmd */
++				<3 RK_PA5 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc0_det: sdmmc0-det {
++			rockchip,pins =
++				/* sdmmc0_det */
++				<3 RK_PA1 1 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc0_idle_pins: sdmmc0-idle-pins {
++			rockchip,pins =
++				<3 RK_PA2 RK_FUNC_GPIO &pcfg_pull_down>,
++				<3 RK_PA3 RK_FUNC_GPIO &pcfg_pull_down>,
++				<3 RK_PA4 RK_FUNC_GPIO &pcfg_pull_down>,
++				<3 RK_PA5 RK_FUNC_GPIO &pcfg_pull_down>,
++				<3 RK_PA6 RK_FUNC_GPIO &pcfg_pull_down>,
++				<3 RK_PA7 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++	};
++
++	sdmmc1 {
++		/omit-if-no-ref/
++		sdmmc1m0_bus1: sdmmc1m0-bus1 {
++			rockchip,pins =
++				/* sdmmc1_d0_m0 */
++				<2 RK_PA1 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc1m0_bus4: sdmmc1m0-bus4 {
++			rockchip,pins =
++				/* sdmmc1_d0_m0 */
++				<2 RK_PA1 1 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc1_d1_m0 */
++				<2 RK_PA0 1 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc1_d2_m0 */
++				<2 RK_PA5 1 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc1_d3_m0 */
++				<2 RK_PA4 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc1m0_clk: sdmmc1m0-clk {
++			rockchip,pins =
++				/* sdmmc1_clk_m0 */
++				<2 RK_PA2 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc1m0_cmd: sdmmc1m0-cmd {
++			rockchip,pins =
++				/* sdmmc1_cmd_m0 */
++				<2 RK_PA3 1 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc1m0_idle_pins: sdmmc1m0-idle-pins {
++			rockchip,pins =
++				<2 RK_PA0 RK_FUNC_GPIO &pcfg_pull_down>,
++				<2 RK_PA1 RK_FUNC_GPIO &pcfg_pull_down>,
++				<2 RK_PA2 RK_FUNC_GPIO &pcfg_pull_down>,
++				<2 RK_PA3 RK_FUNC_GPIO &pcfg_pull_down>,
++				<2 RK_PA4 RK_FUNC_GPIO &pcfg_pull_down>,
++				<2 RK_PA5 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc1m1_bus4: sdmmc1m1-bus4 {
++			rockchip,pins =
++				/* sdmmc1_d0_m1 */
++				<1 RK_PC1 5 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc1_d1_m1 */
++				<1 RK_PC0 5 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc1_d2_m1 */
++				<1 RK_PC5 5 &pcfg_pull_up_drv_level_2>,
++				/* sdmmc1_d3_m1 */
++				<1 RK_PC4 5 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc1m1_clk: sdmmc1m1-clk {
++			rockchip,pins =
++				/* sdmmc1_clk_m1 */
++				<1 RK_PC2 5 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc1m1_cmd: sdmmc1m1-cmd {
++			rockchip,pins =
++				/* sdmmc1_cmd_m1 */
++				<1 RK_PC3 5 &pcfg_pull_up_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		sdmmc1m1_idle_pins: sdmmc1m1-idle-pins {
++			rockchip,pins =
++				<1 RK_PC0 RK_FUNC_GPIO &pcfg_pull_down>,
++				<1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_down>,
++				<1 RK_PC2 RK_FUNC_GPIO &pcfg_pull_down>,
++				<1 RK_PC3 RK_FUNC_GPIO &pcfg_pull_down>,
++				<1 RK_PC4 RK_FUNC_GPIO &pcfg_pull_down>,
++				<1 RK_PC5 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++	};
++
++	spi0 {
++		/omit-if-no-ref/
++		spi0m0_pins: spi0m0-pins {
++			rockchip,pins =
++				/* spi0_clk_m0 */
++				<1 RK_PC1 4 &pcfg_pull_none>,
++				/* spi0_miso_m0 */
++				<1 RK_PC3 6 &pcfg_pull_none>,
++				/* spi0_mosi_m0 */
++				<1 RK_PC2 6 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		spi0m0_cs0: spi0m0-cs0 {
++			rockchip,pins =
++				/* spi0_cs0n_m0 */
++				<1 RK_PC0 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		spi0m0_cs1: spi0m0-cs1 {
++			rockchip,pins =
++				/* spi0_cs1n_m0 */
++				<1 RK_PD2 5 &pcfg_pull_none>;
++		};
++	};
++
++	spi1 {
++		/omit-if-no-ref/
++		spi1m0_pins: spi1m0-pins {
++			rockchip,pins =
++				/* spi1_clk_m0 */
++				<4 RK_PA7 2 &pcfg_pull_none>,
++				/* spi1_miso_m0 */
++				<4 RK_PA0 2 &pcfg_pull_none>,
++				/* spi1_mosi_m0 */
++				<4 RK_PA1 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		spi1m0_cs0: spi1m0-cs0 {
++			rockchip,pins =
++				/* spi1_cs0n_m0 */
++				<4 RK_PA5 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		spi1m0_cs1: spi1m0-cs1 {
++			rockchip,pins =
++				/* spi1_cs1n_m0 */
++				<1 RK_PB1 3 &pcfg_pull_none>;
++		};
++	};
++
++	uart0 {
++		/omit-if-no-ref/
++		uart0m0_xfer: uart0m0-xfer {
++			rockchip,pins =
++				/* uart0_rx_m0 */
++				<0 RK_PA0 1 &pcfg_pull_up>,
++				/* uart0_tx_m0 */
++				<0 RK_PA1 1 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart0m1_xfer: uart0m1-xfer {
++			rockchip,pins =
++				/* uart0_rx_m1 */
++				<2 RK_PB0 1 &pcfg_pull_up>,
++				/* uart0_tx_m1 */
++				<2 RK_PB1 1 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart0m1_ctsn: uart0m1-ctsn {
++			rockchip,pins =
++				/* uart0m1_ctsn */
++				<2 RK_PA7 1 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		uart0m1_rtsn: uart0m1-rtsn {
++			rockchip,pins =
++				/* uart0m1_rtsn */
++				<2 RK_PA6 1 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		uart0m2_xfer: uart0m2-xfer {
++			rockchip,pins =
++				/* uart0_rx_m2 */
++				<4 RK_PA0 3 &pcfg_pull_up>,
++				/* uart0_tx_m2 */
++				<4 RK_PA1 3 &pcfg_pull_up>;
++		};
++	};
++
++	uart1 {
++		/omit-if-no-ref/
++		uart1m0_xfer: uart1m0-xfer {
++			rockchip,pins =
++				/* uart1_rx_m0 */
++				<1 RK_PA4 1 &pcfg_pull_up>,
++				/* uart1_tx_m0 */
++				<1 RK_PA3 1 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart1m0_ctsn: uart1m0-ctsn {
++			rockchip,pins =
++				/* uart1m0_ctsn */
++				<0 RK_PA6 2 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		uart1m0_rtsn: uart1m0-rtsn {
++			rockchip,pins =
++				/* uart1m0_rtsn */
++				<0 RK_PA5 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		uart1m1_xfer: uart1m1-xfer {
++			rockchip,pins =
++				/* uart1_rx_m1 */
++				<2 RK_PA5 4 &pcfg_pull_up>,
++				/* uart1_tx_m1 */
++				<2 RK_PA4 4 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart1m1_ctsn: uart1m1-ctsn {
++			rockchip,pins =
++				/* uart1m1_ctsn */
++				<2 RK_PA0 4 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		uart1m1_rtsn: uart1m1-rtsn {
++			rockchip,pins =
++				/* uart1m1_rtsn */
++				<2 RK_PA1 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		uart1m2_xfer: uart1m2-xfer {
++			rockchip,pins =
++				/* uart1_rx_m2 */
++				<4 RK_PA7 3 &pcfg_pull_up>,
++				/* uart1_tx_m2 */
++				<4 RK_PA5 3 &pcfg_pull_up>;
++		};
++	};
++
++	uart2 {
++		/omit-if-no-ref/
++		uart2m0_xfer: uart2m0-xfer {
++			rockchip,pins =
++				/* uart2_rx_m0 */
++				<3 RK_PA3 2 &pcfg_pull_up>,
++				/* uart2_tx_m0 */
++				<3 RK_PA2 2 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart2m1_xfer: uart2m1-xfer {
++			rockchip,pins =
++				/* uart2_rx_m1 */
++				<1 RK_PB3 2 &pcfg_pull_up>,
++				/* uart2_tx_m1 */
++				<1 RK_PB2 2 &pcfg_pull_up>;
++		};
++	};
++
++	uart3 {
++		/omit-if-no-ref/
++		uart3m0_xfer: uart3m0-xfer {
++			rockchip,pins =
++				/* uart3_rx_m0 */
++				<1 RK_PA1 1 &pcfg_pull_up>,
++				/* uart3_tx_m0 */
++				<1 RK_PA0 1 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart3m1_xfer: uart3m1-xfer {
++			rockchip,pins =
++				/* uart3_rx_m1 */
++				<1 RK_PD1 5 &pcfg_pull_up>,
++				/* uart3_tx_m1 */
++				<1 RK_PD0 5 &pcfg_pull_up>;
++		};
++	};
++
++	uart4 {
++		/omit-if-no-ref/
++		uart4m0_xfer: uart4m0-xfer {
++			rockchip,pins =
++				/* uart4_rx_m0 */
++				<1 RK_PB0 1 &pcfg_pull_up>,
++				/* uart4_tx_m0 */
++				<1 RK_PB1 1 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart4m1_xfer: uart4m1-xfer {
++			rockchip,pins =
++				/* uart4_rx_m1 */
++				<1 RK_PC4 4 &pcfg_pull_up>,
++				/* uart4_tx_m1 */
++				<1 RK_PC5 4 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart4m1_ctsn: uart4m1-ctsn {
++			rockchip,pins =
++				/* uart4m1_ctsn */
++				<1 RK_PC7 4 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		uart4m1_rtsn: uart4m1-rtsn {
++			rockchip,pins =
++				/* uart4m1_rtsn */
++				<1 RK_PC6 4 &pcfg_pull_none>;
++		};
++	};
++
++	uart5 {
++		/omit-if-no-ref/
++		uart5m0_xfer: uart5m0-xfer {
++			rockchip,pins =
++				/* uart5_rx_m0 */
++				<3 RK_PA7 2 &pcfg_pull_up>,
++				/* uart5_tx_m0 */
++				<3 RK_PA6 2 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart5m0_ctsn: uart5m0-ctsn {
++			rockchip,pins =
++				/* uart5m0_ctsn */
++				<3 RK_PA5 2 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		uart5m0_rtsn: uart5m0-rtsn {
++			rockchip,pins =
++				/* uart5m0_rtsn */
++				<3 RK_PA4 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		uart5m1_xfer: uart5m1-xfer {
++			rockchip,pins =
++				/* uart5_rx_m1 */
++				<1 RK_PD2 4 &pcfg_pull_up>,
++				/* uart5_tx_m1 */
++				<1 RK_PD3 4 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart5m1_ctsn: uart5m1-ctsn {
++			rockchip,pins =
++				/* uart5m1_ctsn */
++				<1 RK_PD1 4 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		uart5m1_rtsn: uart5m1-rtsn {
++			rockchip,pins =
++				/* uart5m1_rtsn */
++				<1 RK_PD0 4 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		uart5m2_xfer: uart5m2-xfer {
++			rockchip,pins =
++				/* uart5_rx_m2 */
++				<3 RK_PD0 2 &pcfg_pull_up>,
++				/* uart5_tx_m2 */
++				<3 RK_PC7 2 &pcfg_pull_up>;
++		};
++
++		/omit-if-no-ref/
++		uart5m2_ctsn: uart5m2-ctsn {
++			rockchip,pins =
++				/* uart5m2_ctsn */
++				<3 RK_PD2 2 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		uart5m2_rtsn: uart5m2-rtsn {
++			rockchip,pins =
++				/* uart5m2_rtsn */
++				<3 RK_PD1 2 &pcfg_pull_none>;
++		};
++	};
++
++	vicap {
++		/omit-if-no-ref/
++		vicapm0_pins: vicapm0-pins {
++			rockchip,pins =
++				/* vicap_clkin_m0 */
++				<3 RK_PC2 1 &pcfg_pull_none>,
++				/* vicap_d0_m0 */
++				<3 RK_PB0 1 &pcfg_pull_none>,
++				/* vicap_d1_m0 */
++				<3 RK_PB1 1 &pcfg_pull_none>,
++				/* vicap_d2_m0 */
++				<3 RK_PB2 1 &pcfg_pull_none>,
++				/* vicap_d3_m0 */
++				<3 RK_PB3 1 &pcfg_pull_none>,
++				/* vicap_d4_m0 */
++				<3 RK_PB4 1 &pcfg_pull_none>,
++				/* vicap_d5_m0 */
++				<3 RK_PB5 1 &pcfg_pull_none>,
++				/* vicap_d6_m0 */
++				<3 RK_PB6 1 &pcfg_pull_none>,
++				/* vicap_d7_m0 */
++				<3 RK_PB7 1 &pcfg_pull_none>,
++				/* vicap_d8_m0 */
++				<3 RK_PC0 1 &pcfg_pull_none>,
++				/* vicap_d9_m0 */
++				<3 RK_PC1 1 &pcfg_pull_none>,
++				/* vicap_hsync_m0 */
++				<3 RK_PC3 1 &pcfg_pull_none>,
++				/* vicap_vsync_m0 */
++				<3 RK_PC5 1 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		vicapm1_pins: vicapm1-pins {
++			rockchip,pins =
++				/* vicap_clkin_m1 */
++				<1 RK_PD0 2 &pcfg_pull_none>,
++				/* vicap_d0_m1 */
++				<1 RK_PA2 3 &pcfg_pull_none>,
++				/* vicap_d1_m1 */
++				<1 RK_PB1 4 &pcfg_pull_none>,
++				/* vicap_d2_m1 */
++				<1 RK_PC0 2 &pcfg_pull_none>,
++				/* vicap_d3_m1 */
++				<1 RK_PC1 2 &pcfg_pull_none>,
++				/* vicap_d4_m1 */
++				<1 RK_PC2 2 &pcfg_pull_none>,
++				/* vicap_d5_m1 */
++				<1 RK_PC3 2 &pcfg_pull_none>,
++				/* vicap_d6_m1 */
++				<1 RK_PC4 2 &pcfg_pull_none>,
++				/* vicap_d7_m1 */
++				<1 RK_PC5 2 &pcfg_pull_none>,
++				/* vicap_d8_m1 */
++				<1 RK_PC6 2 &pcfg_pull_none>,
++				/* vicap_d9_m1 */
++				<1 RK_PC7 2 &pcfg_pull_none>,
++				/* vicap_hsync_m1 */
++				<1 RK_PD1 2 &pcfg_pull_none>,
++				/* vicap_vsync_m1 */
++				<1 RK_PD2 2 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		vicap_d10: vicap-d10 {
++			rockchip,pins =
++				/* vicap_d10 */
++				<3 RK_PC6 1 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		vicap_d11: vicap-d11 {
++			rockchip,pins =
++				/* vicap_d11 */
++				<3 RK_PC7 1 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		vicap_d12: vicap-d12 {
++			rockchip,pins =
++				/* vicap_d12 */
++				<3 RK_PD0 1 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		vicap_d13: vicap-d13 {
++			rockchip,pins =
++				/* vicap_d13 */
++				<3 RK_PD1 1 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		vicap_d14: vicap-d14 {
++			rockchip,pins =
++				/* vicap_d14 */
++				<3 RK_PD2 1 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		vicap_d15: vicap-d15 {
++			rockchip,pins =
++				/* vicap_d15 */
++				<3 RK_PD3 1 &pcfg_pull_none>;
++		};
++	};
++};
++
++/*
++ * This part is edited handly.
++ */
++&pinctrl {
++	vicap {
++		/omit-if-no-ref/
++		vicap_clkout_m0: vicap-clkout-m0 {
++			rockchip,pins =
++				/* vicap_clkout_m0 */
++				<3 RK_PC4 1 &pcfg_pull_none>;
++		};
++
++		/omit-if-no-ref/
++		vicap_clkout_m1: vicap-clkout-m1 {
++			rockchip,pins =
++				/* vicap_clkout_m1 */
++				<1 RK_PD3 2 &pcfg_pull_none>;
++		};
++	};
++
++	mipi {
++		/omit-if-no-ref/
++		mipi_refclk_out0: mipi-refclk-out0 {
++			rockchip,pins =
++				/* mipi_refclk_out0 */
++				<3 RK_PC4 2 &pcfg_pull_none>;
++		};
++		/omit-if-no-ref/
++		mipi_refclk_out1: mipi-refclk-out1 {
++			rockchip,pins =
++				/* mipi_refclk_out1 */
++				<3 RK_PC6 3 &pcfg_pull_none>;
++		};
++	};
++
++	lcd {
++		/omit-if-no-ref/
++		bt1120_pins: bt1120-pins {
++			rockchip,pins =
++				/* lcd_clk */
++				<1 RK_PD3 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d0 */
++				<1 RK_PC7 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d1 */
++				<1 RK_PC6 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d2 */
++				<1 RK_PC5 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d3 */
++				<1 RK_PC4 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d4 */
++				<1 RK_PC3 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d5 */
++				<1 RK_PC2 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d6 */
++				<1 RK_PC1 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d7 */
++				<1 RK_PC0 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d8 */
++				<2 RK_PA0 3 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d9 */
++				<2 RK_PA1 3 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d10 */
++				<2 RK_PA2 3 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d11 */
++				<2 RK_PA3 3 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d12 */
++				<2 RK_PA4 3 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d13 */
++				<2 RK_PA5 3 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d14 */
++				<2 RK_PA6 3 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d15 */
++				<2 RK_PA7 3 &pcfg_pull_none_drv_level_2>;
++		};
++
++		/omit-if-no-ref/
++		bt656_pins: bt656-pins {
++			rockchip,pins =
++				/* lcd_clk */
++				<1 RK_PD3 1 &pcfg_pull_none_drv_level_2>,
++				/* lcd_d0 */
++				<1 RK_PC7 1 &pcfg_pull_none_drv_level_1>,
++				/* lcd_d1 */
++				<1 RK_PC6 1 &pcfg_pull_none_drv_level_1>,
++				/* lcd_d2 */
++				<1 RK_PC5 1 &pcfg_pull_none_drv_level_1>,
++				/* lcd_d3 */
++				<1 RK_PC4 1 &pcfg_pull_none_drv_level_1>,
++				/* lcd_d4 */
++				<1 RK_PC3 1 &pcfg_pull_none_drv_level_1>,
++				/* lcd_d5 */
++				<1 RK_PC2 1 &pcfg_pull_none_drv_level_1>,
++				/* lcd_d6 */
++				<1 RK_PC1 1 &pcfg_pull_none_drv_level_1>,
++				/* lcd_d7 */
++				<1 RK_PC0 1 &pcfg_pull_none_drv_level_1>;
++		};
++
++		/omit-if-no-ref/
++		rgb3x8_pins: rgb3x8-pins {
++			rockchip,pins =
++				/* lcd_clk */
++				<1 RK_PD3 1 &pcfg_pull_none_drv_level_4>,
++				/* lcd_d0 */
++				<1 RK_PC7 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d1 */
++				<1 RK_PC6 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d2 */
++				<1 RK_PC5 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d3 */
++				<1 RK_PC4 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d4 */
++				<1 RK_PC3 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d5 */
++				<1 RK_PC2 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d6 */
++				<1 RK_PC1 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d7 */
++				<1 RK_PC0 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_den */
++				<1 RK_PD0 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_hsync */
++				<1 RK_PD1 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_vsync */
++				<1 RK_PD2 1 &pcfg_pull_none_drv_level_3>;
++		};
++
++		/omit-if-no-ref/
++		rgb565_pins: rgb565-pins {
++			rockchip,pins =
++				/* lcd_clk */
++				<1 RK_PD3 1 &pcfg_pull_none_drv_level_4>,
++				/* lcd_d0 */
++				<1 RK_PC7 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d1 */
++				<1 RK_PC6 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d2 */
++				<1 RK_PC5 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d3 */
++				<1 RK_PC4 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d4 */
++				<1 RK_PC3 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d5 */
++				<1 RK_PC2 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d6 */
++				<1 RK_PC1 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d7 */
++				<1 RK_PC0 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d8 */
++				<2 RK_PA0 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d9 */
++				<2 RK_PA1 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d10 */
++				<2 RK_PA2 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d11 */
++				<2 RK_PA3 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d12 */
++				<2 RK_PA4 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d13 */
++				<2 RK_PA5 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d14 */
++				<2 RK_PA6 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_d15 */
++				<2 RK_PA7 3 &pcfg_pull_none_drv_level_3>,
++				/* lcd_den */
++				<1 RK_PD0 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_hsync */
++				<1 RK_PD1 1 &pcfg_pull_none_drv_level_3>,
++				/* lcd_vsync */
++				<1 RK_PD2 1 &pcfg_pull_none_drv_level_3>;
++		};
++	};
++};
+diff --git a/arch/arm/boot/dts/rockchip/rv1106.dtsi b/arch/arm/boot/dts/rockchip/rv1106.dtsi
+new file mode 100644
+index 000000000..5c164f1cf
+--- /dev/null
++++ b/arch/arm/boot/dts/rockchip/rv1106.dtsi
+@@ -0,0 +1,339 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
++ */
++
++#include <dt-bindings/clock/rockchip,rv1106-cru.h>
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/pinctrl/rockchip.h>
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	compatible = "rockchip,rv1106";
++
++	interrupt-parent = <&gic>;
++
++	aliases {
++		gpio0 = &gpio0;
++		gpio1 = &gpio1;
++		gpio2 = &gpio2;
++		gpio3 = &gpio3;
++		gpio4 = &gpio4;
++	};
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@f00 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a7";
++			reg = <0xf00>;
++			clocks = <&cru ARMCLK>;
++		};
++	};
++
++	arm-pmu {
++		compatible = "arm,cortex-a7-pmu";
++		interrupts = <GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-affinity = <&cpu0>;
++	};
++
++	timer {
++		compatible = "arm,armv7-timer";
++		clock-frequency = <24000000>;
++		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
++			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
++			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
++			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>;
++	};
++
++	xin24m: oscillator {
++		compatible = "fixed-clock";
++		clock-frequency = <24000000>;
++		clock-output-names = "xin24m";
++		#clock-cells = <0>;
++	};
++
++	pinctrl: pinctrl {
++		compatible = "rockchip,rv1106-pinctrl";
++		rockchip,grf = <&gpio1_ioc>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		gpio0: gpio@ff380000 {
++			compatible = "rockchip,gpio-bank";
++			reg = <0xff380000 0x100>;
++			interrupts = <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru PCLK_PMU_GPIO0>, <&cru DBCLK_PMU_GPIO0>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			gpio-ranges = <&pinctrl 0 0 7>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++			rockchip,grf = <&gpio0_ioc>;
++		};
++
++		gpio1: gpio@ff530000 {
++			compatible = "rockchip,gpio-bank";
++			reg = <0xff530000 0x100>;
++			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru PCLK_GPIO1>, <&cru DBCLK_GPIO1>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			gpio-ranges = <&pinctrl 0 32 5>,
++				      <&pinctrl 8 40 4>,
++				      <&pinctrl 16 48 12>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++			rockchip,grf = <&gpio1_ioc>;
++		};
++
++		gpio2: gpio@ff540000 {
++			compatible = "rockchip,gpio-bank";
++			reg = <0xff540000 0x100>;
++			interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru PCLK_GPIO2>, <&cru DBCLK_GPIO2>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			gpio-ranges = <&pinctrl 0 64 10>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++			rockchip,grf = <&gpio2_ioc>;
++		};
++
++		gpio3: gpio@ff550000 {
++			compatible = "rockchip,gpio-bank";
++			reg = <0xff550000 0x100>;
++			interrupts = <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru PCLK_GPIO3>, <&cru DBCLK_GPIO3>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			gpio-ranges = <&pinctrl 1 97 27>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++			rockchip,grf = <&gpio3_ioc>;
++		};
++
++		gpio4: gpio@ff560000 {
++			compatible = "rockchip,gpio-bank";
++			reg = <0xff560000 0x100>;
++			interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru PCLK_GPIO4>, <&cru DBCLK_GPIO4>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			gpio-ranges = <&pinctrl 0 128 10>,
++				      <&pinctrl 16 144 2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++			rockchip,grf = <&gpio4_ioc>;
++		};
++	};
++
++	soc {
++		compatible = "simple-bus";
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		/*
++		 * The GRFs, as one block:
++		 *   PERI_GRF  0xff000000    PMU_GRF   0xff020000
++		 *   VENC_GRF  0xff010000    DDR_GRF   0xff030000
++		 *   NPU_GRF   0xff018000    CORE_GRF  0xff040000
++		 *   VI_GRF    0xff050000    VO_GRF    0xff060000
++		 */
++		grf: syscon@ff000000 {
++			compatible = "rockchip,rv1106-grf", "syscon";
++			reg = <0xff000000 0x68000>;
++		};
++
++		gic: interrupt-controller@ff1f1000 {
++			compatible = "arm,gic-400";
++			reg = <0xff1f1000 0x1000>,
++			      <0xff1f2000 0x2000>,
++			      <0xff1f4000 0x2000>,
++			      <0xff1f6000 0x2000>;
++			interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>;
++			interrupt-controller;
++			#interrupt-cells = <3>;
++			#address-cells = <0>;
++		};
++
++		gpio0_ioc: syscon@ff388000 {
++			compatible = "rockchip,rv1106-gpio0-ioc", "syscon";
++			reg = <0xff388000 0x8000>;
++		};
++
++		cru: clock-controller@ff3a0000 {
++			compatible = "rockchip,rv1106-cru";
++			reg = <0xff3a0000 0x20000>;
++			clocks = <&xin24m>;
++			clock-names = "xin24m";
++			rockchip,grf = <&grf>;
++			#clock-cells = <1>;
++			#reset-cells = <1>;
++		};
++
++		saradc: adc@ff3c0000 {
++			compatible = "rockchip,rv1106-saradc";
++			reg = <0xff3c0000 0x100>;
++			interrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru CLK_SARADC>, <&cru PCLK_SARADC>;
++			clock-names = "saradc", "apb_pclk";
++			#io-channel-cells = <1>;
++			status = "disabled";
++		};
++
++		uart0: serial@ff4a0000 {
++			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
++			reg = <0xff4a0000 0x100>;
++			interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++			reg-io-width = <4>;
++			clocks = <&cru SCLK_UART0>, <&cru PCLK_UART0>;
++			clock-names = "baudclk", "apb_pclk";
++			status = "disabled";
++		};
++
++		uart1: serial@ff4b0000 {
++			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
++			reg = <0xff4b0000 0x100>;
++			interrupts = <GIC_SPI 26 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++			reg-io-width = <4>;
++			clocks = <&cru SCLK_UART1>, <&cru PCLK_UART1>;
++			clock-names = "baudclk", "apb_pclk";
++			status = "disabled";
++		};
++
++		uart2: serial@ff4c0000 {
++			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
++			reg = <0xff4c0000 0x100>;
++			interrupts = <GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++			reg-io-width = <4>;
++			clocks = <&cru SCLK_UART2>, <&cru PCLK_UART2>;
++			clock-names = "baudclk", "apb_pclk";
++			status = "disabled";
++		};
++
++		uart3: serial@ff4d0000 {
++			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
++			reg = <0xff4d0000 0x100>;
++			interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++			reg-io-width = <4>;
++			clocks = <&cru SCLK_UART3>, <&cru PCLK_UART3>;
++			clock-names = "baudclk", "apb_pclk";
++			status = "disabled";
++		};
++
++		uart4: serial@ff4e0000 {
++			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
++			reg = <0xff4e0000 0x100>;
++			interrupts = <GIC_SPI 29 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++			reg-io-width = <4>;
++			clocks = <&cru SCLK_UART4>, <&cru PCLK_UART4>;
++			clock-names = "baudclk", "apb_pclk";
++			status = "disabled";
++		};
++
++		uart5: serial@ff4f0000 {
++			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
++			reg = <0xff4f0000 0x100>;
++			interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++			reg-io-width = <4>;
++			clocks = <&cru SCLK_UART5>, <&cru PCLK_UART5>;
++			clock-names = "baudclk", "apb_pclk";
++			status = "disabled";
++		};
++
++		gpio1_ioc: syscon@ff538000 {
++			compatible = "rockchip,rv1106-gpio1-ioc", "syscon";
++			reg = <0xff538000 0x8000>;
++		};
++
++		gpio2_ioc: syscon@ff548000 {
++			compatible = "rockchip,rv1106-gpio2-ioc", "syscon";
++			reg = <0xff548000 0x8000>;
++		};
++
++		gpio3_ioc: syscon@ff558000 {
++			compatible = "rockchip,rv1106-gpio3-ioc", "syscon";
++			reg = <0xff558000 0x8000>;
++		};
++
++		gpio4_ioc: syscon@ff568000 {
++			compatible = "rockchip,rv1106-gpio4-ioc", "syscon";
++			reg = <0xff568000 0x8000>;
++		};
++
++		wdt: watchdog@ff5a0000 {
++			compatible = "rockchip,rv1106-wdt", "snps,dw-wdt";
++			reg = <0xff5a0000 0x100>;
++			interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru TCLK_WDT_NS>, <&cru PCLK_WDT_NS>;
++			clock-names = "tclk", "pclk";
++			status = "disabled";
++		};
++
++		system_sram: sram@ff6c0000 {
++			compatible = "mmio-sram";
++			reg = <0xff6c0000 0x40000>;
++			#address-cells = <1>;
++			#size-cells = <1>;
++			ranges = <0 0xff6c0000 0x40000>;
++		};
++
++		emmc: mmc@ffa90000 {
++			compatible = "rockchip,rv1106-dw-mshc", "rockchip,rk3288-dw-mshc";
++			reg = <0xffa90000 0x4000>;
++			interrupts = <GIC_SPI 48 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru HCLK_EMMC>, <&cru CCLK_SRC_EMMC>,
++				 <&cru SCLK_EMMC_DRV>, <&cru SCLK_EMMC_SAMPLE>;
++			clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
++			fifo-depth = <0x100>;
++			max-frequency = <200000000>;
++			pinctrl-names = "default";
++			pinctrl-0 = <&emmc_clk &emmc_cmd &emmc_bus8>;
++			status = "disabled";
++		};
++
++		sdmmc: mmc@ffaa0000 {
++			compatible = "rockchip,rv1106-dw-mshc", "rockchip,rk3288-dw-mshc";
++			reg = <0xffaa0000 0x4000>;
++			interrupts = <GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru HCLK_SDMMC>, <&cru CCLK_SRC_SDMMC>,
++				 <&cru SCLK_SDMMC_DRV>, <&cru SCLK_SDMMC_SAMPLE>;
++			clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
++			fifo-depth = <0x100>;
++			max-frequency = <200000000>;
++			pinctrl-names = "default";
++			pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
++			status = "disabled";
++		};
++
++		sfc: spi@ffac0000 {
++			compatible = "rockchip,sfc";
++			reg = <0xffac0000 0x4000>;
++			interrupts = <GIC_SPI 53 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru SCLK_SFC>, <&cru HCLK_SFC>;
++			clock-names = "clk_sfc", "hclk_sfc";
++			pinctrl-names = "default";
++			pinctrl-0 = <&fspi_pins &fspi_cs0>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++	};
++};
++
++#include "rv1106-pinctrl.dtsi"
 -- 
 2.56.1
 
