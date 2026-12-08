@@ -1,80 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721816;
-	b=rR2UC2SrWkav0iz/I1hkwIqE+CDYFrMJP3qVr6H7D4kl6ZmrGRBxADhXAlzZEzo5ENxA
-	 QnVM5NiE9TbLUhq/s+SzSc4ftwT6tjZAP8l1NKedsoCdZfooY2a0to8SEWKQ32XF8pXSz
-	 XZBi70nKb28aWgm9GsiSgTj+e+fmZrDJ4V+kNQZLyjpcnzOH62mdO9ceHQrUDPQHNA6Lx
-	 jGVerP1r0WZ4xX7YfrE59csO56ytOJKR23p7t+FONuIvzB5h6DWok8WDYPrDgnOuvjITx
-	 Swq/y6r++/90U5uGU7dHDZq+Y9/S/GFFFjmAk27YCjIwGb7TKgQVXR8167XjjKt7K0g==
+	t=1796721845;
+	b=ARxW3vuyA5+7duYmq01f90UYoNrdXj99a/eZZ/NtNm2DsoRAU2EBH6cUxQaMIgmx/zs6
+	 eR0RMOFszQvR9tbEcYxSgex2ELjYWsuEqEF1jUVLadUNPMhDI5Rogm3HkbVpYV2mCbkpO
+	 32fMoE6pzscNDN5j/7xmWRvkPfbYpUxqGEi+OPIiUyTykhLsrPaJUbod+yJH4pA43xWyP
+	 2uXxSfNIimj/kyePXRWgD3OXtZ8ZWYBj10kQ8tqWiNDJJ19NzxGaybWfd1TiRRZ77K9Su
+	 z03V2/ErwdEAkbDRemDHOamCH8wrMXp5GUlNjLBfdhwjVcagETLscaxrRtV8sZ51Ebw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721816;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=FvbHDHr+k2GwQ2NnT6iZrlCfB0ICxtPOeADdThnJ51M=;
-	b=XI/Gfjw4as61XPkCbswUxMn9xZPEjTzXNeR5SYybve1K5r/XmtKSCok5bggkm8DpEcmm
-	 xpsRega9Jo2cPq1zRwHLNhyE4F82rPpnQanVB7fRD89ekr777eMLZPETpIfQaknE2Cuan
-	 J7Q1C/WVBh8MVJT0u62xm0/WVYPxtYs/LXzieATOnvCDuneOe9IcjRwSi7l+snfQfxXSi
-	 U91ppErnYKnpcAO1clzbwnvcWZ+ruSQTDJtnJfMCRhNvWz+Wda4nrZSM7OFg4ja1L1gHJ
-	 3D41yVNmgpka16+o056rOYQ0sRrYMsMndqeE1OBIjEoiFnNAmVPxnCuD9+ceeRs4Uuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721845;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=5rgfmbtafUIHRFLkWlz1giJe37FxUVQx9zeG+1spohk=;
+	b=YXXBeskA0dgw9GeF7uEP43sRBvaQ1bhvvvCGU+/Vkv+lLCFcwGizibIl+Vrd1BXEsD/X
+	 KDN3gO1tKVgpWDMCZXY+0d+yXrGGgKrtof4RW+HcDVDePdCFbuoXTVNCTrxaKLs+xYOtd
+	 VHhFrdcxduiATe37oMoS7WV9bsZuQhvuxGqE5A2xvccyWebFY6YKJvO/EkjmhvQsdfY1F
+	 wRya/GPJPAGJIPz3V6qRg6q744YT99uNGIByws7nj2CbzymyC87j9Ic+2hPiUHBLU+OPZ
+	 DRbERKiUNPr4eRSc7M4eKM5eZnoVl85WpDiEdHvfxjY0v3rOQNg9HAvnFyWHczigdQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="R4/9bgPS";
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=JA02zxbP;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46645606A31D;
-	Tue,  8 Dec 2026 09:23:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46645606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 256E8606A31D;
+	Tue,  8 Dec 2026 09:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=R4/9bgPS
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jkD6W3YCfzNlb8;
-	Tue, 08 Dec 2026 10:23:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796721811;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FvbHDHr+k2GwQ2NnT6iZrlCfB0ICxtPOeADdThnJ51M=;
-	b=R4/9bgPSR9HnS7EFDX+h3TiCSY3mHgUIgYtBm+/ZMgVS1vZVsjJLblr/GEThzpBk8W+DT4
-	kLOKJUpii2245VX7cndipDikvR0ILTGSagkL4msBNNwqofXCyCQe5/nvCnIwOIwqG4EJ1e
-	QArRxWxO0mefjBalUYd9NdcUU9ZlJnvnuy5pgQ4ulQ905xU4oJm+cXRi+P9d+FRS7TwwIm
-	NV7bzOXieoel8bgoD1XE8AyfHLNapudKV619ewOrKlppB86GGtpwixtzeat5vWhoANAzHL
-	LPjKqPmJdk3iJtZro97V4cw1LoM1SFj1QI+BjY+zez3em+HK5yUyXZBdKDoLsw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	dahern@nvidia.com,
-	andrea.mayer@uniroma2.it,
-	antonio@mandelbit.com
-Subject: Re: [PATCH net-next 1/2] ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
-Date: Tue,  8 Dec 2026 10:23:21 +0100
-Message-ID: <20261208092324.20122-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179647386079.3146.11342277645201573853@kernel.org>
-References: <4ce33518174bd6b736b3535b3e3ede02c6d23184.1796382820.git.ralf@mandelbit.com> <179647386079.3146.11342277645201573853@kernel.org>
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=JA02zxbP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796721841;
+	bh=5rgfmbtafUIHRFLkWlz1giJe37FxUVQx9zeG+1spohk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=JA02zxbPOQ59lpVz22r8epssf+dgsxe1D51z4ANuHZE5oKuhU/f5MMhGmUwnFqwkh
+	 Me9I3JluGSbJ2w08wqA7yjvhLuuBQlHQ/YJiNOGWbLjlDnylHNQan2pj2c8vWs5E0E
+	 /fBPzNrrS/mNj9yYlHLCGdHhBs+N85wqJcV4N2fu3/CAWhPkWAvvp1pqG9PT8EerSk
+	 udtsf32obFcM0Fz1gKyKWO5+j8j9gtivATx6nz+ZoDTdVJWZEDTekxhmmpn6hgC5y8
+	 zrJYyUXgwB3pW+5iz5OAoEppqZOwn7V59IKUd8izBTLWGBNEC8P21hbQvuG9PVCszh
+	 u9K1I9VZdIJbw==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 5C64D6033E;
+	Tue,  8 Dec 2026 10:24:01 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:23:58 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Guicai Ma <maguicai@kylinos.cn>
+Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH nf] netfilter: nft_set_rbtree: do not cross interval
+ start during GC
+Message-ID: <axfMrrevKq-65Cou@chamomile>
+References: <20261208031232.1638568-1-maguicai@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,35 +65,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jkD6W3YCfzNlb8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208031232.1638568-1-maguicai@kylinos.cn>
 
-On Sat, 05 Dec 2026 12:31:00 +0000, netdev-bot+sashiko@kernel.org wrote:
-> > +/* Drop a reference after a grace period, so that RCU readers that found the
-> > + * dst without one can still use it and take their own.
-> > + */
-> > +static void rt6_dst_release_deferred(struct rt6_info *rt)
-> > +{
-> > +	call_rcu(&rt->dst.rcu_head, rt6_dst_release_rcu);
->
-> [Severity: Medium]
-> Should this be call_rcu_hurry() rather than call_rcu()?
->
+Hi,
 
-Yes, I'll switch to call_rcu_hurry in v2.
+On Tue, Dec 08, 2026 at 11:12:32AM +0800, Guicai Ma wrote:
+> Both nft_rbtree_gc_elem() and nft_rbtree_gc_scan() pair an expired start
+> element with its preceding end element, relying on priv->root storing
+> nodes from highest to lowest key.
+> 
+> Neither stops when crossing an unrelated start element in between.
+> nft_rbtree_gc_elem() keeps walking backward with rb_prev() past inactive
+> end nodes and intervening start nodes until it reaches and deletes the
+> active end node of a higher live interval. Likewise, nft_rbtree_gc_scan()
+> leaves rbe_end set when skipping an inactive or non-expired start node,
+> so a later expired start node without its own active end steals that
+> earlier end node. Once the live interval loses its end element,
+> nft_rbtree_commit() rebuilds priv->array with an open-ended [start, +inf)
+> range or overwrites it with the next higher interval.
+> 
+> Stop the rb_prev() search in nft_rbtree_gc_elem() when an interval start
+> element is encountered, and reset rbe_end in nft_rbtree_gc_scan() on any
+> inactive or non-expired start element.
 
-> Before this patch, these callers inherited the allocation reference. They
-> paid one dst_release() and one hurried grace period per clone.
->
-> They now pay an extra refcount increment and decrement here, plus one
-> extra RCU callback per packet on top of the final dst_destroy_rcu.
->
-> The commit message only says the reference "is dropped after a grace
-> period instead". Could it also mention this extra per-packet cost for
+We keep receiving patches like this. We already mentioned this is not
+fixing anything real.
 
-Will add a sentence about the additional RCU callback cost payed by
-ip6_route_output users that hit KNOWN_NH clones.
+Maybe post it for nf-next.
 
--- 
-Ralf Lici
-Mandelbit Srl
+> Fixes: 8d8540c4f5e0 ("netfilter: nft_set_rbtree: add timeout support")
+> Fixes: f718863aca46 ("netfilter: nft_set_rbtree: fix overlap expiration walk")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+> ---
+>  net/netfilter/nft_set_rbtree.c | 15 ++++++++++-----
+>  1 file changed, 10 insertions(+), 5 deletions(-)
+> 
+> diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
+> index 9d685899da701..ffa632be94175 100644
+> --- a/net/netfilter/nft_set_rbtree.c
+> +++ b/net/netfilter/nft_set_rbtree.c
+> @@ -223,6 +223,10 @@ nft_rbtree_gc_elem(const struct nft_set *__set, struct nft_rbtree *priv,
+>  	 */
+>  	while (prev) {
+>  		rbe_prev = rb_entry(prev, struct nft_rbtree_elem, node);
+> +		if (nft_rbtree_interval_start(rbe_prev)) {
+> +			prev = NULL;
+> +			break;
+> +		}
+>  		if (nft_rbtree_interval_end(rbe_prev) &&
+>  		    nft_set_elem_active(&rbe_prev->ext, NFT_GENMASK_ANY))
+>  			break;
+> @@ -900,19 +904,20 @@ static void nft_rbtree_gc_scan(struct nft_set *set)
+>  		next = rb_next(node);
+>  
+>  		rbe = rb_entry(node, struct nft_rbtree_elem, node);
+> -		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
+> -			continue;
+> -
+>  		/* elements are reversed in the rbtree for historical reasons,
+>  		 * from highest to lowest value, that is why end element is
+>  		 * always visited before the start element.
+>  		 */
+>  		if (nft_rbtree_interval_end(rbe)) {
+> -			rbe_end = rbe;
+> +			if (nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
+> +				rbe_end = rbe;
+>  			continue;
+>  		}
+> -		if (!__nft_set_elem_expired(&rbe->ext, tstamp))
+> +		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY) ||
+> +		    !__nft_set_elem_expired(&rbe->ext, tstamp)) {
+> +			rbe_end = NULL;
+>  			continue;
+> +		}
+>  
+>  		/* end element needs to be removed first, it has
+>  		 * no timeout extension.
+> -- 
+> 2.47.3
+> 
