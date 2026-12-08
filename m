@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796747579;
-	b=qXpoxhWQY1PXu5tm9REhb7+ADsD6F3ctSy5JMs1OPJ7w2xNgW7I3+6JMyEOObyE4wtV8
-	 /qvjygOfq8/SSlnnrNdGx+frpa8dofaqaKJHXiF5gM4YMF61CzcGHSu3u/UTOf/6p9j8g
-	 7BjzLt+a7vkxMWH5EE93QH0cP6S7pREBzmcc6Qqq6jrLUWMivIZ8IEToxwuhr6QPrBWSV
-	 DC9ZaOSuoTReBXVA93ub246Kt75RIc43XJa1qASHZ4tnvLCkinsTbER9pc7/yfJV6LkpN
-	 cViNoTR3BcfAXX3a9P9aY91M1Sk3yLmYpZRI2U3rwXuBtM8SWVPztj+2D0RZTMSgWIw==
+	b=Qm9tkeS6BqVy0sD4dkXHn1Hvs+OtzrW/PeNSiEG51mMuL0AGHmuPMSlmAhhy20VYorol
+	 QjFhC7ir0Uj4QlNdQgjcdTodFvCiPtsB54p1+eJ1ZUbMI1qZXsqXS+4NmAomU/2sTw9nG
+	 bhIq9sAwJU0jyS5u7d+FzeL1flVk9Hh2QnJljhjvy6SEVBFMgcEXUHVZZjRcUiOpF5FIW
+	 fwnj2X12sVzMIxMZGFgE7uPN7UGaJ0JbdP9NYW3xzbT/jKYtno717a1ToccIO9B7OOdvz
+	 HLPm9Go6r1ov8rWThfKwi8G71nStmFtvdbv1NCX9Y67elJznSIr/ai7MWpRoKX84ipg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796747579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lJrX3NM6TLqSyXq+uCrKrSTeN0ojFaO3xJLz/AkIWRY=;
-	b=iSQMCTbRltB/18gwa6ZCLWcOomDZfWOTcSFdj7FwrEoRcpmM/1tk6oPiuDY/Gwkg/rGp
-	 eIPAL8INUwSPgEvNc9bOyhYhOt0a7Zj3e/n5ODIFLpQXz6KU90zSi7iDV4lW+HqRkyaiO
-	 kTGZqqc2yhJp46H1AURJHhauwsgT2dwgQTiskr61KTn73LkqTr50grVaEQUbI8OEy2K+O
-	 k76kbxW4khmhAsNjER15mKs1WmGiAYu9xXpX2nj6wlr3akrIBoF3K2kB4Anhr3ra0GmT9
-	 gQss2yF10EsSno3JGUcTmp7m91+EZlTJAwoqgKkd7l7tA+9NnL6/mDLqLr1QE6cIHHg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4iDv/tbiWRFFmiT57wPeRqQvzP0c13JMubfgLSeyEt0=;
+	b=bI5o8lrX80/ZBvfmnydcC88cn9AvXgV7elG9ypUyEE+3JQP1H+8NV/UiXsoyZ8lvvV5O
+	 OYb7YMZucBP1sOI1YFvb8rVH9RbAOd3HzIW6ONNyPNp+ebDTT9cUZpeiqSuSjit3+DPCm
+	 qvZvsGSGES1zn3qNTc0QX48qHgYrPHdA/ccqT1qpl9jcz/mqDvLP2UyvlspWZ4MD8hR8M
+	 mvCkuAVuSPjybqrAXnnEwf4oTCGlqc1JlcNPx0cAzQ62gYKz2WG62s2bXP6mPO4YMc2xs
+	 a5LLis+PejBnaxrlFhWk5K+pj34U1597dh71FuLbV0aqgX13xXJEDap+233uwTd7I6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyFXZ3FJ;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi6oTLfr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F89606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:32:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F89606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D4E606A334;
+	Tue,  8 Dec 2026 16:32:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyFXZ3FJ
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso5141a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:32:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747578; x=1797352378; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lJrX3NM6TLqSyXq+uCrKrSTeN0ojFaO3xJLz/AkIWRY=;
-        b=RyFXZ3FJBI1DqFUxWTDponr/AKFgcBw5CJuwrUt/lmQkGOeG+WfRUbox1zEFv8YqBC
-         ITW9ueu3HZuEabACehzahy9XBNE7k6VX/RGf79ub1aT+sUEgtMXHIkQzxvHFjIrGkRm9
-         y5Zg6k+i8f8CUkkkNfKeuel45fWpREqLXT8AOsiitt9r9OKWs7k83KoemX/SNX6HYjBh
-         zF1QbG2PxhhIIvYa6rINz0uQVBNQrf3kTCo0F0yyfYZML8sQzw8o84zrSrgiQw5rjmZ5
-         Hc9ZdSPnWOvWaFeTY0SnGHiZiDu4mNSmUeU99EauXhorHDFBDz1bMzgqFoLJ/wy1Xh2V
-         SiRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747578; x=1797352378;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lJrX3NM6TLqSyXq+uCrKrSTeN0ojFaO3xJLz/AkIWRY=;
-        b=nqmNLoWa/6Mk0i5Nk6CBk+H6k7eeuQU1LbHG2TTz3PSViqa2w/WndZV46Rsy0AaIvs
-         nHP7VZSepBb7A2CneawS7Tipa+9cUEc1LCc9+o9gXMVRdYFKGgSra1TWD2Uw16mk6zyZ
-         fAiWPA0udVhaN817D3OqHhBYToZCEcucqdWymR2g2t4jbLQQy/HFpusOMGCp7xKepld6
-         Gt87ZYOWX/wO9GR7BaetbbR8vzX0nDtp/seHKCYX3ac2KW3iiiak+ibHhQb3D4WYJ2uU
-         AioKCWVOn+4EGVp3N4JQiwM04EeS/l6X2mz+8jKYxTkI0LpWeJ5hhl7KPNxgEAZMJ4/q
-         8eVA==
-X-Forwarded-Encrypted: i=1; AL+hErH5hLREpWKqBxFRfhMLXbZUb3ly8PkeMDiyO7PslmpNHFtnsXvPBcx2UiNnmidu1bBHQbSTHwu74fz5lC8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESimAODHhytnRKL8o988vuN41i8+zgvxD8y3uJMJl7FnTylBU2
-	HGRPug6+tvDTJmgwkhj+5/mA1Ji8eFzegsnocEXZBaWra9x7cjdsrx/+
-X-Gm-Gg: AZFdTZc4r59Qf9719tzm5/siouJBUtACgEeR3U+shMg4BQblk/Jvm12JjVvhBrUqlwS
-	NqiBloBGLYa6RMCCwzKB9JXYa9u7msuUxTNL0/Jud0JSxSLgPcMPofkLVuVZoQpiEYnD4xbwZrW
-	6Y7ZZkSklNylEe6oi1KIxPrjYQgMFFpyZQnOKw+C0sIOTBkx4a6kU2GJaA0cqwTUNEef93DMkpA
-	dKcNYZb8TWPZCj/Kl9a2t9q9z6h9IJMZs7+ZOA6rW0/KNt4tdwrlQOl1YJQxTzAJ17BCzErIlL4
-	CRvl9BIcIs0XfVnxfZgf46MFZ8YkLd1Rvl75HI2V/ElHgx9RK0fOk/DnAaTjUTXUs4L9aKhjlXd
-	4gsKUcP5dRYtG7oYFxfy8jUcyq4PZrZMLvUUi7e4lrlQn1KiS6QavcFnELXFtaEccCfq5aQcfUB
-	pdYZ8e/kvXjC0/3mlBk+L44j4aM99t9hjStIVI9Osspa6fowyXI0biYM9/YIKJQwO5V4/tu/c/T
-	3vFJkRtGKIRGaXWxz5EzE2AYDGyQ3d/AcPnqX1k0pJOHjoXGV69+RlX1DS79ShoMdsOJQERluNM
-	tHAQBJ7vOzXV6BnYRCq7xdCG/cnNJXQqLNqCWUVLtiXIBf+kq+b9s7wGGqQZsen7zGXDqw==
-X-Received: by 2002:a17:90b:2d8d:b0:3ad:4a8b:c6fd with SMTP id 98e67ed59e1d1-3b86f39c677mr90161a91.28.1796747578240;
-        Tue, 08 Dec 2026 08:32:58 -0800 (PST)
-Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f7e1ea3sm2036779a91.3.2026.12.08.08.32.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 08:32:57 -0800 (PST)
-From: Zhao Li <enderaoelyther@gmail.com>
-To: Russell King <linux@armlinux.org.uk>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 1/2] net: sfp: disable state-machine work before releasing GPIOs
-Date: Wed,  9 Dec 2026 00:32:28 +0800
-Message-ID: <20261208163229.47942-2-enderaoelyther@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208163229.47942-1-enderaoelyther@gmail.com>
-References: <20261208163229.47942-1-enderaoelyther@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi6oTLfr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840B81F0092B;
+	Tue,  8 Dec 2026 16:32:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796747579;
+	bh=4iDv/tbiWRFFmiT57wPeRqQvzP0c13JMubfgLSeyEt0=;
+	h=From:To:Cc:Subject:Date;
+	b=Xi6oTLfrAW1k55EOLp/4EzJV+oPTy3causbWIQpSlIIBt4OadjmiZM/jyyEQtRFVP
+	 3PzWZEuS0Awr9WYlwf/zxa8oW4ScNsl6cEXgRxu6yztsV0Df8mYvn1G8NobVjgocYn
+	 XjNGxvyc57N/EGFTAIq/IyC7Ag/dpqW/IW72QJwxSosxZBZBj4uVHKHnhFE6zL5hbV
+	 xfbkhW2lijnH/WODT7Rg2Z4hmWDSbQcVxSgRwJy5Ie5xCB31cft/KRuCqJiEFOOgk1
+	 HdUgCsolwqSTE67iQIe/4adpmM6VUJ/6A4NTJFEi74rUlWNFPezmLW94YYNUpiO1ot
+	 WnLniwavyMprg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clement.legoffic@foss.st.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	Akash Asthana <akashast@codeaurora.org>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
+	Carlos Munoz <carlos@kenati.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Cedric Madianga <cedric.madianga@gmail.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Elie Morisse <syniurge@gmail.com>,
+	Enrico Zanda <e.zanda1@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Gao Pan <pandy.gao@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hans de Goede <hansg@kernel.org>,
+	imx@lists.linux.dev,
+	Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Khalil Blaiech <kblaiech@nvidia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Piyush Malgujar <pmalgujar@marvell.com>,
+	Robert Richter <rric@kernel.org>,
+	Roja Rani Yarubandi <rojay@codeaurora.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
+	Siemens Networks <michael.lawnick.ext@nsn.com>,
+	Suneel Garapati <sgarapati@marvell.com>,
+	Vadim Pasternak <vadimp@mellanox.com>,
+	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus drivers
+Date: Tue,  8 Dec 2026 16:31:43 +0000
+Message-ID: <20261208163248.1658285-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,94 +106,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On driver unbind, sfp_remove() sends SFP_E_REMOVE, but a socket with
-need_poll set keeps polling. Devres releases the GPIO descriptors before
-it runs sfp_cleanup(). A poll in that interval can read a GPIO the
-driver has already released.
+These issues were reported by Sashiko.
 
-At shutdown, sfp_shutdown() frees the IRQs and cancels poll before
-timeout. It leaves the module state machine active and does not drain
-hwmon_probe. A running timeout can queue poll again or start hwmon work
-that runs after shutdown.
+v1 => v2:
+ - Rebase onto next-20261207
+ - Drop i2c: omap patch to avoid conflicting with Alexander Sverdlin's earlier submission
+ - Rework i2c: sh_mobile to avoid dmaengine_terminate_sync() overhead on normal completions while synchronising timeout/NACK paths
+ - Rework i2c: stm32f7 DMA abort to use complete_all() and bounded wait_for_completion_timeout() to close the dual-IRQ thread race
+ - Collect Reviewed-by, Acked-by, and Tested-by tags
 
-If probe fails after module insertion has advanced beyond T_SERIAL, a
-running timeout can also requeue poll or hwmon_probe after sfp_cleanup()
-has cancelled them. Either can then run after sfp_cleanup() frees
-struct sfp. Only an allocation failure can fail probe that late.
+Cc: "Christian König" <christian.koenig@amd.com>
+Cc: "Clément Le Goffic" <clement.legoffic@foss.st.com>
+Cc: "Niklas Söderlund" <niklas.soderlund+renesas@ragnatech.se>
+Cc: Akash Asthana <akashast@codeaurora.org>
+Cc: Alain Volmat <alain.volmat@foss.st.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>
+Cc: Antti Laakso <antti.laakso@linux.intel.com>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>
+Cc: Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>
+Cc: Carlos Munoz <carlos@kenati.com>
+Cc: Carlos Song <carlos.song@nxp.com>
+Cc: Cedric Madianga <cedric.madianga@gmail.com>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: Elie Morisse <syniurge@gmail.com>
+Cc: Enrico Zanda <e.zanda1@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Gao Pan <pandy.gao@nxp.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>
+Cc: imx@lists.linux.dev
+Cc: Israel Cepeda <israel.a.cepeda.lopez@intel.com>
+Cc: Johan Hovold <johan@kernel.org>
+Cc: Khalil Blaiech <kblaiech@nvidia.com>
+Cc: linaro-mm-sig@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Philipp Stanner <phasta@kernel.org>
+Cc: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>
+Cc: Piyush Malgujar <pmalgujar@marvell.com>
+Cc: Robert Richter <rric@kernel.org>
+Cc: Roja Rani Yarubandi <rojay@codeaurora.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shyam Sundar S K <shyam-sundar.s-k@amd.com>
+Cc: Siemens Networks <michael.lawnick.ext@nsn.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>
+Cc: Suneel Garapati <sgarapati@marvell.com>
+Cc: Vadim Pasternak <vadimp@mellanox.com>
+Cc: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-Register a devres action after acquiring the GPIOs and before requesting
-the IRQs. This stops work after IRQ teardown while the GPIOs still
-belong to the driver. Disable and drain timeout, then poll, before
-stopping hwmon work. Use the same helper at shutdown.
+Lee Jones (9):
+  i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+    lpi2c_imx_dma_xfer()
+  i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+  i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
+    sh_mobile_xfer()
+  i2c: stm32f7: Prevent duplicate execution of
+    stm32f7_i2c_dma_callback()
+  i2c: stm32f7: Allocate smbus_buf separately for DMA safety
+  i2c: usbio: Validate full reply length in split-read loop
+  i2c: amd-mp2: Synchronise IRQ completion with command timeout
+  i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
+  i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
+    octeon_i2c_set_clock()
 
-Found by an AI code review agent; not seen on real hardware. Tested
-only in QEMU with a mock SFP and two test-only hooks: one holds the
-timeout work while it runs, the other fails sfp_register_socket().
-Probe unwind no longer triggered KASAN and polling stopped at shutdown.
-No kselftests were run.
+ drivers/i2c/busses/i2c-amd-mp2-pci.c  | 29 +++++++++++++----
+ drivers/i2c/busses/i2c-amd-mp2-plat.c |  5 ---
+ drivers/i2c/busses/i2c-amd-mp2.h      |  3 ++
+ drivers/i2c/busses/i2c-imx-lpi2c.c    |  4 ++-
+ drivers/i2c/busses/i2c-mlxbf.c        |  8 +++++
+ drivers/i2c/busses/i2c-octeon-core.c  |  3 +-
+ drivers/i2c/busses/i2c-qcom-geni.c    |  2 ++
+ drivers/i2c/busses/i2c-sh_mobile.c    | 15 ++++++---
+ drivers/i2c/busses/i2c-stm32f7.c      | 46 +++++++++++++++++++++------
+ drivers/i2c/busses/i2c-usbio.c        |  4 +--
+ 10 files changed, 90 insertions(+), 29 deletions(-)
 
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
----
-v2:
-  - retarget to net-next, drop the Fixes: and Cc: stable tags (Andrew Lunn)
-  - describe the trigger conditions and the test hooks
-v1: https://lore.kernel.org/netdev/20261208040011.12500-2-enderaoelyther@gmail.com/
-
- drivers/net/phy/sfp.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index 915156743701..d8685de8e236 100644
---- a/drivers/net/phy/sfp.c
-+++ b/drivers/net/phy/sfp.c
-@@ -3281,14 +3281,20 @@ static struct sfp *sfp_alloc(struct device *dev)
- 	return sfp;
- }
- 
--static void sfp_cleanup(void *data)
-+static void sfp_stop_work(void *data)
- {
- 	struct sfp *sfp = data;
- 
-+	/* Timeout and polling can queue each other. */
-+	disable_delayed_work_sync(&sfp->timeout);
-+	disable_delayed_work_sync(&sfp->poll);
- 	sfp_hwmon_exit(sfp);
-+}
-+
-+static void sfp_cleanup(void *data)
-+{
-+	struct sfp *sfp = data;
- 
--	cancel_delayed_work_sync(&sfp->poll);
--	cancel_delayed_work_sync(&sfp->timeout);
- 	if (sfp->i2c_mii) {
- 		mdiobus_unregister(sfp->i2c_mii);
- 		mdiobus_free(sfp->i2c_mii);
-@@ -3359,6 +3365,11 @@ static int sfp_probe(struct platform_device *pdev)
- 				return PTR_ERR(sfp->gpio[i]);
- 		}
- 
-+	/* Stop work after IRQ teardown, before releasing the GPIOs. */
-+	err = devm_add_action_or_reset(sfp->dev, sfp_stop_work, sfp);
-+	if (err < 0)
-+		return err;
-+
- 	sfp->state_hw_mask = SFP_F_PRESENT;
- 	sfp->state_hw_drive = SFP_F_TX_DISABLE;
- 
-@@ -3502,8 +3513,7 @@ static void sfp_shutdown(struct platform_device *pdev)
- 		devm_free_irq(sfp->dev, sfp->gpio_irq[i], sfp);
- 	}
- 
--	cancel_delayed_work_sync(&sfp->poll);
--	cancel_delayed_work_sync(&sfp->timeout);
-+	sfp_stop_work(sfp);
- }
- 
- static struct platform_driver sfp_driver = {
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
