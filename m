@@ -1,67 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752695;
-	b=xEvhygEJhegLJw/51cvb1eOPI90q+UQWPUAwYjtEbfN/4mL7miNpjexazMy8q46UpYAq
-	 52x4gIFRNeN7LdqgOmKyaDViyTDBqvHIfA49TSsHR36iyJt25M/JC7YNHNIYuDh8L5BcH
-	 tjELkIydiTfgY+vNSsyUP23R1U4zsQYTxlKRmQ7+wXLh0+0118sZKqLoqm1gORk9uTE5q
-	 VpK3+1DEbGVXZicBuyKtHFFEkK8sDW558GrbTRUGJq0X0J5PWSyrRR6wuPSJThEddQxH3
-	 6KlCRHXsnacAp+knZZKk93pRxl4dTzAqB1pJ/4Ul71CDpMjhmTYSItTL2NVA/jQalFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752695;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=S+/9VQ1ejsbnT3LkeoZ0FBSKOHQV0dRgWxmxHveaw1w=;
-	b=BnDQqD50VJdDK+VoPInAEUDKaI3AZnMBVrdzVGF9YKN3KjrvFBI43xOKQByZbc9HJByz
-	 xVPBuqrvgqpkszezvlr+GpmvdX342DVlXZTZmkCqZ5xNIOjH3XrAr6A4HKitlYRX0vxzj
-	 XMXrFB2La0PG6VUwtSVNDkMGIy5FptZ0xmI6qZbrRkJSr8jzsfI3bQ/+nVf0vCU9gBBCC
-	 dY7+DL61xSt376rsjPc+Vw/PicTQ3tFT7ZbKGNBGc0zJYNPSQakPcHZHSyaWFoDG7Kebq
-	 7bBJ8qZHYnGejyqY6z1qgji3ex2XcX6+XxGyyYLlcNe2I3NpBz7KGfy6AVZffV042zQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VWLhki4s;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 327F1606A338;
-	Tue,  8 Dec 2026 17:58:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327F1606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796752702;
+	b=kJBMEeftwK8oJNHhQ35vwNgkyOHYh69y2mxBqGxs072COEUU2uNdjrgygKvPgRl0ToD0
+	 oDwFY3hhQxQE0PexS/t1RPSehTgoCEu6T+J/pECD8uDIFlMcvsGXlJaZV2vgeQZywjx7k
+	 3jlwMyeXfr8RnwrqUZldGXTaPK06LWjkUr5h3u8DoF9YFRivKKixMmGgSY1fYoFoRTlJz
+	 RTUAk/ReOHxD4y0Uja8LceJaLIg7FLhsZxu9i9UmxZhaR4K28fLcouOx0OZed5cvUBBEj
+	 389bk5vBYDoNRXS8QF1RxunktUf0Dl4D02ZNzXGnUIaX7gqOae3NgEkC1rFQxCH+uzg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752702;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Z+2cgl0yjYnqmHP4EZ0c5UOhhALmiKtcZ9IckLRnFXU=;
+	b=i9fEsZveGWiJODNVZQUOdt9BOcH8d3NFOC4cE6PehjEbiX6/UMTPbhnAgnQCXed3kagn
+	 BXC4YWMaq/zlQaK4EbjiVDVixk33ql6Jm2//IvKKwYUYUsCj6LFwZ+PQmhxlj5UcIMsD/
+	 PY9RKQZ08WjPi1q19sShKa2+yiXPeO7kCBZJWsfSYhZt4D4Lh7ShBNS5n7jRUp2xVgO4I
+	 k9NGpMmSo5r4ZVKyGjhWry6IIIdG3iaUvXB/2wN09IIejqXVybWeRA8E3k3wJkY7zrY8V
+	 oCNCgk3O/9ya2LP2ejUWhD6t7ed+2RgQwsIS5r8FviZqq23h30iHAVYeDF3/hvlc9KA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VpJyNYpS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14787606A686
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14787606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VWLhki4s
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DDD421476;
-	Tue,  8 Dec 2026 09:58:11 -0800 (PST)
-Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E50293F871;
-	Tue,  8 Dec 2026 09:58:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796752694; bh=MqQ1Uh44/my57zZc+meKNOlLSwnVdqgEwSbchO8TSlw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VWLhki4sqzHfEzjUXDtnRVHSU92BtYZEJQTip+RkLGxraj0zObFEwbF5jMS9Fal3G
-	 /sLpJ1YCfRb6emKZZMjkZE8jnXdH/Byfeu6Ea/G/7FHT1n6ox4lg/ADmsLHQ5YF0Y4
-	 2YRXzPb9zWVvz7uqtygav+3zhcxQnWn5DgWmxsuo=
-From: Charvi Mehta <charvi.mehta@arm.com>
-To: linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
-	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: [PATCH v2 03/27] media: mali-vpu: register V4L2 decoder device and add querycap ioctl
-Date: Tue,  8 Dec 2026 17:57:16 +0000
-Message-ID: <20261208175752.2626037-4-charvi.mehta@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208175752.2626037-1-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VpJyNYpS
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo73170f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:58:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796752700; cv=none;
+        d=google.com; s=arc-20260327;
+        b=m2ilyUJIfLnIty01jXlDVXw4zQdSbkVpfPLiljo7p3DeLSS7/yzKPGiJmehoPf8TPt
+         gz0YQqBQmIFYSDVs1ZjxZDoDvxtWc2z87qV68ag9D7nvIu8QEHturwJ7yTOwoCaCU8eR
+         +s/jRha/GPgHLCMbHIM2tpMqhdQcvyd3N7wH5RtGlDMKWqYe9M63OsEApk2yQ2xazq1c
+         WeP5uZvs4hnWn1AXtl36rqtPrXiaSd8FDsoxA6JIfABB4/lpIdu9G2YXW3Lg0PXpyMrN
+         cRSeMjkcSfjKBDYMPaEFueF2iChmuhyBdb8bGZbuXncGHpAMEddVr7pwk1SZzlggDfop
+         OJLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Z+2cgl0yjYnqmHP4EZ0c5UOhhALmiKtcZ9IckLRnFXU=;
+        fh=724VXAxX7B3M0v99uSKO65GjHQAY3EsrmAg/NdTAa2U=;
+        b=SB0Pvn86hdD+EfAG86uc1XMK7wjp/G2HmzXG8geChQ6Lu9m0XMr/lbkDyNr28PPdfN
+         rujaboWwlKHevHoFUpwX72EVrVisS8LOGyJgpsUGWHIXShip93YV87UP7BPKs2FXGHlV
+         AWKjk2twxE0XrrpGByOgWTK6G19074dgSweED1oAU1vrk3OgHRrnvyU6mq1ITQ2n1mcS
+         QNV2Aj6L37mdkcctFjSNOxEKQ7+TnvaMZ692sDHoJ2IVtd+4f/FEFzc2KM/jHdV25Wjf
+         sN4ihycR7XPybrmFFb7b9jFb+O5UUxMYfAY3Hi3y3F0oKjmkQ0QsRsYkQBXz44D4hUYT
+         k2nw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796752700; x=1797357500; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z+2cgl0yjYnqmHP4EZ0c5UOhhALmiKtcZ9IckLRnFXU=;
+        b=VpJyNYpSN3fDKqxyGBVngSMcjjQMggQqgv4whuNUklja7EfCfr74o2bpdGRUDxLBQ6
+         MSOSX+79Gk2lnVTm+sA5kwoOCdhYs6dCLLOQlaCUyJgdo0NZ6Z4S7EfJW1GeLKe3SZz5
+         n0nPLO1oXva1dfqwoVfVc+4nHLZLFiQvtknUlbPgYC5FDndmsnDL1YZ1svsZYt+Nc+2i
+         0isy/aa1MrkIseqp+tJ1nlHZ0QKZ+vyvskRjNXFYGYLln88jkquWXRgpyG7sbD4K9Caj
+         GAUUsv8s/Rnjhxu2tlnyHvoo/8tPgYAzETAzsEFYByoRHfM8mHgKpcH4YcJPwOMBeA8l
+         dM9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796752700; x=1797357500;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z+2cgl0yjYnqmHP4EZ0c5UOhhALmiKtcZ9IckLRnFXU=;
+        b=gOEQLHrSoizUjzYkmYCoLgRYX6TkzrA+n2WrxiyKRvczq18NIcUM2KRN9KwOmDy8/I
+         rybGGMo19GmG2DyX3kpiWrwnPxW2CZ5lXs88nMmvPOyMpfb5Mv/25cXxh0y5rGPzn8Mj
+         PMn68Wf185T9r7LjyeiKrMLrUkuaOrkNlrNFfW6bvSK1/FU7pjoX2vzMaeJ3I7EMvRLh
+         Jtz+FgSphtPGIWapUut9p6SSgu9xGynvwPvHNq1k351Oy+YcGjdWYCsDrW3/2FMtNJpH
+         Y47enW+9mjHJJRA+eq2vI1AaABCkBLLfseFtwoel4xxTeQOyXpaBEgexIj+EGH6/hMP2
+         BepA==
+X-Forwarded-Encrypted: i=1; AL+hErEtmyyPpbw7zOOV90K+5/DetaI6BaZql1urGn2RCe3t0u7n5ETtoRQ00t4Xg9cd8kjcYiKbbMPXkb4u6mY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJW2+A3pSZrgCBffcf0kGjsPN49kB/jP99gxXSe5O1u62V5QMT
+	RbZN6TmyBKdn4OrBNj50ZAucrG0JImKfvlKrcjgaSOiOHIYuqRUjcuWdmRZUHviky7TyRC1Ss32
+	RkDvC4Dc3u0synof6IJSV4orxoG6qM5o=
+X-Gm-Gg: AZFdTZc+kDjPVj6N/Jt/AwYlgY2iG6BCF7uGIcXnQ7MbSNB6GN3bNLOsjdV5XY8wtAN
+	4GBAad+1A67jqRh1NfrUXIWLEsqJJn6LSV8On4o6dqc0qsil0ampXsgR5AeBtnR8L0oWxnnWxF7
+	w8s0wy+H79ZwfBb2tVa8iuIvhh72H4ppCZzRdLcxz08H7zTGFvtGVwPGaQoOhYeALmGACPiqNo+
+	/7tsSkAYfbecs3xyby+Q0emICAylIQ4Vql3/fIy27Fqgch34eKNFVO365iminOh/xOrpGLeKpaC
+	n3vfVPA1BhxrPBPxTKxY1xLCDkbejevlOGkgo8Aj5RMmVdmO34pbUv8C3FJ9Kn7y33a2ocyFmCb
+	mWDNcFnBuxarldws2QkEMICKXGk8ae+u5VfpB5cbtp9k2EYHnYN3RBJP/7YIrucbnjBq1RlnaVQ
+	lCSCebRvQCVFrnpuiowcQYnV2R3Yffmm1w7dzh/zx3IdgRpSxdPs3a5IiZShqEwB5HazhB51JN6
+	A==
+X-Received: by 2002:a05:6000:4a16:b0:4cd:bca9:56d7 with SMTP id
+ ffacd0b85a97d-4e048f421b0mr165049f8f.22.1796752700192; Tue, 08 Dec 2026
+ 09:58:20 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,341 +106,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207210723.703678-1-usama.arif@linux.dev> <CAKEwX=MWn_tE+mCkedWfr6wcaiT97supip5PV_YKsZ7GzvH4sA@mail.gmail.com>
+ <CAKEwX=P+TKOw8nm2BY7zR-uEfa3AWkUNmg8EpjDk_Uper=_5UQ@mail.gmail.com> <8b5fedbe-1c38-45ed-acc4-255b5c7f68ca@linux.dev>
+In-Reply-To: <8b5fedbe-1c38-45ed-acc4-255b5c7f68ca@linux.dev>
+From: Nhat Pham <nphamcs@gmail.com>
+Date: Wed, 9 Dec 2026 00:58:08 +0700
+X-Gm-Features: Aa3M54rJCNn7fMQFtBtelB_Z5a1UFf-0n-I-ztoq0XlNgJzr87f4xLhgiPtfKkI
+Message-ID: <CAKEwX=PHyL16_ZVbozH6vcQpdqP-J2T0wUaNjhifEHq6H0qVkQ@mail.gmail.com>
+Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, kasong@tencent.com, 
+	shikemeng@huaweicloud.com, baoquan.he@linux.dev, baohua@kernel.org, 
+	youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, yosry@kernel.org, 
+	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Register a V4L2 M2M decoder video device for the Mali VPU.
-Add open and release file operations that allocate a per-file session.
+On Tue, Dec 8, 2026 at 8:54=E2=80=AFPM Usama Arif <usama.arif@linux.dev> wr=
+ote:
+>
+>
+>
+> On 08/12/2026 02:13, Nhat Pham wrote:
+> > On Tue, Dec 8, 2026 at 5:04=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wr=
+ote:
+> >>
+> >> On Tue, Dec 8, 2026 at 4:07=E2=80=AFAM Usama Arif <usama.arif@linux.de=
+v> wrote:
+> >>>
+> >>> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
+> >>> synchronous devices") made the allocator take free clusters before
+> >>> nonfull ones on non-synchronous devices, so that the slots of a recla=
+im
+> >>> batch are contiguous and their writes can be merged.
+> >>>
+> >>> With zswap, swapout normally doesn't write to the device, so there is
+> >>> nothing to merge. But slots still pin metadata: a cluster keeps its
+> >>> swap and memcg tables until all 512 of its slots are free, and the
+> >>> zswap xarray needs a node for every 64-slot range with an entry.
+> >>> Preferring free clusters spreads long-lived entries across the device=
+,
+> >>> so the metadata grows with the device size rather than with the amoun=
+t
+> >>> of swapped memory.
+> >>>
+> >>> On a Meta production host with a 256G swapfile behind zswap, replayin=
+g
+> >>> two hours of swap slot allocations and frees with free-first populate=
+s
+> >>> more than twice as many clusters as nonfull-first, ~180M of extra
+> >>> metadata, and it is still taking fresh clusters at the end. Left
+> >>> running, it would populate the whole swapfile, for 640M of swap table=
+s
+> >>> alone.
+> >>>
+> >>> Let's treat zswap like a synchronous device and fill nonfull clusters
+> >>> first when it is enabled. Discard devices keep spreading their writes=
+.
+> >>> The cost is that pages zswap still sends to the device, on a rejected
+> >>> store or on writeback, may merge less well.
+> >>
+> >> Guess who predicted we would need this? ;)
+> >>
+> >> https://lore.kernel.org/all/CAKEwX=3DML2oK4+8aaz89GFNgq=3DAwmEdXusG_Et=
+kDNY8cbLbGtAw@mail.gmail.com/
+> >>
+> >>>
+> >>> In a VM with a 768M swapfile and a mix of short- and long-lived swap
+> >>> entries, free-first ends up with all 384 clusters populated; with thi=
+s
+> >>> patch, 129 are, against the 122 needed.
+> >>>
+> >>> zswap_is_enabled() can change at runtime, so evaluate the policy once
+> >>> per allocation attempt. Otherwise, a toggle between the two checks in
+> >>> cluster_alloc_swap_entry() could skip the free list entirely.
+> >>> ---
+> >>>  mm/swapfile.c | 21 +++++++++++++++------
+> >>>  1 file changed, 15 insertions(+), 6 deletions(-)
+> >>
+> >> Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+> >
+> > Aaaactuallly, on second thought.
+> >
+> > Say we have a system where some tenants use disk swap and some tenants
+> > use zswap, relying on cgroup control to select the backend (so
+> > zswap_is_enabled() =3D=3D true).
+> >
+> > Would we disable Alex's optimization for the disk swap tenants? Do we w=
+ant that?
+>
+>
+> They would lose it, yes. I looked at a per-cgroup check, but I don't
+> think it buys the disk tenants much.
+>
+> The policy only matters when a CPU picks its next cluster, and that
+> cluster is then shared by every cgroup reclaiming on that CPU. With
+> both kinds of tenants active, a disk tenant's batch still lands in
+> whatever cluster the last zswap tenant picked, holes and all, and the
+> zswap tenants' long-lived entries still strand the free clusters the
+> disk tenants took. A folio-based check makes the outcome depend on who
+> happened to need the next cluster, and adds a memcg hierarchy walk to
+> the allocator for that which I have seen to be costly in other places.
 
-Implement VIDIOC_QUERYCAP to report the driver and decoder identity.
+Hmmm I would think there is some degree of per-reclaim-batch (which
+will belongs to the same cgroup, i.e same swap backend)
+CPU-stickiness, no? Otherwise Alex's optimization wouldn't work in the
+first place...
 
-Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
----
- drivers/media/platform/arm/mali-vpu/Kconfig   |  1 +
- drivers/media/platform/arm/mali-vpu/Makefile  |  3 +-
- .../platform/arm/mali-vpu/mali-vpu-device.h   | 15 ++++
- .../platform/arm/mali-vpu/mali-vpu-probe.c    | 59 +++++++++++++-
- .../platform/arm/mali-vpu/mali-vpu-session.h  | 26 +++++++
- .../platform/arm/mali-vpu/mali-vpu-v4l2.c     | 78 +++++++++++++++++++
- .../platform/arm/mali-vpu/mali-vpu-v4l2.h     | 15 ++++
- 7 files changed, 195 insertions(+), 2 deletions(-)
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h
 
-diff --git a/drivers/media/platform/arm/mali-vpu/Kconfig b/drivers/media/platform/arm/mali-vpu/Kconfig
-index 86403d7f424f9..d98872f2b7ec0 100644
---- a/drivers/media/platform/arm/mali-vpu/Kconfig
-+++ b/drivers/media/platform/arm/mali-vpu/Kconfig
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0-only
- config VIDEO_MALI_VPU
- 	tristate "ARM Mali VPU driver"
-+	depends on V4L_MEM2MEM_DRIVERS
- 	depends on VIDEO_DEV
- 	depends on !CPU_BIG_ENDIAN
- 	help
-diff --git a/drivers/media/platform/arm/mali-vpu/Makefile b/drivers/media/platform/arm/mali-vpu/Makefile
-index 22acf82e99a88..e56d245691dbc 100644
---- a/drivers/media/platform/arm/mali-vpu/Makefile
-+++ b/drivers/media/platform/arm/mali-vpu/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
- mali-vpu-objs := mali-vpu-probe.o \
--		mali-vpu-variant-v76.o
-+		mali-vpu-variant-v76.o \
-+		mali-vpu-v4l2.o
- 
- obj-$(CONFIG_VIDEO_MALI_VPU) += mali-vpu.o
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
-index 04160090e64df..d9b0801cbb520 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
-@@ -7,11 +7,22 @@
- #define __MALI_VPU_DEVICE_H__
- 
- #include <linux/device.h>
-+#include <media/v4l2-device.h>
-+
-+#define MALI_VPU_DRV_NAME "mali-vpu"
- 
- struct clk_bulk_data;
- struct mali_vpu_variant;
- struct reset_control_bulk_data;
- 
-+/**
-+ * enum mali_vpu_session_role - Mali VPU session role
-+ * @MALI_VPU_DECODER: Video decoding session
-+ */
-+enum mali_vpu_session_role {
-+	MALI_VPU_DECODER = 0,
-+};
-+
- /**
-  * struct mali_vpu_dev - Mali VPU device
-  * @dev: Reference to device structure.
-@@ -22,6 +33,8 @@ struct reset_control_bulk_data;
-  * @rst_count: Number of reset controls in @rst_list.
-  * @irq: IRQ number for VPU.
-  * @variant: Structure describing variant-specific features and capabilities.
-+ * @v4l2_dev: V4L2 device structure for mali vpu.
-+ * @vdev_dec: Video device structure for decoder.
-  */
- struct mali_vpu_dev {
- 	struct device			*dev;
-@@ -33,6 +46,8 @@ struct mali_vpu_dev {
- 	int				irq;
- 
- 	const struct mali_vpu_variant	*variant;
-+	struct v4l2_device		v4l2_dev;
-+	struct video_device		*vdev_dec;
- };
- 
- #endif /* __MALI_VPU_DEVICE_H__ */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-index 940011c773c7f..0914bbc677355 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-@@ -14,10 +14,14 @@
- #include <linux/platform_device.h>
- #include <linux/reset.h>
- #include <linux/slab.h>
-+#include <linux/string.h>
-+#include <media/v4l2-dev.h>
-+#include <media/v4l2-device.h>
- 
- #include "mali-vpu-device.h"
- #include "mali-vpu-registers.h"
- #include "mali-vpu-variant.h"
-+#include "mali-vpu-v4l2.h"
- 
- /* VPU register access helpers */
- static u32 mali_vpu_read_reg(struct mali_vpu_dev *vpu_dev, u32 off)
-@@ -108,6 +112,44 @@ static int mali_vpu_get_resources(struct mali_vpu_dev *vpu_dev)
- 	return mali_vpu_get_resets(vpu_dev);
- }
- 
-+static int mali_vpu_register_video_device(struct mali_vpu_dev *vpu_dev,
-+					  enum mali_vpu_session_role role)
-+{
-+	struct video_device *vdev;
-+	int ret;
-+
-+	vdev = video_device_alloc();
-+	if (!vdev)
-+		return -ENOMEM;
-+
-+	vdev->release		= video_device_release;
-+	vdev->fops		= &mali_vpu_fops;
-+	vdev->vfl_dir		= VFL_DIR_M2M;
-+	vdev->v4l2_dev		= &vpu_dev->v4l2_dev;
-+	vdev->device_caps	= V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;
-+
-+	if (role == MALI_VPU_DECODER) {
-+		strscpy(vdev->name, "mali-vpu-decoder", sizeof(vdev->name));
-+		vdev->ioctl_ops		= &mali_vpu_ioctl_ops_dec;
-+		vpu_dev->vdev_dec	= vdev;
-+	} else {
-+		ret = -EINVAL;
-+		goto err_vdev_release;
-+	}
-+
-+	video_set_drvdata(vdev, vpu_dev);
-+
-+	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
-+	if (ret)
-+		goto err_vdev_release;
-+
-+	return 0;
-+
-+err_vdev_release:
-+	video_device_release(vdev);
-+	return ret;
-+}
-+
- static int mali_vpu_probe(struct platform_device *pdev)
- {
- 	struct mali_vpu_dev *vpu_dev;
-@@ -159,10 +201,22 @@ static int mali_vpu_probe(struct platform_device *pdev)
- 		goto err_rst_clk;
- 	}
- 
-+	ret = v4l2_device_register(&pdev->dev, &vpu_dev->v4l2_dev);
-+	if (ret) {
-+		dev_err(vpu_dev->dev, "failed to register V4L2 device\n");
-+		goto err_rst_clk;
-+	}
-+
-+	ret = mali_vpu_register_video_device(vpu_dev, MALI_VPU_DECODER);
-+	if (ret)
-+		goto err_unreg_v4l2;
-+
- 	platform_set_drvdata(pdev, vpu_dev);
- 
- 	return 0;
- 
-+err_unreg_v4l2:
-+	v4l2_device_unregister(&vpu_dev->v4l2_dev);
- err_rst_clk:
- 	mali_vpu_assert_reset(vpu_dev);
- err_clk:
-@@ -175,6 +229,9 @@ static void mali_vpu_remove(struct platform_device *pdev)
- {
- 	struct mali_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
- 
-+	video_unregister_device(vpu_dev->vdev_dec);
-+	v4l2_device_unregister(&vpu_dev->v4l2_dev);
-+
- 	mali_vpu_assert_reset(vpu_dev);
- 	clk_bulk_disable_unprepare(vpu_dev->clk_count, vpu_dev->clk_list);
- 
-@@ -194,7 +251,7 @@ static struct platform_driver mali_vpu_driver = {
- 	.probe = mali_vpu_probe,
- 	.remove = mali_vpu_remove,
- 	.driver = {
--		.name = "mali-vpu",
-+		.name = MALI_VPU_DRV_NAME,
- 		.of_match_table = mali_vpu_dt_match,
- 	},
- };
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
-new file mode 100644
-index 0000000000000..7166c53236f1a
---- /dev/null
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
-@@ -0,0 +1,26 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2026 ARM Limited.
-+ */
-+
-+#ifndef __MALI_VPU_SESSION_H__
-+#define __MALI_VPU_SESSION_H__
-+
-+#include <media/v4l2-fh.h>
-+
-+#include "mali-vpu-device.h"
-+
-+/**
-+ * struct mali_vpu_session - holds per session state and resources.
-+ * @vpu_dev: Reference to the parent device structure.
-+ * @role: Role of this session.
-+ * @fh: V4L2 file handle for this session.
-+ */
-+struct mali_vpu_session {
-+	struct mali_vpu_dev		*vpu_dev;
-+	enum mali_vpu_session_role	role;
-+
-+	struct v4l2_fh		fh;
-+};
-+
-+#endif /* __MALI_VPU_SESSION_H__ */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-new file mode 100644
-index 0000000000000..14be64d977a38
---- /dev/null
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-@@ -0,0 +1,78 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 ARM Limited.
-+ */
-+
-+#include <linux/errno.h>
-+#include <linux/module.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <media/v4l2-dev.h>
-+#include <media/v4l2-fh.h>
-+#include <media/v4l2-ioctl.h>
-+
-+#include "mali-vpu-session.h"
-+#include "mali-vpu-v4l2.h"
-+
-+static int mali_vpu_open(struct file *filp)
-+{
-+	struct video_device *vdev	= video_devdata(filp);
-+	struct mali_vpu_dev *vpu_dev	= video_drvdata(filp);
-+	struct mali_vpu_session *sess;
-+	int ret;
-+
-+	sess = kzalloc_obj(*sess);
-+	if (!sess)
-+		return -ENOMEM;
-+
-+	if (vdev == vpu_dev->vdev_dec) {
-+		sess->role = MALI_VPU_DECODER;
-+	} else {
-+		ret = -EINVAL;
-+		goto err_free_sess;
-+	}
-+
-+	sess->vpu_dev = vpu_dev;
-+
-+	v4l2_fh_init(&sess->fh, vdev);
-+	v4l2_fh_add(&sess->fh, filp);
-+
-+	return 0;
-+
-+err_free_sess:
-+	kfree(sess);
-+	return ret;
-+}
-+
-+static int mali_vpu_release(struct file *filp)
-+{
-+	struct mali_vpu_session *sess = container_of(file_to_v4l2_fh(filp),
-+						     struct mali_vpu_session, fh);
-+
-+	v4l2_fh_del(&sess->fh, filp);
-+	v4l2_fh_exit(&sess->fh);
-+	kfree(sess);
-+	return 0;
-+}
-+
-+const struct v4l2_file_operations mali_vpu_fops = {
-+	.owner		= THIS_MODULE,
-+	.open		= mali_vpu_open,
-+	.release	= mali_vpu_release,
-+	.unlocked_ioctl = video_ioctl2,
-+};
-+
-+static int mali_vpu_querycap(struct file *filp, void *fh,
-+			     struct v4l2_capability *cap)
-+{
-+	struct video_device *vdev = video_devdata(filp);
-+
-+	strscpy(cap->driver, MALI_VPU_DRV_NAME, sizeof(cap->driver));
-+	strscpy(cap->card, vdev->name, sizeof(cap->card));
-+
-+	return 0;
-+}
-+
-+const struct v4l2_ioctl_ops mali_vpu_ioctl_ops_dec = {
-+	.vidioc_querycap = mali_vpu_querycap,
-+};
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h
-new file mode 100644
-index 0000000000000..c1f095685673d
---- /dev/null
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h
-@@ -0,0 +1,15 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2026 ARM Limited.
-+ */
-+
-+#ifndef __MALI_VPU_V4L2_H__
-+#define __MALI_VPU_V4L2_H__
-+
-+struct v4l2_file_operations;
-+struct v4l2_ioctl_ops;
-+
-+extern const struct v4l2_file_operations mali_vpu_fops;
-+extern const struct v4l2_ioctl_ops mali_vpu_ioctl_ops_dec;
-+
-+#endif /* __MALI_VPU_V4L2_H__ */
--- 
-2.43.0
+>
+> The disk tenants also don't end up worse off than before: from
+> 9a42aed48421 until Alex's fix, every device without discard was
+> nonfull-first, so on these systems this keeps what 6.18-7.3 did.
 
+Yeah it's no worse off than before Alex's fix. Would be nice if we can
+get best of both worlds though :)
+
+>
+> >
+> > I wonder if it's worth it to do a per-cgroup check here? We already
+> > passed the folio to cluster_alloc_swap_entry(), so we might be able to
+> > do some best-effort check here?
+> >
+> > (This is indeed getting really annoying to fix without vswap lol).
+>
+> The mixed case is what vswap fixes properly, since zswap entries would
+> no longer take physical slots at all. It is the proper fix for this
+> problem and I feel something we really need for swap overall.
+
+Yeah no arguments from my end :) The core of the issues is really just
+the weird coupling of backends which have completely different optimal
+allocation strategies. Vswap (assuming we set it up right) just solves
+it at the root of the problem...
