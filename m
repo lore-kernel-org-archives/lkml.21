@@ -1,42 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740638;
-	b=Uui+HetnCQ1G/fWZSE1NwSz/9V5U6MoHQrRaPYneDC+Wp3tO2Gu7kWkWcygrEeO7shm5
-	 FGs8ULYjqVFHSAyRzeeO292u4EFHrSLUjQh+p75+lPSLW8ofi7D+R5ksbgVKEQ5+TxgFm
-	 kqfbuJDViXx3n28RSXZCaKJErWczcshMasBqpy3ng/SiYGHMNu1m4IdDPwjzuxOD7CyjS
-	 iGDbKY7UfJcjBBRh5NZGq9uFMs11VLeGqDMiQs81WelwsYL1M4DGPX9gHlc09WA4fuL2P
-	 /2Qs70mFgjfJ3LsgXlTVo0uIP9MILhM2ReORCkDKlAJbaKfIIwZbxNcsSZ9S8ckdnSA==
+	t=1796740657;
+	b=WNHmPsdtp9CSzNDmHA7D2NtVf6TEYCf8tAweW/2ZePvxXgQi7e7b4LzXlLI1uF/ncK7q
+	 +x5i3nHveY9PuJquF9brwS9ppJHjuQEldu9nrvFEhalyp43I/MrvsMVT75By2a981bQwm
+	 sq25GgE7aCn231fE3ZYQ52WuWIpfzGenPzZMlPrE++yqjMCYsFzHMrzhP3oAwj14penF3
+	 F5L5pZGi4BwRTNkUTxVzOXxjDotaCcxUqt/idgfotyO3qWYsfqD2wxviTr0LuFwa+gsrj
+	 hKU7S4MGISCpC4cuOqHTiQU8txk5cBYRPG7yQWbU7diEYM9KjJEXRwgzJ8EnZcFcFaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740638;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Cq3jLZ5dbVQ2JgYp0iGAnilgx2cUCe2DyjSa8+fduVQ=;
-	b=MCoq6yqsmtKtuJcFpxHN32mrLRGfhVZ487IoZZQ6cL1/eskeGFiEwrHIbm/YnWcwNG0j
-	 NedX+PZQvMViIak2tE8hZm45JwBD6hHSCrT4vAiTOVouqexTxDeESdsoWTXtpDdSrODx1
-	 UVmb14BKUrXiNmT4NaNA3db8gZb31e2ohIfsZKJIRTjvVlnorp4VgVugZFJN8fXGya354
-	 /NqzGFr1AAKtLh+kW38A96bCNXP4U67j/GuUdkPGh0A1CkQiQY2ZNMjYP4UCWCb/3y1T/
-	 UR9ne7ID7Z+jKQNwp17ylCIWcmEDsdww5dj18/hbusoLdN4C7KMKFIeY4HPbEkM6TGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740657;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=SokaykeNd2q0FwcfC3iKGW+VuksJhpC7+c6+v2ly65c=;
+	b=fH9qNG8pV6F/Prmk224KcT4hT/QFj71GdCVrAI+SBKrwItFXXzXUsP6yzr8HnzjPxHTN
+	 bDDxEgIAmP9vs2w4xPQim9Xekbc9zqB3riPKxYyXLd8GU0FnRkXmkZw+duN0hZG4lCITE
+	 leSpvNCILopfLu2h8hg9YADIzmBda/I90tMK9igiEiKDERuwlJw8Gu2wpaJgE2iVFnBqW
+	 rqpHGj6ATmNMzg5TgGn3q+NVgSFpbXELPlowZPovPgh1xTJeibUABVMmKSFfCD5Ih/4GS
+	 jaKo+fmcFRS+EOTQJtI0Tn9GGRMOE2YkYfwU82NPWNaAOREfOuhGdgxUd17H+uEQzEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9XVYyFY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDF9hqGb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43124606A333;
-	Tue,  8 Dec 2026 14:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB2B606A330;
+	Tue,  8 Dec 2026 14:37:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9XVYyFY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3B01F0092B;
-	Tue,  8 Dec 2026 14:37:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796740637;
-	bh=Cq3jLZ5dbVQ2JgYp0iGAnilgx2cUCe2DyjSa8+fduVQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Z9XVYyFY+zl7KAUH/MJ7JTiTK9R6W0HQTTx9hszgUtmFyw14fTERqJt8uIVm+2Vga
-	 TKUxDCr+r1IJjra3s3CGbED+QCmejqo3/3rn9FsGyf/zXPgrDaF1NTIc+ENChuJ/yz
-	 MmcdjhUTQMgB5KF/FHlawKIS6HSo2P88uM9D2OSU=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDF9hqGb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A141F0092B;
+	Tue,  8 Dec 2026 14:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796740656;
+	bh=SokaykeNd2q0FwcfC3iKGW+VuksJhpC7+c6+v2ly65c=;
+	h=From:To:Cc:Subject:Date;
+	b=kDF9hqGbsPoYW63+Mdj7pAFspC7TC3kimyeJpAkE75JIQsf0AdbarBYxmf4+ZCrcH
+	 ObXTtHPsflbw5j7CO/XVAc9DhCm/yBLT7Gcpz8LgdDBvybEMTtXKMzEtREVJi5oGdG
+	 sPt7H+TktQSPe53XuaFrZYYtuieH2gxLyYskFxCoLXpwqM+05WLS3TqPP+lj2n31Kb
+	 59uZaVUbhZpSKNnXKl+9Hwx6Ms3mHeg0j+N29yIw8NY7tZ1WlOkmDuQPc1AfTgHc3M
+	 fH/8HLCl7pvC8v58dCVBVnCE5ZvC8CA1WmJVvtxf+70FhNvV4gL1hXKQVMgHIozA8V
+	 cy5B+n6+AbrlQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"Software, Inc" <source@mvista.com>,
+	Alex Marginean <alexandru.marginean@nxp.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Breathitt Gray <vilhelm.gray@gmail.com>,
+	Grygorii Strashko <grygorii.strashko@ti.com>,
+	Jan Kotas <jank@cadence.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Jason Cooper <jason@lakedaemon.net>,
+	Jianqun Xu <jay.xu@rock-chips.com>,
+	Keerthy <j-keerthy@ti.com>,
+	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	Mary Strodl <mstrodl@csh.rit.edu>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Michael Walle <michael@walle.cc>,
+	Mika Westerberg <westeri@kernel.org>,
+	Peter Korsgaard <jacmet@sunsite.dk>,
+	Rosen Penev <rosenp@gmail.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Song Hui <hui.song_1@nxp.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	William Breathitt Gray <wbg@kernel.org>
+Subject: [PATCH v2 0/9] gpio: Fix 9 critical and high bugs across GPIO drivers and gpiolib
+Date: Tue,  8 Dec 2026 14:36:20 +0000
+Message-ID: <20261208143729.732005-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,106 +86,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] docs: coding-assistants: Tell assistants to search
- the lists for an earlier fix
-From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org, 
- arighi@nvidia.com, rostedt@goodmis.org, tj@kernel.org, 
- konstantin@linuxfoundation.org, ljs@kernel.org, 
- laurent.pinchart@ideasonboard.com, kernel-team@meta.com
-In-Reply-To: <f538b63fff4c976a2d33d35d9986743e21568d6e.1796704776.git.chris@chrisdown.name>
-References: <cover.1796704776.git.chris@chrisdown.name>
- <f538b63fff4c976a2d33d35d9986743e21568d6e.1796704776.git.chris@chrisdown.name>
-Date: Tue, 08 Dec 2026 14:37:09 +0000
-Message-Id: <179674062993.79773.12632156565287114476.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3696;
- i=konstantin@linuxfoundation.org; h=from:subject:message-id;
- bh=Tb1AhASkpiVzf8+HYtzma7IZalLTHp0Dfri1t2kNT2E=;
- b=owGbwMvMwCW27YjM47CUmTmMp9WSGLIlxCQKknzXPzukFHTiCa/9zs2X924888F6/zv29SZHV
- zR/W/hMtqOUhUGMi0FWTJGlbF/spqDChx5y6T2mMHNYmUCGMHBxCsBELoQx/C9M17r1/Q0fkzvv
- V8WKjHe3vwQvMTxz35Wv5E4ZV9MqgX8M//S+3eaoPLh65zGBrcXHr1vJCF6xm/jFvK239VJRh01
- BJQMA
-X-Developer-Key: i=konstantin@linuxfoundation.org; a=openpgp;
- fpr=DE0E66E32F1FDD0902666B96E63EDCA9329DD07E
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> This would have helped recently with a sched_ext fix [0]. In that case,
-> the LLM checked that v7.4-rc5 still had the bug, wrote a reproducer and
-> fix, and the patch was applied shortly minutes after it was posted.
-> Unfortunately it then was backed out shortly afterwards because a fix
-> for the same bug had been on the list since May and was acked in June
-> [1].
-> 
-> Obviously this isn't really deterministic, but in my tests with a few
-> existing pending patches that aren't in the tree, this does seem to
-> cause Claude Code to notice that it is doing work that's already on the
-> list.
-> 
-> Link: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home [0]
-> Link: https://lore.kernel.org/r/20260624091648.271891-1-quzicheng@huawei.com [1]
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  Documentation/process/coding-assistants.rst | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/Documentation/process/coding-assistants.rst b/Documentation/process/coding-assistants.rst
-> index 562ebf3114da..95ee1d7a1a30 100644
-> --- a/Documentation/process/coding-assistants.rst
-> +++ b/Documentation/process/coding-assistants.rst
-> @@ -54,6 +54,15 @@ these steps:
->     attempting to create a reproducer to demonstrate it. Lacking it may cause
->     the report to be ignored, as many unverified bug reports sent to maintainers
->     happen to be invalid. Stop here if it finally looks wrong.
-> +#. Before writing a fix, search the mailing list archives for an earlier
-> +   report or fix of the same bug. This is important, because patches that were
-> +   posted but not merged do not show in the git tree. You can use
-> +   ``lei q -I https://lore.kernel.org/all/`` to search for them, and use
-> +   ``b4 mbox`` to fetch a thread. Search for the names of the functions
+These issues were reported by Sashiko.
 
-I think `lei` is unlikely to be installed locally, so I would replace
-`lei q` with a curl call:
+v1 => v2:
+ - Rebase onto next-20261207
+ - Drop gpio-regmap patch (duplicate of Michael Walle's earlier submission)
+ - Rewrite gpiolib: acpi fix using scoped_guard(srcu, &gpio_devices_srcu) and __free(gpio_device_put) per Andy Shevchenko
+ - Rework gpio: mvebu chained IRQ teardown and drop Stable tag per Andrew Lunn
+ - Rework gpio: mpc8xxx to mask GPIO_IMR and guard mpc8xxx_irq_unmask() before free_irq()
+ - Collect Acked-by tag from William Breathitt Gray
 
-    #. Before writing a fix, search the mailing list archives for an earlier
-       report or fix of the same bug. This is important, because patches that were
-       posted but not merged do not show in the git tree. You can use:
+Cc: "Software, Inc" <source@mvista.com>
+Cc: Alex Marginean <alexandru.marginean@nxp.com>
+Cc: Andrew Lunn <andrew@lunn.ch>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Breathitt Gray <vilhelm.gray@gmail.com>
+Cc: Grygorii Strashko <grygorii.strashko@ti.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Jan Kotas <jank@cadence.com>
+Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
+Cc: Jason Cooper <jason@lakedaemon.net>
+Cc: Jianqun Xu <jay.xu@rock-chips.com>
+Cc: Keerthy <j-keerthy@ti.com>
+Cc: Laurentiu Tudor <Laurentiu.Tudor@nxp.com>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-gpio@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Mary Strodl <mstrodl@csh.rit.edu>
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>
+Cc: Michael Walle <michael@walle.cc>
+Cc: Mika Westerberg <westeri@kernel.org>
+Cc: Peter Korsgaard <jacmet@sunsite.dk>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+Cc: Song Hui <hui.song_1@nxp.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+Cc: William Breathitt Gray <wbg@kernel.org>
 
-       curl -sG -A 'coding-assistant/1.0' https://lore.kernel.org/all/ \
-            --data-urlencode 'q=QUERY'
+Lee Jones (9):
+  gpio: davinci: Validate ngpio against MAX_REGS_BANKS in
+    davinci_gpio_probe()
+  gpiolib: acpi: Hold gpio_device reference in
+    acpi_dev_gpio_irq_wake_get_by()
+  gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
+  gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+  gpiolib: Avoid undersized array bitmap in set fastpath
+  gpio: mlxbf2: Embed context save registers to prevent suspend NULL
+    dereference
+  gpio: mpc8xxx: Drop stale remove callback and mask IRQs before
+    free_irq()
+  gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
+  gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
 
-       which returns a short list of matching messages. Keep the ``-A`` option:
-       lore.kernel.org may refuse search requests that use curl's default
-       User-Agent. Combine these search terms:
-
-       - ``dfn:path/to/file.c``: patches that touch a file
-       - ``dfhh:function_name``: patches that change a function
-       - ``abcdef123456*``: the start of the ID of the commit that introduced
-         the bug, as used in Fixes: tags (keep the ``*``, because tags may use
-         more than 12 characters)
-       - ``d:YYYYMMDD..``: skip messages older than this date
-
-We should also instruct the agent to use --minimize with the b4 call,
-because that will help significantly reduce the amount of the model
-context the mbox will consume:
-
-       To read a thread from the results, use ``b4 mbox --minimize -o- MESSAGE-ID``.
-       If b4 is not available, fetch the whole thread as an mbox directly::
-
-       curl -s -A 'coding-assistant/1.0' \
-            https://lore.kernel.org/all/MESSAGE-ID/t.mbox.gz | zcat
-
-       or a single message from ``https://lore.kernel.org/all/MESSAGE-ID/raw``.
-       MESSAGE-ID is written without the angle brackets.
-
-       If an earlier report or fix exists, stop here and tell the user about
-       it. If the archives could not be searched, say so explicitly.
-
--K
+ drivers/gpio/gpio-davinci.c      |   6 +-
+ drivers/gpio/gpio-mlxbf2.c       |  14 ++--
+ drivers/gpio/gpio-mpc8xxx.c      |  54 ++++++++++------
+ drivers/gpio/gpio-mpsse.c        |  12 ++--
+ drivers/gpio/gpio-mvebu.c        | 108 ++++++++++++++++++++-----------
+ drivers/gpio/gpio-pcie-idio-24.c |   2 +-
+ drivers/gpio/gpio-rockchip.c     |  12 ++--
+ drivers/gpio/gpiolib-acpi-core.c |  15 +++--
+ drivers/gpio/gpiolib.c           |   5 +-
+ drivers/gpio/gpiolib.h           |   2 +
+ 10 files changed, 147 insertions(+), 83 deletions(-)
 
 -- 
-Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+2.56.1.987.g2ec0ab4260-goog
+
