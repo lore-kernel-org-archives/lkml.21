@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718362;
-	b=B3QA0gcfWOHAWkEDI8YZlfuYv6jEQq9ZgE//7s/cjZu6eUJVdkYMGAHTX2hukE9+p2GC
-	 8J5Yw09885Af+EBO+VgjvuNdopGHC/ie20cs2kFJJdrmom5ECwz1Gns6F7WBwOBLPjEVq
-	 PGZGo2uIuezWC1VoKVBhHBdNiOUmXpBQj5/co0ZlA6pl+Vhcd6u2xSSOhBPaXKGFooy6I
-	 nq7qttbdfsCv/bB1VYH/i5RGg7jxteMoq913MyAzUTM4oG59YX78Cnc4X2XAEmoYGNJX2
-	 ammYSCdn0/XpSUfU2Mh1aekjAnY1t/wPDj/B8lJ2BfJ4MSR5J60YMCrbdIrfS37qaXg==
+	t=1796718401;
+	b=DpckIYP8C8U+q1q10vVEG9Ne5i+YoxUmpLVl9jda42PFVBZ8jUBoSqJ8eIhZeadrBQW+
+	 GxOooI3trDy2B6bdrW059fdN39w5dC+CJ+4HfVNaYAPMp0rmsbSV38o1WS5sjptcWzuo9
+	 Or9fTW3Ll+b9LJ8W3Z9SRePQ0Rcs6sKI6ObAleVHbutWCkZwY50T9yxXKDlkcFznP+OXE
+	 tky9NBi2vKVpaDDHhnge2gZpjjL7exiqmoXVKO8+VoHGdImovbxeCtxgRq7fpRvc7D0WE
+	 PnUaD1RAIyIwkOGR+0qtwpiHprxplbETcLDAVcbjcck/mFD9owbBQjEqjWPj46OpeQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718362;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GkB1nVMN3RCYfXUobRG7ZaXDVgYd7Qs9SeN5jrYo6V8=;
-	b=RBMWoVFiC7wrQlbfGX1BO3BJbPh5KkMV6mhf6Yj/QlmU27dXU/QRZUfTR6/oHJiwt6Gi
-	 yze4FEh5/SwblhfxMQCF/yThtZvbxqADa1jY8h0qwYFh6Jg6pYOmwYgXyCpa0jEQAVikT
-	 N+Q02XbbORm/SHii5xgmJU8qK5TBlG9C1w+CT3BOh53W/P8+sLcZeTbYRGpY8c4Egw4o9
-	 6ZgVV2VCpS9ryCMXpEJHPE8Z27nmelzug9f/zSoDENfMV9Tk5dZsJc+UpB98Gh6aNC7j4
-	 8tX798ldWCe5RHJmyADM8K2HDhR6w9Be4VMZVnilCOmbp0Ln38VhQe+o/AARfmlIy8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718401;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=VhhzkVNF/dD7f1kNghKI7bAjIk9hlcHHGbxAbTqJpDU=;
+	b=DwdW35F8jkvfYu8XBICUBwHeV3KL6Ru9eSe5bRgvpDYOei95uslu6/jd1mSzMQQDKoCp
+	 cO2Qf4qIlEVUYgFlv1HwMgJtShDEX8pL8hLcAuJeC/JyB/glY4SO3OjYQMpL+R/oWz4u6
+	 6ISNAuBD88ZmYoIvcPcsuq8twAQCeVvoU+qvwAproBOgN4WKLW8bB5vrUSTCn+zM3HxYA
+	 FKFhgfPjonjkpBzYqEYmcERF7A3Yzy9ZY5z40u322QR5V4nz5MJoGSpk8Xf/lCROh5xKV
+	 bu1dRJdL/irZL2rgvNt4jIUEQSDzCny20gBq+eOYBih8weeCw3K1Dse329SrelRRRIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljouuVEP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hO+T5EzW;
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B413F606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B92606A32D;
+	Tue,  8 Dec 2026 08:26:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B92606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljouuVEP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCAC1F00A13
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:26:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796718362;
-	bh=GkB1nVMN3RCYfXUobRG7ZaXDVgYd7Qs9SeN5jrYo6V8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ljouuVEPl4G+1Bj0yx/n6YNfU7DT6X0UdcnurXcTeVNMDzaYbc2UzhatZsvorjA9F
-	 1Zcodp0FRcuY62iUklstg0dLAEpF7oKMF0W/m8B9I3RvVWZmw2tBaQPPk1qefOQrqX
-	 5YuIkg1FqWFXtxEqmTN+iEvY1owO69tLpiXG6WfWnpuEC5PMKHQ6M0yUaGuV49eGLJ
-	 4POiRwitmCACCEQpnlWIfwRrGyUbHAPKK/irAyBYfh5ToWLEqcykaGWOaos95hGj6U
-	 wkwd26RYMPLWE0Ed7zKTas7aBdEDCosTX62m7zOcC57YnOnPv21IMVYH44dqK9uFQQ
-	 5RN45S13TS4MQ==
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94962d80d34so268991285a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 00:26:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEJEOPmJvlSFdndoVbdWyDwru69xao2AKYFaJ8347uZAON/QJ/BYW29xRZYvAkjPU4w8dwdh4/kIFashrA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8a+W5xy+ns7Ymz9Og7PHvo7t8hfNJw7EN7qf0AaYRsv8UDbOHW
-	xELEIAEIB4WC5LRE8arBJFofzpSTtQTc3HRnXM/3Z6VATJa71HrRS1wwhmaQFT/1DExnVqSSNxb
-	b1Y5QUQFzSOdi1XVqClz+8bgnxzuWr2M=
-X-Received: by 2002:a05:620a:4385:b0:93f:2236:a61 with SMTP id
- af79cd13be357-94a82ddc571mr2024114785a.61.1796718361597; Tue, 08 Dec 2026
- 00:26:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hO+T5EzW
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id AC85513011EC;
+	Tue,  8 Dec 2026 03:26:39 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 03:26:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796718399; x=
+	1796721999; bh=VhhzkVNF/dD7f1kNghKI7bAjIk9hlcHHGbxAbTqJpDU=; b=h
+	O+T5EzWubURYcRqbREa2brcsUCRLAoeobppRTd4B69sxf0dGRXfwoOEqCQ8JCwy+
+	kj5iAqiw0E0K50dSUcOHwplQMlX1oUz6Hr2gsi0/HvvBoQCsSpJFcBJXkaZmWfpE
+	8zRJnZ1wc5+iqy2BS0Tog0deGPmaPqYBalUOyXQjA3GLCGXprQ8aKyd4N2VaAXGN
+	wRF6Z+DtZui12r7Kj1q4HIt5LjS26HQTcjE/BdQyIu76zKhbR1no4tzN+qhGOGCL
+	xicsKb9CgLor/ZoPbuJpDou+YMW2sOndOcyelcEh01RM3tV3c8AA2cFscuCO1Mih
+	Na2A1FDG4HnOxi1Rc3TJQ==
+X-ME-Sender: <xms:O78Xa81y0TXbclQanSfapTCqQbk9rKmX5IPOXDz_CGmb7eWL5CZ17A>
+    <xme:O78Xax7j3I2JMok310GREJ0UvKTpvEZ3cD9A3t7aS6A_CaQhv_UQX-ddGDsrNAM6_
+    YJVQEk0-IX_OO_iVkjDKSBfNgc7okGGzPr7nrlezET0zE_mgpe392FR>
+X-ME-Proxy-Cause: dmFkZTF9gR8X5ECy5MrpODYdyuiexQHdXp834H2TqGSOuy20QbNi+EHP2Qr5Uh/RNXUPMQ
+    U7m6K3G7mAoHDn+N3XY3Z6TjC3wAy+SEdMy+kltNq44u4tWW3/X9M73wX4RKPLTsNMe12u
+    dV8eSU8PbriddRcop44rMIt2DCnvByGp57E6a3PmRtU0ZF1Jwl+KQ4dGGnP3j1cLSHnPcs
+    tWdpOxbtGM4PYeCHjUvwjDrb8GjHmnNbvgzK1Eb5YX4fcHuc74udIDe0reQyYxlRfsS8ML
+    1zo5dJm+lcUnRFKXx1P7LbdFM29bK+aOMmk4UiG6ZjfT+qlVINL5NF3uFzhrggyI0VWmQt
+    htJ0t44kiYwnqN6wfjUHjWfjbHedkkRa5tMA3fWHU1OrHT+8yks+mZpFJJcT0f91v0nSD/
+    KNAwnPYHTOhwDqBDpesci8yTtHJl33R/xff6RqP33ROzHpwHIUW57wR9dY4bbLu4d0Tsup
+    3hoLDT3dUs1AIRjpSxhQvpc67L9CIyMSd16jXub/YahcCQEY+Qm/DZO4/o7iGJ2uQlzSJN
+    77BdsNGxxspcHH8zp2FM1y+faTg2HyL8bwS6zA/RedtTlB62pbfT77wWOhhHIE2PpZiQoN
+    SCZkmn/juiodEnboxVUhLM84/TIr3eOoN0e4ySKe8kBN+x2sTgejuu4OkNQw
+X-ME-Proxy: <xmx:Pb8Xa_aK7uXwfCH-sJp2bfWGi-7VT1g553Ifv96Ebc_e1eVMzIwoNg>
+    <xmx:Pb8Xa9cpmzQO9b1yLvCbhl2uMMZdBzzVjR9NZlhF-PmMdYW3Td-OOQ>
+    <xmx:Pb8Xa4K4aGWCiQ6unLNoNcbHx2hn51aWg6ikA3xLRFH86YeSqkumfg>
+    <xmx:Pb8XayJ5HIx35wO6EPElbN3NH_uarpBTY0QQ6fcDCP57XeVWbAAUpg>
+    <xmx:Pr8Xa_R75BVukfeKAbvGc-qlv4JGau7ssiAygyGLieTbbz7ey8qzJsuF>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id DF298F8009C; Tue,  8 Dec 2026 03:26:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,86 +83,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202084826.2131931-1-youngjun.park@lge.com> <20261202084826.2131931-2-youngjun.park@lge.com>
-In-Reply-To: <20261202084826.2131931-2-youngjun.park@lge.com>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 8 Dec 2026 16:25:48 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
-X-Gm-Features: Aa3M54r7ZQr92rVLZNhCk7QwGhEeGPEIE_P1U1W2K4n6wJzDCAasLpXcMdliUm8
-Message-ID: <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
-Subject: Re: [PATCH v12 1/3] mm: swap: introduce the swap tier as a swap priority
-To: Youngjun Park <youngjun.park@lge.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: Ai7BhWdQCPRB
+Date: Tue, 08 Dec 2026 09:26:15 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Graeme Harker" <graeme.harker@gmail.com>
+Cc: "David Laight" <david.laight.linux@gmail.com>,
+ "Finn Thain" <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org
+Message-Id: <b7efd7a0-640f-4e41-9558-4e4a83cc0755@app.fastmail.com>
+In-Reply-To: <20261207193340.1754503-1-graeme.harker@gmail.com>
+References: <20261207183029.02ba4658@pumpkin>
+ <20261207193340.1754503-1-graeme.harker@gmail.com>
+Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and ndelay()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 2, 2026 at 4:48=E2=80=AFPM Youngjun Park <youngjun.park@lge.com=
-> wrote:
->
-> Per-cgroup swap device selection needs a notion of swap tier. Devices of
-> one priority are used round-robin and different priorities are strictly
-> ordered, so a priority already works as a tier. Add swap_tier() and
-> SWAP_TIER_MAX (no limit) to say so in code, instead of adding a separate
-> tier structure.
->
-> No functional change.
->
-> Suggested-by: Chris Li <chrisl@kernel.org>
-> Signed-off-by: Youngjun Park <youngjun.park@lge.com>
-> ---
->  mm/swapfile.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index d59fa8220862..95928d9f85da 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1427,6 +1427,18 @@ static bool get_swap_device_info(struct swap_info_=
-struct *si)
->         return true;
->  }
->
-> +/*
-> + * A swap tier is a swap priority: devices of the same priority are used
-> + * round-robin and different priorities are strictly ordered.
-> + * SWAP_TIER_MAX means no tier limit.
-> + */
-> +#define SWAP_TIER_MAX  SHRT_MAX
-> +
-> +static inline short swap_tier(struct swap_info_struct *si)
-> +{
-> +       return si->prio;
-> +}
+Hi Graeme,
 
-Hi Youngjun,
+CC I2C
 
-I'm having a hard time understanding why a priority is a tier and
-a tier is a priority. Treating the two as interchangeable seems
-rather counterintuitive to me.
+On Mon, Dec 7, 2026, at 20:33, Graeme Harker wrote:
+> One thing to be aware of: the current ndelay() rounds loops_per_jiffy
+> down to a multiple of 2048, so on slow machines it returns early. On
 
-Would it be possible to drop the tier abstraction entirely from
-the code for now? We could simply have something like:
+Indeed, it should be rounded up.  But for a short ndelay(), just the
+addition of 2047 would already take longer than the wanted delay.
 
-static inline short memcg_max_swap_prio(struct mem_cgroup *memcg)
-{
-...
-}
+> my 68030 (loops_per_jiffy 17792) it counts 1 loop per microsecond
+> rather than 1.78, so a long ndelay() runs 44% fewer loops than it
+> should; on Finn's LC040 it counts 10 rather than 10.78. I don't know of 
+> anything that calls a long
+> ndelay() on such machines, so I'll leave that for a separate patch if
+> it ever matters.
 
-static inline short folio_max_swap_prio(struct folio *folio)
-{
-struct mem_cgroup *memcg =3D folio_memcg(folio);
+I made ndelay() out-of-line and undefined, and built multi_defconfig.
+That gave me:
 
-return memcg_max_swap_prio(memcg);
-}
+    arch/m68k/atari/config.c:       ndelay(delay);
 
-This would make the code more intuitive. We can always introduce
-a proper tier abstraction later when there is a concrete need for
-one.
+which is actually
 
-Thanks,
-Barry
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 300);
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
+    drivers/usb/host/isp116x.h:     isp116x_delay(isp116x, 150);
+
+IDE:
+
+    drivers/ata/libata-sff.c:       ndelay(400);
+
+I2C:
+
+    drivers/i2c/i2c-core-base.c:#define RECOVERY_NDELAY             5000
+    drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY);
+    drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY / 2);
+    drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_NDELAY);
+    drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_NDELAY / 2);
+    drivers/i2c/i2c-core-base.c:            ndelay(RECOVERY_NDELAY / 2);
+
+5000 is rather large here. As this is just used for recovery, I am
+wondering if using mdelay() and increasing to 6 ms would make sense.
+But most m68k machines do not have I2C.
+
+MDIO:
+
+    drivers/net/mdio/mdio-bitbang.c:/* Minimum MDC period is 400 ns, plus some margin for error.  MDIO_DELAY
+    drivers/net/mdio/mdio-bitbang.c- * is done twice per period.
+    drivers/net/mdio/mdio-bitbang.c- */
+    drivers/net/mdio/mdio-bitbang.c:#define MDIO_DELAY 250
+    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
+    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
+    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_DELAY);
+    drivers/net/mdio/mdio-bitbang.c:        ndelay(MDIO_READ_DELAY);
+
+If it runs 44% fewer loops, then the pulse (excluding overhead)  is
+only 347 ns, i.e. shorter than 400 ns.
+
+Test module:
+
+    lib/test_lockup.c:                      ndelay(nsecs);
+
+Thanks!
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
