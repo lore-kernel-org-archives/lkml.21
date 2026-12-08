@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717405;
-	b=0hOBHXfpyWC6I44v3QphPn08cc2aTOgF5P2wQiuw6lW1OdQY3hPhvNVoJkNlZb0PetBl
-	 EwYUbd8xzzV/e4w/NK6/GrbcdVFn/+LOPTVW5aPvLvd1156IuWY+/+pjWWcZOWL92x4mu
-	 J4SnGa5yTR/4sEkqXU3NVet2xMautQAgGb2+jrbrmIYIz4qNLY4EESuj4FRlx4kJ7ptOk
-	 vD6RvhxfQWdnEcO9EM5Rvbbqg6T2EqmujOXDTJ7V8T9xSRM3AFOVHwE+uDnlNvHdA0GKy
-	 WhvcaGgJa4IHtZcDO4sS+RNR/qcCJW0FusDlSH1h1NZhIx9m2bEWp5/I0a7ExYvOtgQ==
+	t=1796717412;
+	b=VARdBKlfL9PT73NMytJsHptLWoGRN6rwtzRqsFNQwkCQCarfj3vzVhNjCDjE7dXOOkml
+	 1h8UutltelIGVhCbySQLqFCDKGAf9LEaVemmwaIbm4/vU5/8zs/8dRwegP+LCsuqHilVv
+	 Aa9MbsnzGevDU3o7md/93ru0qHkeVVykxzwp/4I2UHmuE+vTMEoPRjZgDsBXFbVk+J4Vc
+	 A4jHjAkb3/MLtwckp7XNl66o6x9ZwT1F9jx1iePFrsTqfaW/zaxrFfnADRuxJ4iDklRnk
+	 amVCkvdnEmVhZaiNviqD6KY28tg9WjGh1FVBca9brI/UV8CYFcMN9OUuNTq8bG0oOkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717405;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=q+6xTFQENw/x5S3VAW7I7WE6hS7iErsSYC7CfQQ3jWE=;
-	b=mwha49M7/bDKiMn2wu4wdb35IjlJoh7H77u5KYVHtqvTm/z3NXT/5CsduBq56xxSM+vI
-	 2YpKTHsFFXGjzbKGuxSqq3KRuQDarvWS1W1TuI8w0psfn4aTLGpdDJi4I+MPbDyvvUJZc
-	 DXmyLGxDvGAAkfjuehFLZzGipd1TZONVk0q5jCYZo6Efz/p59F5K1CEHlAYIKKpfKJVyj
-	 3DZYLGXgwrh6sGEglVPkmQVPLMeMxZz6teFErxHeYmHCzpfwx1Cv197hYkkO+PMR6RwdI
-	 QuUL0Otvw7Y7eCqRHIIrdGtHFfavmKiZo1kKZf/fngHK8HonhkmuugmY4a9pU/kEmrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717412;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xqh49bGEXGtVhFu5+pv3yvAorn7rawEw/cG23X1/xZk=;
+	b=wE1gZ1IPRBrSfaSIsaj/HCT0VDu8PdiEf3w3d2lbtS8SccymTKKL/wiNeCGFJwMEMYzP
+	 cocYb0lrzoP4py7ghSywbTOAuoamxOcHzNWflPHbMy59/NPLqplJrPclGW3t8rGeVFXeh
+	 +ZmebZnuWvjW16fwlCQoIhvzb4N5GeJwmQk6Zm6YHDNfUSAi5Gh4LfFV6bI2DZTt3Us83
+	 Y0Yb+yu7YFiO9QBlg6UpHKOtNzhg72CWvsw43paZMYXLCKlKmybsRCFTKR/72Geno7FSf
+	 Pvx9EyF4UVXen2QuK2Hb1GuPf1ygZdRyqPuwDV8opvjlIZ31Wma2fQ+rzIuJtnu5/VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=danielvonmitschke.com;
-	spf=pass smtp.mailfrom=em901383.danielvonmitschke.com;
-	dkim=pass header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=iDP1QxM3;
-	arc=none smtp.remote-ip=158.120.85.99
-Received: from e3i355.smtp2go.com (e3i355.smtp2go.com [158.120.85.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhFENmNZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9957606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9957606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danielvonmitschke.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em901383.danielvonmitschke.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97F4606A31D;
+	Tue,  8 Dec 2026 08:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=iDP1QxM3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=danielvonmitschke.com; i=@danielvonmitschke.com; q=dns/txt;
- s=s901383; t=1796717403; h=from : subject : to : message-id : date :
- list-unsubscribe : list-unsubscribe-post;
- bh=q+6xTFQENw/x5S3VAW7I7WE6hS7iErsSYC7CfQQ3jWE=;
- b=iDP1QxM32DvGiqwzKzLXx0lWuynlOZ6IMkqa2tnvXovIvtHkqkXPXdXoioO03/AJg0bcr
- QTufTmJ8RYEcxBqeo7vz9EieI6IvL6PVvIY6aXSzwMpa/PLbPcnzA8ED6rViIUyMl7J1Q97
- GB0C6NL4ua7VRDyyOlvoT7HMvso9Ycfqotq1+cCK0Mn6NtFHeEEfAH0/cjvBPNLxkhnb4ao
- Ud5wWcx1X33BWgIl05sqgCa8Fy1jgk3tX1Tw20pIiEwOI37bsLT66Q4gm89TyifFkvhyoXJ
- qsYnOnjDWrlWBgYgDV8BYl4tvSXqeZ/POO8GqUSJw1CXNa2nVHyIsuNcGALw==
-Received: from [10.27.245.57] (helo=localhost.localdomain)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA512__CHACHA20_POLY1305:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <hello@danielvonmitschke.com>)
-	id 1xaqGr-FnQW0hPoXuz-OACU;
-	Tue, 08 Dec 2026 08:09:58 +0000
-From: Daniel von Mitschke <hello@danielvonmitschke.com>
-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Takashi Sakamoto <takaswie@kernel.org>
-Cc: linux1394-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] firewire: sbp2: use coherent DMA for the management ORB login response
-Date: Tue,  8 Dec 2026 09:09:49 +0100
-Message-ID: <20261208080949.10515-1-hello@danielvonmitschke.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <aad455ac-69aa-4077-a9cf-fc069cb73f71@app.fastmail.com>
-References: <aad455ac-69aa-4077-a9cf-fc069cb73f71@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhFENmNZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1D4C1F0092B;
+	Tue,  8 Dec 2026 08:10:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796717412;
+	bh=xqh49bGEXGtVhFu5+pv3yvAorn7rawEw/cG23X1/xZk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AhFENmNZHFaI1/Lz1Kxhtq3ZukkiBNDCMR/N9NjPVvVQGaH89aCAf3nrf2/RxdvX2
+	 /ajTEpJhKaW7QCtXVQzWABwVuxHCGskhQGoDoIVi6U01QKHOkp7rhv3aABaPq3gZ1e
+	 60q9tyTSMzMWmbrAv6v7+SUVofbb6hYGarRgf73f43xLhKo6mvBqtrhf23Tg7z4J04
+	 icjtuUplEbm7lu0x80W10eaBSCPfXF952PB2QiffjFxSlnKaEbiQ6kmro7y4QUgGyk
+	 94h414BV2J8pvl1+EA56SJALd36X0B8ScMFBuJWrN9a51eDmefh5r861F/4SLKE87J
+	 HW8odjOlvCfkw==
+Date: Tue, 8 Dec 2026 08:10:08 +0000
+From: Lee Jones <lee@kernel.org>
+To: Takashi Iwai <tiwai@suse.de>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cen Zhang <zzzccc427@gmail.com>, Uros Bizjak <uros@kss-loka.si>,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 6/9] ALSA: opl3: Synchronise patch table updates with
+ voice_lock
+Message-ID: <20261208081008.GN12361@kernel.org>
+References: <20261207125829.3434236-1-lee@kernel.org>
+ <20261207125829.3434236-7-lee@kernel.org>
+ <87cxrdqk1a.wl-tiwai@suse.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,60 +61,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 901383m:901383afVN8WO:901383scFVjQu1ou
-X-smtpcorp-track: Q8wau74pFtOp.L_6YvrXIMnAt.G244XQbtqv7
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87cxrdqk1a.wl-tiwai@suse.de>
 
-On Tue, Dec 8, 2026, at 13:56, Takashi Sakamoto wrote:
-> The GFP_NOIO flag is not strictly required in this function, since the
-> call is made from kernel threads without holding any spinlock.
->
-> sbp2_send_management_orb()
-> <-sbp2_login()
->   <-workqueue
-> <-sbp2_reconnect()
->   <-workqueue
-> <-sbp2_remove()
->   = fw_driver.remove()
->
-> Could I ask you to investigate and test whether the flag is appropriate
-> here?
+On Mon, 07 Dec 2026, Takashi Iwai wrote:
 
-Thanks for the review.
+> On Mon, 07 Dec 2026 13:57:36 +0100,
+> Lee Jones wrote:
+> > 
+> > snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
+> > entries in opl3->patch_table without locking, racing with each other
+> > and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
+> > use-after-free and double-free.
+> > 
+> > Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
+> > hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
+> > opl3->voice_lock in snd_opl3_load_patch(), and detach opl3->patch_table
+> > under opl3->voice_lock in snd_opl3_clear_patches() before freeing the
+> > entries outside the lock.
+> > 
+> > Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
+> > Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> >  sound/drivers/opl3/opl3_lib.c   |  3 +++
+> >  sound/drivers/opl3/opl3_seq.c   |  2 --
+> >  sound/drivers/opl3/opl3_synth.c | 36 ++++++++++++++++++++++++++-------
+> >  3 files changed, 32 insertions(+), 9 deletions(-)
+> > 
+> > diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
+> > index ea9b258b1e4b..977d3918307a 100644
+> > --- a/sound/drivers/opl3/opl3_lib.c
+> > +++ b/sound/drivers/opl3/opl3_lib.c
+> > @@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
+> >  	opl3->hardware = hardware;
+> >  	spin_lock_init(&opl3->reg_lock);
+> >  	spin_lock_init(&opl3->timer_lock);
+> > +#if IS_ENABLED(CONFIG_SND_SEQUENCER)
+> > +	spin_lock_init(&opl3->voice_lock);
+> > +#endif
+> >  
+> >  	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
+> >  	if (err < 0) {
+> > diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
+> > index 1004a7df1b8c..85fdd8736c64 100644
+> > --- a/sound/drivers/opl3/opl3_seq.c
+> > +++ b/sound/drivers/opl3/opl3_seq.c
+> > @@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
+> >  	if (opl3 == NULL)
+> >  		return -EINVAL;
+> >  
+> > -	spin_lock_init(&opl3->voice_lock);
+> > -
+> >  	/* Initialize the timer before an attached port can receive events. */
+> >  	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
+> >  	spin_lock_init(&opl3->sys_timer_lock);
+> > diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
+> > index 47a2486be46d..21e9aec66d05 100644
+> > --- a/sound/drivers/opl3/opl3_synth.c
+> > +++ b/sound/drivers/opl3/opl3_synth.c
+> > @@ -5,6 +5,7 @@
+> >   *  Routines for OPL2/OPL3/OPL4 control
+> >   */
+> >  
+> > +#include <linux/cleanup.h>
+> >  #include <linux/slab.h>
+> >  #include <linux/export.h>
+> >  #include <linux/nospec.h>
+> > @@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
+> >  			const unsigned char *ext,
+> >  			const unsigned char *data)
+> >  {
+> > -	struct fm_patch *patch;
+> > +	struct fm_patch *new_patch, *patch;
+> >  	int i;
+> >  
+> > -	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
+> > -	if (!patch)
+> > +	new_patch = kzalloc_obj(*new_patch);
+> > +	if (!new_patch)
+> >  		return -ENOMEM;
+> >  
+> > +	guard(spinlock_irqsave)(&opl3->voice_lock);
+> > +
+> > +	patch = snd_opl3_find_patch(opl3, prog, bank, 0);
+> > +	if (patch) {
+> > +		kfree(new_patch);
+> > +	} else {
+> > +		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
+> > +
+> > +		new_patch->prog = prog;
+> > +		new_patch->bank = bank;
+> > +		new_patch->next = opl3->patch_table[key];
+> > +		opl3->patch_table[key] = new_patch;
+> > +		patch = new_patch;
+> > +	}
+> 
+> Since this was the only caller of snd_opl3_find_patch() with
+> create_patch=1, it's cleaner to change snd_opl3_find_patch() to only
+> look up the entry, and drop the element creation, too.
 
-I kept GFP_NOIO to match the existing kzalloc() of the ORB in the same
-function. It was introduced by commit c13ccfcf66b2 ("firewire: sbp2:
-replace a GFP_ATOMIC allocation"), whose message says:
+Wilco.  Thank you.
 
-  Login and remove could allocate with GFP_KERNEL but reconnect needs
-  GFP_NOIO to ensure progress in low memory situations.
-
-As I understand it, the concern is not atomic context but reclaim
-recursion: during reconnect after a bus reset, I/O to the SBP-2 device
-is stalled, so an allocation that enters reclaim and issues writeback
-to that same device could deadlock. fw_workqueue is WQ_MEM_RECLAIM for
-the same reason.
-
-One caveat I found while checking: on arm64 with non-coherent DMA,
-dma_alloc_coherent() remaps the buffer through vmap(), and
-get_vm_area_caller() allocates with GFP_KERNEL internally, so GFP_NOIO
-is not fully honoured on that path. If you prefer, v2 could wrap the
-allocation in memalloc_noio_save()/memalloc_noio_restore() instead,
-which covers the nested allocation as well. Alternatively the response
-buffer could be allocated once per logical unit at probe time, which
-removes the allocation from the reconnect path entirely.
-
-I tested this on a Raspberry Pi 5 with an Imacon Flextight X1 (SBP-2
-scanner), once with GFP_NOIO and once with GFP_KERNEL: three bus resets
-(short/long/short) to exercise sbp2_reconnect(), then module unload and
-reload to exercise logout (sbp2_remove) and login. Both variants behave
-identically, and INQUIRY works after every step. The low-memory case
-itself is not something I can realistically reproduce.
-
-(Side note: this device never answers the reconnect ORB, with or without
-the patch; the driver then falls back to a fresh login, which works.)
-
-No rush, safe travels.
-
-Daniel
+-- 
+Lee Jones
