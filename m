@@ -1,109 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796750034;
-	b=yvK/7xHSve5lk7LfY0BgqziyrB5T0BM8oqCPdRjRUEtEh/Xq9qkIlf9SvYxi1coj3zFb
-	 6JfHcs8y7DSf2T+lTA6eMMCizdzb8h8OrEs3nrpKG+/mnkPyXtn9oeRQexrHa2FdZK62h
-	 YWayF0FNTEavbMN6qsq55j3Q1vMje5DGk7Y2iHMdXX3d8t92HJ1Btf2pLHKnckVbJ8Oa5
-	 7elXDCvWcFGETwwr5kgz29j8sUzndzjAQYTTJ6gBgwp2vQvAn3pXoq8lpmfk6MH1U+mQL
-	 891IAeALcF+2OBw6aVkZsSJYLJn/bARt8RbPtxdH0+e/3ejroKA6aJ7DAVwg8cPnD0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750034;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 X-MS-Reactions:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8lV4Gp33tZRE4nzDpzQaXdNlBYLHXHh+wAbhE4VpxCE=;
-	b=XMBGA1HJAAooYlYoHR0pvZNGSmRfi/d3ZfbLSXTL9j/iKDio81CdJog39GngjwzyiaMA
-	 Ci/lTlekbIEZJH5h+9rlRBDtmE6QezkkwXLTNvh0gCFy7XiJrtV6syAqrzKWj30nuKaqp
-	 oStnYjImSpvjiC/cpjp1UZHh8UtM/dW/D9YPHbvKO9VnztgiHNCqZ7+SYbVdsfiVEeTAC
-	 aUnrWIK1qjezNpMHueEZFzKR4wcpgMlfRDjBSEFbdhMr5J2APiCjY9INdM3EqqTilOCs/
-	 ZK4JQIS3SrxOX739Z5+ls7upmmLshHRKN/hA9Dv2vWtULzxAotDRg6E8DgqBboYjUMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W4T4b2A1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.40
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011040.outbound.protection.outlook.com [40.93.194.40])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796750041;
+	b=WPb0jcY7QxA2b6ANqW7bBM4LYgXgpHzrXIqRMbEPD1WXpb8MsWFMka+CTstZemKaPebE
+	 t6GIHwqNn/l4J2ioLWqWpZONXNev17tsKNq6UsxetTQKVOwF/LyzVtlfzW+klowGmPhka
+	 YpbgrHpD+maYT8dSrNlSQ90a8qI4urDtRnrtFah6nbVsLVE5E3I374O80NvpeAKrC8eY5
+	 8swbRCkKk+0FXuhaOASS07M++oeFhFanGbOvu2Nr5G4xgFp0Hhu2P5vspojDe28dMSqfR
+	 QHf4VddgGJQyx6KcPKUOjhS3UCb87R5FH8tBfiwufVoJ9K4ZQ8LDZ7ylFNW9AJzMSFw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750041;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=GdfkVKx0xzVzDJG+ETW6noLmqJzO1ty4ZH0aG3kcHkc=;
+	b=1VxyVFCK2St75a/Xhn9s1il3Qv77nrjKBeDpeRekFbsvsjyYxKab5zYxvg4c0F+jCsY6
+	 A7307DZJUC5z+JlmvB9Y0x348q5oGDHnCVHKJv3jNg4IO885RsjhCc7FlyFrGjc0kwAxh
+	 w/7omgFT3W7M+AF2Kho1hc0am8wynTMO+XbnVIOHo3h9ZTNXqopCHhXf1g0ExacGvb/O3
+	 59hxgS/YbBW4m6GPBOm+lMaFJR8N23ftp2KuEV5R9MWXvUvjQZ4s8K3HyzeE55ugLzQFx
+	 JjBvN2EpMa0io/eCKgt7jIgHy8kccyzHIItl2nTGPUoTo/E+ShYivHQUoKPVHIqAL6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=VudfLsjR;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Rort7471;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A680606A32D;
-	Tue,  8 Dec 2026 17:13:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A680606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7906606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:14:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7906606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W4T4b2A1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BTWzZ721U2KWp7tqdTExspEbp81vcSFsb1vH4RmA9ZX699tx7O0dR1w38u5Uz6F5xxLq+1DvZt9UlGP41ZYVwMN1JD7PeFtSF6CCD76uF1Xga3ff/T9MyiCSTXvqWNDmwQz+7R3KILeV2AQTaPq1cqAj4VzX9DocjbMsa0n9tWB8DZsE/Jz6+nVzOa7EEbQHp5ZbZH8AUIJ6bMV4lT+WO8xAZDdXmkeHNibMIt76uIqD7UAFnSB6Jx5Nav7mn7JuFut0n+zicOnwzM+3CoIDa6EQXac0t0zWGW4PyWQZaAD/36XpLNpDivSYjxBvxJn4h7+rXMzfvKpjtQLf5QdBCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8lV4Gp33tZRE4nzDpzQaXdNlBYLHXHh+wAbhE4VpxCE=;
- b=oB87YGkhJRsj1zQnXefEwF+OR9Y1bxox5zWJ8R4z8ClVWSckcBquEKyt8IIcAnwwRy2wIIoIEe31ZgZdxjDxLlQQrWAqD/3DiAUOyIJHs0SYAOTe2jqqrEmQvzNmCbfon+hbyzGeFdVdsqUCJb5rPeW1gKlD2Zs+6tPDzqzeCj4x+lLDTXwiIf62HtejC0AUd6/C3rqxwgM5Y918gVFqUzWeZez6x1ciSuXVlwrm8wPN7AJBhioyKzBCm+7c07XHBikftXnrndIxStKHU/CMWgZqIOL3HkronQBFKmNKK4SMvEux8IcrrsN/LkovkpK/WXxeW7tXdyq4L987jiS7wQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8lV4Gp33tZRE4nzDpzQaXdNlBYLHXHh+wAbhE4VpxCE=;
- b=W4T4b2A1cOd/G0L75+ORi4S6UG3Vc4Q3lBi7MBLGjn/pJ4dFIBhPzO0QLguZg2BnrWWUDtzVq522qLniE+sbdEIj/F/8lEDiDJWy85z2DhCpM2+ouwdxkWFbksSJ/zVDaWq1zagCoDdocYMqZiGMF0yA0xlO6TdbRZcFRtqvCZRqzl6KfWEMDA7XXXaGiL3cGxsPEsU4wNk+ByLPwCSgwo/SL/lLHkTx47TNKZ+zIhi3M344IYqn0A4pazuRX0rYWuncZNSv50TrZMz/WI47M0TIy1hjpzQoxbkZamFPAvm8ISwB3LAXgxmfgoEA8e/ZSltouMVn+ABKaNsmwDVy7Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 17:13:49 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:13:49 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: daejun7.park@samsung.com
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Matthew Wilcox <willy@infradead.org>, Kiryl Shutsemau <kas@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Suren Baghdasaryan <surenb@google.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
- objcg
-Date: Tue, 08 Dec 2026 12:13:47 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <BE5390E7-9596-4AE8-A757-192B847F9F41@nvidia.com>
-In-Reply-To: <f8c7c99d-6454-43b5-bc58-95863bf9168d@kernel.org>
-References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
- <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
- <f8c7c99d-6454-43b5-bc58-95863bf9168d@kernel.org>
-Content-Type: text/plain
-X-MS-Reactions: disallow
-X-ClientProxiedBy: MN2PR03CA0006.namprd03.prod.outlook.com
- (2603:10b6:208:23a::11) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=VudfLsjR;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Rort7471
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 4B0B81D0022C
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:14:00 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 12:14:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796750038; x=
+	1796836438; bh=GdfkVKx0xzVzDJG+ETW6noLmqJzO1ty4ZH0aG3kcHkc=; b=V
+	udfLsjR+FAMamWVDQ0dlD3Q3RoaZMl3mLYl/9dWDLUKZCudpPxVf1xLuvGj40IIQ
+	CTB6D5nqQPuunrr+pGVJhr+dnaKZ+8T+1OaVhc1YY20hkKs1aGztxm1KoMl9dYVR
+	hMkKgxamoR1Aspay9hm++cuWH2RwRv8sO8bPyb6fjMpB8GH8T6uURTrwq8o32zn7
+	B+kxOT8dsmLP5uGEpWhYT0V/YplY6EzHkQpAHUkgEztVnVRVswVKgF4aaUUIs+4m
+	RMNx1vhdcjoyZEdMEeLnGetEjNh1xfnosZQYBUVNkyHiW8BNoaHZMm0Wdiby4r6a
+	p4J6blDR95jYSLA1Hla6w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796750038; x=1796836438; bh=G
+	dfkVKx0xzVzDJG+ETW6noLmqJzO1ty4ZH0aG3kcHkc=; b=Rort7471B3QTaB+hs
+	Codb94/5ynd0KgU5cbwA/2tWT55+uUKEGez/xPkH4Uy2lr8Ev2Z/EyPezv8cJBmw
+	NXt1rZ4WG/qhhGnILurmo+L6sodQ9JmqxxT1ohdGXKBR/GCZF2phK/s/exlpZVfB
+	FbBUC9PfQOtZHesc0aJlbqaE+Ypm3bMw90gF3ZqCEiBk2VkrSurjUa4TXjMc3qjV
+	bOrm1ijXXiYM3qm9fxXFYQ6/TQOhC1nJvJOWwqoALZI0yvo+TmZGAZqONi8c0d7d
+	GpEkQfrB7v84xcSPYtg4oxpD24vCm356D8WDEt7ix3tpNrQPcKD8IEngRevVkcCX
+	eHqZg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796750038; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:tUO6Uu7ArnTaLlqKrucla34wXiAUPH3+06X2zfu0Unn0dxn
+	XNnlyjtkJwcxT7NZ58n2Zcroqn2Aas6Ik+13EdL7KeolEwr/cDZmT7P5jxMTl5hF
+	8UWXLn9m7ph7MLGD3ztbUrzvHzcj3Z3un7SVZALGgRNPjeO+AyqMl0fXnI2206Yr
+	4spar74t1P5iUxCrlJzf8M9i+mqrAg6kLlgx3f3EnsO+dOShghU+lVEwVBSC0F45
+	VjerLYuBvxNDjOJPT0CQ41r0K4uQmkLnlbEm0nafBGyKjX6iHKf6dGopTlWblCA9
+	MEsno7/uXoPvFBFnkIYgMGRj7jShYliMPPe7+LQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:VS1qPnTbYJSBC+RTBs8xIiOmu4TIpoL5hVLf7entqws=:4IawcwhXrm2fzeAon9Ymrvyf69DJDJqJITtY0CO+u+4=;
+X-ME-Sender: <xms:1joYa9MRy0Q-pbVfhRuGjF5_6_o5pY6Qa5ZeWRpZnxPsXwtSVKpDgA>
+    <xme:1joYazAqc1UMuJLiukLYQ1jmce17IN6BXBuGJhQyH7mF4dci6ZxuE76yj66R08FmT
+    VIw4SDvHgHOrKjzf-1rrz5wWe-5mcvTJN6JzefzefYKNCx_0YmJ0B5y>
+X-ME-Received: <xmr:1joYa27uTbrP7KwVePzO3JTJQtRzfgyLrYZise1vp_VZmBgADMGFiLH042VrV5cD>
+X-ME-Proxy-Cause: dmFkZTEW+Mm6+EF4LTnLF0/9hZRmgMA1/S0/qEqJBLHgXuRKfK9YuP9ArbfDuPY5LZLmg2
+    xIdtiUsi7vIebd6SWKG0H8YzvZtfKvAWDUoYDyFZki4e9RguGV55fCdQr6iM0YrW1AZ7Vt
+    Zd7hk0CxAI9cy7jKeViJoqGFn6FQFG24I7XEksFtEkuvQujMTU2mNWTna1t8U/UobWY9kT
+    XfsSpOyK7bkFvPEAV7QeujOTl52SSwPaVZZTGkmm+Q0SLaOcB0Kt+aLpyNcvT5SCpudygE
+    qGGiL9blEkhlVbVgY3hzgWy6H6D+5TECwqvuQMZHu8eiQQo8nuPw4nXk65th101lMh/roV
+    Ox6JvF20AKx8Kp553sY+WxxXhJvMgHh4bLYdS36QWZ/5b/KMT1aepBnRG+1JluW+9WYNE2
+    mse49MM4lnnRsY+lvwDHqduhybwdZ8YyUmpDs0yNh7TL1+EmuKqpUViWdYAWtPp357mD8F
+    QOGu9T1EBXHBCkktT7QZlFgdLrj5ROkvzqLd2P41hEoIPRymzncn3KCqarb7zuZesp1mNj
+    zojgml3nkbnx1IsSm70sl1UjYAeB8MJs0B677IxKKXqRfMyzucXf+rmcAcj0l7iu7Qx1yN
+    i+d7ZsdKqhx5Q+5NDb464hFFna9kV0g6Exp75+RwKA9viTPXUL3bGekcV0xw
+X-ME-Proxy: <xmx:1joYa17Qz2FQBcVyOJeldVOYev0wgR9TMzsSu_mai35QVWHx1v_WGg>
+    <xmx:1joYawSVGInKAU29RaRmdWnw2jYJzUBQfGtQ8N9qTVhZVi7nThXokw>
+    <xmx:1joYa18bew9fv8WLEHdmgNp0YKW5_s4Xj3nv3KRkvaa6gNIgPUt-NQ>
+    <xmx:1joYa5bDEFk0srg1P3x_ILGlUICzfKDoim27Wim8b1lSO6xQAg15ig>
+    <xmx:1joYa_HoRUXB1SqpZGAzQojx8a089mV7YlhTjnpKErzziTf-SM1YTCj1>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 12:13:57 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: dennylin0707@gmail.com
+Cc: linkinjeon@kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	hyc.lee@gmail.com,
+	lsahlber@redhat.com,
+	icb@fastmail.org,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5] ksmbd: refuse to open an append-only file for writing without O_APPEND
+Date: Tue,  8 Dec 2026 11:13:49 -0600
+Message-ID: <20261208171349.86769-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207224833.16631-1-dennylin0707@gmail.com>
+References: <20261207224833.16631-1-dennylin0707@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,95 +132,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SA1PR12MB5614:EE_
-X-MS-Office365-Filtering-Correlation-Id: aaefd129-a359-4899-74ea-08df554ea031
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|11063799006|6133799003|18002099003|22082099003|261022105027099003|10067099003|56012099006|261028144727099003|261026140227099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	aCOASD5T57SxkpyqFvzJvP/UneEyH2ktDDlc+NTH1o6YWVA7NZ++ohNBBfdLJ1SE6fflKS/TLhAYKTjKxn24s1kpXLEpwZNQeL9mS02BPG/gwxFfnA3YQUkSAgsHigaAf53Nlc9CNVv1qx/uWkRB5t1MfHzi4E+BaJaU8dPB+ee2gP6lpBGWCYoN8h5WneE76xzS0VlIvwH+UuAJF2L3rWoCqkTlzrZ0n4yas+vEY0KToj+5MiW69yiRJSv+k7nXup8gsko/6oHYGtC7YzxOyNrpQOV7q0dTWD9nGtWcfjv2kW/xjIPMZ8SXdzGQnG6h3WtKYBeU5tEAlXe/9g7hsTa1NS/js79Eu3irzlZcEYjLPRRrIjJ4iHGRY9BzsHyWOBvjaAPYw67RcsD6w7oZvmYsgKMYnT6kW5ptSa9t1kBbxHGtktJeCHxF7Gnxo8G7Dg80NRUEBRN+K4njpG3IHe6p7OZx89zTVX0rpSyp7RVww4VOVKicDxYB1eWvzl11/yVhu/3BrfrnJmU/JM5zm1VLHJBVe4Py330POWUeyhAYEpeVFP8qlCIUOXVDjtJoWbJh/f8ihHWYqy7pVn1vwXwTx545yQy9tEO9VqjdZpLsILv7mh5KgrxKDT8Ub1CF/4YFVabkrGEZHGrvWZd3DEpjd6bgQygYcds0pcJez5g=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261022105027099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?5eAiWUJnNf6gWHRMUP4udAEH8OnV1D5Whv8TT6TRGYSviqqXpHxDYxfJgrCh?=
- =?us-ascii?Q?W35P+MZtrNZfOSlDlFTkwsTf+jkDlix8eW3IWUQvBmZbh0hnWQE1bP7VEqiA?=
- =?us-ascii?Q?rcS38HRqxGKV78CY+nowZBZPk2hgXbj8RWXLXZg27K4yRLNlz8nXlfyGFa4f?=
- =?us-ascii?Q?Q9Uy+tcQf/xqn8waVC8tIbvL66idmsdDaup+g3KHU8q6e0sIHNAo7epEz/7n?=
- =?us-ascii?Q?nBAJ4gmxh49v0o4fYgi7c3LuXlBVwSopVbeRuDza03Jzroy9ou/DnZ0dXIQ/?=
- =?us-ascii?Q?w0vZjuo/+IJ4tH6UgIpUL9fdf0/4szAEwC/dWC6pfwFjHHZc/4OCnuu/ifB+?=
- =?us-ascii?Q?N0UsIh07nzcRxv6LlM7psn+NkP2H/6RBESHz+GeXyiE5MBh3ypLsO2SRTbtJ?=
- =?us-ascii?Q?FGpmU7Et/FTFFz+c6tyA3XetcYKUYmHFiVp7C0WAxA588JKOJlYDeAt3bzVJ?=
- =?us-ascii?Q?kkfwdEd3eTwlMTPDqAmsUCqglBsSY5teLlwWY73R+Wx2pPhBCE3Xl3EMnANE?=
- =?us-ascii?Q?fNJLL0YzcZAXr2E3JSjG9qo4ZJvh5azeU0ZbQQp15rRzLkZFDeFydfTEl7ZA?=
- =?us-ascii?Q?YNvRAEXNXJN/moNasj//mkcXTchj5skpOGOMlfldSeGF9Onz7VqzKOa8advx?=
- =?us-ascii?Q?y3W2uK+t3veazfbbfwLPtIPdYlY74fyEirv5vSrb0UNLMSto+EK61z/jReQi?=
- =?us-ascii?Q?ffqdLjSV/U7m/SIIIn0RD9KWTM2M8ZJQjYzO5Jglpxgko3p5StIcTjP9GljO?=
- =?us-ascii?Q?LO1vn3SOumtY/Iwyw2eRyyNIJbvtPkNqENZ+K/6l2b+7w9fGynkPX/q+VMZw?=
- =?us-ascii?Q?ANKlyZh/Eauu/hwEBrwp3/XNUndc3J0qCpdzqXo1M6Zg4PDA6eIwOWSPgmGM?=
- =?us-ascii?Q?6vQwa4Nd7bKfMvOYkiPLAje+NJfy2v/GhYHsxwsDnX+jUCULMmreplj0pcdg?=
- =?us-ascii?Q?SBab4e8OvfNcI4e8A+4JUX4M1Gk+i7KAshGtmE62LxrOdoquXe3/aJaazKKn?=
- =?us-ascii?Q?DLOE+9GKvxrUDXxLWlIFkkjODP73J8biMIbGli15MxS/12q/1szC38MdlUQ2?=
- =?us-ascii?Q?SaPlIJW1m0Gky++Am0MyOgEG5Jcq0sq7cmasHPj6MchtPRzKHice+j1NDfMA?=
- =?us-ascii?Q?2ELBJOin5gocYMMx5+niAb7v7+on4Bt76Lr5G8H2xFfgmBUlBfCGixVafE7w?=
- =?us-ascii?Q?6dTxc+n1yMpaxI3vGpk0Fhv1xLva8jw+WSSsRUlzCrmMMIJbkyG9WVK74p2r?=
- =?us-ascii?Q?4A9k4LkqPrClXXr7pXFu1FFoEiSjV22b9VYOs2vOAT4m9y+9jIIs39bD6VpX?=
- =?us-ascii?Q?sT1LIqjjHgGsiW2UcNxNxE7H7eE8JD5fAINWZiCvo2o9a1lvEl+QrYxv3nO+?=
- =?us-ascii?Q?Tgv1cDSUQ9oyicmFgHvV3LTcxRB7hbqTpFAhH0biw8ufL9nAY8d/DGcjrpFi?=
- =?us-ascii?Q?uz6PDUG0uyVho1N7Vlw6V7SgRVsmZc4bgZzjxhdjy+4FnUegzjnwIsu4NcQ/?=
- =?us-ascii?Q?MylJ10dVqqcKGHxDMiHwdFKpm93mmdcmXYcI0QDo9eQr9cf1HXUAvABgk73i?=
- =?us-ascii?Q?TnbML7UPoxMU2pXA2PRKG/K374EhZmIUw4b/VIcETycgCibOAR8cNGdPo3mQ?=
- =?us-ascii?Q?VreO2zUzdnRmWFpLrEZUj9oXjXRpIbb5TYoWMksHd+PuoqY5jcKJKoYcXt9h?=
- =?us-ascii?Q?L61BXf7opKvzLsGaoTPfHx/EU/0zeu5YFM9YJkbyswRGmu1uDW87lh1nKLL/?=
- =?us-ascii?Q?2KsgeaW5XA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: aaefd129-a359-4899-74ea-08df554ea031
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:13:49.4679
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FMo8NClilU723h4We/UIJcu8rHK02F5GZBiVqWBh5LOUl0KtfU77+Sr+0Me88174
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB5614
+Content-Transfer-Encoding: 8bit
 
-On 8 Dec 2026, at 11:50, David Hildenbrand (Arm) wrote:
+> +		if (dropped && daccess & FILE_EXECUTE_LE &&
+> +		    !(daccess & FILE_READ_DESIRED_ACCESS_LE)) {
+> +			if (asked & FILE_EXECUTE_LE) {
+> +				rc = -EACCES;
+> +				goto err_out;
+> +			}
+> +			daccess &= ~FILE_EXECUTE_LE;
+> +		}
 
-> On 12/8/26 04:53, Zi Yan wrote:
->> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
->>> From: Daejun Park <daejun7.park@samsung.com>
->>>
->>> page_cgroup_ino() can see a free page as a folio and then load its
->>> memcg_data after prep_compound_page() made it a first tail page. There
->>> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
->>> objcg pointer. Reading /proc/kpagecgroup as root then oopses.
->>> print_page_owner_memcg() can oops the same way.
->>>
->>> A PageTail() recheck after the load misses a folio that is freed
->>> again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
->>> instead, so the reader gets no memcg. Make _nr_pages an unsigned long
->>> to keep the bit in bit 0 of memcg_data on 64-bit big endian.
->>> page_owner tests the same bit to print "Slab cache page", so also
->>> check PageSlab() there.
->>
->> Alternatively, can we limit the changes at reader side?
->
-> Yes please. I replied to v2 (that had its name changed and still does something
-> similar).
->
-> https://lore.kernel.org/r/adc09181-d09c-4235-ad35-0d65780f4a7e@kernel.org
->
-> We don't want debug features to affect core-mm operations like that.
+Sorry, my reply to v4 did not give enough detail. Here is the full
+picture.
 
-Hi Daejun,
+Take an append-only file with a stored DACL that gives the user
+FILE_WRITE_DATA, FILE_APPEND_DATA, FILE_EXECUTE, and
+FILE_READ_ATTRIBUTES. The DACL grants FILE_EXECUTE, so I expect an open
+for MAXIMUM_ALLOWED | FILE_EXECUTE to be granted FILE_EXECUTE.
 
-Do you want to clean up my proposed patch and send a V3? I can send it
-myself if you prefer that.
+v4 granted that open without FILE_EXECUTE, and v5 refuses it. In both
+versions, the client does not get a right that the DACL grants, so I do
+not think v5 fixes this completely. With v5, an open for FILE_EXECUTE
+is granted on that file, but an open for MAXIMUM_ALLOWED | FILE_EXECUTE
+is refused.
 
-Thanks.
+As an alternative, the patch could leave out the block quoted above,
+so that only the write rights are dropped:
 
-Best Regards,
-Yan, Zi
+	daccess &= ~dropped;
+	if (!daccess) {
+		rc = -EACCES;
+		goto err_out;
+	}
+
+Leaving the block out makes no difference for a file without a stored
+DACL. Since commit 3672042c5351, the maximal access from the permission
+bits has FILE_EXECUTE only together with FILE_READ_DATA, so the block
+never acts there.
+
+For the file above, an open for MAXIMUM_ALLOWED, with or without
+FILE_EXECUTE, is then granted FILE_EXECUTE and FILE_READ_ATTRIBUTES. It
+can read the data, and it cannot write. An open for FILE_EXECUTE |
+FILE_READ_ATTRIBUTES gets the same result today, with and without the
+patch.
+
+Thanks,
+Ian
