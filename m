@@ -1,53 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691421;
-	b=afw2MhZH9yoZ2UbbzUuaohO0MRtjqbH8KMIhmvQCLt/FX4EE2FP+tK3sScb0sb2Dp4iQ
-	 qOy7B1g2/aQJnQPLp0dpsO0TIz+j/XeXipz3GCVV86sSvjndyqzwieb/YHwReE13TH8li
-	 PFRRnY/Ryg3yfVGUYBZ4Ol4Gto+o2KR7Rbhjg4xs74symYYBs6ykg/rnLHoc9EBRk8BMh
-	 UTRP4ZwwEB45PnHi1VSHbJ1v3cSX5n03UjDwwA/2Iqjr9PWpeffBmWJ9Ns8lMD5XjZ5dA
-	 L7It8vX0YLMrkr5zTKc3n5wb4IirLNoGwkoSW/MRpuOY4EkZaS5inJEkmljK7X/Dm1Q==
+	t=1796691434;
+	b=fidjnH1WPe6S3K28Ryjk8hpnH4PTj8ZQ0yfq8TTr+47JH6qejk8C5W4vtM+IcDfeNhM9
+	 g9lh5euH5z86L+dnpu1UCcl65nZw9JeJIoQ5xUjg9Gyot1HsUl6fDlQZ32ie+NtnnrSbd
+	 1xMIWHDiS4fexpWmp4swgy2wzI2fawKOQuKHW5m1kqSkM97hRqZHndEF83Yd6EomTrrq4
+	 GdFoLy44W1DqacUvjUWaNbqfrBqdmrI+GcLgLBAbeXk1zNRTCcPv/YZCK7lExABQCrCxP
+	 dh+5T35F7ZbD23wximXKJp+JtuIpq3TAgKzAMHQJff0ZWmUyZDd5x8MoPVDZLv7yFUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691421;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Y7SJU9wZeW0fCLN6ZOh7Ia6HOb+TakdVNT2xKc3By54=;
-	b=ZPMkiB9HfSpdPT82mmU5ty1X2Nt+YCvTtvTwIU+vwutDqxwt0IhQFCcMClzbs0YQ2YuB
-	 Mh2v7+KyqOs8L61Baoeq5q7SGAlTRon/rvK9fXWpWPE8svU7Stc4XHSUeZLDOwPdDY/N2
-	 qMtgktflvhB+ZLev209ovq6gowtAkQYDF5WrtObI1D8p2v90W/MoHzIDk59HmGsCfguJP
-	 6QBfRcc3LJZZEFyjGd/KYLX3egx3ge5bPBzWIoU26yotudbolVtKfpo/mBLTxNkiYn3Se
-	 2D3yjwhg4srNWhVi51+PvX42xAOa5+5+0RwGCOvbe6V0iQEHSBtZL5zP9Gw14fmRb8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691434;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=kalRxizKcBRGL32JQHkrsIbTg+HLNVTvkhQnuDxtoAc=;
+	b=jEJWKw04YeMqWG9aIGbAtxmNgpgAtvUK5g//9TmwPrUWZ78XOSq+oFi8BjCT7YQTe7j9
+	 9DtKaoYIfttzz92Ws+/q4SCdNsf+PujH8As5NhJX+6EoLmd3t0oW8ht1uuso+j315vs1U
+	 TC6RJ52ZomO8v5O7QBzkJ4KWytRyEd0XAnt3/ckSynJ1ktx7rzmd4FEDHOHMci52dQ68Y
+	 zoxQIx+l5+GpZIM1m9yGWLHc3nRdUkVPGOgBLpPjBccY/jN1FR+0c2X/EhLPxrxJ0PHIU
+	 Buj1P0hDHLj8VxDaiaZH4TTz0ACoSr7o03EMtn0G9Sa8JRxlkEmrGW5PmHkuoOJSJxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gE5EfIlp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lipYVlJG;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA327606A31D;
-	Tue,  8 Dec 2026 00:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1352606A31D;
+	Tue,  8 Dec 2026 00:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1352606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gE5EfIlp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D27D1F00936;
-	Tue,  8 Dec 2026 00:57:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796691421;
-	bh=Y7SJU9wZeW0fCLN6ZOh7Ia6HOb+TakdVNT2xKc3By54=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gE5EfIlpEqYLXQXHAqj7uTcpS/MocGEgQqOuIbZL4M/9hl/4gIg8/TaaZqK0N2fRk
-	 bKLxqDNo4g0LLOq1g7LU7wyq8tOLg12B2h//V9mSIdRToYTHRWkAHvLcJ2uYL7fLw/
-	 Cag9Xc5zrXzSQcMkAFIywjOrNXJ2YHZIZRMuA8FvvYXCfFArrPZ8u2OPRDQmIJjmnH
-	 9WGAjzqj8m7KXySM+CZUGJ/1/96JxMFnXDaCNwqHjLK2PyzjpF4GjVBw5K4FiEEcMR
-	 +q/yq1U12ZZXthIJc8r5T9Cd2gJ/KARcgL9pZt6EmFcJgrUQiotGyMAtokMZfYKOh6
-	 Z2h9OZ714phXw==
-Date: Mon, 07 Dec 2026 14:57:00 -1000
-Message-ID: <84775a9809aa951d7a3f17063b3695a2@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Changwoo Min <changwoo@igalia.com>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/6] sched_ext: Add scx_bpf_sched_id() and scx_task_sched_id()
-In-Reply-To: <20261206053728.2026272-2-changwoo@igalia.com>
-References: <20261206053728.2026272-1-changwoo@igalia.com> <20261206053728.2026272-2-changwoo@igalia.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lipYVlJG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796691434; x=1828227434;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=kalRxizKcBRGL32JQHkrsIbTg+HLNVTvkhQnuDxtoAc=;
+  b=lipYVlJGwoe2x3iqnj54ewxnk3ElApBHYs2/PTuWQkqygytmL8B2oCtb
+   btBipp0HqrZ6zlmLIs5cePChy39OUqs8NmObbA4vTs6/bAcuF7IisEnhL
+   Qw8S6n5dbTP6mNghxuJbp7JzkbsPSTN0yGBGxnPBr7h0JwWwQ69cp1cUc
+   ODfNfnn4ji5Sv/uv45xqa0nLa7icOSfDQXJaIbo635kIAm2XBkmPI9kdQ
+   N/2eqruB0yLOhE8Yj9lGYF3PULCCe0DWxFZPGkuK/ZIMW5h/u7HLbpB//
+   gCcWILXviPICa6yrgqa+a7pwEjZYDf3K8S/BM/E5UJENnZr9pH2XeHFUn
+   w==;
+X-CSE-ConnectionGUID: gGWNyvSHRUSmfQtPIGDC5g==
+X-CSE-MsgGUID: qxTYoD4aShO9D+P0aVrO/w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5532506"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5532506"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:57:14 -0800
+X-CSE-ConnectionGUID: ZyK7hy5FQ36qsOhhRym/ZA==
+X-CSE-MsgGUID: 2i5ppdq2RGuj1Sqy0eGJCA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14874243"
+Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.157.15]) ([10.246.157.15])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:57:13 -0800
+Message-ID: <eb6167ad-796f-4867-8ce9-c5a7494e4eaa@linux.intel.com>
+Date: Mon, 7 Dec 2026 16:57:12 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,39 +72,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/3] platform/x86/intel/pmc: Disable ACPI PM timer
+ during suspend on PTL
+To: Tzung-Bi Shih <tzungbi@kernel.org>,
+ Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "Wysocki, Rafael J" <rafael.j.wysocki@intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ tfiga@chromium.org
+References: <20261119030117.3943303-1-tzungbi@kernel.org>
+Content-Language: en-US
+From: Xi Pardee <xi.pardee@linux.intel.com>
+In-Reply-To: <20261119030117.3943303-1-tzungbi@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hello, Changwoo.
 
-On Sun, Dec 06, 2026 at 02:37:23PM +0900, Changwoo Min wrote:
-> +	/* A sched owns @p only after ops.init_task() */
-> +	state = READ_ONCE(scx->flags) &
-> +		bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_STATE_MASK);
-> +	if (state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_NONE) ||
-> +	    state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_INIT_BEGIN) ||
-> +	    state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_DEAD))
-> +		return 0;
-> +
-> +	/*
-> +	 * Without CONFIG_EXT_SUB_SCHED, which @cgrp comes with, the kernel
-> +	 * doesn't set p->scx.sched, and the root is the only scheduler.
-> +	 */
-> +	if (!bpf_core_field_exists(struct scx_sched___task_id, cgrp))
-> +		return scx_bpf_sched_id();
+Hi Tzung-Bi,
 
-Does this need to test the task state? AFAICS, with sub-scheds,
-p->scx.sched is already NULL whenever @p is not on a scheduler. The
-exception is a task punted by scx_fail_parent(), but both the sub-sched and
-its parent are going away at that point and it doesn't matter what gets
-reported for it. Reading the state and the pointer separately is also what
-opens up the races that sashiko pointed out.
+Since the series adds a hook to the ACPI PM timer clocksource 
+suspend/resume path and touches include/linux/acpi_pmtmr.h, please Cc 
+Rafael (added here), who may have other suggestions, and the clocksource 
+maintainers on the next version. scripts/get_maintainer.pl on each patch 
+will give you the full list.
 
-How about maintaining p->scx.sched regardless of CONFIG_EXT_SUB_SCHED so
-that this can always be a single load of p->scx.sched? Then, the
-scx_set_task_state() change wouldn't be necessary either.
+I have also sent separate comments on patches 2 and 3.
 
-Thanks.
+Thanks,
+Xi
 
---
-tejun
+On 11/18/2026 7:01 PM, Tzung-Bi Shih wrote:
+> When the ACPI PM timer is enabled by firmware on Panther Lake to drive
+> the wdat_wdt hardware watchdog, leaving it running during s2idle blocks
+> S0i2.2 entry (keeping the SoC in S0i2.1).
+>
+> This series adds lockless support in intel_pmc_core to disable the ACPI
+> PM timer during suspend and restore it on resume if it was previously
+> enabled:
+>
+> - Patch 1 adds static inline stubs for the acpi_pm suspend/resume
+>    callback helpers when CONFIG_X86_PM_TIMER is disabled.
+>
+> - Patch 2 adds generic opt-in support in intel_pmc_core via
+>    struct pmc_reg_map.
+>
+> - Patch 3 opts Panther Lake in.
+>
+> Note on testing: Runtime s2idle testing was performed with
+> CONFIG_X86_PM_TIMER=n (TSC clocksource).  The CONFIG_X86_PM_TIMER=y path
+> has only been compile-tested.
+>
+> Regarding Wildcat Lake (WCL): I'm not sure whether WCL needs the same
+> fix and don't have WCL hardware to verify it, so this series keeps the
+> opt-in scoped to Panther Lake.  With Patch 2 in place, WCL can easily
+> opt in via wcl_pcdn_reg_map if needed.
+>
+> ---
+> v4:
+> - Split into a 3-patch series.
+> - Hook acpi_pmtmr_register_suspend_resume_callback() when
+>    CONFIG_X86_PM_TIMER=y to preserve ordering vs. the acpi_pm clocksource.
+> - Include S0i2.1/S0i2.2 residency evidence in Patch 3.
+>
+> v3: https://lore.kernel.org/all/20261112032040.930597-1-tzungbi@kernel.org
+> - Rebase to next-20261111.
+>
+> v2: https://lore.kernel.org/all/20261016075416.3139759-1-tzungbi@kernel.org
+> - Include <linux/bits.h> for BIT().
+> - Rename ptl_set_acpi_pm_timer_on_suspend() -> ptl_set_acpi_pm_timer().
+> - Update register values on separate lines.
+>
+> v1: https://lore.kernel.org/all/20261015035712.3604634-1-tzungbi@kernel.org
+>
+> Tzung-Bi Shih (3):
+>    clocksource: acpi_pm: Add stubs for suspend/resume callback helpers
+>    platform/x86/intel/pmc: Support disabling ACPI PM timer during suspend
+>    platform/x86/intel/pmc: Disable ACPI PM timer during suspend on
+>      Panther Lake
+>
+>   drivers/platform/x86/intel/pmc/core.c | 49 +++++++++++++++++++++++++++
+>   drivers/platform/x86/intel/pmc/core.h | 11 ++++++
+>   drivers/platform/x86/intel/pmc/ptl.c  |  2 ++
+>   include/linux/acpi_pmtmr.h            |  5 +++
+>   4 files changed, 67 insertions(+)
+>
