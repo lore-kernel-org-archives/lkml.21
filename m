@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694142;
-	b=k1lbol6cQp2FThfLZPbCF4wDvr10iJoi+gt5yIpcdK8x3m5suCjWUpo3riMIm1lNu5Yh
-	 qe9E8Vj/ob0yXoWym5Pz7ejyXc8SBOFiv7J0QXf36srzHb+DG55BSvXerfqfwOQluj1An
-	 BlIdI/a0/AjdscbOHHqBmFbt0Ju2meILgLMMfCLSISZq1s/+ZYlaQG2ylmwUf7w+szKdi
-	 jT4QkonFk7NWVw8evrl8u6bgVY2pulmhWae+6fS4SSJ/gvLK+Dhx3pfjLt4fABOvbxYPZ
-	 4UCQWxuRYAW+CjUORfLuh2Vtf9OYUbTdgA1ZzNGot6SPx2FgcS3j37B+rmLCNZqeWBw==
+	t=1796694175;
+	b=LdXzwnd/ALATNh2nVBu5W/4aujf1Ik6h+qSS4+HDpNk3usKnrEfSSgwFVtjO/bS/p2bE
+	 B4JnallDc2d2nL996Q8eCgb/onxJwBcztFmV3P8XADPvbxRjQSjZHz3JuQubHD5gxstPL
+	 nwMEP/OIfS9xOfxkCw1PB2irsVAdnSD0xuWOCHEICDzMcI2Ky2WGH9G+fK6CLEqqO3GS9
+	 67yE1/QnM1KNLQgysImVzk9cyeJWFZzIhHHi1YfZbNjWiR6GgewNi0ZpowTWysrmHMtHl
+	 uPX3DbhgxbzxMnylEnekOXViqvzWs4h10I37Tjv4FxsMVemdhHKltvUFI5FPH0amz0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694142;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3UuafAs41LysPhd0cwFyNVNRyL7UC4bfe2as5ppJBK8=;
-	b=nDgXRSasKx2IE6kngofCsWzK80DEGt3TbPRRdDDZWsdiJMFLTMFygIFIX9MPJ5u+hhu1
-	 Wa4AQar/2AXRwCOcFSOAd2rCpD4RfT7HrmjBWWpeGBgg1yTUwWuGtXCotLk3GXbTT98B5
-	 lImRJW2xfoA1Qk5SUV8eUo63VNvGxSGO9K+a1OWNCdxAUmNK7PttyybtDTxeM0x+B0We8
-	 5DQwEBGPD7m8tNOFC6Hl/H6XvFalhJyH+buI9AHaSB4x/O4P8W1PkDq1OeBburHyH/Ttm
-	 sIAJf1XsKAkh+iWiJlOuIbm3jmAdegTIGiCWC7oYn2zrSztPMExt+FV54U/8pxvvC8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694175;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=OPBfzQLepGHKCuEczMhKxanczysVmDH62gJrmcqvzN4=;
+	b=Y1ECIhhNjQtSzYh3rIgvBUY2iBUF92zVFszu7SMSuzTdIaUozp74q6AB67997IxBjlyZ
+	 wnqy01P4v8atX+BiOMKfpNpXVgneCmj7xl8fVKyt4nksON5ctgtoziUtNPAEie4VPKSLM
+	 irAs5SdhagpXdXNU9O3hAcpdbawnS4gvHjH//uhoXV02vcwqjd74FjoyYbA6YF6dhxFfz
+	 myWUnaAy6naaM+2lhVTznF2sb0CfIVOv8nPymC3svwtbHHdDKv9vogqjUskNbZwQTohGb
+	 J1C6kWbaH6u2eKrRjxi9X9FqujxkodbZV4rgr4i8+z25lA25QYjX9pP8hy4Kfz3MUzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWvssfqF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ERicp6K0;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74624606A31D;
-	Tue,  8 Dec 2026 01:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3634606A31D;
+	Tue,  8 Dec 2026 01:42:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3634606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWvssfqF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D469C1F0092B;
-	Tue,  8 Dec 2026 01:42:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796694142;
-	bh=3UuafAs41LysPhd0cwFyNVNRyL7UC4bfe2as5ppJBK8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YWvssfqFoy/wwdsVaMoyOk9j8kXCPpyw3NvZ9kd+kvOw1VjMCf0t0hd1JGuSrCOt2
-	 B2mQeAFw+5fQf4MxdJ7XXYpjWFH49bc5Vh+eNY9acFrQHpeExOYb9fzUNPCX0+BbJJ
-	 HiTlt8Z3AnNiHSVjeSkHkYVS5TCx5X1O3V+0SXvKlcqaJJTi+hbj6w8sy+nalfa6+6
-	 DYaVDabCJhPqkDXMx9W31wJXKhgxQjSVsBGUlPh5bpF1cW4Uv/OZVy1E7w9QBqBUAG
-	 mJWJ8GGiDPVsmIU/F7aTl/jLzsmafuE19Usd91jg9ZCQV8u8OnBLQ9HXUIpl2tY/Mz
-	 DiVnTCnEm+j/Q==
-Date: Mon, 07 Dec 2026 15:42:21 -1000
-Message-ID: <5f07fab20114f1acef8f9c8cfde817d3@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Josef Bacik <josef@toxicpanda.com>, linux-block@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>
-Subject: Re: [PATCH 0/3] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
-In-Reply-To: <cover.1796614246.git.changfengnan@bytedance.com>
-References: <cover.1796614246.git.changfengnan@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ERicp6K0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=OP
+	BfzQLepGHKCuEczMhKxanczysVmDH62gJrmcqvzN4=; b=ERicp6K0EJjN1NIxEh
+	Inzq5/glxZ8yAtfJ2MAP4IkURJruAY04shH1KI4MGWOjOZJ7j+aivUr1hD3LUnnC
+	yFoQ8QECepoebIgnJ6Z9LB3POWjUOjgZO2VbpZ/VHTGOyMdruiMm7ZFSgulxMer0
+	/YAAGuJObZwtfkwtmJkpgZX8s=
+Received: from niu-virtual-machine.. (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDnj0+FYBdr80uKMw--.10310S2;
+	Tue, 08 Dec 2026 09:42:35 +0800 (CST)
+From: niu xiaolong <n482525715@163.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	niu xiaolong <n482525715@163.com>
+Subject: [PATCH v2 0/3] rtc: rx8010: alarm fixes
+Date: Tue,  8 Dec 2026 09:42:24 +0800
+Message-Id: <20261208014227.3891-1-n482525715@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,49 +61,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnj0+FYBdr80uKMw--.10310S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJw48tryDtFW3Aw45urWUtwb_yoW5ArW3pF
+	W3WFn0yr4ktwsIqa4kur47uryYywsrAay5CF1fA34rAF1xtrykAry3tFykKFsxC3ykWFyY
+	9F17W3WSkry5ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JjfUUUUUUUU=
+X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC4AzbPmsXYIzbjwAA3N
 
-Hello, Fengnan.
+While bringing up RTC alarm on an RK3568 board with an RX8010SJ, I
+found the following problems in the alarm path of the driver:
 
-On Mon, Dec 07, 2026 at 06:16:43AM +0000, Fengnan Chang wrote:
-> As reported
-> earlier (see Link below), that costs IOPS on single-core io_uring 4K
-> random reads: in the tests below, v7.4-rc4 with that commit reverted and
-> BLK_CGROUP=n gets 2.3-13.6% more IOPS than v7.4-rc4.  This series
-> reduces that cost.
+1. Since the regmap conversion, WADA is cleared instead of set, so the
+   day of the month written to ALWDAY is treated as a weekday mask.
+2. The alarm has minute resolution, but the core is not told about it.
+   Once the stray 1 Hz update interrupt is removed, alarms with a
+   non-zero tm_sec would be lost.
+3. Enabling the alarm also enables the update interrupt (UIE), so an
+   armed alarm causes an interrupt every second.
 
-A bigger point. While the root blkcg is the only one, can't most of this be
-turned off with a static key? Skip the association and leave bio->bi_blkg
-NULL until the first non-root blkcg is created, and treat NULL as the root
-blkg where it's used. It's fine to have some inaccuracies when the first
-blkcg comes online. That should remove most of the overhead when blkcg isn't
-in use.
+Changes in v2:
+- Reorder patches 2 and 3 so RTC_FEATURE_ALARM_RES_MINUTE is set before
+  dropping RX8010_CTRL_UIE from the alarm path, preserving bisectability
+  for sub-minute alarms (previously masked while awake by the 1 Hz
+  update interrupt).
+- Fix the commit message of "rtc: rx8010: report minute alarm resolution"
+  to state that a missed day-of-month hardware alarm wraps on the same
+  day next month rather than the next day, and clarify how UIE masked it.
+- Add Fixes: ed13d89b08e3 ("rtc: Add Epson RX8010SJ RTC driver") to
+  "rtc: rx8010: don't enable the update interrupt for the alarm".
+- v1: https://lore.kernel.org/r/20261207153247.8939-1-n482525715@163.com
 
-> Patch 1 lets bio_associate_blkg() find and reference an existing blkg
-> inside a single RCU read section.
+Testing:
+Compile-tested each commit in the series on rtc-next (v7.4-rc1 base)
+with CONFIG_RTC_DRV_RX8010=m and W=1 with no warnings.
 
-This adds a fast path next to the existing one. blkg_tryget_closest() still
-has its own RCU lookup and a miss in the new path repeats it, and the root
-and non-root cases are now told apart in two places. Can you restructure the
-existing path so that there's one lookup path which does this, instead of
-two parallel ones?
+For hardware verification on an RK3568 board with an Epson RX8010SJ
+(i2c-5, 0x32), the mainline driver (before and after this series) was
+backported to an out-of-tree module on the board's vendor 4.19 kernel.
+Setting the RTC to Wed 2026-12-02 12:00:00 CST (04:00:00 UTC, weekday
+bit3 = 0x08) and arming a 2-minute alarm (ALWDAY = 0x02, which does not
+match Wednesday when interpreted as a weekday mask):
 
-> Patch 2 sets the blkg lookup hint
-> when the I/O path creates a blkg, so the radix tree walk is skipped; the
-> hint still covers only one disk per cgroup.
+- Before patches:
+  Immediately after arming: ALWDAY(0x1a)=0x02, EXT(0x1d)=0x04 (WADA=0),
+  FLAG(0x1e)=0x20, CTRL(0x1f)=0x28 (AIE|UIE).
+  After 130s (past alarm time): FLAG(0x1e)=0x20 (AF=0, alarm missed).
 
-It'd be better to keep the hint more up to date. With this, it's set only
-when the I/O path creates a blkg and never follows which blkg is actually
-being looked up.
+- After patches 1 and 3:
+  Immediately after arming: ALWDAY(0x1a)=0x02, EXT(0x1d)=0x0c (WADA=1),
+  FLAG(0x1e)=0x20, CTRL(0x1f)=0x08 (AIE only, UIE=0).
+  After 130s (past alarm time): FLAG(0x1e)=0x28 (AF=1, alarm fired).
 
-> Patch 3 checks bio/request
-> adjacency before the more expensive blk_rq_merge_ok(); it touches only
-> block/blk-merge.c and doesn't depend on the other patches.
+Patch 2 (RTC_FEATURE_ALARM_RES_MINUTE) was compile-tested on rtc-next
+and verified against drivers/rtc/interface.c, as the board's 4.19 core
+does not have the RTC_FEATURE_ALARM_RES_MINUTE feature flag.
 
-This one looks fine to me.
+Note on tooling: The issues were identified and hardware-tested by the
+author; an AI coding assistant was used to help draft and polish the
+English commit messages and cover letter, and v2 incorporates feedback
+from Sashiko AI review.
 
-Thanks.
+niu xiaolong (3):
+  rtc: rx8010: select day-of-month alarm mode again
+  rtc: rx8010: report minute alarm resolution
+  rtc: rx8010: don't enable the update interrupt for the alarm
 
---
-tejun
+ drivers/rtc/rtc-rx8010.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+-- 
+2.34.1
+
