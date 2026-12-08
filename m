@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.161
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711681;
-	b=my0FsAu1pfUR+jlEnFo8WD0KRV3q54YGatQBGISZRnTFU8bP37XiVDPv8TP5bfBskILZ
-	 YkWyFrKQBxWCwAgFpx7Ugasve3tNmsoLDLdp6L3YnVA96JdF96v+eJYuSFB1WkUZhReRF
-	 7NQJXazmBHz6ZGsuzyrVHvkwzuLSJSPCGPRMoHARsOBEfyKQ3ihs9C7n6A03ShgO7FDjq
-	 H+JUv6WBNM7dDPbGOO/gZtCYAmuoFDdJQPoluRtOnJCRSoIuR8UD95fMlh6Gl6aXM6i62
-	 TYepxlwXLc1deCkrYWno5vAqIe+5Bg7PSeYLYVhbg8mTP5kO7D759K7sLfZRETrQfsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711681;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WyLemj6xCtn1jsWs8Lu9mu97oOgd0lIZUDBXngwKO8o=;
-	b=D36VI+kLKXBB52n9DhAwNndbBejzjw222jRejpPxjgBpU6QEGF0v7qXP5gG1MZ/KGkug
-	 Z7gOcSGBO2rf8ozfl0DeIRIZDHZMAXjk+XqGD4cpyEA3S4i/nJdz2WP+I1HbFkSLe8v64
-	 +Xt0el2T2mOlWy7dcbs+6HB5613g1jaP2h7I9BwyaPf/SqpAmMxikVjLQWzeb9Op5Yhdk
-	 ofEV4MvTKu9yidx/SQldmcxdtMpITcKTGiULXU7vRMEZmkz6K7zsW8XUMsj2Hde7mvGsg
-	 udG5StnBdh/wrVb9wNfb4mDqS0zVO2/sqgXxZoP7eqPhz6Sa0Y6v0owj6zsXbK86z8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C+ZLuL6w;
-	arc=none smtp.remote-ip=91.218.175.161
-Received: from mta0.migadu.com (out-161.mta0.migadu.com [91.218.175.161])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796711705;
+	b=5CnGhalATmoa8dJrnzs6rcwjy3XLynK2OKu12ctgI+p83nWWuFFaSHhSaNmJAdidkgTP
+	 yhd73hN5jKP9RvDbo0zzLcIbaS9Ha43qSXQwVVnbV8VAN5iQsBk6M5aG2d3SSf5T/psQq
+	 eZ0EkvXRePJgfOg68pL3VGQVWFojxHo0RZrIE9Re1YyZlkaifLFG3uV9TZgjkjeazHcaz
+	 iupYGokUumMMH4iLrYmWE2PFvpju2btQ3mEX8FmseY9q3xgU0cxuryBR1AisHVgTxNGJP
+	 ehQNC6m1a9rVPjf4vrbPCbwRrSiT3sjE7WACPq+cMmzegqH6T5ilzjLBF5Jb1bovTcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NYAupvWh/CPSdvuzmfssVwPp/PWdvsI39rhaDgo+d7A=;
+	b=FBKL2urLN74F55vHrnfufL5QcsdQEWZqPhdo7cW9Nb+kNPvzT18c1YNS+bMFyUBB7EQt
+	 zl3HGj4J87tkF1cGF6kqsMU1Oc9LJutY7msE4yJb283k3OT3LlJTv/yo0MJmsEALUXJAY
+	 IZmJa5TbnKbrJ1aqMye2Wi6gv3WjDuG2e1eI9xcOB3hBCwux6wsE3bXaXUOBQOgB5cFHj
+	 LXgcbT1jby4bxBr+ARUPjJjE2Zuqxzzv40swY6qMAzA/Hn7s4c83fCWjlKmaHocJzmt2g
+	 bKbfssMF7BWrMbs5QVy+Gq8i6c5RIENYsAYfEHgQfC+DfhiB5nqR1uq02sNHPUSEtdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bscd0qwy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDF5606A339
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDF5606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD55D606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:35:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD55D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C+ZLuL6w
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SIcq3aNYMUB7yMBndcYFgxrH0PhQis+wx3ZvOgDRymE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796711677; v=1; x=1797316477;
- b=C+ZLuL6wdxzMHz6XtA6Xf44ZjzgDd/1JPc43ZZgYgXZIiDTtKjmHEhJfcgWbm1BQ0wIaJFxO
- vtDiwED2wHzXm9ZnAROJQxX4NL9e8sL0YU+aD2/bdd1YE54LWOmVFQROSe3tNHiJ68TaBBmDq7g
- rDBzivpBbemZuNOaJEi+QZFI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f1a529be294ca7dd;
-	Tue, 08 Dec 2026 06:34:37 +0000
-X-Mizu-Trace-ID: f1a529be294ca7dd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <71356bbd-62fa-4bb5-a8ae-9f311f92317b@linux.dev>
-Date: Mon, 7 Dec 2026 22:34:31 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bscd0qwy
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so788811e87.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:35:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796711703; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fizK01ZmMQGV9Bqw8XBGx4jv7mrb/AggHjrvztVo3aaYHAHim/hbi+D7m4GUxyFLhM
+         uiL+ZeaC02xHVXdbnGbxLQSlQuILt7n/lHIR6pFVwWYA6tDhd9sjqZwXC9aR9qkjA8aR
+         gLX3tG9U7PmXt+R257EQvXIcYmAL0pgxcDwY7L7yV/fNW7ZuX1Xkj6FenOhlGzmolSq2
+         hrFO0gHfsGzBAl0ocWtlb3H7CeV7fyztl0fanYvP3GnQ3bUJZ2L4wiWeUdrAEQAL0zfP
+         0pX/DgPOlz10hG45qm/kcOaHEVwkestG4v9SOhoj3l5Bbdrf38XItr8Gxd7K0RbSIWVI
+         M1SA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NYAupvWh/CPSdvuzmfssVwPp/PWdvsI39rhaDgo+d7A=;
+        fh=YOczlzUO6OxYhQNYH3AwXhCaQqlG8QZhnGVIvLP6Mr0=;
+        b=oEPPeW8hmXu9s3A/yG5gb+e5i2w4kTQanh2tbcQNlfDwqyH1HtMQAfoFfZkQ7ord3W
+         oEgsM6T3K83BEVh1FR3wnZIuGVfvrIJw/tDyx88xK4TvJJvfVLCzxTHl4E/UPA6eR4QB
+         mbNqosrnwVTK9ElERHnk/P0Mzk3seleW8KKOYsJCA5vxEZLKRacx0x5kH4L6FzmSymzA
+         wFPztAjzX0IVrMqJr6vtCVTviRg5vxBsyu/Bfb0mtetmbieUenTXG2GQS5CqB5kAJA6M
+         POYXO+DcKUAMUjUVGx/ZeGF8J28mZOgx0Y7blZtCHXf3DhrrUA7fRLqktet8hKUvuQAm
+         HPfA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796711703; x=1797316503; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NYAupvWh/CPSdvuzmfssVwPp/PWdvsI39rhaDgo+d7A=;
+        b=Bscd0qwyGNYGEd++z23rEA47D0yZr2AQYP+SXeEqjsu9YDpwjJrB2sPUCP91z77EK4
+         HgE2Hptl2vE+EE4gSeWRuvH5bdKy+TMLVgOPJvL01uac3DD4nHx15+VK8RwKonBBe2qi
+         eTZIlGjLQQVsav5oahc+SMCnRchP2sP3o6qtA1n2feVauJjpZcbNHUw60TjlYswLC7Yw
+         3263S/ZaPkLZZcG8zWWnAtvJlDWLBxpdL5sIAYgFtbblm8Bc4+P92U2HLWHlyN/epnlY
+         Sc0anM7056CG9yB2XhpbCSKeQO+dS17xRJPokIUGUk552f2BpFkmfa6c7OLyPoPshRVa
+         83eA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796711703; x=1797316503;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NYAupvWh/CPSdvuzmfssVwPp/PWdvsI39rhaDgo+d7A=;
+        b=snZu0VJ7zoGc4lpwT1W4eigFTx33V3177E/07tBeiMwIoWwMj73ZMonocU0jC+6Piv
+         hJQ7/LCFTC0Ige/9hTZzPfMgfr4+o8CuJM3LOUs/kUkpf5bv5Q6nZsKoTj0XlgmexhBp
+         /KjR7Lke+QmRxJiC5U7fGv9LB91X5MQxM7vwK/VFpljuxPSwVORITPm3MLeWR+guV7It
+         Ud7oojQQofgcNsAkBBuNn2bNkzr/JFnKxIiONRQCP3QUgVgyQU+3SV1jrGZ0sKGiTE8I
+         w+iFXSO6ZUTVX72tH61yWA+GIDHe0phR4f4Jj6w1GoOKRjWJ4r58vqQYHrTla4LwklDp
+         AmyA==
+X-Forwarded-Encrypted: i=1; AL+hErHbOSyK6f6fw+WS2k4G5qSq8P4qnJxNaK9rkGOMEGsThXiwG670iyp0xSpw6coFZR+3GCLagkeBrgiiFuo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8CkmeOJnipwiRfLLkrJXLi36D/V8Quc8Ie1vvr7zgZdNL4BGu
+	NUwKG/RxNMHtHQxmrwCh2k2PTx0Z4how6dbfxwRZeBrfHDQ2XARxQAjvphaomhAWz6NsOyE++qq
+	xXX+Z7Ml1a7xSoKxzoC0Dm9RGfksLydc=
+X-Gm-Gg: AZFdTZeqCd5ecp1w773vD/cp6rbX2S3ghq+XvTsCZMqI7dEx6KJNC8t02l6+cGBoEBZ
+	HSotqd9xUmVcvVESNu+4sTG5jggb6wLeUSErft/yF8win7UrGOTX4uylfBwWek1Ey9d7GuMicI1
+	SjCsvVVPwH6tY2R4TSvV3ZAylMiLIOHmDeBvHowPv/2oD4SZ8GaiuqGAAo+UpXIzUoZYDt8GHVX
+	nOsiFoSbOT/VtZpRIR0ktPIiLYru0BAggrgZGaeG6g9vYetYqDi7sW3fH+16x9yZ8JoP1zldT9Q
+	rfIWQEdr28IdkSafqHSl387UVcUpQ7j/aHsnwjFc5PM7f8xhDYWQgVDlncrQUfMRqs94Hx8+V1p
+	gzUmUG6GBGX4G8oZrMsInVAwE0KtJ6SDJOYARdQ==
+X-Received: by 2002:a05:6512:32d4:b0:5c3:a0ef:e2a7 with SMTP id
+ 2adb3069b0e04-5c3a0efe4e3mr1248331e87.21.1796711702801; Mon, 07 Dec 2026
+ 22:35:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,39 +104,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
- is busy
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, oleg@redhat.com, peterz@infradead.org,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, ljs@kernel.org, surenb@google.com, david@kernel.org,
- vbabka@kernel.org, jannh@google.com, hughd@google.com, kees@kernel.org,
- mingo@redhat.com, tglx@kernel.org, x86@kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Martin Kelly <martin.kelly@crowdstrike.com>,
- Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
-References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
- <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
- <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-9-kanchanapsridhar2026@gmail.com> <axcHGVsHU-iawF6f@google.com>
+In-Reply-To: <axcHGVsHU-iawF6f@google.com>
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Date: Mon, 7 Dec 2026 22:34:50 -0800
+X-Gm-Features: Aa3M54oS-yIXLyOdfeaxiuT5ObddpTBJunrdZVMrfi6OqrOlJWEeQ4Osm_Al-ac
+Message-ID: <CACpmpod+5phh_L9Xjvh-8Hg4wCvvwDLh=DKMpJb2iEUqOi1W6g@mail.gmail.com>
+Subject: Re: [PATCH v5 8/9] mm: zswap: Refactor and optimize
+ zswap_store_pages() batch operations.
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Sounds good. I'll pick this up.
+On Mon, Dec 7, 2026 at 11:22=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
+e:
+>
+> On Mon, Nov 30, 2026 at 09:37:10PM -0800, Kanchana P. Sridhar wrote:
+> > The various stages of zswap_store_pages() are broken down into routines
+> > that work on a batch of data when a large folio is being processed:
+> >
+> >  zswap_init_entries()
+> >  zswap_tree_stores()
+> >
+> > The struct zswap_store_context is used to pass constraints and data
+> > among these batching components. The resulting code is highly simplifie=
+d
+> > and maintainable, where each of the batching sub-routines of
+> > zswap_store() can be optimized modularly.
+> >
+> > For instance, the zswap_tree_stores() now does the zswap atomics
+> > counter increments, getting pool references, getting objcg references
+> > and objcg zswap charging at the batch level. A new
+> > obj_cgroup_charge_zswap_many() is added to enable batch charging of
+> > compressed bytes for multiple pages/incompressible pages in the batch,
+> > in order to accurately update the MEMCG_ZSWAP* counters.
+>
+> Too much is going on here. I think it makes sense to batch objcg
+> charging/referencing, and pool references. Please do those in separate
+> patches, ideally with incremental numbers.
+>
+> For the other refactoring stuff, I don't see the point of having them,
+> at least not in this series. I thought zswap_tree_stores() would hold
+> the xarray lock once and inserts all entries but it doesn't seem to do
+> so.
 
-On 12/7/26 8:30 PM, Alexei Starovoitov wrote:
-> On Mon, Dec 07, 2026 at 10:30 AM JP Kobryn <jp.kobryn@linux.dev> wrote:
->> Are there any plans or would any help be needed to move this series along?
->> I wanted to share that I tested this series as of e34ea5098071 on
->> bpf-next/for-next.
-> 
-> Thanks for testing.
-> I didn't get to v2 yet, and you have the rebase already,
-> so pls take it over.
-> Don't care about authorship. Feel free to tweak patches the way you like.
-> 
+I had explained in response to Nhat's v4 code review comments why I
+decided to do any xarray lock optimizations later.
+
+>
+> Can we drop the rest?
+
+I don't think so. The data posted in v4 and v5 clearly demonstrates
+the latency gains from a) store batching and b) compress batching. It
+would be great if you can take a look at the v6 data I will be posting
+shortly and let me know.
