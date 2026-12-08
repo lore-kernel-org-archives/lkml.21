@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738961;
-	b=nPcpNByvK7LQ2UDjDy7uU9+wE0ocKBT7uE8ob+CrxVFDUHHeX769QAiF+bTB720BzVkE
-	 6zJa67ewVTEJJS6P/k48T11uJnFwuMqQq6MVY0AZFRlb/x+0JaZAYYtypN+SP0pfkiiw6
-	 6a/IXQHQfGEYajS7i6anZqnig+OT8Kd43gJt1z/bUdWZQRfwapT/H5txIytTXM1GrwLmV
-	 wRuHYsrRvK/y/HwnfIagjewsixhZ5Z2xc1vh+eEzJuDcRoRqQSoqDZ2HnASXmy7bmkrmm
-	 jVb3FRyggVEI6eXRafOG0Uu797rvEU7CS69DZoF8o5s8EMxZhY7RSfKNqX1o0hIA97g==
+	t=1796739045;
+	b=djmL0h8vHcDZP6hiDAGWCvKqsAzEZMrHKZZ+H9y/YrRKKPfwO+gpcZkppyGhlTZTZTHO
+	 0qFaiP3GgN7WkZv9Mz5QZ+QwPpIZ6CraOFRSxiubZAxTN0V4qfQzyN2xlYao4By9xCFSH
+	 7ZUmf6NtNBxC25+bamsY9IDKMdWdk/8vDxDVyuQn32vb8DE59MNeEwO0TJx9k2y3L8H0o
+	 lykEAKVsJwPfP2jwzRYAwqDNAkgqCmQkCxGjcJtFKxoVdZ4Bw+2JAXEwl6t9RwCeF0vcD
+	 10kxyackt7FDKG88oM8he2nunXeqeOYboeP9+8vOA3eX590OASM1W8aFTSXaI1xW7WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738961;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=WmnW/RAx64CZuhm7scdubaJxum3PG2/GCkU+UTarsDI=;
-	b=qC2JdgBhNKeUFN/76qFQqE3mbQvz78kQcTODrn6y4RXKp0LIwHOdjak0BYeUVpNzUFGY
-	 XY5V+8aQ3UwMp+eoS1uz3X4mxFCBYEfu4x2+t6/r5nW59Ovgc+OKaIb0kraG2AkeBqK2W
-	 ST+w3rR4g36500lYiPmPOmEIb0srpL8AXvX1szy3KIwy/tlUsVYbRWOboe6AP5McP/qVz
-	 turPf3RhsqxgtiVfrDwPK9aE9Enr0kKnmcsMZwaj2Pt/91Za/J3smIHuxTp+5Iog/82SI
-	 X+685MgwSKeGpP3JbjU/VwqmRcDxRVCCpIvE3shGnMb8wR1lUNFpZhUr+CM3cKjNeKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739045;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8JLFMQUDeNEYX3KavqtabAlYs1i6xZQSFGKDM0lGzC8=;
+	b=ezXm5giouju+h5ENwOnBcUq5f+q41PnbAnjvuCys3ABxu1gRkZ/yCE7cbNBNopr9mX7h
+	 1+UltXt2GcLR44EOvTra69kyQZDPfWfcOZor8nQpupdL8ZqS2JI/zG7FM1bbswMhv6eAL
+	 toWtXT7HGohXcqTJFekMCKe/A4D1YmTKMiFqbgctQPJppPK2OCL4C0bjX7mTgiuiq8jvC
+	 YzUVAZbkBN4OiNyJ+uUFJuuaI8D+4Fpo18oV9eO+Oa2W9OXECTAdCPrp5TGFbuqs4CMaF
+	 WKBb+xszpyf2clzVj3NdFfGKgnj0FYKVmFvhCQNxVYI9Vd5IDTCCNCLSJrpOlsIbpqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OHWjSNow;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRxia8ve;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B510606A69B
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B510606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091D2606A686;
+	Tue,  8 Dec 2026 14:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OHWjSNow
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id BDC061A19CC;
-	Tue,  8 Dec 2026 14:09:18 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7F87860259;
-	Tue,  8 Dec 2026 14:09:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C2DB11EA162F;
-	Tue, 08 Dec 2026 15:09:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796738956; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=WmnW/RAx64CZuhm7scdubaJxum3PG2/GCkU+UTarsDI=;
-	b=OHWjSNowat/eWJB4CfodKed7of4Xk/fKFOUuOAzYCz4xxcDhulOy0jE5JwL3xPl6ZmBvFB
-	2IlfUGtxQB+yaO4QTmTkWuoxpDv22fIhB3ItwNvTsNRQQ0DELjawrRZZJditNiiWrlZ1Ml
-	mvTp5gm8MQR6B83nZYRIgCS90zEazLfwhz08SDxZU37sYvczLVNYcVrrOJdzCExA09aYDT
-	FgVxeJ5wED8oYFpNcgBfGbKabo2FDgZB6Lc5XOkHP8dIHaMa7xCGY9ICA9du7DKIbxh1Mw
-	amj8UHWVw3zqEAxbytsXSEpMO06VtPqGZaNIGV3idiVXk3AVobJZ/4LvX1uV9g==
-Message-ID: <53f7775e-0cf7-4352-b3aa-97dad3b694bd@bootlin.com>
-Date: Tue, 8 Dec 2026 15:09:06 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRxia8ve
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65DF31F0092B;
+	Tue,  8 Dec 2026 14:10:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796739044;
+	bh=8JLFMQUDeNEYX3KavqtabAlYs1i6xZQSFGKDM0lGzC8=;
+	h=From:To:Cc:Subject:Date;
+	b=dRxia8veojxBleAr5yXm/HJVF3trL99hkgTle8kkzuynTi3YfW4AucQnMNY+gOC3N
+	 AlRX7vijMQ9zkKuYaBysVfQYDeX03cRLTZ3HC/IRH8z3AI2wI5Uv5c8RPzn9R2cuIh
+	 YfS9HRyuFbIJd6LZIvPYBf9fqD0mrvdTB6EQXq/8B81PLfD+Dyw7uChPQffMM1Ypis
+	 UAcYPumupycGrijeGCXf5yxutTDtrKI0ZUZtNOJkj353cb2yHoBGQFHMx9P6VImrEI
+	 VAeRHPkP1a5dVTtJlKLB3VVbiyjLf4m82ED6/0H6b6sFk28incY6VYv7bDChAu7U0y
+	 gNRFAhk5QZpMw==
+From: Sasha Levin <sashal@kernel.org>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-next@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: temperature: max30210: include linux/interrupt.h
+Date: Tue,  8 Dec 2026 09:10:42 -0500
+Message-ID: <20261208141042.2466839-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,89 +63,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/43] VKMS: Introduce multiple configFS attributes
-To: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com,
- Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>,
- Harry Wentland <harry.wentland@amd.com>,
- Lucas De Marchi <demarchi@kernel.org>,
- =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
- Randy Dunlap <rdunlap@infradead.org>,
- Nick Desaulniers <ndesaulniers@google.com>,
- Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>,
- Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com,
- victoria@system76.com, thomas.petazzoni@bootlin.com,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, llvm@lists.linux.dev,
- =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito@redhat.com>
-References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+The driver uses irqreturn_t, synchronize_irq() and
+devm_request_threaded_irq() but does not include <linux/interrupt.h>.
+It gets the header indirectly, through <linux/regulator/consumer.h>,
+<linux/suspend.h> and <linux/swap.h>.
 
+The pagemap-headers tree in linux-next removes the swap.h include from
+<linux/suspend.h> ("headers: Remove swap.h from suspend.h"). With the
+two trees merged, an x86_64 allmodconfig build fails:
 
-Le 26/11/2026 à 12:28, Louis Chauvet a écrit :
-> VKMS have a wide range of options. The aim of this series is to introduce
-> many configfs attribute so VKMS can be used to test a wide range of
-> configurations.
-> 
-> PATCH 1-3 fix display and locking of the configfs attributes
-> PATCH 4-9 expose human readable strings from drm core
-> PATCH 10 is a fix for the default rotation value
-> PATCH 11 is ABI documentation
-> PATCH 12 introduce reference counting for vkms_config
-> PATCH 13 add a KUnit test for the device lifecycle
-> PATCH 14 added some error checks in plane configuration
-> PATCH 15 cleanup in plane_release
-> PATCH 16-17 change the display in configfs to be more readable
-> PATCH 18,19 plane name
-> PATCH 20,21 plane rotation
-> PATCH 22,23 plane color encoding
-> PATCH 24,25 plane color range
-> PATCH 26,27 plane format
-> PATCH 28 properly use zpos
-> PATCH 29,30 plane zpos
-> PATCH 31 back pointer to connector
-> PATCH 32,33 connector type
-> PATCH 34 preparation in connector initialization
-> PATCH 35,36 connector supported colorspace
-> PATCH 37,38 connector EDID
-> PATCH 39-41 dynamic connectors
-> PATCH 42,43 PATH property
-> 
-> PS: Each pair of config/configfs patch are independant. I could
-> technically create ≈10 different series, but there will be a lot of
-> (trivial) conflicts between them. I will be happy to reordoer, split and
-> partially apply this series to help the review process.
-> 
-> PS2: I am currently cleaning the IGT test series to validate all that,
-> it will be submitted separately.
-> 
-> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+  drivers/iio/temperature/max30210.c:231:8: error: unknown type name 'irqreturn_t'
+  drivers/iio/temperature/max30210.c:241:24: error: 'IRQ_NONE' undeclared (first use in this function)
+  drivers/iio/temperature/max30210.c:825:23: error: implicit declaration of function 'devm_request_threaded_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
 
-To reduce the size of the series, I applied trivial patches and I will 
-split the series in two for the next iterations: fixing race conditions 
-then introducing new configfs.
+Include <linux/interrupt.h> directly.
 
-Applied:
-Documentation: ABI: vkms: Add current VKMS ABI documentation
-drm/vkms: Reset config->dev when the device creation fails
-drm/vkms: Add error handling in plane config creation
-drm/vkms: Simplify plane_release code
-drm/vkms: Explicitly display plane type
-drm/vkms: Use enabled/disabled instead of 1/0 for debug
+Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+The header change is 372c1254a107 ("headers: Remove swap.h from
+suspend.h") in the pagemap-headers tree. next-20261207 has it but not
+the driver yet, so it still builds; togreg (f2cfa0ca0795) merged with
+it does not.
 
-Thanks,
-Louis Chauvet
+Built the driver on x86_64 allmodconfig with both trees merged and on
+togreg alone.
+
+ drivers/iio/temperature/max30210.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/max30210.c
+index 5f704bf9a8480..d9b5e56998959 100644
+--- a/drivers/iio/temperature/max30210.c
++++ b/drivers/iio/temperature/max30210.c
+@@ -14,6 +14,7 @@
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
++#include <linux/interrupt.h>
+ #include <linux/lockdep.h>
+ #include <linux/mutex.h>
+ #include <linux/regmap.h>
+
+base-commit: f2cfa0ca07958bbcfbfba8bce75a79d8cdd6b05a
+-- 
+2.53.0
+
