@@ -1,97 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754705;
-	b=4EUfp2ws2xv8KBYL4OyirLkfk/dWLT0ncbDTCbP/ojr6VGhh1i1iPtbwRNP7X0SfbS+V
-	 rvDZQfXc8NHhWGCb0lcbAcZASDRGz4iapjWB2Na7af6ArldoX/iRcckBy++07SPiyaAc3
-	 M+GFeWo4uT/6Rxshv+OzldSmc7Y3BOau8sFGrCx4fKphPPy2Ux1KBvRMYknk9HvHC1+FT
-	 hzMxoRgzFmQN/DR0wc2PPt4enl5M5lgxd8I1utKrRsA7AMEXyo51VRHOMK5UJBjm1B6ec
-	 ublCYOvoGNRK5THIWPM9gfOt5YxqavoFWm2kTz3YM3Q+PZvVD6QMtuCUiRSvww6sCcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754705;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
-	b=QQ0ngELbKIjEHQigF+Yzu8u5jDkdLi0+5SMyC3RHCTG6Z4AqqpRuKMVxgW6GoTBH3o8L
-	 yUdA+9cBwAZEH1XHyFL81Ee0ImNbJ/CbvzbfIvNM4tWB3V9Ku4kWE0Maku4Hf/KXymOp3
-	 ZDP3oTLm+/g5m9k5fF0e1SuoMptlWzcyEaL62M0gAd3kHST+x62LeN/Gk6k1ITivtqum1
-	 VgPWEHSZvqEZRe+uC7VmGL5Ep5SN2J1FhOl4KY/H+bezC4wFyMbMNM+gfKOgcwzACJDXW
-	 h5RoX2AV7PFjSSCnOT55UUki37csBJmvHYqYXXaoGh5fbVK7UADReHbsQs9k8KD+4oA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ghxnGjoP;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796754791;
+	b=dIAQI3RmXrXefscB5RhwRGvjLmGXbQ5jiAxmo7d6tidwBtrdnUbMGpcAhwxmlFog2/gW
+	 cUuLkfjLijj06Hi6jB2tEs+zdgwvvJkOJL++lW/dLLr4KcDXLqI9ZIZzUJoHYguWm3a64
+	 VE0Meuu/Ca9dS+7tyag6NhI0YytZmbKEzEWHuxQCDx0EyWriK1AbV3K3F8P1AtSI443ck
+	 j3K3JsGRFiFeyPPq4vFn7jeibr7gOvzFIvmBIhDlIotbFEzmTPvQRMHHnrO+2VH1CXkbf
+	 vPdeOWDFcwz6okX42uvGEapOtnJsqjndZQUWra/6Fu987+MnMvW67hRC2HY8MZs/03Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754791;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=tjS/qPTUT/vck0iEoqHQF2GsAL+lfb+ARArubaunutk=;
+	b=SWOrRs9NIITH7hqTsbzP0jD+mPcJ9g3OIMJ5x2pJLSHtW4mBSS3VyH+OEWuLI6NXEljE
+	 aFmJ4CAKdHriyWzZ5vTLYy03ZVa/8OipswrmMvzgi7k+glV6NxUw8Yia05r+C/Tp85QvZ
+	 Jn1M/8CjcEoHixTCFTHilHIZngbzIUUPpNZPpcYgV+eSi2sMIuET/mOFMFBQnI4qtgKfT
+	 /S4Qtq9/5A/QbVqItNKwQ0o++5hd+vkiHGSka+D6FFocfNwBVF37w3Lepl7+gbu9wmZWr
+	 CvrxkgQchaX9xQHUWXSPQ1VzJdM+7DoKEspuv32yuc4NzTFRFF3s019U3ty5IbHjQzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8Gme+Ep;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CE0606A31D;
+	Tue,  8 Dec 2026 18:33:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8Gme+Ep
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796754791;
+	b=NPvJS2tUZDShRkxaf2JGfk7fwkSIVEnG+rUSiOkxCVE2YY5XsPte+UrxyG8YGZYd1Kv6
+	 Di4n4MoRSfI7pg41OVoysMXJ6q//5BjTRwvo0XkAxEmk03yvMMDN55omflNOwfTvxTS4o
+	 +wWd+TytPPqau+2YfYdEbS0d9kusBwp0qsAoGPhWD/wR5LX/oqBUU9s9ug7zD7qZWebWO
+	 HYmYmn7uWFZT3nSRaDQw5ul0zW2nx+SZDW4u52tCvKK2YsODZYZkQnNJUYRdRZCcYfg+Q
+	 Tkx5wkR00nHN6GWa63fsVT8Jj5+HSSe78BPlkcMs+LSc+4oKjkUwxC0RnNVplzJLRiA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796754791;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=tjS/qPTUT/vck0iEoqHQF2GsAL+lfb+ARArubaunutk=;
+	b=vYf0QUo9XpNL9nmzJcvowYNgiowPsmda/45LCmqM5uskTrIxlZMpcekb2V6LG4clhzYy
+	 d7FkNvfqUEaWpVb2zA3Ccs+wkyxy/5tJpD0j7q1ayF7Pq62RVFb6KC9gU0HTxCyKPA2IZ
+	 esLhLvf27s2w46b5dKWsr1s1IVpucvFSNPbQ6GaPpDc4+Un+XcakWPHetebEw/ukV28PR
+	 tiiKE62pi2TEQXKu/cdk2d15pV0YeTbM97tNwczgvLwrocG2q73jNBx12JR/3YmgpPgmi
+	 gSZ6ZBDbd+3HnaxsqGlfsZB7OKgXHzK3XVFTwZXKzhkutHi3X/NFMAE+DZiGe283ADw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D99606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D99606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ghxnGjoP
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso10815835e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:31:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796754703; x=1797359503; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
-        b=ghxnGjoPfvtLW0eUH7MNSQpJzeisEjSvA/KQXb38L3aLIR2fof7EhdYrAc8GWBddvz
-         F6Mtnd4TGfcNK1Xw78BiP2ovo5gnx1Xd90ayA1/TS76BH96ivbmWrHWWIMWf64QvSN20
-         SqLVxnowZkoLmxQneQNzFfsoKSDNAIl0WdOLw2q4RPqceybT989nGtQwt6iHJFc8VdUc
-         UWZMGMRv9SCdryXyWEgWNWAqUBRlt9ge7AhAo2CSv5CS85/rh3czlu4qoOzSciBGmu7t
-         rtrQ5ag6rA89vlV7ysqNyNQw2r1bxASz6rie+rjWshLp2ninF/g9TWoO+e2OeqgHX0VA
-         QS7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754703; x=1797359503;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
-        b=SqK7YUWAgbda2QDgGAY5ug8fu1XFnf/195ZNc0QKsGqr23Y+TaHzIF3nshvc2LdzrV
-         d3dYUv0jexqvNy13L46WYk6H3qBNii2E895wb7a/D2Idh9Q/9ayhMg2t7izVI9YP7Q2a
-         V53COtckRMP/FvQTg8Q9rBGnbxqRhhzJAhAu5HVIrtIJ6bl+b8eMPXQ2gQw5A9W6TSMM
-         8gQ4yrZlfk6F+3uNJ0Tm/4YyUaivktrY8S6OuVfKAS+5SgHyOUYgCLbh6zOYmutc5aaq
-         RkAx8q0QtNruOh6DVtcB4Rwl0rVghskdPxx6Ipz+NowMsQ9dYvYNyhrANF4/vPMtTNdI
-         oNzg==
-X-Forwarded-Encrypted: i=1; AL+hErF1+I9tcN9/SUU/VJNLWxLXv3gSOrWhTlXBrSJ/ZzRO05ldL5OznsBabk6DS4E8li1E1miYMT8T9u8YlXw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8QwGYt+8ospKXprx6POElz33/ionGv7Jpz8iL6WWjrEBknXQDs
-	MvKdBvsQmGdjuCqOTLMYJ1I1PbgfZz5IB+RnUZcI9lIaDzhRoBHTWJMQ4rTiotvRuNc+F2QZYhG
-	+wUecNcA=
-X-Gm-Gg: AZFdTZeljJLhI2e3DfFh8pMF3+3GG7TeupBRmR0hV754LiIChCEny85rcMus4ljfgeW
-	GoupptvYkk1jnx98AXxYVdMHrG2vESY1YQyCoApf15Bf5gtBYpV4YPT5i8oBJv2KlT+wfpi/D5k
-	rm4sjZYRMSsN7Wr9+cZeiXIBizOWKD8R+KvaqSfjJVed5cKo0hNVkESPjZWkqaeaTO+RR5rC9ZO
-	dZjHhCs7f0MA83B/6NRyeCYkCp2H9lXtWkMxFJiXz6TvTKHUW96n/XPgx8asp3zJnLLdxS/if6x
-	A2PxzpVCglbJltxjAX4Tj/oKQg5fQp70kjfEQfHbHecGTXPRNqNTKoKiqpMTvhWXNjO150LCpvB
-	NXKxYFRZZULZoQSCXGbjXhqVm4+KTE+fDn4DGhw46DSq+WK0dynMihhxe7RM9CH/pB/toZ5b0a/
-	XlQbseo3yLoJ+2fbBrd+qN6+XiTiolHyw5zm3+dy/k/qpt7kN7q2dWZqcG+QTNK+ah1whhq3n2s
-	cO+bVgUkCnjILPBP9t5n0NB1dFU9KHwM6CN+RKgIv1mzUPmiRY0XL2vWyM23pr5s6OTNz0FpWgA
-	eAcVMSjkDKp1tcnk6ps4jLR29ePiiHhNEcN3rqmcgOb4jfeP5BA=
-X-Received: by 2002:a05:600c:5022:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bc0ed33184mr4581185e9.15.1796754702588;
-        Tue, 08 Dec 2026 10:31:42 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ecb0116sm4280075e9.9.2026.12.08.10.31.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:31:41 -0800 (PST)
-Date: Tue, 8 Dec 2026 19:31:39 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
- /proc/sys/kernel/printk writes
-Message-ID: <axhNCyVB6UzOxJe9@pathway.suse.cz>
-References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
+	by smtp.kernel.org (Postfix) with ESMTPS id CC1EC1F0092B;
+	Tue,  8 Dec 2026 18:33:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796754791;
+	bh=tjS/qPTUT/vck0iEoqHQF2GsAL+lfb+ARArubaunutk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=a8Gme+EpkQpi6ev0uP+uxz8FVYUfiu0hJigyjv0CoskTcpX0wi9q3w6OAfRm1W2yl
+	 MY/ytqT7/OKF6oxK62fC+OlDegygimhi7rNE8YVsY8CQmbsiJXZds+N4KfJyUXTckd
+	 DJe3TxdKKARRC10GY0OAM+w+I3k4V5NQaOoBUzXkV4odpGQaB38UqofcYVwTmHzcpU
+	 VIoU+J3avso9OAA/NX4/Cq9+4q6PwUrnYjZZv44KbsJ4xP1ES09Hila23/CZWVfqc0
+	 yu1GuA192VfAM0mhQ5QDbVAGRfzusjGobYDjninJOvu7g1U+02ze/BfkdVvsm72q8L
+	 fn2xE+jgsZNVw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4267651489;
+	Tue,  8 Dec 2026 18:33:10 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH v7 0/6] soc: cortina: Add CS7542 global clocks, reset
+ controller and pinctrl
+Date: Tue, 08 Dec 2026 21:33:08 +0300
+Message-Id: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,229 +84,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NwW6DMAzG8Vepcl6mxI4x7LT3mHogTmgzrTCRF
+ q2qePeF7oKo1uMn+ff3TeU4ppjV2+6mxjilnIa+DH7ZKTm2/SHqFMpWYKCyFlBLZnKg8zXL0Gt
+ gDORIuO1AFfM9xi793Hsf+7+dL/4zynmJLBfHlM/DeL0/nOxy9197stpo19RUxwqtc8374dSmr
+ 1cZTmppT/BUQ9FWAjsPBNA9aHyqsejOiuHWssGu3mq31rTVrmhEZO9NQO8eNK01bzUVHahFRmH
+ whra6Wutmq6uiiTCIE2NdZdZ6nudfc33/EPIBAAA=
+X-Change-ID: 20261123-cs7542-syscon-273d545c7af2
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-gpio@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796754789; l=4879;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=9GJKhd+jy9v2i0GSkDAluVyB459OxUnAX+9xKfSq398=;
+ b=KMh/BibAxe8WfobeRM/lWGB/otdleSUqm8X8gofU+X7APHDYJjh+oYwxIbKRTFnEP5VHuCRd8
+ 8t7EwCkP1egCgIa9h9tmNEGYGZGpS7ZSSorvohfSrG3+lbqc9tUHIus
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 
-On Fri 2026-11-27 16:15:48, Xuanqiang Luo wrote:
-> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> 
-> When console logging is temporarily disabled via syslog(2)
-> SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
-> do_syslog() stores console_loglevel in saved_console_loglevel and later
-> restores it on SYSLOG_ACTION_CONSOLE_ON (e.g., "dmesg -E" or
-> plymouth-quit).
->
-> Commit 1aaad49e856c ("printk: Restore previous console_loglevel when
-> re-enabling logging") clears saved_console_loglevel on
-> SYSLOG_ACTION_CONSOLE_LEVEL ("dmesg -n") so an explicit loglevel update
-> implicitly re-enables console logging. However, /proc/sys/kernel/printk
-> uses proc_dointvec() directly and leaves saved_console_loglevel stale.
-> If systemd-sysctl sets kernel.printk (e.g., "4 4 1 7") while console
-> logging is disabled during boot, a later SYSLOG_ACTION_CONSOLE_ON
-> silently overwrites console_loglevel back to the old saved value (e.g.,
-> 7), flooding slow serial consoles with notice/info messages.
->
-> Move saved_console_loglevel to file scope and wrap proc_dointvec() in
-> printk_sysctl_set_loglvl() to reset saved_console_loglevel to
-> LOGLEVEL_DEFAULT on successful writes
+The CS7542 global register block contains the boot straps, resets and
+pin multiplexer. The clock driver exposes the strap-selected APB, CPU
+and AXI rates. Only APB is registered early for the Cortex-A9 timers.
+The remaining rates are provided by the clock-controller child at probe.
 
-This is good.
+The reset controller and pin multiplexer share the parent syscon. The
+PCIe clock gates are deferred until their inputs can be identified.
+The PCIe host binding still requires its controller clock.
 
-> , while leaving it intact on reads,
-> empty/invalid writes, and non-zero-offset writes ignored under
-> SYSCTL_WRITES_STRICT. Because /proc/sys/kernel/printk always writes
-> starting at console_loglevel, valid offset-0 writes clear
-> saved_console_loglevel even when re-writing the current loglevel (e.g.,
-> kernel.printk = "1 4 1 7"), matching SYSLOG_ACTION_CONSOLE_LEVEL
-> semantics (at the cost of also clearing it if a caller rewrites
-> console_loglevel solely to adjust later fields).
+The clock, reset and pinctrl drivers build for ARM with W=1 on
+v7.4-rc6, and the Device Tree examples validate. The same clock
+driver was tested on an Almond+ v7.4-rc5 board integration in RAM.
+CCF reported 150/750/150 MHz for APB, CPU and AXI, respectively.
+The Cortex-A9 global timer measured 149.97 MHz against the RTC.
 
-This is a lot of words which are hard to follow. It might be enough to
-say that the saved value is cleared only when a new one is set.
+Changes in v7:
+- Limit the provider to the three verified rates, as agreed with Brian.
+- Register APB early and CPU and AXI through a separate platform driver.
+- Keep the reset and pinctrl providers on their existing paths.
+- Limit clock Kconfig to Cortina or COMPILE_TEST and sort the build entry.
+- Rebase onto Linux v7.4-rc6.
+- Scope discussion: https://lore.kernel.org/linux-clk/axg4zKJ1qttDkCp-@x1g10/
+- Link to v6: https://lore.kernel.org/all/20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com/
 
-> Serialize saved_console_loglevel and console_printk[] updates across
-> do_syslog() and /proc/sys/kernel/printk with a dedicated
-> console_loglevel_lock mutex
+Changes in v6:
+- Define the pinctrl child schema before the global-control binding.
+- Put the complete parent and pinctrl example in the global schema.
+- Require clock, reset and pinctrl properties on the global node.
+- Drop the unpublished composite reset ID and use contiguous IDs.
+- Link to v5: https://patch.msgid.link/20261127-cs7542-syscon-v5-0-d5a373c72b05@gmail.com
 
-Using mutex for synchronizing few assigments look like an overkill.
-Sleeping locks are typically used to synchronize non-trivial
-operations.
+Changes in v5:
+- Treat failed regmap reads as unprepared in the PCIe gate state callback.
+- Use devm_kzalloc_obj() for the native reset controller allocation.
+- Describe the separate flash reset and add its reset identifier.
+- Retain Linus Walleij's Reviewed-by on the unchanged pinctrl driver.
+- Link to v4: https://patch.msgid.link/20261125-cs7542-syscon-v4-0-3337bb0d3b48@gmail.com
 
-Simple spink_lock would be better.
+Changes in v4:
+- Combine the strap-selected clocks and PCIe gates in one clock driver.
+- Move reset registration to a separate driver in drivers/reset/.
+- Expose the seven network-engine reset lines individually. Leave the
+  PCIe reset pulse timing to the PCIe driver.
+- Fold in the global-controls binding and its clock and reset IDs.
+- Global-controls v1: https://lore.kernel.org/all/20261124-b4-cs7542-global-controls-v1-0-12548785df2c@gmail.com/
+- Link to v3: https://lore.kernel.org/all/20261123-cs7542-syscon-v3-0-f1c07a1703f8@gmail.com/
 
-> (using READ_ONCE/WRITE_ONCE for console_loglevel to match proc_dointvec())
+Changes in v3:
+- Introduce the parent pinctrl property and schema reference together with
+  the pinctrl binding in patch 2, so patch 1 validates independently.
+- Re-run dt_binding_check and examples at both binding commits. The final
+  source tree and driver code are unchanged from v2.
+- Link to v2: https://patch.msgid.link/20261123-cs7542-syscon-v2-0-1cd74b2522f9@gmail.com
 
-This does not explain why READ_ONCE/WRITE_ONCE is there. On the 1st
-look, using READ_ONCE/WRITE_ONCE in a code synchronized by mutex
-does not make much sense.
+Changes in v2:
+- Identify GPIO mux functions with function_is_gpio so strict ownership
+  allows a GPIO consumer after the default GPIO state; UART stays exclusive.
+- Link to v1: https://patch.msgid.link/20261123-cs7542-syscon-v1-0-49858e631449@gmail.com
 
-On the 2nd look, the READ_ONCE/WRITE_ONCE actualy make sense
-because console_loglevel is read without taking any
-locks in several other code paths, especially in
-suppress_message_printing(). So, this is the reason and this is
-also why proc_dointvec() uses the READ_ONCE/WRITE_ONCE.
+---
+Fil Dunsky (6):
+      dt-bindings: pinctrl: Add Cortina Systems CS7542 pin mux
+      dt-bindings: soc: Add Cortina Systems CS7542 global controls
+      clk: Add Cortina Systems CS7542 clocks
+      reset: Add Cortina Systems CS7542 global reset controller
+      pinctrl: Add Cortina Systems CS7542 pin multiplexer
+      MAINTAINERS: Add CS7542 global control support
 
-> , keeping syslog_lock scoped
-> to ringbuffer reader state and avoiding contention or lock-ordering
-> dependencies with syslog readers and console registration.
+ .../bindings/clock/cortina,cs7542-clock.yaml       |  32 ++++
+ .../bindings/pinctrl/cortina,cs7542-pinctrl.yaml   |  61 +++++++
+ .../soc/cortina/cortina,cs7542-syscon.yaml         |  79 +++++++++
+ MAINTAINERS                                        |  13 ++
+ drivers/clk/Kconfig                                |  12 ++
+ drivers/clk/Makefile                               |   1 +
+ drivers/clk/clk-cs7542.c                           | 172 ++++++++++++++++++
+ drivers/pinctrl/Kconfig                            |  13 ++
+ drivers/pinctrl/Makefile                           |   1 +
+ drivers/pinctrl/pinctrl-cs7542.c                   | 195 +++++++++++++++++++++
+ drivers/reset/Kconfig                              |  10 ++
+ drivers/reset/Makefile                             |   1 +
+ drivers/reset/reset-cs7542.c                       | 118 +++++++++++++
+ include/dt-bindings/clock/cortina,cs7542-clock.h   |   9 +
+ include/dt-bindings/reset/cortina,cs7542-reset.h   |  18 ++
+ 15 files changed, 735 insertions(+)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261123-cs7542-syscon-273d545c7af2
 
-> --- a/kernel/printk/printk.c
-> +++ b/kernel/printk/printk.c
-> @@ -1737,11 +1737,17 @@ static void syslog_clear(void)
->  	mutex_unlock(&syslog_lock);
->  }
->  
-> +/*
-> + * Protects @saved_console_loglevel and serializes syslog(2) and
-> + * /proc/sys/kernel/printk updates to console_printk[].
-> + */
-> +static DEFINE_MUTEX(console_loglevel_lock);
-> +static int saved_console_loglevel = LOGLEVEL_DEFAULT;
-> +
->  int do_syslog(int type, char __user *buf, int len, int source)
->  {
->  	struct printk_info info;
->  	bool clear = false;
-> -	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
->  	int error;
->  
->  	error = check_syslog_permissions(type, source);
-> @@ -1782,26 +1788,32 @@ int do_syslog(int type, char __user *buf, int len, int source)
->  		break;
->  	/* Disable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_OFF:
-> +		mutex_lock(&console_loglevel_lock);
->  		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
-> -			saved_console_loglevel = console_loglevel;
-> -		console_loglevel = minimum_console_loglevel;
-> +			saved_console_loglevel = READ_ONCE(console_loglevel);
-> +		WRITE_ONCE(console_loglevel, minimum_console_loglevel);
-> +		mutex_unlock(&console_loglevel_lock);
-
-Sigh, this is rather complicated. An easier solution might be to
-introduce a variable similar to "ignore_loglevel", e.g.
-
-static bool __read_mostly force_minimum_loglevel;
-
-Then this code can be as simple as:
-
-	case SYSLOG_ACTION_CONSOLE_OFF:
-		force_minimum_loglevel = true;
-		break;
-
-
->  		break;
->  	/* Enable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_ON:
-> +		mutex_lock(&console_loglevel_lock);
->  		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
-> -			console_loglevel = saved_console_loglevel;
-> +			WRITE_ONCE(console_loglevel, saved_console_loglevel);
->  			saved_console_loglevel = LOGLEVEL_DEFAULT;
->  		}
-> +		mutex_unlock(&console_loglevel_lock);
->  		break;
-
-This could be:
-
-	case SYSLOG_ACTION_CONSOLE_ON:
-		force_minimum_loglevel = false;
-		break;
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
->  	/* Set level of messages printed to console */
->  	case SYSLOG_ACTION_CONSOLE_LEVEL:
->  		if (len < 1 || len > 8)
->  			return -EINVAL;
-> +		mutex_lock(&console_loglevel_lock);
->  		if (len < minimum_console_loglevel)
->  			len = minimum_console_loglevel;
-> -		console_loglevel = len;
-> +		WRITE_ONCE(console_loglevel, len);
-
-The WRITE_ONCE is good. But it is should be added in a separate patch.
-
->  		/* Implicitly re-enable logging to console */
->  		saved_console_loglevel = LOGLEVEL_DEFAULT;
-
-The variable saved_console_loglevel won't be needed anymore.
-
-> +		mutex_unlock(&console_loglevel_lock);
->  		break;
->  	/* Number of chars in the log buffer */
->  	case SYSLOG_ACTION_SIZE_UNREAD:
-
-Then we could update
-
-static bool suppress_message_printing(int level)
-{
-	int check_console_loglevel;
-
-	/* ignore_loglevel has historically the highest priority */
-	if ((unlikely)ignore_loglevel)
-		return false;
-
-	if ((unlikely)force_minimum_loglevel)
-		check_console_loglevel = minimum_console_loglevel;
-	else
-		check_console_loglevel = READ_ONCE(console_loglevel);
-
-	return level >= use_console_loglevel;
-}
-
-> @@ -1855,6 +1867,34 @@ SYSCALL_DEFINE3(syslog, int, type, char __user *, buf, int, len)
->  	return do_syslog(type, buf, len, SYSLOG_FROM_READER);
->  }
->  
-> +#ifdef CONFIG_SYSCTL
-> +int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
-> +			     void *buffer, size_t *lenp, loff_t *ppos)
-> +{
-> +	loff_t pos = *ppos;
-> +	int old_loglevel;
-> +	int err;
-> +
-> +	if (!write)
-> +		return proc_dointvec(table, write, buffer, lenp, ppos);
-> +
-> +	mutex_lock(&console_loglevel_lock);
-> +	old_loglevel = READ_ONCE(console_loglevel);
-> +	err = proc_dointvec(table, write, buffer, lenp, ppos);
-> +	/*
-> +	 * Implicitly re-enable logging to console. Under SYSCTL_WRITES_STRICT,
-> +	 * non-zero-offset writes return 0 without updating table->data, so
-> +	 * require either offset 0 or an observed console_loglevel change.
-> +	 */
-> +	if (!err && *lenp &&
-> +	    (!pos || READ_ONCE(console_loglevel) != old_loglevel))
-
-Why "!pos"? IMHO, the handler is allowed to skip spaces when
-SYSCTL_WRITES_LEGACY is used. I think that ("!err" && "*lenp") check
-should be enough to make sure that some values were updated.
-
-Also I would skip the comparison of old_loglevel value.
-I would assume that a successful write disables the forced minimum_loglevel.
-
-> +		saved_console_loglevel = LOGLEVEL_DEFAULT;
-> +	mutex_unlock(&console_loglevel_lock);
-
-We will still need this helper function. But I would just do something like:
-
-	err = proc_dointvec(table, write, buffer, lenp, ppos);
-
-	/*
-	 * Successful write implicitly re-enables logging to the console.
-	 * Under SYSCTL_WRITES_STRICT, non-zero-offset writes return 0
-	 * without updating table->data, so require some read lenght.
-	 */
-	if (!err && *lenp)
-		force_minimum_loglevel = false;
-
-> +
-> +	return err;
-> +}
-> +#endif /* CONFIG_SYSCTL */
-
-Best Regards,
-Petr
