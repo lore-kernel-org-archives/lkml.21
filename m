@@ -1,78 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697826;
-	b=0M6I8mCpWsFd2WJjwmwJR0f3JEKalfEYDyWODidcMVo0iQSlpu0nfnqqJc7jg+nLSFXd
-	 RXcp/6LhZXVpQEY3yIM0/tibMr2dh0CQC1AHHzkb4tmMnqxu2cDW1Ei6kXNQe0QnanFD4
-	 FQRREiKfGFY9vYG5DhbI6Ni4YKVp43/R3zLEVUDaZWsqt6094F6ous3hh2jplLAQXL/SH
-	 kKRuZuSl4w92ymYO3vbnQtO1Q2g9/etMimpTToVr7IqCuRQxlsMxCI/X4Yr/yTpFiGOH0
-	 I4mMSS76I6Gb9Ud/AwE83ZoGdyzxCIGLylsmhpMkJhv0uLTncxzwwP/2VD1+/uDvQXQ==
+	t=1796697985;
+	b=lhDKu724l4CHeRjkzLfaPiu1cRw/cYWaFR2lyyps6bE8z+D08liXg4HmNOvwtA19vVqa
+	 rHX71IFMk2djkqt/yy9GX/y8PISQrGNqVorXIfDhZUgLbdxtC2hyk1nPnhiHp9XZovZSw
+	 I497nIdYHtcH/XkD63RY+t4SXyLfL/Vhrmn7WJJRSi+8SQjJRQWarEh8H5gUiuLhI4aQm
+	 nVYkfU0eSUoZLovNbRWCYJQL05OH1c241w7iG8h1zkl2GztM/quZ6rtLeqXYMJ0ojmXdJ
+	 hqE/p5I+j5YDjw6vWaNKTAMcckHI/qLlIhGCr5bMkpM8fO/FKX1yPYZ/adZw4HHyRkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697826;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=26eyt89mk1MHzw6sr2OyV8OBLebPhqQK3at3Z/aNQt0=;
-	b=xKqSNgrc6u+p5jHhO8Xm0VDIh/zKMU2NAtzqFm2hShHO8QrJPxnQGjGNjSeddcbyzBix
-	 38hBN5V+uSmzZrxBFbSWxe2wrGtmJFSeLdJqpArkZHqlSHPf5jVmg1DozEXUthEc+wmBW
-	 BWyvPpJqCxmRsnVfDH5vx9yfxV2Dn6pJJXiZ4n/am3H3g/0X0f7o45YLEJnghUwF4k92W
-	 rF2DEhj+gmWIkAqyLNxw/dTihSmGSivsHIkDAtzmEaLWSHP+K3/HDNeHCIb5nqZ+nbD3s
-	 l3lkpspQpDUJ4likxeSTvaTFtIR7xbetsiNXQ0PBP1aCrNydSXi1h3l+ssmxQLy/P+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697985;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x72Dahqc+ysFhPTJz3CW3Q184zRjh6GzuJDV/W2J1jI=;
+	b=zVVhyVGrmhRKpY4VoHA/V8sAq860I/4BJpJnLWLnKKuuJSJ6/NGhqYYHkfV/TeYn52h7
+	 Cx0352756CE3mXwWVzukXE6FWECQVusCUMg15Y3S0MTLoleqZTUvf1zBZnp/e70Ys258/
+	 hKEO07dEct/e0TY2gJXRN1ewRPdWHbesukw5hif/plHXh58hYrDUBGbS4ip0hfLxnyvdt
+	 hrU0Y9gRK5r+GVzUElYfWeLKxpQixWyU/B4ocfecur98ruRMeHHGMIZ6uw9U8dC1WLIfY
+	 1TiKmcuZ2oaO0LTiBqBv2igpMKKJYjLYHTMHbwjd1nDGsAHjkGHKidhBn+3h3vCr6Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=oxACWHD0;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D8B7606A699;
-	Tue,  8 Dec 2026 02:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D8B7606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w5EQeDyF;
+	arc=none smtp.remote-ip=91.218.175.121
+Received: from mta0.migadu.com (out-121.mta0.migadu.com [91.218.175.121])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A87606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A87606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=oxACWHD0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=oxACWHD0W4dmAJ/E2TMLK75TEzUOSpJMEL5jLimlyn1LgH1lTrrZIsV4sFxCtC8VxGGI4tos121Uy
-	 INN22hy0EuuGgxuEK0FwSyFsGLoly8hVjr4bj91Dv3HKxXIq0IVGY46gSqFMPm8MC52X+p5Csylkan
-	 X+xlEgx9fm+nvVBA=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b176ed8e94-be54d;
-	Tue, 08 Dec 2026 10:43:36 +0800 (CST)
-X-RM-TRANSID:2ee56b176ed8e94-be54d
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b176ecb225-12f1a;
-	Tue, 08 Dec 2026 10:43:36 +0800 (CST)
-X-RM-TRANSID:2ee96b176ecb225-12f1a
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jiaming Fan <fan.jiaming@hotmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w5EQeDyF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=LreibbROvPHcH4NQv8j7lQkRTI5qvOfeqwO1nhTViAg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796697982; v=1; x=1797302782;
+ b=w5EQeDyFBpzZiJiSX+Jzow48cQ2oha6dNxjdeFGsAW0tM7+sD+6/I8UC7Z0RteA1aiJk5n+9
+ d7PCh96o9IHtpBZDDJ7kI7LfsZN0upCtBTsoE5OQ74083p9SuEYXvBOLa8On/hdhSTxNPIsVA7h
+ PLifAFybmWiiSQ3OIVLajZZ4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id ce6726680af13a6c;
+	Tue, 08 Dec 2026 02:46:22 +0000
+X-Mizu-Trace-ID: ce6726680af13a6c
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 10:46:09 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: ramses@well-founded.dev
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jiri Bohac <jbohac@suse.cz>, Eric Dumazet <edumazet@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Zhao Gongyi <zhaogongyi@bytedance.com>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/2] vhost_net: do not spin on TX errors that a retry cannot fix
-Date: Mon,  7 Dec 2026 18:43:20 -0800
-Message-ID: <20261208024322.10786-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207085801-mutt-send-email-mst@kernel.org>
-References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com> <20261207085801-mutt-send-email-mst@kernel.org>
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Shuah Khan <shuah@kernel.org>
+Subject: Re: [PATCH net-next v3 2/2] selftests: bonding: test that the ARP
+ monitor keeps UP slaves when it starts
+Message-ID: <axdvcfhi-Bj7EG4S@fedora>
+References: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
+ <20261206-bonding-arp-reseed-v3-2-fb916bc02d26@well-founded.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,40 +72,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-bonding-arp-reseed-v3-2-fb916bc02d26@well-founded.dev>
 
-[Resending with the lists on Cc, the first copy reached Michael only.]
+On Sun, Dec 06, 2026 at 12:24:38PM +0200, Ramses de Norre via B4 Relay wrote:
+> From: Ramses de Norre <ramses@well-founded.dev>
+> 
+> Test both ways the ARP monitor can start after enslavement: bond up, and
+> arp_interval replacing miimon. Both fail without the previous patch.
+> 
+> Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
+> ---
+>  .../testing/selftests/drivers/net/bonding/Makefile |   1 +
+>  .../drivers/net/bonding/bond_arp_monitor_start.sh  | 145 +++++++++++++++++++++
+>  2 files changed, 146 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
+> index 46d9fede59185..12276c942506e 100644
+> --- a/tools/testing/selftests/drivers/net/bonding/Makefile
+> +++ b/tools/testing/selftests/drivers/net/bonding/Makefile
+> @@ -6,6 +6,7 @@ TEST_PROGS := \
+>  	bond-break-lacpdu-tx.sh \
+>  	bond-eth-type-change.sh \
+>  	bond-lladdr-target.sh \
+> +	bond_arp_monitor_start.sh \
+>  	bond_ipsec_offload.sh \
+>  	bond_lacp_independent_control.sh \
+>  	bond_lacp_prio.sh \
+> diff --git a/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+> new file mode 100755
+> index 0000000000000..0676a3ff189f9
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+> @@ -0,0 +1,145 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +#
+> +# Check that the ARP monitor keeps UP slaves up when it starts after they
+> +# were enslaved: on bond up, and when arp_interval replaces miimon.
+> +#
+> +#  +------------------------+
+> +#  |  bond0 192.0.2.1/24    |  h_ns
+> +#  |  eth0          eth1    |
+> +#  +---+-------------+------+
+> +#      |             |
+> +#  +---+-------------+------+
+> +#  |  sw0           sw1     |  sw_ns
+> +#  |  br0 192.0.2.254/24    |
+> +#  +------------------------+
+> +
+> +# shellcheck disable=SC2034,SC2329
+> +ALL_TESTS="
+> +	arp_monitor_start_on_open
+> +	arp_monitor_start_on_interval_set
+> +"
+> +lib_dir=$(dirname "$0")
+> +# shellcheck disable=SC1091
+> +source "$lib_dir"/../../../net/lib.sh
+> +
+> +require_command jq
+> +
+> +# Assigned by setup_ns.
+> +h_ns=""
+> +sw_ns=""
+> +
+> +ARP_INTERVAL=100
+> +# Longer than arp_missed_max intervals, so the enslave seeds are stale.
+> +ENSLAVE_WAIT=1
+> +MONITOR_WAIT=1
+> +
+> +setup_prepare()
+> +{
+> +	setup_ns h_ns sw_ns
+> +	defer cleanup_ns "$h_ns" "$sw_ns"
+> +
+> +	ip -n "$sw_ns" link add br0 type bridge
+> +	ip -n "$sw_ns" link set br0 up
+> +	ip -n "$sw_ns" addr add 192.0.2.254/24 dev br0
+> +
+> +	for i in 0 1; do
+> +		ip -n "$h_ns" link add "eth$i" type veth \
+> +			peer name "sw$i" netns "$sw_ns"
+> +		ip -n "$sw_ns" link set "sw$i" master br0
+> +		ip -n "$sw_ns" link set "sw$i" up
+> +	done
+> +}
+> +
+> +bond_create()
+> +{
+> +	ip -n "$h_ns" link add bond0 type bond mode active-backup \
+> +		primary eth0 primary_reselect failure \
+> +		arp_ip_target 192.0.2.254 "$@"
+> +	defer ip -n "$h_ns" link del bond0
+> +	ip -n "$h_ns" addr add 192.0.2.1/24 dev bond0
+> +}
+> +
+> +bond_enslave()
+> +{
+> +	ip -n "$h_ns" link set eth0 master bond0
+> +	ip -n "$h_ns" link set eth1 master bond0
+> +}
+> +
+> +active_slave_get()
+> +{
+> +	ip -n "$h_ns" -d -j link show bond0 | \
+> +		jq -r '.[].linkinfo.info_data.active_slave'
+> +}
+> +
+> +link_failures_get()
+> +{
+> +	local dev=$1; shift
+> +
+> +	ip -n "$h_ns" -d -j link show "$dev" | \
+> +		jq '.[].linkinfo.info_slave_data.link_failure_count'
+> +}
+> +
+> +active_slave_is()
+> +{
+> +	[[ $(active_slave_get) == "$1" ]]
+> +}
+> +
+> +slaves_check()
+> +{
+> +	local dev
+> +
+> +	slowwait 5 active_slave_is eth0
+> +	check_err $? "eth0 did not become the active slave"
+> +
+> +	sleep "$MONITOR_WAIT"
+> +
+> +	active_slave_is eth0
+> +	check_err $? "eth0 is no longer the active slave"
+> +	for dev in eth0 eth1; do
+> +		[[ $(link_failures_get "$dev") == 0 ]]
+> +		check_err $? "$dev went down when the ARP monitor started"
+> +	done
+> +}
+> +
+> +arp_monitor_start_on_open()
+> +{
+> +	RET=0
+> +
+> +	bond_create arp_interval "$ARP_INTERVAL" arp_validate all
+> +	bond_enslave
+> +	sleep "$ENSLAVE_WAIT"
+> +	ip -n "$h_ns" link set bond0 up
+> +
+> +	slaves_check
+> +
+> +	log_test "ARP monitor started by bringing the bond up"
+> +}
+> +
+> +arp_monitor_start_on_interval_set()
+> +{
+> +	RET=0
+> +
+> +	bond_create miimon 100
+> +	ip -n "$h_ns" link set bond0 up
+> +	bond_enslave
+> +	slowwait 5 active_slave_is eth0
+> +	check_err $? "eth0 did not become the active slave with miimon"
+> +	sleep "$ENSLAVE_WAIT"
+> +	# arp_validate and miimon cannot be set in one request.
+> +	ip -n "$h_ns" link set bond0 type bond arp_interval "$ARP_INTERVAL" \
+> +		arp_validate all
+> +	check_err $? "Failed to switch to the ARP monitor"
+> +
+> +	slaves_check
+> +
+> +	log_test "ARP monitor started by setting arp_interval"
+> +}
+> +
+> +trap defer_scopes_cleanup EXIT
+> +
+> +setup_prepare
+> +
+> +tests_run
+> +
+> +exit "$EXIT_STATUS"
+> 
+> -- 
+> 2.56.1
+> 
+> 
 
-On Mon, Dec 07, 2026 at 08:58:01AM -0500, Michael S. Tsirkin wrote:
-> So we are trading a ton of performance for ... what exactly?
->
-> You send a ton of bad packets, break your networking. Why is this an issue?
-
-Fair point for patch 1. It costs throughput in exactly the case the
-retry was added for, and the case it fixes only hurts the guest that
-sends the oversized frame. As Jiaming pointed out, Zhao Gongyi's tun
-patch [1] makes tun reject such a frame with -EMSGSIZE, which both
-handle_tx_copy() and handle_tx_zerocopy() already drop. So I will drop
-patch 1.
-
-Patch 2 has no such cost: -ENOMEM still falls back to the single packet
-path, and only -EINVAL/-EFAULT from vhost_net_build_xdp() are dropped.
-The reason I still think it is worth having is that the same malformed
-header is handled differently depending on sndbuf. With a limited
-sndbuf, tun returns -EINVAL and vhost drops the packet. With the
-default unlimited sndbuf (XDP batching), the descriptor is put back and
-retried forever, so a single bad packet, e.g. from a guest driver bug,
-stops that TX queue until the device is reset, and the worker spins
-meanwhile. The guest only hurts itself, agreed, but the batching mode
-should not turn a dropped packet into a dead queue.
-
-If that is acceptable, I will send v2 with patch 2 alone (also fixing
-the missing \n Jiaming noticed and the now unneeded vhost_tx_batch()
-call before the drop).
-
-[1] https://lore.kernel.org/netdev/20261129020508.70428-1-zhaogongyi@bytedance.com/
-
---
-Haishuang
-
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
