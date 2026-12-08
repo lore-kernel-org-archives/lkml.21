@@ -1,103 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768913;
-	b=L/400gyPUc65G87YwvWW+xWjoS4I+PnOA4FUf2ZmKCyHhrOKp4eAVE2DvD+G00913ZXN
-	 p+R9wy0MHrSzdnQXcPAWZ2V2jxWbw5XtSRv1h/XQqKGshhhf842SLCY5ZIkkfWeZs6m5L
-	 1HV5tHh+hGdh4tBQwkTRnwkYPHXKpWUJ2QdK76WY4y1X6fblk3ewpKDIVcOS9mjNHiFZU
-	 kYJSNwZXzZaAVzurRu4I3z7jlP1K4IebgSvHuU2TRrBu6VsovUoXm9JMNxPGVorHq2uuf
-	 CKDiwh70LUZMI/IMbBDf2wSv+jGNbCGEX6cSdRYt4hrpQurFaa70mdXim8MsNOnVMiQ==
+	t=1796768966;
+	b=p9l5R6MkRa0s9M2c7tr0kh0c2o63k7gqezVgq+19QwIBkUA1CHcUffwy5gh9dIUjwsIq
+	 M08kLnoHzgHbvPd/XiDDpM31cVyRKgVbPWWndb6UZdJ+TKy0g6XM5xI2o++lAwUnZ8gCz
+	 i6CQPfeEGT6WW6F0vboweyElabp11VpMeou9jbIabC7n0UgrOIN6j6zJbvtIMlbxiHJco
+	 XQEary4BLLrF3KaCAcPn9Qb99vhh8FnbAyObR0PtfMiMFNatK7LCnQb0wOGOPYOCUx3YZ
+	 FPnapDJbju5FZZCLHhFXDeoR1PcQAD3IZp33WKbLH0X8D/CisDYAYrIHQ1voqF2SBbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768913;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=y+klesjqG6C4/xzun9qXFrJAdLsPcQ8FYR2RHhyAZSA=;
-	b=sxMnkaBC1R6o9clQKHah6dxzWUMQdiGO+1Kcl4BfuTc9Z74C8qFdD1/003MwACSJMYPk
-	 OLBnRGqKT9pux2i9rze+lMuaOPVjlR0zfrrxw/L7HYqWZCOlDD/8HmVASZPDNX6qh2xuK
-	 53mSqRQAxgu9OfEnnB4UYRFAkJ4FzNSLjRWLl9W61lGwxUqHYE8N8ejNYSHSxq8y9qm6C
-	 GU5TgVSd4HLka+0e8zVS/RxVG25b6kZiIj1VQczqy2UfIMMOPWgT/FlEHlXECEhhjVA52
-	 C/buPveu716vM2MFdzvi1exygXggvNMVPyC6BowFvvgN+7J/y065KV64w0PZFovBoYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768966;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=7HnkyN+K9jL++6SatfG97DESVxe2++bgNhYc2GfzjW8=;
+	b=Udi2z3xvEHTJ+qBCLH9fFAJNYTW9ZV+pSQYEKfbfVVc74t+Jq2vqz+PFsaTO2UKTnaZR
+	 /70kQ1ItLqkKadF8zevYLYdQZ20TEGLiU+4XbYp5SJTPsOOj+UUyt7h6IE9MRCNSWnyai
+	 Q6Lw+K86+SSVgZaJTqfLSHEBzaI3PG8r34wPkfi15fUeDaK4Vmyr5n9nJZZjP8Iw2QQEr
+	 3QEPxvfriBo3h8k5QCavGuY+Y1GowOndSLT7Y0D5VC+LpgtTegEjuD6JtVPKYizo515wO
+	 /aKZ6lZO4IcyWutAnvwPAdlvaLjgZ0GByRFx0e81+zclJFubrZgOduNklRaU/L08EHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Yywh0KGE;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OM18Rc06;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0AB606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:28:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB0AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC6D606A31D;
+	Tue,  8 Dec 2026 22:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Yywh0KGE
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c516a192844so31371666b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 14:28:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796768911; x=1797373711; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y+klesjqG6C4/xzun9qXFrJAdLsPcQ8FYR2RHhyAZSA=;
-        b=Yywh0KGEGr6NLAbv0QWZ6sTClsfQuNtWdGhvZIC6Nowy9IdTKMbNUM3B8svPMqctl8
-         dtOEgfncBVFYr93qZEn1lTcOGPQzzhPsdcs0hJk/JHFnKllG4+2LOmR2ZdR1fIYH1rp3
-         MeDCnA4ppJwdeorShDqicMaajZC6vgvP8+SbDhnQbflhVtdyAGPSdhhV56YiH5ii6HMb
-         eU+th6SMGDNcaqWqRMfErfKlXzNTQk0PvG1w8xBLj14dfD5Zb3ANRuaQIgJZ9LVp0+mH
-         KC9Ws/8D/mrrFlwyhHkJMEAooKrWDn0zMESm8DG/2V62L/+iZ5OrOoDwOfpLf+ITxmxa
-         6psw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796768911; x=1797373711;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=y+klesjqG6C4/xzun9qXFrJAdLsPcQ8FYR2RHhyAZSA=;
-        b=cMrCPxFX+pNUquj6ZUDEDW3CIS2mUzEsDFuLHYRbJEvYnJ3N/KA8CDt5+3MIss5GbZ
-         ydJlHpI1KZtPZLuBnPwGY4LNiwatiPeZ7GAAogivxgC+FgklSAxK6IWIIXb0ZrnMFqKC
-         aBmSbx7iev/tVtt01LJEI0CDfPVLjOYM6bTlLO7NB6wK+5pYT96EMRWWC9TtJcZHxyNy
-         Wi9ebvDOIrpIFgmK7Iui/OfLw0ZxDXHxR6h4YYmP4ua9Udcp1r6KP7Sx48bqirP7I1GP
-         Dgnxg3EwhAiLvATnUIeqPIxyDfXoqOQGqdkbuLH2Dkv3LiE3ljJ5CST8A7FksJHCKuLZ
-         dGew==
-X-Forwarded-Encrypted: i=1; AL+hErHKgzr33PrFs69hmIe+5lo6BYuPVyFRbctK+wamkQoSCR77ALrjvbrKSBC22GJggw/qvykKDLRg/CtAB3U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHN3S8J0xIBb+TRCvvLhR0e8tIYOCM4CJcvwtvIpXOXR62gZGjo
-	n2tqnuMCpPAQJoxHwBHWDbCy1bhu1fV8K7Zqtj+kd1+oi3xlIaM/EMzH6lQU8Pq+aw==
-X-Gm-Gg: AZFdTZcMBMHayFQbe682un+nOtdo9WnbXny+t7oYjzYP9rytCf3piLKEAcrH8MNBTAs
-	ygbVs7MPIX+2dkCdqrPD4ibi+pGRaoNk3CW9K1r+AgssmRLBgjZRTOLUSO4TTATKiBncgH/pTWO
-	LAwW5oigkm2TCSjFOw9RV/2TQgRIVQp4PdSq8ha7Ev8kNlPx5lSGjQZXxta3uoEShsFgZTY5W2j
-	ujBiQCW8MiFWrdwyGFZ/Q/ZHh7pxm5OQJd7GeuhFWPUz2hwjICRtLIJf7L5ac9XfX6+tUFCh06K
-	5aKrj/ONcRvkaTfbqmAAFoMKkFxPyigdsDfkFjMHKl1QgYtkPLNJUrZcDY0F82BXIIhJTNVb6Pz
-	Q3VT6U/A5uGxLCdmdwXEOn46pCW5kKKk9DRDzICOZoZoRC2MnFCLs6moXlCmRnelOZzu+sg7k9j
-	zcg92N2upQPsvI1xG6BilAAGjBYK+Le3VZNSqGUBH2+O8uHMf7orPdytKVyz0mG4f36dFIqSYqQ
-	mQSJojWvWym3z3blHmCl/SVEpAJwl7A3cv0Ycm8s/UjqAhOZRirgqqNElbcI3TccEzbs+RiSjh/
-	cUhTD/bjVXsI0TcXnhddYToqJL/PTHa9Fw/Ox3G6R8vspzv6IfJZaDshqxCFMD55n/IrOK40OU8
-	cXTkjQUFM
-X-Received: by 2002:a17:907:7917:b0:c55:66c3:72 with SMTP id a640c23a62f3a-c5596236af8mr67897866b.11.1796768910732;
-        Tue, 08 Dec 2026 14:28:30 -0800 (PST)
-Received: from google.com (202.70.147.34.bc.googleusercontent.com. [34.147.70.202])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c98646sm17510066b.79.2026.12.08.14.28.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 14:28:30 -0800 (PST)
-Date: Tue, 8 Dec 2026 23:28:26 +0100
-From: =?utf-8?Q?Pierre-Cl=C3=A9ment?= Tosi <ptosi@google.com>
-To: Andrey Konovalov <andreyknvl@gmail.com>
-Cc: Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
-	Alexander Potapenko <glider@google.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Jeff Xu <jeffxu@chromium.org>, kasan-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org
-Subject: Re: [PATCH 4/4] kasan: unpoison vmalloc with page-granularity
-Message-ID: <axhwxRrbALCq1Zto@google.com>
-References: <20261201-kasan-poison-pages-v1-0-6b262a1e4c2f@google.com>
- <20261201-kasan-poison-pages-v1-4-6b262a1e4c2f@google.com>
- <CA+fCnZenGVUkpvcn6PigumRk=aAG3CnZTRZnFHuFj2bXsOn8Cg@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OM18Rc06
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L09Xf246312;
+	Tue, 8 Dec 2026 22:29:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=7HnkyN
+	+K9jL++6SatfG97DESVxe2++bgNhYc2GfzjW8=; b=OM18Rc06/WmmqtIqrkjox8
+	zVt1ko2Uf2OhwC1To6lxM85v4qyn1tpF1WCBji6nj0MGe+xKwfa9qK8VOPB1BIl0
+	UsIIfIcwebYp7KNz+1ufZBsZzQxuIJq22/HBlg2AYIZiuucthIGEhks6e/X4TXzh
+	TEUAQn4VUt4tvJs0Qib7Wv6U5Dh81X3NWUo0Rp4u0lImNSuNyuuO4Tca+8ZFIRze
+	ycPLpxWS+hhXptWhKUvaqn+0fw8ZEjLKrqYWBbpKs+IVUCuKVnLaA9IyuYDjcQLe
+	DjLOklsuoMS3v/DxKG9d0pX2pPOw4PGV7tu7FaK2vC4Q362apaxkdnR95Zhw2ybg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qrevc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 22:29:24 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KnGUi523599;
+	Tue, 8 Dec 2026 22:29:23 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6jdk6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 22:29:23 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8MTMCq12649098
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 22:29:22 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0AE5E58062;
+	Tue,  8 Dec 2026 22:29:22 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3C9505805E;
+	Tue,  8 Dec 2026 22:29:21 +0000 (GMT)
+Received: from [9.61.161.8] (unknown [9.61.161.8])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 22:29:21 +0000 (GMT)
+Message-ID: <02be0cc7-335a-4bf0-bb10-2dfc26066fc6@linux.ibm.com>
+Date: Tue, 8 Dec 2026 17:29:20 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,71 +85,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CA+fCnZenGVUkpvcn6PigumRk=aAG3CnZTRZnFHuFj2bXsOn8Cg@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/7] s390/vfio-ap: bound the wait for queue reset
+ verification
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261208103550.408508-1-jjherne@linux.ibm.com>
+ <20261208103550.408508-4-jjherne@linux.ibm.com>
+Content-Language: en-US
+From: Anthony Krowiak <akrowiak@linux.ibm.com>
+In-Reply-To: <20261208103550.408508-4-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: sj7M3T_yKTXLw2MbKCVQR4DtrUtzJ2j_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4MCBTYWx0ZWRfX8+X3Z+izhyzD
+ vVZB5znX+iQH912tVtiZu5MEaGt+vu77HbvhkaDZC/cSNbG8CRwljFLOlhcOPWDRcFYky07JOp4
+ UAR6Spw7UTnZpPeWHL7GpeAx41Yb1v/Vao5Vqx710RVsyUv3erKc3QRt3YIMe18hVHWWLfwmfAq
+ fR0Ga0ED9Yc1tgGjwJUgMNQQuJkg5tlLgzjFwWDo/7K+PQBq3i/09lOs/ha2X/oIja7MTn/7Wsd
+ ivVpCNZxtcJumWipzWSaarxSWKdSd5HGu4cueaTXIlVnG3JuIIy5bNlTbu105RuFo8Rj7Gty7hS
+ OoF2i6ycb67T4frIczjinkjwHTRcS11OILeduKHm86oDi1uOWyyn4WYZEYSUaPA0xDL2GzNcUfA
+ Gh5Pu3dLcVul+eG7os7THEpjfds0Hlk/H3F26a0STj0r8phpqll1Xw/VKwMnQdxS4kOR8iDU5t+
+ 3gXPBIciUsfH6JOTtRQ==
+X-Proofpoint-ORIG-GUID: sj7M3T_yKTXLw2MbKCVQR4DtrUtzJ2j_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4MCBTYWx0ZWRfXzHFouNOhT2U4
+ aSbeBNR6F2hxA7czIO2SntN6sJIC8iPoHMJXZ7ZHwTexcdM0zZ/fbQAxEgLsdUmL1Fjw/BRuZfr
+ bRU3PwnQUMlLOR/tv+uf6/bTjENOGwk=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1884c4 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=QuxrKLKGPk0XRHWkT4sA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080080
 
-Hi Andrey,
 
-On Tue, Dec 08, 2026 at 08:50:38PM +0100, Andrey Konovalov wrote:
-> On Tue, Dec 1, 2026 at 5:00 PM Pierre-Clément Tosi <ptosi@google.com> wrote:
-> >
-> > [...]
-> >
-> > diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
-> > index 8efe6b1f88a7..c25268b76569 100644
-> > --- a/mm/kasan/hw_tags.c
-> > +++ b/mm/kasan/hw_tags.c
-> > @@ -331,6 +331,7 @@ void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
-> >                                 kasan_vmalloc_flags_t flags)
-> >  {
-> > [...]
-> > +       if (PAGE_ALIGNED(pos)) {
+
+On 12/8/26 5:35 AM, Jason J. Herne wrote:
+> apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
+> Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
+> reset to complete") removed the time limit, because the architecture
+> defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing the
+> AQIC resources could let a still-active queue write to a reused NIB page.
 > 
-> Do any callers pass unaligned start? If not, shall we WARN_ON() on
-> unaligned start and then always do kasan_unpoison_pages() for the head
-> part?
-
-Yes, unfortunately there is one corner case: __kasan_vrealloc() on growing
-reallocations, which calls __kasan_unpoison_vmalloc(addr + old_size, ...) so
-that it skips the older allocation while unpoisoning the remainder.
-
-I like your idea and this motivated me to look deeper into __kasan_vrealloc().
-
-Specifically focusing on HW_TAGS, I note that
-
-- its call to __kasan_unpoison_vmalloc() really only needs the kasan_unpoison()
-  call guarded by kasan_vmalloc_enabled(). The poison_[page_]redzone() and
-  unpoison_vmalloc_pages() that follow are wasted effort because the first alloc
-  already poisoned the redzone and marked the vmalloc pages as tagged.
-- the shrink case calls __kasan_poison_vmalloc() but hw_tags.c makes it a no-op!
-  As a result, I think that OOBs could be missed (TBD if that's reachable)
-- the grow case uses round_down() instead of round_up(), I'm assuming because of
-  the lack of a kasan_unpoison_last_granule(), but that makes HW_TAGS re-tag
-  what used to be the last granule twice
-
-I was about to suggest that we replace the common __kasan_vrealloc() with
-"specialized" variants, like we already do with __kasan_[un]poison_vmalloc().
-But I'll first address the above issues in a separate series before introducing
-the variants, and then rebase v2 of this series on top, so that we can drop the
-PAGE_ALIGNED(pos), if that works for you.
-
+> That left the loop with no exit if the reset never completes. This can
+> happen when TAPQ keeps returning a busy/reset-in-progress response, or
+> when the ZAPQ is repeatedly rejected with reset-in-progress or
+> state-change-in-progress (or the queue keeps reporting an asynchronous
+> association failure) and is reissued on every pass. The work item then
+> spins forever, and anything that flushes it, such as
+> vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
+> forever with it.
 > 
-> If unaligned start is possible, we can still use the optimization for
-> the middle page-aligned part, right?
+> Give up after 2 seconds. A timeout does not confirm the queue was
+> reset, so do not free the AQIC resources, which leaks the pinned NIB page
+> rather than risk a write to memory that has been reused.
+> Record the last TAPQ status in q->reset_status, substituting
+> AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
+> considered passable and the reset callers report -EIO.
 > 
+> This keeps the original safety property (never free resources for a queue
+> whose reset is unconfirmed) while removing the hang.
 > 
+> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> ---
+>   drivers/s390/crypto/vfio_ap_ops.c | 15 +++++++++++++++
+>   1 file changed, 15 insertions(+)
 > 
-> > +               unsigned long nr_pages;
-> > +
-> > +               size = round_up(size, KASAN_GRANULE_SIZE);
-> > +               nr_pages = size >> PAGE_SHIFT;
-> > +               kasan_unpoison_pages(pos, nr_pages, init);
-> > +               pos += nr_pages << PAGE_SHIFT;
-> > +               size &= ~PAGE_MASK;
-> > +       }
-> > +       kasan_unpoison(pos, size, init);
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+> index dfb3928d4dc2..39bf15480437 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+> @@ -31,6 +31,7 @@
+>   #define AP_QUEUE_IN_USE "in use"
+>   
+>   #define AP_RESET_INTERVAL		20	/* Reset sleep interval (20ms)		*/
+> +#define VFIOAP_RESET_TIMEOUT		2000	/* Max wait for reset to complete (2s)	*/
+>   
+>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev);
+>   static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
+> @@ -1982,6 +1983,20 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   	q = container_of(reset_work, struct vfio_ap_queue, reset_work);
+>   	memcpy(&status, &q->reset_status, sizeof(status));
+>   	while (true) {
+> +		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+> +			/*
+> +			 * Reset timed out. The queue could still be active so
+> +			 * leak AQIC resources rather than risk wild DMA write.
+> +			 */
+> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
+> +					    AP_QID_CARD(q->apqn),
+> +					    AP_QID_QUEUE(q->apqn));
+> +			memcpy(&q->reset_status, &status, sizeof(status));
+> +			if (!q->reset_status.response_code)
+> +				/* Record BUSY status so queue is not passable. */
+> +				q->reset_status.response_code = AP_RESPONSE_BUSY;
+> +			return;
+> +		}
 
--- 
-Pierre
+I still have a concern with placing the timeout check at the top of the 
+loop.
+
+Consider what happens when apq_status_check() returns -EAGAIN
+on the timeout iteration:
+
+If the code re-issues ap_zapq() and it succeeds, it sets
+q->reset_status.response_code = 0 (initiated).
+It hits continue, looping back to the top where
+elapsed >= VFIOAP_RESET_TIMEOUT is immediately triggered.
+It exits without ever calling msleep() or ap_tapq() to verify the
+new ZAPQ completed successfully. Because reset_status.response_code is 0
+from the ZAPQ, you have to artificially override it with
+q->reset_status.response_code = AP_RESPONSE_BUSY. Furthermore, an
+asynchronous zeroization was just initiated, but the worker exits
+immediately and leaks the AQIC resources.
+
+I think checking for timeout after evaluating the TAPQ status, but 
+before re-issuing ap_zapq() is cleaner and resolves the issue
+of freeing AQIC resources when a ZAPQ succeeds. I suggest:
+
+1. Call msleep(), ap_tapq() and apq_status_check() at the start of the
+    loop.
+2. If ret == 0 or ret == -ENODEV, free the AQIC resources and return
+    immediately.
+3. If ret == -EIO, record status and return immediately.
+4. If ret is -EBUSY or -EAGAIN, check
+    if (elapsed >= VFIOAP_RESET_TIMEOUT):
+    * If timed out, record the actual TAPQ error status and return
+5. If time remains (elapsed < VFIOAP_RESET_TIMEOUT) and ret == -EAGAIN,
+    re-issue ap_zapq() and continue to the next iteration.
+
+This ensures:
+
+* A reset that completes on the final cycle is always recognized.
+* No orphaned ZAPQ is initiated right as time expires.
+* reset_status always holds the real TAPQ status
+
+
+
+>   		msleep(AP_RESET_INTERVAL);
+>   		elapsed += AP_RESET_INTERVAL;
+>   		status = ap_tapq(q->apqn, NULL);
+
