@@ -1,87 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745752;
-	b=rj45kHmIo8Pp/fQyk7qe9FeCLiiGPFDMO8CRNvXqIknIkxBluoHfrDEF5M08nPkFehiE
-	 L0tHvA9rpHdN0xrXdlMOTc+KtFE/kUt1lfHayp+8smBIsO/314WLK44z0SLHeW6PM/ro+
-	 C4f0+tivtzEJRSNRFgkunllHBBAYxM1uF1QHMyvxx2pPi1uYhSzmt5/SF7BaJq7k3pgY5
-	 llwCz42Cfq4NbrxRwe94W0ssPdCwkUzzDh8TQWtRwyrMSXrtybAmkm2LfifRuFjg7ONJD
-	 iSIxFqeMnQkPadepcP6QqsowEW4CJL6A0nJMu1TpYOXz5MfQ2txcE+Mi2emMiiHuz9Q==
+	t=1796745762;
+	b=sHBBLBHVjrrvxL22evcizqsjqeLPSE5YA334K3m7kwTG0+F/gdCskgEq/DR7SDuzUVqp
+	 No9tm50h0/gZq05KDpMwzUbEoZvYnptjMom+j7SEtJir2c/d7oAjdb6Mw9/lpM48M9/Ks
+	 IVAZtusiXNXbEEhmtzvkk4iKkhUz+Tiajx1egQuS/xgHUBtR0pRglHbA1GN3xHkTx7h8P
+	 Lhpj0PFanmNrpOC1C7mV1bsRSqY9Is/TcM6ke0mKkesM0hTBqhu2XJLd+Zy9APHoV7YFR
+	 59xGOx914MS/ZYEEdKYlGQjWPZRI27++4HqEh1NRArpdIUXrWDPkMWB0E7vEq9dYGRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745752;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
-	b=U5S9Mzx57R04opUWo6IuW/eUHqxc10qVEW9jQd8PefMFH4uGKTxzvKyfNDnYNVdyGCQq
-	 /OpgsHAGLIQ7VWFqk4uVNSfTHb3cQBE6kwevIYgVeluzl5VYh03ziRdDUoPjs7hOYKgi8
-	 1hvcoiHR/t2nNANevp1liaqfx4MhVNHUM3mwnNmx8F617OuLwPsljfoIWjyoSXs6G7n6C
-	 Kt4GOyUgK3DLGJmOqYPjFsWxYeHEH+iEB6x7jKIpD7sv0WsuAuCjEBO36hChfoIHv7TTT
-	 Uw6KMaNrjW5jzZ6Zw8y+uimtiW0mJeHMoE8V5xVeIafZFZYi4o07dT5mJxDeh4q/Evw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745762;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=S7SOFdiO/lJ10coU6YbNBYBFatym0QCiQG+JzMst6q8=;
+	b=I32qKZV88PiYnQUm/BRfnRegXQJTZLOr+MKDOWEcMYUlgaXEoC+BjZIKLEpr5PSH8D07
+	 9W3cqYAh6NI2uaMQmLxTqfghGNYOfxvX2A97J7ql9EdFJfY2ImmeChAN6NVChzd/6KTjB
+	 1cBtkTU43ZIeTJvooUqURRBvVcLJFrvp1qxVPOFmDPTxBwZTc7inOv7Z1sSuzXP9m1epP
+	 PcVEEOLTJ9yUwdDWiKVvHiJ4QW87EJ/wNjZe4FpaTlQcLZl0P8IUGDUQZKXd8lDSGvGSq
+	 xEsplVJG6562ypSnvno1I07chERQ/Pkf0rt0mywTsjKslWh9yBy8H1Fr51MzX67a6tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL6kxNwq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZUzG6wA4;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA802606BABB;
-	Tue,  8 Dec 2026 16:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EBF60A5BCF;
+	Tue,  8 Dec 2026 16:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94EBF60A5BCF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL6kxNwq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 167361F0092B;
-	Tue,  8 Dec 2026 16:02:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745751;
-	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HL6kxNwq9jkj1CEA1patnzq49osYdAv3KTBDvTiBHFWpm5YiTSybI7VpdlUK4BLKf
-	 OrDTcvAAw8HiL2goSzYEa+RyJUj8/yTGzYrRL8k+zJo89eVTj2CArRuwubJ+713iDb
-	 iamM4F+55PiBaC7G/fnWtuZI2kX4zvPYo04CrzCAkdxYWLQLUMkZIXx2SEsDLnORbN
-	 8lKurwfJj/t5s065+iF4w5x6EkuK7Ump7+g4Yfy8q/vk8Fm4m4jOsM2h+ipxoO6gaT
-	 0B+zQHEaGtoMU6toC6ESQRStsEEPxGXdx7JtPRHopgrQ7RuromfCvTxhznO4csUJxU
-	 vVT4nSXUfdslw==
-From: Leon Romanovsky <leon@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZUzG6wA4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=S7
+	SOFdiO/lJ10coU6YbNBYBFatym0QCiQG+JzMst6q8=; b=ZUzG6wA4lfed6hV7xp
+	JINzSes8P2RFKuY1K49Vv8HBvaL77TdyqN80qg1faF/NJ0xudGdqFwoiquON6gPc
+	cZgMD8ixbsbiMmf9N/YDA8hv4gZB8QuGUlbKYu3OytHDvpPaOC8oCCo+IDMLXm7C
+	8ngbLuwX7xJ/GUud+Zobzv7jM=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAHxZgWKhhreGXAKg--.51296S2;
+	Wed, 09 Dec 2026 00:02:30 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Hans Verkuil <hverkuil@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH 18/19] Input: serio - use the compatibility driver attachment API
-Date: Tue,  8 Dec 2026 18:01:28 +0200
-Message-ID: <20261208-usb-fixes-v1-18-61674379a6f3@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] media: go7007: pin HPI driver module while video device is open
+Date: Wed,  9 Dec 2026 00:02:12 +0800
+Message-ID: <20261208160213.2223176-2-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208160213.2223176-1-zihengw03@163.com>
+References: <20261208160213.2223176-1-zihengw03@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,79 +64,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgAHxZgWKhhreGXAKg--.51296S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGw48ZrWkGFy7Zr1xXr1fJFb_yoWrWw4fpa
+	yUAFyjyr45Jr4UWan7G3Wqka4fKwn3Aay3Ca4fZ398ur15t3y7uF4jqa4UGr13Gay7J34x
+	tr1jvr9rZa4UCr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZL0nUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hdwwGsYKhcISwAA3E
 
-From: Leon Romanovsky <leonro@nvidia.com>
+go7007_v4l2_init() registers the video device with video_register_device(),
+which sets vdev->cdev->owner to go7007_fops.owner (the go7007 core module)
+rather than the HPI bridge driver module (go7007-usb or saa7134-go7007).
+If the hardware is disconnected while a /dev/videoN fd remains open, the
+HPI driver module can be unloaded before the last fd closes; when
+go7007_remove() subsequently runs, it dereferences the unmapped
+go->hpi_ops structure and calls go->hpi_ops->release() in unmapped module
+text.
 
-Manual serio binding holds serio_mutex, but generic sysfs probing does
-not take that mutex. The two paths can race while updating driver state
-or cleaning up a failed probe.
+Add an owner field to struct go7007_hpi_ops, populate it with THIS_MODULE
+in go7007-usb and saa7134-go7007, and register the video device via
+__video_register_device() with that owner so open file descriptors keep the
+HPI driver module (and thus go7007 core) pinned until after v4l2_release()
+completes go7007_remove().
 
-Use device_driver_attach_unrestricted() after the port ID check to
-centralize binding and cleanup. Acquire the device lock with
-device_trylock() to exclude generic probing, returning -EBUSY instead of
-waiting while holding serio_mutex. Map legacy -1 connect failures to
--ENODEV in the probe callback so they are not reported as -EPERM, while
-preserving errors returned by the attachment helper.
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+Fixes: d5d3a7cc127d ("[media] go7007: fix unregister/disconnect handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/input/serio/serio.c | 29 ++++++++++-------------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+ drivers/media/pci/saa7134/saa7134-go7007.c | 1 +
+ drivers/media/usb/go7007/go7007-priv.h     | 1 +
+ drivers/media/usb/go7007/go7007-usb.c      | 2 ++
+ drivers/media/usb/go7007/go7007-v4l2.c     | 3 ++-
+ 4 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/input/serio/serio.c b/drivers/input/serio/serio.c
-index 54dd26249b02..f239217d7de4 100644
---- a/drivers/input/serio/serio.c
-+++ b/drivers/input/serio/serio.c
-@@ -83,26 +83,15 @@ static int serio_bind_driver(struct serio *serio, struct serio_driver *drv)
- {
- 	int error;
- 
--	if (serio_match_port(drv->id_table, serio)) {
-+	if (!serio_match_port(drv->id_table, serio))
-+		return 0;
- 
--		serio->dev.driver = &drv->driver;
--		if (serio_connect_driver(serio, drv)) {
--			serio->dev.driver = NULL;
--			return -ENODEV;
--		}
-+	if (!device_trylock(&serio->dev))
-+		return -EBUSY;
- 
--		error = device_bind_driver(&serio->dev);
--		if (error) {
--			dev_warn(&serio->dev,
--				 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
--				 serio->phys, serio->name,
--				 drv->description, error);
--			serio_disconnect_driver(serio);
--			serio->dev.driver = NULL;
--			return error;
--		}
--	}
--	return 0;
-+	error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
-+	device_unlock(&serio->dev);
-+	return error;
+diff --git a/drivers/media/pci/saa7134/saa7134-go7007.c b/drivers/media/pci/saa7134/saa7134-go7007.c
+index 1f4d77179..fd4c29109 100644
+--- a/drivers/media/pci/saa7134/saa7134-go7007.c
++++ b/drivers/media/pci/saa7134/saa7134-go7007.c
+@@ -366,6 +366,7 @@ static int saa7134_go7007_send_firmware(struct go7007 *go, u8 *data, int len)
  }
  
- static void serio_find_driver(struct serio *serio)
-@@ -744,8 +733,10 @@ static int serio_driver_probe(struct device *dev)
- {
- 	struct serio *serio = to_serio_port(dev);
- 	struct serio_driver *drv = to_serio_driver(dev->driver);
-+	int error;
+ static const struct go7007_hpi_ops saa7134_go7007_hpi_ops = {
++	.owner			= THIS_MODULE,
+ 	.interface_reset	= saa7134_go7007_interface_reset,
+ 	.write_interrupt	= saa7134_go7007_write_interrupt,
+ 	.read_interrupt		= saa7134_go7007_read_interrupt,
+diff --git a/drivers/media/usb/go7007/go7007-priv.h b/drivers/media/usb/go7007/go7007-priv.h
+index 94ce06986..1323e5f68 100644
+--- a/drivers/media/usb/go7007/go7007-priv.h
++++ b/drivers/media/usb/go7007/go7007-priv.h
+@@ -113,6 +113,7 @@ struct go7007_board_info {
+ };
  
--	return serio_connect_driver(serio, drv);
-+	error = serio_connect_driver(serio, drv);
-+	return error == -1 ? -ENODEV : error;
+ struct go7007_hpi_ops {
++	struct module *owner;
+ 	int (*interface_reset)(struct go7007 *go);
+ 	int (*write_interrupt)(struct go7007 *go, int addr, int data);
+ 	int (*read_interrupt)(struct go7007 *go);
+diff --git a/drivers/media/usb/go7007/go7007-usb.c b/drivers/media/usb/go7007/go7007-usb.c
+index dc5b8750a..25a0df361 100644
+--- a/drivers/media/usb/go7007/go7007-usb.c
++++ b/drivers/media/usb/go7007/go7007-usb.c
+@@ -925,6 +925,7 @@ static void go7007_usb_release(struct go7007 *go)
  }
  
- static void serio_driver_remove(struct device *dev)
-
+ static const struct go7007_hpi_ops go7007_usb_ezusb_hpi_ops = {
++	.owner			= THIS_MODULE,
+ 	.interface_reset	= go7007_usb_interface_reset,
+ 	.write_interrupt	= go7007_usb_ezusb_write_interrupt,
+ 	.read_interrupt		= go7007_usb_read_interrupt,
+@@ -935,6 +936,7 @@ static const struct go7007_hpi_ops go7007_usb_ezusb_hpi_ops = {
+ };
+ 
+ static const struct go7007_hpi_ops go7007_usb_onboard_hpi_ops = {
++	.owner			= THIS_MODULE,
+ 	.interface_reset	= go7007_usb_interface_reset,
+ 	.write_interrupt	= go7007_usb_onboard_write_interrupt,
+ 	.read_interrupt		= go7007_usb_read_interrupt,
+diff --git a/drivers/media/usb/go7007/go7007-v4l2.c b/drivers/media/usb/go7007/go7007-v4l2.c
+index 86b853e09..9699e242a 100644
+--- a/drivers/media/usb/go7007/go7007-v4l2.c
++++ b/drivers/media/usb/go7007/go7007-v4l2.c
+@@ -1132,7 +1132,8 @@ int go7007_v4l2_init(struct go7007 *go)
+ 	go7007_s_input(go);
+ 	if (go->board_info->sensor_flags & GO7007_SENSOR_TV)
+ 		go7007_s_std(go);
+-	rv = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
++	rv = __video_register_device(vdev, VFL_TYPE_VIDEO, -1, 1,
++				     go->hpi_ops->owner ? : vdev->fops->owner);
+ 	if (rv < 0)
+ 		return rv;
+ 	dev_info(go->dev, "registered device %s [v4l2]\n",
 -- 
-2.56.1
+2.43.0
 
