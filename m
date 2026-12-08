@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738586;
-	b=NOpNqQQbTd8oMbBvazOGj0ZeMUAozpQdJWNv6xlmHxR3+p+gS7Q2dvaQ6+m2xr6iSqPl
-	 BY4pEc9nHInybp20wPHSFCXRvsF0fgdR37bfjscb9YWNzlqjFfzatsNB5WAsau++xVp4B
-	 gW4Qt0YolwF6TJ+5SeM9foDtDdldLfmQIbiVctV32rWeiIsDuWLrrdI58Z82TTUuOxGTY
-	 eOMATe30ZoUGzoK53pELfUeFo8DIL6RjiVVkPJ10HA8Aw7X77n3ffmN6yDnoj91DzvCtn
-	 qqjI8vn3b7IfI16PyN0REicXMHKgir6ZMZw1br0oFTT5sEo30fOJR0R+c1Qm73K2Vig==
+	t=1796738628;
+	b=cBXanoGvpiNktJpuk+ur7bGKv0xe13El6kSR3h96QHbmen8LDsLx5wiTxR0+ZSBnRrM/
+	 t3VqxpgsrrdaQb7tMp61Z7tDGVNbhLm2gBXDLaIsq5dJ4HK5iB+pd25Om6HAqICRZ128c
+	 4cONYb5VBZPmQTbj0mWXqOLhD8mBdakplc6plNy02H5J0QwborGYoXD7zcu74RoG/PRC5
+	 e9ib2jbKVbg/T2nvJDIjnfJGvyEAHMBlfluFF/IsS7EQjjYahLK+IOKqwnqnYqogJlgS3
+	 FgwKv+HdyT/E+pfBN1Y7V5rwq6j+afpMoP7Mm53idnbxSZ6xSnxkN4Yx6raOEGCqu/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738586;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NkAA8UQpID4J1711As0l5QgYJlaX+0Ut/8yFku18hEA=;
-	b=tkdGw+Tw5b7IIfSPtP5dGyH6ArM7PGP+0tJiYe7XgQapZZnsQiawV5wolm3U+hvyrQHF
-	 EK/E7OB8yupdQYiXSg/Or+S02SEoDVjySXUEx5LAWGvJq5u3YF+VlOTMlLTO/dcj1t1vY
-	 tPwQSImQN11LvNpwwFLzmU0h2Kc9jRCk4NAaq4KKlJpt8ERAPmk0iCVewDjwlR9GeS1ji
-	 4gjFUCRB/YPgYzO7U7GNdYKR5kBqmg62jGaijw0cjqfrJcwjxLcd8V0UDN1BLqy5vX8i/
-	 r9lvz1fapW5vIFdXaXNrgTnc9ga1D1r5b0GApPBTO9RimJERBA9xjABKpHX5+SP19hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738628;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
+	b=T9ioJMoYHQs1m55xQD0ysT15O9JNB1OIsdkZe0cSoP/3vI81URLfVxg8m7qbUzLty55h
+	 WlHBuPQ1wN8YHWKF7XTus//1ckoQ/HeLKNq6sBjch24NBNL/tUYqJNe7cWdlG+VHT8/qC
+	 w+r4WlBiF6WOiGO4C+WlTQjfY+wXgolzeHGlJuhRp5SnMJz7mzSYrWYThwecG/ChYoChT
+	 SuBbDtYkChB0/EbhhlY73RklfJDM6GqU6pn7V31e/V7jX1sWPl6hfgB7h7/vo1zlLGBcB
+	 HfAzQ1b+lEkH3KSr/YNrP9eq6JtaKh0REepm+7DpzVUIpotRTOaIxMjihkIwVZpxaLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USJSW1nh;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B6E606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B6E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEA6606A31D;
+	Tue,  8 Dec 2026 14:03:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USJSW1nh
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdb684859cbso2662388a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:03:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796738585; x=1797343385; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NkAA8UQpID4J1711As0l5QgYJlaX+0Ut/8yFku18hEA=;
-        b=USJSW1nh/CXgI0sUJJ7pCv4DteZ5b3NZhROt1y1G4wvrvtxvkRzaN/dw6xhvW+kW9a
-         CDjEnh08cG9BduX/uKnYmkFUQtMKlePhT49hylHZICFARnu2GohcG3cXbICV6kc+buNC
-         tjBvIVaVY93IQhFKDIxu7PvN0Bpdwa6QPRKmysObxmK40m3dWsCsMKzI/u2bJdlZRpNd
-         DeDErZW/r2fu73q/8/7nay58D5yrL0GGLHTGPZWqPqcvEPba97UZV1eCAmzGenw2odPR
-         Yknb256zMDfALOjAit5b8ktZwVwI8FhWZOzdiDfkVy4paVXHUaYeGmKm0fHTKbXZy+9j
-         3/RA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738585; x=1797343385;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NkAA8UQpID4J1711As0l5QgYJlaX+0Ut/8yFku18hEA=;
-        b=AmJUmsny3PdCiUT7OEkE/nlpTejAM80u3KTmriMshbVi3er085UdTRdMN0eRLgDWeN
-         Mqy8Rtpi2E9nJ4x8FnMvLAi2D+/90bpmxQCS2sTBap6ThAKdxv6zwsneSa6GwyjYg3nP
-         PNrV+bnKczVog5g43ax7hEtw4jm75zOsJhEEc3T6JH3YnV4W45d/A8GY++H87Rlt/nlt
-         QGUmO4DUyqbGLFLDHORfn5bgCwhUb4QibUNVH1m3QHivjxWYM30uBKbEbUietx1kk2CB
-         oeROJhTagrm6LyoDg/WXeN0qLj5fF04iy3bH6hffhnUNhVtM9BIN5eZYDXBWkKf8KOA3
-         oN6Q==
-X-Forwarded-Encrypted: i=1; AL+hErEj/u1hSK2zT0DTBjSeFWDJDgMQuaD9E0TixpA9YSBOBqc0RIooi3Dw8onbjAbpoFZkf37pDXqDO9dDtWM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLaTABFghz4zpvij0vFcEhFnki+D+bHDkWXKx76t/deWuRPFSM
-	PHwG12POHQ4rVwt50gztdSBeIHp2WzbPhTAD/purNJ+aKw1kyh78ol1j
-X-Gm-Gg: AZFdTZcDhlNX0WMxhnVRBaOvGEtH0BqaEmT0zb1nkshTLpgPXGmkyyY7+LxK6PZZ5u2
-	JlXCj4hN2s6vIRMSmhZHMoIvkIpsBHso6+f9G9Icq1odwjf62cnGY34Agfr8WIkdtxWhFWwuENg
-	WKS7ycACZFOzaB0X4XnJ5KKiFeVoxcSV8iLuavecBjz5339QzohRIk6dz1aQghKR5R76eDnmwjU
-	S3CfHJQ9ZLt1i9RqzwiYzTXGzxRP1UCUVHX9eqBMb76dNt8QziDLvXqOLssPutrsHkKexNffasQ
-	kOek/jzqk8QjinroKpK74OtagGghjL4SHgs3bNGocVW/X9ijZ5Ng/p0s/FJRcqQNSpYLaBmaoHV
-	tM5/pcnFv+InIQnVzCNCvY+HXQmxPlhQ3YLrQuUUN5qOaG/Rqe02fI8OWBI/rUOYiaJ0R87Qa0Q
-	/k9b7vJPk4e67NkdH2/uMMVhsvYj7mBgUidsBNLrTc3KcY20l4DxpVcg9UGhWm6BIz77w/D1gA/
-	bJVJ0D2BOL89e2OwutlMfRB04uSGBiAd886HwrGYaR0lp/Vtsb7exR2d5hCFYeTEVRLM7AqZIGA
-	eFHdhQHEKQtagd3bm4HGeXK7DZc=
-X-Received: by 2002:a17:903:11c9:b0:2ed:1b02:f6f2 with SMTP id d9443c01a7336-2f1b9eab88fmr145493175ad.6.1796738584390;
-        Tue, 08 Dec 2026 06:03:04 -0800 (PST)
-Received: from srsys-zirajs ([147.46.174.210])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e40sm67794025ad.23.2026.12.08.06.03.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:03:03 -0800 (PST)
-From: Junseo Lim <zirajs7@gmail.com>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mm/slub: cap the number of sheaves in each barn
-Date: Tue,  8 Dec 2026 23:02:54 +0900
-Message-ID: <20261208140254.6380-1-zirajs7@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1C71F0092B;
+	Tue,  8 Dec 2026 14:03:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738628;
+	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j7plzkyj+52BBHgQEzJ9kmntWT7HzWnlQhVE1PCuCx5hCINDiFVHyoCTAWgtO0hP6
+	 SQKLfcNku5QwFJ/4kaSF9k+ToYow/JaNm5Qs4yThJ906FRdkP/MER4KvwvCW61Qdzl
+	 phucplek3adocifV5GNAyXZvLXkbJ3D9nkYuz2X1BndabQyBJWVgSgS0DKMKKKlZTd
+	 sAfDndIhjQFV4Xc34Dkj+R3TUqC/yMicrevvQwEL9lqXxlbELj2y1ZZJ/oU/i+rMjn
+	 jSWjK3cUhLes4b8Uv0eGETWfbOOQZlT0c3f/vhFyBTZ8YXoX2v7EsarAgECTRl9rzg
+	 Gm2PMHeLeSPhw==
+Date: Tue, 8 Dec 2026 14:03:42 +0000
+From: Lee Jones <lee@kernel.org>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Josua Mayer <josua@solid-run.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Phil Blundell <pb@handhelds.org>,
+	Samuel Ortiz <sameo@openedhand.com>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 12/13] mmc: renesas_sdhi: Fix SDIO manual tap correction
+ in SDR104 mode
+Message-ID: <20261208140342.GT12361@kernel.org>
+References: <20261123191703.179283-1-lee@kernel.org>
+ <20261123191703.179283-13-lee@kernel.org>
+ <axgBPsrL-DnP9gzt@shikoro>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,240 +64,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axgBPsrL-DnP9gzt@shikoro>
 
-During __pcs_replace_empty_main(), the per-CPU sheaf lock is released
-while an empty sheaf is refilled. Other tasks can enter the same path
-and obtain or allocate more sheaves before the first task returns. The
-recovery paths then put those sheaves into the barn without enforcing an
-overall limit. Although this recovery path is uncommon, a userspace
-workload can trigger it repeatedly, causing the barn to grow well beyond
-its intended limits.
+On Tue, 08 Dec 2026, Wolfram Sang wrote:
 
-Limit each barn to 20 sheaves, counting its full, empty, and partial
-sheaves. When the barn is full, a newly returned full sheaf replaces an
-empty one if available; otherwise it is flushed and freed.
+> On Mon, Nov 23, 2026 at 07:15:56PM +0000, Lee Jones wrote:
+> > Commit 30fa7d53afd4 ("mmc: host: renesas_sdhi: Fix incorrect auto
+> > retuning for an SDIO card") switched SDIO cards from automatic to manual
+> > SCC tap correction so that DAT1 SDIO interrupts would not spuriously
+> > shift the sampling tap, but exposed two logic errors in the manual
+> > correction path:
+> 
+> These are two seperate issues in my book?
+> 
+> > 
+> > 1. renesas_sdhi_manual_correction() checks !priv->card_is_sdio instead
+> >    of priv->card_is_sdio before ignoring DAT1 mismatches, so the SDIO
+> >    DAT1 check never executes for SDIO cards.
+> 
+> Looks correct to me. But I wonder why this if-block returns false (no
+> retune) while the comment in renesas_sdhi_sdio_irq() says that it must
+> retune when an SDIO irq happens? Shouldn't it return true? Or is the
+> comment wrong?
+> 
+> > 2. renesas_sdhi_check_scc_error() already returns early when running in
+> >    4-tap HS400 mode, yet still passes the hs400_4taps quirk flag as
+> >    use_4tap to renesas_sdhi_manual_correction(), halving the 8-tap
+> >    SDR104 and HS200 tap index when writing SH_MOBILE_SDHI_SCC_TAPSET on
+> >    SoCs with hs400_4taps.
+> 
+> I need a break. I am currently confused why we even have
+> sdhi_quirks_4tap_nohs400() if 4taps are only for HS400. That doesn't
+> make sense so I am probably missing something I knew a few years ago.
+> I'll be back.
 
-Fixes: 2d517aa09bbc ("slab: add opt-in caching layer of percpu sheaves")
-Signed-off-by: Junseo Lim <zirajs7@gmail.com>
----
-Tested in slab/for-next-fixes (0983f88e2d6d734dc35cd9ba4f4c3b4082555024)
+Let me look into your review comments.
 
-Before the patch, an adversarial userspace workload caused the total
-number of sheaves in the barn to reach 60-90. With the patch applied,
-the number of sheaves remained below 20 under the same workload.
+Thanks Wolfram, I hope all is well with you.
 
-I ran hackbench -T -g 16 -l 30000 on x86_64 defconfig-based kernels with
-CONFIG_SLUB_STATS=y. After one warm-up run, I measured 15 runs per
-kernel:
-
-                         mean (s)   stddev (s)
-  unpatched                6.2067       0.0242
-  patched (capped 20)      6.1962       0.0140
-
-I did not observe a slowdown in this workload.
-
-I chose a total limit of 20 rather than 10. With a limit of 10, full
-sheaves can occupy every slot, leaving no room to retain empty sheaves.
-In the 10-sheaf experiment, this coincided with substantial allocation
-and free churn. For example, the counter deltas for the merged 704-byte
-cache (:0000704) over the measured runs were:
-
-                         sheaf_alloc   sheaf_free
-  unpatched                         0            0
-  cap=10                    1,431,768    1,431,768
-  cap=20 (this patch)               2            0
-
- mm/slub.c | 96 +++++++++++++++++++++++++++++++++++++++----------------
- 1 file changed, 68 insertions(+), 28 deletions(-)
-
-diff --git a/mm/slub.c b/mm/slub.c
-index 45e077c7526c..20cd32d5981c 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -448,6 +448,7 @@ void stat_add(const struct kmem_cache *s, enum stat_item si, int v)
- 
- #define MAX_FULL_SHEAVES	10
- #define MAX_EMPTY_SHEAVES	10
-+#define MAX_BARN_SHEAVES	(MAX_FULL_SHEAVES + MAX_EMPTY_SHEAVES)
- 
- struct node_barn {
- 	spinlock_t lock;
-@@ -3198,8 +3199,8 @@ static struct slab_sheaf *barn_get_empty_sheaf(struct node_barn *barn,
- 
- /*
-  * The following two functions are used mainly in cases where we have to undo an
-- * intended action due to a race or cpu migration. Thus they do not check the
-- * empty or full sheaf limits for simplicity.
-+ * intended action due to a race or cpu migration. The put helpers limit
-+ * the total number of sheaves in the barn.
-  */
- 
- static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
-@@ -3208,22 +3209,53 @@ static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *shea
- 
- 	spin_lock_irqsave(&barn->lock, flags);
- 
--	list_add(&sheaf->barn_list, &barn->sheaves_empty);
--	barn->nr_empty++;
-+	if (barn->nr_empty + barn->nr_full +
-+	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
-+		list_add(&sheaf->barn_list, &barn->sheaves_empty);
-+		barn->nr_empty++;
-+		spin_unlock_irqrestore(&barn->lock, flags);
-+		return;
-+	}
- 
- 	spin_unlock_irqrestore(&barn->lock, flags);
-+	free_empty_sheaf(sheaf->cache, sheaf);
- }
- 
--static void barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
-+static bool barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
- {
-+	struct slab_sheaf *evicted = NULL;
- 	unsigned long flags;
-+	bool stored = false;
- 
- 	spin_lock_irqsave(&barn->lock, flags);
- 
-+	if (barn->nr_empty + barn->nr_full +
-+	    !!barn->sheaf_partial >= MAX_BARN_SHEAVES) {
-+		if (!barn->nr_empty)
-+			goto out_unlock;
-+
-+		evicted = list_first_entry(&barn->sheaves_empty,
-+					   struct slab_sheaf, barn_list);
-+		list_del(&evicted->barn_list);
-+		barn->nr_empty--;
-+	}
-+
- 	list_add(&sheaf->barn_list, &barn->sheaves_full);
- 	barn->nr_full++;
-+	stored = true;
- 
-+out_unlock:
- 	spin_unlock_irqrestore(&barn->lock, flags);
-+
-+	if (evicted)
-+		free_empty_sheaf(evicted->cache, evicted);
-+
-+	if (!stored) {
-+		sheaf_flush_unused(sheaf->cache, sheaf);
-+		free_empty_sheaf(sheaf->cache, sheaf);
-+	}
-+
-+	return stored;
- }
- 
- static struct slab_sheaf *barn_get_full_or_empty_sheaf(struct node_barn *barn)
-@@ -4828,17 +4860,17 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
- 
- 	/*
- 	 * If we put any empty or full sheaf to the barn below, it's due to
--	 * racing or being migrated to a different cpu. Breaching the barn's
--	 * sheaf limits should be thus rare enough so just ignore them to
--	 * simplify the recovery.
-+	 * racing or being migrated to a different cpu. The put helpers
-+	 * discard excess sheaves to keep the barn within its total limit.
- 	 */
- 
- 	if (pcs->main->size == 0) {
-+		empty = pcs->main;
-+		pcs->main = full;
- 		if (!pcs->spare)
--			pcs->spare = pcs->main;
-+			pcs->spare = empty;
- 		else
--			barn_put_empty_sheaf(barn, pcs->main);
--		pcs->main = full;
-+			barn_put_empty_sheaf(barn, empty);
- 		return pcs;
- 	}
- 
-@@ -4854,8 +4886,10 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
- 	}
- 
- barn_put:
--	barn_put_full_sheaf(barn, full);
--	stat(s, BARN_PUT);
-+	if (barn_put_full_sheaf(barn, full))
-+		stat(s, BARN_PUT);
-+	else
-+		stat(s, BARN_PUT_FAIL);
- 
- 	return pcs;
- }
-@@ -5344,8 +5378,10 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
- 		return;
- 	}
- 
--	barn_put_full_sheaf(barn, sheaf);
--	stat(s, BARN_PUT);
-+	if (barn_put_full_sheaf(barn, sheaf))
-+		stat(s, BARN_PUT);
-+	else
-+		stat(s, BARN_PUT_FAIL);
- }
- 
- /*
-@@ -5953,14 +5989,14 @@ static void __slab_free(struct kmem_cache *s, struct slab *slab,
-  * the empty sheaf, we need to handle some unlikely but possible cases.
-  *
-  * If we put any sheaf to barn here, it's because we were interrupted or have
-- * been migrated to a different cpu, which should be rare enough so just ignore
-- * the barn's limits to simplify the handling.
-+ * been migrated to a different cpu. The put helpers discard excess sheaves
-+ * to keep the barn within its total limit.
-  *
-  * An alternative scenario that gets us here is when we fail
-  * barn_replace_full_sheaf(), because there's no empty sheaf available in the
-- * barn, so we had to allocate it by alloc_empty_sheaf(). But because we saw the
-- * limit on full sheaves was not exceeded, we assume it didn't change and just
-- * put the full sheaf there.
-+ * barn, so we had to allocate it by alloc_empty_sheaf(). If the barn is full
-+ * when we return the displaced full sheaf, barn_put_full_sheaf() either
-+ * replaces an empty sheaf or flushes and frees the full sheaf.
-  */
- static void __pcs_install_empty_sheaf(struct kmem_cache *s,
- 		struct slub_percpu_sheaves *pcs, struct slab_sheaf *empty,
-@@ -5995,9 +6031,11 @@ static void __pcs_install_empty_sheaf(struct kmem_cache *s,
- 	 * We probably failed barn_replace_full_sheaf() due to no empty sheaf
- 	 * available there, but we allocated one, so finish the job.
- 	 */
--	barn_put_full_sheaf(barn, pcs->main);
--	stat(s, BARN_PUT);
--	pcs->main = empty;
-+	swap(pcs->main, empty);
-+	if (barn_put_full_sheaf(barn, empty))
-+		stat(s, BARN_PUT);
-+	else
-+		stat(s, BARN_PUT_FAIL);
- }
- 
- /*
-@@ -6191,14 +6229,16 @@ static void rcu_free_sheaf(struct rcu_head *head)
- 		goto empty;
- 
- 	/*
--	 * Checking nr_full/nr_empty outside lock avoids contention in case the
--	 * barn is at the respective limit. Due to the race we might go over the
--	 * limit but that should be rare and harmless.
-+	 * Checking nr_full outside the lock avoids contention when the full
-+	 * list is at its limit. The put helper enforces the total limit
-+	 * under the lock.
- 	 */
- 
- 	if (data_race(barn->nr_full) < MAX_FULL_SHEAVES) {
--		stat(s, BARN_PUT);
--		barn_put_full_sheaf(barn, sheaf);
-+		if (barn_put_full_sheaf(barn, sheaf))
-+			stat(s, BARN_PUT);
-+		else
-+			stat(s, BARN_PUT_FAIL);
- 		return;
- 	}
- 
 -- 
-2.56.1
-
+Lee Jones
