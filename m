@@ -1,119 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728165;
-	b=0+NnANyQiUT6K4DrPUn1/OmxtBs7a2DrI3rnlH0aosWSDz/+PytHQyOGriZcIw91KnKe
-	 ruXpquW4dDlA3bbhHp9TvImbhXz12bkeBJ1O8NkUm5xUmoZoMVTgXC0JP3HFLHG/xdUcA
-	 MyUHlWaEk1XUy7RbeigIUU6VXMG6upPRn/JnHVfoiSqMqTyXjx9IZ99dfjn27LJwAv4Nz
-	 i5s5KLmzU8EoRiOyg1/anB9NPmg0qS0FNyQmGLUNk5/vDsfHv3CpbEzCAvbMq3q4ngFQC
-	 56PQA2yWT/JfhjcVHX0nSI62IuhkIV6D/yQQuAZtYqxHFxYsInFVX3liBOOQB0JwZsw==
+	t=1796728164;
+	b=rC2TInqQx+lhI5jZ5VuI3T6aAC5Lvd6oZ9UN3+1cWDqUiw0bvO6sELEwcs+Bm8vGxgeq
+	 yEEZVlCwlv/QtebgGweBOScFm+3oLMS1IMSVHe1G0XfeaKOYH0EaqJe88/gP2+/zz4kU/
+	 9//JX3gIBl/k70oUQUtMJ/GY3FJP2FvmmQmSQE+FEPED/mabohTuN+KLGvWFFFm5gnT/e
+	 Prv57RFq7zdOGkWAvjTjak3EN9hEGnrnb61y5VPuVF4sm3pMsyDxMK5y6U7AMD+zgejsM
+	 aklrSueh10Q9Xi+BpW3lB19+3F95He8GSyIA9rIrlkuE4BTcRKHzxrSH75JqpCiKtPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728165;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J/JfXtNxYMR3VHujPsAUZidqfEqw3LSjojZk9aYI2E4=;
-	b=CtXplGxCTenXPEmOcE7gPBufO73zmBZABrzG2AZCOrdQrbJL16rUwNm/qyZjL8+jDiLM
-	 lG20z6VdR0lZEGeN8LxfHxs4P73BkCjDhyltpMh8gJw/TXLKsV18g605Km3xk3LYfovps
-	 2Uedsch2ac8PC7sHaGMN249C2bpKQjTLkC4jB0h/wBlcHoUyozAjc/e5kYHNrIGaM4mec
-	 M8BWFiP3ELe8do+pnXytKaAMUD9JEJVL/ic4V2hp7GU40vkxE8h3ZikAKJfn4qw2EqR7I
-	 YkOIuuB+Ha/sdcYdg9wOuiPdenbVp3XFO5vWMFwbVg9iwQNb+golKyW+PelgSvVA6CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728164;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=VlwoUQfB0oVEPjBT/D+R6fDI/RTQ3pvt7yR2RKrQHHk=;
+	b=TldsJlYPBA+QmI9hOH2WApNr1Ptt1pRfBseQVJJ2pGahBVLUNqxD6fNFyForhB52OtS0
+	 MR26J+fm5znFYb9inLrnLOf+Aq61Q5Oul4wmcgPGPIUR8DtSQJxJLkWQJREVhN+HnYFZ7
+	 nizJddsmMwmEnR6csma9Wiv3F1iL7mzKxxyG/Y/JvWiQSqUKb6591rObokd9OnEomJnRx
+	 t6wueup0aioXLssfnoO+T++AkUrMwmTFagomBX6NSXCqcbuX7NIOA+XPWG0oe4QFJfFdN
+	 I0t2j4xg6X1JgRI+2QMImSY4X5IKjeFBK8uOsN4DHBm23g6jwYTF2bybx1267K/V36A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F5qls9ZD;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ELR4W1WV;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hukTlVsw;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEB7606A333
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEB7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B847606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B847606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F5qls9ZD;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ELR4W1WV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796728165;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=J/JfXtNxYMR3VHujPsAUZidqfEqw3LSjojZk9aYI2E4=;
-	b=F5qls9ZDOQIbm3DwUlw2+BDnP9TDd4WPAO/NtlSvzRygvlK5u+15JghPdP5ofRiMHR2xxZ
-	p/vvXlnl7EOHxiABYpO4/GnP0UtHg01bx8sxZL27fzcir/i2x3UpLsg1sZmn1VAXFRiH9/
-	foi7VDA1b9X5DbCEoX8hIbPjMNuC9RI=
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
- [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-564-tmlG-zYyNiedn3AB1jzlkQ-1; Tue, 8 Dec 2026 11:09:22 +0000
-X-MC-Unique: tmlG-zYyNiedn3AB1jzlkQ-1
-X-Mimecast-MFC-AGG-ID: tmlG-zYyNiedn3AB1jzlkQ_1796728161
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c557d82fab2so49537866b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:09:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796728161; x=1797332961; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J/JfXtNxYMR3VHujPsAUZidqfEqw3LSjojZk9aYI2E4=;
-        b=ELR4W1WVeBa5gGE1xrZeH1EBx/WoLMs2oQyHVDUPIt3zeQpMYBn3HXNTlogcg3uvfR
-         dFQg5sgB+I7/fXQE4FPYt7eyJaYlPs4cGvOuwWTMBw5uhODfNw+5Qlk/eTEKPfiOVqQO
-         qVMBOn3Z8nNU9Tc3wKBA9DqeRXSgbyJJ6Wp4qMi3mx4RGYXjvbl3p8LCcOmctYbHVxNh
-         9XyTnkRaKCR/2JPasgBPGl+vGPTe/fILLhTYwX2e7khMgLC/HmgSw6NhusqR1T+jmifx
-         JWPGoS0+eZmjWF3yLL4n9xWZXv3c96PWek27rCzCsA/dSWbhbI0pSLguJbeh54yGYEPc
-         Z1qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728161; x=1797332961;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J/JfXtNxYMR3VHujPsAUZidqfEqw3LSjojZk9aYI2E4=;
-        b=yxThJj+UcPm7jrnlrd97us6RPUqwLi+kosO50fHmmrH/ObVGEGaY2823XznDJEXZGQ
-         6VDx7mXBcdU1JV3KTmNomChasd5Kih7mpE0v/4F56e5g0Mtc8nStHLxHzy9ihAJoRgjo
-         nwyVoDEbprWkQkIg4KD/bYvx27L1ggCNi2/7tdqCCudaniiJH1PA6+SxlHLoiYWxsbUf
-         La0zCccpeSmwu0NWJSRLSj6MQayHSDbOQBl41zlNOYFue/7JOg2aExLSAeBHvC5MjKy6
-         ZlfyP5GzAF09CYoatQk7k8XmhhciaZ0YgNlzeyOB6YD/9a51/4niLXu71Ub1Sz5O+DSa
-         j6RA==
-X-Forwarded-Encrypted: i=1; AL+hErHgb7EoNX5W6AqrsV0RK44k1IqmeZDk12Fium2Da1dOc2vuj8yVg7dbt6di1DBqVQZ/lCzPdDZre1tnmDg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+sVnYK/3NsYSfrxJcO2PL9c7sQaxn6DjZywIH8wanbTPrGBQyf
-	nz4LanDtkXa0a7CZlNS/mM+HWJ8nJon6+7INdsKpJt59DXI0lf4ZyyDisJeUdQPg1qSMpovu04j
-	X7Rk8yTfi8InwSSYX8lSi0802LxZJBrYHXYV4zFzSeMLYL72bh+ZikQzcYxkZGGoT27jprnbtcQ
-	==
-X-Gm-Gg: AZFdTZe0WcHJE+85LmnrMm4L84hSfjcT6qk5Mcy3Z9Q5Pvky2Tf/BnXETiX+br5u1hm
-	r04d1j853OIu8G8SuD67y3TjgFiLy74J67BiHSaXogCxitHTJFDXdXiTBg5QRug/xSLoqAeXRib
-	ySjFBxwlRZffM+nyafi9fpPBsAozhDoLVHB1114WuPRCgzOJXb/0HO7bH71qNzjJHItzfJoPsVp
-	+JeqndIGfHX6ZBtzEBlrPErg90ux1n9pHIHumx8Y8/iJpe8lzcHydmhKeVhI1emabWRDdRq39Ku
-	gBdWFqsf+2a4zXHsLyiDEkkh4wt6dZaotmJDcLhSlqYEp+SxzbdYUEx0yCDzJpOb4Fit6Y/WUw5
-	zY1NFGUxX68emYCuKe2uzMCGFj0hrfPkvkKVg1kFj30IiH8gJxfToGijzGBjy7pN0CHX2/m+zBS
-	u0T8wVWF2mk7KHE2MfmjJgz+/z/BW01kDje2983DsHXnSqMIlvd2Sn0jnT3dmnJRiZJhU3itsPM
-	qrgvpsDFSyImxwApbGo1IKOT4109Y6rlgnivDDQy6TKiS/bsrYo
-X-Received: by 2002:a17:906:261a:b0:c4c:9abd:7373 with SMTP id a640c23a62f3a-c55770c5d8bmr100590966b.33.1796728160863;
-        Tue, 08 Dec 2026 03:09:20 -0800 (PST)
-X-Received: by 2002:a17:906:261a:b0:c4c:9abd:7373 with SMTP id a640c23a62f3a-c55770c5d8bmr100590066b.33.1796728160549;
-        Tue, 08 Dec 2026 03:09:20 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c527089f2e6sm439371966b.87.2026.12.08.03.09.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:09:19 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 0/5] ceph: reduce mdsc->mutex contention in the cephfs kclient
-Date: Tue,  8 Dec 2026 11:09:16 +0000
-Message-Id: <20261208110916.1851139-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202-ceph-mdsc-mutex-optimization-v9-0-f7719b7c4f57@clyso.com>
-References: <20261202-ceph-mdsc-mutex-optimization-v9-0-f7719b7c4f57@clyso.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hukTlVsw
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUtFK3040129;
+	Tue, 8 Dec 2026 11:09:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:to; s=pp1; bh=VlwoUQfB0oVEPjBT/D+R6
+	fDI/RTQ3pvt7yR2RKrQHHk=; b=hukTlVswjlt3Yvt0QOjWfJkAcGHxkvAzeJqSj
+	GoG4t7I7rrKxluo1/R7BU5qOgnAa6WW7pskbCo5m8B2QPSiqcc1XbPbGiPXu3mZA
+	3W+O2aK3rw8bDw6pCslVLxy/2xFoHUUyRQymD2GgX7Bb6mBAZTCL4taADzNpugJV
+	9EFn1J0d0jgY0K0z7XH70o3W7SO+nH2nv155I5vSDXKLIFqNuFD4iM4jic4es3W2
+	V2Fhw1tsT5ANnlpeujlcI4TGTAX3WkrrBD6Mfydw+4WD6rqHoXO+LwQM7T1VuY7z
+	YA06cmzvQBGKPYc/Eu/oEYM1OmghgdVqiMNaOGGko8gENHFpw==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3wrnr-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 11:09:03 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B883o6R1070832;
+	Tue, 8 Dec 2026 11:09:02 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee280j1t-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 11:09:02 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8B91o529491850
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 11:09:01 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 372D45808F;
+	Tue,  8 Dec 2026 11:09:01 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BE73558064;
+	Tue,  8 Dec 2026 11:08:57 +0000 (GMT)
+Received: from linux.ibm.com (unknown [9.126.150.29])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with SMTP;
+	Tue,  8 Dec 2026 11:08:57 +0000 (GMT)
+Date: Tue, 8 Dec 2026 16:38:55 +0530
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Peter Zijlstra <peterz@infradead.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 7/7] powerpc/numa: Enable coregroup support for shared
+ LPARs
+Message-ID: <axflRzEuj3BHS2if@linux.ibm.com>
+Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
+References: <20261016110412.1380298-1-srikar@linux.ibm.com>
+ <20261016110412.1380298-8-srikar@linux.ibm.com>
+ <309d2a41-3950-49e8-9d63-198a31d61523@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,50 +97,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <309d2a41-3950-49e8-9d63-198a31d61523@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNiBTYWx0ZWRfX3ZsQknCOioso
+ DvRFwdL8s+QVbYyNRC7WfS2fH+BBEtYNQCvqrayowcNsY82LX7FskxhQr3irMPQjgxdIw/fz33B
+ SOK0ZiGhqIJe3tcd4cBPtUXJZXOESzRPwiQqDkUQvhMh8nSzV6Gmxw2qkx9J+RXJzla/0CHVCp5
+ mGob9MYXCcN7w+wV/3yDr1yQ/dfp+V4+YxkzNGmx+qt8dFQjUpUUonFKJv/925ryRQIq0Vopdup
+ TXfpYgKdUn8mIGcQFThMJsYrOiZrLXq6OmR2MgCzCgdOjqM+tdGAqRkwDkXjG8K+wjn3lDChJh4
+ sexz4thowVOIVBrPqancktnEbj/11NBQ7sfygKvyYA6m8xlHrDID4hsUDUG/97ylR9k93qiWc/y
+ CeDfI3hJrKBMiaDZE7HFkuyfDsuO15ULobv5EhnOSh2knw25p646oCWZWKx9amxUO9q5jczQY3P
+ e+vHu6UAlfOFAHymzow==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNiBTYWx0ZWRfX7EHTuura+Esg
+ b3XTlM6rmg/u8CJwQ7CniyhMaJnwmsD/p09FceJx0Xw+WlYDYti7XlTdqoZGBbdSvF1RESMSCMC
+ XIu/cTKiif+nbDsKZmegxy705ZZm5Uo=
+X-Proofpoint-GUID: VXmJUlt_3s7VRq_Dd-7tuP8-ikpN3gjb
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b17e550 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=O3uqx9musN3pvZKA9sgA:9 a=wPNLvfGTeEIA:10
+X-Proofpoint-ORIG-GUID: GBr0aOG2lv8a2DXipGa1FrkLezHf_bsx
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080036
 
-Hi Xiubo,
+* Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-08 15:22:04]:
 
-Thanks for v9 and for addressing the earlier feedback. Reducing the time
-under mdsc->mutex looks worthwhile. I think the difficult part is keeping
-the ordering guarantees when request construction is no longer serialized
-with the actual send.
+Hi Shrikanth,
+> 
+> 
+> On 10/16/26 4:34 PM, Srikar Dronamraju wrote:
+> > Coregroup support is currently disabled for shared LPARs even when the
+> > associativity hierarchy contains the information required to identify
+> > the coregroup level.
+> > 
+> > The associativity hierarchy differs between shared and dedicated LPARs.
+> > For dedicated LPARs, the hierarchy must extend beyond
+> > primary_domain_index + 1 to contain a coregroup level. Shared LPARs have
+> > one fewer level, so a coregroup is available when the hierarchy extends
+> > beyond primary_domain_index.
+> 
+> Could you please give lsprop of ibm,associativity-reference-points
+> and One of the Core's ibm,associativity to one can easily get the index stuff.
+> 
+> On Both Dedicated and on Shared LPAR.
 
-One possible direction is to keep path walking and most encoding outside
-the mutex, then use mdsc->mutex for the final request and route checks,
-stamping oldest_tid and enqueueing the message. For blocking locks, encoding
-the mutable wait state and enqueueing would need to be ordered with the
-interrupt. That would address the client-side window where an already-encoded
-blocking resend is queued after its interrupt; we would still need to account
-for a lock that was already granted. Message construction can consume cap and
-lease releases, so an attempt that fails revalidation can't simply be
-discarded.
+Can be added but ibm,associativity doesnt exist for shared lpars as of
+Today. 
+We can add lsprop for ibm,associativity and
+ibm,associativity-reference-points for dedicated. Since
+ibm,associativity-reference-points remains the same, there is no point
+duplicating it.
 
-For syncfs, it may help to track the outstanding request by TID across a
-forward instead of skipping it while r_session is NULL. An async create may
-already have returned in that window. The sync path would need to follow the
-eventual destination, flush after the send is queued, and wait for a safe
-reply and its result, or a reported failure. Unregister alone isn't enough:
-a safe reply can carry a negative result, and errors can also arise during
-reconnect.
+> > diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
+> > index fde79f34340e..2a5d94550dc0 100644
+> > --- a/arch/powerpc/mm/numa.c
+> > +++ b/arch/powerpc/mm/numa.c
+> > @@ -890,12 +890,15 @@ static int __init numa_setup_drmem_lmb(struct drmem_lmb *lmb,
+> >   }
+> >   /*
+> > - * Coregroup info is present in associativity property just after
+> > - * primary_domain_index. In dedicated LPARs, coregroup info is present only
+> > - * if primary_domain_index is third from the last or earlier.
+> > + * Coregroup information follows the primary NUMA domain in the
+> > + * associativity hierarchy. Shared LPARs have one fewer associativity
+> > + * level than dedicated LPARs.
+> >    */
 
-There's also an existing MDS-side ordering wrinkle. In the dmClock
-implementation I looked at, disabling mds_dmclock_enable with requests queued
-can let a later request run before an earlier one. This predates v9, but means
-client enqueue order alone doesn't settle cancellation or oldest_tid trimming:
-an older zero can trim a newer write's completion record while its safe reply
-is still outstanding. A conservative nonzero TID floor when the tracked set is
-empty might be worth examining, with TID allocation, wrap and session reuse
-in mind; it could also retain completion records longer.
 
-The cap and replay lifetime pieces look more direct: copying cap->mseq under
-i_ceph_lock would close the lookup/purge race, and replay exclusion needs to
-be in place when message preparation first runs without mdsc->mutex, whether
-by moving it earlier or combining patches 4 and 5.
+We are already documenting that coregroup info follows primary NUMA domain.
+It was part of the comment earlier too.
 
-These are ideas rather than a complete solution, especially around recovery
-and server-side ordering. I'd be glad to work through the tradeoffs together.
+> >   static bool has_coregroup_level(int index)
+> >   {
+> > +	if (is_shared_processor())
+> > +		return index > primary_domain_index;
+> > +
+> >   	return index > primary_domain_index + 1;
+> >   }
+> > @@ -918,7 +921,7 @@ static int detect_and_enable_coregroup(const __be32 *associativity, int index)
+> >   	return -1;
+> >   }
+> > -static void process_cpu_associativity(void)
+> > +void process_cpu_associativity(bool first_pass)
+> >   {
+> >   	bool vphn = firmware_has_feature(FW_FEATURE_VPHN);
+> >   	unsigned long i;
+> > @@ -947,15 +950,17 @@ static void process_cpu_associativity(void)
+> >   			associativity = of_get_associativity(cpu);
+> >   		}
+> >   		if (associativity) {
+> > -			nid = associativity_to_nid(associativity);
+> > -			initialize_form1_numa_distance(associativity);
+> > +			if (first_pass) {
+> > +				nid = associativity_to_nid(associativity);
+> > +				initialize_form1_numa_distance(associativity);
+> > +			}
+> >   			index = detect_and_enable_coregroup(associativity, index);
+> >   		}
+> >   		if (cpu)
+> >   			of_node_put(cpu);
+> >   		/* node_set_online() is an UB if 'nid' is negative */
+> > -		if (likely(nid >= 0) && numa_enabled)
+> > +		if (first_pass && likely(nid >= 0) && numa_enabled)
+> >   			node_set_online(nid);
+> >   	}
+> >   }
+> > @@ -990,7 +995,7 @@ static int __init parse_numa_properties(void)
+> >   	 * init, we need to know the node ids now. This is because
+> >   	 * each node to be onlined must have NODE_DATA etc backing it.
+> >   	 */
+> > -	process_cpu_associativity();
+> > +	process_cpu_associativity(true);
+> >   	if (numa_enabled == 0) {
+> >   		pr_warn("disabled by user\n");
+> > @@ -1463,12 +1468,15 @@ int cpu_to_coregroup_id(int cpu)
+> >   		goto out;
+> >   	index = of_read_number(associativity, 1);
+> > -	if (index > primary_domain_index + 1)
+> > -		coregroup_id = of_read_number(&associativity[index - 1], 1);
+> > +	if (has_coregroup_level(index))
+> > +		coregroup_id = (int)of_read_number(&associativity[primary_domain_index + 1], 1);
+> 
+> This means the coregroup id is always been at primary_domain_index + 1. If so, it would
+> be good to document in that in comment. Earlier we were deriving it based on the associativity
+> index rather.
+> 
 
-Thanks,
-Alex
+Please look at the comment above. If you want to add any other additions, do
+let me know.
+
+> >   out:
+> >   	if (cpunode)
+> >   		of_node_put(cpunode);
+> > +	if (coregroup_id == -1)
+> > +		return cpu_to_core_id(cpu);
+> > +
+> 
+> It is inited with int coregroup_id = cpu_to_core_id(cpu);
+> 
+> It can't be -1 no?
+> of_read_number return u64. if it exists I think this will have sane values.
+> If it is possible at all, put a WARN_ON() here.
+> 
+
+The Firmware team had mentioned that if coregroup wasnt supported, they
+would add -1  aka 0xfffffff in the coregroup field to indicate invalid
+coregroup. While I have not seen -1 in practise. Its better to be
+cautious. This check acts as a cushion.  Adding a WARN_ON here is not going
+to help admin or any user. There is no action he can take, and the system
+will continue to work seamlessly without it. It will only adds to their
+anxiety.
+
+> >   	return coregroup_id;
+> >   }
+> > diff --git a/arch/powerpc/platforms/pseries/setup.c b/arch/powerpc/platforms/pseries/setup.c
+> > index f29e7547c995..fd8163200b97 100644
+> > --- a/arch/powerpc/platforms/pseries/setup.c
+> > +++ b/arch/powerpc/platforms/pseries/setup.c
+> > @@ -874,6 +874,12 @@ static void __init pSeries_setup_arch(void)
+> >   		if (lppaca_shared_proc()) {
+> >   			static_branch_enable(&shared_processor);
+> > +
+> > +			/*
+> > +			 * Reprocess CPU associativity now that the shared
+> > +			 * LPAR hierarchy can be interpreted correctly.
+> > +			 */
+> > +			process_cpu_associativity(false);
+> >   			pv_spinlocks_init();
+> >   #ifdef CONFIG_PARAVIRT_TIME_ACCOUNTING
+> >   			static_key_slow_inc(&paravirt_steal_enabled);
+
+-- 
+Thanks and Regards
+Srikar Dronamraju
