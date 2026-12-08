@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754336;
-	b=nJAGz2LJFSjtX74rKwDYIAd0TDSj6Ta09Txb/Vc4VHEpRAAtKeTSj/twU1jytsx8Et70
-	 WdzawelIKaxrNRxALcus2/W3o6JAOZnm86gUanOPSa/7KGCxhwsHvYJlg/0I+kGPm6RGt
-	 q0OGpa7nMYTVhvYT07UN89VCYEnHP+/OQ8HIlW5hVA2+pQwv95Slt8ChsaULFwYGS3ay3
-	 jz9K7BTfEl9SBXlQtnnZN7wDMsXSvSWAgwBzoQ+x+OJSBHTeonsj2gcDHPGHroxa7sbAK
-	 bIYlbkhbsSd3AG8IM2coghZV0T+1SP2O18t3foLiLbsZBrRgGaGrS1CZ1iR3Ii4lmFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754336;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796754352;
+	b=zYJo818G2FttAl6LYTaKWV+V7PE4YfFIMlYhBzvJWdwSRcdcSHmWdsiot4LsCcPHgF1g
+	 /YH+1J+/arIwFye33qZEL/HXMOgs6zj7s9PFNYtYXd2lMn119e/1Hq2bpF1DtoEwu3CdF
+	 89xJ17h/LLKxVDvLeYPrJphHjlzoVaI4o+KYi10QaAJz1o9CDPKntipE20ok+aAzFU2jl
+	 oiOYJlELPdf/eGsC8GghyIj+mFGeFUIlWR6LAcunARGCKd31LEsuGOPgDlCGUOnw5t4BF
+	 VBjtR3JTPfEkoPj28Wz2uruIW7UaSxg+IuLZU2f+ENqhtC6zz5HYO7LvUfL3VP6TwNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754352;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
-	b=1IQy7D42ggpyX5ifr+fsv+NI6VzZaJG/Vz0MYrNy77KPHf3Btz7JUC7RhWzeVhEi90Q6
-	 tTbd3eTTLIJgpx2z9yv6ObD9ZZuI8vL4FMfNebxlSfLN8tZBybkWo/8bRRNYpId/0opu3
-	 +mjI5Vr0UNqvI7PtIxWAC13aTMg5SNIOuBWEmYWSmLezIcrOmb3gGbMwfsZ+b03gCVrBr
-	 OyKiTH94cOLp83MBF3DM8VjtGjEy6XsnJmk332Jy8CEQRaAavj/4v7n76vZRLFB6q/Go7
-	 cpBC+ZoxFyfTbMlT6Qj98U8UJvMpJujTWAPY09GT3BxRTmqD086loAljWRWKleVBBRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="y8ep2Ff/";
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=QNEQ8jz7KHzYz/VIbz7jZ2+hcAzsoZ88BHbgZZyDZQ4=;
+	b=5cRhiyWpjj9iU9XyyTCRHqWgAZXE6x7YMmjwj0EFRi7J15o25w9JQGM2KIjzIlKrytdn
+	 VdY6LeU7TtDnNVhMdNIBJ/mPK5itf5NyDr5PkJEV8v+1f68yYOxGsbUdEtugadcd+j5rS
+	 i0WgKjmRmeFd8xOldJKyBLD7wpkNJEyBqUmmjAHKwjO42NfBrS0gT1NmMiYpK+N/5mRXk
+	 HSWlY5UVkSwDw8fELCAz7U8aM+0hnskf3fjlv/UX91Omi9OS7FtUZkZDmPebD3MO/MZNF
+	 8EQbrZK0OEePdxjAep4GTeClQh/1+WR59kpjvCHsUlo1FNt6ZHRncLjSRdwzTOnCMug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SLovzUcd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F76606A686
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5F76606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E43606A686
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:25:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E43606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=y8ep2Ff/
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-862b76e3c8cso69280a34.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:25:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SLovzUcd
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5572d0ab22so4738866b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:25:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796754350; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bi4lmM3d6wdH4bg09jST/aubTRtkQl1SF6jVR8dtiYOAMyN/ioZPgPLvDpICPx+g3x
+         1iCryQoVJwTMKYLfKp/PwGmcyuJO9yBLNHhEhObCmPkqillEhOjzDYBxrJEF4dUJEWTn
+         kUf/xarz/eIjZkAOO3qhuz1jNzWm5s4qNIPoP+Dvu6LiYwkRZTSHlXSV0TjI8qmBUevi
+         l6qmKP+vhPvXvltijRylHQ+GGL09tkYacO9EMgjSZ4+z3UJw1azLwlWwhrBq2dYvhk42
+         7cz9Hx3d/Gh+91gA2s7evLpk1LCC4i27mwbKsEEYOHQIyV9uqV7UQ8eiy2PPcwODpngM
+         UWdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=QNEQ8jz7KHzYz/VIbz7jZ2+hcAzsoZ88BHbgZZyDZQ4=;
+        fh=zY5mznY6cITAMJxQuKOJTdqGSNsfv85vMv8yDxplkNI=;
+        b=cXPTFqeLBTOdsZFKC5Xbc+nTqGLqxDTh2G2Z1AbktTqgcxPXC7WNGz3DUZnYpm1z2b
+         FBJdiodpBqga3GJp1dnDKLkTd780/oC4kztvO/YxQSN/ixaFgJf7nCgbQa9uNqGEWyse
+         RWQuPxqLufBAtSUVlSkHSIfYU/VLFx5PVkP6Ho9/Ir1jHWE01VPuGqdrGWvuvgYAgw0x
+         3tSt/VL7cbKltnE0kCRWPViIN5Dscm6Xb7eiL9Z9vQ4qOldIwr6dJZ+9EG53FRaCxJGS
+         +61ZUISV5RVQhg4poSWrfRX2mVIbwQubE04sUjpxKyrJN1CxegLpn4x0ji1UnC0L9/zK
+         EMpg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796754335; x=1797359135; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
-        b=y8ep2Ff/agz0DrBk/HJe6QnrahX8qBap7g7su2m1bRuwvQtvvckpMIlqXZ2FCV9qVE
-         nepDGbLkqp0wZNIQ8U28IZkR6iVKNTHJ/42OsJ6hsSqya/IDXr3oEJElmQW+4C3u+fGB
-         ryWURrwxE1J0DH+egkVhd3QZk0MeFJBasIEy5kWPw2zZogLOUplnEdfZjHNSAVpw8Dmk
-         UYzBiKtA8FrhNCZtYFTidcuqMalxjKPluhEhzrjlHC0xzRO4LMBU1bJIp98TFRChvjwE
-         j+U7hWcVnfpCnrOBItMpn8FWh/u4TEnFj4LxiB2+OaSMeIsyeRX1/sy0YZD/4jpwpEu8
-         0rFA==
+        d=gmail.com; s=20260707; t=1796754350; x=1797359150; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=QNEQ8jz7KHzYz/VIbz7jZ2+hcAzsoZ88BHbgZZyDZQ4=;
+        b=SLovzUcd8QuQmgzjv9UYcCvabojd88gUsbva3UHUN+iGICx6wCo8/j/CIce4FECYcH
+         DsyNBjilXDsrHFJAEHYZ1y9e2Kqj7/AL0AtxqCD+sAfIxj9UAaZjeoc9F5GKD00Af0MS
+         IaAdtNbSftJgKasylYFXlNYcEvyQhJbAZ3cCDCs64BG34h0v9xCS2uCcgDAcznLtN7zc
+         itB914XH0rEyhZQ/d82bt0aMCXt4W3er8TXFwJoVaM8+y2qL4itiFfYMtAjXA06a2YXZ
+         UfY8ZDuhjx2vUca+nL5dKaAqzWiwLwi02+b+D0zTriDzHfAR3eYluUJ6xmNE/Jvh+UeI
+         tznw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754335; x=1797359135;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
-        b=BF856+zfpxOOEDGft2Rym9vKu2PrdHandA9nNl9Vl8+3sw/xd5AM8oCNrXqoA+4EXg
-         hyeLl6S4QfTd3wF1lLFDQjAouMgRlcGVGEfHWWYrTgQYKuy0wPaOCnrhbUCMtkMn1WUX
-         U/ZTBpe1oAy7T3rS+pJoRn1pnIQk2A3IC5sf45yuJk61VLSRV95TxdDNWygdQ35mb3w6
-         acNUec/zwO4FNDd8l4DBlBqDArNntTEok9QJsKOqQdqBqtr1rNAWu01KxeayyJuF0kqI
-         Y93db51xL211JImlBL0GcxyCHUqVC3Uf2T0jhEecw7kOpN22ERcFIIYDPAI5beH9SN3Q
-         kd8g==
-X-Forwarded-Encrypted: i=1; AL+hErGOMWoFRdu3I9CKLRZ8bDud2VHfIyHh+gYZqcmEd4j31EXpmXTXsIqG17J2Vln4L2jvUk504402hZVVvEE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Shz8rjrJ2s7jpcCcAKQOXKcj4oqpY446YkAYpt7p/kISyxbfB
-	0YUj4nmWn694bmo/q7jQ+Ajo78vF491ZqP3shwHPBuLFqa3bAAGNQGwG+gcq73ck9Ck=
-X-Gm-Gg: AZFdTZfB/rZG/Dv45LiJSYj29rrMDeZlwd/n8WPqd4jtNlQ8YThHFmPwGvNMUjT0/3U
-	eNeteXapwDoauAuAR4FpaTjFCr6rAmSSO2EhbuaaxyyMRZ/45gw2cwl18NPiSQV28jJIVsNuZzG
-	4mn6Q52smCwjVh+nErhumbtl6E9TcSPJcxvQuddSacRlMfRpGRNwV6Q9C9hJzDgNwjz8k/DGaet
-	u9tZCnyX4yJxTABuNe4TQigTs8wMJMzFRV0gQyLWWjHUmoCev6sHXtOxlDP9g8M/YLOo2GZn8FC
-	ft1wf5ecK902jVqWotE89DOjW+kM5XE43idCRnjXNBFR0J4gfkm1f+tZbUHyo4PNEWRsjx0cE4e
-	+OaN/cK3CdJordtOL/QumB4G+eqnYQZCMe9ZChXtMqvqCtnzmQVxVM5U856FKk0UOIlBs0cKXPY
-	udaD3sdCpvZdZj8DqQHeYVTMTbKS/SnitkXMJcgCjI/CaZD5Iya8exrREtHlkz4ZrafNu+vjQa/
-	473qHocbRNW/8kQLlTyqtZzb/XT/9SV18YNc+mBMHb0YnKQIay+x75SUk1dw53hcc0YdTp/8k8M
-	DjSbxGZ4MSYXscD+b8ZRrTzGYvOko30=
-X-Received: by 2002:a05:6830:4125:b0:862:a0ce:f55b with SMTP id 46e09a7af769-8643c3f5cf7mr121644a34.20.1796754334674;
-        Tue, 08 Dec 2026 10:25:34 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm14989033a34.13.2026.12.08.10.25.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 10:25:33 -0800 (PST)
-Message-ID: <171e4865-4907-4472-a048-f07c700474ac@riscstar.com>
-Date: Tue, 8 Dec 2026 12:25:32 -0600
+        d=1e100.net; s=20260707; t=1796754350; x=1797359150;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QNEQ8jz7KHzYz/VIbz7jZ2+hcAzsoZ88BHbgZZyDZQ4=;
+        b=ApJMp2b9h8/zH891PcIdRrNXp2eLfXo8IPx8G66AeZgYVr8qIhBESJEDbsklYJpScV
+         qkOcFI+O+ctOsQuaZdBC9wttUujY/+GlyFtFDqKLShVegGPF65Zmizxm0h762x3ziXjS
+         sjpZIWXbjnYl37vLxIfuP6i/VGxksK0CDVu88JjNHxZCGs18OJF9Gf4yVuAreehYDfoQ
+         /lTd8XvVzKMD7s5phHFHFQFttrY9iJKPUAIxu3m1a94RjeE8Qx1zuOmHZ1CnsyWqZ23Y
+         4ZfCHpq9v/RovxmEDAozl9m7SMVwYZ7kuVoqv8ZimNl7d7kQIfO7PyTr8zzF2P6DZ2cs
+         nEVg==
+X-Forwarded-Encrypted: i=1; AL+hErH/dtRD4ut5V9f15U8epKm6vaqWZdDHFcwJbu4BKtv3z3ej25xKbqUjdpHHj4+0COWKkDHqQH4kBOvDUII=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdZTEb0648oxWIBjSmZiEJ/RU3nhBzW8GonXe8vwyiikSRfNRr
+	AjW2j7JTWMH+A0yowiP2IMjDBmuBw2pDV0A8qg9wLaTgWnK4d9lQmJbBJc9YjgESAMypvxMb9P/
+	FrOuTcMSwEH33+5Nnt/nkWajY9YjwULI=
+X-Gm-Gg: AZFdTZfiOblbOz6w8ACYRS81MCrK61ghTJBPTW0rSDzoJR8atyQU9vP2nvuv7jst6qk
+	Xu/ivL1TXKTUankkPsiBy9AAsqWndEShhaLls0ZPIEFnbRqyj0IoxMMYul0svvB6Pu0ZeLyuxZf
+	GR1jxtgjZ8TqmokQFM+EK1g9M/CpdyBOXYeeAHYutg9YNMz7zZTbgCJjK2BPBc3YfN30wMzPT2G
+	p/95GU2rwF85zXKJmWkIHWqApK5ZYwwUKV3YlmXVA4jPs0qMX6YuQRljI0f2H9uWvaa0/c6fyIe
+	Lvt5G1qUq7U2tTijcLfOgyL7Cofht9dLUTFG3nTYoMSA1T8pHkR9i9Iiaei7ClYCYTun9yoJMB5
+	O5YlmCO5Se99Jww4YZio2lVbxrHRa3lLKexK8aT/MPaZlQKiwYmDoYfq6XD3Cm6F88J0khca2XK
+	Ny1JWz8qaJlx6jSmimr7QJJl1PHqwnqd2k9P360OB0dyel93P9
+X-Received: by 2002:a05:6402:4506:b0:6bd:5e2e:7b40 with SMTP id
+ 4fb4d7f45d1cf-6bd5e2e82a3mr2766036a12.8.1796754350060; Tue, 08 Dec 2026
+ 10:25:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,200 +102,238 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] irqchip: introduce TC9564 SoC MSIGEN support
-To: Thomas Gleixner <tglx@kernel.org>, radu@rendec.net, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: Daniel Thompson <daniel@riscstar.com>, p.zabel@pengutronix.de,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- danielt@kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261012190245.3988619-1-elder@riscstar.com>
- <20261012190245.3988619-3-elder@riscstar.com> <871p8vvx8x.ffs@fw13>
- <6c3c21e0-e499-4b6b-83b9-b4f63e6c9b7e@riscstar.com>
- <e6d494d7-e557-484e-8b0c-848539e28239@riscstar.com> <87tskrlebl.ffs@fw13>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <87tskrlebl.ffs@fw13>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: Herman Semenoff <germanaizek0@gmail.com>
+Date: Tue, 8 Dec 2026 21:26:13 +0300
+X-Gm-Features: Aa3M54pzf0nOfAzD4ZyZsxWeglZR0ozGrR2FTVsxFC8PoHlLZ2hxGqpxcFcCFZY
+Message-ID: <CAMnMt5YBtp1=C1b0E7UOSmTPGxmMFN+TR5zzxedin+2YO38g_w@mail.gmail.com>
+Subject: [PATCH 6/6] netxen_nic: batch RX free-list removal under rds_ring lock
+To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>, 
+	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/5/26 1:25 PM, Thomas Gleixner wrote:
-> On Fri, Dec 04 2026 at 17:46, Alex Elder wrote:
->> On 11/9/26 4:37 PM, Alex Elder wrote:
->>>> You want to use generic_handle_demux_domain_irq(), which allows you to
->>>> actually implement affinity settings for individual interrupts.
->>>
->>> That sounds better, thanks for pointing it out.
->>
->> Implementing affinity for individual interrupts would be great.
->> We have a bunch TX and RX queues with independent DMA channels
->> so it might be beneficial.
->>
->> However I don't think it will work, and if what I'm saying
->> is correct, maybe you can guide me toward a way we can still
->> use something like this.
->>
->> I'm going to reproduce the core of the function, with
->> line numbers, so it's less split up and easier to refer to.
->>
->>    1  chained_irq_enter(chip, desc);
-> 
-> Missed to point out that you should use
-> 
->         guard_chained_irq(chip, desc);
-> 
-> instead.
+From 04c355f15da0f18f5a6a05f66df24aaf9b027cb3 Mon Sep 17 00:00:00 2001
+From: Herman Semenoff <GermanAizek@yandex.ru>
+Date: Tue, 8 Dec 2026 20:24:15 +0300
+Subject: [PATCH 6/6] netxen_nic: batch RX free-list removal under rds_ring
+ lock
 
-OK, I see that available in linux-next.
+While holding rds_ring->lock, netxen_post_rx_buffers_locked() previously
+looped over rds_ring->free_list removing buffers one by one with
+list_del(), dirtying prev/next pointers for every descriptor replenished.
 
->>    3  status = irq_reg_readl(gc, INT_STS_OFFSET);
->>    4  for_each_set_bit(hwirq, &status, HWIRQ_COUNT)
->>    5      generic_handle_domain_irq(irq_domain, hwirq);
->>    6
->>    7  /*
->>    8   * Clear the MSI flag. Most interrupts within TC9564 are
->>    9   * leveh-high type. If any interrupts are still asserted
-> 
-> Most? Better all of them are or you are in trouble with handling those
-> which are edge type via handle_level_irq() independent of redirect.
+Iterate with list_for_each_entry() instead, hoist constant cpu_to_le32()
+and ring-mask calculations out of the loop, and detach all posted entries
+at once via INIT_LIST_HEAD() (or list_cut_before() on partial fill).
+Also unify netxen_post_rx_buffers() on top of
+netxen_post_rx_buffers_locked() and replace list_for_each()+list_entry()
+with list_for_each_entry() in netxen_process_rcv_ring().
 
-Each interrupt/event that "feeds" the MSIGEN unit is a level
-interrupt.  I'm not sure why it was worded that way.
+Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
+against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
+192.168.5.1 (8s iperf3 + 40-packet ping, back-to-back A/B vs P1-P5):
 
-> 
->> 10   * then clearing this flag will cause the (edge-triggered)
->> 11   * MSI to be regenerated.
->> 12   */
->> 13  irq_reg_writel(gc, MSI_MASK_VALUE, MSI_MASK_CLR_OFFSET);
->> 14
->> 15  chained_irq_exit(chip, desc);
->>
->> The key parts are the loop on lines 4 and 5, and the write
->> on line 13.
->>
->> Your suggestion is to replace generic_handle_domain_irq()
->> on line 5 with generic_handle_demux_domain_irq().
->>
->> The two functions differ in that the "demux" one calls
->> demux_redirect_remote(), which is able to ship handling
->> of sn IRQ over to another CPU, via a call to
->> irq_work_queue_on().  If that happens, the redirected
->> handler completes asynchronously (right?).
-> 
-> Correct.
+  Test (eth2 -> 192.168.5.1)    Before (P1-P5)       After (P1-P6)
+  ------------------------------ -------------------- --------------------
+  ping -c 40 -i 0.1 min/avg      0.408/0.513 ms       0.380/0.507 ms
+  iperf3 TX 1 stream (run1/run2) 661 / 725 Mbps       671 / 749 Mbps
+  iperf3 RX 1 stream (run1/run2) 607 / 423 Mbps       632 / 604 Mbps
+  iperf3 TX 4 streams (run1)     909 Mbps             914 Mbps
+  iperf3 RX 4 streams (run2)     664 Mbps             667 Mbps
 
-Thanks for confirming.
+Full series (10s): Stock TX4 904 Mbps (391 retr) -> P1-P6 934 Mbps
+(2 retr), RX4 655 (P1-P4) -> 673 Mbps, ping mdev 0.050 -> 0.037 ms.
 
->> The bits in the INT_STS_OFFSET register represent 17
->> possible interrupt conditions--8 RX + 8 TX DMA interrupts
->> plus a general MAC interrupt.  I suspect it won't be
->> unusual to have more than one condition pending when
->> a single MSI interrupt fires.
->>
->> The problem I see is that the final irq_reg_writel()
->> call is telling the MSIGEN hardware that we have
->> finished handling *this* MSI interrupt, which implies
->> we have handled some number of underlying conditions.
->>
->> But if demux_redirect_remote() queued an interrupt
->> condition to be handled on a different CPU, its
->> handler might not have completed yet.  And in that
->> case, we should not issue that irq_reg_writel().
-> 
-> As your input interrupts to the MSIGEN IP are level type according to
-> the generic chip initializer in your patch, the obvious solution here is
-> to implement the irq_chip::irq_pre_redirect() callback, which is invoked
-> _before_ the redirect.
+Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+---
+ .../ethernet/qlogic/netxen/netxen_nic_init.c  | 116 +++++++-----------
+ 1 file changed, 44 insertions(+), 72 deletions(-)
 
-Yes, I see that's called by demux_redirect_remote(), which
-allows us to do something before checking the CPU affinity
-and (possibly) forwarding the handling to another CPU.
+diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+index 3779bf38c66d..d848d57df9fc 100644
+--- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
++++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+@@ -28,7 +28,7 @@ static unsigned int crb_addr_xform[NETXEN_MAX_CRB_XFORM];
 
-> static void tc_irq_pre_redirect(struct irq_data *data)
-> {
->          struct irq_chip_generic *gc = irq_data_get_irq_chip_data(data);
+ #define NETXEN_NIC_XDMA_RESET 0x8000ff
 
-Looks like you don't use gc.
+-static void
++static int
+ netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
+       struct nx_host_rds_ring *rds_ring);
+ static void
+@@ -1646,8 +1646,6 @@ netxen_process_rcv_ring(struct nx_host_sds_ring
+*sds_ring, int max)
+ {
+  struct netxen_adapter *adapter = sds_ring->adapter;
 
-> 
-> 	irq_gc_mask_set_bit(data);
+- struct list_head *cur;
+-
+  struct status_desc *desc;
+  struct netxen_rx_buffer *rxbuf;
 
-On this chip, each IRQ is masked (disabled) using
-irq_gc_mask_clr_bit() (that's what chip->irq_mask
-is assigned to).  So we'd do that instead here.
+@@ -1709,11 +1707,9 @@ netxen_process_rcv_ring(struct nx_host_sds_ring
+*sds_ring, int max)
+  &adapter->recv_ctx.rds_rings[ring];
 
-> }
+  if (!list_empty(&sds_ring->free_list[ring])) {
+- list_for_each(cur, &sds_ring->free_list[ring]) {
+- rxbuf = list_entry(cur,
+- struct netxen_rx_buffer, list);
++ list_for_each_entry(rxbuf, &sds_ring->free_list[ring],
++    list)
+  netxen_alloc_rx_skb(adapter, rds_ring, rxbuf);
+- }
+  spin_lock(&rds_ring->lock);
+  netxen_merge_rx_buffers(&sds_ring->free_list[ring],
+  &rds_ring->free_list);
+@@ -1805,101 +1801,77 @@ int netxen_process_cmd_ring(struct
+netxen_adapter *adapter)
+  return done;
+ }
 
-I'm going to restate what you said to make sure I've got it.
+-void
+-netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
+- struct nx_host_rds_ring *rds_ring)
++static int
++netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
++      struct nx_host_rds_ring *rds_ring)
+ {
+  struct rcv_desc *pdesc;
+  struct netxen_rx_buffer *buffer;
+  int producer, count = 0;
+- netxen_ctx_msg msg = 0;
+  struct list_head *head;
++ __le32 dma_size;
++ u32 mask;
 
-> That's unfortunately a redundant operation as handle_level_irq() masks
-> anyway, but that's harmless. This can be optimized and probably replaced
-> by a generic implementation. We'll do that once we have a couple of
-> users and can see their requirements. So far they are straight forward
-> and very much the same. Let's see.
+  producer = rds_ring->producer;
+-
+  head = &rds_ring->free_list;
+- while (!list_empty(head)) {
+-
+- buffer = list_entry(head->next, struct netxen_rx_buffer, list);
++ dma_size = cpu_to_le32(rds_ring->dma_size);
++ mask = rds_ring->num_desc - 1;
 
-I think this is the key point:
++ list_for_each_entry(buffer, head, list) {
+  if (!buffer->skb) {
+  if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
+  break;
+  }
 
-The reason we want to mask it (redundantly) *before* a
-possible redirect is to ensure there is no window in which
-the individual level interrupt is not yet masked (before
-we unmask the MSI interrupt).
+  count++;
+- list_del(&buffer->list);
 
+  /* make a rcv descriptor  */
+  pdesc = &rds_ring->desc_head[producer];
+- pdesc->addr_buffer = cpu_to_le64(buffer->dma);
+  pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
+- pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
++ pdesc->buffer_length = dma_size;
++ pdesc->addr_buffer = cpu_to_le64(buffer->dma);
 
-handle_level_irq() masks and acks the specific level
-interrupt.  But if that interrupt gets redirected to
-another CPU, masking it could happen *after* the "unmask
-MSI" write performed on the original (looping) CPU.  In
-that case we will have neither acknowledged nor handled
-(nor masked) the redirected IRQ type, so another MSI
-would be generated.
+- producer = get_next_index(producer, rds_ring->num_desc);
++ producer = (producer + 1) & mask;
+  }
 
-> So if the interrupt is not yet handled, the input line is still active,
-> but the masking excludes it from the re-trigger condition of the MSI
-> output block.
-> 
-> After handle_level_irq() completes (either local or remote) the
-> interrupt is unmasked again (if appropriate) and everything works as
-> before. If the interrupt input line is still or again active, then the
-> retrigger logic will send another MSI message.
+  if (count) {
++ if (list_entry_is_head(buffer, head, list)) {
++ INIT_LIST_HEAD(head);
++ } else {
++ LIST_HEAD(done);
++
++ list_cut_before(&done, head, &buffer->list);
++ }
+  rds_ring->producer = producer;
+  NXWRIO(adapter, rds_ring->crb_rcv_producer,
+- (producer-1) & (rds_ring->num_desc-1));
+-
+- if (NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
+- /*
+- * Write a doorbell msg to tell phanmon of change in
+- * receive ring producer
+- * Only for firmware version < 4.0.0
+- */
+- netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
+- netxen_set_msg_privid(msg);
+- netxen_set_msg_count(msg,
+-     ((producer - 1) &
+-      (rds_ring->num_desc - 1)));
+- netxen_set_msg_ctxid(msg, adapter->portnum);
+- netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
+- NXWRIO(adapter, DB_NORMALIZE(adapter,
+- NETXEN_RCV_PRODUCER_OFFSET), msg);
+- }
++       (producer - 1) & mask);
+  }
++
++ return count;
+ }
 
-Masking is not a (reference) counted operation, so the
-existing unmask does the job even with the redundant
-mask operation.
+-static void
+-netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
+-      struct nx_host_rds_ring *rds_ring)
++void
++netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
++       struct nx_host_rds_ring *rds_ring)
+ {
+- struct rcv_desc *pdesc;
+- struct netxen_rx_buffer *buffer;
+- int producer, count = 0;
+- struct list_head *head;
+-
+- producer = rds_ring->producer;
+-
+- head = &rds_ring->free_list;
+- while (!list_empty(head)) {
+-
+- buffer = list_entry(head->next, struct netxen_rx_buffer, list);
+-
+- if (!buffer->skb) {
+- if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
+- break;
+- }
+-
+- count++;
+- list_del(&buffer->list);
+-
+- /* make a rcv descriptor  */
+- pdesc = &rds_ring->desc_head[producer];
+- pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
+- pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
+- pdesc->addr_buffer = cpu_to_le64(buffer->dma);
+-
+- producer = get_next_index(producer, rds_ring->num_desc);
+- }
++ netxen_ctx_msg msg = 0;
 
-> That's not different from how temporarily disabled level or threaded
-> level type interrupts are handled.
-> 
-> Hint: You could have looked at the two in tree users of this mechanism :)
+- if (count) {
+- rds_ring->producer = producer;
+- NXWRIO(adapter, rds_ring->crb_rcv_producer,
+- (producer - 1) & (rds_ring->num_desc - 1));
++ if (netxen_post_rx_buffers_locked(adapter, rds_ring) &&
++    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
++ u32 last_prod = (rds_ring->producer - 1) &
++ (rds_ring->num_desc - 1);
++ /*
++ * Write a doorbell msg to tell phanmon of change in
++ * receive ring producer
++ * Only for firmware version < 4.0.0
++ */
++ netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
++ netxen_set_msg_privid(msg);
++ netxen_set_msg_count(msg, last_prod);
++ netxen_set_msg_ctxid(msg, adapter->portnum);
++ netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
++ NXWRIO(adapter,
++       DB_NORMALIZE(adapter, NETXEN_RCV_PRODUCER_OFFSET), msg);
+  }
+ }
 
-I see irq_pre_redirect assigned in *four* places in linux-next
-(including the two in "pcie-designware-host.c").
-
-In any case, your explanation was *way* better and more concise
-than me concluding these things from reading that code, and was
-extremely helpful.
-
-
-A few last comments/questions:
-- In both "pcie-designware-host.c" and "irq-al-fic.c", a no-op
-   function is assigned to irq_chip->irq_ack.  They both use
-   the irq_ack callback for non-SMP builds.  We don't, so I think
-   I can simply leave the irq_ack pointer NULL.  Correct?
-- Is it *necessary* to define an irq_set_affinity callback?
-   If so, is irq_chip_redirect_set_affinity() fine to use?
-- Despite what those other two do, it doesn't seem necessary
-   to surround this code in #ifdef SMP (but I guess I will).
-
-
-This is not an involved change (it's all about understanding
-and testing) so I hope to turn it around with a new version
-in the next day or two.
-
-Thank you very much.
-
-					-Alex
-> 
-> Thanks,
-> 
->          tglx
-
+-- 
+2.55.0
