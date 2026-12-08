@@ -1,75 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742008;
-	b=CnRkv0JITnMYputSNGtQ2yJfIOd63l7UJxeDSwbkXMcrXgtws+cLLLQx7xyVwSttRAaV
-	 mxmtNZyTnZTL2YqF3C0+BMCApmidK3O95/MK7lZ7dG3Lp2nohmEUEMIGPdoSHGJjO0rih
-	 Evm9njX2vIS7K4ey/Md6rUIgiEt2PZFRXkTX5sT9tB4+SVe2LquuC2kQNOeqba19iBpea
-	 iD/pD75Ly6BJE95fRfJ3TBuqqOLb2RmJ9r6CrrNGSkDeTpARUEmUCcS45aG/DCRs9J433
-	 q5RGch7hBmbhu9rr6idFdA7h597veY90x//ghqEkLwXgjcymx93WRBTHYVN6uVWezww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742008;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=SwfOeKjx6dGuTUFbeNErAuRSHqD3CI4p77cWmp94JG0=;
-	b=tN2TaNXjVjPA/OvunGHxF7KDhgrF3NVip6opU9/kiIP7uSWsAzFWD7a6Uy24TIYU5mGi
-	 VkZaHEe8EI6cVqlFTkKDj8Y3fCc55UFvP6FZ9EbIzML5Aetp+XSzwWW8Dhhd3aF/lZ+JS
-	 0pRjc0hrBCy7tp8/OJ9obijidHkSdpVIfV19sq5jxelt2oaC+s6zPUHZ0Z2pubg1ttZmM
-	 WE7XAmiVcXOGIHYhBfoGAytKwCVi/Zbpk1xtSdOmvfzc2dnvviCVOttFB7zE8GwQm431f
-	 wCRwc32FDeaNZ3MJKeUAXP+vG4qUcRggAUlrANHOH2EktoUNxAguIAZZ4FRstB1aSjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LXUdfGJX;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796742019;
+	b=TBALnnQm9y2gUwRSSkGmnq+5OBNJe61M0z4uxv5ZYuvwP8A6Ls8CdVBHquUiTnKMNXpH
+	 dlxSAISJ3MkTqQFDxahn/AbuKceW47Hlvl5WCAx/SX9gGPrBO+VYYp2uNRSvT3pLpOZ+L
+	 nAKWO2uA87ku3pA8zTzD1Elp3jF5sXI+sdsUuBNnhdo1gT6CnEkptWGNQBwTLrOf+H9iv
+	 33raXbLX4OfFH54pa2ifGvl31f1PHcTh7PsnQZ73pKUivQXUJ2WPeZB0qJMwMVQwoQITN
+	 Z+/qnlDU53KcKSHlJ6KThPfYdPg2ocLRj03R2UaiDQEupjoT7z2lR6mELWoukUjL98A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742019;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YTTr7O5ND4V7Ms6u0rGNkqX5XlCQyf6TJb/ZziCPG30=;
+	b=K42wNKqhLMqsiSbEzAgHuNmfrkdOvx9dIa0HpDi+czU3U/QGnpZMokgeaeeAd45fxaK4
+	 PBnkfAgomBrtY1XlHgXKB4+YFOqfE8ZOPQH9Xot3rcbTYTAomWfx5F72e0EUNbxtUWP8O
+	 sRiejwx1vx8UMCyen66B3rtR5jXK4vlq+yjRvNkvKOiEy4wOwbOD9sjuqwrQiFyTNJHZq
+	 eXOu5W59RPpyyrsSygYAsHGgqDZr7sdvirKS07oRNqXOq3b6IwLxqyhlc+8EnlOVm304a
+	 mAVmhQcMmQeS0Q7b9k5PTSsIOLVR2IsmfFpNDZ9SY0XzkWFNFjcDtuoIKVa094QPwCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sciZ6fDo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CC4606A32F;
-	Tue,  8 Dec 2026 15:00:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CC4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9FC606A336
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB9FC606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LXUdfGJX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sciZ6fDo
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f0253fb411so1205747e0c.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:00:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796742018; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Mv6Hx1tI0rE8ogTO+CRqBgbYN69E3S+zXgSyQwUCDJxbCgC2fl+WdAuwYNb1B5nJPE
+         yuKRwJIhItXtmOvoDSH9GLPvW7zQDABsz96YDG9Zir8R3T9a9MG6h/C9YpGPN/jxW3rE
+         D3gX37zBg2CftnVPO2h0I2tfciFMlSjloso9Mi98tJENNK5xJKnk0+63KGqm7zw34E9I
+         onSSSe3zarUlPDUJRLRynukqQvpLubjdAxkiAPNJuO4P4az7F1jiCTQzeRSP1Ib7e5r8
+         3ZP1UjjvA2ZAcSIWFbXBroyKXXw+C+a+0i6grfGZRhshYV0wrDwebUlkgGh6ID2LWBPs
+         zKPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YTTr7O5ND4V7Ms6u0rGNkqX5XlCQyf6TJb/ZziCPG30=;
+        fh=oGmLbwvXNO4Y5dtUOsNk2B/urMYOP60qyC4nI2td5hM=;
+        b=C3+Gv0kiymJhNgaivF93hP9DgOW+9GBqRh/Dz2Zvtqsxk9CMDW+dxP6EZdVKdXO1Wa
+         0yJLS/PEPj0sKwYKv1xNdsa4oaQ7/IRZmUEBTZ0gxwmxNN6X4rE0nQ9dxUrpUk2JWHjg
+         AjdYbGNJePgFTyKOd0V+5ly+k9VXuQAxUT9OzYib2pHsjStFhBrM7/FQuokCMhurd0dj
+         Lcr48TM07XEXT6R/9mglt6QXE2LLcLU8mwUXEbDFMgYVNL8EWWfUYufJcz8W/i1qTvnR
+         sYekJXdOAzmnDH4ztDR5qsrDO1BSr0uUAPvNc46vitmVKR5PeTZVvEjGY48nPYK6T7eE
+         EBfQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796742008; x=1828278008;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=SwfOeKjx6dGuTUFbeNErAuRSHqD3CI4p77cWmp94JG0=;
-  b=LXUdfGJX9/5FSE8vsiJJDP1jKlW/M10Cgqshtg7FRs3W3nWxzbLB1tcP
-   Qwvg6XGDmiwzNUGSYSrIXxqXFPdRR0Mad+bS/e9akOA7o7sHgPU6efc81
-   h7XBBCyTlZj5V3Fs+Le+YoB2lwQCosyb+xxL44wWwQH8fbSNL+Y6x2x3S
-   735G3brhn0MOnlzdhy4UQx++pRImp4opv05SXLQftE1Sy1ikucbN30KD6
-   TLjKUecgC1iXuM9/xyYuEF1/jnnZrdd1Lo2WoHkYViplfIvw3UtpEh4Ub
-   NLhl9C+z1T7HotNRep0CzJD2yhIYU24fO2j1alfs8IzpkbzjmRLSTTdWG
-   w==;
-X-CSE-ConnectionGUID: ET847YUYQM6hqDjDdL+TxA==
-X-CSE-MsgGUID: KiEheaMJSXiijieFhsc58A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5590120"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5590120"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:00:08 -0800
-X-CSE-ConnectionGUID: A/eoHUcWTMKQTaCh6Gk+ig==
-X-CSE-MsgGUID: Nd6gRQQ7TAuH3oeL3D1KSg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="6479768"
-Received: from smoticic-mobl1.ger.corp.intel.com (HELO mdjait-mobl) ([10.245.244.210])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:00:04 -0800
-Date: Tue, 8 Dec 2026 15:59:55 +0100
-From: Mehdi Djait <mehdi.djait@linux.intel.com>
-To: Matthew Laux <matthew.laux@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans Verkuil <hverkuil@kernel.org>, Mehdi Djait <mehdi.djait@bootlin.com>, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH v8 00/12] Add driver for StarTech USB3HDCAP capture device
-Message-ID: <axgZ-H31Fkq1L8gy@mdjait-mobl>
-References: <20261125194951.19072-1-matthew.laux@gmail.com>
+        d=gmail.com; s=20260707; t=1796742018; x=1797346818; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YTTr7O5ND4V7Ms6u0rGNkqX5XlCQyf6TJb/ZziCPG30=;
+        b=sciZ6fDokBPosuVzbiJ8p6u2YaYTJgIgrUq6l56w3ZFfkrMBNkGriyy3zMG8Z6NqM/
+         rXwndtEwya+6FMI+AkfiXS6pFJ3Ns2pqfnLEBYb5aXtmADnU+41ZhITsx1PmtSXgBRi/
+         /tTXgiZCmnij5JB9qCwdAC9tRgq7BEJ9Aw5rMnCd500w5gI+A/PC1prUlkXX/4haT8x+
+         xD39YC28j/O+TSk89OLIZ+12kv7ycf8xujB77rticmlObrDj923hJF138FPAGJsrRYFG
+         +0lkxgHoBy1wMcrUikuhWAUH2cdzDVPz/9x2kEgIooKf7lC/eXP4pQSK+mIfh6UqjoWZ
+         p1PA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796742018; x=1797346818;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YTTr7O5ND4V7Ms6u0rGNkqX5XlCQyf6TJb/ZziCPG30=;
+        b=CqxjQQMgICcA3LEfixLq97yjowHfi0sCHVlRk2a1INcfVagv/7Sa0k4nwDGx6X5Q8t
+         9ZopECCaIB5EAfmpZ4lk4oE9ObjBIxQInVSLbjrcQQEM0xMSt+7m+v7XnNmVPxeC1yPl
+         2JNxRWrNBb4z0EoCRGp2PhvJS7pw7cc6+rQdXFoZSENI2GxoxYW/vxgkY6QlLEFTz/7U
+         tHDjQlN4OIeAtW5dwdrRtuzSsi/N/nayr3L/cmW8JGUbObBLv5/A9c0thpmd0+6TteCE
+         wMO2UkbWslq3Tu+oK6ylxknN92+RVwU0FjRqd1s3vg5Egt/3ooqS5RPjVb4MmA0EJGOT
+         lt8g==
+X-Forwarded-Encrypted: i=1; AL+hErFVs36eRA5JFyCLn1hVeWn5lLKa0j2nyvcGvPNzCDWCZq9g5vAMpbziG3RLMnt8VH4GidXo+MvUixZ4XTo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFub2bodQC0u68BkemM9as+sHzF1ji8y/ahMpd8PXYL+iXzE6eO
+	l7Q1YsbNrms+9UZNjd5G7O///GvtRihwsvfDIfRmsbRRZ2jIQqCSWbgKMZ1Z/eVN46oYkdpVHrs
+	OAee83QKr5gBiSCM68B2Vzvx8DqsamSw=
+X-Gm-Gg: AZFdTZexUnrGHifWPd80Zj+wodBU+c6bQA7OmURVwMYXwUWsmSXafxq406t27uLqWOi
+	JdsT4JoG0ofqbhHizPyqxJEC1MMyQxl9NqE0HVZg3dK8dwiqoL5gIqmus23F7b959g7T3Mernf+
+	vNPBvUcdE1jjSEqc5kcAcEzfPxwPwOv2Y+pnB0sGA1/c6tjYuxsxoozEe3Lfan3Aohf36SWXDjv
+	lBI+MYxY7MVM//udaW3r4J+jp4dtluvnprcaK5kBVbbaqXEizef7p8yORh47VTcJ6maV6IZ/IpX
+	7ZY6kez+IqkyFDUMKPf08lBikLDpsrMhjWlBqzPjOokcxJx90L4XpsQ3YYird/9JANce0gQOyH1
+	SIFrm3dwYGhFUzZJotwf0y5DTEvq/NzWRRBELai7FXRWaE7UQw1GsOA+NhKiO0eR1DQTQXAyRfr
+	P5w1ER1JyYKhTECMlVTm784UvwaSCFC4Jf0rRKq4ms6K9OKAQrxr1AxerzO+4huUj0KkVXByL72
+	9hmn/vTZy3PPSXm4Z/XttuKM6UpMvJ880s2SPfQBWbjOdgxBKDmtKiy9OCICjm1haBEVyWz
+X-Received: by 2002:a05:6122:401c:b0:5ea:dbae:3cb1 with SMTP id
+ 71dfb90a1353d-5f01d0e8d51mr12652738e0c.19.1796742017578; Tue, 08 Dec 2026
+ 07:00:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,42 +106,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125194951.19072-1-matthew.laux@gmail.com>
+References: <cover.1796599025.git.edumucelli@gmail.com> <cover.1796639569.git.edumucelli@gmail.com>
+ <9ad7345e3a5a51a572dbb35b0c8c2d452e34b71c.1796639569.git.edumucelli@gmail.com>
+ <undine-1796741852166545366-9bc54e53dd81dc95@undined.local>
+In-Reply-To: <undine-1796741852166545366-9bc54e53dd81dc95@undined.local>
+From: Eduardo Mucelli <edumucelli@gmail.com>
+Date: Tue, 8 Dec 2026 15:59:41 +0100
+X-Gm-Features: Aa3M54oJ1MoIv8_WyJKopDCd9l9Tb3MChOTGmc-3v4O_G1GDv1RjHgOF548gv9Y
+Message-ID: <CAK0NWSOgQoL1y9kM1fkedZCieFBS6MbjJPX2ZV2tMn9hntKRwQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] tools/bootconfig: Report stdout write failures
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello Matthew,
+Hi Masami,
 
-Thank you for the patches!
+Makes sense, thanks for the clarification and feedback.
 
-Could you please use my intel address for the next versions:
-mehdi.djait@linux.intel.com
+Best,
 
-On Wed, Nov 25, 2026 at 01:49:39PM -0600, Matthew Laux wrote:
+On Tue, Dec 8, 2026 at 3:57=E2=80=AFPM Masami Hiramatsu (Google)
+<mhiramat@kernel.org> wrote:
+>
+> On Mon,  7 Dec 2026 11:32:48 +0100, Eduardo Mucelli Rezende Oliveira <edu=
+mucelli@gmail.com> wrote:
+> > The display modes can return success even when their standard output
+> > cannot be written. A small valid configuration sent to /dev/full shows
+> > the same false success with compact output, -l and -C. Scripts can then
+> > treat incomplete output as a usable result.
+> >
+> > Flush stdout before returning success from the display path and account
+> > for errors reported by the stream earlier. Leave successful output
+> > unchanged. Add regressions for all three display modes.
+>
+> I think this is too corner case. If this happen, your system is already
+> full and may cause another issue. To simplify the code, Nak this.
+>
+> Thanks,
+>
+> >
+> > Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
+> > Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+> > ---
+> >  tools/bootconfig/main.c             | 10 ++++++++--
+> >  tools/bootconfig/test-bootconfig.sh | 13 +++++++++++++
+> >  2 files changed, 21 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+> > index c85e58fcb6b0b7..1a0ac55ba3eaca 100644
+> > --- a/tools/bootconfig/main.c
+> > +++ b/tools/bootconfig/main.c
+> > @@ -560,7 +560,7 @@ int main(int argc, char **argv)
+> >       char *apply =3D NULL;
+> >       bool render_cmdline =3D false;
+> >       bool delete =3D false, list =3D false;
+> > -     int opt;
+> > +     int opt, ret;
+> >
+> >       while ((opt =3D getopt(argc, argv, "hda:lC")) !=3D -1) {
+> >               switch (opt) {
+> > @@ -599,5 +599,11 @@ int main(int argc, char **argv)
+> >       else if (delete)
+> >               return delete_xbc(path);
+> >
+> > -     return show_xbc(path, list, render_cmdline);
+> > +     ret =3D show_xbc(path, list, render_cmdline);
+> > +     if (!ret && (fflush(stdout) =3D=3D EOF || ferror(stdout))) {
+> > +             pr_err("Failed to write bootconfig output.\n");
+> > +             return -EIO;
+> > +     }
+> > +
+> > +     return ret;
+> >  }
+> > diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/tes=
+t-bootconfig.sh
+> > index a93a40d11d278f..05d88b20a251fc 100755
+> > --- a/tools/bootconfig/test-bootconfig.sh
+> > +++ b/tools/bootconfig/test-bootconfig.sh
+> > @@ -280,6 +280,19 @@ for i in samples/good-* ; do
+> >  done
+> >
+> >
+> > +bootconfig_to_full() {
+> > +  "$BOOTCONF" "$@" > /dev/full
+> > +}
+> > +
+> > +if [ -c /dev/full ]; then
+> > +  echo "Report errors writing bootconfig output"
+> > +  printf "%s\n" "kernel.bootconfig_output_test =3D on" > "$TEMPCONF"
+> > +  xfail bootconfig_to_full "$TEMPCONF"
+> > +  xfail bootconfig_to_full -l "$TEMPCONF"
+> > +  xfail bootconfig_to_full -C "$TEMPCONF"
+> > +fi
+> > +
+> > +
+> >  echo
+> >  echo "=3D=3D=3D Summary =3D=3D=3D"
+> >  echo "# of Passed: $(expr $NO - $NG - 1)"
+> >
+>
+> --
+> Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[..]
 
-> 
-> Matthew Laux (12):
->   media: tw9900: Disable regulator on runtime resume failure
->   media: tw9900: release the device when stopping the stream fails
->   media: tw9900: accept the TW9910 chip ID
->   media: tw9900: add saturation, hue and sharpness controls
->   media: tw9900: program all mode registers in the PAL table
->   media: tw9900: power off the device on remove if still active
->   media: tw9900: power down analog blocks in runtime suspend
->   media: tw9900: use runtime PM autosuspend
->   media: tw9900: allow board-specific register tables via platform data
->   media: tw9900: add S-Video input and progressive source detection
 
-Could you send the patches to the tw9900 driver as a separate patch
-series for the next version. This way when the patches get reviewed we
-can merge them without waiting for the usb3hdcap driver.
-
->   media: Add subdevice driver for the Mstar MST3367 HDMI receiver
->   media: add driver for StarTech USB3HDCAP
-> 
-
---
-Kind Regards
-Mehdi Djait
+--=20
+Eduardo Mucelli R. Oliveira -- http://eduar.do
