@@ -1,54 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739254;
-	b=3Mnj+CxWMlUVbBGBh8ZK37ETfpvCQXWZf7IwqJXX1+CL1BuwrFtcLeeyfy+enKm0Nz44
-	 R+reEboV/6pQoA68QdE8dHt7+mPYbjd9p7X0f7S9q5Q1OReEtMRrp7U6PqlvWZdiwJp3B
-	 k0vW4Gi7hVRZF6PJm5ybicpMGQWxo3H39oB+z4Ps7T37HmKVOz8cOBR8XegbQxkuDimew
-	 XFanS5j9UfzjokH735kF0ZySdbdsFBwmHx1dVLh0znpaWgZPmSdWp1a2+mM3yQMMSCKYp
-	 3hK9ofPXKEYqupV4MHn6IgCLwMsetoGpF4+vhKlDrq+nF3Tcd46xqrIYNGxlpPtfprw==
+	t=1796739269;
+	b=4DRkOmj/YJaJxlmLL4FKtNqizdCwjY1tTX1Xs+kV196ycA7Hs/8eqYopyYh0MI1YlBEX
+	 ru/PCiw/m5EjTr/Ac4HbMs1J5JM383k7v13b9XKdzcxi3BnqpoBvOa5vhCQMR0W/SOeDo
+	 7DHqjildfXFGOZ8L2SGgWbhN+CBkgIh0NHvYokzRkhyBdsdOD0PrLGLvL1DjQj8qmjFqx
+	 eQBpUrbOboIa9L6XVfkx/nDR9rWVdhlqJclNg7uUPIfvUeves2laxkOBrU7kLjSt4mWLS
+	 Cf9CQh7C9S40CFK/uzXoLQ+kioMCJgk9f+Al9Jibp28E+Z0bL2hQgCyFMZkS2IkO59w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739254;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=g8zNXp/8kkwTY9Q6msah18b9AhVc07C0Wdar5yTcVeQ=;
-	b=oI2P3OLe96ON9JqolTRuBL0GD5GN62m4NxEnS0b2oT/vlliGwMTvewsL/P1svxTNJcFS
-	 gz7jT0w8Ve+rbwQ/15oeQ4VrEEU+DyWflpSe6ZJfBtPrOm5/ukhP52iaJmNnhbCtT4qFg
-	 dOFHVJqyICosMVL6kM/9OkuD/qhjQ02noL1GtwyFPzhmoFy+WINoX0XCY73vlnGDfMykH
-	 b3zGakmR5wXDa4gNFI5+VhgTCre5R0YyBdNB6HeFIb7RJ3OwuVqPAsd7qEneX5woMQo5q
-	 FR8b+j6iqE3SV7qIbBmR9kSCVYXLGTJMvLBPWJBJH71Wl2M9onh4/7nzT32ne4JTZ6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739269;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=4Zs/P8XXBrbIsoR8/vFR7ipWXPV+kWo5xK0roj6bm7g=;
+	b=5oCDvHU0ISMZA2argXvKmy9mPV/u3da1mk7tOn8VzINIGM0UclljZem0EVFvKHtUb3Kx
+	 VcrQl3nx4vjWrxovqEvpR5eX1itz03MS1mPgaRPVQJLltY7Z9tyaedqk6xZcf1xwfMY1p
+	 7iKnUx6CpethME/+uDSQWvFwEBltudHG4PQbKUQO6PBPajKZHQqAmILS9KXC+QWvSsYUG
+	 Q8zmV5nMIwipp1CAayj21xi5YzHkt3vAAwLmFuWI6P3wo6Kh9MiKVkEV9lPuYnL3v9HKZ
+	 efya7JO0vmtOOATf+Jc9rPMXJOxqsWva/ucqFdu3w6v4yR1nAcc1U6m/7MOFS4dZC8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OcsJh/nb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B63E0606A687;
+	Tue,  8 Dec 2026 14:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B63E0606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A3E606A68D;
-	Tue,  8 Dec 2026 14:14:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcsJh/nb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5991F00936;
-	Tue,  8 Dec 2026 14:14:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739253;
-	bh=g8zNXp/8kkwTY9Q6msah18b9AhVc07C0Wdar5yTcVeQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OcsJh/nbEmmGOeIZYdZKMVJy9YhBcb4juLTOWNc/iuE2ybfw9DOz9lLrClsAbCKcR
-	 nRdI+A8fopXr3JGpt4rRFag9yaMXXsJXFbZ/o13k73NDoZTwpnMeMeM5iamv0MZ4Tk
-	 76M5IcoDbJ/Ys8CawrRXODiMdTImaU8aknUoUNEVp3Q7B543fRVpzeNmgatHke5a62
-	 dc+MSyaVDVMad8zdEBfCmu5K1DSKDl1Vx/HRwZ7cWuG2zB/+4s789tp4yGYk8KLSmn
-	 KKK4OUUhsU3raGdQm9VL0aktY5qgSVA1v4t8k4T0M+84SL9LRyH0WIlAK+VKPtArjX
-	 U9gbM17GVwOeA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, mfd@lists.linux.dev, shao.mingyin@zte.com.cn
-Cc: tharvey@gateworks.com, linux-kernel@vger.kernel.org
-In-Reply-To: <20261127115402117TMtE2xcPXch0CpM9te7-L@zte.com.cn>
-References: <20261127115402117TMtE2xcPXch0CpM9te7-L@zte.com.cn>
-Subject: Re: (subset) [PATCH v4] mfd: gateworks-gsc: Propagate I2C read
- errors
-Message-Id: <179673925104.24305.3617581381607194898.b4-ty@b4>
-Date: Tue, 08 Dec 2026 14:14:11 +0000
+	by mail.8bytes.org (Postfix) with ESMTPSA id 30123244ACE;
+	Tue,  8 Dec 2026 15:14:27 +0100 (CET)
+Date: Tue, 8 Dec 2026 15:14:26 +0100
+From: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
+To: Paolo Bonzini <pbonzini@redhat.com>, 
+	Sean Christopherson <seanjc@google.com>
+Cc: Michael Roth <michael.roth@amd.com>, 
+	Liam Merwick <liam.merwick@oracle.com>, Vishal Annapurve <vannapurve@google.com>, 
+	Ninad Naik <ninadnaik07@gmail.com>, Joerg Roedel <joerg.roedel@amd.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	kvm@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, coconut-svsm@lists.linux.dev
+Subject: Re: [PATCH v5 7/7] KVM: selftests: Test the SNP APIC-ID-list GHCB
+ request
+Message-ID: <axgQdZX9d_TedhUZ@8bytes.org>
+References: <20261208140420.2517613-1-joro@8bytes.org>
+ <20261208140420.2517613-8-joro@8bytes.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,27 +57,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+In-Reply-To: <20261208140420.2517613-8-joro@8bytes.org>
 
-On Fri, 27 Nov 2026 11:54:02 +0800, shao.mingyin@zte.com.cn wrote:
-> gsc_read() retries the SMBus read, but reports success and returns the
-> low byte of a negative errno if it ultimately fails. The MFD probe can
-> record an incorrect firmware version or CRC, and the hwmon driver can
-> convert the error byte into a sensor reading.
+On Tue, Dec 08, 2026 at 03:04:20PM +0100, Jˆrg Rˆdel wrote:
+> From: Joerg Roedel <joerg.roedel@amd.com>
 > 
-> Return the error from gsc_read() before writing the output value. Have
-> gsc_probe() check the version and both CRC reads and return the original
-> error before registering the IRQ and child devices.
+> Check feature discovery through both GHCB interfaces and verify that
+> legacy SNP guests cannot invoke the event. Measure the BSP VMSA and
+> associate it after launch finish succeeds, as required by the SNP
+> vCPU state ABI.
 > 
-> [...]
+> Create vCPUs with sparse APIC IDs and check every descriptor entry and
+> the bytes beyond the descriptor. Verify that zero-page queries and
+> one-page requests at the 1024-vCPU boundary report the required size
+> without writing. Cover missing RAX and invalid buffers. Request eight
+> pages from a buffer with only one page mapped to verify that the request
+> succeeds when the descriptor fits and fails without writing when the
+> descriptor needs a second page.
+> 
+> Use GHCB protocol version 2 and a VMGEXIT memory clobber so the
+> compiler preserves access to the shared request and response. Use the
+> standard test-data allocator to keep GFN 0 out of the private launch
+> ranges, and pass the vCPU count as u64 to match vcpu_args_set().
+> 
+> Sashiko flagged the variadic type mismatch. Codex assisted with the
+> ABI review, test coverage and build verification. The test built with
+> GCC and Clang. Runtime testing requires an SNP host with /dev/kvm.
+> 
+> Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 
-Applied, thanks!
+Actually this one also got:
 
-[1/1] mfd: gateworks-gsc: Propagate I2C read errors
-      https://git.kernel.org/lee/mfd/c/06f5377a4b36
+Tested-by: Liam Merwick <liam.merwick@oracle.com>
+Reviewed-by: Liam Merwick <liam.merwick@oracle.com>
 
---
-Lee Jones [ÊùéÁêºÊñØ]
+on v4, not sure where this got lost... Sorry about that.
 
+-Joerg
