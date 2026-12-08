@@ -1,99 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720656;
-	b=GZffNBvDqDqsvpLMtUq9kwSy+c6nDPo31c8GhbOSZ2LP8v5TlgK3aYa2XCuts44qfvYi
-	 6kx17vuS4jexU5NLc8j1nAvFyNxCHDMK+FIpE42MYJCQ2V1oxy0bJksgT1STZQxOtu+jU
-	 XWLLtu9EIw7/IayrYffP+aMiB3n5Rfxmf+HNSSR6taJE06/ISR5tW9p82jjQ4Q0j9zMgq
-	 zG0Gu2nGAi/xuB961EVVlSQa1n8lmmOMRmYR1g3c8X1hjKKJJ6xidwaZySU+zXFF+Pwgw
-	 8upOtPmGe8jFtJMf+vy9WmHUFjJea4v3oYUl9OcApTY7suZkiEUF1XM2OuVzcHPs0sw==
+	t=1796720658;
+	b=CQRRmJ2iPpFjsjKPb2AJnBbiaXagTrJVhpYQTrho8apZurV/rsnvFGfiUxoe99s9jRVL
+	 GKbgtW4J/tpJcPybHagAGBm0V8glNyPppI134oDVK3HDeMng4e6dUGurFvoSkZLgs3tRK
+	 vDl6neMwKrwYxbLyCNqqu6phV3LmOKF2+cAaSBtGDGlEZvw0vefXvUWfG6wt/RHfqtamK
+	 42OxdfEV5VCTsDcRfEXGAS1efdZ43XzsFhN4TX3xK6KvxoEqqgW9qLcxaIwCYx/dgvie4
+	 RBoV4ElWElYP/4pA9hW4eBlM58It65nLOa7N7NKCFPPZriVKzPWl8i8aAuuJqzZMy1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720656;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=3KyknR6h3BX4XNFJbTsSRqq1qihey0Xh9Vfn/xdkEU4=;
-	b=TwmK5E29JRLo8Iw3xPaFxxjBctLxjVFCLX7mmwXRH+LGGSUiLrcNtrSAw9pCwh4RFvKx
-	 VAkIxOGYtpryndxdKZpVrgJVtQe1OJoWX/CmFUK966HOklN7KVq5qQN/gNBLTb8KHb611
-	 trA4ngFy5TXcxpomdhWPld8Y/x7gKKGHy3b94d3jU4XnRNYnrQSYhchf2rK1xKYY5y8SC
-	 pl42c9nLJuGo5s8Abd6HtLYsJpo0Zs0FkGIAlsXqahMTu9mJ9X8On06rGXNnMgEpNitSj
-	 Tq/gzYQfFAkp6/bprgq/qXW9JVqVlTIK19kwvxRnMZ8nP7w7mUOuJbabHP1qqDFRZAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
+	b=Tui1+zHWV4EZDF2s/xw5PRYbWgxlnACvVQZ8wOFPmybAmoyhRq5UyoRRhJXO1F2RE7Rs
+	 nVjFzOFjfQnYp+ti2Yx/DwtsqjMvV0rLNP93VPNTLW6/zVt+IzCxOmQtOdPduqalGmjWi
+	 hipdffHCExSuzKIKKZIUH+/bLSIpeffsjBXtNQGB6J/QEE6FCqak/pEp2+75hxEsmyEO0
+	 KIhRaXyiBBBw7p2neVKVBLJf0tACXO+xt3W8s1SAJlkiX+HiFZjxiyw8wHZAfeo/mustF
+	 BxmeCGGYC7nBSbFtTHVD/FbFqeVDnI5+X68Reir5RXCy4IFSzZlWc7O00N3f6RRcT/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qITAq+sD;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=hWjqh1X4;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vylugcjn;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96ECC606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:04:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96ECC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C70F606A338
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C70F606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qITAq+sD;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=hWjqh1X4
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id AF54B33A61;
-	Tue,  8 Dec 2026 09:04:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796720653; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3KyknR6h3BX4XNFJbTsSRqq1qihey0Xh9Vfn/xdkEU4=;
-	b=qITAq+sDIrGE7rzahD04e+NbbREm6vSib42cgQTAjwPiGJA3cEAaFeAvwua0mSBsmffQe1
-	+XgU9r/mBo6yG2b/b7F6laAy97AVZVMTk46LpvgFDHyPc19VNLhBl3o6ZprLrsduNNmXfK
-	l9i9UJ+XGytF5wCrMtRNqPL+gCQC1es=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796720652; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3KyknR6h3BX4XNFJbTsSRqq1qihey0Xh9Vfn/xdkEU4=;
-	b=hWjqh1X4/twQwOUKR5JuC6RD+I2aww5alyuvh4QnuzN791QKaIFq/gpITa4/QqJkB6V4ae
-	hwiXY3z6PEEfUKKi1EdIaLJSF/NvBQl86YO2SYWTBsuV0lnlLbqvRtOrSaru4zQbso4QBb
-	xx/9MMNBBOjf96xEJHzfT93W6ssbohQ=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 283711339F;
-	Tue,  8 Dec 2026 09:04:12 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id BoL9AAzIF2uwSQAAD6G6ig
-	(envelope-from <jgross@suse.com>); Tue, 08 Dec 2026 09:04:12 +0000
-From: Juergen Gross <jgross@suse.com>
-To: linux-kernel@vger.kernel.org,
-	x86@kernel.org,
-	virtualization@lists.linux.dev
-Cc: m.v.b@runbox.com,
-	Juergen Gross <jgross@suse.com>,
-	Ajay Kaher <ajay.kaher@broadcom.com>,
-	Alexey Makhalov <alexey.makhalov@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	xen-devel@lists.xenproject.org
-Subject: [PATCH 1/2] x86/mm: Introduce arch_lazy_mmu_mode_init_tsk()
-Date: Tue,  8 Dec 2026 10:03:41 +0100
-Message-ID: <20261208090342.2546852-2-jgross@suse.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261208090342.2546852-1-jgross@suse.com>
-References: <20261208090342.2546852-1-jgross@suse.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vylugcjn
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5101fd59e3so451811966b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:04:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796720657; x=1797325457; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
+        b=Vylugcjnu7uiOBpD2IKd7YAD1Vx+AAMpz6MJF47x9TVx9UjCAyWI4yh3L2HEdXHfsD
+         ehVaRFY8kZ2AUrWrL86/Qzw/v1yOPHtvGNw4wQvL3ypH/0UQAs/ppqF1Pn6aC4ukousY
+         G/sWbr27f2T6Z54Sr7iI468QS64+99El1uxSVNTO3F6tdHa/bAr2T3LQNxfJc4YR4wl7
+         aSd/Z8+XZaL+0XETrWGcM0dPn9DKT+YyOTsgSRD2DDyoZHUxVhApPtnC+450jy7HWl81
+         1CMdppGg0am1LRrAj+HzF+7u77p+24PtWETGuiEIGyZOvj0ZwlFkanIcenYCAlz3jaoa
+         YQoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796720657; x=1797325457;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
+        b=rIlQTmHBx3bpbW+FDtF/1x4DRxCXXcQ8t+GK1YY0PmV8kEsYi3bsg6QLY1bcQ9s9c9
+         oGqxj8jLLmc+w1sQXaS2euEnJu7afk0EFHNl/sg2tlMvmAbVfZBIiUIkWsoJDTWdP8jG
+         pmDyavmSsdL2PFJ7c/Uevve9V8yPk9rnITc4umJgDu6KIymkSS5pTEBbHo5vyLteIVBB
+         hFwlhOgS6Kx1qdTwSY9JtwOhlebK0zQXRUIhu2KWlmeJtl3LZwmBoUc7AwipZ/Sfq9e1
+         Akh3ZrQNKYkihl0X9kcD8RPdTcZtdER1ZMPcY2WYwXeXEfsJEbZlJLah6K5h52t8YuAT
+         TPPA==
+X-Forwarded-Encrypted: i=1; AL+hErFuqdndznAvWxq7fKbH9on6932LLvSjxiYPJWi9ODFm4aZiEi1DiCQiGrmH4Tod5xwnxftP+vtd1pKUGvQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9nymW71xPFNMNt/UxROKAGdJRm0PHrso04q1PmXXkYxUs2RPIs
+	U110ngxRI82NOFkMVvM2eb+GC1IssfDegr0I5hSIw1jcckDFTp8hacl4PC4EBxHQo7kBfJMGs8Z
+	iEmiWAzg8bWJINpEdLQ==
+X-Received: from wrpt7.prod.google.com ([2002:adf:f607:0:b0:48d:f22e:ef1f])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:906:c4a:b0:c52:7015:5e88 with SMTP id a640c23a62f3a-c52701563b2mr513986466b.33.1796720656596;
+ Tue, 08 Dec 2026 01:04:16 -0800 (PST)
+Date: Tue, 08 Dec 2026 09:04:07 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,158 +76,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-15.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	REPLY(-4.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[15];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,runbox.com:email,suse.com:email];
-	FREEMAIL_CC(0.00)[runbox.com,suse.com,broadcom.com,kernel.org,redhat.com,alien8.de,linux.intel.com,zytor.com,oracle.com,lists.xenproject.org];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_HAS_DN(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	R_RATELIMIT(0.00)[to_ip_from(RLfdszjqhz8kzzb9uwpzdm8png)];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	FREEMAIL_ENVRCPT(0.00)[runbox.com]
-X-Spam-Score: -15.80
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAAbIF2sC/x3MQQqEMAxG4atI1gZsUalzFXHRxl8NgiMNyIB49
+ ykuv8V7NxmywuhT3ZRxqen3KHB1RbLFYwXrXEy+8b3zTeAZV4ZxFIEZywbZue1C8IO4FFKiUp4 Zi/7e6zg9zx/pZ4DsZQAAAA==
+X-Change-Id: 20261208-devres-access-check-458829c1b8bb
+X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3067; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=TpVXJPRiu4DvztbkRWS49cxw8jCjwChgcSEkrPydal4=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrF8gKRUokY+BvSdz4yIO5NGTu5AYF7pC9LP99x
+ 1ROEV6MCMGJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxfICgAKCRAEWL7uWMY5
+ RujeD/4+ObUzdrUiQCEA74bl18VRLR1S1bczhEZcuGAjzX7grq6WGSclcNhEAcIekWsFfxRV3H/
+ dqzr9feHionCVHoQcM+iOmbQ1NReiSWPvXyFcwM10cAVPsd+kUouF4suDlAbI8E7QmUMkVyLaXa
+ u0ErDatttqVz3JqwNIYtXyephLVmACDjKIDDGyKoRE1vKD3v6IrdBOIq5Z1T+JMDcg1phCTMMFB
+ R6szHkGaZKzexHAAkRuzRMMVDGHjr6wFKwfpinlnmEzYrw9xxzVHiT60V1kHb4ey33RFHfqMAHO
+ ZyUZskJsl+5eDJ+Zfem4Tdj4Tpd9hmF8rr0e0jQ7qL1LmZcmNioS0K7ZYuKf8mkC99NZzU/BRnZ
+ fxtMKBNHR+1Ry+2Gnf/SyJHPe9UU5nQRmoVXd+eSp4DN5ZccnMWMZTpv6IS7/S7jl7Y8ebKy155
+ KSxITdeZrG1IwIu92jMaC8o9lJARjV/tLBn2b2bOEGE7Lb992Z8OPMikxGljabu9nLciz/4f42c
+ 6v6GD3fbPSGexl/sSwv1ffvC3poSESX04KobGl9yvOFYxzKkGDM/QGuFn0m00Mri3UL8vs0InWd
+ nCm3+TnujYpsvegpjC9hriUQjXTg+cN9ASBkI9Z/4rww1S2RSVrhFKES5CFBsrsA0Mne9vmm3+N 75ka6mjYycBBlNw==
+X-Mailer: b4 0.14.3
+Message-ID: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
+Subject: [PATCH] rust: devres: check that data is still valid in Devres::access()
+From: Alice Ryhl <aliceryhl@google.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, Christian Schrefl <chrisi.schrefl@gmail.com>, 
+	driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Alice Ryhl <aliceryhl@google.com>
+Content-Type: text/plain; charset="utf-8"
 
-New struct task_struct instances with the exception of the first one
-are always initialized by dup_task_struct() using the task_struct of
-the new process' parent, which is copied by arch_dup_task_struct().
+Devres::access() currently assumes that presenting a bound reference to
+the same device guarantees the encapsulated data has not been revoked.
+However, if the device is unbound (or probe fails) and later re-bound
+while the Devres instance is still alive, the device pointer matches
+even though the data has already been revoked, resulting in a
+use-after-free. Thus, check that the underlying Revocable is still
+available and return EINVAL if it has been revoked.
 
-When running as a Xen PV guest this creates a problem: the copied data
-includes the lazy MMU mode data at the time of the copy_process()
-call using the current process as the source. The new process,
-however, is left in a state where it will be activated via a context
-switch. The lazy MMU data in a Xen PV guest is differing between those
-two states, as lazy MMU mode is always paused during a context switch.
-With the mere copying of the data the new process won't have the lazy
-MMU mode paused indicator set.
-
-This will result in an underflow of the lazy MMU mode pause counter
-as soon as the new process is being activated, leading to lazy MMU
-mode basically never being active.
-
-Introduce a new function arch_lazy_mmu_mode_init_tsk() being called
-by arch_dup_task_struct() in order to set the lazy MMU mode paused
-indicator in the new struct task_struct when running as a Xen PV guest.
-
-The mode specific handling (Xen PV or not) is being selected by a
-static_call(), defaulting to a nop function.
-
-Reported-by: M. Vefa Bicakci <m.v.b@runbox.com>
-Fixes: bec6f41a6fe5 ("x86/xen: Get rid of last XEN_LAZY_MMU uses")
-Signed-off-by: Juergen Gross <jgross@suse.com>
+Cc: stable@vger.kernel.org
+Fixes: f301cb978c06 ("rust: devres: implement Devres::access()")
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
- arch/x86/include/asm/paravirt.h | 10 ++++++++++
- arch/x86/include/asm/pgtable.h  |  1 +
- arch/x86/kernel/paravirt.c      |  2 ++
- arch/x86/kernel/process.c       |  2 ++
- arch/x86/xen/mmu_pv.c           | 10 ++++++++++
- 5 files changed, 25 insertions(+)
+ rust/kernel/devres.rs    | 11 ++++++-----
+ rust/kernel/revocable.rs |  5 +++++
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/arch/x86/include/asm/paravirt.h b/arch/x86/include/asm/paravirt.h
-index 0591aa38fd85..88d4af7a01e8 100644
---- a/arch/x86/include/asm/paravirt.h
-+++ b/arch/x86/include/asm/paravirt.h
-@@ -481,6 +481,16 @@ static inline void arch_end_context_switch(struct task_struct *next)
- 	PVOP_VCALL1(pv_ops, cpu.end_context_switch, next);
- }
+diff --git a/rust/kernel/devres.rs b/rust/kernel/devres.rs
+index d2924aaae008..691394fda8f4 100644
+--- a/rust/kernel/devres.rs
++++ b/rust/kernel/devres.rs
+@@ -309,7 +309,7 @@ pub fn device(&self) -> &Device {
+     /// # Errors
+     ///
+     /// An error is returned if `dev` does not match the same [`Device`] this [`Devres`] instance
+-    /// has been created with.
++    /// has been created with, or if the encapsulated data has already been revoked.
+     ///
+     /// # Examples
+     ///
+@@ -335,13 +335,14 @@ pub fn device(&self) -> &Device {
+     /// }
+     /// ```
+     pub fn access<'a>(&'a self, dev: &'a Device<Bound>) -> Result<&'a T> {
+-        if self.dev.as_raw() != dev.as_raw() {
++        if self.dev.as_raw() != dev.as_raw() || !self.data().is_available() {
+             return Err(EINVAL);
+         }
  
-+/* Dummy function for static_call() type. */
-+void lazy_mmu_mode_init_tsk_func(struct task_struct *tsk);
+-        // SAFETY: `dev` being the same device as the device this `Devres` has been created for
+-        // proves that `self.data` hasn't been revoked and is guaranteed to not be revoked as long
+-        // as `dev` lives; `dev` lives at least as long as `self`.
++        // SAFETY: `dev` matches `self.dev`, so `&'a Device<Bound>` prevents `self.dev` from
++        // unbinding for `'a`, and `&'a self` prevents `Devres::drop()` for `'a`. Thus, no
++        // revocation can occur between the `.is_available()` check and the end of `'a`, so
++        // `self.data()` has not been revoked and will remain available for `'a`.
+         Ok(unsafe { self.data().access() })
+     }
+ 
+diff --git a/rust/kernel/revocable.rs b/rust/kernel/revocable.rs
+index 0e55e2a0fb37..bc754ab3fc38 100644
+--- a/rust/kernel/revocable.rs
++++ b/rust/kernel/revocable.rs
+@@ -150,6 +150,11 @@ pub fn try_access_with<R, F: FnOnce(&T) -> R>(&self, f: F) -> Option<R> {
+         self.try_access().map(|t| f(&*t))
+     }
+ 
++    /// Returns whether the wrapped object is still available (i.e., has not been revoked).
++    pub(crate) fn is_available(&self) -> bool {
++        self.is_available.load(Relaxed)
++    }
 +
-+DECLARE_STATIC_CALL(lazy_mmu_mode_init_tsk, lazy_mmu_mode_init_tsk_func);
-+
-+static inline void arch_lazy_mmu_mode_init_tsk(struct task_struct *tsk)
-+{
-+	static_call(lazy_mmu_mode_init_tsk)(tsk);
-+}
-+
- static inline void arch_enter_lazy_mmu_mode(void)
- {
- }
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index 000fc6c1ca37..256d8c97456a 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -114,6 +114,7 @@ do {					\
- #define __pte(x)	native_make_pte(x)
- 
- #define arch_end_context_switch(prev)	do {} while(0)
-+#define arch_lazy_mmu_mode_init_tsk(tsk)	do {} while(0)
- static inline void arch_flush_lazy_mmu_mode(void) {}
- #endif	/* CONFIG_PARAVIRT_XXL */
- 
-diff --git a/arch/x86/kernel/paravirt.c b/arch/x86/kernel/paravirt.c
-index 00b59d774389..1d02eda9ff39 100644
---- a/arch/x86/kernel/paravirt.c
-+++ b/arch/x86/kernel/paravirt.c
-@@ -56,6 +56,8 @@ DEFINE_ASM_FUNC(pv_native_save_fl, "pushf; pop %rax", .noinstr.text);
- DEFINE_ASM_FUNC(pv_native_irq_disable, "cli", .noinstr.text);
- DEFINE_ASM_FUNC(pv_native_irq_enable, "sti", .noinstr.text);
- DEFINE_ASM_FUNC(pv_native_read_cr2, "mov %cr2, %rax", .noinstr.text);
-+
-+DEFINE_STATIC_CALL_NULL(lazy_mmu_mode_init_tsk, lazy_mmu_mode_init_tsk_func);
- #endif
- 
- static noinstr void pv_native_safe_halt(void)
-diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index 346c438ac880..fe00a8949f25 100644
---- a/arch/x86/kernel/process.c
-+++ b/arch/x86/kernel/process.c
-@@ -111,6 +111,8 @@ int arch_dup_task_struct(struct task_struct *dst, struct task_struct *src)
- 	dst->thread.vm86 = NULL;
- #endif
- 
-+	arch_lazy_mmu_mode_init_tsk(dst);
-+
- 	return 0;
- }
- 
-diff --git a/arch/x86/xen/mmu_pv.c b/arch/x86/xen/mmu_pv.c
-index 377c3c0d9f20..5477fb57f58b 100644
---- a/arch/x86/xen/mmu_pv.c
-+++ b/arch/x86/xen/mmu_pv.c
-@@ -2158,6 +2158,14 @@ static void xen_flush_lazy_mmu(void)
- 	preempt_enable();
- }
- 
-+/* A new task is always created with lazy_mmu_state paused. */
-+static void xen_lazy_mmu_mode_init_tsk(struct task_struct *tsk)
-+{
-+	struct lazy_mmu_state *state = &tsk->lazy_mmu_state;
-+
-+	state->pause_count = 1;
-+}
-+
- static void __init xen_post_allocator_init(void)
- {
- 	pv_ops.mmu.set_pte = xen_set_pte;
-@@ -2176,6 +2184,8 @@ static void __init xen_post_allocator_init(void)
- 	pv_ops.mmu.make_pte = PV_CALLEE_SAVE(xen_make_pte);
- 
- 	pv_ops.mmu.write_cr3 = &xen_write_cr3;
-+
-+	static_call_update(lazy_mmu_mode_init_tsk, xen_lazy_mmu_mode_init_tsk);
- }
- 
- void __init xen_init_mmu_ops(void)
+     /// Directly access the revocable wrapped object.
+     ///
+     /// # Safety
+
+---
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+change-id: 20261208-devres-access-check-458829c1b8bb
+
+Best regards,
 -- 
-2.56.0
+Alice Ryhl <aliceryhl@google.com>
 
