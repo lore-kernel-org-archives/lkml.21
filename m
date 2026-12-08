@@ -1,95 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796771201;
-	b=L0upV/h91ehflnn9ROJixRqWPmff50C2hK47yqiyxFtIHEUWDIe3HwU/jefOP2qawHrt
-	 nrBnBGNKwCsX4EuO1T9bGrXAdQm6bZmxQbhYd1GKGq68LS0iNyjsnbh8uw+L870YS/oBd
-	 HRUz+JYkiRoKeJcO9cmMkeVJOnFL4WbD0ez6ySyDXwhu/84iQ+qX+tRysrgKNmyG7s/cM
-	 h3VgRatKFZQyJL8Tf1zXzmyJ9L7gDOaQjHIPn2Oow3mmBrPlm4nEUOoStUvHuxo/3UXWm
-	 L0CkMnpxvxgatLFH/EaKKNYBYbHvgT1XX+7gAmPNzPZAFDJE9ZqSrwcVZvGe9eZSOsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771201;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MYfQ+MppgQd4xwIF47ANTtZPkoZm4WdTY9QIvg6qMl8=;
-	b=5XPcMrXLHeH0ORpZlrZ87nW6zH0heEhbcLbRIDDLkfn3pY6h5KQcwzIzs9nh4uFBBoNT
-	 nrtPtPhx0Sebl/zVQr3rv/Bauoi7Zn5+F15ZfyMkNwUXkQvwQz2UKz53ZUpUaVh81YYRu
-	 vaZmbCDh0oEWorG8PgRA/u+SGSxZHCtfIBkTG4Zcmynx4ve0BA/81lQ9ONfFr5Cqg3bKm
-	 zUYcyGc8ampmhahpPBCRN4j9F3pkreP2zQifJ5vDHL8xJLhar0f9TpEalBzOCoRcTsOF2
-	 yk4OmttOPbda7U2FgBK4gzehjg/YUk0nBFV0hUgXK9BU7u0y8Fp+20nrRycFWLIO5vg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="zC0uOYN/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.13
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010013.outbound.protection.outlook.com [52.101.61.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796771203;
+	b=xqKtj9Y8iXeMNIaNF+dHKfWvxZLKjRHv9tRgfKZ6h0oDJAD0z1c84AW9NElxX2Snf1aL
+	 XeEJsXa5tQmMiKPddOk7Ugd7n2PYYR1ysmWjqU7Zr9vEixTeYA01867s9X/pEaK55E/px
+	 If8ZAzSTa9cgOQ4TkzzR/v5OSNPHn66SxD+rl8uJrppABLKGyfbOhVmb1NIkkwM/F2FA6
+	 YM9dc5C8L1zdfkpLhxUxAyxRagmBHEtHMLE1fDOOMi3l2pQMhP+OgdsSQZjzHJ3NggNTc
+	 hCTwyAo8WTQ+p2rPjyEXmcIHR6OsE5oFTaI4IJv5vmGL2mRTVClw/2uchxFMD7T/czA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771203;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=G4K4TgGXwEndcln8iZLFJPOr06hFON6X9rP+ScbTWRA=;
+	b=jU0QMClRl3z2TtZ35eglk+dSkDEuCw+ilGDsMD9JK4E8kdq6C3KVL3nAV1Wqa+Jp+twq
+	 Zbwp5f8VvEQthmCtrxfrIlPymUoFO3LhaNjz6sidm2m1b9wwh1NCOFioF7rArPnSaad4Y
+	 ezQdhkEUtaiIISH1A/GUsGqrG1hwbLAIo5WFYZaIdpav4OmmocTTnABMCNFPA7Svv0+k3
+	 yEep92c1RmQun3MKauuXMCcQ70F6or/5vFIAaJOYkE25MhksKuTWAcIlWOdZ58LZmRYUQ
+	 Ks2olFSoMAa7TfzP3w2hiJ5Obeik3320Rq6EGMs2k5+O/qdLCi+K3OBHE4PxkzA0/2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="VcZaTR9/";
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A6A606A32D;
-	Tue,  8 Dec 2026 23:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1A6A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 865A7606A33A;
+	Tue,  8 Dec 2026 23:06:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 865A7606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zC0uOYN/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cENc72aLe5TCSL7Xz8kJtvmlrFSmmH08R/CW3hFFPVDXQN86zgXaXkkEuKk4CHevF31sRNCzvKTTcvPAc4heVP6WCK7kJSGjf31sekxxXbpIISNQm4eSBEBb+R3j7/489yXmu0QPGg4OywtWjOweq0XCZco/OiWyLUEbNqhjCoMVyTMccIGw35KFvAYTF22Q7dIqt22TU6Bom3pvhGaPcFew97GXCJq7LgXGFeRM7pCjV8guBM84mOhH1AbYW9rY00SjKy4Y5l/+pvIh2NoWpK4FBAwfkNvNekBoaJbWP6YLa0PPbFZigRgIY0MU4+uLD0+1jwOU5D4u3euZleYsyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MYfQ+MppgQd4xwIF47ANTtZPkoZm4WdTY9QIvg6qMl8=;
- b=DR9I+wvwChJX7r9vsThv1lQSHsP0eLHWTJGj8Zrqbh2Nnw2rnb924cA/Hu5BZGyxylRBMv8YdOA5yz5cItev717Tmfh31E0l1IpAoYMW95/mkboQz9UbO6xALeXwl+AGYpoVqZMwrJoPwMOHipAk3aY3wAMstOfLSWUMWgculFIhN1JuvxnPxQpn6V9Ixq9g0HkZTQnTvvkOxNouSWNTFUGsWBh/AAjElBeNvjtrolfNMT6ORJSt8wGKeUjxwjtyrhi7WOyLrO1sBNXaUFsqyJkBEsJwKQcDqTktLovz1/fB/0/wa2jV3DX8fCuTgjYU6AUq2GWd1usxaDSywfhwMw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MYfQ+MppgQd4xwIF47ANTtZPkoZm4WdTY9QIvg6qMl8=;
- b=zC0uOYN/EzDV6XOEWqDI0+1YNS+/NUiM+Q+m8xhLWVrIzbC5orhv/3QW/Tjck3JpnwduVEt6MGTx4CJUiXdZYl40FJfxg7lhONqpoUSarrqFecOMScsqeookBLzt/H42YapFABFbS23dbdCQriq16T5lB5FSMQ7hcq/JV++Smjk=
-Received: from PH8P221CA0006.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:2d8::23)
- by BL1PR12MB5922.namprd12.prod.outlook.com (2603:10b6:208:399::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 23:06:30 +0000
-Received: from SJ1PEPF000037B5.namprd05.prod.outlook.com
- (2603:10b6:510:2d8:cafe::71) by PH8P221CA0006.outlook.office365.com
- (2603:10b6:510:2d8::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 23:06:29 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF000037B5.mail.protection.outlook.com (10.167.244.200) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 23:06:29 +0000
-Received: from [10.236.184.29] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 17:06:28 -0600
-Message-ID: <1bcbf436-ba47-444c-998b-ba2ca11af7b1@amd.com>
-Date: Tue, 8 Dec 2026 17:06:27 -0600
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VcZaTR9/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796771202; x=1828307202;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=G4K4TgGXwEndcln8iZLFJPOr06hFON6X9rP+ScbTWRA=;
+  b=VcZaTR9/xwVMwPmE+r6jz3UgSpBePjx1PxVs9626uyIAwvAAcgnkEqjL
+   qth+Zu4TDut3UWrfUR7dLbz11IiZUJSsMWpfYLGeGwCTT3y9dkLy/7lAd
+   egxdghteio7gUOqH689XdOA6JAja+ssDo5MzqxIti3LCNkYopRr7qW5Ia
+   VUk5IqrQ5n9syAG1fNe+NnSifGs9nzwMol8B8vSxlLWuAFLp7WLUyAxSg
+   NnxPP13+3DsbIK8wQ/AhlM+T5QERKRX+u8/d/IOcVpBwZFcxTvjatlVCI
+   tHZDh3gwbu8fm/JG0mPVDR4FS+PWPLb2LE717tyUbDMX1tz68UZEyC4mc
+   Q==;
+X-CSE-ConnectionGUID: dXJrhomKSniCQpLnE/pdIA==
+X-CSE-MsgGUID: gYWl1Ne+RoGxIASJIYrASg==
+X-IronPort-AV: E=Sophos;i="6.29,85,1794873600"; 
+   d="scan'208";a="36351828"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 23:06:42 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:16567]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id 6b0c170b-5efd-4bfd-a539-bf6870ac152e; Tue, 8 Dec 2026 23:06:41 +0000 (UTC)
+X-Farcaster-Flow-ID: 6b0c170b-5efd-4bfd-a539-bf6870ac152e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 8 Dec 2026 23:06:41 +0000
+Received: from u34cccd802f2d52.amazon.com (10.106.179.6) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 8 Dec 2026 23:06:39 +0000
+From: Haris Okanovic <harisokn@amazon.com>
+To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
+ Molnar" <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+CC: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
+	<jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
+	<adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-perf-users@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <harisokn@amazon.com>
+Subject: [PATCH v3 1/3] perf/core: Add PERF_PMU_SCOPE_DEVICE
+Date: Tue, 8 Dec 2026 17:06:13 -0600
+Message-ID: <20261208230615.2475762-2-harisokn@amazon.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208230615.2475762-1-harisokn@amazon.com>
+References: <20261208230615.2475762-1-harisokn@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,120 +90,504 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] cxl/region: Fail region creation for a root
- decoder without a CXL window
-To: Unsung Lee <unsung0317@gmail.com>, <linux-cxl@vger.kernel.org>
-CC: <linux-kernel@vger.kernel.org>, Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>, Vishal Verma
-	<vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
-	<iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Richard Cheng
-	<icheng@nvidia.com>
-References: <20261204135754.639574-1-unsung0317@gmail.com>
- <20261204135754.639574-2-unsung0317@gmail.com>
-Content-Language: en-US
-From: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>
-In-Reply-To: <20261204135754.639574-2-unsung0317@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B5:EE_|BL1PR12MB5922:EE_
-X-MS-Office365-Filtering-Correlation-Id: f3b29337-2152-49b4-3769-08df557fe4e1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|36860700016|82310400026|261022105027099003|10067099003|56012099006|261028144727099003|261009223027099003|261021135927099003|261022075727099003|261026140227099003|261026121527099003|22082099003|18002099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	q0lE5t7PG3f231lQAD+igXXvjq5EzgDCDA+VeMiX5m8Fd0x7vpjGNzn4Wad8PahhEcdcRIYp8FV7oV4UY/+5SyU5dBKUa1NRknqx3MklIy1rXrsvLjalph7TFp7F022yOU0Sq/d4BiMuKEH0uLvu+Sl1zFmkGR7SY23VTGUU0EoJ7h9wjp/ixo/O1+u8dCJecCCbmUfI2MOWoGSjVmOy01zjMMsc7QITOhmsCATSbT0e/yMf3Q7ybPX68Jos9T1Tn35v6cqR8z+4YhAkJhdk+BiyykT1xoA8aZXqc9Opllu5bpzog+V8+Dn4nxUuD+ic8AUa/ZiFXnbfE+ivQbyUGGE2yfXTK0siTQKohrj7/oe64W+U3Xp2cvQNDv8uaSfwhvKEtifA59go+grjyiRuwCEtilg+ogumSPZzsiTPnehL1KSoSJ0BY6B+jwkZs1lTgpYNh71HTznX8Rx42OUoC14d8M/DHY02WJddZ3jxR+6Gi7ER6mLq/f06xNlZ8yQW5OrLJ45KznOZu07UKBPCVY99guusy4f1AfZ/H63TN+D0bL+ryPIhVDl94O3KeqqHnblr+tjEhrcjQzjXTSXO+K8rDf/SdI/3K6ws3ObRqBdG0tkmPwSY/83KUqPxok/uEO0rcE+ys9Du/5QKjAIGdoL3mpHBmUbYXfjuLlp/xXZMPiZjTdFmabz3AP5Gq6+K+PUHiBUDmYlYDy2taQqQXw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(36860700016)(82310400026)(261022105027099003)(10067099003)(56012099006)(261028144727099003)(261009223027099003)(261021135927099003)(261022075727099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	jQ5zoH5VBOXiR8Zwf4yP37Bdt9SBY1Q7zSm01q4d4TT/haJc8BP3ldPcCPn1/pzY6vczgNYB+WMwOUcURRh0TngaIbAC5jVOa4A4NOwD8d7lpar42KtCalxjbCR4z49dc+ruOgKDt5cxT1Qxp5R7INZZOxmnJZqbNesXPoYL5o/4p/MuU7uRjOapJDu/wJcMxwC9OAAKEPUooB5NKFdQ0NWZ+ogOZuQkLAT6oLTsYl4RDvicAfBRXNGLxgmgeqQs/a8h5GzI6Sy282ZxcnWr+G8MpGVWUlUI8KzgUqSTqFmAUWE1ZsFZAZsXQEB1ygL1k0SSwGhsi5DtO1pdETSSWpYCcBf/lggfKFdpc6NsRUbf0ATQUooXZTnNQ1j9Y8+TUpsE/81U8GCMYLd0JX41l0tSw5skJ4+y7pwr4CaKEEw+TiLsLtY7Vq2yP5BqRYuq
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 23:06:29.7983
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f3b29337-2152-49b4-3769-08df557fe4e1
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037B5.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5922
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 12/4/2026 7:57 AM, Unsung Lee wrote:
-> A resource overlap can leave a root decoder registered without a usable
-> CXL window. Setting a region's size under that decoder then dereferences
-> NULL with resource_lock held, which can stall other resource tree users.
-> 
-> Both the sysfs and the auto-assembly paths create regions through
-> __create_region(). Reject region creation there with -ENXIO, before
-> either path can use the missing resource, and log the unpaired root
-> decoder with its HPA range in pair_cxl_resource().
-> 
-> The oops was reproduced with cxl_test in a QEMU guest whose 64-bit PCI
-> MMIO window overlaps the cxl_test mock windows. The same state can
-> arise when a firmware System RAM range starts inside one CXL window and
-> extends into the next; that case and the auto-assembly path are from
-> code inspection.
-> 
-> Fixes: 23a22cd1c98b ("cxl/region: Allocate HPA capacity to regions")
-> Signed-off-by: Unsung Lee <unsung0317@gmail.com>
-> ---
+Add a "device" pmu::scope for PMUs counted on a single CPU drawn
+from a driver-supplied set instead of a fixed topology.
 
-[snip]
+This mechanism is implemented by new callbacks: filter_allowed_cpus()
+is invoked to constrain the running CPU set to an allowed set for a
+particular device; migrate_cpu() is used to perform any device specific
+migration steps. Both are optional, e.g. for devices that can run on
+any CPU or have no additional migration steps.
 
-> 
-> diff --git a/drivers/cxl/acpi.c b/drivers/cxl/acpi.c
-> index 666452c04c..13609e2e98 100644
-> --- a/drivers/cxl/acpi.c
-> +++ b/drivers/cxl/acpi.c
-> @@ -898,6 +898,13 @@ static int pair_cxl_resource(struct device *dev, void *data)
->  		}
->  	}
->  
-> +	if (!p) {
-> +		struct cxl_decoder *cxld = &to_cxl_root_decoder(dev)->cxlsd.cxld;
-> +
-> +		dev_dbg(dev, "no CXL window covers HPA range %#llx-%#llx\n",
-> +			cxld->hpa_range.start, cxld->hpa_range.end);
-> +	}
-> +
->  	return 0;
->  }
->  
-> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> index 7573cd115e..4a1386ffa4 100644
-> --- a/drivers/cxl/core/region.c
-> +++ b/drivers/cxl/core/region.c
-> @@ -3106,7 +3106,7 @@ static struct cxl_region *__create_region(struct cxl_root_decoder *cxlrd,
->  {
->  	int rc;
->  
-> -	if (cxlrd->dead)
-> +	if (cxlrd->dead || !cxlrd->res)
+Placement initially happens in perf_pmu_register(), before the PMU's
+device is created and before it becomes visible to perf_try_init_event(),
+and is subsequently re-evaluated on hotplug events. A new CPU selection
+is made only when the previous one is offline or no longer allowed by
+filter_allowed_cpus(), and starts from a cursor so that several devices
+spread out rather than piling onto one CPU.
 
-I've run into this bug with some broken firmware on our machines that caused the CXL windows to overlap with region programmed by
-the firmware (decoder == AUTO). In my case, this wouldn't have prevented a panic. I saw the following call trace:
+PMU events of these devices follow the chosen CPU. They are initially
+bound to a CPU in perf_try_init_event() then reassigned by
+perf_pmu_migrate_context() when a new CPU is selected.
 
-  ...
-     cxl_endpoint_port_probe()
-	discover_region()
-	   cxl_add_to_region()
-	      match_region_by_range() <--- panics here when HPA is de-referenced
+A PMU whose allowed CPUs are all offline is left without one, rather
+than counted on an offline CPU. Its 'cpumask' attribute then reads
+empty, perf_try_init_event() fails with -ENODEV, and a later hotplug
+event places it again. The same happens while the system is shutting
+down, where following every dying CPU in turn would cost an RCU grace
+period per hop for counters nobody will read again.
 
-I think the check should be added to cxl_add_to_region() as well. I don't think cxl_add_to_region() is on the same call path as
-the sysfs attributes, so it'll need to be duplicated if it isn't.
+The initial CPU assignment can race with migration, leaving a stranded
+event. A sequence counter is added to close this gap without additional
+locks. A count in struct pmu increments on each migration and is copied
+to struct perf_event on init. The copied count is checked again before
+the event is installed, under the same context mutex, which causes
+perf_event_open() and perf_event_create_kernel_counter() to return -EBUSY
+during migration periods.
 
-Thanks,
-Ben
+Signed-off-by: Haris Okanovic <harisokn@amazon.com>
+---
+ include/linux/perf_event.h |  39 ++++++
+ kernel/events/core.c       | 250 +++++++++++++++++++++++++++++++++++--
+ 2 files changed, 279 insertions(+), 10 deletions(-)
 
->  		return ERR_PTR(-ENXIO);
->  
->  	switch (mode) {
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index b52348eca6ef1..46cf11176c306 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -317,6 +317,7 @@ enum perf_pmu_scope {
+ 	PERF_PMU_SCOPE_CLUSTER,
+ 	PERF_PMU_SCOPE_PKG,
+ 	PERF_PMU_SCOPE_SYS_WIDE,
++	PERF_PMU_SCOPE_DEVICE,
+ 	PERF_PMU_MAX_SCOPE,
+ };
+ 
+@@ -351,6 +352,15 @@ struct pmu {
+ 	 */
+ 	unsigned int			scope;
+ 
++	/* The CPU this PMU counts on for PERF_PMU_SCOPE_DEVICE */
++	int				cpu;
++
++	/*
++	 * Ticks before and after changes to pmu::cpu, so that an event
++	 * being created can tell whether the PMU moved under it.
++	 */
++	unsigned int			migrate_seq;
++
+ 	struct perf_cpu_pmu_context * __percpu *cpu_pmu_context;
+ 	atomic_t			exclusive_cnt; /* < 0: cpu; > 0: tsk */
+ 	int				task_ctx_nr;
+@@ -589,6 +599,29 @@ struct pmu {
+ 	 * Check period value for PERF_EVENT_IOC_PERIOD ioctl.
+ 	 */
+ 	int (*check_period)		(struct perf_event *event, u64 value); /* optional */
++
++	/*
++	 * Narrow @allowed_cpus (a set of candidate CPUs) down to the ones this
++	 * PMU can be counted on. Called when CPU assignment needs to be
++	 * reconsidered. Returning an error, or an empty @allowed_cpus, leaves
++	 * the PMU without a CPU until the next hotplug event.
++	 * Runs on PERF_PMU_SCOPE_DEVICE PMUs only, with pmus_lock held, and may
++	 * be called from a CPU hotplug notifier with cpu_hotplug_lock held.
++	 * It must therefore not take cpus_read_lock(), nor register or
++	 * unregister a PMU.
++	 */
++	int (*filter_allowed_cpus)(struct pmu *pmu, struct cpumask *allowed_cpus); /* optional */
++
++	/*
++	 * Called when the PMU is assigned @cpu, with its events stopped: for
++	 * the first assignment while pmu::cpu is still -1, and afterwards
++	 * from inside perf_pmu_migrate_context(), before pmu::cpu is updated.
++	 * Runs on PERF_PMU_SCOPE_DEVICE PMUs only, with pmus_lock held, and may
++	 * be called from a CPU hotplug notifier with cpu_hotplug_lock held.
++	 * It must therefore not take cpus_read_lock(), nor register or
++	 * unregister a PMU.
++	 */
++	void (*migrate_cpu)(struct pmu *pmu, unsigned int cpu); /* optional */
+ };
+ 
+ enum perf_addr_filter_action_t {
+@@ -855,6 +888,12 @@ struct perf_event {
+ 	int				oncpu;
+ 	int				cpu;
+ 
++	/*
++	 * Copy of pmu::migrate_seq on event init to detect migration of the
++	 * PMU under PERF_PMU_SCOPE_DEVICE.
++	 */
++	unsigned int			pmu_migrate_seq;
++
+ 	struct list_head		owner_entry;
+ 	struct task_struct		*owner;
+ 
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 365fe0e38ae45..872833dde6374 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -470,8 +470,18 @@ static cpumask_var_t perf_online_die_mask;
+ static cpumask_var_t perf_online_cluster_mask;
+ static cpumask_var_t perf_online_pkg_mask;
+ static cpumask_var_t perf_online_sys_mask;
++static cpumask_var_t perf_device_scope_mask;
+ static struct kmem_cache *perf_event_cache;
+ 
++/*
++ * Where to start looking for the next PERF_PMU_SCOPE_DEVICE PMU's CPU,
++ * so that several of them spread out instead of piling onto one CPU.
++ */
++static int perf_device_scope_cursor = -1;
++
++/* Set by perf_reboot() while the system is on its way down. */
++static bool perf_shutting_down __read_mostly;
++
+ #ifdef CONFIG_PERF_GUEST_MEDIATED_PMU
+ static DEFINE_PER_CPU(bool, guest_ctx_loaded);
+ 
+@@ -12874,12 +12884,99 @@ static inline struct cpumask *perf_scope_cpumask(unsigned int scope)
+ 	return NULL;
+ }
+ 
++/*
++ * Move a PERF_PMU_SCOPE_DEVICE PMU to one of @requested_cpus.
++ *
++ * Uses the pre-allocated perf_device_scope_mask global to avoid
++ * allocation during hotplug; protected by pmus_lock.
++ */
++static int perf_pmu_set_cpu(struct pmu *pmu,
++			    const struct cpumask *requested_cpus)
++{
++	struct cpumask *allowed_cpus = perf_device_scope_mask;
++	int new_cpu, ret;
++
++	lockdep_assert_held(&pmus_lock);
++
++	/* A PMU can only be counted on a CPU that perf has online. */
++	cpumask_and(allowed_cpus, requested_cpus, perf_online_mask);
++	if (cpumask_empty(allowed_cpus))
++		return -ENODEV;
++
++	if (pmu->filter_allowed_cpus) {
++		ret = pmu->filter_allowed_cpus(pmu, allowed_cpus);
++		if (ret)
++			return ret;
++
++		if (cpumask_empty(allowed_cpus))
++			return -ENODEV;
++	}
++
++	/* Stay where we are for as long as that CPU is still allowed. */
++	if ((unsigned int)pmu->cpu < nr_cpu_ids &&
++	    cpumask_test_cpu(pmu->cpu, allowed_cpus))
++		return 0;
++
++	new_cpu = cpumask_next_wrap(perf_device_scope_cursor, allowed_cpus);
++	if ((unsigned int)new_cpu >= nr_cpu_ids)
++		return -ENODEV;
++
++	perf_device_scope_cursor = new_cpu;
++
++	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
++	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
++
++	/*
++	 * A PMU being placed for the first time (pmu->cpu = -1) has no events
++	 * yet, and no CPU to migrate them from.
++	 */
++	if ((unsigned int)pmu->cpu < nr_cpu_ids) {
++		perf_pmu_migrate_context(pmu, pmu->cpu, new_cpu);
++	} else {
++		if (pmu->migrate_cpu)
++			pmu->migrate_cpu(pmu, new_cpu);
++
++		WRITE_ONCE(pmu->cpu, new_cpu);
++	}
++
++	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
++	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
++
++	return 0;
++}
++
++/* Did the PMU move after the event was initialized? */
++static bool perf_event_pmu_moved(struct perf_event *event)
++{
++	struct pmu *pmu = event->pmu;
++
++	if (pmu->scope != PERF_PMU_SCOPE_DEVICE)
++		return false;
++
++	/*
++	 * An odd seq means the event was created during a move, so treat it
++	 * as moved.
++	 */
++	return (event->pmu_migrate_seq & 1) ||
++	       READ_ONCE(pmu->migrate_seq) != event->pmu_migrate_seq;
++}
++
+ static ssize_t cpumask_show(struct device *dev, struct device_attribute *attr,
+ 			    char *buf)
+ {
+ 	struct pmu *pmu = dev_get_drvdata(dev);
+-	struct cpumask *mask = perf_scope_cpumask(pmu->scope);
++	struct cpumask *mask;
++
++	/* These PMU devices count on a single CPU; see pmu::cpu. */
++	if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
++		int cpu = READ_ONCE(pmu->cpu);
+ 
++		if ((unsigned int)cpu >= nr_cpu_ids)
++			return 0;
++		return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpumask_of(cpu)));
++	}
++
++	mask = perf_scope_cpumask(pmu->scope);
+ 	if (mask)
+ 		return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(mask));
+ 	return 0;
+@@ -13037,6 +13134,12 @@ int perf_pmu_register(struct pmu *_pmu, const char *name, int type)
+ 		      "Can not register a pmu with an invalid scope.\n"))
+ 		return -EINVAL;
+ 
++	if (WARN_ONCE(pmu->scope != PERF_PMU_SCOPE_DEVICE &&
++		      (pmu->filter_allowed_cpus || pmu->migrate_cpu),
++		      "Can not register a pmu with CPU callbacks outside device scope.\n"))
++		return -EINVAL;
++
++	pmu->cpu = -1; /* chosen below for PERF_PMU_SCOPE_DEVICE */
+ 	pmu->name = name;
+ 
+ 	if (type >= 0)
+@@ -13069,6 +13172,14 @@ int perf_pmu_register(struct pmu *_pmu, const char *name, int type)
+ 		__perf_mux_hrtimer_init(cpc, cpu);
+ 	}
+ 
++	/* Pick the initial CPU to count on */
++	if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
++		int ret = perf_pmu_set_cpu(pmu, perf_online_mask);
++
++		if (ret)
++			return ret;
++	}
++
+ 	if (pmu_bus_running && !pmu->dev) {
+ 		int ret = pmu_dev_alloc(pmu);
+ 		if (ret)
+@@ -13311,7 +13422,27 @@ static int perf_try_init_event(struct pmu *pmu, struct perf_event *event)
+ 		goto err_destroy;
+ 	}
+ 
+-	if (pmu->scope != PERF_PMU_SCOPE_NONE && event->cpu >= 0) {
++	if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
++		int cpu;
++
++		/* A device is not per-task; its counters cannot follow one. */
++		if (event->attach_state & PERF_ATTACH_TASK) {
++			ret = -EINVAL;
++			goto err_destroy;
++		}
++
++		event->pmu_migrate_seq = READ_ONCE(pmu->migrate_seq);
++		smp_rmb(); /* pairs with the smp_wmb()s in perf_pmu_set_cpu() */
++
++		cpu = READ_ONCE(pmu->cpu);
++		if ((unsigned int)cpu >= nr_cpu_ids) {
++			/* No CPU this PMU may be counted on is online. */
++			ret = -ENODEV;
++			goto err_destroy;
++		}
++
++		event->cpu = cpu;
++	} else if (pmu->scope != PERF_PMU_SCOPE_NONE && event->cpu >= 0) {
+ 		const struct cpumask *cpumask;
+ 		struct cpumask *pmu_cpumask;
+ 		int cpu;
+@@ -14270,6 +14401,12 @@ SYSCALL_DEFINE5(perf_event_open,
+ 		goto err_locked;
+ 	}
+ 
++	/* The PMU may have moved since it was picked; retry if so. */
++	if (perf_event_pmu_moved(event)) {
++		err = -EBUSY;
++		goto err_locked;
++	}
++
+ 	if (!task) {
+ 		/*
+ 		 * Check if the @cpu we're creating an event for is online.
+@@ -14574,6 +14711,12 @@ perf_event_create_kernel_counter(struct perf_event_attr *attr, int cpu,
+ 	}
+ 	event->pmu_ctx = pmu_ctx;
+ 
++	/* The PMU may have moved since it was picked; retry if so. */
++	if (perf_event_pmu_moved(event)) {
++		err = -EBUSY;
++		goto err_pmu_ctx;
++	}
++
+ 	if (!task) {
+ 		/*
+ 		 * Check if the @cpu we're creating an event for is online.
+@@ -14703,15 +14846,24 @@ void perf_pmu_migrate_context(struct pmu *pmu, int src_cpu, int dst_cpu)
+ 
+ 	__perf_pmu_remove(src_ctx, pmu, &events);
+ 
+-	if (!list_empty(&events)) {
+-		/*
+-		 * Wait for the events to quiesce before re-instating them.
+-		 */
++	/*
++	 * Wait for the events to quiesce before re-instating them.
++	 */
++	if (!list_empty(&events))
+ 		synchronize_rcu();
+ 
+-		__perf_pmu_install(dst_ctx, dst_cpu, pmu, &events);
++	if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
++		lockdep_assert_held(&pmus_lock);
++
++		if (pmu->migrate_cpu)
++			pmu->migrate_cpu(pmu, dst_cpu);
++
++		WRITE_ONCE(pmu->cpu, dst_cpu);
+ 	}
+ 
++	if (!list_empty(&events))
++		__perf_pmu_install(dst_ctx, dst_cpu, pmu, &events);
++
+ 	mutex_unlock(&dst_ctx->mutex);
+ 	mutex_unlock(&src_ctx->mutex);
+ }
+@@ -15349,6 +15501,7 @@ static void __init perf_event_init_all_cpus(void)
+ 	zalloc_cpumask_var(&perf_online_cluster_mask, GFP_KERNEL);
+ 	zalloc_cpumask_var(&perf_online_pkg_mask, GFP_KERNEL);
+ 	zalloc_cpumask_var(&perf_online_sys_mask, GFP_KERNEL);
++	zalloc_cpumask_var(&perf_device_scope_mask, GFP_KERNEL);
+ 
+ 
+ 	for_each_possible_cpu(cpu) {
+@@ -15385,6 +15538,60 @@ static void perf_swevent_init_cpu(unsigned int cpu)
+ 	mutex_unlock(&swhash->hlist_mutex);
+ }
+ 
++/*
++ * Leave @pmu without a CPU, because none of the CPUs it is allowed to
++ * count on are presently online.
++ */
++static void perf_pmu_unplace(struct pmu *pmu)
++{
++	lockdep_assert_held(&pmus_lock);
++
++	if ((unsigned int)pmu->cpu >= nr_cpu_ids)
++		return;
++
++	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
++	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
++
++	WRITE_ONCE(pmu->cpu, -1);
++
++	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
++	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
++}
++
++static void perf_pmu_rebind(struct pmu *pmu)
++{
++	lockdep_assert_held(&pmus_lock);
++
++	/*
++	 * An empty mask legitimately happens for the last CPU in the
++	 * perf_reboot() teardown, when there is nothing left to migrate to.
++	 * Avoid a migration storm on shutdown by unplacing the PMU when
++	 * perf_shutting_down is set.
++	 */
++	if (READ_ONCE(perf_shutting_down) || cpumask_empty(perf_online_mask)) {
++		perf_pmu_unplace(pmu);
++		return;
++	}
++
++	/* A PMU may be constrained to CPUs that are all presently offline. */
++	if (perf_pmu_set_cpu(pmu, perf_online_mask))
++		perf_pmu_unplace(pmu);
++}
++
++static void perf_pmu_rebind_all(void)
++{
++	struct pmu *pmu;
++
++	lockdep_assert_held(&pmus_lock);
++
++	list_for_each_entry(pmu, &pmus, entry) {
++		if (pmu->scope != PERF_PMU_SCOPE_DEVICE)
++			continue;
++
++		perf_pmu_rebind(pmu);
++	}
++}
++
+ #if defined CONFIG_HOTPLUG_CPU || defined CONFIG_KEXEC_CORE
+ static void __perf_event_exit_context(void *__info)
+ {
+@@ -15408,10 +15615,17 @@ static void perf_event_clear_cpumask(unsigned int cpu)
+ 	cpumask_clear_cpu(cpu, perf_online_mask);
+ 
+ 	for (scope = PERF_PMU_SCOPE_NONE + 1; scope < PERF_PMU_MAX_SCOPE; scope++) {
+-		const struct cpumask *cpumask = perf_scope_cpu_topology_cpumask(scope, cpu);
+-		struct cpumask *pmu_cpumask = perf_scope_cpumask(scope);
++		const struct cpumask *cpumask;
++		struct cpumask *pmu_cpumask;
+ 
+ 		target[scope] = -1;
++
++		if (scope == PERF_PMU_SCOPE_DEVICE)
++			continue;
++
++		cpumask = perf_scope_cpu_topology_cpumask(scope, cpu);
++		pmu_cpumask = perf_scope_cpumask(scope);
++
+ 		if (WARN_ON_ONCE(!pmu_cpumask || !cpumask))
+ 			continue;
+ 
+@@ -15428,6 +15642,12 @@ static void perf_event_clear_cpumask(unsigned int cpu)
+ 		    WARN_ON_ONCE(pmu->scope >= PERF_PMU_MAX_SCOPE))
+ 			continue;
+ 
++		if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
++			if (pmu->cpu == (int)cpu)
++				perf_pmu_rebind(pmu);
++			continue;
++		}
++
+ 		if (target[pmu->scope] >= 0 && target[pmu->scope] < nr_cpu_ids)
+ 			perf_pmu_migrate_context(pmu, cpu, target[pmu->scope]);
+ 	}
+@@ -15473,6 +15693,9 @@ static void perf_event_setup_cpumask(unsigned int cpu)
+ 	 */
+ 	if (cpumask_empty(perf_online_mask)) {
+ 		for (scope = PERF_PMU_SCOPE_NONE + 1; scope < PERF_PMU_MAX_SCOPE; scope++) {
++			if (scope == PERF_PMU_SCOPE_DEVICE)
++				continue;
++
+ 			pmu_cpumask = perf_scope_cpumask(scope);
+ 			if (WARN_ON_ONCE(!pmu_cpumask))
+ 				continue;
+@@ -15482,8 +15705,12 @@ static void perf_event_setup_cpumask(unsigned int cpu)
+ 	}
+ 
+ 	for (scope = PERF_PMU_SCOPE_NONE + 1; scope < PERF_PMU_MAX_SCOPE; scope++) {
+-		const struct cpumask *cpumask = perf_scope_cpu_topology_cpumask(scope, cpu);
++		const struct cpumask *cpumask;
+ 
++		if (scope == PERF_PMU_SCOPE_DEVICE)
++			continue;
++
++		cpumask = perf_scope_cpu_topology_cpumask(scope, cpu);
+ 		pmu_cpumask = perf_scope_cpumask(scope);
+ 
+ 		if (WARN_ON_ONCE(!pmu_cpumask || !cpumask))
+@@ -15512,6 +15739,7 @@ int perf_event_init_cpu(unsigned int cpu)
+ 	mutex_lock(&ctx->mutex);
+ 	cpuctx->online = 1;
+ 	mutex_unlock(&ctx->mutex);
++	perf_pmu_rebind_all();
+ 	mutex_unlock(&pmus_lock);
+ 
+ 	return 0;
+@@ -15528,6 +15756,8 @@ perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
+ {
+ 	int cpu;
+ 
++	WRITE_ONCE(perf_shutting_down, true);
++
+ 	for_each_online_cpu(cpu)
+ 		perf_event_exit_cpu(cpu);
+ 
+-- 
+Haris Okanovic
+AWS Graviton
 
