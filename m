@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708118;
-	b=iyWiBKIkQN4qL+s5l/faziAUKMhSO5kPjUp7RtF7Txuo6aT65V9QcIBgQAc1qH1abZ9M
-	 1ahitzXc7tGlOCRQKEBJiwA1XHVCwBzpi2hVfEo9AzLX9t0xsObJvr2XkpbAPEWj2El/o
-	 oNJjzKtIx3PKnbz4LtmFK0KVSVsKKdAdluHTV45DQR5Ir3pIb9Z/TClec1UV2Kg3VkFYK
-	 yFP1a1sUngfluUzN4rGYkXSbYn8cLAdRocBkssXP3QYyBLAQAhA2O7I2acgHurQm967O7
-	 FZSkKbldLFW6dO3Ip8OtLwrQODbq8+ClWSkFyqnloyREKyt1bccgnx2GkBxoOeqiILw==
+	t=1796708218;
+	b=xdOm9wJFbF9l0d0Y9Vq6ZppYmXBYJyDI+fiV8tJ0YfHkrS/wDqEXHg3tUm8//wcBSe65
+	 jTrl6VEA+6VsNEitHIiYCF5PQHR/MJZkdJgkxAFQl1eVVFGMpV6neV47IbtHiZ+xdtE8+
+	 2cTctAoKZ8qMjvQReyMeym5tYAQ6ZF6+dcXh3ixgm5+HcjwIAgfUkT/sfj6hwEdaya0q7
+	 Z3d1KOfFXiE9/4AW/SI+7dcb9pdcHTvxIGGMGsDfYVkgI+zZF9hpWFf5hPIfIUtuHLIDH
+	 3r5XZZohGiDWyqoewYqeIy6rDeB6RQdJlXmfhoHGXOWXAxCsMLbjukocSfWV4OvqW2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
-	b=LmYZt/P+hAo9hmN7T4qIOLysQ8Wmi/I5NeLBeiR9J7clgU3cGOuh7I/31AAGB/+BANn0
-	 BIMeh5dWxeqbUScGM4nEDveBk1u8LDp/gE1j6by/LZxMDunnXwpxkoaDie3C9pdCtCDZn
-	 aTxVYE+m4pOSdr2yEtHNITE4jUHoicjnvdZwXuR3b5DvtkaOPwtT55b2XINNh08+NJH2c
-	 du2+Jqfb/TbJ8DzpswCa0dPZaxOMIePz7t52Jexlojasj2ITXGeeHJL8MI++dXXtVYFun
-	 DQVS//qLx8LLtGE7r9Qom3xVHLnPEte7ErBt7PoQQ+YQRS626wi0zBN2NEUqL9ML56g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708218;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZEAKhTJBVyhW8jg/Hb7Fsvq3T2/MikppGYOCCz6DwT0=;
+	b=ukDrWrWzs2d3x2qDHYIxV2wuiGjjj+Z4TcAvHgtz8YAYuNEGnZC+8NFBW9OpmfEB6NFC
+	 r2HvbtOwRB95qnVRLKmT581jorpW1YzVC7cSbXTGtxyEwLl+9JO4Yl0tmRqGLI4FjlD1h
+	 OQdk+lck5tn9DojfZmTP3+HaFcuun43PFreGC5MAFYC9XXAWEKujnHnpuooQl5ax1rz7T
+	 zD0ACXk8fMi4oMJOHmpbj9YYNbaRFRa03Qysrgxb9+re76Hh+6IO14SzO8j/F5J253NAk
+	 I/a//9FvLgVLR1KDbYvu1imGbdgS/gNpiDKDtILyLOeEdeEyZ5moG7qjZveHM+/d0LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=AHVeh3h3;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283E0606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:35:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 283E0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=nO43tZH0;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68585606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68585606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=AHVeh3h3
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b30cbfa628so23776467b3.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 21:35:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796708117; x=1797312917; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
-        b=AHVeh3h3Tkv4DtSMdXjPasqN/DQiPty75bk4S1OSX1ekqZCu9QmQggtK/tpiEiAiTZ
-         8skuhKkYFwxFRLukVGgD5F8dlzTC3sdUYByfTIvRWwBUK2oU9oR1g3zgkeldiPap52XG
-         QjqIHeaIfmbTMAlUH85YyWdM/AaoP+v+EVsOw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796708117; x=1797312917;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
-        b=XVWkxGdi54vt1gy10v6MLj6P1Ylhr9o6CU6THOwVJHV7eqGTWU7hv5Lj5kZwxOw3+d
-         +Zmi7ZOaPFSq2Rb5499znFOwsYMk2+pTJJMS6M1jauw8eT65vRJehGD+lJ8AjMXlPG+S
-         AdiiBEdnw6rxPjXCIrgVsyHPFTSviA5O0x/LlSSqorgmtN8l9QOP8FfMEFD9KsvGUzOR
-         Sypw0iwKOqPwHLArrxE9H1k/1zvR4BYS473FdT3L8B/E2RnKuYTV1jdwjCBU1dwqaYWY
-         42qNfMDD/BWGsTE5lYmhFJFLd8uDCoES5gLn9V6JzSH5Ge4KqtlOuZMbqkpTo6L2OBNn
-         2tGA==
-X-Forwarded-Encrypted: i=1; AL+hErGsjjP60FcbObGnUz7C+mljdXp9A5+LMvXpvP+RQkdEVNqxYiOnNpjsfF/ebLclxKCxFm/DbDdzO+v+5yo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRgFcuHaQd0U+XeSkGzseRtR6K0TIT+tC3tcLLXt9JU1fU6pdb
-	Vk+Erl5dKsoYP5lX7J5vIn7EPSBfNlvG70GGscwKnHGtVE4Vu7j483+waQsBY2ylMxk=
-X-Gm-Gg: AZFdTZdZBtrh3AvKWc/507zskGFPDLGFQuTGz3uqXbXRiVDa0Gb/yneFnFr02tuEMEd
-	1Q5iF/gjCECs+L55XprCpsL/r6fcTCLj90KxTaS0VfDsHAM5k4JmurCmITY1r83YWYu6vNldtcD
-	oewEb3kF/jCq5D/A+lAo1lZ8w/hQ/zH77+vbxPmcr0Fy6j7RhKfXKKWK8pg1azL4JWignFBUpSs
-	qvM3OUBYORGYJ+g7fpEFiAghhteocN60jhH0DCbmrlYg3KsIlOu+RssSg+d7u/vpIjVEfwISAZv
-	FZRwCFn36879QZ8dQm8nEszpFB5c+iA0TogV+C7L2w1VyqpjGb8mQtg8k2S9E19wAFB+ynU7Zxs
-	+S8ocmiQaJT1Zm7wV/xFcMbvw+JEdhc0+5uawOcsuWOIF/hHqtFkpo+Nh8glk1BBsQ1upZz8bJX
-	7GiMGWKYbcGpsw6epQ0m54gmzgOPyFdzqRh9XYbA9uhqEHZtzCvcwac5VLjELqUlWkRl/veHEsS
-	aBgfbmY2z1/iP0j9J1oyc0o5aBQxwhBtIx0YgUaBx/F7AFwhb7/Sut4ucqXWoZMbZp+FDhwaWZE
-	1qmk6EtnvnAo1+t8AyjvctLAdvYvrK5JJU4Ha6P3RCNpw9RL8Cx8TQiSKhCdLq0qno/d9M5KDb/
-	eocOh5L2Rr8C2LAhKyc64xhrfo7Wht8CrtBfMGkptSXdPf8UEIU9eFm7lZ3E9bp3sXbUd2Uf+Bk
-	MQz1ZRr9b/fnBlXNnVajs6Nc2bsWZMVw1oI+7oH00/m5zeobhU2UX/5NscwfXN9+YXETMypd3fH
-	C6uR29d6GXTf91JS34l104=
-X-Received: by 2002:a05:690c:660e:b0:8b4:cba5:fd6d with SMTP id 00721157ae682-8b660e16282mr50574577b3.66.1796708117086;
-        Mon, 07 Dec 2026 21:35:17 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d846besm56081187b3.25.2026.12.07.21.35.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 21:35:16 -0800 (PST)
-Date: Mon, 07 Dec 2026 21:35:13 -0800
-Message-ID: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] proc: consoles: Stop repeating the last console when the list
- changes between reads
-To: pmladek@suse.com,
-    john.ogness@linutronix.de
-Cc: rostedt@goodmis.org,
-    senozhatsky@chromium.org,
-    printk@lists.linux.dev,
-    leitao@debian.org,
-    linux-kernel@vger.kernel.org,
-    linux-fsdevel@vger.kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=nO43tZH0
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id C36EB20B717A; Mon,  7 Dec 2026 21:36:55 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C36EB20B717A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796708215;
+	bh=ZEAKhTJBVyhW8jg/Hb7Fsvq3T2/MikppGYOCCz6DwT0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=nO43tZH0N/Bh7f24FgcQVsvw5jplYuf5Txq8q5gYT1PxfvF9X1Y0Q08RoHGfZUMGx
+	 kS1lcfyIYzs3IZjGFJn8N50B8rnquADbG+6MqGSVZ6uIyu9U8Ia7FzQNaJlzOaFo2X
+	 p2au9pt2WeC9kz8KwSO8k24UYdZ8A/78sFNnYWiE=
+From: Saurabh Sengar <ssengar@linux.microsoft.com>
+To: tj@kernel.org,
+	jiangshanlai@gmail.com,
+	linux-kernel@vger.kernel.org
+Cc: ssengar@microsoft.com,
+	srivatsa@csail.mit.edu,
+	jork.loeser@microsoft.com,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Subject: [PATCH v2] workqueue: Skip unrelated pools in workqueue_online_cpu()
+Date: Mon,  7 Dec 2026 21:36:48 -0800
+Message-ID: <20261208053648.701672-1-ssengar@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,129 +60,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Since commit 0d97bae9abbe ("netconsole: register one console per
-target") in net-next, a console is registered or unregistered every time
-a netconsole target is enabled or disabled through configfs. But this
-can cause inconsistent behaviour like this;
+workqueue_online_cpu() walks every worker pool and takes
+wq_pool_attach_mutex even for pools bound to other CPUs. Repeating
+this for every CPU makes the bound-pool walk quadratic at boot.
 
-    ttyS0                -W- (EC N  a)    4:64
-    netcons_1churn10     -W- (E  N   )
-    netcons_base0        -W- (E  N   )
-    netcons_base0        -W- (E  N   )
+Walk only the incoming CPU's worker pools and the unbound pool hash.
+The per-CPU iterator skips BH pools. The hash and the IDR contain the
+same unbound pools while wq_pool_mutex is held.
 
-The reason is that when a read() needs more of the list, seq_read_iter()
-calls c_start() with the number of consoles it has shown so far.
-c_start() then counts that many entries from the head of console_list to
-find the next one. However, this only finds the right console if the
-list hasn't changed.
+On a 640-vCPU Hyper-V guest the walk took 277 us per online, or 177 ms
+in total during smp_init(). The new loops take 7.5 us per online.
 
-In mainline with one netconsole target enabled this doesn't actually
-even really need a race:
+                               Before     After      Change
+  Pool walk, 639 onlines     177.1 ms    4.8 ms   -172.3 ms
+  smp_init()                  1005 ms    830 ms     -175 ms
 
-    # cd /sys/kernel/config/netconsole
-    # { cat; echo 1 > t1/enabled; cat; } < /proc/consoles
-    ttyS0                -W- (EC N  a)    4:64
-    netcon0              -W- (E  N   )
-    netcon0              -W- (E  N   )
+As the cost grows quadratically with the number of CPUs, larger machines
+save more.
 
-To fix this, let's show the whole list from a single show() callback, as
-/proc/filesystems does.
-
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
 ---
- fs/proc/consoles.c | 47 +++++++++++-----------------------------------
- 1 file changed, 11 insertions(+), 36 deletions(-)
+v2:
+- Grab wq_pool_attach_mutex once across both loops with scoped_guard()
+  (Tejun Heo)
 
-diff --git a/fs/proc/consoles.c b/fs/proc/consoles.c
-index b7cab1ad990d..b35867542726 100644
---- a/fs/proc/consoles.c
-+++ b/fs/proc/consoles.c
-@@ -12,7 +12,7 @@
- /*
-  * This is handler for /proc/consoles
-  */
--static int show_console_dev(struct seq_file *m, void *v)
-+static void show_console_dev(struct seq_file *m, struct console *con)
- {
- 	static const struct {
- 		short flag;
-@@ -27,7 +27,6 @@ static int show_console_dev(struct seq_file *m, void *v)
- 		{ CON_ANYTIME,		'a' },
- 	};
- 	char flags[ARRAY_SIZE(con_flags) + 1];
--	struct console *con = v;
- 	unsigned int a;
- 	dev_t dev = 0;
- 
-@@ -65,52 +64,28 @@ static int show_console_dev(struct seq_file *m, void *v)
- 		seq_printf(m, " %4d:%d", MAJOR(dev), MINOR(dev));
- 
- 	seq_putc(m, '\n');
--	return 0;
- }
- 
--static void *c_start(struct seq_file *m, loff_t *pos)
--	__acquires(&console_mutex)
-+/*
-+ * A reader has to get the whole list from one walk of it. Finding the
-+ * place again by position on a later read() repeats or skips consoles
-+ * when the list has changed in between.
-+ */
-+static int consoles_show(struct seq_file *m, void *v)
- {
- 	struct console *con;
--	loff_t off = 0;
- 
--	/*
--	 * Hold the console_list_lock to guarantee safe traversal of the
--	 * console list. SRCU cannot be used because there is no
--	 * place to store the SRCU cookie.
--	 */
- 	console_list_lock();
- 	for_each_console(con)
--		if (off++ == *pos)
--			break;
--
--	return con;
--}
--
--static void *c_next(struct seq_file *m, void *v, loff_t *pos)
--{
--	struct console *con = v;
--
--	++*pos;
--	return hlist_entry_safe(con->node.next, struct console, node);
--}
--
--static void c_stop(struct seq_file *m, void *v)
--	__releases(&console_mutex)
--{
-+		show_console_dev(m, con);
- 	console_list_unlock();
--}
- 
--static const struct seq_operations consoles_op = {
--	.start	= c_start,
--	.next	= c_next,
--	.stop	= c_stop,
--	.show	= show_console_dev
--};
-+	return 0;
-+}
- 
- static int __init proc_consoles_init(void)
- {
--	proc_create_seq("consoles", 0, NULL, &consoles_op);
-+	proc_create_single("consoles", 0, NULL, consoles_show);
- 	return 0;
- }
- fs_initcall(proc_consoles_init);
+ kernel/workqueue.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-base-commit: 855c33cbf9070ef363e8a9769167e332d41c84f5
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 803d2eb30bb3..b52b0b002159 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -6959,23 +6959,18 @@ int workqueue_online_cpu(unsigned int cpu)
+ {
+ 	struct worker_pool *pool;
+ 	struct workqueue_struct *wq;
+-	int pi;
++	int bkt;
+ 
+ 	mutex_lock(&wq_pool_mutex);
+ 
+ 	cpumask_set_cpu(cpu, wq_online_cpumask);
+ 
+-	for_each_pool(pool, pi) {
+-		/* BH pools aren't affected by hotplug */
+-		if (pool->flags & POOL_BH)
+-			continue;
+-
+-		mutex_lock(&wq_pool_attach_mutex);
+-		if (pool->cpu == cpu)
++	scoped_guard(mutex, &wq_pool_attach_mutex) {
++		for_each_cpu_worker_pool(pool, cpu)
+ 			rebind_workers(pool);
+-		else if (pool->cpu < 0)
++
++		hash_for_each(unbound_pool_hash, bkt, pool, hash_node)
+ 			restore_unbound_workers_cpumask(pool, cpu);
+-		mutex_unlock(&wq_pool_attach_mutex);
+ 	}
+ 
+ 	/*
 -- 
-2.56.1
+2.43.0
 
