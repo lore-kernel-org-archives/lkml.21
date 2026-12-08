@@ -1,68 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721738;
-	b=sUz8WvzU+q5V9uafMi4qmkVsmkYdvD51hpWdafz54xJn1iYkfeoy6ldjbbwSrdUiopA6
-	 LPbPyGQLDHUSQG/iwnaQFL6y6OU+tbM9uCgoYbUcQ8gU3tROEFC68hg05ArDVeJrSH0ng
-	 dHJZzTyFb/Swi4+pmUaqvwEXSpDAWWlBJHJqLuN9znrd4YM0wWuhQH9izFb/ZVU/OQkZn
-	 fHfw4Dbv+cw7BEb9r96779UX2tSy/kJ5KFA5MAb9hwe9lF2ps3BZC+BCwpIpjffR2tO9T
-	 YNy6L+RcEvFJ0K/rfZsNZFa+Qz7yHqo1NI7Q7u5kp+7J2isV4R9cfBRHmEzXna2sSHA==
+	t=1796721743;
+	b=Cy2LhkIRp0U5rm+MuK0OQbBOSXIvTzH4e2meiRivjFWatQCtKzGENNgpxRWwDM7J84Ix
+	 V/zral5Z/zeunezAmofMQ7h1qW7v4WIptmsO9NiSzwVrvhaP27zsgmO6kiDblCk5R/V07
+	 24r7Hfj5/cuOHsrtIuDls1fqevkF4I4Z+YD5Nzqilfu8n816jUrCjhvaTRU1WrvcpJu6C
+	 +kiqzOiA2iuAf4SDVnpN7ktIwZ1ELMwRjpBPNDqLtlBXAvmm2x8G+gQD8gh24C3/ktu9N
+	 HE9/7R/4MnjK5BCPGRu5FDbk4hrGlHHHluPEA4zHPGCfat0JYXMJEHUkdVsRRskG9Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721738;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AHu/AXAsjpsMsU0d71oDoGvUHY0L8e85uXku/5lQpyk=;
-	b=tvlDUsPLYzfdPtE2birLCac+A0vLbzLbmKq1SsFIM3uLx4z6iHkYXLiwKd3SSi5jaCAe
-	 vsc4KXHpFBabYgnGLCGvkGyGyHkCqX3OCzEISm+j3C+B19EZ38ATxhXNgl11BI8KgWbxu
-	 KGYx9PINJ84ArPPcgwAJyiYsGS7HyUW8OFiQVN6+JQQAZg1D6Bpt6tFyer2jknVgJ8VyF
-	 NkNaVhDvs4sZki0xqoo9mdCs9cruWvapMYyGaMrZhaGv40zW75nfsXUI6vt0P/+qMSWcU
-	 cv/ysqwFEQfHg27yX7IArebIcK2BM3DVkHEctkV4ZnY8rL1+1CYrvUN9+f9n62R5Pqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721743;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=mHZreRWE3WcAl8Q8zdAYfEPmyeDOXIh3FNS3rMLkVLU=;
+	b=y0vu4/i+/hhUZyw4z01HTPkIBeskXyiYJCq5x4b0tkZFzoSVXwaDJxb3KqKBz3XlKDlB
+	 U/OSp4/+GcewMp6huGAU4/H4KAG0JmCbeUxGMeTkutjpSnXpMwGaY3sb0iMb2QZOrPuLZ
+	 wsJX1eMX38dx0wMWsfiupYECFQa8TSR6KsxjXnfixxZH10X8E9htnfn5ik73BTK902hYo
+	 oh4YG9uoJWa2D4JXmIagWQoXVFOOnBDgjhGlnzGXWZI1Fh2/KW7amhlriypVpzlfp2KKS
+	 oxrtF4Q5DbxygHpdo3+7D50WuHJZ3Rfia3cpNvp1uJI8OI1kVncQIPsCYDCyvslvNJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z44hCDv8;
-	arc=none smtp.remote-ip=91.218.175.27
-Received: from mta0.migadu.com (out-27.mta0.migadu.com [91.218.175.27])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EAF606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:22:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9EAF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z44hCDv8
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=j9uUEynldJYYtfeI3qCCQ87PEXNnIsRHOGUnI7F8Qig=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796721735; v=1; x=1797326535;
- b=Z44hCDv8s6xp6FonUfrK0It9426foOgr3lrjjMNwk15q+PSePU4Fn021SZTMKqf4c7hC5uw+
- EurBQqvhmDN1MQnuZXS19mHmjfqJu6hCMxOoGp1w57m74HndJmx6rE0kUPGYrxlUxV7qKlv9sHm
- d4LBshYArzkRt/0Th4BC0te8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 12b14ab91839b99a;
-	Tue, 08 Dec 2026 09:22:15 +0000
-X-Mizu-Trace-ID: 12b14ab91839b99a
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: Bart Van Assche <bvanassche@acm.org>,
-	axboe@kernel.dk
-Cc: hch@lst.de,
-	Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
-	cuitao@kylinos.cn,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	cui.tao@linux.dev,
-	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH v12 0/2] loop: defer the queue limits clear to a workqueue
-Date: Tue,  8 Dec 2026 17:22:00 +0800
-Message-ID: <20261208092202.618500-1-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261126054223.176824-1-cui.tao@linux.dev>
-References: <20261126054223.176824-1-cui.tao@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E64606A32D;
+	Tue,  8 Dec 2026 09:22:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E64606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id ECC5F68D05; Tue,  8 Dec 2026 10:22:16 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:22:16 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Fengnan Chang <changfengnan@bytedance.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Tejun Heo <tj@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>, linux-block@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Christian Brauner <brauner@kernel.org>,
+	Christoph Hellwig <hch@lst.de>, willy@infradead.org,
+	paulmck@kernel.org, rcu@vger.kernel.org
+Subject: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
+ RCU-only fast path to bio_associate_blkg()
+Message-ID: <20261208092216.GC1809@lst.de>
+References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,55 +52,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-From: Tao Cui <cuitao@kylinos.cn>
+On Mon, Dec 07, 2026 at 06:16:44AM +0000, Fengnan Chang wrote:
+>   __rcu_read_unlock            2.59 -> 1.25    2.65 -> 1.23
+>   __rcu_read_lock              1.34 -> 0.62    1.32 -> 0.51
+>   bio_associate_blkg           1.16 -> 1.10    1.17 -> 1.01
+>   bio_associate_blkg_from_css  1.11 -> -       0.97 -> -
+> 
+>                                        root cgroup
+>                                    v1              v2
+>   __rcu_read_unlock            1.57 -> 1.24    1.49 -> 1.26
+>   __rcu_read_lock              0.82 -> 0.56    0.78 -> 0.53
+>   bio_associate_blkg           0.65 -> 0.85    0.61 -> 0.95
+>   bio_associate_blkg_from_css  0.85 -> -       0.85 -> -
 
-The loop driver clears discard and write zeroes queue limits straight from
-the workqueue that processes requests: a non-atomic struct assignment
-to q->limits without freezing the queue, so lockless readers such as
-bio splitting can observe torn values.  This series fixes the race
-that the in-tree XXX comment has been warning about.
-
-Patch 1/2 defers the clear to a dynamically allocated work item on a
-workqueue shared by all loop devices; the work item holds lo->lo_mutex
-while it updates, so unbind, rebind and removal can not race with it.
-
-Patch 2/2 keeps the failure report at one line per mode, which
-blktests loop/011 depends on.
-
-Changes since v11:
-- hold lo->lo_mutex across the binding check and the update instead of
-  validating the binding twice around the freeze (Bart): unbind, rebind
-  and removal are excluded by the mutex, the lockless READ_ONCE reads
-  go away, and the freeze/commit/unfreeze sequence collapses to
-  queue_limits_commit_update_frozen()
-- pin the work item with a single disk reference instead of separate
-  queue and device references (Bart)
-- set the report bit independently of loop_clear_limits() (Bart):
-  gating test_and_set_bit() on the queueing result logged a second
-  dmesg error when the first failing request failed to allocate its
-  work item; loop_clear_limits() is void again
-- name the report bits in an enum and reset the report state with a
-  plain store (Bart)
-- drop two stale comments and destroy loop_clear_wq at the end of
-  loop_exit(), in reverse of the initialization order (Bart)
-
-Tested with PROVE_LOCKING enabled on four kernels (each patch alone and
-the series, plain and lockdep): loop/011, the concurrency sweep and the
-mkfs/unbind stress run clean.
-
-v11: https://lore.kernel.org/r/20261207095341.479013-1-cui.tao@linux.dev/
-v10: https://lore.kernel.org/r/20261203081657.2577866-1-cui.tao@linux.dev/
-v9:  https://lore.kernel.org/r/20261126135628.495497-1-cui.tao@linux.dev/
-
-Tao Cui (2):
-  loop: defer the queue limits clear to a workqueue
-  loop: report only the first unsupported-fallocate failure of each mode
-
- drivers/block/loop.c | 110 ++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 93 insertions(+), 17 deletions(-)
-
--- 
-2.43.0
+Somewhat tangential:  I'm surprised the rcu reader overhead shows up
+so much.  So far the party line was that an extra rcu critical section
+doesn't really matter, which is why e.g, a lot of the xarray callers
+add their own rcu critical section around xarray lookup plus grabbing
+a reference without an optimized version of xa_load that doesn't add
+an extra nested criticial section.  Maybe that's actually not a good
+assumption and we should look more into optimizing the spread of
+RCU critical sections?
 
