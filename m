@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743994;
-	b=BadFYA9o/DdK6D3/mMGnVDlFPRr8EWET3gSJMohhilSLQnekQoXw5Va5qlh7LboEu+M1
-	 h0V/B77VBv9Vm4Srs/TzNYk7dMlc6jypeagaGdWWTOHdf1NiXyeVw9Kt3cHE4gRmTBXG9
-	 Z5FGQEDSSzUcAQUvtn3TZdNJ5JAAOfcgLkAh5yAKybjurXA/C3SO9yWtJbKJGE3Q1VgH7
-	 KI5aXhKnAw5mAKmlEYJkprE7Zu5Ug9uYAWVFSPakTZg++KdsYGdzw9dxCrzk4KrX/hjb9
-	 AR2jgtcCZ+xsWexOk2WZ+sAQW0Vk1siJk4K0mJMqfjKzlvEEkiYs+XE+CPv6OBOVI/A==
+	t=1796743989;
+	b=d3onWMV9d9dmLTXUwdcGDyGbVMig7XUJQ3MEH4lJSNr1IM6LUZJ8JmYdDblWj1SBRM6X
+	 zz64paEZpg8Fce8ZM/VV6jBW0W7uPq0yD7Ir7rKcT6IQ2aBMaulVFc0RtAO87iw9yVd0j
+	 RmUOlip9N892K6V5ndlT5dAe6WHbsMSjXfRYsyvvgnv8V0z4ku6aPHL+bmDISJzXCqJoB
+	 vVQFn90qJdHV+blDJAR5lTHzq71OWq6oTCzuJgHbUoEgmd2uo766GLQriZ8FVdA2Dsy25
+	 zorvquilOQtdN54ixIM0r1C3NxXnPsWydj8nEBNX35q61NOJcmsm4dsfqlQLgslK6hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743994;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DFhNGMAOlTGMompLd1Itgah++uNcdvIw+i58DkgAT98=;
-	b=TaHtI6F59rqg8U2G+eGvq6b7mPiElMqGdO9xyULpYbOHPpi+qhXN0JkwPPncJaNPUSkL
-	 nDY27YrkaCGwZmPqDifSL0Kfv3caeZN5Q/T5X9MtJrR0Ehi0djtwnnuVWXmrj/SXmlqK3
-	 8dlHaZ99bUI9HCK7ngaiirBT9Sn68cllGzSmFWy5pJH8nE77MDBnLprPfgZbcYzjXVAm3
-	 LQbzrVo71WQjtLQcGmh8KW3eLSkDbLA10wYEU1nfKJEiFd2OODp4HITqDuKKxO+PXSsxx
-	 LuZR+i6XBcZwOk8UqwVCMPY/evwxk2JDq5n6+Fdxqxc0PUdlu9bqf4WZQ9oRLNx9VNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743989;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=7EiUVqTiyd0T47ElFal3AreKqQAE+JhVmyARd75QIbg=;
+	b=z7JxRlWxg4RNz6LrbduVb39KNZRMLLtPb5QbWZXO1J8ZGxufOIviJQ/KEzx1607qw9Wp
+	 nVQ4kh4QRayFHdCRMBWdVF+nTgsfwJIOQupQWfx0Dh6Vg1I93R5nwLV7BXSiycGC46VnM
+	 RVJA/eSbTeLM6UG91ja5yYGu82bxYZOGMKSRlxHn7OHFkCD7ted/R4qBhEaZtVr4T8uJ1
+	 HhEgbbXT30jy7S3+8GXha1pUjALbozHSIMO2ONeCbYzCmFhlvwoarzbcNGfHxIV6+XSY4
+	 BUJ/kDUEedsSwDuTlNn0FIY3Mj+ngxvNChmF516Va5afkx7+1qhGJkFt0fS1N1CJkQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DJG0UnB8;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTOLJWhx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EEE4606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EEE4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA39E606A32D;
+	Tue,  8 Dec 2026 15:33:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DJG0UnB8
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso2032705f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:33:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796743992; x=1797348792; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DFhNGMAOlTGMompLd1Itgah++uNcdvIw+i58DkgAT98=;
-        b=DJG0UnB80SpvpOycRzgJm78/vm/ko37m/KZb/w3F6MuSKtWTnoyPYT/SQmRMKf/oqX
-         vCEz+dyg62D63kNnstHVmF8jHtqnRBWxemOsmPOB4pmkUuMvDZ0yCqETteA1+3K3oLGV
-         8Q46Xh9zpvbXpv9fRZ+uznBiaWrS4FkmlSS1rT2MzEAaeYcR6OB9AU6IJUsSDLdMaQJm
-         hTw9SFKxfZN2hvSfrqnOHJ+dTexaDNdsNyCaAqJeR61mKAk2nsTK3lxENNtcXiacD2ug
-         6VZnYoul8V6FrL0hSTENf3ABJrH4lOFLMoA7ayVJX/n9dIIfXxbuKHeNsbtZTopoJ8Rt
-         7HVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743992; x=1797348792;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DFhNGMAOlTGMompLd1Itgah++uNcdvIw+i58DkgAT98=;
-        b=wZkIXltXTixtLZhkx+KrbzQeyepkaD8ZtBIog3yHIbvcCbLlm+oV9KtCD6aSjJ1Thd
-         qwxcK7Mh6Pb3hm+AtBILLA9cBg8GWpecnXkvg0jNkRS9upPVwelhsI1ccR0PDKENrpdT
-         VN22WHEH3usuzinrgiHZnpe53Czx95Uo463kpFjA1lN0lFMfmw0vewQBRTaiAL237emH
-         bi1ydfgdiXMjKjgMt1tYmdw4lyeD3nFK46KODJhf9bhbS22QfmTrnnenfayurwaTB3Wn
-         rujwRaolqlQlV8zUt44mLv8cZ5crgixgIjLbeyZCLZGpgBkmUDIvv+17RWtBmBl9TRuj
-         xc3w==
-X-Forwarded-Encrypted: i=1; AL+hErH7BpLik3St1mVfpN7TFxqD9V14aEc7SY3oeOWXbN4+D1p93e8viLtDYflii1nwCChrBMMqnG9zbjLZwlE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnwveJS+TLTn5EU3vC0N6F94ZmkDveMYT+xzxsKVOZx5RasG2P
-	NAHX5Pa5KthHmpBiCY5ylDQ7EdwDOgTTnb2GRgZJa5Aks7uEz0/03IWu
-X-Gm-Gg: AZFdTZcumdgD+f0rE2AqDENfbIl/8oxlTfKUx+QlsFYbg19rrq+c0dY8VPPrTn2nevE
-	2M5TrGW20kTJPaG0w6E4lYq1/U1Vi4dVqRtGz6gpLBcldPZbp0LIfU02Ipy0G1VT/3yDDNBDKGT
-	pOCHR/lQFYrpmxVpaikqrSSwVVunM35sY1lByLJokyzezE0NEHplG4m3d3qS4HPQETDxOwXu2eS
-	XhoymXaQQit2UcrLSnRqrlXN6T3hwdPqAqo6IQzMbGmM9/vAym0HUCpkDfhh/UVjbbKS5FzjcKZ
-	+syJm75ff/F4t85vVJVIKioTnxr08MmtB+lyddvi1xBB6rE67TuTDkGsMuuJrCZj+/5K1b96Mlp
-	vkfErsG+zdPvEfte1DUlvsxg+VrnN7mC692pN2IOrVDpL0BbAX0bVQWWK7XjOC60XyGldoRTmQV
-	WrFqfWYI2NxBPkfHHLjRzycarMfpdSkJsoIv+MsQ+VY/ug/TvXskQk+D2145xsKkE73XgH+6lzx
-	Jsxm9SSL+vd57/nFpBAzLHlncPSlrcfRFR27BSuY/Gjl7BTkIdilQ3sot3D+unhh4GBquSUz8wY
-	iPnFY9ny9v3qndXCIJdZIeeGYjQbtsWi9IgaVvJ00fISXeQXgkE=
-X-Received: by 2002:a05:6000:4809:b0:4bb:c812:4ea4 with SMTP id ffacd0b85a97d-4d1e8dbcd39mr27472988f8f.10.1796743992261;
-        Tue, 08 Dec 2026 07:33:12 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ac3sm30228566f8f.13.2026.12.08.07.33.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:33:11 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	dri-devel@lists.freedesktop.org
-Cc: David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Javier Martinez Canillas <javierm@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v4] drm/fbdev-dma: Copy the shadow buffer on unblank
-Date: Tue,  8 Dec 2026 16:33:09 +0100
-Message-ID: <20261208153310.2383544-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261114201351.2788719-1-angelo.compagnucci@gmail.com>
-References: <20261114201351.2788719-1-angelo.compagnucci@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTOLJWhx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E18D81F00936;
+	Tue,  8 Dec 2026 15:33:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743989;
+	bh=7EiUVqTiyd0T47ElFal3AreKqQAE+JhVmyARd75QIbg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TTOLJWhxcLHdihQ7S9dZCB0BOMEevVMTYSim0pEp28kiB8560PLzdzDEtwND/5gvY
+	 AbV+NpvFnOsCqGfBmL4rGVPXttkhKvLs2mtwQ10hC5YOwgOpe87wHXTfFIrhUYNQIh
+	 is54ryzKvvW2GzdrJ7WUE57krOUXTMvuQIZgRFmvmynRiyU4/FMFN1Tq18+FUlwjys
+	 idC3uY0+QETAnIU42KSZAgSbM3MTze9uGbD6GZHFb+XyaixOPrVlosaTlGyAg/LMER
+	 uXhrpOmcmCNwjZoUT8vW2mXupLHC1ZuogVT7W3/6Q6l9ukmb9HAQLR32lKaaQu4kw+
+	 NYl2h82cRxUuQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 07/11] pinctrl: nuvoton: ma35: Avoid double free of shared pin configs
+Date: Tue,  8 Dec 2026 15:30:21 +0000
+Message-ID: <20261208153145.1241156-8-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
+References: <20261208153145.1241156-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,130 +65,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With a shadow buffer, what userspace draws in fbdev reaches the
-framebuffer memory only when the damage worker runs. Deferred I/O starts
-it HZ / 20 after the first write, that is 50 ms later. The unblank
-commit shows the framebuffer memory as it is. So a program that draws
-its first picture and unblanks right away, such as a boot splash, shows
-an older picture first.
+ma35_pinctrl_parse_groups() allocates a single configs array via
+pinconf_generic_parse_dt_config() and assigns the same pointer to every
+pin in the group.  ma35_pinctrl_dt_node_to_map_func() then copies that
+shared pointer into every PIN_MAP_TYPE_CONFIGS_PIN map entry.  Because
+ma35_pctrl_ops uses pinconf_generic_dt_free_map(), tearing down the
+pinctrl mapping frees the same configs pointer once per pin, causing an
+immediate double free and leaving dangling pointers in the group data
+for subsequent mappings.  The configs array is also leaked on error
+paths in ma35_pinctrl_parse_groups().
 
-Seen with an ILI9341 panel on an Arietta G25 (SAM9G25). The boot splash
-maps the framebuffer, draws while the display is blanked, and unblanks
-with FBIOBLANK. The unblank commit turns the panel and the backlight on,
-and then sends the whole framebuffer memory, still black. The splash
-appears only when the damage worker runs: a black flash at each boot.
+Manage the lifetime of the shared configs array with a devm action
+registered right after pinconf_generic_parse_dt_config(), and use a
+dedicated dt_free_map callback that frees only the map array.
 
-On unblank, copy the whole shadow buffer into the framebuffer memory
-before the commit. This is only a memory copy. It does not flush the
-damage before the CRTC is on, as some hardware needs it on first (see
-drm_atomic_helper_commit_tail_rpm()).
-
-Pending damage is left queued. The damage worker still flushes it after
-the unblank, as before, which also covers writes made after the copy.
-So the damaged area reaches the display twice, as it already did.
-
-The copy takes a mutex. Skip it during an oops, when the console is
-unblanked in atomic context: drm_fb_helper_blank() does nothing then.
-
-Fixes: 360399643299 ("drm/fbdev-dma: Add shadow buffering for deferred I/O")
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Fixes: f805e356313b ("pinctrl: nuvoton: Add ma35d1 pinctrl and GPIO driver")
+Closes: https://sashiko.dev/#/bug/linux-ec1cf664-4937-4cb3-831c-e2c7838a1aae
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-fbdev-ttm has the same shadow buffer design. This patch changes only
-fbdev-dma, the helper it was tested with. fbdev-ttm can get the same
-change if this approach is fine.
 
-Changes v3 -> v4:
-  - Rework the commit message [Thomas Zimmermann]:
-    - say why the damage is not flushed before the CRTC is on
-    - add the timing of the boot splash case
-    - describe the unblank of the ILI9341 with the current atomic
-      helpers
-  - Say why the damage worker still flushes after the unblank
-    [Sashiko AI review]
+v1 => v2:
+ - Rebase onto next-20261207 (no functional change)
 
-Changes v2 -> v3:
-  - Skip the copy during an oops: it takes a mutex, and the console is
-    then unblanked in atomic context [Sashiko AI review]
-  - Add the Fixes tag [Sashiko AI review]
+ drivers/pinctrl/nuvoton/pinctrl-ma35.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-Changes v1 -> v2:
-  - Do not flush the damage before unblanking. Instead, in fbdev-dma,
-    copy the whole shadow buffer into the framebuffer memory on unblank
-    [Thomas Zimmermann]
-  - The fbdev helpers are unchanged, so the title changed too; v1 was
-    "drm/fb-helper: flush damage before unblanking"
-
- drivers/gpu/drm/drm_fbdev_dma.c | 48 ++++++++++++++++++++++++++-------
- 1 file changed, 39 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_fbdev_dma.c b/drivers/gpu/drm/drm_fbdev_dma.c
-index 452f844003504..3effc5c05d9ce 100644
---- a/drivers/gpu/drm/drm_fbdev_dma.c
-+++ b/drivers/gpu/drm/drm_fbdev_dma.c
-@@ -93,15 +93,6 @@ static void drm_fbdev_dma_shadowed_fb_destroy(struct fb_info *info)
- 	drm_client_release(&fb_helper->client);
+diff --git a/drivers/pinctrl/nuvoton/pinctrl-ma35.c b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
+index c20350bc1cdb..b9b34b8b84c6 100644
+--- a/drivers/pinctrl/nuvoton/pinctrl-ma35.c
++++ b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
+@@ -17,6 +17,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/slab.h>
+ 
+ #include <linux/pinctrl/pinconf.h>
+ #include <linux/pinctrl/pinctrl.h>
+@@ -236,12 +237,18 @@ static int ma35_pinctrl_dt_node_to_map_func(struct pinctrl_dev *pctldev,
+ 	return 0;
  }
  
--static const struct fb_ops drm_fbdev_dma_shadowed_fb_ops = {
--	.owner = THIS_MODULE,
--	.fb_open = drm_fbdev_dma_fb_open,
--	.fb_release = drm_fbdev_dma_fb_release,
--	FB_DEFAULT_DEFERRED_OPS(drm_fbdev_dma_shadowed),
--	DRM_FB_HELPER_DEFAULT_OPS,
--	.fb_destroy = drm_fbdev_dma_shadowed_fb_destroy,
--};
--
- /*
-  * struct drm_fb_helper
-  */
-@@ -196,6 +187,45 @@ static const struct drm_fb_helper_funcs drm_fbdev_dma_helper_funcs = {
-  * struct drm_fb_helper
-  */
- 
-+static int drm_fbdev_dma_shadowed_fb_blank(int blank, struct fb_info *info)
++static void ma35_dt_free_map(struct pinctrl_dev *pctldev,
++			     struct pinctrl_map *map, unsigned int num_maps)
 +{
-+	struct drm_fb_helper *fb_helper = info->par;
-+	struct drm_clip_rect clip = {
-+		.x2 = fb_helper->fb->width,
-+		.y2 = fb_helper->fb->height,
-+	};
-+
-+	/*
-+	 * Turning the display on shows the framebuffer memory. Copy the
-+	 * shadow buffer into it first, so it holds what was drawn. This
-+	 * does not need the display; the damage worker still flushes the
-+	 * damage once the display is on.
-+	 *
-+	 * The copy takes a mutex, so skip it during an oops, where the
-+	 * console is unblanked in atomic context. drm_fb_helper_blank()
-+	 * does nothing then.
-+	 */
-+	if (blank == FB_BLANK_UNBLANK && !oops_in_progress)
-+		drm_fbdev_dma_damage_blit(fb_helper, &clip);
-+
-+	return drm_fb_helper_blank(blank, info);
++	kfree(map);
 +}
 +
-+static const struct fb_ops drm_fbdev_dma_shadowed_fb_ops = {
-+	.owner = THIS_MODULE,
-+	.fb_open = drm_fbdev_dma_fb_open,
-+	.fb_release = drm_fbdev_dma_fb_release,
-+	FB_DEFAULT_DEFERRED_OPS(drm_fbdev_dma_shadowed),
-+	/* DRM_FB_HELPER_DEFAULT_OPS, with a blank that copies the shadow */
-+	.fb_check_var = drm_fb_helper_check_var,
-+	.fb_set_par = drm_fb_helper_set_par,
-+	.fb_setcmap = drm_fb_helper_setcmap,
-+	.fb_blank = drm_fbdev_dma_shadowed_fb_blank,
-+	.fb_pan_display = drm_fb_helper_pan_display,
-+	.fb_ioctl = drm_fb_helper_ioctl,
-+	.fb_destroy = drm_fbdev_dma_shadowed_fb_destroy,
-+};
+ static const struct pinctrl_ops ma35_pctrl_ops = {
+ 	.get_groups_count = ma35_get_groups_count,
+ 	.get_group_name = ma35_get_group_name,
+ 	.get_group_pins = ma35_get_group_pins,
+ 	.dt_node_to_map = ma35_pinctrl_dt_node_to_map_func,
+-	.dt_free_map = pinconf_generic_dt_free_map,
++	.dt_free_map = ma35_dt_free_map,
+ };
+ 
+ static int ma35_pinmux_get_func_count(struct pinctrl_dev *pctldev)
+@@ -1028,6 +1035,11 @@ static const struct pinconf_ops ma35_pinconf_ops = {
+ 	.is_generic = true,
+ };
+ 
++static void ma35_free_configs(void *data)
++{
++	kfree(data);
++}
 +
- static int drm_fbdev_dma_driver_fbdev_probe_tail(struct drm_fb_helper *fb_helper,
- 						 struct drm_fb_helper_surface_size *sizes)
+ static int ma35_pinctrl_parse_groups(struct fwnode_handle *fwnode, struct group_desc *grp,
+ 				     struct ma35_pinctrl *npctl, u32 index)
  {
-
-base-commit: c59071b63b57ce15d1ac84e6f7b71537e66c36a3
+@@ -1043,6 +1055,13 @@ static int ma35_pinctrl_parse_groups(struct fwnode_handle *fwnode, struct group_
+ 	if (ret)
+ 		return ret;
+ 
++	if (configs) {
++		ret = devm_add_action_or_reset(npctl->dev, ma35_free_configs,
++					       configs);
++		if (ret)
++			return ret;
++	}
++
+ 	count = fwnode_property_count_u32(fwnode, "nuvoton,pins");
+ 	if (!count || count % 3)
+ 		return -EINVAL;
 -- 
-2.53.0
+2.56.1.987.g2ec0ab4260-goog
 
