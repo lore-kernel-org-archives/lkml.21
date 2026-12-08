@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718235;
-	b=G1yyFkA4UbYRwtoYyHkXdxdNBKWbEViwsKIae/1ZIUr0QkpKmrxmVLL2fVfgzHqnBmKt
-	 FpkMV/VscShMadEWlViYgga4hSrpNVagNQR4hCOXTBiIq3f5KpCEef8HrJPjryozpWsDt
-	 p7dDgP47xuwFieWqcH1cRwzDwucBcn7aBHHT6EKN4YmPWq1NtzChNLn5ZNq+rBCezQ8uL
-	 rmVLvhHdk6R52/Za4DhyeakbS3XP2egtRgIGqJay0CaRE5T2BwMs8x+CxwqrrcKtEEgjY
-	 /JUcB0wd26eoGiGuiwygqCXeLKABJyby/7JuQek7vn4LouvHvZV86xwLqAHVbsEfq7Q==
+	t=1796718236;
+	b=jBCgReUflOAqhESLKyZOvNHnQy3NYiUMhXSM7xPDn9ra7A2/LPuQrpK0NhGJqIkX7Bj0
+	 sRjKcsMvG9/9VKPeo6Zj4FqRXKz5OLsl+M8wCcSCzH2auSfeBObIPx81j4fiX/Oh4j2NU
+	 vX+kcCcSeRvBgs4rMw5cEPk4IOGwW2ZpOc3qw+8Jj1w5MZz5qHZsuZH5w6pNTeltpvdWT
+	 RhH5ENTieNp23XR/uuje3ktQGkkSBFA3TrwSD0ahwd60lIA134JtGjzUCeTmocDh7d+iD
+	 SnFtFCathC781Tv+QaBCgxHZfiFUgm+jGwPgQWbpelFuPc7GqScG/bBqcUwvzm1LrZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718235;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C60R7CM9aU7/Sg09uNQmu9YIbrpJsaZ+A+yrJHeeHn0=;
-	b=Ac14BsOoMTZ/uTAHUx88hrmhnDfFm42MdxJNuuLnSqjGiqCxEsM1eqm1MaTW6Svngzqp
-	 Mu5ZP87x4B8Cq+hlTvDaD8LDVBjcCKBGLMaa5VWzBnu928Mg511NkVDKDtYcgEMbdjNn/
-	 bdnVzOcOywHHkUx4SqTKpgs+nbt8US6MfSanQNlARGAbCnrNTyrlvgBjmrgGCu5rEpbUE
-	 i7JOS4YOMUK44RW/c/kTM6BI9+fvweWtcw1QRL65SsasIXwxh5fed1mNxIyZakQt673vB
-	 xheiyobXOqvxI9Hh8NlFO1hYHTmdTFiNcxH9zQQoLWD6UX3ht/GsFDLvAxpc39t+jEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718236;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=h77mDfD5y7le4ZpnCLYm2Y02nayD3z6M86/e/7s9GPg=;
+	b=gWWIvK15dpuKmJVqBQNvc1CXqEIhAm4Zdy67lKYkEKdIIA7+SP6xR6FF+vdyvLKnOdh6
+	 9hVM+jAcNjRKziwzRECn8uZX3CeN9WxjFIy9quOQQgGBOCIUzmWOXXpcuuHThtFsFEdWT
+	 TX3c/f1Mu6kBY0gs6F8WLdIBCzselV2f2qgcSNywM4WcD1PFY6TsGAFO6ExjYd/baJcOa
+	 18iQ7F18MjgmecJPBhkZArLnNbE8NsBFoHDWKT6+Aj1UeXT/WNBk2y9GO0C/f9L335bMk
+	 eA56193VqNjbYU6UrWBb8QW790Yi7LzS9OFd/isvmb/Gx7GGqzXOdR2dlMYZgCN9hng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=iZN8Q1Ar;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gMbch6zm;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E33606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E33606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48001606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48001606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=iZN8Q1Ar
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id DEDD280E23;
-	Tue, 08 Dec 2026 09:23:51 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dspKR4o4PIIT; Tue,  8 Dec 2026 09:23:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1796718231; bh=vkk5gX7OhEJiARGVYA9xScCMNc8VIAPdrBp9dRWGyGo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iZN8Q1Arulz+6be4wShuSBvS+KqB07i9UjmTi6IipGjMIZUJ2+0ub1OIB50cWMF29
-	 hNgIOgfitPVjd1zFSLrHii1MXQDQYiZXq7py+w14HyctUkCrxvt/hLyFpcuTwH3f2F
-	 2Rp8eHwlXtm4+J3wW9hdwSWJ2BkE1I8TgA2mkNqqN+ctH57fPHxhcyJL/7+0qbNhzv
-	 gKQrWYLTwlQjif4u/H+p64p2WGgvYBmCdYKG1Rp2dTNxpTIFghcskSAjblJr7mtlvC
-	 OKRD7fZ0Ds27XouAmT8ivT3Bhhrn6ItdLFjIpZhzXEvcHVav6yXr7885q8/Z0twV84
-	 ++I7iQ7d5Peug==
-Message-ID: <338ae81b-49ab-4f30-81a1-5b753c24923c@disroot.org>
-Date: Tue, 8 Dec 2026 08:23:45 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gMbch6zm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=h7
+	7mDfD5y7le4ZpnCLYm2Y02nayD3z6M86/e/7s9GPg=; b=gMbch6zmfoy/r6sxBe
+	vRRfgs39fdI5viqSozT8fefq0gIg29hGYnufrO2Ubn0dbMGnaEkX96TRq2eTxGYa
+	xjhNWC100F170O9zGiozZQIpVBuEJFzYtguWybRHqYDkjEQTXwYbenHKend4n73T
+	EdVKxL+VFIpdK/gva+fypVVEA=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3Vxpovhdrawi+NQ--.17481S2;
+	Tue, 08 Dec 2026 16:23:05 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: tglx@kernel.org,
+	peterz@infradead.org,
+	luto@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	paulmck@kernel.org,
+	boqun@kernel.org,
+	dvyukov@google.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] rseq: run slice cleanup before syscall user dispatch returns
+Date: Tue,  8 Dec 2026 08:23:04 +0000
+Message-Id: <20261208082304.495996-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <87tskpjduq.ffs@fw13>
+References: <20261207144359.4092975-1-shawnq1@163.com> <87tskpjduq.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,93 +67,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix watchdog not
- detecting all stalled sub-schedulers
-To: Tejun Heo <tj@kernel.org>
-Cc: sched-ext@lists.linux.dev, void@manifault.com, arighi@nvidia.com,
- changwoo@igalia.com, linux-kernel@vger.kernel.org
-References: <20261207124356.3756630-1-maghasi@disroot.org>
- <90637c4072ae2acea9574e77aaaf8256@kernel.org>
-Content-Language: en-US
-From: Masoud Aghasi <maghasi@disroot.org>
-In-Reply-To: <90637c4072ae2acea9574e77aaaf8256@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3Vxpovhdrawi+NQ--.17481S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw43CFWxtr15Jr1UtrW7CFg_yoWrXw4UpF
+	Z0y343Ca18Ka1jy397uF42q3yF9395JrWDJFyqgr4Yy3Z8Grnaqr4jvayjyFW7ur9xWFW7
+	Zr40934fZr15XaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2ZXOUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0AlqeGsXvmmx1gAA3H
 
-On 08/12/2026 01:37, Tejun Heo wrote:
-> Hello, Masoud.
-> 
-> On Mon, Dec 07, 2026 at 12:43:55PM +0000, Masoud Aghasi wrote:
->> Continue scanning the remaining runnable tasks and online CPUs after
->> requesting a scheduler exit. This allows independent stalled
->> schedulers to be detected during the same watchdog pass.
-> 
-> I'm not sure the watchdog should trigger multiple times at once. A sched
-> that's missed in one pass gets caught by a later one, and if things get bad
-> enough in the meantime, the lockup handlers kick in anyway. We also don't
-> want to overwhelm the machine with these detections.
-> 
-> Is there a practical case where this makes an impactful difference?
-> 
-> Thanks.
-> 
-> --
-> tejun
+Syscall user dispatch can return from syscall_trace_enter() before
+rseq_syscall_enter_work() runs. A SIGSYS handler can therefore execute
+while the task still has a granted slice, and a pending reschedule is
+not handled at syscall entry.
 
-Hi Tejun,
+Run the rseq slice work before syscall user dispatch. An intercepted
+syscall then ends the grant and processes any pending reschedule before
+control returns to userspace.
+
+Fixes: dd0a04606937 ("rseq: Implement syscall entry work for time slice extensions")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+
+---
+Changes in v2:
+- Move rseq slice work before syscall user dispatch, as suggested.
+- Remove the syscall_skipped argument and keep rseq_slice_yield() handling
+  in the existing syscall-entry path.
+
+Testing on x86-64 QEMU TCG, Linux 7.4.0-rc6-next-20261207:
+- Five intercepted getpid() iterations: the SIGSYS handler observed the
+  grant in 3/5 baseline iterations and 0/5 patched iterations. The
+  baseline timer can revoke the grant before signal delivery.
+- The normal-syscall control cleared the grant on both kernels.
+- Patched kernel built and completed both QEMU tests without warnings
+  or panic.
+
+Thomas, I moved the rseq entry work ahead of SUD as suggested and removed
+the extra syscall_skipped argument. The concrete case is an intercepted
+syscall returning to the SIGSYS handler while the slice grant is still
+visible; the early return also skips entry-time reschedule handling. The
+existing rseq entry path runs before SUD, so syscall-specific handling,
+including yield-state updates, stays in its established path. This is a
+scheduling-state correctness issue.
+
+Gist: https://gist.github.com/shaos26/a9da3729a6a98f243b56b242c58e6dbc
+Patch: https://gist.githubusercontent.com/shaos26/a9da3729a6a98f243b56b242c58e6dbc/raw/a8997b86f531aec1ea49ffaa1c2147a86643fb02/fix-v2.patch
+PoC: https://gist.githubusercontent.com/shaos26/a9da3729a6a98f243b56b242c58e6dbc/raw/d42cdba83aee74241da12b7448703b75d7fb8b38/poc.c
+Console output: https://gist.githubusercontent.com/shaos26/a9da3729a6a98f243b56b242c58e6dbc/raw/391a376d0257c130f95534770bbab64f5726c5cc/console-output-v2.txt
+Kernel config: https://gist.githubusercontent.com/shaos26/a9da3729a6a98f243b56b242c58e6dbc/raw/5d2cad7a836eec80a7d87403dd68da655266b742/kernel-config-v2.txt
 
 Thanks for the review.
+---
+ include/linux/entry-common.h | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-I think there are a few points worth considering:
+diff --git a/include/linux/entry-common.h b/include/linux/entry-common.h
+index 15278416f..fc482cd0c 100644
+--- a/include/linux/entry-common.h
++++ b/include/linux/entry-common.h
+@@ -65,24 +65,20 @@ void syscall_enter_audit(struct pt_regs *regs);
+ static __always_inline bool syscall_trace_enter(struct pt_regs *regs, unsigned long work,
+ 						long syscall)
+ {
++	/* A syscall ends a granted slice, including when SUD intercepts it. */
++	if (work & SYSCALL_WORK_SYSCALL_RSEQ_SLICE)
++		rseq_syscall_enter_work(syscall);
++
+ 	/*
+-	 * Handle Syscall User Dispatch.  This must comes first, since
+-	 * the ABI here can be something that doesn't make sense for
+-	 * other syscall_work features.
++	 * Handle Syscall User Dispatch before the remaining syscall_work
++	 * features, since its ABI can be something that doesn't make sense
++	 * for them.
+ 	 */
+ 	if (work & SYSCALL_WORK_SYSCALL_USER_DISPATCH) {
+ 		if (syscall_user_dispatch(regs))
+ 			return false;
+ 	}
+ 
+-	/*
+-	 * User space got a time slice extension granted and relinquishes
+-	 * the CPU. The work stops the slice timer to avoid an extra round
+-	 * through hrtimer_interrupt().
+-	 */
+-	if (work & SYSCALL_WORK_SYSCALL_RSEQ_SLICE)
+-		rseq_syscall_enter_work(syscall);
+-
+ 	/* Handle ptrace */
+ 	if (work & (SYSCALL_WORK_SYSCALL_TRACE | SYSCALL_WORK_SYSCALL_EMU)) {
+ 		if (!arch_ptrace_report_syscall_permit_entry(regs) ||
+-- 
+2.34.1
 
-- This change only affects the error path, after we've already detected
-a buggy scheduler. Also, since sub-schedulers commonly share the same
-implementation, I think there's a reasonable chance that if one stalls,
-others may stall as well. The normal path, when schedulers are working
-as expected, remains unaffected. The additional overhead is incurred
-only when we're dealing with stalled schedulers, in exchange for
-detecting and handling them sooner.
-
-- As I understand it, the sched_ext lockup handlers are primarily
-intended to recover from CPU livelocks. However, when a CPU has a
-runnable task that its child scheduler never dispatches, the CPU can
-still execute other tasks, including the idle loop, and service
-interrupts. In that case, the lockup detectors won't help; this is
-exactly the kind of stall the sched_ext runnable-task watchdog needs to
-handle.
-
-- Consider a per-CPU hierarchy with one root and 31 child schedulers on
-a 32-CPU system. With the default 30-second watchdog timeout and
-15-second watchdog interval, if all children stall around the same time
-and only one is handled per watchdog pass, the last child may remain
-undetected for roughly 8 minutes (30 seconds until the first detection,
-followed by up to 30 additional 15-second intervals). I tested this
-scenario and observed the expected delay.
-
-- I agree that triggering multiple exits can increase the overhead of
-scx_dump_state(). Perhaps there are ways to mitigate that cost without
-giving up the ability to detect multiple stalled schedulers in one
-watchdog pass:
-
-  - Skip schedulers that are already aborting, and stop scanning once
-the root scheduler is aborting. This also avoids redundant processing
-while an abort is being propagated through the hierarchy.
-
-  - Introduce a limit on the number of stalled schedulers handled in a
-single watchdog pass, if we want to bound the amount of work done in one go.
-
-  - Use dump_all_tasks=false for child-scheduler stall exits, while
-retaining the current full-system dump behavior for root errors and
-other error cases.
-
-  - This one is just an idea but maybe we can make scx_dump_state()
-CPU-aware, so that a child scheduler's dump, only collects CPU state
-from CPUs relevant to that scheduler, rather than scanning every
-possible CPU?
-
-For more common configurations, such as a root with none or only one or
-two child schedulers, skipping already-aborting schedulers and stopping
-the scan when the root aborts should also keep the additional work limited.
-
-What do you think?
