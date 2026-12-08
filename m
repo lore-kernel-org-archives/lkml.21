@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755487;
-	b=f5NwLCzXcoTCr5gI7Y7VHwNbCyt3D4boH2F6Ep1S8kEYSUNao0Xd7q7GKojGZJ/AQu+S
-	 Kdurd1znr/jsz5vRuBZEviwnQopSSP8t/4nfq63Qu2lyx2/mfrJwqvqQQXCPY4yktPLPW
-	 h2mbIFS4pRfxDrlYGu8Enbu9gGSti1c5VzxSe+VamYdxpb4njcNHLwfU7UmLjY4NLIxiS
-	 Baijknj/mkY58a1/oqshReUZnYyxHVChcDCfdC7YoDasG0YSGW8UDHXajdjJRMr0J8YxC
-	 T5T5NiLk1128023Oa8x+hIMxta6aAPoXXJpt3JQb9tUbVnErN1szUFkLjr2vwOdiV+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755487;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796755497;
+	b=SDn3YNiraLt8rO3gYA0Cg5vou2QbiqFBfIxSlXI/7Ak62q5rBLUI7cFzXbwEobMU/+b6
+	 +aQv5Ma3AFDAjDewMlyfTIQEqkTBvxL7ZIMyG9TSXp2PSyqxVHv3lMRTEC1ez7GZjmkEL
+	 eokCQ7ryMVqM7yW1H2FOWtH8LFA39gHTL+IwUB5aeVMNKJ3TmPLi6cSP59dgJWBIrgoYV
+	 GnngSrqhcX0uNMCBU6doxoLeKrgO9YArKJylcdHqIALI2OeVsBxd9jXgAZJgc+XGFaJby
+	 7NHaDUgHaSt2zvT29K+1O4kbwW5VKQOdp9+pXvUflp0aRVqxsBaIGTGikKeeluZHqjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dcuWBEl8R23qKsnW2xMDZtwXcYg+SCAH8bXIFeBnsvQ=;
-	b=RDkqf2ypRnbzXNuptFZr9a8AgiLvBW0F67KzggPhXPsXzoBhH/sGLNfyPsQIQvWgH13q
-	 5JxjbKNBfn6jJdJkz3KeUM6gtqIUDPJGRBMMFLMPnBvwjRMKrDcGaMB4D9saJUSGjVj+j
-	 CwtX/pOnO33OgYs7rLRAKiVL6LoxTftllZsMdCIkvHetoda9/DaGgCPZZmhJIOH+IRHpT
-	 3KFGdR52oPXTLekZd3w0IDQWh45+NjQhUxu+x0T0/AAAbs9XlWx0kbbRQoXJMQOfJ5KP2
-	 uP2hHmUdD/bhI4ArWcSJ2UA6OpqJaWS689JN0/cCe3i32WIokYx4WU1yt8Hnfapma3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rC0AGEIF;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dsXMxLVeMNsE10sW91tUluvSd/QBlRdaZHmUTTMVMxA=;
+	b=laKhCim+POanrqPjZ/htmMyHuFGyJlicbxx1BBCA5hP5ep4FmbIUj0Eu02j5Vj9er4Fc
+	 uW44yc4U8whJI2f0T7/Rf+kocrc4mLX7t/ryvDZPEvf7FRocZvb05sjy3jx4kudVv2/9I
+	 NW3PDH1jO5YCZLzScn2YbCJBrGOKCqo1zsfJXl12gxKm+hDfbLOCDXgBAulsHxo+Q0NNp
+	 OxR4ZD+r58p/es5UaXJb5nnDnDM19+IXgDRYPC0zCMTElKYGaQqm4LpJKpjmeDpoLU/8v
+	 uLFuq1Pw47JmGwdKHbMPhc7NYKWonOu7IwUNFaoOIyIMMqfs5iet7g0Z9RyIQ+KJdbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oHHm3a+t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382A0606A697
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:44:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382A0606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE082606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:44:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE082606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rC0AGEIF
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso148706f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:44:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oHHm3a+t
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55df91cf1e0so24731cf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:44:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796755496; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Gpj3s8FAjdtmHkQPdr6anHkbNQ0VA6ptmmC/C2mKi92Fq/kqc4BBtpVs1lBvA7tgHx
+         XdH/ZjrQvwIj8ZBVSqnwsnMyH2a2Vdcd+wSTQvYbVDQqI7hMqWCnzDO4NzULytAAW741
+         cLXk1fRpGH+EXlqjv8fH6dbE3JePhr0ulk+DyDCIX6sA5go69dJOzmHeH41IoGAFJNZo
+         NzfzVlMeb03QUtJ0jPJ3BpfsEVlwPFY/ZT9qkdmrd2CGNAMYe4P+WTWRuXkluSx9VuMO
+         r1ysoJuoCmtNYQOv5kOv1d+L4KmcaeNMi6vt0rrq1ja6X6IrD8Lm8ug3rFgDrrtOcZqU
+         3xHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dsXMxLVeMNsE10sW91tUluvSd/QBlRdaZHmUTTMVMxA=;
+        fh=7ILz9Y+E/ahcwHlHaWHDIaPbIMiG9NBMw+RmPZLgWrc=;
+        b=lbYYhdc9WF8pxGWE7QN6rVksjXjtEkTTJHq0uSdIAcT66xjL5zOU1KwOe7JyQ+Etlo
+         cdtAHH3RvDZWLXZGoTdfQ4eGw0pgqWTUTnGRxESLXLxb1bZvtC+IJRH6aakKxFeIQPuP
+         BLsqqOooOg7WNdneNV0M8Z2OqIDFD8DnduV2AVOCjtOJL+XPaSCSOtYbgOx9bCibQjVN
+         nMOucLVGUdWkkXWJoerTYoPsx9NipwXYTYZ+l50sXAAoM2LPitOrf7l0slPj5X+hTwsN
+         7L7sZqUJRnFG2O3zrp1IC07ajfOc8SXCHNo8dDdcs1xt0Sruy7xgZSmZdlGjkdcLpmCh
+         PU0Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796755485; x=1797360285; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dcuWBEl8R23qKsnW2xMDZtwXcYg+SCAH8bXIFeBnsvQ=;
-        b=rC0AGEIFSBkQGSQ971Z/diiUsjwrx4nVdvmWVX03wXOIlI4hNPCSd11dvvjBKEgvm/
-         VUI8vCPY+Nv0TVnKX9HKujWHbzUyLWKxNc1HS806wMI6XbYwjrylCGEs1lZWom4MreTE
-         pVsye6vSSIa7cDQPWdR0jgiN/vZX+a+EL9gIjyzbUBQeUKPWNlTjWd+KBwuBmmcvxUhi
-         y8iMPboZMoIBv1E3EGBntZ/HKU8pVC8gWa2KhLMVre6G/vz/J+FC9TAdU1jnljuQV9DB
-         ryXrW5z12EnkPE/glOQgR1XDSQasAxkOr8YpoM9JPdRhUOoaHdmClTtOALnoZoO19Wr7
-         i4Kg==
+        d=google.com; s=20260707; t=1796755496; x=1797360296; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dsXMxLVeMNsE10sW91tUluvSd/QBlRdaZHmUTTMVMxA=;
+        b=oHHm3a+tlKSLFsLUVEQOKEzz/ER9Cpu2rPkGLZIWph/GFlodMBYSy/a/0xdBsH+5Ld
+         tlFSWSEG/BF9GIvxBJgAiQR3oYMaqoDr9gBpxIqKYaNvN0XUVChFQ2Ja9ozwWgcSqIGY
+         p6jpw0HaYFub/I1b641ZvRHuUyndbnuV2HWh8kQAsJtjyB6ukSCCFwUg9dqxTPHzlqeT
+         IiycwflUZFgCdbtgvLROx5X1ZtXtglxIhX/s1EhJiKi77O91Fg4832/nJdhZLw7XbYY6
+         JBDavnu7WYelHQQCySvs/kgp95ZUthJlJqrnSfo38Vl86+b9HaC+JT7r7KZ6OGfywzS1
+         8l5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755485; x=1797360285;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dcuWBEl8R23qKsnW2xMDZtwXcYg+SCAH8bXIFeBnsvQ=;
-        b=NVC2v2cvZC5oYY0OVPdPd93c/Y+XnzoxHdI0Anci8GrRE/vwz+e2dUMNrgnz/7g8hx
-         r5IruU/iLGef3lTZ3ujQRXWFSS3aP9klNesgGvhzkZE9x7RrC/WOcK8vyjRiiYUa1KA0
-         CxbA4naW3ehYOO3Z8sTVjh/gONqjyFWDjsIvjyvZ7n7rNhfj2IzqPEvRoJY2/Xn964kq
-         GfDlHHDACC0MjAdDVg8E+wbKxTXQjo5xlThkPb4BIsOF4rP2Z78wbDldQc88sP6nDLOf
-         UVbDhc/sSYI/MRIh1ATZxErt6l07Sd3A8fLYHB2Q7UfWfPQE7mNzXG0iDvC++beSpxvq
-         CQUA==
-X-Forwarded-Encrypted: i=1; AL+hErESpe5EPQbriAMr8jFbKbvPxeiRO6nW5qcgjDY939o7iA8YA0S+7tKBvMo5bSoKGm3xSbYHW7oZWl3kVjg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENSYgcoOfORAbeEEjMkdTNtsQ2gekHqMdWLHf3C/coQsNLxux8
-	2FlM5FVtYNoHAs/+tvoha7ID2RfVQ78QmXSCobcp90Bb2rc4HB+4+E3H
-X-Gm-Gg: AZFdTZeXElMRmhZFXglesSgZW+HikLSfVcwlNp5RwLeyGNj0dZUJSuDNbjNc0XELSUH
-	Y4tx2M1U9VJLuwoxZKk5hyoEGhU+YXYm1kXwHXfXVr8cxAy7Tp9jgu4RN0zUZm9Ybgqs/uUMJrE
-	h/L/keVfFc4OaF00v/Du5jRV0lqpWVL1LxZkqPOR1h2HV+lC3788vfl5b4LbAonmPeEUcfdK/vM
-	6V5Dlhzg3bgxxMvo17ok5LguhjlKX2a4v6zt0qZ+rOhrxWbj3SHPeiceAPxcVwl6ek2JZYokxM3
-	jAp/F+mna59i7j0mF++nBS1CV1X70S98687ZVjxVL0vFkzYLo9i+llhhk56PJ2DT56ZGXAoMiOV
-	YcrJOylH5DP+IfhoUP9CLxj7aAwJ2aPQ5IvnD8drmKRiGbQoVOffjjcUvTNKi5gwdJRdjf9L6g5
-	CDWBAdJwhziCw6uMz1qXqLvGSH/WjCyT1olEyIi9nozCnOnfJRKTflRnUrSjv4AJBXa2/LcbXIz
-	IgIrinPBwMBcpKY1Twf4ysNC0ifUutp7ngEY04JcFMxCrzOquVR26dgt7MyiVz5QboJ61ijnaQ1
-	eLI14+dnUfEDZMBdeiS2LutAVNcuqYY5NIiTU/iHKB3Wn/aUNTLKj28LC1c8YWPSMy0Z6ayid/F
-	3lCt8pGkX5BC3JhUCSzkIMTL8mI06nyALcxrtQSsUXq0=
-X-Received: by 2002:a05:6000:200f:b0:4ae:e824:1fa8 with SMTP id ffacd0b85a97d-4e048b6e64emr425455f8f.9.1796755485558;
-        Tue, 08 Dec 2026 10:44:45 -0800 (PST)
-Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1608sm735348f8f.40.2026.12.08.10.44.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:44:45 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-Subject: [PATCH 2/2] drm/msm: keep the self refresh entry delay at around half a second
-Date: Tue,  8 Dec 2026 18:44:38 +0000
-Message-ID: <20261208184438.3580083-3-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208184438.3580083-1-ramonjesusmiranda@gmail.com>
-References: <20261208184438.3580083-1-ramonjesusmiranda@gmail.com>
+        d=1e100.net; s=20260707; t=1796755496; x=1797360296;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dsXMxLVeMNsE10sW91tUluvSd/QBlRdaZHmUTTMVMxA=;
+        b=frUYulo4P345GElX9TEMbhAlEV20Jl5VRrIrq+1l8g/biv/vZ99A8/XoyA2C52G7vL
+         aqYcyXAR5lUDR7N5dd5gw5aqUcwRs9uxPtoeLLxMXlVeeSDfI9tHPSJFa+ae0KjKaDhy
+         7DBNBKACJ1yJ0+Kle8Xf3zQne17ACdN8ntksxv6KN0+cWKi5A60Z3x3Miw3O2rTACQ1r
+         /jQ41fPGVwFwQkd0DophgWfAoIrzFFXgjZGeQMTMFTQMoHcmAZBV410X48bzSagbXedY
+         RjmhR3ZXD3hJd3RN9IGbMYrEqp0eiR+ali2aIk9vM3qJ8o0BIJLkJeJajMW4DhGtzFFL
+         ssXA==
+X-Forwarded-Encrypted: i=1; AL+hErF02LFni8C6V7ta9snimXhzaKGcUjb8mrBoP3lfQ/AVSytbk5stMD2R7WXXajflhlYx+xtuamH43Ies6WY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KvmAKjhbarSjvD/4ntxc3Bv9/Lo6pimylFjsrjb6wxbhkmScY
+	zPw8Sr1DFlRFVF2rIliObFolIchW+uar6iJQkR07rl5gYMHuhX/Q1i3CQVvQSy8MUrHhuEq8iLs
+	fEY/CCZ64z/fyiEBcle2o1r60Y9xEi1L1eER6tkey
+X-Gm-Gg: AZFdTZcNFWwaLLkK3IcWnFZFJqg+FGKb8MRuW3Pn8DbL8fbkC0AoXyL91Mys8rec9HC
+	eLHT58ZK7oUw4+Ivq694hkE7rJiQcPnliNeo4CQVfmSES99ei+nPeyNlvKIHJkDBCkqWIarv9HX
+	zYhMZyfKER230ijMK+BxfEsOBt24vSRiFUK5iz4Z/iZqSXKAjuEGO1Am5CMudtL9tY+2grmcRQu
+	N/TQhZLzjq9O2Oiwuz8osiw5AunDLzMs1MlQkeCJOqH4mAc03TwLq17la+U7Vvc0O1v2IbTfCSM
+	FuhZ5CibxK6QNBn81SAJfXKinQ/nUyU42cE1zJKYejZYg1ODaN5kGDdCd4H+92MwIIrSNs0i7pt
+	SWvjdyZFhIEtwn7Y6k8ij8aBbFbQvEMSdkT0x+dE5NqJDlBTDpuu/o5MD2e5NmnhEJAewpsWS5s
+	at7jQiTn7Hq5UZ2uEyR2tgmh0WM7X6hVdKKQ==
+X-Received: by 2002:a05:622a:5e14:b0:55e:6ee6:d0da with SMTP id
+ d75a77b69052e-55e7d3d8550mr383391cf.20.1796755495043; Tue, 08 Dec 2026
+ 10:44:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,104 +105,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207161601.1483420-1-lalitmaganti@gmail.com> <20261207161601.1483420-2-lalitmaganti@gmail.com>
+In-Reply-To: <20261207161601.1483420-2-lalitmaganti@gmail.com>
+From: Ian Rogers <irogers@google.com>
+Date: Tue, 8 Dec 2026 10:44:43 -0800
+X-Gm-Features: Aa3M54rhWAwb3hw9VvR7BBQ50TcAQa5QY-OJD9qQbLFkeu7u0qX4Lq8Mzt3TX5Q
+Message-ID: <CAP-5=fU2BAc1ArpQMyknudBb4b0UeJRL9sOy6Tf0H3rAMB5JSw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/4] perf python: Add is_kernel attribute to callchain_node
+To: Lalit Maganti <lalitmaganti@gmail.com>
+Cc: acme@kernel.org, namhyung@kernel.org, adrian.hunter@intel.com, 
+	james.clark@linaro.org, jolsa@kernel.org, mark.rutland@arm.com, 
+	alexander.shishkin@linux.intel.com, peterz@infradead.org, mingo@redhat.com, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+On Mon, Dec 7, 2026 at 8:16=E2=80=AFAM Lalit Maganti <lalitmaganti@gmail.co=
+m> wrote:
+>
+> Scripts that convert callchains to other formats often need to know
+> whether a frame is in the kernel. A callchain_node only has the DSO
+> name, so gecko.py guesses from names like "kallsyms", "/vmlinux" and
+> ".ko", which misses kernel DSOs named anything else.
+>
+> Add an "is_kernel" attribute that is true when the frame's DSO is a
+> host or guest kernel DSO.
+>
+> Signed-off-by: Lalit Maganti <lalitmaganti@gmail.com>
 
-The self refresh helper enters self refresh after twice the average
-duration of the entry and exit commits. On the eDP PSR path of the Surface
-Pro 11 those take about 40 ms and 2 ms, so the panel goes into PSR some
-90 ms after the last frame (measured: 89, 92 and 94 ms on an idle desktop).
-A video player that misses a frame or two makes the panel bounce in and
-out of PSR: 16 entries in 8 s were seen with a browser presenting 25 fps
-video with gaps of up to 100 ms.
+Reviewed-by: Ian Rogers <irogers@google.com>
 
-Feed one more sample per self refresh transition to the helper averages
-(psr_entry_bias_ms, 300 by default, 0 to disable) so that the entry delay
-settles at around half a second.
+Thanks!
+Ian
 
-Tested on the Surface Pro 11: the entry delay measured with ftrace between
-the last commit and drm_self_refresh_helper_entry_work() was 578-622 ms
-with the default (89-94 ms, and 182, 172, 153, 128 ms right after boot,
-without the change). A 10 fps video (100 ms between frames) and a browser
-presenting 25 fps video no longer make the panel enter self refresh.
-
-Not done: no measurement of the power cost of the longer delay on an idle
-desktop, and only eDP PSR on X1E80100 was tested.
-
-The problem was found, and this change written, with the help of an AI
-coding assistant (Claude); the submitter reviewed and tested it.
-
-Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
----
- drivers/gpu/drm/msm/msm_atomic.c | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
-
-diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
-index c26b0c7acdfa..1593c96d0169 100644
---- a/drivers/gpu/drm/msm/msm_atomic.c
-+++ b/drivers/gpu/drm/msm/msm_atomic.c
-@@ -5,6 +5,7 @@
-  */
- 
- #include <drm/drm_atomic_uapi.h>
-+#include <drm/drm_self_refresh_helper.h>
- #include <drm/drm_vblank.h>
- 
- #include "msm_atomic_trace.h"
-@@ -211,6 +212,43 @@ int msm_atomic_check(struct drm_device *dev, struct drm_atomic_commit *state)
- 	return drm_atomic_helper_check(dev, state);
- }
- 
-+static unsigned int psr_entry_bias_ms = 300;
-+module_param(psr_entry_bias_ms, uint, 0644);
-+MODULE_PARM_DESC(psr_entry_bias_ms,
-+		 "Weight (ms) added to the self refresh entry delay average on each PSR transition (0: off)");
-+
-+/*
-+ * The self refresh helper enters self refresh after twice the average
-+ * duration of the entry and exit commits. On the eDP PSR path those take
-+ * about 40 ms and 2 ms, so the panel goes into PSR some 90 ms after the last
-+ * frame and any hiccup in a video stream makes it bounce in and out.
-+ * Feed one more sample per transition to the averages so that the delay
-+ * settles at around half a second.
-+ */
-+static void msm_atomic_bias_self_refresh(struct drm_atomic_commit *state)
-+{
-+	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
-+	unsigned int bias = READ_ONCE(psr_entry_bias_ms);
-+	unsigned int entering = 0;
-+	struct drm_crtc *crtc;
-+	bool changed = false;
-+	int i;
-+
-+	if (!bias)
-+		return;
-+
-+	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
-+		if (old_crtc_state->self_refresh_active == new_crtc_state->self_refresh_active)
-+			continue;
-+		changed = true;
-+		if (new_crtc_state->self_refresh_active)
-+			entering |= BIT(i);
-+	}
-+
-+	if (changed)
-+		drm_self_refresh_helper_update_avg_times(state, bias, entering);
-+}
-+
- void msm_atomic_commit_tail(struct drm_atomic_commit *state)
- {
- 	struct drm_device *dev = state->dev;
-@@ -222,6 +260,8 @@ void msm_atomic_commit_tail(struct drm_atomic_commit *state)
- 
- 	trace_msm_atomic_commit_tail_start(async, crtc_mask);
- 
-+	msm_atomic_bias_self_refresh(state);
-+
- 	kms->funcs->enable_commit(kms);
- 
- 	/*
--- 
-2.43.0
-
+> ---
+>  tools/perf/python/perf.pyi | 1 +
+>  tools/perf/util/python.c   | 9 +++++++++
+>  2 files changed, 10 insertions(+)
+>
+> diff --git a/tools/perf/python/perf.pyi b/tools/perf/python/perf.pyi
+> index 525d34ed08dc..a206501c85d2 100644
+> --- a/tools/perf/python/perf.pyi
+> +++ b/tools/perf/python/perf.pyi
+> @@ -354,6 +354,7 @@ class callchain_node:
+>      symbol: str
+>      dso: str
+>      sym_offset: Optional[int]
+> +    is_kernel: bool
+>
+>  class callchain:
+>      """Sequence of callchain frames."""
+> diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+> index abb34776bb83..2a9eb3fccb40 100644
+> --- a/tools/perf/util/python.c
+> +++ b/tools/perf/util/python.c
+> @@ -988,11 +988,20 @@ static PyObject *pyrf_callchain_node__get_sym_offse=
+t(struct pyrf_callchain_node
+>         return PyLong_FromUnsignedLongLong(addr - pnode->ds.sym->start);
+>  }
+>
+> +static PyObject *pyrf_callchain_node__get_is_kernel(struct pyrf_callchai=
+n_node *pnode,
+> +                                                   void *closure __maybe=
+_unused)
+> +{
+> +       struct dso *dso =3D pnode->ds.dso ?: (pnode->map ? map__dso(pnode=
+->map) : NULL);
+> +
+> +       return PyBool_FromLong(dso && dso__kernel(dso) !=3D DSO_SPACE__US=
+ER);
+> +}
+> +
+>  static PyGetSetDef pyrf_callchain_node__getset[] =3D {
+>         { .name =3D "ip",         .get =3D (getter)pyrf_callchain_node__g=
+et_ip, },
+>         { .name =3D "symbol",     .get =3D (getter)pyrf_callchain_node__g=
+et_symbol, },
+>         { .name =3D "dso",        .get =3D (getter)pyrf_callchain_node__g=
+et_dso, },
+>         { .name =3D "sym_offset", .get =3D (getter)pyrf_callchain_node__g=
+et_sym_offset, },
+> +       { .name =3D "is_kernel",  .get =3D (getter)pyrf_callchain_node__g=
+et_is_kernel, },
+>         { .name =3D NULL, },
+>  };
+>
+> --
+> 2.56.1
+>
