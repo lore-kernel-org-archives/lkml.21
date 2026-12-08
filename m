@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796746488;
-	b=2moIRh+fkW3+xmB7b2htl7sOXKSu7TFnxaWbhbBfFq5GzHOC/RJKwzcH6aAfuzVG8Fxh
-	 gCO4Tamfw2yyRmbl8jdEqPLnqLl4R72sKGTn6zT729lbfIq5hRQ5g0hO8cgJVZB5MHdt1
-	 KNFzZQUFTi0S1lIki7i2iVJ5yAMzRA+lzXYbNFx2WxEpG75Jn0h5ZDHv7p3qSh1iOxol5
-	 cOTC7iS4bz6AJkXs3Dj7CfIJTkwq5bOQAblBKgIrUhO8v/Hl9RA6PPCQrcqSbua/Mljck
-	 AJdZ9FlwYs7ajDtSBYT0BZSbU90GNKHNb5Zo1V8Xc2r5A+Qi+b+y3HMIZBY8NuLV+vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746488;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796746513;
+	b=Z66Af+7aAaSn9G3QdBnod6Rvf1+FdTpEYwMwsgfnotlT+4qQMr6A1jgdqbKhXcWGZi+F
+	 3Tb4AdMhnJfa+4U5Rb+Wc1TuO5+yx67ZnZ5TnnamhKUEeLadjkK5qYAuILNmXpwKVo503
+	 jj4rn1GzuXvmbt4JuT5i76zYiVniqXD+UfDipLlBPHeh+y4cDYRM+U9O54AHatGYDfnv/
+	 CYp71eD0ZhxaytJhWTRl1GRv0hvaeGqhT9hKYybAosZfpkE+MX6DcIWlL0xZKGDjrR0Ux
+	 yrE3K0ap9soA7vZRzGzWPux1l/ltugdQJmp8AfXZhGhsxk7Qs9N6nE+FXpXxnjSjp5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZD447y3TV1TH3acG9wMHlDU3BsuDy6j5ShUyPhmy4No=;
-	b=b7pzrQcUb2YhziWMnvs8WjSMkXi37zECqdUSEpnbTNlyPqWe9tXtu2kNLJS8cspK9X37
-	 EBJUQvN4an5nGu/gbeCj62BB1DQBQob4hiX4L2Avjw49i5XkqQ+Qq1VnxCWuF3rOAnjZN
-	 UwBMeYyjew/fO6nxo5gUbHzw7NXwk3HSOmbKSrTFDR/dGxCDtxCyN3Q6WcXVPwa27xAc1
-	 Mi6IRW6nf9j38jlAXogsTGGBsmZPWZRTRiSiNJH6giEYpZWz/5jI82wGDwF4c6cGjnpXZ
-	 N2T62omfjNOcNZGH+y9exfSikVbgVhFkghdCTL0UrFoqEtGLg92iLZFl60m3LJJlbJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KW5iKFvP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AxE8jApA3UO+H00wEJV1EmXpwkTW/d8XJP5tYtgsLK0=;
+	b=vID0hTUyKA96AhCJEcYPGDDNCP3DEyyBVJmLkny88teMPpURtwyx4FhoTQ85FZ0LYxRo
+	 FCNofcrwTFxyjKA9ALTIV9ybMzWdXGMdjT7C1qwPfyp2xMpwbf8iSkKsW9m2/RXvgHXmC
+	 iP12bl60mEtmmFga6ecjrzPWgbr1IPczGb/5VblxK8SnIHF8GV3mSjCv1H1iFV4MgJVHI
+	 j9+OLrbqMsVlfN7V8cqShtx3talb5m1McWo+TYvEI/mJ5HXmkMYzF7b/EehcNvvqKeIYM
+	 W+csGrvJlsNkUPpbnPA0wfEvoaWYPSryblt4rwswIWHe9P7cvHL2p3S+lZThUoS49Vw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hammerspace.com;
+	spf=pass smtp.mailfrom=hammerspace.com;
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=fHFh5NPk;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D203606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D203606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1051D606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:15:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1051D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KW5iKFvP
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4e2ec4b42so280707b3.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:14:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796746487; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hpJr7qwskB/8XKGMvdKuDQRvL1D/fBt9zTrwGRXMlaa2a2SVIuw5/NyroaWhHqzxQt
-         ie2zn50Ioefpm2sZaB7p51S0nUnfkmYiYk40Ynf5oZNK1dozsbD1cEKyHrWzVz8Oxg7M
-         AHgmttSk6i3/kN9RbgSlIFcrFcKWjVevfrZZAfvdXuevnqkZ85WrpjFL/cvB6Y9rVWnb
-         3Reym9yWsGKK34t0EYb0NF1A6mHUI5o14ECMg3loZwJ3d4SlM2tNoaTQtG2n17U6FCkO
-         jmRpLByYEOOTsdHrPCQMWGyX6uhuiQZUBJ+fvKNTk6F62W2oEsmymi5qwxHXbD1PNjUr
-         zsqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZD447y3TV1TH3acG9wMHlDU3BsuDy6j5ShUyPhmy4No=;
-        fh=A8mX2ex32D3h8kD9e8n5g+wOgcWPMywsKvXg83/K9Ns=;
-        b=dhx+3f/js0AtJFKSxJwPx+QMdXkey3XhVQgYYNUF2ItZghoKmE1PLEw9UQZ372AX1A
-         XQwxnt6rBCl9WWft5KePc+1OYfawU+uoOY+uS01SvrqKGDdoMaaSJv7VxQgi28G1Tpht
-         YCIAEk0ERTskAcWWYOUYgrAaj44X2VBTLIwAPjx46zakzltOuLZFNb9D39h0FUbWr2tn
-         CpWGyT9r9Rv128dwXmRq9C8qM2uOubaOmY3y1t1P8W/TjXhEnvMNH0qDWk/sRTOHFDRV
-         S2ZXp/9l2aQm+PAQ34rB8UTEDkRMhwCIsCZgppMF0gW+PFPAbE3Znde3lRNytup/leNF
-         WMfg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=fHFh5NPk
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-862a19300b7so5027a34.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:15:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796746487; x=1797351287; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZD447y3TV1TH3acG9wMHlDU3BsuDy6j5ShUyPhmy4No=;
-        b=KW5iKFvPdKzN4OjQj4JU3Ia1Mcv3L5AD20vTO/Uh35qOWsKAhaJMo/z0kqEJ1+cuTv
-         B3odqLntlopj3UScHuWcM5w1+TbwYEnR4RaKS+lv0udGzHEnE0euYDXvt6Sz+FTsWl7I
-         c8N213tqRBvmfWCTisiDLQK1RRuaPX2E5TzkONImvredthnNInapzAAHvYCt3sFtJ1GI
-         AKPeavgnCJ3m5j3WEOxJxdi5DDYiUkkSX4blg2d8wJVfeyMavh0jadawnJCA+SIpUBpS
-         Vy41m6z1QDANYkmj1etY0kUNZxIJJ4ZJ6cIMy+KDbHNE0IONqa4J3i1A7a7+nztVSOqU
-         /HUw==
+        d=hammerspace.com; s=google; t=1796746512; x=1797351312; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AxE8jApA3UO+H00wEJV1EmXpwkTW/d8XJP5tYtgsLK0=;
+        b=fHFh5NPkhHVNOqc80vZebY/l9Gt0jHldescw1MqZlE8PMujQOakRKeotyT4+JDMvk8
+         kVs2TTgM4klRh4wY+NYpJkxGy9EpM/fgUHZgRqjil3mjZBgRPNPf2MYpmMV5f3/dZt6z
+         Zc8YnC2XmRIbzzauJGf4ZuDU870SZBq/H95I9b1ajQrqUoklSNPTYtt4wSy/y2ZwvBRz
+         FC2/RIrpCw+4KT404GoAeizsa+iqlu5bpzaQm8A//Tj86clY3bzKxaML0TxUgmTsW+62
+         r9hTW3wLZOXI4hiQppxxmVFdO2mPcc0MtQVnsq/SHuJo5qeAQitKT/4pN95AovUIrB/q
+         gd0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746487; x=1797351287;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZD447y3TV1TH3acG9wMHlDU3BsuDy6j5ShUyPhmy4No=;
-        b=M2xcIeWnOHZz4LVpkamxuLTsxqiaEJix3SS6lVJX7nKUUVQ8FgGV/xL6M9kfhc+1dK
-         r2//QUEfGaXqssf/5w9NE11ZnZWWp8JenBRF9dqfyWP4lfCbTP8/9LC+VK//wqCU2onL
-         /MRi/dSJBGbpq1KFY/S7sh7FAOeW+L/fOiFNfIYs0izJSR4cNc7psv2qQVYl7IRvAf+U
-         gHU6tHIHMRWjZ39FX+GFS448Ia38WvI2S6pHHYiyBrLIiSULrcpnKibIBvyixcI+Yx3k
-         6b6CIdHC65btMWequoxZyN5uM9jGII4wOjgz76Ytelf+Kv+eMYEkVl2LUgNXgQzt/L8M
-         ndvg==
-X-Forwarded-Encrypted: i=1; AL+hErHzEjCY2WSyOdAH5o47vXbSSjUwS5mBKkzX+H3BFAikfpLRpxvPS1B0ZNToLOFHY8td3eC9vZWGLdR1oHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+/BfKvBki/BEHPJuBkMxzsBBrcXSmrnl56B8YvBmTyrOlvsHm
-	Vk3S7UYbCHY9poyj2zOBUy30FxYuz0VmqOlVjkicXWUragNNEpiV31WotPdOOLICggN9tGFXdAl
-	wE5j+GhN09yZFYgEyxBM5P6ZK5643P+Q=
-X-Gm-Gg: AZFdTZcUn0ipurNT7lpnrME6fkw/UfBIKoVP4m51/4OJ9fKUkErLCOD2ncKxPMbO+ta
-	g42BCkID8DYUj/kUcOT65KSilFJArWdrYtIN0umSQz72S/rcH9i6nshphOPp0Dj7HH057zUdqJg
-	uoKuCNFE1jhLoW+AeYL9YhRXI184AX6jkxTBrZo+Z+kpXVO4Glj1jyRBDLGQsZoSkHp62V3fQl6
-	6RPgPP8oCAxKvFZeNazTGPHKh7ALGh40z6rmD1SQO5t03VLAOJxUq/XoigHooe7D5nIMBK9kB8z
-	YNcPIUa8yOy55b8ntzyMjU9/y1EJiKXu17gfPq0+WO0UvY/G1ft2Sxrjx6PRIYnzb2GEupOcSCE
-	P3P4ICunQRuo1tLr4n2ipvhiILTJ6+Xu4JuygyfxfH/S1iyN6eT9+p5nu2OjDLX+ZFDfGmgAIAb
-	c24FmMZu0w9nBw1LE4QkGHExEoXR63MT2acOVgfB7XVB6dp5aLiDhZEVrPAQ==
-X-Received: by 2002:a05:690c:3688:b0:8b4:dc54:1d37 with SMTP id
- 00721157ae682-8b66064063amr67618787b3.19.1796746487300; Tue, 08 Dec 2026
- 08:14:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796746512; x=1797351312;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AxE8jApA3UO+H00wEJV1EmXpwkTW/d8XJP5tYtgsLK0=;
+        b=CEIjET7iZk3oe4MZd07eDzSWlTci5iulK/2qcih/jxJCemGGmK2Vzru1UtNa0XIPTn
+         MiY+2dtpkP+4Vnzw91OVA3T5OTmqJFepiuHsxXBieCKv8IMBeXcZhCUgdM83TcWPxPTK
+         SN6grsoy57e4x4zsHL2cCIQIbqjixXLOIIHuktdVjSW7e7OW9VTZaqgiVs2T9O7J9BEp
+         rIB+CDbAVyDIs3SarMh8yIdPb9eIe4+3P4aHNZB3OdLxtsOP7saP9H4clcmuG/xm34xE
+         AulB2SEdTb5Rq7q3M64DbxEj0CVxCQ/G4BhQhmsmSC/HP49HA+hY7U96h9EWAnbvEuME
+         7JKw==
+X-Forwarded-Encrypted: i=1; AL+hErGmBn+oCkfN6SrwrP9zS9ZANEMvrRTS78AaCUxt6kXrnNH4K3m+cIuAMdFnq81TDD8NI8hiH+5+uMt6Lo0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JkVld24cEwfZ4f5dAv+keHYeDNgUHagFSWaoqym+7cAsUaYEW
+	lb4rxsmH6I4tWvPVNT4xBNENHDUXlFMrq4vXP2Bog6U6OphQOEBk4dEoqCGlbUrY6j4=
+X-Gm-Gg: AZFdTZeQBhzdFSmFap+1/H1/hOL9mZ5XVcktp/4ldOpOAtEyGoE2UtZ70Ho2TW647z+
+	TTZjoYKxVCJNPo0V38V8belpmOnKEP6WcK/nNUr3oPrFN+eSS1IVEWTeuMcqEnA7u2zKGyoeG1W
+	JkTsyZjTXidoGANMzhfOkaT/sPcLkD81qhY0PbBNJDxPbBy6VTOAe/OfMN2bY731i1eooChK9Tn
+	sPuCb7PJ3I2pyWF8WLpit7P2yi4DcOPX7bSg7cnR2jVxjJ9p7GxW+n0FyfTDkUdb310EsuaiJ7N
+	CicCqKu/7xk243cuMBMqabAGC6bd+pVKpCD8mnzm7cW8kasfefC6W7C2FBFDvU63+BTRsNBRSR3
+	IoqaYDe3KeIUNycyTKMPJyyxSbFb2X2thPjPr1/yTKzogzJj9tlmarDgMnGH8hPmq3d2/Y3gacn
+	TEm1u3IP4760YtCT8cYCAoWoTvm/62qBQblNQ7tjVteea0BpN3f4S1or856F65rz57+L5EOgFl+
+	30YOsBWbt+rOjP61cjJZoChTf5eU63WQ4teNwX5nhLQwNaRNLwI8IEZNthn0z+vDIIeoJTROIHT
+	a6QfJpJFIvCEfOOcmhEpHJ3I8QZux1lT7BDbXpNpPKCKMmqFvKXQtR+Pa3Le8tb3vYVcrxRS
+X-Received: by 2002:a05:6820:c602:10b0:6e4:1587:d2b9 with SMTP id 006d021491bc7-71c299e746emr49517eaf.35.1796746511889;
+        Tue, 08 Dec 2026 08:15:11 -0800 (PST)
+Received: from bcodding.csb.hammerspace.com ([66.97.168.37])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8312e24sm14329943a34.17.2026.12.08.08.15.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:15:11 -0800 (PST)
+From: Benjamin Coddington <ben.coddington@hammerspace.com>
+To: Qing Ming <a0yami@mailbox.org>
+Cc: trondmy@kernel.org,
+	anna@kernel.org,
+	olga.kornievskaia@gmail.com,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] nfs4: only remove switch members in nfs4_test_session_trunk
+Date: Tue,  8 Dec 2026 11:15:09 -0500
+Message-ID: <20261208161509.621435-1-ben.coddington@hammerspace.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208132521.1098556-1-a0yami@mailbox.org>
+References: <20261208132521.1098556-1-a0yami@mailbox.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,68 +100,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208151606.62341-1-enderaoelyther@gmail.com>
-In-Reply-To: <20261208151606.62341-1-enderaoelyther@gmail.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Tue, 8 Dec 2026 11:14:36 -0500
-X-Gm-Features: Aa3M54oeDo0PmkUjZIBLTqPg2U7fBhr0xVEgeK0zCUexbg92pdcxQv332tspt_I
-Message-ID: <CABBYNZL4qvtvKar58cCW-R4FbR+uf-6pc2pQ61XqxHTMoACV8g@mail.gmail.com>
-Subject: Re: [PATCH 0/2] Bluetooth: Fix BR/EDR link key PIN length handling
-To: Zhao Li <enderaoelyther@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>, Johan Hedberg <johan.hedberg@gmail.com>, 
-	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Zhao,
+On 8 Dec 2026, at 8:25, Qing Ming wrote:
 
-On Tue, Dec 8, 2026 at 10:17=E2=80=AFAM Zhao Li <enderaoelyther@gmail.com> =
-wrote:
->
-> Legacy BR/EDR pairing (HCI_LK_COMBINATION) requires a 16-byte PIN to
-> qualify for BT_SECURITY_HIGH. Two bugs currently break link_key->pin_len
-> tracking.
->
-> First, commit c82b6357a546 ("Bluetooth: hci_event: Fix not using key
-> encryption size when its known") in v6.15 made hci_conn_key_enc_size()
-> return &key->pin_len, overwriting the stored PIN length with the link's
-> negotiated encryption key size and reading the PIN length back as a
-> cached key size.
->
-> Second, commit cb6f3f7ace0e ("Bluetooth: Fix setting
-> conn->pending_sec_level value from link key") in v3.19 left the pin_len
-> argument to hci_add_link_key() hardcoded to 0 in
-> hci_link_key_notify_evt(), losing the PIN length on new pairings and
-> zeroing it on HCI_LK_CHANGED_COMBINATION updates.
->
-> The series is bisectable. Patch 1 gives struct link_key a dedicated
-> enc_size field; applied alone, it fixes the BT_SECURITY_HIGH bypass and
-> false key-size downgrade checks while returning 16-byte PIN reconnects
-> to their behavior before the key-size aliasing change. Patch 2 restores
-> storing and preserving pin_len for legacy combination keys. On trees
-> carrying the key-size change above, apply patch 1 first so restored PIN
-> lengths are not treated as encryption key sizes.
->
-> Zhao Li (2):
->   Bluetooth: Store link key encryption size separately
->   Bluetooth: Fix PIN length stored for BR/EDR link keys
->
->  include/net/bluetooth/hci_core.h |  1 +
->  net/bluetooth/hci_conn.c         |  2 +-
->  net/bluetooth/hci_core.c         | 11 ++++++++---
->  net/bluetooth/hci_event.c        |  3 +--
->  4 files changed, 11 insertions(+), 6 deletions(-)
->
->
-> base-commit: 37d36a7c7d904fe7f4151c575ddebe2111a7cad1
-> --
-> 2.56.1
->
+> A malicious or compromised NFSv4.1 pNFS flexfile server can serve
+> layouts that name 2 data server devices with overlapping but
+> non-identical address sets.
 
-Sashiko flagged a problem with these changes:
+I don't think this one needs a malicious server.  Two ff devices with
+overlapping multipath address sets will do it, as long as the trunking
+test then fails for anything other than DELAY (a connect timeout, a
+server-owner mismatch).  I'd drop the threat model from the changelog
+and just call it a race between concurrent DS connects to the same
+nfs_client.
 
-https://sashiko.dev/#/patchset/20261208151606.62341-1-enderaoelyther%40gmai=
-l.com
+Leading with "a malicious server" tends to end the review before it
+starts.  The client trusts the server it mounted -- a malicious server
+can already hand you whatever data it likes, hang every process that
+touches the mount, or wedge state recovery, so "it can also crash the
+client" doesn't move anyone.  A race that a normal multihomed setup
+can hit on a flaky network is a much easier sell, and it's the more
+accurate description anyway.
 
---=20
-Luiz Augusto von Dentz
+> +	else if (status != -NFS4ERR_DELAY &&
+> +			rpc_clnt_xprt_switch_has_addr(clnt,
+> +				(struct sockaddr *)&xprt->addr) &&
+> +			!list_empty(&xprt->xprt_switch))
+
+rpc_clnt_xprt_switch_has_addr() is the wrong test here.  The only time
+the tested xprt is already in the switch is when we're probing an
+offlined member, and there has_addr() is always true.  I think testing
+xprt's membership in place of has_addr() fixes it without the extra
+condition.
+
+Ben
