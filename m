@@ -1,50 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723991;
-	b=Ya0f9AO4F69uG5I+zmfiGicCb5zayPMrCk4MKpr0C/bOAfsjUxmzosr2E/EmsFRhDJTf
-	 udhhtbrG7KNYzgrENtfNx22JOBgb2Jg6Ec/rOl/5qJ5ZW0qeMf7k2DwMIGWIq4LwlQDH6
-	 4owwS31EngHp1qjCiqSHlx8zVirNget//MiG8taRs8VmXbHag/uUd6ppCpJjtQhXZEtly
-	 krD1HBI8e/Hl87GWU5qTY5DusmaIHG5i1Ve2CfOy27/Kl1JXpxRmZ9Qn5MYjdRufwedvg
-	 SV2sbJlHNaMYpQ0aMYVeosjN6CkqPxkZ2CpOBqBFFTt6W82FEABK4AvVLqhFG1dceyg==
+	t=1796724035;
+	b=jo24NF6S1KvZff9kRS++nVdh5vq6McNVZZaiW5CRh7MorxSJAvJ3eXoTUwKsqoVtfAAa
+	 2kyzRipU4DiuA5/xkT1S5/T0Oog7ieszEMUrteJuchlHZq8DHDskOZpa+y2scmziYaSUv
+	 LefYvITQntHEvOd7y6VmXcq2imEFGDMSaETF6D6Ix3v7ldk1VrzQYdxer2NuH2gj5+/On
+	 +bbovkjoOCNdpcsol/rp3hsvb6HLbDzVTZpsQKTzm2+jTUxsOThtDijgw9N2kAK6oXYKM
+	 i92yLJlls/LnuyCDIq24uTw4aHS5lBTYqsFR9bRSfZ4vFC7/RMY6679EcRnOs8f99gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723991;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+dgtEAJUSOtqZOng3RhDAoFukrL8WGyfQuYhxNey8QQ=;
-	b=K77EZkc71acof4rAY5F3QFUvFQO10Au/aQNy4L4LhG6Xz8z/bkDTf9bU69JS7Gjn6gx6
-	 HqEYrCtqkBlSR6QBGi99EDz6WZSfsi5vN2V9JtMAxacclOa4wp/bby5pR2dgtEXTc5YdH
-	 0bU1sCC5VE071xdv6irf+9G3MKKWjluRY2SJrVVhGp4RynAiosethZ2fTWP6ek//D/nkx
-	 Yr/3t7EVgdotyrNW2EeqtwxhGElAhngT0oFU5En5cKe+hFK8blvk8YNRGlTEMxK1/EhBK
-	 tRAu0iCb2oiyFc7kAsp0eMtGY06GbsYdOuCoGLhdu6eCuU7XfsBGW73+zpmwMOOmVCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724035;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=;
+	b=1mSckn6e+ct6Lpi51PraJS+QssfRqXawCN87qzoE2c4efyml0WNdWT2JmAkdM8pSJl29
+	 sYmMWal5nhtwq8vvB8XU0CIVwCsRx8B27cbFgnBFFjm3XSRnn0jo1JlYey+hRcNI06z3D
+	 tR9d1QPfEakEF6IyTfvixE0CGGUxrQcGs6+qtJ7cW5sS/KUOzOX4i2vuctYUwo3AzMq2G
+	 XH454lIGwosZROodb4VJxV/mxrfwoTf5tp/kbJrDKC+0jKMZzAHz67ebz1O+nB41RAFcS
+	 /wiUCDGa2SlefuAUw66rxL3R4Pd9/80vRuXHOOlUGopvtx+7GbvpfQPTcKP37aNfu6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Twd+a8r5;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ZrYwBTQj;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3340F606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:59:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3340F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2096C606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:00:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2096C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Twd+a8r5
-Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id D8AD4175;
-	Tue,  8 Dec 2026 10:56:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796723818;
-	bh=pEAqeWV2TRBhAeyNbKsgRRTbBrR6GlqHZhAMlkbMemQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Twd+a8r5hZcRiFniQ7u7W/Xvkx7oD4nbiY/eaKm0DIty7G8z/syUbeUhK/tRTl+sG
-	 MruGLtr28caK9OSLB3zagEce7iUeTvEn7U/71crSLmzQw037tdA/XEa0i7oZTQVJvq
-	 //+Mngine0l4PC+z6PWR9MZLNoNs0RJvyrt4gvEw=
-Message-ID: <ec24a875-a8d1-4286-a78b-5bdd552ca3ff@ideasonboard.com>
-Date: Tue, 8 Dec 2026 11:59:37 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ZrYwBTQj
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so2860275e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:00:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1796724033; x=1797328833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=;
+        b=ZrYwBTQjiJDQ0Hp4ppOm6eXnXtlimE/y4xYkSFufMGhxb9Kk7mocBfDn9gPHJaOcbs
+         wGM1ckD1WZxnicqbT2lAUOHNmJcmc7LXGpiemvCGcsTAZnVUsC+EuA4eQN7IkAAgUhXC
+         dsTshOBB/lzeLaRraH5pTCAXgUuhSTTlyFsF4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796724033; x=1797328833;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=;
+        b=EC504Ti2UgGsbcaoKOv7thQGL+BNuQMHGxOCfjFWzzb5TOLYhgG03OhdRv+sCEBjl2
+         rBF8POiwSpBWsOcOr82o6JYzwovlxs58Es5Wp7PnyYsMfDzb+KTbbq06LxxBPARgDDfn
+         1uVgoUhqvZ61jRkL73UxXL3LXto7gdHIBLOez0ENsdqW8HJCbbjw8kGnB/685IMiPPvP
+         MDtCc80wgEzp7X57/MmDyLZ8ABT4LX2oBJj3kLs/CN1daJ4zw1vk7vXmODAgGIwa4ACL
+         lk26f0rka6jK7oKs5TPPpxoOuKiuI76K/tdZO/LIVXtUpmG80KD+qZ4wWxLVZkr/ut0b
+         6JAA==
+X-Forwarded-Encrypted: i=1; AL+hErHB0lpPjyuUrPNH3JGKm7cW/jGCpCkwfwUlQDOcJ5q/U60pEBjaMjnDtYSWgIN1u6+AHcMN/j82S8IkzSg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DYJpgn+e0i0t4Rd/izjDVnBVhNZNbItW1aF0Zzx3laE00e33y
+	t0X7TKGFQretn2ek6cyYFrBGnlV4yaRUX6vHdoAMJKKmeWMfwAscC8kyvanvxLwdbx0=
+X-Gm-Gg: AZFdTZdz3c2NUKvniSSaaBE1rSSh9IdWmrGvy940SYi48Ofqqj3hbcWqfuqRwe9NEtU
+	SEHBf9H29IvHGlHZoRWYRgiq/rA9R9bwcpj9SEqgIkcDxBNJBoK/5smoi86LML3b+DM0nZhnpQB
+	op170Ci8o+GS82G4/D2DjC0G60f+E+JdJfe41AR8puS0D9ouzsaOzm/qxmdpAHdcmNunJ23X/zV
+	AUD7grycoB9o4kUqSQcD98uIRcnJjTZ/PQuRyIFNxMYPiBON45w5n3ruFVs2DgQJB9NXLgSj2LJ
+	SsioAi6Z80mEKDWsnFlah5qzjA1Hh9UnqQLutfX2J7OoVRsJNtd1raJDAigqRiIGMW0i0a8JCf7
+	Rs1u/uoEn4dPoXD5CF0+8FBUf/f7GCASES314Zgbj+3KZnNsp6BlLd8nvsVlXH+DtwmYywOzEU9
+	5CZt9b4OsOZofLW5wALtNsMYMZ6T9g907plbeSpDtIUola9j1lqbnGiyLfzPj8f3fU6jdd+DWsp
+	WoYBDGXOZomiT441mIssfO8ocUqnsONbf4k6rzXbXchHdIwsYAq/FAPn1+jtKtmwhCqBDgx5m3j
+	9ZhQa1L+jTDu8yoaujqeW3wlwKy/lNsR3yKieGwxBsNyQy0GJYNS8uSR41lS7UhE/Gp5Xm/k18b
+	P5h1zTrHmx0VgNp/L4scYBwLmeyQfQiAwRDPLdTkAx8FBgui9YxzzMwcIyhcCOUp1mrloRBjR7Z
+	nQVdlE+woQbqQkZA4OUbfalYuklNSqxZtX
+X-Received: by 2002:a05:600c:6298:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bbeb8776a6mr257133235e9.11.1796724032228;
+        Tue, 08 Dec 2026 02:00:32 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30215sm65668905e9.6.2026.12.08.02.00.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:00:31 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Marek Vasut <marex@nabladev.com>
+Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	linux-phy@lists.infradead.org,
+	Pankaj Dev <pankaj.dev@st.com>,
+	Rahul Kumar <rahul.kumar05@st.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Christian Bruel <christian.bruel@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Rob Herring <robh@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	devicetree@vger.kernel.org,
+	kernel@dh-electronics.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH v5 2/2] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
+Date: Tue,  8 Dec 2026 10:59:18 +0100
+Message-ID: <20261208095959.2627931-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20260902141312.649406-2-marex@nabladev.com>
+References: <20260902141312.649406-2-marex@nabladev.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,122 +115,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drm/bridge: cdns-dsi: Fix mode and bus flags
-To: "Thakkar, Devarsh" <devarsht@ti.com>
-Cc: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-References: <20260907-cdns-dsi-fixes-v2-0-96d9b116e9bc@ideasonboard.com>
- <20260907-cdns-dsi-fixes-v2-3-96d9b116e9bc@ideasonboard.com>
- <d7f42a31-e533-4a4c-9667-d82f35e14c72@ti.com>
-Content-Language: en-US
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
- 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
-In-Reply-To: <d7f42a31-e533-4a4c-9667-d82f35e14c72@ti.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Tested on the STM32MP257F-EV1: USB host through usb2_phy1, EHCI and
+the onboard hub.
 
-On 07/12/2026 14:39, Thakkar, Devarsh wrote:
-> Hi Tomi,
-> 
-> Thanks for the patch.
-> 
-> On 07/09/26 16:43, Tomi Valkeinen wrote:
->> The driver adjusts the flags in adjusted_mode to force the source to
->> send negative syncs. However, cdns-dsi also requires DE high, which is
->> not handled at all.
->>
->> Add the correct DE high, along with explicit drive flags, via
->> bridge_state->input_bus_cfg.flags.
->>
->> Also make the mode flags more robust: instead of passing the flags
->> forward with corrected h/v syncs, just set the full flags variable, as
->> there's no reason to pass any flags from the connector side to the
->> source.
->>
->> Fixes: e19233955d9e ("drm/bridge: Add Cadence DSI driver")
->> Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
->> ---
->>   drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c | 8 +++++---
->>   1 file changed, 5 insertions(+), 3 deletions(-)
->>
->> diff --git a/drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c b/drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c
->> index b9c87f13177a..ebaa060025a9 100644
->> --- a/drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c
->> +++ b/drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c
->> @@ -967,9 +967,11 @@ static int cdns_dsi_bridge_atomic_check(struct drm_bridge *bridge,
->>   	struct videomode vm;
->>   	long pclk;
->>   
->> -	/* cdns-dsi requires negative syncs */
->> -	adjusted_mode->flags &= ~(DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC);
->> -	adjusted_mode->flags |= DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC;
->> +	/* cdns-dsi requires negative syncs, and DE high */
->> +	adjusted_mode->flags = DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC;
->> +	bridge_state->input_bus_cfg.flags = DRM_BUS_FLAG_DE_HIGH |
->> +					    DRM_BUS_FLAG_PIXDATA_DRIVE_POSEDGE |
->> +					    DRM_BUS_FLAG_SYNC_DRIVE_POSEDGE;
-> 
-> Commit msg says only about DE_HIGH (and that matches the controller
-> documentation too) but above code also sets PIXDATA and SYNC_DRIVE to
-> positive edge, is that too a hard requirement for cadence DSI ? If so,
-> could please you point to documentation as well ?
-It's been a while, but I think I added those to be explicit. The DSS 
-anyway has to use either pos or neg edge, so it's better to state it out 
-there. I did not see a mention about this in the TRM, but e.g. the DSI 
-chapter's pictures always show driving signals on rising clk edge, so I 
-used the same here.
+Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
-  Tomi
+Marek, patchwork (linux-phy) marks this series as "Changes
+Requested" and the only review in the thread is the Sashiko one.
+I can test a v6 on the EV1 if that helps.
 
+Thanks and regards,
+Dario
