@@ -1,100 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796759124;
-	b=H0ZAi4KGGJFjy/sGKIooJXgb1dWRreFj5Va8rvZQc/HUy1ZbA3WcTenCt1hmY4uPQDMk
-	 39w+lNfBNNmkpP0/kOXhD0XU14RZYZ7vDeoyl7PlBGDm4oKZoXls7xzXjHeC4fC013O1P
-	 fU1uLHELQC0BeHvZWzL9fGfGZycglD3HtCDFHjk2WR1o3ZcHpaOadnNyFFBXg1UXFBUyK
-	 W7q54f6GonuKegjqUW7odL1nq40wIBbVRSlSqEXm6lGRavVAVDzc7VFz0uEMnAm/XhOCH
-	 JUpazKm+wGsVXSHUAQNA9tx81O0FRZ8ftDf0hZ9l+RQOb7jxTEzznn3mZX7MHg2RvIg==
+	t=1796759219;
+	b=AkjtasLb56t+lLUE5PR2DVlckh7It9FrNKpULjGrSgJLZzwfLO0NJKRsEHD9dJxrimZ9
+	 R7MmnNxHKJvE304Kxx/GY2/YOyQuUVLUD6mtIwgROBgOR35fOQysOSLqhB8F4hTg5WzJl
+	 ZgAXgke3fGEYDh6J5hbXPuxF/lWDpvPcopRKPLEuyCKQMGwcdXUbyaa7lbrg/8ea2R20u
+	 PVRypsHMAQG4HtWYrV1gf5zxHz8z55IR5mzqhlZCE9lYL7pbcuLxTRXKbMpwUEf8sJHRm
+	 5DZEy1mJRlzc8m87Mg8xuNfC67aIlKpdwkHxwMp2AsB3KOFp4Bw4fVj1BuwSsiUZOnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-	b=vzPJG/h2IkSRh7NE52W8f7QUEgrbLDWt2/3A7Pa5o4BMj+qPHqe3DmkeTjq0mAPmCEDQ
-	 pKuR0NPjzH6QMKuAaCT6DD4EE9JqDUMWu+knqjR1RxNaWHhJoKDg6mMa+cel36Du4V4PH
-	 AuPRuQM0pSqLenaN9R8A1fadTToIayYPUqIXE8vVE2sdwajZ2JDWk13Sm6XbsfF85z1EC
-	 P0gnmiVlK7VpfCFsxq7FhO+oCrkogK21gr3k/TYLXQ9s+TRLMYltInYYRXrJbufx4BrT3
-	 ycvlmW7Tx3jrxFr9fXVamZAVRcwhVZQnTHMifT/LCQFK4srec4DBZ0vt7Ax5zxRWc9Q==
+	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
+	b=3jyBcIdTHE+otuI74Vu9ld3K+R5EO9FuC4RbS8cjxjecTi1AnyKfROXJiDaIi1JhqjNg
+	 MSvis5dbiJr/WRxX6G+PFLYLibg7/qde5Fx4rOmHE8QZWthXaCJZ1283oRUbzwUyYGkIV
+	 XdEtGH5m9Mso3DLPUzvT5IHo1bAfxBxPlUxopkKrASp/zpiS8ypxOg5CH5q3a96JT+NdV
+	 GnXXGvxYyf5gPJS1XmmtYKL3a/WEEz/p49vkfRSI9PF2yYQh9wChwklPS2qOLPBB3eAki
+	 fskzI838zthc35DBYp6nNMWhNDjLcb3mKTrD/WApMHhtc6R6JjD6MH8BeXHv1eRCO4A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=easxmOxP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRWsb4Oy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AB2606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92AB2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145F8606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:46:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 145F8606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=easxmOxP
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71bf012f440so120842eaf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:45:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796759123; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRWsb4Oy
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b2d14968c9so2669077b3.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:46:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796759218; cv=none;
         d=google.com; s=arc-20260327;
-        b=sjsK7xbYNO/nP7q5mKLoxX72My4nSK2iGweJvrtw4P9/8V5RlBIWILCHvVJDJMepxe
-         Ww4hJU/85GKRiYxAA7aNQ5tewZ1im3Za3jZbv6RMA/qYCMstw2IVC4PO2DkmpfZqDZkY
-         NTDxUjGM2MWsfaOOGaZTDqThqGkppNApwE5YZyyhoI/NRq0gxoA/G1lVYIj3vmaMF7Gw
-         QiflHclsy6A1oKXOh4vPv8nAHCllZIpsv8BAfJcBbrB4y5qMa64kerKJcC7JkKM2BbEs
-         VYZrZDt1M1cbxAop47+u91IedfbwzgOKnCcSn0kBKikb5zY3+ibJb2y16SAkbabt7tyZ
-         G5Lw==
+        b=pkZn+z4OFBcvkAOsoa+vY0EF+umFbczvzysrmhFkBlCqR10DlRfmgF912m+ltowo7W
+         JE3Q95VQ8S/NHL30WmWPwlTeEeRx3J+GOleiUW1yRMwJsndCjEy7zhL9VoMLjeI9dIQ4
+         WbN/e/gjYOg2S/TZLPKlGiQ9TzJ1zwAk+Ahq15VED3dwrrPGe7QCIo0G85HmUtWh8MrQ
+         gguxwibLBIiB+HZSr0kCz0OUA7cHfbnshdydCX1xWB08Q/zCE6HTRnOoBwDk4H1kiDwK
+         6mtlWy5SSqdUJYbUSRu7wI3cQc6Ct/Ox0bUyztX+kiWl9cbAWq8ZEa4p+QwslUHiE5Co
+         UX4Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        fh=6bOtlLKPGRwu7s0g8OAqDZvTRsWKtHhMb/7JOGlvl1w=;
-        b=A7I6Se+x7RrezfG7clMvemFyGnLxUhQj5Xbiu71+3GLqy9IdHV8APL8lvRf/lp8OMU
-         Lb99RAGautaaSipMqrRLfmel3J6dZpx1/M9f+FHdYYbzMXoovFF8oIoBmiPPVU6aVv2l
-         dgdS6yWNKdkUFfGGZDMPZQLLzyFAhB1CDbHtFs2Gq2iCex69BbzRlpHwmSXnrp3FJWoS
-         z6bEjgz1nLXEZ0Lb/JJs1D8nleU+jUT27AEgM9jtjwHpZK9mlzHBe6TFhH8DZgYAjQIP
-         r29LZD78OyRauylMhuVAIymfCVqF6KJWykgyE5ehElfnICsdtmlk9bl3Ygd/oPUkLttM
-         oHpw==;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
+        fh=j1Q6HMZTnxFBB21tIOEGJzdr+ojh3N6wSmuYEDTm6C0=;
+        b=j2LZTwOZYgsFoIgnbiQYacmxL6xfj64v+kK006X5fVgh1ThlBb79oCACy933SoJrem
+         1pwHxwdFN+cnR7PA2Y2OC+toiQLBDYVqQ/agMsirJS5dJFgNR5oIotWMCHVsQ/IDcC+N
+         pF3gb6GXFiM0DDhLQgkXCliaGHjAhmOr+jnBoEH3abKas63ehmPZPUwqb7LBmnD5G0QX
+         kg37JY65qem8zjJNdAHvUGP4GfreXNV4ktzP1mxvF1jIR+OOj6m6VGjscqb/hZSFCkLX
+         dfiDmxKaGqFhunb4ANNPPwOIELMf+Di1ju5v/CKy4j6II+luqPCXqXAGRx3LAvZgnurk
+         Z9NQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759123; x=1797363923; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        b=easxmOxPDp5oPyn25QywUAFBCPswzhlvH9lFtfwRVIQKx0h2B4cR1poUJfyQAJkKRI
-         Se9c08titGSc4MnhB9AT2pJqsfrhOXPTMeiqVgPcdHvgiC3ZjgSEEtZqRqOk1BNy81rX
-         VfdnQXwtXXF4wv5chY6D/iTDYy1Gvh0gorq5AjfcgAOsg0EWMQe/KBYAUFOGjRuBhsIJ
-         jzcX/CWRU6JZVnlhd3tE6/KyORNc86JUsYSjjsHDdHAfmKkBiAT1MeVsSPjJQEkV7HV+
-         4qMuOciT18pJdoUw/ZjU8/BZfWFRZQJQEahStTMiEt75u145RZQwYWbJQ6kSrVAMkOVb
-         6T+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759123; x=1797363923;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1796759218; x=1797364018; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        b=FAZFV7I1yQdVs92SM6dAsmvZIVQS5ZC+m5U+jdtsEEjOjOICbVS86Wx9GdAZf4q6Or
-         KB4YKIjhu0gVCuwwgP721HfjcnY3Gydvual30Kv0FgSRaPjhvmG3LVsO4E68bkwXxyVX
-         vejIpcDkWcodJ7K88vIWcVmHvIdk/l9Ukt50hLgsk1PQxe+DEBgjIK+JADgdeGaVkdlE
-         1p+McRrvcIwOcAdJMhyr95PghtbMo0KKBTj23QXMETDVrMR44/Q3AvxW6xTLRep7RelC
-         HwtqrNDbDZ3VjJnJsnsTgsGmH29Wz0jigjmAI6OVYZuyi1emhzsgsvdMN3LMW6CxkC4m
-         lCrA==
-X-Forwarded-Encrypted: i=1; AL+hErHkszxawt05wp4zqX8Ain/Y8LyuCOJvCPzoD3D+2biP8r3aoNWf1+qmpJ8S93/1r6fnBYyKDYeh2KYCLSY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+w6W9ZH1TKhXuwl4RDL8pXAk3yx3XCLNhh9xRn3USPYdk8WtBv
-	ijAg2SQt97xtZ1Fub6DtSnuUyEqy8F5RoFfMyvZWt/9xKTs7vKmB/Y+uPytZk724HlyfAk1zlOi
-	FnikuuNAU5VfRnsQdYVYrRM+qRawRAx2O36UL
-X-Gm-Gg: AZFdTZc+rZtQmO1ruGmB4AmTvsikNc0yP+Q/c5mtG23e8P6sberNHAAQODRu7h2slQE
-	CSv3kkPJ0u1bgmUYdEj4kTXQb/yr6M8ne4QyK9m969BMTFBdVXKNvsjl25e4izy8gX/ulO8yI5O
-	ply3PM0WGIrsi5Tl/8XVXcp1kybrXF4AvjOKAWxsIFUhnsdZ35PxcQikdC0RhzbFm+qWb7zEakl
-	Z04vfAG2OhkQ+EemdcxEc9POq5G6JrI4Iq5aN9F+nvhF+9X5UaIri1mI+3L/yLg9TKFV4fvbZ9R
-	Rtji8oOarqnPlWdLYtYI+AWl8JD3ainv7HYje2K3iRR2nxb2vq5iIT9PMDBOqb6pSsUt2wEb6vb
-	EDlhn0SAk3wg/dRGyumP/f2tPemX2yKpOxfmx3eJSGER+CeDQnO867xnTBVrma/9dZ2agf0BXYs
-	/YMR7h1pQAwPrOF6E=
-X-Received: by 2002:a05:6820:1c89:b0:71b:123b:9ac8 with SMTP id
- 006d021491bc7-71c29c977fcmr452038eaf.84.1796759123469; Tue, 08 Dec 2026
- 11:45:23 -0800 (PST)
+        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
+        b=lRWsb4Oyd/HmSGigQf4KT7q+9XDZtk+hiKCxdU6F/+HmyMPdRu67vmgYi7oEXkClz2
+         TaDFyPoeZHdhkZut5g96dxPk/omycbedYTYKNndY73XU+Wa6OmrlSE4crJ9MdrY/2Bg8
+         +edhmx52nI1INT8AtTqr9hcDFz3ls5ldDQxrwKkH+P2E4odqW7FOmK9HGP8IENLIX2Y4
+         DHWcj4E3ZFibMw7GZ5BG8hq/VHu/f9viCVCUVPZWx2B8WFXvwJ12XjG1KOqS8gjYKdfg
+         3G75fF6aM7/xp++R9Xx3j3CfhllGau5nGefg1JBR/vQKUAYvg3w2XXmdLWz9RfpN/6kv
+         hc3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796759218; x=1797364018;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
+        b=kou3SQ9oQ4qefK4oRUHC7dnDRDdrWGb7IWz+IXzX+eXJozsNePmSSYT2sRRjmJgIyR
+         Nc9blqyYJM6NSHCQs6ssRPXPmPknqJr9XiqYkZFuPHyxcn3o+SVyhpyt/kkEkF1dyG/V
+         TB1ZKya0ljnKDv5UWC6qJaZuOQ+8xmggVwcECWf6u2Ltodr9BwVwWFnGRpyHwvGJNq0Z
+         y55bWyCz3S0lCqk1X4b3v9tfyj7EV9XfGOMr4+dVu0r5/tLoHGfx/QWp32i1quWIlVzU
+         1pnwoYvC4VmsxlfmMv3gRMrN1U1rsx+zg5U7d5kuj9lwsieU/+DEBhZ7sPjtrxIvBvs1
+         tf1g==
+X-Forwarded-Encrypted: i=1; AL+hErGMNzqsWXFLMjyNn14BavVK4qI6jDuNYfjinzeiYo5ZcOkR4yR76DOEY3dPaBj3sG8nW1wc4aFRZlMoNcc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGIgqT24aziOue+P0rJpvr2yR6t9j7oLnTgk24cQND8giBxaTl
+	mvHFGykrvXSOPPpK64jDdVlBqcz/QW3sZSRqV1tg49ehegOqi8WyFx42+jPaXfw73yGuDn1BCTi
+	UsR7xF5k0Ga7k+kTAhXRFVtmX4M/u6zQ=
+X-Gm-Gg: AZFdTZezn9AAumpMGjPcmG2niQsjzJlqPNJVos7fFfkJKRy8sqoJV6Eh4MAVG4NGnup
+	8knZ60OIFRrWcR/Thsj7FYJTnAmwZ6TqtDjKOcdva0ty2T/yVaScqUvspclwsOJtOcen5tsA61z
+	C7FslMfNjS7cnixnHOWLd3LMSO9LmCvD9xKr7PL4j2udXb60CMVMcOe1YKXHESgQn0yy4TANs/D
+	yYwHcAbbVUmx9/sxmZHcirNK/UFDH6mzR280cET9Klc233g2zJ/jZ0l40TsrgJEp74GizALcUoB
+	eKox3nr9vhoKYyc2hNHuHDFdjDF+2CLN5rqt7DnmBFKBXhPqt26j+JiPJ9OMpTGdjpo0sDmOJe3
+	LnSD/prnwl2uEbwPLVoXwjpFnjDBXwBwnr0EHqC9i9HlzUsHsl4KN36p/D0VfjqJ8tr8Te3JuN7
+	i9rma0YiFN6YrWCT1lTPcXol4t/hgODS+d5Xub/4u8c1S0oJIBx57FHdQXOB4WsOHWv6vVCUTcv
+	5962+0yk9TKz5947YemN0ys32pulihIkgRbQHOkhQ==
+X-Received: by 2002:a05:690e:43c3:b0:67d:f3eb:9e80 with SMTP id
+ 956f58d0204a3-6802db2bdc3mr25212d50.61.1796759217631; Tue, 08 Dec 2026
+ 11:46:57 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 11:45:23 -0800
+ Tue, 8 Dec 2026 11:46:57 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,49 +107,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-Date: Tue, 8 Dec 2026 11:45:23 -0800
-X-Gm-Features: Aa3M54obobvlu_SbGWvaM6X10LrAnpC7cP_K-GbPMw4VjBla6s_B3EPOlMvpcyU
-Message-ID: <CAFsHQ-ZDK_kK7WFdNdSHO+FqM9LnfejKNHJ70rmV2JGodkGVhw@mail.gmail.com>
-Subject: Re: [PATCH 5/7] selftests/riscv: keep building and installing after a
- subdirectory fails
-To: Sasha Levin <sashal@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Mark Brown <broonie@kernel.org>, =?UTF-8?Q?Ricardo_B=2E_Marli=C3=A8re?= <rbm@suse.com>, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261208-ankle-evacuate-9c03c9379d2b@spud>
+References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
+ <20261208-mt7620-ethernet-rfc-20261208-v1-1-44b4251d6e6d@gmail.com> <20261208-ankle-evacuate-9c03c9379d2b@spud>
+From: Gleb Pesin <dormancygrace@gmail.com>
+Date: Tue, 8 Dec 2026 11:46:57 -0800
+X-Gm-Features: Aa3M54rXTZ4x39eZdnc3I-n9RgwerwdRf9O3mGSb1mriM7CFplr8M8jvKeL5yXM
+Message-ID: <CAKb52UTgQhgqJ1zNHT4=oib-rX_rxsT2-pBNfRS4WJ-WLxx5Uw@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 1/3] dt-bindings: net: mediatek,net: add the
+ MT7620 frame engine
+To: Conor Dooley <conor@kernel.org>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Russell King <linux@armlinux.org.uk>, 
+	devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Sasha,
+Hi Conor,
 
-Codex tested this patch on v7.4-rc5 (fe6ff8d5d675) with riscv64 GCC
-14.3.0 and GNU Make 4.4.1. With a deliberate #error in hwprobe.c and
-fresh output directories, the patched default build and install kept
-mm in both subdirectory orders. With FORCE_TARGETS=1, both targets
-returned 2 in either order. The clean controls built and installed both
-suites.
+Thanks for the review. I'll use maxItems: 1 for the MT7620 reset-names
+constraint in v2. The common list already requires "fe" in that position.
 
-One detail showed up in the default partial install. With
-RISCV_SUBTARGETS="hwprobe mm", the install directory contained
-run_mmap.sh, mmap_default and mmap_bottomup. kselftest-list.txt also
-listed riscv:hwprobe, riscv:cbo and riscv:which-cpus. Selecting
-`./run_kselftest.sh -t riscv:hwprobe` reported "file hwprobe is
-missing!" and exited 1. The unpatched tree already listed the missing
-binaries when hwprobe came first.
+Gleb
 
-With the patch, KSFT_BUILD_REPORT recorded both of these rows, in order
-(tab-separated in the file):
 
-    install  riscv/hwprobe  2
-    install  riscv/hwprobe  0
-
-The second row comes from emit_tests, which successfully prints the
-names even though the binaries are absent. Could emit_tests limit the
-list to installed tests and keep that step's status distinct from the
-install result?
-
-Thanks,
-Christian
-
-Link: https://lore.kernel.org/r/20261014200115.1363363-6-sashal@kernel.org
+On Tue, 08 Dec 2026 19:00:13 +0000, Conor Dooley <conor@kernel.org> wrote:
+> On Tue, Dec 08, 2026 at 03:46:07PM +0000, Gleb Pesin via B4 Relay wrote:
+> > From: Gleb Pesin <dormancygrace@gmail.com>
+> >
+> > The MT7620A/N frame engine has a single internal MAC in front of the
+> > integrated switch, one FE clock, one FE reset and one interrupt. It has
+> > no ethsys syscon, and its MDIO bus belongs to the switch.
+> >
+> > Add the compatible and describe these resources. The single clock and
+> > the single reset are allowed for MT7620 only. The constraints for the
+> > other compatibles are unchanged, and they still require
+> > mediatek,ethsys.
+> >
+> > Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+> > ---
+> >  .../devicetree/bindings/net/mediatek,net.yaml      | 49 ++++++++++++++++++++--
+> >  1 file changed, 46 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> > index 6bbd83c6aaf7..ef8e98f3e914 100644
+> > --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> > +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> > @@ -19,6 +19,7 @@ properties:
+> >      enum:
+> >        - mediatek,mt2701-eth
+> >        - mediatek,mt7623-eth
+> > +      - mediatek,mt7620-eth
+> >        - mediatek,mt7621-eth
+> >        - mediatek,mt7622-eth
+> >        - mediatek,mt7629-eth
+> > @@ -31,11 +32,11 @@ properties:
+> >      maxItems: 1
+> >
+> >    clocks:
+> > -    minItems: 2
+> > +    minItems: 1
+> >      maxItems: 24
+> >
+> >    clock-names:
+> > -    minItems: 2
+> > +    minItems: 1
+> >      maxItems: 24
+> >
+> >    interrupts:
+> > @@ -58,9 +59,11 @@ properties:
+> >      maxItems: 1
+> >
+> >    resets:
+> > +    minItems: 1
+> >      maxItems: 3
+> >
+> >    reset-names:
+> > +    minItems: 1
+> >      items:
+> >        - const: fe
+> >        - const: gmac
+> > @@ -137,6 +140,47 @@ properties:
+> >
+> >  allOf:
+> >    - $ref: ethernet-controller.yaml#
+> > +  - if:
+> > +      properties:
+> > +        compatible:
+> > +          const: mediatek,mt7620-eth
+> > +    then:
+> > +      properties:
+> > +        clocks:
+> > +          maxItems: 1
+> > +        clock-names:
+> > +          items:
+> > +            - const: fe
+> > +        resets:
+> > +          maxItems: 1
+>
+>
+> > +        reset-names:
+> > +          items:
+> > +            - const: fe
+>
+> Instead just set maxItems: 1 here, since the first entry is "fe".
+> Looks okay otherwise.
+>
+> pw-bot: changes-requested
+>
+> Thanks,
+> Conor.
+>
+> > +        interrupts:
+> > +          maxItems: 1
+> > +        mediatek,ethsys: false
+> > +        mediatek,wed: false
+> > +        mediatek,wed-pcie: false
+> > +        mdio-bus: false
+> > +        sram: false
+> > +        mac@1: false
+> > +        mac@2: false
+> > +      required:
+> > +        - resets
+> > +        - reset-names
+> > +        - mac@0
+> > +    else:
+> > +      properties:
+> > +        clocks:
+> > +          minItems: 2
+> > +        clock-names:
+> > +          minItems: 2
+> > +        resets:
+> > +          minItems: 3
+> > +        reset-names:
+> > +          minItems: 3
+> > +      required:
+> > +        - mediatek,ethsys
+> >    - if:
+> >        properties:
+> >          compatible:
+> > @@ -473,7 +517,6 @@ required:
+> >    - interrupts
+> >    - clocks
+> >    - clock-names
+> > -  - mediatek,ethsys
+> >
+> >  unevaluatedProperties: false
+> >
+> >
+> > --
+> > 2.53.0
+> >
+> >
