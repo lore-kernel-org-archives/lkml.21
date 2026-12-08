@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742034;
-	b=nMrqNJJWtlr8v2yKeF73moII+aVnPXQ6Xu2/fgfaX6w30IYc7Vpk4SowgBI/BZNPkTKt
-	 2lXKszjwifIQeRhyItY1g1txc2tkUZ7m3lZ7NYm3ByuUTodhGVFwcsZkSwsZi5+Zs6a5x
-	 g1bAOQ8MNDtbrVv5GviA+fivftcWduyLxarqLo/Y8P9w4rKCakKUHKGPlamXxoGBmMo2t
-	 qGIUjVvxGkgnkjSF1YNMbXGcmEx8xyGCrlpBzVwqM9wSteagZL2f3rj7qWIoU5Zs35ikq
-	 qGcRcbM1mmk99VLJWqZ5ExyfdcMtOX0LBuATvtIxu0y+Vuov/KGttJta9SMo+Ssoy2g==
+	t=1796742116;
+	b=HEsMm4RPyX2lTObBgf2i9Ueo20rnruRP59/tqQIL0Fu/WulQda7zfaCoOA3mXBiXmX8/
+	 UdeLxjO62KXdmIhes8uBFCyZNWOoW3IMYwvh9BPykCKoVXTM1cJ379qRes27zCOs6VEMy
+	 /ICK0+l4HIbmKyHYdwIKlVc72BDwnrWhyf5PXKPDEgcBVuukp+2+bcSverxBTSuVz7MVT
+	 obKlzI0civZE56zOdl8uTyFKL/5JZmhh69cS+6GbDdwrpMZnSng04+OVHGA5G8YqhwNtG
+	 4gnFvEIZGp02gy7QLF48XN1OvpD6F/E7GrrcP8r1PrxwOXqdyXSslsWCeMbTCH3+1Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742034;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=2oE8zkn+f5/1ck3uQgRplLkwhx5fscvJZA9/XiC5/YU=;
-	b=tz4+GMBfmd6+0Z3drad2FnqS8pqd7HVbJkrEcTWOE4EaYYgcgpqEg+PdxBJavYZY7tQ4
-	 y1rxb+lj2v2yiEykIbAgHTA0TW1pBy/ZYCXixwxIrpEmWSbf8K5QkNZ1MPfBjWl3qk69m
-	 f3QGiWV8nqB+CdH4Xk1Jxs5TJ57uW72Dr4MmjMPuYZU7SlTtRiYaBoiKUDdeHvS/33TxI
-	 +Hv6COXCBStJlPvj4aBhCqZ8szHTKdFuiASvHQWtV1b1oaKMxaPfnkUFhNDc/cRQupSUX
-	 laGvlI//uPapCK4KVMahjK4h5+qQUk0UfGONJZJad2eyAFOSbh52CZ8PXK3qssn8Abg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742116;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GxOGZKM6H0I9Gn3uT09v9oY2EQZQmG96nKqaTM8yrdI=;
+	b=icdTakzsJRNUcHQPrUO1rtx9rY9O5g0qNJaip7MiHnAfvcXwaLn+n0pZ8pM9KzyLEwCN
+	 j3rdxrT1V18V9UdBGUzeHtgrNHnVZ52vZr3QMZeuPo35vcqc8Fy4C/pR4vijikknmxn+t
+	 wO9zU9gEj3Z/5m6wozY0Ch0DDmudHmDEx5i3+3uvZ13KAa4RyqkPdybTKYSFdgPpgjmFp
+	 nhYlHIvw7/rmEuqBpM/9Mkf5a0r76ZHuVDjWOOBQO81sdCS3tEWi9E+uHkyvge2A470B4
+	 cubJrM/V+loze33kkwpoSx4cqtZV7OKVPb/tlSw5GLL0mAc6o6zHiMY6LXOcAfpxV4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=J0rOhdC4;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZP95jGQ;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF875606A6B8;
-	Tue,  8 Dec 2026 15:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF875606A6B8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6721F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6721F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=J0rOhdC4
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8F05lb3700605;
-	Tue, 8 Dec 2026 15:00:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=2oE8zkn+f5/1ck3uQ
-	gRplLkwhx5fscvJZA9/XiC5/YU=; b=J0rOhdC4UaFLCxv3xocfw515uJOOW1ywE
-	FrTI3ICC5D2AK7l12PHTBK+1i/ufVQYR9hgWcaLLXpUu6KTeeUz9XKh8fI3c+jMV
-	/hJLuu9siPh3k+/PG6E207b+qTbwguuVW4X3xSNxssnEgKhhb+vqmsrJ3KJwZnwa
-	TEGVmpReiMLSTuDhNZdKK/mu+y1TOSF/Wc6hux1YDwM8aaKykYBfxCY5OZVq8xX6
-	fsbBBuEjr9wTNhykZhw5y3ssvrsA1MfoEc33IdsaMJvNUDF2XJ9OPQL3m2GSnJid
-	ewc2fD25zzgGBNgoYjm8KdByPmCmEakob8G9l9oIL5iqv0PzMY9RA==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qpmyn-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 15:00:11 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnUNM3156864;
-	Tue, 8 Dec 2026 15:00:10 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5h2m5a-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 15:00:10 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8F090Z50856376
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 15:00:09 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1EA2B58067;
-	Tue,  8 Dec 2026 15:00:09 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9BCC858060;
-	Tue,  8 Dec 2026 15:00:06 +0000 (GMT)
-Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 15:00:06 +0000 (GMT)
-From: Jens Remus <jremus@linux.ibm.com>
-To: Ian Rogers <irogers@google.com>,
-        Arnaldo Carvalho de Melo <acme@kernel.org>,
-        Namhyung Kim <namhyung@kernel.org>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>
-Cc: Jens Remus <jremus@linux.ibm.com>, Jan Polensky <japo@linux.ibm.com>,
-        Sumanth Korikkar <sumanthk@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 3/5] perf python: Export inlined symbol flag in DB export scripts
-Date: Tue,  8 Dec 2026 15:59:57 +0100
-Message-ID: <20261208145953.3851265-10-jremus@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208145953.3851265-7-jremus@linux.ibm.com>
-References: <20261208145953.3851265-7-jremus@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZP95jGQ
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b2382bf051so2625058b3a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:01:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796742115; x=1797346915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GxOGZKM6H0I9Gn3uT09v9oY2EQZQmG96nKqaTM8yrdI=;
+        b=KZP95jGQCHnD2dRJi2lUXlA6dEc1Fsd8bPTXmwemMrfTqdtHyoy7jns+fe9xCrpFiL
+         aOhkb+xWXy1tx849gCFLgCoj+vhn9Idx+oRWaW2vDcGkZjEterY5L6x6gJs303bst+UT
+         jOlpUcNIm1UdlXi7WBd9fdk2c7OEgXuiMZM22Yqpb8Y+ghCqY3CLkTDbJmH4fk0GzPIy
+         UVY8LIecGqGIkk8NZ9TCL85iHnj8PMQoZIB0wQHVTiOtFC3rFEcas5WbszMSx8698RkG
+         v7tqI2y8f17bdP5XX0tF1LnxSwWINXcR3+VnKFFnxMm+Cj7FnF5mQX2+Jh4RiTLfwaRE
+         ZR2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796742115; x=1797346915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GxOGZKM6H0I9Gn3uT09v9oY2EQZQmG96nKqaTM8yrdI=;
+        b=I73695VO0iNkwUm+eXPR69xkpr8fPngU6NM/vu2ntJWWBEwZhzaDifwxPn6ah9IM+i
+         o5FdlQAM/YcGPM9Nd5Nc1CZG4xboZGQJEyTWIP0UqQeEQpxNzB9bHL2dWHBsm5DS5JAz
+         Q0LdWJDtfb1d2L9Q1hcDO1Vds97ATc5VzU24HMoSEKXYwaHFkucglAz+xjGbfXWBvdil
+         Z9k0FtRKm+cwhRFf8r2HC3aV3XAsErazg/ZMB0HUa8dCyFGhDKJh6Vli4+bC/g/kJSXI
+         4Bd+UlAWF0znljh6PyuY6r4yhhQz9ProrXCdzRAfhcjktf2wsKW7DWs1wnSy5+FoEHNg
+         hM9w==
+X-Forwarded-Encrypted: i=1; AL+hErFdREjU+07tEM9QrE2izM8M0fLRS1CGOKRnpQ76GyAXmI7pk3TF/zakH9a5FOpM8TMDHn3J+P2+4HKFSxw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9NR81daGd2J8cS7G1hhPrPd9TsZDqjMYQnfKw/gQeMr7ADXLC+
+	hSuPDhGC89HSOz/tEfKQC8nZ6iq5eEHThc/n5KA6m5jDhLs15qpC14CL
+X-Gm-Gg: AZFdTZctN40yiVzlDaPFE20ekOI37ikQCyVQ5jXNEdPxbHlRng4np/SdTJphU4gpmKO
+	iyOda+RGrRAjyTfHUFpE86ouh4tNA+9zPesqoaUIHcm6mmc2fprYDF7KPvxbXnXJ5A5oQPK5xQS
+	q2OA4vc7YQJtDGkbj8VZTiufad/lpVdamwPRicrEFGwjtw4zvWlypv6h+/9DjmLA5hfvW80nRTG
+	etWZltV2F+hTzx7PkA07gZFtjCgJ3MV+HVKViB+cCND1OHq6rjofw82WH2oSjAgQ4ks8sWxdvKQ
+	e1IgWuXlC7iQiIekm9zI3aMEvkrVTNTnSlMdF+Qqsxw+FvdX1yn5NnR8NdMT+z7wXTL3dMfoZC/
+	5SWrgBvALn+oyYPrmX84B4b+FU8YTD88YzmqF/JqN52reQM067lZdl/53NCcwogf7fm6fXyixUC
+	PGW4nIrt7yZYNCdhY3s9vmmNXVhZUNupASDEyJKYK9/S0qQs9+zf50RuQN95iF4oYeVWaqyVALs
+	4Vn29HlemxGS3MxM3C3HK0CxRugCupfZxeUE/qKXvk21Ga9e5Ar5yNN1oITwT/nJ6JL3Usd6ro+
+	eq3DXmjbimeBrvC4M666nln0GcbwkP0wZqNhDhoBl7DdVRozTok48G7LvwPHI9IvzjO95v6p14S
+	6JGxCpo+/DA/ulYsH7w==
+X-Received: by 2002:a05:6a00:951c:b0:8e2:d40a:b3a5 with SMTP id d2e1a72fcca58-8e2d40ab45dmr4788195b3a.3.1796742114159;
+        Tue, 08 Dec 2026 07:01:54 -0800 (PST)
+Received: from arch.localdomain (ec2-18-167-237-78.ap-east-1.compute.amazonaws.com. [18.167.237.78])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f10994asm8117784b3a.7.2026.12.08.07.01.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:01:53 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH 0/8] mfd: bq257xx: Add support for the Southchip SC8886S
+Date: Tue,  8 Dec 2026 23:01:38 +0800
+Message-ID: <20261208150146.591931-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,262 +105,36 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: p1tm1u_psFtj5CM81NOkeyRWE-y4t_Ds
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX8DQBxbEW0IA3
- +S2tu5xAk692gqUsUTXKl4zORsS2QQFvrgzD0XJMzg54Vdxrs3Xh7F9HYbR432+v+Gi3xeIEuPr
- LHvkSZs1Ni1hK1C+vBohwaoPKDD6bjrMMOhsaNphRq1QZDwlOJbgb5QCtADyIZnVsr2RnHptqtx
- 53as9tax7lkvy2G0kHkthpcEqpBTnE1zUHFUx4LRLLKkTYpI2Htfh4Q3fQ2bTw5TakhzcGfMPqK
- g/G8vARJyj0026w5iacy2NoCCuyK1o86EPjbrVUccHjmqUNXjHQF9Jjc3eMSmewCG55/x1tFcln
- SfitKVzJFloSNAan2ZfRksBbrOShxwn+is+BEsNDkfv1paHkOnHlSUH6XJn0lIjpKUY5jjqytjX
- VjuWxmbZiSxg6Rk09k1jqBmCNQQYujWE5/MKgmjLJUdGXsx6pQxzpaSZ7ZZdgsOnx9I2Wj2CmAs
- 2vBkDZQKeKUVsL9ruAQ==
-X-Proofpoint-ORIG-GUID: lHRH2nHQe8PJBUdg2TOxEry4W5vzDyXw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX4wq+9C6ArHfL
- tvUGBqfqT5CnwuNUO1o2/CqOrsDCLrpEv4U0UAgmUlrW1udYPsGnKBCof4ECZ31jm0n69UvlGdN
- 0oHba78tDSUrkpAlFTLhcC8yRLX+WpU=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b181b7b cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=YKSIUhKOgS9D6Hp8JDAA:9
- a=O8hF6Hzn-FEA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080052
 
-Add an inlined column to the symbols table of the SQLite and PostgreSQL
-exports, populated from perf.callchain_node.inlined.  An inlined frame
-and a regular frame can share their name and DSO, so the flag is part
-of the key that identifies a symbol.
+The SC8886S is register-compatible with the TI BQ25703A battery charger,
+though some registers differ. Its charge voltage DAC is 12 bits at 8 mV
+per LSB instead of 11 bits at 16 mV, and its OTG voltage DAC has a wider
+range with an extra range-select bit.
 
-Signed-off-by: Jens Remus <jremus@linux.ibm.com>
----
+The first two patches add the Southchip vendor prefix and the DT binding.
+Patch 3 adds the register and type definitions shared by the sub-drivers.
+Patches 4 and 5 add the part-specific charger and regulator selectors.
+Patch 6 adds the MFD support, including a manufacturer/device ID check so
+the SC8886S can be told apart from the BQ25703A. The last two patches add
+platform device ID tables so the sub-devices are auto-loaded.
 
-Notes (jremus):
-    Changes in v2:
-    - export-to-{postgresql|sqlite}.py: Add inlined column to symbols_view.
-      (Sashiko AI)
-    - export-to-{postgresql|sqlite}.py: get_call_path_ids(),
-      process_event(): Improve access to callchain.inlined.
+Link: https://www.southchip.com/next/tool-file/0b4d6e2e-4867-4dde-bba7-4eb980a4929f?filename=SC8886S_datasheet_v1.2.0_en.pdf
 
- tools/perf/python/export-to-postgresql.py | 36 +++++++++++++----------
- tools/perf/python/export-to-sqlite.py     | 22 ++++++++------
- 2 files changed, 34 insertions(+), 24 deletions(-)
+Jun Yan (8):
+  dt-bindings: vendor-prefixes: Add Southchip prefix
+  dt-bindings: mfd: bq25703a: Add Southchip SC8886S
+  mfd: bq257xx: Add SC8886S register and type definitions
+  power: supply: bq257xx: Add SC8886S support
+  regulator: bq257xx: Add SC8886S OTG voltage range support
+  mfd: bq257xx: Add support for Southchip SC8886S
+  power: supply: bq257xx: Add platform device ID table
+  regulator: bq257xx: Add platform device ID table
 
-diff --git a/tools/perf/python/export-to-postgresql.py b/tools/perf/python/export-to-postgresql.py
-index 9cac64dee361..e07790a60c13 100755
---- a/tools/perf/python/export-to-postgresql.py
-+++ b/tools/perf/python/export-to-postgresql.py
-@@ -205,7 +205,7 @@ class PostgresExporter:
-             'branch_types': {},
-             'call_paths': {}
-         }
--        self.symbol_rows: Dict[int, tuple[int, int, int, int, str]] = {}
-+        self.symbol_rows: Dict[int, tuple[int, int, int, int, bool, str]] = {}
- 
-         self.next_id = {
-             'machine': 1,
-@@ -372,6 +372,7 @@ class PostgresExporter:
-                     sym_start       bigint,
-                     sym_end         bigint,
-                     binding         integer,
-+                    inlined         boolean,
-                     name            varchar(2048))
-         """)
-         self.do_query("""
-@@ -514,7 +515,7 @@ class PostgresExporter:
-         self.write_thread(0, 0, 0, -1, -1)
-         self.write_comm(0, "unknown", 0, 0, 0)
-         self.write_dso(0, 0, "unknown", "unknown", "")
--        self.write_symbol(0, 0, 0, 0, 0, "unknown")
-+        self.write_symbol(0, 0, 0, 0, 0, False, "unknown")
-         self.write_call_path(0, 0, 0, 0)
-         # Sentinel id = 0 rows in sample_table.bin and call_table.bin satisfy
-         # PostgreSQL FOREIGN KEY constraints (call_id/return_id -> samples.id
-@@ -638,13 +639,15 @@ class PostgresExporter:
-         self.files['dso'].write(value)
- 
-     def write_symbol(self, symbol_id: int, dso_id: int, sym_start: int,
--                      sym_end: int, binding: int, symbol_name: str) -> None:
-+                      sym_end: int, binding: int, inlined: bool,
-+                      symbol_name: str) -> None:
-         """Write symbol to binary file."""
-         name_bytes = toserverstr(symbol_name)
-         n = len(name_bytes)
--        fmt = "!hiqiqiQiQiii" + str(n) + "s"
--        value = struct.pack(fmt, 6, 8, symbol_id, 8, dso_id, 8,
--                            sym_start, 8, sym_end, 4, binding, n, name_bytes)
-+        fmt = "!hiqiqiQiQiiiBi" + str(n) + "s"
-+        value = struct.pack(fmt, 7, 8, symbol_id, 8, dso_id, 8,
-+                            sym_start, 8, sym_end, 4, binding, 1, inlined,
-+                            n, name_bytes)
-         self.files['symbol'].write(value)
- 
-     def write_call_path(self, cp_id: int, parent_id: int, symbol_id: int,
-@@ -771,18 +774,18 @@ class PostgresExporter:
-         return dso_id
- 
-     def get_symbol_id(self, dso_id: int, name: str, start: int,
--                      end: int) -> int:
-+                      end: int, inlined: bool = False) -> int:
-         """Get or create symbol ID."""
--        key = (dso_id, name)
-+        key = (dso_id, name, inlined)
-         if key in self.caches['symbols']:
-             symbol_id, cached_start, cached_end = self.caches['symbols'][key]
-             if cached_start == 0 and cached_end == 0 and (start != 0 or end != 0):
-                 self.caches['symbols'][key] = (symbol_id, start, end)
--                self.symbol_rows[symbol_id] = (dso_id, start, end, 0, name)
-+                self.symbol_rows[symbol_id] = (dso_id, start, end, 0, inlined, name)
-             return symbol_id
-         symbol_id = self.next_id['symbol']
-         self.caches['symbols'][key] = (symbol_id, start, end)
--        self.symbol_rows[symbol_id] = (dso_id, start, end, 0, name)
-+        self.symbol_rows[symbol_id] = (dso_id, start, end, 0, inlined, name)
-         self.next_id['symbol'] += 1
-         return symbol_id
- 
-@@ -886,8 +889,9 @@ class PostgresExporter:
-         for node in call_path:
-             dso_name = node.dso or "Unknown_dso"
-             symbol_name = node.symbol or "Unknown_symbol"
-+            inlined = node.inlined or False
-             dso_id = self.get_dso_id(dso_name, dso_name, "", machine_id)
--            symbol_id = self.get_symbol_id(dso_id, symbol_name, 0, 0)
-+            symbol_id = self.get_symbol_id(dso_id, symbol_name, 0, 0, inlined)
-             parent_id = call_path_id
-             call_path_id = self.get_call_path_id(parent_id, symbol_id, node.ip)
-         return call_path_id, parent_id
-@@ -950,6 +954,7 @@ class PostgresExporter:
-             for node in reversed(sample.callchain):
-                 node_dso = getattr(node, 'dso', None) or getattr(node, 'map', None)
-                 node_symbol = getattr(node, 'symbol', None) or getattr(node, 'sym', None)
-+                node_inlined = getattr(node, 'inlined', False)
- 
-                 dso_name = "Unknown_dso"
-                 if node_dso:
-@@ -963,7 +968,8 @@ class PostgresExporter:
-                                    or "Unknown_symbol")
- 
-                 node_dso_id = self.get_dso_id(dso_name, dso_name, "", machine_id)
--                node_symbol_id = self.get_symbol_id(node_dso_id, symbol_name, 0, 0)
-+                node_symbol_id = self.get_symbol_id(node_dso_id, symbol_name, 0, 0,
-+                                                    node_inlined)
- 
-                 parent_id = self.get_call_path_id(parent_id, node_symbol_id, node.ip)
-             call_path_id = parent_id
-@@ -997,8 +1003,8 @@ class PostgresExporter:
-     def finalize(self) -> None:
-         """Copy files to database and add keys/views."""
-         print("Copying to database...")
--        for symbol_id, (dso_id, sym_start, sym_end, binding, name) in self.symbol_rows.items():
--            self.write_symbol(symbol_id, dso_id, sym_start, sym_end, binding, name)
-+        for symbol_id, (dso_id, sym_start, sym_end, binding, inlined, name) in self.symbol_rows.items():
-+            self.write_symbol(symbol_id, dso_id, sym_start, sym_end, binding, inlined, name)
-         for name, f in self.files.items():
-             self.close_output_file(f)
- 
-@@ -1132,7 +1138,7 @@ class PostgresExporter:
-             "SELECT id, name, (SELECT short_name FROM dsos WHERE id=dso_id) AS dso, "
-             "dso_id, sym_start, sym_end, "
-             "CASE WHEN binding=0 THEN 'local' WHEN binding=1 THEN 'global' ELSE 'weak' END "
--            "AS binding FROM symbols"
-+            "AS binding, inlined FROM symbols"
-         )
-         self.do_query(
-             "CREATE VIEW threads_view AS "
-diff --git a/tools/perf/python/export-to-sqlite.py b/tools/perf/python/export-to-sqlite.py
-index 0a8087e51037..e459d3b8d408 100755
---- a/tools/perf/python/export-to-sqlite.py
-+++ b/tools/perf/python/export-to-sqlite.py
-@@ -168,6 +168,7 @@ class DatabaseExporter:
-                     sym_start BIGINT,
-                     sym_end BIGINT,
-                     binding INTEGER,
-+                    inlined BOOLEAN,
-                     name    VARCHAR(2048))
-         """)
-         self.con.execute("""
-@@ -299,7 +300,7 @@ class DatabaseExporter:
-             "SELECT id, name, (SELECT short_name FROM dsos WHERE id=dso_id) AS dso, "
-             "dso_id, sym_start, sym_end, "
-             "CASE WHEN binding=0 THEN 'local' WHEN binding=1 THEN 'global' ELSE 'weak' END "
--            "AS binding FROM symbols"
-+            "AS binding, inlined FROM symbols"
-         )
-         self.con.execute(
-             "CREATE VIEW IF NOT EXISTS threads_view AS "
-@@ -460,7 +461,7 @@ class DatabaseExporter:
-         self.con.execute("INSERT OR IGNORE INTO comms VALUES (0, 'unknown', 0, 0, 0)")
-         self.con.execute("INSERT OR IGNORE INTO dsos VALUES (0, 0, 'unknown', 'unknown', '')")
-         self.con.execute("INSERT OR IGNORE INTO call_paths VALUES (0, 0, 0, 0)")
--        self.con.execute("INSERT OR IGNORE INTO symbols VALUES (0, 0, 0, 0, 0, 'unknown')")
-+        self.con.execute("INSERT OR IGNORE INTO symbols VALUES (0, 0, 0, 0, 0, 0, 'unknown')")
-         for b_type, b_name in BRANCH_TYPES:
-             self.con.execute("INSERT OR IGNORE INTO branch_types VALUES (?, ?)", (b_type, b_name))
-             self.caches['branch_types'][b_type] = b_name
-@@ -470,7 +471,7 @@ class DatabaseExporter:
-         self.caches['threads'][(0, 0, 0)] = 0
-         self.caches['comms'][('unknown', 0)] = 0
-         self.caches['dsos'][(0, 'unknown', 'unknown', '')] = 0
--        self.caches['symbols'][(0, 'unknown')] = (0, 0, 0)
-+        self.caches['symbols'][(0, 'unknown', False)] = (0, 0, 0)
-         # Initialize comm_threads mapping
-         self.comm_threads_cache: set[tuple[int, int]] = set()
-         self.next_comm_thread_id = 1
-@@ -570,9 +571,9 @@ class DatabaseExporter:
-         return dso_id
- 
-     def get_symbol_id(self, dso_id: int, name: str, start: int,
--                      end: int) -> int:
-+                      end: int, inlined: bool = False) -> int:
-         """Get or create symbol ID."""
--        key = (dso_id, name)
-+        key = (dso_id, name, inlined)
-         if key in self.caches['symbols']:
-             symbol_id, cached_start, cached_end = self.caches['symbols'][key]
-             if cached_start == 0 and cached_end == 0 and (start != 0 or end != 0):
-@@ -581,8 +582,8 @@ class DatabaseExporter:
-                 self.caches['symbols'][key] = (symbol_id, start, end)
-             return symbol_id
-         symbol_id = self.next_id['symbol']
--        self._exec("INSERT INTO symbols VALUES (?, ?, ?, ?, ?, ?)",
--                   (symbol_id, dso_id, start, end, 0, name))
-+        self._exec("INSERT INTO symbols VALUES (?, ?, ?, ?, ?, ?, ?)",
-+                   (symbol_id, dso_id, start, end, 0, inlined, name))
-         self.caches['symbols'][key] = (symbol_id, start, end)
-         self.next_id['symbol'] += 1
-         return symbol_id
-@@ -641,9 +642,11 @@ class DatabaseExporter:
-             for node in reversed(sample.callchain):
-                 dso_name = node.dso or "Unknown_dso"
-                 symbol_name = node.symbol or "Unknown_symbol"
-+                inlined = node.inlined or False
- 
-                 node_dso_id = self.get_dso_id(dso_name, dso_name, "", machine_id)
--                node_symbol_id = self.get_symbol_id(node_dso_id, symbol_name, 0, 0)
-+                node_symbol_id = self.get_symbol_id(node_dso_id, symbol_name, 0, 0,
-+                                                    inlined)
- 
-                 parent_id = self.get_call_path_id(parent_id, node_symbol_id, node.ip)
-             call_path_id = parent_id
-@@ -759,8 +762,9 @@ class DatabaseExporter:
-         for node in call_path:
-             dso_name = node.dso or "Unknown_dso"
-             symbol_name = node.symbol or "Unknown_symbol"
-+            inlined = node.inlined or False
-             dso_id = self.get_dso_id(dso_name, dso_name, "", machine_id)
--            symbol_id = self.get_symbol_id(dso_id, symbol_name, 0, 0)
-+            symbol_id = self.get_symbol_id(dso_id, symbol_name, 0, 0, inlined)
-             parent_id = call_path_id
-             call_path_id = self.get_call_path_id(parent_id, symbol_id, node.ip)
-         return call_path_id, parent_id
--- 
-2.53.0
+ .../devicetree/bindings/mfd/ti,bq25703a.yaml  |  31 ++++-
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ drivers/mfd/bq257xx.c                         |  42 +++++++
+ drivers/power/supply/bq257xx_charger.c        |  74 +++++++++++-
+ drivers/regulator/bq257xx-regulator.c         | 114 +++++++++++++++++-
+ include/linux/mfd/bq257xx.h                   |  23 ++++
+ 6 files changed, 282 insertions(+), 4 deletions(-)
 
