@@ -1,65 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743513;
-	b=zYb/BTzakXauovV13f6JwpkzzUXPH4pWbqiai6Y6xbKu0rSYjAoWF2fZdHDjhVwovMgx
-	 kgfVHNhE1n16HwbclNSgvmvMRnia3V0A+G7lfD1+VMPZjWEuT1sKczI4heQICkUUUQSK9
-	 cd94jNYMBi+OwPnHIpvdwcE7wE7T8v/5MmqFCctfaNVE1I99EXHRK0R8I61j6bOTQrcqK
-	 Uo1rdfoWMZYsLFDt94JsuFo9zxZiEU2lQWsCwYpKVLyuE66OJEpzQgIM8sEk1blwDPhI2
-	 HOvr8YwyRA9T0nbjH+wbTpW97MXLlmyL1MXoVR2HSSrm0iHxCcRFDJlQN/8EZZNBj/w==
+	t=1796743519;
+	b=rOv3JCM00lzepqCboH8gakh7jTU/9VOxqvvn9eLTMb8UTYImnRB/g7F26ToEr7eek3sU
+	 28gHuPX8WpSDz9M6qvHFbzT91UrSasADhgbsdAc6J/IdLrxdcIw5sW8O6aCLHgGh85+hY
+	 E/4BLqN9hg7DtMV/9nTjvPx1H3lqQO2oFnUsNupVXuVdfnuyUSMl+1NYSWeIrdnofzBVx
+	 ZMgS3gmmC/97DhbCtfBCX2MJEEIhsv0ruM1gXVJalse5ikOLRHtb9myKEut0GStbEs/NX
+	 A4pBb/gAy+hqQoGnNbU7CEqZlAQssiOeESSczfbasbI/cdf5cx4ho4PaNpDRCTZbf8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743513;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=LfS+GmajxgOfUZsVtnBJkqkLVfur7k40RyVT7PZwNAc=;
-	b=KWexamLq+/qoCkm7lhli9b4g30G+/Hq7WH3Gk3yT0/1+YJXIHD2yqIUcKIvPUk+Omxu2
-	 2i9cLzZabUdBMtWjkgZDoDz3bQdTNTILlZbUhdAIdBpxkmOUTpuFoSsWNdlElXy8bwaUW
-	 pG1HJV4TJ3fdELiZ9qeHu5iHrHiPqedU/opNAsNv9dj580AqSNw1mf/qyCdLMKm1YMkUc
-	 QVcD8FNRlU3Vf3pyyYxVfWaDGAl4FwzsqKy7A5rpksVDjV94RAi0vlLUg6eL8oc226Cjy
-	 BfkiAvvOf1aVKtwTdBTHyJY7uJ3vls1I58W5rnmP6tUoXBPq3PckhYtOoFvrgLutTwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743519;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qurPK4UPbOlBcn94gKK699Lqr/JSl0piigSqK99AyVo=;
+	b=wVQ6eCGDpKCb+KPwsRMJ237CeLaBiVKifU6hdA84xnx4zBl5LqwkC5ICVoQER39b9bTA
+	 F5C7YlOdWbNV+dfsKf5sFyd58DBvqKVpv47K5P4KUEFfJkf66gWDiWVwxY7i+O16OyHlf
+	 xJvyZ1psQbE4pO5gPcwk64PjgRbAsOG+cKYMxSieuslkhcN4f9imq9vJ27jBFua8KVVnd
+	 U49isemmLjBHQH6MERTVpMLvQEjaNCuWAElRRuht12YsM7hVM9l98f8SVmXM0nM0B7VUS
+	 Pz4/yiCjlOZCD4dlbfimU8/Spo/Qbi0TYOzTQpftm/lh0RhRTXcsakwu8W/H4pPf9FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=EcbIIfcw;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq49V+wX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E13606A31D;
-	Tue,  8 Dec 2026 15:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E13606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D592F606A33A;
+	Tue,  8 Dec 2026 15:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=EcbIIfcw
-Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id C046AA8B97;
-	Tue,  8 Dec 2026 15:25:03 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id C5D6D20010;
-	Tue,  8 Dec 2026 15:24:58 +0000 (UTC)
-Date: Tue, 8 Dec 2026 10:24:57 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Chris Mason" <mason@kernel.org>
-Cc: mhiramat@kernel.org, petr.pavlu@suse.com,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] tracing: Reject event references on coming
- modules
-Message-ID: <20261208102457.04ff615f@gandalf.local.home>
-In-Reply-To: <1796742253.1.5864.0@kernel.org>
-References: <20261207201254.15208-1-mason@kernel.org>
-	<20261207201254.15208-4-mason@kernel.org>
-	<20261208085608.51ea3c7f@gandalf.local.home>
-	<1796742253.1.5864.0@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq49V+wX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4413C1F0092B;
+	Tue,  8 Dec 2026 15:25:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743519;
+	bh=qurPK4UPbOlBcn94gKK699Lqr/JSl0piigSqK99AyVo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gq49V+wXHUOUGu/ASowpDVD1qz9smyShShkeoTyZxsS+TZqKXrPunKRolhkQo8HvW
+	 95CGpxYIVkdhPaIewDXcjlhL4P0aK9rk0sJmE7s+CqVBLZTuHl1GH9unTbixVXXbpv
+	 argp6k4mmBM6WFy4XIiCWLju3wnDPdKT85Eh+lx7I/3ncHkCJCWwNMZD/32CvWk2Ie
+	 3ndd4h7x14LTbI+DVt3ZDgrbgaghTVcAY4VvQwXFBcuH+mBPkB9j/dnr2Lp7SOQqaQ
+	 nJWaVsiEpQLdNkAT2mjZh17sOlALUL2rTks2GbaSelbGLVnQ5Q5d93TTR1vNcV3Tut
+	 qkKpRlIfxqj2g==
+Message-ID: <396d1016-0367-402d-bfc3-c8e6a6dbbf88@kernel.org>
+Date: Tue, 8 Dec 2026 16:25:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,62 +51,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: h7rmm8wm1sktpbyg3xwc3gc3giusi8g4
-X-Rspamd-Server: rspamout08
-X-Rspamd-Queue-Id: C5D6D20010
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19hncbr8LsdHI1W/YpN65SNgKKml2L+Bcc=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=LfS+GmajxgOfUZsVtnBJkqkLVfur7k40RyVT7PZwNAc=; b=EcbIIfcwhrznW4DHI/6vDiLDnO3TnwK/BEEsOxJadwkUbwNBoaEoGXzfV8SOINp5nPrL9UnSMGRisTzr1AxSsaohnUBqvKPxrHhvnuvRYhVB0frtr8573fYONCIk2PNmYdqBnqdj31/qa7ZfnaxCaAgMCrNBUWzorDvuPY0B6d0=
-X-HE-Tag: 1796743498-978045
-X-HE-Meta: U2FsdGVkX19hr4HfhVJTUrnItM1tu9+rvtiLMQSNMUN2wBySEb1pInD9WaIvUni69BK3WvQZ1YG92sN6wxYjp7C/WhawMT7FYB7qSGhGUK+RkuH1owx3mvOqBDfNrmbkDpnquGd3SMOhrkntEjSk5WJ0h0jsBfM8/FZHUzo8wYeEwcOocSorFSqD1CKjiFzIWCcwhjPRBv6MKid7sa9WlJobe2iFgKVjbi7XzOVGOmtwloOW/PDf9M48QU/jYMIEtQeaybfEvU5aM3cSRJlTxDdim2a2CySMZBC3El4rFjAfl2TCh/mypLG66PcizrY/BIsOtp2GM4GJnnhk+8wjkRdCm8gzzYjlhjPhH47qL0D/1dX9Qh3uOYQV4mc9Z4QhXMRkfndxXd/2QRNa/AaXqQ==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
+ QMan and BMan
+To: Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Anthony Pighin <anthony.pighin@nokia.com>,
+ Madalin Bucur <madalin.bucur@nxp.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>,
+ Camelia Alexandra Groza <camelia.groza@nxp.com>,
+ "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ lkml <linux-kernel@vger.kernel.org>
+References: <20261203160158.766599-1-anthony.pighin@nokia.com>
+ <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
+ <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+ <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
+ <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
+ <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
+ <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 10:19:31 -0500
-"Chris Mason" <mason@kernel.org> wrote:
 
-> On Tue, Dec 8, 2026, at 8:56 AM, Steven Rostedt wrote:
-> > On Mon, 07 Dec 2026 16:42:27 -0500
-> > "Chris Mason" <mason@kernel.org> wrote:
-> >   
-> > > --- a/include/linux/trace_events.h
-> > > +++ b/include/linux/trace_events.h
-> > > @@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
-> > >  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
-> > >  		return trace_event_dyn_try_get_ref(call);
-> > >  	else
-> > > -		return try_module_get(call->module);
-> > > +		return !strong_try_module_get(call->module);
-> > >  }  
-> > 
-> > Hmm, does this break cached events for modules? There's a feature to enable
-> > events within a module when it gets loaded:
-> > 
-> >  ~# cd /sys/kernel/tracing
-> >  ~# echo '*:mod:trace-events-sample' > set_event
-> >  ~# cat set_event
-> > *:*:mod:trace_events_sample
-> >  ~# modprobe trace-events-sample
-> >  ~# cat set_event
-> > sample-trace:foo_bar
-> > sample-trace:foo_bar_with_cond  
-> [ ... ]
+
+Le 08/12/2026 à 16:12, Vladimir Oltean a écrit :
+> On Tue, Dec 08, 2026 at 03:59:08PM +0100, Christophe Leroy (CS GROUP) wrote:
+>> By the way, looking at all the discussion around this patch I understand
+>> that it shall not be applied as is to soc/fsl tree, right ?
 > 
-> No, those still work.  update_mod_cache() enables the events without
-> calling trace_event_try_get_ref().  With this series applied, your commands
-> give the same output.
-
-In that case.
-
-Acked-by: Steven Rostedt <rostedt@goodmis.org>
-
+> Yeah, the patch is wrong and should not be applied.
 > 
-> > I need to add a selftest to test this feature.  
+>> Summary I get from b4 adds a Signed-off-by yourself which I think is
+>> unrelated,
 > 
-> It looks like your event-mod.tc already tests it, and it passes with this
-> series.
+> Yeah, this is because I pasted my own patch inline and b4 picked it up.
+> I've been told not to do that before and attach them instead, but here I
+> did it anyway because I was sure you wouldn't need to run 'b4' on it :)
 > 
+>> and I also noted you rejected the Tested-by: from Anthony, which
+>> is also weird.
+> 
+> Yeah. In context, Anthony's Tested-by could have been understood as
+> "I have a bug, and your patch fixes it", which is not proven to be true
+> and will take a long time to tell.
+> 
+> Given the time frame given by Anthony to reproduce the original problem,
+> what I can do is resubmit the bug fix anyway, without any claims that it
+> fixes his original problem (just the problem that's written on the tin)
+> and time will tell whether the two problems are one and the same.
+> Anthony can resend his Tested-by tag on the change for what it is. OK?
+> 
+> Then there's the other issue I was working on due to which Madalin CCed
+> me - QMan PFDR corruption - which is in the same state: I found a bug
+> which fits the symptoms, but testing hasn't fully confirmed that with it
+> applied, QMan PFDR corruption stops. I'll also bundle that up and wait
+> for time to tell, OK?
 
-Heh, I should have checked. I was more competent than I thought I was ;-)
+Sure OK for both, for second one let me know if you think it is mature 
+enough for v7.5 or if you want it in linux-next for v7.6
 
--- Steve
+Christophe
