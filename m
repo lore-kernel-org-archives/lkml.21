@@ -1,74 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740352;
-	b=xMeDjgOEM/h/kHtqIyaewrWHDU3jtMh+eGDxlcNvlepAyCfylcM9PoMBQo9EU9/n9Llk
-	 oM5az/nw0MciBcNAA87OWC48LLjfX3tJfkbIT20t4u5Jog75g4hqj5TxzAmTHiBhYJRZO
-	 vch7CEbMYzPgEX58otCWMk7Rnmvs6gSofy48EO1P6UmVOaRSDRR/4C6IK07FbqMD1Gfdq
-	 wvhv5QR2s/ox+/smxRWEnZ1j9Ia5/PsiqnnxkCjSFykRrSnA6Nu/8Ww714dV3Z2ZV1PY4
-	 d+tx/ugoLYJ9SpmRFFDjdX/I/J6fMY7MtPsOvBnY/wmk24HhlHiaGs+Q02zOzlwcBJw==
+	t=1796740379;
+	b=tigfS560sG1WVUx5KbezBAVSNJ01L3HWiOJZqvk8YYKGj4nSQyEVohhSBu6tWWsvFQea
+	 AJ6LzrwGWJxgddq3mZHQz1kTvu5kavfV9WDq2VtzP9GGueATcHbU7HUpwfwcCLS1YWeZG
+	 I6IuboNwiOkd08iRDix6GkKFFX/5m7aDg1BtkelP6gW3RSHSx63uVLuAzbyBvaqKUtb9e
+	 EVPLBvDA0HSARjMHSVbyYNE8wuhOMXtJONnYRROzx3h05uFJrFO4krKCOlf6FOyJHLKwR
+	 yQoggCvdAOS68sDwtQW+q1jjvlHYt23MhORZ7zJD4qc5BMiWKiznmwQ12O8SaT8qzOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740352;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=KtJwhyYIDD2cypQh4pYvRsC2Ayh8JAORPxwpFOFzykM=;
-	b=qb3X48vbioSZvnsw85xtKv1tk4seuVoJ8ZXL3dmi1D+gNHhCCVXJK95Q2jkWMIXEC1Oo
-	 fcJac5WnSTrvJfWiWN338YwtyDjVN2O6lW1PinqYVlVS8suCf3YlliBT3XKmzMC9cbN9A
-	 fC2+cyjuyC/mLKoGpicHtW++SZf1jts0KEwQYFpC8U2l9p02J41Q/E44Vqf7upyLMVN9A
-	 XV3x6VFAlSI1k/HiDEWBgpC0XiOPi6CJnTas47vcXh/oLyeed4iBEBCaj9+PFmOFbJ4wV
-	 teQJib4T8Ys31P2vCh6+Xp1pNYplhlYITnDaRkyJw9C5M2sthCTovWJ8fTxpsaSeSsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740379;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=augEyXdDhBCg9pJczU/Fyl0FJSQ+H5VQ4w/xfqC/4Yc=;
+	b=naldgVPTtD0Ya57vnZQBJYiyX875PsNmr3vfl6n3lm0VawwgHRJLDaX3SsYZITBHzMEW
+	 eL1tEfiF7VYbCvq520q2G5aGfXwOO6uiZltq2qHeyoH4BJ1A4V/UlKDG7zxhKXTo7ieJI
+	 PeQk0hyFfS4s9+SwFK/UPUYsapjrou69TGSims+sTBzOR2bvVsYccsv8tkNM1jpjntn35
+	 Y+X6WJfXcjsBXxG4MP3d55qsFaAwd1Qq/uLQYadtNUh+ABRmWYx3HdcrWZPbzE/dQAGtX
+	 oQ3o2rY/qfEiEwPyBGZ/tmYFot9CT2ScZXy89Nu6bp3S45/I8G6QStQgxq+hw4Bp7uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=cMog0Z8g;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QUjCFzP4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fGHHrKRJ;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C16606A31D;
-	Tue,  8 Dec 2026 14:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C16606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF4C606A31D;
+	Tue,  8 Dec 2026 14:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF4C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=cMog0Z8g
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DF8FDC0C78;
-	Tue,  8 Dec 2026 14:32:22 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 343BA20015;
-	Tue,  8 Dec 2026 14:32:19 +0000 (UTC)
-Date: Tue, 8 Dec 2026 09:32:17 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Stanislaw Gruszka <stf_xl@wp.pl>
-Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com, Masami
- Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
- <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261208093217.78d9ac07@gandalf.local.home>
-In-Reply-To: <axf6aCvtRMOljYGi@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<axcMzCDtSkvU_6Oo@wp.pl>
-	<20261207151259.6856a23e@gandalf.local.home>
-	<axcevklltJ7smt4e@wp.pl>
-	<20261207233121.3be2a7f0@pumpkin>
-	<axfbqM9a1IV-qRjg@wp.pl>
-	<20261208112914.689f047c@pumpkin>
-	<axf6aCvtRMOljYGi@wp.pl>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QUjCFzP4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fGHHrKRJ
+Date: Tue, 08 Dec 2026 14:32:54 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796740376;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=augEyXdDhBCg9pJczU/Fyl0FJSQ+H5VQ4w/xfqC/4Yc=;
+	b=QUjCFzP4qtGNpA6OWzL/x6AL5xiyhpdioCBkJ3Ey9F0CosxieaSE+aCtrBLLtoO2r/qP5k
+	zWNK1tSxfhmQb8tqnwdA81jPXFbh/DaT4Rbs3VlvLoAcgJqKg/VbId3+utydQDF+cT2z+7
+	9Fv6cYVorLEZZ/STwwXMk+0pUu19ubLHGiCba/0F2fcE/xcfzkdwJtCwpXWpcM3INWI20n
+	MloAh0rsy0rI87W+ZFxp3Eji86uAg7JH5+BaVmuts8a5kTkI3ePjjiuFF3qDjKp7OWzscW
+	gcIhIc37QOcA66lxiUUkJBJMzelCvLGac8v0v2bIDOrYQJVs2kbjG7Lq5WamiQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796740376;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=augEyXdDhBCg9pJczU/Fyl0FJSQ+H5VQ4w/xfqC/4Yc=;
+	b=fGHHrKRJP4/7/XprOgf+NvgAGSt/IeLJr/o8o60WBxj/zFz8rrxZtAH0vrgRLIIZCtWYql
+	6SHB0jhNE90C0wBA==
+From: "tip-bot2 for Lorenzo Stoakes (ARM)" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: locking/core] locking/rwsem: Don't let readers retain the lock
+ past a queued writer
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Ingo Molnar <mingo@kernel.org>, Waiman Long <longman@redhat.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To:
+ <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
+References:
+ <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,31 +82,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 343BA20015
-X-Stat-Signature: nsh8ordhhdsish4cgx64pwhuhdcjw116
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19MpUTsLAbCyGPGuUkw3hkFw2KtCILt+0Q=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=KtJwhyYIDD2cypQh4pYvRsC2Ayh8JAORPxwpFOFzykM=; b=cMog0Z8gz7pRlyWiP4wttKDvSWT66bAevXfFgqH4aEuJzZn7Y5emOdqXmfTa1K7YzKX5oY/3dJs1hqZ201AcRaextvhAGcP2Cj81ZaeGwZZWuK59N29AO2lN7rg8043nz2YHswdOP4/p15eUTjxfNEXa+hx/gM2RiAR0J5SvA+g=
-X-HE-Tag: 1796740339-431474
-X-HE-Meta: U2FsdGVkX18K4E2ma7d/yiDmBhOxi2HpbmS2TeoBTossNNMwuh3Ve0cKOv/S3TW3hsmQxIhTEmtzLEXmJxBuFsWs2S0OetAbSYbq4BLYAprLwTSuDYMH9Z72MF8vD8uxWPKtS0DrFNtteikE2HTO5VavvRaLgZZ/7qltyUAvBswAhkuDfOdRL1ZAoc84wsz8BmhAN42tppRacU+2g+wO4DLwhyrrPpdYQUYz/yp+Yja9tUbOcIaFbqnKqG0lZ1ub/YRbvyJU1o42Y7V0OOILfz6V1Uj+dXvAW60MpoQGvwdfGjANErMRI2q/XbsyqqXC
+Message-ID: <179674037466.2286038.17262230445666903328.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 8 Dec 2026 13:39:04 +0100
-Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+The following commit has been merged into the locking/core branch of tip:
 
-> I haven't looked at the patches yet. The idea of storing traceability
-> information in kallsyms sounds reasonable to me, but it would also
-> require quite amout of rework. I think Steven should comment on that.
+Commit-ID:     366f9b2ba4bc7087c302c50b39f994962b759ccb
+Gitweb:        https://git.kernel.org/tip/366f9b2ba4bc7087c302c50b39f994962b7=
+59ccb
+Author:        Lorenzo Stoakes (ARM) <ljs@kernel.org>
+AuthorDate:    Thu, 26 Nov 2026 22:14:43=20
+Committer:     Ingo Molnar <mingo@kernel.org>
+CommitterDate: Tue, 08 Dec 2026 15:26:19 +01:00
 
-The thing is, the tables have to be ordered by address not name. The
-setting of the events are done by name but that's the slow path as it's
-human controlled. Finding ftrace locations is done at run time by kprobes
-and other functions at execution time (hot path) based on the address of
-the function so the way the data is stored is optimized for that.
+locking/rwsem: Don't let readers retain the lock past a queued writer
 
-I really do not see the advantage of storing tracing data with kallsyms
-especially as a lot of symbols are not traced.
+Since commit 1a728dff855a ("locking/rwsem: Enable reader optimistic lock
+stealing"), a racing read lock can steal an rwsem from under a queued
+writer whose handoff timeout hasn't expired yet.
 
--- Steve
+This is most problematic when an rwsem read lock is released then
+reacquired in order to relieve lock contention, as instead it will simply
+have the lock handed right back to it ahead of the intended beneficiary.
+
+Naturally, this behaviour rather defeats the object of doing this kind of
+thing, so this is less than ideal.
+
+Fix this by updating the optimistic read lock stealing code in
+rwsem_down_read_slowpath() to explicitly check whether the first queued
+lock is a waiting writer and the rwsem was last held by a reader, and to
+not allow the theft if so.
+
+This still permits reader stealing if a writer last held the lock, as
+failing to do so can starve readers in favour of writers. This maintains
+fairness.
+
+When a steal is disallowed, keep the existing sem->wait_lock held when
+jumping to the queue code to avoid useless lock acquisition/release.
+
+Also update the comment describing optimistic read lock acquisition
+conditions to include this newly introduced behaviour.
+
+Care is taken to ensure correct ordering of lock acquisition, lock waking
+and marking the lock reader-owned.
+
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Reviewed-by: Waiman Long <longman@redhat.com>
+Link: https://patch.msgid.link/20261126-rwsem-dont-steal-from-queued-writer-v=
+2-1-9772914de49e@kernel.org
+---
+ kernel/locking/rwsem.c | 50 ++++++++++++++++++++++++-----------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
+
+diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
+index b9c180a..828b271 100644
+--- a/kernel/locking/rwsem.c
++++ b/kernel/locking/rwsem.c
+@@ -59,7 +59,9 @@
+  * A fast path reader optimistic lock stealing is supported when the rwsem
+  * is previously owned by a writer and the following conditions are met:
+  *  - rwsem is not currently writer owned
+- *  - the handoff isn't set.
++ *  - the handoff isn't set
++ *  - a writer isn't at the head of the wait queue while the rwsem was last
++ *    held by a reader.
+  */
+ #define RWSEM_READER_OWNED	(1UL << 0)
+ #define RWSEM_NONSPINNABLE	(1UL << 1)
+@@ -1016,49 +1018,57 @@ static inline void rwsem_cond_wake_waiter(struct rw_s=
+emaphore *sem, long count,
+ static struct rw_semaphore __sched *
+ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int =
+state)
+ {
+-	long adjustment =3D -RWSEM_READER_BIAS;
++	bool reader_owned =3D atomic_long_read(&sem->owner) & RWSEM_READER_OWNED;
+ 	long rcnt =3D (count >> RWSEM_READER_SHIFT);
++	long adjustment =3D -RWSEM_READER_BIAS;
+ 	struct rwsem_waiter waiter, *first;
+ 	DEFINE_WAKE_Q(wake_q);
+=20
+ 	/*
+-	 * To prevent a constant stream of readers from starving a sleeping
+-	 * writer, don't attempt optimistic lock stealing if the lock is
+-	 * very likely owned by readers.
+-	 */
+-	if ((atomic_long_read(&sem->owner) & RWSEM_READER_OWNED) &&
+-	    (rcnt > 1) && !(count & RWSEM_WRITER_LOCKED))
+-		goto queue;
+-
+-	/*
+ 	 * Reader optimistic lock stealing.
+ 	 */
+ 	if (!(count & (RWSEM_WRITER_LOCKED | RWSEM_FLAG_HANDOFF))) {
+-		rwsem_set_reader_owned(sem);
+-		lockevent_inc(rwsem_rlock_steal);
+-
+ 		/*
+-		 * Wake up other readers in the wait queue if it is
+-		 * the first reader.
++		 * To prevent a constant stream of readers from starving a
++		 * sleeping writer, don't attempt optimistic lock stealing if
++		 * the lock is very likely owned by readers.
+ 		 */
++		if (reader_owned && rcnt > 1)
++			goto queue;
++
+ 		if ((rcnt =3D=3D 1) && (count & RWSEM_FLAG_WAITERS)) {
+ 			raw_spin_lock_irq(&sem->wait_lock);
+-			if (sem->first_waiter)
+-				rwsem_mark_wake(sem, RWSEM_WAKE_READ_OWNED,
+-						&wake_q);
++			first =3D sem->first_waiter;
++			/*
++			 * If a reader last held this lock, let a queued writer
++			 * take precedence to avoid writer starvation.
++			 */
++			if (reader_owned && first &&
++			    first->type =3D=3D RWSEM_WAITING_FOR_WRITE)
++				goto queue_locked;
++
++			rwsem_set_reader_owned(sem);
++			/* If first reader, wake other readers in queue. */
++			if (first)
++				rwsem_mark_wake(sem, RWSEM_WAKE_READ_OWNED, &wake_q);
+ 			raw_spin_unlock_irq(&sem->wait_lock);
+ 			wake_up_q(&wake_q);
++		} else {
++			rwsem_set_reader_owned(sem);
+ 		}
++
++		lockevent_inc(rwsem_rlock_steal);
+ 		return sem;
+ 	}
+=20
+ queue:
++	raw_spin_lock_irq(&sem->wait_lock);
++queue_locked:
+ 	waiter.task =3D current;
+ 	waiter.type =3D RWSEM_WAITING_FOR_READ;
+ 	waiter.timeout =3D jiffies + RWSEM_WAIT_TIMEOUT;
+ 	waiter.handoff_set =3D false;
+=20
+-	raw_spin_lock_irq(&sem->wait_lock);
+ 	first =3D sem->first_waiter;
+ 	if (!first) {
+ 		/*
