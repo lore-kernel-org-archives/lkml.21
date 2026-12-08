@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796726823;
-	b=MVoS8Tm1mBgS28Yhb1xznEcVoHr3E5xGCqXy3+RkGtc+LGrWddFBUaG0MN0f0xfGuHBe
-	 5W/NdoZ2AVGmGC0SCih6NqgQba4wTCAaKa/F2HhqSRitXHHQYR/1t8fgMHi/REcj3cQkH
-	 kDe6l31NBCJhEayHMq08XId5vrJZ4J0yCW5D6MYqIXQUZg8BpgVN14IcFwiXNtXdjPfgN
-	 vMeqpiVj8iJ/bwBpS1U67nKxYR1VH2W0P7Gqc6yepal5GoeNxiHj568xq9OXqoYTEPLDS
-	 NIJyEwrJuQXoqQZZQmdmmBuplpEdp5GyFJ5XBHJfFanoKCe7ef9ojbCe3yEktYvyurg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=A6i8I7cOqqIB8Jn9CW2/dsgeDpxgLP+f8vXYT48AZZ/QlZXBBCY5VjqUFECYRK6vPftC
+	 nUcpAFvyWI45Ucmv2k/VeGcfF9vFo4jzq52JuA7G6p0AkguvVNdQMQ6PllQl31bVcGM77
+	 dG5mBqqM1uZ9WJHa/sps694y7QJw7jn/6SYPPEjHhBdnwQceQyK75XkMMMAH6V68RQVZ3
+	 AGKTVm4gjnbnytvZ7i7D4bvpBTyCvYWtpS/pIr1nkqmipn54ILLshl/NmqqtUUlYBmlwa
+	 uKSRYQjcv50VXBnkjEJQQ2MfQA5f7hU2ujd1R7xMviRkDS7tSl+hGjXeJiRbvOcKGpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796726823;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Slg/pSXVw3oKLQ3ZHf1SPLG572rbZ10qTyAPeDE0mq0=;
-	b=ufqt2QQL8fIFrjEf9VA/fjZ4YLofO3Aui2Y/aLJo0P1KN9m4gO/W1MqmrLrWWySmz9cv
-	 tJ6wqWSWWTSKZ7xLyKbL4ABZ4IJfDEE/UDE+HZmSPUT0YzUJhhtycdo6PSA+9J06LypJX
-	 8FyGYEWC+p1EuL+Tje3loWtmy0xbMnbfLL+Sjd21JWV3q0RdkzYox/EkfXxixO7De5Af8
-	 flDHt4V5H4xDXRl5i9fZljqByv/thihQJAzd4pMm/U750k4x0DOjfC+ibD0sJkpn8k7C8
-	 htgQFfoibPW8Nk1tiuXYp48tdV6pT8rwdakZN8ZRINOUfUjbAyMwFdRZLEFTUMcRJ0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7AfbNVq;
-	arc=none smtp.remote-ip=100.103.45.18
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BzmacW+ml26W3Tp5SjIHzj5cOJTf3Hw7miodnWBqL7g=;
+	b=vivuHAdyeB3o0mYq/fmLUR3GLmdUU6KDIGz8pRtehcCby2JTUx+cO0/b+H/4nwUITOtM
+	 ia68OHsDnBhRQKy62nGgghsRkP2DcWJ8fGAxgIfzVh0kUTjhLixcl4V8VfSH/rfiDJQVV
+	 35CWQrrtcdQZGOzzeWTHjxGaNQ9vLhOtTwdwpNid6YE5s/ttBi6AiaEVZxMcDhU9Kb+To
+	 i8eYAc/69O6T7KXFVFLl1XCI4zqnqt00VXVKl0THQZgu7ICwlo/aT/f/1IbeGQEp16AgC
+	 4nMPL331GHanoIUdwtl8cC3AmjHngSgLX2EZ33olPgA48myj+QN5W1D+3uns8E0AVzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4Qfzcl3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAA5606A6A1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C97606A6AB;
 	Tue,  8 Dec 2026 10:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7AfbNVq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A27B31F00936;
-	Tue,  8 Dec 2026 10:46:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4Qfzcl3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796726823;
+	b=PHOKaOyi+PRv860OzUnSVb/gKTW8PYnfffgBlfjeHYbcKf4ttbF5MA2gr7NjnuUV11MA
+	 vMjxNRNu3D7dURRfCrl3+GoX2Lu0VUPB68cSDqkUCBfG06oBOMqrRQ92397Wc0gohLVyB
+	 70P3ZziQ91QAZMl0KBq0ki8UKasIjE3yVsr+nUD9r9RSAosnyxsolheTPj2t2Ao4NCugq
+	 BGs2IWYtaN4fn+BDuafRpRYXdcb6C4T9sSeU9qbGXwZ9dDofDtCtNdboD1HMKJHczH8Ps
+	 G8lQx97/SsmQJsrmDqvBF3TYfPiYyo/zrOV41snpAU1gneX+GFLPGTYq3Mh/oVL4dSQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796726823;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BzmacW+ml26W3Tp5SjIHzj5cOJTf3Hw7miodnWBqL7g=;
+	b=psJBbcYsimITH7xERy5pdGbdE7RyLUK3gw+FeOHVCh62GBrnXnDF9WGfgxkVZuIgy94f
+	 sM/H2rITER7lapEBapj2/Q1r76C8+BRj0kP9+CrYbnGO5m6wF3rt8/z4fFq5vh5tPhRH5
+	 YOOLl3I5I9J0D1uHgNWkk7Zk9bW8Mpy254Q1cWLLLtCcDc93S9Cw9bVfT2Po6EX8yqDAD
+	 zJ/Dij3usVe5BK5v3+uWKvdFkDzOSf/EjthcOzuco5+voePSIt1rLKsJ5x5Haq23hYVyR
+	 F6lpOTGO7A+bNde07JjKjCocAYN3d+2GUj0Uiv+QsYyt+d/8Vvh9D4Jjfce0AFuaweQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B5E871F00A12;
+	Tue,  8 Dec 2026 10:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796726823;
-	bh=Slg/pSXVw3oKLQ3ZHf1SPLG572rbZ10qTyAPeDE0mq0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=T7AfbNVq7v24OljyfCPG6xs5Cd9t72cOXNdyiTXYbyi3eDRZ1/4NdZNVGilhbnobv
-	 4V+AI2usj9jCSNAeGAKkaZLmtZaBkdFC30MS6+ZLbc/E7+ccCo5FMPw2K99ThVl9Ly
-	 xomBl0zkknlN0JG7Xi1TqL7ilUQ5RD9WdUgQcMOhgompvBez9Amul8sAnOh2hB3VkD
-	 bKZEqZfiL/0cXdG9gLG0WMwyf3gAbiKTf8UKaihgrtZiVaBWJ/FegmJo2ubR3/XlRz
-	 f/b7FbfmXegkrQ2m3MrTGyNU3JEsKG79SrHjFmXK2FGThV7rtu2MqX4QFozKR+8+jJ
-	 oKByTpWSEPqpA==
-Message-ID: <72bc2063-1f62-4efc-9d69-268252867e89@kernel.org>
-Date: Tue, 8 Dec 2026 11:46:57 +0100
+	bh=BzmacW+ml26W3Tp5SjIHzj5cOJTf3Hw7miodnWBqL7g=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=D4Qfzcl3N38rKaKXEReFNCK6h4vF9S6vXibicYG9jwc71/YE6vF2KyRp1dP46gy3B
+	 enmfk8eR3wODop5J6vB9GsXl+QQntEVfXdGVXllRuatqGNkwdx0/QDgqS3kTAKSD9i
+	 ScLooKD6pcJmDF91nY09B6wYQNXVP7ZPcnBj0zgECKb5a5uNH7RmWpH0r3oNzjS7iZ
+	 TX5+M7ud95Q731ECmSzddDIffd7MWjmWL8XvjFCJCTdHuSuwlpv7bIfrxIeZce0tmC
+	 PXWEOFMfwwp8Fkk26ptx1nNc2wVNJqizYxN6tQ5jYS5DVxSfCPN9Cu+ZLOnLIQiPXi
+	 RkRCtafFqmotw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1565F512C0;
+	Tue,  8 Dec 2026 10:47:02 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Tue, 08 Dec 2026 18:47:02 +0800
+Subject: [PATCH v6 6/7] pmdomain: rockchip: Handle pm_genpd_init() failures
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,170 +82,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
-To: Michael Riesch <michael.riesch@collabora.com>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Kieran Bingham <kieran.bingham@ideasonboard.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
- Hans de Goede <hansg@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
- <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
- <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
- <13f3e977-ebcf-4713-991d-a1eb09c8ce75@kernel.org>
- <65f59a49-ee59-4004-9547-ed295b548958@collabora.com>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <65f59a49-ee59-4004-9547-ed295b548958@collabora.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-add-board-ok3572-c-pmdomain-v6-6-600a5260268d@qq.com>
+References: <20261208-add-board-ok3572-c-pmdomain-v6-0-600a5260268d@qq.com>
+In-Reply-To: <20261208-add-board-ok3572-c-pmdomain-v6-0-600a5260268d@qq.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Elaine Zhang <zhangqing@rock-chips.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Lina Iyer <lina.iyer@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796726818; l=1751;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=vSRJnxaO9F0+ie2MmEQkNi24ZaC5XlPoQhSOkKXUNKo=;
+ b=t05hxKGcq2IPdzXa1zBaIDw5YApQn1cDwEP32U7dyYWNFMG8+9lX1hujjmVTlELAaPu32uXAj
+ FQnS2WeUYnpBPXQl6/Ax2ACWzMa/LjeKaD6EYmbgpCIHZ5ZzMmqEx4F
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
 Content-Transfer-Encoding: 7bit
 
-On 08/12/2026 10:37, Michael Riesch wrote:
-> Hi Hans,
-> 
-> On 12/4/26 15:02, Hans Verkuil wrote:
->> On 04/12/2026 14:12, Michael Riesch wrote:
->>> Hi Mattijs and Hans,
->>>
->>> Thanks for this interesting work.
->>>
->>> If I may chime in here:
->>>
->>> On 12/3/26 11:36, Hans Verkuil wrote:
->>>> [...]
->>>>> This has been tested on a SK-AM69 board on top of the following series:
->>>>> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
->>>>> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
->>>>
->>>> Sorry for the late reply, I was ill for a bit, then very busy.
->>>>
->>>> So what I really want to see is an RFC post explaining the outlines of how this
->>>> feature is designed.
->>>>
->>>> So not a patch series, that comes next. Just a high-level design document. And not
->>>> just explaining the design, but also the reasons for making the choices that went
->>>> into that design. I.e.: 'I decided to choose this method, because...'.
->>>>
->>>> The cover letter goes some way into that direction, but it is lacking the reasoning
->>>> behind the choices. It also seems geared towards failing sensors. But what if a CSI
->>>> bridge fails? A camera flash chip? A lens driver?
->>>>
->>>> A practical real-life example is also with FPGA devices where part of the video pipeline
->>>> is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
->>>> save power when the device goes into standby? Can this uAPI be used to signal that it is
->>>> gone, and when the FPGA is reloaded later, that it is back?
->>>>
->>>> In other words, think big. And it is fine if we decide not to support certain use-cases,
->>>> either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
->>>>
->>>> I have loads of questions: what about critical devices that must be present for the
->>>> device to work? Who decides what is critical and what failures can be tolerated? If a
->>>> device does not come up, how long do you wait before deciding it is broken? Can that
->>>> be implemented in the media core or is that userspace that decides?
->>>
->>> With any recent camera/video capture hardware there are several
->>> different use cases with different hardware requirements. To make this
->>> future proof, we need to accept that only the user space knows which
->>> devices are relevant and what (if any) the plan B is when plan A does
->>> not have all the hardware it requires.
->>>
->>> If we accept the above, we don't have to try to be super smart about
->>> which device is relevant in the kernel. All the kernel can do (and
->>> should do) is offer the available hardware (where the availability
->>> status may be distinguished, e.g., "present in DT + module loaded",
->>> "hardware actually present", ...) and notify the user space about any
->>> changes. Anything hardware related is still the kernel's job.
->>>
->>> With this in mind, the answers to your questions are
->>>  - The kernel does not distinguish between critical and uncritical
->>>    devices.
->>>  - User space.
->>>  - This likely depends on the hardware and thus is up to the device
->>>    driver.
->>>  - User space.
->>>
->>>> What happens when a device breaks after bring up: who decides when it is broken? And
->>>> what can be tolerated and what failure is critical?
->>>
->>>  - The device driver.
->>>  - This likely depends on the use case and thus is up to the user space.
->>>
->>>> And of course how to enable this mechanism. You chose a module parameter for the
->>>> mc module, but that will enable it for all drivers that use the mc. I don't think
->>>> that's right. It should be specific to the top-level bridge driver. A module parameter
->>>> for that driver makes sense, and it can pass that on to the media device when it is
->>>> created.
->>>
->>> Looking at the current situation, I would agree that this should be
->>> something specific to the media device. Which AFAIK corresponds to the
->>> "top-level bridge driver".
->>>
->>> However, please let us stop thinking about such a top-level bridge. The
->>> assumption that there is always a thing like that in any recent hardware
->>> does not hold. What entity would be the top-level bridge driver in e.g.
->>> the RK3588 VICAP/ISP hardware? See the shared media controller
->>> discussion that we had in Nice earlier this year. Let's expect e.g. the
->>> rkcif driver and the rkisp2 driver to share a media device in the
->>> future. Which module param would win in this case?
->>>
->>> Let us hide this behind a module parameter for MC, or a kernel config
->>> option, or both. Default to non-tolerant behavior, naturally. And if
->>> someone enables the fault tolerant magic, trust them to handle it
->>> properly in user space.
->>
->> So will you write the RFC? Or Mattijs? Or someone else? I want to see an RFC for
->> this feature, I've been asking for that for years. It's very frustrating that this
->> RFC is still not written.
-> 
-> Mattijs and I will write a text-only (no patches) RFC and send it out.
-> Let's continue the discussion in the new thread then.
+From: Cunhao Lu <1579567540@qq.com>
 
-Excellent! Looking forward to reading it.
+pm_genpd_init() can fail to allocate the default power state. The
+Rockchip driver ignores this error and adds the partially initialized
+domain to the provider's domain table.
 
-But take your time, I'm on vacation from Dec 12 - Jan 3, so it's going to be January
-before I will get to it.
+Return the error through the existing clock cleanup path before adding
+the domain to the table.
 
-Regards,
+Fixes: 59d65b73a23c ("PM / Domains: Make genpd state allocation dynamic")
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+---
+ drivers/pmdomain/rockchip/pm-domains.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-	Hans
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index 41ea915c77cf..c308fa32aca0 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -849,6 +849,7 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
+ 	const struct rockchip_domain_info *pd_info;
+ 	struct rockchip_pm_domain *pd;
+ 	struct device_node *qos_node;
++	bool is_off;
+ 	int i, j;
+ 	u32 id;
+ 	int error;
+@@ -974,11 +975,16 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
+ 	pd->genpd.flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_NO_STAY_ON;
+ 	if (pd_info->active_wakeup)
+ 		pd->genpd.flags |= GENPD_FLAG_ACTIVE_WAKEUP;
+-	pm_genpd_init(&pd->genpd, NULL,
+-		      pd->off_at_probe || !rockchip_pmu_domain_is_on(pd) ||
+-		      (pd->info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd)));
++
++	is_off = pd->off_at_probe || !rockchip_pmu_domain_is_on(pd) ||
++		 (pd_info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd));
++
++	error = pm_genpd_init(&pd->genpd, NULL, is_off);
++	if (error)
++		goto err_unprepare_clocks;
+ 
+ 	pmu->genpd_data.domains[id] = &pd->genpd;
++
+ 	return 0;
+ 
+ err_unprepare_clocks:
 
-> 
-> Best regards,
-> Michael
-> 
->>
->> Regards,
->>
->> 	Hans
->>
->>>
->>>>
->>>> I wonder if it has to be even more granular, i.e. select it for a specific instance
->>>> of a bridge driver device. That might be overkill.
->>>>
->>>> Regards,
->>>>
->>>> 	Hans
->>>>
->>>>>
->>>>> Thanks,
->>>>> Mattijs
->>>>> [...]
->>>
->>> Best regards,
->>> Michael
->>>
->>>
->>
-> 
-> 
+-- 
+2.34.1
+
 
