@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689908;
-	b=zLp9fSONetsxvjeXD2YnB9RNS0zY/QBnpM7Bkek0yJokCwNWPySpnstm/ptkZHnGsllM
-	 uYFqW8swabG77e8Ed+U/RpU7hNU0TIzP3XgY1pIuRGpPM6CHLOp2JKMoUt8gp96W/L5nA
-	 XeORnYgUQ1QoF5RdcKo7JlrpB9mSDSKyw/tcOgK5ih9iT2AGEq5PXWNtgIxQ5Dg6EYaCK
-	 O1zhdwup8BownvVwlWl6HqzrHiIQQ+aO02XKJt6nmpbS5teJJ0pWjbMAhLRUflv28tvDh
-	 /RUljHdpOXVEFnd3x3euZSr1b2gS7jEYQSz9spyCos/eCeNMuVyNPDHlkCNfg9dAy2w==
+	t=1796689957;
+	b=xxm8DpTFvDvm+k8eX3PEiqtMMxqFXilMm/8D3x942NXpAwF+VNRvS3lIPbh01xlTIySI
+	 nHAiTLYFaESSDsQrHUxQSUTyLB15dn56c3OACtSN6AbnLp1E9V6VSsOP2NZf59Oi9F2Pa
+	 5Zg5GcbQe5WW4kVsA2xziGcSh3Fan+6J4bdVWp+umqsmSNyQ0VSbl5d+Zy9P83kaozBBz
+	 lThU+va7B37FI984YKWDLP3kifxilz1US1blYk1aSHNQRg/r0KQDxL4BDi1ry26+868bC
+	 EUo1S5QFxkIs5GNk/LqobkyDWO+n6nzjVetXPYS2g10AIWZkJ03T8ZezCeLGyLAsmeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689957;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
-	b=Iwz0wzPY7NPouKj4Y8lDV05Hwmjmzm0EexJJODDBDYsfLOu/kWPClVLTLf+fbVqMBruO
-	 TvZyPzq9Uc9FqyERmkZbER9M677QaNLhfYhRhnOpxkYPcutxvMlxD6fgYO7lbhqJVtPgo
-	 ESKMU8N3oO76w//YqrHby6Ahq/fEBda5/k+pquHnj5iLyEAuBbwTCETj+V4PVqqBwOHQT
-	 9FDoS4Mc90CBvQCNFMbaBvI6q+WfIuBEDbZ11gUmWW+2dycoM2+yz3wcOALRfjifGAsSC
-	 FrTL53SmJYXrLyX+2MQtrdRoY06K38t3tzfrtiuj4K+HbR6ER8u3GXKK6naghUfnLYw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UdCSgDUL3mYpRRXqGeY1iOS4Z4mMkp1d5VWggD1p+9s=;
+	b=XPbbLRgfCPp+QXoJ/S3GFZRGGPfVgqjowj6IFe2jjnfCkkz/r6HkYX8Yrr5M9uR5DbTg
+	 AKWcCF9tTPHmmuauu4fRk6Ae7VEJYj8Ea/iKjyPx+J5A+95KHblfnIGtwwlkWiFri+hI8
+	 Ihz1E3vjgwhaujbwg3iEL0j3+0QC82YVg8OCwzt+P8eQ67wwXNLnavt3/vtzQxENdt8cn
+	 q5/xLmcEJz9oLE9dWVaixhcHz03SZFako6uNriqJF4XsVCEgzO6Aj3ScrZgCmd02R+5yl
+	 OySirAfY3HwUi25FwUFz9+1P7yz8mu9UZIlgQ85U0hUVK2ah0RkiLYRvYAItwryayYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Osogxm39;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	spf=pass smtp.mailfrom=flex--ctshao.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ltGoZUIa;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205EC606A6A6
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205EC606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1010D606A6AF
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1010D606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ctshao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Osogxm39
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921e4a71d6cso71126136d6.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:31:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ltGoZUIa
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4c734afb8deso4622717b6e.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:32:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796689905; x=1797294705; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
-        b=Osogxm39q4kCW0ocJFAxxMMvwg7ltbzWGJ0xFNkMoZAQK4Kaxin/gggGRBZTkueTDS
-         /UXQFo5htROyJZL2I+O5nmvAe9W/mF0SkfaT9GKLATHOxeb98TyaV2NGJCT5758wdQT9
-         2lxZ/933PQJR/u5GrXb5ck+uaEdKOcNbqjegJtulO+ULz6G30nqHxs0A3OVPYuf+92Fk
-         W+8F+F7RxCmTLAx36F2n1Uk8m2HiwbV0PIzfx/Bvu4ISzHmqQJGIPxZ19T8lIKy8oubf
-         xNee2tSQLPRWTrQX5Gjwxayq3y3KOZyIMftMFGT+qCUFco6tJSlMBy0piJ6payxNxkMk
-         MQfA==
+        d=google.com; s=20260707; t=1796689956; x=1797294756; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=UdCSgDUL3mYpRRXqGeY1iOS4Z4mMkp1d5VWggD1p+9s=;
+        b=ltGoZUIafopjyjZH2nxTkyDNhlwc4d9norRln7+jB1qk733vm8bDAUwlcwt6XVPBUq
+         2aKHX6/xfJGZ43gtQsVAbw3z0j4z0jjlqo0othT7DxMlNap/X+ORSBq+p1lmV6RlqjYR
+         7VubXTLMnOV+d4xwLsP3a9jIZ+4DPD28t0jg7m73vDPXjh1RA/UPQP6Rs9eOPATMzVNS
+         dJhMUMlhpZAXVu6odqVXZIx5PmQ2GSezb9NYWKS8UJBlnrotsoIlTWLZaN/2ckW/3VFZ
+         SLyt2QWT3eliwWELUO7JpuIE5jl4KvXQ/ao4kMLJmmO9ryK4RmrQJVCdf+zpfzlZk1qv
+         OHzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796689905; x=1797294705;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
-        b=wIIlNKo2zvIM1VZW+hch8UK7avtHaiz8SHWvqdkHE8LWCcEE7BtkT7UhJPJQBn79n7
-         bs/PHVVGnS4JVd6TB2x8JzJjLL7O3iYDmlZZQmaOpHoXorPKNp2uPDI/wgJOMh5YSqF2
-         Afqw/CR9jj9pgawKRvCHe38Mm1mJQECYN6211AWfs5YpdFSoSBBTyqbnV43P0HQ7/BzT
-         k2gGdHoO2+LavKU/TiS+f5ox4dmiQfGWjxAprA9s6GJhNVLKZGffX4hOCp+R1v7+afV+
-         BPLfpUj/q+33kTr3HE+yMaEbXV99emYaOR4tL4YXYfMJWeJeFXwkJTD40YWmr+RqfCpO
-         dqLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOdDkahg23pkCThqy9dpE3YuJ+AJrq1R4Z7TQzYxItmyljhx1yNN5wdyL/SXDvT2iza5p9LgKNGhL52fo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2hIEe7rxuEKfx660BdJeF1kyp8V6b0P5Ctfb9Xl8LZKCyPIVM
-	3U+BOnBeVcbKQJph5o/XNS/8pa/ICTY3IF1qFrMOIBylwaU/Br0uyHK3KaYqBzQ+RKIyA9oAgXJ
-	AIWbsbWdKtQ==
-X-Received: from qkbd22.prod.google.com ([2002:a05:620a:31f6:b0:945:e9b7:7c18])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3190:b0:93c:2c15:e510
- with SMTP id af79cd13be357-94a82dec593mr1844880885a.37.1796689904766; Mon, 07
- Dec 2026 16:31:44 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:31:44 -0500
-In-Reply-To: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+        d=1e100.net; s=20260707; t=1796689956; x=1797294756;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UdCSgDUL3mYpRRXqGeY1iOS4Z4mMkp1d5VWggD1p+9s=;
+        b=wDBeQDoqLR7gaygHvhrZ/ATDkkztwAICp8mDDKBiWrETMjSbBowX4Wg37GO941EuyB
+         6bv8K6r+9o4pWJ3cL1HIy3KZvOiJAiaLDfwUth6/JZTpDk//wkUxks4piG5yueN+tZCU
+         WuFf6aiMoUXp7VtGSaxfc+/gbdQi+9F0+oY9LnNSWQMD/GAhFv0IYcw8KTRfBEAWvzxe
+         u45+q4pMAtw77Gw7JcXY80/NAFbcFYwMX+fFFTmFy8fjCSKQRZxa9IxlxMrYxClpWqln
+         wD3pXCRlothVFVhohkZvZLcgfPHUFEoD3qZdbGxOhqK6z0OsegXeBYi1bFfnLNSeFB5e
+         YunQ==
+X-Forwarded-Encrypted: i=1; AL+hErE/BCXDEINZgllCG5KdfQmGIazyRhLloEwp0u6npUZwNrnercE/BLapqjyby1gC5Lcjmzq0e5bP21mAdHw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Z+LyXQ5PMEzULbpLjmCIEkQSWTFh2EH671xI6VRV3USDsihzP
+	afeH5XP5H3+2/lMfMgVEkqlDBgGZU/CqTdO1jpxBsikM6JjnD42GjTJNza+zXvJo9M9Hz8uikDq
+	XYbzqjg==
+X-Received: from ioi24-n1.prod.google.com ([2002:a05:6602:c658:10b0:9ea:82ee:9a23])
+ (user=ctshao job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f60:b0:572:f1d1:d6c2
+ with SMTP id 5614622812f47-57f205e37a1mr13343876b6e.18.1796689955712; Mon, 07
+ Dec 2026 16:32:35 -0800 (PST)
+Date: Mon,  7 Dec 2026 16:32:33 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,123 +78,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
-Message-ID: <willemb.db3cc3627685@google.com>
-Subject: Re: [PATCH net-next v2 0/2] net: dsa: realtek: rtl8365mb: offload ETS
- strict priority
-From: Willem de Bruijn <willemb@google.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca <luizluca@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Vladimir Oltean <olteanv@gmail.com>
-Cc: "=?UTF-8?B?QWx2aW4gxaBpcHJhZ2E=?=" <alvin.sipraga@analog.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kernel@pengutronix.de, 
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Content-Type: text/plain; charset="utf-8"
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208003233.2129953-1-ctshao@google.com>
+Subject: [PATCH] perf vendor events arm64: Add Tegra410 UCF SLC read hit/miss metrics
+From: Chun-Tse Shao <ctshao@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>
+Cc: Besar Wicaksono <bwicaksono@nvidia.com>, Stephane Eranian <eranian@google.com>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, John Garry <john.garry@linux.dev>, 
+	Will Deacon <will@kernel.org>, James Clark <james.clark@linaro.org>, 
+	Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@linux.dev>, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Chun-Tse Shao <ctshao@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Oleksij Rempel wrote:
-> This series adds strict priority egress scheduling to the rtl8365mb
-> switch ports.
-> 
-> It uses the ETS qdisc interface, as ksz9477 does for the same setup.
-> When ets was chosen there, the priomap problem described below was not
-> clear. ksz8 uses ets the same way. Solving the priomap problem in
-> sch_ets later is likely simpler than moving these drivers to another
-> interface.
-> 
-> By default, the driver sets all queues of a port to weighted fair
-> queuing (WFQ) with equal weights. No queue is served before another.
-> 
-> To enable strict priority on a port:
-> 
->   tc qdisc replace dev lan1 root handle 1: ets strict 8
-> 
-> The qdisc must have as many bands as the port has queues, eight on
-> this switch.
-> 
-> To go back to the default:
-> 
->   tc qdisc del dev lan1 root
-> 
-> These commands change only the egress scheduling of the port they
-> name, also for frames that the host sends on it. Frames that the
-> switch sends to the host leave through the CPU port, which stays on
-> WFQ.
-> 
-> The ETS priomap is not offloaded. The figure shows how the switch picks
-> the egress queue of a frame that leaves on lan1:
-> 
->  lan2 (ingress), forwarded frame          host, frame sent on lan1
-> 
->  port default    PCP        DSCP          skb->priority (TC_PRIO_*)
->  802.1Q prio  (trusted)  (trusted)                 |
->      |            |          |                     | priomap
->      | pcp_to_tt  |pcp_to_tt | dscp_to_tt          | (TC_PRIO -> band)
->      v            v          v                     |
->  +------------------------------+          +-------v-------+
->  | traffic type (TT)            |          | sch_ets band  |
->  | DSCP > PCP > port default    |          | strict: 0 1st |
->  +--------------+---------------+          +-------+-------+
->                 |                                  | software only
->                 |                                  | DSA tag, no class
->                 |                          +-------v-------+
->                 |                          | CPU port      |
->                 |                          | default -> TT |
->                 |                          +-------+-------+
->                 |                                  |
->                 +----------------+-----------------+
->                                  |
->                                  v
->                      +-----------------------+
->                      | TT -> traffic class   |
->                      +-----------+-----------+
->                                  |
->                                  v
->                      +-----------------------+
->                      | lan1 egress queue     |
->                      | strict: highest first |
->                      +-----------------------+
-> 
-> The switch and the ets qdisc use different inputs:
-> 
-> - For a forwarded frame, the switch takes a traffic type from the port
->   default, the PCP or the DSCP. It then maps the traffic type to a
->   traffic class and a queue.
-> - The ets priomap maps skb->priority values (TC_PRIO_*) to a band.
->   Unlike mqprio and taprio, sch_ets does not set the netdev traffic
->   classes (prio_tc_map).
-> 
-> The driver therefore does not use the priomap to program the traffic
-> type to traffic class map of the port. It cannot check the priomap
-> against that map either, because the two maps have different inputs:
-> skb->priority values on one side, traffic types on the other. The
-> driver accepts any priomap and does not offload it.
-> 
-> Tested on an RTL8365MB-VC.
-> 
-> ---
-> Changes in v2:
-> - Link to v1: https://lore.kernel.org/r/20261124-rtl8365mb-ets-strict-v1-0-6ab01ad545c8@pengutronix.de
-> 
-> ---
-> Oleksij Rempel (2):
->       net: dsa: realtek: rtl8365mb: default the egress scheduler to WFQ
->       net: dsa: realtek: rtl8365mb: offload ETS strict priority scheduling
-> 
->  drivers/net/dsa/realtek/realtek.h        |  14 ++++
->  drivers/net/dsa/realtek/rtl8365mb_main.c |   8 +++
->  drivers/net/dsa/realtek/rtl8365mb_qos.c  | 107 ++++++++++++++++++++++++++++++
->  drivers/net/dsa/realtek/rtl8365mb_qos.h  |   3 +
->  drivers/net/dsa/realtek/rtl83xx-qos.c    | 108 +++++++++++++++++++++++++++++++
->  drivers/net/dsa/realtek/rtl83xx-qos.h    |   2 +
->  6 files changed, 242 insertions(+)
-> ---
-> base-commit: 81159a672c331993566a12ad8e07532b38355cba
-> change-id: 20261123-rtl8365mb-ets-strict-113214ad321a
-> 
-> Best regards,
-> -- 
-> Oleksij Rempel <o.rempel@pengutronix.de>
-> 
+Add L3 (System Level Cache, SLC) read access rate, hit rate, and miss
+rate metrics to NVIDIA Tegra410's uncore-ucf.json using UCF_SLC_ACCESS_RD
+and UCF_SLC_HIT_RD. On Tegra410, the SLC in the Unified Coherence Fabric
+(UCF) serves as the per-socket unified L3 cache.
 
-Realtek DSA maintainers, PTAL
+The metrics are placed in MetricGroup "UCF_SLC;l3":
+
+  ucf_slc_rd_accesses: L3 (SLC) read accesses per second.
+  ucf_slc_rd_hit_rate: L3 (SLC) read hit rate (%).
+  ucf_slc_rd_miss_rate: L3 (SLC) read miss rate (%).
+
+Clamp the denominator of ucf_slc_rd_hit_rate and ucf_slc_rd_miss_rate to
+max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD) so hit rate stays <=3D 100% and miss
+rate stays >=3D 0% under counter multiplexing or boundary skew, while
+keeping ucf_slc_rd_accesses on the single event UCF_SLC_ACCESS_RD.
+
+Signed-off-by: Chun-Tse Shao <ctshao@google.com>
+---
+ .../arch/arm64/nvidia/t410/uncore-ucf.json    | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json b=
+/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json
+index 9cb964f7c53d..8df2498da49b 100644
+--- a/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json
++++ b/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json
+@@ -760,5 +760,32 @@
+         "BriefDescription": "Average SLC-to-memory write bandwidth for rem=
+ote memory, for traffic initiated by a remote socket.",
+         "PublicDescription": "Average SLC-to-memory write bandwidth for re=
+mote memory, for traffic initiated by a remote socket. Includes write-backs=
+, attributed as described for UCF_SLC_WB. Data-bearing snoop responses to e=
+victions by a home SLC in another socket or a connected GPU's GL2 are not c=
+ounted (see UCF_SLC_WB).",
+         "Unit": "nvidia_ucf_pmu_"
++    },
++    {
++        "MetricName": "ucf_slc_rd_accesses",
++        "MetricGroup": "UCF_SLC;l3",
++        "MetricExpr": "d_ratio(UCF_SLC_ACCESS_RD, duration_time)",
++        "ScaleUnit": "1accesses per sec",
++        "BriefDescription": "Average L3 (SLC) read accesses per second.",
++        "PublicDescription": "Average L3 (System Level Cache, SLC) read ac=
+cesses per second across all sources and destinations. On Tegra410, the SLC=
+ in the UCF serves as the per-socket unified L3 cache.",
++        "Unit": "nvidia_ucf_pmu_"
++    },
++    {
++        "MetricName": "ucf_slc_rd_hit_rate",
++        "MetricGroup": "UCF_SLC;l3",
++        "MetricExpr": "d_ratio(UCF_SLC_HIT_RD, max(UCF_SLC_ACCESS_RD, UCF_=
+SLC_HIT_RD))",
++        "ScaleUnit": "100%",
++        "BriefDescription": "L3 (SLC) read hit rate.",
++        "PublicDescription": "Percentage of L3 (System Level Cache, SLC) r=
+ead requests across all sources and destinations that hit in the SLC's L3 c=
+ache or in a peer requester cache.",
++        "Unit": "nvidia_ucf_pmu_"
++    },
++    {
++        "MetricName": "ucf_slc_rd_miss_rate",
++        "MetricGroup": "UCF_SLC;l3",
++        "MetricExpr": "d_ratio(max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD) - UC=
+F_SLC_HIT_RD, max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD))",
++        "ScaleUnit": "100%",
++        "BriefDescription": "L3 (SLC) read miss rate.",
++        "PublicDescription": "Percentage of L3 (System Level Cache, SLC) r=
+ead requests across all sources and destinations that miss in the SLC's L3 =
+cache and peer requester caches.",
++        "Unit": "nvidia_ucf_pmu_"
+     }
+ ]
+--
+2.56.1.987.g2ec0ab4260-goog
+
