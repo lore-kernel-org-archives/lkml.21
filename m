@@ -1,69 +1,164 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772300;
-	b=p6q+mAC47oW2+/KvUbr4CBXshWXy8J8jH9qU+E1xOv/14bJXenbWAUchpDmgQtk29Kw0
-	 b1cNnl5FonhrF5gBSJl8yPPuLudYbpycJaMep19l5pVXGu5EyPXchbrCDJD6s9fQjgjPk
-	 WNCxd7TIKIglksRzdHwIYmG/iar0bm+KP+wYUB9GOw9fOtiTv6uLeiJPuXjiJ25FMV9cA
-	 tJU/LX4GWDojNOAb81P9JrAPaTy54OhAc69VMDszymXu+9QjF1E2UAKH3xTfBUFjlMEWU
-	 hNhhrNCmNjv2rTOCASaDRJ29D+eENCSCE28hifGKy35cDIti4txyo9721ikIwQvdaPw==
+	t=1796772343;
+	b=1dRhcRxFA/kNY7WKTuWyxPb8iO0UKv7ui9/B/q9AvQM583JDh0+oSicNJl2VXeU4x6Im
+	 rsDyOh9Rg2qdgN58GuIhhApNG2qMYOd/7SN81dknJMsPmi9Y/C22CX3XuB8OTE1MOvfpD
+	 KOKd67+C2jDSAGaf6UYMLMJg9PjmplTU9gyz1wOAkO16OcFHGgOQKfYwh5UKyiiMOGSpi
+	 3oNGfGpow29BVVBxM9GeKUkUkuE2qUCqNdtDD0KOn0JSiZXGiPGBZNqMOf/CetyigqnJv
+	 bqWk+plTq94SK9ZKx82ADjrV2S+Qx8hGhuSHzW1I5Qnlee88i0nOimKNUuydQepDwmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772300;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qH7HQrvbarG5kvbTnEd+olVCJOlB+2IH+o4vCjvVPKI=;
-	b=Gjk8wUYJw4MQY39L8UZKGIGBH7W8Xp14PIeycsH2ABi0x3Y/m3b+BYz7D3tLcf+RRM4q
-	 iyEhN6WCkUY+mRBFGlmc+VOBlloK8zEtEZ9Xs8AyW2AcR3dqaWch+3biV/RXvpwn2BdLA
-	 u9uiRh5IiDc3iS845zjy83gb3bRhSZkszXTLq6RvPpe+h/TCI/BcYE5+LpdzCDLHWfbH4
-	 t6MIn/3I0+5OKbl5s7w9G37gBe9RxPSsd+wlXkVkUkAbejca2tJDDIwaAHJhCYqyhhRlH
-	 jlN40n43+PCcL7uukh+yxdfVgPPOCiyDfsUSHqsAZRoB+C9j/S5PsCjuDIrLl6KmoVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772343;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=xav0hXWa2SGK9ctH9o+lvdPVyNc7CJN8g14rCxHZEao=;
+	b=NsYkKvSba0F81NY7y8RiFBxZ2DXD+xkfZM8vHEs68iz2YghzL5V/pb2VRV/AQk8vAQms
+	 qQFKo8W6XtD7FWlCLnj5dBTzmhup3CUueysfeIgwNwTYjlFQ0ks/2vOpwrCCgD5WwbM1L
+	 1TWhjxj9yqiNa4NI0UF+Gfl3NHRjFpBXo5BSkZItrGh8/Xytd3XYsgbuzXSxIdxiqV9ts
+	 HYK2oQh7THyQkg9nYcNSHpNi1Q/2EQFa0rO8v1X/L104jXFPKK7dlErFalxzKMueFtcw4
+	 Au3Kk1Lp6iL8uTZxe+7rBUxVHC70F1x0ui4JKjmpUruXWeB3sdUESxfbcz8dvCwAWPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MJdMITBa;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=themaw.net;
+	spf=pass smtp.mailfrom=themaw.net;
+	dkim=pass header.d=themaw.net header.i=@themaw.net header.a=rsa-sha256 header.s=fm3 header.b=X4Nrd92T;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GwWl6Cej;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E14606A31D;
-	Tue,  8 Dec 2026 23:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E14606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB3C606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:25:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB3C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=themaw.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=themaw.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MJdMITBa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796772299; x=1828308299;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qH7HQrvbarG5kvbTnEd+olVCJOlB+2IH+o4vCjvVPKI=;
-  b=MJdMITBaKA7LB7WP7MdvJl+wZa+eC94I0zgbepzeMx03A+lgXP18HxRW
-   CxBIDpTBUGJMoYQPdoqew8agr299fVzsD6+cuHAkPVOxzAtnWw5k8ZEDF
-   p0qltbeL5rh+JI/o6WLgSFqRvYJGbaX6g1T3Qju4tS01ijO6ELzEfmp36
-   3AMmVcf+I/7PkOS2Jko1UI9rqmeNsBs4tkHOimANyojRf3IhxaCBB+C9m
-   zFgSBDJAU3+X7cPuNhTEAAKDak6jVDCZo0nHmqjHBFansunsKRorksd+z
-   KEwmk5+o+A/s8YOTdp2spnUO8sNQdcrESPoa2tSV3BfR19GPsDtBidxnF
-   Q==;
-X-CSE-ConnectionGUID: jWv0Bu97QQC3NAAW/eGoOQ==
-X-CSE-MsgGUID: vscScDt9SxqfEUNGqwQa2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5715545"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5715545"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:24:58 -0800
-X-CSE-ConnectionGUID: OXGXvsxMS1OmEVWNOYAAug==
-X-CSE-MsgGUID: WfGtnyhoSFaO6whjbyO7dg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14925466"
-Received: from jmaxwel1-mobl.amr.corp.intel.com (HELO [10.125.108.220]) ([10.125.108.220])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:24:58 -0800
-Message-ID: <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
-Date: Tue, 8 Dec 2026 15:24:56 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=themaw.net header.i=@themaw.net header.a=rsa-sha256 header.s=fm3 header.b=X4Nrd92T;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GwWl6Cej
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.stl.internal (Postfix) with ESMTP id 3EDD71D002BD
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:25:42 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-10.internal (MEProxy); Tue, 08 Dec 2026 18:25:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=themaw.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1796772341; x=1796858741; bh=xa
+	v0hXWa2SGK9ctH9o+lvdPVyNc7CJN8g14rCxHZEao=; b=X4Nrd92TW8ZwbMZFCN
+	FavYnd6KqFkchIWpXN86OwZRKWoki047b0PATf8pOPg5mHt0cnAq4Gr53ZeJVpNr
+	PQkyUTJPwOlfmWKrfsz8aMJvmeYbjjZgj0sRq6fCMI1J82auuk8B8mDobAbr5Uj2
+	s//TDVerg5ymmTFA6r4MQ6MCDnxbKA+MO3M+Frdspw6nPrXXHhdN5TEqTD8nBa6D
+	GtNgPk1ISh1QzPTwjq62QW4AgjVlzjXHYEZ0vF60P4iLqfPGppZneboFw3jEtIxR
+	bmSPhuOgSvb60Y7wZbYiDhRX9i8KZw/0hSkMTZz2bMKQNPfPWmmde9IGDMAHZnoV
+	0fjA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796772341; x=1796858741; bh=xav0hXWa2SGK9ctH9o+lvdPVyNc7
+	CJN8g14rCxHZEao=; b=GwWl6CejLKYgu5pH99dBkjEhxmSyGGamlBj9YdUzDRbh
+	ms9OWpu7M86tTnSt6/yTFFcPQDyFA0AEwcYAhZXwonTSouNNdu1ZjcrLvMGr+X+W
+	IP95dcDLv7aoJg6TLweDdyI0QLbmG48Ss5KGsv0OqnuR+53/ArvBtmVgGrPZJZRd
+	YC28TY0tQj80aSS/2ulUz4c9XijVaY1LKSa8r0SRF3Bt8X8ym7JAPcL9an/8R7Cu
+	zwuwUdwVUOYaILnqnY7OMs1klmakFYRYBAZn1MEaqe0sCD5e9TPHbjgvBumnXyLi
+	98DQVM7xLtR9A7vCV+z553zCIbPRAWK35eoMHnhc6Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=themaw.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796772341; d=themaw.net;
+	mf=PHJhdmVuQHRoZW1hdy5uZXQ+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:rD83KM1NIBp8TuC1B5KYWo64O9gBdEvOMCVtwRPMHJfjpyO
+	8iS5UgmXQckFPV4H0wNQ7+w4C0QIVJAUjITMX8A98xym48Y66QxTtElOSR/lZTBt
+	GgSKj65oXgOgw9b8Qxo2M+t43jtUvvWwFzWpTzKIb5Z5U6ClqjkcCebdDEs9ly1E
+	xnQAiD7B0TTTu5/5RmsmJThC2cMIsOK7oaUCBxkqybUMicas9wYHBsz2dxAidt+x
+	NRUMN571XfbzhCf0NsNnKSSYVkC/S8EJV3kwBXweK8QfX2V8Smy6dRkY1/TxM7ev
+	tISW76XMPRFflKfAndyBS2AM349Iq71urf2uDEw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=autocrypt,cc,content-transfer-encoding,content-type,date,
+	feedback-id,from,message-id,mime-version,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:+YJ2pRQi0neYN77ibAcGV9Z5JHwGrExaJhsrqImnaoY=:xav0hXWa2SGK9ctH9o+lvdPVyNc7CJN8g14rCxHZEao=;
+X-ME-Sender: <xms:9ZEYa-3q7e7UYdErYy8NCLrt2XJgePd_IJ9ullHKe1n5C_FPazSzoA>
+    <xme:9ZEYaxN2a5-i_VyCvdbP4sSMUJEMss2Qg0Nx02CMJHSeQ16fV0i7jGc_HtEZS8l5H
+    JHc3iVbtxwyJ4nwMygaL7yzSMdj6TmV33sd5zff_3DKS9ZX>
+X-ME-Received: <xmr:9ZEYa-1hLS5evCZtX6q_VgjiTo8cCB1_tss4x19mE_2ZWqTL8wYN3_6qBDeStIcewEFjU55ySxze_YOBtgKItgvS2Mszk1pVGjZC7fWMsu-n5HFW2ma7yFs7Tw>
+X-ME-Proxy-Cause: dmFkZTF+FL76Qz7gUZ9Cfb7WIKphRS452k8hiO8+iqU8PVwUYqW4OQ3kCiL5A9noiFM+UD
+    vebrWYdIiq/OvE1clxWUa4wem5nNrTaXYL6a02cmEEGPKoBd7wWquQuJxmbzTkM2FxaLmo
+    9wB6p3Nky9wlh0/WFOFYt5QTlKzlwrRRaJJSKq1P0ON2K0Nb3BE/k/FK1Js1dS1Q4UyMOF
+    av6PKHX8BSeYGEY4j/yCmJ+QtsG3tgUHKIB70DNClyUDie9FcwMwqOUSprxidSedCf1PpY
+    HXYSToPk4RpaEPsOT0GZcTl5nU1ZXYixh1pGJ53b4nmfx+Veb6TXQmurWefiABQzJn+7ok
+    elVMHFVWhKXOwDGTfqhkTsvwPrcmpW0+2B59r2IET1PXBHwTEFVSlGXnvb2x5SVuG7ZLfi
+    ji7XzyRyayj97WjAKzdS2B/MI5Ponah7XcjBcDOXEfBxuKqWsGwpF+iQg1kYpHtNCay0LR
+    6KA5zBemSbQ7E4KFKF8ICGAAD9qJd4wIXhsAB3pZGAkS29y6vh+cu36MtuDg2NpPWkmvMx
+    HuIEIUpFniTzO/vVoB//uQqC+puNZ+ymWu6BSN19mqhY5t3klCn51lG9P7XTKfMOppYkwm
+    FXpSfFjbfb46rt0aN736kcrIYCwjIRTgzw8oC0LjAHiTpZmoVAJxzVn/uyuQ
+X-ME-Proxy: <xmx:9ZEYa4Fg-J7cVobJfw1QTc9sDXkCOHRTXeDY-eTu1iV1pGY9OJXINA>
+    <xmx:9ZEYa74KSxncfvi_CMckethTyvW4-1QEBuyxAJ1ahudojxYQrLI1-A>
+    <xmx:9ZEYa-tU4rR3kqr5diS_9q8NCKg6WN1KlShu4t9VEimZgXFiBH1Gcg>
+    <xmx:9ZEYa85_jhz-CaRLx2dC3cw9N2nfc9IMEupgziIGBRQIuY5_Ad19DA>
+    <xmx:9ZEYa8IcKlCfwCtAIf0fggVqw4GPi9gbQLuWFQjlq8-VBc0qbYxwZBjU>
+Feedback-ID: i31e841b0:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 18:25:40 -0500 (EST)
+Message-ID: <d2b1e90b7537a679222989add40e0c7190199b80.camel@themaw.net>
+Subject: [ANNOUNCE] autofs 5.2.1 release
+From: Ian Kent <raven@themaw.net>
+To: autofs@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 07:25:36 +0800
+Autocrypt: addr=raven@themaw.net; prefer-encrypt=mutual;
+ keydata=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
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45app1) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,160 +168,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
- access
-To: Derek Parker <deparker@redhat.com>, bpf@vger.kernel.org
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- mhiramat@kernel.org, oleg@redhat.com, peterz@infradead.org,
- rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261208213000.2441599-1-deparker@redhat.com>
- <20261208213000.2441599-3-deparker@redhat.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261208213000.2441599-3-deparker@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/8/26 13:29, Derek Parker wrote:
-> On x86-64, register numbers 0-15 select XMM0-XMM15. Copy the low 8 or
-> 16 bytes even if the task uses AVX or AVX-512. The upper YMM/ZMM bits
-> are not returned. Return -EINVAL for register numbers outside 0-15 or
-> any other length, including 32 and 64 bytes.
-> 
-> Read from the task's fpstate. Save live registers first, without setting
-> TIF_NEED_FPU_LOAD. Sampling should not force a restore on return to
-> user space. Return zeroes for an SSE component in XSAVE init state.
-> 
-> Check for an active fpregs_lock() section before taking the lock. On
-> KVM guest exit the fpstate pointer can already refer to the task while
-> the hardware still holds guest registers. Checking ownership under the
-> lock alone would miss that case. Once locked, reject kernel FPU use
-> and guest fpstate before copying the register.
-XSAVE and the FPU code is ... not nice. We're going to need
-substantially more motivation than that to justify something poking this
-deeply into its core.
+Hi all,
 
-> +static bool fpregs_lock_active(void)
-> +{
-> +	if (IS_ENABLED(CONFIG_PREEMPT_RT))
-> +		return preempt_count() & PREEMPT_MASK;
-> +	return softirq_count();
-> +}
+Unfortinately release 5.2.0 had a bug that slipped through testing so a
+new release (that includes the fix patch) is needed.
 
-This just seems like pure voodoo. I don't even know what to say. This
-might actually _work_ implementation wise, but it seems like the most
-fragile of fragile hacks.
+No other problems have been reported so far with release 5.2.0 so this
+is the only change.
 
-> +/*
-> + * Read 8 or 16 bytes of one of the current task's user XMM registers.
-> + *
-> + * Save live user registers to fpstate as fpu_sync_fpstate() does, without
-> + * changing TIF_NEED_FPU_LOAD or forcing a restore on return to user space.
-> + *
-> + * A kprobe can run in the middle of an FPU state change. For example, on
-> + * guest exit fpu_swap_kvm_fpstate() switches the fpstate pointer back to
-> + * the task before restoring its registers. Reject nested fpregs_lock()
-> + * sections before taking a snapshot. Under the lock, kernel_fpu_allowed
-> + * and is_guest tell us whether the kernel or a guest owns the registers.
-> + */
-> +int arch_read_user_simd_reg(u32 regno, void *dst, u32 len)
-> +{
-> +	struct fpstate *fps;
-> +	struct fpu *fpu;
-> +	void *xmm;
-> +	int ret = len;
-> +
-> +	if (regno >= 16 || (len != 8 && len != 16))
-> +		return -EINVAL;
-> +
-> +	if (current->flags & (PF_KTHREAD | PF_USER_WORKER))
-> +		return -EAGAIN;
-> +
-> +	if (fpregs_lock_active())
-> +		return -EAGAIN;
-> +
-> +	fpu = x86_task_fpu(current);
-> +
-> +	fpregs_lock();
-> +
-> +	fps = fpu->fpstate;
-> +	if (!this_cpu_read(kernel_fpu_allowed) || fps->is_guest) {
-> +		ret = -EAGAIN;
-> +		goto out_unlock;
-> +	}
-> +
-> +	if (!test_thread_flag(TIF_NEED_FPU_LOAD))
-> +		save_fpregs_to_fpstate(fpu);
-> +
-> +	if (use_xsave()) {
-> +		/* An absent init-state SSE component represents all zeroes. */
-> +		xmm = get_xsave_addr(&fps->regs.xsave, XFEATURE_SSE);
-> +		if (!xmm) {
-> +			memset(dst, 0, len);
-> +			goto out_unlock;
-> +		}
-> +	} else {
-> +		xmm = &fps->regs.fxsave.xmm_space[0];
-> +	}
-> +
-> +	memcpy(dst, xmm + regno * 16, len);
-> +
-> +out_unlock:
-> +	fpregs_unlock();
-> +	return ret;
-> +}
-> +#endif /* CONFIG_HAVE_USER_SIMD_REG_ACCESS */
+There was also a mistake with the 5.2.0 release message not updating
+5.1.9 to 5.2.0 which is also corrected here.
 
-Could you talk a little bit about the decisions you made to implement
-this with so many low-level pieces of the FPU infrastructure? Are there
-no other similar users? Was there no code to refactor that can has a
-similar role but can be reused for this task?
+autofs
+=3D=3D=3D=3D=3D=3D
 
-Can we make this feature XSAVE-only?
+The package can be found at:
+https://www.kernel.org/pub/linux/daemons/autofs/v5/
+
+It is autofs-5.2.1.tar.[gz|xz]
+
+No source rpm is there as it can be produced by using:
+
+rpmbuild -ts autofs-5.2.1.tar.gz
+
+and the binary rpm can be built by using:
+
+rpmbuild -tb autofs-5.2.1.tar.gz
+
+Note that some of the foreign language descriptions in the spec file
+cuase a problem which is easily fixed by removing them:
+
+Here is the entry from the CHANGELOG for the additional fix:
+
+- fix map type check when reading master map.
+
+Ian
