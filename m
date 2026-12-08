@@ -1,118 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.17
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765652;
-	b=sHzS2JrxqBkTG7VFbN9rhQyf1onavz4el2zEoRaLGDEXqzxA3GBRPKiOXBDpLXIiVa3k
-	 sj9PiH3Mv1OgE1s6Xkeabay49dloox1pIzxYVVYeJTQjS9O9GE/Qhih4EgWo/MR9wwApb
-	 5pbCvYYk2UegspO98yc5AnjWnN5jb+cEAe5Ya+hxgST1zlEQ/CkN64Fg/rK8I1AKmKZAl
-	 vOqPvwVq2xxevgelo0pF+pVRiVQ5XaJo3rvjLPoYtf0JnnrvnEqjGUmGpd+Gt4Hs2yatI
-	 g6SCCt/kIXNpQ0WVSlrU+2Xsl4Ixlt7fSVmjFMUE+/L9Sc40aI8276lVit/KAxnkT7w==
+	t=1796765655;
+	b=B5ruJemzDD3UkADgdF5hsbVeBm/yGYfeUsLvqgGCPjPHaATptSkt1D0+hCEZUOseagO6
+	 o/SudBqDNji513Sdk1Rb53y4mufKxU9wch3pAToBceYkGIKpEQ7kBRBcmLd7q8CNS1FNs
+	 Tt7j508h9m5mddF4dVSHd3MkFxCTZ4JbEF2HRo4GGcUh1Ok4WJDjL+zVVfbou/qorYEuN
+	 28i6aaUsyQMo2o4ynzP/uYuGsjfe/O6q2HJhbgg68F/vwpKaT2/DfgshtT4Fq7NbdP4oy
+	 3xmBPOv4Bev3MCrXPk+bXrSBMMqKMhrNn/AQ3u9m3UcgwF90Jb0DPpHOMKXx/6cIcgw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765652;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:X-CLAM-Verdict:X-CLAM-Score:X-CLAM-Description:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765655;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4keQXP1NBMvPvGmEfHNi4G7akOa2sl24N2fE+QXNT50=;
-	b=LUc16QYSWdwdsIFC8qtrxiY/HE7/aWb04yZLagnrtD8MwChs61YUJQRDSn4SEUp4N2VT
-	 hDDXDdV6sjajYYLmaL3LqXNXG+1Cbex0FHYKIi203pMRflYChMHA2qqTxDYD8fys8Whpr
-	 t6eotOv/1EU1zGQjpEF0rmuY1dNidNKcdczLnyRoCcyJ0Il/n9EbZtvcmVCSuVJEMPnb5
-	 j2m67qK+yMJBUy5DhOdkCZYrkyzMD1S+QlDn7msDnZ/lDQs9krCtCi+m+U4QOyHeg1gSd
-	 wi/djAGxaJ8a51VOE8SY2aJ3q1vP0bp+c3eXAgKZYQiryNQTSg6iBTa3hOosZyIum6Q==
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=IKm29sTphn8q6dLnMejKA5pmJz3IvXE92LsQHuA8cPs=;
+	b=I4tOZVxWRyDSzJyw55KLajvlXuXB7r+8OZqbf4eKvMAROmpg3XSkfenpxm2WzZLiunKT
+	 a2Ciq5YZeC7QLiRcyYtiRJ+GO2kttTLpCm7KwGAlIZIg+t7jaFNkoZ4hg5nvpEqOJvWCr
+	 +iM3zzogsOiAmKvyfv+3R0ALogvqSSIrZzXw7JxaipBS/I8H/dV7BhVOeqzMyOfg6ubTS
+	 7IaHZFTseIbBahVBl002vHOoNzc4ulM8a8D3Ub6f3in5mOKbvY6fzEDqlygiiimKGyjh8
+	 dmceJ+EssiaDoH9nEFXBu8LQNygJk+D0pnrUP/TS6UOOvTr+73ZKTrICk3bzlUku72w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=philips.com;
-	spf=pass smtp.mailfrom=bbl.ms.philips.com;
-	dkim=pass header.d=philips.com header.i=@philips.com header.a=rsa-sha256 header.s=selector1 header.b=PGaIMkbz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.17
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011017.outbound.protection.outlook.com [52.101.70.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AiabYMpM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A57606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0A57606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=philips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bbl.ms.philips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA460606A681
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:34:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA460606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=philips.com header.i=@philips.com header.a=rsa-sha256 header.s=selector1 header.b=PGaIMkbz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AiabYMpM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796765655; x=1828301655;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=IKm29sTphn8q6dLnMejKA5pmJz3IvXE92LsQHuA8cPs=;
+  b=AiabYMpM0yQu+VjGkfz/oAzbY21tmLeghP/yCe5PYMsbxqvWOhUYG/rX
+   76nwam940fd5jH7A/qy204U1EaKEwKOAXC6/OJ6SRfMXLavidPn+2d7dZ
+   vyqGZjl0fGlr7PB4619XvfTPQ2S0cMwIELULJlqxnXNHyULi6x+rT+5lf
+   sSFpoQXDyAtux7YJh/6Rk5jGMXOcMzpoe4GAIs9S5XvP1vsAseczMhI/G
+   zvy7GoXvrEhbfgOeByO+fPVS0TTkOmSUi9Ojk9jDTaqkfnOjwUkHzXZ0k
+   IiohDNe7fx6+TWKKGlCLgOzZwmtGtoTRv1HPZ2VMdJu47efiIN1PGI6ow
+   A==;
+X-CSE-ConnectionGUID: 1+NAVt1iQnOTzsnbxuigCQ==
+X-CSE-MsgGUID: jneYC+dNT8SwmCJrHbHwvA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5743211"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5743211"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:34:14 -0800
+X-CSE-ConnectionGUID: ZN0LTSkRRRuTdrxYSQ1Buw==
+X-CSE-MsgGUID: fIywiXL6Q7KaqhZzH4vYAg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15209157"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:34:14 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 13:34:13 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 13:34:13 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.53) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 13:34:15 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PY1N2HM5cCK2QInTFUmsttcGVcU8w6EoXFfnKjhkZw+icK98WR6t9iAWmKZ6SsaJawvxP0vqlwXfC9xia0QHV7mFO3nLbVY3qtbupKMiU/A5ZtdbjnlNH2xt6Ngw6PuWgkNcjmI74xvwtKOrRjEm/2Gn4cZTcD1eCrKgIDygyE/MY+irIdR5r/DZWE2OPC+wuRei2OPW66+bpkYwkW/VZ/goh2z3yDZQsV76LkdnsTAF/ORH4G9leediDbuFzLdyhgWp+82B+Vckh3zgRKNd19IXux+yW8H3RPVjPbDB6u766j5yuVkPfokaW0K9Zw3DT0/ZAt3vgqfkvFCG2VvXUg==
+ b=Yzmz9l6xoyh+mRxsKuHVpcNO/xUVcBHLD3mcIXRB9erKfOB8tMjCGVtx8tRk4nv1yiMg13j/zEYekzAoagEZekjqSRSs2Cmwo0bOiYdjmBxRa5kKTWDEOU9cyMDKVdLWF7mxmg9x0BaWnY34rLqNsc4554JerzKCoYvcyFMuO8BcIlWxDVUA1HAkMoF+qMZO0bFGDOszNmyqMDnDKf2YtNS3sqX8HoDZTPzSflwCkx+Sa748ZRoyWs2MtNEA9/0MV+VRHHRUqWRnql6t0zZa9T/Ce/E0ioBoixbpew8XPVk1cbjTtCoGdJT+RuCfurpO/Zt7uv6GJ2cPitH66EyNMg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4keQXP1NBMvPvGmEfHNi4G7akOa2sl24N2fE+QXNT50=;
- b=B55YSWM7x+2bJ+4ELkZPaMMhjpA3XvgDA0Ef85U1X9QID1+DX7zMXoUwUnKUp6HiP1ZUKoWXprUrq1zQBEjcPWiv2FMP9REZGfS9hHyspg7MLVlqJ/+HY7G+iHCwxykpj/kUvguGvjhLuDZcPPQ/pT2QxVkC6+HJYDoTlPUKX4s4jqU6V54jGrK/i8+wNEHGebzLaWQJWOab4C2W3KA/GCA/jHvo2A2iE8WMCSP8x7PngHmXPhKKWEOF3BybwQOWPCxj/pcfR2LidZVU6QdaqIyDXh8DyOk33NnZeqyzBDSGIuodG9ZGJSsCi3sGMR7CjMjdgvglxR8RsB9tX4SDLw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 3.248.88.141) smtp.rcpttodomain=vger.kernel.org
- smtp.mailfrom=bbl.ms.philips.com; dmarc=pass (p=reject sp=reject pct=100)
- action=none header.from=philips.com; dkim=none (message not signed); arc=none
- (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=philips.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4keQXP1NBMvPvGmEfHNi4G7akOa2sl24N2fE+QXNT50=;
- b=PGaIMkbzngx7GgcAnq81Hr+0MD/+rS3v4tBOZ5Aiun9wzw5aRfNrxIAQ5hvvnCSi0RGHWUScSWNXSUvOfgilfrEF4x1mmVMUblVN+aXOIofQBUqLtZdxOitylhMX36HVpCvFGtiadq61rp442sNnV8PYts3ooFwn2kA0Okq3EiQ=
-Received: from CPBP307CA0021.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::14) by
- AS2PR10MB7501.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:593::19) with
+ bh=IKm29sTphn8q6dLnMejKA5pmJz3IvXE92LsQHuA8cPs=;
+ b=zV3TXywVwu5Tv0/2imI1+nMQBwtSmIHFzFCCiXJg3MGzisrcpCfsJ9rW+7Z+Lyc6HBsXWcvYAXnT7Foea6wOxLvvXTHcXvmV94l67Kk5oPpTJLCBLVZ4zkWX9Jokmhgo4vv1zEZkMoOS0sBiEJ8+qoZjQQPS34s1JrmXI2Nfs+jAdMj0SU6vcCCHkxPCZlRSfnzbac7uD6fEWe8oFiC72WBy94jSBVdL0pZKBSc3VtlB2WyW40bRYwyf6SKKx9+ZWu6Njb/iQr/s7ZB8IDr1UAqEliHXiin3OtORmJD58LqCJWJYui/9uIOQIj+sOIQN5wO4s6c3N6RE4RfvhcDmGg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
+ by SA1PR11MB8596.namprd11.prod.outlook.com (2603:10b6:806:3b5::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 21:34:07 +0000
-Received: from CPH1EPF0000051A.eurprd04.prod.outlook.com
- (2603:10a6:380:2:cafe::30) by CPBP307CA0021.outlook.office365.com
- (2603:10a6:380:2::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 21:34:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 3.248.88.141) smtp.mailfrom=bbl.ms.philips.com; dkim=none (message not
- signed) header.d=none;dmarc=pass action=none header.from=philips.com;
-Received-SPF: Pass (protection.outlook.com: domain of bbl.ms.philips.com
- designates 3.248.88.141 as permitted sender) receiver=protection.outlook.com;
- client-ip=3.248.88.141; helo=ext-eur1.smtp.philips.com; pr=C
-Received: from ext-eur1.smtp.philips.com (3.248.88.141) by
- CPH1EPF0000051A.mail.protection.outlook.com (10.167.241.229) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 21:34:07 +0000
-Received: from smtprelay-eur1.philips.com ([130.138.84.184])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 256/256 bits)
-	(Client did not present a certificate)
-	by ext-eur1.smtp.philips.com with ESMTPS
-	id aoGKx8rjwf0UDb2p5x6WAf; Tue, 08 Dec 2026 22:34:07 +0100
-Received: from mail.bbl.ms.philips.com ([130.143.87.230])
-	by smtprelay-eur1.philips.com with ESMTP
-	id b2p4xpDuObtn9b2p4xioeq; Tue, 08 Dec 2026 22:34:07 +0100
-X-CLAM-Verdict: legit
-X-CLAM-Score: ??
-X-CLAM-Description: ??
-Received: from bbl2xvg1.bbl.ms.philips.com (bbl2xvg1.bbl.ms.philips.com [130.143.220.100])
-	by mail.bbl.ms.philips.com (Postfix) with ESMTP id D13551800B5;
-	Tue,  8 Dec 2026 22:34:06 +0100 (CET)
-Received: by bbl2xvg1.bbl.ms.philips.com (Postfix, from userid 2884)
-	id CEFEFFE0207; Tue,  8 Dec 2026 22:34:06 +0100 (CET)
-From: Vishal Gupta <vishal.gupta_1@philips.com>
-To: linux-wireless@vger.kernel.org,
-	jeff.chen_1@nxp.com
-Cc: francesco@dolcini.it,
-	johannes@sipsolutions.net,
-	kees+treewide@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vishal Gupta <vishal.gupta_1@philips.com>
-Subject: [PATCH 1/1] wifi: nxpwifi: fix dangling RSNX IE pointer in saved beacon
-Date: Tue,  8 Dec 2026 22:34:05 +0100
-Message-ID: <20261208213405.3621116-1-vishal.gupta_1@philips.com>
-X-Mailer: git-send-email 2.43.0
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 21:34:10 +0000
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 21:34:10 +0000
+Message-ID: <f9cb20db-41a2-400d-bd41-15a05eadc1e2@intel.com>
+Date: Tue, 8 Dec 2026 13:34:08 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
+To: Ben Horgan <ben.horgan@arm.com>, Ping Li <leeonion.muyu@gmail.com>,
+	<james.morse@arm.com>
+CC: <sashal@kernel.org>, <andre.przywara@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<fenghuay@nvidia.com>
+References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
+ <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
+ <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
+ <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
+Content-Language: en-US
+From: Reinette Chatre <reinette.chatre@intel.com>
+In-Reply-To: <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR03CA0071.namprd03.prod.outlook.com
+ (2603:10b6:303:b6::16) To SJ2PR11MB8370.namprd11.prod.outlook.com
+ (2603:10b6:a03:540::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,68 +138,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF0000051A:EE_|AS2PR10MB7501:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: ff0ab6fb-7d37-4401-5471-08df5572fd40
+X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|SA1PR11MB8596:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0177d440-39af-4e56-fd34-08df5572fef1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|23010399003|376014|11063799006|261009223027099003|18002099003|56012099006|10067099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	8RPoMneif5L1furX+F5+E4eAWBCSS3yim3GMSrjJYNOHpwpN3Sl5D43QbNtNEq6OW9mylUX/gR3h5osUzmbGbKRn5LQUCKBsuz6qyZJU6wpG+Wup9EP2WYgXOC35Kkl3T4FZ8taKtzHMsMkvNKOo4vNEPiPzU0rhNsOnSXAG+gjia+M6r4peOQVZDnuDXPRJljbYHEVXgrzHmdRhUCu+KvULOwDS71hOWyhWxwnWMZpPeOXs22vCIMih4IJXjIvsuF2tsVRAE37zI57hnTNLdpv/3VTbvew2D3cz34nnB3pfhGeJwK5o4PQ2x2k+tB+4ode1HvlUSmikYRVyYMHo+xYiAU+n47UvFvsVnX8KZF8FOMWZo6eVeEsQhre8i7pItcvxH37+u26w3Kowz3MJ2UJDH/CgS+LSxVDMp6kS/nd4xnCbMTrNP8d6xxMXyUUICm13lpSDCaZ/JtdpUBc+FWkLbvglkOkmWLdHnkspKPfnfDLT0ZCMvOP866uBCLGIi4/pM0IUD0B56m0Z/qgzsCwePIebSSDNiLvUHXbcYhnXxPTs3eJyUYBuwuonGCxKjpcMYuUvDVscM5+z9yt/o0GCAX/+aS4DUAFLx62+fhPvG17XgYyuTriiF3YVREkBIuyRllAWRL9EiG9KtDx72pnPMPxpgkLlUVhHuPMPfgA138Kz0hkwfZx2ZTLWp4p8tfi5TMiheFuBu663adluXw==
-X-Forefront-Antispam-Report:
-	CIP:3.248.88.141;CTRY:IE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ext-eur1.smtp.philips.com;PTR:ext-eur1.smtp.philips.com;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(23010399003)(376014)(11063799006)(261009223027099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|4143699003|11063799006|22082099003|18002099003|10067099003|261028144727099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: Sgly/yCIyqxSUjPjcuA/KyrYA5lHwJLITkPYnTbCB26xxWjt5vHmhQYViYz2Lqzq+6iOV6pUHebn3LGfXc7m3Q/jFAYBCYNF4LFP5/pdagR46kTDyEHppvlDr45UVGDu9YgrF2i9gsmZomr87LrTIMh5oB5geAmUjyJPgWz2vZ4IoeIQ+cVSMKvdmKfvCouwwlDBGzFkoGh3kfLYc87zeAyh0krplqVt782IW/c5JRr+KWx1ZCjc2KQXnk2k7l4idkdH2U2Aa4cUYvma1d6XEJ+MZgFVAc33g6pWtHpDUadOB2FaYtI8khP2BMAlF4Lfob35tVKSW7gWX9R0sTtpyurrGoiD2ezzFOCXjbqE/JJthM5BdfD+Z9dU94NRwDFRax/dzpZATXELjAulrgajDy93O3X9BJOf/cuJXn4gEL0nffkUHHZ5DRzvHljtAH1TI6G1Wj9u8PS5oelGYhPwIfj5aqRZuGGBCwAiNl737+dIcqXKxtzRGaMCef9vPT8T56YHrDgBWGa4jlVl7gxwTAW3K0nC1eKNBUEJuaMZmLd0hBFGhifTsRQMdlgQyNDSVsg7/cmW6xmpkHcbSNrLybFwWQGElgtQPAexQpb5+4F2AltvtYC9UEl0L0uxG8+EHgbWYT9iKjkwpIs/xs3ejYHk+juT/inVsr7PMSshYBM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(4143699003)(11063799006)(22082099003)(18002099003)(10067099003)(261028144727099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	YlyfOJSQnPqhqURKmYu3H7DiLKqf/zzbjLhjxHzvg05wyzwfIYLB5T9j/fYJMGew3J0l36rXuykIaV7bAYs0ULdN+vN2UvSSm5kalxVu9LS1XG0TXWhNb/GUS0Ta/OrBMWl/emzwBVAEPCPcvEJ6CYATQOIUdhd5GqQk5Nwq8rgCiOiApeZGK5M04niK8COQgCwen9lNPE73USDvGDNchJssfRZILLjoiY9PQM+tblH0XBkAqh/aDnirovdcg83ZQXa31tgytz+G8i+CWKE+kNasByUOafrvalAO1enTetQbEkEQ4WGAqumCp7PjKQqU2HbdoLG3RHPpWCqTVpqeKndYjMIsI51Jr7HEq8wVr5WqUdOTruTAv4Xl/c9TB6Y4Y5aBkm4IlTUodK9tb6+SscMLjt0QXgm7dndpZsDQuH8BMTKAzw0/PM5WTvcvpR62
-X-OriginatorOrg: philips.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 21:34:07.2396
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N3hIWnhNQzVqb2wyeVdhVW02dU9OYTA0NUtCV3c0eXlENTYxcGFRb05JU3hD?=
+ =?utf-8?B?dFNsWnVjRnR0akRraWROUnNwQ09kUkVVTy93ZWN5VkVXSmQ0VzFPUzBPakVN?=
+ =?utf-8?B?dE5HQlRUR2FMeU4wTjBzcm9kYVlpZXY0QkU1c1FoNXRCdGR4VTFpajR6SXpk?=
+ =?utf-8?B?SUZteU1uOVpRcFpYcTFiRUJPd2h6a0UrMEVQaVBreGVPcmEySjlLa0NRSlI1?=
+ =?utf-8?B?V3NKRTJFKzQyTGNWc2pTUDNIZldrWkxNTFJmM3JZRkJOc3p4OHRSRUU2RmFr?=
+ =?utf-8?B?UGJjTzZJVWNMczduOVRUMTJ3SDlYT1F0L2UzNlE0aEhIUkhCVmNhZFc4ZWJy?=
+ =?utf-8?B?ZGFMQjY0SitOTURkdmRmZ3lkRFZxWmxrZGV2OE9EdXZhTFpISFpnRkgyMGpY?=
+ =?utf-8?B?ZUN5SUdTbFlxVzYwMUVucVd0RW9DQStpc1dTRURGM0dpbXduVFRWWDZTOTI1?=
+ =?utf-8?B?ekg4Z2xPSWcwcWl4S041aTBtb1Z0L2drYUZuclVKMVNqa2tsN3dPZTNXU0lr?=
+ =?utf-8?B?T1Uzcy9VUFdxbjRlazFmTFZFdEFKOWM3elNSN3NsQnlTSVFBSndIcXBEc3lY?=
+ =?utf-8?B?bEhIOElqTGdtcEl2MXlPa0s1NXNCbkR5UkFwODZMb0w4RTlTTzRQbVExM2o0?=
+ =?utf-8?B?dFF2K1l1cGxwNitqVm5MMElkMkc5V0VYNlB5N0dkK2x0Z2JBbjNSUVFocXI4?=
+ =?utf-8?B?eXltQ1NMdnR5NlJOR0NsVWEweEVJSmtrQzdJQ2F4anZwVmlhNEN4bTB6NHVF?=
+ =?utf-8?B?VUFEVGxURzYwMFlrTGJRQmR2eXVlRVNpUjZxNFhYVEhwNUwraUx2enJCc3Jl?=
+ =?utf-8?B?bU9Fb1RMbHZNaFpyS29LdXNHRGlhaEluODhmNFFrMzk4UXJHSUk1VkdNT3Uv?=
+ =?utf-8?B?d2dyNjVzZzJUZFdweEpVYVRGQ00wZHBQQXFncFFqZUNCWWptNTVDQ0dCMytX?=
+ =?utf-8?B?UklrcXJOWWJOWTVYV0dMZFRTcU1sL3pOZUt3WG1nZW11V2lNRXJlU2k2dmdx?=
+ =?utf-8?B?TE53WVpyZVIwSXI2V0d0aCtVWDV2UkRhcFBnaU9ISTJDVmZ4KzRSTVNQMk1H?=
+ =?utf-8?B?R2I5cUd0V3FYVXpyRnVXZTJjMkRtV2RSZ2E4eE8vdXJTNFdaZVhjSjEzeDQx?=
+ =?utf-8?B?UjlJaFZYVVlEQVBpZUV4Y3NlckxRVW5uK25Ja2NkMUhHK0tDYWJzVHk2VTRN?=
+ =?utf-8?B?U1gvNXkvUnc4SE9QaGRYbnh2dnNQTWdVaWNwdVJzdStOZHJ5TmRWWVJUU1dT?=
+ =?utf-8?B?UmxQOWxGMXMvNnEzVGVVR2sycEpDR2txTkJZbUVWcjhENWhQVHArQlZWQ1Ji?=
+ =?utf-8?B?MWF6SG5PQjJ1V1E4Wjd3Ym5lOEphOGYrWittOU1HaytuL0wxYW5PNUdrY1RO?=
+ =?utf-8?B?VVo4djQwb1MxeXNBblA2dUk4ZEMxditsOUxXN0pFNTJlejBUcC9ibkQrRWRn?=
+ =?utf-8?B?Mk9RUTdVcE9YZUxpRUJDQVpURUVlb3pyb0xBcHh6UXRPQkk4U3BDMmo4ZDhk?=
+ =?utf-8?B?RXdQaENRN1RJSytFU3lScS91NVQ0VE9VTE5hUWZZY05wMUpoVHZlWUliTnNS?=
+ =?utf-8?B?bUhnQmFkaUpOY1lUV1JoK3NzQlFvaUx3L1E1T2Y0YjVpT21IUWpqTnlSNlJJ?=
+ =?utf-8?B?Y1F3YVVzYkhqbXpzWmVJNU9EKzZCSVhFbGdOSkJRVWFLOEpjQTRhREJIQVRx?=
+ =?utf-8?B?WUIvSVFaOGRYdUhiL1UvMnRRaFNRaFgrSnhOMi92MjBZczVhYXJpVERFZ1lW?=
+ =?utf-8?B?cHV2RitRaHc4aVlib0toSnRnd01sOS9RNlFPOWxkRnREYVJleXhodCtqbmdn?=
+ =?utf-8?B?b1cxNXQwTnBoL0VkUk4zd1loZ1VKbEhQVmFZeWprbklmSFVITzF2U01NWVFS?=
+ =?utf-8?B?K2I0dytaUjRJZVhxa1pIK1lzNFJxY1Irbml5bm5RNFhiTWYrMllxeFhwYm8y?=
+ =?utf-8?B?MG9DMFdQRzRHVVNkSVdleVRSbVpSVmFxbDVRZU0vanBqRkEwVC9CZGRyWGg5?=
+ =?utf-8?B?QzkwMzZvb2Z4cU80ditoVld2VmlyL1VRbDhLaE5xTDk2RjNEbnR1TExwVFk1?=
+ =?utf-8?B?ZzZhcjJVWmNOaE5aS2xTL09WZDhWMENRVWVhTnBjaUx4Ylpaay9FWFI2VXl6?=
+ =?utf-8?B?N1c3WkhzL01VRVRSMFF2ZEF1dlhuS0cyL0NpMmV1eDdrR09NUDVTSTZUVVFw?=
+ =?utf-8?B?SmJibFM0ZW9hK1kvWXo0K3drQkljekEzamdSc2V0dk13OVI1QkhaL1lTTWtL?=
+ =?utf-8?B?MWM5MWx3YVRPU1RualFqcEcwbm5jNndxMmNRVXhiV3dEdGRmajRhejA5cGZi?=
+ =?utf-8?B?a05ZUFoyckxlTW5QdSswTzJMa0t6NEI0Q1MvblBjOTYxeU9zRkZnZkVMZXFG?=
+ =?utf-8?Q?QZ/elvz/kTyXSF2c=3D?=
+X-Exchange-RoutingPolicyChecked: DJJSy4t5U7QB5X/KpPmsmB5oQG7HbMigYff7DoWvCKvqAvcSgjgpsR/rfC4q5lCHyxiIa5iy7+KnGZjkHzvjBBxTj/epFTzEzo5TWoWw5qS68Tydq61PJ8QuCEUu8e1unxOWD17h8zj5rNEzrTSVk0NIqiFb1xcId2HIW7ks81jg6HGUT+0J2cQPYtkk13edOWD3DhbQVe6RSObABnz3iUVUr/TVihe3H9O8FkaqpmPA+ZQ5Pqj+ZS3UnixR6qKsXpjucaUFayGeRJeYLPrwbVF5OU4hH9b/XF6e2a04uuOxLSYic8oyPrCgAmaCGC4I9kBrUQ4CV/oD+Cex4C+8hA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0177d440-39af-4e56-fd34-08df5572fef1
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 21:34:10.3264
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ff0ab6fb-7d37-4401-5471-08df5572fd40
-X-MS-Exchange-CrossTenant-Id: 1a407a2d-7675-4d17-8692-b3ac285306e4
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1a407a2d-7675-4d17-8692-b3ac285306e4;Ip=[3.248.88.141];Helo=[ext-eur1.smtp.philips.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CPH1EPF0000051A.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR10MB7501
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: IJAB8IHitbkzNn2WKjvwKyVne1VDDzuENOjJa3URYpxThePb4Uf3ao2fEFFL0aqu+DdbMdLaUkXlKwOYlR3dh4ddChrFyvMZs1z4Gk7PJWI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB8596
+X-OriginatorOrg: intel.com
 
-nxpwifi_save_curr_bcn() copies the beacon IEs into priv->curr_bcn_buf and
-then rebases each bcn_*_ie pointer of the current BSS descriptor onto the
-new buffer using the saved offsets. bcn_rsnx_ie is never rebased, so it
-keeps pointing into the temporary beacon buffer allocated by
-nxpwifi_fill_new_bss_desc(), which the caller frees afterwards.
+Hi Ben,
 
-When the RSNX element is present, later users such as the SAE handling in
-nxpwifi_cmd_802_11_associate() dereference bss_desc->bcn_rsnx_ie and read
-freed memory.
+On 12/8/26 11:17 AM, Ben Horgan wrote:
+> Hi Reinette,
+> 
+> Thanks for taking a look. Apologies for adding the extra resctrl context so late.
 
-Rebase bcn_rsnx_ie using rsnx_offset like the other IE pointers.
+No problem. 
 
-Signed-off-by: Vishal Gupta <vishal.gupta_1@philips.com>
----
- drivers/net/wireless/nxp/nxpwifi/scan.c | 5 +++++
- 1 file changed, 5 insertions(+)
+> 
+> On 08/12/2026 17:45, Reinette Chatre wrote:
+>> On 12/8/26 8:52 AM, Ben Horgan wrote:
+>>> On 22/10/2026 07:23, Ping Li wrote:
+>>>> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
+>>>> taken, but every other failure path of mpam_mon_sel_lock() returns
+>>>> -EIO.
+>>>>
+>>>> Encode the error with ERR_PTR(-EIO) in the guard class, so that
+>>>> ACQUIRE_ERR() reports -EIO as well.
+>>>>
+>>>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+>>>> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+>>>
+>>> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
+>>> the commit message to include a possible user visible effect where resctrl treats unknown errors as
+>>> success on monitor read.
+>>
+>> EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
+>> "Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
+>> that indicates something that can recover. 
+> 
+> The mon_sel_lock can only fail to be taken if the MPAM-Fb interface is being used and the call is in a non-preemptible
+> context. This should never happen in the existing code but the error is returned to be defensive against the callers
+> being changed or a new interface to MPAM being added. There was previously some consideration of using a perf interface
+> which would likely fail the check.
+> 
+> Given this do you still think a error other than -EIO should be returned for mon_sel_lock failure? If this is thought of
+> as being called from an invalid context then -EINVAL makes sense but if its thought of as broken code maybe -EIO is ok.
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
-index e1f7438fceb1a..dca2dba49a00e 100644
---- a/drivers/net/wireless/nxp/nxpwifi/scan.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
-@@ -2703,6 +2703,11 @@ nxpwifi_save_curr_bcn(struct nxpwifi_private *priv)
- 			(struct element *)(curr_bss->beacon_buf +
- 					   curr_bss->rsn_offset);
- 
-+	if (curr_bss->bcn_rsnx_ie)
-+		curr_bss->bcn_rsnx_ie =
-+			(struct element *)(curr_bss->beacon_buf +
-+					   curr_bss->rsnx_offset);
-+
- 	if (curr_bss->bcn_ht_cap)
- 		curr_bss->bcn_ht_cap = (struct ieee80211_ht_cap *)
- 			(curr_bss->beacon_buf +
--- 
-2.43.0
+If I read it right this patch modifies the mon_sel_lock guard (ACQUIRE(mon_sel_lock, ...))
+but I do not see how it reaches rdtgroup_mondata_show(). From what I can tell the
+monitor reading code (mpam_msmon_read() -> _msmon_read() -> __ris_msmon_read())
+calls mpam_mon_sel_lock() directly and __ris_msmon_read() sets m->err = -EIO if 
+mpam_mon_sel_lock() fails.
+
+This patch looks like an MPAM internal consistency change where the error code is not
+externally visible. Without the resctrl justification this looks fine to me. Considering
+this, a Fixes tag may not be needed.
+
+Even so, while trying to understand this I looked closer at the monitor read
+implementation and it does look as though mpam_msmon_read() may return -EBUSY 
+to resctrl_arch_rmid_read() when the counter is NRDY(?) after the nrdy_usec wait
+and retry. This scenario will indeed result in resctrl treating it as success, but
+this is not the scenario addressed by this patch.
+
+> 
+> What do you think? If you want to go with -EIO but if you want to go with another error code or think this needs more
+> discussion then I'll ask Will to drop this patch for the moment.
+> 
+> 
+> If EBUSY indeed implies a recoverable, as in
+>> "try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
+>> could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
+> 
+> Is there a reason that resctrl treats unknown error codes on monitor reads the same way as success? Would you consider
+> letting unknown error codes just return 'Error'?
+> 
+I am not aware of a specific reason, I suspect the handling is just focused on what
+x86 was known to support at the time this was implemented.
+
+Returning "Error" for an unknown error code sounds fair. That should not make the architecture's
+choice of error code matter less though. The text displayed to user space is the only indication
+of error encountered by the architecture while the syscall returns the resctrl filesystem error.
+The architecture should thus ideally continue to pick an error code that maps to documented 
+meaning that fits best, more can surely be added.
+
+btw ... could IS_ERR_OR_NULL() help to simplify this change?
+
+Reinette
 
