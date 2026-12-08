@@ -1,151 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796713536;
-	b=1Lcp4jmuJzHabuRmD3vMCHKwRU2RPLal8TKIXMOcs2dP9HvFzIzjWpTzJD/FTy2N0dki
-	 UrBYAGBoUy9QUX4T1aKvW8hy+jguOzIfljVASnJHPdg5HZvrZBAX9aPcopMNU0w/ik5Av
-	 2vHhWY5HdjFAgJNalOXr2Mk1hi7mEhqNqqKfykgyNC4ZdwE4h8cKFNmSR5BmYJL47qjGq
-	 n29BVuV3rCnelaeFNbOG6YKu3bjSOxSZw8Qq3g7KS1nBYQH0oryyFFW2KXI7BddpobKDS
-	 e5OMnHll8X9qik0ZzV6eqkhE+wKmczQxCt3Z3D3S+Crlfo0NF6X78E/UPuWQmvICqiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713536;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=riOdu2NJepOgJcelC0rik919pz4/qhdeQu0tc2flWy8=;
-	b=Y3hdoCJDUnGgjtPWuxmMB9bY8Y+y7fdHqcJqrstp9Pq45FIJpYE7sXyE1G19ohQmucdO
-	 eCQETpm/vDu8+WlHoE4BOzrC8Mb8GtlRYYDQu99YyD5fF555NUfVHHmeuTMfdD/vkXZl6
-	 fggy/qFAg/GVbcRwnGYeq/H3wLlpGoPM3WDDB+zzXRGgboVgduokWgkzzkMmHphkxAaft
-	 +V2BtC0hUXYSIvjoIbjByOtz6CVwQ1PD4PoHQKj2N6+droxR6380Fv+CTYLi8/rX662Aa
-	 2RKd60eZEwTVVzNcUmAyLQ4q3aB3myLpxXp9TNvSj5zGSXEqkZrAEgxCidMPNZYxDJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=bhT77WQh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.2
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011002.outbound.protection.outlook.com [52.101.65.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796713551;
+	b=2eDsJOYZjj+eQC27mQtwaoRPE51EbxazerRgUmjeEUNfkthbaILv0Lnr9w+dQaVUbebC
+	 AqC/tRHQdLZO/8vSKjGzYezNFdsRy3UNchhvUctI/L68Qr+UCCB7rSIFXXLssXEo8rfXn
+	 53Sk8odQ6DOGPJxD+Ql9wN4+a+xTpyqQj7/qs92O96A/MuCzaCMHXD/Iksei8CoJ4HNvA
+	 bA2O6U28dGCZqUE1k70PkhbQNfXzOxclJSU3Bo4YaTTvum8Tl41gKF4X3WaOzrlkuQ11T
+	 PenhMTqv4sPnXXzdI9ruJxnLtHlQO1qtKIG5AUCbTm8Zreye24aiKyjVjvNl0UfWR4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713551;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bMbfdY1LkyqBL9VVKzHrUAjOIhMP8OBYVis++bB9lRg=;
+	b=2um60LOnVOtsozL9xbeZRD2dglPyfaLRPLPZwBFri8Gn4Ia8Q5+DbdXwGSm/uOkxZQpH
+	 /AizBdyrQUHv/e1JR3IHt4igTxYrNU1+o7A1orxqpR6MyncUuhYBkjsZ3qcYB5ITuuhZ3
+	 LbDl9ND95fhdcpntmxC8HZQnkgwhekLjqDoUAZbRvI86RN3UG3kNb4B0dW0eQkhHyK64E
+	 RiUKfnSnRxFfPPed3epyJI2Ro+XNn3b/AeHfPS4lm5ZiZ27Ia8cGJySGkJ+OVc4U6Rj6k
+	 Y8SAHLZZnvN0eeKNuunMM/TYU52COBc4Pm/Ug7uGzMr4w06apF9NX33OtlCGFkjK3WQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UWXQtHg4;
+	arc=none smtp.remote-ip=95.215.58.225
+Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A751B606A31D;
-	Tue,  8 Dec 2026 07:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A751B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3DE606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB3DE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=bhT77WQh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zFlhccecuKspJszm478S4JOoFfUAVnq2IfsKRXbO/nKghV2uqzJ3yrHQSfZbx9S3WVVVa4gTG8y38lA37sLUxJgATT6bNrYwv6GjNeM/c10wlispVGFpQkpSwxJl+E/N6wCBOMi3ArrPEH8aGWTlz8p1sbCwp4vfsW2KKiQCpNyik1lFHcr5So7saci0+LUz2HdDHtHkje9Zeh3291MFPtslT2dD8FkeDTfRv2vgQb2x6JHDyP3alH/dJ0mgJ5Qm2E9lnmfdzTmnk5xoaZ75XNBMN4EycnVb2zTQj5AWbT+hitRh9bGS9w408OMMZBLc4nxo31AFOAAKFd5QtiI3DA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=riOdu2NJepOgJcelC0rik919pz4/qhdeQu0tc2flWy8=;
- b=h4kvObfaqN3vkX1wVeFNt++yswX8wPtxvbCTyRCpUcK5Ne6UMrRSktoEP3g96R90OqZOrKK5Y2ZlFCWUQ8litcC8qlM1i0Wbk/Uyj0yHaKe8bLrKFE4X9Aif5Ek5E3yqnTxQKIx5H0fiB3aMQSwS9leWDHHVDvCfXfsoPyQT/5aNIQZMfMdW7eg8+FG2RU5NB/tdEtt8SS4/Ls5Ckn01MAg3SghjzlYVCIfQm7b7oq0gzn8tGaE03zJ+ktghH5PYr4LQFaeRXV0wE3te+CWT1rPlLN+Qzb3XcNdNdqiwoSAm0ndZocmgWYARtcKqpRViiTEWwRaOViG4UQF7AFNt/w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=riOdu2NJepOgJcelC0rik919pz4/qhdeQu0tc2flWy8=;
- b=bhT77WQhoQvibn/mBDNNtzTuxoeNSLByfolnTUqYoWgZkT+ag8R+xdVj+xQ6AOo9/7ArVBEvXAKtbkFdPy0EekJetOEzr/8plAGflnc/Y1S91GevfNfCGYO9r0s9jwH1VvlTLZnRrGK9eMpnPjIbTZVhdZa1Qy2uPncRey5oGnS/elIHVumINyavclkZ4kH8DhvIB+YZdWXUYCh8JqzM+/YwY5/5qfcnACgfvkf40wlyiYFPBG9VUfjy3gJEPYAHIbilrx0/5uY1I1wc3E+Bidae7IhgFp5ahJ6t95HmBrckKXXFCUiFdZTYXEXaPGpdU0I6uk/4XYZRY5EDIPADhQ==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by PAXPR04MB9021.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 07:05:32 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 07:05:32 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "Daniel Baluta
- (OSS)" <daniel.baluta@oss.nxp.com>, "frieder.schrempf@kontron.de"
-	<frieder.schrempf@kontron.de>, Rob Herring <robh@kernel.org>
-CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
-	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>
-Subject: RE: [PATCH net-next V3 7/7] ptp: netc: use 133MHz as the default
- reference clock rate for i.MX952
-Thread-Topic: [PATCH net-next V3 7/7] ptp: netc: use 133MHz as the default
- reference clock rate for i.MX952
-Thread-Index: AQHdhi1ZPpcNkmeRzkO7yLS1t9sGxrdSuJ0Q
-Date: Tue, 8 Dec 2026 07:05:31 +0000
-Message-ID:
- <AS4PR04MB933881B44445D0CB6AFD20FE88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
- <20261207092735.3028324-8-xiaoning.wang@oss.nxp.com>
-In-Reply-To: <20261207092735.3028324-8-xiaoning.wang@oss.nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|PAXPR04MB9021:EE_
-x-ms-publictraffictype: Email
-client-request-id: 0e4daac9-8125-4f4d-92f7-3a8ed981130b
-request-id: af85fccd-b03d-496b-8f93-08df54f9a61b
-x-ms-office365-filtering-correlation-id: af85fccd-b03d-496b-8f93-08df54f9a61b
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|19092799006|366016|23010399003|376014|7416014|22082099003|18002099003|38070700021|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261009223027099003|4143699003|11063799006;
-x-microsoft-antispam-message-info:
- uUGxNXynU525qw1/efvH/d3QTe0ygIcp16y42kkwKWJHf1eIuZ8XZmmiHUd6RZgk4sOl8/jk/qDbCXBCzsrSLxyYrrQWc5fIQ9AKZhTOwFbQxLEXbo2qF4x6czscrBqrl+b35kVV24DoSjCzkfz3sgUzIAk2RSHTNckivTiP35UpVSAPqzx2Ljst7irb93t8kMR2CYopLlqt9E5wZpbmelKenEsCjh9KMBV48HteL23fu2NVpLX1HNPA0zJ2P4eLDpAbJ1CdLW0dLqUaYpBeB/NF5zk4njvofqQSs+f+1UBCv14Q5sCvlayEnIvePcC69Wze5IKnsTxaiZeZTWJ1/q1agZIUvYYiSUpOtSHlF4oU5+EETLHtEMS6SEBSQ9e4n+xmAQ6Y9BzdpeSvMT4KO1nPRjD4ZWL8U6sbW7JF6uKy+iIpb1SAvNyucwAw8iwTNitJiFW4byGOO7hngBjnEwfiLUQp9B2+wImbVbrEnF/420JY9SjC/EWgCkxeerPs9aLsCyYWtK+hxVykixaqZ3nWfQUC654FnLeI+Rh5YKcOJ2mTULqyifGAfHtk0YMpw2n0MALjx4JHU4qosWHuAdlYyRvDUGPtjJ3WdmXiRJPyzdAxw4+05bhKKANMQCMJTgcSWxfvzQTVcaudZlnk33/VtVlT3KDVZ55S3fQE8GDBR7JaKIE/IWclYDuWwIxxlSNRZe3PRsXfKU1mu8J+L6ZsueDph3sPgVZ7kKaWNCI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?cmRZrZhOx3I6onTAdRNMRxtG24GmJD12ttRAu1T7/WKMnAo1ai/WWBkPdFSm?=
- =?us-ascii?Q?rJk0oipERQe/B7ppovsBFpdQ/ouhcUqOWxxgX1SxCgBbldVjfR+dw1a/l+qM?=
- =?us-ascii?Q?sFT14rLUxg5wU36sm3lzONmoYAExNvhDkRmHscKf2iVnF1ayw8MYGWbrq8cq?=
- =?us-ascii?Q?OoFNmTKlgGoSuttDDSlyIpcszHOe+fhf2/rbAttbR74MGtd2IoIoO9FG7b9K?=
- =?us-ascii?Q?7TpFuOSv+2Gjd3WtGk2sCcdU35CmowkfbIsIaBpAyrd5fGanGhsiMR4VHlCQ?=
- =?us-ascii?Q?YyfvxmBc+jDLI5+mzeCpeWCg6KQ7cvN8XY/WSysik8GfVHyFvcLvPFl09uWf?=
- =?us-ascii?Q?wzAj9e08Xke2QNGnLmnwAP15Rry0PALMRF9D8aIPpO0kJlBlKgJeT5j52oMN?=
- =?us-ascii?Q?/ciVos0OObjIKfRk5vVSYy0369mlTa/AjM9DLscaoufUpxSM6nWINgDZqcf+?=
- =?us-ascii?Q?IypELtq8M42h5a9P2g1YX9EHo6T5sGxSfbm6aLO94QZu50OT5QF1MhHIaag+?=
- =?us-ascii?Q?qmiwqTyTxvpW3TGkB6IiR71EPjHvIvcqsEZyekhILVOFMyc9ua7jBcW0mw0E?=
- =?us-ascii?Q?SgOnss1q60gzxysu3JbhOOLD+J9Goy/OTJt3YQognmittzBPBMObSQuqZFBA?=
- =?us-ascii?Q?C9ytxALPSeaynjtMJJoyeoBXSuCI1Z4B8vn5IMpuMuEP0BrmPoIDZoydZwGJ?=
- =?us-ascii?Q?nLGeEFvP6gQyCVtoaGYX5azBpBjvIAjHh3Tuc8BPmQcPvGcfKP7N34N45loO?=
- =?us-ascii?Q?Ts538y+E3+iO7+dOWT/WNbM4jkh8yOeBRPmuJm3dvvlo/6/XG/2L29agzIrW?=
- =?us-ascii?Q?spv1TN/1Llj7sWbaDpjQIkWiMO35CmAJSfTsLXw87/jJFY0o1hWCuRptAJH+?=
- =?us-ascii?Q?pP6+WQOGDOdu9Uye7cFDir2LyjXhio8cLRh0q6o0oDfuY9xlDaiRaVlsSKNK?=
- =?us-ascii?Q?Cspmi1nMf5N+MdZkev+2HdH5wNS4bUDr1iO3fvxrYQ0jQ7kBxjcNe/BPyPAJ?=
- =?us-ascii?Q?N8SIdpuTdvsN+5vd0AC5rGtdcAhL+DVFwA9KS8H9urMmMhVAPBJagzBUfJlA?=
- =?us-ascii?Q?b9Ki1hNPcX41Q9UA4hHcZGoYI8+jMVwJrLqOMY5lbcF89/BKuwrQns1l+rWp?=
- =?us-ascii?Q?aYSFYX1x8gfPa0xys6AXOdSzCJw0debRgLxYuyp8TpRAnhXu7AxItYvSm223?=
- =?us-ascii?Q?+ehi4/+AB/t1JQIZF8dgGOP+Cf+USrJpj5gKkz0DItEG0m5dtbCIqp4t2+lH?=
- =?us-ascii?Q?6pXShOKv4XZp8Wq71PxiaFm3sFTygQF9oqgUOUGbzfNcJoWkvIx1Mr8cYNjz?=
- =?us-ascii?Q?vqvvrAApIaZmnGq8aFjlWFcGyCfT8FvmdeZKkf717MvWQ8+xV5CPkHXcV6kn?=
- =?us-ascii?Q?5DP/ImaIrjbeqbssVKw/jgeSXcAEeY2iMUDEPgOKo0IQg6C0Si80MgwMjn/h?=
- =?us-ascii?Q?3JJhYwHXNcV6HojDUUvQWnp1Kxg9sbMPk+Jd+ao4fa9SCYUOQGBtx/uHeP/b?=
- =?us-ascii?Q?SQb9PBcITHKJqZEM06QmFXXrjWOPaiLuU+NpMaTtvClWG+eCQ9/ZRpHefVVC?=
- =?us-ascii?Q?0u5pgDjA7QZi0uTQkV6jQP0kDuf6SLTcYenAjxOJc7ev3PibYUbaaedG4ArL?=
- =?us-ascii?Q?ludOpzhkb/LLSflaIZyI44ElTNQoiVJ+VvAlEhspLGMXZxj2UslkZS9j6nq/?=
- =?us-ascii?Q?k7DPzJCBRcK6oTb0w6jmuwOUTua3mkGKLFI9tQjGICR+KTnU?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UWXQtHg4
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=n4x7CFfHIMjVIy5s7WFs+LAkznrWO2gp3gX4NDiv/v8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796713548; v=1; x=1797318348;
+ b=UWXQtHg4I9q18SLcO3i7cnF4WL/X/SZ+6allkw4QnJSCqOqZ6+GXtVLbAhVun1NCbokqdHAk
+ tTOA5iy9Jg0qHHjXslA6lKXkH9oZKW6cPfyH638Sc7j9ZPZY4hj0NfIwrZEnAl1bFiTAQdyWZkS
+ fl6PqqArzgYAts5EOwfYDlJ4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id fd44ee9ff32689de;
+	Tue, 08 Dec 2026 07:05:48 +0000
+X-Mizu-Trace-ID: fd44ee9ff32689de
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 15:05:45 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Srikar Dronamraju <srikar@linux.ibm.com>
+Cc: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Dave Young <ruirui.yang@linux.dev>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Hari Bathini <hbathini@linux.ibm.com>, linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org
+Subject: Re: [PATCH 1/5] crash: Add crash_update_fdt() helper for
+ architecture FDT updates
+Message-ID: <axesSbdHevp1Qe6p@fedora>
+References: <20261208062522.536576-7-srikar@linux.ibm.com>
+ <20261208062522.536576-8-srikar@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -155,66 +75,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: af85fccd-b03d-496b-8f93-08df54f9a61b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:05:31.9874
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 6KnSyy0lflPU9VeEyxo7LgCACpNLahCN9UW2uHAYLI3rALGtyzggN49kBs8XS0fMUgJx/O2eYz4e/2SAHQAAsg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9021
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208062522.536576-8-srikar@linux.ibm.com>
 
-> If the 'clocks' property is not present in the DT node, the NETC system
-> clock is selected as the reference clock of the NETC Timer, and the
-> driver assumes that its rate is 333MHz. However, the NETC system clock
-> of i.MX952 (NETC v4.6) is 133MHz. Therefore, use 133MHz as the default
-> reference clock rate for i.MX952.
->=20
-> Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+On 12/08/26 at 11:55am, Srikar Dronamraju wrote:
+> Some architectures (such as powerpc pseries) modify device-tree CPU nodes
+> during dynamic partition reconfiguration (DLPAR) rather than on generic
+> logical CPU online/offline transitions.
+> 
+> Introduce crash_update_fdt() and an overridable arch_crash_update_fdt()
+> hook so architecture code can update the loaded crash kernel's FDT
+> safely under crash_hotplug_lock() and kexec_trylock() without racing
+> with kexec_load, kexec_file_load, unload, or panic.
+
+Isn't it that it's added in ppc side, later can be made generic once
+other arch has the same handling? I didn't go though the whole patchset
+carefully, just a brief checking.
+
+> 
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
 > ---
->  drivers/ptp/ptp_netc.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/ptp/ptp_netc.c b/drivers/ptp/ptp_netc.c
-> index 1a327a7561e3..1c542cab4a7d 100644
-> --- a/drivers/ptp/ptp_netc.c
-> +++ b/drivers/ptp/ptp_netc.c
-> @@ -72,6 +72,7 @@
->  #define NETC_GLOBAL_IPBRR0		0xbf8
->  #define  IPBRR0_IP_REV			GENMASK(15, 0)
->  #define NETC_REV_4_1			0x0401
-> +#define NETC_REV_4_6			0x0406
->=20
->  #define NETC_TMR_FIPER_NUM		3
->  #define NETC_TMR_INVALID_CHANNEL	NETC_TMR_FIPER_NUM
-> @@ -87,6 +88,7 @@
->  #define NETC_TMR_SYSTEM_CLK		1 /* enet_clk_root/2, from
-> CCM */
->  #define NETC_TMR_EXT_OSC		2 /* tmr_1588_clk, from IO pins */
->=20
-> +#define NETC_TMR_SYSCLK_133M		133333333U
->  #define NETC_TMR_SYSCLK_333M		333333333U
->=20
->  enum netc_pp_type {
-> @@ -858,7 +860,10 @@ static int
-> netc_timer_get_reference_clk_source(struct netc_timer *priv)
->=20
->  	/* Select NETC system clock as the reference clock by default */
->  	priv->clk_select =3D NETC_TMR_SYSTEM_CLK;
-> -	priv->clk_freq =3D NETC_TMR_SYSCLK_333M;
-> +	if (priv->revision =3D=3D NETC_REV_4_6)
-> +		priv->clk_freq =3D NETC_TMR_SYSCLK_133M;
-> +	else
-> +		priv->clk_freq =3D NETC_TMR_SYSCLK_333M;
->=20
->  	/* Update the clock source of the reference clock if the clock
->  	 * is specified in DT node.
-> --
-> 2.43.0
-
-Reviewed-by: Wei Fang <wei.fang@nxp.com>
-
-
+>  include/linux/crash_core.h | 29 +++++++++++++++++++++++++++++
+>  kernel/crash_core.c        | 37 +++++++++++++++++++++++++++++++++++++
+>  2 files changed, 66 insertions(+)
+> 
+> diff --git a/include/linux/crash_core.h b/include/linux/crash_core.h
+> index bc087124cd78..9c79eee0c721 100644
+> --- a/include/linux/crash_core.h
+> +++ b/include/linux/crash_core.h
+> @@ -38,6 +38,19 @@ static inline void arch_kexec_unprotect_crashkres(void) { }
+>  static inline void arch_crash_handle_hotplug_event(struct kimage *image, void *arg) { }
+>  #endif
+>  
+> +#ifndef arch_crash_update_fdt
+> +/**
+> + * arch_crash_update_fdt - Update the loaded crash kernel's FDT segment.
+> + * @image: Active crash kimage (kexec_crash_image).
+> + * @arg:   Architecture-specific opaque context passed from crash_update_fdt().
+> + *
+> + * Called under crash_hotplug_lock() and kexec_trylock() with crashkernel
+> + * memory temporarily unprotected. Overrides should only update the FDT
+> + * segment and must not modify image->hp_action or image->elfcorehdr_updated.
+> + */
+> +static inline void arch_crash_update_fdt(struct kimage *image, void *arg) { }
+> +#endif
+> +
+>  int crash_check_hotplug_support(void);
+>  
+>  #ifndef arch_crash_hotplug_support
+> @@ -98,6 +111,22 @@ static inline void crash_save_cpu(struct pt_regs *regs, int cpu) {};
+>  static inline int kimage_crash_copy_vmcoreinfo(struct kimage *image) { return 0; };
+>  #endif /* CONFIG_CRASH_DUMP*/
+>  
+> +#ifdef CONFIG_CRASH_HOTPLUG
+> +/**
+> + * crash_update_fdt - Synchronize and invoke arch_crash_update_fdt().
+> + * @arg: Architecture-specific opaque context forwarded to
+> + *       arch_crash_update_fdt().
+> + *
+> + * Acquires crash_hotplug_lock() (a mutex, so callers must be in a sleepable
+> + * context) and kexec_trylock(), unprotects crashkernel memory, invokes
+> + * arch_crash_update_fdt() if a hotplug-capable crash image is loaded, and
+> + * re-protects crashkernel memory before releasing the locks.
+> + */
+> +void crash_update_fdt(void *arg);
+> +#else
+> +static inline void crash_update_fdt(void *arg) { }
+> +#endif
+> +
+>  #ifdef CONFIG_CRASH_DM_CRYPT
+>  int crash_load_dm_crypt_keys(struct kimage *image);
+>  ssize_t dm_crypt_keys_read(char *buf, size_t count, u64 *ppos);
+> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
+> index d0bd2d0cf899..7d12157c1ce6 100644
+> --- a/kernel/crash_core.c
+> +++ b/kernel/crash_core.c
+> @@ -731,6 +731,43 @@ static void crash_handle_hotplug_event(unsigned int hp_action, unsigned int cpu,
+>  	crash_hotplug_unlock();
+>  }
+>  
+> +void crash_update_fdt(void *arg)
+> +{
+> +	struct kimage *image;
+> +
+> +	crash_hotplug_lock();
+> +	/*
+> +	 * kexec_load and kexec_file_load serialize on crash_hotplug_lock()
+> +	 * before acquiring kexec_lock, so kexec_trylock() only fails if a
+> +	 * kexec reboot or crash dump is already in progress.
+> +	 */
+> +	if (!kexec_trylock()) {
+> +		pr_err("kexec_trylock() failed, unable to update crash FDT\n");
+> +		goto out;
+> +	}
+> +
+> +	image = kexec_crash_image;
+> +	if (!image)
+> +		goto unlock;
+> +
+> +	if (!image->file_mode && !image->hotplug_support)
+> +		goto unlock;
+> +
+> +	/* Needed in order for the segments to be updated */
+> +	arch_kexec_unprotect_crashkres();
+> +
+> +	/* Now invoke arch-specific FDT update handler */
+> +	arch_crash_update_fdt(image, arg);
+> +
+> +	/* Change back to read-only */
+> +	arch_kexec_protect_crashkres();
+> +
+> +unlock:
+> +	kexec_unlock();
+> +out:
+> +	crash_hotplug_unlock();
+> +}
+> +
+>  static int crash_memhp_notifier(struct notifier_block *nb, unsigned long val, void *arg)
+>  {
+>  	switch (val) {
+> -- 
+> 2.52.0
+> 
+> 
