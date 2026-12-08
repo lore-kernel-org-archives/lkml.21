@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796740241;
-	b=TvpIE6n5JIdGLTitWBS8WemUBgM4+t72iAVHMjjn1bLCILehtXixS0bvB4tJlLveM7vM
-	 rrykVP+ZUaHNb2sifxDdu2d6Y+rNoLdp0VtbUqxicBC+yHlwwv8YszBbh7nElMjH0AKCG
-	 A84MUfY7Zvap54BzW6spl1J3iI23ldLKz6HDk96pTiJwpuicu+H9gy6QGye7dnH47ncXy
-	 hptYC2Jvq9StkPbgnseZG91D0UAYzTGwDV2H0JnLEvBaahmXPUY4lzNz8Jv0nAPy1ZXcF
-	 PNiUjOdRJzF7Ctn/7Zd+465P3/g8mblgb3XpBB8peFGMjDtAeSMA6uOKA/scIxUJaFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740241;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nnoVLNdH4yd9BLEj6UsmCtiPNdorO1s4C2JOQ/MvXqg=;
-	b=GXxu4JFGq1qj9OvZIo8sHkFPNBvd/Fm3/lXE1oSMlUtV7nk4d12yIKuLFEgWUW5JUX3H
-	 uIenEsiWTSwYWADxAnSbkslbIUfJVXAkQQzzTEAEpQUahXBxOcvk2LvydeV7bUpGHpWbL
-	 M+S3me4XHB+29jneQy8REHb+ACg83comklINFvJUfJqAwRty/KfeHJTvJHR9tqhbwVOlM
-	 kMJAsu1qbW/6ne99uPB13FwTRdIIIkG4+3pEU61dKY/BJ9Kl/0fSrSsOl4uPu/fRM3PxJ
-	 u2qjG03waR2jlsf9vBCkcNI14c5I4qzReNCVt1KBbzTj8SKWwY5jYuHwbmGWmrie5NA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aHJBX22Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.8
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010008.outbound.protection.outlook.com [52.101.193.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796740285;
+	b=16dI65ndVD7ZwHnrH4Pe+sRDAbqWKzZilqdrppotuBMbXWEFl79n6fYFFVa0zN1Hpq+A
+	 bY6gIZrvAUSi0GRtFMZJYXSdBPZjqjmVDg5LjkHQvFjDrH7ftg6a7hmqmOcBtbg2eryjj
+	 BOUr85rJ7lPLBknCE0WZJRGlAWDOvEBRWvWsViuv9+z1scKROhc0x1s7AMN1nwflVtFjD
+	 mF82dEJV7XOh0mv767piy3rYNAJXRc2CAz1wwnj1+xL30VVEePlBozoVcb1B/uNNV7eJh
+	 yZfBNdireRbP1AcbuVwG26hIDihOQrss7ZWda3GM0GEME7h0KCLvzuIsuWlNYYPPfuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zTRTTYy/zjoQ33Xu4HAcMZRVY8q8ahd92JH9vUu1obk=;
+	b=yMwJUcMlLfAaCziz4wTYURmdb+/7NzM7Dm2bO7p62B6lS/2VDY+nt/mgi5MbSzpLJEYK
+	 y0PujcCnU7yyJghCXu0npC2Msh8Fk58PB0o/9dBi8WYVD9spBTU5EB0LNNV3bQn8Tpx3S
+	 OPHm5zOy8zGmE3H6x+Ln9K3596NMoORhIoj3E/Xf9c+mmHyAWmGvqqIKIUNva7nFo6yr/
+	 z+AXGi7fwS36uzYjq2TQnbvBgbXGwuYt301npKbvBICw4mZBNkrysReuoTnVXx7NouHI2
+	 O5wxrjs/JhRCYyc07v6DSQBQ2Y8vQyOpQWQv+bPTrgEQP8/0KLia7mxwIXL3N7DPj4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="yYnVgBP/";
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B1F606A338;
-	Tue,  8 Dec 2026 14:30:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B1F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D526606A339
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:31:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D526606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aHJBX22Y
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U8aAozvezhVZqzyYnzV+gNVGICcnToywUQWfrZXw636udFv0TWNSGsisI3fdg5xSgl5ATwSZEKYlllTDuYT6tNEtZhhrF8Cm20fApwELY5Wr4BO7tx0RDIwVDEzuJS7oO1x2TTcLaWjBR6tuwbS7/9xm7Skjdff+59VW5oEJXVmreqlIkmLGe7OrRImx/zQVyGBZTZRujxfu5OBcVYxEX8bb4wznJdMKsY/aWBBISoX0qUM9lxBgp7HJmEidPJ2XBkppKbMaMroPtIGJNB8oLhwmMcnyZtr2JFByzV0AXzGbpHmMxXh1rLUzO6wnxMzvY/sntG0T2nVxKAyBCix8ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nnoVLNdH4yd9BLEj6UsmCtiPNdorO1s4C2JOQ/MvXqg=;
- b=zODjBFpQ2VxrnjWZ/TQptVD3h+YjE7cEEVm4AvFth27ZWftGsrcPOr4dxXlXSK39yEeP25H+BvpECimFafoLtX2TBbvf04d362PnJvF/j9UZkqLugXpprw9ULhmHtsJfO1YmgL0o2Qc3I2jyJqWtjcGcBBAE+BR8/UejKzgYHPlx6BxYPDutAnLIIMrGLSE0hm+Hi9Gu3YNFzfGqXaa2kxzyBSctQ5XI5n0hF5Ful1r8Pltu967fw9mJqBxs9PKx9fo+foF05Y0FIr5gnXIGtULmgg1bLNpSZX9JyHO+d5Fm4ZMOA7nK6/vF9Vv8E6D03zo6Cm1jWSy+QqBi7FnayA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nnoVLNdH4yd9BLEj6UsmCtiPNdorO1s4C2JOQ/MvXqg=;
- b=aHJBX22YRsu6jfWCPc4YnUzIuHYz92t+kyS/gd4xEhd0t9u5Z0zRiwifD+j5eDFksJJZr0IBcEfVvtVyt7nQRbgrS6Th3QU2QqwxQ+pdg+ks9GVN9PIk0b2g3K16JGaUB0m4aYBRor3O72IVJu3bFyKz5m86YsMZpkMAPHMwpk8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- BY5PR12MB4178.namprd12.prod.outlook.com (2603:10b6:a03:20e::9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Tue, 8 Dec 2026 14:30:33 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 14:30:33 +0000
-Message-ID: <d52f46c6-f078-40ef-abb1-68cebeb4ab1e@amd.com>
-Date: Tue, 8 Dec 2026 08:30:30 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] thunderbolt: Always generate the USB4 host router UUID
-Content-Language: en-US
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
- Mika Westerberg <westeri@kernel.org>, Yehezkel Bernat
- <YehezkelShB@gmail.com>, Sanath S <sanath.s@amd.com>,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261207-thunderbolt-v3-1-bec6b6a6688e@amd.com>
- <20261208072931.GD3985361@black.igk.intel.com>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <20261208072931.GD3985361@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SN7PR04CA0236.namprd04.prod.outlook.com
- (2603:10b6:806:127::31) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yYnVgBP/
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f041f88577so5078965ad.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:31:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796740285; x=1797345085; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zTRTTYy/zjoQ33Xu4HAcMZRVY8q8ahd92JH9vUu1obk=;
+        b=yYnVgBP/YVBZ+S+yDnk4qqQ9/Q2HPxug3SQq7Gv7vsPMMdxE+EF12Y+D2UzpXoQQoq
+         /Fz9gQGNu8zhx6l2aMfNOdjGNcwijY6KN/mo+ASWU/1aywqeI8GEpnHHk8P8nXKeyWAT
+         dvPTqRVWJeArSDTBv+Z2dhpZofjT1Ya16Gjum0ewyI9ED60QbyJS4vv8m8GBgYX2XEBQ
+         txdSFtfKehfP2ng8oWRCjYX0FJtKlQHvHI15IjBx7iCSpIBPz1e7xVydPU7HnU96cqv6
+         YmqQn9eAx2zDeu7dku8q09C/p7uJdAn1JUqq1asKk+Y1nUQNre4w54z0J+ChxaYZXEoq
+         bV8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796740285; x=1797345085;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zTRTTYy/zjoQ33Xu4HAcMZRVY8q8ahd92JH9vUu1obk=;
+        b=HSDokQ6d+QVoD2Qk/Hb3v6LZLfvCMHPt4es723ljjO7JhKcSci6ycAlDfQLKBO2Xpd
+         fftraLtZzlGzBHmRFmK4PXFm4AOEZ9whB4wne/qkP3a3yYYA+iuFGu+0/qH43Cf+z5VV
+         CBAtwmpxQTZjNGMexQM6y0t2LQMLvkU2Va9RON6j2/REvC3fnzX0dANbAYhrjGaNtPZw
+         rBfE7NB2+jqNfgHC99GJtnFu7OOZRcX1UUrStW6dPmlL84tV6tsPJo9zsrI2NAgfG1Uu
+         h9faZ9DzG5+lynUr0AI3XhKYsfTxxCcw+1vYnlPc0oPZlbP48HYyu8NbPvKbj5ReLW0+
+         O/5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHvwmqkW2anO+yGWXuWAC9Jz33LL/gYfrOqL4lTNLPI98eP/ah1OBRXMS/iQDrYKIQEFhGnE1ro3tfnccw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUWT5eWygGz0Y3E+UdjrGzkIdWbEVGdM86/Eop0/+qMVjOYoQS
+	KFx4zs94sfwyP33bpnz3fGSvNrWUS+oOw1rlDmVbivpqqz8iA/efOo+3k1XcA/M7Qut4tUfvez6
+	/AMPv
+X-Gm-Gg: AZFdTZdpxYEoXkxFFQhN6JwKvBsI+fs/E8T8Ik9HyetS66p4D5da3B074Y6Mi7xh0Ke
+	EDGf/F1OHYh3tvfwfim8rzB11Cg580krJW7sFbCcKJ7zl4t5YQtK3MIylnz3LfUT7ij73QvIxUu
+	GK3jlChQzYvf9MeYIE9M7Xc7PQH4fZHcPh+U/Rr+GZmVPlT6/p0PadKJNjrY12NIP3nnD7M6ogy
+	SyonbyRQYIgD1Zy1xgL0jz4N/kzjqxG8E/bf+DFeZDcHZOIALS/afHwCLWJYhdyJXgLEWpCvfeX
+	++yRIwrxNHcepdJ73nX1NAgpD5N0zuC51aVOZjh37ebEPfrJMIIYAd80+NbtfsoMy1QN5l4Np/1
+	CKDAop38UmyeIFf6Py+2fQxQXYXfl4UvQApmMovhvTFAedEXZZP0+iztdTs7uJaJEK/x5CHuUCL
+	meUVD6qZ8TQHD728awTaiPky0GLRLZwW6722StlfynpeQf3hYSSUu9sNDmsnyoA6juQOMV67qEn
+	2wnpcORD5Y8Jwto3Pj07zVXXbVZjof0ftZsJbPBkcNyvRiGzXcN7ngg8YjqmjT842tdaRCqQEQi
+	7xtBKOn98IJoVDZFbvG8bU8MEixd5A==
+X-Received: by 2002:a17:902:e887:b0:2f0:25ea:8fc6 with SMTP id d9443c01a7336-2f1ba15e0fcmr136072615ad.28.1796740284770;
+        Tue, 08 Dec 2026 06:31:24 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:3cc0:305:3786:f7bb])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm69438285ad.46.2026.12.08.06.31.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 06:31:24 -0800 (PST)
+Date: Tue, 8 Dec 2026 08:31:21 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Zijie Zhao <zijie4@illinois.edu>
+Subject: Re: [PATCH] remoteproc: elf_loader: Bound the program header table
+Message-ID: <axgUudkKiLacrouI@p14s>
+References: <20261111-c3-n021-v1-1-17c9151d0245@illinois.edu>
+ <20261208061527.1263920-1-weidongw@illinois.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,167 +99,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|BY5PR12MB4178:EE_
-X-MS-Office365-Filtering-Correlation-Id: 35fd3c60-68a1-4616-6d99-08df5537d089
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261026121527099003|261022105027099003|261026140227099003|261028144727099003|261021135927099003|261021123027099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	thDJurWmuGhbXtp2cC+IcbNTof3Sv5/TVaw7tfJl2egGKdtrN50J09XuYocZB3k6W+oH2uLJgq8ncqtHyFXLSGkFOauNXWNiR1DBR+3YadmRsEzszAPIC1KkPCHIiOlbSCv2K1YCUD2/46goEe/Y8g2ifuI6odUYVTDNzHGXDeKL9OVxXHH4Ps/AUlG9WbG+LyHGwL48ovB8lEuUJxxss4B6fq3rpYo+Ec/yjF1FxAzPdu9Dg60hX5aSJyps+KitXr9if7x7R8yYY+HCV2YdEzzMyJdrKzck8n3A0GUgDSHFWylISXgRPBZREAUMbQuhAA4aItS1OUBYBWCzG8bdDojRM9cZJdJJh6iWDN99F1uspARgNs4oAT7o8D9QVql4plbzPQErJIcVCPgRoA3cJIXYDlb8mtcklrBblyVwKTr1akPEiIhA7E9wEKCFtB73YiyAyXKmnemTLs9ecE7xKFWvdr4+dvEc3d1h2MwmdS0vtl5Lukp04tSnwEn6G84ivN7RKTs8207DMvWb/jDfunDJoIQFpe0cqdpGf6pFHe2jNrp4dr63gs+gGvKggoh5WUxzhXDvPoX3K6qmHrJrV0+28yqs2VrjshWMvonaJ+eK4gyy7N2fEUAA4+sppofU
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021135927099003)(261021123027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SDBMQnNLZjhXalNIMXdDbHBobUF4eUtCczhJbm9JQ0dVamVkcjdXTk15TVdK?=
- =?utf-8?B?bEtuN3FnM3Zmb2NtdW5pRFhiWmJLYlVLeCtRamI3TEpQVVJlNzhUSkRlZUhK?=
- =?utf-8?B?TFJobGIyY1RpSEpQSVkxNDFPcWNNcitHSCtSQ29pUVlTeWEyNVNtbGlHYnNE?=
- =?utf-8?B?QVpUTHE3T0JPcDJxQzRyVzhmNE0zT2ZnaHFuQlN1bURnQUxQMVFWRW9hd3Nh?=
- =?utf-8?B?SDFCWWM5VTUwY3I5TENWd1gwOHJJam9aU0JLMHJBTmF3S05FRUhzOE9qRkpX?=
- =?utf-8?B?bk0yMzhoeUJpN3Fteks5ZXVSdWZGTWtCM3hPSy8ycUhVRTlZU2R6WEZDY0lY?=
- =?utf-8?B?RTVMVUZmemFiTXJUamJ1ZXVQVGh4WFFHMGUrRW9jQWpXQzc2b3VXUC9VSWJl?=
- =?utf-8?B?LzdYS0hJUHhuNTBEaDlQMXRDRzhSQmpab1ljWVVGdm1JbUVacFNPMjRsQ29r?=
- =?utf-8?B?elRiWHliMnNqUkRCS3ZxcExYczlkNk5YcWxLejJjbng1MSswRUphVXdlNkNh?=
- =?utf-8?B?Qkhhbk84V2FTQzFLazJzeFJBT1c0TFVFUnp3MEs0enB1RUJSYkQwMHhJbG9a?=
- =?utf-8?B?Qng1NlRaQlJWT0h3dmIzMm1aVmtTd2dOTFRUbEJ1N2F5Q0NScXZROVltUllk?=
- =?utf-8?B?WGpvWUt5MThZbno4UFM1THA0WE41WGJvMGtiTmVEaTNnQXJJNzBKK3c0Vy94?=
- =?utf-8?B?U2cxQVI3NU9sWHI4aXNHT0NqNjU4UTJkejZMOEJHU0tKS3hqc3hpWVFMOWM3?=
- =?utf-8?B?Z2VIN3F2bnRVcUtYRW1IV0ZMV2h1b1Y4V2RNYXh4NlFaaENoaVREQUdhTVZS?=
- =?utf-8?B?eHBkbzJMYWJOek9MOFRyMHRNK04wNUVZSEVSQXdUVFcxR1lOOGVqbkhyYnJa?=
- =?utf-8?B?eExodUZoazlVTyt5ZW1obW1lS2w4bUhJY21GZWJKb25EbEFEbEtZQUVXYito?=
- =?utf-8?B?MWhac3dNcUJ4bU9uQ24zc3ptQU9ISGx6ZGtTZXpVdGQ2QnlaT0xucUJPYTYr?=
- =?utf-8?B?NkkwdEwvRCtXUVJhZXRvUjI2TVc3SVNCbE5RT3kvcWM1M0tNNVZTSUt5ODlj?=
- =?utf-8?B?ZTV5OUY2eWxLNTBuUHBMWjNkYzdYbXV5a09UcDBpK25wbnprWjV1UUtYTXQy?=
- =?utf-8?B?U0FyVXJpZXB3M2QzcEt0bkp5Wk9RcmxQMk5zblJwRE9FK3daM3Vxc0dzc3h1?=
- =?utf-8?B?UGhiZm15VCtwUS9ZMnQ1YXo5S1VhMXpyZjZ4TkQ0Y05YN00xY0FCVmR2RFJx?=
- =?utf-8?B?eXpSTHF2cEhQTURISkpPVlFXenIwOVJ4OTlwcDBMYzllOWoxVVA2VjlBMHZ3?=
- =?utf-8?B?N3M4VnhENGYzcFF4VlU5QUplU3c0MDNBY0J1czBRRTFUaEkwWEI5VjNHSGJu?=
- =?utf-8?B?clVUTnVYR2dybU1LRDJDNGtGaU90cVVYMlJrTTVlVWNKaFIxSFZxTFNSSDc4?=
- =?utf-8?B?LzVyTkh6VzBrYThNWTdXU0M0UTlGcWM2MkVhVHRRZlVlNCt5TFhpQ1c4WVVC?=
- =?utf-8?B?ekVFb0ZaT1JScTlqbEdUNldIajh2NmRQRlVKdXhEby9CRWcyWm4wU0wrTzkx?=
- =?utf-8?B?MkozTGtvUXo3b2ZtQlFFUHJENjJPVzNLLzdqUjVXY1FmRndEbXVxbWdCdzN0?=
- =?utf-8?B?WHIrWjl3S25kdWI2dnNXNzJkS2xGS0xMRU8wcEpuRExlK2I4YmxDcjY4NGJZ?=
- =?utf-8?B?QnRYRkYxUmI1dXFxbnl5dUdaRU9EZG9waW9ibDVIS0szYXVVTmk2alpPc3hF?=
- =?utf-8?B?djhKbzhNRDVhQUpkV3Q3RDVOamtJb1l0TWdNTTNhbWJaempJL2VNUUcrQUZV?=
- =?utf-8?B?VWxFdnVhMWdvT21Qa2w3WGl3bWtibVRvWHd5V2tseHY3WTRvWnhFaXRuR2Jq?=
- =?utf-8?B?YWU3K0lHQnc3RTgvUjV3UExSUzlxMVdUbU43WnRuNFdobU9QSmNDTHMydnI1?=
- =?utf-8?B?SGlmYW4zeFhnVDYzS1JZc2VWY1l0UmF3akJnWStPRzAvbGtsRklNZFk3clZW?=
- =?utf-8?B?U2hhdURTcjh6MnNOUHJ6My9FYUhralVNZm5INmk3K2EzZGUrWmQvSXdxV1Jx?=
- =?utf-8?B?MXlNU0k3ajBNdWp5b1AwZG9vVnRTTWJMZm9oUzZBemY1c1VnWW1sbTU4ZllJ?=
- =?utf-8?B?aXl6dUVpc1NZSFhRWlYrdm84L0lCd3ZTdjhxdFRjK1R5T3pkM3ZlUkZzZHRv?=
- =?utf-8?B?QVlmNjFpVW1pS2o3MVlQRUd4R2hKT1Bvcmg4YW5pRkc3RlFKWWE4L2VaOGg4?=
- =?utf-8?B?T2lENGNuUGZrT0lZYzZlYk1ISmk3RnVkQXVpb0syRk5Xckl2TnYrM1FNYU4r?=
- =?utf-8?B?b3NCcXMvMy9yaHFMSlJYOXQzZ1VJZWtRTlRxc01RMjQxUGx6czdudz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 35fd3c60-68a1-4616-6d99-08df5537d089
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:30:32.7796
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 50ueSxddo1yxR+084fW4Tky98M3FIUxt5i1mj9KmKwwJZdXXLjs5VuP60cKAaD9lLYSzojn8Ntzt4eDrE4c5Ow==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4178
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208061527.1263920-1-weidongw@illinois.edu>
 
-
-
-On 12/8/26 01:29, Mika Westerberg wrote:
-> Hi Mario,
+On Tue, Dec 08, 2026 at 12:15:27AM -0600, Weidong Wang wrote:
+> Hi Bjorn, Mathieu,
 > 
-> On Mon, Dec 07, 2026 at 09:01:52AM -0600, Mario Limonciello wrote:
->> The software connection manager derives the UUID of a USB4 host router
->> from its UID. The USB4 spec however requires the Domain UUID used in
->> inter-domain communication to be generated according to ISO/IEC 9834-8,
->> and the host router UID is not guaranteed to be unique.
->>
->> If the IDs are not unique then when two of these hosts are connected
->> together each side sees its own UUID in the inter-domain UUID response,
->> treats the link as a loop and never bonds the lanes, which caps the
->> host-to-host link at a single lane.
->>
->> Generate a random UUID for USB4 host routers not managed by ICM instead.
->> ICM-managed routers and device routers keep their existing UUID so it
->> stays stable and matches what ICM reports.
->>
->> As a side effect the host router unique_id in sysfs and the MAC address
->> generated by thunderbolt-net now change every time the domain is probed.
->> Update the ABI documentation accordingly.
->>
->> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
->> ---
->> Changes in v3:
->> - Skip the random UUID for ICM-managed USB4 host routers (Sashiko)
->> - Shorten comment, commit message and ABI text
->> - Link to v2: https://patch.msgid.link/20261204-thunderbolt-v2-1-fc467b34c03c@amd.com
->>
->> Changes in v2:
->> - Only randomize the UUID of USB4 host routers. ICM-managed and other
->>    non-USB4 host routers keep their existing UUID (Sashiko)
->> - Document in the sysfs ABI that the USB4 host router unique_id is
->>    random and changes every time the domain is probed (Sashiko)
->> - Note in the commit message that the thunderbolt-net MAC address of
->>    USB4 hosts now changes on every probe
->> - Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
->> ---
->>   Documentation/ABI/testing/sysfs-bus-thunderbolt |  3 +++
->>   drivers/thunderbolt/switch.c                    | 13 +++++++++----
->>   2 files changed, 12 insertions(+), 4 deletions(-)
->>
->> diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
->> index 4c954cb6b5e41..fdbe903ac9c4b 100644
->> --- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
->> +++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
->> @@ -192,6 +192,9 @@ Description:	This attribute contains unique_id string of this device.
->>   		newer hardware) or based on UID from the device DROM.
->>   		Can be used to uniquely identify particular device.
->>   
->> +		For USB4 host routers not managed by ICM this is a random
->> +		Domain UUID that changes every time the domain is probed.
->> +
->>   What:		/sys/bus/thunderbolt/devices/.../nvm_version
->>   Date:		Sep 2017
->>   KernelVersion:	4.13
->> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
->> index 8899fea713ac2..ccc263016164c 100644
->> --- a/drivers/thunderbolt/switch.c
->> +++ b/drivers/thunderbolt/switch.c
->> @@ -2873,10 +2873,15 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
->>   		return 0;
->>   
->>   	if (tb_switch_is_usb4(sw)) {
->> -		ret = usb4_switch_read_uid(sw, &sw->uid);
->> -		if (ret)
->> -			return ret;
->> -		uid = true;
->> +		if (!tb_route(sw) && !tb_switch_is_icm(sw)) {
->> +			/* The USB4 spec requires a random Domain UUID */
+> Gentle ping on this patch. It still applies to rproc-next.
 > 
-> No need to resend for this, I can change it while applying but the spec
-> does not really require it to be random. It only says it need to be unique
-> unless I'm missing something?
 
-Spec indicates it should be generated using ISO/IEC 9834-8:2014 spec.
-So using generate_random_uuid() is a proxy for that.
+Thanks for bringing this to my attention, it somehow fell off my radar.  I will
+hopefully get to it by the end of the week.
 
+> The recent fix 05966e0227b4 ("remoteproc: elf_loader: Fix overflow in
+> rproc_elf_load_segments()") checks each segment's data, but not the
+> program header table itself, so the e_phnum headers can still be read
+> past the end of the image.
 > 
->> +			generate_random_uuid((u8 *)uuid);
->> +		} else {
->> +			ret = usb4_switch_read_uid(sw, &sw->uid);
->> +			if (ret)
->> +				return ret;
->> +			uid = true;
->> +		}
->>   	} else {
->>   		/*
->>   		 * The newer controllers include fused UUID as part of
->>
->> ---
->> base-commit: b8a56745a38d34f9db9723f7d0ef8ab10c0eabc5
->> change-id: 20261203-thunderbolt-fb97fb283a60
->>
->> Best regards,
->> --
->> Mario Limonciello <mario.limonciello@amd.com>
-
+> Thanks,
+> Weidong
