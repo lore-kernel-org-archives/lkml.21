@@ -1,132 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796751971;
-	b=lfAK0qdngFib8YcHk9nTlAlTxYlJpfuA2z0DTknjgTZ1BuddCQE4Ppyk86d24b0DNXck
-	 MNRaMcVkf0q8Hqaa32B9mGEVd2lEQKAKlGGn8iIUgVAH3OXMHLbkZTQSj4UGxUzOhZNl0
-	 6U6/6W5r7cSSUtp9j7ILet2mpyfBjAqrwGBMnRRKs9kgRom+0uzPbub9D7tHEC1zFCODJ
-	 Q+r2FBpI6Rvr082qasEB827BmP27asXva9/hBy1sSMPQ0gqEppaUDk0nN3IgF21lK8xQA
-	 7Vt6YGHuJB5hSSyOLC1HtUWxGB4Bh3MrwEJzLHkgtLep/fpQ3cSdVJydpEtERFwxblQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751971;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=;
-	b=pJEhNzNxOfYcVNFZjdObgoCHCDjBEUX8LZMOfVvNUdICYaLnif4tI01M9PEIWigdTZFY
-	 cl7fYOFgNOxLLF3gviyWAdN3CGzjSYWhZzngvoPS9U/C5Zgw+F/e+V0s1Ea20rRvKYKAH
-	 rM9s+9VLACGhTqNEvri3j49HX/CSQ1rmczThR4fIjNv94DoeI6P/hp2widgUNnlLp4y7Y
-	 q1UgQKcvUSDS+19N2eDf2e4uTiJ7fui/RouQXaC5qrdmjnC6jgPrH6SUaoW/Q2jC8nPgV
-	 7ZHgvcaDf3hA+22FtsAXhCuyl1pXle0XX44nNdePCDDHz5/2b7Wn6skcd7rmBHXurVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NY/+X512";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796751972;
+	b=IZBhmHhefYQvfqSnQ6ThQm+IHtDgGoYDHx13VYfexyV1EQ+FDqkxz86UhJApv+F3ppzL
+	 7JDZqZVIp/9ipkHW+8cV9z1G88uwVBf4b6su8xD+65h02T2WkObrc/WdmxUlCxudPh+pF
+	 Y9XY054xkq9SmiaDwqsRgbjZzAlyzfKjSflLK9Pz7gjcFQUbh1mLtTTaqtee/N9JIr/K0
+	 sjYzRahfCH4j5Jw0/sYQ3Invf17j9mOj8F652MeDfaGosB1uUxuKlhzNUAzOg8PlIoZ38
+	 ESkL0jI/DK53/81SPA8AzK9Goap/605pynMvZvD/RWoo6l2HI7+P2BKI1hL5vKgDIVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751972;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CZTTdqRCUX8sbRiWAQHatD5maw4GsTKtf1NAGrYumuE=;
+	b=zmkLs7y/yN8NQkkjWTL1HWAs3OuI0PTn+mi0TqYEr8WYojfekigZj9E+qG2d9dLiHKi1
+	 3nPrl9Z6JX+m1KwrD7Fjd9HcRu+HeebXpqu2YAhAA2zXnOGJ7Gx4kUu70juapIGiLO3cH
+	 f04+VHWhMXPNMD2w1ixH1L38z28gNVASKMWhJ0uWAQeg629ddDH/bdV95K5BnWDGRiuxm
+	 3enAg6jQ9WHUGTqg703xqacOzHCai5gZCwMo9G29n/MvTcjlfdvZcB3oynSe38p9yUh48
+	 /NhrM6tathvn4R2YTLtmNNxsaN7LK3L0hn+nd7TrZ0st6bq2Xn1U5DQ3GG7uQm96TZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yO+KkTvF;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1183E606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1183E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAA6606A69C
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAAA6606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NY/+X512
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yO+KkTvF
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a358881793so83488f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:46:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796751970; x=1828287970;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=;
-  b=NY/+X512kVEjDDAtP8LqPbzjJi6llIATNsunmLTeebAp8kPdxi2MJ1AR
-   gmKQfL1QMkwpeaIWDNJFzF6HUJscwHavH4U8wqZs8yLZjPc2SX5tJ7HXR
-   RrpkzVDqSAo8aZryjT+hQASV6datLjyslXGqMnfkvjGgO6oNxqwzURAWS
-   8B7WX1qMCTMxhN0LvORabfsg42kclxgDcojKCtfMJnkXaMPjltr9FkAKw
-   DuOcEHqL8w8uaPSCy+gH5aKjS8rNaDxuJsy0/RfTzrc9Us9YPqxhjTWbG
-   2MUsGaCuszJwH24++6EkI53fO1LWnZQ1tXKOdJpt4SksXgHohToAR9EoM
-   Q==;
-X-CSE-ConnectionGUID: D6ewNWhZROGVItn1sG4afQ==
-X-CSE-MsgGUID: HBjr+6jmSoSU7XI63uvFnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5645786"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5645786"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:46:10 -0800
-X-CSE-ConnectionGUID: gq+1IuTkSnm7Al09v5wsgg==
-X-CSE-MsgGUID: U79o3GQBRX2knOgcj2TYkQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15246825"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:46:10 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 09:46:08 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 09:46:08 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.40) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 09:46:08 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Xvy+TAf/eyZKWUIKvJTRedHsaRk+RqSA0D0CpMyY1NerzGoPrjOgr/6S2AMkWu/MfpZjtBxNhcWAx0BW92wont6o2fyQHV2gu+ly6/uaFLmM2bAUVnlaXkrgEJUB0EBJXcE8YZQq06Al0fyK0Zxvc7MH8CixRV1VkU8ps4U5xa73oVJ6ET56dirFi4f9LVsrCY5RcPGdyWqPbepPyltRKhlz8tfef4dcRDPeF+31yFXgRMzJkgn6N/aozcxRnMuaffIF8VIFoqMWhCX4VSNh+3dw3MPvBgGZeGNxnovbAT+AFD4sd6WWmc2VAzwt8BXfHxpkSITcEvZO+50ZdMy2oA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=;
- b=D6VvPYMr6ggNYWZe7L6lvARfoSw8A6s2AELWKym+OJUbTiaZ6OUZGGQ7ptCTuTKMuIV8WvD8nS3wPGjjwjgZ1ImGOK/toSsG2f6gd62tPK4hbtrLK9xVeSpJKR22XbD/MqiV1lLcgbpGvThuG/TmW6jz8GYvsJfCSjzOlpbVQS/pFz6w+Xf95cm0uC10NM7JZX/8p5hvAa59EhAwhq8k+u7MxJgZs+RCw2teEAlvDroyke2jT+ccW7sl5KVNLYYnL2FUKDnCkIQXPa7ybNPZEcijLKlW61/al+ubFxrBQtBmTsQuGfoKyqSW/Uf93G6Hbw6BtI2NNGD8ZJbAQN9GOw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by DS4PR11MB456666.namprd11.prod.outlook.com (2603:10b6:8:508::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 17:46:01 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:46:01 +0000
-Message-ID: <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
-Date: Tue, 8 Dec 2026 09:45:58 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
-To: Ben Horgan <ben.horgan@arm.com>, Ping Li <leeonion.muyu@gmail.com>,
-	<james.morse@arm.com>
-CC: <sashal@kernel.org>, <andre.przywara@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<fenghuay@nvidia.com>
-References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
- <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0386.namprd04.prod.outlook.com
- (2603:10b6:303:81::31) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+        d=gmail.com; s=20260707; t=1796751970; x=1797356770; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CZTTdqRCUX8sbRiWAQHatD5maw4GsTKtf1NAGrYumuE=;
+        b=yO+KkTvFKhSm86vap6UgVGnn9orOSO6btrddtaF/ACZfNE5PXAGrrPhOkmlMstae5d
+         XYt/Dj5iWl/AmoNO9AtH4paUnG4g1v1dN3OJUa599AQA9m9Pm+2yB2vdSnICfpTmykZF
+         HZqS5DqQ+BB299Tgs3XDvBxT9I7cFeE6Gq+0KFJizUl4M4YPpZl0ovP1nL6ccYtciDUp
+         GbnHGbnhCiu0xhefJlMSjOisCIlNwfIuhazUdmsjSUZkbxgEAcPlKUJ6/wLH9N93ziQl
+         6iM0+oZIvW5C8+HbdgU366HKqjLyxybfV/498rGrfkbhNqUTHmzv27pMZglUdMa5iYTE
+         0Zeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796751970; x=1797356770;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CZTTdqRCUX8sbRiWAQHatD5maw4GsTKtf1NAGrYumuE=;
+        b=PHtLQxI6AXJ5TEZ80Zb+UR+gna+/qX6K82cpG3uxjnrWhF9YPwn/sk/rWSSB4Jvr8t
+         /trqkoVXg3BIWTWo8D7hTOOOLoQSuj1YzhG9jwLss9eO8jq72h+67u0HoNhUzd89aYmt
+         gxSwWCk7LIZ5bXOj8gBhKX2+cbpftDJdnRFhxZKZGprngy5c2sdPYv+A/5iKOLC8ezRe
+         9r9JNunMx2UF6FgglQMeZivnknjoKdr5p8EOLIlayrxRr/x3qExISw/TzB5jO5NvhiAD
+         SRXpncLn9OkESyCP5tzJa7dos6KkHw4P0i9zAN/UOBwmcvo0OtrRHtHds8BgE2H9Zfea
+         moeg==
+X-Forwarded-Encrypted: i=1; AL+hErFTxQpIskIz8xzul1GgijmnIke1LIrukD9ygmSYe+bkTFZyS5sQmYknrb2IssgLeMKvKZKaM00Rwqwc6eg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWEYMrDdladv8wYFDhF/UGBin3JSHH6x391q2AS/+w3DoQ7oaK
+	SZ0htZu1THQEYPg9R114UxLQUuPay7lsxXpfykQ7pMExAoAcBS4nsSja
+X-Gm-Gg: AZFdTZebQSWD2jx/GOo1rIJl/vw3eOscxtBrdkdRlbO/GT7uhzPE49cwH+4SB2+zYQg
+	VH3+HKILLDowWvNquihTQe7i+Jaf6k/uSRt7WU9JjdA+87ehierAC952VU2Vus42nM8GPrz26Sc
+	3K+NtCL3EzHFGo6GFFVVP0EZpIFX1ZCvUDot239EZQvQHl/baSt2IxU1Q5RMV41uOu6ZoNX+fyf
+	k1eQ7AG7VJmfE57e6uV+YXUZeICgsNubqsZ7OFmPJlkNqB0YA1kCdHI5VXodlodrCUBqsasVdtq
+	/qI0uaqmx6DASwq7+qtosqa12v53V3KXgwfKOSVJSMaeksrsS1vieVDgSoZlt3xttXTVoUxk4vi
+	7TFkX/7kfKJZHFIHd2G9mb+OxRp61RR92G35Qvv7gpoDevnOdfJEi/XLN+nk6eMoaS5wEPkzG9E
+	rYAaGTd4xl65ZlXbwqQ3/TKPNkIXiEACY8wzzcu4/t545vEmqsm8J9W0yd5mMZ7wonLYSm+0dQJ
+	rkP+SFISkEAg6w1DyTcN3i0I+BjN4eBYtjIlhh/UfjRX7HppJMBl4RMPVMKLkY7pWoXPDIxUoQo
+	DOyDdZU402ZYjCFZM77mbJjI
+X-Received: by 2002:a05:6000:2997:20b0:492:b1c5:6db4 with SMTP id ffacd0b85a97d-4e04c020eddmr83806f8f.26.1796751969981;
+        Tue, 08 Dec 2026 09:46:09 -0800 (PST)
+Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm462977f8f.46.2026.12.08.09.46.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:46:09 -0800 (PST)
+From: koraynilay <koray.fra@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	"Theodore Y . Ts'o" <tytso@mit.edu>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+	Lauri Gates <lauri.gates@gmail.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Dave Chinner <dgc@kernel.org>,
+	linux-btrfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	ntfs@lists.linux.dev,
+	linux-nfs@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-unionfs@vger.kernel.org,
+	linux-cifs@vger.kernel.org,
+	koraynilay <koray.fra@gmail.com>
+Subject: [PATCH v7 01/12] fs: use goto out on error in vfs_fileattr_set()
+Date: Tue,  8 Dec 2026 18:45:46 +0100
+Message-ID: <20261208174557.468649-2-koray.fra@gmail.com>
+X-Mailer: git-send-email 2.56.1.dirty
+In-Reply-To: <20261208174557.468649-1-koray.fra@gmail.com>
+References: <20261208174557.468649-1-koray.fra@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,95 +128,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|DS4PR11MB456666:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ae1bb86-8a71-4bd2-f398-08df55531f6e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|11063799006|4143699003|261021121427099003|261009223027099003|22082099003|18002099003|261102123227099003|56012099006|261026140227099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: N9LawcQ64PlJJ04jXSw1i5KiGDEuZP3ppACCCtGgEgsMFQKVQc2Me7KsO6EuLslLcTmtXhXWYaV4kPDId/nsP1c1DLgMlcStTkx5MF8IJ0G+z7g9ELtN0bJBAWFm1ax1drqTENgms2ou0LaEQYZq9yn9+fWhlCpUpHFVexIvq9PHf92q8GHmmM5TbAYtjJV+9u6ZUSJ2vHhohieOGC2gOiwhnZvQFBHYogbS7cqyWStR5PaFs6DH1djGSwlR+eUVdooO09QKliyjFf/zOmYkBzewML8HlcDELdmOVPoilggYhQShnW2VeJcFCDPfjlJdjQCcThPmgYvFT+EgDzTbX0kV+JwDI8nK6Ds12w91oWdQfWYLCTNNnsXAEYrYmtuVcT9yQP0SpYtfoi+zE29f4d5GfP1aweoEPQSYGTLMavp8Acn6QT2Ua0m4BuTTjq4mOdUum5U9z+3k4lD6T+lw2s9cKaPLvKF1n692kMQ6HKcoluAUQIu1X8h1WhJJwQc4U4GDjQKv/AmDnlMujS6bDeXr44yBintsvp9sYOLtYidV4T772RSnV+DiCtNLcUYEx+dLj48Dx62sRpTT/FEURASLKcHInlfXg7FzKpTxEQHLhtRAfMcUcDuQTW+WIRrN
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aXlHenJxWmZvUDlHRHo5OUxxTFdPckNvaUt2T0o3TEZHcDRCNWRvSU44aUJ4?=
- =?utf-8?B?Zk8xTHVNOVpObG5vUDZENmpneGhyckYvVnNRVEVtYUNEdWFGTURUR3hpa20v?=
- =?utf-8?B?bHV0T0V4VDZESC9EYlpNWGZ2YzlsNnBMQTNTMEVzQzBuRTdLVERoUXN2OVhL?=
- =?utf-8?B?aVFmTjFqYnFGZ3MrdHVmMjBzMmsvVlNLMFM0MUJGdVZYKytXTzRSZHBLRHhr?=
- =?utf-8?B?bDJVZjhCZU9tN01paWpVRmM3cng2MmoyTFlQS3ROMXdPNFcxdGJKYmo5dC94?=
- =?utf-8?B?RFdOQ0RwblNlR1RNdjFiK1FkL0RDYm15eURlMnlxTjdacHZONFF3L0I4ai9M?=
- =?utf-8?B?MmlubTdLaUlwTUZoQlJKYm5XUXJMQmFyVmpqR09DbWpITmRtWmNzK1lUZnF1?=
- =?utf-8?B?MHVQQkJRRXVIQnhjd1V5K3Ezd1EwNmdDRDBkTi81VUVma2hqV2RNZTVuM0sr?=
- =?utf-8?B?Uk9uTGxIL3R5Z2s2Y2tJODB6QllUbWpXTkZkcXhacHJHRmh6UEQ2MzErR2pS?=
- =?utf-8?B?SDRjUm9zb3V3dUhUbm9WNkZvZm5XSFhOb2wwSkhRRVlKZFVyZ0FFM25VUHJL?=
- =?utf-8?B?cjRsR2FpRWgzRmZlZFoxRkJDZzM2cnhSeG5HSTVma2VWZXdCSjVaYmRxbWN1?=
- =?utf-8?B?K2ZvL1lhZkRwQ2dKN3FTZFkvY3VoOHdKVnA1NHBaSGRiMExYMGJjSVFPRWF5?=
- =?utf-8?B?R1VPL250Q2NmMzFlb2xza01IRkpoNlE3ZEkxVzNJVHdGcWVleU9iWmxrbTE5?=
- =?utf-8?B?RmVyZTR0VjRnalZ3cVpmaGxwS3U4MHlmYURjVWsvbE4vRWd3ekw3bWFrV1VG?=
- =?utf-8?B?WHFwRmVOVWljczh1YUdUK04rL1dZZWVNcmlGT0J2cFkyaUcvY0p5U2hLQ1g3?=
- =?utf-8?B?b0duZ2FxUkJWQm1qdVcxNjRlcXlzcHVhS2tzN01TQXVYNFBXQTluNTQzb0I5?=
- =?utf-8?B?eGVWNWlrTzdJQjI3RnVGZ1E2T0pZcmU3eWlOSzE3T0kzd2sza3Y4bmR2dVVr?=
- =?utf-8?B?YVNXZHFYR3lFRmlqU280WVBkL24wWHIxTWl3YWY0cXZLeWpsWlh5SW0wMStN?=
- =?utf-8?B?aWFIb2djeTBXS1JKU0h2cTU4YzBLSG4vckoyWTB4d2ZDZm5zWFpYOXJ2cmly?=
- =?utf-8?B?QjRQd1VBa0tNamJKMmtKWTNPTGxhanN0N3FVS21OQ3FlR0tBS2JmdzBqQVpK?=
- =?utf-8?B?eGNpay9ZeFNIMlFYL09IdHhqSUphT1FoZVRvZFpVdEM0MzA5SW4wNXcxaTFo?=
- =?utf-8?B?UHM1WEhlaGlyZ3hOVzJGaHRUbWtoTjBocGV6WVExZ3FBN3IxenVhejFiMHNO?=
- =?utf-8?B?eTJBOGxrNmFNTnY3ZDlZdk02a1cvNTFPUjhlZmc3aE9pbVZhZzQ3cmdQVHND?=
- =?utf-8?B?MkhQVzc4a09ZR2tHenpOTzRSdXoxY3UxVWhwekR1dkEvVk5Lb1UvaUlPV1B5?=
- =?utf-8?B?djF0b0NqRy80OFk1M3ZnQlhtdTlaZzN6VVJFZ0U0ZFBwTS9kN1RGcVYreWxv?=
- =?utf-8?B?NHg5bFBZYzdBRytFS2RFWno1SGZiYTBQQWFBd2JRVVc5UUppVkFDTlI0YXVV?=
- =?utf-8?B?TWcyZkRQdVIwVDFmRjNrQWkvdGpyZGY2dHpVMkZ3cTkyNHl0eSs3QmJBMTdu?=
- =?utf-8?B?ZldIcHQ1bkRMQVBtOFRPSVpLSU8wTG9xU3E5U3RIQUYyUWZkTFBjSmViaE94?=
- =?utf-8?B?NGpxelBKV1NJQ2VETDJRRlBaK0VrcTZ0TXdTYTE1MUl4M24yMi9sakgwMEVu?=
- =?utf-8?B?OUxZaDRqSHgzQnJRN3BPeUhQT2xTREp5RTQxMGFCdHZsVlMxV3ZhanpmczlJ?=
- =?utf-8?B?dDIzTmJjZDlhNFhLeFhYYjlFbUg5cDRHN2VabFFhRTI0RlMweDRuTGc2K1dw?=
- =?utf-8?B?SzA5TysxTmQ1WnJ6b2tCTndUVjdYb1RXQTdjRHhnSFJMcXNyNHk2akhxbjRP?=
- =?utf-8?B?ekl3UCs3Ui90TFMzNzUzY0N4eFNhRmpodWd3VDFBTzB0S0RNMnhXTytUQVVV?=
- =?utf-8?B?VGFHMGZQOCtWRXhEUlN4MklaWE5wYWViTVN0ZjBvZU5HSFI1NWY1U1ZTZGtw?=
- =?utf-8?B?cW5oL21xeElFNDRXWExHbW9EbW9iNDNhaG1DdFd1NVlYU2gvT2tHWVNlalFq?=
- =?utf-8?B?R3d4SXAwOXdsWWYzVUVva2NsSXV1a3pxTHVwT1F4Z2d6VzZScUlySVB4dk9u?=
- =?utf-8?B?TGtCTUZSa0RpTy9XbkJVMmIxREt1YStWd0JzY3JybVhuTTZvbmdGTW5nRXFG?=
- =?utf-8?B?cTVQZjRScEhNb0JyRU5qMmo4L2hoQjBwSGxhZUp4UDZzd1hCTzNtazhnblhs?=
- =?utf-8?B?TTh4YmE4aEJyK0xHOGFobkpaSnJtZUVERnBicWJlSStSRkZOZWNvRXpHZEpH?=
- =?utf-8?Q?OAeMe1B2zvpIhBlQ=3D?=
-X-Exchange-RoutingPolicyChecked: EvFmWGKFHD/tlkqs3xPhIqd9wiY2EFDHzcdfg6YqRxVSVwUaZk3ndYqqcK6CL6O3JjzPZiYlagUJlEaZ5pJXEkTM3ERRgnuT9Kj3Tbd1PIet4vyFFbmPargho6s8kEULlRm1Tu2VTUEe/0cV8MHgKdADmslw/x6Ml1kSYMIFdSm4t28QxLpxNza2FgwDTEPKUrgpTUJzQVSPiLuO31oWXzu5lm6Zl6dgexe2cHFgpAnGdoBUI649RsmMksu6gOcok11/E6NKbxEOLi7x1viIKow1ZXWJVLDfS1jWzgfcO5fLItHoyr31hlrsvvr/S5ldvb22GzlfnMdaoNcxxmMaxA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ae1bb86-8a71-4bd2-f398-08df55531f6e
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:46:00.9974
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aIlZUTx1JszEzI8hHuR8r56sXzwecsHGMu0j0VFzU6QxuwF+upyDYrw9bvs8M7FdFpXoI4qgjENMbr6tABjmMPC61Zb6KnkqavZP9kblRrI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR11MB456666
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-Hi Ben,
+Switch from using if (!err) { ... } to the cleaner if (err) goto out;
+in the main body of vfs_fileattr_set().
 
-On 12/8/26 8:52 AM, Ben Horgan wrote:
-> Hi Ping,
-> 
-> On 22/10/2026 07:23, Ping Li wrote:
->> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
->> taken, but every other failure path of mpam_mon_sel_lock() returns
->> -EIO.
->>
->> Encode the error with ERR_PTR(-EIO) in the guard class, so that
->> ACQUIRE_ERR() reports -EIO as well.
->>
->> Suggested-by: Ben Horgan <ben.horgan@arm.com>
->> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
-> 
-> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
-> the commit message to include a possible user visible effect where resctrl treats unknown errors as
-> success on monitor read.
+Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: koraynilay <koray.fra@gmail.com>
+---
+ fs/file_attr.c | 45 +++++++++++++++++++++++----------------------
+ 1 file changed, 23 insertions(+), 22 deletions(-)
 
-EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
-"Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
-that indicates something that can recover. If EBUSY indeed implies a recoverable, as in
-"try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
-could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
+diff --git a/fs/file_attr.c b/fs/file_attr.c
+index 3b249a0a6b36..0f2975c9b7bc 100644
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ -285,30 +285,31 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 
+ 	inode_lock(inode);
+ 	err = vfs_fileattr_get(dentry, &old_ma);
+-	if (!err) {
+-		/* initialize missing bits from old_ma */
+-		if (fa->flags_valid) {
+-			fa->fsx_xflags |= old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
+-			fa->fsx_extsize = old_ma.fsx_extsize;
+-			fa->fsx_nextents = old_ma.fsx_nextents;
+-			fa->fsx_projid = old_ma.fsx_projid;
+-			fa->fsx_cowextsize = old_ma.fsx_cowextsize;
+-		} else {
+-			fa->flags |= old_ma.flags & ~FS_COMMON_FL;
+-		}
+-
+-		err = fileattr_set_prepare(inode, &old_ma, fa);
+-		if (err)
+-			goto out;
+-		err = security_inode_file_setattr(dentry, fa);
+-		if (err)
+-			goto out;
+-		err = inode->i_op->fileattr_set(idmap, dentry, fa);
+-		if (err)
+-			goto out;
+-		fsnotify_xattr(dentry);
++	if (err)
++		goto out;
++
++	/* initialize missing bits from old_ma */
++	if (fa->flags_valid) {
++		fa->fsx_xflags |= old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
++		fa->fsx_extsize = old_ma.fsx_extsize;
++		fa->fsx_nextents = old_ma.fsx_nextents;
++		fa->fsx_projid = old_ma.fsx_projid;
++		fa->fsx_cowextsize = old_ma.fsx_cowextsize;
++	} else {
++		fa->flags |= old_ma.flags & ~FS_COMMON_FL;
+ 	}
+ 
++	err = fileattr_set_prepare(inode, &old_ma, fa);
++	if (err)
++		goto out;
++	err = security_inode_file_setattr(dentry, fa);
++	if (err)
++		goto out;
++	err = inode->i_op->fileattr_set(idmap, dentry, fa);
++	if (err)
++		goto out;
++	fsnotify_xattr(dentry);
++
+ out:
+ 	inode_unlock(inode);
+ 	return err;
+-- 
+2.56.1.dirty
 
-> 
-> [1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
-
-Reinette
