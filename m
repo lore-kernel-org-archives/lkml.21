@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728289;
-	b=rM7TaoSe8vVB4tw1MU6cecrPb14/PRLG4gyNThosH2jEp1Mw2cZ+rm6uvgIj1xisad5F
-	 AXzSjpoC1P8eC7OAq13bP4K7VYwQSBdIrSXq14KVSkoBHdcGDIdC1bEsLYLatIX4Vfx14
-	 QdigwLHKNgY4HGI8dtWD5dhiWCMjKWIWBP2i4pul3VQJCaGB7or2y1oMjGavw2FxZ1mrh
-	 K35OpZaIMBvL26BUAmOeak+T045vtY5I9gsZRZe2IQdKraT4xbvNhQ4HBMCzyBwwKYb/O
-	 i5bLruTvJkIC2mwqfVSubHVLroahqVIGYE3n6ftdaJTjM/KTh3Jl5EEaepvk1K36Z7A==
+	t=1796728336;
+	b=W7wN7I5cbuZTb3lTzmFmW4mIHs22+wJ7PQ+4WbxKlq6DrCwcWFXpkkaP29LsU7AbWr+f
+	 rAbannk55in52JpLKy5343lvZ1ZRKv5oyqswlT215OwpOj9a3n6Ez3xLs+Vnh36btEXDw
+	 knwS/467wHSUpt4BKoV66cGquLiBaAunl7wslx8Gy00Eo0YKKUvBBAo/nlvr4ahGLvbz3
+	 tDYv2UrJ2aN/4qrFEZwlFAkA/DqUvS+0RJeTeY+NBCA3dgUn1M9EyRoIBMY9jx7zcwWpW
+	 79ZcH82mrhd4QVA5qy6xO/UVSFUd1dtM6J59LW+/h+gmTApnFTbIvodRZT+UTFacKJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728289;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dvCTnFRxYeQ4M7aqFl7c4joUfJ5XUyuIhyb9TdnEOQ4=;
-	b=LACU7bgYXs0jmnViGvodFCd00pE2r9hsdQ4nht5okrdrVi/HxgwXz8QZryb0klH1iOAs
-	 /MrGXIOaNB5FcPl4WIBY5FeA+zl+oDPvXlx8pd3C3yWwUqtKOOu4t4v+WHCgy4D3K1e3T
-	 9tPj/POALJV6RaQ4k95P5l/e1gWOXlj0c17bBq8dvcvf8IKzuPIG/UKR89jchFfJRx1EX
-	 YrSN5Zy/DONgCx9yatNoHnYS7I8NZNGPVt6G/hqeLWfYGqMPx0YnbHCsfWqx3+PT70rhq
-	 27MDR4VKQ9webviI8qXoec0HGEB8zgcfNOTFmS8ZdpdzeKjd+a7tuU8R0azDteEQ63w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728336;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3f9JsFPi1kIZCH51AJZKKzE9H29QEEzapUgh9n74LBQ=;
+	b=z1ILwEq3nVaCRSWYiaBuxk/FgVcFwElg3Q+m3nlM1vuPEHjXOuXfc47zw5QXjpi1zoFv
+	 SH3Dzz5n/sp7tgHDADJO9CH8SGb6R8vRS433O5iX8qABagQSBU8dEi2/0qqR3ou43rLmE
+	 /7fjmCLxXt82NBBmhXZyl8qvoTdNrcdg1yLsGNc9rXJPZLbgzXhT/7RI6fOm/PnI8tIsJ
+	 B8/dLlREbjQOfDtEI8dcKFkkdQhIG7XI54/yY+MirB4lOjX0TKxQf2aGILOvqPnB+AkoB
+	 thgCe5IBDaBw/ThbAoTcj0iMq1xRu3/FtBY9TEoDP9l863XhdmV2iToepyCz6W9k21w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQyy1sII;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB88D606A333;
-	Tue,  8 Dec 2026 11:11:29 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BNLLdh+j;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6709F606A32D;
+	Tue,  8 Dec 2026 11:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6709F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQyy1sII
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F721F0092B;
-	Tue,  8 Dec 2026 11:11:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796728289;
-	bh=dvCTnFRxYeQ4M7aqFl7c4joUfJ5XUyuIhyb9TdnEOQ4=;
-	h=From:To:Cc:Subject:Date;
-	b=nQyy1sIIOfrgZ0hnbpqtPMo3uOHC4z3nKqCh7XMPmHCfyP4ami8bPF89sdDl62jfV
-	 IlanOxI4k4+960UPMEH0bf7n42VN0h1oTi6DJmMwPc9QlG5k6mAkD3sF5881DgYIrk
-	 mwkgBj0Ng+ZSN8Y1G7cQsARgESJJv679MOgTfU7x2vAr4A2p1mIU8UJOjPf5STbJYC
-	 tRjVc7zR7YKuYru5Liws9f7VpZWfou2escsdVLVu/4aFhqQuvMRKwAn8C1gfHobNr6
-	 JLGjMQDyK39iytHqVdXOwqy6jOTePDOxkpth3pzaAZoYJomZqBlQZeAEyzlDaRPuXD
-	 5KnaZoAbco2Kw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
-	Rob Hooft <hooft@chem.ruu.nl>,
-	linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: opl3: Synchronise patch table updates with voice_lock
-Date: Tue,  8 Dec 2026 11:10:34 +0000
-Message-ID: <20261208111125.2771875-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BNLLdh+j
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 870B41476;
+	Tue,  8 Dec 2026 03:12:12 -0800 (PST)
+Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E56713F86F;
+	Tue,  8 Dec 2026 03:12:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796728335; bh=yueSlrOQcwJYDQm9qE/a9EEnsVHCAWy/vttdjvIDZf8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=BNLLdh+jVmxxNZzILAXBl2VEv+isxhwlf8T37mRxpD3rLhKMLxSmDFLjtyL2A7iCw
+	 +Y4gvxrmfdC8lWVlu2s+INYN59pXy5en3mkjUbWdn5wS8VcyvuNOs4i89OoStl+rpU
+	 ZHMkEyOUonJ5iUbuE4/nDLV0QfoUX7Z7fqHrk/wM=
+Date: Tue, 8 Dec 2026 11:12:04 +0000
+From: Wei-Lin Chang <weilin.chang@arm.com>
+To: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries
+Message-ID: <mfvprh56loblfqsot66kotvzndefpgrmk2cothbqzy7h464u4o@ogfvewmkuh4j>
+References: <20261202001335.2306714-1-coltonlewis@google.com>
+ <20261202001335.2306714-3-coltonlewis@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,205 +65,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202001335.2306714-3-coltonlewis@google.com>
 
-snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-entries in opl3->patch_table without locking, racing with each other
-and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-use-after-free and double-free.
+On Wed, Dec 02, 2026 at 12:13:35AM +0000, Colton Lewis wrote:
+> kvm_record_guest_s2_mapping() unconditionally inserts a new entry into
+> both guest_s2_mappings interval trees. Parallel stage-2 faults on the
+> same IPA or retries after -EAGAIN can therefore insert identical
+> entries for the same nested and canonical IPA range.
+> 
+> Check mmu->guest_s2_mappings under guest_s2_tracking_lock before
+> inserting, and free the new entry if an identical one is already
+> present.
+> 
+> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+> ---
+>  arch/arm64/kvm/nested.c | 29 +++++++++++++++++++++++++++++
+>  1 file changed, 29 insertions(+)
+> 
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 3dcf2ea54873e..fafa7f5738776 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -904,6 +904,30 @@ static unsigned long s2_mapping_to_nested_start(struct kvm_guest_s2_mapping *map
+>  	return mapping->nested.start & ~S2_MMU_IDX_MASK;
+>  }
+>  
+> +static bool guest_s2_mapping_exists(struct kvm_s2_mmu *mmu,
+> +				    struct kvm_guest_s2_mapping *mapping)
+> +{
+> +	struct interval_tree_node *node;
+> +
 
-Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-opl3->voice_lock in snd_opl3_load_patch(), simplify
-snd_opl3_find_patch() to a lookup-only helper that requires
-opl3->voice_lock, and detach opl3->patch_table under opl3->voice_lock
-in snd_opl3_clear_patches() before freeing the entries outside the
-lock.
+A local AI review spotted we can query just the starting point to avoid
+ranges that have a different start. So:
 
-Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+> +	for (node = interval_tree_iter_first(&mmu->guest_s2_mappings,
+> +					     mapping->nested.start,
+> +					     mapping->nested.last);
 
-v1 => v2:
- - Resubmit as a standalone patch per Takashi Iwai (other 8 patches applied to sound/for-next)
- - Drop the create_patch parameter and simplify snd_opl3_find_patch() to a lookup-only helper requiring opl3->voice_lock
- - Pre-allocate new_patch outside opl3->voice_lock in snd_opl3_load_patch()
- - Initialise opl3->voice_lock in snd_opl3_new() before snd_device_new()
+					     mapping->nested.start here
 
- include/sound/opl3.h            |  4 +--
- sound/drivers/opl3/opl3_lib.c   |  3 ++
- sound/drivers/opl3/opl3_midi.c  |  2 +-
- sound/drivers/opl3/opl3_seq.c   |  2 --
- sound/drivers/opl3/opl3_synth.c | 58 ++++++++++++++++++++-------------
- 5 files changed, 42 insertions(+), 27 deletions(-)
+> +	     node;
+> +	     node = interval_tree_iter_next(node, mapping->nested.start,
+> +					    mapping->nested.last)) {
 
-diff --git a/include/sound/opl3.h b/include/sound/opl3.h
-index 052395a2f876..637b869108dd 100644
---- a/include/sound/opl3.h
-+++ b/include/sound/opl3.h
-@@ -364,8 +364,8 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- 			const char *name,
- 			const unsigned char *ext,
- 			const unsigned char *data);
--struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank,
--				     int create_patch);
-+struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank)
-+	__must_hold(&opl3->voice_lock);
- void snd_opl3_clear_patches(struct snd_opl3 *opl3);
- #else
- #define snd_opl3_write	NULL
-diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
-index ea9b258b1e4b..977d3918307a 100644
---- a/sound/drivers/opl3/opl3_lib.c
-+++ b/sound/drivers/opl3/opl3_lib.c
-@@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
- 	opl3->hardware = hardware;
- 	spin_lock_init(&opl3->reg_lock);
- 	spin_lock_init(&opl3->timer_lock);
-+#if IS_ENABLED(CONFIG_SND_SEQUENCER)
-+	spin_lock_init(&opl3->voice_lock);
-+#endif
- 
- 	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
- 	if (err < 0) {
-diff --git a/sound/drivers/opl3/opl3_midi.c b/sound/drivers/opl3/opl3_midi.c
-index de611214cdac..c51d9b9991bd 100644
---- a/sound/drivers/opl3/opl3_midi.c
-+++ b/sound/drivers/opl3/opl3_midi.c
-@@ -340,7 +340,7 @@ void snd_opl3_note_on(void *p, int note, int vel, struct snd_midi_channel *chan)
- 	}
- 
-  __extra_prg:
--	patch = snd_opl3_find_patch(opl3, prg, bank, 0);
-+	patch = snd_opl3_find_patch(opl3, prg, bank);
- 	if (!patch)
- 		return;
- 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index 1004a7df1b8c..85fdd8736c64 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
- 	if (opl3 == NULL)
- 		return -EINVAL;
- 
--	spin_lock_init(&opl3->voice_lock);
--
- 	/* Initialize the timer before an attached port can receive events. */
- 	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
- 	spin_lock_init(&opl3->sys_timer_lock);
-diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
-index 47a2486be46d..67beb4e1a807 100644
---- a/sound/drivers/opl3/opl3_synth.c
-+++ b/sound/drivers/opl3/opl3_synth.c
-@@ -5,6 +5,7 @@
-  *  Routines for OPL2/OPL3/OPL4 control
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/slab.h>
- #include <linux/export.h>
- #include <linux/nospec.h>
-@@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- 			const unsigned char *ext,
- 			const unsigned char *data)
- {
--	struct fm_patch *patch;
-+	struct fm_patch *new_patch, *patch;
- 	int i;
- 
--	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
--	if (!patch)
-+	new_patch = kzalloc_obj(*new_patch);
-+	if (!new_patch)
- 		return -ENOMEM;
- 
-+	guard(spinlock_irqsave)(&opl3->voice_lock);
-+
-+	patch = snd_opl3_find_patch(opl3, prog, bank);
-+	if (patch) {
-+		kfree(new_patch);
-+	} else {
-+		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
-+
-+		new_patch->prog = prog;
-+		new_patch->bank = bank;
-+		new_patch->next = opl3->patch_table[key];
-+		opl3->patch_table[key] = new_patch;
-+		patch = new_patch;
-+	}
-+
- 	patch->type = type;
- 
- 	for (i = 0; i < 2; i++) {
-@@ -295,32 +311,24 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- EXPORT_SYMBOL(snd_opl3_load_patch);
- 
- /*
-- * find a patch with the given program and bank numbers, returns its pointer
-- * if no matching patch is found and create_patch is set, it creates a
-- * new patch object.
-+ * Find a patch with the given program and bank numbers, returning its
-+ * pointer or NULL if no matching patch is found.
-  */
--struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank,
--				     int create_patch)
-+struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank)
-+	__must_hold(&opl3->voice_lock)
- {
- 	/* pretty dumb hash key */
- 	unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
- 	struct fm_patch *patch;
- 
-+	lockdep_assert_held(&opl3->voice_lock);
-+
- 	for (patch = opl3->patch_table[key]; patch; patch = patch->next) {
- 		if (patch->prog == prog && patch->bank == bank)
- 			return patch;
- 	}
--	if (!create_patch)
--		return NULL;
- 
--	patch = kzalloc_obj(*patch);
--	if (!patch)
--		return NULL;
--	patch->prog = prog;
--	patch->bank = bank;
--	patch->next = opl3->patch_table[key];
--	opl3->patch_table[key] = patch;
--	return patch;
-+	return NULL;
- }
- EXPORT_SYMBOL(snd_opl3_find_patch);
- 
-@@ -329,15 +337,21 @@ EXPORT_SYMBOL(snd_opl3_find_patch);
-  */
- void snd_opl3_clear_patches(struct snd_opl3 *opl3)
- {
--	int i;
--	for (i = 0; i <  OPL3_PATCH_HASH_SIZE; i++) {
-+	struct fm_patch *patches[OPL3_PATCH_HASH_SIZE];
-+
-+	scoped_guard(spinlock_irqsave, &opl3->voice_lock) {
-+		memcpy(patches, opl3->patch_table, sizeof(patches));
-+		memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
-+	}
-+
-+	for (int i = 0; i < OPL3_PATCH_HASH_SIZE; i++) {
- 		struct fm_patch *patch, *next;
--		for (patch = opl3->patch_table[i]; patch; patch = next) {
-+
-+		for (patch = patches[i]; patch; patch = next) {
- 			next = patch->next;
- 			kfree(patch);
- 		}
- 	}
--	memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
- }
- #endif /* OPL3_SUPPORT_SYNTH */
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+					    mapping->nested.start here
 
+I think it is correct.
+
+Thanks,
+Wei-Lin Chang
+
+> +		struct kvm_guest_s2_mapping *curr;
+> +
+> +		curr = container_of(node, struct kvm_guest_s2_mapping, nested);
+> +		if (curr->nested.start == mapping->nested.start &&
+> +		    curr->nested.last == mapping->nested.last &&
+> +		    curr->canonical.start == mapping->canonical.start &&
+> +		    curr->canonical.last == mapping->canonical.last)
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
+>  				 gpa_t nested_ipa, size_t map_size,
+>  				 struct kvm_guest_s2_mapping *mapping)
+> @@ -924,6 +948,11 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
+>  	tag_s2_mapping_mmu(mapping, mmu);
+>  
+>  	guard(spinlock)(&kvm->arch.guest_s2_tracking_lock);
+> +	if (guest_s2_mapping_exists(mmu, mapping)) {
+> +		kfree(mapping);
+> +		return;
+> +	}
+> +
+>  	interval_tree_insert(&mapping->nested, &mmu->guest_s2_mappings);
+>  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappings);
+>  }
+> -- 
+> 2.56.1.911.g883d8bcb20-goog
+> 
