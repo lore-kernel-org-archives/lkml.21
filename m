@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767046;
-	b=YKB78JziyisXc9agxJv7AUMyEx53EHqEV2nyXCyrIrcegpAs/fMHoCPrLejR4bWKOVGJ
-	 99pm8jEawYUP0HIU/TTVwdUjuVizBRHwSlj+t+dTUux0+FY6BWM2RLjSSXcEizdZc2zRo
-	 wTSTREg/LXiFDgL/4C92eM7ufMpIumeecGHDy1ProX8rdDKBdHGTKQAlKVsGsf+i7967Z
-	 EtLrdTWLi98usCkDwDaQf9rGRIzXxX7tyBigY1f4RYJfTgNlN64/jflxARwBBR6fWrMtr
-	 v/vQnE73ryzbzleYhhOlaVZttQmnZD/lUkH+XJnc1lqjfIxuhOOvPzz2JMZr23WcPGA==
+	t=1796767165;
+	b=zyfldXx8w/pfIA5KiKEZTny75hgB70OrpRNcCMQONaPAwDM6ECoRPu+jgipEhq5bmCrw
+	 VNzDCLHGPyy5lUDzBeqk/fa5odyk7RyEfd6/m9PiS5rmCcm60CETGtY0EhN1M4QcOeunj
+	 GMdDgL62mRHyGxiXVBKnJkDQry1SrvWQEOxOcGPoen8R07B3+emxi+AhrieXP9Npp87T+
+	 ux/XNCYazq9pXM1is1e8r4bHbfxwK+yoHl6wrePAmqdzLxO1CpWmn6QcfRJtU6HHKRVrS
+	 zDdTZ14Bk2ydZggXMwoo7KghIT/M0axyciE2zF9GoF1F/7r4wtYPZZTrAI8ALNDD+mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767046;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HCnZnTyojW1F8Afxt9+8yhz7USzTA3uaawVnjoRBqZI=;
-	b=RJ9B1IWmgDDiJAaXSSGWsgrha8xPKiKbobga04EODD4Ev22ZvXuZLfn/4O9WDqe6ypYt
-	 I7ZHeRrYjpbmO6NzxZkbEMVJE8WVcSsYFVS/5JcMBqCZFNkmOxCids3RKzZFnMX4ZVu1o
-	 SKSS1jGvTdcD9aFlbxoqgK+Upma0q2UxGopKZrEoIGPe3z4Frfq82TDjOJsPdde+XxQXq
-	 cvHB1WabPol2yXIDCYhB/Qlxr2UKtQUdHcVVFaFbIdzKdvgpC39f/fQxjQ8a889U//SDu
-	 7R8GBmIes2LRVbPB6LL8wzroLX4iWtWXOCfRNtcAhBniRqWojIbCvjIV7iMMmmvk3GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767165;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WVVLQTRcH0MJuyeY44jImW1TDOjvip7Ne296QmG+YpY=;
+	b=iUlZ9kbUEvi9l9Ey3/Ttr2oSlTttx0BZ8d2kbWdwQqW7dQvn/41WL0vIoDra/zPp3pI5
+	 EKbkQvsZhKOd+feDJSG3TYz+pmy8aP/sfWEdv3Rx4G5c7PBb38q+wIrQ7MF3fh2LL2stL
+	 UxrnmFyPtiBkTtTvHh0yjyY+xdpQjGrE/qu6NmFdAhxfub8vJDgySqDGVidEi+3WVoIf9
+	 KAKP2wV02BSxQRVPWkJb1LO3GeW1Aepwwt+eqOI3ctHV/+AQUeu+7FUiHsxrBgeKDYXpW
+	 1YyCt3+z2ghIdynFJ2tjPIVUk7NdWTEKBmRroctrKYAV8U/gWh/chYqdwRxFbsk4Hmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dawidwrobel.com;
-	spf=pass smtp.mailfrom=dawidwrobel.com;
-	dkim=pass header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=i7aCrHru;
-	arc=none smtp.remote-ip=109.224.244.119
-Received: from mail-244119.protonmail.ch (mail-244119.protonmail.ch [109.224.244.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwEjlHe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B850606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B850606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dawidwrobel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dawidwrobel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB43A606A31D;
+	Tue,  8 Dec 2026 21:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=i7aCrHru
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dawidwrobel.com;
-	s=protonmail2; t=1796767037; x=1797026237;
-	bh=HCnZnTyojW1F8Afxt9+8yhz7USzTA3uaawVnjoRBqZI=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=i7aCrHruadqKWu5JuepLcWvSB3OmaB4W6bn5Ha9jvbEZACHfsEWfvSb2l4Q+8b+GQ
-	 OjMOPYaQMX8GRFnXbeWl0ehlElZ6t6vMq5YCKlI0xjmnNuzmpXhcjyOojHRKsVkQb+
-	 YZJqCEQUc1N7WHBRCIyA9utC1vfuLCfxDIQDHx6G4mSYZP0W9fdFhSzCD3GvZmPkpp
-	 jd6ekpc2pxVZBv+8+STKd7K8OBd6YKqdi9KW8pPU2ZMO+B79m9/G8iN1GHqS9/wznS
-	 pq3QiFkWXareW+cyTLZLRBI9+Ne+/m8YPZcdySmfGBFKOfOp13oy0n44AkJbPQFMJQ
-	 XbIZDeuQx2BSQ==
-Date: Tue, 08 Dec 2026 21:57:12 +0000
-To: Andre Eikmeyer <dev@deq.rocks>, arend.vanspriel@broadcom.com
-From: Dawid Wrobel <me@dawidwrobel.com>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org, Sasha Finkelstein <k@chaosmail.tech>, Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Aditya Garg <aditya.garg@linux.dev>
-Subject: Re: [PATCH wireless-next v4 0/6] wifi: brcmfmac: AWDL for AirDrop on Apple T2 Macs
-Message-ID: <2b3824f9-94b2-4c1b-b99e-a368b274a5aa@dawidwrobel.com>
-Feedback-ID: 173987960:user:proton
-X-Pm-Message-ID: f1c65ba8e4996cf86064d632e13babcc60ec1422
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwEjlHe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B191F0092B;
+	Tue,  8 Dec 2026 21:59:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796767165;
+	bh=WVVLQTRcH0MJuyeY44jImW1TDOjvip7Ne296QmG+YpY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dAwEjlHe1CMFGIk44ZnQFBCDrarayWx34xP6SNCGgnJzO0kL/lMdAkf3LMlODR8wB
+	 w4PUtJuUSVXXxBfyqe0ONJyQkZOoJS8gqvO1o5u/hWtMbppniiSS7rtLUSH7E8oaIs
+	 0DD0ePwc2IXthr/yFbfkpezX4Mc2i/uYFwgmENzWD1zhkQQKESsk9geYRfRthv3DZ1
+	 CE0LhUavvUv93S231rlmOhpcLCAn+c+N/DcaNB/4Oaq2SsCX0vxeNp3Hv9V5KHpgI2
+	 JXQ6nrNIIlXcyAzR+LAk9gVHu7dvCpiuoRvEg7Kh+otPWSomamqW5cjjVGursutheq
+	 Zn9rdsEt91oNA==
+Date: Tue, 8 Dec 2026 14:59:20 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Jani Nikula <jani.nikula@intel.com>
+Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
+	linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	Julian Braha <julianbraha@gmail.com>
+Subject: Re: kconfig transitional symbol woes
+Message-ID: <20261208215920.GA858219@ax162>
+References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,46 +59,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
 
-On 8.12.2026 13:28, Andre Eikmeyer wrote:
-> This series adds AWDL support to brcmfmac, so Linux on the Apple T2 Macs
-> can send and receive files over AirDrop with Apple and latest Google or
-> Samsung devices.
+Hi Jani,
 
-Hi Andre,
++ Julian, in case he has some thoughts
 
-I tested your v4 on my MacBook Air (M1, 2020; MacBookAir10,1) with the
-BCM4378/3, firmware 18.20.383.15.7.8.150 (FWID 01-b37727a5), built on
-top of the Fedora Asahi 7.3.4 kernel. Apart from benign context
-conflicts with the Asahi brcmfmac, the series applied unchanged. With
-t2-drop, sending to and receiving from an iPhone both work, with WiFi on
-5 GHz.
+On Mon, Dec 07, 2026 at 04:48:12PM +0200, Jani Nikula wrote:
+> 
+> I'm trying to use the "transitional" kconfig symbols, seems like a
+> useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfig
+> and drivers/gpu/drm/xe/Kconfig.
+> 
+> Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
+> block, and that is in turn included from drivers/video/Kconfig inside an
+> "if HAS_IOMEM" block.
+> 
+> It took me a while to realize those if clauses were the cause for the
+> "error: transitional symbols can only have help sections"
+> messages. Apparently they effectively turn into dependencies for the
+> transitional symbols which you can't have. The error messages weren't
+> really helpful at all, but I figured it out.
 
-However, it's not without issues: only the first AWDL_START after
-loading brcmfmac works. After AWDL_STOP, every later start fails because
-the firmware answers slot_bss with BCME_ERROR, also for the second
-slot_bss after "awdl 1" when the first failure is ignored. Consecutive
-retries do not recover and only a rmmod/modprobe cycle does. I also
-tried setting awdl_config to 0 before interface_remove, to no avail.
-Lastly, tried adding BCM4378 to AWDL_NO_SDB as well, but with that it
-fails to start at all.
+Thanks for trying to use this and reporting the poor experience. It
+definitely seems like we should do better here. I am not sure how
+quickly I will be able to look into this though.
 
-I don't know whether this is specific to the BCM4378 or to this
-particular firmware, which is *intentionally* not the latest, to say the
-least, as Asahi uses a 2023-05-13 firmware from macOS 13.5 restore
-image.
+> The bigger problem is that I'd have to move the relevant kconfig symbols
+> somewhere pretty detached from the driver Kconfig files to not have the
+> dependency. It's ugly, and I fear they'll also be forgotten there.
+> 
+> Is there a way to ignore the dependencies for transitional symbols that
+> are not immediately in the kconfig description itself? I think we'd want
+> to use the feature all over the place in the drm subsystem, but as it
+> is, this requires a separate "Kconfig.transitional" dumping ground
+> Kconfig files included somewhere high up or similar.
 
-However, from what I found, on macOS awdl0 stays for the whole boot,
-"ifconfig awdl0 down" only takes it down. If that's true, keeping the
-firmware interface across STOP and START might avoid this issue
-altogether?
+It is possible that we may want a Kconfig.transitional file anyways if
+we want to clean these symbols up periodically. We had briefly talked
+about  letting them proliferate to a certain number of LTS releases so
+that configs could get updated then removing them at some point upstream
+but it has not been long enough to actually consider doing that yet.
 
-Happy to test any fixes and offer a Tested-by if it works.
-
-
---=20
-With Kind Regards,
-Dawid Wrobel
-
+-- 
+Cheers,
+Nathan
