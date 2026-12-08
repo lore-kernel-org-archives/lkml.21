@@ -1,97 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796746285;
-	b=TU2QUICrnvaXUpSJ3F+UjZDVWXCESAU/Hi9wAvGr2EA+7sOj6FRjXsyRPLAN7QQgOpO1
-	 hRiZCpjraingyQi+6y1FhodWRWK9dTUZO+2+klr6Ee8tC+lNVZROqmQl2a8PfeLazdMdR
-	 tmbpGzWeHvIc/LXS6siPLkXjIzmB/EymbG8hKiFS6VYmqWhTCVA5lVaczZaY2KqnABvIo
-	 4+Os4CElHd/SsxozOUjo6U6y04yZxvsvrBWcJd1wDg0ICrDrkVKxqe+Iqe/r9GoxT3VHB
-	 rRP+1R1Z88Bo0bHzXYonFpSTL6PNskKMTeJsOLL2CXHXLCmKjAD3bfJsFKpc6ce2EDg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746285;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0ZVU6Y/hR73bQUi4Ohl//lKPCEqghhB/iiFu6TMGCQc=;
-	b=epTvBZ0tPPrvOga9v0LDdCtymAdjVsZnDU+1H1T3rM+FwKsb3ZqwO/oZ3vbN4KGdPIlX
-	 maFzSml/cr4VKWJTB6XH/GxA4ePKftPXlGgaRiJuxJJa6bWqA9elojnd3RZzzHSHq1phY
-	 oxCoxgZMaCuSia0vvg1+gDvB+EjLGS958qEpli2geer2oA2ufGIBKYZ7M6KYbX1WxfAMv
-	 x6LZ6izFCJPMTXGjIFWnva/wz9iF+XK7PUy4gQaJd43bBexCa0rUPSHcPG5StWpK4kbG/
-	 QDQompum7F3PpFYQMsfT9II4iBZOk0mo837WA3uom8Pk+mJaKYeqil2tUfbCnpEF4jA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=goQYCdSC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.20
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012020.outbound.protection.outlook.com [40.93.195.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796746309;
+	b=scBgT3+4piqxW9qu5Hs++CsKM7h9xzH7dOxDB4MrJtwclF77nY8eN53CRlb7Q93Uk1fG
+	 Qxh2qfK/VbjELZH5RKHyhSEQmTQWvgvACAxGwzBLyLhPvDaSW160OljfKtc/+J/Uw/zfW
+	 5ugpsnftnuhNFtkpF2yMeFILqZJCcOph1wZPDfPP/ZsksY/l3qpkcSXdHX9Hsn8sfjXIT
+	 +k1dl/8fxI9nrPvBMCxii0glQId49YgGFVa5bMDbaiXwriLomHuL++btFLxjZV364UEQZ
+	 bDCZEaH6YFO+F6NxUd346eSDpuKUCjD1l78nno/kwu2GG7tKRq3HzSoD5i3UWnT8oYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746309;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kKcgvTb/KQhqc3V4TbAi9OOY4O6Alr0Xip+fDZBY1Yk=;
+	b=s80bcLdQV13LC2pObsD6AVMaoaUYVcxzBWO5zV23KkH4IRNpPkuOhEGx+rPHGy8xKGWz
+	 q4wf9t1CZALAY0L0RcKkJ63c4sp0tALWHtK4jb1JN/uQpjpK+gGxG5d4GvPAD30HzJCCA
+	 6zfk1a/r+sZ0ahmvnpcdiVKTZcaOp0NLmwlXEHnsM/LqPCjvz/uV/kTS6sLGfKqGTlaf+
+	 J8UqFNQ/gmop05vCAEqFJJkw+d3eISAFdpvI/YIOBCYW9BdYLWt0rsPGOmFr7EPRGcqQK
+	 ZFPJasHSY2BLQwmFqGzlL789/Orm7IUQmm2Fjqx9kjyZahE53m4x4fKukJC0mDqxD3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=eOJcu898;
+	arc=none smtp.remote-ip=106.10.242.210
+Received: from sonic304-20.consmr.mail.sg3.yahoo.com (sonic304-20.consmr.mail.sg3.yahoo.com [106.10.242.210])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A28606A31D;
-	Tue,  8 Dec 2026 16:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44A28606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC845606A333
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC845606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=goQYCdSC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vRIUvW69Xy8GhR9KpjOcrOPGturaVu4228HcY2YNwrDSTsNK25PYAlzYcLikApSg6Td+i0ocvmXdpVo6jAfP/mjJazaLTs+/NSElTsgjxi8k1H8G/0wY8bdMeHnB7WuT30hi8CdYWyAQbOFNDgJ3LuyC4aK7bnVyMKCdWflsCCWo1h2a3BXjfN1X+UV6fyWyHrpf1pgnj0Do0NJ7DZLxr9Exkv40Yxnnm8ilcBYBZNBtjHnUQt1MTh9KySz2rJ6+80dh43b8OJg0Rvr1ANH366RpzaBfnjIdwRJoCyWT4zeTb8HGiJbX+kmUpvYiYZ1h2vWufudVSCfJB2PUPl+ToA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0ZVU6Y/hR73bQUi4Ohl//lKPCEqghhB/iiFu6TMGCQc=;
- b=ywOTyFfMiIW3RMedE0iffir+2YhDnTWrPfqlr8pCitZI9SVwljgexTClgmRVQp6CVGVcrmW8+wYfgxUoSQHR1NPjOeE0fhAiFx1nJ4h3x6v9V+gGUnojXqhpYbI6yZmb1p9qHOzj3CfFfDP0mzgG2mX2vVDxQuP7JDTe9WA1YFqhSqCENhuYNJT9Sp9J9S8OQ6QAXwPHUk2aUHs8dmgFO/CEhU4WtPxzF3AHQtDRyxGm3rM8e0z3UhOPkVtOAgVPPG4ZajSjh3IWyjl+zCXGL5Qt9dP4hWUru0N0wA0+pu6SfMOazWz+iyX5pheu9icInAGM9dj1CDfbnY/U4vdkQg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0ZVU6Y/hR73bQUi4Ohl//lKPCEqghhB/iiFu6TMGCQc=;
- b=goQYCdSCQuJheK9+lElDY7MOAw/4v2LDALhYNlXQ+tSf6rA21hz+7fXCv0/k1KQWua9FO5YGAb3uLzflrEVsGZ8H9PliDvEd5Y7Y5OsbFIlOZMyblpHpsN2cSFqCQCCQlGX4EHnRPk8JGf23a9oHOk8SqgVuP+UrcmcZMyox1XSvuCpQmNeRl9xQoiMw8WBLfU32nnqe4KQ6QIrruv1u1lPFKyKNBYK26h2fmZyNnOECSwaNaSk2nTmIHG6ikfiVah1cU5S01T0mOUmiUpvpk/if8WYm/BusDsclnkLleX2mxQQfylapC2JA3spiIgTfotKis+eNoT8M7O3uwqktJA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by LV2PR12MB863586.namprd12.prod.outlook.com (2603:10b6:404:300::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 16:11:22 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 16:11:22 +0000
-Date: Tue, 8 Dec 2026 18:11:13 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH net-next v2 0/2] ipv6: keep fib6 node serials from going
- backwards
-Message-ID: <20261208161113.GA1197463@shredder>
-References: <cover.1796737684.git.ralf@mandelbit.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796737684.git.ralf@mandelbit.com>
-X-ClientProxiedBy: TLZP290CA0009.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::18) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=eOJcu898
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796746307; bh=kKcgvTb/KQhqc3V4TbAi9OOY4O6Alr0Xip+fDZBY1Yk=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=eOJcu898CoV+b7A2XIkyxpGbPcM+yi/dOXXwrZqITy7jdFt+reLPEZ4FZzRcyXHmNVsNxocqHTV
+ kojCDH+ftcSJhCTWnMH7Ft2fOq4CzubGOL/mvV7pRrzKfm/xgTrIDg15TzOcuFCaOskmZ1wF8oD7Q
+ y78CLcSl47vxNsKVczflqbJxiCGiALatT5VD8/43s4hTscwHmXJDA8rxAqhOd7XmgQIt567UkS1bw
+ s5wj2nzKOTdW2rhCGpedhNnYxqp7Pyjgvi92oKm4TlKSEC2Dk+Xe5//erOCJmcgeZffGS8LGnVOHe
+ 5XSCFgkowyxMMNCGOKJKUWwJb/KnFFIaWvbw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796746307; bh=KF66zumzZCueg0o1Acejg1ywyqx1S4T/Ay9T/mHJfkp=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=CHVUdZ+ffn9bkxe2UT/cCudh2xF
+ NRjBeFh0SaDjh2YqOP+vuQVXeZ5dCxxzFqSJ+R3hM+2cqOoq3RWru8trO/IphZ3jJbZXnMqs7gMOh
+ yLOp/jxB/68zQ8Ncf240g8O7JfT70Sw/M0Ygzc7dmj0IqgrXFkLmoRszXI/u/G5YVmKAeS/DnwTbv
+ qNIyh3dFKulg7jhfFMQvfy0DUd5AihDeVfIikHFDiEVfT0rezxPQuKybglPPWnfoHluBwB03sJq54
+ xyhLn0CRFfP1g6kUFR5AALqQCwFTSZfbSHOD8yMZUraEWSGBoejIaCBqKMdh7lWE9z3sTQ0ni7sAN
+ IJ/kmmA==
+X-YMail-OSG: 0vshkucVM1nys0MaEKHjEct2tNTp2AxPKSMapEtZLYyvsTWkE7m4VIAcjj89ZN_
+ cIuQx.1SDE9b75KvvGnwPbuJh2kwcItPJeEykC6pCsVmhpX7LF_rU_hu4OqaUdTHanMe3POukR7q
+ vTGxzWY7IcTndoX6JhUHz70aeG9Nu7Q84HnvNUYUGjIOYpBd2boAGIFFad2D0hxvEXprzoopfmCe
+ zIbsm8nrBNTx5c2iiIuFrQvFd5qG0MoWMJKzJh7LxchN137eVGxce5lC0YGGXioe7LI_YfXLsnOe
+ fARm52Uv_PiPaCeOQlVq.nMHK8vRHWY5prw0cyRXAlWp3j72ACrT3O0D9V6fHx0I79dgW6j3QXRw
+ AVqRngvKjldljeu7B96GJrVHAge6G1UOAK8_N.qt2VbhOHOmVvOf1NaraVljKZxpkre8Hm8BoxBM
+ LN3TpqRXEiaRvuZLm8.M17nh_KLkH.3kZl0oFLythKX8DnSbOpPX3Sqq1528NwBdrgc9qW_utyGW
+ lRabeL8bzHqRAboJBsre6ci0HaRxt8KZaeXUr9U_Vbiz9hZjLPKKs5KcWZZa.FVm_w1gMcWzxina
+ aHalPQtvn1JXnUgvMJYG1eHlykO3DadUMwUNQaTO8WRsdo4jEmP2SW0y4MauN5dbNHythNHz.S6W
+ vjwL4YwSR8tc10x8pOAjaj61iiBjByLp.9eARmmR44UHBgmzeoKQnIyY4rwNcKHX95YtGxv3XSTm
+ lLsxoh3eykpg4c3UXTACPCXglheQe7Zk4Cd_GaMP4y9.jMWo8JE0GvBVnDBc.XwgxhK6t0qhLtGa
+ Ob0ze3IpXiZTZRx8i44GGGw27nkipNgccWYa7KzPH65ZOISSxfIK7oKrBaaKz960rcVj9vNe6BjP
+ hZbFVfomy2BgCpTsaAmZ_cgz2mFZdwX6_Ga5jYyiHxjortUZ.20TqccJkZN69bjVUyu4dP6NKFJ3
+ 8KGX8bg3UzyHd5eOyyZ9V8IK_cM_nVs_Hanx4305VSsBEsvWDhIM7aPjDvH4m8FZTz0tz9rzO5yZ
+ e_Yi88_bcA9BlQYTeN22WogPXHMm7V1YVNovwlQJ1T42tZoulmfQxy3rCLC.h5jkuL.ekJwnDuz0
+ B20zEGrjIf0iVKXKh4xaOaPKdYA.bYCLSMSNpgqckhi8yc0nt6cfE.on45FC2roP..5JQlfFr2zY
+ wHgd2eTG_DgjZClLBMVrGQI69KiBuoiIyO.82QRamvHgDcDbbtY8NngM_zUU8GmKmvPqGZnoLt_E
+ JhrU8G3VDjFTdipLHA7tG7fJNmT2WRJlfybQ.6RNj1nBTBPjN0IVmK4SA.LKKaZyRM6aR4tKtl7R
+ r2rzD0DxZTe7mq88dGorMWnEWNeHlsBBqTA8RwmsL38Cmo9.KufpEghONxSeTQkTslAKzruNr46y
+ xQK1Ek9h9DeizEyr0912aynNgbqbp3rVioRr7rusPfvSiPGbrNda.WrPa.1_UVTqel.zESKvBsrg
+ Gf1B1YA69wrrumdbfrRwkemwM6vtg1zZpryXlhkZhcKFVTd7BmBpacP9JnkCt5ONKT4h0Jgw.VSh
+ UD1DS083RYS1CrncE6WnpQDuF5f_BKYvcZ.g..ywlqOkBQK4m9MQUyaxDou7_qGRVksXPzCnaT8U
+ vOYFBygk7YtTwVDI3.0wdMrS8NKAfC5zHutGXCTThtAK7vodnIvEzz8gZSnRM8OnxXqZxEvtTLmf
+ HCCBxKBekh820jmToNG1N45mjaBj9jJ0LoO29n1QaMExcP056D9p5oyE3.H32R2CGwfOgOaToRfc
+ pKNl_NATEXjU8145SkBOp1KEhD0_iGeqQExeqofiM9lsp54gbAXapte6lW2U9z_ff6pb3MO_Tpg3
+ j0IblMRZBxhLkUWAuEc7yMQEbstdnWQl9AqEW_YGjqFA5dNX43cI17suZvdWDDDAjh4_Vg5Xkue.
+ v1Xuy_xlCQskTAOb8csOLQRuCovrABQNNeksYUQ1c5hkWrkCM.VHvZk7TvPQP8XjTfhBXTZKMX09
+ aR08Mjlrkolr_lOR9Dojey.UGGf3Ri5xiIMi5FLqeTK6hj0_rdRKX3lyeO8ey5_b3NJ7osKL3n73
+ lnqrVF.2TZh.aJOzuZ7IGn_SWcfLXicizGagr3vluNrQaDsi9Nxc.xr4udq3FHz3W0DnbC_PrAGX
+ s6jhYVr7FhGn0XCXPls8hobhwY.poamR4O9K4wXXcD.mD.9Af8ROO8QSfZkaOojc7.x85HZm4lw6
+ 6QPgffOJjX0WiieYDSNPcxDG4tKk3Ckkgy4MVNDqOR.aj
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: d0d5ccbd-3c01-4674-9b94-5c608c829aa9
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Tue, 8 Dec 2026 16:11:47 +0000
+Received: by hermes--production-sg3-5ff9d6888d-8v9g8 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 43e7064fcf62a2645ed02b15eaf1dd9b;
+          Tue, 08 Dec 2026 16:11:44 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Joonhoe Kim <26rote@gmail.com>,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] power: supply: qcom_battmgr: Apply a USB input current limit set early
+Date: Tue,  8 Dec 2026 21:41:28 +0530
+Message-ID: <20261208161141.1393169-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <axJAJouH51Rymx_f@venus>
+References: <20261123-vantage-battmgr-v2-0-03a419078d0a@yahoo.com> <20261123-vantage-battmgr-v2-1-03a419078d0a@yahoo.com> <axJAJouH51Rymx_f@venus>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,76 +109,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LV2PR12MB863586:EE_
-X-MS-Office365-Filtering-Correlation-Id: 07b7f1e3-66fb-4c36-4717-08df5545e6bc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|1800799024|376014|23010399003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	/zJFWD+jr260QJUbnzLzD46qv/CIAhEk9GyajBm3X8SCtXBcQSqiefXrgA9nI/7VEdgMGkMSZVNPTtTREvc43T2AA9Dcr1aCn/Wd1PV9SdDvbGY32MnWGoDVJeVZYoCKu4YIzQ6ZzspRQUheCJ/m3FR57r+hKNtTBhfTbsn+Qf1pWFXlA889V0ynEQhGj9mtMgas4bz2XbGIyf8HX6BU3tXteSEI9fLL+bKEero2D64dyCczwIEpqSZX9aBNi3Mv30UPuejysVen5VCa1uVXpPxaWGDNU1XuYJSC41QxkiNyNOTy7XbhkWt4NAmxYaOuo9dkpNLveZOtcZRBjMS56HUto+FJ6UEVXmfBiTarAHxoVvYB6SueiSE1H+mNFxVVpP1s+XcMu4PhBqzB3ENYG5pw5iyl0Pq9QJs5KoabKxh0pdpElqNWBbkSR1uIhlFro1uLohvKCn128un+mP7fgsi0KQC0QE5ypTVcyCIeZ3Q6b1N1jQ8bUFEjAO9wP3NGyx1XVpS94q0R+IwkHc7SO17I+AsKRAgx6dhAot8r2JKZacJpqRygSgflrxq4/V18KvW1zL7OAU+AuV+AM7ei4bZpE5d/yuG2RdhDWgVtC3q6eObW1s2Xr/1G7uRv7EireIuFb7TJImPqSbQHPuE7wb0jbYHzLOk6IuH4zglje04=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(1800799024)(376014)(23010399003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?iqZokT7XTG+XtxbnQJPo9ZNFQfYrdFd4W37Jr9+Dh8Ana9mcc21exyAcnDn+?=
- =?us-ascii?Q?d1YY94RYGLGQupwZ63OymROI17NUUD9Iw4jwYE/OCEO/G9lfGJl+xTbcukKO?=
- =?us-ascii?Q?8Npl0H0W/NYP5G4zuzpZ1i27Q80jQb7LUj8Mu8yp2GdPC29w1HIxZiVve5/P?=
- =?us-ascii?Q?NMLTUxkfhMCF0Je9KJlP50Z3XcQXBYTiBAT7jfDVw9qxzhOOhDclEGDwPrBa?=
- =?us-ascii?Q?6IhUfGtjo4Re+IuqVzTvTIBIrXdKLNgusYUg8E2gIqKr2Y3tZ63z/Ld65ART?=
- =?us-ascii?Q?c3dVTZCz1seh5O90UlSfbbi3YP9w8XqC+NxO8Lcz9u/CDnsDbWvyciX923QJ?=
- =?us-ascii?Q?oXku+MYXtH1DnChVBtc2NadEUht1jfHCFoetQtDXZf2TPSr0sHSEPv799v8e?=
- =?us-ascii?Q?YYLC6/yDl/RYNfOpP52vANiiM8E6OH7F4KBEtjOMNLMNyqsI8LdXJfc4AUNd?=
- =?us-ascii?Q?QA+E7ra9DkI57TLQzCEX7XuwFteLGazXZ5fo43madr7IOmraHxCB/JEf4+1g?=
- =?us-ascii?Q?9WhPBu0OyxrsZrALf3m7NkSON/0ObAgqAcAqtk6J+mxXBs0iJEhYA8mOrP70?=
- =?us-ascii?Q?R23lkYtYC3AajlhhAW5FQvsYp3awQkYPm58SEKldvXt0y8b5IH+Nay6I9nkJ?=
- =?us-ascii?Q?G2rv9TUsbQ8raJ43nGCKHeBx3XM/OJJMn+EZAMpZ6WrdlMiKB+a7Hse0eQS3?=
- =?us-ascii?Q?RyLcQfnkDD8tD3bltn3xhlWtv0u9mqKNpQwGLZ1w7GndaepMwC8+DKmN3tf8?=
- =?us-ascii?Q?F7LcLDacBpRjZemwZ4UAp76dvYf3WbMowOtJg6WORRoN/7PHKiMhkWJhZa4X?=
- =?us-ascii?Q?fb2IRactXgIal70fT6PbatxUNL+qai0oa776djebZz9A7zHb6Le8Axiinxm5?=
- =?us-ascii?Q?VCSCCDiV0C+2dm9cE+4bwu1q3OOKNTN9Y2AZEAMh9x6PKSKB//IUkpMjNOss?=
- =?us-ascii?Q?lGl2ei/1626QuS3oNwV3hZukGFSktjsSQnvGeDwUY9fkhnaCseOlMZZau08f?=
- =?us-ascii?Q?AyDSGk9h9FOlbk+XLT99/Ez5rX3Z/hj9bieZq2EXCwyzmSXpTV8iuBZNut94?=
- =?us-ascii?Q?rpTNWQstXQTNyua3ityqWorTT1IhbGMlOv/D81oQVOWDn4MnHbB5Sh9NhXtY?=
- =?us-ascii?Q?Gs3mOTLWJTeOP8Oy9r5rYFElLteOHlLxsUq8bhXwTz0Lv4QGQ/xBvLU6YXTs?=
- =?us-ascii?Q?2HD7yGwrKrmhtopDPBPcY+OiJdQoQHG4XgKWcKgLyl5nxOClXkGFMKrAGiPk?=
- =?us-ascii?Q?2pFH6UUClTGOUzMj0wATNfARJSNtbuz9OQLHnNuykx1lMa0JKmlAPkO/aB05?=
- =?us-ascii?Q?aGRxdu0yI5KGSC2OhlnyvslCbGQqjFi+1dPHpTP1Yf31gLMU0ZdbM/kSb1eS?=
- =?us-ascii?Q?8fWbXal0LaspWhuZHWkWHokxA9C8jhxnByPAk/M75z6fCbICsmsxoTKdr5mT?=
- =?us-ascii?Q?nQDwF0lFZeT43FfmyGbVn3Kw1MgCwa/xBHRWKDbhQZbWB+AFc4pYp1p7s/RK?=
- =?us-ascii?Q?Vd4PtOjOVjRufjJFhTmoc/9BZZUQZHAMpIOt/cyNncq2ZBMyFEjEKQRschy2?=
- =?us-ascii?Q?ofz4veBl4WMITGEMLyx5GHz2+j6tHKq49MhDFZz63AArrknHquVQYBGXwcT0?=
- =?us-ascii?Q?PBAAeLCDFE1Y3o+xkmuCNYZaNr7mvTWqXtcJJtxxomorRdV1HPhsH8mvj2M5?=
- =?us-ascii?Q?v27/2UvjBP4RG/R2g79LuJw3+S1NpP5Qs6ZITNBNr1R7q1E4?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07b7f1e3-66fb-4c36-4717-08df5545e6bc
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:11:22.3729
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PN570BpuPnNn0UEoCGlBShZGRZcQiG1kk9/P2TjzP5FuxVAVf7C3gi55MKWBmmu7NZMLfybWXw+Qo+KogxrEnA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB863586
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 04:53:36PM +0100, Ralf Lici wrote:
-> Hi,
-> 
-> Two writers can give a fib6 node a serial older than the one it had,
-> or one that fib6_new_sernum never allocates: ip6_link_failure writes -1
-> into the node of a default route, and fib6_flush_trees allocates its
-> serial before walking the tables, so it can overwrite a newer serial
-> stamped by a concurrent route change.
-> 
-> Validating dsts by comparing serials by age, as Ido suggested [1],
-> needs node serials to only move forward, so both writers have to be
-> fixed before the respin of "ipv6: tie dst validation to the lookup that
-> returned the dst" [2].
-> 
-> Patch 1 stamps the default route node with a fresh serial on link
-> failure, and patch 2 allocates the flush serial under each table's
-> lock.
+Hi Sebastian,
 
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+On Fri, Dec 04, 2026 at 05:39:35AM +0100, Sebastian Reichel wrote:
+>> +	/* USB input current limit set before the service was up, in uA */
+>> +	bool usb_icl_pending;
+>
+> usb_icl_pending can be implied by usb_icl != 0.
+
+Agreed, I will drop it.
+
+>> +	mutex_lock(&battmgr->lock);
+>> +	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
+>> +					    USB_INPUT_CURR_LIMIT, icl);
+>> +	mutex_unlock(&battmgr->lock);
+>
+> This function should just use:
+>
+> guard(mutex)(battmgr->lock);
+
+Will do. Konrad asked for the same on v1.
+
+> battmgr->usb_icl = pval->intval;
+>
+> /* cached value is written when service is brought up */
+> if (!battmgr->service_up)
+>     return 0;
+>
+> return qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+
+[...]
+
+> if (battmgr->usb_icl) {
+>     ret = qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+>     if (ret)
+>         ...
+> }
+
+Thanks, that is simpler. Since the value is no longer cleared once it
+has been sent, the enable work also sends it again after the firmware
+restarts, which covers the replay I asked Konrad about on v1 [2] without
+any extra code. I will store and read usb_icl under battmgr->lock so a
+limit set while the service is coming up is not lost.
+
+On v1 Konrad suggested a different approach: register the power
+supplies only once the service first comes up, instead of keeping the
+value [1]. As far as I can tell, your version keeps the probe flow as
+it is and gives the replay after a firmware restart for free, so I
+would go with yours in v3 unless Konrad objects. Konrad, would that
+work for you?
+
+v3 will also make sure the charger type is known before 2/2 checks it
+when the stored limit is sent at service up, as noted in my reply to
+Konrad [2].
+
+v3 will take a while, as the phone is in repair and I don't want to
+send it untested.
+
+[1] https://lore.kernel.org/all/f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com/
+[2] https://lore.kernel.org/all/20261201160910.169252-1-venkat.yadlapati@yahoo.com/
+
+Thanks,
+Venkat
