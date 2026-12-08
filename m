@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755756;
-	b=0iDWoIiKigMTw48JA/vx9srDn5ZcybRfkjeX0wMVbgb2XO5KtR/mMbuE6HK4d/ZsGvsq
-	 Ayl53MdltRM9i7d1tpCVcWc5DXJOpyzsmc4Samhp5wbtQfQRyq80ZDdLGSLq3sk5XCZaV
-	 Xtz4W/eh8bnwSe79yJtpDp5gjYTCX8wanj3GMqO+iaue6xubl9fVB33z5f1IXS9+PbHDd
-	 qYOIxjqkq3eGW4FNz24NVVGz3fpyCx9UgKZ//lNm4eddYtEC3pERWLDqTZB16m81ad1mz
-	 742rSh616PdK1Dk38yR3KZe2r7uC38cRpFuHIBgKJtvEyHXX5ObnHNrRC5FPUqU501g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755756;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796755856;
+	b=MJpKtfQXzmiVyGI7XoGD0Um4Ul+ehDZYFhg2AIq8QtrDbOIUcbaRH6CUQF9KNmA8OcOA
+	 p69L6K7bTo7xHDr6sXgkg5Ky4nT+7acn0W9dKY0O2qW8cPT6VZDWdXxZaa5BJ4GEVs1pa
+	 TSZTkj4H34uBV7sPQxI1eKBDQ04zqB/S2JGzfAWSzuQrkzvUNyUfhCrq45Z7M5dInuIwh
+	 vtPretgVo54zmpuctO5n/6+W7nJizSjSpSWZYYepNmB0SS2E5OTECWypj6oTzFWOa/GMo
+	 I9xn5g6lxwCKUGM4wIE69ccUuB5rwIS0K0Nkr1YY/kmHRAkHeRxNQ4u/lzoz3Z4wSUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755856;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aUNquSGWyORcZf2pcMJM8Dpw+uKMVWZvZPMiEvFCJsI=;
-	b=v3szii4LabNmwaSdQIu3AjrMixl+YbrnzDavdP0JS9KGjKwsPgV1e4Etjsn9xa16PORW
-	 2V3YxJ7K9JP6TfKuqg3dx+2r4Ap/CrgikhQT5iUm0krg+CR2XsftGKJ/5Dg1C0lWa58Ws
-	 Ule7SLYwvjZQLTFArJxlLCxrt+yIm4QIqXxI9Ofb76bSVpcWVayKWzzXKGKqPR9/MfgaT
-	 sPpj56fx4q/hUvSgFie3dyt02n39Km8AZtLsezBbuHkdUjBDGHmKLRHORn8ffMRXDInAF
-	 pdeEfvxZg1EwtAXR5u+fKt2wMPRk5FxqfYPF7N3QvhyK/u80sSyTiiTgRbAlURUh3sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6uaZzl2;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ooB7tgBWLs5tQQYekeN3m8WflzNDiUTBllPZy1JLoqQ=;
+	b=2VxGHf3Vp+96NG8+wpYItf2h2zz8DcOSDcyk5xPKc8vilP8iE/tW8QjWS9J9/qaHmU/3
+	 LVYFvuAG7XHs+j1x8AVH8TvBUSGaJcO6L1xsGE5/fnLA9kic6Qglgu1d1QS58NLwix5BL
+	 UumPCPhjJpsQpUWTx3f6JyUMtJj2woUGeYAVXBnDUFKW3Hmx4VH/5YGLgwdGtI5bblCUM
+	 yrVTd1/CtSngJOje3JmuK11BbnH2nbSVfOgQSvYbYfqY8XAi6e4Xz45cRj6kD+FEC2Gwe
+	 ULFs/olh9Z0N2PSai+44nXpAwXCBcDr33Yp64IVWnaJMuQRO0m+z/Ih22PUx0yyHa/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CLLCkDbd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65820606A33B
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:49:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65820606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53955606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:50:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53955606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6uaZzl2
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso697461b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:49:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CLLCkDbd
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55c7445cf85so26461cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:50:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796755854; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MPQ7l9P0PrNHr5UI7L4oz7EOj36hiX+YwJDDMMKtnRUMWeySCz6YL6Vb171u7JxUTg
+         bw0x+V+nPDSRgmhcdLC50xE4vVdjSgDTHV+5pZhA0FbXZmtsl9kH3TvMuxQN42iyr9xz
+         EY+hUAooJtUPMj3kp3jm600H0tM5tA2A/cqSvN+7yNDCeWbIZ/GzcBIP2d6c0zmX2oBK
+         ABl14swfpG5CCEzZwJqBfAEojqImDwxb+gh5HiNTQ1PZo1BFwVHWeH3XPaewQq44jOgV
+         7Hx7FhUlymCL5V6t7V7F24fM7s2zdo1GLq77DaJSDRKHQC5jG6jbSB2P6+PYEnI1IgaY
+         Gurw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ooB7tgBWLs5tQQYekeN3m8WflzNDiUTBllPZy1JLoqQ=;
+        fh=xaTGGgjSurGADAZBZpb7PWHtEgtBrVlM07PfdGLR8Vc=;
+        b=KP5QRu6qSQ/QIgiAtHHVyGWhLTh+eSvOcQ5VDylGXVJho6rEql3FtCiOjL2MxkhulW
+         NFOHE+9+SG5i1uUZjUvmD2uP+OZjUy+uJWkZDRUWy8gskuEa9uUcB9MXLsiOaGvO2eeN
+         5KgMwRPa50JDKFD9X5ptEhwcWPuptty40qe8abpDpMUqZIs1TXZmVZBRxjiWrcBlbXPA
+         WJ7T+R/q+VzRrjgGFc4cb2b2oxardqiBI6C4Z4YuJGCqZEYNzMDOJr6EjlFDCqDm57+8
+         ldW/7ntOrzWQgkVXKRz5uRwJPxZIkBlLgZUHkcFEKLj21rgAWTRbQJzB3Vka9KvY6kiF
+         roWQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796755756; x=1797360556; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aUNquSGWyORcZf2pcMJM8Dpw+uKMVWZvZPMiEvFCJsI=;
-        b=w6uaZzl2qLUjiAJlVA+PIQD02NmeNR+OOOcqMkd7aYpjxRXKSyTkRFT0Rs1zLBtgDE
-         uC0OkRuc3uM1x7yy4tAPSPj+H8L+teuGqb3Qy9Z0RC/OONInZjGq+UyqAaiZ+e9cNCZ0
-         fX4MLSRAFP7uzAtY8IUBxro17A0gKvWrD85hE70STqEhPWE0jW9gTLHd5C3Cq/mNgUG0
-         +JiPitJUyT6myv2yGyHwoNhPHM1f0rC7pnZPpzHt/42r5ST72ic0bE1ZQlttc4jw6BOn
-         BPMCS3cYWgPe4zwC+fKkl4HBFhIvrqWL0dNQPF9+SjUapH24XtqPV7rDPVENqwllE5HL
-         gz6A==
+        d=google.com; s=20260707; t=1796755854; x=1797360654; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ooB7tgBWLs5tQQYekeN3m8WflzNDiUTBllPZy1JLoqQ=;
+        b=CLLCkDbd0jy4FHTfjCVpNZYSOqmRbPaDezzQ5diCl6uxl5MNft7U2Z8A56+Y8CvCH3
+         1MgQPCLZ3jvJ1nGR2de1oxDCE1DbJRyWEne19VzR8yn4BJKbqsAppGVMWuGGtEvdt15g
+         eMHS3XKBPq7I0AQdZkpXRiY9H2c4ehQDKiQ/azD/ieslymPL4aJRFtbqdsJAWQEh5DVF
+         L0PU3+dBX1ODiSPVQdkzrtRXkFBsaMbkAgVV37ZFGHQqDoDPtovkRE3nXmkhCRAZVupx
+         HHH5si+94ncX8QgbJADBWmPip4K0Ycy/z9MvnHVX0ObII5CsfI3QuXZnlW5fJUgjjP3Z
+         Vn0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755756; x=1797360556;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aUNquSGWyORcZf2pcMJM8Dpw+uKMVWZvZPMiEvFCJsI=;
-        b=jz9rDbxnbXpClwTUXC+/1vdHXmjAAbEKawD8nXdfLv1meGyFDgWb2bmUJS2l+0RisR
-         2APBldV44MOnyqBH1F7wg5amHUhXfuHXbEuSTVWTimJMNRCG4ObXioJ4haZrV1o1dJ2i
-         1+gNGOTumL16hOOMVRFIy9rixxSV/QYDNkg07g+2ADpSnC1yO0LfxUtbEFRN8CrpCXd5
-         askeBabzkma2VQkpEy9nw6BuS2CwodRXoBlPzd3HHTnVcpbo1clxuv74o3F/+epZoZVs
-         EXslPob9rlbu5U4BcDTMe19WVfznVPKUlFi9JAHyo9X7Zu4SwTcievOjnFwGinyjMHCh
-         9bbA==
-X-Forwarded-Encrypted: i=1; AL+hErEDgcrfTOiECJMxJQhtcc+3/ckz1tEX3fD+/nbrw5pWW7sqLZr52f2qzcwUCUtVSj6FIPw17e8iJCFWGNg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnCrHlvfa06ES3R2udj2jZAHE2oG3v/wetjfs73JqS7+9bx9U6
-	bdeyqX6BmXUZwTzhfmz1Bj5AUF+lFIUIKkKcRFrD2c9M4RAJdb82B/w=
-X-Gm-Gg: AZFdTZd6oDoJM2LObcBCHWTNGxLxuRALHCLtw2GhdFP+35aiiGORvmkqz2JG9beNjCy
-	tMxDG22LOWaiTHr9S+lDHMrxoVqc+sBEhur/HYLAtE7VBO9cjjTaY1LwIGcU1cTD2HSS5Y7IOQA
-	8LkdgE+qTPZYSae1VQ5zBxP7kat9l2Da/gCXHaz6RaH3sGHpEdXwVJJ1BIXxDN96Pt6qiETRpUc
-	dnKpkFGl+KlfvZDsNd7Hev8x7zScsJWXoyOICuPSVypNBOD4bi8HVE9i980Nq5N0K4PiZWMpnwJ
-	0TUsCumTaKODdGWqCML/vvSQp2jhVYGjbo0QllCiKozccDJdhO9eWerIjU0QqTbcY8NgbDSRAKX
-	GZGT0DmADfgVXfVrb6Lm95GB5y84mehWbfRhKF+GOftGrWvHjbXTRYDazcJo2LT+gomDjZLqqje
-	5X2RNLuBYw/58s1TatP2VVBF61VOtkHK24iHj6+k3256FGbTR0N0lK0XocsYcEUrVQZYGqn13dl
-	N8P3GkZyiHQHuUHocHfOhgi+6R6Mo1DHFEy1irZuVorPYuPA+zXN2A+0hxQBlHBFx9neBB5DMtr
-	QvmSutLlgCK8pdCCHEspWoewsis0Hx2rJpv6U0LcCsM/9gk4YpOwlVnWQmz7+1f5syGA
-X-Received: by 2002:a17:90b:2e03:b0:3ac:b6eb:e0de with SMTP id 98e67ed59e1d1-3b86f117289mr397714a91.4.1796755755663;
-        Tue, 08 Dec 2026 10:49:15 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b86fc96b20sm414465a91.0.2026.12.08.10.49.12
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 10:49:15 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Madalin Bucur <madalin.bucur@nxp.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Sean Anderson <sean.anderson@linux.dev>,
-	Aleksandr Mishin <amishin@t-argos.ru>,
-	Russell King <linux@armlinux.org.uk>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 1/2] fsl/fman: Clean up the MAC when dpaa_eth_add_device() fails
-Date: Wed,  9 Dec 2026 02:49:08 +0800
-Message-ID: <20261208-fman-mac-free-v2-1-64835ff26542@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261208-fman-mac-free-v2-0-a547990b9607@gmail.com>
-References: <20261208-fman-mac-free-v2-0-a547990b9607@gmail.com>
+        d=1e100.net; s=20260707; t=1796755854; x=1797360654;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ooB7tgBWLs5tQQYekeN3m8WflzNDiUTBllPZy1JLoqQ=;
+        b=DON1AGhvxCv7ZDNJPaq26JK/Oo6SEWpDe4iVEfU/tpmj9r3tRobw2xpViHzH+3KUC0
+         Pqjz8be5BgcrEIzHE/0F6602qUC2LQ3BY4X+L7cn9iPJsnvofPQ6Tn4uWk1iUwIRe5FF
+         EU4N+zi+Tz7yuQkcZRITghebeSOz8sSdUVqhbXjC28gx1GKnAMpHNnzldFfJHKuOTn7A
+         BBkKFrfNg5+e4F3kz+phSq6Uzng7vBdSFfkNMk+8Ic/nQgrX22qzFOk2tcbvxQOoEgyu
+         exj9X1tvTqPhAfwT565UQfj+4BwyvPNrW3u2pEn1LoqPJKA+bjbyoyOzMRQMKElGlyV1
+         RXVw==
+X-Forwarded-Encrypted: i=1; AL+hErE7ch00R3BiqeJPp3v67WMvW9VJVOo/ZpXfqqVPNcyt91QbRvg+G0O2m13wGm8XcnfupMRkX2CudUxiIPw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vTYjQetdSsQhV9yHX3uY86Ljn+oIH5w1saFf3pjq+cS40mRJP
+	/HUSkkIUwH28LwdvuzYNV71bg3R3FgEClhe5z5KZQN4pPLVfBzqwCPsTbjrES3X1OUyKpUmNA4j
+	whLIsu8hwea3zDiHwevn+W8LH0lWkAf2bZ+43iN8f
+X-Gm-Gg: AZFdTZfV/jxXPgxW16j2IGajgDgHpGKesKKqNGZixr6xQDNyIxdDg5V18zEScF3DHIi
+	+AMYTsbu3OwPMA6Q7oJJ5zy+OWfjZpCCK4o1BgDnQp4WTfCwgKIi1QwQFyPndwYIvJcwqpkr/me
+	JP0Xrc61XR7snD7QUUzqfF81tIrbUj4Xkm15omUTy++/3pxuTKjWV2FP+gjLE6zcK8DjQGQKXEp
+	Sz2+j1d7wNvB5IgmshVrJYSBzEnDrL5DnzmK7eigZSGJFUUchL0+h5D6br2rzyPVgn/xGS9A4bU
+	O5NpkJKbGec05Tzoy07KqnFasT/7c/uVal/v18cZya/k/LI5Yb1AWv90Vc8z+AdaQAbPc0nxviO
+	pTU/qBjwWTfJ5BTkGI1kDHIecyxwn3o1CAjVT837ZU0IjJDK9NPI3btrHA6gs47veT6Ks+AeXGN
+	Cf3b21gPia2E5kGw==
+X-Received: by 2002:a05:622a:c06:b0:55e:36a1:3b1 with SMTP id
+ d75a77b69052e-55e7d42d883mr475781cf.17.1796755853282; Tue, 08 Dec 2026
+ 10:50:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,117 +105,899 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207161601.1483420-1-lalitmaganti@gmail.com> <20261207161601.1483420-4-lalitmaganti@gmail.com>
+In-Reply-To: <20261207161601.1483420-4-lalitmaganti@gmail.com>
+From: Ian Rogers <irogers@google.com>
+Date: Tue, 8 Dec 2026 10:50:41 -0800
+X-Gm-Features: Aa3M54pvULsXYP9OyYJOBrBupkvb15fjTbInaNt-7diJffiiNraNi9Z3cbcQgXA
+Message-ID: <CAP-5=fVhQcLHgCTVJCDMNbqqHg3S-G1O5-S=9+HvMzk+jAhQsg@mail.gmail.com>
+Subject: Re: [PATCH v2 3/4] perf python: Add perfetto script to open profiles
+ in the Perfetto UI
+To: Lalit Maganti <lalitmaganti@gmail.com>
+Cc: acme@kernel.org, namhyung@kernel.org, adrian.hunter@intel.com, 
+	james.clark@linaro.org, jolsa@kernel.org, mark.rutland@arm.com, 
+	alexander.shishkin@linux.intel.com, peterz@infradead.org, mingo@redhat.com, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When dpaa_eth_add_device() fails at the end of mac_probe(), the error
-is returned directly, although init() has already set up the MAC.
+On Mon, Dec 7, 2026 at 8:16=E2=80=AFAM Lalit Maganti <lalitmaganti@gmail.co=
+m> wrote:
+>
+> Add a script that converts the samples in a perf.data file to a
+> Perfetto trace and opens it in the Perfetto UI (https://ui.perfetto.dev):
+>
+>   $ perf record -g -- ./workload
+>   $ perf script perfetto
+>   Wrote 4496 samples to perf.pftrace
+>
+> Unlike a flame graph, the trace keeps the time of every sample, so the
+> UI can show what each thread was running over time, as well as flame
+> graphs for any time range, thread or process.
+>
+> Samples are written as StackSample packets [1], one stream per perf
+> event. Each sample has:
+>  - the pid, tid and comm of the thread
+>  - the cpu, if recorded, and user or kernel mode
+>  - the callchain (symbol, DSO and kernel/user for each frame), or just
+>    the sampled symbol if there is no callchain
+>  - the period as its weight
+>
+> Timestamps use the clock from perf record -k if one was given, and the
+> perf clock otherwise.
+>
+> The few protobuf messages needed are encoded by hand, so the script
+> doesn't depend on the protobuf package. Strings, frames and callstacks
+> are interned as samples are read, so only the interning tables stay in
+> memory.
 
-init() unmasks the MAC exceptions and registers the MAC interrupt
-handlers in the FMan interrupt table. The handlers are passed the
-fman_mac, which points to the MAC registers mapped with devm_ioremap()
-and to the mac_dev allocated with devm_kzalloc(). Once the probe has
-failed, devres unmaps the registers and frees mac_dev, but the handlers
-stay registered. If the MAC raises an exception after that, the FMan
-interrupt handler calls a stale MAC handler. The handler accesses the
-unmapped registers and passes the freed mac_dev to mac_exception(),
-which is a use-after-free.
+I like the code to be idiomatic, so not using the protobuf package
+feels unfortunate. I can imagine Linux distributions being happy
+though. Everything else looks great, but the issues flagged by Sashiko
+should be addressed otherwise they will end up in the bug tracker.
 
-The error return also skips the _return_dev_arr_put and _return_dev_put
-labels, so the references held on the FMan device and on both FMan port
-devices are never dropped. The fman_mac is leaked too, together with
-the lynx PCS instances of an mEMAC and the TBI mdio_device reference of
-a dTSEC.
+Thanks,
+Ian
 
-Add a free op to struct mac_device, set it to memac_free(),
-dtsec_free() or tgec_free(), and call it on this path before the device
-references are dropped. These functions unregister the interrupt
-handlers and release the PCS instances, the mdio_device reference and
-the memory.
-
-dpaa_eth_add_device() fails on an allocation failure or when
-platform_device_add() fails. Before commit 5d93cfcf7360 ("net: dpaa:
-Convert to phylink"), mac_probe() returned 0 in that case, so mac_dev
-and the register mapping stayed alive. The device references were
-added by commit 1dec67e0d9fb ("fsl/fman: Fix refcount handling of
-fman-related devices").
-
-Fixes: 5d93cfcf7360 ("net: dpaa: Convert to phylink")
-Fixes: 1dec67e0d9fb ("fsl/fman: Fix refcount handling of fman-related devices")
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
- drivers/net/ethernet/freescale/fman/fman_dtsec.c | 1 +
- drivers/net/ethernet/freescale/fman/fman_memac.c | 1 +
- drivers/net/ethernet/freescale/fman/fman_tgec.c  | 1 +
- drivers/net/ethernet/freescale/fman/mac.c        | 3 +++
- drivers/net/ethernet/freescale/fman/mac.h        | 1 +
- 5 files changed, 7 insertions(+)
-
-diff --git a/drivers/net/ethernet/freescale/fman/fman_dtsec.c b/drivers/net/ethernet/freescale/fman/fman_dtsec.c
-index b8d70c0ecb6c..87fbaf93bbcb 100644
---- a/drivers/net/ethernet/freescale/fman/fman_dtsec.c
-+++ b/drivers/net/ethernet/freescale/fman/fman_dtsec.c
-@@ -1424,6 +1424,7 @@ int dtsec_initialization(struct mac_device *mac_dev,
- 	mac_dev->set_tstamp		= dtsec_set_tstamp;
- 	mac_dev->enable			= dtsec_enable;
- 	mac_dev->disable		= dtsec_disable;
-+	mac_dev->free			= dtsec_free;
- 
- 	mac_dev->fman_mac = dtsec_config(mac_dev, params);
- 	if (!mac_dev->fman_mac) {
-diff --git a/drivers/net/ethernet/freescale/fman/fman_memac.c b/drivers/net/ethernet/freescale/fman/fman_memac.c
-index e2d8c58deef0..7ccc6cfa4bae 100644
---- a/drivers/net/ethernet/freescale/fman/fman_memac.c
-+++ b/drivers/net/ethernet/freescale/fman/fman_memac.c
-@@ -1175,6 +1175,7 @@ int memac_initialization(struct mac_device *mac_dev,
- 	mac_dev->set_tstamp		= memac_set_tstamp;
- 	mac_dev->enable			= memac_enable;
- 	mac_dev->disable		= memac_disable;
-+	mac_dev->free			= memac_free;
- 	mac_dev->get_pause_stats	= memac_get_pause_stats;
- 	mac_dev->get_rmon_stats		= memac_get_rmon_stats;
- 	mac_dev->get_eth_ctrl_stats	= memac_get_eth_ctrl_stats;
-diff --git a/drivers/net/ethernet/freescale/fman/fman_tgec.c b/drivers/net/ethernet/freescale/fman/fman_tgec.c
-index 23db0bc6656c..fa654b9f709c 100644
---- a/drivers/net/ethernet/freescale/fman/fman_tgec.c
-+++ b/drivers/net/ethernet/freescale/fman/fman_tgec.c
-@@ -773,6 +773,7 @@ int tgec_initialization(struct mac_device *mac_dev,
- 	mac_dev->set_tstamp		= tgec_set_tstamp;
- 	mac_dev->enable			= tgec_enable;
- 	mac_dev->disable		= tgec_disable;
-+	mac_dev->free			= tgec_free;
- 
- 	mac_dev->fman_mac = tgec_config(mac_dev, params);
- 	if (!mac_dev->fman_mac) {
-diff --git a/drivers/net/ethernet/freescale/fman/mac.c b/drivers/net/ethernet/freescale/fman/mac.c
-index 29c2fa2be837..6421e1bb554f 100644
---- a/drivers/net/ethernet/freescale/fman/mac.c
-+++ b/drivers/net/ethernet/freescale/fman/mac.c
-@@ -307,10 +307,13 @@ static int mac_probe(struct platform_device *_of_dev)
- 		dev_err(dev, "failed to add Ethernet platform device for MAC %d\n",
- 			priv->cell_index);
- 		priv->eth_dev = NULL;
-+		goto _return_mac_free;
- 	}
- 
- 	return err;
- 
-+_return_mac_free:
-+	mac_dev->free(mac_dev->fman_mac);
- _return_dev_arr_put:
- 	/* mac_dev is kzalloc'ed */
- 	for (i = 0; i < PORT_NUM; i++)
-diff --git a/drivers/net/ethernet/freescale/fman/mac.h b/drivers/net/ethernet/freescale/fman/mac.h
-index 63c2c5b4f99e..bd2b2af09e4a 100644
---- a/drivers/net/ethernet/freescale/fman/mac.h
-+++ b/drivers/net/ethernet/freescale/fman/mac.h
-@@ -41,6 +41,7 @@ struct mac_device {
- 	const struct phylink_mac_ops *phylink_ops;
- 	int (*enable)(struct fman_mac *mac_dev);
- 	void (*disable)(struct fman_mac *mac_dev);
-+	int (*free)(struct fman_mac *mac_dev);
- 	int (*set_promisc)(struct fman_mac *mac_dev, bool enable);
- 	int (*change_addr)(struct fman_mac *mac_dev, const enet_addr_t *enet_addr);
- 	int (*set_allmulti)(struct fman_mac *mac_dev, bool enable);
--- 
-2.50.1 (Apple Git-155)
-
+> The UI can only fetch traces from http://127.0.0.1:9001, so the script
+> serves the trace there, only to the UI, until it has been fetched.
+> -n/--no-open just writes the file.
+>
+> Also add a shell test that converts a recording of the noploop
+> workload and checks the sample count and the strings in the trace.
+>
+> [1] https://github.com/google/perfetto/blob/main/protos/perfetto/trace/pr=
+ofiling/stack_sample.proto
+>
+> Signed-off-by: Lalit Maganti <lalitmaganti@gmail.com>
+> ---
+>  tools/perf/python/perfetto.py             | 626 ++++++++++++++++++++++
+>  tools/perf/tests/shell/script_perfetto.sh |  72 +++
+>  2 files changed, 698 insertions(+)
+>  create mode 100755 tools/perf/python/perfetto.py
+>  create mode 100755 tools/perf/tests/shell/script_perfetto.sh
+>
+> diff --git a/tools/perf/python/perfetto.py b/tools/perf/python/perfetto.p=
+y
+> new file mode 100755
+> index 000000000000..1fae760ed281
+> --- /dev/null
+> +++ b/tools/perf/python/perfetto.py
+> @@ -0,0 +1,626 @@
+> +#!/usr/bin/env python3
+> +# SPDX-License-Identifier: GPL-2.0
+> +"""perfetto.py - Convert perf.data samples to a Perfetto trace and open =
+it in the Perfetto UI
+> +
+> +Samples are written as Perfetto StackSample packets, a stable trace form=
+at for
+> +callstack samples from any profiler:
+> +https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profi=
+ling/stack_sample.proto
+> +
+> +The protobuf wire format is simple enough that the few messages needed a=
+re
+> +encoded by hand below, which avoids a dependency on the protobuf package=
+ and
+> +generated bindings. The field numbers in this file are taken from the .p=
+roto
+> +files under protos/perfetto/trace/ in the Perfetto repository and are st=
+able.
+> +"""
+> +from __future__ import annotations
+> +
+> +import argparse
+> +import http
+> +import http.server
+> +import os
+> +import sys
+> +import time
+> +import urllib.parse
+> +import webbrowser
+> +from collections.abc import Hashable
+> +from dataclasses import dataclass, field
+> +from enum import IntEnum
+> +from typing import BinaryIO, Dict, Optional, Tuple
+> +
+> +import perf
+> +
+> +# The only port that the Content Security Policy of ui.perfetto.dev allo=
+ws
+> +# fetching traces from.
+> +UI_FETCH_PORT =3D 9001
+> +
+> +# perf reports these when the sample type lacks PERF_SAMPLE_CPU/TID/TIME=
+.
+> +# The perf module gives the cpu as unsigned, but the pid and tid as sign=
+ed.
+> +NO_CPU =3D 0xffffffff
+> +NO_ID =3D -1
+> +NO_TIME =3D 0xffffffffffffffff
+> +
+> +# Values of the enums in the Perfetto protos used below.
+> +
+> +
+> +class BuiltinClock(IntEnum):
+> +    """perfetto.protos.BuiltinClock."""
+> +    REALTIME =3D 1
+> +    MONOTONIC =3D 3
+> +    MONOTONIC_RAW =3D 5
+> +    BOOTTIME =3D 6
+> +    PERF =3D 10
+> +
+> +
+> +class SequenceFlags(IntEnum):
+> +    """perfetto.protos.TracePacket.SequenceFlags."""
+> +    SEQ_INCREMENTAL_STATE_CLEARED =3D 1
+> +    SEQ_NEEDS_INCREMENTAL_STATE =3D 2
+> +
+> +
+> +class FrameKind(IntEnum):
+> +    """perfetto.protos.Frame.Kind."""
+> +    KIND_NATIVE =3D 1
+> +    KIND_KERNEL =3D 2
+> +
+> +
+> +class StackSampleMode(IntEnum):
+> +    """perfetto.protos.StackSample.Mode."""
+> +    MODE_USER =3D 1
+> +    MODE_KERNEL =3D 2
+> +
+> +
+> +class StackSampleUnit(IntEnum):
+> +    """perfetto.protos.StackSample.Unit."""
+> +    UNIT_NANOSECONDS =3D 1
+> +    UNIT_CPU_CYCLES =3D 2
+> +    UNIT_INSTRUCTIONS =3D 3
+> +    UNIT_PAGE_FAULTS =3D 5
+> +    UNIT_CACHE_MISSES =3D 6
+> +    UNIT_CACHE_REFERENCES =3D 7
+> +    UNIT_BRANCH_MISSES =3D 8
+> +    UNIT_COUNT =3D 9
+> +
+> +
+> +# Field numbers of the messages in the Perfetto protos used below.
+> +
+> +
+> +class TraceField(IntEnum):
+> +    """perfetto.protos.Trace."""
+> +    PACKET =3D 1
+> +
+> +
+> +class TracePacketField(IntEnum):
+> +    """perfetto.protos.TracePacket."""
+> +    PROCESS_TREE =3D 2
+> +    CLOCK_SNAPSHOT =3D 6
+> +    TIMESTAMP =3D 8
+> +    TRUSTED_PACKET_SEQUENCE_ID =3D 10
+> +    INTERNED_DATA =3D 12
+> +    SEQUENCE_FLAGS =3D 13
+> +    TIMESTAMP_CLOCK_ID =3D 58
+> +    TRACE_PACKET_DEFAULTS =3D 59
+> +    STACK_SAMPLE =3D 135
+> +
+> +
+> +class TracePacketDefaultsField(IntEnum):
+> +    """perfetto.protos.TracePacketDefaults."""
+> +    TIMESTAMP_CLOCK_ID =3D 58
+> +    STACK_SAMPLE_DEFAULTS =3D 100
+> +
+> +
+> +class ClockSnapshotField(IntEnum):
+> +    """perfetto.protos.ClockSnapshot."""
+> +    CLOCKS =3D 1
+> +    PRIMARY_TRACE_CLOCK =3D 2
+> +
+> +
+> +class ClockField(IntEnum):
+> +    """perfetto.protos.ClockSnapshot.Clock."""
+> +    CLOCK_ID =3D 1
+> +    TIMESTAMP =3D 2
+> +
+> +
+> +class InternedDataField(IntEnum):
+> +    """perfetto.protos.InternedData."""
+> +    FUNCTION_NAMES =3D 5
+> +    FRAMES =3D 6
+> +    CALLSTACKS =3D 7
+> +    MAPPING_PATHS =3D 17
+> +    MAPPINGS =3D 19
+> +    STACK_SAMPLE_TASK_CONTEXTS =3D 48
+> +    STACK_SAMPLE_EXECUTION_CONTEXTS =3D 49
+> +
+> +
+> +class InternedStringField(IntEnum):
+> +    """perfetto.protos.InternedString."""
+> +    IID =3D 1
+> +    STR =3D 2
+> +
+> +
+> +class MappingField(IntEnum):
+> +    """perfetto.protos.Mapping."""
+> +    IID =3D 1
+> +    PATH_STRING_IDS =3D 7
+> +
+> +
+> +class FrameField(IntEnum):
+> +    """perfetto.protos.Frame."""
+> +    IID =3D 1
+> +    FUNCTION_NAME_ID =3D 2
+> +    MAPPING_ID =3D 3
+> +    KIND =3D 7
+> +
+> +
+> +class CallstackField(IntEnum):
+> +    """perfetto.protos.Callstack."""
+> +    IID =3D 1
+> +    FRAME_IDS =3D 2
+> +
+> +
+> +class TaskContextField(IntEnum):
+> +    """perfetto.protos.StackSample.TaskContext."""
+> +    IID =3D 1
+> +    PID =3D 2
+> +    TID =3D 3
+> +
+> +
+> +class ExecutionContextField(IntEnum):
+> +    """perfetto.protos.StackSample.ExecutionContext."""
+> +    IID =3D 1
+> +    CPU =3D 2
+> +    MODE =3D 3
+> +
+> +
+> +class StackSampleField(IntEnum):
+> +    """perfetto.protos.StackSample."""
+> +    TASK_CONTEXT_IID =3D 2
+> +    EXECUTION_CONTEXT_IID =3D 4
+> +    CALLSTACK_IID =3D 6
+> +    PRIMARY_WEIGHT =3D 11
+> +
+> +
+> +class StackSampleDefaultsField(IntEnum):
+> +    """perfetto.protos.StackSampleDefaults."""
+> +    SOURCE =3D 1
+> +    PRIMARY_DESCRIPTOR =3D 2
+> +
+> +
+> +class CounterDescriptorField(IntEnum):
+> +    """perfetto.protos.StackSample.CounterDescriptor."""
+> +    NAME =3D 2
+> +    UNIT =3D 3
+> +
+> +
+> +class ProcessTreeField(IntEnum):
+> +    """perfetto.protos.ProcessTree."""
+> +    PROCESSES =3D 1
+> +    THREADS =3D 2
+> +
+> +
+> +class ProcessField(IntEnum):
+> +    """perfetto.protos.ProcessTree.Process."""
+> +    PID =3D 1
+> +    CMDLINE =3D 3
+> +    CMDLINE_IS_COMM =3D 9
+> +
+> +
+> +class ThreadField(IntEnum):
+> +    """perfetto.protos.ProcessTree.Thread."""
+> +    TID =3D 1
+> +    NAME =3D 2
+> +    TGID =3D 3
+> +
+> +
+> +# The BuiltinClock of the clockids that perf record -k accepts.
+> +CLOCKID_TO_BUILTIN_CLOCK =3D {
+> +    time.CLOCK_REALTIME: BuiltinClock.REALTIME,
+> +    time.CLOCK_MONOTONIC: BuiltinClock.MONOTONIC,
+> +    time.CLOCK_MONOTONIC_RAW: BuiltinClock.MONOTONIC_RAW,
+> +    time.CLOCK_BOOTTIME: BuiltinClock.BOOTTIME,
+> +}
+> +
+> +# The unit of the sample period of perf events. The period of events tha=
+t are
+> +# not listed is a plain count of the event.
+> +EVENT_UNITS =3D {
+> +    'cpu-clock': StackSampleUnit.UNIT_NANOSECONDS,
+> +    'task-clock': StackSampleUnit.UNIT_NANOSECONDS,
+> +    'cycles': StackSampleUnit.UNIT_CPU_CYCLES,
+> +    'cpu-cycles': StackSampleUnit.UNIT_CPU_CYCLES,
+> +    'instructions': StackSampleUnit.UNIT_INSTRUCTIONS,
+> +    'page-faults': StackSampleUnit.UNIT_PAGE_FAULTS,
+> +    'faults': StackSampleUnit.UNIT_PAGE_FAULTS,
+> +    'cache-misses': StackSampleUnit.UNIT_CACHE_MISSES,
+> +    'cache-references': StackSampleUnit.UNIT_CACHE_REFERENCES,
+> +    'branch-misses': StackSampleUnit.UNIT_BRANCH_MISSES,
+> +}
+> +
+> +
+> +class WireType(IntEnum):
+> +    """The protobuf wire types used below."""
+> +    VARINT =3D 0
+> +    LEN =3D 2
+> +
+> +
+> +# A field's tag is its number shifted above the wire type bits.
+> +WIRE_TYPE_BITS =3D 3
+> +
+> +# A varint stores 7 bits per byte, with the top bit set on all but the l=
+ast.
+> +VARINT_PAYLOAD_BITS =3D 7
+> +VARINT_PAYLOAD_MASK =3D (1 << VARINT_PAYLOAD_BITS) - 1
+> +VARINT_CONTINUATION =3D 1 << VARINT_PAYLOAD_BITS
+> +
+> +
+> +def varint(value: int) -> bytes:
+> +    """Encodes a non-negative integer as a protobuf varint."""
+> +    out =3D bytearray()
+> +    while value > VARINT_PAYLOAD_MASK:
+> +        out.append((value & VARINT_PAYLOAD_MASK) | VARINT_CONTINUATION)
+> +        value >>=3D VARINT_PAYLOAD_BITS
+> +    out.append(value)
+> +    return bytes(out)
+> +
+> +
+> +def tag(field_id: int, wire_type: WireType) -> bytes:
+> +    """Encodes the tag that starts a protobuf field."""
+> +    return varint((field_id << WIRE_TYPE_BITS) | wire_type)
+> +
+> +
+> +def varint_field(field_id: int, value: int) -> bytes:
+> +    """Encodes a protobuf field with the varint wire type."""
+> +    return tag(field_id, WireType.VARINT) + varint(value)
+> +
+> +
+> +def bytes_field(field_id: int, value: bytes) -> bytes:
+> +    """Encodes a protobuf field with the length-delimited wire type.
+> +
+> +    This is the encoding of strings, bytes and nested messages.
+> +    """
+> +    return tag(field_id, WireType.LEN) + varint(len(value)) + value
+> +
+> +
+> +def string_field(field_id: int, value: str) -> bytes:
+> +    """Encodes a protobuf string field."""
+> +    return bytes_field(field_id, value.encode('utf-8', errors=3D'replace=
+'))
+> +
+> +
+> +def event_unit(event: str) -> int:
+> +    """Returns the StackSample.Unit of the sample period of a perf event=
+."""
+> +    # Reduce names such as "cpu_core/cycles/ppp" and "cycles:u" to "cycl=
+es".
+> +    parts =3D event.split('/')
+> +    name =3D parts[1] if len(parts) =3D=3D 3 else event
+> +    return EVENT_UNITS.get(name.split(':')[0], StackSampleUnit.UNIT_COUN=
+T)
+> +
+> +
+> +@dataclass
+> +class Sequence:
+> +    """The interning state of a Perfetto packet sequence.
+> +
+> +    There is one sequence per perf event so that each is its own stream =
+of
+> +    samples in Perfetto. Messages that repeat between samples are writte=
+n once
+> +    in the InternedData of the first packet that needs them and are refe=
+rred to
+> +    by their interning id (iid) afterwards.
+> +    """
+> +    seq_id: int
+> +    # The iids of the interned messages of each InternedData field.
+> +    iids: Dict[int, Dict[Hashable, int]] =3D field(default_factory=3Ddic=
+t)
+> +    # InternedData that no packet has carried yet.
+> +    pending: bytearray =3D field(default_factory=3Dbytearray)
+> +
+> +    def _intern(self, field_id: int, key: Hashable) -> Tuple[int, bool]:
+> +        """Returns the iid of key in an InternedData field and if it is =
+new."""
+> +        table =3D self.iids.setdefault(field_id, {})
+> +        iid =3D table.get(key)
+> +        if iid is not None:
+> +            return iid, False
+> +        iid =3D len(table) + 1
+> +        table[key] =3D iid
+> +        return iid, True
+> +
+> +    def _add(self, field_id: int, message: bytes) -> None:
+> +        """Queues an interned message for the next packet."""
+> +        self.pending +=3D bytes_field(field_id, message)
+> +
+> +    def _string(self, field_id: int, value: str) -> int:
+> +        """Interns an InternedString."""
+> +        iid, new =3D self._intern(field_id, value)
+> +        if new:
+> +            self._add(field_id, varint_field(InternedStringField.IID, ii=
+d) +
+> +                      string_field(InternedStringField.STR, value))
+> +        return iid
+> +
+> +    def _mapping(self, dso: str, kernel: Optional[bool]) -> int:
+> +        """Interns a Mapping, the Perfetto equivalent of a DSO."""
+> +        # Perfetto knows the kernel image by the path "/kernel".
+> +        path =3D 'kernel' if kernel and dso =3D=3D '[kernel.kallsyms]' e=
+lse dso
+> +        iid, new =3D self._intern(InternedDataField.MAPPINGS, path)
+> +        if new:
+> +            path_iid =3D self._string(InternedDataField.MAPPING_PATHS, p=
+ath)
+> +            self._add(InternedDataField.MAPPINGS,
+> +                      varint_field(MappingField.IID, iid) +
+> +                      varint_field(MappingField.PATH_STRING_IDS, path_ii=
+d))
+> +        return iid
+> +
+> +    def frame(self, symbol: str, dso: str, kernel: Optional[bool]) -> in=
+t:
+> +        """Interns a Frame. kernel is None if it is not known."""
+> +        iid, new =3D self._intern(InternedDataField.FRAMES, (symbol, dso=
+, kernel))
+> +        if new:
+> +            name_iid =3D self._string(InternedDataField.FUNCTION_NAMES, =
+symbol)
+> +            frame =3D (varint_field(FrameField.IID, iid) +
+> +                     varint_field(FrameField.FUNCTION_NAME_ID, name_iid)=
+ +
+> +                     varint_field(FrameField.MAPPING_ID, self._mapping(d=
+so, kernel)))
+> +            if kernel is not None:
+> +                kind =3D FrameKind.KIND_KERNEL if kernel else FrameKind.=
+KIND_NATIVE
+> +                frame +=3D varint_field(FrameField.KIND, kind)
+> +            self._add(InternedDataField.FRAMES, frame)
+> +        return iid
+> +
+> +    def callstack(self, frame_iids: Tuple[int, ...]) -> int:
+> +        """Interns a Callstack of Frame iids, outermost frame first."""
+> +        iid, new =3D self._intern(InternedDataField.CALLSTACKS, frame_ii=
+ds)
+> +        if new:
+> +            callstack =3D varint_field(CallstackField.IID, iid) + b''.jo=
+in(
+> +                varint_field(CallstackField.FRAME_IDS, frame_iid) for fr=
+ame_iid in frame_iids)
+> +            self._add(InternedDataField.CALLSTACKS, callstack)
+> +        return iid
+> +
+> +    def task(self, pid: int, tid: int) -> int:
+> +        """Interns a StackSample.TaskContext."""
+> +        iid, new =3D self._intern(InternedDataField.STACK_SAMPLE_TASK_CO=
+NTEXTS, (pid, tid))
+> +        if new:
+> +            self._add(InternedDataField.STACK_SAMPLE_TASK_CONTEXTS,
+> +                      varint_field(TaskContextField.IID, iid) +
+> +                      varint_field(TaskContextField.PID, pid) +
+> +                      varint_field(TaskContextField.TID, tid))
+> +        return iid
+> +
+> +    def exec(self, cpu: Optional[int], mode: Optional[StackSampleMode]) =
+-> int:
+> +        """Interns a StackSample.ExecutionContext."""
+> +        field_id =3D InternedDataField.STACK_SAMPLE_EXECUTION_CONTEXTS
+> +        iid, new =3D self._intern(field_id, (cpu, mode))
+> +        if new:
+> +            context =3D varint_field(ExecutionContextField.IID, iid)
+> +            if cpu is not None:
+> +                context +=3D varint_field(ExecutionContextField.CPU, cpu=
+)
+> +            if mode is not None:
+> +                context +=3D varint_field(ExecutionContextField.MODE, mo=
+de)
+> +            self._add(field_id, context)
+> +        return iid
+> +
+> +
+> +class PerfettoWriter:
+> +    """Writes perf samples to a Perfetto trace file."""
+> +
+> +    def __init__(self, out: BinaryIO) -> None:
+> +        self.out =3D out
+> +        self.session: Optional[perf.session] =3D None
+> +        self.sequences: Dict[str, Sequence] =3D {}
+> +        # The pid and comm of each tid. Processes are the entries with t=
+id =3D=3D pid.
+> +        self.threads: Dict[int, Tuple[int, str]] =3D {}
+> +        # The BuiltinClock of sample times and the time of the first sam=
+ple.
+> +        self.clock: Optional[Tuple[int, int]] =3D None
+> +        self.nr_samples =3D 0
+> +        self.nr_skipped =3D 0
+> +
+> +    def _write_packet(self, packet: bytes) -> None:
+> +        """Writes a TracePacket. A trace is a stream of Trace.packet fie=
+lds."""
+> +        self.out.write(bytes_field(TraceField.PACKET, packet))
+> +
+> +    def _write_clock(self, first_time: int) -> Tuple[int, int]:
+> +        """Declares the clock of sample times as the clock of the trace.=
+"""
+> +        assert self.session is not None
+> +        clockid =3D self.session.clockid
+> +        clock =3D BuiltinClock.PERF
+> +        if clockid is not None:
+> +            clock =3D CLOCKID_TO_BUILTIN_CLOCK.get(clockid, BuiltinClock=
+.PERF)
+> +        # Perfetto drops packets that are in a clock that no ClockSnapsh=
+ot
+> +        # relates to the trace clock, so make the sample clock the trace=
+ clock.
+> +        snapshot =3D (bytes_field(ClockSnapshotField.CLOCKS,
+> +                                varint_field(ClockField.CLOCK_ID, clock)=
+ +
+> +                                varint_field(ClockField.TIMESTAMP, first=
+_time)) +
+> +                    varint_field(ClockSnapshotField.PRIMARY_TRACE_CLOCK,=
+ clock))
+> +        self._write_packet(bytes_field(TracePacketField.CLOCK_SNAPSHOT, =
+snapshot))
+> +        return clock, first_time
+> +
+> +    def _sequence(self, event: str, first_time: int) -> Sequence:
+> +        """Returns the sequence of a perf event, starting it if it is ne=
+w."""
+> +        seq =3D self.sequences.get(event)
+> +        if seq is None:
+> +            seq =3D Sequence(seq_id=3Dlen(self.sequences) + 1)
+> +            self.sequences[event] =3D seq
+> +            if self.clock is None:
+> +                self.clock =3D self._write_clock(first_time)
+> +            descriptor =3D (string_field(CounterDescriptorField.NAME, ev=
+ent) +
+> +                          varint_field(CounterDescriptorField.UNIT, even=
+t_unit(event)))
+> +            sample_defaults =3D (
+> +                string_field(StackSampleDefaultsField.SOURCE, 'linux.per=
+f') +
+> +                bytes_field(StackSampleDefaultsField.PRIMARY_DESCRIPTOR,=
+ descriptor))
+> +            defaults =3D (
+> +                varint_field(TracePacketDefaultsField.TIMESTAMP_CLOCK_ID=
+, self.clock[0]) +
+> +                bytes_field(TracePacketDefaultsField.STACK_SAMPLE_DEFAUL=
+TS, sample_defaults))
+> +            self._write_packet(
+> +                varint_field(TracePacketField.TRUSTED_PACKET_SEQUENCE_ID=
+, seq.seq_id) +
+> +                varint_field(TracePacketField.SEQUENCE_FLAGS,
+> +                             SequenceFlags.SEQ_INCREMENTAL_STATE_CLEARED=
+) +
+> +                bytes_field(TracePacketField.TRACE_PACKET_DEFAULTS, defa=
+ults))
+> +        return seq
+> +
+> +    def _update_names(self, pid: int, tid: int) -> None:
+> +        """Records the current comm of the sampled thread and its proces=
+s."""
+> +        assert self.session is not None
+> +        for task in (tid, pid) if pid not in self.threads else (tid,):
+> +            thread =3D self.session.find_thread(pid, task)
+> +            comm =3D thread.comm() if thread is not None else None
+> +            if comm is not None:
+> +                self.threads[task] =3D (pid, comm)
+> +
+> +    def process_sample(self, sample: perf.sample_event) -> None:
+> +        """Writes a perf sample as a StackSample packet."""
+> +        if sample.sample_time =3D=3D NO_TIME:
+> +            self.nr_skipped +=3D 1
+> +            return
+> +        self.nr_samples +=3D 1
+> +        event =3D str(sample.evsel)
+> +        if event.startswith('evsel(') and event.endswith(')'):
+> +            event =3D event[len('evsel('):-1]
+> +        seq =3D self._sequence(event, sample.sample_time)
+> +
+> +        stack_sample =3D b''
+> +        pid, tid =3D sample.sample_pid, sample.sample_tid
+> +        if NO_ID not in (pid, tid):
+> +            self._update_names(pid, tid)
+> +            stack_sample +=3D varint_field(StackSampleField.TASK_CONTEXT=
+_IID, seq.task(pid, tid))
+> +
+> +        # perf callchains are innermost frame first, Perfetto's are the =
+reverse.
+> +        leaf_kernel: Optional[bool] =3D None
+> +        callchain =3D sample.callchain
+> +        if callchain is not None and len(callchain) > 0:
+> +            leaf_kernel =3D callchain[0].is_kernel
+> +            frames =3D tuple(
+> +                seq.frame(node.symbol or '[unknown]', node.dso or '[unkn=
+own]', node.is_kernel)
+> +                for node in reversed([callchain[i] for i in range(len(ca=
+llchain))]))
+> +        else:
+> +            frames =3D (seq.frame(sample.symbol or '[unknown]',
+> +                                sample.dso or '[unknown]', None),)
+> +
+> +        cpu =3D sample.sample_cpu if sample.sample_cpu !=3D NO_CPU else =
+None
+> +        mode: Optional[StackSampleMode] =3D None
+> +        if leaf_kernel is not None:
+> +            mode =3D StackSampleMode.MODE_KERNEL if leaf_kernel else Sta=
+ckSampleMode.MODE_USER
+> +        if cpu is not None or mode is not None:
+> +            stack_sample +=3D varint_field(StackSampleField.EXECUTION_CO=
+NTEXT_IID,
+> +                                         seq.exec(cpu, mode))
+> +
+> +        stack_sample +=3D varint_field(StackSampleField.CALLSTACK_IID, s=
+eq.callstack(frames))
+> +        stack_sample +=3D varint_field(StackSampleField.PRIMARY_WEIGHT, =
+sample.sample_period)
+> +
+> +        packet =3D (varint_field(TracePacketField.TIMESTAMP, sample.samp=
+le_time) +
+> +                  varint_field(TracePacketField.TRUSTED_PACKET_SEQUENCE_=
+ID, seq.seq_id))
+> +        if seq.pending:
+> +            packet +=3D bytes_field(TracePacketField.INTERNED_DATA, byte=
+s(seq.pending))
+> +            seq.pending.clear()
+> +        packet +=3D varint_field(TracePacketField.SEQUENCE_FLAGS,
+> +                               SequenceFlags.SEQ_NEEDS_INCREMENTAL_STATE=
+)
+> +        packet +=3D bytes_field(TracePacketField.STACK_SAMPLE, stack_sam=
+ple)
+> +        self._write_packet(packet)
+> +
+> +    def finish(self) -> None:
+> +        """Writes the names of all sampled processes and threads."""
+> +        if self.clock is None:
+> +            return
+> +        tree =3D b''
+> +        for tid, (pid, comm) in self.threads.items():
+> +            if tid =3D=3D pid:
+> +                tree +=3D bytes_field(ProcessTreeField.PROCESSES,
+> +                                    varint_field(ProcessField.PID, pid) =
++
+> +                                    string_field(ProcessField.CMDLINE, c=
+omm) +
+> +                                    varint_field(ProcessField.CMDLINE_IS=
+_COMM, True))
+> +            tree +=3D bytes_field(ProcessTreeField.THREADS,
+> +                                varint_field(ThreadField.TID, tid) +
+> +                                string_field(ThreadField.NAME, comm) +
+> +                                varint_field(ThreadField.TGID, pid))
+> +        # The names apply to the whole trace, so timestamp them with its=
+ start.
+> +        clock, first_time =3D self.clock
+> +        self._write_packet(bytes_field(TracePacketField.PROCESS_TREE, tr=
+ee) +
+> +                           varint_field(TracePacketField.TIMESTAMP, firs=
+t_time) +
+> +                           varint_field(TracePacketField.TIMESTAMP_CLOCK=
+_ID, clock))
+> +
+> +
+> +def convert(input_path: str, output_path: str) -> PerfettoWriter:
+> +    """Converts a perf.data file to a Perfetto trace file."""
+> +    with open(output_path, 'wb') as out:
+> +        writer =3D PerfettoWriter(out)
+> +        session =3D perf.session(perf.data(input_path), sample=3Dwriter.=
+process_sample)
+> +        writer.session =3D session
+> +        try:
+> +            session.process_events()
+> +            writer.finish()
+> +        finally:
+> +            # Break the reference cycle through the bound method callbac=
+k.
+> +            writer.session =3D None
+> +    return writer
+> +
+> +
+> +class TraceServer(http.server.HTTPServer):
+> +    """A HTTP server that serves a single trace file to the Perfetto UI.=
+"""
+> +
+> +    def __init__(self, trace_path: str, origin: str) -> None:
+> +        super().__init__(('127.0.0.1', UI_FETCH_PORT), TraceRequestHandl=
+er)
+> +        self.trace_path =3D trace_path
+> +        self.trace_url_path =3D '/' + urllib.parse.quote(os.path.basenam=
+e(trace_path))
+> +        self.origin =3D origin
+> +        self.served =3D False
+> +
+> +
+> +class TraceRequestHandler(http.server.BaseHTTPRequestHandler):
+> +    """Serves the trace of a TraceServer and nothing else."""
+> +    server: TraceServer
+> +
+> +    def do_GET(self) -> None:  # pylint: disable=3Dinvalid-name
+> +        """Serves the trace file if that is what was requested."""
+> +        if self.path !=3D self.server.trace_url_path:
+> +            self.send_error(http.HTTPStatus.NOT_FOUND)
+> +            return
+> +        with open(self.server.trace_path, 'rb') as trace:
+> +            data =3D trace.read()
+> +        self.send_response(http.HTTPStatus.OK)
+> +        self.send_header('Content-Type', 'application/octet-stream')
+> +        self.send_header('Content-Length', str(len(data)))
+> +        self.send_header('Access-Control-Allow-Origin', self.server.orig=
+in)
+> +        self.send_header('Cache-Control', 'no-cache')
+> +        self.end_headers()
+> +        self.wfile.write(data)
+> +        self.server.served =3D True
+> +
+> +    def log_message(self, format: str, *args: object) -> None:  # pylint=
+: disable=3Dredefined-builtin
+> +        """Silences the per request logging of the base class."""
+> +
+> +
+> +def open_in_ui(trace_path: str, origin: str) -> None:
+> +    """Serves the trace on localhost until the Perfetto UI has fetched i=
+t."""
+> +    TraceServer.allow_reuse_address =3D True
+> +    with TraceServer(trace_path, origin) as server:
+> +        trace_url =3D f'http://127.0.0.1:{UI_FETCH_PORT}{server.trace_ur=
+l_path}'
+> +        url =3D f'{origin}/#!/?url=3D{urllib.parse.quote(trace_url, safe=
+=3D"")}'
+> +        if not webbrowser.open(url):
+> +            print('No web browser found. If this machine is remote, forw=
+ard the port with\n'
+> +                  f'  ssh -L {UI_FETCH_PORT}:127.0.0.1:{UI_FETCH_PORT} <=
+this machine>')
+> +        print(f'Waiting for the Perfetto UI to fetch the trace, open:\n =
+ {url}')
+> +        while not server.served:
+> +            server.handle_request()
+> +
+> +
+> +def main() -> int:
+> +    """Converts perf.data to a Perfetto trace and opens it in the Perfet=
+to UI."""
+> +    parser =3D argparse.ArgumentParser(
+> +        description=3D'Convert perf.data to a Perfetto trace and open it=
+ in the Perfetto UI')
+> +    parser.add_argument('-i', '--input', default=3D'perf.data',
+> +                        help=3D'perf.data file to read (default: perf.da=
+ta)')
+> +    parser.add_argument('-o', '--output', default=3D'perf.pftrace',
+> +                        help=3D'Perfetto trace file to write (default: p=
+erf.pftrace)')
+> +    parser.add_argument('-n', '--no-open', action=3D'store_true',
+> +                        help=3D'only write the trace, do not open it in =
+the Perfetto UI')
+> +    parser.add_argument('--origin', default=3D'https://ui.perfetto.dev',
+> +                        help=3D'Perfetto UI to open the trace in (defaul=
+t: https://ui.perfetto.dev)')
+> +    args =3D parser.parse_args()
+> +
+> +    try:
+> +        writer =3D convert(args.input, args.output)
+> +    except (OSError, TypeError, ValueError) as err:
+> +        # The perf module reports events it cannot handle as TypeError o=
+r
+> +        # ValueError. Do not leave a truncated trace behind.
+> +        print(f'Failed to convert {args.input}: {err}', file=3Dsys.stder=
+r)
+> +        if os.path.exists(args.output):
+> +            os.unlink(args.output)
+> +        return 1
+> +    if writer.nr_skipped:
+> +        print(f'Skipped {writer.nr_skipped} samples without a time, reco=
+rd with -T',
+> +              file=3Dsys.stderr)
+> +    print(f'Wrote {writer.nr_samples} samples to {args.output}')
+> +    if writer.nr_samples =3D=3D 0:
+> +        return 1
+> +    if not args.no_open:
+> +        open_in_ui(args.output, args.origin.rstrip('/'))
+> +    return 0
+> +
+> +
+> +if __name__ =3D=3D '__main__':
+> +    sys.exit(main())
+> diff --git a/tools/perf/tests/shell/script_perfetto.sh b/tools/perf/tests=
+/shell/script_perfetto.sh
+> new file mode 100755
+> index 000000000000..87797b377922
+> --- /dev/null
+> +++ b/tools/perf/tests/shell/script_perfetto.sh
+> @@ -0,0 +1,72 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# perf script perfetto tests
+> +
+> +set -e
+> +
+> +shelldir=3D$(dirname "$0")
+> +# shellcheck source=3Dlib/setup_python.sh
+> +. "${shelldir}"/lib/setup_python.sh
+> +
+> +# An uninstalled perf has the python module next to it, as in python-use=
+.sh.
+> +module_dir=3D$(dirname "$(which perf)")/python
+> +if [ -d "${module_dir}" ]; then
+> +  export PYTHONPATH=3D"${module_dir}${PYTHONPATH:+:${PYTHONPATH}}"
+> +fi
+> +
+> +# Find perfetto.py in the install directory or, failing that, the source=
+ tree.
+> +script=3D"${PERF_EXEC_PATH}/python/perfetto.py"
+> +if [ ! -f "${script}" ]; then
+> +  script=3D"${shelldir}/../../python/perfetto.py"
+> +fi
+> +
+> +perfdata=3D$(mktemp /tmp/__perf_test_script_perfetto.perf.data.XXXXX)
+> +trace=3D$(mktemp /tmp/__perf_test_script_perfetto.pftrace.XXXXX)
+> +
+> +cleanup() {
+> +  rm -f "${perfdata}" "${trace}"
+> +  trap - EXIT TERM INT
+> +}
+> +
+> +trap_cleanup() {
+> +  echo "Unexpected signal in ${FUNCNAME[1]}"
+> +  cleanup
+> +  exit 1
+> +}
+> +trap trap_cleanup TERM INT
+> +trap cleanup EXIT
+> +
+> +if ! "${PYTHON}" -c "import perf" 2> /dev/null; then
+> +  echo "perf script perfetto test [Skipped: no perf python module]"
+> +  exit 2
+> +fi
+> +
+> +if ! perf record -o "${perfdata}" -e cpu-clock -g -- perf test -w noploo=
+p > /dev/null 2>&1; then
+> +  echo "perf script perfetto test [Skipped: failed to record cpu-clock]"
+> +  exit 2
+> +fi
+> +nr_samples=3D$(perf script -i "${perfdata}" -F tid | wc -l)
+> +
+> +echo "Converting ${nr_samples} samples"
+> +if ! output=3D$("${PYTHON}" "${script}" --no-open -i "${perfdata}" -o "$=
+{trace}"); then
+> +  echo "perf script perfetto test [Failed: conversion]"
+> +  exit 1
+> +fi
+> +echo "${output}"
+> +
+> +if ! echo "${output}" | grep -q "Wrote ${nr_samples} samples"; then
+> +  echo "perf script perfetto test [Failed: expected ${nr_samples} sample=
+s]"
+> +  exit 1
+> +fi
+> +
+> +# Interned strings are stored as is in the trace, so the source of the s=
+amples,
+> +# the event and the symbol of the workload must all be in there.
+> +for expected in linux.perf cpu-clock noploop; do
+> +  if ! grep -q "${expected}" "${trace}"; then
+> +    echo "perf script perfetto test [Failed: no ${expected} in trace]"
+> +    exit 1
+> +  fi
+> +done
+> +
+> +echo "perf script perfetto test [Success]"
+> +exit 0
+> --
+> 2.56.1
+>
