@@ -1,94 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735606;
-	b=oD5he7rVB6j8Z6H4Vvf4TRh1PUJL9wPNBXeTnupRjgFy7xm+QntEFRg7tszeZBQ4Wmua
-	 iczUhRb7/kwS3HDFWhb7gFbD3Qlzup2ZjXjN3xDeOtcHQi+BaKnXakx5LgXtwYzwgBCgX
-	 klVT3DWnJ4wNjr1qJDU89KggNwOZCD7uLih0OddPKhxmPzAh5iel6jaj1G+lb4FoKOMN+
-	 zGYW51gnHsZhMofXf9iyCG45MYc9Qldk8NGwNFvRe5pNO3rJfR1zhR7f1SeSZYwR8KxIP
-	 ETI23K5hyYgon1LG7itV5jczQi9uOFdrckMr9qjZAjc9goHOBCGD04npSfJeERLWtgg==
+	t=1796735674;
+	b=wRu/D7aNlM19VOCUgTmMbgUzNpyUlwPa4v7cxStOIpfWoUnWv1anIQLHefildYKe+DjV
+	 ErLqJ9gWgszqi8zwkjOYNk57oyIw7n5du3NgMFaLSN2SAnOcYUveDG9GY3SifpDppMLzO
+	 NT+j7Mk05RAW+ObDa2L4w6zugAkDqGupyFLcuaTwPqGxM52tazuXWUgDZn7ZCSrxc1p+m
+	 DhV+XASD3R1WBD86mqKDDoY+DFRJzcIJRK2OESBJBITldlpmglLsWRXWDtGiWMAgUwDl6
+	 0eYMKesOVVdgDbpBM1dSYXWBswi3tAYfO8surk4qHg6cFeICTu1vrJdWGypR1KDm/LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735606;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TVtpyI80l+d3WKT5xe/xzFSPw/xBedMQc8B5t+mjmxM=;
-	b=LnvCNjLi2Y3GwuaY9ERiHX64D6RODEadLlV3s5R/i7CguIs7vNRJRRwy8BUDviOyJpH/
-	 nqXO3IlrSyzJVVpH92TLUO7zQlEpcKViJBdjQe6RWwVblYE3koqb/C7WoHRQvo9SCNnwh
-	 jiudu++Q3+BFU4Cb00Mg9z9kHPbGwgCaLsseojO508daGHJtJLLxc36xynD4oiKzMT+80
-	 0P6R1A08qlqEByuZvWY02aTOfmGm4eBjqQPPpen2TI8wRnbG0OD5whsubpgKJXtR2MR0g
-	 kuFE5IMBQCuauTIJXz0t7tGPyVCxaBQNxkQunGxqgRzrN4VH02g/PapMcRailkUFSfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735674;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=NBps1y2SxYNS32+FFjZA5KPHd6b8Cdb4dCgKnb9DR7s=;
+	b=1u1ZUl3U7FHGKrXSl4JOMw0xi6Nhu0PuY5gLoHde2SwwoftrV/KliE5Z8uXhl/NYO2cq
+	 h2BUzrn+daa8b2p6NPjNIPbk9OJYDEXn8w6lDztvBielTkIbvoXKzmlsDPaknmIK0XUcq
+	 26+I6eodxtftdYUIQAsADMFt+Kr5N+56GNlFIEQNe0RbRyBgXADjFtveMazR0HyjC7CFG
+	 +iuqlaQL51cYN7kVFQwQhosCyotnBq0YST1cqSrDTBvGoyHLpk6oIjYZEc3RmMh9DArBj
+	 08YT97I+rbT04VWZT/LWhX35MlsbDDjlpQRuFgzY716Zp8cNIfTqtYSZIQTvAMe6+EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkU6+uGF;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=vqQVYWqY;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VdXzuITp;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75538606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:13:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75538606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23DB8606A31D;
+	Tue,  8 Dec 2026 13:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23DB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkU6+uGF
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso482022b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:13:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796735606; x=1797340406; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TVtpyI80l+d3WKT5xe/xzFSPw/xBedMQc8B5t+mjmxM=;
-        b=FkU6+uGFB87O+3kqGoFUsnj/2a+O1/GMODK6NPU8Rrkx2Q2wPcRlkiFlZ1Tgf9IPXq
-         LVWah/1/96C0MpI0HqHXep8y0q8GLjAreVwmoyYI5YpsN8uUwyM/6Mtm5KOoNP89wdWJ
-         PLEKfnBx3wVFf6jMe3lv98EV9HxNv23rnIHa9i4GyIJgs7P+WbrZdDarfLY18AFNThVV
-         ZdeTK8z/kcWYaJspMZr5Ry0bbIcRORnpkAGwUBFSER+1/GZn5QIYkKdJkzLZ5rTk78iY
-         2h8qc3p6/+3xJtL7UWbs2jrNl9+uh/wRV86+rAnFCa0LvoKMketO8uDiDpy53SHW6RNf
-         5EbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796735606; x=1797340406;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TVtpyI80l+d3WKT5xe/xzFSPw/xBedMQc8B5t+mjmxM=;
-        b=WeKIH45DTxzBOXPocqk2QKBW1ngBWT6mb5cFRuSfvDYyYoP/edp0aI0+9/WEIQATOI
-         TwrEhJjXBBGw72ButadPYqgKH04ya3aJhL8yV133wO1wUlxE8t6oQkVMiZDzgTYMAj0l
-         I/Pj24sf2SUiD/kkrBMgqr8qqGzjtLlWpDP27p52gTr11I9cZ4d91+9nZjwtocxtUKHh
-         gIs6K7BPgE4dOAWMi+fbYNFF9ceRk+5U9r5u/ALjk5pL4eHgwV7OdAGD6WA9aKwS6Mdx
-         22u6bFFYrRJ3ulhqbo/vz+Nst0lIm5xYjvW0+ZMnE8eKlMyJaOb3zajALXqcIX85t4i5
-         K7tg==
-X-Gm-Message-State: APuU4Z/tzdYva7do3nSBeCk9rqRIfxV5yZsnRNnBrjBAFKddCtjkSObu
-	/f19VK4/fHRl0KUqqY0Ou5T50jDOYIJsHIomKgTA0hrPJco0oo9iN7GQ
-X-Gm-Gg: AZFdTZcuuJBoAlr38hzxmC6f87YzSRfM+CLVBJbAtUMO+zQ5jEKyAGDlMBSA15O7Zc3
-	keu58zcqUrS5KyQetRka5hsFAF0PZeaK6EUuUIxjcLKeqsAh3eiGLztyFdhbh0EFhESrdLadxjt
-	RkTb1aYs9jWewNgHb5mNcGPiiioeqwqaHS3hSnc552DWVD+a+WXtwPBr7Yuv/kAb0WnbH+a73Uj
-	9sONIBXmxasM3DZfkSKxkTC97RQ1x3pT130kxwXd9S4l3yZU6SV7KP3YTFexIpIKglRrNyzJ04T
-	8IAK/pvJ0diEW8L0CsiPmdJQ4PLou7e/GZzugDswQw512jUX5u8UNzPQoLapLYFAcx6KY0PxtGx
-	TuAn7mxYMHq6X3+YPZDvLHKCpvfYM/DHihwZ2NRso9NN/IRzrOimm8hNFdI9Snio1n96b0Qltxk
-	iN8lIFOyT4ZESLJuFJojYfeTEPuPxSmU8IVLoOsCNrSoboIpEnwgB8+XUOtWmhAGV/FyksWp8VF
-	mxgvLbG8Osv1QtS/jsibNhXqomwtD3Rcs4gggRvjy2PXYtLZEBTpu+FCLsuxcHOVxz7nrWt8HAO
-	ipHPM9lcdss7J2urJMuQvFuV9CB81hwr3IqD+SJZ5fnJxhIf9eXq
-X-Received: by 2002:a05:6a00:1acb:b0:8a0:5eff:ad5b with SMTP id d2e1a72fcca58-8e39fa23377mr1836417b3a.33.1796735605745;
-        Tue, 08 Dec 2026 05:13:25 -0800 (PST)
-Received: from localhost.localdomain ([103.178.205.185])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8dfb3cc7b48sm5629946b3a.46.2026.12.08.05.13.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:13:25 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz
-Subject: Re: [PATCH] ALSA: hda: Validate codec address in get_response
-Date: Tue,  8 Dec 2026 13:13:00 +0000
-Message-ID: <20261208131300.3777-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205093729.3271-1-sreekuttan2156239@gmail.com>
-References: <20261205093729.3271-1-sreekuttan2156239@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=vqQVYWqY;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VdXzuITp
+Date: Tue, 08 Dec 2026 13:14:30 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796735671;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NBps1y2SxYNS32+FFjZA5KPHd6b8Cdb4dCgKnb9DR7s=;
+	b=vqQVYWqYJAys7NTglly77tJpKQnOJREy6t5kLlVYzksse0NvI5nXpfLH8dqhgi4g3EE1Af
+	X/3FJAc7zBJvyn/kflD9yHo+z7XMjlFw5KrMV/GZhvBxPvrhLXMgV95pE3pWAs+0dR13WB
+	X0wvdna5kT5dcrEh0ZKWCfRP7ctXU83NjBLyzFLOcm7cfkeHHevLg/i+fAIJubPxwbwgev
+	eJZ/efGvlQ+UuAqIQuWdAwwVDC9PggLTNOBhuRzmp3U8seSuxKFCoQDjVY8xHeBuiO3sUx
+	w00fT6bPJGj2BOpx10ohmobnMig53XyC28vhwDJNjuLtEfoXwWvPegev5atWRQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796735671;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NBps1y2SxYNS32+FFjZA5KPHd6b8Cdb4dCgKnb9DR7s=;
+	b=VdXzuITpVfiG8V+VSthYXDPNtu2FeObD02R4eD7U0Adot+mshbZxokxD59ae6fENjrxZ1S
+	dSPpNT4/MU9I3XAw==
+From: "tip-bot2 for K Prateek Nayak" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: sched/core] sched/core: Use root cfs_rq to track
+ zero_vruntime_fi for core-wide pick
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Ingo Molnar <mingo@kernel.org>, Mihail Mihov <mihovmihailp@gmail.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <62eceff0-a653-4511-b87a-6df547c78ef5@amd.com>
+References: <62eceff0-a653-4511-b87a-6df547c78ef5@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,16 +80,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <179673567001.2286038.16037034777480898236.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Takashi,
+The following commit has been merged into the sched/core branch of tip:
 
-My other patches were reviewed, but this patch has not been reviewed yet. 
-Could you please check if you received it?
+Commit-ID:     ff8007b7c4a1c44253b9768ad665192e34254a63
+Gitweb:        https://git.kernel.org/tip/ff8007b7c4a1c44253b9768ad665192e342=
+54a63
+Author:        K Prateek Nayak <kprateek.nayak@amd.com>
+AuthorDate:    Tue, 08 Dec 2026 09:34:23 +05:30
+Committer:     Ingo Molnar <mingo@kernel.org>
+CommitterDate: Tue, 08 Dec 2026 14:04:44 +01:00
 
-Here is the lore.kernel.org link for reference: 
-https://lore.kernel.org/all/20261205093729.3271-1-sreekuttan2156239@gmail.com/
+sched/core: Use root cfs_rq to track zero_vruntime_fi for core-wide pick
 
-Thanks!
+Prior to the introduction of flat cgroup pick, each cfs_rq with queued
+entity used to track the zero_vruntime at the force idle sequence. This
+information at common cgroup ancestor was used to select core-wide pick
+amongst the fair tasks.
 
-Sreeraj
+With flattened pick, all the vruntime tracking is done exclusively at
+the root cfs_rq which should be the only entity tracking the
+zero_vruntime_fi to drive preemption / core-wide pick.
+
+Rename se_fi_update() to cfs_rq_fi_update() which now updates the
+rq->cfs.zero_vruntime_fi. Rest of the core-wide pick already uses
+rq->cfs for all the decisions.
+
+During the conversion to flattened pick, the zero_vruntime_fi update in
+cfs_prio_less() was lost. Re-introduce it since cfs_prio_less() can be
+called during from task enqueue path when a new task is queued onto the
+rbtree via:
+
+  rb_sched_core_less()
+    __sched_core_less()
+      prio_less()
+        __prio_less()
+          cfs_prio_less()
+
+The first enqueue to an idle CPU must ensure the zero_vruntime_fi is
+reflected correctly in case the wakeup / migration doesn't preempt the
+core-wide pick readily.
+
+Following are tail latency results from cyclictest with these changes:
+
+o i7-1185G7 (4C/8T) (PREEMPT_LAZY, HZ=3D300) credits to Mihail:
+
+  kernel              no cookie  cookie
+  v7.4-rc3            53         3290
+  v7.4-rc3 + patch    53         54
+
+o 4th Generation AMD EPYC (PREEMPT_LAZY, HZ=3D250, HRTICK):
+
+  kernel              no cookie cookie
+  v7.4-rc6            63        3160
+  v7.4-rc6 + patch    63        64
+
+Fixes: 85570f10a4c6 ("sched/eevdf: Move to a single runqueue")
+Closes: https://lore.kernel.org/lkml/avt_mdiPQ5gwAisa@lima-fedora/
+Debugged-by: Mihail Mihov <mihovmihailp@gmail.com>
+Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Tested-by: Mihail Mihov <mihovmihailp@gmail.com>
+Link: https://patch.msgid.link/62eceff0-a653-4511-b87a-6df547c78ef5@amd.com
+---
+ kernel/sched/fair.c | 28 +++++++++++-----------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
+
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index becbf92..96e6a3b 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -15272,32 +15272,23 @@ static inline void task_tick_core(struct rq *rq, st=
+ruct task_struct *curr)
+  */
+=20
+ /*
+- * se_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy if =
+needed.
++ * cfs_rq_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy=
+ if needed.
+  */
+-static void se_fi_update(const struct sched_entity *se, unsigned int fi_seq,
+-			 bool forceidle)
++static void cfs_rq_fi_update(struct cfs_rq *cfs_rq, unsigned int fi_seq, boo=
+l forceidle)
+ {
+-	for_each_sched_entity(se) {
+-		struct cfs_rq *cfs_rq =3D cfs_rq_of(se);
+-
+-		if (forceidle) {
+-			if (cfs_rq->forceidle_seq =3D=3D fi_seq)
+-				break;
+-			cfs_rq->forceidle_seq =3D fi_seq;
+-		}
++	if (forceidle && cfs_rq->forceidle_seq =3D=3D fi_seq)
++		return;
+=20
+-		cfs_rq->zero_vruntime_fi =3D cfs_rq->zero_vruntime;
+-	}
++	cfs_rq->forceidle_seq =3D fi_seq;
++	cfs_rq->zero_vruntime_fi =3D cfs_rq->zero_vruntime;
+ }
+=20
+ void task_vruntime_update(struct rq *rq, struct task_struct *p, bool in_fi)
+ {
+-	struct sched_entity *se =3D &p->se;
+-
+ 	if (p->sched_class !=3D &fair_sched_class)
+ 		return;
+=20
+-	se_fi_update(se, rq->core->core_forceidle_seq, in_fi);
++	cfs_rq_fi_update(&rq->cfs, rq->core->core_forceidle_seq, in_fi);
+ }
+=20
+ bool cfs_prio_less(const struct task_struct *a, const struct task_struct *b,
+@@ -15315,10 +15306,13 @@ bool cfs_prio_less(const struct task_struct *a, con=
+st struct task_struct *b,
+ 	cfs_rqa =3D &task_rq(a)->cfs;
+ 	cfs_rqb =3D &task_rq(b)->cfs;
+=20
++	cfs_rq_fi_update(cfs_rqa, rq->core->core_forceidle_seq, in_fi);
++	cfs_rq_fi_update(cfs_rqb, rq->core->core_forceidle_seq, in_fi);
++
+ 	/*
+ 	 * Find delta after normalizing se's vruntime with its cfs_rq's
+ 	 * zero_vruntime_fi, which would have been updated in prior calls
+-	 * to se_fi_update().
++	 * to cfs_rq_fi_update().
+ 	 */
+ 	delta =3D vruntime_op(sea->vruntime, "-", seb->vruntime) +
+ 		vruntime_op(cfs_rqb->zero_vruntime_fi, "-", cfs_rqa->zero_vruntime_fi);
