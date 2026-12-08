@@ -1,112 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713238;
-	b=UIM5c+H6BkookZYVeFi2bSQsF3BOltVVZ3CS+yod3pabFprko1jmlZT8PBc8uxhMC+Mi
-	 xfIMAMpSzFz1kJnraQs60uTcc5JdQwwVeXMPiKATb9Zy0YiZAWDWMM+UNOq54MX1lP9ef
-	 Qlgoo/CyPZ2VMtk5FoJ6rCYnIoZPgJs5FhgWha4Sv20LrUFSyasQAKzxzxuH+7n4TxIGl
-	 ETIieY6nvPKRk2Q3BQh7/YEBk6zLwYdBtFa3B1o08VBFn4NPacbwJ/mwQR8w1NCAflvG7
-	 qzIxncNMGng/KQUAVAJ18uWyvH67Z3iT2IPG2Pouzfcb8V9LLkXyWKKBjpDAL+rdXRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713238;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=RS0fIua8G7iim+dr3oqhqXfHXVxAMkXN+q06zWDGMoQ=;
-	b=LjvF5vdiBFYz0OYlebtBi/7TRZO8y+BVwaYmvprLrbVVhcn+371kEhT/g8eFsdco8aPo
-	 z3skLubCYyJqXPyxTsHNAs0HvcKCw67rC7JlrJwH6o6p2HN5RiLq+WjCAuWMtdXvPv9WJ
-	 ObFlrJonjLiRtrVhXN7W75aoj2RXcxxTenLZSSU7IRGfZLJfg9f8flAL0IzwTL/EgvRuy
-	 IaZknQWUpJNbQD2L+24o37m3/nt4HvlIfaNNF+Q1v8UOcqz5UsekNB5Ry3QTwllSU5Ss2
-	 8qwHRC36qQyJA+oJJtZUVa/nQYbLxFWw8dnj93trR0ihhaVmH/wmxiNjSRDFlRyzAYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ypc92SNp;
-	arc=none smtp.remote-ip=209.85.214.225
-Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796713241;
+	b=uyPa6cy76/FfZ4N4l4yCZCY8YH3mwgwbsMe6RD+N9Fd8bm23WaSvtCDZiN61yYMHTBbf
+	 IQzgCMo1s8NY/W7CJKCj1DR3QpZOzfStxHMJW379AtlesE7r2ot6dPHRFkujIC97t0H/J
+	 UvTUwk6hWZ6IWNi5fvg5VZQQS1AK/1WGpCsvt/7cwDB3g17/zw53pz5112UAhdGxCtEax
+	 tdrPPRkMbhlL0H84OBXDPE1vwOj0wx2osUPhhwJnbBV6CbICYYrCCQcSkCQSRBVOAElzX
+	 C18YrxpPdPFZqAVwvEhY/0l8TokTFH9w+xd5Kl15jZuGbhDAPaZ5jGJ8XX2oVXm+AKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713241;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
+	b=cxzEa79tYmpNdLIZVVw3dCSYVTjm/u3RoxTVrPMm/if5nIj0k/uRmuUkzcAMDM0zcgfE
+	 VwWmDAgkSksVwb3pqG0newqzM03fF2nQf3ljMVJ8O1qbBMCUYKdhMXnkbnV1HHZZ7AomV
+	 jBdTf0x3r/3Swh4XoNwhzpjKa8nXtU5+d2H9+1MrA1mOGPtthky6ppR94XI6ZdSBBUhtG
+	 ZNAnQA3kr/9mG06kUjPqDHkhVLd/cAEmI+gIJaXUozy4di4rVeqvotVLwZs9ucP3StDdb
+	 gk8kigdhfOQalRMJPpqBN3hZssHfyIIBdbQ+7IvCA5rKfCR49ZKrCeEHAdp4YrAF+qQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AnRwcg0C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.38
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011038.outbound.protection.outlook.com [40.107.130.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92256606A691
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:00:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92256606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE819606A689;
+	Tue,  8 Dec 2026 07:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE819606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ypc92SNp
-Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f0458cc9easo42639305ad.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:00:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796713236; x=1797318036;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RS0fIua8G7iim+dr3oqhqXfHXVxAMkXN+q06zWDGMoQ=;
-        b=rELgsGaJ6pKV6DW+ndo2SqEMQj7uZ2tdK+fPPagFnxQgaqFdflCv4MqEr66XZa47pa
-         JWYuZTlX1103rwmOuWmYD3CYMnisKHzCiu9tw0K2bieJzBcK3Dm4r41OBwQsBtHKxA43
-         kQMwnNJcAWZB3I8grDpmGZw3R9X6K2L7jFu7AEm0J3dDo+Lcx5UDgJMsp+GxjNhYgb7B
-         JrLgaYOWiM/qfT5qtdglNVXNbIsEh6sUtA4ADwOJeqd9rsmpZJ8nYxmAeZBN353gciJo
-         BOe9LSLIUfV4HTGW/tWnPBPB89Y4/e5oqd0817DWDHdVAJNDMIVxNyN5ItMdrb/fH/NJ
-         oEnw==
-X-Forwarded-Encrypted: i=1; AL+hErG802F7YstanItrdJh6ZzXCFg1rWqfPUyNE0QZlkE3yZV9IpvsJsCMwAl+zKhzUYClTnpBIsmlP15U5bM0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAmFFK8+z9lZRNTSBGiX09JxVGm/TgOLmdQVXXxcwawabdPGpV
-	12pW1AB14zvRVwFBOLNh0a33lKg9VwV8Nyhqt2xRgmPaq7e8Oh5FtLMCP+KWnAqOwIMI1SS7L0e
-	omjBhey3xAjVTTXDmDO3dG+SYVZtRaUokuRHJ0M9uCK+n/zywFGCrvu4ks0ZKfbNzTUMDQx9hBo
-	R3thgYEjtv9AF6FuqZYaiep/voX/AhEdpZXTyEcBNchEyP7HNAF6s1tzTQgCt+Z8BZ2Z3CG0js/
-	dg/heprNf6Mgf1ygdWNsB4IPUub
-X-Gm-Gg: AZFdTZeZnLTjAl1bdBUp4BXlHpuxImqf6cReghxibg89z13oqJA8r+SnKGriZOlt7QR
-	pCPYLSvdtzTOy3nhKwMkUrJwFd65FIoqLkqPDpAleJvykOKbw3YJ2UYBI5bcBN9GA/c6ab199VD
-	60lJOpUbEMfXPPQYVAN9gNiTjGkMITEUYKknZOE0/PGjgvZOhUn7Oxd1ijK73bTbbbGKqgmzehU
-	CSAzk0Sohl6d/OaxDfYznMrXRdXog0HIh0y08oVzbilVDYDbFjfu1KDkWbLdz4atQosn2deHPCy
-	1/x1hZ8Auf1mHd+lrfApcwlv5t+tzbfy87OeaxKNNUN3yg7uVQv0+uaSzLB14zF4lJx3QtzFiOC
-	hNfN2+3GZSIhOwsjiBgyM2kgGSBw3eaUKvn9aSTGVPRIf3OFZAZmTkgbXx9Rt2vqhcdU7CBYDCT
-	j80zh0uCPMKe8ITwmDPwH+EaX5KnxciEnmI8ahfLvlmH1Z
-X-Received: by 2002:a17:90b:5688:b0:3b5:b5f3:52fa with SMTP id 98e67ed59e1d1-3b5e061c059mr11640102a91.10.1796713235485;
-        Mon, 07 Dec 2026 23:00:35 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84bddce9asm1084631a91.7.2026.12.07.23.00.35
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 23:00:35 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921dfb7ca12so81199836d6.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:00:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796713234; x=1797318034; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RS0fIua8G7iim+dr3oqhqXfHXVxAMkXN+q06zWDGMoQ=;
-        b=Ypc92SNpx1QQdQzJ/9GDhGF7+RoLr2v0aXxFGcrDuybLLyscBHGL9brJwPpZrRY1Mi
-         +gde7uWqkPExpqvJDfzLAh305ZMpaTsCPMJ9Ym3eEqvt5tPnNraiG+8TOkUHgTpFyj98
-         77P+pJck9NS5bPaN3PW3tAdNTvl3D7FDasxlQ=
-X-Forwarded-Encrypted: i=1; AL+hErH6na7cq3oqwI7nf/7Zzg3ndbVP+QYtvB7sDs2OPa5Zc9lWSOAyaaFILsCqbi7JZubDL7O9FxeCQzZ+Fls=@vger.kernel.org
-X-Received: by 2002:a05:6214:62f:b0:921:d8a4:6980 with SMTP id 6a1803df08f44-921e2472d45mr182279696d6.35.1796713234199;
-        Mon, 07 Dec 2026 23:00:34 -0800 (PST)
-X-Received: by 2002:a05:6214:62f:b0:921:d8a4:6980 with SMTP id 6a1803df08f44-921e2472d45mr182279256d6.35.1796713233546;
-        Mon, 07 Dec 2026 23:00:33 -0800 (PST)
-Received: from vmware (c-73-71-201-56.hsd1.ca.comcast.net. [73.71.201.56])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm108428446d6.6.2026.12.07.23.00.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 23:00:32 -0800 (PST)
-From: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
-To: gregkh@linuxfoundation.org,
-	arnd@arndb.de
-Cc: Cyprien Laplace <cyprien.laplace@broadcom.com>,
-	Keerthana K <keerthana.kalyanasundaram@broadcom.com>,
-	Jerrin Shaji George <jerrin.shaji-george@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] vmw_balloon: Add arm64 support
-Date: Tue,  8 Dec 2026 07:00:13 +0000
-Message-ID: <20261208070013.24933-3-jerrin.shaji-george@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
-References: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AnRwcg0C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qk9YZwuVM2cqx/pBiQrUfJnEKIOb+zfKzoTprUz8j+F75jb/s7pV//dKu6k9dhbh5OJHRLkRWgU2QMf7frhz/8lx1aQ9qCAGP7FX0PSEotdjHyfyx2vy+RH/jVc89Etmq006HX7miq1ooEbRJTSG44obTqPszS3buUN/w/3tp/GmauBVKQ2D/4NmhxL6bD/99OFK4JKkkJg55pD+obTcEU2VWaOxH17QOrxxqq0ZNDNyp5nkw+ThL28fNmRWXmjoYsd6InM91AKOXQyJjp74A26R5Q7nG8wQi8Idjd2x5dsj0e0N4M9lY1ROrv/+XeNHNd/cXsDLvLy5f6uHmkI+/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
+ b=bOAFzo7AHy9z3GgX376RRW5NFVwn0FwiS92DL012VTqmHOnc36bqdNly+1CMGdpmwVlCWusNSQsqDJXV1ulQxRMU+8J+A4TsCdDF+XmXQg7uHnlcVxi2Kyz1czbSkKA9cdXLguRSNhmB+28NytLWfPmO9/8Kn4W4Hfjcx/bvwpOrXuLRsJozwcsA/KsXOjwdyAJmT9QXGESATgDmfQetUKgARjBVpPeM4AS6PEaCJAPDDf1N+rfzAAR4o7Qdbaplo8mx5aLx+E8rOnhGgxg7iheqRVLqRXJHDD+WTJvDjJwqbNYqP1y83x3w3o3Pp1RpNjQOhHhZKai///TSDzgy6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
+ b=AnRwcg0CVtZ5Qr7zj+gV1n9lt7gNX4RzkbQjboPJJk7tw1dpfsdB4PLLYfFH3satWs5RY1q1yUKf4zpfRNFkI/HMIU/O5lZ1iOqM3FPUY0urEiluOP6X3kUZv4uKfxrU+mCvmHMOYjjsQe8wDB3k+57CBjzKXBldI1EmnrZ5Ni+aSXAfEU6OLr6cU0TTW5idqBFRgs7Enp2r+/MeOL/ManfS0AVEyeJIcfx7RfqAMAPITbUa9y1VcU99C6e4eMHphjHrGlEnoXCxjleqbCyPXT+XDH9nEFKBEUu2BeDPNb7mj7WIxH+/IoubAWz/4J7+/0+lWwGQjW8t5U5Ro6dNjQ==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by AM8PR04MB7220.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 07:00:37 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 07:00:37 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)" <daniel.baluta@oss.nxp.com>,
+	"frieder.schrempf@kontron.de" <frieder.schrempf@kontron.de>, Rob Herring
+	<robh@kernel.org>
+Subject: RE: [PATCH net-next V3 4/7] net: enetc: add i.MX952 NETC blocks
+ control support
+Thread-Topic: [PATCH net-next V3 4/7] net: enetc: add i.MX952 NETC blocks
+ control support
+Thread-Index: AQHdhi1Q3AWpV6EcwEe1aQjFAzzANbdStVfg
+Date: Tue, 8 Dec 2026 07:00:37 +0000
+Message-ID:
+ <AS4PR04MB9338A41A6341D87CDDE3DA0A88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
+ <20261207092735.3028324-5-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261207092735.3028324-5-xiaoning.wang@oss.nxp.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|AM8PR04MB7220:EE_
+x-ms-publictraffictype: Email
+client-request-id: 53534e02-ea2b-4bda-aef5-db4b30c207b5
+request-id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
+x-ms-office365-filtering-correlation-id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|19092799006|376014|7416014|23010399003|1800799024|4143699003|11063799006|261009223027099003|18002099003|22082099003|3023799007|56012099006|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ yZLVj6v/P3gQ/F/75A1exVAwo0ZsNQNn3K2f6TrDDq3N2GQfyRyeLgtobPVHtvVjpLv5vsNkoU2oaavHQsJ0seWQhTpe3CYlR+Jkid73hLemvtGIDY0nSEJy2er+bdjGREnPMhmhdwI+W+3P0CuJx//zv+f74UqY5VxWLCVyqQDQf+xauaEVBWegMkWFq1WRM/xW8Dfr1jEOEfSzjeJozTRULELpLo2tmbxWpIsURf8b0TuFnoZ1m/K7iARBMqZmRocFVso8haU+OUOFe0I4/U8bSqD53jbGSql9ZJ6IglI1/hWTEtXvXfH//SEYeCZHVSLSx5Kp13h3wvchLW2gLownOTmfJ0moYbivVtOYkkM1eEzAjIRsAUpgzbAS8F7mOXPo/5g8JocP91H+8jxDfxbZJQjNls9KBQksC1nMuRkFAXEuBVfzF7/NnHvEkS6O1IWUTvf2fBgzXFORaypsTjvGqdHmIkKZnmBFBRnv+degh66pAsKryA3Vs83VLI7h3GKXhBPsz9cfkMVLG+bQzSmyjrt+1olYinYv/rm6MUBL9M/UWLL1bo2LWuBtYcki4HTvbSFD/POyTDnFeuF2gR4lGpZsZrhKuHxw9gOhWh7L3obWV+Yp3ROQMd7PsTVf6DQOaOCdMYssJ5R2Dk/fFipLyCtmy62lBoqS2/pSxgNcwVwGdRu5ZsIVQeLuOgYfJO8+PnZ8bm3jgY3hCIhrqI5fAsp9auU6cigrIrQygRI=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(376014)(7416014)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(56012099006)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?d6tEe3Y7OD8W8/Pf8IzSheKROPN+6GphIAsBo1o2PRNaMOv8wEgwZHSDVPLN?=
+ =?us-ascii?Q?nNxNRJRL9rCCL/UtADoldXCY48hHfQJ4SjRAefpcnAjjzL9F9B6Gmug0kvXS?=
+ =?us-ascii?Q?L/ELgR11AwUTfEeai5JNsNSq/SBKHDI2ULtvJgtXxeeziBR0YlvQcusXJCIG?=
+ =?us-ascii?Q?Gj86Uyi4srDMwZKkNRqlLxEP7nc9zbVbuxdaNpEaJB4Tr+xvl8gFu8epcZmy?=
+ =?us-ascii?Q?aaWGSM4N1OpBRuER/XeofYspVkuEK42GmfC1nADF22Cu+LFhinuN3e2gN8J2?=
+ =?us-ascii?Q?z6KacSCqLpyAFgJ5DX5KVCWkkSkG4n3Nmkc2BoMOVnDqacwOk47kxATO7BAe?=
+ =?us-ascii?Q?6N/ntrq0JjciN9EMORB1jk1LrF+xoigXN/UTBzl8JISiLsURt+PqT9qYronu?=
+ =?us-ascii?Q?u5HDyycCMxV9cL27ni7rq7tr2ZEGBlHtqIuJZjDcSe59Bx0tKwFBzDbWdbdj?=
+ =?us-ascii?Q?Sf978eurmSPB1Qr29eM2BJJmP0wCixhnpYamupbsMbnPS/2L0ShW6tsTHxrc?=
+ =?us-ascii?Q?Q8s2uYcD3ihKfno3yORLCa0GPxn7lq3VudDei4kJOrFfCaBoZzVu2fGw1ep9?=
+ =?us-ascii?Q?Ndb8ucbIaVKskMhG/rvZFB0tfa8pEndzS2nHa0dVbcr/roRvsIyhk67aJjYl?=
+ =?us-ascii?Q?DQR+O/nPldfzaUKSZagRuqIgxC/fdXlOhzXSp361dTSUGPihvbrKNXaOY/wU?=
+ =?us-ascii?Q?18fB6fmDXBI5wtoS4uZfeDtjMIDaP/g2MK9FNPb3XgkbZ/wilb9nl5rReYUA?=
+ =?us-ascii?Q?zabkLEFT1QNGX511J+Q2dp1HwSIsW2H1QfX/Msct6pD4O7Ci5VRzSEsDFgPK?=
+ =?us-ascii?Q?SkLLsHT8YPtq4DPb7ZBRPosjeiVB78iG/NibvzA7OCTEmwe+y1494a+HDl5W?=
+ =?us-ascii?Q?fe2iyHJcB4TSAzmWJheXhBuetP7dsAFRKC6KuGSoqaR9GSU4xypFHjTcki0v?=
+ =?us-ascii?Q?rqFo9RCAw1SrxiuqGt+n77B+OsodKKWFSbvLqo1oZVQZpNq0DPoYbJMYg15K?=
+ =?us-ascii?Q?q82ZmKx5YKvEeNOLc19prjW5QZ9aqyXrdtIWJhGKrnKrIDwxPVDieikCxRJk?=
+ =?us-ascii?Q?cRnRDyLGiwhbzGsT9yyqpVHU8y4IktxWHakXDtFD1RRaYPy4hR1v9dWFy1wZ?=
+ =?us-ascii?Q?NERkApQv+DmmaAmzpCkqw73E91Myav12bx0sv4aJP7gztYxzG5gar5rqI5zn?=
+ =?us-ascii?Q?qvgopkl8gq1+ZPsz0KVzkSYOFNDdPsozsKiKYpJtwsKMpi6ax/6eV81DwXPY?=
+ =?us-ascii?Q?/VVIaRNQT5HkVdcTlBo8zdTFqa4teZC31Yc5g3pvMBhN/u53CI1BBeOrk66a?=
+ =?us-ascii?Q?KLcBle/onfX83mYD4zYf+jxbuA92jM3rTs28R3W+tP4niL9F2s9V+rLmRm18?=
+ =?us-ascii?Q?PQLXm/mEba/udbwQoJT6E7g2YPAxucs+NtVD4vLoMyMunTQfXG5/gYHKLKeb?=
+ =?us-ascii?Q?CpM944OcE5XMC49dQL60YVdrXlX26DMasgIZ402lbLmD0EbWGhnMOIVuP1xw?=
+ =?us-ascii?Q?+jdgLI51lO89VNiByimhynULljSWqVOyoPOWiCBsxIgDZ7gBDE3ANAJXCLDc?=
+ =?us-ascii?Q?L9cVfn8Ka5plQCKnkQSd84QqZhvH/SxV9K5Ks3tMTGxwtdsClXF3+FW/jwm0?=
+ =?us-ascii?Q?yZjh6c3jGKpHyOEbP8qLIFfY/NzvwtjVmt8Bkyu4QZZK7Djcsup0SzokAE5k?=
+ =?us-ascii?Q?HdSpxciAUqy/XksQM0MrsIyx7WweKBA/EP5c7XFZyD7IJSIg?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,167 +156,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:00:37.6907
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 2moEZIiwnDd+8SGZVGgP01hbcufcW5LmqjfJjIZdu4fhRWfg810F5ETU7k5hWwmUwt+b94gn8mfTDnrm/zD9zw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7220
 
-This patch adds arm64 support for the VMware balloon driver. On
-arm64 the hypervisor handles the balloon's x86 I/O port protocol
-through HVC #0x86, which the driver issues with vmware_x86_inl().
+> +static int imx952_netcmix_init(struct platform_device *pdev)
+> +{
+> +	struct netc_blk_ctrl *priv =3D platform_get_drvdata(pdev);
+> +	u32 val;
+> +	int err;
+> +
+> +	/* Default setting of MII protocol */
+> +	val =3D MII_PROT(0, MII_PROT_RGMII) | MII_PROT(1,
+> MII_PROT_RGMII);
+> +
+> +	err =3D imx95_netcmix_get_mii_prot(priv, &val, 0);
 
-The balloon protocol works in 4 KiB pages: each batch entry is a
-4 KiB-aligned address with status in the low 12 bits, and a batch
-holds one 4 KiB page of entries. Depend on ARM64_4K_PAGES and say so
-in the help text.
+I see imx95_netcmix_get_mii_prot() is also used for i.MX952. Now
+fixed_links_mask makes sense. But after further reflection, I think
+checking fixed_links_mask in imx95_netcmix_get_mii_prot() is
+unnecessary. Because the mii_proto can be parsed by
+netc_of_get_link_mii_protocol().
 
-Return -ENODEV unless vmware_hypervisor_detected() reports a VMware
-guest.
-
-Based on the VMware Photon OS patches by Cyprien Laplace and
-Keerthana K.
-
-Link: https://github.com/vmware/photon/blob/5.0/SPECS/92/linux/aarch64/0005-vmw_balloon-add-arm64-support.patch
-Link: https://github.com/vmware/photon/blob/5.0/SPECS/92/linux/aarch64/0003-arm64-VMware-hypervisor-detection.patch
-Co-developed-by: Keerthana K <keerthana.kalyanasundaram@broadcom.com>
-Signed-off-by: Keerthana K <keerthana.kalyanasundaram@broadcom.com>
-Signed-off-by: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
----
- drivers/misc/Kconfig       |  6 +++-
- drivers/misc/vmw_balloon.c | 69 ++++++++++++++++++++++++++++++--------
- 2 files changed, 60 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
-index c40e89cc5724..5920a581fdbf 100644
---- a/drivers/misc/Kconfig
-+++ b/drivers/misc/Kconfig
-@@ -346,7 +346,8 @@ config DS1682
- 
- config VMWARE_BALLOON
- 	tristate "VMware Balloon Driver"
--	depends on VMWARE_VMCI && X86 && HYPERVISOR_GUEST
-+	depends on VMWARE_VMCI
-+	depends on (X86 && HYPERVISOR_GUEST) || (ARM64 && ARM64_4K_PAGES)
- 	select BALLOON
- 	help
- 	  This is VMware physical memory management driver which acts
-@@ -356,6 +357,9 @@ config VMWARE_BALLOON
- 	  be allocated to other guests. The balloon can also be deflated
- 	  to allow the guest to use more physical memory.
- 
-+	  The balloon protocol works in 4 KiB pages, so on arm64 the
-+	  driver requires a 4 KiB kernel page size.
-+
- 	  If unsure, say N.
- 
- 	  To compile this driver as a module, choose M here: the
-diff --git a/drivers/misc/vmw_balloon.c b/drivers/misc/vmw_balloon.c
-index 3edb934dd7fd..2a2c1a94c35d 100644
---- a/drivers/misc/vmw_balloon.c
-+++ b/drivers/misc/vmw_balloon.c
-@@ -32,7 +32,12 @@
- #include <linux/balloon.h>
- #include <linux/vmw_vmci_defs.h>
- #include <linux/vmw_vmci_api.h>
-+
-+#ifdef CONFIG_X86
- #include <asm/hypervisor.h>
-+#elif defined(CONFIG_ARM64)
-+#include <asm/vmware.h>
-+#endif
- 
- MODULE_AUTHOR("VMware, Inc.");
- MODULE_DESCRIPTION("VMware Memory Control (Balloon) Driver");
-@@ -447,26 +452,53 @@ static inline void vmballoon_stats_page_add(struct vmballoon *b,
- 		atomic64_add(val, &b->stats->page_stat[stat][size]);
- }
- 
-+#ifdef CONFIG_X86
-+static inline unsigned long
-+__vmballoon_call(unsigned long cmd, unsigned long arg1, unsigned long arg2,
-+		 unsigned long *caps, unsigned long *result)
-+{
-+	unsigned long status, dummy2, dummy3;
-+
-+	asm volatile ("inl %%dx"
-+		: "=a" (status), "=c" (*caps), "=d" (dummy2),
-+		  "=b" (*result), "=S" (dummy3)
-+		: "0" (VMW_BALLOON_HV_MAGIC), "1" (cmd),
-+		  "2" (VMW_BALLOON_HV_PORT), "3" (arg1), "4" (arg2)
-+		: "memory");
-+
-+	return status;
-+}
-+#elif defined(CONFIG_ARM64)
-+static inline unsigned long
-+__vmballoon_call(unsigned long cmd, unsigned long arg1, unsigned long arg2,
-+		 unsigned long *caps, unsigned long *result)
-+{
-+	struct vmware_x86_regs regs = {
-+		.ax = VMW_BALLOON_HV_MAGIC,
-+		.bx = arg1,
-+		.cx = (u32)cmd,
-+		.dx = VMW_BALLOON_HV_PORT,
-+		.si = arg2,
-+	};
-+
-+	vmware_x86_inl(&regs);
-+
-+	*caps = (u32)regs.cx;
-+	/* bx carries the full target when 64-bit targets are negotiated. */
-+	*result = regs.bx;
-+	return regs.ax;
-+}
-+#endif
-+
- static inline unsigned long
- __vmballoon_cmd(struct vmballoon *b, unsigned long cmd, unsigned long arg1,
- 		unsigned long arg2, unsigned long *result)
- {
--	unsigned long status, dummy1, dummy2, dummy3, local_result;
-+	unsigned long status, dummy1, local_result;
- 
- 	vmballoon_stats_op_inc(b, cmd, VMW_BALLOON_OP_STAT);
- 
--	asm volatile ("inl %%dx" :
--		"=a"(status),
--		"=c"(dummy1),
--		"=d"(dummy2),
--		"=b"(local_result),
--		"=S"(dummy3) :
--		"0"(VMW_BALLOON_HV_MAGIC),
--		"1"(cmd),
--		"2"(VMW_BALLOON_HV_PORT),
--		"3"(arg1),
--		"4"(arg2) :
--		"memory");
-+	status = __vmballoon_call(cmd, arg1, arg2, &dummy1, &local_result);
- 
- 	/* update the result if needed */
- 	if (result)
-@@ -1809,6 +1841,15 @@ int vmballoon_migratepage(struct balloon_dev_info *b_dev_info,
- 			  enum migrate_mode mode);
- #endif /* CONFIG_BALLOON_MIGRATION */
- 
-+static bool __init vmballoon_supported(void)
-+{
-+#ifdef CONFIG_X86
-+	return hypervisor_is_type(X86_HYPER_VMWARE);
-+#elif defined(CONFIG_ARM64)
-+	return vmware_hypervisor_detected();
-+#endif
-+}
-+
- static int __init vmballoon_init(void)
- {
- 	int error;
-@@ -1817,7 +1858,7 @@ static int __init vmballoon_init(void)
- 	 * Check if we are running on VMware's hypervisor and bail out
- 	 * if we are not.
- 	 */
--	if (x86_hyper_type != X86_HYPER_VMWARE)
-+	if (!vmballoon_supported())
- 		return -ENODEV;
- 
- 	INIT_DELAYED_WORK(&balloon.dwork, vmballoon_work);
--- 
-2.52.0
+> +	if (err)
+> +		return err;
+> +
+> +	netc_reg_write(priv->netcmix, IMX95_CFG_LINK_MII_PROT, val);
+> +
+> +	return 0;
+> +}
 
