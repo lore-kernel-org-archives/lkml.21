@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756320;
-	b=wKtoIhg9sxRwkV24DxPQZ1Tvc2xPrE0NwLKxg9/OYfrmVEu1LpbfqMPopbZNi5nHfFM+
-	 Obb0Su4cnw464QKHQNudE0JpTQfjPZDd6GeZ7mcliGt/rX1LMEmQ4Bsp6Qk6oA3qv6SRO
-	 u9qM/GaP7R8Non2M/tNfnRJrVXv/t1+WaC377ltB2a1oTlLJSXTRElBDQtd7mJTIr5iJ6
-	 XSMqpD7H44YjTOHZqyRsdQCCtgRmynQ4s2S1Ml6kweO5wiKsArsMuDlsnBYKOktylAR3g
-	 VOFpJ/HJA9KKno3QKfj9ZRRDSs1GxvhypyO9UUUh2KtjF9ffRevFmbdktS7nzkcKh1A==
+	t=1796756356;
+	b=pVS2XqdVQaz4lnQg60ZviYNdNcSP2jnDdpLZQ0iTMB0pz10IZrx++8y/n0cEngCPXXsP
+	 mpYWdo9HmUOM8qkMpvk0XO1sRKYD+FyIFin5HrA+RQA8B51miu78UNoK+uk4QHyYTMcYU
+	 4jNF1r3wvFKE/lsi3k4upjnhwCprO/imNHAmUkK2Ere5TKXFslERfpbjuC4P7+DtsI2py
+	 tS6sJJV5gGhdyVZoPQrkFa9AZKIU/MF8dcij5knLKuU8tVkA5Tdamw6l+aqNBtv7IBAc6
+	 9Mcg0TSPr4cVU/vtiaaUGq/WC0vssIdxVLGg3bhoQBpUw7vYTGgEZiEHxRNTRzC22LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756356;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jAz9JbqkW4siQqONztIDqnFYIrXHVTWUWr7lWevplcE=;
-	b=SMjl7M9GG1WnZp1bSFrjIKojgQiuVd9H9LNBsriSBwBFvSomKfLeByDJDM93tpSiDOPU
-	 By4v/Mrx+6ivlngwmFf9fGrHmnpgbB+hdCYsTsj7QeJKzkxBGuCMfwHGf8sTp2qBS5OxZ
-	 Tv/DJ5an48OKSCHX/SVAen+Mq1s3xk5JHhQIm3mZfmH8Nd1yxQOuEih4RLQHGH9ao5YaI
-	 8h31gidOSQNqoMbCMqqvSyKgIiZmkdxwUQPJ1OSoZ2RNeEaZIY32NoIkHMfeeshefJ8mC
-	 G/sIs6E8b9C7IzKDenvLSmxM7dH/hnUNJUdTr9iaqUw7QHqcNCzUBGmuHsI/ASKJsIQ==
+	bh=hXpBG9oq3Uax/Pv8uC40OsiV0RrPD8PRMweppmJCFew=;
+	b=ea2qTlj0ZSqujjmYs5c0CJqf8vI8u/HQqzVPqLRkFoVdjF0CIdrlB8jrUvKn8NMz4CKy
+	 OSekHdU0T76cGYDw86WYClDaYrO0cnI/s3sPoVvo2IPL/47x06wH+VzRK6jmRlUU7wutY
+	 gXxv0RQm0Er1MvedroUxXODCHa8OmbNpdoA5kKwDDw1zL3YpgncZ4bdb4jeKet76M5KDT
+	 Bz+8y90m8XOcf7EPSVk2cG8AGITNhi2DpDhg8FIv/gCKBchfzjFzcKXWxa3AgYbecx972
+	 IP5cOGO9xNYkP2QijB4bjKVMdVQZHjOKOMjilPryO1UseCk5icV1zgewlrZa+jspK7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNG0sMJh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As2gDyLr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01F0606A31D;
-	Tue,  8 Dec 2026 18:58:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CB8606A686;
+	Tue,  8 Dec 2026 18:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNG0sMJh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC031F0092B;
-	Tue,  8 Dec 2026 18:58:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As2gDyLr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6751F0092B;
+	Tue,  8 Dec 2026 18:59:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756319;
-	bh=jAz9JbqkW4siQqONztIDqnFYIrXHVTWUWr7lWevplcE=;
+	s=k20260515; t=1796756356;
+	bh=hXpBG9oq3Uax/Pv8uC40OsiV0RrPD8PRMweppmJCFew=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nNG0sMJhNc9Y8pRBPWf/QRFeC093dUYaxImKPr0/rRcUaUZKAGn84iqCC2GE9/N2F
-	 MswcEUgcakj7u0+U/gudvNT56/1z7lJClTN/h4EFzPdD8h7BCaelmszNlRqWtXXDaV
-	 F0uEp9F1DbMxU76ocWx2zUhNc//GN3NEz3Y3oeYn4xSLsbGUVftmzbYEBJP+V8rqJy
-	 ikmNwei46xKKL9PuSLpYSLUgikumy/xgdENnMtRLc2mUv1uvssHruYH1TrISjs8MJB
-	 pK2DAEk3Mf0VQsVWV8zmnRK/py2qW/EszIpCoAO2ztrXuMWrtAyrpFByOE8NahrMfg
-	 vHQscRynsn6wg==
-Date: Tue, 8 Dec 2026 18:58:34 +0000
-From: Lee Jones <lee@kernel.org>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	b=As2gDyLrYgL03VF9nJLEgHnE9u+1a+GdQnhMlnzujYKJRTK8NxiWyrCtL9V959fQg
+	 h4Sph7h8+Ym8IaF+u2/tlNJXroM7ezWi7dx7e6mOcvZdZNxzbUil1z/crsNcc6ynIx
+	 5COSCjrcMGZ4DQw4/dqDsT+TO2Np+6ODcd3/q00nYAoaHTFeR76+0sv9sBAqNStmvF
+	 QkTN/Y1L+XFlaA4Trd04Z9vsu7EZeNOP/Y9bvnJFpSyjkjPt+dTMZujgz+tw/a6vPi
+	 bAJbMgWi/S+C1BK32q+l/aPYgUeM69uBIa/GSJLeDvUVlLuTlncgOzvGaItStTg0oI
+	 N9PshylKtLBAQ==
+Date: Tue, 8 Dec 2026 12:59:14 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Michiel van Beers <michielvanbeers@gmail.com>
+Cc: Andreas Kemnade <andreas@kemnade.info>,
 	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, Hans de Goede <hansg@kernel.org>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
-Message-ID: <20261208185834.GZ12361@kernel.org>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Pablo Mazzini <pmazzini@gmail.com>, Mark Brown <broonie@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>, devicetree@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Guenter Roeck <linux@roeck-us.net>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-hwmon@vger.kernel.org
+Subject: Re: [PATCH 1/3] regulator: dt-bindings: Add Maxim MAX17135
+Message-ID: <179675635399.1881602.15550756741801568310.robh@kernel.org>
+References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
+ <20261202-max17135-v1-1-beae6b70d575@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,37 +68,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+In-Reply-To: <20261202-max17135-v1-1-beae6b70d575@gmail.com>
 
-> Andre Przywara (3):
->       dt-bindings: mfd: x-powers,axp152: Document AXP318W
->       mfd: axp20x: Add support for AXP318W PMIC
->       regulator: axp20x: add support for the AXP318W
+
+On Wed, 02 Dec 2026 17:43:38 +0100, Michiel van Beers wrote:
+> The MAX17135 is a power management IC for E-paper displays. It provides
+> the source and gate driver rails, a VCOM amplifier with a non-volatile
+> preset and a temperature sensor.
 > 
-> Jerome Brunet (2):
->       mfd: axp20x: Constify axp313 and axp717 cells
->       mfd: axp20x-i2c: Fix i2c instantiation
+> Describe the whole chip, including the pins and settings that a first
+> driver does not use yet.
 > 
->  .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +-
->  drivers/mfd/axp20x-i2c.c                           |  26 +-
->  drivers/mfd/axp20x-rsb.c                           |   1 +
->  drivers/mfd/axp20x.c                               |  93 +++++-
->  drivers/regulator/axp20x-regulator.c               | 319 ++++++++++++++++++++-
->  include/linux/mfd/axp20x.h                         | 148 +++++++++-
->  6 files changed, 590 insertions(+), 26 deletions(-)
+> Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
 > ---
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+>  .../bindings/regulator/maxim,max17135.yaml         | 155 +++++++++++++++++++++
+>  1 file changed, 155 insertions(+)
+> 
 
-That is an odd choice
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-> change-id: 20260710-axp318-regulator-43545ce3261f
-
-The Regulator patch didn't apply, so I created an IB with the others.
-
-PR to follow,
-
-Note to self: ib-mfd-regulator-7.5
-
--- 
-Lee Jones
