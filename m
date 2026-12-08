@@ -1,51 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693855;
-	b=j7zKNj59j0wQJ8HTld6l68sXJkZzMVyv3lkhADSJw4eMYAFvbftjHcR1lRC+iwre6z06
-	 Eh8uzTSTsAtRUriEuRt/Le5trMLEJQPFZkbcgeSjUWyesLu1k6HWl8q0TMAfgOg8sMb+o
-	 v7j/x+Z915/OpPf3FJOK9ACZj0V276brQLgG2jCWrCKCEwKm5Ck2I4vAa6MXRSM6KTgSL
-	 +FGbD3bmUmhsUUCuJAnDJhOGhXvwIv3T48AXhbHAm4tGTnjc1LDI21XfZkba8nif3iNT5
-	 hgB+qV+4aGmZDz8jUv8hLdK2ZNXKrJnsgsW3TwomDc3de4xOAbtrDGLUCkiyIlGvSSA==
+	t=1796693851;
+	b=Iq220rBu0dwq+LthR2t1SNIIFrFYrlB/wj67bmcPbtkMiON8dnfTmEAxge4efhzs7aVr
+	 Gy9+/XOEkn2uoktSFW0oBLnmSxxZikQLv0MkBKlQgkLaVaCwLFPoHNmNl39U/40J5hndQ
+	 eLKPYIaUDGtCB9GzSqvmeIs+Q26VhIWGudQJitBGFee3lk+erAUHGDVglfV6xLi7b1Gow
+	 tE/mSn3Au6oK6Ml9wefkyuxDE/lvmPcQLPgu6RYSxAX+R3MimEY0apPag6VRocs4fYCJe
+	 uWSngUC7KHcAXmND6s1mVw2XuthUTkLRdWR5HCuQj9IdHGxMR46JoX4N/+uT+L94tOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693855;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QQSODOegDMsvY9b830A1pABl/kR9iwZ4aYeHUeG/Ouw=;
-	b=fgcCvWHWCv0fUsdariP5lnSHpwC2IT8OhUX8hmRiCbkKaT5MBB6X2+Ihcs6gvBedydBo
-	 Nrav+aOwKtDFBUSmlYaNXS+Y27PZV/xZNrXVKOOv+jKiVf8vLYF/zDqtDeowIou8VQ4om
-	 C08I8VvLBDH4F2Be8Arh7HTq58D52K1a0XiskJTuFItvkxmcxEwmnau1pSiAUT/Rx0Qay
-	 hWs2BgULJbs5yhWxIS1en4fkD5URepk9e/pZz+Y54074FLP81z3likp9V8PaooBW8Cp5f
-	 CpjkA35FF8ad1IGjd7vVhLqZMFmiMJvV9ZPpl5/RLbJlbb5ioi9DljN07nKc4wnZkEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693851;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=q0lyNSBZRc3UXkPyBSPnGBk1v6vPuM5DvCthac8O+vo=;
+	b=pcjoe5E+82U85HilrX+ux8MDGcclI+c2xteV7oTXOkIdRDadVwJ2TngI9e9MK14bS4U7
+	 gtaSlg05JjbyjE6AWIACGs/qaoJFYgY+QS+4Gw9AK03RluAN7EXmnRBu/LUtx0BgYrR93
+	 84J9RjMCY2+FE02RBM287BVd6uMBIHCOHLV2loRnKqgD8jZKtIv2AToNU9hHzT1oWHwHj
+	 NptXIKcKnHXxrma1V7Au3wlxaQIGYPQj5aVeGR1g3RkV7yeZg/hzqS6NM62PxYiejx7dU
+	 xKFWNk1AyQWZ3EpmQ91lyt3DKbxoNIJX5Wzf2g3tWspJN/ZhHUPX/eZFlTElTzSVoqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEt7ycYW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TglyTvft;
+	arc=none smtp.remote-ip=91.218.175.139
+Received: from mta0.migadu.com (out-139.mta0.migadu.com [91.218.175.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B76606A338
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:37:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D37606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:37:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8D37606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEt7ycYW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2EB11F00A12;
-	Tue,  8 Dec 2026 01:37:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693854;
-	bh=QQSODOegDMsvY9b830A1pABl/kR9iwZ4aYeHUeG/Ouw=;
-	h=From:To:Cc:Subject:Date;
-	b=nEt7ycYWrSsLMbXYtgsT6lr2590WgYAJeHKRYyUuUb9N0kjdKffa7/ObKpJR3iOqb
-	 pks+ZTyLKopP9uTdqg8YnCOi9EmJPhvCjtSh2RGK+l/QmF/vI4bgT649zSm8BQyu1K
-	 pDKh3+osoGBj57HGU/jQI/lz0FQL/jZ70vKrtQ7mFscIptACQD2BB5oRnwJG9TN7eP
-	 Rd6xPyewZkN25jlXOVuD0CExHEFI25uGolGlTfrdxRgMWLqXW1kI/0OWM4gxz2VZEn
-	 OM5YJFxApodtSbBxl/HIDA9fScsXmEdjwcMOH4D72Nug4fV6+Mom5v1n1g0tooLZUn
-	 Ffklpgs9HMA7A==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Avi Weiss <thnkslprpt@gmail.com>, Jinke Han <jinkehan@didiglobal.com>, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] probes: Fixes for v7.4-rc6
-Date: Tue, 08 Dec 2026 10:37:31 +0900
-Message-ID: <undine-1796693851918790783-7de6d6d7053f5435@undined.local>
-X-Mailer: UndineD 0.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TglyTvft
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=x/0XueIbo7YLIWqLz2mgB4dMHgY17VdTT5Oi9yuM/WE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796693848; v=1; x=1797298648;
+ b=TglyTvftvdhwBClYry12PturgO9TIEbd5qij1qufcl4sjqNn9ADSsIayaxEQAAIgPw5VyMK/
+ yvykDI3RugRvgoGrkuCWuwoEKqU5FCLSJNeDPsCKgjZ7+3GVtlq0fiHNhUQtGQAI7L6Cvas9UZS
+ dKvdrE/inHojdKS0vxrFMH+E=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 9412b28a1208dbab;
+	Tue, 08 Dec 2026 01:37:28 +0000
+X-Mizu-Trace-ID: 9412b28a1208dbab
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 09:37:17 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, jv@jvosburgh.net, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, tonghao@bamaicloud.com, razor@blackwall.org,
+	shuah@kernel.org, jiangjiehua1@huawei.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v2 2/3] bonding: update slave array on link change
+ for broadcast mode
+Message-ID: <axdfTcwMVkUB6kMz@fedora>
+References: <20261201-bond_broadcast_updelay-v2-2-969e1844f2c4@kylinos.cn>
+ <179627939278.3146.9699110701797983880@kernel.org>
+ <axEqwoKBn16RFXBz@fedora>
+ <willemb.39b81eba20335@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,96 +71,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <willemb.39b81eba20335@google.com>
 
-Hi Linus,
+On Mon, Dec 07, 2026 at 08:00:41PM -0500, Willem de Bruijn wrote:
+> Hangbin Liu wrote:
+> > On Thu, Dec 03, 2026 at 06:29:52AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issue(s) to consider.
+> > > 
+> > > Critical: 0 · High: 0 · Medium: 2 (2) · Low: 0 (2)
+> > > 
+> > > If you believe none of the issues are legitimate, please reply to each
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let patchwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your reply
+> > > (one such reply per series is enough).
+> > > 
+> > > - [Medium] In balance-rr, updelay is ignored for good after the bond has
+> > >   been switched from broadcast mode.
+> > 
+> > This issue has been noted in the commit description.
+> > 
+> > > - [Medium] bonding: stale usable_slaves in bond_change_active_slave() on
+> > >   LINK_BACK promotion
+> > 
+> > This is a valid concern. I'm think maybe we should remove usable arrays
+> > for broadcast other than all these followup patches.
+> 
+> Is that sufficient. Notably, no need for the contentious revert patch 1?
+> 
+> Just keeping usable_slaves unused for broadcast and checking
+> curr_active_slave in bond_miimon_inspect()
 
+Yes, the new version I plan to post is drop the revert and just checking
+curr_active_slave for broadcast and balance-rr in bond_miimon_inspect().
+I'm working to update the selftest at present.
 
-Probes fixes for v7.4-rc6:
+For broadcast mode, I'm also thinking remove the all_slaves for broadcast
+mode, as the all_slaves is actually used by 802.3ad mode in ce7a381697cb
+("net: bonding: add broadcast_neighbor option for 802.3ad"). This update
+could be done later.
 
-- x86/kprobes: Fix boundary check in insn_jump_into_range()
-  Treat the overwritten region [start, start + len) as a half-open range
-  instead of inclusive at the upper bound, so a jump targeting the next
-  instruction boundary at probe + JMP32_INSN_SIZE does not unnecessarily
-  prevent kprobe jump optimization.
-
-- uprobes: Avoid postponing return-probe SRCU lease expiration
-  Arm the per-task return-instance timer in prepare_uretprobe() only when
-  it is not already pending, with full memory barriers between instance
-  publication and timer detachment. This prevents frequent nested return
-  probes from indefinitely delaying SRCU grace periods on unregister.
-
-Please pull the latest probes-fixes-v7.4-rc6 tree, which can be found at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git
-probes-fixes-v7.4-rc6
-
-Tag SHA1: f6cf505e2c2fa6fb442114c44941bda2223cd614
-Head SHA1: be4c8222d931dc63b69d242b843b44b46fa0b193
-
-
-Avi Weiss (1):
-      uprobes: avoid postponing return-probe SRCU lease expiration
-
-Jinke Han (1):
-      x86/kprobes: Fix boundary check in insn_jump_into_range()
-
-----
- arch/x86/kernel/kprobes/opt.c |  2 +-
- kernel/events/uprobes.c       | 18 +++++++++++++++++-
- 2 files changed, 18 insertions(+), 2 deletions(-)
----------------------------
-diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
-index 3f8fea52619f..a920ecb99381 100644
---- a/arch/x86/kernel/kprobes/opt.c
-+++ b/arch/x86/kernel/kprobes/opt.c
-@@ -252,7 +252,7 @@ static int insn_jump_into_range(struct insn *insn, unsigned long start, int len)
- 	}
- 	target = (unsigned long)insn->next_byte + insn->immediate.value;
- 
--	return (start <= target && target <= start + len);
-+	return (start <= target && target < start + len);
- }
- 
- /* Decode whole function to ensure any instructions don't jump into target */
-diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index c47b1ee266d5..67487be8c26d 100644
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -2052,6 +2052,13 @@ static void ri_timer(struct timer_list *timer)
- 	 */
- 	raw_write_seqcount_begin(&utask->ri_seqcount);
- 
-+	/*
-+	 * expire_timers() calls detach_timer() before invoking us.
-+	 * Order its pending-state store before loading return_instances.
-+	 * A publisher that saw the timer pending must be visible here.
-+	 */
-+	smp_mb();
-+
- 	for_each_ret_instance_rcu(ri, utask->return_instances)
- 		hprobe_expire(&ri->hprobe, false);
- 
-@@ -2304,7 +2311,16 @@ static void prepare_uretprobe(struct uprobe *uprobe, struct pt_regs *regs,
- 	ri->next = utask->return_instances;
- 	rcu_assign_pointer(utask->return_instances, ri);
- 
--	mod_timer(&utask->ri_timer, jiffies + RI_TIMER_PERIOD);
-+	/*
-+	 * Order the return-instance store before timer_pending() loads
-+	 * the pending state. Either the callback sees this instance or
-+	 * we rearm the timer.
-+	 */
-+	smp_mb();
-+	if (!timer_pending(&utask->ri_timer)) {
-+		utask->ri_timer.expires = jiffies + RI_TIMER_PERIOD;
-+		add_timer(&utask->ri_timer);
-+	}
- 
- 	return;
- free:
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
+Thanks
+Hangbin
+---
+pw-bot: cr
