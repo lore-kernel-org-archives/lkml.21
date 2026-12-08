@@ -1,78 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.22
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796696379;
-	b=QfRWV8wnsT6+ZswcX76fcYS1E54d2hKSfwwTz0iE2qwFh0X02aGOThqkvlfB2x2pOeeK
-	 Shr0qLx2d8stJc5NbI1gwKYDcflgQWPslnw3RYg/jCfSszDiptuLLRQ/ITbU5kwzP+kue
-	 1gkZSeeLFzGqVyoqJMLx4+HWapeUEyuXVI4q+NeuDTCY86ogCiYssVQgl5cG7Bj1VYsYK
-	 mC63U+3KeTrWZa3cy29dURxk4kTEjnaLYUD2fdk1ng6/ezEHFL/6meltxAsv0/LPrhs5A
-	 z326Xp04c8xw7RZ5XNdjgkY7sXl/0F2b+NbwktjokVe5gB+pz4sanUqXCvHEWbthSvw==
+	t=1796696644;
+	b=l9F6QfHTIavyUcRXh+Cbt0sq9YoaB59Abd8Y/RhVT5xl2sLNdi4vE6gNhB/4LxeAq9XW
+	 0Bl3E8/wEE2zDL3mcT51eHvtOGDrWbufpX1qa7vG+NKk07rR7ACGRmcyWj8R8DPGxzR85
+	 C5Erv4uU1G+MUA0G0horvCQZ2t1wCjzb+QCBRmdSLpXw+leca3qYpllnz4pq5Dmikyxbg
+	 aeiwsvoopEJtBXFYv5KXo+ws3TmoLtN2WvcnruDEpzJQJzC7aHtE9+t7U072RuSQOVHyS
+	 0YhN+e9r71sGwtrFh3IFbzD5aMmYHpvp1Dfb4cV/j1b75CJEQn0UdhD4hQRo2lgshbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696379;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M8Ko/GtS79bPPVDPKbTmomspTIPm2U7EuX0Zv3+XDPc=;
-	b=t/67CWZgQFsOSAiNbhIjEq+7XihnaA4yh3B8Zmtc7MfSQ6AZ3162Ch4O2NR2s7kK+ZLc
-	 H+lJTySOghCRvTwQCLeKThQnZC8nPe/PdoRa7KUL+mLh20XmwrgCwYDGFkMcAYa9mYLmW
-	 wTb8Yd0zcn+VUbsA2/anI/+NQWTatxs23CuQdOPEcvdNsgOwqSq0IN0GLvLAtrWkafo94
-	 Ii9AJ2CjsZXHnF3AnBrtVFkP/WYoniz5Nc7m8a9XDGVDsNWdUPylcWpqncciAAJFxh+I1
-	 u4sGTepJHC9ZKGrDU0WtNxmnWb1zfjkjljf+B4U/DQ6gvFjGST5/O0SuO8dakcHh3Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696644;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
+	b=j95tleFXInjL8/jPoisCMJ3WNoJT0eE8V45FXfdDXPgXDY9ulzqc2QfA7lwkHZKZOohV
+	 /Ii7OnXidkpb+ZpMvVaUEzqzO5ZSAuP0tOyJSjmVbrGx3LMWoi2givB5Qh77lUIHtk42+
+	 khwWSS+lNEO9Tr/+jj25E0d9lzW3wYfA8RdXPh9QZEyFqb9THWISD2Rk62NvoUD4Av17E
+	 MRyFmPXMn0bRw/8ubyFJnhF7ysCUqUTQ5AX6PU238faLplbiyp7Ca5F3wBoaEswtu+EeF
+	 aZnNhucKJoBPUccb4ijNP+Xle/sPpeFQrzUMit/iJqkUdC8+RN9hiUZ+D/6XQlmEmMA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Fq7cha;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TotXnjJX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.22
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011022.outbound.protection.outlook.com [52.101.57.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1FF606A688;
-	Tue,  8 Dec 2026 02:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD053606A32F;
+	Tue,  8 Dec 2026 02:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD053606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Fq7cha
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796696379;
-	b=VKc7NFtzx3LoFiRdiewi3gnj1BYuboQOaK91bk0A9SS+S4w3CdhgtFnP1P/OWKwaLkhY
-	 ochAccGWe165RBLAzi3HkC61DPZoXsIUs2Iv9wx5fyb76cVGmVmKuKO0MI/0oBulrAI4L
-	 +qZ9noh3+08cfB3wCfHtE4C73zeeEMgUKka4AFYZqsXccXLDOt68j3bTl7MFWy5VzFybm
-	 8/it8P9wFYygeAxJ+pZYmcSLfrYA1LVNwDkK8yL6nisRYr+m9cWcjaPUexr4VPWGyIHst
-	 2+FnmNT/cKFEx6b3LyeZ3Iwam/ygI0M5kq9BELaMuYBvDFAfiYKn3OiGLEiiury6QWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796696379;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M8Ko/GtS79bPPVDPKbTmomspTIPm2U7EuX0Zv3+XDPc=;
-	b=E8GoKwTJgZ5J3WjU7pPAJkyJ14B/56Z1cK+U8KBV7M6bN6btS6cF61q5I3PIDtr0Lhmd
-	 NsYY/ZbqZu+mFhCUXvmVzZXrV53ugXvv2iuFrAGEX0+EL6xwgnEbPuseiWFO5EFp/5ac+
-	 FeRi9dov3h9OsROycff6MXVpDNT2j/uZnnGiKjArCTIRmCKsGyaEuqkdNP06DsGE2cfEL
-	 ZXr/fW72PEd0Ovel2Ozuludh5Z1bbv8b/oLUQzadzvHnFa8Tmy2RTiBUB9saJQHNqThBO
-	 aejEBbpaWx52SBDwvDqlNKOIf+0dPNaGKIExmTIB/3hatIaEfF6MlmyJUX7uFi+bi8w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B6C71F00A11;
-	Tue,  8 Dec 2026 02:19:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696379;
-	bh=M8Ko/GtS79bPPVDPKbTmomspTIPm2U7EuX0Zv3+XDPc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E5Fq7chamOTkNpS4jaY8RFB6lvW8Mls8XCGMCN9n+YT0ScyLxXxJOKqEFFGv6jlgy
-	 jRPIkff/q+THHcXCw+efDjohfDMdm9Dd+Yi/uMeustyMZ94mWpBzzetATFayqbr0VY
-	 4TS7hyoTgeruFGIokJEcCldRuHEqTpObhVV33u4btycU6EHrmoqRtUQdwhKYRwvGmG
-	 rO7dfNsf8rVhF2jG6DE6OY5E8pYLlRhwvgAZVTFbA0DRaiEZacBgJz9ZJupwWOY9hu
-	 uGWYD5nHQscaPaSEjECRYNRdXEkVFcz/yAv9f9MJa/JZBGYqHygmCX88nKvVceCdQl
-	 h6Bj1cXENqSNg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A7FA7510C3;
-	Tue,  8 Dec 2026 02:19:37 +0000 (UTC)
-From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 20:19:39 -0600
-Subject: [PATCH v3 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TotXnjJX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ydfIzkd6td2+pFbo1qFeALIbN22bn3TipP+Lh3JOE3aHAh57D59SN3cFCGGdn/DE83xcu0T0W7GcFyupozPylUF5uXcaZXa3FtUJV94UOvGHyb8wxbleB1El7IWB7CIAkLMqNtOSWsuJbHWHl4GyTzbhVjjIEjgk6RdVStPaWHYMY9yhNXSLgf1ltoXwVfwC8kpk4BN9STj+rKH744azfmqzYDLOeHL+L4jpv1IhFfIPy+dsph/jtIvxVAzx1zlie3WGQBTxww3t4JK5Jv/rhuRfq+iwlkSPNZy55tDRR/ACESsl/+m9TwOfikBeN3TNlTu5V8QouruSYVl3IshkGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
+ b=bSlJz3OsEBnl0tZHTYpHcM8ffLVy1Ank8wzIJu5+Ixnhug7LWXaDf4dl/8NKGC7cV2fxL1t7gHwZvOKBirDyqBOqKzjUIcHRDDJ5ntEKspJ3dbz0vw23LVbhPk9CEvR076tiVAnfFXk0m/YwhBcNRYggpKCOn7xCkjh1t/755ThyC6ZRJKpKPC8khDRSkhCi1zubGqTHWDEq515uIcfeJg6JBWZipsg4h8CT1ftzLvaT6hyM0taZB2Zd5tEwt6ANPss9+uDFPxnnORwNXswYFI9f5Y40SOvn4Y736fq/iqgXgCYBZ9tt9qLn4P5Xvq5m71NhboHW/+99ZV33ZRijaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
+ b=TotXnjJX6Qltjx9xMbQr8/Zq256xL6/Cqt4fI01/OlXZv1s83EyM4bzyOuKjGxfV/3GyQO1WIiKbhFG58LJI8syszG1NOfpzXnEZvNHYMW2vlUKVPbIQ4v2pSXOL1gSoUTD7uY7O8GZKYyJwSt8VQ5kdTb/fuhBonCyiFJacriarhBl4xf6qFjUo/E6tdmNYcZUzan7reQXmjoqWso/BxbxtZSNe5pG0sEdiym2HU4UViFB3bdbG6xQw0ltrZqovb9nh/9J+md3R/2DzZRbeM326q7+sxsbdLZUHg1izhwwt42rsFpdzIPBB5I2fa/yf4V2NcZJvpq4OjdrnVvHXTQ==
+Received: from CY8PR12MB7290.namprd12.prod.outlook.com (2603:10b6:930:55::13)
+ by LV8PR12MB9419.namprd12.prod.outlook.com (2603:10b6:408:206::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Tue, 8 Dec
+ 2026 02:23:59 +0000
+Received: from CY8PR12MB7290.namprd12.prod.outlook.com
+ ([fe80::a8ce:7b9b:3e72:d1cc]) by CY8PR12MB7290.namprd12.prod.outlook.com
+ ([fe80::a8ce:7b9b:3e72:d1cc%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 02:23:59 +0000
+From: "Qiuxu (Leo) Zhuo" <qzhuo@nvidia.com>
+To: Lee Jones <lee@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, Hanjun Guo <guohanjun@huawei.com>, Shuai Xue
+	<xueshuai@linux.alibaba.com>, Ying Huang <huang.ying.caritas@gmail.com>,
+	"linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
+	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+CC: "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
+ cper_dimm_err_location()
+Thread-Topic: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
+ cper_dimm_err_location()
+Thread-Index: AQHdhn/aXVC36wx9c0q7B9A+gi5Ur7dSaQqg
+Date: Tue, 8 Dec 2026 02:23:59 +0000
+Message-ID:
+ <CY8PR12MB7290B722FE0AB467F8F8B50BD1562@CY8PR12MB7290.namprd12.prod.outlook.com>
+References: <20261207191843.1919506-1-lee@kernel.org>
+ <20261207191843.1919506-2-lee@kernel.org>
+In-Reply-To: <20261207191843.1919506-2-lee@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CY8PR12MB7290:EE_|LV8PR12MB9419:EE_
+x-ms-office365-filtering-correlation-id: 9c7a2f37-9663-4c6d-98b0-08df54d2512e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|38070700021|18002099003|921020|22082099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261026140227099003|10067099003|261022105027099003|261009223027099003|11063799006|6133799003|4143699003;
+x-microsoft-antispam-message-info:
+ N4jzDxsMzV3yzrI4F+nQvaoAZLwxWAbTliggkN7FaplWtEA+D6fHs43+dCXoEKyz7f4Q7BHcEEjwsH5+yeiLE++MTnjUhHqqbQh5PKBJewCZUxMFPZcOV2I3Djxs71LXDH05EaMOKxQV8PKX6ifgxr9XILzQ8HNxb42d/8vsOVwAtvzeFJ9/pJ9A5KGchYlnvRdNu6unptvkHitq+9ZFTXnl7a+nm5+TGanYablUk9Z5nsz/zyUG9w+odU36TQ0+k5sTwlhkJ27VJdpzjlgoWN4JkoFbyu4X2mhM9NSLr/DR7gwQ6NoTf+VLKiKEa5B0p19xdGDg4vtrouhIUHxGTrHD01Jv58PiR1E+GZKKoGpBwXJI8DRKsV5ARv6Ho42s9A6teQ7iowY/qykCVrKRP+w/dMTCAO7N4VLfpXnea1onv1SpmO/k/+9cLCGk3znp5e9el6pS+w1+bxthGiZHeFoOqMgH0vT8H+b5Gn6zeMr9qYUJd0vG21TidJByN7Lg2jlcLQWthL5+RryPJoi0O6GHI7Sz896SoQJzXmmv8/4Cf6Id7xxnvvLSgg8QIRgSgEP103uIieClv1ZF0cUgF+Teg33lADrzAlJg+zP5SCTdnrxlSXu3N4xoP1KH0XCYhGp5s4fQnkHtsAnnowc+eljkJw+PINY4mfoMN+z04oJogoLEcckCnruUvDYCO4G90+A2r+imq1YVARPJnWM5bEXg4PFltF93Ifevhsc3CgCxli8NDijauUa3+gpxAylz
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR12MB7290.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(38070700021)(18002099003)(921020)(22082099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(10067099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?CPjdpNOTDfbaP3AqX3c1YPsNpqlaw35RTube3uwoTHp+rH8B5IJHjM1YiAUx?=
+ =?us-ascii?Q?/NdRgKbdD0Ep4ZLPPkFjT/xn0J4ywLV/Po4Mn5xa9HJRzKJik1cjmJX4Y91b?=
+ =?us-ascii?Q?d9CPaFIIMlHAydiRwoBEX+ZKJLhvt12wg8FZfsiL+FHavUA0kcDwcs1Xeuay?=
+ =?us-ascii?Q?C3WUf8cTitioSfHaqC5cEGrsGzrWUOhSJn7aTYjpcpD1pqx4eAwWW+dT9voT?=
+ =?us-ascii?Q?GIARb1/CzeMEXIw+rY2jRb9PK47ZX71AWrxxTvCrxBqy3ZjdIzhd6x/G46iW?=
+ =?us-ascii?Q?s6Z3jeMzgc2dxuidOQqt+dxIsSpYCtljb/CPhTLgCCJ+UzTPZB3ehOSMNrdl?=
+ =?us-ascii?Q?e2RefImJYsZ2cGIxAhLDjX7FSDp551WCkX+BOETIN2GjmxxlDzlntwIZyu4d?=
+ =?us-ascii?Q?ARe3lSayNjzHGp9Fx56O8Zg9kNnoCYWFlGlQBdfvWQNf+0bnDHAXz9bGYCCJ?=
+ =?us-ascii?Q?cIYOOtFpIK9XA+S7K8kWFQgUMmda1u83N5/+eC52jsgLmTOkHLnjLM6wTfVA?=
+ =?us-ascii?Q?2cqEUIn/kFPSeXX7mPJFqDs+FhWToA4v9Ohs+OXbKKcEv9Qrfwo+iUcyC8Jw?=
+ =?us-ascii?Q?jsB98KcSsrqVPlRxeXrZyI9QqqA8TjCnWnF1dXC5/LEB+KcCrDSrPYnTcG6v?=
+ =?us-ascii?Q?XfLTM9wMpYPenMnzcj3T+QWujZoWmmj7qhVFKzituLfI8AVQ2eyN6zVWl07Y?=
+ =?us-ascii?Q?Z4Sy1xOi/PJqGUFHYkde3rXNR4qqRGGch1Ec06tRfk6USFjNrVOh4ihDoggv?=
+ =?us-ascii?Q?BG2oLpd5xIXME0wwptggpdXywirvZR5g9EVJSnNyuzvnyjGc89yB3C+goiU8?=
+ =?us-ascii?Q?v2/wZsRUX8GunAlffsMkgFMUI9MO4P702TsZJz/Sb2fSBkgyZylLTuAcrxjO?=
+ =?us-ascii?Q?vJtIcRzHpRvaywUYkXKjD2InjGH5hzzSVLloK6BiV8G0XDaoBn8vTLkGoMi2?=
+ =?us-ascii?Q?2y7Roy2XA17ymJc/qr9tOqZvNY4b/17HDDkHluU4lFdWjliaNH+o9b1rCpNo?=
+ =?us-ascii?Q?WS60X/r7AyhWlFZYiCVgbZBUjhendZBt0Z+S2H6lTlG7plXV1DCJ+kQQqyAj?=
+ =?us-ascii?Q?FbrBel1PFd4+GW7qjuii4qbo/a75KElxcqAdKePaQYkG7fG68ZaL/hMqE4Dv?=
+ =?us-ascii?Q?e8zG3+Fu0ea/ehKSoqTq4wDJHSH/+PKtbJqzXwUUKut7eCEaId8hStN4Zo0u?=
+ =?us-ascii?Q?AWFL6Z3yXVnd1fi0New6XiiqVtyNMhoaN5VMihlfSkW0I/56INS5Fy4G33dd?=
+ =?us-ascii?Q?e4IMyawtUnMDRqC3KPKcGFTSAfri0N/NCDPdPCmW5jLDVfptFoCPG081YO6J?=
+ =?us-ascii?Q?ev190Q7/sMrJUbjyqlDlSJPild0dKeXyClhfIwBWRDzOivVkKEwrgrXlO0C9?=
+ =?us-ascii?Q?7HItRZ0hxqabad0bKyUATjsCA/1IjNXMgH5ZJ3qrNuf3LyeKFZP9y6cXRUXd?=
+ =?us-ascii?Q?lo0s+YXnaqA2hgPER14d+B9JEbdzsuzsNFlCq0W/ptMGFBGBpLfCFYTMu91S?=
+ =?us-ascii?Q?mOuNDXyi/7kkIZ9fGjGcBf+MzRqxTVUfIWyN5WxcO0HhMAPyxczqIkscGYTb?=
+ =?us-ascii?Q?Jkhrc/XTlHydZZLXatvtp7XpTa6Gt0I1jQJpSJUpvkY7tT2Kqy6pNEr6kvmC?=
+ =?us-ascii?Q?f63PW0I1X2G8gOQK4+pEMz5mTp0EDq6aMae+Ck+D0ViW0swydmaD8Ez/fe9n?=
+ =?us-ascii?Q?ewAH9mXQ/e/PGz1FpXSaNRQEcgT7LT6E3j80g+b0nG4VMDWw?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,346 +150,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-k5c-dt-v1-v3-4-e133fc771748@gmail.com>
-References: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
-In-Reply-To: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- Andre Przywara <andre.przywara@arm.com>, 
- Paul Kocialkowski <paulk@sys-base.io>, 
- Rajan Yadav <rajanyadav0307@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796696376; l=8327;
- i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=TlsKVRXiQXwHyuEHvHjEaZDCLpAoM3l/dbTarkbNJbM=;
- b=fcLAxgPpEjsjrh5rvRcAbIJgM5EcYNAztXspnbg25O36QhOnstr/eU/9/11LK0NKp5UtKIRAs
- GrHvLxPWeIfC8jTYXcJnXIRU4eeJ7ObUr8+QsBeaV6FWXfo/4kQ9iEd
-X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
- pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
-X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
- auth_id=1391
-X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Reply-To: rajanyadav0307@gmail.com
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7290.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9c7a2f37-9663-4c6d-98b0-08df54d2512e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 02:23:59.1154
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: nLlSYqNj3OjdNa0mH4Enw20GYpxnjb1YeWT5VUT87bSWosBALj6Vpv5l+bzc4/5pyHkt7BCYqgyZ8IRkLQwWQw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9419
 
-From: Rajan Yadav <rajanyadav0307@gmail.com>
+> From: Lee Jones <lee@kernel.org>
+> Sent: Tuesday, December 8, 2026 3:17 AM
+> To: lee@kernel.org; Mauro Carvalho Chehab <mchehab@kernel.org>; Borislav
+> Petkov <bp@alien8.de>; Tony Luck <tony.luck@intel.com>; Rafael J. Wysocki
+> <rafael@kernel.org>; Hanjun Guo <guohanjun@huawei.com>; Shuai Xue
+> <xueshuai@linux.alibaba.com>; Ying Huang <huang.ying.caritas@gmail.com>;
+> linux-edac@vger.kernel.org; linux-acpi@vger.kernel.org; linux-
+> kernel@vger.kernel.org
+> Cc: stable@vger.kernel.org
+> Subject: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
+> cper_dimm_err_location()
+>=20
+>=20
+> cper_dimm_err_location() assumes its destination buffer always has
+> CPER_REC_LEN (256) bytes available and uses snprintf(), whose return valu=
+e can
+> exceed the buffer size when truncated.  In ghes_edac_report_mem_error(),
+> cper_mem_err_location() first writes into the LOCATION_SIZE (256-byte) e-
+> >location buffer and advances p before calling cper_dimm_err_location(&cm=
+em,
+> p), overflowing e->location (and adjacent struct edac_raw_error_desc fiel=
+ds) and
+> allowing *(p - 1) =3D '\0'
+> to write out of bounds.
+>=20
+> Pass the destination buffer length to cper_dimm_err_location(), switch it=
+ from
+> snprintf() to scnprintf(), and pass the remaining space in
+> e->location from ghes_edac_report_mem_error().
+>=20
+> Fixes: ed27b5df3877 ("EDAC/ghes: Unify CPER memory error location reporti=
+ng")
+> Closes: https://sashiko.dev/#/bug/linux-8ff31738-53ca-4e54-b907-536280c5e=
+367
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-The KickPi K5C is a Single Board Computer (SBC).
-It uses an Allwinner A133.
-Add a device tree for PCB V1.3.
+The fix LGTM,
 
-Features:
-- 2 GB DDR3, 8-bit eMMC (HS200), microSD (card detect on PF6)
-- the AXP707 PMIC, DCDC2 + DCDC3 in dual phase for CPU
-- HYM8563 RTC on I2C3 (PH12/PH13)
-- power input: 12V jack or USB-C (5V)
-- 2 USB-A ports are behind a USB hub, power switch on PL8
-- blue status LED on PL10
-- debug UART on PB9/PB10
-
-The values come from board schematic V1.3.
-Checked them on the running board; register reads and the tests
-(eMMC, SD, USB, RTC, LED).
-
-Not described yet:
-- Ethernet: V1.3 schematic shows a Realtek RTL8211F PHY;
-  this board has a Maxio MAE0621A-Q2C (PHY ID 0x7b744411);
-  so left out for now.
-- Wi-Fi/BT module on MMC1
-- USB data on the USB-C port (not yet tested)
-- RTC alarm interrupt
-- display, camera, audio, IR, fan, battery
-
-Suggested-by: Andre Przywara <andre.przywara@arm.com>
-Link: https://lore.kernel.org/all/d4d89cf9-884d-424b-927d-5b6692f50327@arm.com/
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
----
-Changes in v3:
-- empty lines before the status were removed in
-  &i2c3, &mmc0, &mmc2, &uart0 and &usbphy as asked
-  by Andre
-- long comment on ALDO3 dropped;
-  PL supply shown as comment in &r_pio (Andre)
-- Andre's Reviewed-by was added
-
-Anthropic's Claude Code (Opus 5.5) removed the empty lines,
-moved ALDO3 comment into &r_pio, added Andre's Reviewed-by,
-re-ran dtbs_check, a W=1 build and checkpatch.
-I reviewed the code line by line, ensuring
-correctness and purpose of change.
-I tested it on my K5C board.
-
-Changes in v2:
-- rebased on next-20261127; DTS unchanged
-- dropped the AXP707/AXP803 explanation (Andre)
-- corrected Ethernet note: v1 only discussed Maxio PHY,
-  now it also says schematic's RTL8211F (Andre).
-- moved AI note below "---" line
-
-Anthropic's Claude Code (Opus 5.5) drafted board file and Makefile in v1
-from board schematic (V1.3), KickPi's documentation,
-vendor's device tree (only for reference values), board measurements.
-For v2 it rebased the patch onto next-20261127;
-ran dtbs_check, a W=1 build and checkpatch.
-I reviewed the code line by line, ensuring correctness and purpose
-of change. I tested it on my K5C board.
----
- arch/arm64/boot/dts/allwinner/Makefile             |   1 +
- .../boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts  | 226 +++++++++++++++++++++
- 2 files changed, 227 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index d1f768dd6461..43c347ce1300 100644
---- a/arch/arm64/boot/dts/allwinner/Makefile
-+++ b/arch/arm64/boot/dts/allwinner/Makefile
-@@ -25,6 +25,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a64-teres-i.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h64-remix-mini-pc.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a100-allwinner-perf1.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-helperboard.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-kickpi-k5c.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-liontron-h-a133l.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-teclast-p80.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h5-bananapi-m2-plus.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-new file mode 100644
-index 000000000000..75ea2a107481
---- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-@@ -0,0 +1,226 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2026 Rajan Yadav <rajanyadav0307@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sun50i-a100.dtsi"
-+#include "sun50i-a100-cpu-opp.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/{
-+	model = "KickPi K5C";
-+	compatible = "kickpi,k5c", "allwinner,sun50i-a133";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led {
-+			function = LED_FUNCTION_STATUS;
-+			color = <LED_COLOR_ID_BLUE>;
-+			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>; /* PL10 */
-+		};
-+	};
-+
-+	reg_usb1_vbus: regulator-usb1-vbus {
-+		/* USB-A port power switch, also powers the on-board USB hub */
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&r_pio 0 8 GPIO_ACTIVE_HIGH>; /* PL8 */
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "usb1-vbus";
-+		vin-supply = <&reg_vcc5v>;
-+	};
-+
-+	reg_vcc5v: regulator-vcc5v {
-+		/* 5V rail, powered from the USB-C port or the 12V DC jack */
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "vcc-5v";
-+	};
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&reg_dcdc2>;
-+};
-+
-+&ehci1 {
-+	status = "okay";
-+};
-+
-+&i2c3 {
-+	pinctrl-0 = <&i2c3_ph_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+
-+	rtc@51 {
-+		compatible = "haoyu,hym8563";
-+		reg = <0x51>;
-+		#clock-cells = <0>;
-+	};
-+};
-+
-+&mmc0 {
-+	bus-width = <4>;
-+	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>; /* PF6 */
-+	disable-wp;
-+	vmmc-supply = <&reg_dcdc1>;
-+	status = "okay";
-+};
-+
-+&mmc2 {
-+	bus-width = <8>;
-+	cap-mmc-hw-reset;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	vmmc-supply = <&reg_dcdc1>;
-+	vqmmc-supply = <&reg_eldo1>;
-+	status = "okay";
-+};
-+
-+&ohci1 {
-+	status = "okay";
-+};
-+
-+&pio {
-+	vcc-pb-supply = <&reg_dcdc1>;
-+	vcc-pc-supply = <&reg_eldo1>;
-+	vcc-pd-supply = <&reg_dcdc1>;
-+	vcc-pe-supply = <&reg_dldo2>;
-+	vcc-pf-supply = <&reg_dcdc1>;
-+	vcc-pg-supply = <&reg_dldo1>;
-+	vcc-ph-supply = <&reg_dcdc1>;
-+};
-+
-+&r_i2c0 {
-+	status = "okay";
-+
-+	axp803: pmic@34 {
-+		compatible = "x-powers,axp803";
-+		reg = <0x34>;
-+		interrupt-parent = <&r_intc>;
-+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
-+	};
-+};
-+
-+&r_pio {
-+	/*
-+	 * PL0/PL1 are the I2C connection to the PMIC, so this would
-+	 * create a circular dependency:
-+	 * vcc-pl-supply = <&reg_aldo3>;
-+	 */
-+};
-+
-+#include "axp803.dtsi"
-+
-+&reg_aldo1 {
-+	/* AVCC, PLL and DRAM 1.8V */
-+	regulator-always-on;
-+	regulator-min-microvolt = <1800000>;
-+	regulator-max-microvolt = <1800000>;
-+	regulator-name = "vcc-pll-avcc";
-+};
-+
-+/* ALDO2 is for LPDDR and not used with the DDR3 on this board */
-+
-+&reg_aldo3 {
-+	regulator-always-on;
-+	regulator-min-microvolt = <3300000>;
-+	regulator-max-microvolt = <3300000>;
-+	regulator-name = "vcc-pl";
-+};
-+
-+&reg_dcdc1 {
-+	/* SoC I/O, USB analog, eMMC and SD card */
-+	regulator-always-on;
-+	regulator-min-microvolt = <3300000>;
-+	regulator-max-microvolt = <3300000>;
-+	regulator-name = "vcc-3v3";
-+};
-+
-+&reg_dcdc2 {
-+	regulator-always-on;
-+	regulator-min-microvolt = <810000>;
-+	regulator-max-microvolt = <1200000>;
-+	regulator-name = "vdd-cpux";
-+};
-+
-+/* DCDC3 runs in dual phase with DCDC2 for VDD-CPUX and has no node */
-+
-+&reg_dcdc4 {
-+	/* VDD-SYS, also used as VDD-USB */
-+	regulator-always-on;
-+	regulator-min-microvolt = <950000>;
-+	regulator-max-microvolt = <950000>;
-+	regulator-name = "vdd-sys";
-+};
-+
-+&reg_dcdc5 {
-+	/* DDR3 */
-+	regulator-always-on;
-+	regulator-min-microvolt = <1500000>;
-+	regulator-max-microvolt = <1500000>;
-+	regulator-name = "vcc-dram";
-+};
-+
-+/* DCDC6 is not connected */
-+&reg_dcdc6 {
-+	status = "disabled";
-+};
-+
-+&reg_dldo1 {
-+	regulator-min-microvolt = <1800000>;
-+	regulator-max-microvolt = <1800000>;
-+	regulator-name = "vcc-pg";
-+};
-+
-+&reg_dldo2 {
-+	regulator-min-microvolt = <1800000>;
-+	regulator-max-microvolt = <1800000>;
-+	regulator-name = "vcc-pe";
-+};
-+
-+&reg_eldo1 {
-+	regulator-min-microvolt = <1800000>;
-+	regulator-max-microvolt = <1800000>;
-+	regulator-name = "vcc-pc";
-+};
-+
-+&reg_fldo1 {
-+	/* VDD-CPUS */
-+	regulator-always-on;
-+	regulator-min-microvolt = <900000>;
-+	regulator-max-microvolt = <900000>;
-+	regulator-name = "vdd-cpus";
-+};
-+
-+&uart0 {
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+};
-+
-+&usb_power_supply {
-+	status = "okay";
-+};
-+
-+&usbphy {
-+	usb1_vbus-supply = <&reg_usb1_vbus>;
-+	status = "okay";
-+};
-
--- 
-2.34.1
-
-
+Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
