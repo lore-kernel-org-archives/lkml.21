@@ -1,105 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796771464;
-	b=4cRI3K0IDrfG2kZ/iEKAGOKnbVoVxCiNGKBYF6D6JFMJty0jq+0LPHcW7qWiBfUL4fQF
-	 pn87179x0eeopYlj79jcOuWZvtOq5DCvZvmLVojJCZnVZ501psuCpnCtFfY3uWeavT1uT
-	 bBEi9gZ+ZBNLoZ/fKBOIdfYnLtpCoAne2jwcqTraz9ilP3EKo5ZLSo+J9QdoZCtW1A8tr
-	 y/PRKmEnUbA5jOJJCmLG9TSSgLz/qV2Atp0wal7Yrewfg1H+xGWvrXwHJMFvXygaQhMMg
-	 2JQ1xFNqRVBch3BxgvVKDax8V+D1O0Nc9zXkKtOzP4ubPr0MCwxxcawGy8r6Q103cww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=8mxNkO+ehNvCl7W9ibxX0iFluDU11pP6GoTDdjydIfI=;
-	b=EWiFyw0Lb4lPW2tsiOPblgxFN/d+3JQ8oxHTth+c3WnMXB8JcdnALMGLSIHJaQKc0c9t
-	 yh5Y2tab/7iF1G92ATy4CqV2jyxwxZnBUPkLGng52AO4WZovnK2nDZxqelz5V9oi5w4lV
-	 tea5EJAKNhNeLvPV0Tq2QeKPhBwyx4f6ZS7cpPEHH5rVvFO1//8nTf7SR6xpyJmIrZdq/
-	 Ht1hqM9AAe6IQDOV/rPifG3286r8aebmz4hQcDINNyFp4zk44/Q6kW5twGwHQ5wxNZbE3
-	 /tSU38B7GgVlXo+oT+JHimVwqY8kejttjFdgGJrGqnGc4Wd9/pc5oN4lXB4ScPHOLwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bwwn2M86;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796771633;
+	b=Cmt+UtCggUDIVINu7b8c2ohJURMq0OnZUXiIeYItwz2KAtP/HmvQSwpM9fkbnN2tO/8z
+	 +q0H3wc8zPCHT9Y7EMiPh+JVcWj4/fAGeozz3ra+PeTgKNWZuz15SpSFuwsT0iUK1pmr3
+	 0ONOD1yfoJDmoDtzELN+Ep8wkg7tAt3n9lX1Yxc5ONCIf7Ks0/c7bMn55T075af6YojPK
+	 6SRloJsOZtjX0P1CT634ZqwvBxT6Jdnmkn8jTm5Qb6Q47GnFvselGy0n89ZtrsBY8nyYU
+	 EJZp4SWQwYn/0xA4s40TZwpXy/gxZgOUZ0xtN5IU5S5LH2Dft9VAI5BzDGJIINRcDZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771633;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ggdgUn4RnsXq75xP8dqRJFXNr3Hor6vd5jmSjXU375c=;
+	b=40OI8HuUBIMnuZ6kxKTy7jO56DsibNME8BVFCVF8nqgQX/WuEFhTrriXRR9aozerjxSt
+	 M5hKlginUND71Leq7iAoE/yZHZvj84EYFKCQkaamLJeZFhXaf7dUrVLkcOCt9k4OR26MF
+	 pCT/kbSTSrOQWjIwvPex+gPBCmk55f87RmxBQR/Nqunkwt8de9DfgvmbpqpQZIHewtOxJ
+	 MQtHEG4G0JpS9u6cTsiVSZ0kHUmFZAMEX8XMjEE3fj/YrTftPdv0k01YcY6AhA0KV1DbM
+	 aCDR7U08CWbqonRdr+8o7ZyHnVjoGaMkfRGGlnSzEnZvOBS+7rZ95iY8+Jg82FgwRfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=yFavfwb0;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB29E606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB29E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E877606A31D;
+	Tue,  8 Dec 2026 23:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E877606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bwwn2M86
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67a70230712so45882d50.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:11:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796771463; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z9SLrmd73s7VvP6WrIeV+fAEXodClmdNDmJs4z+voO5xWZ1VjLD5bKVgtrwk/sDBtJ
-         fsgD41m6VQcWaPERJJTNOGufX0Rcct41tYyTi7t9nbBHZqLhnXcyIlMBTNh6/eTkKdbL
-         eOWdsqpV7WgO8OyFOhqpS+z+MW8cMWYFKGoAeD9TBPU8fetP+he3+Zu6UDcAK4yn6Zsi
-         aTI764ldLVF3PHp5pRat2Rd30QeQ5pFf2t1lj2oFlUafetWfzsLG9V8FmJiyFM3jVIJP
-         Aah1UO3eyRBFrNVKO33WU6zi1rstES9W1cbfxzfpfDrLzRQWzmjpfa9kTCZSv75JZZ16
-         Hj3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=8mxNkO+ehNvCl7W9ibxX0iFluDU11pP6GoTDdjydIfI=;
-        fh=n8JFGBWuwU9N6g9mzr8JAYH1BCRWS/JvZBUG6+hHMtk=;
-        b=S7GbUzjFu3fZ2AkhN48A76w8oukbJ1Iq+7vmnZ4koypw5FBgF3t7c61cY9inr3Qpzl
-         NKrXBF+Mu7+yEp719rZ7bb2d/tRGoavmGS1S3EkkrszcADoeiAHv2DQr9qoZYFxAP2JL
-         lPSfpkp19PHfNqcaUaTAgb3+Xt/ndXzX5K+t3hxjiqyzZkKu3o4QDSmabh5aOeefL8ge
-         BXUGFrRIP8l5fg1L5+rOCvIPEK39JfLe9JfsomEPvpVAYhFh3VIFt6hXN8uP2iRiePJE
-         na/YqI7hkOvOix2SNOL1oY5JbiHHGhvVRep5JEvVcA/TWT0/NI6chpdqS3W+XAk4+vgz
-         jedw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796771463; x=1797376263; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8mxNkO+ehNvCl7W9ibxX0iFluDU11pP6GoTDdjydIfI=;
-        b=bwwn2M86vSDCvQh/3jE/+M7LWr9EEZlolExBtSE+1Xx43mqtdMHhPKcudBx1I3qWEI
-         LwzjbGcnkf65MDvmdglil5/Qs5enUXZlq63NrpwxyKNJVlNvj+l5fMfqS8d8YQs7GuGy
-         a9JHoV1WeQzn3hAkvSIkyC181S+IMSe+jY8N4iBSEXxR/RhL/vzP5sY3o4hyyLN8aHkC
-         qYPeUiuA49Pp675zfKB+sJZVNHoCNtU7of5lydd6C4isQKOcgU0CnYNsP/OvCm9qdRb4
-         2UmThBlmlDD16AKOhHMqtjz4XnpslisxS40V5P9d9z24hhm/Imf3W3cdPMusk2IB/7ub
-         NJHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771463; x=1797376263;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8mxNkO+ehNvCl7W9ibxX0iFluDU11pP6GoTDdjydIfI=;
-        b=J3Pzku6ZYcgHgTWJ5M+BrJ88uNd/OOmqvjN6ekNt8JpsIpWDGDQZEr331lQl7SjLWg
-         sByoNlAAVXYSgDo4JoxP7FoU/+QZqMF7kNoX6zfuPqmAvkt6mE1g/grQMMEvMT5NR+OD
-         RaMZjam8pChLS18iXrkrkxYpXUkjd28LNDOI7hyUDWBHGru66BWLhUh/cIx/wUkV94on
-         smhlOnZbewUKuAEisJlgOVyk6H7n7GnqOjW8TgDfd3rqkI82MlVVwmi4//lVg+kxamA/
-         +pSqzgmKtso4UKW0W0JhT6zJGL9PBP5KL0QWJzCxpDrtBtKhxay2ZsAntDWpGsEv6nsy
-         VXFw==
-X-Forwarded-Encrypted: i=1; AL+hErHXeHn0DMpH6Jej9LHWK6Sne+qGuaS/4j1pEg48JqpYaZLlTLCa1yyikDiQkciM09flK9bbAIbK8ixXaQE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHArZEHv2FiAqCtmZxbpvCBJ25ctYC/FOMabcmfy3GMe99nrpeY
-	0rUkwv4T0t9bnmvPf6D2PWwNWN8RbfptvpoGfFbvRRGXzeQ7yfuUcck4SW9lriFflJE8njaqVPF
-	Uz4O5SE6GyAJysWVHDPYspLGNJP3jewo=
-X-Gm-Gg: AZFdTZeSugCI0Ky8XPy0jfwjDIkYs1gVOeCpwzXoKTDarpF63DRp12SChnxVF4ZyMUN
-	ize0aKwyQjxML/C2N1rWfLyYBF84lPK80jz96qQGZaMZgYZcMToYMkmWw04Vh0V8wW4EihPkUTn
-	Z7XX7w3/vfzDBEcF91z12/wdJK7P6bNU+1FRCpsvjs2+VESztAUzvU1DnVM6cCiAHPlur3XkOs+
-	lyyq97+9Yj/CLRAjiIs5ySzO1jX1Gu/vFCe2svET5OZDqmq+/NQHQWuaSpcDF+ZCZEZtSunjar/
-	KtT0YduT3m9YTo5ieIdTcLUfkwwFJjdmZdlNMiF8nx4DnJXGwFgv421xnBuU8z0pvj5zOWZqHII
-	JSJ0iWFAJBCZrzpYbjMVIfv04IBqi317ey2DK
-X-Received: by 2002:a05:690e:1389:b0:67d:b1bf:c41a with SMTP id
- 956f58d0204a3-6802da88a6fmr652754d50.3.1796771462871; Tue, 08 Dec 2026
- 15:11:02 -0800 (PST)
-Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 15:11:01 -0800
-From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-In-Reply-To: <20261203191131.329097-1-jeffxu@chromium.org>
-References: <20261123033111.2349160-1-jeffxu@chromium.org> <20261123033111.2349160-2-jeffxu@chromium.org>
- <CAPAsAGyQ8K3vkx+zPewKguYFwFcYc=iqri9ehtHowfGiKPoyqw@mail.gmail.com> <20261203191131.329097-1-jeffxu@chromium.org>
+	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=yFavfwb0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
+	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=ggdgUn4RnsXq75xP8dqRJFXNr3Hor6vd5jmSjXU375c=; b=yFavfwb0JzmSygvNAkUeP+zIcl
+	GBpBT6Q1WF8OMBcRt5spJcTSLNYYKvjWMP/4qucWYwhlNlYD1KXsUxRkEV+oieuqb/V4nhFZ1fpWs
+	Jh5DfEPO+SyIdJD/agWeRsiqqoi9npy6bPol/b81l5M+Nhe83Q6hP88118vP7uB56Txc=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xb4NV-000000002x2-1afV;
+	Wed, 09 Dec 2026 02:13:46 +0300
+Message-ID: <ad95ce60-b06d-4e2d-8bf8-e1ce173a20ba@minlexx.ru>
+Date: Wed, 9 Dec 2026 02:13:43 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,79 +58,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 8 Dec 2026 15:11:01 -0800
-X-Gm-Features: Aa3M54rfVO0mWUrlSnRprW3KC0qCsK2Vg0fBzCWBJxV3znL3p5bdPwnKkgTBaho
-Message-ID: <CAPAsAGy_yvpv2+qZw6ezV4f95b-JdrcbW51=hHRe17+UBTOq5g@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
-To: Jeff Xu <jeffxu@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Alexander Potapenko <glider@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Marco Elver <elver@google.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Chia-I Wu <olvaffe@gmail.com>, Dev Jain <dev.jain@arm.com>, 
-	Ian Rickards <ian.rickards@arm.com>, Jann Horn <jannh@google.com>, 
-	Jeff Vander Stoep <jeffv@google.com>, Jeff Xu <jeffxu@google.com>, Kees Cook <kees@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Collingbourne <peter@pcc.me.uk>, 
-	=?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Tomasz Figa <tfiga@chromium.org>, Will Deacon <will@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Baoquan He <baoquan.he@linux.dev>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Allison Henderson <achender@kernel.org>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, linux-mm@kvack.org, kasan-dev@googlegroups.com, 
-	linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, kexec@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] remoteproc: qcom: pas: Vote the SDM660 ADSP's power
+ domain while it boots
+To: fabricioakio@gmail.com, Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dmitry Baryshkov <lumag@kernel.org>, Martin Botka <martin.botka1@gmail.com>
+References: <20261125-sdm660-adsp-proxy-rail-v1-0-b91784c69623@gmail.com>
+ <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com>
+Content-Language: en-US
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+In-Reply-To: <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Jeff Xu <jeffxu@chromium.org> writes:
+On 26.11.2026 05:20, Fabricio Akio via B4 Relay wrote:
+> From: Fabricio Akio <fabricioakio@gmail.com>
+> 
+> The SDM660 ADSP uses adsp_resource_init, which names no proxy power
+> domain, so the driver votes no rail for the DSP while it boots. On an
+> SDM630 phone the first start after boot succeeds without one; after a
+> stop, every later start times out waiting for the DSP.
+> 
+> Use msm8996_adsp_resource, which differs only in voting the "cx" power
+> domain until the DSP signals handover.
+> 
+> Fixes: a0a77028c85a ("remoteproc: q6v5_pas: Add sdm660 ADSP PIL compatible")
+> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> ---
+>   drivers/remoteproc/qcom_q6v5_pas.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+> index ff2483529d73..d5b03a433a6d 100644
+> --- a/drivers/remoteproc/qcom_q6v5_pas.c
+> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
+> @@ -2050,7 +2050,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
+>   	{ .compatible = "qcom,sc8280xp-adsp-pas", .data = &sm8250_adsp_resource },
+>   	{ .compatible = "qcom,sc8280xp-nsp0-pas", .data = &sc8280xp_nsp0_resource },
+>   	{ .compatible = "qcom,sc8280xp-nsp1-pas", .data = &sc8280xp_nsp1_resource },
+> -	{ .compatible = "qcom,sdm660-adsp-pas", .data = &adsp_resource_init },
+> +	{ .compatible = "qcom,sdm660-adsp-pas", .data = &msm8996_adsp_resource },
+>   	{ .compatible = "qcom,sdm660-cdsp-pas", .data = &cdsp_resource_init },
+>   	{ .compatible = "qcom,sdm670-adsp-pas", .data = &sdm670_adsp_resource_init },
+>   	{ .compatible = "qcom,sdm845-adsp-pas", .data = &sdm845_adsp_resource_init },
+> 
 
-> On Tue, Dec 01, 2026 at 12:33:56PM -0600, Andrey Ryabinin wrote:
->> Jeff Xu <jeffxu@chromium.org> writes:
->>
->> > On an Armv9.2-A device (6.12 kernel, kasan.mode=sync), this reduces
->> > 32 MB /dev/dma_heap/system alloc+free latency by ~80% (~59% alloc, ~98%
->> > close) and improves an app-loading OpenGL benchmark by 15-23%.
->> >
->>
->> The changelog describes this as a performance change, however for at least the
->> HugeTLB allocated with GFP_HIGHUSER case this looks like a fix for a
->> false positive.
->>
->> Since the 25c17c4b55de ("hugetlb: arm64: add mte support") can be
->> mapped with PROT_MTE.
->> Anything that can be mapped with userspace tags shouldn't have
->> in-kernel KASAN tags,
->> otherwise it would lead to false positive.
->
-> Good catch, I agree with you. I'll update the commit message in v3 to
-> describe this PROT_MTE false positive fix (referencing 25c17c4b55de)
-> alongside the DMA-BUF/GPU performance numbers.
->
-> Should I also add Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
-> for stable backporting?
->
+Hi!
 
-Yes please, add CC stable and add Fixes tag.
+You seem to be correct, according to vendor tree msm-4.4 tag
+LA.UM.7.2.c25-11600-sdm660.0 both sdm630 [1] and sdm660 [2] dtsi files
+specify vdd_cx-supply = <&pm660l_l9_level>; and according to [3]
+rpm-regulator-ldob9 uses qcom,resource-name = "rwlc", which checks out
+with what you wrote in cover letter.
 
->> > Callers that access GFP_HIGHUSER pages through kmap_local_page() or
->> > page_address() (such as ramfs, pipe/FUSE buffers, kexec, and RDS) lose
->> > HW_TAGS checking on those pages. None of them store kernel structs
->> > there; this matches the trade-off already made for GFP_HIGHUSER_MOVABLE.
->>
->> I think the main reason GFP_HIGHUSER_MOVABLE skips KASAN tags today is that is
->> because userspace might use tags and has nothing to do with not storing kernel
->> structs there.
->
-> Fair point. I'll reword the commit message in v3 so the PROT_MTE
-> requirement is stated as the main reason, with the per-granule tagging
-> overhead as the additional performance benefit.
->
-> Thanks,
-> Jeff
+I've verified it on sdm630-sony-nile-pioneer by executing
+
+   # echo stop > /sys/class/remoteproc/remoteproc1/state
+   # echo start > /sys/class/remoteproc/remoteproc1/state
+
+while monitoring dmesg in second terminal.
+
+Before this patch:
+
+   remoteproc remoteproc1: stopped remote processor adsp
+   remoteproc remoteproc1: powering up adsp
+   remoteproc remoteproc1: Booting fw image 
+qcom/sdm630/Sony/nile/adsp.mbn, size 7964
+   qcom_q6v5_pas 15700000.remoteproc: start timed out
+   remoteproc remoteproc1: can't start rproc adsp: -110
+   remoteproc remoteproc1: Boot failed: -110
+
+With this patch:
+
+   remoteproc remoteproc1: stopped remote processor adsp
+   remoteproc remoteproc1: powering up adsp
+   remoteproc remoteproc1: Booting fw image 
+qcom/sdm630/Sony/nile/adsp.mbn, size 7964
+   remoteproc remoteproc1: remote processor adsp is now up
+   qcom,apr 15700000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding 
+APR/GPR dev: aprsvc:service:4:3
+   qcom,fastrpc 
+15700000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned 
+reserved memory node adsp-region
+   ...
+   PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, 
+trans-id: 1
+
+So now we can actually restart ADSP! Thanks!
+
+Tested-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+
+[1] 
+https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/sdm630.dtsi#L1709
+[2] 
+https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/sdm660.dtsi#L2007
+[3] 
+https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/msm-pm660l-rpm-regulator.dtsi#L196
+
+--
+Regards,
+Alexey Minnekhanov
