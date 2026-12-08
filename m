@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710582;
-	b=nes6xbr74/vUFtSwZbv1TYbMrq0Uuc/3gF9TwiFrXxli2g4tvJ78Il7zcMiWMMcTfQdx
-	 QYmSOeMx8ETTzyrd1u1b5+fooLUoKTc+Q4jswmrV1DiVmHWmkj9XElyp3K23XR1G+hDx/
-	 4BWFVp3um4l+RgZE1JltdWs1uynZPtyKc2A8RdKML17KNqnLLyvSGRkQ4zkmLgm1djJs2
-	 WMyzN0ZhVCNlB4e/YjhmziIsGOwo29PtZ0RvHps89YBXHgPsyBtZrC8OjLfURhpdgCWbI
-	 zhdKB+5WnPM3u4lXVLBHiDY+f8ZppPay7cOlQu9WoluFMuX5JjOIq4557+hHxteBINQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710582;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=1chAkehCU9aoU/Y0qdfhOFIocQI3irUP5+y34tdW130=;
-	b=rlKuNt/RIzCQ3g33n2v/KzYT9w3+jwfdJp1H9i5yNENPH2t6dHd3Sp322XiP4xw8ZvVK
-	 0hVV6Dh53U6+kG1jULj8OT/9BcBMtF1u72W0iSyZ4ZWwxDfcdwAKsU31/23nIpxvGR8rH
-	 rDtfZUHE7HJmw8DA0Xx42JhiKzwrShEXQGfcNViDaZPLxHqCsV1lMEUAOloBFoy+6rT8E
-	 PyIc2ULwcDH+kxfHAC3IGlqD4bngkuidIdMuG6pBOyWSaAM+hKBsk9H7krV2wk52ZN9Ot
-	 AuQPuUdBJ1Ahz5r4DS/Ds/2YtK7NpDwhesefLZyOGpbNAmZW3o6eBvj1nB86ZckGc5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oK/30V3z";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796710590;
+	b=IXy4EMdH5khMCtCvgsgRF7AbGIO+4lPTlV9DghyOrRqF4/VYDPME61aA1Ox48bH6C/EJ
+	 bGCaWp4JcR9T0zZS1HpSFx/t1Wi3eCuyYLZqsp1CeYEK+YssEq0hRtCsQ2WZ6Q/GYydjF
+	 zmU8kfwSIWSzsPQY6ZIJ335AQmNp2KmaP2yunqf5uvDNU9qxzp/UXoc40B5DxUgXGmvXn
+	 /UXlXu9XAW03o7i7pXN6DO7xvd2QjDRFFc9kvsv3Q4iWWtdWTkBamBKJAQia/34NBmbRu
+	 ei82mwfmhU0wCT3B+szxGksmW9EDbxOtsJlI/3ha2QXFZNvaN1U3MvFsQfsItuEc53g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710590;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sn0xFwrxcmHEwomdP5gi5dBXYIznG79OAt3jMYvFwE0=;
+	b=2QpA4pl6vOK411mNaNwReMpio5Rrr8P3xW0ZwZBjHvbG6Sjjb/VTEdFh6MN+CH5VDm+T
+	 RxDwJExTHlkctXrbF51DjGhHxmcUyDJmXmV5ehVWpPsMOXtwZaPHmHzQzK99CcGyJbG2X
+	 E650R9A0tf93FhbRcWOKOfLU16IT4LvD6MePCRLTkzgm0yJ1G5M6dAPEyFNoXvsxd/Mss
+	 gDC5Mbwnp6Nd/wP94sENmUmbKf50cjKCB3BdvXiVZHrksRwu7HbdC2XNxVtLcAwp0eJcl
+	 7lmqrgiEH6nOvOlol0kGdK7cNokrTnn13eVG8s1sjWJkuOfmU8NHO0CgchO83L2KEng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmCLyiho;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C37E606A31D;
-	Tue,  8 Dec 2026 06:16:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D43BC606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:16:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK/30V3z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0EF1F00A04;
-	Tue,  8 Dec 2026 06:16:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmCLyiho
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796710590;
+	b=dL3VvpsshnZzl/KtMScSh9m+ufgV0FM4Re3QbXahUIRcsExlkC8Q9QUHdb8a4tAcPltt
+	 kxsMIMxywAGrwjN/1IkkyNnP/ottMadwMbLy0JQxP6WbjBLk4y5QB2+RAyB4EHQm3tOcL
+	 0z/y2h+KjXfbPdaF3IUi5UIatMCZT2qgHXyyoIeLNJE82QdPN9ZL+RwyRLcmG9PTJdY/H
+	 Bd77csfFFQn+67ZZJ8jJErS+zzwYMUnalu7o1emd3UIffxQXJtoVKqW7jEls9J6GYlapU
+	 3IigzFK1MsWHCYS8LDwVVuRyKWgjOMpKnLOTlltPrIOHL+ymkOoDHWZCWU59n6u6TEg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796710590;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sn0xFwrxcmHEwomdP5gi5dBXYIznG79OAt3jMYvFwE0=;
+	b=BTOSygBNlfFAvFQHhA3Z4wr8uzNf3wxisaYhnnjtcHCwKZ0CUCvujUj4RI1F6q6F6mbN
+	 NWws4uXLmG2/ETOQ6BxVO4+X+Ir/YnoJdy3jhEtbJe9VkougVY8KhenHldBCwo7hP2sbR
+	 DvLtoa/hKtyBt9wjF5iuJgx9foxqHC8g2n6soxYw7lhDgNtIqIE7onl2H3T4GgRRdiN+d
+	 k5VdXj4k/nPAY5dv07ylkp1XiSXg7fuMr/GL0dRLJjrndiQfa+R3I8NLgBqaszZopeUsk
+	 RE5nb5WPnYhoqNoa+k23kj7d5ryPEw8KV00xC3DngK8OxslMzdPPlrcfkr0Iaef9TaQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E5BC71F00936;
+	Tue,  8 Dec 2026 06:16:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796710582;
-	bh=1chAkehCU9aoU/Y0qdfhOFIocQI3irUP5+y34tdW130=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oK/30V3zKgqpb8U9oUztGg15tbC+903Vf1HcGMnDaC/c9xNw4zD88GQa/1pc2iQcQ
-	 OA3vCcjloFXil7+TSOLR4SGhqM6zsgVa7IoPj9IKrmHqBsvAMFndPJYpJsgUN5Raxi
-	 XfjvnI4DVhMfGMnsrNUd/A0j5S43kG+HhsC3uctRWhAnXTektO3/n/VKdkU5mJmAMt
-	 CeH/0cVgsCRb4b5EC/rt6eDoMCJ8vMdRqtqLgir4h7/hmwTKtVENYZX+6h/5xwkRro
-	 Fjlvy1CqJ0wUWuUTO5rUTK7JEeux90fQbVkmQdduO3tqaea5VzTh0wVEHpOzmU+L6O
-	 wOXf8Z8AFBY3w==
-Date: Tue, 8 Dec 2026 11:46:11 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Alex Elder <elder@riscstar.com>, bhelgaas@google.com, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com, 
-	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Andrea della Porta <andrea.porta@suse.com>, Rob Herring <robh@kernel.org>, 
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
-Subject: Re: [PATCH v4 2/2] PCI: of: introduce
- of_pci_update_endpoint_node_ranges()
-Message-ID: <axeedeKSr-6sZ45M@debian>
-References: <465a7126-ecd8-4bf7-ac8e-acdc068176aa@riscstar.com>
- <20261208001221.GA1519947@bhelgaas>
+	s=k20260515; t=1796710590;
+	bh=sn0xFwrxcmHEwomdP5gi5dBXYIznG79OAt3jMYvFwE0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TmCLyihoYoLdvhiwZUFd9OeediI9FzS0TwFtU1+vdqXEtFcEyzbsM2IvYiOO5wEM8
+	 U91lphyzlHO87RvZ6xePSxD/bpF08RjfJ6453087LjgfmW2vO7+mopSew/0cWaOkhD
+	 qULbAuL4QvwZzIibtfzouV5OPvx7jvV1rAmn8hemZaabz/clyjbjk+yJOCWeL0+Jvo
+	 lmEd6WtW4g97zL8wXlZumcVdRk3LqJV3QYqZ097WzigPMm2FxLIAjVcb+n/Riu+X2S
+	 1ArNZx/DatxfV4ZkAmhbklNOA2EpWJIuxkAj5CfEz7Jn4dUPhcC270WTTVo0mn0mrs
+	 9LoB7Gs2ks8eg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 61AD551187;
+	Tue,  8 Dec 2026 06:16:29 +0000 (UTC)
+From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 01:16:18 -0500
+Subject: [PATCH] spmi: mtk-pmif: Fix SID bank calculation in RCS interrupt
+ handler
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,77 +83,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261208001221.GA1519947@bhelgaas>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-up-spmi-mtk-pmif-rcs-bank-v1-1-0ff46b780a18@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2Myw5AMBAAf0X2bBNar/gVcaC2bEQ1XUQi/l3jN
+ JnDzANCgUmgTR4IdLHw7qLkaQJmGdxMyFN0UJmqcpU1eHoUvzFux4qRFoMRHAe3oi5tTXoqamU
+ aiL0PZPn+313/vh8ASdYDawAAAA==
+X-Change-ID: 20261208-up-spmi-mtk-pmif-rcs-bank-35f7e3d472c8
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Haipeng Lin <jimmie.lin@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796710589; l=2383;
+ i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=B52JKuoLq+VQOkmFmC3YJ8crn7vSrb7zn1P9JMM2O9A=;
+ b=ax76Xzu88PyOE3i2fNi48jAglb0IifDOLuc+wLmd2SLJitbaUC7SGmAn6h4yBzHrXaq7c8Kx5
+ pjSO7b4WhdBBdOnG0NY3nw8LW2ylpJMdxbZK2xhDl1KG5ABo1HAWCs3
+X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
+ pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
+X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
+ auth_id=1164
+X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
+Reply-To: jimmie.lin@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 06:12:21PM -0600, Bjorn Helgaas wrote:
-> [+cc Ilpo, resource assignment expert; thread at
-> https://lore.kernel.org/all/20261105212412.591931-1-elder@riscstar.com]
-> 
-> On Mon, Dec 07, 2026 at 02:56:51PM -0600, Alex Elder wrote:
-> > On 12/5/26 5:34 PM, Bjorn Helgaas wrote:
-> > > On Thu, Nov 05, 2026 at 03:24:12PM -0600, Alex Elder wrote:
-> > > > Commit 407d1a51921e9 ("PCI: Create device tree node for bridge")
-> > > > introduced the PCI_DYNAMIC_OF_NODES Kconfig option, which creates
-> > > > a devicetree node for a PCI bridge as part of pci_bus_add_device().
-> > > > Its successor commit ae9813db1dc5a ("PCI: Add quirks to generate
-> > > > device tree node for Xilinx Alveo U50") shows how to use a PCI final
-> > > > fixup quirk to also create a devicetree node for a non-bridge PCI
-> > > > device.  In both cases, of_pci_make_dev_node() uses an OF changeset
-> > > > to dynamically create a node populated with appropriate properties
-> > > > and apply it to the live devicetree.
-> > > > 
-> > > > The dynamic devicetree node for a PCI device will include a "ranges"
-> > > > property, and a new type of 3-cell address is introduced for use
-> > > > within an endpoint.  The endpoint's ranges property will contain a
-> > > > range entry for each of the endpoint's BARs.  The "child address"
-> > > > portion of each range will use the BAR number in the "flags" (first)
-> > > > cell in the address.  This allows addresses within the endpoint to
-> > > > be expressed relative to whatever address gets assigned to each BAR.
-> > > > 
-> > > > Unfortunately, if a PCI endpoint device had a devicetree node set
-> > > > up statically, its "ranges" property (if present) will be static,
-> > > > and it cannot contain the addresses assigned to the endpoint's BARs
-> > > > during enumeration.
-> > > 
-> > > It looks like this can update the DT "ranges" at the time of
-> > > pci_bus_add_device(), but what about BARs assigned by
-> > > pci_assign_unassigned_resources() and other later changes like ReBAR?
-> > 
-> > This is something maybe you can help me with.  I was quite a lot
-> > for me just to track down why things weren't working for the
-> > system we were using.  I don't really have knowledge about when
-> > BARs have been assigned at different times than this, and if
-> > they are, whether this issue would arise.  The code I wrote
-> > makes this apply *only* to PCIe endpoints, and *only* if they
-> > have a "pci-ep-bus" sub-node.
-> 
-> The pci_bus_address() in of_pci_build_prop_ranges() (previous patch)
-> computes the bus address, i.e., the value in a BAR, from the CPU
-> address in pdev->resource[n].  pci_update_resource() is where I would
-> start looking -- if we change BAR values, I think that's where we
-> eventually end up.
-> 
+From: Haipeng Lin <jimmie.lin@gmail.com>
 
-pci_assign_unassigned_resources() assigns the unassigned resources for each Root
-bus hierarchy and it not called directly for DT platforms this series targets.
-But for DT platforms, pci_host_probe() is already calling
-pci_assign_unassigned_root_bus_resources() directly for each Root bus during
-host bridge probe and it assigns addresses for each device's BAR. And once
-address for BAR has been assigned properly, it is not updated without ReBAR
-dynamically. But none of the PCI Endpoint devices supporting this pci-ep-bus
-topology has ReBAR capability I believe. Atleast I can confirm for TC9563 which
-is targeted by this series.
+Each SPMI_SLV_x_y_EINT register holds four 8-bit slave status fields.
+The clearing mask and mtk_spmi_rcs_irq_eoi() use an 8-bit stride but
+mtk_spmi_handle_chained_irq() divides the first set bit's position by 7
+instead of 8.
 
-So IMO, we do not need to worry about BAR address getting updated dynamically
-for this series. Maybe worth adding a TODO to fix it in future, if we ever end
-up supporting an Endpoint that exposes its internal peripherals over pci-ep-bus
-and also supports ReBAR capability (can't imagine why someone would do that
-though).
+Divide by 8 so the calculated SID matches the status field and each
+iteration clears the selected bit.
 
-- Mani
+Fixes: ab1b3469fc28 ("spmi: mtk-pmif: Implement Request Capable Slave (RCS) interrupt")
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+---
+Hi,
 
+While bringing up mainline I found what seems to be an arithmetic bug
+that could lead to a lockup. I was able to observe a hardware scenario
+that could trigger this but I'm not far enough on the mainline kernel
+to test a fix, so this was done by capturing with the vendor driver.
+
+Checked on a Motorola G Power 2026 MT6835/Dimensity 6300 with the
+vendor SPMI driver on 5.15.189 Android kernel.
+
+An isolated rwmmio_post_read trace on the RCS IRQ thread during wired
+headset insertion and removal captured six reads of
+SPMI_SLV_7_4_EINT = 0x00000080 (bit 7, SID 4, ACCDET IRQs 129/130)
+
+dmesg excerpt:
+[  269.764326] spmi spmi-0: hwirq=4, sta=0x80
+[  269.764450] mtk-spmi-pmic 0-04: top_irq_sts:0x80
+[  269.764497] mtk-spmi-pmic 0-04: [77]Reg[0x2323]=0x2,hwirq=129
+[  269.764843] Accdet EINTx support,MODE_1 regs:
+[  269.765220] accdet MICROPHONE(4-pole) PlugIn
+
+Using the mainline /7 arithmetic the 0x80 samples wouldn't terminate.
+With /8 the captured register values would be consumed on iteration.
+
+LLM assisted with captures on the vendor / Android kernel.
+
+Not runtime tested on mainline.
+
+Based on v7.4-rc1.
+
+Thanks,
+---
+ drivers/spmi/spmi-mtk-pmif.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+index 833c2b30d09f..ef3cf4e045ad 100644
+--- a/drivers/spmi/spmi-mtk-pmif.c
++++ b/drivers/spmi/spmi-mtk-pmif.c
+@@ -513,7 +513,7 @@ static void mtk_spmi_handle_chained_irq(struct irq_desc *desc)
+ 
+ 		while (val) {
+ 			u8 bit = __ffs(val);
+-			u8 bank = bit / 7;
++			u8 bank = bit / 8;
+ 			u8 sid = ((i - SPMI_SLV_3_0_EINT) * 4) + bank;
+ 
+ 			val &= ~(PMIF_RCS_IRQ_MASK << (8 * bank));
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261208-up-spmi-mtk-pmif-rcs-bank-35f7e3d472c8
+
+Best regards,
 -- 
-மணிவண்ணன் சதாசிவம்
+Haipeng Lin <jimmie.lin@gmail.com>
+
+
