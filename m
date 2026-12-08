@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743269;
-	b=dUJvH+/2CThjYaOPPtyCAF7lxhJgAtTzVOiQgLj6/2JtVg0iAvlpX0o98AjgYlgeA+6h
-	 kneT9HcP6YaPOPtQJciWrevl8LY87IOMgD0a8oPnd0z3tuSq0qEaxGUsvZHeWPC5txbX9
-	 +i1jCzGElUBriueRFFSS3RMBuwKCDiYvu4ewazRRctX6tk+u09VbkhVbchyxL8JTlRaHv
-	 T9vp1vL4GKuHpryARDi3eIiSdUyx7TDbLvJoyx64/Y45QElGu7NzZ6JMHPmHyXNXzAZOl
-	 56daYmSyivOADeRsCY0YSqd1AeePEVaaiXai5e+wYhaIb5ZFiKwNRJKWx3hUX1ue3sg==
+	t=1796743270;
+	b=ZzoF6ZfmrgHdLIPBG6HHHbaFNrv77RypDFi8p3xSxW0t6xbi8YPRsYrOG4czo6A5pls5
+	 m6KdpOy3WgOjkPkqVk6YvTSrNTbae1+o+ehZTSlLVve9ofa2GB1bal6qYDa2a9dumaLHH
+	 Qu0RXGQZq1Nvl2S/NWowMebEsgD0L5trMbFxyZ5oJclzO0MdLmjPFC6CwKpTegMIRjp1T
+	 0BCc8ioJEpoajKPCM77BPr9Js7PLilfJtfMhChmuHx2u9E4uNk9yGM1ZCnJUCfhn+LX2g
+	 2U5eYAK7uY7ru/s1P7On40Ev43pcZgl88Z1qvmbVRo5/yk4Tiy6D+9s64PZyQU99wSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743269;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GVV2W3/Ng6kt2895pG2WRbCULWRAA5QmSkDwSyOycog=;
-	b=TZvL5g9WcaxJbv76Nz9613Z2Bm87v/6qpmR7q3owkCF8U2l2k2N4dq4hrocaR6dyfvxd
-	 LzSYNTS3y1FFD1BNbmdYKC9PWc60el9d1EUwuRKQRsELU5oEErqXN4PXa7RjeXr8Abjtq
-	 +BjbfJkQhuOs0MnjH+SSjvrdvWj2D8UDdKUKoAAHV9Ths4t6gmUx99Q2dzjS2XdJo2f68
-	 2lzjY7zNXwLIQPkU2OCwRUOPX0EKKetbwSQwgvPjIerXm1jBqs4dKI5z20YCfaEJx/5Cb
-	 CEHT4TvcHydYH9MCUu56oJvHgn89aJ48Bu1VSSArvJK0b6gu2c2+9qYaqa0iUR5IP4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743270;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2/KkURVY3cns48Ppn7EkuAoCw8FbHoG6E1BTA91BPTo=;
+	b=PIyPnGm/iQUu1ZV3RSRg2cJHOW+Y6bId/9cS3M5FJsjI8F7aOFyO+45kEFwcgWsHyirl
+	 /242cEBzP9cWIWoDw7vTxEOKldjsp+/4dIqcPnIQ9bsnqaZ8Qe+8OamMSPpCo/jHss+XQ
+	 6/9gkZpyaqjKY8HwqVJNTcx7iq5ZUR1avJlACCas4V5ImFORh0FSnJgjMEv305mItxJHt
+	 C8Ezi/EjdJPDBsBhSHnjUmQ63cdBRSjV86ZolyoEJQ5XoB8ZX5XZzDP8mZBTCLoOkP7v8
+	 eDRWhlD80juy8tTJoaf6hd2YTOISDFISZBrsmADkTbX5L/y7t7MUCEGwIyLOOL+w0FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fc6nrjb+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USKS+iwn;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563F7606A333;
-	Tue,  8 Dec 2026 15:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B98606A33E
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B98606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fc6nrjb+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D901F00A04;
-	Tue,  8 Dec 2026 15:21:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743268;
-	bh=GVV2W3/Ng6kt2895pG2WRbCULWRAA5QmSkDwSyOycog=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=fc6nrjb+PXKuIgYDfUsnsKlBBHsqmFF5B4JGDKVFfV/JXYaAKcfOnJbrnoV6u7iro
-	 2edBM3uS+mwvDi+RydLvYME1ppwnmj4hXUzcoxGGYlhIReeAJUwIwkdJIT++Azj4gT
-	 I+CK6sdWsawy0G1Hw5KCetkIwuop0iOBrGoycTYs+pXgTI/OBe2IGgUAGhrbhXcQrU
-	 peiljhU2TCMd7+anpjraU/aBzRXWxVusOseIge1XmuJPDmnySTwU21ZcF0SfE+JF6z
-	 m7H66FbXI27AILs0QNPub5c+CpXrejig79t8SDxDj+0E2FLauO1Fkk3ls8Bx3tuz/S
-	 w8h2CfRoCMw0w==
-From: Mark Brown <broonie@kernel.org>
-To: Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Joseph Telaak <joseph@telaak.dev>
-Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
-References: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
-Subject: Re: [PATCH v4 0/2] ASoC: ti: omap-mcbsp: TDM slots for generic
- cards
-Message-Id: <179673301588.6344.2661618863349884113.b4-ty@b4>
-Date: Tue, 08 Dec 2026 12:30:15 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USKS+iwn
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so8751585e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:21:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796743269; x=1797348069; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2/KkURVY3cns48Ppn7EkuAoCw8FbHoG6E1BTA91BPTo=;
+        b=USKS+iwnYczf782LLUEOi9q7T5HfgFIw6V8rcjQ9CJ2T3bVfRjjxUrMPFdEFHhqKUI
+         K0UfqkVZ0NJZPo0Y49lZnaew7W8hiE2o7b/5en+JoH6rvoWuSoL55JtbF3Si1RaTPLCd
+         7edE2d8auZW3NGHPANyvremYUUaT8b6gjYWvIvAuhJKaIaFcf9e6ZrnpNBddc0bospwd
+         K+78ekVxoNfbYZ/KeryUmMoqeHTvj6t8oQjcM4MsFf2swCcPFPYA2PCYeWA/iZJ7Mau8
+         zM7Hw0brJ+UYNhVLMo1vEwlEpnJOyPhMNMRDv+5niqBY2FN5Yn7ipU+xopJrjRjxH686
+         M8vQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796743269; x=1797348069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2/KkURVY3cns48Ppn7EkuAoCw8FbHoG6E1BTA91BPTo=;
+        b=Qk/TQy1rm8Rv0nK2YVWfdNm1IiAchDoEHlqzGef0kZRgLz1j4dVB3qTt6xJJGYlEQv
+         JEKjWvmYzHJibrF1/u8vpk3XY71FU944QZ1alw8p0nLuvrqQLG4HDJs0N9m5mRKUCTiy
+         s9kWlWTBh5t7t93Wk/QvSBW74VwF0Ge8zaiMJ7LXpyfASo/csaRoEX4iE7joz0iGj3k0
+         kNHbPAuR1/tVPDAGnJF5wJvBCwkE9QorBnx4ahc0+388HIKXoRERvGKn67VFQt52FulC
+         +HiPUIMcsGdrKAk1ou/wHwyyc+vxBzjCvgr5WDQPgDWBREGHWcTun9rezEuiggsy0gJo
+         HBKw==
+X-Forwarded-Encrypted: i=1; AL+hErETyfPRH7PkTKCSvVbIfWygTv7KFPQO9HPptF660PxO40gcLWGFH3DKIw+8cjSRBjrAwVflf8hmmoCQBWU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Y+BGlsjQhQeFqHqFvj8uJDKk6OFS8An1Fhgl2c1mH4GEjux04
+	cW8VzEo2VghsQjyzBUf3QpYuHxnE7gFRHcBApBhDWohapMWvQvpTkRNaKxzFdHfrfFw=
+X-Gm-Gg: AZFdTZdkwCmRsHiFZD90aGuyQ6glRfR3BpzpfpMcBOwhNjheSXCmK73yAO8ME/CV3Vz
+	t5xpw0QUrVBgcBAhYFc2XSuMGDXjUsaI83y2z9nzsBhVRquQrBuOHwdv0q6P3WOQOwnnobysScg
+	niYCrgcpUNIKbK7cBA2+w8dQnWi+jufLEDjZp/fcRHhA3v0S7IAiezfuP5/c14x3ve4i7yKf1V0
+	hHkTZnlunLvrfLou8DSPkgS4ng2isubC2adaVVrg4Rk13ySHaOWWDbn9CGIWURr+9U07WEDQDqP
+	WSiZRcmuIWb4L/8ZbBzl46AWc9X7+8rYLLHXSm5oMbu+MK21JWmeJMA+twj9lUxWWG8ntC99qjJ
+	oHpe8IqfxPoWyW5ipI1aXCl1/v0CQiQLPZ8mu5Z+QcJ2bJPB3X9vl7FMDK1OIIKWjqsz3UZjfGi
+	amQRUg9CSfkWzedXRLfZDfjyQEtLKNgwJhtNWSlDQkeGGjwtOI9GPEa/NNtn2Bc4nBI0vOkd/J5
+	TQZG+3WbF2Ayv6EINVrdE87SnsgFv6dK+NF20QCvPJcoa2F0G4KpEGeg0wIEJO3X9zKJEDelxdF
+	62D7qMCKwmZ3J51b3JwwabOcL+3Qha3ktBn4OFyF8a1QX2q2S+Stxcv9/RX/qfXJGbY5e4xyTBh
+	7SZHpUMurzTLpSnun17L7Wws2EqyJJbXEScekJuGZ7oWownt1n5e9miguMLhwvPzq8dLJN7KQIp
+	X3kyg=
+X-Received: by 2002:a05:600c:4595:b0:4bb:c483:ec99 with SMTP id 5b1f17b1804b1-4bbeb6ec489mr273866945e9.4.1796743268690;
+        Tue, 08 Dec 2026 07:21:08 -0800 (PST)
+Received: from MYL150-3871.localdomain (57.11.28.93.rev.sfr.net. [93.28.11.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bd2e70sm78381735e9.8.2026.12.08.07.21.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:21:08 -0800 (PST)
+From: Nicolas Thibert <nithibert@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Heiko Schocher <hs@denx.de>,
+	stable@vger.kernel.org
+Subject: [PATCH v4] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
+Date: Tue,  8 Dec 2026 16:20:59 +0100
+Message-Id: <20261208152059.1280771-1-nithibert@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,56 +99,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1564; i=broonie@kernel.org;
- h=from:subject:message-id; bh=DVJE0+34Gd9Zp49LXvns4nH+yyvZg2/YICKMNRev4p8=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlFBIteszM2y0fnXicxLpCVnZfZPSkPbEr3jXU7lz6J
- mszx4brHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIfRYjw/wtk416jvUYc7PU
- 8FSmxV9XcTyxitn/2RKHfr0oxt1ynQx/RdksG6tPckQ89hLTid67bsFx3gzBAj3N40le6ufqerU
- YAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 22:13:15 -0500, Joseph Telaak wrote:
-> ASoC: ti: omap-mcbsp: TDM slots for generic cards
-> 
-> With simple-audio-card or audio-graph-card, McBSP as clock provider runs
-> its bit clock at the full SRG input, since only a machine driver can set
-> its divider. Patch 2 adds set_tdm_slot() so these cards can ask for a
-> frame of slots x slot_width bit clocks; patch 1 lets the divider use all
-> 8 bits of CLKGDV.
-> 
-> [...]
+Since commit 0c11b88883db ("tty: 8250_of: Use software emulated RS485
+direction control"), 8250_of uses the software RS485 emulation (em485).
+At the end of a transmission, em485 releases the direction line only
+once the transmitter is empty (TEMT). A 16550 has no interrupt on TEMT,
+so when the last THRE interrupt comes before the shift register is
+empty, __stop_tx() returns and nothing releases the direction line
+later: it stays asserted and the board cannot receive the answer from
+the other RS485 node.
 
-Applied to
+8250_dw solves the same problem by setting UART_CAP_NOTEMT, which makes
+__stop_tx() release the line one frame time later instead. Do the same
+in 8250_of, from its rs485_config callback: it runs with the port lock
+held, each time RS485 is enabled, including from uart_configure_port()
+before the port is published when RS485 is enabled at boot. The
+capabilities of the port type are already set at that point, so
+UART_CAP_FIFO is kept.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+UART_CAP_NOTEMT is only used by the em485 stop path, so ports without
+RS485 are not affected.
 
-Thanks!
+Tested on a QCA9531 board (ns16550a UART, no fifo-size property) with a
+CA-IS2092A RS485 transceiver whose DE/RE pins are driven by a GPIO
+(rts-gpios, linux,rs485-enabled-at-boot-time) and a Modbus RTU meter.
+Without this patch the GPIO stays high after the first transmission and
+no answer is received. With it, the GPIO goes low after each
+transmission, the answers are received, and rx_trig_bytes still shows
+the FIFO trigger level.
 
-[1/2] ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV
-      https://git.kernel.org/broonie/sound/c/313b4535416a
-[2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
-      https://git.kernel.org/broonie/sound/c/81cc0254cecd
+The problem was analysed and this patch written with the help of an AI
+coding assistant (Claude, Anthropic); the tests were run on hardware.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Fixes: 0c11b88883db ("tty: 8250_of: Use software emulated RS485 direction control")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nicolas Thibert <nithibert@gmail.com>
+---
+v3: https://lore.kernel.org/r/20261207155924.1192573-1-nithibert@gmail.com
+v2: https://lore.kernel.org/r/20261202111032.981532-1-nithibert@gmail.com
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+v4:
+- Set UART_CAP_NOTEMT from the rs485_config callback, with the port
+  lock held and before the port is published, instead of after
+  serial8250_register_8250_port(), which raced with the live port
+  (reported by the Sashiko review).
+- TIOCSERCONFIG still resets the capabilities, as it already does for
+  UART_CAP_FIFO and UART_CAP_AFE set from the device tree; enabling
+  RS485 again with TIOCSRS485 restores UART_CAP_NOTEMT.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+v3:
+- Set UART_CAP_NOTEMT after serial8250_register_8250_port(), so that
+  UART_CAP_FIFO from the port type defaults is kept on ports without a
+  fifo-size property (reported by the Sashiko review).
+- Set it for all ports, not only with rts-gpios: em485 also drives the
+  native RTS signal (reported by the Sashiko review).
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+v2:
+- Rewrite the commit message.
+- Drop the code comment.
+- Put Signed-off-by last.
 
-Thanks,
-Mark
+ drivers/tty/serial/8250/8250_of.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
+index b41ca604083f..cd559a420581 100644
+--- a/drivers/tty/serial/8250/8250_of.c
++++ b/drivers/tty/serial/8250/8250_of.c
+@@ -116,6 +116,20 @@ static int lpc32xx_handle_irq(struct uart_port *port)
+ 	return 1;
+ }
+ 
++/*
++ * A 16550 has no interrupt on TEMT: tell em485 to release the RS485
++ * direction one frame time after THRE instead of waiting for TEMT.
++ * Called with the port lock held, also before the port is published.
++ */
++static int of_platform_serial_rs485_config(struct uart_port *port,
++					   struct ktermios *termios,
++					   struct serial_rs485 *rs485)
++{
++	up_to_u8250p(port)->capabilities |= UART_CAP_NOTEMT;
++
++	return serial8250_em485_config(port, termios, rs485);
++}
++
+ /*
+  * Fill a struct uart_port for a given device node
+  */
+@@ -207,7 +221,7 @@ static int of_platform_serial_setup(struct platform_device *ofdev,
+ 		goto err_pmruntime;
+ 
+ 	port->type = type;
+-	port->rs485_config = serial8250_em485_config;
++	port->rs485_config = of_platform_serial_rs485_config;
+ 	port->rs485_supported = serial8250_em485_supported;
+ 	up->rs485_start_tx = serial8250_em485_start_tx;
+ 	up->rs485_stop_tx = serial8250_em485_stop_tx;
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+-- 
+2.34.1
 
