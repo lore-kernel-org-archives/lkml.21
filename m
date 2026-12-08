@@ -1,78 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745912;
-	b=na9SEezw+P9+LpSZ4tPriwbZoAfym3Lhb/LQc3zCHTk8aUQOumVMmOf/A8qgcEdraCIS
-	 vByjI4krcCEKbUR1gO6vDyBuXrn2h9F9K1GYZG2Bmi+bwoPLJCDBj3IapItZO2Kdj84LI
-	 eSdE4dTrf3uPZu9pfRcL2EQd1sw/Qr1kHPafEVRAQGX0CDTa7Fmjwu9JAzlpvzEtAFzPs
-	 +FJcQEflST0hnOKcUi8+J3NI5cEllZJLLGiSwF8yFyVStooVLAj94hrgG70bzmIMTkA7Y
-	 haqYLddT8ugJ+LN4uqriPSycnLeUW/yKSYq99RFCoDTRrBcymVq5wE7YA6WbNXcTLkQ==
+	t=1796745936;
+	b=SxFGCYdlYZyw6Vj/M315olAoQGL1ZdVDZYtU3pgdazGPkFYn/b20is1c9kfhsQO2lVlo
+	 RO4TpHDeuEZ7LQ2hWlU6WwFgPObTSzs005rJy5QKu6fEMCJczYAoh47pOLv2lkmoHJZui
+	 tsdYNesp6firWHt98iuP315hPrQYPBFcuBWOOrF5IARJEu0kh/3SWw5lxuEdUTZyrtCij
+	 eeuG8ESRW+UFmQJeuQ28L4/xEjzqBKgBTyR+I/iOCnaM2VngcG4vLVWRvQlnm8JZP9ief
+	 brYMPA7GwZk2fmoF369cpIywHtU3zTbX59KgRSm9IMboWtsY73B1/M3CnG+aCotB99A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745912;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gf+BSLNCpy2fTQr4R+bMNS7bvE8Rrhx2sumSoW3YFmM=;
-	b=WPvw+dW5JE0I31RlhOemJ9G7BqSW0vqpXD4zte/e+hoc49u9zxp5yYS86oUO59g2ww7d
-	 b658FlqCGfrFCBenuXB5MKsyDrsMj3UxfcKNwvS/1m7w53HtBxYJwf/7KmYb7iRnzwzpO
-	 0pZWx8HWHB2sUzXi166EWHTbnmL8gD4tMOagX0nOKgE/LJdUmehtoR3LPZ+SLHhAkgV5O
-	 RzUqU32TAXuFkV0qmhXZo3zcsufjd184Z/EEU5WIH5ZuCBxz7RJVh9TdCxBMvybVPPNL9
-	 /1vc0GAifXONx68ABzHPhPzWXeogR7Xl4dF2416V51j7pzV9kLCqCzFQ5POS2yMLvIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745936;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=m6awbEEazH0qkmYx3m6Ja0xYj74PqnOtHcnde4LT9Ks=;
+	b=eWHf8YvwdV0U2puiK/49FuCxPLhzRtMcjk0kQ6VPOFP9n4H/2FFMlurIsZHamPoujkkd
+	 cCgVTgEDiyfKD/tTya5F69CRF31N0Vg1K264dFYG6HCpaDM8lZ4okMenB5Cm4eYChAe4x
+	 rGgcRhay14qrj5P9SLmqK3lkb7YNV+o0vOhZQom9gS7kZjvGSNSEGZzf+x7/iM/OKIIRO
+	 gtQf/UydiGcx7tWm4HgNkVaCID6xS/OV9jW3Nhjk2VRGdiHZaV+lftquot9jB8CiodvQz
+	 80oJBKxOy4h/1anAit7Zs1BdvuDenBi8IyvhO9DEir1nUkKFV7mc2tFmNjpuJbh1hXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmH4N53D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H1qwoVft;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85678606A686;
-	Tue,  8 Dec 2026 16:05:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428E3606A31D;
+	Tue,  8 Dec 2026 16:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428E3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmH4N53D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275081F00936;
-	Tue,  8 Dec 2026 16:05:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745912;
-	bh=gf+BSLNCpy2fTQr4R+bMNS7bvE8Rrhx2sumSoW3YFmM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZmH4N53D+jd+xSUSImn72v6cYv/kh2Ft0TZR8OpUjbitciNoky8exhtEEjtdwBLPr
-	 1Gq+vora0z10VWi/gA3gjrbi/ypulUIt+Z33YCTwwlVadWjuQUT6aX56o9oFn+AnlT
-	 +2OFEmkPYCM+Y6eVBxAGx7MnqTi4vYSUuyRA9LH89Y37vn/wgq0C4/pvSAZ5cm3Uob
-	 Jjf+3QlXVGUPh1OiQ5/VqZG677niD0mtjjsgiebT+Y5GPtjwJWIjD/+x4giyCMhZs8
-	 MGbjJmE22yxmM7T45KBAROFXI6gIDqzUjLR2Zzr6q9M/E0LyfeQj+TmR8L7ctDmKTa
-	 47NRiS2UhF/Sw==
-Date: Tue, 8 Dec 2026 10:05:10 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: =?utf-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= <cleverline1mc@gmail.com>
-Cc: linux-stm32@st-md-mailman.stormreply.com,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Le Ray <erwan.leray@foss.st.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Fugang Duan <fugang.duan@nxp.com>, linux-serial@vger.kernel.org,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Matous Hybl <hyblmatous@gmail.com>,
-	Lino Sanfilippo <LinoSanfilippo@gmx.de>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Miroslav Ondra <ondra@faster.cz>,
-	Markus Probst <markus.probst@posteo.de>,
-	Frank Li <Frank.Li@nxp.com>, linux-arm-kernel@lists.infradead.org,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Radu Pirea <radu_nicolae.pirea@upb.ro>,
-	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Richard Genoud <richard.genoud@bootlin.com>, imx@lists.linux.dev,
-	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	linux-spi@vger.kernel.org,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>
-Subject: Re: [PATCH v2] dt-bindings: serial: Move rs485.yaml reference to
- serial.yaml
-Message-ID: <179674590976.432675.18425873207809287611.robh@kernel.org>
-References: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H1qwoVft
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0173140E0279;
+	Tue,  8 Dec 2026 16:05:33 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id r9GA33blsidh; Tue,  8 Dec 2026 16:05:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796745928; bh=m6awbEEazH0qkmYx3m6Ja0xYj74PqnOtHcnde4LT9Ks=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=H1qwoVftZwwBEaWOTxwu6oHU5n8XumK9bERggrfECjdZXzn70TE+vWAWN66e/1jcl
+	 6dX8oqEBdV8utkJ+G/tPQIGCA8lZT9U+UGgNt9+bgGCBdsFMvI0F/gfh6Tk9Bplwgt
+	 lI2xYxrYiMhaSmmLLmAvFKgTDgR242wEfzJ3VQGUOcKoCZU+dx0lA0wjaF6RP2OhMN
+	 iuWodneRPJgkffrjU5Ki1EBl/v+MW6EHgJ/Mjs32UFSe8ldMOiwO/kaEp0nKwhTPty
+	 jNkZCn3wwBd3LfBCGWgXFbq8NMqqfmqQ1U2utX1+G8/NXa6E7rR0VN/Qzn82uQNVa0
+	 kd/AYBMnMIN8jcV1j1LXRIjovNv8ma2BqdSXEvx1mgd78laRrLTzwDST/1uPYbB+e8
+	 0cJVlg/8Aqzhp7c2t7n75MQJaDqT1d8RIuSUalr9lJXGORl1E8SIkaV/9ZlB+jzYc3
+	 PFdeO10nysp2lH0L0rp2SjjG9XcX6Ybjpv5Kait6s6Av6RzLaaXANV+4XUEDfvrqvs
+	 ZjYhOPRQ5QMxAxV8rtqyWEa/DXnRAky9R/ZQVk21Wvc8iBlv2RUSz0OgHuZY3Z/lQV
+	 0iSsqF+EXG0NTSVtXZVFqL6qjwPQicMZAm1esn3m8ZdVxwUAj6bWO2thZcdmG3W2t6
+	 xNEaMG4hR6F7TcJESDpMHz2o=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5034440E026E;
+	Tue,  8 Dec 2026 16:05:23 +0000 (UTC)
+Date: Tue, 8 Dec 2026 08:05:20 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Rounak Das <rounakdas2025@gmail.com>
+Cc: Dinh Nguyen <dinguyen@kernel.org>, Tony Luck <tony.luck@intel.com>,
+	linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] EDAC/altera: Refactor exit paths in altr_portb_setup()
+Message-ID: <20261208160520.GAaxgqwAQEruA7ko_U@fat_crate.local>
+References: <20261001171556.57548-1-rounakdas2025@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,56 +81,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
+In-Reply-To: <20261001171556.57548-1-rounakdas2025@gmail.com>
 
+On Thu, Oct 01, 2026 at 10:45:56PM +0530, Rounak Das wrote:
+> @@ -1534,26 +1526,22 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+>  	dci->dev_name = ecc_name;
+>  
+>  	/*
+> -	 * Update the PortB IRQs - A10 has 4, S10 has 2, Index accordingly
+> +	 * Arria10 lists four interrupts (PortA SBE/DBE, PortB SBE/DBE),
+> +	 * Stratix10 lists two (PortA, PortB).
+>  	 */
+> -
+> -	/* Using compatibles to determine the IRQ Index */
+> -	if (is_s10)
+> -		altdev->sb_irq = irq_of_parse_and_map(np, 1);
+> -	else
+> -		altdev->sb_irq = irq_of_parse_and_map(np, 2);
+> +	altdev->sb_irq = irq_of_parse_and_map(np, is_s10 ? 1 : 2);
 
-On Tue, 01 Dec 2026 08:32:29 +0100, Kryštof Černý wrote:
-> RS-485 support is not specific to a particular UART. The rs485.yaml
-> properties describe the transceiver attached to the UART and how it is
-> wired, so a UART binding should not need to opt in to them, whether its
-> driver supports RS-485 or not.
-> 
-> Reference rs485.yaml from serial.yaml and drop the now redundant
-> references from the bindings that included it next to serial.yaml.
-> UART bindings that reference only serial.yaml, such as arm,pl011, now
-> accept the RS-485 properties; dtbs_check rejected
-> linux,rs485-enabled-at-boot-time on the PL011 UARTs of a BCM2711 board
-> used for RS-485.
-> 
-> Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
-> ---
-> dtbs_check rejects RS-485 properties such as
-> linux,rs485-enabled-at-boot-time on PL011 UARTs, although the driver
-> supports RS-485. As Rob suggested on v1, the properties are not specific
-> to a UART, so reference rs485.yaml from serial.yaml instead of from the
-> individual bindings. Thanks for the suggestion.
-> 
-> An AI assistant (Claude) helped write the commit message and this
-> cover letter, following the commit-message, find-fixes and stable-tag
-> skills from Sasha Levin's agents branch
-> (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git agents,
-> d8d07dd58c62).
-> ---
-> Changes in v2:
-> - Reference rs485.yaml from serial.yaml instead of pl011.yaml and drop
->   the now redundant references from the other serial bindings (Rob)
-> - v1 subject was "dt-bindings: serial: pl011: Reference rs485.yaml"
-> - Drop the Fixes tag
-> - Link to v1: https://patch.msgid.link/20261121-pl011-rs485-v1-1-0d18008f4a12@gmail.com
-> ---
->  Documentation/devicetree/bindings/serial/8250_omap.yaml        | 1 -
->  Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml | 1 -
->  Documentation/devicetree/bindings/serial/cdns,uart.yaml        | 1 -
->  Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml     | 1 -
->  Documentation/devicetree/bindings/serial/fsl-lpuart.yaml       | 1 -
->  Documentation/devicetree/bindings/serial/maxim,max310x.yaml    | 2 --
->  Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml    | 1 -
->  Documentation/devicetree/bindings/serial/serial.yaml           | 2 ++
->  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 -
->  Documentation/devicetree/bindings/serial/st,stm32-uart.yaml    | 1 -
->  10 files changed, 2 insertions(+), 10 deletions(-)
-> 
+How is that making it more readable than before?
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Are we trying to be slick here so that we can confuse future readers like me?
 
+>  	if (!altdev->sb_irq) {
+>  		edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB SBIRQ alloc\n");
+>  		rc = -ENODEV;
+> -		goto err_release_group_1;
+> +		goto err_release_group;
+>  	}
+>  	rc = devm_request_irq(device->edac->dev, altdev->sb_irq,
+>  			      prv->ecc_irq_handler, IRQF_TRIGGER_HIGH,
+>  			      ecc_name, altdev);
+>  	if (rc) {
+>  		edac_printk(KERN_ERR, EDAC_DEVICE, "PortB SBERR IRQ error\n");
+> -		goto err_release_group_1;
+> +		goto err_release_group;
+>  	}
+>  
+>  	if (is_s10) {
+> @@ -1561,21 +1549,21 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+>  		rc = of_property_read_u32_index(np, "interrupts", 1, &altdev->db_irq);
+>  		if (rc) {
+>  			edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB DBIRQ alloc\n");
+> -			goto err_release_group_1;
+> +			goto err_release_group;
+>  		}
+>  	} else {
+>  		altdev->db_irq = irq_of_parse_and_map(np, 3);
+>  		if (!altdev->db_irq) {
+>  			edac_printk(KERN_ERR, EDAC_DEVICE, "Error PortB DBIRQ alloc\n");
+>  			rc = -ENODEV;
+> -			goto err_release_group_1;
+> +			goto err_release_group;
+>  		}
+
+So here irq_of_parse_and_map() succeeded.
+
+>  		rc = devm_request_irq(device->edac->dev, altdev->db_irq,
+>  				      prv->ecc_irq_handler, IRQF_TRIGGER_HIGH,
+>  				      ecc_name, altdev);
+>  		if (rc) {
+>  			edac_printk(KERN_ERR, EDAC_DEVICE, "PortB DBERR IRQ error\n");
+> -			goto err_release_group_1;
+> +			goto err_release_group;
+>  		}
+
+Here you go to release the group but nothing does irq_dispose_mapping().
+
+And looking at that driver, nothing does any IRQ disposing on the error path
+so that probably should be the next auditing that needs to happen here to make
+sure everything is unwinded properly...
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
