@@ -1,99 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.16
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796688127;
-	b=fE8Pmcad3ON3Fn/6JcqyFPwk/gj04ZfkWhqihV1pcXNectrWmLRgJVAiU3/SCjCsB1w7
-	 am0q5yMsVhXZDz3Ajryhc+whjVPgypW3Nu4CafyYxTcFySWi47SZes1sFhMptIsPyzt5k
-	 1A3SFttQewqedpEeyu7bgzMW6UaYdSrA8uN1stCnV7tw2Fbn7AVg2JS5cJTWu1xV9EOXA
-	 xTOHaRkVOwwwzTIJkYmOPTcMtRRlPuwyW0fj0F0P7EGcFH9yRMv0aGZKSDubbjkjwA3fl
-	 2lknC+o6EEH9+SUzGlRtndabmoVOrMAkzEzb2v2rlGPZDbn2oiH/U7N97HtfRE7W0ig==
+	t=1796688151;
+	b=PjfsQ5WWpOzByYGm97hIkosVjKu/zq7HyAKkBXRjV9JUIJKvuiXRwgEdgmI6P9EGwwsz
+	 2tAMuIUnbZQX3JK3w4GGEiwzi2gLmCSWa2/0KhPC/QkIbUGLsrmJxYBO22m8ifLyNsrSY
+	 XsyMoopDE6JfpxO7PHer8di9pdTCWGu0mzagfz2t6S/kQLWRMb8+kKYOJIuAeOfkUb1Zo
+	 QxyXr4BnwxNlYTXZEikWqpL041AUQTLEAP0hhk27iRR2YUb6eqx05HGOTk0Nv9MvWIiYh
+	 safLqAX7H1akD1StH2OQNwJuED0yXyZ1zMmNYLFtN0vq6XIyNN1DnFW1H9oB/7DRdKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688127;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=K3jQ9R4axn9Q3pdL9blcih3iRgkvw8TZc8gDmq4Yv50=;
-	b=1aVs2btHme0/PExiMPjN3/+tkDrYbV9Wvmexj+ESE7T3br1dT4VSVlffZUdMojsI/zPq
-	 uaFnzdJ74KtLGskutfPmJx9Ydr4qmu6qeOunz7HUo/euNM/TeJmjeplb4bn2wxZLpZDif
-	 eXPUjI3bfmqBWcAPwB4lDKvjhZ+zL+/nKzB0IZXXvPnHBRFJrHMMWSPMM1MiGMKxUzmqh
-	 gm9TWe22XzdN+miS9Mw1bRJWOq/G+hdIM2vTgMF+hcOX16Nw55ppjsOReX8Py05IGUs4G
-	 JdrdaibyiAqgJrXZxC7CepcQ7csGsB76CKKDUvV69MpsmhMUJy+/jbKiSTGkdZciIGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688151;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jmc+T4/548Z+mzx3gmjUG3CsY5QPG4GtlGnAMmCKeP0=;
+	b=2qp5uP1SOvyZ6dthXeuMqDC3nye5OVlfZKg9pRogHA5j/4Iaz1EWhiCuM2Xrc74cdGze
+	 aUPU2Q6ThkVyjOh6ZhYRjQTj04wCNT2A502lTFSxr0zhxIT9Au+Fkh7OdiHnpKN6/AhUG
+	 njz79ZTVJJ9JN7zqm8WnHQaopVzkUpSNayZPh/hov5ogi+whkHxaE1Je1Fc8gnACSii0L
+	 d+TMJBKc/ZNGJOhyo0E3a5X882iyInuDQipu5a5Hue86X++FfJhofEgD1T8tiZpPrUFTM
+	 a4kvIMyQsd6Ss3YyA0xJwdb9a2xiD4+Bt8XPlixudnSgnryoriAnfxZymVlwg86wIKA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3FV3IbO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZL3OstMS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.16
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010016.outbound.protection.outlook.com [52.101.201.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5A3606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B5A3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF449606A31D;
+	Tue,  8 Dec 2026 00:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF449606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3FV3IbO
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4adf4431ca0so911491fac.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:02:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796688126; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VGSNygKKh8d5MiJfA1T7xnvNjIwYelfOQTITQDx98UNPqljGBQLZO5nZee2aFz8gle
-         sAyfKwJRbMkiAjHw+9i8YPLFOAukNDpbHZ7PfjeAdWWQg5QMvkC1R+8nXp8G8/OpS9Tx
-         fOGKEBC+oVZgpQtqmG59kzXdn+twvNoEl9vk5kowK3/paUhSJmCflKwFgvqIPVXoNx3q
-         KKuiQZqlGVE4c6yka5ZUssSZBKut1BQBvuVwi4jPBoDnzmsevwkFt58zRZuFiu5fzkus
-         olYdTa20xbc09DBw8GUrYv/D4MM8E3N7eOjKCInR1E/kQxsq28R/2ZlNuuVX7Wt944T1
-         zLWw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=K3jQ9R4axn9Q3pdL9blcih3iRgkvw8TZc8gDmq4Yv50=;
-        fh=l4SCqjpTtDeG5n7thYUnasCwZYNHW169h399LhgUj6M=;
-        b=LvVtL9KiQ20XzyAT9tmCJckfl8/jgGAHZcxfsPSbUoMiTGsbyJjxgSACRgx9ACeuUz
-         L51A3MsnzFtOg4O2zeJpV8usWf5LTu23yp3R7ugufKat5To567Tw66+mI2OVVlkZODRz
-         CslUJRtFHejI2W1OkIKY1+W+hy0jaHTRmHDMYtCyvlW2pLvOzQbfTBVuYmInKm7JmTPl
-         UK+LMTYloLcIHVHqvNj5rGsRiClXEIdUSG1wOzpQ+o2fKs9UB07YZUa3CVH/1y1rir9Q
-         Fb4U5OyXvN2VV8ca8/DKlK5T2BAe368voY44jV6Vhn1HK5Kp+nf/ycG2NzlkDKTb5iMk
-         lzDg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796688126; x=1797292926; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K3jQ9R4axn9Q3pdL9blcih3iRgkvw8TZc8gDmq4Yv50=;
-        b=T3FV3IbOakjeVAMHc9WA3Fr/8MibBVH++JPupxZx76Zp83JI88kG7dPMqPY2Q4mDDg
-         JxIMSGYChSucgxGoajv6KDEzvgoX9elatjINBP8Oe4WvmFKHwVGUXQh8giPVx7P7Do3B
-         VOgVygQfnTQaV6ChbZhV2wAXeWd+tq3GBg8PnmbEbpjfsiLX1uAlaEKt4/hiIOGe2Jx0
-         mZppCBX3u4AVmR1JLxnt725ItNR5ATaBrTeV1mcncEvkOR2ncODzWioZ+ilYWYmraIiW
-         pkz0gKmYR7vFqq6XxVqDHYp8o4Fjsrj6j5igcHDbQJltrCnp1hz5bjadrdfA54p01nyn
-         uXTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796688126; x=1797292926;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=K3jQ9R4axn9Q3pdL9blcih3iRgkvw8TZc8gDmq4Yv50=;
-        b=H6sJAKh0DwWGcHljEQb1KxoE7KyJvucS8d0YlsRL3K+OHsllob+7S8Hjl4hiwCND31
-         vCsTZMXTUYSae3fgPvdzqvsskj/T1Pau9y0PKLlnH8qfp/jKlF4zdD7DrVPjde5ojGej
-         3eFfHafd59uxvOLEQn6/o30pShmLYomuyfsAOK2gzjV4FaNd37eMQaMALLebEQ31CqxF
-         MVLjsJ2xM3Y/ta5Pg3sJjAE8PiwfVpcTtb+SvgG9XngKd5aJ2yU+WAiIgRTSOD8NwDOY
-         3W8cS/bB9+7KxzkUTg7JR9GPtQ2gmUvGj/6ZWg+jbIJkxTrDqoBhX8RXA50B7NQ3hdIy
-         lxSw==
-X-Forwarded-Encrypted: i=1; AL+hErEJX9yB/UGhOXrYJ4I6r7h25FBiOSVYoBm1pI+6vQULshFilXTrapQaJ/mSl0GDqpPTJpFDj12LhIsr0Lo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8NkswR7xzfw2mBe9J85UaEVzczttvW3OR1whTW81k9lJuvw1G/
-	hpp3cJNO89PcSiu8me6Ntzb6OjujFL7iMIW/p9X1WwvtqGOMACxN8ebc2oFBMrPeRin1bqGmSXM
-	n79VBuHZBOn1CHdkEEQTp8GruUWcllEA=
-X-Gm-Gg: AZFdTZd2gAmKDC9vZ/3zSuWyRW6i2NuMvkDkB9C4XmN4fqOn1lNQfBuPO7iu2SRsVIC
-	AVhzI6GsGoBX49dK4iZdmjZzEIaJbwiMNb6erwP7lDNICevZhCOrruizdLc8J6ztCAJ9kijLLPX
-	U0RNbyepgDmh/J20J9stvIbp0maqzwex9I21I6kcm+W0Myrpg//2sMEpINAt/jZJ+x4K1HB2REr
-	a/CCvGzw5w985poDuO7/ESKO8419rerW9edqS8zWHDoho72nHToYmoNsel3almOf9sZCG7WaP0B
-	aF0OxEOIZp9YkyCvbKum/KeizfYxQiGrY1eIw7LIt9DIlRpUggkoZat8vGNepoVrQS2YhWXUBtn
-	DQWJgO8Tu/K90rozAuidcBt69Sys99FIVo7Irip+BJRQtQnfnH/jvAFs=
-X-Received: by 2002:a05:6808:3023:b0:571:76cb:b4d2 with SMTP id
- 5614622812f47-57f20785577mr11024405b6e.38.1796688125939; Mon, 07 Dec 2026
- 16:02:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZL3OstMS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GN5sjbBbwk6mSKCkpzBp9BWqsMEnPNTZyjW3qzbxt9VtoMvMvvnJuwe1HvnaT0ahFlDhQw2PqmvirlxSqdr/ExV6FIe7/zaSgjdz9p/lVMSZuUEtkFgvp3WDXz6qz/uk9nE8ckEUWRRScjmgKZvuDCiN0iTcc+ioxvoDHU+NHY1frMbaFy6XtXDoLwgb78YQdYNs3Bkyr5bsZXPJRR0bPy7pKzQp3h3kZ3G9RZciEfbLDau98i3fhqybKVb2t6NBfV8WZQZcCrQOwf0yGww6VH4sRkI59mexX1EeI3H6SOB0w3JyTpShXKN1LVvgCo1byIiyHI6ARFDNQXmCNfncww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jmc+T4/548Z+mzx3gmjUG3CsY5QPG4GtlGnAMmCKeP0=;
+ b=k8gfa/Zo5EEe++7du/DjoOSAOL1EIcoofKlAQxL0M/Y9bAY2Bs7T/tlinuF10OG42NtG0lwtwTuwKTFq0zxq15lEgR1BikQY8jnMfUyoWRg/Ei/Ti0uIsXdbMWfxAru2xBepjmHdTflngQYnnfFq4/KeZcApU3U1eoMATO/QCMFQCAZnbBLMErtgkYmVCdcrj1CdZdq09DdiT20/uA/OKukUeHDRSc+e5Cmbsy9x8APU5XGML7cIAn2dXo9cB5nWf96o2f4Gmfy0TD/tv5lMJGGHa7L3gBuVkaiUqhGlQSP7DRjEtsHK7d8FZCvbvC9UL5krx/mEYiySjwsqqfzp3g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jmc+T4/548Z+mzx3gmjUG3CsY5QPG4GtlGnAMmCKeP0=;
+ b=ZL3OstMSVhaxNJ9jZxfuEGiyMjeUS04LScq+JUEk9DqptjBDzafohl482nSJ9yvC4v82ssCmhuHX1VZ9QZYZQ57JzdFWdqU289KwiE5Ts4nsKifYNnBz17+YZeepFJMNS5Iz+TTHYRIIiTv1t/GGmsiI/BhEy6r2upX/eSXm2vPDdWD1omGu88/d3B1k/C4CXlT5yFkWqLsk8mblAiS8Aa4nFkcgwPAbPGIyE87Z/GXRbPfl09l+PMaWbNNaNygliW/eXJeFGbF3E8zDmPXw4rxxjj9r39pq8iBQUZNTRJM0t8OTpY0Kbi/t/15DJZBrOeUAccDAYW+84uydCn/Q9w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
+ by DM4PR12MB5915.namprd12.prod.outlook.com (2603:10b6:8:68::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 00:02:20 +0000
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 00:02:20 +0000
+From: David Cemin <dcemin@nvidia.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Len Brown <lenb@kernel.org>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ACPI: TAD: Check for a missing _GRT return object
+Date: Mon,  7 Dec 2026 16:02:05 -0800
+Message-ID: <20261208000205.1191421-1-dcemin@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BY3PR04CA0030.namprd04.prod.outlook.com
+ (2603:10b6:a03:217::35) To CH0PR12MB5089.namprd12.prod.outlook.com
+ (2603:10b6:610:bc::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,145 +96,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117003700.4155635-1-zakbrightonknight@gmail.com>
-In-Reply-To: <20261117003700.4155635-1-zakbrightonknight@gmail.com>
-From: Zak Brighton Knight <zakbrightonknight@gmail.com>
-Date: Tue, 8 Dec 2026 00:01:54 +0000
-X-Gm-Features: Aa3M54oPXDeWxRinpGtIDck223qXJ8n3Hgc2z6q8eDZdENGYmQ27vbrZtgN-0ow
-Message-ID: <CAJsH6h9t_iPXEBuvi793G2sFCmRwos5Q6xj30b81r9HN1nFh9A@mail.gmail.com>
-Subject: Re: [PATCH v2] x86/mce/amd: Don't poll unpopulated SMCA banks
-To: tony.luck@intel.com, bp@alien8.de, linux-edac@vger.kernel.org
-Cc: yazen.ghannam@amd.com, tglx@kernel.org, mingo@redhat.com, 
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|DM4PR12MB5915:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4bf0b595-7263-4fc5-e160-08df54be8754
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|261009223027099003|3023799007|18002099003|56012099006|261021123027099003|261102123227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	x5HsF56FtfkvecRUgjGqYGV5XptRU83vJ90ph0pyT6fnP5as61RAXpIYXfdUZ5uiJTK3tNH/JBuGPeKl/yjvs8v7sS3O/F9MxiWDWgQNgoDb3dKGzHk7/rbRcP87uZ8Z4c+ZYxZnaFXyvVoR3pWN9Tc3JVIUeXBdHHqbU1fD4gCGXa5OgXx/jOjyeIaHCjK3UhFudbsGX5PHPBHH5WlaZCS+vfasTuTWXhW8qehGr5x0UKBHUNLI+ogF8aow3tkETzmd6TC1jVRVvr2My6/2nuM0Ry6//ksA1E4AWc9OPFGuIYCbZ0N8TMHBNIHgmMDMvxeMa1RDJlvIjRpf/kLD01LhVHJaWCc+VcsGVi/BAtkqVmEUw0BwPkWgx6QDkdI+sUivRUiofSsOnOoAvMmPLDnHpzetY0FQSatIbhNnirb9Zzf4B/IopOu5kbW4KWaEhON9fN84BwbeH8XdoCXcKV6DSRiRIQKSkDt810lfoogakoZXCkXhovMEpMzzyAkRE/49C1gpcWxz6OH8SIW3H8x9F0XA9v0E48lUvK3rqKt4sL+z811fEDfk+4sOEj19h1GDfjIJBzk9tS2jcwEv8zeZxYooWja+JE/buwpZkwLpKHCHvuwRbtUtHv6hYfGFz8Qxg6zetBbBR3QLwO7nn2pF3LkJ9IKo13M3u0Tkv+o=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(261009223027099003)(3023799007)(18002099003)(56012099006)(261021123027099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?jcZnSeAGDMrEcacTfBYlWSLVJZ/GTSMlT/Y/86dufUF8/W0+zb6Ma3pSN44t?=
+ =?us-ascii?Q?dbGq4ntXAk9VEEGAlj1yb7XtKg7QvwxKBMWoNnrS4lHCLYs5OhrvplPV/lms?=
+ =?us-ascii?Q?puilCNPCFXmsrOXK2AV/xh3I2kqbcdZHlFzQMppI0tgK3HUDZogITDUxzsry?=
+ =?us-ascii?Q?hwVtvYfCmU9jEaK89xs6wH0x1W37v/JAGnZmDG6lZAdtBuPK4HlLiiJBxyHY?=
+ =?us-ascii?Q?BhwogUFQ0kqjTW5BkvTz47jjHz9Tgshhr4fwNBxpGqqBYT8pidOyaflAG11L?=
+ =?us-ascii?Q?p/g8MgmCU0KgMiKovTxF/zRFA5OKPAR2cZFsW7f5Z3C7D7nhzRhXSXGg7TwZ?=
+ =?us-ascii?Q?yEn03c7B5uGi+bCe+MZehdrTCeyW1wmWCA5y6Xex5tTN2SNw6HdFRf/3VQ/w?=
+ =?us-ascii?Q?unlkh7GWIiKPArocEVGkhli5n7KFukI7BT3DGrN4bW6HvjPPtLemqdiObY/1?=
+ =?us-ascii?Q?VUtUWX22S/5fLwA5/mtKkLK4pTydCbK7cUR/JzlGerdMJdOOrrIEEI2DdZdJ?=
+ =?us-ascii?Q?oqbNNBEnBUW71dSaxLT7VlY1K8YzOl4Fp6wt1s1LQ4QZ5GZnD4Tx5m9KKMNC?=
+ =?us-ascii?Q?1tbKsWCjWyNbwjr9bwSfFv8BGhGkHPIs5zsfNHizbjZasUasA6IfgY6/8zPU?=
+ =?us-ascii?Q?NNStvHfynRSVbiOMtao+9UHf1SubfSMZCt3/pn2hmGcRdAP2I6FYmhi+wvaH?=
+ =?us-ascii?Q?vMLKmganWROeZcJ5zcXZMvBpYCeBzoUA3zj23tmI8aYvH9KwvOw1HeEuFJMq?=
+ =?us-ascii?Q?WRSdZ2EDEH+CGTPcepY1W5xanGJftHm96eW0Ru+s4OH95RvxF1wTHznY0Oy9?=
+ =?us-ascii?Q?fu7yypa6QxYeW0YqW+4u/iThBueo4PtI/2YhAygnlBEhWuFCROBUolcic+MO?=
+ =?us-ascii?Q?frRQRd9xkk3I/75tGOcDEsJLVAUAixAZAs65/7Jq80ZvBVWmv9Ap0vWuL6jo?=
+ =?us-ascii?Q?KnS9f9rz3NN0iUXgeTIl+JdEDdMEqUEjGxY0Rrtotk2Zm/DXSvNHpmVwJDSQ?=
+ =?us-ascii?Q?bxwqke8itNExh3FjiIw5E4BOggYfOvl0oqXytyfP+S1AmzD8VdSmZU46LLrh?=
+ =?us-ascii?Q?YRgKmxX0RKX+/nIDowbAZfN18EsTols+rXE9OvfcGMvAQIlMb+LH7cjcUeSo?=
+ =?us-ascii?Q?rp62YvEh3N5OjRX5kFTLtJOzyewoKQQ7Vdt3EUVe3u9lsuCIa5qETNelY2Uk?=
+ =?us-ascii?Q?3c2c2ROUUJxDLwpDyjagAoluuGdqQiO5pqlTp2QeAMSoTzvX5wCo0ypqqQd8?=
+ =?us-ascii?Q?5bdUDQEfy4HNy+V5hLpmI7bT2Adw4JXmUdSgkZewIZmX8ieVC38lVC+Dzmy5?=
+ =?us-ascii?Q?D07mKzstHjMXZz/K0z8hCjgwA86vgzwawB/hXVmjOi/0wTMWSMPohz7roMFH?=
+ =?us-ascii?Q?a4Q9+g5maY0ARcmjvM16YSqyNKwu5uCPmt5kv0ChfpNhScSBk2PceIL+OUne?=
+ =?us-ascii?Q?UPAjR9Y+fRN+8IVB9G8dIE1dqba4ya3Cs46kmVVq/sDrdcfnwrXGbMjmjM/t?=
+ =?us-ascii?Q?eKwq4fmc1uEBqEP+mgUazydXMzcRKiIWZTXcsrDNpkBUXnXY+ZxeRCDYWPWV?=
+ =?us-ascii?Q?2sBnp4AuVamBb0Rm/wyWZ69MiKjBjMdAgsJRg6pXR9ugj/8xASs1clKuiq2R?=
+ =?us-ascii?Q?U5QKwWgIHJCwSHCiR02eCXnTSf/w9b4zCfBnd7qqFWw10+inwy/oV3xFVko+?=
+ =?us-ascii?Q?FBKQVakFZTJm5c0BsO3Qv0oaz7fAeVlcAgO3Mw6tFxNiR9Rp/cqYiHlO2seC?=
+ =?us-ascii?Q?d5+KgjRUdg=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4bf0b595-7263-4fc5-e160-08df54be8754
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:02:20.2696
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MyKJrOjf27fMKBYlceL7jjOLR9IvLyr4qihJK3IQHUMyD13mXctB4Sb8mJ+GuAfpD/1TOJG+9ajITGw1Yndt1w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5915
 
-Hi Boris and Tony,
+acpi_evaluate_object() reports success for a method that completes
+without returning anything, and leaves the output pointer NULL. Firmware
+in the field has a _GRT implementation with one error path that falls
+off the end of the method without a Return, and acpi_tad_evaluate_grt()
+dereferences the NULL object:
 
-Gentle ping on this one. It has Yazen's Reviewed-by and still applies
-to tip/master and mainline. Is there anything you'd like me to change?
+  ACPI Warning: \_SB.RTC._GRT: Missing expected return value
+  ACPI Warning: \_SB.RTC._GRT: Expected return object of type Buffer
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+  pc : acpi_tad_evaluate_grt+0x90/0x130 [acpi_tad]
+  Call trace:
+   acpi_tad_evaluate_grt
+   acpi_tad_get_real_time
+   acpi_tad_rtc_read_time
+   rtc_read_time
+   rtc_initialize_alarm
+   __devm_rtc_register_device
+   acpi_tad_probe
 
-Cheers,
-Zak
+Since the driver registers an RTC class device and the RTC core reads the
+time at registration, this crashes at probe on every boot on such
+firmware. Treat a missing return object like any other invalid result
+and return -EIO.
 
-On Tue, Nov 17, 2026 12:37 AM, Zak Brighton Knight
-<zakbrightonknight@gmail.com> wrote:
->
-> By default, the MCE init code will attempt to set MCi_CTL for all MCA
-> banks on a CPU. This includes unused MCA banks which are read-as-zero
-> (RAZ) and writes-ignored (WI). The init code will check for this by
-> reading back the MCi_CTL register. If no bits are set, then the bank is
-> marked as "not initialized".
->
-> However, "not initialized" only affects the MCE sysfs interface and
-> later writes to MCi_CTL. The bank's "ctl" value is still set, and this
-> is checked in the MCE polling functions.
->
-> Normally this is benign, since an unused bank would return '0' for
-> MCi_STATUS. But in some cases, the MCi_STATUS register will have a value
-> with the "Valid" bit set. And this results in logging bogus errors.
-> They're determined to be bogus based on the combination of status bits
-> set. Also, they are logged from MCA banks that have an MCA_IPID value of
-> '0', i.e. reserved/unused.
->
-> Clear a bank's "ctl" value during SMCA init for unused banks. This will
-> save an unnecessary MSR read during normal operation, and it will avoid
-> logging bogus error values that may be present on some systems.
->
-> Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
-> Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
-> Cc: stable@vger.kernel.org
-> ---
-> v2:
-> - Changed commit message based on feedback
-> - Shorten the code comment to Yazen's wording.
-> - Move the background and the test results below the cut.
-> - Add Yazen's Reviewed-by.
-> - Rebase on today's tip master. The code itself is the same as in v1.
->
-> v1: https://lore.kernel.org/all/20261107111211.578991-1-zakbrightonknight@gmail.com/
->
-> Thanks to Yazen for the review and the new commit message.
->
-> The background from v1. On a Ryzen 9 5900X (family 19h model 21h) the
-> kernel logs a bogus "System Fatal error" every week or two. It always
-> comes from CPU 1 and from a bank that CPU doesn't have.
->
->   mce: [Hardware Error]: Machine check events logged
->   [Hardware Error]: System Fatal error.
->   [Hardware Error]: CPU:1 (19:21:2) MC14_STATUS[Over|UE|MiscV|AddrV|PCC|SyndV|UECC|Deferred|Poison|Scrub]: 0xffffffff8b416928
->   [Hardware Error]: Error Addr: 0x0000000000000000
->   [Hardware Error]: IPID: 0x0000000000000000, Syndrome: 0x0000000000000000
->   [Hardware Error]: Bank 14 is reserved.
->   [Hardware Error]: cache level: RESV, tx: GEN
->
-> Only CPU 0 has the shared banks like L3, UMC and PSP. On the other CPUs
-> banks 4 and 7-27 are unused. On CPU 1 their MCA_STATUS and MCA_DESTAT
-> now and then return a non-zero value. The values look like memory
-> contents rather than error status. They include page table entries,
-> instruction bytes and kernel pointers. If bit 63 happens to be set the
-> value gets logged. This machine logged 39 of them between July 2025 and
-> October 2026. Owners of other Zen3 desktop parts (5800X, 5800X3D and
-> 5950X) report the same thing, also always from CPU 1. Commit
-> 0422b07bc4c2 ("x86/mce/amd: Filter bogus hardware errors on Zen3
-> clients") filters a related signature but only on Cezanne A0.
->
-> The junk can reach more than the log. On 24 Oct 2025 one of these
-> records came out as a deferred error with AddrV set. The kernel then
-> tried to take page 0 out of use.
->
->   Memory failure: 0x0: unhandlable page.
->   Memory failure: 0x0: recovery action for get hwpoison page: Ignored
->   [Hardware Error]: Deferred error, no action required.
->   [Hardware Error]: CPU:1 (19:21:2) MC9_STATUS[-|-|-|AddrV|-|-|UECC|Deferred|Poison|-]: 0x84453c75c085c589
->   [Hardware Error]: Error Addr: 0x0000000000000000
->   [Hardware Error]: IPID: 0x0000000000000000
->   [Hardware Error]: Bank 9 is reserved.
->
-> It did no harm only because the address read as zero.
->
-> The testing is the same as for v1 because the code hasn't changed. With
-> check_interval set to 1 second, stock 7.2.11 logged 34 bogus records in
-> 22 hours. The same change on 7.2.13 logged none in 8 hours 10 minutes,
-> where about 12.5 were expected. Reading the unused banks directly
-> through /dev/cpu/*/msr shows that CPU 1 still returns junk under the
-> patch. So the clean run is down to the patch. Updating the BIOS to 1.D3
-> doesn't fix it. The full test notes and links to the other reports are
-> in v1. This version builds without warnings with W=1 on tip master.
->
-> There is no Fixes: tag. Every bank up to MCG_CAP[Count] has been
-> polled since long before SMCA. The v1 notes list the two closest
-> commits.
->
-> mce_no_way_out() reads every bank whatever its ctl. So junk there
-> during a real #MC on CPU 1 could turn it into a panic. CPU 1 here still
-> returns junk from these banks about once every few million reads. I can
-> test a change there if that helps.
->
-> Claude Code (Anthropic) did the log analysis and wrote the code change,
-> the v1 changelog and the test scripts. I ran the test kernels and the
-> probe on this machine.
->
->  arch/x86/kernel/cpu/mce/amd.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/arch/x86/kernel/cpu/mce/amd.c b/arch/x86/kernel/cpu/mce/amd.c
-> index 1cc20b855b7e..9e6fe5798181 100644
-> --- a/arch/x86/kernel/cpu/mce/amd.c
-> +++ b/arch/x86/kernel/cpu/mce/amd.c
-> @@ -345,6 +345,10 @@ static void smca_configure(unsigned int bank, unsigned int cpu)
->         hwid_mcatype = HWID_MCATYPE(val.h & MCI_IPID_HWID,
->                                     (val.h & MCI_IPID_MCATYPE) >> 16);
->
-> +       /* Skip init for unused banks */
-> +       if (!hwid_mcatype)
-> +               this_cpu_ptr(mce_banks_array)[bank].ctl = 0;
-> +
->         for (i = 0; i < ARRAY_SIZE(smca_hwid_mcatypes); i++) {
->                 s_hwid = &smca_hwid_mcatypes[i];
->
->
-> base-commit: be3c65835ade4d487ccbeb08c827662db09ee7e2
-> --
-> 2.56.0
->
+Fixes: 95c513ec84f7 ("ACPI: Add Time and Alarm Device (TAD) driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Cemin <dcemin@nvidia.com>
+---
+ drivers/acpi/acpi_tad.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
+index 5fcb0bee3710..981506df808c 100644
+--- a/drivers/acpi/acpi_tad.c
++++ b/drivers/acpi/acpi_tad.c
+@@ -135,7 +135,7 @@ static int acpi_tad_evaluate_grt(struct device *dev, struct acpi_tad_rt *rt)
+ 	guard(mutex)(&acpi_tad_aml_lock);
+ 
+ 	status = acpi_evaluate_object(handle, "_GRT", NULL, &output);
+-	if (ACPI_SUCCESS(status)) {
++	if (ACPI_SUCCESS(status) && output.pointer) {
+ 		union acpi_object *out_obj;
+ 
+ 		out_obj = output.pointer;
+-- 
+2.56.1
+
