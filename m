@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796710019;
-	b=kbm57YhqDwM0xkakOI2R5ogLfxPEcR8Qndqbm+q4CFfKDpIPT8th1wq0+VvoknelDKVO
-	 QWS97KB/ErP8gBs6uwNGcRUYi0O3441IYww59j5Xj6+QIVO0C8K3ox5+OqzooOmgh7iU6
-	 c2lxpyMKgsLnugvBh7LnNAtlfneMJhkv8+ttYt+xHZPHNfVpDzWfU/L1IFUEhCNh4Wp/n
-	 7899DjwgyotNpjpBy0X30ctJnnNRepi+HSC8jlSem4nRasPRXTPZ/RRPd5oBjK2EmTDfZ
-	 7/IeEnBzoywLLU7UgYtoSFt2DVOYy443uyeQBGLfS9Xjb3ubVWQ4t3PlpKZI+eTIRag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710019;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hlrQJOZgrNuqmqJyY+lynq44jCFKBb7TqcjPendq4lA=;
-	b=EM5vNkx5Lj/RcVwH3lsbjM5ZWY+V+JfSYN2UYt67NK4NEwp5+6jVHrFMDmtAHmN62d/x
-	 PLu9mYI6+suwao0TFxZBzY4YXwEACZZL8SuDgIkeWF9QH7TBr435B36ek6yp2V4gjldbV
-	 0dXOKgPpaslwC4x2QtnrTMsJdiyuGQD+ZwNKD04KdE3hZNnbEH5pwsqNas+eCQekVJM0x
-	 Mh1AlXFjNYJ++vD6E92eq/x/+ccsw4jSUv/54spQWR47Xi2g/kHC4Y+Fuxaspd+4AlhJR
-	 gv7rx5yoQQPVNSiDg04PzSyFbh0Ws2zNGOiYqbSrtHJEDziVijsGkEBwOSwUtW1Gmsw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NN6nf7+C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796710250;
+	b=eh4Ai4RYB8up99kniDP5i5uJtGFSG+4Xj8yvY06Mzc3VGVEQrQGrV8Kw0XeD906csVon
+	 mkQZ33jRCJ3wlso+yeEC+JV4181KdFzNjVtTDWZFpJaobPKVx1qPnm4qxIiXtOzBo6G3X
+	 B3Ytq5vQe7x5NPuw36+6w9y2cjS1skwPmQYOX4wkZ1QvBUp3F5X8vXF1ODj4KvM86NUV5
+	 gcJpeBIYmdDUrB6wPMd/ZWX6iRVUtKIG34dAT7ipqqQMZhxWYEXx/sdge+wl4wBro1ish
+	 Egl8fhs4bcK+igJmlMjo014G9GX2h2PW2dWm+q6bcheS9v5P7KQU1DQacRU0lA5qG3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710250;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0h1Wq0HHrqbw0iF0LHBU48/+yyq61t6bNuCz9sbZMd8=;
+	b=mA7BxYyIGMxaItbkUeI9/u/9hEB9kDTPku7R4R9sIw2gjRksXl/Sdil7+KOqa5Ye9BnL
+	 Z1GaM+WS773X+o5G9PTBL/s2fL6ftXiaOxaDldxvg94uMz9dwPnVkmI3bmE706l1PM3sF
+	 Z5RMV4gWsVKWDa32xv00zY851aTtQTh5XuMNVf/fQF+/xMIysOJKcBF7ORR0CftlXPJwt
+	 hT1wD8YHSNtNV3agDZDkGeBvyuvXmTkpkUcSszd/+vnYmV6zPbLUoxbmWjrxSnm7OjHzQ
+	 hahFtj7v83jMVHVZL6D0tz63s08x9XkX3YlJtoiV1J6qyngXHjsMY/5LP9+mB9Lo6jw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=M1iXF4mc;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A763F606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A763F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE475606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:10:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE475606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NN6nf7+C
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a4128725so257822e87.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:06:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796710016; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EArjLqcPgaV5xW/6tyUucaVPnab2ylXlc1/OtAmXin/oWuHca/gUbcqO820JthKAS3
-         YZYoBe+HrrvpfmNGcOArl/dg4WlNWazEuy+ho86Letdri3d5bh041FABAUoZJ25oR0RA
-         wyXyntdUD1OslDfdrLj/uSf0TQmm1X3Edu9R5rm3haM6r9EH+qWFbvLccK5cTWMyjWpI
-         UX10BMpBrblnRGyo+loRR/dZFb9nNf6NsaaDi0zau4z+LAQ3AgNh7skSaDrwrNJQS0Ku
-         wAJhIwde3iqGD20joeAGaE4YVJHOpqjf6B6Ak93fK6/1Dg0Agy/Nr//HBDi+n1ND4X6u
-         weeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hlrQJOZgrNuqmqJyY+lynq44jCFKBb7TqcjPendq4lA=;
-        fh=fiXeoorMpbRwXSg9tLdbGzukmYZxohvM/N+n1N/08ps=;
-        b=j6szSzY/aafOdKcmHDB1eIQHsyUJullhPYiS7A5O5C98mXNgHkxKRTtA1QypYyO/bn
-         B8L65YbqlyZLP7N4QAA6bCv8GrxHBdh5H4UDGcfRBL2YkpYKPsSTymIzWLqMNKe7nwEt
-         FVWCWxaxAVFQAj7oBFBo633mFj/7T/Ct2YWqtvaB2NJOCTGCE+36gJIlnARlffVgcqv6
-         +Fkw+UGjBzFHOkoaY8EEzGcaGJQPTGe/hD9y8MNvyAAlUV45MI5PJtEvAfIKoHBr4cyp
-         4np+aJEyrP2siyIGpxX2G/TO36DR6Ar4eJ2/3XSjPrk+Y51qEGfXTwawtGTbVCkpQIvT
-         g8ZA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796710016; x=1797314816; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hlrQJOZgrNuqmqJyY+lynq44jCFKBb7TqcjPendq4lA=;
-        b=NN6nf7+C31LReB+WKUjXaZH62N2CrC1UOIGmpoRTtKnN5mVDn/b2c4R4UPBVJinyB2
-         kwzO3tmQNMNfB9CsFBR1dnHXE4XIvWq7kU5ygI1txuNep7ylRSyygoqGA5In/vrfqg98
-         iAv70UskS9pqbswTOb82ZuLjP2fjqCqwYZ5GoEizezEx+Ksz9j3Ayhpj4MffBMTPN8Ml
-         HaM28BTEqnLX+qfbhFLxLtURrJILg8lNuHvzJzAxnojrWqXySYO7M7HqJ/JEuGkzu37t
-         CeRe2oP8ZMuJC2H861KcPsZgXmmnL9P5fl6oTelkCK697bCVPykYKD5vYb3dMPlEmC1w
-         0Riw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796710016; x=1797314816;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hlrQJOZgrNuqmqJyY+lynq44jCFKBb7TqcjPendq4lA=;
-        b=VFvHZNOhrW52gx0xjuU0Hm3M969XHRcxHmHQct4OZaWhtEXO7kzBYsJ/z2bHrDsAYR
-         ZPuU9QnX0qRenpF84VCOwUSH95t+Nn9xgoqG+imxroNcczJfoXE8grAxw0RbRIQt1xOx
-         5w/VjdKYR5p6Suy4a+UQxk8eJP6XKKE1XsE4rQqMWAjd14DOO1pf5CG7MWoYN3XhRov8
-         bfr/ZkjLPvWLqsaj8VDL8Qbai7Z+qytp0+21mv5icEvQUoHxsOCiuuFO/DggN5/OJ+pP
-         GMRkh20+MHk267zolk5gaycqxSs/SMJxxFh36KQvO/l1fZAGPPlJI3kcoY8D/+pVLZu2
-         HT7A==
-X-Forwarded-Encrypted: i=1; AL+hErHaT4a3gX4GB7Q6/uuZ2rS93JRXpaQboVrpaonL9IAQYQapyehQnuhg97sRmyIyjd6/4uUh8F47nntkOVY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQn3nT8S9lbBTdy9SYEXjSQYidAa8Nk1mMa2PKRo/ztCUfXOoA
-	/JYEm7wikyUngpw0YtrQ/0LhKMkxFukc9Cto3/rIW8mdiIu4sYpIPZnO0MVmqp6vrsHJvuWDeRY
-	aBuJKg1lIJmO5LC1ZEAQEsP6dzy5z9Hg=
-X-Gm-Gg: AZFdTZemacK+MrOv96PZXi0sGsbdJg83nnAqnnoX83ChG153Pz17ZrvStg6S5H2qix/
-	P9RU9RwlJUKbiiEDXcAEkvKXSHZnW05YyrNyLr0qJnDyhjbLMSxB3AlFv2JrRQRIb8tuLjTScMS
-	OeBlbA04nuh1sLNrgilQMX2q6/PhhPXH7GlppEOZ7VDVcyRx6gHRc0Jj9zokLZ19uBvbRdtlV/v
-	RE5Jz1ddUynHGd5TisYWLs+52ZT82+PePkR1M0sCJidiSbSz/pnR84g34tabgbfNqZu6iZxiB3/
-	0wZLfqOvMSBnkHzA/+hTmqYLo4Oy9iJp2qCy1+EQw/deuuSCNhKosIINDAmFT9/69bbmMOTK3ie
-	VeqwSJCDjzOCGJKG2usHIWyfLs4s2DVPa6MgF
-X-Received: by 2002:a05:6512:33d6:b0:5c3:3b2f:dc6c with SMTP id
- 2adb3069b0e04-5c38616c239mr3288047e87.16.1796710016394; Mon, 07 Dec 2026
- 22:06:56 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=M1iXF4mc
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796710246; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=0h1Wq0HHrqbw0iF0LHBU48/+yyq61t6bNuCz9sbZMd8=;
+	b=M1iXF4mc4g7y0srAic59Co4VwXwQFfLLm6GimYHqUNjUqnWizNHIei2MzQ+g+8in1NC8Rgpm7ldOCN7CpsJK3KGfEKWeweB9oB3Q7bPUfxCqcx6Rts8m490fOmf5JJmuy9Y5hVyffhenc40IVwfbjCms7pJENGuVU6aU5MVAleU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGg3sZ2_1796710234;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGg3sZ2_1796710234 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 14:10:46 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: joro@8bytes.org,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	will@kernel.org,
+	robin.murphy@arm.com
+Cc: iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iommu/amd: Invalidate stale IRTEs when enabling IRTCacheDis
+Date: Tue,  8 Dec 2026 14:10:34 +0800
+Message-ID: <20261208061034.1568498-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,213 +63,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-6-kanchanapsridhar2026@gmail.com> <axb6gMP7W6ZCgrXS@google.com>
-In-Reply-To: <axb6gMP7W6ZCgrXS@google.com>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Mon, 7 Dec 2026 22:06:43 -0800
-X-Gm-Features: Aa3M54rLc4NggX74rDi7F4eRLHEOLZoNPxlLHdNWxQV_YT2mbVphxA58KEUAG3A
-Message-ID: <CACpmpoeP1kHDPEr01hPBSsHXxgMeuRPcpEBV85-U4dyd9h8fVA@mail.gmail.com>
-Subject: Re: [PATCH v5 5/9] mm: zswap: Store the folio's node id in the zswap_entry.
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
-	senozhatsky@chromium.org, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 10:29=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
->
-> On Mon, Nov 30, 2026 at 09:37:07PM -0800, Kanchana P. Sridhar wrote:
->
-> Please drop the '.' at the end of the subject.
+When IRTCacheDis (MMIO Control bit 59) is enabled, the AMD IOMMU stops
+caching IRTEs, so software may modify them without issuing
+INVALIDATE_INTERRUPT_TABLE commands.  However, per the spec, "writing
+this register to 1 does not invalidate prior cached IRTEs.  Software
+must invalidate those using appropriate invalidation commands."
 
-Done.
+The driver violates this requirement.  iommu_enable_irtcachedis() sets
+iommu->irtcachedis_enabled = true, and amd_iommu_flush_irt_all() then
+short-circuits on that flag ("if (iommu->irtcachedis_enabled) return"),
+so the subsequent amd_iommu_flush_all_caches() never invalidates the
+IRT on hardware without FEATURE_IA.  Any IRTEs cached before bit 59 was
+set survive indefinitely, and runtime IRTE reprogramming via
+modify_irte()/modify_irte_ga() is short-circuited by the same flag, so
+stale entries are never replaced.
 
->
-> > When storing a folio in zswap, save the folio's node id in the zswap
-> > entry instead of relying on the zswap_entry being allocated on the same
-> > node. This enables optimizations such as batch allocation of zswap
-> > entries for large folios using kmem_cache_alloc_bulk() that does not
-> > support specifying a node id.
-> >
-> > Accordingly, replace the SLUB allocation in zswap_entry_cache_alloc() t=
-o
-> > be node-agnostic.
-> >
-> > The size of the zswap_entry remains unchanged as 'referenced' is lumped
-> > in with the 'length' (as it doesn't need a full unsigned int anyway).
-> > A build time assertion checks for the zswap_entry's 'length' bitfield
-> > being large enough to represent PAGE_SIZE, which can be 256KB on some
-> > architectures.
-> >
-> > Suggested-by: Nhat Pham <nphamcs@gmail.com>
-> > Suggested-by: Yosry Ahmed <yosry.ahmed@linux.dev>
-> > Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
-> > Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
-> > ---
-> >  mm/zswap.c | 33 ++++++++++++++++++---------------
-> >  1 file changed, 18 insertions(+), 15 deletions(-)
-> >
-> > diff --git a/mm/zswap.c b/mm/zswap.c
-> > index 9ee20b576eff..cdca497ef8db 100644
-> > --- a/mm/zswap.c
-> > +++ b/mm/zswap.c
-> > @@ -181,6 +181,7 @@ struct zswap_pool {
-> >   */
-> >  #define ZSWAP_FIRST_POOL_ID 1
-> >  #define ZSWAP_MAX_POOL_ID U8_MAX
-> > +#define ZSWAP_MAX_COMPR_LENGTH_SHIFT 19U
->
-> Why SHIFT? I think BITS is clearer? ZSWAP_COMPRESSED_LENGTH_BITS?
+This affects every path that calls iommu_enable_irtcachedis():
 
-Changed this in v6, as follows:
+ - kdump reuse: IOMMU_EN stays 1 and devices keep delivering interrupts,
+   so IRTEs from the crashed kernel are cached and never flushed.  Device
+   interrupts are routed to vectors/CPUs of the crashed kernel, causing
+   interrupt loss that may prevent vmcore capture.
 
-#define ZSWAP_COMPRESSED_LENGTH_BITS (PAGE_SHIFT + 1)
+ - S3/lapic resume: iommu_disable() clears the hardware bit but not the
+   software flag.  On resume, early_enable_iommu() sets IOMMU_EN=1 before
+   re-setting bit 59, opening a window where IRTEs are cached again; the
+   flush is then short-circuited by the flag left over from the previous
+   boot.
 
-along with a static_assert to ensure the bitfield length effectively
-does the packing.
+Fix this inside iommu_enable_irtcachedis() so all call sites are covered:
 
->
-> >  static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOC=
-K_BH);
-> >  static struct zswap_pool __rcu *zswap_current_pool;
-> >
-> > @@ -207,15 +208,19 @@ static struct shrinker *zswap_shrinker;
-> >   *              logic if referenced is unset. See comments in the shri=
-nker
-> >   *              section for context.
-> >   * pool_idx - id of the zswap_pool that the entry's data is in.
-> > + * nid - NUMA node id of the original page of this zswap entry.
-> >   * handle - zsmalloc allocation handle that stores the compressed page=
- data
-> >   * objcg - the obj_cgroup that the compressed memory is charged to
-> >   * lru - handle to the pool's lru used to evict pages.
-> >   */
-> >  struct zswap_entry {
-> >       swp_entry_t swpentry;
-> > -     unsigned int length;
-> > -     bool referenced;
-> > -     u8 pool_idx;
-> > +     struct {
-> > +             unsigned int length:ZSWAP_MAX_COMPR_LENGTH_SHIFT;
-> > +             bool referenced:1U;
-> > +             u8 pool_idx;
-> > +     };
->
-> Why do we need an anonymous struct here?
+ 1. Clear the software flag on entry, so the flush is never
+    short-circuited by a stale value (e.g. across S3 resume).
+ 2. Set the IRTCacheDis hardware bit (hardware stops caching new IRTEs).
+ 3. Flush stale cached IRTEs while the flag is still clear.  Skip this on
+    FEATURE_IA hardware, where the caller's amd_iommu_flush_all_caches()
+    issues INVALIDATE_IOMMU_ALL that already empties the IRTE cache.
+ 4. Set the software flag to enable the runtime flush bypass.
 
-It was as per a prior code review comment (I think). Anyway, I have deleted=
- it.
+Invalidation commands only execute when IommuEn=1 and CmdBufEn=1, so
+also reorder early_enable_iommu() to call iommu_enable_irtcachedis()
+after iommu_enable().  This is safe because the device table is already
+programmed at that point.
 
->
-> > +     int nid;
-> >       struct zs_handle handle;
-> >       struct obj_cgroup *objcg;
-> >       struct list_head lru;
-> > @@ -680,14 +685,8 @@ static int zswap_enabled_param_set(const char *val=
-,
-> >  * lru functions
-> >  **********************************/
-> >
-> > -static inline int entry_to_nid(struct zswap_entry *entry)
-> > -{
-> > -     return page_to_nid(virt_to_page(entry));
-> > -}
-> > -
-> >  static void zswap_lru_add(struct zswap_entry *entry)
-> >  {
-> > -     int nid =3D entry_to_nid(entry);
-> >       struct mem_cgroup *memcg;
-> >
-> >       /*
-> > @@ -704,19 +703,18 @@ static void zswap_lru_add(struct zswap_entry *ent=
-ry)
-> >       rcu_read_lock();
-> >       memcg =3D obj_cgroup_memcg(entry->objcg);
-> >       /* will always succeed */
-> > -     list_lru_add(&zswap_list_lru, &entry->lru, nid, memcg);
-> > +     list_lru_add(&zswap_list_lru, &entry->lru, entry->nid, memcg);
-> >       rcu_read_unlock();
-> >  }
-> >
-> >  static void zswap_lru_del(struct zswap_entry *entry)
-> >  {
-> > -     int nid =3D entry_to_nid(entry);
-> >       struct mem_cgroup *memcg;
-> >
-> >       rcu_read_lock();
-> >       memcg =3D obj_cgroup_memcg(entry->objcg);
-> >       /* will always succeed */
-> > -     list_lru_del(&zswap_list_lru, &entry->lru, nid, memcg);
-> > +     list_lru_del(&zswap_list_lru, &entry->lru, entry->nid, memcg);
-> >       rcu_read_unlock();
-> >  }
-> >
-> > @@ -764,10 +762,11 @@ void zswap_memcg_offline_cleanup(struct mem_cgrou=
-p *memcg)
-> >  **********************************/
-> >  static struct kmem_cache *zswap_entry_cache;
-> >
-> > -static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp, int nid)
-> > +static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp)
-> >  {
-> >       struct zswap_entry *entry;
-> > -     entry =3D kmem_cache_alloc_node(zswap_entry_cache, gfp, nid);
-> > +
-> > +     entry =3D kmem_cache_alloc(zswap_entry_cache, gfp);
-> >       if (!entry)
-> >               return NULL;
-> >       zs_handle_init(&entry->handle);
-> > @@ -1537,9 +1536,10 @@ static bool zswap_store_page(struct folio *folio=
-, long index,
-> >  {
-> >       swp_entry_t page_swpentry =3D folio_swap_entry(folio, index);
-> >       struct zswap_entry *entry, *old;
-> > +     int nid =3D folio_nid(folio);
-> >
-> >       /* allocate entry */
-> > -     entry =3D zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
-> > +     entry =3D zswap_entry_cache_alloc(GFP_KERNEL);
-> >       if (!entry) {
-> >               zswap_reject_kmemcache_fail++;
-> >               return false;
-> > @@ -1554,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio,=
- long index,
-> >        * to an unrelated live pool.
-> >        */
-> >       entry->pool_idx =3D pool->idx;
-> > +     entry->nid =3D nid;
->
-> nid is only used here AFAICT, so just call folio_nid() here.
+Make amd_iommu_flush_irt_all() non-static and declare it in amd_iommu.h
+so init.c can invoke the flush.
 
-I would like to avoid calling folio_nid() for every batch, to minimize comp=
-utes.
+Fixes: 66419036f68a ("iommu/amd: Introduce Disable IRTE Caching Support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+---
+ drivers/iommu/amd/amd_iommu.h |  1 +
+ drivers/iommu/amd/init.c      | 36 +++++++++++++++++++++++++++++++----
+ drivers/iommu/amd/iommu.c     |  2 +-
+ 3 files changed, 34 insertions(+), 5 deletions(-)
 
->
-> >
-> >       old =3D xa_store(swap_zswap_tree(page_swpentry),
-> >                      swp_offset(page_swpentry),
-> > @@ -1928,6 +1929,8 @@ static int zswap_setup(void)
-> >       struct zswap_pool *pool;
-> >       int ret;
-> >
-> > +     BUILD_BUG_ON(ZSWAP_MAX_COMPR_LENGTH_SHIFT <=3D PAGE_SHIFT);
->
-> It's probably clearer if we put this where the entry length is assigned?
-> Or use a static assert right after the zswap_entry definition?
+diff --git a/drivers/iommu/amd/amd_iommu.h b/drivers/iommu/amd/amd_iommu.h
+index 29355810db7c..ffd589807587 100644
+--- a/drivers/iommu/amd/amd_iommu.h
++++ b/drivers/iommu/amd/amd_iommu.h
+@@ -89,6 +89,7 @@ int amd_iommu_complete_ppr(struct device *dev, u32 pasid, int status, int tag);
+  * the IOMMU used by this driver.
+  */
+ void amd_iommu_flush_all_caches(struct amd_iommu *iommu);
++void amd_iommu_flush_irt_all(struct amd_iommu *iommu);
+ void amd_iommu_domain_flush_pages(struct protection_domain *domain,
+ 				  u64 address, u64 last, u32 flags);
+ void amd_iommu_dev_flush_pasid_pages(struct iommu_dev_data *dev_data,
+diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+index 58f63298493b..24092f9aa29a 100644
+--- a/drivers/iommu/amd/init.c
++++ b/drivers/iommu/amd/init.c
+@@ -2975,16 +2975,42 @@ static void iommu_enable_irtcachedis(struct amd_iommu *iommu)
+ 	if (!amd_iommu_irtcachedis)
+ 		return;
+ 
++	/*
++	 * Clear the software flag first.  It may still be set from a
++	 * previous run of this function: S3/lapic resume re-invokes it via
++	 * early_enable_iommu() after iommu_disable() cleared the hardware
++	 * bit but left the flag set.  Clearing it here guarantees the flush
++	 * below is not short-circuited by amd_iommu_flush_irt_all().
++	 */
++	iommu->irtcachedis_enabled = false;
++
+ 	/*
+ 	 * Note:
+-	 * The support for IRTCacheDis feature is dertermined by
++	 * The support for IRTCacheDis feature is determined by
+ 	 * checking if the bit is writable.
++	 *
++	 * Per AMD IOMMU spec, writing 1 to IRTCacheDis does not invalidate
++	 * prior cached IRTEs; software must invalidate them with
++	 * INVALIDATE_INTERRUPT_TABLE commands, which only execute when
++	 * IommuEn=1 and CmdBufEn=1.  Flush the stale entries here, after
++	 * the bit is set (hardware stops caching new IRTEs) and before the
++	 * software flag is set (so amd_iommu_flush_irt_all() does not
++	 * short-circuit).
++	 *
++	 * On FEATURE_IA hardware the caller's subsequent
++	 * amd_iommu_flush_all_caches() issues INVALIDATE_IOMMU_ALL, which
++	 * already empties the IRTE cache (spec 2.4.8), so skip the
++	 * per-device walk there to avoid up to 65536 redundant commands on
++	 * the boot critical path.
+ 	 */
+ 	iommu_feature_enable(iommu, CONTROL_IRTCACHEDIS);
+-	ctrl = readq(iommu->mmio_base +  MMIO_CONTROL_OFFSET);
++	ctrl = readq(iommu->mmio_base + MMIO_CONTROL_OFFSET);
+ 	ctrl &= (1ULL << CONTROL_IRTCACHEDIS);
+-	if (ctrl)
++	if (ctrl) {
++		if (!check_feature(FEATURE_IA))
++			amd_iommu_flush_irt_all(iommu);
+ 		iommu->irtcachedis_enabled = true;
++	}
+ 	pr_info("iommu%d (%#06x) : IRT cache is %s\n",
+ 		iommu->index, iommu->devid,
+ 		iommu->irtcachedis_enabled ? "disabled" : "enabled");
+@@ -3010,9 +3036,10 @@ static void early_enable_iommu(struct amd_iommu *iommu)
+ 	iommu_enable_gt(iommu);
+ 	iommu_enable_ga(iommu);
+ 	iommu_enable_xt(iommu);
+-	iommu_enable_irtcachedis(iommu);
+ 	iommu_enable_2k_int(iommu);
+ 	iommu_enable(iommu);
++	/* Needs IommuEn=1: invalidation commands only execute then */
++	iommu_enable_irtcachedis(iommu);
+ 	amd_iommu_flush_all_caches(iommu);
+ }
+ 
+@@ -3071,6 +3098,7 @@ static void early_enable_iommus(void)
+ 			iommu_enable_command_buffer(iommu);
+ 			iommu_enable_ga(iommu);
+ 			iommu_enable_xt(iommu);
++			/* Contains the IRT cache flush internally */
+ 			iommu_enable_irtcachedis(iommu);
+ 			iommu_enable_2k_int(iommu);
+ 			iommu_set_device_table(iommu);
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 0f04013f590d..af883837f09a 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -1612,7 +1612,7 @@ static void iommu_flush_irt(struct amd_iommu *iommu, u16 devid)
+ 	iommu_queue_command(iommu, &cmd);
+ }
+ 
+-static void amd_iommu_flush_irt_all(struct amd_iommu *iommu)
++void amd_iommu_flush_irt_all(struct amd_iommu *iommu)
+ {
+ 	u32 devid;
+ 	u16 last_bdf = iommu->pci_seg->last_bdf;
+-- 
+2.43.7
 
-Resolved.
-
->
-> > +
-> >       zswap_entry_cache =3D KMEM_CACHE(zswap_entry, 0);
-> >       if (!zswap_entry_cache) {
-> >               pr_err("entry cache creation failed\n");
-> > --
-> > 2.39.5
-> >
