@@ -1,66 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.237
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768570;
-	b=UlubHfZ+0mVM91rN5dxIK1pRmj8/iXQiWZA++0s2FnZ4LkXtGWtav+hkhBGx/A6VO1N0
-	 +Y3RnADcWC3cabuSk2tq66hEGZsZ4Q++iTHJH0VQwNl9Q2JIZuSHF+1101y9O/HPp+kHL
-	 bsVt4UiAGwTvFrLnNDTarCGBfZ5BGd6pjGTs1+Sh9o5RvEBd+K5Uz+ISoMGmtGASIMZK3
-	 LHDDDWNSaP6nK5U2vhum+/FBMCRtWle3CiDCUekRdp+W4+02k00EO7lvecAJTFFDcu+Zr
-	 2Qz6WEm156gcIjsjLySj+gFhUfoAd1qB8X6O39V6LoPCZbbgbGV7VlldI1M+0quIx3A==
+	t=1796768655;
+	b=Pp4/c7D/k1E1rIOLZqso9mBWKQ50ME/xEt4mK8/sUcrZIC3yV3bL4u58h+r706V+gTlA
+	 X6GykfjErlfv9/UaTnpCGNKtTmDpLNJgu4YqMOwLwlkrgNdV1WOK9vooGEJRLldlYJ4nW
+	 M29uljgyv4FG35Vv/wXaZoGKkZyAxK0l5y7Q1uDh4pKfFQM+1ZQWiCBw1CVS4JED1AKTt
+	 GmVDYxVNKVTCGqCGUJJ1zv26wHRZrHoWVVzDEUd6xd7NmQrecoe8PNwTGOKf8e8AmI3uj
+	 p9aFH8eSAXXaDtP6dao5Rju4bx7Lpgd7whWaqrR99Fg8d8rdOHsu5MC4dYWwaIuJd1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768570;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=kAT5uXBMj8Rq0uVwTsqzITNavDCXTlQMVI5BB5LYClk=;
-	b=sL8FMOv97IdSP4Ipt2HdiZNvSeEoHoxZ8r8IK9/ttujDOiDHulrEtxRIIF1XCUsIbsng
-	 0It86In9QoV4piJV0DG2LOPnEpz/nisBhccRiKaPATn7ZwLICS6bgI8KSRACzHDqt5E+q
-	 up7BcyssKM57jQ/I1wcrR6coe8cTXfLuSJgkNcBXij2sCtbRri4KKFgJiMgQnP9vMc9+1
-	 Shp39uZlUiOGnJRz7NV1DJKpt5yrA6hfskiN2JW6GsUXbS03ve95mUzQvt6QN89PEkTLi
-	 WtZY7E0XwonIizqsSJUblDi+vflqACrEqvPP8kFeuArgkq24neLEJ7yYeHxX9ZnKobQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768655;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PBtNUSo7aygUXb4D75VczFz7n592G05zHlwMNWhtrmA=;
+	b=4gy8nwgkd65SR89c8kPJgiMldyLWFmJwFzr0885Qn86gBACd6txomeXtCI84zq7Sspj7
+	 unPznUkRQLqsoOpHHJoiElxIMohDu5pjaL1UrNd3E3zCl9Bh7TbNyXYpC+osdUwQX5Iw9
+	 Ko1O3RjOzwO1PiswNIkie6cIai3CVqVAOhJkQi+/Bcu7154ZLPDAcwDqBvRTF4qVMbCqZ
+	 Hyx3xsxWYM8sh1l+kXo9b2bk7Sk4cTjTijA4E3hTYFZmli8X5GR/TBmrQ1v/YRzFN8F1X
+	 8z25k+U0Dtz23IjbuXoP0t3r67Ar1koIBigLhpSFL3QNq1phg9kkxd5e4Gnzk8dURAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wn04PyRo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qTW2lrRs;
+	arc=none smtp.remote-ip=91.218.175.237
+Received: from mta0.migadu.com (out-237.mta0.migadu.com [91.218.175.237])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5B860A2601;
-	Tue,  8 Dec 2026 22:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E49606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:24:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E49606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wn04PyRo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23CC01F00A14;
-	Tue,  8 Dec 2026 22:22:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768569;
-	bh=kAT5uXBMj8Rq0uVwTsqzITNavDCXTlQMVI5BB5LYClk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Wn04PyRo2UJHi+hj9iYsVuQ/CLxHoeshUR2br0EqVdvA/gI9MwDasb3aITr6h3RT4
-	 bxmdCHPnxhOK2yGS5fqoDBQwTVQmRLSliHYmRmcVyEyr5C/n5aFmtboZYOsJMIx1cc
-	 wI7st82JH8HVqvo9EBawgnmrb5deEwQCoro/y5O7oKIipHvRi4aoAsvb19Lneur/RL
-	 JiuFGp/Atw6S6BuTWseBeluPB21fZoE6TkAwudU4rvAvnlSRX489kOSUIHptQm0Bwm
-	 NlHFxzevrtrDgJYG6bwOdouN8y6k6vQ7LrR8KTDDcrCLJrnqNLu8dISE/tiu6pNPhZ
-	 eXGUcEfMqMuxQ==
-Subject: Re: [PATCH net v2 10/10] ice: fix unsigned stat widths
-From: netdev-bot+sashiko@kernel.org
-To: poros@redhat.com
-Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- henry.w.tieman@intel.com, anirudh.venkataramanan@intel.com,
- michal.swiatkowski@linux.intel.com, jbrandeb@kernel.org,
- preethi.banala@intel.com, kiran.patil@intel.com, dan.nowlin@intel.com,
- stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com,
- aleksandr.loktionov@intel.com, ivecera@redhat.com
-Date: Tue, 08 Dec 2026 22:22:47 +0000
-Message-ID: <179676856765.3148.11442989339714218933@kernel.org>
-In-Reply-To: <20261207102028.1027184-11-poros@redhat.com>
-References: <20261207102028.1027184-11-poros@redhat.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qTW2lrRs
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Fmt4wLBKky1d71tqhM/snkQkHJuOMUfr+ySAvBsb8qc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796768652; v=1; x=1797373452;
+ b=qTW2lrRs55OJ7w7ZxTiFuV/StLhSYWqgUweFec67LPvT80/H1fooflhL/j0CnhWUlLjqC7Jz
+ Hzh3jP+/fj5Jblz3viM+m/6e0CjC2M504fNgG1RtRpj5c69VGvGmeV7WAVsSsSnNZ8SVryH8/mn
+ lGCxEfeJh7TufyH6II4PIs7g=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id f42d00e9e415f5ac;
+	Tue, 08 Dec 2026 22:24:11 +0000
+X-Mizu-Trace-ID: f42d00e9e415f5ac
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Al Viro <viro@zeniv.linux.org.uk>,
+	brauner@kernel.org,
+	jack@suse.cz,
+	gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	hawk@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	kas@kernel.org,
+	harry@kernel.org
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH 0/3] seq_file: start with a 4K buffer regardless of PAGE_SIZE
+Date: Tue,  8 Dec 2026 14:23:31 -0800
+Message-ID: <20261208222408.67218-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,100 +89,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+seq_file allocates a PAGE_SIZE buffer on the first read, so with 64K
+pages reading /proc/<pid>/stat or a cgroup file takes a 64K buffer, all
+zeroed with init_on_alloc.  On a 72-CPU arm64 host with 64K pages,
+99.4% of the seq files closed in 10 seconds had returned less than 4K.
 
-Low priority / nit picks for your consideration:
+In a 64K-page KVM guest on such a host, the series makes an open, read
+and close of /proc/self/stat 15% faster (2840 to 2405 ns), of
+/proc/self/status 11% faster (3923 to 3480 ns) and of cgroup.stat 14%
+faster (3075 to 2638 ns).  Nearly all of that is the zeroing: with
+init_on_alloc=0 the difference is under 20 ns.
 
-- [Low] This patch makes vsi->tx_restart, vsi->tx_busy,
-  vsi->rx_buf_failed and vsi->rx_page_failed u64…
+Patch 1 fixes xt_hashlimit, whose ->show() fails reads with EPERM
+instead of letting the buffer grow once a hash bucket prints more than
+the first buffer.  That already happens at 4K with 4K pages, and would
+happen at 4K everywhere after patch 3.  It can go through the netfilter
+tree, as long as it lands before patch 3.
 
---
+Patch 2 lets the opener choose the first buffer size and has sysfs ask
+for PAGE_SIZE, which sysfs_kf_seq_show() needs.  Patch 3 makes 4K the
+default first buffer for the rest, as kernels with 4K pages already do;
+larger records grow the buffer by doubling, as they do there.  Patches 2
+and 3 are for the VFS tree; patch 2 also covers the SYSFS_NO_SPLICE ops
+from vfs-7.5.kernfs.
+ 
+Usama Arif (3):
+  netfilter: xt_hashlimit: don't fail reads of large hash buckets
+  seq_file: let the opener choose the first buffer size
+  seq_file: start with a 4K buffer regardless of PAGE_SIZE
 
-ice: fix unsigned stat widths
-
-This commit changes tx_restart, tx_busy, rx_buf_failed and rx_page_failed
-in struct ice_vsi from u32 to u64. ice_update_vsi_ring_stats() fills them
-with sums of 64-bit per-ring counters, and before this change the
-ethtool statistics wrapped at 2^32.
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-> index 432da05c48c08..a14e290ef27af 100644
-> --- a/drivers/net/ethernet/intel/ice/ice.h
-> +++ b/drivers/net/ethernet/intel/ice/ice.h
-> @@ -345,10 +345,10 @@ struct ice_vsi {
->  	u64 tx_linearize;
->  	DECLARE_BITMAP(state, ICE_VSI_STATE_NBITS);
->  	unsigned int current_netdev_flags;
-> -	u32 tx_restart;
-> -	u32 tx_busy;
-> -	u32 rx_buf_failed;
-> -	u32 rx_page_failed;
-> +	u64 tx_restart;
-> +	u64 tx_busy;
-> +	u64 rx_buf_failed;
-> +	u64 rx_page_failed;
-
-[Severity: Low]
-Can these widened fields be torn on 32-bit builds?
-
-ICE in Kconfig does not depend on 64BIT, and ice_osdep.h has a
-CONFIG_64BIT-off branch. On 32-bit, a u64 load or store is done as two
-32-bit accesses. The fields are still written and read with no
-u64_stats_sync, seqcount or lock.
-
-The writer is ice_update_vsi_ring_stats(), which does plain stores after
-rcu_read_unlock():
-
-drivers/net/ethernet/intel/ice/ice_main.c:ice_update_vsi_ring_stats() {
-    ...
-	rcu_read_unlock();
-
-	/* Save non-netdev (extended) stats */
-	vsi->tx_restart = tx_stats.tx_restart_q;
-	vsi->tx_busy = tx_stats.tx_busy;
-	vsi->tx_linearize = tx_stats.tx_linearize;
-	vsi->rx_buf_failed = rx_stats.rx_buf_failed;
-	vsi->rx_page_failed = rx_stats.rx_page_failed;
-    ...
-}
-
-Three paths reach this function, and they can run at the same time:
-
-  ice_watchdog_subtask()->ice_update_vsi_stats(), from the service task
-  __ice_get_ethtool_stats()->ice_update_vsi_stats(), under rtnl
-  ice_get_stats64(), which can be called without rtnl (/proc/net/dev)
-
-The reader is __ice_get_ethtool_stats(). Since sizeof_stat is now
-sizeof(u64), it takes the u64 branch:
-
-drivers/net/ethernet/intel/ice/ice_ethtool.c:__ice_get_ethtool_stats() {
-    ...
-	for (j = 0; j < ICE_VSI_STATS_LEN; j++) {
-		p = (char *)vsi + ice_gstrings_vsi_stats[j].stat_offset;
-		data[i++] = (ice_gstrings_vsi_stats[j].sizeof_stat ==
-			     sizeof(u64)) ? *(u64 *)p : *(u32 *)p;
-	}
-    ...
-}
-
-When a sum carries into the high word, a reader could combine the low
-half of one value with the high half of another. Two writers could also
-interleave their half-stores and leave a mixed value in the field until
-the next update.
-
-The effect is limited to a briefly wrong sample of tx_restart, tx_busy,
-rx_alloc_fail or rx_pg_alloc_fail. The neighbouring tx_linearize,
-eth_stats and net_stats fields already use the same unsynchronized u64
-pattern, and i40e does the same after commit 3b8428b84539. So this
-follows existing practice and does not need to block the patch.
-
-Would it be worth converting these counters to u64_stats_sync in a later
-change?
-
-[ ... ]
+ fs/seq_file.c                | 33 +++++++++++++++++++++------------
+ fs/sysfs/file.c              | 10 ++++++++++
+ include/linux/seq_file.h     | 15 +++++++++++++++
+ net/netfilter/xt_hashlimit.c |  6 +++---
+ 4 files changed, 49 insertions(+), 15 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207102028.1027184-1-poros%40redhat.com
+2.53.1-Meta
+
