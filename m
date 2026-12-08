@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691423;
-	b=Gwc63Ut5UmUeY6u1PiqYBHn47jpk1kneKXnG3kycYVkPLgnVJROieQil/iI5lli5VSD3
-	 mxunpOPIh/5kJ9mAhqZyY2Vnih6pTu8QIx7O/a0RZlu8DdtuK660sC9uHS1TEw043s/RA
-	 78o2blhSRXmC6WHTWGY4aXfT2wFMR2A46lf7CueFBzedfS0Ezm51qkEPmjhMOPs/Z+9OX
-	 vW/Ashs3QgE27+oNzFvI+iqU5nAihOeSwVMaVavveRI5GDfD1t5OF27CPEWMiO+lvwthJ
-	 otoMrl6x8HWKvRqprqROqppoySkNvOuoWJ+G01Zp7nw3E7tsO4j7JKcxKKCqHIFbU2w==
+	t=1796691421;
+	b=afw2MhZH9yoZ2UbbzUuaohO0MRtjqbH8KMIhmvQCLt/FX4EE2FP+tK3sScb0sb2Dp4iQ
+	 qOy7B1g2/aQJnQPLp0dpsO0TIz+j/XeXipz3GCVV86sSvjndyqzwieb/YHwReE13TH8li
+	 PFRRnY/Ryg3yfVGUYBZ4Ol4Gto+o2KR7Rbhjg4xs74symYYBs6ykg/rnLHoc9EBRk8BMh
+	 UTRP4ZwwEB45PnHi1VSHbJ1v3cSX5n03UjDwwA/2Iqjr9PWpeffBmWJ9Ns8lMD5XjZ5dA
+	 L7It8vX0YLMrkr5zTKc3n5wb4IirLNoGwkoSW/MRpuOY4EkZaS5inJEkmljK7X/Dm1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691421;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BbrURcTtAJjVpqjPbSWJJBSJzccHSGpFiqbPIwVUc3Q=;
-	b=MhHzY+AyA2A44fODUevDlfA+8GjId1O93Nc0FoCsSfS3UD4iMnb+NnoQ3O+xhe/dP4XG
-	 pg7V+Tc+Gqu7iYgWzOXuZ/imsd7nNkMqXadm3Fva48mi8zuCg7ZUPMRwAkPicEpM97puw
-	 HtyQVIRnrvjYhPhQCIcqj8I1u83v/BxvspUtt5/PByqrRkjRTTsB+RkeNuRnxm1Jp6zpT
-	 TvxKH1Ic9QKqUvciCyFijE55SA2TSHjbYZ5Dc6sDQL2odkPy3Hyw7K+VK2TXFHwxD7b+Z
-	 HbiUjSUDljo3h8yDWWPsfrbewueT9la2hzQzcjcZVBzCQMpkQkf5fKY9KY6ndp1vNCQ==
+	bh=Y7SJU9wZeW0fCLN6ZOh7Ia6HOb+TakdVNT2xKc3By54=;
+	b=ZPMkiB9HfSpdPT82mmU5ty1X2Nt+YCvTtvTwIU+vwutDqxwt0IhQFCcMClzbs0YQ2YuB
+	 Mh2v7+KyqOs8L61Baoeq5q7SGAlTRon/rvK9fXWpWPE8svU7Stc4XHSUeZLDOwPdDY/N2
+	 qMtgktflvhB+ZLev209ovq6gowtAkQYDF5WrtObI1D8p2v90W/MoHzIDk59HmGsCfguJP
+	 6QBfRcc3LJZZEFyjGd/KYLX3egx3ge5bPBzWIoU26yotudbolVtKfpo/mBLTxNkiYn3Se
+	 2D3yjwhg4srNWhVi51+PvX42xAOa5+5+0RwGCOvbe6V0iQEHSBtZL5zP9Gw14fmRb8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aU2K4M1I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gE5EfIlp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA354606A33C;
-	Tue,  8 Dec 2026 00:57:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA327606A31D;
+	Tue,  8 Dec 2026 00:57:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aU2K4M1I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 588281F00A07;
-	Tue,  8 Dec 2026 00:57:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gE5EfIlp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D27D1F00936;
+	Tue,  8 Dec 2026 00:57:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796691423;
-	bh=BbrURcTtAJjVpqjPbSWJJBSJzccHSGpFiqbPIwVUc3Q=;
+	s=k20260515; t=1796691421;
+	bh=Y7SJU9wZeW0fCLN6ZOh7Ia6HOb+TakdVNT2xKc3By54=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aU2K4M1ImTyTkinHOn8tTAvJ1tvs3lAe/5oZuvHdUfi/tR68Pg8GZsOiy6L6daS6Q
-	 BtJp7x8uQPAgoI+nvs5oXH3iZX81j2W4VnZ02vR89V25Agu5jKAfHqimd+jUPVkX3W
-	 R3Ld5JKPNPn15WqrPfppO4C9ZrGIoxfdYL6juEq8hfI+BNkY13HVFWR/CFJuKzEjzN
-	 g+1n0q0X6gv9s5kmIQrgGtWGRHFSJ8w6BBhicfy+zf/e/dXuH/gQHS1z4Ai7gFZRdb
-	 E8HUhKEuZbPw3PbsbISTntXegQrwC96pcFfUmnfWvgKWCYpnh00A4ICHzRkjMtjJPn
-	 CLGl84+8qAwnA==
-Date: Mon, 07 Dec 2026 14:57:02 -1000
-Message-ID: <bf90ea5e40dde3f000ac399b0959d228@kernel.org>
+	b=gE5EfIlpEqYLXQXHAqj7uTcpS/MocGEgQqOuIbZL4M/9hl/4gIg8/TaaZqK0N2fRk
+	 bKLxqDNo4g0LLOq1g7LU7wyq8tOLg12B2h//V9mSIdRToYTHRWkAHvLcJ2uYL7fLw/
+	 Cag9Xc5zrXzSQcMkAFIywjOrNXJ2YHZIZRMuA8FvvYXCfFArrPZ8u2OPRDQmIJjmnH
+	 9WGAjzqj8m7KXySM+CZUGJ/1/96JxMFnXDaCNwqHjLK2PyzjpF4GjVBw5K4FiEEcMR
+	 +q/yq1U12ZZXthIJc8r5T9Cd2gJ/KARcgL9pZt6EmFcJgrUQiotGyMAtokMZfYKOh6
+	 Z2h9OZ714phXw==
+Date: Mon, 07 Dec 2026 14:57:00 -1000
+Message-ID: <84775a9809aa951d7a3f17063b3695a2@kernel.org>
 From: Tejun Heo <tj@kernel.org>
 To: Changwoo Min <changwoo@igalia.com>
 Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 5/6] selftests/sched_ext: Test p->scx.bpf_priv across class changes
-In-Reply-To: <20261206053728.2026272-6-changwoo@igalia.com>
-References: <20261206053728.2026272-1-changwoo@igalia.com> <20261206053728.2026272-6-changwoo@igalia.com>
+Subject: Re: [PATCH v3 1/6] sched_ext: Add scx_bpf_sched_id() and scx_task_sched_id()
+In-Reply-To: <20261206053728.2026272-2-changwoo@igalia.com>
+References: <20261206053728.2026272-1-changwoo@igalia.com> <20261206053728.2026272-2-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,20 +62,32 @@ Content-Transfer-Encoding: 7bit
 
 Hello, Changwoo.
 
-On Sun, Dec 06, 2026 at 02:37:27PM +0900, Changwoo Min wrote:
-> +/* Whether @p is the test task or its child */
-> +static bool is_target(struct task_struct *p)
-> +{
-> +	return p->tgid == target_tgid || p->real_parent->tgid == target_tgid;
-> +}
+On Sun, Dec 06, 2026 at 02:37:23PM +0900, Changwoo Min wrote:
+> +	/* A sched owns @p only after ops.init_task() */
+> +	state = READ_ONCE(scx->flags) &
+> +		bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_STATE_MASK);
+> +	if (state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_NONE) ||
+> +	    state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_INIT_BEGIN) ||
+> +	    state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_DEAD))
+> +		return 0;
+> +
+> +	/*
+> +	 * Without CONFIG_EXT_SUB_SCHED, which @cgrp comes with, the kernel
+> +	 * doesn't set p->scx.sched, and the root is the only scheduler.
+> +	 */
+> +	if (!bpf_core_field_exists(struct scx_sched___task_id, cgrp))
+> +		return scx_bpf_sched_id();
 
-This matches every child of the runner and ops.exit_task() runs for all
-tasks, so the test fails if the runner has another child alive:
+Does this need to test the task state? AFAICS, with sub-scheds,
+p->scx.sched is already NULL whenever @p is not on a scheduler. The
+exception is a task punted by scx_fail_parent(), but both the sub-sched and
+its parent are going away at that point and it doesn't matter what gets
+reported for it. Reading the state and the pointer separately is also what
+opens up the races that sashiko pointed out.
 
-  $ sh -c 'sleep 30 & exec ./runner -t task_bpf_priv'
-  ERR: task_bpf_priv.c:141
-  Expected skel->bss->nr_exit == 2 (3 == 2)
-  not ok 1 task_bpf_priv #
+How about maintaining p->scx.sched regardless of CONFIG_EXT_SUB_SCHED so
+that this can always be a single load of p->scx.sched? Then, the
+scx_set_task_state() change wouldn't be necessary either.
 
 Thanks.
 
