@@ -1,45 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745816;
-	b=bEnzrd1+HPJp6dbHNWGqlX3PG8QNmvYzZd3k/VDm7HzREB0BLt/Q1I2mzHDQ9zr+G+gN
-	 kl03vKk1Z89gFz4K7V8jW0wL26lvTawy33y0/o0+r8txCBGxTLvgJJ3kP+q4QX7Dl4LxJ
-	 WEpH0GuZlitunR+wcszW3xHuiuGVVmWbL8lhYZuxevp48iC9PTeOY7H5a3Q51Xo5pm0k5
-	 BMHU7G9Lk9DBmahPa8BpsIbHS3Lg0vLxYV+bro83sgpochvn3Bdc3gVoQJ2dPZPXIHUh9
-	 p0o6+fNktsrsZFzz4KaLs9taXGhmSrjlv6YerQBwExHNj0g6J6w2sZ3nmu/2B1SMQ7w==
+	t=1796745846;
+	b=fkUYsVwp6XniVE47ZyO8jSeTryLp8kpcO4IlIZ1lnGj2VyMlivXYVZ2OgyoaOBqqZvL7
+	 Saizdrfehw90kMZHxkML7ZA0gujtfl5jgalUDYyLVSn/zx/mCLfnxOP60h/o+Y3EVRdfP
+	 iOVmBPTIuazDPeLDw2dOZRv5Y0BJJTguUsYcfIxqO85o9gZAk1E2rWo5VIDlCsvyREs/o
+	 29ee9sutweMpoUWKSNhFNbB9Rp84N12sWVXl/AbfJYD1P6KHPXRLWLqGjegqi9Qkr6t+B
+	 hH/ptn0wo4FoIJmPuGMuJgziDDw8x6aRoY7ZvEN2IFgG6UtF2vr8yzL6Oru6W4TsNFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745816;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
-	b=09o4vLX54pvkIhELu2gENymuVJ7Q/KnPf8gHLmtgA/TI0axVWc2WnK9cGh3I/iu7Kv0e
-	 x1N+z7qy55yu6KUN2s97qFSAnA3AeJfzMNzeO6q3TyYLSNA5jFbYboTPFCM/Jg9RwwfBG
-	 s0gUwrl4PEikz46Y7C8sFmsI6CSV2nhC++fHjr8bRJUf3REJAGVzOEQWJWbLnqk2hAfQZ
-	 mQypI5HNARxTc7TsXW6L3BkCwn/NqHdglD+vJe7yKaQKmSRYuZROa7Or8LdidCVO7lTE0
-	 1bOtG6qHZUsvYc8+0U+Q6Ui6m+aWHVSOrLvfdBVJ/CkAbEIllqEGC3mjDJ5jWiYB2ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YvCvKqB2VKaE4XWUKpOQn79AwyWBjGBHaPu7NP6xGnM=;
+	b=0zUM3dVOhnAP+jxwIUbBpHEoPTMw4wJ2luraP+Q6DNmhtEf8ehEhmxmJPikIL/OBddUs
+	 foj2sbSEBgZxtUzPzXM1JmpR0IVMzpR+gov7hoSbYdrPQ2Nw6F265mrz3aaLxRU5u9yQO
+	 w8hxS2dTeYY1PN6zhJXFEvzV3IEP5jALfgpl7hbJWBoNWQejSfgX2hlWH+o87mJlUKYSS
+	 Qt0ttEK7tyl43IM/H8x26j2l4I+1ln/DObDEBabbKNCZ5En4BnqyJUz5l3F4vn7nNyGqg
+	 t8gM3dNHmV0Lnr00MvDKLFl5k+ECvFKfikmpoRhwMaEW8zCM6Hpx7t7I1Qwwq8PQXRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZPQBYRT+;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D71606A338;
-	Tue,  8 Dec 2026 16:03:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D71606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A287A606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:04:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A287A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab
-Received: from smtpclient.apple (unknown [124.126.141.224])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702e050aa;
-	Wed, 9 Dec 2026 00:03:31 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZPQBYRT+
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f066274caeso3365ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:04:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796745845; x=1797350645; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YvCvKqB2VKaE4XWUKpOQn79AwyWBjGBHaPu7NP6xGnM=;
+        b=ZPQBYRT+cwt89bfmuHV1CNeXMu5UpjZU2OgkcAKthlNA/Wy5eR2S/9sjxrWeihR/4o
+         MU1i3ERy+oPhY5b7Xk2EY+ueaNGwYD1cpKSEkEObsTQSf0YPyEi0JR+VMeFgZTm+0dY0
+         cCrqKMFrApjNFMtN3HHgnP8fKOJmcgRq2A03WTvHPLzM04yIcppQbTgF/pMqpA/XuuaY
+         7+YKg09b1gmR+G3gETrZR5J9TPBEY7wy+zIsTP4jxo8GF+QfEYmBv0g8/H2sDM55FjhN
+         gxngNhT/lXu1Q37hK4A3sXqpeYTzbNENjdqZfMwKxRDLlwoorPjbjNHBcuhxSibeAzGy
+         tXpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796745845; x=1797350645;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YvCvKqB2VKaE4XWUKpOQn79AwyWBjGBHaPu7NP6xGnM=;
+        b=FaI8RRviQtzgilOwDOKqEj9SNZXqXeBf67+4EQN7abv0sRL4zb8RR8bJdC9IVovBxA
+         Y4JZlFa3MoDBb1jSdaJpfxTwWEBiE8PxFKzr1/+95dUJuNOd8bWUQ+Gu1sMfAEWIh5x+
+         CmF8c4xMikqKABPNNW/KdYkdDxTF74Sbz2Hj9v5cii8IPR8QcYK10IyUJJ7Brx9H+wtM
+         hUqKn381hSMRQrhUPZ2L1Q/Tps4ODvWkTCEvRPHGKR4LyOPkIR4+SiW567Qt+OrO5NR0
+         0trvMY2SGjGY6+zQqrV8xhGjamg5VoLTEfJ95COPDmIm5jyxkOjP+1w0intI0mGtVPGU
+         Rx6Q==
+X-Forwarded-Encrypted: i=1; AL+hErH4qECCwXjJlyrwNgTqdSqVmWbJGGuw5jH4S+pF7z6BDzrks+fhiZIgNQh+XInTJuUmquKemCGsHHn0YAg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6rb9WBtr09dFoSjJ/VK+yy9ve0nvFvfKkn7sYbfKS0EqY/ZIS
+	8hsWo2QMlFbLAmMLO4DLJ1EtoX0fwQNVRDI/lwxwQ3EH1Qq0IVRXAXFA
+X-Gm-Gg: AZFdTZe3Vq/sJwGvJkSsGJOn1dSQrM7yY7yRpBw1vaeJ/s5IwncB0NagNic9HnAHvuv
+	kgXy52USHD+i0PZynX7yzSoLvskOgeb/UgZhId3DjNJjIAAeLr4GZuPtcLqDPPUR9oYKM84KI6a
+	hK0VZEah418QrMQB85taGZ7o62RNCfKOlDzemdArGxpAc4hmbSGUzRGzYhdsIYGnKAn1jUB6GnK
+	rfPHx4C5MiEIGhYJSTBcG3D4TBjJ/0m/yaUjrLsnNRNIopidpMA/UvQVeX3AxoIx0U7IwCnzN76
+	yQJfKHUT10PmHScCtj20GTQQCt9eMheeXLIQo0wh6QNR2bGnXfxY4TkcO7+oQ4Z/caS1xR67kkI
+	nitGDo6dRXbRYlTOxUPjEvp3Oop+95JHcTASAPDhxErj+0CErZJ+9XqSJa10QtHnWqIoT9w6IQG
+	ASwfX1Pw0WPeE3zcC2P50lVknfFQsX8U3LVwDzUXAJOjNeeX2IRwwcbW6ZQGArmJT7jiAApVUyV
+	gUBJvKPWJ5ro9bB/Bu2s9LVswmGQe2gWJA9sbKAQ98x79599mGvLW+gO24Aw0k3aUYK6hI+Pb+Z
+	wSLf4sP8hUrxZz6irBsKtMMTHka9SJRZHbyu0g==
+X-Received: by 2002:a17:902:e946:b0:2ef:ea94:e04c with SMTP id d9443c01a7336-2f1b9ffe9ebmr138854485ad.3.1796745844911;
+        Tue, 08 Dec 2026 08:04:04 -0800 (PST)
+Received: from m3pro ([36.110.14.169])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3bdbc4a8esm37056085ad.28.2026.12.08.08.03.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 08:04:03 -0800 (PST)
+From: Harry Bit <idleassetsd@gmail.com>
+To: theo.lebrun@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: conor.dooley@microchip.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net: macb: subtract TX ring DMA base when computing TBQP index
+Date: Wed,  9 Dec 2026 00:03:57 +0800
+Message-ID: <20261208160357.61923-1-idleassetsd@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,142 +99,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: rcar_jpu: set drvdata before video_register_device()
-Message-Id: <12C0CD25-A3FF-4640-B928-81B633EB607E@stu.pku.edu.cn>
-Date: Wed, 9 Dec 2026 00:03:21 +0800
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Nikita Yushchenko <nikita.yoush@cogentembedded.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25665566603a1kunm47a163fe7d5b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHh0ZVhoaQh9MS09MSE5IGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=KGm0l4AbUtYamaY+/bwixALevFlJs0DxqOAsseC1kLRrI79OU3e1bG88Pse9UXlGaowlyTG4tQcbYptFtR+vCSNY7GiPLER2CciTXroH4J6Oxv95YdSm+sRZ9LLKW9YeLq37SJHSCNaz974wYwukLJuPkHrSVFZv3FpQiuUTNsI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-jpu_probe() registers both video devices before it stores the driver
-data on either of them: video_register_device() for the encoder is at
-drivers/media/platform/renesas/rcar_jpu.c:1639 with video_set_drvdata()
-at :1645, and video_register_device() for the decoder is at :1658 with
-video_set_drvdata() at :1664 (master 292ac9b693fa).
+In macb_tx_restart(), TBQP holds the lower 32 bits of the current TX
+descriptor DMA address, not a ring offset. Dividing it directly by the
+descriptor size gives the wrong index unless the ring base is aligned
+to the ring byte size.
 
-Once the encoder node is registered it can be opened and jpu_open() runs
-with video_drvdata(file) still NULL.  It stores that NULL in ctx->jpu
-(:1223) and passes jpu->m2m_dev to v4l2_m2m_ctx_init() (:1231), a read
-through the NULL pointer; mutex_lock_interruptible() (:1241) would fault
-on the same NULL further down.
+For example, with ring_dma = 0x4000, slot = 8, desc_size = 24, and
+tx_ring_size = 512:
+  queue_readl(queue, TBQP) = 0x4000 + 8 * 24 = 0x40c0
+  tbqp = 0x40c0 / 24 = 690
+  macb_tx_ring_wrap(ctx, 690) = 178 (expected 8)
 
-Trace from a v7.3 KASAN test kernel with an unmodified rcar_jpu module.
-The open() came from a second CPU while the probe thread was held for
-1.2 s right after __video_register_device() by a kretprobe test module:
+Subtract lower_32_bits(txq->ring_dma) from TBQP before dividing.
 
- BUG: KASAN: null-ptr-deref in jpu_open+0x10d/0x320 [rcar_jpu]
- Read of size 8 at addr 0000000000000eb0 by task sh/81
- CPU: 1 UID: 0 PID: 81 Comm: sh Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  jpu_open+0x10d/0x320 [rcar_jpu]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000eb0
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Found by code inspection while bringing up Phytium PE2204 GEM (not hit
+on hardware). Compile-tested on arm64.
 
-0xeb0 is the offset of m2m_dev in struct jpu; the faulting instruction
-is the load of jpu->m2m_dev for v4l2_m2m_ctx_init() at :1231.  On a
-kernel without KASAN the same read faults in jpu_open() and the opening
-task is killed by the Oops.
-
-Store the driver data on each video device right before it is
-registered, so that an open() always finds a set up jpu.  The rollback
-paths already unregister the devices in the right order; they need no
-other change.
-
-Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG =
-codec driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: 5ad7f18cd82c ("net: macb: Restart tx only if queue pointer is lagging")
+Signed-off-by: Harry Bit <idleassetsd@gmail.com>
 ---
- drivers/media/platform/renesas/rcar_jpu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes in v2:
+- Shorten and simplify the commit message, add a concrete value example,
+  and note that the issue was not hit on hardware.
+- Link to v1: https://lore.kernel.org/netdev/20261207155916.60538-1-idleassetsd@gmail.com/
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-rcar_jpu module built from an unmodified v7.3 source: an open() of the
-video node from a second CPU while the probe thread was held for 1.2 s
-right after __video_register_device() by a kretprobe test module
-produced the report above in 3/3 runs.  With the same change applied --
-the negative-control module was built from a copy of the driver source
-in which the two video_set_drvdata() calls had been moved by hand, not
-from this patch file -- the same test gave no KASAN report or Oops in
-1/1 run; the open() reached the driver's normal paths and both nodes
-registered normally once the probe continued.  The probe order is the
-same on master 292ac9b693fa, where the patch applies, and checkpatch
---strict is clean.
+ drivers/net/ethernet/cadence/macb_main.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/platform/renesas/rcar_jpu.c =
-b/drivers/media/platform/renesas/rcar_jpu.c
-index 93d54325e420..e8df1376bfaf 100644
---- a/drivers/media/platform/renesas/rcar_jpu.c
-+++ b/drivers/media/platform/renesas/rcar_jpu.c
-@@ -1636,14 +1636,14 @@ static int jpu_probe(struct platform_device =
-*pdev)
- 	jpu->vfd_encoder.device_caps	=3D V4L2_CAP_STREAMING |
- 					  V4L2_CAP_VIDEO_M2M_MPLANE;
-=20
-+	video_set_drvdata(&jpu->vfd_encoder, jpu);
-+
- 	ret =3D video_register_device(&jpu->vfd_encoder, VFL_TYPE_VIDEO, =
--1);
- 	if (ret) {
- 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
-device\n");
- 		goto m2m_init_rollback;
- 	}
-=20
--	video_set_drvdata(&jpu->vfd_encoder, jpu);
--
- 	strscpy(jpu->vfd_decoder.name, DRV_NAME, =
-sizeof(jpu->vfd_decoder.name));
- 	jpu->vfd_decoder.fops		=3D &jpu_fops;
- 	jpu->vfd_decoder.ioctl_ops	=3D &jpu_ioctl_ops;
-@@ -1655,13 +1655,13 @@ static int jpu_probe(struct platform_device =
-*pdev)
- 	jpu->vfd_decoder.device_caps	=3D V4L2_CAP_STREAMING |
- 					  V4L2_CAP_VIDEO_M2M_MPLANE;
-=20
-+	video_set_drvdata(&jpu->vfd_decoder, jpu);
-+
- 	ret =3D video_register_device(&jpu->vfd_decoder, VFL_TYPE_VIDEO, =
--1);
- 	if (ret) {
- 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
-device\n");
- 		goto enc_vdev_register_rollback;
- 	}
--
--	video_set_drvdata(&jpu->vfd_decoder, jpu);
- 	platform_set_drvdata(pdev, jpu);
-=20
- 	v4l2_info(&jpu->v4l2_dev, "encoder device registered as =
-/dev/video%d\n",
+diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
+index 5ad0e32e2b..3b3af01e00 100644
+--- a/drivers/net/ethernet/cadence/macb_main.c
++++ b/drivers/net/ethernet/cadence/macb_main.c
+@@ -2058,7 +2058,8 @@ static void macb_tx_restart(struct macb_queue *queue)
+ 	if (txq->head == txq->tail)
+ 		goto out_unlock;
+ 
+-	tbqp = queue_readl(queue, TBQP) / macb_dma_desc_get_size(ctx->info);
++	tbqp = (queue_readl(queue, TBQP) - lower_32_bits(txq->ring_dma)) /
++	       macb_dma_desc_get_size(ctx->info);
+ 	tbqp = macb_adj_dma_desc_idx(ctx, macb_tx_ring_wrap(ctx, tbqp));
+ 	head_idx = macb_adj_dma_desc_idx(ctx, macb_tx_ring_wrap(ctx, txq->head));
+ 
+-- 
+2.54.0 (Apple Git-157)
 
