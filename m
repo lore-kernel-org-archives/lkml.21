@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718562;
-	b=y+FxNx3VjSUgnVeeskHG8uE0mXy+DVYAWX8AknNEfw09PPBibYXdsb7ldsox49rPsm0N
-	 oRhCi4/AD1HTN0SuIE6cW5d4KksvDYYnZyPa5fcCG4e/S2a/UCxe0bOGqpexbERc/XxZ0
-	 hMNxztU/QtnitPmZ3VQX5tPpyyYnaSWMpVWvoRM+VmeLN/DTJi1Z2jLw6TwZeQoFFEQR7
-	 u+PqMW35/Nd+L1D1Ytx7qAQQfc3ktt6HkshYpu5BqPWCPdF0Lw5JZix1P9K39rv+/Dwt0
-	 IOvDomiLzVEzR2kfLet4ixB2kbFVRlmuCBTy121zDUouZ7C7wANFaoaS8PlI4DDRBNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718562;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8MQPZSv401LePPdI1mXDaozeY6pIfgdWJPz+/gIfAxM=;
-	b=uIOqSCO5QrQL5ZjKgwPd+wOxQf28aoKfIz916tuziecn2OsfWSLtcovwxgPFzaxtKUfa
-	 rg+mQuXGuEi0a1VpG1u9lCe4sVa085xk6iyhd5C1pOzwYgm1aS42OZL4LWxubibwSj+6b
-	 Q+MtBwXqrBluNcbrq5s9M04yvZPK1+SRCv3xwpO3dFsD8JohC1T8XEbTgCxS1v3q32TeX
-	 CQLgnB9HJ/Cu8Cgj/+5LjXLUoI87jsUQTYk1ufmOIMlUmYunyIi5NfJZuYC7UeGtGeg0S
-	 0pFY+kR6QjQyaXPYzS6M7DbYKuAV+EmR4Zujd0QV65/yWfm7yHbKvyxx2dELulrCVJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkeZfuBQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796718565;
+	b=JFQvzOMfQQmIKgAcFBflzI/ZAyqJx2sFTjqHJi42rNvURWnKSDpH+hyF9+n9zNZvpQzX
+	 +LU+9uz0u6ZOOp+7WVoNJHbYz97T6xk2UOeLYX0wlufHjuDKRk2/u2K7LPYZsivbpJ5NM
+	 r0iNsVd3qbi42Cct+0o76vyCukk5T0gmUnyDQ18za7uD8MBsuhlDWGVvMHgIEM2SsaT1W
+	 6EnC6hF4+DiBBU9WdxXSxiy8+jlkkA/PcvmZhjHC0UhAUatr+HJ1wKcPpSOxJPmH0XlDo
+	 0CYL3AYS0bdRS8FtFoPC7/4030KJxr57SPF0ZlVpLoBSipUToTg97wV3tStfJOvmRYg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718565;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=6OsUt29iBcW272RbWrFxLV4yb7awhz8lz4z39bTbnbY=;
+	b=XaRSNsEDY5dXjIx+p6H3QyxJmjntnmOlpW403Er1LztMRS/uojrmvtNHvMiYapLTb4Vw
+	 NspxJWW/qCc5wsqQVTh9Acp4WYSAB6VUo44ehaFt+uvcbdCqMRphuOK5Hpb/MaAxy5LSA
+	 ABJ9pMCI5oMS8FPWuUD8nTLjVRoLv2MzEDvbwi7c+cHtuUdzxzSI6aPSv0A+FV6qVw0H9
+	 4QbNRBKqmtuwIEq2QpxEn2IJSG8LFTBSdvcLWcaALJhAUz83emF+Fnep/Xemyzz1JDhrN
+	 2lCTlgtlvrV3qoi5zsMXhSDA8LVkFqQ7lFgsBjjGB1u3aJKpkAXKoIgg8RP5z6ijjWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=glxieuS9;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AE8606A33A;
-	Tue,  8 Dec 2026 08:29:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC81606A69E;
+	Tue,  8 Dec 2026 08:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC81606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkeZfuBQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796718562;
-	b=BqeabJfyyp35waOqLqgnjNVLVWz1qekV6MybPjhQNqulcu7StVnAVkmsfyijl1ObrLKS
-	 MHomANX0OCBjPPuzQ9OhgPVUjyj/Jpwx59cqFRYzfw2Uemh5j2Nc82v5J+ABY3/S6ye+Z
-	 UHD9L/W231xVVXCVOtzIkQYgzM/Qgc/mU6i1DU4cs5LJ1nzBarTOhAve7Dz8SKeS4XNEB
-	 b3teD589Vg6I2QDqjwvp0yJOiGdiFcUzRjnv+HkkVwmzIT8pv6Jkb9bETYel6ejSd22Pq
-	 2CI5jNztLSJBhMHkL7UJ52CmmE85vUtr7gxbKiWcXihJwXjCXJD8VFCm2sk+MIcTRSg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796718562;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8MQPZSv401LePPdI1mXDaozeY6pIfgdWJPz+/gIfAxM=;
-	b=0awSfG7hnwa10fHHA460zT3zpHNJfoLDeFoyZ+aV3CdnG6Vw0VgWRAL0J3eRqYigOpvg
-	 jg+Ax1heJkMpUuOxA9mYln+srRSrdmMO8L8QuXPHufkZ5MVY340k20lYaUVBf7i3Qr8Nv
-	 7+arBreDOKjV6fw/PGghtCBhBAgLD0fnElfOXjfzmjE1ffKBQ1RVSdBH3Qa/ozXk6Y6xY
-	 jnCikda0FyC8hCQ7hhw+ohx6Z5482C/MpUAMCAzvx4cRoWBOm4e0Na6wUbmqhEsOGdmjk
-	 pPRUCMbMatu9xVpA3HFlmtq42nW+bh3n1yOGoLVi5Ir+GiacBCx1JjEh6Wb7q4fde3w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 82A791F0092B;
-	Tue,  8 Dec 2026 08:29:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796718562;
-	bh=8MQPZSv401LePPdI1mXDaozeY6pIfgdWJPz+/gIfAxM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DkeZfuBQQklx0S5gHkjH5GopyQLgsZzxRY0N5wrxOipd/ZvgEgngj3bNv+TuorwpU
-	 JI4pmM6loQ/oI3tMHwn9a+ZUlsXqgxTB9MeX5UQ1nTrURyNs2foeb6a+kEDDb100gX
-	 fIQvVfnsjYnSX8nGayHsvCCa97XxFS1lteCf7WgKM4JDIbtIXV6obINWdB/wYHi+Sb
-	 oCY0JpMetGXqp+CWffbaFxohjoBY3u56EstWNxel3YufE4hleN7EWfUkHiCH1Htf3Q
-	 bkjUadL+CufSjeXbdSjk111VEDdV4zRyQcZRSkFEnlRm7zSs6lScQvWZEiFWSAL3Zi
-	 j+xjg202rMDhA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 140F7511FA;
-	Tue,  8 Dec 2026 08:29:21 +0000 (UTC)
-From: Bryanna Marihugh via B4 Relay <devnull+bryannamarihugh.manhattantech.edu@kernel.org>
-Date: Tue, 08 Dec 2026 02:29:12 -0600
-Subject: [PATCH v2] fat: flush with new writeback_inode() helper that sets
- I_SYNC
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=glxieuS9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-Id:Date:Subject:From:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=6OsUt29iBcW272RbWrFxLV4yb7awhz8lz4z39bTbnbY=; t=1796718564; x=1797582564; 
+	b=glxieuS9vXZw2yb0B34cCJuootq95u0fwF/+XEfzabfuhVMRCSOfOg12h/GBpDSei83C/h7TYlc
+	WUCoqf6latkDw8l0PgCtdQkUUP+OLR1kVzxvBkiEkfh9DUHqD2CZL+b52iqWziIhIAaHiG664bmf3
+	CPhD5Cz+Hp7NqFO31Ss7ssoUSIY/miS3MVSM24YD7iKjbeX/NiCRry1eKgO52Dz53LecdOCv02ALb
+	zoqVGRxDUfAFjmoJPdKMVrAmwEIqyAIyKNO+ezp21NIzyiAT9UaRnjjd4+lV3OZXWkII0IwLV5lqH
+	In+No43YmccgUaWDjDQcOOmXOT6CtuYPBaTg==;
+Received: from [167.220.238.219] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xaqZX-005w1B-QM;
+	Tue, 08 Dec 2026 03:29:16 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Subject: [PATCH v2 00/15] treewide, cpu/hotplug: Align state and callback
+ names with their sections
+Date: Tue, 08 Dec 2026 13:47:18 +0530
+Message-Id: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,268 +66,140 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-fat-flush-isync-v2-1-4c3a831e5c97@manhattantech.edu>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQrCMBBFr1Jm7UgyYEldeQ/pIiQTM6CpJGmxl
- N7d2L3L9+C/v0HhLFzg2m2QeZEiU2pApw5ctOnBKL4xkKJeKxow2IrhOZeIUtbk0LIhw0obZgV
- t9c4c5HMU72PjKKVOeT0OFv2z/1uLRo394BQ5uhiv3O1lU7S12lTZxTP7GcZ937/avVQRtgAAA
- A==
-X-Change-ID: 20261029-fat-flush-isync-ae828e018ee0
-To: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796718560; l=8399;
- i=bryannamarihugh@manhattantech.edu; s=20261029;
- h=from:subject:message-id;
- bh=3Y9Tf8As13T7Z2peV9COyIr93PmSW8GY2e86C/SdRLQ=;
- b=T2j00fwSQ/IGeiiWjwwhbphvWG1Ym2AN+KzNkgqbW3lFvflyKFkgp5g4v0uXr2C5Yu5pspj5U
- qV65h2hgnrdDDttXnKNO/njzWLDKRXsFqNdt3bEFgGPpc9WKPVC9vc/
-X-Developer-Key: i=bryannamarihugh@manhattantech.edu; a=ed25519;
- pk=9KJhRQBfRNks2S9TlKp7eVVyWBMuygW2+Zzy+kMGOZw=
-X-Endpoint-Received: by B4 Relay for
- bryannamarihugh@manhattantech.edu/20261029 with auth_id=1355
-X-Original-From: Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
-Reply-To: bryannamarihugh@manhattantech.edu
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAA+9F2sC/4WNTQ6CMBCFr0Jm7RA6KCauvAdhUcook8hPOoVoS
+ O9u7QVM3uZ7eT8HKHthhVtxgOddVJY5AZ0KcKOdn4wyJAaqqDFUnfEhb3TrNq6owQbG2U6seOl
+ 7S1nXHlJ39ZyCebftEo+iYfGffLObn/tvcTdYYU3cUN0Yx2a4O7XyKicJJQ8bdDHGL/QyNuG+A
+ AAA
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
 
-From: Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
+CPU hotplug state names should identify the section in which their
+callbacks execute. Documentation/core-api/cpu_hotplug.rst distinguishes
+PREPARE callbacks on a control CPU, STARTING callbacks on the hotplugged
+CPU with interrupts disabled, and ONLINE callbacks in that CPU's hotplug
+thread with interrupts and preemption enabled.
 
-When FAT is mounted with flush, the current FAT writeback_inode()
-does not set I_SYNC. The background flusher can begin writing the same
-inode as the flush on close, causing request sizes to shrink.
+Currently, several CPU hotplug state registrations use name suffixes
+that are mismatched from the sections where their callbacks actually
+run. For example, the ZynqMP IPI mailbox driver registers
+CPUHP_AP_ONLINE_DYN callbacks under "mailbox/sgi:starting". Hence, such
+names can be misleading (ex: as viewed from
+/sys/devices/system/cpu/hotplug/states) about the callbacks' execution
+context. Callback function names can be similarly misleading even when
+the registered state-name strings match with their hotplug state and
+section.
 
-udisks mounts FAT with flush. With cheap USB 3.0 drives this
-behavior causes write speeds to drop by 2-3x.
-Nicer drives with UASP and SATA SSD handle smaller writes without issue.
+This series corrects state-name strings and related callback identifiers
+across the tree to fix mismatched instances.
 
-A new generic function writeback_inode() is created.
-It does not wait on I/O, it sets I_SYNC and will hold close
-while the background flusher is running on the same inode.
-FAT's fat_flush_inodes() now calls it.
-FAT's writeback_inode() is removed.
+No functional change is intended, apart from the renamed strings and
+symbols appearing in sysfs output and instrumentation.
 
-Copying a 3 GiB file to a USB 3 stick (PNY, 154b:00ed) on
-v7.4-rc6, before 6.8-9.1 MB/s, after 17.2-18.0 MB/s.
-Average write request size 293 KB before, 984 KB after.
+Thank you very much!
 
-Suggested-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-Signed-off-by: Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
----
-This is a performance fix for cheap USB 3 sticks on FAT mounted with
-flush (the udisks default). It stops close and the flusher from writing
-the same file at the same time.
-
-Tested on v7.4-rc6 (stock and patched), bare metal, same device.
-
-I did tests with this machine's dirty_background_ratio=5 rather than the
-default 10 to simulate a machine with less memory than mine. This gave a
-3.9 GiB threshold, and I also did the tests with
-dirty_background_bytes=256M and dirty_writeback_centisecs=100 to test a
-worst case low memory machine.
-
-PNY 32G USB 3.0 (usb-storage), copying a 3 GiB file 3x, then sync, MB/s
-(requests and average size are from the third run, which was traced)
-
-  5% threshold
-    stock:  9.1, 8.6, 6.8     (10,736 requests, avg 293 KB)
-    patch:  17.6, 17.2, 18.0  (3,199 requests, avg 984 KB)
-
-  256 MB threshold
-    stock:  8.1, 6.8, 6.6     (14,408 requests, avg 219 KB)
-    patch:  17.6, 14.4, 14.6  (3,356 requests, avg 938 KB)
-
-PNY 32G stick, copying 1000 x 1 MiB files 2x, then sync, MB/s
-
-  5% threshold
-    stock:  5.40, 5.40
-    patch:  5.74, 5.62
-
-Samsung SSD 870 EVO SATA, copying a 4 GiB file 3x, then sync, MB/s
-
-  5% threshold
-    stock:  336, 326, 328
-    patch:  341, 324, 322
-
-  256 MB threshold
-    stock:  371, 372, 369
-    patch:  377, 378, 360
-
-870 EVO, copying 1000 x 1 MiB files 2x, then sync, MB/s
-
-  5% threshold
-    stock:  9.61, 9.60
-    patch:  9.60, 9.61
-
-PNY 32G stick, 3 GiB file, cp then umount right away,
-average of 3 runs (5% threshold) and 5 runs (256 MB):
-
-5% threshold   cp returns  dirty at close  umount   total
-stock               441 s            3 MB   0.7 s   441 s
-patch               181 s            1 MB   0.6 s   182 s
-
-256 MB         cp returns  dirty at close  umount   total
-stock               319 s            3 MB   0.7 s   320 s
-patch               216 s            1 MB   0.6 s   216 s
-
-Samsung SSD 870 EVO SATA, 4 GiB file, cp then umount right away,
-average of 3 runs (5% threshold) and 5 runs (256 MB):
-
-5% threshold   cp returns  dirty at close  in flight  umount   total
-stock              12.9 s            3 MB       0 MB   1.2 s  14.1 s
-patch              12.8 s            0 MB       0 MB   1.0 s  13.8 s
-
-256 MB         cp returns  dirty at close  in flight  umount   total
-stock              12.0 s            2 MB      23 MB   1.3 s  13.2 s
-patch              11.7 s            0 MB       0 MB   1.1 s  12.8 s
-
-These HDD tests were on an older merge window base (c339f4010dea), with
-the same function. Disk positions were set to be the same.
-
-WD Blue 500G 5400RPM HDD SATA
-copying a 4 GiB file 3x, then sync, MB/s
-
-  5% threshold
-    stock:  90.4, 89.4, 90.5
-    patch:  93.2, 92.2, 95.4
-
-  256 MB threshold
-    stock:  86.5, 85.1, 82.7
-    patch:  100.9, 95.8, 97.3
-
-WD Blue 500G, copying 1000 x 1 MiB files 2x, then sync, MB/s
-
-  5% threshold
-    stock:  9.46, 9.51
-    patch:  9.47, 9.52
-
-WD Blue 500G 5400RPM HDD SATA, 4 GiB file, cp then umount right away,
-average of 3 runs (5% threshold) and 5 runs (256 MB):
-
-5% threshold   cp returns  dirty at close  umount   total
-stock              46.2 s            3 MB   0.8 s  47.0 s
-patch              43.1 s            1 MB   1.2 s  44.3 s
-
-256 MB         cp returns  dirty at close  umount   total
-stock              50.5 s            3 MB   1.4 s  51.9 s
-patch              44.7 s            1 MB   1.3 s  46.0 s
-
-I am a sysadmin not a C dev haven't written it much since school and
-used an LLM for help reading the writeback code, analysing the block
-traces and reviewing and editing the patch and text and who to email. I
-wrote my portion, reviewed and tested the change myself. OGAWA suggested
-and wrote the new generic function in the v1 patch thread.
 ---
 Changes in v2:
-- Use new generic writeback_inode(), as suggested by OGAWA.
-- New writeback_inode() does not wait for I/O to complete, still sets
-  I_SYNC.
-- Remove FAT's private writeback_inode().
-- Redo benchmarks at v7.4-rc6, and add unmount times.
-- Drop RFC.
-- Link to v1: https://lore.kernel.org/r/20261029-fat-flush-isync-v1-1-69c02c258d0c@manhattantech.edu
----
- fs/fat/inode.c            | 21 ---------------------
- fs/fs-writeback.c         | 32 ++++++++++++++++++++++++++++++++
- include/linux/writeback.h |  1 +
- 3 files changed, 33 insertions(+), 21 deletions(-)
-
-diff --git a/fs/fat/inode.c b/fs/fat/inode.c
-index 642e690632d8..572dace81ff6 100644
---- a/fs/fat/inode.c
-+++ b/fs/fat/inode.c
-@@ -1910,27 +1910,6 @@ int fat_fill_super(struct super_block *sb, struct fs_context *fc,
- 
- EXPORT_SYMBOL_GPL(fat_fill_super);
- 
--/*
-- * helper function for fat_flush_inodes.  This writes both the inode
-- * and the file data blocks, waiting for in flight data blocks before
-- * the start of the call.  It does not wait for any io started
-- * during the call
-- */
--static int writeback_inode(struct inode *inode)
--{
--
--	int ret;
--
--	/* if we used wait=1, sync_inode_metadata waits for the io for the
--	* inode to finish.  So wait=0 is sent down to sync_inode_metadata
--	* and filemap_fdatawrite is used for the data blocks
--	*/
--	ret = sync_inode_metadata(inode, 0);
--	if (!ret)
--		ret = filemap_fdatawrite(inode->i_mapping);
--	return ret;
--}
--
- /*
-  * write data and metadata corresponding to i1 and i2.  The io is
-  * started but we do not wait for any of it to finish.
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index 15260cf2a29b..64c60eb123de 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -3103,6 +3103,38 @@ int write_inode_now(struct inode *inode, int sync)
- }
- EXPORT_SYMBOL(write_inode_now);
- 
-+/**
-+ * writeback_inode - write an inode to disk without waiting
-+ * @inode: the inode to write
-+ *
-+ * Write an inode and its data to disk without waiting for I/O to
-+ * complete. Sets I_SYNC, waiting for it if writeback is already running,
-+ * so the flusher does not write the inode at the same time.
-+ *
-+ * Note: sets for_sync, so only for filesystems that do not rely on a later
-+ * ->sync_fs() for that flag.
-+ *
-+ * Return: 0 on success or a negative error code.
-+ */
-+int writeback_inode(struct inode *inode)
-+{
-+	struct writeback_control wbc = {
-+		.nr_to_write = LONG_MAX,
-+		.sync_mode = WB_SYNC_ALL,
-+		.range_start = 0,
-+		.range_end = LLONG_MAX,
-+		.for_sync = 1,	/* don't wait for completion */
-+	};
-+
-+	might_sleep();
-+
-+	if (!mapping_can_writeback(inode->i_mapping))
-+		wbc.nr_to_write = 0;
-+
-+	return writeback_single_inode(inode, &wbc);
-+}
-+EXPORT_SYMBOL_GPL(writeback_inode);
-+
- /**
-  * sync_inode_metadata - write an inode to disk
-  * @inode: the inode to sync
-diff --git a/include/linux/writeback.h b/include/linux/writeback.h
-index b749a9a5a5ee..1bb8682cf0fb 100644
---- a/include/linux/writeback.h
-+++ b/include/linux/writeback.h
-@@ -187,6 +187,7 @@ void wakeup_flusher_threads(enum wb_reason reason);
- void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
- 				enum wb_reason reason);
- void inode_wait_for_writeback(struct inode *inode);
-+int writeback_inode(struct inode *inode);
- void inode_io_list_del(struct inode *inode);
- 
- static inline xa_mark_t wbc_to_tag(struct writeback_control *wbc)
+- Dropped the "Fixes" tag from all the patches (Prasanna, Rafael,
+  Thomas)
+- Split the cpuidle patch into two, for easier routing (Rafael)
+- Link to v1: https://lore.kernel.org/r/20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu
 
 ---
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261029-fat-flush-isync-ae828e018ee0
+Srivatsa S. Bhat (Microsoft) (15):
+      mailbox/zynqmp, cpu/hotplug: Update name & callbacks to match their hotplug states
+      soc/xilinx, cpu/hotplug: Update name & callbacks to match their hotplug states
+      riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      clocksource/drivers, hotplug: Update name & callbacks to match their hotplug states
+      cpuidle/psci, cpu/hotplug: Update name & callbacks to match their hotplug states
+      cpuidle/riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      firmware/arm_ffa, cpu/hotplug: Update name to match the hotplug state
+      coresight, cpu/hotplug: Update name & callbacks to match their hotplug states
+      irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplug states
+      leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug states
+      powercap/dtpm_cpu, hotplug: Update name & callback to match the hotplug state
+      optee, cpu/hotplug: Update name to match the CPU hotplug state
+      debugobjects, cpu/hotplug: Update name & callback to match the hotplug state
+      csky, cpu/hotplug: Update name & callbacks to match their hotplug state
+      cpuidle/s390, cpu/hotplug: Update teardown callback to match its hotplug state
 
-Best regards,
--- 
-Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
+ arch/csky/kernel/perf_event.c                | 10 +++++-----
+ arch/riscv/kernel/cpu.c                      |  6 +++---
+ drivers/clocksource/timer-econet-en751221.c  |  6 +++---
+ drivers/clocksource/timer-nxp-pit.c          |  6 +++---
+ drivers/clocksource/timer-nxp-stm.c          |  6 +++---
+ drivers/clocksource/timer-rtl-otto.c         |  2 +-
+ drivers/clocksource/timer-rzn1.c             | 10 +++++-----
+ drivers/cpuidle/cpuidle-psci.c               | 10 +++++-----
+ drivers/cpuidle/cpuidle-riscv-sbi.c          | 10 +++++-----
+ drivers/cpuidle/cpuidle-s390.c               |  4 ++--
+ drivers/firmware/arm_ffa/driver.c            |  2 +-
+ drivers/hwtracing/coresight/coresight-core.c |  6 +++---
+ drivers/irqchip/irq-riscv-aplic-direct.c     | 10 +++++-----
+ drivers/leds/trigger/ledtrig-cpu.c           |  8 ++++----
+ drivers/mailbox/zynqmp-ipi-mailbox.c         |  8 ++++----
+ drivers/powercap/dtpm_cpu.c                  |  6 +++---
+ drivers/soc/xilinx/xlnx_event_manager.c      |  8 ++++----
+ drivers/tee/optee/smc_abi.c                  |  2 +-
+ lib/debugobjects.c                           |  6 +++---
+ 19 files changed, 63 insertions(+), 63 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261204-fix-cpuhp-state-names-5bba2ba2ba7b
 
+Regards,
+Srivatsa
 
