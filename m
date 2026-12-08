@@ -1,89 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763610;
-	b=2m2iLQsV9JHOV0pGNRGBjb3nbOlkMy4zhLaa0u2PC7vBXtf+wwVQeF05ExkVXI5ZxYsq
-	 qMa1Q/mahy+g2i4rwhZME/yN4hFlG5R5x0v5rvHvLZ67LfmjxNmf4+OaFePkk1v+xgTRP
-	 TVTuvD1IU6sRzFiaPTh8MNiIFpnnBdINY5NHF4O1ZjGyuz9CXHSQM7JuAxMU4g07wjRXU
-	 EfeU2ctoRBC71pG/EjJkRfccuvY/I7A8kVFejFNjLD9YyO3mDBeqHnQ6WJ2TtZ9gwqIAK
-	 yBFg3IPlYGFHduTePLaQg4Cvv8g2UzJIdqBmWCNTzoDVQOkP1jsOP79dF+dJ4nRwGOg==
+	t=1796763619;
+	b=gGUc9a58hMYPAG6JOOmJAxT0S67QG3oLr4cKVbQxjml5LJLuc0KsYAPxnnG4i3CsjtJv
+	 jM6vza6Z5KR+9riEk/P3V7sOHY9izGvkTtaiwyKgYF5fWj+I2UJFi2Pp5mUcFIMv2160a
+	 fuT5NU7G+AoNxeloBEBrAUtNRco5OvqOmL07CoryhaNS2DD0/ZjhICbGbFZgvJ6AYFYfg
+	 Eo2WwPaBBYeY0SCbUonwk93vER/eN3+3Skpu7iAydXU6I091+uArvLXeO4Hzs8xXPmXoq
+	 ZKQ+frCTnSRCt3eUjCWs0jnP29CMW3y9qPiLJCG6UGSDfr9/o7WjdRhD/0M/Fkca7/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=MtRn6rBj+U4+BK17BA+M6SB0v1+LiASQZUcxfwDxnF4=;
-	b=pyp+r5XVL4Sq9BDdw5j+DyLi3KC9SrMma8UFMFSV1Z1kspJd67jy8HxCm8oZmIyOq6hz
-	 ckGUaOTsdVBNKlumgtJ58UHO3LhRU3ueQt2pKEASEv+9InNGi7w4z61dVGelbbFu3bpRT
-	 FkUUYz4MAOY/u3lSRZZp7qx6vt/oyVPy1PkpS5b9OFJ7CSAfZ/UdkKwiLeUh7370DBqBS
-	 u9YxiDHhzS8wawnIeufCy9XzZLKDFYHvBsTzBeIuIpO0q9ZVxesx5vevuJCxsdwSBAwJt
-	 DfSy6AS7ZuFj2c6Zkp8U44Lgt61uR1aSgqHsLniIXEYZd4kfmR4uxvxYfnFUwt/D9Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763619;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NfUOG6SAT7juUOHRKnpWQSP7mpzJ2UimuoDjtPmKPww=;
+	b=ISEZHzfDxN6iTPEhVeRW4lUjARpSKZi/cMaCK41cwOJ+GXT+gcgq5Cr2H27NDZYGZZpF
+	 NLQkA7mlSlnEAT2bnHAd4xJX95sv15nvnlcf78v/LlrY8LWNEf7IJZ405OxZPpqu9qJLc
+	 joQhdzWiz4i3jVZETuPHMsBOzORDOtvMI4d01sUY/0Ke+CrlkZWJG7uLzXip2GIeNInTL
+	 he+SyIOQ9rl5vZHDbimi6+KAC2T8ODDnhMVe5s/pJUk7EpqZwpV7yMSmjOHdTb+qvJlWi
+	 bCxBtPS/Rg2nDtQcaCkUZeL9JgCmTjzvyXWQnmeJDh1qSyYtZ6WqjzBXqk792JOAwSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=XYPWdw7X;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kppc26g/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FCE606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7FCE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFA8606A330;
+	Tue,  8 Dec 2026 21:00:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=XYPWdw7X
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c554563b826so51278066b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:00:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796763608; x=1797368408; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MtRn6rBj+U4+BK17BA+M6SB0v1+LiASQZUcxfwDxnF4=;
-        b=XYPWdw7XKpdvVqLSg53W992zDLG+zGmQvIf5s1XW4mNgk0t+8dMvhaUEnBrD2M94/b
-         K72xMbl2ZQAhhbUe+4bkdvcEUgcLQVYWzmYTqfsm0cA/8Qxyes6xiCuxloU/K2yNpAQa
-         paP2BAMGjLpGkqgarjnOvkMsbZ+77vwq39vEU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763608; x=1797368408;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MtRn6rBj+U4+BK17BA+M6SB0v1+LiASQZUcxfwDxnF4=;
-        b=clRf+kKS+SP0w0Q7IZxeyqtxdw/6PaxYiazaahcg1NtzsSUWwIQruyOBDrQFK1TcRB
-         Smhf6qA9BDV4DB5lmXNisjv1OlhbQEE+qxmHLjdE36Kk9ffO27/GYpuOE6+zldmNTg4b
-         stMikjsyJTUibPdik1YhqRPpyxsYJNQZmf9AUcZ2x/h22p0wPX8OU0pPoywHxzylg+sE
-         16dMw5miwV1O5+V0Xnga3H134gqPyLWLI8knDTR/Byl2egUPrQcZM2l+gdYIS+k90sZp
-         PiHmFOhLJDnfbnIQuJNebNtfbsuQfSg8R1efGD0aqZvkNcrI9h3QQHplj5xAxGBgw9ji
-         31lg==
-X-Forwarded-Encrypted: i=1; AL+hErEq/k4v18I+NiA1R5J1yHOm2SrgDA4ChTVoeAjz2UjY4j0hu5mFVqGzHifahZIGHsNsgQBi0RidyiItEgg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EC0zPRBm0zHYXEvTQy8ENg34UhXcI7UDKDg8YKWvS5wbLVyu+
-	nUgPgO7t400W9IvoKj8XLLNp71vINaIgJPov1amwuml/N969Gf20eoGxE+NOXy8YGz2MtIEVL5/
-	kreNpklnR
-X-Gm-Gg: AZFdTZf2JLDtpu/WElqhDWEwHjsDTWtsfdlwHoLpupBmGsIlCEa0Pcb6NHpv7vznUvC
-	AFISDOU4lII9LcpukBgIlPQMKqKweWNK+qfOtMZH84+hOVFPF7NCQrFeXpTnQRILYniHiTJYisX
-	lMt++qkS290onB/SIfyZVsr8X1/iPs6MdkbJyPdZxIXTFf6kbY35v0iWuXJfMaRWWpTUaxjVb60
-	zFpJ4fbGipcR+aV/bD4OpsW8NU4RB7fgWoGY69mXACjC/rRDkwwd8WK3AXo+92hZg3fhks+l7mi
-	VIBYmEREzE+IxYFKOrizF8YKJyDZ7G1v0ww6TTuK3oP9y93QjyC8eWv+vEVkX+y/fiR6epAHksw
-	AqeAvxQQecUV6eXiP6MWXimAe0VB5YX5v5rOBeryUBK1vPD3LptjUlnVn8SfQxEdkAB7PACNOKK
-	I2UJc4JJmxIqrqQef7f+4cmMXPyrdJNohSmWY6h6mmr9b6HRRwDn49T11TvSeve2v7jBzTosc1O
-	j19/84weATh6rFbCpFHhWKJ9ccE0ssJNW8NB8bP/AwMLklYqMFD/HR9vk5Fo2j8WiuntzKTXCgv
-	VbOVD5A7z8tHjKt2t7t8NXqj05lmoHcMFRV5zsCmvbJP+zjXzGqpc/NHTf2fJwj28VY=
-X-Received: by 2002:a17:906:e088:b0:c2e:62af:b6fe with SMTP id a640c23a62f3a-c5595f82f0fmr50648766b.8.1796763608101;
-        Tue, 08 Dec 2026 13:00:08 -0800 (PST)
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com. [209.85.128.41])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7f4csm12412566b.19.2026.12.08.13.00.05
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 13:00:07 -0800 (PST)
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so2514285e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:00:05 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHQHUja/pLloRcTdgVgvhNp5HnMVKTnfMV5WSeiAm7NeWSMOYiIvhbmqcIzOrFUGaFOvJJ7T4ShdnizHXU=@vger.kernel.org
-X-Received: by 2002:a05:600c:870c:b0:4bb:6a78:7c42 with SMTP id
- 5b1f17b1804b1-4bc0ecc4197mr11803655e9.1.1796763604789; Tue, 08 Dec 2026
- 13:00:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kppc26g/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556691F0092B;
+	Tue,  8 Dec 2026 21:00:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796763619;
+	bh=NfUOG6SAT7juUOHRKnpWQSP7mpzJ2UimuoDjtPmKPww=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Kppc26g/YJeCsNFIdt5QXn45jiYwkoGt9FHvk7BHdkAdlsdcxMyGOkY+slcxUxqKs
+	 rXYvNsaBTvdYzIoNz/NB3eTKf+3o1NZ5rtyKkje04U2/266Tt5DUd2J4XiWyA+TvQe
+	 /vdMgXabG6pabwlxw828QzhxDYqEvG2oVv2EENAiyxheY9h6u6mKhELIk2Bln00WLw
+	 ETK+bcW0wJeUXR1Dsvowt3hGlXb0n+Lprm3F6LijEd5T/pfUkDi8B1RlPzwy5Q8CZ6
+	 XLoNU6cQ4FZ82obm2oOSWDOuaj6WHDiN/UYCEoo3Bfy4yuhNHoHTSqYkEgPqkd9crG
+	 9KZD88/Hk/vTg==
+Date: Tue, 8 Dec 2026 21:00:16 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Srirangan Madhavan <smadhavan@nvidia.com>
+Cc: Alison Schofield <alison.schofield@intel.com>, Bjorn Helgaas
+ <bhelgaas@google.com>, Dave Jiang <dave.jiang@intel.com>, Davidlohr Bueso
+ <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>, Vishal Verma
+ <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Li Ming
+ <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>, Alex
+ Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
+ alwilliamson@nvidia.com, Sai Yashwanth Reddy Kancherla
+ <skancherla@nvidia.com>, Vishal Aslot <vaslot@nvidia.com>, Manish Honap
+ <mhonap@nvidia.com>, Jiandi An <jan@nvidia.com>, Richard Cheng
+ <icheng@nvidia.com>, linux-tegra@vger.kernel.org, Alejandro Lucero Palau
+ <alejandro.lucero-palau@amd.com>
+Subject: Re: [PATCH v18 04/19] cxl: Embed decoder configuration in a
+ standalone structure
+Message-ID: <20261208210016.36bbd91b@jic23-hlaptop>
+In-Reply-To: <20261205041453.3946529-5-smadhavan@nvidia.com>
+References: <20261205041453.3946529-1-smadhavan@nvidia.com>
+	<20261205041453.3946529-5-smadhavan@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,85 +71,306 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207173304.21665-1-fangxy@xiaopeng.com>
-In-Reply-To: <20261207173304.21665-1-fangxy@xiaopeng.com>
-From: Doug Anderson <dianders@chromium.org>
-Date: Tue, 8 Dec 2026 12:59:53 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=Xa1KgtocDBZ6GE7hsntZo_aKgcNvMh+5uHuhRiXiGVxw@mail.gmail.com>
-X-Gm-Features: Aa3M54ovjITkowiIXxATwppQ1Yai-N7CexMnyM3DmOUXEnS9-OxzUB697RBzlns
-Message-ID: <CAD=FV=Xa1KgtocDBZ6GE7hsntZo_aKgcNvMh+5uHuhRiXiGVxw@mail.gmail.com>
-Subject: Re: [PATCH] kgdb: Fix rejection of zero-length 'M' and 'X' packets
-To: Fang Xieyan <fangxy@xiaopeng.com>
-Cc: jason.wessel@windriver.com, danielt@kernel.org, 
-	kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On Sat,  5 Dec 2026 04:14:38 +0000
+Srirangan Madhavan <smadhavan@nvidia.com> wrote:
 
-On Mon, Dec 7, 2026 at 9:33 AM Fang Xieyan <fangxy@xiaopeng.com> wrote:
->
-> The bounds check in write_mem_msg() compares the header cursor with the
-> end of the received data:
->
->         if (kgdb_hex2long(&ptr, &addr) > 0 && *(ptr++) == ',' &&
->             kgdb_hex2long(&ptr, &length) > 0 && *(ptr++) == ':') {
->                 ...
->                 if (ptr >= buf_end)
->                         return -EINVAL;
->
-> The header of a zero-length packet ends at the last byte received, so for
-> "X0,0:" ptr equals buf_end once the ':' is matched and the check returns
-> -EINVAL before the declared length is looked at. GDB sends exactly that
-> packet when check_binary_download() in gdb/remote.c probes binary
-> download support.
->
-> Drop the check. Both branches bound the payload against buf_end already,
-> and kgdb_ebin2mem() checks every read against buf_end, so a length of
-> zero passes the comparisons and leaves the decode loop reading nothing.
+> Define cxl_decoder_config independently and embed it in cxl_decoder. Update
+> decoder field accesses without changing behavior, so reset snapshots can
+> reuse the configuration type without struct_group_tagged().
+> 
+> Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
+> Reviewed-by: Richard Cheng <icheng@nvidia.com>
+> Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+> Reviewed-by: Li Ming <ming.li@zohomail.com>
 
-Saying that both branches already bound the payload against buf_end is a
-bit misleading, since both branches cast (buf_end - ptr) to an unsigned
-long. If ptr were ever greater than buf_end, that cast would wrap to a
-huge unsigned value and defeat the bounds check.
+This got me looking at cxl_hdm_decoder_init().
 
-I saw your note below the tear-off line explaining that ptr <= buf_end
-currently holds because get_packet() NUL-terminates at buf_end. Even so,
-wouldn't it be safer to change the check to "if (ptr > buf_end)" rather
-than dropping it completely? That keeps the unsigned long cast locally
-safe without relying on a non-local invariant across get_packet() and
-kgdb_hex2long(), protects against future changes where remcom_in_len
-could get out of sync, and avoids static analyzer complaints, all for
-essentially zero cost in a debugger stub.
+For cases other than CFMWS decoders and pass through ones we
+are using an ida to get an id we already know  (as it is the
+number of the decoder) and then assuming we can use that as the
+index of the decoder.  This seems very odd to me.
+
+Maybe we can separate the different cases and avoid the ida
+where not needed?  
+
+Passthrough is always 0 anyway so easy.  Only the fixed memory
+window ones need the ida.  So move it up a layer, then pass it
+in to cxl_decoder_init()
+
+The reason I was wondering is that if we do there are bunch of
+places in this refactor that can bcome
+
+	->config = (struct cxl_decoder_config) {
+		.id = id,
+		...
+
+Which would be a readability improvement I think.
+
+Note the gain only really occurs after the config structure is
+added and hence the init of the data is separate from the struct
+device.
+
+Would need a precursor patch looking something like (LLM generated,
+I haven't done more than check it did what I asked it to!)
+
+
+diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
+index 6329eb3b9214..f1b4ed62efce 100644
+--- a/drivers/cxl/core/hdm.c
++++ b/drivers/cxl/core/hdm.c
+@@ -62,7 +62,7 @@ static int devm_cxl_add_passthrough_decoder(struct cxl_port *port)
+        cxlhdm->interleave_mask = ~0U;
+        cxlhdm->iw_cap_mask = ~0UL;
+ 
+-       cxlsd = cxl_switch_decoder_alloc(port, 1);
++       cxlsd = cxl_switch_decoder_alloc(port, 0, 1);
+        if (IS_ERR(cxlsd))
+                return PTR_ERR(cxlsd);
+ 
+@@ -1254,7 +1254,7 @@ static int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
+                if (is_cxl_endpoint(port)) {
+                        struct cxl_endpoint_decoder *cxled;
+ 
+-                       cxled = cxl_endpoint_decoder_alloc(port);
++                       cxled = cxl_endpoint_decoder_alloc(port, i);
+                        if (IS_ERR(cxled)) {
+                                dev_warn(&port->dev,
+                                         "Failed to allocate decoder%d.%d\n",
+@@ -1265,7 +1265,7 @@ static int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
+                } else {
+                        struct cxl_switch_decoder *cxlsd;
+ 
+-                       cxlsd = cxl_switch_decoder_alloc(port, target_count);
++                       cxlsd = cxl_switch_decoder_alloc(port, i, target_count);
+                        if (IS_ERR(cxlsd)) {
+                                dev_warn(&port->dev,
+                                         "Failed to allocate decoder%d.%d\n",
+diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+index f3705ea44db7..e8db74787dfb 100644
+--- a/drivers/cxl/core/port.c
++++ b/drivers/cxl/core/port.c
+@@ -433,7 +433,6 @@ static void __cxl_decoder_release(struct cxl_decoder *cxld)
+ {
+        struct cxl_port *port = to_cxl_port(cxld->dev.parent);
+ 
+-       ida_free(&port->decoder_ida, cxld->id);
+        put_device(&port->dev);
+ }
+ 
+@@ -465,7 +464,9 @@ EXPORT_SYMBOL_NS_GPL(to_cxl_root_decoder, "CXL");
+ static void cxl_root_decoder_release(struct device *dev)
+ {
+        struct cxl_root_decoder *cxlrd = to_cxl_root_decoder(dev);
++       struct cxl_port *port = to_cxl_port(dev->parent);
+ 
++       ida_free(&port->decoder_ida, cxlrd->cxlsd.cxld.id);
+        if (atomic_read(&cxlrd->region_id) >= 0)
+                memregion_free(atomic_read(&cxlrd->region_id));
+        mutex_destroy(&cxlrd->regions_lock);
+@@ -2028,24 +2029,21 @@ static struct lock_class_key cxl_decoder_key;
+  * cxl_decoder_init - Common decoder setup / initialization
+  * @port: owning port of this decoder
+  * @cxld: common decoder properties to initialize
++ * @id: decoder instance id, unique within @port
+  *
+  * A port may contain one or more decoders. Each of those decoders
+  * enable some address space for CXL.mem utilization. A decoder is
+  * expected to be configured by the caller before registering via
+  * cxl_decoder_add()
+  */
+-static int cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld)
++static void cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld,
++                            int id)
+ {
+        struct device *dev;
+-       int rc;
+ 
+-       rc = ida_alloc(&port->decoder_ida, GFP_KERNEL);
+-       if (rc < 0)
+-               return rc;
+-
+-       /* need parent to stick around to release the id */
++       /* need parent to stick around until the decoder is released */
+        get_device(&port->dev);
+-       cxld->id = rc;
++       cxld->id = id;
+ 
+        dev = &cxld->dev;
+        device_initialize(dev);
+@@ -2062,19 +2060,19 @@ static int cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld)
+                .start = 0,
+                .end = -1,
+        };
+-
+-       return 0;
+ }
+ static int cxl_switch_decoder_init(struct cxl_port *port,
+-                                  struct cxl_switch_decoder *cxlsd,
++                                  struct cxl_switch_decoder *cxlsd, int id,
+                                   int nr_targets)
+ {
+        if (nr_targets < 1 || nr_targets > CXL_DECODER_MAX_INTERLEAVE)
+                return -EINVAL;
+ 
+        cxlsd->nr_targets = nr_targets;
+-       return cxl_decoder_init(port, &cxlsd->cxld);
++       cxl_decoder_init(port, &cxlsd->cxld, id);
++
++       return 0;
+ }
+ 
+ /**
+@@ -2093,7 +2091,7 @@ struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
+        struct cxl_root_decoder *cxlrd;
+        struct cxl_switch_decoder *cxlsd;
+        struct cxl_decoder *cxld;
+-       int rc;
++       int id, rc;
+ 
+        if (!is_cxl_root(port))
+                return ERR_PTR(-EINVAL);
+@@ -2102,9 +2100,20 @@ struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
+        if (!cxlrd)
+                return ERR_PTR(-ENOMEM);
+ 
++       /*
++        * Root decoders describe platform address windows (e.g. CFMWS) that
++        * have no hardware instance number, so allocate one.
++        */
++       id = ida_alloc(&port->decoder_ida, GFP_KERNEL);
++       if (id < 0) {
++               kfree(cxlrd);
++               return ERR_PTR(id);
++       }
++
+        cxlsd = &cxlrd->cxlsd;
+-       rc = cxl_switch_decoder_init(port, cxlsd, nr_targets);
++       rc = cxl_switch_decoder_init(port, cxlsd, id, nr_targets);
+        if (rc) {
++               ida_free(&port->decoder_ida, id);
+                kfree(cxlrd);
+                return ERR_PTR(rc);
+        }
+@@ -2134,6 +2143,7 @@ EXPORT_SYMBOL_NS_GPL(cxl_root_decoder_alloc, "CXL");
+ /**
+  * cxl_switch_decoder_alloc - Allocate a switch level decoder
+  * @port: owning CXL switch port of this decoder
++ * @id: HDM decoder instance number within @port
+  * @nr_targets: max number of dynamically addressable downstream targets
+  *
+  * Return: A new cxl decoder to be registered by cxl_decoder_add(). A
+@@ -2143,6 +2153,7 @@ EXPORT_SYMBOL_NS_GPL(cxl_root_decoder_alloc, "CXL");
+  * Host Bridges / Root Ports.
+  */
+ struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
++                                                   int id,
+                                                    unsigned int nr_targets)
+ {
+        struct cxl_switch_decoder *cxlsd;
+@@ -2156,7 +2167,7 @@ struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
+        if (!cxlsd)
+                return ERR_PTR(-ENOMEM);
+ 
+-       rc = cxl_switch_decoder_init(port, cxlsd, nr_targets);
++       rc = cxl_switch_decoder_init(port, cxlsd, id, nr_targets);
+        if (rc) {
+                kfree(cxlsd);
+                return ERR_PTR(rc);
+@@ -2171,14 +2182,15 @@ EXPORT_SYMBOL_NS_GPL(cxl_switch_decoder_alloc, "CXL");
+ /**
+  * cxl_endpoint_decoder_alloc - Allocate an endpoint decoder
+  * @port: owning port of this decoder
++ * @id: HDM decoder instance number within @port
+  *
+  * Return: A new cxl decoder to be registered by cxl_decoder_add()
+  */
+-struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port)
++struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port,
++                                                       int id)
+ {
+        struct cxl_endpoint_decoder *cxled;
+        struct cxl_decoder *cxld;
+-       int rc;
+ 
+        if (!is_cxl_endpoint(port))
+                return ERR_PTR(-EINVAL);
+@@ -2190,11 +2202,7 @@ struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port)
+        cxled->pos = -1;
+        cxled->part = -1;
+        cxld = &cxled->cxld;
+-       rc = cxl_decoder_init(port, cxld);
+-       if (rc)  {
+-               kfree(cxled);
+-               return ERR_PTR(rc);
+-       }
++       cxl_decoder_init(port, cxld, id);
+ 
+        cxld->dev.type = &cxl_decoder_endpoint_type;
+        return cxled;
+diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
+index baa6df2d362a..c8e151be071e 100644
+--- a/drivers/cxl/cxl.h
++++ b/drivers/cxl/cxl.h
+@@ -571,7 +571,7 @@ struct cxl_dax_region {
+  * @endpoints: cxl_ep instances, endpoints that are a descendant of this port
+  * @regions: cxl_region_ref instances, regions mapped by this port
+  * @parent_dport: dport that points to this port in the parent
+- * @decoder_ida: allocator for decoder ids
++ * @decoder_ida: allocator for root decoder ids
+  * @reg_map: component and ras register mapping parameters
+  * @regs: mapped component registers
+  * @nr_dports: number of entries in @dports
+@@ -807,9 +807,11 @@ bool is_endpoint_decoder(struct device *dev);
+ struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
+                                                unsigned int nr_targets);
+ struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
++                                                   int id,
+                                                    unsigned int nr_targets);
+ int cxl_decoder_add(struct cxl_decoder *cxld);
+-struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port);
++struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port,
++                                                       int id);
+ int cxl_decoder_add_locked(struct cxl_decoder *cxld);
+ int cxl_decoder_autoremove(struct device *host, struct cxl_decoder *cxld);
+ static inline int cxl_root_decoder_autoremove(struct device *host,
+diff --git a/tools/testing/cxl/test/cxl.c b/tools/testing/cxl/test/cxl.c
+index e3bed17ae253..8b6e41e85ca0 100644
+--- a/tools/testing/cxl/test/cxl.c
++++ b/tools/testing/cxl/test/cxl.c
+@@ -1476,7 +1476,7 @@ static int mock_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
+                if (target_count) {
+                        struct cxl_switch_decoder *cxlsd;
+ 
+-                       cxlsd = cxl_switch_decoder_alloc(port, target_count);
++                       cxlsd = cxl_switch_decoder_alloc(port, i, target_count);
+                        if (IS_ERR(cxlsd)) {
+                                dev_warn(&port->dev,
+                                         "Failed to allocate the decoder\n");
+@@ -1486,7 +1486,7 @@ static int mock_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
+                } else {
+                        struct cxl_endpoint_decoder *cxled;
+ 
+-                       cxled = cxl_endpoint_decoder_alloc(port);
++                       cxled = cxl_endpoint_decoder_alloc(port, i);
+ 
+                        if (IS_ERR(cxled)) {
+                                dev_warn(&port->dev,
+
 
 > ---
+>  drivers/cxl/acpi.c           |  26 +++---
+>  drivers/cxl/core/atl.c       |   4 +-
+>  drivers/cxl/core/hdm.c       | 118 +++++++++++++-------------
+>  drivers/cxl/core/pci.c       |   8 +-
+>  drivers/cxl/core/port.c      |  36 ++++----
+>  drivers/cxl/core/region.c    | 102 +++++++++++-----------
+>  drivers/cxl/cxl.h            |   2 +-
+>  drivers/cxl/pci.c            |   2 +-
+>  drivers/cxl/port.c           |   4 +-
+>  include/cxl/cxl.h            |  29 +++++--
+>  tools/testing/cxl/test/cxl.c | 158 +++++++++++++++++------------------
+>  11 files changed, 248 insertions(+), 241 deletions(-)
 >
-> A zero-length write still calls flush_icache_range(addr, addr), which
-> predates the guard and costs at most one cache line op where the loops
-> are line-rounded. Skipping it for a zero length is a separate change.
-
-AI-generated note:
-
-FWIW, calling flush_icache_range(addr, addr) on a zero-length write can
-actually be worse than one cache line op when addr is unmapped (such as
-"X0,0:"). For length > 0, copy_to_kernel_nofault() fails with -EFAULT
-before flush_icache_range() is reached; for length == 0, it touches
-nothing and returns 0, leaving flush_icache_range() to run on an
-unvalidated address:
-
-* On arm64, caches_clean_inval_pou(0, 0) uses do-while loops with no
-  exception table fixup, so on CPUs without both ARM64_HAS_CACHE_IDC
-  and ARM64_HAS_CACHE_DIC it executes dc cvau / ic ivau on VA 0 and
-  takes an unhandled EL1 translation fault.
-* On hexagon, spanlines(start, end - 1) underflows when start == end at
-  a cache-line-aligned address (including 0) and loops over the entire
-  32-bit address space.
-* On arc, flush_icache_range(0, 0) hits WARN(kstart < TASK_SIZE, ...).
-
-I agree that this predates commit 13962ef7021e ("kgdb: Fix buffer
-overflow in the 'M' and 'X' packet handlers"), so fixing it in a
-separate patch (e.g., guarding with "if (length && CACHE_FLUSH_IS_SAFE)"
-or returning early on !length) makes sense, but it is worth fixing
-rather than treating as a harmless extra cache line op.
-
--Doug
