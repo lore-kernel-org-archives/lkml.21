@@ -1,67 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766213;
-	b=3hKzoc1J/+YIYgpSL2vVJYzrcohZsJwgpi8yL5LPFE6AjLvkFUCgLMWBcHz7yr3+ubJ9
-	 CGues6CSArJhGoOCzXD5VJyq9IS/LP9JSsSiFbfIa49HRE0LSvw2S3p3DPL3AtVvtFr1s
-	 /JL0mj1md/RvwsBO3xauqb4V2BdZ48JBEGnKzBGlY79nNPNwbgMiy5oAbmqbXyQPtwcqX
-	 52Q9rQJrjJOeeVgJrLWVYrEZpRWQMOZAq6ofgXc5x4Co9F8yDRUHBZPePFNK99KQgWl5V
-	 +FWbkltK+RH2NtZZUqYBqsHUA21LL8cT2lw4ErazakyQLHA47qe49V1WQIMPcNEsleQ==
+	t=1796766242;
+	b=pc+kxnRigXXk8j9cqHeVdwa4VYS+DvKB0tulnDjDdwrHlkTY58W6eYsXQdFazPra8G5Z
+	 6IlsovOCDeL4ipUAOCpmCk1gNuIg/Ae2xpRVQqvkWOAnaSiP/QQhIEhCf0eHKiLS590Cy
+	 4ScLFnW5WnDt0OTd+BhLXttuVOf6NZb9bLLslOEveF6STP90J9UxCINw3TXXU0lyB6rwF
+	 VJRf3sQFDvMzQerqC1OwIf1JMP+3qWSjE823rHN8f9eT8NHx05k1eP000usUNU3VsUd0b
+	 qps71FC2CXZffZ0znVjDtSqyFz/BML7q3LUho+cFPV98PcyLtBUVd+dmDT5pEAC/x6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766213;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=30ee55VJLSNMfs1cZ8X6PRTFBHIdbPXsofAuOiycLOM=;
-	b=JplZue4oMAoS03sY3B7ixaPZzyqfFe/mllVlpJgT0rhHu7RGUwMW3/KuPOb2ry1bpiqd
-	 QLdtd+5oQxDcJD0E3uUUVVrZ+lvdzPpBcwO7nkZqwUgBs0ZUGZP9GJ5+Ka7r2ydyimEUs
-	 sdkhBzfUpXYyodpPPFyw2E3/anYJWtdTJo2HQBwfeJcnUmrj+m2JolKe1mb6OlniNXXaE
-	 dKJLinOQDFfZ6ZzLZe5ZEeUv/k7EAtaOiHEiVXn4gMy4F73iknWbXGX27xWl92JWBtqzL
-	 9OB35c2ub1xY9bsnsLCleS+tOUVyooKXgWnC1c1GGzA/wvgzo520gzrUD+Yq/RXbfBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766242;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OvwRJTR80gLb/jr4Lf+iHlRtDfZr73gTKNvsF+Z8BFU=;
+	b=tEXWr6ec8VSgEfNk3iYUmkYhGRrJvBUL29PXwj4E/kHChgo0iqJbsR8ZldrVGa0n1JaW
+	 qetUihHypWQq8UdbC9k3vLNK8EaZMjYNWDH1YCPgfGFTvdcU0pjBM2zVYtpE2+bTfK6U5
+	 61GOZaDnBIfh5ayjh708prEg0giBZOFmLADwPDIkunOC3isTU5r7tZ0iWBf3+5eSnr8N/
+	 9qdqZ0guUoVobH7gKde2Z17vhmyqKPX1N7mDyevLGWWAoj8U1PWY1snBfaHQNa/4UIfI3
+	 Ax63+LZOSboEITjZ9tgJGez1/Yt4lBbCZjf4cZrykrJLPeW7WsagXw7DzqAyH4riDBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr;
-	arc=none smtp.remote-ip=91.218.175.240
-Received: from mta0.migadu.com (out-240.mta0.migadu.com [91.218.175.240])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cN6L6pBB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE8A606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:43:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE8A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A3A606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=EWwZ/YrEg6DooP8R1za+SSYhv4xzzihiqWRNF574S14=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796766211; v=1; x=1797371011;
- b=DbHlQUPr2p+WesPqeunA4yV0/tf01PhGoaBSXpMn/+q54xpDiKfUpMT9h0j2uzT4QRCfbw6h
- WcqCdPfnmOvHBDZb0FZQ/sFOfbtWtGP4zD053U9AJs7UPaVE3o6PefDHEVYVpXmf0RKQe6QtUM2
- fJsFT1wN7TjWweuVm4SnAdG4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 39c9c5e70c31326f;
-	Tue, 08 Dec 2026 21:43:31 +0000
-X-Mizu-Trace-ID: 39c9c5e70c31326f
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 13:43:29 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
-	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
-Message-ID: <axh5roIsqZNBvXkO@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
- <20261204184041.1489976-12-shakeel.butt@linux.dev>
- <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cN6L6pBB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DF81F00A06;
+	Tue,  8 Dec 2026 21:44:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796766242;
+	bh=OvwRJTR80gLb/jr4Lf+iHlRtDfZr73gTKNvsF+Z8BFU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cN6L6pBByQk0KNAqpFUBOzHQQj/g0emKMaOKBCqX8fki77VbUzDj1a9cXU0o+cW09
+	 jWa51+7CQi8kJu/bkLhliWSYSClUM9LXVAUNlQqTby27k4iYC1XNPZWOr7Xd1Nmt0H
+	 KAOq2KOh0l7pZaMsKZSZUyC/fHasF9HxXy2uQOqootFrByfo0C6e3sgzJAWdpJLvzb
+	 5TvQ+p7Roy+78+75Q8qaCrM74TlJyJeymaUKPmNwe/WDZIPf43nIAjHw5FhnO5y730
+	 pkNqKMV9MXp87SnW4rS7H3ZHm70xrhsk1tUd6JPB/dhf9S0d6w08uIJPlAUsBHAfsR
+	 nsOrEKgjrBdAg==
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 47B1D198004A;
+	Tue,  8 Dec 2026 16:43:55 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 16:43:58 -0500
+X-ME-Sender: <xms:GnoYa5hh8JlBy5V5ROK8KG6YDLG2VV9jpW2s9xyD_vv3rPimMe_DLw>
+    <xme:GnoYawFh_Jp0rjVYKOa_xO3NL7TYCCNByfaxrSz6hvqUjAAX4SwNY0qXyyC8adUn8
+    8ZIqikAPoIhosPDBbChWWXUSIsGo5TSg4HXiT6Wbks_EuHYptxy-Hl5gQ>
+X-ME-Received: <xmr:GnoYa3M5XYBvxldayz1OYFqgd3TSrP8GO8QhpH5VV44F_B2RhHTAoQmmA1s>
+X-ME-Proxy-Cause: dmFkZTE9SCD45s1J/A1ovFZQ/6KExZi2+/ELhzLA+OuzXh8GGhaRZ89xm51wi08kJ3QAg+
+    XAe+uxeZPwybirzpeCw9TgTPOYHaqvCVzUxfyv3soMSi+/P0Qk0w48C7ASK//nrRpyFEmu
+    jk1WrA/sZqM6tHzW3aBs2mZGRU/w3FJ7BQ3lNBH0iM7j5U1oAU2sQT6meNvVTDpFEdacLz
+    jVqy46kp7ckTQn+zWbNaD/wPhoRGJIpCrHGZ8rTCp4cdH1bPXvDNL4UwPMUmj2P8xbIwVY
+    FCDGZbYanqP/qM4n/qmKiLkfHV7+i2owHJGQZ6PXDiN3eFgy3v8X5W6JVUBuTdRPrxkKHx
+    f93ONsBjy0TFVmeDks3IswZOLrfOn+1QXWY8rwJCbEn6fT/wVxXSU8ng0+tJhCR/nnbRlF
+    P36YgFOieXSiW51Ozys0zFqg9pFi2J6791yAtq3YduANAd8ccMKGWoI3xWcKUFWjzkjo9x
+    xXf796D5SLifJYaNZ+WcSZ4R0K3/Ghh0xoR6l9QQrMCg19voa7gFj3yX/NJTetWxyrKAEe
+    gTYFWSSqgxHA4bWOP9QBlrOAujYvwatHMaUkkQ1M+J59BvR4Gzxg9ADo8UI7D3lJijTqU5
+    nSjeu6cuAKrRSD54IvJv7U8oMuwt0+vm7CB583JG/zKtccdCPJNuoFSqzZDA
+X-ME-Proxy: <xmx:GnoYazM8KMX86Zy3eisl50heYdfpPrY2qR2DkU3L89BO6838GwPHfA>
+    <xmx:GnoYazXRTWxa1Y83PqIrN0LVDu5JnosbmyR9RJaaz3UNaXJh_LDGVQ>
+    <xmx:GnoYa-uzF60DHXzTdEPDzCmXbuEnj3THWXI9hTS4XafOzSwdw4XDdw>
+    <xmx:GnoYa81OocnAkzK4Lb9H5xveJUXLZopBYZxTESa3hmM33NpqilQcUQ>
+    <xmx:GnoYay46mUDmaHiS3GDAG9AIKqAsGCyGIsVJ0ielY8jGmHscQ5LqGCMn>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 16:43:53 -0500 (EST)
+Date: Tue, 8 Dec 2026 13:43:52 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Rik van Riel <riel@surriel.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, Dev Jain <dev.jain@arm.com>, 
+	Qi Wu <shijing.wuqi@linux.alibaba.com>, Harry Yoo <harry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Mel Gorman <mgorman@techsingularity.net>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, Dmitry Ilvokhin <d@ilvokhin.com>
+Subject: Re: [PATCH 0/4] mm: page_alloc: compaction_capture() fixes
+Message-ID: <axh5MrOuj5xRJfvX@shutemov.name>
+References: <20261207182441.2810512-1-kas@kernel.org>
+ <23dbfa903f133a435079f09f213644486dd7678c.camel@surriel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,82 +93,201 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="i4yqahi43e5jjpgz"
+Content-Disposition: inline
+In-Reply-To: <23dbfa903f133a435079f09f213644486dd7678c.camel@surriel.com>
+
+
+--i4yqahi43e5jjpgz
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
+
+On Tue, Dec 08, 2026 at 12:21:11AM -0500, Rik van Riel wrote:
+> On Mon, 2026-12-07 at 10:24 -0800, Kiryl Shutsemau (Meta) wrote:
+> > 
+> > Rik, patch 4 also covers what your RFC 5/5 [2] does: a non-movable
+> > request taking a whole movable block.
+> > 
+> There's some fun stuff in that area.
+> 
+> Running a web server benchmark with defrag_mode=1, I
+> see an average 25 unmovable/reclaimable allocations
+> in movable page blocks, every second!
+> 
+> I know a lot of those are freed pretty quickly, but
+> over time this just ends up spreading unmovable and
+> reclaimable memory all over the place.
+
+I tried to reproduce it.
+
+On a 16G VM with memory filled and fragmented, and tmpfs create/unlink
+churn on top, I see the same. Most of them are requests that cannot direct
+reclaim: defrag_mode drops ALLOC_NOFRAGMENT for them right away since
+4c0ed883e051 ("mm/page_alloc: fix defrag_mode for non-reclaimable
+allocations"). Here that is GFP_NOWAIT mmu_gather batch pages on munmap,
+GFP_NOWAIT maple tree nodes and GFP_ATOMIC ext4 extent status entries. The
+rest fall back after reclaim and compaction fail.
+
+4c0ed883e051 was about GFP_ATOMIC, but its check also lets GFP_NOWAIT
+fall back, and GFP_NOWAIT callers have their own fallback: the maple
+tree drops the lock and retries with GFP_KERNEL, mmu_gather flushes
+early.
+
+Limiting the drop to __GFP_HIGH (diff below) cut the fallbacks by about
+90% in my runs where compaction could still make blocks. What is left is
+GFP_ATOMIC, and GFP_KERNEL requests after reclaim fails.
+
+Do you know which gfp flags your fallbacks carry? If it is mostly
+GFP_ATOMIC networking, this will not help much.
+
+For the ones that fall back after reclaim and compaction fail, the
+question is why compaction could not free a block.
+
+Johannes and I discussed a defrag_mode=2 that never drops ALLOC_NOFRAGMENT
+below pageblock_order: a request that cannot reclaim fails, the rest
+reclaim, compact and then OOM. That makes the problem easier to pin down:
+instead of a fallback you get an OOM right where it happens, and the
+report shows the caller, the gfp flags and the free lists.
+
+I hacked it up, the patch is attached. It does take these fallbacks to
+zero in my runs.
+
+The __GFP_HIGH change:
+
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5002,6 +5002,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 		 */
+ 		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+ 		    !(gfp_mask & __GFP_NORETRY) &&
++		    (gfp_mask & __GFP_HIGH) &&
+ 		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+ 			alloc_flags &= ~ALLOC_NOFRAGMENT;
+ 			goto retry;
+
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
+
+--i4yqahi43e5jjpgz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: attachment;
+	filename=0001-mm-page_alloc-add-defrag_mode-2.patch
+
+From 03fc9664a2a78dd4acf28864f2f9f62472d1f4eb Mon Sep 17 00:00:00 2001
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Date: Tue, 8 Dec 2026 13:33:40 -0800
+Subject: [PATCH] mm: page_alloc: add defrag_mode=2
+
+defrag_mode=1 still lets a request below pageblock_order take a page
+from another migratetype's pageblock:
+
+- a request that cannot direct reclaim, unless it is __GFP_NORETRY or
+  does not wake kswapd;
+- one that can reclaim, once its reclaim and compaction retries run out
+  without making a block of its own type;
+- what never carries ALLOC_NOFRAGMENT: alloc_pages_bulk(),
+  alloc_pages_nolock(), the reserve attempts of PF_MEMALLOC tasks and
+  OOM victims, the last attempt before the OOM killer and the
+  __GFP_NOFAIL retries.
+
+Each of them leaves a mixed block behind, and nothing reports it.
+Finding the callers, and why compaction could not make a block for them,
+takes tracing.
+
+Add defrag_mode=2, which keeps ALLOC_NOFRAGMENT below pageblock_order on
+all of them. A request that would have fallen back fails instead, or
+goes on to the OOM killer like any other request that reclaim cannot
+satisfy. The OOM report then shows the caller, its gfp flags and the
+free lists. Claiming a whole free block of another migratetype is still
+allowed.
+
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+---
+ Documentation/admin-guide/sysctl/vm.rst |  8 ++++++++
+ mm/page_alloc.c                         | 18 +++++++++++++++---
+ 2 files changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
+index 3cb0138e850c..c315cb20516b 100644
+--- a/Documentation/admin-guide/sysctl/vm.rst
++++ b/Documentation/admin-guide/sysctl/vm.rst
+@@ -156,6 +156,14 @@ defrag_mode
+ 
+ When set to 1, the page allocator tries harder to avoid fragmentation
+ and maintain the ability to produce huge pages / higher-order pages.
++An allocation still falls back to another migratetype's pageblock when
++reclaim and compaction cannot make a block of its own type, or when it
++cannot reclaim at all.
++
++When set to 2, an allocation never takes a page from another migratetype's
++pageblock below pageblock size.  If reclaim and compaction cannot make a
++block of its own type, it invokes the OOM killer; an allocation that cannot
++reclaim fails.
+ 
+ It is recommended to enable this right after boot, as fragmentation,
+ once it occurred, can be long-lasting or even permanent.
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index cd2c80343778..8cca7700c0bc 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5000,7 +5000,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 		 * Not for __GFP_NORETRY: those have a cheap lower order
+ 		 * fallback, so failing beats fragmenting.
+ 		 */
+-		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
++		if (defrag_mode == 1 && (alloc_flags & ALLOC_NOFRAGMENT) &&
+ 		    !(gfp_mask & __GFP_NORETRY) &&
+ 		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+ 			alloc_flags &= ~ALLOC_NOFRAGMENT;
+@@ -5111,7 +5111,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 		goto retry;
+ 
+ 	/* Reclaim/compaction failed to prevent the fallback */
+-	if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT)) {
++	if (defrag_mode == 1 && (alloc_flags & ALLOC_NOFRAGMENT)) {
+ 		alloc_flags &= ~ALLOC_NOFRAGMENT;
+ 		/* Retries went into making blocks, start the fallback afresh */
+ 		if (order_defrag_promoted(order, ac)) {
+@@ -5296,6 +5296,9 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	if (unlikely(nr_pages - nr_populated == 0))
+ 		goto out;
+ 
++	if (defrag_mode == 2)
++		alloc_flags |= ALLOC_NOFRAGMENT;
++
+ 	/* Bulk allocator does not support memcg accounting. */
+ 	if (memcg_kmem_online() && (gfp & __GFP_ACCOUNT))
+ 		goto failed;
+@@ -5522,6 +5525,15 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
+ 	if (!alloc_order_allowed(gfp, order, alloc_flags))
+ 		return NULL;
+ 
++	/*
++	 * With defrag_mode=2 no allocation takes another migratetype's page
++	 * below pageblock_order, not even from the reserves or before OOM.
++	 */
++	if (defrag_mode == 2) {
++		ac.alloc_flags |= ALLOC_NOFRAGMENT;
++		fastpath_alloc_flags |= ALLOC_NOFRAGMENT;
++	}
++
+ 	if (alloc_flags & ALLOC_NOLOCK) {
+ 		/* Certain other flags could be supported later if needed. */
+ 		VM_WARN_ON_ONCE(gfp & ~(__GFP_ACCOUNT | gfp_nolock));
+@@ -7087,7 +7099,7 @@ static const struct ctl_table page_alloc_sysctl_table[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= proc_dointvec_minmax,
+ 		.extra1		= SYSCTL_ZERO,
+-		.extra2		= SYSCTL_ONE,
++		.extra2		= SYSCTL_TWO,
+ 	},
+ 	{
+ 		.procname	= "percpu_pagelist_high_fraction",
+
+base-commit: ec6c8a0ab68ef39ba62c8965c25571f34380797a
+-- 
+2.54.0
 
 
-Thanks a lot Tejun for really awesome suggestions. One point below:
-
-On Tue, Dec 08, 2026 at 08:14:03AM -1000, Tejun Heo wrote:
-> Hello,
-> 
-> On Fri, Dec 04, 2026 at 10:40:40AM -0800, Shakeel Butt wrote:
-> > cgroup_mutex kept the cgroup and its subtree stable, and blocked
-> > migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
-> > kill. Replace it:
-> 
-> I don't think we need to replace most of these. They were extra semantics
-> that we got out of holding cgroup_mutex. The only guarantee we need is that
-> every task which is in the subtree at the time of the kill gets killed.
-> When a task moving into or out of the subtree, whether through migration
-> or CLONE_INTO_CGROUP, races a kill, the order between the two can't be
-> strictly defined and either outcome is fine.
-> 
-> The same goes for a switch to threaded during a kill. A thread which joins
-> the cgroup afterwards is a task moving into the subtree, and it's fine if
-> its process gets killed. Refusing cgroup.kill on a cgroup which is already
-> threaded or below one is enough.
-> 
-> So, the races that need covering are forks and migrations within the
-> subtree. For migrations, can't we do something similar to what we do for
-> forks: detect any migration within the subtree and walk again if there was
-> one? Migration is a cold path after all. Something like:
-> 
-> 	/*
-> 	 * In struct cgroup. Changes whenever a task moves between two
-> 	 * css_sets which are both in the subtree.
-> 	 */
-> 	seqcount_spinlock_t subtree_migrate_seq;
-> 
-> 	/*
-> 	 * In cgroup_migrate_execute() and, for CLONE_INTO_CGROUP,
-> 	 * cgroup_post_fork(), under css_set_lock.
-> 	 */
-> 	for (i = 1; i <= min(src->level, dst->level); i++) {
-> 		if (src->ancestors[i] != dst->ancestors[i])
-> 			break;
-> 		write_seqcount_invalidate(&src->ancestors[i]->subtree_migrate_seq);
-> 	}
-> 
-> 	/* cgroup_kill() */
-> 	do {
-> 		seq = read_seqcount_begin(&cgrp->subtree_migrate_seq);
-> 		/* walk the subtree */
-> 	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq));
-> 
-> All the signals then come from the writer, so cgroup_kills, the writer pid
-> and the forced SIGKILL decisions wouldn't be needed, and neither would the
-> EBUSY on the switch to threaded and CGRP_THREADED.
-> 
-> For forks, kill_seq had a single writer because of cgroup_mutex. Maybe add
-> a per-cgroup mutex which __cgroup_kill() holds while walking the cgroup's
-> tasks? Then, kill_seq can be the seqcount from the 02/12 thread and
-> nr_killing isn't needed.
-
-I want to avoid any mutex in this code path as I plan to expose this to BPF
-based oom-killer. I will see what I can do here.
-
-> 
-> AFAICS, cgroup_post_fork() then only needs to test the kill_seq of the
-> parent's cgroup, for CLONE_INTO_CGROUP too. If the parent's cgroup was
-> walked before the fork sampled kill_seq, the fork fails on the pending
-> SIGKILL. If it's walked between the sample and the child being linked,
-> kill_seq changes. If it's walked after that, the kill is still running and
-> sees the link in subtree_migrate_seq. That would take out subtree_kill_seq
-> and nr_subtree_kills too.
-> 
-> Thanks.
-> 
-> --
-> tejun
+--i4yqahi43e5jjpgz--
