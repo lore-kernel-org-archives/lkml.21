@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701237;
-	b=gYV5ICWUjCniS9zea9uLj4d0qIObZ2P+mSeeH/RYC06BjxK4Wr7DMYuTWAj+p5ZCt/4m
-	 wd7ixotNw1YhtKf421owAkl4aGjO1O8Fd8ZgLcuU4f1BlaiktDLdoS1lqkKPGn4o3g6+f
-	 ufD6ddxVxPR6JoMxGC0HRE9rh8s2nbgT96NngUnL+P+MPBLoZK0XY/vZv9eVik2XQJhYP
-	 2qsSle+BUAMia9mTSUq8nSY8ncHxU1aM6JLLq7ZizGYY7447eZ+0xQu4ihUX6VRVIjyEm
-	 CT0KRw3H8AA5U6/IF1Pvh7ULF2Mel+arwUI8U5E2+8sGAgCEnocSnrdrOF1Y746/2ZA==
+	t=1796701243;
+	b=F8W8DO7pQ8+NFs2lXd5kTdhPehpmcP7fzIqgTFZgXfXK4u4ux7SOI7wcri+9xBJ474fL
+	 M2Jf8kmd9S+QQvcWHKE3R79uC+i9x8LQAdNkHYUR4DH/MQtg3quyTgct+s/H3cldxtjAM
+	 SPQ16qshfASDAffvKZ4b2CwaOFPcU6nYWl3OROnK4j2HRnjEJUKqDTOnLcJfIWlT2tOuO
+	 WHGTBNCtOFHPM04a9cvSMeKcmJunXlKVuuboTyYNPS1q47utY/11nyyAV4sKl81YeQeII
+	 HMFDU/d2kABiSucPdZtO1uSa5kENGzOJ28SQn7HMGesFQOpsE0uanal6Kz/CWHP1sOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701243;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=XbmeS0g7B5DEp5jijLrwiywxfqPr7mTwR50gbIEoI1g=;
-	b=RD0kLP08YJNWSrU42L6xg1krx9vFShsKpIjn73zWvBeI0v10D9aqiswpCSHKcdRfhwGT
-	 Hxgv9tFe33lZBvr3cXRO3e4vqunAhM0f1Mr0vRkWuC+V3MXaMkjoIEON3dg2jwIBhc2zr
-	 JFlbJaHSgqLI718d1rQUviDL7wtSCsZT7C3th18OIin7HIQJjIvLkwrUQmukfM9Uc2Zlj
-	 ph66JqgBOKj9gi7LvUHBZWAzsSjmcWCNtMzubIdWKxmoWkmn6gnq9baot/WAlrduyu4ve
-	 G+xYwni8U2EygYos6JHnE4Au2t4M4b/LZ6q0f3ha4Go5ezNweZPHC1NOWYqYWDLBYTw==
+	bh=YmSLW2+iSbYfjPcb34TGCDZc5DlzCGJaugQKB/iyjMU=;
+	b=IeMGCK2yc7JFxy8rTOqvMBiw4toqe8rLHwFsr9RgfEFAxExVANnDWrb2NMSUycnIyhhm
+	 x/qSEkd2Gf04yGo5oCyRacdV7IYsfNxji6qfYWcYeJBDqAesm5m1OfwBQnlYiJ0tRYv57
+	 v7TycnSMd1rfvScqDB5QkVWnIm5ZzBfui0dBVbxLUEq/NqLiwUxl0itAb+gfj0YX2Lle8
+	 SCqJ6ARMU+bAHLZqcgbdhqs7hTSvNIJ8jP1/dsG8Qtdv80POQYSLx1M2GPPHOsTx9H5/1
+	 +0m5hjDSKJ6iXmqnmmOA41xPFjsny09nkRKu8328xAFwJEwXbmol3FxE1wDJHv/F/kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x366sIs2;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTneUBxA;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58AE1606A338
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AE1606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90F3606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:40:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B90F3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x366sIs2
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso4915921a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:40:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTneUBxA
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so4574064a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:40:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701236; x=1797306036; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796701241; x=1797306041; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XbmeS0g7B5DEp5jijLrwiywxfqPr7mTwR50gbIEoI1g=;
-        b=x366sIs2oE2y9+EQqti+I5Hm4wvuRdz3DYH+ANB9z21NRIHzgkU+ZaakcpeHuAL1XO
-         x0Es5LZw8Z35WzT5ZRpeL7+mV3xeqkLjOW3KRpIfLmgA8SstAGzNk7xSK9sI4pCkHSFB
-         tG//diA2eaHVsVgeNGX9wsRfgL/r7YP4QKwMXvGy3D/ZCVDDHmQ2C177T3J4TGUgabtz
-         c9hpCzhH7Uj1gbe8gJ4Qv1t2xGjsse9IdxAmbAbVZhME8Xj1XEAJgBZC4FNfkGW3TxY8
-         gEz3apWl/pCGjC473qOdKjK0rvY95+AJF8IKM/Em1hr66fbaPB123CCNDToZiMlZ1GHM
-         fTCg==
+        bh=YmSLW2+iSbYfjPcb34TGCDZc5DlzCGJaugQKB/iyjMU=;
+        b=TTneUBxAVfUpHfNDgstW473FLiE84ZjzHn8Bew4noJxzw659PQ0siaa6rNQWZy9yAj
+         LMh3M95EKsEcK4mbC0y90XDbbipMD5f5J8mlKA8sQWL5aGxX+s5bPffXJqOJPwbj96gQ
+         IcTjaw3nNEXp5v/gQfgLHbZPJq1tjmHuwO+GMbeF8v9zQFoF8vLiVd60ccg2Pwp+5hk/
+         ZIkCLrYyxnUtbMXUWdTHU8jwdSZl5pmZAWa6f3rnKjPIlYSVMPYd2dE7CWCvatboe9wQ
+         mrARXbBbq/vf2RKYlFn0XniD12brzdkOK0MxmtHybI7wKxlq7QQJfHl26ZEdV8mmWsxY
+         BRcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701236; x=1797306036;
+        d=1e100.net; s=20260707; t=1796701241; x=1797306041;
         h=content-transfer-encoding:mime-version:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XbmeS0g7B5DEp5jijLrwiywxfqPr7mTwR50gbIEoI1g=;
-        b=EGptjfdmBBL8frOholUYlju+ry5hTvF/6RG56yc7+gXVV69YdgK+yTiKitotintpN0
-         yhFFI3CSNkjsn4vauWLJufF1ymZgbqIqK3SGsEKEq7pIag2PdbCtPtOkt6kxZvBFzUZ5
-         GwGj+tggNh++AX4HU3S2Q1hdx9NahOXQz350GPyu0pShC6j7cssLu9JJQsjuqjUUGqEn
-         QMlNBGt9DfksGUBaA78+V/m7r1Ah4ogvyvHTtM9BkZTy6PeKQiCRBYPsROY3zw9JcNEs
-         XA48mFZsG4/EmiZHozR2CBY6g7K/I5d/GQkaX00uPLsa85Uicn2fB9IuFiTgR4CGIVga
-         g/CA==
-X-Forwarded-Encrypted: i=1; AL+hErGQkZEfllADsY6wNUuW81ACV37MhKG/MmCVd3UvXkFLdc83gdMjqWVZwCopg6htVZQMRExdc/Tcej2DWlA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuPEYfQfTWKAGVPuSDGsh5S+akuR8E6Msru9YQybaN8c/Ch+5G
-	WTcsiSClYWgksGLbnxOe9XxgWWZwwUFl6rq+zk3SoryarRnsBQiB8odo
-X-Gm-Gg: AZFdTZfVxFgwdKUaIB37pQLSbJgZuiZpl/r1zIcd3mgnWxxDE6w6ma6g1YFX4mIhQFG
-	JoxWaOquW8332OVEKoMLnqP+V+iPOLC33D5Q/gdx1GJaxbuuzXc6wYqKVTULLd0YaO9yJs9y3jW
-	cKAGJ/ZlTXWEV5DPHOnGe9+ZuG/lqZe+mTDPfoOrWeTZZJLgP5588RBsCBQjrvyD+sYjfYYaO3C
-	mNlSqd+TC2DoTwS1bKvdy8bZVssUGCaKfbR0rg5pKhWluL+WPeLfGkAM/euIT+3dd5EHlVYgzye
-	vUWTOxJXrTZ1cJbGQ6HgTVcaInER4gJ9VQG57U+Ur4FSrDL6j6v1IBReU2g4Q2ht6JFiatJcIIK
-	TXVUwJf5Zm39h54qU4RA2k8BHh9eif6wiUimuclKgreAJbvOsd+y6sOX10H+fIAsTKMx2ZAtewl
-	uABfoTsjjwi79emtQHPMCIlxc9XpU83EEbZNt4c2OrpS+9xlcGBlqdca1ZOHukJA6/0FVpHFj7n
-	yVzieS3ldli0T6G9SG75SYLD5onlNVNLNSRhN/ysceWXydBe8VtSOoJrE3LmbRobo+CC25wAD9p
-	LgYv45hsqtV9LnI0plxF4Tw+lWLrbFOFurtl8aomWUDswxQMB5M5OjjeKJrnq98vBek3fHj/Ug=
+        bh=YmSLW2+iSbYfjPcb34TGCDZc5DlzCGJaugQKB/iyjMU=;
+        b=DdijpDw0q8nULLiW9bYN+kogq6vmVEOsal26/HXQ0XLSZjgHG6yNB0TGY4Nl4q+pnc
+         lJ6+M/HmI7sVq5D/ifZz/8H0ZiAkvIqbrIDxtzTehkJewbzTixmXm05WlXb/KNTjauZ3
+         +ecgU3a7bJSIEbycx38wLRAtai/Mv+JgShJ7so30rkEsVbvckjGFf+2GIMaF0NwgQ6FJ
+         qOZuQnK3lElGnAxB9dwi6FNgmW7J128FppzsxMjeQBmFfN5fCECyTBlUytwDBojn9TYs
+         +hj+/gJQiZPa5TBU4DnyVo1aNHn51cdJ3GCHBr0AZwnC3VMRqxmTz8C2UbhiWs+CjNou
+         RWTw==
+X-Forwarded-Encrypted: i=1; AL+hErGFk0USdt/ZpEqVm/IkaNlps1RjfNDYk5c8+vsOUY/0zC34+MtWEeMr4YVc826YDXDNhd+5Xl2/eNyMyU4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjSlVSnmrqrMmswI3gAKZf9rZSYJzWzGmVzUNMppYVXE/03K5j
+	vE1J/zYXGEyieVqAHmEkmWsW5MLTlXJGSRKTq3PD7fWlf/gePCSHPSCH
+X-Gm-Gg: AZFdTZdSFOkCFHmMRdokqqjSh14IGFF0AWhqpLnhvbeWea0hccFP1xVTiePr1RJhFqq
+	GnNgCPgkqQdGeGjyE+3RbxSKxue6CEsDsSQTOxXUZHN8ilgd2rZQ51MpkcX6uKwWW3fWQecX/SC
+	j/01fQODWJTvXGOp8aKqmp+COqRttNR+mUcQGNEXJUCQqQnCwgNw05hiGPJz1fi8+O+dbjd5aWz
+	e4X1Whwhwzy8/CM0VKADm00LE5eC0JKOU9UHkKuPtVxjkxCSgR9alx9pmw1pmwZfh4zobytb+zS
+	ffasJrLxdmez0SewagyBa3fuQqrjsfjf4uEu3rAGFieq78HwGcEGMBXuA7NbOKqR38HgoMQW95X
+	IVl6bKejgi4iMeNRbCsFTVH8XfjmNMZB7S7jrtU9CVSHmpPXkiZ+0qVOZNR347tlwlqjy7WkXpv
+	EE10cqreX+cbAYltA/2s6wVWXA85KCcelOIBJOviXEefpyKkuVJtG1lEsZa+sPs3twrbdzi6Wu7
+	od8AQLOwhZdW0bqX3kEEwqZN3xW5LopoYOv8MCdTd5YigPDrl1vZvwJYp5W5DPnayy6h/Xw3H11
+	KVgWPlYzcqdYA8Y08L/12CXIOL8CzO4FY3RRGuGNuDYLbq807BIDwb0PuH8NGXUMUsp7qZbAGQ=
 	=
-X-Received: by 2002:a05:6402:550f:b0:6bc:a8dc:5503 with SMTP id 4fb4d7f45d1cf-6bcc1d0ad71mr7254315a12.13.1796701235648;
-        Mon, 07 Dec 2026 19:40:35 -0800 (PST)
+X-Received: by 2002:a05:6402:c9e3:b0:6ba:1347:5cd with SMTP id 4fb4d7f45d1cf-6bcc04e445dmr6442875a12.2.1796701241194;
+        Mon, 07 Dec 2026 19:40:41 -0800 (PST)
 Received: from dau-home-pc.. ([95.139.238.191])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bd749898e2sm45452a12.8.2026.12.07.19.40.31
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bd749898e2sm45452a12.8.2026.12.07.19.40.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:40:34 -0800 (PST)
+        Mon, 07 Dec 2026 19:40:39 -0800 (PST)
 From: Anton Danilov <littlesmilingcloud@gmail.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org,
@@ -99,12 +99,12 @@ Cc: netdev@vger.kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v8 2/5] erspan: take the COS from the mirrored frame, not from the tunnel family
-Date: Tue,  8 Dec 2026 06:40:07 +0300
-Message-ID: <20261208034018.216108-2-littlesmilingcloud@gmail.com>
+Subject: Re: [PATCH net-next v8 3/5] ip6_gre: classify the inner packet once on transmit
+Date: Tue,  8 Dec 2026 06:40:08 +0300
+Message-ID: <20261208034018.216108-3-littlesmilingcloud@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179630153945.3146.8297999303296790417@kernel.org>
-References: <20261202123613.1708463-3-littlesmilingcloud@gmail.com> <179630153945.3146.8297999303296790417@kernel.org>
+In-Reply-To: <179630154116.3146.4207161011188835860@kernel.org>
+References: <20261202123613.1708463-4-littlesmilingcloud@gmail.com> <179630154116.3146.4207161011188835860@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -117,20 +117,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Yes. I reproduced this on the updated net-next base d61ae230f2f0
-and with the full v9 series. In a VM, tc ingress on a veth mirrored
-the same QinQ frame (802.1ad over 802.1Q) to erspan and ip6erspan.
-With inner VID 0x4e0, PCP 2, DEI 0 and IP DS field 0xb8, the expected
-COS was 5. The base gave COS 7 on erspan and 2 on ip6erspan; v9 gave
-7 and 5. Changing only inner PCP to 3 changed v9 erspan COS from 7
-to 2, while ip6erspan stayed at 5. The results matched for inner
-IPv4 and IPv6 and ERSPAN v1 and v2; the capture verifier checked
-all 64 mirrored frames on each kernel.
+I kept the patches separate in v9. Patch 3 fixes the length check
+and passes the inner protocol to ip6_tnl_xmit(), which then inherits
+the hop limit without walking VLAN tags after encapsulation.
 
-The v8 commit message overstated where tc mirred leaves the network
-header. On this QinQ ingress path, IPv4 erspan still derives COS from
-the inner VLAN tag. The v9 2/5 message now describes that limitation;
-the full series gives ip6erspan the expected COS on this path.
+You're right about the intermediate state: patch 3 still leaves the
+native ip6erspan dispatch, truncation checks, ICMP error family, and
+the shared MTU floor based on skb->protocol. Patch 4 switches those
+decisions to payload_protocol. I narrowed the helper comment to its
+header guarantees and explained this split in the v9 commit messages.
 
 Thanks,
 Anton
