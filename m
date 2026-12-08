@@ -1,65 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701544;
-	b=kCPVrgJfk9vZgz9dG6JH54teylJ4jNVfPmB/PHPZmze2+K+qZ+RNL2K/l6Wp91EqBoGW
-	 GASoTzZs+4XzZgeJZzv2qQhhgApBKj57XT4nJXZ4SEK4Yft8oT5VdIwaARLP9bbffRHOg
-	 DstY2IZZS4q//yIyqwy42oHNkapzB4mFrmR7m4MiMx4ye8ePZJAiVGcJWvojkP+T3+lig
-	 qW0CWoWHrIIg+KxyZmgIlX/PE2kU2SxOrgCtzBsYQ4eBm65ud2tCzYdWbtXG8XwWKg8wC
-	 +8G51Wj8XDNw/FMYdPdboT+8+9sWBKk5SJjqRWGq1kp5JL3bkTpTS2IsKBIe5ZFsDuw==
+	t=1796701555;
+	b=S3fnUINRFRrJKHvG2cR3jPDAEQYrALBbrqZ29mYLC510LeR+N83x/XfDsAFZtS6nOXYM
+	 FGPuyA82WetlKhfE4lg3XPSJqOt5OegCrbKQ1ebE2OZY5ymJrb4EgQh40PPw/RoDhVIzi
+	 Jx6gyxdNA1jUYQHpMfTtaMi6leEDfBe1LdeNjdCywGure42vefzYKQOUu8uMOSIFfyvXq
+	 2E3QAxhcdumWJ0Y1MidatufvPxXT7A51tjPCJ3oxOVwgTPAZuj7aviXu1a9jhmQkI7KRn
+	 J2now/6YM5o9T2V9dh2USLtpQgi9WTsusajOTs/TC2PTxO64ZZw/1IEErDjOZiQn8PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701544;
-	h=DMARC-Filter:DKIM-Signature:To:Cc:X-Lms-Return-Path:In-Reply-To:
-	 Content-Type:From:Subject:Content-Transfer-Encoding:Reply-To:
-	 References:Received:User-Agent:Date:Message-Id:Mime-Version:
-	 X-Original-From;
-	bh=5yoz3fgD6nVWy+tNWAUyTJK+srNAvFPdOb5uKWydYvo=;
-	b=twpkw8m9jdKiaJIxUhoyBi04GtXDgvvWuchwk6R7653qCMSXjSkmJxgRN3xCJ0snSIUl
-	 s9UqLsAzukGFe70JovyQAaldlz4U81I6GSSSTcjWCDJE3uUOLG/c7JQlQCgYTKK2wwWo7
-	 IWLZUTzc4jkG14qKMaJmoAlbVN8fBOOOWjNo1aiuuLki2W91i1BIXRNZ6aG76CCArwvy2
-	 fvD4wzcTdbz9sVHROUIr6j0wNPiVgQMOS800pi8kWAT0+I/4eGHYkmskGGKy0sR4jmy/g
-	 cZud5ADKhwUw2oJVxK+kg8J6aBNsG98FLhsp/F5TF27g2mWiiiwR0Bev4ceV8eGQRYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=ZdlYxkipn3PsPzl5aBRgnIQ2sTs+HW+CnNFP5FoVfS4=;
+	b=bIR0JxNgkIzY5qUh18AEDgdYDlm8Neqe5a85xIuA1kJnwHo/rciS17EgjoH9Yv3N28Gb
+	 k82bbPJzEJ7ElaVRGS5nJ+h/TtGVM+5xdtC6S0BOr1+6GcpoHIpvx2r1Zyw1qBWxslyBN
+	 KtNyFo3fHA4aQBcpxFSaWIBo8cBO73uDZliNLOFyr9d6DHgOw/msFqAL6QobJVxFO2z9w
+	 bKk/bug9FV+upeiLeFHBrUo1l1AN+QbFWDOKYDc0hBfyQPgfUzi0+wd5Hrkj5Jw4W09YM
+	 2mhz5TEUDb4g2GsapgaEiNZn2CcArgM4PQVZfpsjSNVF7eBbH/66OFmzpyeac7aevJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=ieFloQdo;
-	arc=none smtp.remote-ip=209.127.231.47
-Received: from va-2-47.ptr.blmpb.com (va-2-47.ptr.blmpb.com [209.127.231.47])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Yv2VqFWp;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D92BC606A335
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D92BC606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C343F606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C343F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=ieFloQdo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796701533;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=5yoz3fgD6nVWy+tNWAUyTJK+srNAvFPdOb5uKWydYvo=;
- b=ieFloQdoHjqOSAD6arf2BCQO9dVqxvRlSYIYeUKKvsrJVJcu0Zfz4mWEgauyFnaCkPFQh0
- zYGpPRXanUqMrlAYb0aixbyeiSHA1EH3ojRDwyO7Xg924y7GxH0YB6TgkhNmlzodWgVC6l
- Q1cbUVMheTd4LVa0+Gdd72r42KTEIkh0XKeDLNrYGLJDRJwl3Z5jOMBZIzx0fJmQYaS8iV
- RMZXYV6lf/f3di7iLTXvQgTz9/onRMwNj+km0Aj5qT33CkJvC9U8OwpIeoDsesKcFXy/8V
- GfbERyZoTwDgkip3yJlBPz9CT1FUhgHJsoQAhVoR0aKkg0z43W9x/pXkpAw8xw==
-To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Lms-Return-Path: <lba+26b177d5c+9beac6+vger.kernel.org+yukuai@fygo.io>
-In-Reply-To: <20261204015835.1258975-1-mc@raidlab.org>
-Content-Type: text/plain; charset=UTF-8
-From: "yu kuai" <yukuai@fygo.io>
-Subject: Re: [PATCH] md: suspend the array before slot_store() removes a device
-Content-Transfer-Encoding: quoted-printable
-Reply-To: yukuai@fygo.io
-References: <20261204015835.1258975-1-mc@raidlab.org>
-Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 03:45:31 +0000
-User-Agent: Mozilla Thunderbird
-Date: Tue, 8 Dec 2026 11:45:28 +0800
-Message-Id: <bf5720be-d3cb-4b06-ad59-c3537a73c18f@fygo.io>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Yv2VqFWp
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so40220805e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:45:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796701553; x=1797306353; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZdlYxkipn3PsPzl5aBRgnIQ2sTs+HW+CnNFP5FoVfS4=;
+        b=Yv2VqFWpqOlpWmcQ2A0+1WRcbZDiy05VkNJSr8nSkj7HGRheBij0X1b6ea2SGJBPPo
+         D1FZkFGPbgHh63nXUz9AfwB73j61XEtW2Jrqlw7qNZajYzxjcyK1YeY3Xzu9f38OrSuN
+         06jM14EOLAIChgzcwsHmRb3nDSZ0KxKONCd88=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796701553; x=1797306353;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZdlYxkipn3PsPzl5aBRgnIQ2sTs+HW+CnNFP5FoVfS4=;
+        b=F7WuCN5lEVVR7m/R8V/Rg4gdwtL+TpXq4rRURTll3auj7pr8C+s3GWTFTvVEDF1vOs
+         BPbEjDmPCbd6ZuJhrLnTKQOQC3dI3ZuZoUwqv65OAoRUbP5abWuY0Ac2BpWzogFUb+K4
+         WSfQJCS+t5CdmQDkKl+A83T7JVylQHGQCUd6FHDGJaAbxZeOa9+Upw1z0f3TOwn4/C6r
+         DBark4oZgPVBxEC/LY9+Wv5lHwi/7WsUQl62esmKIxdq/xMNllTi8JDTNeEfbp4njWyQ
+         nJPrCWBujU0RW2J4lC5jFuzNGdyKWg/3BTs2oPLZLpGBleHwU7vc3SNoOBBCpGHHDixM
+         c7iQ==
+X-Forwarded-Encrypted: i=1; AL+hErFW/7z7cYLokh6gs9GUx+XTvhVvJKiXFvg3EgFhBaabvColyerrcN+1GcWBOcUiobDtyPjN8OUp6bdLSEc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tuVxNWibt99G3ksSf1DIGTdV6WXM1d50o3pCvGQLl/AwIrEs9
+	0Sr4tkX8GpAkYN1gp/cQhQGQXtxSBPbq3weALmgCQm4sWSyb8OfnMSBLBqmV5lJEZ7o=
+X-Gm-Gg: AZFdTZdVrKGynQRnf8qgG5zXKeVM0qvwoet1vutLE2KBB4wv8cAUVW5SN+gADiSnUd5
+	OKfaFRcw6539CQHQRmwx+KClxG4eUjU/R/FW8N3U4IZwZ9Fe00uOn3X/AwJL1vwAXeuynCYXtBE
+	riR9cJS9bB0f84HtGQtrdXI3EAWhwLmtll8fP8h7j0tBiVgiCiiqlC0wyq0kSXDK7utQZS3K8lM
+	qHBQDSLDyQib96SkqRwFGRLuwzvcXBSYsyiF1eCPL1ol06oo2n5lXuklXl3eoIjgYMEuG7mVkws
+	H0IH5ZQVEkxcad5hQqmd8qA84ZEOUYscW5xA9EgSAT1enmFXZtLrD0R82ZF4vvefh+BIqvPsTQr
+	4zUuxM2JL6kd3P9Mtjuwq1aYCb9tlQCX9PSVBLo6/AVIw5eI5l+4hn+1VDQ5NhrUAw80DzaEwyV
+	cFszVNafYbSe97pJAmwuIyr02+cO9270QeN5WurvDMgoaJgu+0r9ZLnK2KbIGUT7doU4qkM1EvY
+	QFHplgLalLkiJgKbN5CPDmwaTLynA1fZ+Q70tdD/B3fykbgkT8lYOZLiW8XF5f24Cfvotrj6+ED
+	c0LINAjOTd4Qs0GhXRwCLUqy94Nq8MUcU7Fc/EIoeOg6qaXFYGVB42qxPaviZa5h/7rFr+gZs4I
+	hHPE3LgRivT5uMCwNpVxz+V8LSWiBk/EC21kTg70yg/S5O08BbelZLhD8VwqcWpcgIvaTMdvKew
+	3SbS2ZiwZmZdDK7FBDvNpPc9xhYDzMu2pxrx2jfzEEz8E/R1OMrGPR33heeAxK
+X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bbeb8ae760mr226794265e9.22.1796701552691;
+        Mon, 07 Dec 2026 19:45:52 -0800 (PST)
+Received: from [172.18.0.2] ([37.120.207.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c126fcsm32232635e9.4.2026.12.07.19.45.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:45:52 -0800 (PST)
+Date: Mon, 07 Dec 2026 19:45:41 -0800
+Message-ID: <2541b1f4ed333c38072c7f25823e039bb3de9ea6.1796692823.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796692823.git.chris@chrisdown.name>
+References: <cover.1796692823.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v3 2/4] mm/mseal: seal system mappings in
+ __install_special_mapping()
+To: Andrew Morton <akpm@linux-foundation.org>,
+    "Liam R. Howlett" <liam@infradead.org>,
+    Lorenzo Stoakes <ljs@kernel.org>
+Cc: Jeff Xu <jeffxu@google.com>,
+    David Hildenbrand <david@kernel.org>,
+    Vlastimil Babka <vbabka@kernel.org>,
+    Jann Horn <jannh@google.com>,
+    Pedro Falcato <pfalcato@suse.de>,
+    Mike Rapoport <rppt@kernel.org>,
+    Suren Baghdasaryan <surenb@google.com>,
+    Michal Hocko <mhocko@suse.com>,
+    Kees Cook <kees@kernel.org>,
+    Andrey Vagin <avagin@gmail.com>,
+    Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+    Shuah Khan <shuah@kernel.org>,
+    Oleg Nesterov <oleg@redhat.com>,
+    Masami Hiramatsu <mhiramat@kernel.org>,
+    Peter Zijlstra <peterz@infradead.org>,
+    Jiri Olsa <jolsa@kernel.org>,
+    Thomas Gleixner <tglx@kernel.org>,
+    Ingo Molnar <mingo@redhat.com>,
+    Borislav Petkov <bp@alien8.de>,
+    Dave Hansen <dave.hansen@linux.intel.com>,
+    "H. Peter Anvin" <hpa@zytor.com>,
+    Andy Lutomirski <luto@kernel.org>,
+    Catalin Marinas <catalin.marinas@arm.com>,
+    Will Deacon <will@kernel.org>,
+    Mark Rutland <mark.rutland@arm.com>,
+    Huacai Chen <chenhuacai@kernel.org>,
+    WANG Xuerui <kernel@xen0n.name>,
+    Paul Walmsley <pjw@kernel.org>,
+    Palmer Dabbelt <palmer@dabbelt.com>,
+    Albert Ou <aou@eecs.berkeley.edu>,
+    Alexandre Ghiti <alex@ghiti.fr>,
+    Heiko Carstens <hca@linux.ibm.com>,
+    Vasily Gorbik <gor@linux.ibm.com>,
+    Alexander Gordeev <agordeev@linux.ibm.com>,
+    Christian Borntraeger <borntraeger@linux.ibm.com>,
+    Sven Schnelle <svens@linux.ibm.com>,
+    Vincenzo Frascino <vincenzo.frascino@arm.com>,
+    Paul Moore <paul@paul-moore.com>,
+    James Morris <jmorris@namei.org>,
+    "Serge E. Hallyn" <serge@hallyn.com>,
+    Jonathan Corbet <corbet@lwn.net>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-mm@kvack.org,
+    linux-hardening@vger.kernel.org,
+    linux-kselftest@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    linux-security-module@vger.kernel.org,
+    linux-trace-kernel@vger.kernel.org,
+    x86@kernel.org,
+    linux-arm-kernel@lists.infradead.org,
+    loongarch@lists.linux.dev,
+    linux-riscv@lists.infradead.org,
+    linux-s390@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,40 +151,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: yu kuai <yukuai@fygo.io>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-=E5=9C=A8 2026/12/4 9:58, Miroslav Cimerman =E5=86=99=E9=81=93:
+VM_SEALED_SYSMAP isn't really a VMA flag, it's an alias for VM_SEALED or
+VM_NONE depending on CONFIG_MSEAL_SYSTEM_MAPPINGS. Every caller of
+_install_special_mapping() on an architecture which supports sealing
+system mappings has to remember to pass it, and it keeps those callers
+on the legacy vm_flags_t API.
 
-> Writing "none" to a member's slot removes the device without suspending
-> the array. raid1 and raid10 rely on suspend to keep a device in its
-> slot while a write uses it. A write that read the device before the
-> removal takes its reference after it. The write then dereferences the
-> cleared slot, which is NULL.
->
-> Suspend the array for "none", as rdev_attr_store() already does when
-> "remove" is written to the state.
->
-> Fixes: c891f1fd90e6 ("md: remove flag RemoveSynchronized")
-> Reported-by: sashiko-bot<sashiko-bot@kernel.org>
-> Closes:https://sashiko.dev/#/patchset/20261127003231.1180197-1-mc@raidlab=
-.org?part=3D7
-> Cc:stable@vger.kernel.org
-> Signed-off-by: Miroslav Cimerman<mc@raidlab.org>
-> ---
-> The new check uses strncmp() like slot_store(), so the array is
-> suspended for every input that removes the device. Would you prefer
-> cmd_match() in both places instead or is this ok?
->
-> Reproduced on md-7.5 with a test-only delay before the write takes the
-> reference: KASAN NULL pointer dereference without this patch.
->
-> Prepared with help from an LLM.
->
->   drivers/md/md.c | 6 ++++++
->   1 file changed, 6 insertions(+)
-Applied
+Let's instead have __install_special_mapping() seal the mapping itself
+when mseal_system_mappings() says so. The callers still pass
+VM_SEALED_SYSMAP, which no longer changes anything, so the next patch
+removes it.
 
---=20
-Thanks,
-Kuai
+The only special mapping on these architectures which didn't already
+pass VM_SEALED_SYSMAP is the x86 uprobe trampoline, which is now sealed
+as well. The previous patch makes sure that's safe.
+
+Since this seals all special mappings, the architecture opt-in now
+requires that none of them are moved or unmapped.
+
+Reviewed-by: Jeff Xu <jeffxu@google.com>
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ Documentation/userspace-api/mseal.rst | 3 ++-
+ init/Kconfig                          | 5 ++---
+ mm/vma.c                              | 2 ++
+ mm/vma.h                              | 5 +++++
+ security/Kconfig                      | 3 ++-
+ 5 files changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
+index c039d782f9f5..060c9829306b 100644
+--- a/Documentation/userspace-api/mseal.rst
++++ b/Documentation/userspace-api/mseal.rst
+@@ -133,7 +133,8 @@ Use cases
+ 
+ - System mappings:
+   The system mappings are created by the kernel and include vdso, vvar,
+-  vvar_vclock, vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
++  vvar_vclock, vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
++  uprobe trampolines (x86).
+ 
+   Those system mappings are readonly only or execute only, memory sealing can
+   protect them from ever changing to writable or unmapped/remapped as different
+diff --git a/init/Kconfig b/init/Kconfig
+index c8a7cfa60a6e..833b7f6c44ee 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -1956,9 +1956,8 @@ config ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
+ 	  A 64-bit kernel is required for the memory sealing feature.
+ 	  No specific hardware features from the CPU are needed.
+ 
+-	  To enable this feature, the architecture needs to update their
+-	  special mappings calls to include the sealing flag and confirm
+-	  that it doesn't unmap/remap system mappings during the life
++	  To enable this feature, the architecture needs to confirm that it
++	  doesn't unmap/remap any of its special mappings during the life
+ 	  time of the process. The existence of this flag for an architecture
+ 	  implies that it does not require the remapping of the system
+ 	  mappings during process lifetime, so sealing these mappings is safe
+diff --git a/mm/vma.c b/mm/vma.c
+index da7f3b077007..c72567c5d087 100644
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -3718,6 +3718,8 @@ struct vm_area_struct *__install_special_mapping(
+ 
+ 	vma_flags_set_mask(&vma_flags, mm->def_vma_flags);
+ 	vma_flags_set(&vma_flags, VMA_DONTEXPAND_BIT);
++	if (mseal_system_mappings())
++		vma_flags_set(&vma_flags, VMA_SEALED_BIT);
+ 	if (pgtable_supports_soft_dirty())
+ 		vma_flags_set(&vma_flags, VMA_SOFTDIRTY_BIT);
+ 	vma_flags_clear_mask(&vma_flags, VMA_LOCKED_MASK);
+diff --git a/mm/vma.h b/mm/vma.h
+index a74143bd2274..f519d13e119b 100644
+--- a/mm/vma.h
++++ b/mm/vma.h
+@@ -799,6 +799,11 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
+ }
+ #endif
+ 
++static inline bool mseal_system_mappings(void)
++{
++	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
++}
++
+ #if defined(CONFIG_STACK_GROWSUP)
+ int expand_upwards(struct vm_area_struct *vma, unsigned long address);
+ #endif
+diff --git a/security/Kconfig b/security/Kconfig
+index f7bf6cdc6229..a773985726a3 100644
+--- a/security/Kconfig
++++ b/security/Kconfig
+@@ -57,7 +57,8 @@ config MSEAL_SYSTEM_MAPPINGS
+ 	help
+ 	  Apply mseal on system mappings.
+ 	  The system mappings includes vdso, vvar, vvar_vclock,
+-	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
++	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
++	  uprobe trampolines (x86).
+ 
+ 	  A 64-bit kernel is required for the memory sealing feature.
+ 	  No specific hardware features from the CPU are needed.
+-- 
+2.56.1
+
