@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796696379;
-	b=ctOR2clUiqIzlk3HEmD6YJ0vQRbC2rVqD1dqQ/HGO1ke3tUg2DlERwKvwLqMd1xKVh9Z
-	 twKdDa8O5dg9Skhw8r8Rzjho3qqOGPmpwr9hWlsW4KthzbDzJQqgWMOXlHfiijXIz797U
-	 mPPV/gyDIAPfByxMvryL0gPq4mlb1FTWxzjdv9YqB1nt3KJ2OfFCHbO2JobZunb89MpGT
-	 I5j8ueKbCgNI24/aTlQxGF1DzocJqN5pe2AGJWPvsNQxxODUZW4VJVAcx/G9TXCjnf3Zn
-	 xrVXw3IaxqX3ZVrCoxqnjhDMLfy+Gnh7lowS6VeVX0lfVjUouWdGHZRO1ibSJLY5k2Q==
+	b=QfRWV8wnsT6+ZswcX76fcYS1E54d2hKSfwwTz0iE2qwFh0X02aGOThqkvlfB2x2pOeeK
+	 Shr0qLx2d8stJc5NbI1gwKYDcflgQWPslnw3RYg/jCfSszDiptuLLRQ/ITbU5kwzP+kue
+	 1gkZSeeLFzGqVyoqJMLx4+HWapeUEyuXVI4q+NeuDTCY86ogCiYssVQgl5cG7Bj1VYsYK
+	 mC63U+3KeTrWZa3cy29dURxk4kTEjnaLYUD2fdk1ng6/ezEHFL/6meltxAsv0/LPrhs5A
+	 z326Xp04c8xw7RZ5XNdjgkY7sXl/0F2b+NbwktjokVe5gB+pz4sanUqXCvHEWbthSvw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796696379;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=;
-	b=TW+GbxWNxh53YmIaO3KlQG12gng7HMOTQPAz6rX3cZnGlXTyISsa95Q9sXN+eW5FpZpF
-	 WMiBS7MYlVOBtzg9rT+mzSUiGtkrO49fqZPPALDNWyw6IuvwHSO314ewc07hPlyo3x2aA
-	 BcoO4DXFNdWuafzXvgHx+zD6j6Z7cHPb8NGrrs4puTKUITHBgpB/tvtqnQgM/z45akL+V
-	 lEFN4P43Ynhox4BSXllur6Jd6QUTIBS+JJbscX868lZLYCRiPbcu/6hXh2Bd8Xtbv1/jT
-	 3iBTF1LtzEcDLhHFIncMygnCZFu+V/JMnAhA4nZWFYp7tfzTWtuIV1rj/YnpJdlA8qw==
+	bh=M8Ko/GtS79bPPVDPKbTmomspTIPm2U7EuX0Zv3+XDPc=;
+	b=t/67CWZgQFsOSAiNbhIjEq+7XihnaA4yh3B8Zmtc7MfSQ6AZ3162Ch4O2NR2s7kK+ZLc
+	 H+lJTySOghCRvTwQCLeKThQnZC8nPe/PdoRa7KUL+mLh20XmwrgCwYDGFkMcAYa9mYLmW
+	 wTb8Yd0zcn+VUbsA2/anI/+NQWTatxs23CuQdOPEcvdNsgOwqSq0IN0GLvLAtrWkafo94
+	 Ii9AJ2CjsZXHnF3AnBrtVFkP/WYoniz5Nc7m8a9XDGVDsNWdUPylcWpqncciAAJFxh+I1
+	 u4sGTepJHC9ZKGrDU0WtNxmnWb1zfjkjljf+B4U/DQ6gvFjGST5/O0SuO8dakcHh3Tw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSlacIXp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Fq7cha;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15800606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1FF606A688;
 	Tue,  8 Dec 2026 02:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSlacIXp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Fq7cha
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796696379;
-	b=nAiHy0F5MbdBOhs3EAeGJ2LEMY3JfmM2YMlE1LRaSpTdxDrEGYn8JPmthThKJxuhdQaj
-	 yH72/ZLJ5LYmQMF8sKlZmomhSpakn3L7O5G96Kda9KMwZFt8X9rL92W+iAa5d8msp9/E6
-	 HPdGQa8F83csDSymEqWf21aFMpi9nz7J2ZJYQIqclzHwSJrkMUrIJNIUobsMWBwJO86Yi
-	 6BuSOKYJrAl9fcJt2wiNJSEH+sOELLyLiGUDkZaH4P6ULDmoWmPmmFdhf31STH0TpcME9
-	 q4bcJDhFkP2+SKPRNJwsAUVenvZp3BEg5oBa44tUd2Eic9xBl2U4FVjudm+q4wPdvQg==
+	b=VKc7NFtzx3LoFiRdiewi3gnj1BYuboQOaK91bk0A9SS+S4w3CdhgtFnP1P/OWKwaLkhY
+	 ochAccGWe165RBLAzi3HkC61DPZoXsIUs2Iv9wx5fyb76cVGmVmKuKO0MI/0oBulrAI4L
+	 +qZ9noh3+08cfB3wCfHtE4C73zeeEMgUKka4AFYZqsXccXLDOt68j3bTl7MFWy5VzFybm
+	 8/it8P9wFYygeAxJ+pZYmcSLfrYA1LVNwDkK8yL6nisRYr+m9cWcjaPUexr4VPWGyIHst
+	 2+FnmNT/cKFEx6b3LyeZ3Iwam/ygI0M5kq9BELaMuYBvDFAfiYKn3OiGLEiiury6QWQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796696379;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=;
-	b=SxOzlVLUzq5YUQw6f7+lis7BmawDIfaw9RMUZVjXyRDi/2eEIfSuSeJuvL3pmXDMcj97
-	 yYdyVshy3mVy4HY19Wpk0JfgBI+6UYHnOQJGzhCyFEPwAec/h9ldLa3TV4F3soyvXsnpE
-	 /D1FilIRAz02nthfEKDTPiddAt0mewQRo4MaAc9i80w254YVJM34tZXrDTGRrUhjZFu//
-	 mYJynGVICGu5GfyxYIVuWu+zZ18jyEsrwm7kV4orxDQ6QwEzpch7LLA/544Io8Qk3gARf
-	 YBfThUGGnaJd9gzd+GNB2prLlIJJi36RA07Jr7laKv4nTi0Jkh76YMHPu3tKIegaqtQ==
+	bh=M8Ko/GtS79bPPVDPKbTmomspTIPm2U7EuX0Zv3+XDPc=;
+	b=E8GoKwTJgZ5J3WjU7pPAJkyJ14B/56Z1cK+U8KBV7M6bN6btS6cF61q5I3PIDtr0Lhmd
+	 NsYY/ZbqZu+mFhCUXvmVzZXrV53ugXvv2iuFrAGEX0+EL6xwgnEbPuseiWFO5EFp/5ac+
+	 FeRi9dov3h9OsROycff6MXVpDNT2j/uZnnGiKjArCTIRmCKsGyaEuqkdNP06DsGE2cfEL
+	 ZXr/fW72PEd0Ovel2Ozuludh5Z1bbv8b/oLUQzadzvHnFa8Tmy2RTiBUB9saJQHNqThBO
+	 aejEBbpaWx52SBDwvDqlNKOIf+0dPNaGKIExmTIB/3hatIaEfF6MlmyJUX7uFi+bi8w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EEB401F00A07;
-	Tue,  8 Dec 2026 02:19:37 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B6C71F00A11;
+	Tue,  8 Dec 2026 02:19:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696378;
-	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=;
+	s=k20260515; t=1796696379;
+	bh=M8Ko/GtS79bPPVDPKbTmomspTIPm2U7EuX0Zv3+XDPc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OSlacIXpaNtSxGSa72g7zM37qe0SSp7tn81h8IKWvXuJDc4l9upVSdURxYJwyiS1S
-	 VYL4fXEHJKjzQcNY9NqW6nIGo2rn4YN4k+GQAZn4RP1fbuTSX+gZJ4mB5xjl0L0cFn
-	 2IQ8m3Afq89MrDSII3IPIZrVbJPui8N7NOuIT5wkL+9BAJ21F9+1qEulaBx+wbg7ni
-	 vupxHgtbD8hWD1yks30EQDTWIifz+xil0MxSi42sLRMRGndyh6bWDtMlv/NaWVLRJt
-	 48Mw+VnO/HnJWrPUekm76Dspi4G39biekPbnqkddRRxEIo6S81XD7dJg972y4Q3KYL
-	 GEKT4PC1rahsQ==
+	b=E5Fq7chamOTkNpS4jaY8RFB6lvW8Mls8XCGMCN9n+YT0ScyLxXxJOKqEFFGv6jlgy
+	 jRPIkff/q+THHcXCw+efDjohfDMdm9Dd+Yi/uMeustyMZ94mWpBzzetATFayqbr0VY
+	 4TS7hyoTgeruFGIokJEcCldRuHEqTpObhVV33u4btycU6EHrmoqRtUQdwhKYRwvGmG
+	 rO7dfNsf8rVhF2jG6DE6OY5E8pYLlRhwvgAZVTFbA0DRaiEZacBgJz9ZJupwWOY9hu
+	 uGWYD5nHQscaPaSEjECRYNRdXEkVFcz/yAv9f9MJa/JZBGYqHygmCX88nKvVceCdQl
+	 h6Bj1cXENqSNg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7AB71510BF;
+	by lkml.kernel.org (Postfix) with ESMTP id A7FA7510C3;
 	Tue,  8 Dec 2026 02:19:37 +0000 (UTC)
 From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 20:19:38 -0600
-Subject: [PATCH v3 3/4] arm64: dts: allwinner: a100: Add I2C3 pins on
- PH12/PH13
+Date: Mon, 07 Dec 2026 20:19:39 -0600
+Subject: [PATCH v3 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-k5c-dt-v1-v3-3-e133fc771748@gmail.com>
+Message-Id: <20261207-k5c-dt-v1-v3-4-e133fc771748@gmail.com>
 References: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
 In-Reply-To: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,11 +96,11 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Paul Kocialkowski <paulk@sys-base.io>, 
  Rajan Yadav <rajanyadav0307@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796696376; l=1346;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796696376; l=8327;
  i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=9BXrjqfrfff9F1Px569KaCSMgIZrH64PZ7wwpIZcxgQ=;
- b=4OpwWYJ350pL56nLTyy6u242k+6Zdg7DmmchV7fDAqtmSJ3x1SJN5aqmOJ8JHVVJIW9fTm01x
- 1+7z5y3xVpDBlsjxUrBK4gMKxzWkBxpoxQz8GsS9+RbLbNTKgPDBJzB
+ bh=TlsKVRXiQXwHyuEHvHjEaZDCLpAoM3l/dbTarkbNJbM=;
+ b=fcLAxgPpEjsjrh5rvRcAbIJgM5EcYNAztXspnbg25O36QhOnstr/eU/9/11LK0NKp5UtKIRAs
+ GrHvLxPWeIfC8jTYXcJnXIRU4eeJ7ObUr8+QsBeaV6FWXfo/4kQ9iEd
 X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
  pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
 X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
@@ -112,44 +111,315 @@ Content-Transfer-Encoding: 7bit
 
 From: Rajan Yadav <rajanyadav0307@gmail.com>
 
-Add pin setting for I2C3 on PH12 & PH13.
-The KickPi K5C's RTC (Real Time Clock) is wired to PH12 & PH13.
-"/omit-if-no-ref/" keeps the setting only in boards that use it.
+The KickPi K5C is a Single Board Computer (SBC).
+It uses an Allwinner A133.
+Add a device tree for PCB V1.3.
 
+Features:
+- 2 GB DDR3, 8-bit eMMC (HS200), microSD (card detect on PF6)
+- the AXP707 PMIC, DCDC2 + DCDC3 in dual phase for CPU
+- HYM8563 RTC on I2C3 (PH12/PH13)
+- power input: 12V jack or USB-C (5V)
+- 2 USB-A ports are behind a USB hub, power switch on PL8
+- blue status LED on PL10
+- debug UART on PB9/PB10
+
+The values come from board schematic V1.3.
+Checked them on the running board; register reads and the tests
+(eMMC, SD, USB, RTC, LED).
+
+Not described yet:
+- Ethernet: V1.3 schematic shows a Realtek RTL8211F PHY;
+  this board has a Maxio MAE0621A-Q2C (PHY ID 0x7b744411);
+  so left out for now.
+- Wi-Fi/BT module on MMC1
+- USB data on the USB-C port (not yet tested)
+- RTC alarm interrupt
+- display, camera, audio, IR, fan, battery
+
+Suggested-by: Andre Przywara <andre.przywara@arm.com>
+Link: https://lore.kernel.org/all/d4d89cf9-884d-424b-927d-5b6692f50327@arm.com/
 Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 ---
-Changes in v2:
-- rebased on next-20261127; no code changes
-- moved AI note below "---" line
-- added Andre's Reviewed-by
+Changes in v3:
+- empty lines before the status were removed in
+  &i2c3, &mmc0, &mmc2, &uart0 and &usbphy as asked
+  by Andre
+- long comment on ALDO3 dropped;
+  PL supply shown as comment in &r_pio (Andre)
+- Andre's Reviewed-by was added
 
-Anthropic's Claude Code (Opus 5.5) added the 6 lines in v1.
+Anthropic's Claude Code (Opus 5.5) removed the empty lines,
+moved ALDO3 comment into &r_pio, added Andre's Reviewed-by,
+re-ran dtbs_check, a W=1 build and checkpatch.
+I reviewed the code line by line, ensuring
+correctness and purpose of change.
+I tested it on my K5C board.
+
+Changes in v2:
+- rebased on next-20261127; DTS unchanged
+- dropped the AXP707/AXP803 explanation (Andre)
+- corrected Ethernet note: v1 only discussed Maxio PHY,
+  now it also says schematic's RTL8211F (Andre).
+- moved AI note below "---" line
+
+Anthropic's Claude Code (Opus 5.5) drafted board file and Makefile in v1
+from board schematic (V1.3), KickPi's documentation,
+vendor's device tree (only for reference values), board measurements.
 For v2 it rebased the patch onto next-20261127;
 ran dtbs_check, a W=1 build and checkpatch.
 I reviewed the code line by line, ensuring correctness and purpose
-of change.
+of change. I tested it on my K5C board.
 ---
- arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/arm64/boot/dts/allwinner/Makefile             |   1 +
+ .../boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts  | 226 +++++++++++++++++++++
+ 2 files changed, 227 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-index ba6020989ce9..8ce214db1e5f 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-@@ -210,6 +210,12 @@ pio: pinctrl@300b000 {
- 			interrupt-controller;
- 			#interrupt-cells = <3>;
- 
-+			/omit-if-no-ref/
-+			i2c3_ph_pins: i2c3-ph-pins {
-+				pins = "PH12", "PH13";
-+				function = "i2c3";
-+			};
+diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+index d1f768dd6461..43c347ce1300 100644
+--- a/arch/arm64/boot/dts/allwinner/Makefile
++++ b/arch/arm64/boot/dts/allwinner/Makefile
+@@ -25,6 +25,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a64-teres-i.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h64-remix-mini-pc.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a100-allwinner-perf1.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-helperboard.dtb
++dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-kickpi-k5c.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-liontron-h-a133l.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-teclast-p80.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h5-bananapi-m2-plus.dtb
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
+new file mode 100644
+index 000000000000..75ea2a107481
+--- /dev/null
++++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
+@@ -0,0 +1,226 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2026 Rajan Yadav <rajanyadav0307@gmail.com>
++ */
 +
- 			mmc0_pins: mmc0-pins {
- 				pins = "PF0", "PF1", "PF2", "PF3",
- 				       "PF4", "PF5";
++/dts-v1/;
++
++#include "sun50i-a100.dtsi"
++#include "sun50i-a100-cpu-opp.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/leds/common.h>
++
++/{
++	model = "KickPi K5C";
++	compatible = "kickpi,k5c", "allwinner,sun50i-a133";
++
++	aliases {
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		led {
++			function = LED_FUNCTION_STATUS;
++			color = <LED_COLOR_ID_BLUE>;
++			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>; /* PL10 */
++		};
++	};
++
++	reg_usb1_vbus: regulator-usb1-vbus {
++		/* USB-A port power switch, also powers the on-board USB hub */
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&r_pio 0 8 GPIO_ACTIVE_HIGH>; /* PL8 */
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "usb1-vbus";
++		vin-supply = <&reg_vcc5v>;
++	};
++
++	reg_vcc5v: regulator-vcc5v {
++		/* 5V rail, powered from the USB-C port or the 12V DC jack */
++		compatible = "regulator-fixed";
++		regulator-always-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "vcc-5v";
++	};
++};
++
++&cpu0 {
++	cpu-supply = <&reg_dcdc2>;
++};
++
++&ehci1 {
++	status = "okay";
++};
++
++&i2c3 {
++	pinctrl-0 = <&i2c3_ph_pins>;
++	pinctrl-names = "default";
++	status = "okay";
++
++	rtc@51 {
++		compatible = "haoyu,hym8563";
++		reg = <0x51>;
++		#clock-cells = <0>;
++	};
++};
++
++&mmc0 {
++	bus-width = <4>;
++	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>; /* PF6 */
++	disable-wp;
++	vmmc-supply = <&reg_dcdc1>;
++	status = "okay";
++};
++
++&mmc2 {
++	bus-width = <8>;
++	cap-mmc-hw-reset;
++	mmc-ddr-1_8v;
++	mmc-hs200-1_8v;
++	non-removable;
++	vmmc-supply = <&reg_dcdc1>;
++	vqmmc-supply = <&reg_eldo1>;
++	status = "okay";
++};
++
++&ohci1 {
++	status = "okay";
++};
++
++&pio {
++	vcc-pb-supply = <&reg_dcdc1>;
++	vcc-pc-supply = <&reg_eldo1>;
++	vcc-pd-supply = <&reg_dcdc1>;
++	vcc-pe-supply = <&reg_dldo2>;
++	vcc-pf-supply = <&reg_dcdc1>;
++	vcc-pg-supply = <&reg_dldo1>;
++	vcc-ph-supply = <&reg_dcdc1>;
++};
++
++&r_i2c0 {
++	status = "okay";
++
++	axp803: pmic@34 {
++		compatible = "x-powers,axp803";
++		reg = <0x34>;
++		interrupt-parent = <&r_intc>;
++		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
++	};
++};
++
++&r_pio {
++	/*
++	 * PL0/PL1 are the I2C connection to the PMIC, so this would
++	 * create a circular dependency:
++	 * vcc-pl-supply = <&reg_aldo3>;
++	 */
++};
++
++#include "axp803.dtsi"
++
++&reg_aldo1 {
++	/* AVCC, PLL and DRAM 1.8V */
++	regulator-always-on;
++	regulator-min-microvolt = <1800000>;
++	regulator-max-microvolt = <1800000>;
++	regulator-name = "vcc-pll-avcc";
++};
++
++/* ALDO2 is for LPDDR and not used with the DDR3 on this board */
++
++&reg_aldo3 {
++	regulator-always-on;
++	regulator-min-microvolt = <3300000>;
++	regulator-max-microvolt = <3300000>;
++	regulator-name = "vcc-pl";
++};
++
++&reg_dcdc1 {
++	/* SoC I/O, USB analog, eMMC and SD card */
++	regulator-always-on;
++	regulator-min-microvolt = <3300000>;
++	regulator-max-microvolt = <3300000>;
++	regulator-name = "vcc-3v3";
++};
++
++&reg_dcdc2 {
++	regulator-always-on;
++	regulator-min-microvolt = <810000>;
++	regulator-max-microvolt = <1200000>;
++	regulator-name = "vdd-cpux";
++};
++
++/* DCDC3 runs in dual phase with DCDC2 for VDD-CPUX and has no node */
++
++&reg_dcdc4 {
++	/* VDD-SYS, also used as VDD-USB */
++	regulator-always-on;
++	regulator-min-microvolt = <950000>;
++	regulator-max-microvolt = <950000>;
++	regulator-name = "vdd-sys";
++};
++
++&reg_dcdc5 {
++	/* DDR3 */
++	regulator-always-on;
++	regulator-min-microvolt = <1500000>;
++	regulator-max-microvolt = <1500000>;
++	regulator-name = "vcc-dram";
++};
++
++/* DCDC6 is not connected */
++&reg_dcdc6 {
++	status = "disabled";
++};
++
++&reg_dldo1 {
++	regulator-min-microvolt = <1800000>;
++	regulator-max-microvolt = <1800000>;
++	regulator-name = "vcc-pg";
++};
++
++&reg_dldo2 {
++	regulator-min-microvolt = <1800000>;
++	regulator-max-microvolt = <1800000>;
++	regulator-name = "vcc-pe";
++};
++
++&reg_eldo1 {
++	regulator-min-microvolt = <1800000>;
++	regulator-max-microvolt = <1800000>;
++	regulator-name = "vcc-pc";
++};
++
++&reg_fldo1 {
++	/* VDD-CPUS */
++	regulator-always-on;
++	regulator-min-microvolt = <900000>;
++	regulator-max-microvolt = <900000>;
++	regulator-name = "vdd-cpus";
++};
++
++&uart0 {
++	pinctrl-0 = <&uart0_pb_pins>;
++	pinctrl-names = "default";
++	status = "okay";
++};
++
++&usb_power_supply {
++	status = "okay";
++};
++
++&usbphy {
++	usb1_vbus-supply = <&reg_usb1_vbus>;
++	status = "okay";
++};
 
 -- 
 2.34.1
