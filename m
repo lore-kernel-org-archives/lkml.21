@@ -1,71 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719999;
-	b=OAcP3sedYbsmd92810f/FIYZHl4651ZVhRRYR0MtO78LI0WNxv0rIJw9sEARASK43Sus
-	 gRy6CL7hgAwcSNEkkZdYF3rNsGPxKtYusMEYKrtNwzG/RZSeR5+Qf3sbc6gkpIDtzNXib
-	 sO3Ddzr+XveaHFhZ8KJ2VFyzyy8yAfzu/aquAxtv2hvLar3YE69SiIzj1Z8A9qb462wqo
-	 n0TMOOR0MYlUA+/Jh063T+7bvjRT76qDE1PsWQ2n+up0Juybv9dYk1N81BB2SW9G9rbG7
-	 JE6C2xPYKC3jJ1J27fUWrcL0H+71e1wZmRMcsh1IF91vHtkBxMSeRivwk4wBqbfnyzg==
+	t=1796720006;
+	b=mhHVCI7tCa2Pxot2thNfjdVaeBa1e4kTaglRa5Ex/qlAS7Ioj09Ntj0zGdufvBVYK9vd
+	 a+ZUceXYyMj2aJdqgvJ3Jv6LMdDHbw/vQidamnilj1TLxVCNVmiDFghIUScR/X5JssM/S
+	 5eoAQbzubnd5/yQI+xvp4o57OZyvC8BXwdOxJ1h7rFzUDbjeJmfTQ0I4EgajHFoCFRT6E
+	 ga4yXQj87RNkDNj2RQToIg9j7trIoS3cHZqDk6sZ2gfPCLWfmZttNKW/Z7qSC2OQobkM3
+	 DVZljxNxGZpPorwIKHjivpRSxBe39mNPe1P109zf4ypdMDiEEc5A/fWWRVDlm5NQhCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719999;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kFtRINzz1DeAigxWBcFXU+lqzt6O3ZuufVIdSJA6l0M=;
-	b=brynU8UWkPsIYZCJE6emhpOvGdR6b+i3sHto07wEqsG/QD0Ep6sJR+FTc3+d7OCYjJJd
-	 2flVyeqkcA91Kq86tCcSvQBAS3+E1HiGwAI40UyVd+vOyYURx9MQQWFq2shuw74mMDK5v
-	 DWbKExlINzKGbpWLWD9gQBsISaHY9TW/hAJrSrKb8jf2YKkMDDm0g2TP+LHCLelM7NXUl
-	 y6ir2HcY9dcEUPrrvwv9SLcg9krtdVLgqYiRV6DEMoJk6fk0TB5msmvmmj9YldKs+M9yc
-	 UlUxwWjV8xSntMf6Wf7pqL20o1VU+bCJ9CjzpBNEiEK9Hdw/env7TovFYCjlHrBuPRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720006;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=k+bJt2g/wnGl4cFh+gv4zTR7JTSjUC8TN3N6s1pcgAU=;
+	b=uRQM358kCSeswqT25MynimJK96phUOKGmb8pH7NwoCp4I1JoOa+efO4uBloQu/7BHBP3
+	 usuQUNpbmIU131ORFCBtf0U5z/lNWojlfVAYWV9qqvkPbdny4h+cWVTuKdgGQpN4SS5lD
+	 GJXiZE4b3w+rT15dpslSXFLKdgrMy8L04ybDlFw6MLtYawrnun7JB+bA+/TwSc4xd7QdK
+	 bMjpdDXx7mpMKN9E4r0iGuVgQ+YDuGgmkRgJDxVhrEaNKPJyu3VJAYHVIh3GO77S+74Ox
+	 x1Vtdb9sOZO8os40BKKtGLrb/vKSRb37GnMoy9ps98+XBeCroCo8c7dw6NoYFmdiQdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oo6EsL2O;
-	arc=none smtp.remote-ip=91.218.175.237
-Received: from mta0.migadu.com (out-237.mta0.migadu.com [91.218.175.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KfczrGuh;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F238E606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F238E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A8B606A31D;
+	Tue,  8 Dec 2026 08:53:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A8B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oo6EsL2O
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oGA6Y+GfREAABf1JCG3eJURrIBuxt/db1ua4oUNtRuw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796719997; v=1; x=1797324797;
- b=oo6EsL2OA9GE3//LLHvat+SsxFE22/k4C0V2DeR/c2xv8yYf4vKgpRr6hKf26gR31JaKl8l3
- VIhnXjM6QCL2KOFJ1j4F74flg9whvVex1jpQgUNAUp0tq6EmbzY7ytYlyGu6q+ZqGBe4b4S3XO6
- 5FhpPE+tPFHHT2J4CctzUZfE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id cb3f7d27c4df5965;
-	Tue, 08 Dec 2026 08:53:17 +0000
-X-Mizu-Trace-ID: cb3f7d27c4df5965
-X-Migadu-Flow: FLOW_OUT
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-To: netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net v1 2/2] selftests: net: packetdrill: add test for post-FIN segments
-Date: Tue,  8 Dec 2026 17:52:42 +0900
-Message-ID: <20261208085242.826100-2-xuanqiang.luo@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
-References: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KfczrGuh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796720006; x=1828256006;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=k+bJt2g/wnGl4cFh+gv4zTR7JTSjUC8TN3N6s1pcgAU=;
+  b=KfczrGuhsPH6otR8EsuHCBl0ufjihQUXypwWSAsG8uk7Yot6LQmIn9Rf
+   uLi3qE2LB3J+3h+c41q9ETg+N6o+5lCguF9IZ1Np97b5J46Kpljg+ouQz
+   RSZnIFKGK7ERTNc0mU7gK4XDFYRUhxyomtSrS8gcP7UsLYkFhShOWTKib
+   ki6kybQY9E6zDs3lOK3RqyqmqlToblT0Ct/HpaAotxlv09Iyqnk1AWgRt
+   QQe6emqY1zuZSzxpuqEO2n5ZyHzSkxplu7ttJ0uFta4CLPSit5Clz+cMf
+   D+gRXieikNrWXlfx/YWoKEKAzzlet6o5gbi/6+2WMQWEpKC7PPpZsSTFq
+   A==;
+X-CSE-ConnectionGUID: HEkmwbFpSQC6w4cvUI8ySw==
+X-CSE-MsgGUID: ysTAR+ZyQo60UFEmvDZXCg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5658157"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5658157"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:53:25 -0800
+X-CSE-ConnectionGUID: AAJaqbEpQV2sNgMzf3qENQ==
+X-CSE-MsgGUID: vkGElVw/Sh2L/5B2T1VoPg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14934030"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:53:23 -0800
+Message-ID: <55230ed7-0ef9-4964-8332-8dced9036d37@linux.intel.com>
+Date: Tue, 8 Dec 2026 16:53:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,189 +72,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 10/12] perf/x86/intel/uncore: Program SNR PCIe3 upper
+ filter before enable
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-11-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261205032253.258646-11-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-Add a packetdrill regression test covering post-FIN segment handling in
-TCP_CLOSE_WAIT, TCP_LAST_ACK, and TCP_CLOSING:
-
-- Overlapping segments with after(end_seq, tp->rcv_nxt), with or without
-  FIN, are ignored without advancing tp->rcv_nxt or SIOCINQ and without
-  sending an RST.
-- Pure retransmitted FINs (seq < tp->rcv_nxt && end_seq == tp->rcv_nxt)
-  still trigger D-SACK and an immediate ACK.
-- TCP_FIN_WAIT2 with RCV_SHUTDOWN set still accepts an overlapping
-  retransmission carrying the peer's initial FIN.
-
-The test fails without the fix (the post-FIN segments advance tp->rcv_nxt
-and SIOCINQ) and passes with it via ksft_runner.sh across IPv4, IPv6,
-and IPv4-mapped IPv6.
-
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
----
- .../net/packetdrill/tcp_rcv_post_fin.pkt      | 152 ++++++++++++++++++
- 1 file changed, 152 insertions(+)
- create mode 100644 tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
-
-diff --git a/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
-new file mode 100644
-index 000000000000..7bae9dfa79ee
---- /dev/null
-+++ b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
-@@ -0,0 +1,152 @@
-+// SPDX-License-Identifier: GPL-2.0
-+//
-+// Verify that TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK ignore
-+// overlapping segments extending past tp->rcv_nxt (RFC 9293 section 3.10.7.4),
-+// while pure retransmissions up to tp->rcv_nxt still trigger D-SACK and an
-+// immediate ACK, and TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts an
-+// overlapping retransmission carrying the peer's initial FIN.
-+
-+`./defaults.sh`
-+
-+// ------------------------------------------------------------------
-+// Test 1: TCP_CLOSE_WAIT and TCP_LAST_ACK
-+// ------------------------------------------------------------------
-+   0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+// Peer sends 5 bytes + FIN; server enters TCP_CLOSE_WAIT with rcv_nxt = 7.
-+  +0 < F. 1:6(5) ack 1 win 32792
-+   * > . 1:1(0) ack 7
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping 1-byte payload + FIN (seq = rcv_nxt - 1, end_seq = rcv_nxt + 1)
-+// must be ignored: rcv_nxt and SIOCINQ must not advance.
-++.01 < F. 6:7(1) ack 1 win 32792
-++.01 < F. 7:8(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping multi-byte payload + FIN ending at rcv_nxt + 1 must be ignored.
-++.01 < F. 2:7(5) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping post-FIN payload without FIN must also be ignored (no RST).
-++.01 < P. 6:8(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Pure retransmitted FIN (seq < rcv_nxt, end_seq == rcv_nxt) must still
-+// trigger D-SACK and an immediate ACK.
-++.01 < F. 6:6(0) ack 1 win 32792
-+  +0 > . 1:1(0) ack 7 <nop,nop,sack 6:7>
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Drain the 5 bytes and verify clean EOF with SIOCINQ == 0.
-+  +0 read(4, ..., 100) = 5
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+  +0 read(4, ..., 100) = 0
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-+// Transition to TCP_LAST_ACK and repeat post-FIN checks.
-+  +0 shutdown(4, SHUT_WR) = 0
-+  +0 > F. 1:1(0) ack 7
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+
-++.01 < F. 6:7(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-++.01 < P. 6:8(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+
-+// Pure retransmitted FIN in TCP_LAST_ACK still gets D-SACK and ACK.
-++.01 < F. 6:6(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 7 <nop,nop,sack 6:7>
-+
-+// Final ACK completes TCP_LAST_ACK -> TCP_CLOSE.
-++.01 < . 7:7(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
-+
-+// ------------------------------------------------------------------
-+// Test 2: TCP_CLOSING (simultaneous close)
-+// ------------------------------------------------------------------
-+  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+  +0 shutdown(4, SHUT_WR) = 0
-+  +0 > F. 1:1(0) ack 1
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT1, tcpi_state }%
-+
-+// Simultaneous FIN from peer transitions server to TCP_CLOSING (rcv_nxt = 2).
-++.01 < F. 1:1(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 2
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+
-+// Overlapping post-FIN segments in TCP_CLOSING must be ignored.
-++.01 < F. 1:2(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-++.01 < P. 1:3(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+
-+// Pure retransmitted FIN in TCP_CLOSING still gets D-SACK and ACK.
-++.01 < F. 1:1(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 2 <nop,nop,sack 1:2>
-+
-+// Final ACK transitions TCP_CLOSING -> TCP_TIME_WAIT (socket closes).
-++.01 < . 2:2(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
-+
-+// ------------------------------------------------------------------
-+// Test 3: TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts overlapping
-+// retransmission carrying the peer's initial FIN.
-+// ------------------------------------------------------------------
-+  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+  +0 < P. 1:11(10) ack 1 win 32792
-+   * > . 1:1(0) ack 11
-+  +0 read(4, ..., 100) = 10
-+
-+  +0 shutdown(4, SHUT_RDWR) = 0
-+  +0 > F. 1:1(0) ack 11
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT1, tcpi_state }%
-+
-++.01 < . 11:11(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT2, tcpi_state }%
-+
-+// Retransmitted last byte + initial FIN (end_seq - fin == rcv_nxt) must be
-+// accepted without RST and move to TIME_WAIT.
-++.01 < F. 10:11(1) ack 2 win 32792
-+  +0 > . 2:2(0) ack 12 <nop,nop,sack 10:11>
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
--- 
-2.43.0
-
+On 12/5/2026 11:22 AM, Zide Chen wrote:
+> snr_uncore_pci_enable_event() wrote the enable bit before programming
+> the upper filter dword, risking stale filtering. Switch snr_uncore_pcie3
+> to ivbep_uncore_pci_ops, which safely writes the upper dword first, and
+> drop the redundant custom ops.
+>
+> Fixes: a3b1e8451d3f ("perf/x86/intel/uncore: Support PCIe3 unit on Snow Ridge")
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore_snbep.c | 20 +-------------------
+>  1 file changed, 1 insertion(+), 19 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+> index 3f6fd636829a..4bc7e10fcaba 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -4885,24 +4885,6 @@ static struct intel_uncore_type snr_uncore_m2m = {
+>  	.format_group	= &snr_m2m_uncore_format_group,
+>  };
+>  
+> -static void snr_uncore_pci_enable_event(struct intel_uncore_box *box, struct perf_event *event)
+> -{
+> -	struct pci_dev *pdev = box->pci_dev;
+> -	struct hw_perf_event *hwc = &event->hw;
+> -
+> -	pci_write_config_dword(pdev, hwc->config_base, (u32)(hwc->config | SNBEP_PMON_CTL_EN));
+> -	pci_write_config_dword(pdev, hwc->config_base + 4, (u32)(hwc->config >> 32));
+> -}
+> -
+> -static struct intel_uncore_ops snr_pcie3_uncore_pci_ops = {
+> -	.init_box	= snr_m2m_uncore_pci_init_box,
+> -	.disable_box	= snbep_uncore_pci_disable_box,
+> -	.enable_box	= snbep_uncore_pci_enable_box,
+> -	.disable_event	= snbep_uncore_pci_disable_event,
+> -	.enable_event	= snr_uncore_pci_enable_event,
+> -	.read_counter	= snbep_uncore_pci_read_counter,
+> -};
+> -
+>  static struct intel_uncore_type snr_uncore_pcie3 = {
+>  	.name		= "pcie3",
+>  	.num_counters	= 4,
+> @@ -4914,7 +4896,7 @@ static struct intel_uncore_type snr_uncore_pcie3 = {
+>  	.event_mask_ext	= SKX_IIO_PMON_RAW_EVENT_MASK_EXT,
+>  	.box_ctl	= SNR_PCIE3_PCI_PMON_BOX_CTL,
+>  	.ctl_offs8	= 1,
+> -	.ops		= &snr_pcie3_uncore_pci_ops,
+> +	.ops		= &ivbep_uncore_pci_ops,
+>  	.format_group	= &skx_uncore_iio_format_group,
+>  };
+>  
