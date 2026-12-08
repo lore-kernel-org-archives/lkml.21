@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796693602;
-	b=HPKE+mmOvFGVbpTbqaLOVlMrKsy/RBcIfrAvPk+hUNp21GAnvrVrr76aOm9dDLAh9AWN
-	 a5WDZdVFA2KLo0Nbqcv+d3rnajxgFC7EwEi4fBSab4mTtMQBiT/2+4kGrOtlS6gw9zkLh
-	 +WiWlOnnO6BNTOG5Amtty0PSa7vTjG2FD+5WdDNpofpojn3mAzKE9fNOykkORal6teW6I
-	 /WYqo3bGpiYKTArFIoSr7ZNA4vqVQIQR6BOl7aTPgRSfgk7hICwGpCMs0g8ToeMZMXbee
-	 uqGpP0c0FXIAy6+mGw80KSg721sVg0q13JvzMlAjdhYwVD87KZ40EKh0OETH7PQg4RA==
+	t=1796693603;
+	b=vRg5Ib3rueunQrBjcJDYATBO7qky7vrKXKJBs8kexJxc4Vf7Y/bXWG/SDbMHzGbjpLz5
+	 eHaeT94bfo7aG9HIQA4l9QnpqjPX/1vzV2ZIaASgm981Lfrtl0apfGz9M1FYrMoDvONS7
+	 rd7amBUt/b4zn7L6jY3V4QF/xukdqInF2FQQD3rTRlHdImiG2DVu8/zAQvf+8CFAMldfm
+	 e2C0nDW/MxqXVEAvK2G9ZAQrewEHVDT2T5KzRUMo6rQyC69/nT0o1cq5ifQK7MEWsXf5/
+	 NNpXcGSXFVg/5PX3NZ6C3VkHlNN65tQrHdPL5Vz3JYUnIG+8CPPZ/5dgQxwKnNxZy3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693602;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=AYNhSiFy4IrOs47bs1k89+jOn8v20cCkdWruhjAvccY=;
-	b=nJEiLhKT+DaGJPxyI1+tzqs3dJyryXErd9zxiCbydc+4kX+sYtJoysJbHljxlAmJ6MrO
-	 M57qYL+fC6KdzywX+pEKpAYLMZ6KhtDbHdu86Q8dwPlwzybbYuv7iCu/Nk/k9vndXyygu
-	 Iiqcns3hQqomkSd+Wseyj9RGbsQsm7fevU7Yq5UndHkKJfyBrhTV4WmtzOcKsN5epkK3i
-	 ADpOQO1rYUcnAl2c0DRueDY1BinXZ/okyVKw8bjQKBiL1S9xcuUMBR6GkJpxtqCOzXIfk
-	 giVtuDqRwjyXx4+o7P/6A47wJTuD21nTaJ+Tm/BR9/AJPCt7cXs5J62Q+1ZdKeENCWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693603;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ix55BBQACwdlUJ6bniDLtR9mwcm+1tCkwDcvbi6WIiM=;
+	b=pIxRk7r7wBY+aRlUYAp4Adr4s/YlT0oP3xUbf19bPy9My2ua0BcPffNHH87m2ZIUSNKf
+	 f6MZOcEqP4NEOvB48wK34m54erxiZE1LAA+VnbmG87uTjP8PiWoE8bnWwYnBjZPN2ihw9
+	 ufKyeaJkD3njo4IeE6/dPJ85CaWxszVPjfp253FT3XND4KKxY9un8drBcR39lf0YFVPiH
+	 RNpX8BUBotSwJ7GU+mNOXoEQFKl0vhNbaF1rI06r/ieNRXzQ7jJGiq0IFcICFIQgOHAqe
+	 2EsEKKoBRj2JDdVjdiuE4Or0X28LwPHL/jpvDByW1433dLIHU8sg6EVW3urnvz/LO1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH4qJDhl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpYjX6RY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D508F606A31D;
-	Tue,  8 Dec 2026 01:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EBC606A33B;
+	Tue,  8 Dec 2026 01:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH4qJDhl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpYjX6RY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796693602;
-	b=QPxQJ2F9C98kgUYEfPP4CXRFBvWkSNUG8Df1WcmfViZloxIChcLvboxK7fT/wFhfIyNN
-	 MWUO9WTkdSi9XL7PdPKsPP0TEEmQDT4R5BIwbNZN5Fl6S66S6pyn93ue25NtZP9wEVZx4
-	 Gin8Tyb70T+UlDCKE1SCo+easYWUZCdSBGMAIiVmtCvKoVctYyiKEhi3oGfvaSbse3aM4
-	 0IwwKAilYuXWTMggeUNnuhFPvmAWnbUrfW0kTb5H1WRaElJ7/pgA7hXGK89w2DOLcpTlH
-	 JUkMUw+iG905pUIiUBunOXfTH00EuA6bt56ddAjnMoN6amQx9bsuuEXvCjuIWKyjehA==
+	t=1796693603;
+	b=lR72Xt3pjyqxyL+H35jnHJMqvpoaDLOthsLNdrry/BuSbDpyhZmCfSKDM5S70+RaO6bk
+	 HtuM97J28ti7UeNmFQIIlXhmlE3ZGpMMQrYH+VWrAnChTpOBE+pV8tPnEGrCPq1jDJLGX
+	 jfGw6x7ZMFcOEUMzwUcEM5Q5gsaAPSTUYak+bcxdjR5ahRMF9dgWWl7vA7U94eG0i1c0K
+	 tw7HDUeLGPcEmRH1XoYUrpmGo9cQ9ARp6omQhgh6RV4BcirF4L+aQlREcs0I03Tu7IUyh
+	 Y3ywWoU5j+QLZFEvEEgNfP65N7ppQG/uSjENotgQUYIiwf5DB16+n1i1ogrku+ANXDw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796693602;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=AYNhSiFy4IrOs47bs1k89+jOn8v20cCkdWruhjAvccY=;
-	b=a+uB3QLNLjALWseQUDkpe6X+9g7WyC5i3/1c2vkOTs/zDQVC6Svz8LjnqbsXKE1W8ny1
-	 Fj05Fz3XElZNQPoJhb8Nk4bG07V+ijcOGj5huRWcDo6XtRpdin/ZCIslG4jI5xAWmXVPX
-	 UttLFHQ1VTiqSlvjRFdNPFzv6ZExgHw+EGioSegDVwsIKso9bLT4Hov/yzU6ckFhiYWmd
-	 a2fL70vqu9B9Eoyo5cAj3n1hov5I/ealyvw6XsxD/outfXXXuMANDKUgam5uIUY+uYivY
-	 dnNxZbSZNsEAePu//3IcwPcXxLMQz/jwsnCDLA9wnfNXcTYE4pa4ElcFxKFD8vB8h8w==
+	c=relaxed/relaxed; t=1796693603;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ix55BBQACwdlUJ6bniDLtR9mwcm+1tCkwDcvbi6WIiM=;
+	b=cnzoAUAYXp3K9Vme36lg37IohDN40aC7UKPXQs/47T/fb1P1llGAu6Wc6dmxBkfbNCEe
+	 gl8LfKZojIBRfvIACc5x1QSxaJ9dX3jIuFjE4AykmvLKZ1oQ66534pFlKjsiF9V+uceKc
+	 ty0cGy2j6WQfTz3btjBza0EZoHNnznHzVfYcH/bGLTwBidBBTNcc++xgcsHwig2HnFJH+
+	 Th6P9kfTVXYGr6SXOlcOx8//mB37lgZI68INxBcQ5qr06cbUnB0Ya7x2Yv6ddtDHemTc4
+	 HQ9W/UX1g0rCZmoDIVytUsFhDi+OFkUci+t9xNWOOHRJGdU5DL23KE7TPdhc4n+dkQw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 23AB31F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 612A11F00A04;
 	Tue,  8 Dec 2026 01:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693602;
-	bh=AYNhSiFy4IrOs47bs1k89+jOn8v20cCkdWruhjAvccY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=DH4qJDhliRL+pOx+A2tuJEeYUgOb0DwR2x+fftdUjURHr5I/7VmOaaWjMRZmTkBVP
-	 IjZEzQpiFPDEz0LgO3+jQgVEpJjlXzKW68+rA7Sf9j+kKcz+oUpwTvKbVGY4o5qKl4
-	 fcdOZ4lEeYBXsZ5DRKlso2KkYa0snk1GI0GW8ED3yMZ0GT5LIj3aI5dUN09fob5Lpr
-	 9wx2T5KgdWH3yEfrS/6TNFd0uYY6dDnVgef5MfRaERO/Sb2UDTTTtVwzSmvR1+UiNN
-	 +tfDthfDRD35HSG6v4woeajSYiC1ScFVFV2rprRQiFSquTbiUuqbAtzoEU6+v3CSaE
-	 lMJn28Rw9vVjg==
+	s=k20260515; t=1796693603;
+	bh=Ix55BBQACwdlUJ6bniDLtR9mwcm+1tCkwDcvbi6WIiM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LpYjX6RYGcFX0BxbCX2SWdxVntcK/ZFkpAX68cHEok7KHi3xR2i6qttO/Wuu63tt+
+	 EqkMmUezHL16L2WI1OAmQDtGTNRA5YerunSfuVaWJCDCZfItNAL3zTSMijlnJPUQW6
+	 xRRv5E3MkHWkHapbKeZJqmz0Jziimx5ZE4fZ/rt5h7nEIu7lYG2hRS8kwSoPI4flBP
+	 dTzPSKSJYTegYEb7TY2dTe8jTiY8B2dcn8Fh1RmhXUI0ZWY9GVIOjB7vN+0OMk0yB/
+	 zgPkFEGdmeFdcIS48S+IVPgonxzwM5SQO0zFAHr5zpmFkB1xLA90Q6cggXMQ7ooDbD
+	 BBGp4rjk02ggw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7E4445105A;
+	by lkml.kernel.org (Postfix) with ESMTP id E5B725106B;
 	Tue,  8 Dec 2026 01:33:21 +0000 (UTC)
 From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: qcom: Add Surface Pro 11 5G variants
-Date: Mon, 07 Dec 2026 20:32:59 -0500
-Message-Id: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
+Date: Mon, 07 Dec 2026 20:33:01 -0500
+Subject: [PATCH 2/2] arm64: dts: qcom: Add Surface Pro 11 5G (LCD and OLED)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,11 +83,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNz3eICQ0Nd03TdlBJdS4MU41Qjc5PUxERLJaCGgqLUtMwKsGHRsbW
- 1AMc7fkBcAAAA
-X-Change-ID: 20261207-sp11-5g-dt-90d3e274eaa9
+Message-Id: <20261207-sp11-5g-dt-v1-2-d42a76be08b5@gmail.com>
+References: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
+In-Reply-To: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,61 +94,214 @@ Cc: Dale Whinham <daleyo@gmail.com>, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Haipeng Lin <jimmie.lin@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796693601; l=1805;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796693601; l=7226;
  i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=J/fAjYgRCPlxiNWT/HSfyQnFSzmeRkZp/NedztCgAb8=;
- b=M3jOnILHDOfazTyM/kWAkbjxYnlQr32iWNFV16k/AywKLpt/JH7yO82PE41eTSEFdBhAfsk6y
- tsNEENK3hp1BrIk5vyEA85EmPaqBzoFb6Ak6cQcyLEHRpsHdgqU4Erd
+ bh=0RDejDcT2DpLDlsXadz1frh2sbpelxMmh8C+JJLfiP4=;
+ b=F1sbg3ePNuKmwM0ggy6wv6uMxMRI3Ee8jJqrFsH6yzgl/okinDFiZhz+TtnbVXTclTUm0ic3t
+ zsRZoKcoG98CdrWigESpnpLqrFbxGqp05KVC1tRjfMbd8hUn5lhfYvN
 X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
  pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
 X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
  auth_id=1164
 X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
 Reply-To: jimmie.lin@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add device trees for the 5G variants of the Surface Pro 11 Snapdragon,
-both LCD with X1P-64-100 and OLED with X1E-80-100, which have a SDX65
-modem on pcie5.
+From: Haipeng Lin <jimmie.lin@gmail.com>
 
-Both 5G board files include the existing non-5G board file plus a
-common 5G fragment so that only 5G units enable pcie5 and the modem
-power rail. Separate compatibles also allow bootloaders that select a
-DTB by hardware ID to distinguish between the 5G and non-5G variants.
+Add devicetrees for the 5G variants of Surface Pro 11 (Snapdragon):
+LCD, X1P-64-100 and OLED, X1E-80-100.
 
-The modem runs MBIM-mode firmware but use Qualcomm's generic PCI IDs.
-The matching MHI configuration has been applied to mhi-next:
-https://lore.kernel.org/all/20261204-mhi-sdx65-mbim-rfc-v5-1-d98d85fa2d7d@gmail.com
-These device trees do not depend on it for building or booting but will
-require the patch for the modem to operate MBIM and data channels,
-otherwise it only enumerates on PCIe.
+The 5G variants have a Snapdragon X65 Modem (SDX65 17cb:0308) on pcie5.
+UEFI powers up the modem and leaves it running (gpio221 VPH load switch
+and PM8550VE gpio4 power-on high, PERST# released).
+Windows does not power it on from ACPI, only off or power cycles it.
 
-Feature tested on the Surface Pro 11 5G LCD model on qcom/for-next with
-mhi patch above applied.
+Add a common 5G fragment (x1-microsoft-denali-5g.dtsi) enabling pcie5
+and its PHY and models the VPH switch as a boot-on fixed regulator,
+to keep modem power and the power-on line as left from UEFI
+(same behavior as X1 CRD, X13s, and SP9 5G). The LCD and OLED 5G board
+files include the corresponding non-5G board file plus this fragment to
+keep pcie5 or modem rail enablement out of non-5G units.
 
-Tested-by from OLED 5G hardware are welcome, it uses the same Qualcomm
-reference pins but is untested.
+Also add EL2 variants similar to other X1 boards.
 
-LLM assisted with patch drafting and testing on device.
+The pins match the Qualcomm reference design and verified against
+Windows ACPI and UEFI state:
 
-Thanks,
+- CLKREQ# on gpio150 (pcie5_clk), pull-up, 2 mA, from the PCIe5 D0
+  power-engine entry in the DSDT.
+- PERST# on gpio149, no pull, from the PCIe port helper's per-port
+  reset list.
+- WAKE# on gpio151: ACPI exposes only a virtual interrupt for this port,
+  so this is the reference-design pin.
+- The modem's VPH load switch enable on gpio221, 4 mA, no pull, as
+  left from the UEFI.
 
+Tested on a Surface_Pro_with_5G_11th_Edition_2077 (LCD): the link
+trains at Gen3 x2 as under Windows, the modem boots its own firmware
+into mission mode, and with the matching MHI MBIM channel config it
+registers and passes data over 5G NR.
+
+Suggested-by: Dale Whinham <daleyo@gmail.com>
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 ---
-Haipeng Lin (2):
-      dt-bindings: arm: qcom: Document Surface Pro 11 5G variants
-      arm64: dts: qcom: Add Surface Pro 11 5G (LCD and OLED)
-
- Documentation/devicetree/bindings/arm/qcom.yaml    | 13 ++++
  arch/arm64/boot/dts/qcom/Makefile                  |  4 ++
  .../boot/dts/qcom/x1-microsoft-denali-5g.dtsi      | 83 ++++++++++++++++++++++
  .../dts/qcom/x1e80100-microsoft-denali-oled-5g.dts | 13 ++++
  .../boot/dts/qcom/x1p64100-microsoft-denali-5g.dts | 13 ++++
- 5 files changed, 126 insertions(+)
----
-base-commit: 3aacab7e565ecdd591d174b67a33e07d5da23ed5
-change-id: 20261207-sp11-5g-dt-90d3e274eaa9
+ 4 files changed, 113 insertions(+)
 
-Best regards,
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 9072da5c3848..e5ba2478587a 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -570,6 +570,8 @@ x1e80100-medion-sprchrgd-14-s1-el2-dtbs	:= x1e80100-medion-sprchrgd-14-s1.dtb x1
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1e80100-medion-sprchrgd-14-s1.dtb x1e80100-medion-sprchrgd-14-s1-el2.dtb
+ x1e80100-microsoft-denali-oled-el2-dtbs	:= x1e80100-microsoft-denali-oled.dtb x1-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1e80100-microsoft-denali-oled.dtb x1e80100-microsoft-denali-oled-el2.dtb
++x1e80100-microsoft-denali-oled-5g-el2-dtbs	:= x1e80100-microsoft-denali-oled-5g.dtb x1-el2.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= x1e80100-microsoft-denali-oled-5g.dtb x1e80100-microsoft-denali-oled-5g-el2.dtb
+ x1e80100-microsoft-romulus13-el2-dtbs	:= x1e80100-microsoft-romulus13.dtb x1-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1e80100-microsoft-romulus13.dtb x1e80100-microsoft-romulus13-el2.dtb
+ x1e80100-microsoft-romulus15-el2-dtbs	:= x1e80100-microsoft-romulus15.dtb x1-el2.dtbo
+@@ -596,5 +598,7 @@ x1p42100-lenovo-thinkbook-16-el2-dtbs	:= x1p42100-lenovo-thinkbook-16.dtb x1-el2
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1p42100-lenovo-thinkbook-16.dtb x1p42100-lenovo-thinkbook-16-el2.dtb
+ x1p64100-microsoft-denali-el2-dtbs	:= x1p64100-microsoft-denali.dtb x1-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1p64100-microsoft-denali.dtb x1p64100-microsoft-denali-el2.dtb
++x1p64100-microsoft-denali-5g-el2-dtbs	:= x1p64100-microsoft-denali-5g.dtb x1-el2.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= x1p64100-microsoft-denali-5g.dtb x1p64100-microsoft-denali-5g-el2.dtb
+ x1p42100-microsoft-sp12in-el2-dtbs	:= x1p42100-microsoft-sp12in.dtb x1-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1p42100-microsoft-sp12in.dtb x1p42100-microsoft-sp12in-el2.dtb
+diff --git a/arch/arm64/boot/dts/qcom/x1-microsoft-denali-5g.dtsi b/arch/arm64/boot/dts/qcom/x1-microsoft-denali-5g.dtsi
+new file mode 100644
+index 000000000000..44ac3495b742
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/x1-microsoft-denali-5g.dtsi
+@@ -0,0 +1,83 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Microsoft Surface Pro 11th Edition dts fragment for 5G SKUs
++ *
++ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
++ * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
++ */
++
++/ {
++	/*
++	 * Switched VPH rail for the SDX65 modem.
++	 * UEFI powers the modem up and leaves it on.
++	 * Leave its power-on line (PM8550VE GPIO 4) untouched.
++	 */
++	vreg_wwan: regulator-wwan {
++		compatible = "regulator-fixed";
++
++		regulator-name = "SDX_VPH_PWR";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++
++		gpio = <&tlmm 221 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&wwan_sw_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++};
++
++&pcie5 {
++	vddpe-3v3-supply = <&vreg_wwan>;
++
++	pinctrl-0 = <&pcie5_default>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&pcie5_phy {
++	vdda-phy-supply = <&vreg_l3i_0p8>;
++	vdda-pll-supply = <&vreg_l3e_1p2>;
++
++	status = "okay";
++};
++
++&pcie5_port0 {
++	reset-gpios = <&tlmm 149 GPIO_ACTIVE_LOW>;
++	wake-gpios = <&tlmm 151 GPIO_ACTIVE_LOW>;
++};
++
++&tlmm {
++	pcie5_default: pcie5-default-state {
++		clkreq-n-pins {
++			pins = "gpio150";
++			function = "pcie5_clk";
++			drive-strength = <2>;
++			bias-pull-up;
++		};
++
++		perst-n-pins {
++			pins = "gpio149";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++
++		wake-n-pins {
++			pins = "gpio151";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-pull-up;
++		};
++	};
++
++	wwan_sw_en: wwan-sw-en-state {
++		pins = "gpio221";
++		function = "gpio";
++		drive-strength = <4>;
++		bias-disable;
++	};
++};
+diff --git a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts
+new file mode 100644
+index 000000000000..dd34e7abf320
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
++ */
++
++#include "x1e80100-microsoft-denali-oled.dts"
++#include "x1-microsoft-denali-5g.dtsi"
++
++/ {
++	model = "Microsoft Surface Pro 11th Edition (OLED, 5G)";
++	compatible = "microsoft,denali-oled-5g", "microsoft,denali-oled",
++		     "microsoft,denali", "qcom,x1e80100";
++};
+diff --git a/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali-5g.dts b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali-5g.dts
+new file mode 100644
+index 000000000000..ab654cc908e8
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali-5g.dts
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
++ */
++
++#include "x1p64100-microsoft-denali.dts"
++#include "x1-microsoft-denali-5g.dtsi"
++
++/ {
++	model = "Microsoft Surface Pro 11th Edition (LCD, 5G)";
++	compatible = "microsoft,denali-lcd-5g", "microsoft,denali-lcd",
++		     "microsoft,denali", "qcom,x1p64100", "qcom,x1e80100";
++};
+
 -- 
-Haipeng Lin <jimmie.lin@gmail.com>
+2.56.1
 
 
