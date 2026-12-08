@@ -1,55 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767248;
-	b=Qg3zx6HzJHwLQCv5YUq/cc0UiA05xVWYa5TbTkSjz/SyMsk56Y+pyCyLfSfZUrYxkTkQ
-	 w7OyRVIyJZ2AUWYVMSf7ruvRn5OQiLu8jEv+Pxd1qfZzDqsrZUZkEWG0uxwlNX8afGLV6
-	 aAv7J2v50RNM6YLK1t28ZT8zolYF74TfgraLIoRqR4flonkSHI4FvaMHW7Pbl/5AtaKYK
-	 Ta2abWZiEEQ8QOQFB1Iyz+hSKL/cDB/WruoqJWwLRfvIpEQkeAwrjQcTidne7U/NmirjH
-	 9rLmL9nPxgWyISy6JLDzwGiSgnQhqr88RIyfQAC7u/vukNvkW3BTGR2ZWUvOO8nm2Gw==
+	t=1796767265;
+	b=ymn0yFIAF9GgpXK+SrY0/E1ugdsJ04IcrHnPDrJzm23U80RYH58HHDPY2FHcq01uiJxk
+	 PC5q2I4IeOTBhideK0NwQ0/qhdzmGkbfE69QpDuiqXdU/5YqgeHdHHXfCv13a5qaOssXj
+	 vxEdtCeT8REwkaAueeIfq/emIXOSUZesm55YTiUSkT1l4e9igTAlgfCxz5+404ykQdTj7
+	 bG45KDlBe75aGxHePoB20i5ZEsFRo380IsUTaQ4COjhV3PsVna0Ltvvw1H9S+N3Fx4jSP
+	 ViSgMXedu401bnI3hb59V8c8KUmXpQ0waHLy+csRYNl+YJ1QR98HETh+YDzMB38zAYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767248;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=CBNECBGHydo1Ol64wVsRX/2OXTCFa5vGnUWFFr/ENgI=;
-	b=d78R5P1SjJ+V/zXUMnFIeJKw8v6ejlnoRk2/AxnItdKJUlIs0+wDNqad5iV7A8zlhtnK
-	 e6YTwb3vDYJMxUuNmbzIronyvkUUfy4TzC2lCPon/VaqyScbGjkTA2SLoqkUwulvnLabS
-	 +Osc8TzIS8FFj2EjhY3G8pr/zkFWFkyNLz/0nncD1i6VL3GWTmKjqkZfNLXXkqsTi10R3
-	 uFqsguVwsDo2f+vNbSTuayzTEEQNP5v6Ju6cpKDLThl3lzHeS+IMeDHOPcW7eGO8cEgXu
-	 azYWJFyw6v0U0RKPxcFePhejOdVlTySFHTINZIlvlrGMSLokUqgE2Nx/GPJxMkQriDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767265;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=;
+	b=zgEQmr+WLyJeRZYzYeU1o4VY8sKLZxSm0EyZx+qarTLJ4Bp9EB7friIJoj6lvGUmwgpf
+	 bb6bFKz7WB9LlO9FIb9bc5XA+SqkRlqjOL9ErFyoczJGA5UJvgVyVIayOBIoCBDuitcQw
+	 KM1wJha8RJBaifbF4pf9D1U2+4ZgmtX7HofesTPD1cNKDZ/Wj4eq66YZIhx1iXISwXWA8
+	 HcdtxJ0K6TZeMzzwToFcLIa8BeKKsBMiiJALCke0b+QewCh/weRLDds0c3y52MPu6sPEI
+	 x1LSmfuSQSG0eR7AOiHxWADUtBUuDlSHMJBVEEBoFc/U3ndVs64aWByzyZc72BbehGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8eNbT77;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b="rO/XJQ0H";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fzn178b6;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7D4606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E54606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E54606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8eNbT77
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42A21F00A11
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:00:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767247;
-	bh=CBNECBGHydo1Ol64wVsRX/2OXTCFa5vGnUWFFr/ENgI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=D8eNbT77fKPfDRm+pkwcpSOlc5m15rPiGS4EEV4UwvTcjucsTJEViYbJrWDWoTCCw
-	 w69704kjjRwOPKbfxJcd6M4M6IC0cNzYHV/kdwhSj+A+nGnGANIaLTomrcaNYahLUz
-	 WVzhCnVyWOnv1huV69Imxsi4/vo8UQQQORsP6z8SqRvkFL8GV72xiRMMRfbB1UjTfW
-	 CI96AfZ/9GKRG77tjgzCQq0Pcw1Yqi+dNwaIzzNRqSlswafFuvgqejSILconDcu9fk
-	 GgxTZhEIwmolaI5/hbpLs6PgGSAcY0J1bxnAebrnCqoc//5d7rFHe8KocC5wI9r+c2
-	 BPKzPA1LjH5AQ==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c521de65d01so33846966b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 14:00:47 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHaEbrE1nSgnFleM/hZEKDfvlHzPMiEAs4qgD3dTneZ42wipTxvruJ7BS2AvXDKMJtMDWPtNu83wlrucy8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zXFqCjRezmiEz9nrTw4+WzJOgFQ8QLJJ4VYx8NvAZ6OVnGIXI
-	6QqSsomtmBTqc6j96On8CrUS1sXAH4NHZsuhrTTrqpMTqNBpOyqJckG1o3o+e6bFOwAEiKn+DJE
-	nrbNrdp4kJJtHqZ1OuLXBBiB0qte0SZ8=
-X-Received: by 2002:a17:906:684e:b0:c55:7261:595f with SMTP id
- a640c23a62f3a-c55965f0ba7mr47052566b.41.1796767246812; Tue, 08 Dec 2026
- 14:00:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rO/XJQ0H;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fzn178b6
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 3D625EC0466
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:01:03 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 17:01:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796767263;
+	 x=1796853663; bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=; b=
+	rO/XJQ0HbQdM3yLj8zg0p4zktfAwIvgwzF4SzVlyPjwZ7dCyTe6wBcrkKO1C+A7Y
+	a9Any2wcZGwDInfYA3N2yw0Y4JQzg8fzFbyo6of4cqxVFpqtBXYmfTCB+Bvo31Fq
+	QjTJ9CfCLOUcM1IR6pEe6duIQCGLwCKW8uod8a1ihIp8viGSGTFChhpqjzARjnXT
+	yz3rYztcCJDjsDvqMFweJN5dmFB1RUtAQ+MawWSfzXggC0quQptqk81KemihrGjF
+	oq03UG+F6aVh8ccP9jVSkZAG4z3j3rUBIN8P1WHv/p4gTgErHVv9tCaPRVhi350O
+	FtB+6gLuvhPa5fAtuh0qEw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796767263; x=
+	1796853663; bh=gZYK3FgAmyYmb8Gfb0B2hBM80XPt0Pmi5rcPC5mMNuE=; b=f
+	zn178b66bY1XxMRRk090FTkIWWKN4lDKXkpVV4ujzThzrNhUqhhFcb2DsLvW/wH1
+	kldtrE2IP0zhmQv2/AYpXWDNJ3ch0XIBzf+qAQzOSLTkAHtuiGzVdFoDz/PY29d6
+	MXaPUvt+luAN07HyRbkSob09YaDOms9ECMVV63QC/tH9Hp7uHWrr1uyaoVr3hiXC
+	iozYwQYYeef5FWGL9aBUHafNcU8FzjyP1nHp1W8vjFdoScSVKcXjHotQo0RYDwAW
+	jFTdDK0Ckziw3fFrO7vu/gSXJOjmbMG1f2AnDMpR2PI4HBQwQ83SllkQpWFXcrrZ
+	ccJ3f7SbXKujtxiTWBmSg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796767263; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:rMGY61+guKkFk8f0VGFs7AuO4hzUU4rduVh8oTNQcVSd5xY
+	kLCpVnqJMLgnoe359qwZGNs/3IKec7BIdGJ8r+VhAvE181Tmvxt8Z/ptgGC52G3f
+	xzy0B40pImh8W3Cvq7OZiJd6INoVCuhjcmBjV1RqVLb3dEmRSCavoLoat+JX2lqU
+	+JF8Ax2Wo4+d3dqs7HYxoRn3RtHuezUNmFCW9Qs8VlZti0lMipjeCSQSSjfg01Jh
+	tCSRCqWDL3j21HqMEI413EnRbpWcpe9fcl4vAvgJl8eCTQ0B+goe4L1UU1vNlwyP
+	M/gs02yIKW+Cd04fOQZ33LPOaykYuLXHbaUm8aQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:RrRWzlBJ7DjaiEKHzr1GSfVrOewrEM4C/QciwIKTtXg=:SUFXlGt7+FqDSLD6uYMW3zpobmsNPY6sQQqC+obn/t0=;
+X-ME-Sender: <xms:Hn4YazTCnLSapD2CB1lvZy_6gY7wznFXY0ynIWoXZUId2hYGz1_RQw>
+    <xme:Hn4Ya_dAz_8x-118HtFtuzvQotCSbzRAuxWgPjp2WmxwQU2W1IgmuCVlUtkexw4YD
+    AZQLexdVaTsisyLlOSxVPyxzypenCODoNEsofgInODmar1_3MTACSUm>
+X-ME-Received: <xmr:Hn4Ya_dFEEKQ__36b_NjDUNAvCmP0Myibye_z2v5I1gzD9CQw8mRG9eXFggggdwtIN1uwonFAj5enIsSHqiBNwekTr4HfT4wKg>
+X-ME-Proxy-Cause: dmFkZTGETxZGktXBvm/JCDB2tp7dtXDsPt9OfSeS2BHuRCEp3vJcohutHcH7kt4n4VnA2z
+    GK/83W7mBdhdYxvbwEOU/phYHI5vXwiQQVMU0QsnNLqMgUCKsVR1RLNMkHEXnMcMpu7S+C
+    6uYtQvjiVnP6/jomOmW1ijzPlpU6XyNh1Qdj/6Ux3vtgRhkgX1jbfp+4+JcvGLVrgyX1SS
+    ppcZGzRZ5MArNmTtkhUjUE30Nt8CfW25uM+tHmIbLneTlMOh+B7gaB/snJDTsfF25b3DBH
+    g3FHswB09GyBs9B804ePo+fVnqrhRUK4KoUJ7NXlCGY3LtGckszp2p0LqMDFRD8+FY4IFR
+    aIkAxz+UVY9bMVeuLGnUqBMr0Hx/Prd8ulCbevzVKQTwRqBY8aqqDBbuSknfL/UHfjKDIC
+    EPAWmkBcsUt96LhhsX5xNSkko+NQzFcQs6qVphcQZKcKbD4v9vmHj0ZV8zU5cYtRgVykBd
+    KDb/X5AVS9+tw4JIoVqb+I9xD+Zhgq2YbKhdP/xZOIuU0gyvYSZxIUcbqt2XQ1VHFoFwHa
+    hAI7hDeaSW+ZotqYeuWy0BXdBkZtysJubIXmWO2dSYPhpvbllQtrRj1qSot7bMgYSZpXy/
+    qLC+mReErPciNfyp3U1zq6UGRtdAKTWbqt38LCT0efpcNUIp3Et1GA1LE7DA
+X-ME-Proxy: <xmx:Hn4Ya99Ppg6Bs1NZOhuEFKsqs2PeicpP6XMAzDotgnfQQ9s7NWlfXw>
+    <xmx:Hn4Ya3N7xfYXTyx7nAUlwviv3eL9V0Lwwvd1WxOcTKY9AWwDKEjZlg>
+    <xmx:Hn4YazV5HWlNEzh7ihn3c9YhN0OnIHtbbDem9WfjM-cH42tSPMPL9Q>
+    <xmx:Hn4Ya_j4BIvrjvNXGSQ_tKcCC1VPfLxI9UPV5ACkTByVLoYAm8dHzQ>
+    <xmx:H34YaxBU4hXp9vDh2QT8NleMG13yeaJycStOD53dEK8W4SoqFuN3Birs>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 17:01:01 -0500 (EST)
+Date: Tue, 8 Dec 2026 23:00:59 +0100
+From: Janne Grunau <j@jannau.net>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Gary Guo <gary@garyguo.net>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>, k@chaosmail.tech,
+	asahi@lists.linux.dev, linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
+Message-ID: <20261208220059.GC998229@robin.jannau.net>
+References: <cover.1796745115.git.nico.antinori.7@gmail.com>
+ <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,80 +139,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208214248.2212252-1-usama.arif@linux.dev>
-In-Reply-To: <20261208214248.2212252-1-usama.arif@linux.dev>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 8 Dec 2026 14:00:33 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOAnMyTrCjTEv-b8S54GE7p6OFUJKHzAcV-P9hFMLT3VQ@mail.gmail.com>
-X-Gm-Features: Aa3M54osIs3PU6skmnGPkQLsqXCakaNyQnBdnZBRcjBS79dUgUT9ACH1L52njYE
-Message-ID: <CAO9r8zOAnMyTrCjTEv-b8S54GE7p6OFUJKHzAcV-P9hFMLT3VQ@mail.gmail.com>
-Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, kasong@tencent.com, 
-	shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev, 
-	baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, 
-	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
 
-> +/**
-> + * mem_cgroup_zswap_max_is_zero - check whether memory.zswap.max disables zswap
-> + * @memcg: memcg to check, or NULL
-> + *
-> + * Unlike obj_cgroup_may_zswap(), this ignores current usage.
-> + *
-> + * Context: RCU or a reference must keep @memcg alive.
-> + * Return: true if memory.zswap.max is 0 for @memcg or one of its ancestors.
-> + */
-> +bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg)
+On Tue, Dec 08, 2026 at 07:10:01PM +0100, Danilo Krummrich wrote:
+> On Tue Dec 8, 2026 at 5:09 PM CET, Nicolás Antinori wrote:
+> > This patch series implements a safe abstraction for platform device
+> > registration (with `platform_device_register_full()`), following the
+> > `Registration` pattern used elsewhere where dropping the guard
+> > unregisters the device.
+> >
+> > This would be used by the Asahi Linux AOP (at the moment downstream)
+> > driver [1] to register subdevices. The series consists of two patches:
+> 
+> Is there an RFC of this driver? What does it do? Why does it need to register
+> platform devices? Can't this use auxiliary or mfd?
 
-mem_cgroup_zswap_enabled() (with reverse polarity)?
+The driver hasn't been posted yet. It is co-processor with several
+attached sensors (lid angle, ambient light, gyro, accelerometer) and in
+control of the microphone array. It uses a mailbox and Apple's RtKit
+framework and communicates via mailbox registers and shared memory with
+the main processor (drivers/soc/apple/{mailbox,rtkit}.c).
 
-> +{
-> +       for (; memcg && !mem_cgroup_is_root(memcg);
-> +            memcg = parent_mem_cgroup(memcg))
-> +               if (!READ_ONCE(memcg->zswap_max))
-> +                       return true;
-> +
-> +       return false;
-> +}
-> +
-[..]
-> +/**
-> + * zswap_folio_skips_device - check whether a folio will stay off the device
-> + * @folio: folio about to be swapped out
-> + *
-> + * This is a hint: zswap_store() can still reject the folio for other reasons.
-> + *
-> + * Context: @folio must be locked. Does not sleep.
-> + * Return: true if zswap is enabled and either writeback is disabled for the
-> + * folio's cgroup, or the zswap pool isn't full and memory.zswap.max isn't 0
-> + * for the cgroup or an ancestor.
-> + */
-> +bool zswap_folio_skips_device(const struct folio *folio)
+The audio device for the microphones together with the complex protocol
+used to communicate with the co-processor makes this a bad fit for mfd.
+There is already a MFD driver for another co-processor on Apple silicon
+platforms (SMC). The MFD maintainer accepted that only reluctantly. The
+protocol and sub devices are simpler in this case.
 
-I don't like the name tbh. I want it to be clear that this is a hint.
-Have 'likely or 'unlikely' in the name. I am also not sure if 'device'
-is the correct terminology, maybe 'writeback'?
+The audio device is the primary reason why platform devices are
+convenient. Audio samples are transmitted via dma engine connected via
+the standard "dmas" devicetree property.
+The setup of the audio device is platform specific and the audio driver
+uses its compatible to differentiate.
 
-I can't put together a good name though :/
+The ambient light sensor needs device specific calibration data which
+ideally is passed via a devicetree property (it currently isn't).
 
-folio_swap_writeback_likely()?
-folio_swap_to_device_likely()?
+The functionality certainly could be implemented via auxiliary but I
+think the devicetree bindings are easier handle if separate
+functionality gets their own device nodes.
 
-Better suggestions are welcome :)
-
-> +{
-> +       struct mem_cgroup *memcg;
-> +       bool ret;
-> +
-> +       if (!zswap_enabled)
-> +               return false;
-> +
-> +       rcu_read_lock();
-> +       memcg = folio_memcg(folio);
-> +       ret = (!READ_ONCE(zswap_pool_reached_full) &&
-> +              !mem_cgroup_zswap_max_is_zero(memcg)) ||
-> +             !mem_cgroup_zswap_writeback_enabled(memcg);
-> +       rcu_read_unlock();
-> +       return ret;
-> +}
+Janne
