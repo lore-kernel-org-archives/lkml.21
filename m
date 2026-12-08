@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756621;
-	b=TJf7BFEk2pJ3XFp8PxRhsKOKs64EROGNgGEVagwSYMA2vjgcO6XxBEesde1kFCDKh2R/
-	 Nn6XoOOB2afEr54b70fGwUjCY6BCNnh/d6KYkc8+/zlfOfqykmlX/TguND8ChyapL9G33
-	 MrD30+ae/q17EYe/j8rV9ifxGMG6e9vF49Z7gbZn+sNXWQ9ywH0+jfbQiFhm8QqWSbbDv
-	 qoWeCbDnb3kNZ8UTVvaej3yUAmXcdnsHVICbnkR45r4sSF0YX3vGXLS+A0VHD9jecfnUs
-	 Sbrtchsn0O2+YI0tnfIdmN7kqN4MhBAdx4yS5kOyt8gBXedt87GiQCWmjKYDiJPKU0g==
+	t=1796756634;
+	b=EEnILNv6hZErwpsGb6nLI/uWs/xyXoIXkANmJnC2e3RtvzErbu2kDH/4c/dUghCjJQhq
+	 h8i539wEDZ5JXmhpmxw91i6kyxN/gx3iu+aGlMhtSSS8fqNu2yDMKLOFSCisHqlLUOVC0
+	 NNF2NVvYzpXAVsLj93EgghNrDZ8rY5LHTTSsG091GxZ+TJpRoVKQQDzH4vA0FItzlLDf/
+	 IymZFJ8pRPPaBBEabFWOapNrLCpOWj44WmEm/yWwB+fTFCcCBRCQEHc8csAW6fc52pR1F
+	 AH9aHLqcHaghgn+KxEZ6Hky7Kbp7VnH5GNTCwKOS50a0VRyzalPC7yz9B0lUlU1lDRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756621;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QeP7DGBsYkYxftETuFrwwi30z9FMKoCGurrL7n27Blg=;
-	b=vszXsulqZCqmW/WBpq8IOwf8G/k6kRVHTiSYDaBOa/fd6Gp7eieYDVL57O6wwAZPy4Tf
-	 9E997v2ahOJMekFkYrmfuqdg+PNG+EM80pU94eX2+clJ0F40JafqCvmIsxAM8kUgMPVPD
-	 hqeKxANnxQQuLqLFwCN50ZoAyYXCHwD5B+iklxG9Ndk5IqiF+XcckFoFupiNIQZQ14jvu
-	 T6tIuLE8hOc+1/oxKmC3cfRxjdnc8hXYoSwbr9Yg5lfI6d5IMqHlkWXa1Uve3s3wyXH6k
-	 YgYS0NG03fARqsW/ONfXTzuHV4cnxzUhvM8LTnTgErVKvAdMESmsFfPD9lXHDnijEnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756634;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QTlTC88G8O/QJ6bNOI9GsHrtEW9TYkcCUwPbZ3DTVik=;
+	b=jXZZm1yu7rLoMtauT/KoHQ/3g7uOltqL5OGRekY9GCBH2quEmTn2w8Zs+D1hggk/GR6m
+	 bQ5JHJK+y1iCRF5sgRIszXYkgeYctoBZqJtreNSJXLuyH1wA8XAGI80LbZCMnzBRNGiI7
+	 /BI44ciclhiLMCsX1lRlTuag8RnnNj+JKoqvDkVTj0eST22kd/foi+5qAVYBT6dUS0JTd
+	 duMufZmXpQq3AIoeI+h41qUSXwoDCvbOdsfvEZHzDz7LPny3G+TTCmroOCZHl1lILkuIS
+	 RLrpMHdy2g2O+d/3QNOkGLwnAqdESnQwdCzRgr90wM9OwNR2aEfBQpJtyyz4yUqZppA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Z0bVaHan;
-	arc=none smtp.remote-ip=109.224.244.24
-Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4VMQRHJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5653606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5653606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93E7606A31D;
+	Tue,  8 Dec 2026 19:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Z0bVaHan
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796756607; x=1797015807;
-	bh=QeP7DGBsYkYxftETuFrwwi30z9FMKoCGurrL7n27Blg=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Z0bVaHanYuokkq5PjiZZT6V21PhewPNwbr7cJE9w5v4KdLRN1X2WcqpD+GSDstXuS
-	 8eDYufqb9Y8GjzZPuenORnoNZ1wWEG57nVBS+Lj0nMyeuDU2P1RnEoYYEmk1lSrg12
-	 w7/XtHnWd3maWzxKFll0O6qJ63V47aDnhUq8FvbXfsokHUXVsgMT1IiBt8cJbxVPIa
-	 YGif1jtNGMuAjJDVgeqVwSQZ5196vA4GjEsbIF8tk0Nza1g/JZIP9X2gGZjloneG0w
-	 Td4/YQIV8Rumz9LTOHtorOQYw2BGbeY7X2D6LKT4tqD7WDyWzPqLPx/TsDsJABAHoa
-	 v99p5a01AwUPQ==
-Date: Tue, 08 Dec 2026 19:03:22 +0000
-To: Christoph Hellwig <hch@lst.de>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v6 01/16] iomap: punch out a run of clean blocks in one call
-Message-ID: <179675659037.3224893.17829924763624289399.b4-reply@b4>
-In-Reply-To: <20261208102849.GB3525@lst.de>
-References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me> <20261208-b4-ntfs-delalloc-fixes-v6-1-90dd30989711@proton.me> <20261208102849.GB3525@lst.de>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: c3b6b2faef1981d67cea3b3d47c16e6a4de2a7cd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4VMQRHJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268691F0092B;
+	Tue,  8 Dec 2026 19:03:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796756634;
+	bh=QTlTC88G8O/QJ6bNOI9GsHrtEW9TYkcCUwPbZ3DTVik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=h4VMQRHJJxkJj7RpAFL+nM1UNzPV0c5pTVRVipvxqPIo+COQtEingztNfBIqzfK/L
+	 beg5VKtxnIBN6Mw8YxeOlbe1INGPmijgZukt5G+rdB7VcFy9kkqxpxUBbzNvJ5cCz2
+	 hC2DnscJ0qsx+nrLVjsyp5kZZstFZ1c2mvs7q73qY1HOTo686gaj12XqEex8rP6asz
+	 dzepOP36dnEzGHgbKUQg0KvqBTOpfulCGZh4YguAUJMNpmx5Y1ywXUzpoQoG91BKDD
+	 UrWZ/x/78Sl8GvxerRZdQp9lan3SqUSFsPIJwnT8Rt6Lmd2OZOq+p6V7MXCxtqVvke
+	 bRuY+LV8cELwQ==
+Date: Tue, 8 Dec 2026 19:03:50 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/8] dt-bindings: vendor-prefixes: Add Southchip prefix
+Message-ID: <20261208-repost-singing-cf58c8ee7298@spud>
+References: <20261208150146.591931-1-jerrysteve1101@gmail.com>
+ <20261208150146.591931-2-jerrysteve1101@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,16 +62,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gUnr0qh7sEV4UimO"
+Content-Disposition: inline
+In-Reply-To: <20261208150146.591931-2-jerrysteve1101@gmail.com>
 
-Hi Christoph,
+--gUnr0qh7sEV4UimO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-v7 uses your version of iomap_write_delalloc_ifs_punch() unchanged.
-It also drops the sentence about the later patch from the commit
-messages of this patch and patch 2. The cover letter now says which ntfs
-patches need these two patches in stable.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Thanks,
-Ernest
+--gUnr0qh7sEV4UimO
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhUlgAKCRB4tDGHoIJi
+0vY4AQCeeETI0TP3xxiIzvu08vaH22pB9wIxhVh/9IlbwlAiUAEAiG8xd/5gyxfF
+4nnGE1Fnn/j9fQFqaBa/xZRlyVDysQI=
+=ZieR
+-----END PGP SIGNATURE-----
+
+--gUnr0qh7sEV4UimO--
