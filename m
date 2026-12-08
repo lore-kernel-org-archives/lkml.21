@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746325;
-	b=ZjD3KClmwc6BHd8K+yV2Fpz+4ZLsia95VKI4G3xxiVrYt9iWV/m0bwGyUpwOEcEP5XvK
-	 GCm8Mv17TGtsL1pfgfs6zN8v2I5T1s9C3wiko8ZrXxJteVtxO+GxK2QuwUDeaIPHwbq3s
-	 R6y3JhrR7lA+WyhF7AzNAQytPxsunjuGeVMg1w8sLpdo7Qren4gGs5Irdxbztc+Gefhw5
-	 RJfq0XS6JOzj1pnCTVYXCbGom/SR13MwLfq3L2VwcYZL0yOHd77GlwPRCPKQ0JpFWp3f0
-	 jYUex7ZPrSMidQ9wraN7JsA0YzeHGlEC9a65foa39mHfmDyTTcB0KwQtAO6N6qNkq4Q==
+	t=1796746322;
+	b=IdKszbOlEjcHNpR6eskLgQUI+Z0WBiIhD+qJ5tj3vY29RNpgUQ2Ig48aPRo4QljzyiVX
+	 rtGw3z4DBFS9ni6jjaAUdA2FCTUJAWFOAGFs9c8ZZbF3AB6hp80cJZOdRGGIdykJEaJSg
+	 h/H1BoC3wHOdRmniOKtNLYxTaVrvn7m3bgHO4/XTyfbMjkE98MHc0IV2Kiv2HXjowS/jp
+	 2KT1kA19sB0rf9bN+gcV9JJuH29xFY1HbC2TrlegAx65JDWkrclAZJE7oeAbZxr5/MU+Q
+	 YV/vQq+k/+vbnRR5km3jBxU2jkBY4jtNiF0OtdpFfleYX2lsKB7uL8XOkDKwJlTJLXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746322;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=QE9saT0TxvRaDVUIAeQUIhJuATdj6tptA74QAG/B2Jk=;
-	b=paZSzuLQjZtdbKg+NDBuGFAc+piWCgskZKYV6GiytHE6lNC1WhpBXgFM0xzMV05ht/aE
-	 PNJA9hSRh9Tg+FKoOR0urulAnyG23a7b5t4pQscERvG0fq4TqXB6JGAGzfBzU1db25003
-	 vAqOkqP8pg58GenwzWbqjVjPm9206oVSDe5X3VreAd6Ol9OgTSqK3u/cFwD0BUH1/Hmn/
-	 GcYdHBuNIQ+HY/vBtP/v1Jkgu7DrETSCePDuZAtb8dtVmExIlGqkIL2a8g79Pe3W3zWn3
-	 aWg/guDxZrcAs16EYV0SltRgrwCufGAbfDBiXm1QCN3OX6NngEClsfOzgF0wSTsOqaw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=JwzCKXzR2TvsiKp1D7F+S4TD0RSqTNX/ugKk6Cok1ak=;
+	b=ivYiG7S1d60jgmCxZTqD4OxE2L4u1rIrEGOxukhDYgttj267TOuCcX9pyAV+liuwCWV5
+	 aWuKz0lslIzaDI/0DM7pKUqpllfwidap69BiDe9uT60jUB/gnLDcMHkrKPEXhoFXWaKvE
+	 +CWrZUF78lyVwzGGKXOtEZGmW+c6DJQsL73FrxBxmDLb2Tet94OfmUfm8LUiQ33Yl6xr2
+	 +sGBJrfiihdSAYvXD1gBB2ny5k0AriquZVMVEI6cKawafjuoS33sse4WILDvQdGKjHPwd
+	 jYXxqxUXABEL7q7EWWqxqngxHtQAo9Ha86l2NfUr2ehBZcWnq19670ItEaFZ4cAdh+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=L2vD0h0e;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=p48qN8kC;
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BD0606A338;
-	Tue,  8 Dec 2026 16:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54BD0606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 521B9606A336;
+	Tue,  8 Dec 2026 16:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 521B9606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=L2vD0h0e
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=p48qN8kC
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jkP9r5CCQz9s1x;
-	Tue, 08 Dec 2026 17:12:00 +0100 (CET)
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jkP9m5bFdzMJ;
+	Tue, 08 Dec 2026 17:11:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796746320;
+	s=MBO0001; t=1796746316;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QE9saT0TxvRaDVUIAeQUIhJuATdj6tptA74QAG/B2Jk=;
-	b=L2vD0h0eIN67blg045ySvebJ3QDNpNXfnKf3YrRVVyH/IIyTrD/ZGdjsXUOvEG+ujm23Gg
-	2qIjMGwJkLq3LT2ItH8Zaq82ef4AmQyPJVpp2qEGA04TgwxDa9lLz1aHtlrBcCo43s5bGu
-	gLvHzJY1EUxJvVQYQ5xeDocsZIcRtUu6QCUzUye4dnEuTImtoDDh6mTil/f8LN1cHgc7Qi
-	VPUIw3+fncQEYQnVFAFmuRdmcWYd1Oy742YP4KKup5Wabcm/pRxny4EtCAaRg0tmpHbWmq
-	CGWos3gkg5xIjr616ZFfEEaJ+R0DL1NK24T1LGAvzHRE75f9w7Tk8Ub/SMoSfw==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=JwzCKXzR2TvsiKp1D7F+S4TD0RSqTNX/ugKk6Cok1ak=;
+	b=p48qN8kCekN1JTmG4KGhccZ29qZb3NUEhWgXubgIXSDPDWgvhm4bgMIGffAB3J82N0A7o1
+	1ctL5GVMvWvFKDUE5WrDHQHcHZkuQsYYsGUxIlFCh1xzQ5b9jRFJEYM5UkrQUtZNY90tS6
+	4MpV38hfSHdrYI6+jrcz8alPdZBhUV7UuW+MroUZlVIgY+Op+Lna77dzrcFqOq6kODy/ln
+	DQuAoNrmFVRDCLMmHC+K+5TL3f8UzaT1Get254KSzJW6VL0HkzwvX6MgATQpVo1dExE+Tk
+	kD0iulGZD+C80idFtA11jgjJjX/vkbOmUo/940uj2qrmQL86ukoCs2AbUopj6g==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -68,12 +67,10 @@ Cc: David Ahern <dsahern@kernel.org>,
 	Antonio Quartulli <antonio@mandelbit.com>,
 	David Ahern <dahern@nvidia.com>,
 	Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: [PATCH net-next v2 2/4] ipv6: check nexthop-object dsts under RCU and require their route
-Date: Tue,  8 Dec 2026 17:11:39 +0100
-Message-ID: <7130199338cdd4966b7493378147a2bf86f68c6e.1796746099.git.ralf@mandelbit.com>
+Subject: [PATCH net-next v2 0/4] ipv6: move superseded pcpu dsts to the uncached list
+Date: Tue,  8 Dec 2026 17:11:37 +0100
+Message-ID: <cover.1796746099.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796746099.git.ralf@mandelbit.com>
-References: <cover.1796746099.git.ralf@mandelbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,71 +81,71 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jkP9r5CCQz9s1x
+X-Rspamd-Queue-Id: 4jkP9m5bFdzMJ
 
-ip6_dst_check validates a dst that carries a sernum, which only the
-per-CPU dsts of routes using nexthop objects do, against the generation
-of its device's netns. It does so before taking rcu_read_lock and
-without looking at rt->from.
+Hi,
 
-Reading rt->dst.dev outside an RCU section races with the device being
-unregistered: dst_dev_put and rt6_uncached_list_flush_dev point the dst
-to blackhole_netdev and drop the reference on the old device, which a
-caller running preemptible, such as sk_dst_check, may be about to use.
+When rt6_get_pcpu_route finds that the per-CPU dst of a route using a
+nexthop object is stale, it calls dst_dev_put on it, so the packets of
+holders that have not checked it again yet are dropped. IPv4 fixed the
+same problem by putting such routes on the uncached list in commits
+5018c59607a5 ("ipv4: fix race condition between route lookup and
+invalidation") and ae89f2724db1 ("ipv4: route: don't blackhole in-use
+routes when retiring fnhe routes").
 
-Ignoring rt->from lets the dst validate after its route is gone.
-Deleting the route clears rt->from but does not advance the generation
-the dst is compared with, so its holders keep using it. The same will
-apply to a superseded dst kept on the uncached list: when its device is
-unregistered, the flush clears rt->from and points the dst to
-blackhole_netdev, whose netns generation can then match by chance.
+In IPv6, membership in the uncached list also tells the callers of
+RT6_LOOKUP_F_DST_NOREF lookups whether they own a reference, so patch 1
+bases the ownership on the flag alone, as Ido suggested [1]. Patch 2
+validates nexthop-object dsts under RCU and rejects them once their
+route is gone, which also covers a stale dst flushed from the uncached
+list. Patch 3 drops the per-CPU dst references of a nexthop after a
+grace period, as a lookup without a reference may still use them.
+Patch 4, from David's series [2], then puts the stale dst on the
+uncached list and drops the slot's reference after a grace period.
 
-Do the check under rcu_read_lock, read the netns with dst_dev_net_rcu
-and reject the dst once rt->from is cleared, as for other dsts.
+These are needed by the respin of "ipv6: tie dst validation to the
+lookup that returned the dst" [3], which replaces the per-CPU dsts of
+all routes this way.
 
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+[1] https://lore.kernel.org/netdev/20261202161942.GA2800642@shredder/
+[2] https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
+[3] https://lore.kernel.org/netdev/cover.1795537128.git.ralf@mandelbit.com/
+
+Thanks,
+
+Ralf Lici
+Mandelbit Srl
+
 ---
-New in v2.
+Changes since v1 https://lore.kernel.org/netdev/cover.1796382820.git.ralf@mandelbit.com/
+- Use call_rcu_hurry for the deferred release and mention the extra
+  callback per clone in patch 1. (Sashiko)
+- Add patch 2, which validates nexthop-object dsts under RCU and
+  requires their route. (Sashiko)
+- Add patch 3, which defers the release in fib6_nh_release_dsts.
+  (Sashiko)
+- Move David's patch last, after the patches it relies on.
 
- net/ipv6/route.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Changes to patch 4 since David's v3 [2]:
+- Drop the slot's reference after a grace period.
+- Drop the comment and the Fixes tag. (Ido)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 3786c1f2ec6f..24271463a5aa 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -1482,7 +1482,7 @@ static struct rt6_info *ip6_rt_pcpu_alloc(const struct fib6_result *res)
- static bool rt6_is_valid(const struct rt6_info *rt6)
- {
- 	return READ_ONCE(rt6->dst.obsolete) == DST_OBSOLETE_FORCE_CHK &&
--	       rt6->sernum == rt_genid_ipv6(dev_net(rt6->dst.dev));
-+	       rt6->sernum == rt_genid_ipv6(dst_dev_net_rcu(&rt6->dst));
- }
- 
- /* It should be called with rcu_read_lock() acquired */
-@@ -2831,9 +2831,6 @@ INDIRECT_CALLABLE_SCOPE struct dst_entry *ip6_dst_check(struct dst_entry *dst,
- 
- 	rt = dst_rt6_info(dst);
- 
--	if (rt->sernum)
--		return rt6_is_valid(rt) ? dst : NULL;
--
- 	rcu_read_lock();
- 
- 	/* All IPV6 dsts are created with ->obsolete set to the value
-@@ -2843,8 +2840,10 @@ INDIRECT_CALLABLE_SCOPE struct dst_entry *ip6_dst_check(struct dst_entry *dst,
- 
- 	from = rcu_dereference(rt->from);
- 
--	if (from && (rt->rt6i_flags & RTF_PCPU ||
--	    unlikely(rt->dst.rt_uncached_list)))
-+	if (rt->sernum)
-+		dst_ret = from && rt6_is_valid(rt) ? dst : NULL;
-+	else if (from && (rt->rt6i_flags & RTF_PCPU ||
-+			  unlikely(rt->dst.rt_uncached_list)))
- 		dst_ret = rt6_dst_from_check(rt, from, cookie);
- 	else
- 		dst_ret = rt6_check(rt, from, cookie);
+David Ahern (1):
+  ipv6: keep a superseded pcpu dst working until its holders notice
+
+Ralf Lici (3):
+  ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
+  ipv6: check nexthop-object dsts under RCU and require their route
+  ipv6: drop the per-CPU dst references of a nexthop after a grace
+    period
+
+ include/net/ip6_route.h |  7 ++----
+ net/ipv6/route.c        | 49 ++++++++++++++++++++++++++---------------
+ net/ipv6/seg6_local.c   |  2 +-
+ 3 files changed, 34 insertions(+), 24 deletions(-)
+
+
+base-commit: e183d19afbcce1846e2ae2b3055c7f084c81cda3
 -- 
 2.56.1
 
