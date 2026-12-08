@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718565;
-	b=JFQvzOMfQQmIKgAcFBflzI/ZAyqJx2sFTjqHJi42rNvURWnKSDpH+hyF9+n9zNZvpQzX
-	 +LU+9uz0u6ZOOp+7WVoNJHbYz97T6xk2UOeLYX0wlufHjuDKRk2/u2K7LPYZsivbpJ5NM
-	 r0iNsVd3qbi42Cct+0o76vyCukk5T0gmUnyDQ18za7uD8MBsuhlDWGVvMHgIEM2SsaT1W
-	 6EnC6hF4+DiBBU9WdxXSxiy8+jlkkA/PcvmZhjHC0UhAUatr+HJ1wKcPpSOxJPmH0XlDo
-	 0CYL3AYS0bdRS8FtFoPC7/4030KJxr57SPF0ZlVpLoBSipUToTg97wV3tStfJOvmRYg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718565;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer;
-	bh=6OsUt29iBcW272RbWrFxLV4yb7awhz8lz4z39bTbnbY=;
-	b=XaRSNsEDY5dXjIx+p6H3QyxJmjntnmOlpW403Er1LztMRS/uojrmvtNHvMiYapLTb4Vw
-	 NspxJWW/qCc5wsqQVTh9Acp4WYSAB6VUo44ehaFt+uvcbdCqMRphuOK5Hpb/MaAxy5LSA
-	 ABJ9pMCI5oMS8FPWuUD8nTLjVRoLv2MzEDvbwi7c+cHtuUdzxzSI6aPSv0A+FV6qVw0H9
-	 4QbNRBKqmtuwIEq2QpxEn2IJSG8LFTBSdvcLWcaALJhAUz83emF+Fnep/Xemyzz1JDhrN
-	 2lCTlgtlvrV3qoi5zsMXhSDA8LVkFqQ7lFgsBjjGB1u3aJKpkAXKoIgg8RP5z6ijjWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csail.mit.edu;
-	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=glxieuS9;
-	arc=none smtp.remote-ip=128.30.2.78
-Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796718554;
+	b=ajjoLnjBTyqxqoP3DiBCF5aYsxzCMC4UcecgS03CM+H/iJNDmuMDb5QSLXKgpZy2J8T6
+	 DH6D0Ysa8Ok88agexCFzO5K9HqlcRna22NXO8eio/GVE4jU06FhjkW6I1wtDn3ctNCvFk
+	 oAF+JL+2VKx/9/4FszdScYG8vu2JaA5S8yg2wrFRPMiMdH7v64HVsIrm6IMEQV19s4bdG
+	 oN2kbnEP1qIa6o5ynOPv4XqeD5mIslXBymDeRj8NUxeBOwltlEqyWbBSP3yDmNtGQhTzO
+	 Gf+NSWdXKCweRkwgvzxZRLhCpI7r4Ok02rvN0CMkpkHGTRuhW+sRkG7SNkk9aq0DwMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718554;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
+	b=BKb87MVeQJXcxrqB+tU+VrQWa2h2Ei5yp9lDJFxbDEv/Tc+Ja4+QHS1VvZ3qFibos4hz
+	 FepPA53scOyJc4kMfMow/BBNroG4dDICRjVp0mHBryMZeqbzDXH3eq5gNoxeKlFv45RW6
+	 vRLQRN0K9EjLQiPQoXkDB6SAO0L7vvEi/fHwjcSMKntn66i2YmSmh4lyc2eHpeA7Zq4qk
+	 r5XIU5qFr+yTrKrW0t8+2ocQNaOAmlu8OAjt+iKH0remJlZtqTxhuWNGSJTZYv7psHqZ7
+	 KhMn5Wt7VKDEarfyGMPMYoH/HlvqiOrucMjYO6ntwTLBD6CZo68DI2+e6+T0WWMIxOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuZaDzoP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC81606A69E;
-	Tue,  8 Dec 2026 08:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC81606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF38606A686;
+	Tue,  8 Dec 2026 08:29:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=glxieuS9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-Id:Date:Subject:From:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=6OsUt29iBcW272RbWrFxLV4yb7awhz8lz4z39bTbnbY=; t=1796718564; x=1797582564; 
-	b=glxieuS9vXZw2yb0B34cCJuootq95u0fwF/+XEfzabfuhVMRCSOfOg12h/GBpDSei83C/h7TYlc
-	WUCoqf6latkDw8l0PgCtdQkUUP+OLR1kVzxvBkiEkfh9DUHqD2CZL+b52iqWziIhIAaHiG664bmf3
-	CPhD5Cz+Hp7NqFO31Ss7ssoUSIY/miS3MVSM24YD7iKjbeX/NiCRry1eKgO52Dz53LecdOCv02ALb
-	zoqVGRxDUfAFjmoJPdKMVrAmwEIqyAIyKNO+ezp21NIzyiAT9UaRnjjd4+lV3OZXWkII0IwLV5lqH
-	In+No43YmccgUaWDjDQcOOmXOT6CtuYPBaTg==;
-Received: from [167.220.238.219] (helo=[127.0.1.1])
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqZX-005w1B-QM;
-	Tue, 08 Dec 2026 03:29:16 -0500
-From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Subject: [PATCH v2 00/15] treewide, cpu/hotplug: Align state and callback
- names with their sections
-Date: Tue, 08 Dec 2026 13:47:18 +0530
-Message-Id: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuZaDzoP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796718553;
+	b=qZKIuv/U0ll8dTOQp6oX27nv8KIezEzhlwnm6geNm97HBmgF7vdEsIzrysFkGoZaMcGQ
+	 J9kM68xdMIiwsz85YCllHO09w4dYjZCzbfRiqlT01bACBHca7keeTPGS7KpVkYL7+rAeQ
+	 7GkUCVTfu7L55P+gXL/KdkxP9Hx7dyOtzQCQgqojMEopB5UjIFvJzidXXkO/EOh82uhTN
+	 fsRjlod0kiUcHTZCH4ND5pL1Dkx6xaCMPfohSa3qzP7Y4L0yhQqSXpUdZSRLcWj/6Evu2
+	 ovtiJ0tSthOv8AmBCootDDSkcBjSX4c+FWGUTDJEpTYPMQ2PEHdFVEaruswAu/h0Ahw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796718553;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
+	b=zbk5j2AShS7q5B0enykvyg2xogrpvD0JmHwY3MO24Q9/PhJM42XaYtDaxHUnYxGbuRn5
+	 C6Ej+43+kFLMIvJqw40WuBh1/4W3tO0DH4WhcsFfhl+OBeagSxgLeq0cn+I9/s6twPumv
+	 WYsWWxfrJa/vWiLPcgLMAacZlm72Jb3pF9fskz2PIxOXoJ48T2A2KgnnewTVZE2aYjpgi
+	 1MNVJt68ow0f+2tRPn+9DtKKiCqafZBQlb5+HgrFQEMJs+k7+1nWV+Xfa9AhveOy9wgVS
+	 IyF//lJy8OUIojY7HwX4qDTFleA6tCPfpqv6fn8aggwMOr9DfKiJKu5M4Rx7JdIUEqg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7F1D91F00A06;
+	Tue,  8 Dec 2026 08:29:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796718553;
+	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QuZaDzoP3swdi6farTB81pwf+Ru8zmeFKOy857cQ7kmk0RJNTQdKp/EEcpsr99b34
+	 IFOP1x0v+Am84KmPzI21zbUODugsUe7Vqk2zxjLdBzfQZcohGgjyDaX3a3ywT9oXa0
+	 B6BfbHebGDeMF6BOjLCAg7Th4dOLEU3kbbKdePt8ZwB58L0oVIr3jJcvb+poQFjdhM
+	 84Y6y/qaChdRPozQ14X5uJtY+kJtiTALaDMsp/5ob6iFHBsMA3d7HaHzfaWIlXNmGH
+	 PgeIDUtddWtXH8ep36ve646/YS/Blh/Is+FwNWHAH2sEujbhKQ3DOjF5IT0LYk7EbU
+	 9vVSKfDQzsD0w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0D07751206;
+	Tue,  8 Dec 2026 08:29:12 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Tue, 08 Dec 2026 09:29:02 +0100
+Subject: [PATCH v2 2/4] ceph: send a cap message again after failing to
+ allocate one
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,140 +84,101 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-ceph-drop-stale-wanted-v2-2-b18e1efea946@clyso.com>
+References: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
+In-Reply-To: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796718549; l=3520;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=o3W5vh2dQh8CBClEBcD1HdcfZl5iAzxnHHSgYXzT4lQ=;
+ b=7Bafs09ZxnAuLWamy8lVkz0qAngFsJsQWQUkkW1QQa1j4ye/RUosl/fB/T/foZJP7WWwotAlK
+ e9yowC2LeyVA77fYHrZHKl8tqM8rzjm1K8QprXX6EFy6/GK2v8wggfh
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAA+9F2sC/4WNTQ6CMBCFr0Jm7RA6KCauvAdhUcook8hPOoVoS
- O9u7QVM3uZ7eT8HKHthhVtxgOddVJY5AZ0KcKOdn4wyJAaqqDFUnfEhb3TrNq6owQbG2U6seOl
- 7S1nXHlJ39ZyCebftEo+iYfGffLObn/tvcTdYYU3cUN0Yx2a4O7XyKicJJQ8bdDHGL/QyNuG+A
- AAA
-To: Jassi Brar <jassisinghbrar@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
- Anup Patel <apatel@ventanamicro.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Caleb James DeLisle <cjd@cjdns.fr>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Herve Codina <herve.codina@bootlin.com>, 
- Chris Packham <chris.packham@alliedtelesis.co.nz>, 
- Markus Stockhausen <markus.stockhausen@gmx.de>, 
- Sander Vanheule <sander@svanheule.net>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Christian Loehle <christian.loehle@arm.com>, 
- Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
- Sumit Garg <sumit.garg@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
- coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
- "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
- Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, 
- Thara Gopinath <tgopinath@linux.microsoft.com>
-X-Mailer: b4 0.13.0
 
-CPU hotplug state names should identify the section in which their
-callbacks execute. Documentation/core-api/cpu_hotplug.rst distinguishes
-PREPARE callbacks on a control CPU, STARTING callbacks on the hotplugged
-CPU with interrupts disabled, and ONLINE callbacks in that CPU's hotplug
-thread with interrupts and preemption enabled.
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Currently, several CPU hotplug state registrations use name suffixes
-that are mismatched from the sections where their callbacks actually
-run. For example, the ZynqMP IPI mailbox driver registers
-CPUHP_AP_ONLINE_DYN callbacks under "mailbox/sgi:starting". Hence, such
-names can be misleading (ex: as viewed from
-/sys/devices/system/cpu/hotplug/states) about the callbacks' execution
-context. Callback function names can be similarly misleading even when
-the registered state-name strings match with their hotplug state and
-section.
+When __send_cap() fails to allocate the message, it only requeues the
+inode for a later check.  But __prep_cap() has already recorded the new
+'wanted' in mds_wanted and dropped the released caps from issued and
+implemented, so that check sees nothing left to tell the MDS and sends
+nothing.  The MDS keeps the old 'wanted' and the released caps, and a
+revoke may never be acknowledged.  The requeued check also runs only
+caps_wanted_delay_max seconds later.
 
-This series corrects state-name strings and related callback identifiers
-across the tree to fix mismatched instances.
+Set CEPH_I_FLUSH_FORCE and requeue the inode at the front of the
+delayed list, so the next run of the delayed work sends a cap message
+with the current state, as it does after a deferred revoke response.
+It reports the caps still in use as implemented, so it does not
+acknowledge a revoke too early.
 
-No functional change is intended, apart from the renamed strings and
-symbols appearing in sysfs output and instrumentation.
+A flush whose message could not be allocated is still not resent: the
+ack of a later flush covers it, or a reconnect resends it, as before.
 
-Thank you very much!
-
+Reported-by: Alex Markuze <amarkuze@redhat.com>
+Closes: https://lore.kernel.org/ceph-devel/20261207134752.1539059-1-amarkuze@redhat.com/
+Fixes: a8599bd821d0 ("ceph: capability management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Changes in v2:
-- Dropped the "Fixes" tag from all the patches (Prasanna, Rafael,
-  Thomas)
-- Split the cpuidle patch into two, for easier routing (Rafael)
-- Link to v1: https://lore.kernel.org/r/20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu
+ fs/ceph/caps.c  | 13 ++++++++++++-
+ fs/ceph/super.h |  7 ++++---
+ 2 files changed, 16 insertions(+), 4 deletions(-)
 
----
-Srivatsa S. Bhat (Microsoft) (15):
-      mailbox/zynqmp, cpu/hotplug: Update name & callbacks to match their hotplug states
-      soc/xilinx, cpu/hotplug: Update name & callbacks to match their hotplug states
-      riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
-      clocksource/drivers, hotplug: Update name & callbacks to match their hotplug states
-      cpuidle/psci, cpu/hotplug: Update name & callbacks to match their hotplug states
-      cpuidle/riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
-      firmware/arm_ffa, cpu/hotplug: Update name to match the hotplug state
-      coresight, cpu/hotplug: Update name & callbacks to match their hotplug states
-      irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplug states
-      leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug states
-      powercap/dtpm_cpu, hotplug: Update name & callback to match the hotplug state
-      optee, cpu/hotplug: Update name to match the CPU hotplug state
-      debugobjects, cpu/hotplug: Update name & callback to match the hotplug state
-      csky, cpu/hotplug: Update name & callbacks to match their hotplug state
-      cpuidle/s390, cpu/hotplug: Update teardown callback to match its hotplug state
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 3211d2785b1e..2879f8d12c9f 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -1702,8 +1702,19 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
+ 			      " flushing %s tid %llu, requeuing cap.\n",
+ 			      ceph_vinop(inode), ceph_cap_string(arg->dirty),
+ 			      arg->flush_tid);
++		/*
++		 * __prep_cap() has already recorded the new 'wanted' and
++		 * dropped the caps it was releasing, so a plain recheck
++		 * would find nothing to send.  Force the next check to
++		 * send a cap message, and run it soon.  Like the response
++		 * to a deferred revoke, it reports the caps still in use
++		 * as implemented, so it does not acknowledge a revoke
++		 * too early.  A lost flush is not resent: a later flush
++		 * acknowledges it, or a reconnect resends it.
++		 */
+ 		spin_lock(&ci->i_ceph_lock);
+-		__cap_delay_requeue(arg->session->s_mdsc, ci);
++		set_bit(CEPH_I_FLUSH_FORCE_BIT, &ci->i_ceph_flags);
++		__cap_delay_requeue_front(arg->session->s_mdsc, ci);
+ 		spin_unlock(&ci->i_ceph_lock);
+ 		ceph_buffer_put(arg->old_xattr_buf);
+ 		ceph_buffer_put(arg->xattr_buf);
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index 746ade69bfb1..3dc464f8f6c0 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -766,9 +766,10 @@ static inline u64 ceph_get_truncate_pagecache_size(const struct ceph_inode_info
+ #define CEPH_I_ASYNC_CREATE_BIT		(12) /* async create in flight for this */
+ #define CEPH_I_SHUTDOWN_BIT		(13) /* inode is no longer usable */
+ #define CEPH_I_ASYNC_CHECK_CAPS_BIT	(14) /* check caps after async creating finishes */
+-#define CEPH_I_FLUSH_FORCE_BIT		(15) /* a revoke's response was deferred;
+-					      * force a cap message to the MDS once
+-					      * the deferred work completes
++#define CEPH_I_FLUSH_FORCE_BIT		(15) /* a revoke's response was deferred,
++					      * or a cap message could not be
++					      * allocated; force a cap message to
++					      * the MDS at the next check
+ 					      */
+ #define CEPH_I_EVICT_ON_FINAL_IPUT_BIT	(16) /* evict at the final iput() */
+ #define CEPH_I_SENDING_CAPS_BIT		(17) /* queueing a cap message */
 
- arch/csky/kernel/perf_event.c                | 10 +++++-----
- arch/riscv/kernel/cpu.c                      |  6 +++---
- drivers/clocksource/timer-econet-en751221.c  |  6 +++---
- drivers/clocksource/timer-nxp-pit.c          |  6 +++---
- drivers/clocksource/timer-nxp-stm.c          |  6 +++---
- drivers/clocksource/timer-rtl-otto.c         |  2 +-
- drivers/clocksource/timer-rzn1.c             | 10 +++++-----
- drivers/cpuidle/cpuidle-psci.c               | 10 +++++-----
- drivers/cpuidle/cpuidle-riscv-sbi.c          | 10 +++++-----
- drivers/cpuidle/cpuidle-s390.c               |  4 ++--
- drivers/firmware/arm_ffa/driver.c            |  2 +-
- drivers/hwtracing/coresight/coresight-core.c |  6 +++---
- drivers/irqchip/irq-riscv-aplic-direct.c     | 10 +++++-----
- drivers/leds/trigger/ledtrig-cpu.c           |  8 ++++----
- drivers/mailbox/zynqmp-ipi-mailbox.c         |  8 ++++----
- drivers/powercap/dtpm_cpu.c                  |  6 +++---
- drivers/soc/xilinx/xlnx_event_manager.c      |  8 ++++----
- drivers/tee/optee/smc_abi.c                  |  2 +-
- lib/debugobjects.c                           |  6 +++---
- 19 files changed, 63 insertions(+), 63 deletions(-)
----
-base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
-change-id: 20261204-fix-cpuhp-state-names-5bba2ba2ba7b
+-- 
+2.53.0
 
-Regards,
-Srivatsa
 
