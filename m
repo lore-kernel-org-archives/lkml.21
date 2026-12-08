@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734755;
-	b=MiCBr6CHwNFZS+ZunxvlqlDDJqIC1zOs6LGPJl66J/au3KPtgzOwXc4f9SIhbr015W1u
-	 ELhVYvLDUAFeFv6DJv09DqewyhOtyENGcfFCRJFBeXOFaLwDmso2kEjQu7Yxo4syMMI3Y
-	 H/INWsT8Z5hcqVqrMtpPZPljet7WuKINFN1VoLOHkF5Td5TCXEbzb125inSAO5Vee3CeX
-	 cLFtl5xHXu2CUWHYUvuXXvH01C0tI7yfXSWBnTBet2B17QQrGo/EQvLB9OIBB1RqTJfHv
-	 9ur5/Ll7wn2rDL7qvsEupAmLdQBL9eL+CqaH+3K0n3vL2/VW1AqtCpNHh+AiSl91Hvg==
+	t=1796734770;
+	b=RilWhLcTVMvGecovHrhKBIFpX26LJ9uCww+JocgpiOOdTGOfjQERFy37SjCsXXL3dldT
+	 E11e4AMa5fuKrUOXqFbE+xHz2G03H9WNvWyr76Ab52t3NeIpCd39pj1MRW/XtRFtPdnTm
+	 IlH7fdGCVod34A5ljsnci531jdtjyDLLg7upDqVQ8nwuFgluFpz10QRmfl3pxdwPGSZI4
+	 UXMgQTV03Tsb0WZeQsEKM285JYQMqsqX2ENFGqlXajKYPf34nLkeZxaOdQyg4EsS5Kvkn
+	 JemIHmwg+jAwpk0y+eAxW9go9Pv2shF1m12k5yCoh+/aEF/2tuQRBi4NwYCuvRLdoRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734755;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=zEFZJJc8z+5bxOvg0l+ZBeT94VfCjLZ2/nA4XtGFAq4=;
-	b=K/ITw4CHataK6GCQtKGYquH6PAoYKw+gCx6Jq7pzbXL/24BiSBSba3PLiDIrxsaSPWa1
-	 e2b2wmm7qW4UtYUNC7FuUeJydqvzrIDBwqxrykVbCXixHNg1AxrflzYrKVKAUvJt22iT8
-	 zpxgntF4TdQIJd4IXZJgsal3Nu0/OE3VmrQdBYlyk07MEjeszzo5fRmZAeB67XgCHe3wr
-	 MshInHDM1C4tYF+sqjn0q54Xtk2Mhoa/fBATECLec0v6KKxQuTIRiuWVXO7jxnsPXDauM
-	 EWUM9Fi2ZivNhGj/yHKPhXOcjl15CLk/n04kQXQNpcGVCKvh8ml7lBBLQxVfH7zseNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734770;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WL+QCmmTGIMmtqhDIL5OcfW4m5bhCAvAUonF6LMh2yk=;
+	b=CMZEQkfvqrvgXF0JAJgh8V2/A7b7aYSeqNKa96biRID9b/92mHg8Q6IVFwxlWYqoxpyp
+	 U7rehbXopC9f881IiC5SzzRtY4TY9Qv1SkSGUYa4bHzoJlpW6z6cjrFa8OdV++SxCFipI
+	 Amp41+KaD03Thci0guxuH3sfKEtnX1sKtudc+JE+pDyKzsY7swH9m8BS1donGIAxPu0Zo
+	 cI9o4wvujgNX5qI4HmovD6hnu+Z0C0+dQUYBeWoWBrK0jPFC6qm5bx+IALVyQ5SmWx3ii
+	 xfeH4OSMNLIkx8JOrjfMCrCItecg+djexOvXoJGAqAMMPi6HhtGNNmhUYlxu5tANPpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pOwq3i99;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNdy2kNX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03C26606A31D;
-	Tue,  8 Dec 2026 12:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03C26606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1F7606A31D;
+	Tue,  8 Dec 2026 12:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pOwq3i99
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CV9323396950;
-	Tue, 8 Dec 2026 12:58:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=zEFZJJ
-	c8z+5bxOvg0l+ZBeT94VfCjLZ2/nA4XtGFAq4=; b=pOwq3i99WrTh1G83/H1NA5
-	msrTud//3rPgxPJDfrmebhrIPCfpythTpcBtL69ku5ZtQyU+971cpeHOr/H8vEve
-	PepskVSWKzLwjrCvLdqacSudrfjhs/bRElbukAhogo15Pa70qRY/ogb6zJO9FeqJ
-	X1SQDX4UDVfsOO8J4X7qvW+aax4giL3tY8lmUQFC+5T6r2QJj+H9DnyqudDiOHpm
-	lBKWNYy89kdYUC9yePhFHS+aYLKV6MBzC1Ahcg4nQcRbMB8eOV+U88WHuaEV0eg+
-	DHte9MJcZGSyTyV7M9jpHbVhXgUpakfGllcOWirq+sTEBvB44i4c9t0Hx03g9TKA
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qp54d-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 12:58:55 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYM211043719;
-	Tue, 8 Dec 2026 12:58:54 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxehaamn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 12:58:54 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8CwrTA31130114
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 12:58:53 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1520258059;
-	Tue,  8 Dec 2026 12:58:53 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B36A058058;
-	Tue,  8 Dec 2026 12:58:48 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 12:58:48 +0000 (GMT)
-Message-ID: <8b49b2b4-c6b4-4312-bd69-a6701fcd22a6@linux.ibm.com>
-Date: Tue, 8 Dec 2026 13:58:47 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNdy2kNX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1157F1F0092B;
+	Tue,  8 Dec 2026 12:59:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796734770;
+	bh=WL+QCmmTGIMmtqhDIL5OcfW4m5bhCAvAUonF6LMh2yk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KNdy2kNXN8fAVcHmirvSlxdDSNegHIQiz0U3k2yXsW7rxZgCS6WqM9IK+wAiTVIcu
+	 arYO5rWFoRC7OCl8inXm2Qyjywq5HY/OYYvcQJ8L3kZb4zKdx01D6NypzJnPxTWSS9
+	 9/zwPZOrydv8loGE5Wr3Qo6T/bW1POjivPX3QTppImDX9DKpXsLJO8Fb8Y9yOqZVQF
+	 CE5UX59TNv+HIWNUgB0HNGELcHIlep/Vh8w1t0giMooAsUiWVwaSdvDFLiOivbqZ2g
+	 ESS+RJdz/ESBVksWUZLPXjlHT15LKpr91mVtglJ1ydJ2PbW8pcgxe3M1ilrTf8kFIf
+	 rHcnGU49hKgiQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Antoine Tenart <atenart@kernel.org>
+Cc: rostedt@goodmis.org, mathieu.desnoyers@efficios.com, vmalik@redhat.com, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and event file removal
+Date: Tue, 08 Dec 2026 21:59:26 +0900
+Message-ID: <undine-1796734766408834873-9eec37b410d5c549@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261202162333.168965-1-atenart@kernel.org>
+References: <20261202162333.168965-1-atenart@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,103 +58,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] s390: Host interrupt handling for SAE guests
-To: Andreas Grapentin <gra@linux.ibm.com>,
-        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-        Arnaldo Carvalho de Melo <acme@kernel.org>,
-        Namhyung Kim <namhyung@kernel.org>,
-        Mark Rutland <mark.rutland@arm.com>,
-        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-        Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        James Clark
- <james.clark@linaro.org>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org,
-        linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: ASk517U6y7yuWU8-YuNQ-UHgE0lyMmLs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0MiBTYWx0ZWRfX0JmaqtuovkoR
- O8qJrtKPQxPQxzeBTvpY/2LeeC39cK8KtrUOX820H3RODh+BXQwnaNiYDKme4HUe7qimvpVJ6ih
- XFl20lUw+7a4zl+magm9jwD6x9oPGEQOjH0XZvY1c4r3oBiwvyulbkrHF7aK8ibgZpiRYJUYFXc
- lamRwDJwLve5V7xqFVKMtDZ1TEDxSlu+hkkmsDg3FemzhGTXZZID2iUXjSnFqgTZPxzPhLe388x
- lp97BVP+csxRjJZJINIP220A00q79wMHsZ7dT7n2XoQXaSRAPYhg4YhqRVPYyE+lMnIa4CMDCtR
- yn47KzlYIIOtIN8Dk+N96md6SKFPBHPQ7BExJmaRjW6fJFTPv+WQZ7Cl4bkk8fDm4pVSAMDk0jM
- KGGL+kCUFgCkvk7NrADbaiFMAJt6IQ69+iXoR2KdgoSIcHx9SL5fVoxg45xbSozKyrwI/wqyQKX
- en3nXgMt8CIgPSOqrzw==
-X-Proofpoint-ORIG-GUID: 1IRGY5Bqzf9wGiKCQEih-aekCINkceF2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0MiBTYWx0ZWRfXxy7TwWlI3Rjm
- cyH9S4euiAMpggo2cTcbON8oGE701HCtLen5Ybxfn9ZMg/Yorrr813bZEfE0LOezXTlHv6aBrzz
- 26e2m/3SROEF6peUCI7Vz6vj7TpdRLE=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b17ff10 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=4is3wM9H0eKriXPyEVwA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080042
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Am 04.12.26 um 13:09 schrieb Andreas Grapentin:
-[..]
-> Andreas Grapentin (1):
->        s390/perf: Recognize SAE guests
-> 
-> Steffen Eiden (7):
->        s390/sae: Prepare handling host interrupts during SAE execution
->        s390/sae: Add sae_entry and sae_exit symbols
->        KVM: s390: Share mcck_volatile_info between KVMs
->        s390: Rename CIF_MCCK_GUEST to CIF_MCCK_SIE
->        s390/nmi: Handle MCCKs for SAE guests
->        KVM: s390: arm64: Enable SError injection
->        KVM: s390: arm64: Enable mcck forwarding
-> 
-> Sven Schnelle (2):
->        s390/irq: Add kvm_exit callback for arm-on-s390
->        KVM: s390: arm64: Enable host irq
-> 
->   arch/s390/include/asm/irq.h                 |   2 +
->   arch/s390/include/asm/kvm_host.h            |   3 +
->   arch/s390/include/asm/kvm_host_arm64.h      |   3 +
->   arch/s390/include/asm/kvm_host_s390.h       |   2 -
->   arch/s390/include/asm/kvm_host_s390_types.h |  14 ----
->   arch/s390/include/asm/kvm_host_types.h      |  14 ++++
->   arch/s390/include/asm/nmi.h                 |   6 +-
->   arch/s390/include/asm/processor.h           |   6 +-
->   arch/s390/include/asm/ptrace.h              |   3 +
->   arch/s390/include/asm/sae.h                 |   2 +-
->   arch/s390/include/asm/stacktrace.h          |   3 +
->   arch/s390/include/asm/thread_info.h         |   8 ++-
->   arch/s390/kernel/asm-offsets.c              |   6 +-
->   arch/s390/kernel/entry.S                    |  68 ++++++++++++++++---
->   arch/s390/kernel/irq.c                      |   9 +++
->   arch/s390/kernel/nmi.c                      |  58 +++++++++++++---
->   arch/s390/kernel/perf_event.c               |  62 +++++++++++++----
->   arch/s390/kvm/arm64/arm.c                   | 100 +++++++++++++++++++++++-----
->   arch/s390/kvm/arm64/inject_fault.c          |  15 +++++
->   arch/s390/kvm/arm64/reset.c                 |   3 +
->   20 files changed, 317 insertions(+), 70 deletions(-)
-So i will queue this for kvms390/next. The only question that I want to answer myself
-is if I add the perf fixup in this series or not.
+On Wed,  2 Dec 2026 17:23:07 +0100, Antoine Tenart <atenart@kernel.org> wrote:
+> A probe being executed can race with its unregistration happening on a
+> different CPU and lead to a UaF, which can trigger KASAN or crash the
+> kernel.
+>
+>   BUG: KASAN: slab-use-after-free in kretprobe_trace_func+0x68d/0x7e0
+>   Read of size 8 at addr ffff888173328390 by task hammer/1619
+>   CPU: 32 UID: 0 PID: 1619 Comm: hammer Tainted: G S   7.4.0-rc1+ #1 PREEMPT(lazy)
+>   Call Trace:
+>    kretprobe_trace_func+0x68d/0x7e0
+>    kretprobe_dispatcher+0x128/0x220
+>    kretprobe_rethook_handler+0x10f/0x1d0
+>    rethook_trampoline_handler+0x181/0x510
+>    arch_rethook_trampoline_callback+0xcd/0x160
+>    arch_rethook_trampoline+0x2c/0x60
+>    entry_SYSCALL_64_after_hwframe+0x76/0x7e
+>
+> The race is the following:
+>
+>           CPU 0                             CPU 1
+>
+>   kretprobe_dispatcher
+>     kretprobe_trace_func
+>       file = link->file
+>                               disable_trace_kprobe
+>                                trace_probe_remove_file
+>                                  // Frees link after an RCU grace period.
+>                                  kvfree_rcu_mightsleep(link)
+>                               unregister_trace_kprobe
+>                                 unregister_kprobe_event
+>                                   probe_remove_event_call
+>                                     event_remove
+>                                       remove_event_from_tracers
+>                                         // Frees link->file.
+>                                         event_file_put
+>       // UaF.
+>       file->...
+>
+> Looking back at history, disable_trace_kprobe used to have the following
+> snippet:
+>
+>   /* Synchronize with kprobe_trace_func/kretprobe_trace_func
+>    * to ensure disabled (all running handlers are finished).
+>    * This is not only for kfree(), but also the caller,
+>    * trace_remove_event_call() supposes it for releasing
+>    * event_call related objects, which will be accessed in
+>    * the kprobe_trace_func/kretprobe_trace_func.
+>    */
+>    synchronize_rcu();
+>    kfree(link);
+>
+> It made clear synchronize_rcu was not only there for link users, but
+> also related objects. The comment was lost during refactoring in
+> b5f935ee1339 ("tracing/probe: Add trace_event_file access APIs for
+> trace_probe") but synchronize_rcu stayed, in trace_probe_remove_file.
+>
+> Later, a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API") removed the
+> synchronize_rcu/kfree pair into a single kvfree_rcu call. This works for
+> freeing the link but the side effect of protecting related objects was
+> lost, leading to the UaF described here.
+>
+> We do not want to put back the synchronize_rcu call as it has a
+> noticeable impact when removing probes. Instead, defer the freeing of
+> the link after an RCU grace period.
+>
+> The other snippet of the commit mentioned in the Fixes tag was fixed in commit
+> fe58f457ad8d ("tracing/osnoise: Call synchronize_rcu() when unregistering").
+>
+> Fixes: a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API")
+> Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+> Signed-off-by: Antoine Tenart <atenart@kernel.org>
 
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
+Steve, will you pick this?
+
+Thanks,
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
