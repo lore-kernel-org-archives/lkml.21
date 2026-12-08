@@ -1,119 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796774205;
-	b=4/4kvPmJDK7Y5WTmlXtdKccTJjij3Bd8cTmpclkxst38zmDNNhrgXTRDLqjARws29+hb
-	 YeN9QqPYPD1E3Z5jYZqHYf4zw4bQIw+oe93/4rlO6S8HKNyZ8623oCrpEq8YaSZbfItmg
-	 e5iWgoWvf2Y/sRWyn7J62MrVehhNqqji1sw3I5Q+J5zsStEgNNg6YPxsIaYePfyhRdaC4
-	 51wIszQveTyIdWUZYB9eE+mSXWgks2G5j/PHXQiQVMtF7zj2XHHH1fgzBWrcHfvZv9YE0
-	 r7Lom4PNIJRDrhgeiV45L9BoRH/K39Ih3gOVFtuPlCyEUw1C3CyXPqQ4PyxQ2u+bXVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774205;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rIDX0D7SExF3HMJ1O/72eT/4Ygf5gpcEWRkkCPoN5Jw=;
-	b=wUu6/YuEiJDZdWbmFLwGJXK+geAuXPyJ7PPy3BjGqv2zm38DrynMNRzgs3Sw+uJSrmVq
-	 LQZGoyIzzRq6li7cm02pBl2Po0ZfIf266lgf3CWccHeD7wP1JKMvGAMe9iNBKplLzKlOM
-	 L4x6RNxicA82X/ff9pvp3rRVR6uz3bLj1frVRORoZbwrT9vYzj7/YZz1bMJie17rRb5lS
-	 UzVP859rSqzhsmLROumL2wK85mL5SSCD9Jz4Ug+Jp/x7CXUCJagj2fXDr9871Zk/vVFMB
-	 PzqL0AmEJqdGN/++UClWF2FkRWfEHVgX2YOGTD9IErYVAoHXc3GfkyZKp1mf9aGg6/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GrbOTxqw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.56
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011056.outbound.protection.outlook.com [52.101.52.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796774214;
+	b=A8JGwPsCyQxhpKA0RNcNyAeNgLNjNyH6fRsYqdNeBpzi65/NBYpqS9YRlLxKw2Owcd2R
+	 hbqnzZQw/uA3TP1E5cgsHrFIw6qCY8+ryT/1iT/tltf2JXZTS5/pVtKWV2R+ga5EM7eiJ
+	 RlzImEX1158GmDM03cptNOHXCT56hr0GrYxtbveXOcznYF8g7f459P08YORTrQC9bwKbp
+	 0Ab4lbnqeDlxduJGUMAUyxYie/N+AEA9NtzaxWZqSf/E4PxPso4+beirk0JSj4SVkLugp
+	 UPwOZE/p9VR58nIPi+W8O4gI+Za3wL4Rv89OSEhv3MO+UfA+BnPt36g6bl6v8UKJzsg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774214;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UJJk3ghKRQ3vYI824xEiQyGrhmZywlc9SzAHSZbfjGs=;
+	b=RiB1FoW+Rd5B2w9pnRJDK47nj7T4pVRrvsHZu81fZ7heu5u8cdHtLEzl9bPm3joVcn37
+	 vfUz4W963JKklF6GkvIWqGXSNLEpJhusst/B5pRPyWOf47rtWZB7iFduMqhQf1r7lVphD
+	 RoLcXM5cN1acr5cIn8wVxBxO5C58cH/eaORvE1S4VCHfkiyjCdEOtkhcmP3zbvSQydpFQ
+	 SEA8a+jNIX4qk7TQk6OuU8ZAdo05/ewKHgLYCkRLNeWFdpTPHsh6KmmsXjw3vCYbWSgiy
+	 OQUQC3udZDSHlo7AQBYkNIVcc9mgtjv4ea8luCYF/LaoMjovG8lW10ABScSj3kUdffA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="G0w4N/8p";
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60273606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:56:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60273606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E310606A31D;
+	Tue,  8 Dec 2026 23:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E310606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GrbOTxqw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ArmEIEMt3V0M6ZN0oI5bmddKT163BcopAaUVZa3U4SpCJr49Em/Bpp9ZAdC8VuPMGAo4yC2izULb+ZYXhpUcn355tHV2Fo8hgnBiudEh7WOMKzW/h7JpazASh/QV5R1IZMMJd9xvujSjZ3Yq1sPHhIXy4XgGU1M0qtYEhaQsdGifPVbFz5oGyQJ0Tv2aUlersPSoyuDDY8a7R+Ac/qS+j959qc/qjIwXqCzEneYTXO5ZIoq3ax6lQc7B44rPk+vQBa/SIS2v88NUdxkKifk3UkMiiJ1y/QUuUdtbY8orRHFmEjx6rp7UyrWHJZZOJn9VNDgTbtkxrZmC1iBy2S0C5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rIDX0D7SExF3HMJ1O/72eT/4Ygf5gpcEWRkkCPoN5Jw=;
- b=GJuta+OKZB/MYLRdfx6he1zvEkzYNVuC5PCHtI7ZeZGVxv/TQhq5YCzQ78dQN5+fuUyH8vyJN0DxfuxBY39DBYjrMCougImQ37g9nP+m96LjR9FDxvwZvHpfw3MUsSuUjF0JrILro34QW6C5pSEQeJFa6mgQhj1+Ks0G/aAY1c23GAmVahjBl1zF4IMtwuQsnDaNT6xjbZ4n3TYnuiS50rVJ3aIJ7Tjp/uU6utzHx8jtgFB+Ov5S0CR/Wy9PFLoKQr2Wf26feDpzegCQHwTXSSkmkM0xFgK67G/co6cmd3jvXJ+UmO+NBu0lRVh4KEjBZp5crC8fA6umLz4BOyl/pA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.233) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rIDX0D7SExF3HMJ1O/72eT/4Ygf5gpcEWRkkCPoN5Jw=;
- b=GrbOTxqwKff/Rr7/Wsmjxvo7ugnutWi6u1emrvPVewb40zXEyRrBMS3S/ohdvZBCtrSdfd+fEx7f3oGZUdse6jpM6BFc9jw1oZP4dBOM6s2PCV+y9X6EtTaYvBYMmzY/9EWKr1LeZGQk5Nq8OeA9xWfrXfA48nr/cpSSAw+eGbzD1SrM8EPpuxGOnw8nFq88kKFqZjCrPXYX0iGMuztYwWRE7MdEEBBgGFNyw3iHfWoE35RUDfHhzfTiYFJfjJUBuEEvLp2TDNrCs/n0iRKYrEDdAtpVTHNK1PycZnA1maR37OAndlJE/x8l8tNoCw8gAxPzcm/7aw6B5nIBLxPLEg==
-Received: from CH2PR12CA0024.namprd12.prod.outlook.com (2603:10b6:610:57::34)
- by SA1PR12MB8141.namprd12.prod.outlook.com (2603:10b6:806:339::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 23:56:33 +0000
-Received: from CH1PEPF0005BD5C.namprd02.prod.outlook.com
- (2603:10b6:610:57:cafe::5) by CH2PR12CA0024.outlook.office365.com
- (2603:10b6:610:57::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Tue, 8
- Dec 2026 23:56:30 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.233) by
- CH1PEPF0005BD5C.mail.protection.outlook.com (10.167.244.245) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 23:56:30 +0000
-Received: from drhqmail202.nvidia.com (10.126.190.181) by mail.nvidia.com
- (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 15:56:10 -0800
-Received: from drhqmail202.nvidia.com (10.126.190.181) by
- drhqmail202.nvidia.com (10.126.190.181) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 15:56:09 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.126.190.181)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Tue, 8 Dec 2026 15:56:08 -0800
-Date: Tue, 8 Dec 2026 15:56:05 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-CC: <joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, <aneesh.kumar@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>,
-	Mostafa Saleh <smostafa@google.com>, <linux-kernel@vger.kernel.org>,
-	<iommu@lists.linux.dev>, <driver-core@lists.linux.dev>, Sonang Patel
-	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
-	<shameerali.kolothum.thodi@huawei.com>
-Subject: Re: [PATCH v4 1/6] firmware: arm_rmm: Add VSMMU commands and fields
-Message-ID: <axiZFX26U73Qxjyj@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b108c19c8c144eb5e52846f9d4c623f9a53ea85b.1796069375.git.nicolinc@nvidia.com>
- <179675319894.947151.2068731332367634426.b4-review@b4>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G0w4N/8p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796774213; x=1828310213;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=UJJk3ghKRQ3vYI824xEiQyGrhmZywlc9SzAHSZbfjGs=;
+  b=G0w4N/8pe24T9wm0xMIpoXC/C1WknxUDci9CootUuzVgYjCcVQW3MgJt
+   TB9/C2iIHemLeRiiDAI/3TMnmledxd0OaRLWWEtQr+YzEAhLighBch6m0
+   noqANRW77U5XS/z3BUM5+umMSXb8Uej3+nLLcj00c3x/h8DcPv4zoEF+e
+   HHCxsJrNZStG4tv51CgiikiDaaOalHxvqGg45WpuslDkh0nQQGPXDa/Gw
+   /ag/vsffsrrFBuCeX9udoJpbQvcqkFC2TsNQi/501OC70tiREqsbOo1BV
+   WsYq/L0TO598mHR4u72SV3AVo3UzX9x8tBs3icLglQCBrNT8ryKDzf20R
+   A==;
+X-CSE-ConnectionGUID: e+Rd8TepR8m3Ekn9JgDtGA==
+X-CSE-MsgGUID: kWMZNOQRQWWkYsE+qlQVvg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5717251"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5717251"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:56:52 -0800
+X-CSE-ConnectionGUID: PE0myHjcQT2qJLN42griXg==
+X-CSE-MsgGUID: a9oE67i4RHenlFQU4K2Pgw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15146880"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:56:50 -0800
+Message-ID: <a348a7c2-d368-4e2a-b61f-8bc48f598e1b@linux.intel.com>
+Date: Wed, 9 Dec 2026 07:56:47 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,67 +72,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <179675319894.947151.2068731332367634426.b4-review@b4>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5C:EE_|SA1PR12MB8141:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6794bf4b-7dfa-4195-7ee4-08df5586e199
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|82310400026|7416014|1800799024|36860700016|11063799006|4143699003|261009223027099003|261021121427099003|261021135927099003|3023799007|18002099003|22082099003|56012099006|261102123227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	nIJBFiw1pI6sMIScDYsF2Wce3HkPlvSqjTGq84r0vV45uviksbihKjxY13ULlWqY3xRSsV8h9DvNDkhU88odlRHd/w2sSAaIvLkE8SNutFgSq5WwM847a95f6Y26lo/CR0KaH1ixv2Jfko7QvxU62f6sUSKJa9WGFcEZLxwkahPR01CMDb9Dk6uWILRidr7cVzvYocwFnyoRN2JnXcCbF/CPwm9cNQ0s5GLW38YA1vqPDcQ8GDxwuX4o/xyKwb0DV9BfJ84j4YVr47/UIbZ6Xbx8EFyLDHtqs5PG05nJInzZ+kyBU7aa7DI/VNwKapesLlpn+w8P9AOShQP5U6V7bMjymV4tFN7YxUeofprskKGPBbNMgQ18pvqsdidZvMK9CBDxmtk5gSu5MGBkd9w7ZJfk5P7A8xZRKTSqrDxCh5QQz30wl2cCYijnngfbZOICbWbu4GPwucMiwF0LAxKaWGSpflOyFGPLw6m80V6mgu0a75PGOoI6j9kV7ZSned8XILibG82/a/ebjDfrirZr1xf2ZtC1fOdmfdurH+ywIEe8kT3piJ6bE8OkypsNoTF2nYpiawRBjh2wtkqCOq0VKOpkDLiG+zuS0evhDvopqZ5qnW18pW0UgOn8q2AP7be0Fqtx9LUhSjuTFREC/Vjgqa8xF7dIz8vAWIXscZocB3arTcxDjGXYbBd+3Bqa4Vaeo+OBpBsSAso5IAjW543ZYw==
-X-Forefront-Antispam-Report:
-	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(23010399003)(82310400026)(7416014)(1800799024)(36860700016)(11063799006)(4143699003)(261009223027099003)(261021121427099003)(261021135927099003)(3023799007)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	LDv2GIByjDkRCnNTN7FyskpeNLafKPUhR5hT+b4FeDDkE2Ix9oFp0qHJiGA5WPB6CihR0fV1Q8JW3FC9HJJeDPaBEWKr+GSLJLDxgzFUzyMIrJf6oAs2fqkbHUucBSI1J8a4K10ftQ2v+D1LIYeUsXC7WJcMmHra8FXLMEYeKcBA7BIaHjEPp8yI1OHxrK+XT5wd1RnY11r4HAGTA0XEb44S4B+krX3qnqsIlrvCWlMR/ImI0t/jOIVmwhxQIQpovK0UAD+PFIR9ISQDARfkXBzkD6GmbhR6tXgNjp3DG6umAheI7ZhjRPpvibYisXW06Bn+bfugi+qgindnNWoxHgRrYzuNiLpvwtzp8xJip1a/RbtUv6zgF2z044DHrrhZL7Xtr6zf8b/rPhra/+/oeG5LUVtlckvJakxaernG8OMb3Bi+2S/4fwaH1xTJlTx2
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 23:56:30.7425
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6794bf4b-7dfa-4195-7ee4-08df5586e199
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH1PEPF0005BD5C.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8141
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/12] perf/x86/intel/uncore: Fix DMR IMC threshold field
+To: "Chen, Zide" <zide.chen@intel.com>, Peter Zijlstra
+ <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-13-zide.chen@intel.com>
+ <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
+ <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 02:06:38PM -0400, Jason Gunthorpe wrote:
-> > [ ... 78 lines skipped ... ]
-> > +/*
-> > + * Activate an architectural device.
-> > + *
-> > + * arg1 == Base IPA of the architectural device
-> > + * arg2 == Architectural device type
-> > + * ret0 == Status / error
-> > + */
-> > +#define SMC_RSI_ARCH_DEV_ACTIVATE		SMC_RSI_FID(0x19B)
-> 
->  sashiko.dev <sashiko@sashiko.dev>:
-> 
->  [Severity: High]
->  Should SMC_RSI_VSMMU_GET_INFO and SMC_RSI_ARCH_DEV_ACTIVATE use function
->  IDs 0x1B4 and 0x1B5 instead of 0x19A and 0x19B?
-> 
->  In DEN0137 2.0-bet3, 0x19A through 0x1B3 were assigned to RDEV/VDEV,
->  plane, S2AP, memory cookie, and the retired RSI_VSMMU_ACTIVATE commands,
->  putting RSI_VSMMU_GET_INFO at 0xC40001B4 and RSI_ARCH_DEV_ACTIVATE at
->  0xC40001B5.  Because 0xC400019A and 0xC400019B are reserved in 2.0-bet3,
->  a compliant RMM rejects rsi_vsmmu_get_info() and rsi_arch_dev_activate()
->  with SMCCC_RET_NOT_SUPPORTED.
-> 
-> I don't know what sashiko is smoking here, my PDF for bet3 says:
-> 
->    fid  X0  63:0  UInt64   FID, value 0xC400019B
-> 
-> The code is right
 
-Yea, it's happened for a couple of times. We can ignore.
+On 12/9/2026 1:01 AM, Chen, Zide wrote:
+>
+> On 12/8/2026 2:54 AM, Mi, Dapeng wrote:
+>> On 12/5/2026 11:22 AM, Zide Chen wrote:
+>>> The DMR IMC threshold format (RES_THRESHOLD, EDS 23.3.51) should be
+>>> a 9-bit field spanning bits 24-32. Currently it is defined as thresh10,
+>>> erroneously overlapping bit 23 (inv).
+>>>
+>>> Fix this by defining thresh9_3 (config:24-32) and setting
+>>> event_mask_ext so that bit 32 is not masked off by perf.
+>>>
+>>> This is a user-visible change to the sysfs format ABI: the "thresh"
+>>> attribute changes from "config:23-32" to "config:24-32".
+>> It looks there is an extra change to set event_mask_ext, but the change log
+>> doesn't mention it. Is it intended?
+> Yes, setting event_mask_ext ensures that bit 32 is not masked out from
+> the userspace configuration. Additionally, it serves as an indication
+> that this uncore type supports a 64-bit counter configuration register.
+>
+> This is actually mentioned in the second paragraph of the commit message.
 
-Nicolin
+I'm confusing, thresh9_3 is bits[32:24] and the event_mask_ext is bit 32,
+won't they be overlapped? 
+
+
