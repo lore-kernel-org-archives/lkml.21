@@ -1,100 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747588;
-	b=byrzEviLocuJ51l9Qx3BATM0pjKCGDf/MHYohyW4/YPd7xLk2lWo7BAtXb9cqymZRrdV
-	 O1m6XHwANwYBz7EzC8cBRaE6MhjRESZEVdD4GC4mjfKrg5KWfTqsbkDFE4Dx5vfXBhzrw
-	 djm7r0p204Do8n/vZh6OaVNfuc8V1o3/fsMRrX3eF/nVvmcKxSI6N0BzzhajjizG6huor
-	 bHRWuFZDXuOryhNrf3bid3u8zde1FJ5mLAw7jfLW691fsR7JjMKw9nSRRfM/ml9uG71qV
-	 mOwWq91kZaIa4Oup2v1dd5bgO8c5HjXFtsBXg9ZP2O9Qxli0/h03gc8ZDrlCzd6uMAQ==
+	t=1796747595;
+	b=o70RNGmdlyyds5x6WhlO2Igab89l9gxRsnrb2u/Mjvn+YrSNuwROScRTSKIwztIHdguy
+	 HXKqr9AKpA6dgfKKZMa87Fq70IczMwLs1QIS3FGg5p7TSqzq2yAcvXDwGjlrKvClo58Ye
+	 rCr19FW5fmRysKHcMrxITEnhiGxqGQsU82ULsN+uajyrMszWz8lqqP6gHn1M7mdqWrkDu
+	 nr3ntxqXwdOIvf/IlTxyPG9X44RxyOpREUCWTgPquAzt9xwt7EHJX5E6u3r34ephNEeKP
+	 dkfl5sJdiY/EZqT1Scc2NlHo5+IAv/Ek/QzNZ5tfTGU+SQwp2ghpRHTJRoBiD7uuaVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747588;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+HvW1EebNrpy/3rMYY+JxqZ2iPtFy2iGjHakUNQkn9o=;
-	b=IcY1MRyGzSI6nljmC/fQX3jmd/y2paCnSizWSfwLbzUmbTG9R8Q5jR24EyP+bIkZNS3B
-	 ZvUZtYT5wvv/tg+Aja6l5GOaHVefHg9zVOm81EelmxJwK98vZJFJ6pz7xAvqGj4xniej0
-	 2xc2xUwrvCoyYYQK26Uu4x12VXQTxdCHGl1TN0nN7nfEfVQkdan+6LQxKJnA9hZru/6Bq
-	 OJp6specesn/qmKRn9daHNMyX5vtN1tU2JXF/5+QXDcWD95GJYte5ZDvCxUORmWbiJZGn
-	 kVNF9X71kiYW66/1ovBq5sCNsZLPm/rHAAXuL/TwtQ9Ti2xo8ep0TgBlXISJdPfhuvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747595;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
+	b=RIgiEjpI2rM0cJ4Py22mx3jPvWdRN9gDqNb6bXSRQaDZhZcgM2MVunho+Gw5GpZsksvv
+	 9lC+NCJ+My4uJmJWzG0mq5OAGex5txGjKDaIh1wustyvV/FF3DRCs57Y5mv5N2oGn95Ut
+	 dYKNMHrb9qJEeZqYSviT/Cvc3Fnb2JJkxwMmq0dQUqbg1GgvdhfFeEfULOPVYuBE5lRO/
+	 +mU1v1mzOVPGCzgjKpnxcnVGD7nkuCoI4ItPKUcQuc7jI6VLzibeb3XzsrirqDV4Qc0W9
+	 b/pmOOk1B4EHsZvD1o/uC/4zsPhfX/g7t7UNOtPJArzqd7T5HO2TVxpZ2zT5reU8jJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="d2Q/m5d8";
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C442606A68E
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C442606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B524A606A31D;
+	Tue,  8 Dec 2026 16:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2Q/m5d8
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b271e573adso2249323b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:33:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747587; x=1797352387; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+HvW1EebNrpy/3rMYY+JxqZ2iPtFy2iGjHakUNQkn9o=;
-        b=d2Q/m5d8AHItN0X8+yrTlCz+fZv27WvV4dquDFyKbIMhjEQgfp1pf/gVqZk8Lk3Gj7
-         vu/0wDjzYNWW5DTDwpp3g9mjcU84uOk9CeuWbF0/MQVpz+biewjqV6Laezn7q9+TMJax
-         WUx+wC4e0uYgQ0Lw0eEQeVr4muK+9GnAT7lDZas9dqjbyeSh/nQIQ+IWV0PUPr+qAJqg
-         z8JjxHCkoDnaLks6AZfWvSG5J4ndz3w/5rmfTGVNQ4uWh3kb2/z9MGU7aSk4lxWha5V6
-         ORoy+KjevFsGQcepyiosT7qcVyHMs27bs09WLU0EkUqu7+C4npff8w7fpOtYhQoxp8DH
-         oghg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747587; x=1797352387;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+HvW1EebNrpy/3rMYY+JxqZ2iPtFy2iGjHakUNQkn9o=;
-        b=ZzS+nv7gDdy9lMdKWcuYtI+z460zHMgCSmPOo/3ePOL/tdZW8Hg0fdPPymSxPTcgwl
-         fNTcre46oRgvKrEcp4+ullvhLTgLY61sPK6i2Xtiuzh1YjXbzQAmTJ63KLsnExthFEeX
-         /+sBZ/7RWYwvchCva0su/x0BG3ZaYs60+b2pPm+vqUMr2VPDfj3eAtJjmTfta8JJQV4l
-         CIvXC+/I/APl79IAhP8Lu6V5ve3njJ674dEdDlVgdwARIiZHeGd5YSzHAARGyb2pNr2C
-         +pUlM+CkkI4vBz5TuFL/6m9wM1Ivq73EW6yMFZSPkCrh1VtNkraNjiYZY7i49L5rx52o
-         1jgg==
-X-Forwarded-Encrypted: i=1; AL+hErFH+mXBHfNzfcdSr/1axw393ehAegWKrAmVsGhKQppbEXiO1a0yyJv/gOZ26LP7bbdMOEGuKHTebjA4T7g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHM2RVmgwmkyBqUEiDXNkInfsfBgNuICBYzR3bCXTBnZk8NGHPl
-	Sxk7JsaOO5wmmdsilP0fpxb4Uy/hhA94xgOhQjk6c1/8owQwJvnjUqDv
-X-Gm-Gg: AZFdTZcj5igO42zolI/amJqfZ4PuovJZjLjrPxkZDrraYg5aBhJa21zQbhVIn7XYytD
-	IRuopOVwFkeweWyglfRGWgwfZBeo+NUnk4cLl6Ys88ViYvmhEm6eEp2CZPWla5FgYkyfGhd/jQx
-	Z/IglH1QkZRJY/CNAh4hAxMigmlxlPRrfXQ6J+hwpZIZtDCaUT6nhER1zZc6ELLvsmjLm99VtqX
-	1je0iFboNsruRarBxhBvtCpt8gETCQi4hhhSUYz0UZmF8usaKb+ikqBZMPfu+2GHEwjib5rDidv
-	5dyHIsvwO28cuHO11AAiwL3vxL/cdX/jr4ZTVk5FVUI498juDqjQmgLBKxk9AVHHmseA97G4mHS
-	YWIylAV08lKRASHlwdbKNG+vL+gb2CxfxKflIczIC8zOafaz8B0sGS8laHWdxKPMSn096ms/4uv
-	tIdbXoM+Xsfrr3HWyw28uq97FeLZ+Ga/su9l6cpqzkQv1p4sy5/u+qhTLI5vkpJt5wMIiIoE6PL
-	sA0LTHJDfKyvbw2179djbrD4QEsbJTdTvIhLK1ZlegatCwDpIyNz0RgThxtldT7IeO+lavPvMtc
-	GNkEtDQ2LnfIy51rY7LKsQRn0Oay6u0xj3Isr44n49T1fGawRjvUlhGnyS6lHsZJAmdRBg==
-X-Received: by 2002:a17:90b:4486:b0:3b8:23d1:bb48 with SMTP id 98e67ed59e1d1-3b86f732c0emr31277a91.49.1796747586920;
-        Tue, 08 Dec 2026 08:33:06 -0800 (PST)
-Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f7e1ea3sm2036779a91.3.2026.12.08.08.33.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 08:33:06 -0800 (PST)
-From: Zhao Li <enderaoelyther@gmail.com>
-To: Russell King <linux@armlinux.org.uk>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 2/2] net: sfp: remove hwmon device during SFP teardown
-Date: Wed,  9 Dec 2026 00:32:29 +0800
-Message-ID: <20261208163229.47942-3-enderaoelyther@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208163229.47942-1-enderaoelyther@gmail.com>
-References: <20261208163229.47942-1-enderaoelyther@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6101F00936;
+	Tue,  8 Dec 2026 16:33:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796747595;
+	bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UDk0P2tsWITQEVEpw2E3qvVIwR6XKC0ywfb+zC1gXtJ1MRcuNqt8nZJJBPKSwE5Yo
+	 3b60cnDqAuyASRO4Xdw49sfLL/y8HJ4CA8eSS25OhXlXFzPEHOEmk4bRRkbi1qmhzP
+	 j1XI9ovUKbao84tOl0eFJa/dusEI3xOFda7D6Oh44gDIwP5XACTno31XEhk1ci1Adn
+	 Zx+YDmYmTeeWpM3cT7SS1TU0oHwkKp3lfzATct9PnwQxAyogjCDgByRzOHnSZ0A97e
+	 AHbBjs07DGP+fTu0qewYIJWD/3FTMnRYS3vSHqPGjYX91gon5z/1WLMAgmRERHgCh4
+	 IDdi8h/AKvwLA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Akash Asthana <akashast@codeaurora.org>,
+	Roja Rani Yarubandi <rojay@codeaurora.org>,
+	linux-i2c@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/9] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+Date: Tue,  8 Dec 2026 16:31:45 +0000
+Message-ID: <20261208163248.1658285-3-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
+References: <20261208163248.1658285-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,46 +74,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sfp_probe() can start module probing before it registers the socket.
-If probe subsequently fails, the hwmon device may already be registered.
-sfp_hwmon_exit() cancels the probe work but leaves that device
-registered with struct sfp as its driver data. Devres then frees
-struct sfp. Normal socket removal sends SFP_E_REMOVE and already
-unregisters the hwmon device.
+geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
+gi2c->dma_buf without setting it back to NULL.  If a subsequent
+transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
+gi2c->dma_buf retains the stale pointer from the previous transfer,
+causing the cleanup helper to unprepare and free the buffer a second
+time.
 
-Call sfp_hwmon_remove() from sfp_hwmon_exit() to drain the hwmon work,
-unregister the device and free its name. The preceding patch stops the
-state-machine work first, so it cannot queue another hwmon probe or
-race the removal. The same cleanup runs at shutdown.
+Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
 
-Found by an AI code review agent; not seen on real hardware. Tested
-only in QEMU with the mock SFP and hooks from patch 1. Patch 1 alone
-still hit KASAN in sfp_hwmon_read(). This fix removed the stale device.
-No kselftests were run.
-
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
+Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-v2:
-  - retarget to net-next, drop the Fixes: and Cc: stable tags (Andrew Lunn)
-  - describe the test hooks
-v1: https://lore.kernel.org/netdev/20261208040011.12500-3-enderaoelyther@gmail.com/
 
- drivers/net/phy/sfp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+v1 => v2:
+ - Rebase onto next-20261207 (no functional change)
 
-diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index d8685de8e236..17bd152d8432 100644
---- a/drivers/net/phy/sfp.c
-+++ b/drivers/net/phy/sfp.c
-@@ -1985,7 +1985,7 @@ static int sfp_hwmon_init(struct sfp *sfp)
- 
- static void sfp_hwmon_exit(struct sfp *sfp)
- {
--	cancel_delayed_work_sync(&sfp->hwmon_probe);
-+	sfp_hwmon_remove(sfp);
+ drivers/i2c/busses/i2c-qcom-geni.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/i2c/busses/i2c-qcom-geni.c b/drivers/i2c/busses/i2c-qcom-geni.c
+index 926bc484ead2..6779719bbefa 100644
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -505,6 +505,7 @@ static void geni_i2c_rx_msg_cleanup(struct geni_i2c_dev *gi2c,
+ 			geni_i2c_rx_fsm_rst(gi2c);
+ 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
  }
- #else
- static int sfp_hwmon_insert(struct sfp *sfp)
+ 
+@@ -517,6 +518,7 @@ static void geni_i2c_tx_msg_cleanup(struct geni_i2c_dev *gi2c,
+ 			geni_i2c_tx_fsm_rst(gi2c);
+ 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
