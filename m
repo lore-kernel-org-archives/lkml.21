@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690272;
-	b=1wvTxuTHd8EvDMXKeOWPwrB0Sr3UcwOU/L+z0I7WgTNC3TfGRchrvvzO3bIk5vB6wJfK
-	 eRZ4kDTyYJF+S6/YPjaFdpPBS0q8dxSjSv73wL7OvZEhd1PN0YId/H6slkoPN9XcBPC4e
-	 ZLTuBvrVnAIVYpXEEo85xNU5CU1ALhzvl3Qpfqc4myT/dseCf4P0JRJe9hkO5UZ1wSo8n
-	 tGpLo2EHE+Oev5i/mkdjBKwAWYnxwcO8NLnfjv0ij+l04CqZKYfuoek/VmYuAagRUdSck
-	 jGcFRa1TaCbtm84dKKSG9qnvWhPJzBOOjGwReyWPsuo6ChNL+oK4cNbdD5q/w5jXucw==
+	t=1796690276;
+	b=aTYi+UA4a0ofQRLts7CA0qqq2nTfS/eIVxRv5cW06s77xLzxOJ6U21ma6BIwPX/OwIyT
+	 T/LCCpKX54qlP2OJ7vXjH2/W+xmgawb57KPo46OZPlvQPR45VaFSeM8NhfabbmGNO8uq9
+	 nP1KFXvdDpqF1rfDzsOBLrAqaxyJZ7AJTxs/0vKHGsMt8hB/stjuDiQdtIvFRlln8i74H
+	 lpd+2P+PpINio4Du3pnPAX42dBGGtR9TbpA6+cu6xbh7P9Hf4chk8Gda+bRfgCoF3gYMu
+	 Y9MFCdHmuGj3xTaSRlztAkjYexj9RyzvbyvPWRKpxcdbafLAymdahihqr6SeFopuY3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690276;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/Sfazze4bewQeHa9PHjjLEkpdzx1UGDVZ+BYQqfm9Rw=;
-	b=X7Emh8IkCkEgzf3jZcBpy8c4eUxHi0YWrvora9dvgvVrFYB4gLndQ0R1Ou1NSItbXI6G
-	 skO745C+1BoK8BjjOBXllOEGSY/A5f3M3PENw6RAVwt8yJS7sMmm5450AKteV0CD9U6zD
-	 7uM8vmvoLjK/sJJGTHF1ZL1DSab8HBI57YYz6b6zCtIt6PfPh3wdd0Xdo8KmAAjpRFz4L
-	 fryhhkWMXapeXeEyLYGq2zxY1dfMXwg8GoiiR32vBAg3hFN/GOiiDCcdlPZPQx4g6wDw3
-	 w6QN5j+tueJ9jXVxcSpMhffAmHf+YacFrtE3Ah1ujpbRM9N02fLrGlNdaTB2MSXoaHw==
+	bh=2KMGqVqPAhdPJeok/p6KHbGBcxnQfXAEen1hsvj8HmI=;
+	b=u7HPP5qfydcKjwiKFmCA9koaVET1SWpqLOtVHRiWVeDoucWIynFSKsQHGYrFMrJ4tu4e
+	 hpcWRMQqkzCcvSj2RqHqFWXUK9aduct4D73dV3LU0R8HeMQpWb/XSwkypd1Qpn5luzOeY
+	 tyd3lOvsc7vsdAyxJu7OKVW81CBwNj6hiGASAhEPYjjycqvwYoCYLZPs9Cvl9p373nTmq
+	 iHtFlpCx6j3urBSjfWs2GUdfeUO0T6ASMCGQPU0Qo8Oeo/7mNYKKc1StkBUQuAhPlGO8M
+	 TSYHOVoTQt7OJk4l119p+yXTgKgXW6gjnCH2TzBKepwqDRDA3ZQRsBMzmdK3yN2W0Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSBddSYU;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ia1+KVIr;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D97606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D97606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65574606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65574606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSBddSYU
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so2412402a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:37:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ia1+KVIr
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so1679909b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:37:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796690271; x=1797295071; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796690276; x=1797295076; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/Sfazze4bewQeHa9PHjjLEkpdzx1UGDVZ+BYQqfm9Rw=;
-        b=QSBddSYU//oQNKWbXVoiI498fc7j9l9u9Mx2y0BjiW8MhQvTeOT2lOo9mzx9raGuyd
-         Av0LTzBHXxlelLxBmW3u7cGiFgLKtSJe6r+P9aodA6jxMXsc8fYuU79DAaAVeapu6e5A
-         M1WU1nrgV1lHA1H3svhR917olpdEXvqwoJXIYAKgnvUXBGe86hYHayGCtMM5MjZ4q12O
-         aqmr2kHmLvhA7FgOnyLrKNu10zLku/8lP43wTHY9s7dD0r+tn/6uC5DDqs58HVlvYi5z
-         RoznvrlShsJQGNOtuCTwbXiEor7fkDy6F4DPTL+NQPAUCbv+2IyFY298y3ueiLAxtafI
-         OATA==
+        bh=2KMGqVqPAhdPJeok/p6KHbGBcxnQfXAEen1hsvj8HmI=;
+        b=Ia1+KVIraLcV7cxfM6SZRj7717v4fboW37Wj1/+J1xI8JqeNFUjcYjZniYqMAjByCT
+         0Kzr6M6/ygqiRZlyNEjtvHKSHGSpw6c32w26nibfeM/AM+Cyz7cZ0YxmmyyMxOaxaCoD
+         4QWKOx5mbkEs+orpU2s58Qe+vsfJF+qYAfPEHtNWc9y58E6e+Yyw/HyuCcsKSvnNR0Fa
+         tGQey2WtfNcysqINCBnlIno6GBmHQI/fH0Nnwy7CKj7TfmNyQSB6tClz4i19YWaLT8T2
+         6pnJXUU5PKjAyr9DYA0zXvhjE3x2uiZyAD/OlyGoGj3J9oLqUEh6VnkUwa+PofAb1sFz
+         /o3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796690271; x=1797295071;
+        d=1e100.net; s=20260707; t=1796690276; x=1797295076;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/Sfazze4bewQeHa9PHjjLEkpdzx1UGDVZ+BYQqfm9Rw=;
-        b=lkgUzLYW1W0hiZHpGKxGYX55snxCCePcX2+5ILXs/iqiWsm1QkbXdynrjWTj5YFI7c
-         hyDOn9r6BkuOr+mhiC9n3FjBIEkO7sr3dNjPKNq8Jcw+tgFAyIBj/xMDL9VHllY5TRyn
-         M65UEvCsDWAUdDzoYwC1eanlrn/dMdXiTHEycOqPl8+XtGRNZ1KvfBsurqOgkFK05NMt
-         hXdxy9fe/EblTRAp5KtjxrFCRJhSZ/ymc51UGAxYPKo1cxxn9ZUc82syZVZRZX9fzJQq
-         A8QO7Vgpz0lYvexXbxzUnoG9BoL2/NOgSdXTiAh2fdEtJLzUa3OwcZZGkuaD2EF0n8NH
-         8u1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHiodC9zpViofxG5eLN4Ss7DO4Pf+wDt/iXB2HdIuI82GCD9JI9Sm3S7DWOQ1nY4ugj9QaCjSV1r2S9jA4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFz3gzfpD3Tev43KhUyH9Z6cwWAqkoUUQ8AEWzUErS7Y5oW/bCk
-	arjFfh+QAzYE3eJv2XaZ9LxzMUiAu3GYxpK72UVMexVtSwQbHaDlTUBU
-X-Gm-Gg: AZFdTZeQGQCAAg/0VPWTSebYXtNYRD6e9hCoFt+GaTZ3cxSJOFzSnp0qIcd7RWusLvM
-	8KqblUYDVApmssd85sGuKFu+INFC/EUI7yPa2LTveDAP/feFhFoQfntviA1nYf1wGQ9rVcc1j93
-	KsaTQ127jhgxsgbQ627q9c+aFZvsRjkl2lzbiB1/hq/IjumupHCHa6nD7VZji6oHf/zRPq9qULn
-	hjAalueOaXNpmfJ1wrLcFcPbeRRb1OfcB18b5WEt/Yrso3Q1EBsWcdjJtTQLlw83WKauMh1D0/x
-	Qr94kqaMEC/UWg+KuCgpenzUiIk6YOe4B+YbKv3zwbTEqCkqADWasUaNEVw8nFpra58GZLDm516
-	0pQb0bKQwU6TO/8G/PtjHjjUzhUwqjX6RQMGDUsyLb3jx90R5b01i7T3bv9ycx2BYGjGS/DpPlA
-	dMTBNzqkKKgLqvRpCli8yj6l0VW5PGmwB2ut+OOyFNCF1iBc3t49brmOeP19SB7vc6cNaOKd2ke
-	nMaEwuQ3lqRIeQBpFo+T1VzBcoadZ89QrhQyrpqFX33AE1e7wY7YqCArQucYon8y2ujlH9Gy+et
-	UomnLMgAbxYzjGvgR8Wx9GHsmlXIM/wMTcJOAU8Gv6iTLFAJlhdpG0AKFLxvRCNkckutkA==
-X-Received: by 2002:a17:90b:2f0d:b0:3ac:3588:b548 with SMTP id 98e67ed59e1d1-3b5e0653882mr10867229a91.13.1796690271521;
-        Mon, 07 Dec 2026 16:37:51 -0800 (PST)
+        bh=2KMGqVqPAhdPJeok/p6KHbGBcxnQfXAEen1hsvj8HmI=;
+        b=WtWH91cISsip5dkeoYaziKtlNboHs1IaQeKhu9OmwEV9PRy6jpQrC6sYF1RZ6fcLZB
+         jJwRoFzVc3sB7TwDKxBP2SjAapAwPnPetrqqhSsy0lMSWISLR7Z2DRGdGBUNBMKRHZpD
+         FsRRm7MYG/3+dGbyshwPc+p+/086e3dmLIfwEX98ZVbaF61VLtiSsOqbbiAR4uNC5AyM
+         tD6DmMBZrZrq5zyLvNr8tJI0bQC8oHkSRWVFYYIgO+XBZN84wvj0bYC0LmvBHYABSlCJ
+         dP/vckS8KbZsm4Rk/v3pkWLYhItKMOXvILjpruF6uYxvDbY8cHdJEj7z4tFOaRQO58Vg
+         bFrg==
+X-Forwarded-Encrypted: i=1; AL+hErFj3sOWnifVZoO0V45H0QAkUByEvhTmpJaYW/t247x2r+djOFARiAg+BpCXhqWK+FJCEcCuSfJYKvzfBBo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/EHgt4ORMc4g9jJjpUMSvnGAdpHboXHX8symsY2dUwx5eNIUum
+	l46sfWFH7PTVENv/PdkNWb3IfP1iL56Z0soNLRx0DlWoyrdwVGZDJKw1
+X-Gm-Gg: AZFdTZeQyyBSO7mYeH+YG/UHCnLYtsUlDVUFHpxv0Z2DAqHCIY2TJ6n2wvZ66h7aVYc
+	NQXaainfj1zp1UPKj2PtHCBlX20oR6qU5NagCRmPmJVtTJrj6dKynx6Y8XZ2YnjBiAFUtp5PQOB
+	R6rqNGWgwiSRIEAdMIl+jA3kuWv7tHeSxGXP07iltvt7juMp1GoPM+JaxTZcewKznqj5Qdf7XW3
+	07nl39C2xQ+wEZ+AXHwahMWtjoENi2EfmhVZ44ytLMSyMFSXOV8Cch2Vt6OXAev6UkMqNwOl997
+	f2e2g/tIjqE4UvR3FDKIyBGDppswAoORMcYhbyFCkCwjb8Xjuyua2AhUw6GNWx8iUWhiX+Y46nf
+	R/Lp9fxpuTOhY1Nf81Dj3g1obLgf9gFdRRS8lWA+kjitLuig+zQy/HVYUrHC9QQPrqZVDS0A2Pj
+	jKgLRecOlMNux0wb6XPBkqwNNoPvo5KRtpv1w+Aoqks3rOCZTL8xKj0+vem4JfF2So41Cgwy75C
+	s3Wj+8RC3oT1icl7oqmRCUZ5DvKybmZ/C0RemSv2g7F4ry41YKw3yA1BWBpPqS3Rt/BCnPaq+WW
+	pZxWKGEOslPto87yd4a0xVZqzh8GimMTZjRrWK3QB6EG1V9H+66vA8oe+g6dR2ERqfgesQ==
+X-Received: by 2002:a05:6a00:244d:b0:8e1:4716:9383 with SMTP id d2e1a72fcca58-8e1471697aamr5110572b3a.27.1796690275655;
+        Mon, 07 Dec 2026 16:37:55 -0800 (PST)
 Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e402ca3679sm66583b3a.30.2026.12.07.16.37.49
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e227c88afdsm2294450b3a.32.2026.12.07.16.37.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:37:51 -0800 (PST)
+        Mon, 07 Dec 2026 16:37:55 -0800 (PST)
 From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>
 Cc: Hans de Goede <hansg@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] regulator: qcom_spmi: Initialise OCP work before requesting its IRQ
-Date: Tue,  8 Dec 2026 08:37:12 +0800
-Message-ID: <20261208003712.568282-1-ericyunlinchiang@gmail.com>
+Subject: [PATCH 1/2] power: supply: generic-adc-battery: Initialise work before psy registration
+Date: Tue,  8 Dec 2026 08:37:16 +0800
+Message-ID: <20261208003717.575670-1-ericyunlinchiang@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,61 +97,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The OCP interrupt handler queues ocp_work, but the IRQ is requested
-before the work is initialised. An interrupt in between queues an
-uninitialised work. On detach it is the other way round: devres
-releases in reverse order, so the work is cancelled while the IRQ is
-still live, and a late interrupt can queue the work again to run after
-vreg has been freed.
+gab_ext_power_changed() queues bat_work, but the power supply is
+registered before the work is initialised. A supplier change in
+between queues an uninitialised work. On detach it is the other way
+round: devres releases in reverse order, so the work is cancelled while
+the power supply is still registered, and a late supplier change can
+queue the work again to run after adc_bat has been freed.
 
-Initialise the work before requesting the IRQ.
+Initialise the work before registering the power supply, and keep it
+disabled until adc_bat->psy is set: gab_work() uses it, and a supplier
+change during registration must not run the work with a NULL psy. The
+queue attempt is dropped; probe queues the work itself at the end.
 
-Fixes: e92a4047419c ("regulator: Add QCOM SPMI regulator driver")
+Fixes: e60fea794e6e ("power: battery: Generic battery driver using IIO")
 Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 ---
 Found while proposing a devm-helpers change; Hans de Goede pointed out
 that setting up the source before the work is a driver bug and asked
 for the drivers to be fixed [1].
 
+I found no in-tree device tree using the "adc-battery" compatible, only
+the binding. It is one of the drivers listed in the RFC that Hans asked
+to have fixed [1].
+
 Tested: built with allmodconfig W=1 for x86_64 and ARM, no new
-warnings. Not tested on hardware; I do not have a board with this PMIC.
+warnings. Not tested on hardware.
 
 [1] https://lore.kernel.org/r/7c433036-fb74-4428-974d-fe8ae3e7de8e@kernel.org
 
 This change was prepared with the help of an AI coding assistant
 (Claude); I reviewed it and stand behind it.
 
- drivers/regulator/qcom_spmi-regulator.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/power/supply/generic-adc-battery.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/regulator/qcom_spmi-regulator.c b/drivers/regulator/qcom_spmi-regulator.c
-index 5624a93f0..1bc40f3f2 100644
---- a/drivers/regulator/qcom_spmi-regulator.c
-+++ b/drivers/regulator/qcom_spmi-regulator.c
-@@ -2006,6 +2006,11 @@ static int spmi_regulator_of_parse(struct device_node *node,
- 		vreg->ocp_irq = 0;
+diff --git a/drivers/power/supply/generic-adc-battery.c b/drivers/power/supply/generic-adc-battery.c
+index bf92e2c05..93403a86e 100644
+--- a/drivers/power/supply/generic-adc-battery.c
++++ b/drivers/power/supply/generic-adc-battery.c
+@@ -231,13 +231,18 @@ static int gab_probe(struct platform_device *pdev)
+ 	psy_desc->properties = properties;
+ 	psy_desc->num_properties = index;
  
- 	if (vreg->ocp_irq) {
-+		ret = devm_delayed_work_autocancel(dev, &vreg->ocp_work,
-+						   spmi_regulator_vs_ocp_work);
-+		if (ret)
-+			return ret;
++	ret = devm_delayed_work_autocancel(&pdev->dev, &adc_bat->bat_work, gab_work);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "Failed to register delayed work\n");
 +
- 		ret = devm_request_irq(dev, vreg->ocp_irq,
- 			spmi_regulator_vs_ocp_isr, IRQF_TRIGGER_RISING, "ocp",
- 			vreg);
-@@ -2014,11 +2019,6 @@ static int spmi_regulator_of_parse(struct device_node *node,
- 				vreg->ocp_irq, ret);
- 			return ret;
- 		}
--
--		ret = devm_delayed_work_autocancel(dev, &vreg->ocp_work,
--						   spmi_regulator_vs_ocp_work);
--		if (ret)
--			return ret;
- 	}
++	/* Until adc_bat->psy is set, gab_work() must not run; probe queues it below */
++	disable_delayed_work(&adc_bat->bat_work);
++
+ 	adc_bat->psy = devm_power_supply_register(&pdev->dev, psy_desc, &psy_cfg);
+ 	if (IS_ERR(adc_bat->psy))
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(adc_bat->psy), "Failed to register power-supply device\n");
  
- 	return 0;
+-	ret = devm_delayed_work_autocancel(&pdev->dev, &adc_bat->bat_work, gab_work);
+-	if (ret)
+-		return dev_err_probe(&pdev->dev, ret, "Failed to register delayed work\n");
++	enable_delayed_work(&adc_bat->bat_work);
+ 
+ 	adc_bat->charge_finished = devm_gpiod_get_optional(&pdev->dev, "charged", GPIOD_IN);
+ 	if (IS_ERR(adc_bat->charge_finished))
 
 base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
