@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716685;
-	b=ktOyNdtD/FpVec1yPCFQb0fZZPY3VXI9PoxvGP9j6CEqV3QVzwbz+vsBgsP4+HffIxQi
-	 VQh8qFB4hloyIuDboq0aWvuAwreBFS6ZETM/80PsOw+g6oUDSMK79lc5T/y4MpvQ6PqAb
-	 5aZh/b6rRbgE8LmdKjWreuCYufurCWHlEWwikSTVhD2U5mSMDeXAamFKk3BOTvElOIRFN
-	 wB89BY+Pt1b2YliGO19HgK3XCnRI0oSQpDWPa5ZDn73tA++o9EdOf5MAaOLP+ZRhMmQlu
-	 ZV/XEJhWn+mVcslsCx2AMMIbD77KUW04Ezy4TjrokN+UF4gCRm0ZR/xW+zUXID/JAXA==
+	t=1796716803;
+	b=hOVquq0N6tQxWb/irGLBSh3L0g3dCLh5C5PHnVI2+3rF51/4hWPg8ulCqgPskHPdpmaq
+	 cT1syKocOW0lG2rsF4OYd9X6E0xTHt1Xr6dqUi3mqZDZXaWP66kruQqlnbEnVKruJMtPh
+	 fu15SCt98rz9gtMN2iBVJvk0HnCPdib54YmM0gZ6qBQs6w21+KT2knxHsGbjbykKkr5L/
+	 Yq2w7etUpOJluLaI3I7Xrd5JJsyjkrb7vsG1PlT+PQ7K3DnGO230Zbq+UK6ViPmwl4kHM
+	 Ef9jreHNQqctFZM7hMTX2buWniJ4eIubUPIaSXGuEWAawho9zN4eVX5sR7YZoyJQ7Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716685;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=qGftWPkq12HH136El3FQ6UHk46l/eq/JWsFLxCvyw5U=;
-	b=OFjEIsS+uQH+aO49jMZwb+iITRjK39uACYwb8rzzHK/dXT72SBZp0og6BKTyz0BMcOtR
-	 xZ5S3V0Cjqj3Y3O3xAgMsXIbNFhYEFM5Rlx7QzIJxXkJKi2Vgd+Ybvmf0+68+IcU2cZn6
-	 RDc2tp1lKYUnMFFli75bHtMxHT8oDWVoG1ZMAC+ZG2RnRCKTEDkd6wYF1WDtQ4/l7POjO
-	 ex7FjKPizsWWallmx98uC5vdTun9AcYj5arT1o4STWqlVr2vUOUrLlcujOzmc3ISZaqdg
-	 B4dmN0Fqru0mn/0CblNMuKSqMboblsgKQuK3Zk1FLOAdxVtW0mg6l0xvktQAtlNnpJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716803;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=mXanOJ4nHVb170tP1A6nyU1AGLZfbBvwcOKUREq/kk0=;
+	b=Z/ZW1u63148cHJerlGipLDniNjsPjqQYBbU2iEmc4oJs5NSa6HKrxwSg0OxxNUAoq9zE
+	 s4D1gPqkPKYEsHM5iOnvb3uErPP380vYQw8+x6KobRLid9BWpaVZ6xLiTOWLKDReSl+OO
+	 ePh+erQ09ANYe5gmxruAIIyKvnIyNeNTcZsFsotf65osdMGjpAU22YYomZcZwQHeqmmaI
+	 13PiDoiTUekLPnX2DVOLJh1Gc2B0J30FciP4ixe1zPb4o/uNbQBh+RDD25Xxhk0Zl+pjP
+	 +U4sNXYMAwmghMuLAF2K1oeOlIFkk2yw6nstRFIoRb0qL3+ZpXVx6EBQAgGzZmLgfIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Iy9ahHLN;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elLg5RtX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E721606A31D;
-	Tue,  8 Dec 2026 07:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E721606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F8D606A31D;
+	Tue,  8 Dec 2026 08:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Iy9ahHLN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796716681;
-	bh=qGftWPkq12HH136El3FQ6UHk46l/eq/JWsFLxCvyw5U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Iy9ahHLNZ7G1wi01vh2A/Mp+6A3LXONfTL7H2KBXNLMETGobRHGAvc5c5/TU8J/3T
-	 Qm/+6YEw9wqX9O5wgiM339qYdyJ8dzzXc5F0G7ZsGcx5G9HKbqHrUwJ94mApgWwyqx
-	 wrMkSaAXIf2PEaflt2oUm9muE6AZ8hhV+32VEcJFwHXB5pGtBbrRoVWToPqrZPaCUl
-	 faaeE8tjgnqcH3Ky2iuJyYc/zrRVRZq2qZh9scnzQhfypI6UGLrIxGVvoyKpPPfGi/
-	 ARzn7pKk3cVm+/uVitglWqeqXW4FiKgsE2Gh7A6HXfpnDJAYBw9V5txIweZBHyY4Tt
-	 6o90tUB70I7cQ==
-Received: from [127.0.1.1] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 4666D6062C;
-	Tue,  8 Dec 2026 15:58:00 +0800 (AWST)
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Joel Stanley <joel@jms.id.au>, Jacky Huang <jackyhuang@nvidia.com>
-Cc: devicetree@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- openbmc@lists.ozlabs.org, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>
-In-Reply-To: <cover.1793179064.git.jackyhuang@nvidia.com>
-References: <cover.1793179064.git.jackyhuang@nvidia.com>
-Subject: Re: [PATCH v2 0/8] ARM: dts: aspeed: Move flash nodes out of
- aspeed-g6.dtsi
-Message-Id: <179671668022.4095464.2128926326109610838.b4-ty@b4>
-Date: Tue, 08 Dec 2026 18:28:00 +1030
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elLg5RtX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 354591F0092B;
+	Tue,  8 Dec 2026 07:59:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796716802;
+	bh=mXanOJ4nHVb170tP1A6nyU1AGLZfbBvwcOKUREq/kk0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=elLg5RtXTKYP1hSjQaiJLMcME686xEzeIAsH60oopPQQpSyWBa1YMlYVq17ZuawaZ
+	 RNvIg58DQg8PldvLsj4YkqG0Un+OH+1taAlqJSQICTwNsJmIEeZLt7AOA8qAjO8yEp
+	 FlK77ytCyNYn9ybyHtjliOD//ABIrbD8HVqzC47KxSQ4nq9tMeCS1Ghhr+AYuaH3If
+	 NnWjLp7yeKsT9GqblLg5T8uiPt2dSo2V+5qUncAZC1wQawOvnfvbHpmuTZqZs+FCeN
+	 eTlx42ccYBODVSY8KXNokpYDlVaS3ksu2cIKpJSU95eOOM5Ng8bv9HpG0amXL6A4MQ
+	 0RkgN8Ach3d+Q==
+Date: Tue, 8 Dec 2026 07:59:55 +0000
+From: Lee Jones <lee@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	"Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Ho-Jeong An <tedd.an@intel.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
+	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
+	Kiran K <kiran.k@intel.com>, linux-arm-msm@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Ohad Ben-Cohen <ohad@bencohen.org>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
+Subject: Re: [PATCH 00/10] Bluetooth: Fix 10 critical and high bugs across
+ 6lowpan and HCI drivers
+Message-ID: <20261208075955.GG12361@kernel.org>
+References: <20261207154915.2417-1-lee@kernel.org>
+ <CABBYNZ+oU7_pDC5d+U67jmZTk3KHp0Rmc=+Mo6dxX62hAZsn5Q@mail.gmail.com>
+ <CABBYNZLwvtPf=7wWiUq0Uf6NoRHejduumMcQ+bjrtQAOSu-mwg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,22 +79,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABBYNZLwvtPf=7wWiUq0Uf6NoRHejduumMcQ+bjrtQAOSu-mwg@mail.gmail.com>
 
-On Thu, 29 Oct 2026 02:36:07 +0900, Jacky Huang wrote:
-> Move SPI NOR flash descriptions out of aspeed-g6.dtsi. The disabled
-> flash@* stubs there describe board population, not SoC IP.
-> 
-> Patches #1..#7 make each board or vendor common DTSI declare the
-> flashes it uses, and keep status = "okay" so intermediate commits stay
-> bisect-safe while the stubs still exist. Patch #8 removes the stubs.
-> 
-> [...]
+On Mon, 07 Dec 2026, Luiz Augusto von Dentz wrote:
 
-Thanks, I've applied this to the BMC tree.
+> Hi Lee,
+> 
+> On Mon, Dec 7, 2026 at 3:24 PM Luiz Augusto von Dentz
+> <luiz.dentz@gmail.com> wrote:
+> >
+> > Hi Lee.
+> >
+> > On Mon, Dec 7, 2026 at 10:49 AM Lee Jones <lee@kernel.org> wrote:
+> > >
+> > > These issues were reported by Sashiko.
+> > >
+> > > This series addresses ten critical and high issues across Bluetooth
+> > > 6LoWPAN, btintel_pcie, btmtkuart, hci_bcm, and hci_qca, grouped by
+> > > driver.  The fixes cover skb header linearity checks, 6LoWPAN module
+> > > reference and device teardown serialisation, Intel PCIe ring index and
+> > > NULL hdev validation, MediaTek skb use-after-free, Broadcom device
+> > > lookup safety, and Qualcomm memdump work cancellation.
+> > >
+> > > Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>
+> > > Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>
+> > > Cc: Alexander Aring <alex.aring@gmail.com>
+> > > Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+> > > Cc: Bartosz Golaszewski <brgl@kernel.org>
+> > > Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+> > > Cc: Chris Lu <chris.lu@mediatek.com>
+> > > Cc: Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>
+> > > Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+> > > Cc: Ho-Jeong An <tedd.an@intel.com>
+> > > Cc: Johan Hedberg <johan.hedberg@intel.com>
+> > > Cc: Jukka Rissanen <jukka.rissanen@linux.intel.com>
+> > > Cc: Kiran K <kiran.k@intel.com>
+> > > Cc: linux-arm-kernel@lists.infradead.org
+> > > Cc: linux-arm-msm@vger.kernel.org
+> > > Cc: linux-bluetooth@vger.kernel.org
+> > > Cc: linux-mediatek@lists.infradead.org
+> > > Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+> > > Cc: Marcel Holtmann <marcel@holtmann.org>
+> > > Cc: Matthias Brugger <matthias.bgg@gmail.com>
+> > > Cc: Ohad Ben-Cohen <ohad@bencohen.org>
+> > > Cc: Sean Wang <sean.wang@mediatek.com>
+> > > Cc: Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
+> > >
+> > > Lee Jones (10):
+> > >   Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
+> > >   Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
+> > >   Bluetooth: 6lowpan: Acquire module reference before setup_netdev()
+> > >   Bluetooth: 6lowpan: Serialise device teardown with peer insertion
+> > >   Bluetooth: 6lowpan: Unlink devices without allocation in
+> > >     disconnect_devices()
+> > >   Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
+> > >   Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
+> > >   Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
+> > >   Bluetooth: hci_bcm: Avoid dereferencing freed device in
+> > >     bcm_device_exists()
+> > >   Bluetooth: hci_qca: Cancel memdump work items in qca_close()
+> > >
+> > >  drivers/bluetooth/btintel_pcie.c |  39 ++++++---
+> > >  drivers/bluetooth/btmtkuart.c    |   3 +-
+> > >  drivers/bluetooth/hci_bcm.c      |  22 +++--
+> > >  drivers/bluetooth/hci_qca.c      |   2 +
+> > >  net/bluetooth/6lowpan.c          | 140 +++++++++++++++++--------------
+> > >  5 files changed, 120 insertions(+), 86 deletions(-)
+> > >
+> > > --
+> > > 2.56.1.915.g69d5ec7298-goog
+> >
+> > Sashiko flagged 2 problem with this set:
+> 
+> https://sashiko.dev/#/patchset/20261207154915.2417-1-lee%40kernel.org
+
+Thanks for the heads-up.  I'll look into those very soon and get v2 out.
 
 -- 
-Andrew Jeffery <andrew@codeconstruct.com.au>
-
+Lee Jones
