@@ -1,66 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730347;
-	b=IXxNSwzsLTqIh6k3xe/FDwRT2eBwWvoXQ0rHLTSfgCot9UAmeNh0vImLK9ax1FBhhORt
-	 /T0bJPgS1LSdNMur+G69vT6uY45vT1DoUisc2m3ZZ7zEhOshuIUIB6XggY8u/eDofcvi2
-	 Lo/jL5Xr7Y5AChiULDc0MVrTrKOmk62AfjDER1ajm7+FV74rSrPxDMKVg3qhkHZOElGdv
-	 qAXERYUnK7kqsVPvnulDECwPnpK8Amkep9ptmUshkvnyaGz8yduSVFTPvtbMFJOKfmzga
-	 RkKZIQKbn8Gte4H1S2O6/2R/YOEWHdwHKuBU1REo4NzhTnCKuuvHMlX9My6UhGydefQ==
+	t=1796730354;
+	b=PVUMCQGAFFQlQdh3XNSnVxXj2D/xUOLk8C1NoInk5XQaUnVfvpMw4lH63JEa6Oyj7SYa
+	 JrtBkfY1t+Qv9QdvPE3Vt+lwYyBSLSyWwo5IxUjMNR/ydcCkk6PnUKzQVnXABJBP1WZrD
+	 E5Ydw1TlRyihgNc4uw9K6E1r7s99YbjHn5+Mb+HN5hs70gdKIQjUte/KtWeCLVtga7pd9
+	 xCb+X9bewsv1Yc3RPlfDn6kH9KpVWq+8KYA7SWRUDA0vsTx6jkcnKb5Bqk1fyDO8Ofhf1
+	 i04c4stJCMGlRLEfWZnF+C7aFSppI4EYj3B4I9PVykzfy9IICBIEn/xN9eWrEqPtsQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730347;
-	h=DMARC-Filter:From:X-Lima-ML-UUID:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PkZ3IPyRnvOeikhVnNxHsXn/CiGHa5qR9j67JMScJ0o=;
-	b=Ium/XyZxFQAz7JmUhcK/DV3MJu30XbQGdQ8RsztOH6n+Kx5hRCkVF5e5tPFEKev3Xvy1
-	 lnZXkg8kIFGQajyobyNfCsJkWZaMYid+OhgkdjlhXj0w1YAs7klAFyZnjzE7TlvcZdxZd
-	 2Q+8GM1qHWB6y0ZROvCLY2lMzFDKSLQdYZ08yJ2s0i/NhNYj4FhS+qL8a4ihWnEmYn3KO
-	 vlxKI75fD+YDeWv7KKgqS2fQo4nJhdoOdYQPq3Bc106pVWsFt/4Sa6f0uUGPAMNrtVbDr
-	 rfBfcKonNWVdPJxSdzLF1el6g2U/cdCukf5+EYY51fy9PzPUrFNdNyS/vvH8yOk0m2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730354;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=p/k8hjAF1BgxB0aW7oX/wOvFY0v0fzWHgbu/H0B8dU8=;
+	b=eHtb3BWitx+sO0cG4Tjew3TC+PEp5t9lZXDv/30ojeV/YAtjkVH0o+FeR3RgEwrDLSil
+	 iZ9AxgX04T+aam7VOnNUVtp8wBVmQsqQ4WIgsnYmmMVp9/OqM2ojAIH7sYvNFFJRJhNxW
+	 9dqGa9dIstkvSxuWOPamjcmgaFFI7uHldS5ShjtLV0W10F0/NQFG7Mjr0qvEROeJmvYHo
+	 +LjQvgV/JatRLMuCJitmrVNBWL8/4nWadvyiGY6CokZAcDLCrD8gcvLSVAVOvt14UOIG2
+	 OEY6SuLRBZ6YGu3D3RTKgNckMlMw1KZHHl6o2UkUtDWtBgwZGEeRwYU8I6eBf2VIJ4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=deq.rocks;
-	spf=none smtp.mailfrom=deq.rocks;
-	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=H9cyAwro;
-	arc=none smtp.remote-ip=91.216.248.207
-Received: from mx5.mail-out.lima-city.de (mx5.mail-out.lima-city.de [91.216.248.207])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o31c1DzS;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6676606A6A8;
-	Tue,  8 Dec 2026 11:45:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6676606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03638606A6A7
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:45:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03638606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=H9cyAwro
-From: Andre Eikmeyer <dev@deq.rocks>
-X-Lima-ML-UUID: 0a731e23-5538-4c8e-a513-f28b6aa2eef1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
-	s=securedbylima-20251205; t=1796730344;
-	bh=Qtook9qq+edBcsQa4B3n4DmO+vDBUmc0TKSp6RRIqvw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=H9cyAwroeFxaSjUP2CR3+gAhiKtBYBGucxX78jzGLuYclNRDmDK9bD8a323y11qyq
-	 Gew/H9WRTLTA4xeiVnQGCer9uZghb/E/59flQgktQVKn/lyEIZiEhMmNayxNweWtnb
-	 OyCjat/dQWYdA5XuV78fs/BLMV3Mpo9WIo5dr5BlY5yrhwoIhxwA/4DO0mZJj74e5t
-	 UgDhJHd9xNZsm5OTHYiplc0CQQbDCeliJj12e/mF6lXUTwel05tqHscMz6ILznM2BO
-	 u7C8HTI2TSCBw955G1jmg/ifSrhI22vvMK2PfGhNaXLR+3HsOx2IcTL2vVhNRa+L8R
-	 GhuV2atESDSEA==
-To: sven@kernel.org,
-	marcel@holtmann.org,
-	luiz.dentz@gmail.com
-Cc: j@jannau.net,
-	neal@gompa.dev,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o31c1DzS
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so2721945a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:45:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796730353; x=1797335153; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p/k8hjAF1BgxB0aW7oX/wOvFY0v0fzWHgbu/H0B8dU8=;
+        b=o31c1DzSmH3Y/F/hV3Yl2umpZnA8S37Q+jra0B264MQbxzGbBHtYyn938ejzYox7aU
+         fMijixm+U9aaqqDLhss89hg6HQK9Tumm+cYToBxKqQboI9ouB1fMj9mHgXyVeYMaBuqa
+         W9/QSlIbwPh7+KRXiKNOdw3bvdU66TZpcIQzVf/DHvzPykL1e5fWnYSIIcMsEIo0J4qj
+         fhojhoirYMznfocaJQXGVNr6twCIZ8s9G2T+0rhsP+Mcu/jlPhbuTxqNFtpGxu2WTSZ+
+         SvxrsbO75Itq9oaWfnZDLhesniskZERQVj30v/wRv35DB+6P37aWXHoF+Oi5vLe4pN6R
+         nC/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796730353; x=1797335153;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p/k8hjAF1BgxB0aW7oX/wOvFY0v0fzWHgbu/H0B8dU8=;
+        b=iQFLZMrtNE4H9h+39+oxufcJ8CCf9Hf5l7NG7/9WtpH2/Z9uhqetJVntC4R4JWFjbD
+         RfX4xhHxt46GZtxY43Uh3bVEc1mZuXbgExYNVkcj4oX2QZVGa3TtSvfDr43+88ptnT9s
+         vykTTJ1rz852VO+7voHzT0oZpZeHfRaLR7VXLrfSGL/Ub0wn4Hik+JE8EwTG3E4A5e9z
+         KEoAbwWU2lQd3tSQ34YTw+/I/aJRp10S1HQ47ZwAHeDxQcrL2BN1S3O/xNbgWWZLt+76
+         uzruC7UU23PVMY7l9zCMkwmeAD3AR7Au6N6QZniX5S4NP0DLTsy2frI9P0mnCAbEuwmT
+         dCjw==
+X-Forwarded-Encrypted: i=1; AL+hErHCLpv8qqRRuowPrKB/75cLCgsNHmR/ONrPhLUCOqaGkZ3GbW5JGNFnV4U18/bo6y9EZvXPzE3g11Z43fA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy6Q8cPrZEvgy/6YlQxvtd6s460EvU4/B7DEsH2ZJCp7xxbyj7
+	6MAP0CWVUwiuSiVKrW0+Jh+6xgOd3pIQKclguCX3W+xnk+Z9lrUKgjJ4
+X-Gm-Gg: AZFdTZcM1aXB3qobgK4MrFTnCr2XPB+VNIMoM6PKGC1OL5ek2WlPJ+GLNH6SJsL2pX4
+	CpHs15wJqxhomjwP/HfS823zkc9czCs+HRDNB9Yn7HxP/frJ64Ai6XMeHqtGOC/V17ypCNav+ma
+	Nb+UcYoM6JLcDUwifr1wB/vxbuftO77RaBPcN8Qcr+NNhQUW8fpU0/vdTwmjFa+QFJqqjP94XPf
+	tKMmBivtU3EcDAH+LUj3doDt3TO5Tt3dudZcqssx2Xx886X8te7VnkKRrzQiFNS6gg0Y0AREHa7
+	ImfiVa/gB9X/zgYwSxkomDbv09MpjBs74ajLnCV4z9uRPnVWyW4DyODW4SzKPua/PyJtbBFawVK
+	Tf8U07Ka3A0z8Jb0jL8EcOq6Ihx2kmx4BEaVtvj06oC0DuIBaE+qZPMTkhc1I1D/WdVTfERy8bc
+	MNZPkDB4ys0+eo16SIA7i8/1prqxmtK/iaEeu+WH9ox2Zq0x2mWRCVICtcNgwRp4roRbh93vsO9
+	TN/WNqG2TTgfJRn47qvTzfECk7toWvN/GMgz1xnnvH6iPdLHTmgtFnMcsIHkkd61vlerAkqkZI/
+	ZsozYRrHd7sj2KQ1j+bUfQuCAv+9bYl0EKmBTJ7FpAv5CsHh5eYiqPNyMYHEw78wfaB7h0E=
+X-Received: by 2002:a17:90b:3d8f:b0:3b7:e593:a19c with SMTP id 98e67ed59e1d1-3b7e593a1f8mr7203312a91.37.1796730353339;
+        Tue, 08 Dec 2026 03:45:53 -0800 (PST)
+Received: from lipengfei28-ThinkStation-P368.mioffice.cn ([2408:8607:1b00:8:51f2:324f:1f76:ffb4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b85db073casm2039494a91.15.2026.12.08.03.45.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:45:52 -0800 (PST)
+From: Li Pengfei <ljdlns1987@gmail.com>
+X-Google-Original-From: Li Pengfei <lipengfei28@xiaomi.com>
+To: sashiko-bot@kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	mark.rutland@arm.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Raymond Berger <ray.berger@archive.org>
-Subject: [PATCH v4 3/3] Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
-Date: Tue,  8 Dec 2026 12:45:37 +0100
-Message-ID: <20261208114537.148960-4-dev@deq.rocks>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208114537.148960-1-dev@deq.rocks>
-References: <20261208114537.148960-1-dev@deq.rocks>
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	zhangbo56@xiaomi.com,
+	Pengfei Li <lipengfei28@xiaomi.com>
+Subject: Re: [PATCH v9 1/5] tracing: Add lock-free stackmap for stack trace deduplication
+Date: Tue,  8 Dec 2026 19:45:19 +0800
+Message-Id: <20261208114521.1085474-1-lipengfei28@xiaomi.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-255723@kernel.org>
+References: <20261208035113.853398-1-lipengfei28@xiaomi.com> <20261208035113.853398-2-lipengfei28@xiaomi.com> <sashiko-outbox-255723@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,119 +110,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The BCM4377 needs ASPM disabled because of a hardware erratum, and the
-driver disables it on the whole link for as long as the device is bound.
-On the MacBookAir9,1 this keeps the link to the Wi-Fi and Bluetooth chip
-in L0, and the package does not go deeper than PC3.
+From: Pengfei Li <lipengfei28@xiaomi.com>
 
-Disable ASPM only in this function's Link Control register before the
-function level reset and the firmware boot, and restore the saved value
-once the firmware runs, or when the probe fails before that. A non-ARI
-Multi-Function Device enables only the ASPM states enabled in all of its
-functions, so the link stays in L0 until then.
+On Tue, 08 Dec 2026 04:21:24 +0000, sashiko-bot@kernel.org wrote:
+> Can updating val->ref_count on every lookup hit cause cacheline bouncing
+> and atomic contention on hot stacks?
 
-Tested on a MacBook Air 9,1, with ASPM L1 enabled, the link returns to L1
-after (re-)probe that follows ACPI S3 and the package can reach deeper
-states than PC3 at idle.
+Yes, a hit on a stack shared by several CPUs writes the same cacheline.
+The cost is only there with options/stackmap set, and ref is the exact
+count shown in stack_map.
 
-Acked-by: Sven Peter <sven@kernel.org>
-Tested-by: Raymond Berger <ray.berger@archive.org>
-Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
----
-v4: restore ASPM when the probe fails before the firmware runs (Raymond).
-Kept Sven's Acked-by, the change only touches the error path.
-
- drivers/bluetooth/hci_bcm4377.c | 42 +++++++++++++++++++++++++--------
- 1 file changed, 32 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/bluetooth/hci_bcm4377.c b/drivers/bluetooth/hci_bcm4377.c
-index f1beb09c9f5..89d4887398d 100644
---- a/drivers/bluetooth/hci_bcm4377.c
-+++ b/drivers/bluetooth/hci_bcm4377.c
-@@ -497,7 +497,8 @@ struct bcm4377_data;
-  * clear_pciecfg_subsystem_ctrl_bit19: Set to true if bit 19 in the
-  *                                     vendor-specific subsystem control
-  *                                     register has to be cleared
-- * disable_aspm: Set to true if ASPM must be disabled due to hardware errata
-+ * disable_aspm: Set to true if ASPM must be disabled while the firmware is
-+ *               loaded and booted due to hardware errata
-  * broken_ext_scan: Set to true if the chip erroneously claims to support
-  *                  extended scanning
-  * broken_mws_transport_config: Set to true if the chip erroneously claims to
-@@ -572,6 +573,9 @@ struct bcm4377_data {
- 	/* set when the controller lost its firmware during system sleep */
- 	bool fw_lost;
- 
-+	/* Link Control value saved while ASPM is disabled for the boot */
-+	u16 link_ctl;
-+
- 	void __iomem *bar0;
- 	void __iomem *bar2;
- 
-@@ -2260,20 +2264,29 @@ static int bcm4377_probe_of(struct bcm4377_data *bcm4377)
- 	return 0;
- }
- 
-+/*
-+ * ASPM is disabled in this function's Link Control register only. A
-+ * non-ARI Multi-Function Device enables only the ASPM states enabled in
-+ * all of its functions, so the link stays in L0 until it is restored.
-+ */
- static void bcm4377_disable_aspm(struct bcm4377_data *bcm4377)
- {
--	pci_disable_link_state(bcm4377->pdev,
--			       PCIE_LINK_STATE_L0S | PCIE_LINK_STATE_L1);
--
--	/*
--	 * pci_disable_link_state can fail if either CONFIG_PCIEASPM is disabled
--	 * or if the BIOS hasn't handed over control to us. We must *always*
--	 * disable ASPM for this device due to hardware errata though.
--	 */
-+	pcie_capability_read_word(bcm4377->pdev, PCI_EXP_LNKCTL,
-+				  &bcm4377->link_ctl);
- 	pcie_capability_clear_word(bcm4377->pdev, PCI_EXP_LNKCTL,
- 				   PCI_EXP_LNKCTL_ASPMC);
- }
- 
-+static void bcm4377_restore_aspm(void *data)
-+{
-+	struct bcm4377_data *bcm4377 = data;
-+
-+	pcie_capability_clear_and_set_word(bcm4377->pdev, PCI_EXP_LNKCTL,
-+					   PCI_EXP_LNKCTL_ASPMC,
-+					   bcm4377->link_ctl &
-+					   PCI_EXP_LNKCTL_ASPMC);
-+}
-+
- static void bcm4377_pci_free_irq_vectors(void *data)
- {
- 	pci_free_irq_vectors(data);
-@@ -2326,8 +2339,14 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		return -ENODEV;
- 	}
- 
--	if (bcm4377->hw->disable_aspm)
-+	if (bcm4377->hw->disable_aspm) {
- 		bcm4377_disable_aspm(bcm4377);
-+		/* Also restored when the probe fails before the firmware runs */
-+		ret = devm_add_action_or_reset(&pdev->dev, bcm4377_restore_aspm,
-+					       bcm4377);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	ret = pci_reset_function_locked(pdev);
- 	if (ret)
-@@ -2425,6 +2444,9 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (ret)
- 		return ret;
- 
-+	if (bcm4377->hw->disable_aspm)
-+		devm_release_action(&pdev->dev, bcm4377_restore_aspm, bcm4377);
-+
- 	ret = hci_register_dev(hdev);
- 	if (ret < 0)
- 		return ret;
--- 
-2.56.1
-
+-- Pengfei
