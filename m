@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722945;
-	b=lmRiXeHiQVEklmS5xqN6e3oH9w+AGlH87NjA4ChHntm461117bsgkBe5+iCXN+V+qAoQ
-	 3ZbgBqIHKp8Qku8EIgsnVqmHljv5eLKUg1FQ/i656B9l5Q0Jeq/gjWk7vTrEyIBKK0GlO
-	 1D3F24WDiNdS/xYgcd4Sf6aovcHUbT1uLCrs7XmLkJJ43i8HDtcplP/qFNhdxD5i+WEyN
-	 oBYDOB7Dmxep8x7doD6QCR/RsgjTXLhQXVZkEHXvtVgpC9YQns5ZzqzEPWitNZp1NMWMb
-	 76FW7Y2QEawhvX+NxUTDdeMZzuObcolIH9fapbr4NfVM0LA+T6+InBZxDKHvb7qg9vQ==
+	t=1796722961;
+	b=cW/ZFXsYgGdSXNk8fTZiWu474HRrx0qi3aVjd8/ky+dqy1s/FbnMk8QqpPsDjcn/yUlo
+	 8dt3fHm82q4bbgPZnjUZDrbza3rXZHg2YYMDN3f4WJ23YQ+YTYPmLv0kMBEBZExI0aKRu
+	 uy11X4j31360YrdRMpXP95u9a4cmbChWMGHnHw5yQC15ZijatlrGZzrrTas/EENnVqChf
+	 XVK4n/2OL0AM5/wlWcxFxxzWXT3VsGlmaa6x/bl2WWxTPVpn5AqGaxnB1TRvGTVc4bGyc
+	 7Sl8Ty5V0orYVst1Ma2JZhwn6WMFB2IQ46i6l+w9vffiCYxeqakNauOQ60YQ10qVrxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722945;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=gwPow888uTn/SOoSpQeJx/6zYsttUUH711arXA2jB4o=;
-	b=q8eleL0DrMlfLYwj9cMmDo5Yy9uY4RuG205qGiVd49hlTfQXEe8hioSPLuTN2XIte2x8
-	 jwcIzYeXCpMXHuKtsZkKmtDjIy6uB6TaH/5ud0Ro5MEVn9HUz139iHgcrSpz6/fh42XIW
-	 Jx1jGoLEfxpzlfs9JXi14+atm+To9gQtpXDGWlN3S9ztM1u4tdbVOwCUuef+3rmmhCoyK
-	 nprP6MT+qMcGYi4oAvyZEAbJpwysjB+WWUQD4YRblECKcbRnzJwHdaxQA7EHRBGXLGO/F
-	 F41wlyxrpvtYwJP9438OgtK/Wi2KXvHBMsrfHjmIGSXqCywkuFGgvWju/s7DWiMR/2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722961;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=tMvjdKnHJEWVSCvoH022AdivgiF4PcX6Bv9u+iJLLuU=;
+	b=h6nQlRN0LnK9pmdc83igv+Xon6yPDa+KtRoCLWnMLvpbANlQdxuVaNxEW+eXcpCsfD01
+	 bRrWoEuF3DuCriGGOO9TrDGzxaFyZjgajMPMx83QIJe9s2IsO46yMV3rhj3JmwLQwHF07
+	 7QEsPuVcvF/nWxozNVAnq04IthihOZ4CsV1mIOt8JzhDMLRXHoUWU2T03gXt/D1QCqQRW
+	 paAGOpYpAdGLDnN4MoLlx4cB2a0RR8IseXtujJpyOoiKHd8cEuktEKqn/SlZ+8tnMzzae
+	 pHksAQxeJHQ/8BwvHwfds9gRls+XvnX8tqPMF9w7vKFAlXGvWF+iNvr/UKi1EuzUb3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=O5A6vNAv;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jGw5vWB7;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B158606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B158606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ED5606A31D;
+	Tue,  8 Dec 2026 09:42:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38ED5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=O5A6vNAv
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48dee593f18so4315424f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:42:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796722944; x=1797327744; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gwPow888uTn/SOoSpQeJx/6zYsttUUH711arXA2jB4o=;
-        b=O5A6vNAvv6VcLw5k6uJtKqFgTaie3wVtY6FpiR+4ysSulVgSu0jIw5q/bQlBor2wc9
-         Oa2lUUEKDOKow/1+2PCUAirA/gopFLME3N2pfvtoes1rOo7xDJdSSKbbSrGXtwgND/7g
-         Ng6VeOpPTHanB4OTb1G7JyzZdWQEoF97sNTym/yLUM+sLy0HyFk4RMpxvQD7yaKBmfDt
-         wc4UDHHkTfbREGkeLi+Fa2KlaftaQjCS51PsS3LDKeWf8B9BWRpejc+icQpmiQU13wPT
-         pWWv3jdqk2vTXQ5XNg+VF+A2ILGhhwmESu3gxpzHh2ZDWgizZtYJgogIvooDsjNhlRjV
-         SiNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796722944; x=1797327744;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gwPow888uTn/SOoSpQeJx/6zYsttUUH711arXA2jB4o=;
-        b=EYKNOW4CzopDb0oRupruv9b013GUh2snH6KH2y4OXaqqmjujqzd2ktNLHMFd0cOQy1
-         U4u0zXTw/TTEKZ5GtVMNZktdBeCQDW9Q+rrxwuPRiFt/sUDrJLmRyeOe39TNwQxiUTm4
-         BoPceMNeS2ofakmSlctPnIIAeH4fQ2Sk5OwZ9oloF7MYncxMjgsqI86fRl/v9Nza21Ry
-         V/NWQreG4d4YeX2/hLIARexbGk8PQTcE57yX1pLcYl+cCY3SXFChPfUeWUE85MnRgJJv
-         4kSGeuYGUHQoU5/G2TJdI+qO2y2eXimUFoiaDozuVTrWVAeNDM7b87Iy1t5VNJuUey94
-         BVDw==
-X-Forwarded-Encrypted: i=1; AL+hErHJqv/HDOAWAVkdoMTIyoDDXoou6JPc1ZbZxIlJxYG/e+7zjRDwbQJv4wgge3Rb+FhyWaBvy9Awh9R/suw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/raSHsyu1O4P+FrfTT5PugEzzMtIdc/S14ufWbkcF56xbjuB34
-	9h/KLyfXar3QQvLmXDSupOyO2pQhJ7pFDe6neiK55lnbQ5c16IqwO6mCf4JXqxcT4V0=
-X-Gm-Gg: AZFdTZdkWIquvEn7Ar1tasJbAvAXnB8ap8J0+Q+CrUc9A4MIe1hDA5n30alBmi5N1NJ
-	y0/lclf0+PYNWSAuaEYc4vZlhfmxgmsC0dxTMzvNfb3ulMHaScSLAk3Yaxa3OmFl9YLiIuPbaVu
-	TAcTapHJjlMgNBO4rmlfutdtI7ydaziRz5dXU9hzTLpxPsrpjJvhz78fQkBDaLKY3alNY8kPGsx
-	euf7cVzQUbn5PaiTXz8nh4XoACIAhSkjUqo8qSseHHezS89XnCdpgr/NG7DuIwfbl9bahWV20Gm
-	zLck8JMOgzUl0Ckyr0OB90cDW4oKKKqKSPmxWqDaUqb0rhweino+psh9E7VmXDPniXfPrg5uDZh
-	+cewbhZT9yqidNTXoI1NUsuqxJOZX3We9ek6JEXyCyySF2tsrrJUVVRRwhmk3ysGuAcPoWJ01K6
-	OWjd2wYzPq9tPK9u6xokIOPYPbihFSQIfdLmqJotqxe+7Z9ij7tT4+ycKNSU6lVYokl1/Cn7fug
-	sDknJMdly+oHk0dLAdZfL0jZLJLRPBc4yrDPAu8dalrBufpRKlwNx/O4OTFbusaLzJlUCE6d38y
-	jbWIrwtqBb/bY6r6v7nMIi2dK67RbA==
-X-Received: by 2002:a05:600c:4703:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bbeb8c031bmr291692375e9.23.1796722943700;
-        Tue, 08 Dec 2026 01:42:23 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06be8ae7sm56570175e9.9.2026.12.08.01.42.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:42:23 -0800 (PST)
-Date: Tue, 8 Dec 2026 10:42:20 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Yafang Shao <laoar.shao@gmail.com>
-Cc: jpoimboe@kernel.org, mbenes@suse.cz, joe.lawrence@redhat.com,
-	song@kernel.org, live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] livepatch: Avoid blocking tasklist_lock too long
-Message-ID: <axfQ_IkoyYU8FPwa@pathway.suse.cz>
-References: <20261123024119.16154-1-laoar.shao@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jGw5vWB7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=tM
+	vjdKnHJEWVSCvoH022AdivgiF4PcX6Bv9u+iJLLuU=; b=jGw5vWB7LKqGMr+pBP
+	ZvkuB9alpuLhJYsvNqkEW+AvSyWt8I1hLaHZ0zeQUOW0BQUfRsQNwzDotIjR3hYN
+	6CH+F41bF1dbIhEucZMCDwJng+BBD+dcAMTVygjBjJ9RZSn4e+OyckGYJF5yFpHj
+	aAoFGcmsMVrqEpxWdSN3/XLTo=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDnr9_00BdrCtcAMw--.36126S2;
+	Tue, 08 Dec 2026 17:42:18 +0800 (CST)
+From: GuangFei Luo <luogf2025@163.com>
+To: linux-mmc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	GuangFei Luo <luogf2025@163.com>
+Subject: [PATCH] mmc: sh_mmcif: fix NULL pointer dereference on mrq->data
+Date: Tue,  8 Dec 2026 17:41:56 +0800
+Message-Id: <20261208094157.171-1-luogf2025@163.com>
+X-Mailer: git-send-email 2.37.3.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,193 +61,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123024119.16154-1-laoar.shao@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnr9_00BdrCtcAMw--.36126S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw4fGw1UKFW7tw18Cr15urg_yoW8ZF4kpF
+	W5JrnFkrWDJ3WrK34Uta4rZ3WrAFsFv3yDWr48G34fXr4vgr1jgr4kKayvqFWvkFWrJw1F
+	yayrZFy7WrnYyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRdpngUUUUU=
+X-CM-SenderInfo: poxrwwisqskqqrwthudrp/xtbC1BoTrGsX0PqTKQAA3d
 
-On Mon 2026-11-23 10:41:19, Yafang Shao wrote:
-> Problem
-> =======
-> 
-> As more and more patches accumulate in the cumulative livepatch, we see an
-> increasing number of latency spikes from latency-sensitive services during
-> livepatch upgrades. The most recent case is the redis data_server [0].
-> 
-> With some tracing added to the userspace redis code and a hard trace in the
-> kernel, we finally tracked the root cause down to tasklist_lock contention
-> during livepatch transition.
-> 
-> When redis flushes data, it clones a new task, which takes the write side
-> of tasklist_lock. If a livepatch upgrade is in progress at the same time,
-> tasklist_lock is held for the whole transition. Below is the trace we
-> captured while reproducing the issue:
-> 
-> === [2026-11-15 15:18:06] tid=1635309 comm=data_server  WRITE wait=79372 us
-> 
->         queued_write_lock_slowpath+276
->         queued_write_lock_slowpath+276
->         _raw_write_lock_irq+69
->         copy_process+3474
->         kernel_clone+157
->         __do_sys_clone+102
->         __x64_sys_clone+37
->         do_syscall_64+56
->         entry_SYSCALL_64_after_hwframe+100
-> 
-> === [2026-11-15 15:18:06] klp scan held tasklist_lock(read) ~ 96864 us (comm=insmod)
-> 
->         klp_enable_patch.cold+247
->         init_module+477
->         do_one_initcall+70
->         do_init_module+82
->         load_module+2526
->         __do_sys_finit_module+200
->         __x64_sys_finit_module+24
->         do_syscall_64+56
->         entry_SYSCALL_64_after_hwframe+100
+The rework of the sg_miter handling added stores to mrq->data->bytes_xfered
+in two places, but mrq->data is NULL for requests that do not have a data
+phase.
 
-IMHO, the above backtraces and times are not that interesting.
+sh_mmcif_start_cmd() sets host->wait_for = MMCIF_WAIT_FOR_CMD for every
+command request, including the ones without a data phase.  When such a
+command times out, sh_mmcif_timeout_work() takes the MMCIF_WAIT_FOR_CMD
+arm and then unconditionally executes
 
-> === [2026-11-15 15:18:08] klp scan held tasklist_lock(read) ~ 3504145 us (comm=kworker/8:2)
-> 
->         klp_transition_work_fn+36
->         process_one_work+492
->         worker_thread+83
->         kthread+235
->         ret_from_fork+31
+	mrq->data->bytes_xfered = 0;
 
-This part should be enough to show the problem. It shows that the
-tasklist_lock gets blocked for 3.5s.
+which dereferences a NULL pointer and oops the kernel.  A command timeout
+is a routine event on a slow or wedged card, so this is easily reachable.
 
-> 
->   crash> p klp_signals_cnt
->   klp_signals_cnt = $1 = 1
-> 
-> The latency budget of our redis workload is 50 ms, while the clone() call
-> observed during the livepatch transition took ~79 ms.
+The same problem exists in sh_mmcif_irqt() for the MMCIF_WAIT_FOR_STOP
+state.  sh_mmcif_stop_cmd() is called with mrq->data == NULL, because the
+condition guarding the call explicitly allows !data, and the error path
+then executes mrq->data->bytes_xfered = 0 as well.
 
+Guard both stores with a NULL check on mrq->data.  The
+MMCIF_WAIT_FOR_READ_END and MMCIF_WAIT_FOR_WRITE_END states are only
+entered for requests that carry data, so they need no change.
 
-> Environment used for the reproduction
-> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> 
->   server: 256C AMD EPYC server
->   tasks: 1000~2000
->   number of patched functions: around 80
-> 
-> Solution
-> ========
-> 
-> The redis application can work around this issue by removing the clone()
-> from its data flush path, but I believe we should improve this in the
-> kernel if we can.
+Fixes: d372d206e6e0 ("mmc: sh_mmcif: rework sg_miter handling")
+Signed-off-by: GuangFei Luo <luogf2025@163.com>
+---
+diff --git a/drivers/mmc/host/sh_mmcif.c b/drivers/mmc/host/sh_mmcif.c
+index af7106e..a3463df 100644
+--- a/drivers/mmc/host/sh_mmcif.c
++++ b/drivers/mmc/host/sh_mmcif.c
+@@ -1258,7 +1258,8 @@ static irqreturn_t sh_mmcif_irqt(int irq, void *dev_id)
+ 		break;
+ 	case MMCIF_WAIT_FOR_STOP:
+ 		if (host->sd_error) {
+-			mrq->data->bytes_xfered = 0;
++			if (mrq->data)
++				mrq->data->bytes_xfered = 0;
+ 			mrq->stop->error = sh_mmcif_error_manage(host);
+ 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->stop->error);
+ 			break;
+@@ -1391,7 +1392,8 @@ static void sh_mmcif_timeout_work(struct work_struct *work)
+ 		BUG();
+ 	}
+ 
+-	mrq->data->bytes_xfered = 0;
++	if (mrq->data)
++		mrq->data->bytes_xfered = 0;
+ 	host->state = STATE_IDLE;
+ 	host->wait_for = MMCIF_WAIT_FOR_REQUEST;
+ 	host->mrq = NULL;
 
-Use the imperative mood, please. It should be enough to make a
-statement that blocking tasklist_lock for 3.5s is bad.
-
-> In 2025, we discussed completely replacing tasklist_lock with RCU [1], but
-> Petr pointed out that it is far more complicated than we expected [2], so
-> we ended up abandoning that idea.
->
-> We still have a more lightweight way to partially replace this heavy
-> tasklist_lock with RCU, as Josh suggested [3]:
-> 
->   : Maybe klp_try_complete_transition() could iterate the tasks in two
->   : passes?  The first pass would use rcu_read_lock().  Then if all tasks
->   : appear to be patched, try again with tasklist_lock.
-
-Please, describe why it is not enough to replace tasklist_lock with
-RCU in an imperative language. And that it is solved by the two
-phasses.
-
-It is great to add links to the older discussion. But the basic
-facts should be mentioned/summarized in the commit message.
-
-> This patch implements that suggestion.
-> 
-> Verification
-> ============
-> 
-> I verified this solution on my test server:
-
-Imperative style: The solution has been verified on:
-
->   server: 64C AMD virtual server
->   tasks: ~2000 processes with ~8000 threads, ~30 running
->   number of patched functions: 200
-> 
-> - Before this patch
->   the maximum clone() latency during the livepatch transition exceeded
->   500 ms.
-> 
-> - After this patch
->   the maximum clone() latency during the livepatch transition is below
->   20 ms, which is within the range expected by the redis side.
-> 
-> Link: https://github.com/redis/redis [0]
-> Link: https://lore.kernel.org/all/20250227024733.16989-1-laoar.shao@gmail.com/ [1]
-> Link: https://lore.kernel.org/all/Z8CRXxfI24E9_IHC@pathway.suse.cz/ [2]
-> Link: https://lore.kernel.org/all/20250213013603.i6uxtjvc3qxlsqwc@jpoimboe/ [3]
-> Suggested-by: Josh Poimboeuf <jpoimboe@kernel.org>
-> Signed-off-by: Yafang Shao <laoar.shao@gmail.com>
-
-> --- a/kernel/livepatch/transition.c
-> +++ b/kernel/livepatch/transition.c
-> @@ -681,17 +707,25 @@ void klp_copy_process(struct task_struct *child)
->  	 * the thread flag was copied in setup_thread_stack earlier. Bring
->  	 * the task flag up to date with the parent here.
->  	 *
-
-I would add here something like:
-
-<proposal>
-	 * Note that a _running_ task can get migrated only by itself.
-	 * It can be migrated by another context only under "rq" lock.
-	 * So that the disabled preemption is enough to see consistent
-	 * values here. And no extra memory barriers are needed.
-</proposal>
-
-See below why.
-
-> -	 * The operation is serialized against all klp_*_transition()
-> -	 * operations by the tasklist_lock. The only exceptions are
-> -	 * klp_update_patch_state(current) and __klp_sched_try_switch(), but we
-> -	 * cannot race with them because we are current.
-> +	 * Disabling preemption explicitly is only needed on CONFIG_PREEMPT_RT:
-> +	 * there tasklist_lock is a sleeping lock, so write_lock_irq() doesn't
-> +	 * disables preemption. Without it we could be preempted between the two
-> +	 * reads below and the RCU pass could switch us, tearing the
-> +	 * flag/patch_state pair. On !CONFIG_PREEMPT_RT the spinning
-> +	 * tasklist_lock already disables preemption, so this is a no-op.
-
-My first reaction was that this did not make much sense. The disabled
-preemption is not enough to serialize a code against rcu_read_lock
-in general.
-
-I had to consult this with Gemini ;-)
-
-Of course, I missed the basic premise. The task can be migrated by
-another context only when it is not running... It was not mentioned
-anywhere in this patch and the touched code.
-
-Also I was curious whether we might need some memory barriers here.
-Then I realized that they are provided by the "rq" lock.
-
-This is why I suggest to add the comment above.
-
-> +	 *
-> +	 * The only other updaters are klp_update_patch_state(current) and
-> +	 * __klp_sched_try_switch(), but we cannot race with them because we
-> +	 * are current.
->  	 */
-> +	preempt_disable();
->  	if (test_tsk_thread_flag(current, TIF_PATCH_PENDING))
->  		set_tsk_thread_flag(child, TIF_PATCH_PENDING);
->  	else
->  		clear_tsk_thread_flag(child, TIF_PATCH_PENDING);
->  
->  	child->patch_state = current->patch_state;
-> +	preempt_enable();
->  }
-
-Best Regards,
-Petr
