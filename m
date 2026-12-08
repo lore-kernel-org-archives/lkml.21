@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796702070;
-	b=Bnqxt+lLg7mmARFVRtptXpvi93MW92ttYVafaW/jflF4z9TaSFpyBziyW/IXDg4Yf2R8
-	 IROBeC6qdrztBBZIVsIKUWq7d9j9+omPKrPPHbIJ5kkoLNgPpDo92FigfVjLKcG+cZLN7
-	 iwzDM9xYrqcMhM4yoDx+EUCTPvt4MbF43gZus/BdFll1tgX9AHIktOGV8tzCskMFWWrKF
-	 k2rQUNOIp6QZts8rOXswnw/oMrosPc+xc0NICHusqLE/TGbtO+FBt8gKXkVH1HBCfwSvN
-	 OJajJv36w2MJr+s84gSM3+8CElDMhRd3Fw60/XZIYy9tB1CFvTdGgu83CRMCrBvhSlQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796702070;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1IS8Ho9+gLHz5h2hn36VR9zG0atrvxhm4S366fqMTko=;
-	b=v+qagh0noH3cqwJaXmWp7obZaoTqEmODT1WVk4Be16YwV+L3aUEuxT7Dizw2tQQhVdcy
-	 nI7Oj/YPj43pGkZDkM+6goaoKnqLbCxABoxf6IsSCCckP52PHv1+jcmhkai5Za8QWOXmL
-	 ATm0HGYSHm2oIh3BrtnmGHAdrKco2kW/H+yfOBdUSiT7VitXShpyROcPpm0n8sDqqzkZk
-	 3QRrh5DFjBUuDyPRFAQEVCDKCNM9cv/TDpctGARI9FEdGF5ud8I+QtQOrEiDR4GNq5ECO
-	 3XSbYuCAq+vBTTSn3JL5HrwSU4PLrzEioGSvGF7mht8zTM7hcCa9UpphNptTH6+7thQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3RnnLUd;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796702180;
+	b=jVCZawiYXFul0mkkHd5z/F2CS5EqS8Ge0WUVfhjTUUQqJBmaRji4zcn4lLOmbpbXaLhy
+	 tGbewoLfdXj+liaQrWA9vzAuEom2/4FWNLcy3BpEN8owbLN3UpIre0eV74lcTqAlSzuNX
+	 5pVMCrtPmcg8A/Z7JQjJK6pXtHs1CmE3O02iRjRNvEys5Qp6FCBbo8PI6YjNkM0YYyz5/
+	 Ho/h9Tnv2Z37yPunev9lsAQ4HAuwkvX5IfLSvUGthibYn/J+y1eK4+lnXCpzbnUVy5Vow
+	 fD7k52CjnlVn9FBqwcrYBSKhvF+VWewCHJRTVUEtdCjA4wMhaS9gY60hMXG6oKwzFdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796702180;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3AQRNb06oJmY6YoDUXGY/ryOy9M/UhALzJCGVVGsJVA=;
+	b=gjbowS1qPEvug93DNjA4sxzkOIEwuq0iXnFPYSsR6/cLWt0xz6AqWeeeHV6xcemNQdu/
+	 YDbSCxGx20kztWELstiZu2ouURz3RiM3Ej5H4BOYvDOgMVvlUjoadsVGfiWIuFRTaqHvq
+	 9tl5rRJOQ3Zn8HLFfbdqL4Tr2OvoQkyMoPPoZqh34iYAlpFCS4gZC43o2yz5S+hu+CsIJ
+	 IYf2AHXzOd0zX3O8B+5tiZZ5b472/cQtfO7Hv5q+sYm34r+0HzaWnb5WCLRkmfLmPBFcX
+	 1bmgq+qLDYBX4OJciAA631Fr0MlN4RQYgy6FlPEqtQFPe2khtP/O0HLnEFyCecUtFiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pjI+MVwc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.54
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010054.outbound.protection.outlook.com [52.101.193.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD1F606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD1F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2975606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:56:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2975606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3RnnLUd
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b2f59de176so3211061b3a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:54:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796702069; x=1797306869; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1IS8Ho9+gLHz5h2hn36VR9zG0atrvxhm4S366fqMTko=;
-        b=u3RnnLUdaQhdYbdhCgUT/OEEB8+Rn8QFdw+uIfjv98vlox69e2V268MH5KTz3O9Q2W
-         icyX9+YHOJ5kH+/ZRRyFE8zOfNfRb5HqlO21v7kbAsrbz6jDTowVPYrU4uFRTDNKwPb+
-         IRDfnVA7gCUkRkLUT7/PC3HIvUGAfFZjJuDYtVijagPoY1Lpd7yNxa9RSIcBjxIdhEXh
-         mTKQYucclhZvuzmf8w15ZSHZyp/I42+7TpsBHSsz616yQ/EoBjB1Vr8juTfRFP/bDow2
-         foOOK7qD6E585JHHMS8xI2fbk1lQQQKxeGcJSUk9tOQwhKlhc4Yp5ELqKyisRxLooQV4
-         HJ5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796702069; x=1797306869;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1IS8Ho9+gLHz5h2hn36VR9zG0atrvxhm4S366fqMTko=;
-        b=KrRJDmfhyqx7fRiRpimtgvLk+FvqdNwuNi3ksFdnCzYruoa2kXUynnMUBSEyUpsJeB
-         +tYxFMxA6cA9GTWiKpQvQ2XaoxbKAo6fZIfTNVQA8Y++/n9ENRbPkWKJz3sBNt1/iC8B
-         FSkJcsqzV8v8RY5qvJsCtAXdh5OLFPLCBiqXSsdIn3CouPGWodFmk3ByltJl78vAGqYB
-         Yr1/s5mempospk3kBAU+cAaeEm6HHwIRLw6BLHzNFrnO1m+n8ZdW33tKsTHgRpAd+Oxc
-         60+R7ZWkJ+4UuBOLbzYTSGIth+Uc08aZUHtQInSbydqQu1K8bMNlMv0CXlOG+5ZxhTW1
-         wa1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEndOvX+XRjB0HKDRclpxB+OdpUBahRlQ6m9mt2rDgjLyCeOr21ljJnu1P5cMHeeNnQSfp4pzyI/NIpnog=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlO5RTLE7WWKrI+Odl6TKv20AsANVTmAZzaX31jtM3POGj89Nx
-	NZ95oFpu+RsJl5HqtAF2RqNuddoTIgdebA0GIVIUezKRD2ANwQ9mO8Wg
-X-Gm-Gg: AZFdTZcZDLgM5Xa7ELf/L9moL4VqLCvLJhZMdIS+uHHxL6jFihwf5M6VJaMTro7/unq
-	sJ8HeTBm4ts/q67hdJ11y4cgWaoBpxBvdlwz/uI8dw0gL8QvSFNjaivIDTy399FuxZ+kBpANO0q
-	5c2mRPY7+rZNax8nyJsFjvcfS+NWgnzGDupgXE50k+kClL8Oavqfa07C4GxPinpWfCod904zDPP
-	T/ky6jJMvhaOUdyM6JkU6GwZBos+WPAVvWVVmEsYTTC5ANywhz23XWyzlRlUgMmfpOlhQTiifVt
-	QmnIx0H4jM2/ttAQxNdnR20WUIaqAEew5mc1au5HzhYm+LlLw2ZFz5iC/skDbKsxWT+LPw2AvcQ
-	RTe54jVWeO1DCi8vUR7b2ubOgkKLWo8Vj3NnKnctgQn3+KioTKra6ZjrB65A+x0UAYkjB7BHRBv
-	nDSLivityUdl60bNoZDFHjZtCWZyxLr9EIL671WLxu6vtm7SLO+hziIS2O0fKuABuy0xRHU8W5I
-	X8PcysQaVb6V4wlmtBL32Op+0U3PiVqj3e65gPT3HE7D9W103soD99acrbesGfQwliIl8VMCYbf
-	nOVIXhDlhWoCBjP4xyQkH5M8zC4QlEYnrtSiHvG8A1NxMFrKPm5l7VNX/z8=
-X-Received: by 2002:a17:90b:1dcd:b0:3b4:f457:9e5d with SMTP id 98e67ed59e1d1-3b5e053b573mr11521178a91.9.1796702069324;
-        Mon, 07 Dec 2026 19:54:29 -0800 (PST)
-Received: from drobotics-thinkpad-t14p-gen-1.. ([183.243.208.134])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd61220sm2001454a91.17.2026.12.07.19.54.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:54:28 -0800 (PST)
-From: Baineng Shou <shoubaineng@gmail.com>
-To: vkoul@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: Eugeniy.Paltsev@synopsys.com,
-	Frank.Li@kernel.org,
-	dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baineng Shou <shoubaineng@gmail.com>
-Subject: [PATCH] dmaengine: dw-axi-dmac: configure memcpy outstanding requests via DT
-Date: Tue,  8 Dec 2026 11:54:16 +0800
-Message-Id: <20261208035416.771349-1-shoubaineng@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pjI+MVwc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=N0cp8eNCXgdp0rS1CivDAJ5UY4nDu8aGqt8Nz/5bBSaWhTEimwCCLYeQrVEbfytYz3xKWuc1QZ7UkVuffFOmyOCkXWd0gdLf5pFMX4qPdTQjw/NsAe9yMm82bnJk+OKpWEtnd8D+EFVZVL1IH9PgDTxTKnHQaFrKCi/9OTCiwxWPc6y1GqAjfOqDIBcjGCKIPL1pmz5Kl1MRNV3u3wzLSlpW3Y+ad12LtAYm/JnozdaxmC2v2AJbxQNEqGOmgcUp7DHc0gBxjoUnWZWmNMgNLdQp9nRMI135hOF2kUx9qXPQvXrdDD/ZjmVPBIQULfw341j5opOuu5FT5imMQaQ5aQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3AQRNb06oJmY6YoDUXGY/ryOy9M/UhALzJCGVVGsJVA=;
+ b=eJRqm5zS3B+x55516Pr+6PiC5WnHK9tDk6v5nVfsaaQYd3anXcW8TEEmkiscKvs/QQG87j2AOMKj/4kcuA/XB1k+uekkrYjJO4rws+AMZfh2roY+vzjrET9OxqoU0RM+8W12t7vG5qVo8niN7vAJwSLd6KALZFy7CZ0KfBfz+rgxvbxm2gCDg2vnYHV1abncmyrDKrkesgPtPO21xX74bfHOt0V1ksUGdvlCp1DDDScizj/zM+YeHLsnm4EhMI9swDgDQOfbGa7Dz7hNK3GV3TUJL8IE8xJ+Q7L17bT6ttMt1x6gjRF6L0Jfw5dvdBTBVsD1N8GBkPPoD0lJ35NFLg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3AQRNb06oJmY6YoDUXGY/ryOy9M/UhALzJCGVVGsJVA=;
+ b=pjI+MVwcCoqe68qUSIHSnFpItAsQtEGRkM1Cjlo3S2hS9dG2b79kZNCGiKUlJ3ejgyahkJiNtO/BNUTu9R068zJFSrGbBrRZ2JvAHKePI9fEoIpvFsZpFwU8oncIxOd75zuej6Nn4tneLSUau9R0ZeRrejR32mkmFbuha4H9RFl1ALxcG4bGygqwz76iRVuAYKDe4S3n9FPl8jtrP0Xkh2M9bIY5zYUlSFiTPHEMd7cJsh1IPSrxKT4K1mmSQpl/GNyaOf8CexFRvPXhCBlpQVkrUQuSNYqGLQLRdJBzUgMt4oQN/jsBCVRbQH5ARYlBv6wSkay2LBPVbZAxtnn9Ag==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by DS0PR12MB7656.namprd12.prod.outlook.com (2603:10b6:8:11f::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 03:56:13 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 03:56:13 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 22:56:11 -0500
+Message-Id: <DNF1RJ3Z9LKZ.2L0C2CYEUEMTY@nvidia.com>
+Subject: Re: [PATCH v8] mm/migrate: don't batch the TLB flush when there is
+ nothing to batch
+Cc: "Ying Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost"
+ <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>,
+ "Byungchul Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>,
+ "Alistair Popple" <apopple@nvidia.com>, "Xin Hao" <xhao@linux.alibaba.com>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, "Yuan Zhong"
+ <zhongyuan@hygon.cn>, "Shifei Ge" <geshifei@hygon.cn>, "Jianyong Wu"
+ <wujianyong@hygon.cn>, "Shijie Huang" <huangsj@hygon.cn>, "Yibin Liu"
+ <liuyibin@hygon.cn>, "Fengyu Wang" <wangfengyu@hygon.cn>,
+ <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+To: "Zhiteng Qiu" <qiuzhiteng@hygon.cn>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>
+From: "Zi Yan" <ziy@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261208034810.2845727-1-qiuzhiteng@hygon.cn>
+In-Reply-To: <20261208034810.2845727-1-qiuzhiteng@hygon.cn>
+X-ClientProxiedBy: YQZPR01CA0059.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:88::23) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,107 +105,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DS0PR12MB7656:EE_
+X-MS-Office365-Filtering-Correlation-Id: 100bda56-a844-4b92-6998-08df54df33df
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|11063799006|6133799003|261009223027099003|261021123027099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	KYvYFKqsdIoTK+CyZISV96jrylCIrRH/ukFS4ElpphtpA1yf4nkTj90ArJi1GkN/ZxrBew57HkqRy5wQj2/WCd8EEymgTEY/2z+5tl8YmG9/QZ+pUGyBd2E8cVQ5MlsoGdBOzxW0XQQDChEs4wApJ1szBqlP8es4dQxKb5u/b4ywCQRCyfDFQs7OULIMo9gzQoKERRX/Q3Fe8mJDey0dQTKkdjemi9KT856cnLeOfsMn/VTY/+3xTZbwwfzEglfjUYFeRRt7gF/DvtFr0B1tPTQiUkNPDlzDUDf26lb1kOp/2ugJ5zwnEZXNEPTP/9WT41SBV9TYVYz08+PloinAt5giQ0XIyl01TkI5C99hO84L4AUrCaeR3pPWiZHEIUC0U9lFVLatSV0CibfV3k8AjltMHOcK61vpY+lqHUgHur4G8dTPhHfTM7ldnqYv8TMEW/zddIPeuqCYLJrI1F7fxMW495u54ENn7LEs7QzOwaZ3RTxV41HLBy8FcOISEjKhjUCnWK/Ob4Ja8HgC8vAhWPNWicAI/ITRLYVvn2wipfoFqPX8PzuQJJ4pdTa6eybxDKQBJuZpd0iDmVuEpNKqZpYPJxawX2lj4WrvdpvXLci04Pm0YYnAq8FK8KQjUwAwtbSutHDMKn2wpEV7SLpJpk02df/AP001iPhT/OSS9dk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Yis0YmNhQXQvcDVOcGpkVzFGOVZjMGFDY2lqbGJDaGk0NFM2OVBZSUJ1L2h1?=
+ =?utf-8?B?MDFvNkdSMlkrSnVhM3hSd1hGK2RKTkJjMXRwWDQvakhIVFN5elhkVDNLT1Fq?=
+ =?utf-8?B?WFhiU3VVdWdET3daSGRid0YrUFlnUTk4V2tjSUszTzdlb1E1Ty9YYzdudG5O?=
+ =?utf-8?B?ajVxUTV2L0ZtbXViRndpWlpsSFdhaTF2VTJySGYvNHFVbFRsTFc2aDNXNW1a?=
+ =?utf-8?B?RDQxc1pJVnJPWVBTbjdackg1V2N4bE1obUh5MTFsalVudDRKd2tnaGpSNlJZ?=
+ =?utf-8?B?eG1uS3BXY3ZIU3JvRzRnM3dPR2ErNU9xZkRrVDdMYlFRWlBEbk5mM3J2OUM1?=
+ =?utf-8?B?TU5lYXZveGpFY2tJVFcwMkZ0T3M2LzJOSkNXbFM0cDJFY1RFb2FYZXRGdkdq?=
+ =?utf-8?B?eHdIOGpFbnNXT3ZBNEIzcS9VbFhvSS96d1RJSGJhVHdCNlpublJhTDNYdGVN?=
+ =?utf-8?B?TGhqTzU3Ky9YSjRWTE1ONi9EWnNSV3FJaUo5UnoyUFgrOVZhdWVnVERFemlL?=
+ =?utf-8?B?dFZSQlhRMUNFdkJCN0Rndnk4eUlXSXBTdUFnaHVNSWQrR2haaVFHZitlQ1FD?=
+ =?utf-8?B?N3ovbkMwWmZ6cGZqVlcwVVpld1dTU1NNWU4vUE45cENJdTJIVTFkRVhaUlgv?=
+ =?utf-8?B?Tzc1Wm9YUXMrN3hHdUJvQzFKSnpGcmNNZnNvUzFybmx4a0hPU2p0Uy9odEFw?=
+ =?utf-8?B?OE5MMDR4SnF6MWN5YklwajhhVHgvOUl2SEE3ZDNpS0dKQlBNdGxOSFNZTTVs?=
+ =?utf-8?B?NUdtUlg3eWF3THY2bjVVQ1BQVkZkS0FiM2lHWitmOFBsY1llS0xNUU1ydTg4?=
+ =?utf-8?B?SU5CQlNMckdiU0xnTGJUUzFCOVdUa05wa3F4UE9MNXFWSXBueXFVK1hEVktW?=
+ =?utf-8?B?dlVTK21RNnNtVHlWbVV3VzkzNUdyNU43S3B4ZG9YR0dLM3ViR0Noc0Z4Z1oy?=
+ =?utf-8?B?clpnRHZBTjJQYlhVSzFBcmYzK25RMkczaHVFK0EwZHYyNmdJTUhMb0ZBc3FX?=
+ =?utf-8?B?VjFIaU5LTzlIMlByOUc5NFhkeUMrRUg3RzJJNU5ZWmp1SEFMZ3hXTHhVMFNv?=
+ =?utf-8?B?UThtdmZJOE9NS0hDOTlTcURMaThDSm5kaCtSL2dUQWFPL1pMQm9YMnVEdDk2?=
+ =?utf-8?B?NHhBeXFDOGViNnhDWFd5T2ljV1RxMWxMdDJzZFlzRENReEt3YzZLR2lacjJL?=
+ =?utf-8?B?ZEtUMHNJcFI4VXdKa2twOHlpQ09qYUF1UUJRSWg5dktzZlk3M2xIYWZ6a0E2?=
+ =?utf-8?B?TGtFajVuNlFxWUIvbTVacVRkdTNUdHJneU1jRE5VVjZENXFLUVpkQ3NRNy81?=
+ =?utf-8?B?R2s5dmVQcjBja2RrY24vUmFuY2JyUldNczVRaks4ZDZrd1QxNHpPTG9kVWRr?=
+ =?utf-8?B?Zi9Cb3hMV3BhSHhMZitQSzI0YkpnaHJjRnd0NTJ2dllIdTFRRkNhSDJGMmRI?=
+ =?utf-8?B?ZXU0QWJTZGpSZmRUdkZ0dnZtWFZUS0JndFJsNmtDQnNSZDJHQ3NIZ3VRaE1C?=
+ =?utf-8?B?R2lyMFg4WTN3RDJ2L25FRjFSYzhCMEVSdDVQWjVIcGRpdHo0N1UvNjhsbkpH?=
+ =?utf-8?B?YkZoeDQzNDlpdUsveDdkS0phVVIrWkJpeDRUdDVMajJ5eStXWlVOTU5ISCtC?=
+ =?utf-8?B?ZkFjaXBKL21yZUpUMHNHb20zTnFGM0Y5NEQwakNWWHI1anNuaHI2ODdVR1BP?=
+ =?utf-8?B?T3RTd1FmK0FvcGJJQnVOUnluK1BNdERpajdsOW9vL3FxRXN1MVI3MmdhQUtF?=
+ =?utf-8?B?NmF2aGw5a2NETTU2a3gvcmE0Y3podVVkQzdWelZGVFhFa0lkdEhmc2NENFZB?=
+ =?utf-8?B?NXh6djA5ekxkUERmejB4VXAvMDVsTG5iMWxFamYwa09YZDdNTS9BS1hFbUZo?=
+ =?utf-8?B?YkZIdkNoT2prT2w3MDFBSUwvRVUxdURNd0JGZy91SWxOVEdDYzNHMFFjYld6?=
+ =?utf-8?B?d0szZ0d6a3pQWEUzL0RmdG56dG52YnlGeDhnWDNPL3k2bUlmaHk2YU5ia2h3?=
+ =?utf-8?B?N0hSQ2prajBTekVnRHNGWGN2cVN3NFY5MmIxd29McCtRSGJMN2ZEZkkrYjJz?=
+ =?utf-8?B?RkRteDZIeFlzaWluS0t1NjE0VDNJREFQL1BtbGtUMW1odlpma2w0RnpxTTk0?=
+ =?utf-8?B?L3RHYzh0ejg1SDZSMWYzVDQ4WEl0MUl0Y2FLS2pIaGdMaVMyNWdMZkJzckpn?=
+ =?utf-8?B?VDhkQWNHbFhGd3RJVHRtYVluVlV2V0Z4UG9PUWxTc3VRNzdUWTVnTm5zZ2kw?=
+ =?utf-8?B?Um84cU8wTDFYMHpWUkhxcXNhZ0JHZitIZVNyUVhOS3lkK3YrMDAwL0syMVgz?=
+ =?utf-8?Q?oV3cUBIzxuvh7shmId?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 100bda56-a844-4b92-6998-08df54df33df
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 03:56:13.6020
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /4OrzROvZrwAWVLSBve60YqtYZtBbXvd++X3F3qbNA2TUP8EuVMrSiy03XHoRzXt
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7656
 
-Add snps,axi-max-outstanding-requests (1..16, default 1) to set both
-read and write limits for memcpy. Leave peripheral transfers unchanged.
+On Mon Dec 7, 2026 at 10:48 PM EST, Zhiteng Qiu wrote:
+> NUMA balancing migrates one folio at a time. Since commit 7e12beb8ca2a
+> ("migrate_pages: batch flushing TLB"), asynchronous migration has used
+> TTU_BATCH_FLUSH even for these single-folio migrations. Deferring the
+> flush can leave the mm with a pending batched unmap. The next
+> change_pte_range() call in the NUMA scanner can then flush the whole mm
+> through flush_tlb_batched_pending(). Concurrent migrations can set the
+> pending state again as the scanner walks the page tables.
+>
+> Repeated full-mm flushes can prolong the scan, leaving
+> mm->tlb_flush_pending raised for longer. On x86, pte_accessible() then
+> treats PROT_NONE PTEs as accessible, so migration must flush those PTEs
+> too. On the test system, which lacks INVLPGB, arch_tlbbatch_flush() does
+> a full TLB flush.
+>
+> Choose the unmap flags in migrate_pages_batch(). For asynchronous
+> migration, retain TTU_BATCH_FLUSH if the current task already has a
+> batch to flush, even if it covers another mm. Query that state with
+> try_to_unmap_flush_pending(). If no flush is pending and only one small
+> folio remains, omit TTU_BATCH_FLUSH when folio_maybe_mapped_shared()
+> is false. This lets try_to_migrate_one() flush a present PTE directly.
+> Keep batching when more than one folio remains or the folio is large
+> or possibly shared.
+>
+> The bare-metal results below compare the baseline with v5 on a two-socket
+> Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
+> same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
+> topology fixes.  The benchmark combined pointer chasing and allocations
+> across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
+> pages.  For each seed, both kernels ran for 180 seconds with NUMA
+> balancing on and 180 seconds with it off.
+>
+>              Throughput (million operations/s)       TLB IRQs/migrated pa=
+ge
+>              balancing on       balancing off           balancing on
+>   seed       base        v5      base        v5          base        v5
+>   1013      17.41     27.88     26.85     26.98         207.5      29.8
+>   1019      18.46     29.12     26.60     27.08         199.7      26.1
+>   1021      25.57     28.33     27.08     26.85         181.0      29.1
+>
+> With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
+> across the three seeds.  With balancing off, the changes were +0.5%,
+> +1.8% and -0.8%.  The last two columns divide the system-wide increase
+> in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
+> in numa_pages_migrated in /proc/vmstat over the same run.
+>
+> Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.o=
+rg
+> Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+> ---
+> Changes in v8:
+> - Rebase onto mm/core for-next-fixes at 23762a6174f7. As David
+>   suggested, use try_to_unmap_flush_pending() in place of reading
+>   current->tlb_ubc.flush_required directly. The helper provides the
+>   disabled-config stub, so drop the local #ifdef.
+>
+> Built the x86-64 kernel and modules with batched unmap flushing enabled,
+> and eight UML objects, including mm/migrate.o and mm/rmap.o, with it
+> disabled. In a two-node KVM guest, the uninstrumented kernel migrated
+> a single page to node 1 with its contents intact. Traces from the same
+> guest configuration showed:
+>
+> - Writeback: in the initial async batch, the first folio returned -EBUSY
+>   without queuing a flush. The second page's PTE was flushed directly.
+>   The page reached node 1 intact and no flush was pending at batch end.
+>   The verdict uses the initial batch because move_pages() can retry
+>   the first folio synchronously.
+> - Eight-page batch: an earlier folio queued a flush. The eighth page's
+>   PTE flush was deferred, and the pending state cleared at batch end.
+>   All eight pages reached node 1 with their contents intact.
+>
+> In a separate 192-vCPU KVM benchmark with a 60 GiB working set, v5
+> throughput with NUMA balancing enabled changed by -6.6%, -0.1% and
+> +5.5% across the same three seeds.
+>
+> David's review: https://lore.kernel.org/r/67d6514f-13c0-4dab-82b2-58fb2c0=
+4d71e@kernel.org
+> v7: https://lore.kernel.org/r/20261205103115.2552729-1-qiuzhiteng@hygon.c=
+n
+> v2-v6 changelog: https://lore.kernel.org/r/20261205062847.2517357-1-qiuzh=
+iteng@hygon.cn
+>
+>  mm/migrate.c |   40 +++++++++++++++++++++++++++++++++++++---
+>  1 file changed, 37 insertions(+), 3 deletions(-)
+>
+LGTM. Thanks.
 
-X5 DSP DMA (405 MHz, 128-bit), 4,096,000-byte copies on channel 1:
-  Outstanding 1: 1175.693 MB/s
-  Outstanding 8: 2960.436 MB/s (+151.8%, 2.52x)
-These are X5 BSP measurements with equivalent OSR settings.
+Reviewed-by: Zi Yan <ziy@nvidia.com>
 
-Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
----
- .../bindings/dma/snps,dw-axi-dmac.yaml           | 11 +++++++++++
- drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c   | 16 ++++++++++++++++
- drivers/dma/dw-axi-dmac/dw-axi-dmac.h            |  5 +++++
- 3 files changed, 32 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-index bfd6d67a98e6..2bfe7f3041d3 100644
---- a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-+++ b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-@@ -134,6 +134,16 @@ properties:
-     minimum: 1
-     maximum: 256
- 
-+  snps,axi-max-outstanding-requests:
-+    description:
-+      Maximum number of outstanding AXI read requests and write requests per
-+      channel for memory-to-memory transfers. The same limit applies to both
-+      directions and all channels. Peripheral transfers retain a limit of one.
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    minimum: 1
-+    maximum: 16
-+    default: 1
-+
- required:
-   - compatible
-   - reg
-@@ -187,4 +197,5 @@ examples:
-         snps,block-size = <4096 4096 4096 4096>;
-         snps,priority = <0 1 2 3>;
-         snps,axi-max-burst-len = <16>;
-+        snps,axi-max-outstanding-requests = <8>;
-     };
-diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-index 940b196b69d1..04d50ebf2203 100644
---- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-+++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-@@ -122,6 +122,12 @@ static inline void axi_chan_config_write(struct axi_dma_chan *chan,
- 			 FIELD_PREP(CH_CFG2_H_HS_SEL_DST, config->hs_sel_dst) |
- 			 FIELD_PREP(CH_CFG2_H_PRIORITY, config->prior);
- 	}
-+	if (chan->direction == DMA_MEM_TO_MEM) {
-+		u32 osr = chan->chip->dw->hdata->axi_rw_osr_lmt;
-+
-+		cfg_hi |= FIELD_PREP(CH_CFG_H_SRC_OSR_LMT, osr) |
-+			  FIELD_PREP(CH_CFG_H_DST_OSR_LMT, osr);
-+	}
- 	axi_chan_iowrite32(chan, CH_CFG_L, cfg_lo);
- 	axi_chan_iowrite32(chan, CH_CFG_H, cfg_hi);
- }
-@@ -1446,6 +1452,16 @@ static int parse_device_properties(struct axi_dma_chip *chip)
- 		chip->dw->hdata->axi_rw_burst_len = tmp;
- 	}
- 
-+	if (device_property_present(dev, "snps,axi-max-outstanding-requests")) {
-+		ret = device_property_read_u32(dev, "snps,axi-max-outstanding-requests", &tmp);
-+		if (ret)
-+			return ret;
-+		if (!tmp || tmp > FIELD_MAX(CH_CFG_H_SRC_OSR_LMT) + 1)
-+			return -EINVAL;
-+
-+		chip->dw->hdata->axi_rw_osr_lmt = tmp - 1;
-+	}
-+
- 	return 0;
- }
- 
-diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-index d8dd07efe60f..518016f96e86 100644
---- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-+++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-@@ -30,6 +30,8 @@ struct dw_axi_dma_hcfg {
- 	u32	priority[DMAC_MAX_CHANNELS];
- 	/* maximum supported axi burst length */
- 	u32	axi_rw_burst_len;
-+	/* Memcpy outstanding request limit, encoded as count minus one. */
-+	u32	axi_rw_osr_lmt;
- 	/* Register map for DMAX_NUM_CHANNELS <= 8 */
- 	bool	reg_map_8_channels;
- 	bool	restrict_axi_burst_len;
-@@ -287,6 +289,9 @@ enum {
- 	DWAXIDMAC_HS_SEL_SW
- };
- 
-+/* Outstanding limit fields are shared by CH_CFG and CH_CFG2. */
-+#define CH_CFG_H_SRC_OSR_LMT		GENMASK(26, 23)
-+#define CH_CFG_H_DST_OSR_LMT		GENMASK(30, 27)
- #define CH_CFG_H_TT_FC			GENMASK(2, 0)
- enum {
- 	DWAXIDMAC_TT_FC_MEM_TO_MEM_DMAC	= 0,
--- 
-2.34.1
+--=20
+Best Regards,
+Yan, Zi
 
