@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817096;
-	b=adLVwNeYcgjuC/v/ynHSXM4QFoCCQ0G750GQc/NEhpfFVEj4exUNbYxj2iNxxynNKPhv
-	 7EQXQat3hghB3LazJm6fzWy3GJA1OYQoZlTRmnfQ2cYLYvWXjr5xj9HUBCACDqcGWere0
-	 e8g/5CDE6P69ORHhPsPadmXJN2StCKXZwD/LFbRqSa42Z5lOvWoJVw2XbKEgpW1Z56rTS
-	 3PE03vjJfVklIsh94jepBZ65bcObLoC54Fqbi6c++8Op0BjDZHk7HOVr0euf9MK/myRw4
-	 ldRp8DEkpTOZzlyIrOYB1ecFkNxIuUDTQ8+1w2dMdkbxFTZo+uD3zgRO7/h6xLVXJoA==
+	t=1796817094;
+	b=BuRrQJBrcgN1MoUtxQ71qs3yzvJydHLNpDENrfB1jeJXjiUGmNLmHrgXGAopvQUeNdTu
+	 fn6VtWNHhcUpxURfKf+9RVNBQYc1TtfSwyxAw0q7843m2RJ7sGL8Kk4E4a5vX0dR66pEc
+	 Q0fDNAjGsNbzPS9hXeGyhtCXdiLObI+UUNO1soJAr2d9HuA4PLOw+d0T9DwOvaia87YuL
+	 EHRszD4ozKh/UfA5Qdf7lJB3KZgavQbd3/3PzevL1Pgzar56897t7h4N/6GgMENFo6YKp
+	 RNBjmi2ACtmbMuWT1dIxZrAt3rXoVkhqDirZdTrP0BebhU+Uj+khWXX9g8EExW6o4RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817096;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0FtkPmwHFb5AvT2mXoAxwxP7ZCLY3e7/Ii9gzRt6NS4=;
-	b=F+EjTOC/f0EjVL/RBjFhp6Gw1vfQf3kqt8uTg1fVnC5LC1eTFtjrBcQtqvja34YepEaE
-	 GScehMcNKHiWJf7cX9JrI0lVAenfJGQxS7KQOdhcNoTXTbW8ufmnWrs5mePYsqgzMtnec
-	 tPTKMoflo4qQvU9b5lI9mhzIf7cE8FI8O9xV0qEWZ6UXYpazAulerWxX/eWMoh+0LW/as
-	 0FogRbQVMCjk9vO8lQhmFUBoXsL+SEP+hol30L/wO9dyd+XCOhgxbm6Iabx7URfmSwqpt
-	 GbKj7oOPSZSh0DZnUToUj1tlEsG9bAca5dl1ROlAI0xVnYuT9sICYvr/P2tBVbm5xwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817094;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
+	b=r3PcOsbktTJvjS53HqZUhQI/u7sUDCnUDTJy3AnirVl2UEGEPZWPynT+kcoeny0fRSN8
+	 Gu0QY3FzYPxMRRwwem5vU+PAca22Et01eF/oyQSQFqbCrfJzmHcBYSACxKIVeBWLEXAo6
+	 hn5XB+wSZCMFvEzCzrEbMqBX2aPVSCboXXKc/lJhJuejCXNqFz/PluowLWnfUIdhbstH9
+	 rTXYbNrWDSxLi/4SS5FknBCMKr6cvzOwpgbQgpf8dXQnzvLhihjm9Z2khkmor/yBIlGGb
+	 hQHnghAHtP+BACeaFRPwwb3wRk2RI1W5s5kW4N9B8b6Noj2ZC7jO99ixLEPevzEc1EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=RGrJdNeQ;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=cvJXLBQg;
-	arc=none smtp.remote-ip=104.30.16.76
-Received: from bg-hg.cloudflare-smtp.net (bg-hg.cloudflare-smtp.net [104.30.16.76])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9949606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:51:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9949606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B92606A31D;
+	Wed,  9 Dec 2026 11:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=RGrJdNeQ;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=cvJXLBQg
-DKIM2-Signature: i=1; m=1; t=1796817094; d=talkjune.com; mf=PGIxYXVqNGJz
-	dGVzdHZuamR6Mm9nenFsaWVmbWk3ZDJxZmsycWppZXd6M3gzdnY1cGxwamFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:WkZNJdy9+RURqsxdNfl0V8AmOqybbsgGBF3AyA+vYEjJwpc+F0Oe
-	BRYZ2S63dY33qemyUqjkxSS8N+LqUvCvFIHgReb9nmNmxtUwoSoNH5uNv14ZGMWq4I77eV0R
-	W79yCS+WIXG3JebaJt67s0+fEVkDOS7LKBX62T3Dq0R+nve2ZLjjoAXRsVATHEHCoVL+27KN
-	tAy5dbw4Xli+hAaJltB003CoHek2Omib6ziJnqqTd8Nv+AA/f8yp53tjw/nmADD8LBitwtZo
-	R5yoqKC9r9S5ZFG2AkXtpXI3Zi7FExnAywFFeKPfGPrpww8keI+BzXO5RkpIlIXeXMLXuxCK
-	QQ==;
-Message-Instance: m=1; h=sha256:Rl+beYHv9d//RoSSsneXnXMdXEVzTwARsd4V+ZC/
-	nk8=:AaoJccWSpJ9xFsMkzCLVqhwyVWyTQ+bYVSGumhTKTTY=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796817094; x=1797421894; bh=
-	0FtkPmwHFb5AvT2mXoAxwxP7ZCLY3e7/Ii9gzRt6NS4=; b=RGrJdNeQ6KJHZ0GXXhuI9F6c6lq
-	jJoxun3jfOYCFG2E9TVEUMuE6uoMPyGKQ00VefFR2yVRwo1KxAgU/JRoxku5YU5b0pXGwIGjwGt
-	JpwW0l6c2D8gBDL0DgFZKT2dWU0C2CU66EebOlwLSRud1D4eOgavsRehorAouuwSGf+z0x9+K43
-	0CVZSH4n6OC8XGI+OsvNbOjRuHB1OMv7unXf3A/ZnHGUbCg18+uVV3m638Z8rw5QNrM2eZ+1MAK
-	NevvAB7uim8gkhT4E+YmXgelLcSxpy5RHkLPXKT9j9fr+L10Ck9IrYWJDZhS9HtzKMsFb4IbJUQ
-	/qgF0u8K/3TpIJg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796817094; x=1797421894; bh=
-	0FtkPmwHFb5AvT2mXoAxwxP7ZCLY3e7/Ii9gzRt6NS4=; b=cvJXLBQgYqbj5ZpjlkXEt2TyL/0
-	7gAT4F9IAZSl4PT4m+v88k2zG20KeSLfKTcPdj3viL9iA9J02k6Nre6iUB1Cy+AcZHmjprBL9Se
-	e5s2f1c6wWfX6LdtkYA2NOpd125Tt0AYXjBrtKYrLwZJ6uxHhmHFruQIPV2HyN6S1NC8rEqp07U
-	dmOtzkEnQAWbE7gIpZFVdXuCmqHLWHDck0aQs9qek5GXRBSQNODuH820BhqBZ2MPIo/enwhoDjD
-	0dzOa2ffBnucYqcJ81jy6g6ox2g1IrWR+aPv7n+ahyrvNVtb3soJNFqy4Wots0k902wmuS3y5U0
-	xIVA9N/kan1t4RQ==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <V2yVUVemvtahptwAkEJnIKSuRF39AkGjdwfl@talkjune.com>
-Date: Wed, 09 Dec 2026 11:51:31 +0000
-Subject: [PATCH v2 2/2] dlm: check the length of a status request before
- reading its flags
-To: "Alexander Aring" <aahringo@redhat.com>, "David Teigland" <teigland@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com>
-References: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8625E1F0092B;
+	Wed,  9 Dec 2026 11:51:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796817093;
+	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=MCgX8waiQM2Jkglsy8/wNAToRqSBJIOhy4WSEajaoJePLoRIGAA7+Aj/ntVn+o21I
+	 yTg5B8qVucmI9NyWgYEbs+v89NO1/oTSJij4otU29/dShExfbm4IFJAmIK//u22Hmq
+	 zgaPdV2ovcW0LiZ7MTvRFZahTjtaNWmPC9SxiTVAv+3ulK2B3sr/eEjOaa+79K+4Ox
+	 fOboBir4X+bAWqMe1M+QL2K0YDcmEGyWXdUjkuzN7+GUIRJjaUr2WYmOlrRinmwK43
+	 bjE+ymMIfKHoOzJB1MQMcG+YhSKoS3UO4kKx35utEM5GZuXEence3qeMncCN44KYs1
+	 X/z06wk0Fi6wQ==
+From: Mark Brown <broonie@kernel.org>
+To: Yuwei Chen <2522445001@qq.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Garlic Tseng <garlic.tseng@mediatek.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, stable@vger.kernel.org
+In-Reply-To: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
+References: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
+Subject: Re: [PATCH] ASoC: mediatek: mt2701-cs42448: fix device node leak
+ in probe
+Message-Id: <179675261367.6344.5167220191796210821.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:56:53 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,62 +63,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=y+9PQ/+b13Tw1RNQpoJSd8D5y9zwKNwJa75m1gwCCno=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHQ7Wnj3S8zhLUn/5kXTtdwt4t6eWGIiebvln8aWLf
+ Y2649ktHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIITdGhumvG9/7lkzVzWgx
+ j9TqzWia9igxbvX5Igl9hvk3CmZdL2FkeJTv+kxB8PYLrntJuXImwTtrt7zy45jTMWHNmh0/2F8
+ w8AMA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-receive_rcom_status() reads rs_flags from the struct rcom_status that
-follows the struct dlm_rcom of a DLM_RCOM_STATUS request from a node
-with slot support, without checking that the request carries it.  The
-midcomms receive path only checks that a message holds a struct
-dlm_header, so a 48-byte request makes it read four bytes past the
-message.  They come from whatever follows the message in the receive
-buffer, or from past the buffer when the message ends it, and decide
-whether the reply carries slots.
+On Mon, 30 Nov 2026 14:30:45 +0800, Yuwei Chen wrote:
+> ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
 
-dlm_rcom_status() always sends a struct rcom_status, so drop shorter
-requests from nodes with slot support.  Requests from nodes without it
-carry none and are answered as before.
+Applied to
 
-Found and written with an LLM coding assistant.  Tested with KUnit
-tests on UML with KASAN that pass crafted status requests to
-dlm_receive_rcom(): on the unpatched tree a 48-byte request from a node
-with slot support, in a buffer of exactly 48 bytes, triggers a
-slab-out-of-bounds read of size 4 in dlm_receive_rcom() (where
-receive_rcom_status() is inlined), 0 bytes to the right of the 48-byte
-region; with this patch it is dropped, while a full request and a
-48-byte request from a node without slot support still go on to build a
-reply.  Not tested on a running cluster.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Fixes: 757a42719635 ("dlm: add node slots and generation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
----
-Changes in v2:
-- None.
+Thanks!
 
-Link to v1: https://lore.kernel.org/gfs2/4TcqVBIFvtkoT7pbh7mFx0Gi2D0mprxH23=
-Ek@talkjune.com
- fs/dlm/rcom.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+[1/1] ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
+      https://git.kernel.org/broonie/sound/c/2595e92913b0
 
-diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
-index be1a71a63..f9e63dd58 100644
---- a/fs/dlm/rcom.c
-+++ b/fs/dlm/rcom.c
-@@ -238,6 +238,12 @@ static void receive_rcom_status(struct dlm_ls *ls,
- 		goto do_create;
- 	}
-=20
-+	if (le16_to_cpu(rc_in->rc_header.h_length) <
-+	    sizeof(struct dlm_rcom) + sizeof(struct rcom_status)) {
-+		log_error(ls, "%s short message from %d", __func__, nodeid);
-+		return;
-+	}
-+
- 	rs =3D (struct rcom_status *)rc_in->rc_buf;
-=20
- 	if (!(le32_to_cpu(rs->rs_flags) & DLM_RSF_NEED_SLOTS)) {
---=20
-2.53.0
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
