@@ -1,68 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750692;
-	b=BaG1QrhP7QqMMiZqt70eY4EiubLNbVFiKiuKGJEH2RoEbi9soYLH2fGFJfP/llOhvPkj
-	 bS2Uyl/SxROgPXwf0TxmiTpf5gJGi1rVfiJMcsxFWDJ/CVxQmnA2odhG86BMYe8DZJdRT
-	 Gbqh/cRjyVP/S6g6PRqS1F0ay1wmVY3D3muJzhn1SMrZtMKmb6Zbw2FoWKLHTH+i7Wxxx
-	 4h6gbhvCIcjBAJFBJwHHkUNRPdWH9tz9cQbjR7gUjhS7TPOC3s/hatT0ogIJJKA5m/3vl
-	 deppNKl7NHfA3sBI5Bgrlvrp02MUuMekEEXax5UvrsU1tsGOzLiSq4Vt0iehNfJ2U9A==
+	t=1796750727;
+	b=x+B7Lrzk71C8b1oMJPKFbfqhA31/5Xbyyg/TNmDiEZXmDUIIeEzxihP7exdGrQ4/32RR
+	 yHnuJiwnAI8kv2+0hHLpDi5vWF1vwYRrqG2ak7P8zvuYVGOaK+rlVn4mKGkNZ/coSgE04
+	 IRzzVP2yZ9X1U/fsZhEqQED6MlGVcdkRGraF2FSfO9psvfuk4FCqH1LGetk20X17h2FNi
+	 LoNiGhXkNhksd0H2ZV0TeTYn2LgEXPf4o2gIJGVVwT8bLCzAfrNB49n3WMIG6+9w4n6kL
+	 VXz87i3JC94TFt0W9Fuend8xfb1HgOojuU7Ayngy9WFhiVuu71OoFDbZhLGXoKQI8pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750692;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=dAR63Vbz/MvQQQnSpJNkItEzgjA3M1/IvB5FJnsBLA8=;
-	b=3N28yW6DQq2zj44zOyuPN4LFNMf8rrTyr0f3l5l3b+ndRkQHLn+yv/4NSP4Mx3Sb2TRj
-	 jIeqQnVIiiwp/eFI5MbA1fpohxS5T+pjwatu9myVTazFovRvQulD2/B1E7+JcWvrIW9+i
-	 zDfe3GMliJ8rDqmCefI8Qanx02tn/q6H07bQWheJJoTRYd4VI+9Fr7OKtlfXOStSjrPE+
-	 NE95Ai0keaaGTODvpWxtIdQoL0YsOJUEP3HHpVQY0SXlqrNtjIi2SaF13yCzyGwNIfvcX
-	 tZgvEhuGSz4wffuePqkdcLI++CdTeN+WaTeAc7TkHL8kCKHBRHpR3Y5Upv8eaFasQXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750727;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=Gbr13ykrxuAvf5BfPxA1aPq4cj0YEl4ahQ9cQ4JLSno=;
+	b=jUAA+hW2RpF0LudVE00PpbFymKA4hJ82e8/IDnociZa/TqkJmXr2ixRSiGQyriVGurnM
+	 VNHlM4jFxLgH+PPwdFa064kGFrSSQ6DVke2K4GxplHDx+OwhmOuwaan8f4EahyiTMztnZ
+	 pSJhCJbhANpIcIzf7W+om7Z/MmKVXLINgkEhvVZhHn1IQ1CD3YnsjBpjsdwTWy1DoSahT
+	 y5+kP5o2OYhiB9joZGDHW6APeVQlgWioL1Z5f/E+ODBgiG3HzoSj8zSvL4tpIpiSY19Wc
+	 Dy6YfHp60umhYB3+bJGTy0ko+ajGGUVMO4zKbfi077zIIhI9EjC9KfO7i2NIvkOFnmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=nwD7cfYQ;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=bI13VMno;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B747B606A32D;
-	Tue,  8 Dec 2026 17:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B747B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32CFE606A31D;
+	Tue,  8 Dec 2026 17:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CFE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=nwD7cfYQ
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jkQnq5lcnzKpKS;
-	Tue, 08 Dec 2026 18:24:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796750687;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=dAR63Vbz/MvQQQnSpJNkItEzgjA3M1/IvB5FJnsBLA8=;
-	b=nwD7cfYQGvarrzoufV6WCGCXw1JoOPLyrh3SBUkmaGQ7ZmdyBtfDpMhC5Fhja7/j0pNihF
-	ob39tyjcpE4XW/DUuINMN4BApQWtfzhUkFNPBx92jId44l9vuTGCqE3QG2l7qLfmT0Fr7X
-	8kLgCtbvXMdWdCp5OCpVOu0g1aELPTdhaj/RwqZ4h2H+PyPX5UDg9ltFONY1uZbkb/dwgy
-	PPjXNg90eiT7T2j7UOkjq+zSB4gKTUikV+41AVCbR4++vht3zc4wEdamfnZcWv3O0KqqWA
-	6EoCGXB65AsoY0ejjs9GMAoBNNNl9lvLOixR3lcTxUjy51ml88agRj9mYBuEJQ==
-From: Manuel Ebner <manuelebnerli@mailbox.org>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	Neo Chang <YLCHANG2@nuvoton.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: nau8310: remove unused variable
-Date: Tue,  8 Dec 2026 18:23:50 +0100
-Message-ID: <20261208172350.2308855-2-manuelebnerli@mailbox.org>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=bI13VMno
+Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7BA291A018E;
+	Tue,  8 Dec 2026 17:25:24 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id A57892000E;
+	Tue,  8 Dec 2026 17:25:22 +0000 (UTC)
+Date: Tue, 8 Dec 2026 12:25:21 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Andrea Parri <parri.andrea@gmail.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH 0/2] tracepoint: Fix stale probe data in system call
+ tracepoints
+Message-ID: <20261208122521.4a7b84d2@gandalf.local.home>
+In-Reply-To: <20261208110502.166600-1-parri.andrea@gmail.com>
+References: <20261204153452.17096-1-parri.andrea@gmail.com>
+	<e9de6675-b1b6-438d-81ca-d4310380f80a@efficios.com>
+	<20261204155131.24670-1-parri.andrea@gmail.com>
+	<20261207143031.313818a7@gandalf.local.home>
+	<20261208110502.166600-1-parri.andrea@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,39 +65,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: yt9ih7633g76r7ydimgh6wxqcmqtkbuc
-X-MBO-RS-ID: d58a5fee945e882abad
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: A57892000E
+X-Stat-Signature: 8frq3ni59snk5w1o86tdba7zm5ip6y1b
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/MckIiNGXe511txNKMY7LRjp6bNW2/f5Q=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Gbr13ykrxuAvf5BfPxA1aPq4cj0YEl4ahQ9cQ4JLSno=; b=bI13VMnons2JU0oStdGBoG/+3yMrS4pWwLt56AQ/vzxx7S5Hq5jzi3TkH8YDm3niB5wZVzyz9dKebIHzu/Te725UEeqH1pj7RwTXCS7ee/W+MvwJU0HqT1Cqf/U/OCrkgH4MQ224LT3u5oSAx7yzFotltU22rKGErFopDZ/o/nQ=
+X-HE-Tag: 1796750722-115121
+X-HE-Meta: U2FsdGVkX18aNjM6X7XqrdSotP2Hu2eICuL7Mauih+bNvHtvn61AKHK6w7SCYis0CnhmXKdxVXETG8xyGsa71CivICmGkKpgTEUdKBnM0I2eSOy+AiwGeBbeHXXHntTJgE56LXWe5TpjndCVp3BMfNf1yKdU2qqC0PGqThKB3ptiSwqyR2Jb+uOdWWN50sOtaoiD5LH9F4JgXuH5sdNfPd3LjDhD7lEObi6paDlylXPShLy0asN3FEBQ0TkcfUxEnFBMzQKi0omnbrZYPn9MmCdIhxD8xJ/QALtJ5cHnHK693yJUzqc+tC8fvuMfds9iiX/pLVSmTiFx0Iv3kz0DbI6saqq2u1Vr
 
-Remove unused variable ret. Reported by coccicheck.
+On Tue,  8 Dec 2026 12:05:00 +0100
+Andrea Parri <parri.andrea@gmail.com> wrote:
 
-CC: Neo Chang <YLCHANG2@nuvoton.com>
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
----
- sound/soc/codecs/nau8310.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> Alternatively, the static call can be kept for a single probe: it stays
+> on the iterator until a call_rcu_tasks_trace() callback queues a work
+> item that switches it to the probe, unless tp->funcs has changed
+> meanwhile.  This is close to Mathieu's suggestion, but nothing waits
+> for Tasks Trace under tracepoints_mutex.  I have a version that passes
+> the v1 tests; it adds about 70 lines to kernel/tracepoint.c.  Would
+> you prefer it over v1?
 
-diff --git a/sound/soc/codecs/nau8310.c b/sound/soc/codecs/nau8310.c
-index 257b538f6b..3351522dcf 100644
---- a/sound/soc/codecs/nau8310.c
-+++ b/sound/soc/codecs/nau8310.c
-@@ -1311,7 +1311,6 @@ void nau8310_software_reset(struct regmap *regmap)
- 
- static int nau8310_dsp_fw_load(struct nau8310 *nau8310)
- {
--	int ret = 0;
- 	struct snd_soc_component *cp = snd_soc_dapm_to_component(nau8310->dapm);
- 
- 	snd_soc_component_set_sysclk(cp, NAU8310_CLK_ID_INT, 0, 0,
-@@ -1323,7 +1322,7 @@ static int nau8310_dsp_fw_load(struct nau8310 *nau8310)
- 	nau8310->load_fw_done = false;
- 	schedule_work(&nau8310->load_fw_work);
- 
--	return ret;
-+	return;
- }
- 
- static void nau8310_load_fw_work(struct work_struct *work)
--- 
-2.56.0
+I won't know until I see it ;-)
 
+-- Steve
