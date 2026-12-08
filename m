@@ -1,88 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695064;
-	b=Yh/5jV+taxg5PLaI8mn3EJ+XES/LmMEb2++UczlXzuX+fTHtnrtEnQs7hSng7DuF9Hya
-	 sriFYyQwYg6tnpmoXGJzb/FE2suXiN0BIKVrJg+wP/t/GskHuqk/U3sfJiyqMJmyO1iDt
-	 BsUgtdbmHWO5NbTD8VzjboNWiUT5kUheYu683YPyGM47n1ddZ8eq8v4xgCN2p7WiXMis/
-	 BxNEhRqdLTjWWLFqMRXwVQmoHlTM7rdI1Xjq2tCWS+Yl2g1hcbCMUPk3bL3XIh3himFQH
-	 4EF9yQw/1rZU6TY+OWokZfyySjT1fsWoypcFU4H3tJry5ekxAoz7Rpkx0P1rnj+dbaA==
+	t=1796695074;
+	b=nAmJLL2MiNfOUQ9cmJdb0IexLQEC18mr8BZVvs88LxaBdWLJ12NxEEscG3lADpYQ5YyV
+	 S72706wKIgXsyGMZIjpL6/CbpWxQ51ActqqTcY6d2GpLksxEAlFJ8nBaIYywZHLkw0xk+
+	 RfB4eA9WsOduapP9QCItXNA3yKp1/FOkrdKs3/3ylGJ0q3npK8l5ftdE4ugzvCOLyoowj
+	 epZim3u3GbUTRo2uzUoziBlsYe5HatU1xpYAYebOYZsdNcdT+19lgdXJA16v7MBTtChED
+	 JsKWVovgkZx9f1JIldsDt5tNtoD4abBbFyc1AvHApgBnGWVltTJIS1MiHCSWUMPTptQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695064;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kR1oON+fIflNhMkBPCccGDBgWadd8E1dAJaoPi07oao=;
-	b=j4beim0AQp5o7B9Ya7/RQV3Y/arCStx1x3Mg/1EwCh4LTPFnnM1SZKY1ppslzvpT193B
-	 DfND3Nd6MxMjfBlsMVN6RVE79MhHdjoEWFN09QWi0rv7etXLs7C39u93gXeVfgRDd5wdq
-	 yIZNcKv0uCKshXf/zPAkofv3bYsPB/2/o3p9kRkqu3S7cI0lekXHAQmadXoNFa5avcpg/
-	 9PPSPjEw24TIlRYJ82uvpM20p7napq1z5oE+J02bp51PM7irEaBKjE760f6SOJ/TqWwVu
-	 +JPJSGI1Y/jgX8DJYSR6TnhGKd0cjE6NXbWn0qbR7geIW2BX/YRsSfMAc2uKg5QMGWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695074;
+	h=DMARC-Filter:Received:Received:From:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=Akaj9GbEeGWllyBNX65CbCshfGoOEBSw7hCqXMACpIY=;
+	b=vCHKivqrTQwzPoI8qK4TAz8IYjb8mjMchxu6i6/jLAFzy24LgG1qRDN3PBJ2M86uJ+1e
+	 tN8DPZMDzg+8lUprPXw3hWfRDytsK24kWN3UFuRHD1ED6m9mKtpQc/g8YGXBy5hCSMawY
+	 XqY5bTRHwhH/6qEZ8sxwqeYScXmkDO7IX17v1Is3iL/cK63KQBjlzSnTY3uNRRsgPt5nm
+	 m7TiijUvhkTN1V27pz7WqM69QyjcGpQTAWUMIe2AtyTtSVE4Az4qgTxfcAelGSTNDV2j7
+	 FJG/8RPMOPbj8YiBIomktdEKPEiLjPDFfL16BWSilFc4l947eeuy/7MFqzZ9eOqBWwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=JjWocOaP;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975C9606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=JjWocOaP
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so4813271c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:57:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796695063; x=1797299863; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kR1oON+fIflNhMkBPCccGDBgWadd8E1dAJaoPi07oao=;
-        b=JjWocOaPn8897+xPpno9Nt9EjHjmthcz6quaTwXXDfv4nNloCisbELQ7cU78Q434Lv
-         +F9Sxze4bChTxs2TUMmOExE1qqIbkkup2FyCDV6B9jA9TLSczkDX+Jl/6cIGj0W8NsP8
-         T/yGdLJNP7rQmfHko0P3wjzewehOMuK6Un50c=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796695063; x=1797299863;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kR1oON+fIflNhMkBPCccGDBgWadd8E1dAJaoPi07oao=;
-        b=xzyCKVBoIAC8nZfBq+jIwYhT/kvajWhTBh1/HMr+A3cvq+SI5fETMi3GqMtIjjUmsb
-         HXuKfiyJtePmXXXTP78awecjUUeNMpUjuu95YoajIxRq64OTERW6JOpwT7mkQT97hZUV
-         WwI6WQZ1AWX/YYDFDkC+GXTzquiLVOJ5r+R2a0PaCzxfSNVGDJOwXoVu0dt4ZETlblM2
-         dXrlTwXnL/CcPTNJZKxOvQZQTMKB5+St8F9lORKrZ3FnNxO09LJPhFzV3cmzAY2S2SOP
-         t0thrQQTK8wnI6/HBSlB42m8qT6AgTIk4V5gBwgHL+B0ZxihPwEoMqxRXiUUsjwzqz2m
-         3x4Q==
-X-Gm-Message-State: APuU4Z+OhVhxDoF9lkoL/fk0lC/PbxCAljJRae84P5cgmS/aJI3xdi2H
-	cg/b1ZoFWq8AiCFLyk9F1taQag6sx7bSyk2tm8xvslhEE9bRNrGDQ1Q2RG53ZcvotVOsx49QTLD
-	J/WS8WQW2ow==
-X-Gm-Gg: AZFdTZfnBg4zC6xkB5eE3ZetU9KglTPM0TnimOB7+yLbYWw1j7WuPIYjlhqWwWMTCWk
-	a1fM/93FO1GlO7E18zLpAYJjwAWM+VslpXtXLBuXeEylYhl6GfH6HNk8zWVigdoTswzJSRwIaGF
-	zyhxOWYO4fF8kivuNsWz2mpkKXLXpT+y228h4ATIcgfh5R+iv0CvYStvlZ9nEu6ew9oPIbU+qyw
-	Bx/fBD67DmZ4kfkebtHVL7K/r0Nr9o9Sc6IvRxaN3wTbHPbZJHDUDyMT2cTXY2pMA1x7h9fjOub
-	infHd700QcfJNKzV5qjStqQ4MTIR2wC2cgNuVAtH93IW/opPCCPmwqDhS2PAgbh62Uvw0XHp3Wr
-	ihYwFNvRy4x8wmjSNK9GK9W2jacanWnEofcYmIsJ0gjuQFEcf6WbV8UUbJsulOyxsS8DasK0ky6
-	n3Vp/Itl1aG3Zx7x4jkBEhnmdh7j9BxcVeteyjSkjfmSu0yPL2runVEKVklppb34dEiSbOKs1zf
-	+hp8P03DL10P4BVeTJfvUnDpr6bm2Q5lW/LjboI2mj6UhFvjgRTTiBO2fyoTo4Rm/3I+/qJ3JVL
-	lXpYYYtm6JBspi50hAmZBFbNp1U6OteE9NooIvnC5LBqqWtFPxWDgOpEKe93CqJTsbHXU4wuC3k
-	iaESkUz9s5wcoscJG+rrPjBFS6YohAFTZV0jddb8lzQwFqFAp9QDS8SHpMSZRpPTx
-X-Received: by 2002:a05:701b:450e:20b0:16c:3408:760b with SMTP id a92af1059eb24-1b5d71283abmr12228703c88.32.1796695062599;
-        Mon, 07 Dec 2026 17:57:42 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm40001302c88.1.2026.12.07.17.57.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:57:42 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	ntfs3@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] fs/ntfs3: bound the client records copied from the restart area
-Date: Tue,  8 Dec 2026 07:27:38 +0530
-Message-Id: <20261208015738.3129989-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0204D606A31D;
+	Tue,  8 Dec 2026 01:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0204D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 8 Dec
+ 2026 09:57:44 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Tue, 8 Dec 2026 09:57:44 +0800
+From: Jacky Chou <jacky_chou@aspeedtech.com>
+Subject: [net-next PATCH RESEND v7 0/7] net: ftgmac100: Add AST2700 support
+Date: Tue, 8 Dec 2026 09:57:43 +0800
+Message-ID: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,64 +49,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Po-Yu Chuang
+	<ratbert@faraday-tech.com>, Eric Dumazet <edumazet@kernel.org>, "Heiner
+ Kallweit" <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "Eric
+ Dumazet" <edumazet@kernel.org>
+CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Jacky Chou <jacky_chou@aspeedtech.com>,
+	"Conor Dooley" <conor.dooley@microchip.com>, Andrew Lunn <andrew@lunn.ch>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=8562;
+ i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
+ bh=GnkuWWtCV/+UBiCfJUgOpSbbXyvnVC4S4fstWYTU1MI=;
+ b=eRirBe6wPV4GQdWOKVeI6qmJ9u+pm7/D+3p3U2jSIhbvLdLSPpH9Y35BoM9r0E/50a0Z0mJnU
+ CR5lj2DMzQLC0rqmniQ9rjrDXkz3lsPtxRvuN383tzV4gdd9hAC40E6
+X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
+ pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
 
-When the restart area's client_off is not offsetof(struct RESTART_AREA,
-clients), log_replay() copies ra_len - client_off bytes of client
-records to ra->clients, 0x40 bytes into a buffer of log->restart_size
-(the system page size minus ra_off) bytes.  is_rst_area_valid() bounds
-ra_off + ra_len by the system page size, but with client_off below 0x40
-the copy ends past the buffer.  Mounting a crafted image whose restart
-area has client_off 0x10 and ra_len 4048:
+Add the pieces needed for the FTGMAC100 driver to run on Aspeed AST2700
+systems.
 
-  BUG: KASAN: slab-out-of-bounds in log_replay+0x205f/0x8c30
-  Write of size 4032 at addr ffff88804e0b4040 by task hunt/9480
-   log_replay (fs/ntfs3/fslog.c:4179)
-   ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
-   ntfs_fill_super (fs/ntfs3/super.c:1470)
-  The buggy address is located 64 bytes inside of
-   allocated 4048-byte region (log_replay, fs/ntfs3/fslog.c:4167)
+AST2700 keeps using the FTGMAC100 MAC IP, but the enablement is not
+limited to a new compatible string. The SoC can boot with the MAC on
+ARM64, needs the Aspeed-specific RMII mode bit programmed when a port is
+wired for RMII, and requires the driver to use the upper DMA address
+fields in the ring base registers and packet descriptors. Those fields
+expose a 35-bit DMA address range on AST2700, so the driver must request
+a mask that matches the address bits the hardware can encode.
 
-On our 7.4-rc5 build FORTIFY_SOURCE caught it first ("memcpy: detected
-buffer overflow: 4032 byte write of buffer size 3984") and hit BUG().
+The series first documents and wires up the aspeed,ast2700-mac
+compatible. It then treats AST2700 as an Aspeed MAC in the driver,
+enables the RMII mode programming, writes the AST2700 high descriptor-ring
+base registers, carries the RX/TX descriptor high address bits, rebuilds
+full DMA addresses before unmapping buffers, and requests a 35-bit DMA
+mask. The high ring base registers are only touched for AST2700 so older
+Aspeed device tree register windows remain unchanged. With that in place,
+the FTGMAC100 Kconfig entry can be made available on ARM64 while keeping
+the existing Aspeed MDIO dependency for AST2600 and newer ARCH_ASPEED
+systems.
 
-Fail the replay when the client records do not fit.
+RGMII delay is configured at the bootloader stage, the same way it is
+handled for AST2600, not by this driver. Aspeed's SDK bootloader
+configures both AST2600 and AST2700 boards with the RGMII delay
+disabled and advertises "phy-mode = rgmii-id" to match, mirroring the
+OpenBMC bootloader change that stopped inserting delays on AST2600 so
+its device trees could use the correct "rgmii-id" setting. On AST2700,
+every on-chip MAC is likewise configured by the bootloader with RGMII
+delay disabled and "rgmii-id" phy-mode. Because the delay is already
+resolved before Linux boots, the ftgmac100 driver does not need to
+program any RGMII delay for either AST2600 or AST2700.
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+This series has been validated on AST2700 EVB and AST2600 EVB.
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Patch layout:
+- patch 1 makes the existing aspeed,ast2400-mac, aspeed,ast2500-mac,
+  and aspeed,ast2600-mac compatibles standalone, dropping the
+  requirement to pair them with the generic "faraday,ftgmac100"
+  fallback compatible, and constrains the clocks/clock-names properties
+  per compatible instead of leaving them generically optional.
+- patch 2 adds the aspeed,ast2700-mac compatible to the binding, with
+  its RMII RCLK gate, reset support, the "phy-mode" requirement, and
+  extends the clocks/clock-names validation to cover it as well.
+- patch 3 adds the AST2700 match data and OF compatible.
+- patch 4 programs the AST2700 RMII enable bit and documents why
+  netdev->phydev can never be NULL at that point for AST2700.
+- patch 5 makes "phy-mode" a required device tree property for AST2700
+  and fails probe if it is missing.
+- patch 6 adds AST2700 upper DMA address handling for rings and
+  descriptors.
+- patch 7 enables the Faraday/FTGMAC100 Kconfig options on ARM64 and
+  selects MDIO_ASPEED for ARCH_ASPEED.
+
+Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
 ---
-Needs a crafted image.  Tested with KASAN on d70570cf8003 (fs/ntfs3 as in
-mainline c3500c5ef648): 2 of 2 mounts hit this before (also with
-linux-next's fslog.c), 0 of 3 after; the rw mount now fails with EINVAL.
-The same image with ra_len 4000 (the copy just fits) behaves the same on
-both kernels.  Reproducer available on request.
+Changes in v7:
+- Require exactly one of "phy-mode" or "use-ncsi" for the AST2700
+  compatible in the devicetree binding, instead of unconditionally
+  requiring "phy-mode". The driver's use-ncsi path never reaches the
+  phy-mode check, and the binding's own first example (use-ncsi, no
+  phy-mode) was valid but failed the previous schema.
+- Link to v6: https://lore.kernel.org/r/20261112-support_ast2700-v6-0-238020bf46cf@aspeedtech.com
 
- fs/ntfs3/fslog.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changes in v6:
+- Constrain the clocks and clock-names properties per compatible in the
+  devicetree binding instead of leaving them generically optional:
+  aspeed,ast2400-mac takes exactly one clock, aspeed,ast2500-mac/
+  aspeed,ast2600-mac/aspeed,ast2700-mac take one or two, and the plain
+  faraday,ftgmac100 compatible takes none. Require clock-names whenever
+  two clocks are listed. Split across patch 1 (base rule) and patch 2
+  (extended to AST2700), matching how the compatible additions
+  themselves are already split.
+- Simplify the compatible schema from oneOf: [const: faraday,ftgmac100,
+  enum: [...]] to a single flat enum, since neither branch needs
+  multi-string matching.
+- Drop Reviewed-by from Rob Herring on patch 2 since its content
+  changed again.
+- Link to v5: https://lore.kernel.org/r/20261104-support_ast2700-v5-0-44057f4dde75@aspeedtech.com
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40bb5869..8241992cf77d 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -4175,6 +4175,13 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
- 	if (t16 == offsetof(struct RESTART_AREA, clients)) {
- 		memcpy(ra, ra2, log->ra_size);
- 	} else {
-+		/* The client records move to ra->clients, at offset 0x40. */
-+		if (offsetof(struct RESTART_AREA, clients) +
-+		    le16_to_cpu(ra2->ra_len) - t16 > log->restart_size) {
-+			err = -EINVAL;
-+			goto out;
-+		}
-+
- 		memcpy(ra, ra2, offsetof(struct RESTART_AREA, clients));
- 		memcpy(ra->clients, Add2Ptr(ra2, t16),
- 		       le16_to_cpu(ra2->ra_len) - t16);
+Changes in v5:
+- Pick up Reviewed-by from Rob Herring on the AST2700 binding
+  patch.
+- Link to v4: https://lore.kernel.org/r/20261020-support_ast2700-v4-0-4d36b40939b3@aspeedtech.com
+
+Changes in v4:
+- Split the dt-bindings patch into two: one making the existing
+  aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac
+  compatibles standalone, and a second adding the new
+  aspeed,ast2700-mac compatible, per review feedback that these are
+  two separate concerns.
+- Link to v3: https://lore.kernel.org/r/20261015-support_ast2700-v3-0-8d7999171ac4@aspeedtech.com
+
+Changes in v3:
+- Require "phy-mode" in the devicetree binding when the AST2700
+  compatible is used, matching the driver's probe-time requirement
+  added in v2.
+- Drop the "faraday,ftgmac100" fallback compatible requirement for
+  AST2700; "aspeed,ast2700-mac" now stands on its own in the binding,
+  matching how the driver already matches it independently.
+- Drop the same "faraday,ftgmac100" fallback requirement for
+  aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac as
+  well, per review feedback. The same EDORR/EDOTR bit mismatch applies
+  to all of them if a node ever bound through the generic
+  faraday,ftgmac100 entry alone; there is no evidence this has ever
+  happened in practice since ftgmac100_of_match[] has had dedicated
+  entries for these SoCs since commit 03a2aba50b2c, but keeping the
+  binding correct avoids leaving the same landmine in place. Folded
+  into this series rather than sent as a follow-up, to avoid
+  self-conflicting with a later series touching the same "compatible"
+  block. Note this makes `make dtbs_check` warn against
+  arch/arm/boot/dts/aspeed/aspeed-g4.dtsi, aspeed-g5.dtsi, and
+  aspeed-g6.dtsi, which still declare the two-string compatible; that
+  .dtsi change will be sent separately through the Aspeed/arm-soc tree,
+  since dt-bindings changes don't go through that tree.
+- Document in the RMII-enable patch why netdev->phydev is always
+  non-NULL by the time ftgmac100_start_hw() checks phydev->interface
+  for AST2700: ftgmac100_probe_dt() always attaches a phy_device
+  before register_netdev() can succeed, via a discrete PHY
+  (phy-handle), a fixed-link node, or NC-SI's internal fixed 100Mbit
+  PHY, and any failure in that setup aborts probe first.
+- Drop Reviewed-by from Krzysztof Kozlowski on the dt-bindings patch
+  since its content changed.
+- Link to v2: https://lore.kernel.org/r/20261006-support_ast2700-v2-0-36de51fb8066@aspeedtech.com
+
+Changes in v2:
+- Make "phy-mode" a required device tree property for AST2700 and fail
+  probe if it is missing, instead of silently defaulting to RGMII.
+- Document in the cover letter how RGMII delay is configured at the
+  bootloader stage for AST2600 and AST2700.
+- Simplify the MDIO_ASPEED Kconfig select to ARCH_ASPEED only, dropping
+  the redundant MACH_ASPEED_G6 condition, and update its help text to
+  mention AST2700.
+- Pick up Reviewed-by from Krzysztof Kozlowski on the dt-bindings patch.
+- Link to v1: https://lore.kernel.org/r/20260927-support_ast2700-v1-0-9f03f29d2c82@aspeedtech.com
+
+---
+Jacky Chou (7):
+      dt-bindings: net: ftgmac100: Make Aspeed compatibles standalone
+      dt-bindings: net: ftgmac100: Add AST2700 compatible
+      net: ftgmac100: Add AST2700 compatible support
+      net: ftgmac100: Enable AST2700 RMII support
+      net: ftgmac100: Require phy-mode for AST2700
+      net: ftgmac100: Add AST2700 upper DMA address support
+      net: ftgmac100: Allow building on ARM64
+
+ .../devicetree/bindings/net/faraday,ftgmac100.yaml | 88 ++++++++++++++++---
+ drivers/net/ethernet/faraday/Kconfig               |  7 +-
+ drivers/net/ethernet/faraday/ftgmac100.c           | 98 +++++++++++++++++++---
+ drivers/net/ethernet/faraday/ftgmac100.h           |  7 ++
+ drivers/net/mdio/Kconfig                           | 16 ++--
+ 5 files changed, 183 insertions(+), 33 deletions(-)
+---
+base-commit: 66726ba54a01a2951688a56f5eb4d13d063acbea
+change-id: 20260623-support_ast2700-68fb164da45c
+
+Best regards,
 -- 
-2.34.1
+Jacky Chou <jacky_chou@aspeedtech.com>
 
