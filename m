@@ -1,69 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726544;
-	b=XTpRCpBOLv7FSnvuywAugrlNE20gYD4gW8kYZFAYdcmOn0B71mQWQkMCHL54JmBINvtd
-	 HlryDVmnAd8CRrbkq9ANY+eEEBAeElzRXSZ8nEQxWxIZG2VgE70NVF+7cNl17Ghq1ip6e
-	 e46ZeKNQxiNqQN/2OzOpuOt85PUkWG0fhjMJvdtQk+QN7y+5ZLAJMqo+acXdhy9y4OkdZ
-	 BwV/pDFXZo6mAoPkAK14FWf++Ke49aF2OQKX59e+lX9WP7mChCrR17Q92VXOFJLro2IzR
-	 FtmI9JyJnUb1cJ63tORb+DPUIiN6nHiLZnx9YQi9VAiikz/QCmrnx7ykWzGlRSTPWlg==
+	t=1796726583;
+	b=dZ/ZoZz/SFeBR4lpn04zFOfe9I9xkPyXRun4OVbdm2Pi0DH8hHPB8zEEMJ2KcflU2Ir3
+	 gzZAVc0/8hbuIRZm22Ez4nYHSlXymikuRBmcrm35eAKQyqzWOdAETMhKVj7sNUlNqZc6L
+	 ei2pgB0n2HC0Zl4FU2Ckd3m0PQEY4O2bfEdVO9h2JYq7pj6jO+hrClo918sJeLXJ4mdPl
+	 VgmmPe3ki6A70PavquPqWwjwXbwTBupnHqKJbd90QN8cdRp77NQ4aOImZhR60OTF6PMxo
+	 cV+LzJ/zgL1oSVWNIwTEsZ5jybnsGEwPcZu78h6arEbPAAuv0kMuhVz/F/HQTv96LXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726544;
-	h=DMARC-Filter:From:X-Lima-ML-UUID:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XDRHVGe1sazeJFWOR/uCTDlYlO9RrvWzYRd+fMD2WGs=;
-	b=DV7nNS+/cgm1cn5w1cf8L+5UzVy9rmsApCOsGKHXCpZQiHoQmk5KAtIiifYwmH06vajF
-	 8WHU0KL2AL8M9163qdXlvUUn/MmAD+zvRG0U/GaqaFp/bfGH3LYMEXb6Ch3OcFfdyAGQg
-	 Y8VkH1sNUpihTS5+U8pLlHjcnx0rsFgTi6dTJcKIdk8fdEx20eOS5+wYhByGPM2tDy4eH
-	 NR/FdjxEZ0VEnjkDvGiIS7eIQ/sywqYSs2cxmMUj7ISyYFL4H/MMAVR6PvRAUk/LL/G/M
-	 pQZY7C8yHGZPoupNvWF3MUJ+E+37DyXsAOHJ0gI1qB3SN0ZPxKYNrdh6l3UqKGzgWcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+	b=gJdt7iS3//Fip8WkyMC4E/KLDT9wxoVbAfmSGaKgHm4v++VgXeb+R/XrXXtAgD6Khkkm
+	 cBht1fV+KZfXHB5o/gcEKSpt3zS1WpcpBB8LYvHSzjCp+D4Wd4aOkplkl1bkTY7+/zUlG
+	 qAEh4UW2imnU4FPCcZ5ms3OFvQVozdKlhdQJo8VlKSEbl59waZr/uvTH6JVyrQj9Ziso4
+	 rwjLYjYc8zYHBHiriZuCzMQQnHmbUvpRnEaGzT66mXpCzNVF54Ui2w8XYrdr1OIpB/Onb
+	 8TwGe6ZGBir6QpbE+TAvwKHzzGXHzxt8OFXPDETyMv7U3AgDg0xtuiU2QU0sAfsQmKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=deq.rocks;
-	spf=none smtp.mailfrom=deq.rocks;
-	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=EsvghiQz;
-	arc=none smtp.remote-ip=91.216.248.207
-Received: from mx5.mail-out.lima-city.de (mx5.mail-out.lima-city.de [91.216.248.207])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3VmBrv6;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C03606A31D;
-	Tue,  8 Dec 2026 10:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42C03606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF06606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:43:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF06606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=EsvghiQz
-From: Andre Eikmeyer <dev@deq.rocks>
-X-Lima-ML-UUID: cb572c5a-e983-4b7d-839c-ff1d2d1c1979
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
-	s=securedbylima-20251205; t=1796726531;
-	bh=CUo3KpginsyMFbrVfC25z0dJThEb2SDvtsEd2MESWbo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=EsvghiQz2Sh9RzGXGS40uLzqZFAwODjBKJD/7u6OmfmnDisl3PgjJTcqY5g3DTgtT
-	 P0SLT6iwNsaJ6dgxqg9YQIMVaY67LbNYxqsR+MQR6u9+pbi1rlb4ME84bF9lvFBem/
-	 N0/moyCu5hjSUXxqZZ+vjF6+mb2X/DjPLUnznQTbkL2xx0QbTeh5j208dCFcFvW8ZX
-	 gTAdjuvWBlVDn/7rJ+1zoFBbX37KpacjNDo5+aOrK3XE8OD39RXif/yF8RFdPYVD/H
-	 kaOBberqnBil3uv3iJ8To3dDnrw1OMxq9od9xbSZ1yXlOabXNqwAJ401WjKGaJg2jt
-	 jftbFJ2dxaykg==
-To: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org
-Cc: hpa@zytor.com,
-	linux-kernel@vger.kernel.org,
-	rafael@kernel.org,
-	linux-pm@vger.kernel.org,
-	lukas@wunner.de,
-	yu.c.chen@intel.com,
-	Juergen Gross <jgross@suse.com>,
-	Chris Paulson-Ellis <chris@paulson-ellis.org>
-Subject: [PATCH v2] x86/cache: Restore AP cache state while bringing CPUs online on resume
-Date: Tue,  8 Dec 2026 11:42:08 +0100
-Message-ID: <20261208104208.125856-1-dev@deq.rocks>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <58e11487-296b-4c95-b2e3-fbe60886a971@intel.com>
-References: <58e11487-296b-4c95-b2e3-fbe60886a971@intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3VmBrv6
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-389b2887035so469326eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:43:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796726582; x=1797331382; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+        b=P3VmBrv6RFamFopBrQIjIM5hnUodHOjOBkH0r6Z7tAE6nUMHe26P2iO5XJ3BdQbDEY
+         LYrDQ/HfJWEkOIGom0vlkW1RHsvXkzrz6vewt2rmx0X1LZqoXt4D5A7LurJDFZKsx6Xo
+         zVPiydTvaaAAnG+to/nVUDkRXUS1AWj5PibMLwevAb7n3WM58koEZfbNFX2MqnhKbsil
+         0rxHnDdbB30tJxEeNzbf4J1fmEobWm/xf2KD2YvpGCR0QzcXEMTysd49N5qce38SRGLj
+         renY0Tbp/OFepez1SiFPbEGF36libAhWEPfKgKuEw5CsB3i//r0rync1c2V7L9O5IXMi
+         zYUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796726582; x=1797331382;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+        b=t8wuEnqdP9g+TSDjm5tcngtQiXsVk0duIRjdWubtlizNb7zATmE4hj8VXvIEggyaw/
+         CyFjl80f9SPnJ9ijJ3hXRn2RpKukCXziQt7+Uc0ETCDKhNEJb/tI048IWGC8NJwgyTix
+         xyFNyTKSqRek5CoJZELgJb+KLW987TBatI7+iFZ1oGoU64G5Dv3GgXwDQVbXUu6cxGnx
+         5gMiPybEi7oZol05W2HD6w9gHuOhdza9EFQg4Bub1D2LsILa5MKNBN4t0AicUKyj4C6Z
+         cBOLs3SCsgScZwTDY1DDKdK8hq6LK3x5VxycvswkTebK3D5ZDMQN0wGxc3dxpH4Ew7p4
+         rRrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZ/zf1beVXJi8bXLC1pizSmpaOpSJ7iDiASXJFwh1XPZ8mwFc7BQycmGF+Yrrjus39e4IqqSMA31T6s4s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTtgpHvQWW3Nq2MkxVn1kYo6V960ssoHyn87G4n0ebFp+3uvot
+	BNJbePWhAk7W6zz3B71H/sSQucQkmPHP9dVBAFNw/sDm+oEvcZYIy/4j
+X-Gm-Gg: AZFdTZeVOcAbqMyoo6jXvv/IAq9WynYuDu4x7uuxU4Hu45wAAVxOmgQwm95DbfV3t6/
+	SVNavzdzaIVIJJt2JIvVvm2EpApOhWmfJIxcf7xrA9TXKJkN/iBqbZP6uc2KJwxaYFbBhKPlGPj
+	i6vUuVy+VDCZzKKxY+d4DD02mzEcn4lWEu1AuQy5nZgCJ6MnAr0MHaqYVBLjM3hOzuMnsE8Xr/X
+	w4KldPUwlYyRFVMrRultnpCF9U3K0cJA59Sc/Q63M+bIqbdJOzsCpM5+jE35aaHHLrzSwiZhLwd
+	whm4qp4SakzodGkzg/iILJbce2m5MOKymILAEUkIhlSlAjeTbYikYLJp12+QYO00DW40ZM0/SjQ
+	KK2yJjO+eKgyqaOlJ+W8eKl3tlg0Y5Fbb6yJbTCw7ntk5hdIXZlVNHH/LlVKGThd3mp3e04fwx0
+	w1RlXZ8qMyaJq7fNT1qNaBN2wpJNzRh/WYCq+j1mu0Tr6sB0+g0nV4K06sfBDrYdU8IHWXcqN9r
+	jGN9AgrO9I/90f1vlReohp+xjKKEqI35tfn+kcFlX8Xlrj/O0gH7ZZwXAkzLeeqKAFbp0ONTrAg
+	cHbjh4lSq2I1QSashgoorcHbxqXlSiGJBkVTwj2zLTWKdnPkWxr7OoIhz6HH1t/e0x6FevbRPNY
+	UYwwEOlMEOLUncHCZJn3ZG6UQBKQbcg9rmyTZFKQqJkCQo0mC
+X-Received: by 2002:a05:7301:d18a:b0:36a:270:ce76 with SMTP id 5a478bee46e88-387521b6831mr13664355eec.33.1796726582247;
+        Tue, 08 Dec 2026 02:43:02 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:414c:837c:494c:f447])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm51227157eec.20.2026.12.08.02.42.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:43:01 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+Date: Tue,  8 Dec 2026 07:42:32 -0300
+Message-ID: <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130011623.3475209-6-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,95 +119,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On resume, thaw_secondary_cpus() calls arch_thaw_secondary_cpus_begin(),
-which sets cache_aps_delayed_init. cache_ap_online() then skips the MTRR
-and PAT setup of each AP as it comes online. Once all APs are up,
-arch_thaw_secondary_cpus_end() calls cache_aps_init(). It runs one
-stop_machine() rendezvous in which every online CPU reprograms its MTRRs
-and PAT.
+Hi Alastair,
 
-The rendezvous goes back to commit d0af9eed5aa9 ("x86, pat/mtrr:
-Rendezvous all the cpus for MTRR/PAT init"). The SDM requires all CPUs
-to rendezvous while the MTRRs of one CPU change. Back then the handler
-reprogrammed every CPU in the rendezvous. One rendezvous after all APs
-were up was cheaper than one per AP, so boot and resume delayed the AP
-setup.
+On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> +		usbphy: phy@4100400 {
+> +			compatible = "allwinner,sun60i-a733-usb-phy";
 
-Since commit 0b9a6a8bedbf ("x86/mtrr: Add a stop_machine() handler
-calling only cache_cpu_init()"), the handler reprograms only the CPU
-that is not online yet, unless the delayed setup is active. CPU hotplug
-takes this path. cache_ap_online() runs stop_machine_from_inactive_cpu(),
-the online CPUs wait and only the incoming AP is reprogrammed.
+Following Rob's comment on 1/9, I've prepared a revised binding
+(not posted yet) that requires CLK_BUS_OTG for A733 and keeps the D1
+fallback.
 
-The delay assumes that the APs come out of S3 with usable MTRRs. Some
-firmware, including that of the Intel Macs, leaves them in a state in
-which the AP runs uncached. Each AP then goes through its whole bring-up
-uncached, one after the other. Resume takes about 3 minutes on a
-MacBookPro16,1 (Core i9-9880H, 16 CPUs) and about 30 seconds on a
-MacBookAir9,1 (Core i5-1038NG7, 8 CPUs).
+Your DTSI already provides the bus clock. You mentioned in your reply
+to 1/9 that you would keep the D1 fallback. The compatible in 5/9
+doesn't have it yet, so could you add it in your next revision?
 
-Drop the x86 thaw hooks. Resume then takes the CPU hotplug path, and
-each AP is reprogrammed in its own rendezvous as it comes online. Boot
-keeps the delayed setup through native_smp_cpus_done(). The boot CPU is
-still restored by cache_bp_restore() in restore_processor_state().
+    compatible = "allwinner,sun60i-a733-usb-phy",
+                 "allwinner,sun20i-d1-usb-phy";
 
-On systems whose firmware keeps the MTRRs, this costs one rendezvous per
-AP instead of one for all. Chen Yu measured the same approach in 2018 on
-an 88-CPU Xeon server. The AP bring-up on resume went from 2.36 s to
-1.76 s on average.
+I checked the A7Z and A7S DTBs against the revised binding on top of
+Enzo's A733 tree and your 5/9. Both pass dtbs_check with the fallback
+added, and both fail without it. This was a host check only.
 
-Chris Paulson-Ellis reported the same on a mid-2015 MacBook Pro and
-proposed to set up the APs right away when the MTRRs of the boot CPU
-changed across suspend. This patch does not add such a check. It
-removes the resume special case, so resume takes the same path as CPU
-hotplug.
+The bus clock part of the revised binding follows your 1/9. Would you
+be happy to be credited with Co-developed-by for it? If so, could you
+also confirm your Signed-off-by?
 
-Tested on a MacBookAir9,1, MacBookPro15,1 and MacBookPro16,1. With the
-patch the 11 APs of a MacBookPro15,1 (Core i7-9750H) come up within
-60 ms.
-
-Link: https://lore.kernel.org/all/20180319041843.28218-1-yu.c.chen@intel.com/
-Link: https://lore.kernel.org/all/20260204-macbook-pro-mtrr-resume-fix-v1-1-25fc4326d06a@paulson-ellis.org/
-Link: https://lore.kernel.org/all/aoCJGj8HixmJ9oaZ@wunner.de/
-Suggested-by: Chen Yu <yu.c.chen@intel.com>
-Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
----
-v2:
-- Explain why the AP setup is delayed and why the hotplug path covers
-  resume (Borislav, Dave)
-v1: https://lore.kernel.org/all/20261111123747.49446-1-dev@deq.rocks/
-
-After this patch set_cache_aps_delayed_init() is only called from
-cacheinfo.c. I left it exported to keep the change small. I can make it
-static and drop it from asm/cacheinfo.h in this patch or in a follow-up,
-whichever you prefer.
-
- arch/x86/kernel/smpboot.c | 10 ----------
- 1 file changed, 10 deletions(-)
-
-diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
-index dcbaf3f27..bb3fc9a7c 100644
---- a/arch/x86/kernel/smpboot.c
-+++ b/arch/x86/kernel/smpboot.c
-@@ -1251,16 +1251,6 @@ void __init native_smp_prepare_cpus(unsigned int max_cpus)
- 	snp_set_wakeup_secondary_cpu();
- }
- 
--void arch_thaw_secondary_cpus_begin(void)
--{
--	set_cache_aps_delayed_init(true);
--}
--
--void arch_thaw_secondary_cpus_end(void)
--{
--	cache_aps_init();
--}
--
- /*
-  * Early setup to make printk work.
-  */
-
-base-commit: d40169131a939bd22f44888ff15c5ba96d59cdd6
--- 
-2.56.1
-
+Thanks,
+Vinicius
