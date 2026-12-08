@@ -1,75 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796743513;
-	b=xupoinbW1NNLE48hUoE3FgGDr+hNeXSzgqKLTV5AEIjICXmqQjPn5xC2ll8jlpwHo5yY
-	 TGJuAQm1UNOpQ8VLD1qrYlGL3W1ZXdze4q/rkLdXupGjX9SWeNYOa6w0giCrpv+9Y1PLM
-	 SQnWFBCUnY66MJ5HXsy5xVddIEhKawC1TH8gbi7cbupBKW/5TLEqRP6FoPRSv24mjh1Ke
-	 sZ0dLq93quQOUPHnBaS2GoarOBwLUUzQSfWeHyg40x4M8NPf570s5ir5Dk8hTh+VHtKrV
-	 IuWf8alSXLojI0I8COAhl2We0Fo7SBfS1mtJ/EyegJqP2LZeonrEHXBBYUCVLkYZohw==
+	b=zYb/BTzakXauovV13f6JwpkzzUXPH4pWbqiai6Y6xbKu0rSYjAoWF2fZdHDjhVwovMgx
+	 kgfVHNhE1n16HwbclNSgvmvMRnia3V0A+G7lfD1+VMPZjWEuT1sKczI4heQICkUUUQSK9
+	 cd94jNYMBi+OwPnHIpvdwcE7wE7T8v/5MmqFCctfaNVE1I99EXHRK0R8I61j6bOTQrcqK
+	 Uo1rdfoWMZYsLFDt94JsuFo9zxZiEU2lQWsCwYpKVLyuE66OJEpzQgIM8sEk1blwDPhI2
+	 HOvr8YwyRA9T0nbjH+wbTpW97MXLlmyL1MXoVR2HSSrm0iHxCcRFDJlQN/8EZZNBj/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796743513;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=//wsayjXBCPSNKQaK5tP+ztxvbgPOUvACX9Ty2GpO5A=;
-	b=XEXAT4b8R6TeX2Anl1L4Fb9f4hL+XDWKPPKn8cgnNNKpaMBX3VUs4nXP+663uJ/viwda
-	 XDqtrKWWTxaOOxGfIkwKLtiL0pKeu67mB6X7pnVqmbB643fDIvBZGWPPm08QVbE4hKlHq
-	 PJJ5CV8xrIbzMPyrTtM5pJD67QUUUxAce26Y80kkZzHp2XX+XKUNxIyyqoDCiicDiZJp0
-	 zZgPXGFb8C2TvJdrns3zr/lxVIzxL1DHQBfjtFWekkCTPCiTjhkmg29/0rMWmN3nkBvem
-	 o4lppK1lU6eEhHDlxuPKxdubPQvpTAK1ylWLxcXavLrnTtgHrXR46cEXV26feVqm2XQ==
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=LfS+GmajxgOfUZsVtnBJkqkLVfur7k40RyVT7PZwNAc=;
+	b=KWexamLq+/qoCkm7lhli9b4g30G+/Hq7WH3Gk3yT0/1+YJXIHD2yqIUcKIvPUk+Omxu2
+	 2i9cLzZabUdBMtWjkgZDoDz3bQdTNTILlZbUhdAIdBpxkmOUTpuFoSsWNdlElXy8bwaUW
+	 pG1HJV4TJ3fdELiZ9qeHu5iHrHiPqedU/opNAsNv9dj580AqSNw1mf/qyCdLMKm1YMkUc
+	 QVcD8FNRlU3Vf3pyyYxVfWaDGAl4FwzsqKy7A5rpksVDjV94RAi0vlLUg6eL8oc226Cjy
+	 BfkiAvvOf1aVKtwTdBTHyJY7uJ3vls1I58W5rnmP6tUoXBPq3PckhYtOoFvrgLutTwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=eF6NgyOD;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=EcbIIfcw;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881E7606A32F;
-	Tue,  8 Dec 2026 15:25:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 881E7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E13606A31D;
+	Tue,  8 Dec 2026 15:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E13606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=eF6NgyOD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=//wsayjXBCPSNKQaK5tP+ztxvbgPOUvACX9Ty2GpO5A=; b=eF6NgyODUYtRsDbzDQa/De8Iyk
-	Jb9f8655ApMGCSGPICF04DPfTlDXRU98iwSp+Vn1+zFJvAYMqWJjVkwVw6+ySluHQNR47AVm3/Yx8
-	w78pFmTdtJpeHdz0qjsgfvMXFTrlyXLJFTvNq6q0tp0TR77LxLfAP7c85t87YZBh7s5Y=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xax3Z-003xB2-If; Tue, 08 Dec 2026 16:24:41 +0100
-Date: Tue, 8 Dec 2026 16:24:41 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Javen <javen_xu@realsil.com.cn>
-Cc: "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@google.com" <edumazet@google.com>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>,
-	"nb@tipi-net.de" <nb@tipi-net.de>,
-	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"daniel@makrotopia.org" <daniel@makrotopia.org>,
-	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
-Subject: Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-Message-ID: <3f57bda8-a032-4eec-a6c4-541f48a5fe5c@lunn.ch>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-3-javen_xu@realsil.com.cn>
- <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
- <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
- <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
- <442df8997b3e455894e44c59418822b6@realsil.com.cn>
- <0b501530-ee45-4bea-9217-d0c790c8f3a2@lunn.ch>
- <0e93995e54454161bb84d73361fa7a97@realsil.com.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=EcbIIfcw
+Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C046AA8B97;
+	Tue,  8 Dec 2026 15:25:03 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id C5D6D20010;
+	Tue,  8 Dec 2026 15:24:58 +0000 (UTC)
+Date: Tue, 8 Dec 2026 10:24:57 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Chris Mason" <mason@kernel.org>
+Cc: mhiramat@kernel.org, petr.pavlu@suse.com,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] tracing: Reject event references on coming
+ modules
+Message-ID: <20261208102457.04ff615f@gandalf.local.home>
+In-Reply-To: <1796742253.1.5864.0@kernel.org>
+References: <20261207201254.15208-1-mason@kernel.org>
+	<20261207201254.15208-4-mason@kernel.org>
+	<20261208085608.51ea3c7f@gandalf.local.home>
+	<1796742253.1.5864.0@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,42 +69,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0e93995e54454161bb84d73361fa7a97@realsil.com.cn>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: h7rmm8wm1sktpbyg3xwc3gc3giusi8g4
+X-Rspamd-Server: rspamout08
+X-Rspamd-Queue-Id: C5D6D20010
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19hncbr8LsdHI1W/YpN65SNgKKml2L+Bcc=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=LfS+GmajxgOfUZsVtnBJkqkLVfur7k40RyVT7PZwNAc=; b=EcbIIfcwhrznW4DHI/6vDiLDnO3TnwK/BEEsOxJadwkUbwNBoaEoGXzfV8SOINp5nPrL9UnSMGRisTzr1AxSsaohnUBqvKPxrHhvnuvRYhVB0frtr8573fYONCIk2PNmYdqBnqdj31/qa7ZfnaxCaAgMCrNBUWzorDvuPY0B6d0=
+X-HE-Tag: 1796743498-978045
+X-HE-Meta: U2FsdGVkX19hr4HfhVJTUrnItM1tu9+rvtiLMQSNMUN2wBySEb1pInD9WaIvUni69BK3WvQZ1YG92sN6wxYjp7C/WhawMT7FYB7qSGhGUK+RkuH1owx3mvOqBDfNrmbkDpnquGd3SMOhrkntEjSk5WJ0h0jsBfM8/FZHUzo8wYeEwcOocSorFSqD1CKjiFzIWCcwhjPRBv6MKid7sa9WlJobe2iFgKVjbi7XzOVGOmtwloOW/PDf9M48QU/jYMIEtQeaybfEvU5aM3cSRJlTxDdim2a2CySMZBC3El4rFjAfl2TCh/mypLG66PcizrY/BIsOtp2GM4GJnnhk+8wjkRdCm8gzzYjlhjPhH47qL0D/1dX9Qh3uOYQV4mc9Z4QhXMRkfndxXd/2QRNa/AaXqQ==
 
-On Tue, Dec 08, 2026 at 05:53:50AM +0000, Javen wrote:
-> >
-> >> But for single chip, the firmware contains mixed configurations for
-> >> both MAC and PHY. It has strict timing requirements. During execution,
-> >> it uses PHY_MDIO_CHG to dynamically switch the access target. The
-> >> sequence is interleaved and cannot be split to into two separated
-> >> phases.
-> >
-> >I can understand the sequence is interleaved in the firmware file. But what it
-> >not clear to me is why you cannot do the split at runtime? The PHY ignores all
-> >requests to the MAC. The MAC ignores all requests to the PHY.
-> >
-> >What goes wrong when you do split it?
-> >
+On Tue, 08 Dec 2026 10:19:31 -0500
+"Chris Mason" <mason@kernel.org> wrote:
+
+> On Tue, Dec 8, 2026, at 8:56 AM, Steven Rostedt wrote:
+> > On Mon, 07 Dec 2026 16:42:27 -0500
+> > "Chris Mason" <mason@kernel.org> wrote:
+> >   
+> > > --- a/include/linux/trace_events.h
+> > > +++ b/include/linux/trace_events.h
+> > > @@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
+> > >  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
+> > >  		return trace_event_dyn_try_get_ref(call);
+> > >  	else
+> > > -		return try_module_get(call->module);
+> > > +		return !strong_try_module_get(call->module);
+> > >  }  
+> > 
+> > Hmm, does this break cached events for modules? There's a feature to enable
+> > events within a module when it gets loaded:
+> > 
+> >  ~# cd /sys/kernel/tracing
+> >  ~# echo '*:mod:trace-events-sample' > set_event
+> >  ~# cat set_event
+> > *:*:mod:trace_events_sample
+> >  ~# modprobe trace-events-sample
+> >  ~# cat set_event
+> > sample-trace:foo_bar
+> > sample-trace:foo_bar_with_cond  
+> [ ... ]
+> 
+> No, those still work.  update_mod_cache() enables the events without
+> calling trace_event_try_get_ref().  With this series applied, your commands
+> give the same output.
+
+In that case.
+
+Acked-by: Steven Rostedt <rostedt@goodmis.org>
+
+> 
+> > I need to add a selftest to test this feature.  
+> 
+> It looks like your event-mod.tc already tests it, and it passes with this
+> series.
 > 
 
-> Some of the registers written on the MAC side are shared between MAC
-> and internal PHY. The sequence requires the writes on the two sides
-> to be interleaved in a fixed order. Splitting it into two part would
-> break the order the hardware requires.
+Heh, I should have checked. I was more competent than I thought I was ;-)
 
-O.K, so you have a bad design, which hopefully the next generation of
-the silicon will fix.
-
-But there are lots of other layering violations you can fix.
-
-I suggest you start by replacing all calls to rtl_ephy_write() and
-rtl_ephy_read() using phy_write() and phy_read(). Being able to
-clearly see PHY code in the MAC driver will then make it easier to
-move it, step by step, into the PHY driver. I think you can do a lot
-of cleanup before converting to phylink. The conversion to phylink
-tends to be a single big patch, so doing as much as you can before
-hand helps.
-
-     Andrew
+-- Steve
