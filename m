@@ -1,61 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.201.215.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721234;
-	b=4SZP+RT1UEXIoxnrLrueFXb/6TNA+aOiXgI4M6p5ansxjaf1cWAY7bkhoqPIanKqZr47
-	 ItLHoR/okmwqj+ux4UySS7IPx4nftFREJCS6yae7kAAz+6uCajoha/Q0YNijy5Y5PdCie
-	 I5AJ35rC++B+r/L0ZQd6jiKtLJMF8KuMJA313gkqxsdQReg4RDo5nkDZ1Uvs5LrqRFjAC
-	 TR53RibHEtPzMc4R8F6ZrMOnJW1fiZJ3crxBBwF9zTSGNH3+yjjRcuF0PapDb7sfaJVgO
-	 w4x+xnVO8YLZEO6An1cEww3bQJOkg0u0zuNBiZQIkBREhzDvJaWf42Na8qip9V3ejWg==
+	t=1796721338;
+	b=zefslX1DthuhAbd2cTtWqGSAlgKWrp7IIs2BNTSmiEdce0SWVfHPWFffwBUUy5Q3hfab
+	 ReeUGKEuJjg+lMJIkWkBNF+mAhbMyTGNck+oefebYcYS/bKR2ZE4NiP9PVzSshg4u0kbe
+	 9VYkp3uD0LhdxP/qdRRRrRt7nOscWl7W+wm0O3zo8+wNqaHNtFNUjLjHDwq+AE5XElsVg
+	 M9nA8z5zZ2wB0h6pii/ZgVzbFXcImJqc5yjnaNLR9Uxlrf8xjKAIZdo0O+bpT1qyVBce9
+	 l+MQVrMKwI5o5g3tfmA+H8+Q07OQc2gNl/UsXActklWkyttRJ9Cmkcs26Dhu5JtwsQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721234;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:
-	 Subject:Cc:X-Mailer:References:In-Reply-To:X-Virus-Scanned;
-	bh=NO2g/0fp/vVCTS0287kMZ4O1kIypQQ91XONt7ukJSEo=;
-	b=KAwgJIxSUb5SromcEEtpP1TqTAoFYMALk2jQ0WwELadfgDyYIaJsp4oj5FU8Dj06Ojty
-	 s/oBZne496OL83PV0H/l8VftoWd4HFRbDko1n8al1oncRTo8OO1O2JSSsHk/cVr9TvmbT
-	 6tKX74xdtaI6WlRxWYV8i91HrNpQ2lVSrjvCn+dfOOZFBQXeCq+YFF0Nc86KFws4LaUNY
-	 1XChdl71kuIUZ3MgpanILhhNImkKhBaZoKEbGrMoJ+GRGSUcDF+fYMoOrteYITGSaw7kW
-	 vGrTO1NztGrX6O09WWGm0C6HaAQuTp7TlpdHfW28SC51/GuTepvIPBMhzpweXORzlDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721338;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=+6GHt8U+JLf4LZ1+mqdpawVF3hlUZXDpe6BrhqMJfZ8=;
+	b=XDZDUUdJ9aTl6oYAxwV/jw4lSzTlmHvfKSpTNvT/bRH9LjF/291EuvkNig14/vVVICZn
+	 yxLQnuCBM6Zafbp91dCOODIfduM2KtMBhfFQz6z8MBIiStK/YdxV/ZCpqqHV6TrC7Ny7F
+	 yAwfiRy3P4sDpJB5yN8lTjnuaBchhlUfCtulKdrdR8tlRfm5mQkmpIcKKZsED1sDFoqMy
+	 DURnE93QItzi2swhBgEiVhwahX4PutG9udy+ziJ0jXB0RN+qpM+hygZftNXBFzWUQFj96
+	 FVTm9/mwgv677u8bAQceFXxDhyOFxkPGzEpkPbzr/NCHOUT2JR9PTbN1ttIQekFlvaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=folker-schwesinger.de;
-	spf=pass smtp.mailfrom=folker-schwesinger.de;
-	dkim=pass header.d=folker-schwesinger.de header.i=@folker-schwesinger.de header.a=rsa-sha256 header.s=default2212 header.b=ppIS69VB;
-	arc=none smtp.remote-ip=195.201.215.122
-Received: from www522.your-server.de (www522.your-server.de [195.201.215.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C471606A33E;
-	Tue,  8 Dec 2026 09:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C471606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=folker-schwesinger.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=folker-schwesinger.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=folker-schwesinger.de header.i=@folker-schwesinger.de header.a=rsa-sha256 header.s=default2212 header.b=ppIS69VB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=folker-schwesinger.de; s=default2212; h=In-Reply-To:References:Cc:Subject:
-	To:From:Message-Id:Date:Content-Type:Content-Transfer-Encoding:Mime-Version:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=NO2g/0fp/vVCTS0287kMZ4O1kIypQQ91XONt7ukJSEo=; b=ppIS69VBAlSOcEqsfYbWVF6cDk
-	yxTXD/N0gJOgdjwVcXKpQ8mQu2QUZFs60t2YbHCDkHG15uKitjoWWJpshKEc5/gQihB9o3x8s2PVM
-	GM291+vEy7loMAfIpaulZaPqv1WSYlPhIzpOOJJwTne03xMiwsFtm6+fHUUa2h6G6B4gClSFM2thr
-	aPnnieJoU7gJbJGbXulEFBzXPcaucgiJD7EyVcRr6n2EQ8uA65RtBtixhlxVfWudcsvLBZQ1wPqyV
-	/frOe0v+iv5FOJaM7EpFmwX/4I3Fu8e/D4a7iJ1Wt0GFqIl4fRqZ80XSS15HyIFmOaxenMEL09j8E
-	xc/jaWsg==;
-Received: from sslproxy08.your-server.de ([78.47.166.52])
-	by www522.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <dev@folker-schwesinger.de>)
-	id 1xarGi-000Pa4-2f;
-	Tue, 08 Dec 2026 10:13:52 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy08.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <dev@folker-schwesinger.de>)
-	id 1xarGi-0006mE-0g;
-	Tue, 08 Dec 2026 10:13:52 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9215E606A31D;
+	Tue,  8 Dec 2026 09:15:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9215E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 1530C68CFE; Tue,  8 Dec 2026 10:15:33 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:15:32 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Kenta Akagi <kenta.akagi@linecorp.com>
+Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Ibrahim Hashimov <security@auditcode.ai>,
+	Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org, gerencia@idkmanager.com,
+	mlombard@arkamax.eu, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] nvmet-tcp: fix stale comment on
+ NVMET_TCP_MAXH2CDATA
+Message-ID: <20261208091532.GB1483@lst.de>
+References: <20261207102116.70518-1-kenta.akagi@linecorp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,32 +51,18 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 09:13:51 +0000
-Message-Id: <DNF8IR4U297S.BNIULN1D32L8@folker-schwesinger.de>
-From: "Folker Schwesinger" <dev@folker-schwesinger.de>
-To: <kernel@nullptr.com>, "Vinod Koul" <vkoul@kernel.org>,
- <dmaengine@vger.kernel.org>
-Subject: Re: [PATCH v2 3/3] dmaengine: xilinx_dma: Allocate AXI DMA segments
- in ring order
-Cc: "Frank Li" <Frank.Li@kernel.org>, "Michal Simek" <michal.simek@amd.com>,
- "Suraj Gupta" <suraj.gupta2@amd.com>, "Radhey Shyam Pandey"
- <radhey.shyam.pandey@amd.com>, "Alex Bereza" <alex@bereza.email>, "Tomi
- Valkeinen" <tomi.valkeinen@ideasonboard.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: aerc 0.22.0-47-g11dda97675fe
-References: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
- <20261115-xilinx-dma-work-v2-3-681ed00c15a1@nullptr.com>
-In-Reply-To: <20261115-xilinx-dma-work-v2-3-681ed00c15a1@nullptr.com>
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207102116.70518-1-kenta.akagi@linecorp.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Mon Nov 16, 2026 at 4:43 AM CET, Jeff C. Jensen via B4 Relay wrote:
->  [...]
+>  
+>  #define NVMET_TCP_DEF_INLINE_DATA_SIZE	(4 * PAGE_SIZE)
+> -#define NVMET_TCP_MAXH2CDATA		0x400000 /* 16M arbitrary limit */
+> +#define NVMET_TCP_MAXH2CDATA		SZ_4M
 
-Tested on a Zynq-7010 (with 32-bit S2MM) and a Zynq-7020 (with 128-bit
-S2MM) with an IIO DMABUF client on the dma_vec path. For some more
-details see my reply to the cover letter.
+Maybe keep the "arbitrary limit" part?
 
-Tested-by: Folker Schwesinger <dev@folker-schwesinger.de>
+Otherwise this looks good.
+
