@@ -1,81 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710531;
-	b=gyFDjeY2H34x+eyLl6bpT+wGWA9GIn5lTNI1B6VwuhAx68rVmxiOUBpC7qLBygMXAaox
-	 Y5fG3yn5+hHtXunOj09Wd/pG9DdXDDf1P+nsHbh32RHPsFwj3n/cC6sigcgxUk7qGcFNB
-	 5XBAkQb8oqtvVJt9BZJrWudRRm0V8A8hAfUl2TNjsYk/qJMi3QItVcLVUByIOXzDwcKHV
-	 XalZPohOIXBlB8DPI46seObqYQeGTbiBjcqN20eb6+zNkBfYz9Orw8zLZ7HhsNzYw/4eV
-	 ZI5z8viaHo/h4wvHvAyhLKFA2Gg0xwkuWm90s5clwI2tLGfkbvM5tQzQoKk9a30DdUg==
+	t=1796710582;
+	b=nes6xbr74/vUFtSwZbv1TYbMrq0Uuc/3gF9TwiFrXxli2g4tvJ78Il7zcMiWMMcTfQdx
+	 QYmSOeMx8ETTzyrd1u1b5+fooLUoKTc+Q4jswmrV1DiVmHWmkj9XElyp3K23XR1G+hDx/
+	 4BWFVp3um4l+RgZE1JltdWs1uynZPtyKc2A8RdKML17KNqnLLyvSGRkQ4zkmLgm1djJs2
+	 WMyzN0ZhVCNlB4e/YjhmziIsGOwo29PtZ0RvHps89YBXHgPsyBtZrC8OjLfURhpdgCWbI
+	 zhdKB+5WnPM3u4lXVLBHiDY+f8ZppPay7cOlQu9WoluFMuX5JjOIq4557+hHxteBINQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710531;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=v8QHsxh3Pas8Ast5qa8LAJGVQoZkM2p7UVk3HoCBxDw=;
-	b=K+dgzcIb+TEdj3HSdQ/IqgD6sfA39V1p38uYeigIV7rS5omFL8tjKVkoKsl8lzMW1VRO
-	 jaPB59I5UBcAczpqzLv4Bw7j1MokcSMUkD4roOslHxUaCl0NH3llTYxK9MXDPyLKn0qYs
-	 Ko5ljAv5Zmxxz6s9/c9BwLluJrVYQ0l2YdHDzlTuESXxfraHE88Rd+ZricwdYEcISAX4S
-	 4YjNHyWdBKH08pSoAaiB738Ke94KGOV+bJhcpT053/0v+JMM/1ybuJJcEJU0BTfh52OX5
-	 9oiowuw9P2dOdrrXJiDHP8PWp7qdctpapBvd/BiHlEeyKPy0fcLgeUdO8gblyrMDEtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710582;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=1chAkehCU9aoU/Y0qdfhOFIocQI3irUP5+y34tdW130=;
+	b=rlKuNt/RIzCQ3g33n2v/KzYT9w3+jwfdJp1H9i5yNENPH2t6dHd3Sp322XiP4xw8ZvVK
+	 0hVV6Dh53U6+kG1jULj8OT/9BcBMtF1u72W0iSyZ4ZWwxDfcdwAKsU31/23nIpxvGR8rH
+	 rDtfZUHE7HJmw8DA0Xx42JhiKzwrShEXQGfcNViDaZPLxHqCsV1lMEUAOloBFoy+6rT8E
+	 PyIc2ULwcDH+kxfHAC3IGlqD4bngkuidIdMuG6pBOyWSaAM+hKBsk9H7krV2wk52ZN9Ot
+	 AuQPuUdBJ1Ahz5r4DS/Ds/2YtK7NpDwhesefLZyOGpbNAmZW3o6eBvj1nB86ZckGc5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=illinois.edu;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oK/30V3z";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8602D606A33F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8602D606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-56d3169ad31so63242b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:15:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796710530; x=1797315330;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v8QHsxh3Pas8Ast5qa8LAJGVQoZkM2p7UVk3HoCBxDw=;
-        b=1qi+VoyyfS5Lh9H1Cj4VkwtgN2RJCTTupyTlcbU8hX22zTqlFXxYxmwgTp6Mlz1m2X
-         2mISQG2lkioVWlkRlv2Rf+nbwBBItYucPXR8fISpj3OYtMcTW3G02eGiTchSvefP6ht/
-         KfEfuNK5q4kVctNNpmSaQmNj5JxHJdSmItEx4lRtFO1c4jm27JKbG0vv+nv4otv30WDn
-         eA4G6oJoWE1kqF07iNYDT8Lhm+kj2rN6ElkD0zKgcckGEpR4FnLh4OWlum9SEqKWiT/w
-         5F0nCiEqf/QJ/PWX+wtv51N8CCGO0rfWAaK/XsNinleTXNtv+uSjI/cKS3XAm1yEeUfs
-         YhCw==
-X-Forwarded-Encrypted: i=1; AL+hErFnYd5256NgQDLGQ2QldV1qfyhEBDoFEHCsZVvMP2O8l18wdk/fOHhu2CDwCq5564kDBy0tP4C2qD3M2cM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kkFXtBe0SEbdl61N/EQsc61WbM85JhGAJ0FyHoA8j4mVjP223
-	8bNUv05Zb4z1Zs5cUn+9QC5DFttAAxnt0hhPyVyQzUeCjrlE/r+cnFvL
-X-Gm-Gg: AZFdTZfps8K4wGcc5EfDkuM2aTv5KoL/bpLL61P+07Pr/TbvZHS2I8XcrmZPtcoSmMf
-	E/5DRRC3T+TkN6yUrqeSG/fWfXxg1OrUNktdTcGF1Gvm9XZoNj0vhWeiTs/VnXXAJ0ACXWxnrwm
-	sOvbE3LSqu7e49NCX49SAao5JmdwlEB17wP/pe+uNFXWoqvSxYsy+20rcAnnaUyezIQp9TmOxBF
-	vcGZSkHGja7ja/Zwkco5CsIfqWSfDlUvqnOhbP+BphypZ8QxQ3D0+Yh59yTyd+m7Ok05+XvarHY
-	lhPRrtj/sIoPnppzte47/a55yRLPy71GEGs/uWm/Ng2GSe4ZPwCS4dYc5i7bGfavt0pntL3HAOo
-	cqStL8eUq/WoxHtsGCF5dqAA6h9X0WfkKxibH9NRtJUkcnVlXpnHt7M3CDiRmC7o95YAJ420vMM
-	exKRnrbdrrGvVmX+NjO4AJrFIXEV4TqsynaWy1SKipdvhMt7OMvdT9poD8nTZzwyDPzkn96NjAB
-	mx6F9sJ2RVTIdS6XxXk0aozMmHplQXqzz6AHk6NESRdJ/lhp1mcq7IfOx2NMX0RWEIS4M+KL3j/
-	ITRoHAb7IfZwWYEkPY/oj3IfqQ==
-X-Received: by 2002:a05:6870:961d:b0:4a7:1685:49f0 with SMTP id 586e51a60fabf-4e3d5d34a21mr10736622fac.11.1796710530494;
-        Mon, 07 Dec 2026 22:15:30 -0800 (PST)
-Received: from ise-boba ([2620:0:e00:550a:eb33:cf13:bb60:3a33])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3c1443901sm9152236fac.14.2026.12.07.22.15.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:15:30 -0800 (PST)
-From: Weidong Wang <weidongw@illinois.edu>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zijie Zhao <zijie4@illinois.edu>
-Subject: Re: [PATCH] serial: 8250_pci: don't re-enable an enabled device on resume
-Date: Tue,  8 Dec 2026 00:15:29 -0600
-Message-ID: <20261208061529.1263976-1-weidongw@illinois.edu>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112-c3-n108-v1-1-d48f8da5894e@illinois.edu>
-References: <20261112-c3-n108-v1-1-d48f8da5894e@illinois.edu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C37E606A31D;
+	Tue,  8 Dec 2026 06:16:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK/30V3z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0EF1F00A04;
+	Tue,  8 Dec 2026 06:16:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796710582;
+	bh=1chAkehCU9aoU/Y0qdfhOFIocQI3irUP5+y34tdW130=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oK/30V3zKgqpb8U9oUztGg15tbC+903Vf1HcGMnDaC/c9xNw4zD88GQa/1pc2iQcQ
+	 OA3vCcjloFXil7+TSOLR4SGhqM6zsgVa7IoPj9IKrmHqBsvAMFndPJYpJsgUN5Raxi
+	 XfjvnI4DVhMfGMnsrNUd/A0j5S43kG+HhsC3uctRWhAnXTektO3/n/VKdkU5mJmAMt
+	 CeH/0cVgsCRb4b5EC/rt6eDoMCJ8vMdRqtqLgir4h7/hmwTKtVENYZX+6h/5xwkRro
+	 Fjlvy1CqJ0wUWuUTO5rUTK7JEeux90fQbVkmQdduO3tqaea5VzTh0wVEHpOzmU+L6O
+	 wOXf8Z8AFBY3w==
+Date: Tue, 8 Dec 2026 11:46:11 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Alex Elder <elder@riscstar.com>, bhelgaas@google.com, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com, 
+	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Andrea della Porta <andrea.porta@suse.com>, Rob Herring <robh@kernel.org>, 
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
+Subject: Re: [PATCH v4 2/2] PCI: of: introduce
+ of_pci_update_endpoint_node_ranges()
+Message-ID: <axeedeKSr-6sZ45M@debian>
+References: <465a7126-ecd8-4bf7-ac8e-acdc068176aa@riscstar.com>
+ <20261208001221.GA1519947@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,12 +63,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261208001221.GA1519947@bhelgaas>
 
-Hi Greg, Jiri,
+On Mon, Dec 07, 2026 at 06:12:21PM -0600, Bjorn Helgaas wrote:
+> [+cc Ilpo, resource assignment expert; thread at
+> https://lore.kernel.org/all/20261105212412.591931-1-elder@riscstar.com]
+> 
+> On Mon, Dec 07, 2026 at 02:56:51PM -0600, Alex Elder wrote:
+> > On 12/5/26 5:34 PM, Bjorn Helgaas wrote:
+> > > On Thu, Nov 05, 2026 at 03:24:12PM -0600, Alex Elder wrote:
+> > > > Commit 407d1a51921e9 ("PCI: Create device tree node for bridge")
+> > > > introduced the PCI_DYNAMIC_OF_NODES Kconfig option, which creates
+> > > > a devicetree node for a PCI bridge as part of pci_bus_add_device().
+> > > > Its successor commit ae9813db1dc5a ("PCI: Add quirks to generate
+> > > > device tree node for Xilinx Alveo U50") shows how to use a PCI final
+> > > > fixup quirk to also create a devicetree node for a non-bridge PCI
+> > > > device.  In both cases, of_pci_make_dev_node() uses an OF changeset
+> > > > to dynamically create a node populated with appropriate properties
+> > > > and apply it to the live devicetree.
+> > > > 
+> > > > The dynamic devicetree node for a PCI device will include a "ranges"
+> > > > property, and a new type of 3-cell address is introduced for use
+> > > > within an endpoint.  The endpoint's ranges property will contain a
+> > > > range entry for each of the endpoint's BARs.  The "child address"
+> > > > portion of each range will use the BAR number in the "flags" (first)
+> > > > cell in the address.  This allows addresses within the endpoint to
+> > > > be expressed relative to whatever address gets assigned to each BAR.
+> > > > 
+> > > > Unfortunately, if a PCI endpoint device had a devicetree node set
+> > > > up statically, its "ranges" property (if present) will be static,
+> > > > and it cannot contain the addresses assigned to the endpoint's BARs
+> > > > during enumeration.
+> > > 
+> > > It looks like this can update the DT "ranges" at the time of
+> > > pci_bus_add_device(), but what about BARs assigned by
+> > > pci_assign_unassigned_resources() and other later changes like ReBAR?
+> > 
+> > This is something maybe you can help me with.  I was quite a lot
+> > for me just to track down why things weren't working for the
+> > system we were using.  I don't really have knowledge about when
+> > BARs have been assigned at different times than this, and if
+> > they are, whether this issue would arise.  The code I wrote
+> > makes this apply *only* to PCIe endpoints, and *only* if they
+> > have a "pci-ep-bus" sub-node.
+> 
+> The pci_bus_address() in of_pci_build_prop_ranges() (previous patch)
+> computes the bus address, i.e., the value in a BAR, from the CPU
+> address in pdev->resource[n].  pci_update_resource() is where I would
+> start looking -- if we change BAR values, I think that's where we
+> eventually end up.
+> 
 
-Gentle ping on this patch. It still applies to tty-next.
+pci_assign_unassigned_resources() assigns the unassigned resources for each Root
+bus hierarchy and it not called directly for DT platforms this series targets.
+But for DT platforms, pci_host_probe() is already calling
+pci_assign_unassigned_root_bus_resources() directly for each Root bus during
+host bridge probe and it assigns addresses for each device's BAR. And once
+address for BAR has been assigned properly, it is not updated without ReBAR
+dynamically. But none of the PCI Endpoint devices supporting this pci-ep-bus
+topology has ReBAR capability I believe. Atleast I can confirm for TC9563 which
+is targeted by this series.
 
-Thanks,
-Weidong
+So IMO, we do not need to worry about BAR address getting updated dynamically
+for this series. Maybe worth adding a TODO to fix it in future, if we ever end
+up supporting an Endpoint that exposes its internal peripherals over pci-ep-bus
+and also supports ReBAR capability (can't imagine why someone would do that
+though).
+
+- Mani
+
+-- 
+மணிவண்ணன் சதாசிவம்
