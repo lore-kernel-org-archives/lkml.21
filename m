@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736861;
-	b=HVcJx+fqDtxdlEEoJxk6hGTo3W1ogPoqdCMVXqosHkq1OWJmRvJGhxQrlYHpYycfO8dD
-	 o+S2Q9pNWmINCXP87F3WoMwSHL+oVwW7sMHJ2vKioQYHo3hOYa2dBs99qaalozawnX/Rb
-	 IcPJwPd2YupxJVInsPPWrA31WFyMYrhSxqvpoJDRNE/9nsfe/w1Kfc90VGmFF4PISC2/R
-	 lhebWQhfdf5vLwUccd3srGwoFGNrnuas7ucWTKW+wvs6mWLzbZccUexcws0/BYZOf/Fuo
-	 xsSArlsI6YVkqcmhKMUimyJFGnKdm7d/gox0CsseW+ra/qOORV8N0ff9J3rcIKU9kCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736861;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=l9zozv5JyqBcbbXcH2U71IGjr4cE3F6E7V8WFwY7tT4=;
-	b=obiuxdGrWRsxt6zo/6GuqOODqJlqSbilfsnjDLtVxzZAMYWVm7t54MW+Pe/ZJH62if3h
-	 V3apkAtcLUBWae0d/a7es6EuqhZhNxqoleyQRa8vRaBne0Sgw4QQBnsAo1Rr4KJ2EJgnJ
-	 7V6MH2L9uR6g46to3N32avblx53UIhe2GkvbClGorjzj4LILGCaKP6zk3x2yFZL+uxIP4
-	 GpMKP/0DAiw9PRXYG/lYslylvbm12g+A2H5M3Bg2ge/zzXQkOqFaSdliQlKWuhg8UUrFp
-	 b5BJrweY1BfOO+GrDMAQJdsRmEbNu7vkuKqyHGocRxSppoCamq2lviXwoi6FVaan2hg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ1mnmCw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796736898;
+	b=bgbMFosm+7TUGqJqQvR9Q8yyFPt0NkuU0ds8NeUs0/yl3aB+icsxudlaXmoFSAjtsuCO
+	 fASFEmQNupkX17qOEdynP1pE+02d89UATC4G5V0AN5VLdC+tT/FWTnz9hMZXlSYkts4K0
+	 eM8JwiachgObEVxN9pj/82jTNVnaY2VhMiYQ1JsS31k+reGyhImJBwN1AaF1iVx3NxMB0
+	 txbF2PumVFWDQzZWLEmcPGSXqTsqlSUwhw/MD102avS7f+yqhtrAl9wFeLu85OsLwyJUv
+	 xmcSSYUMDcQ8ba3PYRRxFtiH0NzZlQc9ro4cJwHF1yLmeU5PmSpThjTS9NlNWtWVV6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736898;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Qn7ce+fCHPbIUzZVse+8UfgO83t1sQsKALCn60NxK2w=;
+	b=xtAVCSj9be59PdPbmcu0eWdQpgb8xnUu1g7FQEYff1/jPp8KFtYTZ7CGO6A4FOHSSxqV
+	 OocHUA66f+lnq4v9Ebx9hhJYpEyUNL13ydcoO+0i5AZzIdRUnA0qL+BGXBpZ6vetZO2oa
+	 TTLK/1ueKH94Cn36AzL2mcrIdZSXDxT905mOhfnR0EigMhSRovIkpIdc3cnGRmqPsCh0B
+	 tXFwnFLff/k4xCUD9Spf6znly09GWDd7PcDqkCuDEnbafq9pC7xN/FuprXkwqS1D7rLJo
+	 Y79d0L2HDkgchprArj01ZivNmHJBKEbtq/CmC7f7S/LA4HjJNVVw90YaeYoDLfyPezQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MxnubO3n;
+	arc=fail smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CB8606A32D;
-	Tue,  8 Dec 2026 13:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4284606A338;
+	Tue,  8 Dec 2026 13:34:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4284606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ1mnmCw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D873F1F00A06;
-	Tue,  8 Dec 2026 13:34:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796736860;
-	bh=l9zozv5JyqBcbbXcH2U71IGjr4cE3F6E7V8WFwY7tT4=;
-	h=Date:From:To:Cc:Subject;
-	b=oQ1mnmCw/VBJezQGFJMMwa1opQ7LpEdQ1gDfHgS4w94G8o8caPtnu1uFHaeoq/Qdz
-	 73cnjxoV3pPhDl0IZqNgqH3axb5a2AGnMQKPtcOPc/TxI89Oj2a1FNLJEHjFSTY0DT
-	 DVFoEMeWn8lPwKQZY5CA8C/N8Rcwmb3JbFCfSs0HP/ubAviijmISmg6JVwc5d/C+KC
-	 jAGo2exlRKR81A61Cy5bhM3gqR/VpqJXDN20ahlTSiesXrXS0tRVYhTqV8YIMv7yuM
-	 YS87sPJwuFbx5hUeISfdz9WtGSD3H4vk2CsmlKnKpKeoJ6zqqsFFAAjbPG3zqs1Kk4
-	 l1hcrYBzlPFdQ==
-Date: Tue, 8 Dec 2026 13:34:15 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>
-Cc: Daniel Zahka <daniel.zahka@gmail.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Todd Freed <toddfreed@meta.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: linux-next: manual merge of the net-next tree with the net tree
-Message-ID: <axgHV6Q8up5BHe5L@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MxnubO3n
+Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
+	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 56A41205C6E;
+	Tue, 08 Dec 2026 14:34:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796736896;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Qn7ce+fCHPbIUzZVse+8UfgO83t1sQsKALCn60NxK2w=;
+	b=MxnubO3n/6H+f6vMSofGxywH7Dej7vJMrDIME/DoJvwIfl42CPp4Lbj2bu80uZMp1mH1XD
+	PB9dwj2pfUaxZqAhQb8f7TDgfXgp2WbvNckxwHZasYp6nOYfplQLQFBFVvID76CaSAm5D2
+	pazukfvfsF/JFOeGq+vQqyk56ftgH5Trme6vQEIgltrEY9fHGrI/aVH0YG8EtBRRs9HRJz
+	jpOBGVZnrneJ7++kITEcfWl71rLU7kxv83dJdlJFFTpV2SHNazG/VCGd1PeD/7fr/Jk0h2
+	YkqZZD64bK0ZqA8dbIDsETrch+yD71BHxwBiLCkN/mtgx+YdnI6jvuUkv1qpNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796736896;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Qn7ce+fCHPbIUzZVse+8UfgO83t1sQsKALCn60NxK2w=;
+	b=CrmCs1WqkTniVbrYas1hBxyEt/oD/QqKZF+zLKUjG7IteeQbRHjBxnhU6oVpY2nz0hSnFr
+	JwcGIe6F0cjW5Dcvl0jEsfoxdag67LRFEOJxgWHN1jQ/5lT46zMh7O61WqYVp6rSqsb7n6
+	XmoOIu3nuDftyd3lYMBL45muu5P6+UgrnVP4203nnW+nV15TRMQtRvSJ0Y2Xe1TVTdOGHi
+	ji/M1HOfwamVqxaGLetkPEy1NwnKJBBj1mDH7wmP/YlSIVlSbEbsyJhlPODKMN1V88e+QH
+	v3NFRMp+XHiPuKNKC49l+Tasd3Jv9+QhWM5kMfEJq38yaJVEuSjI1Np+Whtyfw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796736896; a=rsa-sha256;
+	cv=none;
+	b=Qpg+wa3OvCTqUtUtNwJnDj9Vu8AfAoC57TPeEKVkPOM3+HodUGUdEZ10HnpzMcWi+N6kbW
+	LrG+Myw/SZW50RTCY67bgg7Z5qMF730zEya34QZ+rQ/ZE0sftzZyNvbKCaf8kspjDK93rn
+	3QklLqr7s81IKHPCNBRR1HcQJwYIiyUFeaCIZOeMSRAk13Gmcn3AQiKTbgQl7aKYq5SW5R
+	PqV4D50Ahrs3xdQjD88Umz2zQV1X4a1bNQgiXYdDbqCuJkHFGQXPFW2J9Tkg70modiSb/N
+	RAhkC1x44mJ/ns8qYieAMaFPyVHkqVtHTP1pCmH/kBPpBUzIhW+fTF1lLTN8iA==
+Received: from ptz.office.stw.pengutronix.de ([2a0a:edc0:0:900:1d::77] helo=[127.0.0.2])
+	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
+	(envelope-from <f.diener@pengutronix.de>)
+	id 1xavLM-003QPd-0r;
+	Tue, 08 Dec 2026 14:34:56 +0100
+From: Freimut Diener <f.diener@pengutronix.de>
+Date: Tue, 08 Dec 2026 14:34:40 +0100
+Subject: [PATCH v3 3/3] arm64: dts: freescale: imx93-11x11-frdm-common:
+ Describe USB2 VBUS supply
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,89 +89,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="l+nTPn5r6N/Aza5r"
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-imx93-frdm-fixes-v3-3-5e42fe477166@pengutronix.de>
+References: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+In-Reply-To: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>, 
+ Francesco Valla <francesco@valla.it>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ kernel@pengutronix.de, Freimut Diener <f.diener@pengutronix.de>
+X-Mailer: b4 0.15.2
 
+The FRDM-i.MX93 USB2 Type-A host port receives its 5 V VBUS supply
+through an SGM2526 load switch. The switch's enable input is tied to
+the always-on VDD_3V3 rail, keeping VBUS enabled whenever the board
+is powered.
 
---l+nTPn5r6N/Aza5r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Describe the switch output as an always-on fixed regulator and
+reference it from the USB2 PHY's vbus-supply property.
 
-Hi all,
+This provides the PHY with its actual VBUS supply instead of
+falling back to a dummy regulator, which else triggers a warning:
 
-Today's linux-next merge of the net-next tree got a conflict in:
+        usb_phy_generic usbphynop2: dummy supplies not allowed for exclusive requests (id=vbus)
 
-  tools/testing/selftests/drivers/net/psp.py
+Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
+---
+ arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-between commit:
+diff --git a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+index b3dfe516b1d55..53bca5363f087 100644
+--- a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+@@ -49,6 +49,14 @@ button-k3 {
+ 		};
+ 	};
+ 
++	reg_usb2_vbus: regulator-usb2-vbus {
++		compatible = "regulator-fixed";
++		regulator-name = "usb2-vbus";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-always-on;
++	};
++
+ 	reg_usdhc2_vmmc: regulator-usdhc2 {
+ 		compatible = "regulator-fixed";
+ 		off-on-delay-us = <12000>;
+@@ -387,6 +395,10 @@ &usbotg2 {
+ 	status = "okay";
+ };
+ 
++&usbphynop2 {
++	vbus-supply = <&reg_usb2_vbus>;
++};
++
+ &usdhc1 {
+ 	bus-width = <8>;
+ 	non-removable;
 
-  4eafd2d7241ba ("selftests: drv-net: psp: test ipv6 tcp socket with extens=
-ion headers")
+-- 
+2.56.1
 
-=66rom the net tree and commit:
-
-  33db05d42abef ("selftests: drv-net: psp: add rekey tests")
-
-=66rom the net-next tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc tools/testing/selftests/drivers/net/psp.py
-index 9c1d4c59b1aca,67577f722b3b8..0000000000000
---- a/tools/testing/selftests/drivers/net/psp.py
-+++ b/tools/testing/selftests/drivers/net/psp.py
-@@@ -22,14 -22,16 +22,18 @@@ from lib.py import KsftSkipEx, KsftFail
-  from lib.py import NetDrvEpEnv, NetDrvContEnv
-  from lib.py import Netlink, NlError, PSPFamily, RtnlFamily
-  from lib.py import NetNSEnter
- -from lib.py import bkg, rand_port, wait_port_listen
- -from lib.py import ip
- +from lib.py import bkg, ctl_file_write, rand_port, wait_port_listen
- +from lib.py import ip, tc
- =20
-  TCP_ULP =3D 31
- +IP_MTU_DISCOVER =3D 10
- +IP_PMTUDISC_OMIT =3D 5
- =20
- =20
-+ _PSP_MAX_KEY_LEN =3D 32
-+ _PSP_ASSOC_MSG =3D f'!IBB2x{_PSP_MAX_KEY_LEN}s'
-+=20
-+=20
-  def _get_outq(s):
-      one =3D b'\0' * 4
-      outq =3D fcntl.ioctl(s.fileno(), termios.TIOCOUTQ, one)
-@@@ -1432,7 -1436,7 +1672,8 @@@ def main() -> None
-                                                           timeout=3D1)
- =20
-                  cases =3D [data_basic_send, data_mss_adjust,
--                          data_send_ipv6_exthdr]
-++                         data_send_ipv6_exthdr,
-+                          rekey_rx_basic, rekey_tx_basic, rekey_both_sides]
- =20
-                  if has_cont:
-                      cases +=3D [
-
---l+nTPn5r6N/Aza5r
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYB1cACgkQJNaLcl1U
-h9AB9Qf/ZYzufsqxmKPamFmUXYGPqxZAxaOHGXSvUwhTcaqM8HedPzD7AUaVgJ1d
-q/1+tNRADluaPcLweE0MYEVlxQdmXP5XAQJKJZWIkYk33PPPR3UzDdEi9bQtx/JB
-Q6T3jGMWH4xUlrBCsXnrOKvT8Nd+odFTqges7mpk/TGymvUD5GatJwX4zMSCQLYr
-sEm+Ws5rcBMa+bPL/2Vxp5pahp33R31A66k5mDKUO5Ar0fF+cjBbqWaZHJEutPZd
-oasNnEKMLaH831R+Bsu1IhcPByx8Sb1m0lD8QN2tGz6uPUOde2XNWlWl5RP63mLx
-KRxqHI2nQ6fRS5H8g3GHbqivCP6X5A==
-=tahk
------END PGP SIGNATURE-----
-
---l+nTPn5r6N/Aza5r--
