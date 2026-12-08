@@ -1,112 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727943;
-	b=BE5pIymEANc3YwfVH83xYCAVMqSl+cHJUrxR/4PqoRq9sHb/D0RDh6WZohlI0OInp8Gb
-	 656gX9j27GdB7h16Jdq+2Yi6kpr9YDqSJd2UkmAi4XiACIab9gtUZhsXyXNjmotlmRgj1
-	 lzMMJRW4tVucLPW4xRmPsMBt1tbigiv9HMHkfvzagEE+HD3GLsiIEKnbSSj5WoSqWpoxB
-	 apV8ngyP82zGC8yrJ9mKKdIuXSNCuMfvAYIBvFOyGMduPnFnMDFka6CuPJWp4+33wz3g4
-	 ZFyhYGapYaHEVre0RAeXv0A30gUWJC4c5SSwPE9fIo/0rmi4Y57szSOvnboSoaArxyg==
+	t=1796727948;
+	b=jrx/yzBDuVMK10HEbaAWeQRN28Wx5M9Xra4P9z2F+L6g1Ohp8tFRfa2np7lipSum+vmJ
+	 /6ZUr0cSF9H3cPU3p5oEHZk/JhfW6oiBDHVU3uc3ouJKxoI1AdO9Nlf2UILvLdFDRiRP1
+	 8LfOveNi7QnAaI7MRTAPIpOnn0vMsKCLeDeFzlNrC/h+HAaT7w2lMI7dxstMD9X2Y71eU
+	 Chbjp23L+7sV/kQyqPrLo3eZXfxlPeC17BIqUMeFBxM2MzJ+dcz1OAbk1BFEFkC0YHVRd
+	 pKLheK/ECaaOpZM2QHF5bLPYNdC1Y/R52OM7gc7/MkVvcl0uYCxGo2U2rK9DSGRAvrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727948;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=CJAnMrAUwP2vdSaUSkq4yw8WoJpa12kJ+ekfLmYxVzk=;
-	b=H1rEZr//qZrE4TjnaojtSg4DWb+hBpcldiXUnZ0T018Fu2Zlbn4Cl41oHrP1psZevoqX
-	 YvHDRrOoYKd43/QWRFMIxTiF+YsZNlrmxuQf+WFOpz8bIYo1ESTxszxVClJoT9rAt9SxI
-	 qasj1+Toi/2RamxT8I9M5gqhAIyL+V7X0QYurE8VoSU11SclK3CVUg5HxuCx6OwQFxv8Y
-	 l0C2w1lubE1Njv7SQ3fIYb90BsTjeiAtCW8YjCDo39NACvaYkid8cdPDsJW7oHOVQ98Io
-	 f+StApH2g0+XFzZ2XJ+S6B0MIP/9CSC8g538KuX9amL3JYrZxykEwmXjysMKFQAGqaQ==
+	bh=UKJkNSd+xtRHoBAZQYZYI3CWZ4SzdPNZ2ZgJRGLWBn8=;
+	b=AEibwujmH+Y4zN54XQt5SFyPnkC5YgTCnGF5RolyM9kp2g6OveCAeYzLBLolglR3mmRJ
+	 bdLpzuX2YZLrig8703jjDAcV3TGA2CBoXvAyk7hYnzBCoFWmV6lgHK1E/oCWcmhjzjs0P
+	 euAQZI33J+odnQhZqT0f7fkpF/EZ2zH7SJbD+77ODzFRgb2IJkip4TOWUi0nFSnFLm67K
+	 s0Q8QXQP2ut/KiUWkxadlf/MLLy8bp0yKu7mZzOmolwSOH8YdkqpOBS/J+MY9wKNJCvSP
+	 +JyyzAV8VAfIZObYYos9d1MkDTb/wWhRzCDZpXmzaNfVOwtPlq0q3R8Y1XwBYwRK5Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=djnUMJX1;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jm96ZHqE;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dCyGemaO;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f52d2yB0;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3886A606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3886A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5075D606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5075D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=djnUMJX1;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jm96ZHqE
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B869e0M956291
-	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 11:05:42 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dCyGemaO;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f52d2yB0
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88G17q226119
+	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 11:05:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=CJAnMrAUwP2vdSaUSkq4yw
-	8WoJpa12kJ+ekfLmYxVzk=; b=djnUMJX15txakNG1CQ790GYBOCvxtOkE59L4Jx
-	1EHd2CqBh2nj/nkII786KIQZTCAaJaWuOw+C+2dd7tiNO9hPipw/qct5vr5PoWZr
-	sP1ymtEJTEUSEekRzMsaeyD1XOZ8yViVXEOSpYY7s75BWfmHoqVBLa4g4IMCLIa9
-	iJaI8hWD18L6mClF+DAp2AENC9KO1Qxi/4dcCw6Iv/3qPPWiTHaG4zHJDiozblz0
-	vuDNWBN44Nf30LVrl+aW90tsfk89DOOP2JszlLAFQ9pqOnhAYM86gYVbmJQHumsR
-	Hj5KK/vYaF0kwk406y8gaGSwGEPbq/j9anJ1qkAjVQfZfnAw==
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	UKJkNSd+xtRHoBAZQYZYI3CWZ4SzdPNZ2ZgJRGLWBn8=; b=dCyGemaOjgz1MFzV
+	AJN0+lP7RZ4DVhDFW2YCaU5SVWror3y9vGFCSjH0zMvaCLN7Mf9Om4XG03VAc1bD
+	OWv+Z7ofG9tH50aqieK3+WirXe68D2sIjfo68IfVIa45iXCor0Semo3TO24KlMim
+	hyqwFm+iuMarHN6ZchiztdCHflVrNO2xDn/e3Tqu2FNcVsyAum3kw3yccLtiZIvm
+	WmsySSpRJ/GPv1Z0eE8/69yCQQ4XsIHLK5XT6jPbNGH+joxKI8UBRzBVGlLTu+ZD
+	jySnxH1LkDb54KUIhY7JSDfqG5gu37BjbKNcCHpTH4GDAHr9hB+ghkhvVj9ZEa6t
+	0mwyUg==
 Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hctss4-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee7ygjnf-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:05:41 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93cb7f9bb86so853180885a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:05:41 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:05:47 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93909014c85so825158485a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:05:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796727941; x=1797332741; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CJAnMrAUwP2vdSaUSkq4yw8WoJpa12kJ+ekfLmYxVzk=;
-        b=jm96ZHqE0JNzJirO5VlxAdfLOewwaOAtnq2rFOStEqSjSbpClk6pCEImWsevSFQd0W
-         W6o6wJqB2jOIJ6eBUiEdDeuJCUyYiB6Ce6YGnTITnamWZbfz921ZWWVaQ0s2VnMQHwO6
-         KkU7Vv0LQ+I0hjJF+BDVopaVC5u9MYjlDXRLDzwXXvOVKFy4sww2xcRUJc0A/UHJ7QLZ
-         wWXXxb1fIHGcsRBVsBw+u0ypBtp2Ium59q9fI0pio1iSxX0jqsPWrDEwphhnHu1zY2s9
-         IyHoYN9VSNtanxzla3SA8e+sTTCXM8W6E2TKFaFm6TWPn551EshnK+I/0xhFsEPInX3P
-         VZiQ==
+        d=oss.qualcomm.com; s=google; t=1796727946; x=1797332746; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UKJkNSd+xtRHoBAZQYZYI3CWZ4SzdPNZ2ZgJRGLWBn8=;
+        b=f52d2yB03Iun5XGVnf1JmITrhjFW70MyOhB1EO4JUhskFJBZyk8i2LtZYAf/AeFOPF
+         eS84QJMr+o1RH1qdTgwC9hBfGpOOH479oHmAbe0TRl4oZ/5DLbAFXfY+Z+4fy3JDnxaS
+         hFYZ2TIf+Mqrv0sRWrt7NlmIkgkQC3I6ILl4+FlqeIUXRvpoueBH9r4VKAAZTL4NfFaz
+         B7+pSOqJIeAsCENMALVI/inZC+JkS1NHlsmRL6Z06L1Tq/aeIiZzUDsMJy4Mf9SdQu3H
+         PfUqvxTumbyK8hVwuLi1u4rw5wQECJlsdfmqLBL1unMVCRFnZ6KN/aFTRF8luAb4IBNR
+         hAtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796727941; x=1797332741;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CJAnMrAUwP2vdSaUSkq4yw8WoJpa12kJ+ekfLmYxVzk=;
-        b=Qnq9gpbi3q3EBA1rhFDIYk2VTqjBB1wCeLgTbiphsX65UIig5h1YlHG13jiOgSi2xs
-         cj6f+AlpgZNkA25hj9iYphWhSEV1dQ4e6DIYkHxNeG3/LbNkKJxZ3+68iYLr9sL09tWr
-         e85Vy8hmqdL0c8rBh8KzBJ39LB8DdATqV3mHDirzm5xYMliUMscSyHxHUHizxOOAZFnp
-         EgfKVsYx8e6cdbnFgsYbJE+2MF/3fGypnOxvkbM9UstxuHZjHr0xY0J7ToBr2bFevZos
-         4JPzRPRPzzbu7y4SqXhTkxQgV9QDECIFjKuv9PaXdYxvbij4IlpGhcDCpDjO8jEDlRWi
-         8qwQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0jEG4RZlk1+/sQQoCKJAqv12hSZqKBqpHJ2RAqN652FDkiyFh323mJfNFpYW6Ml+4CFKkBQMfY5vybb4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8APJIdwIAvRRT0vMIEk5NOFfEqHb0HzhawpmcMx1YrRSa/iF/0
-	M2LSD6Xq4P8lGg35/XRXhxa1Y/AqUikhc0/32M6Iy2v+/6bnyAtJybYt+uRaKQFIx9Ls5MIzyEz
-	3IO4RFurQmfZFi2b1l9o+cVkN6VkLl+OmoolIQBGH4k6GDSsm3W0g/3bRzJP8Ovy7EO/F+/mc/J
-	s=
-X-Gm-Gg: AZFdTZfq0zu+U5s8sUl3anEVr7Z0mwLKGj5h2wY8XWiS1IpT9XdmGjM1zTXWEO3YAbX
-	Pc7SKyY9yxI5rz/YSWtna1nvYGIDqLKv/H8+OQPKuljJu6sLPukg/CKmeq/rHxJrpj5debFjGM+
-	Fu0n4oKZNiwGjmyYfxEWTo1FmfzB9yri6/+ifoLUfdBUFrhyvXejlzi1BAbhso8J52tHBf1W0+u
-	vxy1JdlW1F56+HraHqnh8oIakMW9rpQbeMT3mauX7Zyaheh0jpEvMLzLXm/6IMba2W4BsIxKD1G
-	271OWLNbBubz7OH8gNv0d231rtWNEqL2m0k58yZnmXsG3vdBPjIO0XmXBQ16c/8f2SJZPbvSh5T
-	QuBlX+GxiabhM0Acosx/4Xlb54cqJjeKiN2MKuXQIJGi5a5tHNmTOvBc9JldHnLBTw1xjKiSDdJ
-	pJGET6JILYDH/owjpvj4xunN3SLRJQGHPXliUK
-X-Received: by 2002:a05:620a:4451:b0:949:6841:60d4 with SMTP id af79cd13be357-94a827e0aeemr2017848985a.24.1796727940814;
-        Tue, 08 Dec 2026 03:05:40 -0800 (PST)
-X-Received: by 2002:a05:620a:4451:b0:949:6841:60d4 with SMTP id af79cd13be357-94a827e0aeemr2017842185a.24.1796727940001;
-        Tue, 08 Dec 2026 03:05:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796727946; x=1797332746;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UKJkNSd+xtRHoBAZQYZYI3CWZ4SzdPNZ2ZgJRGLWBn8=;
+        b=b4FXKM6F8E1pvJBflPLGs+jA7lycDHkT8rCftYzhSl2eHcWItIH3Cv2gisqwKdHFj/
+         SU7MVh6yNHyfjQy6VDwPvvsZeoypEiKlrs6JDf2SaT6d8zte8wwf00FCDBP2jrGZTHP+
+         y8mgoxU/up0S1zJiTItxjL8nTjxg5gcuRkNZG0F+ZyYi7sD4e8iR3dgZOzxoMNVNA/Oy
+         Rup64q5W6jy61IloN087pCwBsX9TKcchOgvFbMKqt0J41hGHreRvzeEZwyS7WkYuukex
+         S4wLXEv+n3uxixdj3iHuLM6gpQX5cH0vCght6pZ2sn43WBitQNTI4q9oasq4JEtHWfe5
+         B5zw==
+X-Forwarded-Encrypted: i=1; AL+hErG/8s79QOBzVaPhl8MB2TqqA05Nl0F47kVKddKv6vu0askoEUS9objDXgV2dpkZ/qilDHqbEMqSchVj8R0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xvk63EWaq+X4lg+uKr3YRgKeof1llbu2NiUMhBH+JahpUHmLv
+	utqP0XRjPBzqvJYE5WDZ/FU1i+D9+QBpD6lOrOnt5s6ddd1HpVxNoVIfARJ3PaF/3ldq22QBBmS
+	2AOS+g420R/22AkjSxMmB7ojiDMtJIO0E8Cmkg8CdZJLH0VLI3CBW7iZ6qOEiAjsY5Vo8sNAOPR
+	c=
+X-Gm-Gg: AZFdTZfrbZXRNd8/9pjbtSroJVkmQFKxHIoun4jDpFuAT6WYxXvSTjbQAnvkXsm961u
+	I/pjm600jjSgizkBs43lfuG3cPsg5XfMR8/kGU9eLn8lSWDKxLDJtF0eSuHRyYZdX7NCJZLV4Ww
+	uPPrnhgRle0NKIGIxzMRe2WtaknuVyn4YFW0013G0KQHE3Fbzq6fAyAGlXXQMRN3Dlrlj3wiLkN
+	vzFownyUVMww/k3UbL/fFS0d+a1DidptWEsm06goI22xz1jJHbyRr8HzDMQU+F0qpXJz1cg8N3s
+	qfYOO+hKYYfGL4bm7aAsnbjWlYwQhq8ik4E1o7JgIPwQQu94rHXwwrxl9hNa/m3yxqtSA/+S4qi
+	L/sM4v2iEEerq+ER7Y8K2dPddvkU+GL4nk4t9jV1WDc2kwuz1mIq6SqjbO/Ui+QwPW9/97tZ1ij
+	4T8nOP8BDgcXO3ydGELAK6o0N+pADCUO+tSCk5
+X-Received: by 2002:a05:620a:390e:b0:93f:31bb:e3c with SMTP id af79cd13be357-94a82f145c2mr2016071285a.68.1796727946374;
+        Tue, 08 Dec 2026 03:05:46 -0800 (PST)
+X-Received: by 2002:a05:620a:390e:b0:93f:31bb:e3c with SMTP id af79cd13be357-94a82f145c2mr2016064485a.68.1796727945701;
+        Tue, 08 Dec 2026 03:05:45 -0800 (PST)
 Received: from yongmou2.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f47c80esm1157761685a.12.2026.12.08.03.05.33
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f47c80esm1157761685a.12.2026.12.08.03.05.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:05:39 -0800 (PST)
+        Tue, 08 Dec 2026 03:05:45 -0800 (PST)
 From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Subject: [PATCH v10 00/31] drm/msm/dp: Add MST support for MSM chipsets
-Date: Tue, 08 Dec 2026 19:05:24 +0800
-Message-Id: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
+Date: Tue, 08 Dec 2026 19:05:25 +0800
+Subject: [PATCH v10 01/31] drm/msm/dp: skip sink requests while the
+ mainlink clocks are off
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,15 +119,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAHTkF2sC/3XQ3WrDIBQH8FcJXs/i8Staxth7jF1ozskqLE0b0
- 7BR+u4zKaxr116onAP+/B+PLNOQKLN1dWQDTSmnflsKEE8VazZh+0E8YWkwKaQVGgTvcsdxV46
- RKwNKREsuOs3Khd1AbfpatLf3cz3Q/lDQ8dxkMWTiTd91aVxX0keKEhoJAUMtRW29jBKtbxvjs
- EEwGIruZ7qjnMMSZl09z1lASM03O+Rp2HOaaDtmPjkuuCXy2lMdlNOvfc6r/SF8zk+uyvbC5ly
- blMd++F6GnvQS7N54ky5clMKAQwpl/eMWbTIXwUp/JZgiADon0QuQrX4g2IvgFFwJtgiNB1QGb
- Rv9owz1RfA3Geoi6OhA1wqcofqB4H4FgJt/mL8VhRZtVAqjaR8I/q9wncHPUwQLkTRh26g7wul
- 0+gGaJThWjgIAAA==
-X-Change-ID: 20260410-msm-dp-mst-35130b6e8b84
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-msm-dp-mst-v10-1-22c4606f51ac@oss.qualcomm.com>
+References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
         Dmitry Baryshkov <lumag@kernel.org>,
         Abhinav Kumar <abhinav.kumar@linux.dev>, Sean Paul <sean@poorly.run>,
@@ -136,358 +133,110 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
         Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
         Joonhoe Kim <26rote@gmail.com>, stable@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Abhinav Kumar <quic_abhinavk@quicinc.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727933; l=16493;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727933; l=3144;
  i=yongxing.mou@oss.qualcomm.com; s=20250910; h=from:subject:message-id;
- bh=NsB0zcd1aHmAhih/AgfkwSXXWJWItRd7o92hRbFw94M=;
- b=KtwzEilTW9IrlnyF9PYWu3baTuqOz9ng76ccBLMdsqXEK6wCdykxZY6bJJLvalMN2TY4WEbad
- 82yCzXcS2gwAuy/GDww9k5Ga+6N5YWRQicqjgoWTrMdffPqLnPetYJw
+ bh=LQnqzH0tLV0sgt1vAxEBmNUHm5eloboTA7/9vvi4mzE=;
+ b=1CDaR2cpddhdvfxMF3VIf+tcbMjRFl5enb+fBQF5Gn8R3sSsN6TP+67ACWNvEKUw3wQbB5M4a
+ lrF8Sv3yfInDKdIvkWX4FhPyExZGUlCT4AWxYl3AmmzlXqSZwWVCmPi
 X-Developer-Key: i=yongxing.mou@oss.qualcomm.com; a=ed25519;
  pk=rAy5J1eP+V7OXqH5FJ7ngMCtUrnHhut30ZTldOj52UM=
-X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b17e485 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNiBTYWx0ZWRfX+48fBAXI5K89
+ jrrljSqNyVzRcMWV/NdD0NELM8b8VY6eS3j4j6jsQeIFHUi2zAlTpUnWDIoSmJI3t1B0YHv6AgB
+ wvO5PGv/vMJwiScQb1Xmk4IZln+y2n+vGkT6N0W4LzgC/KJNrSR5r3/3es6B0UMU/D9b/8UdvJI
+ uqnefhxxsLJQXG56Ev9QLepPwI8Raxz9nug0lrcRJV76EeXn2gDamd+GDWpgxjO6E+YhFSLpXmf
+ izTX9IfLhnCyfYDQZ+fBfVD2Qf1bnzMQBMMBxARkPk1s0WEPNViROHBPB+qHDKasqfPhvn5j5es
+ 7XYrS1ahVw9joTajydkMSbqlhY42629da2QxLlKQ/foBghQQIzWudxsqWAHpcxK7rlak18O/EWg
+ Wt7c8aBdqqVDS/7ENLm9bzo+pwDqVa1ayIWn9l2DlPD5AnCbeluDHIIiX41Zm0oP8k+fIER2XLC
+ 5f1Unj8q5dMt63EzrdQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNiBTYWx0ZWRfX155PwkLYcOJ3
+ Ef9S2XSNrXUPrlmIoq5hNSnpjg1x+vT3G4NmDkmpRMIoaLa+PpQOGnNyBTLIayiRPySXIU/2+80
+ yDJB+83gKr/wqZlvjm/D4xsBBSe0y6o=
+X-Proofpoint-GUID: 8yXfv3MZRO3A5aG0qFfcAn0GZMCF7xT9
+X-Proofpoint-ORIG-GUID: 8yXfv3MZRO3A5aG0qFfcAn0GZMCF7xT9
+X-Authority-Analysis: v=2.4 cv=OdcNnRTY c=1 sm=1 tr=0 ts=6b17e48b cx=c_pps
  a=50t2pK5VMbmlHzFWWp8p/g==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=heOZ4EhjAGnRVwNhCw8A:9
- a=ZFtGEcr1V11A4ICO:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-ORIG-GUID: 5w85ybgVcxtduofwLYarJwLrhjyHZ50D
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNiBTYWx0ZWRfX2rNfjOmu7PYm
- 22gyT0sWqS9O3U+5IoHDkKi1PdW3AwmYebBY7SzmbBG+31Nn27/YcgGgTOThx4UTuq4fE3PFTOf
- p03VVT9nJDuHAK7ED5WewbHFpOHJu/ChutARHNJYrKg4k+nFOumJXQs9mSP8N1ArYzp5uvPP3OQ
- vEWW0DXsUvJeuPVY1+qxImztWNtoWlqT+din3ZrFOWAJzK6QAZ361Ujv7rJvJC0jA23P2TOfg2N
- UIrfmt33X3PuBPX6i+MhygbucIzyRDtDd7ekR4/HLqFnPyZaDzBg8yXEcDOI8NQzfot23bSvEjF
- odEfE5bGbi/WwXPYnJ/47fr+dostor3PE1k7oPwkIHICAS7zSh/ibhvu1BDPcmOqz5IRW7aV7Qb
- dkRbyrgiDIcpZO92YxOXnkEQdG//pJS8gFkput6VLmOsdeMzAWzVUzRtTD/mcEYC/Bp3KSA0LVZ
- h8owcRizm3tikCkN/Xg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNiBTYWx0ZWRfX5OH+kZybiKrG
- PN4cH4NgfJTRzDvqiZl6wEh2qoljwfT/09tIE+CtjanGypZKpCgNyy4btByfigI7MZxSHlXP1zi
- g/rU2MLyoq3Z8lmeNIMvklUAHjOyjhk=
-X-Proofpoint-GUID: 5w85ybgVcxtduofwLYarJwLrhjyHZ50D
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=gFHGZmHKE-3D3zYqEJ4A:9
+ a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
+ phishscore=0 bulkscore=0 malwarescore=0 priorityscore=1501 suspectscore=0
+ adultscore=0 spamscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080036
 
-Add support for Multi-stream transport for MSM chipsets that allow
-a single instance of DP controller to send multiple streams.
+msm_dp_ctrl_handle_sink_request() programs REG_DP_STATE_CTRL from all
+three of its branches:
 
-This series has been validated on sa8775p ride platform using multiple
-MST dongles and also daisy chain method on both DP0 and DP1 upto 1080P.
+  DP_TEST_LINK_PHY_TEST_PATTERN -> msm_dp_ctrl_process_phy_test_request()
+                                   -> msm_dp_ctrl_off_link()
+  DP_LINK_STATUS_UPDATED        -> msm_dp_ctrl_link_maintenance()
+                                   -> msm_dp_ctrl_push_idle()
+  DP_TEST_LINK_TRAINING         -> msm_dp_ctrl_link_maintenance()
+                                   -> msm_dp_ctrl_push_idle()
 
-With 4x4K monitors, due to lack of layer mixers that combination will not
-work but this can be supported as well after some rework on the DPU side.
+That register lives in the mainlink clock domain, and nothing on the
+IRQ_HPD path guarantees those clocks are running. Disabling the
+boot-time mode for the first modeset from userspace turns the link
+clocks off. The sink answers the link going down with an IRQ_HPD
+carrying DP_LINK_STATUS_UPDATED (DPCD 0x204 = 0x80), and handling it
+walks straight into a write to an unclocked register block:
 
-In addition, SST was re-validated with all these changes to ensure there
-were no regressions.
+  [    4.572532] [drm:msm_dp_ctrl_off_link] disable
+  [    4.573756] [drm:msm_dp_ctrl_link_clk_disable] disabled link clocks
+  [    4.823194] [drm:msm_dp_link_process_request] sink request=0x80
+  [    4.823199] [drm:msm_dp_bridge_hpd_notify] 128
 
-This series depends on Dmitry's "drm: handle IRQ_HPD events correctly"
-series [1], which adds the IRQ_HPD propagation infrastructure required
-for Type-C MST support.
+The board hung on 3 of 3 boots with a 5120x2160 SST sink attached over
+USB-C. On the hung boot captured with drm.debug=0x100 the printk ring
+ends at that last line, the drm_dbg_dp() immediately before
+msm_dp_ctrl_handle_sink_request(). In the RAM dumps CPU0 is still
+running pmic_glink_altmode_worker, holding the bridge chain mutex taken
+by drm_bridge_connector_hpd_notify(), and ctrl->link_clks_on is false.
 
-Overall, the patch series has been organized in the following way:
+Bail out when the mainlink clocks are off. All three branches need them
+running to do anything useful, so gating the function entry costs
+nothing: the first one resets the controller, which its own comment
+notes "will need DP link related clocks to be running", and the other
+two retrain the link.
 
-1) MST controller support (patches 01-07): low-level additions for
-multi-stream operation — ACT/VCPF packet transmission, payload slot
-allocation, and mainlink MST mode.
-2) Driver refactors (patches 08-11): replace the power_on flag with a
-per-stream bitmask, factor out panel-accepting bridge helpers, and
-introduce link_ready for explicit link-level state tracking.
-3) MST DRM infrastructure (patches 12-18): new dp_mst_drm module for
-topology management, DPU per-stream encoder support, and atomic
-stream enable/disable handling.
-4) SST/MST connector state and HPD fixes (patches 19-31): SST/MST
-connector state management, HPD event routing through the MST
-manager, per-stream bpp selection, a Type-C retimer guard, MST suspend/resume,
-and a PLL_UNLOCK_DET interrupt fix.
+Everything else reachable from the IRQ_HPD path - the MST ESI handling,
+msm_dp_display_process_hpd_high() and the video pattern test response -
+only talks to the sink over AUX and keeps working as before.
 
-Note:
-- Validation for this series has been done on the latest linux-next on
-LeMans (sa8775p) and Glymur, covering both FB console and Weston.
-Type-C MST has been validated on Glymur with MST dongles.
-- Part of the AI review comments have been addressed in this revision;
-
-[1] https://lore.kernel.org/all/20261024-hpd-irq-events-v8-0-6ee949e7a384@oss.qualcomm.com/
-
----
-Changes in v10:
-- Rebased onto linux-next-20261204.
-- Patch 12: Limit the MST stream count to the number of DP INTFs in the
-  DPU catalog; stay SST only if at most one is left.
-- Patch 13: Convert to .atomic_create_state(); rework
-  atomic_best_encoder() so that it no longer writes the connector state.
-- Patch 18: Keep the main link up while the new state still has an
-  active CRTC on the same MST manager; select the bpp for enabled CRTCs.
-- Patch 21: Ack CP_IRQ together with the MST events.
-- Patch 22: Call drm_dp_mst_root_conn_atomic_check() so that an SST
-  enable waits for pending MST commits.
-- Patch 24: Roll back mst_active if enabling the MST manager fails; skip
-  the EDID read for MST sinks; re-init the PHY when the link is torn
-  down while MST is active.
-- Patch 28: Convert to .atomic_create_state().
-- Patch 30 (new): Suspend and resume the MST topology across system
-  sleep.
-- Patch 31 (new): Don't forward PLL_UNLOCK_DET to the AUX interrupt
-  handler.
-- Link to v9: https://lore.kernel.org/r/20261119-msm-dp-mst-v9-0-ca61be4edfc3@oss.qualcomm.com
-
-Changes in v9:
-- Patch 02: Turn off the pixel clock if sending ACT or waiting for video ready fails.[Dmitry]
-- Patch 07: Drop the unused DP_MAX_TIME_SLOTS define.[Dmitry]
-- Patch 10: Fix the debug message printed when the link is already disabled.[Dmitry]
-- Link to v8: https://lore.kernel.org/r/20261110-msm-dp-mst-v8-0-d040fb33db5f@oss.qualcomm.com
-
-Changes in v8:
-- Rebased onto linux-next-20261102; dropped patches 01-07 of v7.
-- Dropped patch 32/35 of v7 since it not needed.
-- Renamed the controller's mst_active to mst_mode so that it no longer
-  shadows struct msm_dp::mst_active).
-- Dropped the driver-side slot bookkeeping; the MST helpers now pass a
-  msm_dp_mst_slot_info table built from the topology state (patches 07,
-  09, 18).
-- Patch 01 (new): Skip sink requests while the mainlink clocks are off.
-- Patch 02: Use DIV_ROUND_UP_ULL() for the 64-bit division in the ACT
-  wait time.
-- Patch 06: Mask the STATUS5/STATUS7 reads down to their own interrupt
-  bits.
-- Patch 07: Take the slot table from the caller; simplify the rate
-  governor's fixed-point rounding. Rewrite commit message.
-- Patch 08: Replace active_stream_cnt with active_stream_mask so that a
-  single stream can be queried.
-- Patch 09: Thread the slot table through the helpers; key the disable
-  guard on the stream's own bit.
-- Patch 10: Release the runtime PM reference on every prepare_link()
-  failure path, and check sink_count before taking it.
-- Patch 12: Skip the MST manager cleanup when dpu_kms->dev is NULL after
-  an early probe failure.
-- Patch 13: Use the DP controller's own device for runtime PM; return
-  early when MST is not active.
-- Patch 18: Report enable failures and stop the stream enable sequence;
-  collect the payload slots of all streams.
-- Patch 19: Read the old connector status in the same critical section
-  as detect().
-- Patch 20: Drop the explanatory comment.
-- Patch 21: Drop the plug guard in msm_dp_hpd_plug_handle(); hpd v8 has
-  a stronger one.
-- Patch 23: Check for MST before taking plugged_lock.
-- Patch 27: Drop the hunk that handled plug before IRQ_HPD, now done by
-  hpd v8; retitle accordingly.
-- Patch 28 (new): Select the MST stream bpp during the atomic check
-  instead of failing the modeset.
-- Link to v7: https://lore.kernel.org/r/20260929-msm-dp-mst-v7-0-4b81473185e7@oss.qualcomm.com
-
-Changes in v7:
-- Rebased onto linux-next-20260918.
-- Incorporate Type-C IRQ_HPD support: new patches 33-35 handle IRQ_HPD
-  events from Type-C controllers.
-- Patch 02: Rewrite commit message.
-- Patch 05: Handle optional pixel resources without spurious errors and
-  track each register block's size separately.
-- Patch 07: Use optional-resource mapping for MST2/MST3 registers.
-- Patch 12: Handle stream 2/3 VCPF completion through STATUS7 and reuse
-  the existing idle helper for SST.
-- Patch 15: Preserve the disable guard and adapt it to active_stream_cnt.
-- Patch 18: Add explicit MST manager cleanup during KMS teardown.
-- Patch 23 (new): Move link capabilities from msm_dp_panel to msm_dp_link.
-- Patch 24: Propagate enable errors, update remaining payload slots on
-  removal, skip disable hardware operations after disconnect, and use
-  shared link capabilities.
-- Patch 25 (new): drm/bridge_connector: suppress hotplug for IRQ_HPD
-  without status changes.
-- Patch 26 (new): drm/bridge_connector: avoid detect-based HPD
-  notifications for DisplayPort.
-- Patch 27: Route IRQ_HPD through bridge events, drain pending ESI
-  events, and synchronize the IRQ before manager destruction.
-- Patch 30: Use shared link capabilities and explicitly check for MST.
-- Patch 31: Preserve SST operation for SST-sideband-only sinks.
-- Patch 33 (new): Fix threaded HPD handler not woken on controller IRQ;
-  Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling"); Cc: stable.
-- Patch 34 (new): Order IRQ HPD handling: process plug before IRQ_HPD;
-  discard IRQ_HPD on unplug.
-- Patch 35 (new): soc: qcom: pmic-glink-altmode: skip retimer reset on
-  DP IRQ when state is unchanged.
-- Link to v6: https://lore.kernel.org/r/20260831-msm-dp-mst-v6-0-c91d35d6fb9e@oss.qualcomm.com
-
-Changes in v6:
-- Rebased onto linux-next 20260828; drop already-merged prerequisite
-  cleanup patches.
-- Reordered patches for better logical flow.
-- Patch 01: Also move power_on=false into display_unprepare.
-- Patch 02 (new): Split from old patch 04.
-- Patch 03 (new): Split from old patch 04.
-- Patch 04: Squash num_pixel_clks into this patch.
-- Patch 05: Use loop for snapshot; skip inactive streams before adding.
-- Patch 06 (new): Split register definitions out of old patch 04.
-- Patch 07: Rewrite old patch 04; replace stream_id special-casing
-  with transparent msm_dp_read/write_link() helpers.
-- Patch 08: Fix REG_DP_MST_ACT register placement.
-- Patch 13: Drop defensive start_slot bounds check; rename
-  channel_alloc -> update_timeslot.
-- Patch 14: Guard link training with active_stream_cnt == 0.
-- Patch 16: Add locking annotation; group link_ready with status
-  variables.
-- Patch 17: Drop redundant stream_id >= DP_STREAM_MAX check.
-- Patch 18: Consolidate msm_dp_mst_attach_encoder() and
-  msm_dp_get_mst_max_stream() definition, declaration, and usage
-  into this patch.
-- Patch 19 (new): Split connector/topology callbacks out of old
-  patch 23+24.
-- Patch 20 (new): Split dpu_encoder_get_intf() refactor out of old
-  patch 21.
-- Patch 21: Squash stream_id condition; reorder before MST encoder
-  patch.
-- Patch 22: Use thin wrappers instead of renaming/exporting core
-  dpu_encoder functions; use suggested for-loop style.
-- Patch 23 (new): Split atomic stream enable/disable/check out of
-  old patch 23.
-- Patch 24: Add hpd_irq_lock; use %*ph for ESI debug prints.
-- Patch 26: Defer SST-disconnect-on-MST-cap to new patches 28-29
-  to avoid bisect breakage.
-- Patch 27: Add comment for clear-before-write DPCD sequence.
-- Patch 28 (new): Split from old patch 14; handle boot-with-cable
-  SST bridge detection.
-- Patch 29 (new): Handle SST connector status when MST is enabled.
-- Link to v5: https://lore.kernel.org/r/20260629-msm-dp-mst-v5-0-2ed6aee1867a@oss.qualcomm.com
-
-Changes in v5(fix comments from V4):
-- Dropped early refactoring patches (v4 01-12); restructured as
-  "move link-level teardown", "factor out _helper variants", etc.
-- Dropped v4 39/39 (platform MST stream list); use DT pixel-clock
-  count instead per Dmitry's request.
-- Patch 02: Remove artificial max-stream limitation check.
-  unify register naming (REG_DP1 vs MMSS_DP1).
-- Patch 05: Calculate ACT wait time dynamically from mode parameters
-  instead of hardcoded 20 ms.
-- Patch 08: Replace start-slot loop with direct math; fix commit message.
-- Patch 09: Add locking annotation "Must be called with
-  msm_dp_mst::mst_lock held" to msm_dp_ctrl_push_vcpf().
-- Patch 17: Rename prepared flag to link_ready.
-- Patch 22: Move drm_dp_mst_atomic_check() call into msm_atomic.c.
-- Patch 23: Replace bridge-based MST DRM model with encoder-based
-  approach; remove redundant bridge layer between encoder and connector.
-- Patch 24: Add drm_edid_free(); add FIXME for bpp negotiation.
-- Patch 25: Use dp->plugged flag instead of link status for MST plug path routing.
-- Link to v4: https://lore.kernel.org/r/20260410-msm-dp-mst-v4-0-b20518dea8de@oss.qualcomm.com
-
-Changes in v4:
-- Fixed most comments from V3.
-- Rebase onto HPD refactor V5.
-- Fixed casing/formatting issues, for example: "mst".
-- Drop .mode_set() and set_mode in .atomic_enable().
-- Rewrite commit messages that are unclear.
-- Use the same API for MST link and SST link writes.
-- Use the new drm_dp_dpcd_read_byte() / drm_dp_dpcd_write_byte() interfaces.
-- Remove some unnecessary payload fields from the MST bridge.
-- Remove some defensive NULL pointer checks.
-- Reworked the patch order to make the series easier to follow.
-- Add support for more platforms.
-- Link to v3: https://lore.kernel.org/r/20250825-msm-dp-mst-v3-0-01faacfcdedd@oss.qualcomm.com
-
-Changes in v3: Fixed review comments from Dmitry
-- Fixed lots of comments from series V1/V2.
-- Rebased onto next-20250808.
-- Rebased onto Jessica's HPD-refactor branch.
-- Fixed formatting issues in commit messages under changes.
-- Removed unnecessary one-line wrappers.
-- Relocated MST-related .atomic_check() calls to their appropriate positions.
-- Removed the logic related to slot checking in .mode_valid().
-- Link to v2: https://lore.kernel.org/r/20250609-msm-dp-mst-v2-0-a54d8902a23d@quicinc.com
-
-Changes in v2: Fixed review comments from Dmitry
-- Rebase on top of next-20250606
-- Add all 4 streams pixel clks support and MST2/MST3 Link clk support
-- Address the formatting issues mentioned in the review comments
-- Drop the cache of msm_dp_panel->drm_edid cached
-- Remove the one-line wrapper funtion and redundant conditional check
-- Fixed the commit messgae descriptions of some patches
-- Reordered the patches and renamed some functions and variables
-- Link to v1: https://lore.kernel.org/all/20241205-dp_mst-v1-0-f
-8618d42a99a@quicinc.com/
-
+Reported-by: Joonhoe Kim <26rote@gmail.com>
+Closes: https://lore.kernel.org/all/20261108011501.4466-1-26rote@gmail.com/
+Fixes: c943b4948b58 ("drm/msm/dp: add displayPort driver support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-
 ---
-Abhinav Kumar (13):
-      drm/msm/dp: add support to send ACT packets for MST
-      drm/msm/dp: add support to enable MST in mainlink control
-      drm/msm/dp: no need to update tu calculation for mst
-      drm/msm/dp: always program MST_FIFO_CONSTANT_FILL for MST use cases
-      drm/msm/dp: add support for sending VCPF packets in DP controller
-      drm/msm/dp: add support for MST channel slot allocation
-      drm/msm/dp: replace power_on with active_stream_mask
-      drm/msm/dp: factor out _helper variants of bridge ops accepting a panel
-      drm/msm/dp: add msm_dp_display_get_panel() to initialize DP panel
-      drm/msm/dp: add HPD callback for dp MST
-      drm/msm/dp: mark the SST bridge disconnected when mst is active
-      drm/msm/dp: enable MST on capable sinks
-      drm/msm/dp: mark the SST bridge disconnected when an MST-capable sink is present
+ drivers/gpu/drm/msm/dp/dp_ctrl.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Joonhoe Kim (1):
-      drm/msm/dp: suspend and resume the MST topology across system sleep
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+index 47647fdec9de..185d2dd55feb 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -2321,6 +2321,12 @@ void msm_dp_ctrl_handle_sink_request(struct msm_dp_ctrl *msm_dp_ctrl,
+ 	}
+ 
+ 	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
++
++	if (!ctrl->link_clks_on) {
++		drm_dbg_dp(ctrl->drm_dev, "link clocks off, skipping sink request\n");
++		return;
++	}
++
+ 	sink_request = ctrl->link->sink_request;
+ 
+ 	if (sink_request & DP_TEST_LINK_PHY_TEST_PATTERN) {
 
-Yongxing Mou (17):
-      drm/msm/dp: skip sink requests while the mainlink clocks are off
-      drm/msm/dp: add link_ready to manage link-level operations
-      drm/msm/dp: introduce dp_mst_drm module
-      drm/msm/dp: add MST connector creation and topology callbacks
-      drm/msm/dpu: pass msm_display_info to dpu_encoder_get_intf()
-      drm/msm/dpu: use stream_id to select MST interfaces
-      drm/msm/dpu: add per-stream MST encoders
-      drm/msm/dp: move link capabilities to dp_link
-      drm/msm/dp: add atomic stream handling for MST
-      drm/bridge_connector: suppress hotplug for IRQ_HPD without status changes
-      drm/bridge_connector: avoid detect-based HPD notifications for DisplayPort
-      drm/msm/dp: wire MST helpers into atomic check and commit paths
-      drm/msm/dp: wake threaded handler for HPD IRQs
-      drm/msm/dp: ignore IRQ HPD latched together with an unplug
-      drm/msm/dp: select MST stream bpp during atomic check
-      soc: qcom: pmic-glink-altmode: skip retimer reset on DP IRQ
-      drm/msm/dp: don't forward PLL_UNLOCK_DET to the AUX interrupt handler
-
- drivers/gpu/drm/display/drm_bridge_connector.c |  23 +-
- drivers/gpu/drm/msm/Makefile                   |   3 +-
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c    |  51 +-
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h    |   4 +-
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c        |  56 +-
- drivers/gpu/drm/msm/dp/dp_audio.c              |   2 +-
- drivers/gpu/drm/msm/dp/dp_ctrl.c               | 337 ++++++++++-
- drivers/gpu/drm/msm/dp/dp_ctrl.h               |   9 +-
- drivers/gpu/drm/msm/dp/dp_debug.c              |   6 +-
- drivers/gpu/drm/msm/dp/dp_display.c            | 458 +++++++++++---
- drivers/gpu/drm/msm/dp/dp_display.h            |  27 +-
- drivers/gpu/drm/msm/dp/dp_link.h               |   2 +
- drivers/gpu/drm/msm/dp/dp_mst_drm.c            | 794 +++++++++++++++++++++++++
- drivers/gpu/drm/msm/dp/dp_mst_drm.h            |  21 +
- drivers/gpu/drm/msm/dp/dp_panel.c              |  34 +-
- drivers/gpu/drm/msm/dp/dp_panel.h              |  10 +-
- drivers/gpu/drm/msm/dp/dp_reg.h                |  17 +
- drivers/gpu/drm/msm/msm_atomic.c               |  13 +-
- drivers/gpu/drm/msm/msm_drv.h                  |  65 ++
- drivers/gpu/drm/msm/msm_kms.c                  |   1 +
- drivers/soc/qcom/pmic_glink_altmode.c          |  38 +-
- 21 files changed, 1834 insertions(+), 137 deletions(-)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20260410-msm-dp-mst-35130b6e8b84
-prerequisite-message-id: <20261024-hpd-irq-events-v8-0-6ee949e7a384@oss.qualcomm.com>
-prerequisite-patch-id: 38205d2013335920df343c240fa0afc17b987763
-prerequisite-patch-id: 358e5f35d442041b88e52d8e39a564a053a0f990
-prerequisite-patch-id: 9860b9acb12b1c2652e4e9f4860968a2ca3361f0
-prerequisite-patch-id: 53486e695198f785401740f7f4372bdf335fb620
-prerequisite-patch-id: c8e551a07553f7dc107063a1dbec1d415184f97b
-prerequisite-patch-id: 1a6251919897ca5e8b12a63774a833fd8460c67a
-prerequisite-patch-id: 846ab694795c6bec123d1dc46d7a53097bf594bf
-prerequisite-patch-id: 2a058aa8309016f424b1d4ca19a9b20e92f4d8b6
-prerequisite-patch-id: 76ea1ecf4e1d83ce2e5730aa36ed1a4524f15e56
-
-Best regards,
 -- 
-Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+2.43.0
 
