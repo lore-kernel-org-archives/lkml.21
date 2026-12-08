@@ -1,79 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796693603;
-	b=tK22DefDpirGBoyVRHp+JHo//268ZasxO3cC2AXyiUOvpJCWnAr+Vq5rIS+GbcBEMY7r
-	 QpJWNHj1UDpmRYRz5Xw8DyX1pk79kPxx40INK42/gu5XkyLqMUBY1Lj0OBywQ3gubKo/X
-	 EHhaVxImo7y6+DDmAYuyK8bHwZzrYNw13JI/tOYw3ZrfGQyNo/tQ/DMPFBH1IL6lIMleh
-	 M17vYfUQK6qSu5vrVsN/fob1x2ijeoh11XjQixnyz9h297D6o5CCEGhMlpuAkQCckHkw1
-	 Lgjj/7XcO7UK1EVlpYMkTGNeu/zzGrjVf5UTWwkPG9ZcFaeoD8pVeV5fbn1CpRuFzIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693603;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OcvK70HTxDAYwRsU7NI4lWdG2/7MHW1GN4xhcIo8BXg=;
-	b=D1ko4QoGZH38q0h7qxPfacIWcH4X00HgTTuk59kJnPPzPdw7nsyiK8o5g2dcMWWeoBRU
-	 Sv2mnZhPDH33uF6rGT0TnAdMBaS8f+1myxGEpVhaga02TQS66bEhauJ9FzJmAyQogMLZM
-	 8wnlvjiUVoj9yAQui2fNQC5992U12SOjmWauJ35EynBnStiHVzKWK3tBOMnHsLlVnqupl
-	 te+hAENbxpBBeR8rh7lO4sDHwXJqJmvbsQpWaoSjjiYeqoB9Xw+QrtKU5fc+kxZIM4WhR
-	 DOuZkdnuU8Y6X06VdUVNULuxmAElMoTMy/yskvplG0SUbpb36ccqg7im3VRI/nTySTQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKz0v5Lu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B8E606A334;
-	Tue,  8 Dec 2026 01:33:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKz0v5Lu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796693602;
-	b=Deua+FFfG44FFJBxDzXu8L8jRblEs7DhWSxhml49fNyZZwQWXc8NCxnRBbksxfb0VN8w
-	 RDignYiUOqoeyqdo1krm9KcBwKXIE/LH1jE8R3is6in5sYp4/eoyvyqswNBDv23krOVLH
-	 4rilt+N+bExJjt5QhM7l4kl7cXQHLBFe00YldGJgYp08B1wYzqFHP2CXE2ARTHiR1kVHN
-	 hKiYntNpEceRRmz2QZSWATeLdTdp2serUNv9+8CRRN+UVTBCGxHECbrZlHEqg12cJGm/m
-	 5kChLtkNcB5+wDYZB3R4NTsE/RHbxu0XP0LqTYdqkt5igVlUkwqI7/uZDWLcDkalEJQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796693602;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OcvK70HTxDAYwRsU7NI4lWdG2/7MHW1GN4xhcIo8BXg=;
-	b=LXioCmP5eyckJcjEAuEO/qp4jcVYe1jKH7FAfC8eEKg6pSEopCY5BfMtGVqrlYflBv+/
-	 7/+A8Rteo3ocbTWpmuAM+c1N82Zlo7OWfYDS7Fh9TsxLrxEUKc6++SBsdLvkl0ML2PgZ0
-	 XVob81wfpRCDygvzxxj4+STXfNwYZFwn4VECIB81tkMPyrTG/UwCrI4jAlBCK04oQOTrV
-	 6sSO0kn4fU/MYIusjQw0o7QgFok/CemWcfdYEaAnuA4PJ0dFA+JNk7FIa7NaSJATqY7pN
-	 pT717n7nJPa+xF6D6+5Uno9gTFk1M/Cy5s95B2hndOOc2oGiMZ9mqvAxNGLMXbPugCg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.120
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796693699;
+	b=1HMemvUVP/0vk01zjWahvUnrDnvMhM6jmll2LdZZodZW1+CH/EzGOUzkRdaK72cv1fpp
+	 aCM9WC9K6uvuRwEndhMpERpzh+PsrLLWGl3erIYWxAvpsZkPzwl7atKyVrEMAOuxWNVGz
+	 6fN9Mb3HrzgDbnajn0Ww0L+4Jk0kBFnqqT7et59UeuqNxwhvACZRI2GfiJor5q/jpF8aT
+	 ox13hJOnOIk4hMAND1Xgx5LAzuj7viQXYjuBrZKFHQ4dLuiP7pQl9WwiPtQboJIkc6Rvy
+	 RKAxqu3gOXeSH+wmt1GtsXGrq2z98HuJrUtH72/38+WL0jz0+UQKbEfcoddJsALLxlA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693699;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ADbJgkl7sR5SSc/jhceDdJqAxjIJCYsN42aRFZizgp8=;
+	b=kGjPyU52grkJvG2m3jvpx9KGTAKD7HDlomO+U/1VHvZw+jwm+SictV1/JrfkebpvabLO
+	 hwsrj5HO0oGvogw4p5+HH15tJ4JFMHVk5fbn8T2OnRq5H30/1Y/mfDc6kz25T94Ads4kH
+	 j/Upa+vA6HkeAFM+/8l3ZUH/+JlqoLZyNBO43XB2ubkpZPNZjMjVmchHcQmUo5bQlIhmP
+	 DRZXtqL8maD+Jw1Q0i86hz/eqV81vzjKCbTscDFshNXb5fKloGjLlMoEJOYKlgJKjQezv
+	 jYRqrevJJoIXhPO01Gz7XTYVd9EIMNKaDg/BZd8/Fo88cA/6k5wIri/KxuGwgNXN4+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sBcurVI+;
+	arc=none smtp.remote-ip=91.218.175.120
+Received: from mta0.migadu.com (out-120.mta0.migadu.com [91.218.175.120])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3434C1F00936;
-	Tue,  8 Dec 2026 01:33:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693602;
-	bh=OcvK70HTxDAYwRsU7NI4lWdG2/7MHW1GN4xhcIo8BXg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OKz0v5LujayShBUpeA4TtChgh26giref+Jwtoky9N3S+jnghzKp08+6rrMF+MZaZw
-	 ntMYtDy+cMP2QtBN3+vI6Fcrha6rzgbPAC6Nw5TDLbK3+o3uNefDE2oRyYFnX3kmui
-	 1pxQMjgkHeTe0rRsdIpagaPUsQDmuRe3KIh2mw14cNTyQ1RrlrTHhK71jfeowGwheL
-	 xLA7LpvkS2bRaQwAyGFCVpsoHQHUpMeeL+3cmziCMVpUSHHSL1muxqHFQUYoNQpF0z
-	 6eKUa7/7PQTklRddy2r7mssps5sORLfRamJIDkLmgBCNGrZcf7d9a+z9PSCrgMMbON
-	 vo9IBHt4Hw0Jw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B96CB5106A;
-	Tue,  8 Dec 2026 01:33:21 +0000 (UTC)
-From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 20:33:00 -0500
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Document Surface Pro 11 5G
- variants
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64580606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:34:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64580606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sBcurVI+
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fMOW71Y3v6hSm7RCtI4owosD97fpsJaoFJ471FWV+O8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796693696; v=1; x=1797298496;
+ b=sBcurVI+qhFYQTy3xHmm+i5GgscgqrXrM5FtrY7dUxrZLZVz0KRHJEDxFwUFGr5ulSMBA7aJ
+ /Fg/tjL7fJP1GIYEW+HG5gvzedc8dgjvlN1qBWP0cYiSxZew7Zt7MjgkqGZfkVhP1qyTW9vbq+u
+ 1b/Fnu67bpinOjSok7ThwnoI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 0cc29c44e3fe0f2c;
+	Tue, 08 Dec 2026 01:34:56 +0000
+X-Mizu-Trace-ID: 0cc29c44e3fe0f2c
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 09:34:43 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] crash: Don't report a misaligned crashkernel
+ offset as memory in use
+Message-ID: <axdes7eMVnwwV0kk@fedora>
+References: <cover.1796675686.git.chris@chrisdown.name>
+ <aee3971352153a06f24f3c650a1d81d3c8ddec8d.1796675686.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,78 +75,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-sp11-5g-dt-v1-1-d42a76be08b5@gmail.com>
-References: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
-In-Reply-To: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Dale Whinham <daleyo@gmail.com>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Haipeng Lin <jimmie.lin@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796693601; l=1476;
- i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=lE4HqOFtSyBHZYJaSEnafJlUurp3rCmMkG59J26x8NU=;
- b=XQPt/8VlvXFt7/+WLoSTtiEDFdpb79xJX9tR6b/lbJP5gqPajMj/Ya6D+GJoBEyr1Xy/NC60I
- p0VpDfMBBHEAolLYIeA4MBfC1qSLn93S3ENJp7T3kkYpU8ZfeOHh9QN
-X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
- pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
-X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
- auth_id=1164
-X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
-Reply-To: jimmie.lin@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aee3971352153a06f24f3c650a1d81d3c8ddec8d.1796675686.git.chris@chrisdown.name>
 
-From: Haipeng Lin <jimmie.lin@gmail.com>
+On 12/07/26 at 12:35pm, Chris Down wrote:
+> When the offset in crashkernel=size@offset isn't aligned the way the
+> architecture requires, reserve_crashkernel_generic() can't reserve
+> anything. Rather unhelpfully, it then prints the following:
+> 
+>     crashkernel reservation failed - memory is in use.
+> 
+> But that is codswallop, the problem is that it's not aligned, not that
+              ~~~~~~~~~
+Please also take care of non-native native english speaker, I am sure
+they need look it up.
 
-Document compatibles for the 5G variants of the Microsoft Surface Pro
-11 (LCD X1P-64-100 and OLED X1E-80-100) with a Snapdragon X65 modem on
-pcie5.
+> the memory is in use.
+> 
+> To fix this, let's check the offset's alignment before trying to
+> reserve anything, and tell the user what it must be aligned to. With
+> this applied, crashkernel=256M@1000500K on x86 gives:
+> 
+>     crashkernel reservation failed - offset 0x3d10d000 is not aligned to 0x100000.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  kernel/crash_reserve.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
+> index d3364242e3a9..817cfe6b7d93 100644
+> --- a/kernel/crash_reserve.c
+> +++ b/kernel/crash_reserve.c
+> @@ -400,6 +400,11 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
+>  	if (crash_base) {
+>  		fixed_base = true;
+>  		align = CRASH_FIXED_BASE_ALIGN;
+> +		if (!IS_ALIGNED(crash_base, align)) {
+> +			pr_warn("crashkernel reservation failed - offset 0x%llx is not aligned to 0x%llx.\n",
+> +				crash_base, align);
+> +			return;
 
-Use separate compatibles so only the 5G variants enable pcie5 and the
-modem power rail.
+This is a good one to improve, thanks.
 
-Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
----
- Documentation/devicetree/bindings/arm/qcom.yaml | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Acked-by: Baoquan He <baoquan.he@linux.dev>
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index 23d12e07e20f..ed33560a3b0b 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1304,6 +1304,13 @@ properties:
-           - const: qcom,x1p64100
-           - const: qcom,x1e80100
- 
-+      - items:
-+          - const: microsoft,denali-lcd-5g
-+          - const: microsoft,denali-lcd
-+          - const: microsoft,denali
-+          - const: qcom,x1p64100
-+          - const: qcom,x1e80100
-+
-       - items:
-           - enum:
-               - asus,vivobook-s15
-@@ -1347,6 +1354,12 @@ properties:
-           - const: microsoft,denali
-           - const: qcom,x1e80100
- 
-+      - items:
-+          - const: microsoft,denali-oled-5g
-+          - const: microsoft,denali-oled
-+          - const: microsoft,denali
-+          - const: qcom,x1e80100
-+
-       - items:
-           - const: microsoft,surface-pro-12in
-           - const: qcom,x1p42100
-
--- 
-2.56.1
-
-
+> +		}
+>  		search_base = crash_base;
+>  		search_end = crash_base + crash_size;
+>  	} else if (high) {
+> -- 
+> 2.56.1
+> 
