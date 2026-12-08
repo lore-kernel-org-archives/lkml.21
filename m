@@ -1,109 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758905;
-	b=Cg1erqWLV4joKVfovMOcWXXjBmoUJ4bfZW7+Pu/g+h7OadoCr7mKbWUGh4X+Vm7QXLmQ
-	 kKmrrnYDQiSoY6rSCw4AYLdqPtQTUPZSD8wIurhVqIYtlY7nc8BBzY5bj+/FZXyQtNspg
-	 XT32TYnVASxoW1AOEaVLjU9PU4nwz9LVqpnc9Fxi1ORyGjsJbhmU42Mgn/Wp1drOHfsS0
-	 EqPHRKKZ8JJvGc4dqwSWAYGayTm5Vq+VVKzg8iBLCm0WpB56V8E8ByA6LQifx1oU29zdq
-	 5RIYmu7Iyph3ek/6Sf1pNSx1n9aIwHKP1VHj+j3pZfxUATD2R8PGBX+mXlLQWsJUoeQ==
+	t=1796758947;
+	b=YWZPazaX2daaDjlpKMXnAcHYt18sjfo3wiROl13T3N3b8BusHkup+Vf6yZ9uvX1QjJWq
+	 Plj3MrTnx7ziZwsBLYOWNZYriNb7P9j5mHbIvNcNoxB4E5jA5Y7oxVOF/l+OILe8qI1Ly
+	 NNU0ZEiVbCP1ojGM+Kdk/A3n+XH7LYCgYoIpjXrIQms62HFHu5phW/6AnVSu9vgfJgP0C
+	 FT248IRzgPgVyUr1KOyjA/xNK0xMdWYOICvRPhDkCIU+bKjdTMFHrqRrmASLd/v5xgiAB
+	 z4A3eC1l6rOAFiZMiswZN6JGPoHabkIjVnpmnERnqZRQARke2DSh7f059+B2qsqsNXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758905;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
-	b=GL+BqK9aE45/hM+JSx8LByHf4nRQGBJ+3hPw9gVK52TiqPQzbdp6dr0m8p/GPzU8bZjB
-	 c1Pro1SOV/LRF9zjN148LZI86EiHLW83WaGU/pmszrSwJKBkYtJcmrllpbwEzzKUXDdgn
-	 0RR7IWOcvthRoQCi6MElsIiL9nmeijXPfVz31qke6w51+u32+aPyOlNvu8ixz0Qvw9X+j
-	 cGvl9G+DmUHdvGX/+JjqcSTkerxHYrg3jyUaBuiMRyX4qY0sRkzzo6oZ3IKPB0WNF6vgF
-	 8mGd8/oKVrLFee1m3y86SQ/5JguIwBsw9vXPq9AXuvcTKoLIkLMFh69rfT9OOzgFUwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758947;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ceYSInIqMmV6Vn4W1j7g9bWKBmNHyveAeY7QWKr8t3c=;
+	b=3hDEaoYqz5kBX3Rs/t1GZdvYVHt6dohWZgAB4N6H1vg+ug95qoH/x6ZxdA4sFThec4Ch
+	 i/iaXZMhSlKS17EgC6evrRicZ16nAuIHv2SNu7yAR+yKomQyszwMzt6DawEZc68qbbKa+
+	 qXn/J/NNC0//vNHekk6Xkntvp4NEGxy7rOBbG8swOD1p5kNa1www/PN2CsYuo3lG2IhZ4
+	 buLATZ/VgB7fpNqD7NlESm0EldUeTWBTe4XMxRtcqj7KEd8RATGlpfhen+jJERDYj9+/X
+	 m70zIb3T/QC0xfp3WZHJg7WbumMHRnm9UDsZzjZH/0zZHo13xjXn3g1tW8tw7kLV1FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=RFlZBtJ4;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFxBJ+Yf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31588606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:41:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31588606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC8C606A32F;
+	Tue,  8 Dec 2026 19:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=RFlZBtJ4
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so1040455e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:41:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796758902; x=1797363702; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
-        b=RFlZBtJ4rHSRkdiPzqv5FkJE9aXqfBkKAFyKKkXSwAqiisr2tfeUHsY5mWOuL0IMSz
-         +q/+w3zs3dr+ueI4tc/fO/0F0YuMHN2fqAEX2wp8jUAcU8n8ktug5AG7vDTS0pEJ2VNt
-         XJEbDsZSbhz5HcidGpVP3y8UYFewrJPBbQpTPeffRHp3Ms4Zkto1kDMFU/6ibqr1DcZH
-         gWE4ladHjj8IyxbgLmLpvQrlUMSyyR3lgzrVKzp/96hlih8nuuBkzY8VkzdTLuusHpis
-         vc8fA+IQGb41bHazd2kCGKrsy72yyMaVGrxKOHph1feqEd2TVWw3Z1kNUtAkGYe345zS
-         gelQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758902; x=1797363702;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
-        b=23vAZyWim81m3GX30xkCUIMAUFBP2cYTzr/lgytzyNYmt5dTOXIOgPlCNDtcaGmK89
-         O3iloEUBgaF1irCoOn7lPN48GzT8gSi9E9n7xn1iVBb9R0m0oUv88R4Z/gyGpz9Dx9WJ
-         6Iju9Nu7gJW/Q4tJDIaOiVy7K+AVcjlbSeVZuQ0yOz0fqhxv2qKcEI2yoWuglSm+7yrM
-         M04CI/I4Mg+WoHwFVRqvQU82p/Zr4+yx4ZoENoO3ZlW6GJAhT3mPvtBBfxsx8hIOW9Y9
-         Ra1Fc+oUxVtET22Qggq09Z3vRj1IX9OTypRh1Ip4xdp84ZBXRvb5oGT2ZitCPXya2tQV
-         oRhg==
-X-Forwarded-Encrypted: i=1; AL+hErFJZnD6Yr63ciOZoAOcJE4e9y5kbiWQmiH1v02WcwXbvzQstbeS+f3TlRnmcI2Zyt6gojuDb5AcB2eMh8c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BFY+xkZv08TnjET+HASjjywVut48DknAE10PNCQggTbv3i4go
-	JYidKboOyrOXgaTndnHiSrXAiwhVq4brZlMG3PYfIq3l8e7jyzocFoL79J+bgEJPDYU=
-X-Gm-Gg: AZFdTZeeEH85WO8Bsm8zA8aMsQ/LzhbC0J/eWjugFm3KJQFJxaJc+b+00qX1sPus2eC
-	UH/SB+nWsKVtpAlsjRsElxpHv15/f5zu6olcb0cCKgCx3YJFWEwegVFzhdLEuygKgKZGD2IBnAK
-	XnfJTfjs9oMEUcByk6NpZwa2WLnsRlKh/N+Puf2Hq91y2bVco3xsg4hj+bmu1a0hvbEXiCjGq6b
-	KTQ77tZTJAQ29HdRy/YVCgAsh22xw110JEoMbhT6LymXR79l1uma9CaLtv7Gw3aYh9cI8YDo39M
-	RHNjIPxO80RDHTbF3W+2Wv9OYeqkJB1+pAKEwdKvqjAA0MkCai52GGzFsrCxcN6Hl6RW12FXxq5
-	lL1KWywNZQCUh6QLkD7V+LFDaFO9jgxL/MOYs4rVJ/grq1CkQ/wI9Cgg72sgP+LN8+Uo+17xB/u
-	dgQIpgI8FrnjmiDrOq7Z4/M7n/yWFu+Acdkk+qf0AjEfoiQDedcJnrto5ePTOF5LZKUc4GBaaLJ
-	5QmmkEP5iHFGXJfxseyFUP7AEWf1DBn7lSN19NGuyYq4o4EGGpg/jrQ538e2ihgWrkvhR/wLs1/
-	FYg3jEzl9tKEkQ41WyaJGWzwt8QtR4Bp3Rel
-X-Received: by 2002:a05:600c:8b10:b0:4bc:5e8:80ea with SMTP id 5b1f17b1804b1-4bc0ed192bemr8073195e9.18.1796758901704;
-        Tue, 08 Dec 2026 11:41:41 -0800 (PST)
-Received: from localhost ([128.77.52.125])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ec5dda6sm8849375e9.2.2026.12.08.11.41.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:41:41 -0800 (PST)
-Date: Tue, 8 Dec 2026 20:41:37 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axhdAjPGvwVCrCd5@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
- <axa9Zw07B2rlh06m@FV6GYCPJ69>
- <20261208172119.GD139675@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFxBJ+Yf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48BDA1F0092B;
+	Tue,  8 Dec 2026 19:42:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796758947;
+	bh=ceYSInIqMmV6Vn4W1j7g9bWKBmNHyveAeY7QWKr8t3c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fFxBJ+YfhLSbDEtI6I8aAOU52wqp6c0BumxYTD4tCZgcwGv/KVUyt0hQn+wZoPlxf
+	 CFs4dxrdpstfShnpBujiCAuBP4CZEZDrbDN9iYgwWk8+9SgHpeEbfSwSOjaxaiyx1f
+	 Pdgp5AKXycFdSnmSpSltbgx98pb11O17k32npPEI+CNkGIGGhk1R6LsXQM+jWha/AS
+	 4yISrv/wbHams9y6er7E05HvMJlVbTi5QG/RWfR2CWgZviwG6W/wDROMCdlY87Lmuy
+	 Gvn9KFlqYJtmgXncJUQfkWmSMhpWx19mUdtVWR6X13H8GrKUUM9X9NR/e9WRjjeFeL
+	 LT+Ym0aQK/clw==
+Date: Tue, 8 Dec 2026 19:42:21 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+Message-ID: <20261208-friction-crabbing-cd2dc56b2358@spud>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
+ <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+ <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,86 +77,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4y0kIrOKq3c3FEp4"
+Content-Disposition: inline
+In-Reply-To: <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
+
+--4y0kIrOKq3c3FEp4
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208172119.GD139675@nvidia.com>
+Content-Transfer-Encoding: quoted-printable
 
-Tue, Dec 08, 2026 at 06:21:19PM +0100, jgg@nvidia.com wrote:
->On Mon, Dec 07, 2026 at 03:17:33PM +0100, Jiri Pirko wrote:
->> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
->> >>> >> +  # A layout of an evidence object that one vendor defines, given by the
->> >>> >> +  # device's family.
->> >>> >> +  evidence-vendor-format: extension
->> >>> >
->> >>> >I find this 'standard' 'vendor' distinction confusing. Is this an
->> >>> >artifact of the compilation process?
->> >>> >
->> >>> >This would be more usable if there was one enum but both this yaml and
->> >>> >the driver yaml can contribute values to it. If we made an 'extendable
->> >>> >enum' then the values could be full 64 bit ID numbers with the tree
->> >>> >coding so that the extension works the same way as a op and record?
->> >>> >
->> >>> >Though I'm a bit nervous about what happens if something in a driver
->> >>> >turns into a standard. It would be nice to be able to make the
->> >>> >driver's ID promoted to a global ID without changing the ID. That
->> >>> >sounds like something the generator could learn to do later I guess.
->> >>> 
->> >>> I see your point. Bit if we have 64bit enum value what included the
->> >>> family id, we still have per-family namespace of enum values. Hard to
->> >>> "promote to global id". We would have to have one range of enum values,
->> >>> some of which would be driver, some global. How exactly you see this
->> >>> happening?
->> >>
->> >>I would just do the dumb simple thing, if we put something in a driver
->> >>and realise later it was really global, then have some syntax like
->> >>
->> >>  xx:
->> >>    - new_global = 0x1212342345
->> >
->> >Ugh, hate this... Will try to figure something else up.
->> 
->> I was thinking about this:
->> 
->> Say we have extendable enum values, where child adds values prefixed by
->> it's family prefix. It is a bit confusing to see such in userspace, as
->> the parent values do not have any prefix. So should we add the family id
->> prefixes to *all* enum values according to where it is defined?
->
->I think if we have an "Extendable enum" I would follow the same ID
->generation scheme as ops and attributes. No need to differ, IMHO.
->
->Userspace should never look at the values of these generated IDs. The
->generation algorithm should be entirely opaque.
+On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
 
-Okay. Makes sense. Will try.
+> > > +
+> > > +  interrupts:
+> > > +    maxItems: 1
+> > > +    description: Used by the individual functions to signal events.
+> > > +
+> > > +  "#address-cells":
+> > > +    const: 0
+> > > +
+> > > +  "#size-cells":
+> > > +    const: 0
+> > > +
+> > > +  pwm:
+> > > +    type: object
+> > > +    allOf:
+> > > +      - $ref: /schemas/pwm/pwm.yaml#
+> > > +    additionalProperties: false
+> > > +    description: PWM generation function.
+> > > +
+> > > +    properties:
+> > > +      compatible:
+> > > +        const: rockchip,rk3576-pwm-output
+> > > +
+> > > +      "#pwm-cells":
+> > > +        const: 3
+> > > +
+> > > +    required:
+> > > +      - compatible
+> > > +      - "#pwm-cells"
+> >=20
+> > Why is this not just part of the parent node?
+> > There's no conflict of resources, it looks like a convince to probe a
+> > driver rather than some actual property of the hardware.
+> >=20
+> > > +  capture:
+> > > +    type: object
+> > > +    additionalProperties: false
+> > > +    description: PWM capture function, exposed through the counter f=
+ramework.
+> > > +
+> > > +    properties:
+> > > +      compatible:
+> > > +        const: rockchip,rk3576-pwm-capture
+> > > +
+> > > +    required:
+> > > +      - compatible
+> >=20
+> > Same here, no properties at all so this looks like it exists just to
+> > probe a driver conveniently.
+> >=20
+> > Why can't you drop the child nodes entirely and do your pwm v
+> > tach/counter decision based on whether or not there is a #pwm-cells
+> > property in the node?
+>=20
+> Agreed. Will follow your suggestion in v7.
+>=20
+> I think the boards can use /delete-property/ to make that choice, since
+> there are only two functions now.
+>=20
+> For the future: when we add more functions (say an A/B phase counter or
+> IR transmit), would a "rockchip,pwm-mode" property selecting the
+> function be acceptable, similar to "atmel,usart-mode" in
+> drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
+> drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
+> function driver based on the mode?
 
+It's going to be hard to add this after the fact though, because what is
+the default that no property represents? The current binding brings in
+two modes - counter and PWM.
 
->
->> Also, regarding promotion. How likely is that some vendor-specific thing
->> (format, etc) is going to get promoted to something "generic"? I would
->> rather think that instead something new will replace it.
->
->I don't know it is hard to predict. Hopefully not likely.
->
->> I think that 2 fields, evidence-format and evidence-vendor-format give
->> to the user very clear distinction about what it reads:
->> 1) evidence-format X -> generic format
->> 2) evidence-vendor-format A -> vendor/provider specific format
->
->I really dislike the vendor-format, an extendable enum is much better
->and easier for everything to use. It fits in more logically with the
->rest of the extension system.
->
->I want to make enum extensions for things like SPDM too, those should
->not go in a vendor bucket.
->
->My main ask here was to remove it.
->
->It seems trivial because it is just fully re-using the existing ops
->numerology..
->
->If it helps down the road for a promotion then that's a nice benifit.
->
->Jason
+This kind of thing is why we like having bindings complete from their
+addition, even if the drivers don't make use of the features.
+
+A/B phase counter sounds more like a counter mode than a PWM mode. IR
+transmit on the other hand does seem like a PWM-ish thing, but how does
+it actually work? Seems like something that would require more
+properties than just a mode in order to use properly, like a carrier
+frequency or similar?
+
+--4y0kIrOKq3c3FEp4
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhdnQAKCRB4tDGHoIJi
+0vBmAP9fJkjTmbJcCum4TZoS3IWNRz6D2Pr+psSEeWLd0iFVUQD+Me0yQ3gDYIi8
+qp+kSIH9X2rEbhkiJgHycwLHRPg7zQU=
+=PyLf
+-----END PGP SIGNATURE-----
+
+--4y0kIrOKq3c3FEp4--
