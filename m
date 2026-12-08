@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796765423;
-	b=tFLuQISxR5/pitC6oSEmZ1qCfu9oakos9lZOLocHcGlVRa5FkIcGkACovH1jITogAoqj
-	 J0gcgDPvNf5pCc21QG0sAhekPa8jGsL9C4Zds0JkkBKp/fWqNZZWDASShbEG9ruVWwPeI
-	 2jXA6Q3mphjcrqx04wzIQAg5704+pMRieW533ulEjJqrKzU6hNfKtR9T5kzKqjP1XPFjn
-	 o7PlqCUmWc+ejlBtYhbY1uU7W3sri2/EoiyMxB3WF7FceiMtrgeCtgCMFqwTHgTvM12E+
-	 yo1WmH5O3ttGlKHKhZfL+3LDBjYWPXCFWe+Xe1ZY6ypoQw0zCg0jstLHbYRYeN7vQtQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=waxQty7iGrLub4tD/rGz6X7i91T27vg7Hy3REObgh/TcAJFJ3PL+u+DEcCFGjijoDovD
+	 NGqF2c0wsVEpKBz2pPJNa9hEjqHgDJtAOnzsYgJkWL0pFLNRtbZm2+8NgrZlN32p+fy+V
+	 SQVvEAlm41DCPTc9nY83d3nl20ZbyDls1ci5TcH+1Mn4YFggDwvrqMQQDaOXnhz6bTscu
+	 QeI9AFSReiocRF2AEP0VpxAL9j38CRTmdXcBv1+8ChMDeU5QLG90QiMY843t5X5QhFxsV
+	 CogYMdXF1Ri7eMKMEiQ9oIq25vRtf0yMT2aWKsribC8jPFx1ga+S8aPMvgFxNar5L7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796765423;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=p1LhfdUl2h+1pms2P/xtgibZAPg+iy1Tzg7BrTfac5U=;
-	b=Xq9dtOup1Aoc1yK7KZBGc4+wFMQZCLGFhyqN2HjdlkCGEGjMBTW/RMyBL7y0ZQQqV2E3
-	 lI38q9NBEr9hxinAC+GJZUVCi5biq89dvh04nXbpCHF3hL+bdTOIMT6RXI1urtOReuas+
-	 7ZKzyIMWC0uFC8UYG2Tpcf8yeOb7kOH3DHSPCM6o8TQ+iVlM5Q6yk03DYKzS7YxUpQaFz
-	 XZ4q+pXlvz2R0b6IokNafv87EXc9bHfNsnP7cxN8+7TvYhSazkXMJVuydyGvU9rw/LvQr
-	 EruhC8Wsug5vHoBfiVvhsCPOvTeV69A4cDb+CC69Bn1iARVJBjq5xMqKihmwwCP3/uQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LaYakdpb;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ScQ2l5REaSxvL+5rPadeVLIRlvXxv0Imwq89Fa/MuuI=;
+	b=Hde87Bga/eJD4A2gLwgWOdVm3SQBn8r8VY6KvhwI4k4esYVMYcKJVaIoVqikuQgv9LWE
+	 uUzfsZ9ljt+ZO1dsDkmOqCFhq4DyGs2ZUcvLLrdlk8vh9l1quStA50Wd25y+5B0G/EJNJ
+	 XDAkrZ4zkVGckgL2A9eb5I1sJtcjOITMT9I/jVA/GLRRaPzi9AuB6z0qLXDB928XN2KRa
+	 hRuscFMOWyXjNyxg5cjk6ZnaPuERdPR68hM6VKdx7ADfyGWJbFTiAqxwBWI2Fh3fAFo1j
+	 feTfi7QIkuScsisd9fqG2SKEfz0XCIXfk4EyXbkqrsUCgiXHyOMniPeTrXhhSjME1SQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KzGLShQn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A624606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81E0606A33C
 	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A624606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81E0606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LaYakdpb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796765422;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p1LhfdUl2h+1pms2P/xtgibZAPg+iy1Tzg7BrTfac5U=;
-	b=LaYakdpbHgtSAL6cMxcmkGCfgZ66LzExL79R7McJSjlQGUyr3zPuAxB2xeqBYAQzaF6a9Z
-	rcgkWvNJlZgGsKyyGCM6e3N1N2/ddA47ZlWR62hXZiOSwpqgd8KHsiqFPLTVIVH3bdtNti
-	NvcqHUn4nqTd6jMVEZobB4741Up+xe0=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-571-aFaVclpCOSSK_8bdAOeW1g-1; Tue,
- 8 Dec 2026 21:30:15 +0000
-X-MC-Unique: aFaVclpCOSSK_8bdAOeW1g-1
-X-Mimecast-MFC-AGG-ID: aFaVclpCOSSK_8bdAOeW1g_1796765413
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CDE11193A7D4;
-	Tue,  8 Dec 2026 21:30:11 +0000 (UTC)
-Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9A29A7C6;
-	Tue,  8 Dec 2026 21:30:07 +0000 (UTC)
-From: Derek Parker <deparker@redhat.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	mhiramat@kernel.org,
-	oleg@redhat.com,
-	peterz@infradead.org,
-	rostedt@goodmis.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH bpf-next 1/5] simd: Add architecture API for reading user registers
-Date: Tue,  8 Dec 2026 13:29:56 -0800
-Message-ID: <20261208213000.2441599-2-deparker@redhat.com>
-In-Reply-To: <20261208213000.2441599-1-deparker@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KzGLShQn
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55be673e029so14581cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:30:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796765422; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eSE+CwhRNxrToRP3bLbD4Y4EtkvE9luqmAqaT+cBX91dlqV88mmAeYJRSm9HQz+5aZ
+         S9+qk2jsVFWfLbz+TonXrVAREVqQ7GJveoXcS9jbQ/5zeWtXmoxpU2VmyNyGiHkVy7Pq
+         8vxAZRoyA70iQsphIgQenGjzGM6TTbkUAkzk/2/+ajahTAZGnHpAic6UE9A85ueD53vY
+         FckajKgTlREzB0Lh7bwKJY/VvV4GJSznPipwjcVKv4zjYm96Xc7fZm/YdzE6iudfKYHi
+         8dnTg5ZuBy/UgzCSyfaNS+iJYP2tFF99rNm0F0IBRUo5B0VPn+IDNB877aLd90PwJ0Pa
+         8kNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ScQ2l5REaSxvL+5rPadeVLIRlvXxv0Imwq89Fa/MuuI=;
+        fh=RgdngKfy6N4xyeW19H8PJjTSsdEOGXO0NKSBtJm5Y9w=;
+        b=iogn6A4JmMuTfFsKSssIZTkoSPLQruaf9f7ludHyAnQKGsP8dU1EbjPg7LzttgSPPR
+         kdlih7D7R/YJCswQ+a/ZQ2akV1PmPIh1U00Bgehxc1PWx57nLybrL0K+43WIjRoKT/ly
+         w6W2Zu1soi+PCBCWK3Tg60ZHkkmqlYsoc5gu4xyAK/4s1yfx27YCOzJ8qAm+HMEnBCyx
+         WfOz5X9Rkv1jq00r+xqft8Efo6+FJqevjp7MAXfsGaRXiL9axCCoXpQ2jRe9Vis2ObSG
+         yMwZ+IhdTUnXlJd8Ru4p8y7ynGVWi8keLkeQp2YNNGyT0tjKvKTxeyYsfwoZlf8oXGKC
+         NUig==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796765422; x=1797370222; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ScQ2l5REaSxvL+5rPadeVLIRlvXxv0Imwq89Fa/MuuI=;
+        b=KzGLShQnxEz7q8z6/1NSIFKHhrqyjRNKyt+l+AGvIDgUdyy41C02HVrqYcSJ1yhxya
+         LhjkwQcMX4rMjHMLZY+BFw0RTvM+vPXxAMcw607m6tY1wGxh0qs2cgNs2cdbjyWHiB3I
+         mZvYaZHh9uUMDpE+Fy4ZiRFFimwGClajXj22zj/tVIXshexJCMEpUu064ubwXucFN0B2
+         HGM5Ne7veTgiBVzjc4AoGXVh2kNesr6Pi14SoSunSmboG2yVk2IvFeyThsKekUpCHl9P
+         PMiiEl4VQHBBnZMcB7HDd/HYxcmaioitLsB6PPbkV02lOpYPnSAzXBbcahvzfyaOmTzz
+         40nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796765422; x=1797370222;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ScQ2l5REaSxvL+5rPadeVLIRlvXxv0Imwq89Fa/MuuI=;
+        b=XwDLN/2zJhB3UrgppyHuwO5u3K2apZPFF4HabtZbWIvIdDTLXxkNL4zoKF+5qwZFAe
+         QaF8atEkxox6hePXbyuj/1N1jeBlYduS7nlndc3QC0d6N2AYtwGud6SQiEaGVc52Bk0J
+         11Bh8GyEqxu8F/pY/zc+NMw29mkS5OCP37qZuFGTNPmMlJoqJPkZYfSMhNUqXUhV2veO
+         MaByQAm6MhoZMEnsWX6BPz0+CQj/AtZW997/wnY4kUKgIBPNZQC4DHruDpOWUUabW4Iu
+         NSN45/fvBi0N4stq3RTNKvEpALG96hCSZvo9UY/+exIkMEW+WO/c3yLJCU4OVoGV9ZF0
+         rcug==
+X-Forwarded-Encrypted: i=1; AL+hErHMMFJ7czzZ7LEQ49G+fof54ZA7BbMcddeT3/kQ15Jxoyuyh6sd8uD4Lc66dKA0YyQkHakJNaK3T71oz58=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pmOF3m3mWRBnjA/v0PXXMy9J82cw3aNTiuxLJmowkW6gOn9Fd
+	hBBpQzYCo83Zmj8hoV4EBbJFfVcpjGPBEcby6xoIVLu7aiDSdn5fgWzDm2VkSIANkWHQhqfzDzQ
+	19zwnUrE+eYNNv362wpkArG4cqo/eqI/Y1XO+kK0Q
+X-Gm-Gg: AZFdTZf6bhbbUaG+tXpbQU3bG3mKit7qiOvIw33D0uzNpNgh2k+9HOh5HuUGJrVebOG
+	Owst/Gnb8WFA+MOYWfhETnADQvT6BGmB5E4Y9T0a1nf0D7kuOym9FIQpvbwjECWdyFM7+TmJRE+
+	bWuUK0BcwGYxIhKXdl2IL/tI9SYqY/icFF9QCr3jEEMuRc7xyLz6/K+PdvhGmr7j1/W5QO15aq/
+	7XTYlCWIPUlx99xuq3ZZ/i2VeaETh8G+4m64erTY8gAlS1A5a1/egf3wVsc3RiSgrGQ9X6U82Um
+	05FzymMxmmclzVpLzRZxwSDSrOBTsduVeI/dkS7i+433k/lY2gLEgdZhX53fNY9W1s9l80PG0Wn
+	fbateevz/G4N7cHmSvMiCFZVctCq8kDS2XYjhU3yyMaWIkJ8WVqz2IRtq
+X-Received: by 2002:a05:622a:8b02:b0:533:9731:f0f1 with SMTP id
+ d75a77b69052e-55e7d40f45cmr2416261cf.10.1796765421295; Tue, 08 Dec 2026
+ 13:30:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,98 +104,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+References: <20261208210318.1017053-1-yosry@kernel.org>
+In-Reply-To: <20261208210318.1017053-1-yosry@kernel.org>
+From: Andrei Vagin <avagin@google.com>
+Date: Tue, 8 Dec 2026 13:30:08 -0800
+X-Gm-Features: Aa3M54pwrF45o0hwo19IrVdcV8T8USc8JzlPLwOHsoodlV6P8t_4MF3nv2y8_qs
+Message-ID: <CAEWA0a53npu5Y8Ga8XqHp+KEN-T6gY0o2xHkLDAO3Z4Txc=SFQ@mail.gmail.com>
+Subject: Re: [PATCH] KVM: nSVM: Drop redundant clears of nmi_l1_to_l2 and soft_int_injected
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A uprobe gets the general-purpose registers in pt_regs. Give tracing code
-a way to read a SIMD register from the current task's user state.
+On Tue, Dec 8, 2026 at 1:03=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrote=
+:
+>
+> Commit 8998e1d012f3 ("KVM: nSVM: Clear tracking of L1->L2 NMI and soft
+> IRQ on nested #VMEXIT") moved clearing svm->nmi_l1_to_l2 and
+> svm->soft_int_injected from nested_svm_vmrun()'s failure path into
+> nested_svm_vmexit().  However, commit b709087e9e54 ("KVM: nSVM: Restrict
+> mapping vmcb12 on nested VMRUN") in the same series accidentally
+> re-introduced them in nested_svm_vmrun().
+>
+> Drop the redundant clears in nested_svm_vmrun(), as nested_svm_vmexit()
+> unconditionally clears both flags before returning to L1 and nothing
+> inspects them during nested_svm_vmexit().
+>
+> Reported-by: Andrei Vagin <avagin@google.com>
 
-Let the architecture define the register numbers and supported widths.
-Copy the requested number of low-order bytes and return the byte count.
-Leave the destination untouched on error. Use -EINVAL for a bad register
-or width, -EAGAIN if user state is unsafe to read, and -EOPNOTSUPP for
-the stub on architectures without an implementation.
+Acked-by: Andrei Vagin <avagin@google.com>
 
-Signed-off-by: Derek Parker <deparker@redhat.com>
----
- MAINTAINERS               |  1 +
- arch/Kconfig              |  7 +++++++
- include/linux/simd_regs.h | 36 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 44 insertions(+)
- create mode 100644 include/linux/simd_regs.h
+> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b430b29..a00a843 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5122,6 +5122,7 @@ F:	include/linux/bpf*
- F:	include/linux/btf*
- F:	include/linux/buildid.h
- F:	include/linux/filter.h
-+F:	include/linux/simd_regs.h
- F:	include/trace/events/xdp.h
- F:	include/uapi/linux/bpf*
- F:	include/uapi/linux/btf*
-diff --git a/arch/Kconfig b/arch/Kconfig
-index 1163736..d5f5878 100644
---- a/arch/Kconfig
-+++ b/arch/Kconfig
-@@ -459,6 +459,13 @@ config HAVE_FUNCTION_ARG_ACCESS_API
- 	  the API needed to access function arguments from pt_regs,
- 	  declared in asm/ptrace.h
- 
-+config HAVE_USER_SIMD_REG_ACCESS
-+	bool
-+	help
-+	  Select this if the architecture implements arch_read_user_simd_reg().
-+	  BPF tracing uses it to read floating-point parameters that the
-+	  traced function receives in registers.
-+
- config HAVE_HW_BREAKPOINT
- 	bool
- 	depends on PERF_EVENTS
-diff --git a/include/linux/simd_regs.h b/include/linux/simd_regs.h
-new file mode 100644
-index 0000000..81e856f
---- /dev/null
-+++ b/include/linux/simd_regs.h
-@@ -0,0 +1,36 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_SIMD_REGS_H
-+#define _LINUX_SIMD_REGS_H
-+
-+#include <linux/errno.h>
-+#include <linux/types.h>
-+
-+/**
-+ * arch_read_user_simd_reg - Read one of the current task's user SIMD registers
-+ * @regno: architecture-defined SIMD register number
-+ * @dst: destination buffer, at least @len bytes
-+ * @len: architecture-defined number of bytes to read
-+ *
-+ * Copy the low-order @len bytes of the register's in-memory representation.
-+ * Aliases such as XMM, YMM and ZMM share a register number. Each architecture
-+ * defines the register numbers, supported lengths and CPU requirements.
-+ * Validate the request before writing. Leave @dst untouched on error.
-+ *
-+ * The caller must be handling a user breakpoint or return probe for the
-+ * current task, with interrupts enabled. A probe on kernel code is not
-+ * a valid caller: the task may be in the middle of restoring user state.
-+ *
-+ * Return: number of bytes written on success, -EINVAL for an invalid
-+ * register or length, -EAGAIN if user state cannot be read on this
-+ * call, or -EOPNOTSUPP when the architecture has no implementation.
-+ */
-+#ifdef CONFIG_HAVE_USER_SIMD_REG_ACCESS
-+int arch_read_user_simd_reg(u32 regno, void *dst, u32 len);
-+#else
-+static inline int arch_read_user_simd_reg(u32 regno, void *dst, u32 len)
-+{
-+	return -EOPNOTSUPP;
-+}
-+#endif
-+
-+#endif /* _LINUX_SIMD_REGS_H */
--- 
-2.56.1
-
+Thanks,
+Andrei
