@@ -1,78 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740379;
-	b=tigfS560sG1WVUx5KbezBAVSNJ01L3HWiOJZqvk8YYKGj4nSQyEVohhSBu6tWWsvFQea
-	 AJ6LzrwGWJxgddq3mZHQz1kTvu5kavfV9WDq2VtzP9GGueATcHbU7HUpwfwcCLS1YWeZG
-	 I6IuboNwiOkd08iRDix6GkKFFX/5m7aDg1BtkelP6gW3RSHSx63uVLuAzbyBvaqKUtb9e
-	 EVPLBvDA0HSARjMHSVbyYNE8wuhOMXtJONnYRROzx3h05uFJrFO4krKCOlf6FOyJHLKwR
-	 yQoggCvdAOS68sDwtQW+q1jjvlHYt23MhORZ7zJD4qc5BMiWKiznmwQ12O8SaT8qzOA==
+	t=1796740383;
+	b=P10swqrl0vInctKwpkMQ6Ez0DC6juszgzCVr+zJGvDCy00yBXaVAvosJAxU8XhfxNjTc
+	 WdKm3VSljETJqH5PPThF0r9KZxt+FxR9SdqxL+w+VFd9lGlvacwc74li6i6ern0Ga+04B
+	 y4C/FrT1UGd2LF9+bHPvKxnYz6LV1fBTxVuDlYSDPqSaxC9KANEAfXOWqXA6lWEpCvHBW
+	 xvZnqVzo2NpddXUNl7jfkHpfCElZNHAZnCP+c2AxHYyc7jXz2/TbjU5ORpmNVR3JSAXRl
+	 5cxJTXFL5mfQ3670SxOnN8vLlCAVCHw0DS7sy4p8PH30DvKVRTxkGSH/NO0/a50sQ+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740379;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=augEyXdDhBCg9pJczU/Fyl0FJSQ+H5VQ4w/xfqC/4Yc=;
-	b=naldgVPTtD0Ya57vnZQBJYiyX875PsNmr3vfl6n3lm0VawwgHRJLDaX3SsYZITBHzMEW
-	 eL1tEfiF7VYbCvq520q2G5aGfXwOO6uiZltq2qHeyoH4BJ1A4V/UlKDG7zxhKXTo7ieJI
-	 PeQk0hyFfS4s9+SwFK/UPUYsapjrou69TGSims+sTBzOR2bvVsYccsv8tkNM1jpjntn35
-	 Y+X6WJfXcjsBXxG4MP3d55qsFaAwd1Qq/uLQYadtNUh+ABRmWYx3HdcrWZPbzE/dQAGtX
-	 oQ3o2rY/qfEiEwPyBGZ/tmYFot9CT2ScZXy89Nu6bp3S45/I8G6QStQgxq+hw4Bp7uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740383;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wviq2NX7saRfg0zCRLUoGz4qOf/WQoO4yaKDQcbuj3Q=;
+	b=q4IqpwVVJXC+gFMXGtTRoUhXKEEfymMNI9i0KgFGoAa8XscZvE+xLr9IDIfHW1JRkekt
+	 VjycRU+M+W4omDK6/lnaBnlzoFbj89NNRcvnkMioF6pSEEzNZpo8Q7aMkmb60IKkDKHaH
+	 UKiZxt/6DxnaAOcC+3Xb6KiC2SW0NwFIqtjXJIYRTfoeB4pfR5O8wxVfRM0MyrOf2dHl5
+	 t0TL7aTyjsi1SgO9eq/mnbssuJiqR8sPS2/BFVpJiIpFRhvrx/bSusGShpnjjq/N5/vwW
+	 qhPnpjZ+qGYTMI13LACr+R3ar6Jj0Ay8MIAao3buvTvmm3KrVojbDWCvjd0p8sT68yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QUjCFzP4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fGHHrKRJ;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=eastwillow.dev;
+	spf=pass smtp.mailfrom=eastwillow.dev;
+	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=lNNldyE4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="rMrxe/Tq";
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF4C606A31D;
-	Tue,  8 Dec 2026 14:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF4C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358F8606A685
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:33:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358F8606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QUjCFzP4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fGHHrKRJ
-Date: Tue, 08 Dec 2026 14:32:54 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796740376;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=augEyXdDhBCg9pJczU/Fyl0FJSQ+H5VQ4w/xfqC/4Yc=;
-	b=QUjCFzP4qtGNpA6OWzL/x6AL5xiyhpdioCBkJ3Ey9F0CosxieaSE+aCtrBLLtoO2r/qP5k
-	zWNK1tSxfhmQb8tqnwdA81jPXFbh/DaT4Rbs3VlvLoAcgJqKg/VbId3+utydQDF+cT2z+7
-	9Fv6cYVorLEZZ/STwwXMk+0pUu19ubLHGiCba/0F2fcE/xcfzkdwJtCwpXWpcM3INWI20n
-	MloAh0rsy0rI87W+ZFxp3Eji86uAg7JH5+BaVmuts8a5kTkI3ePjjiuFF3qDjKp7OWzscW
-	gcIhIc37QOcA66lxiUUkJBJMzelCvLGac8v0v2bIDOrYQJVs2kbjG7Lq5WamiQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796740376;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=augEyXdDhBCg9pJczU/Fyl0FJSQ+H5VQ4w/xfqC/4Yc=;
-	b=fGHHrKRJP4/7/XprOgf+NvgAGSt/IeLJr/o8o60WBxj/zFz8rrxZtAH0vrgRLIIZCtWYql
-	6SHB0jhNE90C0wBA==
-From: "tip-bot2 for Lorenzo Stoakes (ARM)" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: locking/core] locking/rwsem: Don't let readers retain the lock
- past a queued writer
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- Ingo Molnar <mingo@kernel.org>, Waiman Long <longman@redhat.com>,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To:
- <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
-References:
- <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=lNNldyE4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rMrxe/Tq
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailflow.stl.internal (Postfix) with ESMTP id B1CDF13009A8
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:33:01 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Tue, 08 Dec 2026 09:33:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1796740380; x=1796743980; bh=wviq2NX7sa
+	Rfg0zCRLUoGz4qOf/WQoO4yaKDQcbuj3Q=; b=lNNldyE4l8pcLmG5tkce29u40W
+	Dxyeb0p5uLR9rk+uo732NJLi9aEDHbWuAFz5n22lMUJGUdxzw/ttn+joiDQEXvmS
+	ne5B0XuILBPdLq5YH5P1seiMp9GjlVKKJ/ocxLiuj8MfL5o4MuorsnMKSSMr/uA3
+	RPCv597AvbNiE8DhcZTNLaFG3T4IgInzb0h+Qx6HrhxZTe/WkTHi/ClPTjQ10s1h
+	htPqQneh7vYSJP2NXKRxLzzwsqvCCguoNd/2mB/AcAtJAL67t2IFAd3G/9INMYBv
+	tplbgoGCiu71mKmQFF6RDBnzuJ9qyjGPsMzg4Eo6qEaVDksdcMgii/HOZohg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796740380; x=1796743980; bh=wviq2NX7saRfg0zCRLUoGz4qOf/WQoO4yaK
+	DQcbuj3Q=; b=rMrxe/TqTx2IX2Zn/tpG7XR8ELzTusBYs4x0or+A7ttDg77o4VK
+	K+TntlS27HOToggdztMoJsEb4e8xcdeAxfOgkpA+zT2uaq1d+5jMJIvo7R+cf1sK
+	dtpkvpaLMv9uoAAtUm3jeSsZvORh3vmEf6/GXk8TNeBiiloMpwFVuCU+sBiAC2Gh
+	IcHGdntrhioR4shrCz+pzFjA9LfhBV7wDMjZUVyZw1U9TQp6H0Cp+OARtm85hYCG
+	EmvtT79eo4tHZWVeH2DX8vpiCm00ZL+65lRGx+4A9ouTaZb5mHz6ZUPGzTU8b8a1
+	hkytkj7cm4bCuuMn9PQhSk3nXTyHGvtpU2A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=eastwillow.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796740380; d=eastwillow.dev;
+	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:KkxzHwSwABq2u8JIDHj87Af8jysZ5OYkGHHq3TXKdT/h1/L
+	KoMkQ6s9h1I/jnb4kIBDpHpT1SYTMEo/v/32vTBAy6d7MXhH5cWZA7ClftRCYGgA
+	UpKur6q0mbiLoDATmiELWXMBfQnUtl0xHNUyFwffkIQ3q7oBbqiSounDrOOQLpnt
+	zoVRlhJNvrfeOpmqGsCl+1enifJSpXMtY2Y9Td/P+yP51v2baYqXulfDygZm+x1b
+	emidohhKpUrMFnD3ACMOY/BuJ6inxFGiEWCCt1H95nPOaCtmKnqlunMxYI5VLIx7
+	dF43t5BdWFovoCmwAQmaJ360VEMxD+VtrrUdLdw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:6BCs4gxjpsIsGnl38a6+O5E1IRYvRM+S2fBX/YGkbPc=:EjMfS8tJQ9xkeb9Dc47JGue9PfqVOpzYy2eapPhuMyQ=;
+X-ME-Sender: <xms:GxUYa2x04AUa-NhlK4vaGJYVSc4scLrXoRWwU8mFb2ufH7WiClTZAQ>
+    <xme:GxUYa3NPRzIwVuk-q_5jicVq7sdRusvGY8ZaWNL7I2XrKy4DuT9u-SK5EBRYyAOk6
+    1aXGjdYsYsAG2YO67aXJKPjz-yWkBGBrsaRxZJ-5VMG1EQewGKb6HjW>
+X-ME-Received: <xmr:GxUYa8lVQvPM4hC1u7hvCQY0WXSRHKRE4ER6CDRC3rChATNJD0BlXToikHkp5OZ-O3OFza1eqt8FtaugkWkWawAvLQnHMdHeiIrXZVw>
+X-ME-Proxy-Cause: dmFkZTFQOQQY3yP1wYfWFRM4/egZifPR4OqgzKZ2GiBbBzOfibClCciVJySxpEEcBwkogi
+    giOrq5D5VFut+HTRq+WnDvTggGR64iZAwWMjbFkIESRhh2dmAM87AUFcA23S00MsG4UYRT
+    XB/w/N04Oty1Tly0VXEOAOdD07bTB0dWoRML/Fxw7pZeOIvpcPymcvzl+fIqeSGXpmCFQW
+    tdRnBwki6QY3dKsF1ULzy7F8Sr3aqm2BW+SnVzuu1sCKHeUHeTHjeCLMx0U3dDODOtxrz4
+    7FmlcmojWb8EVCnC4XORnEnFw9ozQsyZzCrFgSzCbNIYZK9zZFNfm1lDo4+krdTQeXbLbe
+    j5gEWdFy8PEf2F97p+/jQgj/eVxi++dn/d0mlWvrk6ZHzcY08BG9AsQrZQ+zFEcoGAUEM2
+    cJZv5e6eX1hiPTPBEVJgVXhPHWqkI8ikZKVOtL0vHw3GLjgXaJuRvnoXb2Nx3MBZVmNkrE
+    TdqI70eMXtbXMyCKEo2IgYUuMMRZnB24U1gzuCezb4xodEuaNYPuGFEAQBgDiZ4e7HV4wS
+    n7WZ7bYvZwA9ETrXhzNXm+GVskVzuMCCMBd7UcYPHGBtAZvFn9hPig8hL8qJ8TXjgTR1Ga
+    d91Owt1iUou/lVsRGN39wvlPQngaI8jsNadeivEEZAniZgIhlhJkbgTmWtPQ
+X-ME-Proxy: <xmx:GxUYa8TSPqHzbYw7Wt4dzveci7lC6T95ks6A3JTYxKeEfjgnya3qgQ>
+    <xmx:GxUYa7XR0ibSvx5goOx3PXkobTC1hwkqxME8Qq1G_dMgDwhlZxddVQ>
+    <xmx:GxUYawLP07AL2HzvgioqV0Nw3PGLT4RzWndpDYm0LAdsAyg2xLu1Zg>
+    <xmx:GxUYa70oqZtqZq6ej2c8dSuHYXIXWY35FHE1zm19ga_o_qSEBw0y9w>
+    <xmx:HBUYa1wLw956TROg0v4JtMuigCh48IV73rjnNsFsz47WfouFjUIzQUpr>
+Feedback-ID: i2ab64a9a:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 09:32:56 -0500 (EST)
+From: Yu-Ti Kuo <yuti@eastwillow.dev>
+To: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?utf-8?q?Stefan_Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: [PATCH v3 0/2] iio: adc: ina2xx: Fix capture thread delay math
+Date: Tue,  8 Dec 2026 22:31:15 +0800
+Message-ID: <20261208143119.679788-1-yuti@eastwillow.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,156 +127,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179674037466.2286038.17262230445666903328.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The following commit has been merged into the locking/core branch of tip:
+Fix two delay calculation bugs in ina2xx_capture_thread() that can
+stall the capture thread and hang buffer teardown.
 
-Commit-ID:     366f9b2ba4bc7087c302c50b39f994962b759ccb
-Gitweb:        https://git.kernel.org/tip/366f9b2ba4bc7087c302c50b39f994962b7=
-59ccb
-Author:        Lorenzo Stoakes (ARM) <ljs@kernel.org>
-AuthorDate:    Thu, 26 Nov 2026 22:14:43=20
-Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Tue, 08 Dec 2026 15:26:19 +01:00
+Changes in v3:
+- Put timespec64_add_ns() in patch 1 on a single line (Andy).
+- Replace 1000 with NSEC_PER_USEC in patch 1 for consistency (Andy).
 
-locking/rwsem: Don't let readers retain the lock past a queued writer
+Changes in v2:
+- Split into two patches and shorten commit messages.
+- Explain and add an inline comment for halving short sampling periods.
+- Drop v1 Reviewed-by tag due to splitting the patch.
 
-Since commit 1a728dff855a ("locking/rwsem: Enable reader optimistic lock
-stealing"), a racing read lock can steal an rwsem from under a queued
-writer whose handoff timeout hasn't expired yet.
+v2: https://lore.kernel.org/linux-iio/20261207141441.7488-1-yuti@eastwillow.dev/
+v1: https://lore.kernel.org/linux-iio/20261201172037.107305-1-yuti@eastwillow.dev/
 
-This is most problematic when an rwsem read lock is released then
-reacquired in order to relieve lock contention, as instead it will simply
-have the lock handed right back to it ahead of the intended beneficiary.
+Yu-Ti Kuo (2):
+  iio: adc: ina2xx: Fix 32-bit overflow in delay
+  iio: adc: ina2xx: Avoid negative sync poll delay
 
-Naturally, this behaviour rather defeats the object of doing this kind of
-thing, so this is less than ideal.
+ drivers/iio/adc/ina2xx-adc.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-Fix this by updating the optimistic read lock stealing code in
-rwsem_down_read_slowpath() to explicitly check whether the first queued
-lock is a waiting writer and the rwsem was last held by a reader, and to
-not allow the theft if so.
 
-This still permits reader stealing if a writer last held the lock, as
-failing to do so can starve readers in favour of writers. This maintains
-fairness.
+base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
+-- 
+2.53.0
 
-When a steal is disallowed, keep the existing sem->wait_lock held when
-jumping to the queue code to avoid useless lock acquisition/release.
-
-Also update the comment describing optimistic read lock acquisition
-conditions to include this newly introduced behaviour.
-
-Care is taken to ensure correct ordering of lock acquisition, lock waking
-and marking the lock reader-owned.
-
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Waiman Long <longman@redhat.com>
-Link: https://patch.msgid.link/20261126-rwsem-dont-steal-from-queued-writer-v=
-2-1-9772914de49e@kernel.org
----
- kernel/locking/rwsem.c | 50 ++++++++++++++++++++++++-----------------
- 1 file changed, 30 insertions(+), 20 deletions(-)
-
-diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
-index b9c180a..828b271 100644
---- a/kernel/locking/rwsem.c
-+++ b/kernel/locking/rwsem.c
-@@ -59,7 +59,9 @@
-  * A fast path reader optimistic lock stealing is supported when the rwsem
-  * is previously owned by a writer and the following conditions are met:
-  *  - rwsem is not currently writer owned
-- *  - the handoff isn't set.
-+ *  - the handoff isn't set
-+ *  - a writer isn't at the head of the wait queue while the rwsem was last
-+ *    held by a reader.
-  */
- #define RWSEM_READER_OWNED	(1UL << 0)
- #define RWSEM_NONSPINNABLE	(1UL << 1)
-@@ -1016,49 +1018,57 @@ static inline void rwsem_cond_wake_waiter(struct rw_s=
-emaphore *sem, long count,
- static struct rw_semaphore __sched *
- rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int =
-state)
- {
--	long adjustment =3D -RWSEM_READER_BIAS;
-+	bool reader_owned =3D atomic_long_read(&sem->owner) & RWSEM_READER_OWNED;
- 	long rcnt =3D (count >> RWSEM_READER_SHIFT);
-+	long adjustment =3D -RWSEM_READER_BIAS;
- 	struct rwsem_waiter waiter, *first;
- 	DEFINE_WAKE_Q(wake_q);
-=20
- 	/*
--	 * To prevent a constant stream of readers from starving a sleeping
--	 * writer, don't attempt optimistic lock stealing if the lock is
--	 * very likely owned by readers.
--	 */
--	if ((atomic_long_read(&sem->owner) & RWSEM_READER_OWNED) &&
--	    (rcnt > 1) && !(count & RWSEM_WRITER_LOCKED))
--		goto queue;
--
--	/*
- 	 * Reader optimistic lock stealing.
- 	 */
- 	if (!(count & (RWSEM_WRITER_LOCKED | RWSEM_FLAG_HANDOFF))) {
--		rwsem_set_reader_owned(sem);
--		lockevent_inc(rwsem_rlock_steal);
--
- 		/*
--		 * Wake up other readers in the wait queue if it is
--		 * the first reader.
-+		 * To prevent a constant stream of readers from starving a
-+		 * sleeping writer, don't attempt optimistic lock stealing if
-+		 * the lock is very likely owned by readers.
- 		 */
-+		if (reader_owned && rcnt > 1)
-+			goto queue;
-+
- 		if ((rcnt =3D=3D 1) && (count & RWSEM_FLAG_WAITERS)) {
- 			raw_spin_lock_irq(&sem->wait_lock);
--			if (sem->first_waiter)
--				rwsem_mark_wake(sem, RWSEM_WAKE_READ_OWNED,
--						&wake_q);
-+			first =3D sem->first_waiter;
-+			/*
-+			 * If a reader last held this lock, let a queued writer
-+			 * take precedence to avoid writer starvation.
-+			 */
-+			if (reader_owned && first &&
-+			    first->type =3D=3D RWSEM_WAITING_FOR_WRITE)
-+				goto queue_locked;
-+
-+			rwsem_set_reader_owned(sem);
-+			/* If first reader, wake other readers in queue. */
-+			if (first)
-+				rwsem_mark_wake(sem, RWSEM_WAKE_READ_OWNED, &wake_q);
- 			raw_spin_unlock_irq(&sem->wait_lock);
- 			wake_up_q(&wake_q);
-+		} else {
-+			rwsem_set_reader_owned(sem);
- 		}
-+
-+		lockevent_inc(rwsem_rlock_steal);
- 		return sem;
- 	}
-=20
- queue:
-+	raw_spin_lock_irq(&sem->wait_lock);
-+queue_locked:
- 	waiter.task =3D current;
- 	waiter.type =3D RWSEM_WAITING_FOR_READ;
- 	waiter.timeout =3D jiffies + RWSEM_WAIT_TIMEOUT;
- 	waiter.handoff_set =3D false;
-=20
--	raw_spin_lock_irq(&sem->wait_lock);
- 	first =3D sem->first_waiter;
- 	if (!first) {
- 		/*
