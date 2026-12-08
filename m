@@ -1,45 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741382;
-	b=prPoOyOAZohakXgcMIYUb2qigAhQzXWHdMeO921wHogdiZrkZPwy1KrHZNzX4RrLkzBr
-	 GRsJpXeWnAiLixeq32HaWX2Ocd7exPnJQrGVbKmVfSWTK5RbWieLbeVQdzI8FfGb5sxg+
-	 8M4w/xUWI2nmHWKJb8FJPA2WLyIGOC5EhkOorNLtEnZbVOIHNXOz7bZkvJAuHEwj0i+lw
-	 jt0FsccOk5hpdvNHKsuSEmNVfUUYMfWmfGS0b/CbndFYAK6L3N+IasW6nClPvaAqf4Ftr
-	 qyE6K0CGu4fa3Qrv7dI+wCDeDN3D/CSwU07TzZTy3lCCVhAL75ponq9Gmxrcm6oQMVA==
+	t=1796741392;
+	b=mmY/4ZVXosp4XBLpzJZpjrrOvrtwOFEUidiygSOXsB1adp9oAEGoNGm91g/1kS7hLDts
+	 QasV5Uuf6Dou8bSboUhhCzd4a2yaURstVyieo/HLLWp4UXnrq1cy7ph5Fh8u83sfEmIR2
+	 g0y0Vj+E4xAUGtCmIqtv8szyY/vVtLqI+EQdKVMm0lbkNlkHuFarTo2wdrnE2C3HpjA00
+	 oxXYEDBjMLdJ+5uOgw9FHdu/KesPmRZOIGKyuI7L4o1kRw7/fVsXimJ+3AVcCcfHp7Nin
+	 gYVPkiPCRwFrJ7+dqbFIwzWFBZdgelxtp5Le4hGfO9aHMSXd717v4oytDWt9fzCpR2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741382;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=MDQYuynpsJ21LDd0fhZg1c+n6OjICEuoFUPsaUHH2QA=;
-	b=tZ2d65EpJbKIsNSPwfrfKPdZbGpzgmvfrY9qTIXwljW/NN561vn/TyRG5aEKKSRYmzce
-	 b54GDyjw21Vk2khCIn+4aMzGjK4EEZsjYGE0Ct9vslgiYo25NRsLPqto2myV4uOEvmXkk
-	 bjvQ17UDTvAA5G4qXkfS3YsKmAs6DNpiIS1n9u2og3hfwkjFt4s9MPWi30kOXP/kQpo0Z
-	 z6+IXsFV48L8LZVIYYRcOArrNIJDC+LPI3Zs+x1osn7M33KLZ2l4eUb+MJCYmueFKEZX+
-	 9UNeidumvsMUeNkj7sY9IcvKr5fIeA8BdMMXRHFpBHUWsX/Tv7B7uFNvM+61/dzjAtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741392;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uKO3gyWJMxfk3gRABPSoqSP5r8T+aL8kssSYbBr0SvA=;
+	b=43OdITFRzv4PJIr4eRo5psOo7Ic4wAeBt941cqaa6lCEgK6Z8iJeytaT2XNSYHn2cKAk
+	 bh1CE9sV8jpJryCTdPtxjWgIl3Sv8ZI4Yw3S8W15yoCIc2q6uWRbIiyIYzGh4vvLmgey0
+	 4yj3xnw3Xt3VzSXKDgeot4ywYUHhuHumEC8gllf6KWPtQ1Qb1PFTPLSIF1HkG6xeRtIuK
+	 nWIS4nJQTyfqC8tYRSJ6KXOTwxc9D9vC4u6cIDoXsRjYyzYpIZCjmDqJdSact5rbIHml1
+	 LtYpBvnrv9J6mMLSQZzMgign1kqhAYwxqIR8rrIloxGDLVJV35u9d7xPNXj1TBjv5mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=fiwfzs6b;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyoYHbP9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1970606A32D;
-	Tue,  8 Dec 2026 14:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1970606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A09606A33E;
+	Tue,  8 Dec 2026 14:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=fiwfzs6b
-Received: from smtpclient.apple (unknown [124.126.141.224])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702cc0be1;
-	Tue, 8 Dec 2026 22:49:37 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyoYHbP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D871F00A1D;
+	Tue,  8 Dec 2026 14:49:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741391;
+	bh=uKO3gyWJMxfk3gRABPSoqSP5r8T+aL8kssSYbBr0SvA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GyoYHbP9KloMnesIaz4NQUvIuTlZFDckM9/xAkYs0URuBEwq74dbPTf9qshlWxHLC
+	 Tl2UV/GO2AwvE6EDKJdY/+JICF17X2gQ/fEGDsfFo3sYdBazeeKHYevamlcZqaZK3w
+	 mUs+/Z80L+2uS8G8IA4wdhn4qsFWd6sigUVN3qsvwelua6w/bY13tj5yN/sz1Ie5Yt
+	 PXBRfwKVSBleaW+8c8AJq+U7eDMV/vclXwTLRVSkCxDnnUwvqWK0hwYqIHQbo7sOHS
+	 a78D9k439/CtC6N3D9+jS1fe73/kVhEUwF+4oFB/ErXwNn88gD9N3en5smEOA9LyAs
+	 pdj3Jc9w5AHxw==
+From: Sasha Levin <sashal@kernel.org>
+To: Greg KH <greg@kroah.com>
+Cc: Mark Brown <broonie@kernel.org>,
+	ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: linux-next: build failure after merge of the tty tree
+Date: Tue,  8 Dec 2026 09:49:49 -0500
+Message-ID: <20261208144949.2562130-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120839-debunk-ducktail-ce82@gregkh>
+References: <axbnubwZEwq3UnyG@sirena.org.uk> <20261207205946.962696-1-sashal@kernel.org> <2026120839-debunk-ducktail-ce82@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,159 +65,23 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: s5p-jpeg: set drvdata before video_register_device()
-Message-Id: <7FA5F8F7-BF7B-4ABF-8449-3AE0C63CFED5@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 22:49:27 +0800
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
- Jacek Anaszewski <jacek.anaszewski@gmail.com>,
- Sylwester Nawrocki <s.nawrocki@samsung.com>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25621adc403a1kunm487d85c44c9a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHU8eVk8eGUgYGklISEpIS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZS1VLVUtVS1
-	kG
-DKIM-Signature: a=rsa-sha256;
-	b=fiwfzs6bOHIYLe/sNAbTHTT2LeJVIN3sbpR5NCYzxgeSXAdSJ9GxFA73BomR85emXzS7tca8fBzVR9olzZwM2uFwBWnKjUo2R0GelVGK1jW9uqNAyEFrn/kfWYQTVWsxm2JgH3zon3UE7ODly03pi8xxDOHf2fykXvJA8MVTU8M=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=MDQYuynpsJ21LDd0fhZg1c+n6OjICEuoFUPsaUHH2QA=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-s5p_jpeg_probe() registers two video devices before it stores the driver
-data: video_register_device() is called for the encoder at
-drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c:2924 and for the
-decoder at :2954, while the matching video_set_drvdata() calls are at
-:2931 and :2961 (master 292ac9b693fa).
+On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
+> So I shoudl apply this to the tty tree, right?  Let me go do that,
+> thanks!
 
-Once the encoder registration has returned, /dev/video0 can be opened
-and s5p_jpeg_open()
-(drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c:948) runs with
-video_drvdata(file) still NULL (:950).  It allocates the per-open
-context (:956) and the first dereference is
-mutex_lock_interruptible(&jpeg->lock) (:960), which takes the lock
-address from the NULL pointer.  The same window exists between the
-decoder registration and its video_set_drvdata() (:2954, :2961).
+Sorry, I should have said: it won't apply to tty, Uwe is right. The
+list of device-id includes in scripts/mod only exists in the kbuild
+tree. tty still has the mod_devicetable.h catch-all there and builds
+fine by itself.
 
-Trace from a v7.3 KASAN test kernel with an unmodified s5p_jpeg module.
-The open() came from a second CPU while the probe thread was held for 3
-s right after __video_register_device() by a kretprobe test module:
+It's only needed once the two trees meet, so it has to be a fixup in
+Mark's merge, and a note to Linus in whichever of the two pull requests
+goes in second.
 
- BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
- Read of size 8 at addr 0000000000000058 by task cat/84
- CPU: 1 UID: 0 PID: 84 Comm: cat Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  __mutex_lock+0x109/0x1500
-  s5p_jpeg_open+0x78/0x590 [s5p_jpeg]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000058
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-The lock is jpeg->lock, the mutex mutex_init() sets up in
-s5p_jpeg_probe()
-(drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c:2857) that both
-vfd_encoder->lock and vfd_decoder->lock point at (:2919, :2949).  It is
-the first member of struct s5p_jpeg
-(drivers/media/platform/samsung/s5p-jpeg/jpeg-core.h:111-112), so with
-jpeg NULL the mutex pointer itself is 0 and what gets locked is the zero
-page, memory that was never initialized as a mutex.  On the test kernel
-CONFIG_DEBUG_MUTEXES makes __mutex_lock() first read lock->magic
-(kernel/locking/mutex.c:625), 0x58 bytes into struct mutex: 0x0 + 0x58 =3D=
-
-0x58, the faulting address.  Without CONFIG_DEBUG_MUTEXES the check is
-not compiled in (kernel/locking/mutex.c:43) and the same call faults on
-lock->owner at 0x0; either way the opening task is killed by the NULL
-pointer dereference.
-
-Store the driver data before each of the two video devices is
-registered, so that an open() always finds the set up s5p_jpeg.  The
-patch has four hunks because the driver has two publish points: the
-first two hunks move video_set_drvdata(jpeg->vfd_encoder, jpeg) from
-after the encoder's video_register_device()
-(drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c:2931) to before it
-(:2924), the last two do the same for the decoder (:2961 to before
-:2954).  Both moved statements only depend on jpeg (:2849) and on the
-already allocated and checked vfd_encoder (:2907) or vfd_decoder
-(:2937).  No error-path changes are needed: a registration failure still
-releases the corresponding video device (:2927, :2957).
-
-Fixes: bb677f3ac434 ("[media] Exynos4 JPEG codec v4l2 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/platform/samsung...-jpeg/jpeg-core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-CONFIG_VIDEO_SAMSUNG_S5P_JPEG=3Dm enabled and the s5p_jpeg module built
-from unmodified v7.3 source: an open() of /dev/video0 from a second CPU
-while the probe thread was held for 3 s right after
-__video_register_device() by a kretprobe test module produced the report
-above in 3/3 runs.  With this patch applied the same test gave no KASAN
-report or Oops in 2/2 runs and both video devices registered normally
-once the probe continued.  checkpatch --strict is clean; the probe order
-is the same on master 292ac9b693fa, where the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c =
-b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-index fdc9d7e0be66..31a37b3a586c 100644
---- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-+++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-@@ -2920,6 +2920,7 @@ static int s5p_jpeg_probe(struct platform_device =
-*pdev)
- 	jpeg->vfd_encoder->v4l2_dev	=3D &jpeg->v4l2_dev;
- 	jpeg->vfd_encoder->vfl_dir	=3D VFL_DIR_M2M;
- 	jpeg->vfd_encoder->device_caps	=3D V4L2_CAP_STREAMING | =
-V4L2_CAP_VIDEO_M2M;
-+	video_set_drvdata(jpeg->vfd_encoder, jpeg);
-=20
- 	ret =3D video_register_device(jpeg->vfd_encoder, VFL_TYPE_VIDEO, =
--1);
- 	if (ret) {
-@@ -2928,7 +2929,6 @@ static int s5p_jpeg_probe(struct platform_device =
-*pdev)
- 		goto m2m_init_rollback;
- 	}
-=20
--	video_set_drvdata(jpeg->vfd_encoder, jpeg);
- 	v4l2_info(&jpeg->v4l2_dev,
- 		  "encoder device registered as /dev/video%d\n",
- 		  jpeg->vfd_encoder->num);
-@@ -2950,6 +2950,7 @@ static int s5p_jpeg_probe(struct platform_device =
-*pdev)
- 	jpeg->vfd_decoder->v4l2_dev	=3D &jpeg->v4l2_dev;
- 	jpeg->vfd_decoder->vfl_dir	=3D VFL_DIR_M2M;
- 	jpeg->vfd_decoder->device_caps	=3D V4L2_CAP_STREAMING | =
-V4L2_CAP_VIDEO_M2M;
-+	video_set_drvdata(jpeg->vfd_decoder, jpeg);
-=20
- 	ret =3D video_register_device(jpeg->vfd_decoder, VFL_TYPE_VIDEO, =
--1);
- 	if (ret) {
-@@ -2958,7 +2959,6 @@ static int s5p_jpeg_probe(struct platform_device =
-*pdev)
- 		goto enc_vdev_register_rollback;
- 	}
-=20
--	video_set_drvdata(jpeg->vfd_decoder, jpeg);
- 	v4l2_info(&jpeg->v4l2_dev,
- 		  "decoder device registered as /dev/video%d\n",
- 		  jpeg->vfd_decoder->num);
-
+-- 
+Thanks,
+Sasha
