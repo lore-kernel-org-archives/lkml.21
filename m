@@ -1,97 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796743508;
-	b=HWwXj46PwEiYuAW2tybNhUPFAB5n4scO/ekxlrgirw2vnmLlPBDTtvwnZpdJz7Vn1auF
-	 AokqnKrkz2RVccfwdJIj5qk3Bo76XFvr/zXmIK/7kjxkxbdjgIz+UNomvUhKXLqg8gYRh
-	 dio9Zgl/Fpe5QWCqOfbQ7KdHwDgsvi/9YCxdRAko4VwwwCtRJNS2PaTps3ftJEXlQO1mf
-	 h42wl4UGADj1/i8PERq4sdb28lEKxgINHiFPU2V4uyA3waue2pjK8YrW3zm1j3Yf285WF
-	 Hgdh8MfI6kN+a4H0X9mBxiSfo0mDNY6OWLHXhRAdtYLIbtuYrq/A/VCiHgc9kWT3H+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743508;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=lINX+6sWNpWWCjQRMMtbuvv5IyGsVINnEGcsFwwOHYM=;
-	b=TtxpsXbXbZIis365IPp+3aQHzLrOmS3jGTf0gE9s3LSmTSgW/wUMoKf1uZShlxsYTE5o
-	 QVNj6vGhzZYX667qTl87CafD07v3WWCqSRL6kyyb2OJIhZWDwu7ZWuh0D6E6tS1LX40Bh
-	 8lYikMTN3gnp6gLNEaDLzBnu+L0HadetXf0GihchF70wr9hc+7TxcITujRcUgxuKCEii+
-	 mtQfZDsyAqmpeFqK7oN6DLLQLc/4MGTXUWgnlObpsstlC91ZSAvqXp0zLZ/Z6taqTrKvA
-	 Yleh2HAIAM1iEh07ZagxWojBWlBeBhmWMQbmre9B13JPDIu21mpOnNbD6lOoc3FGxlA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uber.com;
-	spf=fail smtp.mailfrom=uber.com;
-	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b="A4HK/RUl";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796743513;
+	b=xupoinbW1NNLE48hUoE3FgGDr+hNeXSzgqKLTV5AEIjICXmqQjPn5xC2ll8jlpwHo5yY
+	 TGJuAQm1UNOpQ8VLD1qrYlGL3W1ZXdze4q/rkLdXupGjX9SWeNYOa6w0giCrpv+9Y1PLM
+	 SQnWFBCUnY66MJ5HXsy5xVddIEhKawC1TH8gbi7cbupBKW/5TLEqRP6FoPRSv24mjh1Ke
+	 sZ0dLq93quQOUPHnBaS2GoarOBwLUUzQSfWeHyg40x4M8NPf570s5ir5Dk8hTh+VHtKrV
+	 IuWf8alSXLojI0I8COAhl2We0Fo7SBfS1mtJ/EyegJqP2LZeonrEHXBBYUCVLkYZohw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743513;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=//wsayjXBCPSNKQaK5tP+ztxvbgPOUvACX9Ty2GpO5A=;
+	b=XEXAT4b8R6TeX2Anl1L4Fb9f4hL+XDWKPPKn8cgnNNKpaMBX3VUs4nXP+663uJ/viwda
+	 XDqtrKWWTxaOOxGfIkwKLtiL0pKeu67mB6X7pnVqmbB643fDIvBZGWPPm08QVbE4hKlHq
+	 PJJ5CV8xrIbzMPyrTtM5pJD67QUUUxAce26Y80kkZzHp2XX+XKUNxIyyqoDCiicDiZJp0
+	 zZgPXGFb8C2TvJdrns3zr/lxVIzxL1DHQBfjtFWekkCTPCiTjhkmg29/0rMWmN3nkBvem
+	 o4lppK1lU6eEhHDlxuPKxdubPQvpTAK1ylWLxcXavLrnTtgHrXR46cEXV26feVqm2XQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=eF6NgyOD;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABDD606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BABDD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881E7606A32F;
+	Tue,  8 Dec 2026 15:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 881E7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=A4HK/RUl
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67583c777abso1293071d50.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:25:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796743507; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SsLhaVh45OiFyc3l9sjvR41/YCEmA/t1u45Lpp7jYhBdZc/yEv0WcAo8nPQEOoXj4y
-         QQ5ctq0ckyygF+tQLaHCrXo+ZP+S45nVeP71PazxPNkmU2AFpJwKo1GEQVyUVbOIqGBO
-         6SMV6PhvrfdF6pbNRlPHOdfz2jHTPcqP8YkuT1+LLgfNOZfuzh74YsTSdDq4fhGYjM1v
-         YFJTjIU8aS2y+sP59LDsySxsD5ZTChXIpG/ZvavTppmdr76z7pcrYnXX+Y23qGOSeUEF
-         3FReg6487i8xgZw64CG8uJgmy2ny1BKoPeE9GgdL7mMOh6cREFi7LQgS0e3g6kfEf2xz
-         +AkA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=lINX+6sWNpWWCjQRMMtbuvv5IyGsVINnEGcsFwwOHYM=;
-        fh=UatQEeYLd1XuTMZGVjGOFTy3bUCkvc8ZcEZdSPtx8bQ=;
-        b=LiKWk6HlrAJOYCsw+NeTIzK11VOUyPR4EafeUMED17RIQwNxJ63udKi33zIMONSYTc
-         ti3H03Vo57KnykiH/FgKjDUOQofBVyoGqOYeLjaTSHW+wEw8NZyCnDu/ktdjPJ+HqfPA
-         o7X+kgEdBf2y7/mdnBcPqpebCzc/aFaBCBx5uFHozg5b89iLUgU+V4wTHnrNUs8DzPtm
-         +17Kh8Ggq+1Kcft0tO1ryONgrYi3Rz11gQZNmRG4fr6laKLso95t7EFQEgsbYLHNIKFs
-         YziW0stXaabaJ7H6YLWVnGBZPXzpH49k06yTsvn3f33y5j2tJP5+MCx4bJkffv4tMinD
-         H9Tw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uber.com; s=google; t=1796743507; x=1797348307; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lINX+6sWNpWWCjQRMMtbuvv5IyGsVINnEGcsFwwOHYM=;
-        b=A4HK/RUlv9vaQpvYN12qMw4XotpPik2E0DCwXTlADxCHHmpFgTK/L8F/gvYnEhFI0P
-         FHd9yRmh6spnCw+E1dFYZ5HnAYSiKqGAaJs7MSvn2AlvNxue1ot6PThod8ihSVDhmdva
-         luHHFXfq+XiKbKWFivWZwEymWqKPapJbEKcGI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796743507; x=1797348307;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lINX+6sWNpWWCjQRMMtbuvv5IyGsVINnEGcsFwwOHYM=;
-        b=ed1u9a/n0VSSzgOWRvruAiiIVBufrgJLmGl4rp0BIUjAu1nsOxvk24ocAPvfb12Vuc
-         9hj1webT9bDY39qIac/GW8OdkvlKWUcHy1UWY+ohu4JWVmpzeY8KgBaZSNATlqcyo6q9
-         4Lp0PElQqXpmvvKS0NBxoLtLY55S4rMWcdF5NDAFTV/u/U6G528LwxkkKfamfUoHzXDf
-         Fke9/EvWnvqKBXthATdkTWWpXWsVV3L85bIpU0HTjZPhM3JGuSL3Qr6ktrJWmcf+Bp7p
-         pDZ++R0TFVKfRr/99A0ElV8LBcIk6xq5ehjTQqMnysFenSHVoFWDGsesEQ5BROxMbjaW
-         empQ==
-X-Forwarded-Encrypted: i=1; AL+hErGz1Om0CAdil8myFQ0ptl4sze6UDriD3Gj1phxodjIoxUrYU8B1LsNKXyvF6gtHrbqpMoQ0akf2+myFQJo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgvk0MHXdGu4JMMDNbWecJPnNLej0acgrI9m6tjBt+m60LlTLO
-	GyDc5tBQWI1NMXvj/vCUx7L4PfP2YWm0+gUDgahvpDP9mrcvh7gYPQ5n7OJbXEP4jZGcj02VlYe
-	GuH1Wo02ZLYprQ1zjMRbtcTEWoT94pQu4WMrYdstC9g==
-X-Gm-Gg: AZFdTZeoiYG3i3Hm9Fv6+3bWAHyC615kIAD3XJOjONFD1R2qULzcjcUnfGwSg9fIFgd
-	Da9r76PCBp7UV9KSsGTc5QuuHZbS8mnF1sbdMa9mu1hEIrtRLah6E+BlufWfU5L3CsoOe6rgWDB
-	07ImTO4gYz3Dqr+Gs/1qM7RH5aZJ/SrP1BEHZgCPaTlCt0+aMcv8fMUc5kH8n4Q1xBAqmfsTY6d
-	xAHOnjKeBWeieg9YO1YvxY4hDOzEWe/r5zz6CfoCUBgvaoE+MZrREA+Pmtf2+GUCYmTvJ7nHREK
-	CW0+uz3Cwt017miEN/N2GPxko6hcPgWzilm3RAR/o20Aa4GPnPlBvWzusC/b+YhAyDzjFS3bq45
-	g/cIpqDccpBMjMbYxeqq7UpwdVLQ4mwUs8Jp4NONEzQa4DYe/wI7dBzXOZgxXbk+vb9RsmMD7m8
-	rU1V2hkBQGVkstgs0W
-X-Received: by 2002:a05:690e:12c9:b0:67d:b155:883d with SMTP id
- 956f58d0204a3-680182f3090mr1645662d50.16.1796743506252; Tue, 08 Dec 2026
- 07:25:06 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=eF6NgyOD
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=//wsayjXBCPSNKQaK5tP+ztxvbgPOUvACX9Ty2GpO5A=; b=eF6NgyODUYtRsDbzDQa/De8Iyk
+	Jb9f8655ApMGCSGPICF04DPfTlDXRU98iwSp+Vn1+zFJvAYMqWJjVkwVw6+ySluHQNR47AVm3/Yx8
+	w78pFmTdtJpeHdz0qjsgfvMXFTrlyXLJFTvNq6q0tp0TR77LxLfAP7c85t87YZBh7s5Y=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xax3Z-003xB2-If; Tue, 08 Dec 2026 16:24:41 +0100
+Date: Tue, 8 Dec 2026 16:24:41 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Javen <javen_xu@realsil.com.cn>
+Cc: "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
+	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@google.com" <edumazet@google.com>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"nb@tipi-net.de" <nb@tipi-net.de>,
+	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"daniel@makrotopia.org" <daniel@makrotopia.org>,
+	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
+Subject: Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
+ firmware
+Message-ID: <3f57bda8-a032-4eec-a6c4-541f48a5fe5c@lunn.ch>
+References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
+ <20261201094454.1150-3-javen_xu@realsil.com.cn>
+ <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
+ <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
+ <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
+ <442df8997b3e455894e44c59418822b6@realsil.com.cn>
+ <0b501530-ee45-4bea-9217-d0c790c8f3a2@lunn.ch>
+ <0e93995e54454161bb84d73361fa7a97@realsil.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,34 +79,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206190053.3584-1-irogers@google.com> <20261206190053.3584-3-irogers@google.com>
-In-Reply-To: <20261206190053.3584-3-irogers@google.com>
-From: Alireza Haghdoost <haghdoost@uber.com>
-Date: Tue, 8 Dec 2026 07:24:49 -0800
-X-Gm-Features: Aa3M54osU8ACVPuLwdYnoY8bzqejxuqZMezDk3h3VvhSTRk3giDbYoVul68MRYE
-Message-ID: <CA+w=M=RNyYQG3R=e4unJZJov3EszA1f2GDNJvk9D8zhXj3ifCQ@mail.gmail.com>
-Subject: Re: [PATCH v12 02/12] perf callchain: Use deterministic DSO
- comparison in match_chain_dso_addresses()
-To: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0e93995e54454161bb84d73361fa7a97@realsil.com.cn>
 
-Hi Ian
+On Tue, Dec 08, 2026 at 05:53:50AM +0000, Javen wrote:
+> >
+> >> But for single chip, the firmware contains mixed configurations for
+> >> both MAC and PHY. It has strict timing requirements. During execution,
+> >> it uses PHY_MDIO_CHG to dynamically switch the access target. The
+> >> sequence is interleaved and cannot be split to into two separated
+> >> phases.
+> >
+> >I can understand the sequence is interleaved in the firmware file. But what it
+> >not clear to me is why you cannot do the split at runtime? The PHY ignores all
+> >requests to the MAC. The MAC ignores all requests to the PHY.
+> >
+> >What goes wrong when you do split it?
+> >
+> 
 
-On Sun, Dec 6, 2026 at 11:00 AM Ian Rogers wrote:
-> 2. When two sibling branches in a callchain have equal cumulative hits
->    and belong to different DSOs, rb_insert_callchain() preserves
->    rb_root_in order, making perf report --children output depend on
->    allocator heap order (which can differ across runs or between eager
->    and lazy symbol loading).
+> Some of the registers written on the MAC side are shared between MAC
+> and internal PHY. The sequence requires the writes on the two sides
+> to be interleaved in a fixed order. Splitting it into two part would
+> break the order the hardware requires.
 
-Thanks, this also makes the eager vs lazy --children comparison in
-lazy_load_symbols.sh deterministic. I haven't seen it fail there, but
-it could have.
+O.K, so you have a bad design, which hopefully the next generation of
+the silicon will fix.
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
+But there are lots of other layering violations you can fix.
+
+I suggest you start by replacing all calls to rtl_ephy_write() and
+rtl_ephy_read() using phy_write() and phy_read(). Being able to
+clearly see PHY code in the MAC driver will then make it easier to
+move it, step by step, into the PHY driver. I think you can do a lot
+of cleanup before converting to phylink. The conversion to phylink
+tends to be a single big patch, so doing as much as you can before
+hand helps.
+
+     Andrew
