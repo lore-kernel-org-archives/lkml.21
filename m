@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796721455;
-	b=K8kx2eiprIdzBfmvM91Fs2CJOYyJ+m67o2RFUqZYWnRzA/awhVIX57sJjTfWlyrZXqj/
-	 36d9yo2ndgCMCwmwnBDgROKdCugLQWb3DacJCS/d+MZcI0XIzFHmwxsWufvpKRDmgZUhM
-	 vQ5z/9UNQC3KZouvxVloVyDxLV3rV6oPJ9MA18SNCtQFwbKTosnplbFPi45T74N9VPLS6
-	 9WYXzhs9wOD7gmOszA+NqfsJUzkj3j4xJMDPuufNVGeG5CZC410UVpH8/GHgvw22CzqWs
-	 CFgqJrA19C7Eus3xdHAeoeq8JOubNI/ll88iyuS1RMj1rv9awbwRJK6uEZQ1SB5xyJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+0vCJ8Yas0jfAUVZaaZSVglGj8r5jtohswdTABdz5Rc=;
-	b=mM8y87cwVzubSSy4yEek1y9PwbuQyA8dkPPhucDnmIb2LGukJK/uS12fANgBbBhg8deP
-	 7SQUkAdqZFo3gnOaxnyC265si78dZjANWWVNjpotRt/dg/jV5HiOoLlN7WM0vOwUgL1Db
-	 lsHdehq1HqbmXZBZq7nGsAc0bL9QLjaCUAFNBms53XUBhaNwRHZSsKB02ZGhRNylLyI0k
-	 9scb1qe/RT4H3/7hLvRUAniXzhDlbdd21VsYIbwXwIocP7bUn9/rEcOuBj0dqxyR69rJx
-	 pkZdyBpa5HEAlBNI+73ZmH3c3nkjtMkbuGxZLu/Synwq3sqQLm1V9khRwyVfLUHI+fQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4OEe+R4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.132
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796721503;
+	b=Eoms/A528+g+x325vxVIxWErRvmBZwaTgxP/8zZCxk5ZbSQZYu8TDEbGBfof2AW60WQd
+	 PqEpHVWlBlEhHxnKMaqQxjTmxa1d9b5aKETXFzHJ+NO3iDthFarkv3mfz8orSntrHXxsT
+	 KUQISKBLbiSiMlumCNTrwFS67ICEESvol2APC+pHjcxHwJHUB6doEUIQs+h6huDqRm4OK
+	 eaWo1789p4IELt3SU5JYx9zSfdhjaV60HTI3a7kCuDQoeOxoWDUiYft8anwqSsw88lY8c
+	 QaLBSOAzWgSlNh2Z1DrPVrLTXgLvTYq1OZvpZAXpJIEtf0TghL+CdSiFPcgqfGAyIqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721503;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=R4BX1c0i7Zd8vEyVcrzaM28ytY3ca0IBrzKjfmiSHYI=;
+	b=ULk6tDf0hzrVrYe6v0JCCQttxsHQsvzwaMPowccdvcMaz9CCV4DQnL/sIsUlKw85nanr
+	 k58e6IBvvf5GJb1YZ98i7VBGpFAIwCq1bbSrSR9WlpW//qRZuhmVsj1NVrWh5FLggf/6q
+	 4vUv97sba7Oy0Oq06ORbrOfVpTxdeGEGiTx9OQD5Z071nyY8Vchc7OuVm14dpTlmM4bRg
+	 qGtoZ2e6/SHtlselWO4G4hiblCYTlytcFS9RXTbnBhms+HYK87pPhReyRtlr7YswjvlB3
+	 QRTmnYpGWFBI1xn9JV/KAWEfcKePBwsuAcuXl8FnnDxBnJiAYfoGKqjP8Y807TDVl2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZpWsgKFQ;
+	arc=none smtp.remote-ip=95.215.58.132
+Received: from mta1.migadu.com (out-132.mta1.migadu.com [95.215.58.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4587C606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4587C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE50606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AE50606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4OEe+R4
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92106d5371dso8039966d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:17:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796721454; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sohE47nDneEhC7tRNLoBgR4JzY5d1xR3WDzG0JctVkolw29Pi//29zismzsLJVhB59
-         XPgmtNSt/m8366uIop0CXLeFUcdpwPp2i06nlCqHXFMwEoP8i6N3IhP+tNIX+TtV6R+b
-         KXxqIq0D+NFhWyzb+m9NoVSVJ8vF8LeKEo0vvzp6IkftAxYmgPf/wEXgaVYurCywFdHA
-         HgrHv7dN7HBwknHwYIfZoOoOdf0GTlWVU/+cE4QdsQs7IKKTcDJT0SOmXdxa+Fvfdmp9
-         QA0hzFs6l3AZ6JKvkrHl+e6b1qz6v+CVsr5UT7JR7+oWGYRIfos2bxdhQlLVlvfHQ9Y4
-         F+8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+0vCJ8Yas0jfAUVZaaZSVglGj8r5jtohswdTABdz5Rc=;
-        fh=87P8UJ/5OIETAWdxRvL6DhA1Z3UmiP3srNdniFfpegE=;
-        b=QKKLZZsncvDJtO0UiAIeIAGAVre4ZRTBDrXQkJocu5ks00Y3V3Ez52XCXAn0UrvNd2
-         Vpwqge3F18qpTACscriHOZJxJcwWW6/XvUcAls0qxWdc5R08RBm3gY63I/+eNuc4rS0/
-         y8TKjhl7UvglUKUlibvfFO2FmU0jE2z2KHJ3zd49+3VHCppVTwp8Jw4OTVVqtCtbhsTE
-         qASKR97NKiGk9Idcq/bRXuGPHuJw9a9rgPV4e57EBljRqvjmUueFkM8hLidaN2bGNnpL
-         Dhj0HlUCfRFW3WUvrWSIuTQASlo+cUMX9Ib4PgmlZBT0ixiVcdqDJvI/XqTXjXQiq7WT
-         L9hQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796721454; x=1797326254; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+0vCJ8Yas0jfAUVZaaZSVglGj8r5jtohswdTABdz5Rc=;
-        b=w4OEe+R414kwxtBIj2YjpFfVPjACwbkINGZEANaBTBlewMFqVgFi7f6080DOilsEgu
-         +jYR4mtjNiUpW/c3qzaqFQo7hEZMi3rM4bw+jnzstMg70VGZshn8kRh89caWGXkdaEDv
-         Ugf71k3UwlQxZw4GrLqhEfoyUDKTbtdyRtKzXTUWFqRy1hgVl5aQkEu27ItkVOZuknI1
-         pjITFkoQdKU1whPSvgmwqssANAxLqQeiDTUXiaV8YLw4c5QLc1F/izUs6WsItyQVoFWB
-         KnktVTfTdwYkbPJ4vsimvpL9HcbSopfGGhIr46TsJCqV3yYhVaU3syenPbh36D0fuJ3L
-         3sXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796721454; x=1797326254;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+0vCJ8Yas0jfAUVZaaZSVglGj8r5jtohswdTABdz5Rc=;
-        b=erV7AuBRXiEnTcSx/UL0/K9BuRNkaPcOSE5dwymi1NoPQkqJlTM5qBPt7aZ3BTezIg
-         dKrqkOUgW8fVrItqdPYTKAGShEKdYD2roMVSR1awphKG3FEoNMP1k6+U3oh7CHzNN/pc
-         tO9D6kNQDwf1lEl6mEsFkIqqBHxAB74lyWfA1s3/SOeJ+KU9OKF9Xwm1B1nti4uaj+7U
-         XUi+4OaG9qcy3baNrBeRdoCyLQHE/LVaVnWOWK1eGYcF878yuYkXuWHa0qvYAt89/+7r
-         XHlr1ZZmG60sct1Kn2RSGRM1FSrJqS+diWGbDiNaZXT/RodH7y859rCwYYhVXD8SFFju
-         enfA==
-X-Forwarded-Encrypted: i=1; AL+hErEKWKyQQpUMSGHQ2eCS9t8tk12jydTN/MMj6yHPcJmyMqRgrx/e04KeA9IVUvTf+YqeYjY0OXmJ51a6AZU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQKc6L4k1QIuLi6q14btdSPgP68W9embbvCSM9aovA1bwVpb3V
-	nANTzR7ZaNfjqCn1molR4S6k10Xj2qhHjHvMRMfnYJKFH5oJnJucVds9bBhk5YA+X55N+y8X+SF
-	i02mcMWXSrDiDe4J71PWtbbsPSkEo6WrbDqni
-X-Gm-Gg: AZFdTZcUVs/gI3uSyDOwPs7MJjZL79fsK+nQ3Glj8MJQvB8p2ZGWE+n0txh+BND4I+j
-	m/Fwq60GZLFUYrQ8OpIBtJcJ7oKW9iO/9I21QbvQESxDu5WmkvwW0wZXfnGLnfUbwdz1K6f/XUc
-	N4PpSlHUJ+iikazp8s9BSbEUI93PnjfPmr6/xmHiavkn36C5pNhi6K13ef+rxWaBg0Bn96OO144
-	r7yZfz6fNaIUwwCEGHwlbiVbzItTjUD7Elzh/2X0tyztMajvwa4dx9QbBFBy9WmEAji3Fu3x+jN
-	3YTowfo1A1Q/WeVgCBMVaDa8J8qy78fB5erYV9oOHVjIwlyRppQQFS0HAzU1ZD7hULB8Ln9ITLq
-	CcGem8c86Ky5GmKxV1K/rcptKF0M4HEgMlioe
-X-Received: by 2002:a05:6214:4b0f:b0:923:b3b7:4b76 with SMTP id
- 6a1803df08f44-923b48824aamr28991586d6.7.1796721454096; Tue, 08 Dec 2026
- 01:17:34 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZpWsgKFQ
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GaG6i7R0UIgsIRprl8vZ+jN2EoacPaCNhTlk8rDreFQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796721500; v=1; x=1797326300;
+ b=ZpWsgKFQQi/qn2F3eg+qChqfoltzLAM9YZgTwdH8TJr/9Dwt3eg+PL3pYXYtJHvPNkXF+8CG
+ QxfmGE0USHF/XCtkZ60IxUDOHpOB0Sf3n0d+FjgC1J3rdpJqQD3o7cLS3pls7vb2bxme+RKxz70
+ 9Ay3kERZAxMopSjtZq6XeWww=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6e1680693f2bfd5c;
+	Tue, 08 Dec 2026 09:18:20 +0000
+X-Mizu-Trace-ID: 6e1680693f2bfd5c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <02a688a0-e9f4-48b0-944f-74709c656caf@linux.dev>
+Date: Tue, 8 Dec 2026 17:18:11 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,102 +58,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179664250136.7144.6299811304789215638@gmail.com> <axbYEr-KBWZPRSr8@SMW015318>
-In-Reply-To: <axbYEr-KBWZPRSr8@SMW015318>
-From: Wang Haoran <haoranwangsec@gmail.com>
-Date: Tue, 8 Dec 2026 17:17:23 +0800
-X-Gm-Features: Aa3M54qhTpDdtoZZQCVclkxQq32DtkJoRapby4ZejhLQR5RN3F0KUi0CQFJjWnY
-Message-ID: <CANZ3JQSgvnAHjjn46Do_nJ-ssRakY5OHGStiO1Z_TeQFStE9JA@mail.gmail.com>
-Subject: Re: [PATCH v3] dmaengine: loongson1: reject zero-length sg requests
- in prep_slave_sg
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Keguang Zhang <keguang.zhang@gmail.com>, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, linux-mips@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, hch@lst.de,
+ Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn,
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Subject: Re: [PATCH v11 1/2] loop: defer the queue limits clear to a workqueue
+To: Bart Van Assche <bvanassche@acm.org>, axboe@kernel.dk
+References: <20261126054223.176824-1-cui.tao@linux.dev>
+ <20261207095341.479013-1-cui.tao@linux.dev>
+ <20261207095341.479013-2-cui.tao@linux.dev>
+ <01066314-66f7-4f78-a611-bea97eacde77@acm.org>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <01066314-66f7-4f78-a611-bea97eacde77@acm.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Yes, that's cleaner. I'll move the fix to dmaengine.h for v4.
+Hello, Bart,
 
-By the way, apologies for the noise: I sent two different mails labelled v3=
- by
-mistake. Please ignore the one that still carries the issue_pending()
-guard. The correct v3 is the single-patch version (only the driver-side
-"if (!sg_len) return NULL" in ls1x_dma_prep_slave_sg()).
+Thanks for the review.  The rework is quite a bit simpler now.
 
-v4 will drop the driver change and instead reject sg_len =3D=3D 0 in
-dmaengine_prep_config_sg(), the common funnel for dmaengine_prep_slave_sg()
-and dmaengine_prep_config_sg_safe().
+在 2026/12/8 02:37, Bart Van Assche 写道:
+> On 12/7/26 1:53 AM, Tao Cui wrote:
+>> +struct loop_clear_limits_work {
+>> +    struct work_struct    clear_limits_work;
+>> +    struct loop_device    *lo;
+>> +    struct request_queue    *q;
+>> +    struct device        *disk_dev;
+>> +    struct file        *lo_backing_file;
+>> +    int            mode;
+>> +};
+> 
+> disk_release() is what calls both blk_put_queue(disk->queue) and
+> lo_free_disk(disk), and neither lo->lo_disk nor lo->lo_queue changes
+> after loop_add(). Holding a reference on lo->lo_disk via
+> get_device(disk_to_dev(lo->lo_disk)) and releasing it with
+> put_disk(lo->lo_disk) already keeps lo, lo->lo_disk, and lo->lo_queue
+> alive, so w->q (with blk_get_queue()/blk_put_queue()) and w->disk_dev
+> are redundant.
+Agreed.  The work item now holds a single disk reference, released
+with put_disk(w->lo->lo_disk) after the update.  w->q and w->disk_dev
+are gone.
+> 
+>> +    /* Fast skip without holding lo_mutex across the freeze below. */
+>> +    if (data_race(READ_ONCE(lo->lo_state)) != Lo_bound ||    /* unlocked */
+>> +        data_race(READ_ONCE(lo->lo_backing_file)) != w->lo_backing_file)
+>> +        goto out;
+> [...]
+>> +    memflags = blk_mq_freeze_queue(w->q);
+>> +
+>> +    /*
+>> +     * Re-validate after the freeze: the device may have been unbound
+>> +     * or rebound while the drain was running.  The pinned reference
+>> +     * keeps the comparison stable.
+>> +     */
+>> +    if (data_race(READ_ONCE(lo->lo_state)) != Lo_bound ||    /* unlocked */
+>> +        data_race(READ_ONCE(lo->lo_backing_file)) != w->lo_backing_file) {
+> 
+> There are two issues with skipping lo->lo_mutex here:
+> 
+> - lo->lo_backing_file is read lockless with READ_ONCE(), while
+>   loop_assign_backing_file() and __loop_clr_fd() write it without
+>   WRITE_ONCE().
+> - Because re-validation happens after blk_mq_freeze_queue(), an unbind
+>   followed by a rebind or LOOP_CTL_REMOVE between the fast check and
+>   queue_limits_start_update() causes this work item to freeze a newly
+>   rebound queue or a dying/removed queue (__loop_clr_fd() leaves
+>   max_write_zeroes_sectors and max_hw_discard_sectors non-zero), only to
+>   cancel the update afterward.
+> 
+> Why not acquire lo->lo_mutex around the update and release it before
+> put_disk() and fput()? loop_set_dio() and loop_set_block_size() already
+> use the same lo_mutex -> limits_lock -> blk_mq_freeze_queue() lock
+> order. Holding lo->lo_mutex prevents concurrent unbind, rebind, and
+> removal, removes the data_race(READ_ONCE(...)) checks and double
+> validation, and lets the freeze/commit/unfreeze sequence collapse to
+> queue_limits_commit_update_frozen().
+> 
+Done.  lo->lo_mutex is held across the binding check and the update,
+and released before put_disk() and fput().  The lockless reads and
+second validation are gone, and the freeze/commit/unfreeze sequence is
+replaced with a single queue_limits_commit_update_frozen() call.
+>> + * Hence defer the queue limits update to a work item.  The work item pins
+>> + * the backing file and the request queue so that both stay alive if the
+>> + * device is unbound or removed while the work item is pending, and
+>> + * lo_free_disk() drains the clear workqueue before freeing the
+>> + * loop_device.
+> 
+> This comment is stale after switching to the shared loop_clear_wq:
+> lo_free_disk() no longer drains a clear workqueue; the disk device
+> reference is what keeps loop_device alive.
+> 
+>> +    /* Works on lo->workqueue can queue more clear work. */
+>>      if (lo->workqueue)
+>>          destroy_workqueue(lo->workqueue);
+> 
+> This comment is also a leftover from v10 when lo_free_disk() destroyed
+> lo->clear_wq. Please drop this hunk.
+> 
+>> +    destroy_workqueue(loop_clear_wq);
+>>      unregister_blkdev(LOOP_MAJOR, "loop");
+>>      misc_deregister(&loop_misc);
+> 
+> Since loop_init() allocates loop_clear_wq first, please move
+> destroy_workqueue(loop_clear_wq) to the end of loop_exit() (after
+> idr_destroy()) to keep teardown in reverse order of initialization.
+> 
+All fixed.
 
-One related things that I=E2=80=99m not sure whether it also needs to be mo=
-dified.
+Thanks，
+Tao
 
-- dmaengine_prep_rio_sg() calls device_prep_slave_sg() directly and so
-  bypasses dmaengine_prep_config_sg(). It's a niche RapidIO path. I can
-  add the same check there too if you'd like it airtight, otherwise I'll
-  leave it alone.
+> Thanks,
+> 
+> Bart.
 
-v4 follows shortly.
-
-Frank Li <Frank.li@oss.nxp.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=888=E6=97=A5=
-=E5=91=A8=E4=BA=8C 00:00=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Mon, Dec 07, 2026 at 07:21:41PM +0800, Wang Haoran wrote:
-> > dmaengine_prep_slave_sg() forwards an sg_len of 0 to the driver
-> > unmodified. ls1x_dma_prep_slave_sg() does not reject it, and
-> > ls1x_dma_prep_lli() then builds no LLIs (the for_each_sg() loop body
-> > never executes) yet still returns success, producing a descriptor with
-> > an empty lli_list that is queued as a valid transfer.
-> >
-> > Reject sg_len =3D=3D 0 requests early. A zero-length transfer is meanin=
-gless
-> > anyway.
-> >
-> > This issue was found by static analysis.
-> >
-> > Fixes: e06c432312148 ("dmaengine: Loongson1: Add Loongson-1 APB DMA dri=
-ver")
-> > Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> > Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
-> > ---
->
-> Can you direct fix it at dmaengine.h to avoid fix it at every dmaengine
-> drivers?
->
-> Frank
->
-> > v1: https://lore.kernel.org/r/20261026115113.3359939-1-lixicaicai@gmail=
-.com
-> >
-> > Changes in v2:
-> > - Split the two independent fixes into separate patches, as Frank Li
-> >   requested. No code change.
-> >
-> > Changes in v3:
-> > - Drop patch 2/2, the issue_pending() guard. Sashiko's review noted tha=
-t
-> >   rejecting zero-length requests here already makes the empty lli_list
-> >   unreachable, and that the guard's early return would wedge the channe=
-l
-> >   by skipping ls1x_dma_start() without completing the descriptor.
-> >
-> >  drivers/dma/loongson/loongson1-apb-dma.c | 3 +++
-> >  1 file changed, 3 insertions(+)
-> >
-> > diff --git a/drivers/dma/loongson/loongson1-apb-dma.c b/drivers/dma/loo=
-ngson/loongson1-apb-dma.c
-> > index 10a1920ff6c2..d24331292d49 100644
-> > --- a/drivers/dma/loongson/loongson1-apb-dma.c
-> > +++ b/drivers/dma/loongson/loongson1-apb-dma.c
-> > @@ -297,6 +297,9 @@ ls1x_dma_prep_slave_sg(struct dma_chan *dchan, stru=
-ct scatterlist *sgl,
-> >       dev_dbg(dmaengine_chan_dev(dchan), "sg_len=3D%u flags=3D0x%lx dir=
-=3D%s\n",
-> >               sg_len, flags, dmaengine_get_direction_text(dir));
-> >
-> > +     if (!sg_len)
-> > +             return NULL;
-> > +
-> >       desc =3D ls1x_dma_alloc_desc();
-> >       if (!desc)
-> >               return NULL;
