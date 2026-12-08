@@ -1,72 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697216;
-	b=5EsHkp09dNnn4FVTz0h72GT1MNTRhXvZY5jmeok3ngDuPNveRkBbF/o4Dq9ZVHjFQ76R
-	 M5B1BH8cLuRK8Vnc56ZRpLkgAJoLg4V022H3ZiWRNkTihv+mMEkhM9MN76u8skU2icA9D
-	 toLoDOSwfOoIMDWoMtzW9fyzc9Y+UD6/BHuwQP5MuVxTkY1uC29rBwqB6Aaq4Gdi58g3c
-	 qaHjAWuc29GnEEURTPSvE/EE8nH9Is9L6TgkfIftTPX85t2huloYuI2s2ZajH4H5Nw97n
-	 5QrJh1JPhvqxrcbXt19UYrq2tYZg3uaHQ4lKeuBV+ED0WaaJ8Y19BiN+s00AZFjb6Gw==
+	t=1796697249;
+	b=Nnx6Y9pDfqGXY+Ou13AN492j9T1ork8nk1w9dcAUy+vqPeKTzK6eL+cffk4YjvVqLfQU
+	 M7WU1mShvKrDMy6WsMTGIlNndoVZXCqSj5dHBpk5ug3ySPgyyIfPPpVjURg67Ay+pAHpc
+	 mNS4/iCJdkRX62HVAUzBxpfzA0MguscYpbYsJxmzSHOaOP0jboI5BhE4FkwDf8bMqQAQm
+	 66lnIkn5ZkIYU6mQqoCxb3+vLiE4nAVwT7Z4WqtPUx6K98fs24dbN5kp0wjlHro4I5w+f
+	 83b46cQnnB6zkH8W0TM3k/i3eQw6IiZ01kAdcpPAd4gBTiYjfkFuhn8nm/0Ns5HOGzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697216;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Eriy3fBQhNIFu5ssdtwAeTSd3NwEb0zUEeiBa7cF7y0=;
-	b=XcgwdUflDwDmxjEpTgC/RjjFdvoIYoq50yBKTHjAIY6BFu4QJd+0WC5ezZgcv8fqpxLk
-	 6lHcHmPFmpqIjfQ6hw0eixvtffM0hOuhHy1SKptb+KrwBusNneuPN2KlyxYzI8MzAqPQf
-	 4BJPzStKxUxIpTUU8vIvAK8tcB/yYZhj6tT7cdt0ktBvItpzB9qc+lC3Wzjk/eFDWOzwA
-	 xu1KTsjMhZm8H8dULoAXwJ3gCwKgA1FzZl5dc+5f5PfUNWZ57KFf+/Qtsj5waGnv7AzZs
-	 a5WuV823lE3N3Ky3l6rqPZRHOLZVGHwqhx7y/bhfSPwg+0YSkfyRqe45hQWnInIFjjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697249;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eE4rbZ30Fj9V4nflJU4pyKJgyzn6gXG7vArpd7/XALg=;
+	b=EUVUoWWeN5lboyViV7Xvb4hH+HYU0XMc8D13jjfl5eJCn44aYEA3s6OQXeBdNwRYFZJ2
+	 Tgtwu4GgWfNo6FJI333mOqL/8QfrG/pzwO0eBDZAwATNsOZubq7ylH3CP8ucyo1kHdUyU
+	 Hx0862xKENNHJvvGQB/U3PR/WJ2i3cQ9PVSplQef6x3u9HN/pCKtAs+4Gy6n1LakINdAt
+	 tDLgTB8HGwF7HRJKzda6cZ5ysD715MQ4wosTd/ckRbamGW0szae2EqNSvrSAVB87iWBTX
+	 Aoo0XW1pquNsxHTeC5x5ncvILkvzbeCs5Sk/VjfEUh9Sguae1qbuYW1c8y29YqthBaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ps45jdt+;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NSuoZSDI;
+	arc=none smtp.remote-ip=95.215.58.181
+Received: from mta1.migadu.com (out-181.mta1.migadu.com [95.215.58.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D41606A681
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:33:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D41606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B35606A686
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B35606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ps45jdt+
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8df5b290ab7so3322620b3a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:33:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796697213; x=1797302013; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Eriy3fBQhNIFu5ssdtwAeTSd3NwEb0zUEeiBa7cF7y0=;
-        b=Ps45jdt+5V6KsMPEaTVu9YjxNdrqo64pvBwDsoUhsTn9tVIkQM461cGEEOHTIepBFT
-         WHDNn0z4/ONsfWyt0iZgnl4v9g7m1hhjc0rmkkv0IpPSHMGeNT4Je0bXNMAbvOWXaeZz
-         P9nZFMkulsS3Zhg5wDeehAk0ATvWvfISUmSgLQNWAv3q/h31hYwXQiOA14JQSkdLEBMr
-         z7zZUWMPEWwfR7ZU9x1NXgjrcZ21zIC1C1w8r+uHoEfoNlIczYMiRx3nkO8TgetMeTGs
-         kWGg8hByCSIWvbC7wBjqjOJoe0w4W7E154XnH+jpsIRTcE7BZRLQz7cRNyLHyJkctxFr
-         a5GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796697213; x=1797302013;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Eriy3fBQhNIFu5ssdtwAeTSd3NwEb0zUEeiBa7cF7y0=;
-        b=JhZ0Vycjjj5nEv0Y/VH1BFQPZZg5XQ3kRYKPlD64Yno0n/vhfvUmpomJTbw01r8PTr
-         WiVtDD6/Rh8cabQXzgXWftJyaYamK7puWl0HW9eMzsmXhPG53ZtDMLtpgsTcnU4//URy
-         qovOYWsnBWJHtAreeoSV3duu7Lw51FXEH2lnW9TVRsqOwoQ6TSsmEkZQwtO4FS07Gz6v
-         OPux+2VDPU0GeVa1DXVfckAMDGnQgy6vaP0qKsmc5yeJ0+86THR3wqhKc/wusYsuLGHl
-         fljttmpmEYAZfsg4BPAlqVEJht3pBfJ+deu/QFLCxuWRGir1PQ7LvdCdCgTHpUAYSWuS
-         /80w==
-X-Forwarded-Encrypted: i=1; AL+hErG9BE47PdqEKgTIce2LaETQbFMB6vVnKyOebuYYAImMUpf7w8hHDZ2KiDnoLunatv9NgeahA4ISP8tIu4w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+yVbdbq3mqwZ+rh51NDIWzeLXuLas91mest3Vy7Aj4S9nA5iQd
-	9NFUT3HcJ5pUZ2gZmXaXfTmwUDlaJgBMdYr7xWdKw/BHVhQgoqghgqPiOHukEEcvoksKsmxAaur
-	LC39E9L7xeZLHnw==
-X-Received: from pfbhc21.prod.google.com ([2002:a05:6a00:6515:b0:88c:e369:e5a4])
- (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:6c85:b0:8e0:cde3:fa5b with SMTP id d2e1a72fcca58-8e0cde3fdeemr6004734b3a.21.1796697213239;
- Mon, 07 Dec 2026 18:33:33 -0800 (PST)
-Date: Tue,  8 Dec 2026 10:33:28 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NSuoZSDI
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mv/0Va2qH04jtyF49KSbZDRHUtGrOO5X95kjbhBuGX8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796697246; v=1; x=1797302046;
+ b=NSuoZSDI8dnIHoxm3zhJSsu9YwCHrVv+L0IbTDyNd1go+oEyFP6F0mb7gswNMkuPhNMn0vSa
+ hcEC6NBzZX/foO0shmD87B926a+jSvqSCV99QReZr7euPECpHVlcn+aRlAN4QG4AmT+xLGb5RVb
+ IgBQp6uUFYo2STa9XbiPi5j4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ce80e763e33370f6;
+	Tue, 08 Dec 2026 02:34:06 +0000
+X-Mizu-Trace-ID: ce80e763e33370f6
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Mel Gorman <mgorman@suse.de>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Kefeng Wang <wangkefeng.wang@huawei.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/8] sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+Date: Mon,  7 Dec 2026 21:33:56 -0500
+Message-ID: <20261208023356.3798598-1-qiliang.yuan@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179666974051.2841792.680661504294918838.b4-reply@b4>
+References: <20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev> <314B1CAB-97D6-4783-87A4-2069EC03A0D3@nvidia.com> <179666043235.2841792.13416252302668729373.b4-reply@b4> <CE04EB11-F03F-4C45-A5BC-F6950AD2B9C0@nvidia.com> <179666974051.2841792.680661504294918838.b4-reply@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,56 +81,32 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208023330.1546554-1-powenkao@google.com>
-Subject: [PATCH v2 0/2] scsi: ufs: core: Support multi-run FOM averaging
- during TX EQTR
-From: Po-Wen Kao <powenkao@google.com>
-To: linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
-	Brian Kao <powenkao@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, Bean Huo <beanhuo@iokpp.de>, 
-	Stanley Jhu <stanleyjhu@google.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, 
-	Peter Wang <peter.wang@mediatek.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Brian Kao <powenkao@google.com>
+On Mon, Dec 07, 2026 at 01:55:40PM -0500, Gregory Price (Meta) wrote:
+> On 2026-12-07 12:34 -0500, Zi Yan wrote:
+> > Maybe we can relax commit 03aa8e4f2732 to still allow faults on these
+> > DMA pinned memory and use the faults only for task placement.
+> > 
+> 
+> I'd considered the same, along with DAX mappings.
+> 
+> Although that might cause other performance regressions.
+> 
+> There's a lot of space to introduce huge regressions here.
 
-Single-shot RX FOM measurements during UFS TX EQTR can exhibit
-run-to-run jitter, causing suboptimal preset selection when nearby
-presets have similar eye margins. This series adds configurable
-multi-run FOM averaging and full-precision FOM sum ranking to TX EQTR.
+Agreed, and that is why the series only reads accessed bits: no PTE is
+made PROT_NONE, nothing faults and nothing is migrated.
 
-Patch 1 factors the per-preset measurement steps out of
-__ufshcd_tx_eqtr() into ufshcd_measure_tx_eqtr_fom() with no
-functional change.
+The scheduler side is where a regression could still come from. The
+samples can change the preferred node of any task that touches such
+memory, as hinting faults would. The new restriction only applies to
+tasks whose samples mostly hit memory that cannot move: they are not
+moved out of the lowest NUMA domain around their preferred node, and
+within it they are balanced as usual. In the cover letter runs, copy
+loops over that memory, which want bandwidth rather than locality,
+change by -14% to +0%, and hackbench takes 0.957 s against 0.959 s.
 
-Patch 2 adds the txeq_meas_loops module parameter (default: 1, range:
-1-100), repeats per-preset measurements with FOM sum ranking and
-any-run pre-coding, counts failed RX_FOM reads as 0 against the fixed
-meas_loops divisor while storing the averaged RX_FOM byte for debugfs,
-and leaves preset selection unchanged at the default setting.
-
-Changes in v2:
-- Patch 1: Keep "Steps 3-5" comment at the __ufshcd_tx_eqtr() call site
-  and drop "Step N" prefixes inside ufshcd_measure_tx_eqtr_fom() (Bean).
-- Patch 2: Enable pre-coding if RX_FOM[7] is set in any run instead of
-  majority vote, and drop redundant RX_FOM_VALUE_MASK on avg_fom (Bean).
-
-Link: https://lore.kernel.org/linux-scsi/20261204114249.2115343-1-powenkao@google.com/
-
-Brian Kao (2):
-  scsi: ufs: core: Factor out TX EQTR preset measurement helper
-  scsi: ufs: core: Support multi-run FOM averaging during TX EQTR
-
- drivers/ufs/core/ufs-txeq.c | 202 +++++++++++++++++++++++++++++-------
- 1 file changed, 167 insertions(+), 35 deletions(-)
-
-
-base-commit: 60a37fefc2cf68f68b03a02f3e49d0b4a08e5e8e
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Qiliang Yuan
