@@ -1,103 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796701917;
-	b=HMh1XCA8UBSdJ9mNVR2OSSU8pr4ej33qkjT6TKUWTvPoci+G4oUfi8RIUYNzO97YUw7V
-	 wIC7ovi+5qZoc/rPoGhMxDIMUj3WEyGo3aBegLla6EE9qkxfnB4wkMC/LeNBsDj4CtXem
-	 3lVG3ZoEefKpdb2hAMOlTx7j7TlzXaRB2auiGo5CJe6AT6i9wq6kgBxz9i//EZp4MlQDu
-	 bus0eLBwiHnFwdrTnX9IHgmz7f7QfgbBpejHpppdUZMTr3mcYpoDoZxMUQ5pETbixBgmO
-	 oPKTmF2xDSja9wgR1wvq4rTq0t9UFl0+fOuzMNieftrvClU6Eav9hw72b+PzrTW/nmg==
+	b=lWC/xccDOrBEiSYrp9rosFRCrh30WDKG/gTaGw4+rHoibXzVsXWNLhvjbP6heOH5g61B
+	 n380wJdrsbgzT7TEzeOu6T8CKYLian3P02GboVqm0WSRWHEJ4JhXww/3X64FcSknjbF39
+	 bNaVm3YJUh1OBmkYoWm0M1p6qFK8bvUsiBzRIqsEQI03VZT46BnueQnZxfZmtXyrpe+gt
+	 P1yf9DW3P30uJST6zBIWrQgDFBjTNE8SSWoPGwwN/ov1IIKHTjtXVmTEreMDLz4J1NEv7
+	 kt7nazMQlmCx7GvWgbNbvnLVyx7A6Vlex+E3vQ/Ooy6yvRXoUA1mXg8N4VVAMktysRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796701917;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KQrCuchII0lhOqI2YFPWdbVlGwfaWcO3aHfFl4743wc=;
-	b=Mxj5nhfzMeThlJrShtqdgWe35BHl/GW2vm6SLE6+K9+7oQroRwYDqB2fUeRCExF7Z4nU
-	 YZioI/WkyOZT+GbIRsfZk7S2KjsMaVnYZRWSRUfOYEMrCIiK4uegf11MGQIHF8+O2Ixl4
-	 WQ5/hI84T+9gvKU9LE5XfzQRaCOfMlFxG32R1bItb5LNZF2BzgluXzMja3W6V/EN2P/6X
-	 HhMi8eUJoGzxB7ghHmqlT02bq1m6hIPxyjhESfLQh4eETd+RkF1tuHHAm3FmZMxfSRtLZ
-	 Md8lx4zsrurPaJ6/KmuOpIxzW2hfG2hHLIc8NrfsNBEXvf6YHRlfliQpm9/AZsRVPFQ==
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=VuWXF1cv4GKxeFhaMlZdCdobL1S/QG9otgU1quJrrxw=;
+	b=q8Hd9am6gjbYokoDHpjEbQ+BjLhzX+J87IipxB6x7BecJdDS/fyOg0NEMH4JrYxn/mHf
+	 XeO3uw8KbtUUlWiG5mpuU4Qvg5reRJvteKs4E+E2VeYOcTTg7qX+O8eU33HdCilSM8p45
+	 s5UzSrKrAGw1JW7Ld69UdfbZB8GPJkpciP5NUKqgSVrhNDi+WvSCTT0BdN5oLEr1MpSF/
+	 O1NXkDmAcIG0fVQFnB5sBvguMXU31KTDSW0OJNrXha6Z2B5yqG4703Dc9iX0YU4t/IxYD
+	 1xyTP/hyxjI5bfBr/N/F/BgWbp58l5WKmKGJlKzOBspkOkCtzaSm35XJ/OF7GVFtjuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7XJZ4Wn;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q8aDo0mv;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904D4606A336
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904D4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0364E606A691;
+	Tue,  8 Dec 2026 03:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0364E606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7XJZ4Wn
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04b676219so25686495ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:51:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701916; x=1797306716; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KQrCuchII0lhOqI2YFPWdbVlGwfaWcO3aHfFl4743wc=;
-        b=Q7XJZ4Wnpnu8BJLk3Suuu0yK93xIi2ORZBOC2if57xowi2iJmYRZGp15hZ5pw3hGAp
-         X/WJFmDU6pBaKJnSfr23YfaTbcFbxD/ZcpUU/B5tucKAXFngqCev4vs7SQOQNvHqML8D
-         R6rH2iKiw6/LYPTfj4iIEs2vAPaBvJfVltC0w+S6Wgm9Il56wHgeQa9ABIPm7UrvFzba
-         gfPCB8PqNBefp8Y5SQUjmEfJuQFHOH2g09nrJZm46xxZZn9slYbGM8TaTDQEng7e0mN6
-         3vRxgvcv/Gc/DJYqUtfszqXwnZem2GxbG/8j9hWYE1FHUuUyAwcqaCz3gIQYnlbcsQU1
-         TPSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701916; x=1797306716;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KQrCuchII0lhOqI2YFPWdbVlGwfaWcO3aHfFl4743wc=;
-        b=hcB0x/mhrcnVMdAlWCojanqyvf8lNDxb1zlKjrDdIc0vKnCyK0h0kbFbzTav0IlIGN
-         TvoGTA/IjZArfw0gMz84ATn6RNLKkaDXbqs4Vkt7Ae/iBv/Zu8Or1r1DZPf4OMiWoMME
-         aXiOA7VUagDxay0gh3SfRV5Nc0I8KgNL79FtG6GwLpsHuT+AE+QKnDwIY0aZrwDHcI/y
-         mx8n41Lc8vxvt9X32nbn4iCVxmxaJlxsdmtXao1szfX1r9B6iq+E0BpwLhDUmgJU+a5d
-         s/bfEdIPoATlXL+RvFhaZKNS17NCOZJyzVnAk1Jl9utUtkUePcGX3rqM8lxCJJHS/F7r
-         NwjA==
-X-Forwarded-Encrypted: i=1; AL+hErEvu8oBdjG5kV5rGZjj3wBUJ4Gk+4KFwm7L3WkFTxQ6fs9UYf4pOJWeoGBuJIvatEr4yYUhzRxVBesIdxI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG02kuUMYiXoAg6GWCuorKK5KuhDmozTEJhw75lK8DFTuIg+y06
-	za1myPUvr5kiJAAzpq1ATxENmpZpycDsGoN/eZfy3tt412izP6exeJwg2Ua2RbTF
-X-Gm-Gg: AZFdTZduapFs93dLO/Z212E4wpc3Oz9WTBSKn9sLykPRXivop9aqn7ZKYhWLEhthioB
-	DaU2kT5sprlLVK3qCRGNNoR2kDAvwqczr/j4Q83/OT4YVsPFPPepQBSiMYRk+U0S71KydJrJdEZ
-	cmLC+/3viusIw9ZIan6k2fUhZmf2f7xZLWAIMo0EklJXhOaEXKgiNBAUGzVnbT8T4QtHYumotyl
-	tQYdxcJJVK42MkioKEpIN6E+0hFA+7qsw9pQzsYgMRnm3AqLtKb1FCDSun4OYOFIRza1992xfdn
-	VX9txJx1Lu0XlfAYmjxweS3Pw/RN2hJICdMwGQTSs3WOeSrpLqWll3sPoCSM86n4AZvSP0L1kg7
-	j/uwLB2NdeJtwYD5mRc16iqSivZu+M8xrpvMpV5KSBcP7l/HmbvwE5YN318DW3iCEuAGqff+ee9
-	6zRFZcSO20bpVyUWbreIRlZj0GgnFQk/AlZ8eVNYboevL+ZQeecy+RvWdSH1EbyPkfTdNDeNSPE
-	/Pn21qlW0A4n5dvfG+rjMIFHbQupNbwXBUZl9A/CU0HsfAZtpxZ/eohjF9F5EXG9Z+MxkRq4vsM
-	YXTeeZbxDKjBptw+LtqJgIkAq7keFTPunqSCDMGncRxH7LwdI0fL+kUlCP26x6tG2PNP2Q0=
-X-Received: by 2002:a17:902:dacf:b0:2eb:3522:99f9 with SMTP id d9443c01a7336-2f1ba12d041mr123070175ad.17.1796701915698;
-        Mon, 07 Dec 2026 19:51:55 -0800 (PST)
-Received: from lipengfei28-ThinkStation-P368.mioffice.cn ([2408:8607:1b00:8:9507:148b:5e4e:9e0c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.51.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:51:55 -0800 (PST)
-From: Li Pengfei <ljdlns1987@gmail.com>
-X-Google-Original-From: Li Pengfei <lipengfei28@xiaomi.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	mark.rutland@arm.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	zhangbo56@xiaomi.com,
-	Pengfei Li <lipengfei28@xiaomi.com>
-Subject: [PATCH v9 1/5] tracing: Add lock-free stackmap for stack trace deduplication
-Date: Tue,  8 Dec 2026 11:51:09 +0800
-Message-Id: <20261208035113.853398-2-lipengfei28@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208035113.853398-1-lipengfei28@xiaomi.com>
-References: <20261208035113.853398-1-lipengfei28@xiaomi.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q8aDo0mv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vu
+	WXF1cv4GKxeFhaMlZdCdobL1S/QG9otgU1quJrrxw=; b=Q8aDo0mvuy5Pw13Vt1
+	lfNmJp2C+reTpGgV7ONPHbrSln5GI/6+uZiWz6f77jvYsX+OTtvWuLdScdFUgezc
+	c0cNQ1L0jf4WTlzxVpXKIgB62PVuElkzDJwXBYfIgRZkmfebDaJBN7Xoy5eotjIw
+	gxfX3pvXli42Zf7w4qYeLbAFg=
+Received: from SYPC (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCnB4WzfhdrgbdVKg--.34383S10;
+	Tue, 08 Dec 2026 11:51:21 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: linux-pci@vger.kernel.org
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	x86@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 08/13] x86/PCI: Warn when BARs overlap ECAM
+Date: Tue,  8 Dec 2026 11:50:49 +0800
+Message-ID: <20261208035054.2801415-9-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208035054.2801415-1-hsyysy@163.com>
+References: <20261208035054.2801415-1-hsyysy@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,501 +70,153 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgCnB4WzfhdrgbdVKg--.34383S10
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1kCrWrJrW8Gr13CrWkCrg_yoWrZF1kpF
+	ya9a98Krs5Wr1fWFsxJ3W8Ar4ru3WvvFW5Jry3G3Za9ay5A34UXr17ta4UGr15WrZrZFy5
+	KFZ09rW8WFWDAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlfO7UUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7RluomsXfrnNdAAA36
 
-From: Pengfei Li <lipengfei28@xiaomi.com>
+insert_resource() nests a resource that is completely contained in ECAM
+under cfg->res and returns success, so checking the result of
+insert_resource_conflict() misses the most interesting case: a BAR that
+firmware programmed inside ECAM.  It also reports empty bridge windows
+that merely contain ECAM.
 
-A kernel stack costs 80-160 bytes per ftrace event, and the same stacks
-recur. Add a preallocated hash map that stores each distinct stack once
-and returns a 64-bit cookie, made of the map generation and the table
-slot, that the stack recording path can record instead of the stack.
+Walk the PCI device list at late_initcall and report standard, ROM and
+SR-IOV VF BARs whose ranges overlap an ECAM region.  A single device
+walk compares each BAR against all snapshotted ECAM ranges, and uses
+pci_resource_n()/pci_resource_name() for the resource and its name.
 
-Lookup and insert are lock-free and may run in NMI context, so the map
-depends on ARCH_HAVE_NMI_SAFE_CMPXCHG like tracing_map. Reset clears the
-map in place and bumps the generation so that old cookies stop matching.
-The stack_map file that resolves cookies is created by the next patch.
+Take pci_rescan_remove_lock() before pci_mmcfg_lock(), matching host
+bridge removal, and keep it through the walk so hotplug cannot reassign
+the range between the snapshot and the walk.  Use device_trylock() so a
+slow asynchronous probe does not stall boot.
 
-Assisted-by: LLM
-Signed-off-by: Pengfei Li <lipengfei28@xiaomi.com>
+Clear IORESOURCE_UNSET in a copy before printing, so %pR includes the
+conflicting range.  Clamp an ECAM range that straddles 4GB on 32-bit
+instead of dropping it entirely.
+
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- kernel/trace/Kconfig          |  13 ++
- kernel/trace/Makefile         |   1 +
- kernel/trace/trace.h          |   3 +
- kernel/trace/trace_stackmap.c | 386 ++++++++++++++++++++++++++++++++++
- kernel/trace/trace_stackmap.h |  22 ++
- 5 files changed, 425 insertions(+)
- create mode 100644 kernel/trace/trace_stackmap.c
- create mode 100644 kernel/trace/trace_stackmap.h
+ arch/x86/pci/mmconfig-shared.c | 104 +++++++++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
 
-diff --git a/kernel/trace/Kconfig b/kernel/trace/Kconfig
-index 35d043b19332..3f8e9a8053f2 100644
---- a/kernel/trace/Kconfig
-+++ b/kernel/trace/Kconfig
-@@ -420,6 +420,19 @@ config STACK_TRACER
+diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
+index c76564a06..8a8b1509c 100644
+--- a/arch/x86/pci/mmconfig-shared.c
++++ b/arch/x86/pci/mmconfig-shared.c
+@@ -1061,6 +1061,110 @@ static bool pcibios_bar_overlaps(const struct resource *ecam)
+ 	return false;
+ }
  
- 	  Say N if unsure.
- 
-+config FTRACE_STACKMAP
-+	bool "Ftrace stack map deduplication"
-+	depends on TRACING
-+	depends on STACKTRACE
-+	depends on ARCH_HAVE_NMI_SAFE_CMPXCHG
-+	help
-+	  Store each distinct kernel stack recorded by ftrace once, in a
-+	  table allocated when options/stackmap is enabled, and record a
-+	  64-bit cookie in the ring buffer instead of the full stack.
-+	  See Documentation/trace/ftrace-stackmap.rst.
-+
-+	  If unsure, say N.
-+
- config TRACE_PREEMPT_TOGGLE
- 	bool
- 	help
-diff --git a/kernel/trace/Makefile b/kernel/trace/Makefile
-index b0c44f438999..bcd928b39367 100644
---- a/kernel/trace/Makefile
-+++ b/kernel/trace/Makefile
-@@ -86,6 +86,7 @@ obj-$(CONFIG_HWLAT_TRACER) += trace_hwlat.o
- obj-$(CONFIG_OSNOISE_TRACER) += trace_osnoise.o
- obj-$(CONFIG_NOP_TRACER) += trace_nop.o
- obj-$(CONFIG_STACK_TRACER) += trace_stack.o
-+obj-$(CONFIG_FTRACE_STACKMAP) += trace_stackmap.o
- obj-$(CONFIG_MMIOTRACE) += trace_mmiotrace.o
- obj-$(CONFIG_FUNCTION_GRAPH_TRACER) += trace_functions_graph.o
- obj-$(CONFIG_TRACE_BRANCH_PROFILING) += trace_branch.o
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 32997b58a8a0..7f1ad917d932 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -454,6 +454,9 @@ struct trace_array {
- 	struct cond_snapshot	*cond_snapshot;
- #endif
- 	struct trace_func_repeats	__percpu *last_func_repeats;
-+#ifdef CONFIG_FTRACE_STACKMAP
-+	struct ftrace_stackmap __rcu	*stackmap;
-+#endif
- 	/*
- 	 * On boot up, the ring buffer is set to the minimum size, so that
- 	 * we do not waste memory on systems that are not using tracing.
-diff --git a/kernel/trace/trace_stackmap.c b/kernel/trace/trace_stackmap.c
-new file mode 100644
-index 000000000000..75ea3704ee35
---- /dev/null
-+++ b/kernel/trace/trace_stackmap.c
-@@ -0,0 +1,386 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Stack trace deduplication for ftrace: each distinct stack is stored once,
-+ * and the ring buffer records a cookie (map generation << 32 | slot).
-+ */
-+
-+#include <linux/kernel.h>
-+#include <linux/slab.h>
-+#include <linux/jhash.h>
-+#include <linux/seq_file.h>
-+#include <linux/vmalloc.h>
-+#include <linux/atomic.h>
-+#include <linux/random.h>
-+#include <linux/rcupdate.h>
-+#include <linux/refcount.h>
-+
-+#include "trace.h"
-+#include "trace_stackmap.h"
-+
-+#define FTRACE_STACKMAP_BITS		14
-+#define FTRACE_STACKMAP_MAX_PROBE	64
-+
-+struct stackmap_elt {
-+	u32		nr;
-+	atomic_t	ref_count;
-+	unsigned long	ips[FTRACE_STACKMAP_MAX_DEPTH];
-+};
-+
-+struct stackmap_entry {
-+	u32			key;
-+	struct stackmap_elt	*val;
-+};
-+
-+struct ftrace_stackmap {
-+	unsigned int		map_bits;
-+	unsigned int		map_size;
-+	unsigned int		max_elts;
-+	u32			hash_seed;
-+	atomic_t		next_elt;
-+	struct stackmap_entry	*entries;
-+	struct stackmap_elt	*elts;
-+	atomic_t		resetting;
-+	u32			generation;
-+	refcount_t		ref;
-+};
-+
-+/* Serializes tracefs readers against reset. */
-+static DEFINE_MUTEX(stackmap_lock);
-+
-+static u32 stackmap_next_gen = 1;
-+
-+static struct ftrace_stackmap *stackmap_locked(struct trace_array *tr)
++static void __init pcibios_check_bar_overlaps(const struct resource *ecam,
++					      int n)
 +{
-+	return rcu_dereference_protected(tr->stackmap,
-+					 lockdep_is_held(&trace_types_lock));
-+}
++	struct pci_dev *dev = NULL;
++	int i, j;
 +
-+static struct stackmap_elt *stackmap_load_elt(struct stackmap_entry *entry)
-+{
-+	/* Pairs with smp_store_release() in ftrace_stackmap_get_cookie(). */
-+	return smp_load_acquire(&entry->val);
-+}
++	for_each_pci_dev(dev) {
++		/*
++		 * Skip a device that is being probed or resized.  This is
++		 * a best-effort diagnostic; blocking PID 1 on a slow async
++		 * probe is worse than missing a warning.
++		 */
++		if (!device_trylock(&dev->dev))
++			continue;
 +
-+static struct stackmap_elt *stackmap_get_elt(struct ftrace_stackmap *smap)
-+{
-+	int idx;
++		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
++			const struct resource *res = pci_resource_n(dev, i);
++			struct resource display;
 +
-+	idx = atomic_fetch_add_unless(&smap->next_elt, 1, smap->max_elts);
-+	return idx < smap->max_elts ? &smap->elts[idx] : NULL;
-+}
-+
-+static void ftrace_stackmap_destroy(struct ftrace_stackmap *smap)
-+{
-+	vfree(smap->elts);
-+	vfree(smap->entries);
-+	kfree(smap);
-+}
-+
-+static struct ftrace_stackmap *ftrace_stackmap_create(void)
-+{
-+	struct ftrace_stackmap *smap;
-+
-+	smap = kzalloc_obj(*smap, GFP_KERNEL);
-+	if (!smap)
-+		return ERR_PTR(-ENOMEM);
-+
-+	smap->map_bits = FTRACE_STACKMAP_BITS;
-+	smap->max_elts = 1U << FTRACE_STACKMAP_BITS;
-+	smap->map_size = 1U << (FTRACE_STACKMAP_BITS + 1);
-+
-+	smap->entries = __vcalloc(smap->map_size, sizeof(*smap->entries),
-+				  GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_NOWARN);
-+	if (!smap->entries)
-+		goto fail;
-+
-+	smap->elts = __vcalloc(smap->max_elts, sizeof(*smap->elts),
-+			       GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_NOWARN);
-+	if (!smap->elts)
-+		goto fail;
-+
-+	smap->hash_seed = get_random_u32();
-+	smap->generation = stackmap_next_gen;
-+	refcount_set(&smap->ref, 1);
-+	return smap;
-+
-+fail:
-+	ftrace_stackmap_destroy(smap);
-+	return ERR_PTR(-ENOMEM);
-+}
-+
-+int ftrace_stackmap_alloc(struct trace_array *tr)
-+{
-+	struct ftrace_stackmap *smap;
-+
-+	if (stackmap_locked(tr))
-+		return 0;
-+
-+	smap = ftrace_stackmap_create();
-+	if (IS_ERR(smap))
-+		return PTR_ERR(smap);
-+
-+	rcu_assign_pointer(tr->stackmap, smap);
-+	return 0;
-+}
-+
-+static struct ftrace_stackmap *stackmap_get(struct trace_array *tr)
-+{
-+	struct ftrace_stackmap *smap;
-+
-+	guard(mutex)(&trace_types_lock);
-+	smap = stackmap_locked(tr);
-+	if (smap)
-+		refcount_inc(&smap->ref);
-+	return smap;
-+}
-+
-+static void stackmap_put(struct ftrace_stackmap *smap)
-+{
-+	if (!smap)
-+		return;
-+	if (refcount_dec_and_test(&smap->ref))
-+		ftrace_stackmap_destroy(smap);
-+}
-+
-+static void stackmap_reset(struct trace_array *tr)
-+{
-+	struct ftrace_stackmap *smap = stackmap_locked(tr);
-+
-+	if (!smap)
-+		return;
-+
-+	/* Keep new callers out, then wait for the ones already inside. */
-+	atomic_set(&smap->resetting, 1);
-+	synchronize_rcu();
-+
-+	scoped_guard(mutex, &stackmap_lock) {
-+		memset(smap->entries, 0, sizeof(*smap->entries) * smap->map_size);
-+		memset(smap->elts, 0, sizeof(*smap->elts) * smap->max_elts);
-+		atomic_set(&smap->next_elt, 0);
-+		smap->generation++;
-+	}
-+
-+	/* Pairs with atomic_read_acquire() in ftrace_stackmap_get_cookie(). */
-+	atomic_set_release(&smap->resetting, 0);
-+}
-+
-+bool ftrace_stackmap_get_cookie(struct trace_array *tr,
-+				unsigned long *ips, unsigned int nr_entries,
-+				u64 *cookie)
-+{
-+	struct ftrace_stackmap *smap = rcu_dereference_sched(tr->stackmap);
-+	u32 key_hash, idx, test_key, trace_len;
-+	struct stackmap_entry *entry;
-+	struct stackmap_elt *val;
-+	int probes = 0;
-+
-+	if (!smap)
-+		return false;
-+
-+	/* Pairs with atomic_set_release() in stackmap_reset(). */
-+	if (atomic_read_acquire(&smap->resetting))
-+		return false;
-+
-+	trace_len = nr_entries * sizeof(unsigned long);
-+	key_hash = jhash2((const u32 *)ips, trace_len / sizeof(u32),
-+			  smap->hash_seed);
-+	/* Zero marks a free slot. */
-+	if (key_hash == 0)
-+		key_hash = 1;
-+
-+	idx = key_hash >> (32 - (smap->map_bits + 1));
-+
-+	while (probes < FTRACE_STACKMAP_MAX_PROBE) {
-+		idx &= smap->map_size - 1;
-+		entry = &smap->entries[idx];
-+		test_key = READ_ONCE(entry->key);
-+
-+		if (test_key == key_hash) {
-+			val = stackmap_load_elt(entry);
-+			/* Insert in progress; from NMI it may be the interrupted one. */
-+			if (!val)
-+				return false;
-+			if (READ_ONCE(val->nr) == nr_entries &&
-+			    memcmp(val->ips, ips, trace_len) == 0) {
-+				atomic_add_unless(&val->ref_count, 1, INT_MAX);
-+				goto found;
-+			}
-+		} else if (!test_key) {
-+			if (atomic_read(&smap->next_elt) >= smap->max_elts)
-+				break;
-+			/* Lost the race; the slot may now hold this stack. */
-+			if (cmpxchg(&entry->key, 0, key_hash) != 0)
++			if (!pcibios_bar_valid(res))
 +				continue;
 +
-+			val = stackmap_get_elt(smap);
-+			if (!val)
-+				break;
++			/*
++			 * %pR prints only the size for IORESOURCE_UNSET;
++			 * clear it in a copy so the warning includes the
++			 * conflicting range.
++			 */
++			display = *res;
++			display.flags &= ~IORESOURCE_UNSET;
 +
-+			val->nr = nr_entries;
-+			atomic_set(&val->ref_count, 1);
-+			memcpy(val->ips, ips, trace_len);
-+			/* Pairs with stackmap_load_elt(). */
-+			smp_store_release(&entry->val, val);
-+			goto found;
++			for (j = 0; j < n; j++) {
++				if (!resource_overlaps(res, &ecam[j]))
++					continue;
++
++				pci_warn(dev, "%s %pR overlaps ECAM %pR; configuration space access may be corrupted\n",
++					 pci_resource_name(dev, i), &display,
++					 &ecam[j]);
++			}
 +		}
-+
-+		idx++;
-+		probes++;
++		device_unlock(&dev->dev);
 +	}
-+
-+	return false;
-+found:
-+	*cookie = ((u64)smap->generation << FTRACE_STACKMAP_COOKIE_GEN_SHIFT) | idx;
-+	return true;
 +}
 +
-+struct stackmap_seq_private {
-+	struct trace_array	*tr;
-+	struct ftrace_stackmap	*smap;
-+};
-+
-+static struct stackmap_entry *stackmap_seq_seek(struct ftrace_stackmap *smap,
-+						loff_t *pos)
++/*
++ * Report BARs that ended up inside ECAM.  insert_resource() nests a
++ * resource that is completely contained in ECAM under cfg->res and
++ * returns success, so looking at the insertion result alone misses the
++ * most interesting case.  Walk the device list instead and report the
++ * actual BARs; this also avoids reporting empty bridge windows that
++ * merely contain ECAM.
++ *
++ * Take pci_rescan_remove_lock() before pci_mmcfg_lock() (the order used
++ * by host bridge removal), keep it through the device walk so hotplug
++ * cannot reassign the range between snapshot and walk, and skip devices
++ * whose device_lock is busy instead of blocking boot on an async probe.
++ */
++static int __init pcibios_check_ecam_overlaps(void)
 +{
-+	loff_t i;
++	struct pci_mmcfg_region *cfg;
++	struct resource *ecam;
++	int n = 0, i = 0;
++	u64 start, end;
 +
-+	for (i = *pos; i < smap->map_size; i++) {
-+		if (READ_ONCE(smap->entries[i].key) &&
-+		    stackmap_load_elt(&smap->entries[i])) {
-+			*pos = i;
-+			return &smap->entries[i];
-+		}
++	pci_lock_rescan_remove();
++	mutex_lock(&pci_mmcfg_lock);
++	list_for_each_entry(cfg, &pci_mmcfg_list, list)
++		n++;
++
++	if (!n)
++		goto out;
++
++	ecam = kcalloc(n, sizeof(*ecam), GFP_KERNEL);
++	if (!ecam)
++		goto out;
++
++	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
++		if (!pcibios_ecam_range(cfg, &start, &end))
++			continue;
++		if (start > (u64)(resource_size_t)-1)
++			continue;
++		if (end > (u64)(resource_size_t)-1)
++			end = (resource_size_t)-1;
++
++		ecam[i].start = (resource_size_t)start;
++		ecam[i].end = (resource_size_t)end;
++		ecam[i].flags = IORESOURCE_MEM;
++		i++;
 +	}
-+	/* Advance past the end or seq_read() repeats the last entry. */
-+	*pos = smap->map_size;
-+	return NULL;
-+}
++	mutex_unlock(&pci_mmcfg_lock);
 +
-+static void *stackmap_seq_start(struct seq_file *m, loff_t *pos)
-+{
-+	struct stackmap_seq_private *priv = m->private;
++	if (i)
++		pcibios_check_bar_overlaps(ecam, i);
 +
-+	mutex_lock(&stackmap_lock);
-+	if (!priv->smap)
-+		return NULL;
-+	return stackmap_seq_seek(priv->smap, pos);
-+}
++	kfree(ecam);
++	pci_unlock_rescan_remove();
++	return 0;
 +
-+static void *stackmap_seq_next(struct seq_file *m, void *v, loff_t *pos)
-+{
-+	struct stackmap_seq_private *priv = m->private;
-+
-+	(*pos)++;
-+	return stackmap_seq_seek(priv->smap, pos);
-+}
-+
-+static void stackmap_seq_stop(struct seq_file *m, void *v)
-+{
-+	/* seq_file calls stop() even when start() returned NULL. */
-+	mutex_unlock(&stackmap_lock);
-+}
-+
-+static int stackmap_seq_show(struct seq_file *m, void *v)
-+{
-+	struct stackmap_entry *entry = v;
-+	struct stackmap_seq_private *priv = m->private;
-+	struct stackmap_elt *elt;
-+	u32 idx = entry - priv->smap->entries;
-+	u32 i, nr;
-+
-+	elt = stackmap_load_elt(entry);
-+	if (!elt)
-+		return 0;
-+
-+	nr = READ_ONCE(elt->nr);
-+	if (nr > FTRACE_STACKMAP_MAX_DEPTH)
-+		nr = FTRACE_STACKMAP_MAX_DEPTH;
-+
-+	seq_printf(m, "stack_id %u gen %u ref %u depth %u\n",
-+		   idx, priv->smap->generation, atomic_read(&elt->ref_count), nr);
-+	for (i = 0; i < nr; i++) {
-+		unsigned long ip = elt->ips[i];
-+
-+		if (ip == FTRACE_TRAMPOLINE_MARKER)
-+			seq_puts(m, " => [FTRACE TRAMPOLINE]\n");
-+		else
-+			seq_printf(m, " => %pS\n", (void *)ip);
-+	}
++out:
++	mutex_unlock(&pci_mmcfg_lock);
++	pci_unlock_rescan_remove();
 +	return 0;
 +}
++late_initcall(pcibios_check_ecam_overlaps);
 +
-+static const struct seq_operations stackmap_seq_ops = {
-+	.start	= stackmap_seq_start,
-+	.next	= stackmap_seq_next,
-+	.stop	= stackmap_seq_stop,
-+	.show	= stackmap_seq_show,
-+};
-+
-+static int stackmap_open(struct inode *inode, struct file *file)
-+{
-+	struct trace_array *tr = inode->i_private;
-+	struct stackmap_seq_private *priv;
-+	struct seq_file *m;
-+	int ret;
-+
-+	ret = tracing_check_open_get_tr(tr);
-+	if (ret)
-+		return ret;
-+
-+	ret = seq_open_private(file, &stackmap_seq_ops,
-+			       sizeof(struct stackmap_seq_private));
-+	if (ret) {
-+		trace_array_put(tr);
-+		return ret;
-+	}
-+
-+	m = file->private_data;
-+	priv = m->private;
-+	priv->tr = tr;
-+	if (file->f_mode & FMODE_READ)
-+		priv->smap = stackmap_get(tr);
-+	return 0;
-+}
-+
-+static int stackmap_release(struct inode *inode, struct file *file)
-+{
-+	struct seq_file *m = file->private_data;
-+	struct stackmap_seq_private *priv = m->private;
-+	struct ftrace_stackmap *smap = priv->smap;
-+	struct trace_array *tr = priv->tr;
-+	int ret;
-+
-+	ret = seq_release_private(inode, file);
-+	stackmap_put(smap);
-+	trace_array_put(tr);
-+	return ret;
-+}
-+
-+static ssize_t stackmap_write(struct file *file, const char __user *ubuf,
-+			      size_t count, loff_t *ppos)
-+{
-+	struct seq_file *m = file->private_data;
-+	struct stackmap_seq_private *priv = m->private;
-+	char buf[8];
-+
-+	if (count >= sizeof(buf))
-+		return -EINVAL;
-+	if (copy_from_user(buf, ubuf, count))
-+		return -EFAULT;
-+	buf[count] = '\0';
-+
-+	if (sysfs_streq(buf, "0")) {
-+		guard(mutex)(&trace_types_lock);
-+		stackmap_reset(priv->tr);
-+		return count;
-+	}
-+	return -EINVAL;
-+}
-+
-+const struct file_operations ftrace_stackmap_fops = {
-+	.open		= stackmap_open,
-+	.read		= seq_read,
-+	.write		= stackmap_write,
-+	.llseek		= seq_lseek,
-+	.release	= stackmap_release,
-+};
-diff --git a/kernel/trace/trace_stackmap.h b/kernel/trace/trace_stackmap.h
-new file mode 100644
-index 000000000000..9fccea9eeec6
---- /dev/null
-+++ b/kernel/trace/trace_stackmap.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _TRACE_STACKMAP_H
-+#define _TRACE_STACKMAP_H
-+
-+#include <linux/types.h>
-+
-+#define FTRACE_STACKMAP_MAX_DEPTH	64
-+
-+/* A cookie holds the generation in its high half and the slot below. */
-+#define FTRACE_STACKMAP_COOKIE_GEN_SHIFT	32
-+
-+struct trace_array;
-+struct ftrace_stackmap;
-+
-+int ftrace_stackmap_alloc(struct trace_array *tr);
-+bool ftrace_stackmap_get_cookie(struct trace_array *tr,
-+				unsigned long *ips, unsigned int nr_entries,
-+				u64 *cookie);
-+
-+extern const struct file_operations ftrace_stackmap_fops;
-+
-+#endif /* _TRACE_STACKMAP_H */
+ /* Add ECAM information for host bridges */
+ int pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
+ 			phys_addr_t addr)
 -- 
-2.34.1
+2.56.1
 
