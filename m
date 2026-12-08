@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747843;
-	b=yK1gJxBLnrE22AZo2+Wj34PPCw+JTBNMChDRcZc22jHvoJHBjklM8Mmnns/CYlyzFzF+
-	 q5Sm3A4WFwIyN/0jWeW1pyimmD6b1alBIfNWbtJ7iY0t2P0jqGmFXkjUKKQCNTLFC5j2H
-	 DqaAbbkfqw6MVxaT+TNCMU1mLmyZWrmSThPP7JxaJyTflDRHYqaee5Z5uvNm6+CxyZ7GC
-	 K2XjtVGK4szz4BWADS8p8GvlQC/RPqLm1Sg7VZSw+yuolguncay05GhJeETT5r/iX083A
-	 dBAPebKxy4ph6VBNk65irMGKxBBoaXH76Itldub+AWxdzwiZLfI1+ihQkSglcCmFnPw==
+	t=1796747883;
+	b=ui2OvT+JMe9yMK/R4OFNHgjc53+v6GEUq87Ta8R0aWRlWUtzfFOV4sHCXTpxFfD2LJoI
+	 p6Ex2FAfrsM9yFfGpSVLQvcs2xbGTCeZE00F19j5rXE4CeaTLG6087MdYc/FOeOxlc85d
+	 F9m4+kNVyohgYvF2cfC3rrPbMXwcNTFcBZw77rFBd8gKHtFp6vErJLVhzuPfH++cGU/bo
+	 4ZgmaOcB39BXYiztO6QRDx0wSs7qm6b08SHQg8G92PZDNkx/RVxahoO5R1z50Uy7SXnu0
+	 S2tdddWBDmD6zCrIhGwUh74xhfDM7yXcmf/SaPMSxTKANc6uFpSaFVFn/41wl1LAuJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747843;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=gIhq6PQVwpOfbWIzQSwNSkccDSJlPv8T5q5jQH26PJU=;
-	b=PmwpIZIpiIXi7M4jB95RgOOfXtzzZdVCfBzAP0ORcHq+4TrKeA5EMHzolVRTBz8foO8A
-	 hKzbzZg/Je6Re25SL7uRN0mPtOAlQpQpTwLOHeLpX+Rk1wS1KHMj8bTmxC9pW5pg+EAUk
-	 cShF+g6Od9RUiDS3WnvaWSG+VDNiTTWVOEXBhIEQ3uuzWps6JVVGi5mX7T1tnnxJ4RwKP
-	 EEAZ5ctaKaZ+ni7qTd/67qbCedQ5GBCw8yWdjC8bPpnqktJsz14J7Rpbh4P9XvJv6s55o
-	 R3gCDipMUvSEOUaYhLurZm7Ij3pFAVwtrURoY5wTzqpX+JgpgmLbeiEo+/Tm5U6xU8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747883;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=lo3u24T0BYjQ5YV3ZZ0y9Wdp+CZmV8pdzNGJRQ6g8BA=;
+	b=kEyvd0N15lynJ3erD/8n86NVafGpTGDSSK/H0zgGb18M/wPtFd9iOxpn1H9IAhUo7WZ2
+	 TuSHvlSXJ4IXgczcJGjbB4g+hkB+Dy6UE6YTnrw4aqceg8Ne6HKk4NAPsraXpRomyv1D5
+	 k+Do1TTnSpGov8fuuaDtwOQ9t1XbJCE9/m4X5dMqEYSJXpCZ7dq16CA1qLBErhYorGAcG
+	 /vOTDbCFiVyP6w1GIugc2UbmAyY9y9ZU4pd7GWHBmVMPL53i1ZAHo1h91JVX22ajx0t7w
+	 pchAlSRORibgH1UfZJ4SwCQE42rJJhEy2gUgGRSIAB8NF8CTUvImRb9DrJCSK/st+PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cknow-tech.com;
-	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=HGphNT9O;
-	arc=none smtp.remote-ip=95.215.58.143
-Received: from mta1.migadu.com (out-143.mta1.migadu.com [95.215.58.143])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F38B606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:37:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F38B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="ePpv/efQ";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F58E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:38:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F58E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=HGphNT9O
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oyIqPptLVaJmpR+msUbXzt5kb5Fj3AFcJodBPg9Wv4A=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796747839; v=1; x=1797352639;
- b=HGphNT9O8OEhRW2R0GcNL7FOuO0Ui8gQwt5TH1hX96XnAFisiAcbirz14JWscSqDg6tgMW/t
- NaV5VnwFRvTk14EXfK4uJCa5OYHCQ+7wRmF4g5XFDJw3tyrMsafwB2GjWqKEYM4U+3z2UU/etuw
- ADYwcwNURJyx++7Tyc4w/sZYAIQ+2fEd/3fgIX9P8o2dpEeXpc+0RmR9ocjA4IyLvflq2Ma2FS4
- AlsiK9fgSmNIWa6Yc5aMwZNb6utbCGVvX+aDes9Rms+H4qx9D1eB7GlI6G/qZ28vrd64sgguzRy
- BS5epozvl5lu2MxNzHryHgkUWkFL4eVzcrr/I2nNmgyVQ==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1f7fa42b43066cf6;
-	Tue, 08 Dec 2026 16:37:19 +0000
-X-Mizu-Trace-ID: 1f7fa42b43066cf6
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ePpv/efQ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0F8D61476;
+	Tue,  8 Dec 2026 08:37:59 -0800 (PST)
+Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BA6433F86F;
+	Tue,  8 Dec 2026 08:38:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796747881; bh=PeuOCDHktqS1qXG8/VD6byWvSDOyvYSeAwFJc82k7Wc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ePpv/efQeZkaOMcRczLE+sToixAtsS3Q9tzmyT8HM+icHY+7ooeFAX2xLSIuZLEbp
+	 wcTkTlhj7+ELSX36E2AzMg1DxS5pyVNzLSSTGhrPC50cf1CAgiOrtORXUM4XjJfQOK
+	 ZsV4zoSu8Bdyn21j2T09tFJa3LRGjgsG563zZTCU=
+Message-ID: <f39fb59a-b442-4154-b901-518968d6df73@arm.com>
+Date: Tue, 8 Dec 2026 16:37:59 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,84 +52,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm_mpam: avoid hour-long timeout on invalid ACPI table
+ entry
+To: Andre Przywara <andre.przywara@arm.com>, James Morse <james.morse@arm.com>
+Cc: Reinette Chatre <reinette.chatre@intel.com>,
+ Fenghua Yu <fenghuay@nvidia.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261102112748.3458012-1-andre.przywara@arm.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261102112748.3458012-1-andre.przywara@arm.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 17:37:17 +0100
-Message-Id: <DNFHY9NB0WFJ.3R57R3HS33KI3@cknow-tech.com>
-Cc: <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <shawn.lin@rock-chips.com>,
- <diederik@cknow-tech.com>, <michael.riesch@collabora.com>,
- <heiko@sntech.de>, <conor+dt@kernel.org>, <krzk+dt@kernel.org>,
- <robh@kernel.org>, <daniel.lezcano@kernel.org>, <tglx@kernel.org>,
- <detlev.casanova@collabora.com>, <maz@kernel.org>, <david@ixit.cz>, "Chris
- Morgan" <macromorgan@hotmail.com>
-Subject: Re: [PATCH V2 2/2] arm64: dts: rockchip: Add timer node for rk356x
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Chris Morgan" <macroalpha82@gmail.com>,
- <linux-rockchip@lists.infradead.org>
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <20261117172842.65346-1-macroalpha82@gmail.com>
- <20261117172842.65346-3-macroalpha82@gmail.com>
-In-Reply-To: <20261117172842.65346-3-macroalpha82@gmail.com>
+Content-Transfer-Encoding: 7bit
 
-On Tue Nov 17, 2026 at 6:28 PM CET, Chris Morgan wrote:
-> From: Chris Morgan <macromorgan@hotmail.com>
->
-> Add the timer node for the rk356x. The timer is present at the SoC
-> level and is register compatible with the rk3288 timer.
->
-> Signed-off-by: Chris Morgan <macromorgan@hotmail.com>
-> ---
->  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/b=
-oot/dts/rockchip/rk356x-base.dtsi
-> index 7e23f6983448..3c7178b013a5 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> @@ -1389,6 +1389,14 @@ i2c5: i2c@fe5e0000 {
->  		status =3D "disabled";
->  	};
-> =20
-> +	timer0: timer@fe5f0000 {
-> +		compatible =3D "rockchip,rk3568-timer", "rockchip,rk3288-timer";
-> +		reg =3D <0x0 0xfe5f0000 0x0 0x1000>;
-> +		interrupts =3D <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
-> +		clocks =3D <&cru PCLK_TIMER>, <&cru CLK_TIMER0>;
-> +		clock-names =3D "pclk", "timer";
-> +	};
-> +
+Hi Andre,
 
-On both Quartz64-B (RK3566) and NanoPi-R5S (RK3568) I get sth like this:
+On 02/11/2026 11:27, Andre Przywara wrote:
+> The ACPI PCCT table contains a "nominal latency" field for the expected
+> maximum time it takes to handle a command in the PCC mailbox.
+> The generic ACPI code reads this value, but leaves the handling to the
+> protocol users.
+> 
+> For MPAM-Fb based MSC signalling, we use a value derived from that number
+> as the mailbox timeout. However if the ACPI table leaves this entry at 0,
+> the mailbox timeout code interprets this as "forever", and waits for one
+> hour.
+> 
+> Avoid that lengthy timeout and just add one microsecond to the read value,
+> to come up with a non-zero result in any case.
+> 
+> Found by Sashiko.
+> 
+> Fixes: cb351e3f304b ("arm_mpam: detect and enable MPAM-Fb PCC support")
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1]
 
-```
-root@nanopi-r5s:~# cat /proc/interrupts | grep -i timer
-  11:          0          0          0          0  GICv3                   =
-    30 Level     kvm guest ptimer
-  12:          0          0          0          0  GICv3                   =
-    27 Level     kvm guest vtimer
-  14:       6468       5630       4939       5619  GICv3                   =
-    28 Level     arch_timer
-  15:       1684       1379       1502       1342  GICv3                   =
-   141 Level     rk_timer
-IPI4:        375        585        679        586  Timer broadcast interrup=
-ts
-```
+[1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
 
-without this patch, there is no ``rk_timer``, only the others (109 + 32 =3D=
- 141).
-So feel free to include
+Thanks,
 
-Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # Quartz64-B, NanoPi=
--R5S
-
-Cheers,
-  Diederik
-
->  	wdt: watchdog@fe600000 {
->  		compatible =3D "rockchip,rk3568-wdt", "snps,dw-wdt";
->  		reg =3D <0x0 0xfe600000 0x0 0x100>;
-
-
+Ben
