@@ -1,59 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731773;
-	b=yT6K97FgRyTTGnRfujBNqElGr026oiAMPGNFV+NWbEz5aU7/b3fHXUTvE0bH5o5rHiB4
-	 nD/oKKmOPEpJN/aU5vOwa9+1CE43gQzqizokrIiaxdgc+61AGJyaqH8HMWowuYhassqof
-	 7DQ3TFIl7GVswa0UHsQSO8YzB908u9RBzy2ynmwA47Dzc7DfCXmsUYTIXvxqf9MoE/FfQ
-	 61HBYdkAPVe24lIip9GXSkTABm59IhuEey3GoPp620vMI1dlJWUo0t01vzlWM68wxU+C1
-	 ltohWoGqyvwXLssHH1rA0Q1Jy8PgvGQ98KhK/xPLWcwJ+p/M5XqvdofIYOkdDSatomQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731773;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=csEnZGou48W2n1lQduooz8KUj68uG2wX4+piiREzhOY=;
-	b=NSeM4qIHHJkVvkLSwQw7SI+w+OPrxUC6Wu2wqurI4WQ4MeNNZQpgDKi46nVK5emhg68V
-	 jATWZ0sZrsjs6x1iFUIiGXpXhNINTZZ1nAeBhXW9/v3SOGxh0mKxV+vF8+TH87nikaLcB
-	 nH9MZp8T/PR52zmjDTks2rroNGOtNau3NyVUTyIHfDfkJa8Eap0LQJUDClyH2Vw1gl9TC
-	 1yaKjJ3KE4bLKnCd9kIsugrTFGBeOOaPQi9p75YrXxt/u35n6E9/qIeaZwZ7CrJpi2Tzt
-	 SNnQMAl+ZDj62qT5PP+y6tMwPnl74mr9j0ZxNC6R+ZhgDbDOPBipfEJ8Dora28XH02Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcztWJIj;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796731795;
+	b=QUHJ6uusCAwXkmiOLpegozpfsPQXKv1XcmVC5fXOu8N+s7D/gTY1S2RrDw89oqVWcQfB
+	 1oC0ocARaaYdduToHRNz3mY7X8gvib1uqLpW3s/E3qckKLIgC0XzR9tTAXK/WH+42Ljdi
+	 JZG06pN/+rcpeR4VliKg3DxRNHGFb+Dnkhk7u9t0pw1eYenC3vshePW+HQJJ3675ZpdL7
+	 m6nhPmRQ45iB4COBWWPe47XoYGX8EpFgYrIf6csO6J48zlfiSf5VkL41JYyHPh2mO/SHH
+	 mtvzdTqVrtHM6p1x5WXDvXrDR36HZ96b3qWR7FhB+nPbpYmOP9aTjcEy5hZu5kBA/0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731795;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
+	b=zngKZvHdral16TmHYKzRQ9SWuIgqGsZEQ3DsqDxwo7Qb4etcLBw89U5jqf844O6v4O4C
+	 7AS1nK0d86l5itD/PPxbUB1YtnNEWbBIPLHa4m0rjTE/wbt6+u6NAhP5E4e2ntgwIklP4
+	 mAik4LYYGsJgYQA/r9JrnU4/Za1jyMImoJHlkyzaIyiUId8eJ5MCRvIl+Iyurd7zUWQ3J
+	 rIaFmC7P+q6Qudfg7hbzBy2LiQBfS17/jd0aFsAbuQAEO+TDRKpzWscgbXf9kZVOGvfrg
+	 PsNy9VG/QfccgtIJWRD4TdKOaFVo3wsEGn1WljGll8DO75W5H/+ZLgIcnRn9S5/SzCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F4306Nx/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C19B606A31D;
-	Tue,  8 Dec 2026 12:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC97C606A32F;
+	Tue,  8 Dec 2026 12:09:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcztWJIj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2481F00936;
-	Tue,  8 Dec 2026 12:09:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4306Nx/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796731795;
+	b=GzvbfT/GcM+uTp30Njd6lSPrbWkVOfCd5QwdSPzgVBxHpXvU0hev0HviOgVcG6mESfdM
+	 haxm/hWHhHSlyDhYUgLICXes+PmcNa/oujiLGaEvrXBh7UJC6j6bWmgC9ATA1+VVRvQi0
+	 lD1pPKs+vdMOUyrIElbf9ktFPUL39Fs2K8KgG+Av/CdLSo1zxWlLAZ1PSk+bRpfTpr/Rl
+	 WDaCD3O1xga2ag3M7pjEgu+rO68eEPLluulAuGx6jjSFRnIpfm9Z4n22L5iuASDT2J+sV
+	 zVbKLTK07r/vn5Rg0YHjDz8hGF8V/KZLggo7o1n2SEqG2mQ7nDrzAile6hM1b270XhA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796731795;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
+	b=o5hPXyy3iNVRrSoPuEOGJpZ4sZknp88D9blQ32b5cJ/yaIKfPK4MpOkLIEe71GZXjHwv
+	 cLbyP5bTpFRBcmzkwxMtn1WC6UtCNIb1XKq5Wk7uU+wOXbjL3uVHL+CZO/JAG3IwwWwcv
+	 zJIFR+7NWIEJXvlOToFiLcEPNRiC3D2EhdXSltcQ71xxFXyHe7MzcH3Lk95vsK6w5OxAR
+	 X6KDbjZwpxWVeN9aOLqpp4azBSf40oQt1H5bj5GrabxtO7yudYcF1jJj2uORy2IpvD1nd
+	 Yhuq155oLkEE1djU6N00ykScriR9M1dj5XTOpEMgwXPbcgSYhlUJCo6zNhu7p/ASMxw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 06AA51F0092B;
+	Tue,  8 Dec 2026 12:09:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731772;
-	bh=csEnZGou48W2n1lQduooz8KUj68uG2wX4+piiREzhOY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YcztWJIjHoa+NeSXap0nwX8Ol7bbuS07ghUcEehZC4/0T46mwtxDWhKiXOtx9l/cN
-	 67WVB6fyrBecW2w7iUDHTlqJrtoXlH7FWL+H0/sKDi1t8JIgJaqU3zC9g9ZH6jKAQr
-	 +T7isb2y1zFN6HWQ/3KRCJOROEIrzSxCC2rWJlWHPJMZe15aVUdnKVkPm+AvO0arqE
-	 nOamRw410I/B9TeBcvnc9yyAZDOfc3qJUECNLdWHoxA8LCKM5vkt71xcLpKlGAy2YS
-	 9ePug0+3grVYie8UlQkVh3pzDoPPu88oNTIl7zJkwZ0GTVsA2ppKBLEIbVk54fskjJ
-	 tYDyopQNrCfzQ==
-Date: Tue, 8 Dec 2026 12:09:27 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Ritesh Harjani <ritesh.list@gmail.com>
-Cc: linuxppc-dev@lists.ozlabs.org, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Venkat Rao Bagalkote <venkat88@linux.ibm.com>, 
-	linux-kernel@vger.kernel.org, chleroy@kernel.org, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, kvm@vger.kernel.org
-Subject: Re: [PATCH 2/2] KVM: PPC: BOOK3S HV: Use ksm_disable() for secure
- guests
-Message-ID: <axfylkW0wUOBPu0C@gremlin>
-References: <7510ddb55a34e8a669eb7c2624d652264701bfba.1794537345.git.ritesh.list@gmail.com>
- <0500fbfbb98776091c89584155368610095b4dd5.1794537345.git.ritesh.list@gmail.com>
- <aw7bdETexi6sYIdb@gremlin>
- <ld60uv4f.ritesh.list@gmail.com>
+	s=k20260515; t=1796731795;
+	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=F4306Nx/nCvm9ycw4sd+7KYHmiN95mXg95nYdcWS2+/gOF6c2iaWBb6ilrCffLwH8
+	 dE8VgqbuoBd0mXztk/j2f7bnUzpBJMg5Zs9oFoBjtTUoE9MEURGoHfLm1RZpDuXK2r
+	 tz1+mggqzituCiCwyHa303I4iPqCpLJZhue0jc2L5Giz9wufRe2HN1CjhyhbvT3PQA
+	 iTa2X1M7yqo4rbBu0ewTeIqtR6Idzkzyl8DkkSIcm/CnSoKdydvsI/zf71V7aHPN5C
+	 uQPMpAheXApWyt6eloqsUNigToejfWOUTPNm6JnAjPJceqJEE4uTLPQspGm31pAfNF
+	 F4zL0JJlWuvDw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 87A28512F2;
+	Tue,  8 Dec 2026 12:09:54 +0000 (UTC)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1_via_B4_Relay?= <devnull+sariorkunemin.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 15:09:54 +0300
+Subject: [PATCH] usb: dwc2: don't drain one word too many from the RX FIFO
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,93 +82,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ld60uv4f.ritesh.list@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-dwc2-rx-drain-v1-1-8ad7a9051cd6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBA0auQWTsJUCLGqxgXFAYdF2gGtU0Id
+ y/W5Vv836CSMFU4qwZCX678LAPmoCDeQ7kRchoGq+3RWH3CtESLsmKSwAVJO+ezn0KaPIzmJZR
+ 53X+X69/1Mz8ovn8T6H0DoLnqmnEAAAA=
+X-Change-ID: 20261208-dwc2-rx-drain-e0447f73ad37
+To: Minas Harutyunyan <hminas@synopsys.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Haofeng Li <lihaofeng@kylinos.cn>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796731794; l=1851;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=klevGYjEkzU8ZjFqsLgqQEUtQC806xf5pyec8dL38UQ=;
+ b=O0Q2/pQNSapx77fN3qyvKhUMC9vRc9eb75JznIb7DWEIoQiYnGhVF7blfs/UHNXOD9hlwblGT
+ 6qLuLFI1hknBofDKI6bjpE+NJ2PuWrOTrXVo/DGS3FC6I3OC1L/wJy/
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+X-Endpoint-Received: by B4 Relay for sariorkunemin@gmail.com/20261103 with
+ auth_id=1408
+X-Original-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Reply-To: sariorkunemin@gmail.com
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 12:17:12PM +0530, Ritesh Harjani wrote:
->
-> Hi Lorenzo,
->
-> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
->
-> > On Fri, Nov 13, 2026 at 08:21:14AM +0530, Ritesh Harjani (IBM) wrote:
-> >> Pages of a secure guest are moved to device private memory with
-> >> migrate_vma_*(), which can't be done for a KSM page. So, when a guest
-> >> wants to switch to secure mode, kvmppc_memslot_page_merge(), walks the
-> >> VMAs backing each memslot and calls for ksm_madvise(MADV_UNMERGEABLE) on
-> >> them. It does the reverse if the H_SVM_INIT_START fails or when the
-> >> memslot is getting deleted.
-> >>
-> >> Instead of using ksm_madvise(), one can use ksm_disable() on the mm.
-> >> IIUC, ksm_disable() was introduced for this purpose itself in commit
-> >>   2c281f54f556e ("mm/ksm: move disabling KSM from s390/gmap code to KSM code").
-> >>
-> >> Also, it seems there are other existing issues in current code.
-> >> For e.g. The current code can turn KSM on for the memory the VMM never
-> >> marked mergeable. This can happen say for a guest whose H_SVM_INIT_START
-> >> fails and therefore the cleanup routine ends up setting VM_MERGEABLE on
-> >> it's memory.
-> >>
-> >> Note: This was spotted and reported in one of the series which was
-> >> converting legacy vm_flags_t to vma_flags_t, showing concern around why
-> >> powerpc has to call into an mm internal functions. Besides, this is the
-> >> only remaining user of ksm_madvise(), outside of mm.
-> >>
-> >> Let's fix the existing issues and also address the reported concern.
-> >>
-> >> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
-> >> Closes: https://lore.kernel.org/linuxppc-dev/1c0b1368-a381-4b25-bba9-7a4f8e92b764@kernel.org/
-> >> Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-> >
-> > Thanks, PPC guys should take a look
->
-> I also work on Linux on PowerPC (other than filesystems/ext4 area) :)
-> But yes, will get an Ack from Maddy on this.
+From: Orkun Emin Sarı <sariorkunemin@gmail.com>
 
-Apologies, not meaning to say you weren't a PPC guy yourself :) sorry rushing through these things.
+When an OUT packet is larger than the space left in the request,
+dwc2_hsotg_rx_data() reads DIV_ROUND_UP(max_req, 4) words into the
+request and then drains DIV_ROUND_UP(size - max_req, 4) more words.
+If max_req is not a multiple of 4, the word holding the last bytes of
+the request also holds the first dropped bytes, so the total is one
+word more than the packet holds. For example, a 64-byte packet with one
+byte of request space left reads 1 + 16 = 17 words from a 16-word
+packet. The extra read takes a word from the next packet, and later
+packets on that endpoint stay out of step with their GRXSTS entries.
 
-I meant moreso the PPC maintainers in case there was any objection there.
+Drain only the words of the packet that have not been read yet.
 
->
-> I was thinking that these two patches should go via PPC tree, however, I
-> guess your patch vm_flags_t -> vma_flags_t conversion is not merged in
-> upstream yet, which can cause a merge conflict with this patch.
+Found with AI-assisted code review (Claude Code).
 
-You mean the fix? The conversion itself as a whole is ongoing long-term work
-which will take some time :))
+Fixes: 44969e9a46ff ("usb: dwc2: truncate PIO RX FIFO reads to the request's remaining space")
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+---
+No reproducer was run and the fix is not runtime-tested. Build-tested
+with LLVM=1 W=1 and USB_DWC2=m, USB_DWC2_PERIPHERAL=y.
+---
+ drivers/usb/dwc2/gadget.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Is this change predicated on the fix?
+diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
+index 6c8a9f05ff..cb3bc920a8 100644
+--- a/drivers/usb/dwc2/gadget.c
++++ b/drivers/usb/dwc2/gadget.c
+@@ -2334,7 +2334,7 @@ static void dwc2_hsotg_rx_data(struct dwc2_hsotg *hsotg, int ep_idx, int size)
+ 		 */
+ 		dev_dbg(hsotg->dev, "%s: packet %d > request space %d, dropping %d\n",
+ 			__func__, to_read, max_req, to_read - max_req);
+-		drain = DIV_ROUND_UP(to_read - max_req, 4);
++		drain = DIV_ROUND_UP(to_read, 4) - DIV_ROUND_UP(max_req, 4);
+ 		to_read = max_req;
+ 	}
+ 
 
->
-> I can wait till -rc1 release and then rebase this to be queued in
-> for -rc2.
->
->
-> > but I love us un-exporting ksm_madvise() lovely :) So:
-> >
-> > Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org> # mm bit
-> >
->
-> Thanks for the review!
->
-> Sorry about the delay in responding - was on travel last week due to
-> other work priorities. Cleaning up the backlog of patch reviews this
-> week.
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261208-dwc2-rx-drain-e0447f73ad37
 
-No worries! We're all snowed under ATM I think.
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
 
->
-> -ritesh
->
->
-> >> ---
-> >>  arch/powerpc/include/asm/kvm_book3s_uvmem.h |  1 +
-> >>  arch/powerpc/kvm/book3s_hv_builtin.c        | 26 ++++++++
-> >>  arch/powerpc/kvm/book3s_hv_uvmem.c          | 69 ++++-----------------
-> >>  mm/ksm.c                                    |  1 -
-> >>  4 files changed, 40 insertions(+), 57 deletions(-)
-> >>
 
---
-Cheers, Lorenzo
