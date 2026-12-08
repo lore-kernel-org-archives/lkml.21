@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766653;
-	b=BWQw4XAdphtTblk0tbwsQk0Ua8AfrQx7OOUwC1BX4aYYYu6HgTRlXfZ2eqO/WMxfhxdq
-	 aZkGy4nORZhR4Es1Ia04MaSHUZ5w5jxssEfm1lZ3WUcJRIWAoXE18E1TN4smDDW/rRYrU
-	 dGZsir2XxhS0Lvta5qVFAQUZPJ4bH6gcKHOKM6yNxN0+3SOFyEGBuJ3rKftRc5M5J4xug
-	 xORU2zk74UIsYsr+sjfdOP8XZmAjWZxKAwOu4fn0gy+/iF5nupo1qB0A8Jxiy4hdzdB+k
-	 bWe4/dZfjwdg6adbQWrzJjHspPbCv3+dv7rhI5XrnOUqcfNMkhFbxAg81JjNz7J8TQQ==
+	t=1796766659;
+	b=EbA7vT+oVkO4tbKrnr0plXJsODYuGvpCaUc1gidUPD1JjnRwOVm+j4UlB78/od64viPk
+	 kx2fwM6ij4fNNOMfjbQGqEYHWh2bF+RHF4qqPbfdahFArRKKc/CMiJVGAQLZVcQr0yp9h
+	 fW5+Gi00WIebaXigaP1Bi/bLMWQ3PTBA4xMR3adzXn1bzHV7wGD0TrfBkt8AWG1/NcoDs
+	 78e/sZ99Nxu9IatUgNhS9s/AvSvss5H9+qn8WydAuSenhpk1374S2hUOVdWBM0hhzbEUb
+	 c5tuekAVYqHLKgXf6gMmAl7pSz/6YNT+pcyxNA7eYsyVa7RcFvm7B3NmiMbip2O3DrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=1t9E3YRQQdxOUDloLKXDxmO0S9CMRlOw5uoEV/p/+j0=;
-	b=HdiYgZJV8FewPoEnXGND4xcZ+W5OeLp1VPpEwLuyK6CuIAlEBE5smmUqi+mLzjpEK68x
-	 bJ4gnbGA72hzBk1+PucSp3bO2HDp3hWsEJVy67UJEpvkVzXvwun4Iq0splwFGGChYvwSi
-	 aeV2vIcHoYIG0wsQAiCXMKS5blNsRJqhXcZbWsH3DtV/QV6aJ2niXuIvBGAja8SKlDI7D
-	 mO778x1JTGvvrKEn3jR2fS+U2ydAFl8xPt3U/AnkQ/ktOWXcWKs5xDjAKtVUzKX9F7Ok1
-	 s3N7mk3Wwi+vODOkflDdlhdV6gnx9u6UMUxihT8qaxgL3WBOmKj6zi8nwWX15ZiVHtg==
+	bh=zlayTF0jJZ2OtY+rbRBy0a5wZ/YkZsGtTkLty9sFcNU=;
+	b=NiaXoSYZfMORMQVzloIJBvBzXu0owFn7TSLWFu3qjUksZDsy0s+XtLB2IMjmurN2etwU
+	 /+g4L9WAMzKrlRZNVhKVNNFK25+n5Lp1QGkIIRIA5vVSK77+jPqsyKE2OsWZxoiwtD9Lt
+	 9ftyzPkV0w+UbTc7sPKSksfbZtaUUKELe2n/KVaL1L0vKZLiihOWDXS+anpXCprIqYIYM
+	 xrtJ3M69NhVsKZzzTxyurTVgeD4YcnajLc/MOiK8O06swqRfn9lu/u3vywva8yK83dkPB
+	 BJWT0b/7G1it7JA/JEYbHyiqoIHoSEnM8T7LGMCk8Zi07i68MevdMd+ACD2M47jDm9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c5qHHtl8;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hEg31MKj;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86720606A333
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86720606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73323606A335
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73323606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c5qHHtl8
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-847e2926d94so695072a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:50:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hEg31MKj
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-382af5cfc58so643343eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:50:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796766652; x=1797371452; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796766658; x=1797371458; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1t9E3YRQQdxOUDloLKXDxmO0S9CMRlOw5uoEV/p/+j0=;
-        b=c5qHHtl8MNjdJJy+Jq16aYQYum3ZDT745V3kDFKuAmK019cNFTfMsbVjVZIRIp1vpa
-         2YqJ3Wih95J5Yxq5nAOlLEKVICIbf5k7yiHBOaRr/CsPjsXLqeMNaKGK++W1oVHacd00
-         4iVqc8Wj5zRpSgs0WqMZ6GeqYXkbPf/cXOUV2quM9KLO3tDtqPY6oaDbf2E9QNjdYHwT
-         PUbOcfQby8BsBZu9Yy0fNFVFRQdsYAqDJYb7ybjOJ2FlCH5WhDCvPvyb3F7AFCoarbi6
-         vN5ZlETJrU03UApeZKlynFDN/AZOpWssJ1Kr39KOVh71meC9gQZhTVK6Pa0gSPV5RgIu
-         F1aw==
+        bh=zlayTF0jJZ2OtY+rbRBy0a5wZ/YkZsGtTkLty9sFcNU=;
+        b=hEg31MKjakGSF3rh2pvzd988Tu/cn+98ZybTuz7dVYnGnsNFl0JFLesuZUfzXXcmRm
+         OfXiCemw4Krd8oLU9aBsFiFtSTTnCEEWD/7JTZr0x9MZG4fFQdEDT09Qw0sQU48HjyBG
+         +TBRYvx5UQ28kzpPVtW/G3nVGl4y2Blos8FlOfMQmy73UOc2N/BHNaDZSC/Y4yS3Qw1m
+         Df8EcSud4uUHejgqU5AsKGL1sC9P7QQKzAhwexEPQM3Dd3uwQY2eRQAUJCbdJG8lobCQ
+         IIxfm4aXsFDP+wi4MHrVlPzA0PVoU3EwRzwZpLDX9pmWQ7WGOby+/4rCKXQUYYM0AFBn
+         GDjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796766652; x=1797371452;
+        d=1e100.net; s=20260707; t=1796766658; x=1797371458;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1t9E3YRQQdxOUDloLKXDxmO0S9CMRlOw5uoEV/p/+j0=;
-        b=0uiNltWvm60fRAB8ePe/MyFq4rAMUiT2LRZpaM+c5FElQS9Qf+Mc0TdXUbLjwxbY+r
-         iWyVl4gFeaFmdf3KuZtsnwuyQmyyVYG6XBCUlj31QHi3cH6SzL9VgwC1rIdJrVjVUUoN
-         3f3uVyUKISC2LThOjzdzpeGjKNWjQ6zmdDjjXT//Qs/Fuf1pf4nvoQxm1lBBqTgofJkH
-         m/jg5xWQHPljNYT9YITnQRdSKCymlAo1PR2ZpMMAP7KVmSPtL+MCmTPVMHmEUc6hAufU
-         HmKcXWf+9da8S8StFoK97x0reyH1/6GlIHXRtSnXUrS/cwKSTatk2e0tynSncnGDtaYx
-         aCTQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDF88ZAkf9BOQvuhU9sC0m9XMBXLON4bQKj1jb4gZWUlBASrI65M9an6jYFP7xIlBSyyw4OpACpozvr20=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9hdcmDc6zATtspx5gQHGgPusBeMlHnr2VD0JoR5xUjLr6/yu+d
-	p/83XLVZnB/sAT5lb94tD3CHMfzaNu5lYcrunR5yY8QqXWA/J37PPHQ7oKksJxW0L0tSbnnum2g
-	FIbtw5q7A8Q==
-X-Received: from otox1.prod.google.com ([2002:a05:6830:c1:b0:862:83e6:985e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:b15:b0:862:bb04:b557
- with SMTP id 46e09a7af769-8643c48413dmr499280a34.8.1796766652088; Tue, 08 Dec
- 2026 13:50:52 -0800 (PST)
-Date: Tue,  8 Dec 2026 13:50:32 -0800
+        bh=zlayTF0jJZ2OtY+rbRBy0a5wZ/YkZsGtTkLty9sFcNU=;
+        b=kkcP5fri6NXXGKMl+VBdI0Sg27p7QLftgfCWADOi6PrtCR/yqmo4pn3XMJsi7iFrZG
+         UA0tTGnO0jQzENycYyC8T/yRxel/2QApunAQpnpklvUqMp5TULPypH5biGJ18acl6nQr
+         nlFFfj1uiOM8R8funTlpLC/6gCAA3D48Ts+WY/pnhUP6RlzbdvGIhdhHOv5qPNyzoaN3
+         pzq4vYRDfn9y5FKVNbLgnprjG8BoCfof5ZV+h7ZPx6FRUTBFi837yr2hK5XKOeDTC4Z6
+         pRtE5luyt01EIwKKY6ItzWXq4goyaroO1+e2Cx89pVbxrchti7PwY16FVN9499k9VPsa
+         C7+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFLQ9gxaIyNwvlc1aRuy/NqmBIUZL6BMZVOlF9kayIPm1Nq9PnDyfm+SpUAzwSNBblCDHRSTCF1h1M42dk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdhCy2e19dAk+u+r6egIaizQlTvoGn0zzxvK5Q2bEULE5XMuPs
+	ipftz/UZ0XWtPB4ubNbJwXLViylmIZ6m/Cj/2DhyYeIUDaZG++3mRnV9dRXNqWA54jrSc/+bBxP
+	W68CWE35Gcg==
+X-Received: from dybph1.prod.google.com ([2002:a05:7301:4181:b0:384:e0d0:f88e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:8390:10b0:389:9b9e:15e2
+ with SMTP id 5a478bee46e88-389bc4fc54dmr794120eec.13.1796766657381; Tue, 08
+ Dec 2026 13:50:57 -0800 (PST)
+Date: Tue,  8 Dec 2026 13:50:33 -0800
 In-Reply-To: <20261208215047.2349040-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208215047.2349040-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208215047.2349040-2-irogers@google.com>
-Subject: [PATCH v1 01/16] perf pmus: Don't skip core PMUs as duplicates
+Message-ID: <20261208215047.2349040-3-irogers@google.com>
+Subject: [PATCH v1 02/16] perf env: Make lazy perf_env initialization thread-safe
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -92,71 +92,483 @@ Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-perf_pmus__scan_skip_duplicates() skips a PMU whose name, without a
-numeric suffix, matches the previous PMU's. This is intended for uncore
-PMUs, such as uncore_cha_0 and uncore_cha_1, that have the same events.
-The check was also applied to core PMUs, but core PMUs of heterogeneous
-systems may differ only by such a suffix while having different events.
-For example, ARM ACPI systems with two kinds of core name their PMUs
-armv8_pmuv3_0 and armv8_pmuv3_1, and devicetree systems may name them
-armv8_cortex_a53 and armv8_cortex_a57 where "a53" and "a57" are hex
-suffixes. Only the first core PMU was listed by "perf list" and the
-events of the other core PMUs were missing.
+Guard lazy initialization of kernel_is_64_bit, nr_cpus_avail, e_machine,
+cpuid, nr_pmu_mappings, pmu_mappings, and numa_map in struct perf_env
+with env->lock, and use DO_ONCE() to initialize the cached host utsname
+structure. This prevents data races when multiple threads concurrently
+query a shared struct perf_env.
 
-Before, on such a system, "perf list" and "perf list --unit=<pmu>" only
-showed the events of the first core PMU, the scan having skipped the
-others. After, the events of every core PMU are shown, as on Intel
-hybrid systems with cpu_core and cpu_atom PMUs. Uncore PMU deduplication
-is unchanged and pmu_deduped_name_len() already avoided removing the
-suffix of core PMU names when printing events. Similarly avoid removing
-the suffix of core PMU names in the raw event encodings that "perf list"
-shows for each PMU, so that each core PMU's encoding is shown with its
-own name.
-
-Fixes: cd4e1efbbc40 ("perf pmus: Skip duplicate PMUs and don't print list suffix by default")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/pmus.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ tools/perf/util/env.c     | 228 ++++++++++++++++++++++++++------------
+ tools/perf/util/session.c |  20 +++-
+ 2 files changed, 172 insertions(+), 76 deletions(-)
 
-diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
-index 8d3238fd23f1..03d79ec5037f 100644
---- a/tools/perf/util/pmus.c
-+++ b/tools/perf/util/pmus.c
-@@ -488,15 +488,14 @@ static struct perf_pmu *perf_pmus__scan_skip_duplicates(struct perf_pmu *pmu)
- 		last_pmu_name_len = pmu_name_len_no_suffix(pmu->name ?: "");
+diff --git a/tools/perf/util/env.c b/tools/perf/util/env.c
+index ce1f9ab2c40a..e8ecc7d9010d 100644
+--- a/tools/perf/util/env.c
++++ b/tools/perf/util/env.c
+@@ -316,37 +316,45 @@ void perf_env__init(struct perf_env *env)
+ 	mutex_init(&env->lock);
+ }
  
- 	if (use_core_pmus) {
--		list_for_each_entry_continue(pmu, &core_pmus, list) {
--			int pmu_name_len = pmu_name_len_no_suffix(pmu->name ?: "");
--
--			if (last_pmu_name_len == pmu_name_len &&
--			    !strncmp(last_pmu_name, pmu->name ?: "", pmu_name_len))
--				continue;
--
-+		/*
-+		 * Core PMUs, such as armv8_cortex_a53 and armv8_cortex_a57,
-+		 * may differ only by a suffix but have different events, so
-+		 * they are never duplicates.
-+		 */
-+		list_for_each_entry_continue(pmu, &core_pmus, list)
- 			return pmu;
--		}
-+
- 		pmu = NULL;
- 		pmu = list_prepare_entry(pmu, &other_pmus, list);
+-static void perf_env__init_kernel_mode(struct perf_env *env)
++static const char *uts_machine(void)
+ {
+-	const char *arch = env->arch;
++	static struct utsname uts;
+ 
+-	if (!arch) {
+-		static struct utsname uts = { .machine[0] = '\0', };
++	DO_ONCE(uname, &uts);
++	return uts.machine[0] != '\0' ? uts.machine : NULL;
++}
+ 
+-		if (uts.machine[0] == '\0')
+-			uname(&uts);
+-		if (uts.machine[0] != '\0')
+-			arch = uts.machine;
+-	}
++static void perf_env__init_kernel_mode(struct perf_env *env)
++{
++	const char *arch = env->arch ?: uts_machine();
++	int is_64_bit;
+ 
+ 	if (arch) {
+ 		if (strstr(arch, "64") || strstr(arch, "s390x"))
+-			env->kernel_is_64_bit = 1;
++			is_64_bit = 1;
+ 		else
+-			env->kernel_is_64_bit = 0;
+-		return;
++			is_64_bit = 0;
++	} else {
++		/* Fallback if completely unresolvable (assume host-bitness) */
++		is_64_bit = (sizeof(void *) == 8) ? 1 : 0;
  	}
-@@ -785,7 +784,9 @@ void perf_pmus__print_raw_pmu_events(const struct print_callbacks *print_cb, voi
- 			.long_string = STRBUF_INIT,
- 			.num_formats = 0,
- 		};
--		int len = pmu_name_len_no_suffix(pmu->name);
-+		/* Core PMUs aren't duplicates so keep their suffix. */
-+		int len = pmu->is_core ? (int)strlen(pmu->name)
-+				       : (int)pmu_name_len_no_suffix(pmu->name);
- 		const char *desc = "(see 'man perf-list' or 'man perf-record' on how to encode it)";
+-
+-	/* Fallback if completely unresolvable (assume host-bitness) */
+-	env->kernel_is_64_bit = (sizeof(void *) == 8) ? 1 : 0;
++	__atomic_store_n(&env->kernel_is_64_bit, is_64_bit, __ATOMIC_RELEASE);
+ }
  
- 		if (!pmu->is_core)
+ int perf_env__kernel_is_64_bit(struct perf_env *env)
+ {
++	int is_64_bit = __atomic_load_n(&env->kernel_is_64_bit, __ATOMIC_ACQUIRE);
++
++	if (is_64_bit != -1)
++		return is_64_bit;
++
++	mutex_lock(&env->lock);
+ 	if (env->kernel_is_64_bit == -1)
+ 		perf_env__init_kernel_mode(env);
++	is_64_bit = env->kernel_is_64_bit;
++	mutex_unlock(&env->lock);
+ 
+-	return env->kernel_is_64_bit;
++	return is_64_bit;
+ }
+ 
+ bool perf_arch_is_big_endian(const char *arch)
+@@ -544,7 +552,6 @@ int perf_env__read_pmu_mappings(struct perf_env *env)
+ 		pr_debug("pmu mappings not available\n");
+ 		return -ENOENT;
+ 	}
+-	env->nr_pmu_mappings = pmu_num;
+ 
+ 	if (strbuf_init(&sb, 128 * pmu_num) < 0)
+ 		return -ENOMEM;
+@@ -558,6 +565,7 @@ int perf_env__read_pmu_mappings(struct perf_env *env)
+ 	}
+ 
+ 	env->pmu_mappings = strbuf_detach(&sb, NULL);
++	env->nr_pmu_mappings = pmu_num;
+ 
+ 	return 0;
+ 
+@@ -569,23 +577,27 @@ int perf_env__read_pmu_mappings(struct perf_env *env)
+ int perf_env__read_cpuid(struct perf_env *env)
+ {
+ 	char cpuid[128];
++	char *dup;
+ 	struct perf_cpu cpu = {-1};
+ 	int err = get_cpuid(cpuid, sizeof(cpuid), cpu);
+ 
+ 	if (err)
+ 		return err;
+ 
+-	free(env->cpuid);
+-	env->cpuid = strdup(cpuid);
+-	if (env->cpuid == NULL)
++	dup = strdup(cpuid);
++	if (dup == NULL)
+ 		return ENOMEM;
++
++	free(env->cpuid);
++	__atomic_store_n(&env->cpuid, dup, __ATOMIC_RELEASE);
+ 	return 0;
+ }
+ 
+ static int perf_env__read_nr_cpus_avail(struct perf_env *env)
+ {
+ 	if (env->nr_cpus_avail == 0)
+-		env->nr_cpus_avail = cpu__max_present_cpu().cpu;
++		__atomic_store_n(&env->nr_cpus_avail, cpu__max_present_cpu().cpu,
++				 __ATOMIC_RELEASE);
+ 
+ 	return env->nr_cpus_avail ? 0 : -ENOENT;
+ }
+@@ -702,7 +714,21 @@ int perf_env__read_core_pmu_caps(struct perf_env *env)
+ 
+ int perf_env__nr_cpus_avail(struct perf_env *env)
+ {
+-	return env && !perf_env__read_nr_cpus_avail(env) ? env->nr_cpus_avail : 0;
++	int nr_cpus;
++
++	if (!env)
++		return 0;
++
++	nr_cpus = __atomic_load_n(&env->nr_cpus_avail, __ATOMIC_ACQUIRE);
++	if (nr_cpus)
++		return nr_cpus;
++
++	mutex_lock(&env->lock);
++	if (!perf_env__read_nr_cpus_avail(env))
++		nr_cpus = env->nr_cpus_avail;
++	mutex_unlock(&env->lock);
++
++	return nr_cpus;
+ }
+ 
+ void cpu_cache_level__free(struct cpu_cache_level *cache)
+@@ -850,7 +876,7 @@ static const char *e_machine_to_perf_arch(uint16_t e_machine)
+ 	return "unknown";
+ }
+ 
+-uint16_t perf_env__e_machine_nocache(struct perf_env *env, uint32_t *e_flags)
++static uint16_t __perf_env__e_machine_nocache(struct perf_env *env, uint32_t *e_flags)
+ {
+ 	uint16_t e_machine = EM_NONE;
+ 	const char *arch = NULL;
+@@ -864,14 +890,8 @@ uint16_t perf_env__e_machine_nocache(struct perf_env *env, uint32_t *e_flags)
+ 		is_64_bit = env->kernel_is_64_bit;
+ 	}
+ 
+-	if (!arch) {
+-		static struct utsname uts = { .machine[0] = '\0', };
+-
+-		if (uts.machine[0] == '\0')
+-			uname(&uts);
+-		if (uts.machine[0] != '\0')
+-			arch = uts.machine;
+-	}
++	if (!arch)
++		arch = uts_machine();
+ 
+ 	e_machine = perf_arch_to_e_machine(arch, is_64_bit);
+ 
+@@ -881,18 +901,44 @@ uint16_t perf_env__e_machine_nocache(struct perf_env *env, uint32_t *e_flags)
+ 	return e_machine;
+ }
+ 
++uint16_t perf_env__e_machine_nocache(struct perf_env *env, uint32_t *e_flags)
++{
++	uint16_t e_machine;
++
++	if (!env)
++		return __perf_env__e_machine_nocache(NULL, e_flags);
++
++	mutex_lock(&env->lock);
++	e_machine = __perf_env__e_machine_nocache(env, e_flags);
++	mutex_unlock(&env->lock);
++
++	return e_machine;
++}
++
+ uint16_t perf_env__e_machine(struct perf_env *env, uint32_t *e_flags)
+ {
+ 	uint16_t e_machine;
+ 	uint32_t local_e_flags = 0;
+ 
+-	if (env && env->e_machine != EM_NONE) {
++	if (!env)
++		return __perf_env__e_machine_nocache(NULL, e_flags);
++
++	e_machine = __atomic_load_n(&env->e_machine, __ATOMIC_ACQUIRE);
++	if (e_machine != EM_NONE) {
+ 		if (e_flags)
+ 			*e_flags = env->e_flags;
++		return e_machine;
++	}
+ 
+-		return env->e_machine;
++	mutex_lock(&env->lock);
++	if (env->e_machine != EM_NONE) {
++		if (e_flags)
++			*e_flags = env->e_flags;
++		e_machine = env->e_machine;
++		mutex_unlock(&env->lock);
++		return e_machine;
+ 	}
+-	e_machine = perf_env__e_machine_nocache(env, &local_e_flags);
++	e_machine = __perf_env__e_machine_nocache(env, &local_e_flags);
+ 	/*
+ 	 * Only cache the e_machine in perf_env if env->arch is not NULL.
+ 	 * If env->arch is NULL, the e_machine is just a fallback to EM_HOST.
+@@ -900,10 +946,12 @@ uint16_t perf_env__e_machine(struct perf_env *env, uint32_t *e_flags)
+ 	 * thread-based session e_machine scanning later in
+ 	 * perf_session__e_machine().
+ 	 */
+-	if (env && env->arch) {
+-		env->e_machine = e_machine;
++	if (env->arch) {
+ 		env->e_flags = local_e_flags;
++		__atomic_store_n(&env->e_machine, e_machine, __ATOMIC_RELEASE);
+ 	}
++	mutex_unlock(&env->lock);
++
+ 	if (e_flags)
+ 		*e_flags = local_e_flags;
+ 
+@@ -916,13 +964,11 @@ const char *perf_env__arch(struct perf_env *env)
+ 	const char *arch;
+ 
+ 	if (!env) {
+-		static struct utsname uts = { .machine[0] = '\0', };
+-		uint16_t host_e_machine;
++		const char *host_arch = uts_machine();
++
++		if (host_arch) {
++			uint16_t host_e_machine = perf_arch_to_e_machine(host_arch, -1);
+ 
+-		if (uts.machine[0] == '\0')
+-			uname(&uts);
+-		if (uts.machine[0] != '\0') {
+-			host_e_machine = perf_arch_to_e_machine(uts.machine, -1);
+ 			return e_machine_to_perf_arch(host_e_machine);
+ 		}
+ 		return e_machine_to_perf_arch(EM_HOST);
+@@ -954,45 +1000,67 @@ const char *perf_env__arch_strerrno(uint16_t e_machine, int err)
+ 
+ const char *perf_env__cpuid(struct perf_env *env)
+ {
+-	int status;
++	const char *cpuid = __atomic_load_n(&env->cpuid, __ATOMIC_ACQUIRE);
+ 
++	if (cpuid)
++		return cpuid;
++
++	mutex_lock(&env->lock);
+ 	if (!env->cpuid) { /* Assume local operation */
+-		status = perf_env__read_cpuid(env);
+-		if (status)
++		if (perf_env__read_cpuid(env)) {
++			mutex_unlock(&env->lock);
+ 			return NULL;
++		}
+ 	}
++	cpuid = env->cpuid;
++	mutex_unlock(&env->lock);
+ 
+-	return env->cpuid;
++	return cpuid;
+ }
+ 
+ int perf_env__nr_pmu_mappings(struct perf_env *env)
+ {
+-	int status;
++	int nr;
+ 
++	mutex_lock(&env->lock);
+ 	if (!env->nr_pmu_mappings) { /* Assume local operation */
+-		status = perf_env__read_pmu_mappings(env);
+-		if (status)
++		if (perf_env__read_pmu_mappings(env)) {
++			mutex_unlock(&env->lock);
+ 			return 0;
++		}
+ 	}
++	nr = env->nr_pmu_mappings;
++	mutex_unlock(&env->lock);
+ 
+-	return env->nr_pmu_mappings;
++	return nr;
+ }
+ 
+ const char *perf_env__pmu_mappings(struct perf_env *env)
+ {
+-	int status;
++	const char *mappings;
+ 
++	mutex_lock(&env->lock);
+ 	if (!env->pmu_mappings) { /* Assume local operation */
+-		status = perf_env__read_pmu_mappings(env);
+-		if (status)
++		if (perf_env__read_pmu_mappings(env)) {
++			mutex_unlock(&env->lock);
+ 			return NULL;
++		}
+ 	}
++	mappings = env->pmu_mappings;
++	mutex_unlock(&env->lock);
+ 
+-	return env->pmu_mappings;
++	return mappings;
+ }
+ 
+ int perf_env__numa_node(struct perf_env *env, struct perf_cpu cpu)
+ {
++	int nr_numa_map = __atomic_load_n(&env->nr_numa_map, __ATOMIC_ACQUIRE);
++	int node;
++
++	if (nr_numa_map)
++		return cpu.cpu >= 0 && cpu.cpu < nr_numa_map ? env->numa_map[cpu.cpu] : -1;
++
++	mutex_lock(&env->lock);
+ 	if (!env->nr_numa_map) {
+ 		struct numa_node *nn;
+ 		int i, nr = 0;
+@@ -1009,14 +1077,14 @@ int perf_env__numa_node(struct perf_env *env, struct perf_cpu cpu)
+ 		 * it for missing cpus, which return node -1
+ 		 */
+ 		env->numa_map = malloc(nr * sizeof(int));
+-		if (!env->numa_map)
++		if (!env->numa_map) {
++			mutex_unlock(&env->lock);
+ 			return -1;
++		}
+ 
+ 		for (i = 0; i < nr; i++)
+ 			env->numa_map[i] = -1;
+ 
+-		env->nr_numa_map = nr;
+-
+ 		for (i = 0; i < env->nr_numa_nodes; i++) {
+ 			struct perf_cpu tmp;
+ 			unsigned int j;
+@@ -1025,27 +1093,41 @@ int perf_env__numa_node(struct perf_env *env, struct perf_cpu cpu)
+ 			perf_cpu_map__for_each_cpu(tmp, j, nn->map)
+ 				env->numa_map[tmp.cpu] = i;
+ 		}
++
++		__atomic_store_n(&env->nr_numa_map, nr, __ATOMIC_RELEASE);
+ 	}
+ 
+-	return cpu.cpu >= 0 && cpu.cpu < env->nr_numa_map ? env->numa_map[cpu.cpu] : -1;
++	node = cpu.cpu >= 0 && cpu.cpu < env->nr_numa_map ? env->numa_map[cpu.cpu] : -1;
++	mutex_unlock(&env->lock);
++
++	return node;
+ }
+ 
+ bool perf_env__has_pmu_mapping(struct perf_env *env, const char *pmu_name)
+ {
+-	char *pmu_mapping = env->pmu_mappings, *colon;
++	char *pmu_mapping, *colon;
++	bool ret = false;
++
++	mutex_lock(&env->lock);
++	pmu_mapping = env->pmu_mappings;
++	if (!pmu_mapping)
++		goto out_unlock;
+ 
+ 	for (int i = 0; i < env->nr_pmu_mappings; ++i) {
+ 		if (strtoul(pmu_mapping, &colon, 0) == ULONG_MAX || *colon != ':')
+-			goto out_error;
++			goto out_unlock;
+ 
+ 		pmu_mapping = colon + 1;
+-		if (strcmp(pmu_mapping, pmu_name) == 0)
+-			return true;
++		if (strcmp(pmu_mapping, pmu_name) == 0) {
++			ret = true;
++			break;
++		}
+ 
+ 		pmu_mapping += strlen(pmu_mapping) + 1;
+ 	}
+-out_error:
+-	return false;
++out_unlock:
++	mutex_unlock(&env->lock);
++	return ret;
+ }
+ 
+ char *perf_env__find_pmu_cap(struct perf_env *env, const char *pmu_name,
+@@ -1113,12 +1195,13 @@ void perf_env__find_br_cntr_info(struct perf_env *env,
+ 
+ bool perf_env__is_x86_amd_cpu(struct perf_env *env)
+ {
+-	static int is_amd; /* 0: Uninitialized, 1: Yes, -1: No */
++	bool is_amd;
+ 
+-	if (is_amd == 0)
+-		is_amd = env->cpuid && strstarts(env->cpuid, "AuthenticAMD") ? 1 : -1;
++	mutex_lock(&env->lock);
++	is_amd = env->cpuid && strstarts(env->cpuid, "AuthenticAMD");
++	mutex_unlock(&env->lock);
+ 
+-	return is_amd >= 1 ? true : false;
++	return is_amd;
+ }
+ 
+ bool x86__is_amd_cpu(void)
+@@ -1136,12 +1219,13 @@ bool x86__is_amd_cpu(void)
+ 
+ bool perf_env__is_x86_intel_cpu(struct perf_env *env)
+ {
+-	static int is_intel; /* 0: Uninitialized, 1: Yes, -1: No */
++	bool is_intel;
+ 
+-	if (is_intel == 0)
+-		is_intel = env->cpuid && strstarts(env->cpuid, "GenuineIntel") ? 1 : -1;
++	mutex_lock(&env->lock);
++	is_intel = env->cpuid && strstarts(env->cpuid, "GenuineIntel");
++	mutex_unlock(&env->lock);
+ 
+-	return is_intel >= 1 ? true : false;
++	return is_intel;
+ }
+ 
+ bool x86__is_intel_cpu(void)
+diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
+index 4d9450ef5df8..3f22e8252112 100644
+--- a/tools/perf/util/session.c
++++ b/tools/perf/util/session.c
+@@ -4240,8 +4240,15 @@ uint16_t perf_session__e_machine(struct perf_session *session, uint32_t *e_flags
+ 	 * more accurate threads.
+ 	 */
+ 	env = perf_session__env(session);
+-	if (env && env->e_machine != EM_NONE)
+-		return perf_env__e_machine(env, e_flags);
++	if (env) {
++		uint16_t e_machine = __atomic_load_n(&env->e_machine, __ATOMIC_ACQUIRE);
++
++		if (e_machine != EM_NONE) {
++			if (e_flags)
++				*e_flags = env->e_flags;
++			return e_machine;
++		}
++	}
+ 
+ 	/*
+ 	 * Compute from threads, note this is more accurate than
+@@ -4254,8 +4261,13 @@ uint16_t perf_session__e_machine(struct perf_session *session, uint32_t *e_flags
+ 
+ 	if (args.e_machine != EM_NONE) {
+ 		if (env) {
+-			env->e_machine = args.e_machine;
+-			env->e_flags = args.e_flags;
++			mutex_lock(&env->lock);
++			if (env->e_machine == EM_NONE) {
++				env->e_flags = args.e_flags;
++				__atomic_store_n(&env->e_machine, args.e_machine,
++						 __ATOMIC_RELEASE);
++			}
++			mutex_unlock(&env->lock);
+ 		}
+ 		if (e_flags)
+ 			*e_flags = args.e_flags;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
