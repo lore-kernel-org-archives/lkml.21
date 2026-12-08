@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690377;
-	b=YfzEILvtWJcqs6m79xB79junCTo1z51uJyxNO4I4DvCJqVL1OQgHQF87sv08pWbbt+lu
-	 WeXB//PWQDzODL0ehY34Mk0Bhv4XKENXiF4hufLWI7MQZXFJuvxoNJRh/P7HKdiKF5IBF
-	 wf5YmvA8XapAoBNrKtQOtWqjSJnHSjEa+kY8CpbNQqx0fIpGda2pULv17RYlmtW3CXgnK
-	 3P0kHs4hjuH0Msu9aYehWaIXnHNlmelav3Ga8lUzVWQlXtK3EjkgoBaPYqAVj2YPT+x8w
-	 bZgqY9k/94YDvyoU87IMV8LQAiLafvBMS5Nm2tDRdTFJkThY2+bE8ZOuW6QXggUlsWQ==
+	t=1796690390;
+	b=wLGBXilgwOVQS2CxsOyd1VlJXn3sOc/QIjkhaGlIpCDG0uHG68rABzxR3ZcdSS/ibWSj
+	 K5dLFFpA2Bmah8c6YBuO+jGEjflIu/H5rAce5itAKYuVGDWSgYcOA2j/SPX7dL+w/G+Zw
+	 yGf9393koyuBvik9GVh39HXWqImq0s8BZBTv2L220IkTBabJZvlpt8jDroH3GZgwf2Gh5
+	 khzEX+cP2KuasbMWU2K+X+O2zs+fpFi6tRo/3HuG6vxAXvDXp6oJdR4j5f7Q+obDA5LKa
+	 QUX0k1UFy7toJPJCGtGryIyyO1LK4tKFYqBiVvJ0UP5iNKyx0ZsB+oR8C1EDQcJGn0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690377;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uYZuPTtXZIqUpKt5/Ht5ubf/7dGAA20CuxfOQRhT+qc=;
-	b=jNn2V6FiVlSBZhXX2noeXnmnn8+VfnybWn6PNbU6+KEUHk1U2D+8DD1+yHvIy7AjXHtw
-	 pPMPzDDish1CJhmWGfYCC7Wm+2mM7ORQ0wIyhJFZtdoCbEHcw50kzE82Iqrko0Om22aFP
-	 LlLHlcjjhpvDglr/omkfwlxHxM55WhQ7FVi5D/JL8XyW/ykOI/k4ab/wQVL0+IjouQl0b
-	 Zks6WQHaGmE3dddEAiN357OTIdDTseCHC/uqUSj225PZdA4Yje04Vn+U7k3hNGyYmaGQd
-	 M3xWk+HSgC/VOooxRuEozz1OweEFhuo8IlOyxeIO3ZKe//hhUX7GZN2sl1+yMYbvlVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690390;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=azKum6Gd1w+81HgM3swi2s06yBrg5dAoFTa2wR4VeBI=;
+	b=NDpF21J1Ln/YvcOejU0uCU7Y+wKoOf9VMBdhGYb30JSV19bi2FCa+le1ZC5gvjMIBMVK
+	 OfwTbrcrYfzTpnJCAO6WLAGkPtWckn5Ad2O+7uuSEQmMdZpIjLN03dubwsk5Q0dk6qUy5
+	 feVeYSHzqih4rqBKb0cZoN9nHKl/EZ23kw9kMnGMIahY0QZMiEXwBa7jJJs9fMBLq+bub
+	 p59dZLbz8pK6uDpToB0pRswrXNdvJveOZ1Z4XIKv7W9tTGOHMmkMIH864fYTC57+GMoFV
+	 aFhVgShqlKk1CKgTD60F6NOdYhqh059erpB0EnuJ/mey8UvN5vVfqO3/GIz0uyMaGrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDHQ7shU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47349606A31D;
-	Tue,  8 Dec 2026 00:39:37 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FlrhFyT0;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E43BD606A333;
+	Tue,  8 Dec 2026 00:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E43BD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDHQ7shU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A171F00A04;
-	Tue,  8 Dec 2026 00:39:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690376;
-	bh=uYZuPTtXZIqUpKt5/Ht5ubf/7dGAA20CuxfOQRhT+qc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=GDHQ7shUAAizkIaYreuV5h/fBYfLJcaeDjm6JU8JStGEez0ecPnxdyLKOx3q495uK
-	 jb51SVx8wXhrgaDR+In7zDfJ8Z1zJjkDsi3hWSYt2jcDzZ99f5H8QXqCH6AvNOqRED
-	 8EdTbOb3J8JQKgShmkOe1v7TwD+hjSYt6tA+bo5bNNK4emibcuYuEpjwfwBD74EBFV
-	 4MMOhBTfO1uEhjEoYbUZPgviTZkvz1XibycJLxi2LR77er7Y+ymw3jzNzGUPjVIfnX
-	 KSE+kEU0wzyOkxpVk1cas3LdwBY8kJTr1uZ033HoH7kvh+2LNm7ScKxSP+8fDke260
-	 89JfuqqgEKwog==
-Date: Mon, 7 Dec 2026 18:39:35 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: "Li,Rongqing" <lirongqing@baidu.com>,
-	Philipp Stanner <pstanner@redhat.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: =?utf-8?B?562U5aSNOiBbUEFUQ0ggdjI=?= =?utf-8?Q?=5D?= PCI: Fix
- pcim_iomap_regions() error path rollback and leak
-Message-ID: <20261208003935.GA1526030@bhelgaas>
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FlrhFyT0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=azKum6Gd1w+81HgM3swi2s06yBrg5dAoFT
+	a2wR4VeBI=; b=FlrhFyT0P8pZtkxds8JuNIawYARYWrvuqtl3KE0CO5rRNKLbsX
+	yT04Q73HiiGuNMx0aGwQGa2JGjjr3WQ3klL6LufkFaDhk9eUX8CJSy2GeqJVbB1D
+	RfFB2kX/S7E+lS54eJ7kU5V4OszzB0u2pJAkHJeK7LhDXXkejPmGWVz/Y=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.183.134])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgB39DjKURdrAco6AQ--.1643S5;
+	Tue, 08 Dec 2026 08:39:45 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: dmitry.torokhov@gmail.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	zeknes0202@163.com,
+	26rote@gmail.com,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v5 3/6] dt-bindings: input: awinic,aw86927: document the AW86937 variant
+Date: Tue,  8 Dec 2026 08:39:35 +0800
+Message-ID: <20261208003938.641444-4-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208003938.641444-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261208003938.641444-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,69 +67,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <27c4c4d50f9340a0a1a73336f28f7ae3@baidu.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgB39DjKURdrAco6AQ--.1643S5
+X-Coremail-Antispam: 1UD129KBjvdXoWrKr1xtF13KFWrWF17KF15Jwb_yoWDGwc_Za
+	yxJw4ku34UCF4FganYvrs7tF17Wa18Ar9rZ3WrAF4Dt3W0yrZrGayktw17Ar1rGw4xurWU
+	ur4kW347Gan3GjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbykYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Wr0E3s1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7
+	IE14v26r1rM28IrcIa0xkI8VCY1x0267AKxVW5JVCq3wA2ocxC64kIII0Yj41l84x0c7CE
+	w4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6x
+	kF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
+	Aqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S
+	6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7Mx
+	kF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4U
+	MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67
+	AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
+	80aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU8wjjDUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREOB2sV8CO1HgA7sk
 
-[cc->to: Philipp]
+The AW86937 is a sibling of the AW86938 with the same register layout and
+a distinct CHIPID.  It is described the same way as the AW86938, with the
+AW86927 compatible as fallback; software tells the parts apart by reading
+the CHIPID registers.
 
-On Mon, Dec 07, 2026 at 08:22:04AM +0000, Li,Rongqing wrote:
-> > From: Li RongQing <lirongqing@baidu.com>
-> > 
-> > pcim_iomap_regions() has two problems in its error path.
-> > 
-> > First, the rollback loop walks every BAR index below the failing one and unmaps
-> > it, regardless of whether that BAR is in the mask this call was asked to map.
-> > pcim_iounmap_region() matches devres entries by (type, bar) only, so it can
-> > release a mapping that an earlier
-> > pcim_iomap_region()/pcim_iomap_regions() call made. The driver is then left
-> > with an __iomem pointer that has been unmapped and a legacy table entry
-> > cleared. Restrict the rollback to bars in mask.
-> > 
-> > Second, when pcim_add_mapping_to_legacy_table() fails, the current bar's
-> > mapping is not released: the rollback loop starts at --bar, so the failing BAR itself
-> > is skipped, and the mapping stays registered until the driver detaches. Release it
-> > on this path as well.
-> > 
-> > Fixes: bbaff68bf4a4 ("PCI: Add managed partial-BAR request and map
-> > infrastructure")
-> > Signed-off-by: Li RongQing <lirongqing@baidu.com>
-> 
-> Ping, thanks
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ Documentation/devicetree/bindings/input/awinic,aw86927.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Philipp, any chance you could take a look at this?
+diff --git a/Documentation/devicetree/bindings/input/awinic,aw86927.yaml b/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+index bd74b8148..42b8f5f9e 100644
+--- a/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
++++ b/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+@@ -15,6 +15,7 @@ properties:
+       - const: awinic,aw86927
+       - items:
+           - enum:
++              - awinic,aw86937
+               - awinic,aw86938
+           - const: awinic,aw86927
+ 
+-- 
+2.53.0
 
-> > ---
-> > Diff with v1: s/bar/BAR/
-> > 
-> >  drivers/pci/devres.c | 6 +++++-
-> >  1 file changed, 5 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/pci/devres.c b/drivers/pci/devres.c index f075e78..9bdb4de
-> > 100644
-> > --- a/drivers/pci/devres.c
-> > +++ b/drivers/pci/devres.c
-> > @@ -689,14 +689,18 @@ int pcim_iomap_regions(struct pci_dev *pdev, int
-> > mask, const char *name)
-> >  			goto err;
-> >  		}
-> >  		ret = pcim_add_mapping_to_legacy_table(pdev, mapping, bar);
-> > -		if (ret != 0)
-> > +		if (ret != 0) {
-> > +			pcim_iounmap_region(pdev, bar);
-> >  			goto err;
-> > +		}
-> >  	}
-> > 
-> >  	return 0;
-> > 
-> >  err:
-> >  	while (--bar >= 0) {
-> > +		if (!mask_contains_bar(mask, bar))
-> > +			continue;
-> >  		pcim_iounmap_region(pdev, bar);
-> >  		pcim_remove_bar_from_legacy_table(pdev, bar);
-> >  	}
-> > --
-> > 2.9.4
-> 
