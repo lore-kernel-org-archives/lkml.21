@@ -1,78 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739379;
-	b=nW0cLaDLpRoHftg7mw5z/UNFHlx0br9KoBJERCr50SflqgzNum7JvfUjOy8k/i42iNZB
-	 38BgutZKjaKUJv90cAN0zMhtYKRd4HRsZ5IMWnBBRa4DNEW2zylgI7jvgCNLgrKC0DMdW
-	 SdBKs1X5MovV/bPlYM8l+SfJpfo7zNgmxbymj/6Sqm1A0D157MCjGoThqirSxmUSiXfEi
-	 HRyFkbJCqwnQq1dRB4+8U8LmaN8sxjfpUWC5mrbRK8sVW2K0oOTxEva/d6UVUB+htXQFQ
-	 e3MSgUvuC1czJ2Ko3q6577GVXmgcE5T3poxj9/N2DSQrrKo0bJE3NQoWblWStQoWnwg==
+	t=1796739457;
+	b=FmKqyM4X1uIuxAv1nqoMVd34qRohexynGGIJE3wHV8A3gRiS4qaeacPaNDtDpxLorpSi
+	 Z9EU7HKJDpa1oCJqffrw0bS1hk/l/K4efJYtvfoClpoOriUBdvc7ehV/dqsNDLAak7i2p
+	 SecXuzSAU4ilxFpYrYQU2b1V1m3DrUX2KMRGBxdO2ozROVqgErZEq1JFjW5Mh4YunA3rF
+	 2eAueocxbO/ciQ2J0JvhNZX8flRHy3jCDGDoDu5nBIaXmIt228I9aa9tShncWT4Ov8NPG
+	 TrYDsLxhtNMl4i9SN2WGE86I63R0pvtJRAQ80cLZoVkh//hLqDJj5OxcdXohCqfWtrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739379;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=9M49xFa9TXFdLDx4Gf5HGRRJT6mvOdwElQDpMFPPDOU=;
-	b=aeat8JVXliKPlQm7f/IBLXm2c6P2Kj6zNzG4ubkxEb6vIwR++ngGQvDbDe8J1DvHWbEW
-	 KN28oykXuqbZy8gCRc+cUBcq2iXfvWl8RrcGqhLfvAUp8c6oZKYd3ZVnb3naNEwNmWNJM
-	 hWNnQ/xJko4m2Bjoa7fl9/MQ2Cn8k5n5mQazVJX/Jyl59mizYXNlRbwHmmcQqpJtcuR0/
-	 LcwOYrlbkAnuhgKnHLF5xETDcRS83ceyDVHISHggxILDLS2miJloc1fGYNd0jqZHvym19
-	 mOeCMj6/PhrgrQY6D/KngpkNuv9wifmz8iX62HAOIAkwojHOMnfJiZQDEvqDnDB/BIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739457;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=e+vv9iEsMGk4iIFDKsllpJDrrgcfm6guFroH4pOo7xQ=;
+	b=zzAnwsvrEL+Yv8utijNGE+lwUBL9qDlcVU/k+3BGwAB8dHqx8fXQj5m4LbTMNfDV2/7Z
+	 l3WNYAaMCxXCfrumQ/HUdsu/kznJ3mO15/WGtksnBAcl78fNJnGAZqis3zpJcDGuHIHLH
+	 WCR60uVmTP3UwF9XgKB1v9t0AYQlPNct+F0UFEabNuSoAaiHd2iai9GtvqsHhwgnYH6rb
+	 4HAclKB61v3p2DIfvkNfkvG6dSZLXpd9r7kUlmI9LLi/u62oE6Q+t4RLAe2ROPG96sODj
+	 /nCY/rDQxK8WvXtQUJu0z4sXRMFwJpcPUkaxA1lBog8bFeYMnba/jenZEex/WflCg9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=W1dmSqRd;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHsHvJZQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DB6606A698;
-	Tue,  8 Dec 2026 14:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DB6606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E381606A31D;
+	Tue,  8 Dec 2026 14:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=W1dmSqRd
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jkLc15sD6zcl;
-	Tue, 08 Dec 2026 15:16:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796739361;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9M49xFa9TXFdLDx4Gf5HGRRJT6mvOdwElQDpMFPPDOU=;
-	b=W1dmSqRdvR+y5tEmp05OpOBTjTZl2QUkgI6CM4chfdt8dNhU/+uz+WTKHfgQKkobPcFOWk
-	7fxLiS5RMHsKWCRD1dBsEemTbBKDnu7Qmq+xJio0rb7Ekf5g315xeGbS1JcBB3uta5OiPr
-	cUJgVdUTSU5WY5UU17cqgFNW7/Y9Y4EXUAOH7ZNK4c2GDGRL6fNjmHsxF8u/r6ijqVo2AN
-	htk3lHHnv/4pyUFyiLRS9Rc87ALQwY9tdU+N5Q7u7tnAcmqZr2vzCfO1sSVGqu1TAF8lh1
-	4fCMVaiSmhT9vagX737O53DgFGWw7y9Kwqn5Ww2TSmEGO4ky/txniI2unLNljw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org,
-	dsahern@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	antonio@mandelbit.com
-Subject: Re: [PATCH net-next 2/2] ipv6: allocate the flush serial under each table's lock
-Date: Tue,  8 Dec 2026 15:15:49 +0100
-Message-ID: <20261208141550.380197-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208105623.GA919883@shredder>
-References: <97a514831d146250ac95222f55ee5a9334b624d1.1796382778.git.ralf@mandelbit.com> <179647124393.3146.12155290401829441082@kernel.org> <20261206102533.195090-1-ralf@mandelbit.com> <20261208105623.GA919883@shredder>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHsHvJZQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8DB1F0092B;
+	Tue,  8 Dec 2026 14:17:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796739457;
+	bh=e+vv9iEsMGk4iIFDKsllpJDrrgcfm6guFroH4pOo7xQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AHsHvJZQxMSPH/Pei889j/RnQDXdT8lGtBJLQFYSLgZC9ib4B06Z6FoMUoul5anFY
+	 jeW7OsciMDrlnc5xW1IC/EZ3GgIUGoF3q0SFvSygZ1NziixreWhzvYjMqe9TMpjg46
+	 ymC2A0+RYqpLl84b2MiRl8rTVbJjGomYHj3WY0rUxaZsLibSZgtXeOoAEnZNM95kew
+	 3WBMEBwrGON7R++2P76yrrWA4GJBle+XoW6p6LW6g4u6OA8V6qdxuRHQtYjNlZSrQb
+	 I6zxhtZp+bhrZGeUbWGxCAOYuMvOo8ArVUgtOoToirXkbVYwjZcc2R9Fci88i8Ernw
+	 UAtuqPUt7KwWQ==
+Date: Tue, 8 Dec 2026 08:17:34 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jie Gan <jie.gan@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH v2 5/8] dt-bindings: arm: qcom: add QECP owned CoreSight
+ STM
+Message-ID: <20261208141734.GA3785387-robh@kernel.org>
+References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
+ <20261130-introduce-qcom-qecp-feature-v2-5-dff9ae87327b@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,69 +72,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jkLc15sD6zcl
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-5-dff9ae87327b@oss.qualcomm.com>
 
-On Tue, 08 Dec 2026 12:56:23 +0200, Ido Schimmel <idosch@nvidia.com> wrote:
-> We can avoid bumping the serial number if it didn't change since the
-> last table was walked. It's safe because the check is done under the
-> table's lock: if the counter didn't change, no node in this table can
-> have a newer serial number.
->
-> Untested:
->
-> diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-> --- a/net/ipv6/ip6_fib.c
-> +++ b/net/ipv6/ip6_fib.c
-> @@ -139,6 +139,8 @@ static int fib6_new_sernum(struct net *net)
->  
->  enum {
->  	FIB6_NO_SERNUM_CHANGE = 0,
-> +	/* Allocate the flush serial under each table's tb6_lock */
-> +	FIB6_NEW_SERNUM = -1,
->  };
->  
->  void fib6_update_sernum(struct net *net, struct fib6_info *f6i)
-> @@ -2337,6 +2339,7 @@ static void __fib6_clean_all(struct net *net,
->  {
->  	struct fib6_table *table;
->  	struct hlist_head *head;
-> +	int table_sn = sernum;
->  	unsigned int h;
->  
->  	rcu_read_lock();
-> @@ -2344,8 +2347,11 @@ static void __fib6_clean_all(struct net *net,
->  		head = &net->ipv6.fib_table_hash[h];
->  		hlist_for_each_entry_rcu(table, head, tb6_hlist) {
->  			spin_lock_bh(&table->tb6_lock);
-> -			fib6_clean_tree(net, &table->tb6_root,
-> -					func, sernum, arg, skip_notify);
-> +			if (sernum == FIB6_NEW_SERNUM &&
-> +			    atomic_read(&net->ipv6.fib6_sernum) != table_sn)
-> +				table_sn = fib6_new_sernum(net);
-> +			fib6_clean_tree(net, &table->tb6_root, func,
-> +					table_sn, arg, skip_notify);
->  			spin_unlock_bh(&table->tb6_lock);
->  		}
->  	}
-> @@ -2367,9 +2373,7 @@ void fib6_clean_all_skip_notify(struct net *net,
->  
->  static void fib6_flush_trees(struct net *net)
->  {
-> -	int new_sernum = fib6_new_sernum(net);
-> -
-> -	__fib6_clean_all(net, NULL, new_sernum, NULL, false);
-> +	__fib6_clean_all(net, NULL, FIB6_NEW_SERNUM, NULL, false);
->  }
->  
->  /*
->
+On Mon, Nov 30, 2026 at 03:11:33PM +0800, Jie Gan wrote:
+> On the Qualcomm Hawi and Maili SoCs, a CoreSight System Trace Macrocell
+> (STM) is owned by the Qualcomm Embedded Co-Processor (QECP). Its control
+> registers are only accessible from the QECP, which configures, enables
+> and disables the STM on request of the operating system. The stimulus
+> ports remain accessible to the operating system for writing trace data.
+> 
+> Add a binding for this STM. Both the control register region and the
+> stimulus port region are described, as for the generic CoreSight STM.
+> The control registers are only accessible from the QECP, whose firmware
+> identifies the STM by their base address. The firmware service used to
+> control the STM is fixed for each SoC, so it is implied by the SoC
+> specific compatible rather than described in the devicetree.
+> 
+> The Maili STM is compatible with the Hawi one and uses the Hawi
+> compatible as fallback.
+> 
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> ---
+>  .../bindings/arm/qcom,coresight-qecp-stm.yaml      | 76 ++++++++++++++++++++++
+>  1 file changed, 76 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/arm/qcom,coresight-qecp-stm.yaml b/Documentation/devicetree/bindings/arm/qcom,coresight-qecp-stm.yaml
+> new file mode 100644
+> index 000000000000..1461ee294739
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/arm/qcom,coresight-qecp-stm.yaml
+> @@ -0,0 +1,76 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/arm/qcom,coresight-qecp-stm.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm QECP owned CoreSight STM
+> +
+> +maintainers:
+> +  - Jie Gan <jie.gan@oss.qualcomm.com>
+> +
+> +description: |
+> +  The System Trace Macrocell (STM) is a CoreSight trace source for software
+> +  instrumentation, made up of memory mapped writes to its stimulus ports.
+> +
+> +  On some Qualcomm SoCs the STM is owned by the Qualcomm Embedded
+> +  Co-Processor (QECP). Its control registers are only accessible from the
+> +  QECP, which configures, enables and disables the STM on request of the
+> +  operating system. The stimulus ports remain accessible to the operating
+> +  system for writing trace data.
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - const: qcom,hawi-qecp-stm
+> +      - items:
+> +          - enum:
+> +              - qcom,maili-qecp-stm
+> +          - const: qcom,hawi-qecp-stm
+> +
+> +  reg:
+> +    items:
+> +      - description:
+> +          STM control register region. The registers are only accessible
+> +          from the QECP.
+> +      - description: STM stimulus port region.
+> +
+> +  reg-names:
+> +    items:
+> +      - const: stm-base
+> +      - const: stm-stimulus-base
 
-Thanks, that keeps a flush that races with no writer to a single
-advance. I'll take it in v2, together with your nit on 1/2.
-
-pw-bot: cr
-
--- 
-Ralf Lici
-Mandelbit Srl
+'stm' and 'base' are redundant. Perhaps 'ctrl' and 'stimulus'.
