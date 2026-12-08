@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763089;
-	b=aBQMNY60Trvlhk2z3SsjuwnVLolq6u4Vik5DQ5cf/iRYYXcfkLvQX6WVlp8dqQmSwqZd
-	 gY8yRWJ3h3vwZ7uF8etxPPmRETH4lwa7pXpFatUM81vQT5kdZ4s/jyDsMvA3qPMTIR7jC
-	 pBqZojhx8glInPm7aln+QihTrhb5K7Z2zU7+9ObWeMe99qWuJNLP3NkVlH7BCijf0Yrtc
-	 rcqSsbsiZDvrT/q7PdMsY5w8vjStNYpmBNZ9iASz5R+FDeK96ksft9E6pOFzqRIDRKSuJ
-	 qmUbHvLY0EKlZB6vIirKFEP19GucZobPaAg50qobV1KmiLd6LEzG9qnaxpfN0O1oOaQ==
+	t=1796763098;
+	b=oulu++m9IVXS/fx8OC0Wd9MGRYy+cGeE0BIWkIHoS1NuPaHV7Ut03TLGyHgFNV0NCrof
+	 Y2OPn1mGSx0j04fvUuQz3Ls7SHFFVJLJ7nQnLd0hjQHKHFhTxV2taAZFrJk9aEfAxsUA1
+	 YBIcal39fafFSjvODwNc+eSIBNgEw0YTsC4KxnwLXqadH5n1uFSHk9hSTzhu6rMzH8M8F
+	 mzVnSYHGkB/tWoY9DBjVyfpv+g6kJuJ+UG6TohbzAWUvJlBObL0g2NIOEp3+pz70HKuXv
+	 wGFUDs+4KBx22dA92CuQTl+ihxOx+tgoiX7ZiWhv7fV+YsHopiADARrxUbbO2+3JTrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763098;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
-	b=MQTShkR6NmDKUvdb/KzRHaSxmcG99O1nT9gUe6Eu/VJzDd2aN8TCOfp2zha2zGYVl5zb
-	 IcVnqo+iYdxJ2N5kZtxt9xQ8IRI9Zh9h++KsY1bZvoxlGSMtSQ97+s931kHF2ZPCiTzyV
-	 iNGk7bwQQYqkDVu0OdZHFaHvg7bt1jgZ8NFGOmH9Ks1pRH0gGXtzGzDeTGg9vASgD9K3F
-	 VyFe+w6qJ42mHVghGbhdAcPFEIss7izOQrMYnXtgwcSwI4LY8O8f08fXMkD55/fnR2t6+
-	 oqz8b8oGeX2FCk+6wirq0MzYz987IUo9ENGupGhe1YwSMYfP+fECooUYzwgjpcClz3Q==
+	bh=LqD1jhUSZzc5jPKrHRfn9r0d01c0Nl4mRvFZuHoSG5I=;
+	b=TyPGeW/wOiAfDp28I6K6uk+Q7mXM7YzLxECQqgRHRfuZDFcxNqM6Z2XU+DdSetRAL/0h
+	 UGQhThRPSdtLrPqNJdiI0M1b2QyO+dR/c/iHmPr3yQOF+D2nHUTdXM8kTEjHHammyNPGW
+	 qRm/OmZHaSTuzTCb2pSmmhpHJpXRUTGgI9oNFiZcpKXUMJZXXC8nhBO4e8ZgdFbXkkdBf
+	 QoBG3hxS6dEjBTW9K9/V1B0+U/3n2s7yTqK/WIUWhvIRTZfU5e3kDFVboxIFhc2lKg5y7
+	 tGrBMzVM0/fewMuuzKZj5NwAA89WY5hENep8JFFJcxzZvFg+LTHp+S9e9ri3tsajeGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsLYl4q9;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QvQWUBOc;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F586606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:51:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F586606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E32606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E32606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsLYl4q9
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-387568f8f14so223614eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:51:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QvQWUBOc
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-702889d6f22so49826eaf.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:51:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796763088; x=1797367888; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796763092; x=1797367892; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
-        b=QsLYl4q9Uu9b38Gu1YpHy4sLXN5vEc34YP9cZm5fyBahblBJLcuOgA02N+oS1+sXmY
-         9R7Kf5PsqCDEa8X4wGnoiU5fMFhFL5zfYEVWzQBIB+24YFt2lqN8/t+4GdcXbtiGayFS
-         tCVd6pbCPNbqvdXu4tHxFFULcmEHKFJ3ONGsOqsYWfFLRfX8VmhcsYieGBSEYVOiyPvw
-         bIW34u1ITbR2FCk0BM9Mv8Y1lerDs6FW7o3zx1AcWSucatB8TJ1Ae98BUgwJ1IqmYahD
-         /HISwnfbqOBxTKbxIEghN6KrZv1Ru+DXGwQDegYeLvYvgJt7nQ1Xf8grE0ybFcLC/1QQ
-         Oh9g==
+        bh=LqD1jhUSZzc5jPKrHRfn9r0d01c0Nl4mRvFZuHoSG5I=;
+        b=QvQWUBOcJ44ZQkUQICYySnIRbQZvR0vGNmg6wR949jydahT1NOP0jW6Tv9GFhU3BTV
+         mgyoVcjsU/GN/qgrQZwRXb2V7X/K9CuNBY9sySzbHpVf1aPHppLZeLBr0gnKKreC6A1g
+         BzCNvrB5vQ2Yyit1r2IIKZCuPgjsA24nbsJtkf9ForPlOMaHPA9yTt20xeGVh5CJ2aC/
+         xnIvwPaI0+eAZB3SuaA8ncxNs1+LEOD2iuqxbx51tkA1ePyLhh9vru/Z0m7UDzTtNY8B
+         9qhzLUHr0wtQeypE1j0ioyKxfx0v6Tnf/fI8b0IDPrNnkOkl2Krfgbp0RGojno6d5dB2
+         UD6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763088; x=1797367888;
+        d=1e100.net; s=20260707; t=1796763092; x=1797367892;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
-        b=fe8I41IW4CVytE9AVJN0Ml0HUsuLu6Ksm5OahyieBa3CN7btQH7bbUKda8pTXf+7C+
-         3d/bZxHCw3sg7RyFLG1kkB8jSe+fojLDjcE5hrpp9l+lgIhXfcpYWl4IIeMSIsq1+ZEO
-         tR8WEp/5CyLk/kLJnyEfB1nEByRLmn3J+FV5csRGmDkuoo8ElXwyBI7Sxsx8Xwn+aMYL
-         i5ljBUVEhZ3pI/8Dfssl2PR8PonKKwJ+vSJOIdad/SqWOpajFLg2p2bZeUQMLGucnaW3
-         cmU1xKt1D93SZ0IybDVEjHVO6CtrT1IJQxcGlk+aGm/tFPuwgT9wnNJpiaWOXQBq8GFp
-         RrrA==
-X-Forwarded-Encrypted: i=1; AL+hErGs4Y9fd1CM5OxxIRIoKZPtWyTvYqfIV+LBvQ84KN+yKFkXv8mKNHEpyue/Nh+9ushswU06DgZUTNOo9Ig=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEH2mTk7QYqiKm6TyHXFq21XZ9nFXShSFZgN/GFQb71Of0G3ugQ
-	2pupykrM12n3TuPpdsKiE+KVhOzltXn+eMPINHqg4COeVrQhZPsVLn89n8Rpw2yBc+4w57XQEQ+
-	d5PStk14c1w==
-X-Received: from dyaw20-n1.prod.google.com ([2002:a05:693c:4154:10b0:381:e4bb:7fb7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf8d:b0:383:f646:9feb
- with SMTP id 5a478bee46e88-389bc23be53mr535211eec.2.1796763087156; Tue, 08
- Dec 2026 12:51:27 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:48:53 -0800
+        bh=LqD1jhUSZzc5jPKrHRfn9r0d01c0Nl4mRvFZuHoSG5I=;
+        b=XtUoJUreKeHM2HSCTh7zg7cT8NPVphTtUoUinM075z/hoA8mKAlc8xRMDpGwlA6jOV
+         XzqlM/ZZL6y/MVD4Up1MdZiYgERykx1UOP/B3gJGW6WgleVzzelCi+9lclh8dtBG682Q
+         HwymTrmj2/3rRYaOITjFtEGDxV90IIoJ4mt8kjrvSRgP7tBVBBoIynRkLk1KeiIhshnO
+         qF9KMLDFpcHvs+u9vFubrbeQGoWyeCROsUtKfvHQ8rkAboh+z4TEhNuHCGYLi7f7I4Md
+         9B0bBV3tv278QAxtUfCl14gBuQp8QJUCQaqjUGfrkkqWTvF7RpNgQw6P+VQ7m6txNP2+
+         wB+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFH7NZtbWlrt3mG0K0gwP4b5EczO9GqMifNq29y83hUSYdb3SFa2nEHDQ5izC6J6YbNn+NiqcXYfIpORTg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fJ0n7iyLoT8odDclyvnA0G2P51bi6TqhXEasouHrV6rvGjll0
+	GwGJqn5nrUfIQuBgNQNLdeo2Vy6jOCkhfeWbt0LrE1uqdYE/68VtYEv00vTksoAPmxS43j1w1sJ
+	iwtz5WQ9zcw==
+X-Received: from oojq5.prod.google.com ([2002:a4a:ec45:0:b0:71b:1b35:a5a8])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:858a:20b0:6fd:3c3e:3c66
+ with SMTP id 006d021491bc7-71c2956371fmr450979eaf.3.1796763091699; Tue, 08
+ Dec 2026 12:51:31 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:48:54 -0800
 In-Reply-To: <20261208204900.2063768-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208204900.2063768-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208204900.2063768-5-irogers@google.com>
-Subject: [PATCH v3 04/11] perf jevents: Support --gen-dir/--gen-manifest overlay
+Message-ID: <20261208204900.2063768-6-irogers@google.com>
+Subject: [PATCH v3 05/11] perf build: Avoid copying pmu-events JSON files into OUTPUT
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -91,145 +91,368 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Previously jevents.py required all checked-in and generated JSON files
-to live under a single starting_dir, forcing out-of-tree builds to copy
-over a thousand checked-in JSON and CSV files into $(OUTPUT) before
-generating pmu-events.c and pmu-events-string.c.
+Out-of-tree perf builds previously copied all ~1,013 checked-in JSON
+and CSV files from pmu-events/arch/ into $(OUTPUT)pmu-events/arch/ via
+dynamically generated Make rules solely so jevents.py could read them
+alongside the 137 generated JSON files (legacy-cache.json and
+extra-metric{s,groups}.json). That also required scanning $(OUT_DIR)
+and running a prune_orphans rule (which needed multiple ARG_MAX fixes),
+while in-tree builds wrote generated JSONs directly into
+pmu-events/arch/ and forgot to remove legacy-cache.json on clean.
 
-Add optional --gen-dir, --gen-manifest, and repeatable --gen-file CLI
-options so generated JSON files can be overlaid directly from a
-separate output directory without copying checked-in sources:
-- Ignore leftover generated filenames (legacy-cache.json,
-  extra-metrics.json, extra-metricgroups.json) in starting_dir when
-  --gen-dir is supplied.
-- When --gen-manifest or --gen-file is given, read only listed files
-  from --gen-dir so stale files left over from earlier builds are
-  ignored, validating both architecture and parent directory components
-  via metric.IsValidDirName().
-- Standalone invocations without --gen-dir remain unchanged.
+Write generated JSON files into GEN_DIR := $(OUTPUT)pmu-events/gen for
+both in-tree and out-of-tree builds and pass them to jevents.py via
+--gen-dir and --gen-manifest (or --gen-file for
+test-empty-pmu-events.c):
+- Remove OUT_DIR, OUT_JSON, OUT_DIRS, COPY_RULE, CUR_OUT_JSON,
+  ORPHAN_FILES, and prune_orphans from tools/perf/pmu-events/Build.
+- Track input lists in write-if-changed manifests (jevents-gen-files,
+  jevents-src-files, jevents-empty-src-files) using GNU Make's built-in
+  $(file ...) (guarded for make -n/-q/-t and avoiding shell ARG_MAX)
+  so deleting or checking out older source JSONs triggers rebuilds for
+  both in-tree and out-of-tree builds, while stale files in GEN_DIR are
+  never read by jevents.py.
+- Derive ZENS, INTELS, and ARMS from mapfile.csv (escaping # via
+  $(pound) for GNU Make 4.0-4.2 compatibility) instead of ls globs so
+  stray files or backup directories cannot be treated as CPU models, and
+  filter backup/hidden/generated JSONs in FIND_SRC_EXPR while preserving
+  valid symlinks (e.g. riscv/sifive/).
+- Narrow TEST_EMPTY_PMU_EVENTS_C prerequisites to common/, test/, and
+  legacy-cache.json instead of all arch JSONs and metric generators.
+- Simplify pmu-events-clean in tools/perf/Makefile.perf (including
+  cleaning leftover jevents-*-files.tmp files, and guarding cleanup of
+  legacy $(OUTPUT)pmu-events/arch with realpath so in-tree cleans like
+  "make tools/perf_clean" or "make O=. clean" where OUTPUT points at
+  the source tree never delete checked-in pmu-events/arch/) and update
+  tools/perf/.gitignore for pmu-events/gen/ and the manifest files.
+
+For an out-of-tree libpmu-events.a build with default JEVENTS_ARCH=all,
+COPY lines drop from 1,013 to 0, MKDIR lines from 120 to 75, and total
+build log lines from 1,330 to 272 (-79.5%), while generating
+byte-for-byte identical pmu-events.c and pmu-events-string.c outputs.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/jevents.py | 79 ++++++++++++++++++++++++++++++--
- 1 file changed, 75 insertions(+), 4 deletions(-)
+ tools/perf/.gitignore       |   6 +-
+ tools/perf/Makefile.perf    |  17 ++--
+ tools/perf/pmu-events/Build | 182 +++++++++++++++++-------------------
+ 3 files changed, 97 insertions(+), 108 deletions(-)
 
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 9a481d824a30..2e72f5a8fef9 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -2186,6 +2186,34 @@ def main() -> None:
-           'blocks indexed by (block_id << 16) | sub_offset (e.g. zlib,none)'
-       ),
-   )
-+  ap.add_argument(
-+      '--gen-dir',
-+      type=dir_path,
-+      default=None,
-+      help=(
-+          'Optional root directory of generated JSON files laid out in the '
-+          'same <arch>/... hierarchy as starting_dir, overlaid without copying '
-+          'checked-in source JSON files'
-+      ),
-+  )
-+  ap.add_argument(
-+      '--gen-manifest',
-+      default=None,
-+      help=(
-+          'Optional file listing generated JSON paths relative to --gen-dir '
-+          '(whitespace-separated); when given, only listed files are read '
-+          'from --gen-dir so stale files are ignored'
-+      ),
-+  )
-+  ap.add_argument(
-+      '--gen-file',
-+      action='append',
-+      default=[],
-+      help=(
-+          'Generated JSON path relative to --gen-dir (may be repeated); '
-+          'behaves like entries in --gen-manifest'
-+      ),
-+  )
-   ap.add_argument('arch', help='Architecture name like x86')
-   ap.add_argument('model', help='''Select a model such as skylake to
- reduce the code size.  Normally set to "all". For architectures like
-@@ -2200,6 +2228,8 @@ such as "arm/cortex-a34".''',
-   ap.add_argument('output_file', nargs='?', default=None)
-   ap.add_argument('output_string_file', nargs='?', default=None)
-   _args = ap.parse_args()
-+  if (_args.gen_manifest or _args.gen_file) and not _args.gen_dir:
-+    ap.error('--gen-manifest and --gen-file require --gen-dir')
+diff --git a/tools/perf/.gitignore b/tools/perf/.gitignore
+index 8aa4ee7209c6..07391c2748b2 100644
+--- a/tools/perf/.gitignore
++++ b/tools/perf/.gitignore
+@@ -37,17 +37,17 @@ config.mak.autogen
+ util/intel-pt-decoder/inat-tables.c
+ arch/*/include/generated/
+ trace/beauty/generated/
+-pmu-events/arch/common/common/legacy-cache.json
++pmu-events/gen/
+ pmu-events/pmu-events.c
+ pmu-events/pmu-events-string.c
+ pmu-events/jevents-flags
++pmu-events/jevents-*-files
++pmu-events/jevents-*-files.tmp
+ pmu-events/jevents
+ pmu-events/metric_test.log
+ pmu-events/empty-pmu-events.log
+ pmu-events/test-empty-pmu-events.c
+ *.shellcheck_log
+-pmu-events/arch/**/extra-metrics.json
+-pmu-events/arch/**/extra-metricgroups.json
+ tests/shell/*.shellcheck_log
+ tests/shell/coresight/*.shellcheck_log
+ tests/shell/lib/*.shellcheck_log
+diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+index 00ecf01fd4c7..636093fdb435 100644
+--- a/tools/perf/Makefile.perf
++++ b/tools/perf/Makefile.perf
+@@ -1077,22 +1077,17 @@ bpf-skel-clean:
+ 	$(Q)$(MAKE) -f bpf_skel.mak clean
  
-   if _args.output_file:
-     _args.output_file = open(_args.output_file, 'w', encoding='utf-8')
-@@ -2254,7 +2284,8 @@ struct pmu_table_entry {
-       arch: collections.defaultdict(dict) for arch in archs
-   }
+ pmu-events-clean:
+-ifeq ($(OUTPUT),)
+-	$(call QUIET_CLEAN, pmu-events) $(RM) \
+-		pmu-events/pmu-events*.c \
+-		pmu-events/jevents-flags \
+-		pmu-events/metric_test.log \
+-		pmu-events/test-empty-pmu-events.c \
+-		pmu-events/empty-pmu-events.log
+-	$(Q)find pmu-events/arch -name 'extra-metrics.json' -delete -o \
+-		-name 'extra-metricgroups.json' -delete
+-else # When an OUTPUT directory is present, clean up the copied pmu-events/arch directory.
+-	$(call QUIET_CLEAN, pmu-events) $(RM) -r $(OUTPUT)pmu-events/arch \
++	$(call QUIET_CLEAN, pmu-events) $(RM) -r \
++		$(OUTPUT)pmu-events/gen \
+ 		$(OUTPUT)pmu-events/pmu-events*.c \
+ 		$(OUTPUT)pmu-events/jevents-flags \
++		$(OUTPUT)pmu-events/jevents-*-files \
++		$(OUTPUT)pmu-events/jevents-*-files.tmp \
+ 		$(OUTPUT)pmu-events/metric_test.log \
+ 		$(OUTPUT)pmu-events/test-empty-pmu-events.c \
+ 		$(OUTPUT)pmu-events/empty-pmu-events.log
++ifneq ($(realpath pmu-events/arch),$(realpath $(OUTPUT)pmu-events/arch))
++	$(Q)$(RM) -r $(OUTPUT)pmu-events/arch
+ endif
  
--  def scan_arch_tree(arch: str, path: str, parents: Tuple[str, ...]) -> None:
-+  def scan_arch_tree(arch: str, path: str, parents: Tuple[str, ...],
-+                     skip_generated: bool) -> None:
-     """Populate arch_std_files and arch_model_files from a directory tree."""
-     assert _args is not None
-     for item in sorted(os.scandir(path), key=lambda e: e.name):
-@@ -2264,15 +2295,55 @@ struct pmu_table_entry {
-         next_parents = parents + (item.name,)
-         if len(next_parents) > 4 or not _parents_match_model(next_parents, _args.model):
-           continue
--        scan_arch_tree(arch, item.path, next_parents)
--      elif item.is_file() and metric.IsValidJsonFilename(item.name):
-+        scan_arch_tree(arch, item.path, next_parents, skip_generated)
-+      elif item.is_file() and metric.IsValidJsonFilename(
-+          item.name, skip_generated=skip_generated):
-         if len(parents) == 0:
-           arch_std_files[arch][item.name] = item.path
-         elif len(parents) <= 4:
-           arch_model_files[arch][parents][item.name] = item.path
+ clean:: $(LIBAPI)-clean $(LIBBPF)-clean $(LIBSUBCMD)-clean $(LIBSYMBOL)-clean $(LIBPERF)-clean \
+diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
+index 32fc1378ef3a..9b47a826ca0f 100644
+--- a/tools/perf/pmu-events/Build
++++ b/tools/perf/pmu-events/Build
+@@ -65,18 +65,30 @@ endif
+ JEVENTS_COMPRESS_ARG := $(subst $(space),$(comma),$(strip $(JEVENTS_COMPRESS_ACTIVE)))
+ JEVENTS_FLAGS_STR := $(NO_JEVENTS):$(JEVENTS_ARCH):$(JEVENTS_MODEL):$(JEVENTS_COMPRESS_ARG)
  
-+  skip_src_generated = bool(_args.gen_dir)
-   for arch in archs:
--    scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', ())
-+    scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', (), skip_src_generated)
+-# The input json/csv files
++# The checked-in input json/csv files and the separate directory for generated
++# json files. Generated files are always written under GEN_DIR (even for
++# in-tree builds) so checked-in files never need copying into OUTPUT and the
++# source tree stays clean.
+ SRC_DIR		:= pmu-events/arch
++GEN_DIR		:= $(OUTPUT)pmu-events/gen
++FIND_SRC_EXPR	:= \( -type f -o -type l \) -not -name '.*' -not -path '*/.*' \
++		   -not -path '$(SRC_DIR)/*.*/*' -not -name '*.*.json' \
++		   -not -name '*_BACKUP_*.json' -not -name '*_BASE_*.json' \
++		   -not -name '*_LOCAL_*.json' -not -name '*_REMOTE_*.json' \
++		   -not -name 'legacy-cache.json' -not -name 'extra-metrics.json' \
++		   -not -name 'extra-metricgroups.json' \
++		   \( -name '*.json' -o -name '*.csv' \)
++SRC_COMMON_TEST	:= $(shell find $(SRC_DIR)/common $(SRC_DIR)/test $(FIND_SRC_EXPR))
+ ifeq ($(JEVENTS_ARCH),all)
+-SRC_JSON	:= $(shell find $(SRC_DIR) -name '*.json' -o -name '*.csv')
++SRC_JSON	:= $(shell find $(SRC_DIR) $(FIND_SRC_EXPR))
+ else
+-SRC_JSON	:= $(shell find $(SRC_DIR)/common $(SRC_DIR)/test $(SRC_DIR)/$(JEVENTS_ARCH) -name '*.json' -o -name '*.csv')
++SRC_JSON	:= $(SRC_COMMON_TEST) $(shell find $(SRC_DIR)/$(JEVENTS_ARCH) $(FIND_SRC_EXPR))
+ endif
+ 
+ # Python to build the generic legacy cache events
+ LEGACY_CACHE_PY	=  pmu-events/make_legacy_cache.py
+-LEGACY_CACHE_JSON = $(OUTPUT)pmu-events/arch/common/common/legacy-cache.json
+-GEN_JSON = $(LEGACY_CACHE_JSON)
++LEGACY_CACHE_JSON = $(GEN_DIR)/common/common/legacy-cache.json
++GEN_JSON	:= $(LEGACY_CACHE_JSON)
+ 
+ $(LEGACY_CACHE_JSON): $(LEGACY_CACHE_PY)
+ 	$(call rule_mkdir)
+@@ -87,103 +99,99 @@ GEN_METRIC_DEPS := pmu-events/metric.py pmu-events/common_metrics.py
+ # Functions to extract the model from an extra-metrics.json or extra-metricgroups.json path.
+ model_name = $(notdir $(patsubst %/,%,$(dir $(1))))
+ vendor_name = $(notdir $(patsubst %/,%,$(dir $(patsubst %/,%,$(dir $(1))))))
++JEVENTS_AWK := $(or $(AWK),awk)
+ 
+ ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),x86 all))
++X86_MODELS := $(shell $(JEVENTS_AWK) -F, 'NR > 1 && $$0 !~ /^$(pound)/ && NF >= 3 { print $$3 }' $(SRC_DIR)/x86/mapfile.csv | sort -u)
 +
-+  if _args.gen_dir:
-+    if _args.gen_manifest or _args.gen_file:
-+      gen_rel_paths: list[str] = []
-+      if _args.gen_manifest:
-+        with open(_args.gen_manifest, encoding='utf-8') as f:
-+          gen_rel_paths.extend(f.read().split())
-+      gen_rel_paths.extend(_args.gen_file)
-+      for raw_rel in gen_rel_paths:
-+        rel_path = raw_rel.strip().replace('\\', '/')
-+        if not rel_path:
-+          continue
-+        parts = rel_path.split('/')
-+        if len(parts) < 2:
-+          raise ValueError(f"Invalid generated JSON relative path '{rel_path}'")
-+        arch = parts[0]
-+        if not metric.IsValidDirName(arch):
-+          raise ValueError(f"Invalid generated JSON architecture in '{rel_path}'")
-+        if arch not in arch_model_files:
-+          continue
-+        parents = tuple(parts[1:-1])
-+        if any(not metric.IsValidDirName(p) for p in parents):
-+          raise ValueError(f"Invalid generated JSON directory in '{rel_path}'")
-+        filename = parts[-1]
-+        if not metric.IsValidJsonFilename(filename):
-+          continue
-+        full_path = os.path.join(_args.gen_dir, rel_path)
-+        if not os.path.isfile(full_path):
-+          raise FileNotFoundError(f"Missing generated JSON file '{full_path}'")
-+        if len(parents) == 0:
-+          arch_std_files[arch][filename] = full_path
-+        elif len(parents) <= 4 and _parents_match_model(parents, _args.model):
-+          arch_model_files[arch][parents][filename] = full_path
-+    else:
-+      for arch in archs:
-+        gen_arch_path = f'{_args.gen_dir}/{arch}'
-+        if os.path.isdir(gen_arch_path):
-+          scan_arch_tree(arch, gen_arch_path, (), skip_generated=False)
+ # Generate AMD Json
+-ZENS := $(shell ls -d pmu-events/arch/x86/amdzen*)
+-ZEN_METRICS = $(foreach x,$(ZENS),$(OUTPUT)$(x)/extra-metrics.json)
+-ZEN_METRICGROUPS = $(foreach x,$(ZENS),$(OUTPUT)$(x)/extra-metricgroups.json)
++ZENS := $(filter amdzen%,$(X86_MODELS))
++ZEN_METRICS := $(foreach x,$(ZENS),$(GEN_DIR)/x86/$(x)/extra-metrics.json)
++ZEN_METRICGROUPS := $(foreach x,$(ZENS),$(GEN_DIR)/x86/$(x)/extra-metricgroups.json)
+ GEN_JSON += $(ZEN_METRICS) $(ZEN_METRICGROUPS)
  
-   import concurrent.futures
-   tasks: list[Tuple[str, str]] = []
+ $(ZEN_METRICS): pmu-events/amd_metrics.py $(GEN_METRIC_DEPS)
+ 	$(call rule_mkdir)
+-	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) pmu-events/arch > $@
++	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) $(SRC_DIR) > $@
+ 
+ $(ZEN_METRICGROUPS): pmu-events/amd_metrics.py $(GEN_METRIC_DEPS)
+ 	$(call rule_mkdir)
+-	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) pmu-events/arch > $@
++	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) $(SRC_DIR) > $@
++
++# Generate Intel Json
++INTELS := $(filter-out amdzen%,$(X86_MODELS))
++INTEL_METRICS := $(foreach x,$(INTELS),$(GEN_DIR)/x86/$(x)/extra-metrics.json)
++INTEL_METRICGROUPS := $(foreach x,$(INTELS),$(GEN_DIR)/x86/$(x)/extra-metricgroups.json)
++GEN_JSON += $(INTEL_METRICS) $(INTEL_METRICGROUPS)
++
++$(INTEL_METRICS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
++	$(call rule_mkdir)
++	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) $(SRC_DIR) > $@
+ 
++$(INTEL_METRICGROUPS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
++	$(call rule_mkdir)
++	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) $(SRC_DIR) > $@
+ endif
+ 
+ ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),arm64 all))
+ # Generate ARM Json
+-ARMS := $(shell ls -d pmu-events/arch/arm64/arm/*|grep -v cmn)
+-ARM_METRICS = $(foreach x,$(ARMS),$(OUTPUT)$(x)/extra-metrics.json)
+-ARM_METRICGROUPS = $(foreach x,$(ARMS),$(OUTPUT)$(x)/extra-metricgroups.json)
++ARMS := $(shell $(JEVENTS_AWK) -F, 'NR > 1 && $$0 !~ /^$(pound)/ && NF >= 3 && $$3 ~ /^arm\// { print $$3 }' $(SRC_DIR)/arm64/mapfile.csv | sort -u)
++ARM_METRICS := $(foreach x,$(ARMS),$(GEN_DIR)/arm64/$(x)/extra-metrics.json)
++ARM_METRICGROUPS := $(foreach x,$(ARMS),$(GEN_DIR)/arm64/$(x)/extra-metricgroups.json)
+ GEN_JSON += $(ARM_METRICS) $(ARM_METRICGROUPS)
+ 
+ $(ARM_METRICS): pmu-events/arm64_metrics.py $(GEN_METRIC_DEPS)
+ 	$(call rule_mkdir)
+-	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call vendor_name,$@) $(call model_name,$@) pmu-events/arch > $@
++	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call vendor_name,$@) $(call model_name,$@) $(SRC_DIR) > $@
+ 
+ $(ARM_METRICGROUPS): pmu-events/arm64_metrics.py $(GEN_METRIC_DEPS)
+ 	$(call rule_mkdir)
+-	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call vendor_name,$@) $(call model_name,$@) pmu-events/arch > $@
+-
++	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call vendor_name,$@) $(call model_name,$@) $(SRC_DIR) > $@
+ endif
+ 
+-ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),x86 all))
+-# Generate Intel Json
+-INTELS := $(shell ls -d pmu-events/arch/x86/*|grep -v amdzen|grep -v mapfile.csv)
+-INTEL_METRICS = $(foreach x,$(INTELS),$(OUTPUT)$(x)/extra-metrics.json)
+-INTEL_METRICGROUPS = $(foreach x,$(INTELS),$(OUTPUT)$(x)/extra-metricgroups.json)
+-GEN_JSON += $(INTEL_METRICS) $(INTEL_METRICGROUPS)
++# Track input file lists via write-if-changed manifests using GNU Make's
++# $(file ...) built-in (avoids shell ARG_MAX limits). Updating the manifest
++# ensures deleting or checking out older source files still triggers a rebuild,
++# and passing the generated-file manifest to jevents.py ensures stale files in
++# $(GEN_DIR) are never read.
++define _jevents_nl
+ 
+-$(INTEL_METRICS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
+-	$(call rule_mkdir)
+-	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) pmu-events/arch > $@
+ 
+-$(INTEL_METRICGROUPS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
+-	$(call rule_mkdir)
+-	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) pmu-events/arch > $@
++endef
+ 
+-endif
++PMU_EVENTS_OUT_DIR := $(OUTPUT)pmu-events
++$(PMU_EVENTS_OUT_DIR):
++	$(Q)mkdir -p $@
+ 
+-OUT_DIR		:= $(OUTPUT)pmu-events/arch
++GEN_JSON_REL := $(patsubst $(GEN_DIR)/%,%,$(sort $(GEN_JSON)))
++JEVENTS_GEN_MANIFEST := $(OUTPUT)pmu-events/jevents-gen-files
++JEVENTS_SRC_MANIFEST := $(OUTPUT)pmu-events/jevents-src-files
++JEVENTS_EMPTY_SRC_MANIFEST := $(OUTPUT)pmu-events/jevents-empty-src-files
+ 
+-ifeq ($(OUTPUT),)
+-OUT_JSON	:= $(SRC_JSON)
+-ORPHAN_FILES	:=
+-else
+-# Things that need to be built in the OUTPUT directory. Note, ensure
+-# there is a slash after the directory name so that it matches what
+-# $(dir) gives in COPY_RULE.
+-OUT_JSON	:= $(patsubst $(SRC_DIR)/%,$(OUT_DIR)/%,$(SRC_JSON))
+-OUT_DIRS	:= $(sort $(patsubst %/,%,$(dir $(OUT_JSON))))
+-
+-# Things already in the OUTPUT directory
+-CUR_OUT_JSON	:= $(shell [ -d $(OUT_DIR) ] && find $(OUT_DIR) -type f)
+-
+-# Things in the OUTPUT directory but shouldn't be there as computed by
+-# OUT_JSON and GEN_JSON.
+-
+-ORPHAN_FILES	:= $(filter-out $(OUT_JSON) $(GEN_JSON),$(CUR_OUT_JSON))
+-
+-# Message for $(call echo-cmd,mkd). There is already a mkdir message
+-# but it assumes $@ is a file to mkdir the directory for.
+-quiet_cmd_mkd  = MKDIR   $@
+-
+-$(OUT_DIRS):
+-	$(Q)$(call echo-cmd,mkd)mkdir -p $@
+-
+-# Explicitly generate rules to copy SRC_JSON files as $(dir) cannot
+-# apply to $@ in a dependency. Exclude from the copy rules any that
+-# look like they are copying generated json. This happens as a perf
+-# build within the tools/perf directory will leave generated json
+-# files within the tree, these then get picked up by SRC_JSON find.
+-define COPY_RULE
+-$(2): $(1) | $(3)
+-	$$(Q)$$(call echo-cmd,cp)cp $(1) $(2)
+-endef
+-$(foreach src,$(SRC_JSON), \
+-    $(eval dest := $(patsubst $(SRC_DIR)/%,$(OUT_DIR)/%,$(src))) \
+-    $(eval ddir := $(patsubst %/,%,$(dir $(dest)))) \
+-    $(if $(filter $(dest),$(GEN_JSON)),, \
+-        $(eval $(call COPY_RULE,$(src),$(dest),$(ddir))) \
+-    ) \
+-)
++_jevents_dry_run = $(or $(findstring n,$(firstword -$(MAKEFLAGS))),\
++			$(findstring q,$(firstword -$(MAKEFLAGS))),\
++			$(findstring t,$(firstword -$(MAKEFLAGS))))
++
++$(JEVENTS_GEN_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
++	$(if $(_jevents_dry_run),,$(file > $@.tmp,$(subst $(space),$(_jevents_nl),$(strip $(GEN_JSON_REL)))))@if cmp -s $@.tmp $@ 2>/dev/null; then \
++		rm -f $@.tmp; \
++	else \
++		mv -f $@.tmp $@; \
++	fi
++
++$(JEVENTS_SRC_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
++	$(if $(_jevents_dry_run),,$(file > $@.tmp,$(subst $(space),$(_jevents_nl),$(strip $(sort $(SRC_JSON))))))@if cmp -s $@.tmp $@ 2>/dev/null; then \
++		rm -f $@.tmp; \
++	else \
++		mv -f $@.tmp $@; \
++	fi
+ 
+-endif # ifneq ($(OUTPUT),)
++$(JEVENTS_EMPTY_SRC_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
++	$(if $(_jevents_dry_run),,$(file > $@.tmp,$(subst $(space),$(_jevents_nl),$(strip $(sort $(SRC_COMMON_TEST))))))@if cmp -s $@.tmp $@ 2>/dev/null; then \
++		rm -f $@.tmp; \
++	else \
++		mv -f $@.tmp $@; \
++	fi
+ 
+ JEVENTS_PY	=  pmu-events/jevents.py
+ METRIC_PY	=  pmu-events/metric.py
+@@ -200,41 +208,27 @@ $(METRIC_TEST_LOG): $(METRIC_TEST_PY) $(METRIC_PY)
+ TEST_EMPTY_PMU_EVENTS_C = $(OUTPUT)pmu-events/test-empty-pmu-events.c
+ EMPTY_PMU_EVENTS_TEST_LOG = $(OUTPUT)pmu-events/empty-pmu-events.log
+ 
+-$(TEST_EMPTY_PMU_EVENTS_C): $(OUT_JSON) $(GEN_JSON) $(JEVENTS_PY) $(METRIC_PY)
++$(TEST_EMPTY_PMU_EVENTS_C): $(SRC_COMMON_TEST) $(LEGACY_CACHE_JSON) $(JEVENTS_EMPTY_SRC_MANIFEST) $(JEVENTS_PY) $(METRIC_PY)
+ 	$(call rule_mkdir)
+-	$(Q)$(call echo-cmd,gen)$(PYTHON) $(JEVENTS_PY) none none $(OUTPUT)pmu-events/arch $@
++	$(Q)$(call echo-cmd,gen)$(PYTHON) $(JEVENTS_PY) --gen-dir $(GEN_DIR) \
++            --gen-file common/common/legacy-cache.json none none $(SRC_DIR) $@
+ 
+ $(EMPTY_PMU_EVENTS_TEST_LOG): $(EMPTY_PMU_EVENTS_C) $(TEST_EMPTY_PMU_EVENTS_C)
+ 	$(call rule_mkdir)
+ 	$(Q)$(call echo-cmd,test)diff -u $^ 2> $@ || (cat $@ && false)
+ 
+-
+ # Dependencies for jevents.py
+-JEVENTS_DEPS := $(OUT_JSON) $(GEN_JSON) $(JEVENTS_PY) $(METRIC_PY) $(EMPTY_PMU_EVENTS_TEST_LOG) $(METRIC_TEST_LOG) $(JEVENTS_FLAGS_FILE)
+-
+-# If there are orphaned files remove them.
+-ifneq ($(strip $(ORPHAN_FILES)),)
+-.PHONY: prune_orphans
+-
+-# Message for $(call echo-cmd,rm). Generally cleaning files isn't part
+-# of a build step.
+-quiet_cmd_rm = RM      ...$(words $^) orphan file(s)...
+-
+-# The list of files can be long. Remove the $(OUT_DIR)/ prefix, and
+-# restore it with printf, to prevent "Argument list too long"
+-# (see scripts/Makefile.clean).
+-prune_orphans: $(ORPHAN_FILES)
+-	$(Q)$(call echo-cmd,rm)printf '$(OUT_DIR)/%s ' $(patsubst $(OUT_DIR)/%,%,$(ORPHAN_FILES)) | xargs rm -f
+-
+-JEVENTS_DEPS += prune_orphans
+-endif
++JEVENTS_DEPS := $(SRC_JSON) $(GEN_JSON) $(JEVENTS_SRC_MANIFEST) $(JEVENTS_GEN_MANIFEST) \
++		$(JEVENTS_PY) $(METRIC_PY) $(EMPTY_PMU_EVENTS_TEST_LOG) $(METRIC_TEST_LOG) \
++		$(JEVENTS_FLAGS_FILE)
+ 
+ # Finally, the rule to build pmu-events.c using jevents.py. All test
+ # and inputs are dependencies.
+ $(PMU_EVENTS_C): $(JEVENTS_DEPS)
+ 	$(call rule_mkdir)
+ 	$(Q)$(call echo-cmd,gen)$(PYTHON) $(JEVENTS_PY) --compress=$(JEVENTS_COMPRESS_ARG) \
+-            $(JEVENTS_ARCH) $(JEVENTS_MODEL) $(OUT_DIR) $(PMU_EVENTS_C) $(PMU_EVENTS_STRING_C)
++            --gen-dir $(GEN_DIR) --gen-manifest $(JEVENTS_GEN_MANIFEST) \
++            $(JEVENTS_ARCH) $(JEVENTS_MODEL) $(SRC_DIR) $(PMU_EVENTS_C) $(PMU_EVENTS_STRING_C)
+ 
+ $(PMU_EVENTS_STRING_C): $(PMU_EVENTS_C)
+ 	@:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
