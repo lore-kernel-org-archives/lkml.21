@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741869;
-	b=RwgbrE0jWQRcLUT4SHTaiqhj9+/ysPuiuOCKCqkj9JGbklV6pM5nlkTMui9wLSjwsaKZ
-	 /Et8qSa0b2o+eSu0i6TUuA0qEfjeXALkTKBL4MwXWFR3FgXRFL8V+SMeYqOc/6l7kYT13
-	 YiOp1Xk3+H+iVddU/eP6xg7X85Rd4kL63vq2aS6a0xLu7loag647RnyuAQ5pdwIMQiH5f
-	 Y7adgvWoS97cKJ03fVK/PvydXO7JfHeB5XciLQSFIK8tMYb2JfA7Qf2XUzINFNB6SJcoE
-	 ZejoYAzzjQBDHkvyCwIow4eNDu2pfGDcYJl656VVQA4LyMJrsvfFK/jy1CIrnB7GVkQ==
+	t=1796741870;
+	b=ywyszE0E1XZLtXwUax2fEs4gUsqB/jOFwsXUhiUViy2jrpTGP+ris1y6HGDYIWrIQVfB
+	 /aq639IUMkL3bDoBDG5TfzPD24xZxZqqwyOsUpvqUE/BVNgGrGYz+JyOv3350rmNfpNp6
+	 vXCXhJNAPS00vyq9eGlS0E3fYjXNpYhRcRR44eTBs/4pgAVE/HttqdUffB0GqAbLhTu28
+	 pX3r0aLz+SXlkg1IH8MLY+YrVublvWdM9bbBVKVuncWUKHI0DU+HEhxDpAZKi9Fv0nOaI
+	 vMAmHGTcqLg9BGZEcBG/jirACv2aj38RE0Pmi92XI1eikYMOQvr7g57pM2BhlrVNZXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741870;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qaNtHiXB7bWGNjaxXToqmnnfjCbnF9cwrTzth/n6NzM=;
-	b=X11Btq8Tl9/3zUP/kk1hk6mUXZeRczYZRKomLBw36UhWSZnBOYy5qOm2xP53vL6majzf
-	 A6qqF/mVdnLhkiiO1lx8APXNxwL9AEQzOk28fU02DIe1GfGrVHh3QRJKfUE1aLliGrclM
-	 oY4zbwaPPdL8y6CSWkK8N+bj36AsPmcSk1Ja+UZniu89UMHppcynfBG2y4Bwbrs87pTsv
-	 BD3r5R9Z1uuYYgBEWeZMvl2xpBgyLPv17cyOa4zsvU+cMOAV8mwfY4sSwREk0M1FF8YWd
-	 eRqCNI8etD5AlD+C5V7OZF4mPlsuBnGeARygiVCWjm3YE9BoICDpFlOSJ848SGG1u+w==
+	bh=wS/94/R88IzFp9oZuzP6VExAIbewQ1jqGgzPprXUSoQ=;
+	b=vGpklggP8QdRTLDUmfj+FSZJ4mBZ9fpK99XMi1Wj9v023hVFgcZn7vT0e4mpaZwtjTK1
+	 ey5VsjRgaQKHmBMA3U89DhZNniFvkDVB77b6hs36udCa/NGXACwHRhyBPKJ2h5He9xMy4
+	 tA1EHnpVzEftPX2vlmc6rh6Y7lpK35pIU9UUtZOkL6FhWCOrp6dDNT4FAPBAwY7+6z1nf
+	 RIU8wmWgbg/iR21mPxhy+smfWOBOVTQDYLjzgE7nsWvkiDBS6tKGvG/5856rdq6aKXZqc
+	 Lp1ppd4DuJsv0AIGwEllxYxPHddVH9o/49pO0R4tnNb5sGlqIICm9IUZZHwX+/T4Vog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BFF+JHFx;
-	arc=none smtp.remote-ip=209.85.218.71
-Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YVUem63W;
+	arc=none smtp.remote-ip=209.85.208.71
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1CB606A689
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D1CB606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666A4606A687
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 666A4606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BFF+JHFx
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c4d288b67ccso353221666b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:57:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YVUem63W
+Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6bd7b85773fso716342a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:57:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796741868; x=1797346668; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796741869; x=1797346669; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=qaNtHiXB7bWGNjaxXToqmnnfjCbnF9cwrTzth/n6NzM=;
-        b=BFF+JHFxaJdT2lyOUOuTtL46OBrJvDuCNuJFzpOMiK04al9YznRW43QdqiSrJ9qSX4
-         eTdvzjPUjl/ZKkZHirB2lQ2kUt2LzcRUOtCRHT81E93ozwajyvS/ZEcvohNbPXKUw/m0
-         1DCp3CJLQriuZxXt/KLJm42ymrFfT0AfAWKwAlQIatVWBLAlnBIlfr0Dm17+WTzEA4SF
-         CeU7w5UQjYkK1YN65IVBQBCO8Qid7zuEdM/U2V0KFDc8CzGy7EMWrtvgTk+Zb7Q/bgUJ
-         XYzPU2nm9h+FfOqysYuQFaulInDp7Cny7MMT1vZDeuLAZDArBS+8sEe9iqtf6cjUaYRG
-         orMA==
+        bh=wS/94/R88IzFp9oZuzP6VExAIbewQ1jqGgzPprXUSoQ=;
+        b=YVUem63WG/VKPE4MjtmFdVrRYiDJIqFF8QtbAMgDHE62BY7ev8fNpJAmd4iHouTQct
+         HS6UJS7PvBiRvWGT/T3v1VFBT/SEajtSSNy1Sq1lV3xjNV58dMChiwkys6TPJ98v11pU
+         XgAA34degK+V8YtSKIGRw/TVay2stMmuDV/hg37yWcadESzZJnRCZpYzaV1XjQm41MYo
+         mUEgNMgmq5OCoPGYQCe3Pc4zKcwKKNgV7Qp1bpKayxzQ08nP2vmxkgYXoe3V8HgjUky0
+         qMHL80u0tNNFopHP2LXARcKp+SYZqWwuCaOqtbpLEFHY0QERaqMdAsx56Bjs9UHBA5el
+         GOnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796741868; x=1797346668;
+        d=1e100.net; s=20260707; t=1796741869; x=1797346669;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qaNtHiXB7bWGNjaxXToqmnnfjCbnF9cwrTzth/n6NzM=;
-        b=ZcjCOTpXgEtv2M8kf59LRsaKLw+qxPGJed0UGW7k+cwrMvEV5zJbPQDDZtG7gJ3wP9
-         KwWzB/uU/c1kQZ3hjGzgOde6lOk+R6Bzq9hXY8l6qSFUgvh8slH5Rx065KXkA/9GHgym
-         /g5Mchfw0ESwLm80BCIC9wjfDdarR+UZB7c7dQLd6bt1cs6jyEhawd/namT7bIoWQ/KK
-         Yg/1k+/rx9jW+3ZxJ5BkuqarU4p5tf50bY9uCYz+ischQXoVU3OOgUjMwQpwQCni5Vt4
-         accGaPUmtqQ9+Azhglw8b6PnZC56BGO2xWP7u/HNvRkYEAUPfQkG8X+mzzaZcUKfk5W/
-         37EQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpbZay5J+g0zwB/nWD4jc/Qn0VJZ3+k1dmEFOp5TZ9i8CyPSPs6j5ymHOUQsPF5MBwiOlkcdTubl91iSA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH17bneXJfkq0va/jKL0Nd4aCTTBd8fkeWLEFkrtTRI98X1km3f
-	AU/KkTrlPHMTy2StWEOiuiunc7JW9hrXCD0nI6zuzGvp1g6f+WNxNovK6dKj5zty5b76RRC4O6q
-	yCg==
-X-Received: from edbcc13.prod.google.com ([2002:a05:6402:156d:b0:6b8:5ab4:203b])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:42c6:b0:6bc:ab23:98e4
- with SMTP id 4fb4d7f45d1cf-6bd43816548mr3704772a12.6.1796741867442; Tue, 08
- Dec 2026 06:57:47 -0800 (PST)
-Date: Tue, 08 Dec 2026 15:56:49 +0100
+        bh=wS/94/R88IzFp9oZuzP6VExAIbewQ1jqGgzPprXUSoQ=;
+        b=wSgeInnMr7MCWz3ORnJphNEEJaDC1/fJuY9HQ1ZFeMqlnWYxIzAk2II5I6ah8WCpGx
+         lzulo0kX+sS06R2ylDKVmDdZSUYY4mq9nW2twPwbGVynaB+DOPcuFpqNjKFOQ0SA3Ifv
+         wcfx6xJMLsXMrppAKn65bslMnLSnA4PIoVAf7VFqb7AxkoVqFFpDl66CGrtV96ugxsi+
+         gJNaTzTTIHtT88CR7jz5UOAncL++8npa2FiV5AWRLn1cPrKIAuOVkXd7pFbwo590lPR/
+         9Vg9ymztmyhQwnspPhf4QxuqnCI4+WtUklDDXptylAP673gZVHNi2FZ4dFkNqBHZ2CHt
+         Z7qw==
+X-Forwarded-Encrypted: i=1; AL+hErHk2mxemHkJH/1BHSjbCvfK4ustZtx5/URhHWo1vpS7QqCKH6MFpdsczYKJTb1RTLPK1AyVzTnYMDNOVAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6pyEB1xTn1TdPL+XFhtJgeE8syjsv4Y7+PTnc0e3OcOKwCWWe
+	uAI5gLKol39z2x+FNP1BO8R9IhEdpnpUTzrVzU8y3rLDZVRBEhNnJumZ64YYXyBKhDb2fuRNGFl
+	Mww==
+X-Received: from edcms28.prod.google.com ([2002:a05:6402:cc9c:b0:6bd:6fd0:8fbf])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:1941:b0:6bd:2fdd:4d0d
+ with SMTP id 4fb4d7f45d1cf-6bd2fdd4e91mr3825385a12.45.1796741868729; Tue, 08
+ Dec 2026 06:57:48 -0800 (PST)
+Date: Tue, 08 Dec 2026 15:56:50 +0100
 In-Reply-To: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,8 +82,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261208-mte-better-tco-v1-3-58c53f87610a@google.com>
-Subject: [PATCH 3/8] arm64: Skip redundant TCO clear post-kernel entry
+Message-ID: <20261208-mte-better-tco-v1-4-58c53f87610a@google.com>
+Subject: [PATCH 4/8] arm64: Flatten __{get,put}_kernel_nofault()
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
 	Mark Rutland <mark.rutland@arm.com>
@@ -93,56 +93,92 @@ Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-arm-kernel@lists.infrad
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-For performance reasons, kernel entry might skip clearing TCO. Still,
-tasks expecting synchronous uaccess tag faults to be reported (and
-therefore raised) require it to be clear; this is why thread switching
-and MTE enabling functions were calling into mte_disable_tco_entry().
-However, when the kernel itself uses MTE (for KASAN), it must already
-have cleared TCO on kernel entry.
+Commit 94902d849e85 ("arm64: uaccess: avoid blocking within critical
+sections") declared local variables in __{get,put}_kernel_nofault() then
+commit 7fd298d4b39d ("arm64: start using 'asm goto' for put_user()") and
+commit 86a6a68febfc ("arm64: start using 'asm goto' for get_user() when
+available") needed local labels, which can only be declared at the top
+of the macros (where the variables already were).
 
-Use that invariant to skip redundantly clearing TCO and/or checking the
-task's SCTLR. As kasan_hw_tags_enabled() uses a static branch, TCO
-maintenance is completely optimized out the moment HW KASAN is enabled.
+To remedy this, a nested do-while loop was added so that the newly
+introduced labels would be declared first (within their block) while
+leaving the variables declared first in their own. This is superfluous.
+
+Instead, declare the local labels at the top of the outer blocks and
+drop the nested do-whiles. Code gen is unaltered on Clang 21.1. This
+prepares the macros for behavior changes in the next patches.
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- arch/arm64/kernel/mte.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ arch/arm64/include/asm/uaccess.h | 40 +++++++++++++++++-------------------=
+----
+ 1 file changed, 17 insertions(+), 23 deletions(-)
 
-diff --git a/arch/arm64/kernel/mte.c b/arch/arm64/kernel/mte.c
-index a089676e6280..aff4948f5907 100644
---- a/arch/arm64/kernel/mte.c
-+++ b/arch/arm64/kernel/mte.c
-@@ -5,6 +5,7 @@
+diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uacc=
+ess.h
+index fbd848955fb3..63749429356a 100644
+--- a/arch/arm64/include/asm/uaccess.h
++++ b/arch/arm64/include/asm/uaccess.h
+@@ -293,20 +293,17 @@ do {									\
+  */
+ #define __get_kernel_nofault(dst, src, type, err_label)			\
+ do {									\
++	__label__ __gkn_label;						\
+ 	__typeof__(dst) __gkn_dst =3D (dst);				\
+ 	__typeof__(src) __gkn_src =3D (src);				\
+-	do { 								\
+-		__label__ __gkn_label;					\
+-									\
+-		__mte_enable_tco_async();				\
+-		__raw_get_mem("ldr", *((type *)(__gkn_dst)),		\
++	__mte_enable_tco_async();					\
++	__raw_get_mem("ldr", *((type *)(__gkn_dst)),			\
+ 		      (__force type *)(__gkn_src), __gkn_label, K);	\
+-		__mte_disable_tco_async();				\
+-		break;							\
+-	__gkn_label:							\
+-		__mte_disable_tco_async();				\
+-		goto err_label;						\
+-	} while (0);							\
++	__mte_disable_tco_async();					\
++	break;								\
++__gkn_label:								\
++	__mte_disable_tco_async();					\
++	goto err_label;							\
+ } while (0)
 =20
- #include <linux/bitops.h>
- #include <linux/cpu.h>
-+#include <linux/kasan-enabled.h>
- #include <linux/kernel.h>
- #include <linux/mm.h>
- #include <linux/prctl.h>
-@@ -295,7 +296,8 @@ void mte_thread_switch(struct task_struct *next)
- 	mte_update_gcr_excl(next);
+ #define __put_mem_asm(store, reg, x, addr, label, type)			\
+@@ -390,20 +387,17 @@ do {									\
+  */
+ #define __put_kernel_nofault(dst, src, type, err_label)			\
+ do {									\
++	__label__ __pkn_err;						\
+ 	__typeof__(dst) __pkn_dst =3D (dst);				\
+ 	__typeof__(src) __pkn_src =3D (src);				\
+-									\
+-	do {								\
+-		__label__ __pkn_err;					\
+-		__mte_enable_tco_async();				\
+-		__raw_put_mem("str", *((type *)(__pkn_src)),		\
+-			      (__force type *)(__pkn_dst), __pkn_err, K);	\
+-		__mte_disable_tco_async();				\
+-		break;							\
+-	__pkn_err:							\
+-		__mte_disable_tco_async();				\
+-		goto err_label;						\
+-	} while (0);							\
++	__mte_enable_tco_async();					\
++	__raw_put_mem("str", *((type *)(__pkn_src)),			\
++		      (__force type *)(__pkn_dst), __pkn_err, K);	\
++	__mte_disable_tco_async();					\
++	break;								\
++__pkn_err:								\
++	__mte_disable_tco_async();					\
++	goto err_label;							\
+ } while(0)
 =20
- 	/* TCO may not have been disabled on exception entry for the current task=
-. */
--	mte_disable_tco_entry(next);
-+	if (!kasan_hw_tags_enabled())
-+		mte_disable_tco_entry(next);
-=20
- 	if (!system_uses_mte_async_or_asymm_mode())
- 		return;
-@@ -414,7 +416,8 @@ long set_mte_ctrl(struct task_struct *task, unsigned lo=
-ng arg)
- 		mte_update_sctlr_user(task);
- 		mte_update_gcr_excl(task);
- 		update_sctlr_el1(task->thread.sctlr_user);
--		mte_disable_tco_entry(task);
-+		if (!kasan_hw_tags_enabled())
-+			mte_disable_tco_entry(task);
- 		preempt_enable();
- 	}
-=20
+ extern unsigned long __must_check __arch_copy_from_user(void *to, const vo=
+id __user *from, unsigned long n);
 
 --=20
 2.56.1.987.g2ec0ab4260-goog
