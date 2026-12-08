@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735314;
-	b=y8k/LWdHC5Jl9l1uWOjHavf4t9lYNMNdGjXIjP9tY73XoRLbTi/y5eZaCUI92T6rjC62
-	 u/PosMwQEu9NM1/C2SReZFMEpdrE4u664zbCKd7Qkye6Y0yl0I9cK6ZnVA9nx6CS4Rtw9
-	 ugilPjmW9RKF0vSVUOviWrilqZy83RaU7UJnnYJkYvZwKJmpWxd+B5SwfILndu0Rwmz3v
-	 cndkI3W8JQUpGi9nOm0k0tYjhN9tQIlYg+h0+xnFkfG6iIgpFhHWc16X9LCQOTBfoKmOM
-	 pB10yW3O2wXFuUVbsIba1xmRkajG8/B2TS1m5zDUqxzn74rktO+qQcGpfmncuc+FwMQ==
+	t=1796735363;
+	b=GYZy10twqD5tdSGhQRCcpWxDGPwQK6d9DP3Rh3Sq216f81zo/ThR5MEh27D9wWTAn6U5
+	 /mpt/h9R9XkWIlebeX0M9m7QQtKkW2Q3Iq0uuTrQuGLM/MHz+80u3tsFOvLDsss9tL5gG
+	 xm1SOrvnpyxq/q0jubRFl8LmR+AC8A5aW/8+jf7AlTKtwxugqO/yvqOXjuqp92myy2p40
+	 2xhzYQGnH4iw2fXyDEJJjQvzKv2lUiPQiEvSTTVgVNOlY+acdOFJm0UdR6QMp5tHiJy8b
+	 vyRnVVjXkUlPGwsqURG26CJI+tmJ/jYumpCzgpXcW+1Ziy1FcZzSLSE6kIWmfApjDCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735314;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=x76nJAxFLit8IJgI8gGPIpCrt20LrVBqenqta2cHSEQ=;
-	b=FJt6fciUKgpLXdkSCAwFYoQ65adkZuP8Y1rvoO7cB7KVlpx+pRpLmtYp6YxeMpStFXw0
-	 efZm0s2So17lb03Yg9421f7cED2h5OAVqXpYfcthaqzIY7MqJCt4pZLdBInUCeftCCgSe
-	 YLO4PhasEI7kvbpYMsea0qYhA1q9WijhGsdLmnuk9vOvy0xYVvxX3Gmsproestk1jnG9t
-	 pKqGIWep8ackLCxO2E2JSoUtnzVTGXAXsr6pqw1tyWEPnRKinxF2cGG/TQyY4wq0ZHq33
-	 WMyEonE3TX4Uwym1QZPj32/ITynZdOvCh6OOinV+2iNyMQU6UmJYZXle8U5u7uy/AnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735363;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=kxpluZPPIAOIoW9YEQWUf/CJf/twv7fU9a+3y1LMRm8=;
+	b=VoFRr7E97fliAwPu9evWmnid+aMdTftFE+vFFRESUgFHBNEuJr1bwLkvHC6gJVn++ecw
+	 uycBRSeU7KohTg2wfTkeyVGAdizQXZ6FEqbd3CNjMWi7eeVdom+lS4gJODfp/+AHzlBZu
+	 5IsXrtMm/e7IMOewPT/7a1J+0ayF/FgBtsXCvz5NhwmSaOBrmzrCPYFGe/ihL1yNWdBSV
+	 dHyZ0nKcQPVtY5LqMVLMa3fjDcBCTtqF/nzi0DQK9GT5bB+7fDZhQ9Ftc+tKwKnYv9r2z
+	 OQG90YgHbDoIYBNKA99nHvuO9+6l4U1Lyh79SyEhFuqFtJGmnD4A1p4on3XV9uIUoOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LJJqIt6c;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA7B606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA7B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=x76n
-	JAxFLit8IJgI8gGPIpCrt20LrVBqenqta2cHSEQ=; b=LvgS4C5EdTmZZlwRJC7h
-	wTMEMtv/bTGumvT4ZxyRCEPToRTTjEjV+1wl0v7jqAaBYIVqSbo0f0ZeiOxys4+f
-	kqIM2gUtMdsBMvF0MbZ7MkorfoCub6WacEVwcXQZjNaL/LGURQec6/yxrHRUv2JH
-	FY5YY4IR3sH6rJYVYs5IHjLyfVHB7K1ZusjCTyN3SjBZ5gqg3LbeghwIviqNO9ZO
-	codjjSQOOF80VCr2EL9ONVaMRI8VflMPHpYR2YRU0hw9jOCJUH/rB8U+pGlosWbS
-	EIQ3+AmiAAaa4h5DdzBuEvLMxcI60Ok2xd1y3RjXyatDhLN/OMSQ3V39rPv8iLa5
-	6Q==
-Received: (qmail 2313038 invoked from network); 8 Dec 2026 14:08:19 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 14:08:19 +0100
-X-UD-Smtp-Session: l3s3148p1@1ulCCR9ixokujnsb
-Date: Tue, 8 Dec 2026 14:08:19 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Josua Mayer <josua@solid-run.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Phil Blundell <pb@handhelds.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 12/13] mmc: renesas_sdhi: Fix SDIO manual tap correction
- in SDR104 mode
-Message-ID: <axgBPsrL-DnP9gzt@shikoro>
-References: <20261123191703.179283-1-lee@kernel.org>
- <20261123191703.179283-13-lee@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5539606A333
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5539606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LJJqIt6c
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=kxpluZPPIAOIoW9YEQWUf/CJf/twv7fU9a+3y1LMRm8=;
+	b=LJJqIt6c4u3BqtwQcQRS5aQKK7ME5EGqbpDPoiuHxOwFlp2s0keCk3yWVxZsk5n4BFtyR6aCl
+	BjXNXefsSZCtpiUwgTDgIrG/B5Agd68DOpDJYZDhXXuIuU8we7dbyY5LfOhIzhDMmh2lhIanqIm
+	E1dpxL4WS8T2hbWZ//i+TVw=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jkK573XDXzLlSL;
+	Tue,  8 Dec 2026 21:07:39 +0800 (CST)
+Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
+	by mail.maildlp.com (Postfix) with ESMTPS id 6FCC3405A1;
+	Tue,  8 Dec 2026 21:09:13 +0800 (CST)
+Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
+ whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 21:09:11 +0800
+From: Zenghui Yu <yuzenghui@huawei.com>
+To: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
+	<radu@rendec.net>, <sascha.bischoff@arm.com>, <oupton@kernel.org>,
+	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>, Zenghui Yu
+	<yuzenghui@huawei.com>
+Subject: [PATCH v3 1/2] irqchip/gic-v5: Move the ISTE/IST size helpers to the shared header
+Date: Tue, 8 Dec 2026 21:09:03 +0800
+Message-ID: <20261208130904.643-2-yuzenghui@huawei.com>
+X-Mailer: git-send-email 2.23.0.windows.1
+In-Reply-To: <20261208130904.643-1-yuzenghui@huawei.com>
+References: <20261208130904.643-1-yuzenghui@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,65 +74,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vV7pGtcn44NsLJ85"
-Content-Disposition: inline
-In-Reply-To: <20261123191703.179283-13-lee@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemo200006.china.huawei.com (7.152.185.252)
 
---vV7pGtcn44NsLJ85
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Move GICV5_ISTE_SIZE() and GICV5_LINEAR_IST_SIZE() from KVM to arm-gic-v5.h
+so that they can be shared by both the host and KVM code.
 
-On Mon, Nov 23, 2026 at 07:15:56PM +0000, Lee Jones wrote:
-> Commit 30fa7d53afd4 ("mmc: host: renesas_sdhi: Fix incorrect auto
-> retuning for an SDIO card") switched SDIO cards from automatic to manual
-> SCC tap correction so that DAT1 SDIO interrupts would not spuriously
-> shift the sampling tap, but exposed two logic errors in the manual
-> correction path:
+Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
+---
+ arch/arm64/kvm/vgic/vgic-v5-tables.c | 4 ----
+ include/linux/irqchip/arm-gic-v5.h   | 4 ++++
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-These are two seperate issues in my book?
+diff --git a/arch/arm64/kvm/vgic/vgic-v5-tables.c b/arch/arm64/kvm/vgic/vgic-v5-tables.c
+index 8f72704209b0..e82ee8d7f556 100644
+--- a/arch/arm64/kvm/vgic/vgic-v5-tables.c
++++ b/arch/arm64/kvm/vgic/vgic-v5-tables.c
+@@ -75,10 +75,6 @@ static DEFINE_XARRAY(vm_info);
+ #define GICV5_ISTL2E_PRIORITY		GENMASK(15, 11)
+ #define GICV5_ISTL2E_IAFFID		GENMASK(31, 16)
+ 
+-#define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
+-#define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
+-	(BIT(id_bits) * GICV5_ISTE_SIZE(istsz))
+-
+ /*
+  * The LPI and SPI configuration is stored in the 2nd and 3rd 64-bit chunks of
+  * the VMTE (0-based). We call this a section here in an attempt to simplify the
+diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
+index 299e75bc9525..3489e285c90f 100644
+--- a/include/linux/irqchip/arm-gic-v5.h
++++ b/include/linux/irqchip/arm-gic-v5.h
+@@ -252,6 +252,10 @@
+ #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
+ #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
+ 
++#define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
++#define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
++	(BIT(id_bits) * GICV5_ISTE_SIZE(istsz))
++
+ #define GICV5_IRS_IST_CFGR_L2SZ_4K	0b00
+ #define GICV5_IRS_IST_CFGR_L2SZ_16K	0b01
+ #define GICV5_IRS_IST_CFGR_L2SZ_64K	0b10
+-- 
+2.33.0
 
->=20
-> 1. renesas_sdhi_manual_correction() checks !priv->card_is_sdio instead
->    of priv->card_is_sdio before ignoring DAT1 mismatches, so the SDIO
->    DAT1 check never executes for SDIO cards.
-
-Looks correct to me. But I wonder why this if-block returns false (no
-retune) while the comment in renesas_sdhi_sdio_irq() says that it must
-retune when an SDIO irq happens? Shouldn't it return true? Or is the
-comment wrong?
-
-> 2. renesas_sdhi_check_scc_error() already returns early when running in
->    4-tap HS400 mode, yet still passes the hs400_4taps quirk flag as
->    use_4tap to renesas_sdhi_manual_correction(), halving the 8-tap
->    SDR104 and HS200 tap index when writing SH_MOBILE_SDHI_SCC_TAPSET on
->    SoCs with hs400_4taps.
-
-I need a break. I am currently confused why we even have
-sdhi_quirks_4tap_nohs400() if 4taps are only for HS400. That doesn't
-make sense so I am probably missing something I knew a few years ago.
-I'll be back.
-
-
---vV7pGtcn44NsLJ85
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsYAT4ACgkQFA3kzBSg
-KbbiYQ//RW+X0JCLYDzjVDH/3oXUQL/4a6s3+8DAkI/PaE93yVqbuzw/csjUJflD
-625v9DdENqF2ON/42wBjIPDc0qJKjCXxkkPo7f9f6mGnBm65y9vl04zPa6sTB7nG
-THnzQqSLK3Od5TcjuA6wi+gRnTiYSkza9NidUXtuYfFk+qS325F1xhu36Mf3uUzD
-b5CBbIrXXNaoqIuh9TD5kZ9kzZ4YNjrAdfkAXGVvzgsPTZtib7owiIiYv4BQVSOU
-Qkl8TUxay29H75EM5miB+YUddPxHcmyI6/TRBZQE5yvTnZglUpianLmAwABcLnQj
-LYUKZE6IJgY5E4zSv0DtmMRxklTiFgjs2/ktZts7FvaXNQgVQtc90l8pJOKGbC0n
-JiPCmOof5YIXRP4VBB9R8TjdxFz5bPpI5QUv7Ta4eKmMpe5JClkn/zPV+fHbhxnu
-gok7/EtsPsfdZuOAqYIqCvF+PEXpwb6wRR43duBD6NkLOOQfLazxngwU+uh5rOTt
-1aNyLObnevied0mrDg+Rib2ZQVGotxGEHrTzy1YFUNACFMECGSyoX8McB31G5XG5
-J7QArmFusA2kzbPGqbRnyC/a/7utl8zqIeNq7GxpNvksWW2Ijg5Rf2kIQSDDawMv
-29y130eYevmS5cvGu05JiRAcptKtEIw/rhvpabv5qcRHGWqZ+2I=
-=C0Um
------END PGP SIGNATURE-----
-
---vV7pGtcn44NsLJ85--
