@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752718;
-	b=kpPQ8ejguqg/3JoO8uxmJw8sVTvY4TU2Nuc3t0QTy99FycActVS1qPoLYJWuNM3ETq1C
-	 2gvaZ3t5QUy/q0Tl4hwB0SmayfgWJ6yykycwcZoxcJegNuxaBTCr9SMNe31dV1lyqNpFY
-	 7OCa4IAp7XUvL+eIpy3AFEYuXxId4yXBaS/SnS/w6aaXkd9fcWhefpFQMq4buCY1JefDA
-	 pmABqYEJN/PVUn3HpBY5s2dRsI/QHC2p8qflaQl6ftOVAsfPV69sxIDCjPgRyzMsqrmd3
-	 aSu+dAkAZMX94gVp9XoCrsXUiaE2Y1kpwAXktDIMYlDDP3fgXJQoCDbl0AADk+D49VA==
+	t=1796752716;
+	b=okT0qfql3Qn+3S3zh5X2/BmFuTH12rbNgos/QmWeJOy/rwxECv9/pny7mEToJDbyPdTE
+	 d59KXiCFpMg4Stmg6w2gU6nf5FAMlkI80k+c598j+xje/nHyLT251lpkkAf3WhaoMQj/l
+	 MibbHa6iZ4sxRxOtJ9n3FKyRrj5v1SterjvMUvhOUCRJSOBZY00NQT75zaC4hJqHmRSDH
+	 hiuLZK77Cfd6MkzRJnsr/eL33YaLnCSF9hxQIKr7tqu93cphdE9u2ENX6DHLgaJvpG7F2
+	 mBlLLxF2YQVnH+HoI3g+8uUyNBJKexToKKCaQcNBiQ2pfcJRYSTd2uy04JX/s/Fv1mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752716;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tqWNop+79xR5UK5M9zJfgBhv876n4BIQ5lOlDO3iPyI=;
-	b=niA5Fz6w2dH2rgmTGBnVB95i34J7GxynVZ3YOT6ElVSUP2XreiywxRYc1uOTpvIOD4gK
-	 We8IiBozaFJCHIrzm5dwmlG4UIjgxapetwAYAoI37+91zUsCt526PwLqYm/X9V8RutFeU
-	 JYBptJbt+lBvwBAkseJwQeO+NtFRHrzKD7x8QR9Gen8cC941mhThpR6AkUvvZniPJcfoq
-	 TuLriyLGTH8fV/x4EP8tht5xLdTFpmNfVSXwozdapQGr+xkYbjZPK2Ib0GE9pmLl54Yqh
-	 JgauMsXKFDqvHWNY5Iitx6L0+4k6HB2/7HIxPXvZGyEPMkbjNcVKpFb9C+F2aFwahJQ==
+	bh=BJXpZv4M2ZmgqNSZveS31oMzjOcjj9M0Lri8qbqT9dw=;
+	b=b+DadzO6rVDf7LU4eDUaKARmb14AB2SUpYp5wDv1I4U26l3/FzWteneXdkGFfidx0WXE
+	 keugGkjjNIer3p3dI8m/hkq3V6EB16ECn1fiFfrCn6V1mQOWLLo4KN4shudJw4d/Vuxmv
+	 CX3ATwubAULaIe8duBm9oB6/CtvwXUXJfX5pOPSIWUbakG6BUsAc66lmTNCnOKgtjfjCo
+	 AAubybclFYXVZ0ExaU7KPVnEXLV+X5imYugB/YdS07iMxmUIb2Odxr/1elG9AGvNbMmRD
+	 +TQYPVdG7lcsFlzeKEknhp6pyqqirftbjX9tOFp7gne+hmr8M+mK4h75zbxwltTLjvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cdFe+kpr;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XWVmLTJp;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B800606A6B3;
-	Tue,  8 Dec 2026 17:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B800606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81548606A684;
+	Tue,  8 Dec 2026 17:58:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81548606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cdFe+kpr
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XWVmLTJp
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3B6BC1476;
-	Tue,  8 Dec 2026 09:58:34 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 356D21576;
+	Tue,  8 Dec 2026 09:58:32 -0800 (PST)
 Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 426253F86F;
-	Tue,  8 Dec 2026 09:58:35 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3D6203F86F;
+	Tue,  8 Dec 2026 09:58:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796752717; bh=Y48f7N0x+lZhTqcaAbQSRCbB018Wc0mv665veWKxwnk=;
+	t=1796752714; bh=AZ9YawK7iQvsuVN3xjhdVnHWbUTJSylD7P01rr915cs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=cdFe+kprlMSsRMd45WEtAGvGdgDVgQNrWtgNmwTYPW1knpLKLLj5mNlrT6++4KQJG
-	 SxI0PAiU7diQjc4dNOtl0gKABGrhAl8YQM51Nj7kx5yr69aUDZIwJw1xJnOg2msQqL
-	 7Bc5eBv3RWW9j6zixUnpkukWtyTOGl4PGpjDy9EQ=
+	b=XWVmLTJplYvro3kgwkN7GlEGxo6rnTNrZ8zxh/gCebBpt684eMgiAUlOArP6qAo8K
+	 sS/7lhTNEyZdz+QdjyrLckgsqMkqsjAArbY/fZGprB4Gg2OUR60NR3s4gVzyT9Dvyh
+	 dMwCInijX7u4sF5Z1bsRLPqUpSIBhp49EX6pxSLk=
 From: Charvi Mehta <charvi.mehta@arm.com>
 To: linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -56,9 +56,9 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
 	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: [PATCH v2 14/27] media: mali-vpu: handle firmware RPC requests
-Date: Tue,  8 Dec 2026 17:57:27 +0000
-Message-ID: <20261208175752.2626037-15-charvi.mehta@arm.com>
+Subject: [PATCH v2 13/27] media: mali-vpu: add firmware message transport
+Date: Tue,  8 Dec 2026 17:57:26 +0000
+Message-ID: <20261208175752.2626037-14-charvi.mehta@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208175752.2626037-1-charvi.mehta@arm.com>
 References: <20261208175752.2626037-1-charvi.mehta@arm.com>
@@ -73,494 +73,691 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Handle firmware requests for debug output and memory allocation,
-resizing and release. Track allocations by firmware virtual address
-and release outstanding allocations during firmware teardown.
+Add transport support for exchanging messages with the firmware over
+the shared circular message queues.
 
-Flag resize and free requests so the caller can invalidate cached
-firmware MMU translations before resuming execution.
+Provide helpers for submitting job, ping and state-change requests and
+for parsing firmware state-change, error, job, switch and pong responses.
+Validate queue positions and message boundaries, and synchronize
+the shared pages around CPU and device access.
+
+Track outstanding state-change requests and reject responses when no
+request is pending.
+
+This provides the common message transport needed by the subsequent
+firmware execution and scheduler support.
 
 Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
 ---
- .../platform/arm/mali-vpu/mali-vpu-firmware.c | 296 ++++++++++++++++++
- .../platform/arm/mali-vpu/mali-vpu-firmware.h |  12 +
- .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   |  53 ++++
- 3 files changed, 361 insertions(+)
+ .../platform/arm/mali-vpu/mali-vpu-firmware.c | 380 ++++++++++++++++++
+ .../platform/arm/mali-vpu/mali-vpu-firmware.h |  85 ++++
+ .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   | 144 +++++++
+ 3 files changed, 609 insertions(+)
 
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-index d74d2674e72be..adc79a7cff87c 100644
+index 23fb4eb24d8f7..d74d2674e72be 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-@@ -7,6 +7,8 @@
- #include <linux/dma-mapping.h>
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include <linux/device.h>
++#include <linux/dma-mapping.h>
  #include <linux/err.h>
  #include <linux/errno.h>
-+#include <linux/math.h>
-+#include <linux/sizes.h>
  #include <linux/string.h>
- 
- #include "mali-vpu-firmware.h"
-@@ -15,6 +17,7 @@
- #include "mali-vpu-protocol-def-v3.h"
- 
- #define MALI_VPU_FW_MAX_CORES 8
-+#define MALI_VPU_RPC_VA_GRANULE SZ_16M
- 
- static int mali_vpu_fw_get_region(enum mali_vpu_fw_region region,
- 				  mali_vpu_mmu_va *begin, mali_vpu_mmu_va *end)
-@@ -80,6 +83,14 @@ static int mali_vpu_fw_get_region(enum mali_vpu_fw_region region,
- 		*begin = MVE_MEM_REGION_FW_INSTANCE7_ADDR_BEGIN;
- 		*end = MVE_MEM_REGION_FW_INSTANCE7_ADDR_END;
- 		break;
-+	case MALI_VPU_FW_REGION_PROTECTED:
-+		*begin = MVE_MEM_REGION_PROTECTED_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_PROTECTED_ADDR_END;
-+		break;
-+	case MALI_VPU_FW_REGION_FRAMEBUF:
-+		*begin = MVE_MEM_REGION_FRAMEBUF_ADDR_BEGIN;
-+		*end = MVE_MEM_REGION_FRAMEBUF_ADDR_END;
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -359,6 +370,7 @@ int mali_vpu_fw_construct(struct mali_vpu_fw *fw, const struct mali_vpu_fw_bin *
- 	fw->dev = dev;
- 	fw->mmu = mmu;
- 	fw->ncores = ncores;
-+	hash_init(fw->rpc_mem);
- 
- 	/* Initialise firmware core and protocol regions */
- 	ret = mali_vpu_fw_map_core_regions(fw, fw_bin);
-@@ -382,11 +394,21 @@ int mali_vpu_fw_construct(struct mali_vpu_fw *fw, const struct mali_vpu_fw_bin *
- 
- void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw)
- {
-+	struct mali_vpu_mmu_pages *pages;
-+	struct hlist_node *tmp;
-+	unsigned int bkt;
-+
- 	if (!fw)
- 		return;
- 
- 	mali_vpu_fw_unmap_protocol(fw);
+@@ -388,3 +389,382 @@ void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw)
  	mali_vpu_fw_unmap_core_regions(fw);
-+
-+	hash_for_each_safe(fw->rpc_mem, bkt, tmp, pages, node) {
-+		hash_del(&pages->node);
-+		mali_vpu_mmu_free_pages(pages);
-+	}
-+
  	memset(fw, 0, sizeof(*fw));
  }
- 
-@@ -768,3 +790,277 @@ int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg)
- 
- 	return ret;
- }
 +
-+static void mali_vpu_fw_dbg_rpc(struct mali_vpu_fw *fw, const char *direction,
-+				const struct mve_rpc_communication_area *rpc)
++/*
++ * Read arbitrary byte count from circular u32 queue payload area.
++ * Return new read position in the queue.
++ */
++static u16 mali_vpu_fw_read32n(u32 *src, u16 offset, u32 *dst, size_t size)
 +{
-+	dev_dbg(fw->dev, "rpc %s: state=%u call_id=%u size=%u\n",
-+		direction, rpc->state, rpc->call_id, rpc->size);
++	u32 v;
++
++	for (; size >= sizeof(u32); size -= sizeof(u32)) {
++		*dst++ = READ_ONCE(src[offset]);
++		offset = (offset + 1) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
++	}
++
++	if (size) {
++		v = READ_ONCE(src[offset]);
++		memcpy(dst, &v, size);
++		offset = (offset + 1) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
++	}
++
++	return offset;
 +}
 +
-+static struct mali_vpu_mmu_pages *mali_vpu_find_pages(struct mali_vpu_fw *fw,
-+						      mali_vpu_mmu_va va)
++static int mali_vpu_fw_read_msg(struct mali_vpu_fw *fw,
++				struct mali_vpu_fw_proto_page *host_page,
++				struct mali_vpu_fw_proto_page *mve_page,
++				u16 *code, void *payload, size_t *size)
 +{
-+	struct mali_vpu_mmu_pages *pages;
++	struct mve_comm_area_host *host = host_page->cpu;
++	struct mve_comm_area_mve *mve = mve_page->cpu;
++	struct mve_msg_header hdr;
++	u16 rpos, out_wpos;
++	ssize_t capacity;
 +
-+	hash_for_each_possible(fw->rpc_mem, pages, node, va) {
-+		if (pages->va == va)
-+			return pages;
-+	}
++	if (!host || !mve)
++		return -EINVAL;
 +
-+	return NULL;
-+}
-+
-+static mali_vpu_mmu_va
-+mali_vpu_rpc_mem_resize(struct mali_vpu_fw *fw,
-+			const struct mve_rpc_communication_area *rpc_area)
-+{
-+	const union mve_rpc_params *p = &rpc_area->params;
-+	struct mali_vpu_mmu_pages *pages;
-+	mali_vpu_mmu_va va = 0;
-+	int ret;
-+
-+	pages = mali_vpu_find_pages(fw, p->mem_resize.ve_pointer);
-+	if (pages) {
-+		size_t npages;
-+
-+		/* Resize the allocated pages. */
-+		npages = DIV_ROUND_UP_ULL(p->mem_resize.new_size, MALI_VPU_PAGE_SIZE);
-+		ret = mali_vpu_mmu_resize_pages(pages, npages);
-+		if (ret) {
-+			dev_warn(fw->dev,
-+				 "failed to resize RPC mapped pages. ret=%d\n",
-+				 ret);
-+			goto err;
-+		}
-+
-+		va = pages->va;
-+	} else {
-+		dev_warn(fw->dev, "could not find pages for RPC resize. va=0x%x\n",
-+			 p->mem_resize.ve_pointer);
-+	}
-+
-+	dev_dbg(fw->dev, "RPC resize memory. va=0x%x, new_size=%u\n",
-+		p->mem_resize.ve_pointer, p->mem_resize.new_size);
-+
-+err:
-+	/*
-+	 * The memory RPC ABI returns the resulting firmware VA. Firmware treats
-+	 * a zero VA as allocation failure and reports MVE_ERROR_OUT_OF_MEMORY.
-+	 * The RPC itself was still handled successfully.
-+	 */
-+	return va;
-+}
-+
-+static mali_vpu_mmu_va
-+mali_vpu_rpc_mem_alloc(struct mali_vpu_fw *fw,
-+		       const struct mve_rpc_communication_area *rpc_area)
-+{
-+	const union mve_rpc_params *p = &rpc_area->params;
-+	enum mali_vpu_fw_region region;
-+	struct mali_vpu_mmu_pages *pages;
-+	size_t npages, max_pages;
-+	mali_vpu_mmu_va end, begin = 0;
-+	int ret;
-+
-+	if (!p->mem_alloc.size ||
-+	    p->mem_alloc.size > p->mem_alloc.max_size) {
-+		dev_warn(fw->dev,
-+			 "invalid RPC allocation:size=%u max_size=%u alignment=%u\n",
-+			 p->mem_alloc.size, p->mem_alloc.max_size,
-+			 p->mem_alloc.log2_alignment);
-+		goto err;
-+	}
-+
-+	switch (p->mem_alloc.region) {
-+	case MVE_MEM_REGION_PROTECTED:
-+		region = MALI_VPU_FW_REGION_PROTECTED;
-+		break;
-+	case MVE_MEM_REGION_OUTBUF:
-+		region = MALI_VPU_FW_REGION_FRAMEBUF;
-+		break;
-+	default:
-+		dev_err(fw->dev,
-+			"unsupported RPC mem alloc region. region=%u\n",
-+			p->mem_alloc.region);
-+		goto err;
-+	}
-+
-+	ret = mali_vpu_fw_get_region(region, &begin, &end);
-+	if (ret)
-+		goto err;
-+
-+	if (p->mem_alloc.max_size > (end - begin)) {
-+		dev_warn(fw->dev, "RPC allocation exceeds region size: max_size=%u\n",
-+			 p->mem_alloc.max_size);
-+		begin = 0;
-+		goto err;
-+	}
-+
-+	npages = DIV_ROUND_UP(p->mem_alloc.size, MALI_VPU_PAGE_SIZE);
-+	max_pages = DIV_ROUND_UP(p->mem_alloc.max_size, MALI_VPU_PAGE_SIZE);
-+
-+	pages = mali_vpu_mmu_alloc_pages(fw->dev, npages, max_pages);
-+	if (IS_ERR(pages)) {
-+		begin = 0;
-+		goto err;
-+	}
-+
-+	ret = -EINVAL;
-+	/*
-+	 * Each retry moves the base closer to the region end. Check that
-+	 * the full reservation, including slots for later growth, fits.
-+	 */
-+	while (begin < end &&
-+	       pages->capacity <= (end - begin) / MALI_VPU_PAGE_SIZE) {
-+		ret = mali_vpu_mmu_map_pages(fw->mmu, begin, pages,
-+					     MALI_VPU_ATTR_SHARED_RW,
-+					     MALI_VPU_ACCESS_READ_WRITE);
-+		if (!ret)
-+			break;
-+
-+		begin += MALI_VPU_RPC_VA_GRANULE;
-+	}
-+
-+	if (ret) {
-+		dev_err(fw->dev,
-+			"failed to find memory region for RPC alloc.\n");
-+		mali_vpu_mmu_free_pages(pages);
-+		begin = 0;
-+		goto err;
-+	}
-+
-+	hash_add(fw->rpc_mem, &pages->node, pages->va);
-+	begin = pages->va;
-+
-+	dev_dbg(fw->dev,
-+		"RPC alloc memory. size=%u, max_size=%u, region=%u, npages=%zu, begin=0x%x\n",
-+		p->mem_alloc.size, p->mem_alloc.max_size, p->mem_alloc.region, npages, begin);
-+
-+err:
-+	/* Firmware treats a zero VA as allocation failure. */
-+	return begin;
-+}
-+
-+static void mali_vpu_rpc_mem_free(struct mali_vpu_fw *fw,
-+				  const struct mve_rpc_communication_area *rpc_area)
-+{
-+	const union mve_rpc_params *p = &rpc_area->params;
-+	struct mali_vpu_mmu_pages *pages;
-+
-+	pages = mali_vpu_find_pages(fw, p->mem_free.ve_pointer);
-+	if (pages) {
-+		hash_del(&pages->node);
-+		mali_vpu_mmu_free_pages(pages);
-+	} else {
-+		dev_warn(fw->dev,
-+			 "could not find pages for RPC free. va=0x%x\n",
-+			 p->mem_free.ve_pointer);
-+	}
-+
-+	dev_dbg(fw->dev, "RPC free memory. va=0x%x\n", p->mem_free.ve_pointer);
-+}
-+
-+int mali_vpu_fw_handle_rpc(struct mali_vpu_fw *fw, bool *flush_mmu)
-+{
-+	struct mve_rpc_communication_area *rpc_area = fw->rpc.cpu;
-+	u32 rsp = 0, rsp_size = 0;
-+	int ret = 0;
-+
-+	if (flush_mmu)
-+		*flush_mmu = false;
-+
-+	dma_sync_single_for_cpu(fw->dev, fw->rpc.dma, sizeof(*rpc_area),
++	dma_sync_single_for_cpu(fw->dev, mve_page->dma, MALI_VPU_PAGE_SIZE,
 +				DMA_FROM_DEVICE);
 +
-+	if (READ_ONCE(rpc_area->state) == MVE_RPC_STATE_PARAM) {
-+		/*
-+		 * Firmware publishes param only after writing the RPC request.
-+		 */
-+		dma_rmb();
++	rpos = READ_ONCE(host->out_rpos);
++	out_wpos = READ_ONCE(mve->out_wpos);
 +
-+		ret = 1;
++	if (rpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS ||
++	    out_wpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS)
++		return -EPROTO;
 +
-+		mali_vpu_fw_dbg_rpc(fw, "fw->host", rpc_area);
++	/* Calculate how much data that is available in the buffer. */
++	capacity = out_wpos - rpos;
++	if (capacity < 0)
++		capacity += MVE_COMM_QUEUE_SIZE_IN_WORDS;
 +
-+		switch (rpc_area->call_id) {
-+		case MVE_RPC_FUNCTION_DEBUG_PRINTF: {
-+			if (!rpc_area->size ||
-+			    rpc_area->size > sizeof(rpc_area->params.debug_print.string)) {
-+				ret = -EPROTO;
-+				break;
-+			}
++	if (capacity <= 0)
++		return 0;
 +
-+			const char *s = rpc_area->params.debug_print.string;
-+			size_t len = strnlen(s, rpc_area->size);
++	/* Firmware publishes out_wpos after writing the message. */
++	dma_rmb();
 +
-+			/* Strip trailing characters */
-+			while (len && (s[len - 1] == '\n' || s[len - 1] == '\r'))
-+				len--;
++	rpos = mali_vpu_fw_read32n(mve->out_data, rpos, (u32 *)&hdr, sizeof(hdr));
 +
-+			dev_info(fw->dev,
-+				 "firmware DEBUG Print: %.*s\n", (int)len, s);
-+			break;
++	/* Make sure there is enough space for both header and message. */
++	capacity -= DIV_ROUND_UP(sizeof(hdr) + hdr.size, sizeof(u32));
++	if (capacity < 0) {
++		dev_err(fw->dev,
++			"fw msg larger than capacity code=%u size=%u, wpos=%u, rpos=%u\n",
++			hdr.code, hdr.size, out_wpos, rpos);
++		return -EPROTO;
++	}
++
++	if (hdr.size > *size)
++		return -EMSGSIZE;
++
++	rpos = mali_vpu_fw_read32n(mve->out_data, rpos,
++				   (u32 *)payload, hdr.size);
++
++	/*
++	 * Finish reading the message before publishing updated consumed queue
++	 * positions to the firmware.
++	 */
++	dma_mb();
++	WRITE_ONCE(host->out_rpos, rpos);
++
++	dma_sync_single_for_device(fw->dev,
++				   host_page->dma + offsetof(struct mve_comm_area_host, out_rpos),
++				   sizeof(host->out_rpos), DMA_TO_DEVICE);
++
++	*code = hdr.code;
++	*size = hdr.size;
++
++	return 1;
++}
++
++/*
++ * Write arbitrary byte count to circular u32 queue payload area.
++ * Return new write position in the queue.
++ */
++static u16 mali_vpu_fw_write32n(u32 *dst, u16 offset, const u32 *src, size_t size)
++{
++	u32 v;
++
++	for (; size >= sizeof(u32); size -= sizeof(u32)) {
++		WRITE_ONCE(dst[offset], *src++);
++		offset = (offset + 1) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
++	}
++
++	if (size) {
++		v = 0;
++		memcpy(&v, src, size);
++		WRITE_ONCE(dst[offset], v);
++		offset = (offset + 1) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
++	}
++
++	return offset;
++}
++
++static int mali_vpu_fw_write_msg(struct mali_vpu_fw *fw,
++				 struct mali_vpu_fw_proto_page *host_page,
++				 struct mali_vpu_fw_proto_page *mve_page,
++				 u16 code, const void *payload, size_t size)
++{
++	struct mve_comm_area_host *host = host_page->cpu;
++	struct mve_comm_area_mve *mve = mve_page->cpu;
++	struct mve_msg_header hdr = { .code = code, .size = size};
++	u16 wpos, in_rpos;
++	int capacity;
++
++	if (!host || !mve)
++		return -EINVAL;
++
++	dma_sync_single_for_cpu(fw->dev,
++				mve_page->dma + offsetof(struct mve_comm_area_mve, in_rpos),
++				sizeof(mve->in_rpos), DMA_FROM_DEVICE);
++
++	wpos = READ_ONCE(host->in_wpos);
++	in_rpos = READ_ONCE(mve->in_rpos);
++
++	if (wpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS || in_rpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS)
++		return -EPROTO;
++
++	/* Calculate how much space that is available in the buffer. */
++	capacity = in_rpos - wpos;
++	if (capacity <= 0)
++		capacity += MVE_COMM_QUEUE_SIZE_IN_WORDS;
++
++	/* Make sure there is enough space for both header and message. */
++	capacity -= DIV_ROUND_UP(sizeof(hdr) + size, sizeof(u32));
++	if (capacity <= 0)
++		return -ENOMEM;
++
++	wpos = mali_vpu_fw_write32n(host->in_data, wpos, (const u32 *)&hdr, sizeof(hdr));
++	wpos = mali_vpu_fw_write32n(host->in_data, wpos, (const u32 *)payload, size);
++
++	/*
++	 * Publish the producer position only after the complete message has
++	 * been written.
++	 */
++	dma_wmb();
++	WRITE_ONCE(host->in_wpos, wpos);
++
++	dma_sync_single_for_device(fw->dev, host_page->dma, sizeof(*host), DMA_TO_DEVICE);
++
++	return 0;
++}
++
++static size_t mali_vpu_get_capacity_bytes(int rpos, int wpos)
++{
++	ssize_t capacity;
++
++	capacity = wpos - rpos;
++	if (capacity < 0)
++		capacity += MVE_COMM_QUEUE_SIZE_IN_WORDS;
++
++	return capacity * sizeof(u32);
++}
++
++static void mali_vpu_fw_print_debug(struct mali_vpu_fw *fw)
++{
++	struct mve_comm_area_host *host = fw->msg_host.cpu;
++	struct mve_comm_area_mve *mve = fw->msg_mve.cpu;
++	struct mve_msg_header hdr;
++	u16 rpos, wpos;
++	size_t capacity;
++
++	dma_sync_single_for_cpu(fw->dev, fw->msg_mve.dma, MALI_VPU_PAGE_SIZE,
++				DMA_FROM_DEVICE);
++
++	dev_dbg(fw->dev,
++		"dump message q. host={out_rpos=%u, in_wpos=%u}, mve={out_wpos=%u, in_rpos=%u}\n",
++		host->out_rpos, host->in_wpos, mve->out_wpos, mve->in_rpos);
++
++	rpos = READ_ONCE(host->out_rpos);
++	wpos = READ_ONCE(mve->out_wpos);
++
++	if (rpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS ||
++	    wpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS)
++		return;
++
++	/* Firmware publishes out_wpos after writing the message. */
++	dma_rmb();
++
++	while ((capacity = mali_vpu_get_capacity_bytes(rpos, wpos)) >= sizeof(hdr)) {
++		unsigned int pos;
++
++		pos = mali_vpu_fw_read32n(mve->out_data, rpos, (u32 *)&hdr, sizeof(hdr));
++
++		dev_dbg(fw->dev,
++			"queue={rpos=%u, wpos=%u, capacity=%zu}, msg={code=%u, size=%u}\n",
++			rpos, wpos, capacity, hdr.code, hdr.size);
++
++		capacity = mali_vpu_get_capacity_bytes(pos, wpos);
++		if (hdr.size > capacity) {
++			dev_dbg(fw->dev,
++				"size is larger than capacity. capacity=%zu, size=%u.\n",
++				capacity, hdr.size);
++			return;
 +		}
-+		case MVE_RPC_FUNCTION_MEM_ALLOC: {
-+			rsp_size = sizeof(rsp);
-+			if (rpc_area->size != sizeof(rpc_area->params.mem_alloc)) {
-+				ret = -EPROTO;
-+				break;
-+			}
 +
-+			rsp = mali_vpu_rpc_mem_alloc(fw, rpc_area);
-+			break;
-+		}
-+		case MVE_RPC_FUNCTION_MEM_RESIZE: {
-+			rsp_size = sizeof(rsp);
-+			if (rpc_area->size != sizeof(rpc_area->params.mem_resize)) {
-+				ret = -EPROTO;
-+				break;
-+			}
++		rpos = (pos + DIV_ROUND_UP(hdr.size, sizeof(u32))) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
++	}
++}
 +
-+			rsp = mali_vpu_rpc_mem_resize(fw, rpc_area);
-+			if (flush_mmu)
-+				*flush_mmu = true;
-+			break;
-+		}
-+		case MVE_RPC_FUNCTION_MEM_FREE: {
-+			if (rpc_area->size != sizeof(rpc_area->params.mem_free)) {
-+				ret = -EPROTO;
-+				break;
-+			}
++int mali_vpu_fw_send_job(struct mali_vpu_fw *fw, u16 cores, u16 frames)
++{
++	struct mve_request_job job = {
++		.cores = cores,
++		.frames = frames,
++		.flags = 0,
++	};
 +
-+			mali_vpu_rpc_mem_free(fw, rpc_area);
-+			if (flush_mmu)
-+				*flush_mmu = true;
++	return mali_vpu_fw_write_msg(fw, &fw->msg_host, &fw->msg_mve,
++				     MVE_REQUEST_CODE_JOB, &job, sizeof(job));
++}
++
++int mali_vpu_fw_send_ping(struct mali_vpu_fw *fw)
++{
++	return mali_vpu_fw_write_msg(fw, &fw->msg_host, &fw->msg_mve,
++				     MVE_REQUEST_CODE_PING, NULL, 0);
++}
++
++int mali_vpu_fw_send_state_change(struct mali_vpu_fw *fw, enum mali_vpu_fw_state state)
++{
++	u16 code;
++	int ret;
++
++	switch (state) {
++	case MALI_VPU_FW_STATE_STOPPED:
++		code = MVE_REQUEST_CODE_STOP;
++		break;
++	case MALI_VPU_FW_STATE_RUNNING:
++		code = MVE_REQUEST_CODE_GO;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	ret = mali_vpu_fw_write_msg(fw, &fw->msg_host, &fw->msg_mve, code, NULL, 0);
++	if (!ret)
++		fw->pending_response_count++;
++
++	return ret;
++}
++
++int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg)
++{
++	u16 code;
++	union {
++		struct mve_response_state_change state_change;
++		struct mve_response_error error;
++	} fw_msg = {};
++	size_t size = sizeof(fw_msg);
++	int ret;
++
++	if (!fw || !msg)
++		return -EINVAL;
++
++	ret = mali_vpu_fw_read_msg(fw, &fw->msg_host, &fw->msg_mve, &code,
++				   &fw_msg, &size);
++	if (ret <= 0)
++		return ret; /* 0 = no msg, <0 = error */
++
++	memset(msg, 0, sizeof(*msg));
++
++	switch (code) {
++	case MVE_RESPONSE_CODE_SWITCHED_IN:
++		msg->code = MALI_VPU_FW_CODE_SWITCH_IN;
++		break;
++	case MVE_RESPONSE_CODE_SWITCHED_OUT:
++		msg->code = MALI_VPU_FW_CODE_SWITCH_OUT;
++		break;
++	case MVE_RESPONSE_CODE_JOB_DEQUEUED:
++		msg->code = MALI_VPU_FW_CODE_JOB;
++		break;
++	case MVE_RESPONSE_CODE_PONG:
++		msg->code = MALI_VPU_FW_CODE_PONG;
++		break;
++	case MVE_RESPONSE_CODE_IDLE:
++		msg->code = MALI_VPU_FW_CODE_IDLE;
++		break;
++	case MVE_RESPONSE_CODE_STATE_CHANGE: {
++		if (size != sizeof(fw_msg.state_change))
++			return -EPROTO;
++
++		msg->code = MALI_VPU_FW_CODE_STATE_CHANGE;
++
++		switch (fw_msg.state_change.new_state) {
++		case MVE_STATE_STOPPED:
++			msg->data.state = MALI_VPU_FW_STATE_STOPPED;
 +			break;
-+		}
++		case MVE_STATE_RUNNING:
++			msg->data.state = MALI_VPU_FW_STATE_RUNNING;
++			break;
 +		default:
-+			dev_warn_ratelimited(fw->dev,
-+					     "unsupported RPC request. call_id=%u\n",
-+					     rpc_area->call_id);
-+			ret = -EOPNOTSUPP;
++			return -EPROTO;
++		}
++
++		if (fw->pending_response_count == 0)
++			return -EPROTO;
++
++		fw->pending_response_count--;
++		break;
++	}
++	case MVE_RESPONSE_CODE_ERROR: {
++		size_t message_offset = offsetof(struct mve_response_error, message);
++		size_t message_size;
++
++		if (size < message_offset + 1 || size > sizeof(fw_msg.error))
++			return -EPROTO;
++
++		message_size = size - message_offset;
++		if (fw_msg.error.message[message_size - 1] != '\0')
++			return -EPROTO;
++
++		msg->code = MALI_VPU_FW_CODE_ERROR;
++
++		switch (fw_msg.error.error_code) {
++		case MVE_ERROR_ABORT:
++			msg->data.error.error_code = MALI_VPU_FW_ERROR_ABORT;
++			break;
++		case MVE_ERROR_OUT_OF_MEMORY:
++			msg->data.error.error_code = MALI_VPU_FW_ERROR_OUT_OF_MEMORY;
++			break;
++		case MVE_ERROR_ASSERT:
++			msg->data.error.error_code = MALI_VPU_FW_ERROR_ASSERT;
++			break;
++		case MVE_ERROR_UNSUPPORTED:
++			msg->data.error.error_code = MALI_VPU_FW_ERROR_UNSUPPORTED;
++			break;
++		case MVE_ERROR_INVALID_BUFFER:
++			msg->data.error.error_code = MALI_VPU_FW_ERROR_INVALID_BUFFER;
++			break;
++		case MVE_ERROR_INVALID_STATE:
++			msg->data.error.error_code = MALI_VPU_FW_ERROR_INVALID_STATE;
++			break;
++		case MVE_ERROR_WATCHDOG:
++			msg->data.error.error_code = MALI_VPU_FW_ERROR_WATCHDOG;
++			break;
++		default:
++			msg->data.error.error_code = MALI_VPU_FW_ERROR_UNKNOWN;
++			dev_warn(fw->dev, "unsupported fw error code. code=%u.\n",
++				 fw_msg.error.error_code);
 +			break;
 +		}
 +
-+		/* ALLOC and RESIZE return the resulting VA, or zero on failure. */
-+		if (rsp_size)
-+			rpc_area->params.data[0] = rsp;
-+		rpc_area->size = rsp_size;
++		strscpy(msg->data.error.message, fw_msg.error.message,
++			min(sizeof(msg->data.error.message), sizeof(fw_msg.error.message)));
 +
-+		/*
-+		 * Make sure the whole RPC message body has been written before
-+		 * the RPC message area is returned to the firmware.
-+		 */
-+		dma_wmb();
-+		WRITE_ONCE(rpc_area->state, MVE_RPC_STATE_RETURN);
-+
-+		dma_sync_single_for_device(fw->dev, fw->rpc.dma,
-+					   sizeof(*rpc_area), DMA_TO_DEVICE);
-+
-+		/* Log RPC response. */
-+		mali_vpu_fw_dbg_rpc(fw, "host->fw", rpc_area);
++		break;
++	}
++	default:
++		dev_warn(fw->dev,
++			 "unknown fw message code. code=%u, size=%zu.\n",
++			 code, size);
++		msg->code = MALI_VPU_FW_CODE_UNKNOWN;
++		mali_vpu_fw_print_debug(fw);
++		break;
 +	}
 +
 +	return ret;
 +}
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-index 93914c0b25fbd..a69d4eb4a1419 100644
+index a40928db774f0..93914c0b25fbd 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-@@ -6,8 +6,10 @@
- #ifndef __MALI_VPU_FIRMWARE_H__
- #define __MALI_VPU_FIRMWARE_H__
+@@ -15,6 +15,85 @@ struct mali_vpu_mmu;
+ struct mali_vpu_fw_bin;
+ struct mali_vpu_mmu_pages;
  
-+#include <linux/hashtable.h>
- #include <linux/types.h>
- 
-+#define MALI_VPU_FW_HTABLE_BITS 3
- #define MALI_VPU_FW_TEXT_BASE_ADDR 0x1000u
- 
- struct device;
-@@ -111,6 +113,8 @@ struct mali_vpu_fw_msg {
-  * @MALI_VPU_FW_REGION_CORE_5: Firmware instance region for core 5.
-  * @MALI_VPU_FW_REGION_CORE_6: Firmware instance region for core 6.
-  * @MALI_VPU_FW_REGION_CORE_7: Firmware instance region for core 7.
-+ * @MALI_VPU_FW_REGION_PROTECTED: Protected firmware memory region.
-+ * @MALI_VPU_FW_REGION_FRAMEBUF: Frame-buffer memory region.
-  */
- enum mali_vpu_fw_region {
- 	MALI_VPU_FW_REGION_MSG_HOST,
-@@ -130,6 +134,9 @@ enum mali_vpu_fw_region {
- 	MALI_VPU_FW_REGION_CORE_5,
- 	MALI_VPU_FW_REGION_CORE_6,
- 	MALI_VPU_FW_REGION_CORE_7,
++/**
++ * enum mali_vpu_fw_state - Firmware execution state.
++ * @MALI_VPU_FW_STATE_STOPPED: Firmware is STOPPED.
++ * @MALI_VPU_FW_STATE_RUNNING: Firmware is RUNNING.
++ */
++enum mali_vpu_fw_state {
++	MALI_VPU_FW_STATE_STOPPED,
++	MALI_VPU_FW_STATE_RUNNING
++};
 +
-+	MALI_VPU_FW_REGION_PROTECTED,
-+	MALI_VPU_FW_REGION_FRAMEBUF,
- };
- 
++/**
++ * struct mali_vpu_fw_job - Job request.
++ * @cores: Number for cores to use.
++ * @frames: Number of frames to process before job is switched out.
++ */
++struct mali_vpu_fw_job {
++	unsigned int cores;
++	unsigned int frames;
++};
++
++/**
++ * struct mali_vpu_fw_error - Firmware error message.
++ * @error_code: What kind of error that was reported.
++ * @message: Error message string.
++ */
++struct mali_vpu_fw_error {
++	enum {
++		MALI_VPU_FW_ERROR_UNKNOWN,
++		MALI_VPU_FW_ERROR_ABORT,
++		MALI_VPU_FW_ERROR_OUT_OF_MEMORY,
++		MALI_VPU_FW_ERROR_ASSERT,
++		MALI_VPU_FW_ERROR_UNSUPPORTED,
++		MALI_VPU_FW_ERROR_INVALID_BUFFER,
++		MALI_VPU_FW_ERROR_INVALID_STATE,
++		MALI_VPU_FW_ERROR_WATCHDOG
++	} error_code;
++	char message[128];
++};
++
++/**
++ * enum mali_vpu_fw_code - Driver representation of firmware messages.
++ * @MALI_VPU_FW_CODE_ERROR: Firmware reported fatal error.
++ * @MALI_VPU_FW_CODE_JOB: Firmware dequeued a job.
++ * @MALI_VPU_FW_CODE_PING: Ping request sent to firmware.
++ * @MALI_VPU_FW_CODE_PONG: Firmware responded to a ping request.
++ * @MALI_VPU_FW_CODE_IDLE: Firmware informs the driver that it's idle.
++ * @MALI_VPU_FW_CODE_STATE_CHANGE: Firmware state-change request or response.
++ * @MALI_VPU_FW_CODE_SWITCH_IN: Firmware was booted on a Core in a session.
++ * @MALI_VPU_FW_CODE_SWITCH_OUT: The last core in a session was switched out.
++ * @MALI_VPU_FW_CODE_UNKNOWN: Unrecognized firmware message.
++ * @MALI_VPU_FW_CODE_MAX: Sentinel marking the end of the message-code enum.
++ */
++enum mali_vpu_fw_code {
++	MALI_VPU_FW_CODE_ERROR,              /* Driver <- Firmware. */
++	MALI_VPU_FW_CODE_JOB,                /* Driver -> Firmware. */
++	MALI_VPU_FW_CODE_PING,               /* Driver -> Firmware. */
++	MALI_VPU_FW_CODE_PONG,               /* Driver <- Firmware. */
++	MALI_VPU_FW_CODE_IDLE,               /* Driver <- Firmware. */
++	MALI_VPU_FW_CODE_STATE_CHANGE,       /* Driver <-> Firmware. */
++	MALI_VPU_FW_CODE_SWITCH_IN,          /* Driver <- Firmware. */
++	MALI_VPU_FW_CODE_SWITCH_OUT,         /* Driver <-> Firmware. */
++	MALI_VPU_FW_CODE_UNKNOWN,            /* Driver <- Firmware. */
++	MALI_VPU_FW_CODE_MAX
++};
++
++/**
++ * struct mali_vpu_fw_msg - Parsed firmware message.
++ * @code: Driver representation of the firmware message code.
++ * @data: Message-specific decoded payload.
++ */
++struct mali_vpu_fw_msg {
++	enum mali_vpu_fw_code code;
++	union {
++		enum mali_vpu_fw_state state;
++		struct mali_vpu_fw_job job;
++		struct mali_vpu_fw_error error;
++	} data;
++};
++
  /**
-@@ -162,6 +169,8 @@ struct mali_vpu_fw_proto_page {
+  * enum mali_vpu_fw_region - Regions in the firmware virtual address space.
+  * @MALI_VPU_FW_REGION_MSG_HOST: Host-to-firmware message queue.
+@@ -82,6 +161,7 @@ struct mali_vpu_fw_proto_page {
+  * @bss_pages: Private BSS pages allocated separately for each core instance.
   * @shared_bss_pages: Shared BSS pages mapped into every core instance.
   * @ncores: Number of firmware core-instance regions constructed.
-  * @pending_response_count: Number of requests awaiting a firmware response.
-+ * @rpc_mem: Keeps track of RPC allocated memory. Maps MVE virtual address to
-+ *		'struct mali_vpu_mmu_pages' object.
++ * @pending_response_count: Number of requests awaiting a firmware response.
   */
  struct mali_vpu_fw {
  	struct device *dev;
-@@ -180,6 +189,8 @@ struct mali_vpu_fw {
+@@ -99,10 +179,15 @@ struct mali_vpu_fw {
+ 	struct mali_vpu_mmu_pages *bss_pages;
  	struct mali_vpu_mmu_pages *shared_bss_pages;
  	u32 ncores;
- 	u32 pending_response_count;
-+
-+	DECLARE_HASHTABLE(rpc_mem, MALI_VPU_FW_HTABLE_BITS);
++	u32 pending_response_count;
  };
  
  int mali_vpu_fw_construct(struct mali_vpu_fw *fw, const struct mali_vpu_fw_bin *fw_bin,
-@@ -189,5 +200,6 @@ int mali_vpu_fw_send_job(struct mali_vpu_fw *fw, u16 cores, u16 frames);
- int mali_vpu_fw_send_ping(struct mali_vpu_fw *fw);
- int mali_vpu_fw_send_state_change(struct mali_vpu_fw *fw, enum mali_vpu_fw_state state);
- int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg);
-+int mali_vpu_fw_handle_rpc(struct mali_vpu_fw *fw, bool *flush_mmu);
+ 			  struct device *dev, struct mali_vpu_mmu *mmu, u32 ncores);
+ void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw);
++int mali_vpu_fw_send_job(struct mali_vpu_fw *fw, u16 cores, u16 frames);
++int mali_vpu_fw_send_ping(struct mali_vpu_fw *fw);
++int mali_vpu_fw_send_state_change(struct mali_vpu_fw *fw, enum mali_vpu_fw_state state);
++int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg);
  
  #endif /* __MALI_VPU_FIRMWARE_H__ */
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-index 834563d83c224..f99677d468a5b 100644
+index b6d46f91287c4..834563d83c224 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-@@ -77,6 +77,16 @@
-  * 0x10079000 - 0x1007FFFF, see special defines further down.
-  */
+@@ -122,6 +122,150 @@
+ /* One struct mve_rpc_communication_area located here */
+ #define MVE_COMM_RPC_ADDR	(0x1007F000u)
  
-+/* PROTECTED virtual memory region */
-+#define MVE_MEM_REGION_PROTECTED_ADDR_BEGIN	(0x20000000u)
-+#define MVE_MEM_REGION_PROTECTED_ADDR_END	(0x6FFFFFFFu + 1)
++/*
++ * One page of memory (4 kB) is used for each queue,
++ * so maximum 1024 words, but need room for some counters as well,
++ * see structs mve_comm_area_mve and mve_comm_area_host below.
++ */
++#define MVE_COMM_QUEUE_SIZE_IN_WORDS 1020
 +
-+/* FRAMEBUF virtual memory region */
-+#define MVE_MEM_REGION_FRAMEBUF_ADDR_BEGIN	(0x70000000u)
-+#define MVE_MEM_REGION_FRAMEBUF_ADDR_END	(0xEFFFFFFFu + 1)
++/* This is the part of the message area that is written by host. */
++struct mve_comm_area_host {
++	u16 out_rpos;
++	u16 in_wpos;
++	u32 reserved[3];
++	/*
++	 * Queue of messages to MVE, each block of data prefixed with
++	 * a mve_msg_header
++	 */
++	u32 in_data[MVE_COMM_QUEUE_SIZE_IN_WORDS];
++};
 +
-+/* 0xF0000000 - 0xFFFFFFFF is used internally in MVE */
++/* This is the part of the message area that is written by MVE. */
++struct mve_comm_area_mve {
++	u16 out_wpos;
++	u16 in_rpos;
++	u32 reserved[3];
++	/*
++	 * Queue of messages to host, each block of data prefixed with
++	 * a mve_msg_header
++	 */
++	u32 out_data[MVE_COMM_QUEUE_SIZE_IN_WORDS];
++};
 +
- /*****************************************************************************
-  *
-  * Communication queues between HOST/DRIVER and MVE
-@@ -153,6 +163,49 @@ struct mve_comm_area_mve {
- 	u32 out_data[MVE_COMM_QUEUE_SIZE_IN_WORDS];
- };
- 
-+#define MVE_RPC_AREA_SIZE_IN_WORDS 256
-+#define MVE_RPC_DATA_SIZE_IN_WORDS (MVE_RPC_AREA_SIZE_IN_WORDS - 3)
-+union mve_rpc_params {
-+	u32 data[MVE_RPC_DATA_SIZE_IN_WORDS];
-+	struct {
-+		char string[MVE_RPC_DATA_SIZE_IN_WORDS * 4];
-+	} debug_print;
-+	struct {
-+		u32 size;
-+		u32 max_size;
-+		u8 region; /* Memory region selection */
-+			#define MVE_MEM_REGION_PROTECTED (0)
-+			#define MVE_MEM_REGION_OUTBUF    (1)
-+			#define MVE_MEM_REGION_FRAMEBUF  (MVE_MEM_REGION_OUTBUF)
++/*********************************************************************
++ *
++ *   Message codes
++ *
++ *********************************************************************/
 +
-+		/* The newly allocated memory must be placed
-+		 * on (at least) a 2^(log2_alignment) boundary
++/*
++ * Messages consist of one struct mve_msg_header, possibly followed
++ * by extra data.
++ */
++struct mve_msg_header {
++	u16 code;
++		/*
++		 * REQUESTs are messages from the
++		 * host/driver to the firmware:               Code:     Extra data in message:
 +		 */
-+		u8 log2_alignment;
-+	} mem_alloc;
-+	struct {
-+		u32 ve_pointer;
-+		u32 new_size;
-+	} mem_resize;
-+	struct {
-+		u32 ve_pointer;
-+	} mem_free;
++		#define MVE_REQUEST_CODE_GO                   (1001) /* no extra data */
++		#define MVE_REQUEST_CODE_STOP                 (1002) /* no extra data */
++		#define MVE_REQUEST_CODE_PING                 (1006) /* no extra data */
++		#define MVE_REQUEST_CODE_JOB                  (1009) /* struct mve_request_job */
++		/*
++		 * RESPONSEs are messages from
++		 * the firmware to the host:
++		 */
++		/* struct mve_response_switched_in */
++		#define MVE_RESPONSE_CODE_SWITCHED_IN         (2001)
++		/* struct mve_response_switched_out */
++		#define MVE_RESPONSE_CODE_SWITCHED_OUT        (2002)
++		/* struct mve_response_job_dequeued */
++		#define MVE_RESPONSE_CODE_JOB_DEQUEUED        (2004)
++		#define MVE_RESPONSE_CODE_PONG                (2009)
++		/* struct mve_response_error */
++		#define MVE_RESPONSE_CODE_ERROR               (2010)
++		/* struct mve_response_state_change */
++		#define MVE_RESPONSE_CODE_STATE_CHANGE        (2011)
++		#define MVE_RESPONSE_CODE_IDLE                (2013)
++
++	u16 size; /* size in bytes of trailing data, 0 if none */
 +};
 +
-+struct mve_rpc_communication_area {
-+	u32 state;
-+		#define MVE_RPC_STATE_FREE   (0)
-+		#define MVE_RPC_STATE_PARAM  (1)
-+		#define MVE_RPC_STATE_RETURN (2)
-+	u32 call_id;
-+		#define MVE_RPC_FUNCTION_DEBUG_PRINTF (1)
-+		#define MVE_RPC_FUNCTION_MEM_ALLOC    (2)
-+		#define MVE_RPC_FUNCTION_MEM_RESIZE   (3)
-+		#define MVE_RPC_FUNCTION_MEM_FREE     (4)
-+	u32 size;
-+	union mve_rpc_params params;
++/*********************************************************************
++ *
++ *   REQUESTs are messages from the host to the firmware
++ *
++ *   Some of the MVE_REQUEST_CODE_ codes are followed by one of the
++ *   structs below.
++ *
++ *********************************************************************/
++
++struct mve_request_job {
++	u16 cores; /* >= 1, number of cores to use, must match request to HW scheduler */
++	u16 frames; /* number of frames to process, zero means infinite */
++	u32 flags; /* can be zero */
++		#define MVE_JOB_FLAG_DISABLE_BNDMGR (0x01)
 +};
 +
- /*********************************************************************
-  *
-  *   Message codes
++/*********************************************************************
++ *
++ *   RESPONSEs are messages from the firmware to the host
++ *
++ *   Some of the MVE_RESPONSE_CODE_ codes are followed by one of the
++ *   structs below.
++ *
++ *********************************************************************/
++
++/* Sent when firmware has booted. */
++struct mve_response_switched_in {
++	u32 core;
++};
++
++/* Sent when last core in a session has switched out. */
++struct mve_response_switched_out {
++	u32 core;
++	u32 reason;
++	u32 sub_reason;
++};
++
++/*
++ * Response confirming state transition after either GO or STOP
++ * command from host.
++ */
++struct mve_response_state_change {
++	u32 new_state;
++		#define MVE_STATE_STOPPED (0)
++		#define MVE_STATE_RUNNING (2)
++};
++
++/*
++ * Message sent when all cores in the session have dequeued a
++ * job from the firmware job queue.
++ */
++struct mve_response_job_dequeued {
++	u32 valid_job;
++};
++
++/*
++ * Fatal error message from firmware, if sent then no further
++ * operation is possible.
++ */
++struct mve_response_error {
++	u32 error_code;
++		#define MVE_ERROR_ABORT          (1)
++		#define MVE_ERROR_OUT_OF_MEMORY  (2)
++		#define MVE_ERROR_ASSERT         (3)
++		#define MVE_ERROR_UNSUPPORTED    (4)
++		#define MVE_ERROR_INVALID_BUFFER (6)
++		#define MVE_ERROR_INVALID_STATE  (8)
++		#define MVE_ERROR_WATCHDOG       (9)
++
++		#define MVE_MAX_ERROR_MESSAGE_SIZE  (128)
++	char message[MVE_MAX_ERROR_MESSAGE_SIZE];
++};
++
+  #define MVE_CHROMA_FORMAT_420 (0x1)
+ 
+ /* format bitfield: */
 -- 
 2.43.0
 
