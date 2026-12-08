@@ -1,58 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731744;
-	b=x1bZuxcCBdwGrI10JU+PUjC9OAfKBSg4Rvq93wDeT8E7B3AqvW77mFgSVIlHdo+Cd1QJ
-	 rrCZhncm/Gtst+A0iJIpUvPO8gAhwHcMPaCyQNl6rRxK5B+zH6k0UasU4y+j1WDKyHDhI
-	 dmqT7u06vufDdTkIhydRirrxVyVzDAt4tKpzTjV/+CV7Cup8g+ITPhqXH9p7t3tSgISYM
-	 xzeJjcjv/gz1LZ2b39vIfjDaOliiGERVvEB6vOVOSUsNzgo99uMcxS4Sv9ZT1U+2CFR83
-	 qSw2/SwR6UGaWhFHk5vu8JP9i2QY4xdct0lXmefWF3zauC9uOkElhBBgymgvIoFpypQ==
+	t=1796731756;
+	b=vNd2GerC4s5+z9rkD5+kRFFq4NU64JbKGKeM4BOq25tgU+LUcgXLAwpCPUmiIvv3ldxN
+	 0/ZkLggErKQBZwqhzD7fIKj1/w/kwSlqCuwD1OB5pRkJ+rbNfuhHS6a1TiGEqF6tkykUD
+	 j6BJH3oeRnwM43Ie+9zRRxwD+oQAg3TW+6lkb9LUel2gpTF5sI3Su2npMgxzk3EeB4YYn
+	 PEFoB0osZsnuq8qb0q3gq01hJDGPK3IS8V4qq30pAK/JXcv3XIH6vkG4/4IcrpOQqnkpB
+	 DixHW7c5p+rWSpf33ryJIQa76eoBPAuEaezKl9sdgG198nbrTARr2zAgQSRhitzU6DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731744;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=img8ykixotTjV3CDql5p5Vokbu0l5FQ7amNTmboKVy4=;
-	b=kCtVVSUuY232u+YRa7qxT3tAA9wfeVBKvuyNsJ3CBKchrwaiHRtL9sCibzfmT+OsEk1y
-	 WSPA8gJalvaLZAVkprYCthxyRAsbhbfagtQB9yvZYqxm9Bo0OA2O45NX41YqOlIWeywq2
-	 vK1/CjBHalmxWGxk3RDMTuugSIKxhbB8cMHH96oj+ni8yktSBULp9Pjlbo7m8KByQdhju
-	 WOZATmbGHq9OPQEYtkgZ4/p4SxJZxhU85wvkpP0Qin8tXCpPBqKxshlfaTWUbelyaW+3k
-	 V/hTwsaSW/rlXha/uvXxwRgIliCntoEGhKB8O35iXyCyw2ER2HKpbrO8JUeA+9eO+pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731756;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=YhEhpSqx0GxS1zNkJPpcmketWFTZcf4pTJh/b+ZbYw8=;
+	b=tzKvdjx3tALGt1lxdzeB224mvOwW0L3XmKq8UFlVt5z2FEA5baNjYWY3sgrxQeGx13Qy
+	 xZlT5Mql2qDdfJQPraeuz4/fZ8UlhKdKkKJh91pejy9j9LivFbhrEM45IS5m2Hy24ORLL
+	 IA3U6OIzXxNPhW2Lu5hdhVlKWcfm4veYoeZgByCWJyuJbYagOuFDkQnq5EQSsnUw5mJEt
+	 UFB5y2M7Lg2Qriy792+q5M1JY/Ydv5BGBTR01JyJXhrvDym/oNlYckeIZ9BQJkmWZCGlh
+	 fMRmy96aPGEQ0fUA0dQaf1r1duLLwSz1plhykOS1QvqWSGGxdWUTNMW4qD0m/5tECQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XbQ9Mr/J";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d5hg9IgX;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8643C606A691;
-	Tue,  8 Dec 2026 12:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9AD606A333;
+	Tue,  8 Dec 2026 12:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A9AD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbQ9Mr/J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D77451F0092B;
-	Tue,  8 Dec 2026 12:09:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731744;
-	bh=img8ykixotTjV3CDql5p5Vokbu0l5FQ7amNTmboKVy4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XbQ9Mr/JBcX+CA0wf6pW9sZ4k20maTOdKfTGm54qpJnhje4fLMb2wTcAI4X7GVLT0
-	 Noh5nh8QjpEGDHI0swU0HusgxQSF7aU9HAkkdDapzGtVyBD9Iy8yJFJXntBl45ab4y
-	 IsJcjp3kPM9Z41GCNnhtdXULD3gqWakY9iVbAIdqXEG5WbGfe2md2n+nx4QUjCdCrz
-	 6WI8gKTVTySlVatbxLTVv8DKz1ElwsrcKgMhYR3ZfSauw5Fyeqw8Fn+JDKnkJysPKu
-	 CAtZoPcyeUPuNrnMiE3tIXconjwebhx8P9MHW4bvX81oY/nBQARVFCdo9jeUKe9tU7
-	 utW8d+Cyby/lA==
-Date: Tue, 8 Dec 2026 13:08:59 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
-	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, Jann Horn <jannh@google.com>
-Subject: Re: [PATCH v2 1/4] landlock: don't sleep uninterruptibly in the
- TSYNC task work
-Message-ID: <20261208-baurecht-gentherapie-atheismus-b1946a816e90@brauner>
-References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
- <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
- <20261207.poc0IaL1Johp@digikod.net>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d5hg9IgX
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=YhEhpSqx0GxS1zNkJPpcmketWFTZcf4pTJh/b+ZbYw8=;
+	b=d5hg9IgXhqYasvIdLltndlimWxR1PV4ClYLPF6NTR2tncXPKX2VFSwTwsOFO+5RXE3Ax4shum
+	pHDriFYO3aVh/sFgbhVScvBvc9e7rj9wbUIg4tZkW+mOuQ6YgSODZeg9O5jfvR0ESOntSiRlm4y
+	ZRYzCCW/PILI+CYwTFpbOJo=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jkHlZ2BvhzLlXj;
+	Tue,  8 Dec 2026 20:07:22 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 34ED740563;
+	Tue,  8 Dec 2026 20:08:56 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 20:08:55 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
+	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <bp@alien8.de>, <tan.shaopeng@fujitsu.com>,
+	<gshan@redhat.com>, <jic23@kernel.org>, <fenghuay@nvidia.com>,
+	<will@kernel.org>, <zengheng4@huawei.com>, <x86@kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH v8 6/8] fs/resctrl: Allocate the RMID LRU list after the CLOSIDs are set up
+Date: Tue, 8 Dec 2026 20:08:51 +0800
+Message-ID: <20261208120853.4042454-7-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208120853.4042454-1-ruanjinjie@huawei.com>
+References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,121 +75,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207.poc0IaL1Johp@digikod.net>
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On Mon, Dec 07, 2026 at 05:00:28PM +0100, Mickaël Salaün wrote:
-> Thanks for these patches, they look good.
-> 
-> On Mon, Dec 07, 2026 at 03:09:34PM +0100, Christian Brauner wrote:
-> > Once a sibling prepared its credentials in restrict_one_thread() it
-> > waits for the calling thread to tell it to commit or abort and it does
-> > so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
-> > every other sibling prepared as well. A single sibling that sleeps in
-> > vfork() keeps all of them waiting for as long as the vfork() child
-> > likes.
-> > 
-> > The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
-> > scheduled for hung_task_timeout_secs. So an unprivileged task can
-> > produce hung task warnings at will and panic the machine if
-> > kernel.hung_task_panic is set:
-> > 
-> >   INFO: task P-S1:183 blocked for more than 5 seconds.
-> >   Call Trace:
-> >    <TASK>
-> >    __schedule+0x1694/0x4b10
-> >    schedule+0xe0/0x2e0
-> >    schedule_timeout+0x1ab/0x290
-> >    wait_for_completion+0x199/0x3b0
-> >    restrict_one_thread_callback+0x451/0xab0
-> >    task_work_run+0x12c/0x240
-> >    get_signal+0x1ab/0x1e80
-> >    arch_do_signal_or_restart+0xc8/0x700
-> >    exit_to_user_mode_loop+0xd8/0x560
-> >    do_syscall_64+0x412/0x600
-> >    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> > 
-> > Wait killably instead. A fatal signal kills the calling thread as well
-> > but the sibling can't just abort its credentials and bail. The calling
-> > thread wouldn't notice and would still commit everyone else. So let the
-> > calling thread record its decision in preparation_error before it tells
-> > the siblings and never change preparation_error once it's set. A killed
-> > sibling then aborts the whole operation unless the calling thread
-> > already decided to commit. In that case it commits as well.
-> > 
-> > Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> > ---
-> >  security/landlock/tsync.c | 43 ++++++++++++++++++++++++++++---------------
-> >  1 file changed, 28 insertions(+), 15 deletions(-)
-> > 
-> > diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
-> > index cfa73a2a67ca..948acf679b70 100644
-> > --- a/security/landlock/tsync.c
-> > +++ b/security/landlock/tsync.c
-> > @@ -36,7 +36,11 @@ struct tsync_shared_context {
-> >  	/* True if sibling tasks need to set the no_new_privs flag. */
-> >  	bool set_no_new_privs;
-> >  
-> > -	/* An error encountered in preparation step, or 0. */
-> > +	/*
-> > +	 * 0 until the operation is decided, then either TSYNC_COMMIT or the
-> > +	 * first error that a sibling or the calling thread ran into.  It is
-> > +	 * only ever changed from 0, so whoever gets there first decides.
-> > +	 */
-> >  	atomic_t preparation_error;
-> >  
-> >  	/*
-> > @@ -59,6 +63,9 @@ struct tsync_shared_context {
-> >  	struct completion all_finished;
-> >  };
-> >  
-> > +/* The calling thread decided to commit, see tsync_shared_context. */
-> > +#define TSYNC_COMMIT 1
-> > +
-> >  struct tsync_work {
-> >  	struct callback_head work;
-> >  	struct task_struct *task;
-> > @@ -83,7 +90,6 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
-> >  {
-> >  	const struct landlock_domain *new_dom =
-> >  		landlock_cred(ctx->new_cred)->domain;
-> > -	int err;
-> >  	struct cred *cred = NULL;
-> >  
-> >  	if (current_cred() == ctx->old_cred) {
-> > @@ -105,7 +111,7 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
-> >  		cred = prepare_creds();
-> >  
-> >  		if (!cred) {
-> > -			atomic_set(&ctx->preparation_error, -ENOMEM);
-> > +			atomic_cmpxchg(&ctx->preparation_error, 0, -ENOMEM);
-> >  
-> >  			/*
-> >  			 * Even on error, we need to adhere to the protocol and
-> > @@ -129,14 +135,18 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
-> >  		complete_all(&ctx->all_prepared);
-> >  
-> >  	/*
-> > -	 * Wait for signal from calling thread that it's safe to read the
-> > -	 * preparation error now and we are ready to commit (or abort).
-> > +	 * Wait for the calling thread to decide whether we commit or abort.
-> > +	 *
-> > +	 * A sibling that doesn't get to run its task work holds this up for
-> > +	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
-> > +	 * kills the calling thread as well, so abort the whole operation
-> > +	 * unless the calling thread already decided to commit it.
-> >  	 */
-> > -	wait_for_completion(&ctx->ready_to_commit);
-> > +	if (wait_for_completion_killable(&ctx->ready_to_commit))
-> > +		atomic_cmpxchg(&ctx->preparation_error, 0, -ERESTARTNOINTR);
-> 
-> What about using TASK_IDLE for the sibling's decision wait, as in patch
-> 2 for the caller's final drain?
-> 
->   wait_for_completion_state(&ctx->ready_to_commit, TASK_IDLE);
+setup_rmid_lru_list() runs before rdt_enable_ctx() and closid_init(), so
+the CDP state the mount enables and the number of CLOSIDs in use are not
+known when it builds the list. Nothing between its current call site and
+closid_init() uses rmid_ptrs[] or the free list.
 
-Yes, done in v3.
+Move the call after closid_init(), so that both are known when the list
+is built.
+
+Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ fs/resctrl/rdtgroup.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+index e16ae5799e0b..2fea581ef25c 100644
+--- a/fs/resctrl/rdtgroup.c
++++ b/fs/resctrl/rdtgroup.c
+@@ -3199,10 +3199,6 @@ static int rdt_get_tree(struct fs_context *fc)
+ 		goto out;
+ 	}
+ 
+-	ret = setup_rmid_lru_list();
+-	if (ret)
+-		goto out;
+-
+ 	ret = rdtgroup_setup_root(ctx);
+ 	if (ret)
+ 		goto out;
+@@ -3219,6 +3215,10 @@ static int rdt_get_tree(struct fs_context *fc)
+ 	if (ret)
+ 		goto out_schemata_free;
+ 
++	ret = setup_rmid_lru_list();
++	if (ret)
++		goto out_closid_exit;
++
+ 	if (resctrl_arch_mon_capable())
+ 		flags |= RFTYPE_MON;
+ 
+-- 
+2.34.1
+
