@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796707805;
-	b=ucDnjdidY8a0b2OHNt2b+wclGLjl2S/B5eFVMs7Rip+ti1SyggAa1EoMXw6yeSHum0ci
-	 2Ii1CS8NsPYEysya8hjSKhLsOB7pObFwbQh0MLt9Xs4dlvT+r59Zq1ArqCH6LqPvjpPgI
-	 BrCEbqEEi1EKzzycDSlnU4mfMAeGgXZYDTGC6AZ4XlBn/CDvLF9JShFZrxpp9pX7QcG1t
-	 RDJETgWrriK9uRFqxCO2GWRWKVDPONrNKgqHtvkLEz53GFZtwvAX/9uvdwzBwP4CjwWHd
-	 uz4rowwgtuwk3vHva7zKFXy/+U3KwTyqZpD7jeFs46DoXBcsnlJE3lPsfIDXCEjaVkQ==
+	t=1796707814;
+	b=nBDbglR8sei4UVM62UhrfbI4hIGZ/QtOt1+kskw8V/fzeifiZbuexNFHr2zQD2+sVDTe
+	 PUUzGtrcvIECy3cUWoYz8SKl3+3oa3Y3qDdfuO4IsO8yOWDWCAFecZ36bxHiLksqZOfpl
+	 NSL5+S+/cpved2L20+7bulla3m7EpXlc9KrRVoMMA6aCwXHa4KPeDQzTtQQ3Cojr+1KOV
+	 6WYq7tQXenqYp8CE20oVYKsYZCGam3CmZZ6DFcjXrmzvGvAWZPCVUZmmheEqfnJ0FsFuh
+	 sGo764DsU9yJZ/BNoOf6dbd0N07ONS/A7zm/dGVTdiWR5jgFkgjcmFbL8RDMrxayS0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796707805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796707814;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0HrEiBUvkAltBhFwwMuwEpP2u6fNhUfptyS8P5yvVbg=;
-	b=Bdhp6QyNWYm/Z7Pc/c53BfvxYP9MyAlXfItBqjIUro9I58dZIahkgCXi6Cux3MM/7Wzz
-	 Tph+ECD6n2enwpqlGfXRY2Hz5S3esqKaqTXg8ePK1DvIu11gntScG3rWxUEBpk6JfEGON
-	 B9bbdge6yU6iWmiBIJFVH4p2AB+3AogdoOUQfuSmob1++U/pJT+9BC27Uk9igbnPtSCtN
-	 dyXsR02Oct6oBJ46sB3HZLS+M5DefRxLxqawrYL6CDg93ZhR/tpq3KRmmj4cjwD+OReZP
-	 fYBJQUzQWw+7AhP1Kyg4c6bsmcuY0TNeJLrRRjJBAEA7NnfkogPEtnSBeyPPEK45Ajw==
+	bh=oH71n1TvA/TBLjArQLVyJotYxJCalD+LBn/tbXQSo9s=;
+	b=ExNYoGjOo7una6hw5pxWDfnG8je6EDL5eFzI040EIFmLZoDPZKfAm0ZiFnlfA2a0BVwT
+	 2XPXKcuPkVYCKHFtfXUFr1KGO/B75CtBhQ7Ivxr1mIi6HU7j+X4Ncu9gej/IJd6LoSk66
+	 GXcXq/F1SLlBkAanGPALnp+hvzMWyRqi2XOk+AZU0SK/yEN/ROaw6Bfb3iBaFoh6yRRiN
+	 ZWpS8z1gx+nSTnnFD4TiLgO09SJ9N5fbYo9v+UsgCOZBxMu6kjw+400QMYr2izLbCNdJm
+	 8xKg7acB8d8KeVGmsSGTr6RAVNCU2LXycHsJ8rlj6lGWt39rB7vAhW9tGV5g+8LC2SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FN7QlOIx;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=E2ZFnPuA;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EC2606A681
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:30:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4EC2606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA329606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA329606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FN7QlOIx
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=E2ZFnPuA
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796707802; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=0HrEiBUvkAltBhFwwMuwEpP2u6fNhUfptyS8P5yvVbg=;
-	b=FN7QlOIxzmGIgfEzB+YWyCw5R8s310DAUUUmUV6MIRxUdHqtNtT4zHCqgS+wqwKNyDYY7HImMDo7+glQR8rMcGrLGzxF3e5cuwoaXmCIxCoPu8s9gT4OWd5voZ5ecUB66x5bYv9AxMsXHBmhnrovaW1E/7xOMVW9kRLAtjHcG2s=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XGfixO7_1796707800;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGfixO7_1796707800 cluster:ay36)
+	t=1796707806; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=oH71n1TvA/TBLjArQLVyJotYxJCalD+LBn/tbXQSo9s=;
+	b=E2ZFnPuAEHL/w6M2p5eH/lt5Ukl2bg5Z836UfoOQ4eUFTnNIpXOSxDfQ1A/df4Jyyn1iGDHkcDdf1Ln1Ntj8TgCPGk+I5l31KnIN6ZLmHapbsuWnu69014Kt4PIuvDF4uOSQZefw8zrvzPV28FkV+apkUez7TOrd5lcXpB8SjcY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XGfixPy_1796707803;
+Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGfixPy_1796707803 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 13:30:01 +0800
+          Tue, 08 Dec 2026 13:30:05 +0800
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
 To: akpm@linux-foundation.org,
 	david@kernel.org,
@@ -55,9 +55,9 @@ Cc: chrisl@kernel.org,
 	baolin.wang@linux.alibaba.com,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/4] mm: shmem: poison the full folio range on swapin error
-Date: Tue,  8 Dec 2026 13:29:42 +0800
-Message-ID: <5f47be772b4dda51863ead86bf4f331fd4075b17.1796703590.git.baolin.wang@linux.alibaba.com>
+Subject: [PATCH 4/4] mm: shmem: avoid NULL pointer arithmetic for casefold flag
+Date: Tue,  8 Dec 2026 13:29:44 +0800
+Message-ID: <cf7255740274034ac3617e42b4636fd6d01ef263.1796703590.git.baolin.wang@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796703590.git.baolin.wang@linux.alibaba.com>
 References: <cover.1796703590.git.baolin.wang@linux.alibaba.com>
@@ -72,95 +72,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-shmem_set_folio_swapin_error() can poison a large swap entry, but drops
-swap references and accounting for the entire cached folio. If the large
-swap entry has been split, the remaining entries refer to freed swap slots.
+A bare casefold mount option leaves param->string NULL. Computing
+param->string + 5 is undefined even though latest_version skips parsing
+and the resulting pointer is never dereferenced.
 
-A possible race is, initially, S is an order-2 large swap entry and the
-swap cache is empty. On synchronous swap devices, three swapins of the
-same index can race:
-
-  CPU0 (stale order)      CPU1 (allocation)      CPU2 (split)
-  read order=2; pause
-                         locked order-0 folio
-                                                find order-0 folio
-                                                split S -> S..S+3
-                                                wait on order-0 folio lock
-                         memcg charge fails
-                         delete/unlock order-0 folio
-  resume with order=2
-  allocate order-2 folio
-  swap read fails
-  head S still matches
-  poison only S
-  drop refs for S..S+3
-
-The large swap entry retains [poison, S+1, S+2, S+3]. Later accesses can
-use stale swap references, and freeing them can decrement info->swapped
-again.
-
-Validate and poison the full folio range under the xarray lock before
-releasing its swap references and updating accounting.
-
-This issue is hard to hit in practice, so it's not urgent.
+Compute version_str only for explicit versions, after validating the
+utf8- prefix. This also avoids forming an out-of-bounds pointer for short
+invalid strings. Keep the default version and error handling unchanged.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-d56c15f0-6bb7-4cb0-8a5c-716115caab8d
-Fixes: 5c241ed8d031 ("mm/shmem, swap: improve cached mTHP handling and fix potential hang")
+Closes: https://sashiko.dev/#/bug/linux-ed476476-bdd1-4542-9007-787ae8acfd65
+Fixes: 58e55efd6c72 ("tmpfs: Add casefold lookup support")
 Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 ---
- mm/shmem.c | 36 ++++++++++++++++++++++++++----------
- 1 file changed, 26 insertions(+), 10 deletions(-)
+ mm/shmem.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 43950f087701..315070c33e6d 100644
+index 074f2ef36281..319683321e2b 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -2474,18 +2474,34 @@ static void shmem_set_folio_swapin_error(struct inode *inode, pgoff_t index,
- 					 struct folio *folio, swp_entry_t swap)
- {
- 	struct address_space *mapping = inode->i_mapping;
--	swp_entry_t swapin_error;
--	void *old;
--	int nr_pages;
--
--	swapin_error = make_poisoned_swp_entry();
--	old = xa_cmpxchg_irq(&mapping->i_pages, index,
--			     swp_to_radix_entry(swap),
--			     swp_to_radix_entry(swapin_error), 0);
--	if (old != swp_to_radix_entry(swap))
-+	XA_STATE_ORDER(xas, &mapping->i_pages, index, folio_order(folio));
-+	swp_entry_t swapin_error = make_poisoned_swp_entry();
-+	const unsigned long nr_pages = folio_nr_pages(folio);
-+	swp_entry_t iter = swap;
-+	void *entry;
-+
-+	xas_lock_irq(&xas);
-+	xas_for_each_conflict(&xas, entry) {
-+		if (entry != swp_to_radix_entry(iter)) {
-+			xas_set_err(&xas, -EEXIST);
-+			goto unlock;
-+		}
-+
-+		iter.val += 1UL << xas_get_order(&xas);
-+	}
-+
-+	/* Require complete coverage by the expected swap entries. */
-+	if (iter.val - nr_pages != swap.val) {
-+		xas_set_err(&xas, -EEXIST);
-+		goto unlock;
-+	}
-+
-+	xas_store(&xas, swp_to_radix_entry(swapin_error));
-+unlock:
-+	xas_unlock_irq(&xas);
-+	if (xas_error(&xas))
- 		return;
+@@ -4882,16 +4882,18 @@ static int shmem_parse_opt_casefold(struct fs_context *fc, struct fs_parameter *
+ 	struct shmem_options *ctx = fc->fs_private;
+ 	int version = UTF8_LATEST;
+ 	struct unicode_map *encoding;
+-	char *version_str = param->string + 5;
  
--	nr_pages = folio_nr_pages(folio);
- 	folio_wait_writeback(folio);
- 	folio_put_swap(folio, NULL);
- 	swap_cache_del_folio(folio);
+ 	if (ctx->encoding)
+ 		return invalfc(fc, "casefold parameter cannot be specified twice\n");
+ 
+ 	if (!latest_version) {
++		char *version_str;
++
+ 		if (strncmp(param->string, "utf8-", 5))
+ 			return invalfc(fc, "Only UTF-8 encodings are supported "
+ 				       "in the format: utf8-<version number>");
+ 
++		version_str = param->string + 5;
+ 		version = utf8_parse_version(version_str);
+ 		if (version < 0)
+ 			return invalfc(fc, "Invalid UTF-8 version: %s", version_str);
 -- 
 2.47.3
 
