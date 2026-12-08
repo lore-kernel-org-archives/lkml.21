@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746743;
-	b=ahOTEXDIfziRhZj5LbFFu6YrJtXFp1fEjADPEtr7P64KykG1X/8X7Wkl93GKI4hdOINF
-	 9OqMTi9MMkhO++1RNE9bDbuE84YRTBr9PmWAJCsfpnXR9Ni/hNbq/kAqBYRExZ+7PS8PG
-	 a8VvgeXnwHUBKSr5Rsl/HA0+Lms/75Bgc64IBGQuMvn8EU+VenNPVvm+48u4eFJ4200UK
-	 F3OQ/G7hH4HMG06pUNMfgIERV6GVSNMUCrPCd/aJaoisqYlpPP5gOrI93F0cwh67PXnY9
-	 +TMH96jUvJezl5GjofeLrvRXxQ09mRth8nmtfq8O9lJ7lzNBJkQDu7r2JZXOOc+tmqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746743;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=T+VVZ7E00qC30VUgPQdlLB7i342AUJTFBMU4nEBJU5E=;
-	b=5FwAZ4fdCoqMofjMRpLApwjvge9880tUBO87BNWgHFiM9Dveie48Yw7/POQB7RtOpZTY
-	 eJ6bd7tHipbLOgx/UszoIYR+jd3qUKNWqAew8N9AjbcWClowZ/fDWqyxYavm1tPq+zGkE
-	 +3TT1DVAFojhKRdXKJQwqdmHRR/skGx8pODX9MCb3hMdc3mftY7NXFjgycQ83/4i+GrrF
-	 oz3rQaC+/niSWorg8eA5I+gOFXYihQuei+srUvtJHFrl5yNOJyW+DxA/lXryrkAbVdDKM
-	 Y8Fga0yD7DhD28Su8Bzu4w29OyqlaD1wG6sKzbJQuI6GU0u2+p08BKMCeNWCiKnHUFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=YQ3OPV9i;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796746802;
+	b=OKitaJDqSXVAaC2n3SK1hqwwWaNNM9GFT6aHuR27RZRkeubwraQ3yz0FUAkd96ZLT0vA
+	 Y1St4YMO9k+HjGKhARIp6fncba9A355oyS8HRrRaCoosRSLIZTNu/BuWAZZIgvcLGwTue
+	 wkSeu6BpQr91vch71TcTeM0sa6cTdmwJBNgCPbHAj5W73aU53/f4yK0rijhsGkHouSgGU
+	 QB+UpkWMClu83sOe0wSPYEqOFVUE2mDII/tW4Z4f72rGF8j4BuxsoMlaMIdlzGLddd/9m
+	 dK4ZkvDqf1rW5dEZKPJ9sU2qIDBx7aQsMwow+pKeaoo8ovRSRjbXyTS5HjhJS85NlCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746802;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tiCJcWpPQzp16LQmVuwDKf1/o6O5wYrFt7AjRgkLx34=;
+	b=grJ7MUKogLoM8KOeuEMyvkJzap7J3KN+WLyE+yZEN0N8Zip2dWWv03cARtcVvrT0n7BC
+	 MafI/S4S7WmnzMc8nNZCFFuvwshf0n6v7NAa0zAG4I40Za0dRZN3XKW5xlYyKE+oqLHUF
+	 5BlY2tJfiWYTkyETEg4ACKs8nWq/VJa8PZ5R91fxrhSJ1o4NBuFeSToiaH9UquflVmHQe
+	 /NgRPcFeLDdQJ5HAJTZWLHqTS8XRwAZJ/zTalAfpw8M85mGFAZ4vIfYieC57HFXo+dTgX
+	 Bsm3YpBQOSLYWG6bTXePvCf5CQM0KSO/1anQZV5HG1AmsMlmjqtFmYh0TBmihqL6t0w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=ng0upaWY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.38
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013038.outbound.protection.outlook.com [52.101.72.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42826606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42826606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D5D606A334;
+	Tue,  8 Dec 2026 16:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D5D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=YQ3OPV9i
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921df18a675so43181126d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:19:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796746742; x=1797351542; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T+VVZ7E00qC30VUgPQdlLB7i342AUJTFBMU4nEBJU5E=;
-        b=YQ3OPV9ij4G59LQhBk1DRbcV7rq4ZUIiM6YrCW9CsvPx19+/xM13QvnVk9CGhEREEh
-         SBOxAA6AdQK2eI4MqEKyV2mBu/nj9RS2ZgGX/4Ye7un0cygJN6YJn4EVsbaw0VVmzcAG
-         9joCOuid67ECE85+YccAdPNiAAwSzDveYzDzcNXKpw+OzAYqClyjqy0PEZatET5cw/Dx
-         pvdS5Cx0qiPuo/I+YCD294gVpiZgNs82We1JXcPeixeppZqkAjM/BY39mQaH4Rs0gn/2
-         moKIXp5EGWR5fncBL5PTyTJKgxoWGFkDnEnBvkUWVLVW1YddKTjMkS4fUxEch6F3NNRt
-         /Zhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746742; x=1797351542;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T+VVZ7E00qC30VUgPQdlLB7i342AUJTFBMU4nEBJU5E=;
-        b=JwFmwVpgWVNYWpxCAEBa9YECVo0+Vu2e/NNyAUAp92OlnWwt0HMcjra5dvnKTK/1SZ
-         3qppJ+MRuPm67wNGSVFwHS//pGiAPvwdyf0ze1ASGuuvlzIQwsuIZosj6jFcu9T4cpT+
-         A3nMxJj9vPfzqB01IfhFvo7pdkBJw224hSmyzM54nszAQxgyV5Fn30lzVbF8EW6OclBw
-         bZRcTOR7WXBe49NKZRBarVWDkvWMlLnnYTQj42Q5ukHVyTQeFsscfdyyDz0I92JCzUWs
-         xLf2GR0Wb0ODBlJzUKyO9wUXWq6vtQrJvHjBhibYARndbmWfVpNpB9hbpno+7l4U/PVJ
-         wNrg==
-X-Forwarded-Encrypted: i=1; AL+hErFLgycjXJm7JxhdpIDN/ChEFMUKC0VmxcYuut8a9q4iqBBy8OW0oGVk0ZfCr1qz8zWk2eJPeFC4kFYsm34=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhxvj3CBomuXr8pR+A1XQ8zXuc7ARxcIhDFOp0VMZKbUZIQrSj
-	Be4OxVM1OKmHK4ZudIKDmYCzVpPVARW5wlYn7cRc7HERgEbTxQ/XH+OqZreAgdJpyA==
-X-Gm-Gg: AZFdTZe62K2I90pJew3+z3ZJOx+5AmfJqz+BoStynUnvtA7DICvT2YJZ0y/JMTlT3Rr
-	n9JekhsHqMXruO9nn9mtmMj7n7D3rXK6uBnj4oE2iuI41HgrtvJPsW3ggHQBDOcEvS4mQd1/60g
-	nA3kOd35rSPLxzCJ1Lzb6j7HdODOFOhi8vsbOSx1V6UsHVBwKUL4PEOejxUqn/G6embNWRpVk8Y
-	eg7BGDOIqKs01XJIAPU40RfUVrK6g1ou4AuASKnn/NIVB4Rrd0Y7q244gcLPMsC47vC/myGrdWR
-	OGlktSnd1OlRAOri91eYHC8nnVYBX08h6Da4StpidxMtc2oRob/QaBSVGRAbSbu6092RMlNhvG5
-	1U05KRYuI+4a4F0BRxNYzrTE+IKCibkMDDBRq831A6AZphnn24abR1J50KppAhbnETw0NAhK32z
-	VJYJYTBsagsLJbo+69gGCpXTZ9ViFFnR5nyJQPGipjjEPn0gBg+3+xJDdNQNb+407VJXM4b3g9F
-	CqPNVao6wUzQ8meErXJGFC0NbPrZ73fVDXAHfDyaMI/mN2/dPnn6J/EZ8MikaAgFeRoWd70s9tV
-	bdjj/08Exz7JTGKXgAUomOyb+Y6k
-X-Received: by 2002:a05:6214:2f0c:b0:921:3f1a:ee86 with SMTP id 6a1803df08f44-921e2461299mr188255846d6.25.1796746742086;
-        Tue, 08 Dec 2026 08:19:02 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e8d35af6sm101934346d6.16.2026.12.08.08.19.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:19:01 -0800 (PST)
-Date: Tue, 8 Dec 2026 11:18:58 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Mateusz Sikora <ms1qaz@gmail.com>
-Cc: Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
- urbs at once
-Message-ID: <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
-References: <20261208160626.17200-1-ms1qaz@gmail.com>
- <20261208160626.17200-2-ms1qaz@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=ng0upaWY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GHMNWK4fj5H2XuqiFrKODYUX3xqBjNNz6prAygFkMbf1kwri9XWMxyissKq99/p2w1M2fCLLO6W5IweX32CdFrUMscCCZtXj4aZbEhEHPjcit4OJ1dyBO6VK5yNtsaZic4vmgXlKz++tVoVY0o8gxrk4F0jnD72yHAUSwmeGKLhrEUgxVRKFffUGHIFit0150NhuCHFHvCV+Lx3ar7a+QvIQirAgnP1B6lRbo7x2xLdyWVErr19+8pI0dMetL2/oI92NQxtWKLIrZ5VNLvWuvJX4NATPEV4JhuobMreQSakbGGEf1A8qbAXNXXu8GUW98MWP1z76UDkiamh3/tTZWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tiCJcWpPQzp16LQmVuwDKf1/o6O5wYrFt7AjRgkLx34=;
+ b=kFxE0+7uJctAe5FVIhp+z2s0vAD1obaBxuEYmOamBHGOX470wkT/KIsWwErWqiJbtPYlOLz4Kz3Q0XIXRUjt7+tjR9qaFPxTY1zjcV7G3HoadRUkIlYHTinqQMy+WK4fk/wpyM34qzZajrh6xLKbk90zY2zQu7Ps4fMZiKsrRDi/vkMi9JMzo/tD5rnC7Q3id78pPlFsa+WVBq3T/zvO/D0NPv7W0/QOG5atLgQkJDhde26B+2y4pnSzcAT8QiXlySvN0/gUL54uW5kwEH4x0dCZ7Os/PYFPC0vrE4HlCDk2zehqi5/1sBu6BSlWp0oxFYWym74++ya1FWZSGrhcVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tiCJcWpPQzp16LQmVuwDKf1/o6O5wYrFt7AjRgkLx34=;
+ b=ng0upaWYj+szHXFRwR6td/Jv1AD4D+2g3HtteCqRCNFMRnatzTEllSR73Qa5ZlN6WZseR/7/M0+nrZhzPj6qaQ+1ADsoxoYzTVHApscQYlcK5b92pF4Vv7O6/oQ5XbIguu3siVjIs/gp1VGZq7jYTMAszIBaTUs97Dvq2u0QQMBTEuXzyEfZKftQF229eQ4Zc/LMfHgRtdKH3JMjwVnBNImXDBccdfIHXILVQk2NjffNVqZh+ys46mkMcak6N4NpRIbIjMg+HzHrzC1XZJNlaMuT+8ofFHE2iFWeA1UpWNAVOCzJjQHASAygcLRWMEadf3HlRJj10rKvfqXaayaduw==
+Received: from AS9PR05CA0041.eurprd05.prod.outlook.com (2603:10a6:20b:489::21)
+ by DB3PR10MB6812.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:438::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 16:19:57 +0000
+Received: from CPH1EPF0000051C.eurprd04.prod.outlook.com
+ (2603:10a6:20b:489:cafe::46) by AS9PR05CA0041.outlook.office365.com
+ (2603:10a6:20b:489::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 16:19:56 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ CPH1EPF0000051C.mail.protection.outlook.com (10.167.241.231) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 16:19:56 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
+ 2026 17:21:18 +0100
+Received: from localhost (10.48.87.222) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
+ 2026 17:19:55 +0100
+From: Amelie Delaunay <amelie.delaunay@foss.st.com>
+Date: Tue, 8 Dec 2026 17:19:39 +0100
+Subject: [PATCH v3 1/4] dmaengine: stm32-dma3: clear flags before signaling
+ transfer completion
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,63 +105,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208160626.17200-2-ms1qaz@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261208-dma3-fixes-v3-1-72c3911f23a4@foss.st.com>
+References: <20261208-dma3-fixes-v3-0-72c3911f23a4@foss.st.com>
+In-Reply-To: <20261208-dma3-fixes-v3-0-72c3911f23a4@foss.st.com>
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, =?utf-8?q?Am=C3=A9lie_Delaunay?=
+	<amelie.delaunay@foss.st.com>
+CC: <dmaengine@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	Jerome Audu <jerome.audu@st.com>, <stable@vger.kernel.org>, Frank Li
+	<Frank.Li@nxp.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CPH1EPF0000051C:EE_|DB3PR10MB6812:EE_
+X-MS-Office365-Filtering-Correlation-Id: 346f17ab-0573-47a5-64f9-08df55471949
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|376014|23010399003|11063799006|22082099003|18002099003|10067099003|261026140227099003|56012099006|261028144727099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	j7AeGOmMISfWY+dmokvmffrqv+OxaYKnP4Muhn/4OevZKcav9p9ZLkl6pXocn3xS7kZ7OFq11A9XTv18XWnZOvMPDJ2xzwkAMjJ/vtzmtUQwGIspGkRskv+TTHNGv8s6uyJGSnvs30MbFPE3FXIRj667N9lUfkgMGi2gUDFpJhALAaKxP9lfualE6I72Rk8nnBPTh11ccVqkQSxK+yGxoG6nMBX0/+zCrTzM+jnz1ul0iENZx/5FMjj0de17okHYgZRZ7H+bY/ELmuEH+p7EWQ4qES+p+v9/S/oXPsPG9RRn7DSudZJfgMCAWcEDw8qa4cFgPwUdIdKCYsgVgt6B4gJwlCvbA6tDOeZ8gAwGI79fQz3yGR4IrpqVvNrdSkcxtLoDThiRqp3yjXnc/f+RggJ7YZHkA/hWUxwlhvBycs0qLU5WW8NxwS7XeQcDaSA5aEqrBoZNKz3T2LAXryjLdfAaY5fgOAqm2CNFv7zMtEgCVOrXWAVcunYmKic42uy6IkZ6tDd7E/q4+Hf2s4eIyfgMgD2GZ3V++urMg32ZeBH+8TASIx60d//ufiMNSrmBxw7EHo3EaRSeV0L535waGlhwzbCOC+8Of6ZO/HFHQZrZ7LGjfiFOlqzyftcwTi6373IJU/utpmphzpxOYeYcQINuSQQ+cKM7njzUKFppJfmoBoi2gJJe5EoI7kVhy8MCx18dqZiXdknNO9tqtgM2cA==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(376014)(23010399003)(11063799006)(22082099003)(18002099003)(10067099003)(261026140227099003)(56012099006)(261028144727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	f8b7K+c35YgiAHNhLUEBHNvfX8yNMH+RAghBUkb00a5MUZX902GtS013u4X5iPMnBTl1DGyku6goQAcsnj3vHrFnMRAOsS92oyX6T4o9pDnd/iDsls8kgh9rFOEgZ+Q/Lw56zS4lqK8QYxBYMShAze9NOaiVahNJ8eoAapirEWScjLxbr9itlSmp+iB+rCKyf/lt5rzAawV6Eia804RWlsrsZusxWbMxzMpAvoQvze5V2OOa2vdJscuCI3QxPU1oCRq/lIEDDzmEF09Xu4m2xg4vYhqY2jJBq8ENSqCFWctGA4HyiM0idLW+cnf6i8jdXh4FaPSQjYxK2av6Ym7dNnGZuAAez3ZiBG/CQuE9+0Nj+hh+Eue/R9lzbwb0hxwOUAr6d8cwvx0RVSQO8vPnPXU+upj/zuHvD/5TPPw1gypm1jgbnHpCRQeQ3k8ubrz/
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:19:56.4225
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 346f17ab-0573-47a5-64f9-08df55471949
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CPH1EPF0000051C.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB3PR10MB6812
 
-On Tue, Dec 08, 2026 at 05:06:22PM +0100, Mateusz Sikora wrote:
-> Drivers that keep several urbs queued, such as cdc-acm with its 16
-> read urbs, kill or poison them one at a time. usb_kill_urb() and
-> usb_poison_urb() wait for the host controller to give back each urb
-> before the next one is cancelled, so stopping them takes one round
-> trip per urb, which on OHCI is a 1 ms frame each.
-> 
-> Add usb_kill_urbs() and usb_poison_urbs(), which block all urbs in an
-> array, unlink them all with -ENOENT as usb_kill_urb() does, and only
-> then wait for each of them, so that the host controller can give them
-> back together. Blocking first keeps an urb that completes while the
-> others are being unlinked from being resubmitted and then waited for on
-> its own. usb_kill_urbs() unblocks the urbs only once all of them are
-> idle.
-> 
-> The following patches use the helpers in cdc-acm and usb-serial.
-> 
-> This patch and its description were drafted with an AI assistant
-> (Claude) and reviewed and tested by me.
-> 
-> Suggested-by: Oliver Neukum <oneukum@suse.com>
-> Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
+From: Jerome Audu <jerome.audu@st.com>
 
-> +static void usb_stop_urbs(struct urb **urbs, unsigned int count, bool poison)
-> +{
-> +	unsigned int i;
-> +
-> +	might_sleep();
-> +
-> +	for (i = 0; i < count; i++)
-> +		usb_block_urb(urbs[i]);
+The interrupt handler clears channel flags after handling the captured
+status. However, stm32_dma3_chan_complete() can start another transfer.
+If that transfer completes before the flags are cleared, its Transfer
+Complete flag is cleared without handling its completion, potentially
+causing a timeout.
 
-Does the order matter here?  I don't know; I haven't given much thought 
-to the question.
+Clear the captured interrupt flags immediately after reading the channel
+status and interrupt enables, before handling the events. This prevents
+the handler from clearing a completion flag raised by a newly started
+transfer.
 
-> +	/*
-> +	 * Order the writes of urb->reject above before the reads of
-> +	 * urb->use_count below, as in usb_kill_urb().
-> +	 */
-> +	smp_mb__after_atomic();
-> +
-> +	for (i = 0; i < count; i++) {
-> +		struct urb *urb = urbs[i];
-> +
-> +		if (urb && urb->dev && urb->ep)
-> +			usb_hcd_unlink_urb(urb, -ENOENT);
+Fixes: f561ec8b2b33 ("dmaengine: Add STM32 DMA3 support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Jerome Audu <jerome.audu@st.com>
+Signed-off-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
+---
+Changes in v2:
+- Commit message rephrased according to Frank Li's review
+---
+ drivers/dma/stm32/stm32-dma3.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-But it certainly does matter here.  URBs should be unlinked in reverse 
-order.  Otherwise you run the risk that you unlink URB 1, preventing it 
-from being sent to the device, and then the host controller sends URB 2 
-before you get around to unlinking it.  The device sees an inconsistent 
-sequence of transmissions, with intermediate material omitted.
+diff --git a/drivers/dma/stm32/stm32-dma3.c b/drivers/dma/stm32/stm32-dma3.c
+index 34d913b09453..25c1f6bcca5d 100644
+--- a/drivers/dma/stm32/stm32-dma3.c
++++ b/drivers/dma/stm32/stm32-dma3.c
+@@ -1008,7 +1008,7 @@ static irqreturn_t stm32_dma3_chan_irq(int irq, void *devid)
+ {
+ 	struct stm32_dma3_chan *chan = devid;
+ 	struct stm32_dma3_ddata *ddata = to_stm32_dma3_ddata(chan);
+-	u32 misr, csr, ccr;
++	u32 misr, csr, ccr, cfcr;
+ 
+ 	spin_lock(&chan->vchan.lock);
+ 
+@@ -1021,6 +1021,14 @@ static irqreturn_t stm32_dma3_chan_irq(int irq, void *devid)
+ 	csr = readl_relaxed(ddata->base + STM32_DMA3_CSR(chan->id));
+ 	ccr = readl_relaxed(ddata->base + STM32_DMA3_CCR(chan->id)) & CCR_ALLIE;
+ 
++	/*
++	 * Half Transfer Interrupt may be disabled but Half Transfer Flag can be set,
++	 * ensure HTF flag to be cleared, with other flags.
++	 */
++	cfcr = csr & (ccr | CCR_HTIE);
++	if (cfcr)
++		writel_relaxed(cfcr, ddata->base + STM32_DMA3_CFCR(chan->id));
++
+ 	if (csr & CSR_TCF && ccr & CCR_TCIE) {
+ 		if (chan->swdesc->cyclic)
+ 			vchan_cyclic_callback(&chan->swdesc->vdesc);
+@@ -1050,15 +1058,6 @@ static irqreturn_t stm32_dma3_chan_irq(int irq, void *devid)
+ 		stm32_dma3_chan_reset(chan);
+ 	}
+ 
+-	/*
+-	 * Half Transfer Interrupt may be disabled but Half Transfer Flag can be set,
+-	 * ensure HTF flag to be cleared, with other flags.
+-	 */
+-	csr &= (ccr | CCR_HTIE);
+-
+-	if (csr)
+-		writel_relaxed(csr, ddata->base + STM32_DMA3_CFCR(chan->id));
+-
+ 	spin_unlock(&chan->vchan.lock);
+ 
+ 	return IRQ_HANDLED;
 
-If you unlink them in reverse order, this problem cannot arise.
+-- 
+2.43.0
 
-Alan Stern
