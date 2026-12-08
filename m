@@ -1,85 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746533;
-	b=CFSgWu26gOR00qpgWfhdeAyrUqCYwJfodxRxgHJ7aKf8yDq+rEqgv0ihnA3fBzBErUeb
-	 6qECcpd3CqofzEjCQS5iVl8heavNAXGmU/KLF5zKa4/qoFoC/kCCyhKaWlAjdudydo8w4
-	 Nf5XDEAk7zpuRQSXhkEGKNJ5k0EeBe4MyALSP+VL6RnLfM3q6X1rSNJOM0jLLG7QjMIkS
-	 o9Y8Mzfs1HEjXgmAGKpcqhDc97c3e+6GUdfZjEdTY+spoHUEhJoQKyPau+riUbQmBg/fh
-	 4w/1r+CO9ehDbtTpGlxJ+foBWtYS+nTLoRrS86lWbmThTXU0klgHyiWZFgoP0Z8Kq4w==
+	t=1796746543;
+	b=F5UyPhmoQp9wRHmo/8zhwzQQ3uvhsdiE7nb1Ww7+xeJo5DcEFt0O6ogEl8mdrtCrZAlt
+	 28Q/YiO9dn8nYr2b/oXJV4vuLIEHJSzuMcsaD60nwaifTeioZK0IT5sL+pqZKZhX6f94y
+	 R8gh+ZcTd+k/MpLkM9bLFpvoS4iC+zAhbU9YFHpBAy8EKMQf0ChA7fM8oFdstWcsz1HVv
+	 pbxglVvGjZ/NumLo/qHCo5UJgzFRDUrd+35/9/Z0q1ou4g1Vje6e4VuUgHNf7zFU2pfCA
+	 Hsc6kAL8oVVUqyfyUTy4rnvqPT5x0gw0B6FtB2EUIvsoauqICAoTOofSmgWkPJVgKnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
-	b=i7b5g/uj8CKkMOwWqhi+AcvQ7NeQepoGeEav4tyeDGGDWUry0snCVURXPF/T9kr9iIXs
-	 YiaNrOOcLHtQaYdFX7bx50LgubFREf7SJjddpQ+kBDF7D2FBZAStbc0Va3TNIxNgHncE8
-	 q10L6/ecf8HC40lfX1WEdiM2arXiY/026VOKOxVP95q4jOshBf34kCywnW2xfQw3Am/mk
-	 rZiUVhX6diRHMDpaSHGSYP7TIhMEQmsJkX/XDkB9IZZs7hyP0dxh5xFbjyHnedc0VyW2X
-	 YULdboH7fvXuVMLqFeyT+xEV2JWoIxWwmtwTMRuPPAbyJACbEwh0sgUbZgtRiyT1M3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746543;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=rTywi3FaI1DxcNxZ6Jg9euH4I1UNZWjSWKTV0E85V3Q=;
+	b=3qOaTHbAqUMikJw0qMRuRx+9Taf17g7Su6TAPkm9F+0sbEz8qLsgf2FNlkP4MH4EEddt
+	 BmQ2qw8Eo5IxyALSwOCNxgbUE3ZcKFN5nMSIgXR2DwxZaqZmUdhhhD/gwlirU0/Z2oPS3
+	 4nzyxOSzjg0acc3oX3PXVaffiw0hxza+6bCZAXCqGoeS3kEAO6LzM+nbLZ7/K2pNU2eVm
+	 Fxx6l+huoSKqsmPteevXuUg8Iv+WsVpmeNu4mynHjB82kIb3tkjL2NmbYIeSg+eKYZKD6
+	 4COC0xvGZ97GzJBBMQa7rAiZLXfZHrntlSHuhdZefo+B9cEEYmjQX2R1cxM0HeF9+qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSK1s921;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=YRolhFdJ;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D728C606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D728C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ABE606A31D;
+	Tue,  8 Dec 2026 16:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38ABE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSK1s921
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so706062c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:15:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796746532; x=1797351332; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
-        b=nSK1s921KlsB3zsBJ5mM/7rGZwM50CIyKsHNwLJL1Vh0U3OZsKukVKS83zuJ04DQf9
-         xVJrn1fAonKZv9BhL9jH6h36K26nN9CKY1fC8FNhBMN7l+N/XZsY8ZL7QmH8gqwq/qUt
-         +eQvKiqCvq38Cyh+FoAXmvKbvNZF5UAreUQ/lQL6scCzjKYl/1wx2UDU1KR9VETWyRk8
-         CMen7ftSYdKgOxQM36o2YO0GklrsAW7Ksx9azknPjkk9vhQUrQDVhi2m97IqTHeMdBrw
-         xKwD/A23YfNoyyGqeMMzWPvtcG7Ufjk4FwqJRev4FlB8U/UokbtyYprMmLdNPDCUsG2h
-         4cRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746532; x=1797351332;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
-        b=T3H/fFM3Gju+0rYQ/d8K4u/LTvjaGBgi3SMTzF+IIL0aD+a56HtPd+bNFkOvdsUV1y
-         qj/fosfpU6irebzEadE3C3uZPTrUZnRpgZNzYf41JEFqbyoiUvAMPr1Kdmj4hUM/8Ozk
-         TNHI70dSbINC2Q5igg9KY89Uk//6gqN/JsBADC39eZRHLZ+IVwp2oh0RTxGs4Y8TRlk3
-         L7erW7m6Y4/NV5aVJKdTGzGJm81trgCB4fzrmqQpzIxNMNB0cMGu1IRC/gI9mnMe1g1b
-         aM8ChOrZf3SV0R7bBCOazILDcUs3TFiRaipmUlHnaonvC8ZcqMfqfcjmoUoYJNQTVjX3
-         PNlA==
-X-Forwarded-Encrypted: i=1; AL+hErGxVyFciZ8cf3dZ+NzH5P1nyRjl3805A14/zFseqq3nTWbyuMCUw8VTmrxBtWdJP5yq/B2MTK73aIpEMPc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+giF64nHOjWPORsqb9LmNYn1owWyt9W4FSM+7+q0sW/FhH5o6h
-	+oKHQBlaS47QX7NikxHw1/UoKY+Dr5bjifMzdEhEqoXWHCZKvoJ9oTI=
-X-Gm-Gg: AZFdTZeFsAA91wnaP6rWHL00j58+a01CVL3Q64VwCWrkX4fmW9zhzw75G3G7IJHkW14
-	QT+QW2+0eHvhPOMjvfqz/8Own1rHSIkbKnJaKM40Njt/mycMM9mC4ytbUUDL5e+OUcRkZVv8vAb
-	Em2/QwJ/Javre7Le78tYIGfLa/jdu4Qq+8FL+1JwT+q1ZqOKFUlnbnaTNxg3XqstEtKqY/WVdu7
-	75N+BnW1hwbzc8eLLjwo0rqegv/MzEmM1zyoK+fGSgqP4zC9tKOA4IT2lNNHuJbUp+plQEoec2m
-	j5l0/CI9iJ/OHf43OHa8AhGUz/C2qdaJpjlrNPfRzNAgCtph3MTr3yBr3exTOyaDY3JgdO/8l3J
-	LCnBhYDzrgTMJ1MenJEU33qC4cFtSqhYwZxn2fw+sFiMFFssvH/mGVKCLDm5cG/qkCEEPdEaTNp
-	mbLoVL2ADwnvtcUNQ0LYo8nmuGMifl8cQdfQ97vs2nqblIOW+T2Or9fLvQTXX+FnFsuzTn+PdOo
-	tQVQ127YP9jMNwXAhZapTb0CUCy/l+L1x3d+alMVHz9ffcWdjXYo7xF5mXLLqP/GKR3j26t/VYU
-	g1VyKI5mGYJ/PtOAcq/KRo2zpUrJNtF2qsDRBx9QgN9NBfwhaEiR0O0N9z3AXJg91k5hjBQ/Yun
-	/EcHox4A85BtM6Ggm4uUKQqFG
-X-Received: by 2002:a05:701b:231b:b0:1b2:67f9:43cb with SMTP id a92af1059eb24-1b5f3859a6cmr2655473c88.17.1796746531845;
-        Tue, 08 Dec 2026 08:15:31 -0800 (PST)
-Received: from localhost ([186.158.238.108])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm43578189c88.15.2026.12.08.08.15.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:15:31 -0800 (PST)
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=YRolhFdJ
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id E928C40E0279;
+	Tue,  8 Dec 2026 16:15:40 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 1-1uI1Ijcgex; Tue,  8 Dec 2026 16:15:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796746537; bh=rTywi3FaI1DxcNxZ6Jg9euH4I1UNZWjSWKTV0E85V3Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=YRolhFdJ4XEu3z61d3yUK+Hhp4W+hQJAVgf1TwdHOhfO+GIYggGsPj3vN3LpyrLfJ
+	 b1SQ0sQW8nH8j6aUa3lDFBLlpHnrRa9FcNqn1Mx9JknSUzh12M9+/EyyLsyS7sMjo3
+	 LHh+H5uV+3tQRKLyE8pWyRyA7jFOHssZ/fHwF0+8QUqrJOOvDqx+T2nUIStB4v8xw5
+	 rGwxc6CJZnuN9S7PD3xB6NDzoeVVIeVySnKMOT7sBR6gF/L5q0vRJsobLAPF5LfszW
+	 KMMpj7J4BLhLpaC0CqmpnyJbAvbxSR9X9oeOfsnOdePeSPpdMjoGt4exliKZiGQHV/
+	 gyOQB/opqU2ESYPIzti9jxnUT4YsrfbiBLcJtYY4WskTOkf2Xr6dfnmwN2S5zZykSx
+	 ifk/Ugdb08Kq5ra+hzLPdPwUfXe0iU7w3FJgSGURDnmLhfhbthemZoP/osT8I3N1BC
+	 9jQTHojgTyxaYKL5zCS1t4PFolAXcliRaIfmpxg0OclOhmMBd+rjhyHeNokR4ohXiG
+	 lJzizRkLa1SvkPEXAj9HCp/dkmQA/0zyEBwvgDaod0xUShER9I0SAW9hh3ey67kXca
+	 0ML70KJci3oQB9RRlQ5CEWHmL9fFtwkEkrXXXToigdKd0PyZc+kfmJtx7jfeKLFDZU
+	 gzmI1WnQWmugWgnW6KXy4oAM=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4558840E0244;
+	Tue,  8 Dec 2026 16:15:27 +0000 (UTC)
+Date: Tue, 8 Dec 2026 08:15:24 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Yang Siyuan <hsyysy@163.com>
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 00/13] x86/PCI: Keep ECAM out of the MMIO allocator
+Message-ID: <20261208161524.GBaxgtHGmgGoVirHKy@fat_crate.local>
+References: <20261208153307.3326815-1-hsyysy@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,202 +81,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 13:15:26 -0300
-Message-Id: <DNFHHJ607RXV.155FQVKFOTYCI@gmail.com>
-From: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>
-To: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>
-Cc: "Alexandre Courbot" <acourbot@nvidia.com>, "Alice Ryhl"
- <aliceryhl@google.com>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Benno
- Lossin" <lossin@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Boqun Feng" <boqun@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Tamir Duberstein"
- <tamird@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- <k@chaosmail.tech>, <asahi@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
-Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
-X-Mailer: aerc 0.20.0
-References: <cover.1796745115.git.nico.antinori.7@gmail.com>
-In-Reply-To: <cover.1796745115.git.nico.antinori.7@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
 
-On Tue Dec 8, 2026 at 1:09 PM -03, Nicol=C3=A1s Antinori wrote:
-> The implementation was tested with a mock module and devices an in the
-> Asahi tree as well with a M3 MBP. I will reply to this message with the
-> code of the mock module and the logs to keep the cover letter concise.
+On Tue, Dec 08, 2026 at 11:32:57PM +0800, Yang Siyuan wrote:
+> pci_assign_unassigned_resources() can assign device MMIO inside the ECAM
 
-Tested on a Raspberry Pi b3+. Here are the logs (I added some prints in
-the Drop implementation of Registration that are not present in the
-series, also removed timestamps from dmesg):
+v3 and v4 in one day?!?
 
-$ sudo modprobe ./test_subdevices.ko
-rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: paren=
-t probe
-rust_platform_subdevice_child rust_platform_subdevice_child.3.auto: child p=
-robe with Some(ChildDeviceData { _channel: 1, _endpoint: 11 })
-rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: child p=
-robe with Some(ChildDeviceData { _channel: 2, _endpoint: 12 })
-rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: child p=
-robe with Some(ChildDeviceData { _channel: 3, _endpoint: 13 })
-rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: finis=
-hed parent probe
+Please stop spamming!
 
-$ echo -n "rust_platform_subdevice_child.3.auto" | sudo tee /sys/bus/platfo=
-rm/devices/rust_platform_subdevice_child.3.auto/driver/unbind
-rust_platform_subdevice_child rust_platform_subdevice_child.3.auto: rust_pl=
-atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 1=
-, _endpoint: 11 })
+From: Documentation/process/submitting-patches.rst
 
-$ sudo rmmod test_subdevices
-rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: rust_=
-platform_subdevice_test: parent unbind
-platform rust_platform_subdevice_child.3.auto: Unregistering...
-rust_kernel: Unregistered device
-rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: Unregis=
-tering...
-rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: rust_pl=
-atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 2=
-, _endpoint: 12 })
-rust_kernel: Unregistered device
-rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: Unregis=
-tering...
-rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: rust_pl=
-atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 3=
-, _endpoint: 13 })
-rust_kernel: Unregistered device
-platform rust_platform_subdevice_parent.2.auto: Unregistering...
-rust_kernel: Unregistered device
+Don't get discouraged - or impatient
+------------------------------------
 
-And the code:
+After you have submitted your change, be patient and wait.  Reviewers are
+busy people and may not get to your patch right away.
 
-use kernel::{
-    device::Core,
-    driver,
-    platform::{self, Child, PlatformDeviceId, PlatformDeviceInfo, Registrat=
-ion, Root},
-    prelude::*,
-};
+Once upon a time, patches used to disappear into the void without comment,
+but the development process works more smoothly than that now.  You should
+receive comments within a week or so; if that does not happen, make sure
+that you have sent your patches to the right place.  Wait for a minimum of
+						     ^^^^^^^^^^^^^^^^^^^^^
 
-const PARENT_DRIVER_NAME: &CStr =3D c"rust_platform_subdevice_parent";
-const CHILD_DRIVER_NAME: &CStr =3D c"rust_platform_subdevice_child";
+one week before resubmitting or pinging reviewers - possibly longer during
+^^^^^^^^
 
-#[allow(missing_docs)]
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-#[repr(C)]
-pub struct ChildDeviceData {
-    pub _channel: u32,
-    pub _endpoint: u8,
-}
+busy times like merge windows.
 
-struct ChildDriver;
+-- 
+Regards/Gruss,
+    Boris.
 
-impl platform::Driver for ChildDriver {
-    type IdInfo =3D ();
-    type Data<'bound> =3D ();
-
-    fn probe<'bound>(
-        pdev: &'bound platform::Device<Core<'_>>,
-        _id_info: Option<&'bound Self::IdInfo>,
-    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-        // SAFETY: Registered as `ChildDeviceData` in the parent
-        let data =3D unsafe { pdev.platform_data::<ChildDeviceData>() };
-        dev_info!(pdev, "child probe with {data:?}\n");
-        Ok(())
-    }
-
-    fn unbind<'bound>(pdev: &'bound platform::Device<Core<'_>>, _this: Pin<=
-&Self::Data<'bound>>) {
-        // SAFETY: Registered as `ChildDeviceData` in the parent
-        let data =3D unsafe { pdev.platform_data::<ChildDeviceData>() };
-        dev_info!(
-            pdev,
-            "rust_platform_subdevice_test: child unbind with {data:?}\n"
-        );
-    }
-}
-
-struct ParentDriver {
-    _children: KVec<platform::Registration>,
-}
-
-impl platform::Driver for ParentDriver {
-    type IdInfo =3D ();
-    type Data<'bound> =3D Self;
-
-    fn probe<'bound>(
-        pdev: &'bound platform::Device<Core<'_>>,
-        _id_info: Option<&'bound Self::IdInfo>,
-    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-        dev_info!(pdev, "parent probe\n");
-        let mut children =3D KVec::new();
-        for i in 1..=3D3 {
-            let data =3D ChildDeviceData {
-                _channel: i,
-                _endpoint: (i + 10) as u8,
-            };
-            let info =3D PlatformDeviceInfo::<'_, Child<'_, _>>::new(
-                CHILD_DRIVER_NAME,
-                PlatformDeviceId::Auto,
-                pdev.as_ref(),
-            )
-            .set_data(&data);
-            children.push(Registration::try_new_full(info)?, GFP_KERNEL)?;
-        }
-        dev_info!(pdev, "finished parent probe\n");
-        Ok(ParentDriver {
-            _children: children,
-        })
-    }
-    fn unbind<'bound>(pdev: &'bound platform::Device<Core<'_>>, _this: Pin<=
-&Self::Data<'bound>>) {
-        dev_info!(pdev, "rust_platform_subdevice_test: parent unbind\n");
-    }
-}
-
-struct SampleModule {
-    _parent_driver: Pin<KBox<driver::Registration<platform::Adapter<ParentD=
-river>>>>,
-    _child_driver: Pin<KBox<driver::Registration<platform::Adapter<ChildDri=
-ver>>>>,
-    _parent_device: platform::Registration,
-}
-
-impl kernel::Module for SampleModule {
-    fn init(module: &'static ThisModule) -> Result<Self> {
-        let child_driver =3D KBox::pin_init(
-            driver::Registration::<platform::Adapter<ChildDriver>>::new(CHI=
-LD_DRIVER_NAME, module),
-            GFP_KERNEL,
-        )?;
-
-        let parent_driver =3D KBox::pin_init(
-            driver::Registration::<platform::Adapter<ParentDriver>>::new(
-                PARENT_DRIVER_NAME,
-                module,
-            ),
-            GFP_KERNEL,
-        )?;
-
-        let info =3D PlatformDeviceInfo::<'_, Root>::new(PARENT_DRIVER_NAME=
-, PlatformDeviceId::Auto);
-        let parent_reg =3D platform::Registration::try_new_full(info)?;
-
-        Ok(Self {
-            _parent_driver: parent_driver,
-            _child_driver: child_driver,
-            _parent_device: parent_reg,
-        })
-    }
-}
-
-module! {
-    type: SampleModule,
-    name: "rust_platform_subdevice_test",
-    authors: ["Nicolas Antinori"],
-    description: "Rust platform subdevice registration sample",
-    license: "GPL",
-}
-
+https://people.kernel.org/tglx/notes-about-netiquette
