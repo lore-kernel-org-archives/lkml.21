@@ -1,47 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718314;
-	b=BNWHW2bqrgcdInNligMZ515r3wqDbFVq4Qikxu6lz9GCvJxrd2po+oHaJnysBcv0zLRy
-	 YJQUXpoNUfwi7FC2ddV1t2LZ9l/fKJ6Op/Ra9f22tauQLxiD01NYkNF/A3UPhy8KvJqSe
-	 3DH5NaortLOdvH3VL5W61ebEitqcpaXWhqJsd1ZWb+HtPLgV+4j4muBH0VFgp5jDwi24M
-	 aLMbsEkzCYxEfLyoYstj2QvY9oQSAoqWLQdp76ptM+a/ypogUPgjQWhP4R7MchZv1s4oy
-	 ZL4mwE+k9vgx7lwv84EaoApQG//ySoT7Wa4CI/6cV/aZ0RYAjEUNlqkMEsGA170jprg==
+	t=1796718315;
+	b=KrZ8CpZMR7OVm21wrML/yRFPzJRy+U2B2E9ygkvdOap5Et0lHm3trlokdPz4iDRwt3IS
+	 OPzQ1WV3BA2k64USAQrOKl5L/FJKemOZZuxGsDnwwgY2m9B0OypETubHEOpEUDEVG6vSF
+	 qceQwT1NXLDIuq+0UmC2EU/lxn8QnqkleJu/Gq1Hy31BXKtCyQdRJ4XhZ1DafcltTIkqK
+	 7/MobAXk4O7AuZHM/jzS/WHGaIGm5f7yNQ+9R9q53B1sa0YNHZDSFDf1ohH7d9DAZLneT
+	 M5PZHwG2FtJ3O/17YpZe5E2qXFeLxMy9yas8AB66PD1pQG8y5E6EfR/mmYlNVRlo8OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718314;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jCFIS6pQd4lJWxHPFUc2XRnitM6sVsN0P/fzmQTDAEA=;
-	b=G+z0gvou5jtT4RY5kC0RwEsx8EvxE2iK91+w/s371fiyVZcKxguv1+5P7Lu2mi0Pp/dS
-	 u7W2du+QWSZ6vH3TrvSWOmAm2TQIhJ2zEUYoEcX1RGUgj9VFSdksTveI4fN0IuSH5FzOH
-	 JsOpKrxiaeP72uYwFQazTSJG3uU6+fq5i2RrYih8DlljdplCasIcI8gsU8KZp9dCT8QjP
-	 iOIIlvjcvQ+GZSCU7aq57ACN6vvjLac/hNQqQMIbvz/qwLWSDsMV67U/3Zkq4w+cSt+FV
-	 VGO/qHsAAK4lI5uVfrO7rQsJdgV8wx6z5GypnFOefc5mydmsF+A6AvJdJHlP6KDnoLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718315;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=4Cna1RHGA1vc5JW97cqUH12X6+vp/KXfuxFFWZHc5Bk=;
+	b=veBRTnhoFMS4JTndt0ltJlPUJxDarAMlAva5fmt5UKZcPRs+s8tpt//o62rzYZg8s0QS
+	 rD+x7cBBKKDKa+g3xcbxqFkp02WIV8CuT0A5SUs6+JKHFD9EAPcO1rkkqt+EONStYBbJq
+	 CIJRrLgktYHzx/SZWM3Pc4zwGU24z5I2mf0CowL4cEzeLWR4lcSfYxRDPSSlnP5dRMPLw
+	 uAcs/CKdRAiB/7GmHyim+Qn8s9SKKGfln3kBEpkGWKGxohL5iQm4J1uJghbNBcQrShaQe
+	 xo8MI9HC22mpNFR2kRFd34hHgQZy0Pzvvovz6bb23nPp4QGCIz3f0PB7St+PGXOTJDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C8C606A32D;
-	Tue,  8 Dec 2026 08:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C8C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jkBpd5v5kz1yQT;
-	Tue,  8 Dec 2026 16:24:41 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 8B7824056D;
-	Tue,  8 Dec 2026 16:25:08 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpXdvhdrkscHAQ--.45536S3;
-	Tue, 08 Dec 2026 16:25:08 +0800 (CST)
-Message-ID: <254b1a8f-dc3b-4aa7-9f64-4c53611842f1@huaweicloud.com>
-Date: Tue, 8 Dec 2026 16:25:00 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962EF606A334;
+	Tue,  8 Dec 2026 08:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962EF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796718315; x=1828254315;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dcrDL5jToVbIUJVXNhBAN+3lVVlxuLA9FTnJB2L+JsI=;
+  b=gU9LClaSuqBNqv5QG1fIUwD2MuaJ8iEGTzb0E6wtz/SaxGQTL8khzt7X
+   UCdVj+zda59xwtPUmqg9NTptOFpxrxEv2c7qm3cZN1tv+iEqjTzEXsuAd
+   Fq2RQ6DD3jcjZxNjD2upVpDA56DHjZmaQpJem/q6YBjTdE5BS6xOcw8vW
+   B9sIfAqUI8tIPUrpxmSo+ZduqqyEz9R7GpvA05t7LwPdrszxEZBcxdD8e
+   GV6UqYcW3gUQSZlpBz1v4bXxMQUFaz92H3Z7FM5W4QKgc02vlbV2OROmX
+   1SqdQVTM/W69j0bUd7+mb+a5f8kuF3+40E0zqiLmIZUf0n4L8AexQ8rcU
+   A==;
+X-CSE-ConnectionGUID: HTZ0zfFbS72dOG9VrcKQEw==
+X-CSE-MsgGUID: QnA3PQYfT0GlKjVSeTUwSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="233769"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="233769"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:14 -0800
+X-CSE-ConnectionGUID: WbvKs7IAQa6aHfvwdgm46A==
+X-CSE-MsgGUID: 1Q8T5mi5S2eNZ87m6C/1DA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14858960"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:09 -0800
+Date: Tue, 8 Dec 2026 10:25:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: rodrigo.alencar@analog.com
+Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
+ upconverter
+Message-ID: <axe-4wL5EUjIg81y@ashevche-desk.local>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,157 +90,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 05/13] ext4: add support to track convert pending
- ranges in ext4_map_blocks()
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-5-4106968e4d15@linux.ibm.com>
- <3e5119b7-38d0-4ed7-a3d6-64fd8fccc468@huaweicloud.com>
- <axe4RN8zVHrPnuYs@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <axe4RN8zVHrPnuYs@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgDnzpXdvhdrkscHAQ--.45536S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxJw45tw1DZr4rtry7Jr4UXFb_yoWrCr47pF
-	WvyF1ruF4jqry3urWIvF1jqr1Fqa4fKr4Duw4xW3y5Cr9Iyr1ftF1rKF1rCFy7tr48Aw4Y
-	qF15W34fCw4rG37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
-	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
-	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
-	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
-	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
-	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/8/2026 3:56 PM, Ojaswin Mujoo wrote:
-> On Wed, Dec 02, 2026 at 07:03:03PM +0800, Zhang Yi wrote:
->> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
->>> Introduce a new get block flag to indicate that the caller is about to
->>> issue IO over unwritten ranges and hence wants them to be marked as
->>> convert pending. This allows upcoming changes to query such ranges before
->>> trying to zero them out in endio.
->>>
->>> We need to be careful to always add the CONVERT_PENDING extent status entry
->>> under i_data_sem because the upcoming changes will use that sem to
->>> serialize with the endio zeroout path.
->>>
->>> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
->>> ---
->>>  fs/ext4/ext4.h              |  9 ++++++++-
->>>  fs/ext4/inode.c             | 23 +++++++++++++++++++++--
->>>  include/trace/events/ext4.h |  1 +
->>>  3 files changed, 30 insertions(+), 3 deletions(-)
->>>
->>> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
->>> index 646c017dda1c..8cce99d68978 100644
->>> --- a/fs/ext4/ext4.h
->>> +++ b/fs/ext4/ext4.h
->>> @@ -748,6 +748,12 @@ struct ext4_new_flex_group_data {
->>>   */
->>>  #define EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF	0x1000
->>>  
->>> +/*
->>> + * This range will get converted from unwritten to written soon due to endio
->>> + * conversion.
->>> + */
->>> +#define EXT4_GET_BLOCKS_CONVERT_PENDING	0x2000
->>> +
->>>  /*
->>>   * The bit position of these flags must not overlap with any of the
->>>   * EXT4_GET_BLOCKS_*.  They are used by ext4_find_extent(),
->>> @@ -766,7 +772,8 @@ struct ext4_new_flex_group_data {
->>>   */
->>>  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
->>>  				 EXT4_EX_NOFAIL |\
->>> -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
->>> +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
->>> +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
->>>  
->>>  /*
->>>   * Flags used by ext4_free_blocks
->>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
->>> index f7fc5fb7e819..3e4c0e1396ab 100644
->>> --- a/fs/ext4/inode.c
->>> +++ b/fs/ext4/inode.c
->>> @@ -750,6 +750,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
->>>  
->>>  	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
->>>  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
->>> +	if (status == EXTENT_STATUS_UNWRITTEN &&
->>> +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
->>> +		status = EXTENT_STATUS_CONVERT_PENDING;
->>>  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
->>>  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
->>>  	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
->>> @@ -911,8 +914,17 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
->>>  	}
->>>  
->>>  	/* If it is only a block(s) look up */
->>> -	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0)
->>> +	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0) {
->>> +		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
->>> +		    flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
->>> +		    !ext4_map_mark_convert_pending(inode, map)) {
->>> +			map->m_flags = 0;
->>> +			map->m_len = orig_mlen;
->>> +			goto create_retry;
->>> +		}
->>> +
->>>  		return retval;
->>> +	}
->>>  
->>>  	/*
->>>  	 * Returns if the blocks have already allocated
->>> @@ -934,8 +946,15 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
->>>  		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
->>>  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
->>>  			ret = check_block_validity(inode, map);
->>> -			if (!ret)
->>> +			if (!ret) {
->>> +				if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
->>> +				    !ext4_map_mark_convert_pending(inode, map)) {
->>> +					map->m_flags = 0;
->>> +					map->m_len = orig_mlen;
->>> +					goto create_retry;
->>> +				}
->>>  				map->m_flags |= EXT4_MAP_MAPPED;
->>> +			}
->>>  			goto out;
->>>  		}
->>>  	} else if (retval == 0) {
->>
->> Hi Ojaswin,
->>
->> Regarding the change in ext4_map_blocks(), maybe we can clean it up a
->> bit further. The current logic feels a little convoluted. For example,
->> something like the following, it would also let us drop the
->> ext4_map_mark_convert_pending() helper added in patch 4. What do you
->> think?
+On Mon, Dec 07, 2026 at 08:07:12PM -0600, Rodrigo Alencar via B4 Relay wrote:
+> The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
+> with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
+> with tunable filters and I/Q phase/offset trims, low and high band RF
+> chains with filters and attenuators, a temperature sensor, and two
+> lookup tables (LUTs) for fast switching of its settings.
+
+Why a brand new driver?
+
+> The channels follow the signal chain: the RF output (out_altvoltage0),
+> the LO input (in_altvoltage0) with I/Q children for the phase trims and
+> nulling offsets, the temperature sensor (in_temp0), and the complex IF
+> input (in_altvoltage1) with I/Q children for the IF attenuators. The
+> input is selected by the adi,input-mode property, and the IF channels
+> are left out with the baseband input. Existing ABI is used where it
+> fits: hardwaregain for the attenuators, calibphase and calibbias for
+> the LO trims, and filter_type, extended with "narrowband", for the LO
+> filters.
 > 
-> Hey Zhang,
+> What is left custom, documented in generic terms in
+> sysfs-bus-iio-frequency-admv1355:
 > 
-> Sure this consolidates the marking of convert pending to a single site.
-> If you don't mind, I can pick this patch up with your co-developed-by in
-> the next revision. Will that be okay?
+> - band (low/high), on the RF output and the complex IF input: the
+>   chains overlap in frequency, so the selection cannot be derived from
+>   a frequency attribute.
+> - sideband (lower/upper), on the LO input: it depends on the IF
+>   frequency plan, unknown to the driver.
+> - calibbias_calibration, on the LO input: runs the automatic LO
+>   nulling. The temperature sensor shares its ADC, so the nulling runs
+>   again after a temperature read.
+> - filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
+>   datasheet gives no cutoff frequencies for the RF filters.
+> - filter_preset and hardwaregain_preset, for the LUT entries.
 > 
+> The LUT contents and configuration are loaded through the firmware
+> upload framework, as iio:deviceX:filter_lut and
+> iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
+> filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
+> enables the LUT, and writing -1 disables it. While a LUT is enabled,
+> the settings it controls read back the applied values, and writing them
+> returns -EBUSY, except for the RF filters, whose bypass overrides the
+> LUT until the next filter preset.
+> 
+> The LO input clock is optional, as the LO source is not always a clock
+> provider. Without it, userspace writes the LO frequency, used to set the
+> LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
+> long clock rate, so the LO frequency has to be written there.
+> 
+> Documentation/iio/admv1355.rst describes all the attributes and the LUT
+> blob format. Feedback on the ABI is welcome, as I am not entirely happy
+> with it!
 
-Of course, please feel free to use these codes.
-
-Best Regards,
-Yi.
-
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
