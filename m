@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755359;
-	b=37HPzjtoGckst5rewo1IvFGnoMB8Nojws/KR00AHaQtgbmTZ3nQ7eoXxP1Fv3PnzBb0b
-	 PJ1G+oc6oRTPUYCIUn48a7TEmzdYTU/we1G9Pb94tUeq7tv6Yoxw1ILQLQ7tcMXpnAc/L
-	 68ACgYuaXM1jQiv07v3Za49oojUwe4OqDetL7n/YTYwD7W71O8KIt/DRfDWqVPUlMgNan
-	 g+6QR/0BLNoEpm8/xMCDpmSd7ccUj+IPBxSCEOBflpekk1qPHmv8zCq4nKG01i2fU4BlJ
-	 OZEaW/rhvhEGvuFfq1wrHPo6wlR9BGO+oS5HrdrWdMKFpfrf5V/akI2i3QsRjlDHEqQ==
+	t=1796755388;
+	b=K7n9JTVfQ9VRSBpXloY2lUTBRgpmEZog3+GNXNOyPtbYJEPQ0TmMHPuor4G0acV9s5zZ
+	 gwFx+cOfEz6e/LjahbfUNXVL6Sss0DbgMso4tA3vO1+dDhVsgTSmAmwn0tqqZxyvJbwsL
+	 IGbr5osHKUuE4hWlykdSLQRE4xL7QBQYI/zHhXp/0hfoBfAWtxEfzJR1+YTXTw9QtZOQt
+	 WORG5W8jlsgh8hY8gBlcEG3TRZPYNkwUQLWEP686Oc5ycKP7hpmtsDdL+RRoJ1EVqUf8R
+	 mCX+oPhLY7o2IoVAz68sWg/2+34vynAapY7mF9C5ZQHO5j5WcJX10DXlDxsWtZmnl0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755359;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OkaMXkc655vOfI3rJfLf06Iqf8HGYDYH+IeGsddnosk=;
-	b=4srW4mvtH4rF0fxtxE+gMdGOoVslBdyqf6RVbT41MQ6jmLwja1xWBmYlW07t6Sm85qCZ
-	 Dch/fYriqkCus6KKd2ophUm3zeVxGeSH95UBiWA3ej1HpwFFeTeWGvjVevA8zdW0oOezm
-	 3kTloGNM+s9j4LTnX1B8gABekamvNOtMTwQih07tzpENCI/AZkTlXA2nZth9fOCuEDoUR
-	 fkTr20xkbz8aKrRtM7cyIxvm+sj1Srj63iIdSz4O5I1FODeGtuXq7PbxXyELBuftKQhhk
-	 tiWDQfr/ybtyAWE/TmMNbd8HuDx1Jpy5RZLZX7iAI1XlkM37TGf5/qMbf/iZ/B8HlAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/t4ahsCIn/ouQgjH7n0Qf2oIIviYlxuixCYqviqy9No=;
+	b=XWJeVep++MLiQuiQE3qgJ8Dm6jEJ82/yxMUxOfXhni+xqbHU/KhyraCDgrPfmHJqiEfC
+	 0s+yEzG6s4zk7TRSmZ1/TKqCCwU7YAlzWjVV/PCrSeBO9KYN8OZvBI2UXFEWPujddRGVt
+	 JvNlFqU4jo2ESahLGUPrRHsEKo43lyT+KGcxOiGTlQu7oVHNf948dqzp30MZDe/IZIihz
+	 YsqCGcPrkG9AJmqR7THS3IRgKWx6lg7bZyBuHTaa7QsmsonJM2FZyLonw9lVGoOAfl+Qi
+	 TQyHxqyLI1QM6kjS1DczNcjx7sel7N7DBZutrlV5fEm/5cX3S+O1ArvsIks/WCeQ9Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8vMZjU0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zROAvrey;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9042606A6A7;
-	Tue,  8 Dec 2026 18:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56EF606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56EF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8vMZjU0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14C471F00936;
-	Tue,  8 Dec 2026 18:42:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796755359;
-	bh=OkaMXkc655vOfI3rJfLf06Iqf8HGYDYH+IeGsddnosk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V8vMZjU0hsWHltELs9RBnl//OW4xBuGmaVv16dcaJFLEnlEaZjuF5UMOPw4wFW+jN
-	 bzh+3PtrCfapENZVT9hNfvmAQmjuKvHNpeLWGnqr7DvlGUo3oSZ/8vO9l0JJWQPT18
-	 BBf8+6krIgsfBoJ9RBd1vZxjBdfDAcyJohsgmyKqRlFL1vpur0M23p47lCXI0FDxs9
-	 oo9tbppG/jhIzdJkT4/ABclOAZV839oVLvZYP5PygW4zfZYajCOekV11tT9tJ74OGU
-	 IjjixINvnqMqcGKum9lXJscKeakAInO7YaDR+l+QpEa89pL+6y480msm7GhcIiXLXb
-	 /UVpoNJSy12gQ==
-Date: Tue, 8 Dec 2026 18:42:33 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Kory Maincent <kory.maincent@bootlin.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
-	maxime.chevallier@bootlin.com,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next v2 1/8] dt-bindings: pse-pd: ti,tps23881: Add
- VDD and VPWR regulator supply
-Message-ID: <20261208-algebra-baguette-e2e9580ff8eb@spud>
-References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
- <20261207-feat_tps23861-v2-1-56cd36af4767@bootlin.com>
- <20261207-decipher-canola-d46222fee34b@spud>
- <70162626-6571-4c6d-857c-b64a6d377216@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zROAvrey
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so165251f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:43:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796755386; x=1797360186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/t4ahsCIn/ouQgjH7n0Qf2oIIviYlxuixCYqviqy9No=;
+        b=zROAvrey+VO8T3x8A4kN3jem31lrulRAZuzMiAHtTjCw1J0SdFQJ9rYGaVPPaNIU6A
+         G/XsfjFyYT5WQnLhNp1LVGSVqTL71D0g/mvWWWR1igE55HMV4Vrgt2VSrsrwdfwlw3zh
+         dZLUVzSTutF+E21GgZixUmCEQKrlsozNxfc+h7+wvE/Y8ifgfIMK0+L023sf07h7iQ6D
+         G4EvlCh/HRJ4Rxlcf2MfpdbPh1k3uUoNCaVj+ekFKFaosaEWdYmrndiCJvIiFdMRO8ir
+         ZmOr11HTmScVXIg4IxPZZWpVhZLKxYnKLqHQWCiC+xohcroCsel3GXwUrcQibDLztR5t
+         4TKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796755386; x=1797360186;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/t4ahsCIn/ouQgjH7n0Qf2oIIviYlxuixCYqviqy9No=;
+        b=z7jMdLB52Bh1aRHd7wSE84l8HvzDx8YviGJzWC9qQW36XHQ4ZYLvMSJAL0mOEIN32A
+         2fESwnaLIa4knRGvu81XK2ALzjyRUx206MHrdLqjFub1EP/zIQa7dR4A4FxDRSjmAskf
+         5vrMncctwGjcPrdMU8n9+QqY1gic3wrtTx1AU0a2NNz6Xqe01NhS0NozPtsWgQfCtStq
+         BoL8Iw8L3tMeE0d2UvwS+stB3nLXwGnS/Foste5YDRZxmpuKHO1PHECP1BRxBokdbBWt
+         FaXc4/IBAc5aeNFp02CXEyerM8S6ycHNil894euZ/wp9AyTSfsggsoZeawac54OJ2NIo
+         V1cQ==
+X-Forwarded-Encrypted: i=1; AL+hErEInq1ufjELOV/0bDK0mwmcGMo+q3x6O8nQvnYXRMPrPyn3kWt+EeAWwL3LKZgqiM+II88cRdrJxEKyLW4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbpPCu25DrfIuXNl4wpgrvNtwhQbqyy2HQe2S23W7Ft3CvBiJ4
+	f9F4DM6+PDnN+3rNKof9HcVaPLuWXlI+L0yMnjex4TjCY1blKQUQLtqx
+X-Gm-Gg: AZFdTZcB2O74DenaX/FMv8au0FqHHXRpPtOym+Pn/jJaYpatug0Tfv5YQSNGk+AjFu+
+	LXHpocsr/JUBNpu0tCxOEze+CmGdZAavuh708YXs0filhuRBQjkB/vQsyfBMzPx/2YUU2xYu5W1
+	GTNZVLcEdX4IJSr7pWXZnhgDACnpRGimXA5mv57z7wnXY3m4xPdWX6Kp9FgUNrMbJE2yJRJV7F7
+	tnuDoCIUy6Uwb9h+gVjYCxsPkEUJTR9j6g59bg8lXvaMLl5ULaqEtN39OUg3aF6XixE+GAFpAkc
+	Hj423GWCy44mCSuj/2Nl9yW8ejHHT4sxP0zJe2JzzqPiwvCCfBkuE1DgaxbTviEpksVAyF0iPly
+	SDbvQOaAWq8iH/Eozz/VZCjpgFXp1/8bOuiSIxQVHLgPAbvb4mmmUNct/o/tduuElcPcL9NwCWT
+	p5mlJaQYPGq4nHjsbc/qvJwf6iLAZ8mnRpbJ3+t3qL5tnwmb2WBlRo++Cpectg67YCDcB8CtBjD
+	yjiS26ZD59V47AjrsSe72QjsJ7S7HzjM6AFajxtdRTWbNHJCT7fZNlfXhwri4vFjE8otNE2iATr
+	PbH8jYyFtuD/fZVEjv71DXcwICbmV3yogR6DA2/N19ugxEUfgYa4glG6ZxhDsmohBdqJhZudpeK
+	71V1nbJ9nFxPNjG3l2I2m88ZjXTC+IZqJo1vem+/jJOA=
+X-Received: by 2002:a05:6000:4545:b0:4b3:f000:1bdc with SMTP id ffacd0b85a97d-4e04aa168femr270078f8f.45.1796755385927;
+        Tue, 08 Dec 2026 10:43:05 -0800 (PST)
+Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm669269f8f.28.2026.12.08.10.43.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:43:05 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Subject: [PATCH 0/7] media: iris: decoder state and teardown fixes
+Date: Tue,  8 Dec 2026 18:42:46 +0000
+Message-ID: <20261208184253.3579777-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,114 +104,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p6AS7yPNkxatfxmz"
-Content-Disposition: inline
-In-Reply-To: <70162626-6571-4c6d-857c-b64a6d377216@bootlin.com>
+Content-Transfer-Encoding: 8bit
 
---p6AS7yPNkxatfxmz
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-On Tue, Dec 08, 2026 at 10:54:03AM +0100, Kory Maincent wrote:
->=20
->=20
-> On 12/7/26 20:29, Conor Dooley wrote:
-> > On Mon, Dec 07, 2026 at 02:08:43PM +0100, Kory Maincent (AddSecure) wro=
-te:
-> > > The TPS23881 takes a 3.3V power supply on VDD and a 54V supply on VPW=
-R.
-> > > Document the VDD and VPWR supply properties.
-> > >=20
-> > > Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
-> > > ---
-> > > Change in v2:
-> > > - Extend the vpwr supply description
-> > > - Modify the vpwr supply devicetree example.
-> > > ---
-> > >   .../devicetree/bindings/net/pse-pd/ti,tps23881.yaml     | 17 ++++++=
-+++++++++--
-> > >   1 file changed, 15 insertions(+), 2 deletions(-)
-> > >=20
-> > > diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881=
-=2Eyaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-> > > index 0b3803f647b7b..0c7427335c988 100644
-> > > --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-> > > +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-> > > @@ -30,6 +30,18 @@ properties:
-> > >     reset-gpios:
-> > >       maxItems: 1
-> > > +  vdd-supply:
-> > > +    description: Regulator that provides 3.3V VDD power supply.
-> > > +
-> > > +  vpwr-supply:
-> > > +    description: |
-> > > +      Regulator that provides 54V VPWR power supply. This supply pow=
-ers
-> > > +      the controller and is also the source of the power delivered t=
-o the
-> > > +      PSE PIs, therefore the vpwr-supply property of the PIs referen=
-ces
-> > > +      the same regulator. This is why the same vpwr naming is used.
-> > > +      Describe the supply both at the controller and PSE PI levels to
-> > > +      keep the power topology explicit.
-> >=20
-> > If these are channels of the same device, does it not make sense to drop
-> > it from the child nodes?
-> >=20
-> > Or is the device re-exporting the supply to external devices connected
-> > to the channels/is the supply also attached to the external devices
-> > connected to the channels.
-> >=20
-> > I dunno what PSE PI so I cannot tell, but I don't think connecting it in
-> > both places is the correct topology unless there are independent
-> > connections to the channel and parent.
->=20
-> The PSE PI (Power Interface) is the RJ45 port.
-> The VPWR is wired to the TPS23861 and to all the PIs, so I think it's how=
- we
-> should describe it.
->=20
-> Here is how the datasheet describes it:
->=20
-> VPWR-----+----------------+-----------+
-> VDD---+  |                |           |
->       |  |                |           |
-> +-----+--+-----+          |           |  +--------------+
-> |              |Drain1    |           +--+  RJ45 Port 1 |
+This series fixes problems found in the iris decoder while making
+hardware video decoding usable on a Surface Pro 11 (X1E80100) with
+FFmpeg's v4l2m2m decoders in mpv and Firefox.
 
-In that case,
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Patch 1 returns buffers queued before STREAMON in the QUEUED state when
+the instance is in error. Today they end up on the done list from
+start_streaming(), vb2 warns, and the next STREAMON adds the same buffer
+to the done list again.
 
-> |  TPS23861    +-------------------------+    (PI 1)    |
-> |              |          |              +--------------+
-> |              |          +---+---+
-> |              |              |   |      +--------------+
-> |              |Drain2        |   +------+  RJ45 Port 2 |
-> |              +-------------------------+    (PI 2)    |
-> |              |              |          +--------------+
-> |              |              |
-> |              |              |          +--------------+
-> |              |Drain n       +----------+  RJ45 Port n |
-> |              +-------------------------+    (Pi n)    |
-> +--------------+                         +--------------+
->=20
-> --=20
-> K=F6ry Maincent, Bootlin
-> Embedded Linux and kernel engineering
-> https://bootlin.com
->=20
+Patch 2 queues V4L2_EVENT_EOS only at the end of a drain, not with the
+LAST buffer that completes a source change after a seek. Clients that
+honour the event stopped playback after seeking.
 
---p6AS7yPNkxatfxmz
-Content-Type: application/pgp-signature; name=signature.asc
+Patches 3 and 4 fix a deadlock: iris_core_deinit() and iris_pm_suspend()
+hold core->lock while iris_vpu_power_off() waits in disable_irq() for the
+threaded interrupt handler, which needs core->lock. The deinit case was
+hit twice while unloading the module (a task stuck in D state; the
+system had to be rebooted with SysRq). The runtime suspend case was found
+by reading the code and was not reproduced.
 
------BEGIN PGP SIGNATURE-----
+Patches 5 to 7 make the source change and drain sequences follow
+Documentation/userspace-api/media/v4l/dev-decoder.rst: restarting CAPTURE
+completes a source change even if the firmware never sent PSC_LAST (it
+does not for VP9 and AV1 after a seek on this platform), restarting
+OUTPUT aborts a pending source change or drain and resumes decoding, and
+a CAPTURE buffer that carries a stale LAST flag is returned instead of
+being lost.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhPmQAKCRB4tDGHoIJi
-0rzLAPwNmehtjU/gNw40APhkkX0xOo/E4XYfl1wFN05UPQtvEwEAwgPfDsP9lgP4
-W64Ky5+YxW+H8EUdLZM1m1/2YGYh1gc=
-=4BVE
------END PGP SIGNATURE-----
+Testing, on a Surface Pro 11 (X1E80100, HFI gen2), with the same changes
+applied to a 7.3.8 based kernel:
+- mpv, 40 consecutive seeks (keyframe and exact): H.264, HEVC, VP9 and
+  AV1 (1080p) 40/40; playback across the loop point;
+- Firefox, 12 seeks and a loop: H.264, HEVC, VP9, AV1 (1080p) 12/12;
+- decoded frames identical to software decoding (timestamps and md5,
+  120 frames per codec) with patches 1-4;
+- with patches 1-4: s2idle suspend and resume while decoding, paused
+  and idle (9 cycles), and 20 runtime suspend/resume cycles of the core
+  after decoding; patches 5-7 have not been through suspend yet;
+- this series builds without warnings with W=1 on media-committers next
+  (arm64 cross build); it was not booted on that tree.
 
---p6AS7yPNkxatfxmz--
+Not done:
+- only X1E80100 (HFI gen2) was tested; the gen1 paths touched by
+  patch 6 (SM8250) were not tested;
+- patches 5-7 bring no visible change with FFmpeg, which already works
+  around these sequences; they were tested for regressions only;
+- an AV1 720p stream still hangs on seek: after CAPTURE is restarted the
+  firmware does not report the source change. Not addressed here.
+
+The problems were traced, and these patches and messages written, with
+the help of an AI coding assistant (Claude) working on the device: it
+used dynamic debug, kprobes, ftrace and strace of the FFmpeg decoders,
+and ran the tests above. I reviewed the changes and the results.
+
+Ramon Jesus Miranda (7):
+  media: iris: return pre-queued buffers as QUEUED when the instance is
+    in error
+  media: iris: send V4L2_EVENT_EOS only at the end of a drain
+  media: iris: do not wait for the interrupt thread with core->lock held
+  media: iris: do not wait for the interrupt thread with core->lock held
+    in runtime suspend
+  media: iris: complete a source change when CAPTURE is restarted
+    without LAST
+  media: iris: abort a pending source change or drain when OUTPUT is
+    restarted
+  media: iris: do not lose a CAPTURE buffer that carries a stale LAST
+    flag
+
+ .../media/platform/qcom/iris/iris_buffer.c    |  4 +-
+ .../media/platform/qcom/iris/iris_common.c    | 65 ++++++++++++++++++-
+ drivers/media/platform/qcom/iris/iris_core.c  |  9 +++
+ .../qcom/iris/iris_hfi_gen2_response.c        | 39 +++++++----
+ drivers/media/platform/qcom/iris/iris_probe.c |  9 +++
+ drivers/media/platform/qcom/iris/iris_vb2.c   | 12 +++-
+ 6 files changed, 121 insertions(+), 17 deletions(-)
+
+-- 
+2.43.0
+
