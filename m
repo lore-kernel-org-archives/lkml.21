@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769479;
-	b=LsOvVPo05mjnt3hS6vgrsSbmsQ9aeic8JtJ2KI8nxvtSP9jo0bQHDC7qV8OqFp0N1x7t
-	 98ejYg1J1zFOZMpu8RudJ0SKnQlD8SpDBG2uTNbVCSkfwKEc2+jbx3NXo2wTgMSlYw4Lp
-	 UmklfzGVXzp/wBdIB17BH8+s9We4Mgsdo4NYAENj10fjPY5wEF+hEtC3PtPqjmGoXvIjD
-	 HItOdMu+ZsvLYNFc5CjK7s0UuW8gYAAFYWieQbNztPaB3YxbgYt2qPyqJVwuY4ZF2G38A
-	 lorB74BAwna5INJB5a5lrM2YzV8NQuLW3rmssT8NkBNQt43ohrd9TxVGL11E4nvPolA==
+	t=1796769540;
+	b=I5MDdwK8qnTG6ykXuHNTgo60471qsKHb+H6LXP4mu/sTSe3vL8BXoQnJBamFpVj47tqS
+	 MgyjYFFWhd2/UCAZjUVeUx+P3e2941A2PI3ppaRE9SAdoMg9XQ0qUtQa9zapLP7R4xYb2
+	 iwRd98q7Lmkrpfw7nkqb9y4Zl/qZvBCgxsvDnMXx5mkSVm6Nfe3M1eH4iAZLaCwJflB66
+	 DC/td7nMo/3AnqOlRInD7zfoJFs/KYRz+dBmSD0KvPX8kb1u9KFB25ijBtn++6evSoHqy
+	 JXbwi56c8RyuPj1SbdiMvf2iNh1iiPpjAveL/SRNsoYJP0rp51lnXa0TnNVKyapjJzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769479;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=BBqLa2oFDzCPhi4fvK5VAT4SBjh76rmZmmzGuTcn1L4=;
-	b=SEC3xXw6matiNwrFsipfB8LvuyXnT1bphuTNj4hp7R0jE/aKp4JAzUlSEiJiLaXHjaZm
-	 lHjAfenP56m+vVdVmcZjsbyZMQUEvWQImPBrn5wsv20m+EQtf9Kc5PJYYBrifRIskDGPV
-	 i3CLq0UeO+f7kJnKVzImJ2Nfd6RdRcjAhSnPzzDD2RHvz4XDbYpb0i4nvZkQdOn2O72P0
-	 lrrYdrkH2mS9aktjljikRBQXgJDWGAYlAb3K7AKCnOqSVTajoITnPEd0tDAndqS3aiben
-	 sfN6ThI6aawO0DsqYKoJv1HESKe/3CA0AjE7PgGp+yulAs/ZAcQiXKN396mOpl2ZLZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769540;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iH/hCyiRioJDpy7NEm8F4r8WiK/JbGEk3YEZl86uTSc=;
+	b=s/nGNj2ztl7EYyla20CDhioA7peW6uxC3nA99ImuDH1upfwG90S+kJXz5jBi62I9+C47
+	 n9t119JJM2VZertpBwYNaSZ4dDPIQ4w1xQZqwUMRaEKc2tMry5YhrysY2XI90ky1o6t4I
+	 A38B0d2mk/E52J2wh8/45HIucFKK25caLsdqQ3Gru3bzFwkMtygRyNzF3zMSNf61Kysv6
+	 jhb4FBY5g+MPyFNekAzhM3wqTBT29/k8fq5K275389SsjO7NOShjvBBySlCF7pLwEGTDl
+	 6Cd2MhxyE4/cvdrNbJdOYBnxbvb9OTuYBRbatiDso+hDYaeM2a3/omHB0L+c+Tp5ILg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SmKBvGkd;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WFRZ/pwR";
+	arc=none smtp.remote-ip=95.215.58.149
+Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C356E606A31D;
-	Tue,  8 Dec 2026 22:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C356E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB60C606A333
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB60C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SmKBvGkd
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L0AbZ246422;
-	Tue, 8 Dec 2026 22:37:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=BBqLa2
-	oFDzCPhi4fvK5VAT4SBjh76rmZmmzGuTcn1L4=; b=SmKBvGkd8AUJzvBdIN1O9Q
-	Jf4nf2rCpDR5YVqBqjbcWdFvWhB71FqyngHHMKQE9ZxKJ4i110xIUsQgkTNzpxuM
-	hm3Bd0lgsZnp1aSxnPSBP8vJNfpMaEM6w56xPABIOHf9y40/rCumDRDSfx1/8Vkh
-	f2NlKi9pB3k/x7eUXjwyqPHfKN1dRmmoj2C1dgZ0T6Q8NWMra3WCNAvrk3geG7u2
-	nK2uPtUTnq2QGh6PB0I2st6cIiQZ9fUHJKNZsbuEAPL/NmTolrHJo+/YT3+bnCGf
-	la77S0k3tkgqd7XhXtP8rhA+MDBtgShaxojugToqSWZcbbH+hwKo5/8oBrDVMjcw
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qrfnd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 22:37:40 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KnJJS523672;
-	Tue, 8 Dec 2026 22:37:40 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6je9a-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 22:37:39 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Mbd6h32899700
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 22:37:39 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E17165806E;
-	Tue,  8 Dec 2026 22:37:38 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6340C5803F;
-	Tue,  8 Dec 2026 22:37:38 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.77.162.217])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 22:37:38 +0000 (GMT)
-Message-ID: <a81770f167e11928b6625d69296d5f5e4fec6265.camel@linux.ibm.com>
-Subject: Re: [PATCH v2] ima: Honor pcr=0 policy rules for buffer
- measurements
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Gong Ruiqi <ruiqi.gong@huawei.com>,
-        Roberto Sassu
- <roberto.sassu@huawei.com>,
-        Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-        Eric Snowberg <eric.snowberg@oracle.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Nayna Jain
- <nayna@linux.ibm.com>,
-        linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Weng Jiaxuan	 <weng_jiaxuan@163.com>
-In-Reply-To: <20261207040424.2842841-1-ruiqi.gong@huawei.com>
-References: <20261207040424.2842841-1-ruiqi.gong@huawei.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 17:37:38 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WFRZ/pwR
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=i2dgM220K8kmcFt4BjSbzeP+pyfk+c1Lph1DNKHXS9w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796769537; v=1; x=1797374337;
+ b=WFRZ/pwResQVpgvm7rqtyY1RBkFKgF6JUTdA/Odf7h9q9mD2m/nIYfhh2F8NMfNkxwLn1HLF
+ ORLx+UGxqQKCW7FWCHD6bUxkGBCv2Tp0iA7mdLTQ3MrHgjPYQyg3jJeHfdNCOfGM3VpK0XYTtz/
+ 7aejxyh1XyiUrD8zHl2jBtkg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3343c85f780d93e4;
+	Tue, 08 Dec 2026 22:38:57 +0000
+X-Mizu-Trace-ID: 3343c85f780d93e4
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 14:38:54 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz, 
+	gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org, johan@kernel.org, 
+	pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, hawk@kernel.org, linux-fsdevel@vger.kernel.org, 
+	driver-core@lists.linux.dev, netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com, 
+	kernel-team@meta.com, kas@kernel.org, harry@kernel.org
+Subject: Re: [PATCH 1/3] netfilter: xt_hashlimit: don't fail reads of large
+ hash buckets
+Message-ID: <axiG4KuBIkm04HCf@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+ <20261208222408.67218-2-usama.arif@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,93 +71,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: uU1dR-UWNV_bVza9_O_JRY_Dwv7IVC-s
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4MiBTYWx0ZWRfX+pKpAy3AeiiS
- YagqX8wR7A/0rTsfABsMxZF64qE4HJc0wO+O0ceuyyTEltJR3WEvW3bFfTmr6yLH0gR3lwJeKDb
- UyVsHwVNwb0//lkx+ykNvqv6bR64CvgS+lx3FqU4uVuO8ijhN3wpvLgekRs5AQ4G20EQhaQWOHk
- bYG/Rj0mW/nbNln4/PCl48lUrnos/XzHE1eVLC/ErLDmfeLCWf5RF7FYWnY/PggmRw4uh3x3zyB
- tCTmzfpb1CfarRdfxDIIrlcUUGUfttPiC/bnKMFIgxF8XwZ/eGNqMbjBkr/kj7dZMQo694mPswk
- TSy9C/CTZzPiF4zU6GQZKp5Jpm3UeyCqfS6J1Zy/uE95vKTd89Z+zWTq+O+WdCHFHuqWY4ZOnOq
- Ox2FupAPhrk6/TQDAwDLpLf4Se5SjjZxlGWVYU6NfjNR6HwnDmW1TkDHl3GxkvithjCJEm8QcVY
- y9R/Yc5pmik8DOFKbtA==
-X-Proofpoint-ORIG-GUID: 7xN0U-yhMJ5rR43CNIHnj0AaY3lYhevU
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4MiBTYWx0ZWRfXySKhangkGHGb
- yVVNY1BU+lGCtvw6m7LIMiGWtZJU5SByvt6A/q57oguvWoplMVSflti+2VUC+67Ug3pCoPQS5Z5
- +myO12m3T9CG+mEN5wiTuAAG+tIPPX0=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1886b5 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=i0EeH86SAAAA:8
- a=Byx-y9mGAAAA:8 a=Yo_BlQ8-wFmzRArpqYkA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080082
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208222408.67218-2-usama.arif@linux.dev>
 
-Hi Ruiqi,
+On Tue, Dec 08, 2026 at 02:23:32PM -0800, Usama Arif wrote:
+> dl_seq_show() and its v1/v2 variants print one hash bucket per record
+> and return -1 once the seq_file buffer is full.  seq_read_iter() treats
+> a negative return as an error, not as a request for a bigger buffer, so
+> reading /proc/net/ip{,6}t_hashlimit/<name> fails with EPERM as soon as
+> one bucket prints more than the first buffer, 4K with 4K pages.  With
+> --hashlimit-htable-size 1 and a larger --hashlimit-htable-max, that
+> takes about 60 IPv4 entries.
+> 
+> Return 0 instead.  seq_file then sees the overflow and retries the
+> bucket with a larger buffer.
+> 
+> Fixes: 683a04cebc63 ("netfilter: xt_hashlimit does a wrong SEQ_SKIP")
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
 
-On Mon, 2026-12-07 at 12:04 +0800, Gong Ruiqi wrote:
-> process_buffer_measurement() takes the target PCR as an int argument
-> and treats 0 as "no PCR given", replacing it with
-> CONFIG_IMA_MEASURE_PCR_IDX. PCR 0 is a legitimate index: it passes
-> INVALID_PCR() and ima_parse_rule() accepts a rule with pcr=3D0, setting
-> IMA_PCR on it. ima_match_policy() then writes that 0 back into the
-> caller's variable, and the fallback immediately overwrites it with the
-> default.
->=20
-> As a result every buffer measurement governed by a pcr=3D0 rule lands in
-> the default PCR instead: critical data, keys, kexec cmdline, raw policy
-> writes, and the auxiliary blacklisted-hash record when the file's rule
-> says pcr=3D0.
->=20
-> Have the callers pass CONFIG_IMA_MEASURE_PCR_IDX themselves and drop
-> the fallback, as process_measurement() already does. ima_match_policy()
-> only overrides the value when a matching rule carries pcr=3D, so the
-> callers' value stands as the default and no special value is needed.
-> ima_check_blacklist() passes the PCR of the file's rule and needs no
-> change.
->=20
-> Fixes: e14555e3d0e9e ("ima: Make process_buffer_measurement() generic")
-> Suggested-by: Roberto Sassu <roberto.sassu@huawei.com>
-> Signed-off-by: Weng Jiaxuan <weng_jiaxuan@163.com>
-> Signed-off-by: Gong Ruiqi <ruiqi.gong@huawei.com>
-
-The code looks fine, but I'm not clear what the motivation is for this chan=
-ge.
-On PC Client platforms, PCR 0 is reserved for platform firmware measurement=
-s, so
-the kernel shouldn't normally be extending it.
-
-Is there an actual use case for a pcr=3D0 rule, or was this found by code
-inspection? If there is a use case, please describe it in the patch descrip=
-tion.
-If the concern is only that the rule is silently redirected to the default =
-PCR,
-we should discuss whether honoring it is the right fix, as opposed to rejec=
-ting
-or documenting it. Note that file measurements already honor pcr=3D0, so re=
-jecting
-it would change existing behaviour.
-
-If we do make this change, please mention that existing pcr=3D0 rules will =
-start
-extending PCR 0, which may affect attestation or sealed secrets.
-
-Also:
-- Please limit the line length to 80 columns (scripts/checkpatch.pl --max-l=
-ine
-length=3D80).
-- Weng Jiaxuan's Signed-off-by needs either a matching Co-developed-by tag =
-or a
-From: line, depending on who wrote the patch.
-
-thanks,
-
-Mimi
+Reviewed-by: Shakeel Butt <shakeel.butt@linux.dev>
