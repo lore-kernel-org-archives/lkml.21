@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719592;
-	b=od1CZ0/C1AFDqT0eiOEE+itls0OXnZUbZEmLDHWhtdt5uWNND8Bm+YnYAdCnIh5zQaVV
-	 ohENC3/K9y+eTNhOnfs6qcmme2U7e8fAXTz5fziyvBy+tXDwu6QkMO8wZBXMLGFNLY/11
-	 PK3hQleAlujzscn3k843Yml4A8J3FQ386dVnV4AfZhRNgg90B4C5Yyys6nX7XKcBb7OKE
-	 9pOj57KdmQZnvxgd50yQd+Ba7BiY8+vOQBfLN5gPuwFflw56DiqvtiySFF8y6w37KyEkR
-	 eyZ0kfkmlyN0mM4agc6VbSJYg8iUKk05jvatB+5K1sPRPZR5376g5zUgJsHEzT/B6WA==
+	t=1796719610;
+	b=bibSJjfIHktQikyFELatZjd5Kjf55uO4GlzhiZjJNL2r4xpTS1bmkwLkxTHkuB25Gpb7
+	 R1aWCJvQRDaw49NGW0P9o/93hxB6IHpy/d5hGd+7x1v8Od36JS8hAIlAz2atuCXmLvlcU
+	 Cx1LICtxZ8o8zjXFMztOrh+GG9GAL3RvNgorMh9XAACNrzr8OIm64SmbNPxAqGJmavtCf
+	 8vwFZnKR3dfJDtPq6dVJtSb1kDmHcZLy2XMxXWvsTToN2hBoljvKv7An7pQdOcilhggbt
+	 g//Ejr0t9cGgBORGda6UbFDSG6tOfXRFN10sppMnclvOEYVBZ1/u4doxFCDiTLlYzng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719592;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PPpmaDFfcUh2+HlrARq35jaC4r/IdORcVEy7KziGolg=;
-	b=hCI1LlbdI1a/KZYkvWG4ja4zLhLAXremp3ktgQckVBVqkoiUZE1r/QkX97XNS/9ETmq9
-	 NL6IFcgbC4hWwscVk7UtapVIaayVd8hlOZXtqxbagpuBsYSw7GfwQIryIkgKOADrJYwQ4
-	 eubiiia3Qo9Re1aH4cdFm1j2WsEFrJFBcRCIQGR/BIzKRYlu8+AQUdfcT9EVq7DfMlqD+
-	 AshxY0j3eDJsg3rQtjdkG1Z0QHLLr5PgO1ub5px1zdauUSL+f4jT+6h294hfdieg3eAQd
-	 BHHly5U0VqsjEYqrNZTdAaPbjWX568ut1cmnVlRa25aP2GeGf95BbNQit93x4uZHPng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719610;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LwLJ2YACNiX3G9vt7EHYxLarrvcq6TyvvrBrdV43CBA=;
+	b=bYdIqC9yvEquGCZ5TOOLI3XckIV+a4YDhVcs94qe8qYgu+cBSjKCR1y1T/8rANdBATkp
+	 REBukuzczUWfxyrA/2X8V1wqzcdU2zkpLLa3kNAHHwp8mXCsggY+qaXgw/EUJT3v/Dshe
+	 uo0OGeipxYIqLnzohgPFEBaiil/t0yLNTkp9g1IcsBjV48/gx2kpWW9EVNgc5WkGlrqQj
+	 twQWH+gJRVV4mu2BfDs9xHprvB0zOt9Z+bVqmym48gcNA0CH4MqpI5DnVZfEcRvjyQa47
+	 omPGvsll4e/2nFO6ed03kYaMi/tJe8IeXLIwFhA+IPdCKjy8XPHso3jtLq7ZqAFVU+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eVVGEvoN;
-	arc=none smtp.remote-ip=95.215.58.68
-Received: from mta1.migadu.com (out-68.mta1.migadu.com [95.215.58.68])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1EwhvCN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4C5606A33A
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA4C5606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03C6606A31D;
+	Tue,  8 Dec 2026 08:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eVVGEvoN
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=k14QExqC0QH6QkXHM1MLEeIARGhlNtWM5ID+3eQ6kJQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796719589; v=1; x=1797324389;
- b=eVVGEvoNyhNSZqMlcqw/NP5z38Dn4PAxnqkfzOrjHC8KxITdP9jxfOvCUnuLnPgtQXVOXzkX
- 3ExtCYQ/xsdAiOoBVW4KStaOL2D248GulqKXYaicyLb65mpHI4ltS3hEbL2jLEzczOgEePt3j+m
- sCAHh9WWdPPt9LQG8K5g7Pls=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 466a2e45614013ad;
-	Tue, 08 Dec 2026 08:46:29 +0000
-X-Mizu-Trace-ID: 466a2e45614013ad
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Fuad Tabba <tabba@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/4] KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
-Date: Tue,  8 Dec 2026 08:46:18 +0000
-Message-ID: <20261208084618.2006915-5-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208084618.2006915-1-fuad.tabba@linux.dev>
-References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1EwhvCN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B421F0092B;
+	Tue,  8 Dec 2026 08:46:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796719609;
+	bh=LwLJ2YACNiX3G9vt7EHYxLarrvcq6TyvvrBrdV43CBA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=D1EwhvCNBZVPtsj/Rpe72Q36sIDgPkDPFrZcuFid+Cb9tKwtb++Jii+IxCFN3A06I
+	 BxQmSmm3tKJC1SQ2zFBGK737MoSsjNZyWjeNquvmvHP9HRqexBXrmfX6irSexd7m8f
+	 pkGxkqiXgNJZtfLy47RoRQk9VEgEZI+S5JorvqiYLZBLuHAcdKtpizqEjIPOJUsXX3
+	 zaTmQ/yMDdpe4KRbrJ7GAeLZdBq0VYMIgK/e7zcmi5eJB5WApBYELUBaZtdtQi/dDn
+	 klVKzn/5NbPlkOG1jeWS8RU9Ayn46t5zWUxrT0YNsikkQBQXda2s4wdPv8WI3RYIAX
+	 K2ZaH1+p2E1WQ==
+Date: Tue, 8 Dec 2026 08:46:45 +0000
+From: Lee Jones <lee@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>, Ingo Molnar <mingo@elte.hu>,
+	Alan Cox <alan@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 05/10] serial: 8250: Hold hash_mutex across
+ serial_link_irq_chain()
+Message-ID: <20261208084645.GO12361@kernel.org>
+References: <20261207165913.619240-1-lee@kernel.org>
+ <20261207165913.619240-6-lee@kernel.org>
+ <2026120822-patriarch-drainage-6701@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,67 +60,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026120822-patriarch-drainage-6701@gregkh>
 
-When the host catches a guest in AArch32, it kills the VM only if the
-VM has NV, or on an asymmetric 32-bit system. A protected guest isn't
-allowed AArch32 either, but the host doesn't kill its VM. EL2 fails the
-run, and the next KVM_RUN runs the guest again.
+On Tue, 08 Dec 2026, Greg Kroah-Hartman wrote:
 
-Replace the NV test with a test of the VM's ID_AA64PFR0_EL1, which
-doesn't have AArch32 at EL0 for a VM with NV or for a protected VM. If
-a VMM removes AArch32 from the register, its VM is now also killed when
-the guest runs AArch32 code at EL0.
+> On Mon, Dec 07, 2026 at 04:58:22PM +0000, Lee Jones wrote:
+> > serial_get_or_create_irq_info() releases hash_mutex before returning
+> > struct irq_info *i to serial_link_irq_chain().  A concurrent
+> > serial_unlink_irq_chain() can therefore unlink and kfree(i) before
+> > serial_link_irq_chain() locks i->lock, causing a use-after-free, and
+> > serial_do_unlink() on request_irq() failure mutates the hash table
+> > without holding hash_mutex.
+> > 
+> > Acquire guard(mutex)(&hash_mutex) at the start of
+> > serial_link_irq_chain() and assert it is held in
+> > serial_get_or_create_irq_info() and serial_do_unlink().
+> > 
+> > Fixes: 25db8ad5c567 ("serial, 8250: remove NR_IRQ usage")
+> > Closes: https://sashiko.dev/#/bug/linux-a01c121e-7710-47c2-888a-d9a510eb9341
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> >  drivers/tty/serial/8250/8250_core.c | 6 +++++-
+> >  1 file changed, 5 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
+> > index 42319843cb5b..a14e31d3dd75 100644
+> > --- a/drivers/tty/serial/8250/8250_core.c
+> > +++ b/drivers/tty/serial/8250/8250_core.c
+> > @@ -108,6 +108,8 @@ static irqreturn_t serial8250_interrupt(int irq, void *dev_id)
+> >   */
+> >  static void serial_do_unlink(struct irq_info *i, struct uart_8250_port *up)
+> >  {
+> > +	lockdep_assert_held(&hash_mutex);
+> 
+> Shouldn't this also have __must_hold() if this is the case?
 
-EL2 clears VCPU_INITIALIZED on its copy of the vCPU when it fails the
-run, but never reads the flag. Remove the clear.
+None of the 8250 drivers use __must_hold().  They only use
+lockdep_assert_held*(), so I followed the local convention.
 
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- arch/arm64/kvm/arm.c             |  2 +-
- arch/arm64/kvm/hyp/nvhe/switch.c | 11 +++--------
- 2 files changed, 4 insertions(+), 9 deletions(-)
+Happy to add __must_hold(&hash_mutex) to serial_do_unlink() and
+serial_get_or_create_irq_info() in v2 if you would prefer it.
 
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 3121434684d07..1cde977074fc3 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -1325,7 +1325,7 @@ static bool vcpu_mode_is_bad_32bit(struct kvm_vcpu *vcpu)
- 	if (likely(!vcpu_mode_is_32bit(vcpu)))
- 		return false;
- 
--	if (vcpu_has_nv(vcpu))
-+	if (!kvm_has_feat(vcpu->kvm, ID_AA64PFR0_EL1, EL0, AARCH32))
- 		return true;
- 
- 	return !kvm_supports_32bit_el0();
-diff --git a/arch/arm64/kvm/hyp/nvhe/switch.c b/arch/arm64/kvm/hyp/nvhe/switch.c
-index 89fb9dd351ad5..7c11e9efb4bed 100644
---- a/arch/arm64/kvm/hyp/nvhe/switch.c
-+++ b/arch/arm64/kvm/hyp/nvhe/switch.c
-@@ -255,19 +255,14 @@ static inline bool fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code)
- 	 * AArch32.  The ARMv8 architecture does not give the hypervisor a
- 	 * mechanism to prevent a guest from dropping to AArch32 EL0 if
- 	 * implemented by the CPU. If the hypervisor spots a guest in such a
--	 * state ensure it is handled, and don't trust the host to spot or fix
--	 * it.  The check below is based on the one in
--	 * kvm_arch_vcpu_ioctl_run().
-+	 * state ensure it's handled, and don't trust the host to spot it.
-+	 * The check below is based on the one in kvm_arch_vcpu_ioctl_run().
- 	 */
- 	if (unlikely(vcpu_is_protected(vcpu) && vcpu_mode_is_32bit(vcpu))) {
- 		/*
- 		 * As we have caught the guest red-handed, decide that it isn't
--		 * fit for purpose anymore by making the vcpu invalid. The VMM
--		 * can try and fix it by re-initializing the vcpu with
--		 * KVM_ARM_VCPU_INIT, however, this is likely not possible for
--		 * protected VMs.
-+		 * fit for purpose anymore.
- 		 */
--		vcpu_clear_flag(vcpu, VCPU_INITIALIZED);
- 		*exit_code &= BIT(ARM_EXIT_WITH_SERROR_BIT);
- 		*exit_code |= ARM_EXCEPTION_IL;
- 	}
+Does this mean all of the other calls need it to?  If so, want a patch?
+
 -- 
-2.47.3
-
+Lee Jones
