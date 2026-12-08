@@ -1,85 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796736899;
-	b=KJzHdZbFwp/B9Rfg9rjws7aXJhW3AwqVwizBl44MRFS2+8PmaHyDhubf6ey1o1UqQVlk
-	 /+RTKrHUYlFJdMkKc9RuROtHE10vfNyqzEcRJAsIOPUxFQsnzyZ7o6DhdNStNqyFNPGD9
-	 GJvB8MB3QEwSLGdFLTMJ1ZGSIeVTXMr5fMH9keh/bia7Jdsn0EbVMzA21K8O5W3VoMgIY
-	 hvovI1Rhkonw4wNIaLVUqKD+O5gkx9lzylRzDfM66OHaXwLYIG/KpOQQu0Y1rHajQ8vVN
-	 6aF6IUQVx0cWPQ7/wbrqZNxpbGd+pT5c5tMcUYjdbGRDVY28fZRVS3M7lVGC8WwtYUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736899;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=t6XMgxwOYLVvoDxxNvSq0zNpxhPrIZJsGfYUjrYAMLY=;
-	b=fo0R2wiBRsUrcGMOT64NbhPNCsi7mMKTbpVtJtMvE1jk1ZpsNtqxjzrjvSd5DtG3a9ad
-	 mh3+rAybx/en5mXdbu8sndQLhlPOifV+1M32WcXdKxzE2iBIzuBjpQeJ5ET+PGsXN38/K
-	 boH5U56IQE+gYJI4xYY3dSS6TuUyqwsgkMfyo85jnjiBEXmw8oXhHx5Rza569kVsTepbH
-	 fvfQO/YGsqRloKcfSukTxXQ1Objv0LTUsMF1caUILY0GSPbTaeKnP9K66PlrNi4MJ5VfJ
-	 n1EVg7ZzS+PSauQEfrUtBzpWak7JRSHIVb4PEwSI3TzpHB7nbJw91lG7vlZxn7XXEAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TqFqB2ey;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796737040;
+	b=yWvEr3Thgv6S0kLu7XOKeXEDtp2VoDCCHIvZ0Lpd+uCU3V8fiEQglVFP0XiCawLCEagB
+	 Xh3wZXJXApFIJW/GdZGxYsnV4LlBldHdIZl3bQqbeQk5UXWIls44Fp2B9dN3ojydnlBZI
+	 2qT2dbQE/ey5WYsthZYJSs/J/X4xhCu+/hHErqsjwajjRCNVYXI5zQ72bocNKYYWq+Gp/
+	 uXrmhMGAT2ScN24C9LmH9dG1my/BMFq1DrIUSgUobIY/f222nd+PMkiBMopC5772uXEKX
+	 z2by63x2s7Yx/xljbmZIoNVJaWUZ3yedwn0jDreN15rJp2mZXQRdC/7YckV20/9RgZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737040;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=m3utOoGYakVj55FaMIG9mc9/YIKCy1fcsvKQ+MXyr+s=;
+	b=AZRnJuzpR1pvPPFtHDtv9ssAZ6Vk50b9Arelv/OpKd72msPKCDRrsvCKE/tfGv/tGkI5
+	 aCGoJhA8isCzbaxz5jsGsmaJf3erEavmNWNzDeLJWG8XAehy0ar7lubtaXnLc6m2o7krB
+	 hC/mCdpSc55XOVQaExw9UZ3vxfEQqNOtQuAnSFwhiTYBYdncq0fWJeGVszFCx4VvnjRyM
+	 lig137DKKQQTnz343Imm9eR5rVWOsdlwy88RqEVtOoykq+27TvMU/g16B4HCPq0WiBkx1
+	 rCIMSD7cPsckjetZrVYyVrwjpHuN51117G7Bdu4o7adC5cyrlplDBTFYwreFpPOUC0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QV6AdpxC;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81F9606A335;
-	Tue,  8 Dec 2026 13:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A81F9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFAB606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFAB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TqFqB2ey
-Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
-	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2ACB4205C6D;
-	Tue, 08 Dec 2026 14:34:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796736896;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t6XMgxwOYLVvoDxxNvSq0zNpxhPrIZJsGfYUjrYAMLY=;
-	b=TqFqB2eyTWzKXaobjnje7ZxgTDz7nrOjMLLTH00edQJXfUQkt48FjNZXKhsc9966S+XfJe
-	tyOP6UsgWSJJIm7PAzImRp20cFe5wOVgQcxTQbQHsVdTEG9bMbeyD8uMjmjA0W/JI+0ExL
-	cR+QAWZYMVFGLn3eZOXAZxoOr7Nj/dJpCWWktsV7FW4ufkwcIKK06pXpJ9vADnsXTuZw0h
-	wfhibze7W7YI/XSMDhf3cMCySXiVH70wwdJU+nzFWfGXUrSlsbl/zk0Pl0aw8GBov/NZcx
-	MExpYJYaXjPcHwnGvtIb67Lfc78l5dYWONwFvNoiWg3xHKWPEIRyUVA8/epSrQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796736896;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t6XMgxwOYLVvoDxxNvSq0zNpxhPrIZJsGfYUjrYAMLY=;
-	b=XUVQX2EnEnc6827FV3IrOr3MpIL5iRQ+cmDGvR7vwgz8Jht10NiIAWq01lGCE4Y6Hv7bwe
-	VErdhWymXaSNB0ZHY7a+ckbdX4VbQlLkky5DQQsJ0lir9FR+4aKeiwBn37fHOkNtEQhmjC
-	0qUT040iXw+MAcxmOiQaQSin/CF4PVz9WFeoKuD4wri0/Tx/CxIkfjKWykLKVup7tYi27a
-	4uRiIXcDmuVZfYQuFJfx8jno0CzVLIHYddFDom9ahTjwxMXaUnz2M/D+B2jq8NcCnNDtvN
-	buTfnSnoM5N6qU3xTW0M/I7ka0Xx3SZGs2DPlT8zdGGMkmI/BixWLWROgQiuUQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796736896; a=rsa-sha256;
-	cv=none;
-	b=dO5uOmFsP6TSTCCxMohziTYPCiUv67rrXOvXgeFaHqF56nSVdt+PCT9XEq7QMzL4h0pnHn
-	5sOS4FcdHKj5W3627Kjlt/sSi9Dy5knPlEm+V+GHbE3jG/0ZK/89zZM7gvDhBjoaeiFkNv
-	IOYBWQ9JdyAYyKItKEDKqBOxpw1VJnCz2wKApbqw/o8DvQF6AHo2F0g8+zshPp/C4U+nlY
-	l7DTvpE7vKph2T/eaPijWd0N//HcM92971pilEq98rOrKsD7lf/uXBUOt7W/tcXxGmuJk0
-	gsBgQuEvM5gVSeC/oKMsyS6bZC7Y17T/qz2JMpenFdhdw/4W84trLZw5dfuQwQ==
-Received: from ptz.office.stw.pengutronix.de ([2a0a:edc0:0:900:1d::77] helo=[127.0.0.2])
-	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
-	(envelope-from <f.diener@pengutronix.de>)
-	id 1xavLM-003QPd-0H;
-	Tue, 08 Dec 2026 14:34:56 +0100
-From: Freimut Diener <f.diener@pengutronix.de>
-Date: Tue, 08 Dec 2026 14:34:39 +0100
-Subject: [PATCH v3 2/3] arm64: dts: freescale: imx93-11x11-frdm: restrict
- USDHC3 to SDIO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QV6AdpxC
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdb684859cbso2642769a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:37:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796737039; x=1797341839; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m3utOoGYakVj55FaMIG9mc9/YIKCy1fcsvKQ+MXyr+s=;
+        b=QV6AdpxChNJ7/hkwyAApM4Q2Z1q/CoKl0FOxALaq3PBfgKH5uOfQaYILpLOVJXhh+z
+         17IUpOZXDnK+CcForRvtqRfW27TeX6dZrx4iv4ay+CCrfZWjeKrdd78a69dMp8/JEbq9
+         rJCnU48TPmolt3evnBv/MF8EmtXHI1NuNCI9hbjLdCkjeEoTys+6x5QTSwxDEY5b7I/x
+         7EPAdeu8Y5axIcYP5iySHvBnXAmWLKnf05RQLGyg7/rslE8n4SAH8J8Z8Ag827KqmquO
+         IIzjeJjfAz+23Ty63fjsWPRYp8uhDUsK6YiQb/xDTCdJ7JIMWWwkC/IttUidyYfR0HHh
+         0Vag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796737039; x=1797341839;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=m3utOoGYakVj55FaMIG9mc9/YIKCy1fcsvKQ+MXyr+s=;
+        b=tKtjw7SOYENRfRXblbAORzYRH5YbYUOcM5pWTAEC6Tw7PEjHTSTHmxY7nBPyrTQB5T
+         sXTKItfpRM6aq+cEbK3ugEeYblWs4EDq3EE5qH8tCz05h09WQeAot25arCWyEOP10DMZ
+         FGTK1Jr9sm9PVVf6KwoTdBFSXvgTnI6VqIh/gNEHYIIZ6vpMCWxGij9DikQkmN4P7XtS
+         eHyHurI9IzOliX+STjZ0XoJ+fR8F5bEUwCacxVXP8kIAt4l3FrZQijsLsCA5yuPuwlIr
+         X0HSUPkFJ9nP3NEKnRKFSjTBCNnTBGvlClfKRdcxWrPnRgsQU5wZOXk5sQCVrYMgZvpM
+         Fsuw==
+X-Forwarded-Encrypted: i=1; AL+hErHId1HmXyZJBpF1KVv0sLo+uvbwVmOGoJpgvOS8N95270YujwIVBvt6s5qPLRz+lOi0FrZlossAQW+YJQo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGj9/PFM+hX2U7/sFRUUn/UaBc3n+TgwVlfXF17M6VQM17ieMGV
+	cstL4QzpbcTaJ4FCBG05SJ2slqAqFUIl8uIgWgFfR5ayC1akqE0qDxGf
+X-Gm-Gg: AZFdTZdWNF5a7tlbPl84DNCtM5/Iu+c6rRNzlcoMPy0pdojQnlXwFsBDWCAaXVIHvKW
+	b28An+Z0d9dJ67kHnM342yLPzHn5vUdmLo78dWYiyHYLQ7XRwH5JBrZehTQfCZHtImtqZDDWLId
+	toq60n6i1dofhnep4zrFvZmvjOVaSu9KAlJSu4NL/1u51LhhRqHef2WW3jVWiouxwnZd8ymcXyo
+	P9pz5GptasFraMa1T+2EX30Uy/CkGKO/s5NvVPBttZrEOTLhIUKhsPB7Qu0d1ywtwQY5kH7XeKp
+	8sRNmEHbEx4NjynboRqPydKZuFewEUiDM3VL9DIIJtw7aNmgzcI34UBclUXm2o8fKPR15PWkQvQ
+	eR+c3Q49I/NGrWCBJzqHxerZdvgkVkan0j7PIRDnuoWTC+q4lJVfJkhDIOsamyydmtKxFT4G9wo
+	5jWPhmzMJT7mwDwHNDDeBziwcQx0OAi9M7SegmnXkGaZjTu9L3JL4qYOiExdyd+gTXuGockSXMu
+	fF2MJAHL6tlaZ030Z2E+3xon9TwKrypg47WxjJMcLK1C7viMe5jyRn/sQ5dnYyTvOdXbHarKKvf
+	Luv18EJiB3rDy9EFh124G0pq0iPmwfjPCvw=
+X-Received: by 2002:a17:90b:5630:b0:3b1:2810:dfd6 with SMTP id 98e67ed59e1d1-3b5e06c0621mr12930226a91.64.1796737039070;
+        Tue, 08 Dec 2026 05:37:19 -0800 (PST)
+Received: from send-gmail.eml ([186.244.214.24])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdc7e66sm4367836a91.11.2026.12.08.05.37.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:37:18 -0800 (PST)
+From: Shuaibo Sun <shuaibosun1@gmail.com>
+To: linux-usb@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Ruslan Bilovol <ruslan.bilovol@gmail.com>,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: gadget: f_uac2: free feature unit descriptors on error paths
+Date: Tue, 08 Dec 2026 21:37:12 +0800
+Message-ID: <e932cb12e53b482dafadb637cad53df8@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,50 +95,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-imx93-frdm-fixes-v3-2-5e42fe477166@pengutronix.de>
-References: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
-In-Reply-To: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>, 
- Francesco Valla <francesco@valla.it>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- kernel@pengutronix.de, Freimut Diener <f.diener@pengutronix.de>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-USDHC3 is connected to the onboard Wi-Fi module by default and can
-alternatively be routed to the M.2 Key E connector. Both interfaces
-provide a 4-bit SDIO connection.
+The six set_ep_max_packet_size_bint() failure paths in afunc_bind() return
+directly, leaking the feature unit descriptors allocated earlier. Jump to
+the existing err_free_fu label instead.
 
-Add no-sd and no-mmc to skip unnecessary card detection and avoid
-the HS400 warning from mmc_validate_host_caps():
+Signed-off-by: Shuaibo Sun <shuaibosun1@gmail.com>
 
-     sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
-
-Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
 ---
- arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts
-index 6e8351d120160..40997115e4a26 100644
---- a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts
-+++ b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts
-@@ -73,6 +73,8 @@ &usdhc3 {
- 	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc3_pwrseq>;
- 	non-removable;
-+	no-mmc;
-+	no-sd;
- 	pinctrl-0 = <&pinctrl_usdhc3>;
- 	pinctrl-1 = <&pinctrl_usdhc3_100mhz>;
- 	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
+ drivers/usb/gadget/function/f_uac2.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+diff --git a/drivers/usb/gadget/function/f_uac2.c b/drivers/usb/gadget/function/f_uac2.c
+--- a/drivers/usb/gadget/function/f_uac2.c
++++ b/drivers/usb/gadget/function/f_uac2.c
+@@ -1207,42 +1207,42 @@
+ 					USB_SPEED_FULL, true);
+ 	if (ret < 0) {
+ 		dev_err(dev, "%s:%d Error!\n", __func__, __LINE__);
+-		return ret;
++		goto err_free_fu;
+ 	}
+ 
+ 	ret = set_ep_max_packet_size_bint(dev, uac2_opts, &fs_epout_desc,
+ 					USB_SPEED_FULL, false);
+ 	if (ret < 0) {
+ 		dev_err(dev, "%s:%d Error!\n", __func__, __LINE__);
+-		return ret;
++		goto err_free_fu;
+ 	}
+ 
+ 	ret = set_ep_max_packet_size_bint(dev, uac2_opts, &hs_epin_desc,
+ 					USB_SPEED_HIGH, true);
+ 	if (ret < 0) {
+ 		dev_err(dev, "%s:%d Error!\n", __func__, __LINE__);
+-		return ret;
++		goto err_free_fu;
+ 	}
+ 
+ 	ret = set_ep_max_packet_size_bint(dev, uac2_opts, &hs_epout_desc,
+ 					USB_SPEED_HIGH, false);
+ 	if (ret < 0) {
+ 		dev_err(dev, "%s:%d Error!\n", __func__, __LINE__);
+-		return ret;
++		goto err_free_fu;
+ 	}
+ 
+ 	ret = set_ep_max_packet_size_bint(dev, uac2_opts, &ss_epin_desc,
+ 					USB_SPEED_SUPER, true);
+ 	if (ret < 0) {
+ 		dev_err(dev, "%s:%d Error!\n", __func__, __LINE__);
+-		return ret;
++		goto err_free_fu;
+ 	}
+ 
+ 	ret = set_ep_max_packet_size_bint(dev, uac2_opts, &ss_epout_desc,
+ 					USB_SPEED_SUPER, false);
+ 	if (ret < 0) {
+ 		dev_err(dev, "%s:%d Error!\n", __func__, __LINE__);
+-		return ret;
++		goto err_free_fu;
+ 	}
+ 
+ 	if (EPOUT_EN(uac2_opts)) {
 
 -- 
-2.56.1
+2.43.0
 
