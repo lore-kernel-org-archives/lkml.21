@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698214;
-	b=dcwyP9wF0Hj1p5/FpfnUZQfexF4589jX7DXLGVfJ8wwWf0A02MfhiVGPaDliNeRXIbOG
-	 Bcbk6ktCZHr/tn6w5jsOnc92ZjxFQ5EfHowLLlV2tthi7Z6OaWvYCKpCP4aIyDoj4Rx4j
-	 JTGS2dc+Q7kn4O2jjK5amzq2NCUtHd4Tyw362eXQNHbwkTqkfx0S5aZd0EoxYJ8XATiEn
-	 AbMlRJp9gs8Gi6YsZo4RQZFk3UyzO21VbWX2Ab8wUp/RG+AXlp0n0jGcEdP+ZdBgJN335
-	 /jq0HfS769hPaysQzjsn9O4vNS9gzfACmd8p5Wz5ka41b6sjxKUH3mxK47SEQqUSztA==
+	t=1796698222;
+	b=rfP8deBhaMlCd0zbYS6iPAOwOW5nDWJwjGlGqbbw5vMO72LuzlPtejd78R6T5N9PZKgB
+	 PBrd8AD6pDHrFNZq2UhInhiAU/MBCHdlETmTgctARM7hwKtkLd0xqxw4wzho5zEF5Pr4d
+	 z1BV+UXxWXEEUtLt0SXxE4AWAknABWku4pmYnRaAxgipniUuoZPPUBBvaCf3GTd/PiXAg
+	 mggYRIqPSiqcEuK2sIGIQoO+DeLSNfOwUnS8nZYhrXzzWIKB6Y6REWPGjW9E0fVaETYJZ
+	 v4hYbBOHbFfAsrPmCPPbWk7Vv0YM9+A1OHnq3bIcyOJ8iAh+I9gWob5NZrIw+lvibbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698222;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Z8ydsZ35MsGqHj1y8Tq1BTun1yVs1SJgBC4vidsJlko=;
-	b=w0drh2Xe0FWi7xMx3e/+jLXgWq5C3lNx45B9fnU6QCOxsiqLDARgdROWgvpNXrnghV9q
-	 VfcsiO84FQc0/BrXjgqeYeaPK9llD2E1xVdVrYkAlsd85qlQ5sVm9CFSA6nLNlzdiU+Dx
-	 V9/KA3URIZHxfrZv6FENctm+AJiJV92pf8USarOlgJ1OVcPondlyeOh9aunAymUrD7sDW
-	 hYF/WUoRtr9Iz6jTUZ5WZG26uVsJ/aDCCwcttD7wKXtKFrBj8CTTyxpLmBBX19uOYuZRB
-	 ylDmriulOHrq96GFTxSxmIlVeTuHtyrT6CQKyV9riuMxD3G2wPDACwt85RHFjNCvqGA==
+	bh=osQtOi53f/Ye2GCdj37GlZgC/FLNYK3IYHkn0dvuQGw=;
+	b=NfP7/vke0AqKSzZfOmDHguEKhx73JZoWMmPMz4i1rHoBoM6NZtCH6BYEaOQUn2daZXYk
+	 f0wgVK/nf22FKPRucMh3mhs7q5KMmmWoicO8sP4HEhNcf07dvTq7N1NPA5Ka/9hBZlNdo
+	 j93BjDmcdiN8e8GPLd3PBo4JUXCwKp/oDII/DYhmDAi9OhCV0wVJYdK9n+ocaST2vVFpw
+	 FN00md+JoGM8kX3YLDEOuZY5SXylcU04LmLcEqeQIfi8fJqMDok7u7mIGMapD6KNtN7W/
+	 taWwXQ+DeF04MrZTw7sZCUfCS9LPrk/V0eLYAWF9cmNHasfrLHlHCsiBBR5zeVU6ZXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyef6l7Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gxbaenS/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E6C606A32F;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F20606A69A;
+	Tue,  8 Dec 2026 02:50:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyef6l7Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E381F0092B;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxbaenS/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1001F00A1A;
+	Tue,  8 Dec 2026 02:50:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796698214;
-	bh=Z8ydsZ35MsGqHj1y8Tq1BTun1yVs1SJgBC4vidsJlko=;
+	s=k20260515; t=1796698221;
+	bh=osQtOi53f/Ye2GCdj37GlZgC/FLNYK3IYHkn0dvuQGw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Vyef6l7QdKeB+709n4aXXcwX+wuxNeBS4gvdoxNiJMkNCLW10h2FAmrwFUSFzfKTG
-	 SQskDVX37ImoZ1traq4Kr9kbwgwoz89tNFd8VNTOP4nlLvp7jGeMFr7GD3or335q6W
-	 5QAB9YKSO2c7KLsOB+jBWbNujwRIHyeZ2nW66YLrxWVqscWaIWuza3zD7FoBMIascB
-	 NlUg0aO361dpq8MvHvMGKpUswcoOvw8lknccz/qij3IQqQvH0rObowbuV2mHvKwNRJ
-	 GZBPJE963VcSgEaXscSyND6szU845o/7Ri1XhPXaFTczA+HOni82j7SSp90MPwHO9s
-	 8gEOLkwoajYFw==
+	b=gxbaenS/e9Bxi+AF9YYZDTALlMMlLFhFWep0fY1ECOWTPX4E6xJW7hL2j8gWDSmSs
+	 sUDgnkOdzmNi683Q6NNymOKr9P3+4s3NlenjJ00UEk06EG5sQJmzwT+Ybqtor7eNpB
+	 +F+kdB3cVkG5O57V8C5mKBkXmkgsG9ico79ccTtxu2IrSqtKh5wDLz7BmHNxhL9JCv
+	 y16Kc1HzsqdxdsvgqbYOs7mceqcRN3tTE++flUs+vdE6mQV9hx1yb7iZMpQReN6xDR
+	 oBX/N5HMfx02/R8JeQjbfu/s5bR+YVDs4LYbM84PxepFOcRU4j8VvT8ma8scSfF0qj
+	 ND9PSEq5EyCoA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BB23924A6A;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BA33924A6A;
+	Tue,  8 Dec 2026 02:50:21 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,40 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: wan: lapbether: validate the frame length in
- lapbeth_rcv()
+Subject: Re: [PATCH net-next v2] bonding: restore slave addresses and flags
+ when XDP setup fails
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669821289.427128.147531938225990771.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 02:50:12 +0000
-References: <20261201-lapbether-length-v3-1-97ab596a6714@dev.tdt.de>
-In-Reply-To: <20261201-lapbether-length-v3-1-97ab596a6714@dev.tdt.de>
-To: Martin Schiller <ms@dev.tdt.de>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, benquike@gmail.com,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ <179669822039.427128.13411610005729157872.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 02:50:20 +0000
+References: <20261202-bond_xdp_rollback-v2-1-affcf42266a1@kylinos.cn>
+In-Reply-To: <20261202-bond_xdp_rollback-v2-1-affcf42266a1@kylinos.cn>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 1 Dec 2026 12:41:47 +0100 (CET) you wrote:
-> From: Hui Peng <benquike@gmail.com>
+On Wed, 02 Dec 2026 09:54:27 +0800 you wrote:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
 > 
-> lapbeth_rcv() takes the length of the LAPB frame from a 2-byte field in
-> front of it and trims the skb to that length with skb_trim().
-> skb_trim() only works on linear skbs: a nonlinear skb hits the
-> WARN_ON() in __skb_set_length() and is not trimmed at all, so LAPB
-> gets the Ethernet padding as part of the frame. A length field that is
-> larger than the received data is not caught either.
+> If XDP setup fails in bond_enslave() and we jump to err_dec_slave_cnt,
+> the function has already incremented the slave's promiscuity and allmulti
+> refcounts, synced bond addresses to the slave, and added the slave’s
+> ns multicast addresses via bond_slave_ns_maddrs_add(). None of the
+> existing error paths roll back these operations. As a result, a failed
+> enslavement leaves the slave with stale promisc/allmulti refcounts,
+> stale synced addresses and ns multicast addresses.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] net: wan: lapbether: validate the frame length in lapbeth_rcv()
-    https://git.kernel.org/netdev/net-next/c/7cbea6953a0a
+  - [net-next,v2] bonding: restore slave addresses and flags when XDP setup fails
+    https://git.kernel.org/netdev/net-next/c/5bb402db19de
 
 You are awesome, thank you!
 -- 
