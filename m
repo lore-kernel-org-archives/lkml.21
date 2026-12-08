@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796759219;
-	b=AkjtasLb56t+lLUE5PR2DVlckh7It9FrNKpULjGrSgJLZzwfLO0NJKRsEHD9dJxrimZ9
-	 R7MmnNxHKJvE304Kxx/GY2/YOyQuUVLUD6mtIwgROBgOR35fOQysOSLqhB8F4hTg5WzJl
-	 ZgAXgke3fGEYDh6J5hbXPuxF/lWDpvPcopRKPLEuyCKQMGwcdXUbyaa7lbrg/8ea2R20u
-	 PVRypsHMAQG4HtWYrV1gf5zxHz8z55IR5mzqhlZCE9lYL7pbcuLxTRXKbMpwUEf8sJHRm
-	 5DZEy1mJRlzc8m87Mg8xuNfC67aIlKpdwkHxwMp2AsB3KOFp4Bw4fVj1BuwSsiUZOnw==
+	t=1796759452;
+	b=fr9WoK0FFJkzryb3N1OhtHneZ3/zuczV+MKkjyufrHT1FO1q91cDBruMFMWvVv0gEKtS
+	 PtfO9E1CEn6ev+7b5bs3uopuGjXTvmE9PlyG6F0zaclMWbASLK7VdXTl992rzkIMy5Lc+
+	 pDNx2oRL7fGTL5aNVcafmv2jWMUsD74N2znvRE3STm2BiA9+il8SbiptknAt95ph4i3PQ
+	 2Tno+OwgtBkjLaHKrOp4eNJSXZ/iZe7cOem89sgNFN4Ki8f8PjykH1ZAEgco8WJpp2H4X
+	 nMs/Z8yKqLehQUdc45GDz9xWzlEkHyMwDsW07/cpnepgw7F3gbigsN53QdJK6jT9F7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-	b=3jyBcIdTHE+otuI74Vu9ld3K+R5EO9FuC4RbS8cjxjecTi1AnyKfROXJiDaIi1JhqjNg
-	 MSvis5dbiJr/WRxX6G+PFLYLibg7/qde5Fx4rOmHE8QZWthXaCJZ1283oRUbzwUyYGkIV
-	 XdEtGH5m9Mso3DLPUzvT5IHo1bAfxBxPlUxopkKrASp/zpiS8ypxOg5CH5q3a96JT+NdV
-	 GnXXGvxYyf5gPJS1XmmtYKL3a/WEEz/p49vkfRSI9PF2yYQh9wChwklPS2qOLPBB3eAki
-	 fskzI838zthc35DBYp6nNMWhNDjLcb3mKTrD/WApMHhtc6R6JjD6MH8BeXHv1eRCO4A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=z0H0ZF3AP7OObidziN1WC2oSEOh3lUes33VMaPfOE64=;
+	b=qkUBt8yfKRPvQDF7SLm6H4QcOCOSUJqBJ29gykI6ePcbzNapU3Aelw4A7ON29NWKwRAE
+	 hCiWwdhMDNjviqaM31wNWps8MgVG+VJAstaCukwZuVASi6EfUgW2dTDjLiQIl+5WHdwJr
+	 6SSwiahjVyonhnP3uq8mQO8DZZmLix7LVXJbS/wUTsxmIBV9uuoBZRMQjQkI4FhVIbPEa
+	 U1ylZqo/sX/0fzF3mBXcMjACwznnMMVgItALD9EwOD3XFroqvhuMQPB/T7jKUtPORB9ES
+	 4jniXRFmJh1G04sejvitkfFiVi5FbrCIKO9WXBky6YnAPPVcVyhA9MXBh0i9F4JnbBA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRWsb4Oy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UKlM9O9y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145F8606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 145F8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A172606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:50:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A172606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRWsb4Oy
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b2d14968c9so2669077b3.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:46:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796759218; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UKlM9O9y
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b04277e6f6so360951fa.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:50:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796759449; cv=none;
         d=google.com; s=arc-20260327;
-        b=pkZn+z4OFBcvkAOsoa+vY0EF+umFbczvzysrmhFkBlCqR10DlRfmgF912m+ltowo7W
-         JE3Q95VQ8S/NHL30WmWPwlTeEeRx3J+GOleiUW1yRMwJsndCjEy7zhL9VoMLjeI9dIQ4
-         WbN/e/gjYOg2S/TZLPKlGiQ9TzJ1zwAk+Ahq15VED3dwrrPGe7QCIo0G85HmUtWh8MrQ
-         gguxwibLBIiB+HZSr0kCz0OUA7cHfbnshdydCX1xWB08Q/zCE6HTRnOoBwDk4H1kiDwK
-         6mtlWy5SSqdUJYbUSRu7wI3cQc6Ct/Ox0bUyztX+kiWl9cbAWq8ZEa4p+QwslUHiE5Co
-         UX4Q==
+        b=qzO0ZtxcUkvq+VH5koIyIjS97hTst6A1uVJOLDSjEH4cIj6/55KiOL6Upf6Za0uR02
+         05NlnF/7JjwmTXgShQzQvj3mOlKaHd0zXsaNACd7qwbg+Gj4tNRRUN8TmdDoxXWOTmmm
+         KW1GYY1hzKgSV+ufbTTOKM8cMuiSZR1Sse8+Zu/6IeTl1DmA6PEcr++o2stF+a6lsB9I
+         SepzM5jtJ/m00yOQ9ZgG/tknUyZXjEoz7PPRXsLB+w8wcW0w6Le2QukQPJcR0FiSBu9z
+         kTNfDYLbZkDUTGwzQI6NSBi7803AqzLl+QP3nWEbHOqMIa851ia4DA9IHubH5mS8ilHF
+         i3uQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        fh=j1Q6HMZTnxFBB21tIOEGJzdr+ojh3N6wSmuYEDTm6C0=;
-        b=j2LZTwOZYgsFoIgnbiQYacmxL6xfj64v+kK006X5fVgh1ThlBb79oCACy933SoJrem
-         1pwHxwdFN+cnR7PA2Y2OC+toiQLBDYVqQ/agMsirJS5dJFgNR5oIotWMCHVsQ/IDcC+N
-         pF3gb6GXFiM0DDhLQgkXCliaGHjAhmOr+jnBoEH3abKas63ehmPZPUwqb7LBmnD5G0QX
-         kg37JY65qem8zjJNdAHvUGP4GfreXNV4ktzP1mxvF1jIR+OOj6m6VGjscqb/hZSFCkLX
-         dfiDmxKaGqFhunb4ANNPPwOIELMf+Di1ju5v/CKy4j6II+luqPCXqXAGRx3LAvZgnurk
-         Z9NQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=z0H0ZF3AP7OObidziN1WC2oSEOh3lUes33VMaPfOE64=;
+        fh=5wIE/t+NrW3m4ZIMreJd6rg8LoxWuJMZ+QClkqQEgOU=;
+        b=AYQXscD6O15gJB/81QIPkSTBvRRjOjsq+MQTFu//MrcH3Y1gPufJmNzXiG8h0eVIVa
+         h9zLMRVJnNqQiC3KAHW1DjfAsACJCYGZEEjaIasfbnHUOR0yRnmyiVVL4aDTSfsY/DB+
+         xtCfW/+WZwVBDBJE7ECqeRbNO9g++yvDcWBOQzGVnfklSk0s8V693FQkOQHP+WpOdylm
+         UvnlBnwhQNkmSTMjv5KmbsANgyInnorpSmHKgOMV0Nj0k50mOAatBu3QlwKO4jgl8fWo
+         N0EybJ9E50L2VDlJCzf+L3u+tq4ndkpEq0uJsgXchcfhtPoOKuuI1zaz/R26fYv+wJCE
+         S02Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759218; x=1797364018; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        b=lRWsb4Oyd/HmSGigQf4KT7q+9XDZtk+hiKCxdU6F/+HmyMPdRu67vmgYi7oEXkClz2
-         TaDFyPoeZHdhkZut5g96dxPk/omycbedYTYKNndY73XU+Wa6OmrlSE4crJ9MdrY/2Bg8
-         +edhmx52nI1INT8AtTqr9hcDFz3ls5ldDQxrwKkH+P2E4odqW7FOmK9HGP8IENLIX2Y4
-         DHWcj4E3ZFibMw7GZ5BG8hq/VHu/f9viCVCUVPZWx2B8WFXvwJ12XjG1KOqS8gjYKdfg
-         3G75fF6aM7/xp++R9Xx3j3CfhllGau5nGefg1JBR/vQKUAYvg3w2XXmdLWz9RfpN/6kv
-         hc3w==
+        d=gmail.com; s=20260707; t=1796759449; x=1797364249; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=z0H0ZF3AP7OObidziN1WC2oSEOh3lUes33VMaPfOE64=;
+        b=UKlM9O9yhPAuLDv8W4ydxzhNYoeYARPm/7qxVB2Lxi3tjRTXjw7pdwUKTc4UcUN6PM
+         uuXLlFSC6XeuGABD6hDTIKGzlLu6zfOkJBq2NQWeBxdjYjoPcC6ESNADtBXIAW9ejbNH
+         xaD0Ef20Rij5lubYbwAheHLD31oyr3ur4JNJ2YjvG+KMzC4YQB/CI3u8cWdIwDjZwfL8
+         mLwHumeBWTvA8VbinGX6MAp1H/oIvqR7UEG2KYbJN+9tm8zhffyQU340a9EJR5LVnd5v
+         ifHePrcF9qfwXPJSjQwrbleJnwy7nNKuuQYyGJvfUmVonIqTeCfBrrAMtDSV57+R0BV8
+         mdzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759218; x=1797364018;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        b=kou3SQ9oQ4qefK4oRUHC7dnDRDdrWGb7IWz+IXzX+eXJozsNePmSSYT2sRRjmJgIyR
-         Nc9blqyYJM6NSHCQs6ssRPXPmPknqJr9XiqYkZFuPHyxcn3o+SVyhpyt/kkEkF1dyG/V
-         TB1ZKya0ljnKDv5UWC6qJaZuOQ+8xmggVwcECWf6u2Ltodr9BwVwWFnGRpyHwvGJNq0Z
-         y55bWyCz3S0lCqk1X4b3v9tfyj7EV9XfGOMr4+dVu0r5/tLoHGfx/QWp32i1quWIlVzU
-         1pnwoYvC4VmsxlfmMv3gRMrN1U1rsx+zg5U7d5kuj9lwsieU/+DEBhZ7sPjtrxIvBvs1
-         tf1g==
-X-Forwarded-Encrypted: i=1; AL+hErGMNzqsWXFLMjyNn14BavVK4qI6jDuNYfjinzeiYo5ZcOkR4yR76DOEY3dPaBj3sG8nW1wc4aFRZlMoNcc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGIgqT24aziOue+P0rJpvr2yR6t9j7oLnTgk24cQND8giBxaTl
-	mvHFGykrvXSOPPpK64jDdVlBqcz/QW3sZSRqV1tg49ehegOqi8WyFx42+jPaXfw73yGuDn1BCTi
-	UsR7xF5k0Ga7k+kTAhXRFVtmX4M/u6zQ=
-X-Gm-Gg: AZFdTZezn9AAumpMGjPcmG2niQsjzJlqPNJVos7fFfkJKRy8sqoJV6Eh4MAVG4NGnup
-	8knZ60OIFRrWcR/Thsj7FYJTnAmwZ6TqtDjKOcdva0ty2T/yVaScqUvspclwsOJtOcen5tsA61z
-	C7FslMfNjS7cnixnHOWLd3LMSO9LmCvD9xKr7PL4j2udXb60CMVMcOe1YKXHESgQn0yy4TANs/D
-	yYwHcAbbVUmx9/sxmZHcirNK/UFDH6mzR280cET9Klc233g2zJ/jZ0l40TsrgJEp74GizALcUoB
-	eKox3nr9vhoKYyc2hNHuHDFdjDF+2CLN5rqt7DnmBFKBXhPqt26j+JiPJ9OMpTGdjpo0sDmOJe3
-	LnSD/prnwl2uEbwPLVoXwjpFnjDBXwBwnr0EHqC9i9HlzUsHsl4KN36p/D0VfjqJ8tr8Te3JuN7
-	i9rma0YiFN6YrWCT1lTPcXol4t/hgODS+d5Xub/4u8c1S0oJIBx57FHdQXOB4WsOHWv6vVCUTcv
-	5962+0yk9TKz5947YemN0ys32pulihIkgRbQHOkhQ==
-X-Received: by 2002:a05:690e:43c3:b0:67d:f3eb:9e80 with SMTP id
- 956f58d0204a3-6802db2bdc3mr25212d50.61.1796759217631; Tue, 08 Dec 2026
- 11:46:57 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 11:46:57 -0800
+        d=1e100.net; s=20260707; t=1796759449; x=1797364249;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z0H0ZF3AP7OObidziN1WC2oSEOh3lUes33VMaPfOE64=;
+        b=iO9RcRwr/lGQjpzO3vaC7U4M8i4ZKirl6jWCMZcNzLTju1r7dxRGIIujyhwkBj3tmA
+         0O1x4ZS0OlSJKvQLKjm9rjyaM6gj1NCQsCj4wOX3WcIIR7Vr4qB1ye9Ja3DcWCR+THCy
+         Qvd+4pjwHvNxS/vFZMTCw6qj6gk562NrV60obFGifNhAA1MvLHiNEUBZXH/+6478BVqv
+         ufJvIz8FkMmJAEu747wdLnnJJ2zfzkj5sOnhh81Zuf576gW64EsMpfFrphNjr8RhNP6J
+         +TMx/6q3CcBhJ3lp/4nmwd4/x3Wvs+gvYaGCjQT/3mS4rDkU5sZecshH1anzCqwgle5w
+         V9Zw==
+X-Forwarded-Encrypted: i=1; AL+hErEpXqY7W0/UiUVF8ax4er3UJyOZg+Nh9nk4vsQ8BotW3i0abOjt9GL12Y2oIojJ/fT/YuH0nwJ1YPj2zio=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAqeuF8dPGDDqyUof3v3tFEMjnYuOUhSFjYqZ6vrQZtmTuNseK
+	PQwbfmm/APgVJ5mYSezkTqljsfQO3/HXgjjRZfhpRvYVdLzxcrU4TQ098B0qukqXXlfl4jhL17u
+	GY0OU6v38AY/ZM2eCTnhsW2w/99NHTrA=
+X-Gm-Gg: AZFdTZf2DJQIeF76hLf/TDKlR4tYA/dC/GiPhDiG8AtMjVvj1NxnEXJBVp5TAk/SSqL
+	4Ipu9qTsxU0HOPEMzcv6XnNDDn5OyzXba/TpBkGS6sxhR2tfpv4QhPvy4MFIUQ7tZwnMfGx+hVZ
+	lza/9uMsHxiWywpk9W4l6OgkYE5N4KTuJbSSnzU7/eQMZ0Da4rtg7j/DClRpncNRl6fL2bKXEge
+	/S075W/OkNsot70FAzeRvYu+DAl36n7Xgiwahd0eLBCJ1MXyh4is1tYvCGR0nI4YrYMdnlQMq9J
+	VrU3W4sgEt9FozT8TRyhZdyly7jwPqICzuzykm9bV4K6jhJXfTQho895xccimy5TQuZVgk4sekf
+	OjU2wKKs2pfeCm0bS8CzszH5t0r0hYA7Olvn6S0fYd2zstSi6yu9oV4vuQw1cg5aOZ1I6
+X-Received: by 2002:a05:6512:3988:b0:5c1:4f8a:8f5 with SMTP id
+ 2adb3069b0e04-5c3b4bbc6b2mr90149e87.25.1796759449218; Tue, 08 Dec 2026
+ 11:50:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,161 +104,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261208-ankle-evacuate-9c03c9379d2b@spud>
-References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
- <20261208-mt7620-ethernet-rfc-20261208-v1-1-44b4251d6e6d@gmail.com> <20261208-ankle-evacuate-9c03c9379d2b@spud>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Tue, 8 Dec 2026 11:46:57 -0800
-X-Gm-Features: Aa3M54rXTZ4x39eZdnc3I-n9RgwerwdRf9O3mGSb1mriM7CFplr8M8jvKeL5yXM
-Message-ID: <CAKb52UTgQhgqJ1zNHT4=oib-rX_rxsT2-pBNfRS4WJ-WLxx5Uw@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 1/3] dt-bindings: net: mediatek,net: add the
- MT7620 frame engine
-To: Conor Dooley <conor@kernel.org>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Russell King <linux@armlinux.org.uk>, 
-	devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
+References: <20261201-kasan-poison-pages-v1-0-6b262a1e4c2f@google.com> <20261201-kasan-poison-pages-v1-3-6b262a1e4c2f@google.com>
+In-Reply-To: <20261201-kasan-poison-pages-v1-3-6b262a1e4c2f@google.com>
+From: Andrey Konovalov <andreyknvl@gmail.com>
+Date: Tue, 8 Dec 2026 20:50:35 +0100
+X-Gm-Features: Aa3M54r8n2etk-8UDM_eXCVBawweWJ1fyJhVkFxhzsaDtF35NUXt4GZPrhSH5bw
+Message-ID: <CA+fCnZfuFwJbn9ZBNewDLH1UiuF_hyGLAuHi8RT7VbhRS=-1Pg@mail.gmail.com>
+Subject: Re: [PATCH 3/4] kasan: factor out __kasan_unpoison_vmalloc redzone
+To: =?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>
+Cc: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Jeff Xu <jeffxu@chromium.org>, kasan-dev@googlegroups.com, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Conor,
+On Tue, Dec 1, 2026 at 5:00=E2=80=AFPM Pierre-Cl=C3=A9ment Tosi <ptosi@goog=
+le.com> wrote:
+>
+> Add a dedicated function for tagging up to the next page boundary.
+>
+> Dedupe flag accesses with a more concise local 'init' variable.
+>
+> This prepares for a change to __kasan_unpoison_vmalloc, to improve
+> both reviewability of that patch and readability of the final code.
+>
+> Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+> ---
+>  mm/kasan/hw_tags.c | 27 +++++++++++++++++----------
+>  1 file changed, 17 insertions(+), 10 deletions(-)
+>
+> diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
+> index a848eb2f9910..8efe6b1f88a7 100644
+> --- a/mm/kasan/hw_tags.c
+> +++ b/mm/kasan/hw_tags.c
+> @@ -9,6 +9,7 @@
+>  #define pr_fmt(fmt) "kasan: " fmt
+>
+>  #include <kunit/visibility.h>
+> +#include <linux/align.h>
+>  #include <linux/init.h>
+>  #include <linux/kasan.h>
+>  #include <linux/kernel.h>
+> @@ -316,14 +317,24 @@ static void init_vmalloc_pages(const void *start, u=
+nsigned long size)
+>         }
+>  }
+>
+> +static void poison_redzone(const void *start, bool init)
 
-Thanks for the review. I'll use maxItems: 1 for the MT7620 reset-names
-constraint in v2. The common list already requires "fe" in that position.
+Let's name this function as poison_vmalloc_redzone (or
+poison_page_redzone?) to align the name with the other
+poison_*_redzone() functions we have.
 
-Gleb
 
-
-On Tue, 08 Dec 2026 19:00:13 +0000, Conor Dooley <conor@kernel.org> wrote:
-> On Tue, Dec 08, 2026 at 03:46:07PM +0000, Gleb Pesin via B4 Relay wrote:
-> > From: Gleb Pesin <dormancygrace@gmail.com>
-> >
-> > The MT7620A/N frame engine has a single internal MAC in front of the
-> > integrated switch, one FE clock, one FE reset and one interrupt. It has
-> > no ethsys syscon, and its MDIO bus belongs to the switch.
-> >
-> > Add the compatible and describe these resources. The single clock and
-> > the single reset are allowed for MT7620 only. The constraints for the
-> > other compatibles are unchanged, and they still require
-> > mediatek,ethsys.
-> >
-> > Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
-> > ---
-> >  .../devicetree/bindings/net/mediatek,net.yaml      | 49 ++++++++++++++++++++--
-> >  1 file changed, 46 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > index 6bbd83c6aaf7..ef8e98f3e914 100644
-> > --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > @@ -19,6 +19,7 @@ properties:
-> >      enum:
-> >        - mediatek,mt2701-eth
-> >        - mediatek,mt7623-eth
-> > +      - mediatek,mt7620-eth
-> >        - mediatek,mt7621-eth
-> >        - mediatek,mt7622-eth
-> >        - mediatek,mt7629-eth
-> > @@ -31,11 +32,11 @@ properties:
-> >      maxItems: 1
-> >
-> >    clocks:
-> > -    minItems: 2
-> > +    minItems: 1
-> >      maxItems: 24
-> >
-> >    clock-names:
-> > -    minItems: 2
-> > +    minItems: 1
-> >      maxItems: 24
-> >
-> >    interrupts:
-> > @@ -58,9 +59,11 @@ properties:
-> >      maxItems: 1
-> >
-> >    resets:
-> > +    minItems: 1
-> >      maxItems: 3
-> >
-> >    reset-names:
-> > +    minItems: 1
-> >      items:
-> >        - const: fe
-> >        - const: gmac
-> > @@ -137,6 +140,47 @@ properties:
-> >
-> >  allOf:
-> >    - $ref: ethernet-controller.yaml#
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          const: mediatek,mt7620-eth
-> > +    then:
-> > +      properties:
-> > +        clocks:
-> > +          maxItems: 1
-> > +        clock-names:
-> > +          items:
-> > +            - const: fe
-> > +        resets:
-> > +          maxItems: 1
+> +{
+> +       size_t size;
+> +
+> +       start =3D PTR_ALIGN(start, KASAN_GRANULE_SIZE);
+> +       size =3D (size_t)(PTR_ALIGN(start, PAGE_SIZE) - start);
+> +
+> +       kasan_poison(start, size, KASAN_TAG_INVALID, init);
+> +}
+> +
+>  void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
+>                                 kasan_vmalloc_flags_t flags)
+>  {
+> +       bool init =3D flags & KASAN_VMALLOC_INIT;
+>         u8 tag;
+> -       unsigned long redzone_start, redzone_size;
 >
+>         if (!kasan_vmalloc_enabled()) {
+> -               if (flags & KASAN_VMALLOC_INIT)
+> +               if (init)
+>                         init_vmalloc_pages(start, size);
+>                 return (void *)start;
+>         }
+> @@ -348,7 +359,7 @@ void *__kasan_unpoison_vmalloc(const void *start, uns=
+igned long size,
+>          * For non-VM_ALLOC allocations, page_alloc memory is tagged as u=
+sual.
+>          */
+>         if (!(flags & KASAN_VMALLOC_VM_ALLOC)) {
+> -               WARN_ON(flags & KASAN_VMALLOC_INIT);
+> +               WARN_ON(init);
+>                 return (void *)start;
+>         }
 >
-> > +        reset-names:
-> > +          items:
-> > +            - const: fe
+> @@ -357,7 +368,7 @@ void *__kasan_unpoison_vmalloc(const void *start, uns=
+igned long size,
+>          * The kernel doesn't tolerate having the PC register tagged.
+>          */
+>         if (!(flags & KASAN_VMALLOC_PROT_NORMAL)) {
+> -               WARN_ON(flags & KASAN_VMALLOC_INIT);
+> +               WARN_ON(init);
+>                 return (void *)start;
+>         }
 >
-> Instead just set maxItems: 1 here, since the first entry is "fe".
-> Looks okay otherwise.
+> @@ -365,18 +376,14 @@ void *__kasan_unpoison_vmalloc(const void *start, u=
+nsigned long size,
+>         start =3D set_tag(start, tag);
 >
-> pw-bot: changes-requested
+>         /* Unpoison and initialize memory up to size. */
+> -       kasan_unpoison(start, size, flags & KASAN_VMALLOC_INIT);
+> +       kasan_unpoison(start, size, init);
 >
-> Thanks,
-> Conor.
+>         /*
+>          * Explicitly poison and initialize the in-page vmalloc() redzone=
+.
+>          * Unlike software KASAN modes, hardware tag-based KASAN doesn't
+>          * unpoison memory when populating shadow for vmalloc() space.
+>          */
+> -       redzone_start =3D round_up((unsigned long)start + size,
+> -                                KASAN_GRANULE_SIZE);
+> -       redzone_size =3D round_up(redzone_start, PAGE_SIZE) - redzone_sta=
+rt;
+> -       kasan_poison((void *)redzone_start, redzone_size, KASAN_TAG_INVAL=
+ID,
+> -                    flags & KASAN_VMALLOC_INIT);
+> +       poison_redzone(start + size, init);
 >
-> > +        interrupts:
-> > +          maxItems: 1
-> > +        mediatek,ethsys: false
-> > +        mediatek,wed: false
-> > +        mediatek,wed-pcie: false
-> > +        mdio-bus: false
-> > +        sram: false
-> > +        mac@1: false
-> > +        mac@2: false
-> > +      required:
-> > +        - resets
-> > +        - reset-names
-> > +        - mac@0
-> > +    else:
-> > +      properties:
-> > +        clocks:
-> > +          minItems: 2
-> > +        clock-names:
-> > +          minItems: 2
-> > +        resets:
-> > +          minItems: 3
-> > +        reset-names:
-> > +          minItems: 3
-> > +      required:
-> > +        - mediatek,ethsys
-> >    - if:
-> >        properties:
-> >          compatible:
-> > @@ -473,7 +517,6 @@ required:
-> >    - interrupts
-> >    - clocks
-> >    - clock-names
-> > -  - mediatek,ethsys
-> >
-> >  unevaluatedProperties: false
-> >
-> >
-> > --
-> > 2.53.0
-> >
-> >
+>         /*
+>          * Set per-page tag flags to allow accessing physical memory for =
+the
+>
+> --
+> 2.56.1.839.g22a8290db9-goog
+>
