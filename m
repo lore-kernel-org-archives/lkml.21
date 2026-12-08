@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749213;
-	b=Yn1wjPTYJ7BnKU10/s1nduNXQDvfberKPGNqraCZrpxblEKmQG2FvsaVF7G+vAOOcc4P
-	 qFSfc2xbzhG4Scwim4BQCQ2DxJIZG/F9ZBkJENWqlh8Dul9GGuJAGo7M4nK0kDOccomnO
-	 8A9hnH32VLT3dmyAWbG97lbZKUtCGYK9oqfbANnYr0oI0RFjCpZ0DrrpRrVEylR9NafwM
-	 /94z1lJpwjEvIZOXYeg6VXw8I55s2ItAVJX0fWV/OyYgCNNq35pi0BXU3uy37Hnz/NHsC
-	 9ei1idQUwhqJ5hV5Xg+Zw92FnV6ypuhYngmTyT2VA8t1YBOhCC1jxec0XyX9e+AWRyQ==
+	t=1796749216;
+	b=QbeLjPeehccUy8tl5I6/UEsWdfDwrxnziQsDOS59jEkPoE+vPBkbhizUt/YNS+uU1aco
+	 6omtxXvEUx2Ob6Q4+/yrN2R1gPrYrXtOOEs4lmtGlXMg/ONb3c+GndtgHjyNoAEiqB6So
+	 Z+MH5M7olwarNORfMjfAHevvi4UfCJgdqr3V5h/D9FOHZHGhfaxipw+6FKfiZqn5nz/Uw
+	 mSsxWLVTVQy3D2qQEiJ2nz9TL780kvHf9J42pKjRmB326pxP8XgvLqEUpJXcnILsBdb11
+	 3W31tkFLkjQweA8cQm2RH3Qt3pTb8Q+R/RPXtQW1SQaaYMJRVIouX6FujnvxH2aN7CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749216;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=cGTFgxOfFSITp+sZcNl5TjODeBQ/9yyzt1laR8Dy0Ec=;
-	b=LhM4KhxwBPfhTAkbIK54aekL9TNY2HPp+xcJEg/s5HTm1TaA1x2nW5/AImX6Y/Uv1XKU
-	 qYr4QM7I2NgVrWNyAw2V9nMOvpHtt9DA4fFU6kqqr70DTgFOMecXd5US09o7CG/MWObB/
-	 MWgVlg2mZGeWRTRRqE5B0sByw1c6vAeVpNaVHsmW0qr0zh9B7ltKpsWgYDyJCgb2metme
-	 Thr8ZRti2KGXNeaCo0kE5ItYn34MCC1flMBke85sU5ET88F67N17xSOjJcUYPzrY+VdGx
-	 9pQVsOKvDlHg5sg+nGFOv8xuppjqt0lWgffHnLlYJFdU5VfQ9bzSEax63LES/R+TUaA==
+	bh=cpTLdg4fNgrywZzV+zCtJ8/9uCT71hJQm5ZXAg+gsRw=;
+	b=v2xHalJQvpP4rIAubLP89lvZs/n4JVl6mZUy06s4CuO93Diy2T8bvhTU8Y/gIsSfmCYX
+	 R4/R8L5v4E4EuyS0zWMJlhzBb3YFcOZj7cyCw2AKpY0FmToZ8JsI/fs7mLtge1kCQ2k46
+	 s7M+19DhZkBD5uW/G9if5pddG4VFZg6WvgmVEljUZ1F4olwpBBvqEokyRnqg56pKITAP/
+	 9QOQpf14oOOFS/Cw7LJ0cpLR1psWSd2lCtm5E+ezDuRDFl4+xBxBm+FSPCBefMgcnarrU
+	 /4mtANsN98ziS/FmDq+PmA4aqWhTi732eMmmnOe6B1X504yug5xUeMtItlwvIgKr4XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Egm4Hxf3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXBC30Ns;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D36D606A339;
-	Tue,  8 Dec 2026 17:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF6D606A68B;
+	Tue,  8 Dec 2026 17:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Egm4Hxf3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286031F00A07;
-	Tue,  8 Dec 2026 17:00:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXBC30Ns
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B6D1F00A04;
+	Tue,  8 Dec 2026 17:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749213;
-	bh=cGTFgxOfFSITp+sZcNl5TjODeBQ/9yyzt1laR8Dy0Ec=;
+	s=k20260515; t=1796749216;
+	bh=cpTLdg4fNgrywZzV+zCtJ8/9uCT71hJQm5ZXAg+gsRw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Egm4Hxf3ddlU9VPU3nK7/NKiSnvu8F2QjV69uEAc0tSv8UzJJ2VbCUlKElwJfXEML
-	 PSTirTVsTexPSZYXf6imq42FvRNTjL9xjZqBcOfPrHcJUKq1HohXMo9vTX0isv0Txs
-	 Ix651mcie+JzRD1ny+HAXsAO5JpWetxx5rugeV/myCU7SyrC1xoBjLODrfD1HaPsDb
-	 dJco/DtrFUuOJLU7A+IMMfUl7Ou9d3YCizAePG1pINY7t8nyr6tfTTK35DlTrpbnxu
-	 OYcDjjOSaqEgOrjuwwDnH2PMzTfX3DM7BFsCLqvS6Y8mxU+ivwrIF88Rl51eewh2qb
-	 A73ueMW/Omp8g==
+	b=lXBC30NslbMWvh9ANXAWKyIppJw3zlWg6/Cq0eZCMgZ8zhtR2H5hlX2ECx4rG1XKn
+	 2OZjagGFfTWkNeHRIeHPbGK1QWtwKeTlY3TmRS3S4w0Oxrdd0xA8SaFXWRfnrAFOgF
+	 Up1SSYWZqhZLlBYVgshsKeV4h3TCB7hUwy/v5M5I/5URra3a1Pd4pNbmgosVzHn9Q7
+	 vzPQDgeI9Mp9VX4OAc7w1Ri5cqJPaFxB/pHbZMkxOkBAB93fgAJAyXo8raETh/jlDe
+	 zxkMMU6EcOAQ36wSD+GWo3ED//oWOlewlvp1FUeYMbnRxJlt5hvyj3FI0VKCr6wMlv
+	 WGGAEqU6uIoVA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D53808236;
-	Tue,  8 Dec 2026 17:00:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CAB03808236;
+	Tue,  8 Dec 2026 17:00:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,43 +54,38 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] Bluetooth: L2CAP: Fix remote removal of fixed channels
+Subject: Re: [PATCH v2] Bluetooth: L2CAP: Accept LE Flow Control Credit with
+ identifier 0
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179674921165.1324336.17102012248807928426.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 17:00:11 +0000
-References: <20261208091648.26753-1-enderaoelyther@gmail.com>
-In-Reply-To: <20261208091648.26753-1-enderaoelyther@gmail.com>
-To: Zhao Li <enderaoelyther@gmail.com>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, johan.hedberg@gmail.com,
- howardchung@google.com, linux-bluetooth@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179674921464.1324336.8354763424044160968.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 17:00:14 +0000
+References: <20261208-l2cap-le-credits-ident0-v2-1-780a8b035007@gmail.com>
+In-Reply-To: <20261208-l2cap-le-credits-ident0-v2-1-780a8b035007@gmail.com>
+To: Andrea Mastellone <artu72@gmail.com>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com,
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ cochcoder@proton.me
 
 Hello:
 
 This patch was applied to bluetooth/bluetooth-next.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Tue,  8 Dec 2026 17:16:48 +0800 you wrote:
-> l2cap_disconnect_req(), l2cap_config_req(), l2cap_config_rsp() and
-> l2cap_le_credits() look up the channel named by a CID among all
-> channels of the connection, fixed channels included, and disconnect it
-> on a Disconnection Request, a failed configuration or a credit
-> overflow.
+On Tue, 08 Dec 2026 10:43:00 +0100 you wrote:
+> From: Andrea Mastellone <artu72@gmail.com>
 > 
-> Fixed channels are set up with the link, not by a connection request,
-> and are not automatically set up again after removal. Without the LE
-> SMP channel, smp_conn_security() can return 1 as if the requested security
-> level were met: locally initiated channels can proceed without
-> encryption or authentication, and Pair Device can report success
-> without pairing. Removing the ATT channel closes its socket, and
-> removing the BR/EDR SMP channel stops cross-transport key derivation.
+> Some devices let the identifier of their LE signalling commands wrap
+> from 0xff to 0x00. Cochlear Nucleus 7 and Nucleus 8 sound processors
+> do so while streaming over ASHA: they return credits with an LE Flow
+> Control Credit packet (2 credits every 40 ms), so one packet in 256,
+> about every 10 seconds, has identifier 0x00.
 > 
 > [...]
 
 Here is the summary with links:
-  - Bluetooth: L2CAP: Fix remote removal of fixed channels
-    https://git.kernel.org/bluetooth/bluetooth-next/c/1d237594d85b
+  - [v2] Bluetooth: L2CAP: Accept LE Flow Control Credit with identifier 0
+    https://git.kernel.org/bluetooth/bluetooth-next/c/ebfbab77a6c2
 
 You are awesome, thank you!
 -- 
