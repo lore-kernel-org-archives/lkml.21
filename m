@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753554;
-	b=DWrLjKrWogIRE96hzIyP6nhMskTuXXjlrcAN/PLdegOofHv6lrWaCYVHcRicZOgg/XxJ
-	 YziLvJb6t0O56y1wKS0QI4kYDQ5Xq88k9QLztWbIxxopINhqtM6zfPVh7JQ60NFpwi+zg
-	 oKYKtVHONBwINxAAOsTz1ChnNCYB+YrgELwKwU+c0P5aQoM+o8bSJylNfM2yvQVU1rROk
-	 Wtic29RqXIRuJe9rvrKsTkin52hgZ7eiHOcklIcRKcvoEFVCa/7cYiDDT6Cn1wizS74Oc
-	 PcWFoDQbpJLTVbyCp8KcOSv14W2AVn1rGwsDMUEPXuUc6O+uNnwGWfq5XehV7c5dRkw==
+	t=1796753550;
+	b=3MCopfwRuxJEpl8nfSZxDj1aXkSQ76Lnrc0sII4AdbXHV4mkIQjjeGbpuWuMESQWOj49
+	 iOkNWbzoVk/VdJGv59TpKcB/BRFnRKKU6sFz85tDazqNF26Anfrv7EH2VsyE+Pb7dWd8G
+	 aDbtXJRwLQdFwwH8rE0kmJOjqoPW2BYmlrw+4qUBMBMDCe8cpizkLelZ6RLC+tzs4C5Lg
+	 /ung1qdPhMqJBl7XIDAK5UxhjL6otT1Y9H3hOh47eosXIxdH+PjfVw6enbUnXqx0mz3Wh
+	 DEy27XsffHIYK5FiT4PMYSpe37mPBAWGP/HwXgzwdOnFKBYXFhQ+7/1AQwsJTbOeGUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753550;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=ChO2MuHbVwMwZXVidD9Oa9K3wwRq3CSLmepy45Ne7v8=;
-	b=dVlvswhC5Sottd1J2haNzn/q7naow4z3H3m+7WpoDqbhHCAgICYbGiSrrdAWHFsJulkc
-	 QtIolKQ65ojmA7rOOeyd4mXTl5Yf1kJ03/990XFlWXnm+6zuOrcU+WX3RiNBhNmU5d8Kl
-	 YV7rbYRm3r44j+O9XGZ4Vvq/+92I7JxnuK1hcjxuIis8DkqiFymhLusKQqOEDxQX6RL4u
-	 JlzM7Rafk0kl7a5mLyVxXjGDb70lmE/66IhAzDbVfVwc8k9saYcaqBDP49LwDi7Tpc0WT
-	 nsbOAdrUWZThqn0lFxKe1gY5NW/NiQ0UHtaG3vtjUtwQ/e3tWHsC0iVKOQl/wAzt+hg==
+	bh=wNCUuPfks5CZI4t46T9jybDCzvYAQGO495LdBTrYMc8=;
+	b=tqOQKwv/bpKRRmP/9x9e3FYP/dVTAX/HxJ/kEi9YVWMH4wM76W7lxxm2U+Qka4G1toT6
+	 BC7qq4eUvBzxXp1j3dyIOQKFy2nzJ1kBFkUmhXBd8VRdunUwzxzYVrfQpbOcjS6rvvxcQ
+	 mhCoZURzD3fK913uPuaW81aMeMB3p7zITZPnXzw3MRARGBf9mACSVGxEZB84iPkxm6mK5
+	 Bndoujmn1hFI5XTpgU6fymHeQTyOXKFoPUVDrUTN+raQTvqPI7EreR4fJJT4Uw4VRcfsR
+	 vOAFGl3XxxAZevg3QVj3iQjJOPLEp9in4SE47ALSj9s+SqM4NuWEiJyf+LEMZwBODCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9rPsfyT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUcqq+Jj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F6B606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:12:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9rPsfyT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 777171F00A04;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E63A606A334;
 	Tue,  8 Dec 2026 18:12:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUcqq+Jj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27E7B1F00A06;
+	Tue,  8 Dec 2026 18:12:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753554;
-	bh=ChO2MuHbVwMwZXVidD9Oa9K3wwRq3CSLmepy45Ne7v8=;
+	s=k20260515; t=1796753550;
+	bh=wNCUuPfks5CZI4t46T9jybDCzvYAQGO495LdBTrYMc8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=D9rPsfyTKTe/+Ug3OkeXwEZQ5qHwlizkUOaLs46ezRAOOj4WsY3W8PdyprQuhqvIi
-	 ITfFll+xjhL+MucKM5EwHrfNi44Qpba17dWSk7t4+h3JF3D++LSRNOIETr4ksPM+j9
-	 7QHlTA7iZKqmu19U8xGy5boBwEp/KMtHpuxq6u+j3BWfNeoUogNATXhIlTU6ZGIsfi
-	 HX4pbOou0X8QbhWg3hx3+ConvU+maAM17woEmi1vhOpIJDsnQkJ28iNUkGpy8HhZN3
-	 A1BAERwZeu1i3HYX+Ttd7Zh7Qk5KNOc0JIu5Ng1xrvG7irLyMkwqB1FWA5Abf6/Hja
-	 b4xiXqOtwL0jQ==
+	b=XUcqq+JjtvmPJ9WxUfzgq9SFUkFTnBS1PhjNIgqeRcD2fHzFvsNfpc/cp6YwuWNff
+	 eTwbmMal/Ze2nzcZRpsnvExgsNnlugJrx22YlHadbdVwaf6nqpd5jaoW2/VbNHoPjm
+	 DEvG4Ut8KU598ZUOjPCCSF2tYnyQ5IbeG2zWarUlOFBphyVvB83QolehDof/PNMpdt
+	 97wkKnlL4bM6oEruJgHESdmKMlUrpB4tJZ5oDvFqzw9Oh7Qk7iC28rSNxEsmq4HwtN
+	 F3XpPXZYEiaFqmRO06B1oPOCLsL4vwW9ARn2E90pavkzdxtcpLRWgOfQZ/IkPDr1Mo
+	 +NV9xVXobx00w==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Tue, 08 Dec 2026 19:12:04 +0100
-Subject: [PATCH RFC 4/4] mm, hugetlb: prevent allocating hugetlb_cma folio
- when pinning
+Date: Tue, 08 Dec 2026 19:12:03 +0100
+Subject: [PATCH 3/4] mm, page_alloc: honour PF_MEMALLOC_PIN in
+ alloc_contig_frozen_pages()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-page_alloc-sashiko-fixes-v1-4-ee7f3bb197d4@kernel.org>
+Message-Id: <20261208-page_alloc-sashiko-fixes-v1-3-ee7f3bb197d4@kernel.org>
 References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
 In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
 To: Alexander Lobakin <alobakin@pm.me>, 
@@ -71,62 +71,51 @@ Cc: "Harry Yoo (Meta)" <harry@kernel.org>,
  Brendan Jackman <brendan.jackman@linux.dev>, 
  Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+ "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-A local LLM review of the fix for [1] flagged that with hugetlb_cma we
-can also allocate a folio using hugetlb_cma_alloc_frozen_folio() when
-pinning, but these folios are not pinnable.
+With ZONE_MOVABLE, gigantic HugeTLB overcommit, and the
+vm.movable_gigantic_pages sysctl enabled,
+alloc_contig_frozen_pages_noprof() in mm/page_alloc.c ignores
+PF_MEMALLOC_PIN during zone selection when faulting in a gigantic HugeTLB
+mapping under FOLL_LONGTERM.
 
-Fix this by checking PF_MEMALLOC_PIN. If the fallback to non-CMA range
-succeeds, the pin also succeeds instead of a previous -ENOMEM.
+This can lead to allocation from ZONE_MOVABLE and later fail
+folio_is_longterm_pinnable(). GUP would then try to migrate the folio,
+but alloc_migrate_hugetlb_folio() does not support gigantic hstates, so
+the pin can fail with -ENOMEM, even if contiguous pinnable memory is
+available in ZONE_NORMAL.
 
-This however doesn't address the case when the folio was already mapped,
-so the pin will still fail in these cases.
+Fix this by applying current_gfp_context() before gfp_zone().
 
-There is also a user visible effect where pins can now fail with
--EFAULT instead of -ENOMEM, when a non-CMA range can't be allocated or
-hugetlb_cma_only is set.
-
-Furthermore, in hugetlb_wp(), when the owner of a MAP_PRIVATE mapping
-fails to allocate for COW, it calls unmap_ref_private() to unmap the
-folio from child processes and then retries. The comment there notes
-that a child may be killed if it later faults.
-
-Before the patch, a pin-triggered COW in the owner allocated a CMA
-folio, so that path was not taken. With the patch, when the allocation
-fails, the children lose their mapping and the owner reuses the
-original folio. The pin then succeeds only if that folio is itself
-pinnable.
-
-[1] https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b
-
-Fixes: eb02f14c4a2b ("mm/hugetlb: allow overcommitting gigantic hugepages")
+Fixes: 9e80e66ddaf7 ("mm, hugetlb: implement movable_gigantic_pages sysctl")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 ---
- mm/hugetlb.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ mm/page_alloc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index da5d04edf7c1..664bacc41d59 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1364,9 +1364,12 @@ static struct folio *alloc_gigantic_frozen_folio(int order, gfp_t gfp_mask,
- {
- 	struct folio *folio;
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 79c236636ca7..b4db0bf7792e 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -7566,11 +7566,11 @@ struct page *alloc_contig_frozen_pages_noprof(unsigned long nr_pages,
+ 	struct zoneref *z;
+ 	bool skip_hugetlb = true;
+ 	bool skipped_hugetlb = false;
++	enum zone_type highest_zoneidx = gfp_zone(current_gfp_context(gfp_mask));
  
--	folio = hugetlb_cma_alloc_frozen_folio(order, gfp_mask, nid, nodemask);
--	if (folio)
--		return folio;
-+	/* CMA folios are not longterm pinnable */
-+	if (!(current->flags & PF_MEMALLOC_PIN)) {
-+		folio = hugetlb_cma_alloc_frozen_folio(order, gfp_mask, nid, nodemask);
-+		if (folio)
-+			return folio;
-+	}
+ retry:
+ 	zonelist = node_zonelist(nid, gfp_mask);
+-	for_each_zone_zonelist_nodemask(zone, z, zonelist,
+-					gfp_zone(gfp_mask), nodemask) {
++	for_each_zone_zonelist_nodemask(zone, z, zonelist, highest_zoneidx, nodemask) {
+ 		spin_lock_irqsave(&zone->lock, flags);
  
- 	if (hugetlb_cma_exclusive_alloc())
- 		return NULL;
+ 		pfn = ALIGN(zone->zone_start_pfn, nr_pages);
 
 -- 
 2.56.1
