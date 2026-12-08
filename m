@@ -1,71 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765324;
-	b=BPxXsBHcKjLEEnq0f+JTVGoPjxm8LsJ7dsEud5EzOmLDlujIIHk7imJFPIsjr5BReHh4
-	 WuP4IZGhPEcCuyjdr9aG9BGU4TIzQI7cGemerb4hZF8lW3mns90LjLUttdjasuoQ72ea5
-	 c6SESSmcrp4GUU2kmbX5xnFaUsvbRnv2vhVYqALXDScHX4wZDEhV38N2w8S03yBs67tnY
-	 xnCXl76BGFfXUzSg02ZlB+fJoKxnzHAnY5bIusVo4BQcnz/5OBeRHAIc9KZMKKiXBvmgS
-	 yUrp2J2pw3Zq3VJYEAe+69WJZiI9nY5GEiFE2iWe+r4a/8RRi2LnSMQ1ulaOAVUNG6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765324;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=cIc4mPq1GAnlpuahb/gRse9kT7FjUZs8FLNWKRSJGc8=;
-	b=Siwj39W8kBnJRUvBiwZ90qyqpFOkOkaE5x3DXbYyztgijvObVplNSo7W0DgZIwlkWVAg
-	 /wFbVkXrlbzxCAb3w+pwRUqkz7oe/xE9e24+FACa8/CWn4eCFqBByllvvSOQ7BhSSsyfS
-	 Quenz97rl1VDO/oFk4vdW5giRBhVUHm3YV+D3lXeWO1fo0LZQm42VG9keECKC6N1Ej/JX
-	 OEtmq9WRpwuki2KOAD3Hej91VUBpx9+3c/LglZLEhmkUHXNKOlMjVF9dzWHUzPzq9UVX6
-	 5g1juf+yDFDogNbPCA/BX9z+FbRYPgu7AftNLI4aJRn2E6oLk3ixQecH3WuZh7Y2zTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gBUh5mNF;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796765325;
+	b=UIf+rAZwBvNc+1PDHeWK6qjn5A9oOUM3c4S7sWWWux0q3ZDI06n1nC59b+7Jc9xZnFyD
+	 As5oLe9Scp56WOC3QyHlUDUNENfdum0VTA+2x/3hVaYwuf0cPvDLIdscekM8670bOSN38
+	 vuZLgoAwnDdnhAF4ACqgbKIKwNzZIZtpQ3P+qeIpk1MQ8VElxtt2qZbMrbzgYN8mJcF8U
+	 HgbjFTMzIN6w+RaqIJUAbeqvTyN4OQbRHo7bYoRXNsOKaO8WlFtyUVLyXkQDMONsImRaq
+	 Mhvo/PFyM7Z/Qu2WfbHtvqslH+shQNpHfZrGtSIpsR12k7P53AfXUeXvRoRMWgw9HXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765325;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=sngdQphpNJIYyRvuNrRFuc8zklR1/PJzhskjcQ9jDYE=;
+	b=1SPh1pkrGvvl3lZ1on6m2U/YnBSm84LUnwl7pFMFWYCuUhbBWnQcgA7sQCbKS+JfmPRM
+	 q0xZxk++3CNei49SzTu2bMJdJd8GlRZBn17VycR7J73qTkiCorYAIByzK70dkJUdfUB4f
+	 PhtLgjvcX+lXBXmFkI2z1tsxHoTdQJCC7J4c0vfR+FKow8+iF4lmJAN1Kt5dzMCXyTw4h
+	 IOPIDuY5laWYNz+ms8XEhoRW6Ewk47PWKHxj27YENbOanFknt6mVeSG1MLVUt+x9QmV1X
+	 8kXXFXF4ZbFNQb8WTvbaiJQCcD3zPgk7BcUxGaRzy1V0qICCaX2pXP6skBa/O5Luu4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tg7BjF0M;
+	arc=fail smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1BC606A681;
-	Tue,  8 Dec 2026 21:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D1BC606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D59606A688
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D59606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gBUh5mNF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796765324; x=1828301324;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=gmOM/tJy8v1t8trRhnmnDsi/UWPhJr9dkbGbiqZJSCU=;
-  b=gBUh5mNFdj1ApA91arJMiDV1Xo5RNb9ZsZS6hA1xU71zGpqSIBu7dLtK
-   B3NX/H3qWx5eHP4nRfAE1DSDZqe16Bjfjx84qgtYpn+JPxO4SKFWE2NSs
-   N1o+3kV9xjDvtLkQNeXLzCAOYPSVAyP507ngXbFYzFc1I19GmzoCsMfCQ
-   sg2jtqZtaDZUc7Fygu1OvR4qFcrGnwp1AyDiuXfpQmzQCX3eNEKoL2btb
-   JtcpRMkSe6FJNd2VW4aK8vLipK3rgvTsYs1CTGN5T1WG7p2mrNUFwkhD9
-   IgtNyi52PGjKxKYciZgEVkY6Oui66HH5DxWpgjQQXwnJOiRk/9b3NC40v
-   A==;
-X-CSE-ConnectionGUID: yp7e7/FLRyOs5owTEbrdag==
-X-CSE-MsgGUID: VgYtVb00R9KXtrBUQ/+uJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="70077"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="70077"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:28:43 -0800
-X-CSE-ConnectionGUID: +lFXkwNCT96rizMYNBiONw==
-X-CSE-MsgGUID: St5b8kT8T2e5+5I1Yg0jaQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15227675"
-Received: from vverma7-desk1.amr.corp.intel.com (HELO [192.168.1.200]) ([10.125.108.202])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:28:44 -0800
-From: Vishal Verma <vishal.l.verma@intel.com>
-Date: Tue, 08 Dec 2026 14:28:30 -0700
-Subject: [PATCH 2/2] MAINTAINERS: Move Vishal Verma to reviewer for CXL,
- DAX and LIBNVDIMM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tg7BjF0M
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5545be0390so12904866b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:28:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796765323; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lpn9SpYbBxABxBrYVqttOxGV3hKCW+iaJ4/CHZBCese7ChLDi2Io+Wv6xuSPviyx9p
+         0P0PSHvZkItUVrUnN0uaPykuvBUXyxFnxKOoqHx69d5autb44+4w/iekAcVVL9JPmMOr
+         9Bc7VYNFTbQ83A5E829VHP20U4Ji+yXdiDO8AHHAZ0/Z8Lg7r5WYjwh0/tiBGVBqmwOt
+         4yM5ITenQ++pDKlsLDSpu+hCx2VEpqr0jLCLztDpm5De0Efk6I3UZM/kuIOCP9enrVGz
+         sXViAfxXoS86mZ03YggajYOJxkkn4dNdIHIgxaO2WE01BUqU40KJ+ZLxF5rrlMN3vWkw
+         zwKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=sngdQphpNJIYyRvuNrRFuc8zklR1/PJzhskjcQ9jDYE=;
+        fh=7jmWCUdjs5hQJkqOBPFb1BrEWCj9H+dtcmAyaYt25kw=;
+        b=hpT23lhcBeNlFcoB3GFcto3PLDEietanyN0QZ6erBWoOyKJ+NYE87wK/ykKfXaxkPM
+         Vss/gikgSpVy9fIJGYkC8DuSHTesJfOidALSQVXUFdMLd+DKzwMe3hWn2i6ubL1wMFrA
+         C4kEwXl59cDm8//Lwyetw1FaLxQL+HllNvi2ciPM3ilQhyiYlJhDkKDYX8V4pqJz7xxy
+         kE8FHzI9C5hYaVz91/Hzz+mDQ09fuCSNIci/UEkbhNRVONHoAYd5pYtYh+hSY+G0LvI1
+         yxTLBmprxGwc38EEitdKsZuw4VFIij9W1Lqm/oJsiYGtJDf14fWYixnqfPsxhrG/CJq1
+         KNeA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796765323; x=1797370123; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sngdQphpNJIYyRvuNrRFuc8zklR1/PJzhskjcQ9jDYE=;
+        b=Tg7BjF0MpkiE5gHkYBt9dpBAEhyLJ5KnrYN5ir72chQhjPaftgtVnDquGeiEkJqqCs
+         0Gn9BnL5QXRzNedsQjXB00O29Ms6Elu/muMB3cBQmK8bT/9FWStn/AwA2s+mDIEcKrEI
+         ANa4zPmnY4dND6Ub5jn+51OXCijT9IYjbrtqW11QahVdUrUU3JRKW5Jr9zvZ0v88kZHM
+         2S+tVJU9G7ft1kUeLtg944DoNFS7DsLUyz7KJRPRyjDn9+4u2quh6BdeO7JGKf/N/mwY
+         F9gYHXarEINHhbPMSPsMe2gZRter1XfHAkWjxL2MzWEikhUqmJwJ5QsAJvY98U+xV0pM
+         tefw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796765323; x=1797370123;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sngdQphpNJIYyRvuNrRFuc8zklR1/PJzhskjcQ9jDYE=;
+        b=MentNecMehOa1pihpLoxlZ2DL6KQZ0ZQe61ybCgv5j95yDF0ov7hpXzi71gf53DrD2
+         i8Uu7YWca9eZ2+lv+vveWamkmSl/CyFcX+R+PYvTV220AKiv6IW3As/K2uu2ui6fV6Rp
+         Tskry9oahXocOsxftGgWcY0mHK0ZK8I7vrzM9NSTkXKMQBQTDRN+u9jABJetIdrD775j
+         QdoJiFBr7MNvG+CC9R8NGVbsumL/1KVk4+cI7lJ058wBvSZa9sMp8f7mFNOZFN/gA9qH
+         uRg/ZCgsTmPbR2j3E2qBoqpywNf0D9C0C1s/xtfAGFjLLhUDiXFtqgNbgL0z89EUE6pi
+         W0pQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnLvypRvg74VDfYsza7SBIb2TBv07LhS7fzCiy29XfeL25/vJp5k3T6DzJgW+1ZS8gcH6arpxj+j7V0n4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pyloWW8LwC44y30giVbOEGp8h8KDrMZ3nmlpsb/0FfzATVysx
+	4gBNPY+qDUxMkn9PXvUoodg4JYZsZ4YqQK/TwbBVu/0fDjm8D0cwiP5UO4Md0hR3QvaoP4Ijh2H
+	xNn248FhVWFOsPArVScTuuIj5D5Rafv4=
+X-Gm-Gg: AZFdTZdcKOL69b2mzY+UtkFth0B8RayxCnqEbfUixK+B+GQKVM08SuUT73+e8RPAcAp
+	CyVjDJ9t1ybC4V0JERbkmslUTL8AhHGjtWb2l/Dee5beXKcRGiNuPEv4Fhq/LuYKJrG5u+CEL1L
+	igMM8Hlb5iTIG6omwIxAyB7tEysPowX0zsMNta+5rRD1SohAYjGUTXiCi4X0anqw3P9Ao4cTccE
+	supMLikRmdEIaaGR/LGsZ9BqAdgrkbN1mjhUEoSucehjSk7Mc7tTLKxufk8BVaxHCrT4XdnhyVS
+	zGikMsYvVN/pQ/3EDwEaEJQL5RsWvjpf63fBSCYsEw6vnJZsG7d8NNCO6a6JLRkI/ncdk7L0k3f
+	jNUmCibGlQU6j/y/9OHktxgFCmZ5LZaFGBYPJmayGXHdKPmmvt2YEJo7LiA==
+X-Received: by 2002:a17:906:d54f:b0:c53:c75d:762f with SMTP id
+ a640c23a62f3a-c55966f0823mr49311966b.43.1796765322958; Tue, 08 Dec 2026
+ 13:28:42 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 8 Dec 2026 13:28:40 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,97 +105,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-b4-vishal_maint_update-v1-2-0ec55310424b@intel.com>
-References: <20261208-b4-vishal_maint_update-v1-0-0ec55310424b@intel.com>
-In-Reply-To: <20261208-b4-vishal_maint_update-v1-0-0ec55310424b@intel.com>
-To: nvdimm@lists.linux.dev
-Cc: linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Vishal Verma <vishal@kernel.org>
-X-Mailer: b4 0.17-dev-e5168
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2529;
- i=vishal.l.verma@intel.com; h=from:subject:message-id;
- bh=gmOM/tJy8v1t8trRhnmnDsi/UWPhJr9dkbGbiqZJSCU=;
- b=owGbwMvMwCXGf25diOft7jLG02pJDNkSZS1B+8p2ejh43+ALSPbije/TusJamVSyoM36csa5i
- MbQsxs6SlkYxLgYZMUUWf7u+ch4TG57Pk9ggiPMHFYmkCEMXJwCMBHnEIb/DvfiUgNqJ7yecHJC
- eWLiIdcm05Xfj0y/zbXU6OrZzDfFoYwMpy4V8IUHeaUoeV9KXbep1jRzy1WxKZtTGBdPEKm6tUi
- KAQA=
-X-Developer-Key: i=vishal.l.verma@intel.com; a=openpgp;
- fpr=F8682BE134C67A12332A2ED07AFA61BEA3B84DFF
+From: geocausa@gmail.com
+In-Reply-To: <101a2b35-5bcf-48c3-b862-6cd703c67d76@oss.qualcomm.com>
+References: <20261017040529.3832120-1-anusha.nandi@oss.qualcomm.com>
+ <20261017104853.148839-1-geocausa@gmail.com> <101a2b35-5bcf-48c3-b862-6cd703c67d76@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 13:28:40 -0800
+X-Gm-Features: Aa3M54oHd67J5rvSW47qCYoS9wZDgceqTi6id0eLmWC4alCjjNQd9mWBK9MghnM
+Message-ID: <CA+7HbhLVV6J4nyU=uLAXG3H_OC_3n4Q4sXvZnqmDk=Cd_J7dhw@mail.gmail.com>
+Subject: Re: [PATCH] media: qcom: camss: configure C-PHY in the new csiphy_stream_on()
+To: anusha.nandi@oss.qualcomm.com
+Cc: david@ixit.cz, andersson@kernel.org, konradybcio@kernel.org, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, bod@kernel.org, 
+	vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, 
+	mchehab@kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, gjorgji.rosikopulos@oss.qualcomm.com, 
+	jigarkumar.zala@oss.qualcomm.com, hariram.purushothaman@oss.qualcomm.com, 
+	akapatra@quicinc.com, bryan.odonoghue@linaro.org, linux-media@vger.kernel.org, 
+	krzysztof.kozlowski@oss.qualcomm.com, daniel@quora.org, 
+	konrad.dybcio@oss.qualcomm.com, alex.vinarskis@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-I'm starting a new role, and won't be able to keep up with maintainer
-duties for CXL, DAX and LIBNVDIMM. Move myself from M: to R: for these
-entries so I can stay in the loop on patches, and update my address to
-my kernel.org one.
+Hi Anusha,
 
-Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
----
- MAINTAINERS | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Thanks for taking a look at the C-PHY fixes in October. Is there a
+current revision of the series you'd like me to test on the Snapdragon
+Surface Pro 11 (X1E80100)?
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa26..db92aa7ae3005 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6727,8 +6727,8 @@ M:	Davidlohr Bueso <dave@stgolabs.net>
- M:	Jonathan Cameron <jic23@kernel.org>
- M:	Dave Jiang <dave.jiang@intel.com>
- M:	Alison Schofield <alison.schofield@intel.com>
--M:	Vishal Verma <vishal.l.verma@intel.com>
- M:	Dan Williams <djbw@kernel.org>
-+R:	Vishal Verma <vishal@kernel.org>
- R:	Ira Weiny <iweiny@kernel.org>
- R:	Li Ming <ming.li@zohomail.com>
- R:	Richard Cheng <icheng@nvidia.com>
-@@ -7625,9 +7625,9 @@ F:	scripts/dev-needs.sh
- 
- DEVICE DIRECT ACCESS (DAX)
- M:	Dan Williams <djbw@kernel.org>
--M:	Vishal Verma <vishal.l.verma@intel.com>
- M:	Dave Jiang <dave.jiang@intel.com>
- M:	Alison Schofield <alison.schofield@intel.com>
-+R:	Vishal Verma <vishal@kernel.org>
- L:	nvdimm@lists.linux.dev
- L:	linux-cxl@vger.kernel.org
- S:	Supported
-@@ -15291,10 +15291,10 @@ F:	include/linux/net/intel/libie/
- K:	libie
- 
- LIBNVDIMM BTT: BLOCK TRANSLATION TABLE
--M:	Vishal Verma <vishal.l.verma@intel.com>
- M:	Dan Williams <djbw@kernel.org>
- M:	Dave Jiang <dave.jiang@intel.com>
- M:	Alison Schofield <alison.schofield@intel.com>
-+R:	Vishal Verma <vishal@kernel.org>
- L:	nvdimm@lists.linux.dev
- S:	Supported
- Q:	https://patchwork.kernel.org/project/linux-nvdimm/list/
-@@ -15303,9 +15303,9 @@ F:	drivers/nvdimm/btt*
- 
- LIBNVDIMM PMEM: PERSISTENT MEMORY DRIVER
- M:	Dan Williams <djbw@kernel.org>
--M:	Vishal Verma <vishal.l.verma@intel.com>
- M:	Dave Jiang <dave.jiang@intel.com>
- M:	Alison Schofield <alison.schofield@intel.com>
-+R:	Vishal Verma <vishal@kernel.org>
- L:	nvdimm@lists.linux.dev
- S:	Supported
- Q:	https://patchwork.kernel.org/project/linux-nvdimm/list/
-@@ -15322,9 +15322,9 @@ F:	drivers/nvdimm/of_pmem.c
- 
- LIBNVDIMM: NON-VOLATILE MEMORY DEVICE SUBSYSTEM
- M:	Dan Williams <djbw@kernel.org>
--M:	Vishal Verma <vishal.l.verma@intel.com>
- M:	Dave Jiang <dave.jiang@intel.com>
- M:	Alison Schofield <alison.schofield@intel.com>
-+R:	Vishal Verma <vishal@kernel.org>
- R:	Ira Weiny <iweiny@kernel.org>
- L:	nvdimm@lists.linux.dev
- S:	Supported
+In my earlier tests the front IMX681 captured 3844x2640 RAW10 once
+CSID-680 selected C-PHY, and the rear OV13858 still captured over
+D-PHY. I also verified that the 1.2 GHz V4L2 link frequency corresponds
+to 2.4 Gsym/s on this sensor. The Windows sensor configuration and
+live register trace agreed on that rate, and capture worked with
+those values on Linux.
 
--- 
-2.56.1
+If you point me at the revision and its base, I can retest the front
+camera and check that rear capture still works.
 
+Thanks,
+George
+
+On Thu, 22 Oct 2026 17:52:53 -0700, Anusha Arun Nandi
+<anusha.nandi@oss.qualcomm.com> wrote:
+> Hi George,
+>
+> Thank you for bringing this up. This will be rectified in the next series.
+> Overlooked this.
+>
+> Regards,
+> Anusha
+>
+> On 10/17/2026 3:48 AM, George Neacsu wrote:
+> > Hi Anusha,
+> >
+> > One units issue showed up while testing this on X1E80100.
+> >
+> > camss_get_link_freq(..., cphy=true) returns the V4L2 C-PHY link
+> > frequency. The media documentation defines link frequency as the bus
+> > frequency, explicitly not the symbol rate; its C-PHY pixel-rate formula
+> > also has the factor of two that makes the C-PHY symbol rate twice the
+> > V4L2 link frequency.
+> >
+> > For the SP11 IMX681, the exact Windows/QTI sensor mode programs PLL2
+> > for a 2.400 Gsym/s C-PHY rate (19.2 MHz * 375 / 3). The same 68-write
+> > mode programming was also observed live under KD on this machine.
+> > camss_get_link_freq() returns the corresponding 1.200 GHz V4L2 link
+> > frequency.
+> >
+> > phy_mipi_cphy_get_default_config_for_hsclk() takes the high-speed symbol
+> > rate, so passing link_freq directly here fills hs_clk_rate with
+> > 1.2 Gsym/s rather than 2.4 Gsym/s. I think this wants:
+> >
+> >     phy_mipi_cphy_get_default_config_for_hsclk((u64)link_freq * 2,
+> >                                                 num_lanes, cphy_cfg);
+> >
+> > I instrumented that path on X1E and get link=1200000000 Hz and
+> > symbol=2400000000 sym/s. Capture succeeds with those values.
+> >
+> > The qcom provider then needs to keep those units distinct too; I have a
+> > separate comment on that patch.
+> >
+> > Thanks,
+> > George
