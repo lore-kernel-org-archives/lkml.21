@@ -1,83 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723132;
-	b=HeFgnTQs799+VbheJyzw+ciQ1dTx0QucmxRXh+pV7v/WoW31vUyqbcEMBo9QDz2vDVdq
-	 SdLyy7gqX9gokqBFNnY1H7Iwdl2l3jJf+tNxjZQlFcq1C7s5ilBI7fiJpmYFNvqSV7FaQ
-	 uDPWGWwmwDaNEw2YZOUuBMTmu2SBKg2mA2W9XRxQpqdxKdyCQAXzGuZ+izaWthqcRSigV
-	 e5Ur8basNYrADnh3miD4JVYygFuV8M4i/0l8vaLxF4L0RKDCeZ593OlKlCmQLKOIZpXWO
-	 PWYOuRyGAcI1LUVJmm6rilmLL25C/DxQclEFZj5TTCGe5SrV4QAHMZRvsdoTm2jN9QA==
+	t=1796723142;
+	b=dp7tBqizlydMe6EF/xikJ6otp4E9dlTHia2+lGR9lYE2EtWA8VCNvEBQv8kEzd9iXr6u
+	 pkeI70ktg004htbw5urioupU+JvFumW7uFYjGbN0+GwEGtk7rok79CluSiDrGACbk5B14
+	 yTXuTP91KXZRCSawtqTTbC+swtUJNSrmEF7tVI6Uy7PCUOwnrkjmFfK9wGHUrJKYENdEt
+	 JHUqZj5mSvF0V/vblRvnuTHtDHgz+UJdOJyOBWMTN87okSzZQUsL7/Ns5yk6M4bLfD+c1
+	 Z5dVQXRrs+t9inSx3DKcVtulOoFETrUbzFIxhElnf/JCg/f/bqRPL5G9UWclIEyUPqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723132;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pQkRzvLl83lvxNIorD/wQEwY8dd/6/BemSjL2HW+dSE=;
-	b=03OZnQR7sYYAqXD8ZbLxtYeVucbJ5/dp2yVap4JshH/7+xKttGPF/bDQL+PuBjFaTkph
-	 P3M3XRj871Bo41piOqFJ0IfPgBgBFTcYI/RLuDgmTLmXTSHVNyFcZqL6PObbJgnRqgWIe
-	 S9A0E7CJSfYDXsbsRKGKSGLQxhWOPx/Zk4lLSZHxdkf46H8PKnWZT2Y+QXcMsHP12NNBN
-	 xwIYHrmn1jiiPmP1q2tB31iKAwGUVtjxUezpdgfb8kR5gbE6AFx7R7LVL8sXhvaVbdSMg
-	 rcxd7h8gd5lM/V27TqHAQHJjLsFQj3wPG9SEWuLSa25zccnF4B4BYQ6EwzlPQIYlSig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723142;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1SYnW8/EATDifpiNT6B7GUJwexFeK1FlDeW/vG71ybU=;
+	b=vzV1a5PvexFMd0ULR8EU39yq98ngO1BAb4LE41HfpirpbYsqFsby1IzkDVousKgf87ej
+	 wxl1YPLs7cRwu4YfgZZ1KtHAQTBNjVDyE48S96Kei9GMBNn9jXrtibyLMAAcA29y23eiA
+	 OF01nrZO/IAb1sL8m9fvTY8NHZ/HY5qlI7e3rSp3MGH8ePd2mr5c9twOf+M0aKyaw08BD
+	 egGAzTOf/Ewudxy+1M4MJOm6cb/IELec5mex3Xe+u80ejCzpRTij4fkl5Fw2508ZC3rxd
+	 exm02X3BQLO16O+6UXBk49Be6rN2vCrwyXr7MkEhqfCp1TdH4WsgOvXJktI61Y4VNyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=aYXbJK13;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41328606A32D;
-	Tue,  8 Dec 2026 09:45:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41328606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e+xvisTz;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD797606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD797606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=aYXbJK13
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1796723234;
-	bh=pQkRzvLl83lvxNIorD/wQEwY8dd/6/BemSjL2HW+dSE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aYXbJK13IJRt7pRqTKpJlcYpZ4tytD0JDzjI3HkErAxw7U8xPlIoqBnsX94EWzY6v
-	 wb1N8/gpJ8e5ls/8qQKA7Uq/xmab9oLP6WZ0O+LNSk3r1gQPpgQSDuEW+/Ez9pRfGJ
-	 +CvqD5LIIr1a9BKWZ5m/y5X7w7KKxkEadYRwznbbmEKzuoSgqBvj2a+vdxUZhK1EuM
-	 bSgAA7AQz1Hsp+4MZBzH4+n8R4eOL8S8P7N3r8GfyDTJZ2lki8B98T420X46XBT0/K
-	 lSjqlg1oCo/cFW1iGMAr6eX3mvvIqlGN0yt/Q25L+Eye4GtZ3BQDBfRXJev24JKpn7
-	 jrOo+wWuYrLig==
-From: Cunyuan Liu <cunyuan.liu@cixtech.com>
-To: boris.brezillon@collabora.com,
-	steven.price@arm.com,
-	liviu.dudau@arm.com,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	joro@8bytes.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	gary.yang@cixtech.com,
-	fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com,
-	aliceryhl@google.com,
-	p.zabel@pengutronix.de,
-	daniel@fooishbar.org
-Cc: akash.goel@arm.com,
-	karunika.choo@arm.com,
-	lukas.zapolskas@arm.com,
-	chris.diamand@arm.com,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com,
-	cunyuan.liu@cixtech.com
-Subject: [PATCH v4 2/6] drm/panthor: Add optional external reset support
-Date: Tue,  8 Dec 2026 17:44:16 +0800
-Message-ID: <20261208094420.1363742-3-cunyuan.liu@cixtech.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
-References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e+xvisTz
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1F6AD1476;
+	Tue,  8 Dec 2026 01:45:38 -0800 (PST)
+Received: from [10.57.33.222] (unknown [10.57.33.222])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D78303F632;
+	Tue,  8 Dec 2026 01:45:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796723140; bh=AYzcNdBTwXqw357gSSsrdwv0y8H4mki/21j67aca96U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=e+xvisTzwk4ZAUzGXCbsgp+Ko73bJKZg5CzPGfKa6a+0cvAIkX88G/MC8psEeWhyR
+	 KLwQysXji508OOJNb408jQ1XCNJRO05zVW+omBhbkvUW10IN0DLRreOt58ZDLc9m1w
+	 4Bn9tU19nlMG13whAwBK7jBZ7D5lkW+37amgCfpw=
+Message-ID: <a941f486-f3cd-41a8-8d0d-fd532fe5ca5e@arm.com>
+Date: Tue, 8 Dec 2026 09:45:37 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,83 +53,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] KVM: arm64: Remove AArch32 from the host's view of
+ protected VMs
+Content-Language: en-GB
+To: Fuad Tabba <fuad.tabba@linux.dev>, Marc Zyngier <maz@kernel.org>,
+ Oliver Upton <oupton@kernel.org>
+Cc: Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
+ Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Vincent Donnefort <vdonnefort@google.com>, Fuad Tabba <tabba@google.com>,
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+ <20261208084618.2006915-3-fuad.tabba@linux.dev>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261208084618.2006915-3-fuad.tabba@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The GPU on CIX Sky1 needs an external reset before the driver first
-accesses the hardware. Without this reset, the GPU hardware cannot be
-accessed correctly.
+On 08/12/2026 08:46, Fuad Tabba wrote:
+> pKVM doesn't support AArch32 in protected guests, and EL2 computes the
+> ID registers that a protected guest reads. The host's copy of the VM's
+> ID_AA64PFR0_EL1 still advertises AArch32 at every exception level
+> where the CPU has it. The VMM reads that copy, and the host reads the
+> VM's features from it, so the host treats AArch32 as allowed for the
+> VM.
+> 
+> For a protected VM, limit the EL0 to EL3 fields of the host's copy to
+> AArch64 only. A write of AArch32 to those fields from userspace now
+> fails with -EINVAL.
+> 
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Acquire an optional exclusive reset for all platforms and apply it after
-enabling the clocks during initial probe. Platforms without a reset keep
-working through the reset framework NULL handling.
+> ---
+>   arch/arm64/kvm/sys_regs.c | 11 +++++++++++
+>   1 file changed, 11 insertions(+)
+> 
+> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+> index c7d91138a6d49..c0dcc91f98239 100644
+> --- a/arch/arm64/kvm/sys_regs.c
+> +++ b/arch/arm64/kvm/sys_regs.c
+> @@ -2162,6 +2162,17 @@ static u64 sanitise_id_aa64pfr0_el1(const struct kvm_vcpu *vcpu, u64 val)
+>   
+>   	val &= ~ID_AA64PFR0_EL1_RME_MASK;
+>   
+> +	/*
+> +	 * EL2 runs a protected guest in AArch64 only, and the host reads
+> +	 * this register to check if a VM has AArch32.
+> +	 */
+> +	if (vcpu_is_protected(vcpu)) {
+> +		val = ID_REG_LIMIT_FIELD_ENUM(val, ID_AA64PFR0_EL1, EL0, IMP);
+> +		val = ID_REG_LIMIT_FIELD_ENUM(val, ID_AA64PFR0_EL1, EL1, IMP);
+> +		val = ID_REG_LIMIT_FIELD_ENUM(val, ID_AA64PFR0_EL1, EL2, IMP);
+> +		val = ID_REG_LIMIT_FIELD_ENUM(val, ID_AA64PFR0_EL1, EL3, IMP);
 
-Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
----
- drivers/gpu/drm/panthor/panthor_device.c | 13 +++++++++++++
- drivers/gpu/drm/panthor/panthor_device.h |  5 +++++
- 2 files changed, 18 insertions(+)
 
-diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/panthor/panthor_device.c
-index 9687c59de350..a3a32abec5f7 100644
---- a/drivers/gpu/drm/panthor/panthor_device.c
-+++ b/drivers/gpu/drm/panthor/panthor_device.c
-@@ -229,6 +229,11 @@ int panthor_device_init(struct panthor_device *ptdev)
- 		return ret;
- 	}
- 
-+	ptdev->reset_control = devm_reset_control_get_optional_exclusive(ptdev->base.dev, NULL);
-+	if (IS_ERR(ptdev->reset_control))
-+		return dev_err_probe(ptdev->base.dev, PTR_ERR(ptdev->reset_control),
-+				     "Failed to get GPU reset\n");
-+
- 	ret = panthor_devfreq_init(ptdev);
- 	if (ret)
- 		return ret;
-@@ -511,6 +516,12 @@ int panthor_device_resume(struct device *dev)
- 	if (ret)
- 		goto err_disable_stacks_clk;
- 
-+	if (!panthor_device_is_initialized(ptdev)) {
-+		ret = reset_control_reset(ptdev->reset_control);
-+		if (ret)
-+			goto err_disable_coregroup_clk;
-+	}
-+
- 	panthor_devfreq_resume(ptdev);
- 
- 	if (panthor_device_is_initialized(ptdev) &&
-@@ -553,6 +564,8 @@ int panthor_device_resume(struct device *dev)
- 
- err_suspend_devfreq:
- 	panthor_devfreq_suspend(ptdev);
-+
-+err_disable_coregroup_clk:
- 	clk_disable_unprepare(ptdev->clks.coregroup);
- 
- err_disable_stacks_clk:
-diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
-index 31f9341b5aed..562606be9093 100644
---- a/drivers/gpu/drm/panthor/panthor_device.h
-+++ b/drivers/gpu/drm/panthor/panthor_device.h
-@@ -21,6 +21,8 @@
- 
- #include "panthor_device_io.h"
- 
-+struct reset_control;
-+
- struct panthor_csf;
- struct panthor_csf_ctx;
- struct panthor_device;
-@@ -169,6 +171,9 @@ struct panthor_device {
- 	/** @soc_data: Optional SoC data. */
- 	const struct panthor_soc_data *soc_data;
- 
-+	/** @reset_control: Optional external GPU reset. */
-+	struct reset_control *reset_control;
-+
- 	/** @phys_addr: Physical address of the iomem region. */
- 	phys_addr_t phys_addr;
- 
--- 
-2.53.0
+ID_AA64PFR0_EL1_ELx_IMP => 1 => Implemented, AArch64 only. So, this 
+matches what we want to do:
+
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+
+
+> +	}
+> +
+>   	return val;
+>   }
+>   
 
