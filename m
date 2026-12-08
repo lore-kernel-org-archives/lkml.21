@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796754503;
-	b=SOMEmo4X1kcBbxKQ/h6I1jjP5DIwPYf8U5VAOj1W2M14YXEKfUrF/Pc8FDQAQl3lmIVX
-	 Ja3NEQFMIoI3MpAVzSVctl9aHN9yT/SmCjU+KLHz/9TY/y/AcoDoMMc9cmwzG+TxeteiX
-	 qkb+qpjLywAOrZIPfZG1GGP/bfvPmR0mG3onJaCtAAUxl44m32zvX2v+ZqBftA5Q6WpMC
-	 mUewyNpsK1lgCVmYPy6fy723bwgR+VuLKcd+x1VONCPyZMUfvU9Ylf9jRQaXMyi6o4m7A
-	 9jIlGmhRzRtQacFoOYdFG3sqc8ZZEyikaOIZCCvZ5GNbfDiVUZKfof1Yh6f+wliymUw==
+	b=IrhnketJ0NEYLFPCNTS0IULzFi8bcz1gHUMF7HG89KvFPs+ZjLmbNUEZqDl0xKlSCOBd
+	 V+UJuiE9xrAts4vL8usYJO2TRTAl2VjirXb3kQePS9qfSMGAhLcT9He2tdOomYAbS66aC
+	 bcM+WlnAB4GraZ61v6t1DkvAqTsM4h4Pi6J1jc6wKAEbRUlHPFYJSR7oNokU5GGtFvmUN
+	 Jb6AlDd3g4opsxz56iOGueoIJ1Ujqqt9MyGPlP1KOvfmRH/X1EVL62uWB78KTrTRv+sEm
+	 L21TqRHC4Bqan95ZVPSdXFnnZmgD3pJHKaYp7fiaesmcsjIq9pakclJzpsjk046/kxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796754503;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=D+IkcDzH6Y6sCvOvxPlq3yUndSXiOY0Pq9ew9z50Id0=;
-	b=KNE4CRVAXZuhGFOS0tY7GZYmsfYySU5CiPyWK/L3xYCXrYzYHxmLoqF9mGYifIJ246V+
-	 Fgf8NdIOy9aj4ujKF1TnZaxZ4PxZPG7/trN3nVK/EUxJDfuEwgRhsCa1HTvM1r1bR6jx1
-	 GbO2SDBUMqhcyQVVnq9Z6MPlhmtFzp99yBsvbhnjop8nZP1BzSaoFP+N2kLq17Ah8wS7q
-	 XM18dfIqodPdsLVpHtZ2n04GfzXj8pSCayI4VB1TkXSP+QUA9a4w/T3v6cDVmGzRghb8Y
-	 424WevxqI2Lp0wPgcU/kz21lSuXjElbrhaZ4p/QXKtxdZv07sdt4l1KhW2U+D9S+Hvw==
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
+	b=0v8HaJMgF6u/FMvpnRVTWumaaneTM/KUCnfaZHoDCJ+wv4CxhMDqwVgHiAwU2ZN3ja1c
+	 KblxVLP1WemAxVH4y7dmRG7MQ7AcC5qeiCYlJwGtMj3Y//VqztCzZQ66C3g4aTdEgYL5g
+	 z6SHuFufJOzAxOg4iufiKS176HmUIdNdmm6nx5EtP3EkGrYieGJCf/bD9CqKEhV/JRcx6
+	 SNne8NtuwCvkoDyothrBNvXtqCKbqKE7Ob38krsWdEcsXb4U02Tqar4t7S+f+WRzKZpvW
+	 M4dYNcJTEBVPNXPyexPWNMeLnqISFqGLCAeTBb10ZJp3NH/BH0kE1x1CXfAM4Q1qOkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Swg8CAXb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF30F606A330;
-	Tue,  8 Dec 2026 18:28:23 +0000 (UTC)
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TcpWHkKi;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="CTq/ZQAN";
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 844ED606A32D;
+	Tue,  8 Dec 2026 18:28:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844ED606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Swg8CAXb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518FE1F00A06;
-	Tue,  8 Dec 2026 18:28:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754503;
-	bh=D+IkcDzH6Y6sCvOvxPlq3yUndSXiOY0Pq9ew9z50Id0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Swg8CAXbzCvXwRfxxg5O2PEafCwf/1P/xzQuPKlpcjjMjrwjyPcknfBHFv3PD3BCW
-	 f2ZmriIwl7LSmwU/T9BrOW/CQpc5ALOhmuO26L12VS/IOSey31Gvgb+g57rC8+UDIw
-	 w38LrNT6Z2gDtQGmcbcmZA3O3fKxphr9EGDk+x5GC3jv/ZItjRHZ9XsLeyPcBcnV9y
-	 6j/oKl8Z1SUs370VMijWFwEk091ABTECfTc6x13TVjGqENvQnTdkoYq+F8eoSm6lRB
-	 pHHXx2w2IB6vzqgSstX6Xn7C3nx6M4aENkOmwKffgpagkYOfccu7EO9Q951GCc2ADj
-	 aJo8LTJxx1pvg==
-Date: Tue, 8 Dec 2026 13:28:21 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, lee@kernel.org,
-	mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
-Message-ID: <axhMRaqsSITHJlM0@x1g10>
-References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
- <179668937303.102703.17716783764338773590.b4-review@b4>
- <axe6Jo5MI-cCixrU@ashevche-desk.local>
- <axg4hnUdVvF_EgEd@x1g10>
- <axhGtbg89qDLDYCC@ashevche-desk.local>
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TcpWHkKi;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=CTq/ZQAN
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B8IRQv2024913;
+	Tue, 8 Dec 2026 19:27:31 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 0A16A1202CA;
+	Tue,  8 Dec 2026 19:27:23 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796754443; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
+	b=TcpWHkKiir6/bIM0XxUlg5E7t+y4aL/4Qb8nx9gjcu1cQIGZ4DNAKiAzJl+WFIQU8HIwxB
+	xF20yygP3b0W+JCQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796754443; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
+	b=CTq/ZQANITLNcu+1r9hKZiUDmNaDMIZ8mFmW+cObJz5Icz6O0OnXiIAnawBcnHg5TqtzZb
+	89vlVhqKUJh6MRRBICobiNSzXT0YaKJRfYKnBJLxdmX11ZC8WH672/IlT8XgBvp/uGcPyE
+	icJ/5wb+F8yaD/JrKmyTU5VyIwskubT6t2DHITvsy1hgnvsgbPd2itYgJJmJNNUQ1b4Upz
+	b5OLUA7sdRv3iQhahjZFU+xvWgIeYsXVOkvVTOndLNp6rhGPmn/VeMwn+pQa+LCukPGmzC
+	XXldJ3b9c3AMTabYyYwuWHUkn0z2OUYB8L71z1zmIwrkHlSkH9RCWqNYIslQtQ==
+Date: Tue, 8 Dec 2026 19:27:22 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
+        Ido Schimmel
+ <idosch@nvidia.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>,
+        Willem de Bruijn <willemb@google.com>,
+        Simon Horman
+ <horms@kernel.org>, linux-kernel@vger.kernel.org,
+        David Ahern
+ <dahern@nvidia.com>,
+        Antonio Quartulli <antonio@mandelbit.com>,
+        Stefano
+ Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next 2/2] ipv6: keep a superseded pcpu dst working
+ until its holders notice
+Message-Id: <20261208192722.f316f07c1d74f17f9424d7d8@uniroma2.it>
+In-Reply-To: <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
+References: <cover.1796382820.git.ralf@mandelbit.com>
+ <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,62 +97,129 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axhGtbg89qDLDYCC@ashevche-desk.local>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-On Tue, Dec 08, 2026 at 08:04:37PM +0200, Andy Shevchenko wrote:
-> On Tue, Dec 08, 2026 at 12:04:06PM -0500, Brian Masney wrote:
-> > On Tue, Dec 08, 2026 at 10:04:54AM +0200, Andy Shevchenko wrote:
-> > > On Mon, Dec 07, 2026 at 07:22:53PM -0500, Brian Masney wrote:
-> 
-> ...
-> 
-> > > > > +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
-> > > > 
-> > > > This would need to be a separate patch. Take a look at commit
-> > > > 39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
-> > > > APIs"). clk_hw_unregister_fractional_divider() was added to
-> > > > include/linux/clk-provider.h, however it wasn't actually exported, and
-> > > > is not used anywhere. This looks to me that the original intention was
-> > > > this should be exported.
-> > > 
-> > > Maybe because it was never needed in the current design?
-> > > 
-> > > I think the patch is bogus. It states that providers are allocated separately,
-> > > which for instance is not true. It's a subtree with the following link
-> > > 
-> > > Root clock (per device) <-- Enable gate <-- Fractional divider <-- Update gate
-> > > 
-> > > If it fails at any stage of the creation, it removes them in reversed order
-> > > (from a deepest *successfully registered* child to a parent).
-> > 
-> > The clock consumers are freed, but not the providers. Look at the call
-> > to clk_register_fractional_divider() in drivers/mfd/intel-lpss.c. First
-> > this should use the clk_hw variant so that the consumer is not in the
-> > provider. But that's a separate issue, so back to the leak.
-> > 
-> > There are calls to clk_unregister(), however that only frees the clk
-> > consumer. It doesn't free the clk provider, so the struct clk_hw still
-> > exists. The provider for the fractional divider needs to be freed with
-> > a call to clk_hw_unregister_fractional_divider().
-> 
-> So, now what I get the whole leak is in missed kfree(hw), that's being
-> called by clk_hw_unregister_fractional_divider(). Is that correct?
+On Fri,  4 Dec 2026 12:29:28 +0100, Ralf Lici wrote:
+> From: David Ahern <dahern@nvidia.com>
+>
+> When rt6_get_pcpu_route() finds that a pcpu dst of a route using a
+> nexthop object has been invalidated, it takes the dst out of its slot
+> and calls dst_dev_put() on it. That points the dst at the blackhole
+> device and makes its output a discard, although the dst may still be
+> held: by a socket, a tunnel dst_cache, an xfrm bundle, or an skb that
+> has not reached dst_output() yet (a queued or NFQUEUE reinjected
+> packet, async crypto). Those packets are dropped, where the holder
+> would have noticed that the dst is stale at its next check and looked
+> the route up again.
+>
+> The dst does have to be detached from its device when the device is
+> unregistered: it is no longer reachable from the FIB, and a holder
+> such as an idle socket can keep it indefinitely, which would hold the
+> device. Put it on the uncached list instead. It keeps working until its
+> holders let go, and rt6_uncached_list_flush_dev() detaches it on
+> unregister like any other uncached dst.
+>
+> Drop the slot's reference after a grace period too. A lookup with
+> RT6_LOOKUP_F_DST_NOREF may have taken the dst from the slot without a
+> reference, and when the only other reference is the child reference of
+> an xfrm bundle, dst_destroy releases it with dst_release_immediate and
+> frees the dst under that lookup.
+>
+> A later change to dst validation replaces the per-CPU dsts of all
+> routes the same way.
+>
+> Reported-by: Ralf Lici <ralf@mandelbit.com>
+> Closes: https://lore.kernel.org/netdev/20261124204623.45969-1-ralf@mandelbit.com/
+> Signed-off-by: David Ahern <dahern@nvidia.com>
+> Link: https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
+> [ralf: drop the slot's reference after a grace period, drop the comment
+>  and the Fixes tag]
+> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+> ---
+>  net/ipv6/route.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index 39bcfa1ce01b..df4d670bcfa6 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -1499,8 +1499,8 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
+>  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
+>  		prev = xchg(p, NULL);
+>  		if (prev) {
+> -			dst_dev_put(&prev->dst);
+> -			dst_release(&prev->dst);
+> +			rt6_uncached_list_add(prev);
+> +			rt6_dst_release_deferred(prev);
+>  		}
+>  
+>  		pcpu_rt = NULL;
 
-For this one clock, clk_hw_register_fractional_divider() calls
-kzalloc_obj() to allocate a struct clk_fractional_divider, and
-clk_hw_unregister_fractional_divider() calls kfree(). That's what's
-leaking. The struct clk_hw is contained within this larger struct.
+Hi Ralf,
 
-> 
-> > Using the devm_ variants here is the most straight forward fix for the
-> > provider leaks.
-> 
-> There is no devm for fractional divider.
+The superseded dst keeps its sernum and DST_OBSOLETE_FORCE_CHK. When its
+device goes down or is unregistered, rt6_uncached_list_flush_dev()
+points it at blackhole_netdev, whose netns is init_net. ip6_dst_check()
+then compares that sernum with the fib6_sernum of init_net. When the two
+are equal it returns the dst as still valid, and a dst_cache that holds
+the dst keeps using it. The Sashiko review of this patch asks about this
+too.
 
-Correct. Tian can add the devm_ variant in the next version.
+I reproduced it with two netns other than init_net, linked by two veth
+pairs:
 
-Brian
+	sender                           receiver
+	  s0  fc00:1::1 ------------- fc00:1::2  r0
+	  s1  fc00:2::1 ------------- fc00:2::2  r1
+	  dummy0
+
+In sender a seg6 encap route keeps the dst of its first SID in its
+dst_cache:
+
+	# a nexthop object through s0
+	ip -n sender nexthop add id 1 via fc00:1::2 dev s0
+
+	# the route to the SID goes through this nexthop, and its pcpu dst
+	# gets a sernum
+	ip -n sender -6 route add fc00:5::/64 nhid 1 metric 100
+
+	# the fallback through s1, taken when s0 is down
+	ip -n sender -6 route add fc00:5::/64 via fc00:2::2 dev s1 \
+		metric 200
+
+	# seg6 encapsulates the packets to fc00:4::1 towards the SID
+	# fc00:5::1, and keeps the dst of that lookup in its dst_cache
+	ip -n sender -6 route add fc00:4::1/128 encap seg6 mode encap \
+		segs fc00:5::1 dev dummy0
+
+In the test, before step 1, the fib6_sernum of init_net was raised on
+purpose to the one of sender, by adding routes to init_net. Then, with
+the pings pinned to one CPU:
+
+	1. a ping from sender to fc00:4::1, which puts the dst in the
+	   dst_cache;
+	2. a route added in sender, which makes the dst stale;
+	3. a ping from sender to fc00:5::2, which also uses the route
+	   through nhid 1. Its lookup finds the dst stale and moves it to
+	   the uncached list, and the dst_cache of the seg6 route still
+	   holds it;
+	4. s0 down.
+
+After step 4 none of the packets from sender to fc00:4::1 reaches the
+fallback route via s1. Routes added in sender do not change this. A
+route added in init_net does, as it changes the fib6_sernum the dst is
+compared with. Without the series, all of them take the fallback route.
+
+As far as I can see, one possible way, also listed in the Sashiko
+review, could be to mark the superseded dst DST_OBSOLETE_DEAD when it is
+moved to the uncached list. rt6_is_valid() would then reject it, as it
+requires DST_OBSOLETE_FORCE_CHK since 86b669b1d3f0 ("ipv6: reject
+released nexthop object routes in ip6_dst_check()"). I tried it with
+this test, and the packets then take the fallback again.
+
+Ciao,
+Andrea
