@@ -1,64 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753365;
-	b=pn0cS70tNiMEjilAnAwh6MWWK2pJzo9Qt03NZgUVckced23bL0iM484ATN3oNYfh+9JG
-	 7r56sIQZlrg+U4XQcuaQTBgjGi/2EOe6VTZpMfy1Z2/HJ1OsgQM6itAr4eY2TqVYOLa5G
-	 vxiWaAnazWrlVTX30qwM15ay9nyq5LaA8tF4eu0STo/UNiVSujvr5UYw/NMk9J0uEshUF
-	 x+87fG6LetVCyhir2JDb/GuWUbCNd3j3K27oELN1dlrOG0+0bQaRmkEWwsFCYCj5szOsB
-	 VEI3XjQECSPtbYNyHZIEK0qTKePSnLCVYqSkKo4lIJ4lX4+MDQpvQ5nT0+9ZBL9OaZg==
+	t=1796753405;
+	b=2wOo/5tnH8EEIy0YPla5uOeK44g3uLzSJX4yODH4IqhpoFF0LhiqpvOYBSJsVNbjTmtG
+	 Zw66B24SBHuOoGShd4u+PxEAC2bZh+pf0/SLakZSOqRcqWEMzndLAqTllJN80o9DLubKZ
+	 /w5Ekxf/SwvYACUJfqHQFmfhaCfjRkHELy53sAnEnsiDVejTDHobj415plwi1RDLEA/nC
+	 URsm88ZEbqrL3m+I27cP2N6Ghjfqa6FxTbP3XmRG2i0mZpvSGyxDmwUllBctkma3Zzkjz
+	 avKyRKTAqXwY+oZMdOHdTfTr0OgXpZK0owh0VLVTuI7edebUo8/8xU5FhH49lrv4oGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753365;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=mCh80aziqp4qOrB4tS7JxPa2fa6Darg+20ZT5vRmJNM=;
-	b=ETfO6zNdfToxzfkvGy/wNt3SmtPTG+XmVq1XH6N/6BpPRRYaUUg2y6CWUuH23kAnItup
-	 UYrFrh3FZuGBT4TRNOYkuIfSdFwHG5oAid2fWmD/lq7xAI9AyGCgQ6xAUyBAvCbCCYX+w
-	 6Lll95ROV7GUfnC/SIsJn72uZfTXAa2456JUtSnmCiIU6IvxSw64bumh2eIsDYUdy8D3Y
-	 9+u17grgR9oJX1L30Vaf3SN2hPDIsuE3wyTSOeRBv9cbIP6oF6lvB77NqV/6SHF48ikig
-	 HySXKEGIUjtN5thgJu2wUxXmWHyE4CHauVWPRmhiYJOz1kwtVeakxaebb0IyhpkCdbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753405;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=+ui87lpsAofoaImic5QSFNj4PFNPIiBIKc44o/JPAOE=;
+	b=QSOoWD/sctFmCd30NSU6pJUGjAZmDrC/+J2SrHciUKg76bT5pr9WUOV28csysJz2bOh5
+	 e0XzQ+ckPmnREj+tnxwLDHN3sxoPBOpYF9ZMVWGdlEqb/aISvs5n2pUkwsxtBGO2okSwE
+	 2l/NVddjyCezI4XQ8OMYAZPEn01mM70Ngwdk2ruehmeUVt6YHejl5scbir7iQPBed94sp
+	 dL2LLDSrTL6SoX6hwFzWu717xbs2JNAnRw50IcTwho/7WK6zK80WB1E/J4uc12zwf0H8J
+	 pk4r676PzZBGYeozH5c6pcJfHzP0udFxinzoq2IzRVPS3epA68jPMbhab0nUx1IwJuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoXgqYLd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YDb3Kk4/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2AD606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D742C606A31D;
+	Tue,  8 Dec 2026 18:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoXgqYLd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13F21F00936;
-	Tue,  8 Dec 2026 18:09:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDb3Kk4/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42A91F0092B;
+	Tue,  8 Dec 2026 18:10:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753364;
-	bh=mCh80aziqp4qOrB4tS7JxPa2fa6Darg+20ZT5vRmJNM=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=BoXgqYLdJnuYwQqdlZY2tbuUIhsN/kMwMf3uGt+FIsGN16XFytJElGCJqPww3dzye
-	 oX8ZeGToN1Ke2kqiueqHFDjrXE5iMZU0+Zd1Trj6/IXSRWWyYujKSOHzDRo8Sk8aXw
-	 8+fEomQ+ANwPDUF+BNdFEYxNX2oofo2LR6EKHOmdbnKeGV76CbGF52esHN+WFmRGBm
-	 IJBzfxofD7X/WukZB3gFD2aA+afWcaOvXBvedOXtDqlHdPH1Uj8Yo1OlC9KfEhWH6f
-	 fFBs4xQjyb6liccGWU8yDwS4sIc+tvIkkdO2VnwtoGHJvw3Rz+Rf7a5xAg1qu/S2qE
-	 vG9qcLZcQHOlw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B4B3808236;
-	Tue,  8 Dec 2026 18:09:24 +0000 (UTC)
-Subject: Re: [GIT PULL] probes: Fixes for v7.4-rc6
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <undine-1796693851918790783-7de6d6d7053f5435@undined.local>
-References: <undine-1796693851918790783-7de6d6d7053f5435@undined.local>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <undine-1796693851918790783-7de6d6d7053f5435@undined.local>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git probes-fixes-v7.4-rc6
-X-PR-Tracked-Commit-Id: be4c8222d931dc63b69d242b843b44b46fa0b193
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: cdbff996b9c6c0da838ae123222f7454a4888001
-Message-Id: <179675336321.1362879.18305297969378854560.pr-tracker-bot@kernel.org>
-Date: Tue, 08 Dec 2026 18:09:23 +0000
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Avi Weiss <thnkslprpt@gmail.com>, Jinke Han <jinkehan@didiglobal.com>, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-kernel@vger.kernel.org
+	s=k20260515; t=1796753405;
+	bh=+ui87lpsAofoaImic5QSFNj4PFNPIiBIKc44o/JPAOE=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=YDb3Kk4/UjROCWTRrdsSOgBN+kVxlZygXu3dKPkvn9Wd6Qh1mF38zFhV/5fAMOSCb
+	 cWhj7E4elGFP/nsl3VlJo+zkh+jQ/Vp127Whnr5JahCn6yY/eSWxtzuslRjTm1lzz6
+	 Cekba9V25dS5qur6rVBHibxu/hm6sLBpIfr7hUlH2THYUrvDrkQmWGL1WVTSdNsdCD
+	 i7tPB/e5KS3+NKt1ZorAWkoQAt0KUpdkeR79GHuMXZsTMvJlaJcvIG6GAYV0JT3lJc
+	 rSFebruvNEynp4ugp1xzObT56KIAN8xWZ7RJVfEDTO8rvbrTzmhHZEb/4Qp4gKx4GZ
+	 hlYyw6F4ihaRg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +48,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 19:10:01 +0100
+Message-Id: <DNFJX9J4AOCD.822C29P5VZYQ@kernel.org>
+Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
+Cc: "Miguel Ojeda" <ojeda@kernel.org>, "Alexandre Courbot"
+ <acourbot@nvidia.com>, "Alice Ryhl" <aliceryhl@google.com>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Benno Lossin" <lossin@kernel.org>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Boqun Feng"
+ <boqun@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Gary
+ Guo" <gary@garyguo.net>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Tamir Duberstein" <tamird@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ <k@chaosmail.tech>, <asahi@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
+To: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <cover.1796745115.git.nico.antinori.7@gmail.com>
+In-Reply-To: <cover.1796745115.git.nico.antinori.7@gmail.com>
 
-The pull request you sent on Tue, 08 Dec 2026 10:37:31 +0900:
+On Tue Dec 8, 2026 at 5:09 PM CET, Nicol=C3=A1s Antinori wrote:
+> This patch series implements a safe abstraction for platform device
+> registration (with `platform_device_register_full()`), following the
+> `Registration` pattern used elsewhere where dropping the guard
+> unregisters the device.
+>
+> This would be used by the Asahi Linux AOP (at the moment downstream)
+> driver [1] to register subdevices. The series consists of two patches:
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git probes-fixes-v7.4-rc6
+Is there an RFC of this driver? What does it do? Why does it need to regist=
+er
+platform devices? Can't this use auxiliary or mfd?
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/cdbff996b9c6c0da838ae123222f7454a4888001
+>   - This would allow expanding the implementation to use `Devres`
 
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Please use the Rust lifetime model the kernel has switch to. Please have a =
+look
+at auxiliary::Registration for example.
