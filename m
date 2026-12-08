@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746543;
-	b=F5UyPhmoQp9wRHmo/8zhwzQQ3uvhsdiE7nb1Ww7+xeJo5DcEFt0O6ogEl8mdrtCrZAlt
-	 28Q/YiO9dn8nYr2b/oXJV4vuLIEHJSzuMcsaD60nwaifTeioZK0IT5sL+pqZKZhX6f94y
-	 R8gh+ZcTd+k/MpLkM9bLFpvoS4iC+zAhbU9YFHpBAy8EKMQf0ChA7fM8oFdstWcsz1HVv
-	 pbxglVvGjZ/NumLo/qHCo5UJgzFRDUrd+35/9/Z0q1ou4g1Vje6e4VuUgHNf7zFU2pfCA
-	 Hsc6kAL8oVVUqyfyUTy4rnvqPT5x0gw0B6FtB2EUIvsoauqICAoTOofSmgWkPJVgKnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746543;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rTywi3FaI1DxcNxZ6Jg9euH4I1UNZWjSWKTV0E85V3Q=;
-	b=3qOaTHbAqUMikJw0qMRuRx+9Taf17g7Su6TAPkm9F+0sbEz8qLsgf2FNlkP4MH4EEddt
-	 BmQ2qw8Eo5IxyALSwOCNxgbUE3ZcKFN5nMSIgXR2DwxZaqZmUdhhhD/gwlirU0/Z2oPS3
-	 4nzyxOSzjg0acc3oX3PXVaffiw0hxza+6bCZAXCqGoeS3kEAO6LzM+nbLZ7/K2pNU2eVm
-	 Fxx6l+huoSKqsmPteevXuUg8Iv+WsVpmeNu4mynHjB82kIb3tkjL2NmbYIeSg+eKYZKD6
-	 4COC0xvGZ97GzJBBMQa7rAiZLXfZHrntlSHuhdZefo+B9cEEYmjQX2R1cxM0HeF9+qQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=YRolhFdJ;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796746570;
+	b=KnxzSOieHDq6Fmc+GknsvlFqtWWs+Tb7BIoIBGj1oAsuqxqSUluWeQzvJGIk+Sf9xMo7
+	 3UktZNaWFiaVGzI6RzoTb9V52a3wuu/9+H0OMmmNo9JqX7VgAmFkTzxX1lqaVn00i73af
+	 4pp3gcn1Gsms7u+rGjNrb+sMA84j8Uq5ovpLqZT4mUxBjwmk981bQtJdigU1LQm1l24D1
+	 timAKRCkIrrbuFJF0FkasN5diFB5tzNVQ65mgno5WzdKN5qE7xfhzzb5LN3v78ODoqdPj
+	 K2FZJ0y/bNtCQUiYueaXwsbzy28WS6vPg7y63Zvx7vmXl6TfxmzkBG6Jem/SDvPHr+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
+	b=j/KYrL3GNIcfStTbSpdFU1znVVhQ6pW0rgWsdX3NRU+mn7geyMggIJyVq7QEQ5Iruke3
+	 pF6d5lBV2zErf4ztXh3S95O5DVOOtxLv3rJ1jj/p6zFOlxA3E7rpR7IxzmXExFfZ0e5vN
+	 A59xCN+WVEUqs7HCYqUurNoXBHNrTgd45GqUTNuxKq3EXBFwqFeIkW0Nbn3cUDA0FSZUR
+	 Oc4UqT3ABeYAI9garJiV9voU2w6i9DHxia9S3fHuD+HDCKZMEzRqeIx9+3PdWXc2sc+rI
+	 k8hzjyprRaCwWDKmFSTXfRSbGndfoaM/NpifyWvL0X3YCsnGnIRrcMvHQGRqBh6qz3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXlJPWcF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ABE606A31D;
-	Tue,  8 Dec 2026 16:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38ABE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216F2606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 216F2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=YRolhFdJ
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id E928C40E0279;
-	Tue,  8 Dec 2026 16:15:40 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 1-1uI1Ijcgex; Tue,  8 Dec 2026 16:15:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796746537; bh=rTywi3FaI1DxcNxZ6Jg9euH4I1UNZWjSWKTV0E85V3Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=YRolhFdJ4XEu3z61d3yUK+Hhp4W+hQJAVgf1TwdHOhfO+GIYggGsPj3vN3LpyrLfJ
-	 b1SQ0sQW8nH8j6aUa3lDFBLlpHnrRa9FcNqn1Mx9JknSUzh12M9+/EyyLsyS7sMjo3
-	 LHh+H5uV+3tQRKLyE8pWyRyA7jFOHssZ/fHwF0+8QUqrJOOvDqx+T2nUIStB4v8xw5
-	 rGwxc6CJZnuN9S7PD3xB6NDzoeVVIeVySnKMOT7sBR6gF/L5q0vRJsobLAPF5LfszW
-	 KMMpj7J4BLhLpaC0CqmpnyJbAvbxSR9X9oeOfsnOdePeSPpdMjoGt4exliKZiGQHV/
-	 gyOQB/opqU2ESYPIzti9jxnUT4YsrfbiBLcJtYY4WskTOkf2Xr6dfnmwN2S5zZykSx
-	 ifk/Ugdb08Kq5ra+hzLPdPwUfXe0iU7w3FJgSGURDnmLhfhbthemZoP/osT8I3N1BC
-	 9jQTHojgTyxaYKL5zCS1t4PFolAXcliRaIfmpxg0OclOhmMBd+rjhyHeNokR4ohXiG
-	 lJzizRkLa1SvkPEXAj9HCp/dkmQA/0zyEBwvgDaod0xUShER9I0SAW9hh3ey67kXca
-	 0ML70KJci3oQB9RRlQ5CEWHmL9fFtwkEkrXXXToigdKd0PyZc+kfmJtx7jfeKLFDZU
-	 gzmI1WnQWmugWgnW6KXy4oAM=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4558840E0244;
-	Tue,  8 Dec 2026 16:15:27 +0000 (UTC)
-Date: Tue, 8 Dec 2026 08:15:24 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Yang Siyuan <hsyysy@163.com>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-	x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 00/13] x86/PCI: Keep ECAM out of the MMIO allocator
-Message-ID: <20261208161524.GBaxgtHGmgGoVirHKy@fat_crate.local>
-References: <20261208153307.3326815-1-hsyysy@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXlJPWcF
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b51871c5c4so8303247b3.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:16:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796746569; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eCcT1bob24yLccAIB4eYt2KiaszVv385RZH9M2zKmXrYJhJtpuVh1+6XDOKd8ZKvto
+         GK8iiDfDf77KJmNbFCxJJ1RGWYqXTlvgG6ncEL6rxBWX7NvH2sNuwfPYve564DpIDBJj
+         /CbogABX6N3B5gpjv1tRD55akRxUL+ANNOOeYDwMNEEZcr1O8NjK2v7sqYTl8SX1uS7O
+         kSaOLj0K6v8OdfyhJZ/54WnFLSwLQAIPiELdTgsFkP5AtgCaO3LYsKbQHzdNsyDGsPC2
+         fwL6CpKglGQHgWJnhmCOnaZMuASWSSzgVF4+GQXaxkPBUCcM+0VuoQ/pudDX09QN7vG8
+         Wq+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
+        fh=WU+6eWP8AIGAuP8Vq5oEt3S1DtSO0cUeE5Ew+splU2w=;
+        b=sn0ztLRZaIvLg4hEtWlVyAdiUqFB+TcingZ9OSppw4XxoNkAii2L5v39naqn8xDwWj
+         PwLTsSx+4UmlfbhCYgLlB5rbFZ/5y5297POxpV2JYIKLvn7trnq9isPFFz1ZW/5Gv4T5
+         IIqd4MYyPrLDIyhyKgftzOpAJQ8LDolYFfgJS6qFlRTy9Rwc0mLKLSpKB49Kijunb7NJ
+         apXmFUTTkM+ONPOYfSTSa10xqp6R4KBj0wUYYzCZQufbyLBUggvSfnPs+WTzb8GjrA7Z
+         2hIDG7zQBbcVrWaSMKMkX+ebY+JmBNaShFXg7s0Id3Yye5N9Ty3QctZ998zmf//pToQ6
+         YEnA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796746569; x=1797351369; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
+        b=CXlJPWcFriitj9loEbAs7ULCqLImYVrqxWmX3WcsBRUvE2ZDP6V1k1cydTxTGzNJA8
+         JpciTWC98AhNHgaIQhum9CufDcTMtJo5LY12QBnNDq3ZdDUpynFTPsGmMKJ+Mj3L1ZP+
+         jPctOaXdXNdFfdMsC67g6SAKb/iB56H6JB9UhYMs+So6EQ2muwxiL4FtAjR9VfpsaDwX
+         CLqEw4bXKeyjcToFMtdwS6OM2igPWLjEqBpYOblPz2b/MKUvf0xeST4f7DU4UehGE46l
+         4Wye69vhUzHL/2vZMvBhmn7GdErkJWgVNgf7anSJsJ91X8uNx89BhPLyjgsvtPfLfMxq
+         Dmmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796746569; x=1797351369;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
+        b=rBr0RziUrAGjQwEWolQ4Ba+6iGCQnNnLdrt+zI9s+PWNZuTUPafU04aadfiL60LktW
+         OoK7A8DND6uEMyG0ttmZwkPZwVvGj/rYGQaSi+8yuVGdYEebiPX985AEucInEszUVkFY
+         uBIFtDuUWYE70XfB9Yx2Yoa90Dg9XW0ie9IBjNu9fDu/YYM37SBCyeV997dhVseahqmn
+         uiu4nA7VkIKSDfK+43U8/Mep5gpKDl3E85EVC9X/1EatzwzGQD0rCuiUREmL1EsVyXXN
+         r54O2mAcNUG6RkCVAGeUSakwHJp3ahALIOvqYkskSWrHh+IKyz5wVVR0I4EtIN6TuftH
+         BiKg==
+X-Forwarded-Encrypted: i=1; AL+hErGEgIRQWJCBaK5h8Dh1dUluP/VyHfDSPOafmhvvfc/oXQkxHp1d7sylXqvli0Bp7hgwJl02+wUoiZ2Rch0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEChZzPl8L860Wfy+CfPOCr1LHukC3DKmPVXnMJn2zZn5+F6EpW
+	txltwveOaBFsllmuF8gsusb2GNhAb+k8dLuEqjez+nDKE3TVqx+HOtdpmE6sPABIHI7hNfIYeMZ
+	5JqJYUqLZaIlhZsBFzXJ5BcrZvGHQi4E=
+X-Gm-Gg: AZFdTZeYBgqsO5YmjjkG94mfLwWm1fpKkUt3e6L83oDELJGAr/+4bC7w1O+2/Fk4DY2
+	0pi1WlZowv+ZXplPnl4Gbgy2hnbQEAtn/36hrlvxZeG47NMPyIucZdSqRGn3DaAff9cAeW75Zfu
+	VgMZACb8F558WFwdo0toltfqngQkAKlWoTIhge+6d+sHDkTDCStimXv4BfbhuS/hzUFBgKTvPx+
+	HHlWy5UEA2cYdNbt7h3gRKmr1adBujb6gldZmK+blAXb025eLxDOCs6U5mv0l+5bmICqEhSpRcu
+	SOM+fuFsirG5kiss+6z/hjt5GjVl5Wup74LyqNzZP2H7weNqWoFuqa6G74upPMnxaN+mccyuHdm
+	puK2+9TptVsWnAzHQHGAil0lL+z2ekMuSlN9emD8V3leRREsAK7c1IeDqpl9icwScUMTQgCykQc
+	eEEyzlRTjJ+Iklr18Zj8+t8LedirpGmSA9VOXJMd79N4oirUD3Fc74GF1u
+X-Received: by 2002:a05:690c:6606:b0:8b3:b01:74c3 with SMTP id
+ 00721157ae682-8b724e85348mr15554027b3.23.1796746569001; Tue, 08 Dec 2026
+ 08:16:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,38 +105,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
+References: <20261208114537.148960-1-dev@deq.rocks>
+In-Reply-To: <20261208114537.148960-1-dev@deq.rocks>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Tue, 8 Dec 2026 11:15:56 -0500
+X-Gm-Features: Aa3M54qVgaP7F-kRKH7mq2703WFfacQm9_zct4LgRrkOeq_3XxhwKG8s3oPv0KY
+Message-ID: <CABBYNZKeaFbpbnMER7DhwRLEk3sAJ-7bME86JHPhtuZrEh19eQ@mail.gmail.com>
+Subject: Re: [PATCH v4 0/3] Bluetooth: hci_bcm4377: resume after ACPI S3 and ASPM
+To: Andre Eikmeyer <dev@deq.rocks>
+Cc: sven@kernel.org, marcel@holtmann.org, j@jannau.net, neal@gompa.dev, 
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Raymond Berger <ray.berger@archive.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 11:32:57PM +0800, Yang Siyuan wrote:
-> pci_assign_unassigned_resources() can assign device MMIO inside the ECAM
+Hi Andre,
 
-v3 and v4 in one day?!?
+On Tue, Dec 8, 2026 at 6:45=E2=80=AFAM Andre Eikmeyer <dev@deq.rocks> wrote=
+:
+>
+> After ACPI S3 the Bluetooth function of the BCM4377 comes back without
+> its firmware. Patch 2 probes it again after such a resume.
+>
+> When the previous controller is still being released, the re-probe
+> registers the new one under another index, which runs into the probe
+> return check fixed in patch 1. Patch 1 is a fix on its own and goes
+> first.
+>
+> Because of a hardware erratum the driver keeps ASPM disabled on the
+> whole link to the Wi-Fi and Bluetooth chip for as long as it is bound,
+> which holds the CPU package at PC3. Patch 3 disables ASPM only while
+> the firmware boots and restores it once the firmware runs, also after
+> the re-probe from patch 2.
+>
+> The Wi-Fi function of the same chip needs the same after S3 and goes to
+> linux-wireless in "wifi: brcmfmac: pcie: S3 suspend and resume on the
+> T2 Mac chips".
+>
+> Tested on MacBookAir9,1 and MacBookPro15,4.
+>
+> Changes in v4:
+> - Rebase on bluetooth-next
+> - Patch 3: restore ASPM when the probe fails before the firmware runs,
+>   keep Sven's Acked-by, the change only touches the error path
+> - Patch 3: the commit message says only that the package no longer
+>   stops at PC3
+> - Add Raymond's Tested-by
+>
+> Changes in v3:
+> - Rebase on bluetooth-next
+> - Patch 1: shorter subject, add Sven's Reviewed-by from v1
+> - Patch 3: add Sven's Acked-by
+>
+> Changes in v2:
+> - Add patch 3, keep ASPM off only while the firmware boots
+> - Patches 1 and 2 are unchanged
+>
+> v3: https://lore.kernel.org/all/20261127132501.262651-1-dev@deq.rocks/
+> v2: https://lore.kernel.org/all/20261111120248.21062-1-dev@deq.rocks/
+> v1: https://lore.kernel.org/all/20261107154839.89941-1-dev@deq.rocks/
+>
+> Andre Eikmeyer (3):
+>   Bluetooth: hci_bcm4377: check hci_register_dev() for a negative return
+>   Bluetooth: hci_bcm4377: probe again after a resume through firmware
+>   Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
+>
+>  drivers/bluetooth/hci_bcm4377.c | 103 ++++++++++++++++++++++++++++----
+>  1 file changed, 92 insertions(+), 11 deletions(-)
+>
+>
+> base-commit: 37d36a7c7d904fe7f4151c575ddebe2111a7cad1
+> --
+> 2.56.1
 
-Please stop spamming!
+Sashiko flagged several problems with this set:
 
-From: Documentation/process/submitting-patches.rst
+https://sashiko.dev/#/patchset/20261208114537.148960-1-dev%40deq.rocks
 
-Don't get discouraged - or impatient
-------------------------------------
-
-After you have submitted your change, be patient and wait.  Reviewers are
-busy people and may not get to your patch right away.
-
-Once upon a time, patches used to disappear into the void without comment,
-but the development process works more smoothly than that now.  You should
-receive comments within a week or so; if that does not happen, make sure
-that you have sent your patches to the right place.  Wait for a minimum of
-						     ^^^^^^^^^^^^^^^^^^^^^
-
-one week before resubmitting or pinging reviewers - possibly longer during
-^^^^^^^^
-
-busy times like merge windows.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+--=20
+Luiz Augusto von Dentz
