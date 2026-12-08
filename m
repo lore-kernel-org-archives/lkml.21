@@ -1,68 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719551;
-	b=2tLm+VIqFziZXzMCXDdyNeVCsayV8L8It8g0gNJYDP0T53Omzls4I8UogIVGR9Fd2K59
-	 DcPiFjQJsYDKbY7ibSFQhcO/ACBW54LmbJrOGpNLuhEOjJjMx2HB1Ey/nuAgEQ8t8f4Uj
-	 HTvF0rfSlndngG92NBSdIIRZua90AI0KTujRhre01LnEKHLZTqDJAvQ0MDkWnWu1ZP+Dn
-	 JZQYcIBY9S1P3b9VPJQsRWZW775lH5OZAeSGe2MNP6HslTEAUVp3TkdFmkU1rh71H7OSZ
-	 pMXOn8z2AMWLZDP97x3HeV+zW3qZyoVu0/zD2aisi0tKMFr41dbMEuFaHi5vhuwm4sw==
+	t=1796719585;
+	b=HDkQuYstZmr1nhybvKU09XIMrIWYimnsBY54YBNdt2UAe2j3VaKiWMa4TL/N5jhMpJY0
+	 Q2hUtlvE7H/fWsw1/RVpBsiW4lBELDZWPBbnQc6UMye5hSod1nSS8joiRphOkmrbKO4nz
+	 QoeJ9BBVPxYOzGnStPjBjsNUhur3sywhyvDXSYVIXN6xgKyu5ZIDjezuV0xt8DW7dXm78
+	 shl2d85ujbd+6dYNOGuOfE9bVGGOMhPMBpIyObc8VAnFR5eF2+ZNYTu3goTlQ7ApzIFpX
+	 lC+0BzfXbQBQbPM6tQ7yEE/UVRMxs7AF5tMrWsu40iVrZk2cs5HlLYoTtzIAQipFTHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719551;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ZlFZRJvzrQNybn7joXjn55W1qhjcn/5bUt2gdcr4LaE=;
-	b=sO1dgJKwNILRfqc1SihdjDs+o72BlDCirGy41b+3R3J8iZyAMAGsOt3VtnEsg07PU3ga
-	 09BWFS2lSavD+MnehBm88nXZmAZpTaXeOLj7TtSrsCmKldqbIvOgPZji73PmhfJVfakng
-	 l2pWO4QEkXL18sKeUNnh1RxIFVK9zTGbHziCr3xqbesF87V98JTjHnrKiPP9DKMHVeBuZ
-	 cJKLlVR2ig676E4zWj6bYyVOOHWwjzfVL7LqeWsCFLHKlmTMHw2URydXvQM4dNbaq7Pfc
-	 byXGJL8sziv4zLALiAHdFEkiRmb8VT9arFwnbPOex22RongltpL/9k5polmjKJZ8yNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719585;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ezKcVJPJgxKTVnBuphpjFzt5CyO9PQC2BY3PXoLAUZg=;
+	b=fXpzupuuPytDFx5e86Igi/Yzu4n5K5Jx4bs9k4H7TzTdtMzBTcLxHlr/i0ldh+AYqRrr
+	 DQoHZNe5WXCNuAX9bB2u4Db/AswnFR1a5fM7r6iU55yr9jUVoVTaM9pjVHPus8++2n58T
+	 StdciUdNDypRK1ei0EU1ZIcbI8PrBJNPJIVfSofcHOTEW1U+W64AtwKVx0nUFQVelQT4v
+	 44uBHuh8eidKcjysvic7RrQWYcOYpduYLzQUhk5nocVoyNuVzb/synlabEom6rK5uWv/v
+	 fksiUq9w5j6dVXgU6JO09cIX7un0gOgAx5C16ikiD8PHMEzW9owjtfOdH1+hg70SbaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ez8f7spI;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JcNFqzcX;
+	arc=none smtp.remote-ip=91.218.175.89
+Received: from mta0.migadu.com (out-89.mta0.migadu.com [91.218.175.89])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 103EE606A31D;
-	Tue,  8 Dec 2026 08:45:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 103EE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08365606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08365606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ez8f7spI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796719552; x=1828255552;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=ZlFZRJvzrQNybn7joXjn55W1qhjcn/5bUt2gdcr4LaE=;
-  b=Ez8f7spIotHsSXJJqX4bEAKhNVkTb584AYH2c9wNtIodnaKNhITEjYn+
-   9r2pf1NvH7+PjpsKKeQLoQl1eI9JgtvwAEleT/LRiP195tPtoMsXd5GUZ
-   utt/un1Zn68Y1d4lypZyh5fWsb93HIxuJZqT5PzZf0II9yVELtvVQHaby
-   8e/HEkZoIbiR9VqcGrCmSL+cgaQd01zxHULwKh1LtLk7A/Z3W+TAqVtlL
-   bGo8RCkxHEtmNaQWEWgfZbdOSSo1TPM0g9h2McM/zY/Dn5TzIIv9O7Xxs
-   XshQmkN24htD2y2oBfqatBRbKScKF6YHKB/CMJSm1Cz5PMnYzWzM21RA3
-   Q==;
-X-CSE-ConnectionGUID: arEsKFZHQiiuBNKlbjFnoA==
-X-CSE-MsgGUID: 1nrhIaVVRk20X/aeksaJOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5657618"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5657618"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:45:51 -0800
-X-CSE-ConnectionGUID: Ufpwr8z3SbafcrLJliwvoA==
-X-CSE-MsgGUID: TQCHEdsoR7aAawfweydoeA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14932953"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:45:47 -0800
-Message-ID: <715024ae-5997-4645-9fd7-a29819653d35@linux.intel.com>
-Date: Tue, 8 Dec 2026 16:45:44 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JcNFqzcX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=EJnlU54/mGcNDqTnW96hOz863RihLxfHoTROmhUCRyc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796719583; v=1; x=1797324383;
+ b=JcNFqzcX9Xjol/ravxc5sU60+aXMynl6g4oilmO98PgWPzB+V0FlmQphi8FnAf2AD6KAMazt
+ 7DWER2pZNO7zLBs7gWNpWHYwrqvtFyG0QIXZeCcAMvc7D6x+idyHiWRGTSEe56He+mozN1WtaU/
+ BxhVK94+hC4OROBDRsgAWm0c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 98389048b1aec167;
+	Tue, 08 Dec 2026 08:46:22 +0000
+X-Mizu-Trace-ID: 98389048b1aec167
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode
+Date: Tue,  8 Dec 2026 08:46:14 +0000
+Message-ID: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,77 +74,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/12] perf/x86/intel/uncore: Fix SKX/SNR/ICX PCI extended
- umask truncation
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-10-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261205032253.258646-10-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Hi folks,
+
+Changes since v1 [1]:
+  - Kill the VM if a guest enters AArch32 when it isn't allowed. (Marc)
+  - New patches to kill a protected VM in that case as well.
+
+If a guest enters AArch32 when it isn't allowed, KVM lets the VMM
+initialize the vCPU again. With NV, that can free the VNCR page that
+the virtual timer still reads. This series kills the VM instead.
+
+The series kills a protected VM in that case as well, which KVM doesn't
+do today. For that, the host tests the VM's ID_AA64PFR0_EL1 for AArch32
+at EL0. This also kills a non-protected VM if its VMM removed AArch32
+from the register and the guest runs AArch32 code at EL0 anyway. Let me
+know if you'd rather keep that guest running.
+
+Tested on QEMU. When a protected guest drops to AArch32 EL0, KVM_RUN
+fails once with -EINVAL, and with -EIO from then on. Under KASAN with
+NV, v1's reproducer gets -EIO from the second KVM_ARM_VCPU_INIT and
+KASAN doesn't report anything, also with only the first patch applied.
+
+Based on Linux 7.4-rc3 (aebb727447640).
+
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261130144438.3176276-1-fuad.tabba@linux.dev/
+
+Fuad Tabba (4):
+  KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't
+    allowed
+  KVM: arm64: Remove AArch32 from the host's view of protected VMs
+  KVM: arm64: Update the host's copy of a protected vCPU's mode on every
+    exit
+  KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is
+    allowed
+
+ Documentation/arch/arm64/asymmetric-32bit.rst |  4 ++--
+ arch/arm64/kvm/arm.c                          |  8 +++-----
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            | 16 ++--------------
+ arch/arm64/kvm/hyp/nvhe/switch.c              | 11 +++--------
+ arch/arm64/kvm/sys_regs.c                     | 11 +++++++++++
+ 5 files changed, 21 insertions(+), 29 deletions(-)
 
 
-On 12/5/2026 11:22 AM, Zide Chen wrote:
-> {icx,skx}_uncore_upi and {icx,snr}_uncore_m2m set event_mask_ext, but
-> the callbacks snbep_uncore_pci_{enable,disable}_event() only write the
-> lower config dword. As a result, extended umask bits are silently
-> dropped on enable and left uncleared on disable.
->
-> For example, on Ice Lake Server, the UNC_M2M_IMC_READS.TO_PMM event
-> (event=0x37, umask=0x0720) loses its filter, and the hardware counts
-> all reads instead of only PMM reads:
->
->   # perf stat -a -e uncore_m2m_0/event=0x37,umask=0x0720/ -- sleep 1
->
-> Use uncore_pci_{write,clear}_event_ctl() to program and clear the upper
-> dword at config_base + 4.
->
-> Writing 0 to the lower dword on disable stops the counter by clearing
-> the enable bit (bit 22), matching generic discovery and other uncore
-> disable callbacks.
->
-> Fixes: cd34cd97b7b4 ("perf/x86/intel/uncore: Add Skylake server uncore support")
-> Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridge server")
-> Fixes: 2b3b76b5ec67 ("perf/x86/intel/uncore: Add Ice Lake server uncore support")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 8 ++------
->  1 file changed, 2 insertions(+), 6 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index 0b8057d142c1..3f6fd636829a 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -604,18 +604,14 @@ static void snbep_uncore_pci_enable_box(struct intel_uncore_box *box)
->  
->  static void snbep_uncore_pci_enable_event(struct intel_uncore_box *box, struct perf_event *event)
->  {
-> -	struct pci_dev *pdev = box->pci_dev;
->  	struct hw_perf_event *hwc = &event->hw;
->  
-> -	pci_write_config_dword(pdev, hwc->config_base, hwc->config | SNBEP_PMON_CTL_EN);
-> +	uncore_pci_write_event_ctl(box, hwc, hwc->config | SNBEP_PMON_CTL_EN);
->  }
->  
->  static void snbep_uncore_pci_disable_event(struct intel_uncore_box *box, struct perf_event *event)
->  {
-> -	struct pci_dev *pdev = box->pci_dev;
-> -	struct hw_perf_event *hwc = &event->hw;
-> -
-> -	pci_write_config_dword(pdev, hwc->config_base, hwc->config);
-> +	uncore_pci_clear_event_ctl(box, &event->hw);
->  }
->  
->  static u64 snbep_uncore_pci_read_counter(struct intel_uncore_box *box, struct perf_event *event)
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.47.3
+
