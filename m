@@ -1,73 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743193;
-	b=HFH0QmzG8qO0XXIRBZ9vnG/wt5lYmhH4cr/K6QEPoVNk0T7soppugyYIgrW2JETSeJh2
-	 RO7RrLCQ/uhKs7x02P/fbKWZ2cyA6hEIJTlpd2xKKyNnreIzHF+EdlfkZZaVr2sJxP05C
-	 osHipkAjYA/NCyMFiszsUm2ySUz2EqGGA7jLf/09dpVMfLyq+rI8cy/SXKHyatqHtybPG
-	 xOWmDg30Ayn+7iHAUodvA1/PFCbJ6aR+EWhox5iTmMlPnM5COJuzaiomn6lIKr8EC6GHd
-	 MFA5cPqBKpw/ba5X5B/QcCvWzajMcwSS+vPamWYy7WdPwY/e81J0ekOh87yhaUgDZlA==
+	t=1796743267;
+	b=NZvhspYYze4L0rPrOr/QS/fu6ypO9j+eudYn5COwdqHy9fgC3Ohtz23Dxfc8XpUptJPA
+	 FBHyGoRKuQ5ayCaCHvsegseY8S8b4HHfTyglettWiYgFdQfRToP/qmdDq+/sHPm1DinLS
+	 KVm9e/wvpnn8M9TdL/fEL4vbLDvVHJBZT4N3nJaY4Mybcu+BdaEX+RkPRM7auexeH41pu
+	 Yx47s1867zVJijRR3cnSZwvXoQsSUIPNE8j6ZCWwH/sBq8Y2Dm0mdC43PUxh/VCw9icZ+
+	 l+LQ4oF1vrT/DuBjWwUhg3GtgVDLSELPAMsFLDjMPNpGaVsidfIjG9LFvOPKveF/QcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743193;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Vl4ius+7cg932FM8RK8nB4utS/lVjyWBounGHKnZtBM=;
-	b=cR2qK2VWy8LiQqxqOnDXSqmcT/bFp1HJLGEHKhlSGcdla+eFb8VaJnYZjt/vhwOA8M8V
-	 5r7TYsmM+w2Ih/4bAHtaDznJkmknCx9p7PqUFZyEMa3gzbvWHuXbj1Gnc5qpl996GBNCD
-	 7Rog2rDawc8kCrjM5/bmYN418takCvCiNYqxVctJjnKkFeBfGkLua6vf853hfcy/ijzZs
-	 gBywcG+BHw3jXoAgHU5z7nDYednikAPOxYn/+sTqYXutxKhln3ZvcmgV8TsibuxHU3hLZ
-	 mjytmgfTGB616dRTk5egluvj55g32BKQwLhxqCx/lJOj8Z1U0qebJPI4KB9InYVPosg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0Ah5Drn+R53zTXTJ8sHS7GqVmQp19cf9m/z1hfqNlXw=;
+	b=LAayAMY9RIpzz/wwpPPTvYkmk+KK/JjZJZKarbTaH1a+RR0VccVk7/dlh3LYp8rf3pa0
+	 5acYdXER/9C624rSKWON6KPpfH0bRbw6lj/bpnFWHkOAl7utZCIOBDFVjbgR2VecSxiHf
+	 jevA5iJXcTk/THa3UueZFNP/5ctbP2151kpx1x56Pv8J4+Gx9EQnM1JKwGWViZEJ6p/en
+	 whJ1EoCdXaUaPLAhXDD/QDdvotjxrMTUcEd2kTE3O2gm0xBh7/MP3RZz/Z1zY2GwvrI8M
+	 7bXO/YbF0bQPizxvaFLoUeNOynGI2NsRNac0BjsRaQYsRda8vAzqKn4c1IR8toNCuhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB9naeZ4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nuhCt1VQ;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1669606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E32A606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E32A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB9naeZ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0730A1F00A04;
-	Tue,  8 Dec 2026 15:19:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743193;
-	bh=Vl4ius+7cg932FM8RK8nB4utS/lVjyWBounGHKnZtBM=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=UB9naeZ4wx5wbucjq9a/YEhvxP8nylI2YoQ8KUT1lxil7xlRNOh5CCvGwyrzZ+uJT
-	 aUDqwXRTxZatA98Njkk8H2dzOteH9FAeYFZmXBxFHBiXHaxuNjNOtNh2r8k6GSr+xX
-	 /snoOIACEYAADWBqJ5eFOgoskvCQoSPFBH+cACi13kcjkAA2va1DRxgiswMYSvoF9C
-	 dJ2mgPgiluOulUpx9VHbFm49KNdY1J1WGLHIBfqRcduISL/gf18HVhanc/j+V2XCx1
-	 nd3/J68tVng63WhEhNbHCFvN4FLd+emcVlWAaKsQsXFH0WpotpP8/FICiw45gmwCCF
-	 1xBRtLiq9tlnQ==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 65775780043;
-	Tue,  8 Dec 2026 10:19:52 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 10:19:52 -0500
-X-ME-Sender: <xms:GCAYawDit6pxOIvBQQ2yCqBrhrFsz3Me06l6uA4RBGykkNr2H2UgTg>
-    <xme:GCAYa9UN5hjeHw01Bw7bOd69E7UGdY1ZHpIhUe4ty8B93-L4j6FlClWPqH6nISVKn
-    MFlLojC3FvkiQb_rJEzlOBBEdWAKU9jsb5aB_3oR80Mb5Mll7k8D8E>
-X-ME-Proxy-Cause: dmFkZTEDQzBTaBYeOW3Oyt6Bywgl9WqINkwOoca9URfSqJd9mHcyO0X/lbARk0013VPW86
-    4ckq1MtHeeuBuxYNixWu5+tlYt1dNjYpobt4/KTQ6sCIFETAaVc+psMj4dYjnINsEOH//2
-    I5IPNQVCpk3vZOpCHr5NeqP5XN4Ivl39cxSN0WbxWg5C4NtwzpRKzfNL9K5oBgXkDpy5lw
-    cHfFm2K0LCkBKoHW+On3eTSAt780JPo2CdY2LFaxUmydFgwSy5KdWGT4mlbuhA9UmWDukq
-    XkrYwUtR2igrvYeCyp06Kpj0OqIl6C9zHjRN/u4V7aa4HEtW9mQkaN/9lkPr4+Lfm50VWY
-    UDSy4ocyGU2df22+1Kv6jrFN+bMszUdIffjDsCMlo+sNMFuDRf9BAh3QllmDZ3NzcaO7xp
-    pBHX9kQSVk7zcXTnQj1O/gIp3T/WQbSamgivEjq6PkiW3YaXTKqcMjwEqkiy5MY9wOp4sz
-    x4Bw7igyIonkEgljriwyQZCYfQf9Re/2UFwxQZagjM9idLsqUNbjUu/NVecmcM8QLMAQRH
-    nrWxawNmP8hjwvwdo/PW/Pgp/aWM5banXXPaxq0nBX1wbgI2m5Yy/IrK/HtJeto7oTr8h8
-    8g4uPAeaFeVHmk13kYn6PMcW0aMYN4coTIM5uqo8Nxr/R7hfXkmNdJ770ABQ
-X-ME-Proxy: <xmx:GCAYa1IOED-PCiDm8rtsJP38TP11jKevKyrA1PpiKK2qdwV6_mUwDg>
-    <xmx:GCAYa8nWlJVwKtKHgowvkSloh2OGWzEWTOqf9R3A-IeqjzNj4JvDvA>
-    <xmx:GCAYa8YvlQjGKJBw8920Hbp65E9ZteKmUbj-yWz6-Y5gLHAKeZTxwQ>
-    <xmx:GCAYazhqm8fvyf7jxR4OPtcWzVX4DkpuFBLOSjDqEWikf8PLPubyRQ>
-    <xmx:GCAYayzWhEJrQQ9Tm6oSivdz_NN5o2VJgw4p_diAWAL343-BmV8RLRVL>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 32002F60088; Tue,  8 Dec 2026 10:19:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nuhCt1VQ
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e07f81c279so1711523b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:21:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796743266; x=1797348066; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0Ah5Drn+R53zTXTJ8sHS7GqVmQp19cf9m/z1hfqNlXw=;
+        b=nuhCt1VQq6SPY98c7pi7KTf3Lsn1ojTx/N7ymXnsatgQQyNMOhC7KB2tJFDoytIcQP
+         hG7pOJxpP5Ku34J4oLone/sL4bbVTwd27kzdv0c17H/fcBpAmNYoB6rdyBLkVl0AVpvt
+         CznH8AKFglS3Bb5T9aqogj8eHvWpwpqC7KFHhF12N4lwYisFmj3y3NzHG0j0n6QOmLcc
+         YInL53xTeGOXV6NVcjg32vd80mt0AEbugVdidrerbNNBP0OFQNBfnVS0713ZKWs2F7nE
+         HIEiye87ISTBphyp+1CY6DVMAZsqoOZwA8AoyX5DxGl7OsOaqFaQ/4gMahM3PSifBCvm
+         IJ4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796743266; x=1797348066;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0Ah5Drn+R53zTXTJ8sHS7GqVmQp19cf9m/z1hfqNlXw=;
+        b=E+VRmV/zr0X9VHWS9gMkgqnCMtP4uGDZYjEmgdSdsfBTMCjaa35x2jGxM4sv54G7hm
+         oCC4sHAF1oNjJbDwK7dgwLAji1TpZvSJ6Jf2nN/c9foFPNJyaC4jzyK09xOrebMoDC18
+         YHzKNRt5ik2oLtquDW67SH9TX9BkzTUMgfCSRRWa2G2TxXaDGjB6SwIp/37LSzHYPYbi
+         ItCyg0DoOJXauhF+W0jRXXQ0NzvIGrXN4CmQc0Rpyt8BvEBFXrY716VrFTHZeALW/rcd
+         8ZriUZ9mofs5fM3EyXHrFMrai8+6Lniya4Qx9SxY/dxXu6SMIVH/3vZ9/gVSYoxkCaB6
+         LyxA==
+X-Forwarded-Encrypted: i=1; AL+hErGGqK2h354XKIfqHZ/bPKpLQm+Rt1qCYgs5wo4XAyDSAdgz8FRZIjAn76R3/1l8JN0RSwFp456eS6koWUA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH96sn6zQ8+m1/0LzB/RkdQWopgNEOFF/DyI5NYP9N5YBL3HnA7
+	JmiD2OZX6k1DsRy75HeDgp5QUnjcg4OSa70WmvfTySUznBNGvD5fzA1v
+X-Gm-Gg: AZFdTZczM4rQ8QA4jPaI/rPenvutE5onPsUolXGRpCfL7YsboM12Bnk1WaZOmEL7v1a
+	UeQ9ivB99JMdtr0BdTjcP2ZJYj6t8KCeptlUv7q/n6ZTe7dfxk50Tw9SEHd9kXoH6QtDePLwzoE
+	wuCwTvSOKbiZRXkb5fS+XzPzqFSfXbDWIJywFsyRzQiVZv7zynx1x8zuVra1L41KT4NKUnPnbfV
+	PIpyMMIALOe37Nkc7CY8mcGZ90T+I2BiYoMYxMd2bMCVshVG05W+gcyfCc6m9oHJTwjs4HbLNXM
+	GCb0KLTZmyW/Ywa131/SryKAiPB/lPIKJjxiTgF1zGnjaTbTcJfU1jpuxWvILtp/joy0WxvIgHT
+	p7BDlH+CKQZnfBqqNuZleOHMylViaAp2PwzYXik7C0GoT8aD4ucQ5Di4ZccYA22BtjCvVBgzmKj
+	Pth33l9IkYk7VaniZgLwD9DlhB/J61F+CUT4TZkkH4+VoISNwO4XDvb82W0luIGI/ryktCy0q/M
+	YwIkqpLGAhhQiBSq3c6bjOM9TrjUwLhk0UkO7BCh3c7gE8qU/wnATGQ61wRVzXeQKMhb7DmhY0m
+	dO4sMN9hym+VjqMovN4HMoZhN0xTMWU=
+X-Received: by 2002:a17:90b:58c5:b0:3a7:3474:b1ee with SMTP id 98e67ed59e1d1-3b5e06a4e51mr13170903a91.60.1796743265787;
+        Tue, 08 Dec 2026 07:21:05 -0800 (PST)
+Received: from cryptic.lan ([2001:569:7077:be00:9ec1:8c50:6c3c:d1d2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f821229sm2396735a91.2.2026.12.08.07.21.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:21:05 -0800 (PST)
+From: Allen Pais <allen.lkml@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Allen Pais <allen.lkml@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Bartosz Golaszewski <brgl@bgdev.pl>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>,
+	dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 00/30] dmaengine: migrate channel tasklets to WQ_BH
+Date: Tue,  8 Dec 2026 07:19:17 -0800
+Message-ID: <cover.1796741955.git.allen.lkml@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,61 +103,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AaFrYcZdFvaR
-Date: Tue, 08 Dec 2026 10:19:31 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Steven Rostedt" <rostedt@goodmis.org>
-Cc: mhiramat@kernel.org, petr.pavlu@suse.com,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <1796742253.1.5864.0@kernel.org>
-In-Reply-To: <20261208085608.51ea3c7f@gandalf.local.home>
-References: <20261207201254.15208-1-mason@kernel.org>
- <20261207201254.15208-4-mason@kernel.org>
- <20261208085608.51ea3c7f@gandalf.local.home>
-Subject: Re: [PATCH v2 3/4] tracing: Reject event references on coming modules
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 8, 2026, at 8:56 AM, Steven Rostedt wrote:
-> On Mon, 07 Dec 2026 16:42:27 -0500
-> "Chris Mason" <mason@kernel.org> wrote:
-> 
-> > --- a/include/linux/trace_events.h
-> > +++ b/include/linux/trace_events.h
-> > @@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
-> >  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
-> >  		return trace_event_dyn_try_get_ref(call);
-> >  	else
-> > -		return try_module_get(call->module);
-> > +		return !strong_try_module_get(call->module);
-> >  }
-> 
-> Hmm, does this break cached events for modules? There's a feature to enable
-> events within a module when it gets loaded:
-> 
->  ~# cd /sys/kernel/tracing
->  ~# echo '*:mod:trace-events-sample' > set_event
->  ~# cat set_event
-> *:*:mod:trace_events_sample
->  ~# modprobe trace-events-sample
->  ~# cat set_event
-> sample-trace:foo_bar
-> sample-trace:foo_bar_with_cond
-[ ... ]
+Hi Vinod, Frank and Arnd,
 
-No, those still work.  update_mod_cache() enables the events without
-calling trace_event_try_get_ref().  With this series applied, your commands
-give the same output.
+This series moves DMAengine client completion bottom halves from private
+tasklets to a common per-channel API backed by WQ_BH.
 
-> I need to add a selftest to test this feature.
+The first patch introduces the dmaengine_*_bh() API with a tasklet backend
+and converts virt-dma to it. It also updates every driver that directly
+accesses the removed virt_dma_chan tasklet, keeping the patch buildable on
+its own. This separates the driver-facing API from its implementation
+without changing callback context.
 
-It looks like your event-mod.tc already tests it, and it passes with this
-series.
+The second patch switches that backend to a dedicated WQ_BH | WQ_PERCPU
+workqueue. WQ_BH keeps callbacks in softirq context, while the common API
+centralizes initialization, scheduling, and synchronization. The
+workqueue helpers remain internal to DMAengine, and dmaengine_kill_bh()
+keeps the semantics of tasklet_kill().
 
--chris
+The third patch adds dmaengine_schedule_bh_hi(), the counterpart of
+tasklet_hi_schedule(), for the one converted driver that needs it.
+
+The remaining patches convert driver-owned channel completion tasklets.
+Tasklets used for controller-level processing, recovery, or other
+non-client-callback work are deliberately left alone because the
+appropriate replacement may differ by driver.
+
+As agreed in the RFC discussion, selecting hardirq callback delivery is a
+separate API change and is not part of this series.
+
+Frank asked about DMAengine users outside drivers/dma/ that still
+open-code completion tasklets. Those will be converted in a follow-up
+series once this one has landed, to keep this set from growing further.
+
+Earlier discussion:
+https://lore.kernel.org/all/20260108080332.2341725-1-allen.lkml@gmail.com/
+
+v2:
+https://lore.kernel.org/all/cover.1785183549.git.allen.lkml@gmail.com/
+
+v3:
+https://lore.kernel.org/all/cover.1786384168.git.allen.lkml@gmail.com/
+
+v4:
+https://lore.kernel.org/all/cover.1794315350.git.allen.lkml@gmail.com/
+
+Changes since v4:
+- 02: fix dmaengine_kill_bh() (Sashiko, Frank). v4 used flush_work(),
+  which does not keep tasklet_kill() semantics: the workqueue clears the
+  pending bit before it runs the callback, so a callback that
+  re-schedules itself (ste_dma40, mv_xor) queues the work behind the
+  flush barrier and it can run after dmaengine_kill_bh() has returned.
+  dmaengine_kill_bh() now uses disable_work_sync(), runs a callback that
+  was still queued with bottom halves disabled, and enables the work
+  again. Re-schedules made in the meantime are dropped, as they were
+  with tasklet_kill(). Being a cancel, this also avoids the flush
+  dependency warning when it is called from a WQ_MEM_RECLAIM workqueue
+  (dmaengine_terminate_sync() from sdhci's completion work). This also
+  covers the Sashiko report on ste_dma40 (17/33 in v4). Frank, I dropped
+  your Reviewed-by from this patch since the kill path is new.
+- new 03: add dmaengine_schedule_bh_hi(), backed by a WQ_BH | WQ_HIGHPRI
+  workqueue, so work runs from HI_SOFTIRQ like tasklet_hi_schedule().
+- xilinx-dma: the MCDMA interrupt handler uses dmaengine_schedule_bh_hi()
+  to keep the priority it has had since
+  commit c77d4c5081aa ("dmaengine: xilinx_dma: Use tasklet_hi_schedule for timing critical usecase")
+  (Sashiko). Frank's Reviewed-by dropped for the change.
+- drop timb_dma, mpc512x, sf-pdma and hidma (v4 23, 26, 28 and 31).
+  These four kept their controller-level tasklets and only moved
+  callback processing to the channel BH, so they removed no tasklet,
+  and the extra deferral is what Sashiko's reports on them are about:
+  IER updates racing channel completions in timb_dma, channel teardown
+  racing the controller tasklet in mpc512x, the error BH racing
+  terminate in sf-pdma, and the low-level tasklet scheduling the BH
+  after it was drained in hidma. I will convert these drivers together
+  with their controller tasklets in the follow-up series, where the
+  bottom half can stay a single work item and keep its ordering.
+- altera-msgdma: collect Acked-by from Adrian Ng.
+
+Review tags retained on unchanged standalone patches:
+- IOAT: Acked-by Dave Jiang
+- STE DMA40: Reviewed-by Linus Walleij
+- PLX DMA and Switchtec: Reviewed-by Logan Gunthorpe
+- altera-msgdma: Acked-by Adrian Ng
+
+Review tags received on v2 patches now folded into 01/30:
+- v2 41/64 HSU: Reviewed-by Andy Shevchenko
+- v2 60/64 BAM DMA: Acked-by Bartosz Golaszewski
+
+The HSU and BAM DMA changes remain in 01/30, but those patch-specific
+trailers are not attached to the substantially broader 37-file patch.
+Andy and Bartosz are copied here and on 01/30 for visibility.
+
+Testing:
+- build-tested on top of dmaengine next (2e02fb103be0) with W=1 for
+  drivers/dma/ on arm64 and x86_64 allmodconfig, with no new warnings
+  compared to the base commit
+- every patch builds on its own (drivers/dma/) with the arm64 and x86_64
+  allmodconfig configurations
+- scripts/checkpatch.pl --strict is clean on all 30 patches
+- the v4 powerpc, mips and arm builds were not repeated: the only code
+  changes since v4 are in dmaengine.c, dmaengine.h and xilinx_dma.c,
+  all covered by the arm64 and x86_64 builds
+- no hardware testing of the new dmaengine_kill_bh(); testing on any
+  board that exercises terminate_sync() or channel release would be
+  appreciated
+
+Allen Pais (30):
+  dmaengine: add tasklet-backed channel BH helpers
+  dmaengine: back channel BH helpers with WQ_BH
+  dmaengine: add high-priority channel BH scheduling
+  dmaengine: apple-admac: use dmaengine BH callback
+  dmaengine: at_xdmac: move irq bottom half to dmaengine BH
+  dmaengine: ep93xx: hook callbacks via dmaengine BH
+  dmaengine: fsldma: migrate tasklet to dmaengine BH
+  dmaengine: fsl_raid: run completions via dmaengine BH
+  dmaengine: imx-dma: flip per-chan tasklet to dmaengine BH
+  dmaengine: ioat: convert cleanup tasklet to dmaengine BH
+  dmaengine: mmp_pdma: replace per-chan tasklet with dmaengine BH
+  dmaengine: mmp_tdma: hook completions to dmaengine BH
+  dmaengine: mv_xor: convert irq tasklet to dmaengine BH
+  dmaengine: mxs-dma: use dmaengine BH scheduling
+  dmaengine: nbpfaxi: switch callbacks to dmaengine BH
+  dmaengine: pch_dma: convert tasklet to dmaengine BH
+  dmaengine: ppc4xx: replace irq tasklet with dmaengine BH
+  dmaengine: ste_dma40: convert per-channel tasklet to dmaengine BH
+  dmaengine: xgene-dma: wire descriptor cleanup to dmaengine BH
+  dmaengine: xilinx-dma: use dmaengine BH instead of tasklets
+  dmaengine: xilinx-dpdma: kill vchan BH on remove
+  dmaengine: zynqmp-dma: switch completion tasklet to dmaengine BH
+  dmaengine: tegra20-apb: use channel BH helpers
+  dmaengine: txx9dmac: route callbacks via channel BH
+  dmaengine: mv_xor_v2: use channel BH helpers
+  dmaengine: plx_dma: use channel BH helpers
+  dmaengine: pl330: route callbacks via channel BH
+  dmaengine: altera-msgdma: use channel BH helpers
+  dmaengine: qcom-gpi: defer callbacks via vchan
+  dmaengine: switchtec: use channel BH helpers
+
+ drivers/dma/altera-msgdma.c                   |  14 +-
+ drivers/dma/amlogic-dma.c                     |   4 +-
+ drivers/dma/apple-admac.c                     |  16 +--
+ drivers/dma/at_hdmac.c                        |   2 +-
+ drivers/dma/at_xdmac.c                        |  13 +-
+ drivers/dma/bcm2835-dma.c                     |   2 +-
+ drivers/dma/dma-axi-dmac.c                    |  10 +-
+ drivers/dma/dma-jz4780.c                      |   2 +-
+ drivers/dma/dmaengine.c                       | 134 +++++++++++++++++-
+ .../dma/dw-axi-dmac/dw-axi-dmac-platform.c    |   2 +-
+ drivers/dma/dw-edma/dw-edma-core.c            |   2 +-
+ drivers/dma/ep93xx_dma.c                      |  12 +-
+ drivers/dma/fsl-edma-common.c                 |   2 +-
+ drivers/dma/fsl-qdma.c                        |   2 +-
+ drivers/dma/fsl_raid.c                        |  11 +-
+ drivers/dma/fsl_raid.h                        |   1 -
+ drivers/dma/fsldma.c                          |  12 +-
+ drivers/dma/fsldma.h                          |   1 -
+ drivers/dma/hisi_dma.c                        |   2 +-
+ drivers/dma/hsu/hsu.c                         |   2 +-
+ drivers/dma/idma64.c                          |   4 +-
+ drivers/dma/img-mdc-dma.c                     |   2 +-
+ drivers/dma/imx-dma.c                         |  26 ++--
+ drivers/dma/imx-sdma.c                        |   4 +-
+ drivers/dma/ioat/dma.c                        |  14 +-
+ drivers/dma/ioat/dma.h                        |   3 +-
+ drivers/dma/ioat/init.c                       |   2 +-
+ drivers/dma/k3dma.c                           |   2 +-
+ drivers/dma/loongson/loongson1-apb-dma.c      |   2 +-
+ drivers/dma/mediatek/mtk-cqdma.c              |   2 +-
+ drivers/dma/mediatek/mtk-hsdma.c              |   2 +-
+ drivers/dma/mediatek/mtk-uart-apdma.c         |   4 +-
+ drivers/dma/mmp_pdma.c                        |  13 +-
+ drivers/dma/mmp_tdma.c                        |   9 +-
+ drivers/dma/mv_xor.c                          |  14 +-
+ drivers/dma/mv_xor.h                          |   2 -
+ drivers/dma/mv_xor_v2.c                       |  20 ++-
+ drivers/dma/mxs-dma.c                         |  11 +-
+ drivers/dma/nbpfaxi.c                         |  13 +-
+ drivers/dma/owl-dma.c                         |   2 +-
+ drivers/dma/pch_dma.c                         |  14 +-
+ drivers/dma/pl330.c                           |  19 ++-
+ drivers/dma/plx_dma.c                         |  12 +-
+ drivers/dma/ppc4xx/adma.c                     |  14 +-
+ drivers/dma/ppc4xx/adma.h                     |   2 -
+ drivers/dma/pxa_dma.c                         |   2 +-
+ drivers/dma/qcom/bam_dma.c                    |   4 +-
+ drivers/dma/qcom/gpi.c                        |  27 +++-
+ drivers/dma/qcom/qcom_adm.c                   |   4 +-
+ drivers/dma/sa11x0-dma.c                      |   2 +-
+ drivers/dma/sf-pdma/sf-pdma.c                 |   2 +-
+ drivers/dma/sprd-dma.c                        |   2 +-
+ drivers/dma/st_fdma.c                         |   2 +-
+ drivers/dma/ste_dma40.c                       |  29 ++--
+ drivers/dma/sun6i-dma.c                       |   2 +-
+ drivers/dma/switchtec_dma.c                   |  16 +--
+ drivers/dma/tegra186-gpc-dma.c                |   2 +-
+ drivers/dma/tegra20-apb-dma.c                 |  18 +--
+ drivers/dma/tegra210-adma.c                   |   2 +-
+ drivers/dma/ti/edma.c                         |   2 +-
+ drivers/dma/ti/k3-udma.c                      |  12 +-
+ drivers/dma/ti/omap-dma.c                     |   2 +-
+ drivers/dma/txx9dmac.c                        |  10 +-
+ drivers/dma/txx9dmac.h                        |   1 -
+ drivers/dma/virt-dma.c                        |  12 +-
+ drivers/dma/virt-dma.h                        |   7 +-
+ drivers/dma/xgene-dma.c                       |  19 ++-
+ drivers/dma/xilinx/xilinx_dma.c               |  20 ++-
+ drivers/dma/xilinx/xilinx_dpdma.c             |   1 +
+ drivers/dma/xilinx/zynqmp_dma.c               |  19 ++-
+ include/linux/dmaengine.h                     |  34 +++++
+ 71 files changed, 430 insertions(+), 281 deletions(-)
+
+
+base-commit: 2e02fb103be058cf8b2fb24112a74a2715e090f0
+-- 
+2.43.0
+
