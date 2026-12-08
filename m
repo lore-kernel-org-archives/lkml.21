@@ -1,45 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753208;
-	b=e1ePXu2XdHDQYw8mRefefG0hmTWwLi8o+864K2hnUeGFbVbaAIj/lhDQyn7TigIGry6P
-	 ilDJLQGzQQ48ZAnj8fGgeln5vwNC0smeETcZLvLCYCG6TLDa1pI9dQbrznhuGHVq9doj9
-	 JyCJNspMgi4EZw9ETFhqx9xfdCQ7jMbO3WmzIyeKy3PDKTA0jq9je3tNU/2jySQeht3Rx
-	 lfO74nfpr12/e/6+XF43rgGrx37o5+XODMQaEBXRNu/mGP33zo6N0jv6Z7JFQclBm8ms6
-	 iwjVGtznY0jWVLR498zlIhLjmSuzd/BIbJugsL0kb/RawJ/KtXGR4EnAbcv78a0rQkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753208;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796753207;
+	b=HEx4lzFAnhrCn6VfH4Pj4QKoqz1XlIqhUa5DIfX7Ee+Dti3mM27oNdkCz+EAJcUJop7H
+	 YYkQWkSPFRijHpAkGb1DzCFN0nkDyEdrcFHryhE6/7pFqeEu212sr4bIC1uie88kpotV1
+	 fXT9QFCAS232rlRyIGILixITkpVbGxBz9h48YNLtdSn8UnW+wAmmzvKt0F35DqiFPVF/c
+	 vyCXcLsP0tHpcfii/W3Pze4f97lRVmb0EPrYl9WgD+WYc+g3K5+0WmuafqBOn8ykIu0Z+
+	 Xcgzfrn8LDBf6Rbm2cj48tUKwkAs0ukm4aOcEp0H1lEhnLDQHhgx1dNwbUrLo/f+KXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753207;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kxgYm7S8hfEB/bDWMy/CyQiB6u810vRouN9OduTIhxg=;
-	b=tpn0yUMH2jUrDDFZNWIq/QdXzU0gPLK7jLLM9qF5dTbBHa80/uxuozjBvMkl/1aPKXIO
-	 dIEtEpIh7krKke/IwnWzxzajC/jWUlORL7MLVQjRUmxKdd6bs+av9/hgynIryK2ZFoxDM
-	 qXQuPUotrHLqwg2IJBYyl3XrQk72Kp+iJ13MdaNzgnrhYrIucg+S+jc8EI98SMDJmTB4l
-	 P7ZuJe+iteJf/1N+FOM8WIUMOhuhGmiMtLZnKQ5EXk2ZzfSLIYP3ECh3SM4xvPQvAM/yn
-	 ur6YrNFE0QXDzG1ESHRpVpagVqN4YUcZ7cmwoAK0DH22uvojGdDpzauMLyCPQeayW0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CAso92FU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	 Date:Message-Id:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=rIWlUlNAoZlFbiSkk2hHuL5GZ/P/ERdvo2kNfc+h0Os=;
+	b=udPclnHA8/WStO9scSAgS9sCZ3Mqsq+3g+Fab3suPKs+dgpKf0tWD9PTvUwuxOEs5TPV
+	 CYZOMe+QSXQ5QNjioDZGFa8hlkJmLpO3Y5Dmho5nSs8EYy3XBvk40/HGF6zljHAYhd5J3
+	 6BMYw7OhIA1Tya88OW8wXRaf8Q4SfbtW0rqqKwZUFy3qKJC4oieGhvXwrUSQcFiw3tOJ3
+	 285B1G6nujG6bc4dDgkBafHOGHSD9JfskI45YHDmHAQz4ke8BVLujamOJ6vo1ULdKjCJn
+	 HUU6DHMOeRDUuJMsG8pfdiy59KtPQKwiu/wfZYHOVvSFv8UmIvfJTi3lcP7fo+6R2NQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EkR0s3oO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.60
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010060.outbound.protection.outlook.com [52.101.61.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7254A606A339;
-	Tue,  8 Dec 2026 18:06:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53216606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:06:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53216606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CAso92FU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E402B1F0092B;
-	Tue,  8 Dec 2026 18:06:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753208;
-	bh=kxgYm7S8hfEB/bDWMy/CyQiB6u810vRouN9OduTIhxg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=CAso92FUNFJ/qgFoEZIC9UBUzTAz9jE272NrtNdPsNHUF/8ZvrsUj4uucqL2/et4L
-	 ieacR25nRUoSu2wxQkXxZbVTQKjalTGFAiWT0STS0VO7zVs3df+tOasG7P3pOdhoed
-	 fmNBHnmz5Fmny3LHhua3gkJ1ZLklkPVE2N91mr0dei6WHFoxD3gxmpjT7upcmR76V5
-	 y+ze8EV4UEBirqSQyPY9RKRdliVboIJr5lLFy4eW6CH/NM4H63HAObSHj2Ad606+g3
-	 fqATVI+53GQd0mJt7Eoz05fBQvJZDhNy+65DcQH2YMgVJjHrcY3ySpbPVV3I1IAdow
-	 l6k9lPh+cl5Pw==
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EkR0s3oO
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SV5689BElloHNoUJShwEkpEKCr3q5JvgMEgGIE/oqg2/JiQNzMrSuUEmGdiU5YoQvGAuZO0O2mvuZtIscJ8oWkZGtxFwFmfglMdmosNvET0eFAYDssOljJIFgaYAWsed7uiMEhgofp9tYMzEG8xx/4JO35NMdoOxvYqrwrPbLukIGsBue3qHMnqLLMA03oeVH2rAFRd+QpFwaxsk9PQiZoGzXpb5EclWXps88gQUdZ0RengtWYSfGZMXBgwS95hIWCoMzAB9KLq3nlpIsXTt+lCoyssTV1LLYb70hetJW6vA9MvhQkkPy0l3Z/trlD7HSD14WWklEUoGlIbKWglZtg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rIWlUlNAoZlFbiSkk2hHuL5GZ/P/ERdvo2kNfc+h0Os=;
+ b=MpuV9el3cTFMTSp7AV2rS3vGqCSwBVRXqbxvwhsjrs4eleDyBPDAuvwdrTwFxY+jf2EyCSitoGTtkTdQKzs+IRjnfllWldKU5bnsV2MdHQiRpEji+6iu2PlB43pdDxav2rlXlCMNcWNGny06Hse1Suf2yARUW/OOJCvdnkzDXTrY4bU6BBK1WCUipFduQNf79oKPLxr14Y2Y74FTxlAtnMtSFhPjd2Qv6ayEPQIPfJclo+mrthtWBCRgjNr0ZyAoRWxOOIdElFPK94kjM9xRPSGxv5QuRt/hxbA4GNmzYC3Mb2Wku4clJF+uuneyAPCFbFagSQFX3mN1qQNySDuV+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rIWlUlNAoZlFbiSkk2hHuL5GZ/P/ERdvo2kNfc+h0Os=;
+ b=EkR0s3oOM3sdMnLiBaNUqBHXvyQWIuVKMJAiGWmTr//IoQ9hMtDiFZrHf085KBzXC+qDwhQBRCjKngY7ZZ6kbegzMHrhXvhtKF8xnMXNc6H1Da3hY2WoHn8+sDCFYaXS5JNSrORZz6i088McHD7ufN1SMny4S3btEPql8N0JNIxUL2aGyjxv2xhfVvTiDdQzanPgM2cZTY8MqylzpYfpV9pmUdN2p463iQzHTEQkcLVYQZIicHA+H2rKfIi/3VcWQ3k8Avya2dOpBov3QUPIJWyEanN9XtbIaTqg2O1xbctp+2ypLSPBWxX9cAQUDXkYTd1kfi0LmHv6rvGrMfoHAg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by CH8PR12MB9791.namprd12.prod.outlook.com
+ (2603:10b6:610:254::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 18:06:41 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 18:06:41 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 1/6] firmware: arm_rmm: Add VSMMU commands and
+ fields
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Nicolin Chen <nicolinc@nvidia.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org, 
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org, 
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, aneesh.kumar@kernel.org, 
+ Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>, 
+ Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org, 
+ iommu@lists.linux.dev, driver-core@lists.linux.dev, 
+ Sonang Patel <sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>, 
+ shameerali.kolothum.thodi@huawei.com
+In-Reply-To: <b108c19c8c144eb5e52846f9d4c623f9a53ea85b.1796069375.git.nicolinc@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <b108c19c8c144eb5e52846f9d4c623f9a53ea85b.1796069375.git.nicolinc@nvidia.com>
+Date: Tue, 08 Dec 2026 14:06:38 -0400
+Message-Id: <179675319894.947151.2068731332367634426.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-ClientProxiedBy: YT3PR01CA0104.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:85::29) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,473 +107,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 3/5] clk: en7523: add support for Airoha AN7589
-From: Brian Masney <masneyb@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Vitaliy Sochnev <sochnev.v.74@gmail.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
- Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com, 
- zhengping.zhang@airoha.com, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261201193657.3072138-4-john@phrozen.org>
-References: <20261201193657.3072138-1-john@phrozen.org>
- <20261201193657.3072138-4-john@phrozen.org>
-Date: Tue, 08 Dec 2026 13:06:39 -0500
-Message-Id: <179675319989.188821.7370735393377271465.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14793; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=7h+UDl1nTrbEuQpO37ETHK0s0j5vKmr/TJRGMYlqdoA=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIl3A2Nb8+5PMty1wQe8yUxN7bVZT5Ta8w/uHLKwx9l7
- VvYP28R6yhlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiqlcY/pm9a+WcVZn1457T
- XiY+qT/1nn8W779u8kHDUL7jwz7Gy1cY/scVVF5d0Soa7qf6xcHlvpWy5v0GqbCM9q8JLwR3qSm
- 4MgIA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CH8PR12MB9791:EE_
+X-MS-Office365-Filtering-Correlation-Id: ad2fed04-50a0-47c5-876b-08df555602fa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|4143699003|18002099003|22082099003|3023799007|10067099003|56012099006|261026121527099003|261021121427099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	tu2vojfR5TLrWbB9EMvMScEmZeNAUSlToxvbl21RyuH/gElMECFNZBacNhf/2ABsS4n9YxzpLg87+2XBZeebxk4FV46vuGWwymCnklbQz83d5jnmYPCmj2Rmal9GifsBuQ9FECPNC1wjrqEJIqHcYJf92Wu4XIYGKv8tsl5ocHx/Zv0/V9hwLMKqjKAEQefXripyUck6YQYFH5h4+z3ckCZhIrpM1GA5SmFF7DSTPE8tz2MvPEYB6D80Bc+augr6GFuhpIn89tI2Xg67ar0ef/vTSSies8fbndfE6atuRyQE4Zn4hi1vmPNwavBVFZHeUZgOKzPJUSdCUM1HvkAIzOWFr4IbEibSz39g4ciWIJz+3/uBtfM5hebFPNQpq0JiMsGAjl1kTI+ZHcm1d9cevbpfRbMMqo4b/UuzDZm4LonLZy337yAgGoLaQ3K2Kh6yBz+iZzuKHIzLdZZBI39IB2hFKxag5udcM8AxaBbIXCgkFH/c40p94H7QRtFelcGEPEKitu3elfqf5/2NIIws14MqSlgRwEQlLWagHzwh0hIEfK+sOx7fJ28mEIWh+9MsTfkxJIWUebsPhrDRRzAvJ8oGeIw89b7z1ioAWpraz+74Hqpxb8x3QbhmOvNwZbS34+96bMI9K0XXpskWzDJASBoMBc2PnZdoypWHHUdojh8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(4143699003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Z0RpOStmZ0RkOVo3SDNUOFA0Nk1vUXVleHIxL0ZnbXJoSGFJUmtjdVdOdVNp?=
+ =?utf-8?B?dmtRR2RhTm4yVTlXKy81TzAyUUI5UkRNb2tOMlEva1pKTm8vL1BYWENvM05w?=
+ =?utf-8?B?WTZCSmgrczcvVS9WazNIcVdCTHZiNElLd2phRWo5VWUybkNIQTdFNmtmM1d4?=
+ =?utf-8?B?azBKVEpxcGR6amlUMlZWK3FtdHZGaUxGWVFyK096WTNZbHFFMkpPYjB5WThY?=
+ =?utf-8?B?MHgxU2wyMFNhZS9FbFNMeDVWeHlsMWU5ZklTVmJTS0pNVlk1cWIzb3lRNjdu?=
+ =?utf-8?B?a0NQam9SNlFJWmZNZjJZUWxqM2U2cWh3dHFDNnN6YUVJUmQ3T2xOOEhJREN5?=
+ =?utf-8?B?d0tzQmNlYlhGNkRsWGpOWmVxR2FWUnpDcTZ4RHl4OXc0d2VabkJYMXNMY1JV?=
+ =?utf-8?B?dFJJK1pLL3llaE9WdVpMU0U5QytRVURLdjhDN2tLNUVGVERTeGpQNktBSXJB?=
+ =?utf-8?B?V2tEcWdHUjhzUFErb3VxbVhlMHNXNU1MbXp3V2pELytxSytkY1FndlRHVm5Z?=
+ =?utf-8?B?VEpGMTdoakZMSnNnM0JlQjV2WEFDNHlqRjkrM0JOSVFNTEZQemtZU0hVSmM0?=
+ =?utf-8?B?TXkzNEx5NU50cmtXc0V5TnFGYy9CdjBqUmxYQ2x2aDlIY21iVWJ6MXlaV1pU?=
+ =?utf-8?B?dHhKckZXc2lsVzd0MjkrdnJ1elhZLzUwajZlQjFKMmdJdVZST0l1NXQ2eUkr?=
+ =?utf-8?B?SWluVTNGaHUvUjVSRnJkcEhjcjVnQnRXTmpmNGloMTNYN1d3QmxPQmZZT1Er?=
+ =?utf-8?B?SnhDOFFqZVNLZGJod0Q5WGdvOXJHTVJpNUhTUnNoWTh3dVRtbU9KOWFWL09R?=
+ =?utf-8?B?Wm9pTVhHK1VRK1c2VW1LZGMzeXpnZ3h3VkVEdXlkeFFkeStPUndlQTQrRDQ3?=
+ =?utf-8?B?Q0hrS3d5dlJCOGlyRWlaRVVtclZNVThqYjM1QnVBZVBRWFNuSmpuWGhGTjU1?=
+ =?utf-8?B?dUd6TnVLMVd1TUMzZEwxZHcwb2t3ZVlOSVhIUTdTcXBnTHN1Q2dUN0VzbkJh?=
+ =?utf-8?B?ZU0yd2UwUlhvRTlTaUNDQTljb3B0aTBJblk2VEN2ODJTR0xDcGhnOW9UWWVJ?=
+ =?utf-8?B?NnhPSTYxLzdoWXVyMlZnTU9FWURQcWlMNU5RWlFHMkFyaEErcGlLQ2xQejh1?=
+ =?utf-8?B?WHhtK0Y4aXphQWFWUk5ZTzl5bTRPR2V1TElEUERvWTRUNlFueUdML1crU3Nl?=
+ =?utf-8?B?M2daMk82aVI3bDJsQ3ViM0R0WFZCM3VNT2NFZi85SnpucDdwcW9LR2hWc3NP?=
+ =?utf-8?B?NmxqUlA4WkxxLzlKVFRjTmovb1Q1VlNnU1hiRWZhQ3orZ1dJczAwM0hLQlIy?=
+ =?utf-8?B?ZXJOaEMweDRNT0N5N1h6c0g4RmpLNXdjSjJnVGo5MytRb2JLcHQ1aW1sRUZF?=
+ =?utf-8?B?L2ZMUkpDNzFhRFVnS0xjUnRZUGsxVEFSOWV3S28xbDZTRVNoM1lIOFRXK2d4?=
+ =?utf-8?B?QjlmQkZOZzVwMHY0ZTdmZGU0aVMveGVHM25kVW9SNEZZeFJlVUFNN0VMUWZL?=
+ =?utf-8?B?b3hHZjN6TFJrT1dieVh3OHlHS0hVNVBuejlDU2tGZUp3cVZzUGdhM3JtS1hF?=
+ =?utf-8?B?Z1NyTXB0T3RJd0tJYUFMVEdJUTJIOFJkVUtZaG5FN3BBNW02MWY4N21LeWRZ?=
+ =?utf-8?B?QVhrSGxHN3ZLdFBsOVhyaC9vL293V0J0cDUyS3BVZTBLVStKL1h3bkZRY0tS?=
+ =?utf-8?B?aW1kUTAvWXVDM2F1SGhILzZzUTB0amhFNy9ha3JHSTFyajJWOElaWU9EVDho?=
+ =?utf-8?B?NEhPM0t2NVR3Z0ZQYmpCY2d4eEErZEI3VGJOcmIvNUovTGFIREY3QlVOUHRz?=
+ =?utf-8?B?MEFYcG5NdDVPQmVmYU41U2pSQnd1aEN1SHBGYXd4SWRjdDNFNnVydXlUdC9F?=
+ =?utf-8?B?STYrUzFjcUtJam44aUxnaEFRWTFFYi9pK0xXQkQ4ZFBYVDhnZU1tZDJmcmlv?=
+ =?utf-8?B?SS9zbkdHMEZTbXh5UnlNVjlhTnM2YVAyM1k3czRvUklyT0xrOEVCZUpJYXlq?=
+ =?utf-8?B?SGFYSVBta3NHZ1F0a0EvbCswbTR6T2w5a0cwN05sbU1Vazl5bXI3WDZKMTJl?=
+ =?utf-8?B?VDNLR0pQS2dpT2xCQkp0OE9oZUo3bHJadnFFN1paOWRSUXo3TTJpcTIySnF4?=
+ =?utf-8?B?NlhmZzQweVFWQmRKWk9KTngvUmRYWlZLV3FCNm9EeDloNStHRFhsVklhcVk4?=
+ =?utf-8?B?dHVQRlUxbHR4WVZUSzhyUmxHRVhjNXFYUW4wN2NiRGVBM09yWlR5a0FuZHZj?=
+ =?utf-8?B?MTNlbkdnMURTS2Jpa05ZYUdnUU5yYnZsVmxDODhRMnBIeDBPUWs1emM1Qmk4?=
+ =?utf-8?Q?RapfL1c1Gdlni5mo1S?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ad2fed04-50a0-47c5-876b-08df555602fa
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 18:06:41.6601
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: iQcavLskwP5UtBo90/8zvEUUlnabjCTpFEHw0O91rLU0gHyileEA/gbN9I//EOMu
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB9791
 
-Hi John,
+> [ ... 78 lines skipped ... ]
+> +/*
+> + * Activate an architectural device.
+> + *
+> + * arg1 == Base IPA of the architectural device
+> + * arg2 == Architectural device type
+> + * ret0 == Status / error
+> + */
+> +#define SMC_RSI_ARCH_DEV_ACTIVATE		SMC_RSI_FID(0x19B)
 
-> The AN7589 SCU is laid out like the EN7581 one. As on the AN7583 the
-> clock source and divider registers live in the chip SCU and are reached
-> through the airoha,chip-scu regmap, while the PCIe reference clock gate
-> stays in PCIC in the SCU itself.
-> 
-> Compared to the EN7581 the mux fields are wider, the base rate tables
-> differ and there are new clocks in REG_CRYPTO_CLKSRC2 and
-> REG_PM_UPS_CLKSRC, plus a third MDIO clock with its divider in
-> REG_NPU_CLK_DIV_SEL. There is no GSW clock, so that ID has no
-> descriptor and the provider returns -ENOENT for it.
-> 
-> A few things worth pointing out:
-> 
-> - pm_ups has a two bit source select that is split over two registers,
->   with the high bit in RG_CKGEN_REV_1. struct en_clk_desc can only
->   describe a field in one register, so only the low bit (400 or
->   480 MHz) is handled. The high bit selects 540 MHz and is 0 out of
->   reset.
-> 
-> - The MDIO2 reset is bit 12 of reset control register 3.
-> 
-> - Unlike the EN7581 path nothing is written to SSTR and PCIC at probe.
->   The serdes mux stays at its reset value and PCIe, USB and Ethernet
->   work without these writes.
-> 
-> Signed-off-by: John Crispin <john@phrozen.org>
-> ---
-> v2:
-> - ported to the clk_hw rework of the AN7583 series, which also made
->   "decouple base clock count from clock ID count" obsolete
-> - reset map follows the new header
-> - MDIO2 reset is bit 12, not 13
-> - dropped the SSTR/PCIC writes at probe
-> 
->  drivers/clk/clk-en7523.c | 331 +++++++++++++++++++++++++++++++++++++++
->  1 file changed, 331 insertions(+)
->
-> diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
-> index cb0628d630bb..775caa54d89c 100644
-> --- a/drivers/clk/clk-en7523.c
-> +++ b/drivers/clk/clk-en7523.c
-> @@ -14,6 +14,7 @@
->  #include <linux/spinlock.h>
->  #include <dt-bindings/clock/en7523-clk.h>
->  #include <dt-bindings/reset/airoha,an7583-reset.h>
-> +#include <dt-bindings/reset/airoha,an7589-reset.h>
->  #include <dt-bindings/reset/airoha,en7523-reset.h>
->  #include <dt-bindings/reset/airoha,en7581-reset.h>
->  #include <dt-bindings/clock/econet,en751221-scu.h>
-> @@ -62,6 +63,8 @@
->  #define REG_USB_PCIE_SEL_PCIE		FIELD_PREP_CONST(REG_USB_PCIE_SEL_MASK, 0x0)
->  #define REG_USB_PCIE_SEL_USB		FIELD_PREP_CONST(REG_USB_PCIE_SEL_MASK, 0x1)
->  #define REG_CRYPTO_CLKSRC2		0x20c
-> +/* AN7589 */
-> +#define REG_PM_UPS_CLKSRC		0x210
->  /* EN751221 */
->  #define EN751221_REG_SPI_DIV		0x0cc
->  #define EN751221_REG_SPI_DIV_MASK	GENMASK(31, 8)
-> @@ -76,6 +79,7 @@
->  #define REG_RST_CTRL2			0x830
->  #define REG_RST_CTRL1			0x834
->  #define   REG_PCIE_HB_RST		BIT(29)
-> +#define REG_RST_CTRL3			0x838
->  #define EN751221_REG_RST_DMT		0x84
->  #define EN751221_REG_RST_USB		0xec
->  
-> @@ -262,6 +266,23 @@ static const u32 spi7583_base[] = { 400000000, 12500000 };
->  static const u32 npu7583_base[] = { 666000000, 800000000, 720000000, 600000000 };
->  static const u32 crypto7583_base[] = { 540672000, 400000000 };
->  static const u32 emmc7583_base[] = { 150000000, 200000000 };
-> +/* AN7589 */
-> +static const u32 emi7589_base[] = { 400000000, 540672000, 480000000, 600000000,
-> +				    685000000, 720000000, 800000000, 800000000 };
-> +static const u32 bus7589_base[] = { 540672000, 600000000, 720000000, 800000000,
-> +				    850000000, 960000000, 960000000, 960000000 };
-> +static const u32 npu7589_base[] = { 540000000, 685000000, 720000000, 800000000,
-> +				    850000000, 600000000, 960000000, 960000000 };
-> +static const u32 crypto7589_base[] = { 480000000, 720000000, 960000000, 850000000 };
-> +static const u32 emmc7589_base[] = { 360000000, 400000000 };
-> +static const u32 efuse7589_base[] = { 200000000, 100000000 };
-> +static const u32 tinynpu7589_base[] = { 425000000, 480000000, 540000000, 720000000 };
-> +static const u32 ecc7589_base[] = { 300000000, 600000000 };
-> +static const u32 pm_ups7589_base[] = { 400000000, 480000000 };
-> +static const u32 dq_ups7589_base[] = { 200000000, 270000000, 480000000, 540000000 };
-> +static const u32 tm_ups7589_base[] = { 400000000, 540000000, 720000000, 800000000,
-> +				       720000000, 850000000, 600000000, 685000000 };
-> +static const u32 acp7589_base[] = { 480000000, 720000000 };
->  
->  static const struct en_clk_desc en7523_base_clks[] = {
->  	{
-> @@ -565,12 +586,198 @@ static const struct en_clk_desc an7583_base_clks[] = {
->  	}
->  };
->  
-> +static const struct en_clk_desc an7589_base_clks[] = {
-> +	{
-> +		.id = EN7523_CLK_EMI,
-> +		.name = "emi",
-> +
-> +		.base_reg = REG_EMI_CLK_DIV_SEL,
-> +		.base_bits = 3,
-> +		.base_shift = 8,
-> +		.base_values = emi7589_base,
-> +		.n_base_values = ARRAY_SIZE(emi7589_base),
-> +
-> +		.div_bits = 3,
-> +		.div_shift = 0,
-> +	}, {
-> +		.id = EN7523_CLK_BUS,
-> +		.name = "bus",
-> +
-> +		.base_reg = REG_BUS_CLK_DIV_SEL,
-> +		.base_bits = 3,
-> +		.base_shift = 8,
-> +		.base_values = bus7589_base,
-> +		.n_base_values = ARRAY_SIZE(bus7589_base),
-> +
-> +		.div_bits = 3,
-> +		.div_shift = 0,
-> +		.div_table = bus_div,
-> +	}, {
-> +		.id = EN7523_CLK_SLIC,
-> +		.name = "slic",
-> +
-> +		.base_reg = REG_SPI_CLK_FREQ_SEL,
-> +		.base_bits = 1,
-> +		.base_shift = 1,
-> +		.base_values = slic_base,
-> +		.n_base_values = ARRAY_SIZE(slic_base),
-> +
-> +		.div_reg = REG_SPI_CLK_DIV_SEL,
-> +		.div_bits = 5,
-> +		.div_shift = 24,
-> +		.div_table = slic_div,
-> +	}, {
-> +		.id = EN7523_CLK_SPI,
-> +		.name = "spi",
-> +
-> +		.base_reg = REG_SPI_CLK_FREQ_SEL,
-> +		.base_bits = 1,
-> +		.base_shift = 0,
-> +		.base_values = spi7583_base,
-> +		.n_base_values = ARRAY_SIZE(spi7583_base),
-> +
-> +		.div_reg = REG_SPI_CLK_DIV_SEL,
-> +		.div_bits = 5,
-> +		.div_shift = 8,
-> +		.div_table = spi_div,
-> +	}, {
-> +		.id = EN7523_CLK_NPU,
-> +		.name = "npu",
-> +
-> +		.base_reg = REG_NPU_CLK_DIV_SEL,
-> +		.base_bits = 3,
-> +		.base_shift = 9,
-> +		.base_values = npu7589_base,
-> +		.n_base_values = ARRAY_SIZE(npu7589_base),
-> +
-> +		.div_bits = 3,
-> +		.div_shift = 0,
-> +	}, {
-> +		.id = EN7523_CLK_CRYPTO,
-> +		.name = "crypto",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +		.base_bits = 2,
-> +		.base_shift = 0,
-> +		.base_values = crypto7589_base,
-> +		.n_base_values = ARRAY_SIZE(crypto7589_base),
-> +	}, {
-> +		.id = EN7581_CLK_EMMC,
-> +		.name = "emmc",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +		.base_bits = 1,
-> +		.base_shift = 16,
-> +		.base_values = emmc7589_base,
-> +		.n_base_values = ARRAY_SIZE(emmc7589_base),
-> +	}, {
-> +		.id = AN7583_CLK_MDIO0,
-> +		.name = "mdio0",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +
-> +		.base_value = 25000000,
-> +
-> +		.div_bits = 4,
-> +		.div_shift = 18,
-> +	}, {
-> +		.id = AN7583_CLK_MDIO1,
-> +		.name = "mdio1",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +
-> +		.base_value = 25000000,
-> +
-> +		.div_bits = 4,
-> +		.div_shift = 22,
-> +	}, {
-> +		.id = AN7589_CLK_MDIO2,
-> +		.name = "mdio2",
-> +
-> +		.base_reg = REG_NPU_CLK_DIV_SEL,
-> +
-> +		.base_value = 25000000,
-> +
-> +		.div_bits = 4,
-> +		.div_shift = 16,
-> +	}, {
-> +		.id = AN7589_CLK_EFUSE,
-> +		.name = "efuse",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +		.base_bits = 1,
-> +		.base_shift = 6,
-> +		.base_values = efuse7589_base,
-> +		.n_base_values = ARRAY_SIZE(efuse7589_base),
-> +	}, {
-> +		.id = AN7589_CLK_TINY_NPU,
-> +		.name = "tinynpu",
-> +
-> +		.base_reg = REG_PM_UPS_CLKSRC,
-> +		.base_bits = 2,
-> +		.base_shift = 14,
-> +		.base_values = tinynpu7589_base,
-> +		.n_base_values = ARRAY_SIZE(tinynpu7589_base),
-> +	}, {
-> +		.id = AN7589_CLK_ECC,
-> +		.name = "ecc",
-> +
-> +		.base_reg = REG_PM_UPS_CLKSRC,
-> +		.base_bits = 1,
-> +		.base_shift = 8,
-> +		.base_values = ecc7589_base,
-> +		.n_base_values = ARRAY_SIZE(ecc7589_base),
-> +	}, {
-> +		.id = AN7589_CLK_PM_UPS,
-> +		.name = "pm_ups",
-> +
-> +		.base_reg = REG_PM_UPS_CLKSRC,
-> +		.base_bits = 1,
-> +		.base_shift = 0,
-> +		.base_values = pm_ups7589_base,
-> +		.n_base_values = ARRAY_SIZE(pm_ups7589_base),
-> +	}, {
-> +		.id = AN7589_CLK_DQ_UPS,
-> +		.name = "dq_ups",
-> +
-> +		.base_reg = REG_PM_UPS_CLKSRC,
-> +		.base_bits = 2,
-> +		.base_shift = 1,
-> +		.base_values = dq_ups7589_base,
-> +		.n_base_values = ARRAY_SIZE(dq_ups7589_base),
-> +	}, {
-> +		.id = AN7589_CLK_TM_UPS,
-> +		.name = "tm_ups",
-> +
-> +		.base_reg = REG_PM_UPS_CLKSRC,
-> +		.base_bits = 3,
-> +		.base_shift = 3,
-> +		.base_values = tm_ups7589_base,
-> +		.n_base_values = ARRAY_SIZE(tm_ups7589_base),
-> +	}, {
-> +		.id = AN7589_CLK_ACP,
-> +		.name = "acp",
-> +
-> +		.base_reg = REG_PM_UPS_CLKSRC,
-> +		.base_bits = 1,
-> +		.base_shift = 7,
-> +		.base_values = acp7589_base,
-> +		.n_base_values = ARRAY_SIZE(acp7589_base),
-> +	}
-> +};
-> +
->  static const u16 en7581_rst_ofs[] = {
->  	REG_RST_CTRL2,
->  	REG_RST_CTRL1,
->  	REG_NP_SCU_PCIC,
->  };
->  
-> +static const u16 an7589_rst_ofs[] = {
-> +	REG_RST_CTRL2,
-> +	REG_RST_CTRL1,
-> +	REG_RST_CTRL3,
-> +};
-> +
->  static const u16 en751221_rst_ofs[] = {
->  	REG_RST_CTRL2,
->  	REG_RST_CTRL1,
-> @@ -798,6 +1005,87 @@ static const u16 an7583_rst_map[] = {
->  	[AN7583_PCIC_PERSTOUT1_RST]	= 2 * RST_NR_PER_BANK + 26,
->  };
->  
-> +static const u16 an7589_rst_map[] = {
-> +	/* RST_CTRL2 */
-> +	[AN7589_XPON_PHY_RST]		= 0,
-> +	[AN7589_GPON_OLT_RST]		= 1,
-> +	[AN7589_CPU_TIMER2_RST]		= 2,
-> +	[AN7589_UART3_RST]		= 3,
-> +	[AN7589_HSUART_RST]		= 4,
-> +	[AN7589_HSUART2_RST]		= 5,
-> +	[AN7589_I2C2_RST]		= 6,
-> +	[AN7589_XSI_MAC_RST]		= 7,
-> +	[AN7589_XSI_PHY_RST]		= 8,
-> +	[AN7589_NPU_RST]		= 9,
-> +	[AN7589_I2S_RST]		= 10,
-> +	[AN7589_TRNG_MSTART_RST]	= 12,
-> +	[AN7589_USB1_QP_RST]		= 13,
-> +	[AN7589_USB0_QP_RST]		= 14,
-> +	[AN7589_HSDMA_RST]		= 22,
-> +	[AN7589_EMMC_RST]		= 25,
-> +	[AN7589_SOE_RST]		= 26,
-> +	[AN7589_PCIE2_RST]		= 27,
-> +	[AN7589_USB_HOST_P1_RST]	= 29,
-> +	[AN7589_MDIO0_RST]		= 30,
-> +	[AN7589_MDIO1_RST]		= 31,
-> +	/* RST_CTRL1 */
-> +	[AN7589_PCM1_ZSI_ISI_RST]	= RST_NR_PER_BANK + 0,
-> +	[AN7589_FE_PDMA_RST]		= RST_NR_PER_BANK + 1,
-> +	[AN7589_FE_QDMA_RST]		= RST_NR_PER_BANK + 2,
-> +	[AN7589_PCM_SPIWP_RST]		= RST_NR_PER_BANK + 4,
-> +	[AN7589_EIP_RST]		= RST_NR_PER_BANK + 6,
-> +	[AN7589_TIMER_RST]		= RST_NR_PER_BANK + 8,
-> +	[AN7589_PCM1_RST]		= RST_NR_PER_BANK + 11,
-> +	[AN7589_UART_RST]		= RST_NR_PER_BANK + 12,
-> +	[AN7589_GPIO_RST]		= RST_NR_PER_BANK + 13,
-> +	[AN7589_GDMA_RST]		= RST_NR_PER_BANK + 14,
-> +	[AN7589_I2C_MASTER_RST]		= RST_NR_PER_BANK + 16,
-> +	[AN7589_PCM2_ZSI_ISI_RST]	= RST_NR_PER_BANK + 17,
-> +	[AN7589_SFC_RST]		= RST_NR_PER_BANK + 18,
-> +	[AN7589_UART2_RST]		= RST_NR_PER_BANK + 19,
-> +	[AN7589_GDMP_RST]		= RST_NR_PER_BANK + 20,
-> +	[AN7589_FE_RST]			= RST_NR_PER_BANK + 21,
-> +	[AN7589_USB_HOST_P0_RST]	= RST_NR_PER_BANK + 22,
-> +	[AN7589_GSW_RST]		= RST_NR_PER_BANK + 23,
-> +	[AN7589_SFC2_PCM_RST]		= RST_NR_PER_BANK + 25,
-> +	[AN7589_PCIE0_RST]		= RST_NR_PER_BANK + 26,
-> +	[AN7589_PCIE1_RST]		= RST_NR_PER_BANK + 27,
-> +	[AN7589_CPU_TIMER_RST]		= RST_NR_PER_BANK + 28,
-> +	[AN7589_PCIE_HB_RST]		= RST_NR_PER_BANK + 29,
-> +	[AN7589_XPON_MAC_RST]		= RST_NR_PER_BANK + 31,
-> +	/* RST_CTRL3 */
-> +	[AN7589_I2C3_RST]		= 2 * RST_NR_PER_BANK + 0,
-> +	[AN7589_I2C4_RST]		= 2 * RST_NR_PER_BANK + 1,
-> +	[AN7589_I2C5_RST]		= 2 * RST_NR_PER_BANK + 2,
-> +	[AN7589_OPTL_SYS_RST]		= 2 * RST_NR_PER_BANK + 3,
-> +	[AN7589_MCPP_DISPATCH1_RST]	= 2 * RST_NR_PER_BANK + 4,
-> +	[AN7589_MCPP_DISPATCH2_RST]	= 2 * RST_NR_PER_BANK + 5,
-> +	[AN7589_MCPP_DISPATCH3_RST]	= 2 * RST_NR_PER_BANK + 6,
-> +	[AN7589_MCPP_REORDER1_RST]	= 2 * RST_NR_PER_BANK + 7,
-> +	[AN7589_MCPP_REORDER2_RST]	= 2 * RST_NR_PER_BANK + 8,
-> +	[AN7589_MCPP_REFILLER_RST]	= 2 * RST_NR_PER_BANK + 9,
-> +	[AN7589_NPU_NIQ_RST]		= 2 * RST_NR_PER_BANK + 10,
-> +	[AN7589_NPU_NEQ_RST]		= 2 * RST_NR_PER_BANK + 11,
-> +	[AN7589_MDIO2_RST]		= 2 * RST_NR_PER_BANK + 12,
-> +	[AN7589_XPON_BM_RST]		= 2 * RST_NR_PER_BANK + 13,
-> +	[AN7589_ETH0_10G_MAC_PM_RST]	= 2 * RST_NR_PER_BANK + 14,
-> +	[AN7589_ETH0_10G_MAC_TOD_RST]	= 2 * RST_NR_PER_BANK + 15,
-> +	[AN7589_ETH0_10G_MAC_RST]	= 2 * RST_NR_PER_BANK + 16,
-> +	[AN7589_ETH0_10G_PHY_RST]	= 2 * RST_NR_PER_BANK + 17,
-> +	[AN7589_ETH0_10G_PHY_RG_RST]	= 2 * RST_NR_PER_BANK + 18,
-> +	[AN7589_ETH1_10G_MAC_PM_RST]	= 2 * RST_NR_PER_BANK + 19,
-> +	[AN7589_ETH1_10G_MAC_TOD_RST]	= 2 * RST_NR_PER_BANK + 20,
-> +	[AN7589_ETH1_10G_MAC_RST]	= 2 * RST_NR_PER_BANK + 21,
-> +	[AN7589_ETH1_10G_PHY_RST]	= 2 * RST_NR_PER_BANK + 22,
-> +	[AN7589_ETH1_10G_PHY_RG_RST]	= 2 * RST_NR_PER_BANK + 23,
-> +	[AN7589_AI_NPU_RST]		= 2 * RST_NR_PER_BANK + 24,
-> +	[AN7589_TIMER2_RST]		= 2 * RST_NR_PER_BANK + 25,
-> +	[AN7589_SPIM0_RST]		= 2 * RST_NR_PER_BANK + 26,
-> +	[AN7589_SPIM1_RST]		= 2 * RST_NR_PER_BANK + 27,
-> +	[AN7589_SPIM2_RST]		= 2 * RST_NR_PER_BANK + 28,
-> +	[AN7589_SPIM3_RST]		= 2 * RST_NR_PER_BANK + 29,
-> +};
-> +
->  static int en7581_reset_register(struct device *dev, void __iomem *base,
->  				 const u16 *rst_map, int nr_resets,
->  				 const u16 *rst_reg_ofs);
-> @@ -1686,6 +1974,36 @@ static int an7583_clk_hw_init(struct platform_device *pdev,
->  	return en7581_serdes_phy_register(dev);
->  }
->  
-> +static int an7589_clk_hw_init(struct platform_device *pdev,
-> +			      struct clk_hw_onecell_data *clk_data)
-> +{
-> +	struct en_clk_priv *priv = platform_get_drvdata(pdev);
-> +	struct device *dev = &pdev->dev;
-> +	struct regmap *map;
-> +	void __iomem *base;
-> +	int ret;
-> +
-> +	map = syscon_regmap_lookup_by_phandle(dev->of_node, "airoha,chip-scu");
-> +	if (IS_ERR(map))
-> +		return PTR_ERR(map);
-> +
-> +	base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(base))
-> +		return PTR_ERR(base);
-> +
-> +	priv->base = base;
-> +
-> +	ret = en7581_register_clocks(dev, clk_data, map, base);
-> +	if (ret)
-> +		return ret;
-> +
-> +	clk_data->hws[EN7523_CLK_GSW] = ERR_PTR(-ENOENT);
-> +
-> +	return en7581_reset_register(dev, base, an7589_rst_map,
-> +				     ARRAY_SIZE(an7589_rst_map),
-> +				     an7589_rst_ofs);
-> +}
+ sashiko.dev <sashiko@sashiko.dev>:
 
-This function is fairly similar to an7583_clk_hw_init(). Could a shared
-function be used?
+ [Severity: High]
+ Should SMC_RSI_VSMMU_GET_INFO and SMC_RSI_ARCH_DEV_ACTIVATE use function
+ IDs 0x1B4 and 0x1B5 instead of 0x19A and 0x19B?
 
-> +
->  static enum en_hir get_hw_id(void __iomem *np_base)
->  {
->  	u32 val = FIELD_GET(REG_HIR_MASK, readl(np_base + REG_HIR));
-> @@ -1855,6 +2173,18 @@ static const struct en_clk_soc_data an7583_data = {
->  	.hw_init = an7583_clk_hw_init,
->  };
->  
-> +static const struct en_clk_soc_data an7589_data = {
-> +	.base_clks = an7589_base_clks,
-> +	.num_base_clocks = ARRAY_SIZE(an7589_base_clks),
-> +	.num_clocks = AN7589_CLK_MDIO2 + 1,
+ In DEN0137 2.0-bet3, 0x19A through 0x1B3 were assigned to RDEV/VDEV,
+ plane, S2AP, memory cookie, and the retired RSI_VSMMU_ACTIVATE commands,
+ putting RSI_VSMMU_GET_INFO at 0xC40001B4 and RSI_ARCH_DEV_ACTIVATE at
+ 0xC40001B5.  Because 0xC400019A and 0xC400019B are reserved in 2.0-bet3,
+ a compliant RMM rejects rsi_vsmmu_get_info() and rsi_arch_dev_activate()
+ with SMCCC_RET_NOT_SUPPORTED.
 
-Either use ARRAY_SIZE() like the others, or add a comment explaining
-why that won't work.
+I don't know what sashiko is smoking here, my PDF for bet3 says:
 
-Brian
+   fid  X0  63:0  UInt64   FID, value 0xC400019B
+
+The code is right
 
 -- 
-Brian Masney <masneyb@kernel.org>
+Jason
