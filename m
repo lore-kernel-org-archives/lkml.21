@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726294;
-	b=FRAJAJ4lbFlZ29oE+pbJYHGdJkx1dfMpDG4hOUzEV65LJLdNfV96x1P3LfGMYuzDrSrF
-	 RK0bjBNVl2nZ5+wqMUVQSq8UjyGQ5GaP50x3SnYdj4O1c9EM/zqraUQNTmSI9/uJS0+nu
-	 Q/dF3G66lF2djzFHXxoogXjyeEVgBkFSpjrL81zz0iZje7QVmTyieHT2w9NnnmR7BTR4r
-	 vmZaeRsdInClZXdqcx3neIVs3H020uNXfpmufpmN0mOtVNYkpHXjW7DdOOAhsWtj100U9
-	 s1axZgKvKVkUY5m/nQN9bO53QAD2CjE9QHprVWcWBr5+uHIF0X42X2RpDlVcqYp9i0A==
+	t=1796726397;
+	b=vWKfa8MIAuNbPBKqAg/yPdXQ08mNr+VZnI/nzOATVBJretyVJqBLVEV6d7QvM87KV7BL
+	 DCPXCQA/p2Ntu3uHzTcuTLDPL5hGAcu5tDE/DRKko0/w6TTIXeEcgDMjU41d1lZeby+Me
+	 YOo79HJAzlMKLho4HCG9QJA7HkUkaeRHiMiGyj47KFDyg7pW9igUughZEZA+brQxAwDgG
+	 lxg0pF1dbwP5rXnzDlebqOATQRQaXqS8AoE+LLtaYukc0ykcjcf02TVUaA+BmZS50c/3A
+	 /8etDn64xiQA5IvprNOI7IkY9ofMJfu5n3b/yWvP5d+vldFXnzPWLv1Q2br8HFoB+tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726294;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
-	b=I8XLrjVPonp58VtmNIyW3+UkghR5sRceX+rVvXOrnFvtmza6VIpHv8UJre5qem58WsoC
-	 bQSF0Y0P9VIZ8aP1Rq7rDURhVG1t6bbNm4v1Rob77lmGmUnLgFHHd+R46cr+ueroJnICF
-	 LOiNn/mG797wi31+tiqwrqJydtJmyna2ujeB6pGDZLLzxTkE5N58zmsfolXlcNQZurZ84
-	 e3MeAmLM+VlndXfgjsShAfTE9mLl2vjsGGm+zVB6qc+2UnuIIKLgHmxUxjyypje8F9HA4
-	 S4E3Xtkc0d5iAWTQiuiRwofJ1KkOKxaqd2lRJcJ+waU/ZeWzz+LAiCbjpbzp68KjUvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726397;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=wd3KONuk3xn/tCNMIVHj+R5KKgkb75o4oEs+AxI6KqI=;
+	b=4A51iAy7RTuLvjBFKB5bggC/3OMsjEXCM7FneHI1BHkErPYP3yEaAJPxwYb4XqWLpelI
+	 qhXi0JOCmh4lWyQ8lgCDhu8FXLzfy/Y/4UeGr0aUomtSZLqXr39D9ntV0H8AIq9Roy9bI
+	 /HYiPRt+x2mCWVUbqTGOv+GkSqcOkuGHTXZeYw+A0K5jTv1Ss+G9DH5gaQsF4JdgL2wIb
+	 5dHIt6ZrSkte1twJLw6ZdZGwllZrz/4id6yR0lHglL+F742aB4JTCwTVXU730mgWcRuFg
+	 GBfS9JuTg0CkQbqH8mdnGxqa8doTmYxN0K+6Q8KFvR6sNDFhEHKlJVfUuxoW9oG8iPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="GhK/WwDs";
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=IjfX2Tcn;
+	arc=none smtp.remote-ip=212.77.101.11
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5EA606A31D;
-	Tue,  8 Dec 2026 10:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A5EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 618F0606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:39:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 618F0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GhK/WwDs
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S;
-	Tue,  8 Dec 2026 10:38:05 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796726285;
-	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=GhK/WwDs7KLC51wDe6mtDNcNxAHnlvBadzAc43PNIEHMkzs36SRn2ZbS1lYM/MTpa
-	 SwiZExndDVCgpkSn+jdOmMAH7AtTM65LpdyeSj104Tcu5mS/FgAEM8fZzQsQuIhlec
-	 GKkkQAGAJmTvsgBTKEU9uNAfqky8IJjZlCkAddVQ=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103804eucas1p1fc011014526369da246585c4adb8b522~vQQlhefIK2523425234eucas1p1-;
-	Tue,  8 Dec 2026 10:38:04 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103803eusmtip236c0da9d43ae7d910faa4e726168d50e~vQQjz8SJ82613026130eusmtip2c;
-	Tue,  8 Dec 2026 10:38:02 +0000 (GMT)
-Message-ID: <397762e6-7cb9-4aa7-bc7b-62274c757376@samsung.com>
-Date: Tue, 8 Dec 2026 11:38:02 +0100
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=IjfX2Tcn
+Received: (wp-smtpd smtp.wp.pl 26406 invoked from network); 8 Dec 2026 11:39:53 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796726393; bh=wd3KONuk3xn/tCNMIVHj+R5KKgkb75o4oEs+AxI6KqI=;
+          h=From:To:Cc:Subject;
+          b=IjfX2TcnGQAW5BgLmxYeOgwekzzLb0VYTWLuNf/vgg3D5qjg6bv85d+v/NXw4CZO+
+           SIOy7PdqCwA3crTLzkSQvPMF39twOt9KVOAEvzP3lrhX4QzplPuwu8OuabFBc0m9gm
+           QIzkxc82fC3vrOr7Qe222bwTwaqiB/cDVSi/sFp/EysWHU9n7QDkeMV83+DA1JI2Ou
+           SpiNGLbT11ARL1Wnp54jnmxTGHyw903iDLcZfZ7xbtmYuzaJ3PnSnELKH2AdaHxa0l
+           lyJHdGdBOjdf/1VuA1SOh6QiqAhGJHJDi+zY4BRnAwwmjVtWx1d8F00ImGevLyOlNl
+           fsQ0M9qZM2l4Q==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <david.laight.linux@gmail.com>; 8 Dec 2026 11:39:53 +0100
+Date: Tue, 8 Dec 2026 11:39:53 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <axfeeRxV9xTHdukH@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+ <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+ <axbZLf14HnDcko0K@wp.pl>
+ <20261207181941.3384cac2@pumpkin>
+ <20261207133246.566a3ae9@gandalf.local.home>
+ <axcMzCDtSkvU_6Oo@wp.pl>
+ <20261207151259.6856a23e@gandalf.local.home>
+ <axcevklltJ7smt4e@wp.pl>
+ <20261207233121.3be2a7f0@pumpkin>
+ <axfbqM9a1IV-qRjg@wp.pl>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,70 +86,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
- with MEMBLOCK_NODUMP
-To: Wandun <chenwandun1@gmail.com>, robh@kernel.org
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
-	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-	saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
-	pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
-	ruanjinjie@huawei.com, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
-	kexec@lists.infradead.org, linux-mm@kvack.org, iommu@lists.linux.dev,
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	baoquan.he@linux.dev, rppt@kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261208103804eucas1p1fc011014526369da246585c4adb8b522
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
-X-EPHeader: CA
-X-CMS-RootMailID: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
-References: <20261208024932.2843062-1-chenwandun1@gmail.com>
-	<20261208024932.2843062-8-chenwandun1@gmail.com>
-	<CGME20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0@eucas1p1.samsung.com>
-	<06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axfbqM9a1IV-qRjg@wp.pl>
+X-WP-MailID: 6e348a0947c1e056eca9cb9d9466b7ca
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [YcOE]                               
 
-On 08.12.2026 03:59, Wandun wrote:
-> On 12/8/26 10:49, Wandun Chen wrote:
->> From: Wandun Chen <chenwandun@lixiang.com>
->>
->> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
->> kdump can omit them from the vmcore.
->>
->> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
->> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
->> ELF headers do not pay the cost of splitting memblock.memory entries
->> at NODUMP boundaries.
->>
->> Mark the regions from an early initcall, after iomem resource
->> registration, KASAN initialization, and arm64 pKVM setup have
->> completed. This addresses the boot-time issues reported in [1].
->>
->> The main reason to use early_initcall() instead of any other initcalls
->> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
->> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
->> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
->> as early as possible in the initcall sequence.
-> Hi Rob, Marek,
->
-> This patch was reworked since the version you reviewed: the marking
-> now runs from an early_initcall instead of unflatten_device_tree().
-> I dropped your Reviewed-by and Acked-by accordingly, could you take
-> another look when you get a chance?
+On Tue, Dec 08, 2026 at 11:28:00AM +0100, Stanislaw Gruszka wrote:
+> On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:
+> > On Mon, 7 Dec 2026 22:01:50 +0100
+> > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > 
+> > > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:
+> > > > On Mon, 7 Dec 2026 20:45:16 +0100
+> > > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > > >   
+> > > > > > Now, I forgot what's the issues to doing sorttable and removing weak
+> > > > > > functions to module code at build time. That would remove the need for this
+> > > > > > patch set.    
+> > > > > 
+> > > > > One possible reason is the build-time overhead. It has to be done for
+> > > > > any build module (or some program has to be run to filter modules
+> > > > > without weak symbols).  
+> > > > 
+> > > > That wasn't the reason I had. It needs to do the work at runtime too
+> > > > (sorting the tables). The overhead of this is really small for build time.
+> > > >   
+> > > > > 
+> > > > > What I'm proposing is essentially like:
+> > > > > 
+> > > > > #define __weak		__attribute__((__weak__)) notrace  
+> > > > 
+> > > > Yeah, but this then does make it impossible to not trace weak functions
+> > > > that are not overridden. It may not be a big deal for you, but it removes
+> > > > the tracing scope.  
+> > > 
+> > > Yes, that would make them impossible to trace. But we are talking about
+> > > only ~30 functions. All but four of them either return a default value
+> > > or have an empty body. It might also be possible to make those four
+> > > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
+> > > that.
+> > 
+> > Aren't those the functions that are overridden my a real function (with the
+> > same name).
+> > The ones that aren't overridden still get called and you might want to
+> > trace them..
+> 
+> Well, yes, my concern is the cost of keeping those few functions
+> traceable.
+> 
+> > I'm not sure whether you can use a weak symbol inside a loadable module
+> > as a stub for one that may be in the kernel.
+> > I'm pretty sure that works for userspace shared libraries.
+> 
+> FWICT a weak function defined in a module can only be overridden
+> by a strong definition at module build time. So from the .ko file
+> we already know whether the weak or strong definition is used.
+> 
+> What is causing the problem, and being root issue here, is that
+> the linker leaves the weak function's code and its corresponding
+> entry in symtab.
+I mean - linker leaves the weak function's code and its 
+__mcount_loc entry, but _remove_ entry in symtab.
 
-It's fine from of_reserved_mem perspective.
-
-Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
-
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+Regards
+Stanislaw
+> > David 
+> > 
+> > 
+> > > 
+> > > > There's already work to remove notrace from inline, we  
+> > > 
+> > > FWICT there are tens of thousands of inline functions, so that is
+> > > indeed a big deal. But weak functions in modules, IMHO, are not.
+> > > 
+> > > > don't need to add it to something else if there's a better method.  
+> > > 
+> > > I hope that method will be simple and fast (no code is the simplest
+> > > and fastest code ;-)
+> > > 
+> > > Regards
+> > > Stanislaw
+> > > 
+> > > > > [But have to deal with possibility that __weak can be used on data,
+> > > > > so introduce __weak_func define and use it for module weaks functions]
+> > > > > 
+> > > > > This should eliminate the need for handling of weak functions in 
+> > > > > modules, both at build time and at module load time.  
+> > > > 
+> > > > -- Steve  
+> > 
