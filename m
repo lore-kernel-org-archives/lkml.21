@@ -1,70 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735364;
-	b=amC2tbvdnlScjiNcMaK9sRfobmE/Y4k9OTqlCP2FtnUhdak9igcLO5HnrexcYeYWMM21
-	 r2FixckLkyr3mjPC+A+52G9Z0YcN/7NLOXiMqQB2INwzPnjz4ry6tFVqhXfPh1pAqpXET
-	 sHOPs2590Intgsgy1dJd8lBCJEqZ5aAV1GlRofPrKkrb+6auVD92eICAwzAz3CXZ4VNvm
-	 TyF41eIiYekVcGYUXIASNBYAvsnT/TndR9xNWOokI7hSVsajp0wbMtorVoYGZ8Xd69t/D
-	 mROiVIaHWl8tDrLAfrsRkB9SkIJNl+jniSrwgQnV5SuWGGjY8YOxM6pHb6T2kHR683g==
+	t=1796735376;
+	b=n1G+z+ZbFCJVDINp2VX+Z7FMU6YvXQtvphNaGVn6aDeFFkqY4WmErSWSBQPDmUIxhQc5
+	 qJ86qSroTyYKnHhEDF/Ep1AkREAlLY5uxor3l0pa2J/Tsfq7/6HyzwbYhCB4hFIP9i3Nc
+	 6+m7GOnNbQOC6PrdDq4mZzl0XUyZ8KbMoSUjlN7oUn5c+cf3LjSoqZ7LA6Qc4epg/exyz
+	 mwU34yHK0FnRZy+yrmmGa/GbRtHf9YAm3Taw2vSKNJ580vUgDFgQT6UDPxAX/aWEH1YE7
+	 dO1B6vhxxAefGg6Bw5mWHY5rGzw5a2xs7X/qFptpbDytpUv6spzvOxqJ4OqDkE++mnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735364;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=BOYSCPimiC0LrpQ4vGN+1QJ2iqYRP0jcm/eutzsTFBg=;
-	b=3SpEEtv+8BBMkys/rGdR8d2Au4uTLjn7ximMtQvATPYTQ2YwkftyfQrVPONyeMpt5Ij1
-	 eC+SI4jCl0haRCNPqXm6BzT05zJSieLMi21Q3ss5suLEFKgA83eTQ12I3YOpsyQVDzFy8
-	 cMiiumxcc0smjpmyEmGZkNiNt9wh/N9Si06IPKt3wW9d7pqy0Kf9YwTTY/ffl2Xb21SdB
-	 J9nFq9nPmjtz5YCu1Nnptht01ftWl+eYji73f/fy/QKCKxr2L7qhjQvprKs+dD9ngNfNZ
-	 SgcZ+GJKl2pD3Y/qNXuZ9uJ2ZQACW5l+zi6sKUbR4tfkWscaZe+jbzn0IhXU83cmymQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735376;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=p9TTmvJuKvWrQH6pnV1JRdO7guMltmkGwwF5lGbV+f8=;
+	b=LG0t6zlIq47hnS9MZSwZ6OfnT7k4kJUF4huyxKRVc9QSOTGxnOrd5zQG1kmOOCMYj9Ys
+	 wMDALfHJ5iWRAFgj39VWsJIkhuSopCVeRl2WLUJaTtiJPy0ydZvgZe605M2tkhHaaS7an
+	 PIvIZzJjh7V6vksDw2WjCN6GQnt+3pnqza0hd+ttTWcMhh/ST/rLFePHvTCuFBda4LBNO
+	 8u8H3W90gkwH1csrNnmSje2L1vhbt+5oWUF2ceK5Mu8lT1Z1ru7wu/qXU3r0Qhk7H+5Xm
+	 j5jQCoNU/i8TRZbxPYFce9evBcFQa87KEkzpjZCUhSUk+6LbPHnYnONN6ShVqqAjuKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XZN4NXfN;
-	arc=none smtp.remote-ip=113.46.200.220
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itHLOZf9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB31606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB31606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3B5606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:09:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XZN4NXfN
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=BOYSCPimiC0LrpQ4vGN+1QJ2iqYRP0jcm/eutzsTFBg=;
-	b=XZN4NXfNQNz7SEjTAFAEmZTMbjstS8YAfxWNTONpP/45MQRK4vndaFY2AN3mJpdMaapVPzdwd
-	OKiZO+lor4V7drU0ef46SxU4evWBw2XI04zsa7cXRiEHF9Q6/EKT/VJvF2KS4k6v8kQFGl51dOS
-	fjNZa7ThRPFZyI+c8vxeOYA=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jkK6D0QRgz12LD2;
-	Tue,  8 Dec 2026 21:08:36 +0800 (CST)
-Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8BF0640561;
-	Tue,  8 Dec 2026 21:09:16 +0800 (CST)
-Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
- whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 21:09:14 +0800
-From: Zenghui Yu <yuzenghui@huawei.com>
-To: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
-	<radu@rendec.net>, <sascha.bischoff@arm.com>, <oupton@kernel.org>,
-	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>, Zenghui Yu
-	<yuzenghui@huawei.com>
-Subject: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
-Date: Tue, 8 Dec 2026 21:09:04 +0800
-Message-ID: <20261208130904.643-3-yuzenghui@huawei.com>
-X-Mailer: git-send-email 2.23.0.windows.1
-In-Reply-To: <20261208130904.643-1-yuzenghui@huawei.com>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itHLOZf9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB531F00936;
+	Tue,  8 Dec 2026 13:09:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796735375;
+	bh=p9TTmvJuKvWrQH6pnV1JRdO7guMltmkGwwF5lGbV+f8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=itHLOZf9+64wxinwBmFlgWTyP91OOlqXbWul4H/KaMvRk4ZIH7z9oskc7kbOPZUUz
+	 cchZZSQxLeHe7HgYYsZFSww4NNJlGFBn8f0XQu36EVgZ4jphC5pUgPGG0dUjBWhhUi
+	 SNDM2ZOzccY1IUPiS8yUVStiGtGsix3RNjVthw6BORcVKsnRnGtapZE/j9rdtXO45B
+	 yf9fwFlqX6IFKrlgujuSRoSYs/q7C3y88vWtFVlRYKe0xp9LtLYqOkfXGdCsQvCPjm
+	 ES1/lU0dzgUeJ/0v0k/mDkmYjYOR+M+F5I6eCCFcBHuVVv4i91Kj4R0zaxbn2MJFiu
+	 Lp7Whf8SEOAMQ==
+Message-ID: <cb58bcad-ba56-443a-8f1c-1c7542230661@kernel.org>
+Date: Tue, 8 Dec 2026 14:09:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,128 +51,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemo200006.china.huawei.com (7.152.185.252)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] mm: page_alloc: compaction_capture() fixes
+Content-Language: en-US
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
+ Dev Jain <dev.jain@arm.com>, Rik van Riel <riel@surriel.com>,
+ Qi Wu <shijing.wuqi@linux.alibaba.com>, Harry Yoo <harry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Mel Gorman <mgorman@techsingularity.net>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+References: <20261207182441.2810512-1-kas@kernel.org>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ xsFNBFZdmxYBEADsw/SiUSjB0dM+vSh95UkgcHjzEVBlby/Fg+g42O7LAEkCYXi/vvq31JTB
+ KxRWDHX0R2tgpFDXHnzZcQywawu8eSq0LxzxFNYMvtB7sV1pxYwej2qx9B75qW2plBs+7+YB
+ 87tMFA+u+L4Z5xAzIimfLD5EKC56kJ1CsXlM8S/LHcmdD9Ctkn3trYDNnat0eoAcfPIP2OZ+
+ 9oe9IF/R28zmh0ifLXyJQQz5ofdj4bPf8ecEW0rhcqHfTD8k4yK0xxt3xW+6Exqp9n9bydiy
+ tcSAw/TahjW6yrA+6JhSBv1v2tIm+itQc073zjSX8OFL51qQVzRFr7H2UQG33lw2QrvHRXqD
+ Ot7ViKam7v0Ho9wEWiQOOZlHItOOXFphWb2yq3nzrKe45oWoSgkxKb97MVsQ+q2SYjJRBBH4
+ 8qKhphADYxkIP6yut/eaj9ImvRUZZRi0DTc8xfnvHGTjKbJzC2xpFcY0DQbZzuwsIZ8OPJCc
+ LM4S7mT25NE5kUTG/TKQCk922vRdGVMoLA7dIQrgXnRXtyT61sg8PG4wcfOnuWf8577aXP1x
+ 6mzw3/jh3F+oSBHb/GcLC7mvWreJifUL2gEdssGfXhGWBo6zLS3qhgtwjay0Jl+kza1lo+Cv
+ BB2T79D4WGdDuVa4eOrQ02TxqGN7G0Biz5ZLRSFzQSQwLn8fbwARAQABzSNWbGFzdGltaWwg
+ QmFia2EgPHZiYWJrYUBrZXJuZWwub3JnPsLBsAQTAQoAWhYhBKlA1DSZLC6OmRA9UCJPp+fM
+ gqZkBQJqFFy6GxSAAAAAAAQADm1hbnUyLDIuNSsxLjEyLDIsMgIbAwUJGtCBUAULCQgHAwUV
+ CgkICwUWAgMBAAIeBQIXgAAKCRAiT6fnzIKmZJIUEADFx/tREzUImHrEwVHeSvDFmA7tJysI
+ UVrlvrM09E7GIuzphzv7jYmo8n3ANpCczLEVr4G0syYQdTigaZgv3+FQDIIzhKih1IHhu1Ei
+ XHlywNWKnQxxQEUNi5Mwx43wQz5XVw9F1A7gtKBKNtfogO511hAbrzagrYajyQacEJ/+sfhZ
+ 9Da8ltHIXD8pcYaHUfQgEusCgmEd9+KrUwrTbckFKmYq5chuE6yJ4J0EmWknL096jIE6CnzF
+ FRslQ3B1UKDjxVsm1ZHfir5NeWszLkTvGFsddFaWTgh8UycESG6VQzKXjjewXu2pG7YQYRpj
+ QKm1W5X2TkwWkXRBZTmfmbhxIUMh3+zf5wQ463rSmDN/8v81tdqBtAW6rH/kzg1GvkaTHXn0
+ 507yEHFzBksk2viAuIxxr7km8+/KARYLIdGtx30EG8cKzAUZOK6WqxtNCsXUJNrVE8CWrCaD
+ icoNu7Fs1c5hmPHdSTnU48ce67449DdnO4neLSNhRiGlMHJgfJUmgrxu/hcYeOZ3haWmEQ2w
+ uW1Mh01OHi8QZHCEyAbABrPs9GUgccc/4eYXX9hIgxfSkYzn8f+8NuIFPWl/0uTvjgqU29FQ
+ SbzOLxHq9439Ox40G5mS5eZXRGxITYR+6TXvRGI6P/264jvflnr/pDGUttaikU+0W+1uxgKH
+ cmYbEc7ATQRbGTU1AQgAn0H6UrFiWcovkh6EXVcl+SeqyO6JHOPm+e9Wu0Vw+VIUvXZVUVVQ
+ La1PQDUi6j00ChlcR66g9/V0sPIcSutacPKfdKYOBvzd4rlhL8rfrdEsQw5ApZxrA8kYZVMh
+ FmBRKAa6wos25moTlMKpCWzTH84+WO5+ziCTsTUZASAToz3RdunTD+vQcHj0GqNTPAHK63sf
+ bAB2I0BslZkXkY1RLb/YhuA6E7JyEd2pilZOrIuBGl/5q2qSakgnAVFWFBR/DO27JuAksYnq
+ +aH8vI0xGvwn75KqSk4UzAkDzWSmO4ZHuahKtQgZNsMYV+PGayRBX9b9zbldzopoLBdqHc4n
+ jQARAQABwsF8BBgBCgAmAhsMFiEEqUDUNJksLo6ZED1QIk+n58yCpmQFAmfIHFQFCRYU6J8A
+ CgkQIk+n58yCpmS2PA//bqN1LfcotmArgElsa+0EGZSQlYgK48pm8WAeTXTngudP9IJ4SuKY
+ HR5RNjHcBeqN+Me0zxRqYzRb8nGanHEkDyf4Im8DQM8d6vbyU+FcPmG4skud4kgS1zMHnlVd
+ SXfSIwKC/hKgdHG8aBV7545Lz9X6Iohea+94wneD0aw/hqF+QWewGZhWJriWAZtvEkzNjQOi
+ 4U9F/trLten/x7bpphDSnDMKJtITbtzATT1Dq7o7VpIUK1nCTQALMuMjKCdi8OdU/+V+R3O4
+ 0PXWvX8qrvqYapVbZ+9KqT74FsuB0Ya9uXwgBF2Q6cRuETZk5vqaqKxzqoQZCO8AOz/58j6O
+ 2RHNy/mZEN+7tJ5Tsq42zVJ4jxsT8b9YplavCMsnBgDeRWhcbYhCyttoL7nYISyWg4kQYZ/P
+ wIV3OuNv2f8iKYsxNsRuClOAF82+gvqOy1/1pprFjy8uo2pkoOrb63aOP3vO5VHnRKgra6dq
+ NcaZ+c6J4H+nEJGi2SkHAUJz5oBzuThvPudLvPA/SK8sKoM01IRxSihev/S/5WLazXB1PGem
+ OCbvzC1IjWJJraxiDJ5IygokapUa2RP7+WBR22skQ3SSl6G107QgWKSyTOGWEaRmV53vxQLV
+ jXuCmzSSasTL60zq5yGrT4/DYQVSNEUiUbG4pYekxJujNeEDkUlky0Y=
+In-Reply-To: <20261207182441.2810512-1-kas@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
-within the kmalloc() limit. It is broken in two ways:
+On 12/7/26 19:24, Kiryl Shutsemau (Meta) wrote:
+> compaction_capture() gives a page that compaction frees straight to the
+> compacting task.  It skips some of the rules the freelists apply to the
+> same request:
+> 
+>   1. It hands out HIGHATOMIC pages.  This is Qi Wu's patch as posted [1],
+>      with Dev's Reviewed-by and Qi's reproduction in the changelog.
+>   2. Under defrag_mode it ignores ALLOC_NOFRAGMENT, and gives an unmovable
+>      request a page from a reclaimable block and the other way around.
+>   3. Move change_pageblock_range() up, no functional change.
+>   4. It does not convert a whole block it gives to another migratetype,
+>      as try_to_claim_block() does.
+> 
+> Patch 1 stands on its own and carries Cc: stable.  Patch 4 depends on it:
+> without it, a HIGHATOMIC block would be converted.
+> 
+> Rik, patch 4 also covers what your RFC 5/5 [2] does: a non-movable
+> request taking a whole movable block.
+> 
+> Based on page_alloc/for-next (3a3f1990c9a4).
+> 
+> [1] https://lore.kernel.org/all/20261129142350.123923-1-shijing.wuqi@linux.alibaba.com/
+> [2] https://lore.kernel.org/all/20261007021250.1665929-6-riel@surriel.com/
+> 
+> Kiryl Shutsemau (Meta) (3):
+>   mm: page_alloc: make compaction_capture() honour ALLOC_NOFRAGMENT
+>   mm: page_alloc: move change_pageblock_range() up
+>   mm: page_alloc: convert a whole block taken by compaction_capture()
+> 
+> Qi Wu (1):
+>   mm: page_alloc: do not capture HIGHATOMIC pages
+> 
+>  mm/internal.h   |  1 +
+>  mm/page_alloc.c | 44 +++++++++++++++++++++++++++++++++-----------
+>  2 files changed, 34 insertions(+), 11 deletions(-)
+> 
+> 
+> base-commit: 3a3f1990c9a48692390417564353039996709381
 
-(a) It adds @istsz instead of subtracting it when computing the ID bits;
+Merged to page_alloc/for-7.5/defrag_mode, thanks!
 
-(b) and it only updates its local lpi_id_bits, so the caller keeps using
-    the original, uncapped value when publishing the LPI ID space
-    (gicv5_init_lpis()).
-
-The branch is dead code, though.
-
-On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
-MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
-MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
-ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
-with 4K pages and larger with 16K/64K pages.
-
-On 2-level-capable HW, a linear table is used only when the whole ID space
-fits in one L2 table. The table is then at most 64KB, which is far smaller
-than KMALLOC_MAX_SIZE.
-
-Rather than fixing the dead code, remove the cap and add a build-time
-assertion: the maximum possible linear table, derived from
-GICV5_LINEAR_IST_ID_BITS_MAX and the largest ISTE, must fit in
-KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
-page/MAX_ORDER configuration that would make the table too large.
-
-Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
----
- drivers/irqchip/irq-gic-v5-irs.c   | 38 +++++++++++++-----------------
- include/linux/irqchip/arm-gic-v5.h |  1 +
- 2 files changed, 18 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
-index 9d60f474aa4f..dec5a9abc5ad 100644
---- a/drivers/irqchip/irq-gic-v5-irs.c
-+++ b/drivers/irqchip/irq-gic-v5-irs.c
-@@ -7,7 +7,6 @@
- 
- #include <linux/acpi.h>
- #include <linux/kmemleak.h>
--#include <linux/log2.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- 
-@@ -15,11 +14,22 @@
- #include <linux/irqchip/arm-gic-v5.h>
- 
- /*
-- * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-- * table. Systems supporting only a 1-level IST table aren't expected
-- * to require more than 2^12 LPIs. Tweak as required.
-+ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
-+ * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-+ * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
-+ * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
-+ * as per the architecture, so currently the table is at most 256KB (with
-+ * 16-byte ISTEs).
-+ *
-+ * On hardware with 2-level IST support, it uses a linear table only when the
-+ * whole ID space fits in one L2 table. The table is then at most 64KB.
-  */
- #define LPI_ID_BITS_LINEAR		12
-+#define GICV5_LINEAR_IST_ID_BITS_MAX	MAX(LPI_ID_BITS_LINEAR, 14)
-+
-+static_assert(GICV5_LINEAR_IST_SIZE(GICV5_LINEAR_IST_ID_BITS_MAX,
-+				    GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
-+	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
- 
- static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_data);
- static LIST_HEAD(irs_nodes);
-@@ -78,20 +88,6 @@ static int __init gicv5_irs_init_ist_linear(struct gicv5_irs_chip_data *irs_data
- 	n = max(5, lpi_id_bits + 1 + istsz);
- 
- 	l2istsz = BIT(n + 1);
--	/*
--	 * Check memory requirements. For a linear IST we cap the
--	 * number of ID bits to a value that should never exceed
--	 * kmalloc interface memory allocation limits, so this
--	 * check is really belt and braces.
--	 */
--	if (l2istsz > KMALLOC_MAX_SIZE) {
--		u8 lpi_id_cap = ilog2(KMALLOC_MAX_SIZE) - 2 + istsz;
--
--		pr_warn("Limiting LPI ID bits from %u to %u\n",
--			lpi_id_bits, lpi_id_cap);
--		lpi_id_bits = lpi_id_cap;
--		l2istsz = KMALLOC_MAX_SIZE;
--	}
- 
- 	ist = kzalloc(l2istsz, GFP_KERNEL);
- 	if (!ist)
-@@ -317,9 +313,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
- 	 * number of IDs.
- 	 *
- 	 * For 1-level tables, we should support a number of bits that
--	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
--	 * the level 1-table gets too large and its memory allocation
--	 * may fail.
-+	 * is >= min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
-+	 * the table small. The worst case is checked at build time, see
-+	 * GICV5_IRS_LINEAR_MAX_ID_BITS.
- 	 */
- 	if (two_levels) {
- 		lpi_id_bits = idr2_id_bits;
-diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
-index 3489e285c90f..d35eb4d89fd9 100644
---- a/include/linux/irqchip/arm-gic-v5.h
-+++ b/include/linux/irqchip/arm-gic-v5.h
-@@ -251,6 +251,7 @@
- #define GICV5_IRS_IST_CFGR_ISTSZ_4	0b00
- #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
- #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
-+#define GICV5_IRS_IST_CFGR_ISTSZ_MAX	GICV5_IRS_IST_CFGR_ISTSZ_16
- 
- #define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
- #define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
--- 
-2.33.0
-
+The cleanup suggested for 2/4 can be separate.
