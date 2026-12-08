@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796733521;
-	b=WBMuuiFy1UyX/oAozTG0qfvHLlGgeIwFnIvwJ0HlPcT/IbVXJFMA/qkmvx+33VJyF0YV
-	 UClp26aMolqDQtaHVYKug+BVnUxr8s3nI4vKYvOB0iEzGQHVM5Shan9a+ike7QtmaLjrD
-	 au7fr8D+LxhrfKZSZsY59jiLxrjIEB8dcglN07xngTdwOtc0VZHOEssZif11HvANydhEN
-	 Dl70Y5OypMg0KQCFtAnwpIQBUzV7gLXI/BPeJhwehluI3jkuuq9uLyxYQ0R5gkckN2+Qz
-	 Ze6MIRBj63R4+YeCQ/um3DFuan6UUqt0zmXE4wl+TQQznSBm7XHw8N8M0/3SW527KxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733521;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xAgYur9e7sT/ducTZ9s8E94Wafapmlm0IdPfKvIIWXA=;
-	b=CFoJLUHwztJzS0fTEDo9HFdkey2qD0TuMzYGBrMRrujKJ46TUgRO0HDSGGTnpW4PUBTq
-	 otCfwh97y3zEBENNxnM93tqhDylxMJWCRgshU2GgId2lgoc7lCXiV3Vqxqfi5ALyuyIvC
-	 iUX3j8p0n0MaBHGIMQuHPjl8cAsPC8TyYyq9x1e/Lp+a1/UeHDklKBDWfV0J3OoNxIuP6
-	 oMiuwcDvdSLhprKMkfxp4nN4qdzheidVXzdiWhqi12H+7Z7b3nHpBpEYKpTDC95kBQkAB
-	 xWoGVX3+tlwaXlHgjRMmLWmCjg78Ptwd2UFe+s/1s1DmUWuhJmPbIHZ15GsU8/Lmevw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqJ6HALk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796733549;
+	b=Mg3j6bMbGEsp/jIGspPwrtlNBxdYhbn1RYIrcAlhzlNIBLMKayLj+u3X2UW6+veOrIab
+	 ZYHj4w4rVJ0kRIVd1NDa+Ly5oQoEsQP243VX+sBGRT9cJ6BcuUKSLsvVRUE8lDdk6fkZb
+	 EzlRyY5obf9bo4UQ8k6mQ4c419fqVnXxv0zA4TRH9+8EbJH1e1mM+Cb9xC7wdvJBEMZbI
+	 SvwjMrus/Y0xhoqTBL/dgzFg426rrx82DoiVx/42JxUJXeCt97n0TwUMTe9Vx2gg4gVcG
+	 dGWd/feuPTXcnWlllUBueyWYY+RkScgQN7PicTq3nvr8ogfWqiTOBSUd/gmmctOp9uA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733549;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=0TNqxkpfJopedQ3qm6ScmjdHLH+RpC0KFVRHcbyH3UQ=;
+	b=5EA/6oWejXtCIlPoh3EJK7+B8QgPEUvuHiVdsENJ8EieI593e+swBqnNZSGR79ePbzlb
+	 fERS/2On6U/ZKS77+2TREJaDsNbH5/CZlNyEn+RagvoKoKN/tMEmTihpULmnTDZZHfz1h
+	 5MrxC71eMSOba62Xjp95Bgt8LcIgd3RyJcYhCGur+vee5xYqvxwLxTizpk9+i5xG9EflI
+	 OFosOi5kMlSLxhoybyxyCGpxnPRL2Ww5r8Zagmf7AG7EhMn2M36IC3a9+V8U+lj5NCwq+
+	 KOLFo/9pDq33DhP1KqWPUSCstJ9AE9h5tdW6Wr4dPfd2KYOFgFWb2RKE6XD/Cq8AtbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=jUYXvgqs;
+	arc=none smtp.remote-ip=212.77.101.10
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77826606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77826606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B7E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B7E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqJ6HALk
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f02f04a426so35081645ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 04:38:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796733520; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gyFyP/2cRKKeJQotMXZ25pHuZg2iL97Wr851ruKNx9xdlh9wJG8/60fZGna6rxzmZO
-         2KlkLhzojl8VNy1t7f5mpDsY2KncFyy/kFcyW3NYGF4Z2m1cPuPYsz9svPxIfeDJ9TOG
-         aGh0XxzW2lBgv2osER916TLSa1qohDui8r+IOrOAfRnGXdDok74hB/hNtJfEOOCaitXH
-         wVFGclJZMVEI7RFzcI8KgsnRU4coYWNYKK8FvWg9igampY7VY081Mp2Nhayn4QK2iNEN
-         1Y0O20aN7qUn6y0uw68jMJhZnyPJJdDJOqiAuWYKrl7SDgw8KhFiRWsUfOO9vwn5MNVb
-         hd7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xAgYur9e7sT/ducTZ9s8E94Wafapmlm0IdPfKvIIWXA=;
-        fh=vr6Uk3TNX4ddNFneC4mgzxFCrc68qJtZ8hHxRTbxp2U=;
-        b=fATPQwPQ/R8ALGCeSse3hE2ZcW3CkeePXaM1WeGi0bdZE1qMfJkzcfplhJDE+6yM8A
-         yL7/ikCnwKAzbGaVvN9f0Wc7HIk75VyRxlGCKzDG4Oqhlk6p+ynLVabBehL28ZzmOOWp
-         wpH3citIUL3/jkURYre0WiFWKbGLeYa3F7D7FMpJ7riF9rtY5/sB9peTRVtkbLtf4u95
-         yOu53h8NwedZq23jdovoiavZorGIjVYSlLhCPc9nayLRVnQ6NRxrNmC27ed5Rr5D9MHT
-         CeWgp0TTVwt7e1OF867mlmuc40KOE+kja6JtB7Ums8cij0il85usPT+GyjpnKK2lyoxI
-         cD9w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796733520; x=1797338320; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xAgYur9e7sT/ducTZ9s8E94Wafapmlm0IdPfKvIIWXA=;
-        b=kqJ6HALk75eLu08RFHRwQFRXoOoegRUBOqNl17U86CXDkRwqWQIngT7yLCnC8VfYgI
-         2ZFuFjwRUJKeM0dV3V+8Ggb+fmZ0qiXu9APqhV+WqV5YBx+T7gWEyxWEksSbiBopE7cM
-         lMUlOarxnzTPfU/P70hqHAgrVbXgXIYpzMtYhZauNaZ/bECg4CzMTcAA6UkxY90ZE+5y
-         rdMAM855hE2Lp/ekTo+V3Lj5W0PD55GpvaAptjfDEULibL/gVmaIiQ5AQCXGtU3pagES
-         U45oY0FWz8FAQ/WFqeeX64NXoPLCGtX85mZx4VkT/nq0NSM9g/4qhlBCguDS7MFYcTSI
-         5v4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796733520; x=1797338320;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xAgYur9e7sT/ducTZ9s8E94Wafapmlm0IdPfKvIIWXA=;
-        b=ngk5CiG6Fknnb8d9AmCtWaxRqYzetzJ3NiIlLL2OljD7pVIaTUFOGBtYjm78IS4veW
-         GoSx0LBlsDKqbfPrN7EEUuHjICTLirJ9YVkm9ty37tRLx+RPbKrr5HhrUglm0HW1aQJY
-         gxdoQKuUJMIudQTEGYOMAd0J/7eOeN3GN5Yz1vmTdcrNpdGPqkAvNW8yK/HxASxsAiuj
-         36MKAexcHkK8+oRQz0ZJsRnPne97rN/ETKAqVrDYjeZKo7euJXQvw386TYe+Qhvwge3Y
-         2kRCvuUckk/6hzDJ5V/iIJRZQdxkwZOqXjL8LiJwucxtdjWdLnwNrTOLpGCTaYtH0j7L
-         7dXQ==
-X-Forwarded-Encrypted: i=1; AL+hErFaiNfQNbKT5L2hCsiLU+WxFqr4lt0VcHC/S/KOHAxBe3z6bB2WxInK+WsTqBd/X3qziV/nQMl0STOYB/4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9lzM935xBIhb9VzoR2n9AGm56Bi1+dpKsS9MlEGEL3IWdOUSG
-	UttQxncR69AZ9fdgqSSwEN6NBwIX6rV36XcvaLyzGP2AvRpAmEVTv5236HQWqaoZIcUkV3QnUut
-	OaA/MNoavEMAPvlzXA3JeVIYnWHZGaLI=
-X-Gm-Gg: AZFdTZct+w9EzcKsVrC9xrQowhdhD9sNnakmdrIS32DZVtCp4lGHt69ZNdKl/ywWzHS
-	Y0fOr2q1ciaSxcjHjYtGh4KoRdSHYzrP5PXLXJMz3mF8XAuOWHdUkKFFkHqpCuer4ddfhLRNQm6
-	vtEWdhV8VixhGMh4s4EwBPARsb9m3Hs2ii38n/LDGGegIw+7pu849zkJZ+o6sYp6DMUwkaBT1Vx
-	vhX4LVBQoJPMaYIYlAPN5j9Y6usViykT51SoBQxohVYIs5D8uzrx7Sdm21p49HdFGSBAtyDomTB
-	OVHa9p7HmkBlkHbVvrJLVtnPImOGzcfSw9c+CaLmOm1sWuivapKcfILsTAOtglzfXDZrXqUjwu4
-	/Gku3xlVSwCPOOk2TYSrykK+LvYRs79wYQF7E
-X-Received: by 2002:a17:903:38c5:b0:2f0:4f8d:377a with SMTP id
- d9443c01a7336-2f1ba195dcdmr135434875ad.34.1796733519479; Tue, 08 Dec 2026
- 04:38:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=jUYXvgqs
+Received: (wp-smtpd smtp.wp.pl 29230 invoked from network); 8 Dec 2026 13:39:04 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796733544; bh=0TNqxkpfJopedQ3qm6ScmjdHLH+RpC0KFVRHcbyH3UQ=;
+          h=From:To:Cc:Subject;
+          b=jUYXvgqsqz5mVEY4Wn8ajP+7Oj/xpxEXOEVg2Q/i/Nf03mSAWcNMEczMbjecUoPIo
+           BV2Rg6ljLU/f9oiUjw8DRQpfL6Mgcp9KQn7870TTM6jSRybl/NQtqUoY/xdOqj/Wis
+           oAFny4++UaJqM5HoGIUbbgj9/dzobNM+0ZUcyVe/Nh88sUQjo97TKk+/Ov7bTxFXMm
+           DcB6jZmPFM2ZlZ/4flJgfwWFrWmfcEr+CGlryvRI6Hox4h4x8nHUQZ+fgc7c4qmWHn
+           BhTmcp9k0WGazG2TJBeh8HqoT1EQj0GAne9JbKqdZgr4MrW3AWwY1u1MA1T2JQ2dXU
+           p+kZS+Ns/eNww==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <david.laight.linux@gmail.com>; 8 Dec 2026 13:39:04 +0100
+Date: Tue, 8 Dec 2026 13:39:04 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <axf6aCvtRMOljYGi@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+ <axbZLf14HnDcko0K@wp.pl>
+ <20261207181941.3384cac2@pumpkin>
+ <20261207133246.566a3ae9@gandalf.local.home>
+ <axcMzCDtSkvU_6Oo@wp.pl>
+ <20261207151259.6856a23e@gandalf.local.home>
+ <axcevklltJ7smt4e@wp.pl>
+ <20261207233121.3be2a7f0@pumpkin>
+ <axfbqM9a1IV-qRjg@wp.pl>
+ <20261208112914.689f047c@pumpkin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,883 +86,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-7-bjorn@kernel.org>
-In-Reply-To: <20261204162723.755897-7-bjorn@kernel.org>
-From: Magnus Karlsson <magnus.karlsson@gmail.com>
-Date: Tue, 8 Dec 2026 13:38:26 +0100
-X-Gm-Features: Aa3M54roSDVqftQMenRNKo4XF979ngcf96eOmpa2LML1wHWjXGwZ8apyxmlv8wQ
-Message-ID: <CAJ8uoz0hzB1eL7boOw-wmHfK894bcws0=KAWZcOAAg7NT+f-TQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 06/15] xsk: Deliver packets and return chunks explicitly
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208112914.689f047c@pumpkin>
+X-WP-MailID: 834dbeb510aa51d5bdd4fa02df5c3b40
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [8fNE]                               
 
-On Fri, 4 Dec 2026 at 17:30, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wrote=
-:
->
-> Once a chunk holds several buffers, an RX descriptor can no longer
-> give its chunk back.
->
-> Deliver redirected XDP-only buffers to the queue's receiving socket,
-> the first bound socket with an RX ring.
->
-> Each buffer becomes one RX descriptor where the device put it, chained
-> with XDP_PKT_CONTD, with the program's metadata in front of the head.
-> An empty head becomes a zero-length descriptor only if it carries
-> metadata. The socket drops and counts packets that do not fit its
-> UMEM, XDP_USE_SG setting or RX ring. Redirects, traced by the
-> xdp_redirect_map tracepoints, fail with -EOPNOTSUPP outside an XSKMAP
-> and with -EINVAL to another socket.
->
-> Once the kernel is done with a chunk whose buffer reached the socket,
-> the new XDP_RX_CHUNK_RETURNED marks the descriptor of the buffer that
-> freed it, or an empty descriptor if the device let go later. The RX
-> ring keeps a slot for each chunk owed, so returns never wait, and
-> packets drop that much earlier under overload. Returned chunks count
-> against no page pool, so they pin none after a restart.
->
-> The provider takes no lock, as the socket drops its references in the
-> queue's NAPI. So the NAPI, or an operation that runs only while that
-> NAPI cannot use the rings, makes every last put of a chunk and every
-> RX ring write.
->
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->
-> Notes (v2changes):
->     Changes in v2:
->     - Rename from "xsk: Deliver to the socket in the device's buffer
->       layout".
->     - Rename XDP_RX_CHUNK_FREE to XDP_RX_CHUNK_RETURNED (Magnus).
->     - Deliver an empty head with metadata as a zero-length first
->       descriptor with XDP_PKT_CONTD. v1 dropped such packets (Sashiko).
->     - Say in the uAPI comment of XDP_PKT_CONTD that single-buffer packets
->       never set it, as the options of their descriptor may carry
->       XDP_RX_CHUNK_RETURNED.
->     - Trace redirects and their errors in the xdp_redirect_map
->       tracepoints, at no cost while they are off (Sashiko).
->     - Stop counting a chunk that goes back to userspace against its page
->       pool, once per poll, so that chunks that userspace keeps hold no ol=
-d
->       page pool alive after a restart (Sashiko).
->     - A hand-off writes the return descriptor itself, and the RX ring
->       keeps room for the chunks that the device still holds, replacing th=
-e
->       list that the next poll posted (Sashiko).
->
->  include/net/xdp_sock.h            |   8 +
->  include/uapi/linux/if_xdp.h       |  21 +-
->  net/core/filter.c                 |  38 ++++
->  net/xdp/xsk.c                     |  28 ++-
->  net/xdp/xsk_mp.c                  | 365 +++++++++++++++++++++++++++++-
->  net/xdp/xsk_mp.h                  |   5 +
->  tools/include/uapi/linux/if_xdp.h |  21 +-
->  7 files changed, 463 insertions(+), 23 deletions(-)
->
-> diff --git a/include/net/xdp_sock.h b/include/net/xdp_sock.h
-> index 6e70b320b399..f56cacd5c343 100644
-> --- a/include/net/xdp_sock.h
-> +++ b/include/net/xdp_sock.h
-> @@ -126,6 +126,8 @@ struct xsk_tx_metadata_ops {
->  int xsk_generic_rcv(struct xdp_sock *xs, struct xdp_buff *xdp);
->  int __xsk_map_redirect(struct xdp_sock *xs, struct xdp_buff *xdp);
->  void __xsk_map_flush(struct list_head *flush_list);
-> +int xsk_mp_redirect(struct xdp_buff *xdp, enum bpf_map_type map_type,
-> +                   void *fwd);
->  INDIRECT_CALLABLE_DECLARE(void xsk_destruct_skb(struct sk_buff *));
->
->  /**
-> @@ -182,6 +184,12 @@ static inline int xsk_generic_rcv(struct xdp_sock *x=
-s, struct xdp_buff *xdp)
->         return -ENOTSUPP;
->  }
->
-> +static inline int xsk_mp_redirect(struct xdp_buff *xdp,
-> +                                 enum bpf_map_type map_type, void *fwd)
-> +{
-> +       return -EOPNOTSUPP;
-> +}
-> +
->  static inline int __xsk_map_redirect(struct xdp_sock *xs, struct xdp_buf=
-f *xdp)
->  {
->         return -EOPNOTSUPP;
-> diff --git a/include/uapi/linux/if_xdp.h b/include/uapi/linux/if_xdp.h
-> index 60f01759a1d4..a319e8d83a97 100644
-> --- a/include/uapi/linux/if_xdp.h
-> +++ b/include/uapi/linux/if_xdp.h
-> @@ -47,9 +47,12 @@
->
->  /* With explicit return, the kernel and the driver decide where packets
->   * land in a chunk, how many share it and the headroom: userspace only
-> - * supplies chunks on FILL. An RX descriptor does not give its chunk
-> - * back, and a packet may span chunks. Needs aligned page-sized chunks
-> - * and no headroom.
-> + * supplies chunks on FILL, and a packet may span chunks. Receiving a
-> + * buffer does not give its chunk back. A chunk is userspace's again
-> + * once an RX descriptor carries XDP_RX_CHUNK_RETURNED for it, or,
-> + * without a descriptor, when the receiving socket closes or the UMEM
-> + * stops backing the queue. Needs aligned page-sized chunks and no
-> + * headroom.
->   */
->  #define XDP_UMEM_EXPLICIT_RETURN       (1 << 4)
->
-> @@ -182,12 +185,20 @@ struct xdp_desc {
->
->  /* Flag indicating that the packet continues with the buffer pointed out=
- by the
->   * next frame in the ring. The end of the packet is signalled by setting=
- this
-> - * bit to zero. For single buffer packets, every descriptor has 'options=
-' set
-> - * to 0 and this maintains backward compatibility.
-> + * bit to zero. Single buffer packets never set it, and this maintains
-> + * backward compatibility.
->   */
->  #define XDP_PKT_CONTD (1 << 0)
->
->  /* TX packet carries valid metadata. */
->  #define XDP_TX_METADATA (1 << 1)
->
-> +/* Flag on an RX descriptor of an XDP_UMEM_EXPLICIT_RETURN UMEM: the
-> + * kernel is done with the UMEM chunk of the descriptor, and puts nothin=
-g
-> + * more in it. The chunk is userspace's again. An empty descriptor at th=
-e
-> + * chunk carries only this flag, when the device let go of the chunk aft=
-er
-> + * its last buffer.
-> + */
-> +#define XDP_RX_CHUNK_RETURNED (1 << 2)
-> +
+On Tue, Dec 08, 2026 at 11:29:14AM +0000, David Laight wrote:
+> On Tue, 8 Dec 2026 11:27:52 +0100
+> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> 
+> > On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:
+> > > On Mon, 7 Dec 2026 22:01:50 +0100
+> > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > >   
+> > > > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:  
+> > > > > On Mon, 7 Dec 2026 20:45:16 +0100
+> > > > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > > > >     
+> > > > > > > Now, I forgot what's the issues to doing sorttable and removing weak
+> > > > > > > functions to module code at build time. That would remove the need for this
+> > > > > > > patch set.      
+> > > > > > 
+> > > > > > One possible reason is the build-time overhead. It has to be done for
+> > > > > > any build module (or some program has to be run to filter modules
+> > > > > > without weak symbols).    
+> > > > > 
+> > > > > That wasn't the reason I had. It needs to do the work at runtime too
+> > > > > (sorting the tables). The overhead of this is really small for build time.
+> > > > >     
+> > > > > > 
+> > > > > > What I'm proposing is essentially like:
+> > > > > > 
+> > > > > > #define __weak		__attribute__((__weak__)) notrace    
+> > > > > 
+> > > > > Yeah, but this then does make it impossible to not trace weak functions
+> > > > > that are not overridden. It may not be a big deal for you, but it removes
+> > > > > the tracing scope.    
+> > > > 
+> > > > Yes, that would make them impossible to trace. But we are talking about
+> > > > only ~30 functions. All but four of them either return a default value
+> > > > or have an empty body. It might also be possible to make those four
+> > > > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
+> > > > that.  
+> > > 
+> > > Aren't those the functions that are overridden my a real function (with the
+> > > same name).
+> > > The ones that aren't overridden still get called and you might want to
+> > > trace them..  
+> > 
+> > Well, yes, my concern is the cost of keeping those few functions
+> > traceable.
+> > 
+> > > I'm not sure whether you can use a weak symbol inside a loadable module
+> > > as a stub for one that may be in the kernel.
+> > > I'm pretty sure that works for userspace shared libraries.  
+> > 
+> > FWICT a weak function defined in a module can only be overridden
+> > by a strong definition at module build time. So from the .ko file
+> > we already know whether the weak or strong definition is used.
+> > 
+> > What is causing the problem, and being root issue here, is that
+> > the linker leaves the weak function's code and its corresponding
+> > entry in symtab.
+> 
+> But doesn't the tracing code have to look up the names in the symbol
+> table in order to return the names to the user?
 
-Since you have the uAPI in two commits, I will repeat it here. I like
-the uAPI now. A simple extension to what we already have. Fits well.
+Yes, and for an overridden weak function, the kallsym lookup returns
+a different symbol name. More details about the issue can be found
+in this thread:
+https://lore.kernel.org/all/20250102190105.506164167@goodmis.org/
 
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
+> That is a slow(ish) path and the symbol table has the weak symbol flag.
+> What you need is a marker in the symbol table that the function is
+> traceable - then you can scan the symbol table and return the function
+> names that have the marker set.
+> 
+> It wouldn't even matter if the 'call mcount' weren't patched out of the
+> weak functions - they shouldn't be called anyway.
+> 
+> The combination of the 8 byte mcount entry plus the 16 byte per-tracepoint
+> data is about 1MB on my system.
+> Pretty much never used.
+> Yes, if I trace all kernel functions I need all the per-tracepount data.
+> But that is a very slow path and slows the kernel down significantly.
+> (I've only ever done that to find a call graph.)
+> Even if traces are added, they will usually be to a small number of
+> functions (to my mind anyway).
+> 
+> That is really true for both kernel symbols and modules.
+> 
+> Big modules probably ought to have the compression (etc) done by
+> scripts/kallsyms.c done on them.
+> Ideally at build time, but I suspect it is doable at load time.
+> The patches I posted (did you look at them?) speed up 'lookup by name'
+> by a factor of 18 for kernel symbols as well as improving the compression.
 
->  #endif /* _UAPI_LINUX_IF_XDP_H */
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 90e4bf78c689..71a4f93c2b20 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -4770,12 +4770,50 @@ __xdp_do_redirect_frame(struct bpf_redirect_info =
-*ri, struct net_device *dev,
->         return err;
->  }
->
-> +static noinline int xdp_redirect_xdp_only_traced(const struct net_device=
- *dev,
-> +                                                struct xdp_buff *xdp,
-> +                                                const struct bpf_prog *p=
-rog,
-> +                                                struct bpf_redirect_info=
- *ri)
-> +{
-> +       enum bpf_map_type map_type =3D ri->map_type;
-> +       void *fwd =3D ri->tgt_value;
-> +       u32 index =3D ri->tgt_index;
-> +       u32 map_id =3D ri->map_id;
-> +       int err;
-> +
-> +       ri->map_id =3D 0;
-> +       ri->map_type =3D BPF_MAP_TYPE_UNSPEC;
-> +       err =3D xsk_mp_redirect(xdp, map_type, fwd);
-> +       if (err)
-> +               _trace_xdp_redirect_map_err(dev, prog, fwd, map_type, map=
-_id,
-> +                                           index, err);
-> +       else
-> +               _trace_xdp_redirect_map(dev, prog, fwd, map_type, map_id,
-> +                                       index);
-> +       return err;
-> +}
-> +
->  int xdp_do_redirect(struct net_device *dev, struct xdp_buff *xdp,
->                     const struct bpf_prog *xdp_prog)
->  {
->         struct bpf_redirect_info *ri =3D bpf_net_ctx_get_ri();
->         enum bpf_map_type map_type =3D ri->map_type;
->
-> +       if (static_branch_unlikely(&xdp_only_mp_key) &&
-> +           xdp_buff_is_xdp_only(xdp)) {
-> +               void *fwd;
-> +
-> +               if (trace_xdp_redirect_enabled() ||
-> +                   trace_xdp_redirect_err_enabled())
-> +                       return xdp_redirect_xdp_only_traced(dev, xdp, xdp=
-_prog,
-> +                                                           ri);
-> +
-> +               fwd =3D ri->tgt_value;
-> +               ri->map_id =3D 0;
-> +               ri->map_type =3D BPF_MAP_TYPE_UNSPEC;
-> +               return xsk_mp_redirect(xdp, map_type, fwd);
-> +       }
-> +
->         if (map_type =3D=3D BPF_MAP_TYPE_XSKMAP)
->                 return __xdp_do_redirect_xsk(ri, dev, xdp, xdp_prog);
->
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 48a835e53518..482bb2cd94bf 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -35,6 +35,7 @@
->  #include "../core/dev.h"
->
->  #include "xsk_queue.h"
-> +#include "xsk_mp.h"
->  #include "xdp_umem.h"
->  #include "xsk.h"
->
-> @@ -437,6 +438,12 @@ static bool xsk_dev_queue_valid(const struct xdp_soc=
-k *xs,
->         return false;
->  }
->
-> +/* The pool receives with explicit return, or did */
-> +static bool xsk_explicit_return(const struct xdp_sock *xs)
-> +{
-> +       return xs->pool->umem->flags & XDP_UMEM_EXPLICIT_RETURN;
-> +}
-> +
->  static int xsk_rcv_check(struct xdp_sock *xs, struct xdp_buff *xdp, u32 =
-len)
->  {
->         if (!xsk_is_bound(xs))
-> @@ -454,8 +461,14 @@ static int xsk_rcv_check(struct xdp_sock *xs, struct=
- xdp_buff *xdp, u32 len)
->
->  static void xsk_flush(struct xdp_sock *xs)
->  {
-> +       struct xsk_mp *mp =3D xs->pool->mp;
-> +
-> +       if (mp)
-> +               xsk_mp_flush(mp);
->         xskq_prod_submit(xs->rx);
-> -       __xskq_cons_release(xs->pool->fq);
-> +       /* The provider releases FILL as it takes it, see xsk_mp_take_fil=
-l() */
-> +       if (!mp)
-> +               __xskq_cons_release(xs->pool->fq);
->         sock_def_readable(&xs->sk);
->  }
->
-> @@ -465,6 +478,11 @@ int xsk_generic_rcv(struct xdp_sock *xs, struct xdp_=
-buff *xdp)
->         int err;
->
->         err =3D xsk_rcv_check(xs, xdp, len);
-> +       /* A socket with explicit return takes buffers of its provider on=
-ly */
-> +       if (!err && xsk_explicit_return(xs)) {
-> +               xs->rx_dropped++;
-> +               err =3D -EOPNOTSUPP;
-> +       }
->         if (!err) {
->                 spin_lock_bh(&xs->pool->rx_lock);
->                 err =3D __xsk_rcv(xs, xdp, len);
-> @@ -489,6 +507,14 @@ static int xsk_rcv(struct xdp_sock *xs, struct xdp_b=
-uff *xdp)
->                 return xsk_rcv_zc(xs, xdp, len);
->         }
->
-> +       /* XDP-only buffers take xsk_mp_redirect(); others cannot go to a
-> +        * socket with explicit return
-> +        */
-> +       if (xsk_explicit_return(xs)) {
-> +               xs->rx_dropped++;
-> +               return -EOPNOTSUPP;
-> +       }
-> +
->         err =3D __xsk_rcv(xs, xdp, len);
->         if (!err)
->                 xdp_return_buff(xdp);
-> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
-> index 0e33fd4d9fd5..f7db0d6f788a 100644
-> --- a/net/xdp/xsk_mp.c
-> +++ b/net/xdp/xsk_mp.c
-> @@ -5,23 +5,48 @@
->   * ring, and only XDP_RX_CHUNK_RETURNED gives them back. Each chunk
->   * becomes a net_iov of a page pool memory provider, and the device spli=
-ts it
->   * as it splits pages: a chunk may hold several RX buffers, and a packet=
- may
-> - * span chunks.
-> + * span chunks. Each buffer of a packet that XDP redirects to the socket
-> + * becomes one RX descriptor, at the address the device chose.
-> + *
-> + * The socket drops the page pool reference of each buffer it takes. A c=
-hunk
-> + * goes back to userspace once nothing in the kernel uses it, if a buffe=
-r of
-> + * it reached the socket: the descriptor of the buffer that freed it car=
-ries
-> + * XDP_RX_CHUNK_RETURNED, or, when the device lets go of the chunk later=
-, an
-> + * empty descriptor at the chunk does:
-> + *
-> + *   FILL 0x7000
-> + *   RX {0x7100, A}
-> + *   RX {0x7900, B, XDP_RX_CHUNK_RETURNED}
-> + * or
-> + *   RX {0x7000, 0, XDP_RX_CHUNK_RETURNED}
-> + *
-> + * Such a chunk no longer counts against its page pool, so that chunks t=
-hat
-> + * userspace keeps hold no page pool alive, and the page pool that takes=
- it
-> + * from FILL counts it again. Chunks whose buffers all stayed in the ker=
-nel, as
-> + * for dropped packets, stay in the kernel.
->   *
->   * One context at a time owns the provider state of a queue: the queue's
->   * NAPI, in softirq, busy polling or its thread, or a driver operation t=
-hat
->   * runs only while that NAPI cannot use the rings, as a queue restart or=
- an
->   * error recovery does. A driver that lets the provider in agrees, see
->   * PP_FLAG_ALLOW_XDP_ONLY_NETMEM. It fills and drains its rings only whi=
-le
-> - * the queue's NAPI cannot use them, so the owner reads FILL and changes=
- the
-> - * chunk states without a lock. The exception is a page pool that goes
-> - * away: it releases the chunks it never handed out from any context, on=
-to
-> - * a lock-free list.
-> + * the queue's NAPI cannot use them, and the buffers leave it only to th=
-e
-> + * queue's socket, which drops its references in that NAPI. So the owner
-> + * makes every last put of a chunk, and reads FILL, writes the RX ring a=
-nd
-> + * changes the chunk states and counts below without a lock. The excepti=
-on
-> + * is a page pool that goes away: it releases the chunks it never handed
-> + * out from any context, onto a lock-free list.
-> + *
-> + * The RX ring keeps room for one descriptor per chunk that the kernel o=
-wes
-> + * back, so a return never waits for room: a packet that would leave les=
-s is
-> + * dropped.
->   *
->   * The kernel maps the chunks through the UMEM mapping, so XDP programs =
-read
-> - * and write the packets in place. The kernel stores none of its own dat=
-a in
-> - * the chunks: the shared info of a packet lives in the buffer pool, see
-> - * %XDP_FLAGS_SINFO_EXT, and the core turns every verdict that would bui=
-ld an
-> - * skb or a frame in the buffers into a drop.
-> + * and write the packets in place, and their metadata lands in front of =
-the
-> + * first buffer. The kernel stores none of its own data in the chunks: t=
-he
-> + * shared info of a packet lives in the buffer pool, see %XDP_FLAGS_SINF=
-O_EXT,
-> + * and the core turns every verdict that would build an skb or a frame i=
-n the
-> + * buffers into a drop.
->   */
->
->  #include <linux/nospec.h>
-> @@ -39,9 +64,11 @@
->  /* Chunks a refill tops up to with released ones */
->  #define XSK_MP_RESERVE 32
->
-> -/* &net_iov.mp_state: whether userspace or the kernel has the chunk */
-> +/* &net_iov.mp_state */
->  enum {
-> +       /* Userspace has the chunk */
->         XSK_MP_USER,
-> +       /* The kernel has it */
->         XSK_MP_LENT,
->  };
->
-> @@ -52,10 +79,22 @@ struct xsk_mp {
->         /* NULL once no queue uses the provider */
->         struct netdev_rx_queue *rxq;
->         refcount_t refs;
-> -       /* NULL once no queue refills from the provider. Its consumer is =
-the
-> -        * owner of the queue, see the top of this file.
-> +       /* NULL once no queue refills from the provider. This and the fie=
-lds
-> +        * up to @owed belong to the owner of the queue, see the top of t=
-his
-> +        * file.
->          */
->         struct xsk_queue *fq;
-> +       /* Page pool of the chunks that went back to userspace and still =
-count
-> +        * against it, and their number, see xsk_mp_returned()
-> +        */
-> +       struct page_pool *ret_pp;
-> +       u32 ret_nr;
-> +       /* Chunks marked mp_hand_off, whose returns the RX ring keeps roo=
-m
-> +        * for, see xsk_mp_rcv()
-> +        */
-> +       u32 owed;
-> +       /* Set once: see xsk_mp_add_sock() */
-> +       struct xdp_sock *xs;
->         /* One node per chunk: chunks that page pools released, from any
->          * context
->          */
-> @@ -182,6 +221,104 @@ static u32 xsk_mp_take_released(struct xsk_mp *mp, =
-struct page_pool *pp,
->         return n;
->  }
->
-> +/* Counts the returned chunks off their page pool, before the RX ring sh=
-ows
-> + * them and before the owner lets go of the queue, so the batch is empty
-> + * outside a NAPI poll. The page pool, and with it the provider, may go
-> + * once its chunks no longer count against it, so touch neither after th=
-at.
-> + */
-> +static void xsk_mp_flush_returned(struct xsk_mp *mp)
-> +{
-> +       struct page_pool *pp =3D mp->ret_pp;
-> +       u32 nr =3D mp->ret_nr;
-> +
-> +       if (!nr)
-> +               return;
-> +       mp->ret_pp =3D NULL;
-> +       mp->ret_nr =3D 0;
-> +       net_mp_release_page_pool(pp, nr);
-> +}
-> +
-> +/* A chunk that goes back to userspace no longer counts against its page
-> + * pool, so that chunks that userspace keeps hold no old page pool of a
-> + * restarted queue alive. It keeps the page pool info, see
-> + * xsk_mp_take_fill(). Returns count off their page pool in batches, see
-> + * xsk_mp_flush_returned().
-> + */
-> +static void xsk_mp_returned(struct xsk_mp *mp, struct net_iov *niov)
-> +{
-> +       struct page_pool *pp =3D netmem_get_pp(net_iov_to_netmem(niov));
-> +
-> +       if (pp !=3D mp->ret_pp) {
-> +               xsk_mp_flush_returned(mp);
-> +               mp->ret_pp =3D pp;
-> +       }
-> +       mp->ret_nr++;
-> +}
-> +
-> +/* Gives @niov back on an empty RX descriptor. The device let go of it a=
-fter
-> + * the socket dropped its references, so this comes after the descriptor=
-s
-> + * of its buffers, and the room that the receive path keeps for it is th=
-ere,
-> + * unless userspace moved the consumer back, which costs it only its own
-> + * descriptors.
-> + */
-> +static void xsk_mp_return(struct xsk_mp *mp, struct xdp_sock *xs,
-> +                         struct net_iov *niov)
-> +{
-> +       xsk_mp_returned(mp, niov);
-> +       mp->owed--;
-> +       /* Pairs with xsk_mp_take_fill() */
-> +       smp_store_release(&niov->mp_state, XSK_MP_USER);
-> +       __xskq_prod_reserve_desc(xs->rx, (u64)net_iov_idx(niov) << PAGE_S=
-HIFT,
-> +                                0, XDP_RX_CHUNK_RETURNED);
-> +}
-> +
-> +/* Shows what the owner put on the RX ring outside the flush of a poll *=
-/
-> +static void xsk_mp_publish(struct xsk_mp *mp, struct xdp_sock *xs)
-> +{
-> +       xsk_mp_flush_returned(mp);
-> +       xskq_prod_submit(xs->rx);
-> +       xs->sk.sk_data_ready(&xs->sk);
-> +}
-> +
-> +/* Drops the reference of the buffer of @niov that the socket took at th=
-e
-> + * last RX descriptor. Only the owner of the queue changes the count of =
-a
-> + * chunk that delivers to the socket, so this needs no atomic.
-> + */
-> +static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
-> +                           struct net_iov *niov)
-> +{
-> +       struct xdp_rxtx_ring *ring;
-> +       atomic_long_t *count;
-> +       long left;
-> +
-> +       count =3D netmem_get_pp_ref_count_ref(net_iov_to_netmem(niov));
-> +       left =3D atomic_long_read(count) - 1;
-> +       if (left > 0) {
-> +               /* The device still uses it: its last put hands it off, o=
-nto
-> +                * a descriptor that the RX ring keeps room for
-> +                */
-> +               atomic_long_set(count, left);
-> +               if (!niov->mp_hand_off) {
-> +                       niov->mp_hand_off =3D 1;
-> +                       mp->owed++;
-> +               }
-> +               return;
-> +       }
-> +
-> +       /* Free: back to userspace with this descriptor, with the count o=
-f a
-> +        * free netmem
-> +        */
-> +       atomic_long_set(count, 1);
-> +       mp->owed -=3D niov->mp_hand_off;
-> +       niov->mp_hand_off =3D 0;
-> +       xsk_mp_returned(mp, niov);
-> +       /* Pairs with xsk_mp_take_fill() */
-> +       smp_store_release(&niov->mp_state, XSK_MP_USER);
-> +       ring =3D (struct xdp_rxtx_ring *)xs->rx->ring;
-> +       ring->desc[(xs->rx->cached_prod - 1) & xs->rx->ring_mask].options=
- |=3D
-> +               XDP_RX_CHUNK_RETURNED;
-> +}
-> +
->  static netmem_ref xsk_mp_alloc_netmems(struct page_pool *pp, gfp_t gfp)
->  {
->         struct xsk_mp *mp =3D pp->mp_priv;
-> @@ -238,6 +375,23 @@ static bool xsk_mp_release_netmem(struct page_pool *=
-pp, netmem_ref netmem)
->         return false;
->  }
->
-> +/* The last put of a chunk with a buffer in userspace, by the owner of t=
-he
-> + * queue: the chunk goes back to userspace
-> + */
-> +static bool xsk_mp_hand_off(struct page_pool *pp, netmem_ref netmem)
-> +{
-> +       struct net_iov *niov =3D netmem_to_net_iov(netmem);
-> +       struct xsk_mp *mp =3D pp->mp_priv;
-> +       struct xdp_sock *xs;
-> +
-> +       niov->mp_hand_off =3D 0;
-> +       /* A buffer of the chunk reached the socket, which stays */
-> +       xs =3D READ_ONCE(mp->xs);
-> +       xsk_mp_return(mp, xs, niov);
-> +       xsk_mp_publish(mp, xs);
-> +       return true;
-> +}
-> +
->  static int xsk_mp_nl_fill(void *mp_priv, struct sk_buff *rsp,
->                           struct netdev_rx_queue *rxq)
->  {
-> @@ -272,6 +426,7 @@ static void xsk_mp_uninstall(void *mp_priv, struct ne=
-tdev_rx_queue *rxq)
->  static const struct memory_provider_ops xsk_mp_ops =3D {
->         .alloc_netmems  =3D xsk_mp_alloc_netmems,
->         .release_netmem =3D xsk_mp_release_netmem,
-> +       .hand_off       =3D xsk_mp_hand_off,
->         .init           =3D xsk_mp_init,
->         .destroy        =3D xsk_mp_destroy,
->         .nl_fill        =3D xsk_mp_nl_fill,
-> @@ -424,6 +579,27 @@ int xsk_mp_bind(struct xsk_buff_pool *pool, struct n=
-et_device *dev,
->         return 0;
->  }
->
-> +/* The first socket with an RX ring receives; others sharing the pool,
-> + * such as TX-only sockets, do not.
-> + *
-> + * Context: RTNL and the instance lock of the device
-> + */
-> +void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs)
-> +{
-> +       if (xs->rx && !mp->xs) {
-> +               /* The NAPI acquires the socket once it is set up */
-> +               smp_store_release(&mp->xs, xs);
-> +       }
-> +}
-> +
-> +/* The receiving socket, if any.
-> + * Context: RTNL and the instance lock of the device
-> + */
-> +struct xdp_sock *xsk_mp_sock(struct xsk_mp *mp)
-> +{
-> +       return mp->xs;
-> +}
-> +
->  /* Context: RTNL and the instance lock of the device */
->  void xsk_mp_unbind(struct xsk_buff_pool *pool)
->  {
-> @@ -441,3 +617,168 @@ void xsk_mp_unbind(struct xsk_buff_pool *pool)
->                 netif_close(pool->netdev);
->         xsk_mp_detach(pool);
->  }
-> +
-> +/* The net_iov of @netmem if it is one of ours; tells by its address */
-> +static struct net_iov *xsk_mp_niov(struct xsk_mp *mp, netmem_ref netmem)
-> +{
-> +       struct net_iov *niov;
-> +
-> +       if (!netmem_is_net_iov(netmem))
-> +               return NULL;
-> +       niov =3D netmem_to_net_iov(netmem);
-> +       if ((unsigned long)(niov - mp->area.niovs) >=3D mp->area.num_niov=
-s)
-> +               return NULL;
-> +       return niov;
-> +}
-> +
-> +/* Puts the buffers of a packet on the RX ring, one descriptor each, wit=
-h
-> + * the metadata of the program in front of the first. Returns 0 if the s=
-ocket
-> + * took them.
-> + */
-> +static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
-> +                     struct xdp_buff *xdp)
-> +{
-> +       u32 i, n, k, len, hlen, nr_frags =3D 0, headroom;
-> +       struct skb_shared_info *sinfo;
-> +       struct net_iov *niov, *hniov;
-> +       const skb_frag_t *frag;
-> +       netmem_ref netmem;
-> +       u32 metalen =3D 0;
-> +       bool head_desc;
-> +       u64 addr, off;
-> +
-> +       sinfo =3D xdp_get_shared_info_from_buff(xdp);
-> +       if (xdp_buff_has_frags(xdp))
-> +               nr_frags =3D sinfo->nr_frags;
-> +
-> +       /* The head sits in the UMEM mapping. It is empty when the device
-> +        * puts every byte in fragments, as mlx5 does for a nonlinear RQ.
-> +        */
-> +       off =3D (u8 *)xdp->data - (u8 *)mp->area.xdp_vaddr;
-> +       if (off >=3D (u64)mp->area.num_niovs << PAGE_SHIFT)
-> +               goto drop;
-> +       hniov =3D &mp->area.niovs[off >> PAGE_SHIFT];
-> +       hlen =3D xdp->data_end - xdp->data;
-> +       if ((off & ~PAGE_MASK) + hlen > PAGE_SIZE)
-> +               goto drop;
-> +       headroom =3D min_t(u64, off & ~PAGE_MASK,
-> +                        xdp->data - xdp->data_hard_start);
-> +
-> +       if (!hlen && !nr_frags)
-> +               goto drop;
-> +
-> +       /* The program put metadata in front of the head, which must be t=
-he
-> +        * first buffer, within its chunk
-> +        */
-> +       if (!xdp_data_meta_unsupported(xdp))
-> +               metalen =3D xdp->data - xdp->data_meta;
-> +       if (metalen > headroom)
-> +               goto drop;
-> +
-> +       /* An empty head reaches the socket only with metadata in front o=
-f
-> +        * it, as a descriptor of length zero that XDP_PKT_CONTD chains t=
-o
-> +        * the data. Without metadata it holds nothing the socket wants.
-> +        */
-> +       head_desc =3D hlen || metalen;
-> +       n =3D nr_frags + head_desc;
-> +       if (n > 1 && !xs->sg)
-> +               goto drop;
-> +
-> +       for (i =3D 0; i < nr_frags; i++)
-> +               if (!xsk_mp_niov(mp, skb_frag_netmem(&sinfo->frags[i])))
-> +                       goto drop;
-> +
-> +       /* Room for the packet, and for a return of every chunk that the
-> +        * kernel owes after it, so returns never wait: those it owes, an=
-d one
-> +        * per buffer, as the device may keep the chunk of each
-> +        */
-> +       k =3D 2 * n + mp->owed;
-> +       if (xskq_prod_nb_free(xs->rx, k) < k) {
-> +               xs->rx_queue_full++;
-> +               return -ENOBUFS;
-> +       }
-> +
-> +       /* Puts nothing, so no return lands between the descriptors */
-> +       for (i =3D 0; i < n; i++) {
-> +               if (head_desc && !i) {
-> +                       niov =3D hniov;
-> +                       addr =3D off;
-> +                       len =3D hlen;
-> +               } else {
-> +                       frag =3D &sinfo->frags[i - head_desc];
-> +                       niov =3D netmem_to_net_iov(skb_frag_netmem(frag))=
-;
-> +                       addr =3D ((u64)(niov - mp->area.niovs) << PAGE_SH=
-IFT) +
-> +                              skb_frag_off(frag);
-> +                       len =3D skb_frag_size(frag);
-> +               }
-> +               __xskq_prod_reserve_desc(xs->rx, addr, len,
-> +                                        i + 1 < n ? XDP_PKT_CONTD : 0);
-> +               xsk_mp_drop_buf(mp, xs, niov);
-> +       }
-> +
-> +       if (!head_desc) {
-> +               netmem =3D net_iov_to_netmem(hniov);
-> +               page_pool_put_netmem(netmem_get_pp(netmem), netmem, -1, f=
-alse);
-> +       }
-> +       return 0;
-> +
-> +drop:
-> +       xs->rx_dropped++;
-> +       return -EINVAL;
-> +}
-> +
-> +/**
-> + * xsk_mp_flush - give back chunks at the end of a NAPI poll
-> + * @mp: provider of a socket that received in this poll
-> + *
-> + * Context: the queue NAPI, from xdp_do_flush(), before the RX ring is
-> + * submitted.
-> + */
-> +void xsk_mp_flush(struct xsk_mp *mp)
-> +{
-> +       xsk_mp_flush_returned(mp);
-> +}
-> +
-> +/**
-> + * xsk_mp_redirect - deliver an XDP-only buffer to a socket of its queue
-> + * @xdp: XDP-only buffer, see xdp_buff_is_xdp_only()
-> + * @map_type: map of the redirect
-> + * @fwd: target of the redirect
-> + *
-> + * The target must be the receiving socket of the queue in an XSKMAP.
-> + * Other maps cannot take XDP-only buffers.
-> + *
-> + * Context: the queue NAPI, from xdp_do_redirect().
-> + * Return: 0 if the socket took the buffer.
-> + */
-> +int xsk_mp_redirect(struct xdp_buff *xdp, enum bpf_map_type map_type,
-> +                   void *fwd)
-> +{
-> +       struct net_iov_area *area =3D xdp->rxq->xdp_only_area;
-> +       struct xdp_sock *xs;
-> +       struct xsk_mp *mp;
-> +       int err;
-> +
-> +       /* Set for every queue with an AF_XDP memory provider, see
-> +        * PP_FLAG_ALLOW_XDP_ONLY_NETMEM
-> +        */
-> +       if (unlikely(!area))
-> +               return -EINVAL;
-> +       mp =3D container_of(area, struct xsk_mp, area);
-> +
-> +       if (map_type !=3D BPF_MAP_TYPE_XSKMAP)
-> +               return -EOPNOTSUPP;
-> +
-> +       /* Pairs with xsk_mp_add_sock() */
-> +       xs =3D smp_load_acquire(&mp->xs);
-> +       if (unlikely(!xs || xs !=3D fwd))
-> +               return -EINVAL;
-> +
-> +       err =3D xsk_mp_rcv(mp, xs, xdp);
-> +       if (err)
-> +               return err;
-> +
-> +       if (!xs->flush_node.prev)
-> +               list_add(&xs->flush_node, bpf_net_ctx_get_xskmap_flush_li=
-st());
-> +       return 0;
-> +}
-> diff --git a/net/xdp/xsk_mp.h b/net/xdp/xsk_mp.h
-> index e6c965bd3b2c..46d73fdb40a1 100644
-> --- a/net/xdp/xsk_mp.h
-> +++ b/net/xdp/xsk_mp.h
-> @@ -5,10 +5,15 @@
->  #define XSK_MP_H_
->
->  struct net_device;
-> +struct xdp_sock;
->  struct xsk_buff_pool;
-> +struct xsk_mp;
->
->  int xsk_mp_bind(struct xsk_buff_pool *pool, struct net_device *dev,
->                 u16 queue_id, u16 flags);
->  void xsk_mp_unbind(struct xsk_buff_pool *pool);
-> +void xsk_mp_flush(struct xsk_mp *mp);
-> +void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs);
-> +struct xdp_sock *xsk_mp_sock(struct xsk_mp *mp);
->
->  #endif /* XSK_MP_H_ */
-> diff --git a/tools/include/uapi/linux/if_xdp.h b/tools/include/uapi/linux=
-/if_xdp.h
-> index 60f01759a1d4..a319e8d83a97 100644
-> --- a/tools/include/uapi/linux/if_xdp.h
-> +++ b/tools/include/uapi/linux/if_xdp.h
-> @@ -47,9 +47,12 @@
->
->  /* With explicit return, the kernel and the driver decide where packets
->   * land in a chunk, how many share it and the headroom: userspace only
-> - * supplies chunks on FILL. An RX descriptor does not give its chunk
-> - * back, and a packet may span chunks. Needs aligned page-sized chunks
-> - * and no headroom.
-> + * supplies chunks on FILL, and a packet may span chunks. Receiving a
-> + * buffer does not give its chunk back. A chunk is userspace's again
-> + * once an RX descriptor carries XDP_RX_CHUNK_RETURNED for it, or,
-> + * without a descriptor, when the receiving socket closes or the UMEM
-> + * stops backing the queue. Needs aligned page-sized chunks and no
-> + * headroom.
->   */
->  #define XDP_UMEM_EXPLICIT_RETURN       (1 << 4)
->
-> @@ -182,12 +185,20 @@ struct xdp_desc {
->
->  /* Flag indicating that the packet continues with the buffer pointed out=
- by the
->   * next frame in the ring. The end of the packet is signalled by setting=
- this
-> - * bit to zero. For single buffer packets, every descriptor has 'options=
-' set
-> - * to 0 and this maintains backward compatibility.
-> + * bit to zero. Single buffer packets never set it, and this maintains
-> + * backward compatibility.
->   */
->  #define XDP_PKT_CONTD (1 << 0)
->
->  /* TX packet carries valid metadata. */
->  #define XDP_TX_METADATA (1 << 1)
->
-> +/* Flag on an RX descriptor of an XDP_UMEM_EXPLICIT_RETURN UMEM: the
-> + * kernel is done with the UMEM chunk of the descriptor, and puts nothin=
-g
-> + * more in it. The chunk is userspace's again. An empty descriptor at th=
-e
-> + * chunk carries only this flag, when the device let go of the chunk aft=
-er
-> + * its last buffer.
-> + */
-> +#define XDP_RX_CHUNK_RETURNED (1 << 2)
-> +
->  #endif /* _UAPI_LINUX_IF_XDP_H */
-> --
-> 2.56.1
->
->
+I haven't looked at the patches yet. The idea of storing traceability
+information in kallsyms sounds reasonable to me, but it would also
+require quite amout of rework. I think Steven should comment on that.
+
+Regards
+Stanislaw
+
