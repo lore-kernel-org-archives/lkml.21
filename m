@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729065;
-	b=reduWNEoozlEDrH/0+iQSNljmCbLa+2YqWZqSDmxXYIYhChd3HL0bVnUAug0hyQtMqRc
-	 RoKy30CvM+82ljzmMqE1GJ5bW0PsnPeFSYcMMswuNATLii8G6IUzFzZWSLysYCt6ray/q
-	 OvULdQB0gGOPr1MBi23Oi7kweaH12H45EslNn+HPaxMGzwGwElZ/0qsdFkzqKwX24ebDh
-	 KrF+J8Gtj/+Afnw465xZkNgqBlpDfptXkzq1M7kp9ijDq6jkLGOdOgrr+vwiTqXveoZNe
-	 ImObW37+YKlrstMMtgqfc2C3MdqyssZmgSHHBusXKRLOIofhwTsJgBxH5dcML4oOKMg==
+	t=1796729109;
+	b=fU9/IL2Tdlq07xyQd7zmRaJ1L/sXsiBI7JOMjY5abJm8lyxBrBiKx6g+CDbQerVP558T
+	 xcuIVWZYrc804+4BzwUjMLJdNuckmShLhNoz+QbIQOcpu7taEN04C1gEvChdw4MZd1VPx
+	 bPBByQOB17aXCmY0M/bG3q2Dk/r2BuS9Dfdzj7YGh/j+nOHJlolm98kjUisqID6/U3AWO
+	 c4vUydSIru29b+cg66m/F2niWuybCVS1FCsUdEfrc0+g6POgynGz06+uxuMT6HGw2xYgj
+	 IQc95Q3FE840Omns4hqpgf/n/ufNL9sijvnS++TC3+ohnvyMT7Jme/SAlndG94OxUNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729065;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qCWghmbVE4WW3qjtBWoolmKD5nAzrkzkzDfYYghXXj4=;
-	b=ZScR7ZaZc7V3i7svzn83ZJHI2HVt2P4MJrxM9b18ma283twYajYH8Xcf9trQI+Dz78t/
-	 Hsj01u9i6phheSsjJBZLJsAcIGe96NlFxa4fCUuw+KV9vootx1xJnE3sRRfu+Qtnbyas5
-	 l7p8b02brHnyya8UpshNhiOxc31xDU+eoN9nwu+QtA2hgoEyTC+sMa1CAL5qjGoUdtWL+
-	 vGYDBzfjyK5xbCH5P81nS9NzDO3jde9fXyBfcPWIdm1f9Rbaj8jnzZfflYxv/bkG16+V4
-	 QU+uATutYjzkhQDrkZ43ceFS+Llsksk/3uZ/KNJs+Mx30tZjErbG41NKCJcZlexqScQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729109;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=9wuRGp0p9Sj/+HRF4FBUEE+jXmErMDeFD90DxQCfWNI=;
+	b=q5OzBTMrF07uc5hhcnerx1MXQkEb59jJz5toXOxjTsfkneTkKa9ZgLsMImjaDTC6lQ8V
+	 2GuoLRCcXXLy5mqyXuJ8T9gHe68IA8FsmSxnsuwkdIDZmLJmSzKhWyD3mkg/v5vPk1hUe
+	 lNdhrV6cqmvqzFlmL+6w3W7IgoLPOWSmk7SRougImqFySPe/bVMGQp8eCnt6uNyI19e3S
+	 4sgBgrxN733hveYBEpapluv57BsLgUfyjhI7PgOCePPDBqV2H2HW33gR1v1R5WjoVI6AU
+	 +0FDhfwY4/s9Dyfg5MlyF7JYFDLOd7XItggvy1bQs0ELPcT1rNgvxTmUN5ENvQtf7pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ccKRTROx;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SGxZpCOE;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5534606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5534606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3878F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:25:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3878F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ccKRTROx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=qCWg
-	hmbVE4WW3qjtBWoolmKD5nAzrkzkzDfYYghXXj4=; b=ccKRTROx4m9UL1EiuPLi
-	FlpP+8wVnQ7Jl6JO4zseWc6h5uRL2HMiJqMpm47aKG3TY7fH1Ni+A2eX6XmmpqXt
-	apPY0Ev5fjk48XAQEs8vlSgb0Wc62/5ZFfu0mPGxymGzJNubuchHfO5ZL7TT0ftd
-	h0gg9waDgJrR499wxZsKRnv/1xyddf6qprcfPw689IG7Zi/vmkd7A7AV2SaPhhZZ
-	HuwMcNuQFwVzIjYvS/9JGFO4FHQarNk6Mz+uxHf5w0YXWOl9mZ3jdrTKf0gfyAGE
-	WbL8B7iXR78QruSdei8i/6i2vEwp6Hb1iixaFcda7cI/OA1ARmNGohFd2Dj22j1K
-	kQ==
-Received: (qmail 2281885 invoked from network); 8 Dec 2026 12:24:19 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 12:24:19 +0100
-X-UD-Smtp-Session: l3s3148p1@XlNQlR1iBNYujnsb
-Date: Tue, 8 Dec 2026 12:24:18 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-Subject: Re: [PATCH v4 3/3] mmc: renesas_sdhi: Add RZ/G3L HS400 support
-Message-ID: <axfo3h-II5TwE40T@shikoro>
-References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
- <20261124-sdhi_hs400-v4-3-df452ccd9bca@bp.renesas.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SGxZpCOE
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so32137745e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:25:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796729107; x=1797333907; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9wuRGp0p9Sj/+HRF4FBUEE+jXmErMDeFD90DxQCfWNI=;
+        b=SGxZpCOE0TDCIyti9Zd5efbELa2zu1iqj8CEWUD3k5Zubw4pWDhfnuBbnoAk898OGR
+         PFGImwVn8CS1AMhGJ8a85s2EiFZf+qir8ybMulFZMZuivlZDg07XqN6ODv5B3iFrSPDv
+         yA1e7lUQLhmcUa2CMOz+3Uqm93uA6XLAkyXopad9ZOfi/zn2i6xL1dC7s2eOSTPFaUQm
+         l7ZLokRddvQgoJQkzmqExWg8173DrjJ3oqBawse6+lWu4YMD0HKztrcE8CyLbSA5hqfn
+         KjBSQjH8uzlPFGCBVi6f+MnfdgBnsCulf0yMH1mER2t84pWUSWUFXVluREwTg3ybLPlp
+         MO6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796729107; x=1797333907;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9wuRGp0p9Sj/+HRF4FBUEE+jXmErMDeFD90DxQCfWNI=;
+        b=B44gLnyoaNm3iioqm/LHfsqBqWAdz0EHWyPqx5k89488H6Jwtkh5/GMuq+m15uErao
+         WYLbfPgPltBymXw05tOcegvOdVF3eKRqX1UzxLT5yjDuDG0guirJEXhipZtNdo+CYQnQ
+         6qeNfc9SqcQK69J/fIxM7YzwsTjTc3UOxjY9dsqknjQTD+/LncV3bAxUYLNsIAO0VqX7
+         9CrnAGUQKr7g5RYTZKHpoGRPuUEi9jqnatBM7daRyDzGvbu33xGLmnKjN2ikHLELCD/X
+         aKWJQKU4O9TuUzH8L22XtdHvgxX0WDoLr7MRktbtzKf5FiyRSgh3C6+x+A13b5TB6R7l
+         n6WQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqn1EpysHt+3vj8pfkNWb1pqnn3JxzGJtOxHLhKXE++xCKLYLJbEnBgJuziwvr2ZHY6i9VcVVOl2izyUY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QEUsLUBbsUb1cmeVMY/RGQnTCFKOojRgg8l8vvpJAOTanaS2w
+	8yzB7SGBS1YFR26hyqxO2PnzHy378EdzWE0Fv64/e4ScLkRbLCPiA7q7yhxFq1TfT3w=
+X-Gm-Gg: AZFdTZcg792lZLQtA5ZMaOHCdXJhhtrUMPuqB9vSjiMq93p0iR0CDviPyjPwRD+uENb
+	+IE9XXcUS62MwNRCisx0dZndNvTavXJ3z/YHIsw2Tvr9J6tUIxeHpDI4RnuxgHjPJIduZZpJ8kI
+	V+Gcc9iFb9sZTvY3B//2i26cZWYq8Vaux06QglN6dxPK28EnrMFDTqvLJafuzkM6E5yKyPpAqDt
+	Dz5jN/WTtg3fN2LLY5F+qixXtxPuDUSIXw5/zzOU3glQiYEYvwdu+c8PT4CerNS4Q3rKQGiSI6k
+	+MU7vqgOSdKoBdtnEU7HeB3lpzeicoiMVjFM07ErFl106KamV4kcUiPcejOLY8JDnCVkHb2oB7O
+	Wau2gjoZ/Yae54kx3/4abGlwIB6d1un/BTbNHpQ6hGi5b1T5PvKbJHwkr2Dpysq0MEeO+jlUgDD
+	LayxlW5+zaUZGiSDf8LR7C0/YUijUB9u6YAU411pw2xQYYO0y9N/xN8HknWKkgbSVraqUJftACi
+	zWQD/MxX54vinFLQ3ViI6pKtC2G+9ZJogb/zFcAU6VMI78doXUlYqSxaqyBUW9xhcsPc/iSupni
+	rqEeC0T4i5FuAxkcTuDSgelKmjY1SSKKcfMyv6YVjmdMXPhWyYnrtUu54/GtBmi/tmh8eNeM
+X-Received: by 2002:a05:600d:6507:10b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bbeb8d49a8mr179568915e9.19.1796729106508;
+        Tue, 08 Dec 2026 03:25:06 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bf67acsm72085615e9.13.2026.12.08.03.25.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:25:06 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: [PATCH v3 0/2] clk: qcom: add SM8650 LPASS core & audio clock
+ controllers
+Date: Tue, 08 Dec 2026 12:25:02 +0100
+Message-Id: <20261208-topic-sm8650-el2-clks-v3-0-04b203eaaed8@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,53 +93,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pubMtLNjbcZBKAgt"
-Content-Disposition: inline
-In-Reply-To: <20261124-sdhi_hs400-v4-3-df452ccd9bca@bp.renesas.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAA7pF2sC/33OTQ7CIBAF4Ks0rMXwV1pdeQ/jgo7QorU0UImm6
+ d2FutGFLl/y5nszo6C91QHtixl5HW2wbkiBbwoEnRpaje05ZcQIk5RSjic3WsDhVsuSYN0zDP0
+ 1YJCgjGC8AlWhdDt6bexjdY+ndw735qJhylhudDZMzj/X4Uhz789GpJjgktbcSKWanYFDbwfl3
+ db5FmU/sg+BiR9fRpaYmtRSCKIZkN0XsyzLCwTS1LQPAQAA
+X-Change-ID: 20261113-topic-sm8650-el2-clks-c6caf4237ca7
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3066;
+ i=neil.armstrong@linaro.org; h=from:subject:message-id;
+ bh=JjZv8ep6uMYZuQtZruC3pAFNy8EZQmTZWhLqnqAGYJg=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrF+kQFJw6xdHMZI1Y3/MiYYmAEoonboq4tuPRCzZd
+ LkvW0sSJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxfpEAAKCRB33NvayMhJ0QI8EA
+ CKQ1kWH6dgyaxotRlevSMtlTwgkABIAQx7edvgJsC2UxwY9nXqyBKk6CPhPihMX4HRpSEi1U/sifnY
+ zSbyu+gL503tlgCdeTi1dsL2hY3dta/CSrWUHrAwKqXlJ8O3l+LJ7tDsJHEiwml69FcTqRSxBkuIwR
+ cui13vxEgkd5DtFRr3g7gnAks1fWZXEAnx6QEkEY1aiEgES1vHVQVDD0wk2lWDFLpFcy+d2zZR9yMz
+ tdp1I5JsNQdSrXSqpa9ZdqMmztMOeeL+oOmnQeteqQrbVXDZUkIQXJuSsz0c1ItvRKsfLl1V4Bm9hE
+ bTbcspgdC7XP1eJRC0kvr89qXBqawnLOEp8C7Yq4T+g7r3OYizITh0rNtiqyI7bmDwXcygWz9eAqfz
+ BWiFF6qBCy+wqmjZDlD2NXiz1ArkdPbCqL7C0jFV5mEEqjb57yEnUoLjjcF0m/w7RUSHkqtceFQzIH
+ 2eFr2r43vK26QkocVGbptaItS4b8z4Z/NhnqTYr8jjryLqAsBbBbxtp9dlOIZ11wAym2RjIE5wMf4S
+ iJLFu2J2zTen9GAcJt1apBCfdMm5b2QMmMla8Ns7M2+gvT78k47x9jDi17E9cqqDHLdb0FjcBBG2Nd
+ a+b9PIEEQ8C9uo15lDZNcllfN9/pZog+s+Q63OGA2z+361soscqJ4QvNbSuw==
+X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
+ fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
---pubMtLNjbcZBKAgt
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This patchset is part of a serie adding the necessary plumbing to
+drive the SM8650 audio interfaces directly from Linux.
+This is required for boards like the Valve Deckard that boot Linux at EL2
+without the ADSP audio firmware, meaning the audio interfaces must be driven
+directly by the application processor through lpass-cpu.
 
-On Tue, Nov 24, 2026 at 04:31:21PM +0000, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->=20
-> Add HS400 support for the RZ/G3L SoC.
->=20
-> RZ/G3L needs a second HS400 enable register, SDm_SCC_HS400MODE2
-> (offset 0x020), alongside the existing TMPPORT2 path. Add a
-> TMIO_MMC_HS400MODE2 flag (bit 16) for controllers that need it.
->=20
-> RZ/G3L HS400 mode does not use internal divider and supports
-> only one divider value "0" in the SD_CLK_CTRL register.
->=20
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+This patchset is forked from the monoliothic v1 at [1].
 
-I am now reviewing this patch as well. But it might take until tomorrow
-because I need to look at it from different angles with breaks
-inbetween.
+Without the ADSP firmware, the LPASS clocks (MI2S bit clocks,
+codec macro MCLKs, LPM memory clocks) must be controlled by Linux.
 
+[1] https://patch.msgid.link/20261113-topic-sm8650-el2-v1-0-5183f6aab9fc@linaro.org
 
---pubMtLNjbcZBKAgt
-Content-Type: application/pgp-signature; name=signature.asc
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+---
+Changes in v3:
+- Moved the clk-names and top and only added minItems/maxItems in the if blocks
+- Fixed clk driver commit message
+- Fixed lpass_aon_cc_main_rcg_clk_src table
+- Fixed lpass_audio_cc_tx_mclk_wsa_clk/lpass_audio_cc_tx_mclk_rx_clk/lpass_audio_cc_tx_mclk_wsa2_clk parent
+- Link to v2: https://patch.msgid.link/20261124-topic-sm8650-el2-clks-v2-0-8086440e2c09@linaro.org
 
------BEGIN PGP SIGNATURE-----
+Changes in v2:
+- Fix qcom,sm8650-lpasscorecc.yaml example
+- Correct lpass_aon_cc_ext_if1_clk_src parent map
+- Add freq_tbl to lpass_aon_cc_main_rcg_clk_src
+- Drop comments
+- Drop useless lpass_aon_cc_tx_mclk_clk forward declaration
+- Add common probe for  lpass_audio & lpass_aon
+- Use correct PM macro
+- Use pm_ptr()
+- Unregister aon_cc if audio_cc fails to register
+- Fix corecc pll user_ctl_val and ops
+- Fix parent data index
+- Drop pm for lpasscorecc-sm8650
+- Unregister lpass_hm if lpass_core fails to register
+- Link to v1: https://patch.msgid.link/20261113-topic-sm8650-el2-v1-0-5183f6aab9fc@linaro.org
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX6N8ACgkQFA3kzBSg
-KbbciBAAmljEPgOqRW0W2mBfzqDlHX2e5hHQCg3MKg0g897GSbk7+f8ffyuz1Ars
-ENJoSoUCZfIBujHMVkZvXpQxL9NbZQ7WAzD82sZZ2FMeOtIjMHRG1pyvwtRiLRM2
-U6zEaiF+1W0EhyQrHq7JuDovl0TRMP78RZh9ohVVid9k1KphHyulXT0xCaPpw4lD
-GnyarWatieu3DVMb/oleULSK0xn8cCAGqfqTPHXjpdu+WoOeYVmBaPstWVzHvu18
-Sg0gqlQB7VcNk9fkFgqzoO5j5HzxcTeySYGKODFfkDuD369sfanpA5zY0B02Wwps
-Q6zFE26+CP1w7h1Nt17Eq1CEKN9C1kyx/CGaDpYh6vMmnhQuLBA/AC5LIEv/hQ0l
-iEbzy/REwY2TCNwG7izc2ytbT77gDahMUx4E1Vwct+YTFNbAtZXtmOWwvKfo3gKy
-Dre2+Y4Zwdx4qAquftCBHOZ4xJJISuM+khA9cSLEQzW3+AhGTzqi9OrGPsjQpxby
-IFkJyfwhoYPvxtsmu+AFCVXsPLerPtZKS0xEwwe7RjyrvqhM3OyurKZgL5BERX/X
-GkV6pKTVVNrQaZb6uoxLJKC9wvzVgwll2EMHtzZF/Ukh63paQ5uQMxdDPX5wBU+2
-C4emXgxn3CHuwG5TwXuJDZh88O7joUZ8/v+xHaIidhgeArzak3Y=
-=hrXK
------END PGP SIGNATURE-----
+To: Bjorn Andersson <andersson@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Stephen Boyd <sboyd@kernel.org>
+To: Brian Masney <bmasney+clk@redhat.com>
+To: Jerome Brunet <jbrunet+clk@baylibre.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-clk@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
---pubMtLNjbcZBKAgt--
+---
+Neil Armstrong (2):
+      dt-bindings: clock: qcom: add SM8650 LPASS core & audio clock controllers
+      clk: qcom: add SM8650 LPASS core & audio clock controllers
+
+ .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 174 +++++
+ drivers/clk/qcom/Kconfig                           |  12 +
+ drivers/clk/qcom/Makefile                          |   1 +
+ drivers/clk/qcom/lpassaudiocc-sm8650.c             | 766 +++++++++++++++++++++
+ drivers/clk/qcom/lpasscorecc-sm8650.c              | 506 ++++++++++++++
+ .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  47 ++
+ .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  30 +
+ 7 files changed, 1536 insertions(+)
+---
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+change-id: 20261113-topic-sm8650-el2-clks-c6caf4237ca7
+
+Best regards,
+--  
+Neil Armstrong <neil.armstrong@linaro.org>
+
