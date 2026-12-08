@@ -1,101 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796716635;
-	b=sxt1QjBdrdPQ7levQ4IR2oMJLaEYG5OOqZXxc24TWS1WgDFQmEBsG8pgNgh5LnGpPfhU
-	 UxVFe9wNX8D3xd3DZF6N5XEoJgMvDLt5AVb0u0E6zKiCXANPnGUFxlis+eegwtvEpyEPU
-	 ErwHj7mIC1CAbNdCmJhNNAG4+KDmpttb3coLn/Ll83Q6L2QK/T5+qnLLvMER1POteI/EE
-	 /QVgctctdVgyV1h71XeAwZ0tStv4wj89WnzwYTlMRL9CD552x2nXbqRxpPnS4CLCRAm0F
-	 p1sgr65MJo5OXA/H2Pwpv5OJwgdGFB/+NIEpEEX7L1qctDFGE44oZH3irJ07M8E5fmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716635;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=54Vy/K4KY/vxdV8S7aHLufRGTkdbhlX2nfq7CtfciXM=;
-	b=U6//nc/C8GTmA7wxs5m4Ni3mAuEd/vOlhdYVwN7JDE8e4YvmppThxomM5g7RnezP/b4T
-	 fonhLSMStFgTaN0H/nb6INe2dv2JP8fqMidjb2MBKrFtbwuHGzCrOqtPpEjRY7LIwUcOW
-	 rbHXKyExTqpJ/3GXOSBo6gU5suFBvn8KT3vS1rnCASV3z00M2lbPiQuXfZlNQCRHXjeHH
-	 ARhRpwZ01V2knCrzChgZncvm/9Nk+QDVCdRDsWVn6p51rFxzQppxkuBJvVihvuvMxT2nG
-	 asJOmGl13/D6F+lcCOLekieIpJDb+GX8a3NNtrzzpuA43DEMMT2bKW4sSoRj4VMYHfg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A+Oqa95A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796716637;
+	b=meguwznbV0UM+RcdLlAqb1TzMTL3pqlGl6FdyqDZpcil3MiosU71udEYc/F5yHRmNB6C
+	 7woE/+y6J2Go9MxObGjidn4irOSoAb7TQdz9/tfo1GDL/75tOmAp2Ri1/sslcg/DQKMJt
+	 V7Lu6t1XZsQud+QvfNrcDjlwplqA+OQbCwE4j6TbzaXRevKKedunopTB8zTV1oeAweZQM
+	 s1FlB6OjXa5xvBt1ZwZta4yEFyMS/DoCOhcpRsh5i6CYBH54pqu9yEs5c8FycC5LBHCsB
+	 iKww3KijSUWY53+WNPsorOarR38AW+tIe8u7kFRQjM8Vy0TWFC5SyeFJTy4kGk6MXUw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716637;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=YVVZMPsFkRSpCtzuOFQTp2qhf1eSDQ3W9H6JHW2ZseQ=;
+	b=Ck/MMB2NbPu6mFegx8zcE0n4ubST5rkRMrALDyI7qIwoSGeUl1F87FUr4/gHuU+LkGHM
+	 x4TGeBc2o9Vrzllgk0t8qRRsH4lOVw6NUuCGL4Sl/j4u7jV3NcuZoWhRcIIhdZi9qLahG
+	 42vE5GX2fcMLjcZ/hPHdFY3+6OeyMVf2fyGZSccgHDlyU0ESstne5Z9IGRSVQqXHY4ohc
+	 vPgg5eDTEZjpFYBHQ99tF8xRwqi8XpOLJ8q29pia+W9D7u/hRmsL9fQLBBBGqy9b8kFSW
+	 Gi0Z61iETvPGFZQm2YPCvKkn2MmSAbAJ/pA3PhC4RwPY5MzkrKZbQfNP+wyuw7D1GCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=i0nnEL5Q;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8F4606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:57:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF8F4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F46606A33F;
+	Tue,  8 Dec 2026 07:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F46606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A+Oqa95A
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so2576105e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:57:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796716633; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UzMQWGMP3pyXDkc454CBFhrNErw8J+Pun9iWveEZd6ofqP86VGQns7TY9CqTouXDOP
-         O42S7ANoEVXXTHZBthZ8ukxJu3tmsIOI2Lel8hEo2gAJf+3wcqB/MbJIoMPNL00QEPjR
-         rnUvf8S563J7PQgc/FHD3QzuoZKfr9rokF6tej5TqOm8wNQlwpgNcgzoVIwNFLBZKRF/
-         ip24F1I6+9uSeozTNSGbOMqU5Xo5b9TTR9gxBIi830Zcjw5Dki35R1tiXB/CyhUINSX9
-         3ZA0p/LRSDmjz69D7dhjY9LEDglae87U/KMQtWhHF+0hCZsbF753xxAqRBMV+iKR2O0k
-         vTsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=54Vy/K4KY/vxdV8S7aHLufRGTkdbhlX2nfq7CtfciXM=;
-        fh=Vs0PlM1dph25bwF4XEtbgHBF/0FbLr3XdZtpsEhAZbM=;
-        b=LokRCp3gIGx/4h1U9bh75z8hdQDel6uNCze8RhszizfuPfaXL+CRBeC9BY8auITcli
-         y6kuAKpyBB7ukG60XLhPlVZipy1I/6gRM2ywv1POpil9Jtxh7R2zgA9MnQbLmB4yg8Xz
-         QY7cwrvbTwHYSnkJo8Ki97l7yKXntJBPRGkTBYO0LEW9nLtpX0rU2++KGjjFqtfhQNuK
-         BLDLzOLDuyMJ0JLKP7jPUIFjkuDXrDmtEW9oI3/QLboQ4WBIX7IxrbYBLD+0q1hkQUHR
-         HAUb845LmItBTo0Ng9eJRscqMvZ4+C5QpVD0bQogzyMiqUIzkCi4oUUwGFVJfB6v//aL
-         J8QA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796716633; x=1797321433; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=54Vy/K4KY/vxdV8S7aHLufRGTkdbhlX2nfq7CtfciXM=;
-        b=A+Oqa95AW2l1D8Tsp+/fvz7r3Oc6CDF9CeQxmM0+HaXR4yge7x48bc+bo6nB6Fh5pq
-         ZC9JrI6qZkopX5d/l2lurfvpHG3LwGiwx8aFO/Gl53RDSd9P1oEYfqEvzLnYu/0OXpmX
-         eBXycC8m6GfgFksAsklhao6GoUfxg8lkmtTI2XbwIMsNFTP3nG3ti66ck0ZqngmQC47h
-         2HfHK+SeWvREB6oQtRINVG8NtbdBVRdgoYSjTIF4+DuUW5+9yoFbUgyjTsVDEffjg9Nj
-         ndSp0DAf1DzKUnvPpuM62DtKeeqsQi95sPhRxudey7DqNH/4F/UsOoxi+Jy6h3mFjZcu
-         6v8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796716633; x=1797321433;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=54Vy/K4KY/vxdV8S7aHLufRGTkdbhlX2nfq7CtfciXM=;
-        b=kRx0v+mVrGKnWifR98Z2EyZiQilAEnDy1YTSKZd/Qk8wgR8SaxY609ERrsfRULOfPy
-         XYdGJpMa/Rm+WLUaQmpyIoLZ1ypA8HmNRkYr0ip/gbCF3L8vM7mG/ww+A/l5JylAt1f8
-         FOudC14ULBMLs3FOJIyd+9Naih/AmlmJ2zMt2sRJ8SqMRgZUqHJAQFZJyiIL3da8hOxs
-         B9lWSFAvGJTQAwlL3lqTsBPrDXDG8iSgW1MVur7sQouup5zWQ3ZifFVqeqvSGk4x7SxV
-         vS9Z+oKHqO1DeQGuegJjTq2i3FpMHVxVmsiYQUCBMgWKqUIxqfGZnIp6vYuAxLuX6pG0
-         cObA==
-X-Forwarded-Encrypted: i=1; AL+hErF0xFIDZAIIU5CHl7plUaFKyucZHgZNwd5ylKt/ROHCjEX3+ftPg9+ZcETYJmYopXpMrhKL/asKCodXSRY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uyFDCL/qtk9nM4t0iOPKl9VH9loChQ3nByS28eplPbs81iqGN
-	f/UhG428Swd1v2+Ow3SOa+G09clxdieOHTA+niGTGo7VkcqCqCSszET/h4olOu16bxzx5PGCV1M
-	BhtMtecS4wVSHadUFP11I7UPl188U5SE=
-X-Gm-Gg: AZFdTZdy0D8XDYayYgphkcvmXZVJXa1xXXd5HH1OIsrmJcTXeZ2ypapvQW2NNK+MB1a
-	aETc5MznSOT/SvRg0Cl3Z/gKoRVx4dwi/ofLjPXhM6gmWrO4rhBt0c3f6Ni6QjPBucieUhX+Y+d
-	cUY2BkeSMUTpcbzq8FsIm1R4sV3MMGaYp1kUjAr+mxCHyA5M3FT5cQrL4rK5ZjVTj0IAEc2QWbg
-	tKtD4Repg0raA8vv987fLivek+0p2itpvj92QaQcX1pvJhhmBQby+LcTZIckYG8V0h03w9zxym/
-	ZdbSyZqnHNiH5c/a5BG90mFJRKfpqaH2y8Lord9y6uJMXh7PORox01zb6Gus9GKEQ0HwhffyvTb
-	zf2/rfLY7jjyPKxEwwOOMdU+qKPOSnw3m86QfNQAGM9YnCIeEMjIpiIRpF3Uq+6Sa+9e24wpWAs
-	Egi4PebX4naFHd4d9CMQ==
-X-Received: by 2002:a05:600c:4311:b0:4a0:20b4:ba93 with SMTP id
- 5b1f17b1804b1-4bc06bf0434mr25421505e9.16.1796716632415; Mon, 07 Dec 2026
- 23:57:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=i0nnEL5Q
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B805vRr3556809;
+	Tue, 8 Dec 2026 07:57:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=YVVZMPsFkRSpCtzuOFQTp2qhf1eSDQ
+	3W9H6JHW2ZseQ=; b=i0nnEL5QIM1C5ER7I5HbJqmn7XH2JVQNPAJFm6kKNwzmpF
+	dQMegYt5cuv+XNIzKcUdmW0F+O8qBkC2/avp/KqCbCxzxBfVFWXNkDvC6z/vo2wV
+	uP4duHUMzAkte6qhjmPK3crtLgpISbx0YxmukCthJB7RF3NiGpAQkcloPuVT0ckv
+	dWskXOUe+rrcLtoFC4XTt/zgCnZYwHZT6vcf88CXdqgsJx3SR3wGmP8CS1PYIeZo
+	HRQhFtqZ7Q/T40y8Ic/CoD7JCvip02IadYiso23Ndlp1Iwew4ipfL9neshsKmuNd
+	kBojQqI4K3ggCbhnM452385rq3Jm07TQqhR9UB1A==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71q9ss1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 07:57:00 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8320SX2272460;
+	Tue, 8 Dec 2026 07:57:00 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavsm3x-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 07:57:00 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B87uw4t51315088
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 07:56:58 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E86D52004B;
+	Tue,  8 Dec 2026 07:56:57 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3B85F20043;
+	Tue,  8 Dec 2026 07:56:55 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.218])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  8 Dec 2026 07:56:54 +0000 (GMT)
+Date: Tue, 8 Dec 2026 13:26:52 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 05/13] ext4: add support to track convert pending
+ ranges in ext4_map_blocks()
+Message-ID: <axe4RN8zVHrPnuYs@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-5-4106968e4d15@linux.ibm.com>
+ <3e5119b7-38d0-4ed7-a3d6-64fd8fccc468@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,232 +95,271 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
- <20261201161815.1637481-13-kunwu.chan@gmail.com> <186505af-83ed-4a4d-9c6f-27bc8257181f@paulmck-laptop>
-In-Reply-To: <186505af-83ed-4a4d-9c6f-27bc8257181f@paulmck-laptop>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Tue, 8 Dec 2026 15:56:59 +0800
-X-Gm-Features: Aa3M54qor251uEAUVgv1o92PvrKUeZ4jzsE4JbOCykXesGdnmEibuLBw8GonUJ8
-Message-ID: <CAN_Opa-hQHR1HBVG1_2AB2a_BYaOJpfo=_EhKSFn=Nwz955org@mail.gmail.com>
-Subject: Re: [PATCH 12/17] rcutorture: Check NMI coverage
-To: paulmck@kernel.org
-Cc: rcu@vger.kernel.org, dwmw2@infradead.org, jiangshanlai@gmail.com, 
-	josh@joshtriplett.org, work@onurozkan.dev, rostedt@goodmis.org, 
-	mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org, 
-	frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org, 
-	urezki@gmail.com, qiang.zhang@linux.dev, puranjay@kernel.org, 
-	shuah@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3e5119b7-38d0-4ed7-a3d6-64fd8fccc468@huaweicloud.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: Q21u_78eOyg1bc_q6Ss3ogqFHh04VftM
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX+cDAPTnBLbNl
+ 4v2o/KgRgldgfM5GFeKXq2kfPFKYq0MPwZUDs1s8Ue/26NO269dWbxWlR0ZnXkrQiTytjddzEVj
+ J7YCLKi+uvcw0ro5ogXCVqY2odJY8BuWKEKmzManTtd8UQFPloyLBudiRcACq+muWU1M+iN/L+a
+ o09RUM60oE8SpWHdB5G6elUuEbdB14jwq64xCJ7S34tr1T6mUH0BRv4J6wi4AQE61ATXrnF23Zj
+ ozfMYtlQpoWZXz2+m0bGfCX6EplEqUB3GfpDXr2F/sIXe/bCvkAX1Tys2uy53I6OmYjcq5JInr0
+ D8+SUSuJyf6YNw59Wg0g2RR1y0/z6VLSuM1TYH5L7nHvoUc7qQGk4cl5L3oZNAZ8N7EVUX1S+4b
+ 2vA6CKNHZ43QvMW1DipiZO5FHyznoNMec5EexbUkFmLOWyvm9NTgPVgJ5fkmmjVC3yE8Kf1HO6d
+ 1lMrFSTSPwtIJWfspuw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX8i5GyoyllWw6
+ hZkAUhoOC3peiBEki7BOr26xOn92vM36LVCbuaDeIA6YcWF3aa3UtlSlkUinFh/TfdseHpKPaXx
+ 5nXKfNxkw8JmjqkEeUQwD5fpM1Ct/wk=
+X-Proofpoint-GUID: 3kyQQAKaRUxyKvaNFmNBgnNAju9pKaIX
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b17b84c cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=bVL4W4IwKlRGFS4B0tUA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080026
 
-On Tue, Dec 8, 2026 at 3:20=E2=80=AFAM Paul E. McKenney <paulmck@kernel.org=
-> wrote:
->
-> On Wed, Dec 02, 2026 at 12:18:10AM +0800, Kunwu Chan wrote:
-> > Periodic statistics use printk continuations and can split across
-> > console lines. Emit a single NMI coverage summary after the perf
-> > events and statistics thread stop and the callback barrier completes.
-> >
-> > Require one valid summary followed by SUCCESS from the same flavor.
-> > Return 0 if the requested coverage is present or 4 if it is absent.
-> > Return 1 if the record is invalid or missing, or the run failed.
-> >
-> > Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+On Wed, Dec 02, 2026 at 07:03:03PM +0800, Zhang Yi wrote:
+> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
+> > Introduce a new get block flag to indicate that the caller is about to
+> > issue IO over unwritten ranges and hence wants them to be marked as
+> > convert pending. This allows upcoming changes to query such ranges before
+> > trying to zero them out in endio.
+> > 
+> > We need to be careful to always add the CONVERT_PENDING extent status entry
+> > under i_data_sem because the upcoming changes will use that sem to
+> > serialize with the endio zeroout path.
+> > 
+> > Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 > > ---
-> >  kernel/rcu/rcutorture.c                       | 22 ++++++
-> >  .../rcutorture/bin/kvm-recheck-nmi.sh         | 72 +++++++++++++++++++
-> >  2 files changed, 94 insertions(+)
-> >  create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-=
-nmi.sh
-> >
-> > diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-> > index 8905abe8725e..60c2f4cdccc6 100644
-> > --- a/kernel/rcu/rcutorture.c
-> > +++ b/kernel/rcu/rcutorture.c
-> > @@ -3468,6 +3468,27 @@ rcu_torture_stats_print(void)
-> >       writer_gp_snap =3D writer_gp;
-> >  }
-> >
-> > +/* Print one complete record after the NMI sources stop and callbacks =
-drain. */
-> > +static void rcu_torture_nmi_coverage_print(void)
-> > +{
-> > +     unsigned long count, samples =3D 0;
-> > +     unsigned int too_old =3D 0;
-> > +     int i;
-> > +
-> > +     for (i =3D 0; i < ARRAY_SIZE(rcu_torture_nmi_pipe); i++) {
-> > +             count =3D atomic_long_read(&rcu_torture_nmi_pipe[i]);
-> > +             samples +=3D count;
-> > +             if (i > 1 && count)
-> > +                     too_old =3D 1;
-> > +     }
-> > +     pr_alert("%s%s NMI coverage: reads=3D%lu samples=3D%lu too-old=3D=
-%u calls=3D%lu callbacks=3D%lu\n",
-> > +              torture_type, TORTURE_FLAG,
-> > +              (unsigned long)atomic_long_read(&n_rcu_torture_nmi_read)=
-,
-> > +              samples, too_old,
-> > +              (unsigned long)atomic_long_read(&n_rcu_torture_nmi_call)=
-,
-> > +              (unsigned long)atomic_long_read(&n_rcu_torture_nmi_cb));
-> > +}
+> >  fs/ext4/ext4.h              |  9 ++++++++-
+> >  fs/ext4/inode.c             | 23 +++++++++++++++++++++--
+> >  include/trace/events/ext4.h |  1 +
+> >  3 files changed, 30 insertions(+), 3 deletions(-)
+> > 
+> > diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+> > index 646c017dda1c..8cce99d68978 100644
+> > --- a/fs/ext4/ext4.h
+> > +++ b/fs/ext4/ext4.h
+> > @@ -748,6 +748,12 @@ struct ext4_new_flex_group_data {
+> >   */
+> >  #define EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF	0x1000
+> >  
+> > +/*
+> > + * This range will get converted from unwritten to written soon due to endio
+> > + * conversion.
+> > + */
+> > +#define EXT4_GET_BLOCKS_CONVERT_PENDING	0x2000
 > > +
 > >  /*
-> >   * Periodically prints torture statistics, if periodic statistics prin=
-ting
-> >   * was specified via the stat_interval module parameter.
-> > @@ -4730,6 +4751,7 @@ rcu_torture_cleanup(void)
-> >       rcu_torture_mem_dump_obj();
-> >
-> >       rcu_torture_stats_print();  /* -After- the stats thread is stoppe=
-d! */
-> > +     rcu_torture_nmi_coverage_print();
-> >
-> >       if (err_segs_recorded) {
-> >               pr_alert("Failure/close-call rcutorture reader segments:\=
-n");
-> > diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh =
-b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
-> > new file mode 100755
-> > index 000000000000..8a0e2fbc0660
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
-> > @@ -0,0 +1,72 @@
-> > +#!/bin/bash
-> > +# SPDX-License-Identifier: GPL-2.0-only
-> > +#
-> > +# Usage: kvm-recheck-nmi.sh resdir [readers|calls|both]
-> > +# Exit codes are 0 for coverage, 1 for failure, and 4 for untested.
->
-> Could you please expand on this?
->
-> As I understand it, the idea is to run this after a kvm.sh run in order
-> to check for proper testing of NMIs.  Although the "resdir" above could
-> be interpreted as implying this, it would be good to let the reader know
-> the intent.
-
-That's right. The guest can report SUCCESS even if the run didn't
-exercise the requested NMI path.
-
-rcutorture.c could check the same counters. I kept the coverage check
-on the host so the tester can choose readers, calls, or both after the
-run and check the same log without changing the normal torture result.
-
-The checker doesn't need a separate probe for guest NMI support. For
-example, suppose an NMI reader sampled a protected object but no
-callbacks were submitted from NMI. An otherwise clean run passes in
-readers mode and skips in both mode. The reader sample shows that an
-NMI occurred, and the missing callback submission explains the SKIP.
-
-I'll expand the script header in v2:
-
-# Check NMI coverage after a kvm.sh run.
-# Usage: kvm-recheck-nmi.sh resdir [readers|calls|both]
-#
-# Pass the scenario result directory containing console.log. rcutorture
-# prints the final counts after the NMI sources stop and pending callbacks
-# drain. The log must contain exactly one final NMI coverage summary
-# followed by SUCCESS from the same torture flavor.
-#
-# readers requires at least one protected object sampled from NMI.
-# calls requires at least one callback submitted from NMI and a matching
-# number of completions. both (the default) requires both.
-#
-# Exit 0 if a successful run has the requested coverage. Exit 4 (SKIP)
-# if the run succeeded with a valid summary but lacked that coverage.
-# SKIP alone does not tell us whether the guest supports NMIs. Exit 1
-# if the run failed, a required record is missing or invalid, or a
-# counter check failed.
-
-Thanks,
-Kunwu
-
->
-> Also, a natural question that someone reading this might ask is "wouldn't
-> this be smaller and simpler if incorporated directly into rcutorture.c?"
-> Presumably, the difficulty is making rcutorture.c work out whether the
-> system that it is running on supports NMIs.  But either way, *something*
-> needs to make this supports-NMIs determination.  How should the person
-> reading this comment header make this determination?
->
-> Or am I missing the purpose of this script?
->
->                                                         Thanx, Paul
->
-> > +# Author: Kunwu Chan <kunwu.chan@gmail.com>
+> >   * The bit position of these flags must not overlap with any of the
+> >   * EXT4_GET_BLOCKS_*.  They are used by ext4_find_extent(),
+> > @@ -766,7 +772,8 @@ struct ext4_new_flex_group_data {
+> >   */
+> >  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
+> >  				 EXT4_EX_NOFAIL |\
+> > -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
+> > +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
+> > +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
+> >  
+> >  /*
+> >   * Flags used by ext4_free_blocks
+> > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> > index f7fc5fb7e819..3e4c0e1396ab 100644
+> > --- a/fs/ext4/inode.c
+> > +++ b/fs/ext4/inode.c
+> > @@ -750,6 +750,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
+> >  
+> >  	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
+> >  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
+> > +	if (status == EXTENT_STATUS_UNWRITTEN &&
+> > +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
+> > +		status = EXTENT_STATUS_CONVERT_PENDING;
+> >  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
+> >  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
+> >  	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
+> > @@ -911,8 +914,17 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+> >  	}
+> >  
+> >  	/* If it is only a block(s) look up */
+> > -	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0)
+> > +	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0) {
+> > +		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
+> > +		    flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
+> > +		    !ext4_map_mark_convert_pending(inode, map)) {
+> > +			map->m_flags = 0;
+> > +			map->m_len = orig_mlen;
+> > +			goto create_retry;
+> > +		}
 > > +
-> > +resdir=3D"${1-}"
-> > +mode=3D"${2-both}"
-> > +case "$mode" in
-> > +readers|calls|both) ;;
-> > +*) echo "Usage: $0 resdir [readers|calls|both]" >&2; exit 1 ;;
-> > +esac
-> > +if test -z "$resdir" || test ! -f "$resdir/console.log" ||
-> > +   test ! -r "$resdir/console.log"
-> > +then
-> > +     echo "FAIL: unreadable console.log in $resdir" >&2
-> > +     exit 1
-> > +fi
-> > +
-> > +LC_ALL=3DC awk -v mode=3D"$mode" '
-> > +function fail(message) { print "FAIL: " message; exit 1 }
-> > +function skip(message) { print "SKIP: " message; exit 4 }
-> > +{
-> > +     sub(/\r$/, "")
-> > +     sub(/^\[[[:space:]]*[0-9]+\.[0-9]+\][[:space:]]*/, "")
-> > +     sub(/^\[[[:space:]]*[CT][0-9]+\][[:space:]]*/, "")
-> > +}
-> > +/printk messages dropped/ { dropped =3D 1 }
-> > +/^[^[:space:]]+-torture:[[:space:]]+NMI coverage:([[:space:]]|$)/ {
-> > +     if (++summaries !=3D 1 || results || NF !=3D 8 ||
-> > +         $4 !~ /^reads=3D(0|[1-9][0-9]*)$/ ||
-> > +         $5 !~ /^samples=3D(0|[1-9][0-9]*)$/ ||
-> > +         $6 !~ /^too-old=3D[01]$/ ||
-> > +         $7 !~ /^calls=3D(0|[1-9][0-9]*)$/ ||
-> > +         $8 !~ /^callbacks=3D(0|[1-9][0-9]*)$/) {
-> > +             malformed =3D 1
-> > +             next
-> > +     }
-> > +     flavor =3D $1
-> > +     reads =3D substr($4, 7)
-> > +     samples =3D substr($5, 9)
-> > +     too_old =3D ($6 =3D=3D "too-old=3D1")
-> > +     calls =3D substr($7, 7)
-> > +     callbacks =3D substr($8, 11)
-> > +}
-> > +/^[^[:space:]]+-torture:(---)?[[:space:]]+End of test:/ {
-> > +     result_flavor =3D $1
-> > +     sub(/---$/, "", result_flavor)
-> > +     if (++results !=3D 1 || result_flavor !=3D flavor || $5 !~ /^SUCC=
-ESS:?$/)
-> > +             bad_result =3D 1
-> > +}
-> > +END {
-> > +     if (dropped) fail("console reports dropped printk messages")
-> > +     if (!summaries) fail("missing final NMI coverage summary")
-> > +     if (malformed) fail("invalid, duplicate or misplaced NMI coverage=
- summary")
-> > +     if (bad_result || !results) fail("missing matching successful tes=
-t completion")
-> > +     if (too_old) fail("NMI reader observed a too-old object")
-> > +     # Compare decimal strings exactly, including counts beyond awk pr=
-ecision.
-> > +     if (length(samples) > length(reads) ||
-> > +         (length(samples) =3D=3D length(reads) && "n" samples > "n" re=
-ads))
-> > +             fail("NMI object samples exceed reader count")
-> > +     if (mode !=3D "readers" && "n" calls !=3D "n" callbacks)
-> > +             fail("NMI callback count differs after cleanup")
-> > +     if (mode !=3D "calls" && samples =3D=3D "0")
-> > +             skip("no protected object sampled from NMI")
-> > +     if (mode !=3D "readers" && calls =3D=3D "0")
-> > +             skip("no callback submitted from NMI")
-> > +     printf "PASS: NMI reads=3D%s object-samples=3D%s calls=3D%s callb=
-acks=3D%s\n", \
-> > +             reads, samples, calls, callbacks
-> > +}' < "$resdir/console.log"
-> > --
-> > 2.43.0
-> >
+> >  		return retval;
+> > +	}
+> >  
+> >  	/*
+> >  	 * Returns if the blocks have already allocated
+> > @@ -934,8 +946,15 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+> >  		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
+> >  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
+> >  			ret = check_block_validity(inode, map);
+> > -			if (!ret)
+> > +			if (!ret) {
+> > +				if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
+> > +				    !ext4_map_mark_convert_pending(inode, map)) {
+> > +					map->m_flags = 0;
+> > +					map->m_len = orig_mlen;
+> > +					goto create_retry;
+> > +				}
+> >  				map->m_flags |= EXT4_MAP_MAPPED;
+> > +			}
+> >  			goto out;
+> >  		}
+> >  	} else if (retval == 0) {
+> 
+> Hi Ojaswin,
+> 
+> Regarding the change in ext4_map_blocks(), maybe we can clean it up a
+> bit further. The current logic feels a little convoluted. For example,
+> something like the following, it would also let us drop the
+> ext4_map_mark_convert_pending() helper added in patch 4. What do you
+> think?
+
+Hey Zhang,
+
+Sure this consolidates the marking of convert pending to a single site.
+If you don't mind, I can pick this patch up with your co-developed-by in
+the next revision. Will that be okay?
+
+
+Regards,
+ojaswin
+
+> 
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 041b7d872604..5d0ba049dabe 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -796,7 +796,6 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+> 
+>  	KUNIT_STATIC_STUB_REDIRECT(ext4_map_blocks, handle, inode, map, flags);
+> 
+> -	map->m_flags = 0;
+>  	ext_debug(inode, "flag 0x%x, max_blocks %u, logical block %lu\n",
+>  		  flags, map->m_len, (unsigned long) map->m_lblk);
+> 
+> @@ -821,7 +820,9 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>  	else
+>  		ext4_check_map_extents_env(inode);
+> 
+> -create_retry:
+> +retry:
+> +	map->m_flags = 0;
+> +	map->m_len = orig_mlen;
+>  	/* Lookup extent status tree firstly */
+>  	if (ext4_es_lookup_extent(inode, map->m_lblk, NULL, &es, &map->m_seq)) {
+>  		if (ext4_es_is_written(&es) || ext4_es_is_unwritten(&es)) {
+> @@ -882,36 +883,53 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>  			goto out;
+>  	}
+> 
+> -	/* If it is only a block(s) look up */
+> -	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0)
+> +	/* It is only a block(s) look up */
+> +	if (!(flags & (EXT4_GET_BLOCKS_CREATE |
+> +		       EXT4_GET_BLOCKS_CONVERT_PENDING)))
+>  		return retval;
+> 
+> -	/*
+> -	 * Returns if the blocks have already allocated
+> -	 *
+> -	 * Note that if blocks have been preallocated
+> -	 * ext4_ext_map_blocks() returns with buffer head unmapped
+> -	 */
+> +	/* Got a written or unwritten extent. */
+>  	if (retval > 0) {
+> -		/*
+> -		 * If we need to convert written extent to unwritten or
+> -		 * convert unwritten extent to written, continue and do
+> -		 * the actual work in ext4_ext_map_blocks().
+> -		 */
+> -		if (map->m_flags & EXT4_MAP_MAPPED &&
+> -		    !(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
+> -			goto out;
+> -		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
+> -		    (flags & EXT4_GET_BLOCKS_UNWRIT_EXT) &&
+> +		if (map->m_flags & EXT4_MAP_MAPPED) {
+> +			/* Return if we don't convert blocks to unwritten. */
+> +			if (!(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
+> +				goto out;
+> +			goto create;
+> +		}
+> +
+> +		/* The caller accepts the unwritten mapping as-is. */
+> +		if ((flags & (EXT4_GET_BLOCKS_UNWRIT_EXT |
+> +			      EXT4_GET_BLOCKS_CONVERT_PENDING)) &&
+>  		    !(flags & (EXT4_GET_BLOCKS_CONVERT |
+>  			       EXT4_GET_BLOCKS_SPLIT_NOMERGE))) {
+> -			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
+>  			ret = check_block_validity(inode, map);
+> -			if (!ret)
+> +			if (ret)
+> +				goto out;
+> +
+> +			/*
+> +			 * If the tree changed since the lookup, the mapping
+> +			 * is stale and must be looked up again.
+> +			 */
+> +			if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING) {
+> +				down_read(&EXT4_I(inode)->i_data_sem);
+> +				if (map->m_seq !=
+> +				    READ_ONCE(EXT4_I(inode)->i_es_seq)) {
+> +					up_read(&EXT4_I(inode)->i_data_sem);
+> +					goto retry;
+> +				}
+> +				ext4_es_mark_convert_pending(inode, map->m_lblk,
+> +						map->m_len, map->m_pblk);
+> +				up_read(&EXT4_I(inode)->i_data_sem);
+> +			}
+> +
+> +			if (flags & EXT4_GET_BLOCKS_CREATE)
+>  				map->m_flags |= EXT4_MAP_MAPPED;
+>  			goto out;
+>  		}
+> +	/* Got a hole or delalloc extent. */
+>  	} else if (retval == 0) {
+> +		if (!(flags & EXT4_GET_BLOCKS_CREATE))
+> +			goto out;
+>  		/*
+>  		 * Do not allocate blocks for holes in the context of
+>  		 * data submission path.
+> @@ -920,6 +938,7 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>  			goto out;
+>  	}
+> 
+> +create:
+>  	if (!handle) {
+>  		handle = ext4_journal_start(inode, EXT4_HT_MAP_BLOCKS,
+>  				ext4_chunk_trans_blocks(inode, orig_mlen));
+> @@ -949,9 +968,7 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>  	 */
+>  	if (map->m_seq != READ_ONCE(EXT4_I(inode)->i_es_seq)) {
+>  		up_write(&EXT4_I(inode)->i_data_sem);
+> -		map->m_flags = 0;
+> -		map->m_len = orig_mlen;
+> -		goto create_retry;
+> +		goto retry;
+>  	}
+>  	retval = ext4_map_create_blocks(handle, inode, map, flags);
+>  	up_write((&EXT4_I(inode)->i_data_sem));
+> 
+> 
+> 
+> 
