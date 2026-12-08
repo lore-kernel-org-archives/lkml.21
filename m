@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734963;
-	b=M/39TEB8msVWHP9GzV96RBH67qi0ocfQc5OwREkgKh6YoUsj2WUOEXfXKGhoI2BReZ+q
-	 DuC0uZRjpZoH6wew/mdKQEtcAf1nArwIInXH8R3/NmR8sN/GYNBYZPNZn7b5pMi2oORGk
-	 UXWofnFbQIeHK5jSuxFVV623uvThV5oNgw9olW3gHQEJ5aA+/MyQVRvM/r5CtWZa4MFhj
-	 umfX1yVlbHsQxfWAAm9BX/F+Mt4QCU1q71c2/kITASi9fbpoI1xh9XKYOt5JyC+OQsvCm
-	 V87ryowROsV23v/zEKdQ5QRUAmavfBCAyKa/jIEDqUwq0/7g6PeV361ZXtmLW/ot3bQ==
+	t=1796735148;
+	b=GrKMZIVu0RJtLhwT26H3In6zXhZ5n4/CJNtVu//2zaU3VXjRzbH9Ss++vpJz2/Dx1VRe
+	 XcZmXjNjVzgji5NcCWlDNkZMJciasDrSqKvTV7cf0lRtiZwJAh/0BkXNdcfGhzj3BL4TT
+	 DwUhIYfYKJKR673VmloWU8Em3urB9YInk2hfUp1BVQ/HD9CaN+lnbq13lvH0UP5oHRxrs
+	 VgF//BWt4Qmjsd9k5LTIAhlzRx6MRkEhI3UOFyV8liKZsGV+mGDndIQ+PHNIayCvdA9eq
+	 yCHRFFaNjL1Ee39xfBVCQoelUJAhXo3bLRFl934f8296pFsvb6Ey4q4bAbLnEcrUGpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OHAH0XCdADyPGj6AQ77Axfi6sIniv32amsziOInj7Tk=;
-	b=KyH0UV3pMnG4NFqrKF1j0HGx4I/Yqi2wyRJ51bnzMpWawlSzjpyngXSZwIUOtrcUfCox
-	 JHh8OgTX5mK7RsWT8GfB+FfQlwMT9ZLpke+Gsq/XPkuKHM0DKnzo9JDp5Tc04bCKbgTa+
-	 YyLDha18oDQ58xYcMfVCvHA+3oS9R+fXsYpAq1oIaDVJFhg+IOu7wRukBe/AODtlZuPNm
-	 Swup7KTWjkCGHeJow6UueO1fMDuMWQ6PISocvX3rPGDZccY+07MSWSXf/E4WfrdYKQUW1
-	 mQtAs6o49vmMUOYTekZ/7G+IMi/FH6sWhRbRMBgQYi1OY+y2NlYO5WC+nNNqCLTyPmA==
+	bh=gFApXsVPD/P582qtseMMKUThw2HX9q38yYt8ZZjQOE8=;
+	b=vNVLkxZQbZuHaZyGaDJuvaad/PAU1OAVz5zOQFpwUhxr6w0AkuS2fXTrxmTo4w2Ebovr
+	 Vzz6quHK0OlDrIy8w2OikIrsrtJitN/7+99RiTA0kNeS9fqizKFc2bstYyXl9Y6hTOZSs
+	 ruVjqh5pznuNJ71Hway8mUHRKly4bPXhfbPm6ngFjfLC98btWJ02MDrHTNGOGAmh8/w3y
+	 LcTCDg6dBKnnIrPUQgU7dPKeoeHwEmNHlluGocptZBInVcZYEEA74TeQoJxuZP2+yhVL6
+	 BpeoS3jEYZLznv8uUOmLieVy1odKFI47oKrC1qp56a3i/J3V3epN2X0tereMOs5DT3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qEYc0A5X;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KnURX1g4;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6F2606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:02:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C6F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7C3606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:05:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B7C3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qEYc0A5X
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d60183f9so748773c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:02:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KnURX1g4
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so2080434a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:05:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796734961; x=1797339761; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OHAH0XCdADyPGj6AQ77Axfi6sIniv32amsziOInj7Tk=;
-        b=qEYc0A5X34r4ENrlxolmgQidz4EvgP5lGYlJZXMbC7I/bVMcjWB1YrshMc9hQYK+r7
-         BfcH6iWKjNpoH+tpOL700ZTfZJDeFhe3KLO3DhLGLRb9lCKGLd+OH1FOWtAePCE3KWmQ
-         VbKKoC+31ojv8/yenBxzxD7T6BhIOLz8IG1zXbm6m2ZXzkIbmpYRRgRpi1CtZ65pNvMg
-         zdsIQNMwxuMKIDcwi0RABp9vGHyoPYiro8xVIGIhaQhKUaKyIe1KgRwU8bJLusPoB0AK
-         JXA6dvBZxY/AE74apafxfd32lqEhB29ocYKl3oj0Oz/Kcods5EfZ0OkTcmnbLiqos9fE
-         AEXg==
+        d=gmail.com; s=20260707; t=1796735147; x=1797339947; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gFApXsVPD/P582qtseMMKUThw2HX9q38yYt8ZZjQOE8=;
+        b=KnURX1g4KuT4A8nej/jPPCEgIIq9rNSeYiBNAYCftXNwU7OAWo35MmM66rQ7qa5zEP
+         8XZnxQYkUxy9p8NznjAKPRyjIcdc4uqbCHkegA9nkHgzy/oEYj5dp4z2q2tMzAuS0iPp
+         yh8UYj7Nzrg9ExBQMnSArXf30C3aerAYSuq/Eb0GVPhSCVQ2V1ZGCjx39JB65KPnr3hM
+         yf/IfZKCbjXKLO35dXfJLwN0MpJoR9YwLUc3dKvAPZNyv9mtYDSQZTPXpyKV72VYB2Ym
+         3O9jF7GUSY/0eWPhKpAJoDPe31UhUcL9QwS1dmmKrmQV6Zfq7EPSg5gLs0y2kFA/ImAV
+         0WDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734961; x=1797339761;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796735147; x=1797339947;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OHAH0XCdADyPGj6AQ77Axfi6sIniv32amsziOInj7Tk=;
-        b=uqSPT6sbFyPkI1JHLdu1SeXBxKDZGTHFZPMWb0yVld6ZFdNkZLJAUThBB7YxpK/6uA
-         71rH3GhxEvGfohGOf8Okqmzjo5o2kUQicssUfmmAopW56n3jbgmKHpevf3lwfs1khs9N
-         dLs7nLED8dBGX0DIQIaGgDsOrqRSLjmby4h71RuyYvUOVFWzf2gQYr8yYj7yyk9KXFNk
-         b5uJKHRTAtubTLRt9hHs4cobShRSJgZzmdGF4xP7aAJql89OI1oriBX98FTJQUMslcYQ
-         PXwl9ZW/grua7neK2jdwtvGJ0YnsoB3m6XzXuVUSim3JJfLczRvnzsP4zYUOvGkRq0uu
-         raHw==
-X-Forwarded-Encrypted: i=1; AL+hErGBW0X4Bf/mZ0xtMTV4kOoQXHB218ZMk9fHCc1e/0GumZHmIMMEiUjuKxlUs2O6omAwmbCvy0MDqDCyxNs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fQ6BSULuRA1/c89ofHE4gcEKQbrQ7cT7WccBABI+iCaLQOoVu
-	5RzhYuQEnq7y7ErfQn5jPsvQaq1ccunRW+o0xsIpMbvbHXGmYTSLn1y4OSR18khSWB4=
-X-Gm-Gg: AZFdTZcMi8K5kVHz46QqvN7VJwN76lNuRivUKHNIh+MwokUa/bzT199dOfsMllpjSFx
-	aEOtyVjaxcRItHh9lor4jRUkr3jWH64mbzxkDh7VVQsO3W4tHz3IkYckk0S5hXUHRfAY0+SVRGC
-	jIzTzDBqsmNDvyFIrpJhayl5IZvs0vElBxz2HIGzxiQCrR28wljXnjuFma0eq4Zdk3kwiXaJxbZ
-	wB8vQxCUZ1VVsFwfW3B0mYxYOwUBB2AisnoRzR8vjHq/hFK6QSscNYSUwLhBv6qKRM3sSUajfTv
-	xKxeUmfPlA5qJU8QqQneeKIK5IK20W0D0GLft8rZq08whjku0SJbeaB1jTeqSHjmfWId/tL1hjL
-	W/dRE8rXrEPBoMOIbEWzDhl2OJl3ujuKL8YyNF0cfEZ30G5bojflx5VLcmxbs/YXvJ+Y1HfU2Wz
-	y9EzFDLWI4pHqyXNVjxhWOrtHFawNaRYqzofZDWJzYNMLbv2boOKKzs25V7oXxoSJg/N/LwupNI
-	bGAoANmhKDSDRkXnE59Hu4MYS+MTgpFDHcno8XSI+8Y/YuUqSu8a81rTJvAN54klXigZjYpq3+A
-	iwFOki1BP6iNGgnyJeRFI7izljfjg02E39aiOya4dzr5ci3C/mVRtnXBPGoTBmdW5RjgzC9ofMe
-	btVLQCclNhkJB+Fc7EllnIBjKVm9ilU4t3u1fWm8yZaybsIk=
-X-Received: by 2002:a05:701b:4213:20b0:185:8c9f:de82 with SMTP id a92af1059eb24-1b5d72696ffmr12492338c88.33.1796734961054;
-        Tue, 08 Dec 2026 05:02:41 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm43948149c88.13.2026.12.08.05.02.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 05:02:40 -0800 (PST)
-Message-ID: <270fb5bb-a1cb-492c-b85e-4443fff4eead@kernel.dk>
-Date: Tue, 8 Dec 2026 06:02:40 -0700
+        bh=gFApXsVPD/P582qtseMMKUThw2HX9q38yYt8ZZjQOE8=;
+        b=xb10Fyg9jzfIEGu+Tir/3ejtF/v612p2KoFTQRycdla6yrA1gWNO7woQIrsC7lpVoh
+         88jULVl/1L5tk4gffv9uHpAVoQztWqHSHwtI5uPWXIRRpzY39glNWNydDDGzwKHqUnAz
+         Fv9K16cUOuRrepZDBSgFwDJPsM8u0x5W5YbvjBojRWLyp3Ptv5qhm/iz1X07+QVCdy6x
+         yR6u/VCvszR8ZLFmlMU8+Bh81Xf5lgSUfXYgGwBr45U5DRoKxO0pmJUGj8hanf4Yiar6
+         69jGWoihzJTuaXMdIQqkvXGef9cGae2vGs5Qt/GusZaEYZF9up27UuYLM0Lkn2ZboR9r
+         jADQ==
+X-Forwarded-Encrypted: i=1; AL+hErF7f3OuSttapU5c/dsm3oJhUyH9QKeGSkj979o36p/hmBAvzikjWmF5CVqa+dwFs7elXB61quunlnTQlsQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEU7DJMzgSU7yJ8Guo6JeWG8BaiTQb1KkD5ZZk2dY6nI6yJamdU
+	hAkdweuNNwVW9awBkeosYl/zO7OTmIfaCDQXLPXX+hTFUrnCLjMJjSm6
+X-Gm-Gg: AZFdTZekasdonpPhN3sixifUeAhQBqfT0vJMPSZiFzkNlUOLQ4g2z2VR3z9obiii3oO
+	1ujG40a+Fm9gTG8+hMElz4krGq0rf4/7Uwf1K4xM6tPSeXytJG51o0tZ9gWgnfXbDKdTrf8zsQn
+	AWHqB37lc/0ZOFfO2cPHXxDI4XgN5wnqbcr0UQb+o4skIz8UgyLWO0l+iosyTqOjNAaRwfRwh9I
+	px7G/0M2RLFQHr1BRIzw012ZskzEk6WnFXy+PCcCLvuidiYhd1lv4gdl0Jbf4oj+iie6caNxgT6
+	hcrMBlfioyLM7L0F5y4Dfq55B8S5L48hRjjfgH+FJfnq7zv2ho0RwpxHdo5/wO477HR2HngJEYc
+	oajuyKgIOTrdSeFX/fR8mFQpW0WVfydB111hwgTpl47peiCjXV6eRlt0FDn5pH2A6d5K85i37M8
+	mW+9wSjALW19xoARNI2cj8ZtAmHlw90+qztqMLx3K3xmi3t+SOcjpLlvTEB1YQLH2Rm5Im/uGsG
+	+Y4+EHsRJ05MR+OfRbk8cyEvIbryR/EIzHV8ZX38ljVbS6rJtA57TdDmzZFoRxHhRqqjJ7RGSQY
+	LvpYphvWw4nSQNr2SuKA1A4Uwn+hofVSHVwUYTyG0Cpu
+X-Received: by 2002:a17:90b:2f06:b0:3b0:9976:c1c6 with SMTP id 98e67ed59e1d1-3b5e0650b2bmr13006981a91.66.1796735147290;
+        Tue, 08 Dec 2026 05:05:47 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm6709645a12.15.2026.12.08.05.05.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:05:46 -0800 (PST)
+From: Vernon Yang <vernon2gm@gmail.com>
+To: muchun.song@linux.dev,
+	osalvador@suse.de,
+	david@kernel.org,
+	akpm@linux-foundation.org,
+	manfred@colorfullife.com,
+	dave@stgolabs.net,
+	nao.horiguchi@gmail.com,
+	hannes@cmpxchg.org
+Cc: linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Vernon Yang <yanglincheng@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] ipc/shm, hugetlbfs: fix size overflow in newseg() and hugetlb_file_setup()
+Date: Tue,  8 Dec 2026 21:05:36 +0800
+Message-ID: <20261208130536.291507-1-vernon2gm@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,113 +103,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring: restore fixed files when pipe setup fails
-To: Shawn Shao <shawnq1@163.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208123003.2067942-1-shawnq1@163.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261208123003.2067942-1-shawnq1@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 5:30 AM, Shawn Shao wrote:
-> Hello,
-> 
+From: Vernon Yang <yanglincheng@kylinos.cn>
 
-You've done this before - this is a commit message, not a normal
-email, don't put "Hello," to start your commit message. It ends
-up in the git log...
+Two missing size overflow checks on the SHM_HUGETLB path allow shmget()
+to create invalid shared memory segments:
 
-> When IORING_OP_PIPE targets two explicit fixed-file slots,
-> __io_fixed_fd_install() may replace the files already in those slots. If
-> copy_to_user() then fails, io_pipe_fixed() removes the new pipe endpoints
-> but does not restore the previous resource nodes. The request completes
-> with -EFAULT, and subsequent fixed-file operations on the replaced slots
-> fail with -EBADF.
-> 
-> This is reproducible by a single-threaded process. The lock is held across
-> the copy_to_user() call, so concurrent slot reuse is not needed. The
-> failure path also needs to restore the first slot if installation of the
-> second endpoint fails.
-> 
-> Keep references to the original resource nodes until the operation
-> commits. On failure, remove any installed pipe endpoints, restore replaced
-> nodes and the allocation hint, and drop references for nodes that were not
-> replaced. On success, drop the saved references so successful replacement
-> keeps its existing behavior.
-> 
-> Source version: Linux 7.4.0-rc5
-> The linked reproduction instructions pin the exact source commit.
-> compiler:       gcc 11.4.0, GNU ld 2.38
-> QEMU:           qemu-system-x86_64 6.2.0
-> 
-> The unpatched kernel returned -EFAULT from IORING_OP_PIPE and then
-> -EBADF for fixed reads from both replaced slots. The free-slot control and
-> successful-replacement control passed. With this patch, the fixed-kernel
-> control rearmed the original eventfd and read value 3 from slot 0 and value
-> 2 from slot 1 after the failed request. The free-slot control, successful
-> replacement control, and failed second-installation control also passed.
-> Both kernels were built from the same revision and configuration.
-> 
-> Console output (unpatched kernel):
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/unpatched-console-output.txt
-> Fixed-kernel control output:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/fixed-kernel-console-output.txt
-> Kernel config:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/kernel-config.txt
-> PoC:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/poc.c
-> Fixed-kernel control PoC:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/fixed-control-poc.c
-> Initramfs init:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/init
-> Initramfs builder:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/build-initramfs.sh
-> QEMU runner and full build instructions:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/README.txt
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/run-qemu.sh
-> Proposed patch:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/patch.patch
+1. In newseg(), hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0
+   when huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
+   This creates an unattachable segment backed by a 0-byte inode with no
+   reserved hugepages while charging ns->shm_tot.
 
-The fix looks correct, but the commit message is utter garbage. I don't
-know what LLM you're using for this, but have it look at io_uring
-commits to see what a proper commit looks like. In short:
+2. In hugetlb_file_setup(), unsigned size_t size is assigned to signed
+   loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
+   SHM_NORESERVE and size > LLONG_MAX, hugetlb_reserve_pages() succeeds
+   and leaves an inode with a negative i_size.
 
-1) Drop the link garbage, should not go in the commit message
-2) Describe the issue, concisely. A good commit message explains
-   WHY a patch is made, not tons of irrelevant information
-3) Drop all the unrelated bs
+Check for ALIGN() wraparound in newseg() and return -ENOSPC. Also check
+size > MAX_LFS_FILESIZE in hugetlb_file_setup() and return -EINVAL,
+matching __shmem_file_setup().
 
-For this one, it's an application bug, obviously. It's either passing
-bad memory deliberately to trigger the copy_to_user() fault, or it's
-passing an invalid fd pair. In other words, it's a pure case of someone
-shooting themselves in the foot. Nothing in your commit message explains
-precisely what the bug is, why it matters (or not, as in this case), and
-why the change is made.
+Fixes: af73e4d9506d ("hugetlbfs: fix mmap failure in unaligned size request")
+Closes: https://sashiko.dev/#/bug/linux-839d5886-6759-40eb-860b-64bf7599f112
+Cc: stable@vger.kernel.org
+Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
+---
+ fs/hugetlbfs/inode.c | 3 +++
+ ipc/shm.c            | 4 ++++
+ 2 files changed, 7 insertions(+)
 
-> Fixes: 53db8a71ecb4 ("io_uring: add support for IORING_OP_PIPE")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> ---
->  io_uring/openclose.c | 37 +++++++++++++++++++++++++++++++++----
->  1 file changed, 33 insertions(+), 4 deletions(-)
-> 
-> diff --git a/io_uring/openclose.c b/io_uring/openclose.c
-> index 29fe31f16a2b2..30fcb1a0ec9a7 100644
-> --- a/io_uring/openclose.c
-> +++ b/io_uring/openclose.c
-> @@ -348,8 +348,13 @@ static int io_pipe_fixed(struct io_kiocb *req, struct file **files,
->  {
->  	struct io_pipe *p = io_kiocb_to_cmd(req, struct io_pipe);
->  	struct io_ring_ctx *ctx = req->ctx;
-> +	struct io_rsrc_data *data = &ctx->file_table.data;
-
-You add this, and then you don't use it consistently...
-
-Send a v2 with all of this fixed, and I don't want to see anymore of
-these crazy commit messages. If they look like this again, I'm just
-going to start ignoring anything you send out.
-
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index f83c85caf874..023fa25af383 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -1531,6 +1531,9 @@ struct file *hugetlb_file_setup(const char *name, size_t size,
+ 	if (!mnt)
+ 		return ERR_PTR(-ENOENT);
+ 
++	if (size > MAX_LFS_FILESIZE)
++		return ERR_PTR(-EINVAL);
++
+ 	if (creat_flags == HUGETLB_SHMFS_INODE && !can_do_hugetlb_shm()) {
+ 		struct ucounts *ucounts = current_ucounts();
+ 
+diff --git a/ipc/shm.c b/ipc/shm.c
+index 83ac223352ba..cb7b480a3a42 100644
+--- a/ipc/shm.c
++++ b/ipc/shm.c
+@@ -748,6 +748,10 @@ static int newseg(struct ipc_namespace *ns, struct ipc_params *params)
+ 			goto no_file;
+ 		}
+ 		hugesize = ALIGN(size, huge_page_size(hs));
++		if (hugesize < size) {
++			error = -ENOSPC;
++			goto no_file;
++		}
+ 
+ 		/* hugetlb_file_setup applies strict accounting */
+ 		if (has_no_reserve)
 -- 
-Jens Axboe
+2.56.0
+
