@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719264;
-	b=JyQdKljaTWS96tnmzRWy4zZXZL5dDFkHUOwDjNP/I6N1CENmS2fpDEGDRm5R5Ex+liOU
-	 shZGuY1uktDBnzCeGCFiKigfkGo6tUhLEzFyex7Vs9dpJLb200LQHO15VXqLBBVHNfo0V
-	 HTc05PSbmbNIOu3klwX2BD2bffT8lxHdqVl8KBFMRnyjDwpRufoubxMf+kp79gWF9X1X9
-	 yvMkPlB4cKP6LVQv7Q2YjQjwVNTx0UwhB85h/oPV8dOJKVHcf+ux9xNc1CHy9WyyBHmiK
-	 smzdKeJ9qXmeR6EPxHQJmPftP3zSSiBQrYepfEAiI1Qg3TzWrvXhrE9QRmahRp/XDfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719264;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=usqC8aRuA3i9SxLZL+9RIBJwSyGRqGs44M1GfurswgxEKnmzpsTwmmJYYNO1T2t50dAA
-	 VuVWgFHsAgdVqP6buFM2hdW8/9lvO8XG+f+71X308JKAsX1DLaMWNeGXa/tU6IdnW37ur
-	 cXxMY/tq0JOPN9fZ3dPzssEySboiU6u6PfYf0XeJdKHDoKOvtYFMU4ulD4keH4RQvnkzk
-	 ZkircoBFpvgoSXE40oshDMzgU1uw78tZ0BA20ob2iXTavGxLPSP2xIprf83eUC4YCGb0L
-	 zEeOxfyrdFn70XcCLvKUnK9X8d31qD/LToGsWV23OOY4tgAm5oBqh2f6xAdMX/c3qHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rughgwCq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C+mFpY0I;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rughgwCq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C+mFpY0I;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796719331;
+	b=jMy5cXhb8ogsmNsE+yR3KuqPWcA5mE6jOeKNGPIamw+5t0PsaClbIn+g7OP1hROMWU0C
+	 5O4oMxILtJZKwFpbYUSFmlJJFjduoaPTayDezP8pDFq6i3SwWKK1v/ABSytRH9eHBiIU5
+	 yG03aN3hNQW64q8j1x+Dg4t231/bpQVb3ded6o6grZefBB9LnHVcTNm5romT0yiZ36Iio
+	 gdEOOZOzevpV3Bu6w/Trby06YeuJe5Np7k/LcHa+pgzJDd2hf6ciJ7Luuh/g+n/9P6pL/
+	 zEXd4NkxQP2Bo/M/CGxiuEypXue9Q7pmLfj24AYK7knptkRwOvTMT5ENXm7FDsxTl9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719331;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
+	b=r6+3WIl9Yn0/k8pFcdFArU/rDCSOcO/SmoYGH/Pi3WUnJgww7ze5tOMqmEl/85MAcqki
+	 1E5ckLM8ycLEGNFzlDdf7xCROdwsHSAaevuF3XAMfOV7sXS1bflhg/72J+6IhMcy9hwZp
+	 i6foOUOrQuvgqJRSDzGQkXhzaB/+mY5IdBt+nnM43sOCYyiZvgWRAroi6jQBPocVmidt8
+	 HuiGcwXpTKNrHNAa56/aRrzQ2wphCKWVpy4PIURQZ84Xtoxdhh9ZG7XCBwMHORQZ/7ZF+
+	 QfMa5SVU7WozRDd47tMxCPRPFKdsVVZ225HIa4/4fO1E/dRLYjiykDBfvHPaW0bu1iQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K1q/k/mf";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AF0606A31D;
+	Tue,  8 Dec 2026 08:42:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1q/k/mf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796719331;
+	b=W8RWYw5UiojZBKfWP9OsrM04/v7SP5LFmpk+Ug8vUfvy7zFGQZdQ7D9IZrb74SkglRU5
+	 SpP0cC5hbJdkr786EuT/uJTZCQsaXA8DDPxcbRLCsBlFN8Zfh33+xu9kMC5BLhE6r02e1
+	 xq+mnlAf17uJlzFz/BOvDo986sXkRtFZbI56YJobcbQreqvayxhgxrqexZ7hf9yl+4hpP
+	 /Qp/EbvRJOM7yEWgkLWrNdtAW5LWoCYgyiVF7M2+0ES/XBqY3ouedB/fttC7+M2Xqmo15
+	 5WHrll1MhWuLpJBDBohs3D8RzlklttX60gc2glul7WWabOwWsj7+1EAgZXskXeB7wIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796719331;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
+	b=seJsTPG3yI3lGJPnimRj/NJloiF5C7o61puNnEnCQMpnCZqPWLdZINaXYFigDegnhx9R
+	 R4yW7rxee7Bf5NXxfhTWXWbgUMacmujU1W9Wgqona80Kp1PE/jS9VylrS3hBmFYe0uxMW
+	 +gdBCoYYDoeG8aBtJjl/G4FsEYx6SFDkgp0Xnv9M40YjuZ0BTxY5wL87geDDYTpJZQg/n
+	 eUQ5egkGt9n5umV9XQbxPdmYMouqStmuKszZNEv/0wRTl6NrnBYrHk/UTS6zVTl1oBCFJ
+	 xQsfr0Y5e/ws4Km3vDp1870K1jF1QsfGQ+JdY58uUn21A3RjvJB4CMEDKIAuuP1yVHg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507E3606A687;
-	Tue,  8 Dec 2026 08:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507E3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rughgwCq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C+mFpY0I;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rughgwCq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C+mFpY0I
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 90EF5336D6;
-	Tue,  8 Dec 2026 08:41:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796719262; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=rughgwCq09jzEQ+h2tjNuu1rHegpiIp8ZobsKAJ/Dm8sFEwHB5ERLBrl7NQIGOzMEHke7m
-	YWU8icBoc5JX00BUSbLm3BIRR7y1MjKSmR4LenpbRF10uqW7HkR0SRipD/tlfn7f3YPRol
-	LkYs2/+omfBEiO1K1FsnYMt0EmQ5JDU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796719262;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=C+mFpY0IOPuBQpgzrPuCQ0DLxLd3NOmDu53DxaWYrTfN7JuOe6VDWYKHXABPNkX4yurrpT
-	sNyVUt3I9LPLt7AA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796719262; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=rughgwCq09jzEQ+h2tjNuu1rHegpiIp8ZobsKAJ/Dm8sFEwHB5ERLBrl7NQIGOzMEHke7m
-	YWU8icBoc5JX00BUSbLm3BIRR7y1MjKSmR4LenpbRF10uqW7HkR0SRipD/tlfn7f3YPRol
-	LkYs2/+omfBEiO1K1FsnYMt0EmQ5JDU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796719262;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=C+mFpY0IOPuBQpgzrPuCQ0DLxLd3NOmDu53DxaWYrTfN7JuOe6VDWYKHXABPNkX4yurrpT
-	sNyVUt3I9LPLt7AA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2260F134C6;
-	Tue,  8 Dec 2026 08:41:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id MEPWOp3CF2uzMQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 08:41:02 +0000
-Date: Tue, 08 Dec 2026 09:41:01 +0100
-Message-ID: <87cxrcp3ky.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: HyeongJun An <sammiee5311@gmail.com>
-Cc: tiwai@suse.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	shuah@kernel.org,
-	ivan.orlov0322@gmail.com,
-	ben.copeland@linaro.org,
-	linux-sound@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] selftests/alsa: Let the pcmtest test run on kselftest kernels
-In-Reply-To: <20261208000712.1300358-1-sammiee5311@gmail.com>
-References: <20261128065228.3628550-1-sammiee5311@gmail.com>
-	<20261208000712.1300358-1-sammiee5311@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 8100B1F00A04;
+	Tue,  8 Dec 2026 08:42:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796719331;
+	bh=GOEZCCPr2Ij33RN3PsXd0NyuNnipC2XdLt5AvRV+hBM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=K1q/k/mfNYcehvpoaWQrYe1y+jZTS68bsw4Gq/+9SBd9jFXJQT1+yXZIrJV4l5z/R
+	 1Rp+GBXhQQWrkQUyaff5edsjEgIPwh58n4U7ye9BvOfIIhDcJNpPJhll/eVE947F2z
+	 tlUIYQIloLp2ObkojSKe1ENpIpLQtBmzqIkxum/OMC0V+aifGbT7X/REafHqnqj0Ht
+	 juX1VXGSdVE5FCndlWUftWJxtuGDirD3zpLhqn5bie0QrBQiLwtQLWBYxbxvohRG/J
+	 sRJoCIKgQVnsCIAfIn97z5tE1IYYszpIAO226OFYAF0EezaZh6K9FO13iQceh5zTCs
+	 sZFI3AfW6SErQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0E7F851201;
+	Tue,  8 Dec 2026 08:42:10 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 16:42:06 +0800
+Subject: [PATCH] get_maintainer: avoid double-encoding UTF-8 in --json
+ output
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,46 +82,101 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.com,kernel.org,perex.cz,gmail.com,linaro.org,vger.kernel.org];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -10.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-patch-get-maintainer-json-utf8-v1-1-5911b1310956@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWOQQ6DMAwEv4J8rlWIKEX9SsUhCYYElYDs0FZC/
+ L0JPfgwq9WsdxBiTwKPYgemtxe/hATVpQDrdBgJfZ8YVKmaSpUtrjpahyNFnLUPMR0xTrIE3OL
+ QYl2bm21VY+49QZKsTIP/ngPP7s+ymYlszNbcMFoIDetgXY7yE/Q55a/kvs5aIjEcxw9QBVAAq
+ wAAAA==
+X-Change-ID: 20261208-patch-get-maintainer-json-utf8-44b5c826b7de
+To: Joe Perches <joe@perches.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Sasha Levin <sashal@kernel.org>, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796719329; l=2927;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=cD+UwdMNKiddt0uY+qeHZx2OSyY+O3N5fSodD9Vj/9g=;
+ b=PpEaAyPEjv+EaCOi/+3NNOL7cMRyE66GmLHu1Z412VzaAGklDH/bA2ZiHgAUZUJJGK3zh5IZp
+ az352/2Is9hAQRGVFu+zstBYGi/frhHnXwWxM23UjJmvslY6xW1L1Tj
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 01:07:12 +0100,
-HyeongJun An wrote:
-> 
-> Hi Takashi,
-> 
-> Gentle ping on this series. It has Mark's Reviewed-by. With it, CI
-> kernels also build CONFIG_SND_SEQ_UMP, so seq-ump-test stops skipping
-> there.
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-Now applied to for-next branch.  Thanks.
+scripts/get_maintainer.pl enables the :encoding(UTF-8) PerlIO layer on
+STDOUT via "use open qw(:std :encoding(UTF-8));". When --json is used,
+JSON::PP->new->canonical->utf8 encodes Perl character strings into raw
+UTF-8 byte sequences, and print() then encodes those bytes as UTF-8 a
+second time.
+
+As a result, non-ASCII names from MAINTAINERS and git history are
+corrupted into mojibake in --json output; for example, the U+00DF ("ß")
+in "Thomas Weißschuh" is encoded as U+00C3 U+009F (0xc3 0x83 0xc2 0x9f).
+
+Drop ->utf8 from the JSON::PP encoder so encode() returns a Perl
+character string and STDOUT performs UTF-8 encoding once.
+
+Fixes: 09d8b39563e8 ("get_maintainer: add --json output mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+---
+Found and prepared with the assistance of an AI coding assistant.
+
+Based on v7.4-rc5 (fe6ff8d5d675); also verified to apply cleanly to
+linux-next (next-20261202).
+
+Verification (Linux container: Debian 12 aarch64, Perl 5.36.0,
+JSON::PP 4.07, LC_ALL=C.UTF-8; and local macOS Perl 5.34.1):
+- perl -cw scripts/get_maintainer.pl: syntax OK, 0 warnings.
+- --no-git --json -f tools/include/nolibc/nolibc.h: emits valid UTF-8
+  JSON with "Thomas Weißschuh" (U+00DF, validated with python3 -m
+  json.tool and json.loads(); previously double-encoded as U+00C3
+  U+009F).
+- Verified 39 diverse non-ASCII MAINTAINERS entries (27 unique
+  non-ASCII characters across Latin-1 Supplement and Latin Extended):
+  39/39 were corrupted before the fix and 39/39 match plain-text UTF-8
+  output verbatim after the fix with 0 stderr warnings.
+- --git --no-m --no-r --no-l --git-since=2-years-ago --json on
+  tools/include/nolibc/nolibc.h ("Thomas Weißschuh") and
+  drivers/hwmon/k10temp.c ("René Rebe"): valid UTF-8 JSON.
+- Verified TTY (PTY) vs piped stdout (default and with --scm --status
+  --subsystem --web --bug): byte-for-byte identical JSON output with
+  unchanged keys.
+
+Scope limitations:
+- Tested with Perl 5.36.0 (Linux) and Perl 5.34.1 (macOS) under UTF-8
+  locales; non-UTF-8 locales and older Perl versions were not tested.
+---
+ scripts/get_maintainer.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/get_maintainer.pl b/scripts/get_maintainer.pl
+index 265245e568c6..7ac70698aa05 100755
+--- a/scripts/get_maintainer.pl
++++ b/scripts/get_maintainer.pl
+@@ -685,7 +685,7 @@ if ($json) {
+     $result{web} = \@web if ($web);
+     $result{bug} = \@bug if ($bug);
+ 
+-    my $json_encoder = JSON::PP->new->canonical->utf8;
++    my $json_encoder = JSON::PP->new->canonical;
+     print($json_encoder->encode(\%result) . "\n");
+ } else {
+     output(@maintainers) if (@maintainers);
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261208-patch-get-maintainer-json-utf8-44b5c826b7de
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
 
 
-Takashi
