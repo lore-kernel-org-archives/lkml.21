@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764779;
-	b=2xCIXOQJw+gvWLQBQcDgNOHaMYeguFfzK09HTxZDbXkMgY/uIDuIM8qJZvnxr4Pp/Qur
-	 2QYDitHLyyX/9RE8m1YhBAwdI9YzXnQJuXvNEgh+Z4c3aFK35ekEWj7l4BM/UFs31L6Yk
-	 sAJ/l5/U5FOMTXoGofUYJdHY+AUVTnkev/C1cy0oPxs+K3TYNejfl4zxruMtLLU2xGzG6
-	 bG+vImZXs0SxyBGl57dJZXck8Htcx6ZA1QfZcUgYdFwX4JjwBHlxpC6M7utxPszNxrrGw
-	 rNJYoqoCwV0Dtbc5v4r3znF8B4/UyBUtn1Ng+CxraIIVbBIGh3Y2GUWnfqeVunvD7aw==
+	t=1796764781;
+	b=WRF+hIb7OIxejgPYx1xsZnMn4UbBHArAF3YSmuaVrSblQJGL/ckWib5OHGCv+lx5At2H
+	 DEmQ690PqNoW460f1iYJDOZrGAwP38El/YgTHyCnAk9WifDtj1QRT2zyUcy6TTMawaNOv
+	 zQ+AGikomMxB6ooMRMQFf41hf8wYq8k6zCZgSBL80CY71rv6eSsOgKGlqkaamnFnXG5l5
+	 G6HvTwF95f8AVQykd6EO/PVhSdlw1WW2QkuCZVJKnZ52QuIK215/fXTMqBrzkd6IV1clm
+	 PnrCQnnmEAxVF6gkSWwPAt4GkR4xkYDoowZlqnRHS6BSf5tiIrwf7ZGHFfiDAsD8BRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764781;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:X-Developer-Signature:X-Developer-Key:
 	 Content-Transfer-Encoding;
-	bh=Jr14+txk/mx96aGf4TPu+Gcrfh7dsdLA08XzRoeaZiU=;
-	b=foaF48zbtsuVPSvwNcP3ivmEGcanbd/ERxCSBViwSyUoSe6cmNDzkC4ErHVUWcOkQdh8
-	 /JHA/AFt7MR+ZBEXpjpdOqYTNRt5bUSC5jIslY84e/Z/RRjk1TPhcU97ZNAzYJwsLmOCo
-	 p4gD1VOzsGPUsW1RSswImb/R1CPu3TZ0pfmY8eRAKRwdiJ23A7zec/a6HLiTZamlI3Ca/
-	 r8HlFfdz7IFAimlk6AtPQFsNJskYN7HJIeCaEL4S7WfUVCwrvGEvMAFIdYRv4aVmGw5Wh
-	 LJQGhVvBuU7VBJuYo9q50bqm3XliPuBEQkc3cgG8bGfyFCjvCnqZEbbQoNwWjAm7/IQ==
+	bh=sFwfkJrvpnq5aBwxL8pvISiui21rA0lcAuPZfWOhRjo=;
+	b=FD2txxA1tFxzpGlrFtVul6qxjWPkOGIx50mAPestxoGxDfyHbF1Xt0HfX8+toIWAnyg3
+	 964NJElzPUubF1GyM2JMT5doN9FLePL+TVz96+NEhEq7B7RK5qoEn1cg0N3WXcOt7iRkS
+	 /uDdA1JjeyImtOnr/71jz3WCXG7jHc2L2Id1o8xYveqNWSVf+4/3Y4fqQ7aFx6Inhg8Dd
+	 4ynoWwfDW+bQqmvjW9BAqgV0dSSbyvxQyZS6f+AvzmNQIAxBe4SrAJENfQKFnrc4TLCu/
+	 Kwyd1Rysu+LXDlZAoIKJYaMS6PjlwgYlhRcoTWXK7hy3UezKmL29Rk9ADqYQTztAS+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TBxpGRRI;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VYBAItVH;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2FA606A33B
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:19:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B2FA606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E2DE606A686
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:19:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E2DE606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TBxpGRRI
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4aa5833c263so244992f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:19:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VYBAItVH
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so1301935e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:19:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796764777; x=1797369577; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796764780; x=1797369580; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Jr14+txk/mx96aGf4TPu+Gcrfh7dsdLA08XzRoeaZiU=;
-        b=TBxpGRRI03xzMfA+CGfdznCn4ibgmvkCxlhAExT8ncYexiRQ+KmCgPtkZVTG3ww8pM
-         eTpKxMw4bAp7K7D8GxthGra0Nzlv62DOBxaztFCDC6gKsDwI79R9EcwHvjXq1rViyC1x
-         NCRmEoVG100vKq+9cF/L/lWoOtyXGKQ6v21g+rvaQX3i8FyAa8F6BGODDJyonZpdjh8p
-         Re05/GEuW1jaYGOdn8kAsyFVWgpoO4WBLmFlg4DetKs+e0Cm6cHgQ4Bz5wwLw64qDs3b
-         VHmOiTCq2n1GKYoBy0CHIQV4lmMV2m8/URXB39MK/xblDbfki9CZtyprUCp6U8d5z174
-         tXBQ==
+        bh=sFwfkJrvpnq5aBwxL8pvISiui21rA0lcAuPZfWOhRjo=;
+        b=VYBAItVHZQI+/jQi+i9I2Qto0IZEv9FhK2UGr3RFAoT77mxGeWP+tq/k8tsbbwn5y1
+         fcu2czPJ3UWWDY3lI6dtx2GNLECRJ6YBPFlnPEW3bCYdwjlSldiN2GrZaGKO/7Nc17dG
+         jrl/ltWAKU4zb66LRKdF4frXSHUhXiYsj1nklUgF5YGPrRjRo4ICpRIRmqk5+kFDHT4y
+         uCnlG/bHdkVAXZUYRNx7A8eu68g03QRsddHtNBeW3pOVXTYWteOZkZt7/Mb+/MpQ58zV
+         7Z4EN4FypZK6XSWB8VeS98/OOUxxiwv5VKR/lEcBYPXCRGz11HMVYiIZ5ucDYjmnw4ke
+         Sfxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796764777; x=1797369577;
+        d=1e100.net; s=20260707; t=1796764780; x=1797369580;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Jr14+txk/mx96aGf4TPu+Gcrfh7dsdLA08XzRoeaZiU=;
-        b=MSjuVbLvzxZ0pASvIIEN7ipdLdfHbtSxVvyXOyS1T60jTAWciZr4FbUm3Zd3db+Evw
-         A+kfYD31NYpE4DOxoAZP68K58fHI4ttxPZRCivvoZ+ZgMcbFOQDZlQgXLqYtsbc1XQ3h
-         6HfldvTaB1Af7J6HHtNqTsE6wd6ybPr5q2aYBvU6q27xEpn0cgUKRmAlsNwcxJyhmbKh
-         ytwUIzyn3B+NE6nghnSpJ/VVAIdj6StPDR9gBACk9bhAkJaklM6t7dd2s8eD8JPNE9fR
-         EoOMLQp12HP5leQ+wLg4NyAXCxrppklQrg+9KBCnxO/iRMhCy1iW0kTZdat10EFps582
-         tJ2Q==
-X-Gm-Message-State: AB4q+uFEsUkybuKEvYhDhdQm1UhWb9611/dFjaTwtJzBrmmbAmG/HnLO
-	7tSotPiQcN1xoIiDs9bE5YVnaxSR43G8GOmmQB9hJfh2XPnU6JyxWjfdE5DUifC2VQo=
-X-Gm-Gg: AZFdTZdmS21jgwyEdV4I+5oOXYxQAO31RNeT1vb7mDyhTOGs6XqOIMyquJC3usDCVl+
-	CrVDaVyhrDdPIpbjZUZ7b1WNrNskcqfv0QT0GSS2am8YOIVDhfmdvGVe6/mgxvy0olmUi5UWUyt
-	vEEQaj5oSFOh69bS4txFYT7Mk6FESqj6iNhibTLySeeTiJmscIaPELAJu6x54+S4wiLM0T7jWSt
-	1Kjet17yJ7M47rhwcCCfRg9siEK5LWh7eqF22/x1dgLaklH6wBesY1Nst44YpQ1spaY4gqHCzpb
-	GSjGP9CCjK3dBgJsDZh7o6H7dky4YfUIYz9CgQmQI/f1G9xCYWOKDjGIgSr334h1GOhf+ZeRWtV
-	noB/5XcLEflg9fykL7Y41P9PvraKnMFuIt3XvfpkuwnLiKH8CqApAetemHVHRd/d7N+Ividt8jx
-	3UQmwRGSEqrzYSUiBEFWTM7Ad/dlbcUlWrrgKdSTojAYXx5r+iu27NDkM0DxeJVA4m86hnZe6zP
-	SNYMN8UtNqpaZfUHr6f9mPYFExGc2GNE5qcPHv5Q82Kh7mCnGC2Cj1liuP3bdU7edIMh8DPn7n8
-	gN6kmTU5xLUGAStJJVi8QLtneM85zSxNug==
-X-Received: by 2002:adf:f9c6:0:b0:4dd:46df:f17d with SMTP id ffacd0b85a97d-4e049f8a500mr892728f8f.40.1796764777605;
-        Tue, 08 Dec 2026 13:19:37 -0800 (PST)
+        bh=sFwfkJrvpnq5aBwxL8pvISiui21rA0lcAuPZfWOhRjo=;
+        b=F937bZ4xU+0ngU2mUY+YFbS0ezj1nUrwZ6XKElyOANbXuhV9pbNDeaHO6OSIfB8UHf
+         M+6Rs9vF6ion5P2Eefp6Z1xoemtt5jRgOnZ1GnkO0JIMsqrRl7X3xsLv3PxR6G9gg51o
+         y1uZrE3ukl6jhdbK25LuIOAYf0Z6AFRm8uGAg8E48UeAsdfpaexiL+LhDw1EegZJEeB8
+         a3VbEnqsTecUrVpjkGI+V7dwc14VKVmDU7q8OLHqNEIUvVqGNohpXFp+XsfYo5jTf5Dt
+         Uz6dRy932gRhbdz9iQWHB6AWwnctuTZhVC5QshkDLKkjB9rs0Ij2bLYFHJbb6ZlFysZp
+         bCww==
+X-Gm-Message-State: APuU4Z8cFowZ1nEoi5XNwn/Lzd3sFp+CqTEyegIRv8lO0ODe8E29xnj2
+	BG+IrD4bGta6aGZCn1QxWg+LwjAShpKDNwbgOjCXQv9e0ufkzI5YE19kW9JJgVFNw2I=
+X-Gm-Gg: AZFdTZeXG5BRdq9XO0e2S05jKICrHatxBoBvkeYHPJxtPwkEjTm6JHDYK41Qddxt/yT
+	s4U6EHfZJ5fE7ANegjP5maFV/dnueReCkKMA2dt27kxidVD50SlgY35bi8qN+9o6NhNceew9jEO
+	vbsCf9SaxClJ9+Cdb1ZUxxgCcmtwSjA/2fLAXMQxpsfgauwOdeRB9HwSnaeCuffNq70zkUMagM5
+	dgdfdXKslUxqLevTvYHpBRIXhZLwO9AQRimSlXq7wcpR35VfSSn3SaxW13t7+wPmEJo7o6xDK07
+	uJH1CtN6lgcD53Zc9ZFOf6717yH8PM2xwmLDr+GlD01HKuAcct8yHdB+fcy7qBAKh6D+tYvcez0
+	hjEG2GupD/+JfW8jSk6f6bHXpcM7utV48ZCxzfBlHMqcFZMRtj8oHDmMgqi99GHz2MFpZTYONzJ
+	xFRH+cN36STAbHY+djeSxfGOfWdm/iTFuStSZ4yF+eNIJ1If+FOiSp+cHdPvM+32OjU9jzbF/0+
+	sXnyQJz4Lk2JowGvXg2PN0aR/kmBohaDO56sL5lKNgJRGP6tXS9SnIkKiOnkmkLZcgAG4G25feS
+	1yMlKD8+7YIZuzLTdWrb83XXI9lYMriMcQ==
+X-Received: by 2002:a05:600c:34cd:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bc0ed594ebmr11437215e9.34.1796764779926;
+        Tue, 08 Dec 2026 13:19:39 -0800 (PST)
 Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e0298adfc2sm1477072f8f.48.2026.12.08.13.19.36
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc078c209asm92022115e9.1.2026.12.08.13.19.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:19:37 -0800 (PST)
+        Tue, 08 Dec 2026 13:19:39 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>,
 	Hugo Villeneuve <hugo@hugovil.com>
 Cc: linux-kernel@vger.kernel.org,
 	linux-serial@vger.kernel.org
-Subject: [PATCH v2 1/2] serial: sc16is7xx: Drop usage of <linux/mod_devicetable.h>
-Date: Tue,  8 Dec 2026 22:19:21 +0100
-Message-ID:  <18e011af96593ce97741af455795c290ef54a282.1796764294.git.ukleinek@kernel.org>
+Subject: [PATCH v2 2/2] serial: sc16is7xx: Drop unneeded __maybe_unused
+Date: Tue,  8 Dec 2026 22:19:22 +0100
+Message-ID:  <9f1dc490997ac0af03be7b2b2d703cde8c9e8aa1.1796764294.git.ukleinek@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796764294.git.ukleinek@kernel.org>
 References: <cover.1796764294.git.ukleinek@kernel.org>
@@ -101,53 +101,34 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1634; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=ZEbCT23GAc0Mngsa5xzwrTlalBpQsGBUg3SoCmJYLtI=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrGHRb/L+F0zBMwpBZ6Pi4hFOGQhhQfUkN26BSd 1K8Rq89SfeJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxh0WwAKCRCPgPtYfRL+ TpiaCACwBbZSOfV+ertWPTTngbxwZq3HFUNdGhHnNejY4MUeByYGK8q20acHthDMWeEyhR+C2CP 2fGbir6uKQxUZ/H3kM7dGh+32bNpRLY4tntmONbxfmVHv3MeuYPAUbs37DZ/e05TepY7bX50ItN lKIKxBIlM18F0Yt8Qe1BZKNVTI1E70+fboNv32gDV2arBNOZbn1wn3sKlJPt1n7sKkQU5LpIUgs 1NED+jM1kAfFWfp7anzDnlcF/cXZvyFuD/oT/53L6GgKLx5HCZB2h6SOqP4Qn0Trc4J9JnpgfBA 2OssZtpy2i+4tFUDsUEfEV8+/d0yBCfyHWgv7u0vyk3sU1MS
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1093; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=sbUf4HaetQKBuHSDptCUmsotryB6GxSyoW8htgiCsmE=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrGHRdQMkfkZta17rZ5YRd+VwTqSSpzB4n5UMHU poe4hDbEPOJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxh0XQAKCRCPgPtYfRL+ TmuPB/0czUBIbEyaryrXI8fym0y53gpt9D6Qfsn18dedOllXE3/i4r0Pyv0Ct1I2M8bR1B/NSw7 kg8NJdfzN4JRPw3N2w9Fey69MNGxzWsgbZ16aLJXS+Zq4j8NYddg8/xfOv+01Mkf9Ri+5FJVTUX 3zlSyJoPNozPZAO01SZ8o78flBC0E+U1wPZoLu/iRNwunfmaVmFp/CwNSf0SOW05p3hlWpodG+3 LYL77cc8a7AcKepieQnCG9bvHUAb2ySQlACMFwPMbq8INcn3BJHbZFv2g7eidmiMBUO1VCEZpA/ a+3O2HYOZTzphTCMuIaecRciKqQ+aLdfvkQP8Toa5itkQ4dV
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
-drivers/tty/serial/sc16is7xx.h only used of_device_id from the various
-structures provided transitively by <linux/mod_devicetable.h>.
-
-The consumers of drivers/tty/serial/sc16is7xx.h (i.e.
-drivers/tty/serial/sc16is7xx{,_i2c,_spi}.c) only use of_device_id,
-i2c_device_id and spi_device_id. The latter two are already provided by
-<linux/i2c.h> and <linux/spi/spi.h> respectively. So it's enough to
-replace the broad #include by <linux/device-id/of.h> in the header.
-
-This reduces the amount of transitively included headers (and thus
-useless build dependencies) a lot. (Supporting statistics on top of
-next-20261124 for an x86_64 allmodconfig build:
-
-	before:
-	$ wc -l drivers/tty/serial/sc16is7xx.i drivers/tty/serial/.sc16is7xx.o.cmd
-	  71313 drivers/tty/serial/sc16is7xx.i
-	   1387 drivers/tty/serial/.sc16is7xx.o.cmd
-
-	after:
-	$ wc -l drivers/tty/serial/sc16is7xx.i drivers/tty/serial/.sc16is7xx.o.cmd
-	  70392 drivers/tty/serial/sc16is7xx.i
-	   1330 drivers/tty/serial/.sc16is7xx.o.cmd
-)
+With `MODULE_DEVICE_TABLE(of, sc16is7xx_dt_ids);` the array is used
+unconditionally since commit 5ab23c7923a1 ("modpost: Create modalias for
+builtin modules"). So the __maybe_unused marker has no relevant effect
+here and can be dropped.
 
 Reviewed-by: Hugo Villeneuve <hugo@hugovil.com>
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/tty/serial/sc16is7xx.h | 2 +-
+ drivers/tty/serial/sc16is7xx.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/tty/serial/sc16is7xx.h b/drivers/tty/serial/sc16is7xx.h
-index 9c584d6d3593..fb3b23ae2aff 100644
---- a/drivers/tty/serial/sc16is7xx.h
-+++ b/drivers/tty/serial/sc16is7xx.h
-@@ -4,7 +4,7 @@
- #ifndef _SC16IS7XX_H_
- #define _SC16IS7XX_H_
+diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
+index dbf38825a78c..afedb89018af 100644
+--- a/drivers/tty/serial/sc16is7xx.c
++++ b/drivers/tty/serial/sc16is7xx.c
+@@ -1745,7 +1745,7 @@ void sc16is7xx_remove(struct device *dev)
+ }
+ EXPORT_SYMBOL_GPL(sc16is7xx_remove);
  
--#include <linux/mod_devicetable.h>
-+#include <linux/device-id/of.h>
- #include <linux/regmap.h>
- #include <linux/types.h>
- 
+-const struct of_device_id __maybe_unused sc16is7xx_dt_ids[] = {
++const struct of_device_id sc16is7xx_dt_ids[] = {
+ 	{ .compatible = "nxp,sc16is740",	.data = &sc16is74x_devtype, },
+ 	{ .compatible = "nxp,sc16is741",	.data = &sc16is74x_devtype, },
+ 	{ .compatible = "nxp,sc16is750",	.data = &sc16is750_devtype, },
 -- 
 2.56.0.rc1
 
