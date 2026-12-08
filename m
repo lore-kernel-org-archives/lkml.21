@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743385;
-	b=NRsuPUOz2KzIJ1cNQFb7dsE1OsguvmT/qdh6/ZCcjeLu8zQOLyh4FLB2kpwegIaracZ9
-	 xY1W1huoNweMFI98j5A1WF3kL/tV9JQesdF719x3Q5f0Fcqvp6KyalRy1PT+fqfT9Zz/s
-	 gpLcwBU/KC0PnMbjsoDiRe1rgbs1WYFtHqIEFoJGVzj8fpoPIBD9CK0/PKdkdBLSV0a4O
-	 gDH49i/jPAmA+oNlzgBnoMt1lMy56IJ/NoGZyWs+HAykjUPVhL43iq+KF4MasmIHWv/qx
-	 PhV5BH76HJ8COz+z0ZHoZvZchXIroxHMKPfQbh/aQSzVqEfce41v6sSjhhUV4Sp4QEA==
+	t=1796743387;
+	b=Je/rTqxKThesgpaE5FaEnRe1r+0GO0JFbyc0c26LDFk3dObTfmz+EfDaBnhd+2AoIkgn
+	 wZFxJaqlFsAWZeA6X26vcfavgiIC9NI2y8JXmXGesTiBFJ5izfo9CwaIxg3h+qkSZY5HF
+	 9m6Yoiwcwv/zDD7ocKrGmVWGPhYoier20CjYNGq4EBarFM2PwarioCVYpXFjoGTZ/9es2
+	 CPC0k3rmzN8yCn1xxmQXrKQ1OaTNolFRWRnQtBgoKQ3pIdsCeC6PA1ekTrarabQzxCz4S
+	 cG5kYmyR1n5ZVYTZBS1f3NfyGcwCs63AV8g9nUh9npgAgiKaihN1gMgtHcCYT5MRoyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743387;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=qBNRVuNJMv26CNk5pCxuaSNF9qnUItx3TFN45epSG8g=;
-	b=L/Hf3KjFflIMKkViquRmsUTvBRfJZs70UF0CyizzCdPGmvxrKMk2ibg//nAaas5WHzBv
-	 6Wb4nNQhS80RBtRp2uEI3v6wfIYg7z0h1JR0e/VZC1X0/aq5tPveIqavp1pU6w2+lxcpr
-	 B05KiX6UdOImX7iLrrzEyxabzn+r6FezPHlg6wTuD+QWv9qKTYAEFyb3jRYsHaX9PrqZX
-	 562Rib3soXYkVOUwxITQWqgbSifkzSWjrFxrUwqmaFyKDfTiBCsqzvtqjOpjw0BQ9TRRV
-	 buVBfA8xIsHwF6iOAmT2pzyQG+DxXZWaW39MZeyCRbBCXrdGMRs2xjO2AYvZSjI2B2A==
+	bh=o9CAq/CZsg3iI433meVVHzSo2EJSUJufnHpfjrA4zjs=;
+	b=cXRqEddzU2OeGTgVb8fd+LoUmfoPod3fgQPSrpCNHiEEI99/MjEWxS7mYXx7HoZHSO6G
+	 T30U4DcXYDQoNG8ytLOFlGDeMKHGOZng6aBmnDKXJQanXTHeSkt8WtyWBYdfOENBv4dl7
+	 w6bZrLtxJIrF0kVpa5BALMzQFW2xSgITwpZzU3uJMVN5JOsCONEUlgIiXugOywZvEiXjQ
+	 2x1N+mvOzm+/3+/qRuAZIDhXN2b9WBNE7e4XM+1Sc1S30G6/ZCIqbcok0It9fBTLuG1iA
+	 mCTG5GUyZxmab0GudX1KUqcdD9onqg7j4HpDfHNUGpnBHxpXi8Lx9Ix29p1YIYTJ7Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Nt15WnvA;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=15EGwJde;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE0260A383C
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:23:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAE0260A383C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36CF60A5BC9
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:23:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A36CF60A5BC9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Nt15WnvA
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=15EGwJde
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 608121A19CE;
-	Tue,  8 Dec 2026 15:23:03 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id DE5D3C08C98;
+	Tue,  8 Dec 2026 15:23:18 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2F48560259;
-	Tue,  8 Dec 2026 15:23:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3F96A11EA162F;
-	Tue, 08 Dec 2026 16:23:00 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3AF7960259;
+	Tue,  8 Dec 2026 15:23:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A88B11EA0861;
+	Tue, 08 Dec 2026 16:23:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796743382; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796743384; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=qBNRVuNJMv26CNk5pCxuaSNF9qnUItx3TFN45epSG8g=;
-	b=Nt15WnvAoXaxoRPTQO/x0C3IDWjZ7E0ZVJzu03T431wBg8gxyqLgPLajSPJiPXHCLXqIZz
-	kCddHlY5hCHTpWlrWe4mm8RYeG2riqb7dDyrySvz3L8QANAMVlFNILnoyfzqdW6w8FXvzD
-	8U5ccWVb6hHgdd3Cl3f0oV5//cSGDIGIIjqZ2nqZ/9bKOAqVQN7EJ36nsTJoxpk8PHpOlN
-	O03m8Eu0ZkafeaBt96KqiFK03herLBxFkFHHSUtaCbWQIhxsdAaO9HpqOvWP75DSTrBNTR
-	kLvTP8Zlw9iZRLBKItCWIPkYL3yRPU1j+BvdBr0nhUdIXUI9cxA236V98YrXSg==
+	bh=o9CAq/CZsg3iI433meVVHzSo2EJSUJufnHpfjrA4zjs=;
+	b=15EGwJdeRG032UcttxFWjj6ZibtUoeqRgEfC7btLLSiL0n2V6OXUHJWN+IL9F1nxs4OapC
+	GVUEB1/xX5NWtZRBf7W9PgBHcUqyQgz6ea5igaHzJ235F9282HMVOIupOTdK9AUh8Klnf3
+	Yq5LBQP9GVSSJkKANv1SeLNZ1LLt6cdYMTDJtBP1OCCDjof73AUnIHMfi/oVncE0UUbSWb
+	eHbLr/chKZsaSg+oql/tmESydzWsUgXwmEgOKB21OoMu6lxoqw9CHRIVoUbAYbpJTuK00N
+	eOFKGT2rM508MPfbWj7il5ZTgAP0+VRLzcGSVuKMSGqBmjxvQZAtdCYe2rhGcQ==
 From: Kory Maincent <kory.maincent@bootlin.com>
-Date: Tue, 08 Dec 2026 16:22:41 +0100
-Subject: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
- two-lane configuration
+Date: Tue, 08 Dec 2026 16:22:42 +0100
+Subject: [PATCH v4 3/3] drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD
+ panel
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+Message-Id: <20261208-feature_sfto340xc-v4-3-f1d2d843788f@bootlin.com>
 References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
 In-Reply-To: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -83,78 +83,299 @@ Cc: Kory Maincent <kory.maincent@bootlin.com>, luca.ceresoli@bootlin.com,
 X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 
-Enable support for two-lane configuration which is done by setting the
-LANSEL_SW_EN and LANSEL_SW bits in the Pad Control register.
+Add support for the Saef Technology Limited SFTO340XC LCD panel.
 
-Configure the number of DSI data lanes from the data-lanes property of
-the remote (DSI host side) endpoint.  This property takes priority over
-the panel descriptor value, which is now only used as a fallback.
+The initialization sequence of this panel requires a delay after
+programming, so add a per-panel delay field and apply it in the
+prepare path.
 
 Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
 ---
-
-Changes in v4:
-- Prefer the data-lanes property of the remote endpoint over the panel
-  descriptor value.
+Change in v2:
+- Rename the delay variable.
 ---
- drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 233 ++++++++++++++++++++++++++
+ 1 file changed, 233 insertions(+)
 
 diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-index 0854c4cf7ebd7..f0fa2f995bbdc 100644
+index f0fa2f995bbdc..7e71accd7cbb0 100644
 --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
 +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-@@ -2612,6 +2612,16 @@ static void ili9881c_send_cmd_data(struct mipi_dsi_multi_context *mctx, u8 cmd,
- 	mipi_dsi_dcs_write_buffer_multi(mctx, buf, sizeof(buf));
- }
+@@ -45,6 +45,7 @@ struct ili9881c_desc {
+ 	const unsigned long mode_flags;
+ 	u8 default_address_mode;
+ 	unsigned int lanes;
++	const unsigned int post_display_on_delay_ms;
+ };
  
-+static void ili9881c_set_lanes_cfg(struct mipi_dsi_multi_context *mctx)
-+{
-+	if (mctx->dsi->lanes != 2)
-+		return;
+ struct ili9881c {
+@@ -460,6 +461,207 @@ static const struct ili9881c_instr k101_im2byl02_init[] = {
+ 	ILI9881C_COMMAND_INSTR(0xd3, 0x3f), /* VN0 */
+ };
+ 
++static const struct ili9881c_instr sfto340xc_init[] = {
++	ILI9881C_SWITCH_PAGE_INSTR(3),
++	ILI9881C_COMMAND_INSTR(0x01, 0x00),
++	ILI9881C_COMMAND_INSTR(0x02, 0x01),
++	ILI9881C_COMMAND_INSTR(0x03, 0x73),
++	ILI9881C_COMMAND_INSTR(0x04, 0x03),
++	ILI9881C_COMMAND_INSTR(0x05, 0x00),
++	ILI9881C_COMMAND_INSTR(0x06, 0x0A),
++	ILI9881C_COMMAND_INSTR(0x07, 0x05),
++	ILI9881C_COMMAND_INSTR(0x08, 0x00),
++	ILI9881C_COMMAND_INSTR(0x09, 0x40),
++	ILI9881C_COMMAND_INSTR(0x0a, 0x00),
++	ILI9881C_COMMAND_INSTR(0x0B, 0x00),
++	ILI9881C_COMMAND_INSTR(0x0C, 0x00),
++	ILI9881C_COMMAND_INSTR(0x0D, 0x40),
++	ILI9881C_COMMAND_INSTR(0x0E, 0x00),
++	ILI9881C_COMMAND_INSTR(0x0f, 0x3c),
++	ILI9881C_COMMAND_INSTR(0x10, 0x3c),
++	ILI9881C_COMMAND_INSTR(0x11, 0x00),
++	ILI9881C_COMMAND_INSTR(0x12, 0x00),
++	ILI9881C_COMMAND_INSTR(0x13, 0x00),
++	ILI9881C_COMMAND_INSTR(0x14, 0x00),
++	ILI9881C_COMMAND_INSTR(0x15, 0x00),
++	ILI9881C_COMMAND_INSTR(0x16, 0x00),
++	ILI9881C_COMMAND_INSTR(0x17, 0x00),
++	ILI9881C_COMMAND_INSTR(0x18, 0x00),
++	ILI9881C_COMMAND_INSTR(0x19, 0x00),
++	ILI9881C_COMMAND_INSTR(0x1A, 0x00),
++	ILI9881C_COMMAND_INSTR(0x1B, 0x00),
++	ILI9881C_COMMAND_INSTR(0x1C, 0x00),
++	ILI9881C_COMMAND_INSTR(0x1D, 0x00),
++	ILI9881C_COMMAND_INSTR(0x1E, 0xC0),
++	ILI9881C_COMMAND_INSTR(0x1F, 0x80),
++	ILI9881C_COMMAND_INSTR(0x20, 0x06),
++	ILI9881C_COMMAND_INSTR(0x21, 0x01),
++	ILI9881C_COMMAND_INSTR(0x22, 0x00),
++	ILI9881C_COMMAND_INSTR(0x23, 0x00),
++	ILI9881C_COMMAND_INSTR(0x24, 0x00),
++	ILI9881C_COMMAND_INSTR(0x25, 0x00),
++	ILI9881C_COMMAND_INSTR(0x26, 0x00),
++	ILI9881C_COMMAND_INSTR(0x27, 0x00),
++	ILI9881C_COMMAND_INSTR(0x28, 0xB3),
++	ILI9881C_COMMAND_INSTR(0x29, 0x03),
++	ILI9881C_COMMAND_INSTR(0x2A, 0x00),
++	ILI9881C_COMMAND_INSTR(0x2B, 0x00),
++	ILI9881C_COMMAND_INSTR(0x2C, 0x00),
++	ILI9881C_COMMAND_INSTR(0x2D, 0x00),
++	ILI9881C_COMMAND_INSTR(0x2E, 0x00),
++	ILI9881C_COMMAND_INSTR(0x2F, 0x00),
++	ILI9881C_COMMAND_INSTR(0x30, 0x00),
++	ILI9881C_COMMAND_INSTR(0x31, 0x00),
++	ILI9881C_COMMAND_INSTR(0x32, 0x00),
++	ILI9881C_COMMAND_INSTR(0x33, 0x00),
++	ILI9881C_COMMAND_INSTR(0x34, 0x23),
++	ILI9881C_COMMAND_INSTR(0x35, 0x00),
++	ILI9881C_COMMAND_INSTR(0x36, 0x00),
++	ILI9881C_COMMAND_INSTR(0x37, 0x08),
++	ILI9881C_COMMAND_INSTR(0x38, 0x3C),
++	ILI9881C_COMMAND_INSTR(0x39, 0x00),
++	ILI9881C_COMMAND_INSTR(0x3A, 0x00),
++	ILI9881C_COMMAND_INSTR(0x3B, 0x00),
++	ILI9881C_COMMAND_INSTR(0x3C, 0x00),
++	ILI9881C_COMMAND_INSTR(0x3D, 0x00),
++	ILI9881C_COMMAND_INSTR(0x3E, 0x00),
++	ILI9881C_COMMAND_INSTR(0x3F, 0x00),
++	ILI9881C_COMMAND_INSTR(0x40, 0x00),
++	ILI9881C_COMMAND_INSTR(0x41, 0x00),
++	ILI9881C_COMMAND_INSTR(0x42, 0x00),
++	ILI9881C_COMMAND_INSTR(0x43, 0x00),
++	ILI9881C_COMMAND_INSTR(0x44, 0x00),
++	ILI9881C_COMMAND_INSTR(0x50, 0x01),
++	ILI9881C_COMMAND_INSTR(0x51, 0x23),
++	ILI9881C_COMMAND_INSTR(0x52, 0x44),
++	ILI9881C_COMMAND_INSTR(0x53, 0x67),
++	ILI9881C_COMMAND_INSTR(0x54, 0x89),
++	ILI9881C_COMMAND_INSTR(0x55, 0xAB),
++	ILI9881C_COMMAND_INSTR(0x56, 0x01),
++	ILI9881C_COMMAND_INSTR(0x57, 0x23),
++	ILI9881C_COMMAND_INSTR(0x58, 0x45),
++	ILI9881C_COMMAND_INSTR(0x59, 0x67),
++	ILI9881C_COMMAND_INSTR(0x5A, 0x89),
++	ILI9881C_COMMAND_INSTR(0x5B, 0xAB),
++	ILI9881C_COMMAND_INSTR(0x5C, 0xCD),
++	ILI9881C_COMMAND_INSTR(0x5D, 0xEF),
++	ILI9881C_COMMAND_INSTR(0x5E, 0x01),
++	ILI9881C_COMMAND_INSTR(0x5F, 0x00),
++	ILI9881C_COMMAND_INSTR(0x60, 0x00),
++	ILI9881C_COMMAND_INSTR(0x61, 0x01),
++	ILI9881C_COMMAND_INSTR(0x62, 0x01),
++	ILI9881C_COMMAND_INSTR(0x63, 0x08),
++	ILI9881C_COMMAND_INSTR(0x64, 0x0E),
++	ILI9881C_COMMAND_INSTR(0x65, 0x0E),
++	ILI9881C_COMMAND_INSTR(0x66, 0x0F),
++	ILI9881C_COMMAND_INSTR(0x67, 0x0F),
++	ILI9881C_COMMAND_INSTR(0x68, 0x0C),
++	ILI9881C_COMMAND_INSTR(0x69, 0x0C),
++	ILI9881C_COMMAND_INSTR(0x6A, 0x0D),
++	ILI9881C_COMMAND_INSTR(0x6B, 0x0D),
++	ILI9881C_COMMAND_INSTR(0x6C, 0x02),
++	ILI9881C_COMMAND_INSTR(0x6D, 0x02),
++	ILI9881C_COMMAND_INSTR(0x6E, 0x14),
++	ILI9881C_COMMAND_INSTR(0x6F, 0x14),
++	ILI9881C_COMMAND_INSTR(0x70, 0x15),
++	ILI9881C_COMMAND_INSTR(0x71, 0x15),
++	ILI9881C_COMMAND_INSTR(0x72, 0x06),
++	ILI9881C_COMMAND_INSTR(0x73, 0x07),
++	ILI9881C_COMMAND_INSTR(0x74, 0x02),
++	ILI9881C_COMMAND_INSTR(0x75, 0x00),
++	ILI9881C_COMMAND_INSTR(0x76, 0x00),
++	ILI9881C_COMMAND_INSTR(0x77, 0x01),
++	ILI9881C_COMMAND_INSTR(0x78, 0x01),
++	ILI9881C_COMMAND_INSTR(0x79, 0x08),
++	ILI9881C_COMMAND_INSTR(0x7A, 0x0D),
++	ILI9881C_COMMAND_INSTR(0x7B, 0x0D),
++	ILI9881C_COMMAND_INSTR(0x7C, 0x0C),
++	ILI9881C_COMMAND_INSTR(0x7D, 0x0C),
++	ILI9881C_COMMAND_INSTR(0x7E, 0x0F),
++	ILI9881C_COMMAND_INSTR(0x7F, 0x0F),
++	ILI9881C_COMMAND_INSTR(0x80, 0x0E),
++	ILI9881C_COMMAND_INSTR(0x81, 0x0E),
++	ILI9881C_COMMAND_INSTR(0x82, 0x02),
++	ILI9881C_COMMAND_INSTR(0x83, 0x02),
++	ILI9881C_COMMAND_INSTR(0x84, 0x14),
++	ILI9881C_COMMAND_INSTR(0x85, 0x14),
++	ILI9881C_COMMAND_INSTR(0x86, 0x15),
++	ILI9881C_COMMAND_INSTR(0x87, 0x15),
++	ILI9881C_COMMAND_INSTR(0x88, 0x07),
++	ILI9881C_COMMAND_INSTR(0x89, 0x06),
++	ILI9881C_COMMAND_INSTR(0x8A, 0x02),
++	ILI9881C_SWITCH_PAGE_INSTR(4),
++	ILI9881C_COMMAND_INSTR(0x6C, 0x15),
++	ILI9881C_COMMAND_INSTR(0x6E, 0x1a),
++	ILI9881C_COMMAND_INSTR(0x6F, 0x35),
++	ILI9881C_COMMAND_INSTR(0x8D, 0x1f),
++	ILI9881C_COMMAND_INSTR(0x87, 0xBA),
++	ILI9881C_COMMAND_INSTR(0x26, 0x76),
++	ILI9881C_COMMAND_INSTR(0xB2, 0xD1),
++	ILI9881C_COMMAND_INSTR(0x3B, 0x98),
++	ILI9881C_COMMAND_INSTR(0x3A, 0x24),
++	ILI9881C_COMMAND_INSTR(0x35, 0x1F),
++	ILI9881C_COMMAND_INSTR(0xB5, 0x27),
++	ILI9881C_COMMAND_INSTR(0x31, 0x75),
++	ILI9881C_COMMAND_INSTR(0x30, 0x03),
++	ILI9881C_COMMAND_INSTR(0x33, 0x14),
++	ILI9881C_COMMAND_INSTR(0x38, 0x01),
++	ILI9881C_COMMAND_INSTR(0x39, 0x00),
++	ILI9881C_SWITCH_PAGE_INSTR(1),
++	ILI9881C_COMMAND_INSTR(0x22, 0x0a),
++	ILI9881C_COMMAND_INSTR(0x2E, 0x50),
++	ILI9881C_COMMAND_INSTR(0x2F, 0x00),
++	ILI9881C_COMMAND_INSTR(0x31, 0x00),
++	ILI9881C_COMMAND_INSTR(0x53, 0x4a),
++	ILI9881C_COMMAND_INSTR(0x55, 0x65),
++	ILI9881C_COMMAND_INSTR(0x50, 0xbf),
++	ILI9881C_COMMAND_INSTR(0x51, 0xbf),
++	ILI9881C_COMMAND_INSTR(0x60, 0x14),
++	ILI9881C_COMMAND_INSTR(0x61, 0x00),
++	ILI9881C_COMMAND_INSTR(0x62, 0x20),
++	ILI9881C_COMMAND_INSTR(0x63, 0x10),
++	ILI9881C_COMMAND_INSTR(0xA0, 0x04),
++	ILI9881C_COMMAND_INSTR(0xA1, 0x39),
++	ILI9881C_COMMAND_INSTR(0xA2, 0x48),
++	ILI9881C_COMMAND_INSTR(0xA3, 0x13),
++	ILI9881C_COMMAND_INSTR(0xA4, 0x17),
++	ILI9881C_COMMAND_INSTR(0xA5, 0x29),
++	ILI9881C_COMMAND_INSTR(0xA6, 0x1c),
++	ILI9881C_COMMAND_INSTR(0xA7, 0x1d),
++	ILI9881C_COMMAND_INSTR(0xA8, 0xbb),
++	ILI9881C_COMMAND_INSTR(0xA9, 0x16),
++	ILI9881C_COMMAND_INSTR(0xAA, 0x24),
++	ILI9881C_COMMAND_INSTR(0xAB, 0x9e),
++	ILI9881C_COMMAND_INSTR(0xAC, 0x16),
++	ILI9881C_COMMAND_INSTR(0xAD, 0x14),
++	ILI9881C_COMMAND_INSTR(0xAE, 0x48),
++	ILI9881C_COMMAND_INSTR(0xAF, 0x1c),
++	ILI9881C_COMMAND_INSTR(0xB0, 0x22),
++	ILI9881C_COMMAND_INSTR(0xB1, 0x51),
++	ILI9881C_COMMAND_INSTR(0xB2, 0x60),
++	ILI9881C_COMMAND_INSTR(0xB3, 0x32),
++	ILI9881C_COMMAND_INSTR(0xC0, 0x04),
++	ILI9881C_COMMAND_INSTR(0xC1, 0x39),
++	ILI9881C_COMMAND_INSTR(0xC2, 0x48),
++	ILI9881C_COMMAND_INSTR(0xC3, 0x13),
++	ILI9881C_COMMAND_INSTR(0xC4, 0x17),
++	ILI9881C_COMMAND_INSTR(0xC5, 0x29),
++	ILI9881C_COMMAND_INSTR(0xC6, 0x1c),
++	ILI9881C_COMMAND_INSTR(0xC7, 0x1d),
++	ILI9881C_COMMAND_INSTR(0xC8, 0xbb),
++	ILI9881C_COMMAND_INSTR(0xC9, 0x16),
++	ILI9881C_COMMAND_INSTR(0xCA, 0x24),
++	ILI9881C_COMMAND_INSTR(0xCB, 0x9e),
++	ILI9881C_COMMAND_INSTR(0xCC, 0x16),
++	ILI9881C_COMMAND_INSTR(0xCD, 0x14),
++	ILI9881C_COMMAND_INSTR(0xCE, 0x48),
++	ILI9881C_COMMAND_INSTR(0xCF, 0x1c),
++	ILI9881C_COMMAND_INSTR(0xD0, 0x22),
++	ILI9881C_COMMAND_INSTR(0xD1, 0x51),
++	ILI9881C_COMMAND_INSTR(0xD2, 0x60),
++	ILI9881C_COMMAND_INSTR(0xD3, 0x32),
++};
 +
-+	ili9881c_switch_page(mctx, 1);
+ static const struct ili9881c_instr kd050hdfia020_init[] = {
+ 	ILI9881C_SWITCH_PAGE_INSTR(3),
+ 	ILI9881C_COMMAND_INSTR(0x01, 0x00),
+@@ -2677,6 +2879,9 @@ static int ili9881c_prepare(struct drm_panel *panel)
+ 	if (mctx.accum_err)
+ 		goto disable_power;
+ 
++	if (ctx->desc->post_display_on_delay_ms)
++		msleep(ctx->desc->post_display_on_delay_ms);
 +
-+	ili9881c_send_cmd_data(mctx, 0xB7, 0x3);
-+}
+ 	return 0;
+ 
+ disable_power:
+@@ -2736,6 +2941,23 @@ static const struct drm_display_mode k101_im2byl02_default_mode = {
+ 	.height_mm	= 217,
+ };
+ 
++static const struct drm_display_mode sfto340xc_default_mode = {
++	.clock		= 34000,
 +
- static int ili9881c_prepare(struct drm_panel *panel)
- {
- 	struct ili9881c *ctx = panel_to_ili9881c(panel);
-@@ -2652,6 +2662,8 @@ static int ili9881c_prepare(struct drm_panel *panel)
- 					       instr->arg.cmd.data);
- 	}
- 
-+	ili9881c_set_lanes_cfg(&mctx);
++	.hdisplay	= 800,
++	.hsync_start	= 800 + 10,
++	.hsync_end	= 800 + 10 + 5,
++	.htotal		= 800 + 10 + 5 + 10,
 +
- 	ili9881c_switch_page(&mctx, 0);
- 
- 	if (ctx->address_mode)
-@@ -3012,14 +3024,20 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
- 	if (ret)
- 		return ret;
- 
-+	dsi->mode_flags = ctx->desc->mode_flags;
-+	dsi->format = MIPI_DSI_FMT_RGB888;
-+	ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
-+	if (ret < 0 || ret == 3) {
-+		dev_info(&dsi->dev, "No or wrong devicetree lanes number\n");
-+		dsi->lanes = ctx->desc->lanes;
-+	} else {
-+		dsi->lanes = ret;
-+	}
++	.vdisplay	= 800,
++	.vsync_start	= 800 + 10,
++	.vsync_end	= 800 + 10 + 5,
++	.vtotal		= 800 + 10 + 5 + 10,
 +
- 	ret = devm_drm_panel_add(&dsi->dev, &ctx->panel);
- 	if (ret)
- 		return ret;
++	.width_mm	= 87,
++	.height_mm	= 87,
++};
++
+ static const struct drm_display_mode kd050hdfia020_default_mode = {
+ 	.clock		= 62000,
  
--	dsi->mode_flags = ctx->desc->mode_flags;
--	dsi->format = MIPI_DSI_FMT_RGB888;
--	dsi->lanes = ctx->desc->lanes;
--
- 	return devm_mipi_dsi_attach(&dsi->dev, dsi);
- }
+@@ -3057,6 +3279,16 @@ static const struct ili9881c_desc k101_im2byl02_desc = {
+ 	.lanes = 4,
+ };
  
++static const struct ili9881c_desc sfto340xc_desc = {
++	.init = sfto340xc_init,
++	.init_length = ARRAY_SIZE(sfto340xc_init),
++	.mode = &sfto340xc_default_mode,
++	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
++		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
++	.post_display_on_delay_ms = 100,
++	.lanes = 4,
++};
++
+ static const struct ili9881c_desc kd050hdfia020_desc = {
+ 	.init = kd050hdfia020_init,
+ 	.init_length = ARRAY_SIZE(kd050hdfia020_init),
+@@ -3157,6 +3389,7 @@ static const struct of_device_id ili9881c_of_match[] = {
+ 	{ .compatible = "bestar,bsd1218-a101kl68", .data = &bsd1218_a101kl68_desc },
+ 	{ .compatible = "dcltek,dt300249", .data = &dt300249_desc },
+ 	{ .compatible = "feixin,k101-im2byl02", .data = &k101_im2byl02_desc },
++	{ .compatible = "saef,sfto340xc", .data = &sfto340xc_desc },
+ 	{ .compatible = "startek,kd050hdfia020", .data = &kd050hdfia020_desc },
+ 	{ .compatible = "tdo,tl050hdv35", .data = &tl050hdv35_desc },
+ 	{ .compatible = "wanchanglong,w552946aaa", .data = &w552946aaa_desc },
 
 -- 
 2.43.0
