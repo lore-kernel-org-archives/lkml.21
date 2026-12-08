@@ -1,104 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711843;
-	b=RV0YkiwVLAUzgksGCdMyGLB+1W+jZx9JvT+3evysHPYKxLnAHMUb4rvVyzEr/Vj3+Mvi
-	 jjd24KBPxJLVdKYrfmF1eBbZitm1rH7i+Gb3zgBAElIsmg+yvgcbxtSc+ae+hX3fU90Qj
-	 B69q9O3BJj6RPTDNJ9GBWk4PFcuhQaUc3bTx4UjYSqg9CyPuTvwOJsfMs01wUXg2rqIDo
-	 Los/oG5nFNFeJlp0leMzb6E+Nv05I448OFvum/3KJtcPj76tHj53w+CbsTT01q74pLFD8
-	 JwAmYjoQLwZ2sbKu/1pEDtEHpCs5I2dDgoHYusK/qdJ6aG8xTvEzhrhBDVtKRT1lFSA==
+	t=1796711886;
+	b=y7Ybwo8DZPHOrV7mrKXSOoTYi6t3v/fLwE/RnyINjqpK3LLhs+3IbQzQob2cOsoMA2i3
+	 ed0sCkzVz9maM+0Ar6gICaPZtvy8BkiIy6yyKP0QISx/FpuDCD5/iqrqZmA6Bcq0DLdg0
+	 3HonsTD2tW3A6JcXCiCxyH9i+3D2MY7G0hW3ttZWB2xk9VhAYeicROXqeQyGy5sDJQ9nL
+	 6aOU9cAKEVsbsoL9Y0MXN6v3pWVv1AGG+4UcYil3Vacyb0K2cQ0reRRmU3nd46/H1iN/s
+	 S5dsTQzJrztHf4RRcE2LkV0eX8z/LUve3WqKK32mtiiK9iXuidZLfAiyr5pe91yRkdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711843;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-	b=CeXfyKhTh31AJEZ9lZymUnzO1jVj6tsemeV0qTZRfbJ01iRHLogz/P9G/mWv3reDtV2q
-	 YuChyvUy11mpj2231W+IJOP0n4jeZqGBK3s64lTGJCv9wXsk8kCgnswZ98+kp5EGAeH7K
-	 NcttDXxa7/bjJfearcnZzmdNf5628d9TCNBGNz0CapymQpGwBPsaDrht1T/0YvCSq3eVZ
-	 DozlLYa0MUq7mg3Z15zg/mQzuK2oNRUuS2MM3Z402c4byH5oplkTu10rYAaSqRJDJpcXq
-	 pVjxEHfuGukymVIcnNlz2UC4Fm9EXVhaTg2/go+LxQ60wGzcAfg9WAGczhqodjOOaiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711886;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=vP8hd0i/YGDNj/J2S648/nhGPB04eMULWMBfw3ZQaQw=;
+	b=V4MIrzzCUTDJ4sF7H70zCHDSluYOJE8BDjATViZDsr97rcVlCgc/SVNuuEgLAU6RR2mX
+	 nG/K1eQFRnsEZz3srbnnjbq7RxOMz2+dpsoFPRXqNlh6q73SczRXPVgiqulvrwebX3W3L
+	 +ItbUYG6EtLI9jUbJMqMQNx3AwoRbWplOedadBqJM653puhQS1hDyRN0TRrOzPexelv89
+	 0sWR2sSqT1tLuXttj0uC8wZxTfnFNOMcpMaAQa/HzufH+kQHGjbu+yiui7yJRxR5WFHlQ
+	 g13dCvpHhJQ8DqwmNOVCHaTECwKFPd3sSmFFNZs+F0WJsocyHfQDy50xzKoegkyCXpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M72c7Nz1;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=dYS+GIed;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A30606A339
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27A30606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA78606A32D;
+	Tue,  8 Dec 2026 06:38:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA78606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M72c7Nz1
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38431138772so5898242eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:37:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=dYS+GIed
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711842; x=1797316642; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-        b=M72c7Nz1fBzm/95iThsX0fMhGhSZ876k9WDQA/xSYnEzhq3io1a8EcmBHVpS+V4M3f
-         sshWkWnSzAvYfg09/XvtabFj1mh6ps/bGkO5tT3Ijsgw64mt8/IPTRB6PeFyABbzOCJE
-         b4hRGgTdbGjNAQ5+QjiQq1g3UTVbL+2OsxoAYAXqt6Rm6fJJ21m1OhHSkcK18J3jxesC
-         SmjcshoMik0PyxtOXUPbZwg1WFhQ9Z7n4jaOsZVnc/x/kdIahl5xHdJihSIIy3OUebDX
-         pE8kVAlE4RYpOvZQrXeqCI67uRTpxvBCPuGvJgp3xbUe4wPhrzIJbZWfvi9OQGuGjYtz
-         gg8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711842; x=1797316642;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-        b=ycp2Y1oPjiaw9krtUxrvQ0RroqBiZ75mxd1JnGE4X2a6aKWjVGRHCALan1xX6d0tnw
-         8EYbEsHzBbxYEQbTi4ZgsqAp6wWxJkba/yyRIRJ3rgGsbL8QOKNU0YdFVHP7j1muM70L
-         ff+5R6Ti4An5bD5xXgpbwAxEK4qJETINbXDqGiU+l8LZk9iprazxYFhJ+bV99YMIvsdr
-         DpN59rm0JnA28XyEp4Umkd4ygRRCanig3IenQcrpfbdky3mFUIvEZ5cErWB5EnxrdoNA
-         XgHb+7W+QJwiRfaYGevuryKp789CEWFunvKlPnTULZE/ByjbpSR3FuZyHaMYtobJjcEE
-         WSIQ==
-X-Forwarded-Encrypted: i=1; AL+hErE8BeLC2S/CSiUoU7oK7auBiC0UfhuTH081vr65Tnl+mMv4uFER+f0omHfB5fSv01kiWr0m3H3JadITmck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4vFEOqMuyn8oQir4Ea08PePNhIss4dPCi0KRhBL2OmpnKTBuE
-	jA7TmNncB8dbK7Ue8A71lS7ydPou3sTxqOxxe5kD+IfPQvEXpiSh6lkE
-X-Gm-Gg: AZFdTZd/05ZR6Dj8Z3AraME6pN3DRDoG1AaXgF0nmvqzhH2Bgri+x1NQ386yItlwXOL
-	STqWlelNTfwJhf4bLJNB8FIqn8ou/cXV305mA7Zt/nfunEiSpdJGbCukaqynFhPq8VXGVpLjs6l
-	SZGwUYN7DMrBZzrgT2PXMrCpViJAaGE2f53PHiURN1+0gWQOIPHqlavylpZwWPelfQioG7kM4oZ
-	AxJuO5OIzWCT0DHvKpLYPcZ9QVVLWk4xuQMEvR2/ZICffu3BSxvoGFqqBMRuEFn06OgszTCnwxx
-	mhSHk7wKlFPCDboLtI0oWsnntvds3F2Y1So5LTdi7Sa3fEeoFe7XIsEPM30lzgST0E1hIYwLcZn
-	lS/FqeIMHqSkN4k5QaFc6tnnAXtS0GtXD2GdY/qdTmGvJRt9oB0QARoYoyye98UYr70t7UYe68Z
-	gX9PbE0QUd1nIzSgNFilJd1ahod2qY0atu6mhpgfpvohqgAJhRab2fjE3aMY8Fi0F02Sq4RENMo
-	ohVR+lHZdHPWu9P3J2CvtqyLEtJml6OXKPrJBe7E0sv0HBGyGkKU3eQ2u+I9CQi1GmUlDhhFgKU
-	BLV5QOnsu8xYTk28LJVoWqB+mY+vCAG9QkOf0OwzXw==
-X-Received: by 2002:a05:7300:599f:b0:368:7c2d:a612 with SMTP id 5a478bee46e88-387521552e5mr12183482eec.10.1796711842319;
-        Mon, 07 Dec 2026 22:37:22 -0800 (PST)
-Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389ad8c132fsm5068867eec.10.2026.12.07.22.37.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:37:21 -0800 (PST)
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-To: hannes@cmpxchg.org,
-	yosry@kernel.org,
-	nphamcs@gmail.com,
-	chengming.zhou@linux.dev,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
-	kanchanapsridhar2026@gmail.com,
-	linux-kernel@vger.kernel.org
-Cc: rientjes@google.com,
-	willy@infradead.org,
-	senozhatsky@chromium.org
-Subject: [PATCH v6 2/8] crypto: acomp - Add bit to indicate segmentation support
-Date: Mon,  7 Dec 2026 22:37:08 -0800
-Message-Id: <20261208063714.20814-3-kanchanapsridhar2026@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261208063714.20814-1-kanchanapsridhar2026@gmail.com>
-References: <20261208063714.20814-1-kanchanapsridhar2026@gmail.com>
+	d=codeconstruct.com.au; s=2022a; t=1796711883;
+	bh=vP8hd0i/YGDNj/J2S648/nhGPB04eMULWMBfw3ZQaQw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dYS+GIedAzVnH7hzSfHUOznb2NEDu4RM65tRP82Oe5WLIe72bQeWXrrlCbhNCemSv
+	 m6H1zKxvyAyDmvLAYPxd6VDM5NbfR/mKzicWgeE600cJHIJuRMJaTw4HRtISWpBANu
+	 kun9RJvy0UzntuVrPPtDPx4lJgkqEC3Mm9MhcapzLg0qZO+mbJkR79MEi0bugTCcLX
+	 kXxmKEch2sExUtgsVZCk++lFhJOsiVkN8n+SFk/fCqGSmQD2rV4hUzmmkPjlas5jhf
+	 G8cguYJN/PrTU5XG+cJeU5OZ+pnLzUgbUjsK1WEU6cbeMYiL6DSrOBzV3ANHsG0OKW
+	 ETJao6y+0cWAw==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 17659601B3;
+	Tue,  8 Dec 2026 14:38:03 +0800 (AWST)
+Message-ID: <f4105f747532589cb543a34c6c7284089e745231.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v10 14/16] ARM: dts: aspeed: anacapa: Update EDSFF power
+ status signals
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Colin Huang <u8813345@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski
+	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
+	 <joel@jms.id.au>, Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+	 <billy_tsai@aspeedtech.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	colin.huang2@amd.com, Rex Fu <rex.fu.amd@gmail.com>
+Date: Tue, 08 Dec 2026 17:08:02 +1030
+In-Reply-To: <20261029-anacapa-devlop-phase-devicetree-v10-14-26ee3cf9d9d0@gmail.com>
+References: 
+	<20261029-anacapa-devlop-phase-devicetree-v10-0-26ee3cf9d9d0@gmail.com>
+	 <20261029-anacapa-devlop-phase-devicetree-v10-14-26ee3cf9d9d0@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,70 +75,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-This patch adds segmentation support for compression.
+On Thu, 2026-10-29 at 21:38 +0800, Colin Huang wrote:
+> From: Rex Fu <rex.fu.amd@gmail.com>
+>=20
+> The CPLD definition for the EDSFF power status signals has changed
+> from PG to FLT.
 
-Add a bit to the crypto_alg flags to indicate support for segmentation.
-Also add a helper for acomp to test whether a given tfm supports
-segmentation.
+What do "PG" and "FLT" mean here? What consumes the line names? How
+does the migration between the CPLD definitions work there?
 
-Co-developed-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
-Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
----
- include/crypto/algapi.h             | 5 +++++
- include/crypto/internal/acompress.h | 5 +++++
- include/linux/crypto.h              | 3 +++
- 3 files changed, 13 insertions(+)
+Andrew
 
-diff --git a/include/crypto/algapi.h b/include/crypto/algapi.h
-index 05deea9dac5e..7d406cfe5751 100644
---- a/include/crypto/algapi.h
-+++ b/include/crypto/algapi.h
-@@ -280,6 +280,11 @@ static inline bool crypto_tfm_req_virt(struct crypto_tfm *tfm)
- 	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_VIRT;
- }
- 
-+static inline bool crypto_tfm_req_seg(struct crypto_tfm *tfm)
-+{
-+	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_SEG;
-+}
-+
- static inline u32 crypto_request_flags(struct crypto_async_request *req)
- {
- 	return req->flags & ~CRYPTO_TFM_REQ_ON_STACK;
-diff --git a/include/crypto/internal/acompress.h b/include/crypto/internal/acompress.h
-index 9cd37df32dc4..93ae59623f13 100644
---- a/include/crypto/internal/acompress.h
-+++ b/include/crypto/internal/acompress.h
-@@ -189,6 +189,11 @@ static inline bool crypto_acomp_req_virt(struct crypto_acomp *tfm)
- 	return crypto_tfm_req_virt(&tfm->base);
- }
- 
-+static inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
-+{
-+	return crypto_tfm_req_seg(&tfm->base);
-+}
-+
- void crypto_acomp_free_streams(struct crypto_acomp_streams *s);
- int crypto_acomp_alloc_streams(struct crypto_acomp_streams *s);
- 
-diff --git a/include/linux/crypto.h b/include/linux/crypto.h
-index b7c97f1c47c9..78c699ac3f82 100644
---- a/include/linux/crypto.h
-+++ b/include/linux/crypto.h
-@@ -139,6 +139,9 @@
- /* Set if the algorithm cannot have a fallback (e.g., phmac). */
- #define CRYPTO_ALG_NO_FALLBACK		0x00080000
- 
-+/* Set if the algorithm supports segmentation. */
-+#define CRYPTO_ALG_REQ_SEG		0x00100000
-+
- /* The high bits 0xff000000 are reserved for type-specific flags. */
- 
- /*
--- 
-2.39.5
-
+>  Update the corresponding SGPIO line names to match
+> the CPLD definition.
+>=20
+> Signed-off-by: Rex Fu <rex.fu.amd@gmail.com>
+> ---
+> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-dvt.dtsi=C2=A0=
+ | 10
+> +++++-----
+> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi |=C2=
+=A0 6
+> +++---
+> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi | 10
+> +++++-----
+> =C2=A03 files changed, 13 insertions(+), 13 deletions(-)
+>=20
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
+> dvt.dtsi b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
+> dvt.dtsi
+> index 3b3967b47980..698308049c38 100644
+> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-dvt.dtsi
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-dvt.dtsi
+> @@ -162,7 +162,7 @@ &sgpiom0 {
+> =C2=A0	"L_PRSNT_EDSFF1_N", "",
+> =C2=A0	"R_PRSNT_EDSFF2_N", "",
+> =C2=A0	"R_PRSNT_EDSFF3_N", "",
+> -	"HPM_EDSFF_PG", "",
+> +	"EDSFF_BOOT_FLT", "",
+> =C2=A0	"", "",
+> =C2=A0	"P12V_PWR_CABLE_PRSNT_L_R", "FM_BMC_READY_PLD",
+> =C2=A0	"PRSNT_NFC_BOARD_R", "",
+> @@ -208,10 +208,10 @@ &sgpiom0 {
+> =C2=A0	"PDB_ALERT_R_N", "",
+> =C2=A0
+> =C2=A0	/* L0-L7 line 176-191 */
+> -	"L_EDSFF0_PG", "",
+> -	"L_EDSFF1_PG", "",
+> -	"R_EDSFF2_PG", "",
+> -	"R_EDSFF3_PG", "",
+> +	"L_EDSFF0_FLT", "",
+> +	"L_EDSFF1_FLT", "",
+> +	"R_EDSFF2_FLT", "",
+> +	"R_EDSFF3_FLT", "",
+> =C2=A0	"HPM_CPLD_HEART_BIT", "",
+> =C2=A0	"RBB_CPLD_HEART_BIT", "",
+> =C2=A0	"LBB_CPLD_HEART_BIT", "",
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
+> evt1.dtsi b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
+> evt1.dtsi
+> index e429f7be46db..f61cf5b3718c 100644
+> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi
+> @@ -968,7 +968,7 @@ &sgpiom0 {
+> =C2=A0	"L_PRSNT_EDSFF1_N", "",
+> =C2=A0	"R_PRSNT_EDSFF2_N", "",
+> =C2=A0	"R_PRSNT_EDSFF3_N", "",
+> -	"HPM_EDSFF_PG", "",
+> +	"EDSFF_BOOT_FLT", "",
+> =C2=A0	"PWRGD_CHEH_CPU0_FPGA", "",
+> =C2=A0	"PWRGD_CHAD_CPU0_FPGA", "FM_BMC_READY_PLD",
+> =C2=A0	"", "",
+> @@ -1013,8 +1013,8 @@ &sgpiom0 {
+> =C2=A0	"PDB_ALERT_R_N", "",
+> =C2=A0
+> =C2=A0	/* L0-L7 line 176-191 */
+> -	"L_EDSFF0_PG", "", "L_EDSFF1_PG", "",
+> -	"R_EDSFF2_PG", "", "R_EDSFF3_PG", "",
+> +	"L_EDSFF0_FLT", "", "L_EDSFF1_FLT", "",
+> +	"R_EDSFF2_FLT", "", "R_EDSFF3_FLT", "",
+> =C2=A0	"CPU0_CORETYPE0", "", "CPU0_CORETYPE1", "",
+> =C2=A0	"CPU0_CORETYPE2", "", "FM_BIOS_POST_CMPLT_R_N", "",
+> =C2=A0
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
+> evt2.dtsi b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
+> evt2.dtsi
+> index 5c0d874fa24a..766aa26b6cea 100644
+> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
+> @@ -370,7 +370,7 @@ &sgpiom0 {
+> =C2=A0	"L_PRSNT_EDSFF1_N", "",
+> =C2=A0	"R_PRSNT_EDSFF2_N", "",
+> =C2=A0	"R_PRSNT_EDSFF3_N", "",
+> -	"HPM_EDSFF_PG", "",
+> +	"EDSFF_BOOT_FLT", "",
+> =C2=A0	"", "",
+> =C2=A0	"", "FM_BMC_READY_PLD",
+> =C2=A0	"PRSNT_NFC_BOARD_R", "",
+> @@ -416,10 +416,10 @@ &sgpiom0 {
+> =C2=A0	"PDB_ALERT_R_N", "",
+> =C2=A0
+> =C2=A0	/* L0-L7 line 176-191 */
+> -	"L_EDSFF0_PG", "",
+> -	"L_EDSFF1_PG", "",
+> -	"R_EDSFF2_PG", "",
+> -	"R_EDSFF3_PG", "",
+> +	"L_EDSFF0_FLT", "",
+> +	"L_EDSFF1_FLT", "",
+> +	"R_EDSFF2_FLT", "",
+> +	"R_EDSFF3_FLT", "",
+> =C2=A0	"HPM_CPLD_HEART_BIT", "",
+> =C2=A0	"RBB_CPLD_HEART_BIT", "",
+> =C2=A0	"LBB_CPLD_HEART_BIT", "",
