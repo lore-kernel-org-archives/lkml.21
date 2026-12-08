@@ -1,84 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765709;
-	b=LGm6wU4HzlSqFRfK2ZuuSkfzHqy+m9KGMLvh8UJzYwat0EbKmf1nyYnLJBapa5OyEeLs
-	 jCjNyKHF2HHp7k8TMnzzec+kXQCcM/pos0EKnK61Lygv5f/9zs9Ipg20yBiEZbGmH2kuM
-	 r9wBezSqVjLGmrjQUa3DXknmx/yFA9uEY5Kqz5xpEk44Apmtuni606uSOyF1eMY9P1sJj
-	 epvM/2mJmHs22RQHrzydbixETyRrmT9BnMj02oueSVmQZADTQL4CA343X/GmRSv482/Sl
-	 W3y2Wy1Cul5o1aaMs4Va2mooHFLH7EJi/aYS60z9ijUxzPKp1tAnVXEVcmKDuD8eFPg==
+	t=1796765748;
+	b=t1YxMtdxhRzxd1wD0ZJt/R8CdfOpxw2CZP9rBY3oSLHGVerB3bix95deEjLkamVJqyEO
+	 NmbIplnSIGKX+c0ZdS7wSYf6CZ5OCLaVaSPBE+z3dNmC/GiG2iUKVoO4Qa52xh28Rk8v4
+	 cHlpJIKAJI0WewlaHhCHG8ENRsNf4bAF4GunmVHKQCmLRx7XFsId8GWhjQXR9pJtuESCX
+	 f2W9jtDtI1yDI6jcQPNFHrYYLdmHvYHEeNqdpoKLf8oYXOBDfn4Ri68QNtTvVnF95WZ3l
+	 unrqGcD9UwrgCcimgHmt3J59x6py6v5ULIFiM3Xs0eoGyjHBWTrzpwrOEFVmzSd16Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765709;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=8gk8KXGdoRbE8cZfAWEktWSYbSOvkwHr4EfZIWuR8ls=;
-	b=tGG7AaXgm50NOnVj6BQqp2hlBN0GT25RspR0ExnCA3KhCepD0S5y+sdidOpGn92hK6hZ
-	 g06Vi2gVVJd5XHHcdkVS0qfyOF+40qbPX5W4ezejfyCNCEuSnM1ThV+MYd3xiRFbMaPx+
-	 kcFSZ4Di2L4/Se+lIZLA/Q+R4L7IZ1wINmOsbJiE11eQWnPSjq3dl+teO6wyLd7Wb8LlI
-	 3hCsjzIhKYUZO+qZUKkSzVZ8zlgBUsUawAj31fqtIj9USzdlfsUaMw2N2ImpSRR746JRl
-	 f5Hgp25Gxw3SOgPcSnI3BpnLNBq5fF6Bt+65KOfADmbjHr39SRwQ4TTqJiwxkXdPREw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765748;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jJspxwmv6AjNf8OYJyjpucSu8ZCjWig0hqKGu4/798M=;
+	b=oWOVDesjyYy1Q7zKGgB5B/KUXJ4SxhhzIAbihgOd67yW0Dh61D0A/Au39BOSAYod1DEB
+	 BGUIKkmR9YRa2CNikUZ7JFz+NA7ynrfN8s5OvB8tSzMsY0HIENZL9N2j7aNnSqw8h2bEu
+	 1QSbuZcxrF+Y9E8bCM2c/r5hkcOkvQaJZI1cu3V3zqVNvRKhpJZohvuFX2OVQAQJatIbs
+	 WwyV5LWZEKeq0CODY64JJDqtLg6cC2jrnwCaWJ5TwIWitffRz++9p+qZC3k44cD9vzw4/
+	 LOj5QIrgGwBh+8aHUW8zOjlikQlPcUMvn8omOBZzdD49lxS5XTRrbY6ibSO2D1napgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=41G7JvWc;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ironrobin.net;
+	spf=pass smtp.mailfrom=ironrobin.net;
+	dkim=pass header.d=ironrobin.net header.i=@ironrobin.net header.a=rsa-sha256 header.s=protonmail3 header.b=BnYRfjTc;
+	arc=none smtp.remote-ip=79.135.106.100
+Received: from mail-106100.protonmail.ch (mail-106100.protonmail.ch [79.135.106.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1855606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1855606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD18A606A33C
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD18A606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ironrobin.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ironrobin.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=41G7JvWc
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id b2IAxWq6Ryb4Yb2q4xy7oS; Tue, 08 Dec 2026 21:35:08 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id b2q3xoqnl4Qrnb2q4xsTcT; Tue, 08 Dec 2026 21:35:08 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b18780c
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=b3CbU_ItAAAA:8 a=VwQbUJbxAAAA:8 a=xv-ZlEMVEHEm6VHCMx0A:9 a=CjuIK1q_8ugA:10
- a=Rv2g8BkzVjQTVhhssdqe:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=8gk8KXGdoRbE8cZfAWEktWSYbSOvkwHr4EfZIWuR8ls=; b=41G7JvWc00UaB0wY2IPvNeNWbl
-	W1DkfVM/de58Z9AC3wBSsBR4xsoqSunGi9gA90ExSNIR5vj23nV+uOQE7TUTuo+2ttdyjakRK2b3c
-	S2xQgRJjt+uD83Vo2GL2pbLtn5bfHiwv51gylAS05EO7R4XlUKxKA7v+/aNICeN/iLYq/OpKIfgq7
-	X04M5jI8YjJbrKWZVGutIksqaRi0M/+QQ4sXUKiSZemAWNUZXh2Z+4KmzmPMLte9Bb2k9fr8io5rE
-	971YadOZQJ12BVKlzT7x8XMW5wMfnvOf1czt7JfLpggdUyXJIxj5jgayqtPUOyCO6M97UvZnj8FRT
-	HseTgzKQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39426 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xb2q3-00000002upe-0ECv;
-	Wed, 09 Dec 2026 03:05:07 +0530
-Date: Tue, 8 Dec 2026 13:35:06 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: James Buck <jbuck2005@gmail.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
-	James Buck <jbuck2005+linux@gmail.com>,
-	Marek Vasut <marek.vasut@mailbox.org>, stable@vger.kernel.org
-Subject: Re: [PATCH RESEND 2/2] hwmon: (scmi) Keep sensors the platform
- cannot configure
-Message-ID: <f24c2b0a-2623-47a7-8806-579e73332645@roeck-us.net>
-References: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
- <20261208-scmi-cfg-v1-2-d5c3308f348d@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ironrobin.net header.i=@ironrobin.net header.a=rsa-sha256 header.s=protonmail3 header.b=BnYRfjTc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ironrobin.net;
+	s=protonmail3; t=1796765745; x=1797024945;
+	bh=jJspxwmv6AjNf8OYJyjpucSu8ZCjWig0hqKGu4/798M=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=BnYRfjTcekDW3ZtRwXXWg/9eAPmkumnl2QQw9+c5/kqlLgHjNmpJK0r1Uaor0u+Tx
+	 AHkXqbKljJHYel63JND6UI0qCmi6eRqxoS+sCEzzUHrF3SpFNReZWdnTv+ciN0r4SC
+	 HUR028KUi44af5Eybx0QjV+601xl1UJ5nwMa1i8efR1Pm7XQ/xIM8HMZmX9SwoGgsV
+	 o89m7NELugIzydndbX3gV7SdA5UboTvnaIvNWAfsGeuKMg9pYq6hqZASHJw7jNe88k
+	 akLqBXiEAQFp9DP0ahl9bkcpbvyejX48vOCNYeb7KI0+roqIYRncVlW8Nty5YN5a8m
+	 YD/LXckNjZxsw==
+Date: Tue, 08 Dec 2026 21:35:42 +0000
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+From: Alex Robinson <alex@ironrobin.net>
+Cc: Steev Klimaszewski <threeway@gmail.com>, Jens Glathe <jens.glathe@oldschoolsolutions.biz>, Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] PCI: Avoid bridge D3 on Qualcomm SC8280XP
+Message-ID: <20261208213516.3216-2-alex@ironrobin.net>
+In-Reply-To: <20261208213516.3216-1-alex@ironrobin.net>
+References: <20261208213516.3216-1-alex@ironrobin.net>
+Feedback-ID: 54785507:user:proton
+X-Pm-Message-ID: bf00bc8fcd47638d1e6cd2a35b335ddbf6d4897a
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,56 +64,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-scmi-cfg-v1-2-d5c3308f348d@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xb2q3-00000002upe-0ECv
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:39426
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 19
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJydeGRxug0eB1jLvNc5YA2TICwmY7wffOAwjsj0Bd9GnMVSFky2CxLTECB3vU7or9AL341ZXemNaA8Pgb95Z6lY0xGWCqza5+hHdBm+VRfYHIkncJgC
- 69vbSVRuQAX5KtdiS7iD7QfaP7v1LUyRlztmwDB4TBD8QKg8GunMLTdoSFOTH+NLCL3E29E+1ec2L8IKZuq0ix6WaQhjVEnZw0Nv/W7RxnJA3A03ZLwKyBpY
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 03:26:53PM -0500, James Buck wrote:
-> From: James Buck <jbuck2005+linux@gmail.com>
-> 
-> Since commit 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
-> can be read") the driver enables every sensor with SENSOR_CONFIG_SET
-> and leaves out the ones where that fails. Since commit 68af85b730f9
-> ("hwmon: (scmi) Configure sensors before exposing channels") that
-> covers the hwmon channels too, not only the thermal zones.
-> 
-> Platforms that do not implement SENSOR_CONFIG_SET fail the request for
-> every sensor, so they lose all of their hwmon channels and thermal
-> zones, although the sensors read fine. The CIX Sky1 firmware on my
-> Orange Pi 6 is one of them: every sensor logs "Error enabling sensor
-> ... err=-2" and no scmi_sensors channel or thermal zone is left.
-> 
-> The SCMI sensor protocol now reports a missing SENSOR_CONFIG_SET as
-> -EOPNOTSUPP. Keep the sensor in that case: the agent cannot change its
-> state, so it stays as the platform set it up, as it did before the
-> driver started to enable sensors.
-> 
-> Fixes: 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they can be read")
-> Cc: Marek Vasut <marek.vasut@mailbox.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
+Since commit d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable
+Root Ports on non-x86 platforms"), suspend entry crashes on Qualcomm
+SC8280XP systems when a Root Port enters D3.
 
-Applied.
+Keep PCI bridges in D0 on SC8280XP until the controller-specific issue
+is understood and fixed.
 
-Thanks,
-Guenter
+Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports o=
+n non-x86 platforms")
+Signed-off-by: Alex Robinson <alex@ironrobin.net>
+---
+ drivers/pci/pci.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba81443dc4670b214d19c783d0e01aa38b..c540641cf706bb06655fb25965b=
+6887e6bc881e5 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -3085,6 +3085,10 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
+ =09=09if (IS_ENABLED(CONFIG_X86) && bridge->is_pciehp)
+ =09=09=09return false;
+=20
++=09=09/* SC8280XP Root Ports crash the system when entering D3. */
++=09=09if (of_machine_is_compatible("qcom,sc8280xp"))
++=09=09=09return false;
++
+ =09=09if (dmi_check_system(bridge_d3_blacklist))
+ =09=09=09return false;
+=20
+--=20
+2.55.0
+
