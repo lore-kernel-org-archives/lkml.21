@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766713;
-	b=xjUE9aeJEj6Pnowpx12W7zQh5mhIgE477tfpTBt0kZpIYeUy+ZaEr4WroZGz8RsufjMU
-	 hDIRAnV98tTlr/foXxdN9BQHxFVWDYHr2RMHo4hFs85ToeY+w+5FLcAf64WnwnXvIJVtf
-	 jIpX0hxZzy7qQjI2oHYqP8Wz74wFJ88TdCRGZiwIDnXZz/BBEAtUwTXfFBY3PI2aVIvXI
-	 asl4fl2QHpqOY3bpYbzO+qJDSB2NhGe/wE520KC5luDPKk6Q8WyCUyKeLIIwMr2MSRn5x
-	 ujpXRKVfdFp+AjC9s+f5lAQCeHruNlinpueqt+1RTviaFmTJx0fttHqTCAP9bgtbSHw==
+	t=1796766714;
+	b=kH7zkH8lN9+662DLL+RdEYYgXIYKTQEe4W51Qvi5Yba4g2nSkRXINxBPez08nymd31Bi
+	 Kg3MMGLsY3Hu/8IJN+9D7RhgVrM6YKq5r4x3/nRRdhteyvrzEWAdO/vhk82fzPvmgswTY
+	 NV1wzVyB8vVYuqEZEfLfhUN538eRtGt0IobaXBs9n1dF5tgSj2H8UI2duaTu1EVBfIk0H
+	 tlQA7vVNtzuIQQq/gQzw/O2rCSYmw0g43KfxdxdwvkYgzCcQ845ZZo4h70nxj30KgIJPr
+	 ojA9v9lqNn4Enr/8yvhKWRVU7C/026Ydes4nOCFz0TLag5+n+jIEKopLZLh2HTRKhig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766713;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=n18WBdB43e1CqRN1jexE5qSqQ5Z3UVnEsuNBUn1C/2w=;
-	b=xULliFNCwoKHSqORgioOs6pDPQbg6BfCBWL8WVpHAJU8a5M0nrvjQTprdHS8ALcrfJVI
-	 K+hpTiTsoPSiG9OXyanKl/dVrt8KCOOwp07avmNkeus1MhzOc0UC8+t+cKN76xW4GpWe2
-	 k/TBulK7ZRe0D2z7hgE418j+9qniQVL9InHSn9eJLqc/uG03SiU1Ym17MEm9SR+aD7o3t
-	 pfegxCWgJSHFNqTq5tzHTTuoGUpT5O8uX9dQA+7P/D1FWgv6/oKx7KqSYWWz9z3lRxfA2
-	 Zxdby+SXKhYrEu9H4SgFuhEThf9G7bJ5U8+aAvCMBTK81VFra6jDmQmS6HpeSp9UfwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766714;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=RsUZTFK1WEE9ZT93/Lf5U/MLd09HfnHRpGlb+WyaDRY=;
+	b=y0fH71x0mCHesH5bhbexVYRACeE5xtdDMIktoN1BkSt20BDIOgI/zNKdJkuYOGznS23L
+	 d+9ipyEyTJA+zpXpt3HcCYGOBawsZR50gG9GNS7zJJlDtHaQt7itrTazr+fuZQ5iUwFnn
+	 IebWcgLFzMfKtbvsLTSbfhXCYEFkvRiD00J0cyKpoaTjKJCIVsORverZKz+XgtNc4kY9V
+	 aJ19cAElOjsXuh1PELpm20n1w/cs+NSOoa99pQDlEbE6nAl3cWxzqV8yggXrRWFlUpfLG
+	 /dqBTlt/Pgp3hNsnWp3tdGhSydnWVfS+oqGj2xcsBaizPq7jXzXO9TkWKtWXB4/jfeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=JTPFEEDm;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WgC4LrGV;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26E9606A33B;
-	Tue,  8 Dec 2026 21:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26E9606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BFF606A68A
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:51:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95BFF606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=JTPFEEDm
-Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 94B7112022A;
-	Tue,  8 Dec 2026 21:51:44 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id 8C20E6000D;
-	Tue,  8 Dec 2026 21:51:42 +0000 (UTC)
-Date: Tue, 8 Dec 2026 16:51:41 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, kernel-team@android.com,
- linux-kernel@vger.kernel.org, leitao@debian.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] ring-buffer: Let the reader spin on head page
- update
-Message-ID: <20261208165141.5016f74d@gandalf.local.home>
-In-Reply-To: <20261208154602.828769-2-vdonnefort@google.com>
-References: <20261208154602.828769-1-vdonnefort@google.com>
-	<20261208154602.828769-2-vdonnefort@google.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WgC4LrGV
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-85d630e451aso327671a34.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:51:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796766712; x=1797371512; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RsUZTFK1WEE9ZT93/Lf5U/MLd09HfnHRpGlb+WyaDRY=;
+        b=WgC4LrGV1SUYU2kmmO0EiVAwsKF2qvGozbvA09LXChCnaoFvNO5Mp7sqCXeekbNED8
+         8PIPB1qPkBxh/AmJ2KJ8cU9CFLIuw1jJsmLBYloeWKHBODlAAutWOXYfeIfrJHqJovsH
+         5Z49qB+qstOFey1rwSY0f+pwLn9XJaFhvs3jBbNzcU2E35RlSqIY60Jrxryu5O/0/Vv9
+         b29+DsbY3SK1DdvQ4ov1NRgQPOHej1i6NWn49j01h1DtcNefWWPVMtKXBrcnOKvGZ1e4
+         pRa5uTB30vXvoMpFgNQJyrk2tvxEgo/0JHWUY/IjMq4w3CiXwm9BukiLTn1G8sH4Cp26
+         FNjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796766712; x=1797371512;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RsUZTFK1WEE9ZT93/Lf5U/MLd09HfnHRpGlb+WyaDRY=;
+        b=ojFi7pf5bgKv7ThRyJWMAL03MWy3GK9Oxz2q/XWoOndh6fP45kVZ3kxWtQ/LDpTEcT
+         1rnlhCTJCP+FndyMPsmr5nDqTAAeaw6yV5BNW5NvrA6f8NJbdCkODWeLODigkd9G1B0H
+         Nd9/owyE6HsK0XxQan40GyvRJd10Rf7PBcY9MofAwz3A9NMZNnHYThoXd/g680gWS2xN
+         WdfqxzB1G8T6JfXFuBPUs6NF7HTXeYEKOCVR6Z7YENHFwCCQ/DgYQs7uJwiDTh/s5J+z
+         UEcb1wYstZ4uaDELxvY1tNxDBA5jkpEWnPAP+OyixY3E12YCYesB64cmMddM7FToKg/n
+         KPfA==
+X-Forwarded-Encrypted: i=1; AL+hErGUFK4k72XU7IUO0Mj9xhGtsJ+tZWXm/7GWSyfdQiLrrw37NzMW3Qv91QQMCZ3bIf6MzyTnaUJPzg1MTDo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PwziMCjlSsaVgkE6x55DK69LzHyokSUP84f2DDDpfwwHGsHg/
+	G7IIat7XAukyz/Tdi3Zy4QYJUKizp/6n31uOTUGS3MqypvH0FKPf2ypTEUH3d6m8UTpAIXPEFpO
+	28LD60U5ujA==
+X-Received: from otiw26.prod.google.com ([2002:a05:6830:61a:b0:862:a9f9:c7b8])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:2708:b0:861:5605:6b51
+ with SMTP id 46e09a7af769-8643c4cfc9dmr523959a34.27.1796766712378; Tue, 08
+ Dec 2026 13:51:52 -0800 (PST)
+Date: Tue,  8 Dec 2026 13:50:45 -0800
+In-Reply-To: <20261208215047.2349040-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,59 +78,156 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 8C20E6000D
-X-Stat-Signature: pqq6hq61nnzw8kxbmforoxgrdc9k5khp
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/FcdDokFrS2H6ZCQiTrBe/4RPxlRqIZDE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=n18WBdB43e1CqRN1jexE5qSqQ5Z3UVnEsuNBUn1C/2w=; b=JTPFEEDm36mWnjzp9iLPJbnef///zsmGZR73Cqrqwu0sd5rEG8aiA4e4r2EQFQckPWFMIY+hJOXNtsRVMH0MFGhqDj048WJHuD5W/SW/vhwDh0/ty2SVgg4/IF3Jv+tlkw3UW4aw7GkC3bnBRqypBJXr3ENvMgiZzbnZMDWJ5o4=
-X-HE-Tag: 1796766702-697868
-X-HE-Meta: U2FsdGVkX1/Efm30kciq12ExMq12iVwI2Ti1MUOc9yoIprutzqp1RlCWkw3ikjhRPirQxEAbSpgr/NRotq2kggn3+NF74uCeQZE8FEBh5lXDVzV0fJ5Lan58+Js4hNVZLfAbfq73xQ1Ig1TZnBJCxUBZOCxkCL2+mVOkpfeLL+CWltF292NGXhA9ngpZpQsQt2otvUw+vqByudcs55ZFNZBhLIOXHZ/CKcb/zaRNQSohw1f0HFo6nmKBpMzaZtwOdxaQWFH/q8NvAEFPXARGaZiPJQWMW9hJaLnGb/xbwbQ/E9PhJ53E2rQ9Rq3eDp/vdETj3LXkTvw4QumKoUt3pTXwMbRAeTK2
+Mime-Version: 1.0
+References: <20261208215047.2349040-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208215047.2349040-15-irogers@google.com>
+Subject: [PATCH v1 14/16] perf test: Make the CPUID matching test architecture independent
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>
+Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue,  8 Dec 2026 15:46:01 +0000
-Vincent Donnefort <vdonnefort@google.com> wrote:
->  
-> +	/*
-> +	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
-> +	 * to HEAD, effectively releasing the reader.
-> +	 */
-> +	if (type == RB_PAGE_HEAD) {
-> +		struct buffer_page *prev_page = next_page;
-> +
-> +		do {
+The arm64 CPUID matching test called strcmp_cpuid_str(), whose arm64
+MIDR comparison was only built for arm64. Now that strcmp_cpuid_str()
+is given the ELF machine of the CPUIDs and all of its comparisons are
+in util/header.c, the test can run on every architecture.
 
+Move the test from arch/arm64/tests to tests, as a "CPUID matching"
+suite with an "arm64 MIDR" test case. Include "dwarf-regs.h" so
+EM_AARCH64 and EM_RISCV are defined on older <elf.h> headers.
 
-I always get nervous with loops that can turn infinite.
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/perf/arch/arm64/include/arch-tests.h    |  1 -
+ tools/perf/arch/arm64/tests/Build             |  1 -
+ tools/perf/arch/arm64/tests/arch-tests.c      |  4 ----
+ tools/perf/tests/Build                        |  1 +
+ tools/perf/tests/builtin-test.c               |  1 +
+ .../perf/{arch/arm64 => }/tests/cpuid-match.c | 20 ++++++++++++++-----
+ tools/perf/tests/tests.h                      |  1 +
+ 7 files changed, 18 insertions(+), 11 deletions(-)
+ rename tools/perf/{arch/arm64 => }/tests/cpuid-match.c (73%)
 
+diff --git a/tools/perf/arch/arm64/include/arch-tests.h b/tools/perf/arch/arm64/include/arch-tests.h
+index 474d7cf5afbd..2b3834a5ddbb 100644
+--- a/tools/perf/arch/arm64/include/arch-tests.h
++++ b/tools/perf/arch/arm64/include/arch-tests.h
+@@ -4,7 +4,6 @@
+ 
+ struct test_suite;
+ 
+-int test__cpuid_match(struct test_suite *test, int subtest);
+ extern struct test_suite *arch_tests[];
+ 
+ #endif
+diff --git a/tools/perf/arch/arm64/tests/Build b/tools/perf/arch/arm64/tests/Build
+index d44c9de92d42..bd15c6bbc1b2 100644
+--- a/tools/perf/arch/arm64/tests/Build
++++ b/tools/perf/arch/arm64/tests/Build
+@@ -2,4 +2,3 @@ perf-test-y += regs_load.o
+ perf-test-$(CONFIG_DWARF_UNWIND) += dwarf-unwind.o
+ 
+ perf-test-y += arch-tests.o
+-perf-test-y += cpuid-match.o
+diff --git a/tools/perf/arch/arm64/tests/arch-tests.c b/tools/perf/arch/arm64/tests/arch-tests.c
+index 74932e72c727..ad16b4f8f63e 100644
+--- a/tools/perf/arch/arm64/tests/arch-tests.c
++++ b/tools/perf/arch/arm64/tests/arch-tests.c
+@@ -3,13 +3,9 @@
+ #include "tests/tests.h"
+ #include "arch-tests.h"
+ 
+-
+-DEFINE_SUITE("arm64 CPUID matching", cpuid_match);
+-
+ struct test_suite *arch_tests[] = {
+ #ifdef HAVE_DWARF_UNWIND_SUPPORT
+ 	&suite__dwarf_unwind,
+ #endif
+-	&suite__cpuid_match,
+ 	NULL,
+ };
+diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
+index ce36ee23a5e9..4bf4468084df 100644
+--- a/tools/perf/tests/Build
++++ b/tools/perf/tests/Build
+@@ -46,6 +46,7 @@ perf-test-y += stat.o
+ perf-test-y += event_update.o
+ perf-test-y += event-times.o
+ perf-test-y += expr.o
++perf-test-y += cpuid-match.o
+ perf-test-y += backward-ring-buffer.o
+ perf-test-y += sdt.o
+ perf-test-y += is_printable_array.o
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index 859b2b70b768..50c384d9f648 100644
+--- a/tools/perf/tests/builtin-test.c
++++ b/tools/perf/tests/builtin-test.c
+@@ -195,6 +195,7 @@ static struct test_suite *generic_tests[] = {
+ 	&suite__subcmd_help,
+ 	&suite__kallsyms_split,
+ 	&suite__namespaces,
++	&suite__cpuid_match,
+ 	NULL,
+ };
+ 
+diff --git a/tools/perf/arch/arm64/tests/cpuid-match.c b/tools/perf/tests/cpuid-match.c
+similarity index 73%
+rename from tools/perf/arch/arm64/tests/cpuid-match.c
+rename to tools/perf/tests/cpuid-match.c
+index b073ac33ea9b..68c9058e5768 100644
+--- a/tools/perf/arch/arm64/tests/cpuid-match.c
++++ b/tools/perf/tests/cpuid-match.c
+@@ -1,13 +1,13 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/compiler.h>
+-#include <elf.h>
++#include <stddef.h>
+ 
+-#include "arch-tests.h"
+-#include "tests/tests.h"
++#include "dwarf-regs.h"
++#include "tests.h"
+ #include "util/header.h"
+ 
+-int test__cpuid_match(struct test_suite *test __maybe_unused,
+-			     int subtest __maybe_unused)
++static int test__cpuid_match_arm64(struct test_suite *test __maybe_unused,
++				   int subtest __maybe_unused)
+ {
+ 	/* midr with no leading zeros matches */
+ 	if (strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x00000000410fd0c0"))
+@@ -36,3 +36,13 @@ int test__cpuid_match(struct test_suite *test __maybe_unused,
+ 
+ 	return 0;
+ }
++
++static struct test_case tests__cpuid_match[] = {
++	TEST_CASE("arm64 MIDR", cpuid_match_arm64),
++	{ .name = NULL, }
++};
++
++struct test_suite suite__cpuid_match = {
++	.desc = "CPUID matching",
++	.test_cases = tests__cpuid_match,
++};
+diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
+index 7d259c24a917..53a831876cdb 100644
+--- a/tools/perf/tests/tests.h
++++ b/tools/perf/tests/tests.h
+@@ -206,6 +206,7 @@ DECLARE_SUITE(uncore_event_sorting);
+ DECLARE_SUITE(subcmd_help);
+ DECLARE_SUITE(kallsyms_split);
+ DECLARE_SUITE(namespaces);
++DECLARE_SUITE(cpuid_match);
+ 
+ /*
+  * PowerPC and S390 do not support creation of instruction breakpoints using the
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-> +			/* Interrupts might have moved the head further  */
-> +			while (!rb_is_head_page(new_head, &prev_page->list)) {
-
-There should be no update hit here too. We should probably add something here like:
-
-> +				prev_page = new_head;
-> +				rb_inc_page(&new_head);
-
-				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
-					return;
-
-
-> +			}
-> +
-> +			/* Try to release the reader */
-> +			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
-> +						    RB_PAGE_HEAD_UPDATE);
-
-And here:
-
-			if (RB_WARN_ON(ret != RB_PAGE_NORMAL))
-				return;
-
-?
-
-> +		} while (ret != RB_PAGE_HEAD_UPDATE);
-> +	}
-> +
