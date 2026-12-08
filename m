@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756302;
-	b=JUWiS9Q41Xogy2rU1PRDCecNxixjWCADbzxUTjXnKi+UThif/oRfmXmK0Rb3y3KDYHYz
-	 ZVzN0Q7J1NCNGCUKPMO/ey1wX9YOdTjxz43dHZQlagsCVe2mDZBloMF+CvIiL5sbpPNRP
-	 XMuFfbNvQWxe2q6nIM1sizlra5NWFN2q7KMw3fFGjI/q5HGTYdg9Etytc9zX8MiPgGvkn
-	 88xFnQIR4IZrRbfBZ2HhVtWQ0u9cy/wifjDijB/JjQk1EzLeuxHKwXUz6Rgp7DZw4z5YV
-	 9O7OQjYonTOrgB6lUJhzbvACX0+v8FbcxKpvGq4VtPH6V5tt2K1EbjEMat0aFbj+mMQ==
+	t=1796756320;
+	b=wKtoIhg9sxRwkV24DxPQZ1Tvc2xPrE0NwLKxg9/OYfrmVEu1LpbfqMPopbZNi5nHfFM+
+	 Obb0Su4cnw464QKHQNudE0JpTQfjPZDd6GeZ7mcliGt/rX1LMEmQ4Bsp6Qk6oA3qv6SRO
+	 u9qM/GaP7R8Non2M/tNfnRJrVXv/t1+WaC377ltB2a1oTlLJSXTRElBDQtd7mJTIr5iJ6
+	 XSMqpD7H44YjTOHZqyRsdQCCtgRmynQ4s2S1Ml6kweO5wiKsArsMuDlsnBYKOktylAR3g
+	 VOFpJ/HJA9KKno3QKfj9ZRRDSs1GxvhypyO9UUUh2KtjF9ffRevFmbdktS7nzkcKh1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756302;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=DIGjFkB62RQBLOgD9K6uGim8qGPqIgYsywKjKlr9kKE=;
-	b=iZvduSqLbxUNyS/Lw+A4+rVzNGuZUhf5uqDXybIshzGrZH+Gx9V1JfsvqZzOPnMNUcp7
-	 5DSWnRUNu/6ULFZpYPMxHtwPBXkUJ9cH33KX3nN4pZxf8AybAgxpZT2mzSSKXENUkDa60
-	 Vsn6LlSNfTOVtkjCvKGGqg6X1m8QT7zUUiq6FokqgqkuvDQAGbGRQcEzTcFikwswtOJvn
-	 hUTEMPnvMnfH+anynxDIYOjwibuctwQUPqgQtITQWEuh7a4Pmyo5MW3sHyl7EuqQ0mNu3
-	 5tJ80mC8L/sRWb0iiTPCj7VJ6MniL42szeSPElfRMha7OOZ6/bmdmtXUYdfePSGHpwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756320;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jAz9JbqkW4siQqONztIDqnFYIrXHVTWUWr7lWevplcE=;
+	b=SMjl7M9GG1WnZp1bSFrjIKojgQiuVd9H9LNBsriSBwBFvSomKfLeByDJDM93tpSiDOPU
+	 By4v/Mrx+6ivlngwmFf9fGrHmnpgbB+hdCYsTsj7QeJKzkxBGuCMfwHGf8sTp2qBS5OxZ
+	 Tv/DJ5an48OKSCHX/SVAen+Mq1s3xk5JHhQIm3mZfmH8Nd1yxQOuEih4RLQHGH9ao5YaI
+	 8h31gidOSQNqoMbCMqqvSyKgIiZmkdxwUQPJ1OSoZ2RNeEaZIY32NoIkHMfeeshefJ8mC
+	 G/sIs6E8b9C7IzKDenvLSmxM7dH/hnUNJUdTr9iaqUw7QHqcNCzUBGmuHsI/ASKJsIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URzOsTxg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNG0sMJh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22103606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:58:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01F0606A31D;
+	Tue,  8 Dec 2026 18:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URzOsTxg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1931F00A04;
-	Tue,  8 Dec 2026 18:58:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNG0sMJh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC031F0092B;
+	Tue,  8 Dec 2026 18:58:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756302;
-	bh=DIGjFkB62RQBLOgD9K6uGim8qGPqIgYsywKjKlr9kKE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=URzOsTxgXWHkukf9imGLLKd+vlNYaC6DgUSBX+ruUOuxqNTcFwUR8x74hukwk2MIY
-	 lgbamta3MMjbyryqoS+fcGjhDtU7Cv3qXwpJ/Okc3jSmKxMmOgobeIqmesFcCiugOr
-	 /ZOqNCwicwi3PLkr3I2TJkXigw3UzpCql5jBjng+bzw/dJbcW1lMvbBfLFCw3aAHkT
-	 yIL4ozTjZzusSgyl+IkXAb9/ut+wQdf+jd+rZUR3QG6KyD8exXO3JgMl+XDVNgwx8R
-	 cqy0Avof/cgKehzcg5wYYkWNQ5I+a/atShTC9gTP752rOe+QqsTXDNWJ4mlZvJkCLk
-	 swLQovy8VSLcg==
-From: Mark Brown <broonie@kernel.org>
-To: lgirdwood@gmail.com, Tuo Li <islituo@gmail.com>
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261208070617.513486-1-islituo@gmail.com>
-References: <20261208070617.513486-1-islituo@gmail.com>
-Subject: Re: [PATCH] regulator: core: Fix NULL pointer dereference in
- regulator_ena_gpio_request()
-Message-Id: <179674746688.6344.62910724085935554.b4-ty@b4>
-Date: Tue, 08 Dec 2026 16:31:06 +0000
+	s=k20260515; t=1796756319;
+	bh=jAz9JbqkW4siQqONztIDqnFYIrXHVTWUWr7lWevplcE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nNG0sMJhNc9Y8pRBPWf/QRFeC093dUYaxImKPr0/rRcUaUZKAGn84iqCC2GE9/N2F
+	 MswcEUgcakj7u0+U/gudvNT56/1z7lJClTN/h4EFzPdD8h7BCaelmszNlRqWtXXDaV
+	 F0uEp9F1DbMxU76ocWx2zUhNc//GN3NEz3Y3oeYn4xSLsbGUVftmzbYEBJP+V8rqJy
+	 ikmNwei46xKKL9PuSLpYSLUgikumy/xgdENnMtRLc2mUv1uvssHruYH1TrISjs8MJB
+	 pK2DAEk3Mf0VQsVWV8zmnRK/py2qW/EszIpCoAO2ztrXuMWrtAyrpFByOE8NahrMfg
+	 vHQscRynsn6wg==
+Date: Tue, 8 Dec 2026 18:58:34 +0000
+From: Lee Jones <lee@kernel.org>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Hans de Goede <hansg@kernel.org>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
+Message-ID: <20261208185834.GZ12361@kernel.org>
+References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +63,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1174; i=broonie@kernel.org;
- h=from:subject:message-id; bh=6m9/AJb7x/xJHC7WYMiY9UBt13fvX4XCQJ0xOefzSBc=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlgr3vdfDMkJL11Vx/Ld3S1kDbadWC8CXXZvzOres7v
- GZZb9akjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwkkpeRYdnNuN+7Nf97xVVU
- /t155+upc6p6yW8YJF41JZ50ti0+mszI0GjF9PvG/B/hXxdyzgo4tky7/UHwu8in+/VW3b0yYQr
- XIjYA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
 
-On Tue, 08 Dec 2026 15:06:17 +0800, Tuo Li wrote:
-> regulator: core: Fix NULL pointer dereference in regulator_ena_gpio_request()
+> Andre Przywara (3):
+>       dt-bindings: mfd: x-powers,axp152: Document AXP318W
+>       mfd: axp20x: Add support for AXP318W PMIC
+>       regulator: axp20x: add support for the AXP318W
+> 
+> Jerome Brunet (2):
+>       mfd: axp20x: Constify axp313 and axp717 cells
+>       mfd: axp20x-i2c: Fix i2c instantiation
+> 
+>  .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +-
+>  drivers/mfd/axp20x-i2c.c                           |  26 +-
+>  drivers/mfd/axp20x-rsb.c                           |   1 +
+>  drivers/mfd/axp20x.c                               |  93 +++++-
+>  drivers/regulator/axp20x-regulator.c               | 319 ++++++++++++++++++++-
+>  include/linux/mfd/axp20x.h                         | 148 +++++++++-
+>  6 files changed, 590 insertions(+), 26 deletions(-)
+> ---
+> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
 
-Applied to
+That is an odd choice
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+> change-id: 20260710-axp318-regulator-43545ce3261f
 
-Thanks!
+The Regulator patch didn't apply, so I created an IB with the others.
 
-[1/1] regulator: core: Fix NULL pointer dereference in regulator_ena_gpio_request()
-      https://git.kernel.org/broonie/regulator/c/056199e585db
+PR to follow,
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Note to self: ib-mfd-regulator-7.5
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+-- 
+Lee Jones
