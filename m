@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.237
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719993;
-	b=3XZBGRONZ6IUYp3+XvN3YT9rjOK5wbvD3/ahUcTPpvmwxryx8vSuF5Cmyjig21c20+j/
-	 nfVb55k6UVcSMQXf8+NZLbub0witX2r2eO2y0XuMyViudmzaBn5j7bunIS8/d+08Ab34O
-	 eBiZW77fGKLpvskige9zINGfIbHLWDLhLoGcKTFmmmCZUUbLLrQJaRjRiwLZhkVRwiuPa
-	 IAfUkghdLLxgLuWpPz5saxE1XzQY/Dy6iiajSy12k4hddaB76Qx1Yfj4pc9t1xQS8tI3x
-	 ac5Ao3w+Q3bBIExN4ASrfBY2cDchIimbXWQ8efDveSs30/iBl6uPSFjCkseesKTPg/Q==
+	t=1796719999;
+	b=OAcP3sedYbsmd92810f/FIYZHl4651ZVhRRYR0MtO78LI0WNxv0rIJw9sEARASK43Sus
+	 gRy6CL7hgAwcSNEkkZdYF3rNsGPxKtYusMEYKrtNwzG/RZSeR5+Qf3sbc6gkpIDtzNXib
+	 sO3Ddzr+XveaHFhZ8KJ2VFyzyy8yAfzu/aquAxtv2hvLar3YE69SiIzj1Z8A9qb462wqo
+	 n0TMOOR0MYlUA+/Jh063T+7bvjRT76qDE1PsWQ2n+up0Juybv9dYk1N81BB2SW9G9rbG7
+	 JE6C2xPYKC3jJ1J27fUWrcL0H+71e1wZmRMcsh1IF91vHtkBxMSeRivwk4wBqbfnyzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719999;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qJ1FMmeVBefHOKN2Q3aHy7B7DttFkwE5plk93J2ZEqk=;
-	b=NcyOIklaa2WkIhz0r1jdSzbYTRhnmaTgZ8L3/RpM8x4dIxGNBWJY4VvqqcG2SuQsHqiI
-	 8zwtPJFyEPeZc6xe/Q44dd7TjrD6PfJvzRzsOfFSi+cqwOS/F/PWLFlYqTfWFx9/U3lM2
-	 kols31NPoYtQHIk3OvmrEgcLeosx4KSj+VRuAgK0Dvuz7i9wocSCHjpdtwdyIg6mt+2Fc
-	 hV3bsulyXIpqMSvZqeVB8osuZf8G6gD+AHMVy7HNRnJL/zHX9u44fVFoA6xNVDR11GHBu
-	 ZGF0+QE187zHmG2om3kzbppZolRTCus2iBo0E1wNzMxn2d7VJGEPNS3ozckfBj09nsw==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kFtRINzz1DeAigxWBcFXU+lqzt6O3ZuufVIdSJA6l0M=;
+	b=brynU8UWkPsIYZCJE6emhpOvGdR6b+i3sHto07wEqsG/QD0Ep6sJR+FTc3+d7OCYjJJd
+	 2flVyeqkcA91Kq86tCcSvQBAS3+E1HiGwAI40UyVd+vOyYURx9MQQWFq2shuw74mMDK5v
+	 DWbKExlINzKGbpWLWD9gQBsISaHY9TW/hAJrSrKb8jf2YKkMDDm0g2TP+LHCLelM7NXUl
+	 y6ir2HcY9dcEUPrrvwv9SLcg9krtdVLgqYiRV6DEMoJk6fk0TB5msmvmmj9YldKs+M9yc
+	 UlUxwWjV8xSntMf6Wf7pqL20o1VU+bCJ9CjzpBNEiEK9Hdw/env7TovFYCjlHrBuPRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kwKUjyhH;
-	arc=none smtp.remote-ip=95.215.58.189
-Received: from mta1.migadu.com (out-189.mta1.migadu.com [95.215.58.189])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oo6EsL2O;
+	arc=none smtp.remote-ip=91.218.175.237
+Received: from mta0.migadu.com (out-237.mta0.migadu.com [91.218.175.237])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69103606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:53:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69103606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F238E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 08:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F238E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kwKUjyhH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oo6EsL2O
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0i8IjqUYyq3tOsOZHFzhfZ10yMuYA2LwH53i94iqLvI=;
+DKIM-Signature: a=rsa-sha256; bh=oGA6Y+GfREAABf1JCG3eJURrIBuxt/db1ua4oUNtRuw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796719989; v=1; x=1797324789;
- b=kwKUjyhHWsRGuapfSk1PbhzoEMA1TyAu190C8/wcLL+JmJYDgMr/ExqxH1OekJ1qymGZqSS7
- EYrA/E9an5HYsXa/3KTM3SCalqVMuHbYze6ySlXcIiTpfgHskrXV8ailThhoKXeUVhF9fKk/9dN
- BDC3oCI16wABugq27a/RC/uo=
+ t=1796719997; v=1; x=1797324797;
+ b=oo6EsL2OA9GE3//LLHvat+SsxFE22/k4C0V2DeR/c2xv8yYf4vKgpRr6hKf26gR31JaKl8l3
+ VIhnXjM6QCL2KOFJ1j4F74flg9whvVex1jpQgUNAUp0tq6EmbzY7ytYlyGu6q+ZqGBe4b4S3XO6
+ 5FhpPE+tPFHHT2J4CctzUZfE=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6baa15f8a66d18ce;
-	Tue, 08 Dec 2026 08:53:09 +0000
-X-Mizu-Trace-ID: 6baa15f8a66d18ce
+Received: by smtp.migadu.com with ESMTPS id cb3f7d27c4df5965;
+	Tue, 08 Dec 2026 08:53:17 +0000
+X-Mizu-Trace-ID: cb3f7d27c4df5965
 X-Migadu-Flow: FLOW_OUT
 From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
 To: netdev@vger.kernel.org
@@ -58,13 +59,13 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH net v1 1/2] tcp: do not queue post-FIN segments in tcp_rcv_state_process()
-Date: Tue,  8 Dec 2026 17:52:41 +0900
-Message-ID: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: [PATCH net v1 2/2] selftests: net: packetdrill: add test for post-FIN segments
+Date: Tue,  8 Dec 2026 17:52:42 +0900
+Message-ID: <20261208085242.826100-2-xuanqiang.luo@linux.dev>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
+References: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,85 +79,185 @@ Content-Transfer-Encoding: 8bit
 
 From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
-received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
-past it.
+Add a packetdrill regression test covering post-FIN segment handling in
+TCP_CLOSE_WAIT, TCP_LAST_ACK, and TCP_CLOSING:
 
-tcp_rcv_state_process() currently only ignores segments with
-!before(seq, tp->rcv_nxt) in these states and falls through to the
-TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
+- Overlapping segments with after(end_seq, tp->rcv_nxt), with or without
+  FIN, are ignored without advancing tp->rcv_nxt or SIOCINQ and without
+  sending an RST.
+- Pure retransmitted FINs (seq < tp->rcv_nxt && end_seq == tp->rcv_nxt)
+  still trigger D-SACK and an immediate ACK.
+- TCP_FIN_WAIT2 with RCV_SHUTDOWN set still accepts an overlapping
+  retransmission carrying the peer's initial FIN.
 
-  after(end_seq - th->fin, tp->rcv_nxt)
+The test fails without the fix (the post-FIN segments advance tp->rcv_nxt
+and SIOCINQ) and passes with it via ksft_runner.sh across IPv4, IPv6,
+and IPv4-mapped IPv6.
 
-An overlapping segment with seq < tp->rcv_nxt whose payload ends at
-tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
-payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
-tcp_data_queue() then treats it as a partial overlap, queues it after
-the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
-
-Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
-non-zero after EOF and causing __tcp_close() to see unread data and send
-an RST (LINUX_MIB_TCPABORTONCLOSE).
-
-Per RFC 9293 section 3.10.7.4, also ignore segments with
-after(end_seq, tp->rcv_nxt) in these states. Call tcp_data_queue()
-directly when seq < tp->rcv_nxt && end_seq <= tp->rcv_nxt so pure
-retransmissions (such as retransmitted FINs) still trigger D-SACK and an
-immediate ACK, without falling through to TCP_FIN_WAIT1/TCP_FIN_WAIT2
-(where subtracting th->fin is still needed for the peer's initial FIN).
-
-Note that overlapping segments carrying new payload past tp->rcv_nxt in
-these three states previously fell through to the TCP_FIN_WAIT1/2 reset
-path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
-seq >= tp->rcv_nxt segments.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
-Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
 Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 ---
-This issue was flagged by Sashiko as a pre-existing bug when reviewing
-an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
-https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
+ .../net/packetdrill/tcp_rcv_post_fin.pkt      | 152 ++++++++++++++++++
+ 1 file changed, 152 insertions(+)
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
 
-Reproduced on an unmodified kernel and verified fixed with the packetdrill
-selftest in patch 2.
-
- net/ipv4/tcp_input.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 50c0da17923e..5215d99a5e54 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
- 	case TCP_CLOSE_WAIT:
- 	case TCP_CLOSING:
- 	case TCP_LAST_ACK:
--		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
-+		/* A FIN has already been received; ignore segments at or
-+		 * extending past tp->rcv_nxt.
-+		 */
-+		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
-+		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
- 			/* If a subflow has been reset, the packet should not
- 			 * continue to be processed, drop the packet.
- 			 */
-@@ -7493,7 +7497,9 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
- 				goto discard;
- 			break;
- 		}
--		fallthrough;
-+		tcp_data_queue(sk, skb);
-+		queued = 1;
-+		break;
- 	case TCP_FIN_WAIT1:
- 	case TCP_FIN_WAIT2:
- 		/* RFC 793 says to queue data in these states,
-
-base-commit: 39920e20d7e3adea0ae70955bd7984d7f54c9c16
+diff --git a/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
+new file mode 100644
+index 000000000000..7bae9dfa79ee
+--- /dev/null
++++ b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
+@@ -0,0 +1,152 @@
++// SPDX-License-Identifier: GPL-2.0
++//
++// Verify that TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK ignore
++// overlapping segments extending past tp->rcv_nxt (RFC 9293 section 3.10.7.4),
++// while pure retransmissions up to tp->rcv_nxt still trigger D-SACK and an
++// immediate ACK, and TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts an
++// overlapping retransmission carrying the peer's initial FIN.
++
++`./defaults.sh`
++
++// ------------------------------------------------------------------
++// Test 1: TCP_CLOSE_WAIT and TCP_LAST_ACK
++// ------------------------------------------------------------------
++   0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
++  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
++  +0 bind(3, ..., ...) = 0
++  +0 listen(3, 1) = 0
++
++  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
++  +0 > S. 0:0(0) ack 1 <...>
+++.01 < . 1:1(0) ack 1 win 32792
++  +0 accept(3, ..., ...) = 4
++
++// Peer sends 5 bytes + FIN; server enters TCP_CLOSE_WAIT with rcv_nxt = 7.
++  +0 < F. 1:6(5) ack 1 win 32792
++   * > . 1:1(0) ack 7
++  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
++  +0 ioctl(4, SIOCINQ, [5]) = 0
++
++// Overlapping 1-byte payload + FIN (seq = rcv_nxt - 1, end_seq = rcv_nxt + 1)
++// must be ignored: rcv_nxt and SIOCINQ must not advance.
+++.01 < F. 6:7(1) ack 1 win 32792
+++.01 < F. 7:8(1) ack 1 win 32792
++  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
++  +0 ioctl(4, SIOCINQ, [5]) = 0
++
++// Overlapping multi-byte payload + FIN ending at rcv_nxt + 1 must be ignored.
+++.01 < F. 2:7(5) ack 1 win 32792
++  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
++  +0 ioctl(4, SIOCINQ, [5]) = 0
++
++// Overlapping post-FIN payload without FIN must also be ignored (no RST).
+++.01 < P. 6:8(2) ack 1 win 32792
++  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
++  +0 ioctl(4, SIOCINQ, [5]) = 0
++
++// Pure retransmitted FIN (seq < rcv_nxt, end_seq == rcv_nxt) must still
++// trigger D-SACK and an immediate ACK.
+++.01 < F. 6:6(0) ack 1 win 32792
++  +0 > . 1:1(0) ack 7 <nop,nop,sack 6:7>
++  +0 ioctl(4, SIOCINQ, [5]) = 0
++
++// Drain the 5 bytes and verify clean EOF with SIOCINQ == 0.
++  +0 read(4, ..., 100) = 5
++  +0 ioctl(4, SIOCINQ, [0]) = 0
++  +0 read(4, ..., 100) = 0
++  +0 ioctl(4, SIOCINQ, [0]) = 0
++
++// Transition to TCP_LAST_ACK and repeat post-FIN checks.
++  +0 shutdown(4, SHUT_WR) = 0
++  +0 > F. 1:1(0) ack 7
++  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
++
+++.01 < F. 6:7(1) ack 1 win 32792
++  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
++  +0 ioctl(4, SIOCINQ, [0]) = 0
++
+++.01 < P. 6:8(2) ack 1 win 32792
++  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
++
++// Pure retransmitted FIN in TCP_LAST_ACK still gets D-SACK and ACK.
+++.01 < F. 6:6(0) ack 1 win 32792
++  +0 > . 2:2(0) ack 7 <nop,nop,sack 6:7>
++
++// Final ACK completes TCP_LAST_ACK -> TCP_CLOSE.
+++.01 < . 7:7(0) ack 2 win 32792
++  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
++  +0 close(4) = 0
++  +0 close(3) = 0
++
++// ------------------------------------------------------------------
++// Test 2: TCP_CLOSING (simultaneous close)
++// ------------------------------------------------------------------
++  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
++  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
++  +0 bind(3, ..., ...) = 0
++  +0 listen(3, 1) = 0
++
++  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
++  +0 > S. 0:0(0) ack 1 <...>
+++.01 < . 1:1(0) ack 1 win 32792
++  +0 accept(3, ..., ...) = 4
++
++  +0 shutdown(4, SHUT_WR) = 0
++  +0 > F. 1:1(0) ack 1
++  +0 %{ assert tcpi_state == TCP_FIN_WAIT1, tcpi_state }%
++
++// Simultaneous FIN from peer transitions server to TCP_CLOSING (rcv_nxt = 2).
+++.01 < F. 1:1(0) ack 1 win 32792
++  +0 > . 2:2(0) ack 2
++  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
++
++// Overlapping post-FIN segments in TCP_CLOSING must be ignored.
+++.01 < F. 1:2(1) ack 1 win 32792
++  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
++  +0 ioctl(4, SIOCINQ, [0]) = 0
++
+++.01 < P. 1:3(2) ack 1 win 32792
++  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
++
++// Pure retransmitted FIN in TCP_CLOSING still gets D-SACK and ACK.
+++.01 < F. 1:1(0) ack 1 win 32792
++  +0 > . 2:2(0) ack 2 <nop,nop,sack 1:2>
++
++// Final ACK transitions TCP_CLOSING -> TCP_TIME_WAIT (socket closes).
+++.01 < . 2:2(0) ack 2 win 32792
++  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
++  +0 close(4) = 0
++  +0 close(3) = 0
++
++// ------------------------------------------------------------------
++// Test 3: TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts overlapping
++// retransmission carrying the peer's initial FIN.
++// ------------------------------------------------------------------
++  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
++  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
++  +0 bind(3, ..., ...) = 0
++  +0 listen(3, 1) = 0
++
++  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
++  +0 > S. 0:0(0) ack 1 <...>
+++.01 < . 1:1(0) ack 1 win 32792
++  +0 accept(3, ..., ...) = 4
++
++  +0 < P. 1:11(10) ack 1 win 32792
++   * > . 1:1(0) ack 11
++  +0 read(4, ..., 100) = 10
++
++  +0 shutdown(4, SHUT_RDWR) = 0
++  +0 > F. 1:1(0) ack 11
++  +0 %{ assert tcpi_state == TCP_FIN_WAIT1, tcpi_state }%
++
+++.01 < . 11:11(0) ack 2 win 32792
++  +0 %{ assert tcpi_state == TCP_FIN_WAIT2, tcpi_state }%
++
++// Retransmitted last byte + initial FIN (end_seq - fin == rcv_nxt) must be
++// accepted without RST and move to TIME_WAIT.
+++.01 < F. 10:11(1) ack 2 win 32792
++  +0 > . 2:2(0) ack 12 <nop,nop,sack 10:11>
++  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
++  +0 close(4) = 0
++  +0 close(3) = 0
 -- 
 2.43.0
 
