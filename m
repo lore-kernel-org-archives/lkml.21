@@ -1,87 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695184;
-	b=QqHw8Jr0kcPuitubCat8pixQA8E+44MenuiU7ZxbiHg5n29d03+DThAcfia6w/3ScND5
-	 CTQt9/z5moApNfqYlWMQmBzAnaVk+YVLlD7MqA8/RbU/28Li4aYPe2GY7UGF08gSC0oZN
-	 2+RdueEIdRgmYYN/jTNAJQimqZD/8T6l5IYP5XGhxySiYgzlWedJWL6ppYu9b8p4B8yx7
-	 New3g2/OIACZR/TbbS0vOTbkAT8pWBaIT6gFPeTWkvGJa2ta+n5NYY411T5ME8cIRb9ZM
-	 46bUOwAYPo6iwlWDwhoYiOmq/ZEBiC073HHn4J4VAMrp+FLdmIACzGK8UP6uxsV99DQ==
+	t=1796695236;
+	b=ZkKt6XCdT/ULZBwrag2LmFtPQ0ugJ4BCCFMvg2Lx9xb/fszu6C72R/ZywIW70oe6mSXs
+	 kWt4DMBJUNNAPg0X++yapdriFvONuofZYAGn2G0MSOu10K9jWjpyv0JTgwOel37KM4j9L
+	 zPKicuHzKUxD8AwUnkc3ITBxUuZW/+yYW4LpId5e/jhy5HbJyT0jsPZhyt8Ri6+SBwsq5
+	 02aKJl/0vbFs23iau+6pxeg5zJW/4OwvtQE+/nenFszal2qRSagZyfenwdtPUvQWPOAJM
+	 S4PETEex7/aiTAkS1vXlJhQff5bULcwYHzC4uy9G6fvYeyw8RXcLB+2N+xWAtxj4/mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695184;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+grz4EAWb64rvx01qui40MHwXc0eQBcbWCNT+C5LmSA=;
-	b=txgE4cUrAEJyks2THSUuJPRiL0xhSzK4ZXrUCbAU3pSsxhKz0uyxbbUmOl1XO6XKzZuM
-	 r6IWggqhYxC8cmAP46LwQBP2E8GHlRcUz90ZAx7xNGK/52tE6B01IP6So008L7d0p5+YG
-	 vNrinjQElyAja4zCyyE/32hIR64stI96kdR3LiyCRJnjEX90hQ8W5LixoE1Zq7W5G6lqS
-	 JnUo2Z/vXJv4+aAXJhuGvvL1eGEfiWLJNZ8AIrzkEiRW/Yu2JuqGRlkZB1tnUeR8WAR1q
-	 NV1P2Wv5tNEfjlc0Y61yodpTWKbZ4TXUtZ0mkmqLthxAAa2oGBV22JctLm6x4DVqZ6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695236;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pLfCDFHIed1/E2GuAJY0jH0qi8W00yP3k76QuK/wAVY=;
+	b=BoVD/MGpj2wf2RsjsSN/U3v5PR89s+bXDRsAxE7uFh0JWXbIfKZMbJvbnGuypVLvJnL2
+	 abPFht04F2UatLrXCOVspO3ZpS02N3XAJ8uPI0m70TrKiAOPVA+Mq/K1lBGiPTeQtz2iW
+	 wIb5jrMQLCZ2dmScRV9W59K/gLkzJpkWCcxleonsC060nIzY0MerK6e4KwfmDhcPd8QgO
+	 tDPmCpIlpMwlGDl4izKCp7xC2NXtsWOt05+tDkT/HixUjL9fOKpc1dld1KJcQFKEquJXZ
+	 hpcNvPXy74uYFw04w4WwmpC2iYtN4o5gYUu00RxW1jr7St7aMKNnX4i3ncEhyf3GC6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Tcd+S6Y6;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uSt4MeJV;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAB2606A687
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:59:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAB2606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA895606A686;
+	Tue,  8 Dec 2026 02:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA895606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Tcd+S6Y6
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-385c497bf94so3714073eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:59:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796695180; x=1797299980; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+grz4EAWb64rvx01qui40MHwXc0eQBcbWCNT+C5LmSA=;
-        b=Tcd+S6Y6pGwontJqyvAT30zAGDJWZMbLRkalenqEh93S2Jpz8sH9e4aiu0Cd1kGG6s
-         g/Hd9yQAamFk1QrWA6R9n6rA37FOBbV7hW9QiB60Y82ZeeFxpvpu1+/YGlJfV25z1ioP
-         mBZh/DodJCMG2aQuJ309DS11r21TXVzeFK3Kk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796695180; x=1797299980;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+grz4EAWb64rvx01qui40MHwXc0eQBcbWCNT+C5LmSA=;
-        b=xL9pZLAI0/1zathBbmQ0Oi5NYqOKjMa8Thu7QgDNkmR+2I5xYLDasEIxn0QmIGcfbn
-         r6KL4WVakn+EtJ9HZ53rJ9aRh6+PIJO2Cx4LJ5lGO1ZO9DALHbrNqTFK1p+I8xPjon3I
-         wyDHJPjkqIAoh47uYrRDgGP2hzLairyajhCs7xDAvN18B0wz/kCiEJOkLKc/7kgvMD40
-         Xe/JHirQLGxbe+sLuptUX4dFRlOfNJekl8eg1Gqs+YCJiIWiTw6GEC5FJ2tgAQGAln3d
-         cx/xbWld8gBCufllrNSEZm2ljj/27Gio2XmUWMjNCoTI82jSj/CnVXiA79TZpFZjJ5ot
-         EX8A==
-X-Gm-Message-State: AB4q+uErld9Iub6LQWhhpHfh/7Q+NO7x9seYFU8vHM3glJYDy1MohZWQ
-	IAENbCW7EbZcCoIHGVJjXLRCk9KRgcEt7h04vPy1txMI83uWMF5XjoHCgEbeZDS4l40=
-X-Gm-Gg: AZFdTZeEsevCa10gvYx615bd8zEn7eY5C4wIHYCt2wpQMg0H+v5Hu8wvVHBYlb5tIwZ
-	HBSRdaUwcSJkdiGCHb/NHbp8QPrAniitcqcrReNhZmnBMsVhBx3jHvuFNDX7o2rrWPlJEm3N5gV
-	Ld6BjV6Sg8njPQCD4YQV6cyUHtA9FGD1bbjoqaPWQ02hhL+bi0kFfH/WW9/3AA1Qg2L/6B5MPHj
-	HgOFB3TGPYFwlgIVaawSHTa8Jpmu5F4E2+pAwtNoKfQO5mjG+QCt3sDGObZlDOwGQM3RnhSzDqI
-	evg4+1Uk+kkZSZpufW2atjKQmb/GFb6iLsLDfrG4Rcf79H2HV2kiNpqYBORKfnV0NgCnyLFY0oE
-	0ejLsZPLHfn1YAvi4uJ8Xt6xdoaztt/5VNbugoe2hClhVwBLezxYjGGWMU+ZZ/RmNAVZm9lus7t
-	gtJqeVA76t0tWxRxevkl1fLGmKiRdaUJafsHJy8FmHgtznS3Irte66lh7oGjkCO0q+yWXvYvPFY
-	JuRuYCNjUQvMCsndvZmNWcDzMvsvnFqD7mT6L56odhl5m6mou1QwPPDyHjOinceE1JQLbEb1Mx3
-	J0U3I1leC39DSOIz4IoIjck4lIt6TOzbZ1h8mQYl8ai12tsa467aQzW5fnlRBiX4/m2A49GkxUk
-	Jpl3y/3bnEJ/l02QA5bTMfWGQz5a18v66gmB3Lvek0jjkRNppK5KWC8imgyb4UNg+
-X-Received: by 2002:a05:7300:cc98:b0:358:3426:d601 with SMTP id 5a478bee46e88-3875200e910mr12972848eec.2.1796695179768;
-        Mon, 07 Dec 2026 17:59:39 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm47288448eec.26.2026.12.07.17.59.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:59:39 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	ntfs3@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] fs/ntfs3: stop alloc_rsttbl_from_idx() at the end of the free list
-Date: Tue,  8 Dec 2026 07:29:35 +0530
-Message-Id: <20261208015935.3132211-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uSt4MeJV
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796695230; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=pLfCDFHIed1/E2GuAJY0jH0qi8W00yP3k76QuK/wAVY=;
+	b=uSt4MeJVfon5TYTyvMMUTo87DiYII+y22OtjGBCEFRYtqB+JGWwuMCiu8cfaw0r5ieSDbzd+JS1WdQ3KZkXEyn3MKUtt4WfiVz9+VzurDU+kykIYoUUUfOmJMmq+e7Mk7bSZ7Q/4YHl+HqUw2N4TpIgZ1RaokiH6X2dSzJNktmM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGeGArv_1796695228;
+Received: from 30.221.120.113(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XGeGArv_1796695228 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 10:00:29 +0800
+Message-ID: <bae054c2-a940-f394-175a-2027dec37b83@linux.alibaba.com>
+Date: Tue, 8 Dec 2026 10:00:28 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,77 +54,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:102.0)
+ Gecko/20100101 Thunderbird/102.15.1
+Subject: Re: [PATCH] RDMA/erdma: free common IRQ before destroying CMDQ and
+ AEQ
+To: Ziheng Wei <zihengw03@163.com>, Kai Shen <kaishen@linux.alibaba.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261206084019.4331-1-zihengw03@163.com>
+Content-Language: en-US
+From: Cheng Xu <chengyou@linux.alibaba.com>
+In-Reply-To: <20261206084019.4331-1-zihengw03@163.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alloc_rsttbl_from_idx() allocates a restart table entry at the offset a
-log record names (an OpenNonresidentAttribute record's target_attr, or a
-transaction id) by walking the table's free list to it.  check_log_rec()
-checks target_attr against the entry size only when lcns_follow is not
-zero, and the walk has no end: for an offset that is not a free entry it
-reaches the last link (0), reads the table header as the next link and
-follows words outside the table.  Mounting a crafted image whose
-$LogFile has an OpenNonresidentAttribute record with lcns_follow 0 and
-target_attr 0x1c, with fs/ntfs3/fslog.c as in next-20261204:
 
-  BUG: KASAN: use-after-free in log_replay+0x5e27/0x8c30
-  Read of size 4 at addr ffff888029650c28 by task hunt10/9490
-   alloc_rsttbl_from_idx (fs/ntfs3/fslog.c:1008)
-   log_replay (fs/ntfs3/fslog.c:4872)
-   ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
-   ntfs_fill_super (fs/ntfs3/super.c:1470)
 
-The report repeats as the walk goes on, and ends in a page fault.  On
-mainline the same mount never returns; the task spins in the kernel.
+On 12/6/26 4:40 PM, Ziheng Wei wrote:
+> erdma_remove_dev() and the error unwind path of erdma_probe_dev() call
+> erdma_cmdq_destroy() and erdma_eq_destroy(dev, &dev->aeq) before
+> erdma_comm_irq_uninit().  Because erdma_hw_reset() does not wait for an
+> already in-flight erdma_comm_irq_handler() to finish, freeing the CMDQ
+> and AEQ DMA rings before free_irq() can cause a use-after-free in
+> erdma_cmdq_completion_handler() or erdma_aeq_event_handler().
+> 
+> Similarly, erdma_probe_dev() requests the common IRQ before initializing
+> the AEQ and CMDQ.
+> 
+> Request the common IRQ after initializing the AEQ and CMDQ, and call
+> erdma_comm_irq_uninit() before destroying the CMDQ and AEQ in both
+> erdma_probe_dev() error unwind and erdma_remove_dev().
+> 
+> Found by LLM-assisted static analysis. Compile-tested on x86_64.
+> 
+> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
+>  drivers/infiniband/hw/erdma/erdma_main.c | 20 ++++++++++----------
+>  1 file changed, 10 insertions(+), 10 deletions(-)
+> 
 
-Return NULL, which both callers turn into an error, when the offset is
-not an entry boundary or the walk reaches the end of the free list.
+Thanks,
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+Reviewed-by: Cheng Xu <chengyou@linux.alibaba.com>
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Needs a crafted image.  Tested with KASAN on d70570cf8003 (fs/ntfs3 as in
-mainline c3500c5ef648), and on it with next-20261204's fslog.c.  Before:
-mainline's mount never returned in 2 of 2 boots; next's gave the report
-above, 1 of 1.  With the patch: 0 of 10 on mainline's fslog.c and 0 of 5
-on next's (target_attr 0x1c and 0x1d); the rw mount fails with EINVAL.
-target_attr 0x40 (an entry) mounts on every kernel.  Reproducer
-available on request.
-
- fs/ntfs3/fslog.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40bb5869..bf1f00fb57b7 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -954,6 +954,11 @@ static inline void *alloc_rsttbl_from_idx(struct RESTART_TABLE **tbl, u32 vbo)
- 	u32 bytes = bytes_per_rt(rt);
- 	u16 esize = le16_to_cpu(rt->size);
- 
-+	/* vbo comes from the log record: it must be an entry of the table. */
-+	if (vbo < sizeof(struct RESTART_TABLE) ||
-+	    (vbo - sizeof(struct RESTART_TABLE)) % esize)
-+		return NULL;
-+
- 	/* If the entry is not the table, we will have to extend the table. */
- 	if (vbo >= bytes) {
- 		/*
-@@ -999,7 +1004,9 @@ static inline void *alloc_rsttbl_from_idx(struct RESTART_TABLE **tbl, u32 vbo)
- 		u32 last_off = off;
- 		__le32 *last_e = e;
- 
--		/* Should never run of entries. */
-+		/* The entry is neither allocated nor on the free list. */
-+		if (!off)
-+			return NULL;
- 
- 		/* Lookup up the next entry the list. */
- 		off = le32_to_cpu(*last_e);
--- 
-2.34.1
-
+> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
+> index 62dc22388..49dd79e7f 100644
+> --- a/drivers/infiniband/hw/erdma/erdma_main.c
+> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
+> @@ -295,22 +295,22 @@ static int erdma_probe_dev(struct pci_dev *pdev)
+>  	if (err)
+>  		goto err_uninit_device;
+>  
+> -	err = erdma_comm_irq_init(dev);
+> -	if (err)
+> -		goto err_free_vectors;
+> -
+>  	err = erdma_aeq_init(dev);
+>  	if (err)
+> -		goto err_uninit_comm_irq;
+> +		goto err_free_vectors;
+>  
+>  	err = erdma_cmdq_init(dev);
+>  	if (err)
+>  		goto err_uninit_aeq;
+>  
+> -	err = erdma_wait_hw_init_done(dev);
+> +	err = erdma_comm_irq_init(dev);
+>  	if (err)
+>  		goto err_uninit_cmdq;
+>  
+> +	err = erdma_wait_hw_init_done(dev);
+> +	if (err)
+> +		goto err_uninit_comm_irq;
+> +
+>  	err = erdma_ceqs_init(dev);
+>  	if (err)
+>  		goto err_reset_hw;
+> @@ -322,15 +322,15 @@ static int erdma_probe_dev(struct pci_dev *pdev)
+>  err_reset_hw:
+>  	erdma_hw_reset(dev);
+>  
+> +err_uninit_comm_irq:
+> +	erdma_comm_irq_uninit(dev);
+> +
+>  err_uninit_cmdq:
+>  	erdma_cmdq_destroy(dev);
+>  
+>  err_uninit_aeq:
+>  	erdma_eq_destroy(dev, &dev->aeq);
+>  
+> -err_uninit_comm_irq:
+> -	erdma_comm_irq_uninit(dev);
+> -
+>  err_free_vectors:
+>  	pci_free_irq_vectors(dev->pdev);
+>  
+> @@ -358,9 +358,9 @@ static void erdma_remove_dev(struct pci_dev *pdev)
+>  
+>  	erdma_ceqs_uninit(dev);
+>  	erdma_hw_reset(dev);
+> +	erdma_comm_irq_uninit(dev);
+>  	erdma_cmdq_destroy(dev);
+>  	erdma_eq_destroy(dev, &dev->aeq);
+> -	erdma_comm_irq_uninit(dev);
+>  	pci_free_irq_vectors(dev->pdev);
+>  	erdma_device_uninit(dev);
+>  
+> 
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
