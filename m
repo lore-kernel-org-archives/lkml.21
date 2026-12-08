@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817094;
-	b=BuRrQJBrcgN1MoUtxQ71qs3yzvJydHLNpDENrfB1jeJXjiUGmNLmHrgXGAopvQUeNdTu
-	 fn6VtWNHhcUpxURfKf+9RVNBQYc1TtfSwyxAw0q7843m2RJ7sGL8Kk4E4a5vX0dR66pEc
-	 Q0fDNAjGsNbzPS9hXeGyhtCXdiLObI+UUNO1soJAr2d9HuA4PLOw+d0T9DwOvaia87YuL
-	 EHRszD4ozKh/UfA5Qdf7lJB3KZgavQbd3/3PzevL1Pgzar56897t7h4N/6GgMENFo6YKp
-	 RNBjmi2ACtmbMuWT1dIxZrAt3rXoVkhqDirZdTrP0BebhU+Uj+khWXX9g8EExW6o4RA==
+	t=1796817103;
+	b=eFy7BFjm9+KcH73+zaRhcBuSYTBAREqLDAnY0lQGj4LFk1CgbjSbXLl/2SXRxiaCDQ/+
+	 +/kS26UD5AB8D9K6QSfZpWz5PZU03PiykYFiO2HnmDMCyIoDNcuRl7PgP0r6Fw8Hp+xrC
+	 aXtXjC5yR49t+TzELtrmn5GgO5l9bCGWoGhJOtHgl8XLyj/wm+kZVg6euRvX1gblvoNbo
+	 hBjablsPtwes+j7tZk9MRieyCr7s8rxEFyTceLlrCuEchY4dCvTkpzzYBdGqeWvqGzoZT
+	 wXAAoavc0YKIiHYM6KoGVKk1yLx0hyOJDZZ1TGH2TBxl7Vl1UTDHbTIJlXZxDsNM6DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817103;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
-	b=r3PcOsbktTJvjS53HqZUhQI/u7sUDCnUDTJy3AnirVl2UEGEPZWPynT+kcoeny0fRSN8
-	 Gu0QY3FzYPxMRRwwem5vU+PAca22Et01eF/oyQSQFqbCrfJzmHcBYSACxKIVeBWLEXAo6
-	 hn5XB+wSZCMFvEzCzrEbMqBX2aPVSCboXXKc/lJhJuejCXNqFz/PluowLWnfUIdhbstH9
-	 rTXYbNrWDSxLi/4SS5FknBCMKr6cvzOwpgbQgpf8dXQnzvLhihjm9Z2khkmor/yBIlGGb
-	 hQHnghAHtP+BACeaFRPwwb3wRk2RI1W5s5kW4N9B8b6Noj2ZC7jO99ixLEPevzEc1EQ==
+	bh=3xNj0NQztHjRHNYOsSFQjyw8fJCvrzuv0p/5YaezD8Q=;
+	b=Qs2ClnV+8XlR531B3sLUZ5Zl/svvjfhwLm6eUBuYoTAsg+eFFxmVlsV0DA9I1AJf9fzp
+	 stF5fOCpF5oXAxLBf+CnbYJ9SB0rWhWzge/MrSeI4XgoNFUHo87/OSS3rJXQuqzemtkEJ
+	 +fDxOo5feaPcIbdFhYablT1iP1ooa/K+FYlE+MDvhM/ZuzPz4gDDO/+DaAIrd282fCIpY
+	 vJAXzmE1hMvPSKM4NjvHB8IRntVKL6WT0dUPBFTB9pjOfiLWJ8GwR9v97zdX+JvEVUzVW
+	 AavZkVeRuEy6KzRCe/gqbLx/T9Dm0SzSMxrveDz3DCTWUsVgMCxNIv/+H2Ls2JbTsdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyuIOANT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B92606A31D;
-	Wed,  9 Dec 2026 11:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE65606A330;
+	Wed,  9 Dec 2026 11:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8625E1F0092B;
-	Wed,  9 Dec 2026 11:51:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyuIOANT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 167231F00A04;
+	Wed,  9 Dec 2026 11:51:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817093;
-	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
+	s=k20260515; t=1796817102;
+	bh=3xNj0NQztHjRHNYOsSFQjyw8fJCvrzuv0p/5YaezD8Q=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=MCgX8waiQM2Jkglsy8/wNAToRqSBJIOhy4WSEajaoJePLoRIGAA7+Aj/ntVn+o21I
-	 yTg5B8qVucmI9NyWgYEbs+v89NO1/oTSJij4otU29/dShExfbm4IFJAmIK//u22Hmq
-	 zgaPdV2ovcW0LiZ7MTvRFZahTjtaNWmPC9SxiTVAv+3ulK2B3sr/eEjOaa+79K+4Ox
-	 fOboBir4X+bAWqMe1M+QL2K0YDcmEGyWXdUjkuzN7+GUIRJjaUr2WYmOlrRinmwK43
-	 bjE+ymMIfKHoOzJB1MQMcG+YhSKoS3UO4kKx35utEM5GZuXEence3qeMncCN44KYs1
-	 X/z06wk0Fi6wQ==
+	b=lyuIOANTAhEXIyEXIDXhjftJeypMjU+YOs8ZyVV5/a//gWU9kCSVygPfR3D9XmpRP
+	 Q0KeaKmM5JfLU7Ee3g3XuXqv6uhlxVyp08C/67VsDVjTCM9YynxTt5gA0kE2NYVGyJ
+	 t4biQMu9pz+Ufzk/ywuQycS8jkSUciGnYaQnMtYL3kR5FN63RoX4zT/DpYVV78vjR1
+	 VOjNrpb8HM7D8YCf+V3ANzzcbbAgmfWIeom+pCwxSGrshXrBRfgp1c6erQRUKMhT8+
+	 SyuEc59bicu2mbmtMWjh3tGnrfEECzsLqePK8muchKrClP4a+0VZYxEjD42vxcCwu2
+	 tJ8CPL/vwOZ/A==
 From: Mark Brown <broonie@kernel.org>
-To: Yuwei Chen <2522445001@qq.com>
+To: Shengjiu Wang <shengjiu.wang@nxp.com>, phucduc.bui@gmail.com
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Garlic Tseng <garlic.tseng@mediatek.com>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, stable@vger.kernel.org
-In-Reply-To: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
-References: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
-Subject: Re: [PATCH] ASoC: mediatek: mt2701-cs42448: fix device node leak
- in probe
-Message-Id: <179675261367.6344.5167220191796210821.b4-ty@b4>
-Date: Tue, 08 Dec 2026 17:56:53 +0000
+ Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261204112626.63927-1-phucduc.bui@gmail.com>
+References: <20261204112626.63927-1-phucduc.bui@gmail.com>
+Subject: Re: [PATCH 0/2] ASoC: codecs: ak4xxx: Use devm_pm_runtime_enable()
+Message-Id: <179674945866.6344.15557420205824886295.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:04:18 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,17 +63,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
- h=from:subject:message-id; bh=y+9PQ/+b13Tw1RNQpoJSd8D5y9zwKNwJa75m1gwCCno=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHQ7Wnj3S8zhLUn/5kXTtdwt4t6eWGIiebvln8aWLf
- Y2649ktHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIITdGhumvG9/7lkzVzWgx
- j9TqzWia9igxbvX5Igl9hvk3CmZdL2FkeJTv+kxB8PYLrntJuXImwTtrt7zy45jTMWHNmh0/2F8
- w8AMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1464; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EeZxlD5jMYC99oE6H1yo0t4TSJiKoHKmno1BcQ8nMc0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHU6v+DYrgJd7TVZw39v735f7ukYWSH/S3uAmOukis
+ 0eE5V+xjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykfC8jwxOJ+Fnvfbc37Pj1
+ Qo1xaV3apu2/3upVq6s5nV9y+Mx3v88M/+NVT9+Q/eO7X3O68Sze7eofOrhO5bwzymq/oFektud
+ qIjMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 30 Nov 2026 14:30:45 +0800, Yuwei Chen wrote:
-> ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
+On Fri, 04 Dec 2026 18:26:24 +0700, phucduc.bui@gmail.com wrote:
+> ASoC: codecs: ak4xxx: Use devm_pm_runtime_enable()
+> 
+> From: bui duc phuc <phucduc.bui@gmail.com>
+> 
+> Hi all,
+> 
+> This series converts the AK4458 and AK5558 drivers to use
+> devm_pm_runtime_enable() and removes their redundant remove
+> callbacks.
+> 
+> [...]
 
 Applied to
 
@@ -84,8 +91,10 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
-      https://git.kernel.org/broonie/sound/c/2595e92913b0
+[1/2] ASoC: codecs: ak4458: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/265b7387dd33
+[2/2] ASoC: codecs: ak5558: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/154886509a71
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
