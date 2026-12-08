@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750943;
-	b=FNj1F60L/WQDCgKTDLqp2JTqrRKPHlPmnka87pHiwWzfSJBEUY9axV243/k52EUNPkG3
-	 b4MyCdbcbCC0lsfCZ1I9annZ0hz0idc8ZGMXscuMj0sEq6auj8wewp6Rtql8/5PEdWf3o
-	 /QBBwjiQslrxdYIN5U76acRKACbfh0L7tb0xXKiJMaIDkGd8GHj+vgp+LHUf2gZgWCYe7
-	 0EXf9oeJ0Xd3Fm4hymt8ipvgQZRdy4AZl2/MKdGL7EFDg5Ek/jZb+Ib0aJKnuFw2YWAET
-	 nAQaIYunyn6ZZ/SfpHCpokDJjuXie0kRA2502BosCzY5eDuVz2hldY7zxMhvua2YEVg==
+	t=1796750994;
+	b=H6oNBVIJQpX22qaz2rQA+X4lk066PVTmtBrBV+oBvAiLXv4gUw9jhzU8LU30keVI2Ce+
+	 pVgLWxRebj0rJIHigN0alqkQKRb0Az8NZ7TV9WcASKPnHitSGLt/Jp513FMmYkMd7kymF
+	 hma7h6dJRkUny0UcsIFXHkt8B1B8cxk5lo7VpHj163s0phv3fw+qNpvgo/z+w2F8FwaFW
+	 d5M2A29AReWVEG+96cKT27DRgu/TzMCArT9uoWKBFbzSKRpfgJix803dmxnFSkjlGZylD
+	 OGYU3XcUZ/us4d+nNa2U5ObJMJYqTWjgk8SNxW1KSAoQMf2CS0fB5Aa1MpvzG5XTgUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750994;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=red8+vtVBlr03JR9qHryZkavvr1OS7AAMt0Kd68TUGY=;
-	b=eiXyVD6KMP1yst/EOdjPE34MSC07k4J7rtfIK1IkG9CT4McP8FnKcqVWZnSbtwb791dW
-	 OFCfgLfGWDtalQ/j/FlpTWTBWiuwPyolu9oiO782TSC3ujKEfMCL8Jn2qUDdg0vT8EIMB
-	 EefjpIIukbNmPihrMoX1cenEAiMlJ6WhQIcVD5mDbKpfIsrWhOXD1x+yIUYcSQV8iz54M
-	 V4SnTF4mjhd520PSuybuoV4hrYYC9281G0Tw/uj+fAG3BVNt8NE/OVznN8Eh89eJ4Is+U
-	 vFHTiqhstCK5bpd5cp6y6Iwq4niQU2Yom3vPoD8DIvfeC65dlMSdbfxBwJZQrrzMOpQ==
+	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mDIT1GRALflrW72XCHjbrCtiZlgzdt72m+Gnxc47aG8=;
+	b=1iC1QQgn2qXogSMTtAGVylxmIplmS2zZtW+i1mA8joU0XmCLizfePNaJCK320kN/Za2d
+	 Pa01DmXfzzQNk6til/Fjg/9O3sEFC/MTSpxgyFkr/1lLGT15i3k+NB0vdwuE8nKcyCnJ3
+	 92Nw1c+lSU9pDYUz2PeHAmPivMmSTNd3opSGnL01yjL3KiUrxqvTQ5xkU+xaDOlGEXSM0
+	 Bx3e/tlmPZeicyGmLDi7t4S/RuI4RP091IeeiKY6PkouOmQGUYhoHg9LgNgsvr/7+aadG
+	 rOiJPVlyts6w/Okr2CEVGejrhhqquFJLXBErtQ8r8+/5GBj2WyoCxs3ScAct6oAQU8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=bGNtTqFz;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=cxWxJ+Ou;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C2B606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:29:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C2B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34851606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34851606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=bGNtTqFz
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=cxWxJ+Ou
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=red8+vtVBlr03JR9qHryZkavvr1OS7AAMt0Kd68TUGY=;
-  b=bGNtTqFzLcDyWZL9vM4GOf6LhRIQXQE99bD4Gts1UHFFb0FmHKeSDSgH
-   uKFpMJkWNoZvfZ9MY7skDCxwTuy59xKlM0t3orwf80yoHYeDD77esSGLb
-   GfPsb7+LIu5liFP3vfCd8K4ILa85xkGrqZ6+q7vrQFyi3DsgQSt5wc4RV
-   g=;
-X-CSE-ConnectionGUID: WCX0K9LKR+6Woysc1EQsyA==
-X-CSE-MsgGUID: SSYUZsnrSGuCZXUk/uwOEQ==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=mDIT1GRALflrW72XCHjbrCtiZlgzdt72m+Gnxc47aG8=;
+  b=cxWxJ+Ou/FqIbkK3NRM4iHaRfuT/ce8a9KRlTxoGke4VWVyf7aacmcw3
+   0Kq8nmnCNQhlf+RN1ejGJf0SbAsdlZ7XCQaLGBmxhLxrWEqIQ5ham5J46
+   fjzjK/tVnVU5+Lpi0Fu+aZ04CTj21xgtpeizO2VCOS1VdEOkYhyGX7Jna
+   Y=;
+X-CSE-ConnectionGUID: ZBsFeD8lTVqk5XT2QLwXpw==
+X-CSE-MsgGUID: eIeSF96tRkKgL3uuZR3QmQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,85,1794870000"; 
-   d="scan'208";a="165117744"
-Received: from nr-lil-536.grid5000.fr (HELO gros-8.nancy.grid5000.fr) ([194.254.60.35])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 18:28:52 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Barry Song <baohua@kernel.org>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	"Gautham R. Shenoy" <gautham.shenoy@amd.com>,
-	Tim Chen <tim.c.chen@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: [PATCH v2] sched/topology: Fix sd_share_id of CPUs without a cluster domain
-Date: Tue,  8 Dec 2026 18:28:18 +0100
-Message-Id: <20261208172817.272007-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+   d="scan'208";a="309545345"
+Received: from dt-aponte.paris.inria.fr (HELO [128.93.67.66]) ([128.93.67.66])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 18:29:45 +0100
+Message-ID: <5739ef2e-ea5d-4e75-b6df-0d8a93a5086a@inria.fr>
+Date: Tue, 8 Dec 2026 18:29:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,120 +60,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] sched/topology: Fix sd_share_id of CPUs without a cluster
+ domain
+To: Tim Chen <tim.c.chen@linux.intel.com>,
+ Valentin Schneider <vschneid@redhat.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Juri Lelli <juri.lelli@redhat.com>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, K Prateek Nayak <kprateek.nayak@amd.com>,
+ Barry Song <baohua@kernel.org>, "Gautham R. Shenoy"
+ <gautham.shenoy@amd.com>, linux-kernel@vger.kernel.org
+References: <20261204145254.145557-1-keisuke.nishimura@inria.fr>
+ <xhsmh8q21rua4.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
+ <a1feae41-984c-4db0-8b51-d4df87367e66@inria.fr>
+ <7d31998db04bde5ef582915a57ae964159ab3352.camel@linux.intel.com>
+Content-Language: en-US
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+In-Reply-To: <7d31998db04bde5ef582915a57ae964159ab3352.camel@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-When two CPUs have the same sd_share_id, the CPUs should share their
-resources. If a CPU has no cluster domain, the id falls back to the
-first CPU in the LLC. This id is only used by cpus_share_resources(),
-whose callers check sched_cluster_active first. The current
-implementation has two issues.
+Hello Tim and Valentin,
 
-First, if a CPU has no cluster domain but there are clusters in the
-same LLC, the id may be the same as that of one of those clusters.
-Consider the situation (CPU 7 is isolated/offline):
+Thank you for your comments. I've sent a v2 based on Tim's suggestion, with one 
+small difference: the patch also takes the scheduling domain into account when 
+using the SMT sibling mask.
 
-  CPU                    0   1   2   3   4   5   6   7
-  L2 (hardware)         [------][------][------][------]
-  cluster domain        [------][------][------]
-  LLC domain            [--------------------------]
-  sd_share_id (current)  0   0   2   2   4   4   0
-  sd_share_id (patch)    0   0   2   2   4   4   6
+Best,
+Keisuke
 
-Second, if the L2 cache of a CPU is shared only by SMT siblings, the CPU
-uses the first CPU in the LLC as sd_share_id, because the cluster domain
-degenerates into the SMT domain. Then, cpus_share_resources() returns
-true for two CPUs that do not share an L2.
-Consider the situation (e.g., Alder Lake):
-
-  CPU                    0   1   2   3   4   5   6   7
-  L2 (hardware)         [------][------][--------------]
-  SMT domain            [------][------]
-  cluster domain                        [--------------]
-  LLC domain            [------------------------------]
-  sd_share_id (current)  0   0   0   0   4   4   4   4
-  sd_share_id (patch)    0   0   2   2   4   4   4   4
-
-Fix the two issues by using:
- - the first CPU in the cluster, if available,
- - the first CPU in the SMT, if available,
- - its own CPU ID.
-
-The ids on non-cluster machines change too, but should not change the
-behavior. This is because cpus_share_resources() is not called there.
-
-This issue was found through random testing on QEMU. I used coding
-agents to help write this patch.
-
-Fixes: b95303e0aeaf ("sched: Add cpus_share_resources API")
-Suggested-by: Tim Chen <tim.c.chen@linux.intel.com>
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
-For the second issue, this change may affect performance because the
-result of select_idle_sibling() changes. However, I don't have access to
-high-performance machines such as Alder Lake, so I have not tested the
-performance on them.
-
-v2:
-- Use the SMT sibling mask for the fallback, as suggested by Tim.
----
- kernel/sched/core.c     |  4 ++--
- kernel/sched/topology.c | 15 ++++++++-------
- 2 files changed, 10 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ea89471d4743..8eaa79ff6bda 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -4098,8 +4098,8 @@ bool cpus_share_cache(int this_cpu, int that_cpu)
- }
- 
- /*
-- * Whether CPUs are share cache resources, which means LLC on non-cluster
-- * machines and LLC tag or L2 on machines with clusters.
-+ * Whether CPUs are in the same cluster or, without a cluster domain, the
-+ * same SMT core.
-  */
- bool cpus_share_resources(int this_cpu, int that_cpu)
- {
-diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index 528897a58aff..4acb0b7a941f 100644
---- a/kernel/sched/topology.c
-+++ b/kernel/sched/topology.c
-@@ -702,12 +702,11 @@ static void update_top_cache_domain(int cpu)
- {
- 	struct sched_domain_shared *sds = NULL;
- 	struct sched_domain *sd;
--	int id = cpu;
- 	int size = 1;
-+	int id;
- 
- 	sd = highest_flag_domain(cpu, SD_SHARE_LLC);
- 	if (sd) {
--		id = cpumask_first(sched_domain_span(sd));
- 		size = cpumask_weight(sched_domain_span(sd));
- 
- 		/* If sd_llc exists, sd_llc_shared should exist too. */
-@@ -720,13 +719,15 @@ static void update_top_cache_domain(int cpu)
- 	rcu_assign_pointer(per_cpu(sd_llc_shared, cpu), sds);
- 
- 	sd = lowest_flag_domain(cpu, SD_CLUSTER);
--	if (sd)
-+	if (sd) {
- 		id = cpumask_first(sched_domain_span(sd));
--
-+	} else {
-+		sd = rcu_dereference_sched_domain(cpu_rq(cpu)->sd);
-+		id = sd ? cpumask_first_and(cpu_smt_mask(cpu), sched_domain_span(sd)) : cpu;
-+	}
- 	/*
--	 * This assignment should be placed after the sd_llc_id as
--	 * we want this id equals to cluster id on cluster machines
--	 * but equals to LLC id on non-Cluster machines.
-+	 * The first CPU of the cluster domain, or of the SMT domain
-+	 * without one, or the CPU itself.
- 	 */
- 	per_cpu(sd_share_id, cpu) = id;
- 
--- 
-2.34.1
+On 12/7/26 20:29, Tim Chen wrote:
+> On Mon, 2026-12-07 at 19:31 +0100, Keisuke Nishimura wrote:
+>> Thank you for your feedback.
+>>
+>>>>
+>>>> Second, if the L2 cache of a CPU is shared only by SMT siblings, the CPU
+>>>> uses the first CPU in the LLC as sd_share_id, because the cluster domain
+>>>> degenerates into the SMT domain. Then, cpus_share_resources() returns
+>>>> true for two CPUs that do not share an L2.
+>>>> Consider the situation (e.g., Alder Lake):
+>>>>
+>>>>     CPU                    0   1   2   3   4   5   6   7
+>>>>     L2 (hardware)         [------][------][--------------]
+>>>>     SMT domain            [------][------]
+>>>>     cluster domain                        [--------------]
+>>>>     LLC domain            [------------------------------]
+>>>>     sd_share_id (current)  0   0   0   0   4   4   4   4
+>>>>     sd_share_id (patch)    0   0   2   2   4   4   4   4
+>>>>
+>>>
+>>> So I think *not* degeneration the CLUSTER domain wouldn't really be
+>>> useful/wanted, but what about computing sd_share_id before degeneration?
+>>>
+>>> I can't recall for which issue that was but this isn't the first time I
+>>> ponder about pre-degeneration computation of topology stuff.
+>>
+>> That makes sense. I will send a v2 that computes sd_share_id before domain
+>> degeneration.
+> 
+> I think the issue pointed to by Keisuke is valid.
+> 
+> Wonder if the id assignment can be simplified
+> as below to directly look for domains with CLUSTER and
+> SMT flags. A relocation of update_top_cache_domain()
+> before degeneration is then not needed.
+> 
+> Thanks.
+> 
+> Tim
+> 
+> --- a/kernel/sched/topology.c                                                                                                                          11:06 [21/1873]
+> +++ b/kernel/sched/topology.c
+> @@ -703,12 +703,10 @@ static void update_top_cache_domain(int
+> {
+>    struct sched_domain_shared *sds = NULL;
+>    struct sched_domain *sd;
+> - int id = cpu;
+>    int size = 1;
+>                                                                                                                                                                          
+>    sd = highest_flag_domain(cpu, SD_SHARE_LLC);
+>    if (sd) {
+> -         id = cpumask_first(sched_domain_span(sd));
+>            size = cpumask_weight(sched_domain_span(sd));
+>                                                                                                                                                                          
+>            /* If sd_llc exists, sd_llc_shared should exist too. */
+> @@ -720,16 +718,14 @@ static void update_top_cache_domain(int
+>    per_cpu(sd_llc_size, cpu) = size;
+>    rcu_assign_pointer(per_cpu(sd_llc_shared, cpu), sds);
+>                                                                                                   
+> -       sd = lowest_flag_domain(cpu, SD_CLUSTER);
+> -       if (sd)
+> -               id = cpumask_first(sched_domain_span(sd));
+> -
+>          /*
+> -        * This assignment should be placed after the sd_llc_id as
+> -        * we want this id equals to cluster id on cluster machines
+> -        * but equals to LLC id on non-Cluster machines.
+> +        * CPUs in the same cluster domain use the first CPU of the cluster
+> +        * as their id. Without a cluster domain, SMT siblings use the first
+> +        * CPU of the core, which is the CPU itself when there is no SMT.
+>           */
+> -       per_cpu(sd_share_id, cpu) = id;
+> +       sd = lowest_flag_domain(cpu, SD_CLUSTER);
+> +       per_cpu(sd_share_id, cpu) = cpumask_first(sd ? sched_domain_span(sd) :
+> +                                                      cpu_smt_mask(cpu));
+> 
+> Thanks.
+> 
+> Tim
+> 
+>>
+>>>
+>>> Do you have some sort of topology generator for QEMU? I've been meaning to
+>>> publish something about debugging topologies via QEMU for ages and have
+>>> been sitting on a small repo with useful topology descriptions, but kinda
+>>> missed the CLUSTER train and it'd be nice to steal some CLUSTER topologies
+>>> for that:
+>>>
+>>> https://github.com/valschneider/numacyclopedia
+>>>
+>>> (I started this for NUMA topologies but it's relevant for any topology
+>>> debugging really)
+>>
+>> Thank you for sharing this:) Yes, I randomly tested some topologies on Qemu. I
+>> am planning to make the script publicly available soon and will share it with
+>> you. For testing CLUSTER topologies on x86, we can use
+>>
+>> -machine pc,smp-cache.0.cache=l2,smp-cache.0.topology=module
+>> -smp 12,sockets=1,modules=3,cores=2,threads=2
+>>
+>> with CPU hotplug.
+>>
+>> For more flexible topologies, I have also been using custom Device Trees
+>> on arm64, e.g.,
+>>
+>>     qemu-system-aarch64 -M virt,gic-version=3 -cpu cortex-a57 -accel
+>> tcg,thread=multi \
+>>         -smp 8 -m 512M -dtb rk8.dtb \
+>>         -kernel arch/arm64/boot/Image -initrd <initrd> \
+>>         -append "console=ttyAMA0" -nographic
+>>
+>> where rk8.dtb is a modified version of the QEMU-generated DTB describing
+>> the desired CPU and cache topology.
+>>
+>> Best,
+>> Keisuke
 
