@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796735363;
-	b=GYZy10twqD5tdSGhQRCcpWxDGPwQK6d9DP3Rh3Sq216f81zo/ThR5MEh27D9wWTAn6U5
-	 /mpt/h9R9XkWIlebeX0M9m7QQtKkW2Q3Iq0uuTrQuGLM/MHz+80u3tsFOvLDsss9tL5gG
-	 xm1SOrvnpyxq/q0jubRFl8LmR+AC8A5aW/8+jf7AlTKtwxugqO/yvqOXjuqp92myy2p40
-	 2xhzYQGnH4iw2fXyDEJJjQvzKv2lUiPQiEvSTTVgVNOlY+acdOFJm0UdR6QMp5tHiJy8b
-	 vyRnVVjXkUlPGwsqURG26CJI+tmJ/jYumpCzgpXcW+1Ziy1FcZzSLSE6kIWmfApjDCg==
+	b=R1R4iKLmU/LAadrNzVpqLqTOqEFs9xtRU5UrG2hU9sJ1did1Iu0voFAAAj7VJmLgoLDv
+	 DSImKWBoS44R2fB0Tk7V29DBjwEWo5ubp3ORfkzvzoON5mgCYCRU48EI6pkWUAAkuzwoI
+	 1pFREGMDAtqAh4MOFDTUg6M64EwQviMO2QfU7zHnUSOtvST6wdKe+bvnshgBCYZWVQTSB
+	 VXUXotnkswXcj2jwB429a3sIyDqP5A6KvSFJa0pI6ZmuM23g64rbBVYnAKPzYtwoBgvpa
+	 H+NvBlSGXURlygi0iKVTZc5XJQpe5Ooepa3k2fy1oWOFeNa/3Rzfaad5n1uY3MnaoLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796735363;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=kxpluZPPIAOIoW9YEQWUf/CJf/twv7fU9a+3y1LMRm8=;
-	b=VoFRr7E97fliAwPu9evWmnid+aMdTftFE+vFFRESUgFHBNEuJr1bwLkvHC6gJVn++ecw
-	 uycBRSeU7KohTg2wfTkeyVGAdizQXZ6FEqbd3CNjMWi7eeVdom+lS4gJODfp/+AHzlBZu
-	 5IsXrtMm/e7IMOewPT/7a1J+0ayF/FgBtsXCvz5NhwmSaOBrmzrCPYFGe/ihL1yNWdBSV
-	 dHyZ0nKcQPVtY5LqMVLMa3fjDcBCTtqF/nzi0DQK9GT5bB+7fDZhQ9Ftc+tKwKnYv9r2z
-	 OQG90YgHbDoIYBNKA99nHvuO9+6l4U1Lyh79SyEhFuqFtJGmnD4A1p4on3XV9uIUoOA==
+	bh=n1AzUi16Y8v4tMiHb8qBDw9oIQwOimtLrziy3t10/E4=;
+	b=PXUOYRUXgZKoiWKSNzgtL6S/Hv1TRkS0AkDHeA02tQKnRWhI7Y6NekxdEobNgTpdf96T
+	 zKQ0+QfisBdIaer5aGugiU6KJgeWOcfUz5VxoFTQ/kowZrwN6ds3ToOUdcOd0E0Bh8jOS
+	 VdS08UZF475AmeJM+llMYqhFJHHGoRKCqyhWq+cxj6IUlLmMf2Tq7uECVaxivzp4H3Lox
+	 7jGSBXnD38hYJ/LxxMI+e0dYGUv/WdP3fUPkrGLVFNTPlpp0Kfy8sbFDp+Uu3/to2+eaP
+	 QB1ugEnNipGlogaLr2TzJD4JLCFHXzPqp5+j7IctJ0JexBYk4thoH2iiWZPUG+/kSuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LJJqIt6c;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EKj15a33;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5539606A333
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:09:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5539606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300C5606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300C5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LJJqIt6c
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EKj15a33
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=kxpluZPPIAOIoW9YEQWUf/CJf/twv7fU9a+3y1LMRm8=;
-	b=LJJqIt6c4u3BqtwQcQRS5aQKK7ME5EGqbpDPoiuHxOwFlp2s0keCk3yWVxZsk5n4BFtyR6aCl
-	BjXNXefsSZCtpiUwgTDgIrG/B5Agd68DOpDJYZDhXXuIuU8we7dbyY5LfOhIzhDMmh2lhIanqIm
-	E1dpxL4WS8T2hbWZ//i+TVw=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jkK573XDXzLlSL;
-	Tue,  8 Dec 2026 21:07:39 +0800 (CST)
+	bh=n1AzUi16Y8v4tMiHb8qBDw9oIQwOimtLrziy3t10/E4=;
+	b=EKj15a33pSHHTAyIzPwDVtiZVbDrtu40CvsfKUjR2b1hHnrIPkLIl/JUSuwS4riecxWOzLFP+
+	ot3N73RUsybubww9KWs9jJ0jrWRRR3Mtzgz85dUjiIkDZqhcH9l3APXYCs05+9obltBGxXYW2fp
+	T4yIxbaHK3WNh1wmrA4iZLY=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jkK595NjxzRhRK;
+	Tue,  8 Dec 2026 21:07:41 +0800 (CST)
 Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id 6FCC3405A1;
-	Tue,  8 Dec 2026 21:09:13 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 2C5664057F;
+	Tue,  8 Dec 2026 21:09:10 +0800 (CST)
 Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
  whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 21:09:11 +0800
+ 15.2.2562.56; Tue, 8 Dec 2026 21:09:08 +0800
 From: Zenghui Yu <yuzenghui@huawei.com>
 To: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
 	<linux-kernel@vger.kernel.org>
@@ -59,12 +59,10 @@ CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
 	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
 	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>, Zenghui Yu
 	<yuzenghui@huawei.com>
-Subject: [PATCH v3 1/2] irqchip/gic-v5: Move the ISTE/IST size helpers to the shared header
-Date: Tue, 8 Dec 2026 21:09:03 +0800
-Message-ID: <20261208130904.643-2-yuzenghui@huawei.com>
+Subject: [PATCH v3 0/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
+Date: Tue, 8 Dec 2026 21:09:02 +0800
+Message-ID: <20261208130904.643-1-yuzenghui@huawei.com>
 X-Mailer: git-send-email 2.23.0.windows.1
-In-Reply-To: <20261208130904.643-1-yuzenghui@huawei.com>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,45 +77,28 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemo200006.china.huawei.com (7.152.185.252)
 
-Move GICV5_ISTE_SIZE() and GICV5_LINEAR_IST_SIZE() from KVM to arm-gic-v5.h
-so that they can be shared by both the host and KVM code.
+The linear IST size cap in gicv5_irs_init_ist_linear() is dead code: the
+table is at most 256KB, well below KMALLOC_MAX_SIZE. Remove the cap and
+enforce the maximum possible size at build time instead. Patch #1 moves the
+ISTE/IST size helpers to the shared header so the driver can use them.
 
-Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
----
- arch/arm64/kvm/vgic/vgic-v5-tables.c | 4 ----
- include/linux/irqchip/arm-gic-v5.h   | 4 ++++
- 2 files changed, 4 insertions(+), 4 deletions(-)
+* From v2 [1]:
+  - add patch #1 to get rid of the magic "+ 2"
+  - drop the misleading comment paragraph
+  - use MAX(LPI_ID_BITS_LINEAR, 14)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v5-tables.c b/arch/arm64/kvm/vgic/vgic-v5-tables.c
-index 8f72704209b0..e82ee8d7f556 100644
---- a/arch/arm64/kvm/vgic/vgic-v5-tables.c
-+++ b/arch/arm64/kvm/vgic/vgic-v5-tables.c
-@@ -75,10 +75,6 @@ static DEFINE_XARRAY(vm_info);
- #define GICV5_ISTL2E_PRIORITY		GENMASK(15, 11)
- #define GICV5_ISTL2E_IAFFID		GENMASK(31, 16)
- 
--#define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
--#define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
--	(BIT(id_bits) * GICV5_ISTE_SIZE(istsz))
--
- /*
-  * The LPI and SPI configuration is stored in the 2nd and 3rd 64-bit chunks of
-  * the VMTE (0-based). We call this a section here in an attempt to simplify the
-diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
-index 299e75bc9525..3489e285c90f 100644
---- a/include/linux/irqchip/arm-gic-v5.h
-+++ b/include/linux/irqchip/arm-gic-v5.h
-@@ -252,6 +252,10 @@
- #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
- #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
- 
-+#define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
-+#define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
-+	(BIT(id_bits) * GICV5_ISTE_SIZE(istsz))
-+
- #define GICV5_IRS_IST_CFGR_L2SZ_4K	0b00
- #define GICV5_IRS_IST_CFGR_L2SZ_16K	0b01
- #define GICV5_IRS_IST_CFGR_L2SZ_64K	0b10
+[1] https://lore.kernel.org/20261207081554.404-1-yuzenghui@huawei.com
+
+Zenghui Yu (2):
+  irqchip/gic-v5: Move the ISTE/IST size helpers to the shared header
+  irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time
+    check
+
+ arch/arm64/kvm/vgic/vgic-v5-tables.c |  4 ---
+ drivers/irqchip/irq-gic-v5-irs.c     | 38 +++++++++++++---------------
+ include/linux/irqchip/arm-gic-v5.h   |  5 ++++
+ 3 files changed, 22 insertions(+), 25 deletions(-)
+
 -- 
 2.33.0
 
