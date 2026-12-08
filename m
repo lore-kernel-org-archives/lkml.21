@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736053;
-	b=LPV9j+/zdJaOOdGJx+y5mv1cjrFUzv675FOClJXvX11XD+QRPUJk1po+p6POfXXyLklY
-	 1OzFmCUfvpbs91RxHF81601i3NWcLz46qD6J+Lcuua+rUQ3cV7iQfUQfeq/VPKfMj5llb
-	 Rk/2epBatGiT6gMb4uxBkvbYoZCd90MGSjJpOdUC5Ix8pOlEs0QoVNoRvkuHRmds96xEU
-	 2DRjtI5sF2RiVpIqGBzm32ett/O1Xc8PklFS0GTBvlZx+numwb81SBLKq1NxLOgBo7y5S
-	 mSNu4WlfngT0W7v0d9MxdL22lbNhENZB0WxCv9xdP0WbdLXphwom2DswBTP0e5fzOAA==
+	t=1796736102;
+	b=g7jn05t+ZarJOLO3zYcCm35HJqjpflSHwEPY04sU7MzixEz9xlhkM9H4+IFoArX9UdPp
+	 aV6y+K9aVr/OkQOgcZRFnOid5p6ulSCE9axB1HNYX2SNQidwD1tdM5Pguwr6eg9dQiclC
+	 kExEDhrXbZeB/M8s7j95as8h1TCDWER6xw0N6uJR+8ivEauiRuGKPwRcflBd9seLmohHR
+	 It3xkafdGrOe1/P7yOT4NWUn+J2FlnY32kJBARDfNmu45/p8uDWdde5wVXFOUWMuPVtQj
+	 mT65Z1APZyD7GTOuE/ldP/P59HoD6+bR9ZhKeeN+ooirqsAOX4XJpyQqGX9iIaq8+Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736053;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-	b=CQbaWLZsC/Psaumeo7RIHLzaENKWZg3ta7Z4hubEY55tXRFQwe9D5DVIPp38h7HxhNtk
-	 qjyXz0Y4mksVuqTXshenLDOXbVHJ5inw4d9K+ABdUctlsKZr11GcTLlCBHYySKv2TfzvM
-	 RpHHPEZk7K9KNL9UCWGKc3XtrtUchwx0jQoFjiUeOFEUE0gVh1uVcNrUAQBfEoWIwQOr3
-	 jff1EBvTnumjmT6eu2U9JWl2CL26TCOh6Fn6Xj2Qkd6wXmZXfNW7W9vesQM7MLriNrbXk
-	 4ODpZeKGJQiZ7Nz8WnqyIoIlgMDwXBJC0VjnDA5jU+8gHq+1uyPmdJRB/3G7zbjEFzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736102;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=ZWZjmgmCpXUB3ZRj9lV1Fl1GcZds6WKpshlsirM+ECo=;
+	b=jUKhctFDJxGDLj6eCYasMaD+yjHn6QNRGayTZXd3K/wygcosJgXNKFp+HMtRbBkWODTd
+	 x6opoRo/so31e4Xq67OULABM39I7EVUy4xrwhvqhHrK18nfdQ4beqa4+coWv3aX2/x6Qn
+	 QmwjODPLxsRCUrr5zjS4+ZCs5Zwor7FT5EU0nfF4VARhPXvZygT7Y5/a0gOzNxmKRmEgD
+	 vPHI6t8Jqxc1sn2M/6DaCNp3glgVArScIqzGDQBmPL29jcHj8raLFnGZwbp5K6hPH8Xze
+	 Vb5djaWWyfzyn6m0Btp957bQfDfxT3UVnt7DaI/Ee9jvYXMTGzkLwLc4aztN+Igyq1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnekJegb;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2hOrUZ4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1460606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1460606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F66606A31D;
+	Tue,  8 Dec 2026 13:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnekJegb
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso445856a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:20:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796736052; x=1797340852; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=ZnekJegbg4gM2eBq7cmdOenSeXEt4gc5ciuouDU4YpesK+KdUoVcm2W80VspXDmrry
-         +aR9D8ivYGdlS34Bt9EcGPRFt4mO20sGJnUzon0c2MFAuIxMeVkSOAc6EgY5ARE6yG8P
-         oN2RNuvwo6SH3hg3bh93zzVyRLptO6T4ep21N+u3k6MKH09YWpPId4bi7ZfoxDmU0RdJ
-         +e5zjivZz7YzLqxv7ewxxr09Y5/fmfKxAPx8WNrzlgrgaO1oRkmRU+w/h8nb3ss9LRm1
-         LXhI7YXZ33PIbwdXiZtvH1vqVYC8yqEQTSyh7tkvz/6pdc4tIadkP8bF3/6z3Mj8SY5l
-         S83Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796736052; x=1797340852;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=SuGlE3YUy4jm5hOp+legpOZYrChfOnU2zTFcTnP+H8Sc360qqx3uOfwS3W+krMU3f3
-         YKxPO4K/cXQADWPQgE8cqTyyuJ4kYRuwzO5AmkPau4+OWa2Xe1qSINgfz+nMDgFDyYG3
-         1fWVJml5zN9+MAOfwncl0kqD/juLrx6xL8FwqThEuzOUalZr51NcnENoqoIld3c4OLrI
-         Fx9SyU8pSTQqVjR+T69SZjEKNP9XcKroqcyrzCq+DrwVwXvkjS08TljCECkd7gCzAEO5
-         s6JXJc9ONqFywc5ZZsrNAVIi55S/hux7oUQdKp403YSxAQhDuPXV5vFdGs8YkggfyjCz
-         TKHQ==
-X-Gm-Message-State: AB4q+uGuLvTFK39wWg25lTk7PJHw9ee5wI2QBqICmDQnKvXDgOd3VXZd
-	MHZfEYZsY1oTL+KNOZBOFezt1tZK5isGGMmoQ98kn28HAQ7k/6jbe88L
-X-Gm-Gg: AZFdTZdQaJ3v+/1ZdWl9DsTeq81NzSTDXXLkfe/xf+eyW4bKaQvSffcNjLIifFwaVmZ
-	fl+7X0J9/ERnfywaZ4PBtP9IzdKtTC02XSG7AzHVtWT2cvwnv4BfWVnsjQ9+S67a12MRC0NITXX
-	lQnAvYJge3vGjMsL7gAZbdMm2+X1oqI0LfEDTAYpsxckwHMoKhfFkiXVP1WuAVdkPEjjc71ixwz
-	nD5RfzHOFB9MUHVazI9f/lyGfJ60mDp/eBOiRXmtl1AtTURZdRshSDDlgdGTtggFSDIcX0x/P/w
-	2byiUSpMKcfT53g65Oa8LUeU1nszzVmjXEyDBFm5leOqYpQJ+lOLjpsUNs9Ydqnxm8TbQ3tmxb4
-	kVQsB3QvWCnU1UZGI0iMZb10QXkPDDprof/1FyfwA6pKAqzfFYY1zQrYmTcCfMeq3XCdRYp8vT/
-	Nhp+mZR2FW3aLp9R0xPllEcgTGv5JfQ2vNusNTNPiQ3iPaBIVArKcJ45TV8kMFCVq+FRig0WhSW
-	zqw8UK2bDqtWzIvP2QIhxFOlQS4AMWyFiPl/JHc9HcZTOETXdZLBUa9WKWFY4OHzS4pi/Sn+Y6q
-	a7Db5+0DuH0nmQxd6A62LpDSBrJBCbOTYgVDOnFfaNMSnocs+ADOsMLBl4Sp9AmIEzyfzEyowQ=
-	=
-X-Received: by 2002:a17:90a:d2cf:b0:3b1:2237:3c93 with SMTP id 98e67ed59e1d1-3b5e0692d36mr12809191a91.18.1796736051979;
-        Tue, 08 Dec 2026 05:20:51 -0800 (PST)
-Received: from localhost.localdomain ([103.178.205.185])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bbcef1esm4484581a91.0.2026.12.08.05.20.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:20:51 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com
-Subject: Re: [PATCH] ALSA: hda: Validate codec address in get_response
-Date: Tue,  8 Dec 2026 13:20:23 +0000
-Message-ID: <20261208132023.4012-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <87se07oqw5.wl-tiwai@suse.de>
-References: <87se07oqw5.wl-tiwai@suse.de>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2hOrUZ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7667F1F0092B;
+	Tue,  8 Dec 2026 13:21:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796736102;
+	bh=ZWZjmgmCpXUB3ZRj9lV1Fl1GcZds6WKpshlsirM+ECo=;
+	h=Date:From:To:Cc:Subject;
+	b=i2hOrUZ4F8/QRtCJ4hSxGarLO3EL35Pt+sji5xzQ49sioz+NtuFOhZfi360ms4mTE
+	 LheXwTLhrqQPvEdVbXOJjEopSnnSuwYfeevdDRr6/lxC6tSIfDvj2ajXK7qQBz6tZq
+	 l5Kifn8oB5qh4HEc1ZGznFW0JtqFl6u0A+/RxCMqRLutqcHbAbeX4bJmBt861u0hxG
+	 T+bmPpQzGVaShZJjC7zPr+4JYxxcSje0QMxqsBbVqv22E6w7gj3YNfdxCjYqM9MBJG
+	 443lh0psTr0ROcnhJGueyLvtQCKg4+9L5ZRophmPQYGTxIsqvOt36C+nuBrEYcnOKx
+	 3+3JSxfFWF52Q==
+Date: Tue, 8 Dec 2026 13:21:37 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	soc@lists.linux.dev
+Subject: linux-next: manual merge of the pci tree with the arm-soc tree
+Message-ID: <axgEYSkgZi2EXzGJ@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,11 +61,356 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="/aGm89wYv61fHaK5"
+Content-Disposition: inline
 
-Hi,
 
-Thanks for applying the patch!
+--/aGm89wYv61fHaK5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Best regards,
-Sreeraj
+Hi all,
+
+Today's linux-next merge of the pci tree got a conflict in:
+
+  arch/arm/kernel/bios32.c
+
+between commits:
+
+  e6f3817ff3caf ("ARM: remove footbridge")
+  316c5d0daac12 ("ARM: orion5x: fold plat-orion/pcie.c and hw_pci into pci.=
+c")
+
+=66rom the arm-soc tree and commits:
+
+  c72fca32f8d16 ("PCI: Add pci_bus_size_and_assign_resources()")
+  ef77ff91a784e ("PCI: Honor alignment overrides")
+
+=66rom the pci tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined arch/arm/kernel/bios32.c
+index a6c7f271e31a4,80d3e33b914c0..0000000000000
+--- a/arch/arm/kernel/bios32.c
++++ b/arch/arm/kernel/bios32.c
+@@@ -16,6 -16,54 +16,6 @@@
+ =20
+  #include <asm/mach-types.h>
+  #include <asm/mach/map.h>
+ -#include <asm/mach/pci.h>
+ -
+ -static int debug_pci;
+ -
+ -/*
+ - * We can't use pci_get_device() here since we are
+ - * called from interrupt context.
+ - */
+ -static void pcibios_bus_report_status(struct pci_bus *bus, u_int status_m=
+ask, int warn)
+ -{
+ -	struct pci_dev *dev;
+ -
+ -	list_for_each_entry(dev, &bus->devices, bus_list) {
+ -		u16 status;
+ -
+ -		/*
+ -		 * ignore host bridge - we handle
+ -		 * that separately
+ -		 */
+ -		if (dev->bus->number =3D=3D 0 && dev->devfn =3D=3D 0)
+ -			continue;
+ -
+ -		pci_read_config_word(dev, PCI_STATUS, &status);
+ -		if (status =3D=3D 0xffff)
+ -			continue;
+ -
+ -		if ((status & status_mask) =3D=3D 0)
+ -			continue;
+ -
+ -		/* clear the status errors */
+ -		pci_write_config_word(dev, PCI_STATUS, status & status_mask);
+ -
+ -		if (warn)
+ -			printk("(%s: %04X) ", pci_name(dev), status);
+ -	}
+ -
+ -	list_for_each_entry(dev, &bus->devices, bus_list)
+ -		if (dev->subordinate)
+ -			pcibios_bus_report_status(dev->subordinate, status_mask, warn);
+ -}
+ -
+ -void pcibios_report_status(u_int status_mask, int warn)
+ -{
+ -	struct pci_bus *bus;
+ -
+ -	list_for_each_entry(bus, &pci_root_buses, node)
+ -		pcibios_bus_report_status(bus, status_mask, warn);
+ -}
+ =20
+  /*
+   * We don't use this to fix the device, but initialisation of it.
+@@@ -295,6 -343,190 +295,6 @@@ void pcibios_fixup_bus(struct pci_bus *
+  }
+  EXPORT_SYMBOL(pcibios_fixup_bus);
+ =20
+ -/*
+ - * Swizzle the device pin each time we cross a bridge.  If a platform does
+ - * not provide a swizzle function, we perform the standard PCI swizzling.
+ - *
+ - * The default swizzling walks up the bus tree one level at a time, apply=
+ing
+ - * the standard swizzle function at each step, stopping when it finds the=
+ PCI
+ - * root bus.  This will return the slot number of the bridge device on the
+ - * root bus and the interrupt pin on that device which should correspond
+ - * with the downstream device interrupt.
+ - *
+ - * Platforms may override this, in which case the slot and pin returned
+ - * depend entirely on the platform code.  However, please note that the
+ - * PCI standard swizzle is implemented on plug-in cards and Cardbus based
+ - * PCI extenders, so it can not be ignored.
+ - */
+ -static u8 pcibios_swizzle(struct pci_dev *dev, u8 *pin)
+ -{
+ -	struct pci_sys_data *sys =3D dev->sysdata;
+ -	int slot, oldpin =3D *pin;
+ -
+ -	if (sys->swizzle)
+ -		slot =3D sys->swizzle(dev, pin);
+ -	else
+ -		slot =3D pci_common_swizzle(dev, pin);
+ -
+ -	if (debug_pci)
+ -		printk("PCI: %s swizzling pin %d =3D> pin %d slot %d\n",
+ -			pci_name(dev), oldpin, *pin, slot);
+ -
+ -	return slot;
+ -}
+ -
+ -/*
+ - * Map a slot/pin to an IRQ.
+ - */
+ -static int pcibios_map_irq(const struct pci_dev *dev, u8 slot, u8 pin)
+ -{
+ -	struct pci_sys_data *sys =3D dev->sysdata;
+ -	int irq =3D -1;
+ -
+ -	if (sys->map_irq)
+ -		irq =3D sys->map_irq(dev, slot, pin);
+ -
+ -	if (debug_pci)
+ -		printk("PCI: %s mapping slot %d pin %d =3D> irq %d\n",
+ -			pci_name(dev), slot, pin, irq);
+ -
+ -	return irq;
+ -}
+ -
+ -static int pcibios_init_resource(int busnr, struct pci_sys_data *sys)
+ -{
+ -	int ret;
+ -	struct resource_entry *window;
+ -
+ -	if (list_empty(&sys->resources)) {
+ -		pci_add_resource_offset(&sys->resources,
+ -			 &iomem_resource, sys->mem_offset);
+ -	}
+ -
+ -	resource_list_for_each_entry(window, &sys->resources)
+ -		if (resource_type(window->res) =3D=3D IORESOURCE_IO)
+ -			return 0;
+ -
+ -	sys->io_res.start =3D (busnr * SZ_64K) ?  : pcibios_min_io;
+ -	sys->io_res.end =3D (busnr + 1) * SZ_64K - 1;
+ -	sys->io_res.flags =3D IORESOURCE_IO;
+ -	sys->io_res.name =3D sys->io_res_name;
+ -	sprintf(sys->io_res_name, "PCI%d I/O", busnr);
+ -
+ -	ret =3D request_resource(&ioport_resource, &sys->io_res);
+ -	if (ret) {
+ -		pr_err("PCI: unable to allocate I/O port region (%d)\n", ret);
+ -		return ret;
+ -	}
+ -	pci_add_resource_offset(&sys->resources, &sys->io_res,
+ -				sys->io_offset);
+ -
+ -	return 0;
+ -}
+ -
+ -static void pcibios_init_hw(struct device *parent, struct hw_pci *hw,
+ -			    struct list_head *head)
+ -{
+ -	struct pci_sys_data *sys =3D NULL;
+ -	int ret;
+ -	int nr, busnr;
+ -
+ -	for (nr =3D busnr =3D 0; nr < hw->nr_controllers; nr++) {
+ -		struct pci_host_bridge *bridge;
+ -
+ -		bridge =3D pci_alloc_host_bridge(sizeof(struct pci_sys_data));
+ -		if (WARN(!bridge, "PCI: unable to allocate bridge!"))
+ -			break;
+ -
+ -		sys =3D pci_host_bridge_priv(bridge);
+ -
+ -		sys->busnr   =3D busnr;
+ -		sys->swizzle =3D hw->swizzle;
+ -		sys->map_irq =3D hw->map_irq;
+ -		INIT_LIST_HEAD(&sys->resources);
+ -
+ -		if (hw->private_data)
+ -			sys->private_data =3D hw->private_data[nr];
+ -
+ -		ret =3D hw->setup(nr, sys);
+ -
+ -		if (ret > 0) {
+ -
+ -			ret =3D pcibios_init_resource(nr, sys);
+ -			if (ret)  {
+ -				pci_free_host_bridge(bridge);
+ -				break;
+ -			}
+ -
+ -			bridge->map_irq =3D pcibios_map_irq;
+ -			bridge->swizzle_irq =3D pcibios_swizzle;
+ -
+ -			if (hw->scan)
+ -				ret =3D hw->scan(nr, bridge);
+ -			else {
+ -				list_splice_init(&sys->resources,
+ -						 &bridge->windows);
+ -				bridge->dev.parent =3D parent;
+ -				bridge->sysdata =3D sys;
+ -				bridge->busnr =3D sys->busnr;
+ -				bridge->ops =3D hw->ops;
+ -
+ -				ret =3D pci_scan_root_bus_bridge(bridge);
+ -			}
+ -
+ -			if (WARN(ret < 0, "PCI: unable to scan bus!")) {
+ -				pci_free_host_bridge(bridge);
+ -				break;
+ -			}
+ -
+ -			sys->bus =3D bridge->bus;
+ -
+ -			busnr =3D sys->bus->busn_res.end + 1;
+ -
+ -			list_add(&sys->node, head);
+ -		} else {
+ -			pci_free_host_bridge(bridge);
+ -			if (ret < 0)
+ -				break;
+ -		}
+ -	}
+ -}
+ -
+ -void pci_common_init_dev(struct device *parent, struct hw_pci *hw)
+ -{
+ -	struct pci_sys_data *sys;
+ -	LIST_HEAD(head);
+ -
+ -	pci_add_flags(PCI_REASSIGN_ALL_BUS);
+ -	if (hw->preinit)
+ -		hw->preinit();
+ -	pcibios_init_hw(parent, hw, &head);
+ -	if (hw->postinit)
+ -		hw->postinit();
+ -
+ -	list_for_each_entry(sys, &head, node) {
+ -		struct pci_bus *bus =3D sys->bus;
+ -
+ -		/*
+ -		 * We insert PCI resources into the iomem_resource and
+ -		 * ioport_resource trees in either pci_bus_claim_resources()
+ -		 * or pci_bus_size_and_assign_resources().
+ -		 */
+ -		if (pci_has_flag(PCI_PROBE_ONLY)) {
+ -			pci_bus_claim_resources(bus);
+ -		} else {
+ -			struct pci_bus *child;
+ -
+ -			pci_bus_size_and_assign_resources(bus);
+ -
+ -			list_for_each_entry(child, &bus->children, node)
+ -				pcie_bus_configure_settings(child);
+ -		}
+ -
+ -		pci_bus_add_devices(bus);
+ -	}
+ -}
+ -
+  #ifndef CONFIG_PCI_HOST_ITE8152
+  void pcibios_set_master(struct pci_dev *dev)
+  {
+@@@ -302,6 -534,15 +302,6 @@@
+  }
+  #endif
+ =20
+ -char * __init pcibios_setup(char *str)
+ -{
+ -	if (!strcmp(str, "debug")) {
+ -		debug_pci =3D 1;
+ -		return NULL;
+ -	}
+ -	return str;
+ -}
+ -
+  /*
+   * From arch/i386/kernel/pci-i386.c:
+   *
+@@@ -322,7 -563,8 +322,8 @@@ resource_size_t pcibios_align_resource(
+  				       resource_size_t size,
+  				       resource_size_t align)
+  {
+- 	struct pci_dev *dev =3D data;
++ 	struct pci_resreq_data *rr =3D data;
++ 	struct pci_dev *dev =3D rr->dev;
+  	resource_size_t start =3D res->start;
+  	struct pci_host_bridge *host_bridge;
+ =20
+@@@ -336,7 -578,19 +337,7 @@@
+  				start, size, align);
+ =20
+  	if (res->flags & IORESOURCE_MEM)
+- 		return pci_align_resource(dev, res, empty_res, size, align);
++ 		return pci_align_resource(rr, res, empty_res, size, align);
+ =20
+  	return start;
+  }
+ -
+ -void __init pci_map_io_early(unsigned long pfn)
+ -{
+ -	struct map_desc pci_io_desc =3D {
+ -		.virtual	=3D PCI_IO_VIRT_BASE,
+ -		.type		=3D MT_DEVICE,
+ -		.length		=3D SZ_64K,
+ -	};
+ -
+ -	pci_io_desc.pfn =3D pfn;
+ -	iotable_init(&pci_io_desc, 1);
+ -}
+
+--/aGm89wYv61fHaK5
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYBGEACgkQJNaLcl1U
+h9CwnQf+NQYx7FRjki65lhxzC31oRemgdtFyD85SBecNHmkV3j05o35QZBJtag7R
++pBeKcxZ+i7OIiEn7Irl95VFFRpNSaTZDYPa6ROGbEwPxUw630I/G+pksZRtGeGC
+4a6DkFf6sJ9VGijGIYTJtk27izmEFZevgOasjcQjtw0un1Ngq120KKyJjBuCkWLo
+81s5idunHunU33Sw/Z0Zr0we0xTz58obx06RQ5RLsqX3z/KkVeHmjwExd2tsC02V
+3omUmwcWpC7a5AUXnbCQKRQDrvuMlIpXc9CB2nbanly11gg5UgOxPEr0KNqTkQ5l
+tEaG+R4Ast0lQGpSul3K8RjwDoDagg==
+=fBHj
+-----END PGP SIGNATURE-----
+
+--/aGm89wYv61fHaK5--
