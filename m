@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723045;
-	b=tibl919Ws2rgjpctEp6utmFRuSjgr2mi1yfjbZhuZqF8isix4wdRq6iYreYrFEUP65rE
-	 AbWVKQlO8QIz2PVa4ZAFCv2I+HX24WrvINLSjGUml28wDwpAJ9d/31XPTIzJZGdCgqdoP
-	 9vSMG1HlVudn3T5bTcOmYQX2zRztiKx3b7eRq82Z9qDOOde38fz5EeTyhGdGEuoGDgcV7
-	 qVQgvcg1AR+vLBJjK4QnogD3D5YlVF5VkS0xGFqSSskz4l9zQwcgrpLgzqHY6lnLBQful
-	 G893N8iz8qlmOwuFn/WjudmIC+c/wB7o0S6r0X9lBkBVbaMIJsmP1Gd2DS2FgpS5kHA==
+	t=1796723092;
+	b=2l2lfCT8hJFa+Wfj6rmimdNwCx2m1QJ6QzHCN83SrwBaCkwknDcMRm/m6LbKvf7NxpDf
+	 rA3+1oHKm6IbWX0ZTbQy3Hvghh3pYggvArFNPv05wqVbRZHsRkmgxOn8L4wxXj8QkgJWI
+	 YcUCHwE662bK7vrjfoKz+Q2xnU8qV81PfbZ9cDvVxSv2yl9DAcY9xEqiHRKHzvYSI2RVg
+	 8QZl7OtwNtashmFxPSxbM9vixKcXpHRNwqhtoMsHiEq1jE/sfz2ZHn7lLpUl16yWd9HiB
+	 FIcpmzpTVRtQhd2YwuJrX/CrZZE6x30sjRnHSj/nSwE0h8W9pOEQaEWHDnV9WVLRXiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723045;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=QRv6rmpdLtLd0zJfo+sodOaDO3gB8PuHGddld1lRctQ=;
-	b=mZHDghEkw6cqy6CdNWOxNCdEOEBTgbre+cbaqJOdHBJtXf/0RX0wFtoebu9Hf14R3w70
-	 egi/ojqLGILTou5lOf3PLlKHC7TrnUvNit2HnZ+G5G8PjUPYGsJxZ5Fe491nxIVSir6pF
-	 naTqtswhRdRan/vX3o7gERrll5hL4Rt+aLjWk5+xOxsSY7ErzoDkJI9Gbo7AzOMvdRhqH
-	 00xYEtYIqHt8UQOJ8u3Qt81be4hGdDiroV5CkCDW9RDoQeIO74b7ae/CJ/gC7ADkeCOuW
-	 /jpPdc6jZLz1223Ytv9Wz3Uu1VMEtjlmOEpbb+XQ3tXHbGvkfQdFi129/jQuopG/Fpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723092;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3Uc9WSN5RiVJbVpceyftqPUR0rTJklNiCQt3gasqaxc=;
+	b=Yy2QDhkRONYBgDwmzfk/kzs9yiC3J+GoTqZZdV4OEzzRHH5OTC8IDrvv6kO4jShyp3NA
+	 UX36JToj2syLutUPnLngRgHPNENU9uBXFoSlmGTq20Fiaa7LxNu7JNkldzlsM6fODyS+e
+	 8saQL6rHEtYowhaKs/R8d47lGshw2op1HjIt2sBHIS0eBEhXEPms7En8gl1YuqhhybORB
+	 gW815+lSWt4yRzUWu+xGBJBOwTfn/GfocEdJe6yuDTTj6NdUvfvfafl2F2WgZGQqZ/90A
+	 Nf18kQfhaIs/2ayqnneFxMnZOcIc7Lag3XBhiwR3mtTor3bihBhIeJwM+7Aqyi/bv9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ytwgmpkb;
-	arc=none smtp.remote-ip=202.12.124.137
-Received: from flow-b2-smtp.messagingengine.com (flow-b2-smtp.messagingengine.com [202.12.124.137])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=kOBC+zx4;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F29C606A32D;
-	Tue,  8 Dec 2026 09:44:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F29C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC15B606A333
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC15B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ytwgmpkb
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 14CC21300FD1;
-	Tue,  8 Dec 2026 04:44:02 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 04:44:03 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=kOBC+zx4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796723042; x=
-	1796726642; bh=QRv6rmpdLtLd0zJfo+sodOaDO3gB8PuHGddld1lRctQ=; b=Y
-	twgmpkb0YpilpmKTkiA5dracjYgltwQLFZXFHrD52Uy6eLSDyRQH+XLJJ4wipww2
-	FnWPL7AnUI6CPX6kzyBvRD0juuKfZm17H2LRsOnAfNKikQVVwVfzxz9zRf2556qh
-	bDwm/Kd+zVno672IJGD459YUzx2A0m+4I0QartebpgSy+MI1u/2pdvDvjCsyqeHT
-	iPpRP+3OSlbxog1KK7JIFczzw5olzPCV0Ip3eTYBmd79agUjhCtI9LoRfMWcD8+2
-	0T4P2PuNX703gxXsIshK+a1VW6SGDdxTkjsf6Gm+7Gz3cUpGXs2lgI8viwNCoEQp
-	oLu4BZzMR2vcJcN4uGVmA==
-X-ME-Sender: <xms:X9EXawrRosFvPm8PFU5sNFLaDSuroB-CUcDJ4TQCyX_5CXHLhm244Q>
-    <xme:X9EXaxfR6PZD5rraiP_pQCO6-vI3eggn8bDOZH9TIsaN-3TL1-NNQfaEF4wpNLb_a
-    mRWxMx8mYTsIi87ksNCuOeP4tgJFyTaXb2ynyuW13rX3GzeMJ9NLKST>
-X-ME-Proxy-Cause: dmFkZTFbeQjpRlNoq3Glh4pP0gsyYKTeccY9v/nVj6hax2EF6/Ibv2Yc6Cc4vGScG1ZMk+
-    R+bKK/DzK5OYPtkMm9OjIY0ko/FfSkC7K9P7LXncpq5Rv0ppUG/6m+yG6va0oUkqenAXyP
-    agcS9jFVdUXjepE3QZT9eIzOQV+7SKsIsDukRm3PnNw3sebayWLwxl1HlxzcDD3QePru9m
-    9DN4U7nVDt24FF8LcHCQdt9v2WJrBg6weHuMWHIf/+W6RXkeLeQ2sAoAhMMvyJKSfbpfaG
-    7XAWJitPxNHkAhuCeozGrVRTqfz3WjG3zLzsMa58I+uLwmDHtbo5K8N/URArjRnf/hdcO2
-    x3JtWifR11WRJojomFXZccxFti4P+Yrz2/Br7XlrgU2BHXuToERpIyxAbyGr18Za3JCmGI
-    bzTvlLbLIkcc3wqC4Kq7WEP+HKRVcrohLQgTA+GGkjiDEoYHB2TszcEgyqO609omz25poA
-    BBMFJcenZ43aGtT+fejdq3cTpjeK6NsKjzeQMxCY6UtVwOjHjD092vKqazQW/8BYxdovYT
-    0oEwQJvnT3Rb4IlugrOz3pxfZAODXKXWKas5Wh3ML0VKuh7Tm5Y3OieAc/v7FR77RhqhDL
-    8rKd0lTRelHJKdlZkj4TEzTisZfekYRa8x5w0SVMK8xb1+6VM4gmkyM5361Q
-X-ME-Proxy: <xmx:YNEXa7tl1WwuDD5oFLBJ2BUl5rJPufVS-JBh5spwJmt9l_8UqAyC_A>
-    <xmx:YNEXa7hND5ECirOuLJ5YSIIYM-JXF8rhuzBwqDTXDdUfG9kjuqdXVw>
-    <xmx:YNEXa08lhEzA0V5KeKBo9KD-iHcS3i-MmAE-9JwJx181IVMVBTyi1w>
-    <xmx:YNEXa2v6hakU_P-R0rI_Gaw9ybigtdMZcUcmjyUDwsLOsUcMPeMPIw>
-    <xmx:YtEXa536lkYE7_GkbJ1NMkSB1JZL1Jd3vJ-lv0qIEO1Wcct4xdwVLKvH>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 5A5D0F800A1; Tue,  8 Dec 2026 04:43:59 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=3Uc9
+	WSN5RiVJbVpceyftqPUR0rTJklNiCQt3gasqaxc=; b=kOBC+zx4bTMiztjwVjbw
+	96f98aRa95jBeBTnmsDhkAV4TsXnkypSTK4Xmnsivw36qL+eZkBhC5tH152PZxdN
+	6fbRX8R5O1e096Q9dJBtsPcQHHU7zMf92vRIYSz4TE5zlv5jwe19IQ4wYES2Y4ZV
+	kdSH4e4ADwx1xwfp0QPC+I39gjJK1Aj0v4pzJrn+LjTnM6jN+RfxQfU/nv3TPPtm
+	NiKunqpK3lxlFfYORNMHrBnjN7IPf99IKpFhRWWo7tB3XiNQ+lnnkzQ3XUKN0bk9
+	NNPysRjF51sH2Vvf4vRtnz4c1QVGsVFsC+AxKEdAASsdwLN0DhWaPDV5AGeBRAg2
+	UQ==
+Received: (qmail 2244653 invoked from network); 8 Dec 2026 10:44:40 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 10:44:40 +0100
+X-UD-Smtp-Session: l3s3148p1@K3n1MBxikJUujnsb
+Date: Tue, 8 Dec 2026 10:44:40 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH v4 1/3] mmc: renesas_sdhi: Save and restore IOVS across
+ suspend/resume
+Message-ID: <axfRg66a93c_oQ3G@shikoro>
+References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
+ <20261124-sdhi_hs400-v4-1-df452ccd9bca@bp.renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,61 +66,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ai7BhWdQCPRB
-Date: Tue, 08 Dec 2026 10:43:38 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "David Laight" <david.laight.linux@gmail.com>
-Cc: "Graeme Harker" <graeme.harker@gmail.com>,
- "Finn Thain" <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org
-Message-Id: <db8bc56e-4bb5-451f-9e84-461f02bc57c4@app.fastmail.com>
-In-Reply-To: <20261208091303.7b0dd369@pumpkin>
-References: <20261207183029.02ba4658@pumpkin>
- <20261207193340.1754503-1-graeme.harker@gmail.com>
- <b7efd7a0-640f-4e41-9558-4e4a83cc0755@app.fastmail.com>
- <20261208091303.7b0dd369@pumpkin>
-Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and ndelay()
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="OXG8xhshb2q80RmG"
+Content-Disposition: inline
+In-Reply-To: <20261124-sdhi_hs400-v4-1-df452ccd9bca@bp.renesas.com>
+
+--OXG8xhshb2q80RmG
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi David,
+On Tue, Nov 24, 2026 at 04:31:19PM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> The SD_STATUS register, specifically the IOVS (I/O Voltage Switch) bit, is
+> not automatically restored after a suspend/resume cycle, causing the
+> regulator to report an incorrect voltage on resume.
+>=20
+> Fix this by caching the CTL_SD_STATUS register value in the renesas_sdhi
+> private struct at suspend time and writing it back during resume. The
+> whole register is saved and restored, as IOVS shares it with other bits.
+> The save/restore is only performed when a regulator device (rdev) is
+> present, as the IOVS bit is only relevant in that context.
+>=20
+> Fixes: dcbce328d3a2 ("mmc: renesas_sdhi: Add suspend/resume hooks")
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-On Tue, Dec 8, 2026, at 10:13, David Laight wrote:
-> On Tue, 08 Dec 2026 09:26:15 +0100
-> "Geert Uytterhoeven" <geert@linux-m68k.org> wrote:
->> I2C:
->>=20
->>     drivers/i2c/i2c-core-base.c:#define RECOVERY_NDELAY             5=
-000
->>     drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY);
->>     drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY / 2);
->>     drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_N=
-DELAY);
->>     drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_N=
-DELAY / 2);
->>     drivers/i2c/i2c-core-base.c:            ndelay(RECOVERY_NDELAY / =
-2);
->>=20
->> 5000 is rather large here. As this is just used for recovery, I am
->> wondering if using mdelay() and increasing to 6 ms would make sense.
->> But most m68k machines do not have I2C.
->
-> Aren't you mixing us and ms here?
+I am not very up-to-date regarding PM, it seems, because the used macros
+here are new to me. I agree, though, that caching that register makes
+sense. So:
 
-Oops, skipped too many digit triplets; udelay() and 6 =C2=B5s indeed.
+Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-Gr{oetje,eeting}s,
+I trust Ulf and you for the details :)
 
-                                                Geert
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
-68k.org
+--OXG8xhshb2q80RmG
+Content-Type: application/pgp-signature; name=signature.asc
 
-In personal conversations with technical people, I call myself a hacker.=
- But
-when I'm talking to journalists I just say "programmer" or something lik=
-e that.
-                                                            -- Linus Tor=
-valds
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX0YMACgkQFA3kzBSg
+KbYbSw//dsv/avThfBm5xgqNVVGBOkF4uJvTmiUb2nd4WzO2eJVe27/CKVIbihzz
+713F8uqeQILN0gnDSCAoe1KU/xDQRkjlfqZPVOqh1s/qJE0mO2n0TIdm46ouRm4a
+wQs3FqbAN+gOY9du1zarV3NMM1pV1uMR7Vb61F8ntZaakVQ8emurr6B0CdZ5QvFq
+2vGSmt1TOtatYGVp+WzKv/UvFipAx6/Fyd8gHXvb+0mJZ4moAD8y/bBnIgQMKJJT
+kBufAHQ4FDqGKxkk839lIhMky9vM/kG4/kFg3b9Ur6ru074Ni8t5xEpJpy7bC4NV
+R4tM5ZL9kVBpKlvpdOithKAmmnP+KdE0SSOyu7/Kr8ox+61PhdHrRZ+GTQh+S+Cw
+CvYlvFzvaN9kE2ORGT3zyS4tF+QVzc42BfykUt+FEMeIhjzLGUWESVuZ+edGk4lo
++yTCeSA+yLLOJ/fYaTm+HpefHVsdKVnpkdoobkfTVOnjUbKrcIx3+BbaaLPzr798
+h3cnrG2ZsoqOHz3KCLdOHVkYGoOm3QdGGTeeD+/Cks6Ri/gqi/elgGfEnw/N+pnJ
+zwGWzA2uJlTbDDCGVfdtdzX0u3T4qpEUWH7RuexQyMIx/oTC2XeN62viRQzqToCX
+dTcZCQpT1pOjD1F0024NuAfczvoVlz2d9WdOPT32w9NT5ZkJUD4=
+=tJQ2
+-----END PGP SIGNATURE-----
+
+--OXG8xhshb2q80RmG--
