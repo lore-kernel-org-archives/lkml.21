@@ -1,85 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703179;
-	b=d+t1exIjMpX88zKsL98BqwiJnl334Y4YzAxt5t5H4fZNpdcon0sIq4vAXE50e6l+EDQ3
-	 kfgtlGQwtx5vBL5PrqyHhAqpjTnUldc1VoAM1sq+8+UEMZ47ePMq8FmEIe0FyMrCgYK6o
-	 2iiV1Y/8DVGiwjUeTUSv4DdvLEpPcNRxrYJQIjetnCYv8NhBEEWFYtOilShTaCtGzdDO8
-	 A0sPJHdkE5S/OBSqDIzspq779YpMYtFEAn9N4scqXpYP1gF2/T5VDmKgMCP9BDx7lzH1r
-	 TLDdrwwpuYH11F4Q8Ec4lkGQNpZHcGA3GT4f1F5tYKC3756eo+3UYS8sP3kGI8MwZIw==
+	t=1796703199;
+	b=FCk3oaeczpzAU4lPQxpECaYs3OIvqxCb7sUvdlrSIdKz1x4mvheItrLIgrK2JctI8UFo
+	 P2QRxOgK2HnOh6oveB3tuu6aIBClK2bwOJmDzP5RUnBVDyHj9SZU4iQSh4snRmzsVW3rj
+	 1m1ZrJbIaq2jwmnZB8VtjfC5Q2chnsoVVOih6oLoRpHzhh89gvLNl5fcOZ6Shtu1o8u92
+	 GxN+ByzA/5+QdCop+WAKm0pvWlEorOU+yIKEKJ0s2IsqYO4ociWWjc3EqmcWFEcXoLYwj
+	 WRLcFHRDVoUxk/DdtQVkR+a1Isi6HwCW7tvlaQNPaopqdeeQAuJywdvqhoo1UGZc3tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703199;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=eZRqZ01kAbdgzmL+mJr6fU6fUy/PwDWM3MSs60t3rao=;
-	b=FSlSFm8rho3QrLUVfxQriEo7tAcsV/XBor6VSrzhBLgC4isLCOAnfR9B8uQ76HqSrwhW
-	 3nxEhIzfhzKMFIzXeZEa2Wf3Guzh0Nt4bpYic9TDCyd1cr/8TKqCpDge21ovNx5Anpt6g
-	 ZunACd1cm8JzaAinBwXTm6p+IhaOCJj2qSBxg9ZANgCP/K9ugJpes9X1p7aWWgr+DrpWo
-	 sXShhoAVm1oLBwjEKqh8vNCvEL9cw1yDLjc/3la+Ya6XK61BFgJAhDTfTHfS44Gfc0YgO
-	 2q8Aelap4OdI9KR5Vae/f3t8fWZzZ5hQRjgA/sFbFkWWo1wfNne32j8Jv1q82/bCreA==
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=Da8Kr7tshqyIH5YRkLBtPoZZ5DCNduYf82ZY+pZT2no=;
+	b=cYqMsx0iF3hJw61nAto/UO7zwQqxEF2cvPORu2f6xSiPW2TnHRwi938xLBoLqVjwNJFx
+	 7oJ8rbm3iSDbqx43rXwrJBaNDI+scSva8LQASMjPe8wrbaRA5OMRDok9YUYY59M8wchIz
+	 GLgYY9ZwohfiOo381/0zwaii+M0AvBcP7CAW+TFGm+S8dDCp0+FSt1Qz54I/AEigNVD7S
+	 E8KvdW7Ydyafm+7zTKZYDk9xvYn8R/Ut5gaJT5EMkEfK74REiR9kN9czOtJKndPL8icNk
+	 8O9UqQlgVYzGrFSnR4EGWamAALbu3B3LgOZqPA7OoLU4QXi5Fcj+N6pUI99oFt04f3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GL3o2mzf;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubl6NMlq;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3DD606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 04:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE3DD606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7641606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 04:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7641606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GL3o2mzf
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso291713b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 20:12:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubl6NMlq
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so1254636b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 20:13:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796703178; x=1797307978; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eZRqZ01kAbdgzmL+mJr6fU6fUy/PwDWM3MSs60t3rao=;
-        b=GL3o2mzfkW9079DmQ1s7V0VVDPnmUj1qp+79y7au9JYi2CnKxSajZt3/GwBP+C1r2I
-         u+106DR850zDVIir9SsO/aRvl9PaSikwl7w/VJdDNklk+HI7nsMFZ9Fqjl1OPbRjgEb5
-         +nkKvrIyJk4m+il/ikJKLxF02poY05Lk8HPgAjEoUGn4e75Si3exeAHx7FagWNXQulRP
-         ZIX44Y88ePrxaU6uJgeKV/heXE5QMRr6IHgZkhwqFpcku0ymobcSlJb88S+KjDtixKXx
-         f3JHr8/QNH7SosqjeXrVfC1p1uJ7CEtgaHvcNbM44Otvi2yAaT1zfZ6OaLFyx7n2hZWy
-         +t4w==
+        d=gmail.com; s=20260707; t=1796703198; x=1797307998; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Da8Kr7tshqyIH5YRkLBtPoZZ5DCNduYf82ZY+pZT2no=;
+        b=ubl6NMlqGyxqZyu4yH9eqLbx4HhlabOv2XyBMeI0tspGlAg8GPtOsGtBkthaRq/2GN
+         d2zdRI3//r/lzd/o9NrxgYbMcCkWTzGe2xMS1Q8jOCc3qLDjdICOTuKOSvoKFx05BCo8
+         I1ve8R77sqHbWgTVdLllZDifacDYem7PT5ITAxlhOXXwwue0LVqKj4G7vDxV6+RyTLXE
+         ulcSvq4jSWPOjU576QX3298susq3llcyDwuykjrVRJCyQSZI28qWcJxCMo3F1+gHmuDc
+         LU4d0X/TDxXhPFywo1QPOkVfBXmT0IyJYpr8XFD1FhGPBS5NtJoBdsHUTEguweROpfLw
+         uiAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796703178; x=1797307978;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eZRqZ01kAbdgzmL+mJr6fU6fUy/PwDWM3MSs60t3rao=;
-        b=19ClOdc+SGURVkl3XFzr4qlmpGZnJefWVEQp2mgwXz+aZWaR5qxt79hZ0uzmvc7plX
-         q3jx3QaO+sUIBpuXf3qy6cZeQb6f0OQ/BKXdV25/pPOFBIE3/uDN+bUgQxW5qjbs72HB
-         7RVS0Uhw4Gbae3gX6wEdyIZkJfB/b2g5vZHiZkNF/IaAD2K+Ya/d6H1fBxwZs3wVVclR
-         nCFZ4+/dn0WyPq+isuY8rJtdrNU7lE0LPFlM8TUdSM5FCXeJza0QToldogGEdI/TqtE9
-         Jh97jgVMPIPnRfQssYG+s6jDPwEp/fY2j4pCXDcL106+SPcd/WZM0ngUf2qVfzwxv4wd
-         b5KA==
-X-Forwarded-Encrypted: i=1; AL+hErELV/O6f8VV20Q+R8lJJYcbMMd80306rIUCqTcLPwTE5yq0ltbcXp2pDsXeWkrgjJSBFOdNX8f3EBOdRYE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELfjHJCnn9PFi56jGyk4C+UUmaGGfFTxJg99b7BxlceeREgp8/
-	nu/2RreSVupJ+shBVtsCbJnTD+58fobJBnXQi7tcAfUTTST8+iN5yyGq
-X-Gm-Gg: AZFdTZd6Dt0BnjeTHJNcGYqTWZ+mDPVX289itRp8eeHKXWwyOtek8x75Qv7HoKxoeEe
-	HKE2UxcrN6IOqIzCFXAMMtAPiJQWUYDVFUwCe7P7ugO5YYWwnIIUT+e58qmSPsvZhpFgR8lYmJP
-	oyN/8WaB7/ccDS7MgtGC9N7quwPZqUqNfWW9WvSX3ydVZMSk9pM14+ypJmj9d1BEHcfMX1fEKcT
-	ERsJOiLCuB9bjuEcMVM7uPoSOX4lHGPj6oYPp2DbMSY7O0j6tnpHr1j+kQW8YKZn7cdqca0yp+U
-	b+6y1qVI9qyQFqbF6L3nkLOqBat/k+fRSY5QHFiSE6zPvxIgnWsG139DC+hxKkLobVz81Z3sXUP
-	y4NQ1iJ69+hSKQ2/QaZMIeNz/HwjKevNKNCp5jzJAwQK0GmdKDy27GNl5EHeyFc7N8UMk7tmN8P
-	nrAlAENRduiIb9s0gQ32lw4kZZUJgGr/F8+9cDL6ggebc2l5qtiaP4d74DXmE7R3jCaShillhOI
-	DdZuKuBmgdhzP8TIjBrtojvGbgmlip4Od+iJw9rAdrrBC5Hjax6WQhzjads74kKvoekprqWBRZ0
-	kJnShz58QUAkxF25nWmG6Jil86+//+UUpqU5efeU4vPpHROuGWtRKZDP/vkv+NHWq8dT4uW/lUq
-	uulC568zltYR9Bkq24rtDfcmsdXh88C418NQ=
-X-Received: by 2002:a17:90b:1cc8:b0:3b3:f97d:608c with SMTP id 98e67ed59e1d1-3b84bd6303amr987001a91.7.1796703177816;
-        Mon, 07 Dec 2026 20:12:57 -0800 (PST)
-Received: from localhost ([153.61.198.240])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8df62c4e1ddsm4970869b3a.25.2026.12.07.20.12.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 20:12:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796703198; x=1797307998;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Da8Kr7tshqyIH5YRkLBtPoZZ5DCNduYf82ZY+pZT2no=;
+        b=Bwzc/JGbh895kxEvyzj6YSKHJGfxAdltXObxgyOut2y/9nHgYp40+X8sC6Yam1i8jN
+         ET5ePPbfNaYwHKvEVoC24449Vldzq29EThpLAind+UHauxwBCYtI7EYDNTGQ5gNNkQDD
+         pvUqF0BNCMXyFKHmljCBpEW1bw6S5W7ypbuTLNdbMOk9234JH3r52AQEgc8gN9nT+rTE
+         JuqAMRueMVhFO24tEWdNFGju0YmQ0Z1RVVVGB7tB/TFcV7aeq/vuKz+mIp9z59oFHWOT
+         wdq9LxAEM9Id+nRCPp1U5DfRIrqtZA4vOD0jmaUBUq7l+O4pgmQiHkGMDW9eu6fMdh06
+         hmQA==
+X-Forwarded-Encrypted: i=1; AL+hErH5qdx5NYiXKzKFqfn7Lbz9OEQJkv3lCwNMBEeIIUB5EkU1lRieirACLN+2I+74t+M0xyk5aJiIKiUMTB8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/f7/7Z7jXdv1IvhcwdP7NhFo9kTnEU7xPsWxCMp+5Dyt1pczu2
+	gyFpO0RGLv68VVfeKCQIiWvckLToaj9wYWqaEMWmaEJpGZ9HWs9yedPZ
+X-Gm-Gg: AZFdTZfoFNbocppf3PiDYHalzlH+XWgyaPPe0VwPy2YwHS3F7+/30YVteWSk/UhtjgF
+	4f4apCW706sMiiZVxuHKU6nn8nynZkQGdYFxQckkebx4Ct1+TxIAOnldC2ylAmTC+4xMsb91SQs
+	CslyT5799YLKHYGAVL8RkXWOUxKNWPwT2hvBRLNtn78l0UNZlrlcsj7gIfsyRdNMZwvZOsfPVGu
+	rF8a+5xJi01qQOtW8UViM8c+hjMbgFYLebvJ57vUhMD6Xdj4XxNlQhGdBKbStLtB1c5QiSMffhp
+	XdVobbv18iEALv4mnnTGCB/RF8onGczD2M9TPhfgbE83xZbX2gi3tU1t2sHcl9cUXUGsSHdebKU
+	zi9brlGeG1fbj6U61vaAKOOaqHC/07lEos58t04bUtOAEe/7JRiq7B+zML1mjGTrdwRITI6ZeWB
+	P0gi8zrLKRSD7cN+mZ6e4ukA/e/lO3cf+iYQvQC31Tl3yMyGdZd2DfdtNUYjLq5Q10NAtLE59kp
+	2MtPtbzQi4t5vHuvUq19esvjgdKr5etBputkVXLcI3C3g43eG3rAkxWmLMKe0L6+klvGBMqL/9U
+	sPJ2CwxTW2cPVbfNaQG7FprAMMRejo0N/5RmEW71
+X-Received: by 2002:a05:6a00:391d:b0:874:705d:f640 with SMTP id d2e1a72fcca58-8de2e0efe06mr10292719b3a.34.1796703198197;
+        Mon, 07 Dec 2026 20:13:18 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0c77eab9esm3581806b3a.11.2026.12.07.20.13.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 20:13:17 -0800 (PST)
+Subject: [PATCH iwl-net v2] ice: handle 200G PHY types in media type and PHY
+ type dump
+From: Alex Guo <alexguo1023@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 08 Dec 2026 04:13:11 +0000
+Message-ID: <179670319189.1332326.8872307673988752534@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,112 +95,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 04:12:56 +0000
-Message-Id: <DNF24CNPGA30.LTQN77LZBKR6@gmail.com>
-Subject: Re: [PATCH v3 6/7] bpf: don't trust a task's parent and group
- leader
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Chris Mason" <mason@kernel.org>, <brauner@kernel.org>,
- <oleg@redhat.com>, <ast@kernel.org>, <daniel@iogearbox.net>,
- <andrii@kernel.org>, <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
- <amd-gfx@lists.freedesktop.org>, <akpm@linux-foundation.org>,
- <peterz@infradead.org>, <mingo@redhat.com>, <kees@kernel.org>,
- <tj@kernel.org>, <bsingharora@gmail.com>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <yonghong.song@linux.dev>, <martin.lau@linux.dev>,
- <song@kernel.org>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
- <ihor.solodrai@linux.dev>, <jason.wessel@windriver.com>,
- <danielt@kernel.org>, <dianders@chromium.org>,
- <kgdb-bugreport@lists.sourceforge.net>, <sched-ext@lists.linux.dev>,
- <linux-mm@kvack.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261207195925.14861-1-mason@kernel.org>
- <20261207210718.14861-7-mason@kernel.org>
-In-Reply-To: <20261207210718.14861-7-mason@kernel.org>
 
-On Mon Dec 7, 2026 at 9:46 PM UTC, Chris Mason wrote:
-> +/**
-> + * bpf_task_from_pid_rcu - Find a struct task_struct from its pid by loo=
-king it
-> + * up in the root pid namespace idr. This takes no reference, so the tas=
-k is
-> + * only valid until the end of the program's RCU read-side critical sect=
-ion.
-> + * @pid: The pid of the task being looked up.
-> + *
-> + * Programs can only read through a task's real_parent, parent and group=
-_leader.
-> + * With this function, they can also pass these tasks to kfuncs and help=
-ers. For
-> + * example, this checks a task's process and all parents of it::
-> + *
-> + *	t =3D bpf_task_from_pid_rcu(task->tgid) ?: task;
-> + *	bpf_repeat(100) {
+ice_get_media_type() translates the PHY type reported by firmware into
+pi->phy.media_type. Commit 24407a01e57c ("ice: Add 200G speed/phy type
+use") added the 200G phy_type_high bits (ICE_PHY_TYPE_HIGH_200G_*), but
+did not add them to the phy_type_high switch here, so every 200G PHY
+type falls through to ICE_MEDIA_UNKNOWN.
 
-this such an old bpf code style :(
+On an E830 port with a 200G link, phy_type_low is 0 and phy_type_high
+holds one of the 200G bits, so the media type becomes unknown. As a
+result ice_get_link_ksettings() reports PORT_OTHER without a media link
+mode, and ice_set_link_ksettings() returns -EOPNOTSUPP while the link is
+up, so the speed and advertised modes cannot be changed.
 
-> + *		if (!t->pid)
-> + *			break;
-> + *		p =3D bpf_task_from_pid_rcu(t->tgid);
-> + *		if (p)
-> + *			check(p);
-> + *		t =3D t->real_parent;
-> + *	}
-> + */
-> +__bpf_kfunc struct task_struct *bpf_task_from_pid_rcu(s32 pid)
-> +{
-> +	/* For lockdep. The program is in an RCU section already. */
-> +	guard(rcu)();
-> +	return find_task_by_pid_ns(pid, &init_pid_ns);
+Map the 200G PHY types the same way as their 100G counterparts: CR4 as
+DA, KR4 as backplane, SR4/FR4/LR4/DR4 and AUI4 AOC/ACC as fiber, and
+AUI4 as DA or backplane depending on whether a cage is present. This is
+the same omission that commit 2a6d8f2de222 ("ice: fix 200G PHY types to
+link speed mapping") fixed for the link speed translation.
 
-and with ...
+The same commit also did not extend ice_link_mode_str_high[], which
+still ends at bit 4. ice_dump_phy_type() walks all 64 bits of
+phy_type_high and indexes that array with every set bit, so with
+ICE_DBG_PHY enabled a 200G PHY type reads past the end of the array.
+Add the names of the 200G PHY types (bits 5 to 12).
 
-> -	real_parent =3D task->real_parent;
-> +	real_parent =3D bpf_task_from_pid_rcu(task->real_parent->tgid);
+Fixes: 24407a01e57c ("ice: Add 200G speed/phy type use")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-This is not equivalent.
-This would be better:
-__bpf_kfunc struct task_struct *bpf_task_real_parent(struct task_struct *p)
-{
-        guard(rcu)();
-        return pid_alive(p) ? rcu_dereference(p->real_parent) : NULL;
-}
+    Changes in v2:
+    - Also add the 200G PHY types to ice_link_mode_str_high[] (Tony Nguyen).
+    - Drop Alice Michael from Cc; the address bounces.
+    - v1: https://lore.kernel.org/r/179665804477.1184304.5098156870738807181@gmail.com
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on E830
+    hardware.
 
-> +/* These can point to freed tasks, so programs can only read through the=
-m. */
-> +static const char * const untrusted_task_ptrs[] =3D {
-> +	"real_parent",
-> +	"parent",
-> +	"group_leader",
-> +};
-> +
->  static bool type_is_rcu(struct bpf_verifier_env *env,
->  			struct bpf_reg_state *reg,
->  			const char *field_name, u32 btf_id)
-> @@ -6665,6 +6670,17 @@ static bool type_is_trusted_or_null(struct bpf_ver=
-ifier_env *env,
->  					  "__safe_trusted_or_null");
->  }
-> =20
-> +static bool is_untrusted_task_ptr(const struct btf *btf, const char *tna=
-me,
-> +				  const char *field_name, u32 btf_id)
-> +{
-> +	const struct btf_type *t =3D btf_type_by_id(btf, btf_id);
-> +
-> +	/* Compare names, as a module's BTF can have its own task_struct. */
-> +	return !strcmp(tname, "task_struct") &&
-> +	       !strcmp(btf_name_by_offset(btf, t->name_off), "task_struct") &&
-> +	       match_string(untrusted_task_ptrs, ARRAY_SIZE(untrusted_task_ptrs=
-), field_name) >=3D 0;
-> +}
+ drivers/net/ethernet/intel/ice/ice_common.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-drop this part. it's only partially correct.
-task->real_name deref will return legacy ptr_to_btf_id.
-This is known separate issue. Above hunk doesn't close it.
-There is separate effort to fix it.
+diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
+index 90e01eb49ea2..f49197a3b7ba 100644
+--- a/drivers/net/ethernet/intel/ice/ice_common.c
++++ b/drivers/net/ethernet/intel/ice/ice_common.c
+@@ -84,6 +84,14 @@ static const char * const ice_link_mode_str_high[] = {
+ 	[2] = "100G_CAUI2",
+ 	[3] = "100G_AUI2_AOC_ACC",
+ 	[4] = "100G_AUI2",
++	[5] = "200GBASE_CR4_PAM4",
++	[6] = "200GBASE_SR4",
++	[7] = "200GBASE_FR4",
++	[8] = "200GBASE_LR4",
++	[9] = "200GBASE_DR4",
++	[10] = "200GBASE_KR4_PAM4",
++	[11] = "200G_AUI4_AOC_ACC",
++	[12] = "200G_AUI4",
+ };
+ 
+ /**
+@@ -605,14 +613,23 @@ static enum ice_media_type ice_get_media_type(struct ice_port_info *pi)
+ 		switch (hw_link_info->phy_type_high) {
+ 		case ICE_PHY_TYPE_HIGH_100G_AUI2:
+ 		case ICE_PHY_TYPE_HIGH_100G_CAUI2:
++		case ICE_PHY_TYPE_HIGH_200G_AUI4:
+ 			if (ice_is_media_cage_present(pi))
+ 				return ICE_MEDIA_DA;
+ 			fallthrough;
+ 		case ICE_PHY_TYPE_HIGH_100GBASE_KR2_PAM4:
++		case ICE_PHY_TYPE_HIGH_200G_KR4_PAM4:
+ 			return ICE_MEDIA_BACKPLANE;
+ 		case ICE_PHY_TYPE_HIGH_100G_CAUI2_AOC_ACC:
+ 		case ICE_PHY_TYPE_HIGH_100G_AUI2_AOC_ACC:
++		case ICE_PHY_TYPE_HIGH_200G_SR4:
++		case ICE_PHY_TYPE_HIGH_200G_FR4:
++		case ICE_PHY_TYPE_HIGH_200G_LR4:
++		case ICE_PHY_TYPE_HIGH_200G_DR4:
++		case ICE_PHY_TYPE_HIGH_200G_AUI4_AOC_ACC:
+ 			return ICE_MEDIA_FIBER;
++		case ICE_PHY_TYPE_HIGH_200G_CR4_PAM4:
++			return ICE_MEDIA_DA;
+ 		}
+ 	}
+ 	return ICE_MEDIA_UNKNOWN;
+-- 
+2.43.0
 
-pw-bot: cr
