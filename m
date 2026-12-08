@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752716;
-	b=okT0qfql3Qn+3S3zh5X2/BmFuTH12rbNgos/QmWeJOy/rwxECv9/pny7mEToJDbyPdTE
-	 d59KXiCFpMg4Stmg6w2gU6nf5FAMlkI80k+c598j+xje/nHyLT251lpkkAf3WhaoMQj/l
-	 MibbHa6iZ4sxRxOtJ9n3FKyRrj5v1SterjvMUvhOUCRJSOBZY00NQT75zaC4hJqHmRSDH
-	 hiuLZK77Cfd6MkzRJnsr/eL33YaLnCSF9hxQIKr7tqu93cphdE9u2ENX6DHLgaJvpG7F2
-	 mBlLLxF2YQVnH+HoI3g+8uUyNBJKexToKKCaQcNBiQ2pfcJRYSTd2uy04JX/s/Fv1mA==
+	t=1796752722;
+	b=cFmLOFpTlphw5AImK3zYPpFcZQtQmFswpEpHhg9/pJeLkPqCdjqxrZytDH3RRBi4TfnS
+	 UAY7veis/UoYpGnIeNe5+Ve3yOtg5HJTW3Eq0qVcy8UtEpJQTLgcGjiqxlNnSSoTC44Zd
+	 alhNKJAaOQ2cA10pSOF1TA49uvzSlxPFj/BIvnrRg4Ra1LSw8bHytkwvzUOOhrKqBHkCH
+	 hfavKi9Cq+FPwZP3pz2Fxg19Kgf+gyjABCeqZA6yK4tfEQRdli3XJWF7Mcel0e0lrHicQ
+	 isFUSv8aNJSaXNugbbepXQwzRE+z9ctvj0xHxi+dfL9xc2XTEOgPGllyEV5/mpXIv0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752722;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BJXpZv4M2ZmgqNSZveS31oMzjOcjj9M0Lri8qbqT9dw=;
-	b=b+DadzO6rVDf7LU4eDUaKARmb14AB2SUpYp5wDv1I4U26l3/FzWteneXdkGFfidx0WXE
-	 keugGkjjNIer3p3dI8m/hkq3V6EB16ECn1fiFfrCn6V1mQOWLLo4KN4shudJw4d/Vuxmv
-	 CX3ATwubAULaIe8duBm9oB6/CtvwXUXJfX5pOPSIWUbakG6BUsAc66lmTNCnOKgtjfjCo
-	 AAubybclFYXVZ0ExaU7KPVnEXLV+X5imYugB/YdS07iMxmUIb2Odxr/1elG9AGvNbMmRD
-	 +TQYPVdG7lcsFlzeKEknhp6pyqqirftbjX9tOFp7gne+hmr8M+mK4h75zbxwltTLjvg==
+	bh=lF5u868QL8/uXpHnlOnFMmQEHdY0MYvg0sVx9Eq6SlI=;
+	b=dO1LtPans8SmTXc8monHhthBIbl85LpuECMwl1ezY8AcalGDp1WZHEcg0CXLes8UDaXs
+	 ZNXdGeKwY2/l4lpFZZ4sPNA7N165oAgv6sLYStteKGOlNmC7BABceI9tpAUWINWrlTCxF
+	 o+BvX3XYj/SOcwIJIvZZYcT9eXP4Dg4mC86b1mjle1FNnSh7LFwCzla8Ja611r0nRRN7S
+	 DDgSKSoXjhDvITL7b8nEu3rIY1L58DqXvSXKzj/aO3dN5Yq/ngZInOdcT44W9wjTGo2i6
+	 pEwNu0HUEjtAZfZk/K2abm7Q2Uy/2vW1S+o53OJ8txVIDMKvrt0rZRH4RDydiiOdY6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XWVmLTJp;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YFpuN7+S;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81548606A684;
-	Tue,  8 Dec 2026 17:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81548606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8915F606A339;
+	Tue,  8 Dec 2026 17:58:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8915F606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XWVmLTJp
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YFpuN7+S
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 356D21576;
-	Tue,  8 Dec 2026 09:58:32 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 460181575;
+	Tue,  8 Dec 2026 09:58:38 -0800 (PST)
 Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3D6203F86F;
-	Tue,  8 Dec 2026 09:58:33 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4C9963F86F;
+	Tue,  8 Dec 2026 09:58:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796752714; bh=AZ9YawK7iQvsuVN3xjhdVnHWbUTJSylD7P01rr915cs=;
+	t=1796752721; bh=3m2frbowUgG7UzxXTCFbS8XeC8BVSq1DUfO+4uTGHsc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=XWVmLTJplYvro3kgwkN7GlEGxo6rnTNrZ8zxh/gCebBpt684eMgiAUlOArP6qAo8K
-	 sS/7lhTNEyZdz+QdjyrLckgsqMkqsjAArbY/fZGprB4Gg2OUR60NR3s4gVzyT9Dvyh
-	 dMwCInijX7u4sF5Z1bsRLPqUpSIBhp49EX6pxSLk=
+	b=YFpuN7+Sl4lmLJxUidhmjiLxAAdWX41n3+UEWrM/t1+OSkhFKw44CNlzOmidnNfQ3
+	 kHOoO/WYUJzslPHjHIBjrGQOUJ+jbU4UiD5KLEUuONJuCLUSfihBxlKGjMs0Ch4E4v
+	 uNuYm8Sk1+mQ647/zJO6Bx+CtpWdJssRuwTmY/6c=
 From: Charvi Mehta <charvi.mehta@arm.com>
 To: linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -56,9 +56,9 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
 	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: [PATCH v2 13/27] media: mali-vpu: add firmware message transport
-Date: Tue,  8 Dec 2026 17:57:26 +0000
-Message-ID: <20261208175752.2626037-14-charvi.mehta@arm.com>
+Subject: [PATCH v2 16/27] media: mali-vpu: add single session scheduler
+Date: Tue,  8 Dec 2026 17:57:29 +0000
+Message-ID: <20261208175752.2626037-17-charvi.mehta@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208175752.2626037-1-charvi.mehta@arm.com>
 References: <20261208175752.2626037-1-charvi.mehta@arm.com>
@@ -73,691 +73,604 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add transport support for exchanging messages with the firmware over
-the shared circular message queues.
+Add a scheduler with a simple policy that assigns all available VPU cores
+to a single session mapped at LSID 0. Provide operations for switching
+the session in, signalling firmware, flushing its MMU context and
+terminating execution.
 
-Provide helpers for submitting job, ping and state-change requests and
-for parsing firmware state-change, error, job, switch and pong responses.
-Validate queue positions and message boundaries, and synchronize
-the shared pages around CPU and device access.
-
-Track outstanding state-change requests and reject responses when no
-request is pending.
-
-This provides the common message transport needed by the subsequent
-firmware execution and scheduler support.
+Initialize the scheduler during probe and prepare the session hardware
+context when its firmware is loaded.
 
 Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
 ---
- .../platform/arm/mali-vpu/mali-vpu-firmware.c | 380 ++++++++++++++++++
- .../platform/arm/mali-vpu/mali-vpu-firmware.h |  85 ++++
- .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   | 144 +++++++
- 3 files changed, 609 insertions(+)
+ drivers/media/platform/arm/mali-vpu/Makefile  |   3 +-
+ .../platform/arm/mali-vpu/mali-vpu-device.h   |   4 +
+ .../platform/arm/mali-vpu/mali-vpu-lsid.h     |   3 +
+ .../platform/arm/mali-vpu/mali-vpu-mmu.c      |   6 +
+ .../platform/arm/mali-vpu/mali-vpu-mmu.h      |   2 +
+ .../platform/arm/mali-vpu/mali-vpu-probe.c    |  11 +-
+ .../arm/mali-vpu/mali-vpu-registers.h         |   9 +
+ .../arm/mali-vpu/mali-vpu-scheduler.c         | 224 ++++++++++++++++++
+ .../arm/mali-vpu/mali-vpu-scheduler.h         |  57 +++++
+ .../platform/arm/mali-vpu/mali-vpu-session.c  |  14 +-
+ .../platform/arm/mali-vpu/mali-vpu-session.h  |   6 +
+ .../arm/mali-vpu/mali-vpu-variant-v76.c       |   2 +
+ .../platform/arm/mali-vpu/mali-vpu-variant.h  |   2 +
+ 13 files changed, 334 insertions(+), 9 deletions(-)
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.h
 
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-index 23fb4eb24d8f7..d74d2674e72be 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-@@ -4,6 +4,7 @@
-  */
+diff --git a/drivers/media/platform/arm/mali-vpu/Makefile b/drivers/media/platform/arm/mali-vpu/Makefile
+index e1eadf1a15007..bd2664def46ce 100644
+--- a/drivers/media/platform/arm/mali-vpu/Makefile
++++ b/drivers/media/platform/arm/mali-vpu/Makefile
+@@ -12,6 +12,7 @@ mali-vpu-objs := mali-vpu-probe.o \
+ 		mali-vpu-mmu.o \
+ 		mali-vpu-firmware-cache.o \
+ 		mali-vpu-firmware.o \
+-		mali-vpu-lsid.o
++		mali-vpu-lsid.o \
++		mali-vpu-scheduler.o
  
+ obj-$(CONFIG_VIDEO_MALI_VPU) += mali-vpu.o
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
+index a35c1b901aa3f..9be36e47d0879 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
+@@ -9,6 +9,8 @@
  #include <linux/device.h>
-+#include <linux/dma-mapping.h>
- #include <linux/err.h>
- #include <linux/errno.h>
- #include <linux/string.h>
-@@ -388,3 +389,382 @@ void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw)
- 	mali_vpu_fw_unmap_core_regions(fw);
- 	memset(fw, 0, sizeof(*fw));
+ #include <media/v4l2-device.h>
+ 
++#include "mali-vpu-scheduler.h"
++
+ #define MALI_VPU_DRV_NAME "mali-vpu"
+ 
+ struct clk_bulk_data;
+@@ -40,6 +42,7 @@ enum mali_vpu_session_role {
+  * @vdev_dec: Video device structure for decoder.
+  * @m2m_dev: V4L2 mem2mem device structure for mali vpu.
+  * @fw_cache: Firmware cache for sharing or reusing firmware blobs.
++ * @sched: Mali VPU hardware scheduler state.
+  */
+ struct mali_vpu_dev {
+ 	struct device			*dev;
+@@ -56,6 +59,7 @@ struct mali_vpu_dev {
+ 	struct video_device		*vdev_dec;
+ 	struct v4l2_m2m_dev		*m2m_dev;
+ 	struct mali_vpu_fw_cache	*fw_cache;
++	struct mali_vpu_sched		sched;
+ };
+ 
+ #endif /* __MALI_VPU_DEVICE_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h
+index 97c32f9ac9aa0..57733304d4e17 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h
+@@ -9,6 +9,7 @@
+ #include <linux/types.h>
+ 
+ struct mali_vpu_dev;
++struct mali_vpu_sched_session;
+ 
+ /*
+  * A local session identifier (LSID) represents a hardware execution
+@@ -36,10 +37,12 @@ struct mali_vpu_lsid_pcb {
+ /**
+  * struct mali_vpu_lsid - Hardware LSID instance.
+  * @vpu_dev: Back pointer to parent Mali VPU device.
++ * @sched_sess: Scheduler session currently mapped to this LSID, if any.
+  * @id: Hardware LSID instance.
+  */
+ struct mali_vpu_lsid {
+ 	struct mali_vpu_dev *vpu_dev;
++	struct mali_vpu_sched_session *sched_sess;
+ 	u32 id;
+ };
+ 
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c
+index 0723b0a31034f..69b9801700a82 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c
+@@ -637,3 +637,9 @@ int mali_vpu_mmu_write(struct mali_vpu_mmu_pages *pages,
+ 
+ 	return 0;
  }
 +
-+/*
-+ * Read arbitrary byte count from circular u32 queue payload area.
-+ * Return new read position in the queue.
-+ */
-+static u16 mali_vpu_fw_read32n(u32 *src, u16 offset, u32 *dst, size_t size)
++mali_vpu_mmu_pte mali_vpu_mmu_get_root_pte(const struct mali_vpu_mmu *mmu)
 +{
-+	u32 v;
-+
-+	for (; size >= sizeof(u32); size -= sizeof(u32)) {
-+		*dst++ = READ_ONCE(src[offset]);
-+		offset = (offset + 1) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
-+	}
-+
-+	if (size) {
-+		v = READ_ONCE(src[offset]);
-+		memcpy(dst, &v, size);
-+		offset = (offset + 1) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
-+	}
-+
-+	return offset;
++	return mali_vpu_mmu_set_pte(MALI_VPU_ATTR_PRIVATE, mmu->root.dma,
++				    MALI_VPU_ACCESS_READ_WRITE);
 +}
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.h
+index 3ae01eb76ddaa..4598d50dc8fd7 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.h
+@@ -147,4 +147,6 @@ void mali_vpu_mmu_unmap_pages(struct mali_vpu_mmu_pages *pages);
+ void mali_vpu_mmu_unmap_va(struct mali_vpu_mmu *mmu, mali_vpu_mmu_va va, size_t size);
+ int mali_vpu_mmu_write(struct mali_vpu_mmu_pages *pages, const void *data, size_t size);
+ 
++mali_vpu_mmu_pte mali_vpu_mmu_get_root_pte(const struct mali_vpu_mmu *mmu);
 +
-+static int mali_vpu_fw_read_msg(struct mali_vpu_fw *fw,
-+				struct mali_vpu_fw_proto_page *host_page,
-+				struct mali_vpu_fw_proto_page *mve_page,
-+				u16 *code, void *payload, size_t *size)
+ #endif /* __MALI_VPU_MMU_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+index f5766de68e2ff..c7ac84e403048 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+@@ -197,17 +197,21 @@ static int mali_vpu_probe(struct platform_device *pdev)
+ 		goto err_rst_clk;
+ 	}
+ 
++	ret = mali_vpu_sched_init(&vpu_dev->sched, vpu_dev);
++	if (ret)
++		goto err_rst_clk;
++
+ 	vpu_dev->dma_mask = vpu_dev->variant->dma_mask;
+ 	ret = dma_set_mask_and_coherent(vpu_dev->dev, vpu_dev->dma_mask);
+ 	if (ret)
+-		goto err_rst_clk;
++		goto err_cleanup_sched;
+ 
+ 	dma_set_max_seg_size(vpu_dev->dev, SZ_2G);
+ 
+ 	ret = v4l2_device_register(&pdev->dev, &vpu_dev->v4l2_dev);
+ 	if (ret) {
+ 		dev_err(vpu_dev->dev, "failed to register V4L2 device\n");
+-		goto err_rst_clk;
++		goto err_cleanup_sched;
+ 	}
+ 
+ 	vpu_dev->m2m_dev = v4l2_m2m_init(&mali_vpu_m2m_ops);
+@@ -240,6 +244,8 @@ static int mali_vpu_probe(struct platform_device *pdev)
+ 	v4l2_m2m_release(vpu_dev->m2m_dev);
+ err_unreg_v4l2:
+ 	v4l2_device_unregister(&vpu_dev->v4l2_dev);
++err_cleanup_sched:
++	mali_vpu_sched_cleanup(&vpu_dev->sched);
+ err_rst_clk:
+ 	mali_vpu_assert_reset(vpu_dev);
+ err_clk:
+@@ -257,6 +263,7 @@ static void mali_vpu_remove(struct platform_device *pdev)
+ 	v4l2_m2m_release(vpu_dev->m2m_dev);
+ 	v4l2_device_unregister(&vpu_dev->v4l2_dev);
+ 
++	mali_vpu_sched_cleanup(&vpu_dev->sched);
+ 	mali_vpu_assert_reset(vpu_dev);
+ 	clk_bulk_disable_unprepare(vpu_dev->clk_count, vpu_dev->clk_list);
+ 
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
+index 7fc4dcbdda436..e9781a116b83f 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
+@@ -19,7 +19,10 @@
+ #define MALI_VPU_REG_VERSION  0x00000
+ #define MALI_VPU_REG_ENABLE   0x00004
+ #define MALI_VPU_REG_NCORES   0x00008
++#define MALI_VPU_REG_NLSID    0x0000C
+ #define MALI_VPU_REG_JOBQUEUE 0x00014
++#define MALI_VPU_REG_CLKFORCE 0x00024
++#define MALI_VPU_REG_RESET    0x00050
+ 
+ #define MALI_VPU_LSID_BASE    0x00200
+ #define MALI_VPU_LSID_STRIDE  0x40
+@@ -56,6 +59,12 @@
+ #define MALI_VPU_JOBQUEUE_JOB_INVALID 0xf
+ #define MALI_VPU_JOBQUEUE_NJOBS       4
+ 
++/* IRQVE contains one interrupt bit per LSID. */
++#define MALI_VPU_IRQVE_NUM_BITS 32
++
++/* CTRL register fields */
++#define MALI_VPU_CTRL_MAXCORES GENMASK(11, 8)
++
+ #define MALI_VPU_ALLOC_FREE          0
+ #define MALI_VPU_ALLOC_NON_PROTECTED 1
+ #define MALI_VPU_ALLOC_PROTECTED     2
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c
+new file mode 100644
+index 0000000000000..4f6edb9977b41
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c
+@@ -0,0 +1,224 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#include <linux/bitfield.h>
++#include <linux/string.h>
++
++#include "mali-vpu-device.h"
++#include "mali-vpu-mmu.h"
++#include "mali-vpu-registers.h"
++#include "mali-vpu-scheduler.h"
++#include "mali-vpu-session.h"
++#include "mali-vpu-variant.h"
++
++int mali_vpu_sched_init(struct mali_vpu_sched *sched, struct mali_vpu_dev *vpu_dev)
 +{
-+	struct mve_comm_area_host *host = host_page->cpu;
-+	struct mve_comm_area_mve *mve = mve_page->cpu;
-+	struct mve_msg_header hdr;
-+	u16 rpos, out_wpos;
-+	ssize_t capacity;
++	u32 hw_nlsid, variant_nlsid;
++	u32 lsid, max_irq_lsid;
 +
-+	if (!host || !mve)
++	if (!vpu_dev->variant || !vpu_dev->variant->max_lsid)
 +		return -EINVAL;
 +
-+	dma_sync_single_for_cpu(fw->dev, mve_page->dma, MALI_VPU_PAGE_SIZE,
-+				DMA_FROM_DEVICE);
++	hw_nlsid = mali_vpu_read_reg(vpu_dev, MALI_VPU_REG_NLSID);
++	variant_nlsid = vpu_dev->variant->max_lsid;
 +
-+	rpos = READ_ONCE(host->out_rpos);
-+	out_wpos = READ_ONCE(mve->out_wpos);
-+
-+	if (rpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS ||
-+	    out_wpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS)
-+		return -EPROTO;
-+
-+	/* Calculate how much data that is available in the buffer. */
-+	capacity = out_wpos - rpos;
-+	if (capacity < 0)
-+		capacity += MVE_COMM_QUEUE_SIZE_IN_WORDS;
-+
-+	if (capacity <= 0)
-+		return 0;
-+
-+	/* Firmware publishes out_wpos after writing the message. */
-+	dma_rmb();
-+
-+	rpos = mali_vpu_fw_read32n(mve->out_data, rpos, (u32 *)&hdr, sizeof(hdr));
-+
-+	/* Make sure there is enough space for both header and message. */
-+	capacity -= DIV_ROUND_UP(sizeof(hdr) + hdr.size, sizeof(u32));
-+	if (capacity < 0) {
-+		dev_err(fw->dev,
-+			"fw msg larger than capacity code=%u size=%u, wpos=%u, rpos=%u\n",
-+			hdr.code, hdr.size, out_wpos, rpos);
-+		return -EPROTO;
-+	}
-+
-+	if (hdr.size > *size)
-+		return -EMSGSIZE;
-+
-+	rpos = mali_vpu_fw_read32n(mve->out_data, rpos,
-+				   (u32 *)payload, hdr.size);
-+
-+	/*
-+	 * Finish reading the message before publishing updated consumed queue
-+	 * positions to the firmware.
-+	 */
-+	dma_mb();
-+	WRITE_ONCE(host->out_rpos, rpos);
-+
-+	dma_sync_single_for_device(fw->dev,
-+				   host_page->dma + offsetof(struct mve_comm_area_host, out_rpos),
-+				   sizeof(host->out_rpos), DMA_TO_DEVICE);
-+
-+	*code = hdr.code;
-+	*size = hdr.size;
-+
-+	return 1;
-+}
-+
-+/*
-+ * Write arbitrary byte count to circular u32 queue payload area.
-+ * Return new write position in the queue.
-+ */
-+static u16 mali_vpu_fw_write32n(u32 *dst, u16 offset, const u32 *src, size_t size)
-+{
-+	u32 v;
-+
-+	for (; size >= sizeof(u32); size -= sizeof(u32)) {
-+		WRITE_ONCE(dst[offset], *src++);
-+		offset = (offset + 1) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
-+	}
-+
-+	if (size) {
-+		v = 0;
-+		memcpy(&v, src, size);
-+		WRITE_ONCE(dst[offset], v);
-+		offset = (offset + 1) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
-+	}
-+
-+	return offset;
-+}
-+
-+static int mali_vpu_fw_write_msg(struct mali_vpu_fw *fw,
-+				 struct mali_vpu_fw_proto_page *host_page,
-+				 struct mali_vpu_fw_proto_page *mve_page,
-+				 u16 code, const void *payload, size_t size)
-+{
-+	struct mve_comm_area_host *host = host_page->cpu;
-+	struct mve_comm_area_mve *mve = mve_page->cpu;
-+	struct mve_msg_header hdr = { .code = code, .size = size};
-+	u16 wpos, in_rpos;
-+	int capacity;
-+
-+	if (!host || !mve)
++	max_irq_lsid = min_t(u32, BITS_PER_LONG, MALI_VPU_IRQVE_NUM_BITS);
++	if (variant_nlsid > max_irq_lsid) {
++		dev_err(vpu_dev->dev,
++			"variant supports %u LSIDs, but IRQ handling supports only %u\n",
++			variant_nlsid, max_irq_lsid);
 +		return -EINVAL;
++	}
 +
-+	dma_sync_single_for_cpu(fw->dev,
-+				mve_page->dma + offsetof(struct mve_comm_area_mve, in_rpos),
-+				sizeof(mve->in_rpos), DMA_FROM_DEVICE);
++	if (!hw_nlsid || hw_nlsid > variant_nlsid) {
++		dev_err(vpu_dev->dev,
++			"hardware reports %u LSIDs, but variant supports only %u\n",
++			hw_nlsid, variant_nlsid);
++		return -EINVAL;
++	}
 +
-+	wpos = READ_ONCE(host->in_wpos);
-+	in_rpos = READ_ONCE(mve->in_rpos);
-+
-+	if (wpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS || in_rpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS)
-+		return -EPROTO;
-+
-+	/* Calculate how much space that is available in the buffer. */
-+	capacity = in_rpos - wpos;
-+	if (capacity <= 0)
-+		capacity += MVE_COMM_QUEUE_SIZE_IN_WORDS;
-+
-+	/* Make sure there is enough space for both header and message. */
-+	capacity -= DIV_ROUND_UP(sizeof(hdr) + size, sizeof(u32));
-+	if (capacity <= 0)
++	sched->nlsid = hw_nlsid;
++	sched->lsid_list = devm_kcalloc(vpu_dev->dev, sched->nlsid,
++					sizeof(*sched->lsid_list), GFP_KERNEL);
++	if (!sched->lsid_list)
 +		return -ENOMEM;
 +
-+	wpos = mali_vpu_fw_write32n(host->in_data, wpos, (const u32 *)&hdr, sizeof(hdr));
-+	wpos = mali_vpu_fw_write32n(host->in_data, wpos, (const u32 *)payload, size);
++	sched->vpu_dev = vpu_dev;
++	mutex_init(&sched->lock);
 +
-+	/*
-+	 * Publish the producer position only after the complete message has
-+	 * been written.
-+	 */
-+	dma_wmb();
-+	WRITE_ONCE(host->in_wpos, wpos);
++	for (lsid = 0; lsid < sched->nlsid; lsid++)
++		mali_vpu_lsid_init(&sched->lsid_list[lsid], vpu_dev, lsid);
 +
-+	dma_sync_single_for_device(fw->dev, host_page->dma, sizeof(*host), DMA_TO_DEVICE);
++	mali_vpu_write_reg(vpu_dev, MALI_VPU_REG_RESET, 1);
++	mali_vpu_write_reg(vpu_dev, MALI_VPU_REG_CLKFORCE, 0);
 +
 +	return 0;
 +}
 +
-+static size_t mali_vpu_get_capacity_bytes(int rpos, int wpos)
++void mali_vpu_sched_cleanup(struct mali_vpu_sched *sched)
 +{
-+	ssize_t capacity;
-+
-+	capacity = wpos - rpos;
-+	if (capacity < 0)
-+		capacity += MVE_COMM_QUEUE_SIZE_IN_WORDS;
-+
-+	return capacity * sizeof(u32);
++	mutex_destroy(&sched->lock);
 +}
 +
-+static void mali_vpu_fw_print_debug(struct mali_vpu_fw *fw)
++int mali_vpu_sched_session_prepare(struct mali_vpu_sched_session *sched_sess,
++				   struct mali_vpu_session *sess)
 +{
-+	struct mve_comm_area_host *host = fw->msg_host.cpu;
-+	struct mve_comm_area_mve *mve = fw->msg_mve.cpu;
-+	struct mve_msg_header hdr;
-+	u16 rpos, wpos;
-+	size_t capacity;
++	u32 hw_ncores, ctrl = 0;
 +
-+	dma_sync_single_for_cpu(fw->dev, fw->msg_mve.dma, MALI_VPU_PAGE_SIZE,
-+				DMA_FROM_DEVICE);
++	if (sched_sess->lsid)
++		return -EBUSY;
 +
-+	dev_dbg(fw->dev,
-+		"dump message q. host={out_rpos=%u, in_wpos=%u}, mve={out_wpos=%u, in_rpos=%u}\n",
-+		host->out_rpos, host->in_wpos, mve->out_wpos, mve->in_rpos);
++	if (!sess->mmu.root.cpu)
++		return -EINVAL;
 +
-+	rpos = READ_ONCE(host->out_rpos);
-+	wpos = READ_ONCE(mve->out_wpos);
++	/* Simple scheduling policy - all cores for all sessions */
++	hw_ncores = mali_vpu_read_reg(sess->vpu_dev, MALI_VPU_REG_NCORES);
++	if (!hw_ncores ||
++	    hw_ncores > BIT(MALI_VPU_JOBQUEUE_NCORES_BITS))
++		return -EINVAL;
 +
-+	if (rpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS ||
-+	    wpos >= MVE_COMM_QUEUE_SIZE_IN_WORDS)
-+		return;
++	ctrl |= FIELD_PREP(MALI_VPU_CTRL_MAXCORES, hw_ncores);
 +
-+	/* Firmware publishes out_wpos after writing the message. */
-+	dma_rmb();
++	memset(sched_sess, 0, sizeof(*sched_sess));
 +
-+	while ((capacity = mali_vpu_get_capacity_bytes(rpos, wpos)) >= sizeof(hdr)) {
-+		unsigned int pos;
++	sched_sess->core_count = hw_ncores;
++	sched_sess->pcb.ctrl = ctrl;
++	sched_sess->pcb.mmu_ctrl = mali_vpu_mmu_get_root_pte(&sess->mmu);
++	sched_sess->pcb.nprot = 1;
 +
-+		pos = mali_vpu_fw_read32n(mve->out_data, rpos, (u32 *)&hdr, sizeof(hdr));
++	sess->ncores = sched_sess->core_count;
 +
-+		dev_dbg(fw->dev,
-+			"queue={rpos=%u, wpos=%u, capacity=%zu}, msg={code=%u, size=%u}\n",
-+			rpos, wpos, capacity, hdr.code, hdr.size);
++	return 0;
++}
 +
-+		capacity = mali_vpu_get_capacity_bytes(pos, wpos);
-+		if (hdr.size > capacity) {
-+			dev_dbg(fw->dev,
-+				"size is larger than capacity. capacity=%zu, size=%u.\n",
-+				capacity, hdr.size);
-+			return;
++static void mali_vpu_sched_reset_locked(struct mali_vpu_sched *sched)
++{
++	struct mali_vpu_lsid *lsid;
++	u32 i;
++
++	lockdep_assert_held(&sched->lock);
++
++	mali_vpu_write_reg(sched->vpu_dev, MALI_VPU_REG_RESET, 1);
++
++	for (i = 0; i < sched->nlsid; i++) {
++		lsid = &sched->lsid_list[i];
++
++		if (lsid->sched_sess)
++			lsid->sched_sess->lsid = NULL;
++
++		lsid->sched_sess = NULL;
++	}
++
++	mali_vpu_write_reg(sched->vpu_dev, MALI_VPU_REG_CLKFORCE, 0);
++}
++
++int mali_vpu_sched_switch_in(struct mali_vpu_sched_session *sched_sess,
++			     struct mali_vpu_sched *sched)
++{
++	struct mali_vpu_lsid *lsid;
++	struct mali_vpu_sched_session *owner;
++	bool mapped_here = false;
++	int ret = 0;
++
++	mutex_lock(&sched->lock);
++
++	if (!sched->nlsid) {
++		ret = -ENODEV;
++		goto err_unlock;
++	}
++
++	/* Allow only one active session as a simple policy */
++	lsid = &sched->lsid_list[0];
++
++	owner = lsid->sched_sess;
++	if (owner && owner != sched_sess) {
++		ret = -EBUSY;
++		goto err_unlock;
++	}
++
++	if (sched_sess->lsid && sched_sess->lsid != lsid) {
++		ret = -EINVAL;
++		goto err_unlock;
++	}
++
++	if (!sched_sess->lsid) {
++		/* Map the session to an lsid first */
++		ret = mali_vpu_lsid_map(lsid, &sched_sess->pcb);
++		if (ret) {
++			if (ret == -ETIMEDOUT)
++				mali_vpu_sched_reset_locked(sched);
++			goto err_unlock;
 +		}
 +
-+		rpos = (pos + DIV_ROUND_UP(hdr.size, sizeof(u32))) % MVE_COMM_QUEUE_SIZE_IN_WORDS;
-+	}
-+}
-+
-+int mali_vpu_fw_send_job(struct mali_vpu_fw *fw, u16 cores, u16 frames)
-+{
-+	struct mve_request_job job = {
-+		.cores = cores,
-+		.frames = frames,
-+		.flags = 0,
-+	};
-+
-+	return mali_vpu_fw_write_msg(fw, &fw->msg_host, &fw->msg_mve,
-+				     MVE_REQUEST_CODE_JOB, &job, sizeof(job));
-+}
-+
-+int mali_vpu_fw_send_ping(struct mali_vpu_fw *fw)
-+{
-+	return mali_vpu_fw_write_msg(fw, &fw->msg_host, &fw->msg_mve,
-+				     MVE_REQUEST_CODE_PING, NULL, 0);
-+}
-+
-+int mali_vpu_fw_send_state_change(struct mali_vpu_fw *fw, enum mali_vpu_fw_state state)
-+{
-+	u16 code;
-+	int ret;
-+
-+	switch (state) {
-+	case MALI_VPU_FW_STATE_STOPPED:
-+		code = MVE_REQUEST_CODE_STOP;
-+		break;
-+	case MALI_VPU_FW_STATE_RUNNING:
-+		code = MVE_REQUEST_CODE_GO;
-+		break;
-+	default:
-+		return -EINVAL;
++		lsid->sched_sess = sched_sess;
++		sched_sess->lsid = lsid;
++		mapped_here = true;
 +	}
 +
-+	ret = mali_vpu_fw_write_msg(fw, &fw->msg_host, &fw->msg_mve, code, NULL, 0);
-+	if (!ret)
-+		fw->pending_response_count++;
++	/* Add the session to jobqueue */
++	ret = mali_vpu_lsid_jobqueue_add(sched_sess->lsid, sched_sess->core_count);
++	if (ret && mapped_here) {
++		mali_vpu_lsid_unmap(lsid, &sched_sess->pcb);
++		lsid->sched_sess = NULL;
++		sched_sess->lsid = NULL;
++	}
 +
++err_unlock:
++	mutex_unlock(&sched->lock);
 +	return ret;
 +}
 +
-+int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg)
++void mali_vpu_sched_send_irq(struct mali_vpu_sched_session *sched_sess,
++			     struct mali_vpu_sched *sched)
 +{
-+	u16 code;
-+	union {
-+		struct mve_response_state_change state_change;
-+		struct mve_response_error error;
-+	} fw_msg = {};
-+	size_t size = sizeof(fw_msg);
-+	int ret;
++	mutex_lock(&sched->lock);
++	if (!sched_sess->lsid)
++		sched_sess->pcb.irqhost = 1;
++	else
++		mali_vpu_lsid_send_irq(sched_sess->lsid);
++	mutex_unlock(&sched->lock);
++}
 +
-+	if (!fw || !msg)
-+		return -EINVAL;
++void mali_vpu_sched_flush_mmu(struct mali_vpu_sched_session *sched_sess,
++			      struct mali_vpu_sched *sched)
++{
++	mutex_lock(&sched->lock);
++	if (sched_sess->lsid)
++		mali_vpu_lsid_flush_mmu(sched_sess->lsid);
++	mutex_unlock(&sched->lock);
++}
 +
-+	ret = mali_vpu_fw_read_msg(fw, &fw->msg_host, &fw->msg_mve, &code,
-+				   &fw_msg, &size);
-+	if (ret <= 0)
-+		return ret; /* 0 = no msg, <0 = error */
++int mali_vpu_sched_session_terminate(struct mali_vpu_sched_session *sched_sess,
++				     struct mali_vpu_sched *sched)
++{
++	struct mali_vpu_lsid *lsid;
++	int ret = 0;
 +
-+	memset(msg, 0, sizeof(*msg));
++	mutex_lock(&sched->lock);
 +
-+	switch (code) {
-+	case MVE_RESPONSE_CODE_SWITCHED_IN:
-+		msg->code = MALI_VPU_FW_CODE_SWITCH_IN;
-+		break;
-+	case MVE_RESPONSE_CODE_SWITCHED_OUT:
-+		msg->code = MALI_VPU_FW_CODE_SWITCH_OUT;
-+		break;
-+	case MVE_RESPONSE_CODE_JOB_DEQUEUED:
-+		msg->code = MALI_VPU_FW_CODE_JOB;
-+		break;
-+	case MVE_RESPONSE_CODE_PONG:
-+		msg->code = MALI_VPU_FW_CODE_PONG;
-+		break;
-+	case MVE_RESPONSE_CODE_IDLE:
-+		msg->code = MALI_VPU_FW_CODE_IDLE;
-+		break;
-+	case MVE_RESPONSE_CODE_STATE_CHANGE: {
-+		if (size != sizeof(fw_msg.state_change))
-+			return -EPROTO;
++	lsid = sched_sess->lsid;
++	if (!lsid)
++		goto unlock;
 +
-+		msg->code = MALI_VPU_FW_CODE_STATE_CHANGE;
++	mali_vpu_lsid_jobqueue_remove(sched_sess->lsid);
 +
-+		switch (fw_msg.state_change.new_state) {
-+		case MVE_STATE_STOPPED:
-+			msg->data.state = MALI_VPU_FW_STATE_STOPPED;
-+			break;
-+		case MVE_STATE_RUNNING:
-+			msg->data.state = MALI_VPU_FW_STATE_RUNNING;
-+			break;
-+		default:
-+			return -EPROTO;
-+		}
-+
-+		if (fw->pending_response_count == 0)
-+			return -EPROTO;
-+
-+		fw->pending_response_count--;
-+		break;
++	ret = mali_vpu_lsid_terminate(sched_sess->lsid);
++	if (ret) {
++		dev_err(sched->vpu_dev->dev,
++			"failed to terminate LSID %u: %d; resetting VPU\n",
++			lsid->id, ret);
++		mali_vpu_sched_reset_locked(sched);
++		goto unlock;
 +	}
-+	case MVE_RESPONSE_CODE_ERROR: {
-+		size_t message_offset = offsetof(struct mve_response_error, message);
-+		size_t message_size;
 +
-+		if (size < message_offset + 1 || size > sizeof(fw_msg.error))
-+			return -EPROTO;
++	mali_vpu_lsid_unmap(lsid, &sched_sess->pcb);
++	lsid->sched_sess = NULL;
++	sched_sess->lsid = NULL;
 +
-+		message_size = size - message_offset;
-+		if (fw_msg.error.message[message_size - 1] != '\0')
-+			return -EPROTO;
-+
-+		msg->code = MALI_VPU_FW_CODE_ERROR;
-+
-+		switch (fw_msg.error.error_code) {
-+		case MVE_ERROR_ABORT:
-+			msg->data.error.error_code = MALI_VPU_FW_ERROR_ABORT;
-+			break;
-+		case MVE_ERROR_OUT_OF_MEMORY:
-+			msg->data.error.error_code = MALI_VPU_FW_ERROR_OUT_OF_MEMORY;
-+			break;
-+		case MVE_ERROR_ASSERT:
-+			msg->data.error.error_code = MALI_VPU_FW_ERROR_ASSERT;
-+			break;
-+		case MVE_ERROR_UNSUPPORTED:
-+			msg->data.error.error_code = MALI_VPU_FW_ERROR_UNSUPPORTED;
-+			break;
-+		case MVE_ERROR_INVALID_BUFFER:
-+			msg->data.error.error_code = MALI_VPU_FW_ERROR_INVALID_BUFFER;
-+			break;
-+		case MVE_ERROR_INVALID_STATE:
-+			msg->data.error.error_code = MALI_VPU_FW_ERROR_INVALID_STATE;
-+			break;
-+		case MVE_ERROR_WATCHDOG:
-+			msg->data.error.error_code = MALI_VPU_FW_ERROR_WATCHDOG;
-+			break;
-+		default:
-+			msg->data.error.error_code = MALI_VPU_FW_ERROR_UNKNOWN;
-+			dev_warn(fw->dev, "unsupported fw error code. code=%u.\n",
-+				 fw_msg.error.error_code);
-+			break;
-+		}
-+
-+		strscpy(msg->data.error.message, fw_msg.error.message,
-+			min(sizeof(msg->data.error.message), sizeof(fw_msg.error.message)));
-+
-+		break;
-+	}
-+	default:
-+		dev_warn(fw->dev,
-+			 "unknown fw message code. code=%u, size=%zu.\n",
-+			 code, size);
-+		msg->code = MALI_VPU_FW_CODE_UNKNOWN;
-+		mali_vpu_fw_print_debug(fw);
-+		break;
-+	}
++unlock:
++	mutex_unlock(&sched->lock);
 +
 +	return ret;
 +}
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-index a40928db774f0..93914c0b25fbd 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-@@ -15,6 +15,85 @@ struct mali_vpu_mmu;
- struct mali_vpu_fw_bin;
- struct mali_vpu_mmu_pages;
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.h
+new file mode 100644
+index 0000000000000..23167aef6ff62
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.h
+@@ -0,0 +1,57 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#ifndef __MALI_VPU_SCHEDULER_H__
++#define __MALI_VPU_SCHEDULER_H__
++
++#include <linux/mutex.h>
++
++#include "mali-vpu-lsid.h"
++
++struct mali_vpu_dev;
++struct mali_vpu_session;
++
++/**
++ * struct mali_vpu_sched_session - Client session class.
++ * @lsid: Pointer to LSID the session is mapped to.
++ * @pcb: LSID process control block programmed when the session is mapped.
++ * @core_count: Number of cores assigned to this scheduled session.
++ *
++ * This struct is used to keep track of session's information needed by the scheduler.
++ */
++struct mali_vpu_sched_session {
++	struct mali_vpu_lsid *lsid;
++	struct mali_vpu_lsid_pcb pcb;
++	u32 core_count;
++};
++
++/**
++ * struct mali_vpu_sched - Scheduler class.
++ * @vpu_dev: Pointer to mali_vpu_dev structure.
++ * @lock: Serialise access to sched resources.
++ * @lsid_list: Array of LSID instances.
++ * @nlsid: Number of LSIDs.
++ */
++struct mali_vpu_sched {
++	struct mali_vpu_dev *vpu_dev;
++	struct mutex lock;	/* Serialise access to sched resources. */
++	struct mali_vpu_lsid *lsid_list;
++	u32 nlsid;
++};
++
++int mali_vpu_sched_init(struct mali_vpu_sched *sched, struct mali_vpu_dev *dev);
++void mali_vpu_sched_cleanup(struct mali_vpu_sched *sched);
++int mali_vpu_sched_session_prepare(struct mali_vpu_sched_session *sched_sess,
++				   struct mali_vpu_session *sess);
++int mali_vpu_sched_switch_in(struct mali_vpu_sched_session *sched_sess,
++			     struct mali_vpu_sched *sched);
++void mali_vpu_sched_send_irq(struct mali_vpu_sched_session *sched_sess,
++			     struct mali_vpu_sched *sched);
++void mali_vpu_sched_flush_mmu(struct mali_vpu_sched_session *sched_sess,
++			      struct mali_vpu_sched *sched);
++int mali_vpu_sched_session_terminate(struct mali_vpu_sched_session *sched_sess,
++				     struct mali_vpu_sched *sched);
++
++#endif /* __MALI_VPU_SCHEDULER_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+index 451f2232dbcdb..3608adc188e68 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+@@ -16,7 +16,6 @@
+ #include "mali-vpu-firmware.h"
+ #include "mali-vpu-firmware-cache.h"
+ #include "mali-vpu-formats.h"
+-#include "mali-vpu-registers.h"
+ #include "mali-vpu-variant.h"
+ #include "mali-vpu-vb2.h"
  
-+/**
-+ * enum mali_vpu_fw_state - Firmware execution state.
-+ * @MALI_VPU_FW_STATE_STOPPED: Firmware is STOPPED.
-+ * @MALI_VPU_FW_STATE_RUNNING: Firmware is RUNNING.
-+ */
-+enum mali_vpu_fw_state {
-+	MALI_VPU_FW_STATE_STOPPED,
-+	MALI_VPU_FW_STATE_RUNNING
-+};
-+
-+/**
-+ * struct mali_vpu_fw_job - Job request.
-+ * @cores: Number for cores to use.
-+ * @frames: Number of frames to process before job is switched out.
-+ */
-+struct mali_vpu_fw_job {
-+	unsigned int cores;
-+	unsigned int frames;
-+};
-+
-+/**
-+ * struct mali_vpu_fw_error - Firmware error message.
-+ * @error_code: What kind of error that was reported.
-+ * @message: Error message string.
-+ */
-+struct mali_vpu_fw_error {
-+	enum {
-+		MALI_VPU_FW_ERROR_UNKNOWN,
-+		MALI_VPU_FW_ERROR_ABORT,
-+		MALI_VPU_FW_ERROR_OUT_OF_MEMORY,
-+		MALI_VPU_FW_ERROR_ASSERT,
-+		MALI_VPU_FW_ERROR_UNSUPPORTED,
-+		MALI_VPU_FW_ERROR_INVALID_BUFFER,
-+		MALI_VPU_FW_ERROR_INVALID_STATE,
-+		MALI_VPU_FW_ERROR_WATCHDOG
-+	} error_code;
-+	char message[128];
-+};
-+
-+/**
-+ * enum mali_vpu_fw_code - Driver representation of firmware messages.
-+ * @MALI_VPU_FW_CODE_ERROR: Firmware reported fatal error.
-+ * @MALI_VPU_FW_CODE_JOB: Firmware dequeued a job.
-+ * @MALI_VPU_FW_CODE_PING: Ping request sent to firmware.
-+ * @MALI_VPU_FW_CODE_PONG: Firmware responded to a ping request.
-+ * @MALI_VPU_FW_CODE_IDLE: Firmware informs the driver that it's idle.
-+ * @MALI_VPU_FW_CODE_STATE_CHANGE: Firmware state-change request or response.
-+ * @MALI_VPU_FW_CODE_SWITCH_IN: Firmware was booted on a Core in a session.
-+ * @MALI_VPU_FW_CODE_SWITCH_OUT: The last core in a session was switched out.
-+ * @MALI_VPU_FW_CODE_UNKNOWN: Unrecognized firmware message.
-+ * @MALI_VPU_FW_CODE_MAX: Sentinel marking the end of the message-code enum.
-+ */
-+enum mali_vpu_fw_code {
-+	MALI_VPU_FW_CODE_ERROR,              /* Driver <- Firmware. */
-+	MALI_VPU_FW_CODE_JOB,                /* Driver -> Firmware. */
-+	MALI_VPU_FW_CODE_PING,               /* Driver -> Firmware. */
-+	MALI_VPU_FW_CODE_PONG,               /* Driver <- Firmware. */
-+	MALI_VPU_FW_CODE_IDLE,               /* Driver <- Firmware. */
-+	MALI_VPU_FW_CODE_STATE_CHANGE,       /* Driver <-> Firmware. */
-+	MALI_VPU_FW_CODE_SWITCH_IN,          /* Driver <- Firmware. */
-+	MALI_VPU_FW_CODE_SWITCH_OUT,         /* Driver <-> Firmware. */
-+	MALI_VPU_FW_CODE_UNKNOWN,            /* Driver <- Firmware. */
-+	MALI_VPU_FW_CODE_MAX
-+};
-+
-+/**
-+ * struct mali_vpu_fw_msg - Parsed firmware message.
-+ * @code: Driver representation of the firmware message code.
-+ * @data: Message-specific decoded payload.
-+ */
-+struct mali_vpu_fw_msg {
-+	enum mali_vpu_fw_code code;
-+	union {
-+		enum mali_vpu_fw_state state;
-+		struct mali_vpu_fw_job job;
-+		struct mali_vpu_fw_error error;
-+	} data;
-+};
-+
+@@ -227,7 +226,6 @@ static void mali_vpu_session_fw_bin_ready(struct mali_vpu_fw_bin *vpu_fw_bin,
+ 					  bool same_thread)
+ {
+ 	struct mali_vpu_session *sess = arg;
+-	u32 ncores;
+ 	int ret;
+ 
+ 	/* A synchronous cache hit runs with both locks already held. */
+@@ -256,13 +254,17 @@ static void mali_vpu_session_fw_bin_ready(struct mali_vpu_fw_bin *vpu_fw_bin,
+ 	sess->fw_bin = vpu_fw_bin;
+ 
+ 	/*
+-	 * Get total number of cores on VPU element.
+-	 * This will be scheduler decision in subsequent patches.
++	 * Prepare the scheduler's saved session hardware context.
++	 * Scheduler assigns the session's core count.
+ 	 */
+-	ncores = mali_vpu_read_reg(sess->vpu_dev, MALI_VPU_REG_NCORES);
++	ret = mali_vpu_sched_session_prepare(&sess->sched_sess, sess);
++	if (ret) {
++		sess->fw_bin_state = MALI_VPU_SESSION_FW_BIN_UNINITIALIZED;
++		goto err_cache_put;
++	}
+ 
+ 	ret = mali_vpu_fw_construct(&sess->fw, sess->fw_bin, sess->vpu_dev->dev,
+-				    &sess->mmu, ncores);
++				    &sess->mmu, sess->ncores);
+ 	if (ret) {
+ 		dev_err(sess->vpu_dev->dev,
+ 			"failed to initialise firmware: %d\n", ret);
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+index b9f7ea82bf2ac..c8e222d59d36c 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+@@ -20,6 +20,7 @@
+ struct v4l2_m2m_ctx;
+ struct mali_vpu_fw_bin;
+ struct mali_vpu_fw_event;
++struct mali_vpu_sched_session;
+ 
  /**
-  * enum mali_vpu_fw_region - Regions in the firmware virtual address space.
-  * @MALI_VPU_FW_REGION_MSG_HOST: Host-to-firmware message queue.
-@@ -82,6 +161,7 @@ struct mali_vpu_fw_proto_page {
-  * @bss_pages: Private BSS pages allocated separately for each core instance.
-  * @shared_bss_pages: Shared BSS pages mapped into every core instance.
-  * @ncores: Number of firmware core-instance regions constructed.
-+ * @pending_response_count: Number of requests awaiting a firmware response.
+  * struct mali_vpu_port - format state of a src/dst queue in a session.
+@@ -84,6 +85,8 @@ enum mali_vpu_session_fw_bin_state {
+  * @fw_event: Firmware binary load event callback structure for this session.
+  * @fw_bin_state: Session firmware binary status.
+  * @fw_load_done: Completion used to synchronize teardown with an in-flight firmware load.
++ * @sched_sess: Scheduler state used to map this session to an LSID.
++ * @ncores: Number of cores assigned to this session by scheduler.
   */
- struct mali_vpu_fw {
- 	struct device *dev;
-@@ -99,10 +179,15 @@ struct mali_vpu_fw {
- 	struct mali_vpu_mmu_pages *bss_pages;
- 	struct mali_vpu_mmu_pages *shared_bss_pages;
- 	u32 ncores;
-+	u32 pending_response_count;
+ struct mali_vpu_session {
+ 	struct mali_vpu_dev		*vpu_dev;
+@@ -106,6 +109,9 @@ struct mali_vpu_session {
+ 	struct mali_vpu_fw_event		*fw_event;
+ 	enum mali_vpu_session_fw_bin_state	fw_bin_state;
+ 	struct completion			fw_load_done;
++
++	struct mali_vpu_sched_session	sched_sess;
++	u32				ncores;
  };
  
- int mali_vpu_fw_construct(struct mali_vpu_fw *fw, const struct mali_vpu_fw_bin *fw_bin,
- 			  struct device *dev, struct mali_vpu_mmu *mmu, u32 ncores);
- void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw);
-+int mali_vpu_fw_send_job(struct mali_vpu_fw *fw, u16 cores, u16 frames);
-+int mali_vpu_fw_send_ping(struct mali_vpu_fw *fw);
-+int mali_vpu_fw_send_state_change(struct mali_vpu_fw *fw, enum mali_vpu_fw_state state);
-+int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg);
+ int mali_vpu_session_init(struct mali_vpu_session *sess);
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c
+index 41ac97d66b368..3dbeb87ce3d51 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c
+@@ -12,6 +12,7 @@
+ #include "mali-vpu-variant.h"
  
- #endif /* __MALI_VPU_FIRMWARE_H__ */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-index b6d46f91287c4..834563d83c224 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-@@ -122,6 +122,150 @@
- /* One struct mve_rpc_communication_area located here */
- #define MVE_COMM_RPC_ADDR	(0x1007F000u)
+ #define MALI_VPU_HW_PID_V76 0x56627
++#define MALI_VPU_MAX_LSID_V76 4
  
-+/*
-+ * One page of memory (4 kB) is used for each queue,
-+ * so maximum 1024 words, but need room for some counters as well,
-+ * see structs mve_comm_area_mve and mve_comm_area_host below.
-+ */
-+#define MVE_COMM_QUEUE_SIZE_IN_WORDS 1020
-+
-+/* This is the part of the message area that is written by host. */
-+struct mve_comm_area_host {
-+	u16 out_rpos;
-+	u16 in_wpos;
-+	u32 reserved[3];
-+	/*
-+	 * Queue of messages to MVE, each block of data prefixed with
-+	 * a mve_msg_header
-+	 */
-+	u32 in_data[MVE_COMM_QUEUE_SIZE_IN_WORDS];
-+};
-+
-+/* This is the part of the message area that is written by MVE. */
-+struct mve_comm_area_mve {
-+	u16 out_wpos;
-+	u16 in_rpos;
-+	u32 reserved[3];
-+	/*
-+	 * Queue of messages to host, each block of data prefixed with
-+	 * a mve_msg_header
-+	 */
-+	u32 out_data[MVE_COMM_QUEUE_SIZE_IN_WORDS];
-+};
-+
-+/*********************************************************************
-+ *
-+ *   Message codes
-+ *
-+ *********************************************************************/
-+
-+/*
-+ * Messages consist of one struct mve_msg_header, possibly followed
-+ * by extra data.
-+ */
-+struct mve_msg_header {
-+	u16 code;
-+		/*
-+		 * REQUESTs are messages from the
-+		 * host/driver to the firmware:               Code:     Extra data in message:
-+		 */
-+		#define MVE_REQUEST_CODE_GO                   (1001) /* no extra data */
-+		#define MVE_REQUEST_CODE_STOP                 (1002) /* no extra data */
-+		#define MVE_REQUEST_CODE_PING                 (1006) /* no extra data */
-+		#define MVE_REQUEST_CODE_JOB                  (1009) /* struct mve_request_job */
-+		/*
-+		 * RESPONSEs are messages from
-+		 * the firmware to the host:
-+		 */
-+		/* struct mve_response_switched_in */
-+		#define MVE_RESPONSE_CODE_SWITCHED_IN         (2001)
-+		/* struct mve_response_switched_out */
-+		#define MVE_RESPONSE_CODE_SWITCHED_OUT        (2002)
-+		/* struct mve_response_job_dequeued */
-+		#define MVE_RESPONSE_CODE_JOB_DEQUEUED        (2004)
-+		#define MVE_RESPONSE_CODE_PONG                (2009)
-+		/* struct mve_response_error */
-+		#define MVE_RESPONSE_CODE_ERROR               (2010)
-+		/* struct mve_response_state_change */
-+		#define MVE_RESPONSE_CODE_STATE_CHANGE        (2011)
-+		#define MVE_RESPONSE_CODE_IDLE                (2013)
-+
-+	u16 size; /* size in bytes of trailing data, 0 if none */
-+};
-+
-+/*********************************************************************
-+ *
-+ *   REQUESTs are messages from the host to the firmware
-+ *
-+ *   Some of the MVE_REQUEST_CODE_ codes are followed by one of the
-+ *   structs below.
-+ *
-+ *********************************************************************/
-+
-+struct mve_request_job {
-+	u16 cores; /* >= 1, number of cores to use, must match request to HW scheduler */
-+	u16 frames; /* number of frames to process, zero means infinite */
-+	u32 flags; /* can be zero */
-+		#define MVE_JOB_FLAG_DISABLE_BNDMGR (0x01)
-+};
-+
-+/*********************************************************************
-+ *
-+ *   RESPONSEs are messages from the firmware to the host
-+ *
-+ *   Some of the MVE_RESPONSE_CODE_ codes are followed by one of the
-+ *   structs below.
-+ *
-+ *********************************************************************/
-+
-+/* Sent when firmware has booted. */
-+struct mve_response_switched_in {
-+	u32 core;
-+};
-+
-+/* Sent when last core in a session has switched out. */
-+struct mve_response_switched_out {
-+	u32 core;
-+	u32 reason;
-+	u32 sub_reason;
-+};
-+
-+/*
-+ * Response confirming state transition after either GO or STOP
-+ * command from host.
-+ */
-+struct mve_response_state_change {
-+	u32 new_state;
-+		#define MVE_STATE_STOPPED (0)
-+		#define MVE_STATE_RUNNING (2)
-+};
-+
-+/*
-+ * Message sent when all cores in the session have dequeued a
-+ * job from the firmware job queue.
-+ */
-+struct mve_response_job_dequeued {
-+	u32 valid_job;
-+};
-+
-+/*
-+ * Fatal error message from firmware, if sent then no further
-+ * operation is possible.
-+ */
-+struct mve_response_error {
-+	u32 error_code;
-+		#define MVE_ERROR_ABORT          (1)
-+		#define MVE_ERROR_OUT_OF_MEMORY  (2)
-+		#define MVE_ERROR_ASSERT         (3)
-+		#define MVE_ERROR_UNSUPPORTED    (4)
-+		#define MVE_ERROR_INVALID_BUFFER (6)
-+		#define MVE_ERROR_INVALID_STATE  (8)
-+		#define MVE_ERROR_WATCHDOG       (9)
-+
-+		#define MVE_MAX_ERROR_MESSAGE_SIZE  (128)
-+	char message[MVE_MAX_ERROR_MESSAGE_SIZE];
-+};
-+
-  #define MVE_CHROMA_FORMAT_420 (0x1)
+ #define MALI_V76_MAX_FRAME_WIDTH 8192
+ #define MALI_V76_MAX_FRAME_HEIGHT 8192
+@@ -58,6 +59,7 @@ const struct mali_vpu_variant mali_vpu_v76_variant = {
+ 	.fw_subdir = "V76",
+ 	.dma_mask = DMA_BIT_MASK(40),
+ 	.expected_hw_pid = MALI_VPU_HW_PID_V76,
++	.max_lsid = MALI_VPU_MAX_LSID_V76,
  
- /* format bitfield: */
+ 	.rst_names = mali_v76_rst_names,
+ 	.num_rsts = ARRAY_SIZE(mali_v76_rst_names),
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
+index 4b51ecd03745a..09e4425ef5737 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
+@@ -40,6 +40,7 @@ struct mali_vpu_format_caps {
+  * @expected_hw_pid: Expected hardware product ID read from the version register.
+  * @fw_subdir: Firmware subdirectory for this hardware variant.
+  * @dma_mask: DMA addressing capability mask.
++ * @max_lsid: Maximum number of hardware LSID slots in a VPU element.
+  * @fmt_caps: Format capability tables for encode/decode paths.
+  * @frmsz_caps: Frame dimension limits and defaults.
+  */
+@@ -49,6 +50,7 @@ struct mali_vpu_variant {
+ 	u32 expected_hw_pid;
+ 	const char *fw_subdir;
+ 	u64 dma_mask;
++	u32 max_lsid;
+ 
+ 	struct mali_vpu_format_caps	fmt_caps;
+ 	struct mali_vpu_framesize_caps	frmsz_caps;
 -- 
 2.43.0
 
