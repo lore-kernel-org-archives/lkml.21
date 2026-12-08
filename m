@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736485;
-	b=2vY78g7SFA3FYt5En7fvWMoIZDY6v4QBP06wHkhOdtPF04RLZvOrhDlU03umSce8G1uy
-	 xFFg+xPWZqKEVFSXVeo7NIX9bi53hTdVyvwt9zNSGkckn8k8c7XTgNRB35ou7/A5xIopD
-	 WVtF+wcp7LXOjPbHV1l6V87NsasXHf0QdxfwCWAPalrJLnb4BOUaROp0ml4VjNuAbcPN0
-	 EP0ubQoBd74JvB6SGoNeMoXTB6X6rsfEPuQ6LGNLtPxxsGcXkogtmVh41lJ8gSsDA+pSn
-	 IDQ9osyBlhWhztRyRpZgM60jwPovZXnrn01oZee6XC+9gxoSIrsxOUdxwWoGTk6PEQg==
+	t=1796736554;
+	b=OFAfGuGNmZAkrdM9tgzXEdyxzsPn7Ds6Hpojx4z3c4suEvBRKN/htcJcW9mE8CIDrYHU
+	 u2qwCdoQCwQ5FBnggZkPXq2jBn33hWbYzHKiQd+NWDh7iFJhb3OlZLlPcql2tfjYPrwHO
+	 iKNBfGmo7k0YtI10eQ4nO1g6KnA4GkZ3DLPiWn8bXDogJxca+8fVuWkBXUSB/J6tQo7ZV
+	 W03qeN6s8p8/yqNs4TOr84JHH3zO+/agA9QQDxOA2a22EE9qHTquI5z1lkoKsyyoici8T
+	 bWmvBJe2lLDnNiXXBY2tJr/1KhWlPHiOSDunrUdU77zateWyX7JTsQ4lCNY+3IN0lxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736485;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=b5p4kIje5I6jFoKxEaUO63Abb7G0+XVTrQW690B+7Us=;
-	b=BYNl+vq9JwXH/ZMSAlMmONFp6asQSgdxKiUXkHG+Qq1L8eeVXys/46yLsBYE4nK2T7t3
-	 5GgyUFD7iCJWOIqM+E1nEcb+xI6pwXYiToxbtKdk925mOdBdFR0VMb56Gx4lBkh8OK76I
-	 gLiTUv86Q9sElQ65HaH+E3sT77c0sZnb66+vPiC1Lg44Bs1vdsC55fJ46afSzj8lkhhDU
-	 D4aNOdK3HSDk98TXPZrdWUE94FqLMCnR7XMq8LZFyXMZfO41Vu3I30pvIVAuYn869GbVc
-	 ZJuimCACQNQ4Xa70X8JHuFMSyy8xDM2vP5fMMTan4CRI7xFWFPhDV6XYOOnKIumAO6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736554;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=j15oV9v0CNHmAlwa8K9lwhuGi9JPaFpz2rlo1Gna28g=;
+	b=ReJs+5y700uu1/xIZiOQyNAZ7flddMss1XfFf2SsUVAfed/9qb6pkMGKbcx5SeJYwkw5
+	 fwZjzsp5U0Qn5996wUuHZZnQR0JGicxm8aWx9SyTJY41IFRGwm0TZQ1RFpR3gAOSPmFry
+	 wgFKx3tsAo1t2Or9uQuwaDTeB/OdLcmUmquq2snGlE9k9KCSOLLtJOH7uAUPSqnUfGRQC
+	 eUeIxCZzVlY7UMcdt9Vz6Fmn1xd5CsoDFfAQSNAVTqWuHyMqWAPe8ZmuSzeMFt3y3W/Mp
+	 haoYLxI3bOj969yXBQ6x/TMuxLEExoc47N9TZnekiI2YVllqznyI8hzoCrLamDVlP+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IwuPDT66;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8aBoiG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66615606A32D;
-	Tue,  8 Dec 2026 13:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66615606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6453606A31D;
+	Tue,  8 Dec 2026 13:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IwuPDT66
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=b5
-	p4kIje5I6jFoKxEaUO63Abb7G0+XVTrQW690B+7Us=; b=IwuPDT66FIxLB2Pai8
-	bArgHgKTyr+7R5z2TktlTSj0GUIbbzCG57YnoEDEfcjEnsQnRYPaoZeAQY32l2o3
-	UQRBuJgYC3i7PmuHUdCi6A1gY12H39LTUwbWRJ6qSYVlexmK88IXV45Ee9ckQo2f
-	z0QuXl2rf3irSRGBXTXmUbq3g=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD335jIBRhr6c0KNg--.39324S2;
-	Tue, 08 Dec 2026 21:27:36 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: usx2y: do not clear urb->transfer_flags after usb_submit_urb()
-Date: Tue,  8 Dec 2026 21:27:35 +0800
-Message-ID: <20261208132735.2151721-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8aBoiG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598D51F0092B;
+	Tue,  8 Dec 2026 13:29:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796736553;
+	bh=j15oV9v0CNHmAlwa8K9lwhuGi9JPaFpz2rlo1Gna28g=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=KF8aBoiGeD9mzBbvRTxD7pYpJLzVgCYmkrUyhyPOHoYsdxOWiJ8lfheSN0oLa6agw
+	 1RMF5/nYJD0QCFcjoOVxnCAJjk/eX7c2xSmgqf3LPCLog9UNzIawsYYjwdH1V8eLpL
+	 VCAtK+FMz/ouxV1rekKszKz6YxcIUBIzirfEOrT3jB1YkHNHJxCbK5Ci2/rlEMI9I1
+	 WvOfovoYQDpebkozYHD3iZmeaTeyiT6mEDTxub4oU+I/2STGLZSx2/uZ7qYM0qZFfk
+	 x/lHqry31uMr3YGsz4rlag5r49xd60IGgntuX7h0sJdpcnCk3z6IPeoO4TteagpiP/
+	 y4ynY8QPKodvw==
+Date: Tue, 08 Dec 2026 07:29:11 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,64 +51,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD335jIBRhr6c0KNg--.39324S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw15XrW5Aw43JFyrCFy7trb_yoW8ur13pr
-	97Wa15tFyDJanYv3WDXF40yw4jyrn0yFyUGrWrZa98AF15Aw1fZ3WxKa4Ygr43GrW7CFyj
-	grnFqry8Wws0k37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXIDcUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7ghUpGsYBcjNoQAA3E
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Andy Gross <agross@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ Bjorn Andersson <andersson@kernel.org>, linux-kernel@vger.kernel.org, 
+ Frank Li <Frank.Li@kernel.org>, devicetree@vger.kernel.org, 
+ Sireesh Kodali <sireeshkodali1@gmail.com>, Paolo Abeni <pabeni@redhat.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Alex Elder <elder@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, dmaengine@vger.kernel.org, 
+ Eric Dumazet <edumazet@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+To: Nickolay Goppen <setotau@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
+Message-Id: <179673530542.3526487.10568862583682388397.robh@kernel.org>
+Subject: Re: [PATCH 15/16] dt-bindings: net: qcom,ipa: add support for
+ MSM8953 and MSM8996 IPA
 
-Both usx2y_usbpcm_urbs_start() and usx2y_urbs_start() overwrite
-urb->transfer_flags with 0 after usb_submit_urb() has succeeded.
 
-Once an URB is submitted, it is owned by the USB core and HCD until its
-completion handler runs. During submission, usb_submit_urb() sets internal
-flags such as URB_DIR_IN and URB_DMA_MAP_* in urb->transfer_flags.
-Clearing urb->transfer_flags while the URB is in flight races with
-completion and can prevent usb_hcd_unmap_urb_for_dma() from properly
-unmapping the transfer buffer.
+On Mon, 07 Dec 2026 15:46:45 +0300, Nickolay Goppen wrote:
+> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+> ---
+>  .../devicetree/bindings/net/qcom,ipa.yaml          | 41 +++++++++++++++++++---
+>  1 file changed, 37 insertions(+), 4 deletions(-)
+> 
 
-Neither usx2yhwdeppcm.c nor usbusx2yaudio.c sets any driver-owned flags in
-urb->transfer_flags, and the USB core manages its own internal flags across
-submissions, so simply remove both post-submission assignments.
+My bot found errors running 'make dt_binding_check' on your patch:
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+yamllint warnings/errors:
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- sound/usb/usx2y/usbusx2yaudio.c | 1 -
- sound/usb/usx2y/usx2yhwdeppcm.c | 1 -
- 2 files changed, 2 deletions(-)
+dtschema/dtc warnings/errors:
+/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:interrupt-names: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":4,"items":[{"const":"ipa"},{"enum":["gsi","dma"]},{"const":"ipa-clock-query"},{"const":"ipa-setup-ready"}]}
+	hint: "maxItems" is not needed with an "items" list
+/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:interrupts: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":4,"items":[{"description":"IPA interrupt (hardware IRQ)"},{"description":"GSI or BAM DMA interrupt (hardware IRQ)"},{"description":"Modem clock query interrupt (smp2p interrupt)"},{"description":"Modem setup ready interrupt (smp2p interrupt)"}]}
+	hint: "maxItems" is not needed with an "items" list
+/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:reg-names: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":3,"items":[{"const":"ipa-reg"},{"const":"ipa-shared"},{"const":"gsi"}]}
+	hint: "maxItems" is not needed with an "items" list
+/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:reg: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":3,"items":[{"description":"IPA registers"},{"description":"IPA shared memory"},{"description":"GSI registers (not present on IPA v2.x)"}]}
+	hint: "maxItems" is not needed with an "items" list
 
-diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
-index 798c9bb53..d79c0e16d 100644
---- a/sound/usb/usx2y/usbusx2yaudio.c
-+++ b/sound/usb/usx2y/usbusx2yaudio.c
-@@ -522,7 +522,6 @@ static int usx2y_urbs_start(struct snd_usx2y_substream *subs)
- 				if (!i)
- 					usx2y->wait_iso_frame = urb->start_frame;
- 			}
--			urb->transfer_flags = 0;
- 		} else {
- 			atomic_set(&subs->state, STATE_STARTING1);
- 			break;
-diff --git a/sound/usb/usx2y/usx2yhwdeppcm.c b/sound/usb/usx2y/usx2yhwdeppcm.c
-index f1d5b4b79..6bdb578ea 100644
---- a/sound/usb/usx2y/usx2yhwdeppcm.c
-+++ b/sound/usb/usx2y/usx2yhwdeppcm.c
-@@ -465,7 +465,6 @@ static int usx2y_usbpcm_urbs_start(struct snd_usx2y_substream *subs)
- 					if (!u)
- 						usx2y->wait_iso_frame = urb->start_frame;
- 				}
--				urb->transfer_flags = 0;
- 			} else {
- 				atomic_set(&subs->state, STATE_STARTING1);
- 				break;
+doc reference errors (make refcheckdocs):
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+See https://patchwork.kernel.org/project/devicetree/patch/20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
 
