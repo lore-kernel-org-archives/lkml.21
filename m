@@ -1,78 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742368;
-	b=w1b8TN9V/5YihwFP+9YQmTNteczjyKPyf1byqOekzULHJLDxHDjDEs697riOQ5nye3AK
-	 TzxfLyvyRovCgiRTdsl3ZhvvftUfj1cE/aNTQVEk6mP/BboDVbGPa1GOLGyXzGd+qxR2R
-	 jil/8r8uQUMF5OcmGxkk7Uc3HbXqJc6OEYs3vUsibpiDt9X2dkBWnwW5V0GP2/ZqkD6Be
-	 Bra3+dVoP4HvDQHtiE5MWAMOfuXeLle5ipw/poCsl9Q7Wv06C15nGL83vY+cDIEgTvZrN
-	 zI339A6ICN1BMozE2+r32cmKv6OKr/8hWBd3emk4gdoaUKCaNpE5K7yCIsdoR5+uV7w==
+	t=1796742429;
+	b=ea3uw+KNXs5Xpz7BgGubbNdBERNA9zfjNB7/WofifQL9QryVqJhDQH0SDzeChyTZylFE
+	 uT6Jzlz1GGQ+yG0j1AiJC/R9QggzJ4Wj9gnBhA7MgQJjpGIQwhI1zE/q0vXsGfhaJ3xGS
+	 Ybyr+TrVUeXH6rv9i2j1NMeDYziyhwGlfX5i7S9keA8JyfPWwREcnJX1ZFXNX7YPtPz3n
+	 a4uL6ZIa1up4kV0gpaBXxUGT5jxWLlg5tDTLNC8qwPLBu29J7N41R7uNPqti0vixHIdZ5
+	 OX80T7k250su1vebfklCGv3cUBMspb9whzdjXUnQf32xPi038VmRCW8SxJDRKK6arSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742368;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=anT5F/e3RcbVQkJxnSs8Pdz3DD5u5KXgbcG78p1Np70=;
-	b=vyMu/sP/FfOMvScEnmmwq8aRQVvZ2rDkuQHmtnSYB24Y90g9f/e4ihR9EBAlST1v9UCX
-	 GJHI9gCsKieWGiaKwEzdUiGKAV37IpbFNLctVrWevwSxZ7W71yNx2N+azMK6MmRsPC51l
-	 HugfSZhTzBpNEat8q3w0iXm5h7gEtj6DtyPwaAzH9UFDFeXRgbmsVQJsPIYcRQbYd3sak
-	 rPwjLHB4S6S5dPLa46yve53kzAoZejPrWlu5QWmenYi9PTMMOILJNN0/pUAH7xNRpPPiK
-	 HwZgUrEhuImZbQ32L/QEarsbtSpZlAiAj3uJIu8OexJgEn8a1v7lH9HDEvoNzFjJo2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742429;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=gAgXNd8380MU/p/ZXQemXxLUmAPURODFJBJUEg9rMGc=;
+	b=ZJnfAJSJaSXtaIP4E+7Pnntb3D6SjBXxMFYT2E3BsXUmwk5h+nz/EoH691BDT1G//rMl
+	 tF4Wu1OrujTHfcIJH239dYxwRPiVeS9+dloiTGT7bcW1kJMoUnuAfkt+sZ+MXZ7NQkFBT
+	 IZ1RxGR9JbeCDt9QOsHRPzGQetkVs8I2b0y8F/TZEnw5R+Ce/2uwZplG5CXBlzDGaa+5o
+	 JhxbyAQM1bu1O9vGDED4d2fp9AdxAaUCcyruybHMXpaPyzBnKOO9MkwPknmAwWw3P68Pq
+	 7g14SeDvNOOFqgqiTPiqKEYuiH1MmbVtwQ0QzWzCpC4yGd7pJTXBKHVBcDStDKx1j7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WH20xrOs;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GrvDc8XZ;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82902606A31D;
-	Tue,  8 Dec 2026 15:06:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82902606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C4A606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:07:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64C4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WH20xrOs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796742368; x=1828278368;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=anT5F/e3RcbVQkJxnSs8Pdz3DD5u5KXgbcG78p1Np70=;
-  b=WH20xrOscmbz0E4A4j9i8pMp4sOQqI37+KFbIyEGb+sdzhMuMJXYjqwe
-   Fjq5bFjKiVcelQz/xIyPJiYVxiSbqs6vOAitIQ6ff65FExMsYDBRIvOdK
-   rwKtDQuTMrsXtzDbA57fuvqqyhcE19nb0V7jIxgBPT13JXr1ChWNOjaK3
-   WdiWJh5jriW1vtwLBGYw7emVnP9auubvr21s+I/Z80iKK/kE53ReLbXY3
-   02lgd7ed+zO9MXexdSomRub1Pba62mPv+F5U7px6SV8tg8l6ugLkG19px
-   6+5uloDx8hYBQcjZa3CPWxhhi+6y2jedzZb1WB4oHWTBGvv8dqyRWVXTI
-   w==;
-X-CSE-ConnectionGUID: N3cU20F5R8W6wv3XidAVSA==
-X-CSE-MsgGUID: N2Y05AlVR6St5+twcdgE6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5590852"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5590852"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:06:07 -0800
-X-CSE-ConnectionGUID: cerv9xtTSEK9W868sfRjAw==
-X-CSE-MsgGUID: a5fOS9doT2Ki5L7AfRLKwA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14798791"
-Received: from smoticic-mobl1.ger.corp.intel.com (HELO mdjait-mobl) ([10.245.244.210])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:06:04 -0800
-Date: Tue, 8 Dec 2026 16:05:57 +0100
-From: Mehdi Djait <mehdi.djait@linux.intel.com>
-To: Matthew Laux <matthew.laux@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans Verkuil <hverkuil@kernel.org>, Mehdi Djait <mehdi.djait@bootlin.com>, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	Paul Kocialkowski <paul.kocialkowski@bootlin.com>
-Subject: Re: [PATCH v8 01/12] media: tw9900: Disable regulator on runtime
- resume failure
-Message-ID: <axgbqPIT46OmZJ6u@mdjait-mobl>
-References: <20261125194951.19072-1-matthew.laux@gmail.com>
- <20261125194951.19072-2-matthew.laux@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GrvDc8XZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A02821A19CF;
+	Tue,  8 Dec 2026 15:07:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 73E6260259;
+	Tue,  8 Dec 2026 15:07:07 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AE6E611EA0861;
+	Tue, 08 Dec 2026 16:06:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796742422; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=gAgXNd8380MU/p/ZXQemXxLUmAPURODFJBJUEg9rMGc=;
+	b=GrvDc8XZ1IGOJKrAf49grrMudCQEQhtNa3Sr0hF9R4xX340esmnpiqolbXLJVF1yrbe3K/
+	rAt616A4JG9kilRAIse0SCFDvE64eje1gZAjQQaAOmImftMtpzksyZ0wqZsBLDi3SWtmIS
+	UEG3NEjrSI2TdSwvu3nV0wQ7IWp3cKpqQc4/TV33XNkET7n5Jy0sOaGE9vQ8r/tfB5NLlM
+	adN2T0saCxIjNrPU+EPBcwzNBUcntS9///0ubSdXw/AB8N2u3PWyDB54Ot683bh1OI1NVm
+	QWFQ8IRF4rEQqfWyL7T/uMpRxrp+wEH69g7yrLbvA16PB8kD/f5Pg+75McxjOw==
+From: Kory Maincent <kory.maincent@bootlin.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Cc: Kory Maincent <kory.maincent@bootlin.com>,
+	thomas.petazzoni@bootlin.com,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Subject: [PATCH] drm: of: Fix drm_of_get_data_lanes_count_remote() return value documentation
+Date: Tue,  8 Dec 2026 16:06:56 +0100
+Message-ID: <20261208150657.357452-1-kory.maincent@bootlin.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,80 +74,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125194951.19072-2-matthew.laux@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello Matthew,
+Update drm_of_get_data_lanes_count_remote() return value documentation
+to match the drm_of_get_data_lanes_count() return value documentation.
+The drm_of_get_data_lanes_count_remote() is only a wrapper around the
+drm_of_get_data_lanes_count() and therefore returns the same error
+codes.
 
-On Wed, Nov 25, 2026 at 01:49:40PM -0600, Matthew Laux wrote:
-> If writing the initialization registers fails, put the chip back in reset
-> and disable the regulator before returning the error. Fixes this warning:
-> 
-> WARNING: drivers/regulator/core.c:2657 at regulator_put+0x61/0x70
-> RIP: 0010:regulator_put+0x61/0x70
-> Call Trace:
->  <TASK>
->  release_nodes+0x46/0xd0
->  devres_release_group+0x11f/0x150
->  i2c_device_remove+0x41/0xb0
->  device_release_driver_internal+0x19c/0x200
->  bus_remove_device+0xca/0x140
->  device_del+0x160/0x3e0
->  device_unregister+0x17/0x70
->  v4l2_device_unregister+0x9c/0xd0 [videodev]
->  usb3hdcap_release+0x26/0x40 [usb3hdcap]
->  v4l2_device_put+0x37/0x60 [videodev]
->  release_card_device+0x51/0x90 [snd]
->  device_release+0x37/0x90
->  kobject_put+0x8e/0x210
->  snd_card_file_remove+0x174/0x190 [snd]
->  snd_ctl_release+0x14d/0x160 [snd]
->  __fput+0xe6/0x2a0
->  __x64_sys_close+0x3d/0x80
->  do_syscall_64+0x120/0x1610
->  ? do_syscall_64+0x15e/0x1610
->  ? irqentry_exit+0x7b/0x590
->  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> 
-> Fixes: 918b14a26b12 ("media: i2c: Introduce a driver for the Techwell TW9900 decoder")
-> Cc: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
-> Signed-off-by: Matthew Laux <matthew.laux@gmail.com>
-> ---
->  drivers/media/i2c/tw9900.c | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/media/i2c/tw9900.c b/drivers/media/i2c/tw9900.c
-> index 60c102aba750..e07924faa84b 100644
-> --- a/drivers/media/i2c/tw9900.c
-> +++ b/drivers/media/i2c/tw9900.c
-> @@ -624,13 +624,20 @@ static int tw9900_runtime_resume(struct device *dev)
+Fixes: a8c56e00c608d ("drm/of: add helper to count data-lanes on a remote endpoint")
+Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+---
+ drivers/gpu/drm/drm_of.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Could you please add a patch to convert this function and others to use
-the guard(mutex)() from <linux/cleanup.h> (this driver has some rather
-ugly locking patterns)
+diff --git a/drivers/gpu/drm/drm_of.c b/drivers/gpu/drm/drm_of.c
+index 411f258d9f916..3f1557b2bd6af 100644
+--- a/drivers/gpu/drm/drm_of.c
++++ b/drivers/gpu/drm/drm_of.c
+@@ -547,8 +547,8 @@ EXPORT_SYMBOL_GPL(drm_of_get_data_lanes_count_ep);
+  *
+  * Return:
+  * * min..max - positive integer count of "data-lanes" elements
+- * * -EINVAL - the "data-lanes" property is unsupported
+- * * -ENODEV - the "data-lanes" property is missing
++ * * -ENODATA - the property does not have a value.
++ * * -EINVAL - the "data-lanes" property is missing or invalid
+  */
+ int drm_of_get_data_lanes_count_remote(const struct device_node *port,
+ 				       int port_reg, int reg,
+-- 
+2.43.0
 
->  	ret = tw9900_write_array(tw9900->client, tw9900_init_regs,
->  				 ARRAY_SIZE(tw9900_init_regs));
-> +	if (ret) {
-> +		if (tw9900->reset_gpio)
-> +			gpiod_set_value_cansleep(tw9900->reset_gpio, 1);
-> +		regulator_disable(tw9900->regulator);
-> +		mutex_unlock(&tw9900->mutex);
-> +		return ret;
-> +	}
->  
->  	mutex_unlock(&tw9900->mutex);
->  
->  	/* This sleep is needed for the Horizontal Sync PLL to lock. */
->  	msleep(300);
-
-Could you please verify if this sleep is really needed.
-
-I clearly remember needing this when upstreaming this driver but it
-would be really nice if you confirm it (it may be specific to the hw I
-was using at that time)
-
---
-Kind Regards
-Mehdi Djait
