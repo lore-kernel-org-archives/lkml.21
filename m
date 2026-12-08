@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731744;
-	b=isi+BsSQR518J5iHf+JVtCBmwn+9aoDNH/XPIkCTcARbE8yZcGJYJEGrPWEf2Jbs+ndP
-	 o5hTOmqvRmR58oELTlhkz6xxEO8NeKNA/D8zJKO1xm3RvSXhjKY5aXp3HrXUAZahzEa3o
-	 vS0GEMUvzSaNMfdPKQPSWjQ7qy3lEA5OpsdYP8EbuJn+n4FEwje95g0GGT7QA/m0j/yxx
-	 Uv3fjDE0avkOOHy9d2+qmbdVqPzFi3933Jm7A2X4ytEI7qaFFFlV2bmIQKLJx2UZVL7hO
-	 cVDa1yWQXx2fy9DpnFvqFAshqFJNKL2ZEsx5bJb51hXWeQtJR6EpAF6BQqS6Yq9f0/Q==
+	t=1796731747;
+	b=Ad69L5xO1b1Fg7Z5JB7HZvOyUFWxVJjXiZ3z82uOnIdV+PC/7OvD4+1Evg/vs/aeI9zJ
+	 MoR8PXbsAlNaq36hYjHWMa29zENGmTqiao3MCQj99V2tnEvykNUv5W/XKCcdXacHUQua2
+	 xmXTARaVFjKkVE08+Z2KuuCpg20SWbpV5lvXskULkSqSlMgJd16iJKPs+2fWtE8jlZjBs
+	 GpdXjEiLTigTi/e1iLVvZouqbWaHgeVgcBaC/Wbo/LgqdzyzlvAJ3Az3kmjcLh94LZDXi
+	 R6pxiMZKb2rKVxv2KtCijSeiCIEDYRmWCjU2kJbduMrO3wfNlhBKSrC6P3dOUEXixNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731747;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=MtYDhGO0Dz1bAf1YtC7oGgpeaizPuxhWY9DqaPdJL+Q=;
-	b=M6xew6a2/A07Vfu7zD1rtpT25HWtr6RtjZSVEWdi8b8i5HimoJJ3brPKdLgpNZjVcTko
-	 8f1l4oyPDkETBDq4tjnbC5Lf5Y2iiXo1XS/MX9EgbtcEwtjdm2EfOxY9UD8hAbG9Wpkuu
-	 8uXHHxyah15fR4k3CD1WfgFqvUVdXlc/y4fFS8KdC2NWrokiR84cbK2MKOtXiwROmQbo/
-	 qYAFk6uD8VyrsK97NIDcXz8NNOptWe9lTADFtNVERyQQK0pqGtTOxfAOJtVe4spCFlyME
-	 bEJ8LqdPhQO3EnpaLmArIym+68Y+hEdjEW55bGMUUfHA2AuL1DR64Dux7FCCqZwGBXg==
+	bh=i+iZMUeeTgKmCqJuNox77DMPWDhKsAtw941O8wbg3pQ=;
+	b=GE53vPrgGcTukfgKZv+5RT5n2tET3ws/IMUyAWaCf+3AAQXHLptzRjPudK/fgHtZaeq0
+	 3e6F9FNkmTFl8kyjcm78kSJdnRUJjXve63H6j4JNFTY9mCl9DhjzLds+3e/pRpYKyAtTg
+	 KT4Dku8PhmZWqOB7EjFSnM1tG/6iLi0V3dmLzlyvMVj4FZ+VGUJdOU4mDcD5Uw1WIVjzB
+	 Nvzc3db9CDt9WR4z/r319R0OIpBmXxF3a4DvLTOOp5Bn4AqEx1IrM5fKLxUn698oHfgQF
+	 Ylws0itGpP2HdrmbeBFqThVos4CpZLeun5Xv2kAu5x/7zMwuGnAdd41/TPClPXpfm+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fCI8U9dq;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Z9MDRGP8;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E067606A31D;
-	Tue,  8 Dec 2026 12:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E067606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3847606A688;
+	Tue,  8 Dec 2026 12:09:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3847606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fCI8U9dq
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Z9MDRGP8
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=MtYDhGO0Dz1bAf1YtC7oGgpeaizPuxhWY9DqaPdJL+Q=;
-	b=fCI8U9dqFToz8GcVpf+RUmErLlfAWMpyCmNBNG+EohIXd+v1guyzreMNZMvMwEi4gxcCwbM2a
-	+laqQRbVQKvEQswXnyRgoj54mh7uxyUqHdpkAbXQ7bigfL8PWe0bkScBKYPB1fP150nFG5X40l+
-	be568RxSeeE5zYqx1o/+gNQ=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jkHlX3CzVzmV7g;
-	Tue,  8 Dec 2026 20:07:20 +0800 (CST)
+	bh=i+iZMUeeTgKmCqJuNox77DMPWDhKsAtw941O8wbg3pQ=;
+	b=Z9MDRGP80T4iHbBnmCiArQnAofOaKoys4W+gToVJi1yeTYU6eLiTRKW+wNF4NlrhCoifChtsz
+	EQ3fHTH6BcjmKOLcs+9NQD+FWbQefYkazCLEkxxDnTanIZxtVDqPWgIec8oV7ztDwBsoyGnVQOs
+	/d8gXCBapiWw91pxcFDsZ3U=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jkHld5ryyz1prPS;
+	Tue,  8 Dec 2026 20:07:25 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C6E01405A0;
-	Tue,  8 Dec 2026 20:08:54 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 7AB4A40575;
+	Tue,  8 Dec 2026 20:08:53 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 20:08:53 +0800
+ 2026 20:08:52 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -60,9 +60,9 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<will@kernel.org>, <zengheng4@huawei.com>, <x86@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v8 4/8] fs/resctrl: Clear the CDP state after the cleanup
-Date: Tue, 8 Dec 2026 20:08:49 +0800
-Message-ID: <20261208120853.4042454-5-ruanjinjie@huawei.com>
+Subject: [PATCH v8 2/8] fs/resctrl: Disallow monitor group move when the RMID index changes
+Date: Tue, 8 Dec 2026 20:08:47 +0800
+Message-ID: <20261208120853.4042454-3-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208120853.4042454-1-ruanjinjie@huawei.com>
 References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
@@ -80,74 +80,125 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-To support CDP, resctrl halves the number of CLOSIDs available to
-resource groups and gives each remaining CLOSID two hardware
-configurations instead of one, distinguished by index: 2 * CLOSID for
-data and 2 * CLOSID + 1 for code. Without CDP a CLOSID has a single
-configuration, at index CLOSID. Every architecture computes these
-indices the same way.
+From: Peter Newman <peternewman@google.com>
 
-Unmounting clears the CDP state before it undoes what the groups were
-given, so the cleanup computes index CLOSID where the group was set up
-with 2 * CLOSID and 2 * CLOSID + 1. The group's two configurations are
-left in place and index CLOSID is cleared instead, which with CDP
-enabled is a configuration of a different CLOSID.
+A MON group can be moved into the mon_groups directory of another
+CTRL_MON group to move its tasks to that group's allocation while
+keeping their monitoring data. Where the RMID is only meaningful
+together with the CLOSID, as on arm64 MPAM where the RMID is a PMG that
+extends the PARTID, the move changes the RMID index of the group. The
+move succeeds, but:
 
-Only MPAM can reach this today. Of everything the cleanup has to undo,
-MPAM addresses only the MBM counter assignment by the translated CLOSID,
-and it only began doing so when it implemented assignable counters. x86
-addresses its counters by RMID alone.
+- The group's monitoring data is reset. Its counters are identified by
+  the CLOSID and RMID together, so after the move the group reads the
+  counters of the new CLOSID instead of the ones its tasks used.
 
-Nothing visible goes wrong. resctrl keeps its own record of the counter
-assignments, discards it on unmount and only reads a counter it has
-assigned, and each new assignment overwrites the architecture's mapping.
-The architecture is still left holding assignments that resctrl no
-longer knows about.
+- The group uses an RMID index that was never allocated to it. When
+  the group is removed, free_rmid() puts an RMID index of the new CLOSID
+  into limbo without checking that the group owns it. If another group
+  of that CLOSID holds the index, the limbo handler tests and frees an
+  RMID that is still in use, while the RMID index allocated to the
+  moved group is never freed. If no other group holds it, the index is
+  in use while it is considered free for allocation.
 
-Clear the CDP state after the cleanup, so that the cleanup runs with the
-CDP state the groups were set up under.
+- The tasks are not moved. mongrp_reparent() sets the new parent and
+  CLOSID of the group before rdt_move_group_tasks() looks for the tasks
+  to update, and the search then matches on the new CLOSID, which none
+  of the tasks carries yet. The tasks keep the old CLOSID and the old
+  CTRL_MON group's allocation, and the group does not count them.
 
-Fixes: 6e0e538a75ce ("arm_mpam: resctrl: Add resctrl_arch_config_cntr() for ABMC use")
+Fixing the task move does not make the move work. The RMID index is the
+hardware ID the counters count for, so a group whose CLOSID changes
+cannot keep its monitoring data, and it would need a new RMID index
+allocated for the new CLOSID, which fails when every RMID index of that
+CLOSID is in use. The documentation promises that a move keeps the
+monitoring data, so the move cannot be supported, as decided in the
+thread at the Link tag.
+
+Reject the move with -EOPNOTSUPP when it changes the RMID index of the
+group, and document that a move is not allowed when the monitoring data
+or assigned tasks would be impacted. Leave the move allowed where the
+RMID does not depend on the CLOSID, such as on x86, and leave renaming
+within the same CTRL_MON group allowed everywhere; neither changes the
+RMID index.
+
+Fixes: 3e9b35823aab ("arm_mpam: resctrl: Add rmid index helpers")
+Signed-off-by: Peter Newman <peternewman@google.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Reviewed-by: Ben Horgan <ben.horgan@arm.com>
+Cc: <stable@vger.kernel.org>
+Link: https://lore.kernel.org/lkml/3a637631-c8ec-4e26-a03c-5ac80d16fab3@arm.com/
 ---
-v7:
-- State that the stale assignments have no visible effect (Ben).
-- Drop the stable tag, as nothing visible goes wrong.
 v6:
-- Describe the CDP indices as resctrl filesystem behavior that applies
-  to every architecture, and the flow instead of the code (Reinette).
-- Drop the stable version range, the Fixes tag already gives it.
+- Describe the RMID index that is used while it is considered free, and
+  keep the last paragraph imperative (Reinette).
+v5:
+- Retitle as the RMID index changes, not the RMID, and a rename within
+  the same CTRL_MON group is still allowed.
+- Describe the RMID index that is freed without having been allocated,
+  and why the move cannot be fixed instead of being rejected.
+- Drop the parent and resctrl_arch_mon_capable() checks, which the RMID
+  index comparison and the MON group check already cover.
+- Use the resctrl.rst terms in the last_cmd_status message.
+- Drop the stable version range and the Link tags the changelog did not
+  refer to, and link the decision to reject the move instead.
+- Link to v2: https://lore.kernel.org/all/20261105123524.2282090-1-ruanjinjie@huawei.com/
+v2:
+- Drop the Suggested-by tag.
+- Describe the systems by whether the RMID depends on the CLOSID rather
+  than by MPAM, in both the changelog and resctrl.rst.
+- Explain that moving a monitor group is already broken on these systems
+  because the tasks are not moved, so no existing user relies on it.
+- v1: https://lore.kernel.org/all/20261104101913.586595-1-ruanjinjie@huawei.com/
 ---
- fs/resctrl/rdtgroup.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ Documentation/filesystems/resctrl.rst |  8 ++++----
+ fs/resctrl/rdtgroup.c                 | 13 +++++++++++++
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
+diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+index 2750f2eabf70..5a4d62c55895 100644
+--- a/Documentation/filesystems/resctrl.rst
++++ b/Documentation/filesystems/resctrl.rst
+@@ -566,10 +566,10 @@ will automatically remove all MON groups below it.
+ 
+ Moving MON group directories to a new parent CTRL_MON group is supported
+ for the purpose of changing the resource allocations of a MON group
+-without impacting its monitoring data or assigned tasks. This operation
+-is not allowed for MON groups which monitor CPUs. No other move
+-operation is currently allowed other than simply renaming a CTRL_MON or
+-MON group.
++without impacting its monitoring data or assigned tasks. This operation is
++not allowed for MON groups which monitor CPUs, or when the monitoring data
++or assigned tasks would be impacted. No other move operation is currently
++allowed other than simply renaming a CTRL_MON or MON group.
+ 
+ All groups contain the following files:
+ 
 diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 0d80f9d97d96..be009576d1c9 100644
+index 57ab090072c2..208382306bc6 100644
 --- a/fs/resctrl/rdtgroup.c
 +++ b/fs/resctrl/rdtgroup.c
-@@ -3150,13 +3150,19 @@ static void resctrl_unmount(void)
- 	cpus_read_lock();
- 	mutex_lock(&rdtgroup_mutex);
+@@ -4395,6 +4395,19 @@ static int rdtgroup_rename(struct kernfs_node *kn,
+ 		goto out;
+ 	}
  
--	rdt_disable_ctx();
--
- 	/* Put everything back to default values. */
- 	for_each_alloc_capable_rdt_resource(r)
- 		resctrl_arch_reset_all_ctrls(r);
- 
- 	resctrl_fs_teardown();
-+
 +	/*
-+	 * Clear the CDP state after the cleanup. The CDP state decides
-+	 * which hardware configuration a CLOSID refers to, so the teardown
-+	 * must run with the state the configuration was created under.
++	 * Moving the group to another CTRL_MON group changes its CLOSID.
++	 * Where the RMID is only meaningful together with the CLOSID, this
++	 * changes the RMID index and the monitor state cannot follow the
++	 * move. A rename within the same CTRL_MON group keeps the index.
 +	 */
-+	rdt_disable_ctx();
++	if (resctrl_arch_rmid_idx_encode(rdtgrp->closid, rdtgrp->mon.rmid) !=
++	    resctrl_arch_rmid_idx_encode(new_prdtgrp->closid, rdtgrp->mon.rmid)) {
++		rdt_last_cmd_puts("Moving a MON group to a new CTRL_MON group is not supported\n");
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
 +
- 	if (resctrl_arch_alloc_capable())
- 		resctrl_arch_disable_alloc();
- 	if (resctrl_arch_mon_capable())
+ 	/*
+ 	 * If the MON group is monitoring CPUs, the CPUs must be assigned to the
+ 	 * current parent CTRL_MON group and therefore cannot be assigned to
 -- 
 2.34.1
 
