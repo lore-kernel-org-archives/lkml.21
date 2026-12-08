@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752880;
-	b=sjqNojknOhmtIWDW79LYozg6sTUAHUHdDj67gfM8uuWFrKmtmh7sVMJoag9/jpu+SaPZ
-	 GwUnJmPtxCr1TEwB6r++bBxm7ID2tHb/lqqndgaSOykZZ4rDwjyZUGmvUToQY4e59Uqme
-	 1vyPQK0O8TQAo3+viZyy+B9RJ2OQBzqen9ie/QD/D4iguWEFAzFk4jMrpCfazmv6g1cI1
-	 O9Z+Uv0gQJu0GQsOTABgb9z8/BnxQrTT3FaWLxE8hEuBatzsJqSttP4z5no2m9LwVCu0p
-	 cn/87jMAOL9b7URKwAqck6319LXTCgtSuTHjy0F2+vK7hUoJg/16+WdEfQhjQt09mag==
+	t=1796752980;
+	b=I+KVvKy3Mz9F7uPD2GW461sUykkQY6WLThsEpB1/n1PsavGHJk+b10kc6paoL17hKRJL
+	 wkEX0Fnv/kk/QTTwQar0TuggiLIR50I6GMMtkgEaTepcpw6ZDdvK8jIrHF6/9QQZd/cS0
+	 vAdyINn/QP5PGdhxF5+IbREB7wvd+U3qvyI7hh3LZqFMaWstcw663fc9bEoVmW5g+VbmN
+	 ppYTvHEJxWoGQzN6RKkNd1KeHd3yMgZyTA+tPGsRvMVx6sPGDCuVDV5J9H8YjizuLX6+n
+	 RkJPTE6GlSH+z0uk/x89lXnmZT2X6oeFedkv8a5QIJzpph4N4NFhXPGXm615Pk3qJjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752880;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xlMPzVGzrg3ClakBaTcHnca6szH/iWGiPg6dhAdzEFs=;
-	b=AGHHNLMkxkH9xJPwuwxCiBF3KsFCFEjtxJ+T+sZkWTgVVJHWsHJy22JuF0LFXbH+TMR3
-	 wcNBGDbYCBJTykYjIODNcsZcPeNw+SButEXOZRbHYmgl9SiLxDqR/eYKwQa+rgTNVCh4f
-	 L0iBkBAwYGvHxTMafxVkbt4s/+P6SQnCU3sQkU5nBhriOmuwZv0jSNOazOm8XOi/XBfzH
-	 b6hsSeoIEf0ObxNuiXYRJs7iKb+CWRd4L6S3nyTlmcaXCLP/FfC9jlqlNoMV3UhZRqArc
-	 TpQnZGCbyxg7jyI/hDHcBmmGebzQL6n44oUfISL7cX/OqykgN+MhBLODVC81Fv/p72w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752980;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mOzec7Y/3G6ev9EE6Uifko6RDIeaHGs5wFu7q/+vY9s=;
+	b=LnxNvuofmaeCb3m98/iit3dGXMblZ3vhqAuhYazgQQE06E6H589ogDpdVYE+8srKcdb+
+	 xcOx1pXbSyaXbaAiDdOF9zE6MPhyJrsFY3wIcY1bptQcA/1Hk2MJrZCDfRPA6D75BPwRf
+	 +M2CcShA9zsVf9rmR0B5gjNiQmhqw+lJdguqcsai8k/OfrMMnLfEr073fEAVDOQrst6kC
+	 cK4U90w+hHDykSU3AqfkQQ3nr5hHGu9JqmVbbILah5XYc3AFk+Ndu8bHIaTV2735YZmTd
+	 1yTX/o/j0tjRUBQ8ImjibhNKUZqH0qOmI/Ph+03K+BuLORBYL2S8j76w4dJs+Hok0mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=gJCvJ7IZ;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlxDHXo7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4425A606A31D;
-	Tue,  8 Dec 2026 18:01:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4425A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24691606A31D;
+	Tue,  8 Dec 2026 18:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=gJCvJ7IZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=xlMPzVGzrg3ClakBaTcHnca6szH/iWGiPg6dhAdzEFs=; t=1796752878; x=2112112878; 
-	b=gJCvJ7IZpsufaPAqnP4Cy7hPn+pRUqM14lSoqllkwxLTyd0xJBFS/MU1WF2MrbE96+ca2K4ivdK
-	o+mIfOGhA+n3NG2ZF7kVIRV6auwUhzMV34zTNLqikAqBqFiimhGbY1HvcIIkMmnAHsuUItEvHquTj
-	uKnw4BOucv3ffzD0gMFPkEG+Q9xyWVhk7bA8OPF9vHnDuxCD/kU64fdgyf5ObHEgd+ga9uarHcBeY
-	uJcgdWXIBBuadb58DQKmpZhoFIk//ET2RWRCs9xWZrOhQAYLNGcoWlTtoqRWRGslRFhA0j4YKSznX
-	vKAaIUBj+rGVa/EomSo1X9+xM0mJ/aYXQhGw==;
-Received: from [191.19.134.178] (helo=[192.168.15.100])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <andrealmeid@igalia.com>)
-	id 1xazUp-00000003acC-38p6;
-	Tue, 08 Dec 2026 19:00:59 +0100
-Message-ID: <843170f8-0714-407c-95eb-d8aa01cad183@igalia.com>
-Date: Tue, 8 Dec 2026 15:01:04 -0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlxDHXo7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 750261F00A07;
+	Tue,  8 Dec 2026 18:02:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796752979;
+	bh=mOzec7Y/3G6ev9EE6Uifko6RDIeaHGs5wFu7q/+vY9s=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RlxDHXo7LZpV3k/RHINJbV8xDHyf7hdIORB0eyecisWXwRzmbD+cjaRCDcSwnL2Cr
+	 bJqKct6yUtmKHJEteTap0werSgtSGeLaa7kP7RJJ4g3nzZ8cY9soW1OIaOdx0iSRwN
+	 QZlrwX8GjjEkNGJC5akWJ3kkrmbeEfu+mKZ5+5vP2xSzNqFRhfGeN0KIo2aplPtafN
+	 c4GLZ7N781xp4ffwq8fnBPt+QdtFJjvZ8pBcvYD4eZV3GnyIHIv8012eWzkLcxVeYS
+	 MUdtriUaPQw61NT9O2+sfQSTkdcxY1IIUUSP7dW97NzMBatlCC4C39boNHznnurxeU
+	 2tmX9gzce1xzQ==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	driver-core@lists.linux.dev,
+	Geert Uytterhoeven <geert@kernel.org>,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] driver core: fw_devlink: Print supplier's fwnode for a pending sync_state
+Date: Tue,  8 Dec 2026 19:02:55 +0100
+Message-ID: <20261208180255.946475-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208131828.68566-1-ulf.hansson@oss.qualcomm.com>
+References: <20261208131828.68566-1-ulf.hansson@oss.qualcomm.com>
+X-Patch-Reply: applied
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,32 +68,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 0/3] arm64: vdso: Implement
- __vdso_futex_robust_try_unlock()
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
- Peter Zijlstra <peterz@infradead.org>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Darren Hart <dvhart@infradead.org>, Thomas Gleixner <tglx@kernel.org>,
- Uros Bizjak <ubizjak@gmail.com>, Arnd Bergmann <arnd@arndb.de>,
- Davidlohr Bueso <dave@stgolabs.net>, Ingo Molnar <mingo@kernel.org>,
- =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
- kernel-dev@igalia.com, Florian Weimer <fweimer@redhat.com>
-References: <20261105-tonyk-robust_arm-v10-0-366ed4a3435b@igalia.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-In-Reply-To: <20261105-tonyk-robust_arm-v10-0-366ed4a3435b@igalia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Em 05/11/2026 23:23, André Almeida escreveu:
-> Hi folks,
-> 
-> This is my take on implementing the new vDSO for unlocking a robust futex in
-> arm64. If you don't know what's that, Thomas wrote a good summary,
-> including the motivation for this work and the x86 implementation:
-Gentle ping on this series.
+On Tue,  8 Dec 2026 14:18:28 +0100, Ulf Hansson wrote:
+> [PATCH v2] driver core: fw_devlink: Print supplier's fwnode for a pending sync_state
+
+Applied, thanks!
+
+  Branch: driver-core-testing
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+
+[1/1] driver core: fw_devlink: Print supplier's fwnode for a pending sync_state
+      commit: 1280931d6d85
+
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patch is in the driver-core-testing branch and will be promoted to
+driver-core-next after validation.
