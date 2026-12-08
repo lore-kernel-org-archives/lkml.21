@@ -1,90 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796742640;
-	b=gXLyProtNJ1dqv/2nROiVJs+uZikCKd03rUg9Un9B2UDejCVltwP2UlsU6G6JR8KkKEm
-	 Vwk+wDXTbLqNvEj2HCqv4ijXvnXcgRBmFwnrwuUwtxfGGCB1vcFU/onZNQet+GPzirFCp
-	 HqDJ06JEXf6Bd8mOYOB81Q+5gmXt08JdOxs8ZpePfqVlVkQ8RV2Wz9Wg1veZOuwxdCjeG
-	 LUFRjvJ+4ku/pV4lPCB4ddIrjKBklkeQMyrAJHHRTTO5HPUs/5cAZUE6peHjfKvcxeLr2
-	 ecsehY8ewGC9Syj2z69FxH0YVnyVk049rH4bmkjBQvVFfBhah+xwnSkKGwlUrmKMGCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742640;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=H0/qGXaXOvueaPTejrS1Mox9/09gt3jpqRQH/Qn5ZVo=;
-	b=n9XQn1Hifxe7s1F5c8KmTGl6gGDzsI8AhObP23QcfI1A9CGDJWR/EX+M4GuAXxqYRvd3
-	 4qaus6UwvpnWCx0hePfMLxftHGtsPqbzMopmHM0Wo5pubolBP9NBcVIouYgpqzpt+26NZ
-	 VkUTKVicaAVxfEezknCTTWVkHJAoHDm0pV1IIQupVu8J3wfEzbIa/BP1JajnJkJnfTks8
-	 cuUyCiV6AiyFis8dczzVwgV6E14C7rx9muaC5SJECqitMNErGaFAdpFjg1wiZCPpcfEuj
-	 E1TmSS1NSYPio08zlA4Mk+NynEvUWjdmNuQukSplZt3LXHWkWY2OyJCrmkCyg9xE12g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qjPMo3GL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.69
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012069.outbound.protection.outlook.com [52.101.66.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15036606A333;
-	Tue,  8 Dec 2026 15:10:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15036606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796742651;
+	b=pVF5WdxbbYY8XcnFY2oMOZ9tA8TjLoW7B+Eg/Xt4BH1FEVMBd5seKwN08Xh2CHHcXMtW
+	 26N+sHxPaVeil3yXxihhkYhzOTZ7LTTxrZmj6Y0tWypBdIfzaQdoh2z9H6bIu3PYuFgFH
+	 5rN+Bwpn9MDBbhqYS56nTCCkIa6qs7Wgl0O6/78Ux8Xlo67wqwTQd0Hj/ZrVZVeoj5jyd
+	 812NuXDQ/39CdiyRV5r1kWZS8JI2qzQn16quYuBvvyiPH7+Z/A13SbxTp9LhaYenRRBDb
+	 jY8pJDa7a89qwEIfk9MQHfKJH9qF6ZZs+4HEcYEWa78wplz3uFoJNWn/jz16Ls+tjMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742651;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=x9mRJUujqDZF++gSnEgnr1t+1B8jvLbcH6iWJd5VSyg=;
+	b=zma0BTtIwiF0amTyzXcJlnzRGt40MHvU/6wJOyGXQj2gtotk+BZ72Wxy2uW/8BMzxSE3
+	 grcC1PgR0tpoqmYZlf2CW0m0z1ZNmTTqxupmvmzb24QJi4JfVB+rdbpjudinTMsaGXFEB
+	 1rPe3CA4+FMNXFLIprPXnvXbkJpS+0VdMYMAi30fZXAxwtzjoqT3CZnvxG4pzfVH2T5Cf
+	 wbbj3BQRhUmFr7dJ2VKLbXfwSJE9dS7k3T5pqHq9SLkEqevkYHQOWe4hcL/gHOq31Z1sB
+	 vk9yoIB53Oj9rj7DmxCabZtxVGhjs0mxM2c+E+qmkmgvzbM54Fvl0e1FEcqeaqa7Bjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=r+cLjuxx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E31A9606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:10:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E31A9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qjPMo3GL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XOtUj8hZUG16sKQ4X2BHMPpAeDH1Aac9My8kvneNpvvU22bWmHOPdh0tug3+skRCSQOcOCzW62bxcOxccMpuiETHtqvWqN/o4BP1pB8jqI6SMFrLWoYh04tYgorgMk6uol1Dcz2fEoPj3GCNippJxzcOHvkofhLJcEUgrcqH9Ly7JKUVPminxTcWAkXMk4xwmvbZzARaNJji1HHhyf5N3N9tuwA/b0FYdPq6nBBg1zTTZiE5gyTjZpXsfLWBsZKSj0gLYSObq9kAL1lr68wZoIZOXhoscoD8Mr5xFyjLUQ53ZU3kHyogUzJ2f9Bfk3mpDOwzY6U6GAB5eJLkE0h8xA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=H0/qGXaXOvueaPTejrS1Mox9/09gt3jpqRQH/Qn5ZVo=;
- b=XRZ6gnOWXQAYiKeB8c747Ybs5N2BYbGDiBCriFq9OYGl5RN0x5IR/KYdnR83IoTEjdzCYl0OiLyh2K7qeNUMEOHxRFInoIUN2V7fX6v/m7viwMlPYNstJm4RzKDwhlqkXGF2OYtRZn8TeJGGgAIA6eUnEziVo5vwStKBMsISfKKis8x578Eri6XNr3Ut+OWnscq8e+LhHH9Xy8hiXA+dQYFZZo2613FiNExBX8IvstiHvLt8fACcQoBspXkSb+NKR4BzK3mAH5rPkGa706ZV40kZl1Wb80clN7miJ3wJEc8ZiMtJSgXHhZBTNtOgj0H/Kqq7V1Jgfv9AXcYM7fqvCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=H0/qGXaXOvueaPTejrS1Mox9/09gt3jpqRQH/Qn5ZVo=;
- b=qjPMo3GL/Jhw5o9AJEJ9MtdYhV4IDx7EQUg+mNqcHOCrIEEcD1OA1xIZSZHuwj8dHq8EOHigSb6NhRFC2FXNno1gJbjZG+6kmElKSm2EUmtdXkTysboRocMsW6niPvrgUzzf/q9R+8TbOG5/ApQ8jK4YtkF1lAJHkm9sC93lIj7YWCtmSlFeGsv79S52GTvqdb1LTBl9QCCTAXJipoXiGjJrgQtlnCjmTgLRqJdbBwAsPwJFAb4VUeh/kQcJrR7FQxxivROR+8yS5+QZPQ9wBZMEIkYSpiKrW9OfOpFmEplhyqH94KghkL1HrwWlwllVnHIxcB2pzzapRvibW/rWMg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS4PR04MB9506.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 15:10:36 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 15:10:36 +0000
-Date: Tue, 8 Dec 2026 09:10:29 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Wang Haoran <haoranwangsec@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] dmaengine: reject zero-length scatterlists in
- prep_slave_sg()
-Message-ID: <axgd5XRuGbw0bg3c@SMW015318>
-References: <179672160323.22232.1845051240010677820@whr>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179672160323.22232.1845051240010677820@whr>
-X-ClientProxiedBy: CPBP307CA0013.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:2::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=r+cLjuxx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2D4611476;
+	Tue,  8 Dec 2026 07:10:47 -0800 (PST)
+Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 882503F632;
+	Tue,  8 Dec 2026 07:10:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796742649; bh=2AWQ8HF1dz0OBj8+YtJDyu0sVpZP0l7JXK5ggb/5jHo=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=r+cLjuxxdV13RGWJ40fVZo2THxjtUrlt1nW+i0x439xu7oerOBNRvHrZ8BnCkebaD
+	 ui4tBKZYTp8ZIa42Jhs7FQoHhygh1QJ5eVCK4V23gNoyPBVK/hDNkNnNb0em0gbfu/
+	 CEDDd43dPwZQu38LyTfyU80hBOZdLYmBm7jvFD4E=
+Message-ID: <63cd4247-e87e-447d-bcb1-6f82c1c1a65f@arm.com>
+Date: Tue, 8 Dec 2026 15:10:47 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,119 +53,424 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS4PR04MB9506:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 177c4dd1-321b-4315-af85-29013aebbafb
-request-id: b4e800dd-5c5d-4306-2bd7-08df553d69cd
-X-MS-Office365-Filtering-Correlation-Id: b4e800dd-5c5d-4306-2bd7-08df553d69cd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|19092799006|22082099003|18002099003|10067099003|261028144727099003|261022075727099003|261009223027099003|261022105027099003|261021121427099003|261026140227099003|261102123227099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	oVsx/YqaBSJimGEzazBCevmJTnc9nctHForW/lDIM7mxkhFgXIKH9mjqawtlMshAAF908lWlzXCbFTijh4Ci4yiBo7/CPA9G3jY4+SJbdN+JP1Ogujwcw35D+9AxyZY9/65z+YaBFsF409wzXKMoH69ijH80Mu/pUCpvFBm50Wqi/g/uAl5iNtBSm6OGSa7cwm6rQbKPnEiFlOcYPyOXKXX+r+Kc76xXvU1ri+f9yCIyGVuL37PfvfTqWrHt3V/6Si3ecF3hG5qGdKopvZakqp9ukRIVHOPsz+MFmuVFwYtlN6sWXk3090peKCMjpLjZ05vMsGXgBq+7OnYwgWeMegmIq1LjoX2dcUcSfaPxP1pnIxQzGaKPQytAQ3Jt3cOmI8zGA4F2b8n1gAPQPSWXwjCN1bQoubUwZwTdA9gDlcp3wRvlTckVN4/cJMNlj/GMRRmDAgDnkD3GU4DJc4jmT1MQPpL0JMdQ2cycOWUvZ10TOyhEN6OmEqB3vDAGd4yrQv9hgcNjtX3b1hAqOwaO/++rLcO+JXnP/kZmnQ6AtqYwHbbGcjHqY/8Qk4X3K6wl22DXFqnmb+IEv7z8ODg2JmG0fUw09hrfNpKVq1DKnnnmKYy0N824Uec4osXYfARe
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(19092799006)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022075727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?YRzgOCxkassXAAc6Hs8TKYZaCl/ruwl8xzUjL1ewpw8pTp3bGgAS3eHHJx6d?=
- =?us-ascii?Q?wCBu8uEUuWC5p2NFqHJNfaDB7C5dlWEE6D4DyUC/xi8g0n+4EGO2EWi3G58b?=
- =?us-ascii?Q?PqoqVtOMMAg7LZbdTFYc1gGW17NNAsa0MCZcCNFYO8clOkmz/4EchlKe5B7z?=
- =?us-ascii?Q?iSVcA2Wuj49XMdJLgpeHL6a/7+Ku/cPvHYTjYkZ8yXma2vrY3FSBSqQPQBOS?=
- =?us-ascii?Q?pgfSzhBakqmikPcCQYqTUGKy90xMoKGE+3fXe9I6x+3GWMBAqHJEs+NJKLqy?=
- =?us-ascii?Q?1mxcyX7eHZTysd9dTicSzAq45t9KOREgDED4wPkm3RoXy9/wa/ogUAfxWEyB?=
- =?us-ascii?Q?g1nVMTnsX2kKfNeuhlZgicp7/N14SNpPCQXTJZsIsqZBzeM4n5ymUGvWlKZa?=
- =?us-ascii?Q?MK7ARXOCI5dflc2JeLMlHkQCrGKzF4fXvNe0TLFGAuaT8es/H5SX1P9dxBfH?=
- =?us-ascii?Q?rvZLBaXy1VC2fbJNYU4aVYter/ysuczLOeddXWK3nv20PHZiT3ldzVg3DS52?=
- =?us-ascii?Q?m8MheCRxGiytQ/axTzr0WCfu2luH7mhwJpACjjWS1YCV/dMVgQ9Za1/EiZKn?=
- =?us-ascii?Q?lj/VeV2Jke57WkfSxO6Yp/xEToXZ+r8k9ZSDMXc8WwOUpBKN4uQ9GNfrs8gu?=
- =?us-ascii?Q?7ck2trRcDNWCifgrpZRQS2QhPF87u4ly59fuH1iO9INPGdSKF4x/ieN/S+tQ?=
- =?us-ascii?Q?OZtYYVTwuZsxsGWyyh13J/TDAvgkBmTfZHBgoCmEoNI38qbZOpCFaP67vIBa?=
- =?us-ascii?Q?3pD9Y+la7NM+8l9W3wEDH9wPNIGcaKwvFVLK+DXBj+deTQZGPDDvYw6DEXqm?=
- =?us-ascii?Q?pOfDUQNRaYoS8kLJ1+0IAFckEpWHzWGEb4SiGFQwPIE6DDeAW/aUVFoHRi7u?=
- =?us-ascii?Q?I7OH/A+OLhMv8lD76BBvxZmJRmYep2cbzKVr/kb8Lr19XPHGRlo60wntNpRX?=
- =?us-ascii?Q?P+Lr1XyTJFwdlIXbx/5OPEuyGYcrElkMdJCenGYGWwYLdxGHPS04rdNGW0Jt?=
- =?us-ascii?Q?cO97r0QX8p/hqbUEjsSup4zbqw2nU4CMlGTGIEsE/WMM9Ml81cgqHrHqOLi5?=
- =?us-ascii?Q?riFFMVJDPwRpoBTzVsLY04bWlB3hsz1qZc72hGetvPjy+5MJHtTZ58H4ka94?=
- =?us-ascii?Q?3YyK1MSGPtRQ87dE3mqxWe7/4EM7iFn3M/oToY+I67HtL1AE2rOp69TBsBzJ?=
- =?us-ascii?Q?0/fPjWFQsFHB905Nqea9yDTUgvMRLMue5h0j3kr9vhJz/ZI/qXkR4KMUDcsS?=
- =?us-ascii?Q?PTvh7xNPQUzfbRN2uoMxLZsuU89DEki/U3tz58d9nso1bamuG3P0FhYJMpXM?=
- =?us-ascii?Q?WWlixYcvhGvSVWW54my6GUId90QahKxZYQ3P8WM9HhLo39ECrzckJzwnV9wT?=
- =?us-ascii?Q?yqpIIod+FGU8BCCN8SUpjNvYzysoyIkU7cakB6MtM6Nz08n4N7VXNZH3BRnV?=
- =?us-ascii?Q?toW/IUOnhVAu1Ag2jMHeiJj0ArW/kJsyn8wKCbe2dlApBOO1ZfBWGVdUfbdG?=
- =?us-ascii?Q?h9AJ7LCxZ48AvHvaWo47ep6lNJTfpGhOGCX7e4R5Ptm9I0ufDI2a8x3VNqQL?=
- =?us-ascii?Q?U8DBxBB0F0cvFfulZIz/8oajICxO484bB7B/1fG7WQDGqbHYuAnU51YeRheL?=
- =?us-ascii?Q?vXCmiuPEa0WQzfImWSB+LXocHqgFlzuOcbtYRcBvjzjNfcWU4Gm0tvbAt6/w?=
- =?us-ascii?Q?5+vrG9TiArEPKHB00vlvV4on/9L7lB/aO3jsGHHG3Ddih08vg6dkQQ/7sjMj?=
- =?us-ascii?Q?KgJtRutrcN3zKddOgPeQ5j5rI1qXdoZ52nICbX2qpPxLHn7JS82n?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b4e800dd-5c5d-4306-2bd7-08df553d69cd
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:10:36.8440
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IDtcRHkMJ2BZ8HMz/9knbJefHvjpoD6mOM/ARZMyNrtQ/bVZUBycO3A//MVrxYTAhFDceeoElhfpPhF4pQ64fPmR3Qy7vsyb+aJZNmv7PNnCEfBKnb9pFfTqbvsKYQrA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9506
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] arm_mpam: resctrl: Use the domain's counter ID
+To: Jinjie Ruan <ruanjinjie@huawei.com>, james.morse@arm.com,
+ reinette.chatre@intel.com, fenghuay@nvidia.com, jic23@kernel.org,
+ will@kernel.org, tan.shaopeng@jp.fujitsu.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261124074552.1701376-1-ruanjinjie@huawei.com>
+ <69a5e5d5-359a-48e3-8473-22741f7ec42b@arm.com>
+ <86e8de33-5699-4cfb-860b-0377fd52f390@huawei.com>
+ <9077d012-1b3e-49ba-8064-d27b0a5a3ae0@arm.com>
+ <c338a22f-01ad-4acf-be63-f728f0825879@huawei.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <c338a22f-01ad-4acf-be63-f728f0825879@huawei.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 05:20:03PM +0800, Wang Haoran wrote:
-> dmaengine_prep_slave_sg() forwards an sg_len of 0 to the driver's
-> device_prep_slave_sg() callback unmodified. Drivers that build their
-> descriptors in a for_each_sg() loop without checking sg_len then create
-> a descriptor with an empty transfer list, which is queued as if it were
-> a valid transfer.
->
-> A zero-length scatterlist is meaningless, so reject it centrally in
-> dmaengine_prep_config_sg(), the common funnel for
-> dmaengine_prep_slave_sg() and dmaengine_prep_config_sg_safe(). This
-> avoids having to add the same check to each driver individually.
->
-> This issue was found by static analysis.
->
-> Fixes: 16052827d98f ("dmaengine/dma_slave: introduce inline wrappers")
-> Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
-> ---
+Hi Jinjie,
 
-Thanks
+On 07/12/2026 03:01, Jinjie Ruan wrote:
+> 
+> 
+> 在 2026/12/5 0:11, Ben Horgan 写道:
+>> Hi Jinjie,
+>>
+>> On 04/12/2026 06:53, Jinjie Ruan wrote:
+>>>
+>>>
+>>> 在 2026/12/3 17:26, Ben Horgan 写道:
+>>>> Hi Jinjie,
+>>>
+>>> Hi Ben,
+> 
+> Hi Jinjie
+> 
+>>>
+>>>>
+>>>> On 24/11/2026 07:45, Jinjie Ruan wrote:
+>>>>> resctrl assigns MBM counters per domain: mbm_L3_assignments takes a
+>>>>> domain ID, a group can have a counter in one domain and none in
+>>>>> another, and resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
+>>>>> are given the counter to use.
+>>>>>
+>>>>> The driver ignores that counter and looks the monitor up in
+>>>>> mbwu_idx_to_mon[], indexed by CLOSID and RMID.
+>>>>> resctrl_arch_config_cntr() fills that array without looking at the
+>>>>> domain, so each group has one monitor for the whole resource.
+>>>>> Whichever assignment is written last selects the monitor the group
+>>>>> reads in every domain.
+>>>>>
+>>>>> For example, with the counter ID each group uses for mbm_total_bytes
+>>>>> on each domain and "_" for none:
+>>>>>
+>>>>>                                 domain 0         domain 1
+>>>>>   mount, mkdir g1               default=0 g1=1   default=0 g1=1
+>>>>>   unassign both on domain 1     default=0 g1=1   default=_ g1=_
+>>>>>   assign g1 on domain 1         default=0 g1=1   default=_ g1=0
+>>>>>
+>>>>> g1 is assigned the lowest free counter on domain 1, counter 0. That
+>>>>> assignment is the last one written for g1, so it selects the monitor
+>>>>> g1 reads in every domain. On domain 0, g1 uses counter 1, but reads
+>>>>> the monitor of counter 0:
+>>>>>
+>>>>>                       counter whose monitor is read on domain 0
+>>>>>                       default      g1
+>>>>>   expected            0            1
+>>>>>   actual              0            0
+>>>>
+>>>> I'd like to assess how serious a problem this is. Have you seen this on real hardware? The only system that I have
+>>>> access to with exposed bandwidth counters and multiple domains only has a single counter on each domain and so rather
+>>>> than seeing incorrect counts I see a counter being unexpectedly Unassigned.
+>>>
+>>> Yes, and I reproduced exactly that on hardware.
+>>>
+>>> The driver keeps one monitor per group for the whole resource, so the
+>>> last mbm_L3_assignments write for a group selects the monitor that group
+>>> reads in every domain.  What that costs depends on how many counters
+>>> there are.
+>>>
+>>> ## Plenty of counters
+>>>
+>>> I have 256 per domain, with the counter each group uses for mbm_total_bytes
+>>> on each domain and "_" for none:
+>>>
+>>>                                 domain 0         domain 1
+>>>   mount, mkdir g1               default=0 g1=1   default=0 g1=1
+>>>   unassign both on domain 1     default=0 g1=1   default=_ g1=_
+>>>   assign g1 on domain 1         default=0 g1=1   default=_ g1=0
+>>>
+>>> g1 gets counter 0 on domain 1, and that assignment is the last one
+>>> written for g1, so it selects the monitor g1 reads everywhere.  On
+>>> domain 0 g1 owns counter 1, but reads the monitor of counter 0:
+>>>
+>>>                       counter whose monitor is read on domain 0
+>>>                       default      g1
+>>>   expected            0            1
+>>>   actual              0            0
+>>>
+>>> kprobe on mpam_msmon_read shows it: both groups end up on the same
+>>> monitor instance, and only the domain written last reads the right
+>>> counter.
+>>>
+>>> The numbers are still correct, even though two groups now share a
+>>> monitor instance.  The read path puts the reader's own CLOSID into the
+>>> filter before it touches the counter:
+>>>
+>>>   resctrl_arch_cntr_read(..., closid, rmid, cntr_id, ...)
+>>>     __read_mon(...):
+>>>         cfg = (struct mon_cfg) { .mon = mon_idx,      /* possibly wrong */
+>>>                                  .match_pmg = true,
+>>>                                  .partid = closid,    /* the reader */
+>>>                                  .pmg = rmid };
+>>>     mpam_msmon_read(mon_comp, &cfg, ...)
+>>>       __ris_msmon_read_locked(m):                    /* under mon_sel
+>>> lock */
+>>>           mpam_mon_sel_lock_held(msc);
+>>>           write MSMON_CFG_MON_SEL = cfg->mon
+>>>           gen_msmon_ctl_flt_vals():
+>>>               *flt_val = FIELD_PREP(MSMON_CFG_x_FLT_PARTID, ctx->partid);
+>>>           write MSMON_CFG_MBWU_FLT = flt_val
+>>>           read  MSMON_MBWU
+>>>
+>>>   So .mon may be the wrong counter, but the filter is always the
+>>> reader's own PARTID/PMG, and the whole sequence is serialised by the
+>>>   per-MSC monitor select lock.  Measured: g1 streaming on domain 1 while
+>>>   default is idle gives g1 d1=21881, default d1=236.
+>>>
+>>> So with plenty of counters this is a bookkeeping problem: the assignment
+>>> tells you one thing and the driver uses another, but the value is yours.
+>>
+>> If you end up with a set up where the same counter for the same domain is used for two different
+>> groups then you will get the wrong count. This requires an unassign and reassign of counters because
+>> of the removal of the mbwu_idx_to_mon mapping on any unassign.
+>>
+>> I gave this a go on a model you know well - thanks ;)
+> 
+> 
+> QEMU is indeed convenient for testing, and I am working hard to
+> familiarize myself with the code related to QEMU, resctrl, and mpam.
+> 
+>>
+>> # cd /sys/fs/resctrl
+>> # cat info/L3_MON/num_mbm_cntrs
+>> 33751040=2;33751042=2
+>> # cat mbm_L3_assignments
+>> mbm_total_bytes:33751040=e;33751042=e
+>> # mkdir g1
+>> [  128.403130] ben: assign counter 1
+>> [  128.403247] ben: assign counter 1
+>>
+>> Set up so the next group created gets 1 of each counter
+>>
+>> # echo 'mbm_total_bytes:33751040=e;33751042=_' > mbm_L3_assignments
+>> # echo 'mbm_total_bytes:33751040=_;33751042=e' > g1/mbm_L3_assignments
+>> # mkdir g2
+>> [  205.971055] ben: assign counter 1
+>> [  205.971162] ben: assign counter 0
+>>
+>> Undo and reassign counter 0 for the default group.
+>>
+>> # echo 'mbm_total_bytes:33751040=_;33751042=_' > mbm_L3_assignments
+>> # echo 'mbm_total_bytes:33751040=e;33751042=_' > mbm_L3_assignments
+>> [  255.836622] ben: assign counter 0
+>>
+>> Now, counter 0 is in use for the first domain of the default group and as it was the last assigned
+>> counter on g2, both domains on g2 use counter 0. So, a read of the bandwidth counters for g2 will
+>> read counter 0 and for the default group will read counter 0. At each switch of configuration, the
+>> filter will change and so the driver will reset the counter. As this happens repeatedly, because of
+>> the overflow handler in resctrl, neither of the counters is usable from that point onwards.
+>>
+>> # cat mon_data/mon_L3_3375104*/mbm_total_bytes
+>> 6731740440
+>> Unassigned
+>> # cat mon_data/mon_L3_3375104*/mbm_total_bytes
+>> 2003772090
+>> Unassigned
+>> # cat mon_data/mon_L3_3375104*/mbm_total_bytes
+>> 7183926770
+>> Unassigned
+>> # cat mon_data/mon_L3_3375104*/mbm_total_bytes
+>> 4983624620
+>>
+>> The counters stay low and go up and down. I was wondering if you were able to reproduce this on
+>> actual hardware rather than just the model?
+>>
+>> In any case the commit message needs updating to include that we can get incorrect counts when there
+>> are multiple counters and multiple domains.
+> 
+> Thank you for the reproduction operation.
+> 
+> I can reproduce the issue of hitting the same counter when using your
+> operation sequence under the 2-counter configuration.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Thanks for checking.
 
-> v1: https://lore.kernel.org/r/20261026115113.3359939-1-lixicaicai@gmail.com
->
-> Changes in v2:
-> - Split the two independent fixes into separate patches, as Frank Li
->   requested. No code change.
->
-> Changes in v3:
-> - Drop patch 2/2, the issue_pending() guard. Sashiko's review noted that
->   rejecting zero-length requests here already makes the empty lli_list
->   unreachable, and that the guard's early return would wedge the channel
->   by skipping ls1x_dma_start() without completing the descriptor.
->
-> Changes in v4:
-> - Move the zero-length check from the driver to the core
->   dmaengine_prep_config_sg(), as Frank Li requested, instead of adding
->   the same check to each driver. Drop Frank's Reviewed-by since the
->   approach changed.
->
->  include/linux/dmaengine.h | 3 +++
->  1 file changed, 3 insertions(+)
->
-> diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
-> index 805668fbe437..b29b86124924 100644
-> --- a/include/linux/dmaengine.h
-> +++ b/include/linux/dmaengine.h
-> @@ -1075,6 +1075,9 @@ dmaengine_prep_config_sg(struct dma_chan *chan, struct scatterlist *sgl,
->  	if (!chan || !chan->device)
->  		return NULL;
->
-> +	if (!sg_len)
-> +		return NULL;
-> +
->  	if (chan->device->device_prep_config_sg)
->  		return chan->device->device_prep_config_sg(chan, sgl, sg_len,
->  				dir, flags, config);
-> --
-> 2.53.0
+> 
+> The numerical oscillation cannot be reproduced because my machine reads
+> instantaneous bandwidth values, not cumulative byte counts. After a
+
+Ok but instantaneous bandwidth values aren't part of the MPAM architecture.
+
+Thanks,
+
+Ben
+
+> reset, it recovers quickly, so I do not see jumps in the billions.
+> 
+> But under the 256-counter configuration, it does not collide: the RMID
+> pool only has 128, so the counters are not exhausted.
+> 
+> Best regards,
+> Jinjie
+> 
+>>
+>> Thanks,
+>>
+>> Ben
+>>
+>>
+>>>
+>>> ## A single counter
+>>>
+>>> I limited num_mbm_cntrs to 2 per domain and left default on counter 0,
+>>> so only one is free:
+>>>
+>>>                                 domain 0         domain 1
+>>>   mount, mkdir g1               default=0 g1=1   default=_ g1=_
+>>>
+>>> g1 has counter 1 on domain 0 and none on domain 1:
+>>>
+>>>   g1: mbm_total_bytes:0=e;1=_;2=_;3=_
+>>>   g1 d0 read: g1's own traffic
+>>>   g1 d1 read: Unassigned
+>>>
+>>> Now make g1 give up domain 0 and take domain 1 instead -- the last write
+>>> moves g1's monitor to counter 1, and domain 0 has no entry left:
+>>>
+>>>   g1: mbm_total_bytes:0=_;1=e;2=_;3=_
+>>>   g1 d0 read: Unassigned        /* g1 gave this up */
+>>>   g1 d1 read: Unassigned        /* but this one was granted */
+>>>
+>>> kprobe on resctrl_arch_config_cntr shows the domain 1 assignment did
+>>> succeed:
+>>>
+>>>   cfg: closid=0x1 cntr_id=0x1 assign=0x1
+>>>
+>>> The counter exists and mbm_L3_assignments says =e, yet the read comes
+>>> back Unassigned.  Writing the same assignment a second time makes it
+>>> readable.
+>>>
+>>> That is the state you are describing.  With one counter per domain the
+>>> array can only ever hold one answer, so any group whose last write was
+>>> on a different domain reads Unassigned where it holds a counter.
+>>>
+>>> Thanks,
+>>> Jinjie
+>>>
+>>>
+>>>
+>>>>
+>>>> Thanks,
+>>>>
+>>>> BEn
+>>>>
+>>>>>
+>>>>> That is the default group's monitor.
+>>>>>
+>>>>> Translate the counter ID with assigned_counters[], which maps a counter
+>>>>> ID to a monitor of the class and is valid in every domain.
+>>>>>
+>>>>> mbwu_idx_to_mon[] is left alone: resctrl_arch_config_cntr() still fills
+>>>>> it, but the read and reset paths no longer consult it, and a future
+>>>>> default mbm_assign_mode may use the array, so removing it can be
+>>>>> considered separately. Unassigning a counter now resets its monitor,
+>>>>> where before the lookup made the reset a no-op; the monitor is reset
+>>>>> again when the counter is next assigned.
+>>>>>
+>>>>> Fixes: a5ff6ef2d73e ("arm_mpam: resctrl: Add resctrl_arch_cntr_read() & resctrl_arch_reset_cntr()")
+>>>>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+>>>>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>>>>> Cc: <stable@vger.kernel.org>
+>>>>> ---
+>>>>> v4:
+>>>>> - Rename: mon_for_cntr() -> mon_idx_from_cntr_id(), and drop the comment. (Ben)
+>>>>> - Add is_cntr parameter to make read_mon_cdp_safe() and
+>>>>>   reset_mon_cdp_safe() the same pattern. (Ben)
+>>>>> - v3: https://lore.kernel.org/all/20261118125417.671859-1-ruanjinjie@huawei.com/
+>>>>> v3:
+>>>>> - Keep mbwu_idx_to_mon[] and remove the cleanup. (Ben)
+>>>>> - Split out as a mpam seperate patch.
+>>>>> - Remove unnessary stable version.
+>>>>> - v2: https://lore.kernel.org/all/20261113083506.4129060-2-ruanjinjie@huawei.com/
+>>>>> ---
+>>>>>  drivers/resctrl/mpam_resctrl.c | 49 ++++++++++++++++++++++++++--------
+>>>>>  1 file changed, 38 insertions(+), 11 deletions(-)
+>>>>>
+>>>>> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+>>>>> index 8e9d5c68c2c1..a81adb1b1bfc 100644
+>>>>> --- a/drivers/resctrl/mpam_resctrl.c
+>>>>> +++ b/drivers/resctrl/mpam_resctrl.c
+>>>>> @@ -463,6 +463,14 @@ void resctrl_arch_mon_ctx_free(struct rdt_resource *r,
+>>>>>  	resctrl_arch_mon_ctx_free_no_wait(evtid, mon_idx);
+>>>>>  }
+>>>>>  
+>>>>> +static int mon_idx_from_cntr_id(struct mpam_resctrl_mon *mon, int cntr_id,
+>>>>> +			enum resctrl_conf_type cdp_type)
+>>>>> +{
+>>>>> +	u32 idx = resctrl_get_config_index(cntr_id, cdp_type);
+>>>>> +
+>>>>> +	return mon->assigned_counters[idx];
+>>>>> +}
+>>>>> +
+>>>>>  static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>>>>>  		      enum mpam_device_features mon_type,
+>>>>>  		      int mon_idx,
+>>>>> @@ -500,19 +508,25 @@ static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_c
+>>>>>  }
+>>>>>  
+>>>>>  static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>>>>> -			     enum mpam_device_features mon_type,
+>>>>> +			     enum mpam_device_features mon_type, bool is_cntr,
+>>>>>  			     int mon_idx, u32 closid, u32 rmid, u64 *val)
+>>>>>  {
+>>>>>  	if (cdp_enabled) {
+>>>>> +		int code_idx = mon_idx, data_idx = mon_idx;
+>>>>>  		u64 code_val = 0, data_val = 0;
+>>>>>  		int err;
+>>>>>  
+>>>>> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
+>>>>> +		if (is_cntr) {
+>>>>> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
+>>>>> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
+>>>>> +		}
+>>>>> +
+>>>>> +		err = __read_mon(mon, mon_comp, mon_type, code_idx,
+>>>>>  				 CDP_CODE, closid, rmid, &code_val);
+>>>>>  		if (err)
+>>>>>  			return err;
+>>>>>  
+>>>>> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
+>>>>> +		err = __read_mon(mon, mon_comp, mon_type, data_idx,
+>>>>>  				 CDP_DATA, closid, rmid, &data_val);
+>>>>>  		if (err)
+>>>>>  			return err;
+>>>>> @@ -521,6 +535,9 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
+>>>>>  		return 0;
+>>>>>  	}
+>>>>>  
+>>>>> +	if (is_cntr)
+>>>>> +		mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
+>>>>> +
+>>>>>  	return __read_mon(mon, mon_comp, mon_type, mon_idx,
+>>>>>  			  CDP_NONE, closid, rmid, val);
+>>>>>  }
+>>>>> @@ -552,13 +569,13 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+>>>>>  
+>>>>>  	mon_type = mpam_feat_msmon_csu;
+>>>>>  
+>>>>> -	return read_mon_cdp_safe(mon, mon_comp, mon_type, mon_idx,
+>>>>> +	return read_mon_cdp_safe(mon, mon_comp, mon_type, false, mon_idx,
+>>>>>  				 closid, rmid, val);
+>>>>>  }
+>>>>>  
+>>>>>  /* MBWU counters when in ABMC mode */
+>>>>>  int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+>>>>> -			   u32 closid, u32 rmid, int mon_idx,
+>>>>> +			   u32 closid, u32 rmid, int cntr_id,
+>>>>>  			   enum resctrl_event_id eventid, u64 *val)
+>>>>>  {
+>>>>>  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+>>>>> @@ -574,8 +591,8 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+>>>>>  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+>>>>>  	mon_comp = l3_dom->mon_comp[eventid];
+>>>>>  
+>>>>> -	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
+>>>>> -				 USE_PRE_ALLOCATED, closid, rmid, val);
+>>>>> +	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu, true,
+>>>>> +				 cntr_id, closid, rmid, val);
+>>>>>  }
+>>>>>  
+>>>>>  static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>>>>> @@ -603,12 +620,22 @@ static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon
+>>>>>  }
+>>>>>  
+>>>>>  static void reset_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>>>>> -			       int mon_idx, u32 closid, u32 rmid)
+>>>>> +			       bool is_cntr, int mon_idx, u32 closid, u32 rmid)
+>>>>>  {
+>>>>>  	if (cdp_enabled) {
+>>>>> -		__reset_mon(mon, mon_comp, mon_idx, CDP_CODE, closid, rmid);
+>>>>> -		__reset_mon(mon, mon_comp, mon_idx, CDP_DATA, closid, rmid);
+>>>>> +		int code_idx = mon_idx, data_idx = mon_idx;
+>>>>> +
+>>>>> +		if (is_cntr) {
+>>>>> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
+>>>>> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
+>>>>> +		}
+>>>>> +
+>>>>> +		__reset_mon(mon, mon_comp, code_idx, CDP_CODE, closid, rmid);
+>>>>> +		__reset_mon(mon, mon_comp, data_idx, CDP_DATA, closid, rmid);
+>>>>>  	} else {
+>>>>> +		if (is_cntr)
+>>>>> +			mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
+>>>>> +
+>>>>>  		__reset_mon(mon, mon_comp, mon_idx, CDP_NONE, closid, rmid);
+>>>>>  	}
+>>>>>  }
+>>>>> @@ -631,7 +658,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+>>>>>  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+>>>>>  	mon_comp = l3_dom->mon_comp[eventid];
+>>>>>  
+>>>>> -	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
+>>>>> +	reset_mon_cdp_safe(mon, mon_comp, true, cntr_id, closid, rmid);
+>>>>>  }
+>>>>>  
+>>>>>  /*
+>>>>
+>>>
+>>
+> 
+
