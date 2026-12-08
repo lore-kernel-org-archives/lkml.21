@@ -1,116 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749886;
-	b=IIILr8Lcou7rpLLVdoIHtA+TN07WaUaxTiD+4sG/VPIdiEtf3bLMNHJycQv6EcwZvOjo
-	 9yMT02r6WSFqDWFk9DkExtFjh0g6sMoF5zH9n0ewTZMww4eSTlLvccbvyFeqUOltFR8x/
-	 mfu9xvytaVBQuLLhIUAGssune+MTwcS27q6TwcLfjvvjdvgLTy8ucy8iXA2SX9izlyOzw
-	 nTZYj4dr8shenqEcVBtZf4em9+E0cgn/AEOQRxUiDtFYz9FqQWYNpnKrDuSGI3csTVBxv
-	 Nspc6DnildYS1PUi6asVLLFq/EXxxMziKgf8k5JjLtnA7+ON5BWp8tYYXDABNyEvlhg==
+	t=1796749906;
+	b=5YNJcdOddtTCZIXAXbqVff1SdKExmbkDvSD6rehRkJW8+iG+Q4Ziei1JToPJ8C4kTeR2
+	 FoBZ+5h19H4Nb5sTep9MmFs4iBMALT1OYJc+1OMqH/xJ3HgWeZ0bldvKw2HaNOwdejfB9
+	 Qa2dR8jyXnvMr+GXOkSBZ6xmLDDCaC27F6WEh8dfGcQBfhDVOvzPHonRmyCs139QTzoZA
+	 TfiAde7oETfdbHGLHq/TtftvjhuibhABV8h0U9//DtvFZdX6g/H8q78zSgaPnJKWFpMQD
+	 wJhe6Ttu+7w6Jq4YKCd2vDQdt0jq/1C4PiS5l6XmLwOCXGDsCh1Ek5Uh2HeDyk1hyYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749886;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=goKNUqoIzN+8MMUBxZ7r7urhGzepi0ROPSkWKJ5U4Zc=;
-	b=bq7+Racdu48FfmUzZK6IN9y0KG9f191OJ8BuKsJUyqFRqrFMhXcvdFTKIApB5EAonjMa
-	 54itQFbZC5UnkuZjO7OO2yW7Qn6AiqTZGYPuL39flgtKJEe4PVfWdc7DCeqCIs3lCJQsy
-	 jELIJac+45Gva3VuLegJ3nqceSTp6aJs4DKi0cZMxoBLmkPh8DZrC/tQptNG0IkaWhoDK
-	 +O2TyK1a9DTbhxEhUQK2S1Y9TrGK4pJ50AWm0Eq9pXgwwYEvIj6slkN125+qP3ckazRFU
-	 bfhRETcUmb9UbdHgJYYkWHBUzESCLHHMQ1TQrCd7+ukLWMBArMmCdb47M9J27a5+w6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749906;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FqV3UiUSwHkifxloUcuN51FDJ/dvTf7TFo/EH6oH9wk=;
+	b=ApW39dBbWzf9b8u1NeSCSJk1+7JLa70OXZpsAQzPA2Sm5z2mOF5L9EumxEE05Rt7sOdJ
+	 +Y1YkDVwu4Aiv7zkaj4AZyCoOO+VbSDNCVvwIELjtt/djinC7mQmItaOskILuWdBS+70g
+	 IPJzRd/beGNU8D0k03YZBHV9AYKYa7QqvE9TXMwWMGKwE5Az/f2XHQKBmVY2vTnu8VXR8
+	 DvzXzD4kEXZXHcvhpJjbngDbS6l649ph5DFGX8S8Be8DeKxBGVfvwxDn1OHNoRZ+WjsP2
+	 ix6xDrl4O1WdR6NA0OURRZ1AJVZ/dTIt6fqFiv7tBW7yRABJ0OktyJMeWa6APq8TvHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JWzmxfoV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="gj/TmgIp";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=protonmail.ch;
+	spf=pass smtp.mailfrom=protonmail.ch;
+	dkim=pass header.d=protonmail.ch header.i=@protonmail.ch header.a=rsa-sha256 header.s=protonmail3 header.b=TRIaPBN3;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D424606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D424606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D651D606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D651D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JWzmxfoV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gj/TmgIp
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8GEoGh3971392
-	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 17:11:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=goKNUqoIzN+8MMUBxZ7r7urh
-	Gzepi0ROPSkWKJ5U4Zc=; b=JWzmxfoVXDL8gsTf7/4tdDEEwK3OX7fTCUp2s7/v
-	M319id8wBYt8jNmGBhHJJhOYGuxPasc+gS16KMjH/46CFAdnoMhPcI51Seayn6pM
-	i5EUkF3s4rt9imj0J+ZAStVjhKFmWUwFySTv4K0HCC3tdcGKT377+XndAdfhh0Nv
-	yXRBauuG1HwXsurKDKeh++jUzOtt67k6ZHmgRKULl1EiW1HqTCulmMEUxKUHvVAn
-	osCX39YOIdRfVi5wyKi64YCBmnaodlrBkt+fxDfL/UO8IhCqI/ShcmoIbTbnaXoZ
-	r4uOh35uV1FSgQwpnIkq3I6cwKcYuqzUFRNXxZzEvQ+9Dw==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3na41e-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 17:11:24 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93cb7f9bb86so16771085a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:11:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796749884; x=1797354684; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=goKNUqoIzN+8MMUBxZ7r7urhGzepi0ROPSkWKJ5U4Zc=;
-        b=gj/TmgIpYHEWnNH9ujXPU4t2MYwO/w9sVvU0rceMctjuTEAestplR2Q8fZvWRqDdGb
-         O7MpePrBPLhMXeDuNfIyT3zOI/JuYw2whXTMjnCo27hC361km1Am1+yljtprinu2DG7h
-         imxqOem6ZBBNZGcqoKnW2XNFaDjv1SMgtxs4x+RylK6jghsa+LJHLJ9EhRmt5Icp5QGG
-         su2l0igENuOCOcFsXHttaqeiUzjrhsqePP8TrQSUfBxRfE3owaTxD1lzr1oip6XElFU+
-         8sy6tJwXK/IBTyx7HOf2EKSMaPNQ4Z9ZZukBQSartdpqNWodwWMY4AQIRwfc0CPOexQC
-         HRMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749884; x=1797354684;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=goKNUqoIzN+8MMUBxZ7r7urhGzepi0ROPSkWKJ5U4Zc=;
-        b=WPZPbQXOeYnJlrEPiaRgbM+se3ddEKkmY/mMDoIGcNtK/b7qHXUV6hH57r9TwD7x3L
-         sC+QWD01eNRS0q6h9HwRBdPHWdqGKjU11TfpTYGRDE2HZ1uzOjrMinIxzYr5UO7rIjku
-         kbVScFfy4Nia9gg8b2CeuwLj4cr3b1RrSdwbFc7xIuayXMxVCZrVVVkkLitsBvLlj27s
-         sFQ9aFzboCJeBVrKxsl+W+TK3ecgVsivJhgJG//sAmfuUwxJu6FWNbcySEX5jE9K8Ub4
-         9SdH4cHblqtm+mnDuCQ+3O2LijK7F43z+iSmOQh4wSpcYPV674ZvuUNLNc4hxJOjlr8T
-         Ucyw==
-X-Forwarded-Encrypted: i=1; AL+hErG0ESxLp4Yte1S82jAgJuErdkOsoQSdlHYhOqoeVzbljE0it2ARevm8dMIYK1w4e7grDMIlnFkaEIJViXE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+OJ0BkHyERRgnYsf+QqqJHFPNOjbyzCIN2IgR7zxr33doQkEKz
-	jVKAuzCmPHqKEaZ/Oe988fS/zqJprJjyNby2+cjtWqYmXJ18IMMNd3waWakxhDwxajH4ALB4m/h
-	tWz1t+wdpM1Sr0ckh9g+fnV81FuhBo5EckhDQp4p7A7IyAe5xqjJyCeZ5Rm/e+1eY5do=
-X-Gm-Gg: AZFdTZefeKdqAxPJtxYniC7CDuufZ9ZweP5mA/Zf+SKv9WvvsYGJyz5ODvvH8n/3C+s
-	UfVN3B1cpsFrQ5vOghQAsH6GTWabz6n5Gl3Ec155QNc1EPAW+75u4kBePeh5aAMYm9LFbIK3CZI
-	sORy7MTa4LJZ0OIWtSA5VN4Yjx8BLFqRZnjbaf5kBJDpc10mc5bMoYuT4ZDWtK8Tr5Y/2u3PZE8
-	61fWxrAAID4W1L9nhiBeKcnbryQjwHpvfbT6H+JnsYpYT5ydPWViD/f7ALtmna7Adq9Miark8eR
-	2jl9bWotw/K6ctoPzKEeHgQxEs5otPYCsk1/vL7ZOyGIaywkMc8V6MifCQ9rq0DZX7N0qhhyUWS
-	mIDnlRvp5UZGPDueNzG+WnSljcKUd+66kj1Gw1ywOc5UPAeCYLGDu38uySx+EIk5t+iT3qbbmmu
-	QpHVjZOElos0pk28uHOKKd+pVLyAwAPy4RADBCsupGTT7gSt4L1y6Wh7XK0KQt
-X-Received: by 2002:a05:620a:4155:b0:93e:c12c:f128 with SMTP id af79cd13be357-94ac2ea260emr36600085a.67.1796749883782;
-        Tue, 08 Dec 2026 09:11:23 -0800 (PST)
-X-Received: by 2002:a05:620a:4155:b0:93e:c12c:f128 with SMTP id af79cd13be357-94ac2ea260emr36593285a.67.1796749883113;
-        Tue, 08 Dec 2026 09:11:23 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b4619342sm34443e87.67.2026.12.08.09.11.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:11:21 -0800 (PST)
-Date: Tue, 8 Dec 2026 19:11:20 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-        freedreno@lists.freedesktop.org,
-        open list <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] MAINTAINERS: Tweak Adreno GPU file paths
-Message-ID: <ff27ozffooz4it3q5zzyerrotbqxt4sxzyvsgr7czgvhy3djnx@kiu676t63cl6>
-References: <20261204191323.96492-1-robin.clark@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=protonmail.ch header.i=@protonmail.ch header.a=rsa-sha256 header.s=protonmail3 header.b=TRIaPBN3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.ch;
+	s=protonmail3; t=1796749903; x=1797009103;
+	bh=FqV3UiUSwHkifxloUcuN51FDJ/dvTf7TFo/EH6oH9wk=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=TRIaPBN3gBdfZDGh7XY7p5lXbic9b6bcdph9ZqFvWWM0KSuCTQZl33pYJQqLYITQA
+	 oLy60hH6vc7gi0I3J8n4FHSSBjnG0X6LLQEbMVmwnDjFAql/GO2KSG1oG54QBq76o1
+	 n2IdIe0wVo1uv87QuickD3ha+gCZ/maHlTqIYSdV/+o3Ex7+8rPjP6AHGhoh4Pa7Nk
+	 oJ+V+gTuF9EwqZbUU8VbovOMATf42x/Y/q8BZluALyHs5BKnnRVP+/xQUddAH+hPvj
+	 K08gFSaWu62aYzugxSzGn5/++Ar0s4yNMrAGEwG9OfhcvhEE/pCH7aczO8qaqMnL3I
+	 58BBcusg14j6w==
+Date: Tue, 08 Dec 2026 17:11:40 +0000
+To: Daniel Bozeman <daniel@orb.net>
+From: Vant0m <vantom@protonmail.ch>
+Cc: Jonas Karlman <jonas@kwiboo.se>, Shawn Lin <shawn.lin@rock-chips.com>, "finley.xiao@rock-chips.com" <finley.xiao@rock-chips.com>, Ulf Hansson <ulfh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, =?utf-8?Q?Alexis_Lothor=C3=A9?= <alexis.lothore@bootlin.com>, "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 1/2] pmdomain/rockchip: skip QoS operations for idle-only domains
+Message-ID: <G8-TLDaldDaTO-Pj_cGftoKbL9bUhh-e__rNgwAlmWy84F9ns8v3MogyunVsnY5_wiv1O-9SuMzX8dUjJbZM6fuvhrNhClKBcxgygxM0w9o=@protonmail.ch>
+Feedback-ID: 92171:user:proton
+X-Pm-Message-ID: be967720b4b01458d08ebd791b142424e77222b3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,49 +61,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204191323.96492-1-robin.clark@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: ZY1bcOJ-CLWCW9zM27IeTjXDvRBW-YDI
-X-Authority-Analysis: v=2.4 cv=WZ+Z+EhX c=1 sm=1 tr=0 ts=6b183a3c cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=n_wHnXSxzLCoZsUznpAA:9 a=CjuIK1q_8ugA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MSBTYWx0ZWRfX3kSgge/Eg3r6
- +u/ZtLJqo4LeuDRbDrYBjQXEusQrdytkU6oCsUWFKCP9cVTF1VOQVNxPVIvPfh/tP4Kh7dk4hRv
- ujqXo0ELugW6iDx449AwbdW/AZWAKsA=
-X-Proofpoint-GUID: ZY1bcOJ-CLWCW9zM27IeTjXDvRBW-YDI
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MSBTYWx0ZWRfXyLgT7/4lWBu/
- nKovilK5LAJb5vIRYnIDF5JfGLCjnjUcNZkvhE7jaK1sXCmSb6om5CR6tK3XskGZbctRpZ4e/cT
- RbNN8SKamvj5NIdXxGdQ3A3Tlu22JWNzvNR0kf815MOGcndq0vYvNAJ+niYeBnbRO7fvca5kO65
- Z97LJkfJKxLMyVboOH6PTnOGTmsb+fKF2mEqvw8YvE5nqyP6l8O3+sSU3OuZaQwT+Ftb+GButuv
- FJU5ssBexVBEFNdwZEx/UDSCpySKXIXPNqWU4OYiLCMuFiLM3c93Zhtiba2bK397u8nYXscDTu2
- RWaNP69xlFScQUGR8SiQmOdbzvAe8RCFKKI8Lu1A1LriDWX7VK6XcEUzplHzDr7Y1nRh6gkFXrs
- ObDo9MJAoX76FLbtra36De7Pgdb+0dy20t85aHsAu+e0QwVAUQSnrXIbrqBqe1UvXQ3yhsaak1k
- YlwlOGTv9Z4GNSak2IA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 clxscore=1015 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080061
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 11:13:22AM -0800, Rob Clark wrote:
-> In particular, include msm_gem*, msm_fence*, and a couple others that
-> are GPU related.
-> 
-> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-> ---
->  MAINTAINERS | 9 +++++++--
->  1 file changed, 7 insertions(+), 2 deletions(-)
-> 
+Hi Daniel, all,
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On Tue, 28 Apr 2026 01:32:17 +0000, Daniel Bozeman wrote:
+> I can confirm the EPROBE_DEFER teardown crash is still
+> reproducible on your next-20260403-rk3528 branch (7.0-rc6)
+> with your conditional NO_STAY_ON fix applied. If you'd like
+> me to test a different approach or gather additional debug
+> output, just let me know.
 
+Since v7.2-rc1, the mainline NanoPi Zero2 device tree enables the USB
+2.0 host with the GPIO4_B5 regulator as its PHY supply (ff660109f4,
+"arm64: dts: rockchip: Enable USB 2.0 ports on NanoPi Zero2"), the
+setup this series is for. v7.3.7 with the upstream DT dies at boot on
+my Zero2, also with clk_ignore_unused and pd_ignore_unused:
 
--- 
-With best wishes
-Dmitry
+  Internal error: synchronous external abort: 0000000096000010 [#1] SMP
+  Workqueue: pm genpd_power_off_work_fn
+  pc : regmap_mmio_read32le+0xc/0xa4
+   rockchip_pmu_set_idle_request+0xac/0x194
+   rockchip_pd_power+0x140/0x5ec
+   rockchip_pd_power_off+0x1c/0x64
+   _genpd_power_off+0x98/0x154
+
+Alexis Lothor=C3=A9 (Cc'ed) reported the same fault on v7.3.5 in November:
+https://lore.kernel.org/linux-rockchip/DN1SU0VCVFX6.IMNIIA3I6N4E@bootlin.co=
+m/
+
+I carry the equivalent of your two patches, rebased on v7.3.7. Two
+Zero2 boards have booted reliably with them since, and a USB stick on
+the Type-A port is detected. On one board I also tried Jonas's
+conditional GENPD_FLAG_NO_STAY_ON instead of patch 1, still with
+patch 2: it reached userspace as well, in four boots. In both cases
+PD_GPU, skipped by patch 2, is never registered afterwards and the GPU
+driver fails to probe: harmless on this board, which has no display
+output, but maybe not on others.
+
+I don't know which of patch 1 and Jonas's change is the better fix;
+that is for you to judge. I mostly wanted to say that a Zero2 with
+the mainline DT now needs one of them, and that both work here. If a
+new version comes, I'll gladly test it on both boards: after the last
+few weeks, they are used to it.
+
+For both patches, as rebased on v7.3.7:
+Tested-by: Sylvain LE FLOCH <vantom@protonmail.ch>
+
+Thanks,
+Sylvain
