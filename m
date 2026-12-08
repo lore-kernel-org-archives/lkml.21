@@ -1,87 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711333;
-	b=qMMGr0aIYDvcVj0VcLzuGO0RZ1DrDVLy5I6SMj8GF5CSSuVGIwHnOab6HsXXLFiGZugK
-	 cjGRBq0B2YbNsh2EKGVgbKClv6quZAPQXINKvY5xEOlQV+Kon1NipJuq/kt2+s1V5OOD4
-	 Hefu6ROvljxhKd9Fo9GGbxh3AwFgyeWx+TEK/GMmfWsg3tF1RfSRgZJOxoudQ9gU424O+
-	 rV2EMPbozhiXbCNcWPQNBhrhuH7QRlQeSVS0KY+rNTw1U9PFQcJLGLYvjk3Jra6WuQt0w
-	 V2PjCYTLUz+KShI4VJ+jrV3Z3uk+/C578nxmS22NAaVp+y/gCHPHdcHawgZdV81OBqQ==
+	t=1796711342;
+	b=UpdatiHofnkFypwdSMS6lu0vAxJnjp69OULj6OgzkJ2NLDQtm2pkiKN65m54Fg0kie8X
+	 5OF1U3Tzwp5fFSOzj67tlKpUhnfvoVTvNqajBgdnPHnaGg+bmOiPW1v6/v+UU1O9JuSxZ
+	 /b98KKKdiwKBUUbghjXEOfRHK2QyvL3l1KdlYbLackPQFPExA+jZUgbClDseuiSfCNuS4
+	 Nlg27wdutHAFD1wuxQwAQpPxmJax8te56+44iu0ipCk/eazg6rc8tvMOOz3TVgfy6UOQS
+	 9rNtKZSIBd/STN7/67j3cGMLR2GX6rQ+y5TxeXqHOYhXkfg/OyC29E1s/pYBcwRIPMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711333;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=eCTZWtFPb5oJs7cPtQto90mpO0XxO2XDPfmIgp51UJo=;
-	b=GRCkdFAq8IXphMSw6VvCj9VvCcRvxW6U8Zrhaiq4wjHtBxwzLxvm9RxYWIgzgjGlwloO
-	 JbZJysZ6hREYKLc3j+RHxTSdLnXBpqQShjEOQyNZKJw4Jwld+tu8q0hq1iavZmQMtylR8
-	 2EbohjaJacC1cdjp92p7RX9KbjIl/ZuocVXIiCjbiike26T1mzi+HASA4euDDHwABuSAy
-	 o+mnBuHBsHtAMpoUl9BpPLaABV/2DteEGXId9fxK5+WwpGTklW4V2NEiCDxPFSND0i1Ds
-	 kCm1ljNsXdbgc1f/ey5olzsXUnWBxUY0xUc0dOvmgnlIksmkhrCfhFXn+Zyonfp4u8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711342;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=EO7HrGAmcTJZ/lCldioS0MVvaATAHbe+nTHJbRk3rvg=;
+	b=4O9b8/ffkwLOtsGvsymcZ2cfNR/wkzwj3GS9MXEfC6/Jf/5Yi1YeiW3CXa4WaCEQsIvP
+	 hYdvOsRdvLG78KjNe/oB+yGCr9+22HochqKebL5I+BkwimBzBUYumNGMRnEpBYINoVC9x
+	 r2u7XTpx4qm62YFQopGnxlTcc0LROZvznLiD0+bLRU+IDnnvmOcWwkcq2SyzxsM6+leJ8
+	 V3BLMqikBQugd8xixJYt6qtXDuaZVr913FuzAKlT/zNxwdkX9ACvdcR0BZpOhYD/IMm3V
+	 EPZVOIZBa29V1s44UA/ZlaQ6Tu7YSweiJnQQReH0dGyV0vXcm9p3M3P8W6xxfNIa82Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=q8DyUGyu;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CZovBT68;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CBAD606A31D;
-	Tue,  8 Dec 2026 06:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CBAD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51950606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:29:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51950606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=q8DyUGyu
-X-UUID: 9eebf30cf2d011f1b9cf3d4034dccee2-20261208
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=eCTZWtFPb5oJs7cPtQto90mpO0XxO2XDPfmIgp51UJo=;
-	b=q8DyUGyuTzBV7zsJB7w5n1kSG+BfWljwjAAl3Rx6OeL4EPH2Zp11uu2L+VLhp9gXGyOj2C2UuXi2LglsFZkEDXh+aD+WHlth4Vi0440wWwswayPoo2FMuBnMONgFuBGZyTvcnirosDZIdoi9KPphE3uPweLttc9uIqmK5F7Z2OQ=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:4867a995-9827-4b24-ae3c-a2300c80ee4d,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:6aea5367-4b51-4c95-bb1b-80ac6aad9c96,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|136|836|865|888|898,TC:-5,Cont
-	ent:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:
-	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 9eebf30cf2d011f1b9cf3d4034dccee2-20261208
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1440949372; Tue, 08 Dec 2026 14:28:45 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 14:28:45 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 8 Dec 2026 14:28:45 +0800
-Message-ID: <6565d02dd1d74f52cdc40a532f7f6a984963a28b.camel@mediatek.com>
-Subject: Re: [PATCH v2 2/2] scsi: ufs: core: Support multi-run FOM averaging
- during TX EQTR
-From: Peter Wang <peter.wang@mediatek.com>
-To: Po-Wen Kao <powenkao@google.com>, <linux-scsi@vger.kernel.org>
-CC: Konstantin Vyshetsky <vkon@google.com>, Randall Huang
-	<huangrandall@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, "Bart Van
- Assche" <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, Bean Huo
-	<beanhuo@iokpp.de>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
- Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
-	<mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>,
-	<linux-kernel@vger.kernel.org>
-Date: Tue, 8 Dec 2026 14:28:45 +0800
-In-Reply-To: <20261208023330.1546554-3-powenkao@google.com>
-References: <20261208023330.1546554-1-powenkao@google.com>
-	 <20261208023330.1546554-3-powenkao@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CZovBT68
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796711342; x=1828247342;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=EO7HrGAmcTJZ/lCldioS0MVvaATAHbe+nTHJbRk3rvg=;
+  b=CZovBT68GX40NKvNVo5dNWs/PMVWzNdinYnFr8DZjGiiAPoSpkx+TcLs
+   VquKgQU8ze+yM5lHqzcWm/tU727MXXlTAq6jrEgmHKpmu1uk/EpHKFcmd
+   gweV/4+wGdqOZ0ZxJ67kNoXSAsmjXVAmpgwxybOgIpvxNNxPM8Ic79uQ3
+   XDO0kxKNQePr7XlKycEbGkwpmcxj1WYa8K19Hqlop8sebEOjGy0xBMtuT
+   /XZirMSWi5ZKFKD2+xbzh9OmXBaIP46bZlLEYTF3WvvL2eAhxUajSpZcU
+   0sdmaCA9Rb9tlAFWlCkFoAQD/AvWv7xvI/NTmbTgrgw+Fx2MCHyoA4gYc
+   Q==;
+X-CSE-ConnectionGUID: nsK1Sfi4SbSVwl6xzBIt1A==
+X-CSE-MsgGUID: tZ2ZAkM9T36uXD5tzIvI0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5545941"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5545941"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:29:01 -0800
+X-CSE-ConnectionGUID: KzPbBm+/S8CQIjYVmo09kw==
+X-CSE-MsgGUID: JlRG+dZHTPCyG3UfCU47Jg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15492409"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:28:53 -0800
+Message-ID: <494288bc-2f54-4094-8076-ed94fefa3968@intel.com>
+Date: Tue, 8 Dec 2026 14:28:50 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,71 +72,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 00/15] PCI/TSM: coco/tdx-guest: Implement TDX-Connect
+ PCIe TDISP (phase2)
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+ "tglx@kernel.org" <tglx@kernel.org>, "mingo@redhat.com" <mingo@redhat.com>,
+ "bp@alien8.de" <bp@alien8.de>, "hpa@zytor.com" <hpa@zytor.com>,
+ "Hansen, Dave" <dave.hansen@intel.com>, "kas@kernel.org" <kas@kernel.org>,
+ "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "jgg@nvidia.com" <jgg@nvidia.com>, "nicolinc@nvidia.com"
+ <nicolinc@nvidia.com>, "aik@amd.com" <aik@amd.com>,
+ "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+ "seanjc@google.com" <seanjc@google.com>,
+ "pbonzini@redhat.com" <pbonzini@redhat.com>, "Gao, Chao"
+ <chao.gao@intel.com>, "Verma, Vishal L" <vishal.l.verma@intel.com>,
+ "Tian, Kevin" <kevin.tian@intel.com>, "Peng, Chao P" <chao.p.peng@intel.com>
+References: <20260924041032.1096569-1-zhenzhong.duan@intel.com>
+ <de1262f3-4097-4aa0-bcee-0dad05ec5538@intel.com>
+ <IA3PR11MB9136465096B2B1D5152C1E1C92422@IA3PR11MB9136.namprd11.prod.outlook.com>
+ <f8102f9d-118a-4255-a332-11aabd47b7fe@intel.com>
+ <aw1U5ujSeVQr0XbJ@yilunxu-OptiPlex-7050>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <aw1U5ujSeVQr0XbJ@yilunxu-OptiPlex-7050>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, 2026-12-08 at 10:33 +0800, Po-Wen Kao wrote:
-> @@ -1055,52 +1102,103 @@ ufshcd_update_tx_eq_params(struct
-> ufshcd_tx_eq_params *params,
-> =C2=A0	rec->last_record_index++;
-> =C2=A0}
-> =C2=A0
-> +static void ufshcd_accumulate_tx_eqtr_fom(struct tx_eqtr_iter *iter,
-> +					=C2=A0 struct tx_eqtr_fom_accum
-> *accum,
-> +					=C2=A0 int num_lanes)
-> +{
-> +	int lane;
-> +
-> +	if (!iter->is_updated)
-> +		return;
-> +
-> +	for (lane =3D 0; lane < num_lanes; lane++) {
-> +		accum->fom_sum[lane] +=3D iter->fom[lane] &
-> RX_FOM_VALUE_MASK;
-> +		if (iter->fom[lane] & RX_FOM_PRECODING_EN_BIT)
-> +			accum->precode_en[lane] =3D true;
-> +	}
-> +}
-> +
-> +static void ufshcd_finalize_tx_eqtr_fom(struct tx_eqtr_iter *iter,
-> +					const struct
-> tx_eqtr_fom_accum *accum,
-> +					int num_lanes, unsigned int
-> meas_loops)
-> +{
-> +	int lane;
-> +
-> +	if (!iter->is_updated)
-> +		return;
-> +
-> +	for (lane =3D 0; lane < num_lanes; lane++) {
-> +		u8 avg_fom =3D (u8)(accum->fom_sum[lane] /
-> meas_loops);
-> +
-> +		iter->fom[lane] =3D avg_fom |
-> +			(accum->precode_en[lane] ?
-> RX_FOM_PRECODING_EN_BIT : 0);
-> +	}
-> +}
-> +
+On 11/30/2026 6:50 PM, Xu Yilun wrote:
+> On Thu, Nov 26, 2026 at 04:15:03PM +0800, Xiaoyao Li wrote:
+>> On 11/26/2026 11:11 AM, Duan, Zhenzhong wrote:
+>>>> 3. TDG.TDI.MMIO.ACCEPT requires TDI to be in the ASSIGNED/ACCEPTED/RUN
+>>>> state.
+>>>>   After TDI is bound by host via TDH.TDI.BIND, the state is BOUND. It
+>>>> requires
+>>>>   guest to call TDG.TDI.RD read the TDI_GET_BIND_SESSION_ID, which changes
+>>>> TDI
+>>>>   from BOUND state to ASSIGNED.
+>>>>
+>>>>   This is a hard dependency for TDG.TDI.MMIO.ACCEPT not to fail and it's
+>>>> not
+>>>>   mentioned in patch 12 where the call to read TDI_GET_BIND_SESSION_ID is
+>>>>   added.
+>>>>
+>>>>   The SESSION_ID is used to ensure the host doesn't bind a new TDI after
+>>>>   guest attests the TDI without guest's awareness because the SESSION_ID
+>>>> is
+>>>>   verified in the following TDG.TDI.START. And making the read of
+>>>>   TDI_GET_BIND_SESSION_ID to change the state machine of TDI from BOUND to
+>>>>   ASSIGNED, make it mandatory for the implementation.
+>>>>
+>>>>   But it doesn't make sense to assign additional semantic to a metadata
+>>>> reading
+>>>>   behavior in a specific phase. Instead, we want to propose introducing a
+>>>> new
+>>>>   dedicated TDG call, e.g., TDG.TDI.LOCK, which needs to be called by the
+>>>> guest
+>>>>   to lock the TDI after it's bound by the host, and it returns
+>>>>   TDI_GET_BIND_SESSION_ID on success.
+>>> What TDG.TDI.LOCK locks? 
+>>> Or is it essentially a renaming of TDG.TDI.RD(TDI_GET_BIND_SESSION_ID)
+>>> to make the state transition(BOUND -> ASSIGNED) explicit?
+>> It's not a rename of TDG.TDI.RD(TDI_GET_BIND_SESSION_ID), but a replacement of
+>> the semantic of transitioning the TDI from BOUND to ASSIGNED.
+> I have concern that we need to explicitly expose TDX module internal
+> state to the guest, though without the proposal the internal state can
+> still impact the guest if it doesn't do attestation as expected: The
+> evidence hash verification fails if TDG.TDI.RD(TDI_GET_BIND_SESSION_ID)
+> is not executed.
+> 
+> To the guest, the correct way is to get the bind session id (like an epoch)
+> first, then retrieve evidences. Otherwise, the guest can't tell if the
+> host unbinds & rebinds the TDI during/after attestation and finally accepts
+> a different TDI from what is attested. So the internal state doesn't
+> impact the happy path and the guest can pretent it doesn't exists.
+> 
+> But now we want explicit the BOUND to ASSIGNED state, I have to wonder
+> if the ASSIGNED state is really necessary. The TDX module uses it to
+> ensure that the evidence matches the bind session, but I don't see it
+> fully reaches the goal. It prevents rebind before attestation, but it
+> can't prevent rebind during/after attestation. And it doesn't have to,
+> the final TDH.TDI.START catches all the rebind attempt.
+> 
+> So could we just drop the ASSIGNED state, a sane guest knows what to do
+> to prevent attack. It can also choose to be lazy to do no attestation
+> and just accept, the TDX module can't prevent that.
 
-Hi Brian,
+Drop the ASSIGNED state sounds good to me. This provides more flexibility to
+software implementation.
 
-Could add kernel-doc for these two function like the others in=20
-this file?
+So the new proposal is, drop the ASSIGNED state of TDI and
+TDG.TDI.RD(GET_BIND_SESSION_ID) on longer advances the state machine but only
+returns the BIND SESSION ID. And it is guest's responsibility to read BIND
+SESSION ID as early as possible (or before the attestation), to catch the case
+where host VMM rebind a new TDI after previous attestation.
 
-
->=20
-> +	for (run =3D 0; run < meas_loops; run++) {
-> +		/* Apply TX EQTR settings */
-> +		ret =3D ufshcd_apply_tx_eqtr_settings(hba, pwr_mode,
-> h_iter, d_iter);
-
-Is it required to re-apply the TX EQTR settings on every run?
-If not, could apply them once before the loop and only repeat
-the trigger and RX_FOM read?
-
-Thanks
-Peter
-
-
+If no objection, I will take this proposal to internal TDX module team.
