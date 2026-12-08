@@ -1,98 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772677;
-	b=ScjzGug7UvUojM9lY4cHtOXeJSQ65HH1DAKrT+gVJLOLDh8zqH4c32Wh2yHlvKEoUV1n
-	 LxmxWiiXB0YaUaOmJqWp/nhV0yMaKUWB5W/K7q3JqdV5ZpJqc4+Bc3+KNX6lxtTxqmNb0
-	 J5N67lcEPmXTYGQ8ZoorEKZWkZFvp1FptrUkIdCn0Jirh+QcpZXrPTvcPaRznDcmegq+Q
-	 OCpAfRt/VyYkKZIuInV9UB9JxK6zqzz1nQeE7Xo3AUnuw6VPY2vhjMgXfd3xcQK/ak6QF
-	 4Yg+czJRxxoZGpCydoEm9Z5EBQsi9XofyzopbP7IWja89GJjGaC+RuSuX4rRBRkcLcA==
+	t=1796772698;
+	b=CAQUneqrIcNNR3NSpC2Tfrt25S+XMXNR/t67JH/XILSLlEIAd6b//zIdjAdoyQXA9kyD
+	 TUChuJI0KINggxfZywSBFxCb0M6hdJGgEqA+zWvkAjxf35TD4v6WBwwTeuixZVwhIKunf
+	 jFh4XBZxRBvxY8BAYM++kqqb9iion0rep6qFNIbmug4bJpUX0nhH5mGbrm2olRIqwH5rF
+	 YaUMaR/p11ElObSnm6XBT0FE0V+LEcuwYp8vhNGrz/Dx9bZMWtsIfq0A2uveLiudSGIb8
+	 CmvFCpxySE0XUoAEPnaj4QknBSsUY8oNvMGOYQ/AjjsZ3C932xLNpvjCAJenAT44VZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772677;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=z+1J3NdfWgTfIvAR19NpfVyEa7oWLMemUIp4vVmVLmE=;
-	b=faIdfDNAEKDpbxSm4mI5dafWSr81rzfHRuAslREXy7Zgxs0FG3zboy9JFtykpCU19qBj
-	 Kxnr6HRfTTHsOgX/FTHoVo9JFHN8cUzdJijhCyoYqaW5gvWktO9aY9MPlewaHiQSz9Cma
-	 H+c4+FRnoLmGqlJ5Lq1UH/t6yZ7xHg5G9ZBOGNmJ8GzlkDeQqCA0OM6KQSKXqWtXR9zzT
-	 tzzmrXM7UA+mVJvv/Mff6KM5wWtrG0jo2qv6cxPqdnmLYDp8OG5Jk9YQgGrMdaLjXIFX8
-	 7ExkfYHwrUApb82xvHd9FG7S93SEGOv+R7V6PV2nr09ZhNdBYDIFNOQN2qTCk3Dvofw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772698;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
+	b=nrHlIm08Yhge2LEVR1JD6xmjI4djFKDxdLaWEknJxKfMzTmrwK4hFAh5N1UQdlPXxcn1
+	 6Y4RRwEJUI1TIuZNs/VIj8sVEFu800ZAxgN8QghA/ev4emgqoWhnXfTjznTThjx6STmik
+	 mI6aJqTFd3/bphZh3LCLOKTd02WdZp6dtumur0YAXix4ZX0KPeGIGk46uBNQ9WVf/zjYt
+	 Ig2xTEwLDmHRKxvraws2/p2YwutM5l44pD93QtatCtUFVNXf9s331NXRSDzWCsHuX7c/h
+	 7KQgDkaEQMaeucN1GqyyEwrgmwtkYdPQtjFUTI+HcTlLtlknyO3XT0h1Bsnzf7aWg3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrZFW+1S;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A364606A335
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A364606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8629606A31D;
+	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrZFW+1S
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ffcf160dso52035c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:31:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796772676; x=1797377476; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=z+1J3NdfWgTfIvAR19NpfVyEa7oWLMemUIp4vVmVLmE=;
-        b=OrZFW+1Skl+BLslzlimIS9m+YVO0btGZJg6jKYGmhjSqjVMjvbk5j7DiYvX/zdrc9t
-         R3wKLdjhCY5ogOnxpg+wtgCYSANCT8GxWYMFs2rXXcR76Sbe+jcGp5EiNhUwfSHW/Q8p
-         AfmOvqGJGPD9Zo7SGZiEMRToNjSHCcMgBpV2ax0V1Y4j1fhPVKjYysyuWDgIDNMx7vsN
-         Qfm8irG9z9VaJIowP2azN5nVa/XnrKC/hHkPHVhIhmdiYoo82/E1rPkKelyGNNOl3uFr
-         sWnB1FVGpsuktcCfAS8NcE9dVM1+WVrQ46VQIWxLi5eZLsCYkoyz2gTpxKLiQnBUaqGy
-         ATzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796772676; x=1797377476;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z+1J3NdfWgTfIvAR19NpfVyEa7oWLMemUIp4vVmVLmE=;
-        b=jzu4vFGD1VDyiaWBlqIl98WgAKzcE9sRt3ScynzCPauxlTPGhA8kG18q9h96ahyGEf
-         NdW4THYZcBK5Y2AbxMPolD3fAKnukwim0xWz75OmTWtFWYAzRhYCXh0A2ghOaSE+BklQ
-         cVHHzaZV19VQCCI+UgVgC72LpnRDLnYY1YHMtSZEoRxTScbJgcxk/Ry2JMVH7/ltlL7s
-         XGrdnBsmxX7zua/mHwdmhXhLSgTBKvqlY0oJSBT9pW6vyHLFGFmmI9QyDsQymccVbuAU
-         BnorMdKdb9rcY7NqJzb/P3raIFWgYo2nRJ3gOjjUMHgtWvLX4zdequtBHvXhKo1DxRHW
-         tj8Q==
-X-Forwarded-Encrypted: i=1; AL+hErHzP+c1EEx+nL4Fhm+kY2QuS8Fi3jIRmAXNnFpDIoT6ihEMppnGKUakYBz+emwWDxIzWp3ET2MVGqN6pwg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+H2YhYdGv35MvzmetKDb0tPTtvo3fuS769f3vZychC6xSiAeHN
-	Gwf8VU8TQ97rVWRy8LjAeHCHgCIUjI0cLUJULTQJHI5xrAOJDHsMqopH
-X-Gm-Gg: AZFdTZcfD7duPb+rDCPxuEQ4COlFUYjf4+MoZcum9SwLvFge8SBjKu1Jq76NIgGkyBQ
-	zk6U4MuJjGBWup2cXIKeTg5smGiyUXTTfrOLIw4VAMH0gcGpfHK3jXZVkaDXMsz7TSqek2MMBEL
-	evHVlYpmmb+YUp6CQXfhc+SDJ2974q/981o+FbdzeEcI9orZW2IM3EGkdw38iFdVdpKiIR/8cTk
-	srGNITb2anT9z7hAEFSO2SggmrB5GdqjkyODpkgsKr1TEH8G+o7bZ2T08VgbiscHwH2Z3+G9sna
-	PaeO6jkp1tEKulvwmrcrjh1gXdImNVlTyDp2SqEUJWMEvwjTE+s5kVVfjifFKubZkKmvHgYDaC3
-	6aYBGcdSmtIQ2UYPEQdXbbo5uxax159MQIKAG9yu26s0BNEotr9npnK8WjAt6Dp/3zuD/Pg0r8O
-	URd5i529BeDNBpR7rN8wBRCR/c8m4C0emExRKive4/040meSoc18L6A6kk+X+N//OJ+GtcWOg3+
-	k3erxm18qxyUmnpOTgqjpkLrRpUlzSpAZuSvzpyGJaZSdn5h3PlUi+5JOO3qkK77i+6vRLonb9m
-	OBFbs+gtjLhXtFiyARrWnGkblPQsq554O8iRsJg5KkJY
-X-Received: by 2002:a05:7022:b047:10b0:14a:8df8:56c5 with SMTP id a92af1059eb24-1b5fe846b10mr570674c88.26.1796772675934;
-        Tue, 08 Dec 2026 15:31:15 -0800 (PST)
-Received: from unix.. ([181.229.23.179])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66d5c8sm1898030c88.8.2026.12.08.15.31.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 15:31:15 -0800 (PST)
-From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: heikki.krogerus@linux.intel.com,
-	gregkh@linuxfoundation.org,
-	fanwu01@zju.edu.cn,
-	huangwei@kylinos.cn,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/1] usb: typec: ucsi: acpi: fix use-after-free on remove
-Date: Tue,  8 Dec 2026 20:31:09 -0300
-Message-ID: <20261208233109.1134380-2-ivanrwcm25@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208233109.1134380-1-ivanrwcm25@gmail.com>
-References: <20261208233109.1134380-1-ivanrwcm25@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D69E1F00936;
+	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796772697;
+	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=GdHW4y+MCSAPWnfuI1epBin0+4KxoxuHMx3G2sEq5tbXRFER3pFEMpMqHfpoysB8h
+	 4HgWq29sXdiPEatRa/lsGbHHg82dT2tw1qzz6/M9fyGxsYbay8ynRfDOGkYfCFTl2G
+	 RuwDqNdf8u2jgqNNZtOy2rwXsMvY8C9oACiDO5pSthhVppy5clLZi6LQkS7DVOWqfg
+	 QiYOBBVBxXgT/Agg9Fu1tD6yCr5trzdMA/q2BLB8y+NqhHZnw5TQtl6d8c5qad7tfO
+	 ZSjiguGIQR5mAw+w5PMj5K9p19S0Q4FsCruHeaM0q9DTA8Gxc4uff+WwRepDMtz4RO
+	 TD81+A/fwpxXg==
+Date: Tue, 8 Dec 2026 17:31:36 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v2 1/5] PCI/pwrctrl: Enable pwrctrl for devices powered
+ by a power domain
+Message-ID: <20261208233136.GA1610699@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,101 +67,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-b4-t264-igpu-pci-v2-1-e36cd85f4778@nvidia.com>
 
-ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
-handler is gone, so a late notify uses freed memory. Removing the
-handler first is not enough either: ucsi_unregister() waits for
-command completions that only the handler signals.
+On Fri, Dec 04, 2026 at 12:05:13PM +0900, Mikko Perttunen wrote:
+> Update pci_pwrctrl_is_required to return true for devices that require a
+> power domain specified by the power-domains property, such as the
+> integrated GPU on Tegra264.
 
-Clear UCSI_ENABLE_NTFY_CONNECTOR_CHANGE before unregister.
-ucsi_connector_change() then returns without touching the connector
-array, and command completions still run. The handler is removed
-after unregister, which flushes kacpi_notify_wq, and only then is
-the instance destroyed. The mutex is not held across
-ucsi_unregister(): that wait is fulfilled by the handler, so holding
-the lock there deadlocks.
+Add () on pci_pwrctrl_is_required() above.
 
-Fixes: f56de278e8ec ("usb: typec: ucsi: acpi: Move to the new API")
-Cc: stable@vger.kernel.org
-Reported-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.edu.cn/
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
----
-Changes in v3:
-  - Drop the quiescing boolean. ucsi->ntfy is the gate.
-  - Take the mutex with guard() / scoped_guard().
-  - Cut the comments.
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
 
-v2: <20260903232121.271776-1-ivanrwcm25@gmail.com>
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
 
- drivers/usb/typec/ucsi/ucsi_acpi.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+Most of this series is pcie-tegra264.c stuff, so I assume Mani will
+handle it.
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index 9c14f93a9340..0b6602ce5aed 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -10,6 +10,7 @@
- #include <linux/module.h>
- #include <linux/acpi.h>
- #include <linux/dmi.h>
-+#include <linux/mutex.h>
- 
- #include "ucsi.h"
- 
-@@ -24,6 +25,12 @@ struct ucsi_acpi {
- 	bool check_bogus_event;
- 	guid_t guid;
- 	u64 cmd;
-+	/*
-+	 * Orders notify against clearing UCSI_ENABLE_NTFY_CONNECTOR_CHANGE.
-+	 * Do not hold it across ucsi_unregister(): that waits for completions
-+	 * this handler signals.
-+	 */
-+	struct mutex notify_lock;
- };
- 
- static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
-@@ -289,6 +296,8 @@ static void ucsi_acpi_notify(acpi_handle handle, u32 event, void *data)
- 	u32 cci;
- 	int ret;
- 
-+	guard(mutex)(&ua->notify_lock);
-+
- 	ret = ua->ucsi->ops->read_cci(ua->ucsi, &cci);
- 	if (ret)
- 		return;
-@@ -328,6 +337,7 @@ static int ucsi_acpi_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	ua->dev = &pdev->dev;
-+	mutex_init(&ua->notify_lock);
- 
- 	id = dmi_first_match(ucsi_acpi_quirks);
- 	if (id)
-@@ -366,11 +376,18 @@ static void ucsi_acpi_remove(struct platform_device *pdev)
- {
- 	struct ucsi_acpi *ua = platform_get_drvdata(pdev);
- 
--	ucsi_unregister(ua->ucsi);
--	ucsi_destroy(ua->ucsi);
-+	/*
-+	 * ucsi_connector_change() bails out without touching the connector
-+	 * array when this bit is clear. Leave the handler installed so
-+	 * command completions still reach ucsi_unregister().
-+	 */
-+	scoped_guard(mutex, &ua->notify_lock)
-+		ua->ucsi->ntfy &= ~UCSI_ENABLE_NTFY_CONNECTOR_CHANGE;
- 
-+	ucsi_unregister(ua->ucsi);
- 	acpi_remove_notify_handler(ACPI_HANDLE(&pdev->dev), ACPI_DEVICE_NOTIFY,
- 				   ucsi_acpi_notify);
-+	ucsi_destroy(ua->ucsi);
- }
- 
- static int ucsi_acpi_suspend(struct device *dev)
--- 
-2.43.0
-
+> ---
+>  drivers/pci/pwrctrl/core.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/pwrctrl/core.c b/drivers/pci/pwrctrl/core.c
+> index 0e2387cf4657..437507699beb 100644
+> --- a/drivers/pci/pwrctrl/core.c
+> +++ b/drivers/pci/pwrctrl/core.c
+> @@ -146,8 +146,8 @@ EXPORT_SYMBOL_GPL(devm_pci_pwrctrl_device_set_ready);
+>   * 1. Presence of compatible property with "pci" prefix to match against the
+>   *    pwrctrl driver (AND)
+>   * 2. At least one of the power supplies defined in the devicetree node of the
+> - *    device (OR) in the remote endpoint parent node to indicate pwrctrl
+> - *    requirement.
+> + *    device (OR) in the remote endpoint parent node (OR) a power-domains
+> + *    property in the device node to indicate pwrctrl requirement.
+>   */
+>  static bool pci_pwrctrl_is_required(struct device_node *np)
+>  {
+> @@ -165,6 +165,9 @@ static bool pci_pwrctrl_is_required(struct device_node *np)
+>  	if (of_pci_supply_present(np))
+>  		return true;
+>  
+> +	if (of_property_present(np, "power-domains"))
+> +		return true;
+> +
+>  	if (of_graph_is_present(np)) {
+>  		for_each_endpoint_of_node(np, endpoint) {
+>  			struct device_node *remote __free(device_node) =
+> 
+> -- 
+> 2.56.1
+> 
