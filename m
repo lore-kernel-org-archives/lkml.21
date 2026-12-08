@@ -1,67 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688471;
-	b=djmOhydvJSXRyIXZOECBc4xLyBB3/D2B3dJSColUCBhALwduP6iQ6nPDmBaOXG9CEhVc
-	 LS/0oUdwJ6VHUhSMzUi15glZqkrQ24/Qm1TSgeypRXu41pAPei7BmVc1QKGkNotOWIhZx
-	 4bnE5Y2i4kZbXRRgQdvthYZt6GviGDaRnebDzxDmNsVN/3sRi5wF5JGYRrrKiCdq1OZez
-	 kVkDjiRGRWKKmxr2+M6Pl4W2PPMSZ7mN4N2gnEDoOqppjhCtBAxwsttl62MzgFWEU7wGz
-	 sZqY75Q80gj8Gu8Lli6w+f3vcrfAgwlPs1eXn8FLNWe3fY7ctgdf7N0MePmpwcy+gDA==
+	t=1796688610;
+	b=LbmlB/7Sfn+OhcRNGezUdYuFw4hOePBog42jbxz1l+d8WCLccFm1CwxHiU3Ma1QIQswK
+	 mg8Wgu41TSUnTEaUIy21y3slfXS7/f7aa3aqHsHPurOlrnPUGTFTaXETYnyJrbsu5N7pE
+	 lZD2o9Zf2TkS4j6b2INp9gedMPl23paGl1GT0qKDoitq2dYsQ5yKgPNNGuT8mIVyOe6bC
+	 E/W5IaBCcs7G6MKapBd0yczK61kkSIQ9/Re6Z9N8N63A1afYtK/RQ+73d4vJGhantkiHI
+	 7p2qCY/dOnPwXlQOhQn2EYLryYLqGE1kfa5D7F8cjnDcw88gW092+6ivYpBPPUnEQzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688471;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DkCTt9hro9T0hPk9/YzO28FiUid/igWKJaUGw2Pn8bY=;
-	b=XIHcXNqghYVJfOiWHoOrLJStSpaqpx97zJpDzoLJg95qRXKP1ux3r9kltEPX2f3QQeJ2
-	 UF/iWPd6gOP+4LBXR2B7JHgCwkl67sclnE4Gh2ulNHghB1mH+fN5RfBJulVZ3xpbRSH20
-	 KROcw6tEzK3TlSoUntb46/ydRf1v0iIaaf18Js1O7irjJ0tjturSPy/8nM0v+8irqsx5x
-	 jeLRWOuM2q1v27Fsl5VbiaFvPT8Q2ZV/5hFYbFVPic43q32tloLeHcNbt8Tac7RNFIDMm
-	 qvaSgy95xgSn32bwmTshlxv7VQsSNL3Mw3wM7AQKW7vxc8JUsdaQWzYZjANl3rLnotw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688610;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Reply-To:Date:
+	 Mime-Version:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=skRA+gqdUREvUYdFoIJQ+e1tobOHcqAbc4u9x5T0zR4=;
+	b=XLbMs9dFb3/paE1+NQFUOzc27X6vwmfcPQIy+hZlZKaC63bJ3d2DwtTmjMaA05g6rz6R
+	 yEKYNbr0RWyAjUbVLaRyyBXR5EYTBVezNeVEU5a5zxBD/OGT5CbhkpMqTPbiqjlwVxvBf
+	 EqTgio9/Ait4AUX5bLWryRPMC3fZOohcCs/A2a6LVILemEhO2CTZ5chvrx0VVfp9EJkEC
+	 0kMbquiIxQod7YGCcrgnaBcZ3W5b8EgGzvIVaNpx2vgF4T8tj2EH/1ywiG6GcYnpxySbq
+	 VqvMuE2ED1lhTQJ4H8rNdPMNLzaGTtasP5BkmtJWs78VsuoKb92SJ3rzvfdfWt0XOMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b="wV72/2xh";
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nvLXjLb7;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F59606A31D;
-	Tue,  8 Dec 2026 00:07:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F59606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45973606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:10:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45973606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wV72/2xh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=DkCTt9hro9T0hPk9/YzO28FiUid/igWKJaUGw2Pn8bY=; b=wV72/2xhBV4mFCcqJp47nDYH/2
-	XTOmRW1M8pxrwGet93yHCySGkuZwJF6pquZjdNpnQnIp4XIZ8uwL43I0ceZZOsBx5WTSYf86wkh5w
-	Po/1tgmbjW0JL+8dDBhUchY6lOq0K4PWQKOX99P5YJ57c4xUMan5DP31JTZhRFl1U6I2VjR/P4GKh
-	3xLoIlvthknetnDIyveR2z9uuYaHhlKz7tRJ7gGRWiHt2VyxAq20V4oMSlJC3LFFXLhHtOHRyWMyl
-	GXBitgMZkMwQgm4Y7b44mZGrfXNO1ativ812ij6KgaY77AlIABKyHIXZVdcEcR4PYcVEmPBepFZzM
-	xzgwCAZA==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Cunhao Lu <1579567540@qq.com>,
-	Chris Morgan <macromorgan@hotmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kernel@collabora.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 00/11] arm64: dts: rockchip: USB-C DP AltMode support
-Date: Tue,  8 Dec 2026 00:41:32 +0100
-Message-ID: <179668688592.2247511.12156764275960334665.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261127-rockchip-usb-c-dp-altmode-v2-0-77ee78869307@collabora.com>
-References: <20261127-rockchip-usb-c-dp-altmode-v2-0-77ee78869307@collabora.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nvLXjLb7
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f074b87307so36687195ad.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:10:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796688610; x=1797293410; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=skRA+gqdUREvUYdFoIJQ+e1tobOHcqAbc4u9x5T0zR4=;
+        b=nvLXjLb731sh7kA5l/HYAA89pE5bS8p0yx9xIEHzjOpi3yVmInT2OpsVOOmm4NZDto
+         e6ZMnP8sDkPczBiLdoPhWf9AXffeDi2okmsKrRm/o2rRmulDFnW+uwJs69zZJXTrOI38
+         20i1pAd8FFVEnehZ5Q8tynJ9k3jFZzdkuEPL71Pm+EDImI4uOKe8eNYNp+aTB9UFr3hy
+         POymFDE0s54nMSgmcc1bq4+Xml2NsMldlmZ1r2MdGVDct38vslz45lVrnCLVExCPc9Th
+         fKWTdnjlyRR4Nu15er/eiBD9uAs1/fpwXB8I2RzgL9O3mFFieUaDxEFt1QE6/Kvp/PO8
+         j1tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796688610; x=1797293410;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=skRA+gqdUREvUYdFoIJQ+e1tobOHcqAbc4u9x5T0zR4=;
+        b=E0cC6tSVyfk0yJYjp4UZUGDrd7xwmGUx557Hq2RuBWk1kMnqPiPjB+e9V0upFdQS3+
+         vK0lAHEy0juFpH0w8Vxu2zsXfuIhpdo2297YMUv5rm6f412Zz/8w5P6/luwl+SjHqswF
+         0sD7TjTA8FG6qc5PdRJeJR0ap+m3sviwvr6p9c0S0OnYOBg/1vXXzthEv13ms3Qgcp3y
+         qhQG1rsZ1RzqXxGkk6srJcD3imh7cOX9IhgB1rH6aXzA/GuuPAa/dIlAbmMZyxddODMQ
+         oT1+DAWaycpFY3zrfyrzRWObntgxBiVq5als0C9MI9Lo53kkBqcnF7xcC2KcOMpzBeJ/
+         FqIA==
+X-Forwarded-Encrypted: i=1; AL+hErFU/Mntgvnlde0nzOOMJAPOhGMrKb+HfAyXH57KmisCwr+PQ2YfKp6zjjSVev7DP7rIUxPft5kfQLeKNzg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlJ2kWiYMPRrY3QzNzpR5IqCz6zg3Dhf5GnvosLWs+5ZJL/ReH
+	dYX6deztZXn44gNq3/UUvQw0p11OiRiN5rgSH1jOG0MROi9tprEFkK9BNlZInvLIH4BAok1bNyF
+	rxcTiSw==
+X-Received: from plbkt8.prod.google.com ([2002:a17:903:888:b0:2e8:44b9:5c18])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:298b:b0:2eb:1dd7:3aa4
+ with SMTP id d9443c01a7336-2f1ba184575mr116523385ad.34.1796688609334; Mon, 07
+ Dec 2026 16:10:09 -0800 (PST)
+Reply-To: Sean Christopherson <seanjc@google.com>
+Date: Mon,  7 Dec 2026 16:10:08 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,47 +76,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208001008.76958-1-seanjc@google.com>
+Subject: [PATCH] KVM: VMX: Don't WARN if APIC access page isn't backed by a
+ refcounted page
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ulfar Erlingsson <ulfar@google.com>, Stefan Teodorescu <fane@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+Drop the WARN on the APIC access page being backed by a refcounted page,
+because as called out by commit 65af5b974fee ("KVM: VMX: Re-pend
+KVM_REQ_APIC_PAGE_RELOAD if getting backing pfn fails"), userspace can
+muck with the VMA and point it at arbitrary memory.
 
-On Fri, 27 Nov 2026 11:51:37 +0100, Sebastian Reichel wrote:
-> The current upstream situation for Rockchip USB-C is quite messy. Many
-> boards got upstreamed using the vendor-style bindings, a missunderstood
-> version of the upstream binding (before it landed upstream), or
-> something weird in between. This fixes the worst offenders to properly
-> describe their USB-C port incl. DP AltMode. Getting DP AltMode working
-> requires three more patch series for the kernel, which do not affect the
-> DT binding (so this series has no dependencies):
-> 
-> [...]
+Fixes: 93091f0fc7b7 ("KVM: VMX: Use __kvm_faultin_page() to get APIC access page/pfn")
+Reported-by: Ulfar Erlingsson <ulfar@google.com>
+Cc: Stefan Teodorescu <fane@google.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+---
+ arch/x86/kvm/vmx/vmx.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Applied, thanks!
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index af52568b551b..63c96e6e372e 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -6953,10 +6953,10 @@ void vmx_set_apic_access_page_addr(struct kvm_vcpu *vcpu)
+ 	/*
+ 	 * Do not pin the APIC access page in memory so that it can be freely
+ 	 * migrated, the MMU notifier will call us again if it is migrated or
+-	 * swapped out.  KVM backs the memslot with anonymous memory, the pfn
+-	 * should always point at a refcounted page (if the pfn is valid).
++	 * swapped out.  As above, userspace can muck with the VMA; don't WARN
++	 * if the pfn doesn't point at a refcounted page.
+ 	 */
+-	if (!WARN_ON_ONCE(!refcounted_page))
++	if (!refcounted_page)
+ 		kvm_release_page_clean(refcounted_page);
+ 
+ 	/*
 
-[01/11] arm64: dts: rockchip: Fix USB-C DP AltMode vdo
-        commit: bae5a2d5c6a546e02ff3612e8c7dad4ed3c3a4d0
-[02/11] arm64: dts: rockchip: Fix USBDP ports for LubanCat 5IO board
-        commit: 54aff360e86cb117704da60e17c3800f17f6c8fe
-[03/11] arm64: dts: rockchip: Fix USBDP ports for Indiedroid Nova
-        commit: 3c42d8c12b4fca492baaf1fc019180b1ebf75c71
-[04/11] arm64: dts: rockchip: Add USB-C DP AltMode for RK3588 EVB1
-        commit: f7f92b0a724819721465f16c99ea6fc25af5d688
-[05/11] arm64: dts: rockchip: Add USB-C DP AltMode for ROCK 5B family
-        commit: 43abd94b4f4c9d39a39b8a95fe271ae1ad9a0109
-[06/11] arm64: dts: rockchip: Add USB-C DP AltMode for ArmSom Sige5
-        commit: d26874f2e73d8dcb2af02e849de0ff91e86fe7bc
-[07/11] arm64: dts: rockchip: Add USB-C DP AltMode for Gameforce Ace
-        commit: 1d59ddfec17add8530a265f13466bb6b33de488a
-[08/11] arm64: dts: rockchip: Add USB-C DP AltMode for RG-Vita-Pro
-        commit: b89c677289c92ce968cc3cf6920dcd003fa2bc1f
-[09/11] arm64: dts: rockchip: Add USB-C DP AltMode for CM5-IO
-        commit: f2332b2f6d62bd8dae7e5ff92b55a052670d8327
-[10/11] arm64: dts: rockchip: Add USB-C DP AltMode for Firefly ITX 3588J
-        commit: 62e8792017da7ce7457a07eef7551d4c4aebad5d
-[11/11] arm64: dts: rockchip: Add USB-C DP AltMode for RK3588 Jaguar
-        commit: 1fe61c1fe3e2cbc365a87eeccb03dcbb9677bb09
-
-Best regards,
+base-commit: 73babb8397f9ace7df58c591966e11d176edb5d3
 -- 
-Heiko Stuebner <heiko@sntech.de>
+2.56.1.987.g2ec0ab4260-goog
+
