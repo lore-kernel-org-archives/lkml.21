@@ -1,127 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736179;
-	b=ONo8HA35+/zJ4FHYSXUGpGXt2bwLM8p4t0szCUfGhVGajY3Mebn/2NLj6mNdQISKlPFg
-	 T/i+f7Ztd/gVH1Opx2wHxxAMXXyOtPCanFe9Wg3E0HP8lzJAoTOt6xGtj53i4ZiSxZMkb
-	 6rl5JIJiba4pbqpjIIpDDc/EJ6OVwC5/QYUaWz2nbh0ybn1xDcSdc/SZgS9QPofmaYO5Y
-	 04XKcGl99juCy5M6RymMczIMVcx5oOtuXyYhz+kYhHBCPq5yWu3Vrw2ZxDC1N3YdOPxxO
-	 xYKHvPAhxb1Q5Hspxh3XaOKyQPigsyK7Zzp0uZSaJqunlPQQ3f8nyeBhIzYrlQfoL/w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736179;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=EbgNHpq8DfZ1U6lok5pcv1+GtMoiJDgmsNvhvlO1Uvc=;
-	b=2ZBykJ3INKf3TYdAPdVuF0dQfL7fAN0Mc8IkMr1oNYTSPSTzaBV4D/CRjOcM4VAiNqW6
-	 uggDwwJa9gsWYAbnpyZK2ilXOKvbXrHapNjmS7kfG+EdumQRsIgdEezh9drmjfMTaijzo
-	 GI4k7RukecG8EipvgjgaW82RFgB1t+LAm6KExj5Rq0BQvRMK2abMHH18MHxn3frNyqFC9
-	 cu1BhdQZkSITyc+XY4l1BBdtOxp/i2LunSX31UshsrY2Zj2FaYBuuwM39rzxBGcWjJsXU
-	 S+8xh8BrsmsqWIaWsrurWAibVU9SijKuDg4Yq8rks6zL5VhwV0xBifKzJizIYztdVVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFiYEzVQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DPevgDy+;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796736218;
+	b=ziJbn/R5X9gfhBDPyTTus06gr5CJ0wh3R1AWPXxf2dbdcboVtx6/SAqmhxrJy/4iBZt9
+	 zvRNsDmpWRtpDOsGXQtHB7So04/kd8NDhV5JLiNTfo4OWKkoDDQMUTCOyPeGlDdcIM4+V
+	 dCZ08iYXWiytidPceu4Qd+zuOV04UNemtnc/xfWmXbaSd963OIzg4DhAtj8y1pYz859Cn
+	 ltsxbFR+SDWq9R3I85qsdma2lIAb0O57uZzlmoxjXkOb1jiLG48pw8wEQHX12N0gPkgs6
+	 CEROQGdLiohXja9cwrjO1AYbNHK1MV12JFZ96daCpPQWD1GyDg8PP1fX4Uv2XmXCpYQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x8Enc09C0qIfjZguJtQZZa6leeZlzfyU0VlTw8b9g48=;
+	b=z7ZtsGHOVNVe20g17TMMsZm7yWHiKrn35d8TUGIVBBIsN97clD3a2jxz/VW5f2sOb6Pi
+	 1Rta2Xbudeqa1foh4bmEYfXstTKMtGSpBKiH8wr+usWoy39U5b6u9zfLptg8oW2BmMdnY
+	 jYV2pXnaVBur53WNbcq23RXRDjbvngPNLqsz2w2Hy3FHENu6wX8ZE79/Fp1CZR8301xSg
+	 eCOqwgsD1OulhCMoWy4CgcwAItFmQw+QE0N7CKvRzHFSNfP9hVE32W+KcG0k06kpUNoCv
+	 R0+yR6yErV9t1TQBUPDdxOWwz4l/e4EnPvL6CE2l8omYTPlE9r3ial8eIs96mg4j1/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=X+MK6zAy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4F7606A686
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D4F7606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE1F606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:23:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CE1F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFiYEzVQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DPevgDy+
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8DB4NB884381
-	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 13:22:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=EbgNHpq8DfZ1U6lok5pcv1+G
-	tMoiJDgmsNvhvlO1Uvc=; b=oFiYEzVQUgj4D/xEHnQ6dLughjbgZQgRNyP4hsh4
-	KowzLLXUYnBmeGRf4lkmdvDc6AyzJNmfL2bpr81pMYKSIVLhAoRPRaC648svqqEU
-	9wiovF6EA70REvhx+y4dTtbXGAKC5+KD7KCwe3ZruelfDjsMxKwopLXW54+cU4Ym
-	Vg032LgQ80VdAART2uYqnbR2BTMTxpJCWCG90QbOfHrmWoE5rezr7B3xU43lqWSv
-	a6STW/TdJeO0ihv6vyfPL+E9fF2zLO6wJBptN+f5SxMBqIkJBUA6GZsgUyb0762O
-	F98yW6GM5WuWE1p7+tzrPCT5dx8lWbSuCMM9hMPuIQF4Wg==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee7yh1gn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:22:58 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso936377a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:22:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=X+MK6zAy
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b439e37813so3068613a91.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 05:23:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796736218; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OVj+IGn2QWuFx8zWy1aKkGBVjRJybzcgkzsrwpwgeaq1l4KvhaZeFNXlivJwqNqoRL
+         UrletciDc1YUjIvG7qdmI3lfmDjL/eNXdCn55OO7NQCuLjXc8ZnmKC/lD0XsxNp6+iIU
+         1avm00XGcNxShnYYo5biVV5XzT2SP1O57uXHbGR8S5yVBRjY/lIlgQWZG2qD62AJjZ/7
+         jYOjlDSW4/ZhuNrmXsUYPrxfaxx+06ijbgjRUbP94b3XCWStqE0US1Ie64GM6oyNuC+i
+         ISCYrYovlSvxq/VNaWpdt5/OifMR0xj1OHnGJSdych/mk3qD9SsK9/UQGTgk1DxZRoG4
+         nxzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=x8Enc09C0qIfjZguJtQZZa6leeZlzfyU0VlTw8b9g48=;
+        fh=ZYb6c9vbM5dsAb/9Ther+kva7bQlwxSH6mzfjjdBeys=;
+        b=cVCyMjuAQ6sZLaPL06itB+6aevBP8UUW08PWy5mDoPLR29plm/VRUJt4gGCpMx6J/u
+         oKO3c6vUqO8JHBh+Cw8i2fAqv08Fz2HP6akLgPb6HDh2H6OZ4bUp2lSZw9VC/FWAfjp3
+         gd6icti6JO+l4ZTA1D3DXev8FrhB3aecsxtnkj5mM95BBExS2dcpmw95xmdefFsjNhke
+         nRwxW37ngIQ3guW6dUHj73WaT6BG/xm85ZnmDBCCgKAVc51Urm+jeRDK5k7vYL1Wp5VV
+         /geTigNJHY3VRanCjO5EdDHGXdplQWMvz5itjwl5IpURXo27HcM4viIltPw8TKEpENW2
+         8eyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796736178; x=1797340978; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=chromium.org; s=google; t=1796736218; x=1797341018; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EbgNHpq8DfZ1U6lok5pcv1+GtMoiJDgmsNvhvlO1Uvc=;
-        b=DPevgDy+TYQIaFGez+s0SKijWsFmHbBTINxn5DRvRRDCmkwXTLPq0h/3DDksjLi79d
-         7uSMQfpgQdrbcmVshkYIIPklidHWJOOihFjcjYed401JUe/BIS4zOE0gJja3/Blyx+x9
-         r3mNx0Grq9ZOVnaseUCGXW8RA5A4SLZ8BgHwPvSVwsFcULkffTh5o5f1bFhgTCzyagPF
-         Ebb7Sj9PeXtgoE7+Rw7g7G6pVSovBTm3A166gkgyyyahsyU5qMxIFEwwJdNSdKxBU3tX
-         zRdQ5EqRk0ZcZWxMB7pDpAQFGkLQs+vUlGYE/xFikop5BDmTgbesWi0kGlpYhvraNnG8
-         QopA==
+        bh=x8Enc09C0qIfjZguJtQZZa6leeZlzfyU0VlTw8b9g48=;
+        b=X+MK6zAylEfZ8kl7qTVHh4x3MhnXDdpPBB0Y9gQI/qMA+YuF2X9RTG0RQUtk6DcsfT
+         M9wHeWPW2QvqlndlVOiqzJmDo7ePxVKxuGs/jvcK1khO9yeIlT4/8G4wj1vKBoyLnyv8
+         paCf+5bRSVFTtAR0TM0t5bezSgHfOmR5iX978=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796736178; x=1797340978;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796736218; x=1797341018;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EbgNHpq8DfZ1U6lok5pcv1+GtMoiJDgmsNvhvlO1Uvc=;
-        b=teSOy30Gi3zyM2gSzpS3vbI8lC9F+Vwb+vLO5TkPwQvlMIhjUSEfKWf6CuWs2QaKt/
-         o8tJ3ozFbOW7BeQs4VnqEbbhfMdJkzhKECF6k5XIT5TbEJBVOEOdW4ytupQsIcUGLpZS
-         uuOqAEOYIDJTttXEkEUVTuNampzP1bDDhQsU6Gv66vfFzmBiUX9qeg0NIoIT6UDGzR7A
-         NUzUXJBuvPjbuuJBRaN9SiR19c31bBuQo35UlvyjD3lJWIWEt0Qjz/7gzdvuRjT8S4rH
-         4i2nhPrLuq9yu2q70jvh5IvDHWSDWvZVJuIUpOTWxXF/Cq8Zw0Xogw7EWtp+fHEam4Eb
-         KBXg==
-X-Forwarded-Encrypted: i=1; AL+hErF/KFhQGsxQV87eC/O3yexj5ymlqI5kxG6Cv8wlAQlrJFzKIRvhbXcaM2bYFKXN2EBpYyV6MfEqLwJ4IbY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqw4CNzkSPeBb3eCFpLFR0XjAv9+fFrWpNfGGsthgk3CtP5Fs1
-	pHD7iHt5ySP4a/o4L6vl1JBMEeRQeKwzhpltb2KhvBHdtwuyvmvp1TgwuKTXAZ8OrXY4zgr9g0y
-	6tlykm04eUIiljmIh4R3mc0QLXt1QSrotKm6g84kie611rpQm/Bnj7v5fTc4JqmKdyqOnS0SYlG
-	Q=
-X-Gm-Gg: AZFdTZc/xZZwcr24gt45DAHbNAmyCVp6I1IJT/78R7n6r7IvQVdjxSdmxgKqCxYrgBR
-	+9tPcniht5gLk0NrNBQz0z73Mh4RzaaZalDGR2o3GCL8561vw0Mns6AN+gH/o9ezApqsx9Dz4+2
-	ZK091dkhXxaWMj2laCAqgFh1MF6OmLdfOvQPGI059V902KkfRM2Bwo4F5TwbBnp4/auCBhecWfk
-	6EeIaFzJ91QTaUVU8S7O/vPOGWoTNPApINMQpVVMbwVe+eCLQusvMWFY80suCc/zDCw/4dkV+Mx
-	cpVtxlOdvxywOO0UF62mvyqpGEY6PQ9SzeMHiMbJYLzICgCKZi2yj+HQdPnZPW57z77KkWvMcgL
-	hVNX1VKT7Db+xMyPT8Vf1y7nrR6Dh8c6bCnb6h/rPw33Ue4E5LurLUcOLT1WoN7NINgu9NuF+xs
-	HoWzRR2w3pFNPncQ==
-X-Received: by 2002:a17:90b:3146:b0:3a7:250:333e with SMTP id 98e67ed59e1d1-3b5e0692ca5mr11512117a91.11.1796736177664;
-        Tue, 08 Dec 2026 05:22:57 -0800 (PST)
-X-Received: by 2002:a17:90b:3146:b0:3a7:250:333e with SMTP id 98e67ed59e1d1-3b5e0692ca5mr11512072a91.11.1796736177013;
-        Tue, 08 Dec 2026 05:22:57 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdc846csm4315039a91.13.2026.12.08.05.22.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:22:56 -0800 (PST)
-Date: Tue, 8 Dec 2026 21:22:50 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-remoteproc@vger.kernel.org,
-        Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: nord: Add ADSP1/2 SMMU mappings
- to EL2 overlay
-Message-ID: <axgEqo0atUYV47mI@QCOM-aGQu4IUr3Y>
-References: <20261203-nord_soccp_el2_dt_change-v2-0-93a7dfcae3e0@oss.qualcomm.com>
- <20261203-nord_soccp_el2_dt_change-v2-2-93a7dfcae3e0@oss.qualcomm.com>
- <ce35a5c0-e12d-4cbb-8c71-168b0e525477@oss.qualcomm.com>
- <712d794c-3800-4904-8318-f36c5384ab79@oss.qualcomm.com>
+        bh=x8Enc09C0qIfjZguJtQZZa6leeZlzfyU0VlTw8b9g48=;
+        b=CnyPneUON+qb9bnwDNuPXjTdIuqSgFiKKUSEbcPFLH0FPKnj2PsZx/PiuWOe+toqe8
+         /za4tR0FLoHKQi+bzS9e6aslr2TNxLomEGt98EoZSjLMQaJRrrp73hpqMne4eJWlvgWA
+         7zGC6o5wm/RWzowXJ0tm1zUeI7X0CT7VHqQHVpY+wlzVTtJVQ7iu2ODGGq3Yd3XYRKSc
+         ibQmah8/qKTbArs4aEnkA1vGY5b9RXs4segjpbZFykEfelTnYYX2pZiCLtU4iL0Q/8rb
+         t4NKbnQ/9GYtAyad5qFtufqH0YdYEp5prDJXAbA9x0pZEQaeRgZSlsOxO33RYotMIPMV
+         vFFA==
+X-Forwarded-Encrypted: i=1; AL+hErHu1zoPu8S22qo151Ied3CCRq11+YGx1PcoXK6QZ2ZINq49Oeex+1Zg6OiTrMuTdSzG84DH40nlb7x4+5s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6eexH9qXgFh0Zq3ksqctx8PDyRIGlfXq9GftLPimFbibpJqlN
+	R+JvdD0WfVcqu7JJ7gTz+JMAwxKjrksz0aWeGi9SLIyCr93RSRfMFON/4YqMYVDYSCQ5mud0pqL
+	ETwKtkgP8KiZ6Z4LQvvPNOvAIsNCfJCsteuVrJPv4
+X-Gm-Gg: AZFdTZfTsqxK+XZGMZosFDu/kDfydU+Ab22H+tnhKE3Gjn/sNENxD+lI/VL+J/5Z+jU
+	F9eOOfws2Ri8AkLuPgKN8v6v2DFeMO4COiiJU9/+bHnGqsbyYgiSG8O8xIsaI7T1U0sGr6bE/KK
+	5mAILRXbFSLY3HupsQrLsf8whqs1gr/2EAiwowNGA0fq0r40sg0GMuAW4BWocDGaOtvGcUj6cUJ
+	+zOuhs9EQXrCrkOKd6Jhw8EHn71oAgokZLzKuaT9UOUwvLxhIgbpDDvej40zzQYMs095fbxR1XL
+	Wj6brVc1yCEzjF2OXscZYh7PqHWaWyV6MHp+P8XhzoeBRKrmEZdIjQqDSVQr4+P8OjT16sk5/q+
+	dYUGUphdNjpEC3sHYayAN0FD/VytrxVJIpGBEJ+qp4b3EEKbJ4928zL9yf++Opp1gdkU=
+X-Received: by 2002:a17:90b:240e:b0:3b7:e613:3408 with SMTP id
+ 98e67ed59e1d1-3b7e6133e0bmr4976795a91.4.1796736217793; Tue, 08 Dec 2026
+ 05:23:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,64 +101,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <712d794c-3800-4904-8318-f36c5384ab79@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX4yiRKihiXi9p
- V/hh7L8Eg1in4h1gkrr4REk0PbQi44cXnWMkq5Xmt/JO0Hqf3owG+xDY2taANmMfXPxI3b9pT2r
- QlhJRx1KbQqgMDk873xyhZ+6+gSY5laSObcHwHR9KHF/aOTMYipW9c6yDHKzm+iGo6OkmFFMCs/
- IoFeyVH4+YyIsD8xfTE/2WEfFqPDj28AwjKEk47EENFTrTUtcTb2kA2ySqDsF3K/UZ1VK4xvNzF
- uqncVhFuYlVJ8KzFolhMGhtWGfNvnHCvWtx1cg373E2wqMHb+JNusdmyHi7YTquUsJTgoSY4cfl
- 8F2YY2uWfV8R8dEoVCf6I+BZCgnaJemcE6o+8+T+ZRYK1kRkF4go4t425FD/mzTrEkWQ10Fp1ji
- xnmfI7EOztXB8iG5bZ5mIZy4ULMWz0XPyHkUst6FkHVFvcLbhAgdutv4nylXJS1r4meuo9+AdS6
- 8c0pcnhcnHUXvCeVwCQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX3CbKlT1ewBke
- 86clBDeJvFtc6PcUS4XceNL/9BkqIzg/y8wbZsU+1oTZ96uFtBrPelxO1qqZc2XY+3iXwLXcv7o
- bev1NwUv7a+MHeAhe5/IhIYHcJPV5uQ=
-X-Proofpoint-GUID: 1wUepyxAgc57sbaOz_pP4jQt-GB5I_dz
-X-Proofpoint-ORIG-GUID: 1wUepyxAgc57sbaOz_pP4jQt-GB5I_dz
-X-Authority-Analysis: v=2.4 cv=OdcNnRTY c=1 sm=1 tr=0 ts=6b1804b2 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=M4rgeyPDLdse441410cA:9 a=CjuIK1q_8ugA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 malwarescore=0 priorityscore=1501 suspectscore=0
- adultscore=0 spamscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080046
+References: <20261207105439.380-1-luob87709@gmail.com> <20261207105439.380-3-luob87709@gmail.com>
+In-Reply-To: <20261207105439.380-3-luob87709@gmail.com>
+From: Andrei Kuchynski <akuchynski@chromium.org>
+Date: Tue, 8 Dec 2026 14:23:25 +0100
+X-Gm-Features: Aa3M54qfJs6ZqDaRyN22h3NohLBm6e65zm4S9QckIVVUq49dNTyGQX8_BhQ4y7o
+Message-ID: <CAMMMRMcruyJ2WG7J3CxkoJHb4_aaAtoPR9-r3Or3O4ZVwh-f6A@mail.gmail.com>
+Subject: Re: [PATCH 2/3] platform/chrome: cros_typec_altmode: disable work on
+ altmode release
+To: luob87709@gmail.com
+Cc: bleung@chromium.org, tzungbi@kernel.org, abhishekpandit@chromium.org, 
+	jthies@google.com, groeck@chromium.org, chrome-platform@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 04:35:13PM +0530, Anurag Pateriya wrote:
-> On 12/7/2026 4:14 PM, Konrad Dybcio wrote:
-> > On 12/3/26 3:53 PM, Anurag Pateriya wrote:
-> > > ADSP1 and ADSP2 remoteproc nodes are now enabled on Nord boards. When
-> > > Linux boots at EL2 without the hypervisor, it owns the SMMU and has to
-> > > describe the firmware streams of these remote processors as well, just
-> > > like the ADSP, CDSPs and SoCCP already covered by the overlay.
-> > > 
-> > > Add the iommus for ADSP1 (SID 0x0a08) and ADSP2 (SID 0x0a30) on
-> > > apps_smmu_0.
-> > > 
-> > > Signed-off-by: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
-> > > ---
-> > 
-> > Why is patch 2 a fix to patch 1???
-> > 
-> > Konrad
-> 
-> Patch 2 isn't a fix to patch 1.
-> Patch 1 had already received Reviewed-By.
-> Since the adsp1 and adsp2 is enabled now,
-> I added those as a seperate patch instead modifying the earlier one.
+On Mon, Dec 7, 2026 at 11:54=E2=80=AFAM Bin Luo via B4 Relay
+<devnull+luob87709.gmail.com@kernel.org> wrote:
+>
+> From: Bin Luo <luob87709@gmail.com>
+>
+> cros_typec_register_displayport() and cros_typec_register_thunderbolt()
+> allocate driver data with devm_kzalloc_obj() on &alt->dev and initialize
+> adata->work with cros_typec_altmode_work(). That work item is scheduled
+> from five functions (six schedule_work() call sites):
+> cros_typec_altmode_enter(), cros_typec_altmode_exit(),
+> cros_typec_displayport_vdm(), cros_typec_thunderbolt_vdm(), and
+> cros_typec_displayport_status_update().
+>
+> However, adata->work is never cancelled or disabled before altmode
+> teardown. When typec_unregister_altmode() unregisters the device,
+> devres_release_all() (during device_del()/device_release()) frees the
+> devm-managed adata and device_release() then frees alt while
+> cros_typec_altmode_work() may still be queued or running, causing a
+> use-after-free of both adata and alt.
+>
+> Reproduced on unpatched v7.4-rc4 in QEMU KVM via a KUnit lifecycle test
+> that schedules adata->work via VDM/status update and immediately calls
+> typec_unregister_altmode():
+>
+>   ODEBUG: free active (active state 0) object: 000000009f944d51
+>           object type: work_struct hint: cros_typec_altmode_work+0x0/0x27=
+0
+>   Call Trace:
+>    debug_check_no_obj_freed+0x4b7/0x600
+>    kfree+0x2e0/0x530
+>    release_nodes+0xbe/0x120
+>    devres_release_all+0x105/0x170
+>    device_del+0x574/0xcf0
+>    device_unregister+0x12/0x30
+>
+> And with no_debug_objects:
+>
+>   BUG: KASAN: slab-use-after-free in dev_vprintk_emit+0x336/0x350
+>   Read of size 8 at addr ffff888008498008 by task kworker/0:1/12
+>   Workqueue: events cros_typec_altmode_work
+>   Call Trace:
+>    dev_vprintk_emit+0x336/0x350
+>    _dev_err+0xda/0x110
+>    cros_typec_altmode_work+0x1b3/0x270
+>   Allocated by task 62:
+>    typec_register_altmode+0x124/0xbf0
+>    cros_typec_register_displayport+0x43/0x360
+>   Freed by task 62:
+>    kfree+0x308/0x530
+>    device_release+0xcd/0x240
+>
+> Register a devm action right after INIT_WORK() to call
+> disable_work_sync(&adata->work). Because devres actions execute in LIFO
+> order during device_del()/device_release() in process context, the work
+> item is synchronized and permanently disabled while both adata and alt
+> are still valid. If devm_add_action_or_reset() fails before
+> mutex_init(), disable_work_sync() is safe because adata->work has not
+> been scheduled and disable_work_sync() does not touch adata->lock.
+>
+> Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support=
+")
+> Fixes: 3b00be26b16a ("platform/chrome: cros_ec_typec: Thunderbolt support=
+")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
+> ---
+>  drivers/platform/chrome/cros_typec_altmode.c | 17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
+>
+> diff --git a/drivers/platform/chrome/cros_typec_altmode.c b/drivers/platf=
+orm/chrome/cros_typec_altmode.c
+> index a93f80f..4cbfc44 100644
+> --- a/drivers/platform/chrome/cros_typec_altmode.c
+> +++ b/drivers/platform/chrome/cros_typec_altmode.c
+> @@ -37,6 +37,13 @@ struct cros_typec_dp_data {
+>         bool pending_status_update;
+>  };
+>
+> +static void cros_typec_altmode_work_disable(void *data)
+> +{
+> +       struct cros_typec_altmode_data *adata =3D data;
+> +
+> +       disable_work_sync(&adata->work);
 
-I would suggest to take a different approach, adding an el2.dtso that
-can be applied today, i.e. enabling ADSP0 and CDSPs only. We would like
-to get a linux-next kernel/dtb that can boot Nord with open boot stack
-right away, instead of blocking el2.dtso on something we are uncertain
-when will be accepted.
+The partner altmode always unregisters first. It also disables this work
+queue. See cros_typec_unregister_altmode() function
+https://lore.kernel.org/all/20261018023438.3902617-1-mhun512@gmail.com/
+or cros_typec_altmode_disable_work() in the 3rd patch of this series.
 
-Shawn
+Therefore, calling disable_work_sync() at this point will never result
+in the work queue being disabled.
+
+Thanks,
+Andrei
