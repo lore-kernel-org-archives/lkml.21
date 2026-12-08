@@ -1,112 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730738;
-	b=tkZthJaYnCx1t7vJwB/JmQ5CskGGLbeC21IDnaI1tlpk0kIkeKNx3UDtfz7Z0rfbeAvg
-	 9ihYB/LPpp+Wi9YLFS8tLSeLzCRrfuiZz+VpjxK5UYDNVikl+kr6D4EZex2rBPTazylEf
-	 V9hF//wZrZPekahX5WFXv/IRO2Xv03bn9VMAoATGWlPb99aoN2QSPDVtsIo2Y5XE1Vv+G
-	 Sf7FW2vjer1BVVYm63b9Psr8Tis0PoBRWAjcRQiYAppWE7tLbOifepaqjXMODnCe2xKJQ
-	 X1DYreAJGTJsxMuFm+pK0KE+7SaoWwLLu6CTRvgS9BLM9kWhDFiZ6OZXyiimADrdXqA==
+	t=1796730963;
+	b=5mahW0hHDNXMaORb6Nor1339Re3/Wv2RgzJmHdFP8VLOMS+F5rwglKYKEayNTVYDv7nw
+	 ao+5my7kAgntkb/w1GApfbnDBJzzF8aqPzbhn4SHlKpA2q+Mo/AmyW6qCx1a4Hqn5tv3r
+	 ADmh3GGquW3Fcunho8ABUEM44kBjY7fo1BoSTsxviHIehN8f5gC1oQYOaW978qu5f5sFD
+	 tPLXvV5iXCC6wZD3lNMkoewEoxDZdyC1XrA6cvc17gDrwo/3UQ3b7AudwPEGDGM24Qc+N
+	 FbLqt46s9Iwsm4WoxGws4s9ZRg7ulxIDYnZqcTj753k271zZUM6cavsTpxFfqrAQAMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730738;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+b3a70pYglOBlvj07Ppng/BD5kqyWN7A9UlUaA40jG8=;
-	b=Z+tCk0CKxHQdRSJsf/zNn6WjIDnqMeCs561C5DByNDG0Ki3+ooLJ4kmPS6t6G1j0e4kT
-	 ASxZS0a0ofcur1de3cNk8kfTyqJ2jpxLdiy3JleOlrZnkriWj2pYECCKpJUEf6cpBltM0
-	 xIDdRXQCw0FvffUOeTKFDHG1QxVsi3s9MkAv0qgf1qPFjTBJ7hugFMk7NVBmcwUtBTujq
-	 sABtWDyF0ts9imaP3OYYTnfnh9NKpoNUbz+0uXgdBUW9tzFUhGp6fr8zdVAfQPkJMXnNl
-	 tcMfFkaQw0kQqMH2Dc0AU6gRgZC2zrJQ2Yau5iZaa41f9dAe/axts8WTUbXzn8QrDLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730963;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=swb+OkoKrtT8NRknFgv3pk6KHwqVGdSCLjWKTu9I2eY=;
+	b=gjVQ281cHekTEBPTBjMfjRYfc59QbSSEqb45wnKxy7bmNNfF9YhsZ3uO6duCuFOnU6JZ
+	 blMYp0PevFKqZMHHBb7kSMCgms91zm1m0iQYI+UPZNLa7b3GdcZFamZNLd6O/pu0aF72h
+	 hh0myf3IQCoUMGaGRQji/z8MdlwOHH7NWKEwNfGJBjh29MFjIexNkEk3gZtkWq5kN4/iG
+	 YmhHj0KFzf2z8yQhU0nbL0nRGol66O/kuoDeZ8jiJt9Bz5n834SNIw6TXF7MwMa75lJ4Q
+	 AcXnMPA/PLvgjiOB1tvaywyAJLDhayf9F1Ao0bS4Q4TaKtHTLFbNklhGp1sfs1bYVYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LzAn8a3j;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S4w+BK9g;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g2+q5TYi;
+	arc=none smtp.remote-ip=209.85.208.200
+Received: from mail-lj1-f200.google.com (mail-lj1-f200.google.com [209.85.208.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFF5606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FFF5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8F2606A335
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8F2606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LzAn8a3j;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S4w+BK9g
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BQMMq3327610
-	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 11:52:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	+b3a70pYglOBlvj07Ppng/BD5kqyWN7A9UlUaA40jG8=; b=LzAn8a3jEG68oTCL
-	S+4IjT6BntkAue+g0pFphvFxflPzzhv6C92ajKEnbT6ejWLfsor/c2xcN4gqXylx
-	q6HHOvrxBLTl5jIrt3RBPlsFVrViQjhC7LWASjRp4EZaolc0LRpxaTBnjpxbZpq/
-	tBba4i11STKYcNCCNtEGhOifAsWmYthSpq1jLxACUr4ycOlIc8YBDMP86wzlvokO
-	2wkZzAfYuvQ1vBKDoezzytOQhWCI0fcm1J5h1ZvqjkK2KUTmpedZErI+VJWeoOw6
-	l8Tanf6f9h7aA8FHS3tPAXSHpvOkO1NcgrgrwMM2CJx3PENgcv328lfSJTSOZ2e2
-	0I6vTg==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3n8rxp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:52:16 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b456fee3b2so4404078a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:52:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g2+q5TYi
+Received: by mail-lj1-f200.google.com with SMTP id 38308e7fff4ca-3ae837d6178so22552631fa.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:56:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796730735; x=1797335535; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+b3a70pYglOBlvj07Ppng/BD5kqyWN7A9UlUaA40jG8=;
-        b=S4w+BK9gRF+19VCMi8UN2r3hiFU2YcO5iXcO7iAPfzjU3M2L/gL2kG5Z2PfQJvpRAT
-         tzZj4IBKEqHjA8GfnYgyoOgfdKijbUSabdtzcTksopDiP8cWAABEF7euHCJgqeovO/IR
-         Wi9i1R5+Y5VdWepMyds8AyHGq6HKSYyC4axXzXxFhD0SRNnMCPJJMsx1m18SrTwduo2Y
-         M1SS9q7kaxT//LXgPzfxx3d1ddsvA87qNy7beBkJFuHbL1e3TEBDE5AXDalOMa09/K+1
-         pKtsBy3444X/cFH9HLU/GnP7KLIUFOuI/t7fJaxU2L43Hy6hlWtFbLta5EP7FPoW92Kb
-         eObw==
+        d=google.com; s=20260707; t=1796730961; x=1797335761; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=swb+OkoKrtT8NRknFgv3pk6KHwqVGdSCLjWKTu9I2eY=;
+        b=g2+q5TYiWL7ufIZ4zlhWDimxt9YqvnhveXWCXVEiy1kDVRPAa8XlgBIiKJNUoRFj5g
+         NcTCg9vW8kSa3dC7qjU/5y3O0Z7FBHSwhtxk/hO0G59zvEBo3WHFb4xzdY69G4s1/OXs
+         Ln8UDv7jqOJwWdXK2dwPC6InteNkwW0kUmKvwVVPHazs2b7q1P895WlzPBaOfovWmjI8
+         3dD7Rioq9I4IEoCDFyjsXOGk0QuUb5unwyepPfZ8RYuqh/O2tKCF015C7NXi9YwW8Ww1
+         sBFgtO22tL0F6OwxgQDtWQMFK88lNZH6geUOUy8EWvB6zB/yS50s5GGIZ8AK5N0/oJsa
+         fM7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796730735; x=1797335535;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+b3a70pYglOBlvj07Ppng/BD5kqyWN7A9UlUaA40jG8=;
-        b=PW6j0ASrUNaaqAa8smGabw5GgiCWqDQyWgI857dPFugw7R5fVWp+nAeAI2gP1T7fQW
-         BtaDKzj9nLXiOcmytNihXlQi3QaGva/1WNc3xPt3lxSDJnHJy96/JwJGE4J+L2Pi8509
-         CWpqKLT1M1X7+PTCLxedSL2f3t4AQaf0MJnrB7gpidZkS4E8QFIx+N4YAkIQPgQ1kO5M
-         R+0TlbpjeJqS7bFC/YETEk2pcODpHtT4ReyG2ziAAtKCQnTWv+YNfKY/I8PjYPKQN7Qy
-         Lj3SanAIBr3w/wYI4OruqaiG3F3f9h6oRuoZtKjaT1xzwowlxNnaGTZe4qfSuv5UA8OT
-         uw5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFr6t8PVvcjMIsJ1fCyulQZa+xD7NWL0IQlM8J8yHu7Sg5SIb8BrMKD411eYx+B4STzkT1gP8QWLIJd1dw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbt/bZgaEAYIiM1EakJoPPUOp/ZcnOlf4rz/P3P0iez6Lft/19
-	A82y4NYKmJ5tH/xYfc6fFEvgo5zno1eZ5Rq3opph6IdEIyiQcput7XuTpHybEmQyfuiKyB/qgFD
-	w0MxUnVqX6gvRrQ2Uhgc0e1CCMKWSypgLNY2DAJsl/s7bR1WeMZLCrFSdOG61WzDW67Y=
-X-Gm-Gg: AZFdTZcdyLq+iebTTeGICUw+ZFJk7OQvpvFivjzysufmLAIakKbU0ZhrgamAqqf1d1C
-	spv9lx8x7ZGuCexTGcchD7JfVHiBuHSUyDg1oLxHKP85SWGfZaQYL7Hk0Snk1ZX48Va6RN5IFWZ
-	WBAR3NXft63A2KtIM0ApOmTbJPzeLPw2KAq1v/9fA8GWwbEZDbRZeaRimufaHs5Yc1slFsI3c7N
-	MY7UKVI7Tqw2jXd785mN4xPzuv+r8DaivIE0tXT8SJqBCpn1acisqBKMlVJg7Es9/R+eD0I+hBO
-	zNlL6Jr7yc0h1v/Az6WcGK6yO5C7s38tZzgKO9NSUpNVJlHOOX0FhLA76mwqRUwJ0ZqvwyDNenI
-	s1HJd6HMowM1A8F0qf0zM3QaFhArPU1PEw8PJztU0WYQ8JhCGtVYq8CqUE2BMgfrZH7tERKnTB8
-	Bq
-X-Received: by 2002:a17:90b:5607:b0:3b5:728d:2d20 with SMTP id 98e67ed59e1d1-3b5e064d6c6mr11574563a91.50.1796730734920;
-        Tue, 08 Dec 2026 03:52:14 -0800 (PST)
-X-Received: by 2002:a17:90b:5607:b0:3b5:728d:2d20 with SMTP id 98e67ed59e1d1-3b5e064d6c6mr11574534a91.50.1796730734431;
-        Tue, 08 Dec 2026 03:52:14 -0800 (PST)
-Received: from [10.206.111.19] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bda8dfesm3909476a91.9.2026.12.08.03.52.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 03:52:14 -0800 (PST)
-Message-ID: <23a31075-d436-4ee3-8733-9b32ff8644f8@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 17:22:09 +0530
+        d=1e100.net; s=20260707; t=1796730961; x=1797335761;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=swb+OkoKrtT8NRknFgv3pk6KHwqVGdSCLjWKTu9I2eY=;
+        b=AKrRjJYxj8+31dSHAvHmij0UTsORWlY0Fz0uMOMk0z93o7esFr5tebNJk7A0n1TuRw
+         48vL67q4wJPs+5rdxgx7ScFVCibDsSGlEoJHIlncXfp/Trh1Y9pcgg6IoofLBuLc//EK
+         nPHSpt8KfY3f0QWN+iBf6H7ilNhw9Gl53EfqJEymhucieOCJ0jQwzEsJPGj0kYAHWcik
+         qfbiDexSS2wB9fVMoyveIsJxelU4E3r3OUgzWF+D+zjwJI+1c0dRCTphTXsC/ij5oILj
+         6LkbHW1xuMozY2fJt/cE1OoIkhrNXUqvhTklX9GK6k3FxmXfEzPHeji1cIrWm+N57gY7
+         fHfQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBHA+e3+FGxD9feTUYbENwCeFkbT5apc5diFSNf81dsUkBdQox+hfrg9Q40xvbAYdosLvDqVXbVmH42Js=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8KZ2HF8ObCKzGU+ZHxfLrTtLgM6i2k9Z4+9nd8RV9t7of+1yS
+	uXbvg5DZ2Q8pjuFYyp0SXlAQU9OVwSH0upAwEsaC5wzlPZeS8EzGa9G1qZkcLh6vzkgwoSrSFQq
+	L62z4doQAmw==
+X-Received: from ljbbf34.prod.google.com ([2002:a2e:aa22:0:b0:3af:f8fe:c9ab])
+ (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a2e:8a9c:0:b0:3b0:122:d148
+ with SMTP id 38308e7fff4ca-3b0040465f9mr29992901fa.2.1796730960860; Tue, 08
+ Dec 2026 03:56:00 -0800 (PST)
+Date: Tue,  8 Dec 2026 11:55:54 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,181 +75,186 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 02/10] arm64: dts: qcom: x1e80100: Add CAMSS block
- definition
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Lloyd Hazlett <lloyd.hazlett@gmail.com>,
-        Liviu Nicoara <lnicoara@thinkoid.org>
-References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
- <20261208-hamoa_evk-v4-2-dd77cb623734@oss.qualcomm.com>
-Content-Language: en-US
-From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-In-Reply-To: <20261208-hamoa_evk-v4-2-dd77cb623734@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: X6ZHeSJu_fp2MxWYTn3vGMwME5yYjxA8
-X-Authority-Analysis: v=2.4 cv=WZ+Z+EhX c=1 sm=1 tr=0 ts=6b17ef70 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=KKAkSRfTAAAA:8 a=pGLkceISAAAA:8 a=KOsBq0R2AAAA:8 a=EUspDBNiAAAA:8
- a=nLhauNp7qr2LbC_QPbUA:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
- a=cvBusfyB2V15izCimMoJ:22 a=p7IlednmDx7li90OXeev:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0MCBTYWx0ZWRfX7QjhZrKPqp53
- HKTGAoYiDjr/Wm320Dbb8aHxGMAkcbnaHwND94KHUT5b5pH0wbfPTQ98Bcxklwdl4EdkJYYAZq9
- 2wY17RADfQt0UbfUTYpH0kiDM+kwKuI=
-X-Proofpoint-GUID: X6ZHeSJu_fp2MxWYTn3vGMwME5yYjxA8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0MCBTYWx0ZWRfX0SRl7tHOoBaW
- Rw+diPH9r8E2wYnAUr+zMMbqfm8Jz150yPVqI1xEURkcxxAMZkEZEFDHRc/05IEL2ngNgNVaJfA
- ubf0ozVSuu2UNAvpxmCeEMn3q7M5Kg2cOuBklYsm8/UAFOfI6hQvo+PcBc62TUtFd6tvpwIcmtc
- jzEMK6svrRa4acem20vujZ0t6BBOKOzXVZyx49fNPaJwWbql8EId/kT1ej6KpdQjqO/mHrqvuxK
- ozSYg4Q74xmwaGp8rsFXR8gbUwEe1vPz2X6fH5wmyF2mFYVCAVXwoYHchrIWA0UHXYmoWTiPqLr
- uWUXbvz968M655pMrDKEmbPSfmkAaNI4QAWoZrDufj/enFcxcxjrTslYBjibCQ95rrIQ4YRko04
- ZXlCLS44OTQKpjRIFCcM1TuPAJ3cW90fBIHGcWuzTuj77zool5Ubuzuj9Tg7BS0CxBoA7ThO8mO
- XRIZwMPYPRtkO7vSQpA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 clxscore=1015 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080040
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208115556.3427527-1-dbalint@google.com>
+Subject: [PATCH v4 0/2] Introduce cros_ec power monitoring
+From: Daniel Balint <dbalint@google.com>
+To: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>, Benson Leung <bleung@chromium.org>, 
+	Tzung-Bi Shih <tzungbi@kernel.org>
+Cc: Guenter Roeck <groeck@chromium.org>, Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, 
+	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev, 
+	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Daniel Balint <dbalint@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+This series adds the ChromeOS EC On-Device Power Monitoring
+(cros_ec_pwrmon) driver to read onboard power-monitoring ADCs, such as
+PAC194x, wired through the embedded controller (EC).
 
+Several ChromeOS platforms are equipped with onboard ADCs connected to
+the EC via I2C. The driver interfaces with the EC via the existing
+EC_CMD_PWRMON host command API and EC_MKBP_EVENT_PWRMON events to manage
+ADC accumulation and expose per-rail accumulated energy through IIO
+energy channels and a triggered buffer. The driver is only loaded when
+EC_FEATURE_PWRMON is advertised by the EC.
 
-On 08-12-2026 15:53, Wenmeng Liu wrote:
-> From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> 
-> Add dtsi to describe the x1e80100 CAMSS block
-> 
-> 4 x CSIPHY
-> 3 x TPG
-> 2 x CSID
-> 2 x CSID Lite
-> 2 x IFE
-> 2 x IFE Lite
-> 
+This is a borderline case between IIO and hwmon. IIO is used rather than
+hwmon [1] because userspace queries all rails (up to 64) together as a
+coherent frame -- for example, to compare per-rail drain contributions
+across device-state transitions (such as screen on/off triggering a
+snapshot) and to correlate fine-grained ODPM frames with other
+timestamped system diagnostics for off-device per-process, per-rail
+energy attribution, where relative deltas across channels are as
+important as absolute values. Since a single EC latch and MKBP delivery
+takes non-trivial bus time, latching per sysfs read across 64 files
+would introduce significant inter-channel skid and redundant EC work.
+While driver-side caching in hwmon could avoid per-read latching, hwmon
+has neither an on-demand trigger ABI to force a fresh latch nor a
+timestamp ABI to report the actual latch time (or expose whether a read
+hit cached data or crossed a mid-sweep cache expiry), making IIO's
+explicit trigger, latch timestamp, and single buffer read a cleaner fit.
 
-Commit says 2 CSIDs, but DT describes CSID0-2. Should it say 3 CSIDs?
+Reference to detailed v1 discussion:
+[1] https://lore.kernel.org/linux-iio/20261120091022.1459658-1-dbalint@google.com/
 
-> Tested-by: Lloyd Hazlett <lloyd.hazlett@gmail.com>
-> Tested-by: Liviu Nicoara <lnicoara@thinkoid.org> # Dell XPS 13 9345
-> Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> [wenmeng: use RPMHPD_MX for csiphy4, which is in the MXA domain]
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/hamoa.dtsi | 370 ++++++++++++++++++++++++++++++++++++
->  1 file changed, 370 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
-> index bccc5781a76a5983c44a174d71e17d2ab848bbff..d941c1086c47b209dd87da1c16a61f0e676c2ea6 100644
-> --- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
-> @@ -668,6 +668,50 @@ smem_mem: smem@ffe00000 {
->  		};
->  	};
->  
-> +	csiphy_mxc_opp_table: opp-table-mxc {
-> +		compatible = "operating-points-v2";
-> +
-> +		opp-300000000 {
-> +			opp-hz = /bits/ 64 <300000000>;
-> +			required-opps = <&rpmhpd_opp_low_svs_d1>,
-> +					<&rpmhpd_opp_low_svs_d1>;
-> +		};
-> +
-> +		opp-400000000 {
-> +			opp-hz = /bits/ 64 <400000000>;
-> +			required-opps = <&rpmhpd_opp_low_svs>,
-> +					<&rpmhpd_opp_low_svs>;
-> +		};
-> +
-> +		opp-480000000 {
-> +			opp-hz = /bits/ 64 <480000000>;
-> +			required-opps = <&rpmhpd_opp_low_svs>,
-> +					<&rpmhpd_opp_low_svs>;
-> +		};
-> +	};
-> +
-> +	csiphy_mxa_opp_table: opp-table-mxa {
-> +		compatible = "operating-points-v2";
-> +
-> +		opp-300000000 {
-> +			opp-hz = /bits/ 64 <300000000>;
-> +			required-opps = <&rpmhpd_opp_low_svs_d1>,
-> +					<&rpmhpd_opp_low_svs_d1>;
-> +		};
-> +
-> +		opp-400000000 {
-> +			opp-hz = /bits/ 64 <400000000>;
-> +			required-opps = <&rpmhpd_opp_low_svs>,
-> +					<&rpmhpd_opp_low_svs_d1>;
-> +		};
-> +
-> +		opp-480000000 {
-> +			opp-hz = /bits/ 64 <480000000>;
-> +			required-opps = <&rpmhpd_opp_low_svs>,
-> +					<&rpmhpd_opp_low_svs_d1>;
-> +		};
-> +	};
-> +
->  	qup_opp_table_100mhz: opp-table-qup100mhz {
->  		compatible = "operating-points-v2";
->  
-> @@ -5823,6 +5867,332 @@ cci1_i2c1: i2c-bus@1 {
->  			};
->  		};
->  
-> +		camss: isp@acb7000 {
-> +			compatible = "qcom,x1e80100-camss";
-> +
-> +			reg = <0 0x0acb7000 0 0x2000>,
-> +			      <0 0x0acb9000 0 0x2000>,
-> +			      <0 0x0acbb000 0 0x2000>,
-> +			      <0 0x0acc6000 0 0x1000>,
-> +			      <0 0x0acca000 0 0x1000>,
-> +			      <0 0x0acb6000 0 0x1000>,
-> +			      <0 0x0ace4000 0 0x2000>,
-> +			      <0 0x0ace6000 0 0x2000>,
-> +			      <0 0x0ace8000 0 0x2000>,
-> +			      <0 0x0acec000 0 0x2000>,
-> +			      <0 0x0acf6000 0 0x1000>,
-> +			      <0 0x0acf7000 0 0x1000>,
-> +			      <0 0x0acf8000 0 0x1000>,
-> +			      <0 0x0ac62000 0 0xf000>,
-> +			      <0 0x0ac71000 0 0xf000>,
-> +			      <0 0x0acc7000 0 0x2000>,
-> +			      <0 0x0accb000 0 0x2000>;
-> +			reg-names = "csid0",
-> +				    "csid1",
-> +				    "csid2",
-> +				    "csid_lite0",
-> +				    "csid_lite1",
-> +				    "csid_wrapper",
-> +				    "csiphy0",
-> +				    "csiphy1",
-> +				    "csiphy2",
-> +				    "csiphy4",
-> +				    "csitpg0",
-> +				    "csitpg1",
-> +				    "csitpg2",
-> +				    "vfe0",
-> +				    "vfe1",
-> +				    "vfe_lite0",
-> +				    "vfe_lite1";
+Changes in v4:
+- Switched energy calculation to mul_u64_u64_div_u64().
+- Removed redundant st->lock mutex (and <linux/mutex.h>).
+- Documented inline that accumulated_energy is intentionally never
+  reset.
 
+Changes in v3:
+- Used IIO_DECLARE_BUFFER_WITH_TS() for the scan buffer in
+  struct cros_ec_pwrmon_state.
+- Replaced scoped_guard() with guard() in cros_ec_pwrmon_notify().
+- Switched devm_kcalloc() allocations to devm_kzalloc_objs().
+- Re-initialized struct ec_params_pwrmon and initialized
+  struct iio_chan_spec entries with compound literals in probe().
+
+Changes in v2:
+- Dropped v1 patch 1/3 ("platform/chrome: cros_ec: fix alignment of
+  ec_params_pwrmon"), already applied to chrome-platform/for-next
+  (346739bcdf65).
+- Replaced custom multi-value energy_value sysfs attribute and its ABI
+  doc with standard buffer-only IIO_ENERGY channels (.read_label, scale)
+  and an IIO triggered buffer with IIO_CHAN_SOFT_TIMESTAMP
+  (CLOCK_BOOTTIME); selected IIO_BUFFER and IIO_TRIGGERED_BUFFER in
+  Kconfig.
+- Replaced wait_queue_head_t with struct completion.
+- Grouped per-channel state into struct cros_ec_pwrmon_chan, and used
+  aligned_u64 scan buffer.
+- Switched EC host commands from legacy cros_ec_cmd_xfer_status() to
+  cros_ec_cmd(), which manages msg buffers and cleanup automatically.
+- Dropped redundant st->ec and st->msg fields, used local params/resp
+  variables instead of casts.
+- Added an event_size check in the MKBP notifier.
+- Fixed signed/unsigned energy integration and channel counting for
+  duplicate/out-of-range MKBP events; returned -EINVAL for missing
+  channel labels.
+- Switched probe error paths to dev_err_probe(), clamped channel count
+  with min(), hardcoded indio_dev->name to "cros-ec-pwrmon", switched to
+  devm_blocking_notifier_chain_register(), dropped direct
+  <linux/mod_devicetable.h> include, and used named initializer with
+  "{ }" sentinel in cros_ec_pwrmon_id[].
+- Capitalized "Load" in the mfd patch subject.
+
+Daniel Balint (2):
+  iio: adc: add cros_ec_pwrmon driver
+  mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
+
+ MAINTAINERS                      |   7 +
+ drivers/iio/adc/Kconfig          |  13 ++
+ drivers/iio/adc/Makefile         |   1 +
+ drivers/iio/adc/cros_ec_pwrmon.c | 366 +++++++++++++++++++++++++++++++
+ drivers/mfd/cros_ec_dev.c        |   9 +
+ 5 files changed, 396 insertions(+)
+ create mode 100644 drivers/iio/adc/cros_ec_pwrmon.c
+
+Interdiff against v3:
+diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwrmon.c
+index a477b1790394..7cf2561d75fd 100644
+--- a/drivers/iio/adc/cros_ec_pwrmon.c
++++ b/drivers/iio/adc/cros_ec_pwrmon.c
+@@ -17,7 +17,6 @@
+ #include <linux/math64.h>
+ #include <linux/minmax.h>
+ #include <linux/module.h>
+-#include <linux/mutex.h>
+ #include <linux/notifier.h>
+ #include <linux/platform_data/cros_ec_commands.h>
+ #include <linux/platform_data/cros_ec_proto.h>
+@@ -42,8 +41,6 @@ struct cros_ec_pwrmon_chan {
+ struct cros_ec_pwrmon_state {
+ 	struct device *dev;
+ 	struct cros_ec_dev *ec_dev;
+-	/* Serializes EC host commands and energy accumulation state */
+-	struct mutex lock;
+ 	/* Protects MKBP event results and collection state */
+ 	spinlock_t event_lock;
+ 	struct notifier_block notifier;
+@@ -153,9 +150,10 @@ static int cros_ec_pwrmon_latch(struct iio_dev *indio_dev, s64 *timestamp_ns)
+ 		if (st->chans[i].latched_power <= 0)
+ 			continue;
+ 
++		/* Cumulative energy in microjoules; intentionally never reset */
+ 		st->chans[i].accumulated_energy +=
+-			div_u64((u64)st->chans[i].latched_power * duration_ms,
+-				MSEC_PER_SEC);
++			mul_u64_u64_div_u64(st->chans[i].latched_power,
++					    duration_ms, MSEC_PER_SEC);
+ 	}
+ 
+ 	return 0;
+@@ -166,19 +164,16 @@ static irqreturn_t cros_ec_pwrmon_trigger_handler(int irq, void *p)
+ 	struct iio_poll_func *pf = p;
+ 	struct iio_dev *indio_dev = pf->indio_dev;
+ 	struct cros_ec_pwrmon_state *st = iio_priv(indio_dev);
++	unsigned int bit, j = 0;
+ 	s64 timestamp_ns;
+ 
+-	scoped_guard(mutex, &st->lock) {
+-		unsigned int bit, j = 0;
++	if (!cros_ec_pwrmon_latch(indio_dev, &timestamp_ns)) {
++		iio_for_each_active_channel(indio_dev, bit)
++			st->scan[j++] = st->chans[bit].accumulated_energy;
+ 
+-		if (!cros_ec_pwrmon_latch(indio_dev, &timestamp_ns)) {
+-			iio_for_each_active_channel(indio_dev, bit)
+-				st->scan[j++] = st->chans[bit].accumulated_energy;
+-
+-			iio_push_to_buffers_with_ts(indio_dev, st->scan,
+-						    sizeof(st->scan),
+-						    timestamp_ns);
+-		}
++		iio_push_to_buffers_with_ts(indio_dev, st->scan,
++					    sizeof(st->scan),
++					    timestamp_ns);
+ 	}
+ 
+ 	iio_trigger_notify_done(indio_dev->trig);
+@@ -228,8 +223,6 @@ static void cros_ec_pwrmon_stop(void *data)
+ 	};
+ 	int ret;
+ 
+-	guard(mutex)(&st->lock);
+-
+ 	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
+ 			  &params, sizeof(params), NULL, 0);
+ 	if (ret < 0)
+@@ -259,10 +252,6 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
+ 	spin_lock_init(&st->event_lock);
+ 	init_completion(&st->comp);
+ 
+-	ret = devm_mutex_init(dev, &st->lock);
+-	if (ret)
+-		return ret;
+-
+ 	/* Start power accumulators */
+ 	params = (struct ec_params_pwrmon) {
+ 		.cmd = EC_PWRMON_START,
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
-Regards,
-Nihal Kumar Gupta
+2.56.1.987.g2ec0ab4260-goog
 
