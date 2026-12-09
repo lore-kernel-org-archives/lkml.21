@@ -1,123 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796785475;
-	b=zsskatz+Sk8oQ5WxkyJNk2ryKsstXjSMKB3Ge5cMsOg0e7VE9l0hmWMxVaAzolHpOtXn
-	 OKrNvZd1cYA+OI39hmtOG1jvxUAepGwi3o2upQikSbT+ktD2PtPn56wbtaTyL4Sb5pIBi
-	 72UCE/d4dnJ9Wdt7vrC0OmLyEA0JJ1IFF0ViQadNI9ap4Gh9uHhbK6OXLL6Lu0mMiIIZ/
-	 a7AIDu5SCgPw5H2sz63NYmlZ7Q+cZApsasxxyQAmX83sD0VJYRARJ3o+YEXm/+0b/YjvP
-	 mviefWsv7CMuUenl00D6TBLoUGJZ5Z5Nu670U/AfVwE8x+irrNmMUsvADMHogXKmbfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785475;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796785480;
+	b=t/9/Vq2xLcPm+Dx0GtQgKLa80CJXfAdMQWnrfAyamZAe5+LpQGLg/sXxDoNNszUpPfyN
+	 TlrNrdj7LdLbgr9Hcj8ugYgVfth8HWNyMchZ6o8qGXYaxT/dfmrhdSS+TP5r838WfPtj5
+	 p6+ZY9ygvPb+1jRnwzHpZ9qJBtvewrIH5seNEujqchhR+ALAus3nf5bpA1bW/fCnDbLsg
+	 bmM2OFkFB9r7gp8NofOBv1gfS4DMCmRy2BZvVonER0v5BCZUIzUaGz/3BPW93tSbl8GHj
+	 jm7FD4Lkxb5kd+iO0yH9uhaMV/aooIUq6FTkEzMlgRekV/iKAC7Ei9mQ6McOG2d3eXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785480;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=syFnbw+d2swug1fwk3XFVBCYyzWfg7H7weJWIA3atvQ=;
-	b=N4RBAi32xS7pxd348jVqx32DaLw3InkAhMBLFhRnlIjdpqenG24/RWoKvOIfXqzBg1oB
-	 140qKWnkAkIf8i0TQ0PwQWW/L4dd19xGzmXTeXq9gJCf/MQVno1cDqqvNQk2EbF38mUC2
-	 ZKByokPjJtSwfs6dlj9lq+xrC1fkTLqo/yThdBkLNr+/BezR2xaQmgsgKAbgcslspzK1v
-	 jej5zr7GW6ps8PKVb0R+hGtZtTYo+QxPNnWP2fZNW+VxBr59dRUb0xQv8PopDVP4H53VH
-	 mnOsLVuWD3HlI02eUrE8DCO4abWlFl2nH9274T5ghvZaWlGGiHMVe3C7AmreqTCi0VQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	bh=fmHU3eL81FfEIe7CDZ11IvEESn1HRWuwozJ7SoEiGt0=;
+	b=aVVyhRB6UC/QmnJNgzoQEJBAfAPJ6B+qjWpQW1RxFo19E5seJBauLpWbnAWeBOXUX0NT
+	 aIjzYHJBZ/ybFk9x8iSvzgu6Vnhdx0LDMew8ytBg0Nzi9G1rC8EeH8Yvxh6pugJU0JQ16
+	 TzaB8yR0zIbAc0wo0hOHBRG8vcfuRTHbwSDnP4FcolmKOP5leLojWvKex8dNUIpOuevnD
+	 J7M0aU4tdaNsLjVI1AiDsOKk7v6WpEoEVslnb1zENh6qWrpbK1yxwloaLhTk6mZBfgx/i
+	 1qeOEu00AVwhInxFs8oXiiItAaslq3VsLhbSz49Aef+qCM4134Cql1TOrxNwtEdYfzQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYnHlFoW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I2V4MbAy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="b3j0/mlY";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fupa5piw;
+	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D25606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D25606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FE0606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:04:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46FE0606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYnHlFoW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I2V4MbAy
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KkEd03325700
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 03:04:34 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b3j0/mlY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fupa5piw
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Kl8Aj1263914
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 03:04:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	syFnbw+d2swug1fwk3XFVBCYyzWfg7H7weJWIA3atvQ=; b=mYnHlFoWYJMAFEpM
-	lvtivqHx4gXA/Im0JFjPoRKq4APvkt/FLocsWPCbOboyUmU1MY47NvSn4k9/5hdY
-	/U4ESkU7glRQu9t5K6lFOa20BgBfBgqSPDng0o1BO2TwXmr/hUxSfqbD6yG5aVwU
-	TrdbsEd6t2cANBI5xpQ3Ej+reKTILEhGTZHF6DDrod6hALqL9U1jtgF8ujcZg6J1
-	e/yXqguW/t3OZK1Lh95AoztuYOOvGoMJKUkzVpXsBLiUE8feQXnaWQlTcoVXaAIM
-	PhepVTRgPadLvapRvkCZ1zZzKqb+M4DRVxyetdC0O8x9xhMC4l0Len1Bqb8ePH4r
-	57LVrA==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh1ctu-1
+	fmHU3eL81FfEIe7CDZ11IvEESn1HRWuwozJ7SoEiGt0=; b=b3j0/mlYUJCFOkYz
+	/EF5arQchU9uVx8eUPianD9J6N51HKedd6h+HDGuQRGER7Cqqh8akEZYWb11S7GC
+	x0h2zsInuVKd5D3w0oRMSyN9gMchT6hgGYNy1+smi8qRKCi9khxtF4DMtxmDFyGG
+	vCNzBKSgmTR3J2ArwPJYah8fQDlDFs9GjhV0oLZLzIz1UaMqWTx2ZYaTFv5GTSzY
+	WVVrhU3pV7UGVgukn3y9GF3l0MXZP4eevO5Wl1D07AeQ2r3fO90vD5PcXL6kqRbo
+	fUprzkXsPWWYkN8SSvTpvgCC6eCc01mt9DPW9/vDge9SXNk76nK6l6nAmEkqqbQ6
+	XY3ggg==
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jekavawts-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:04:33 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b5f6a28d54so10064437b3.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:04:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796785473; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NTWaoGRTASLfH67xui2UHlEcwvIiKG0pG2TtJ5mzqUg4aj2mv6ZuDiFumkpGMcNjW1
-         4Igni6RaTKX4i+Ff0HcJZ8sCDuHj3usaCQ0+i/btp97IcJKDGHgcqCI56xHddd+npTez
-         YS1gobEo8qxyWQujdKsIWkDDZeVds3uyIq9MPvyFtcQt9lafNWYgNbGxyguC0RdbjDq+
-         GzwL2McSt8qr3+kkvjSSelHYoPXswOhnSagE/G6fNquLH7A9tBhbztsIda7Hg7JPxg62
-         fWK1vsDzJ+cu34c9n23rpwtWVYVPg9O986EgcqwBzSoQA6783odixA7kCVX8CJUs8lvE
-         r+Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=syFnbw+d2swug1fwk3XFVBCYyzWfg7H7weJWIA3atvQ=;
-        fh=xb45kAlEiHzXMfx4jgrdaljjyuTlj2w1htJKn8mOhlw=;
-        b=I0M2jnvPTZ9p5p69YsVR5hQCOdNdI0BaW5ZxUJzPdl225csdlqF9D0EJnjSK2qcB9e
-         Y6neW3PIHmlffrwCpeiHbCUsB7Xt65GGwnpMVoDpQfValk/5w7BNqTpfsMFNnyzNkHX5
-         eC9hQq3ZBNgJROHrb7HZzLrxoE+pMiHXDgniHLxHsjdAl3gWfdJd2AAV0m3gO02t+XlT
-         4CYMlrDAVaCeF6Lpw/R47V2D3yc4ulB8rdlXItk3ychZa29SujVVwztl2U4jWkQf2N3i
-         v28BBsoFFmWIIdyfGh5L+D4Okwcg28EJaauNNKHSh6Uqc8R/GSq4xC0/7Zw6CDFmh/Cl
-         SEmQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:04:39 +0000 (GMT)
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-923c0d7e5edso9386556d6.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:04:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796785473; x=1797390273; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=syFnbw+d2swug1fwk3XFVBCYyzWfg7H7weJWIA3atvQ=;
-        b=I2V4MbAySVm7e65R0XGHZ1f/QGd4CuuuaxbPRXecda5n4WqHr32pP5EXgCz7ydUxzd
-         2mUk0MOvxvU3OKeSSmydS6mAk8UC3LwVxx8KS4eKNdAwHZVdUdnFMHVMDB2J4jr4bEK3
-         i6zVsK3CaB981X0ePYIjg4ah9oBp9za3nURHbxCvPASdzpahq814hNtvkzs2I2p9+ZpY
-         t41EGcR/i2vSz7CEdqlSy+dVe9bJZb7n7YiL3uEudtWP8s03IRVhDwg6F65vRSrdwuF6
-         Xb/lIpqt/MzH+lhHSjPjDupNxF525d7hf69LbhVvuTfvZ7sfgtEpfeprlku3wVVq3JfN
-         APig==
+        d=oss.qualcomm.com; s=google; t=1796785478; x=1797390278; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fmHU3eL81FfEIe7CDZ11IvEESn1HRWuwozJ7SoEiGt0=;
+        b=fupa5piwEgSnk3zdrgkfzYTjMkpdrDjMs3rGbFXORkibqxUC8UJombrp3WWL1cN4cC
+         7xWODnTPy1fFxuznMHZzKa3kmpwUcNFZi2R0r1BQgrUx1b5Y7iZDF1igT6lKpJXvpVoQ
+         proUeRN18luxbVH1mqWT+tcaVDDOODguqjqnGDhHhik9v+YfpjQpZMyjf6Suvge/wGy+
+         XdkuRoboBRtg2pIWa9IUYqIQloZ32WPbpl4xO5a6H0lLi7EuWVKEf3149QOvcAIuVIsX
+         UoyLVH0xif52O6q6Nq5zawNJyaaxAEM/eKjlfdltppuSudD/jHtkMu3f9wR4BCSMT5L7
+         IezA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785473; x=1797390273;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796785478; x=1797390278;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=syFnbw+d2swug1fwk3XFVBCYyzWfg7H7weJWIA3atvQ=;
-        b=M4FTQMaylSzkwqqWpt+oKkZH5HEbLpM2xm3legCwa/a3+8iPSkHIBc1OR3WMIXjupR
-         9NQg+ZFnpAeh9ZI6BmdgOCiZ91mqaCLlEPU3mJAy/dlcoSMS9gKbwumxTN+z0hJs/5T9
-         CFP2urMrHXREn8ZhpCIO4HbmeAUyVIXcpnjQBhaQq/QeQN/QaIg/TwFUiM1cJrVC4t5O
-         Em6xfyoER1BKO1TxnC81FXtO8KYOdM1mtO4ypMF6+HbzJQnimk0LwA8bgTNOkffeE49S
-         Rm8XvhLEktjGGcB+PGwoCqXeOrnlLC5NlAPTDqPqy+vF6ngmHexC/GMxOSQqyxOOckm4
-         wjWw==
-X-Forwarded-Encrypted: i=1; AL+hErFcVZv39DnXpioa5MHVOMSizYC4ojg/ewMY3rpqlb2y3awN/0wDoq1XzUWIwh9znlQ8p1VGpg3cAYuXt+Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQVEUeBqqJbu68n3k7EBRsUsV8Hk8Jx7AOsP6QJl5qj676iK56
-	DvCaOFZgc5/IffywWPOcOru6aaj5touDxEwx8p04MnWjqt841KKfZcb09Ue1xfSJTxh1U5RAVxl
-	s1P/ZLq6lK3uUS0IcR68+grStKJF5P3JrGCzFMbai/0V8/HdbKPYaLLLlbE7Xzhxahr0cmZlysz
-	/WnCg6IKprL0ztFWL4Sw3UPr+YnSFXilb/tDOTNEUtaOPjC6Mjot19
-X-Gm-Gg: AZFdTZdXBVZPZj4znNMFDuKsdZk6LJUuQtmxI9jWV/EzM/puVgxFcEmRDCqEH9XN1Ei
-	+IBrJGrSU8xwKLpXVh1lMyWywvxjFE3ax6V0o+pEd2HsqRwI/bbn5t5/n1vx4DSAms+KmhmqIHW
-	GIsL0spSDzUw/kHqLsBJAxi6Pst8T2nezeDmLS+bkZ+cIerB2YIi+lO0CwLw==
-X-Received: by 2002:a05:690e:4891:10b0:67d:f3b7:4af1 with SMTP id 956f58d0204a3-6802daded0bmr238891d50.87.1796785472989;
-        Tue, 08 Dec 2026 19:04:32 -0800 (PST)
-X-Received: by 2002:a05:690e:4891:10b0:67d:f3b7:4af1 with SMTP id
- 956f58d0204a3-6802daded0bmr238884d50.87.1796785472522; Tue, 08 Dec 2026
- 19:04:32 -0800 (PST)
+        bh=fmHU3eL81FfEIe7CDZ11IvEESn1HRWuwozJ7SoEiGt0=;
+        b=n1x5vlYOtu45ZWXgtzD4x+Ksh/62+Soe+d2F2ihUvSHhUoDAND1XsRWMneVEr1FMxq
+         hxZrdfZ66ZnJqdKHBYbMA9kKYyV3X3v+YHqsFQYWDFtVo59vkaWfcqNz5tYJhe7+4N58
+         U6A1WTxgZQ3PjAjtfUYfsr2SHpR4PZe/N6cyYRAOPhpz3EsHyyL8Jw/Qpud/30c6bMdt
+         1WxRKH1wgwKl+9fHaOgSGyFeQpIRsJP6wTuw56FfFLgZcfNMGzUTsrU1WG4EiR0JnqC3
+         j/KtH0PdsT99+EYjeswMxCdhsVVlzdogdbPSshRsx3bCKlP4BZhAM3forFNKw4UFLzYX
+         Vqug==
+X-Forwarded-Encrypted: i=1; AL+hErFlt5KBivxaFh7N1P7n2bURznpSFzDmH07Yy2fj2veFbvPPJIvfF1Ej+7LQ897kLkYiZiF+J89SaX8dQC0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgoY5zP9y4DE+i/2bxOytatcjd9S9uo3EG6HeKkJi9k14uED9J
+	ienoKPpwGreTdR9OpOQlSUHFhadXWe1vm0OYel/UVIkFqOcopnZsysjevQ2X66PXVHV/OoHr/CD
+	ZQTPd1W63xw2tvZlPnI4Aj8cU8XBQne+sy0V+ujkgsBkD/71kCv9rQ4MWRF1ql5X0Vg0=
+X-Gm-Gg: AZFdTZf2r7B3em790LoQsOGVJ/7f0SOLmmGThlrFgytmCdy8uYGuW4IzKcOAecVjMfK
+	9whnUmzcu22k05XeU+pEtYhA+KbJRFDrWX7T3aCFyyQ0uZAygOPoAFwg7rBxGikpaaXkE+ZHBmi
+	k+CBG5EcV1oDyYH3lZ0xf0+UamAij1oIMBocrovfSEsjs9NJcShvaC93rJ8p7cFn05Pk+o01s6R
+	VjhPJZYbvAmGug9Q1XfF30pMy3PVQ/DH7BeDTxSy8poWKPkt3qxbH4/jxp3RCQVI4WE9zgmkRMp
+	x6wvETUz9bqrkbR+6W4K9J1m+vfY7MKuSV7gnknvDhXjppi8/jUD9ssEKHDdEl5lLIBKEFfAMJG
+	ZJajrpOx3M8JpJw0UNpPEbGfD3FhYYa8aLpZpF47I7VcG7jKixuV6xm1g0t6dnmNYQriuxpaJHC
+	OUEj/ZQ+mKVYz1ehFUwUjokbnGgHlP0Mav2w==
+X-Received: by 2002:a05:6214:1248:b0:921:d78f:93d0 with SMTP id 6a1803df08f44-923c3702932mr19675766d6.35.1796785478201;
+        Tue, 08 Dec 2026 19:04:38 -0800 (PST)
+X-Received: by 2002:a05:6214:1248:b0:921:d78f:93d0 with SMTP id 6a1803df08f44-923c3702932mr19675476d6.35.1796785477788;
+        Tue, 08 Dec 2026 19:04:37 -0800 (PST)
+Received: from [10.38.246.115] (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3126023sm8608316d6.12.2026.12.08.19.04.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 19:04:37 -0800 (PST)
+Message-ID: <ac549a6a-21f0-40f4-90ee-dc92cb805abc@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 11:04:31 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,182 +114,230 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
- <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com> <sashiko-outbox-256423@kernel.org>
-In-Reply-To: <sashiko-outbox-256423@kernel.org>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 11:04:21 +0800
-X-Gm-Features: Aa3M54pAiMD6iKKVJA5Ls4MCzI6j7flB27PQmLNRCPo0f2FBqHehLWaiC4AiM-o
-Message-ID: <CAPTcHHS7adzbmHY5KZV5nn6UC29xseOoHniHHFf8vN1pHk_vng@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
- timeout after safety error
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwOCBTYWx0ZWRfX9UwI5F/5QJlx
- esX/juSebI8LLPSd0hsDk+nDml5k8yZM9OZOCMKDIhCTxxEkEJbv/YmYITOTG7s2+ZqUAHXHW9y
- TDwSIaUEYsvpGd96xMM6eim5O7HkcEOPhMoP/1rDXE+k9NbWs3QpJDQ0c1qYFYA4cPwDxwX6MGB
- Yjkk/qekYjvQQbkYA1ajVQrJK+RNJ0FWydb6dNis4gtTpAgKWShHE5JeY+gLIZUg0X8OTegYVXE
- 3ez+sDLxFr5vUAdbj3gp1At002bBcVwVOmUFxsOSVDfrzX22jJzwQUoSuH6HWPv5+vKuFgwxZoQ
- 0YU+o3bwrI25L9xV8u/PnlEWtkyCz3ZOpjLLARw7q3uh1UL/AtCgfLcJr4UEvcfLc4mSfoyPbPT
- ZC8/9gYGaW/KPsHX/EXzqkQ7X7gBSX9+PHcl5r1QrIQjCkLcNEkXYVLK14zSAUJkMZD+uQ5MEhO
- 1nV0SQfRg9ub3LtiSAg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwOCBTYWx0ZWRfXxe9VwK/GO++p
- 0APVirT1dZmxmmggCNB05f3CDH88hURUd8QuD3UxOsusTUTuA478A1sI+CPwFYtxQV9QQC3K7f2
- feQN5owERXZjWZyY16yoNqEzqyd4vvQ=
-X-Proofpoint-GUID: e0xgkY2hvc53oxk_JCLFAAdYxprhsxHL
-X-Proofpoint-ORIG-GUID: e0xgkY2hvc53oxk_JCLFAAdYxprhsxHL
-X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b18c541 cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=M6qmq5F0La7KW_WvLhQA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=WgItmB6HBUc_1uVUp3mg:22
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 07/10] arm64: dts: qcom: purwa: Add camss node
+To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
+ <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
+ <063dcfe3-3dd6-427c-8754-78c7aece3e8a@linaro.org>
+From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+In-Reply-To: <063dcfe3-3dd6-427c-8754-78c7aece3e8a@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwOCBTYWx0ZWRfX0q14g9ZvNTVP
+ EeKfMJMXWIUDyWD9X8IE1tkogFJr8kbowmxSwbZpEmjE2ay4U+FJ9t4NS2UTIEtpUSDI9xfd5vf
+ kyUJqqntmAtQRcJJOMXiMcUgiNACSF1i4trPmh2N5labbUfALP3j9C1/subtU91uxhC0UkV392t
+ +HniFn62/BcICPuZkVAmHgnel9oKL4kyK8mD9PfyMvmEoCP4DT4e12pLDHqkBdkHn4gT+90kpQB
+ fxEE9Ox0xOWzOedD9TTys4PtnGWq6fYQU8INK3x/nrhQhLrfrAs8YfSwGgFDL3LcFtxMGh6b8ma
+ O6mpMRky71V/G880piMFCtYQ5f0LoBPxJ47crlbdgb6CN8nHXpIepwq+SW57uBU9KUAwOt/bsN7
+ +nApQtTzn8P8IHk6x7FYq08mg4/mkqw0nam4X29v+nap+fzdBICsrrE8Q/QlZ2xeFhD8Pp5XuN2
+ eRjQrDSOe+B3KKSezhw==
+X-Authority-Analysis: v=2.4 cv=YIMKWhGx c=1 sm=1 tr=0 ts=6b18c547 cx=c_pps
+ a=oc9J++0uMp73DTRD5QyR2A==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=2aKeeLi8BfuhIhXFTkwA:9 a=-2rmyTvOeeaioSOb:21
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22
+X-Proofpoint-GUID: zfWWoiUW_-EFusqbn1aGt0eAlGJSIjX8
+X-Proofpoint-ORIG-GUID: zfWWoiUW_-EFusqbn1aGt0eAlGJSIjX8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwOCBTYWx0ZWRfX/SKdocxc87aq
+ 9fylJqHNIgjOEnpmhWXq5MuNqCuTR6Hbh81LQ8K+EkLzU+51OXmA1dc5/Y8qYsgoK/r3j/nw7OY
+ ArPtWxn9ntI0qfOLfLyove9yyBucM1w=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 spamscore=0 clxscore=1015 impostorscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 priorityscore=1501
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090008
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 suspectscore=0
+ bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090008
 
-On Tue, Dec 8, 2026 at 8:14=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Low] net: stmmac: qcom-ethqos: Fixes tag cites wrong commit
->   5c2215167d12
-> - [Low] net: stmmac: qcom-ethqos: commit message cites wrong loopback
->   clear path
-> - [Low] net: stmmac: qcom-ethqos: redundant core_type check in
->   qcom_ethqos_probe()
-> - [Low] net: stmmac: qcom-ethqos: use stmmac_do_callback() in
->   qcom_ethqos_dma_reset()
-> --
->
-> commit 41f78021eb0a32b97cfebfe0f7e09c485a4969d9
-> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
->
-> > net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety erro=
-r
-> >
-> > After a functional safety error (TXUES), stmmac_reset_subtask() perform=
-s
-> > dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts do=
-wn
-> > the SerDes. When dev_open() calls stmmac_reset() shortly after
-> > serdes_powerup(), the external PHY has not yet recovered its CDR lock,
-> > so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
-> >
-> > Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
-> > before each DMA reset, providing an internal clock reference independen=
-t
-> > of the external PHY. The loopback is cleared by ethqos_fix_mac_speed()
-> > on subsequent link-up.
->
-> [Severity: Low]
-> Is this description of how loopback is cleared still accurate?
->
-> ethqos_fix_mac_speed() no longer exists, and neither
-> ethqos_fix_mac_speed_rgmii() nor ethqos_fix_mac_speed_sgmii() touches SGM=
-II
-> loopback.  Since 834c72ca306c ("net: stmmac: qcom-ethqos: move loopback
-> disable to .mac_finish()"), loopback is cleared in ethqos_mac_finish_serd=
-es()
-> via plat_dat->mac_finish rather than on link-up.
->
-Agree, the description should be updated based on the latest upstream code.
+Hi Vladimir,
+On 12/9/2026 7:16 AM, Vladimir Zapolskiy wrote:
+> On 12/8/26 12:23, Wenmeng Liu wrote:
+>> Add node for the X1P42100 camera subsystem.
+>>
+>> The X1P42100 CAMSS is a cut-down variant of the X1E80100 (Hamoa)
+>> CAMSS. Compared to X1E80100 it has:
+>> - 2 x CSIPHY (CSIPHY0 and CSIPHY4) instead of 4
+> 
+> CSIPHYs 0-5 clocks are found in the camcc-x1p42100.c driver,
+> please confirm that there is just two CSIPHYs on the Purwa SoC.
+> 
+> However X1E80100 CAMCC also provides 6 CSIPHY clocks...
+> 
 
-> > Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety=
- IRQ")
-> > Co-developed-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-> > Signed-off-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-> > Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
->
-> [Severity: Low]
-> Does the Fixes tag cite the right commit?  5c2215167d12 ("net: stmmac: Ad=
-d
-> driver support for common safety IRQ") only added common safety IRQ handl=
-ing
-> without touching dwmac-qcom-ethqos.c, and qcom_ethqos_set_sgmii_loopback(=
-)
-> did not exist there, which would break automated stable backports.
->
-> Should this cite 3c466d6537b9 ("net: stmmac: qcom-ethqos: enable SGMII
-> loopback during DMA reset on sa8775p-ride-r3") instead?
->
-Correct, should update to 3c466d6537b9 to avoid backports failures.
+As confirmed, X1P42100 only have 2 CSIPHYs.
 
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/=
-drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> > index d24509a4b4d7f..e1c8451d5371d 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> > @@ -632,6 +632,25 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_p=
-riv,
-> >       ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE=
-_SGMII);
-> >  }
-> >
-> > +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGM=
-II
-> > + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g.=
- after
-> > + * a safety error brings the link down). Without this loopback, the DM=
-A
-> > + * reset bit never auto-clears and the reset times out.
-> > + */
-> > +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
-> > +{
-> > +     struct plat_stmmacenet_data *plat =3D priv->plat;
-> > +     struct qcom_ethqos *ethqos =3D plat->bsp_priv;
-> > +
-> > +     qcom_ethqos_set_sgmii_loopback(ethqos, true);
-> > +     ethqos_set_func_clk_en(ethqos);
-> > +
-> > +     if (priv->hw->dma->reset)
-> > +             return priv->hw->dma->reset(priv->ioaddr);
-> > +
-> > +     return -EINVAL;
-> > +}
->
-> [Severity: Low]
-> Can this use stmmac_do_callback(priv, dma, reset, priv->ioaddr) instead o=
-f
-> dereferencing priv->hw->dma->reset directly?  That matches stmmac_reset()=
- in
-> hwif.c and also checks priv->hw->dma for NULL.
->
-Agree, this is more safe.
+>> - 1 x IFE instead of 2
+>>
+>> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+>> ---
+>>   arch/arm64/boot/dts/qcom/purwa.dtsi | 103 ++++++++++++++++++++++++++ 
+>> ++++++++++
+>>   1 file changed, 103 insertions(+)
+>>
+>> diff --git a/arch/arm64/boot/dts/qcom/purwa.dtsi b/arch/arm64/boot/ 
+>> dts/qcom/purwa.dtsi
+>> index 
+>> 4348dd3d1dc5909ed16fc8963c2ecdf90f9f05a3..1f37512cef5cef0b1dd94350a42a11481e40cc89 100644
+>> --- a/arch/arm64/boot/dts/qcom/purwa.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/purwa.dtsi
+>> @@ -9,6 +9,9 @@
+>>   #include <dt-bindings/clock/qcom,x1p42100-videocc.h>
+>>   /delete-node/ &bwmon_cluster0;
+>> +/delete-node/ &camss_csiphy1_in_port;
+>> +/delete-node/ &camss_csiphy2_in_port;
+>> +/delete-node/ &camss_csiphy4_in_port;
+>>   /delete-node/ &cluster_pd2;
+>>   /delete-node/ &cpu_map_cluster2;
+>>   /delete-node/ &cpu8;
+>> @@ -19,6 +22,8 @@
+>>   /delete-node/ &cpu_pd9;
+>>   /delete-node/ &cpu_pd10;
+>>   /delete-node/ &cpu_pd11;
+>> +/delete-node/ &csiphy1;
+>> +/delete-node/ &csiphy2;
+>>   /delete-node/ &gpu_opp_table;
+>>   /delete-node/ &gpu_speed_bin;
+>>   /delete-node/ &iris_opp_table;
+>> @@ -39,6 +44,104 @@
+>>   /delete-node/ &thermal_gpuss_6;
+>>   /delete-node/ &thermal_gpuss_7;
+>> +&camss {
+> 
+> There is no good reason to keep the Hamoa CAMSS device tree node and
+> then completely rewrite it.
+> 
+> Basically the single inherited property is status = "disabled";
+> 
+> Please delete &camss node and write the new one for Purwa, also it
+> will give much better description of camss_csiphyX_in_port nodes.
+> 
 
-> [ ... ]
->
-> > @@ -951,6 +970,8 @@ static int qcom_ethqos_probe(struct platform_device=
- *pdev)
-> >               plat_dat->serdes_powerup =3D qcom_ethqos_serdes_powerup;
-> >               plat_dat->serdes_powerdown  =3D qcom_ethqos_serdes_powerd=
-own;
-> >       }
-> > +     if (plat_dat->core_type =3D=3D DWMAC_CORE_GMAC4)
-> > +             plat_dat->fix_soc_reset =3D qcom_ethqos_dma_reset;
->
-> [Severity: Low]
-> Is this core_type check needed?  qcom_ethqos_probe() unconditionally sets
-> plat_dat->core_type =3D DWMAC_CORE_GMAC4 earlier in the same function, so
-> plat_dat->fix_soc_reset can be assigned unconditionally.
->
-Actually this is based on the considration that later we will have
-changes for XGMAC in dwmac-qcom-ethqos.c, that time the
-plat_dat->core_type can have different value based on the
-configuration, so this check(plat_dat->core_type =3D DWMAC_CORE_GMAC4)
-will be needed.
-But it's fine to remove this check from this patch and leave it to the
-later patch.
+Good catch! The node has indeed been almost entirely rewritten. I should 
+have removed it and added it back.
 
-pw-bot: cr
+>> +    compatible = "qcom,x1p42100-camss";
+>> +
+>> +    reg = <0 0x0acb7000 0 0x2000>,
+>> +          <0 0x0acb9000 0 0x2000>,
+>> +          <0 0x0acbb000 0 0x2000>,
+>> +          <0 0x0acc6000 0 0x1000>,
+>> +          <0 0x0acca000 0 0x1000>,
+>> +          <0 0x0acb6000 0 0x1000>,
+>> +          <0 0x0acf6000 0 0x1000>,
+>> +          <0 0x0acf7000 0 0x1000>,
+>> +          <0 0x0acf8000 0 0x1000>,
+>> +          <0 0x0ac62000 0 0xf000>,
+>> +          <0 0x0acc7000 0 0x1000>,
+>> +          <0 0x0accb000 0 0x1000>;
+>> +    reg-names = "csid0",
+>> +            "csid1",
+>> +            "csid2",
+>> +            "csid_lite0",
+>> +            "csid_lite1",
+>> +            "csid_wrapper",
+>> +            "csitpg0",
+>> +            "csitpg1",
+>> +            "csitpg2",
+>> +            "vfe0",
+> 
+> One IFE, but 3 CSID I/O regions, that's odd...
+> 
+> Does it make sense to remove the unused (and never tested?) CSIDs
+> from the scheme?
+> 
 
-Best Regards,
-Hongmei Xu
+Since the bindings and DTS describe the hardware, I think it makes sense 
+to keep them in the DTS, just like on Hamoa.
+>> +            "vfe_lite0",
+>> +            "vfe_lite1";
+>> +
+>> +    interrupts = <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>,
+>> +             <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>,
+>> +             <GIC_SPI 431 IRQ_TYPE_EDGE_RISING>,
+>> +             <GIC_SPI 468 IRQ_TYPE_EDGE_RISING>,
+>> +             <GIC_SPI 359 IRQ_TYPE_EDGE_RISING>,
+>> +             <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>,
+>> +             <GIC_SPI 469 IRQ_TYPE_EDGE_RISING>,
+>> +             <GIC_SPI 360 IRQ_TYPE_EDGE_RISING>;
+>> +    interrupt-names = "csid0",
+>> +              "csid1",
+>> +              "csid2",
+> 
+> Same comment as above.
+> 
+>> +              "csid_lite0",
+>> +              "csid_lite1",
+>> +              "vfe0",
+>> +              "vfe_lite0",
+>> +              "vfe_lite1";
+>> +
+>> +    clocks = <&camcc CAM_CC_CAMNOC_AXI_RT_CLK>,
+>> +         <&camcc CAM_CC_CPAS_AHB_CLK>,
+>> +         <&camcc CAM_CC_CPAS_FAST_AHB_CLK>,
+>> +         <&camcc CAM_CC_CPAS_IFE_0_CLK>,
+>> +         <&camcc CAM_CC_CPAS_IFE_LITE_CLK>,
+>> +         <&camcc CAM_CC_CSID_CLK>,
+>> +         <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
+>> +         <&gcc GCC_CAMERA_HF_AXI_CLK>,
+>> +         <&camcc CAM_CC_IFE_0_CLK>,
+>> +         <&camcc CAM_CC_IFE_0_FAST_AHB_CLK>,
+>> +         <&camcc CAM_CC_IFE_LITE_CLK>,
+>> +         <&camcc CAM_CC_IFE_LITE_AHB_CLK>,
+>> +         <&camcc CAM_CC_IFE_LITE_CPHY_RX_CLK>,
+>> +         <&camcc CAM_CC_IFE_LITE_CSID_CLK>;
+>> +    clock-names = "camnoc_rt_axi",
+>> +              "cpas_ahb",
+>> +              "cpas_fast_ahb",
+>> +              "cpas_vfe0",
+>> +              "cpas_vfe_lite",
+>> +              "csid",
+>> +              "csid_csiphy_rx",
+>> +              "gcc_axi_hf",
+>> +              "vfe0",
+>> +              "vfe0_fast_ahb",
+>> +              "vfe_lite",
+>> +              "vfe_lite_ahb",
+>> +              "vfe_lite_cphy_rx",
+>> +              "vfe_lite_csid";
+>> +
+>> +    interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
+>> +             &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
+>> +            <&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
+>> +             &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
+>> +    interconnect-names = "ahb",
+>> +                 "hf_mnoc";
+>> +
+>> +    iommus = <&apps_smmu 0x800 0x60>,
+>> +         <&apps_smmu 0x820 0x60>;
+>> +
+>> +    power-domains = <&camcc CAM_CC_IFE_0_GDSC>,
+>> +            <&camcc CAM_CC_TITAN_TOP_GDSC>;
+>> +    power-domain-names = "ife0",
+>> +                 "top";
+>> +
+>> +    status = "disabled";
+>> +
+>> +    ports {
+>> +        camss_csiphy4_in_port: port@1 {
+>> +            reg = <1>;
+>> +        };
+>> +    };
+>> +};
+>> +
+>>   &camcc {
+>>       compatible = "qcom,x1p42100-camcc";
+>>   };
+>>
+> 
+Thanks,
+Wenmeng
