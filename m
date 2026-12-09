@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796840551;
-	b=UCFYvYX3gmHgsZ43pNPZIWx+w6Zf8Occq1ZqareXbv7hoCQtWWiJDwM740/5MsfruVyU
-	 Fcy5dz4oAva5s6fL80kqnHwtFiB33gD26Oq3hl0MK/4shRnBTvoiiiuRL9cjBtCdtGHoR
-	 T4BFkjbCFgCclWKIqx5WQOgZNvEXgCrPNpRrjP1Ya3zAPm6kTxFBFI9PAF6H/UCm+7oGE
-	 fkBfx/fQaapPcFtRFDDKWuq4wy6QW/MPhhSgEM9ztZseR50wI9Su2s6o8bGE6yHqpO+/9
-	 yfeOYVAxTDHL/g8jHrmSwaLB+b+Tq+qf5u8wPgljc3wVxuBANQvD1hXrPuUilAe9jNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840551;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OFgSCOEj9uTOCqzuq/sA7WayqB4R/VX27Uhid9UWAhs=;
-	b=kZ+A1DyFJfoiC22I0oXIobRboi8IkrisbofO95mINpPy7MwngwkGlCXPBgcigeV71w+3
-	 asQwdjnB/iByq8eGaa2iWa+P6Ox6uqPyVBnr85P/9Mkx+V9sz6EkvlT/yA32QTRTXT8t3
-	 lZ59Af4YpAi/4yOHpcfkXyrvjEddxVj+Jkz/3IpNKsmJ4GLf0RvT2eQTV3BdM8FUeHyg1
-	 wli+EfRj24cIzECNWu+iEdZfvQcolpp+gWmDlZTXrQ7kKhbsfY1OlEW7PQc0rtfQG7MBS
-	 VngBTJd7/kJZOHDe29g60gfp46eY/gDYFzF4f6sC/3ORe3XLRd63/nYXwtq8JQDvxrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ynkk3uAE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.226
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796840728;
+	b=RB0DI9tuQB1U8ryFGrD290/GgXBru8UN15DgGlb3LFAN4N6MSzKzbQo1XGOfus3kHz7B
+	 6EgWOv0tjZYcczCdaMV92CPRIQvvbKFN4VwI4+jO0ABaQP5FE9hEfdQuaupHlyLI/JRzx
+	 OQxlQQLWNi/ee3jbzffwXakyqFAGwh0PLFPmhOHN3BgY1ZThNBbfd/Ej6m6kxbMCVRhvV
+	 8UE5Uw5e/UOL+L3DlzT7qlFx5YunZB2+VqiSai51pcssFILUKQRJ2V/aAlUkIgr3pTky4
+	 SVCiqN3gknuLUSJt8t835LENw5LIWpmpapiesXlORjdgs8ObgPj0E4UlE0/9tFyN4wQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840728;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
+	b=YhWZy5UKWcGnubS0iJPeweuMFBCbd0BS+ufRX2NW/7qshPGybKktMddjr46PHXRChlp+
+	 Z8eqmV1jDhW/9rXm378qkgNs7OypdzeCLOGGtrx/zWy5df9GhlsQFRGZIMRaZCAnYIeBU
+	 2S+R1x2ZyX7NsUaMXQAGXZQbgdLy6a+6Q3g65wwIGI6bgIp/MthvOhccSNOQx8LdvLhwF
+	 sbhk9yANK/T/3prUglPETy7eILuHGfnfZG1jkVEws0vD6me9iWDyq9lZZJBgkSYUvZwvS
+	 VVcDp77c2M9vE3pKf5Dy4ImN52KjLKbRAjdQK/GEGoMF27oV8zNgIMfnpKiQ7Rr0fiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YupB7HxI;
+	arc=none smtp.remote-ip=209.85.210.226
+Received: from mail-pf1-f226.google.com (mail-pf1-f226.google.com [209.85.210.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FB3606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:22:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1FB3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EEF606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:25:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08EEF606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ynkk3uAE
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55df91cf1e0so14291cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:22:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796840550; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SqhJ6kUplPDL9+1Uv2hYUJsYpWdGH2DQ7uWnprbIb6Sna/3aKYSKGXvf9llO7vhfKC
-         SR/XcLCDzZCkEVBLUj2ph0L83CUT71u6aTz5HQxRCCkem3v5EOXS0ev7/I17H+JlTCUQ
-         rv6vW4cxmsNxb7RgZxP04n1g1PeyERaTmiykEYzKG5AeuIIhb+3DtJVoPZG10G+v/pIM
-         DDHH9EROriE/FPBY9ls4f7pgpERAsZx2o/pXMzK2/ev/VVe5nglyFp0VwxV9V0UO32a6
-         rbQ0X0qNNtdZXB4WaIlqC+c/TsZcnlab2sFVIIZrMrjgpwr0NQMGUFYLGh33USteTGSP
-         lg8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=OFgSCOEj9uTOCqzuq/sA7WayqB4R/VX27Uhid9UWAhs=;
-        fh=DipdBFZAdvZ224Lph28RrBqkI/43RKPaqlBzXVkJXEw=;
-        b=V0ewtpKWYG9OeuGdKNit9cPlb3vnl4cs5tTvrd1+SPOJsr9NlBP5cdcT/sdHxx5xL8
-         8sGwZY1cf/YjYAHgTR1/4tZZdd/bCJF5fh1aztSanUFyzYMEcYSXhiZ+J79cmGZIHlWW
-         lZTnKY5HlxId4hjMgc45h5QhrBjjY7ww3Y5qh0AuHclBHuw393a7XNRmgFgJss/uq5dp
-         ooqhKs2R90SG0KLjPsVz9U1uPzKEp6/f5/1b2KUBNzLOLaWmrmSM4V2kYQnOoHWrLX5r
-         6qQSZ608ReWz09X+7pZlaCx1b/q23jArvTXmHenQWXXoK4IfB+3trWiVC/8AH9nanUHc
-         3Z3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796840550; x=1797445350; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OFgSCOEj9uTOCqzuq/sA7WayqB4R/VX27Uhid9UWAhs=;
-        b=Ynkk3uAEHqB5+XLMhCJm6sXI2crTOdLB9ZL9/JHtsngzTfc0cKm/8kstf9kJTjvvK1
-         Nofjr9lsY4O7VzXBh9BUYRyrelS21Wbt7Y6pVcxxeSvBux9V5umoDkEW2uPkp8AwFnOu
-         jnismlnMA9WGl9a1ddsjjbv+HNfUMuihzfWC7YlYUZx1/YMA5SG1t5xg/BDzavZcPGH2
-         sQ0UOSsnw7WReyQ0O2MC0wA3tgCp1Dv7ba99krpfxVN+7iVrmxMZ+FzSnVLWS/tClqoC
-         +hNOJ6flM6WO0D1zTTpF4no0Mm45JkJV/h0jFnQsppfhqqktbpVef7DTmKztRFMyf01w
-         omww==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YupB7HxI
+Received: by mail-pf1-f226.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so637673b3a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:25:27 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796840550; x=1797445350;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=1e100.net; s=20260707; t=1796840727; x=1797445527;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
+        b=E59coOrFA5VzRN6iPHzqo1721pux/GzqBLIEAOuWVVzqnhCVbxRbUGPmQohAccbIzQ
+         gMkz9tjpZkMO3sBwEoYR0GfPNPXQUZIbigBNdVvaFstSf/tHhiXAWzek9V+K6QuOQ22i
+         fYLind2JLN4ENizQGnH6eVmR3wA3gaHbBcamXzwUPWa0a3+rOXnd5GHKH3JsbEZW6tl9
+         S35klERgNybm/kpz26HD6xItULXhvUXje/Rksj28gPCSURsqkKuI2uAUSkeofQMALlrF
+         P6LUbS7p8PM2QIQG5jXP35H/ElNP8RKQSE6Q/eNWgUNbgWzTEhuE3u3RjI37FLB40FWw
+         8CVA==
+X-Forwarded-Encrypted: i=1; AL+hErEN8iJ9f6IyVGRpLxI/9OX510W6cpdWX+bUgQwSxDCFHmoH6e4Uc4Q6zMd/RLk4x/ApkQDL88NVETRW9Fg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGooy/Di/jZ8P+F3OBWzWZHu2Z5yVHmUvwxd1Q0jN5XLhcfkKHP
+	txnUAgQTCWsI5eIzGppolDPKbRR1dY8GCMY56XYNHf69ts78pZaWMmcrm/YIl3euSHN59GIk1ed
+	JFQH334dd/lq9kIQVSV8FdZPHozgHxsLA6sjQA564o5o4Iser40JDzbSB/LQBpNjHktqqnEohty
+	KEk8vIv4N2U4fAsA3IaFu7FvoFuiyTQ3IMn4f1grCQC8eSCFMLyAanZMrHJIvU/oCIqGxfNT0AU
+	DG3C3VFNbwJNQrQz+cXBNZg
+X-Gm-Gg: AZFdTZcJvY275ztwMn7G905GPv97NCRK45zqh02OL7XPiC4zHIUPIyzpbjJa3JHXCsx
+	7B9CLf9dPYBE62W22ngv0e4h9JbxeiYN+v3u74E4BLn5oorEHcAMG97DK71ZEy4EtcjRjZ/xTqb
+	yQPEXUWw5LusoKP5bXclnnC4z1j31Nj7AiKTEQbvNGrB2RSaES++ISl696brorkpQEcgNW4ZWks
+	sbBqJdv3cY+2aJHCLLi24qnQFfVlFYdnW7joBk2Ongv056PRiGcRIrkBSGXprU7u8WQ66GdXyUv
+	8OnXiIuncJ4viCT8IdQBH1eLxOjYPsJP15VhWCKz6Cj8BsySLfJ/lDvk3gQIjr/ZLDJHVkDHt4z
+	NPIa/Ea/npzyKMl+msWWCjx8bL9ansQHrhkTk4EkZe6lv1FrkGrnYGShqJTTiOzI2GL4fx+g1CQ
+	YMgjyc0v6P4mMLpXeK87RLbODGjitX33jx2XhLolYI+08=
+X-Received: by 2002:a17:90b:3c02:b0:3b7:e55b:c579 with SMTP id 98e67ed59e1d1-3b86f7335f4mr2925313a91.63.1796840727325;
+        Wed, 09 Dec 2026 10:25:27 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8707beebdsm851439a91.0.2026.12.09.10.25.26
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 09 Dec 2026 10:25:27 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f1f2fafeaso186559385a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:25:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796840726; x=1797445526; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OFgSCOEj9uTOCqzuq/sA7WayqB4R/VX27Uhid9UWAhs=;
-        b=UC3LEvKaG61w+8K8OdTI27EljNWBUTHhom2UpqgJPDfbhh7xx61BZ/rCWjpWDrAq3Y
-         nrFQL07ULMc2g7jd3SQzvGnB1LXpVm7ESKuaelO07Hz31H9zAZFrtLnodbeDB+T4GzRe
-         +DQ1/9/MFktqCi/dHinV5ReZrYtzUVyNB7RmoQiGCpdHEYbm7YlvTI4h2Tsh6FWpYk8Q
-         8UmkswoOcnwIhMN0wzKOXXpt8iwGCstxMltteLfhyuy2749cdvDj2E7Q5jtmSEHpKyIA
-         t/RWX4eIYxzgXT+qIPDThiJaLpmirKa0PAFlL1CzsJRnrAjkndzMO3/bTRjk6mVrpYTz
-         /CAg==
-X-Forwarded-Encrypted: i=1; AL+hErF40qBl+eOqn6QoPy01J8CCK/NGIbEnHDpfMEXcghl/XLCv05U5wtBMQ/ZbE1bW0WXaux4y4h9sXjDfyKM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFf9BqOKkDebrtno8HtyANZznEXkWEHsVAuKh12zMNWpYaO3GUt
-	FSFAw4IsGQCyJIW0viVOy6+KzjCeX0T0W8Sf5uQ17gIiNGal2yRbm+457WgVC2ZK+RosuxKSzEI
-	qTRLbxw9I8RkGDqo+SuK9Orr9xVPn4qrIPaV8y/uQ
-X-Gm-Gg: AZFdTZdmyZisvYDo9Q00wXkWgGZVzKlz33jzHHGSkxFq/BM+bjsMaWyZiShmap7cjjg
-	dmMVUuZOxjuyXPEqsX9yeykjsH7zesDnAMPW3yQhp4X43jGVqMkuGChG5FyO80SJXLAv1K/J4H+
-	oYib8SeBUiz+r5+emfsZrTStyHXnYT1B/EDOfUbRvyeT88yRp99+jqZuazAyGDCBAWtMtWqqVfC
-	o9u1F26N/eUcSowMKTLEgvOMIdwFavFTA473spmJdYnu3ooh1NoaGvr2wkvuaSLzyGMA6HB40cF
-	FM5V/EKVoidyA6epg27w4OBLDw/UoJQIEnBlV6UnVhgRxgNCPVsdN1LrLzDI2Q3ZVV+7YrMSM3Z
-	ZnuocaAeIPOoIuPkemGCTw5NC2ERaBlTX4LuBuWB7oE2PkR2kq2+Ozyth
-X-Received: by 2002:a05:622a:2281:b0:55e:3713:54d9 with SMTP id
- d75a77b69052e-55e8075b19amr11406691cf.31.1796840548448; Wed, 09 Dec 2026
- 10:22:28 -0800 (PST)
+        bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
+        b=YupB7HxIDsmuu3Kfl+AV6KC+MD5UOV/XQ9pyBHJVw/mDQ/pw+5mRmse6yuSf4g94FO
+         yarbkOflZAh2KW1ujXfIEWYYtG0TbeXA2hUX7gMcsx+9L1P0l3yaypYVaOhygvOVydcL
+         pZd9nOl9oQewS1SaZfICyLvwXth8svPOiWu4U=
+X-Forwarded-Encrypted: i=1; AL+hErEl9qYSQ9QNx8geaVIo5zH+eXy+bVgLomR+wVFTgeZ9N911Old+bOAUWZYeBzKZcdL5YGpNjY5cAhMdRN8=@vger.kernel.org
+X-Received: by 2002:a05:620a:4510:b0:949:569a:a3ed with SMTP id af79cd13be357-94ac2ebf635mr639851185a.1.1796840725744;
+        Wed, 09 Dec 2026 10:25:25 -0800 (PST)
+X-Received: by 2002:a05:620a:4510:b0:949:569a:a3ed with SMTP id af79cd13be357-94ac2ebf635mr639847085a.1.1796840725272;
+        Wed, 09 Dec 2026 10:25:25 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac4468542sm240166285a.37.2026.12.09.10.25.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 10:25:24 -0800 (PST)
+Message-ID: <be141b5c-cd67-4811-82ed-db16b90b1c41@broadcom.com>
+Date: Wed, 9 Dec 2026 10:25:21 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,143 +106,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260929232621.3745312-1-avagin@google.com> <20260929232621.3745312-2-avagin@google.com>
- <0131d36a-c5f2-4c3e-8559-998ef25f5efd@intel.com>
-In-Reply-To: <0131d36a-c5f2-4c3e-8559-998ef25f5efd@intel.com>
-From: Andrei Vagin <avagin@google.com>
-Date: Wed, 9 Dec 2026 10:22:15 -0800
-X-Gm-Features: Aa3M54phRv1yM4kgHhlu48vVdfZh0doMbmS7ihmqaebF1l8hTfKqj0PolKgEgF4
-Message-ID: <CAEWA0a5fKDaH1KbxrMTo_4ymyg7TuFgtA1UEzCtqCYJ-70yZNQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] x86/fpu: Allow restoring signal frames with larger xstate_size
-To: "Chang S. Bae" <chang.seok.bae@intel.com>
-Cc: Borislav Petkov <bp@alien8.de>, linux-kernel@vger.kernel.org, criu@lists.linux.dev, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, "H. Peter Anvin" <hpa@zytor.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/4] net: dsa: b53: Get reset GPIO from device
+ tree
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: netdev@vger.kernel.org, Jonas Gorski <jonas.gorski@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261207221352.64396-1-wafgo01@gmail.com>
+ <20261207221352.64396-3-wafgo01@gmail.com>
+ <2e1563ab-3833-4fa9-9ae6-341829d9516f@broadcom.com>
+ <20261209081407.26294-1-wafgo01@gmail.com>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261209081407.26294-1-wafgo01@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Wed, Dec 2, 2026 at 10:12=E2=80=AFAM Chang S. Bae <chang.seok.bae@intel.=
-com> wrote:
->
-> On 9/29/2026 4:26 PM, Andrei Vagin wrote:
-> > check_xstate_in_sigframe() currently enforces that fx_sw->xstate_size i=
-n
-> > the signal frame must not exceed the current task's fpstate->user_size.
-> > This prevents checkpoint/restore tools (such as CRIU) from migrating a
-> > process that was saved on a CPU with a larger set of enabled xstate
-> > features to a CPU with fewer features, even if the process did not
-> > actively use any of the unsupported features.
-> >
-> > Commit fd14edd82077 ("x86/fpu: Pre-fault only required size of xstate
-> > buffer") introduced validation in check_xstate_in_sigframe() to
-> > calculate the required buffer size from the intersection of
-> > fx_sw->xfeatures and fpstate->user_xfeatures, and to shrink
-> > fx_sw->xstate_size to that required size.
-> >
-> > Remove the fx_sw->xstate_size > fpstate->user_size check so that signal
-> > frames with a larger xstate_size can be restored when all active
-> > features are supported. Because fx_sw->xstate_size is no longer bounded
-> > by fpstate->user_size before reading the trailing FP_XSTATE_MAGIC2
-> > marker, check for unsigned overflow when comparing fx_sw->xstate_size
-> > against fx_sw->extended_size and use get_user() instead of __get_user()
-> > when reading FP_XSTATE_MAGIC2.
->
+On 12/9/26 00:14, Wadim Mueller wrote:
+> On 12/7/26 14:31, Florian Fainelli wrote:
+>> This is a pre-existing thing, but the GPIO could presumably be on a
+>> sleepable bus so we might need to convert this to
+>> gpiod_set_value_cansleep().
+> 
+> Yes. The reset runs from b53_setup(), so sleeping is fine there. I will
+> use gpiod_set_value_cansleep() and msleep() in v2.
 
-Hi Chang,
+Thanks!
 
-Thank you for the review.
+> 
+>> I was concerned this could introduce a regression on BCM47xx systems but
+>> those set GPIOF_OUT_INIT_HIGH and using gpiod_toggle_active_low() does
+>> what we would want.
+> 
+> Thanks for checking this.
+> 
+>> Since this switch is likely on a MDIO bus, the MDIO core can already
+>> claim a "reset-gpios" GPIO, can this conflict with your code here?
+> 
+> I think no. mdiobus_register_device() only gets the reset GPIO when
+> MDIO_DEVICE_FLAG_PHY is set. The switch is a plain mdio_device, so the
+> core does not touch it. mv88e6xxx also gets its "reset" GPIO in its own
+> probe. On my board /sys/kernel/debug/gpio shows only the b53 user.
 
-> I think this patch does three pieces of things:
->
->   1. __get_user() =3D> get_user()
->      Looks like 22a78a25438d2 ("Merge __{get,put}_user() removal branch")
->      has already made in mainline
->   2. Tighten the validation to reject untouched dynamic states as below
->   3. Then, relax the checker to allow a larger sigframe as explained
->      above
->
-> Logically, the stricter validation (2) prepares the ground for the
-> relaxation in (3). Would it make sense to split these changes?
-
-I think it makes sense. Will split it.
-
->
-> > When allowing a larger xstate_size, the kernel must still reject the
-> > signal frame (resulting in SIGSEGV) if the XSAVE header (xstate_bv)
-> > marks any unsupported feature as active. On the direct restore path,
-> > XRSTOR raises #GP if any bit in xstate_bv is 1 while the corresponding
-> > bit in XCR0 is 0, but this does not cover dynamically enabled features
-> > (such as AMX XFEATURE_XTILE_DATA) that are enabled in XCR0 while
-> > disabled for the task via MSR_IA32_XFD and fpstate->user_xfeatures.
-> > Because __restore_fpregs_from_user() masks xrestore_mask (EDX:EAX) with
-> > fpstate->user_xfeatures before executing XRSTOR (as kernel-mode XRSTOR
-> > must not trigger an XFD #NM trap), XRSTOR would ignore XFD-disabled
-> > components and silently drop their active state.
-> >
-> > Therefore, explicitly validate in check_xstate_in_sigframe() that
-> > xbuf->header.xfeatures (xstate_bv) only contains features present in th=
-e
-> > intersection of fx_sw->xfeatures and fpstate->user_xfeatures. A
-> > concurrent user-space modification of xbuf->header.xfeatures between
-> > this check and XRSTOR cannot compromise the kernel: the restore mask
-> > (EDX:EAX) is derived from the kernel copy of fx_sw and masked with
-> > fpstate->user_xfeatures, so XRSTOR will either fault with #GP (if a bit
-> > outside XCR0 is set) or ignore any bit not enabled in the restore mask
-> > without touching its memory area or raising a kernel-mode #NM.
-> ...
-> >
-> > +             /*
-> > +              * Reject XFD-disabled features present in XCR0 that XRST=
-OR
-> > +              * would otherwise ignore when masked out of EDX:EAX, as =
-well
-> > +              * as any other active features not in xfeatures. Concurr=
-ent
-> > +              * user-space changes after this check cannot affect the =
-kernel
-> > +              * because XRSTOR is masked with xfeatures.
-> > +              */
-> > +             if (xstate_bv & ~xfeatures)
-> > +                     return false;
->
-> I think this makes sense though, let me make sure the implications:
->
-> For migration, I remember you mentioned a #GP makes the failure
-> explicit. With this change, however, migration could instead fail
-> through silent state resetting, without a #GP. Then, this looks like
-> effectively establishing silent state loss as the behavior for this type
-> of migration failure going forward.
->
-> If so, perhaps better to document this limitation when migrating from a
-> CPU with more features to one with fewer features, including the
-> possibility of state being silently reset instead of #GP.
-
-I think it's the other way around.
-
-When the check fails, check_xstate_in_sigframe() returns false. Then
-fpu__restore_sig() fails, and rt_sigreturn() raises SIGSEGV. That's what
-the #GP leads to as well: XRSTOR fault other than #PF also makes
-fpu__restore_sig() fail. So the failure is still explicit.
-
-The silent reset is what happens today. A frame larger than
-fpstate->user_size fails the "xstate_size > user_size" test and goes to
-err_setfx, which restores FX/SSE only and returns success. For example,
-moving from a CPU with AVX-512 to one without:
-
-  frame                          before               after
-  ----------------------------   ------------------   -------------------
-  inactive features the target   FX-only restore,     full restore
-  lacks                          silently reset
-
-  active feature the target      FX-only restore,     SIGSEGV
-  lacks                          silently reset
-
-  XTILE_DATA active, not         FX-only restore,     SIGSEGV
-  enabled for the thread         silently reset
-
-So this patch replaces the silent fallback with either a full restore or
-SIGSEGV.
-
-Thanks,
-Andrei
+Ah indeed, thanks for the reminder.
+-- 
+Florian
