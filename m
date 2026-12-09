@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837603;
-	b=4QWCtnT0nXLyxEWswNwLdxQchxruKFvKhIuya9PrKi1k0wVPoOBzxVq2DALLPuApp1/i
-	 QCGLCfRtOqLdLzw7j2XUmyWIqVzs5v3PguS98oR911tuwKo6rMFxHTt0xIpM00E9j+pyy
-	 PEMoG8981ZRr5nLM6B73ruyToiRt4xjFgAIJZBv26k803P3FdJTwdYrHajp2FoBYNb6kk
-	 SpOx80UvAK/Eq/m2VogQqBIMIbre1WQDVUFHtoldPKeRcMJqOycbewguxisqRcF+gM3fv
-	 on0O5ZoMA85gxDJOlQhiALazbch7JcjR8yzOqhHreF3HDcZjiWyQavePQe20Bq2HHKQ==
+	t=1796837613;
+	b=IhDUhz+FBCOEyh9UxyLdoD3OJPzzVI8VJI/sEGtyVqJ73kglSARV1nUTm6wJHHaQKUgF
+	 ht9Igabt+goDKDkk9vBLiKBsPPRikhPXTzdQ1NfF05YE60Czisv7AmVrldUnxMfwULx8H
+	 eDuKlouhtE8jXQPnCsmMTzHvfrSLJxADhfz6nSONUgAcokEfB6Y7JR6YMsOxHE/ARghPe
+	 oeMDSa9l72DIAPjzhjCUG3BW9Do8TProxPOV+hd8kPJe5c6bzxmmoUErDDXgUNjRgIYLN
+	 QdD2pKkbaslNrw8Z9COj7DCOWirFcA4Y8KDqaytuzAr+KPuI8VPp9zPcLkSnemSEzWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837613;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=VB7ww/q4PoJJ31m2h1rpTt30pGraVaxkQM0jF+sW/pQ=;
-	b=Y+0FL8TyAZBhajpnvJDxZonj3T7Dw19LpvauNZyQf/hP27VwMCeEYMAoFf+fBbdQqIUb
-	 0Roi4Jv0X/FHjell8ogPIDHS5Y4PAT8urJYlQ2vAk7tI3LxJcIYRPXmT1WwfhGkejZI0Y
-	 ij9BlXxZJtO6ZR6ePfiZf9Dfj7Uk3citZhB2Tq/6T84tv3A9Bvk26j4X+Bi5AAnQjGwga
-	 xL7RoOdv/2v/qbm0rNrBSWD+1s1kjQmAThPQeGefDBiIkC7vl8p5jZ9OK9JRujjS/vAHD
-	 vq2kRJkewfMWEqt+5F+qRK+FhIWZlElTBJlpq9rQwj+6wmU/BkjjdBTZ/agX9gLhvJw==
+	bh=BqzdNvQ4m3aaXBpLaMXjht27HMxhOu8FJp7lkXc++uA=;
+	b=uiK0wXoB/TuLhhAue96tYpg2Vc2bsdAv8A5ho4ud0ONyDaOgwXolBmHhU8uq3mSQEg03
+	 i1/Q+iRVh/g2v0l8VkSX8ZB1Qhp9gTAYmAQc0s+tSrBXDiN7jM0Vnnt96Pkh79mQ3GEwI
+	 QRQxxXlfqmmsfDg10j3D2K68UwVXm8eqMj1NNsRSFjJUNTUbF0+FDHCvn83bMsljPOR0y
+	 mB781wXntoESfLhQ77KVajxB+7r5bUqDFYGamGIn5t3PEpjpZJ7sY4nF3TvXapUSZJi2R
+	 /TfCcI7VGgrHyQVOHJzy9WvYO1Kyf1HM41LnD4fHso2RFhs7/etJIKdpHZbapBeVRgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLZSp1kO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jDVle8W/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA40A606A688;
-	Wed,  9 Dec 2026 17:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB6A606A682;
+	Wed,  9 Dec 2026 17:33:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLZSp1kO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 765531F0092B;
-	Wed,  9 Dec 2026 17:33:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDVle8W/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FFA81F0092B;
+	Wed,  9 Dec 2026 17:33:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837603;
-	bh=VB7ww/q4PoJJ31m2h1rpTt30pGraVaxkQM0jF+sW/pQ=;
+	s=k20260515; t=1796837613;
+	bh=BqzdNvQ4m3aaXBpLaMXjht27HMxhOu8FJp7lkXc++uA=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=aLZSp1kOyP6rbJZyXE5EFTGttCm7EXel9GscthLjnUhpH5j8DW/uNOqHFNeBXit9M
-	 yUhsM/qIOi9DGmi5a/STNouvOO8lRXqFgfCgKWlv2St6lsfZmgMQDV6DlHUxAewFCV
-	 iRTPV4fVwcOL2T1yp9PA7Uxe5LPvtzN5dj7fT3nwJvHtCESSHnPE04N+l7yXUEENa+
-	 u11zFtMNN3fRNfAiCMPVAGxeGa51mdF/IdexejvRu+UkEFJc46tvyRdm+Wk0cHQ+FI
-	 J1BccurWqa+FAyWNoz52GKWgaYT+HO7i05Y07uJh5s4dopm9vvJW4vrpzA5Sk1fcj3
-	 msjnjHr25vrTQ==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Jayaraj Devaraj <jayarajdmit@gmail.com>
-Cc: Paul Walmsley <pjw@kernel.org>, Greentime Hu <greentime.hu@sifive.com>, 
- Samuel Holland <samuel.holland@sifive.com>, Rob Herring <robh@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, linux-pci@vger.kernel.org, 
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261201191158.34811-1-jayarajdmit@gmail.com>
-References: <20261201191158.34811-1-jayarajdmit@gmail.com>
-Subject: Re: [PATCH v2] PCI: fu740: Disable pcie_aux clock if reset
- deassert fails
-Message-Id: <179683759883.687836.17509054155234043473.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:03:18 +0530
+	b=jDVle8W/7piU0wAQXYWjeaYwRlhcGLn+lI2K3OhXOsSOOjm5sq+zH8sHzEO8F7zPn
+	 /rgVdKUBe2OCY5OqYUaIYcKpCQB4dDpLGcNMEuY6dpCVRg8tY0rbuVZNj+2GYvCEvp
+	 WKTDSfmSndR1dqaeoASSEfUn4Qht49nOGsG3H+elUsRW0rOLpZtkgK0hat/O4nSVxR
+	 jOSX73lBLKEd8R0zDFbY0mfpjMQPOX/kusKgmVRbZ1l1tU/n7aJ1XEE0sT0laqUlsS
+	 Tmwk4EutKwAbP+rNDqvf2cxNpGdyi1qlnCQiWCULalSlwl7wYdaoAI6gsYrBfnyDbF
+	 8dgc0oZxahy0w==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Priyanka Mani <priyankamani2100@gmail.com>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Florian Eckert <fe@dev.tdt.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+References: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+Subject: Re: (subset) [PATCH] leds: ledtrig-tty: Fix memory leak in
+ ttyname_store() on timeout
+Message-Id: <179683760941.8380.5589291575605282993.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:33:29 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,26 +64,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+X-Mailer: b4 0.17-dev-80538
 
-
-On Wed, 02 Dec 2026 00:41:58 +0530, Jayaraj Devaraj wrote:
-> fu740_pcie_host_init() enables the pcie_aux clock and then returns
-> without disabling it if reset_control_deassert() fails, leaving the
-> clock enabled on the error path.
+On Mon, 30 Nov 2026 07:59:50 +0000, Priyanka Mani wrote:
+> ttyname_store() duplicates the user supplied name with kmemdup_nul()
+> before waiting for the trigger work to complete. If the wait times out,
+> the function returns -ETIMEDOUT without freeing the duplicated name, so
+> every timed out write to the ttyname attribute leaks that buffer.
 > 
-> Disable the clock before returning the error.
-> 
+> Free the buffer before returning on the error path.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: fu740: Disable pcie_aux clock if reset deassert fails
-      commit: 9779dddf67cc6886d556504c7250cf0e95a1a963
+[1/1] leds: ledtrig-tty: Fix memory leak in ttyname_store() on timeout
+      https://git.kernel.org/lee/leds/c/78dade4e33cb
 
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
+--
+Lee Jones [李琼斯]
 
