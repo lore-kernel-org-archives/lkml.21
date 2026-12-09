@@ -1,102 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825778;
-	b=c9WDaauE7u96dYEep4x2SsMvkAwSy7IwmHiWTDwjIzviOm+w1KywytCllMhcYjDH/yTY
-	 nLrS40olUvpa84Ir3WgDvUTZoV8zVl7QQvBYTkKb2df1MnfdoNbGzlHVlMwT27Kh44uxA
-	 GyYR95hVma9Fc9E1TVhFaP068KymjyxnGfUToyKUpbJNARMPLlE2hucwTLjXyicZFhnP5
-	 INDIkQMfnRRyD3CE4+NLiXIOQML+JMASLbRXdBMRuab++Sw7nPMRFCvvMOy11MopUxJcl
-	 TBHrFe4812VAvikGF8J3thtIzx/sacpuqC8XM4wmYO7ErHrDM2SF7BSVszi18sHOLEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825778;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-	b=l21HVRy6eFUseLrnCsRLT/sZ3HUIPnARiLfOQOgzpnoTgkS2OG4+/dLGirDWALmMQ+Ok
-	 IAJvV7c8a9muWV7ijH0AhD3lvGEU3w0SJ/v7aXM0Z9QgeDHo8zjw6tUaTJp9oohEvyhhC
-	 tkwDInuD4mD0nG0Vq8jD3B/sWn3PJ4+v3ckxuZIlNGsPuAb9RF8zM5vOmfvQKgn1Gfl9N
-	 wsza/tnLu9iaEqKh4S+vyLnTDnZF8fpZ4X9JKVvYjFmkHI89M/XoJyR5gl0k9rUqTZgqi
-	 tJ+aS4lwNdgpOBYACZZj13cMxgqJAXDViXBBBkuc8SiMiICZCx6aGx1tSZjsijvFijg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="A8/+blKK";
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.85
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796825782;
+	b=BeY/g6s39xNBAxc8m37Mm8w+wPs7EIkz3I1CIjHwRmdEd92+NRcaynroCLWkA7t8MSoI
+	 jWpQGdF1b/BxT5SpXaypev5+a/8tNLK/chP2beMZwpa2qEWw65PWB8PcFYHcGvYwioNp6
+	 rtYPzIpWgd1nWKuiH4KwI+ZKoSQ/HDhrD5hNrYa+ZaxSjbCBoWZUWds2zVnxTG2NzbPIF
+	 mD03To/l07R2txhJEk/WNAG/8FTg+btHUcuJYwLDVTn6osiacUGX02AVBpp/q3Z+5kVuM
+	 NMa807RbDJW9JSNCCPZez0BFgKKl3+QPIFZGuFtqVF32u+q6YXxWkVoe3XUInWMDp8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825782;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DWlw8VeaUnwJB3YFiqoEyEbTSHMglZi7fa9PE7dVxdw=;
+	b=maaC+7ru23Z9ixuV4LjYElNE4ro8hOA0k5pN8bYN5eUUS8DwHtQHI3rGr0+VH/lbYLDU
+	 X6+VinSvf2l3DmlZNlAlrjCQtRdkxaTOJc/2fFrVfw5c3q/FHIHrbQ/+FdrFBN0FVFqgy
+	 BueRKzk9ahIB48rx+2YVpgiGkVUjs3Dzwo1k19fucoU/u4HenoGxrI88eOPuRB0Jw+G/w
+	 HWNtPaiG4yIzcC6VJDBYkrmGOGpOvEpYlrQvAQVHsSvfk0jpBg9ByiFyjZubOCUi7hf1p
+	 Dl/iCXelk2ZzpaZ1uhle4NMOKhzVjjhdi/hoZrS6ESBpSPQ1KOle39ScPDksRqJxAQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=W1k9onoS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.85
+Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020085.outbound.protection.outlook.com [52.101.189.85])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56131606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56131606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D3C606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:16:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D3C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A8/+blKK
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so7043175e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:16:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796825776; x=1797430576; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-        b=A8/+blKKSlkyplg9SWS3gY/nRkoSkbtQIOZeEjs3RzWLFANmfxyoO6uGkSiemqlJ9R
-         EgMdjpyNltcm5piZht7QVHQbxyiHsf719xtFaYsfjy9Eopz7B+ZHIcqcnmVmR0BVlFxH
-         hfYSQQkjDn3wrccZu9FhmkITgWDacoAmQwBRnRfPTPya+yi28hMR1eBGB2xG2VhsA3aT
-         b1Se5UyWZAy2wOfnWlZdY/s8gsePpE+79/9Lm1HL2DfdlExbtVDWM6dAkqNLHPjp6+ew
-         j2jTtsCz8CyRegA7516eOuagylAgs32XqFf4ta+lVJwBb4Gi0Xhh3qaIJz10D3k+zoLi
-         1wrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825776; x=1797430576;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-        b=u3tQw5WWQibTK8Db/VI9gQqFNY9FvnHWWS8dyzv9WV0eHI/CDawDL8s3v0myLjw/Wy
-         8dvYUfAxx07AESQ2ahXl3nW2YFiUDAOADgCob5KAy+TKiZrNmU1Vt4bvl2LofMz0poSq
-         VCdLXz9JaYn1ircQA5AwsFqZt5N7oFj/aUsrskUgxUW6kaaD87ljQpkhjOv+xenjIY55
-         lDSWU+jVNNeadcsWU1PhhznlE4t9mBzeV3i7WQ8gpMj/ryebzcQgFyGfURNhVS1F7jbw
-         DKmuKBRKpNO2jms1TRoZ5JBdco/qijfsq4eod6EOuasCCahCK6uYLnvsnZosXzqQb9ub
-         9Ppw==
-X-Forwarded-Encrypted: i=1; AL+hErGW3MTHex/qWl3nZ5CXI6r+TyM5TjMlsDFFDko9z4vzn6TiLVBlXyIUjX5IXf6kyrC+MLi5TbTGwpAlv7I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RKugjhqhBRrCkXIQgrEkeKCR1AB0mjyG1SgTRAwxq6nu07ceF
-	fz0CMJD6GU1cIiW2xiICH7EL17JRCDJmqVN4QQPUN5AzCIu7ARIHsmww1EfVs4soWdedTVrERB3
-	ddMKo
-X-Gm-Gg: AZFdTZfn6qSLcgIxMywuHJkFiqf6N+K7PdROtu9ruCsblFuv+AR4TaOuM6x2Y9JeH+T
-	v4bCVTVCSDviINhn1cZOoNC4c5bgTplanOqa4IcYqeb4BOPlSpOvIi4ItyDwaWUmpwWLF5iLtn8
-	Aq0CkOaNT6EoGv1kF2T7lq+Ji1ouFOd50YMF5egD3y++2v1PUIDyPj+nSA/FWUWSzlOWoGOSlM1
-	n++u6LPAIyCx0UA0huH2jrfiD7f/SC5OkYXevonSzYdiYDmFV6+xCq6XYhwLNhlnKJlJ9di2zVx
-	rYIERtJSyDQg36AecBHtqffSD9cOEgjcleazWvOANplqUpknUmR8RrLIBzm+mmFVXV/Xl9nqpXe
-	yAySN+awbFhVdMbAqcU4RXlKcQB8Rt+ZYubFmO2As+6y6vGHZ+XS4mAk3ucdXvsJDrhoqwpCDtL
-	rytzhrX2cQDh14QTbx0XsyXhmghXyMsAaMBMUoWsau7bMsmFwSb5h4cDV7+jFxDRbrYkpsGh81y
-	InEpIt84B1kv6UnwqtykGJDY2sN3ywC4E+Ip6fZ04+YQafSFWK8SvaIxzORD131zyEhlDd3sVUt
-	fWUFSkdJqRqCUBXulcqR+hwBiDP/9mOioSHfoaPrnbfWFKnO
-X-Received: by 2002:a05:600c:3507:b0:4bb:71c1:3ca6 with SMTP id 5b1f17b1804b1-4bc0ed1d19bmr56245275e9.21.1796825775729;
-        Wed, 09 Dec 2026 06:16:15 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11ceaa10sm37681055e9.6.2026.12.09.06.16.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:16:15 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Lee Jones <lee@kernel.org>, broonie@kernel.org
-Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Hans de Goede
- <hansg@kernel.org>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- linux-sunxi@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>, Conor
- Dooley <conor.dooley@microchip.com>
-Subject: Re: [GIT PULL] Immutable branch between MFD and Regulator due for
- the v7.5 merge window
-In-Reply-To: <20261209083310.GG12361@kernel.org>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
- <20261209083310.GG12361@kernel.org>
-Date: Wed, 09 Dec 2026 15:16:14 +0100
-Message-ID: <1jy09ybkup.fsf@starbuckisacylon.baylibre.com>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=W1k9onoS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wWJVsRMqD60O+oFEnpLwjng53QuOARhpAqls7GZqoAy1MqcMBmv9EwQAdJudlwZLk8O7059u4NNWLLissFMSPOxAh4lHSGU6JoALRvnjz1DhI/cQW2t4bwqWOsWEnBcTfVjnSsDk8kQ2slSfLLT7Af0FBGyWpnE3oaabiPEPFM3ldCna6f4mCt+8mUTo3sM0v2Bmv8SD8WY8d9XuCepRv08GVHdl4ggw/h1AKmUVhnHjwpf/K+z7Ee9+j0j04g/YKpfuhfzCld3KDMmINIyhEOm2vV0Ae7eWBaYwfnzSBAJxzqZHmBfrq/AdnDIyWZYdWi85sI6YwaV0eBuobp6tVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DWlw8VeaUnwJB3YFiqoEyEbTSHMglZi7fa9PE7dVxdw=;
+ b=CLauJmpzEHk9CYs0DW74sujUV4/IxDjiv0InLDvtyZyyXaaSejjr0Ven/dea9ODfZeq9LMHe6eN8PN6RTaERGmfFlO1kDo5/DkByR/umPuTFKOg1iU0ThIZjXDN+S38FvBm051hjB3gvi4UNMYH7jY9+6L6ZBd48WiQREmSFbnfYNma6697OUtUyX2WtZGHNOYGdjYUicfOwQeqdWpj92JMhlzhrU8QpaBgmbfnES1ytSOYPB9IzuJowGXFqEfpVZfqSbZXZQBMpH5tEcz9BgPKlaD/gH9ytAmEVwfos6lv0RMudfs0SBF+fUtuex/8v/0zwMPuaSSU7PL5LOAhsEw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DWlw8VeaUnwJB3YFiqoEyEbTSHMglZi7fa9PE7dVxdw=;
+ b=W1k9onoSVLkKUk1wcCw8Yhis/3BklGCQyRrwPzZMWHQGxT90ocft0nrj+UYWwR7prCekDr3D+Z2179xwGSRPDARSbYGp1mTPqtN4ovoKQduOmAsANOm6mTvNzq0twgFUfLeq1242pyuxGJilffHS/Y051Jtr+/UcXE5DO0m54mg87ujJtMQiJCi3E9Em9OK52GkFTOSl+lWg7TFd9Q3R6BfJJaauiMLXqdIYPI/H3WDgo/3bKsdLObSFShdlqVAaMN/C42Qpm/FVQVNcBeIJLFywSyxB6k4W6PFcpUtEjeqKbo3EALKOYKFrVxKmCNbP55B6BjT1FnjS29a9P9qFGQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT1PR01MB8313.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:c0::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 14:16:18 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 14:16:17 +0000
+Message-ID: <c738f803-ba97-413c-8e2c-3a80bb8c6ca8@efficios.com>
+Date: Wed, 9 Dec 2026 09:16:16 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v34 05/14] sched/proxy: Clear blocked_donor when the donor
+ stops donating
+To: Peter Zijlstra <peterz@infradead.org>, John Stultz <jstultz@google.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>,
+ Thomas Gleixner <tglx@linutronix.de>, Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Valentin Schneider <vschneid@redhat.com>,
+ Suleiman Souhlal <suleiman@google.com>, Andrea Righi <arighi@nvidia.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Zimuzo Ezeozue <zezeozue@google.com>,
+ Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>,
+ "Paul E. McKenney" <paulmck@kernel.org>,
+ Joel Fernandes <joelagnelf@nvidia.com>, Qais Yousef <qyousef@layalina.io>,
+ Xuewen Yan <xuewen.yan94@gmail.com>, kuyo chang <kuyo.chang@mediatek.com>,
+ hupu <hupu.gm@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
+ "zhidao su (Xiaomi)" <soolaugust@gmail.com>, Hui Su <sh_def@163.com>,
+ "Shubhang Kaushik (Ampere)" <sh@gentwo.org>, kernel-team@android.com
+References: <20261202035248.1210026-1-jstultz@google.com>
+ <20261202035248.1210026-6-jstultz@google.com>
+ <20261209131253.GA2668804@noisy.programming.kicks-ass.net>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <20261209131253.GA2668804@noisy.programming.kicks-ass.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0275.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:109::26) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,74 +114,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT1PR01MB8313:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5392ffe4-0778-4aca-4e03-08df55fefdba
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|22082099003|18002099003|56012099006|261022075727099003|261028144727099003|261026140227099003|261022105027099003|261009223027099003|10067099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	EEZoRyhtwWoauAEhvwJkxypI1TcUErGpbnp8bZ9qAjh6BVxwl2/sdXAqBhJGbNdYsY4TYO+2I4EJzcJzKSLrRnQScMk7j9Mcfi8GoVejT6+JbPodC51acgQ0eT2kAFfQ1LChYnro2dUcVpuh3ts+maPxKq5bYwMBmYIYU32G8iJpXMQztz3HRdztKsADrCbN3Yf2mGttqNZBpd/Ok3Tggk74e0TZQQ9LUlfhKJgIm0UPw562IyhgQSBbftsVOun823b8y3oz3zv/0IHOV2lHsPwwoGUxt6ku04Ysr+jvCnFGw+Y0UyJIGH8T77JHtSFC+5hKqAMIb01jXDfzCIlAcm7V7pmimzBi3/gv9WC9bHqpS80LEqOm1rvjC7qnWAs2Di17/nKOdeTB/OsYpsro9qcvktlQfu64UhVThr2QftVRVq/4xF+nc3OmHg6hOMwnqQB6YUdM8pLHxV6/ifGuhZUtaMlMdK1dLTOJs3Um5+LPfJpSpL3RnFhF/YF5AezdkKoIuyDHasxG46UVeZa89+gM5WCy4miAZD+mRlhbPR6TXb6ISLyx3tLvLZvaYGOo9vmEiIMc2xmb0u85967VSAcIVrxMezsMrHEvQJzDvQk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(22082099003)(18002099003)(56012099006)(261022075727099003)(261028144727099003)(261026140227099003)(261022105027099003)(261009223027099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RElnSlh3NjczMVkrT21YTk1KYVdyV1Q1N0NLUDFpdTNrdVBQL0l2YmZKSm5E?=
+ =?utf-8?B?MlEvVGtLOHh0cHFsV2V5UGdxZEhhZXlpd0pjZXZwOHVLTkx6R2pVYmdqZUxz?=
+ =?utf-8?B?ME1sdU9YQTZhUG0zVEppYUxzVUkyYTFONXN3aWgzN1pCby9Gc3J2SGR3VDhG?=
+ =?utf-8?B?Y2ZjZjdPQytmeFM1cmkvSFgxS2RvSjlJdllRNnRRSzBYT3pKcUdlRGZFTE5z?=
+ =?utf-8?B?UDhWTlVFakhmSFVaOUprdGtWQ3pQWjBvVkc1dmp2SUJnZlVkZkowZkVEcWhm?=
+ =?utf-8?B?aWRjWFdBUnY1WXM2bjEzanliQzFvRkRXWjY2QlRsZjY0aGRBNDFkQUg1UEFU?=
+ =?utf-8?B?N3M4dTlmdXdJRUo0eUlNazVHQXZ2bmlFd25KQVF4TEoyUlhQaGdvMW1NdHhk?=
+ =?utf-8?B?aW9Lc2JOeGhicTN0L1FYVkpoRVFqZnpCWitMbkdRS1NVTzRsK2YyeEFoU2l1?=
+ =?utf-8?B?bHdDSG9Pcm5Ld2F6R3NsM0ZzN3NQSFgrMEFiRzFNOGdyaWRtS2xoYlpMTDA4?=
+ =?utf-8?B?ancvTzFvVnJ1M2tZTlpMSi9tbnNzVVRpblg2M1E0TTdFRmZ1MGl2Mnp1WUtU?=
+ =?utf-8?B?b1oyNXVlUHFqL0Q2TEsweVh2UG5HQ1Z1bEwwY0QxWCtZOGpQQ3dDS0xJVGg3?=
+ =?utf-8?B?NFdRZUZ1cno2NVBCa05EQlpaUnlxZk56UkwvSVJmaWlydDdiV3dQMzh3c1Y5?=
+ =?utf-8?B?QVNBK1NjZDNkZjNJM2RDbGFDa0FwYTJXZ1NrdUdhUHZUL1gyQnNySkZmMWZx?=
+ =?utf-8?B?eDhpa1lITjBBMnpvellBb1c3VCtzU2t2bVo2dnVhSi9aTndiUUgyb0FUZEhG?=
+ =?utf-8?B?TXgyTTViTmZnejV0ZmRsZVBiMmx4VUtVVm1iZTF5Y2YzOU9UelZDK2dURGE3?=
+ =?utf-8?B?Q1I4R2o1SnlxYlNjTDd1eUczcW1xeGZXRGZ6TTIyYU10Q2NCcHEvK2tJVUZB?=
+ =?utf-8?B?TTJZK25sektraHdYVThTUnIvOEl4aTk5N3UzM3c1OEEydlU3K0tBeHcrcDU4?=
+ =?utf-8?B?Z2ZUeFplMlJPWmxEOXVUR3BxVUduWVlXN1VnMDdGVENpTVphTXQ3dThXT2g5?=
+ =?utf-8?B?clBGdkRQUHBYSm1GMHhNcTFnclZ4dlZDWm1ZZFpkVlJxcWxKYVoyaWg0N2l6?=
+ =?utf-8?B?WGo3d0Q5RWNqMWsweWYyaWNGY0VwdnpXL2x2c2NtS0ZEcmZQWExLaWVSOTJU?=
+ =?utf-8?B?QkZYTmlOM0dDT0NSWmo2T3Z5bFFoVCtrdnlta3RSQVdXemxJek1KQ0I1YnJj?=
+ =?utf-8?B?dmE4QTY2RFB3N09JaGpyVDZKNEtvVm5SejZmUm9GNmdUYXRHdDdaYmFnM0VQ?=
+ =?utf-8?B?OEZscC9GZWJtblY5NklHcmNPK3JIZDdOTDVuVkx2MDAvZndCdUlVcis3NEdD?=
+ =?utf-8?B?eWZkK3RIeGkwZWo2VFNPWUF2ZHlyMVNmak5zUlpicUMyN3RCMjRjVWg1Z1pP?=
+ =?utf-8?B?THB1WXBoOTdnVEdJN0Y1RGFrWXdCclc2ZGJTR012SDlpM0d1TWorMDQzTkNU?=
+ =?utf-8?B?eE9WUUtXNTI2cFJSM2NuLzFhVHdXMU9RN3UzL0JZbFNBME5TM20ydHpaY1Ix?=
+ =?utf-8?B?ZlZHdm5XdU8veU1hd3JGbmtORi9iMDU2a3R1Z0ZINnBhWEJJQlYwdzFpTHk1?=
+ =?utf-8?B?bDBFeEhMZUdka3hIdEt4SlZTbEREc2dDd05LenBQMU1hQlZqNHEvbTIvRGYv?=
+ =?utf-8?B?NU5YbDRmSm9JSUJzM2lGcWU1dmhWcWhCOUFCWUFJTFBaQWo4eXZtNkxkUkVx?=
+ =?utf-8?B?Wnl2Y1NSUy9tSzk0Mm5pRUJvYTRwempGQzdqQjVCTGtpeThqU255cWRQNGZJ?=
+ =?utf-8?B?emhmRjBBNE1Ga3VaSHNwVlVtamhTd3Z4NWY4em15UHhLTnZmZGY2VEtBVGpG?=
+ =?utf-8?B?NzNtWkxpMUJrWGtCNnNjR0RrWEJKZjFLSXNmSDBBL3NmK0Jwd3BrQmJCeGI2?=
+ =?utf-8?B?RHR4aGR4V0gyN2tMdzdMSS9UcS9HaGlDTHZ5bjJZWjhzdWNqdWtqaU5sNVZ3?=
+ =?utf-8?B?UXhjZUdqSWxuQ0lYNXFBTlNKeGdKWkQrWkpSQ3dKVzVGbHJCcG5Ebi84eDRk?=
+ =?utf-8?B?Vm1hUTBJMWR3bWtTODF3ZGl6eTgwTDdSWVkvR3JyalhGNmk1WG1JRlduVHBB?=
+ =?utf-8?B?djlOdlBWUXFlSGRZeno1WndDbmpSb3AwZmM3WExqVzV3aWM2cHd4Yi9iQWVQ?=
+ =?utf-8?B?SUFEYXNISFJvZUxJcnhGeWhIYmZHY2tpcUNZYWhGc2wrOUxRbFNIdlFuTUU3?=
+ =?utf-8?B?c1hDRmFjYStvbFpubFU1d0N3UDQ4Q00wMk43Z2FReis4OWRhTitaRjU5Z09K?=
+ =?utf-8?B?clJLS2dBa2FEejM4M3B4aCtMNXpxZlFqbFJGd25NL0R4Q3ZNRERKMHZpTlZk?=
+ =?utf-8?Q?CAXiB2XY90GCc3UPAh3z+AaUm4YHJdN0SilJ5?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5392ffe4-0778-4aca-4e03-08df55fefdba
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:16:17.7880
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: If3ZEVVOQvyKdZ71+0uJqblAfR1lDv+NPIxZsTbcXi7Le0jm56dws16LRq4rXp2hSVSONdoWEXwv/zzyovTIGAWfXDS7dS9q19qmSCOAtts=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT1PR01MB8313
 
-On mer. 09 d=C3=A9c. 2026 at 08:33, Lee Jones <lee@kernel.org> wrote:
+On 2026-12-09 08:12, Peter Zijlstra wrote:
+> On Wed, Dec 02, 2026 at 03:52:33AM +0000, John Stultz wrote:
+>> But the donor can stop donating while the owner keeps running. It is
+>> woken,
+>
+> I are is confused; owner->blocked_donor is per necessity a blocked task.
+>
+> Per patch #3, any such task waking will cause a reschedule. And thus we
+> re-evaluate the whole thing.
 
-> Mark,
->
-> The set without the Regulator patch which does not apply to v7.4-rc1.
+You are right for a wake-up on the owner's runqueue, on a preemptible
+kernel. Patch 3 requests a reschedule there, and __schedule() then sets
+blocked_donor again. The owner schedules at its next preempt_enable()
+at the latest. Until then its CPU reports no RCU quiescent state, so
+the donor cannot be freed. The changelog should not list the wake-up.
 
-It is based on v7.4-rc2 to deal with the devm_kzalloc rework that has
-triggered lots of conflict in next.
+>> or a change of its scheduling class
+>
+> This one is fun. But I'm not immediately seeing how its a problem. That
+> is, we should reschedule if the priority of a blocked task changes,
+> simply to re-evaluate the proxy chain, but without a wakeup, the task
+> cannot go away.
 
-Mark please let me know if prefer it rebased on something else.
+The case is a switch to SCHED_EXT. scx_prepare_setscheduler() takes
+the blocked task off the runqueue with sched_proxy_block_task(). That
+function reschedules only when the task is rq->donor. In a chain of
+three tasks, owner->blocked_donor is the middle task, not rq->donor.
 
+>> or of its affinity takes it off the runqueue.
 >
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7=
-e4:
->
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
->
-> are available in the Git repository at:
->
->   https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-regu=
-lator-v7.5
->
-> for you to fetch changes up to d339479e1aa758dd50f1a66f601ee144f6dc1d23:
->
->   mfd: axp20x: Add support for AXP318W PMIC (2026-12-08 18:53:26 +0000)
->
-> ----------------------------------------------------------------
-> Immutable branch between MFD and Regulator due for the v7.5 merge window
-> -----BEGIN PGP SIGNATURE-----
->
-> iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZEbwACgkQUa+KL4f8
-> d2GfOA/9ES23QTL7BM0Fv5HC1RXYEewj+Tfsc0dE/z1kMz5COXenqB/yc5RSrQ31
-> GO8TQreu1rvu9oSX/isCPxEd7GthnXWaJcA1N/RgvrqOWa8/q9njZ0cIQsqEKXLm
-> TZmx2WVP0J8LL79GhuNkkUp690dmA1mhaogekMTT4fTuMRPuB5+nJ04Fn1p+uQkM
-> J3uw5hENLPNGP3TyWiyjyv/fDbFSsI+cnidfkcGpYfkaCua7NFdpXyjiMM/FQeMi
-> X+gHDRbydBUvL88a/e/FKNeEvOtfMyjQl0ilO7zLBYqXncycfir1UkMrO4ars32r
-> khsAjJZePzEEFP7OAchXbrA+DxKacop6dasjNB1PBomw36uukfZ/Ae/fvWOpf2zK
-> ghGRB6jQl5bakkH7pgLlGaFKIeNPZTIWCuFW/mPx37TAosgvcBT2NsJI6JMPsCVz
-> wn3gHcp0Q4Bdjslsh7y+6MAlgiQlP8XR1kMW1RaeTWPBRueYWEvFhEY+ckdzNIuT
-> uLQppSaaoNFLJdcdtt/PXjLu1zpcgnzZDLrXjhKX5pesGjvXhhuwLxEgeXF/tYay
-> UUy+QRh2SsxIaD8lQz7Lcrm/4/phX7JkzmAxTko7ITK5/YFd37y7lcb8YzJjls9E
-> 057Zfh320MnbYd3j5R9h87g+6F/JRe1DUkVVtbdWtoRamghPw70=3D
-> =3DPRdl
-> -----END PGP SIGNATURE-----
->
-> ----------------------------------------------------------------
-> Andre Przywara (2):
->       dt-bindings: mfd: x-powers,axp152: Document AXP318W
->       mfd: axp20x: Add support for AXP318W PMIC
->
-> Jerome Brunet (2):
->       mfd: axp20x: Constify axp313 and axp717 cells
->       mfd: axp20x-i2c: Fix i2c instantiation
->
->  .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +++-
->  drivers/mfd/axp20x-i2c.c                           |  26 ++--
->  drivers/mfd/axp20x-rsb.c                           |   1 +
->  drivers/mfd/axp20x.c                               |  93 ++++++++++++-
->  include/linux/mfd/axp20x.h                         | 148 +++++++++++++++=
-+++++-
->  5 files changed, 280 insertions(+), 17 deletions(-)
->
->
-> --=20
-> Lee Jones
+> Changing the affinity of a blocked task like this should not affect
+> anything as long as it is on the blocked chain. Such changes should only
+> take effect once it wakes up again.
 
---=20
-Jerome
+Agreed that it should not. Today it does. affine_move_task() skips
+rq->donor, but it moves any other queued task that is not running. The
+middle task of a chain is such a task.
+
+> I'm not entirely sure I see this working; per #3 any wakeup, which is
+> required to exit, will cause a reschedule.
+>
+>
+> What am I missing?
+
+In both cases, the blocked task leaves the owner's runqueue before
+its wake-up, so patch 3 does not reschedule the owner. After the
+switch to SCHED_EXT, ttwu_runnable() is not called. After the
+affinity change, it runs on the new runqueue.
+
+Three tasks form a chain on CPU 0. X waits for a mutex that D holds.
+D waits for O's mutex in mutex_lock_killable(). T is a task on CPU 1.
+The signal arrives before CPU 1 picks D.
+
+  CPU 0                                 CPU 1
+  -----                                 -----
+  O runs, in the kernel, preemptible
+  rq->donor == X
+  O->blocked_donor == D
+                                        T: sched_setaffinity(D, CPU 1)
+                                          move_queued_task(D, CPU 1)
+                                        D gets a fatal signal
+                                        D runs and exits
+                                        D is reaped
+  tick: quiescent state
+                                        grace period ends, D is freed
+  mutex_unlock()
+    __mutex_unlock_slowpath()
+      raw_spin_lock_nested(&D->blocked_lock)
+
+This comes from reading the code. I did not reproduce it. O must stay
+in the kernel without scheduling while D exits and a grace period
+ends.
+
+If an affinity change of a blocked task waits for its wake-up, the
+affinity case goes away. The SCHED_EXT case still needs the clear in
+sched_proxy_block_task(). I did not check whether another caller of
+deactivate_task() can move the middle task of a chain.
+
+Thanks,
+
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
