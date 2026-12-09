@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809144;
-	b=b9vgiMTBQRikF4m6HAC8NXcGoqVUrkN9+zmfQrIajfnyTIWgfvZyu5bxZ+OXIffQerEK
-	 Xvq0yyfQGO5YWYORl6X6ft/FZUGUgr0ocCKGSz3TvZBKdaU1TjbnzXw4Fh06Z7SfB4EjY
-	 eca1f+XwcfAizlTa+pCkREUPb9yDAMjkgfDG2CiaJRAq3XcOYb4YuE1kPGCc8/xmmknjw
-	 HC3XImaq0XxIx5Q5p3jhYNXqMciVVkYU5RmIjTrzs3sy0Zr3tqGeHzI1AxGqBGi2W2F1S
-	 4F+7pajTlhXiKZSEBHW3THDxYg5OdMk/3CTHG4lUNo0iHz+CtPWYNWIb/XSwvhsuKjw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809144;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=eIkfNUI9DXIpC3kzes3V8RNhkR3FRpNYAnfQHJjWglU=;
-	b=4dz4AOL/U1tJIXaExbW0AFkW61+AKZ8YWbWe8T1i1P2cBvLOfmxVqe9ckSWSV3Jvut4e
-	 900KUTm/Z+kruIlY9zK8Be5GFynCoSBQJLaEp+Im3KzQJkVPnciIzk5brBejdb6+KwC9d
-	 Q7WRw9tblHW3K3U9ZU31Zu7yQ1IDbCT9KhAMWX4Y0gy1uvUS1X+SDO+TsD1nBiESie/yG
-	 zQuE/DaUtAitOWtC9+0LAXCU0OW9b3q6UBp30NN1Ac2t3pB/LFdm5Gd7r8CsBDrnnwu6+
-	 ocT1rkVXRZ3TI1fcv6FATLz5IbJm440cEjZcsvyl506sRpg7vJlelLS0XmOUJb0YUYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N6fTfh1x;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=etn4sT06;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796809156;
+	b=Kg9ZBfjZi8HDVtABfCuy26yjL5vYYbK81kfXpQluNKhn8BpqNqiu9E4Sh9CDPf26dHBa
+	 EkOtOaNMZVETRneSwwBBEv7SE5FfhpzJRUPaI/QkoP9aafVWSIJzZN4Fk9gVq0YA5hEbN
+	 bC2rDR7c/9mZRM7gRYiXkp94yC40tpzzRVTkPNze/a0KBn/GeJemrPRMlUgOVbT3cPVrN
+	 RZdh7zDWs1QP6Av8ZTE6T7f/1T5SilvE5hbIf5X4kVyT6ghkCKkY8EVUJfYUN/BOHLfL0
+	 EZ/PIQQbpV5P9+Py0jQwLkhou+sUF0s9jdby6IFwOXSGbZie+PlMrGacsvgWYHOCGkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CGFo+RmexO/ZD7VkIirLSFhFCDymICVsMHYvzhNswfM=;
+	b=iddpr0Nz5fwxhkAKtOrztwCmOnMojRK2lcxdmEuaHRWoeLcNpnkYbVQQZs+UfNwFenms
+	 1qpBBWCeA41Huk9DTrywyBcszklWdhTlhcON1H22LP0Xg5k69EhSWkSEReX7rJ0qlEul2
+	 Em1U/Bh11QXnwDkXOoLRFClcGCU5/nfo3PJTT9s2oLZDpbnIR5pTYje0giC6KPDSd+Jn3
+	 GTzZKGJgICgYXefDBnxUvWYq08LityRAKokk57HO8U0z6xhwbiPRDbX0IH4Q6QVKAJG8f
+	 Cr3QdESHH8al9DWRgvdbABEx7bt7xKQ1fMXxU5OovldDF6XMzpacdYE0EIGsaOQGVcw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyBJquKu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 632F4606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 632F4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13AB606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:39:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C13AB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N6fTfh1x;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=etn4sT06
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97a6fu3273184
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 09:39:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	eIkfNUI9DXIpC3kzes3V8RNhkR3FRpNYAnfQHJjWglU=; b=N6fTfh1xurnOeY4s
-	aiF4az0SCq0ByoXqawwzA+KgRCx5LFbfYrCKD8TNTezsSpS0suwqw839ekkdAFlV
-	++Me+Yzs8tMmIf/8pVaWacGxo3rByTTTOVeC7ul+xDoBE+9TNSW57ADV29SyxVCZ
-	u1L3FgPCrRgaOwl6rbxOgCzHIAiMT6+GqyuJurhldQKbtXlrOzE6o40WWgBB8uIv
-	vaTazsoF6L9UYJHAlhK6u15knqQvu5jr0457WdX4///511lLDJRbZADgRoEfJ5Wv
-	b4xSqIhN5J3d6kpf/Nk2yN3GbUYnF8a/a8mgjTSQ5GFFcxMJbSydY5pp9KauiM2Y
-	4dJVHA==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9a9u8s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:39:02 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921dfa5b91cso1715726d6.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:39:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyBJquKu
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4b467581b98so3396205e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:39:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796809154; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W7MZfrT7rmL0CtC7smfcNHJDwsQ86CTQtyXZvzzovOR0nMQ4twOiCA1gfn+AHnyq/a
+         jMqEpMch/F8EL/pZdyHLn0ew+COE/ZO9HbsMC/b+cJaVev2BDEsN0wCi1OSXjNoCpRNU
+         tyvTR2VKIbPdsSc38G1g21gJlAvJnvZeevPWx8JLtniDecyi/eJbTernzGev//rr4s3R
+         pWfHHU8xmQO3k6KvLL/NprrW4zxRbv2X48FZnl/m8qUJFqdEm64UxpBVDngXVRl+SbZa
+         itK7/aRcZhCgnwSdge1F+ep9bcZP6qo0fCWBSMKxxqNIaSr3UJdRwPjLWZ1E6EG0Qh2g
+         9G5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CGFo+RmexO/ZD7VkIirLSFhFCDymICVsMHYvzhNswfM=;
+        fh=Sn6D+W8inwlX/YleO/28fyZmje9x9JDvx+OX1CThLMw=;
+        b=rlrLmeJaaSdqpccv4SVIaSZTyMHAmoY7fhMVKkvGs5YRKfhVC9lcdRqTEndo98DzZB
+         fsJHtUAxh83oN+lqoYqYqnMY+5At/toZvZm0s++baDGrPnokDd43+J3TP9RA9+QK0iAU
+         040sRhPf/9SJwTQ+D7aAerkM3KTIooZqAzNlZ8Uqmcr5RRRf8cluCgMPZ2d/xfY0DpMk
+         DfeHKvl2JqTOjQdvFF0gbX40mgKjQ2uWptkaLT7VR5vgH5J7QurkiUTNVuKDvLLIzwq9
+         76ruqllfhSTIgj9LmjvNOW1vHGmtfh2abRJOlD+NTPLrIqG4NFdr2z86lb8YyNMLyC1f
+         JFGQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796809142; x=1797413942; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eIkfNUI9DXIpC3kzes3V8RNhkR3FRpNYAnfQHJjWglU=;
-        b=etn4sT068XFKgakpY3+GMYXsMuXF5Z7cG4hbLEvAo1Y/l4E//KZe8j4QAO7dI2Qjrb
-         R9lIZaXxRAScODbY+Ap/nUiV4/hECYw/g0S7McDhz7WqcdOEb9aJMsBbKDi8UfJkJ9AY
-         Qzky/WjvSYXZ3X+ucN4A6xx2LqC504fNEEdxaM5sXqWMLyiwILxhI+rER1hAbcV0AGkU
-         Qvuh0wwh0f75bsm/oI3xZqTUaIkniQpkXqbFI/ZWuP3uqFFVREIPwYRlAXBma0wKTyHX
-         wtLtB9PduljPtEKk1u5hN8n85YthDqKRfn7LcUYKJ2+5bAh1djj2XPToHMux7+Kl67Nw
-         CcMA==
+        d=gmail.com; s=20260707; t=1796809154; x=1797413954; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CGFo+RmexO/ZD7VkIirLSFhFCDymICVsMHYvzhNswfM=;
+        b=dyBJquKuBDlCmLT4y6WSJMNMYdJKVmQt1DhSQLLAJapq9jAJOMvS7qpow/Dgj28CcE
+         umHGgwYBE2uEGg7uTYVFkr+fkl4LuYjfAOcqsB+FAinpc/oTD2xqoIDwMUm6ZAKwnra3
+         jOVuZKgn4swStdVzz5oxIwsL4H9zbqF2wv3pf4zxEqY3+V5pmIVVKmyshpO0Rat4iVgJ
+         ll5kwadSObNWLe6Ev9CQA0bOFwElL2YHhjErsW3pKRb6V4P8bKwG7PENTlGxMFaZuW1l
+         BkaRSD4DbaikUl8xvHdbzcxHacVg+YbkvD4RNl8pf0CJIkoU3ZN2LxbmTxLZKdL8qBbY
+         Quvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796809142; x=1797413942;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eIkfNUI9DXIpC3kzes3V8RNhkR3FRpNYAnfQHJjWglU=;
-        b=JkP47VN4Jed/W0MNi3b17nBy/HH9p990xq/yLP4pN08CnBJ0iFDN4wErbSRfR9y968
-         8lkKesa9CM0yueSNg8UUHcYiHs4Z/0mTGAhHQ9M3TJwLF1sNzFu5t91mFu9TKFSUItB4
-         vZQdOeoX4/zLhC3OLMBvjmVR2RhSr09Fw1jRSGeAch+H75dVzNWZk6fgXmUyoqZTpPbb
-         5krko+G/KFZtrnZQDahYXIlD7RMRsT7efQlt8mg7J+ZWE11FgZlaZy/R2XMtt+6xjL0h
-         RX1RXo9CPhpIDPzESIqrPWusy0qHinl8+XzRCk/RV/VvZmpuQeQX4VE4JzGH2RbVj4pv
-         l4ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmuWo26yqvkRMIC+MY2w07PnhR+iv8g2Z9YSIKDfAV5eTDrmfMVnyyTHDpw2H2Blvns1yUvRgZrKFnuZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gaoNWkNY3GXK1MM94mhG4K0dHS9owqJhEglThco5Gu3y0rvPU
-	Y6QrXSV/ptOCKqg5wZi2LrAEGsQzc3gi84eXLrDQOcEc9X/KTHonosmM/fspQyol4IzpqZAqXC5
-	7ebaXvPlwTJRvXiBs6sQeOjvNZB6+sSiAiCpOQyqiUQm8Q+ei410Xk5HKLibEHLdMsbg=
-X-Gm-Gg: AZFdTZcIZkGKadj/S/aV7lDXg+ceU2+6eO69UIq35OJI8aGTkYOT/RvRFOuOWWHTKIA
-	WE02kAkmi8MOxBshkaYJAA88c7TX0k/4Bm1hki0jPRhs/KunNvA+U4Ez54IXoACkBxWEnx9EqDp
-	35nu+sTN6W0VPArMlBl9w7oSp47bypElszEE3xhTkChCwrSw8LHS1gJXDH+sSAXWXp+JWKrbCJe
-	Whd2BHoMfKyLZR226xz8F92CzQr8leB4mV7xhBRPRGpyU7pkQlqP0GZLe07w+Fm+mqgz4K68RTw
-	Jtamz9lGmJxvYMgqiDEIo36eQEiusGAjuK4z34aT+zCbmqyYqknFnG+3Jma4DTrrRDHVVLbT4AG
-	WGxsVccRItDi2xPKpKVO6xQwe+Yge0UnnGkAqJuXIZNuPv2TdGPqnMd0B3bb5rz+Y49Yq7Q==
-X-Received: by 2002:ac8:4044:0:b0:55b:aadd:32bd with SMTP id d75a77b69052e-55e7d98e219mr28628331cf.2.1796809142069;
-        Wed, 09 Dec 2026 01:39:02 -0800 (PST)
-X-Received: by 2002:ac8:4044:0:b0:55b:aadd:32bd with SMTP id d75a77b69052e-55e7d98e219mr28628031cf.2.1796809141374;
-        Wed, 09 Dec 2026 01:39:01 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm64833966b.87.2026.12.09.01.38.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 01:39:00 -0800 (PST)
-Message-ID: <f89acfdf-717b-443d-8169-acd0be52aa42@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 10:38:58 +0100
+        d=1e100.net; s=20260707; t=1796809154; x=1797413954;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CGFo+RmexO/ZD7VkIirLSFhFCDymICVsMHYvzhNswfM=;
+        b=rCt79WOaOdf3MphEXZgHkRIBjADeNrWAw5f3LgrxtdKZlmQbSM2QrjbBNsgK6JQNBp
+         fF+Nuea0yT2dWwot66LcLuKW+uZs6ypuD6F2pwyAA813Ra5rjl74hf+5D7v1BvIOnCGA
+         8KRzV5pBw0vxLCbHPruKWGyhkVqxgmrAEhXRq+OMM33APzOQtpdSnifWGYYam3653pNC
+         cuH3TczpnpHT2w7eZckbkRtbNwBSZxFmNJjceQ10ujiFk5nEJSzB0RvKk6gIwioLXLD+
+         rDRNfqGCmV0m4BWcggtqZUZKojmOgtuzaTliyzg7WC21e9ICHoNDRWBdEPCsBWqfot+s
+         kocw==
+X-Forwarded-Encrypted: i=1; AL+hErEQ82mfjJ3v48niAeC6o/BsxDvdgznTsdCQtoWfhqE1SCczrEgpF18gv9n0Fxgw5GTOpW1FiNEp6kKYbUc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0HZ8MWfqXhYd74sYVBRYV05fMNA7S8djY3w3P+YjO8X6MXaO2
+	cV5p05K355roq+eQBYsMuX1VXxs7aXt0ggZ1aewoSH9GNh57pygU1jG7qmyUNpzi5mvCda1/twq
+	meQ6PrD071GrjXpgTtw0eowREF+vTtu0=
+X-Gm-Gg: AZFdTZcErA1rsAbUTp/hWYEl7g53bAEoBZVZ/eK/PmIB6itvk7vRi9Ej6XnICqT/kUC
+	SXVkbwNjrFkNiaLgjm2tWQaffKebY+XTOLbhT8ASBd1ajH2CE/04WtAKDOS1vd/FnpsMwmAbkHe
+	xykFk84424Tz6MpCVWuUtRw70qlowZavPjf6iLw4LAz1FbVDePGw23nrNvBH7UZwdsYMXvmLcbl
+	za2b/ynCHdVdOdcFtnG2kit7Fz6ODDcxQLDRiaeLfNYjUKl2jKXOQmGBVBziWk5e4mvkA0BqOXa
+	/4nI3Y3lxduunFji0/IHuNDIlOje7JR95/NEYMju9jcXfl9H4WqCl9bZGkEKKaJvVfZKtVeuY9u
+	TlOKbD5XzNxgtf3GFaENooPbqDpIyF/DeDaAna8DWIwvxOYNhMsilbnOJ8ek7njihcq9kf2DczZ
+	BPthx8ISpnFLNxtWxfiuQ7GZCtyOAq2haqanU+bWk8UWsByPCbJbTqdw==
+X-Received: by 2002:a05:600c:8b10:b0:4a3:59c9:a754 with SMTP id
+ 5b1f17b1804b1-4bc0ed294d9mr41900095e9.22.1796809153328; Wed, 09 Dec 2026
+ 01:39:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,82 +105,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 14/14] thunderbolt: Drop WARN_ON() in
- tb_disconnect_pci()
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-        Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
-        Yehezkel Bernat <YehezkelShB@gmail.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b1921b6 cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=mpaa-ttXAAAA:8 a=EUspDBNiAAAA:8 a=RrsV2TEJT9L6CySx8DMA:9 a=QEXdDO2ut3YA:10
- a=1HOtulTD9v-eNWfpl4qZ:22
-X-Proofpoint-ORIG-GUID: Sw2CSP_XRYf_A-Fh-nU6MXKRFuC5oAaV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNSBTYWx0ZWRfXx2SDZFzEmwl7
- 0whX5IbrD56/5Lt6fpLR99UJt2HRkbcfHDBbdbTuR5iScC+vP+hm+wVPtHe08tnwPpPhP7uq/D1
- zlNcjLiz92XMlycHsEYlsX+EQ9Lv4w9eaaoxV5vQQ/loBmvs8zjf/mZSeaf8uC+zsPs2guVKxNS
- WC1oCTVRWAZlbWRAndKTHK9IqQFAUSk3VnqujV6vK8IoML/nwpuVyAaM6nUMgIXfucQ8KwLXN7q
- yKlQOZ4TLm6/pLTOt+kuD68mW1MY2cDdTR5svsiL/YzBpPRfXyYOoyCJRk014TygS3E6623uCWK
- OdaIj7ArXFZYOKdyWDAdWEgoTDxGZc+c3oadyNaUqHjacoAijeqIvwdBOLZOq9TR+6JY3pFcNjK
- Wvx6vFe8tKSzjDx6lok/edfYthxO5EHvactcRDENk5tDvIyqHhQZHORuHcV/Xrw8AycLWfcBcrQ
- N1cd5haL/LR1NtclXrg==
-X-Proofpoint-GUID: Sw2CSP_XRYf_A-Fh-nU6MXKRFuC5oAaV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNSBTYWx0ZWRfX0oPetlBq2ehC
- P/d1xo4LCj1UCIkBDlhAzuc1P9Tnh8h3X8f2dbeWinkZS6esbpRLqv9S/MEOCHPZzb4subj9uAH
- ok0NLrpJQhf/SPVd+h0gnlqoCzsVkB4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090035
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+ <20261201161815.1637481-12-kunwu.chan@gmail.com> <74127970-f09f-4ec1-928c-299191ebc56a@paulmck-laptop>
+ <CAN_Opa9=PsAZ0Di5DtJKFsGZieD-H05FdPGwuNmWSqi40NsvkQ@mail.gmail.com> <9667be50-a523-486b-bc77-b053d8dd6d80@paulmck-laptop>
+In-Reply-To: <9667be50-a523-486b-bc77-b053d8dd6d80@paulmck-laptop>
+From: KunWu Chan <kunwu.chan@gmail.com>
+Date: Wed, 9 Dec 2026 17:39:00 +0800
+X-Gm-Features: Aa3M54p7ofLpX_xbHDVr9PY2HjNZ0ebBpL2n30D965mlQ6ax_rusjtfWvtjr89s
+Message-ID: <CAN_Opa-MesChhfoDQRXXodkoQf+aHgCZiAtjNPAPAgFBYfi3jg@mail.gmail.com>
+Subject: Re: [PATCH 11/17] rcutorture: Add consecutive expedited waits per
+ writer iteration
+To: paulmck@kernel.org
+Cc: rcu@vger.kernel.org, dwmw2@infradead.org, jiangshanlai@gmail.com, 
+	josh@joshtriplett.org, work@onurozkan.dev, rostedt@goodmis.org, 
+	mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org, 
+	frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org, 
+	urezki@gmail.com, qiang.zhang@linux.dev, puranjay@kernel.org, 
+	shuah@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/5/26 9:33 AM, Chunfeng Yun wrote:
-> tb_disconnect_pci() uses WARN_ON() if the upstream PCIe adapter port
-> or the associated PCIe tunnel cannot be found. This triggers a full
-> kernel stack trace in dmesg.
-> 
-> However, tb_disconnect_pci() is invoked when userspace deauthorizes
-> a router via sysfs (writing 0 to 'authorized'). Under dynamic runtime
-> conditions, an upstream port or active tunnel may not exist.
-> For example:
-> - If a USB4 router fails to resume or is unplugged during system/link
->   sleep, the disconnect flow may tear down and free the PCIe tunnel
->   before userspace deauthorization runs.
-> - If PCIe tunnel activation previously failed (e.g., due to link
->   training or Type-C handshake hiccups), the tunnel was never
->   established in the first place.
-> 
-> it seems unnecessary due to it does not indicate a kernel bug.
-> Furthermore, it causes unnecessary kernel panics on systems
-> booted with panic_on_warn.
-> 
-> Since -ENODEV is already returned to notify callers, simply drop the
-> WARN_ON() checks while keeping the -ENODEV return.
-> 
-> Fixes: 3da88be24997 ("thunderbolt: Add support for de-authorizing devices")
-> 
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-> ---
+On Wed, Dec 9, 2026 at 8:43=E2=80=AFAM Paul E. McKenney <paulmck@kernel.org=
+> wrote:
+>
+> On Tue, Dec 08, 2026 at 03:20:40PM +0800, KunWu Chan wrote:
+> > On Tue, Dec 8, 2026 at 2:55=E2=80=AFAM Paul E. McKenney <paulmck@kernel=
+.org> wrote:
+> > >
+> > > On Wed, Dec 02, 2026 at 12:18:09AM +0800, Kunwu Chan wrote:
+> > > > The writer normally delays and publishes a new object between
+> > > > expedited waits. Allow multiple waits per iteration, defaulting to
+> > > > one. Advance the retired-object pipeline after every wait.
+> > >
+> > > This looks like it does what it says, but the commit log doesn't tell
+> > > use *why* it is doing what it says.  My guess it that you are looking
+> > > to get better test coverage on your new SRCU fastpath, but the commit
+> > > log should explicitly state this.  Especially if my guess is wrong!  =
+;-)
+> > >
+> > > Even if my guess is correct, I am missing how this completely tests
+> > > the interactions between the grace periods and the readers, given tha=
+t
+> > > the readers get the benefit of more than one grace period, which make=
+s
+> > > it less likely that a too-short-grace-period bug in the new fastpath
+> > > would be detected.
+> > >
+> > > Or am I missing something subtle here?
+> > >
+> >
+> > I had the idle SRCU fastpath in mind. You're right about the extra
+> > waits. After the first wait returns, the writer advances the object it
+> > just retired, so a reader still holding it can see its pipe count reach
+> > 2. The extra waits don't retire another object.
+> >
+> > If we keep one object replacement per burst, I'd use the following
+> > commit log in v2.
+> >
+> >     Exercise the idle SRCU expedited fastpath with back-to-back waits
+> >     from the same torture writer. Add gp_exp_burst so the writer can
+> >     issue these waits without the usual delay and object replacement
+> >     between calls. Keep the default at one wait per iteration.
+> >
+> >     Advance the retired-object pipeline after each wait. The current
+> >     object's pipe count stays at zero throughout the burst. If an extra
+> >     wait returns too early for a reader already holding that object,
+> >     the reader can exit during a later wait without the pipe-count
+> >     check detecting the short GP.
+> >
+> > Would you prefer that I publish a new object before each wait in the
+> > burst and skip only the usual writer delays? That would give each wait
+> > a freshly retired object for readers to check.
+>
+> Or randomly choose the burst size, ranging from zero to the specified
+> size, which would permit one run to test both extremes.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+I went with that for v2. The writer still does the first wait before
+adding the old object to the retirement pipeline. I kept gp_exp_burst
+as the cap on the total, so with gp_exp_burst=3D64 the writer randomly
+picks 0 to 63 extra waits.
 
-Konrad
+In one SMALL KVM run with that setting, 133 iterations did just one
+wait and 140 did all 64.
+
+Thanks,
+Kunwu
+
+>
+>                                                         Thanx, Paul
+>
+> > Thanks,
+> > Kunwu
+> >
+> > >                                                         Thanx, Paul
+> > >
+> > > > Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > > > ---
+> > > >  Documentation/admin-guide/kernel-parameters.txt |  5 +++++
+> > > >  kernel/rcu/rcutorture.c                         | 14 ++++++++++---=
+-
+> > > >  2 files changed, 15 insertions(+), 4 deletions(-)
+> > > >
+> > > > diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Docu=
+mentation/admin-guide/kernel-parameters.txt
+> > > > index a49523c52c75..b30a473a35a6 100644
+> > > > --- a/Documentation/admin-guide/kernel-parameters.txt
+> > > > +++ b/Documentation/admin-guide/kernel-parameters.txt
+> > > > @@ -6148,6 +6148,11 @@ Kernel parameters
+> > > >       rcutorture.gp_exp=3D [KNL]
+> > > >                       Use expedited update-side primitives, if avai=
+lable.
+> > > >
+> > > > +     rcutorture.gp_exp_burst=3D [KNL]
+> > > > +                     Number of consecutive synchronous expedited w=
+aits
+> > > > +                     per writer iteration.  Defaults to one; value=
+s below
+> > > > +                     one also perform one update.
+> > > > +
+> > > >       rcutorture.gp_normal=3D [KNL]
+> > > >                       Use normal (non-expedited) asynchronous
+> > > >                       update-side primitives, if available.
+> > > > diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> > > > index 3b01c2e5bb5a..8905abe8725e 100644
+> > > > --- a/kernel/rcu/rcutorture.c
+> > > > +++ b/kernel/rcu/rcutorture.c
+> > > > @@ -102,6 +102,7 @@ torture_param(int, gp_cond_wi, 16 * USEC_PER_SE=
+C / HZ,
+> > > >  torture_param(int, gp_cond_wi_exp, 128,
+> > > >                  "Wait interval for expedited conditional grace per=
+iods, us (default 128 us)");
+> > > >  torture_param(bool, gp_exp, false, "Use expedited GP wait primitiv=
+es");
+> > > > +torture_param(int, gp_exp_burst, 1, "Number of consecutive expedit=
+ed waits (minimum 1)");
+> > > >  torture_param(bool, gp_normal, false, "Use normal (non-expedited) =
+GP wait primitives");
+> > > >  torture_param(bool, gp_poll, false, "Use polling GP wait primitive=
+s");
+> > > >  torture_param(bool, gp_poll_exp, false, "Use polling expedited GP =
+wait primitives");
+> > > > @@ -1963,8 +1964,14 @@ rcu_torture_writer(void *arg)
+> > > >                               break;
+> > > >                       case RTWS_EXP_SYNC:
+> > > >                               rcu_torture_writer_state =3D RTWS_EXP=
+_SYNC;
+> > > > +                             /* Retire the old object even at shut=
+down. */
+> > > >                               do_rtws_sync(&rand, cur_ops->exp_sync=
+);
+> > > >                               rcu_torture_pipe_update(old_rp);
+> > > > +                             for (i =3D 1; i < gp_exp_burst && !to=
+rture_must_stop(); i++) {
+> > > > +                                     cond_resched();
+> > > > +                                     do_rtws_sync(&rand, cur_ops->=
+exp_sync);
+> > > > +                                     rcu_torture_pipe_update(NULL)=
+;
+> > > > +                             }
+> > > >                               break;
+> > > >                       case RTWS_COND_GET:
+> > > >                               rcu_torture_writer_state =3D RTWS_CON=
+D_GET;
+> > > > @@ -3531,8 +3538,7 @@ static void rcu_torture_mem_dump_obj(void)
+> > > >  static void
+> > > >  rcu_torture_print_module_parms(struct rcu_torture_ops *cur_ops, co=
+nst char *tag)
+> > > >  {
+> > > > -     pr_alert("%s" TORTURE_FLAG
+> > > > -              "--- %s: nreaders=3D%d nwriters=3D%d nfakewriters=3D=
+%d "
+> > > > +     pr_alert("%s%s--- %s: nreaders=3D%d nwriters=3D%d nfakewriter=
+s=3D%d gp_exp_burst=3D%d "
+> > > >                "stat_interval=3D%d verbose=3D%d test_no_idle_hz=3D%=
+d "
+> > > >                "shuffle_interval=3D%d stutter=3D%d irqreader=3D%d "
+> > > >                "fqs_duration=3D%d fqs_holdoff=3D%d fqs_stutter=3D%d=
+ "
+> > > > @@ -3547,8 +3553,8 @@ rcu_torture_print_module_parms(struct rcu_tor=
+ture_ops *cur_ops, const char *tag)
+> > > >                "nocbs_nthreads=3D%d nocbs_toggle=3D%d "
+> > > >                "test_nmis=3D%d nmi_calls=3D%d "
+> > > >                "preempt_duration=3D%d preempt_interval=3D%d n_up_do=
+wn=3D%d\n",
+> > > > -              torture_type, tag, nrealreaders, nwriters, nrealfake=
+writers,
+> > > > -              stat_interval, verbose, test_no_idle_hz, shuffle_int=
+erval,
+> > > > +              torture_type, TORTURE_FLAG, tag, nrealreaders, nwrit=
+ers, nrealfakewriters,
+> > > > +              gp_exp_burst, stat_interval, verbose, test_no_idle_h=
+z, shuffle_interval,
+> > > >                stutter, irqreader, fqs_duration, fqs_holdoff, fqs_s=
+tutter,
+> > > >                test_boost, cur_ops->can_boost,
+> > > >                test_boost_interval, test_boost_duration, test_boost=
+_holdoff, shutdown_secs,
+> > > > --
+> > > > 2.43.0
+> > > >
+> >
