@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835731;
-	b=DVXcFRkm0GVC9CLn+WgG/bH65u+Kw2umvLn9lfGpyiVOhyMgZqebPQC9xDsgvvKmAfsB
-	 AZC0WXVHsobUVznl/eqxnD6O/DTNcEh49BBfQRVwPEywL+li6m/f6yYuuo4EJbzOixuN8
-	 XOypNjuPBh/pwUtXktYPH5h9HtFW2oyomzgCHVq22q49BBtyC92G5OrHBG3oIYkCC0u/C
-	 I/598cOpDR3Vg+7fBYU5SQmppyAeoWbOtynf0ESY2+ybv5PRnOTLAvmJt4Zald73rnOVU
-	 8d4LvUx6GvrTRZh3wXfcBCvMLw5AliX5J2Sdq9N1Bfl1LItmCkx/2t7HgWrmo8SYZRg==
+	t=1796835758;
+	b=wvrS8Sc64IcI2g9LyCGib3mSJffOvZ36Sg0FHJQZNjJRUczDXc45d8NzFePtBwwO3XA7
+	 MIK3WD3R/bvls32s0hke7Glhw2I7bSbooekUBNHC0Cp+P48oogmpnx/JjxQomLsCAO6tq
+	 GrSNoB3zrRwkpOJXbGVFe0hykaRoF7dgbW6OvStcNyuGwRO1iugV1cJSAoAWrS/OjTPbs
+	 Wu/alTmWgOQzf0P2E/Tj+4aipnUXYTcbijZnQtTYYSm6UJgiFIA9oTpcRGdD+I25eKqWw
+	 eMJd/aozf52P2JilG55rIuTHDlca/Fm/J7PbyDzuYtSFeobw5JiFqvs5oJyM5q869Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835731;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QNpcBKTQM4dkSOWFBtidBxY0YW3vcyu+paRmEYDp8m8=;
-	b=CbUmvwSrgQMOCeF0QqL+dCT0/c6kguUziUveLI9LpXO5ndZ9ZNwhUB2g0wkN1PFWZ4d+
-	 oJ7efMT/RaZFVioqu3dV8bmQ0SRsVabdKzLi4K9S2zi4e3Iy45PCcsLq7DBDrAJS4S1Qw
-	 GQqO7lIhj7kVY9PbhqfOd5rP9ziPifC8Z7qr9sgRAw+iTtmU7SokkeJKAi1HpAEw5+Xqv
-	 s25uqjajQXhgBl9vXyH6GSlxd5001OFq/vBzzrnbwYcFkFLDH31yRP6MrS/pqQ4vM/1or
-	 TVNbD+Fz2Grb8ttCyfbmn50O+6N/kOAtXL5p+XxYvUFo3WNO2IMKkSuI3+JfHj91nXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835758;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=x39kxbJAwtl5DGHKY3MzGuC9yifFskwNabrG6GgjM78=;
+	b=TE3FGKq9G+cORY4ko0JVPuI9s93GKZ93fmXHhPdFM/JYLUuZJSl6XccMmkNANEwPgvxf
+	 rcG7OBt/wju87TmpdBbb8oe/FzKhUF4oHoWs4QbltJkbkteuYdrFTcSlpbgyMs9u8hTa1
+	 DkzAzqaSjyXXOSH5cOBrho7qVD7uE2XM23UC4xgnkG1chjY2/HoYhZ2rye3ug9tAW8ts7
+	 2Om7TJe4tr0spf36+vX7FnFaQBkvlQ3i3jZA42pfeGbopMpvHN70l71ekIlenCmqquzYE
+	 GAFokzHvFH2gFGQ36Y711AEOkqCXUa14YqiEUjETaWOaKp9mKObQk6ewlqb9Us5IfFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ffcfw9SC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKVzWeyO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B4C606A330;
-	Wed,  9 Dec 2026 17:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33739606A31D;
+	Wed,  9 Dec 2026 17:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ffcfw9SC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F481F00A07;
-	Wed,  9 Dec 2026 17:02:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKVzWeyO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792ED1F00936;
+	Wed,  9 Dec 2026 17:02:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835731;
-	bh=QNpcBKTQM4dkSOWFBtidBxY0YW3vcyu+paRmEYDp8m8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ffcfw9SCqEsqdphV9Ik3o1yeNq8oVz+mJVbc0JuR964GWzLdj4j2RbvJmnbLGhanW
-	 8KAAOoKh0Hoi0WFkTQKNg8ileDa55jv52Qzh9YtA1nOAscFWA5BgSkJtw/u3FMUmrW
-	 lV6JMbEE6IrXdyAT6IteU5dAc499SPMzIBGeKxqbN8bafAC2JDYNaGfs4Z/pjlTjDi
-	 QbOQboBPhR1dvS8Am7aA5i0eHKr5vZQDBL3n09raWGhtY4NQ3Eg5KVvJMCkfVj0eRh
-	 APRQW6zH8GQu8CVrOvI9waAc1H2Aww7wXwv8uT0yQ/wE2Iq6E3kjQfMb8MAVsu9IvK
-	 0SwBEGPcv6zyA==
-From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Wed, 09 Dec 2026 18:01:48 +0100
-Subject: [PATCH v2 3/3] arm64: dts: qcom: sdm845-tama: Declare touchscreen
- as a panel follower
+	s=k20260515; t=1796835758;
+	bh=x39kxbJAwtl5DGHKY3MzGuC9yifFskwNabrG6GgjM78=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JKVzWeyOurjCVh2klPeU9hdrI6P+osjxBxY52RNEXP2Bxhm0ExBHKBMNZeiHO2Uv0
+	 DHPTA2RwRRhS6jSbIZw7tU6EFJklwxQ1Yk5xP60KI1O3J/uxOa8Lp61p29EYJ1g82n
+	 /bEBXHem5i96+++bjT/VwJfYc//I4eQ8RRaq22N6oDenbMk0hgLFJ2edO0A1X2cI4I
+	 A3qjddoWZM3JhuihbS2+nVfwb84xGHQhr0qYRSz1McXAr92eM1jOELGrOnrUmLqP7w
+	 jGLtKX82mpQCljcTIJ7r+milpssWqnAFwNEk6HPREZgy/K8qVIc5KO+Wv0fCgj+oCX
+	 hGvexHvtL8PEg==
+Date: Wed, 9 Dec 2026 17:02:33 +0000
+From: Lee Jones <lee@kernel.org>
+To: Haoxiang Li <haoxiang_li2024@163.com>
+Cc: cw00.choi@samsung.com, krzk@kernel.org, beomho.seo@samsung.com,
+	jaewon02.kim@samsung.com, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH] mfd: max77843: Unregister the charger client on probe
+ failure
+Message-ID: <179622730939.84330.17505455492381120763@kernel.org>
+References: <20261129134416.1727318-1-haoxiang_li2024@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,67 +59,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-topic-rmi4_panel_follower-v2-3-726a9bfd2041@oss.qualcomm.com>
-References: <20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com>
-In-Reply-To: <20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
- Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
- Vincent Huang <vincent.huang@tw.synaptics.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Shujath Mohd <shujath@outlook.in>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796835709; l=1410;
- i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=129SDkrjQ0cbr98Dt8ZP1AVgqGYLduAhnhxbtEnliU4=;
- b=pDwcfKNFcynOlFGVo+kSAbQmwePe/NXputYvvrmbSetkO+FYu7ld3xXGHmEj+adW6DUycCblr
- vucsmSPmCxxDntAVe1wAkF+swRzk43lhc5uxCTnQKUB/M/HlpeLxSHP
-X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
- pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129134416.1727318-1-haoxiang_li2024@163.com>
+X-AI-Review-Draft: <20261129134416.1727318-1-haoxiang_li2024@163.com>
 
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On Sun, 29 Nov 2026, Haoxiang Li wrote:
 
-Currently, the touchscreen relies on the idiosyncracies of Linux and
-fw_devlink, wired up via a totally fake supply reference to keep the
-driver probe order in check.
+> max77843_chg_init() allocates a new i2c device but this
+> device is not unregistered if something fails later.
+> Add a goto label to unregister this device to prevent
+> a potential resource leak.
+>
+> Fixes: c7f585fe46d8 ("mfd: max77843: Add max77843 MFD driver core driver")
+> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+> ---
+>  drivers/mfd/max77843.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/mfd/max77843.c b/drivers/mfd/max77843.c
+> index d38f1da5e080..781b374ab736 100644
+> --- a/drivers/mfd/max77843.c
+> +++ b/drivers/mfd/max77843.c
+> @@ -143,20 +143,22 @@ static int max77843_probe(struct i2c_client *i2c)
+>  				 (unsigned int)~MAX77843_INTSRC_MASK_MASK);
+>  	if (ret < 0) {
+>  		dev_err(&i2c->dev, "Failed to unmask interrupt source\n");
+> -		goto err_pmic_id;
+> +		goto err_chg_i2c;
+>  	}
+>
+>  	ret = mfd_add_devices(max77843->dev, -1, max77843_devs,
+>  			      ARRAY_SIZE(max77843_devs), NULL, 0, NULL);
+>  	if (ret < 0) {
+>  		dev_err(&i2c->dev, "Failed to add mfd device\n");
+> -		goto err_pmic_id;
+> +		goto err_chg_i2c;
+>  	}
+>
+>  	device_init_wakeup(max77843->dev, true);
+>
+>  	return 0;
+>
+> +err_chg_i2c:
+> +	i2c_unregister_device(max77843->i2c_chg);
 
-Resolve that properly by declaring the touchscreen as a panel follower
-of the in-cell display panel.
+Does max77843_chg_init() also call regmap_add_irq_chip() for
+'irq_data_chg'?  Wouldn't that need regmap_del_irq_chip() here too, just
+as max77843_remove() does?  Alternatively, could max77843_chg_init() use
+devm_i2c_new_dummy_device() and devm_regmap_add_irq_chip()?
 
-Fixes: 3ab8216de2fa ("arm64: dts: qcom: sdm845-tama: Add Synaptics Touchscreen")
-Tested-by: Shujath Mohd <shujath@outlook.in>
-Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi b/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
-index f13ed815c318..678727326c6d 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
-@@ -443,12 +443,8 @@ touchscreen: touchscreen@2c {
- 
- 		interrupts-extended = <&tlmm 125 IRQ_TYPE_EDGE_FALLING>;
- 		vdd-supply = <&vreg_l14a_1p8>;
--		/*
--		 * This is a blatant abuse of OF, but the panel driver *needs*
--		 * to probe first, as the power/gpio switching needs to be precisely
--		 * timed in order for both the display and touch panel to function properly.
--		 */
--		incell-supply = <&panel>;
-+
-+		panel = <&panel>;
- 
- 		syna,reset-delay-ms = <220>;
- 		syna,startup-delay-ms = <1000>;
+>  err_pmic_id:
+>  	regmap_del_irq_chip(max77843->irq, max77843->irq_data_topsys);
+>
+> -- 
+> 2.25.1
+>
 
 -- 
-2.56.1
-
+Lee Jones
