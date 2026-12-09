@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813373;
-	b=uDx4JgRyLDFFP/dgPJaVXUXfYXhRS3J6apEug561JuAbss59ZXx4RbO/zsG/HA2bITJp
-	 9f47RYz1VcfrSSUjI6LF656GUHpVUYBwPot+4Bx8SYzzCZHK3gTrjBYyeRZNKdk+iv3e7
-	 MZafmfYxkpUAGQb6u/NX44H1yGYx4awU+HzoLjlakpm3KYm7BxxHMcls9i0wPUOytd2pW
-	 iVsn1HHujLhM4z7LuAlZTMU29zEi2Hhz5vcjpa+Bm7s1czEqZddJOaS9XLOQU7erJB+Ty
-	 IHnFYTnu/ieXSFogrZDvGJsmACvbB8RbOfuQO9R0JSZhNdqak7LusIcS+1yx/vw+SAA==
+	t=1796813384;
+	b=J409zaG8FbeDh7qNQgO5nf635+LtQGJj9rrCHh4qiuCYDu0LocFFlU4p/CC3F/Xe8MH+
+	 RASoawh4thX87HqWzwMtSDZVbfQbyJCKOvV4oQkPPMcswUyLt6eNLsHrREhn09G34sVD1
+	 sNAsKLqpWsLNk2mO+0/Gro2LICLK3dNUOMHkBaNsAzkN/clvZzuWP1Rz0NeTvzGoMX+6K
+	 6n4wk7zYY/p+MqC/dpclmT5hzzyh3t3xE9U+y/86w+ydrsON2RtqFW1rjkbmbqXtMiA39
+	 4xjCZHsAj9vJr8cffnNaA0+dJQ2FmXaKtPE/1kzu1iewK8rT3riswDTfV3bndstmkYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813373;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Og9x6OcCJ0K+xBs4Xu8B/GfvXVUDw9xqJkYbd5WgztA=;
-	b=zb0w9pzpYevQ+GX0WbuhUgppnzvOS9eAY5iEN4LlQAJeOOaWtcZU9cXctT7K3p3mP+Ry
-	 aFjsQ2QpcBr1xxU58Dyr5nIuTrleYx1ucgqn6V6+oWRKtq8+/g4E2oTV8F2dju+AhOs5D
-	 mo+BU43EFcgEoHiSLAcIcfTawf0Myz2Y1JbyxvNdiV3qTsnllp7N7X+smpOcxfG7eMIaY
-	 TnJSZalm5g4xNGWQNGjqB2NstOvObTNxPO9D7z642iSocTExF9DLzMdMN7jDju577nkjO
-	 TsZfWhin5X6dtiwETnuLMyNGDr/2fisXEhhASkU1DIxPmJdszcMlJu82uyhGsZBAqzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813384;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=Gcr5Q5J3yedt/iorz2UaYt6hhsvqQtu8vq1RBOag9/Q=;
+	b=BSeYJiTtVI2UFdTZcZFSgPX5X3ThoRB+AjktSq5KIXlBy4SacEFYVb1n/0EjPFV3q8GQ
+	 kAmmwHxX4/H0LAup5lrxGqGErkqi3eYlgLH/uY5nPpCo5MA/R9+v1CEz2rtGrJO+1XFfw
+	 o5Jc8ZdfPizTmeKnpa4M246bJd32zamX6+/6Rjqj27fEO/kTRThYyVUo3qdFxu2eK91u8
+	 MCxOfanZeh5YXVhBq4kj2j/lMBXpAzP/0pkN7+85uqaDGRzbkXRE7u1VXBaB6uE8l5osY
+	 IyjwLL6knW64BMitUsTMXnexMtSFNuMgmzgKC1VOyYPeD8bncXcZxFWPKeU22s54f4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZiZnYxi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g+TbsDrr;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6435606A32F;
-	Wed,  9 Dec 2026 10:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6AF606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:49:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB6AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZiZnYxi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5ECC1F0092B;
-	Wed,  9 Dec 2026 10:49:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796813373;
-	bh=Og9x6OcCJ0K+xBs4Xu8B/GfvXVUDw9xqJkYbd5WgztA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bZiZnYxi1D0s3Dp9H15sBP0OlqpBjb2/MLgZjDyvEpIKpOmu6iMM6viDMiR+U9nCt
-	 ZRHHwBBbu3K33G97zOFqDgco7U2+1tkJx8yGdqoP2YXDB9msicNYXeSkp81LF4inzH
-	 rP3y3c19SsVTQQt/dhGYG0V7+yUibaaNIE1EqME9iuMigWabuE0aL5/T6K4zMzlRKW
-	 p2n96ku2hzv+XH3C67SocERpQiz+6zDCRrxCA45VYlpBG2RajFZaEVnDNh0GZHlB2i
-	 duo3LijF4LMoji/fA97EjrcG/fbMeSH5ED0QdG/59flsckNv6YkhAURD8CtXgvwLan
-	 2CFMuzf244axQ==
-Date: Wed, 9 Dec 2026 10:49:29 +0000
-From: Lee Jones <lee@kernel.org>
-To: vkoul@kernel.org, Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
-	linux-sound@vger.kernel.org, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
-Subject: Re: [PATCH v3 0/2] Add SoundWire detach helper
-Message-ID: <20261209104929.GI12361@kernel.org>
-References: <20261116110913.3555209-1-ckeepax@opensource.cirrus.com>
- <179681331709.38825.4630480210738410206.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g+TbsDrr
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 82493C08C9F;
+	Wed,  9 Dec 2026 10:49:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 50AEE601DE;
+	Wed,  9 Dec 2026 10:49:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9665011ED0930;
+	Wed, 09 Dec 2026 11:49:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796813380; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Gcr5Q5J3yedt/iorz2UaYt6hhsvqQtu8vq1RBOag9/Q=;
+	b=g+TbsDrrig58ilbYTFqdTkYZl1Xjvh1Qrpw5TS0dk2sepo5VtwpV0KDlE7BhgBXrxJ1UkH
+	uGWTxOcjKtIesz7PoPCU661PBpH/y/5d77DoeBOzowf37lvsuP4CWhn7CyDzbcG21aCBSm
+	eGr3ImPar/NPeXoA85tYLicnaVkedYlBS8QyyO6wdjpSF7FmAPTPGECQCu4+UbY3YHhUJs
+	WC+X7InKA7FvXgg9/wIA27XzD2bnPJfNQvrB+9u6Q1oSyL2UCFEvyqGq2d3GTnaagrTF8J
+	YxCIBmwEtQednq26FqnnxydPGa/xoQ17eR2t3PAgFTvM+i/VbApCVfz1GtlAoQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: richard@nod.at, vigneshr@ti.com, Orgad Shaneh <orgads@gmail.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ lkp@intel.com, oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261207192032.1839464-1-orgads@gmail.com>
+References: <20261207081122.1626801-1-orgads@gmail.com>
+ <20261207192032.1839464-1-orgads@gmail.com>
+Subject: Re: [PATCH v2] mtd: cfi_cmdset_0002: point() only through
+ map->cached
+Message-Id: <179681337719.2394714.10900429171974972380.b4-ty@bootlin.com>
+Date: Wed, 09 Dec 2026 11:49:37 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,32 +71,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179681331709.38825.4630480210738410206.b4-ty@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 09 Dec 2026, Lee Jones wrote:
-
-> On Mon, 16 Nov 2026 11:09:11 +0000, Charles Keepax wrote:
-> > Currently, if a SoundWire driver takes an action that causes the
-> > device to detach from the bus it needs to be careful. There will be
-> > a period of time until the detach is recognised by the core, if the
-> > driver immediately calls sdw_slave_wait_for_init() it is possible for
-> > that to complete before the detach has been recognised. Leaving the
-> > driver with a device that is potentially not ready for what follows.
-> > 
-> > [...]
+On Mon, 07 Dec 2026 19:20:32 +0000, Orgad Shaneh wrote:
+> cfi_amdstd_point() hands out map->virt, an __iomem mapping, as a plain
+> pointer, and sparse warns about the address space. The warning is
+> right: the caller reads the pointer as memory, and a linear map with
+> the simple accessors does not make that safe. Those accessors read
+> map->virt with memcpy_fromio(); only map->cached is read with
+> memcpy(). On arm64, physmap maps the flash as device memory, where the
+> unaligned loads of a plain memcpy() fault; on sparc64, sun_uflash's
+> of_ioremap() returns a physical address. Both pass the current test
+> and probe AMD-style chips, so a jffs2 mount there now faults where it
+> used to read through mtd_read().
 > 
-> Applied, thanks!
-> 
-> [1/2] soundwire: Add a helper function to indicate a device will detach
->       commit: 6a79a1aee7d2291804692b1b0164a416aba6fac7
-> [2/2] mfd: cs42l43: Move to core detach helper
->       commit: 57b9d3127d8d636e63b8a4785c2c6040f69c4baf
+> [...]
 
-Sent for build testing.  Will send out the PR once complete.
+Applied to mtd/next, thanks!
 
-Note to self: ib-mfd-soundwire-7.5
+[1/1] mtd: cfi_cmdset_0002: point() only through map->cached
+      commit: 630e1e5cf3bade3432d839c464b0b26997e98d3f
 
--- 
-Lee Jones
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
+
+Kind regards,
+Miquèl
+
