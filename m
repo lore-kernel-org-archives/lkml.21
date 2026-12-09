@@ -1,123 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797438;
-	b=GIpMDqPFGANp/km9QBkgICZTLrqeDbRNd8F71+t95Sk/YWfghAZf9Mo7Jhkh5sqh9MIW
-	 HxAnshvmUYJ6uiJZK/rrqIJG9IIc48qtTb/42s7nlNiZsMplm130j4WwB7Y/+Ob82y6wy
-	 1NqxtlW+8LXDnXS4esdb9x4zJIF5AGPCd8fhMT3uvJV4i5MDKhElLAsRnM715BpbLjWPO
-	 MxRUIqok63GPtQbetTCr0Eo8T2LcmA5+SCJFIYZJQCQ55Zh9Ele4lXcogpv3gVHofGoK4
-	 qlmj94CwUhcd3Ym/wc8czHMuRrJ5fZ6h/9JyBRP324kVWaPFeu3ZQH02YbYxMlGCBvA==
+	t=1796797551;
+	b=W3LVXX8jgidKfz1MW09jg/fPnXPnuPJpyZ88WbuIRjrqDR7N57gcShDaxZtX5qFVDhF+
+	 JTxOW1SbzvD/50avy1Q4PLg0g9V0c851PnzWEM4uFnPyMRla32YE3xSdu38LpwV32wdhN
+	 3zG6gBonDusXnFvQynFX47LW9sXeRqVkjPh0m8UmkSAaKk33BMSkWhrN0SoHiMDqe6Vj+
+	 dywJBhusCtLUVAfbp7J20wtfrqYLphUr4ORytwaQK20zuJ9jQVuwnBQQR96FO/rEH3Dpc
+	 mAdsQyxLsYjgYuR3580qJJYY4Rld91KS1WtUw6Vi74dZxTkZ8dsf5TKWLf4bKBfaa6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797438;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0lZdKtQFMbpz2+NnKJ/VQgO3Ww7kJosIjdeM9NacrTk=;
-	b=hu2Am+ZNFq1SZs0i7v7/CJsW1fDMgel6SfBJt4gYt8NGCq7ACzgYyBZe94+6ggDJmmLw
-	 7SEhw0rgy8ZjYPhGWbnEtO8ng9/OJfPtHyXhlp4n8ULQolYUfBqFwgcb2iXj2jUwOb8J0
-	 rbQJwI7bANoG96kSJhKbgsMbgDpEwoL62HbyNieCpjF418+wj+BxNQcCc/84PxNSY13vS
-	 gDBmoR/oMKDsvtlqLghXDEmAVsBh+x6OeNRr30Ax/u0lRYIa0TgB4J/srRuDXg912+519
-	 zraJBesUDbPlIYmKOgLXosTGAGP2QHfmDWzrBLCVHgIOVN6Un7w7vt0QHo4vZOHG4PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797551;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=afRe1OPklEk5FqeFbwhtFTTNd4zDPHAerKsn5EXFtm8=;
+	b=Gx89E3/85JN0y3hAT3z/b2JI1mIFZE3bngiA9I719kjZG3P0ZRnV7SI9YeeiA56u/lOT
+	 l8jjmi7WIgeGNiq3RJOuP4Bfy+1IXUoZm5f48Kz+ifABmLJF1ciHLHFn8VuKK9WO2Defl
+	 Lx/8a2m3n1vUSdSBOz7wwvVzm/WW1RcYLhTOVWSrQyW6+QrR+gSUvXPfSZLkdQsF5xRtE
+	 1tCkkj/ZoSMFFWvUYWiNI9Aa+5uzfZL3BUvesdMpA9AUj+trnSS959rQt0ZsGjyhsXPMy
+	 aSwuzaSNtTa2hMYT5GsB0OhizBCJ7GcDZhWNlx0Taeu+UOByTKxr18AkXcDQmFyBGcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="K/sce8gj";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NaJLOuz1;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Ed3/KiiZ";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 948CB606A320
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 948CB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDC8606A31D;
+	Wed,  9 Dec 2026 06:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDC8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K/sce8gj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NaJLOuz1
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94Tgl61909445
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 06:23:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=0lZdKtQFMbpz2+NnKJ/VQgO3
-	Ww7kJosIjdeM9NacrTk=; b=K/sce8gjDI815vTRLTmfFKMlNqYw7chZSdEw8rUf
-	az2x/gT6OiG7CwmxJ1uV7gQpkvrNz1t4B3eVK1wkqluF9Y4q/K6THQxVjK16AOQO
-	uHxbgydvtTWgRWnpj6lwEsNdthgnKATfD3qWF96OGvSXhPr3m/SmuZonYSQjJ/vP
-	9M4ML3PrsKUt9hI0YNHBvbWlqw7GieA8v/4dLeptSv7FvOtnTnH5linfUBR+ioFZ
-	JXztJJKavk6njxiAv2FAedn/AHI6Nd5GuKFhU8i0em5LpyTNHQiemSKC0PhcE1bE
-	pSYbQxgok6HnXkHQBuhvWNKe5hefy/4gWp3r+l2Tqc4Miw==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerf21ybb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:23:56 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so411440a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 22:23:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ed3/KiiZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796797436; x=1797402236; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0lZdKtQFMbpz2+NnKJ/VQgO3Ww7kJosIjdeM9NacrTk=;
-        b=NaJLOuz17sTYJYjaayz9XaCh/5lSktyWTf0AV+paJ7G1bGUqNt+cdmq0gq6RusEjaU
-         1/TEXRZoGqQdFtDXBmmIfNwGF5zw1cXVBlThiFTqaOmh9gNQ72GS9hoFYYslFr+yUNwf
-         o/vbHHyxsodjx9mXuqCPTZJrtguatBQbWSjidpEmaRzns//ADLbY27nQr2weQZASXvTP
-         ESASDrq1v5feAJTvuXljTuYqRMhwwFXafcNTPpxduOLdvXij25FPQlzWUV9G05GYeuFT
-         9Te33easipnxzdKwflTLDV7cPgpTN7PbL8dnVtmnT9uLsLBw7KTli8sQ16tpJvaMh3yv
-         9v2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796797436; x=1797402236;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0lZdKtQFMbpz2+NnKJ/VQgO3Ww7kJosIjdeM9NacrTk=;
-        b=a5aoUEkUUb4tkcLRunNufdsTM0y8HhX+KnLAnRCkNFPtl/OO/BmJBYSMnRxFiCc6Wq
-         FCBvmhZFDbj7hGP0p5aV5hBqR7EgW9jJB2PSHBdP0aLJT0aD1ycew/E4x3Spm0xlm+6V
-         yUiB6I+jDqK6StsQ/JT0fTJdfLHUXtrk1OrRG0ikjLq0FOLfpejDOfa6tngDXDrlAE+j
-         rMal6u8YNa9LdE07+IboGOemgydwvuBKck/JnlVYxXhZEWlAqie87ZQW+5BoQPk5mDwm
-         tDsLtVRE96WlUBjmJbQF0srkw60Bu/WBZed7siUzZEFP9Lj7IN99Pc/XJ4HeBHj/+9XX
-         ZIfg==
-X-Forwarded-Encrypted: i=1; AL+hErFdliHc4VxCauE0AeF0FAU5DaG2c9dZfo9f337wHkparv9Znhcgwpyeh5xAPgz2mZz09WGFYPmhFhrxMc8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExQEtKM8OhIBZAiuBNBpb6fwa6Zu8ww8cyWwG7cGSLXqTvHrmS
-	jRqun0ssnt1uoapX+CJcarYw2qJmCdBGGrYzKs4bz1lLIpJx3kgab0vorePDwioVJwMPRUf/8MU
-	4v5b8WfRYKsuXGHNfylXUBPCQTwG+lhFDDw2pyicjBL4KPir5P7EsW6oOvpS56SrnukE=
-X-Gm-Gg: AZFdTZcAqAWHPcF/fHFXFADySeG1IQd7sRY1/hC65t8G5sTzZGfoBxfXqgqznOTlrXM
-	VtFYlxQxbS24AVTlJN3bGWAWw2E2or4AIr8ZW8cP62LNJyNB35NwFGS1Wbv0eHX27MrN+99C8cm
-	8TIuMzzWpOY64M47i9JCoDnu0KetOqcot+z1ZnIzZq0fQ0HfTfTiN56+APptD0C04/XiCekLyF6
-	qUgKmO8MMrn5CQE30WWaAnZeEFrVCVW03e78KaiT8TFedC+A3aU+VBNA7rJOVa9xfmeudn/uhgT
-	sY8DNPETi/rCTWajhbb6mnlytbR2gxowplPkYZ0ONTs5yH73gUW8JYZEo+b3HE2tMHnFciNXrSC
-	EfrpIFsadura4WOID1zlJm/4Xna1VnII7SJxAuASTfmjWoSCRImsdM2+P8V3rRv+d3qe10UhdnO
-	809h4Qp2u4hj5BEQ==
-X-Received: by 2002:a17:90b:520e:b0:3b0:9cc6:62c1 with SMTP id 98e67ed59e1d1-3b86f855ce8mr2115447a91.63.1796797436075;
-        Tue, 08 Dec 2026 22:23:56 -0800 (PST)
-X-Received: by 2002:a17:90b:520e:b0:3b0:9cc6:62c1 with SMTP id 98e67ed59e1d1-3b86f855ce8mr2115430a91.63.1796797435598;
-        Tue, 08 Dec 2026 22:23:55 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b0db16sm591086a91.5.2026.12.08.22.23.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:23:55 -0800 (PST)
-Date: Wed, 9 Dec 2026 14:23:49 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Bartosz Golaszewski <brgl@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: Add audio support for
- Nord platform
-Message-ID: <axjz9SBBLP5K-dM1@QCOM-aGQu4IUr3Y>
-References: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
- <179642032024.1328189.5485563339807586111.b4-ty@b4>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796797551; x=1828333551;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=afRe1OPklEk5FqeFbwhtFTTNd4zDPHAerKsn5EXFtm8=;
+  b=Ed3/KiiZQkz2afZ9zWvXwbgO31QRQ2NoTTecCmgbe+j9OgpgvN9lX9f3
+   +lHNhbsEhifEV9wU8DPmgHpsIVXZPw7xaBPbKdlBan9eRLIR9mPxz8Yr5
+   SPN5n0pn2AIMYpbgKhUTjBSzdEl6fSKC3H8T9yh7DLQCmyzkDLwuQ8Hud
+   7KBv5s41Rmdnz6tNTPoxgHhtAPdEnFCimo4f75aw0GoW5CJgJTNXSdvlF
+   l8QAjRgoX+0DBCMEE1I+0xeBYldQNXJjvnrsAJvCdccng5yMz8iX6BzqS
+   0r4fILkxUxRypBRv1ksQBcB79GviJ9ymal8nLfJ23LaXn64jFq1RTj5Nd
+   g==;
+X-CSE-ConnectionGUID: ugc37fsrSy+ZOdfDZwtejg==
+X-CSE-MsgGUID: QejRXXXwSyi7ICDOtkbCOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5646305"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5646305"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:25:50 -0800
+X-CSE-ConnectionGUID: R5gEjwapRAWy/aZVQ93b3g==
+X-CSE-MsgGUID: AhwUAK3OTqyCH96c3QlEcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15097490"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa004.fm.intel.com with ESMTP; 08 Dec 2026 22:25:47 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id A982A99; Wed, 09 Dec 2026 07:25:45 +0100 (CET)
+Date: Wed, 9 Dec 2026 07:25:45 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Sven Peter <sven@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH v4 00/14] thunderbolt: Add platform NHI driver and
+ modularize PCIe NHI
+Message-ID: <20261209062545.GF210128@black.igk.intel.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,69 +90,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179642032024.1328189.5485563339807586111.b4-ty@b4>
-X-Proofpoint-GUID: C6bAkkATvUlsFIFHbeQzWO8r4KUpXnwe
-X-Authority-Analysis: v=2.4 cv=CdOdd7rl c=1 sm=1 tr=0 ts=6b18f3fc cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=_W1voHBk4ivFROduugwA:9 a=CjuIK1q_8ugA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: C6bAkkATvUlsFIFHbeQzWO8r4KUpXnwe
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfXyMmiLIA8fiPU
- /AZee9nEy5MELCIerW5JOq0TOtOZXrOHmSMGKi6bcBgePk8N1+XMLYCDBfYtBFh6llFUEwkBfck
- Aw0rBBPRevqFqU+iY6rt1bml9KPKCAasOzWR4zVtYuDX6ljq3UVilnt50fuoMM0FGwRiedoyxIF
- MC2beB9yG3O6k9HgIfyiy6yhvoM0TdkrumlIAVMHOqAfj3MURKU0Gxt51DfE8/IyieX23iKuPLG
- u7TB6Cyefu7PcEogLRBHYooMVFOYBYCCf5AZynF5GRxq5D8xEvjwV3F+Phjc7eHhWyshol3DQVa
- DeQHE6IU8bmK8hHs/8XIF7cYV58lBx4dV5zjTTOEcHdCOaTgLRTBxaprbGw6xKBnzVoji6/Ao8U
- ZTvd3TljOmRZt3d1QDRmmJZtearjWNwM7JMcdYGKSYJP/ZHkFDf9VSGrGP3PPRxTSwwR2RHAnNc
- Jt6vVy/tVS3AOYiDIkA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfX84pxPwyNhkBT
- jNOfeSaJ6w7Cw6fvH3JlVcSbmaVX/QbsO8HxRYTG+Hai5rECvi9AQDSyfxJurMrRdqaM9nnkAS4
- ChUhNEkUxSMMQQ5RZay1j2qRJ/beDsY=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
- clxscore=1015 malwarescore=0 phishscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090022
+In-Reply-To: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
 
-On Fri, Dec 04, 2026 at 03:39:53PM -0600, Bjorn Andersson wrote:
+Hi,
+
+On Sat, Dec 05, 2026 at 04:33:25PM +0800, Chunfeng Yun wrote:
+> Historically, the USB4 / Thunderbolt subsystem has had a hard dependency
+> on PCI, bundling the core framework, the PCIe-attached Native Host
+> Interface (NHI) driver (pci.c), and the Intel Connection Manager (icm.c)
+> into a single module (thunderbolt.ko).
 > 
-> On Wed, 11 Nov 2026 15:31:16 +0800, Shawn Guo wrote:
-> > This series enables audio playback and capture on the Nord RRD and
-> > Nord Ride (nord-ride-embedded) boards.
-> > 
-> > Changes in v3:
-> > - Rebase on next-20261110
-> > - Drop RFC tag as dependencies are cleared
-> > - pd-mapper: Add adsp2 root PD (instance 124)
-> > - pd-mapper: Add missing NULL terminator to nord_domains[]
-> > - pd-mapper: Explain ADSP root PD and shared CDSP root PD in commit
-> >   message (Konrad, Bjorn)
-> > - gpr: s/nord/Nord/ in commit message (Abel)
-> > - ride-embedded: Add missing space in vcc-supply (Konrad)
-> > - Link to v2: https://lore.kernel.org/all/20261021073633.2163128-1-shengchao.guo@oss.qualcomm.com/
-> > 
-> > [...]
+> Modern ARM64 SoCs (such as MediaTek MT8901 / MT8992) integrate the USB4
+> host router and NHI directly as a memory-mapped platform device described
+> via ACPI ("ACPI0015"). Furthermore, embedded and SoC-based platforms
+> often lack PCIe-attached host routers and do not require Intel ICM
+> support, making a mandatory PCI dependency and bundled PCIe code
+> undesirable.
 > 
-> Applied, thanks!
+> This series:
+> 1. Fixes an initialization race and error unwind issue in nhi_probe().
+> 2. Refactors and encapsulates internal subsystem interfaces (interrupt
+>    handling, router device type checks, bus walks, and teardown).
+> 3. Decouples PCIe NHI and Intel ICM support from the core framework into
+>    an opt-in module (thunderbolt_pci.ko).
+> 4. Makes struct tb_nhi_ops optional for simple drivers.
+> 5. Introduces a standalone platform NHI driver (thunderbolt_platform.ko).
+> 6. Improves link training timeouts and disconnect handling under dynamic
+>    runtime conditions.
 > 
-> [2/5] arm64: dts: qcom: nord: Add gpr node
->       commit: b8a7c8c8d80b4ced0b5bfb908125f8dd4f3cc749
-> [3/5] arm64: dts: qcom: nord-embedded: Raise i2c18 pad drive strength
->       commit: 16769b10934b091529c15c8157f30c79e88f0017
-> [4/5] arm64: dts: qcom: nord-ride-embedded: Add sound support
->       commit: df7d97ce02430e3bafe2b6a2bf5c214de22e5859
-> [5/5] arm64: dts: qcom: nord-rrd: Add sound support
->       (no commit info)
+> Overview of Changes
+> ===================
+> 
+> 1. Standalone Core Bugfix (Patch 1)
+>    - Fixes initialization order and error unwind paths in nhi_probe().
+>      Initializes &nhi->lock and configures the DMA mask before enabling
+>      interrupts to prevent race conditions with early interrupts, and
+>      consolidates post-interrupt failure paths to invoke nhi_shutdown().
+> 
+> 2. Subsystem Interface Encapsulation (Patches 2-8)
+>    In preparation for modularizing PCIe NHI support, several internal
+>    abstractions are cleaned up to avoid leaking core internals across
+>    module boundaries:
+>    - Patch 2 renames core ring and NHI symbols to use standard tb_/tb_ring_
+>      prefixes.
+>    - Patch 3 internalizes non-MSI-X interrupt request and work handling
+>      into nhi.c, allowing nhi_isr(), nhi_interrupt_work(), and
+>      nhi_disable_interrupts() to become static, and drops the
+>      .init_interrupts callback from struct tb_nhi_ops.
+>    - Patch 4 encapsulates router type checking within switch.c by moving
+>      tb_to_switch() out-of-line and introducing tb_switch_has_children(),
+>      keeping struct device_type tb_switch_type private to switch.c.
+>    - Patch 5 encapsulates the bus iteration for runtime resume completion
+>      into domain.c as tb_domain_complete_rpm(), keeping tb_bus_type
+>      private to domain.c.
+>    - Patch 6 consolidates domain and NHI teardown into tb_nhi_remove(),
+>      making nhi_shutdown() static and eliminating the need to export
+>      tb_domain_remove() and nhi_shutdown().
+>    - Patch 7 moves Intel ICM mailbox helpers (nhi_mailbox_cmd/mode) into
+>      icm.c as static functions.
+>    - Patch 8 decouples ICM probing from the NHI core by introducing an
+>      optional .select_cm() hook in struct tb_nhi_ops.
+> 
+> 3. Modularizing PCIe NHI & Making Ops Optional (Patches 9-10)
+>    - Patch 9 drops the hard "depends on PCI" from CONFIG_USB4, adds
+>      CONFIG_USB4_PCI (defaulting to USB4) to build PCIe NHI and ICM as
+>      thunderbolt_pci.ko, and exports the minimal set of remaining APIs.
+>      Thanks to patches 2-8, internal structures like tb_bus_type and
+>      tb_switch_type do not need to be exported.
+>    - Patch 10 makes struct tb_nhi_ops completely optional by introducing
+>      the TB_NHI_HAS_OP() helper macro and dropping the mandatory
+>      "if (!nhi->ops)" check in tb_nhi_probe(), allowing platform drivers
+>      to operate without any ops table.
+> 
+> 4. Platform NHI Driver (Patch 11)
+>    - Introduces CONFIG_USB4_PLATFORM (thunderbolt_platform.ko), adding
+>      support for memory-mapped USB4 NHIs via ACPI ("ACPI0015").
+>    - Supports an optional dedicated wakeup interrupt from an always-on
+>      power domain (registered via dev_pm_set_dedicated_wake_irq()),
+>      necessary for SoCs where the primary NHI power domain is gated
+>      during system sleep.
+> 
+> 5. Link Training and Disconnect Improvements (Patches 12-14)
+>    - Patch 12 increases the port link training timeout in
+>      tb_wait_for_port() from 1s to 2s to accommodate Phase 5 equalization
+>      and retimer propagation delays across multi-retimer topologies
+>      during wakeups.
+>    - Patch 13 decouples TB_PORT_UNPLUGGED wait time from the overall 2s
+>      link-up timeout, capping it to 400ms so genuine disconnects are
+>      handled promptly.
+>    - Patch 14 drops an unnecessary WARN_ON() in tb_disconnect_pci() when
+>      userspace deauthorizes a router after a tunnel was already torn down.
+> 
+> Differences since v3
+> ====================
+> - Re-ordered the nhi_probe() error handling and race condition fix to
+>   Patch 1 as a standalone bugfix with a Fixes: tag.
+> - Decomposed the previous monolithic modularization patch into discrete
+>   preparatory encapsulation patches (Patches 2-8):
+>   * Internalized primary interrupt request and work into nhi.c.
+>   * Encapsulated router type checks (tb_to_switch / tb_switch_has_children)
+>     in switch.c.
+>   * Encapsulated rpm_complete bus walk in domain.c.
+>   * Consolidated teardown into tb_nhi_remove().
+>   * Decoupled ICM mailbox helpers and probe logic.
+> - Avoided exporting tb_bus_type, tb_switch_type, tb_domain_remove, and
+>   nhi_shutdown in the PCIe modularization patch.
+> - Added TB_NHI_HAS_OP() and made struct tb_nhi_ops optional (Patch 10).
+> - In the platform driver (Patch 11):
+>   * Wrapped wake_irq in a local driver structure (struct tb_nhi_platform)
+>     instead of modifying include/linux/thunderbolt.h.
+>   * Corrected wake IRQ registration order by setting wakeup capability
+>     before dev_pm_set_dedicated_wake_irq().
+>   * Added cleanup for sysfs wakeup nodes on error and device removal.
+> 
+> Testing
+> =======
+> This series has been tested on MediaTek ARM64 SoC platforms with an
+> integrated platform USB4 NHI, verifying:
+> - Cold boot, device discovery, and tunnel allocation (PCIe, USB3).
+> - System/runtime suspend and wake-on-connect/disconnect/remote wakeup.
+> - Link training across wakeups with dual-retimer topologies.
+> - Concurrent sysfs deauthorization during disconnect events (verifying
+>   absence of WARN_ON splats).
+> - Modular builds with CONFIG_USB4=m, CONFIG_USB4_PCI=m, and
+>   CONFIG_USB4_PLATFORM=m, as well as built-in configurations.
+> 
+> Chunfeng Yun (13):
+>   thunderbolt: Fix error handling and unwind paths in nhi_probe()
+>   thunderbolt: Prefix NHI core symbols with tb_ and tb_ring_
+>   thunderbolt: Internalize non-MSI-X interrupt request and work in NHI
+>     core
+>   thunderbolt: Encapsulate router device type checks in switch.c
+>   thunderbolt: Move rpm_complete bus walk to domain.c
+>   thunderbolt: Consolidate domain and NHI teardown into tb_nhi_remove()
+>   thunderbolt: Move ICM mailbox functions to icm.c
+>   thunderbolt: Decouple ICM probe from NHI core via .select_cm hook
+>   thunderbolt: Make nhi->ops optional
+>   thunderbolt: Add platform NHI driver
+>   thunderbolt: Increase the lane adapter link-up timeout value
+>   thunderbolt: Decouple the waiting time of TB_PORT_UNPLUGGED and
+>     TB_PORT_UP
+>   thunderbolt: Drop WARN_ON() in tb_disconnect_pci()
+> 
+> Konrad Dybcio (1):
+>   thunderbolt: Make PCIe NHI support opt-in
 
-Hi Bjorn,
+This is great material in general. There were points, I sent reply for them
+separately.
 
-It seems that patch 5/5 didn't get applied. Could you have a check?
-
-Shawn
+I think the patch 1 and then the last 3 can be taken already through my
+next tree as they should be independent on the rest of the series and
+should be useful for others. Let me know what you think.
