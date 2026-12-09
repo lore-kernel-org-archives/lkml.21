@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796777263;
-	b=D1CcV6Z8LOGGwXH+Leob/BAYipeLs8mpOovoeHURKstelPsWufSYE1HsTsEjNulHZxbR
-	 uG3Z/onJUKnOIzB5evld8Nr13lS33GJUGg0XIP8TebKKweRCyEBfBbwN+p1FucoZUWVc3
-	 P2R+PVgAsR8ZS+ROOeZoKwQfiqYC2X7fRqRTwg35ybXHGuDndBB0fyp8+BKNmc/n7e/CB
-	 k32Z5wWQ6Usz4MeiA/s2KuN3gHpNNPUbMoXqPvLt81y0zPwZubX76q9/YeaJ8OhpbuEOi
-	 ATU9fVXHyYAtg67A8izoH4/vbFbVYMd2hkHwkN+l+Sy3slL/pQpmq903oEUfW9owJKQ==
+	b=uD0+PkSx0iAqFBwynuEyYHzejCEwgtw9B+W9ZZvWkuBr1tZOzXoK/NyZqZyAnG8Xam0l
+	 19pzLMPGwej2cYjVNA1wf5FCk0jB8sWmBEpTd8fgx79ltHnyl7gGfAmWeHj2jApPtEU+M
+	 GRoV6csO0FOKEsRAXVHSev6UTvv1D2XBPzduyN5HeIMhso36g8le6+GSFrhnOSS6X/mBp
+	 tYJqd23+dagrgozEQ4hLcVBD2JdUFInesqgh0lVrM3+D6ShJOJ7cXf4DYudBGuxjn/1rM
+	 LWCJA9gaoyTn8RT/6hiW7UVr4IuWd9sd8M6T5v8St/xFFVw4efvNqJwJLS6nc+wY38Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796777263;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=69G2/eiUqtTi104W17v/q4ssN5nBg+q1A6QiCeGQhz8=;
-	b=icx0rLr5GJr7VOufSEvHPj1w/Bza6wDHE7XvHekipfRRBuyRLv3TLeR0kM4RvaYMfENo
-	 7ZkdLpf1LBNm+PgJttxKp74JSQ0jF/vxiINXNOYPK6IVACI0kHe56Z1nQOwWlxeyuKBvM
-	 eTc+RyYIp5BypNFEbmsEVsgZL6S6O5/bI5ecQq59eAv/OT0ZZkxQcm2V7Ohjh6R8xNH/l
-	 TsFZmBq9HRHb2rwOckldX8iomnNd2xGN8XdZme8+4Tox/GTJoBbW61q/ArMEJlBmA+3QQ
-	 tGr4gixRu/+jYHEQz7sw+gg361vjTIfd3FXf+LzO/MRrz/14deohH1fvLGTQsC4qgOQ==
+	bh=arHuYhaZI7ceyJNY1Qsd1Kw4YrVU+gO22Uu2Oy0x9bc=;
+	b=1cRftKBmcVD1vS+MlbI0ExJTHKOMP9qA7ve+1p1jXNm1S+ZXZmkW5Zk3OgtXFayLCE6u
+	 S/EhLT6gZQx6QNGRlnpc8TTU2dRujKFo5z/77Wo2Cne44coicNt1FLxUXAg4WIdbOfO0w
+	 D7FTJz1ElbPegBh8u2CiaKV2l/cuymWMQVQEnCVTmD0LEaOuIEIRpacLLMsAyiKfSCwml
+	 pRewLkg273BiVV5ijP5SFoaD6Zi5FPtXKXCtY56hLKPKCvhzRaRu1Hw9tBCB7dtLZpJtY
+	 6puTC4Aq5eiEOPYP1Nx+LGtdvv8yjdL5QXEjPxy+BT8y9Oy27bGqaeYvKy3dwaiaKHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvRaRTPO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC5FoEi5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D74606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1800606A688
 	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvRaRTPO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC5FoEi5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796777263;
-	b=wVv1UfNaR1siXrYXoqIkMCvENqJEX5OwKIKYc3qduFU80+Vu6t6lKzTfZnVKo4zRG5A2
-	 yS9AEcBC341IxK+CLknEg51xST0e4NVxUAigAM+unMjPntVbI4kRuTOswok8t+EbG8+iK
-	 qsIs7+pfubeHRr7tFyjct33vWPhdUHOjalUYv9YBYjDFPbCMg+ULxRfJbMKX0QmJpxmFo
-	 mvHFOBPqotTPS+K/m9jSc3AjBf18Czd9lj8oMlrzbfFsi79otZmfpFotjZwZIenM/ts7E
-	 c/r2Ffsbm1EQPIFCrb46Y5L7KtBWBDklaI2hkmt81C+QerBTlFcz67gkhez1MwbGu2A==
+	b=ByyQGN5oXtFAQzjy2aayLGdVKLUTE8TO2Jsol9njmFpobycBLkSJARdi3MMdJ0x3AZdw
+	 D1YRApfE0k0kFzvMoYWbZtKrR/JQ4v8O0ceXkyZnAwGLKYMxHYqwdO7cP63oL0wbznNQE
+	 Iws5hitbSv8HcCqHquw8D7DQUgt1u2lgZB4jyFzM8TglFNsUXZ0Ak5hwoIZtl/T72g6fe
+	 W1Cx0cnUP5R/snOYtsg24mooS0vOnbN2QsIGAhG7ekCwZlD+2UVuTOokrI9+N9DHZizc1
+	 WxjKWR1jtLUEsdkKTZuBgeeo/k+3Mmh4X71tR4afqqGFWhqX9jetuYoG4sFTVML+Mrg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796777263;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=69G2/eiUqtTi104W17v/q4ssN5nBg+q1A6QiCeGQhz8=;
-	b=r7M+zJeP+Oay5MJ/NEo9G97PMu1WLYUsbGOFcdR2O4HGtuV1Hh2eSmMQgbpKrR+NqJnR
-	 RNuy+EPK5iF1dejfhvtQC8jdmDVPkxMKa6NWmYmhjNHDJ57CdQYyyvWY+E5Nl8l8p3Wh/
-	 XtAoAW+HbmgvYciOONAtzS3DfC5Sblj/+VnVo9ZtknQZ0hbq6OQgysKMvjZfirw9ziZMq
-	 RV/R9Cm1WpAlNTBwK41NurRV3mmYkdivwJqBcQA4smku1vmdPYDiV+vo4NjF154wu3UvZ
-	 ZV0ILu831QHL+UO5VPZ7OPjLwn9MhRhph1YlEgTw02Pm1KHhP5uZFhFoyEQzalm0uTw==
+	bh=arHuYhaZI7ceyJNY1Qsd1Kw4YrVU+gO22Uu2Oy0x9bc=;
+	b=V8Og/TUhjoYCbYgawVfxqa93LM9iakU6/ZTW9065tkFlL+xpG9hEcAGaFnh6pKDorL82
+	 aEsRPZovHb+0ZpkInRvWxU1WtwFwWF8m3MNo9MQUmswonX2qYFbb/LCDj8AovEOpE8zI2
+	 yjI9y2MU91JJtV5fB9v4xKQtMOBV2i9C/+yEKt0rDpuvooOUPBrlA5LsdVBLdPDssrUso
+	 dsyPb0whj64il6INvURbrK3D/NOZ98kdvvXLsg76S/B9wY36wpMsXTHLCteSZjTVPvsp0
+	 9T9UDNVFVVRwtF5vpzPoBV1UNpdaT+kN1WJpyx3KSlBEFIjxkj9olazXuZ0Y8ELLNZg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A22E01F00A11;
-	Wed,  9 Dec 2026 00:47:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DBB7F1F00A06;
+	Wed,  9 Dec 2026 00:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796777263;
-	bh=69G2/eiUqtTi104W17v/q4ssN5nBg+q1A6QiCeGQhz8=;
+	bh=arHuYhaZI7ceyJNY1Qsd1Kw4YrVU+gO22Uu2Oy0x9bc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RvRaRTPO0FPn1/OYkFtfHhFygVs+sPFRRF/+ejDVav0ye6jODI1eGVlluqS5QtxMn
-	 cmXNd4Yy7ryx+YKGhbWe947C1pB5ZppwaD+abLgsAmNUSTa9jbqpC/28PQN4ODL2if
-	 T4qn4s9cm3GtzDApxGp5qWj6IDaxX1cahqfBCR6RvCcE68MOLTKjjs66tnD6kISKZp
-	 DaJ9Xyq2K2jKw5JQCrPVQGPX5nvs+ZsTUQIZ86aFQjNhYzU8m36t8mhRho8HtSYQ4R
-	 GU8ZUWyX/Lhm3BFkcu4rbPtmJE70S4wJLVOZ2rtwsQ5UlI0QmNLitHy4hlVKW0qopb
-	 d5jlidBOGvK9w==
+	b=CC5FoEi5CrLkPrby790NL53qO/kEhW8VEqzzVb8mUFQI2tNGZpWoPh7pKurOIFWPN
+	 wWfUJcGbQxEtp+ot2RlJl5LuTSjTGoTrcT/Hoc+ez5deuxQl+WHr21PZexx6H0Lxb5
+	 k09zU9/M2rQ9LS+QQDE8iwiYMvev9K8w736N8r4sZbenOZRzJ0QOn7asHoCLnZDhwe
+	 yseA8TkREnLV7TUgOl+TEPQVCqgJLhAQfesgD3n6QRLyNOOzVNQTNoaTqgVdM/cbil
+	 TogIqk+XTxGppxnh0v6xtpW4UpovjYDckLYfX8Ah+Tt776aSxBbQpnIzVXqraSDAD7
+	 2x44n/wnHcGUw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BE9E951656;
+	by lkml.kernel.org (Postfix) with ESMTP id 62DB85164E;
 	Wed,  9 Dec 2026 00:47:41 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 17:47:33 -0700
-Subject: [PATCH v4 5/5] dyndbg: Batch classmap param bit-changes
+Date: Tue, 08 Dec 2026 17:47:31 -0700
+Subject: [PATCH v4 3/5] jump_label: Add static_key_batch API
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-jump-batch-261128-v4-5-8ed8e73f9dd7@gmail.com>
+Message-Id: <20261208-jump-batch-261128-v4-3-8ed8e73f9dd7@gmail.com>
 References: <20261208-jump-batch-261128-v4-0-8ed8e73f9dd7@gmail.com>
 In-Reply-To: <20261208-jump-batch-261128-v4-0-8ed8e73f9dd7@gmail.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -95,11 +95,11 @@ To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-kernel@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796777259; l=6618;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796777259; l=20272;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=WK7asalCrkTwv+8jidKy1XaBNtupVK/D2EcZ63X0Je8=;
- b=K4c37GG45NlMdW9cFxW3iSOvo/UYu1IGdq56p2D7SAPXNcwjPe8yYfimqFJ8YwCo95OmlzcMY
- D2Qh9fALaV/C+AqdsIPyM7wDMiCh8sm53LcS6sfeQG0s6D1ykEOtYL/
+ bh=gCsDNrGA0czXKegd7tVyDajWuP3btipGVn2+5TMSdHw=;
+ b=1SGKTGfeqYfJvvU36gjYmnsDqqzG6vTofiCOuc6D9zqfSmjhiTYDVBLP8g8iOVG/AY4cwfFz4
+ xAh9KQyW9TpBeftmRbDaaKdDyvgs/3O30GZoMIpwBdpYDu/AWCuRDEa
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -110,192 +110,645 @@ Content-Transfer-Encoding: 7bit
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-ddebug_apply_class_bitmap() currently calls ddebug_exec_queries() for
-each changed bit in a classmap parameter, and latter takes ddebug_lock
-and static_key_batch.
+Toggling many static keys in a loop -- such as dynamic-debug enabling
+thousands of pr_debug() sites -- currently runs
+arch_jump_label_transform_apply() and cross-CPU sync IPIs once per key.
 
-Instead, call ddebug_exec_query(), and take the lock and guard ourself.
-This allows us to combine all the bits into a single batch.
+Add static_key_batch_begin/end{,_cpuslocked}() and their
+DEFINE_LOCK_GUARD_0(static_key_batch{,_cpuslocked}) guards to hold
+cpus_read_lock() and jump_label_mutex across a block and record
+batch_owner = current. Routing static_key_{enable,disable,slow_inc,
+slow_dec}{,_cpuslocked}() through batch-aware lock guards lets them
+skip re-locking, queue their pokes, and defer __jump_label_finish()
+until static_key_batch_end() exits -- making batching transparent to all
+existing static_key and static_branch clients.
 
-1. Acquire ddebug_lock and scoped_guard(static_key_batch) directly in
-   ddebug_apply_class_bitmap(), invoking ddebug_exec_query() per
-   changed bit with the stack query buffer and propagating errors.
+Existing key->enabled protocol (unchanged for single-key callers):
 
-2. Accumulate the final bitmap or level across the comma-separated
-   token loop in param_set_dyndbg_classnames() and invoke
-   ddebug_apply_class_bitmap() once afterward.
+  Lockless fast paths assume key->enabled >= 1 means text is patched,
+  and jump_label_type() treats -1 as 1 (JMP) during patching:
+  - Enable (0 -> -1 -> [patch] -> 1): -1 selects JMP and keeps
+    concurrent callers on jump_label_mutex until patching finishes.
+  - Disable (1 -> 0 -> [patch]): writes 0 up front because 0 selects
+    NOP and keeps concurrent inc/enable callers on jump_label_mutex.
 
-3. Bail out on negative returns from ddebug_apply_class_bitmap() in
-   param_set_dyndbg_classnames() and param_set_dyndbg_classes() without
-   updating *dcp->bits or *dcp->lvl, so query failures do not
-   desynchronize cached state.
+Extending that protocol across a multi-key batch requires:
 
+1. Deferred completion and -1 handling: Queue each updated key in
+   jump_label_queue[256] (via jump_label_queue_key(), including 0-site
+   keys) and defer arch_jump_label_transform_apply() and -1 -> 1 to
+   __jump_label_finish(). Because enabled keys stay at -1 until flush,
+   static_key_disable() must fall through on -1 onto jump_label_mutex
+   instead of warning on != 1 and returning early, and
+   static_key_dec_not_one() suppresses its -1 warning for batch_owner.
+
+2. Same-batch key revisits: Revisiting an already-queued key (e.g.
+   "+p;-p", or inc followed by dec/inc) must flush first because x86
+   validates live text and -1 keys are not 1 yet.
+   jump_label_flush_key() calls __jump_label_finish() whenever the
+   target key is already in jump_label_queue[].
+
+3. Shared _cpuslocked() helpers: Out-of-line static_key_*_cpuslocked()
+   functions assert cpus_held and share __static_key_*() helpers
+   (lockless fast path -> jump_label_batch_lock) with the normal
+   entrypoints, preserving EXPORT_SYMBOL_GPL() and fast paths while
+   coalescing inside guard(static_key_batch_cpuslocked)(). Batches do
+   not nest.
+
+4. Module loading and empty-batch elision: Wrap
+   jump_label_module_notify() in static_key_batch so module-load pokes
+   coalesce, while jump_label_pokes_queued skips text_mutex and sync
+   IPIs on MODULE_STATE_GOING, 0-site keys, or empty batches. Extend
+   jump_label_test() to cover batching, reversals, _cpuslocked(), and
+   inc/dec.
+
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- lib/dynamic_debug.c | 97 ++++++++++++++++++++++++++++++++++++++---------------
- 1 file changed, 70 insertions(+), 27 deletions(-)
+ include/linux/jump_label.h |  40 +++++-
+ kernel/jump_label.c        | 321 +++++++++++++++++++++++++++++++++++----------
+ 2 files changed, 289 insertions(+), 72 deletions(-)
 
-diff --git a/lib/dynamic_debug.c b/lib/dynamic_debug.c
-index 1659c0604b18..222877870d5e 100644
---- a/lib/dynamic_debug.c
-+++ b/lib/dynamic_debug.c
-@@ -613,25 +613,36 @@ static int ddebug_apply_class_bitmap(const struct ddebug_class_param *dcp,
- #define QUERY_SIZE 128
- 	char query[QUERY_SIZE];
- 	const struct ddebug_class_map *map = dcp->map;
--	int matches = 0;
--	int bi, ct;
-+	int bi, ct, exitcode = 0, matches = 0;
+diff --git a/include/linux/jump_label.h b/include/linux/jump_label.h
+index c95350a10987..c58ca59d2b63 100644
+--- a/include/linux/jump_label.h
++++ b/include/linux/jump_label.h
+@@ -231,6 +231,12 @@ extern void static_key_enable_cpuslocked(struct static_key *key);
+ extern void static_key_disable_cpuslocked(struct static_key *key);
+ extern enum jump_label_type jump_label_init_type(struct jump_entry *entry);
+ 
++extern void static_key_batch_begin(void);
++extern void static_key_batch_end(void);
 +
-+	if (*new_bits == *old_bits)
-+		return 0;
- 
- 	v2pr_info("apply: 0x%lx to: 0x%lx\n", *new_bits, *old_bits);
- 
--	for (bi = 0; bi < map->length; bi++) {
--		if (test_bit(bi, new_bits) == test_bit(bi, old_bits))
--			continue;
-+	mutex_lock(&ddebug_lock);
-+	scoped_guard(static_key_batch) {
-+		for (bi = 0; bi < map->length; bi++) {
-+			if (test_bit(bi, new_bits) == test_bit(bi, old_bits))
-+				continue;
- 
--		snprintf(query, QUERY_SIZE, "class %s %c%s", map->class_names[bi],
--			 test_bit(bi, new_bits) ? '+' : '-', dcp->flags);
-+			snprintf(query, QUERY_SIZE, "class %s %c%s",
-+				 map->class_names[bi],
-+				 test_bit(bi, new_bits) ? '+' : '-', dcp->flags);
- 
--		ct = ddebug_exec_queries(query, NULL);
--		matches += ct;
-+			ct = ddebug_exec_query(query, NULL);
-+			if (ct < 0)
-+				exitcode = ct;
-+			else
-+				matches += ct;
- 
--		v2pr_info("bit_%d: %d matches on class: %s -> 0x%lx\n", bi,
--			  ct, map->class_names[bi], *new_bits);
-+			v2pr_info("bit_%d: %d matches on class: %s -> 0x%lx\n",
-+				  bi, ct, map->class_names[bi], *new_bits);
-+		}
- 	}
--	return matches;
-+	mutex_unlock(&ddebug_lock);
++extern void static_key_batch_begin_cpuslocked(void);
++extern void static_key_batch_end_cpuslocked(void);
 +
-+	return exitcode ?: matches;
+ #define STATIC_KEY_INIT_TRUE					\
+ 	{ .enabled = ATOMIC_INIT(1),				\
+ 	  .type = JUMP_TYPE_TRUE }
+@@ -293,9 +299,6 @@ static inline void static_key_slow_dec(struct static_key *key)
+ 	atomic_dec(&key->enabled);
  }
  
- /* stub to later conditionally add "$module." prefix where not already done */
-@@ -644,9 +655,10 @@ static int param_set_dyndbg_classnames(const char *instr, const struct kernel_pa
- {
- 	const struct ddebug_class_param *dcp = kp->arg;
- 	const struct ddebug_class_map *map = dcp->map;
--	unsigned long curr_bits, old_bits;
-+	unsigned long curr_bits = 0, old_bits = 0;
-+	unsigned int new_lvl = 0;
- 	char *cl_str, *p, *tmp;
--	int cls_id, totct = 0;
-+	int cls_id, rc, totct = 0;
- 	bool wanted;
- 
- 	cl_str = tmp = kstrdup_and_replace(instr, '\n', '\0', GFP_KERNEL);
-@@ -654,8 +666,13 @@ static int param_set_dyndbg_classnames(const char *instr, const struct kernel_pa
- 		return -ENOMEM;
- 
- 	/* start with previously set state-bits, then modify */
--	curr_bits = old_bits = *dcp->bits;
--	vpr_info("\"%s\" > %s:0x%lx\n", cl_str, KP_NAME(kp), curr_bits);
-+	if (map->map_type == DD_CLASS_TYPE_LEVEL_NAMES) {
-+		new_lvl = *dcp->lvl;
-+		vpr_info("\"%s\" > %s:%u\n", cl_str, KP_NAME(kp), new_lvl);
-+	} else {
-+		curr_bits = *dcp->bits;
-+		vpr_info("\"%s\" > %s:0x%lx\n", cl_str, KP_NAME(kp), curr_bits);
-+	}
- 
- 	for (; cl_str; cl_str = p) {
- 		p = strchr(cl_str, ',');
-@@ -685,25 +702,45 @@ static int param_set_dyndbg_classnames(const char *instr, const struct kernel_pa
- 				continue;
- 			}
- 			curr_bits ^= BIT(cls_id);
--			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, dcp->bits);
--			*dcp->bits = curr_bits;
- 			v2pr_info("%s: changed bit %d:%s\n", KP_NAME(kp), cls_id,
- 				  map->class_names[cls_id]);
- 			break;
- 		case DD_CLASS_TYPE_LEVEL_NAMES:
- 			/* cls_id = N in 0..max. wanted +/- determines N or N-1 */
--			old_bits = CLASSMAP_BITMASK(*dcp->lvl);
--			curr_bits = CLASSMAP_BITMASK(cls_id + (wanted ? 1 : 0 ));
+-#define static_key_slow_inc_cpuslocked(key) static_key_slow_inc(key)
+-#define static_key_slow_dec_cpuslocked(key) static_key_slow_dec(key)
 -
--			totct += ddebug_apply_class_bitmap(dcp, &curr_bits, &old_bits);
--			*dcp->lvl = (cls_id + (wanted ? 1 : 0));
--			v2pr_info("%s: changed bit-%d: \"%s\" %lx->%lx\n", KP_NAME(kp), cls_id,
--				  map->class_names[cls_id], old_bits, curr_bits);
-+			new_lvl = cls_id + (wanted ? 1 : 0);
- 			break;
- 		default:
- 			pr_err("illegal map-type value %d\n", map->map_type);
- 		}
- 	}
-+
-+	switch (map->map_type) {
-+	case DD_CLASS_TYPE_DISJOINT_NAMES:
-+		rc = ddebug_apply_class_bitmap(dcp, &curr_bits, dcp->bits);
-+		if (rc < 0) {
-+			kfree(tmp);
-+			return rc;
-+		}
-+		totct = rc;
-+		*dcp->bits = curr_bits;
-+		break;
-+	case DD_CLASS_TYPE_LEVEL_NAMES:
-+		old_bits = CLASSMAP_BITMASK(*dcp->lvl);
-+		curr_bits = CLASSMAP_BITMASK(new_lvl);
-+		rc = ddebug_apply_class_bitmap(dcp, &curr_bits, &old_bits);
-+		if (rc < 0) {
-+			kfree(tmp);
-+			return rc;
-+		}
-+		totct = rc;
-+		*dcp->lvl = new_lvl;
-+		v2pr_info("%s: changed bit-%d: \"%s\" %lx->%lx\n", KP_NAME(kp),
-+			  new_lvl, new_lvl ? map->class_names[new_lvl - 1] : "-",
-+			  old_bits, curr_bits);
-+		break;
-+	default:
-+		break;
-+	}
- 	kfree(tmp);
- 	vpr_info("total matches: %d\n", totct);
+ static inline int jump_label_text_reserved(void *start, void *end)
+ {
  	return 0;
-@@ -758,7 +795,10 @@ int param_set_dyndbg_classes(const char *instr, const struct kernel_param *kp)
- 			inrep &= CLASSMAP_BITMASK(map->length);
+@@ -326,8 +329,31 @@ static inline void static_key_disable(struct static_key *key)
+ 	atomic_set(&key->enabled, 0);
+ }
+ 
+-#define static_key_enable_cpuslocked(k)		static_key_enable((k))
+-#define static_key_disable_cpuslocked(k)	static_key_disable((k))
++static inline void static_key_batch_begin(void) { }
++static inline void static_key_batch_end(void) { }
++
++static inline void static_key_batch_begin_cpuslocked(void) { }
++static inline void static_key_batch_end_cpuslocked(void) { }
++
++static inline bool static_key_slow_inc_cpuslocked(struct static_key *key)
++{
++	return static_key_slow_inc(key);
++}
++
++static inline void static_key_slow_dec_cpuslocked(struct static_key *key)
++{
++	static_key_slow_dec(key);
++}
++
++static inline void static_key_enable_cpuslocked(struct static_key *key)
++{
++	static_key_enable(key);
++}
++
++static inline void static_key_disable_cpuslocked(struct static_key *key)
++{
++	static_key_disable(key);
++}
+ 
+ #define STATIC_KEY_INIT_TRUE	{ .enabled = ATOMIC_INIT(1) }
+ #define STATIC_KEY_INIT_FALSE	{ .enabled = ATOMIC_INIT(0) }
+@@ -335,6 +361,10 @@ static inline void static_key_disable(struct static_key *key)
+ #endif	/* CONFIG_JUMP_LABEL */
+ 
+ DEFINE_LOCK_GUARD_0(jump_label_lock, jump_label_lock(), jump_label_unlock())
++DEFINE_LOCK_GUARD_0(static_key_batch, static_key_batch_begin(), static_key_batch_end())
++DEFINE_LOCK_GUARD_0(static_key_batch_cpuslocked,
++		    static_key_batch_begin_cpuslocked(),
++		    static_key_batch_end_cpuslocked())
+ 
+ #define STATIC_KEY_INIT STATIC_KEY_INIT_FALSE
+ #define jump_label_enabled static_key_enabled
+diff --git a/kernel/jump_label.c b/kernel/jump_label.c
+index ab6b774bcfd7..c8d639252268 100644
+--- a/kernel/jump_label.c
++++ b/kernel/jump_label.c
+@@ -113,6 +113,95 @@ int static_key_count(struct static_key *key)
+ }
+ EXPORT_SYMBOL_GPL(static_key_count);
+ 
++static void __jump_label_finish(void);
++static void jump_label_flush_key(struct static_key *key);
++static void jump_label_queue_key(struct static_key *key);
++
++static struct task_struct *batch_owner;
++
++/*
++ * static_key_batch_begin{,_cpuslocked}() hold jump_label_mutex (and
++ * cpus_read_lock() for the non-_cpuslocked variant) until the matching
++ * _end(), and record the owning task so static_key_{enable,disable,
++ * slow_inc,slow_dec}{,_cpuslocked}() calls from that task queue their
++ * text pokes instead of applying them. Pokes are applied, and newly
++ * enabled keys publish 1, when _end() runs __jump_label_finish().
++ */
++void static_key_batch_begin_cpuslocked(void)
++{
++	lockdep_assert_cpus_held();
++	jump_label_lock();
++	WRITE_ONCE(batch_owner, current);
++}
++
++void static_key_batch_begin(void)
++{
++	cpus_read_lock();
++	static_key_batch_begin_cpuslocked();
++}
++
++void static_key_batch_end_cpuslocked(void)
++{
++	lockdep_assert_cpus_held();
++	lockdep_assert_held(&jump_label_mutex);
++	WARN_ON_ONCE(READ_ONCE(batch_owner) != current);
++
++	__jump_label_finish();
++	WRITE_ONCE(batch_owner, NULL);
++	jump_label_unlock();
++}
++
++void static_key_batch_end(void)
++{
++	static_key_batch_end_cpuslocked();
++	cpus_read_unlock();
++}
++
++static void jump_label_batch_lock(void)
++{
++	if (READ_ONCE(batch_owner) == current) {
++		lockdep_assert_held(&jump_label_mutex);
++		return;
++	}
++
++	jump_label_lock();
++}
++
++static void jump_label_batch_unlock(void)
++{
++	if (READ_ONCE(batch_owner) == current) {
++		lockdep_assert_held(&jump_label_mutex);
++		return;
++	}
++
++	__jump_label_finish();
++	jump_label_unlock();
++}
++
++DEFINE_LOCK_GUARD_0(jump_label_batch_lock, jump_label_batch_lock(), jump_label_batch_unlock())
++
++static void cpus_read_batch_lock(void)
++{
++	if (READ_ONCE(batch_owner) == current) {
++		lockdep_assert_cpus_held();
++		return;
++	}
++
++	cpus_read_lock();
++}
++
++static void cpus_read_batch_unlock(void)
++{
++	if (READ_ONCE(batch_owner) == current) {
++		lockdep_assert_cpus_held();
++		return;
++	}
++
++	cpus_read_unlock();
++}
++
++DEFINE_LOCK_GUARD_0(cpus_read_batch_lock, cpus_read_batch_lock(), cpus_read_batch_unlock())
++
+ /*
+  * static_key_fast_inc_not_disabled - adds a user for a static key
+  * @key: static key that must be already enabled
+@@ -136,7 +225,7 @@ bool static_key_fast_inc_not_disabled(struct static_key *key)
+ 	 *
+ 	 * The INT_MAX overflow condition is either used by the networking
+ 	 * code to reset or detected in the slow path of
+-	 * static_key_slow_inc_cpuslocked().
++	 * static_key_slow_inc().
+ 	 */
+ 	v = atomic_read(&key->enabled);
+ 	do {
+@@ -148,10 +237,8 @@ bool static_key_fast_inc_not_disabled(struct static_key *key)
+ }
+ EXPORT_SYMBOL_GPL(static_key_fast_inc_not_disabled);
+ 
+-bool static_key_slow_inc_cpuslocked(struct static_key *key)
++static bool __static_key_slow_inc(struct static_key *key)
+ {
+-	lockdep_assert_cpus_held();
+-
+ 	/*
+ 	 * Careful if we get concurrent static_key_slow_inc/dec() calls;
+ 	 * later calls must wait for the first one to _finish_ the
+@@ -162,16 +249,11 @@ bool static_key_slow_inc_cpuslocked(struct static_key *key)
+ 	if (static_key_fast_inc_not_disabled(key))
+ 		return true;
+ 
+-	guard(mutex)(&jump_label_mutex);
++	guard(jump_label_batch_lock)();
++	jump_label_flush_key(key);
+ 	/* Try to mark it as 'enabling in progress. */
+ 	if (!atomic_cmpxchg(&key->enabled, 0, -1)) {
+ 		jump_label_update(key);
+-		/*
+-		 * Ensure that when static_key_fast_inc_not_disabled() or
+-		 * static_key_dec_not_one() observe the positive value,
+-		 * they must also observe all the text changes.
+-		 */
+-		atomic_set_release(&key->enabled, 1);
+ 	} else {
+ 		/*
+ 		 * While holding the mutex this should never observe
+@@ -183,70 +265,95 @@ bool static_key_slow_inc_cpuslocked(struct static_key *key)
+ 	return true;
+ }
+ 
++bool static_key_slow_inc_cpuslocked(struct static_key *key)
++{
++	lockdep_assert_cpus_held();
++	return __static_key_slow_inc(key);
++}
++
+ bool static_key_slow_inc(struct static_key *key)
+ {
+-	bool ret;
++	if (static_key_fast_inc_not_disabled(key))
++		return true;
+ 
+-	cpus_read_lock();
+-	ret = static_key_slow_inc_cpuslocked(key);
+-	cpus_read_unlock();
+-	return ret;
++	guard(cpus_read_batch_lock)();
++	return __static_key_slow_inc(key);
+ }
+ EXPORT_SYMBOL_GPL(static_key_slow_inc);
+ 
+-void static_key_enable_cpuslocked(struct static_key *key)
++static void __static_key_enable(struct static_key *key)
+ {
++	int val;
++
+ 	STATIC_KEY_CHECK_USE(key);
+-	lockdep_assert_cpus_held();
+ 
+-	if (atomic_read(&key->enabled) > 0) {
+-		WARN_ON_ONCE(atomic_read(&key->enabled) != 1);
++	val = atomic_read(&key->enabled);
++	if (val > 0) {
++		WARN_ON_ONCE(val != 1);
+ 		return;
+ 	}
+ 
+-	jump_label_lock();
++	guard(jump_label_batch_lock)();
+ 	if (atomic_read(&key->enabled) == 0) {
++		jump_label_flush_key(key);
+ 		atomic_set(&key->enabled, -1);
+ 		jump_label_update(key);
+-		/*
+-		 * See static_key_slow_inc().
+-		 */
+-		atomic_set_release(&key->enabled, 1);
+ 	}
+-	jump_label_unlock();
++}
++
++void static_key_enable_cpuslocked(struct static_key *key)
++{
++	lockdep_assert_cpus_held();
++	__static_key_enable(key);
+ }
+ EXPORT_SYMBOL_GPL(static_key_enable_cpuslocked);
+ 
+ void static_key_enable(struct static_key *key)
+ {
+-	cpus_read_lock();
+-	static_key_enable_cpuslocked(key);
+-	cpus_read_unlock();
++	if (atomic_read(&key->enabled) > 0) {
++		__static_key_enable(key);
++		return;
++	}
++
++	guard(cpus_read_batch_lock)();
++	__static_key_enable(key);
+ }
+ EXPORT_SYMBOL_GPL(static_key_enable);
+ 
+-void static_key_disable_cpuslocked(struct static_key *key)
++static void __static_key_disable(struct static_key *key)
+ {
++	int val;
++
+ 	STATIC_KEY_CHECK_USE(key);
+-	lockdep_assert_cpus_held();
+ 
+-	if (atomic_read(&key->enabled) != 1) {
+-		WARN_ON_ONCE(atomic_read(&key->enabled) != 0);
++	val = atomic_read(&key->enabled);
++	if (val == 0 || WARN_ON_ONCE(val > 1))
+ 		return;
+-	}
+ 
+-	jump_label_lock();
++	guard(jump_label_batch_lock)();
++	jump_label_flush_key(key);
+ 	if (atomic_cmpxchg(&key->enabled, 1, 0) == 1)
+ 		jump_label_update(key);
+-	jump_label_unlock();
++}
++
++void static_key_disable_cpuslocked(struct static_key *key)
++{
++	lockdep_assert_cpus_held();
++	__static_key_disable(key);
+ }
+ EXPORT_SYMBOL_GPL(static_key_disable_cpuslocked);
+ 
+ void static_key_disable(struct static_key *key)
+ {
+-	cpus_read_lock();
+-	static_key_disable_cpuslocked(key);
+-	cpus_read_unlock();
++	int val = atomic_read(&key->enabled);
++
++	if (val == 0 || val > 1) {
++		__static_key_disable(key);
++		return;
++	}
++
++	guard(cpus_read_batch_lock)();
++	__static_key_disable(key);
+ }
+ EXPORT_SYMBOL_GPL(static_key_disable);
+ 
+@@ -260,7 +367,7 @@ static bool static_key_dec_not_one(struct static_key *key)
+ 	 * is an imbalance, which is handled at the call site.
+ 	 *
+ 	 * That includes the special case of '-1' which is set in
+-	 * static_key_slow_inc_cpuslocked(), but that's harmless as it is
++	 * static_key_slow_inc(), but that's harmless as it is
+ 	 * fully serialized in the slow path below. By the time this task
+ 	 * acquires the jump label lock the value is back to one and the
+ 	 * retry under the lock must succeed.
+@@ -273,7 +380,7 @@ static bool static_key_dec_not_one(struct static_key *key)
+ 		 * people are trying to disable something that wasn't yet fully
+ 		 * enabled. This suggests an ordering problem on the user side.
+ 		 */
+-		WARN_ON_ONCE(v < 0);
++		WARN_ON_ONCE(v < 0 && READ_ONCE(batch_owner) != current);
+ 
+ 		/*
+ 		 * Warn about underflow, and lie about success in an attempt to
+@@ -289,19 +396,19 @@ static bool static_key_dec_not_one(struct static_key *key)
+ 	return true;
+ }
+ 
+-static void __static_key_slow_dec_cpuslocked(struct static_key *key)
++static void __static_key_slow_dec(struct static_key *key)
+ {
+-	lockdep_assert_cpus_held();
+ 	int val;
+ 
+ 	if (static_key_dec_not_one(key))
+ 		return;
+ 
+-	guard(mutex)(&jump_label_mutex);
++	guard(jump_label_batch_lock)();
++	jump_label_flush_key(key);
+ 	val = atomic_read(&key->enabled);
+ 	/*
+ 	 * It should be impossible to observe -1 with jump_label_mutex held,
+-	 * see static_key_slow_inc_cpuslocked().
++	 * see static_key_slow_inc().
+ 	 */
+ 	if (WARN_ON_ONCE(val == -1))
+ 		return;
+@@ -315,33 +422,32 @@ static void __static_key_slow_dec_cpuslocked(struct static_key *key)
+ 		jump_label_update(key);
+ }
+ 
+-static void __static_key_slow_dec(struct static_key *key)
+-{
+-	cpus_read_lock();
+-	__static_key_slow_dec_cpuslocked(key);
+-	cpus_read_unlock();
+-}
+-
+-void jump_label_update_timeout(struct work_struct *work)
++void static_key_slow_dec_cpuslocked(struct static_key *key)
+ {
+-	struct static_key_deferred *key =
+-		container_of(work, struct static_key_deferred, work.work);
+-	__static_key_slow_dec(&key->key);
++	STATIC_KEY_CHECK_USE(key);
++	lockdep_assert_cpus_held();
++	__static_key_slow_dec(key);
+ }
+-EXPORT_SYMBOL_GPL(jump_label_update_timeout);
+ 
+ void static_key_slow_dec(struct static_key *key)
+ {
+ 	STATIC_KEY_CHECK_USE(key);
++
++	if (static_key_dec_not_one(key))
++		return;
++
++	guard(cpus_read_batch_lock)();
+ 	__static_key_slow_dec(key);
+ }
+ EXPORT_SYMBOL_GPL(static_key_slow_dec);
+ 
+-void static_key_slow_dec_cpuslocked(struct static_key *key)
++void jump_label_update_timeout(struct work_struct *work)
+ {
+-	STATIC_KEY_CHECK_USE(key);
+-	__static_key_slow_dec_cpuslocked(key);
++	struct static_key_deferred *key =
++		container_of(work, struct static_key_deferred, work.work);
++	static_key_slow_dec(&key->key);
+ }
++EXPORT_SYMBOL_GPL(jump_label_update_timeout);
+ 
+ void __static_key_slow_dec_deferred(struct static_key *key,
+ 				    struct delayed_work *work,
+@@ -489,6 +595,15 @@ static bool jump_label_can_update(struct jump_entry *entry, bool init)
+ }
+ 
+ #ifndef HAVE_JUMP_LABEL_BATCH
++static void __jump_label_finish(void) { }
++static void jump_label_flush_key(struct static_key *key) { }
++
++static void jump_label_queue_key(struct static_key *key)
++{
++	if (atomic_read(&key->enabled) == -1)
++		atomic_set_release(&key->enabled, 1);
++}
++
+ static void __jump_label_update(struct static_key *key,
+ 				struct jump_entry *entry,
+ 				struct jump_entry *stop,
+@@ -500,6 +615,47 @@ static void __jump_label_update(struct static_key *key,
+ 	}
+ }
+ #else
++
++#ifndef JUMP_LABEL_BATCH_SIZE
++#define JUMP_LABEL_BATCH_SIZE 256
++#endif
++
++static struct static_key *jump_label_queue[JUMP_LABEL_BATCH_SIZE];
++static unsigned int jump_label_nr_queued;
++static bool jump_label_pokes_queued;
++
++static void __jump_label_finish(void)
++{
++	if (jump_label_pokes_queued) {
++		arch_jump_label_transform_apply();
++		jump_label_pokes_queued = false;
++	}
++	for (unsigned int i = 0; i < jump_label_nr_queued; i++) {
++		struct static_key *key = jump_label_queue[i];
++
++		if (atomic_read(&key->enabled) == -1)
++			atomic_set_release(&key->enabled, 1);
++	}
++	jump_label_nr_queued = 0;
++}
++
++static void jump_label_flush_key(struct static_key *key)
++{
++	for (unsigned int i = 0; i < jump_label_nr_queued; i++) {
++		if (jump_label_queue[i] == key) {
++			__jump_label_finish();
++			return;
++		}
++	}
++}
++
++static void jump_label_queue_key(struct static_key *key)
++{
++	if (jump_label_nr_queued >= JUMP_LABEL_BATCH_SIZE)
++		__jump_label_finish();
++	jump_label_queue[jump_label_nr_queued++] = key;
++}
++
+ static void __jump_label_update(struct static_key *key,
+ 				struct jump_entry *entry,
+ 				struct jump_entry *stop,
+@@ -514,11 +670,12 @@ static void __jump_label_update(struct static_key *key,
+ 			/*
+ 			 * Queue is full: Apply the current queue and try again.
+ 			 */
+-			arch_jump_label_transform_apply();
++			jump_label_pokes_queued = true;
++			__jump_label_finish();
+ 			BUG_ON(!arch_jump_label_transform_queue(entry, jump_label_type(entry)));
  		}
- 		v2pr_info("bits:%lx > %s\n", inrep, KP_NAME(kp));
--		totct += ddebug_apply_class_bitmap(dcp, &inrep, dcp->bits);
-+		rc = ddebug_apply_class_bitmap(dcp, &inrep, dcp->bits);
-+		if (rc < 0)
-+			return rc;
-+		totct += rc;
- 		*dcp->bits = inrep;
++		jump_label_pokes_queued = true;
+ 	}
+-	arch_jump_label_transform_apply();
+ }
+ #endif
+ 
+@@ -819,8 +976,7 @@ jump_label_module_notify(struct notifier_block *self, unsigned long val,
+ 	struct module *mod = data;
+ 	int ret = 0;
+ 
+-	cpus_read_lock();
+-	jump_label_lock();
++	guard(static_key_batch)();
+ 
+ 	switch (val) {
+ 	case MODULE_STATE_COMING:
+@@ -835,9 +991,6 @@ jump_label_module_notify(struct notifier_block *self, unsigned long val,
  		break;
- 	case DD_CLASS_TYPE_LEVEL_NUM:
-@@ -771,7 +811,10 @@ int param_set_dyndbg_classes(const char *instr, const struct kernel_param *kp)
- 		old_bits = CLASSMAP_BITMASK(*dcp->lvl);
- 		new_bits = CLASSMAP_BITMASK(inrep);
- 		v2pr_info("lvl:%ld bits:0x%lx > %s\n", inrep, new_bits, KP_NAME(kp));
--		totct += ddebug_apply_class_bitmap(dcp, &new_bits, &old_bits);
-+		rc = ddebug_apply_class_bitmap(dcp, &new_bits, &old_bits);
-+		if (rc < 0)
-+			return rc;
-+		totct += rc;
- 		*dcp->lvl = inrep;
- 		break;
- 	default:
+ 	}
+ 
+-	jump_label_unlock();
+-	cpus_read_unlock();
+-
+ 	return notifier_from_errno(ret);
+ }
+ 
+@@ -892,6 +1045,7 @@ static void jump_label_update(struct static_key *key)
+ 
+ 	if (static_key_linked(key)) {
+ 		__jump_label_mod_update(key);
++		jump_label_queue_key(key);
+ 		return;
+ 	}
+ 
+@@ -907,6 +1061,7 @@ static void jump_label_update(struct static_key *key)
+ 	/* if there are no users, entry can be NULL */
+ 	if (entry)
+ 		__jump_label_update(key, entry, stop, init);
++	jump_label_queue_key(key);
+ }
+ 
+ #ifdef CONFIG_STATIC_KEYS_SELFTEST
+@@ -939,6 +1094,38 @@ static __init int jump_label_test(void)
+ 
+ 		static_branch_enable(&sk_true);
+ 		static_branch_disable(&sk_false);
++
++		scoped_guard(static_key_batch) {
++			static_branch_disable(&sk_true);
++			static_branch_enable(&sk_false);
++		}
++
++		WARN_ON(static_key_enabled(&sk_true.key) == true);
++		WARN_ON(static_key_enabled(&sk_false.key) == false);
++		WARN_ON(static_branch_likely(&sk_true));
++		WARN_ON(static_branch_unlikely(&sk_true));
++		WARN_ON(!static_branch_likely(&sk_false));
++		WARN_ON(!static_branch_unlikely(&sk_false));
++
++		/* Same-batch reversals, _cpuslocked calls, and inc/dec */
++		scoped_guard(static_key_batch) {
++			static_branch_enable_cpuslocked(&sk_true);
++			static_branch_disable(&sk_true);
++			static_branch_enable(&sk_true);
++
++			static_branch_disable(&sk_false);
++			static_branch_inc(&sk_false);
++			static_branch_inc(&sk_false);
++			static_branch_dec(&sk_false);
++			static_branch_dec(&sk_false);
++		}
++
++		WARN_ON(static_key_enabled(&sk_true.key) != true);
++		WARN_ON(static_key_enabled(&sk_false.key) != false);
++		WARN_ON(!static_branch_likely(&sk_true));
++		WARN_ON(!static_branch_unlikely(&sk_true));
++		WARN_ON(static_branch_likely(&sk_false));
++		WARN_ON(static_branch_unlikely(&sk_false));
+ 	}
+ 
+ 	return 0;
 
 -- 
 2.56.1
