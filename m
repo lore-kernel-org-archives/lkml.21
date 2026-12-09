@@ -1,83 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799942;
-	b=2fjPnljAY3tAVU70a5TStjIzLF9wrX3owSPfj6s6XNMA95E/3nBnSAK1L9kU8U62/DTB
-	 M8GLfKS8HuTGT3Bqy8MKIJ0lT6kt386vgkGzJ47zn6NSFnAVEuJ1rGs+afZkzELqQgUh5
-	 jv9xdCbuvlPRycSdwdxNZrWBniXNehUKzV7PMv9CtDPZut8rfIVDaKVBpo08bye0yj8Zn
-	 LJAoaB3NeBsD8OMlIJ+hBmq1ZGBLB6JA0jBZiyML+QPv1Cc+3qKb8im1MKHFkV2N+YfLX
-	 abcU64d6JrKFgjoXP3GF1yBfR41OmQ7ZYZVURqoa52ohVpE+5cnbSJHlQVAlH/CnxqQ==
+	t=1796800002;
+	b=u0/du/l82RwfHIJJ2e7jW+xZaRdNRQeBbdAWYj8qNnd+5HqH53DSJvhu2waplVlbqwAQ
+	 iYGb4AjmhNttvglTS022dI5fAnJ+m3cKo22xaQk4bcnQ2nW8C1HkCWmm5ksMWQExhYkh6
+	 CDetHE+qy6mo5jyxhhhfNHZW1dP2TQD6xC8Tzd3S40P1Z7trZZI7Cj9BdaPQ+Xt2A8XWN
+	 Jl8awxw89wcGPSBOY1JRGHXroOPpIJf6AwEBWRK0BZtWFHImljcfJN+UW2V7vnB411EJW
+	 VGO2NoPpIMk4xWWjOpnutMdUY4+ZtDoDzyXiQaOfc7gQKwodzfQDabzjDdDWjFMuOgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799942;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UXf4g7ZL7UPlTQ/+l80tXTKDdsC6YkRiRd2oe1C8wyk=;
-	b=tvBXzACUp2ImZVV8E0AT+SHYgnzSqIC5pnqcOkuB5ADm4TlPcs7lwdkyFdJYtGkT2SF+
-	 JcCCLea4HbZU0+fjF9VBWvnQklLhdlu0xfggxm51gy1bc+5LuZg+XuALwkEagXqGRDvLA
-	 iDIv4o7mkoqA/NmpDPyZ7vfq4CEYsvX18FZ9W5D05Pmetsekm1jbkJ93/qn0Kzg9eRMfP
-	 ig8NTGefJGLCnawXODL54/Q4m3a4gpJha0fV1VI91CognpAzfdPKLLt1fmhMQrCJjx1TM
-	 vpuk04frb/xwjtVhsWsLSEPsZUjaM55jAMK3hccIKyRFkVvnHx8NMejxpPrTKWO9RtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SyBa9CISIQ3zKbmuIZ0HBM9yHKRwx5X1tIngxQTZC/I=;
+	b=N8Ajt6siHwPr74kZD4hhT1cP8RoDVUTnx/8fiGMEsb5MwfVm0m+dtIFhdGyhNg3H9WqA
+	 BmHOF7ycVqbLI4vW++qRZ2HRsHWgygvrbQe509Ph/dzaSwwPMen0Ji8iKzJO/FQtPB0hB
+	 Kji9olKSl+FDTGAgnwEAanVsKxfPzsphbUvkgieesKSYRw3EA+l5w5JFUbSieDSsooXRk
+	 3alYTJx168HPmsEGKturaEDc5aGwV15gmkJtxmXR97xlc0Qvxq2eyp3gYWDapx9OqQVp7
+	 7quSpAW3Rs+BTgDGyQUainqRSSpR9gB+i/MECs2F2KzkxoPA3BBGK0vMJ+2aBMaM7Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=IBJEkCbX;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=AIZxGySg;
-	arc=none smtp.remote-ip=104.30.0.203
-Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IiGdqrrH;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B3A606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87B3A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F747606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:06:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F747606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=IBJEkCbX;
-	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=AIZxGySg
-DKIM2-Signature: i=1; m=1; t=1796799941; d=talkjune.com; mf=PGIxYXVqNGZw
-	dHpwYjJrcHlvd2N2aWd2ZHJtZTU1Z3hhaXdkeWNjcGp6b2I3bGd1NDZqdGFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:PHqHJ2OLUyDH4nHOEvOcjkH8Iy94cwWBIS4d3RXF9u156hSRgz6T
-	MdDG8T9XLV2ipOgDkrWK3Sxh96FbISIP9BeobYJ8ZGG26SYgBwbAe+Fvv73PXaa8louStruR
-	Z2yxiDIWIItYk7rHiQPu4amNCAZubKorqqT/C+UKcsFH6iA2izg0tDgCZycdFcEJ/XVLkzrU
-	GhKtmu3fmRdbOleUonlQtxPxAywdO0DLOfTrPkdkl42ZTKuRrE1t9ojsFP9pQJfHNc1hmtXe
-	xXNTYqZ9szUlA9nunymkz1H6y64yAOAXFjQmYQms/+Mc+mRsfBec5NRTZYcHmfOADJMCY1/3
-	kg==;
-Message-Instance: m=1; h=sha256:5bHURWx9hUF2raKPN0MkyK+a/qOUQ6dKgBYc/OEL
-	x6c=:5yMoUn/oEJePhsO2RBIqyr6wK+SRzWv4flqRtoLKjvM=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796799941; x=1797404741; bh=
-	UXf4g7ZL7UPlTQ/+l80tXTKDdsC6YkRiRd2oe1C8wyk=; b=IBJEkCbXzHi06wceOooPPXQumem
-	4/w0Yk5DH/+vp9Wjik6d5WyDnaCdcvNaiQYeqdO+ddyHxJ8uh5ECEf+QoUA1FPQKL1KGiTe9yBv
-	tlc6PIH+Rut7f9Nesm/YCDC4oNXca0LVRTa6lGikBtFt9krCi15I3mzWtRV2SjcG4086k6VgxDH
-	NlUhtHPhslkZK8hkRKuQSZQkCjTvReloZq9MtCF3Z/sDYfAbRcPypDOyCBUns7ps2Mwi3Ga1HQ5
-	bj53x5UnjGTuL7XZwIlqJF56G9UslePqeYSWq9OkMIBP5xVVKJb3HvySPGRMlXLPmmkqUKRH9UG
-	9EPx/0SO90eVBKw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796799941; x=1797404741; bh=
-	UXf4g7ZL7UPlTQ/+l80tXTKDdsC6YkRiRd2oe1C8wyk=; b=AIZxGySgCs0QPIrIC9UCTChVSv5
-	VUFq3Gvr8CDGPaaEC8bSwMhj7BoHjzpSY7lofG/pGql+TE3Z9T3UEQoCefVrC8COlVfU/HIqZvD
-	bCoVjNl52b/dRlQOklXqnC3+Ln2K33F+5L0O+ZPzycAGXox1a1SBo89hbIBPxJN/2K8nx4juaOo
-	6MpROFa17ObgiF9lx31JxS8NERnQ2S3ZfSdKummi5ZR5nQv9S52Mtu6Z94yQkMi5GCxFr+C9hMH
-	idiamNHEq/lENEKSBa3jK9qLe0BlZnUH1IDQjKmlxqhc/1B/cBOpUWH++F0GZ1E+pCBtso7F9dI
-	DcmT2fnHQMoeXkQ==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <8Wou33pbXLpsi12pXeaaT4Qu4pJC63XbLcIW@talkjune.com>
-Date: Wed, 09 Dec 2026 07:05:39 +0000
-Subject: [PATCH 1/2] dlm: check the slot count of a status reply against its
- length
-To: "Alexander Aring" <aahringo@redhat.com>, "David Teigland" <teigland@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <Alq1u0x0JkKRdSo2A6gzNMd0RPQozVJCBL3X@talkjune.com>
-References: <Alq1u0x0JkKRdSo2A6gzNMd0RPQozVJCBL3X@talkjune.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IiGdqrrH
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-49412eb1474so368216f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:06:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796800000; x=1797404800; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SyBa9CISIQ3zKbmuIZ0HBM9yHKRwx5X1tIngxQTZC/I=;
+        b=IiGdqrrHrQ6ybKr/BS6uG1BvOPxlI03OripK2hoVdUSpMgEeNLj90LKupNdzcucNRd
+         xjTWYgYg2Q3N5wBLU+/Pckrtkx8BSwEnh9ZC3wZzTtNPckypzZxeYVR3h6fwn+KMW7Bm
+         lUomKfeU+BPgshwmwtmIxXgI+zdiB+POI/55PAyzlEX6MG8JmENtXuDrGANsxRRFix4F
+         XIyH1WjzBWzgc+SlhCVHSm7WlQnUHEd7i3b+5gH0R640jQ3UEA7mBlJxfdQWIHw/yhXm
+         imq2uBbyRye4kkellPrSBFll2gaz1rOne5SK2c1Yg/0YTbREsXdjuFn51BbFB45cme+0
+         39MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796800000; x=1797404800;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SyBa9CISIQ3zKbmuIZ0HBM9yHKRwx5X1tIngxQTZC/I=;
+        b=hytPFIv3kI2aA7bv725GFSHjKQQ4yl2CBDRfCLw+LkHAt7qMOk9trpzKLOZwp+moKa
+         aisIh7hhjXmPzeoWyqz9+iCCzSYvYlsZLM64BDDCxl7+1BfyR6POG5Xix7Ye8leG4oY+
+         k5GLAK2r4ZXbprVYZ9hx4EMxoJcVX9fd1h2h3L43QDU/iktcr/znXKHAHiXmBgEJMm8I
+         LZwYME1juWrJc8ygB2Orpk+mgbEeIWPRpfacpZxBJFkl8aBo2FvVWqLLgBfrsUQVVEQB
+         p9N6BNRcGuTs5rWd4zjyW1HGIq1PPUTRv+uTb7vDBtXce6UUgEvXXkIk6V97WCFtSUdv
+         yGgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFAe2W8h/hsS2rQRcVIlgZvGZiLwxK3bW0PYAr/cRwjpinC3HhkjmB0fv77keB0FIPR+4HQmb+7+lYTepA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwj7wGmiLMPT2W+Xbw/Sf1pp+3yPl5W5+FJ/uzZArhou/3VPfz
+	GIDz297PLecplD3g3Jme7JGMx9GrzRmiefUvdgx8bq8to7zGPhvL8cCi
+X-Gm-Gg: AZFdTZe5enV1B2sTWMsWzF3cL9NGT68BuDW68iSm0gjL9+vLS6tv7RjrLr+7A1mQqzb
+	DbN5jsTDmW3446dAjjzDKGm4IouB1bl8HP300g63yiXqfvxXUMaS9izLDBBCu7bbur0xcfDWMKX
+	v2ndG5nnyYwXQaSIsL3ngMz3KmW2rCTHszaLvO9ZwR8Ov/pmuMvpeAVILbhNfjRn0TiFk+CfOyy
+	Db4szkvMgovZ43VbyrRwp+JoVgP1Rycug6EGn/tFajlITy0+5LO7sOb/LgTA6ywm//cvshhYeCZ
+	mpg1ut/CNUxJO7msyIq5cICRjTcvUKRIBpi4xqIy/DGdc93dhq/73aFu2VE0KZpSL1gUbJri4A1
+	xGSJ10oZWN3bbi1Wj150SqBICsV1MfHGViLXg2YfuX6oKsGWtUS3OXAeOBgkCoy+daz1BdxDBQO
+	/GWiGWYv7rZ8EKXkAT3833BmKNHBO97ZTFqB9tGhgOztYe6p9i92G8fmrdn4t1pwH1xMm3Qy+QU
+	/g+ZDpEaQ6kojAGJ2UCVnWmky43tIQRtKgouRyLMgeaj/OTYvq0xI7/bBJdtHYbhRWJT8kJ2QY9
+	cyzEXt/1dXG1wZ3O3U8/fIdMZ5eCuac=
+X-Received: by 2002:a05:6000:29c9:b0:4a8:12d3:c0b2 with SMTP id ffacd0b85a97d-4e04c0211b7mr1863118f8f.23.1796800000220;
+        Tue, 08 Dec 2026 23:06:40 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885a604sm4340179f8f.24.2026.12.08.23.06.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:06:38 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/fixed: use fls64() in drm_fixp_msbset()
+Date: Wed,  9 Dec 2026 08:06:32 +0100
+Message-ID: <20261209070632.454865-1-oaroraetimis@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261117-fixp-msbset-v1-1-60526519ae2d@gmail.com>
+References: <20261117-fixp-msbset-v1-1-60526519ae2d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,85 +101,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-dlm_slots_copy_in() takes rf_num_slots from the low nodeid's status
-reply, which receive_sync_reply() copied into ls_recover_buf, and walks
-that many struct rcom_slot entries after the rcom_config without
-checking them against the reply's h_length.  rf_num_slots is a 16-bit
-value from the wire, while ls_recover_buf is DLM_MAX_SOCKET_BUFSIZE
-(4096) bytes, room for 251 slots.  When no listed slot matches a member,
-the search for that member reads every entry: a reply that claims more
-slots than it carries reads past the message, and one that claims more
-than 251 reads past the end of ls_recover_buf, up to about 1 MiB with
-65535.  If an entry there holds a member's nodeid, the 16 bits after it
-become that member's slot.
+A gentle ping on this one, sent three weeks ago. It still applies to
+drm-misc-next. Anything blocking it, or does it just need more time?
 
-receive_rcom_status() sends as many slots as it counts in rf_num_slots,
-so a reply from a correct node always carries them.  Reject a reply
-whose slots don't fit in its h_length, as a reply with no slots is
-rejected.  h_length itself was checked against DLM_MAX_SOCKET_BUFSIZE
-when the message was received.
-
-Found and written with an LLM coding assistant.  Tested with KUnit
-tests on UML with KASAN that pass crafted status replies to
-dlm_receive_rcom() and then call dlm_slots_copy_in() as
-dlm_recover_members_wait() does.  On the unpatched tree a reply that
-claims 252 slots triggers:
-
-  BUG: KASAN: slab-out-of-bounds in dlm_slots_copy_in+0x39f/0x680
-  Read of size 4 at addr 0000000080417000 by task kunit_try_catch/28
-  ...
-  The buggy address belongs to the object at 0000000080416000
-   which belongs to the cache kmalloc-4k of size 4096
-  The buggy address is located 0 bytes to the right of
-   allocated 4096-byte region [0000000080416000, 0000000080417000)
-
-With this patch that reply is rejected, as is one that claims a slot
-more than it carries, while replies that carry their slots, up to the
-251 that fill ls_recover_buf, give each member its slot as before.  Not
-tested on a running cluster.
-
-Fixes: 757a42719635 ("dlm: add node slots and generation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
----
- fs/dlm/member.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/fs/dlm/member.c b/fs/dlm/member.c
-index 3a1c558ce9..e1f6990bc0 100644
---- a/fs/dlm/member.c
-+++ b/fs/dlm/member.c
-@@ -102,6 +102,7 @@ int dlm_slots_copy_in(struct dlm_ls *ls)
- 	struct rcom_slot *ro0, *ro;
- 	int our_nodeid = dlm_our_nodeid();
- 	int i, num_slots;
-+	unsigned int len;
- 	uint32_t gen;
- 
- 	if (!dlm_slots_version(&rc->rc_header))
-@@ -118,6 +119,18 @@ int dlm_slots_copy_in(struct dlm_ls *ls)
- 	if (!num_slots)
- 		return -1;
- 
-+	/*
-+	 * ls_recover_buf holds the reply as received, h_length bytes of it.
-+	 * Every slot the reply claims must be inside the message.
-+	 */
-+	len = le16_to_cpu(rc->rc_header.h_length);
-+	if (len < sizeof(struct dlm_rcom) + sizeof(struct rcom_config) +
-+		  num_slots * sizeof(struct rcom_slot)) {
-+		log_error(ls, "%s num_slots %d too large for length %u",
-+			  __func__, num_slots, len);
-+		return -1;
-+	}
-+
- 	ro0 = (struct rcom_slot *)(rc->rc_buf + sizeof(struct rcom_config));
- 
- 	log_slots(ls, gen, num_slots, ro0, NULL, 0);
--- 
-2.53.0
-
-
+Thanks,
+Oarora Etimis
