@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796823669;
-	b=DbRR5yYvxRugssb0aWp/5rti5rVbmCOC58XedBJocTW6QS9SqEIK6d5y6WuvVHF9zuJV
-	 VLuTgax+9DDtdWFc0CRwxsclIig3F5BaRHcoh7CwQqdbZwBEzkLsfStiJ3OFi9idXmuer
-	 +HoR2rofe7ALYOC9Y8fWyyZ1MA3jOuYEkUNBSBFlafX+hpxnziMLg5Tp/kTFZsJ3bp+6s
-	 BAS4F9LblWQicIfO8UGzDCF7FUjzghAH0tqFPlBZftfD0plYbpW/HioOU4h974SgE9qMP
-	 Z7VWszmxTsKXVp7Efeh4WAYcCnzNNXmCHr2xq27iA7b8v5wGwvMaJSoXZCSeo/LJJ8g==
+	t=1796823662;
+	b=jz9I21IfrvxN93O5K7zejJKwyjhGX4WepUKbFiMKYxmJ4aokr3R1qq8drLTsMEkwmXOL
+	 MRqzp9LrkHICxKAN4EqfchPclDlxeTT8HZ1XvneEJ18nLP0XvV6y75HMRN2qxnS0J53Pe
+	 6Pv3t2nSn863554iu+OrR2mQ0pw88HIsren83U29tDrPvml28zV24lNq/hLQDuswr2O4p
+	 n+tIWW1jYtotsxMWqlpPi4TMJHaW3jZjqQPDZm+hFnqm5vpuG95ZBXiWHqat5DJEnzvzv
+	 ABN56ws2ymx+4+n8YTMspgAcKN6QPjl5mqDnI243sWreHAz9iCfbuizmDOYeuy52ejw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823662;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NGYOR0FjyFASuG6BlERsCbc9Zr2VPxkhBx3gCUKg51U=;
-	b=bwxJxXcz/0RnLgLcczR7Z2Tig7vgxJoazK6sdCXiyy1IHUR8qL170tJThVNIUfnujqSS
-	 Z1tx7NfIrWndIPFqwIfPZwKx0acMrliygyXqr7j8QHiUYWKz6OoFc1YmzseVnHqe39rti
-	 5bFfMnjk/RWyWWX/U4yZe+lNcUIjfb4fZHYQ1Rp5wUrARLfGLzC5SR4GflHQp7bkHbq3a
-	 G/n1x/Oa4h4JrvjqOIAvp8i/sC3cCem/N3StSewjMMtnKq7WUh3ScJ8AcCbAQZUL31DYw
-	 hXKW9G2ld6Aju1V4jS1cobWgAjEN7ceU1MWZVjhPDjccuEEbVEYpMrsB4tNSkYihEVw==
+	bh=9N7i59aH1xGUVLBlhIL9xdH/yJisOXooNWuzyh+NHj8=;
+	b=q+vlNoJ9GCE4fpJnq1/wbwOXvLcIvP1qug3zIZfWFS4ecV1KhIeCuMLZdJrCrbfky0uY
+	 KhPLgMAIC5L2tdpG/mQ2GP65hDjFps0QbPCg50++jAJgzLYRRYKiU1J0Mdh4Ppl5Zqxgz
+	 mL/mLztlEXPpLMS3YKtbvpzYmhJWoYkyTsmqHRDGHzJX9qGJAD21/z1Ch4EI5/ikk/IMs
+	 FkgAUNn7Si0qD7/hRbUdvMwiCSg8qukqihMJeX56Cp7jHw0Crz6Gq3jeqJUvB8fcwThyK
+	 WdhFa5zjpM47W3sb8/b0W06jH7Pc5MZIKaQU7myMGKalSJFrFp/VfHKLmaQ1wnzyLBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXtWuak1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EH/LDDXR";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5045160A6F6B;
-	Wed,  9 Dec 2026 13:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7EF606A693;
+	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXtWuak1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EH/LDDXR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796823668;
-	b=JObc8lfwW2mTncqhmiPAcb50/62tfAMrXRB7D2BFzzG2rcIPbkJC9CsytPBwKWuN7Xnr
-	 EacMLTDhsBrf7PCIh7PTKaW7vFr+MweJoMYGweAnA8dqLupkQTS3KELzbFb6lTyEeeOiX
-	 RJUQ1Gcot+Mm6VxdEa2nQHutWw+d6kzVjs5EJzZQHXCiEp352+S6Y+9tjkeEBpF4aBZ8v
-	 uX7Qxx8pbzA6AUk3/9nFR+MqaXWPmVOArdxrRHHbLs/7dbIEBy9fVwdFZJ+RHEemi09BI
-	 MbCFqZfMFBbSpLRQoCUM5lOSbp9ZTM3Mv/M2YsQPmF7iXtAaVCodK7xM2Nw8ekeeo8w==
+	t=1796823662;
+	b=BastQ8hJPqpxpqDnrWnnBibF17wbv+UNdFuUY2vqRi8uTU08fDl1gcSp2e1VEM7xh804
+	 Uiw1kLjSV/2hwnU3OeObFiX1ukR3GV6mxUg6kxC9Bv4na4bo+mSKGuELUSzBoX7lGcNSm
+	 rTrs3iehmkw8OZ5n+wGBPuyHBmnuqmMPw4WSaJqq8KiG+AL0iTJAmBOxa/aCw3Z4zFO6l
+	 V60PeZSOhWcMU7p0RbN4jwJVNEPgRDyRcsIfQKgvP0DxY5+yZetJxtVbzqBTpNhV3OH+f
+	 0Sb6stOPZ0dntvOQLvPOZZPJ7ZkfTdysKSBmKF3lqlbms2XADzEQoR4XwOL6JKvJzJA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796823668;
+	c=relaxed/relaxed; t=1796823662;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NGYOR0FjyFASuG6BlERsCbc9Zr2VPxkhBx3gCUKg51U=;
-	b=oG4jIkfHr+TEJToU2JnH6t/OWrerlkMhB6P2h7XuNfczgD2LGooWz9RSpgAmYI0HI029
-	 5dhbU41F8HlXzrT4MIahNHx0ciLUtgtDX4ZD7slrSLyrOT1zXTfP3g14Yz62JD8vdGIv/
-	 uAdNFPwxJEQI2oSAl0fV3eyTL9+ix4osywDS7fpcLBdcbJp/xRY9y4ePvuK7wQZ+EaLCH
-	 KlgnidpUh4bNl+9sKpa0miVVYXbv26rAsj41KM1xuAU1+IlVOgZiJnlxKgX0L+rNRrLrp
-	 MiX+tHgX6Ut4Y/pVhP6j0YOPLOI/Wbi6WYWN1Y3qTUyEdU7at90M7KkgNZB/ezoS2Eg==
+	bh=9N7i59aH1xGUVLBlhIL9xdH/yJisOXooNWuzyh+NHj8=;
+	b=QFKLSm6PgkQZA3z4Y0cPunxT4hXjhKAR/62SH10z+RXxNgI28pDAmlr1c/7G1HD49Jur
+	 E/0IM1U4gCu4flhlRCBkRnZVVbL1JapGzFp1ZdPzYEdXPP9l8QKZKMwp58BRJJ/lgD8DL
+	 5VPaldx3jpNgq9ouC8dGUQdjWF9TDY7uoC+bRaaEYEYlJCX783vn8So+T9p4GdluARxyK
+	 CWb+IpCty6fHA+hhdzZTIYCgz2Xe1uEKi7wg9lNZyjXbH1ZMT6TwB8n5JypqvVMtfH5pu
+	 7tuZQvxcVeDs+L6h5UFuEUQSQESvY8lUwxjDQDIsrFQK10fF+D3ZC1hAMS6TyzzdLLw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EAF061F00A24;
-	Wed,  9 Dec 2026 13:41:03 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A42701F00A07;
+	Wed,  9 Dec 2026 13:41:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823668;
-	bh=NGYOR0FjyFASuG6BlERsCbc9Zr2VPxkhBx3gCUKg51U=;
+	s=k20260515; t=1796823662;
+	bh=9N7i59aH1xGUVLBlhIL9xdH/yJisOXooNWuzyh+NHj8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mXtWuak1fhHx0yIBR3g3SrFtBGj1Ilz7jfnewEyV7kPbj21SKdaK/20dh7Z34zXhl
-	 FuqmHtxxUrnp3JMLNyKAYKonVqFz5gTmHC/EW80R9ljMk4OSBLiILUKT9pZp2zaBlk
-	 IhWWjvQr/N1az8dP22iigDX9/r24EhmUr/Y6y+kSBloF3GEG0N6K4bBgy1yURmRoCf
-	 55nQCl2Mcfgb4Fe7kELtjTc0UFX2rzWvTfkha0ZpipLf3kALXmE9hJYaa5lFEz9axm
-	 fT9PXadiNl2S9Q9gbb0G3R+a8S/RIMrCj3Rtkjc2J1UkMfG35xHmsDe6+5kmZ/ouVW
-	 Oelbmdnz47xPg==
+	b=EH/LDDXR6HuCZbKhQODDCi2Un+fDwMrWgzmuTIaEZaseyyXEVBjdFpzoatH5xIMi1
+	 dFQaWMyIfcUB4gWZ2hIjk+PFbymhcYnCdUko2A18Asysx5gAd5lnD1NTfKVpHfuMxK
+	 Vl/tS6jt+XGNFEzpPxw4BFuTl7hNLbWZUgaib/TI2WkyZps5RQuPFQKuqvEpM9cg2k
+	 MuuXUNuQFGVEKmaDb90RaK+esgV+DrUiIkrFwAjkYlhJmPIHGEwKGewR0Q2CkuoNxJ
+	 nIUKZMPKYzY3r5bZlG5zaSefjhX83p+/WwL7CrY8d1LWxJRMqPqef8+zQzysZW0rwb
+	 IVyil7QCMJSnA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7910B519A4;
-	Wed,  9 Dec 2026 13:41:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 33B0951976;
+	Wed,  9 Dec 2026 13:41:01 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:41:00 +0000
-Subject: [PATCH 17/25] libceph: let a reply carry data for more than one op
+Date: Wed, 09 Dec 2026 13:40:47 +0000
+Subject: [PATCH 04/25] libceph: decode a pool's tiering and dedup tier
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-17-855629aab191@uk.ibm.com>
+Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-4-855629aab191@uk.ibm.com>
 References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -93,11 +93,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=8784;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=5683;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=vZX2RK4IP05Y4CVBw+bJr9SMh6RVOJVgAlmwfc4Xqec=;
- b=XL3Dg64lhStxzjpYPoB2xhNJM2IDNe/grHKutqdA8nYoaQp6n3knhWSd42M4NNsYrnFr4X+ib
- 2XLvQeflm24ANp45aeNtJJcosZt4Go+vnF5LlnbnKkvU6P26t2e2AhA
+ bh=2efs40/SczNgAM8HMkGU9PFyGGfftAsERNtJOVNQYJs=;
+ b=0OZN6FRe0XmjAg3QGbeomwclE5SH1+VM0QUp6sYYQi7YP+Bwu6bkQ4+9G5eRDQJs+oPlF60Wq
+ LT/x0sPHBB9AuyAFpEGN9TVMBnYqE8d6EpGCswYhCyXfAUAZ2Mpgf9z
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -108,277 +108,177 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-The data of an MOSDOpReply is the concatenation of the outdata of each
-op, which libceph receives into the reply buffers of the ops in turn.
-That works only if every op but the last fills its buffer, which a read
-cannot promise: it is short at the end of an object.  The sparse read
-path already steers the data op by op, but only for SPARSE_READ.
+pg_pool_t::allows_nonprimary_reads() refuses reads from replicas and
+shards for a pool that is a tier, has tiers or has a dedup tier.  Decode
+what it needs: whether tiers is empty, tier_of, and the dedup tier from
+the pool options (pool_opts_t), which were skipped.  Options are a map of
+keys to strings, 64-bit integers (32-bit before struct_v 2) and doubles;
+only DEDUP_TIER is kept.
 
-Let a request ask, with r_multi_data, for the data of all of its ops to
-go through osd_sparse_read(): SPARSE_READ ops as before, any other op by
-taking its outdata length from the front of the reply, receiving that
-much into its buffer and skipping the rest of the buffer.  EC split
-reads will use this for a read followed by GET_INTERNAL_VERSIONS_V2.
+This is not support for cache tiering or dedup, neither of which is
+supported with reads from replicas or shards.  It is what the next
+commit needs to tell such a pool, so that it can keep those reads away
+from it: a data integrity guard.
+
+pool_opts_t doesn't encode the length of a value, so an option of a type
+that libceph doesn't know can't be stepped over.  The options are
+bounded as a whole though: stop at the first such option and skip to
+their end.  They are encoded in key order, so dedup_tier has been found
+if the option comes after it.  Options that can't be read otherwise, of
+a type before dedup_tier, of a later encoding or cut short, are skipped
+as well rather than fail the osdmap, which only skipped them before: the
+dedup tier is then unknown, and the next commit keeps reads from
+replicas away from the pool.
 
 Written with the help of Claude Code, an AI coding assistant.
 
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- include/linux/ceph/osd_client.h |   5 ++
- net/ceph/osd_client.c           | 144 ++++++++++++++++++++++++++++++++++------
- 2 files changed, 128 insertions(+), 21 deletions(-)
+ include/linux/ceph/osdmap.h |  3 ++
+ net/ceph/osdmap.c           | 90 ++++++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 87 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index 2a70979cf161..f659e2972475 100644
---- a/include/linux/ceph/osd_client.h
-+++ b/include/linux/ceph/osd_client.h
-@@ -48,6 +48,7 @@ enum ceph_sparse_read_state {
- 	CEPH_SPARSE_READ_DATA_LEN,
- 	CEPH_SPARSE_READ_DATA_PRE,
- 	CEPH_SPARSE_READ_DATA,
-+	CEPH_SPARSE_READ_PLAIN,
- };
+diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
+index 578252473532..643ed30d1ef7 100644
+--- a/include/linux/ceph/osdmap.h
++++ b/include/linux/ceph/osdmap.h
+@@ -65,6 +65,9 @@ struct ceph_pg_pool_info {
+ 	int pg_num_mask, pgp_num_mask;
+ 	s64 read_tier;
+ 	s64 write_tier; /* wins for read+write ops */
++	s64 tier_of;	/* the base pool of a tier, -1 if none */
++	s64 dedup_tier;	/* 0 if none, -1 if unknown */
++	bool has_tiers;
+ 	u64 flags; /* CEPH_POOL_FLAG_* */
+ 	char *name;
+ 	struct ceph_peering_crush peering_crush;
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index 66a69eb8e5ad..c7f7f57ca7fd 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -811,11 +811,84 @@ static void __remove_pg_pool(struct rb_root *root, struct ceph_pg_pool_info *pi)
+ 	kfree(pi);
+ }
  
- /*
-@@ -70,6 +71,9 @@ struct ceph_sparse_read {
- 	u32				sr_count;    /* extent count in reply */
- 	int				sr_ext_len;  /* length of extent array */
- 	struct ceph_sparse_extent	*sr_extent;  /* extent array */
-+	u64				sr_plain_cap; /* plain op buffer size */
-+	u32				sr_plain_len; /* plain op data size */
-+	bool				sr_plain;     /* current op is plain */
- };
- 
- /*
-@@ -284,6 +288,7 @@ struct ceph_osd_request {
- 	ktime_t r_end_latency;                /* ktime_t */
- 	int r_attempts;
- 	u32 r_map_dne_bound;
-+	bool r_multi_data;                    /* reply data for several ops */
- 
- 	struct ceph_osd_req_op r_ops[] __counted_by(r_num_ops);
- };
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 715c59268c4d..f7977c56a2d1 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -3956,45 +3956,62 @@ struct MOSDOpReply {
- 	struct ceph_request_redirect redirect;
- };
- 
--static int decode_MOSDOpReply(const struct ceph_msg *msg, struct MOSDOpReply *m)
-+/* oid, pgid, flags, result, bad_replay_version, epoch and ops */
-+static int decode_MOSDOpReply_ops(void **p, void *end, struct MOSDOpReply *m,
-+				  struct ceph_eversion *bad_replay_version)
- {
--	void *p = msg->front.iov_base;
--	void *const end = p + msg->front.iov_len;
--	u16 version = le16_to_cpu(msg->hdr.version);
--	struct ceph_eversion bad_replay_version;
--	u8 decode_redir;
- 	u32 len;
- 	int ret;
- 	int i;
- 
--	ceph_decode_32_safe(&p, end, len, e_inval);
--	ceph_decode_need(&p, end, len, e_inval);
--	p += len; /* skip oid */
-+	ceph_decode_32_safe(p, end, len, e_inval);
-+	ceph_decode_need(p, end, len, e_inval);
-+	*p += len; /* skip oid */
- 
--	ret = ceph_decode_pgid(&p, end, &m->pgid);
-+	ret = ceph_decode_pgid(p, end, &m->pgid);
- 	if (ret)
- 		return ret;
- 
--	ceph_decode_64_safe(&p, end, m->flags, e_inval);
--	ceph_decode_32_safe(&p, end, m->result, e_inval);
--	ceph_decode_need(&p, end, sizeof(bad_replay_version), e_inval);
--	memcpy(&bad_replay_version, p, sizeof(bad_replay_version));
--	p += sizeof(bad_replay_version);
--	ceph_decode_32_safe(&p, end, m->epoch, e_inval);
-+	ceph_decode_64_safe(p, end, m->flags, e_inval);
-+	ceph_decode_32_safe(p, end, m->result, e_inval);
-+	ceph_decode_need(p, end, sizeof(*bad_replay_version), e_inval);
-+	memcpy(bad_replay_version, *p, sizeof(*bad_replay_version));
-+	*p += sizeof(*bad_replay_version);
-+	ceph_decode_32_safe(p, end, m->epoch, e_inval);
- 
--	ceph_decode_32_safe(&p, end, m->num_ops, e_inval);
-+	ceph_decode_32_safe(p, end, m->num_ops, e_inval);
- 	if (m->num_ops > ARRAY_SIZE(m->outdata_len))
- 		goto e_inval;
- 
--	ceph_decode_need(&p, end, m->num_ops * sizeof(struct ceph_osd_op),
-+	ceph_decode_need(p, end, m->num_ops * sizeof(struct ceph_osd_op),
- 			 e_inval);
- 	for (i = 0; i < m->num_ops; i++) {
--		struct ceph_osd_op *op = p;
-+		struct ceph_osd_op *op = *p;
- 
- 		m->outdata_len[i] = le32_to_cpu(op->payload_len);
--		p += sizeof(*op);
-+		*p += sizeof(*op);
- 	}
- 
++/* pool_opts_t::type_t, and the one option the client needs */
++#define POOL_OPT_STR		0
++#define POOL_OPT_INT		1
++#define POOL_OPT_DOUBLE		2
++#define POOL_OPT_DEDUP_TIER	20
++
++/*
++ * Only DEDUP_TIER is kept.  The options are bounded as a whole, so ones
++ * that can't be read, of a later encoding or of a type that hides where
++ * DEDUP_TIER is, are skipped rather than fail the osdmap: the dedup tier
++ * is then unknown, and the pool allows no reads from replicas.
++ */
++static int decode_pool_opts(void **p, void *end, struct ceph_pg_pool_info *pi)
++{
++	u8 struct_v, struct_compat;
++	u32 struct_len, n;
++	void *opts_end;
++
++	ceph_decode_need(p, end, 1 + 1 + 4, e_inval);
++	struct_v = ceph_decode_8(p);
++	struct_compat = ceph_decode_8(p);
++	struct_len = ceph_decode_32(p);
++	ceph_decode_need(p, end, struct_len, e_inval);
++	opts_end = *p + struct_len;
++	if (struct_compat > 2)
++		goto unknown;
++
++	ceph_decode_32_safe(p, opts_end, n, unknown);
++	while (n--) {
++		s32 key, type, val32;
++		s64 val;
++
++		ceph_decode_32_safe(p, opts_end, key, unknown);
++		ceph_decode_32_safe(p, opts_end, type, unknown);
++		switch (type) {
++		case POOL_OPT_STR:
++			ceph_decode_skip_string(p, opts_end, unknown);
++			break;
++		case POOL_OPT_INT:
++			if (struct_v >= 2) {
++				ceph_decode_64_safe(p, opts_end, val, unknown);
++			} else {
++				ceph_decode_32_safe(p, opts_end, val32,
++						    unknown);
++				val = val32;
++			}
++			if (key == POOL_OPT_DEDUP_TIER)
++				pi->dedup_tier = val;
++			break;
++		case POOL_OPT_DOUBLE:
++			ceph_decode_skip_64(p, opts_end, unknown);
++			break;
++		default:
++			/* its length is unknown: the rest can't be read */
++			if (key < POOL_OPT_DEDUP_TIER)
++				goto unknown;
++			goto out;
++		}
++	}
++
++out:
++	*p = opts_end;
 +	return 0;
++
++unknown:
++	pi->dedup_tier = -1;
++	goto out;
 +
 +e_inval:
 +	return -EINVAL;
 +}
 +
-+static int decode_MOSDOpReply(const struct ceph_msg *msg, struct MOSDOpReply *m)
-+{
-+	void *p = msg->front.iov_base;
-+	void *const end = p + msg->front.iov_len;
-+	u16 version = le16_to_cpu(msg->hdr.version);
-+	struct ceph_eversion bad_replay_version;
-+	u8 decode_redir;
-+	int ret;
-+	int i;
-+
-+	ret = decode_MOSDOpReply_ops(&p, end, m, &bad_replay_version);
-+	if (ret)
-+		return ret;
-+
- 	ceph_decode_32_safe(&p, end, m->retry_attempt, e_inval);
- 	for (i = 0; i < m->num_ops; i++)
- 		ceph_decode_32_safe(&p, end, m->rval[i], e_inval);
-@@ -5901,12 +5918,37 @@ static void osd_dispatch(struct ceph_connection *con, struct ceph_msg *msg)
- 	ceph_msg_put(msg);
- }
- 
-+/* The reply buffer length of an op of an r_multi_data request. */
-+static u64 plain_op_data_len(struct ceph_osd_req_op *op)
-+{
-+	switch (op->op) {
-+	case CEPH_OSD_OP_READ:
-+		return ceph_osd_data_length(&op->extent.osd_data);
-+	case CEPH_OSD_OP_STAT:
-+	case CEPH_OSD_OP_GET_INTERNAL_VERSIONS_V2:
-+		return ceph_osd_data_length(&op->raw_data_in);
-+	default:
-+		return 0;
-+	}
-+}
-+
- /* How much sparse data was requested? */
- static u64 sparse_data_requested(struct ceph_osd_request *req)
+ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
  {
- 	u64 len = 0;
- 
--	if (req->r_flags & CEPH_OSD_FLAG_READ) {
-+	if (req->r_multi_data) {
-+		int i;
-+
-+		for (i = 0; i < req->r_num_ops; ++i) {
-+			struct ceph_osd_req_op *op = &req->r_ops[i];
-+
-+			if (op->op == CEPH_OSD_OP_SPARSE_READ)
-+				len += op->extent.length;
-+			else
-+				len += plain_op_data_len(op);
-+		}
-+	} else if (req->r_flags & CEPH_OSD_FLAG_READ) {
- 		int i;
- 
- 		for (i = 0; i < req->r_num_ops; ++i) {
-@@ -6247,6 +6289,25 @@ static void advance_cursor(struct ceph_msg_data_cursor *cursor, size_t len,
- 	}
- }
- 
-+/* The outdata length of op @i of the MOSDOpReply being received. */
-+static int reply_outdata_len(const struct ceph_msg *msg, int i, u32 *len)
-+{
-+	void *p = msg->front.iov_base;
-+	void *const end = p + msg->front.iov_len;
-+	struct ceph_eversion bad_replay_version;
-+	struct MOSDOpReply m;
+ 	u8 ev, cv;
+ 	unsigned len, num;
+ 	void *pool_end;
 +	int ret;
-+
-+	ret = decode_MOSDOpReply_ops(&p, end, &m, &bad_replay_version);
-+	if (ret)
-+		return ret;
-+	if (i >= m.num_ops)
-+		return -EINVAL;
-+
-+	*len = m.outdata_len[i];
-+	return 0;
-+}
-+
- static int prep_next_sparse_read(struct ceph_connection *con,
- 				 struct ceph_msg_data_cursor *cursor)
- {
-@@ -6265,6 +6326,10 @@ static int prep_next_sparse_read(struct ceph_connection *con,
- 	if (o->o_sparse_op_idx < 0) {
- 		dout("%s: [%d] starting new sparse read req\n",
- 		     __func__, o->o_osd);
-+	} else if (sr->sr_plain) {
-+		/* skip the rest of the plain op's buffer */
-+		advance_cursor(cursor, sr->sr_plain_cap - sr->sr_plain_len,
-+			       false);
+ 
+ 	ceph_decode_need(p, end, 2 + 4, bad);
+ 	ev = ceph_decode_8(p);  /* encoding version */
+@@ -873,15 +946,19 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
+ 		ceph_decode_skip_n(p, end, 8 + 8, bad);
+ 
+ 	if (ev >= 9) {
+-		/* tiers */
+-		ceph_decode_skip_set(p, end, 64, bad);
++		ceph_decode_32_safe(p, end, num, bad);
++		pi->has_tiers = num;
++		while (num--)
++			ceph_decode_skip_64(p, end, bad);  /* tiers */
+ 
+ 		ceph_decode_need(p, end, 8 + 1 + 8 + 8, bad);
+-		*p += 8;  /* skip tier_of */
++		pi->tier_of = ceph_decode_64(p);
+ 		*p += 1;  /* skip cache_mode */
+ 		pi->read_tier = ceph_decode_64(p);
+ 		pi->write_tier = ceph_decode_64(p);
  	} else {
- 		u64 end;
++		pi->has_tiers = false;
++		pi->tier_of = -1;
+ 		pi->read_tier = -1;
+ 		pi->write_tier = -1;
+ 	}
+@@ -948,10 +1025,11 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
+ 		/* hit_set_grade_decay_rate, hit_set_search_last_n */
+ 		ceph_decode_skip_n(p, end, 4 + 4, bad);
  
-@@ -6292,6 +6357,32 @@ static int prep_next_sparse_read(struct ceph_connection *con,
- 		op = &req->r_ops[o->o_sparse_op_idx];
- 		if (op->op == CEPH_OSD_OP_SPARSE_READ)
- 			goto found;
-+		if (req->r_multi_data) {
-+			u64 cap = plain_op_data_len(op);
-+			u32 len;
-+			int ret;
-+
-+			ret = reply_outdata_len(con->in_msg,
-+						o->o_sparse_op_idx, &len);
-+			if (ret || len > cap) {
-+				spin_unlock(&o->o_requests_lock);
-+				pr_warn_ratelimited("%s osd%d tid %llu op %d bad outdata len\n",
-+						    __func__, o->o_osd,
-+						    req->r_tid,
-+						    o->o_sparse_op_idx);
-+				return -EREMOTEIO;
-+			}
-+			if (!len) {
-+				advance_cursor(cursor, cap, false);
-+				continue;
-+			}
-+
-+			sr->sr_plain = true;
-+			sr->sr_plain_cap = cap;
-+			sr->sr_plain_len = len;
-+			spin_unlock(&o->o_requests_lock);
-+			return 1;
-+		}
++	pi->dedup_tier = 0;
+ 	if (ev >= 24) {
+-		/* opts (with versions) */
+-		ceph_decode_skip_n(p, end, 2, bad);
+-		ceph_decode_skip_string(p, end, bad);
++		ret = decode_pool_opts(p, end, pi);
++		if (ret)
++			return ret;
  	}
  
- 	/* reset for next sparse read request */
-@@ -6375,6 +6466,14 @@ static int osd_sparse_read(struct ceph_connection *con,
- 		if (ret <= 0)
- 			return ret;
- 
-+		if (sr->sr_plain) {
-+			/* the plain op's data straight into its buffer */
-+			sr->sr_state = CEPH_SPARSE_READ_PLAIN;
-+			cursor->sr_resid = sr->sr_plain_len;
-+			*pbuf = NULL;
-+			return sr->sr_plain_len;
-+		}
-+
- 		/* number of extents */
- 		ret = sizeof(sr->sr_count);
- 		*pbuf = (char *)&sr->sr_count;
-@@ -6461,6 +6560,9 @@ static int osd_sparse_read(struct ceph_connection *con,
- 		/* Bump the array index */
- 		++sr->sr_index;
- 		break;
-+	case CEPH_SPARSE_READ_PLAIN:
-+		sr->sr_state = CEPH_SPARSE_READ_HDR;
-+		goto next_op;
- 	}
- 	return ret;
- }
+ 	if (ev >= 25)
 
 -- 
 Git-155)
