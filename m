@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825255;
-	b=R9liTBz7iRfHPZZ4K+czycRNgJ1wS9kVhCEjA7s2ek49Mo2aF8p4B6IfioW9yPhvZnIE
-	 SR4K5bBonlQJSVNMH4rHvXZgEKwe4ZA/eFomsTKR1tuuWNBPGtWKxCaGOQue3PseDe9f2
-	 NUAeJ8a/7O+4B835glL25AtVT24zVdQ/cv+7gQYdZrDrXtuHWwy7nSvYruHzMKGnV3qhU
-	 Z8m42r1MfY5K3nrz2MXT943wYzXebiEsnjfoFMMmRHhjsouFoZJKhG6QfIrTFsrm1GbtI
-	 Ao07yAWYGzLacgNklT4fJ1M4FtO9kcpT/KSOaf73YEwpZeDwIhxrVibiqU+0MyfZbIw==
+	t=1796825277;
+	b=HhhwbUtqEQQeiVFMcSbywtIieuPa4ajKjvy4uRlF53gZkCqtFSvqVE9q9lZKnc7Tfg5y
+	 OID5Y4ak3T01jYYpwRy7nRkigqJpD0APj8typr6jtewg7LlbMQ/I3tt+b1gM7hv2H5pJa
+	 5WrcrWjk8ZOS2G7Qxvi82cAJ9tSOYpbApZ1ay9HhO8Bz1DvdvBPnQRYQHIkZ/h0lKe9PR
+	 K9beqMjhSvxhCuw1OMRHMnikielYitmiAicR/InveZ/7UydX764Q543anEgtbA5CP8152
+	 1sh2wpqgnls4Vob1OPv3IhEx8NI4jNfbdCyKnnOvY+1FQv2XQMUgJmeXlPEHrXwzaEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825255;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=LCxxFQQ9F5kCFlRGeFfy3ADyksN7LelQ4bP7SVYBlasTmSwtYBXBmE3Vr+OaJ5ftQsFD
-	 0wkhnEPUuIQVzNSkKhtqlMkgjmWuuwDfHZKBrc1gp1Z7X9uJLAQhX5gAj7TUa/oG7tDLb
-	 XKFUPdNPMcNFodtJkR5p3Pd/wmM6DS3JoLgYFuJudLvkOF8b2XCDMxDb3bW1DuP3zGsck
-	 Afe/fV0Z0Ghmk4KFTImyPL0J89EbR4/vroCpAOHzUyY2PR5T+kMBKbU1fB7NwhoeCuphg
-	 5bw3EcJvl6qEY1IbN1bBupScQ+Fb+TSJ2pVJ0Qwm3//ti9LxYKCT4fNzNn4QrvqI9Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825277;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=sFKDv5AQ61tPfcayM4poou0VtoftKBrcMdcKQoa7RQ0=;
+	b=f4gQ6ZpzbKhGoJNEuwmGTBGhZeDUFcZ6cL7Rqi+qyDsgBaVi3RKEK4QazeZScEY5ldA4
+	 x1s3GcoPY449WFsZqlrtsqm88zNShaH6CtfWB6jR0Eyqc+JSh+n13CdydxGgzHFbZPgJw
+	 JP7Y8jdAhBn+NLtjzd4ol5pjGRkFFKuIwyN6S3sIvzJi/w24M0ytp74KZUSfvfmF48DEp
+	 S6OZNdEJ7fGDxodOrMUZ6aCh1IWsRxJVr+VqDeK43uixb0ElrEsa9kmOqwXFl+pAtlwqW
+	 or6YS8dGcERux/zLyLEqsXd6+adLQgpnVwxETMsGC5Z4k5YSDohYdNKduOWZrhDIPEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTDh2Wne;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4EB606A31D;
-	Wed,  9 Dec 2026 14:07:34 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bjWWOCGE;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E127C606A334;
+	Wed,  9 Dec 2026 14:07:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E127C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTDh2Wne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C68BD1F00A1C;
-	Wed,  9 Dec 2026 14:07:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796825254;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZTDh2Wne2s1WMup/19DjW9aXo84GxtXFFrr6POWemyOIw3VwxA983HFPTkYve/gZK
-	 D9JmOJF4P8CwRavC3O0IvzW0hsLyOx83vYC17pmlq34UYYZTLcXZICIhm20ylguVqd
-	 4GSfS5wuR8z/+IWxyE0Jj+wxuSILT3GPNS0EAws+VhAz6+rYlSzQ4VSprJrhydv6k3
-	 gvSmDdk/1xkB0AyVMx2bEzs2oh4ve2+DPGg/42/983p9UNxln73qkgz7xKi0T5o3Fu
-	 hsjU8Vnh5K885PePnDao331Ff+BpoBV5XHaj6tudtXSQ6pHGYQB2fVdiyWebssL+/k
-	 sTjha4T99F+Pw==
-From: netdev-bot+sinfo@kernel.org
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Jesse Brandeburg <jbrandeb@kernel.org>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: 
- Re: [PATCH iwl-net] i40e: report media type BASET for 1000BASE_T_OPTICAL PHYs
-Date: Wed, 09 Dec 2026 14:07:33 +0000
-Message-ID: <179682525332.3307.7838914655527127855@kernel.org>
-In-Reply-To: <179682504540.1751088.2207882516178221625@gmail.com>
-References: <179682504540.1751088.2207882516178221625@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bjWWOCGE
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 809B41476;
+	Wed,  9 Dec 2026 06:07:53 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D61AB3F7B4;
+	Wed,  9 Dec 2026 06:07:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796825276; bh=j0YOnN5kwU4jQfArExN04i6y1xr8JZpBvf425FT2VKA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bjWWOCGERS8NyD/fQC0e57vvgbicNjlNOiamaY2/SdOsZCtE70pvcTrTgH9ubE0og
+	 SGe8zVnCGja4GNdfz6A6OCq5O4vFLrH92tVcfZJrnlaf70C3R39TPD3LT+52ZT0fo2
+	 d5UycoV8JD7kwbXVAEUQ9A0mjGMas/T9Swaujtfw=
+Date: Wed, 9 Dec 2026 14:07:44 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: jbuck2005@gmail.com
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v2] firmware: arm_scmi: sensors: Reject SENSOR_CONFIG_SET
+ before protocol v2.0
+Message-ID: <axlgsK6X16MeeuQQ@pluto>
+References: <20261209-scmi-cfg-v2-v2-1-f753098854c3@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,30 +63,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-scmi-cfg-v2-v2-1-f753098854c3@gmail.com>
 
-Hi!
+On Wed, Dec 09, 2026 at 08:50:38AM -0500, James Buck via B4 Relay wrote:
+> From: James Buck <jbuck2005+linux@gmail.com>
+> 
+> SENSOR_CONFIG_SET was introduced in version 2.0 of the SCMI sensor
+> protocol, but scmi_sensor_config_set() sends it whatever version the
+> platform reports. A platform that implements an older version fails
+> the request with whatever error its firmware picks, and callers cannot
+> tell that apart from a real failure to configure a sensor.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Thanks James for the quick rework.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+LGTM.
+Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Cristian
