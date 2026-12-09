@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842120;
-	b=gpcCDJzOx+cm9/0glwRXU7pud1rhJgEmPGHy8zsIZBxb5mKjKaLD3uI5Dys/DjRlVA8N
-	 rf1cdl+TSEAJhh9xG6QVPSTLWwQagOYKNewF8shawuBSF9sfILV1VEjUZe9Je2pPqOOfV
-	 VFppVB9zFgCnfbljmEuB5jYmIJ+ROwgFV13WMMyY5LA+vQQbd0pr9qSPYaRthbVph3rmH
-	 x/jX/ni93vJs1vIo+5z2lw3Xrbjjbii+dzrvPX1h6zi7kAca6lwKpz0SyP6yNCTkkJSBS
-	 MnDX0Il/J7+XQZQPAlJqt9zY4ykJlT3ijKxM36cX0qQeLawWOiIkFSHIOlBfN1bRGaA==
+	t=1796842121;
+	b=2aN/xgNAHYRJOm1Kd8aJVEf5cOyKQxiVPnZg7lxDFOBomxnCudqKgmy5G9iOGFpFwCvX
+	 n71VVhTnxpcQ9noVFF4Fx6iU0xvW23f8wbBa6hkT4/F1UOSiIULwQ+TVBixrWM28KZ27d
+	 rrWvIFVQhWMZOVxHpQtsgB4EhUKF2wogsZ6r2Q1pL/HtTtLjLT4hq5e3lmzFHQKAR53R4
+	 N7cE/3sX3yGPkurbg0w4syWLEpoHyLxqphav8csf/Sue1fBhacWc0/xgxevaLQNYkldVP
+	 rZZeMznCbQrNFQXes2Ojsh9FVpus2WZrzDXLWl6dYRCj0/RFtjLDv6n8Awozs69Zofg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
-	b=CJfsPMTDWbF+k1gM1AJVxAHbvTO3/rdozHfTVfc+klH0oW0jgQL2+b6M5p1wBqtevHEF
-	 pmbP9qQBsZEueZ5XG7ofw3jurxtq/gDfhS+H2iFPuO2kDZ7/UEqMQBkMcjvqKaCbnjGru
-	 yh3du9GPV4C88cHBPchAXLzneSQsMqvKxz1Vq+MiDlO2I7RHmHcxAh92gEYRZQRxD383+
-	 b6vJR8MFGAAQjggy8zpSEuogBTXdFGn+JQ6YnH+jOOqwRBK1rTQnUeRVJGDY6kt4g5phP
-	 aFs9ScpVTRcWIbtifRNvqeh9BJd3BTe0TEZI6QNFvKO5x1zQ/Ehmih44HNJKgblncKg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=wq1/uJTHhrwutNtNPUk6ehdzWdTFv6+dHiE1yxAkhOY=;
+	b=HLp99DBB3eHXJNXCx7CxtXCy8uMtuIDueTKoKOlgF4ZdndPjfQBkV4lJuVNnqdFnp7C8
+	 2aH9JWW6rvXi1zCCeaZbXIfiafMaq6uMgdmLlQtcMzTR8WIKhuH2NO6jA5jNIBGAqlGgZ
+	 bbRTXFpkEyOgpMnfFgiL49cXwI8nUObJlQDn+NSMY9FvYZmwJ57SDpgj4MZJdy7fruZI8
+	 AUBvaH5+i2lJfZHBCFIAJiCTkheGPN9+NTUl9dAeyuZ+fyCfQIkCIpab38Mq0VooPSME5
+	 0FlRtuk3KAzEBZ/deof7STnQXvEyj1bP/Ubo+2HUBWwMn/TJBNFUDscQuvOC5/bBZ3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YAYvKCGA;
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="NkQVz/fZ";
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120D4606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:48:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120D4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD761606A329
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:48:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD761606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YAYvKCGA
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4c42d1a8d38so899804f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:48:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NkQVz/fZ
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a4654add56so7846625e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:48:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796842118; x=1797446918; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
-        b=YAYvKCGA824aZdAvA5G7gbV6e//JPx/lJu1dR7BsqTj31EE3M/otxfbU35Ni6Q1lH5
-         5t/w6y/v98zWGrtxb3o68gIfyZ3k1KJVK5AP100bFET9mkQI5oz7sVNytdn+s87X2R8V
-         6KQ6ZWvzSikKNuKSp/Hgqw+1Zj5TQ9CeSMt09sKYXUtqPA30TLIni9rv3Lmiuk0UDk3q
-         bdNb2OPaOuKsm/KkuR4VXL4DWJmXtaIOh50ksuQ5slWM/b5f6Oe2aEBWB6FIAmuT0q4X
-         UvB+G1i3WKS7zQGpojjQ/lWuMwLfVTkI2B+WCh/HqGwa784yk1Z2Ci/dK5lOVzd4xqBt
-         yL4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796842118; x=1797446918;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796842119; x=1797446919; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
-        b=fKI6+1o8xVm669C3pc9uFd12F3Q2G59zujYGpcWtUm+eSOPtFLOR7tmbbFd6Hgo3mt
-         7Cx9xOkWXQDhvI1bTDx26ffCCpFfc/P79bPFhfQxfCddJ3H04XzjQUyHje+6+wH1rjo7
-         EI8lrqCbAHS5e02PZ5EJRlpvvt9O0SrFoYGQPoDafM/MauzkcDdImXS4HPNBKiiNtNP3
-         Y8MZM8RVgdGXuR8690ASYvfBWE30J6WvxZGzOwCuf9GuGYIDmqMgj+9XfefBJJgydhXm
-         tQuHVXAtDqmlwwRm86gJF7Wbaz6mVXXHBLImxZEoSm+saeIrZgOZXq7eyLV0bYTgNJ1+
-         eprg==
-X-Forwarded-Encrypted: i=1; AL+hErEJWua1gZKFcKJ850qjs26h1Gw5kf0m04JechUbOs98kPYTWTUUb60UYgHKNjvdVtVmsmNygjuRbjkz2Ho=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uumPPPRlbQxl5Udr5XdLE760+SrsEQiDw8+ViOTXaXxN/zi4m
-	nMD2yebEz6ky8h/rvJn1MrjGNVpW10B72vyz+XginNC3DmNr//yNax+BEoAu5OPoTNgassNz6Tf
-	eW2+8+HZaVFYX9w==
-X-Received: from wmbc19.prod.google.com ([2002:a7b:c013:0:b0:4a1:f1e1:c6d6])
+        bh=wq1/uJTHhrwutNtNPUk6ehdzWdTFv6+dHiE1yxAkhOY=;
+        b=NkQVz/fZCA3lrQiHP0z9kY296CCbCludmUV0O+kMj896F8IVKZq010xAa5antsjXQR
+         sqigfYTznsnOiLzdWLqqZ/YxiYresASX4d2CpWhAH0EG0ZxuyawbiOJBgK1sdqlqK+0O
+         AAQ0fR/MflvJSEGbgcR/EjCRDBT6/fT5cj1Io3fijfCmKB6ud7nbPmepKOIDmkv1WAPO
+         ZnQykE9XjVEQaARqLogqj0Ts6mwdxNOWT0v+s5EeRo+qQOyJywdOlhmJsLlj1e6KYgfN
+         l+V+yKl+JLWuOsGFpp55a9ZQklnQ6ZBtgEZGgo+Nr6vr3kz1Fsx8DOHM3529Nluk0bIN
+         6r6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842119; x=1797446919;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wq1/uJTHhrwutNtNPUk6ehdzWdTFv6+dHiE1yxAkhOY=;
+        b=2tGSyUviG9lzP+27xUwnTmr6MqdoP99Z9L0+q13KdUft/snwSGXdFi7dOBHNmMRnYw
+         xa9JukVYiJfON/Q/ROf/tKmTM5Rx10JE9wWpD1xSSu1MC+a7kS49A2sqXQG4YtPVwCK3
+         8RalOlE+Fv5E3AX0PirelKROpLb6flViHIq65TgxGDXn+J3eg7kHSSkonZA69Rmo9p1E
+         WZaL3ppkIhbG+nHjSqIBSIIFNiAqql3kxkrJ3BaD8/dFd+t9EZ3RrmlBDsELpyPoQ550
+         VqOkkFj7YNKElVWMXHs88Gvs6aO1SwL7nQPZxb0QZmhV7MbM3RxmzIv8AbeC5YeFTbm2
+         ZiLg==
+X-Forwarded-Encrypted: i=1; AL+hErGcBWVk6SWKP51ma9K1ORHRrLfdAeqd39fi4ge0fOo/5fUgoKU79ahK09cvwxFFR3Zc9lN1GCgGN55HXcY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/QOpRJzUbdRJG87XnmUySjbdzkO4X+5o4ZtJIm0r6CmvBPnku
+	Lu6CliJEcM5JrklCJj7SCEW3E3h2FZeiPP3CosZ2dq3NyqJlFlAbreSWFBi5liWn6G2pKkpgUDW
+	2mRaSD4uYCRCAMA==
+X-Received: from wmaq25.prod.google.com ([2002:a05:600c:6c99:b0:4bb:76bb:3497])
  (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:46d0:b0:4bc:8dd:dafc with SMTP id 5b1f17b1804b1-4bc0ed1fb4fmr74630835e9.25.1796842118351;
- Wed, 09 Dec 2026 10:48:38 -0800 (PST)
-Date: Wed,  9 Dec 2026 18:48:35 +0000
+ 2002:a05:600c:a309:b0:4bb:a9f7:681 with SMTP id 5b1f17b1804b1-4bc0ecc7b29mr57502605e9.3.1796842119179;
+ Wed, 09 Dec 2026 10:48:39 -0800 (PST)
+Date: Wed,  9 Dec 2026 18:48:36 +0000
+In-Reply-To: <20261209184735.68735-1-jpiecuch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261209184735.68735-1-jpiecuch@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209184735.68735-1-jpiecuch@google.com>
-Subject: [PATCH v2 0/2] sched/core: Don't count voluntary idle picks as forced idle
+Message-ID: <20261209184735.68735-2-jpiecuch@google.com>
+Subject: [PATCH v2 1/2] sched/core: Don't count voluntary idle picks as forced idle
 From: Kuba Piecuch <jpiecuch@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>
 Cc: Kuba Piecuch <jpiecuch@google.com>, Ingo Molnar <mingo@redhat.com>, 
@@ -89,64 +93,77 @@ Cc: Kuba Piecuch <jpiecuch@google.com>, Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In pick_next_task(), core scheduling increments core_forceidle_count
-whenever a sibling picks idle with rq_i->nr_running > 0. That mistakes a
-voluntary idle pick -- such as a sched_ext task parked on a non-local DSQ
-while pick_task() returns NULL -- for cookie-mismatch forced idle. When all
-siblings voluntarily pick idle, core_forceidle_count > 0 with
-core_forceidle_occupation == 0 triggers the warning in
-__sched_core_account_forceidle(); when another sibling is busy, voluntary
-idle is billed as forced idle and triggers forced-idle-only paths
-(queue_core_balance(), forced_idle_rq(), sched_core_idle_needs_pick()).
+In pick_next_task(), the per-sibling loop increments
+rq->core->core_forceidle_count whenever p == rq_i->idle and
+rq_i->nr_running > 0. That conflates a sibling forced idle by a cookie
+mismatch with a sibling whose pick_task() voluntarily returned idle while
+rq_i->nr_running > 0.
 
-Patch 1 moves the core_forceidle_count and core_forceidle_seq increments
-into the !cookie_equals(p, cookie) fallback when sched_core_find() returns
-NULL.
+Voluntary idle with nr_running > 0 is legitimate whenever a scheduling
+class keeps queued tasks off the CPU and returns NULL from pick_task(),
+such as sched_ext tasks parked on a non-local DSQ. Counting those
+voluntary idle picks as forced idle has two effects:
 
-Patch 2 adds a core_forceidle sched_ext selftest covering voluntary idle
-with an idle sibling, voluntary idle with an untagged busy sibling, and a
-sanity check that genuine cookie-mismatch forced idle is still counted.
-Without patch 1, the selftest triggers:
+- If all siblings pick idle (occ == 0), core_forceidle_count becomes
+  non-zero while core_forceidle_occupation is 0, triggering
+  WARN_ON_ONCE(!rq->core->core_forceidle_occupation) in
+  __sched_core_account_forceidle() when schedstats is enabled.
+- If another sibling is running (occ > 0), the voluntary idle time is
+  spuriously billed as forced idle to the running sibling's cgroup and
+  triggers forced-idle-only paths (queue_core_balance(), forced_idle_rq(),
+  sched_core_idle_needs_pick()).
 
-  WARNING: kernel/sched/core_sched.c:262 at __sched_core_account_forceidle+0x23e/0x260, CPU#0: swapper/0/0
+Increment core_forceidle_count and core_forceidle_seq only inside the
+!cookie_equals(p, cookie) branch when sched_core_find() returns NULL and
+replaces a non-idle pick with idle. Since cookie_equals() always returns
+true for rq_i->idle, voluntary idle picks are never counted as forced
+idle, and entering the mismatch branch guarantees a non-idle @max so
+core_forceidle_occupation is always non-zero whenever forced idle is
+recorded.
 
-and fails with:
+Fixes: 4feee7d12603 ("sched/core: Forced idle accounting")
+Cc: stable@vger.kernel.org
+Acked-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+---
+ kernel/sched/core.c | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-  ERR: core_forceidle.c:472
-  Phase 1: voluntary idle counted as forced idle (obs=1 fi=1 zero_occ=1)
-
-This series is based on tip/sched/urgent (ff8007b7c4a1). Patch 2 touches
-tools/testing/selftests/sched_ext/ only; please route through whichever
-tree is more convenient (or take patch 1 via tip and patch 2 via
-sched_ext once patch 1 lands).
-
-The patches were written with the help of an AI coding assistant. I have
-reviewed the patches and verified the tests run by the tool.
-
-Changes in v2:
-- Patch 1: Rebased onto tip/sched/urgent (ff8007b7c4a1) and added Tejun's
-  Acked-by; no code changes.
-- Patch 2: Wake busy_st before unparking parked_st once and letting it
-  re-park on SCX_ENQ_LAST so Phase 2 enters the core-wide pick_next_task()
-  loop with need_sync set and occ == 1, and drop unused busy_running and
-  core_forceidle_stopping() (Sashiko).
-
-v1: https://lore.kernel.org/all/20261201120123.3678974-1-jpiecuch@google.com/
-
-Kuba Piecuch (2):
-  sched/core: Don't count voluntary idle picks as forced idle
-  selftests/sched_ext: Add core_forceidle test for voluntary idle picks
-
- kernel/sched/core.c                           |  15 +-
- tools/testing/selftests/sched_ext/Makefile    |   1 +
- .../selftests/sched_ext/core_forceidle.bpf.c  | 204 +++++++
- .../selftests/sched_ext/core_forceidle.c      | 513 ++++++++++++++++++
- 4 files changed, 724 insertions(+), 9 deletions(-)
- create mode 100644 tools/testing/selftests/sched_ext/core_forceidle.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/core_forceidle.c
-
-
-base-commit: ff8007b7c4a1c44253b9768ad665192e34254a63
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 514c4b529024..05c29669bff2 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -6483,8 +6483,12 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 			p = NULL;
+ 			if (cookie)
+ 				p = sched_core_find(rq_i, cookie);
+-			if (!p)
++			if (!p) {
+ 				p = idle_sched_class.pick_task(rq_i, rf);
++				rq->core->core_forceidle_count++;
++				if (!fi_before)
++					rq->core->core_forceidle_seq++;
++			}
+ 
+ 			/*
+ 			 * Neither a core tree pick nor idle comes through a
+@@ -6495,15 +6499,8 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 
+ 		rq_i->core_pick = p;
+ 
+-		if (p == rq_i->idle) {
+-			if (rq_i->nr_running) {
+-				rq->core->core_forceidle_count++;
+-				if (!fi_before)
+-					rq->core->core_forceidle_seq++;
+-			}
+-		} else {
++		if (p != rq_i->idle)
+ 			occ++;
+-		}
+ 	}
+ 
+ 	if (schedstat_enabled() && rq->core->core_forceidle_count) {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
