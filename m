@@ -1,74 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809618;
-	b=poLkGECgmNpBFVRzDON/4gkpIyK5sNV6VFGC708M/M5dtetQ7pF4JitP9WUQNua9bjj/
-	 1klg2Wz6g8rBgj4GtBZGZKVirf07eOlRFOW+SjjzqdvbZec98DZkzvmZtA7onKjrTV8Zi
-	 X1vOQ21zbVA/kay2TU8jw21vjgV6qaKU2G25EaDJFXPbVDeQ6dMOKDhLwlPhHDqeMGnUo
-	 iQapvJFBkWrW9Ta0iEj+zoOluBdzaFH+YCCvLVOlNqkm/mc3b5fQsrkQs/Vd+6shEoc2T
-	 3A3SInYCb7umL2KqexGJDsMS4iIB0/0YqJNqiABz6hOwiENJR68Zv9LhEGKa/pb4zgQ==
+	t=1796809622;
+	b=n1GbdbY9YN5JtgBx2RoGFNFtieIBTygXZJwH8VpdHSiXnp4u9xWUru5etoHISeQpDrDU
+	 bE8U8lkPcfmRu1W3K9dhulewOFDwWAUz51f4efzkpczGTeAdBGZ+bICYQK/2gkqLZWpvr
+	 iQKqGvn2T3rqE7WVXmh7a7slGpF34CIMNsCFTvdUdj5mZplAkRstFbLg1eI73ALrOeby9
+	 eMrDxJ6zVfDwQMbq62xxfDHOmuG+Y346ixVgobOUNjALUpbQfbJ5rj4g/WZSuL37pdx/V
+	 I9wQ6XJl11YZsaeLQrCO2h1zT6zBgtNbj4LA5C2GP1Cq2TREAskZDvg8NQr2lca/eRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809618;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=poOmtu8TiRVPqBZ2FRQCorh1NruifLw9I1PADq8eKz4=;
-	b=0opPkgIxBmh0T+cFkuvdepHwbkPP+t1dJytTOemS/afaE+EAc7NhjSFhWn/TgS1YOynP
-	 dFHPwIqZ80xjoaqYbj/vWTZoHAWjKZtxQSjHWVGC0dQDen6WbAGbw1MheILwVeUC6q11C
-	 YEyOG7yarizkpuwKRN5RYuHZ1ibaLbRCP8MYrXG330aMcnbs5fuLlAEiISxhz5Im7M33J
-	 yvPlOSH1t65Al/KD+tGREZ0Aitneme0eDSeoQXd0AeT6VcJ7k6MKTN0AKD/usqnoOobDT
-	 avc/j2Y/NNd6wK3jTs6tNmNi5SnGy7lfLC2l1PIEWUrolN1rV13ujhbljXdjSDakmoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809622;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kaOJnzefU3vrkpJOrVNDlYUSnhZ1o3vQ/3wOWaZrWYE=;
+	b=p8Rs6Dl6x3M+4mvFlZmy1/h9PBnlzqFwxOz//PXaTjqRgX/mpYqke96Y0jak8hH6asAs
+	 BlPRoygTb2bGLpDAopUPh/PtoSaILGvy6GgWAYLSMJMvD+ZKLIoZvKZIrEGYy2dBNynTp
+	 yx8nSpKnQvsN8G1DiJWk1NcPV4Y28mptz0GbR8tAiIpPaqz72M6r7DAAtkwWUQkVWVQ4h
+	 nG/KQrElRVIW/1LY0GFNr0nvGkpAq/DGGs1CWyEEuhlEHeJbwae12MMO45ZNodfC4++3K
+	 RSombE2aqIZJqIzmeJO3r7/51RUx7otPRYDWZmaeoVDJFNg4YZAEo1tfJWERk1YTQlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZdQ2O61;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="C2CZYX/J";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=s1OltB5F;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ED3606A33C;
-	Wed,  9 Dec 2026 09:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C20606A33B
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C20606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZdQ2O61
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654F81F00A12;
-	Wed,  9 Dec 2026 09:46:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796809618;
-	bh=poOmtu8TiRVPqBZ2FRQCorh1NruifLw9I1PADq8eKz4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aZdQ2O61LMVMLrCUDv5D7A8PkgGt0T0sfKqRgvCY/6NW4htJkBS6WAbCr+DvhhShX
-	 HviP2DXuL7F3blbHmypWX2TZf6ksOmaMxr8pXktgFat0zbqvx91nKTKSg5j3LjPYjk
-	 6lj4WTqtezWFyx9xlKHwSruvJuIoIJlN4z+1q2f6cxd2/DjfnLvHfdMZr6ttYQLhkS
-	 yIZpYQM1jgk0eEgjbN4MSMAtiJfIRzgGuGr/jPPztzA+Nu8ZGKfKmNnRhDrLlf78vw
-	 9pri3OFxTcm267VdInQTyYvrHKmEHwpaVp854PSnonSuLTUAPOWrp8++GFNlklNgtz
-	 warPOz/0wxDDQ==
-Date: Wed, 9 Dec 2026 09:46:49 +0000
-From: Lee Jones <lee@kernel.org>
-To: "Thomas Perrot (Schneider Electric)" <thomas.perrot@bootlin.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	=?iso-8859-1?Q?J=E9r=E9mie?= Dautheribes <jeremie.dautheribes@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Frank Li <Frank.Li@nxp.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>, mfd@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [GIT PULL] Immutable branch between MFD, GPIO and Watchdog due for
- the v7.5 merge window
-Message-ID: <20261209094649.GH12361@kernel.org>
-References: <20261120-dev-b4-aaeon-mcu-driver-v10-0-a756687e7997@bootlin.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C2CZYX/J;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=s1OltB5F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796809620;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kaOJnzefU3vrkpJOrVNDlYUSnhZ1o3vQ/3wOWaZrWYE=;
+	b=C2CZYX/JoEgn2FX2FNbsybVgtqSJJ18bOsbKYN+GHSslV0J6desgPEfKMXmmpaUJyFKa9l
+	NVnUMOxu5gEWd2r3KXyrkYLC14C2LQKhQKi9L78N0nQZayCO4lNsDTK41Ne5UJc/0WskcR
+	D8lh0nj4+AOf5vooeMXM6JlHzpsGBaM=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-589-2t_5FJXvOE2lrPWREnZlSA-1; Wed, 9 Dec 2026 09:46:58 +0000
+X-MC-Unique: 2t_5FJXvOE2lrPWREnZlSA-1
+X-Mimecast-MFC-AGG-ID: 2t_5FJXvOE2lrPWREnZlSA_1796809617
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so5749285e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:46:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796809617; x=1797414417; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kaOJnzefU3vrkpJOrVNDlYUSnhZ1o3vQ/3wOWaZrWYE=;
+        b=s1OltB5FcPYm5KR/LUYw3gwkOD3eSoJofOmvTzwdiXs8tutl6v6Pi+WXL5lYsUkyiI
+         5/nonVt9ch84n2E99vvjQCsFfKjP3N1kIoyF6+EHszWyCl1orX6NFZDGxz7qPK0SbXDO
+         vezuNvEORVtK+vgckfj7CKDqIH7cfcqfKCH4HA02DZ2Ol7ee7jlPeA3xwRO5m0vF3tsA
+         4jrx0wigOk9cNXXth+kmOCNMjMaW+bbZlC5nZrogjvkS766pPyj6er0u+GLwx0QMZmhX
+         I3kcWSOYDru1V/7sBKlSRvG/2llRXd96LIN+K9+tVkCmBxR8f4E/dHiZAd17mNI+1oMh
+         /Q4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796809617; x=1797414417;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kaOJnzefU3vrkpJOrVNDlYUSnhZ1o3vQ/3wOWaZrWYE=;
+        b=iUbT2YoznmiyuUvNXRQFD7qcwiBZQke7JALggA64NNK3f7KUU7kSfeqKl+QeQGvr6v
+         PjH8eHvxe0NDYuR1ll9U6ReT78XOvLbW0DX1K6uObSji9BO5FPg6TDgtsk6pgaFsny51
+         OhDRJclLczZxJktgLb+Ubfsbvsk2ndGw7cRi2e+nnL8No3IsIKrCivJS69w8sK3snuxf
+         7WHJxm1Z8WFVvjYcfGg/1haUvVb4yeR5LgfiW/ij/iar2jvecYe2ndWwzIet7GcN4RLK
+         /KN6yBnJ8tV2i0R2WGcZCmHNTKzppk+PU+458NLaf2HQQSrz6huxDsF0RT+ghtt27Fi+
+         NaoQ==
+X-Gm-Message-State: APuU4Z/VeQn1w99qiCmRgobWNOyZzkrzzyHLHlGoIpNOEAE94zPuQUHu
+	iApAJPtlYli0TDdZpr/WvVhTcoq059e3MSVhihwKSCnhEKYAnB8jeV52+abUInsJT+IBws4KfGM
+	+ZTavEgbOwqPHHD2zRnhH6wtc+kwjyQ934YLwoeBWhaX51EtLU72XaVog9ujvjpUNYw==
+X-Gm-Gg: AZFdTZfO2bWwWwDMOOtdQ+hSAxYu4LTaCZnr8/VZSMNpBGJs+X4sqAyoVHolY8WqBKR
+	bl0GMyt5gPbri/ysqNYzfWZX6V1gFGHuoMR6yI24CjoJcnZf1JQ6VOmVRMxnh9RvF++LSc9bWIh
+	TCTVQ6VHKchqATu3u/tFXy8HCOy3pis2YV7cIyCRodM+Gf6YpcvQCXgnRZsQunYJBMR1hctyMbI
+	I7yDQKElik3MPrr40G0x5FLeUglfbZLEuifz6ccHYrusQD6d1ptEbCEoHeLLIRDkNQ/JOzZS4q0
+	BbWo9X9O0kVvtJgJipQDQpsIzb9H2U2WKBNbVYWkMpldFGPjjUGBgbC92DcAAojyq+Acz/QaAWw
+	MomlQHVqb8QFOgfeF9kuDaBizOJFvYSjcqbJ8+5uZqA+1QdJuQBYTXllVNS2cTzs5JTSe6tKHsO
+	M1H9PnO/b5phKHS+++bUwmeQY7PWtRlc+lFNreo/Cb9i8=
+X-Received: by 2002:a05:600c:314a:b0:4bb:8503:69f4 with SMTP id 5b1f17b1804b1-4bc0ed14a72mr39301965e9.5.1796809616744;
+        Wed, 09 Dec 2026 01:46:56 -0800 (PST)
+X-Received: by 2002:a05:600c:314a:b0:4bb:8503:69f4 with SMTP id 5b1f17b1804b1-4bc0ed14a72mr39301495e9.5.1796809616252;
+        Wed, 09 Dec 2026 01:46:56 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11dad07bsm18713655e9.13.2026.12.09.01.46.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 01:46:55 -0800 (PST)
+Message-ID: <b36ccb58-1fa7-4c06-813d-54aff955586b@redhat.com>
+Date: Wed, 9 Dec 2026 10:46:54 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,78 +111,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-dev-b4-aaeon-mcu-driver-v10-0-a756687e7997@bootlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 5/5] selftests: net: add a scale test for LISP
+To: Vincent Jardin <vjardin@free.fr>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
+ Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
+ <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn <willemb@google.com>
+References: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
+ <20261202-for-upstream-lisp-v1-v3-5-5106ead913fd@free.fr>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261202-for-upstream-lisp-v1-v3-5-5106ead913fd@free.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Enjoy!
+On 12/2/26 15:16, Vincent Jardin wrote:
+> Scenario: an xTR with the mappings of many remote sites on one LISP
+> device.
+> 1 nexthop per site, half of them with an IPv4 RLOC and half with an
+> IPv6 one, and 4 routes per site, 2 IPv4 and 2 IPv6 EID prefixes.
+> 
+> Another xTR stands for all the sites.
+> 
+> Signed-off-by: Vincent Jardin <vjardin@free.fr>
+This looks quite resources-intensive. Do you have any numbers handy
+on the expected run-time? We should be careful when adding new
+large items to the CI.
 
-Sorry for the delay!
+Thanks,
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-gpio-watchdog-v7.5
-
-for you to fetch changes up to 597bd4ba343df842694bf0b761ffcd3e3caff985:
-
-  mfd: cs42l43: Stop using legacy SoundWire IRQ callback (2026-11-27 09:51:51 +0000)
-
-----------------------------------------------------------------
-Immutable branch between MFD, GPIO and Watchdog due for the v7.5 merge window
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZI1gACgkQUa+KL4f8
-d2FFeQ//d0abCHCFUzIGndnnZPVe2tThoMlbKtwVANxwlpU/pfAnGdGk3fkuHFA+
-FyCe+CDFr8HFaRWsCwzOdAyXtGv0SrkYd7rN7wImW9mhyq4b5lB3+aVXRg//eoNK
-3WqxZ0DZDGdE1yZOLtmiVX1JP3wonPH+Ep1EShpyuVMyOsybAvXRwN9k288xWTE3
-KPgvx5iK/p2P/yiQvMDYjQCMTlU8k3owNH1Yf6WyVhPA7LvYhny/UamS0REPwTA+
-oQdowkBeBK6pxtgzk+F0T73oDmjnvqm8AJb//pfTxTTqRDwdxpZ/FsbJlYXKC4Fa
-vXnhMDkGHaZIoZ5FIovkilXFEewTU94M/cy5vhDJLN3gTQv2siAdR1t/ELYBbJPQ
-/TqOsw97a+ToPBTWqwzjwashNat/nlA45CXYeF6Jb4bhJ4SxTD440OhSrlCf1v5c
-HLIO0CmRMCOof/PwAOArSx6fLXbIe8gDX0//meLyrWTbknIOKUkrAk8UMXBF27Tw
-98+yuwH6dOTKTZaOkrzukODLEn/ziYalL5s2uQFbLX3i9fbvX0vNZPRDwAkCSvq8
-Z5C6cukIzSRjtcJUvOZKPCbYa8QZf+Ve3xV8vuYQJunNEu2C15qnVNA6rhaRomT9
-08QFp7N+QBEtYOS5uHfG2Hep+SluWpkoWN4+9G585Y00p8GsEQ8=
-=jOhi
------END PGP SIGNATURE-----
-
-----------------------------------------------------------------
-Charles Keepax (1):
-      mfd: cs42l43: Stop using legacy SoundWire IRQ callback
-
-Thomas Perrot (Schneider Electric) (5):
-      dt-bindings: vendor-prefixes: Add AAEON vendor prefix
-      dt-bindings: mfd: Add AAEON embedded controller
-      mfd: aaeon: Add SRG-IMX8P MCU driver
-      gpio: aaeon: Add GPIO driver for SRG-IMX8P MCU
-      watchdog: aaeon: Add watchdog driver for SRG-IMX8P MCU
-
- .../bindings/mfd/aaeon,srg-imx8p-mcu.yaml          |  73 +++++++
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- Documentation/watchdog/watchdog-parameters.rst     |   8 +
- MAINTAINERS                                        |  10 +
- drivers/gpio/Kconfig                               |   9 +
- drivers/gpio/Makefile                              |   1 +
- drivers/gpio/gpio-aaeon-mcu.c                      | 235 +++++++++++++++++++++
- drivers/mfd/Kconfig                                |  11 +
- drivers/mfd/Makefile                               |   1 +
- drivers/mfd/aaeon-mcu.c                            | 227 ++++++++++++++++++++
- drivers/mfd/cs42l43-sdw.c                          |   9 +-
- drivers/mfd/cs42l43.c                              |  22 +-
- drivers/watchdog/Kconfig                           |  11 +
- drivers/watchdog/Makefile                          |   1 +
- drivers/watchdog/aaeon_mcu_wdt.c                   | 174 +++++++++++++++
- include/linux/mfd/aaeon-mcu.h                      |  46 ++++
- 16 files changed, 823 insertions(+), 17 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/mfd/aaeon,srg-imx8p-mcu.yaml
- create mode 100644 drivers/gpio/gpio-aaeon-mcu.c
- create mode 100644 drivers/mfd/aaeon-mcu.c
- create mode 100644 drivers/watchdog/aaeon_mcu_wdt.c
- create mode 100644 include/linux/mfd/aaeon-mcu.h
-
--- 
-Lee Jones
+Paolo
