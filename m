@@ -1,88 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837364;
-	b=HcNJ/snn5FU/yoUn0+saSKfcH5KBiNEXVeNPn2ktZyfTOmtmsCCfOB3BzVYPWF4vdLuV
-	 VlVfTQ5tow1jF+6pFFr0D4Z8MIus9ec75y0CcaDOYH5DDalgNttR5JCWyPhRS6SACn9d5
-	 BW2OnZgQKBfydN8/I11t+D8zj+Gd+UTt0R8F5fvoFlvGCioKEAqRFjG7Qr0FPJDmAtsTc
-	 OEiIq30yj7C2q3TXICkOJOW+Klwjh6AYzy0SfCxGgjFzMlmBpoPYwS687rR8CLc4M4nAO
-	 FInffGtxNfbWJPBz6IWye57P9S/fm+8udaiHiSiDyEuV3BPA7fhK5epfGaveDUENTYQ==
+	t=1796837420;
+	b=Lutsbak6UezFjpACtu+QrrEawxSE2LH7Eed7mtdoKU7CAgMHC2s8f9Eu601OwSs4BgiP
+	 7VVSK4WJ5oth0T5Jgjzry9w98oz1Hd/qMPcOrpXHN2KtJmsc3n3hDrTQR3QonNdlmSwgH
+	 tQeSYATXmPcw3t8mRX9P4dWKpuETAmn3ojeAcljt8qqEz8Q219MZjSsgdsItQlSf5UZsK
+	 wMaHF9aCMWCIgXwaldQysQu17FGIjfjcHmoV9P2pZPYMQyCBSsuOxDdQWeyNcJ9Vtn9VH
+	 7Wn494Bl7/ksP2/1E9DEebly8rfcdTtniwPdkcKPCOUdvib2s+VVQFbO4qu5S7yzYlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837364;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2c8+XLZt1tlQtfrGeg+HrUjzR0c6GrSwOvP2Pa9ir+U=;
-	b=XM7uE7rXm1IyjaKR9XBCiGtI14TdBBUyi9+T5FwEfsw2TA1ebDs6Hu0qIcR7FlOTRWT+
-	 JonM33RR6xK78dwZ1JlS5r5QounL1V3npHLn8N2OHqMJBlgR+e3oJvHPYp+pQOTIDA/vZ
-	 Svhc8XzZMFv8r/h7n2JN9zfe9/fTWui/bpC8JzrjsFPiIyKb/47+CL4zbKcs+Zm00vbdv
-	 crveu/J4faw5nti1yEcF6yzNeNKMfk76HAV6EdE+zcVaJPD/KXtGDZOsieb4mlASLOI38
-	 CpxE6HJLYE1Qztdx11gG3+6AFcA4dGU81Ggk2nKRdBaKZBYqQrtwxi5y7625x2CK0Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837420;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
+	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version;
+	bh=ATnBfz1hBOOAz9ZzbAbCLP+ZFThEymXF4mSbG/2LJCM=;
+	b=UkLsIMt68V+dhDW16zS3FZL9IFUVEL/1C8FyitJYleb9+loTBHxOzamphs+djqoLA82W
+	 N3jhy0IFlf3owRmWpsBAmwg2nBpDsDChFUbXA1m7RZjoaowMqpR0+dHgHLltGhJHbJ+jm
+	 UnAPteO1RrHSyNHvy0fhksi4nvNBCFZZ8S/ZL0h8+wf5RQGsI4koy9ldtB3QUUfBD1i8l
+	 CT1nFzoMxI7SKRBmb8K2ENvPTXafaYQcqkT/oFS6XfJUO6yykKhQucNr3GfErIKBILiZs
+	 +PDX0SYl25NwQBGNO/rJNv3nQLD/X3HepbGvM5XZt8p0GXKJ8cn+0aS/mroQaxEo1RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=ismailbahloul.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ij0rp0sC;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD160A263F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FD160A263F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=ismailbahloul.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso42537f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:29:22 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837361; x=1797442161;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2c8+XLZt1tlQtfrGeg+HrUjzR0c6GrSwOvP2Pa9ir+U=;
-        b=jrQ9QjDeFow034aJ1g7GeMKJiYuXBXyjNcqVsZnPRXKzQ2Ehj+JNes1XIVvjyoqeXZ
-         mI6FF/kA9S4hyxs5opRgnlpxx2KEyr8K4LJcYrtf7b0Rzz2ZrbX4TqcftPMNIy+ycVLv
-         /0ErSb+SYYbthjYUsYzwQlbyR0bgLphAIHrhlDh2jDjZIqGK5BN7Oyt94Sx5AELwPKvb
-         mxWRHosk+KC8x20tB9K2OMZFiz6ny5PDEhgIn/yk4hk5pJOcavgxDHR/rVCwdM1tlZkW
-         0YhI0uEt9kHcSSYBdxfZYtAF84/PBM1pGcfQFxDnmV+JkXwXzLyA3oeTESFAKsVSrX8Y
-         wUyg==
-X-Forwarded-Encrypted: i=1; AL+hErF7lt+VhDV7/Bd8B0+5tpNpHkoluLR2iWgZWpsbuMCAwAVFXmt6QIfifWgMEZQKdvKqHdAaeTdyy09129Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBrknw3L9JdwMhcwHl4lEzYuOoLfln7PEYakjOuUBeUxnzKjQb
-	lYMHzbByrv/zQBD2hpDbNYT35Al/HYl8um0COhgceBiCJ4AlD/tYErkI
-X-Gm-Gg: AZFdTZcnjCoSh028rCykBAxKiYTw/qnUpDYMCrquXHqfFQ+Owkpa6bae8YZEewQ0lUo
-	BLDmbgz2UON8gBiW7hjBKMWqF/6j9NGrETInH0UzuK5GS/VioMmuLz1uc99H7aZyHaJurQOPbJV
-	mznNGJ4AWnGFVV9i7TNNrzdakDNIwOS+OTS7iiGaKdely0KoSMmk1oKg9V2P3J6DveIcxabRbCq
-	Wagbige674mXA54pGKz2bayFkpScKBBd0TXZZahxcvtiUMbuCRmh1D3zG86unp19VZnlbCbnNww
-	J2xB1AFsnmWuL51hTmhd4bldWBrqWx65vcWpIuLlDiQldP4mdBOOU44xRqBSIh0gD33W92bolS+
-	UiX8Hgalx8D8jkMk/x8HBzeVX0Mw5PnLLpz7DbB2TBMgxB/i19xKDm5DCRbxfAPy9P12C/1viVB
-	xNgbsF5CzHm13kxDsSRhy5RpAtwQ7zt2D0QOXmcoaxKWcktrHR0t/BynObjDUBhN23zejLQbRM4
-	YbaLOvnqSbZDVP12Gfbb89rabNjluLxpkWY/khTkonr89p1mqGIpxO9eMMn92u7wUF011uuight
-	jOdGBEg07SXKqR3B9uvHWnxyGErl4taLR+fK/yOfufTZJ4mHX7ouPnw3W405n0eI7C6cKeWChkZ
-	AZCebEzhkp1mRHGpLAsTnUYxSZ7jnW4SvXKpR6eXkubAXoCkRxjEG
-X-Received: by 2002:a05:6000:2984:20b0:491:eb12:e151 with SMTP id ffacd0b85a97d-4e1b7328076mr305476f8f.4.1796837360572;
-        Wed, 09 Dec 2026 09:29:20 -0800 (PST)
-Received: from cachyos (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr. [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:29:20 -0800 (PST)
-From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
-To: linux-sound@vger.kernel.org
-Cc: tiwai@suse.com,
-	perex@perex.cz,
-	linux-usb@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
-Subject: [PATCH v9 8/8] Documentation: sound: add the Babyface Pro proprietary-mode design doc
-Date: Wed,  9 Dec 2026 18:29:01 +0100
-Message-ID: <20261209172901.61994-9-ismail@ismailbahloul.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209172901.61994-1-ismail@ismailbahloul.com>
-References: <20261209172901.61994-1-ismail@ismailbahloul.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0187606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0187606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ij0rp0sC
+Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FmUhB1098433
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 09:30:19 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=ATnBfz1hBOOAz9ZzbAbCLP+ZFThEymXF4mSbG
+	/2LJCM=; b=ij0rp0sCsEtz/xAXQYM2yzIBLnHwiSbSRhSOalXXN3GBUW6UeIZKW
+	HlhUXV9GYkmWJ0oy7fvom2tVQwtUn8vehfjcVDIrwtYOVXVnAfPg0FPjlT3n2wJN
+	tCb/2RfIQXhDInQFQUrAvi8Fy0ajnFbterKqTg9133BpwCZcHfhxCNGNsEP2zbCb
+	Ef3A60L1jC0icnbF3/10n8j98WC+4/6ks13md1SwN7o5c6tMagSNj04rzH9XcdNL
+	0qCj0QLHe9AMhibxSEaBJqZhlQXcAouOjHU1eIyvB8xb5OMMjqxng9X8L7BYKFAB
+	VqyzmqbCzWCBnYLTaqt3k5/B8PfQWFaqQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jex6t4evp-3
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:30:19 -0800 (PST)
+Received: from twshared25717.02.snb2.facebook.com (2620:10d:c085:108::4) by
+ mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Wed, 9 Dec 2026 17:30:17 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 107C2306C806D;
+	Wed,  9 Dec 2026 09:30:11 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <linux-nvme@lists.infradead.org>, Chengyuan He <channing1ne@gmail.com>
+CC: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Christoph
+ Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261105134526.95382-1-channing1ne@gmail.com>
+References: <20261105134526.95382-1-channing1ne@gmail.com>
+Subject: Re: [PATCH] nvme-pci: add NO_NS_DESC_LIST quirk for SSSTC CL1 SSDs
+Message-ID: <179683741105.2800798.17273015005820772068.b4-ty@meta.com>
+Date: Wed, 9 Dec 2026 09:30:11 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,262 +81,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-Proofpoint-GUID: MAmR59viSDpPAQYy9zEFYY2sxvM8r8Pj
+X-Proofpoint-ORIG-GUID: MAmR59viSDpPAQYy9zEFYY2sxvM8r8Pj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2NSBTYWx0ZWRfX/aHE4xa9KHif
+ kablabqLOhg+oSYufSbSXF0KgmlQWzoK3kh9jozweZw+O0da2PfTBDcwQjFpZtQ1HlG16yKStuV
+ ST9nkXPlt2LpgEhgFMYQCc4tR1C5kSg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2NSBTYWx0ZWRfX/RJof9YM0t4f
+ Vj5fWhEiSJYsf/YYlew04pFq6AMrmMuJlMhEW0wUKu93J3lcXTcieABoFrkTNeXX2yd04+BrvE7
+ d57b3tbu9QpmZLpG8xOpqES2FqpiTF6XI7ro5mzC7WKb1NS+gEkUQw9m1LF2AR3ci2opCIOpMfK
+ seIMlU/kmrVprRVhvzKmPcsFsnGsIdcBNt627ZdBPqNaPpKTa2ftA/n01ID1JTUUTB6VAnnPjp6
+ QqEIKxu2rKDy9VTUV//iMPyt3yQRA2NXYkezws+xIFytWypN5a/MUU3OOptKK1uonloLb+WK7di
+ EZDUr2teZCe46v8q1LPzcDTMl6Qrt1ZyNoZNkXiYWTSTKDrmbqZCAgku9YJpJb++e/mN5hr3ZfN
+ SSdrCYroxuPInbLVoKYlWbjv7gub5QTZhNivrm2l0IblKZALZEcJkDtO85WC+LG/LUwE/RRgZAW
+ L9a2xLLuek+VkhJzorQ==
+X-Authority-Analysis: v=2.4 cv=NcFzRGD4 c=1 sm=1 tr=0 ts=6b19902b cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22
+ a=VwQbUJbxAAAA:8 a=mHUUxlKURI-1Mq9GRicA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-A big-picture companion to the patch series, for human reviewers:
-why the proprietary mode needs a standalone driver instead of a
-snd-usb-audio quirk, the vendor protocol's write-only/no-readback
-shape and what that forces onto the driver, the stream session
-model, why the mixer state has to be cached and replayed, and why
-the driver has to emulate TotalMix's own role for the front panel.
+On Thu, 5 Nov 2026 22:45:26 +0900, Chengyuan He wrote:
+> The SSSTC CL1 series (PCI ID 1e95:9100, e.g. CL1-3D128-Q11, a Silicon
+> Motion SM2263XT based OEM drive shipped in Dell laptops) reports NVMe
+> version 1.3 but fails the Namespace Identification Descriptor list
+> (CNS 03h) with Invalid Field in Command:
+> 
+>   nvme nvme1: Identify Descriptors failed (nsid=1, status=0x2)
+> 
+> [...]
 
-Requested by Takashi Iwai's v4 review: documentation for reviewers,
-not restating what the code comments already say inline.
+Thanks, applied to nvme-7.5.
 
-Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
----
- Documentation/sound/cards/babyface-pro.rst | 218 +++++++++++++++++++++
- Documentation/sound/cards/index.rst        |   1 +
- 2 files changed, 219 insertions(+)
- create mode 100644 Documentation/sound/cards/babyface-pro.rst
+[1/1] nvme-pci: add NO_NS_DESC_LIST quirk for SSSTC CL1 SSDs
+      commit: dd4735120375a9720c07313d5f7f0b60ee2831e8
+--
+Keith Busch <kbusch@kernel.org>
 
-diff --git a/Documentation/sound/cards/babyface-pro.rst b/Documentation/sound/cards/babyface-pro.rst
-new file mode 100644
-index 000000000..2b79a52d9
---- /dev/null
-+++ b/Documentation/sound/cards/babyface-pro.rst
-@@ -0,0 +1,218 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=================================================
-+RME Babyface Pro / Pro FS (snd-usb-babyface-pro)
-+=================================================
-+
-+This document describes the design of the ``snd-usb-babyface-pro``
-+driver - what problem the driver solves, why it is a standalone
-+driver instead of a snd-usb-audio quirk, and the four design
-+decisions (protocol shape, stream model, mixer state across re-probes
-+and resume, front-panel emulation) that shape most of the code.
-+
-+Two USB personalities, one device
-+==================================
-+
-+The RME Babyface Pro and Babyface Pro FS present two different USB
-+configurations depending on a physical/firmware switch: a
-+class-compliant one, already handled by ``snd-usb-audio``, and a
-+proprietary one (USB ID ``2a39:3fc0``) that this driver covers.  The
-+two hardware models share the same USB ID, ``bcdDevice`` and
-+``iProduct`` string shape; nothing in the descriptors tells them
-+apart, and the driver runs unmodified on both.
-+
-+In proprietary mode, interface 5 carries the PCM stream on two
-+INTERRUPT endpoints (``0x01`` OUT, ``0x82`` IN) instead of the
-+isochronous endpoints the USB Audio Class specifies.  Isochronous
-+transfers are rejected there with ``-EINVAL``.  ``snd-usb-audio`` has
-+no interrupt-PCM transport, so this mode cannot be a quirk on top of
-+it; the driver is standalone, modelled on ``snd-usb-caiaq`` (another
-+interrupt-streaming RME/NI-style device).
-+
-+Why interrupt endpoints and not isochronous is a hardware/firmware
-+choice on RME's side, not something this driver can change - the
-+class-compliant mode already exists on the same device for users who
-+want a fully standard, quirk-free path with a subset of the
-+functionality (no mixer, no front panel).  This driver is for users
-+who want the full mixer, routing matrix, and hardware DSP EQ that
-+only the proprietary mode exposes.
-+
-+The vendor protocol: writes only, no readback
-+==============================================
-+
-+Every mixer and clock function is one of a handful of USB vendor
-+control requests (``bmRequestType 0x40``, i.e. host-to-device,
-+vendor, device-recipient), each identified by its request number and
-+a 16-bit value/index pair - there is no larger command structure.
-+The commonly used ones are:
-+
-+======  ========================================
-+0x10    settings word, rate family, stream trigger
-+0x12    16-bit crosspoint and output-master writes
-+0x14    stream session arm
-+0x16    cold-init register clear
-+0x17    front-panel + preamp state (read and write)
-+0x1a    8-bit gain / output-master writes
-+0x1b    varispeed (DDS quad)
-+0x1d    stream session start
-+======  ========================================
-+
-+The full register map, decoded from Windows USB captures and
-+cross-checked against hardware, lives in the driver's own development
-+repository (not shipped in-tree) - the constants and the comments
-+next to each vendor write in the source are the authoritative
-+in-tree reference.
-+
-+The one property that shapes the rest of the driver: **almost nothing
-+here can be read back**.  The 0x17 request returns the front-panel
-+and preamp state, but the crosspoint matrix, the output masters, the
-+routing flags and the clock all have to be tracked host-side - the
-+device will accept a write blindly and never confirm what it actually
-+holds.  Two consequences follow directly from this:
-+
-+* The ``struct snd_usb_babyface`` device state (see
-+  ``babyfacepro.h``) is not a cache in the usual sense of "avoid a
-+  slow read" - it is the *only* record of what the hardware should
-+  currently hold.  Every mixer control's ``.get`` callback reads this
-+  state directly; none of them ever talks to the device.
-+
-+* A full reset of the device's registers - which the cold init at
-+  probe and at resume does - has to be followed by replaying the
-+  *entire* cached state back, in the right order, or the card comes
-+  back silent or at the wrong levels.  This is what
-+  ``babyface_restore_state()`` and ``bf_state_apply_flags()`` do (see
-+  "Mixer-state persistence" below).
-+
-+The stream model
-+================
-+
-+Playback and capture share one physical stream: the device only
-+advances it while both interrupt endpoints have a pending URB, so the
-+IN and OUT URBs are always submitted as a pair, and both directions run
-+at one sample rate.  The driver runs one stream *session* for both
-+substreams:
-+
-+* ``hw_params`` counts a substream as a user of the session;
-+* ``prepare`` starts the session if it is not running - the rate write,
-+  the session trigger pair, the IN/OUT URBs, then the arm - which is
-+  what the RME Windows driver sends at a stream start;
-+* trigger START/STOP only decides whether the URB handlers move that
-+  substream's audio.  The URBs keep running either way, carrying
-+  silence while nothing plays, so an xrun restart does not restart the
-+  session;
-+* ``hw_free`` drops the user, and the last one stops the session.
-+
-+The device keeps its mixer registers between sessions, so a session
-+start writes no mixer state.  A session triggered within about 15 ms of
-+the previous one stopping comes up with the outputs silent, so a
-+session start waits until 50 ms have passed since the last stop.
-+
-+Both directions share one clock, so while another application has the
-+other direction set up, the rate belongs to it: ``open()`` offers that
-+rate alone, and the sound server resamples, rather than the device
-+changing rate under a running stream - as with RME's own drivers, which
-+grey the sample rate out while a stream runs.  The application that
-+holds both directions may change the rate or the buffer size itself, as
-+a DAW does from its settings; the direction it left running then stops
-+with an xrun and is set up again.
-+
-+The size of the URBs follows the period the application asks for, so
-+the latency follows the application's buffer instead of a fixed queue:
-+``hw_params`` splits the period into the fewest URBs of at most
-+``frames_per_urb`` frames, each a whole number of the device's IN
-+packets, and keeps two periods' worth in flight (at most ``nurbs``).
-+The URB handlers copy to and from the ring the core allocates and take
-+the application's position from the shared control page, so the ring can
-+also be mapped by the application, which JACK requires.
-+``runtime->delay`` reports the audio queued in the URBs plus the fixed
-+delay of the converters and of the device, per speed, so that an
-+application that uses ALSA directly can line up what it records.
-+
-+The playback handler copies the ring as it is and moves the pointer on
-+by the whole URB, so the pointer follows the device even for an
-+application that runs the stream free, as dmix does on the hardware PCM
-+it opens; an underrun is the PCM core's to detect and report.
-+
-+Capture exposes the device's twelve input words in the device's own
-+order, one channel per word: AN1-4, AS1/2, then ADAT3-8.  AS1/2 is the
-+first optical pair, so it carries ADAT 1/2 when the input receives ADAT
-+and S/PDIF when it receives S/PDIF.  At 96/192 kHz the frame has fewer
-+words and the channels past them read zero.
-+
-+URB completions run in interrupt context; the work that needs to sleep
-+(stopping the session after repeated URB errors) runs from
-+``stream_work``.
-+
-+Mixer state across re-probes and resume
-+=======================================
-+
-+A userspace client can claim the proprietary interface directly via
-+``usbfs`` (``USBDEVFS_DISCONNECT_CLAIM``) - both PipeWire grabbing the
-+device for a sink and the project's own TuxMix userspace daemon do
-+this via libusb.  That detaches the kernel driver and the ALSA card
-+disappears for the duration; when the client releases the interface,
-+the driver re-probes.  The cold init the probe runs clears the mixer
-+registers, and the driver does not carry its cached state across the
-+re-probe: alsactl restores the settings stored at the last shutdown
-+once the card is registered again, as for any other card.  A resume
-+that follows a device reset goes through ``reset_resume`` instead of a
-+re-probe, so a reset does not lose the state that way.
-+
-+A system suspend does lose the registers.  On resume the driver re-runs
-+the cold init and replays the in-memory state (masters, crosspoints,
-+routing flags, EQ) through the same paths the controls use.  Since
-+almost nothing can be read back (see above), that in-memory state is
-+still the only record of what the hardware should hold.
-+
-+The front-panel SELECT selection is the exception: it is not in the
-+0x17 readback, so the driver has to be told it once and cannot know
-+whether it changed meanwhile.  The driver tracks whether a unit has
-+been probed since the module was loaded.  After a boot it takes the
-+values alsactl restores; a re-probe of an already-seen unit ignores
-+them and leaves the pairs unknown, because SELECT may have been pressed
-+since the last store.  The "Front Panel Selection" controls let
-+software correct the selection (see below).
-+
-+Front-panel emulation: the driver plays TotalMix's role
-+==========================================================
-+
-+The front panel (IN/OUT/SET/MIX/SELECT/DIM buttons, the rotary
-+wheel) has no on-device intelligence of its own for turning a wheel
-+click into a mixer change - on Windows/Mac, RME's TotalMix
-+application polls the same 0x17 status register this driver polls,
-+decodes button/wheel deltas, and performs the resulting mixer writes
-+itself.  Standalone (no host software) mode exists on the hardware,
-+but the proprietary USB mode this driver targets always has a host
-+attached, so this driver has to do what TotalMix does: poll 0x17 on
-+a delayed work item (``panel_poll_ms`` module parameter, default
-+20 ms to match TotalMix's own ~50 Hz), decode the button flash and
-+signed wheel delta, and apply the resulting change (an output level
-+step, a preamp gain step, a monitoring level step, a phantom toggle)
-+exactly like the corresponding ALSA control's ``.put`` would.  A DIM
-+press is only counted, for a mixer application to act on.  The
-+front-panel ALSA
-+controls this driver exposes are the read side of this: a way for
-+userspace (WirePlumber, TuxMix) to observe what the physical panel is
-+doing, not a way to drive the hardware.
-+
-+Some panel state - which channel SELECT currently has chosen, for
-+instance - is not part of the 0x17 readback at all and exists only on
-+the device's own internal state machine, which the driver cannot
-+read.  The unit keeps one such selection for each IN pair, across IN
-+switches and even across a power cycle; its LEDs stay dark until the
-+next SELECT press, which only shows the selection again, and later
-+presses step it.  The driver follows the presses and exposes the
-+selection of each pair as a "Front Panel Selection" control (index 0
-+is Ch 1/2), so that alsactl keeps it across boots like any other
-+mixer setting.  It cannot know what the unit holds before it has been
-+told once, so a pair starts out unknown, and SET and the wheel then do
-+nothing instead of acting on a channel that may not be the lit one;
-+setting the control to what the LEDs show for the pair tells it.  The
-+values alsactl restores right after a probe are the ones of its last
-+store: after a boot that is the newest record there is, but a re-probe
-+of a unit already seen may follow SELECT presses made since, so the
-+driver ignores them then and leaves the pairs unknown.  The stored
-+values can be wrong only if the selection was changed while the driver
-+was not running (the unit used on its own, or with another host).  The relevant code
-+comments (``babyface_panel_start()``, the ``panel_select_armed``
-+handling in ``bf_panel_tick()``) explain the details.
-diff --git a/Documentation/sound/cards/index.rst b/Documentation/sound/cards/index.rst
-index e68bbb13c..31051b7a4 100644
---- a/Documentation/sound/cards/index.rst
-+++ b/Documentation/sound/cards/index.rst
-@@ -12,6 +12,7 @@ Card-Specific Information
-    emu10k1-jack
-    via82xx-mixer
-    audiophile-usb
-+   babyface-pro
-    mixart
-    bt87x
-    maya44
--- 
-2.56.1
 
