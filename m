@@ -1,81 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824740;
-	b=leY2cEoYLYz80Ry1MZnNIX5IuSfOqv/FXbpb2BtVnNKytn3ri243pNSAskyjvNtX/gMb
-	 BxeiybKRFtyk706XA7nairPgyW9ELHLbf7mMG9x1d00iyiKWfsyRfamk2bGoZbr17iuah
-	 hjP5F7ZmsEhOT/e86FAaNEaS0K5DsSles4PZwflE4hgdiwe4iHnDrtHL4AW4kNPcyEx/K
-	 7qIeo/OtXO+Ao3TE89fzLmrA9dAGJ0oXx5kgoTMFFuXlRbCcRYZEKqbo/rIDu/0qrU/Z6
-	 //GouOHbZZee2wWYty10zAI6S6rwONamIR5cLqxrDEVN6qKS7kEBOnEZRzoWxkVjTeQ==
+	t=1796824751;
+	b=tRXhlJLLOSimSKSgMHXuAKkcipCcHlb0Aogln9hT0k6+ExNRfFWcEzEo1dc4n5fxred7
+	 QPslJ/NmsuQ4Uu2y0DLCTbSNefiZ/Gb1B+qI3KmNAuHw0mSyCQHZdqjUXOooyHLQ+mtDL
+	 MhoFHFYinZlhwl5EcwgTHmM0/HCs3EF3dux9ZthokYfBg9FESsOjZAsuXPGE7RyN82gVW
+	 LrhjscbmbNlUAQzSPr6lkRAggSVLpR2ANjmkIj9NrxVVGdZnLpJyeF9BM/uEvAjaQGOJo
+	 Bz7F4t5yqHUHeCu6eS/fu575eWU8GnI10e5PNnWuh8HSGAdEl910/osmqKOwN4kTkhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824740;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VpQp4W15OdXBWnfxUp06uQmBb/8KSfiqvH78sJ0BHzk=;
-	b=MNuYn4Ma0dIVocvZpdJ5oHvuy+E0vW3dUDwAypQLmUzaFyj6ZkrrGRBUv2gSub4QBqaz
-	 5X+PMtK8qfUtuKp7Ab8Sc8A0fLaEfigYlhwnZiswyRc6f1wIc+ezkSkypvGD3Veu3KK5w
-	 VT8sSkCOlYsDu96WTKd73DXl1z+1hxle3aNjrgCe2ZqveYda5HqCyUJlm1FNniKy0PozG
-	 8wSXg/vLAi5J+T5V3TNGghHaoHL8ZAwff7aePnKrN0FR6qpi/6FQXLylEMwWluk0zuRYP
-	 CH/T27RboiSnDRyWWzreZM1FZXYQuO58GpFzd880PJjFj48yfSkGCDnpflaf2W8beFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824751;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=oChRQUu9A+guCb0bG9zfIp09jI5mjYcWIU+CqwQ4ItY=;
+	b=QZXxyNsrPxAg4fYaGArmTwU2Vxw0Qc6cSqIiS+4M7FYEFbgXTJq3j8cyrIKtcEIIRpLW
+	 e0vmiZC5QEvVePk48H2ZF9SMzMw8WzO2tbk974crqcG2KdoCWFcGXJh+d5Py6WhyN7E4C
+	 q1iPvsle4hxJ4LHboQ5LYes21PvYuwLw71bIwAv6RdnRKuSaXbBIC0n2WDtYoWmiQFPlU
+	 DvcKPHw4gjp1kPTfSUYvbnvt3m+np6eJnSECIhKZyM8HfimX6lq/W2kU+QRP8EwxKzJat
+	 n0HVUlNXOtdPp18D87ywOT2XwmaxPWfU9gMIDeET7boGhGthnAf6J0K8TWM4Q3Hhkrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D1ZxglOW;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ei13MOBk;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001ED606A31D;
-	Wed,  9 Dec 2026 13:58:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 001ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F50F606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F50F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D1ZxglOW
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUDe53645473;
-	Wed, 9 Dec 2026 13:58:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=VpQp4W
-	15OdXBWnfxUp06uQmBb/8KSfiqvH78sJ0BHzk=; b=D1ZxglOWmhINEHhKycD1Xf
-	Lpp97zJTrqfDdssmUgysBxGsUbCNeIh6cX9sVcZ3o5qViX0AejCc5U5AgOJC8yGa
-	QwWEDRY+y6fqBw3JgnI3x5zeN1X/sPbR9DF/SWW060RBslHok51a4eTnm9WZzeC3
-	r4DZdqOpyI/kfskXtcWljQG4n3M3sU57dUdYqZmjXI5wx6XBjQXDI58LgSGG6XMc
-	ul0tqrXfKEeoQr4u1klIxoPw/tP5hBb4PWjQm6r9cP6aHaZpqUIKNzztDAaYfuzv
-	r2VJzQ4LRP26qAogqo0hfzqXkfdXhiiVBiO2LczgS1cc+vUmDdz6rco8gjjmmM9Q
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43c0ds-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 13:58:57 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYHFd1284973;
-	Wed, 9 Dec 2026 13:58:56 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjn51t-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 13:58:56 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9DwsQX40305212
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 13:58:55 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A044158061;
-	Wed,  9 Dec 2026 13:58:54 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id EE1B858057;
-	Wed,  9 Dec 2026 13:58:51 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 13:58:51 +0000 (GMT)
-Message-ID: <2239ec12-57be-4b81-9dd1-e56cb0d04e2e@linux.ibm.com>
-Date: Wed, 9 Dec 2026 14:58:51 +0100
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ei13MOBk
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso756146b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:59:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796824750; x=1797429550; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oChRQUu9A+guCb0bG9zfIp09jI5mjYcWIU+CqwQ4ItY=;
+        b=ei13MOBk1zaHd8Y8BBhIUy2Tv94vu+2U48Ht5mIalPBUCQ45y8DJX9LpnlJB7lcFht
+         SCg/kr+w/0ltZH+SFAzFAE4TpS0g3QBnWHzTfAAREbxEClE0Q6W2DPH2WQWmBgX6RoDB
+         wbd5IGQ3vAYLpHOFbm2RnvEBRXVtoAOwMgfIQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796824750; x=1797429550;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oChRQUu9A+guCb0bG9zfIp09jI5mjYcWIU+CqwQ4ItY=;
+        b=SlP63biEZDQWWFPFH6vpol/bT9j326iTS2Yvsb/trSKjZ6UEs0san6kV8VnW5otil7
+         qh6Mrh+ylm4ulgUMEs9PVonjRYTvAwS47K6tpusDSilwKdeh+/bOa1qpqgoZ55SkuAvz
+         S+4AjRLt/WsoQaWbfwkEVB/9/9X5eoeUt2ox6xo+7Me2alHg5+zIGk/eMy+QWXGwMNEp
+         up0KlLQzkU7FdC2r0y1q9uk+qwOEdVivMnAFUeuEUC4xhkiLuRx2nV3fqSB4YXlwJVRh
+         bDRBf6f4jTpQcFWpIwtgnvYg63YZPhWrzaXptFUhiJf/pPhHt2Jt6NLMyd4SXH7kFHak
+         k/yg==
+X-Forwarded-Encrypted: i=1; AL+hErGszgyOgYCpW+i4NoL0Jxyl1pbVEZWSrxqTXPGsQf71e4vd5H1ZFNtGDpkXHFJ0ljRNn833vuIZUh5sAG8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGz71eUGOj3gyAUzS2YnfJq97sJvtxA0XtKVzDytp62yjF6EWAA
+	NcnVjFecFfFIib0l0EEhyQnY47nKIhP423NM2+M9FeirZPk/dYSOywmKo3SSKFr4Rw==
+X-Gm-Gg: AZFdTZeDsbikJOGcOm0/emd0oOihiKFAAXyuWFEW7y815SrdKupXkJbqn1OUOrdJzqp
+	gu8/QHvh3urCOSE1L8Pl8eOEeNzh/dExact4Su/FC/5TejPBGrkTrNBw0Cr8inJ0y9ulsl4AFDi
+	ZBkc3Oa/Oa0Lgd95ks0zmiDE/1doCSw5E47jMJZs8szEWM/XhQ31kFxEYAvYG30iN44x2xCMfWC
+	FU5FHViczcLGZN/5zDwSfesM9lPYQxTOsBp/C+tFpJ+tlu5c3+JWYpqyRkWV1JKtiNZ1/UAKwG4
+	6EBRgWWjVrULimtUpL7ndnhN4uYHMeIsk8+kfZoYrfUg4AM46DC8kxppOezz5nuLZKyVwX9hU1a
+	cLjqcARHsrqGE9QQMPClbpfIYwU5s0MV1Dr7fGQL646cR5KpKli7ZT1XQpiJKnFZnvK+/8fCYJ5
+	fUf9iNXU5xcPWRX2ggICkAnTVo/jpdFkL69yCp2hQoxiSyU57yMuKfQKAVfCL8x3a9TUg4DsXu+
+	Q9V1CjuXli2F+tG7mBdFc+DKNeD9C9PYeDMU3ac0ITdfph6wlO1njl37HbcWJU8ePaT9zxITfh3
+	+5f9ZjSddmYjCfRSWZ9PoQKJUnZ1s/iKNRyqhZF9jg3hlVATcnPeDwvyEfg3ogesafw=
+X-Received: by 2002:a17:90b:2884:b0:3ab:36c4:b502 with SMTP id 98e67ed59e1d1-3b86f5082b4mr3110552a91.30.1796824750578;
+        Wed, 09 Dec 2026 05:59:10 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:12cc:5172:e86:7603])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5c26sm16941785ad.13.2026.12.09.05.59.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:59:10 -0800 (PST)
+Date: Wed, 9 Dec 2026 22:59:00 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Nanzhe Zhao <nzzhao.sigma@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
+	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
+	Chris Wiseman <chriswiseman@google.com>, linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-mm@kvack.org, Nanzhe Zhao <nzzhao@126.com>
+Subject: Re: [RFC PATCH v4 5/5] zsmalloc: back off deferred compaction on
+ no-op runs
+Message-ID: <axleDobSF8-UO4Ve@google.com>
+References: <20261209064551.1637354-6-senozhatsky@chromium.org>
+ <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,100 +101,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] s390/vfio-ccw: Fix NULL workqueue destroy on init failure
-To: Yi Lu <cod2643377464@163.com>, Eric Farman <farman@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>
-Cc: Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>,
-        Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-        Halil Pasic <pasic@linux.ibm.com>,
-        Vineeth Vijayan <vneethv@linux.ibm.com>,
-        Peter Oberparleiter <oberpar@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, linux-s390@vger.kernel.org,
-        kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261209032855.395-1-cod2643377464@163.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261209032855.395-1-cod2643377464@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX3Rn8IQns2jGw
- TLd51SJRBDN9Z+kXA1osqskEq8hf4IitFh9goExxHFcaXk8ijcMk/0Dp+29cfdKyQy7UDdGSAJW
- 2XNz07F2Lr697OJKX688Y4WlI5wEmx7k3npq6hUI2GEtUIsUGsy/dXdeRUoYOGo5DP+No78P9AW
- 0z7P8PajrxnMRZwLOBuPpFJ83NH0cB/VLN/5JLMHLtskTcu231Ykp2nhPqKJ/eghj2Lm0kIcR7U
- f/YByGZ2LhkSm+HuL7FbihOghGfe3IweVvIR4k24sYcLk8H7prOSm8dLlCZbfpXjKsUGJlH+8gX
- cwvqr5kieQ3g/2AE+LfLrsxITPC8Vgy8MxPazGasd07nsaaGbBJCBJZIZZL9OJ0auHLQxtJcUeS
- dPYLoXv23Cgaf0L77Xjr10nyuAqM06QQM7VCZHxtGLHamsrs62+dMnXaimP8zR+sejFnAuxX0G2
- LvEBMpzTOBY1wC6/dHA==
-X-Proofpoint-GUID: DuuV5AvbyAeDneLi-lhSydN5SX-r0BGN
-X-Proofpoint-ORIG-GUID: F93UK4mPkKltsTVdQ6eCUyH0s39BV1Ga
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b195ea1 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=XwWSJDqVp4xCvcEQyTMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfXxf1xXZenE85N
- WD3pgseKXDzfcw3r4UgC3ZbAlrG22ffLVgt74OrqTHeuKRHjsNaIzTCNJsYLdkFtCANFWkWbPnl
- NuiBuYqCQDh8vtHk67z743onPas+gxo=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
 
+As a side note:
 
-
-Am 09.12.26 um 04:28 schrieb Yi Lu:
-> From: Yi Lu <amatri@whu.edu.cn>
+On (26/12/09 21:24), Nanzhe Zhao wrote:
+[..]
+> Here I ask the same [1]:
 > 
-> In vfio_ccw_sch_init(), if create_singlethread_workqueue() fails,
-> execution jumps to out_regions where destroy_workqueue(vfio_ccw_work_q)
-> is called unconditionally while vfio_ccw_work_q is NULL. Unlike
-> kmem_cache_destroy() called in vfio_ccw_destroy_regions(),
-> destroy_workqueue() does not accept a NULL pointer and immediately
-> dereferences it in workqueue_sysfs_unregister(), causing a kernel oops.
+> 1. Is increasing the delay every time the threshold is not met a bit too
+> aggressive?
 > 
-> Guard the destroy_workqueue() call in out_regions with a NULL check.
+> 2. Is it possible to keep a pool-wide atomic_long_t pages_wasted, which tracks
+> how many pages compaction could free across all size classes? It would be
+> updated in zs_malloc(), zs_free() and zspage free, and zs_free() could then
+> check the pool-wide threshold directly, instead of looking only at the class
+> being freed. One possible downside is the extra shared atomic access on the
+> zs_free() path, which might cause cache-line contention. Any thoughts on this
+> direction?
 > 
-> Found by static analysis on Linux 7.2.6. Cross-compiled for s390x and
-> runtime-tested in s390x QEMU with CONFIG_VFIO_CCW=m and failslab fault
-> injection to confirm the NULL pointer dereference and verify the fix.
-> 
-> Fixes: 60e05d1cf087 ("vfio-ccw: add some logging")
-> Cc: stable@vger.kernel.org
-I will drop cc stable but it might get picked up anyway.
+> [1] https://lore.kernel.org/linux-mm/20261205085745.12736-1-zhaonanzhe@xiaomi.com/
 
-> Reported-by: Jing Chen <chenjing@whu.edu.cn>
-> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+I have never received this email and was not aware of it.
 
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-thanks applied.
-
-> ---
->   drivers/s390/cio/vfio_ccw_drv.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/s390/cio/vfio_ccw_drv.c b/drivers/s390/cio/vfio_ccw_drv.c
-> index 7546bd1..06409ac 100644
-> --- a/drivers/s390/cio/vfio_ccw_drv.c
-> +++ b/drivers/s390/cio/vfio_ccw_drv.c
-> @@ -489,7 +489,8 @@ out_driver:
->   	mdev_unregister_driver(&vfio_ccw_mdev_driver);
->   out_regions:
->   	vfio_ccw_destroy_regions();
-> -	destroy_workqueue(vfio_ccw_work_q);
-> +	if (vfio_ccw_work_q)
-> +		destroy_workqueue(vfio_ccw_work_q);
->   	vfio_ccw_debug_exit();
->   	return ret;
->   }
-
+In fact, apparently, SPAM has a ton of emails from you.... gmail
+doesn't like your email address, for some reason.  I'm surprised
+this email made it through.
