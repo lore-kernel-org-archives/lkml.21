@@ -1,77 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860281;
-	b=tta7EUn56lmqRSqkBASjCGKVuOB3nszrO1tqDT2B7v2xuDFe7XOmaA+gslFxkYDsnA6Z
-	 ocKJnY33Zj3yM1YjfZ4pcTEUyxpdoDVxV7iHQVy9O7rxbgNwuF+CVWBxTj433qQiNVKeV
-	 /+dJeQaFVtErVHPGpJZdz5Meta7oBS4zNRGDkx8Jy2FtgpUOZ18eVNlhfkJ5NaxIIgP9I
-	 EUPDvWmR4pzdi6KU1ZLyNe0wAwHrDF64OCBI+rAC7GTiE5DOR8elboOLuyOB7DDo4lm6H
-	 XOrm3bMBqnud8iVZwqHYadJwpmHFpmLQFMtYxibY/cgIYAvaU7AO1YsR91g1fiUFzAw==
+	t=1796860282;
+	b=VY2jsG26G81MwYriJ7OklCewfCO61A5m7ZXGEoClZpwa7NuhzpZqT3SIIE4JFLNMf4uL
+	 59Ge0+175w3anG1I+lfsObMt4sgwdXiKvupmcEZo8i7VIHL8CZZx4wrLWPlrhOPqjzz0h
+	 j+HXJJ17DdLqJtgr1lRzkCSyVKMj4ff/7ZoVSa1PBzQxusLgyShbnL+mEo25nAdp3ue/F
+	 J9JTTEU0y4Myv7DH2Bjje075XIjEiNa8Ea1mgbjVrmQ+VKhf7o5Ypf7Zg69SWgaV24gxG
+	 ElmCHiv8Fgr2g6VG5e2cNdMdmdkWxR2lTeKLR/+epfllAT16aSO8GUp3mgOTIDUYzTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860282;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
 	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=lbwZEIy9eZcqiqRdvpBcbJr8xpvU7thLw4zqviKb5Hc=;
-	b=HtyB/nO8XpijoNPE766AJfo1K5iM4eRTYxOWrxvfrIfcBc2YMyDYBIxyHPvLanFMAJCk
-	 um8KhqMQB9zPZ7l8mKp5hamxlGwcdUBDHkXg5v8Wf0KOf1fDLek99o8PynFIFAxAXKKjZ
-	 iVi5z9HJOtQFX1HjoI8zhUsntJCNeArDDzf7TZipHvmiNGsH2ujtGb0XuFpdK6TeqTHQ4
-	 OUFFVBQtiM1plLJBk2a+OparmBi5E43+RMDZtDPNRvP5/0VblnWBVy8hJ7aJ26ZSGHyLF
-	 K8B76UR+wCaMKLTY8DeEjVn4IKK+MGpJeTTsjCPHshlqVkfqV8ji+lOegO4OqjKrnKg==
+	bh=/qvKq75/yWQQamYF+NVbhppYg1cfj81JmeV/5SQ9bSg=;
+	b=lagURwwnPh+7jFWFMZZXO3i7HRgujqnSd2iIXxJwnJInsg+bg3NNaN5bGcpqxtCoIVxj
+	 kXfIVTBKpAOjlKHxGvrqqDmOYt3Mb/Z7mvpCwOLbu9pxLBfgs/grFtv0y8SdHnBrAhyAd
+	 jufbnh3HaEX37Mc+oTRoBXl+t7rznYjU2PsP85jeALfleZLuCaCIey3Lz2/5TctTgt2oU
+	 78RkkhWFcFBH1woUHPyzhUyNyND78YQ13DiypPubyvQKy7i2yoKxA5jmOMWjWC9CdmPCm
+	 qry70td5EZAsYN311M4Ocz0Jxt4/H1MivvZrWBemePXNNaEQzwXU8USvadNlqbnyUmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=squashfs.org.uk;
 	spf=pass smtp.mailfrom=squashfs.org.uk;
-	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=qQJl68bM;
-	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=hVHRbosP;
+	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=nwpJuI6R;
+	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=Oc1YMqHM;
 	arc=none smtp.remote-ip=188.121.53.80
 Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [188.121.53.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84D3606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84D3606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08A1606A338
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08A1606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=qQJl68bM;
-	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=hVHRbosP
+	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=nwpJuI6R;
+	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=Oc1YMqHM
 Received: from avalon.fritz.box ([82.69.79.175])
 	by :SMTPAUTH: with ESMTPA
-	id bRQyxPP7vdr08bRRAxFYNo; Wed, 09 Dec 2026 23:51:05 +0000
+	id bRQyxPP7vdr08bRRCxFYNy; Wed, 09 Dec 2026 23:51:07 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
-	s=secureserver2; t=1796860266;
-	bh=lbwZEIy9eZcqiqRdvpBcbJr8xpvU7thLw4zqviKb5Hc=;
+	s=secureserver2; t=1796860268;
+	bh=/qvKq75/yWQQamYF+NVbhppYg1cfj81JmeV/5SQ9bSg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qQJl68bMI8AkWpTqq93B3CBSDMyvYhCcUl8WMofy7b3vwuGj64ksbqLZRt+61oEsE
-	 nxaDbqYFoH1HD1cwOs6oE68rK18iWxFTp4rnbKJNFx5mywwBDR16zSXtfbsMuhZFHP
-	 Nn0KTeQw3ClO/n8KhHgIvZSdkGLNcwUK0mjJlGuBeFYrpgnaKrKnPeWEO6wAzE3l9E
-	 +jMvd6BPD/6mV1KtAucnCrsB+eOjEzUzo2qvQdUFfRkdY4oPVdtLZE8f6fvVIi2QFr
-	 m/K9fbhrrcPtVLc9hW+UeqRVNtedSobdnRL66/KISZwgx6g/fVqt5GHVK28VuwTnL4
-	 /AigIYL5bB1ZQ==
+	b=nwpJuI6RSKoSW8v2436XbcGARoJinwVTjbg+W7xoUwIC8ElbX2h5SQJUhDhqlBrmA
+	 xUrjorwMichib8nM2J6KVrt41U+jf20XtuyTOEbGIkLl3RQCv7QxtGiUFCA0JjdB7g
+	 OMUedJN3JX79ITuoH7KeYvlGNVGlR1gx/PzHoStmaXWa53iVm9xv9Qdh6/8+CxC57a
+	 pIAFe2OLQw7ieq52USfQ2eTd7X/SIcQ8YBMnnLGgzmgmEz62uI1o80POMu7moc8Hei
+	 9Mq/czYU5AnWBmkliC+N3rmZ8B8wheWvkrSFbEcUdptERRw0pWzs2/AqA6mCwpHmcG
+	 3tlQTIk9n8WrA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squashfs.org.uk;
-	s=secureserver1; t=1796860266;
-	bh=lbwZEIy9eZcqiqRdvpBcbJr8xpvU7thLw4zqviKb5Hc=;
+	s=secureserver1; t=1796860268;
+	bh=/qvKq75/yWQQamYF+NVbhppYg1cfj81JmeV/5SQ9bSg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hVHRbosP3B8NcTePra4CP89f5tDexzdoNtIrPZXU403NeHCPh/pSTsXcmp2gIiL8i
-	 Ls1VzZt68dGGniQk1r7WoJNqg5lDH/xjOe4ruzx5GVGXLzL6lx2viBRyy6haVGHLRq
-	 79/IrtJmL2qZGDT+La5Q19FXaHU7jE56a1w0n7y270ePUS0ecP5ggwGz9T8eglPRG9
-	 WJRlgPxQpw/Ix6+kf1lqptJ/qm6w+vie+VsWu2N68NTlQ9PBJnhyCPTBiDtbq3bcd4
-	 svOy7p+D3U9NDlLUagCZVb7Fyl++xT5gckpnahiIcHgr9eZh10OtKwAwHd4nXe0TOt
-	 ydMuVEm4Pn/cA==
-X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e969
+	b=Oc1YMqHMMCqMrHNEKcolE36+HYNaQhmBznR+YlcyLJ+5XurJ+6uI6quJFytfHm+HB
+	 MtIXR0UBjPwUBLtr72UxdV/wxbH2uwF2uvXzD2Y4VNsMluSBDUx0TQBU1Hsg/9ohOG
+	 CK7YPyvN+4NEZNs/XezIgw5t8bGGElsc7OlXZKVkpDnAA1QN8r87CG9H0yJ+Wpp4xQ
+	 OJeQZXSdzE1IlRUOA1wMPcr00MDenrPEjkaCfOq4r6iK/PzlEpkeXJtSP2JBzFkdvv
+	 EGiRCCfL8Mn0QilCC3T5PZ0ArKbOi3FROZndggvBWBOKzI/iRrLggZu0mBhLdqdsS5
+	 3h/22QyOjS6pg==
+X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e96b
  a=84ok6UeoqCVsigPHarzEiQ==:117 a=84ok6UeoqCVsigPHarzEiQ==:17 a=FXvPX3liAAAA:8
- a=VwQbUJbxAAAA:8 a=SGndz2--h1XmRaCoFccA:9 a=UObqyxdv-6Yh2QiB9mM_:22
-Feedback-ID: e9b9ec55ee8a4c9032cbdfa964f76d0e:squashfs.org.uk:ssnet
+ a=sSupuuxbErciYv1SbbcA:9 a=UObqyxdv-6Yh2QiB9mM_:22
+Feedback-ID: b5fbfb85c8033712f336947b935d989b:squashfs.org.uk:ssnet
 X-SECURESERVER-ACCT: phillip@squashfs.org.uk
 From: Phillip Lougher <phillip@squashfs.org.uk>
 To: linux-kernel@vger.kernel.org,
 	akpm@linux-foundation.org
-Cc: Phillip Lougher <phillip@squashfs.org.uk>,
-	stable@vger.kernel.org
-Subject: [PATCH v5 01/23] Squashfs: fix regression in squashfs_copy_cache()
-Date: Wed,  9 Dec 2026 23:50:27 +0000
-Message-ID: <20261209235049.821595-2-phillip@squashfs.org.uk>
+Cc: Phillip Lougher <phillip@squashfs.org.uk>
+Subject: [PATCH v5 02/23] Squashfs: convert SQUASHFS_COMPRESSED_* to inline functions
+Date: Wed,  9 Dec 2026 23:50:28 +0000
+Message-ID: <20261209235049.821595-3-phillip@squashfs.org.uk>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209235049.821595-1-phillip@squashfs.org.uk>
 References: <20261209235049.821595-1-phillip@squashfs.org.uk>
@@ -85,77 +84,188 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfAWLrE9Eyb8P5dLJlmaM4yNle8qzrx7zKWpZBCjGkxzGTyO5ZLu5WGTDhlgYiwfrwkTPniyuV0NQgWDXS6/9npUgS3TzvntU02AHrwew05LGynYFtt1k
- yV8Tprw4wV8sSUlg9SI3tGaYu+Dz5un2HaP8F0iUM8Arb6muYIrN9os4FsOslZ34+5e/4bqet8l4a6C+Sj00XxJLGmFrgB+RfvsQejQfeW8kWe8cEa8kmdUV
- re5yjGfQM4OzpFSwYomVx2L+hOSd74IX43OMS743TlcO7aWycR85T8bCsXkDlH9mrjY7lGjC494GJd+po8QWOA==
+X-CMAE-Envelope: MS4xfFnOLh1g18FOfGVXisrLe2VJE99N7t7bEAZO0CAEdEhP+zBRstw0an7gmYhPA7XpRdkaj3le3RoMRfRdp80a6SY8fUZshYOuA3yELC9o45k1xg2v9NL/
+ WEY1+Fhc+vXTy9/pu6KtSq4P3UML15EEAkWz3QMDijTMb1gTxE6gFKEvGBmGZARPGBfGIltQ5dtQdg3WLJgJ2+tuXQl2PHjNGbtuufE52lpZsjSAsOyQdoMU
+ +Pr8EzxVos3e9r3Zt+vaqg6zeNmjM9Q/7z9VSSJgCcLkQoSrKerTeYHGn7r1eKfM
 
-In a recent commit updating the code to use folios, the bytes variable
-was changed from signed to unsigned in squashfs_copy_cache().
+Convert old fashioned #define macros into inline functions.  This has
+the following improvements:
 
-The bytes variable is used in a loop where PAGE_SIZE bytes are
-subtracted from it each time around the loop, and where the loop
-terminates once bytes is less than or equal to zero.
+1. Inline functions are typed, which makes the width and signedness of
+   input and outputs explicit, which reduces errors.
 
-The effect of the change in signedness is bytes no longer becomes
-negative when it is not a multiple of PAGE_SIZE, and the loop does not
-terminate when it should do, and instead folios are created and filled
-after file EOF.
+2. The inline functions enable more sanity checking to be added in
+   later commits.
 
-These beyond EOF folios are not visible to user-space and hence this is
-a silent regression.
+3. Inline functions are easier to read than #define macros, which
+   improves code comprehension.
 
-This commit fixes the code to only subtract the minimum of bytes or
-PAGE_SIZE, and which ensures the variable does not underflow.
+The conversion of the SQUASHFS_COMPRESSED_SIZE macro also removes some
+obsolete code which was used only by Squashfs v1.x filesystems.
 
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
-Fixes: 5641371fd0b3 ("squashfs; convert squashfs_copy_cache() to take a folio")
-Cc: <stable@vger.kernel.org>
 ---
 v5:
-  - Move patch to position [01/23] and make it independent of all other
-    patches in the patch-set.
+  Update commit message to mention removal of obsolete code.
 ---
- fs/squashfs/file.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ fs/squashfs/block.c            | 11 ++++++-----
+ fs/squashfs/cache.c            |  1 +
+ fs/squashfs/file.c             |  3 ++-
+ fs/squashfs/squashfs_fs.h      | 17 -----------------
+ fs/squashfs/squashfs_helpers.h | 35 ++++++++++++++++++++++++++++++++++
+ 5 files changed, 44 insertions(+), 23 deletions(-)
+ create mode 100644 fs/squashfs/squashfs_helpers.h
 
+diff --git a/fs/squashfs/block.c b/fs/squashfs/block.c
+index 2d5850168026..20c3030b4f96 100644
+--- a/fs/squashfs/block.c
++++ b/fs/squashfs/block.c
+@@ -23,6 +23,7 @@
+ 
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "decompressor.h"
+ #include "page_actor.h"
+@@ -292,7 +293,7 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
+ {
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+ 	struct bio *bio = NULL;
+-	int compressed;
++	bool compressed;
+ 	int res;
+ 	int offset;
+ 
+@@ -300,8 +301,8 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
+ 		/*
+ 		 * Datablock.
+ 		 */
+-		compressed = SQUASHFS_COMPRESSED_BLOCK(length);
+-		length = SQUASHFS_COMPRESSED_SIZE_BLOCK(length);
++		compressed = squashfs_compressed_block(length);
++		length = squashfs_compressed_size_block(length);
+ 		TRACE("Block @ 0x%llx, %scompressed size %d, src size %d\n",
+ 			index, compressed ? "" : "un", length, output->length);
+ 	} else {
+@@ -341,8 +342,8 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
+ 		bio_uninit(bio);
+ 		kfree(bio);
+ 
+-		compressed = SQUASHFS_COMPRESSED(length);
+-		length = SQUASHFS_COMPRESSED_SIZE(length);
++		compressed = squashfs_compressed(length);
++		length = squashfs_compressed_size(length);
+ 		index += 2;
+ 
+ 		TRACE("Block @ 0x%llx, %scompressed size %d\n", index - 2,
+diff --git a/fs/squashfs/cache.c b/fs/squashfs/cache.c
+index c1a83bb0e519..7cb16414cd23 100644
+--- a/fs/squashfs/cache.c
++++ b/fs/squashfs/cache.c
+@@ -42,6 +42,7 @@
+ 
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "page_actor.h"
+ 
 diff --git a/fs/squashfs/file.c b/fs/squashfs/file.c
-index d83594ce91d2..b68e6c2a0611 100644
+index b68e6c2a0611..d98630cfe303 100644
 --- a/fs/squashfs/file.c
 +++ b/fs/squashfs/file.c
-@@ -398,6 +398,7 @@ void squashfs_copy_cache(struct folio *folio,
- 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
- 	int i, mask = (1 << (msblk->block_log - PAGE_SHIFT)) - 1;
- 	int start_index = folio->index & ~mask, end_index = start_index | mask;
-+	size_t avail;
+@@ -39,6 +39,7 @@
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
+ #include "squashfs_fs_i.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "page_actor.h"
  
- 	/*
- 	 * Loop copying datablock into pages.  As the datablock likely covers
-@@ -405,12 +406,13 @@ void squashfs_copy_cache(struct folio *folio,
- 	 * grab the pages from the page cache, except for the page that we've
- 	 * been called to fill.
- 	 */
--	for (i = start_index; i <= end_index && bytes > 0; i++,
--			bytes -= PAGE_SIZE, offset += PAGE_SIZE) {
-+	for (i = start_index; i <= end_index && bytes; i++,
-+			bytes -= avail, offset += avail) {
- 		struct folio *push_folio;
--		size_t avail = buffer ? min(bytes, PAGE_SIZE) : 0;
- 		bool updated = false;
+@@ -188,7 +189,7 @@ static long long read_indexes(struct super_block *sb, int n,
+ 				err = size;
+ 				goto failure;
+ 			}
+-			block += SQUASHFS_COMPRESSED_SIZE_BLOCK(size);
++			block += squashfs_compressed_size_block(size);
+ 		}
+ 		n -= blocks;
+ 	}
+diff --git a/fs/squashfs/squashfs_fs.h b/fs/squashfs/squashfs_fs.h
+index a955d9369749..b406e52a83c2 100644
+--- a/fs/squashfs/squashfs_fs.h
++++ b/fs/squashfs/squashfs_fs.h
+@@ -101,22 +101,6 @@
+ #define SQUASHFS_XATTR_VALUE_OOL        256
+ #define SQUASHFS_XATTR_PREFIX_MASK      0xff
  
-+		avail = min(bytes, PAGE_SIZE);
+-/* Flag whether block is compressed or uncompressed, bit is set if block is
+- * uncompressed */
+-#define SQUASHFS_COMPRESSED_BIT		(1 << 15)
+-
+-#define SQUASHFS_COMPRESSED_SIZE(B)	(((B) & ~SQUASHFS_COMPRESSED_BIT) ? \
+-		(B) & ~SQUASHFS_COMPRESSED_BIT :  SQUASHFS_COMPRESSED_BIT)
+-
+-#define SQUASHFS_COMPRESSED(B)		(!((B) & SQUASHFS_COMPRESSED_BIT))
+-
+-#define SQUASHFS_COMPRESSED_BIT_BLOCK	(1 << 24)
+-
+-#define SQUASHFS_COMPRESSED_SIZE_BLOCK(B)	((B) & \
+-						~SQUASHFS_COMPRESSED_BIT_BLOCK)
+-
+-#define SQUASHFS_COMPRESSED_BLOCK(B)	(!((B) & SQUASHFS_COMPRESSED_BIT_BLOCK))
+-
+ static inline int squashfs_block_size(__le32 raw)
+ {
+ 	u32 size = le32_to_cpu(raw);
+@@ -449,5 +433,4 @@ struct squashfs_xattr_id_table {
+ 	__le32			xattr_ids;
+ 	__le32			unused;
+ };
+-
+ #endif
+diff --git a/fs/squashfs/squashfs_helpers.h b/fs/squashfs/squashfs_helpers.h
+new file mode 100644
+index 000000000000..94edc7f46ae4
+--- /dev/null
++++ b/fs/squashfs/squashfs_helpers.h
+@@ -0,0 +1,35 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef SQUASHFS_HELPERS_H
++#define SQUASHFS_HELPERS_H
++/*
++ * Copyright (c) 2026
++ * Phillip Lougher <phillip@squashfs.org.uk>
++ */
 +
- 		TRACE("bytes %zu, i %d, available_bytes %zu\n", bytes, i, avail);
- 
- 		push_folio = (i == folio->index) ? folio :
-@@ -424,7 +426,7 @@ void squashfs_copy_cache(struct folio *folio,
- 		if (folio_test_uptodate(push_folio))
- 			goto skip_folio;
- 
--		updated = squashfs_fill_page(push_folio, buffer, offset, avail);
-+		updated = squashfs_fill_page(push_folio, buffer, offset, buffer ? avail : 0);
- skip_folio:
- 		folio_end_read(push_folio, updated);
- 		if (i != folio->index)
++/* Flag whether block is compressed or uncompressed, bit is set if block is
++ * uncompressed
++ */
++#define SQUASHFS_COMPRESSED_BIT		(1 << 15)
++
++static inline s16 squashfs_compressed_size(s16 size)
++{
++	return size & ~SQUASHFS_COMPRESSED_BIT;
++}
++
++static inline bool squashfs_compressed(s16 size)
++{
++	return (size & SQUASHFS_COMPRESSED_BIT) == 0;
++}
++
++#define SQUASHFS_COMPRESSED_BIT_BLOCK		(1 << 24)
++
++static inline s32 squashfs_compressed_size_block(s32 size)
++{
++	return size & ~SQUASHFS_COMPRESSED_BIT_BLOCK;
++}
++
++static inline bool squashfs_compressed_block(s32 size)
++{
++	return (size & SQUASHFS_COMPRESSED_BIT_BLOCK) == 0;
++}
++#endif
 -- 
 2.47.3
 
