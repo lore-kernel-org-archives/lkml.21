@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825785;
-	b=Ek93TmRCCBzOSoApLCLdLwISZpsgIX31YH00+fU8ry2r0gyKuJ/MhCU7BWlu+W+W5cU7
-	 +oRmQBYJNWIG1NKT1T1cxrF3m3v/N7/BoVWa5Ig6JX9Pyq1xaRU/tp0llkcz4T443H7Qi
-	 T/0wt9k+Ri8l07T5jathM+DZMoSAzgDYUj7tUgV/aXvIT8EpK1NCL5uaJC2deAO+cYLqR
-	 JOdbnv5orznfWRDP4sDFEiNOEZaG/LjneZSbb5XUUbyLGyTykdGgfnS2eCnxWHnjcFtQ7
-	 Gdv8i1fhJlPFg3ZptYNfwzMxwqXxDl57GAcuFk5Fsmza+53ahIma5uvCTRXfB4fdQfg==
+	t=1796825786;
+	b=vYIH9xeWc1Etz0ApvG3wFF4hIMsmTdd65Ck9WxtJikr4OxOQeC0C6zHUeVfWBlQ/rOTP
+	 xW8UaXzKuJIb4rfJURuMFm9rYWy2dHvwp+n/HfYAVInDdsFEJYSsWJT78s5mTEz+vHlom
+	 d0cf7PwA1nUdEhRuPZ+YGF570Wc12G+hkcz9aszi3WMCM6po1ZYLhprL7BukfLmtA0jFt
+	 2A/x0Y4UPpzI0R0WV0JfHgtO8Y19i85AuDqiWkSCXdYwS2pSI+2Y5woh0kjOoyt3GWfcs
+	 38w6ew/uObKhTKz7N+JZ3O3WJXJCl5mloBNFNk9FwePL0B/9SC617+K/AuB71qtSg+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825785;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=j6z7L1hkGorhf6JRzjghAEWjAlWrYGUNfjgAXk4Y8uQ=;
-	b=WXs0050buy4nq/xQjEt0FEC5GRE6IcRQwX+ivaY6wKfssKUdbaVjOk+MKz1VNrVLdNqs
-	 x9ug6p55+tCG2xsN45PuBs+7RwcM1Tge5WA0mIc+Cl8alc0hv3SvxUa6H7Ua2buegcNT6
-	 +2LTXSe9itZdyUK4rRNvEqNOepHGuzEOvwDnHU0e/ksQLurMYCCwdRviczh/laPLOw2B9
-	 O3NclNgzs6WKflwt/4n4X3vjwYPCCStJnOj70fr3RpzJOgmoVLDDWrOPWwPVspsTKdaY8
-	 JRKhIIFcMwoOQvj5E87XwNynNonX3zgU0x1hQxoPjKaifJGGjYxwNa+LD7sNjHbheWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825786;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=710FxVJgONJ5ZqO2JKHK/9x5gVGgzv6Q5J9K5OZA50U=;
+	b=iYWWtHa+9la4UNnSR01YpaGyoool9knQjMn5NLmHMrtBKDm8rbc8/OzBNWeQdaui7MR7
+	 /YDQnTs2s9K9x5FWmxCg0EQaePrEpcLCpGk/XyjLyJFoY5pogZkqa2G8yzJWCE9uMIfOn
+	 cAbW8hqXjO1HZhh5lYO6ctUnFPvwXKe8Ev1VUzCi7qqErShJtB8ldRae1HYgJWcIoZzzl
+	 1+DQ7Dsnnlx+2ZvUlEyuSVl9/pIBLTgwCH5giNOFsNc/RtCLNqa+uz+nHT/eHsZiNydEB
+	 PkwdSFCN4kKyxaqRIy8RPuvoMTR6Kv3gbdJ6YOfkwkfX0PFTZqnKRgm+29zdAqWpzow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KLFoEZSu;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dWRG9+eh;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B442606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:16:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B442606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E10F606A336;
+	Wed,  9 Dec 2026 14:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E10F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KLFoEZSu
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AURJ73645718;
-	Wed, 9 Dec 2026 14:16:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=j6z7L1hkGorhf6JRzjghAEWjAlWrYGUNfjgAXk4Y8
-	uQ=; b=KLFoEZSuwuwOC/i+/78Jx1JQzLjveCcOybrOo8KPsEFwi9o2yGT3tLJMW
-	GkNjWLRfYOQmdKKibnAudRjvIi6Jv8/QaOwNFLJspvGfwTeAn17T8DF1YY5Ak3AU
-	F1KyHO344eGicB2yKbaKuAIaL5ZG6kz5SlSvT5LVYYpDzmfpPDlnsnZj5la0O8Eb
-	PiU/4j/AAybdkUHU6I2h/H7nFTkAMBg4tRIqY81F/+tLo8hRQ6ZPZnc7tacSQFd4
-	LDaFhRWW/XtZpJHIRr7FX2KJtpYOkoWbENsK2zI9CiAQTEbzrBlixDS+g1GgVAnZ
-	sjYe4L/2cZuvhL15hRFZ85apdIJTQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43c34b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 14:16:02 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYHiK2500534;
-	Wed, 9 Dec 2026 14:16:01 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxehf2ga-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 14:16:01 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EG0G910945356
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 14:16:00 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 078D058056;
-	Wed,  9 Dec 2026 14:16:00 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6E70158052;
-	Wed,  9 Dec 2026 14:15:52 +0000 (GMT)
-Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.39.27.209])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 14:15:52 +0000 (GMT)
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org
-Cc: sshegde@linux.ibm.com, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com,
-        srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com,
-        ritesh.list@gmail.com
-Subject: [PATCH v3 0/6] cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
-Date: Wed,  9 Dec 2026 19:45:38 +0530
-Message-ID: <20261209141544.388107-1-sshegde@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dWRG9+eh
+Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 576C51203E5;
+	Wed,  9 Dec 2026 14:16:23 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id 1DB6535;
+	Wed,  9 Dec 2026 14:16:21 +0000 (UTC)
+Date: Wed, 9 Dec 2026 09:16:19 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
+ mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com
+Subject: Re: [PATCH v4 19/31] ftrace: Make function_graph_enter() and
+ related helpers __always_inline
+Message-ID: <20261209091619.53be45af@gandalf.local.home>
+In-Reply-To: <20261208212023.2149318-20-song@kernel.org>
+References: <20261208212023.2149318-1-song@kernel.org>
+	<20261208212023.2149318-20-song@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,115 +63,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX/IQcEYPSQ5U0
- ADuNiu5wOUeM16I57zGUE8DjPaGi6+WjHrz2Mi/F61kNuqVMUZVdjPuQG1KqHN/GPk7ONLLgcqb
- UTJAGJBDvgNcHM5LwfB1k2gcF82nQFNCr70UXEBGWoRz84mrwJju35f0mYg1tKjqOXjmmSqoERy
- BNkoBa/c+Nkb01/6QRpXe9ApZtoklgy/t4Gc77HxQktLHM05NayxSOsmcfo+IK12nfjqzc1059E
- EDdh6oTyTw9WK80mq9YSq5gS0kUkcbnadQA7fmrwsj5UYD6wmxTRvxkuQTSYjJoDmEsv1lDJeqG
- aaqPeloDquJapuVWxwQs8tACGGh9ID4c3VGvRVUkzrNdaE1/uNMl/XD2/gKDU10OjF2m9AUoD/9
- UlMT8TSZPBsSSdnDaCjowhDksLMUZ2Sn8SjUm1XB6dAY3zAupKJrtevLhwCI9EsIi12AzJfP3nW
- ZJDJN36i+0cw63Fyc0w==
-X-Proofpoint-GUID: VnNOvZ0j_2c999PztjeSCzyXkqm_Ikfv
-X-Proofpoint-ORIG-GUID: oLUzr9uL3_VpaOYIR_dWltqzbFVbER0x
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1962a3 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=cbreRthL68bSeTLNck0A:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfXyXF/Ui1vSFrd
- J7YfLvmfWSjGujcA0cqKP1Ebt0VMlw/VfQ4jHA9m/5sikwk7fPkVtoxDTmqdEbwmjEnPb9buiHz
- Wqt5Vi37x5MPp9et9Yrhh3Le+pLO+GM=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090052
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: 1DB6535
+X-Stat-Signature: retbx5hg1qrkaibdf5xnmfyn1zkuhuhk
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19PK4Kg5UXsCnlIRQJAdRZ7TjqI5dVH9Q4=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=710FxVJgONJ5ZqO2JKHK/9x5gVGgzv6Q5J9K5OZA50U=; b=dWRG9+ehbLi0KVLbmWhH/KyVBWz9ZrcB/rPzP6HcE+HpOhDTHTD9T1pYAG/+M8HptET4qqFbrqEbgjYN2ZNdMIuzn1oUHH5VMdR6wIudsOlLnCvmyQavip/jECczHn2J2RPlR3+oCwXM9RtKmfS+3lqK/x7HJQ7oNvUTO4ccDyI=
+X-HE-Tag: 1796825781-343404
+X-HE-Meta: U2FsdGVkX1/tCx2AzT8xOO/atf5YYB9UdghilsaNVEs7YP9+Eh9DKdR4UGEFMVvU/5sXc+ds+dM1sEjJsXMirPs2+e1zn9KrdJHn9Wallml2Je+FjDQRDd5Jw/nJ0iChFO++/8q+MXZK6d7PtQiVaUoZ+BSdNMBYIi8O3YGYH8R/vCwbPA6HYhemAu11cEgJiNDiEwdTBbJq3pFfzMQ5JKXKbbephpCifaUcpIWGYVv+f0fZP7olP40s9nZIe8RKaviR84md0zVu2z4NSaG84OlPIFBs0sgo4bRULwTTDK4modJlHDxqW4q5UzJ+gXgWG0Wej71jN6q1fFCSwNA2iUJbWS2wW6cP4orDU/E4LnuPfUN4+2FeiDWQ5nMgDfgBQM3rlXQy9g8XAZPwAn0mtw==
 
-Please refer to v2's cover letter for all the details on context,
-why it is necessary for llc_override to work, extention to generic
-cacheinfo, cacheinfo leaves destroy/create necessary due to LPM/DLPAR,
-scripts used to validate and test scenarios covered.
+On Tue,  8 Dec 2026 13:20:11 -0800
+Song Liu <song@kernel.org> wrote:
 
-drivers/base/* maintainers, Sudeep,
-can the changes to drivers/base/cacheinfo.c go via powerpc tree? or
-should I split it up? (which may be confusing without
-context)
+> The architecture function graph code, usually prepare_ftrace_return(),
+> calls ftrace_graph_is_dead() and function_graph_enter() before
+> function_graph_enter_regs() takes the recursion protection. Without
+> CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS, ftrace_get_regs(), which ftrace
+> callbacks such as kprobe_ftrace_handler() use, calls the generic
+> arch_ftrace_get_regs(). These are plain inline functions. Most of
+> their callers are in files built without ftrace flags, but the
+> function graph helpers run before the recursion protection, and an
+> out-of-line copy of arch_ftrace_get_regs() in csky's
+> kprobe_ftrace_handler() is untraced only because inline implies
+> notrace.
+> 
+> Make them __always_inline, which implies notrace. No functional change.
+> 
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
 
-Thomas, Peter,
-A new entry CPUHP_AP_POWERPC_OF_NODE_ONLINE is added to hotplug state to
-setup the of_node referrence at the correct place. i.e part PATCH 4.
-It is for powerpc only. can it go via powerpc tree?
+Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
 
-Peter, Ingo,
-There is removal of powerpc comment in sched/topology.c.
-i.e PATCH 6. Can that change go via powerpc tree? or should I send it
-out later separately?
-
-v2->v3:
-- Don't take the write lock across device tree update since it
-  can run potentially for a long time.
-- Also use cache-size for calculating unified leaves (sashiko)
-- stale dev->of_node for CPU never onlined and potentially DLPAR
-  removed/added with different FW node.
-  Check and update the of_node referrence on before online (sashiko)
-- Use of_cpu_device_node_get instead of of_get_cpu_node since the
-  new hotplug state always sets it before cache_info hotplug handler.
-
-v2: https://lore.kernel.org/all/20261127152242.306333-1-sshegde@linux.ibm.com/
-
-base:
-powerpc/next-test at 80bdafc64130 ("powerpc: fix kernel-doc warning")
-
-Note that bulk of the code and changelog was assited by AI under my
-guidance. I have gone through the full changeset and it seems
-reasonable. Also I have ensured the changes to generic cacheinfo
-won't affect other architecture as per my understanding.
-
-The testcases are covered and marked as success if cache values are
-preserved. (all done on powerpc )
-===================================================================
-
-  - Normal boot on dedicated LPARs		- Success
-  - Normal boot on shared LPARs			- Success
-  - Normal boot with lockdep on dedicated	- Success *
-  - CPU Hotplug (Dedicated and Shared LPAR)	- Success
-  - CPU Hotplug with lockdep			- Success * 
-  - LPM cacheinfo teardown and rebuild		- Success
-  - DLPAR CPU remove and add			- Success
-  - DLPAR CPU remove and add with lockdep	- Success *
-  - DLPAR add logical CPUs not present at boot	- Success
-  - DLPAR reuse free CPUid from different node	- Success *
-  - Normal boot on PowerNV			- Success *
-  - CPU hotplug on PowerNV			- Success *
-
-* indicates the testing was done with v2 version.
-
-Shrikanth Hegde (6):
-  cacheinfo: Allow architectures to provide custom cache IDs
-  cacheinfo: Support unified caches described by d-cache properties
-  cacheinfo: Add firmware topology replacement helpers
-  powerpc: Set CPU device OF node before generic cacheinfo setup
-  powerpc/cacheinfo: Move to generic cacheinfo
-  sched/topology: Remove stale comment around llc_bytes on powerpc
-
- arch/powerpc/kernel/cacheinfo.c              | 993 ++-----------------
- arch/powerpc/kernel/cacheinfo.h              |  13 -
- arch/powerpc/kernel/sysfs.c                  |  62 +-
- arch/powerpc/platforms/pseries/hotplug-cpu.c |  37 +
- arch/powerpc/platforms/pseries/mobility.c    |  35 +-
- drivers/base/cacheinfo.c                     | 192 +++-
- include/linux/cacheinfo.h                    |   4 +
- include/linux/cpuhotplug.h                   |   1 +
- kernel/sched/topology.c                      |  11 +-
- 9 files changed, 394 insertions(+), 954 deletions(-)
- delete mode 100644 arch/powerpc/kernel/cacheinfo.h
-
--- 
-2.52.0
-
+-- Steve
