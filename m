@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796812814;
-	b=fvRBp8+Ov3WeMj0qSw9R91en2cj8yPiUir5BNBDvoVIfqBBluw3m1E6Ezoft20skSe3o
-	 ZLgkv9m2K1sxIrPMI5V0d3Ruxf2+m6f2Sh2+MJy5SkdrHxkj88qkl+aSf1w7jR+gteiyB
-	 CzOPM2IZZENeiobrkbzcYOiyKoJeHURUlhX4t88awhXx0ZNrkRg/io2CfAgAwx04Gi24/
-	 ShJJ8hc8IqQWf+S7wBTTsI97mRMqdymFK0LmF2DLmQ8pW4V3mTk3o1FcNdATgbF0gC0z7
-	 Zj9ssb17mSWWWhCl7pfN/pwMOHJN1LuvlGbgkUXJ1N9ASGs4I5FWITmzlKd8m5ouy0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812814;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
-	b=phIx6qeVYIKTQElV7bdI8JNyjplNHMUNji3w/GKw71EN7fKlrnnC8dmm3xsB5X5VyUC7
-	 0f2/9aB+YjT/wKRK149eBpBuSNm7TwQ1avfQudbr8O6zBf/lvFD/pNs2Jr+YfbzjnV1SN
-	 pTPfghA54fOpGjGsp8Jkrc/Fm3rXnjrIiU6wGwkY8wfaZ7DIdU3Toyt2bohxCML3qUvcY
-	 /ff2Rj0+EO3+n6ZCFdv/apdejcVCTWZfzRC/r4U4XcrvcsVIhmG9Of3XCN65UKtFmS6mN
-	 DJeaDbr5USMtiTJqyLDErpB93jPfGuvmaOxm0fkfzuE9VYq2h2nef38t2tSp8lvtqPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7YTibk3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AD9606A335;
-	Wed,  9 Dec 2026 10:40:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7YTibk3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796812814;
-	b=S3JDAwBYgZrLt6svTrgB15tahv4ROoZOGIk5SLb/xaN95mv9sgh/YuYbL09quTMGj8E8
-	 mZBBTe5RY0w3Fx7LA+4rU6SyqQLgo9dhHNPVpPiDDH3517pzYxFkJjWyLNim5eSctS6ye
-	 6jsaP2KhxE/Yc61TPRwGnc4o9o8zepsdYSVqfPmp5Kp302sgAtWXVrRCudy6mmbE6ukJm
-	 pT/yGIumyv4PpHAiT8yyOaJx8ylysm4sNLfz6ZNsCEqwBPfqStLRJ80f1o+s2+ZelbQ90
-	 /rQq+Mrb9pSW5C8hKcPgyuF9706Ji/7cXH+qyCDUhploirvuxfFbOCtViW9X21qi+tg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796812814;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
-	b=nxJiODIXGMKiRVYW9vy3Rivuhxx6CRWpY8kd0jyEXAxa4s1+QXX1WjkfNi5blDURWGxR
-	 ArFk/m0QegyLT5HHhHX7cfm9CVyZC6ze4KyBnwXxcagvbmzfq0wvXg2c2vBTWnH77+mT7
-	 FuxvDZ+pxZACjAEygOXSzrvwU8rXCp4pXjEJ6RRbIY4MH7kp98GckR6wbawESxh9Wa1N6
-	 AzDFZtko+rK/as40GBOf1QwEQec+INdlHSPoMjwoLHPNstt8MLZVMrFFC9jh2FGeASYb7
-	 E0okGmctiueTTBIMRJdkNWLiJ0w5zBCr7jWOIkNFzndfX2t+KVyEnqdXC00XzyK7EuA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796812826;
+	b=K3iRAqFhTZ8F6xZqpX7Wf7vHOrIVpSWnXStQU7PouOehXF65EgXmdehY/W3aPZm3hg5B
+	 rHDElFlfu/59PQbax+I/qlexU08IU9uJZ+h2WWZyk+wqhOg4SPiWxF9Dvp/0CDXRlfdDj
+	 SNVFJz8seQh5T4tdbJiHFMzj3pmPFSyBykWuE0Uawrt0vGko65Gha418PoiTWjEisuPVR
+	 vyt5PoVZP8aFWDcNYZn3ngIKiwxLP8jLADz2GRN+cn/J+dtGn+a7ZKusUrAs1GkUZU1jz
+	 5FPP2Ef4RvqVuxU3wrsohkjqcAsT4hNbH13xVktl6ADi63MV1mp90/WIuMJp0gpMIpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=K8VKWdq6tsZ6hOcmuij2+wydsj0lhGcLn4CchHgHBNw=;
+	b=xNXGcq+WbJSQJgAykpxXRd4yWp4O+VHIHvMfcYnuC3lmiWbHdYUhnFJET199jQRCt/OK
+	 N37qBtoozLFhvtPrNxv8VO+nS/0O3WDoqJjNNM3AoIfhi9cpVb0sEglrxv2T70jLNvqWn
+	 eMXZbWh9ZtURXMqtLyeIJoKM7Kq/FIC/FuCMv0N43uBMpnqtfXA4K37841RlPRgOi+tAH
+	 74/uw7LhO3GIQkh0oUxIELNicSPksDTUUECzLsy9xrRXD+ljKeeDKFYbwELgNyOjWBUHY
+	 D9eqWpY6E/RXw9lHOqdUV/5fx0Y4o+IzGLFxe/EFbj7+gvVFVoVoiRIMdHE34TN8rYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u46kLKR3;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2AADA1F00936;
-	Wed,  9 Dec 2026 10:40:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812814;
-	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E7YTibk39F8oqyw5MwKABhrGLGDvJnPo9umjig9l/KfTdb6lzDWmVVOerL+Nr+Rqs
-	 hbjBtUzZnokhCOQTLuEL+60RCok/BMdBy3Abg8YpFeJfZY6yNrnBfEMkmL85Smhu8f
-	 pvCKKKUIfP5Nog4QAaUB9eLgKRIfYab8aR2NhZmrYIbXS0cTRCMx7AsGVhSLQDnJZ7
-	 H3KwONY2/XulL8QvItslyEotQZaA3QtELDzBpev6rDjq/sSx3nBsCqmKt5vNfyVG0z
-	 Mz6ZWu39FjE39SWBG9E2zHBAvk+j7gJQRedPffeSh2nA+LA8yF6eM90QBOf60wsjrM
-	 1Docgy28E7s4A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ADA7D51869;
-	Wed,  9 Dec 2026 10:40:12 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:40:11 +0300
-Subject: [PATCH net-next v12 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E10606A698
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66E10606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u46kLKR3
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso466390f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:40:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796812825; x=1797417625; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K8VKWdq6tsZ6hOcmuij2+wydsj0lhGcLn4CchHgHBNw=;
+        b=u46kLKR3DEgS7TCDYFHsg6/75DVBxQKyvmNfyklXBwxwVPsI01ejIJWrtUX5erzuFV
+         dei361BUpb6m4cX3L+H4xd9kHiWnE8+9TiY8JpaDQFfeVNvH88NF+sR1iudCN56yY4S2
+         QSQ1LbqHP3M95FewSKC9Z8eSC6udLPzDnWV65e3HEorgpiUELPW1BvaDvfO0/g9a9y4w
+         RWCu5GkBZr3jQHl2H0OnhVVeVe9/KFPx91DDp3VlZje6VoT4XBERy6BzU5c+pSgfmoE7
+         0tWCR+eUtEvJ5GGPvtw723UnaFKm9y30ibujUIRHfhwkut/FM05Wa9Pb1OC00bhcaE/V
+         6vvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796812825; x=1797417625;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K8VKWdq6tsZ6hOcmuij2+wydsj0lhGcLn4CchHgHBNw=;
+        b=p1R+9CZkUwhJ1ghmWWIvJk1XLSpOkJyFWK4+DPjtC9LqfO9CAZMS9sIaPUZBhLn3X0
+         Vn/0roMRe728bEGTSdf8VWcT/HLKQ1ViF5/5DISLTHQyr3wGJs4lmHiTxaiqF6apGMh+
+         ofh+Osf6VcXTviY4s63YrhSXSVF7pHaDq7zrwE0J8IlEsJhDZ9+rOS+iDdrNNG3Wg9OL
+         AKPV4B+NGr791tQu98i+8+yv20n7DYtN4rBMmBomLV4PhXe6fKJMC7CtI2xn4868IBya
+         lbBLQSW0o9+ZhwczXnhxdd7omWKdZU5w5DXwfcRHSmYcGd98+Cm+ZdyAG3JLvitH77EI
+         /zvA==
+X-Forwarded-Encrypted: i=1; AL+hErFljR8NQuKlQawqa5XR51pXFfHqWy+Q/I2kcXXbGSoWIdDdwLRo/v18R6tfwv04+ndefwMhE+g7K2UnWbk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJzxQTCSN6oE/9if/rhELV7Pg7/WB+B3cpC51pIjowptMdN+lT
+	DeSnYaDE+b59cEJZ/PSX+fLFUjgLHspz7tXrxsG4VwGWqu7Lfnp3US2v
+X-Gm-Gg: AZFdTZdA91MinOyLwuB9S0Eh9bMq5V+aao+caYq9KBy9Rt889F5whfNB4Dymz8nQqQF
+	LPtO83nEfea7KTFVqiq2WiEfj0WIXEKnN/PX2vEhVDI2fiW+bCCiL3dJxKEZvHj1j0v2FqODn+K
+	Cn+TxIECkCTcFrWezrtivp7Ug7Ry0zBQTSmKcsjHNh0n7jaULBF7+uJJX6pZ76maoqfz2RJI1GR
+	tjUdTGfMxB4vXDk33pSO+Fn5TFP7sOFAKs5rClJ6sjEKb5fSuqgJu8uQOZLu7Rk+E6N/fsBq+SZ
+	ew8tqh2399Clnf/E9xYR/mATE2quB+7U8ciMkdYFh5vtEfoGQ2nSb4Rar3pu7IE7eDLdG1snZFJ
+	+eVOEjP8Ua+585lebYXfSy7szIDnkL39j4SNCSyR72iuAQTQZJiS7Oide5WRjBD+qEmCBE9Vjgn
+	nuzbqZ0FzrKjUmT7K/QoXpGoFrzX/g/XUuYCZhW3jXuJa6OJ/anDOT8Rd7/y2K4dK+JbsJONcm4
+	r4ITwzV0W2sXQy1Fw2Y00x4939BbGMqeYS9WEnHDnFaCq89Qz6kIDAhh0gPiboWEDoyEuGwxiHE
+	Tnv+osrwcNjnUOxwR6qYdvILu9UWmhx9VMC6DNAmMQ8gOTxOZ/dclyGuv/csRwkxULvK3+u/Els
+	pY+3w0bF/2VTUi8id0oQ0MaT+NaxMXj8k/7KAZb7vb+7adgZ8VWgYV9EAkYB93EhfTTXyFLJavD
+	XaEoJfbz21qeV+Ptd4RUniWExyoo/09Jr0grBJxWein6OJESFstqHVhP1TzRRBEW8MEJBCCf2jd
+	7/wmEL/ipXhX9SiYVwsgxoyDhxmGbx4n8brXTmP
+X-Received: by 2002:a05:6000:2997:10b0:48e:7508:bc12 with SMTP id ffacd0b85a97d-4e045b74daamr3324953f8f.10.1796812824566;
+        Wed, 09 Dec 2026 02:40:24 -0800 (PST)
+Received: from px13.tail3a7e86.ts.net (91-201-161-69.ip4.as24916.net. [91.201.161.69])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029007665sm5811042f8f.38.2026.12.09.02.40.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:40:24 -0800 (PST)
+From: Lee Mann <leepaulmann@gmail.com>
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	Mark Brown <broonie@kernel.org>,
+	Niranjan H Y <niranjan.hy@ti.com>,
+	Baojun Xu <baojun.xu@ti.com>,
+	Shenghao Ding <shenghao-ding@ti.com>,
+	Sen Wang <sen@ti.com>,
+	Kevin Lu <kevin-lu@ti.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Andrey Golovko <andrey.golovko@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] ASoC: tas2783-sdw: keep the volume settings across resets
+Date: Wed,  9 Dec 2026 10:40:14 +0000
+Message-ID: <20261209104014.24485-1-leepaulmann@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <c04f287c-f4d9-4633-925c-1010e0b91b17@linux.dev>
+References: <c04f287c-f4d9-4633-925c-1010e0b91b17@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,218 +111,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-cs7542-ethernet-v12-1-388c22942101@gmail.com>
-References: <20261209-b4-cs7542-ethernet-v12-0-388c22942101@gmail.com>
-In-Reply-To: <20261209-b4-cs7542-ethernet-v12-0-388c22942101@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
- Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
- Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796812811; l=5951;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=/xcfgFnegJa2sVj605MP6dZ+AGl0Uu01I2Cojdx1Cag=;
- b=V9kSEUFUTX1zKVgfUJSUKMjWGbvGavUhX3gQZUBBVFjbOVmX5CljIoym2Oy2oVvtZAPk7G/uW
- qtFqw/CHwsjAw3i7lo9B63VEqQ6tGAiHvOnn4s5bIleJoK2lLB7x5I/
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+On Sun, 25 Oct 2026 at 21:54, Pierre-Louis Bossart wrote:
+> let's move all the TI folks in the To: list to ask for feedback...
+>
+> My guess is that this inconsistency comes from the commit a3b0cd6 "ASoC:
+> tas2783A: use custom firmware", which suggests the use of the same
+> firmware as Windows - but guess what there's no regmap in Windows, is
+> there? By allowing firmware to set volume levels by bypassing regmap,
+> there's now an inconsistent state with what regmap and userspace think
+> is the valid volume.
+>
+> Possible fixes:
+> - make all registers touched by firmware volatile.
+> - use regmap_write instead of sdw_nwrite_no_pm for configuration
+> registers managed by regmap.
+> - add checks to make sure sdw_write_no_pm is only used for e.g. memories
+> supposed to contain DSP firmware.
 
-Describe the CS7542 network engine register windows, interrupts, GMACs
-and reserved queue-manager memory. Require exclusive ownership of the
-seven NI/FE/TM/SCH/QM/DMA/NI-XRAM reset controls from the global provider.
-The shared DMA line includes both LSO and SSP. Use rgmii-id for the
-example switch peer which inserts RX and TX clock delays.
+Gentle ping on this one. The volume loss is unchanged in broonie/sound
+for-7.4: tas_update_status() still drops the cache before
+tas_io_init(), and nothing writes the two volume controls back. On an
+ASUS ProArt PX13 with PipeWire at 53%, "Speaker Volume" reads 200
+after s2idle instead of 167, so the first sound after resume plays at
+full volume until the user changes it. With the stereo fix
+(5310547c148b) now in for-7.4, this is the one speaker problem I know
+of on this machine with a stock 7.4 kernel.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
----
- .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
- 1 file changed, 162 insertions(+)
+TI folks, could you give your view on Pierre's question? In particular:
 
-diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-new file mode 100644
-index 000000000000..c5ba9b30e215
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-@@ -0,0 +1,162 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 network engine
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description: |
-+  The CS7542 network engine contains three GMACs, the network interface (NI),
-+  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
-+  CPU XRAM interface and packet DMA. The CPU datapath uses the DMA-LSO TX
-+  queue and QM-managed RX buffers. The complete DMA-LSO/SSP register block
-+  and the combined reset domain must be exclusively owned by this device;
-+  a separate SSP DMA consumer cannot operate concurrently. A NAND controller
-+  using PIO does not consume that DMA block.
-+  The three GMAC station addresses share their first five bytes in NI
-+  registers; only the last byte is independent for each port.
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-ethernet
-+
-+  reg:
-+    items:
-+      - description: NI registers
-+      - description: Complete DMA-LSO and DMA-SSP registers
-+      - description: FE registers and indirect table interfaces
-+      - description: QM registers
-+      - description: TM registers
-+      - description: Scheduler registers
-+      - description: CPU XRAM
-+
-+  reg-names:
-+    items:
-+      - const: ni
-+      - const: dma
-+      - const: fe
-+      - const: qm
-+      - const: tm
-+      - const: sch
-+      - const: xram
-+
-+  interrupts:
-+    items:
-+      - description: GMAC0 CPU receive queue interrupt
-+      - description: GMAC1 CPU receive queue interrupt
-+      - description: GMAC2 CPU receive queue interrupt
-+
-+  interrupt-names:
-+    items:
-+      - const: eth0
-+      - const: eth1
-+      - const: eth2
-+
-+  cortina,global-syscon:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: Global control syscon for network drive strength and status.
-+
-+  resets:
-+    items:
-+      - description: Network interface reset.
-+      - description: Forwarding engine reset.
-+      - description: Traffic manager reset.
-+      - description: Scheduler reset.
-+      - description: Queue manager reset.
-+      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
-+      - description: Network interface XRAM reset.
-+
-+  reset-names:
-+    items:
-+      - const: ni
-+      - const: fe
-+      - const: tm
-+      - const: sch
-+      - const: qm
-+      - const: dma
-+      - const: xram
-+
-+  memory-region:
-+    maxItems: 1
-+    description: |
-+      Reserved no-map DDR region used by the packet queue manager. Initial
-+      support uses the upper 64 MiB of the 512 MiB DDR layout at 0x1c000000.
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 0
-+
-+patternProperties:
-+  "^ethernet-port@[0-2]$":
-+    type: object
-+    $ref: ethernet-controller.yaml#
-+    unevaluatedProperties: false
-+    properties:
-+      reg:
-+        maxItems: 1
-+      phy-mode:
-+        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
-+    required:
-+      - reg
-+      - phy-mode
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - interrupts
-+  - interrupt-names
-+  - cortina,global-syscon
-+  - resets
-+  - reset-names
-+  - memory-region
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-+
-+    ethernet@f0010000 {
-+        compatible = "cortina,cs7542-ethernet";
-+        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
-+              <0xf0020000 0x4000>, <0xf0030000 0x400>,
-+              <0xf0040000 0x800>, <0xf0060000 0x100>,
-+              <0xf0400000 0x100000>;
-+        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
-+        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-names = "eth0", "eth1", "eth2";
-+        cortina,global-syscon = <&global>;
-+        resets = <&global CS7542_RESET_NI>,
-+                 <&global CS7542_RESET_FE>,
-+                 <&global CS7542_RESET_TM>,
-+                 <&global CS7542_RESET_SCH>,
-+                 <&global CS7542_RESET_QM>,
-+                 <&global CS7542_RESET_DMA>,
-+                 <&global CS7542_RESET_NI_XRAM>;
-+        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
-+        memory-region = <&qm_reserved>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        ethernet-port@1 {
-+            reg = <1>;
-+            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
-+            phy-mode = "rgmii-id";
-+            fixed-link {
-+                speed = <1000>;
-+                full-duplex;
-+            };
-+        };
-+    };
+- Is the AMP_LEVEL (and DVC) value in the firmware file the platform's
+  tuned gain, which userspace should not change, or only a starting
+  value that the "Amp Volume" control may override?
+- Would you accept one of the fixes Pierre listed for the firmware
+  writes to registers that regmap manages?
 
--- 
-2.53.0
+Matthew, do you plan to respin patch 1, or are you happy for me to
+pick it up once there is a direction? Either way I can test on the
+PX13 (two TAS2783 on one AMD ACP link).
 
-
+Thanks,
+Lee
