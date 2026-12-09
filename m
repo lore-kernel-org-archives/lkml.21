@@ -1,111 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827683;
-	b=4ujklrKxVMQUbA1e9tBMsICRMHLIcc/SmKsxRcaupv45E7WXT/0kgPuurA/6W+m9mFM8
-	 PmSpcgALVZ5qf+GPM9Ov7xoI/ivJMrwgXaffO2HeNhRX7+wtkc2kQak79pkRbm3VAeepm
-	 sxhVUbgo4SIiQiHrvZ1MQ0lT5A6zfe5hRkUhfIoedMQgT6biA2xRUzfTwSk8HE0CcSPaz
-	 imR6UQw7MSH1w2iqWVvmTtmBsYlu6nCewTLfss7MjVsaMZzJSFrONKerRPcY/Mckzdtv+
-	 q3/GEPgRBm2OtUqyjH8eZxFZi9FtKipJCafvcWBrZCDe6lEJBtgErKHaqSaNK7f7DfQ==
+	t=1796827721;
+	b=CTtiR+UjaaTRKv7dR5iZcCmDEqlasYFR/DG5/Flq9HBBbZ3J1oXxu6J/kevCqWHallHO
+	 cDH+l+WPLfxqJ3RxEelJKXTXoGAfb/cyPlQ+zZGL7QqUH2+9pUIGDjN2TrlTnLfMkbg6G
+	 Y4otz1Tg7+YQHg7AqY2iBEE18KsIBvP/FD56hUYQMs4Uw8ai7/R3vy964Ne/xNVhunDSe
+	 7mQObrZL8P1rEQZGC10ejapKQQn00O/S2UtWa7kiabBiUMXx357R+guFNy4y+xgijujG4
+	 7mVkcfVh+gkLz+uv0ljuDHGV5GaLAodXGNQMmqesrR+BDwBXXZLJV35g9j7jkX2rLwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827721;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qUSLpn5kKUxqiyUCgY61x2lYHy6mphb9wQ1RH3rGZnk=;
-	b=3/XY+l9PKZDD7C+uZmZpOzcgwxolUh9ogDQXNv6u9nBWaUqW2cyUja4baRVyIPNZW0Ju
-	 h3LyJU5YNSDs5fXuClIC+Q27GF86cQuPTjtJarFMqK1rk3vMF8G2kbNN11Z9Xr0bSHM8Z
-	 5W6/1XBtL4IIu/LYxCF2mssXk5mQ5Uvtyt00Fv81g6O4d6pFZ+2e8T4RsHuu5nW3KQ3fy
-	 Y2CJQ2aWjN8u3/2KAblXMhESywxcpozGJ7DVpnZgr6DN1S6QY4VmykqgDvtImvBBI8Wyc
-	 t1E3tNm7NkQzvvApEcaxan0u5XSykms5kOo1b2b70tEWiSyGXF0nRHxaG6mR12X+h2Q==
+	bh=UZ5RvGbjUM6PxYAR+q5uAuF6e3VkWHnjUNXxD8bqask=;
+	b=tipA297QeIfdZeAHwaqyvxAl/gErJQ1Hnv3lM0lf4Hcrvh79Cw6OWxpN6rGgEaHnuM6o
+	 2C9j9OpPqQG4xo5Hb3J4SDerGIoxwGgDa4UMwKrWOvo5FTbZRd77l1s/OOxqWmd95Vk6K
+	 yTX+tD5NBaXlsshY+fmmQ1ru29K/PI/K2M72eKrEe//KNIoyycJMcBanvM45mkQKufnYC
+	 jNCFmN/Vp+hUQG/nnVHQrIgWuV+yJihd1hBTIreC3FnOH5YZ45+gmtfoAbVa/XuhBFmGR
+	 mT25YayKn+xx/1bvwE0yyGY5k9rvURCb7sE+Zc8irUFRNr+aVJFVnQsL3d0gdH/GXCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YGG965le;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IDNg5YtM;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UvUNMzYS;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jkLQIq9G;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A5F606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A5F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E83606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:48:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E83606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YGG965le;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IDNg5YtM
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UvUNMzYS;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jkLQIq9G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796827682;
+	s=mimecast20190719; t=1796827720;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qUSLpn5kKUxqiyUCgY61x2lYHy6mphb9wQ1RH3rGZnk=;
-	b=YGG965lejQAyWEs4PJkJvdJ3n4qCiD1A6Dwhk2MseFrBl0N6uBFcnRZ/n+xlNfqlNT88Zb
-	pRHyOPUvMURvyaMZYMXpCdQ0xLzS1ZUOQwhTP3ZsMmXUqko+wajsDGX4DEglD6TLkFyF0t
-	qXT6qf3Qxgy7JaJlTKM38d9CsO9oaNA=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=UZ5RvGbjUM6PxYAR+q5uAuF6e3VkWHnjUNXxD8bqask=;
+	b=UvUNMzYS2dHvaqyrdtK4A+lzpDN07fZM6lsn/E1tuMlhMf7fXE21fcr8zT2CrG3e/4uLMZ
+	An/ODulFDQP8lXSob1IF5uasVITSrD8Dq3bLC/AjmKLMKqnJx7ic7ojBAVB31JqM0i7pMi
+	WjAL0/oD14ERYQK1pEv8e1BUbR5dPHk=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-28-sXGZhLJ7PXaqvd1ENW135g-1; Wed, 9 Dec 2026 14:48:00 +0000
-X-MC-Unique: sXGZhLJ7PXaqvd1ENW135g-1
-X-Mimecast-MFC-AGG-ID: sXGZhLJ7PXaqvd1ENW135g_1796827679
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a16dc2323cso8954075e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:48:00 -0800 (PST)
+ us-mta-647-09wCUObxOAexGxiH5MyPSQ-1; Wed, 9 Dec 2026 14:48:37 +0000
+X-MC-Unique: 09wCUObxOAexGxiH5MyPSQ-1
+X-Mimecast-MFC-AGG-ID: 09wCUObxOAexGxiH5MyPSQ_1796827715
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc07bcb7ebso6643465e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:48:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796827679; x=1797432479; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796827715; x=1797432515; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qUSLpn5kKUxqiyUCgY61x2lYHy6mphb9wQ1RH3rGZnk=;
-        b=IDNg5YtMLYGCLSAO9FRnBJX0saOPyw72IogEKs+mD3iIZ9p+9cw6fGsUogEurnm9Z/
-         BTIxKh9gORVPw0Id0cUluFRFV/dZERgfwMBmPlGjRI3Qi9LV+328EbbZqCoVOpRWqwL5
-         vUEbz8R57ltDUTo1gik4475dkAToKK0XDDX2X6tRe6NzB/m/SmfglbTF4hrWx/8z/lPh
-         yWy4utwqF+M9sd9+ncn5REgQe1FwOb56gZcyAtN2ar4tbn6JHh//DIO68okNPUDz7pkG
-         +R24D42Tn78n/Cp5eMFHLPU3uElYWY246H54uzf6VemLW+1JcL7DL8VKi7VQ0eZJ78Lh
-         ykUA==
+        bh=UZ5RvGbjUM6PxYAR+q5uAuF6e3VkWHnjUNXxD8bqask=;
+        b=jkLQIq9GD1Tu+Md+rsJb//h2FRB9ZBVxdv82ZmKEx00qJ8vNqmegZH6xQBIIHz6vnk
+         N0M/7YwrQJrgQDH8A/eRl/ituGDdjjTuEIsM/gCoZ4jXMvCxAHtdBkIPjKyAavGf1atV
+         A+eO04BjBtaKTgR1NspvD3oAmwGMf1GtdDW/EJONhH6v/chO2T+MVEOxggVrwlLgw9es
+         X6zeExy5rYwX72C9j/tqnq5/ViUnN5oZ4YdRIJ0WPbkepgmusr/lcCL8MzqaxTHq5P8c
+         W6COpriVDDs/q03o2G2HbdmddsjRK9QsU4C6brem77obr2OafXf7eQYZuAThD7bEmFp2
+         Xktw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827679; x=1797432479;
+        d=1e100.net; s=20260707; t=1796827715; x=1797432515;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qUSLpn5kKUxqiyUCgY61x2lYHy6mphb9wQ1RH3rGZnk=;
-        b=oDd2f4anC6t1NEbioYH5A2xj+F/XQyfAcYcfv912cqv0j2xnMCd1bGF0eq/iWkeSPJ
-         LPoygL6edbLVOx4MZhnL9l9YrfPlNPyWoa45qtwOkH5JdFkmkA6gKxneyiLoeAv99KQL
-         BzhiOJK8OUb/N4R/eHJv/OwrazlHf3C77ww8ONem76dRD7lgtsEeJqfTnSnQCdsKbYSD
-         +a82fx09E5v6RaONopAOOon4hh08WjlNM6NGStITYW5Zf21w9fZbAjG1B8TfGcDuqsRB
-         bLBYKM9qTH0W8gryuAnZV2YqWnp2v98IbRXgYYkIgo4i+rKB7IObDRtIU89eSeAcfPxA
-         SAlQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQaRwvUTff9kRgncg5PCmRlYuYXctbRqrJqInT5Auo6jpzT7MAF3rC+p2dEXfiE8900oiBQTo5EeUDPME=@vger.kernel.org
-X-Gm-Message-State: APuU4Z93pJDJV0IUBtpRfrvNXQB+ETecEvW1zQp6VZujs30JGP54NUus
-	Ix9WeNWQaV6C07TscHBk4Sv3Nnfn66G4fVS5hOPyRc0MnEp2J8oCU2xRBiKGPsBXNPWyoDNqvcR
-	BVKoHyuI2CoULHRHR6KarFlP1QYzZkJ9a4IwpiNfyDlXIwgfyNnrxt5h7Y9MryXLwzaLzzWwYHA
-	==
-X-Gm-Gg: AZFdTZf3zqqGHKDu8VhOehk1hJQPLTnz7kFcDu7yanLXvDAN8eYZ5is0XB5ltbBJnk1
-	BFF9NqI3GJf9q7zChFlxPihwnfNaMGJYj8cVsAyzI0mDlVr0ArO8ecghOcOLxymoM9kG6opc/6G
-	hcqewsQwcFKY7Q5xZA2u+qsrokuvTIOVJN5KeQFZB0sd4n4xrbxasUH2CjRrgm79SpCIUk1GjJD
-	3StgVE/vsDqrh834/zsY5BlThZahDe41QpEfhkq3CfrbqUrXs5pjlGZwXNND++Gk6azOjUxyzK3
-	UW9pc/I4onMBaXYDwVbxk0cPEUd6InvoStVXYSHQYYkOMVVbEgR6jYDFNgJDYkw/h/zCHrSYWZd
-	Rwh7nhr51X2A+fR8dBRoiDBwdwZ5YWPm08IipDhnM
-X-Received: by 2002:a05:600c:698c:b0:4bb:ef0d:80ea with SMTP id 5b1f17b1804b1-4bc0ed14adcmr56185975e9.8.1796827678770;
-        Wed, 09 Dec 2026 06:47:58 -0800 (PST)
-X-Received: by 2002:a05:600c:698c:b0:4bb:ef0d:80ea with SMTP id 5b1f17b1804b1-4bc0ed14adcmr56185645e9.8.1796827678183;
-        Wed, 09 Dec 2026 06:47:58 -0800 (PST)
+        bh=UZ5RvGbjUM6PxYAR+q5uAuF6e3VkWHnjUNXxD8bqask=;
+        b=t1wv4iNNS7ccXwh/SAFkNiDr0TSIwvD0N0qJvdqSqrRF2VI+7CPhVnDqGpsETltseK
+         qQWZOLFr6iuNwIYcNbwhooJSqXNpstMoHzlRgvQ5H2P/kmzC8sFD3C4uysfpMZCeiYQE
+         RD6DWZe4b9Skzv0HmL8xscmnwREC3hfU2qgeCBsN4aGzATF2NQFZg5I8PG8G/FuxJ4WH
+         rJdO4VxSdVtxIJUuJ0kk82qV9as8pP/qNBuBsAauu5MdiLlZBSgrtl7mhAtxiaNWPtPi
+         ncBBX/Wnmr0J7cn3E+z/wFGqw1PHBGvBnpusR1tKCrbO6DwKCCbepTG1Uq30UVSBzQvM
+         6byw==
+X-Forwarded-Encrypted: i=1; AL+hErHuunueB3/rR8fY/8GCWoNlQLErulN2AmIb4NpQ/hLCiujX1h9VgK58ofw1ZmON01YxZROWMh05MnO9hRc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91UmWXalHxiLnVd2KBFrRk7TVUMUIv8Sj0EG8gNQl+xv0WggAC
+	OwJvKEsZt5/C8Od+l+zuuiEJ9IwGnHU1bP/AEc8HnSC6rmOviKIOGC3ehqS2Yk9u9Rqk7fliKcz
+	v/XqhckwYU8yVT8MMNcywnAP9eLE486apBIEK5gnfmUQgprnOWJuc+mcRmTzkBn1JiA==
+X-Gm-Gg: AZFdTZeWTCPlVhS9F0U8dwrtrtTUDvz238wiZKe3JJI3AVZYcUs5MlG+Ss2rHl0FTeR
+	aDxCE4Ew0z65RUPUj+Ni88a2sWz/3ko7xl2Ze5Z7gpPXLTUufnfoVP7pdxOa97xYCZzRHMiglNT
+	sz+cP5sfDqtOstVWIfxe6e+hB+ZUVyNtzPUGLDWgqw3GTuFqIIvMwHNng26N8dtkyG7ybSYYnCx
+	FKCBAnjmmfjSjWUhHCo9VzDQ0KxEQ4uUjQ8Q1D1yFSTa8fF4YT+55qLeqaqV5PwyWUce86wWOap
+	D/8oFR+WsO9az3JtlH2jT8HmwU4mLyK7THeZK7k359XNVG7QTdgtc3RebS8CXnq4XlW2PN04B4r
+	vh/KcaZ/+NKkwh+bOQuv2wIY0Nct1hyC6YkVuHz7t
+X-Received: by 2002:a05:600c:354c:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc0ed1c1d4mr58569205e9.8.1796827715347;
+        Wed, 09 Dec 2026 06:48:35 -0800 (PST)
+X-Received: by 2002:a05:600c:354c:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc0ed1c1d4mr58568815e9.8.1796827714738;
+        Wed, 09 Dec 2026 06:48:34 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11c83ca8sm40450195e9.1.2026.12.09.06.47.56
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11c83dacsm35585895e9.2.2026.12.09.06.48.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:47:57 -0800 (PST)
-Date: Wed, 9 Dec 2026 09:47:55 -0500
+        Wed, 09 Dec 2026 06:48:34 -0800 (PST)
+Date: Wed, 9 Dec 2026 09:48:31 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
-To: physicalmtea <physicalmtea@gmail.com>
+To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 Cc: amit@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] virtio: console: fix use-after-free after failed restore
-Message-ID: <20261209094722-mutt-send-email-mst@kernel.org>
-References: <20260416233753.134082-1-physicalmtea@gmail.com>
+	rusty@rustcorp.com.au, virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] virtio_console: don't leave dangling virtqueues after a
+ failed restore
+Message-ID: <20261209094812-mutt-send-email-mst@kernel.org>
+References: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,183 +118,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20260416233753.134082-1-physicalmtea@gmail.com>
+In-Reply-To: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
 
-On Fri, Apr 17, 2026 at 07:37:53AM +0800, physicalmtea wrote:
-> From: JiaJia <physicalmtea@gmail.com>
+On Wed, Dec 09, 2026 at 03:10:29PM +0800, Mingbing Zhai wrote:
+> virtcons_freeze() tears down the virtqueues with remove_vqs(), but the
+> ports and the portdev keep their queue pointers.  When
+> virtcons_restore() then fails in init_vqs(), the driver stays bound and
+> the pointers keep referencing the freed queues: closing a port sends a
+> control message through portdev->c_ovq, unbinding the device drains the
+> queues again through get_inbuf() and reclaim_consumed_buffers(), and
+> remove_vqs() itself is called a second time, freeing portdev->in_vqs and
+> portdev->out_vqs again.
 > 
-> virtcons_freeze() tears down the virtqueues through remove_vqs(), but
-> remove_vqs() only deletes the virtqueues and frees portdev->in_vqs and
-> portdev->out_vqs. It leaves port->in_vq, port->out_vq, portdev->c_ivq,
-> and portdev->c_ovq pointing at the old queues.
+> Clear the queue pointers along with the teardown, make remove_vqs() a
+> no-op once the queues are gone, and let the buffer paths return empty
+> instead of touching a freed queue.
 > 
-> Those stale pointers survive a failed restore:
-> 
->   virtcons_freeze()
->     -> remove_vqs()
->        -> del_vqs()
->           -> vring_del_virtqueue()
->              -> kfree(vq)
-> 
->   virtcons_restore()
->     -> init_vqs()
->        -> virtio_find_vqs()
-> 
-> If init_vqs() fails, virtcons_restore() returns without rebinding the
-> per-port queue pointers. Later get_chars(), __send_control_msg(),
-> control_work_handler(), get_inbuf(), reclaim_consumed_buffers(),
-> __send_to_port(), fill_readbuf(), and splice_write can still reach those
-> cached pointers and trigger a use-after-free or Oops.
-> 
-> A fault-injection-assisted hibernation run that forces init_vqs() to
-> fail reproduces this as a KASAN slab-use-after-free in
-> virtqueue_disable_cb() from virtcons_freeze() on the subsequent PM
-> path.
-> 
-> Clear the cached virtqueue pointers when queues are deleted, guard the
-> direct queue users that can still run after a failed restore, and make
-> queue-less open/write paths fail immediately instead of sleeping or
-> succeeding against a broken port state.
-> 
-> Signed-off-by: JiaJia <physicalmtea@gmail.com>
+> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 
-Seems way too intrusive. No simpler way to handle this?
+Quite intrusive.  A simpler way to handle this?
 
 > ---
-> Runtime evidence from a fault-injection-assisted hibernation run that
-> forces init_vqs() to fail with -ENOMEM:
-> 
->   virtio_console virtio1: virtcons_restore: init_vqs failed: -12
->   virtio-pci 0000:00:02.0: PM: failed to thaw: error -12
-> 
->   KASAN report: slab-use-after-free in virtqueue_disable_cb+0x20/0xb0
->   Read of size 4 at addr fff000000417c848 by task virtio-console-/1
->   The buggy address belongs to the object at fff000000417c800
->     which belongs to the cache kmalloc-256 of size 256
->   The buggy address is located 72 bytes inside of
->     freed 256-byte region [fff000000417c800, fff000000417c900)
-> 
->   Call trace:
->     virtqueue_disable_cb+0x20/0xb0
->     virtcons_freeze+0x1f8/0x208
->     virtio_device_freeze+0x98/0xd0
->     virtio_pci_freeze+0x28/0x60
->     pci_pm_freeze+0x94/0x1a8
->     dpm_run_callback+0x118/0x4e0
->     device_suspend+0x210/0xa40
->     dpm_suspend+0x258/0x628
->     dpm_suspend_start+0x78/0x88
->     hibernation_restore+0x28/0x188
->     load_image_and_restore+0xd0/0x118
->     hibernate+0x2cc/0x430
-> 
->  drivers/char/virtio_console.c | 57 ++++++++++++++++++++++++++++-------
->  1 file changed, 46 insertions(+), 11 deletions(-)
+>  drivers/char/virtio_console.c | 32 +++++++++++++++++++++++++++-----
+>  1 file changed, 27 insertions(+), 5 deletions(-)
 > 
 > diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> index 9a33217c6..05887bdb5 100644
+> index b1b1aaf43e07e..4c3aba0b82b3b 100644
 > --- a/drivers/char/virtio_console.c
 > +++ b/drivers/char/virtio_console.c
-> @@ -464,6 +464,8 @@ static struct port_buffer *get_inbuf(struct port *port)
->  
+> @@ -478,6 +478,8 @@ static struct port_buffer *get_inbuf(struct port *port)
 >  	if (port->inbuf)
 >  		return port->inbuf;
+>  
 > +	if (!port->in_vq)
 > +		return NULL;
->  
 >  	buf = virtqueue_get_buf(port->in_vq, &len);
 >  	if (buf) {
-> @@ -547,6 +549,8 @@ static ssize_t __send_control_msg(struct ports_device *portdev, u32 port_id,
+>  		buf->len = min_t(size_t, len, buf->size);
+> @@ -559,6 +561,9 @@ static ssize_t __send_control_msg(struct ports_device *portdev, u32 port_id,
+>  	if (!use_multiport(portdev))
 >  		return 0;
 >  
+> +	if (!portdev->c_ovq)
+> +		return 0;
+> +
 >  	vq = portdev->c_ovq;
-> +	if (!vq)
-> +		return -ENODEV;
 >  
 >  	spin_lock(&portdev->c_ovq_lock);
->  
-> @@ -583,8 +587,8 @@ static void reclaim_consumed_buffers(struct port *port)
->  	struct port_buffer *buf;
->  	unsigned int len;
->  
-> -	if (!port->portdev) {
-> -		/* Device has been unplugged.  vqs are already gone. */
-> +	if (!port->portdev || !port->out_vq) {
-> +		/* Device has been unplugged or the queues have been torn down. */
+> @@ -600,6 +605,8 @@ static void reclaim_consumed_buffers(struct port *port)
+>  		/* Device has been unplugged.  vqs are already gone. */
 >  		return;
 >  	}
->  	while ((buf = virtqueue_get_buf(port->out_vq, &len))) {
-> @@ -603,6 +607,8 @@ static ssize_t __send_to_port(struct port *port, struct scatterlist *sg,
->  	unsigned int len;
->  
->  	out_vq = port->out_vq;
-> +	if (!out_vq)
-> +		return -ENODEV;
->  
->  	spin_lock_irqsave(&port->outvq_lock, flags);
->  
-> @@ -684,7 +690,9 @@ static ssize_t fill_readbuf(struct port *port, u8 __user *out_buf,
->  		spin_lock_irqsave(&port->inbuf_lock, flags);
->  		port->inbuf = NULL;
->  
-> -		if (add_inbuf(port->in_vq, buf) < 0)
-> +		if (!port->in_vq)
-> +			free_buf(buf, false);
-> +		else if (add_inbuf(port->in_vq, buf) < 0)
->  			dev_warn(port->dev, "failed add_buf\n");
->  
->  		spin_unlock_irqrestore(&port->inbuf_lock, flags);
-> @@ -777,6 +785,9 @@ static int wait_port_writable(struct port *port, bool nonblock)
->  {
->  	int ret;
->  
 > +	if (!port->out_vq)
-> +		return -ENODEV;
-> +
->  	if (will_write_block(port)) {
->  		if (nonblock)
->  			return -EAGAIN;
-> @@ -786,8 +797,8 @@ static int wait_port_writable(struct port *port, bool nonblock)
->  		if (ret < 0)
->  			return ret;
->  	}
-> -	/* Port got hot-unplugged. */
-> -	if (!port->guest_connected)
-> +	/* Port got hot-unplugged or lost its queues. */
-> +	if (!port->guest_connected || !port->out_vq)
->  		return -ENODEV;
->  
->  	return 0;
-> @@ -919,6 +930,8 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
->  	 * regular pages to dma pages. And alloc_buf and free_buf must
->  	 * support allocating and freeing such a list of dma-buffers.
->  	 */
-> +	if (!port->portdev || !port->out_vq)
-> +		return -ENODEV;
->  	if (is_rproc_serial(port->out_vq->vdev))
->  		return -EINVAL;
->  
-> @@ -1039,7 +1052,6 @@ static int port_fops_open(struct inode *inode, struct file *filp)
->  		ret = -ENXIO;
->  		goto out;
->  	}
-> -
->  	/* Allow only one process to open a particular port at a time */
->  	spin_lock_irq(&port->inbuf_lock);
->  	if (port->guest_connected) {
-> @@ -1047,6 +1059,11 @@ static int port_fops_open(struct inode *inode, struct file *filp)
->  		ret = -EBUSY;
->  		goto out;
->  	}
-> +	if (!port->in_vq || !port->out_vq) {
-> +		spin_unlock_irq(&port->inbuf_lock);
-> +		ret = -ENODEV;
-> +		goto out;
-> +	}
->  
->  	port->guest_connected = true;
->  	spin_unlock_irq(&port->inbuf_lock);
-> @@ -1141,7 +1158,8 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size_t count)
+> +		return;
+>  	while ((buf = virtqueue_get_buf(port->out_vq, &len))) {
+>  		free_buf(buf, false);
+>  		port->outvq_full = false;
+> @@ -1193,7 +1200,8 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size_t count)
 >  		return -EPIPE;
 >  
 >  	/* If we don't have an input queue yet, we can't get input. */
@@ -303,80 +186,67 @@ Seems way too intrusive. No simpler way to handle this?
 >  
 >  	return fill_readbuf(port, (__force u8 __user *)buf, count, false);
 >  }
-> @@ -1666,6 +1684,8 @@ static void control_work_handler(struct work_struct *work)
->  
->  	portdev = container_of(work, struct ports_device, control_work);
->  	vq = portdev->c_ivq;
-> +	if (!vq)
-> +		return;
->  
->  	spin_lock(&portdev->c_ivq_lock);
->  	while ((buf = virtqueue_get_buf(vq, &len))) {
-> @@ -1869,7 +1889,11 @@ static int init_vqs(struct ports_device *portdev)
->  
->  free:
->  	kfree(portdev->out_vqs);
-> +	portdev->out_vqs = NULL;
->  	kfree(portdev->in_vqs);
-> +	portdev->in_vqs = NULL;
-> +	portdev->c_ivq = NULL;
-> +	portdev->c_ovq = NULL;
->  	kfree(vqs_info);
->  	kfree(vqs);
->  
-> @@ -1882,6 +1906,7 @@ static const struct file_operations portdev_fops = {
->  
->  static void remove_vqs(struct ports_device *portdev)
->  {
-> +	struct port *port;
+> @@ -1955,6 +1963,9 @@ static void remove_vqs(struct ports_device *portdev)
 >  	struct virtqueue *vq;
+>  	bool multiport = use_multiport(portdev);
 >  
+> +	if (!portdev->in_vqs)
+> +		return;
+> +
 >  	virtio_device_for_each_vq(portdev->vdev, vq) {
-> @@ -1892,9 +1917,17 @@ static void remove_vqs(struct ports_device *portdev)
->  			free_buf(buf, true);
->  		cond_resched();
+>  		struct port_buffer *buf;
+>  		unsigned int len;
+> @@ -1980,6 +1991,8 @@ static void remove_vqs(struct ports_device *portdev)
+>  	portdev->vdev->config->del_vqs(portdev->vdev);
+>  	kfree(portdev->in_vqs);
+>  	kfree(portdev->out_vqs);
+> +	portdev->in_vqs = NULL;
+> +	portdev->out_vqs = NULL;
+>  }
+>  
+>  static void virtcons_remove(struct virtio_device *vdev)
+> @@ -2203,7 +2216,7 @@ static int virtcons_freeze(struct virtio_device *vdev)
+>  
+>  	virtio_reset_device(vdev);
+>  
+> -	if (use_multiport(portdev))
+> +	if (portdev->c_ivq && use_multiport(portdev))
+>  		virtqueue_disable_cb(portdev->c_ivq);
+>  	cancel_work_sync(&portdev->control_work);
+>  	cancel_work_sync(&portdev->config_work);
+> @@ -2211,12 +2224,14 @@ static int virtcons_freeze(struct virtio_device *vdev)
+>  	 * Once more: if control_work_handler() was running, it would
+>  	 * enable the cb as the last step.
+>  	 */
+> -	if (use_multiport(portdev))
+> +	if (portdev->c_ivq && use_multiport(portdev))
+>  		virtqueue_disable_cb(portdev->c_ivq);
+>  
+>  	list_for_each_entry(port, &portdev->ports, list) {
+> -		virtqueue_disable_cb(port->in_vq);
+> -		virtqueue_disable_cb(port->out_vq);
+> +		if (port->in_vq) {
+> +			virtqueue_disable_cb(port->in_vq);
+> +			virtqueue_disable_cb(port->out_vq);
+> +		}
+>  		/*
+>  		 * We'll ask the host later if the new invocation has
+>  		 * the port opened or closed.
+> @@ -2226,6 +2241,13 @@ static int virtcons_freeze(struct virtio_device *vdev)
 >  	}
+>  	remove_vqs(portdev);
+>  
 > +	list_for_each_entry(port, &portdev->ports, list) {
 > +		port->in_vq = NULL;
 > +		port->out_vq = NULL;
 > +	}
 > +	portdev->c_ivq = NULL;
 > +	portdev->c_ovq = NULL;
->  	portdev->vdev->config->del_vqs(portdev->vdev);
->  	kfree(portdev->in_vqs);
-> +	portdev->in_vqs = NULL;
->  	kfree(portdev->out_vqs);
-> +	portdev->out_vqs = NULL;
+> +
+>  	return 0;
 >  }
 >  
->  static void virtcons_remove(struct virtio_device *vdev)
-> @@ -2094,7 +2127,7 @@ static int virtcons_freeze(struct virtio_device *vdev)
->  
->  	virtio_reset_device(vdev);
->  
-> -	if (use_multiport(portdev))
-> +	if (use_multiport(portdev) && portdev->c_ivq)
->  		virtqueue_disable_cb(portdev->c_ivq);
->  	cancel_work_sync(&portdev->control_work);
->  	cancel_work_sync(&portdev->config_work);
-> @@ -2102,12 +2135,14 @@ static int virtcons_freeze(struct virtio_device *vdev)
->  	 * Once more: if control_work_handler() was running, it would
->  	 * enable the cb as the last step.
->  	 */
-> -	if (use_multiport(portdev))
-> +	if (use_multiport(portdev) && portdev->c_ivq)
->  		virtqueue_disable_cb(portdev->c_ivq);
->  
->  	list_for_each_entry(port, &portdev->ports, list) {
-> -		virtqueue_disable_cb(port->in_vq);
-> -		virtqueue_disable_cb(port->out_vq);
-> +		if (port->in_vq)
-> +			virtqueue_disable_cb(port->in_vq);
-> +		if (port->out_vq)
-> +			virtqueue_disable_cb(port->out_vq);
->  		/*
->  		 * We'll ask the host later if the new invocation has
->  		 * the port opened or closed.
 > -- 
-> 2.34.1
+> 2.43.0
+> 
 > 
