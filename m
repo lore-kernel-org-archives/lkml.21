@@ -1,106 +1,150 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802847;
-	b=sO4lgOy0+RhnZqDrZR/UQfu9bDOjbGe4XvRSBRiZm5hiAmgJDxnHCiAwoWYJHMmD9B+B
-	 NrlsnAJJa4sMvcQabDkd+xKI2XCp1ScNcEBspoSsHuvFdHUlb5GKnq4N7mOSXpCyyd9q7
-	 vHMGZSwya8JlKjaZ0UtoLEm9YS5IPLKTwjZGY3c/y/4YJhX+aMKu589s96/fq4281Ow7W
-	 VL94kYR3KhcEqm+xMa0fv26UgB3htOItBZA+r2qODd02M48G0q6kyKd7c1zPmPcDvcEKd
-	 TSAZ6bMmDxdW2GL3EBagd1OII5FBE5lsOAV/nRPOv+0Fs7CXmtd++JcyWhjb/Ox4eYg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802847;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fZ7/YkZFJAOrydeVv+OWqpIdRCrN6n2gevjKV76/G8I=;
-	b=Ww4KOD0/j12CH/HA9k4/GsXI0032IwiTkEIO/hHNfrhg7hiMQMEFO5Ww29lyjNd2u/UC
-	 eqyuYO1l+2ZitQClGq+Y0GGczCvtZ002wqW2sB8gIvVyMt4Ng+HIo++8LjHm8tcg1FKe0
-	 Qg62lUIEBTVM31DGWpsu9x35a/gaaEAxjIIC5w5w5PJ0bPOBB5JKg2EdMVH42Mk7ESuBa
-	 kZaZCqEGo2GS6JMVUYO+ErUlL/kILuYFkY7e9V7P7S6FmEVGJYQMY1QuxR9ae6ahkcKnG
-	 xaj6nv91hXM4BmItWOnSmCdI5z2rEbacQU66+7VLkFtEtK1mL6LbBfDBrWn6MU+GjKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMiensC1;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796802874;
+	b=lDXNj3q0xENOQS7+W3cPpkwg5OfnCFJ/+X3HOSlpWiXzTRSyh3k9dAcGzJsCXrJfhbfg
+	 9JwKDMkp1Cuw6uMrDSAjbddn/4MY8JHnq0/8cwN/GrYXM404vZh2bHiPViWAXgP4sx8fR
+	 e4lGOevRtJ4Gt/RZwtue+44W1pXV71FT11t0Gm9yvQSHKVgdiTbqcSaSGSoTKvCWi7O/a
+	 mNlFdylH4EqG5uDXMAk+PR3zmKt0miMGeh5FE1cxRM4PD5/ddFo1Qs4xNQHcVRFRPE8VM
+	 lubn8UAEkEVuKqFWuGU/tcjErcS+gHAiwq1dJyXROmz3DGqdQtGiQVy1oHO2J9consg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802874;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hQkwEje80y/W7+Thn+wBrv51CsxaC9nfbFsMG0BxiZs=;
+	b=M53IuGMDsCVq8k8/MRZycjK3GG5WOXxAZQTNVjK7Y3ez3VtsqaicKaUIIxGWKngBjrBo
+	 cZ0ighm3KLKs37aIV1qTh2OdebphDSJh10ICjeBAfq5hE8P9ITJZh0NTUxFu3UAH3FAiq
+	 JhSX2mML5tYmDoIFOw3DWccPvHdtcVk3U6xP6O/k/Pd8CrNe1AHvR2mxWOsjnNnJTXX2q
+	 bOwz9ienfeoIYTjNli+vE4pyuwq9FchyDzahq5iorToEi4hK+zevVllcfDgWBz5Q6/Bne
+	 2dtNaCLoxBZqqO3GD3RKrd+GoaFNk+5vmOP57rK7PwlATfi7DuSb/TMcCiBIlCcJ+tA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=XeDzVI52;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.66
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013066.outbound.protection.outlook.com [40.107.162.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20613606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20613606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 400E9606A31D;
+	Wed,  9 Dec 2026 07:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 400E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMiensC1
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38190551625so978551eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:54:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796802846; x=1797407646; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fZ7/YkZFJAOrydeVv+OWqpIdRCrN6n2gevjKV76/G8I=;
-        b=NMiensC11KjhbD4TmGx/Ixgp/d44aMM8Lc8uDWc2J6zBloNEyxxWqhmg8w+us387Bn
-         7cm1EzO0awNVkxQFvCFZYUvboulFL0Kt2s0P0ROyU+iU4AKTkYmqKtvrmR8zmaOXz3Ui
-         8IQXD84eHCnAUB8dZFblE8WyXOxiqR6B4GboRJXTIRCdJSlPd/Gqc+p9Ta5gYfVeY21c
-         IN1T/q06WXR87cPaE+RDdy3U0QCRCgqPI3oZF9Ub/jdUM6yjL31aca49py3283VrHktV
-         N2RsqaLLrVwhuMr7GRoHQtZMVVeDCO82B/Ngt06bDGHzBby2cRpPwb/YMWbX2lKwX3cA
-         wV5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796802846; x=1797407646;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fZ7/YkZFJAOrydeVv+OWqpIdRCrN6n2gevjKV76/G8I=;
-        b=smIWdFNqvAFgmJOUvZOe7yPi7juAhE0JTGFBjlWOLwdezHeuFEDxxLxX1Nb7HhAZI0
-         2ibkq45JfMbiBh4ILZcdkC4ZZVj/g2m5ijqWi+Uk+XQpCI+DvtC+L8QI+ALgcxjRo98m
-         F/lv6zW8oOYgOIE9rCJ7AKoFDo52AA/0arPbFZ8KFWMPnHZ1JxJmVp1J7e6AmjSi1DqX
-         qEEuArIlMStMy3e6XTP4Gr0QfKp+0n7KpSL5JlGBtOgp+k/vESBewiOx3sfB4DkS7hwo
-         emgPDDwAPfv112jhmFw8jwRqM9k4A0HRLITEHVR0ucL8aigj+SiDUhZMjNggvb2tX4hg
-         GrnA==
-X-Forwarded-Encrypted: i=1; AL+hErGjNvyvuWVFvAGXCHiG1FcE1TuuiUmCkeby52NzHdxQRiW7StuJDDIH/2hhEtYxB3gDcbYNTpwuIgru2Ao=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fwApc4ZzQGn34SFzo8IxnZb40KW6Oc59gLa6Optxt+6g3OsYP
-	Ae9Bbba2WbzA2n9FWFEHTDVWCrpi1wpG+C72zNWfTrU84doYBnHF9rVk/gOpzZsg
-X-Gm-Gg: AZFdTZd655AzKHAa0cpD89Wiq7HYfheiCzBkVj6oywUl3TfUSSu/JTcZ4Q1oZ2kYtGe
-	zexCguZWrOzHieBhySQO4K3mGXfwpwTnyAG6dB4IVvze1H+CHX/wwYYqEDmFG5xnwZSAjHSpV7e
-	Yn82YzUOcgNeWcQ3YPHVg/USGFKKnxYKJDL0lL/znE1OwBaqxc4mGkk8zkG2RkB73RnQSfLEY5N
-	KTQrZTVX2w7JbbpLeNQ3KtExKiscEMX1w9Uk4p2R86LTR9pa8Nv7HBdmfELQCFwKPEZ67tkTSvD
-	6sZHO3YNWeUmZP8uYWixruASAQOzVRh8PO1nSA9zXbI9BDI4hxGXwGSOT6Dzpmlf3yuoLOhm4tr
-	Q+FzXQpo2HrELM2nC1H8+xdd55SmfkirH0zQGaselOKUk4B1moVuviqt+LmuYQMmuEJ2f+9ybV3
-	ENvbN04olx0JCIGw/lm0jdGxgKOyvV5R/oWFxm99jhAKZOrKPedlcnGbNFiBsOWr8dpQZRPn64j
-	t13+qkUPO8mbxTPlevraKdTEUms2eJmcaAFH6Xv2jbqpUMsnrLZ13GMvX+7PXxmIdpSPyiKiVkr
-	1kp/ujoK6YF2CHwSsHvMeYl1VfIOVcFdbEZRQFy28zwjSGlod8x3GbQOQe5daiQWkEQHoY6Y2O8
-	=
-X-Received: by 2002:a05:7022:3f0e:b0:1b5:f27a:da42 with SMTP id a92af1059eb24-1b5fe8350a3mr1705447c88.14.1796802846222;
-        Tue, 08 Dec 2026 23:54:06 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe684a79sm5136082c88.9.2026.12.08.23.54.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:54:05 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Simon Glass <sjg@chromium.org>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Vladislav Leonov <vlad@zlab.su>,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v4 1/4] dt-bindings: soc: rockchip: grf: Add RV1106 compatibles
-Date: Wed,  9 Dec 2026 07:53:44 +0000
-Message-ID: <20261209075347.1336619-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <921eb4d5-d625-4fb2-815b-b50f0d63a8a5@kernel.org>
-References: <20261208165948.1280063-1-weihong.guan@gmail.com> <20261208165948.1280063-2-weihong.guan@gmail.com> <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org> <921eb4d5-d625-4fb2-815b-b50f0d63a8a5@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=XeDzVI52
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FLQm5nVN7s8FT+hndG4QEbVGykUuVmxdc4kKlv0KthP1f11r47x+p2ypV3wuVg1HLXhpJ4zjlV3u/uu82U30A/xAj9ux0hi/f4Xc/+sC36TXsz/sSV+gDwxMixlCEZqOrRE6DlC3naZCP2yf8s0DNAenJsFZ8JHbbxZuDON4eV1dDld928X5hsvm9Qw6nPAoYCMYRvHW8uOk+V9powRxlwcbXJ23SXWJLsH6+tf0On1hhtOGa4u7hi8Dtfp3AUE8H0zI23r/LaONx3B+NVKEhgIGR+wnnJXiuhsHIcgRr7FY2ue6YXdKrTD0zaiREHjCAAo8qK6+zntOh1SkSdxlLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hQkwEje80y/W7+Thn+wBrv51CsxaC9nfbFsMG0BxiZs=;
+ b=mJq7tV3KbqyLXBF5aHyyeOsEfUNg4Lh1BeNWtZBQi4IepClG26UgfgildyE2K1zs5Gupj+K9Vq7TtRoxSppVAQVbAzL92k6bLicxYo7mdNnJiyJKO2E1hblQXmb1BpXB9BUMiaVoDzX6mc5OPfdeWfkwvYFOYBJkStKLgZOVEx0F584hXUvbTZZqRDVrST0hr35XMUZVoTgrjdpaBvhmZPoN2o0qRa69jvA7YSyIWiuG2X9IQUUjX4G0tkaRYFyxj/Bj0t1EPbmXO7k1ghFtDiI6XXi3G+Le8huJsxTCjhjYx7792x84bMZEVLtrMQnuk/+WzzoKDejGkRK2crYzUg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hQkwEje80y/W7+Thn+wBrv51CsxaC9nfbFsMG0BxiZs=;
+ b=XeDzVI52gXvda0ECsQ30YgNKsZvd02PzVIwEKDsaxqA7F3heiQdboh3wEUWYLL9o+267mXcJ658AQi1L9hylTcuzrvyCI6EyxtE7lLeEWQsfwFL2AnMuARX+Jcg+jNrZ/Oqg1bSfxLilQ0s35y9m/R/canXZ2RsPoaiRH2THGLs/OG1shAy4ne1p0Zh7NymdSVEKIRSuWV+mBW/Y1hwZTNYMp2tskgpp25iwUIre/QpVYuTGAYa0KietTVYAZz1fi5kDZ5Qmcezh48vjPk7FHB09sjiXkkgPgGENo+z1g0g2J2aB/i32FR7BBrpHXI0LrirDcgemfl4zDhVl5KI/Dg==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by GVXPR04MB12158.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 07:54:28 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 07:54:28 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: Yaohan Li <shunsheng1218@gmail.com>
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li
+	<frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran
+	<richardcochran@gmail.com>, "imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses
+ when PTP clock is disabled
+Thread-Topic: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses
+ when PTP clock is disabled
+Thread-Index: AQHdhkED4IWTSVtABUaF0vAO11bu/LdUCsdIgAAsKfA=
+Date: Wed, 9 Dec 2026 07:54:28 +0000
+Message-ID:
+ <AS4PR04MB93388C602C9956393B26A6BB88552@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207114906.2893788-1-shunsheng1218@gmail.com>
+ <20261207114906.2893788-3-shunsheng1218@gmail.com> =?utf-8?q?=3CAS4PR04MB93?=
+ =?utf-8?q?38FAA812F9E34DE6F4266588562=40AS4PR04MB9338=2Eeurprd04=2Eprod=2Eo?=
+ =?utf-8?q?utlook=2Ecom=3E?=
+ <179678615615.1325423.16450675304608741878@gmail.com>
+In-Reply-To: <179678615615.1325423.16450675304608741878@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|GVXPR04MB12158:EE_
+x-ms-publictraffictype: Email
+client-request-id: db1b17ae-dccc-4c62-8d5e-a57cd09254ac
+request-id: eda172e8-7a53-47b0-7d82-08df55c9a6dc
+x-ms-office365-filtering-correlation-id: eda172e8-7a53-47b0-7d82-08df55c9a6dc
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|376014|7416014|18002099003|22082099003|38070700021|10067099003|56012099006|261026135527099003|261026121527099003|261021133027099003|261021135927099003|261021130227099003|261026140227099003|261026130827099003|261028144727099003|261022075727099003|261021121427099003|261022115727099003|261022105027099003|261021123027099003|261022113327099003|261102123227099003|261009221227099003|261009223027099003|6133799003|11063799006|4143699003;
+x-microsoft-antispam-message-info:
+ RohyT+vIqHoKiR+ocmoQiV00gmShAGiTEhdoR5bwkRPBjKbEpA97xw+A8XtUSJwJduKo4Yg++CFK6/HvFDdeTBH4aHlSIrtGmDXZVSjk8VdibQFZNFXLvXMqXJM280GER2d/s+cF6Hq/fli9Hd4L1crmf5UaheL0BCMNm+7RchrGz2I4RIG+3LT2uKFbtNJMUKgLvcvGNt9uPsKrzmAguDVXD0WUmN9zD/b1D/6mt/xS2dfQpjXfhqZrO7SmV4uSKwzbzNAKCv5zFWQaIhtSnfY6LbOY31IuVFXZC3qMciadwuKNed+ERPE+48faAzYmzcYfIawHhrx6zi0ZzdrYCMIyiOkqQ47IvBe02alZ0mOQ4XMTPvOibLMZVFVaaXjSNpUeXQHt4dmT6n0u7Cle7ISZD8SUU9E4fAnpruj8HMpl/Z5cqk3E/z/CGpxiXDCPP5vMNKpk0lKPsywrHQfuXDHYfc9z5z56I1BdMfNZXoFWG+qdW2qac5I7HFoL55ukfJr6npq1T0NxpzftfahB22aUx8Ez7FI2nBc0v8kDCk+XEFGsIQsLBDba4uNLLis4OGcL1xTMpJGULuducsAnlSpq4Mwb4eNwib/PdUEfGcAl/HWze/hLVSF/nWu/3N7s4vdySIaXjA7f8rcBXFLMzFcAU314x6dUqvN7r1Y0Wlk=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(376014)(7416014)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261026135527099003)(261026121527099003)(261021133027099003)(261021135927099003)(261021130227099003)(261026140227099003)(261026130827099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022115727099003)(261022105027099003)(261021123027099003)(261022113327099003)(261102123227099003)(261009221227099003)(261009223027099003)(6133799003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?oc5t4UDziAVX7+uMQN36jCuBcXiN5NGcW1QBlJ0u9Iv2Sl6S4wnQ6skseqB/?=
+ =?us-ascii?Q?3pBLHyYlQfz6B1aW4rX9kg0c1V+l7brH9FVrzxRuC22fN18D5xKOgowUhfkf?=
+ =?us-ascii?Q?fD3XCEUPrByx3uLkwGx86vjK7muIooFkfUDfBZRE2qy0dI4l1gx3C+9Oy2BH?=
+ =?us-ascii?Q?Fmb9gvBTdCY/mjpFsdmltcQwJltC3raka4b5pc4NE0BJZ85c///JdqosJlHp?=
+ =?us-ascii?Q?GZgYwhj4AQLfWnlrFEd8pvAX56fBCG/PvruqdBbhW3uMrfEe+XGZguofe37O?=
+ =?us-ascii?Q?tzw9yhPXFRx6fhyNzq4AmR6nGpWOlMG5jkddPzu4S4SE7dTJOchoCjhzdYek?=
+ =?us-ascii?Q?vOA6nDFoIWPf+P37hq5CxSULnxOjbuRp0QSNGJlEF2c+RiVPsC/rSSN9XDwc?=
+ =?us-ascii?Q?Yaxv2zEqPxkI1tKYVFdX/rfu8Jt+m2H0O81iGsDaTgwW/yQ5TOD7HsJslmlM?=
+ =?us-ascii?Q?YWED6Tx96ZvRRZIGZR/lsSsbdGCgw/NdNAV9092bvScUdfSwyt+Jx+5FE7fq?=
+ =?us-ascii?Q?QNWQPbQHEYdjBIGNrvMIgWCMXTyzUY70ibDh48jPhpnGnLH8qq9Zulu0MVvW?=
+ =?us-ascii?Q?zu4HLz6NiHWnfEsJ5cxF/vycSphKIHFB2a6An+bo0jGJVndaOuNUupK4vGOn?=
+ =?us-ascii?Q?DQTpLH3cRMJeDYnI5yO4dK/H2HPQaRyHXYoOwc/HPmIkMeuH7ILIuOcZQ/Lc?=
+ =?us-ascii?Q?GP2ExuURJ5JMpDBiKJ7HrVFVqX/RN0zo0+tp/MBT03Yj1IE6aK48Np5Wn25z?=
+ =?us-ascii?Q?vq3aopuBeYrWR+Mp7CNZj8+kofPEt7rUvtNF0GNQSQDC9vruptgPeobXEXap?=
+ =?us-ascii?Q?CNngEjVDWXfnMsuH8IwA0ctyCKtrxk+kibN/A6HIe8Tt365GN/gXZQ8nLOzL?=
+ =?us-ascii?Q?bu7RYgr5bGP3faVwuV+wlUlCWSU4bMHCNV4vqN760jf6kY12mnd+93nzos5n?=
+ =?us-ascii?Q?BgRhl37oP7FAR4uivrLzNaWN+OaAXLlYZYFxiYFxQYBv7O6lQh6tNwNb3jBy?=
+ =?us-ascii?Q?HOftoVi7caU/6kjmUTOg9DZZ7z1JixaWCY1Nmb9h/DQZUfMqRpEal0CKQKIx?=
+ =?us-ascii?Q?zl8K9nI71f9SXbVFSiECDxU/AXKFLBjdA1ecqpVXihifZvaDytASnAb1A5Wi?=
+ =?us-ascii?Q?PgV6oLhRtsOkeRRbb3ZtodgpNw6UQY3/TMf0qUahmdUgpUo5F1mI8f+gabt5?=
+ =?us-ascii?Q?QXwu7H7ACZpRZqzr/8Eh8UbZ/HVY+Bv2RpWQaTwPpq1Grc7Q1P3IoSF1TbgL?=
+ =?us-ascii?Q?nK3itbwTC2BBOUWSKFBTcXZGs+PnHuIpytbYyxexWOGyqgKCWe7TqOvjhHdJ?=
+ =?us-ascii?Q?3fP3VhnF7Qls4RyxisojjgeB0UibCQBsaIKrG2xu1uRjVvxwbNRh/Ane+gOu?=
+ =?us-ascii?Q?+WbYkkkGE+epEIX58yoYVM7SWWr+qlpPwF0/FjjnggpB0M9C14KRX13Qm4h4?=
+ =?us-ascii?Q?VIxc6eV5GuH/d5OYOUHfPCNLABvR1/1ADBZr72Qhy7XbrU5d6nLSUgtCD/uw?=
+ =?us-ascii?Q?hAf83uj73/z4fPLE6CL0iEw3EUSsbmzgMSa0+m5q39uqcbE+mw9KgEKBm0tG?=
+ =?us-ascii?Q?mU04z8GudSY1tsA47kot11JzhQMe8hy1gLW/xj0x8Lso99/oMyfzi/dyjHsn?=
+ =?us-ascii?Q?RzQ3/PRnYVbBzwQyH8MVFKBzqmwLDcjo3S4nV5rzjiE6aPk18zjIGj+BzlKo?=
+ =?us-ascii?Q?0dUoKKjhCftxEg+VAVYMOx0TOiV9UaOeCuc3PCNtiPYV/ZSu?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,18 +154,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: eda172e8-7a53-47b0-7d82-08df55c9a6dc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 07:54:28.5616
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: woBP8TYcEZ2WYhHxhT2VZNsahZhCe6ApaLlKHvG1ZkbKhQCawmO+8ZGctUVcblJgWxqcb+tgk0aAEVK6EXJfgg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB12158
 
-On 09/12/2026 07:55, Krzysztof Kozlowski wrote:
-> On 09/12/2026 07:54, Krzysztof Kozlowski wrote:
->> Please drop the tag, this did not happen. In the future, please add only
->> applicable tags.
+> In v3 I will use the existing unlock label in fec_ptp_enable() (patch 1/3=
+)
+> and switch fec_pps_interrupt() to spin_lock()/spin_unlock() (patch 2/3).
+> Regarding the IRQ_HANDLED return in fec_pps_interrupt(), v2 already
+> releases tmreg_lock right before "if (pps_enable)" (and before returning
+> IRQ_NONE); I'll make that unlock flow clearer in v3.
+
+Sorry, I misread the code, it would be great to make it clearer, for exampl=
+e,
+by using a goto statement.
+
 >
-> And to clarify - this was completely fake stuff:
-> https://lore.kernel.org/all/20260804083856.11447-1-vlad@zlab.su/
+> For fec_ptp_pps_disable(), the first check avoids canceling perout_timer
+> when the request is already disallowed, while the second handles clock or
 
-Sorry, my mistake: I carried it over from v3 without checking it. It
-will be gone in v5.
+It is pointless, there is still a window to modify ptp_clk_on or pps_enable
+after the check and before the timer is cancelled.
 
-Thanks,
-Weihong
+> PPS state changes during hrtimer_cancel().  Before changing clock-off
+> PEROUT disable to always return 0, could you confirm whether writing 0 to
+> FEC_ECNTRL on FEC_QUIRK_HAS_MULTI_QUEUES parts (e.g.
+> i.MX6SX/i.MX8MQ)
+> guarantees that the FEC_TCSR compare-channel configuration is cleared or
+> disabled?  If so, skipping the MMIO write and returning 0 makes complete
+> sense.
+
+Writing 0 to FEC_ECNTRL only disable some MAC functionalities, it does not
+reset the hardware. I think the best solution is that we need to clear FEC_=
+TCSR
+when the ptp_clk is disabled.
+
+>
+> Separately, Sashiko's review on 2/3 (<sashiko-outbox-256326@kernel.org>,
+> https://lore.k/
+> ernel.org%2Fall%2Fsashiko-outbox-
+> 256326%40kernel.org%2F&data=3D05%7C02%7Cwei.fang%40nxp.com%7C5f3
+> 3776aa11645e28d3408df55a2c59f%7C686ea1d3bc2b4c6fa92cd99c5c3016
+> 35%7C0%7C0%7C639323829721882495%7CUnknown%7CTWFpbGZsb3d8
+> eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOI
+> joiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=3DwLnyzTENeRVv5
+> M12tbv2tshMJjXBukzgDPu9QaNqHpU%3D&reserved=3D0) raised a
+> level-triggered PPS IRQ storm concern: during fec_enet_close() (and
+> fec_suspend()), fec_stop() can re-arm FEC_TCSR via fec_ptp_restore_state(=
+)
+> right before fec_enet_clk_enable(ndev, false) clears fep->ptp_clk_on.  On
+> dual-FEC SoCs sharing clk_ptp (such as i.MX6SX), the closed interface's
+> compare timer may still assert FEC_TCSR.TF if the shared PTP clock remain=
+s
+> running and the channel is not fully disarmed, leaving the level-high PPS
+> IRQ line active while fec_pps_interrupt() returns IRQ_NONE.
+>
+> Before preparing v3 and extending my QEMU tests to model a persistently
+> asserted level-triggered IRQ, which direction would you prefer:
+> 1) Managing the PPS IRQ lifecycle across PTP clock gating and restore
+>    (handling probe, open/close, and suspend/resume balance), or
+> 2) Explicitly disarming FEC_TCSR before clearing fep->ptp_clk_on while
+>    preserving the requested PPS state in ptp_saved_state for restore on
+>    reopen/resume?
+
+I think the second solution is more simple, low risk.
+
+>
+> I will hold v3 until we align on these two points.
+
