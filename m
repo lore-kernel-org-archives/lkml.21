@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836049;
-	b=e+9TGNKfzpgoCKAK1exMv3ZoUWydSxwAy+IDY2G6aTNTgr2B3Y8J05iHUCSSXe84N2TP
-	 1p5+hMLHfDXgJsXt93goeBw5kPiQmSFMORfwvr+z/sAVMQyV1NK11HHCpx2Ulh3ZA9nAK
-	 Gq+r+vqrfqoZ8Xb9kRotrQ88q2Cv+P+rc7gM5KDM/okiqJeY8gpwk+JnFzULQo2t3BlQm
-	 SqT/jEwz5VnDBe2vptRpl7S7yXZOsip5AgaPDQlEM8Inx5+ExDPlv8Rho24BY4aGmTyF2
-	 JKVSH0y1EVv7wOSYDB2H30A4/WBGnr1+0E19hKwFMDr694XnqtL1yr4VpqfVKyf/htw==
+	t=1796836051;
+	b=t5nhQubuVg/8FF+lBOzgFaQ4XqXPOgqdLF0U/k4GnUdGiHYa4mqkX/LrF6O0Nbcdv5DR
+	 VX0hmzDdyQ2saDN2CfPe2YyqPtQbTbouQo5XieH/Jp2wQ1VySxyh4YT/2DCNMbzobV8xm
+	 1lw9Vuktw/rRRj9aTPbdcHRwuLC/E8Ngv4JwniyqHH+puMt1luhO00sjv9HGFUsFiLhXf
+	 6M03ywTGT9fC7pWsCD3ht8MqmfG0+MgRwG2qDsCBNnYNqSAJXTYSub6NWGwWHFuqcB242
+	 i6qpEEqnmiFu/ZqUWiL7Lw3Ku0aW2RmlkU0n92uad/kC2bDDfmqPWRrR5mBGTRjEQyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836049;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=bDrH/FxIwMVf4J+9kkw/e9j81LHN9KFZRtQ9eqdkxFA=;
-	b=wuLqiRHGoCUOlE9jT/XLrKuVjd5rCTGJ5yH3KHqPkzKSHRdwd/N6AOcRxVM17lHQauo1
-	 VLcP7gsOQ7vHZ6ipaQtdGaDyXnzd+gBWz3q2DZYK0ph/24Yjt73M1YOMtfnUwlscdzyi3
-	 HsyS8+Le683MWfXcJ7QnCgr+cBlNu1W3YiaP+bkBAR/DBdWjPZzCnm8q/k2o85wcT+uC/
-	 DUo0MqC24OGHDQLIsdun4FhhCkg60jdx/vLOGfOdwQNaljc9RR20/9ZnbpysR+Ux/rAUM
-	 8525TUamCrd6oc9gpeOaPBcanYL7CrOwJWdxhdeQDHxZ8FTX7UWzxSoTwraOXSaUHFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836051;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=Z/9ulDomTczVn09IkOENmwoTZpDi19bVzN4xtInKCrU=;
+	b=ZHhA8B+fJdd4xWar/WaGCi9qCQJB/JYMR7/zNfBG0JahZ86LOSGB6c+HK+L8SNOQvgqg
+	 I21iDrgwhWcfZeFb3kOpOApVS2wl+SWO5ghAH9ryfd+23/KyUO1jUvsWvpuNKJriIFAPB
+	 hQzm73K+DrVaflo6xWD0JwEmMqDUTR22VMdZVmjcNT/IaFFmRh+lnPb4x3ka2txzXkg7/
+	 VPvCiyhw++Bn1YunRKSEYyE5/fYEkcvSA9cs24guSaL5pCNc8Jq0HUnd7dcL+awLTTa9D
+	 q71IcDDB1BB92JiUUuX0CJa3x+T1kcgt3kfHMPs5nccd7y9cG3g6VwcoN13OSQPLYXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPZY2Mf4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PjEy/oBN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1BD606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:07:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5B8606A33F;
+	Wed,  9 Dec 2026 17:07:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPZY2Mf4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F36B1F00A2B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:07:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjEy/oBN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE3A11F00A06;
+	Wed,  9 Dec 2026 17:07:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836049;
-	bh=bDrH/FxIwMVf4J+9kkw/e9j81LHN9KFZRtQ9eqdkxFA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=bPZY2Mf416rl5ptLhU7Dx9mCG/DqAcYi9swzjocAuaXDrfzw/7hals8coZ48IWqrz
-	 KA5UYa0ZX2VVW6FkyBm04N4uJgmvGcf/5lgcn0/35cCeJZAqAuGKpOUax6eqx1j0H0
-	 j4zf+0ohh1SPKFmc9LzIKtknyARbT3l4fcSqmUFzka8L1njh3QnT5Fk+WLReybXhPx
-	 8IdU58RNT2+6TG8gSEHSjqwsH/f/iLUBhleoBKTAqxRfnyWlP7kxPaUDbTKc56gYqe
-	 099152YHd7YoAvvW1+AyVgCb/IkyQ0dVRbRyXLSOUqpvcm/7T6fu3VsVPq1eefHC7s
-	 xioBeIDUQUGIg==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c516a574bffso177440666b.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:07:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGUG2e9+KLMi98EzID/3kvEccCOIH6Jkd43QIqDPBU4//pzll+3W0SBV3LBRr1dUt7iP7e6VDCgoZrap7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBvyxJQ9rOhS2WXqO6tJ9upWtJd0JDPDdqfmEHSgDWFU2psLVf
-	RJQ8LWGICj19OiANNi9GQO1YsnobEai3Iuxx5sq3AwF2t1GC+x785pJrEfYRLcQaDqTYlHEGdVf
-	wPxzEQOKORissb1v8o6o4+vpmHAfsEow=
-X-Received: by 2002:a17:907:c387:b0:c52:4f3a:bb15 with SMTP id
- a640c23a62f3a-c55965f20a6mr268617366b.19.1796836047925; Wed, 09 Dec 2026
- 09:07:27 -0800 (PST)
+	s=k20260515; t=1796836051;
+	bh=Z/9ulDomTczVn09IkOENmwoTZpDi19bVzN4xtInKCrU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PjEy/oBNcKTXqTV6+dnbaRXQBgcsv2iRB/OEbRL+Vvrp3bOT/j4VfEv/JCvABLqCl
+	 Yd1RRvS4t5nQISzYPwKRW8RZfQBlmgnwDoTBn1G0Vorz0Er9M1V/DVJ+JsviGp6Mh4
+	 8IrHIkydZDLjPU881C9+hT3omg0SHOqaW+9UOFQYHHGMb8bbq/KbsrLBvw5s/ysCQn
+	 JdIbXvmxOwJgcQ0LXCJ/OeVAJWNE9wi3fkx4pZiWZeUFc7dl4FGoV2LL8QwiZkKGXd
+	 zhn5Yz/wi5KrmgBAFx+tgxR70MoaZ6s5LMhET8x+BvdYzNkUVHPMOglKu+pMRabvAW
+	 QHf+Y1xesgp3w==
+Date: Wed, 9 Dec 2026 17:07:27 +0000
+From: Lee Jones <lee@kernel.org>
+To: Jiawen Liu <1298662399@qq.com>
+Cc: Pavel Machek <pavel@kernel.org>, linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] leds: rgb: fail grouped LED probe if cleanup cannot be
+ registered
+Message-ID: <179622732739.84330.4423888888893640289@kernel.org>
+References: <tencent_492089751D9C72019D7FB92B87EAA98B5209@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,62 +58,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209081416.1152860-1-alex@ghiti.fr> <CAO9r8zN6T3U+tV8TStCf24_8Wge5aD8V3GtcW0Xc55SP3Ah2iw@mail.gmail.com>
-In-Reply-To: <CAO9r8zN6T3U+tV8TStCf24_8Wge5aD8V3GtcW0Xc55SP3Ah2iw@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 9 Dec 2026 09:07:14 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPCC36BSWSC0e5Pf7LYF33DO=QGo8PuFsnyc9BKiCCPPQ@mail.gmail.com>
-X-Gm-Features: Aa3M54riNPoG_z4gAQnP3U3oj8SLNhegBmWuOnJwtuCuH_KUeho2noy9g66-tvY
-Message-ID: <CAO9r8zPCC36BSWSC0e5Pf7LYF33DO=QGo8PuFsnyc9BKiCCPPQ@mail.gmail.com>
-Subject: Re: [PATCH v6] mm: zswap: don't evaluate a refault for the writeback folio
-To: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_492089751D9C72019D7FB92B87EAA98B5209@qq.com>
+X-AI-Review-Draft: <tencent_492089751D9C72019D7FB92B87EAA98B5209@qq.com>
 
-> > diff --git a/mm/swap.h b/mm/swap.h
-> > index d488a69c2809..778c0b2c10bf 100644
-> > --- a/mm/swap.h
-> > +++ b/mm/swap.h
-> > @@ -316,6 +316,9 @@ void swap_cache_del_folio(struct folio *folio);
-> >  struct folio *__swap_cache_alloc_folio(swp_entry_t target_entry, gfp_t gfp_mask,
-> >                                        unsigned long orders, struct vm_fault *vmf,
-> >                                        struct mempolicy *mpol, pgoff_t ilx);
-> > +struct folio *__swap_cache_alloc_folio_norefault(swp_entry_t entry, gfp_t gfp,
-> > +                                                struct mempolicy *mpol,
-> > +                                                pgoff_t ilx);
-> >  /* Below helpers require the caller to lock and pass in the swap cluster. */
-> >  void __swap_cache_add_folio(struct swap_cluster_info *ci,
-> >                             struct folio *folio, swp_entry_t entry);
-> > diff --git a/mm/swap_state.c b/mm/swap_state.c
-> > index da65d75ceead..5ccd93946132 100644
-> > --- a/mm/swap_state.c
-> > +++ b/mm/swap_state.c
-> > @@ -432,7 +432,8 @@ void __swap_cache_replace_folio(struct swap_cluster_info *ci,
-> >  static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
-> >                                         swp_entry_t targ_entry, gfp_t gfp,
-> >                                         unsigned int order, struct vm_fault *vmf,
-> > -                                       struct mempolicy *mpol, pgoff_t ilx)
-> > +                                       struct mempolicy *mpol, pgoff_t ilx,
-> > +                                       void **shadowp)
->
-> I was going to suggest keying off vmf not being NULL instead of adding
-> a new *_norefault variant, but I realized vmf is not always passed
-> through in the swapin path. swap_cache_read_folio() always passes in
-> NULL. Is that intentional? Seems like only the sync swapin path passes
-> in a vmf.
->
-> I honestly didn't look too closely to figure out if it's the right thing to do.
+On Sun, 29 Nov 2026, Jiawen Liu wrote:
 
-Never mind this, I don't think we can key off vmf anyway.
+> The grouped multicolor LED driver disables sysfs write access for each
+> member LED, then registers a devres action that restores access when the
+> group is destroyed. If registering a restore action fails, the reset
+> helper immediately re-enables writes for that member, but the probe
+> ignores the error and successfully binds the group.
+>
+> Propagate the registration failure so the group cannot become available
+> with a writable member LED.
+>
+> Fixes: 37d0849ed392 ("leds: rgb: Add a multicolor LED driver to group monochromatic LEDs")
+> Signed-off-by: Jiawen Liu <1298662399@qq.com>
+> ---
+>  drivers/leds/rgb/leds-group-multicolor.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/leds/rgb/leds-group-multicolor.c b/drivers/leds/rgb/leds-group-multicolor.c
+> index 34c5ec2ea91f6..e548176d6abe6 100644
+> --- a/drivers/leds/rgb/leds-group-multicolor.c
+> +++ b/drivers/leds/rgb/leds-group-multicolor.c
+> @@ -145,7 +145,12 @@ static int leds_gmc_probe(struct platform_device *pdev)
+>  		mutex_unlock(&led_cdev->led_access);
+>
+>  		/* Restore the write access to the LED sysfs when the group is destroyed */
+> -		devm_add_action_or_reset(dev, restore_sysfs_write_access, led_cdev);
+> +		ret = devm_add_action_or_reset(dev, restore_sysfs_write_access,
+> +					       led_cdev);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to install cleanup for %s.\n",
+> +					     led_cdev->name);
+
+devm_add_action_or_reset() only fails on -ENOMEM, and memory allocation
+failures already print a stack dump, so there is no need for
+dev_err_probe() here.  Just return 'ret' directly.
+
+-- 
+Lee Jones
