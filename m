@@ -1,107 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804065;
-	b=BwLZfnw7GbLn9ObPOG+oslIGdX+UD32c9JE5AwLxv5PLymNXvxMimxrig5iunV9F8DX7
-	 aYwMEfRUtGr3q4+UPFzmfCccI4CevmCv7LV/aEp7JMGLgIfFZk28QIsH9VY2U/VT0KUMr
-	 nPhyXbOYCUXjqRyyuJmFmk4aLQPFEY1ct3p3pTVe9DsUCxtQ/jKMcFwsvni31grCTZBvC
-	 da5Mxzlm8OGDFSnnOSG3rtjnka5idChQiC3OK7Q5krWZE5dqkfqS2BfyJyQ0LY19LWGLi
-	 wGEyHSYgdtY0rgekd/QiddQtd0AIhkh2royAmywNjuRX7t1Z5qEz51LwA+0hFmHRthA==
+	t=1796804066;
+	b=lE57pQRPAEiKmuYrRGQVH0q/hG4Vz9RjVIGv0XKzBj/f04yMmKKdqDVrOiOnY1M7rDuA
+	 7k71R92+2nIyBe22GKLGKpEB2LhMMqqPfM0Ke8jZKkSh3c35W7lh/UQCNpNIuFrJyTE+m
+	 EhnkhLKxs5+50/+HtCE5tHKEQKJZJP0wBRMjhx/kaFKcaRU1usJRzemVHmJtb/1roPLN4
+	 1p8Cz25elOq9q44i+VPitwrFb3CiRVCdjjmFL94tu5ti8szeT4P4qB+o3Plm+0LYRCu7e
+	 zJMFuugPc+XGtgkdy8pKcrhzDPPoxc+zE91YfYiy0OOafaqR+Sx3/dlOHGb1PZOrJsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804065;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3NrbLJ49sYp5bZhVis/oQ0HKqOvd3PyFTFnvAOxCq1c=;
-	b=4/9PE0stcY3o19HdLhfznIwuSYywPBx4JG3Mc8wK9/gid6d9UMM9Gk1IeT7m3xi7cvCF
-	 rMVLdb+uKTWE8KvL5h+6NLtq6grfEWxKNoWwBPXR3XuUbYjRuFOuhTd5nHRkQuDEa5BmC
-	 nTEZ/x5CKazrrmMFbLIKYBLadwDlmp8WsKGVv/ITccr95ButNAcEKJ1Ca/PJPSQQtdfow
-	 9fZzQLnt9BO7JI0uD2xgeSHlzdql3K1LwUkRT51yAi263C8g5GnIvtVfdeSexc49zWlZe
-	 y+1izHuCWCf8zt4RFN5F1Gb4lQ8XYql9ddC8ARiVfHzkHGUXaUXKAET1ovnKUkezj8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804066;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
+	 X-GND-Cause:X-GND-State;
+	bh=nppD0pVGIBC5VyhVAybnECoGy7INTRifxHTFCcfuVjc=;
+	b=2siZI+egwEl5h82ZqBNgCTdbP6a7WffaYIr18PMym6V6Et/rq/WlkC3i6zze+ulOR2W4
+	 75NNLMZqO30x6UkR7+yFtaSSGO+nrZXi5uRwwOEaAajE7z4kfBWakZ7vwb6whfnjZjmaG
+	 OM4kFpN43N5cWtRrzd/NWVdEEKYvIk0Jq9r+h0VmJtxH7oblIUNha9gcSaSxqsPMNBrR4
+	 jLNrsWiuLy1gKKw/WAIYD13qcTRm7OWMIXFPeycirYtm/q/F7hggKvv2EVeWaYJp2vXlO
+	 hxfvhDa6lNkvtKC/6Tz9PQMLPAEkOw0n7nq9UrUoL3f/i1BXE5tRHcSF/FX9l2nzcYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEfGZv4h;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ghiti.fr;
+	spf=pass smtp.mailfrom=ghiti.fr;
+	arc=none smtp.remote-ip=217.70.183.201
+Received: from relay8-d.mail.gandi.net (relay8-d.mail.gandi.net [217.70.183.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE408606A339
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:14:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE408606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEfGZv4h
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so93183966b.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 00:14:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796804063; x=1797408863; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3NrbLJ49sYp5bZhVis/oQ0HKqOvd3PyFTFnvAOxCq1c=;
-        b=fEfGZv4hhK+k5wrpWKRqX5qWUk5lC3wkDxDALXQyUmKjimFcSFJwg2RaHnLdvo5SJw
-         AAaYXOUJBPSKBv5tigRgHtjCeFXanCV1+Fus2aTH9xpi8qKtltGSXMu1cH/xr8Pa5oSf
-         fP9NSbqnxM6bNgjoPjuCbBYG2Wy5pYxkK+/6YD27670aVcV4F+icmwP2zzA+wW3IKQw0
-         3ZSSsY6/VpKzvZ683TQv0n9pGqMG7D3mbslViOmOLIeVYs1JbB3yLDSD2/qL+KHBnFxv
-         2eUyxE2o4uPHLAyVkDJrHZ/gSuxQRu8hw8c3nEiOKzBJctCXN8+3t3FIz7l/WZztb9PH
-         RseA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796804063; x=1797408863;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3NrbLJ49sYp5bZhVis/oQ0HKqOvd3PyFTFnvAOxCq1c=;
-        b=mtL51Wi/tZpcjUQ5vSlPFDiz6etoVzaDFiEj0NcR+Au0rtGqf2koLoRExAUq0lSj/w
-         vqF3VcZYzZvaJ5qBUVw7vR9D0CWpt0BoEIaxbNZvNR4H+mb7h1Faak7DtSXGrGHDXOys
-         OdULbFJfRG7PYmreVxrlbnSKlhZ7lK3ixWwFDGmC5wx0vJc9078c5gn4YNq+S+5dtQ4y
-         0EbBUt/NLR0+OWaf64XVL5zpy7J02Eq8Cx1ofRIzOkuvd5pWJg13hWK9CEnVaT1PT6WL
-         K9qdoqX4N0P5QIvMoPpgzk8Wq+HqHuGVjRA8jxpKP+5p9CKOWUUVdBZTCpau8xLQlly+
-         yYEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOpDCjInCckf4YU3/5fP2sYFW+KQfDu6/0E2i+jRfS5VLLn8DQsON6cTI7cSOXyXUr5ekWQ+TX/47U5Bo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Y0F94+chvUSpNWlTzFB06lyvy87ptfSuAx1ezMOoju41LdSWE
-	i/U2Bw9Q+T0YzkXhXvsl4xPfYBuwQnplDeAibww23l3saIruAuv9MwGWZomy/FIp
-X-Gm-Gg: AZFdTZdgzRP4E7lQuNrFKIwUVakIecjMt/2ZRJFaiw8IzcYMOtwN+9XnAWOkLpaR8Q5
-	1t49m2w9ps6cAsoPr5DclnKI7+nhvrSlbSPFG+1A+pqDAuoYh80FdjA83TlP3TiB/7c0vKDFrY4
-	FgFcVUSnt9ssCVj5Wz1CRsr6+o5jkmVsyfI+/EpiR8S8fS7YoQBJsMSj3cl/E9x4EIuzKTuzsFG
-	/ZbZkDZlX7RQIhhiF0+68iTvpesHHs5VYqyjOkxs4N3mh0WL5vLNBhbUlavat/ZvkDnT14UwPfu
-	FtA0d5KVTyu0IhfoPHxHylomyz/3v+BrC4qalwje2RV40IIjRk2MfQaxmjotcHtlDjA+Bzzm5Ll
-	nKS640C3MP1yRuLEnDmuaMlDBzOhb/ntj7MOkxfMBrVjk0cdh1j/d4zjcsOVi9C3FTafPwrT2Ce
-	W2+dUNHkk8G0jptPl2Uv3jn3yCXv1KtmARPiszg5hKkWVjM574rCAr0PVJHm33rtFy0TgLtImVF
-	NMZa/+uIrq+6lRV+vHvKfXtH5F4tRuBKYgaCsVQrpglUHUYoPq3rbbAnbHl+KWGDdFcOBWqdDgP
-	EtxTxDv5HvK9Xj6qDL4BmJceXA==
-X-Received: by 2002:a17:906:c354:b0:c55:8a17:785 with SMTP id a640c23a62f3a-c55961b1b22mr105986466b.32.1796804063156;
-        Wed, 09 Dec 2026 00:14:23 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c1048dsm58099566b.46.2026.12.09.00.14.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:14:22 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A44606A681;
+	Wed,  9 Dec 2026 08:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A44606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ghiti.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghiti.fr
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 5BAE73E80D;
+	Wed,  9 Dec 2026 08:14:18 +0000 (UTC)
+From: Alexandre Ghiti <alex@ghiti.fr>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>
+Cc: linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	stable@vger.kernel.org
+Subject: [PATCH v6] mm: zswap: don't evaluate a refault for the writeback folio
 Date: Wed,  9 Dec 2026 09:14:10 +0100
-Message-ID: <20261209081420.26328-1-wafgo01@gmail.com>
+Message-ID: <20261209081416.1152860-1-alex@ghiti.fr>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <b92038c4-b688-4734-b26d-ddf20c0ef9f2@broadcom.com>
-References: <20261207221352.64396-1-wafgo01@gmail.com> <20261207221352.64396-5-wafgo01@gmail.com> <b92038c4-b688-4734-b26d-ddf20c0ef9f2@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,36 +77,209 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-GND-Sasl: alex@ghiti.fr
+X-GND-Score: -100
+X-GND-Cause: dmFkZTFHlZ36bq1Cz0cuQfWVZkpH+ZGi4As2kArGlbmZTprJgqpvSFPk3J6gTKQHrZQizCb5hKXXudpLlW8LK3FtcBHTri+WY4ohbTdFdmgmu4X6aJ8TD4RajwHPjNOwt9TAcvm+eTGC9KyaGHUwWi1/H0cwCz4VIg/izHnaN0vxEKznwCey4XnNkrfYfpEsJRr6lQjHZ8qZRREYKWcqthpLMaFiI1mtoIS4Tng38ZA7ELSgFK2iJk6Iv7a8Mxf4yOYBDEXi/QFYHvEZOF6Rq4qCDyQsoZKfLa7yRFQDunX6pjNLSbIFnTYex4w9pmHZbd6T6Vn7Y36G4vEOmrVy7AgAPLS+OIB4ZKCzTz7Xm4oyKlLm3dlJBMP5lP2n2jhkKKAjZAHcQkhqWO5Su/qbbzyNpnu6A8u5ctES+lOgRblAXDTB5EHec7mlGp/MgJf0YNni0i2y8GMVPAsoucto3BMaUQ9+u/JMXVUuJZogt+Nh49jrW2cGgOiJof76GG7wEZ9r16iAuM4Efhi3vzgbJFQ9b7b2bsd7PFtMlSUv432O4b2UH03EnCk8kPeZS+qenZ+8aQO0kYE3WmE/OvbVF5RNZNjBkYUvh4LxIljk+UV7G+d2UIoyRS8ZQvCgBX+v6+SQ2nVMY501xxL8c9nsPAsWS6LgxGNiJ2G8G5V/laKF/cVf9Q
+X-GND-State: clean
 
-On 12/7/26 14:36, Florian Fainelli wrote:
-> I think you can use a few more checks here:
->
-> SGMII_STATUS (page 0xe6, offset 0x40) has PLL_LOCK, SPD_2P5G and
-> LNK_STAT, but the patch never checks them.
+The swap cache allocator evaluates the refault of every folio it
+allocates. zswap writeback also allocates through it: the shrinker puts
+a buffer folio in the swap cache to write the compressed data out, and
+that allocation is then counted as an anon refault (and, if the eviction
+looks recent, as an activation) even though nothing faulted the page
+back in. On a workload that writes back continuously this inflates
+workingset_refault_anon and workingset_activate_anon substantially.
 
-Good idea. In v2 I will poll PLL_LOCK after the PLL sequencer start and
-print a warning if it does not lock, or if SPD_2P5G or LNK_STAT is not
-set. I don't have the 53134 datasheet, can you tell me the bit positions
-of these three bits?
+Add __swap_cache_alloc_folio_norefault() for zswap writeback, which
+allocates the folio without evaluating its refault, and keep the
+evaluation in __swap_cache_alloc_folio() for swap-ins.
 
-> 0x14 would be port 4's MII registers
+zswap writeback has cleared PG_active on its folio since commit
+4fce3f3c696d ("mm: zswap: drop cold writeback folios via swap dropbehind").
+The refault evaluation could set it, and since the folio never reaches
+the LRU, which would otherwise consume the flag, it was then freed with
+PG_active still set, which bad_page() catches. Without the refault
+evaluation nothing sets it anymore, so drop the clear.
 
-Yes. The 53134 has internal PHYs only on ports 0-3, and the vendor driver
-(sf2_platform.h, "sequence provided by 53134 AE") programs the IMP
-SerDes through this page. The writes do reach the SerDes: without them
-there is no traffic after a switch reset. In v2 I will use
-B53_PORT_MII_PAGE(4) with a short comment, and the existing defines from
-b53_serdes.h (B53_SERDES_BLKADDR, B53_SERDES_MII_REG(),
-SERDES_DIGITAL_BLK, FIBER_MODE_1000X ...) instead of magic values, as
-Sashiko suggested.
+MariaDB sysbench oltp_read_write (10 tables of 1M rows, 8 threads, 512M
+buffer pool) in a 256M memcg, zswap with writeback to an NVMe swap
+partition, classic LRU, 6 runs per kernel:
 
-> The datasheet calls this DETECT2P5_CTRL, a 32-bit register, bits 7:0
-> DETECT2P5_CTRL_VALUE. There is no "SGMII IMP enable" bit. The patch does
-> an 8-bit write of 1, so the macro names are misleading.
+                            base               patched
+workingset_refault_anon     19.51M +- 0.19M    13.12M +- 0.08M   -32.8%
+workingset_activate_anon     4.06M +- 0.11M     1.17M +- 0.02M   -71.1%
+workingset_restore_anon      0.88M +- 0.06M     0.09M +- 0.01M   -89.8%
+zswpwb                       6.41M +- 0.05M     6.42M +- 0.05M    +0.1%
+transactions/s              868 +- 33          878 +- 18          +1.2%
 
-OK, I will name it DETECT2P5_CTRL and do a 32-bit read-modify-write of
-bits 7:0. The vendor driver writes 1 there without a comment. Do you
-know what the value 1 means?
+Without the refault evaluation, the buffer no longer picks up the
+workingset state of the slot's shadow, so the shadow minted when the
+buffer is freed does not carry it anymore. Patch 3 of the previous
+version [1] keeps the slot's original shadow across writeback, which
+restores that state, so it is not fixed here.
 
-Thanks,
-Wadim
+Link: https://lore.kernel.org/linux-mm/20261201175729.790028-4-alex@ghiti.fr/ [1]
+Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymous LRU")
+Cc: stable@vger.kernel.org
+Suggested-by: Yosry Ahmed <yosry@kernel.org>
+Co-developed-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+---
+v5 -> v6:
+- Send this fix alone. Instead of moving the refault evaluation out of
+  the swap cache allocator into every swap-in caller, add a separate
+  allocation function for zswap writeback and leave the swap-in paths
+  untouched.
+- Drop the folio_clear_active() this makes unnecessary (see changelog).
+- Rebase on mm-new.
+
+v5 also kept the slot's original shadow across writeback. That part is
+postponed: today the shadow is replaced by a new one when the writeback
+folio is freed, so the slot looks recently evicted and loses the
+workingset bit of the original eviction.
+
+v5: https://lore.kernel.org/linux-mm/20261201175729.790028-1-alex@ghiti.fr/
+
+ mm/swap.h       |  3 +++
+ mm/swap_state.c | 43 ++++++++++++++++++++++++++++++++++++-------
+ mm/zswap.c      |  6 ++----
+ 3 files changed, 41 insertions(+), 11 deletions(-)
+
+diff --git a/mm/swap.h b/mm/swap.h
+index d488a69c2809..778c0b2c10bf 100644
+--- a/mm/swap.h
++++ b/mm/swap.h
+@@ -316,6 +316,9 @@ void swap_cache_del_folio(struct folio *folio);
+ struct folio *__swap_cache_alloc_folio(swp_entry_t target_entry, gfp_t gfp_mask,
+ 				       unsigned long orders, struct vm_fault *vmf,
+ 				       struct mempolicy *mpol, pgoff_t ilx);
++struct folio *__swap_cache_alloc_folio_norefault(swp_entry_t entry, gfp_t gfp,
++						 struct mempolicy *mpol,
++						 pgoff_t ilx);
+ /* Below helpers require the caller to lock and pass in the swap cluster. */
+ void __swap_cache_add_folio(struct swap_cluster_info *ci,
+ 			    struct folio *folio, swp_entry_t entry);
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index da65d75ceead..5ccd93946132 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -432,7 +432,8 @@ void __swap_cache_replace_folio(struct swap_cluster_info *ci,
+ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+ 					swp_entry_t targ_entry, gfp_t gfp,
+ 					unsigned int order, struct vm_fault *vmf,
+-					struct mempolicy *mpol, pgoff_t ilx)
++					struct mempolicy *mpol, pgoff_t ilx,
++					void **shadowp)
+ {
+ 	int err;
+ 	swp_entry_t entry;
+@@ -506,12 +507,12 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+ 
+ 	/* memsw uncharges swap when folio is added to swap cache */
+ 	memcg1_swapin(folio);
+-	if (shadow)
+-		workingset_refault(folio, shadow);
+ 
+ 	node_stat_mod_folio(folio, NR_FILE_PAGES, nr_pages);
+ 	lruvec_stat_mod_folio(folio, NR_SWAPCACHE, nr_pages);
+ 
++	if (shadowp)
++		*shadowp = shadow;
+ 	return folio;
+ }
+ 
+@@ -524,9 +525,9 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+  * @mpol: NUMA memory allocation policy to be applied
+  * @ilx: NUMA interleave index, for use only when MPOL_INTERLEAVE
+  *
+- * Allocate a folio in the swap cache for one swap slot, typically before
+- * doing IO (e.g. swap in or zswap writeback). The swap slot indicated by
+- * @targ_entry must have a non-zero swap count (swapped out).
++ * Allocate a folio in the swap cache to swap in one swap slot, and evaluate
++ * its refault. The swap slot indicated by @targ_entry must have a non-zero
++ * swap count (swapped out).
+  *
+  * The returned folio is locked and is NOT on the LRU. The caller must either
+  * add it to the LRU with folio_add_lru() so page reclaim can find it, or free
+@@ -543,6 +544,7 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
+ 	int order, err;
+ 	struct folio *ret;
+ 	struct swap_cluster_info *ci;
++	void *shadow;
+ 
+ 	ci = __swap_entry_to_cluster(targ_entry);
+ 	order = highest_order(orders);
+@@ -553,7 +555,7 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
+ 
+ 	do {
+ 		ret = __swap_cache_alloc(ci, targ_entry, gfp, order,
+-					 vmf, mpol, ilx);
++					 vmf, mpol, ilx, &shadow);
+ 		if (!IS_ERR(ret))
+ 			break;
+ 		err = PTR_ERR(ret);
+@@ -563,9 +565,36 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
+ 		order = next_order(&orders, order);
+ 	} while (orders);
+ 
++	if (!IS_ERR(ret) && shadow)
++		workingset_refault(ret, shadow);
++
+ 	return ret;
+ }
+ 
++/**
++ * __swap_cache_alloc_folio_norefault - Allocate a folio in the swap cache
++ * without evaluating its refault.
++ * @entry: swap entry of the slot
++ * @gfp: memory allocation flags
++ * @mpol: NUMA memory allocation policy to be applied
++ * @ilx: NUMA interleave index, for use only when MPOL_INTERLEAVE
++ *
++ * Like __swap_cache_alloc_folio() for an order-0 folio, but for a folio that
++ * is not a swap-in, such as the buffer zswap writeback writes the slot's data
++ * out from: its refault is not evaluated.
++ *
++ * Context: Caller must protect the swap device with reference count or locks.
++ * Return: Returns the folio if allocation succeeded and folio is in the swap
++ * cache. Returns error code if failed due to race, OOM or invalid arguments.
++ */
++struct folio *__swap_cache_alloc_folio_norefault(swp_entry_t entry, gfp_t gfp,
++						 struct mempolicy *mpol,
++						 pgoff_t ilx)
++{
++	return __swap_cache_alloc(__swap_entry_to_cluster(entry), entry, gfp, 0,
++				  NULL, mpol, ilx, NULL);
++}
++
+ /**
+  * swap_writeback_dropbehind_folio - drop a dropbehind swap cache folio
+  * @folio: the off-LRU folio whose writeback has completed
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 6a66b898ab47..fc3f189ed8d4 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1094,8 +1094,8 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 		return -ENOENT;
+ 
+ 	mpol = get_task_policy(current);
+-	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+-					 NO_INTERLEAVE_INDEX);
++	folio = __swap_cache_alloc_folio_norefault(swpentry, GFP_KERNEL, mpol,
++						   NO_INTERLEAVE_INDEX);
+ 	put_swap_device(si);
+ 
+ 	/*
+@@ -1108,8 +1108,6 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 	if (IS_ERR(folio))
+ 		return PTR_ERR(folio);
+ 
+-	folio_clear_active(folio);
+-
+ 	/*
+ 	 * folio is locked, and the swapcache is now secured against
+ 	 * concurrent swapping to and from the slot, and concurrent
+-- 
+2.53.1-Meta
+
