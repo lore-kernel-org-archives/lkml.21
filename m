@@ -1,180 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796803192;
-	b=ZoHsTWSfLGbrTFsMglMk/PAggodA2eXt3BrX+D6P4Mgd+RRltWhqn+BkdqjxDUnj8aQm
-	 S2pPDHlibYqxAsvKpkBrwULH8vJQLO6NtuNkZUJefUV0jCCSWnoUbBxXhsr8CAQx38opi
-	 6MDTrpqIahhq2Nns8jpwmSZ1fWk0jvAcw+1MFaKVm2eC3NsSCNvgGvFluNbXFzyBBYKAX
-	 QhVEd7dRcYIbkS6eFXN+3KRlFYUQVmkPCTrF4F2ShM2jrdHHBV6kSYR9jByjgnWiXr8Mm
-	 MFEiMbY3UznE+eqjxMtXEYVz129sq0a79f07o6I7iyxgzsY6aBp5ZCVJ5BFA6F0I0nQ==
+	b=Wn2txcUu88uSVl+eFqgIR8JFxg4b3Ici09VhXyVunEiwYKEzCxFGrzYAVFvonyFxK6t7
+	 61qD5xDCq0813gl/m7dJ/VHCFkG+se+6iZ8bNMZDj2qI/zN/VwbQ4IdI76T1bvexxVCep
+	 dsYIdI2ujty0qrjsf4VEWLYzEBcLkwvvUAypM99wm3d1ORVx1FfTZvkNv6P+wEYsmHq/G
+	 xUoQjHXyb6UTXF4UQa+42dRwhAE6gSES3+mmcFBFayNUXaLnA1unFi0gyyDAy6DA5Jzj+
+	 zu+i8X1m9zhJxJyyqCqUislt0wAndqq5wvJqX1Di9GL2mJMqERTw5nx3x5zzYTo7gpw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796803192;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Deferred-Delivery:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=L6DaGMFO+D4HFUYKItD9GH6oabvAOYmSOlXNY0mwRmk=;
-	b=FbB6GCW0BPIAlPM5xOrEM06a+INbq4waOUGIFyavgRkut1bfTEs+cGEqO4j3wTgBdRnv
-	 eeitDZnZbp08u5CggmYz0OzuRMUvcqtLqRTPqCsUitpovHJxwJa5XXspAeLdUQqe8gkOO
-	 CWjuxJO/POdckKKdCssoQpJDx+E3tAVG7WzrNe6veZBOSN3PV0fRBZmBRUaDipTDN3vst
-	 AJZO7XhTb32+WL5AxPU8XcPYCNyHn7tcnekpDaw6To4GZd19BVkIf3NTuTxzfLh+UnCx3
-	 bv+Bpqo1NR9rbG0GQhvebnhb2BaXNUmSwItidWIHU8fuk8WD7KmSV87XVBG7H5ZgPGw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=m0vRZmXtXzbkH0gl3DoXKTVKVOUAY6s3t0JGr7Fcklc=;
+	b=TbWsRftDFmvqUfgYrj2ZFhTgDcj2ZgLGaiRVRjwR6jc8JT5831MczhpgS9oyZy8oFQOR
+	 VDC5z5VyMOCX70Wa3JV8/G9xJL+QxD+ZQ9J+naWMqbqPIgSsu0H8eHOpea9BIV0QJ5v6W
+	 VkurjxyoElLNsJbWfSr5WgVBb3nx2prf6teQs3YyZNX18LMFaXJgRLP1d/sJoKvHsvlKo
+	 WiG+IrKzThOyCJgSeGr/l7K2DAGevBg/wJbt18NS3KgwI2zUmfwvZj3wQ4i/MzUuXKtVI
+	 nHjL2G676XOpYS7x3G5SnOpLUeKvh7s7IKbignkNZc9E0+X3z7gWHNaUKiwWd5Px5og==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=selector1 header.b=jRd4SFTr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.5
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010005.outbound.protection.outlook.com [52.101.229.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Je1rsO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DE1606A32D;
-	Wed,  9 Dec 2026 07:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17DE1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FC5606A330;
+	Wed,  9 Dec 2026 07:59:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=selector1 header.b=jRd4SFTr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=D6gfa+eEQXcL2WTX/i14glrR6B6O3UE8nrvEcwokaQXEMDx/D27OycQ/FQJQ0jWDaCA67B/VrWOgENJo4lErckZFlETtOAl17NDNOhwGkIcZ+/URmCDZHf/MLISFXk5Jfrh837xlIz8qFsFLOKZA9s0cDBU5a/pBRZ4xVPXOTg0f3QaxpVMtNbGhB/EPNXu8CRpue2IekLOL0MrMLI1UYQnzjSXUQkFqzn/Xxw/bIBs+jcIvS5E+HbzV0K654eglCWhU400MdDZ8+xj1H9AZMNCiT7i6bqg+n5kPHPj/X7JdBFBuXSjXI8xn20XxEDuOw3FiL41nsAZ8iK2pPhLBXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=L6DaGMFO+D4HFUYKItD9GH6oabvAOYmSOlXNY0mwRmk=;
- b=rUPtqnWs/kgKFgV5XRn5afVxbIxoID52fDdeHp/3TTDwhD+azO2NBUCF6v9+Lf8Wnnul39d4IDB2iDW67o62k4YqDepf3bT+x8ynFwSkxuPvWhtVIaXxdNdED5MwXc0goh3DJkkpaX2MFvGEK7Akq4WCZ4VMKu4z8DlRuAX2y6XYt9BBAtGAfXGcDvCCuWVV64ncFfxsrvIZGcyuTjcNbPIi3kdjqOHX/gI4yQKLwsIrtjDhviw3x18cnlqryEP5pF0ix43xl5QnhXMxLAJjyRPOUvhxcKEvy+qF60hzDL34Pt6Js0MJ61P8Y3Ma0kgSZFb1UM/JPTPmozMGe4ntmQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=fujitsu.com; dmarc=pass action=none header.from=fujitsu.com;
- dkim=pass header.d=fujitsu.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fujitsu.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=L6DaGMFO+D4HFUYKItD9GH6oabvAOYmSOlXNY0mwRmk=;
- b=jRd4SFTrqJSvHj0bCgiYQr7/L2EsmR//Vu1YIv3torlHqUl4sCp26Hv5Ih50dvH0kSY4nrB109GMDvoapqT1DYAL9/YHFl+OUnYMVhTjE2xR1T6AeW54jHViR8XV0iRK1GiDxOwL/VnSl8pLBRRpECWqyHIWTlawJjIbKxYOTFR/kU+3fTWoABRfRzHVk7latAfJCdSFpysQClwnP22PazTdGv46sBjnyv8UoAj9kJWcjonWlzz41y2D/2Rrf7la+C69cAnFyT63vrc+HMnvjDiw86n+92LYNfWV70AJdGuv9XWhzmJAxvbLljWDjjDgfwYLEJFFIE4y2HxbVCOHzQ==
-Received: from TYKPR01MB884413.jpnprd01.prod.outlook.com
- (2603:1096:405:3f5::24) by OSZPR01MB6766.jpnprd01.prod.outlook.com
- (2603:1096:604:131::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 07:59:49 +0000
-Received: from TYKPR01MB884413.jpnprd01.prod.outlook.com
- ([fe80::c712:1f24:a770:a4c5]) by TYKPR01MB884413.jpnprd01.prod.outlook.com
- ([fe80::c712:1f24:a770:a4c5%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 07:59:49 +0000
-From: "Tomohiro Misono (Fujitsu)" <misono.tomohiro@fujitsu.com>
-To: "Tomohiro Misono (Fujitsu)" <misono.tomohiro@fujitsu.com>, 'Catalin
- Marinas' <catalin.marinas@arm.com>, 'Will Deacon' <will@kernel.org>, 'Mark
- Rutland' <mark.rutland@arm.com>, 'Jonathan Corbet' <corbet@lwn.net>, 'Shuah
- Khan' <skhan@linuxfoundation.org>, 'Randy Dunlap' <rdunlap@infradead.org>,
-	'Marc Zyngier' <maz@kernel.org>, 'Thomas Gleixner' <tglx@kernel.org>, 'Radu
- Rendec' <radu@rendec.net>, 'Oliver Upton' <oupton@kernel.org>, 'Fuad Tabba'
-	<fuad.tabba@linux.dev>, 'Joey Gouly' <joey.gouly@arm.com>, 'Steffen Eiden'
-	<seiden@linux.ibm.com>, 'Suzuki K Poulose' <suzuki.poulose@arm.com>, 'Zenghui
- Yu' <yuzenghui@huawei.com>, 'Vladimir Murzin' <vladimir.murzin@arm.com>
-CC: "Kohei Enju (Fujitsu)" <enju.kohei@fujitsu.com>,
-	"'linux-arm-kernel@lists.infradead.org'"
-	<linux-arm-kernel@lists.infradead.org>, "'linux-kernel@vger.kernel.org'"
-	<linux-kernel@vger.kernel.org>, "'linux-doc@vger.kernel.org'"
-	<linux-doc@vger.kernel.org>, "'linux-perf-users@vger.kernel.org'"
-	<linux-perf-users@vger.kernel.org>, "'kvmarm@lists.linux.dev'"
-	<kvmarm@lists.linux.dev>
-Subject: RE: [PATCH v4 0/5] arm64: Add workarounds for FUJITSU-MONAKA CPU
-Thread-Topic: [PATCH v4 0/5] arm64: Add workarounds for FUJITSU-MONAKA CPU
-Thread-Index: AQHdfjFbCFJs9cvwX02e108TwGE8VLdUZvXQ
-Date: Wed, 9 Dec 2026 07:59:45 +0000
-Deferred-Delivery: Wed, 9 Dec 2026 07:59:01 +0000
-Message-ID:
- <TYKPR01MB884413B8A0ED661A06F529B190E5552@TYKPR01MB884413.jpnprd01.prod.outlook.com>
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
-Accept-Language: ja-JP, en-US
-Content-Language: ja-JP
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- =?utf-8?B?TVNJUF9MYWJlbF8xZTkyZWY3My0wYWQxLTQwYzUtYWQ1NS00NmRlMzM5Njgw?=
- =?utf-8?B?MmZfQWN0aW9uSWQ9NjBhMjYyODgtYjBjMS00NmEwLTk0MjYtMmQzZTIxZmM0?=
- =?utf-8?B?OTU4O01TSVBfTGFiZWxfMWU5MmVmNzMtMGFkMS00MGM1LWFkNTUtNDZkZTMz?=
- =?utf-8?B?OTY4MDJmX0NvbnRlbnRCaXRzPTA7TVNJUF9MYWJlbF8xZTkyZWY3My0wYWQx?=
- =?utf-8?B?LTQwYzUtYWQ1NS00NmRlMzM5NjgwMmZfRW5hYmxlZD10cnVlO01TSVBfTGFi?=
- =?utf-8?B?ZWxfMWU5MmVmNzMtMGFkMS00MGM1LWFkNTUtNDZkZTMzOTY4MDJmX01ldGhv?=
- =?utf-8?B?ZD1Qcml2aWxlZ2VkO01TSVBfTGFiZWxfMWU5MmVmNzMtMGFkMS00MGM1LWFk?=
- =?utf-8?B?NTUtNDZkZTMzOTY4MDJmX05hbWU9RlVKSVRTVS1QVUJMSUPigIs7TVNJUF9M?=
- =?utf-8?B?YWJlbF8xZTkyZWY3My0wYWQxLTQwYzUtYWQ1NS00NmRlMzM5NjgwMmZfU2V0?=
- =?utf-8?B?RGF0ZT0yMDI2LTEyLTA5VDA3OjQ5OjIwWjtNU0lQX0xhYmVsXzFlOTJlZjcz?=
- =?utf-8?B?LTBhZDEtNDBjNS1hZDU1LTQ2ZGUzMzk2ODAyZl9TaXRlSWQ9YTE5ZjEyMWQt?=
- =?utf-8?B?ODFlMS00ODU4LWE5ZDgtNzM2ZTI2N2ZkNGM3O01TSVBfTGFiZWxfMWU5MmVm?=
- =?utf-8?B?NzMtMGFkMS00MGM1LWFkNTUtNDZkZTMzOTY4MDJmX1RhZz0xMCwgMCwgMSwg?=
- =?utf-8?Q?1;?=
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=fujitsu.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYKPR01MB884413:EE_|OSZPR01MB6766:EE_
-x-ms-office365-filtering-correlation-id: 12a18a8b-c22e-48c0-67b9-08df55ca65ec
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|921020|38070700021|10067099003|261021123027099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|261028144727099003|261026140227099003|261026121527099003|18002099003|22082099003|56012099006|11063799006|6133799003|1580799027;
-x-microsoft-antispam-message-info:
- WwszNW0Xyu5p5udAygktoia9COWrqlM1LwiQ+cpiykjY3OvA5u2k5DUJsjGN2tBDrhwhYblGkyYO/MNGYlQhBlO8UHzY8CR9uO1i8w+RsJt21Gbl98XCjvgW7KQtShAPzhgb8DBNDmYNl3VOi0KdqaBknNkQtx+KjUv2qGqq87ICmksLvt5e4e/HpLDuzYek3BaS884f6X47mnlSWZgtEPno1BVPM+8PgXGy2YbG1NiMeuimpIyEPww+TBUVlX8eW8DU2uhou9pH8q0w3iqKUMvxlJ8R98IcaH14AltbOAlBua/S+qBR0ZP2zkpofZf/LAGFKm3sYn4plJG0vpN87KNxOU2iZDz4WTLKSURhyWok40jTVBr0IHW3R+fkLwU3nuNgk9RUevKbnpMVOp6nlTjdrAm9Iz3Eoun4B2058uEcXc00AHplbnxpYzbEwalK+at4MNvCZPvHvwRMwB1xfFoIF1kVEYyNX+YjyBJM+NwLQjC6jwSmbV+//gWB57KQ2wdQcwG9na9bsKRGn1wD12QnTacgOeytthO9FYR5/41m74iEeBGnnPNCa/OGKW6EGYUg1cv/ujGls0BiDX5FTgBtnre+0YipXNGOO3yAIjJvB/D8UJPG/YqYpDAooJ+2n2e1yamOkPLhtL2B+wELsgXGZIZoZ5KqYi+5H2YBZgvHaz0YPZ4YjSoKDKAMHfszwJsjxVqgjxsp/wyVsf35HQ==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYKPR01MB884413.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(921020)(38070700021)(10067099003)(261021123027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(56012099006)(11063799006)(6133799003)(1580799027);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?VEttTWljVGtDc3c2RGR1SG5NR1V3ZTFHeFJ6RkVuUTkwOWRQaTFubEF1SEFt?=
- =?utf-8?B?QkVMVDc4a3U3d3FSR3hXNXg4T1VtU2c0dTM2b0tUTmN4em8wbGVBamtlclFH?=
- =?utf-8?B?Q3ZGMGRJTTdJOUZDNzNEM3hIVWRqd084N0dtZ1p6WmlSVmlzTCt1cm51cTZo?=
- =?utf-8?B?dTF3dzdoQWIxL2NVc3p5VjZPMmRFMDFoREprSVQ1aElDL09MdkRJNkVnUXdI?=
- =?utf-8?B?bDBtSHp5djFVRkJ0U3lkMkRzRWNwSDJVQW5YS0t6RmdWbzQrOEJIYjR4RFdQ?=
- =?utf-8?B?U1gwY2hTYmN5Qi80aFhkLzg1ZzEzREY5U1g2R3JubWdER1BNRVZqckhBeGVC?=
- =?utf-8?B?ZG53azU3WHNKeWVxL015bkFGdC90RUpzTHBkVy93TSt4ZkhNd2dKWTBsYlQ3?=
- =?utf-8?B?aHlaWldLR0M1eFM2NzhzZnhjS1RQUk4wUE5KekRXbFlTajh4eE1sWUIxdktv?=
- =?utf-8?B?SHE2UkRvM093Y0pWQ2lBRFVYMU9CUTh3M054NWdERW54NkMzMFVvandyL05C?=
- =?utf-8?B?djd6TkxIdzVyUnJnRENFQ3BOV3VMQlJpZHZLS2hNT3o0eTc1OW8yRHJ1TE14?=
- =?utf-8?B?Z2psTit3eGpzaDNEUUdpUzV5K3BGc2pmUUoyUmE1S1BZWGxFV05sV0tlTTJ3?=
- =?utf-8?B?K0tDeXZtbGJEVXZURUdWTi9KR3RxSlcySGVXaUwzWFRVbUlvWHlycDByQ1Fq?=
- =?utf-8?B?SHcvaHlPRWpYNlNWeGVBTVJwOW8rekxSRWtKc2NLSkZNVWo4T0d4OGtZYm80?=
- =?utf-8?B?RGpxZ2o5VzNDeUdCcjhFNmR3S2lFVTBVMTVQZ29PZGgySkljbGwxRW9vU1Y4?=
- =?utf-8?B?U3grWGdFbFgvM2JDeTFmRzN6WHFhNTQrMjByelBrNVhuODFNY3R4UW50ZWNL?=
- =?utf-8?B?ZFRTWCtHOVEvcGZycnlQcVlkc2RndVBIQVRxUkZzeUtEcmYrNWkxVEVXN3RC?=
- =?utf-8?B?SVRHeWYyb29SRWladXNJOHBiaHgyQ2h5bXNTOEJscWZPT3NsT1FOMWd3a21X?=
- =?utf-8?B?Y0wvdVZXT2Y1UC9oMlpTQlFMNHEwVFBvMENQK09YVHQ5ZkhUZHNpUGFpLzEz?=
- =?utf-8?B?Q3MxaE5XSEVjbzBmMWdjbFY3QlFXbldlUHVXV2ovdW1Bd25WdmlQMzJ1Qm84?=
- =?utf-8?B?UEgzaFh0NENSVWhUZWVEZVJaNndKMy9xcDNsNnQvNmRvdnprVUlWek9vQVBS?=
- =?utf-8?B?UjJVOEtiNU9aTXUxcW9sSjlZUnl1RGJLcVNVbncydmc1KzBhYStNQ2tRM0wz?=
- =?utf-8?B?QlozS1VMMW5WNktOMlJLUmk0TEZRR3JCZFdrbWF0ZXNHVHZEdll5a0pFdlds?=
- =?utf-8?B?KzZaWGU0Q2d5cWt4bFhJbk9GS2g4eFFIU1F2WW1LcGRVUWp1NWozNGpRSUFV?=
- =?utf-8?B?NlZlYm12dCtEMjY4cnF4WEF6Vk02S3ZTQ28rdWlRNFUvVnlQQWFiZDcvenZG?=
- =?utf-8?B?cFQrTEErV2FxY1NJaGN4UUNLZnI5b1ljQ3FWZEdqVmwwWHN0WS9Ld2tMUmlo?=
- =?utf-8?B?cXRTQTMwQVRBV0lkS1FZWnZhQkhnU2U2VnJwemwxS0JsMXZaZ3ArWERJdFFu?=
- =?utf-8?B?b3RGK2N6YWFWWmYwUnhScENWM0VjNFRWY1ZMS2NENnFYZElST2N4Q3c4Z2Ur?=
- =?utf-8?B?akYzNGViZklGWnJDdFh0c0hKekJxZW96NzdzeHBDc3JqVnAwanNSTm1ZWEpQ?=
- =?utf-8?B?ZDdNMUM1NG9rS25yM0t0VkhYMzlFUmE5aFpGWmtNRGRYZlltMXVDK1lPaHIz?=
- =?utf-8?B?V2ltcUFNTUZhUGFyYVlZcGszQm9zeVU2V0Z5SXd0NXhYVXJyU1F2eE1DYWJE?=
- =?utf-8?B?aWtqNUNVUDhMOVpianNPc2kwTm1WYjVqalMwR1d3cUJKQmRvYkZDZ0Qyazdt?=
- =?utf-8?B?eGUwTUVtblYrQTBvNXhYT2JTVHNDNDQ2MzcrN1Y4Y25xM3dBbVlCSFQwMzNG?=
- =?utf-8?B?REdDclpvd0F4U1Q3TVpLam5MUHBReHB1cHB2UHFXSHVhU0dXc3VPb01aSGtv?=
- =?utf-8?B?TjFoM3Iyb3Jsc2kzclViVVdHam1lTU45aDkwaU5tWGtUQzFBSkozZkNFVU9I?=
- =?utf-8?B?T1N6QjhvSVNVQ0FmOWZQQThoaTBCMTFhY3pkSUZ4SklTRHk4RGdaU3JUMzU1?=
- =?utf-8?B?SmNJSmV5bkI5dFFaeU1qN3VQdGg2ZlNQV2NLeDBoQTVjWVZiV2NWSzl2VC9E?=
- =?utf-8?B?N2dHWEYrZ3hJTGNXaFlUdFJoMnV4NjNSc3pqY054aVBRYnV5MS9HZnc2ZnA0?=
- =?utf-8?B?dXFWbFZxdmRDU0pJd2tKRU9FTnRZakw0RDk4QVhib200WFJnNUpyUnl6WWNY?=
- =?utf-8?B?d1hXRUFvdjVhWWxUdXlFRWRwVjNiQUFEaCtBb29qNjIyMzRPeWUzajRQRUk1?=
- =?utf-8?Q?fMH52jjqmwX6SCV8=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Je1rsO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796803192;
+	b=hJPhSQDRsCEtTa20IcC2Mo/l4RrZWEIXwuaZBXUMWCo/ajOZi/DNoDKEOpQBBjJSlUBo
+	 hU+hCfEv73NiLmTaD3skTYzs4zJGb2ZPqARKf1oyQDrWaXUAJTbqifpKM4puDoEtbTmHd
+	 cPPRNqrolU/CBEdsOM2Z6aSv1MlKuzuj0lED+9fIdDbJWRAq/76O3S8cnW8ZNQxVeMFJP
+	 V3PCN2cPdU6aDU/ZH1XLUmtbtPQ/EkbCdjk05k82Gsjhdh9rATUA0RRJBbRZ6QgR3W7gb
+	 E/MvG0JNNpWpyVFLiwfeBKDb1z3JHqFC+Q9hOSjoM3/yTbe9VKTiEjdciVlLpdG2dFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796803192;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=m0vRZmXtXzbkH0gl3DoXKTVKVOUAY6s3t0JGr7Fcklc=;
+	b=R4A1fJhKoe5pm2DA+B7FgXc3XJDN/B1dMM0J+3TmjGusiIr7Bs6u8+gBt9vJAICG5Z/5
+	 N05JqWHo3ep0R4fJfD/ehWc98Y08KnsKLcQc1DMHEC6GSrdxrP0KR8mLrs0DW/eYCfwn/
+	 Ym5Jl8NyBg89zHyMG7gF/+hEpsRCo7Vubn/rB4xB+NbHYYkO0bLEyjjW80tqwrweR2zUm
+	 Q5hx38y9c/9OjGfsTC4W0X9ReGWFZc+S1GoMLhMdJhg9yowS5wKBqmGN+ZJWWRmLOmP0M
+	 0GPOKwaAWOeKMNu4kmDUS1WHlorktu7mkr9tHMnZzVPhdGcdQdoHu7XHIUabO9mW8ew==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 734BC1F0092B;
+	Wed,  9 Dec 2026 07:59:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796803192;
+	bh=m0vRZmXtXzbkH0gl3DoXKTVKVOUAY6s3t0JGr7Fcklc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=j+Je1rsO/0YIb3hk8KlZ6S+p/BEoCBX9TsihAoizqnw4MpD5DrE1gsnUsYwNRC2LA
+	 0xCUw1lloHR7tFlfLepRzxhsrDLBcZQELnpz3sVzB16MHKVzIOnK62GhbDZUZFXk/o
+	 3O+kNmPMU1vgilpBoKrjRarvtKSWR0DO92wEm+4tO6RSs9BuK3E/k9tQPlEyFAmQip
+	 YaUaXHC6Wm94etBCafZC7r/PoVXovJDfQYx5q+ec/FKGa4KfoiSneCq4ugNQEBPvz+
+	 dlpoql1FdyvI6ykanXzJPSOnaLoeTxk6/dh4plZTA6RvpAoCzwR+NhNX52svrS1ZXV
+	 zqdB7ar2rkLBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D743B517AD;
+	Wed,  9 Dec 2026 07:59:50 +0000 (UTC)
+From: Henrik Ma Johansson via B4 Relay <devnull+dahankzter.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 08:59:49 +0100
+Subject: [PATCH v3] io_uring: add support for copy_file_range
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -184,76 +82,215 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	TO7ziXjbF/62SZpsTN78HqvGtBVHrdd45t5JXGkQYWdKL5tYirqfUFsV27WWq6Q5VMYr6z9HmGq25PrD3CnxmEzTqmtcs6WRgPKoyCc7+2J54zAtN3LsbNAIxzUi7HMKL/TUDFg2dIYCyqObbUl6CtS3tl7eQGWmrpQEzRt9/oqh8hw1VGbyTmgDAfjT210npPUaLIyCUY3wF38LTxoexV+j1aqkJEStn437Zkjm8Nb4m6zWQm1PFq1pYdjsLh4amLedOV4jwxEfhvTiL0JMP1Ea7ah5TraGZC4wYDizPk2Uq9BKwbsfMBnK3qJcUNETJBFk5SGFqPPqvWrZC5ZU0Q==
-X-OriginatorOrg: fujitsu.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYKPR01MB884413.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 12a18a8b-c22e-48c0-67b9-08df55ca65ec
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 07:59:49.1290
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a19f121d-81e1-4858-a9d8-736e267fd4c7
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 0+D7ItubYwo0TNpP3zlFfHDRqbzWAHurXxsapiKsRpvZo5Y6j/IuF18vhKj8ja0zLAfhHFNfYBnh2ZPodzNFFGLnhtDIF4KyOOUbSO/uOIM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSZPR01MB6766
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-cfr-rfc-v3-1-5384314fa09b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNwQrCMBAFf6XkbGSzaSvx5H+IhzTdtBFrJalBK
+ f13kwpS8DjwZt7MAnlHgR2LmXmKLrjxnkDuCmZ6fe+IuzYxQ8AaFB64sZ57a7gkIWtttK1LYmn
+ 98GTday2dL18Oz+ZKZsp6XvQuTKN/r1dR5N1/NQoOvGpU2zYEpQJ76gbtbnszDixXI/48gbDxM
+ HkgNUJFysiStt6yLB9IhjjJ6AAAAA==
+X-Change-ID: 20260927-cfr-rfc-3e136acaf64e
+To: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Henrik Ma Johansson <dahankzter@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7063;
+ i=dahankzter@gmail.com; h=from:subject:message-id;
+ bh=L8h1uQg6UBhSEOqNY9zOEPnAKfBXV9BO7EisKgwm8Mc=;
+ b=owGbwMvMwCXG83nVLZlv8sKMp9WSGLIlucqmZPHXHMv8+vV1zm4ZnkXyiw+/6PPSEpVUlE5YY
+ MP1MOxzRykLgxgXg6yYIsulGteF5xhu5DqmfEiAmcPKBDKEgYtTACYys4Phnwnf5hmuNY9U1mv+
+ cjlZfUAu5Zjowi2akfeE5NIs4553vWBkWP9sumMma+l3KQ2XqMLDSyxKJeU/b3aaekHud/Ne1bB
+ 2BgA=
+X-Developer-Key: i=dahankzter@gmail.com; a=openpgp;
+ fpr=D27C45A1CE00D86D4164F0600CF3AADA1CF61F13
+X-Endpoint-Received: by B4 Relay for dahankzter@gmail.com/default with
+ auth_id=1067
+X-Original-From: Henrik Ma Johansson <dahankzter@gmail.com>
+Reply-To: dahankzter@gmail.com
+Content-Transfer-Encoding: 7bit
 
-PiBTdWJqZWN0OiBbUEFUQ0ggdjQgMC81XSBhcm02NDogQWRkIHdvcmthcm91bmRzIGZvciBGVUpJ
-VFNVLU1PTkFLQSBDUFUNCj4gDQo+IFRoaXMgc2VyaWVzIGFkZHMgd29ya2Fyb3VuZHMgZm9yIHRo
-ZSBGVUpJVFNVLU1PTkFLQSBDUFUuDQo+IFVuZm9ydHVuYXRlbHksIGFub3RoZXIgZXJyYXR1bSBo
-YXMgYmVlbiBmb3VuZCBzaW5jZSB2MiBhbmQNCj4gSSBhZGRlZCBwYXRjaCA1IGZvciB0aGlzIG5l
-dyB3b3JrYXJvdW5kLg0KPiAgLSBQYXRjaCAxIC4uLiBBZGQgdGhlIEZVSklUU1UtTU9OQUtBIENQ
-VSB0eXBlIGRlZmluaXRpb24NCj4gIC0gUGF0Y2ggMiAuLi4gQWRkIGEgd29ya2Fyb3VuZCBmb3Ig
-VExCSSBvcGVyYXRpb24NCj4gIC0gUGF0Y2ggMyAuLi4gQWRkIGEgd29ya2Fyb3VuZCBmb3IgcGVy
-ZiBvcGVyYXRpb24NCj4gIC0gUGF0Y2ggNCAuLi4gQWRkIGEgd29ya2Fyb3VuZCBmb3IgR0lDIG9w
-ZXJhdGlvbg0KPiAgLSBQYXRjaCA1IC4uLiBBZGQgYSB3b3JrYXJvdW5kIGZvciBXRkUgb3BlcmF0
-aW9uDQo+IA0KPiBBbHRob3VnaCB0aGVzZSB3b3JrYXJvdW5kcyBkbyBub3QgZGVwZW5kIG9uIGVh
-Y2ggb3RoZXIgZnVuY3Rpb25hbGx5LA0KPiBJIGhhdmUgY29tYmluZWQgdGhlbSBpbnRvIG9uZSBz
-ZXJpZXMgYmVjYXVzZSBwYXRjaCAyLTUNCj4gdXNlIHRoZSBDUFUgdHlwZSBkZWZpbml0aW9uIGFk
-ZGVkIGJ5IHRoZSBmaXJzdCBwYXRjaCwNCj4gYW5kIGFsbCB0aGUgd29ya2Fyb3VuZHMgdXBkYXRl
-IHNpbGljb24tZXJyYXRhLnJzdC4NCj4gDQo+IElmIHByZWZlcnJlZCwgSSB3aWxsIHJlc2VuZCB0
-aGVtIGFzIHNlcGFyYXRlIHBhdGNoZXMuDQoNCkdlbnRsZSBwaW5nIG9uIHRoaXMgc2VyaWVzLg0K
-QW55IGZlZWRiYWNrIHdvdWxkIGJlIGFwcHJlY2lhdGVkLg0KDQpSZWdhcmRzLA0KVG9tb2hpcm8g
-TWlzb25vDQoNCj4gDQo+IENoYW5nZXMgaW4gdjQ6DQo+IC0gQWRkcmVzcyBTYXNoaWtvIHJldmll
-dywgc2VlIGVhY2ggY29tbWl0cyBmb3IgdGhlIGRldGFpbHMNCj4gIC0gUmV3b3JrIFRMQkkgd29y
-a2Fyb3VuZChwYXRjaCAyKQ0KPiAgLSBGaXggYnVpbGQgZXJyb3IgaW4gR0lDIHdvcmthcm91bmQo
-cGF0Y2ggNCkNCj4gLSBMaW5rIHRvIHYzOg0KPiBodHRwczovL2xvcmUua2VybmVsLm9yZy9yLzIw
-MjYxMTE5LW1vbmFrYS1maXgtZm9yLXVwc3RyZWFtLXYzLTAtMDU3ZGY0ZDJjYTNjQGZ1aml0c3Uu
-Y29tDQo+IA0KPiBDaGFuZ2VzIGluIHYzOg0KPiAgLSBBZGQgbmV3IHdvcmthcm91bmQgZm9yIFdG
-RSBhcyBwYXRjaCA1DQo+ICAtIEFkZHJlc3MgcmV2aWV3IGNvbW1lbnRzIGluIHBhdGNoIDItNC4N
-Cj4gICAgRXNwZWNpYWxseSBub3cgcGF0Y2ggMiBkaXNhYmxlcyBUTEJJIHJhbmdlIG9wZXJhdGlv
-bnMgb24gTU9OQUtBIENQVS4NCj4gICAgU2VlIGVhY2ggY29tbWl0cyBmb3IgdGhlIGRldGFpbHMN
-Cj4gIC0gQWRkIEFja2VkLWJ5IGJ5IE1hcmsgaW4gcGF0Y2ggMQ0KPiAgLSBSZWJhc2VkIG9uIDcu
-NC1yYzMNCj4gIC0gTGluayB0byB2MjoNCj4gaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8yMDI2
-MTAxNi1tb25ha2EtZml4LWZvci11cHN0cmVhbS12Mi0wLWZjN2VkZTdmOWY0OEBmdWppdHN1LmNv
-bQ0KPiANCj4gQ2hhbmdlcyBpbiB2MjoNCj4gIC0gQWRkcmVzcyByZXZpZXcgY29tbWVudHMgaW4g
-cGF0Y2ggMi00LiBTZWUgZWFjaCBjb21taXRzIGZvciB0aGUgZGV0YWlscw0KPiAgLSByZWJhc2Vk
-IG9uIDcuMy1yYzcNCj4gIC0gTGluayB0byB2MToNCj4gaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcv
-ci8yMDI2MTAwMi1tb25ha2EtZml4LWZvci11cHN0cmVhbS12MS0wLTRhZWMwYjBjYmUzNEBmdWpp
-dHN1LmNvbQ0KPiANCj4gU2lnbmVkLW9mZi1ieTogVG9tb2hpcm8gTWlzb25vIDxtaXNvbm8udG9t
-b2hpcm9AZnVqaXRzdS5jb20+DQo+IC0tLQ0KPiBLb2hlaSBFbmp1ICgxKToNCj4gICAgICAgaXJx
-Y2hpcC9naWN2MzogQWRkIHdvcmthcm91bmQgZm9yIEZVSklUU1UtTU9OQUtBIEVycmF0dW0gRSMw
-MzAwMDMNCj4gDQo+IFRvbW9oaXJvIE1pc29ubyAoNCk6DQo+ICAgICAgIGFybTY0OiBjcHV0eXBl
-OiBBZGQgRlVKSVRTVSBNT05BS0EgZGVmaW5pdGlvbg0KPiAgICAgICBhcm02NDogdGxiOiBBZGQg
-dGxiaSB3b3JrYXJvdW5kIGZvciBGVUpJVFNVLU1PTkFLQSBFcnJhdHVtIEUjMDMwMDAxDQo+ICAg
-ICAgIHBlcmY6IGFybV9wbXU6IEFkZCB3b3JrYXJvdW5kIGZvciBGVUpJVFNVLU1PTkFLQSBFcnJh
-dHVtIEUjMDMwMDAyDQo+ICAgICAgIGFybTY0OiBBZGQgd29ya2Fyb3VuZCB0byByZXBsYWNlIFdG
-RSB3aXRoIE5PUCBmb3IgRlVKSVRTVS1NT05BS0EgRXJyYXR1bSBFIzAzMDAwNA0KPiANCj4gIERv
-Y3VtZW50YXRpb24vYXJjaC9hcm02NC9zaWxpY29uLWVycmF0YS5yc3QgfCAgOCArKysrDQo+ICBh
-cmNoL2FybTY0L0tjb25maWcgICAgICAgICAgICAgICAgICAgICAgICAgIHwgNTggKysrKysrKysr
-KysrKysrKysrKysrKysrKysrKysNCj4gIGFyY2gvYXJtNjQvaW5jbHVkZS9hc20vYXNzZW1ibGVy
-LmggICAgICAgICAgfCAgNCArKw0KPiAgYXJjaC9hcm02NC9pbmNsdWRlL2FzbS9iYXJyaWVyLmgg
-ICAgICAgICAgICB8ICAzICstDQo+ICBhcmNoL2FybTY0L2luY2x1ZGUvYXNtL2NtcHhjaGcuaCAg
-ICAgICAgICAgIHwgIDQgKy0NCj4gIGFyY2gvYXJtNjQvaW5jbHVkZS9hc20vY3B1Y2Fwcy5oICAg
-ICAgICAgICAgfCAgNiArKysNCj4gIGFyY2gvYXJtNjQvaW5jbHVkZS9hc20vY3B1dHlwZS5oICAg
-ICAgICAgICAgfCAgMiArDQo+ICBhcmNoL2FybTY0L2tlcm5lbC9jcHVfZXJyYXRhLmMgICAgICAg
-ICAgICAgIHwgMzIgKysrKysrKysrKysrKysrKw0KPiAgYXJjaC9hcm02NC9rZXJuZWwvY3B1ZmVh
-dHVyZS5jICAgICAgICAgICAgICB8IDE3ICsrKysrKysrKw0KPiAgYXJjaC9hcm02NC90b29scy9j
-cHVjYXBzICAgICAgICAgICAgICAgICAgICB8ICAzICsrDQo+ICBkcml2ZXJzL2lycWNoaXAvaXJx
-LWdpYy12My5jICAgICAgICAgICAgICAgIHwgMzUgKysrKysrKysrKysrKysrKysNCj4gIGRyaXZl
-cnMvcGVyZi9hcm1fcG11LmMgICAgICAgICAgICAgICAgICAgICAgfCAxMyArKysrKysrDQo+ICAx
-MiBmaWxlcyBjaGFuZ2VkLCAxODIgaW5zZXJ0aW9ucygrKSwgMyBkZWxldGlvbnMoLSkNCj4gLS0t
-DQo+IGJhc2UtY29tbWl0OiBiNmE5ZmEzNGNlNDE4N2NiNjlkM2M1ODhhNGJiZmZjMzFjZTVkYjhm
-DQo+IGNoYW5nZS1pZDogMjAyNjEwMDItbW9uYWthLWZpeC1mb3ItdXBzdHJlYW0tNjgwODAxZGVh
-OTJmDQo+IA0KPiBCZXN0IHJlZ2FyZHMsDQo+IC0tDQo+IFRvbW9oaXJvIE1pc29ubyA8bWlzb25v
-LnRvbW9oaXJvQGZ1aml0c3UuY29tPg0KDQo=
+From: Henrik Ma Johansson <dahankzter@gmail.com>
+
+copy_file_range(2) lets the filesystem decide how to copy: XFS, Btrfs and
+OCFS2 share extents instead of copying data (reflink), and NFS, CIFS and
+Ceph can have the server copy without data crossing the network. Neither
+is reachable through io_uring today. IORING_OP_SPLICE requires one end to
+be a pipe, so the only io_uring alternative is two linked splices through
+a pipe, which always copies bytes.
+
+Add IORING_OP_COPY_FILE_RANGE, eliminating the need for applications to
+keep a thread pool or offload mechanism just to issue copy_file_range
+without blocking. The SQE is packed like splice: fd_out in fd, off_out in
+off, off_in in splice_off_in and fd_in in splice_fd_in, where
+SPLICE_F_FD_IN_FIXED selects a registered file. Both offsets must be
+explicit and non-negative; f_pos is never read or updated. No
+copy_file_range flags exist, so splice_flags accepts only
+SPLICE_F_FD_IN_FIXED.
+
+There is no nonblocking path for copy_file_range, so the request is
+always punted to io-wq, like splice, fallocate and ftruncate. Writes to
+the same output file are serialized through hash_reg_file, as for those
+ops. As with other data transfer opcodes, auditing is skipped; the
+copy_file_range syscall is in no audit class either.
+
+The length is clamped to MAX_RW_COUNT, as the CQE result is 32 bits and
+->copy_file_range() and ->remap_file_range() may otherwise return more
+than INT_MAX. A short copy is allowed by copy_file_range semantics;
+callers loop, as they do for the syscall. As for other transfer
+opcodes, a result that doesn't match the (clamped) requested length
+fails the request for the purpose of links. A zero length is passed
+through, as vfs_copy_file_range() does its checks before returning 0,
+so errors match the syscall.
+
+Signed-off-by: Henrik Ma Johansson <dahankzter@gmail.com>
+---
+Testing: the liburing copy-file-range test passes on xfs, btrfs, ext4,
+tmpfs and loopback NFSv4.2 on both release and KASAN+lockdep kernels,
+with no new failures in the liburing suite. A liburing helper, man page
+and test are ready to follow once this lands. Base: for-7.5/io_uring at
+ed5396dbee6e.
+
+AI assistance (Documentation/process/generated-content.rst): v1 was
+drafted with Claude; the v2 rebase and v3 cleanups were assisted by
+Gemini. I reviewed all of it and take responsibility for it.
+---
+Changes in v3:
+- Dropped f_pos handling; both offsets must be explicit and non-negative
+  (negative offsets are rejected with -EINVAL in prep).
+- Dropped RFC tag.
+- Link to v2: https://patch.msgid.link/20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com
+
+Changes in v2:
+- Rebased onto for-7.5/io_uring (ed5396dbee6e).
+- Switched req->flags assignment to io_req_set_flags() per commit
+  33e97a6c6080 ("io_uring: use io_req_{set,clear,switch}_flags()").
+- Dropped local -ERESTARTSYS -> -EINTR mapping (and RFC question #4)
+  now that io_issue_sqe() calls io_fixup_restart_res() on IOU_COMPLETE.
+- Also reject non-zero sqe->__pad2[0] in prep.
+- Dropped Assisted-by tag from the patch commit message per commit
+  1e035297ffda; tool disclosure stays in the cover letter.
+- Link to v1: https://patch.msgid.link/20260927-cfr-rfc-v1-0-5b9ddbe0490f@gmail.com
+---
+ include/uapi/linux/io_uring.h |  1 +
+ io_uring/opdef.c              | 11 ++++++++++
+ io_uring/splice.c             | 48 +++++++++++++++++++++++++++++++++++++++++++
+ io_uring/splice.h             |  3 +++
+ 4 files changed, 63 insertions(+)
+
+diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
+index cf1afd11bb87..b24c71993c7b 100644
+--- a/include/uapi/linux/io_uring.h
++++ b/include/uapi/linux/io_uring.h
+@@ -319,6 +319,7 @@ enum io_uring_op {
+ 	IORING_OP_PIPE,
+ 	IORING_OP_NOP128,
+ 	IORING_OP_URING_CMD128,
++	IORING_OP_COPY_FILE_RANGE,
+ 
+ 	/* this goes last, obviously */
+ 	IORING_OP_LAST,
+diff --git a/io_uring/opdef.c b/io_uring/opdef.c
+index cf3aa2242cd7..2f4c869993b1 100644
+--- a/io_uring/opdef.c
++++ b/io_uring/opdef.c
+@@ -591,6 +591,13 @@ const struct io_issue_def io_issue_defs[] = {
+ 		.prep			= io_uring_cmd_prep,
+ 		.issue			= io_uring_cmd,
+ 	},
++	[IORING_OP_COPY_FILE_RANGE] = {
++		.needs_file		= 1,
++		.hash_reg_file		= 1,
++		.audit_skip		= 1,
++		.prep			= io_copy_file_range_prep,
++		.issue			= io_copy_file_range,
++	},
+ };
+ 
+ const struct io_cold_def io_cold_defs[] = {
+@@ -849,6 +856,10 @@ const struct io_cold_def io_cold_defs[] = {
+ 		.sqe_copy		= io_uring_cmd_sqe_copy,
+ 		.cleanup		= io_uring_cmd_cleanup,
+ 	},
++	[IORING_OP_COPY_FILE_RANGE] = {
++		.name			= "COPY_FILE_RANGE",
++		.cleanup		= io_splice_cleanup,
++	},
+ };
+ 
+ const char *io_uring_get_opcode(u8 opcode)
+diff --git a/io_uring/splice.c b/io_uring/splice.c
+index efa341c4fc55..b86f71101a8e 100644
+--- a/io_uring/splice.c
++++ b/io_uring/splice.c
+@@ -147,3 +147,51 @@ int io_splice(struct io_kiocb *req, unsigned int issue_flags)
+ 	io_req_set_res(req, ret, 0);
+ 	return IOU_COMPLETE;
+ }
++
++int io_copy_file_range_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
++{
++	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
++
++	if (READ_ONCE(sqe->addr3) || READ_ONCE(sqe->__pad2[0]) ||
++	    READ_ONCE(sqe->buf_index))
++		return -EINVAL;
++
++	sp->off_in = READ_ONCE(sqe->splice_off_in);
++	sp->off_out = READ_ONCE(sqe->off);
++	if (sp->off_in < 0 || sp->off_out < 0)
++		return -EINVAL;
++	sp->len = min_t(u32, READ_ONCE(sqe->len), MAX_RW_COUNT);
++	sp->flags = READ_ONCE(sqe->splice_flags);
++	if (unlikely(sp->flags & ~SPLICE_F_FD_IN_FIXED))
++		return -EINVAL;
++	sp->splice_fd_in = READ_ONCE(sqe->splice_fd_in);
++	sp->rsrc_node = NULL;
++	io_req_set_flags(req, REQ_F_FORCE_ASYNC);
++	return 0;
++}
++
++int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags)
++{
++	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
++	struct file *out = sp->file_out;
++	struct file *in;
++	ssize_t ret;
++
++	WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
++
++	in = io_splice_get_file(req, issue_flags);
++	if (!in) {
++		ret = -EBADF;
++		goto done;
++	}
++
++	ret = vfs_copy_file_range(in, sp->off_in, out, sp->off_out, sp->len, 0);
++
++	if (!(sp->flags & SPLICE_F_FD_IN_FIXED))
++		fput(in);
++done:
++	if (ret != sp->len)
++		req_set_fail(req);
++	io_req_set_res(req, ret, 0);
++	return IOU_COMPLETE;
++}
+diff --git a/io_uring/splice.h b/io_uring/splice.h
+index b9b2848327fb..83138fab8fe8 100644
+--- a/io_uring/splice.h
++++ b/io_uring/splice.h
+@@ -6,3 +6,6 @@ int io_tee(struct io_kiocb *req, unsigned int issue_flags);
+ void io_splice_cleanup(struct io_kiocb *req);
+ int io_splice_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
+ int io_splice(struct io_kiocb *req, unsigned int issue_flags);
++
++int io_copy_file_range_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
++int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags);
+
+---
+base-commit: ed5396dbee6eee2c1f913d6bf747ba93a252706c
+change-id: 20260927-cfr-rfc-3e136acaf64e
+
+Best regards,
+--  
+Henrik Ma Johansson <dahankzter@gmail.com>
+
+
