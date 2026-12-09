@@ -1,88 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796811872;
-	b=WtbR8TJOqpUqSFk/4oPGEzg70M8r/VdarI+CBkD19VH9qr4qDBnO3wdKL7/mVtwu+uDg
-	 ALanoTvtAuTD6mAcKOnAYO1PvTjMenlcmOXT1tEWb1BuN9W6cI/mU1m4EyfMk4/8fAkUb
-	 ld5qhrJqaRlts+ItgeOvwcu1TFqGsuf55QgA5hgjDYvrhN/djfl1AiDqOrDOlOvcNM3zn
-	 MarEVBiSj5ZNsVjzOS5Q4xd6QKwTr+burPLKaTLO9QXa3xhe0J0wPzZ71nmLrt2daUKmP
-	 weCjh/ZJhXHtR2HrIOUeMO/o2+/1Qcr869nBCKz7v3ckUPBckogOJnPADMQPsAXQDeA==
+	b=ZXWCbdWNQ4Kq6hQUyCoHgKqgbqzA2MF16CZN816sy8NBaLRc6WLQ5Z6usMI1Mg27fYVV
+	 6ObeGynkKwsz6wH//8ali5WaGxaThBuBBjmjwZ5aakp7trPmp3sDhAXn4lf4D1B/FIfXH
+	 GWuoucs+i/q8WTAq+hJuhSUDhffrZmJWLKHztOgC3kNHRFVRPCCmbXzFJccrcxxaunzIz
+	 5S/zustvYIObYLWY1yMC0Il8lDxo1SD5TS13eFJJd/MWeXmqaibkebddDIhlneCyjl9hz
+	 1hgsjzyJeRTIvbNweyxoEwmRcI6fw//wqAKspdRS1KVxSwN+O90y3gIccsSb/xfUG6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796811872;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=CSKqnVox6bL3GHhKiBgtgK993fnOKeiyRfDIe60LF2g=;
-	b=sLRPo/oDxNrhLCYIzwvRPeKokE3BzUoM2O1j3bFG44bKZ6S93KjFMPP7oshMbD+rMgpK
-	 8NgzL1XpPEQRkDCqQOQ2wmKiCcOS9gbXHFS8c2mqzKVqVUDDeYZN5RiRfmEzWtLRutWJv
-	 CBFSm/hJHMuO7lyaWXeqW3DcMR1NEHULsST3IQP+EPRwTb+z5hptDW+JbUcGT8q/Tjjbx
-	 WjL9auJAOmE8/bABkxf2Js47dcLqEP0WZsRVhUDGGB8XqtwtsUqnPB3y0jVOYB+EpX+4P
-	 b7PGB2gbhFhcjC4sgBfW6zPiJ/gkGdb8xylg6+OZEVvPB/OTlGC6AtpqF2iTs4Z6C7g==
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=3ajpO3fkZpaTwxti0yLoEMo2Sh1hLYFkEHl3MyoOE9Y=;
+	b=UnJFE04shSXs35IdgPe46N2tlHQZeMLaM9trQRqRePRJjXgIdC5vHPl0AE//ZXessllg
+	 AkhUgPpHCXTNHlfoFIq5coI4O9R0myO+yNSOM35PBsO8Bxh24208xTmCpRqN5iRm2NbvK
+	 /+1tXBuftptBJ4d0+/cQywi+numw5zR0SsjLMJYt8/KBI1WLeeFA/dQwEknUmPmP0Y6xw
+	 XRFJFQ2YDABtFrBktq7bMMcZxV1396qnDdb6n2JUrVP+3YZ/UglZzy/ZHkaa/uNQ/TIvE
+	 fFKjm4kQMsq1q1So6mTXhYPbCBvirE0s63rOaeh0/GMFN76GY/FyvSc0gQcXMGVNeSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ApVxP6wJ;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F206D60A3802
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dV8gbtoL;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8C31606A693
 	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:24:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F206D60A3802
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C31606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ApVxP6wJ
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so613316f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:24:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796811870; x=1797416670; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CSKqnVox6bL3GHhKiBgtgK993fnOKeiyRfDIe60LF2g=;
-        b=ApVxP6wJUQhKgQ5VjNJs+WJRwuHOH0zCCIrEv2r8HFveQbGOREtCC8AcnO5ixXWASU
-         i0SnWqLT3+opF2laYK4d5Q4z2cbqdgisO1jBvgr6Rn99KXPl6FfELFm0qqWRv1Ky+SFz
-         eFQ8jPxoEPPYgtbBfAKAJBMXpwyDgCM44JF2F/K9x9l2rUQ2qxPezZfBOMvhhCYX/Cak
-         3uYs74mLhgnVR75ioAogrviorFxmVH0DZn3T9TU910AzzvARuYXFpm2s2RTpEY+fO1jV
-         /Qcx7as143MbEHr88dv271gArXPThrzCp1IV1Bh8OQPDa3B16FZKjBMaeB06zMfRmIIP
-         lZZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796811870; x=1797416670;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CSKqnVox6bL3GHhKiBgtgK993fnOKeiyRfDIe60LF2g=;
-        b=1a+r6gZST0Ucn4Wslu6PahWdnsYZwj4YrziALSRjSa1cJa13Mqwxtoap9Dqxh2nPen
-         DhR2vz3fmmbikj6zQO8zuT40dWCFTixBH6Q5lcCj7QEzXyiKLfKtHW7VqwIfnu4kbguf
-         kr8zT6dwChvpSrQndn57y+hspgC73k9BNfFvHIJ2J5883xtyMYeCZiCs6VjabsB6vN+7
-         UA2/6Pvh3h8MaHe9qNkr0GOXOeDyqlSgvTSHgjvBeTOJ8BFHpokYPgUCdLu2PxGvbwGn
-         Lfu2DYjHzgEYU+dlwXAkXro+3s7EFBo3pFXMk6+7cFipAcxgMYlrPjZZ/ynfBbxqgWK9
-         wGgA==
-X-Forwarded-Encrypted: i=1; AL+hErGSGr1Gf8qSsF9GY2EFHmcT7Hhw2FSYnkYATOrniXNs8I2v1YMKyeYHfCy132UrQ1p9Pqex/gT2q31wzs8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcPzuFkH0aMaB0/yZ89vmXlVVsmn0J3++9w9UXGC/FCnxXz1nF
-	gncqqt/2v83KOhvhf00pzo5U16Bs8nkmw4eIl8yvCJilGqouQcGTc2zP
-X-Gm-Gg: AZFdTZfCy0z7FX8U2Ffq2IhsPbWhIsWZriNRcDj+d7vYDYL4IrXcajC+CH8twZgMwht
-	nSDmUJSVORM4TKzrxV3RyLlCCAtwY/20CTQxOkvJHqVY8ouROybMJEfFt9vnrKT/LG9/ch5bO4w
-	WDaOibPeFuf/uyahFkhqMY+amQ+d31rVWL6ErwMW/Kvv/StrxdW5f1cB97gE5L5VJYg/+LnXY69
-	kWtugvF5yOQzM6DxGRdXC10/l7W2bQ3zYjz3jf7U3WEDRzAuspE/9IunxAZ3gqgUuSi+/nE4EIa
-	mnLq4+j6IjvrhmfFzq7rU3w7Ze5DgSOflVNAUF1LHNbBmq+7lHVkqrbqgcA954rczipN9mZypUO
-	Ul6u2FoG1S8V08QhBF86JZWxONzIDn4He0x+CfnhoH13fR179mulV0uTSRYjpfqDY67Ov24BzJ6
-	8s22ciu15U3defLFj9yv/jWfMjN0mmolZO3Fdv81YwQVa1b9i1s5TAwyyLcjnOhKe96FMVX2wQS
-	RLXG8Rr0A31z/wKOvsJYutiY7g3CMM7uvAoty+dL1Wu2KXQp3nwz8eHjLscItU3xDx3dbu59rv+
-	csJyQDrv1M1MAU4oh14Cne8JHgVmb/LGituy8Yh9WnGWNcbIq9wYShy2QQYtcqTEnwi1udDogEu
-	nzcyNRte8E6BAMgND6TOxrMmEYhdL
-X-Received: by 2002:a05:6000:25c4:b0:48d:f464:6989 with SMTP id ffacd0b85a97d-4e047fedd24mr4616725f8f.27.1796811870350;
-        Wed, 09 Dec 2026 02:24:30 -0800 (PST)
-Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm5275704f8f.48.2026.12.09.02.24.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:24:30 -0800 (PST)
-From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Date: Wed, 09 Dec 2026 11:24:23 +0100
-Subject: [PATCH v4 8/8] of: unittest: Test fw_devlink with clock nexus maps
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dV8gbtoL
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 78F2A1476;
+	Wed,  9 Dec 2026 02:24:28 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.80.61])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 980293F871;
+	Wed,  9 Dec 2026 02:24:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796811871; bh=8eiLrfezHRx9ol3RrgraTQUvRPlFsxv7PPfnV/HNAbI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=dV8gbtoLQ53d4NuTnXYIWBDqZvRIxa8H9AsSVJ+qTBA1GDx5UYeEPTjR6FGluJQ9C
+	 nUFfM2j+Xpq3ilI5dnhirtfdjk9hyh2kbNl3sfCcVtoFePmhhvzfT0xCboQnxUKeUV
+	 xi2rPMN+hK+xcw+9S6l4d3NkjUcbWaw78Yx3Fi7U=
+Message-ID: <977141e0-02cb-4be6-a413-aff13e9995cd@arm.com>
+Date: Wed, 9 Dec 2026 10:24:19 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,111 +53,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
+To: Reinette Chatre <reinette.chatre@intel.com>,
+ Ping Li <leeonion.muyu@gmail.com>, james.morse@arm.com
+Cc: sashal@kernel.org, andre.przywara@arm.com, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, fenghuay@nvidia.com
+References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
+ <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
+ <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
+ <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
+ <f9cb20db-41a2-400d-bd41-15a05eadc1e2@intel.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <f9cb20db-41a2-400d-bd41-15a05eadc1e2@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-fw-devlink-nexus-ready-v4-8-f3b591e01f1e@toradex.com>
-References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
-In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
-To: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>
-Cc: "Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>, 
- Frank Li <Frank.li@oss.nxp.com>, 
- Kieran Bingham <kieran.bingham@ideasonboard.com>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>, 
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Herve Codina <herve.codina@bootlin.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Geert Uytterhoeven <geert@linux-m68k.org>, 
- Leonardo Costa <leonardo.costa@toradex.com>, 
- Frieder Schrempf <frieder.schrempf@kontron.de>, devicetree@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
- linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-X-Mailer: b4 0.16.0
 
-From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+Hi Reinette,
 
-Extend the fw_devlink OF unit tests with clock references routed through
-a nexus map. Verify that the mapped consumer has exactly one link to the
-final clock provider rather than to the nexus.
+On 08/12/2026 21:34, Reinette Chatre wrote:
+> Hi Ben,
+> 
+> On 12/8/26 11:17 AM, Ben Horgan wrote:
+>> Hi Reinette,
+>>
+>> Thanks for taking a look. Apologies for adding the extra resctrl context so late.
+> 
+> No problem. 
+> 
+>>
+>> On 08/12/2026 17:45, Reinette Chatre wrote:
+>>> On 12/8/26 8:52 AM, Ben Horgan wrote:
+>>>> On 22/10/2026 07:23, Ping Li wrote:
+>>>>> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
+>>>>> taken, but every other failure path of mpam_mon_sel_lock() returns
+>>>>> -EIO.
+>>>>>
+>>>>> Encode the error with ERR_PTR(-EIO) in the guard class, so that
+>>>>> ACQUIRE_ERR() reports -EIO as well.
+>>>>>
+>>>>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+>>>>> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+>>>>
+>>>> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
+>>>> the commit message to include a possible user visible effect where resctrl treats unknown errors as
+>>>> success on monitor read.
+>>>
+>>> EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
+>>> "Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
+>>> that indicates something that can recover. 
+>>
+>> The mon_sel_lock can only fail to be taken if the MPAM-Fb interface is being used and the call is in a non-preemptible
+>> context. This should never happen in the existing code but the error is returned to be defensive against the callers
+>> being changed or a new interface to MPAM being added. There was previously some consideration of using a perf interface
+>> which would likely fail the check.
+>>
+>> Given this do you still think a error other than -EIO should be returned for mon_sel_lock failure? If this is thought of
+>> as being called from an invalid context then -EINVAL makes sense but if its thought of as broken code maybe -EIO is ok.
+> 
+> If I read it right this patch modifies the mon_sel_lock guard (ACQUIRE(mon_sel_lock, ...))
+> but I do not see how it reaches rdtgroup_mondata_show(). From what I can tell the
+> monitor reading code (mpam_msmon_read() -> _msmon_read() -> __ris_msmon_read())
+> calls mpam_mon_sel_lock() directly and __ris_msmon_read() sets m->err = -EIO if 
+> mpam_mon_sel_lock() fails.
 
-Also cover a direct clock reference to ensure that it continues to
-resolve to the original provider when no map is present.
+A human hallucination I'm afraid. The ACQUIRE() is only used in mpam_save_mbwu_state() and mpam_ris_hw_probe_csu_nrdy()
+which don't return to resctrl.
 
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
-Reviewed-by: Saravana Kannan <saravanak@kernel.org>
-Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
----
-v3: Route clock-map entries to two providers, use a middle entry (Herve)
-    No clock-map-mask: only clock-map applies to clocks (aacc54c67869)
-v2: https://lore.kernel.org/r/20260910-fw-devlink-nexus-ready-v2-7-17ac82dbe226@toradex.com
----
- drivers/of/unittest-data/tests-phandle.dtsi | 20 ++++++++++++++++++++
- drivers/of/unittest.c                       |  2 ++
- 2 files changed, 22 insertions(+)
+> 
+> This patch looks like an MPAM internal consistency change where the error code is not
+> externally visible. Without the resctrl justification this looks fine to me. Considering
+> this, a Fixes tag may not be needed.
 
-diff --git a/drivers/of/unittest-data/tests-phandle.dtsi b/drivers/of/unittest-data/tests-phandle.dtsi
-index 1fd465bb8f79..8f86fcee4093 100644
---- a/drivers/of/unittest-data/tests-phandle.dtsi
-+++ b/drivers/of/unittest-data/tests-phandle.dtsi
-@@ -81,6 +81,14 @@ consumer-b {
- 			};
- 
- 			fw-devlink-tests {
-+				clock_provider_a: clock-controller-a {
-+					#clock-cells = <1>;
-+				};
-+
-+				clock_provider_b: clock-controller-b {
-+					#clock-cells = <1>;
-+				};
-+
- 				gpio_provider_a: gpio-controller-a {
- 					#gpio-cells = <2>;
- 				};
-@@ -98,8 +106,12 @@ pwm_provider_b: pwm-controller-b {
- 				};
- 
- 				fwdevlink_nexus: nexus {
-+					#clock-cells = <1>;
- 					#gpio-cells = <2>;
- 					#pwm-cells = <2>;
-+					clock-map = <1 &clock_provider_a 3>,
-+						    <2 &clock_provider_b 5>,
-+						    <3 &clock_provider_a 7>;
- 					gpio-map = <1 0 &gpio_provider_a 3 0>,
- 						   <2 0 &gpio_provider_b 5 0>,
- 						   <3 0 &gpio_provider_a 7 0>;
-@@ -112,6 +124,14 @@ fwdevlink_nexus: nexus {
- 					pwm-map-pass-thru = <0 0xffffffff>;
- 				};
- 
-+				clock-consumer {
-+					clocks = <&fwdevlink_nexus 2>;
-+				};
-+
-+				clock-direct-consumer {
-+					clocks = <&clock_provider_a 1>;
-+				};
-+
- 				gpio-compat-consumer {
- 					gpios = <&fwdevlink_nexus 2 1>;
- 				};
-diff --git a/drivers/of/unittest.c b/drivers/of/unittest.c
-index dd41205e2981..e99a57638ef1 100644
---- a/drivers/of/unittest.c
-+++ b/drivers/of/unittest.c
-@@ -764,6 +764,8 @@ static void __init of_unittest_fw_devlink(void)
- 		const char *consumer;
- 		const char *supplier;
- 	} cases[] = {
-+		{ "clock-consumer", "clock-controller-b" },
-+		{ "clock-direct-consumer", "clock-controller-a" },
- 		{ "gpio-compat-consumer", "gpio-controller-b" },
- 		{ "gpio-compat-singular-consumer", "gpio-controller-b" },
- 		{ "gpio-consumer", "gpio-controller-b" },
+Thanks, it seems that the only errors with this patch are my additions to the commit message: the part about resctrl and
+the fixes tag.
 
--- 
-2.43.0
+> 
+> Even so, while trying to understand this I looked closer at the monitor read
+> implementation and it does look as though mpam_msmon_read() may return -EBUSY 
+> to resctrl_arch_rmid_read() when the counter is NRDY(?) after the nrdy_usec wait
+> and retry.
+
+In a perfect world this wouldn't happen. The nrdy_usec is architected to be the maximum time needed to wait to get a
+value from the counter. However, NRDY is tricky to get right in hardware so we should handling it anyway.
+
+ This scenario will indeed result in resctrl treating it as success, but
+> this is not the scenario addressed by this patch.
+> 
+>>
+>> What do you think? If you want to go with -EIO but if you want to go with another error code or think this needs more
+>> discussion then I'll ask Will to drop this patch for the moment.
+>>
+>>
+>> If EBUSY indeed implies a recoverable, as in
+>>> "try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
+>>> could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
+>>
+>> Is there a reason that resctrl treats unknown error codes on monitor reads the same way as success? Would you consider
+>> letting unknown error codes just return 'Error'?
+>>
+> I am not aware of a specific reason, I suspect the handling is just focused on what
+> x86 was known to support at the time this was implemented.
+> 
+> Returning "Error" for an unknown error code sounds fair. That should not make the architecture's
+> choice of error code matter less though. The text displayed to user space is the only indication
+> of error encountered by the architecture while the syscall returns the resctrl filesystem error.
+> The architecture should thus ideally continue to pick an error code that maps to documented 
+> meaning that fits best, more can surely be added.
+
+Understood.
+
+One other thing is I noticed about errors is that the mon_event_count() discards errors when reading monitor for a
+control group which is fine if it's for new counters that are effectively zero, as per the comment. However, if an MPAM
+error interrupt or MPAM-Fb transport failure happens during mon_event_count() then the counters returning an error are
+unlikely to be effectively zero and the value shown to the user may be lower than the previous value.
+
+For x86 could resctrl_arch_rmid_read() return success and set val to 0 if it knows the counter is new and effectively
+zero. This looks to be assumed when RMID_VAL_UNAVAIL is seen in __rmid_read_phys(). At that point mon_event_count()
+could stop ignoring errors.
+> 
+> btw ... could IS_ERR_OR_NULL() help to simplify this change?
+
+Good point.
+
+Thanks,
+
+Ben
+
+> 
+> Reinette
+> 
 
