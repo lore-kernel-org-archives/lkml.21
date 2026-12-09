@@ -1,97 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831263;
-	b=CDjcZbxn98t396bughUbZ3GUVWzJMuPVzNCf/qSZTxkKw7EXFMiwEgJrqrejqFRWh/A8
-	 57K5Kn67Wl9tzejfbqXITE7D0Fs6i+rOP56cVCjoBOKu2kBYq1SfgTNzSLm+JQut2aJ/6
-	 c7MLFLy3XUwdHFjf1N+GlysXLEFdoStey5Abesmchwz0ZeMoi2QNZYtG67/7cG6JiNf5i
-	 tJ3T3KK9Uh+Ba1NFQa80y7lqrn2PJDq/xaf+Hu0hDa6X9cPLmosMzbdcZgybOKPz9LMzN
-	 F8xsv9lsE2J+dmCNR4tWSViS+N7EzW24rPk1MO5Ss3w2v28vubUTCvITjrnLeCya1Lw==
+	t=1796831280;
+	b=JImOmuPKWXfUzao7n1PQKbZdcRBkHLlMohe4PyCDM1ZkNOTR8yu06gs+XTEOjkfBQoJH
+	 5HhY+2WUcgqPkdsdZgRJAZ+GvraOfmgFWOkMwg0OsLcYDpLH139d6cOqKx+ETGpkY3CNj
+	 Pt/ANUTyZ/k0jBcBAFKB9ICiiVZTMSLNwDPfe1ehoDjHN2imif2KQHkeg+QHayaybf2YO
+	 vGk1/Ql9C+NqAfnZ/BFHJ66cyR1JdeP/SxVQmifmNc2h7Hsm9S49LKA/9hkRsE9Te/r8v
+	 Rr9a1+O3Rp6f+b9H0YvqJE7uFhKo98HtBhp2cGThO4eQ60tQFfYhehiJjjAyxdNHqVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vSZQfNhxt/qCJ81ZmSUXW3FcLTpZncgxBdHmT9Ec3yA=;
-	b=QwhoA5S10hREMKZuXUzY+ciT+9LqkpMH3mLtgUfeohYyyWVp51cUjdpLXQS9Ikx4LoI5
-	 YIxrrRYKK+I2XaztK8A0eSFcxJXyGa3gp07eAN1rbS8om6AS33Mq71nmIVuMBPbKsgFFm
-	 apAcx4Ie8JtKuHHNAKLjDazU0IYAKbvVdN73roM8AZe8l1MwOwwb73RxFuqWVlNk/rK58
-	 DhM7cLInFph+1xEwzRC/I7cHB/lGILzZP4TAPUZVfiIO5TrDIjbcF6dFqwcvA1JbwscTM
-	 uybSsmZrhw+Nq9SwviJyJY9KXxLdzgeTBL/K1/IIu5e7eDS0eV3vEf2uNxhxh3uPanA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=gO8+RLZCWelzTRQ+tAbYn3fykHCjdF35l1xCudo2pDw=;
+	b=SOe2XnP9J0xQtY6XHzU4Ad2fweBzi7xB7wTvelhnjFczy4smaKH/t5vUt60slymMnZQk
+	 mS9OzFfePw8yogGUWl9eBXp1FvavCR04JRFXZnEwtgITYh/0Y4myuBV/JijUgtPRv5tr0
+	 timu5mEF0bJ2dDRC91PEUkcEua+MI+9szbjgAjPcINg96omVlr8m9qTQM06DQiVqpa0ns
+	 rmGZNqLFigSN53Bp4F+Qec60MVOQ0Nwz4xMsokCL/S0hmnSS9a+6qvprvdj1y6rldP8XH
+	 WSlPt7k+DeUj/J4D1L9H/aowisHpGy+Mw059FE9n6MJfEucpcUu46U8Pa8lhnfy3R7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sRVELqGL;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=oRyJzko0;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B8B606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:47:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B8B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3367606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3367606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sRVELqGL
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso9031315e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:47:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=oRyJzko0
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a32576da88so621757f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:47:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796831261; x=1797436061; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vSZQfNhxt/qCJ81ZmSUXW3FcLTpZncgxBdHmT9Ec3yA=;
-        b=sRVELqGLxZsg+gpXYRVRo/63p7o+N+QbOP3XSJjVuKzXG4Mhpjud4YVlahEset5LxG
-         n6EJiTQ+3mgiQLza7HzfvweCBIJbyQYPJH+BJVD+ViVY+M/9kcLmDlab5Vc/p4eV2Wd7
-         tT6kFZ3ptWwuIopiFS05oiz11hfCIdJqh3Lt6AmL3r37rYY5LDZ6iJESWfiCBcG9MsJY
-         68wFE/0ylu/WyV1RT3hwUEA+0TS6Yj9BwLyekltCZdUfmg0Z1hw3XJIT0vo659GwdAH5
-         Af6MGVOLdt+HpGOGtxjzH2vA2jzHUX99dXvoF1KxL4zY4pg71Ec9Ca5TGG4h1XZvls4N
-         DEzA==
+        d=baylibre.com; s=google; t=1796831278; x=1797436078; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gO8+RLZCWelzTRQ+tAbYn3fykHCjdF35l1xCudo2pDw=;
+        b=oRyJzko0nuMvTHNTOOADimWa6AvS8zhc+kvKEX0zGri/hNzwgZoKH9vwdl+Svl7Fnx
+         vk2Wn64dqI9iekv1ZnxjWERC6ZZEIoEhhtvtk94XSWUQxvc3bkFJFDll/j2YtrmXgCi0
+         sSTrprvNYmTkozVmf6LvLvmCSHEVlG5yYmHcRKfsNml1YZlFN10pYDOpHiMreANd8ezy
+         wCN4ieaLQBXhEMITK+38uSCquXntBiFvdhb0QhWbTIVDjkZC1Ia2HrMVRirKqqQG0jjc
+         7TJlAqof/N5i2Q9s9YoJOCWY8X82b0g1oPoiEpCTSFtiDv4cPORtKhxbdCiuWqenswyg
+         pyGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796831261; x=1797436061;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vSZQfNhxt/qCJ81ZmSUXW3FcLTpZncgxBdHmT9Ec3yA=;
-        b=vz9Ud4oCfW2iL4YbXIG1JWTcrCXRp2YnBnC7LPy7UHJi5fagBnC4Gd6f9Zva0skQQa
-         Hsy/zh0IrYZElq1j36sjU9Sgjh8Tp1sNiJ5lEPx6L4zJaYkyWLcwGnO7tMyFBI7zLtu5
-         2iqk1Dlu02XSr/rJW/7YTTyAvzPHUpCT3UsproljmW6+D2HLWU9ggIf9GadLAI3wrsou
-         M6wCGph/FtDALbPzWGY6J7em0CS3pHjyikGV030W9ElTm7QDTJTStTSIPqzWYH//UsGw
-         XpwrUmeAvSLP/Oy62mHiMgyhyXidDq43+/tY419MalTIAb+eibNmghmUDQUz2t1/vmfl
-         D64w==
-X-Forwarded-Encrypted: i=1; AL+hErE+eY0YjkSFqh3543cwPHv5SO1DcBtp3dsLwR8+MijiQkgpcX/fh5pIlDAEwNk7AZZZ3VWudAvdyhkZS1g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8En0YW4BMNmfg50rIi/JF/RfowCjx48Bf/xZX3pl6p1dPKMBfZ
-	6XC5fRDwwMnGdZlrwfn9xhUsWH9XK4tOAlQNQSWgnFBAjHj3AbiSgu5G
-X-Gm-Gg: AZFdTZfZPZ/SilSE/yvAmRUrleDTTLNgQ75hSGRLJIjIsuEnvHaPD9xNDk0QmNKUJUp
-	R8qWts7U0WUnfNm2dpAD4LnCGxoQLu4bxFyCrU3b3A6XntVTEomM0brn++javSvB0NeF6FOix77
-	FKvOVJC/LnhKuf+ZoZpeFMyK+NeFJ3RI6TzsEYc5GPDOnwNqC6Sg0QtDt+qrsDZj7M5e6og9do/
-	3JBjFvfnEGXvV4BpDHq2XaatM3c0v0oVhJQnWaxl5It9niumLIMhSCCgM9iD5WqXUQZaqEjy2E9
-	QaK1XLMyY8HY+ThCY04YT9weOBYYjf8GDK0rDAASHJn4VPzEN+kDD4JpT1YNGZVoMEuzHtZWDFc
-	ynOa2PZRI1eC6dzv2PTwlY66S5SbSm6FJWJQYsYGVHoh+LJfLFdUSk7Y5u8Lx5sbRRltxu3J30h
-	cN8wfDyP0F7v+7qEV34IsEWoqeFH2/cvV6KwHwK2kwxxIElbjxhXpBGc/0YISvS8aMORW5CLIN6
-	QTXnhlY1A6iWCVd59uFN8Xz9UWMdK5dS+2ihbsO3aJ3dc4bvRYBYXmY0DY8PP2uyOEo61fFsBSm
-	U4DDglJcE4uvlm6faYLxMAzMRRqd9vk=
-X-Received: by 2002:a05:600c:1390:b0:4bc:4e6:6a6a with SMTP id 5b1f17b1804b1-4bc0ecc486amr59962775e9.3.1796831261425;
-        Wed, 09 Dec 2026 07:47:41 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d8ffd9sm42789965e9.3.2026.12.09.07.47.37
+        d=1e100.net; s=20260707; t=1796831278; x=1797436078;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gO8+RLZCWelzTRQ+tAbYn3fykHCjdF35l1xCudo2pDw=;
+        b=cVyQWB01XlYN+5czMGKJ9EXE3b8CZUj3/9pdGMJr4WSwpgK9eG2c+Qw7/0F2R0988Y
+         ++w0TK0UfMDFAkZjW6+lFtrguTQz37HXKVArMmcNFsajSud/iI9gPK++fdbXkOv6ygeT
+         GeGE55rp9e4uBx+JmM4rXt/UY3xMngmkzoHKe/RWXoRMMlYJWh/5Vb1rnCUepncTgBsN
+         nuceh8lyXqyaVIHJvzMCMY0AfehdbGJIiCwWYNAP9CdxbWxvuDbzVQ77i4dJm7kZ4fax
+         RnzdyWU2oU+udaNg4Y0kC1qiQjs+IWpQr+8/tM0YNM2d55/m3j+hJO56MTUhxQ/CG1iL
+         BJMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqdyNXZbxuu2K11PBb25aSIgP/Ino3FNfldVI8wDCJH6cWbdcE3bLh0SpLNww6yywS909NusuNxTZ3OHQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKoylD0YApZYAkVE8gxDVk3DUeht2k17VaYi9+s1c8oZSi9jNy
+	2AoNCU7ZFsUP3oPHctaqall61Ymia4Fcjth6a1FEkV/AQk8GAwWaD417ePTbkVdF2ZLMsGLt2CW
+	W3ySb
+X-Gm-Gg: AZFdTZf/1fp0EJ7rJjX2F5KiSw5O3ArDFrwm8TAa9xKDrgZZOhFO9rZryqmzhUnppRt
+	jkxKGxJH1//KmauFkmYP5WmsdxwmCEkJCohj611KpKHgSmPSNOD1dh956zTlT2NBlzAEK94d0ex
+	Rfa+IxlfSHjM2ntI23AxhCAhtuWneY1ayvCVduxxIc83jrAo9wQp6EcJo5gXIPhXJzfA5FXGMID
+	MdImdDYAkrHzjxzliuRWSmKWOQpA6f3fo95nXdEmS5vmSydSAGiq1vhVMYLDVQQ8QHFrPTI8Bft
+	CDwkP7yJ4Rux915CdAmT3xCncrwzonNgGGzLcXXMye+Ddf2Dgo5ckZFr4+Ytho9fe3o8J5ekPYR
+	w1wxyGg794u+nCa5TlyPh5ZFIkZ/8cQggo4K668Rigs9i3nYmIRYaYUyj0UfyTLWmU5iSWlyqg/
+	CUfVMxilRkTFZ2HYxPKpCE2wKJfgyViNOKBv5p3yt4wQAk31C6uAifZLu4OWOm/6ZnvGzSxzC86
+	Ne/4s4dkbD4vtRtpcmbb7zf+OXiMSOW+HxTp9111eSvgCZMHUnXmhMuy6QsTteownXhTDvEVI6H
+	mHtVd+TGl/IwTxcjlo4u1Lx7szzShMvyedNOUgu+QHenPJez
+X-Received: by 2002:a05:6000:2b89:b0:490:2033:1477 with SMTP id ffacd0b85a97d-4e049d9f346mr3948437f8f.56.1796831278140;
+        Wed, 09 Dec 2026 07:47:58 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad703sm6876692f8f.47.2026.12.09.07.47.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:47:40 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>,
-	Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/vkms: stop the composer before the vblank state is released
-Date: Wed,  9 Dec 2026 16:47:33 +0100
-Message-ID: <20261209154734.552453-1-oaroraetimis@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Wed, 09 Dec 2026 07:47:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,60 +90,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 0/2] Add System-1 CRG for JHB100 SoC
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Changhuang Liang <changhuang.liang@starfivetech.com>
+Cc: Brian Masney <bmasney@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <20261128083554.2993-1-changhuang.liang@starfivetech.com>
+References: <20261128083554.2993-1-changhuang.liang@starfivetech.com>
+Date: Wed, 09 Dec 2026 16:47:54 +0100
+Message-Id: <179683127420.3916230.14933553013049223961.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2044; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=CbnEdbjuNrFQFUDFm7JBCwYsqFC2FH6fpKPKF4UYrww=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmSFdp7ebzdPN7NY2fKbXCZ1zGlorHCos2iME/OduJu0
+ 8VMM006SlkYxLgYZMUUWWq4q8XfSWp9mTVd5zbMHFYmkCEMXJwCMJGHVowM94Rmdy3sn80+S1KA
+ 94h0V9g+dds3bs/vXrYKulyWZCWVxcjwfH/3Ga8DX2Of7G3kNrJ45jF/m/+NxYq6TYrh1v87O+w
+ 4AA==
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-The writeback cleanup can outlive dev->vblank and call
-drm_crtc_vblank_put() on the freed array. Drop the composer reference in
-vkms_destroy() while the array is still allocated, and take the put under
-out->lock; otherwise a concurrent cleanup can clear the flag, get
-preempted before the put, and let vkms_destroy() free the array first.
+> The JHB100 SoC includes CRG (Clock and Reset Generator) for multiple
+> subsystems:
+> 
+> The JHB100 SoC is divided into multiple subsystems, and basically
+> each subsystem includes a CRG(Clock and Reset Generator):
+>  - sys0crg/sys1crg/sys2crg/
+>  - per0crg/per1crg/per2crg/per3crg/
+>  - voutcrg
+>  - vcecrg
+>  - gpu0crg/gpu1crg
+>  - cpucrg
+>  - usbcrg
+>  - host0crg/host1crg
+>  - pcierpcrg
+>  - husb0crg/husb1crg
+>  - husbcmncrg
+>  - husbd0crg/husbd1crg
+>  - npucrg
+> 
+> [1]: https://lore.kernel.org/all/20261008123338.11081-1-changhuang.liang@starfivetech.com/
+> 
+> This is a split of the previously sent large series [1].
 
-Fixes: 45fbe4a3df44 ("drm/vkms: init vblank after modeset")
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
----
- drivers/gpu/drm/vkms/vkms_composer.c | 3 +--
- drivers/gpu/drm/vkms/vkms_drv.c      | 5 +++++
- 2 files changed, 6 insertions(+), 2 deletions(-)
+Ideally, keep the version numbering going next time. It is a lot easier to follow
 
-diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
-index 6ef98984183d..3b04e478af5a 100644
---- a/drivers/gpu/drm/vkms/vkms_composer.c
-+++ b/drivers/gpu/drm/vkms/vkms_composer.c
-@@ -837,10 +837,9 @@ void vkms_set_composer(struct vkms_output *out, bool enabled)
- 	spin_lock_irq(&out->lock);
- 	old_enabled = out->composer_enabled;
- 	out->composer_enabled = enabled;
--	spin_unlock_irq(&out->lock);
--
- 	if (old_enabled)
- 		drm_crtc_vblank_put(&out->crtc);
-+	spin_unlock_irq(&out->lock);
- }
- 
- int vkms_set_crc_source(struct drm_crtc *crtc, const char *src_name)
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-index 4458f063fd96..99bbc7436b0b 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.c
-+++ b/drivers/gpu/drm/vkms/vkms_drv.c
-@@ -251,6 +251,7 @@ static int __init vkms_init(void)
- 
- void vkms_destroy(struct vkms_config *config)
- {
-+	struct drm_crtc *crtc;
- 	struct faux_device *fdev;
- 
- 	if (!config->dev) {
-@@ -262,6 +263,10 @@ void vkms_destroy(struct vkms_config *config)
- 
- 	drm_dev_unregister(&config->dev->drm);
- 	drm_atomic_helper_shutdown(&config->dev->drm);
-+
-+	drm_for_each_crtc(crtc, &config->dev->drm)
-+		vkms_set_composer(drm_crtc_to_vkms_output(crtc), false);
-+
- 	devres_release_group(&fdev->dev, NULL);
- 	faux_device_destroy(fdev);
- 
+> The original series had too many patches, and there was a lot of
+> similar logic among the patches. To reduce the burden of repeating
+> similar comments and reviews, the original series of patches was
+> split up and a new series was established.
+> 
+> This series is based on the clk-next branch.
+> 
+> Changes since previous submission:
+> - Change RESET_STARFIVE_JHB100 from select to imply.
+> - Describe each clock parent with a struct jh71x0_parent_data. The clock
+>   table is now made of struct jh71x0_crg_clk_data entries, filled with
+>   JH71X0_EXT_PARENT() and JH71X0_INT_PARENT().
+> - Drop the ext_clk/num_ext_clk members of struct jh71x0_crg_domain_info.
+> - Drop the CLK_IS_CRITICAL and CLK_IGNORE_UNUSED flags.
+> - Index the reset map by reset ID and drop .discontiguous.
+> 
+> Changhuang Liang (2):
+>   clk: starfive: Add JHB100 System-1 clock generator driver
+>   reset: starfive: jhb100: Add System-1 reset controller support
+
+Nitpick: reset should come first since the clock driver instanciate it.
+
+Does the reset part depends things we merged through clk in this cycle ?
+- If no, I can apply the reset change now, and leave the reset to Philipp
+- If yes, then the reset will have to go through clk too and
+  I'll wait for Philipp's Ack on this change.
+
 -- 
-2.56.1
+Jerome
 
