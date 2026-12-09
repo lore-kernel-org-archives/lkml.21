@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796808202;
-	b=kQsHQs549cb5ViwIM2oRBf26l6+FEAbTohRnDbqvERK3d241doIlB+Nzc841jWxS8Sen
-	 EDgc2v+Zv/ENntUqGKDBvY2GCPrQnwOHXDiMGWkbDCDHIKVJwoW/XwWzt8aRu4o4wAmM6
-	 GD7Bh/8mD/3xiiOrxP76hqrRdkIqmtzhb7aSvo1reUG+gekOD882ZdgHHXyV6in9Q0NmP
-	 968Cmr1P8NlgKOt/umB56kbepUEjSiUvqFocmfnEGhgzLgGcskSCXzxwoFL6nKCnhULtJ
-	 AtyH+bDWADks5tjuFy8kjTifHFO7y7/4yjrhKBIUNlwuJm/xK/Of1+3GgprilYDgsug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808202;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=289SN2lXO4ge2UO88HZhR062EduKtRyvp1nPR9Bkoxs=;
-	b=oMFupzQH3yu3NxYk/qLk6fgSa8XxINRrbLy3fjfJlzMzMIMPVy/+hSe9kMehfQ0g8qzW
-	 5NHWmeCsKetl2vwVb288Teh83aXlD0jhNTsTOKv6ecA18THFEbK7tHGxlLpDP6JTAh0FJ
-	 1zQAubwjsPyw0XEuB0zEom7vO8WbbSv4iElsvMvi42l3vtb+eKO3LypfX6+LFtiPINirw
-	 jEJbK0kJ+aUeBNZ0UVPgyx36TigKTPSA8l4ODL9diIkZuWiEGs7/4i6G7Ya49q/GNT5aw
-	 r9rbTueLJJmm414dMr8wy+ITMwWtPdwNg2QvlXKW4SXPn+MZGul/msMY7wPKkZ1P3jQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=UVt6HbtK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.25
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010025.outbound.protection.outlook.com [52.101.69.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796808213;
+	b=c3YvaN3HhsZxabIH62v/ostRa4TWXlIHrBK5iYi5PxT/ygfcM/DSOAIIYoDIenvryl8t
+	 Foh94r2zZkEe/+ZLqA5ZBX3S7yeHLRJApPT2EkM7+tneQMTX88ntZoDmkDHRkX7pqtqAg
+	 uH49lZ+BUmOLGAtrIejzxwH1D1G8YTXcEcLvsWyAFm2GVfVLnFnp8iPl1RyE1BxElmhBr
+	 SoWNgOuqr4arccqAev/1HHwDGKZLRL3xKXb5Bajl0SJB+PpO6EzrTpgxPsZ39L3qeXGZK
+	 nZd/PLu9xsIr+0itH2Q5DBXumVGuLSrgsmyv4kVUmDDaN9tHlNakU5cNkuQKrDp5dzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808213;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/PSdXdGWTp2m6Wt62k+mBXEcnhH2L+l6ZSS92VpwIME=;
+	b=b8nZ3qr4Fcn/LnwWovkj4kA27njtY9+lOy5FgiKySwx5gknIsMjfqjmI/aTRu2VgfwOl
+	 A9BJ5k0AUCJhMxyeB7V+9dS+96E8RuiXTZI2H0YP2EB7qflXP0sHJne69DTW8JiImXpJ1
+	 blfjiwutAN3w2Oj4ue7LDLgOl3OxQKgJ67C21Ur0PiOMEToQm7YpeHtUgwLaWz6dgfiEg
+	 CLDSTBB8vtDSQsVdZTZADggcPGgTzGTkCdKnOeLDw6xGgz1wSaJ1HtFqTnFldO9D1YjGr
+	 yUdXqJOL0TgQxzn279vRE2Jq16KItlt3OVf70SR1IeNUoXlk1dWetLs+xEiAWP9/JAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugkTtKa9;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06012606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06012606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F83606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:23:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F83606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=UVt6HbtK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t4T9eC4kOHvKBJ/uQVs/XLiqXQX6uCZUAGzXg9AekIVh1ETB8wZRLbDUVMsPlBEBEkMKQM83Luksf40iARse9n2CAq5OGfryjuXmis9+or9NTWUiVIaDtbbY/f5XtEP5Od2BJp+mJHuEZn1rBtvh6nboi2VQIKMe9ox/GOMPyAKqEdqh0sOjxQLUpkJctXKXQMdIE299bXK/ZcatnZaYBuOZwmuKVb0SvNQ/Sbe6FmiDa6qaZkGOhBIUJbVHMlTES4RPrZjiJpUeIK3uA3RRfZTGbd9BkdCe8BzYL+k5q9g2TCrTy95yADNzXmXxs1FI/rSyFwCDJ0YVDFMGLjm9Mw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=289SN2lXO4ge2UO88HZhR062EduKtRyvp1nPR9Bkoxs=;
- b=FPUhM0TNnqI0UmnOv+K1jjhC18fsGKucO9ukA1i2fUOXAKzZFcCyaL3X7BN4JOinWsrUMFPi//VNAZxidUxRdKevElUOGPdN31hUmKpJdnynQggYBUKZGgUSEsQQxH7XEtB0wQZNPiJYH8ULLaunhs8ZMukKlMzhgauT/9jVwo/31zZKrSB2HzmIYia872o+Kcd7DIqvA6aW5ZHpuluL/O2I1TiHu4Lihn6qIJx9MlhqGqSeUwjtTTOUn6un59B88NroAC+MwkV5A1/OURHEkqG427lzJmiq6980nlXu+PuIOB01e1HWhEeimImIWRPnk2uZB8AG4rmqchrUL8H1GQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=163.com smtp.mailfrom=foss.st.com; dmarc=fail
- (p=none sp=none pct=100) action=none header.from=foss.st.com; dkim=none
- (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=289SN2lXO4ge2UO88HZhR062EduKtRyvp1nPR9Bkoxs=;
- b=UVt6HbtKbD4PMn0jn77NnHLqCbFSUi/f2r+Fxvr13kJ8AYTei9iDtd/Vxpj8A9ns9avhGXvNH9xpiRbq2BTTFVnxC6DapyY0ozwC8g9sLz5DYMHQJe5m8mCqhc9zNg/TC3IscVtmboPE+OB8oksD5wYHpL/AtPT3OFXFa52OiHOtDk7YBypKrVz9GrZWaKUiaylTu6TaC3BAqjgkV1kceUabjQeMEVhS8dRxUa1eQrymJgW7b6h80+2Jf9nTyC+jHA5VAO5pgNtAq1IuZoqDAWXQV1ca7OWtwXTUvGKiZgRljbWev0Vyb8P+4XtzZW7sn3zmm9oqRc7lH93btMVqEQ==
-Received: from AS9PR06CA0482.eurprd06.prod.outlook.com (2603:10a6:20b:49b::7)
- by AM7PR10MB3826.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:171::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 09:23:17 +0000
-Received: from CPH1EPF0000051F.eurprd04.prod.outlook.com
- (2603:10a6:20b:49b:cafe::3) by AS9PR06CA0482.outlook.office365.com
- (2603:10a6:20b:49b::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 09:23:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- CPH1EPF0000051F.mail.protection.outlook.com (10.167.241.234) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 09:23:17 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 10:24:25 +0100
-Received: from localhost (10.252.26.219) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 10:23:14 +0100
-From: =?UTF-8?q?Rapha=C3=ABl=20Gallais-Pou?= <raphael.gallais-pou@foss.st.com>
-To: <yannick.fertre@foss.st.com>, Pengpeng Hou <hppiscas@163.com>
-CC: <philippe.cornu@foss.st.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <mcoquelin.stm32@gmail.com>,
-	<alexandre.torgue@foss.st.com>, <dri-devel@lists.freedesktop.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] drm/stm: select REGMAP_MMIO
-Date: Wed, 9 Dec 2026 10:23:11 +0100
-Message-ID: <179680812186.263101.2737881177386588290.b4-ty@foss.st.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130130601.79220-1-hppiscas@163.com>
-References: <20261130130601.79220-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugkTtKa9
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso401587f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:23:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796808212; x=1797413012; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/PSdXdGWTp2m6Wt62k+mBXEcnhH2L+l6ZSS92VpwIME=;
+        b=ugkTtKa9iG4n8Qk2l6GUndcWB1ZVJFHlIHS8wJ6EPxE9JaY/n7hT5xryuBD/ZqGYrl
+         pBKsfJlOBohFMgO43ESnRmU8ejwvygb4NDhdsRNWXDmFQrOYl0Jrr/PyzUd0E++NSs3N
+         o+nYThJA7dw27swiImX1bvUw5yd4u375iW/slj4NAanpR0jCibU8lMwPvQJvuwOgu8cJ
+         p3Ltm0K3CXoQheRBTNB84OuSJVMPdyaRD4hjZfSorsWPgdTfEyVDEjRS0b3kmfiQXYRI
+         AhGNBld1iLrwZIOPWNomQpoC4qqjdy90pV3nX7/M2voadxLwPymnKK8pX/mdXNTxc0iO
+         LESA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796808212; x=1797413012;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/PSdXdGWTp2m6Wt62k+mBXEcnhH2L+l6ZSS92VpwIME=;
+        b=HJkOdZ0SZklkPrW2wwlKFCpysCET510phaGdUtnDEndL5viiz8FgiTX/u2g6sghVV7
+         UcV4FLhmCGybfqJCcOcHnj5qNzcIngBsYkhm9NGf+rxxhi3ziiWFB73TweCE3JLa8m2G
+         7OrRriH/wOCvFAFcFbS7lgZOLOvaStoh/JweiCEsYs1X2+45bcVzfJ8OyppDNHRQo8u9
+         mRaxeyDp+XZws6qq8S6L7Xf/eVnAsINV8BYnlrWXG8ruv/xMsCHOdGWGRafHGv1j6RFz
+         Za/i52Q+G6ag0MVL0zazE/ntIB9iBBNnujI1zWCXxBgnUXc6U5PQ9A681Z2NAOojTDVj
+         iaRg==
+X-Forwarded-Encrypted: i=1; AL+hErEPbI8yHqjrIqzWvm38D6nMq4+sV/bzfk42WG3wXOyJRRcTMGr5ZbzekjjLcUod0JVgjNIwdn2CDeed0H8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0O4ZFmwZnSLI6fD8bco4RQNdskdWulONR2H2cRdTowvdM7xod
+	a68TSZo7ZLpL2x96ZTUxignVJnFFyVlrvk8+aNekwFJQxa33u2gpG/m8
+X-Gm-Gg: AZFdTZcppfBNOkJWJqdSiVz0pu2yy5kHgZ1FrlpxLzLGd/6NWwV8TAM59hL8LJPphTE
+	YuXL0/aH9R02de36S9KnoIHbjvrQbW44OG1N+ZwlFLDpqQnhpxw4YwjkemXNy7vZoEtM/oqVnj0
+	Hrfxgaf4fwXkXTLddprt5WYeQo3XOScY06IvXXp+FXb+uHAMCl34aKjp9sINc9UMDqIPV0bmWtu
+	pNCpcS2tNe3ZuktgE9fOz3hKVPJgEbWUlbziIN03ePP4C5am0mylRjAqQTYNruC7JtHszCr0M99
+	hoQBlSoHrXWEPiOhxJxm8hzWaXlrLaV08BoBgj8HHt9HUHFQAqOlab81fUD+JEtcbbBJZQG8mqV
+	6U3hH8jYmhRM95rrbj9CLjA+f/EVGPiCEwi9nniJXQUnc5gaY/IshJGX7Pac57ylRwYsUovn+I3
+	KoMC6xzrLxhgPbRY4nvdERADO48QAAeshL+lscaUyb2D8trFeBSIHTyvQvLqVT31Ae0XCOlH5id
+	LceR+msZV83DCHFLB7HP13fs119HccdGSw42OrPLQrDtR44UGIMTqvdH6ESVD5IUNM8MirpwPLe
+	vSwmKJD0NXP05NXy0FCjBQQwAtvPq6P1NlP0U1FXrdinKN/jq/NVBj4=
+X-Received: by 2002:a05:6000:1b0f:b0:4dd:8439:cfad with SMTP id ffacd0b85a97d-4e04aa1696bmr2588288f8f.47.1796808211632;
+        Wed, 09 Dec 2026 01:23:31 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e031b150adsm4732081f8f.21.2026.12.09.01.23.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 01:23:31 -0800 (PST)
+Message-ID: <b403e219-7f88-4381-85c2-23fe476cc281@gmail.com>
+Date: Wed, 9 Dec 2026 10:23:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,55 +92,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF0000051F:EE_|AM7PR10MB3826:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5fc5b314-86e7-42ca-1fc2-08df55d60f2e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|7416014|1800799024|376014|36860700016|11063799006|22082099003|18002099003|56012099006|261026121527099003|261026140227099003|261028144727099003|10067099003|261022105027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	ddW9WMfNsbrkX8d7PCsc/PAyH6wjRzwIdZU0f/WWwYNN/TS3vu2/GZxikcBcU1x3du7nJw+6GvQITMq/Iuo6ac+4JNr4pMc3i2PlN2+L9MtzQFVAQT5JmS5wyzjQrrfBPrBFccmgM2WhW35iM3Jy8vBwo8CFgZMkTX89MlDA5dUBQqcWMTvStdDaO5SBzIrFgR1IVT/58n/qDp+2N5HKbuCvZQkLrIV29Yh5I6kaCZVGo8E4wZ7oAY88611sd7KjG1C2upa3xmOauNaZTJbF9RsEkdNz9WnggOMY0YNGneqELKzsa+op4hY+n4vXLN6CGVhk6Yawruxyx8HodGwR5igcjaJ6blHXZY0/dOegiRqxThIidWw3DeySXGPqBgbQMJr91IznTEl0TaH/Sycxvcv4EIlYpiUZnLz1srVKzp3ABQHUNOtdUew0lfnmIG9ysvUJq/wrwUNaOowdq/myCR9Q49JfLNGU7Al3DP4TSxDkBg7wJHeKzu2qBlzNYptOizbfs7Gbk6uMjN433jUI+cU7cAmti0e1Gd83xVjcSIlJwab+js91c53Fg/jbvIMOkjhNV1bHBSGPCRkhrEJpVfQKFEoBFyL5pyqN8rBvGDjpSvD2xnpM2dZuSDdpob3XqQrGZlYyzpI73UlQ3lslB2UCORKTPshdP12PzrZ5Bk7j9u/t31wXzZ6NBnogNrbSj7z3Tw+P/niGKOiCu3ADKA==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(7416014)(1800799024)(376014)(36860700016)(11063799006)(22082099003)(18002099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	2SVzsMPs70xSdUraYC8lLQXa6Rb9KOQxKwRJw7/w1rXBjdEVD0f0FjN3yeAJv5KS3WWyRpU+cq/JqdFMxscJZfAa9XReNF/YVgZFP6XTm3pVOCvFlg80Y3VH5eTy8CqH49LDfdpRoQ0InnKj6kUkdtcamOR5QrkT3UBk0WELdiaGXPih/8dsJfItnFQNKlqqr3VHPFxyrShRmUtEpZ79RWCW2JuAySd81yVG3s/KNW4CpmZC7S9RbPGUQu3l0XLEowfLdUb8g/X4831+c0yLyBX15gGMTlR3/P+Ed+NYa8T9Uk8qG/6KNsmLGFuX3zB74uR3Iw+BLZ40CKUR4CYEOBwYG1SV3f//xGGaH5PKKM5kFhHTN/461H9hrGrakb/Kd3sdxIcBE2YIfTbp1X3MIaZDN6rsHt3HPgrPObx4C0MQn9y1Ne3RC3b0cr5uex1M
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:23:17.4982
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5fc5b314-86e7-42ca-1fc2-08df55d60f2e
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CPH1EPF0000051F.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR10MB3826
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 13/33] hugetlbfs: fix integer overflow when punching
+ holes
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-13-c58829b0625c@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-13-c58829b0625c@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-
-On Mon, 30 Nov 2026 21:06:01 +0800, Pengpeng Hou wrote:
-> ltdc.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
-> DRM_STM does not select REGMAP_MMIO. The driver can therefore be
-> enabled without the required register-transport implementation and
-> fail to build.
+On 12/8/26 3:50 PM, David Hildenbrand (Arm) wrote:
+> hugetlbfs_punch_hole() rounds up the offset to find the first full huge
+> page in the hole, and zeroes the partial huge page before it, starting at
+> the offset.
 > 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
+> However, if the offset falls into the last possible huge page below
+> LLONG_MAX, but not at its start, rounding up overflows and hole_start
+> becomes LLONG_MIN.
 > 
-> [...]
+> Consequently, we will zero from the start of that huge page, not from the
+> offset.
+> 
+> Reproduced by allocating that huge page with fallocate(), placing data in
+> it through udmabuf, and punching a hole starting inside it: the data
+> before the hole gets zeroed.
+> 
+> Let's fix it by clamping hole_start to offset + len on overflow, as
+> there are no full huge pages in the hole in that case.
+> 
+> This has low urgency: hugetlbfs supports neither write() nor mmap() of
+> that last huge page, so only something like udmabuf could place data
+> there, which no reasonable use case does. No need to CC stable.
+> 
+> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Applied, thanks!
+LGTM:
 
-[1/1] drm/stm: select REGMAP_MMIO
-      commit: 35501a67cc2390291ecff8f0e5cfbbd9010720a8
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Best regards,
 -- 
-Raphaël Gallais-Pou <raphael.gallais-pou@foss.st.com>
+cheers,
+jose a. p-a
