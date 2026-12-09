@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796840154;
-	b=qs0FcYO1tPyp4Avo0osOviHl79/Gh4afcMozSVxYq84C3Ud2oYkGwPcrVjvAnR8Xh942
-	 xZFg/+/4RHZuhSuRYBGBaXPVQFx47Ded0krvyZAz9vIkjUS07JBRp37PvuenqzpqHtAh4
-	 O0wwPdxsKJ9j+/Nj2I+CN3p6H40ajn3UDPYjW8rFjOwb8ntK2TyYN7Z9YiPDjGZraaiU3
-	 KQGSJKGyah4tcaljOehBwyZcJvNu7y552H523IFA1tNa9d8CzY+uRe19FR7btIJ48kQzT
-	 tT8B7dDjEA1PmDWyPjTFIuC4pZtMfp8mH+XUDdkcGlheH0oV6g+cwUjJcRmYohd9cdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840154;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RgeTUB0WwkybaVkDYCWhzAbjJBtXY5iYiHbfVJKo7os=;
-	b=vygDVmL5dggx8/4xInE9k4r+z72rkbjKxeFKcnGsOvcq2IffLr2i3/WE3T0wh5EWaBoC
-	 dgeFP7Ad/F/RIHoSqlnNVY21sXfRvQl5ILo9KF7EQVZgT3Gxv+/aDFyjQWWKjE+TjF6ea
-	 MYViLFsEOmRx9L4zqegk5IRGAUuCbssl2PE5dcnfLEg9rK4A52B5ipkUYjL43avkIbrU3
-	 F6/ydv2X32o7YSABF5q9AaLfYm9DiGzkZfP5yYEK+d/4OFdU1dInfDOMkY3cWJVQiR188
-	 B+BYtDWPv4pFkz4FY6lS3oHpYGVFb5Vvb9wIbeMRLjF9KC+GxBPUFhSL3viQuhfDZOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eg2PVM2g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796840189;
+	b=xBXihVj/LNi30pNgY5+Tfihx5fw7NYc1DM+1sy8tM46P52Ri21NSrtJejvh+CPwJKhzR
+	 +XEL0dWU1TwOACben8ZS0B5b8SOuEoB3oTm8n+kXil5AI/blQqSnrlvGo8i0771ZrNRXP
+	 kBsxInGFb2SW5RP9iUbF/BkRrQT2QVPYd7lyVkxh8CX9jsFjmuVZH1hb7ZeSjvvkbkF+l
+	 nptmHEaOcJ4o5AenJGcVyDL54eefereNuHImMXqNsUuCxVuMR2Bzk6UPVO+DElL1KcYSr
+	 /sm/jzQRz3BznGZ0i1ggSqDcU2NFsibY9m7GpfiBJMEq+JqL45Pe94pH7KJT7qfe0XQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840189;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6rrAdopvCVFiE9GAt9ETxBfmPsIyNHMLFXgtuhydT60=;
+	b=4a0Xy2A5Q3p2XxxsBXWX/gXlZt6OAfZ+Vm2IA53srb42dArhieY/VkoQHDD13GEyxqFu
+	 ltoMSTixxJzky/O9AO7aOUwbD0gn8tWbN4cFoRQhLvaIaI2u5LArTogOl+hPoQBF7asd4
+	 dGvK/jxz2IMLEqE0db6xAuXbDHLpECcKuX4Gfn4InrJf2ZApH9loqb0JYkNGpbMTJXhRo
+	 ogI8EltdO7re/shLFH8rF40Rd0l4xQZu2KdeYSnOd1EaUC0y3fDTy52Tjq5/7TpAltHwM
+	 stuK4MfWws3WCseMn4us73uOlMGyVee67qazexyDciBDfzmBljLtjWONMB0L8exkJxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fzk8fUrW;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91EF606A691;
-	Wed,  9 Dec 2026 18:15:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DC5606A31D;
+	Wed,  9 Dec 2026 18:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eg2PVM2g
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796840154;
-	b=xBUNAeXTz3xDccYx6rgtpc7qf8reQO8eGUHsHW+EBunYFVkgpXzotwnBLImkKrtKwMtR
-	 S4SR4ZIDme9+fZ/HA59sk7eO3FwHFwAwAqizMiU2yJIFtmsfA+MfOnYCi6seJzy9Yw7ot
-	 cewr2YY9nFaGploK51wLoSh5v8s2VQmjdvUiLzG4jqE2Dw0KDSXg5Kc9Ire8wJQHjRAR+
-	 2dwDW7Soa8IX7h+7/XePwY9q0RulbeSdsnQJs2StHU0DRKbtye97wrKr03ufGT9WxS69X
-	 9kgSg4BUvruPIL1kSJqY4WfIQO2LaxOJsaOfICnHhlW3vbuduKAIuCBvl1yJGUGBMEg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796840154;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RgeTUB0WwkybaVkDYCWhzAbjJBtXY5iYiHbfVJKo7os=;
-	b=pJ4jbF7jfwxFpgNbIoQM3qHyheAqWsze9HbSg+Xre7qxXNEqVVsYOXyDhJ8uRFkqzsM0
-	 KAR26QlN63Whngu8uXu5hlJspgIoMSprNrh67YJD3QFBCK/0QGHrDoZLZIibhO1MnKx4M
-	 IG4IJ0HFkLJnUSFBUHIDwgxEFx5RA29oU29l2w9L7zrwrf5aYtEG9AVkpSmq1yqec2PQG
-	 4sgACn0OtK94OXWNkyTT/05RQtbMkgBED+slOHpriiLl6iKA3Pk/70499u5pyBVUFBO4H
-	 fdgIvG9sS/CWToWNHz3JIO5+TXBGrFBqgM2ZWHB0reAsDqmLjMUXWDxxMa5cB533xYQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 13DAB1F00A06;
-	Wed,  9 Dec 2026 18:15:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fzk8fUrW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33541F0092B;
+	Wed,  9 Dec 2026 18:16:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840154;
-	bh=RgeTUB0WwkybaVkDYCWhzAbjJBtXY5iYiHbfVJKo7os=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eg2PVM2gm+fbMluHi0I1nTMYcqeHCoe6Wj1C2/THWtz89Pb+WndnJZEBxVBiuM+xV
-	 ce+VHMs5WdmCKABiDUU5ZN6uV+JSMqOpfg6qct+3TpzvzQgtvC2Q4KYPkEdG0tVFU2
-	 8iEWy34530MkZmL/evKztGSc3QfUPSpBJaISRQpxTkO0o0n4SptDbrD/YQWSfkFNMO
-	 lCbsDKiZVr9iYS0Jc1aRF+ZBGzbKHZXYyMBeSSTEV0kZRV0pQndFLq2U9XOhSdT02B
-	 lV5oacgcEPImxp1tvo9a8lysES4dUZk6t+gDm9tF3dIXRFq1zVl6An0VzjDTWAupUX
-	 FrkzkFqL8W5EA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9342A51AE6;
-	Wed,  9 Dec 2026 18:15:53 +0000 (UTC)
-From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 19:15:49 +0100
-Subject: [PATCH 4/5] arm64: dts: qcom: sm8550-xiaomi-ishtar: Correct the
- sleep clock frequency
+	s=k20260515; t=1796840189;
+	bh=6rrAdopvCVFiE9GAt9ETxBfmPsIyNHMLFXgtuhydT60=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fzk8fUrWxEae+/RK0rJ0fxaoHgxYqDWV0viN+jrRt1wEBlmQ6jStZpsYxDbHDKq4n
+	 D9bRk0XKhDpngxDqV9grNB2uKFdDBKU9gG2zFYKPHdsG+lJDPFoT2+8M2TmxdZgE9t
+	 MWUlOVwpwZiLbGMktV+e4GLbVWI+CIspK3VOdR/J1N2xUmdofEV6QFi5jrGDJ92zJZ
+	 3Jpeo+Iey2RUDie+OzsGDLMPOFYe1TaZUfZqEf2o2/5dsaXtpoGJMPXjr9G9FdCy6N
+	 4NoPIbSkw21PPY/0uXSSMcPhuzG/IYDMlvZwcszo8rnr8rNL5v39l2jCITCIG+xSkZ
+	 6YQYCKC0QpBcQ==
+Date: Wed, 9 Dec 2026 18:16:24 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Michael Reeves <michael.reeves077@gmail.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
+	Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID
+ transport
+Message-ID: <20261209-overcrowd-chance-056314b11c7d@spud>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
+ <20261207-untrimmed-justice-525cc8fe8bed@spud>
+ <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+ <20261208-endorse-bazooka-046a83f79a0b@spud>
+ <CANpmGNtb9ycM3v+K2-ZYQCw04bB0VUrcSbJX0TnryypQ5ovAZw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,59 +69,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-upstream-ishtar-dts-fixes-v1-4-361388b8e19c@gmail.com>
-References: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
-In-Reply-To: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796840151; l=899;
- i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=UFVaLxYUGrRj8bKaGvQkxD3FI+2Ib5s1XdtEINXxREA=;
- b=pHg2n/JnobuJPvDjG/YEiqjFa2/pZlEkMjF6J3Www/CoXZL+6TJgQSbyOY53zbKDHanF5wsiD
- 7Csc1xeo2rxBaGhnvZkLMPi70uvTEXNPXqt1nY9UsZ3qJp7958vb8xX
-X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
- pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
-X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
- auth_id=1741
-X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-Reply-To: zhongyuan026@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="50IXf3yVjUzXwQh/"
+Content-Disposition: inline
+In-Reply-To: <CANpmGNtb9ycM3v+K2-ZYQCw04bB0VUrcSbJX0TnryypQ5ovAZw@mail.gmail.com>
 
-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+--50IXf3yVjUzXwQh/
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The sleep clock on SM8550 runs at 32.764 kHz, as corrected for the
-other SM8550 boards in commit e59334a088c3 ("arm64: dts: qcom: sm8550:
-correct sleep clock frequency"). Use the same value here.
+On Wed, Dec 09, 2026 at 11:50:14PM +1100, Michael Reeves wrote:
+> Hi Conor, Krzysztof and Rob,
+>=20
+> On Wed, Dec 9, 2026 at 7:28=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
+ote:
+> > > Their current lineup pairs less performant SoCs with the "cheap"
+> > > (non-STM) trackpad and more performant SoCs with the haptic (STM)
+> > > trackpad for business reasons, but this is just a heuristic and not
+> > > reliable enough, as a discussed by me with Krzysztof [1] and Yureka
+> > > with Rob [2].
+> >
+> > Yeah, I figured it was going to be something like that.
+> >
+> > This patch seems fine, but I would like the country code default moved
+> > in here I think.
+>=20
+> In v5 and all previous versions, it used to be in here. It was then
+> moved because a "HID country code" could apply to any device, not just
+> this.
 
-Fixes: d8c28a57051b ("arm64: dts: qcom: Add Xiaomi 13 Ultra")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
----
- arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I was just commenting on the default, not the property itself.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-index 79b438b40e87..7c9d80a39be8 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-@@ -728,7 +728,7 @@ &remoteproc_adsp {
- };
- 
- &sleep_clk {
--	clock-frequency = <32000>;
-+	clock-frequency = <32764>;
- };
- 
- &tlmm {
+>=20
+> As I noted in my reply on Patch 1 [1], Rob and Krzysztof previously
+> indicated to me that the country code may be better suited to a
+> generic schema.  Could you please discuss amongst yourselves and let
+> me know which is preferred for v7?
+>=20
+> [1] https://lore.kernel.org/asahi/20261207-b4-apple-mtp-keyboard-v6-0-598=
+1a5a9700d@gmail.com/T/#mb42ee4fc79beaa9aa176248407d4418929212402
+>=20
+> Thanks,
+> Michael
 
--- 
-2.56.1
+--50IXf3yVjUzXwQh/
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxma9wAKCRB4tDGHoIJi
+0rjjAQCQ2yzKECF6jTDsJyEYCETwCcX7mziR22RKWLtoky00dQD/f24qlVEtycXp
+bB5gaYlwtqA1Kv0GmhO5fgMs+fsQcA0=
+=V49l
+-----END PGP SIGNATURE-----
+
+--50IXf3yVjUzXwQh/--
