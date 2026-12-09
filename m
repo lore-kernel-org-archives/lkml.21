@@ -1,62 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846305;
-	b=4G7lISbSIw5lKFudghSY7wdZZ/trjCEUvyA6/v4mJF+eNo1y0vVDSaKtXjYmlcspyai+
-	 1Bce14YY6CFXiu9PHPsq/rrbpjNReg13pWV8vUa8DXRz4D6Ky3JNynQA2kYIyxTmg0HAe
-	 Uy+mYvUixqMcZr+9jaHY8XH6spOywv5xjjFxyvpZysaSSBVyxFroGcBkH/Py7uPpe6U0K
-	 gd0vo82+q1U10Keg9dSo58sF+UasF00FBAtbRyboDhGIHQ8DFRrmXF5l3HQOwq3JMIHvr
-	 HEHRej4euHEFeBeFYYyZGnbuW1+iZ9zu2vJX8/QeeSRBuBY+QvuLDFVmu8kst6Vna+w==
+	t=1796846323;
+	b=Fo2omPwMaLAUWMYPAREM5p04z9Ks9cL8iQgJ1+sV/bMwFbI/gWh1pzTK0MWlk3qEkqaX
+	 XoGCxdqcO+brRzFM3WISS5ifOrosCBMxBnQy4yJARdgqG0k4bXn9dmKskcXHA8PT7UzEy
+	 h7SPcJF2MaPdiZ50neVXCVjI2LYshhEiFeCtc5zDXich+j4Yu3rzi+6OHHRTmV1aHCbLr
+	 QYT2sZuX59xcoLyKPUtIgHxezH/+HNCvWHX1yQoW1KfMQL4sON9SGUcF/tGtuX9Mr1oWJ
+	 WO2FjHvC8B3CWf+vbzanbcrBj9dYNexIF42Q/FQ202TbAUYRKTTWlbqJU8GnifTnpmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846305;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2aTmEBp4U+tLLU0GqE/W2Gh+wjtAwQ91U0CfKsbyBI8=;
-	b=fRaJrDAsBpZxaCKyrxqm7A4i+kubLTVdh7nfT65tDO/XtRO/oTl+Lm1Ii8zMRRIUGBWB
-	 DDZ0GMdXgFtWMadEbll8dIQ2X4kbpQnxQYh8Fxytg6hQMRYFkfcVsFF04b7IY50fsTaVx
-	 PGYGBy4rsNTw0IerduqR1gmWRSoauhvBZNAYh1SvdrEhfM5gEIF+ed4/qMbdVvBtI0fVN
-	 ayyHHL+crEIXZToVh/fqqNjZ5RJc6F0nrTSCSSPfQPxaJQHlouIWmzmotBxFPFcdLClus
-	 NTb0lLosbf+OBnONfNKg6izPiA3ahsYYXvti/F0J1xRWNk4MxCupFfE4zRt2jy4lr3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846323;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=gZ5cB+G6rz6PNGswVTOyGeRilS2e2itBPpnaKghVI+s=;
+	b=FD6MiY9RDRA6JzeinZCeyAOEkDJorbMPoL8Z6H1/T0IT/e1nKis0zm6fM1/3BCmiNPov
+	 UeE0EZ2Rvd50tVkjLowoRj7A7howGkDnbjNbQ9tnyf62DBKy3oqMqfMYSPhfDc83mX7Vm
+	 ntkgIb9WrFbj+9Qe55KwB7mUqhjdqfx4BIn92IS6VSugPL6ihsofgvQIi/Gw+g/y1pZJi
+	 Ij3EZvLdvMoVGWG7FFxXgUbwyJJ5VghX4wbwRU6LqYxInlgKfWxzfVaWwr4n5XC+Pk434
+	 UsTMbLMLseVkOPEATpObkMJmu6leiPa9XSLcEXsVxNAwWm2Ku7se5J4SgJNKtnlakzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1uDe5Nc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mZVq3d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C82606A335;
-	Wed,  9 Dec 2026 19:58:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B15A606A31D;
+	Wed,  9 Dec 2026 19:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1uDe5Nc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26E91F00A3F;
-	Wed,  9 Dec 2026 19:58:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mZVq3d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236561F00936;
+	Wed,  9 Dec 2026 19:58:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846304;
-	bh=2aTmEBp4U+tLLU0GqE/W2Gh+wjtAwQ91U0CfKsbyBI8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V1uDe5NcMhWP1t0Y+d2qnUnwmHYl/+rrYiY6mbeOnucoiWk2buBBc6tgCMKfl590k
-	 Agch9+jWWKfsVbnezpY8QR23z7CpqjbdMsfshQI2PKopFOSmar7/vzeh4p7Pi2K/cs
-	 KNmQLhps8De4Z6kPk9TGPwPUjK76u4bU9z+Pos4K1670V/3veZBUflJRDE+ll73WA2
-	 v4EFyVXTzt15O272HPqFmb+TBy/dgQT2T5/7EarrVpe+38HyOcSvhMkv9PiF+87CNM
-	 ZM+jcRISf5Zc21wHO1+yEyeNLL0oIq9y4n0V8xJLa8srA5PZTpTteVBTbpdYqbvp62
-	 xg4dPtCnWbB3w==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v8 4/5] perf annotate-data: Cache the per-instruction data type resolution
-Date: Wed,  9 Dec 2026 16:58:04 -0300
-Message-ID: <20261209195805.31443-5-acme@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209195805.31443-1-acme@kernel.org>
-References: <20261209195805.31443-1-acme@kernel.org>
+	s=k20260515; t=1796846322;
+	bh=gZ5cB+G6rz6PNGswVTOyGeRilS2e2itBPpnaKghVI+s=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Q9mZVq3d4Hs53LwAR2Bc/tJTYO2PmB4cFV9J1T/1Snjpbd6LsQrnCuOzu7YHISpI0
+	 1+CX06OSZbOhogfgEOJ3F+WaMMqa+2c45g0MQ7oR7tmdrFb4nJVUDKBZdV7fFrrc6F
+	 3Ti9Ll//dAtViybn9DeDowXbF8ZeLYNL3IhOG9vLRIXLn9+m6BQmmPMn+izGGMSkjU
+	 /gdveABGrqyt92kUaCicsQuu1bxWyH4ab8HJkzoCSs2/7CdFhsKNsu0CbIHnz2ttt3
+	 vVlv1xnSYDFb9OPtS9pXjFczlC8U0nCUddW8UAHC3vfkHylK4BoRgaogMjAK9ve5l4
+	 RJ8W01a76l4sg==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Kris Pan <kris.pan@intel.com>
+Cc: Kris Pan <kris.pan@intel.com>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, Peter Zijlstra <peterz@infradead.org>,
+ Frederic Weisbecker <frederic@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Waiman Long <longman@redhat.com>, Michal =?utf-8?Q?Koutn=C3=BD?=
+ <mkoutny@suse.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ netdev@vger.kernel.org, Radu Rendec <radu@rendec.net>, Joerg Roedel
+ <joro@8bytes.org>, Steve Wahl <steve.wahl@hpe.com>, Vasant Hegde
+ <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Haiyang Zhang
+ <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+ <decui@microsoft.com>, David Woodhouse <dwmw2@infradead.org>, Lu Baolu
+ <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
+ linux-hyperv@vger.kernel.org
+Subject: Re: [RFC PATCH 4/8] x86/apic: Support runtime IRQ isolation
+In-Reply-To: <20261208064413.1613273-5-kris.pan@intel.com>
+References: <20261208064413.1613273-1-kris.pan@intel.com>
+ <20261208064413.1613273-5-kris.pan@intel.com>
+Date: Wed, 09 Dec 2026 20:58:39 +0100
+Message-ID: <87mrqei5u8.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,539 +70,206 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+On Tue, Dec 08 2026 at 14:44, Kris Pan wrote:
+> +/*
+> + * The isolation policy is evaluated from the descriptor's own irq_data,
+> + * the outermost level on the device side: the filterability walk then
+> + * follows parent_data to the delivery chip.  x86_vector_activate() runs
+> + * with the vector level's irq_data (the root; its parent_data is NULL), so
+> + * a walk from there would only see the vector chip and bypass the
+> + * FILTERABLE/PASSTHROUGH contract of the intermediate domains.
+> + */
+> +static struct irq_data *irq_isolation_policy_data(struct irq_data *irqd)
+> +{
+> +	struct irq_desc *desc = irq_data_to_desc(irqd);
+> +
+> +	return desc ? &desc->irq_data : irqd;
+> +}
 
-Resolving the data type behind a sampled memory operand parses the
-instruction and then looks for the CU, the CFA, the scopes and the
-variable in DWARF, all of it a function of the instruction rather than
-of the sample.  A 560k-sample redis capture has 9,618 instructions that
-reach the walk, but the per-CPU report walks them 86,557 times, once per
-CPU and event hist entry.
+<SNIP> Several pages of incomprehensible copy & pasta </SNIP>
 
-Memoize the result on (dso, ip): ip is sym->start plus the offset in its
-disasm line, already dso-relative, and the types it yields live in the
-dso's type tree, so the key holds a dso reference and every map of that
-dso shares the entry.  On a capture of six instances of one program the
-peak RSS is 6 MB below a per-map key.  A saved stats delta is replayed
-on a hit, so that 'perf report --sort cpu,type' and 'perf annotate
---data-type --type-stat' come out byte-identical to the uncached build
-on the multi-process captures, the kernel-only i7 capture and the redis
-one.
+This is yet another variant of the same now duct taped into the vector
+management code. Again, this isolation decision is not as convoluted as
+you are trying to make it and the vector management can simply be
+reworked to use the _ONE_ function in the core code which handles this.
 
-The key carries a kind byte so the two meanings of an entry cannot
-collide: INSN entries at the instruction start, which the inner resolver
-and the TUI print path look up, and SAMPLE entries at the sample ip,
-which the early lookup replays before reloading DWARF or scanning the
-disassembly.  A SAMPLE entry is always final, so a fused sample caches
-the verdict it got from the previous line and its repeats skip the scan
-too; the inner path never looks up a SAMPLE entry, so that verdict cannot
-leak onto the TUI line of the instruction that carried it.  On the redis
-capture - userspace and kernel samples, perf mem record on i7 - the
-per-CPU data type report goes from 20.0s to 7.2s and --sort type from
-4.8s to 4.0s.  The data type profiling tests pass with and without
-REFCNT_CHECKING=1.
+But let's go back to the first sentence in your change log:
 
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/util/annotate.c | 377 +++++++++++++++++++++++++++++++++++--
- tools/perf/util/annotate.h |   1 +
- tools/perf/util/session.c  |   1 +
- 3 files changed, 367 insertions(+), 12 deletions(-)
+> x86_vector_activate() allocates an initial APIC vector before
+> irq_setup_affinity() runs, so the initial target can be a runtime
+> isolated CPU even though later affinity updates are filtered.
 
-diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-index 60ce28971484bfc3..423587a4cd995c0c 100644
---- a/tools/perf/util/annotate.c
-+++ b/tools/perf/util/annotate.c
-@@ -938,6 +938,265 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 			    const struct arch *arch, struct debuginfo *dbg,
- 			    struct disasm_line *dl, int *type_offset);
- 
-+#define FOREACH_ANNOTATED_DATA_STAT_FIELD(f)	\
-+	f(total)				\
-+	f(no_sym)				\
-+	f(no_insn)				\
-+	f(no_insn_ops)				\
-+	f(no_mem_ops)				\
-+	f(no_reg)				\
-+	f(no_dbginfo)				\
-+	f(no_cuinfo)				\
-+	f(no_var)				\
-+	f(no_typeinfo)				\
-+	f(invalid_size)				\
-+	f(bad_offset)				\
-+	f(insn_track)
-+
-+/*
-+ * The data-type cache replays these stats on a hit: if you add a field,
-+ * add it to FOREACH_ANNOTATED_DATA_STAT_FIELD and bump the count here.
-+ */
-+static_assert(sizeof(struct annotated_data_stat) == 13 * sizeof(int),
-+	      "update FOREACH_ANNOTATED_DATA_STAT_FIELD");
-+
-+#define DATA_STAT_SUB(field) delta->field = ann_data_stat.field - before->field;
-+#define DATA_STAT_ADD(field) ann_data_stat.field += delta->field;
-+
-+static void annotated_data_stat__delta(struct annotated_data_stat *delta,
-+				       const struct annotated_data_stat *before)
-+{
-+	FOREACH_ANNOTATED_DATA_STAT_FIELD(DATA_STAT_SUB)
-+}
-+
-+static void annotated_data_stat__add(const struct annotated_data_stat *delta)
-+{
-+	FOREACH_ANNOTATED_DATA_STAT_FIELD(DATA_STAT_ADD)
-+}
-+
-+#undef DATA_STAT_SUB
-+#undef DATA_STAT_ADD
-+
-+/*
-+ * The data-type resolution is a function of the instruction, not of the
-+ * sample: the operand address comes from the PC-relative displacement or
-+ * the per-cpu GS offset, and the whole DWARF walk keys on the code
-+ * address.  Sample streams hit the same few thousand instructions
-+ * millions of times, so memoize the walk per (dso, ip) and replay only
-+ * the per-entry accounting.  The key holds a dso reference because the
-+ * cached type lives in the dso's type tree, which dso__delete() frees.
-+ * The di_cache above already assumes single-threaded processing; so does
-+ * this.
-+ */
-+enum dtype_replay {
-+	DTYPE_REPLAY_NONE,	/* not filled, do not cache */
-+	DTYPE_REPLAY_NO_OPS,	/* operands unparsable */
-+	DTYPE_REPLAY_STACKOP,	/* push/pop: the stack-op marker */
-+	DTYPE_REPLAY_ADDRGEN,	/* lea-like, never a data access */
-+	DTYPE_REPLAY_CANARY,
-+	DTYPE_REPLAY_MEM,	/* resolved member (type may still be NULL) */
-+	DTYPE_REPLAY_NOMEM,	/* no memory operand: caller may retry fused */
-+	DTYPE_REPLAY_NOMEM_FINAL,	/* no memory operand, retry exhausted: final */
-+};
-+
-+/*
-+ * Two kinds of entry share the table but never collide.  INSN entries are
-+ * keyed by the instruction start and hold that instruction's verdict;
-+ * they are what the inner resolver and the TUI print path look up.
-+ * SAMPLE entries are keyed by the sample ip and hold the final verdict
-+ * for that sample - including a fused sample whose type came from the
-+ * previous line - so the early lookup replays it without reloading DWARF
-+ * or scanning the disassembly.  The inner path never looks up a SAMPLE
-+ * entry, so a fused sample's type cannot leak onto the TUI line of the
-+ * instruction that carried it.
-+ */
-+enum dtype_cache_kind {
-+	DTYPE_CACHE_INSN,
-+	DTYPE_CACHE_SAMPLE,
-+};
-+
-+struct dtype_cache_key {
-+	struct dso	*dso;		/* held: it owns the cached type */
-+	u64		ip;		/* instruction start (INSN) or sample ip (SAMPLE) */
-+	u8		kind;
-+};
-+
-+struct dtype_cache {
-+	struct dtype_cache_key key;	/* hashmap key: keep first */
-+	enum dtype_replay	replay;
-+	int			type_offset;
-+	struct annotated_data_type *type;
-+	struct annotated_item_stat *istat;
-+	struct annotated_data_stat stat_delta;
-+};
-+
-+static size_t dtype_cache__hash(long _key, void *ctx __maybe_unused)
-+{
-+	const struct dtype_cache_key *key = (const void *)_key;
-+	void *dso = key->dso ? RC_CHK_ACCESS(key->dso) : NULL;
-+	u64 h;
-+
-+	/*
-+	 * Multiply each part by a different odd constant so their bits
-+	 * don't cancel; hash_bits() then picks the top bits.
-+	 */
-+	h = (u64)(uintptr_t)dso * 0x9E3779B97F4A7C15ULL;
-+	h ^= key->ip * 0xC2B2AE3D27D4EB4FULL;
-+	h ^= (u64)key->kind * 0xA0761D6478BD642FULL;
-+	return h;
-+}
-+
-+static bool dtype_cache__equal(long _key1, long _key2, void *ctx __maybe_unused)
-+{
-+	const struct dtype_cache_key *k1 = (const void *)_key1;
-+	const struct dtype_cache_key *k2 = (const void *)_key2;
-+
-+	return RC_CHK_EQUAL(k1->dso, k2->dso) && k1->ip == k2->ip &&
-+	       k1->kind == k2->kind;
-+}
-+
-+static struct hashmap dtype_cache = {
-+	.hash_fn  = dtype_cache__hash,
-+	.equal_fn = dtype_cache__equal,
-+};
-+
-+/* Utilization counters, summarized by --debug dtype-cache at session end. */
-+static struct {
-+	u64 lookups;
-+	u64 hits;
-+	u64 misses;
-+	u64 replays;
-+	u64 insn_entries;
-+	u64 sample_entries;
-+} dtype_cache_stat;
-+
-+static struct dtype_cache *dtype_cache__find(struct dso *dso, u64 ip,
-+					     enum dtype_cache_kind kind)
-+{
-+	struct dtype_cache_key key = {
-+		.dso = dso,
-+		.ip = ip,
-+		.kind = kind,
-+	};
-+	struct dtype_cache *dc = NULL;
-+
-+	if (debug_type_profile)
-+		return NULL;
-+
-+	hashmap__find(&dtype_cache, &key, &dc);
-+	dtype_cache_stat.lookups++;
-+	if (dc)
-+		dtype_cache_stat.hits++;
-+	else
-+		dtype_cache_stat.misses++;
-+	return dc;
-+}
-+
-+static void dtype_cache__add(struct dso *dso, u64 ip,
-+			     enum dtype_cache_kind kind,
-+			     const struct dtype_cache *fill)
-+{
-+	struct dtype_cache *dc;
-+
-+	if (fill->replay == DTYPE_REPLAY_NONE || debug_type_profile)
-+		return;
-+
-+	dc = zalloc(sizeof(*dc));
-+	if (dc == NULL)
-+		return;
-+
-+	dc->key.dso = dso__get(dso);
-+	if (dc->key.dso == NULL) {
-+		free(dc);
-+		return;
-+	}
-+	dc->key.ip = ip;
-+	dc->key.kind = kind;
-+	dc->replay = fill->replay;
-+	dc->type = fill->type;
-+	dc->istat = fill->istat;
-+	dc->stat_delta = fill->stat_delta;
-+	dc->type_offset = fill->type_offset;
-+
-+	if (hashmap__add(&dtype_cache, &dc->key, dc) < 0) {
-+		dso__put(dc->key.dso);
-+		free(dc);
-+		return;
-+	}
-+
-+	if (kind == DTYPE_CACHE_INSN)
-+		dtype_cache_stat.insn_entries++;
-+	else
-+		dtype_cache_stat.sample_entries++;
-+}
-+
-+void dtype_cache__delete(void)
-+{
-+	struct hashmap_entry *cur, *tmp;
-+	struct dtype_cache *dc;
-+	size_t bkt;
-+
-+	hashmap__for_each_entry_safe(&dtype_cache, cur, tmp, bkt) {
-+		dc = cur->pvalue;
-+		dso__put(dc->key.dso);
-+		free(dc);
-+	}
-+	hashmap__clear(&dtype_cache);
-+}
-+
-+/*
-+ * Replay a cached resolution: add the stats the live walk bumped for this
-+ * instruction and emit the same verdict.
-+ */
-+static struct annotated_data_type *
-+dtype_cache__replay(struct dtype_cache *dc, struct hist_entry *he, int *type_offset)
-+{
-+	dtype_cache_stat.replays++;
-+	annotated_data_stat__add(&dc->stat_delta);
-+
-+	switch (dc->replay) {
-+	case DTYPE_REPLAY_NONE:		/* not reachable: not cached */
-+	case DTYPE_REPLAY_NOMEM:	/* caller retries a fused instruction */
-+		return NULL;
-+	case DTYPE_REPLAY_NOMEM_FINAL:
-+		if (dc->istat)
-+			dc->istat->bad++;
-+		return NULL;
-+	case DTYPE_REPLAY_NO_OPS:
-+		dc->istat->bad++;
-+		return NO_TYPE;
-+	case DTYPE_REPLAY_STACKOP:
-+		dc->istat->good++;
-+		*type_offset = 0;
-+		return &stackop_type;
-+	case DTYPE_REPLAY_ADDRGEN:
-+		dc->istat->bad++;
-+		return NO_TYPE;
-+	case DTYPE_REPLAY_CANARY:
-+		dc->istat->good++;
-+		*type_offset = 0;
-+		return &canary_type;
-+	case DTYPE_REPLAY_MEM:
-+		if (dc->type)
-+			dc->istat->good++;
-+		else
-+			dc->istat->bad++;
-+
-+		if (symbol_conf.annotate_data_sample) {
-+			struct evsel *evsel = hists_to_evsel(he->hists);
-+
-+			annotated_data_type__update_samples(dc->type, evsel,
-+							    dc->type_offset,
-+							    he->stat.nr_events,
-+							    he->stat.period);
-+		}
-+		*type_offset = dc->type_offset;
-+		return dc->type ?: NO_TYPE;
-+	default:
-+		return NULL;
-+	}
-+}
-+
- static bool needs_type_info(struct annotated_data_type *data_type)
- {
- 	if (data_type == NULL || data_type == NO_TYPE)
-@@ -3018,8 +3277,13 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- {
- 	struct annotated_insn_loc loc;
- 	struct annotated_op_loc *op_loc;
--	struct annotated_data_type *mem_type;
-+	struct annotated_data_type *mem_type = NULL, *ret;
- 	struct annotated_item_stat *istat;
-+	struct dtype_cache fill = { .replay = DTYPE_REPLAY_NONE };
-+	struct dtype_cache *dc;
-+	struct annotated_data_stat before;
-+	struct dso *dso;
-+	u64 insn_ip;
- 	int i;
- 
- 	if (ms->map == NULL || ms->sym == NULL) {
-@@ -3035,28 +3299,44 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 	if (ins__is_lock(&dl->ins) && *dl->ops.raw == '\0')
- 		return NULL;
- 
-+	dso = map__dso(ms->map);
-+	insn_ip = ms->sym->start + dl->al.offset;
-+
-+	dc = dtype_cache__find(dso, insn_ip, DTYPE_CACHE_INSN);
-+	if (dc)
-+		return dtype_cache__replay(dc, he, type_offset);
-+
-+	before = ann_data_stat;
-+
- 	istat = annotate_data_stat(&ann_insn_stat, dl->ins.name);
- 	if (istat == NULL) {
- 		ann_data_stat.no_insn++;
--		return NO_TYPE;
-+		goto out_none_type;
- 	}
- 
- 	if (annotate_get_insn_location(arch, dl, &loc) < 0) {
- 		ann_data_stat.no_insn_ops++;
- 		istat->bad++;
--		return NO_TYPE;
-+		fill.replay = DTYPE_REPLAY_NO_OPS;
-+		fill.istat = istat;
-+		goto out_none_type;
- 	}
- 
- 	if (is_stack_operation(arch, dl)) {
- 		istat->good++;
- 		*type_offset = 0;
--		return &stackop_type;
-+		fill.replay = DTYPE_REPLAY_STACKOP;
-+		fill.istat = istat;
-+		mem_type = &stackop_type;
-+		goto out_cached;
- 	}
- 
- 	if (is_address_gen_insn(arch, dl)) {
- 		istat->bad++;
- 		ann_data_stat.no_mem_ops++;
--		return NO_TYPE;
-+		fill.replay = DTYPE_REPLAY_ADDRGEN;
-+		fill.istat = istat;
-+		goto out_none_type;
- 	}
- 
- 	for_each_insn_op_loc(&loc, i, op_loc) {
-@@ -3092,7 +3372,10 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 		if (mem_type == NULL && is_stack_canary(arch, op_loc)) {
- 			istat->good++;
- 			*type_offset = 0;
--			return &canary_type;
-+			fill.replay = DTYPE_REPLAY_CANARY;
-+			fill.istat = istat;
-+			mem_type = &canary_type;
-+			goto out_cached;
- 		}
- 
- 		if (mem_type)
-@@ -3109,11 +3392,24 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 							    he->stat.period);
- 		}
- 		*type_offset = dloc.type_offset;
--		return mem_type ?: NO_TYPE;
--	}
--
--	/* retry with a fused instruction */
--	return NULL;
-+		fill.replay = DTYPE_REPLAY_MEM;
-+		fill.istat = istat;
-+		fill.type_offset = dloc.type_offset;
-+		goto out_cached;
-+	}
-+
-+	fill.replay = DTYPE_REPLAY_NOMEM;
-+	ret = NULL;
-+	goto out_add;
-+
-+out_cached:
-+	fill.type = mem_type;
-+out_none_type:
-+	ret = mem_type ?: NO_TYPE;
-+out_add:
-+	annotated_data_stat__delta(&fill.stat_delta, &before);
-+	dtype_cache__add(dso, insn_ip, DTYPE_CACHE_INSN, &fill);
-+	return ret;
- }
- 
- /**
-@@ -3133,6 +3429,9 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
- 	struct disasm_line *dl;
- 	struct annotated_data_type *mem_type;
- 	struct annotated_item_stat *istat;
-+	struct dtype_cache *dc;
-+	struct dso *dso;
-+	struct annotated_data_stat before;
- 	u64 ip = he->ip;
- 
- 	ann_data_stat.total++;
-@@ -3155,6 +3454,21 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
- 	 */
- 	assert(perf_singlethreaded);
- 
-+	dso = map__dso(ms->map);
-+
-+	/*
-+	 * A SAMPLE verdict needs neither debuginfo nor the disasm line, so
-+	 * replay before reloading DWARF or scanning.  SAMPLE entries are
-+	 * always final (a retry-pending NOMEM lives only in the INSN table),
-+	 * so every hit replays, NOMEM_FINAL included: its stat_delta carries
-+	 * the no_mem_ops the tail bumped and replay() adds the istat->bad.
-+	 */
-+	dc = dtype_cache__find(dso, ip, DTYPE_CACHE_SAMPLE);
-+	if (dc) {
-+		mem_type = dtype_cache__replay(dc, he, &he->mem_type_off);
-+		return mem_type == NO_TYPE ? NULL : mem_type;
-+	}
-+
- 	if (map__dso(ms->map) != di_cache.dso) {
- 		dso__put(di_cache.dso);
- 		di_cache.dso = dso__get(map__dso(ms->map));
-@@ -3183,12 +3497,40 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
- 		ann_data_stat.no_insn++;
- 		return NULL;
- 	}
-+	before = ann_data_stat;
- 
- retry:
- 	mem_type = __hist_entry__get_data_type(he, ms, arch, di_cache.dbg, dl,
- 					       &he->mem_type_off);
--	if (mem_type)
-+	if (mem_type) {
-+		/*
-+		 * Install a SAMPLE verdict at the sample ip so repeats take
-+		 * the early path, including a fused sample whose type came
-+		 * from the previous line.  Copy the resolved instruction's
-+		 * INSN verdict, but replay the stats of the whole resolution
-+		 * (the fused retry's intermediate line included).  The INSN
-+		 * entries stay for the inner and TUI callers.
-+		 */
-+		u64 resolved_ip = ms->sym->start + dl->al.offset;
-+		struct dtype_cache_key key = { .dso = dso, .ip = resolved_ip,
-+					       .kind = DTYPE_CACHE_INSN };
-+		struct dtype_cache sample_fill;
-+
-+		/*
-+		 * The inner call just inserted or replayed this INSN entry,
-+		 * so peek without counting a lookup: it always hits, and
-+		 * counting it would score every cold resolution a miss plus
-+		 * a hit and overstate the hit rate.
-+		 */
-+		dc = NULL;
-+		hashmap__find(&dtype_cache, &key, &dc);
-+		if (dc) {
-+			sample_fill = *dc;
-+			annotated_data_stat__delta(&sample_fill.stat_delta, &before);
-+			dtype_cache__add(dso, ip, DTYPE_CACHE_SAMPLE, &sample_fill);
-+		}
- 		return mem_type == NO_TYPE ? NULL : mem_type;
-+	}
- 
- 	/*
- 	 * Some instructions can be fused and the actual memory access came
-@@ -3211,6 +3553,17 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
- 	istat = annotate_data_stat(&ann_insn_stat, dl->ins.name);
- 	if (istat)
- 		istat->bad++;
-+
-+	/* Final no-memory verdict for the sample ip: replayable early. */
-+	{
-+		struct dtype_cache fill = {
-+			.replay = DTYPE_REPLAY_NOMEM_FINAL,
-+			.istat = istat,
-+		};
-+
-+		annotated_data_stat__delta(&fill.stat_delta, &before);
-+		dtype_cache__add(dso, ip, DTYPE_CACHE_SAMPLE, &fill);
-+	}
- 	return NULL;
- }
- 
-diff --git a/tools/perf/util/annotate.h b/tools/perf/util/annotate.h
-index 5a0dbd3dbb1534a5..bab7f88c350c673e 100644
---- a/tools/perf/util/annotate.h
-+++ b/tools/perf/util/annotate.h
-@@ -680,6 +680,7 @@ int annotate_get_basic_blocks(struct symbol *sym, s64 src, s64 dst,
- 			      struct list_head *head);
- 
- void debuginfo_cache__delete(void);
-+void dtype_cache__delete(void);
- 
- int annotation_br_cntr_entry(char **str, int br_cntr_nr, u64 *br_cntr,
- 			     int num_aggr, struct evsel *evsel);
-diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 4d9450ef5df8e9ce..62f75541e75966e9 100644
---- a/tools/perf/util/session.c
-+++ b/tools/perf/util/session.c
-@@ -265,6 +265,7 @@ void perf_session__delete(struct perf_session *session)
- 	auxtrace__free(session);
- 	auxtrace_index__free(&session->auxtrace_index);
- 	debuginfo_cache__delete();
-+	dtype_cache__delete();
- 	perf_session__destroy_kernel_maps(session);
- 	perf_decomp__release_events(session->decomp_data.decomp);
- 	perf_env__exit(&session->header.env);
--- 
-2.56.0
+That's not a complete problem description. That comes way later after
+you elaborated on WHAT your code is doing:
 
+> A re-activation which has to move the vector because its previous
+> target is now isolated schedules the cleanup of the old vector itself.
+
+Re-activation only happens when the vector was reserved and that needs
+zero vector cleanup.
+
+> Activation runs while the interrupt is shut down, so no interrupt can
+
+I assume you mean setup_affinity() which runs before startup.
+
+> arrive on the old vector to complete the move from its ack path, and
+> the interrupt-remapping chips do not run their set_affinity wrapper
+
+What is a set_affinity wrapper?
+
+Can you please use proper and established technical terms and not some
+made up wording which just provides a source of confusion.
+
+> either; the old vector would otherwise leak and leave every later
+> set_affinity at -EBUSY.
+
+The interrupt startup code does:
+
+	activate()
+        if (pre_startup)
+        	setup_affinity()
+        startup()
+
+So the obvious solution for that is provide a new activate callback
+variant which takes a cpumask argument and then the whole pre_startup
+set_affinity dance can be skipped. That needs some thoughts design wise,
+but that's absolutely not rocket science.
+
+There is one case remaining which is not covered by that. The case of
+non-maskable PCI/MSI interrupts. Those get vector(s) assigned when the
+interrupt is allocated (they can't use reservation mode). That's way
+_before_ request_irq() happens. That's only relevant without interrupt
+remapping and for a start this can be ignored because that hardware
+design fail is not worth it to overcomplicate the whole mechanism.
+
+There are solutions to that problem, but that's a topic once the basic
+design for sane interrupt controllers is agreed on and the basic
+infrastructure is in place and working.
+
+Now let's look at the case which needs this flag insanity:
+
+> The Hyper-V synthetic IOAPIC chip is not a pure forwarder:
+> hyperv_ir_set_affinity() only accepts CPUs in ioapic_max_cpumask,
+> i.e. 8-bit APIC IDs, and the isolation fallback can relocate an
+> automatic request outside that range, so it is deliberately left
+> unmarked and its chain stays unfiltered.
+
+So there is _ONE_ chip in the x86 universe for which this does not work
+and therefore you want to introduce two nonsensical flags and loops to
+retrieve them all over the place?
+
+But your argument about the isolation fallback is non-sensical.
+
+If the last fallback provides a CPU mask outside that range, then the
+callback returns -EINVAL. So why can't this isolation muck deal with it?
+You simply can ignore it when the last fallback returns -EINVAL and
+leave the interrupt where it is. That's not any different from the last
+fallback failing with -ENOSPC on some other domain.
+
+This whole thing is best effort, so there is no guarantee for full
+isolation under all circumstances and the sysadmin/orchestrator better
+knows about the constraints of the system this is running on and plans
+for such restrictions, whether it's the limited CPU range or vector
+exhaustion. That's not a kernel problem. The kernel manages resources
+and rejects or ignores attempts from user space to do invalid placement
+or resource exhaustion. When user space makes an inconsistent request,
+which can be partially granted under the given constraints of a system
+then user space can keep the pieces.
+
+That said this whole series wants to be put aside and this all needs to
+be redone from scratch.
+
+  1) Fix the existing problems first
+  
+     Such patch[es] can go into the tree immediately
+
+  2) Solve the affinity state problem with a state member in the irq
+     descriptor as I outlined before.
+
+     This does not introduce any new things, it just consolidates this
+     mechanism in a sensible way.
+
+  3) Rework the core code so that it takes a 'mode' argument in the
+     innermost function, i.e. irq_do_set_affinity(), and apply the state
+     change on success depending on state and mode.
+
+  4) Provide a config switch that depends on hierarchical interrupt
+     domains and can be selected by architectures once they vetted their
+     interrupt chips.
+
+  5) Add a static key which can enable/disable the whole mechanism
+
+  6) Come up with a sensible algorithm for applying the isolation mask
+     which does not end up in massive runtime loops with interrupts
+     disabled in the worst case within an interrupt handler.
+
+  7) Integrate it into irq_do_set_affinity() and only there
+
+  8) Come up with a sensible solution for activate_with_affinity() which
+     is opt-in for domains which need it like the x86 vector domain and
+     the child domains depending on it.
+
+  9) Enable it on x86
+
+Add the details I forgot and the issues which come up when you do a
+proper design, refactoring and integration at the appropriate place.
+
+Some thoughts about #6:
+
+The whole loop and multiple fallback aproach can be avoided completely
+on sane architectures which do not have a vector space constraint like
+x86 and loongson, which decided to re-implement the same design decades
+after everyone knew that it's doomed.
+
+Any sane architecture has a large enough freely routable vector space
+and therefore no limitations on the target CPU.
+
+This whole maze of isolation mask fiddling functions, which cannot even
+handle this hyper-v IO/APIC restriction sanely, is only therefore
+only relevant for two architectures.
+
+So the obvious question is whether these two architectures can expose
+information which helps to implify this?
+
+Both use the generic matric allocator to manage their vector space. The
+matrix allocator has obviously valuable information, which is not
+exposed to the interrupt domains today. That information is held mostly
+in per CPU data.
+
+The most important information is which CPUs have vector space
+available. It's easy enough to keep track of that in a cpumask in the
+matrix allocator and expose that through the vector domain in some
+way. The exposure is the problematic part due to locking but that's
+solvable.
+
+With that the selection mechanism for non-managed interrupts becomes:
+
+     av_mask = vector_available_mask & hk_mask
+
+     if not empty(av_mask)
+
+        result = requested_mask & av_mask
+        if not empty(result)
+           return result
+
+        // Let the vector domain sort it out
+        return av_mask   
+
+    else
+    
+        return requested_mask
+
+No loops, no node handling, no widening or whatever. It's a simple and
+straight forward cpumask check.
+
+No?
+
+Thanks,
+
+        tglx
+
+     
+
+     
