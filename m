@@ -1,55 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818603;
-	b=wdmjBUz1sTB7wOEeNJlJdCXp0RtRw0TA9+rmho57C9O+VVkBewx3hr/bPd2t3lsnL12d
-	 QGoLiNH+E8Jug8WWZm5Wm7A+zxtGGPSVBu/xIe1egXFBcTHK7EP2hwhLDFXsKvkRBqf/I
-	 PCykfs8tQMzFOMRVtdalxsHqN65ydEn/KaeCuipEhw8l6arrcZ4xdchemzW3hwaycsvNx
-	 EeX5hsShcKmUidUXbGichjUTg8Nzh6IbK0MM13Mi+gqPKzDISvnHO5kap1gTnsKlcoaXu
-	 eFLZ1Edy4PM+RhdjUPHbMo9xJeyTGZ/I1+p0XSnJ8J/v/KEWe1akzHAxCDbrny+Qdzw==
+	t=1796818604;
+	b=2uZtxEkUknclhMnHmSykLJISJ8envOBIDxBR41lQQ3gK3K985sKWP3dR52kh+CP9YFv+
+	 3sKyHXCokJo389W0+70V2Xuy13KjTJBP5YwnchewtiGarGT/0wY5xO2DgEWYYSaG3Z6hv
+	 LLZdqwl7N2tDBtJUGTC1qmZUFNMB9ai79UJWlbvD8QLEjTNUWeqpS3BGwwiJsHYeHTHdC
+	 Ohqgp74n04885UTfWK2qreLtLAuaWlr+cV8JbxbHsz0a2LzAUPG+9s2M+tJbdfG6/kltj
+	 I/NH8U0y5Ec8tQBu6Xn3+hMHsqV6DDiNvuWkTkrOYYZnD2a0VutkiQA+Gz0ROjT652g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818603;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zH+cUQ2auqIG3JkHSXa5VwzRnlcLhnl+Gp0NTWMoD5k=;
-	b=WtWXkLHMcrmjDb36Brjhx3Vph4Vm8ks0rGD0ajXaaZDLXHsK+uB3z2DSfi4KW2GXSG99
-	 9b4eE1TXjEittFLFzZ28FJsrzJwEpO/lBPdVd1aQNRD3kaMQCu0Mp3o6lEYG8MQZ9gzAh
-	 zS0VkphpgPcte1a5GyJ3FB+fERr4uHZgGPuoHAjVsQ6SHt/xGYRr0zWXziynmRPi1Qz1O
-	 UXxgeWa+4OAlq9qVlyyf1vPnNEy7tkg/mmODaO2l1eV5j32oGaxpMpi1+j7QPFWqzYFRA
-	 CgfXdGsuMVuxRfAjICGy1dvLs2CbA95oSCUJpBYxvqqmo4G21KfsGnbZ32pU4NMwdhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818604;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6rtIfCXYi6Ygm2xt4qXAQGBj02CntSFRH9p7TFaq/nQ=;
+	b=Msx95hao0jMpZUflrInxxGBlmut4YhG8uvwWjgDiuk6u0xhCcxmotpJawtYzAgEQA838
+	 G0LjTfq70xyHO7J10/KZjy/TJnAu8oWnOrgWfSEHVHi0wX2VH9aysKzUK3rFH4rdfXwsJ
+	 VVG+6C4ZhEWJrHI8h1zkL5djeI6qqa294ZImpOLnyvJjgOvY0S1a0SzCrjRycH6hDKmq7
+	 yLYLdVf2aDRuRisF1TvGr+yEqycGhf9wBcKfk2VO5uBfTfIlg0p4vm0iZ2jyyzFSCeVJn
+	 xn1FZ/MeR+rXPaXx/FvhlDW5fO+Eh9XdHM/UVyaZ78/S0lQbs+UwBS6TDkeguPofKFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8i158bU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=furiosa.ai;
+	spf=none smtp.mailfrom=furiosa.ai;
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=BTlsyo5m;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46409606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:16:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F351606A33C
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F351606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8i158bU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07EB11F00A10
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:16:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818603;
-	bh=zH+cUQ2auqIG3JkHSXa5VwzRnlcLhnl+Gp0NTWMoD5k=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=f8i158bUVR4BngjljA5zcn9GbuNtOyLCb0QQMBffy3aQTz6bM6UmrymiiyXCzwUoU
-	 7YippRYeV6yh/kC+XxlrTTe04d0RYT6NRguwC7CR1TwQLoLopJSWls1EsL6sbSFVi8
-	 sYY4Oiie9fQgDsy3rPaaJ0GeePV7HltTbOKOMnoNRC9zNXi7C6FLr6dDiWtCCXlZr9
-	 RRmECMFYPtPjBpRRQVIJhsb94SZoUVuh8LpPJtW8F7Y0cZOO1xGnmMCKciY5G0W3af
-	 Bp7At8xDVmYhP7xHYutOLQAGoTeyMlLWeere9i0WpZok9NcCdrUxkNPdpiUi4WhaMX
-	 6GCP7lkE+vZnQ==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5587af3de8so134233566b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:16:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHfOWO2y54x/5BJPAW1hq8vqHnrBlkQUJJ2I50xyJ4CkiVHiNDDP5agKBjR9FkvaMfIS4QJdP+O8uiomqs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IeYkWub1YY17JrJD05oep1tKAoB+rbyZIqi/SVYjrOVNpALZX
-	Idnv1neRbj1Q+YFaD9hPLrCfbtxoc8G6I4jgWfbvOEJ3oA4rhvzM07Ve1GSNb1DXBsHJaVnPzwE
-	3jLkJwdUU6ykHz/W9wMmlU0+y+PhfDpU=
-X-Received: by 2002:a17:906:9fd0:b0:c40:231:6eab with SMTP id
- a640c23a62f3a-c559644a379mr202691466b.16.1796818601641; Wed, 09 Dec 2026
- 04:16:41 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=BTlsyo5m
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso1610523eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:16:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1796818603; x=1797423403; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6rtIfCXYi6Ygm2xt4qXAQGBj02CntSFRH9p7TFaq/nQ=;
+        b=BTlsyo5mH2JBfR5SwQXCdZV+ZUe6ByPsrPI4uOaolfLJdnHyVveDSdlzqtXR8lwVDJ
+         govNVp2QTr5Hd8/XqEZc+JevQHlBXt1w55/aEbZYucoAc97yF6Tv2qlrNySHD8V3S0oH
+         dhcTLmF+eEPM8jyesq73n73UzLzvBibAw60Ss=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796818603; x=1797423403;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6rtIfCXYi6Ygm2xt4qXAQGBj02CntSFRH9p7TFaq/nQ=;
+        b=p3Tt93Nuf4H2JlF9DUcFOuXP7JymWy6tT3Dgq6dPvpBiZZ+FcYqz+GDac2/Oa3Ybz7
+         SfQ3UyLlAMMzmsjQnk1B8JXYAUvq+88yQI0G2eoz966JaFME5XpuVvrtox8FUHojghT2
+         FxoDjFr89DMIwSpUcceh8FZq7mXEF28prRJRg4kXcuq/Q1sdC/LyXODXR0c8VCdWaCvx
+         IXZa7nZE8k+lE171GOKBW9ewznjn0nWpq7YprMN8Gybvi6yQgayCQ7E29oDiJwXJSXY6
+         /Xrx8eH67oDlHObcMPBH0qBspvQcUAdtQuw0NRDHiX0mu/A8ZzNytMp4i7GTiyvxD/cj
+         78Ew==
+X-Forwarded-Encrypted: i=1; AL+hErFene4uZ9sx6hawc65yztIzvqi7vi5hBeJslnsmq/rnqSBuRsbdej7LekUdqcLWwMP58Wc8km0323tFqpk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwsiUC9TicziHj3+PaZsAvew+LY1RTpxjhbgjI/DLaHXtaNhI9
+	ie9S7DVwaMW3pTfrTUdbdakrtuRMPoDBRDW2sW4ST67zYA6eGpAPiQfrRG9FnfQ1lL0=
+X-Gm-Gg: AZFdTZcln4EKLDpkIKGGlF6TTVbNgJR6Jdd3UiWSFOkdE96e65pYUUDzMSaHwUmtxFK
+	6fHQuA1nIvB50X9FwwUwFMcKXOheiktyNoMEv5mY/wM3zlIFufg87JgXMBLLB5GdYRQ49ntbeYT
+	ZZxr1aA0S0Rt7FKkEcTpR5kYKmMBTS0LiALnvAi72uCD4FD+WGb3b4MnD3DpByOE1G51gH23UVD
+	jBlQTztsfLinUh3esWpwPsx1Q1qQFic8Ywl5HoMVXIGAL6VNHINw3S6o5efbdqnJJKL+KndvhFi
+	KdfOfcFlTN/eQXhojqNV2eIgl7MCJB1Tdgb/v1CBbNKOtGjvUB+GOu/XnhtvuiMAeNZOSLXBM7c
+	tziLja207ubyhu8UG/NjKS73S4F3ummLozEww2sxxV3AcRKP/E2DuixRbYL6Ab8cXjINLC3rgEj
+	zsA2b6X3lHEVRHcjcpQ6si0MsQUenEBflCA8Rj0fzhQxAqNORb8Jyc3+SgnS9c/H7rXuXUJ3hR5
+	AjV6MzAsTO/LAZjK3EZJi3/0EKGr/cpwfKiqsvQ11BJeh0SqpziOSJktD4JgNjvmE36AQBrjt6l
+	GTqqcJVL92MIRxbKZulnLS6gJV1E1HHlegXDnP7VQmPBh1eQUfCWuWJ4X2DJAhARTamc+4Swgft
+	AZID+ll0vW49w
+X-Received: by 2002:a05:7300:c7cb:b0:387:4c27:ccf4 with SMTP id 5a478bee46e88-389bc42bb82mr2297823eec.4.1796818603276;
+        Wed, 09 Dec 2026 04:16:43 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23cdbsm7527897eec.4.2026.12.09.04.16.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 04:16:42 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Midgy BALON <midgy971@gmail.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/7] accel/rocket: Wait for in-flight jobs before releasing the file's BOs
+Date: Wed,  9 Dec 2026 21:16:16 +0900
+Message-ID: <20261209121618.432800-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206-rocket-fixes-v4-1-75a6279bce98@gmail.com>
+References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com> <20261206-rocket-fixes-v4-1-75a6279bce98@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,74 +111,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209084812.364-1-luob87709@gmail.com>
-In-Reply-To: <20261209084812.364-1-luob87709@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Wed, 9 Dec 2026 21:16:29 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_B6cKT0MSOCU_qKfOqTT3KnY4=R9tOEdeM80-igGOf2w@mail.gmail.com>
-X-Gm-Features: Aa3M54reOHo2E-xQ18UUNVwkQIa1vagnbRVPExEmA_2IpJuN-sMeBwSFp_W-4Xc
-Message-ID: <CAKYAXd_B6cKT0MSOCU_qKfOqTT3KnY4=R9tOEdeM80-igGOf2w@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: fix deadlock between startup_lock and ipc_timer_work
-To: luob87709@gmail.com
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 9, 2026 at 5:48=E2=80=AFPM Bin Luo via B4 Relay
-<devnull+luob87709.gmail.com@kernel.org> wrote:
->
-> From: Bin Luo <luob87709@gmail.com>
->
-> ksmbd_ipc_soft_reset() acquires startup_lock and then calls
-> cancel_delayed_work_sync(&ipc_timer_work) while holding it. However,
-> ipc_timer_heartbeat() calls __ipc_heartbeat(), which acquires
-> startup_lock when a heartbeat request fails. This creates an AB-BA
-> deadlock between startup_lock and ipc_timer_work:
->
->   CPU0                                CPU1
->   ----                                ----
->   ksmbd_ipc_soft_reset()              ipc_timer_heartbeat()
->     mutex_lock(&startup_lock)           __ipc_heartbeat()
->                                           mutex_lock(&startup_lock)
->     cancel_delayed_work_sync(&ipc_timer_work)
->
-> This is reproducible via Generic Netlink startup followed by a hard
-> reset through /sys/class/ksmbd-control/kill_server while the heartbeat
-> worker is executing, triggering lockdep's circular locking warning:
->
->   WARNING: possible circular locking dependency detected
->   init/1 is trying to acquire lock:
->   ((work_completion)(&(&ipc_timer_work)->work)) at: __flush_work+0x52a/0x=
-c40
->   but task is already holding lock:
->   (startup_lock) at: ksmbd_ipc_soft_reset+0x17/0x40
->   which lock already depends on the new lock.
->   -> #1 (startup_lock):
->          ipc_timer_heartbeat+0x301/0x440
->   -> #0 ((work_completion)(&(&ipc_timer_work)->work)):
->          cancel_delayed_work_sync+0x85/0xb0
->          ksmbd_ipc_soft_reset+0x2d/0x40
->          kill_server_store+0x62/0x230
->
-> Fix this by ensuring server_conf.state is set to SERVER_STATE_RESETTING
-> (when still configurable) and clearing ksmbd_tools_pid under
-> startup_lock, then dropping startup_lock before calling
-> cancel_delayed_work_sync(&ipc_timer_work). Because handle_startup_event()
-> checks ksmbd_server_configurable() under startup_lock, no concurrent
-> startup event can reschedule ipc_timer_work while the reset is in
-> progress.
->
-> Also re-check ksmbd_server_running() under startup_lock in
-> __ipc_heartbeat() after a failed heartbeat request and return 0 when
-> the server is no longer running, so an in-flight heartbeat that fails
-> because ksmbd_ipc_soft_reset() just zeroed ksmbd_tools_pid does not log
-> a spurious timeout error or queue a stale SERVER_CTRL_TYPE_RESET work
-> item.
->
-> Fixes: 0626e6641f6b ("cifsd: add server handler for central processing an=
-d tranport layers")
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-Applied it to #ksmbd-for-next.
-Thanks!
+On Sun, Dec 06, 2026 at 07:17:12AM +0000, Arun Iyengar wrote:
+> +static const struct file_operations rocket_accel_driver_fops = {
+> +	.owner		= THIS_MODULE,
+> +	.open		= accel_open,
+> +	.release	= rocket_release,
+
+This conflicts with the fdinfo patch [1], which adds .show_fdinfo to the
+same fops. The resolution is trivial, whichever lands second can rebase.
+
+> +	if (rocket_priv->last_job_fence) {
+> +		dma_fence_wait(rocket_priv->last_job_fence, false);
+
+run_job() cannot run for this entity once drm_sched_entity_destroy() has
+returned, so reading last_job_fence without a lock is fine.
+
+I also ran it on a ROCK 5B+ (RK3588), backported to 7.2: SIGKILL during
+MobileNet inference gave 12 job timeouts in 10 kills before, and none in
+30 kills with this patch.
+
+Reviewed-by: Sidong Yang <sidong.yang@furiosa.ai>
+Tested-by: Sidong Yang <sidong.yang@furiosa.ai> # RK3588, ROCK 5B+
+
+[1] https://lore.kernel.org/r/20261120141225.789350-3-sidong.yang@furiosa.ai
+
+Thanks,
+Sidong
