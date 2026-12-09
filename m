@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820516;
-	b=UkoNv4imMj/OGcdghcegYwykr97mmKB98OGyiNkfOrrfrfQi5+MtKFlMUDYtAd8S0wCo
-	 8vArC1QwAfkQsOOC7y+pwNhgh9KInAWQkTx2JlRc2uhL7v3dyHvLDX9C6VnEyIp8ncPS5
-	 XZq2KcgVI0TF+rvpIbyl4yVinkMwl7QhwqooEsHD9FD6UGoXQW3RQv9np9aC/yFoSEy4x
-	 oma/w5PK15RO8aPKqZxD6y5zFv1BtKW0eLKGHm68wFplgvYzby3R2yDPFjXDsimlHKP8k
-	 tNTWigXdNVQbpwpG+4d6XxJuFaKOW7WIwpazF0421LPyQNmhWSuI/kjB8lOlvPTUHeA==
+	t=1796820565;
+	b=ev/vj+2U1ifrRoDElx+VdGyPT4+cG3PHOB8Kv2FaDUd46Wu8tK+Fulr0z6WCtzLaBaTa
+	 w8B/5CFliTxo3u3E05S9WHD5r+HjvpwZrtua5rGs4hd4YDzhX8Hpu0R0knCO4otb6XjGh
+	 1WG+kDBImAr87giF0Snb6RNWrefcqj8puiK7r8cW3aiVQkIKIHrxujhZAJQdYUsOowoEm
+	 212/NFJHzsykqu+00EAbRv2GloaSsi/J6w+B1v8ohM4yqm5s0WwjwMON95J7gBxJR7RpB
+	 KhTxXnvtBelPfYWmh82pXBB1WCOysL+sXfr2f2ycwPP6k5yg/rrJ74RhSVuHCXHLd4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820565;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Qk6/knf7bNBMtlosyUG2Dj6L7TlcPHZaOxXicsKsT70=;
-	b=0LN0h6W1fK8K/B/BfyZohvSuWi7lWx82JdY+emSxFwNPjacACUhdLoiWtudVxKsPY9ds
-	 buhFZlo9IT6rCMdcxzeeqPE9hLogJ/0N91Jnc8nezap/N3E/Qb3lAh0Hy3wmrvypblA81
-	 cGfEcoH8xLz1KrxhF2W+wPx3VaEqiByCuwpjtJFdnph+SXh9siAY19m+1ivstySbclqlu
-	 Ic/TozpxePtsT8Rma0IzIeEr8c0j76n38ASUasUiTSM7MlEZrT5brlB+zFot52yptYnw6
-	 qUJOBI/8ae0kJe5+ok+NXRayLqZrH0hoJPCoESwAvDXglMniounjs6Kv5ZNJPqzib0Q==
+	bh=xeOxnm5H6NImvnM98PR+6sXF3qyTPLKtQN70VFHbzVw=;
+	b=BwH2iHLa75ZK0FKUTPzqhtBc6KHqOsbelFhdWebwEGxlK9lK0Z1OQy8tjPbOttFIKw7X
+	 MCDJRp+OICoY2eUZloeMtzH/cKO2dhfVKXyuPvLpLNU7LNzq4LdFzszcJPDNj5Yo3UOuu
+	 DamChWe4eIbwSZFrszW+KwDwNlZjN6k2vSxzzGOXVKCJ1/7hQMiRtsu5CRaLf9RlpqMl8
+	 xhumdAqQsh6/iP95cABVgDx4C/vWPKCB2Gb/GeU63fTBs/t+qRG7upN3/x+mex5tkRy0H
+	 w2Rr5c0xO5KmdieX59+VlWH5SahHWlRYy69aeCpov/RICY3rdWM1FAcSfJQ6fY0DwBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Pe8Ok6gT;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WoC6xNrR;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35FE606A338
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:48:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35FE606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA1EF606A688
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA1EF606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Pe8Ok6gT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WoC6xNrR
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796820510; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Qk6/knf7bNBMtlosyUG2Dj6L7TlcPHZaOxXicsKsT70=;
-	b=Pe8Ok6gTSbj4gMF8l49p8cIntN5chf6VcJA1n7y86PbdOB4R4fV9zcEIu+aPsROGpvKW8epujClS8wuZC9abDaojVmv8O3h61D3JbFNCQiRqqLQzThKTNtgWbGxW5xVqAAk8rkyDq8d5Y+HSjqKmTt6Tjxltme76mkSZ3RybIsM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R331e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtjI9m_1796820509;
-Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGtjI9m_1796820509 cluster:ay36)
+	t=1796820557; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=xeOxnm5H6NImvnM98PR+6sXF3qyTPLKtQN70VFHbzVw=;
+	b=WoC6xNrRnNM1iywNZ+V2GJ4y6PI6cOMx2OaErO1BWu646Wwz+oEEZJ94A6eHfGOBHXq0lwbe7sh+cH8LrhL2jnNHajQVHMlgw0cbkKlWaLZjOmo4375qRsD5rZzjVpmPiCAuCnSWsWKILp0A+1yoNP8C9R4le1P+aOjVoZtqKmM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtjIMF_1796820556;
+Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGtjIMF_1796820556 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 20:48:30 +0800
-Message-ID: <e3246c9a-52ea-4e1e-878a-b043dfc06927@linux.alibaba.com>
-Date: Wed, 9 Dec 2026 20:48:29 +0800
+          Wed, 09 Dec 2026 20:49:16 +0800
+Message-ID: <df587399-3594-4f18-b609-1ca2f8e4e332@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 20:49:16 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,92 +54,93 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 11/12] ocfs2: exclude holes from the xattr bucket's
- name/value length
-To: Siddh Raman Pant <siddh.raman.pant@oracle.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, Heming Zhao <heming.zhao@suse.com>,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 12/12] ocfs2: use the bucket accessor when restoring
+ xattr search
+To: Siddh Raman Pant <siddh.raman.pant@oracle.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
 References: <cover.1796639284.git.siddh.raman.pant@oracle.com>
- <b79a1989a7e0dd17ec3d23c737077d470a0adffa.1796639284.git.siddh.raman.pant@oracle.com>
+ <48b014778952d8a11c4e2591c5c89ebfcc641eed.1796639284.git.siddh.raman.pant@oracle.com>
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <b79a1989a7e0dd17ec3d23c737077d470a0adffa.1796639284.git.siddh.raman.pant@oracle.com>
+In-Reply-To: <48b014778952d8a11c4e2591c5c89ebfcc641eed.1796639284.git.siddh.raman.pant@oracle.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/7/26 6:28 PM, Siddh Raman Pant wrote:
-> A reflink made without preserving security attributes copies the flat
-> xattr block and drops the entries for ACLs and security xattrs. Their
-> payloads can leave holes between a surviving name/value pair and the
-> end of the block.
+> ocfs2_xattr_update_xattr_search() compares candidate names using a
+> bucket-relative offset from the first buffer. Cluster alignment keeps
+> the whole bucket in one page, so valid names are already reached
+> correctly.
 > 
-> On conversion to an indexed bucket, the span copied from the lowest
-> name offset includes those holes. Using that span for xh_name_value_len
-> causes fsck.ocfs2 to report XATTR_VALUE_LEN_INVALID on an otherwise
-> readable bucket. On a 512-byte block filesystem, dropping a five-entry
-> ACL and converting the clone produced a length of 536 instead of 496.
+> ocfs2_validate_xattr_bucket() already documents that the entry array
+> is contiguous across the bucket's buffer heads and that cluster
+> alignment keeps the whole bucket in one page. It rejects an unaligned
+> bucket block number before accessing the entry array. Here,
+> ocfs2_xattr_create_index_block() places the bucket at the start of a
+> newly allocated cluster. The conversion adjusts each xe_name_offset
+> to be relative to the whole bucket.
 > 
-> Keep the span for the copy and xh_free_start. Sum each entry's occupied
-> space while rebasing its offset and store that sum in xh_name_value_len.
+> Let's resolve the offset with ocfs2_xattr_bucket_get_name_value() and
+> select the corresponding buffer, matching the other lookup paths, so
+> that we avoid inlined cross-buffer pointer arithmetic past xs->end
+> (which can also trick less intelligent AI models into a false OOB).
 > 
-> Fixes: 0fe9b66c65f3 ("ocfs2: Add preserve to reflink.")
+> When both names are empty and the namespaces match, skip the buffer
+> lookup. The old memcmp() read zero bytes even when an empty pair
+> pointed just past the last buffer.
+> 
 > Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+
+Looks fine.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+
 > ---
->  fs/ocfs2/xattr.c | 19 ++++++++++++++-----
->  1 file changed, 14 insertions(+), 5 deletions(-)
+>  fs/ocfs2/xattr.c | 24 ++++++++++++++++++++----
+>  1 file changed, 20 insertions(+), 4 deletions(-)
 > 
 > diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-> index 912b9d7cbc1f..5d9601ef9bea 100644
+> index 5d9601ef9bea..4030aaf7a4bb 100644
 > --- a/fs/ocfs2/xattr.c
 > +++ b/fs/ocfs2/xattr.c
-> @@ -4802,7 +4802,7 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
->  {
->  	int i, blocksize = inode->i_sb->s_blocksize;
->  	int blks = ocfs2_blocks_per_xattr_bucket(inode->i_sb);
-> -	u16 offset, size, off_change;
-> +	u16 offset, size, off_change, name_value_len = 0;
->  	struct ocfs2_xattr_block *xb =
->  				(struct ocfs2_xattr_block *)xb_bh->b_data;
->  	struct ocfs2_xattr_header *xb_xh = &xb->xb_attrs.xb_header;
-> @@ -4845,7 +4845,6 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
->  	/* Init new header now. */
->  	xh->xh_count = xb_xh->xh_count;
->  	xh->xh_num_buckets = cpu_to_le16(1);
-> -	xh->xh_name_value_len = cpu_to_le16(size);
->  	xh->xh_free_start = cpu_to_le16(OCFS2_XATTR_BUCKET_SIZE - size);
+> @@ -4913,16 +4913,32 @@ static void ocfs2_xattr_update_xattr_search(struct inode *inode,
+>  	count = le16_to_cpu(xs->header->xh_count);
+>  	for (i = 0; i < count; i++) {
+>  		struct ocfs2_xattr_entry *xe = &xs->header->xh_entries[i];
+> +		int block_off, name_off;
 >  
->  	/* copy all the entries. */
-> @@ -4854,11 +4853,21 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
->  	size = count * sizeof(struct ocfs2_xattr_entry);
->  	memcpy(target + offset, (char *)xb_xh + offset, size);
->  
-> -	/* Change the xe offset for all the xe because of the move. */
-> +	/**
-
-Use "/*" instead.
-
-Thanks,
-Joseph
-
-> +	 * Rebase the offsets and count each pair. Dropping ACLs or security
-> +	 * xattrs during a reflink can leave holes in the copied region.
-> +	 */
->  	off_change = OCFS2_XATTR_BUCKET_SIZE - blocksize +
->  		 offsetof(struct ocfs2_xattr_block, xb_attrs.xb_header);
-> -	for (i = 0; i < count; i++)
-> -		le16_add_cpu(&xh->xh_entries[i].xe_name_offset, off_change);
+>  		if (ocfs2_xattr_get_type(xe) != xi->xi_name_index)
+>  			continue;
 > +
-> +	for (i = 0; i < count; i++) {
-> +		struct ocfs2_xattr_entry *xe = &xh->xh_entries[i];
+>  		if (xe->xe_name_len != xi->xi_name_len)
+>  			continue;
+> -		if (!memcmp(xs->base + le16_to_cpu(xe->xe_name_offset),
+> -			    xi->xi_name, xi->xi_name_len)) {
+> -			xs->here = xe;
+> -			return;
 > +
-> +		le16_add_cpu(&xe->xe_name_offset, off_change);
-> +		name_value_len += namevalue_size_xe(xe);
-> +	}
+> +		/* Empty names already match; no buffer access is needed. */
+> +		if (xi->xi_name_len) {
+> +			const char *name;
 > +
-> +	xh->xh_name_value_len = cpu_to_le16(name_value_len);
+> +			if (ocfs2_xattr_bucket_get_name_value(inode->i_sb,
+> +							      xs->header, i,
+> +							      &block_off,
+> +							      &name_off))
+> +				continue;
+> +
+> +			name = bucket_block(xs->bucket, block_off) + name_off;
+> +
+> +			if (memcmp(name, xi->xi_name, xi->xi_name_len))
+> +				continue;
+>  		}
+> +
+> +		xs->here = xe;
+> +		return;
+>  	}
 >  
->  	trace_ocfs2_cp_xattr_block_to_bucket_end(offset, size, off_change);
->  
+>  	/*
 
