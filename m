@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843935;
-	b=akrYpMpwjAbYB87XxcRN12snww+0xD34D4kxE73hP6ggWY9Id2ipc7GfyJlfhvRWfi/X
-	 IStTsFEznz7VIT5pnrDKBaEhRtBhRXKNf8iWoQu3N/yTn2fkC5pQUDL8h0cGsr/mSX0+f
-	 /MZ/ptBLO6aUm57fpyYkUoB/Dsr2qhFl19Ru7B2LlmtCw+seAetSWeIsu4AZC5i0hJ9wX
-	 GbvMdZWtofFHEFg/Tiv727TsbadaSVmzb6TyJXfW/V1kWfhueAF68jUdfDo+LomJbTHLV
-	 w4GOiW3ZyEsGKxlIfr9Maw9VeD91xYwPtEczGA+vVrUDikmoAdlabozjKgBG49R6x/Q==
+	t=1796843938;
+	b=p1Vg04goqXWQ6HJyNx57swEU5nykRHystKHh3QRR33BWWUCGfZpvVs9M3eBQUm/WzdB1
+	 qKQVSOX0WjXAzrgdaKeUhxX9TqBftgdxHo+TdfvYojem7TXcRyBZLipA0l2IGJjJ0Kci6
+	 r9sDuMEufq+teNYz33Da3beSHZriN+8qw54cSiL3Tyd3G4ulH4naKrHCmwm7xVFrmPYgP
+	 A+LQtjB6+Xgs3QWfJoTtarnBg1IDpWcB0medjmsBttTry7oNwZealQ9xxugf3S1jqydQc
+	 Qzv0Zp51IXIniLI2BNXAGMh/u/qygeoO0ZtdFwQIyLojHTQFcmUSvk69nYCYcOfcHWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843938;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=epTEJR0uALUAyct1kWYJe07ilcEHpbfYB2iSLn721GA=;
-	b=pFLosMKhC/+TzUYB08zZjWVUwvgB7D1qgAq6mOb6Ec1t/8JvAzIHN230X/8EBq7UsX1u
-	 LqnGTJ29ItWK/HiqFaI9Fq6CNobBhg+Yqc3XDOB9VVFKjwKgPH4pT2yblaHjPLZntF0IX
-	 xuXpKISTghjjl9gItd6AfMtJPrNDyv47XPqtMlG+6WPcqMJTjKk0kYnZ1KxRsBRNwb/vu
-	 JtoWnBeGkxzylTS+dLZJW+gU8YvrO/TUNn+6Lr0Myqdf9BjCOgFlroCSdDYLH3Bv2onsj
-	 kS/euaZd0HqKPh4XxZS3CPNB45MwyHH456zlDXUsOjb/EUvD/WjXMAL5+SgHOuVCYPA==
+	bh=5KnIiKUBA7V0aNLdHz6+7AdgT/f+8ptS4jHecmPmY/g=;
+	b=zba+CBgB+02DecgnoysuG7QCgX8M03+++U0E3EWfgdnh4zwTdWrLJMA+brXpo2/LyZxp
+	 yix9rbfORk/n7ed6xWybPMME3cpl/GNWoX1gYejtaBWwiqCyAad4No+DLbJB3t+X2MK57
+	 Imom914iuZr12E0zM3r+xhPz55Yc6sKNDHaXdnGY6WLll9TGdVE5wtV6PMwmazzWS6oPi
+	 yShGoyxKTrXyq/3vOZBAB2dkcg9eYLAjoV4MMGdqFOJTIQinN6CxVL3+vab5htfeb9m3d
+	 ehld7WeSv3ZEFcDUd4KFfHoteQb3GWQdI8sgTZRqq9YXHIOkWuZQOi4NhRqtunNgZbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aO1Vd80Z;
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rpsfz07v;
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104D4606A33F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104D4606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B37C606A687
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B37C606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aO1Vd80Z
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3aff917a861so11436911fa.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:18:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rpsfz07v
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so13317671fa.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:18:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843933; x=1797448733; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796843936; x=1797448736; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=epTEJR0uALUAyct1kWYJe07ilcEHpbfYB2iSLn721GA=;
-        b=aO1Vd80Zxb04/HSafBHXExZ/sOrIChaJNOI4x1AZrTPIeQ0BMaxCrwxsevA8u3CkNX
-         HRFgvTyxTNaHWReJyphsGwrjtbTbvpGU6n7do3Yk5dr2eG2dJDbwq32bKv4gSQMO78Rk
-         81bMWwHl71hcmpvQzeEwHMj505Xb+DLZOnkpRRqCmEwGFJetOpaAwZBwMeONVgC/tXDI
-         QQTtQ8luBGD9+Ah7GDD4LGqSGzLkU4e4EM8hBOeTWf3McOURST7KKM7mWi6xKx8yZd0Z
-         VtNhsaSn8F1cXNAdvRE1N0OqUKFHZTFYEQn3ni4m3oKNanB69uVLXfo/FB2UC0P5e3mK
-         AX4w==
+        bh=5KnIiKUBA7V0aNLdHz6+7AdgT/f+8ptS4jHecmPmY/g=;
+        b=Rpsfz07vRuhoGvhvst+KJnc9Ly4wsxRn1YwKZtY5n3QufgrJaxgk+mS+Hbb01VuJg6
+         oUE7X78wwJ8rPNLR6uWsBaob9McHx7OwOzubT3TSGh20gwsqxr3c9QLOhfVcZnxKRkG8
+         K+JlbDDk+yCAYto0nhWe9lF9Wb2FzLKd7yoWrn6Wz0pjA6TRPF0DoL+yWN6yLE4QG8QB
+         b5wTP9qmqdDhuNfRc5e9PnYdIaxEAirltqbE9RRWC6kTBy1ZwYZ8O1CS8ocLNY9ZPkzy
+         Yzgmvevva4Gy9wFIaUn5e7ZYzIof+Ju8GzMN7yuTrev9KmoJ+Dy9W1lJN/b9vIwtXfEA
+         EssA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843933; x=1797448733;
+        d=1e100.net; s=20260707; t=1796843936; x=1797448736;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=epTEJR0uALUAyct1kWYJe07ilcEHpbfYB2iSLn721GA=;
-        b=CVqZs+f1Gd02WP+eb+elEv2SVPmgaZqxUbRL43UapMsivbmzWw1boExfIMOxNl7zlX
-         o2hgc8bNH/zPvpgbVGJba4Ya67BlFSfFYPDuu9Gvva0QA1+LeSSYAL7hXFzf8V76MkmK
-         Ps9yY536ZJw+Jdgsa+K2K/VrCfFwzxGiqMBsCNKZk+jr9iVEHZ8OQ2MN/FXRFCGPMpR1
-         tW/41qLRTU3rCCBibxCxD8lTSJaPAr0sc4Va/bn042XBQkIz6H6OCO/eWl2sMx3OSehl
-         qkB9ph4lRMeQyjoNpjaXjTaTz7W/qSuGSkh84AHvRfJ4DDXbfeacEYjTrirZGLpo2b4X
-         hQFw==
-X-Forwarded-Encrypted: i=1; AL+hErEBk10OTmnR7rhNu4GXaKt6yO2EB49r/pWIg7E0Pywe6kDqt+o74s958R/divQ0QKf6fimqP1A77H58G00=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKeG7UD+WMqzvqyaontxq9tQh8WOjZh1rA+chrJu1npJwz2A/8
-	Hjacuqtmn8F/I1rcKgEnAhHyywa6o0RWJ235weoPDidjL8NIwbbml7G7FEyJMgeBU3+uNA==
-X-Gm-Gg: AZFdTZekTusPLVwPhJJl0r8aAMhWKDQ6hI74OrdF2xmljwVNez/x/RSePMlv0BVxRfn
-	HueVgevSK6zr5bQXIr/hstwuuxaMOv0HVtD+/Hbvg7lOc6OpqPlQyZl4z8iardPPZqlhLrRKqOR
-	AzPdnKL12JURC8oZqio6pvONQC+bRdbq15WG2yCG0xANrH7lGpBv0/OJOo/113/rXGs2eDESnqP
-	ATGGX8N+cZcW3KwZWVn4523s6GuQqZPUXy4ZMBFkJg1SW+mpJ1gxgHTPT31QkvF51Jepw2F3BvK
-	b1zI/kffXfS9pYQBGavZ/RkRE/7ps5r/wVgMuhuiddIkMFO7wk7xJCIbZb1sQaBcrOeiEsW3rVu
-	gvP1c623cB3usUGhxA95yOAYFFB3HRPfImfKNIZH0gfD/CVJDZMbUibWJNlJB3T7C0pE1ui0QWl
-	YruF1DGh6YysI3kUZQQlbGhTrGjU4k++6BT4NzSmQl/E1E8QLNHGWRNIXlNo9ygZNUeGJnObLbc
-	02jpdM1ZCbBrCFMdrP/AEchcAXENFC0ZU6lN0Y5TwRVhqkNiWFNv9tpph/7xgWPG9r5aL4QTG9U
-	p7z9aOrcy0HWjpl1SDnTO9aAZuO1FIbeRclsC/YND/AOk3axpGlzKgD6ow6QGJl/sm8JL53pAmr
-	O
-X-Received: by 2002:a05:651c:41d7:b0:3b0:2bbb:e7ee with SMTP id 38308e7fff4ca-3b0447bcdcemr8680151fa.6.1796843933224;
-        Wed, 09 Dec 2026 11:18:53 -0800 (PST)
+        bh=5KnIiKUBA7V0aNLdHz6+7AdgT/f+8ptS4jHecmPmY/g=;
+        b=kRFp1f7aZ1KbrG/cDY4k/e9oesExqw0sIl6moLGD3NPkgCBMGCMtk7pQO3xxNr5JXI
+         7D7Cl0EX6htPiekn6gxpzSqRNI+MqChnknAVUwHQGM7iFWeVXhQdjh+/OMail36AdRyV
+         JonYAX1tFoSjYlqkjPJ7bK7F9brHZ+MWQTtATRp459MqDsHidRVI1a1AdXcJ4fx6tKL6
+         YJMebPqTW8xxAmBQzWQU8c+YiaZqGMMWlZeAOuM2Za+50apghWd7HwP5cDRI0Siv3g25
+         G7cHo/iH8eQgcbmHczr3BGzYyvZ/MAhMYjyTFJwpAv5HDSAB0Zp//JjgBghmALHkqvln
+         njRA==
+X-Forwarded-Encrypted: i=1; AL+hErHo5T3GxV0wRdzOaHuIYWcGNOjLRayBM8mE1cFmrL2lEw7uwlaZkmmiYuI0Z4KI+F03IE2vAn2r/X5ltAY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIfNT78tne5NskPtTPO3Qcj3FfoyXbQc0SAV3u7HJsx8YsATnW
+	siQks1JDS4tqJie99RMkecSiK2f7NICOjtPoR4TT4J/S6qexKnc7N2AC
+X-Gm-Gg: AZFdTZfSN4Veql4Mumy9in78h8Zcun/CbsGmoMxVJpoh9BQVrW1PFgU59v522lg0LNz
+	/zHyTsqwOaTWZHScyx7DjVax1Zwn18vJsxlTL3T2n+wN+qmQDly2n3Uozg7B8813Hn/eBPM50nB
+	X8Up1ts5KKwhjeBD/+XgkI2czyxDfhrtf3SQVRA95/b0z4edRd4dOGkaH3H6jyC7rZxNJkayJ4c
+	ypIHo4tQav6V3BCDp94sRxClPhjLIo1Jgr4rLhIIEGQLs6HZMACoIUWWDC9Lamxoj3XoE8WQGx1
+	iU6PSk4V2tjS/mdyakTbil+xqwojUffG+FSRZxxMbPw+7ANoV+FbB4xHesv2kOAQZAvlpstzn0i
+	D4iDMYtcqLLmNgmc2Q8Wob5P5/Mu8kfOOMJh4Wrgz3RjN8EN0GKnRQXl1c4JwnzLB1LP0/SErWl
+	pDKMkQhWfimx4EV5rg138YpmNEo6C2veDHZDQVBlq318PiYVOvG0RD5jWkChvocAU3Fe3Fd5K/r
+	MTwambm2dX9qiK/dFjkS38NKvAEnX06sCh4yzZY1D7LSd0lZkoVh2oZ7ZEMrGsotJx17vdsVrwy
+	yarOeOnWrFgVGzHkKdHRSkQsWFRwSaZNd7jXvzRzCKhxNf95JBJYl205
+X-Received: by 2002:a05:6512:31ce:b0:5c3:a6fa:4f27 with SMTP id 2adb3069b0e04-5c3b49f4f60mr965517e87.8.1796843935752;
+        Wed, 09 Dec 2026 11:18:55 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04583a08bsm5666281fa.7.2026.12.09.11.18.51
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04583c8desm6093041fa.10.2026.12.09.11.18.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:53 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:55 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
  Krzysztof Kozlowski <krzk@kernel.org>
@@ -95,10 +94,9 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor.dooley@microchip.com>,
  Fil Dunsky <filipp.dunsky@gmail.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 22:16:10 +0300
-Subject: [PATCH v10 09/10] ARM: multi_v7_defconfig: Enable Cortina Systems
- CS75xx support
-Message-ID: <20261209-cs75xx-platform-v10-9-157c730d7a41@gmail.com>
+Date: Wed, 09 Dec 2026 22:16:11 +0300
+Subject: [PATCH v10 10/10] MAINTAINERS: Add entry for Cortina Systems CS75xx
+Message-ID: <20261209-cs75xx-platform-v10-10-157c730d7a41@gmail.com>
 In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -113,33 +111,34 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Enable the Cortina Systems CS75xx platform and its UART driver with
-console support, as used on the Securifi Almond+ router.
+Add an entry covering the Cortina Systems CS75xx platform code, device
+trees, bindings and UART driver.
 
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- arch/arm/configs/multi_v7_defconfig | 3 +++
- 1 file changed, 3 insertions(+)
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/arch/arm/configs/multi_v7_defconfig b/arch/arm/configs/multi_v7_defconfig
-index 069d5a49f01c..23f14435998c 100644
---- a/arch/arm/configs/multi_v7_defconfig
-+++ b/arch/arm/configs/multi_v7_defconfig
-@@ -45,6 +45,7 @@ CONFIG_MACH_BERLIN_BG2CD=y
- CONFIG_MACH_BERLIN_BG2Q=y
- CONFIG_ARCH_DIGICOLOR=y
- CONFIG_ARCH_EXYNOS=y
-+CONFIG_ARCH_CORTINA_ACCESS=y
- CONFIG_ARCH_HIGHBANK=y
- CONFIG_ARCH_HISI=y
- CONFIG_ARCH_HI3xxx=y
-@@ -396,6 +397,8 @@ CONFIG_SERIAL_FSL_LPUART=y
- CONFIG_SERIAL_FSL_LPUART_CONSOLE=y
- CONFIG_SERIAL_CONEXANT_DIGICOLOR=y
- CONFIG_SERIAL_CONEXANT_DIGICOLOR_CONSOLE=y
-+CONFIG_SERIAL_CORTINA=y
-+CONFIG_SERIAL_CORTINA_CONSOLE=y
- CONFIG_SERIAL_ST_ASC=y
- CONFIG_SERIAL_ST_ASC_CONSOLE=y
- CONFIG_SERIAL_STM32=y
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..83d0a528d425 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2949,6 +2949,17 @@ F:	tools/perf/tests/shell/coresight/*
+ F:	tools/perf/util/cs-etm-decoder/*
+ F:	tools/perf/util/cs-etm.*
+ 
++ARM/CORTINA SYSTEMS CS75XX ARM ARCHITECTURE
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++S:	Maintained
++F:	Documentation/devicetree/bindings/arm/cortina.yaml
++F:	Documentation/devicetree/bindings/serial/cortina,cs7542-uart.yaml
++F:	arch/arm/boot/dts/cortina/
++F:	arch/arm/include/debug/cs75xx.S
++F:	arch/arm/mach-goldengate/
++F:	drivers/tty/serial/cortina-uart.c
++
+ ARM/CORTINA SYSTEMS GEMINI ARM ARCHITECTURE
+ M:	Hans Ulli Kroll <ulli.kroll@googlemail.com>
+ M:	Linus Walleij <linusw@kernel.org>
