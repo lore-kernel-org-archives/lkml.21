@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796859836;
-	b=ks4hzuJw1DuxwmfxJ6Dk8sHjQcg3tbpm8jm1g4sQ/tNXilBor70zGpLpTG9Bmja7iY+x
-	 xRJfmTr8eBbQF7XOORRVYBEJ9W9K19zVmSTNk/3c2tCnb6xLpOCW2RuXUwMA3nRDNLmUn
-	 KLl7rkedGyJjIa4eRrrbDf4A5ItMhrhGzBeIAZBc1p73ZLVXoNp2/dvYX68UFg7HQYbEK
-	 IRfsHd9UtOMMQSQfjc90d5xc0IjDgtZ/r5iiB9YBSDG6TglRJWqHmGueqlCetHTieoXyT
-	 qHkZPLQ9nMjDXK9RPLZe5XCDQfZfUM243LKAEYML4Q1DZu1iegC2S6pfXE397bDGeiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859836;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
-	b=w5ByucXmHknSz729M5ECpBqm/yF0zaRCcJyOhWZg+dB74gJ2Rf1447vjmPMVIu+eVQ+k
-	 /g40Y6HTsqD7tEwHj04EEI3rLo9w6/sjOM0cIGTpGCJSrpJBrzvAlLxm/AfkLMsYrBYyz
-	 wMSNuACMycWlxByjWPONbusYL2VRxbYOcLN0rM1xlwYqteTK68wjNgKAKfEjAtNfzr1ww
-	 et77FB2gdcA/UXKcueT0+4K5ueo2uscT/+wPCAzVpJl1uOCuUfL4YxNBHS6yl1ez8VlAC
-	 hMbNe6xHveL9v4HtPPd8lYkyYHJEkzhckb04q+zMtYdNFjh8JKovUC+CequSBF8/3OA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMxtP6o+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796859842;
+	b=fIUQD4BXDnmmQ3UtzgGbo4kAoiiR3p7NovKak9++KwtEdX40YUW9bHNWFk4n6p4LAWNk
+	 TG8hW8644c8NMFdHkv1JHwQJY6cq7RntQbX9FU7kun+hMoKfwg+uYUFBN1dnkX3Fl8GbU
+	 No6R9pey1EEz4t1UEeZdrWSt++bYKlSXPi6gGGCICFg/4cRdkBBH3MjczHXeiWVjhZTli
+	 oG98Fzvu2Eu/NW609IlNSbuWPW4/0cyRYHJCwEvjZFxYOCCX1NObeJeqMWCb21KKX0Gsa
+	 4G9J4r2bT/WSCAUtyTJZMFBdFbq4Qkr0c0x8ZGFtZBrAHXJKM+q8LhY5GGsP38o0ovA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859842;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JiQB35fXh33w1VWBHQxcFy0LxLHK2bDZjycmgshLUN4=;
+	b=ekjr0XW+0jujpdfGx9zGdI+iKwJMq/vJ+tKFwdJQISymE79VVJOpsN67z1WQ5Q1elk3j
+	 5ghzJ1zUTDjvZMxevuKemOuMHtLg4lbW1ryc4q8jHMbPy0CSu6Hv4Tv0WyDwhWZ9P+9wW
+	 Y+wzbd0gUE65Qg/h1eeF4d15cBNW6bUpxbztUXYWE5psQXHMysS8DeExNBhPeybU1FryV
+	 3T/r13Tsr0zB4NUu7xhoYJYSkaS7JK04SELaHevlg27/x43LqYfI7SnVUbkaYMLzFhh/u
+	 xsh8knRvI4hEuuJVi1M6V25iG1JH6A9WearkACubBg5evju/eQFRjm2KD0nkDKxCksA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7VQlwOa;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836DA606A31A;
-	Wed,  9 Dec 2026 23:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164AA606A31D;
+	Wed,  9 Dec 2026 23:44:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMxtP6o+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796859836;
-	b=qgzSwoESS1DAQ/QIxoAhy4XI8HGlyqwpR+bQa2V2xcilc7v3AR+TBQJmcEhto9GqeOav
-	 3Euao5LvleCMu5YOIQCswx7pSvcAr+NOxGg8CbFyllEbHjvHzMYkORchEQa6QbdUyXSDE
-	 BJ1BhiS000UUAhW8hlEiLvQhjUGjzyh+8Nth9oDYDZqYr1MUNs/mo5/4UincZKZwnLIhD
-	 RJteTiBoaGPEoVXoLTMPaByzA21AX55m94PF32LGw0z9AXAWW1K/esXvtLKjN6nRhv30Z
-	 rFMdMIfxZczM7Lxbn+A9RYtVLH/p8Cn3fa7Zb88BxwKBUQFTJWindcDLaO5ZXq8yBZQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796859836;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
-	b=eFHMLPxwthS5STP52xAwIRVMoApQJGmwd0UJOA5peZO4E5R0js4ZKciRWbuIG5tqzNdV
-	 I6+LsCt5z8E54rPi6rv7CHYqxI8c1AsSJeDYBD3gVJ0lyBhKxoJ5xqo8+zxFL3qbFzImp
-	 5wJ2g/FVL4VgZU8XL8Xmz4DD46h1eEOUIIMUNoJrP74m6cTOiCo9hxc0qw5ab+gRDSQpW
-	 T5B4KuTvt+H+J6bcgVnqrsftTK5zLs4fIEGNlUF127ATZe4GsRKyDUajREEKevV+pLwWz
-	 gSbApQptbz7vzss7U8JS3ozuTyEE8+lMXz2j2AI5VFpANKXhq1BgTTsctI088d7e2XA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 44B5D1F00A04;
-	Wed,  9 Dec 2026 23:43:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7VQlwOa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EB451F00A04;
+	Wed,  9 Dec 2026 23:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796859836;
-	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aMxtP6o+WC8YOfL0EdlZSvIEKY1WNJgmER2kwbSRcuWJh/Uj/JkTxoj/ZuEibbb69
-	 iUDeyLD98m1iluyCHsVveK5K42xMK9UXd1E4OsCDPC2rgz2/QiKlEYXBlN58KGt9ZG
-	 rFyr79tPlh8l2ott23mdS/tWCNZ03H9eMlR9OTELXNyhvuZ/+QN6+CfwsxLmYMulyl
-	 fmXN4BHz7huCXuC7g5+f58EejR8TfxRbvLTrPkXPcFpWcVNeGW4umpjsQQA4taYAi2
-	 nNuaJZ1qJgpVdSxs0P/fd32r7PVmWolAYuM4nP3Yhff+sT9NCcVP3yDLqB04tpcJys
-	 5qYOCO4JMk//Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9DCBC51C74;
-	Wed,  9 Dec 2026 23:43:54 +0000 (UTC)
-From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 17:43:38 -0600
-Subject: [PATCH v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR
- and LLCC bandwidths
+	s=k20260515; t=1796859841;
+	bh=JiQB35fXh33w1VWBHQxcFy0LxLHK2bDZjycmgshLUN4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=H7VQlwOa90tfpcpyARJdsL2kxa37NMQ18p2pWFTU+WWf/qrc58b1BOlqF+pSkhV4I
+	 sY4zBwUgcdvopbTp9qOdkj138h5JH5o3q0piqbtbxiVSqjenOLcRBYksgNBbz4Gcsl
+	 zhyA2Gzhw3kVs01IOx6m/EkCdeZyFq4YMbPA9Zums/P9ITuhC5Cs4c0tAxVfcnkDDg
+	 BNd81sNHo0ZJG7cTcjwl5lzR+zNLzni1Bj724aSU25PkvdY7u0zEXTPIrQ+u1tuIOQ
+	 IG54arS3Q4JavAh9lNcM+Jd/a8Ad8963JEvceV1Ji2nLIRsk8gmWVyy4+sZb0v84Vv
+	 QuuzWlXR8+Khg==
+From: Tejun Heo <tj@kernel.org>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Tejun Heo <tj@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH 3/2] cgroup: Keep a task count in the cgroup for the freezer
+Date: Wed,  9 Dec 2026 13:43:59 -1000
+Message-ID: <20261209234400.2077422-1-tj@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209221939.1602535-1-tj@kernel.org>
+References: <20261209221939.1602535-1-tj@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,334 +61,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNSwrDIBRFtxLeuK+owUQ76j5KBsaoeZAfWtKW4
- N5rs4EOz4F77gHJRXIJbtUB0e2UaF0KiEsFdjRLcEhDYRBMNKxhEtOsWslwGCL2L0zWTLQE1LY
- WvaobZnoFZbtF5+l9dh9d4ZHSc42f82bnP/uvuHPk6GvtNVdWS9Pew2xoutp1hi7n/AWNUqxlu
- gAAAA==
-X-Change-ID: 20260605-sm8750-ddr-bw-scaling-9c32b8360ab8
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Aaron Kling <webgeek1234@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796859834; l=9307;
- i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
- bh=F8dNDXXflQzY1x6zpck/nKxklJDeucNrJo0UNPV+3ZY=;
- b=shzdb/1F7i2eU19BDWZp36bDArmeJzffjZ/HRxr7gLL9oi4KVHY1fQdVwMRfjGsX5KafE3lzU
- W7ZyH1gFoGzANsa1z/gD7trrh9NKonkX8w7QmvFs052UZd0kyV/9pbH
-X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
- pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
-X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
- auth_id=342
-X-Original-From: Aaron Kling <webgeek1234@gmail.com>
-Reply-To: webgeek1234@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Aaron Kling <webgeek1234@gmail.com>
+cgroup_frozen_state() compares the number of frozen tasks with
+__cgroup_task_count(), which adds up ->nr_tasks over all css_sets of the
+cgroup under css_set_lock. It runs for every task which enters the frozen
+state and for every exiting task of a cgroup which is being frozen.
 
-Add the OPP tables for each CPU cluster (cpu0-1-2-3-4-5 & cpu6-7) to
-permit scaling the Last Level Cache Controller (LLCC) and DDR frequency
-by aggregating bandwidth requests of all CPU core with reference to the
-current OPP they are configured in by the hardware.
+A cgroup used to have one css_set, or a few with cgroup1 hierarchies in use.
+Now that a migration moves tasks only to css_sets created for it, a cgroup
+has a css_set for each migration into it, so freezing a cgroup which N tasks
+were migrated into, or killing it while it is frozen, walks N css_sets N
+times.
 
-The effect is proper caches & DDR frequency scaling when CPU cores
-change frequency.
+Keep the number of tasks in the cgroup itself. ->nr_tasks of a cgroup on the
+default hierarchy is updated together with ->nr_tasks of its css_sets on
+fork, exit and migration, all of which hold css_set_lock, and the freezer
+reads that. __cgroup_task_count() is left with cgroup_task_count() as its
+only user, which sizes the cgroup1 pidlist and serves the debug controller,
+and becomes static.
 
-The OPP tables were built using the downstream memlat ddr & llcc tables
-for each cluster types with the actual cpufreq LUT tables from running a
-CQ8725S device.
-
-Also add the interconnect entry for each cpu, with 2 different paths:
-- CPU to Last Level Cache Controller (LLCC)
-- Last Level Cache Controller (LLCC) to DDR
-
-Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 ---
-Changes in v2:
-- Rebase on current linux-next
-- Link to v1: https://lore.kernel.org/r/20260605-sm8750-ddr-bw-scaling-v1-1-f39f918c95a7@gmail.com
----
- arch/arm64/boot/dts/qcom/sm8750.dtsi | 200 +++++++++++++++++++++++++++++++++++
- 1 file changed, 200 insertions(+)
+ include/linux/cgroup-defs.h     |  7 +++++++
+ kernel/cgroup/cgroup-internal.h |  1 -
+ kernel/cgroup/cgroup.c          | 19 ++++++++++++++-----
+ kernel/cgroup/freezer.c         |  3 +--
+ 4 files changed, 22 insertions(+), 8 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-index ee2f4659be2f4..4da52b055594c 100644
---- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-@@ -45,6 +45,11 @@ cpu0: cpu@0 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd0>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
+diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+index 2fa9360d5d01..5d473bc67c21 100644
+--- a/include/linux/cgroup-defs.h
++++ b/include/linux/cgroup-defs.h
+@@ -524,6 +524,13 @@ struct cgroup {
+ 	int nr_dying_descendants;
+ 	int max_descendants;
  
- 			l2_0: l2-cache {
-@@ -62,6 +67,11 @@ cpu1: cpu@100 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd1>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
++	/*
++	 * Number of tasks in this cgroup, the sum of ->nr_tasks of its
++	 * css_sets. Only kept on the default hierarchy. Protected by
++	 * css_set_lock.
++	 */
++	int nr_tasks;
++
+ 	/*
+ 	 * Domain/threaded split of self.nr_populated_children: each counts
+ 	 * immediate-child cgroups whose subtree is populated and sums to
+diff --git a/kernel/cgroup/cgroup-internal.h b/kernel/cgroup/cgroup-internal.h
+index 233fb8b45d2c..8c6da05ee9bb 100644
+--- a/kernel/cgroup/cgroup-internal.h
++++ b/kernel/cgroup/cgroup-internal.h
+@@ -261,7 +261,6 @@ int cgroup_rmdir(struct kernfs_node *kn);
+ int cgroup_show_path(struct seq_file *sf, struct kernfs_node *kf_node,
+ 		     struct kernfs_root *kf_root);
  
-@@ -73,6 +83,11 @@ cpu2: cpu@200 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd2>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
+-int __cgroup_task_count(const struct cgroup *cgrp);
+ int cgroup_task_count(const struct cgroup *cgrp);
  
-@@ -84,6 +99,11 @@ cpu3: cpu@300 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd3>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
+ /*
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index a08080927d7a..6b8bbac081d2 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -594,12 +594,21 @@ static void cgroup_get_live(struct cgroup *cgrp)
+ 	cgroup_get(cgrp);
+ }
  
-@@ -95,6 +115,11 @@ cpu4: cpu@400 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd4>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
++/* @cset gained or lost tasks, its cgroup on the default hierarchy did too */
++static void css_set_add_nr_tasks(struct css_set *cset, int delta)
++{
++	lockdep_assert_held(&css_set_lock);
++
++	cset->nr_tasks += delta;
++	cset->dfl_cgrp->nr_tasks += delta;
++}
++
+ /**
+  * __cgroup_task_count - count the number of tasks in a cgroup. The caller
+  * is responsible for taking the css_set_lock.
+  * @cgrp: the cgroup in question
+  */
+-int __cgroup_task_count(const struct cgroup *cgrp)
++static int __cgroup_task_count(const struct cgroup *cgrp)
+ {
+ 	int count = 0;
+ 	struct cgrp_cset_link *link;
+@@ -2971,9 +2980,9 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
+ 			struct css_set *to_cset = cset->mg_dst_cset;
  
-@@ -106,6 +131,11 @@ cpu5: cpu@500 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd5>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
+ 			get_css_set(to_cset);
+-			to_cset->nr_tasks++;
++			css_set_add_nr_tasks(to_cset, 1);
+ 			css_set_move_task(task, from_cset, to_cset, true);
+-			from_cset->nr_tasks--;
++			css_set_add_nr_tasks(from_cset, -1);
+ 			/*
+ 			 * If the source or destination cgroup is frozen,
+ 			 * the task might require to change its state.
+@@ -7346,7 +7355,7 @@ void cgroup_post_fork(struct task_struct *child,
+ 		}
  
-@@ -117,6 +147,11 @@ cpu6: cpu@10000 {
- 			next-level-cache = <&l2_1>;
- 			power-domains = <&cpu_pd6>, <&scmi_dvfs 1>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu6_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
+ 		WARN_ON_ONCE(!list_empty(&child->cg_list));
+-		cset->nr_tasks++;
++		css_set_add_nr_tasks(cset, 1);
+ 		css_set_move_task(child, NULL, cset, false);
+ 	} else {
+ 		put_css_set(cset);
+@@ -7437,7 +7446,7 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
+ 	WARN_ON_ONCE(list_empty(&tsk->cg_list));
+ 	cset = task_css_set(tsk);
+ 	css_set_move_task(tsk, cset, NULL, false);
+-	cset->nr_tasks--;
++	css_set_add_nr_tasks(cset, -1);
+ 	/* matches the signal->live check in css_task_iter_advance() */
+ 	if (thread_group_leader(tsk) && atomic_read(&tsk->signal->live))
+ 		list_add_tail(&tsk->cg_list, &cset->dying_tasks);
+diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
+index e2bba2842475..25102fa9083d 100644
+--- a/kernel/cgroup/freezer.c
++++ b/kernel/cgroup/freezer.c
+@@ -36,10 +36,9 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
+  */
+ static bool cgroup_frozen_state(struct cgroup *cgrp)
+ {
+-	/* __cgroup_task_count() walks the css_sets, test it last */
+ 	return test_bit(CGRP_FREEZE, &cgrp->flags) &&
+ 	       cgrp->freezer.nr_frozen_descendants == cgrp->nr_descendants &&
+-	       cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
++	       cgrp->freezer.nr_frozen_tasks == cgrp->nr_tasks;
+ }
  
- 			l2_1: l2-cache {
-@@ -134,6 +169,11 @@ cpu7: cpu@10100 {
- 			next-level-cache = <&l2_1>;
- 			power-domains = <&cpu_pd7>, <&scmi_dvfs 1>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu6_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -257,6 +297,166 @@ memory@a0000000 {
- 		reg = <0x0 0xa0000000 0x0 0x0>;
- 	};
- 
-+	cpu0_opp_table: opp-table-cpu0 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-384000000 {
-+			opp-hz = /bits/ 64 <384000000>;
-+			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-556800000 {
-+			opp-hz = /bits/ 64 <556800000>;
-+			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-748800000 {
-+			opp-hz = /bits/ 64 <748800000>;
-+			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-960000000 {
-+			opp-hz = /bits/ 64 <960000000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1152000000 {
-+			opp-hz = /bits/ 64 <1152000000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1363200000 {
-+			opp-hz = /bits/ 64 <1363200000>;
-+			opp-peak-kBps = <(1555000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1555200000 {
-+			opp-hz = /bits/ 64 <1555200000>;
-+			opp-peak-kBps = <(1555000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1785600000 {
-+			opp-hz = /bits/ 64 <1785600000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-1996800000 {
-+			opp-hz = /bits/ 64 <1996800000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-2227200000 {
-+			opp-hz = /bits/ 64 <2227200000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-2400000000 {
-+			opp-hz = /bits/ 64 <2400000000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-2745600000 {
-+			opp-hz = /bits/ 64 <2745600000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-2918400000 {
-+			opp-hz = /bits/ 64 <2918400000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-3072000000 {
-+			opp-hz = /bits/ 64 <3072000000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3321600000 {
-+			opp-hz = /bits/ 64 <3321600000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3532800000 {
-+			opp-hz = /bits/ 64 <3532800000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+	};
-+
-+	cpu6_opp_table: opp-table-cpu6 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-1017600000 {
-+			opp-hz = /bits/ 64 <1017600000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1209600000 {
-+			opp-hz = /bits/ 64 <1209600000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1401600000 {
-+			opp-hz = /bits/ 64 <1401600000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1689600000 {
-+			opp-hz = /bits/ 64 <1689600000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-1958400000 {
-+			opp-hz = /bits/ 64 <1958400000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-2246400000 {
-+			opp-hz = /bits/ 64 <2246400000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-2438400000 {
-+			opp-hz = /bits/ 64 <2438400000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-2649600000 {
-+			opp-hz = /bits/ 64 <2649600000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-2841600000 {
-+			opp-hz = /bits/ 64 <2841600000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3072000000 {
-+			opp-hz = /bits/ 64 <3072000000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3283200000 {
-+			opp-hz = /bits/ 64 <3283200000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3513600000 {
-+			opp-hz = /bits/ 64 <3513600000>;
-+			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
-+		};
-+
-+		opp-3801600000 {
-+			opp-hz = /bits/ 64 <3801600000>;
-+			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
-+		};
-+
-+		opp-4089600000 {
-+			opp-hz = /bits/ 64 <4089600000>;
-+			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
-+		};
-+	};
-+
- 	pmu {
- 		compatible = "arm,armv8-pmuv3";
- 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_LOW>;
-
----
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
-change-id: 20260605-sm8750-ddr-bw-scaling-9c32b8360ab8
-
-Best regards,
+ /*
 -- 
-Aaron Kling <webgeek1234@gmail.com>
-
+2.56.1
 
