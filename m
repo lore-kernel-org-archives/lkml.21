@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787086;
-	b=IdTqxXzZqzeLiAIqv3S+4DYOvR2yKlz+kK5BXbUqTwnNuJ3YB5Qs/JwDYV3Fh/4MEZwc
-	 aoyvkXIvwnuL+DQvtOikcrLf24KsOyb/t0Rng+FHGCQc+aC2hqRSfN81tnCzs2sE7Y5VD
-	 hvVYmTF7b9szRZplnM1DE+wxuCQayrCTD1caPbMC4EnasE+FGnIjw06Ia/3SNE2PpBiju
-	 ot2pbzimBkvXAHP6Zjdcu8ft45E1GDAihIdiRePWr303nzVI0X97lh/03vvGPrClbTb2u
-	 /xQcyx85ANfQCzFTcQyQgwIFy4dDIh33h1zI0EK0A2yFV6D874z/jZQorBIBbKNs8KA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787086;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WQHB9u05vaHleQnnY5YKdom2qyRILB9DiF82y8VyVWs=;
-	b=0mDo0XgRJFCCkJwMvl+ME7+/+7WV4a0hACu52TAstkQ8btNk8yDrf9SOpEzVP+/X3zdz
-	 Pt/vk63li4YFuZGjWwuJnTX/azlaK+FQFqjEfJ2Pl/CGpxAIlDV3lHZLoKfzf6jMMDeer
-	 Xt+7ROkEcojeI30sjDh1HIg2p3NQt99L6yRxa+zMoN5OTB6YgSrtG4z8Z4GZ1zc5pK5s6
-	 H9uEPjdeUoxDM8DcOsnX8AhtNCu8q3KoWndeDONE02YVz0iZ+YocjERaDbBfBsLQMYuin
-	 627mzdiMXGHzKXMiOGvJ9o1qJs16oIT0JYuQx047dHtf0yDMsrRz1OMpYgUS806bjXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGHIYD4K;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796787257;
+	b=alfrIlz69oR27O5vcoGdDnqttupTpM4upFNCquyUlUOl3opSuATfPM5HiOuZ/xgz261g
+	 1AceapAPa9AEl8dC2GkC6Ooh0UwE/ehWCJj3a7pAa7BUMeoducKKbmKpI3Bw8QNoWOcuY
+	 87zpKm1kibMO41hVV8y7ZgvdqVsJ8twfHq40OGovfWSBn6cF/ZyJRnaOuLauKzPWiAe06
+	 td698RE/Fn+MT0QCbJ2OBDRv/AttxXI6TIjN0UL9OfD5U0WMCU7o8fekCQYGinSBEk/zC
+	 sZ1daSMZ/Xm36PlH0y6P3pw5A8BsLMbNjblgXP/IYbEPax8XZ7BJ+Umz0nPsGBRH2xg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787257;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=V2WY6HVwLy/QXRE/01u+vjqshRn5i/WYm2POmuLNlTs=;
+	b=VlCW5+QBWV/FuVCJD4BWGj70qsOPA7Bz9DimOAb1ZsQkQXRi1hCkhQXuw9EAkaS/OgQe
+	 elrQ1Gx+nfz29wOp4sIQTQfL+vySFrO4v4JIIdb7L8JuLEW+v9qQMkniLDutgcvP1vEeo
+	 yy1SDZWdHERxpTXF4sUPIT/eIX5iFI0k3QcybVtNUqMgXUFhOF1WnNfbD4APT6eFBoYIU
+	 tS+wkUjOmiJOEudE8kfCr9UniVVZOVm/vR9X9N5pmGaEL3DaM+fs+F8+RskMRgVxXIXre
+	 PfU4RXG8/VOJQ7eQBS0mQSq9qZovzF/cfIDbFMyAOr3bmCjJVjxp/2p+ciKpAjOSFCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1WG6Q4+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1E9606A31D;
+	Wed,  9 Dec 2026 03:34:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1WG6Q4+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796787256;
+	b=JnnFJeVp+NdMwiSLFB/yFqMZPlyG/x5wQoQ/nKTfR4Wv4MW8zV2eb8cbU2qTcocw+7t+
+	 5DhVkpLSEubN7m0W6aY47zDj7a0AQUInGtx2KM6Id8cCpCII7inIViH3D+wyZk/lZePAz
+	 VcoPx5E60CurSYooaZs7sn7Am+Ofa/WQGH2bQ9AiEpxU1vqx8/Nd5nhUTNwQyi7RQP/iW
+	 +rGbf89ShGr+XF/oSD+TtEInFppJFn5il8wtZc4BnBSnlH5PrZQpKqMnOUp/2hwjT8mho
+	 o0xXQtMnyewemfskM+j2k/P3iSzWX8ZejVLMOfB3gQVyBqYs8RDTP/zGfDvzP5/M9Hg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796787256;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=V2WY6HVwLy/QXRE/01u+vjqshRn5i/WYm2POmuLNlTs=;
+	b=et6mr9Bi97rq85aAe50tCV6UH0KHdbPQPGKjJcL1+/iF/yUHUH8ZYu7Q6D0gCUwz/JaD
+	 sZabHix2/43nhwSgWW/jH8JN0FuIw9rwVLPcAtzcUGlBVr7s20CYz3elzJsH+4ILPPo2u
+	 DQSnA8vFtnq4UHrCoA67SUQQS3qgqj85ehaJq3Qkc1ox0Z9pnDLnipXnXAv2prqHPe7n/
+	 jPzAgzI8r+ZFjo5aVVSizWMglCxaRm69HIxLx+w+l3LH5x+hPJWdzPDzApBt05FTTbEYV
+	 KXM+br/BBSilgdZh9eCl5wS5VZJAmhH/rOceIVle5LJoAMUKPtz1d38MDbwvzvd5CGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE312606A320
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE312606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGHIYD4K
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso857502eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:31:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796787085; x=1797391885; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WQHB9u05vaHleQnnY5YKdom2qyRILB9DiF82y8VyVWs=;
-        b=TGHIYD4KWIKgqwNKasymYCGT14AbnRIoO1A5wvffaRcN/4LEzDO4QmHUVJFYZuXFvx
-         TtdjHiwoWjQFo7hqLM5aPIgrIJ5D4L/Jnj8UmO4hnzz1j2W6ueOJ4PfEeFT5A6BX4fwv
-         Nf8t16Bvujmu/gEM+NKq4pVRcixuE6kUuyoPZujf2RczJKBoQd77nhpJQrUyt3EjR1Zp
-         WxhO1oS6BL9XsPu56j10+wlsgSV+VJelpBzdTHbP99iD/TCeLl9X+zAZ8QyHjrStsds9
-         oZlS6rS/1mfifsFioYQuhE49zrAi00bwxOlAMeqetdYh3X40LGi0jSq0Oyx7fjKvEyVL
-         xSpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796787085; x=1797391885;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WQHB9u05vaHleQnnY5YKdom2qyRILB9DiF82y8VyVWs=;
-        b=yyqLZq4zd8ZD34Zfu3dw3rl+3XF8C33PPQdZSYgHQAuC8/4cLfqC/HIqpiZz80k2XO
-         Qmbs7nEXpIeBGGXZovsMmQaWFgy8uowSSUY9JoUGk0TNK9Qs9n9dJ11HPpOC+eduXOFX
-         Pi2tV+PcI8fvt/kBsQb+WcHZIRQ8ZUZKGhKjNqOfLv1uxDX7tYBp6p8vtJYtTmYyncnZ
-         jRcdsRxF/TAcegZUeoZ/9kxYJ3LnDZ9SxbHXkAKtZYJlxhoDexmz3E20iWFz+plrK2Es
-         i6gQEDAB1ldtwwXulqpEyP3hAk33FNbAr6mq0KhabIrYbnVkq+PaXuRyahFEmfKhvEUT
-         +xyA==
-X-Forwarded-Encrypted: i=1; AL+hErGapwY1a2sbKKm/FGbShhRq+T9vlnJ3PwkFWVOMXBaz3puyviF0+/osaNzeYK7QY5OEQLfCVH8J7XEcnN8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIePP0rcvAjD2fi+6T5saSx1SWNTh+J62XcPmZZL33XmTBbw1O
-	izvUkI7QxGGW5u21vHZTj0igFaEVzwJFkBAaXzRnUviL9dPBGNKkQvDkRstGcKKTxB8=
-X-Gm-Gg: AZFdTZcwkjVwpLE5Sp/D9dS7XoG20xaPNjCMfr2LWCUgR5cckgYkB3p/EuEopv/uyNU
-	+6yIlvZWxFQ3CJZejFEd7O1gsHvhXy556Iwlp2+eEBouYyR5wG3rkG853VZFvS40+wHreffbQVz
-	P8yUT86DQ4Ide1I4aFpqgE1tk1gCDqlqZFisW7SNGTrZY5W8maV23iD2FHVblp6inucYSlCJ9cy
-	9CiNG7JQoRseaI5g82OLmM2htJJPhlA2dsBk+EgeZW46leUaMX+2rmOh5nae9Qx7wm9IcO6RMY5
-	OpW/gexhHKwTuhm5DDHC6s0E5WoS4u2biEI7R4EgZYNFfCjnT2ScuWZKr/1ZkiARWcEljgJknDQ
-	7QTNPEDFJQNsPDx686yfz1yy1WTkMcTHCDAIGAsj2Qg3h2jLM2XjutKIwgJHwFkWgSL4MwmQz/N
-	nTJO0g0qnd1HHmdc3QMmChC0MleVQIRr6HcBVCwFmAArHBy0QKfqYvnkzsnbQjdib3QiuQB5TJ0
-	F5FyRAhX4gJHNe0BqfvxreU2TnTxzXYE7ozDeKVeDzuWEI/cqVnbeRDoId43YBbnGPO5A7+Tnlv
-	0CqDJyac4LfCG9/fk2rkXAO9tNUOEA==
-X-Received: by 2002:a05:693c:310a:b0:386:a915:8b97 with SMTP id 5a478bee46e88-389bc59b3ddmr2185178eec.27.1796787084751;
-        Tue, 08 Dec 2026 19:31:24 -0800 (PST)
-Received: from appleA3448 ([192.220.16.113])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm2636989eec.19.2026.12.08.19.31.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:31:24 -0800 (PST)
-From: Yuhan Ren <kh05ifr4nd98@gmail.com>
-To: Tom Lendacky <thomas.lendacky@amd.com>,
-	Dan Williams <djbw@kernel.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>
-Cc: linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] configfs-tsm: Return zero for absent report blobs
-Date: Tue,  8 Dec 2026 22:31:20 -0500
-Message-ID: <20261209033120.45420-1-kh05ifr4nd98@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 48A081F0092B;
+	Wed,  9 Dec 2026 03:34:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796787256;
+	bh=V2WY6HVwLy/QXRE/01u+vjqshRn5i/WYm2POmuLNlTs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=g1WG6Q4+9IAbrpapOF++v+P0ciRj40nkYgyOMSU1oEmy0tSgMAdG6S9Zn/iUW4hgI
+	 z7t5IYhE+Tu6vonnayml613ZwVczgGrjUeKu39Es9AQ3TcmF9g8ilSodSeyvrNlcYK
+	 Wo1NGjaqkvVrdLPEFRIZtALFdw6YIo5bWWn4L6z2n9iUmMKR7/BNpa/0WLmwKcb+rV
+	 SIJ0ekzQmzrV+avJlJrqDyVMAIwIopFeMXUrONn+pHDM3026iik0J9g3ghBLPNdzuE
+	 9OwOsDQo4l6Ow1ZDcIboVKvm0HSBURg+Ut+Vl2Y76JjdKs4njrDy33Rsdz6qtVU6tu
+	 MhcaQzLJHDOXQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9BB7A516DA;
+	Wed,  9 Dec 2026 03:34:15 +0000 (UTC)
+From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 10:33:37 +0700
+Subject: [PATCH bpf-next v2] bpftool: Skip cgroups removed during cgroup
+ tree walk
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,39 +83,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-bpftool-cgroup-tree-enoent-v2-1-db44ef6becfb@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQqDMBBFr1Jm3SlNtIJd9R7FhUkmOqAZSVKxi
+ Hdv8AT9u8/jv79DosiU4HnZIdLKiSWUoq8XsGMfBkJ2pYO+60aVoFl8FpnQDlE+C+ZIhBSEQkb
+ VaGcetW37lqAIlkiet1P+hrLDQFuGrpCRU5b4PV9XdfJ/DlaFCn1lvHXO1L5yr2HuebpZmaE7j
+ uMHoLmMac4AAAA=
+X-Change-ID: 20261111-bpftool-cgroup-tree-enoent-162db54c9a9e
+To: Quentin Monnet <qmo@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Jakub Kicinski <kuba@kernel.org>
+Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796787254; l=2433;
+ i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
+ bh=6SFanYaiYerY9mbJRJHjeEOK11pniHgmbDMwEq7Lqh4=;
+ b=4G/LX83ufT7LOcAXIll2xAn6Ji7Q2FNeVaiuWLikIz8fQWyO69rQ+cuQQ90+ndu/jNabJzN+c
+ ttWrQWPGjJQDJkw2Ok+3v+tENi1U8IG2YwFrLSpVPPz3wWYllH55KhX
+X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
+ pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
+X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
+ with auth_id=1383
+X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Reply-To: thamrinjonathan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-A regenerated report can omit a previously populated optional blob,
-leaving a NULL pointer with a stale nonzero length. Reading the blob
-then passes a NULL source to memory_read_from_buffer().
+From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-Return zero for a NULL blob before answering the configfs size query.
+When a cgroup is removed after being found by nftw(), open() or
+cgroup_has_attached_progs() in do_show_tree_fn() returns ENOENT.
+This is treated as a fatal error so the walk stops and the rest of
+the tree isn't listed. This is common on systemd hosts as
+transient scopes are created and removed all the time.
 
-Fixes: 70e6f7e2b985 ("configfs-tsm: Introduce a shared ABI for attestation reports")
-Suggested-by: Tom Lendacky <thomas.lendacky@amd.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuhan Ren <kh05ifr4nd98@gmail.com>
+With "systemd-run --user --scope true" running in a loop, the walk
+fails within a few hundred runs:
+
+  Error: can't query bpf programs attached to /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p126141-i75408.scope: No such file or directory
+
+Treat ENOENT as the cgroup being gone and continue the walk. With
+this patch, 2000 runs in a row complete without error.
+
+Link: https://github.com/libbpf/bpftool/issues/159
+Fixes: 2058b38371d0 ("bpftool: introduce cgroup tree command")
+Acked-by: Quentin Monnet <qmo@kernel.org>
+Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 ---
-Changes in v3:
-- Check for a NULL blob before the size query and drop the length resets.
+The ENODEV originally reported in #159 was fixed by 98b303c9bf05
+("bpftool: Query only cgroup-related attach types"). This fixes the
+ENOENT race that still breaks cgroup tree on bpftool v7.6.0.
+---
+Changes in v2:
+- Rebase on bpf-next, add Quentin's Acked-by, no code changes
+- Link to v1: https://lore.kernel.org/r/20261111-bpftool-cgroup-tree-enoent-v1-1-f3bfcddb4f3d@gmail.com
+---
+ tools/bpf/bpftool/cgroup.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- drivers/virt/coco/guest/report.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/virt/coco/guest/report.c b/drivers/virt/coco/guest/report.c
-index ad400fb..83f6532 100644
---- a/drivers/virt/coco/guest/report.c
-+++ b/drivers/virt/coco/guest/report.c
-@@ -250,6 +250,9 @@ static ssize_t __read_report(struct tsm_report *report, void *buf, size_t count,
- 		len = report->auxblob_len;
+diff --git a/tools/bpf/bpftool/cgroup.c b/tools/bpf/bpftool/cgroup.c
+index fee1a260f6d1..be1c9d5a3bd4 100644
+--- a/tools/bpf/bpftool/cgroup.c
++++ b/tools/bpf/bpftool/cgroup.c
+@@ -463,12 +463,19 @@ static int do_show_tree_fn(const char *fpath, const struct stat *sb,
+ 
+ 	cgroup_fd = open(fpath, O_RDONLY);
+ 	if (cgroup_fd < 0) {
++		/* cgroup may have been removed after nftw() found it */
++		if (errno == ENOENT)
++			return 0;
+ 		p_err("can't open cgroup %s: %s", fpath, strerror(errno));
+ 		return SHOW_TREE_FN_ERR;
  	}
  
-+	if (!out)
-+		return 0;
-+
- 	/*
- 	 * Recall that a NULL @buf is configfs requesting the size of
- 	 * the buffer.
+ 	has_attached_progs = cgroup_has_attached_progs(cgroup_fd);
+ 	if (has_attached_progs < 0) {
++		if (errno == ENOENT) {
++			close(cgroup_fd);
++			return 0;
++		}
+ 		p_err("can't query bpf programs attached to %s: %s",
+ 		      fpath, strerror(errno));
+ 		close(cgroup_fd);
+
+---
+base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
+change-id: 20261111-bpftool-cgroup-tree-enoent-162db54c9a9e
+
+Best regards,
 -- 
-2.56.1
+Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+
 
