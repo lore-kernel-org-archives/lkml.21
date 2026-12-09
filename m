@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825229;
-	b=Ax0b93dhLgPcMS1Rjn+eDeD3IzYKhv57Ht7OvmE3Teh4rwSQwJeFdaL2xCS4fdYMyCNb
-	 kNQf67OuTxrB7IAA0moyW8O+3FF9h/gFr0adwttrdp0kRuL2nDB0JrexqNJ5bmo36zKOn
-	 mHQoLAEN5iX2GNdAg0O6JOLHpHyMh+JHD0d9qfZorkAxDV+F6Jdm7job/TRq4JxDK3aRj
-	 wLC3dyB8WUIdNOSzbUpMAdY8+a2hPv3iJmqxBOFpkCXLMwZHXS244WLL5GjAAVaJtQN+n
-	 czl1SJLWdLrDCgmb6D+Qc795Ucgcv80so5+U7ETgRyn1h88vCt/Q/xCs4B1qO5yU1MQ==
+	t=1796825237;
+	b=khewHhD/MU7GrCGyWhS+SjFR6NDXOQ1Vm6oa+I5Jd3NA+P3cmxojSafTh93GNltcyyhC
+	 d1j14iSGmVwzDypDjDagMvUtgqIabKJ9pP+FJbmRMQB33jf0ulRSt6/nZW9SWwTYutdZR
+	 CN5FOZI53WqPSGFtuYl3Qk+D9P/DOOIOxOZaaJqWEUHwze1/CVarWyCEBcig/VD4BGT+W
+	 44BWDlW3I06PBN3MUF4IzJ0M9myqGQF3/9t8jsMqVxaKYdRvbZwJX+ZGRYPbWphMSs4/6
+	 diA1KtZpULd/POQMEk+fsQ2TdpeWMSUApcqd5hXwXWF4TRIFhfhnvdqVtB7tMGLSoRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825229;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qaVAYR9FdzhRpeQ1hQHuGVJshxYfC+RyGffmbdnEfGk=;
-	b=YZdQNQFKYGYyhblfjG/Q+INU6hdZyu9vl/GWST4bo2yteB9URHF9xkWBgE5Ih/GeVF29
-	 SS4f3gpvWLu5Q98TpyGcN+lBGCFCXAkM0q/92bIMa8N5AgrjdHey9AClUhxF9lSSJvXP4
-	 ur2oMv84TxAyONwRn7QiomTrkf5WsIFRh0Vo9C4Px4g5LonlTxm05RpixEN82hk/Bgb8j
-	 fUpkh8xj4p9yW/UXkPB/7rAzoW7EzOcwmStdXXaK99BFX+XLW3xwL/2CqddYA/EJCXGB4
-	 wp+K5n41Imh+haELAMBGMtJKX/Q4DIf5+vp67dKNg0KTkVj8IYimNj2adkBO5aNWAuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825237;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=b1xmXdnh51p/tpV6yiXv4B8kcoKUxrHdOA6mc8OuPRE=;
+	b=C3UJSDp3N9oSbAS4HDjvNwyVOIC4B9dHBr816zNjDlNh7QbTHnWw861v78X3a+ULeyOd
+	 OuxF1s89ae/CspaF6EZVgqt+nzh4HqTONXawjiYV9BNnqcS2n+muinHq4Y84XIA5dMNhO
+	 sQ9/hrO8HHZABruzZWA9AEqyslrv8WmseeYSqwg3EYRBBUx/nRXzJqMWSr2m9JsG22dFn
+	 6QWKi36Pv1C8Ne4Siqol4PhMsQVK3obLSw3ENdbG/nQU6M5TjxMJa9qRfcroqGRX9Fb7m
+	 DyKSCNkJqyEluBbxI1ibU1rV4d3yaR4Rh2RilEgtgtRxIbPCGnTNiT6tRaIQQsHgUNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=iYAzy74p;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A3mSefV9;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CA3606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11CA3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6052606A31D;
+	Wed,  9 Dec 2026 14:07:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6052606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=iYAzy74p
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so7608821fa.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:07:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796825226; x=1797430026; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qaVAYR9FdzhRpeQ1hQHuGVJshxYfC+RyGffmbdnEfGk=;
-        b=iYAzy74p9IBY+4wm/5EwvxFVRLWdgfuJG3VsMfWxXuDPfSB3i/uT/ri7gdRJX4+C+J
-         rrMOhK7Xtd66cbTs1NMWgVt8mTFpZIuJLJejzDg4YUU/N8rkMJtb/UVlx8/OzucVTHfh
-         evbUBw9U0dzwIe06xkxbBCMS/vZQgq5hb84HdsPV8uTT6c9yxQze5M/7pxKpTCXSIjoF
-         EcJ0EDzL7LJDIWw8zkRtHJsyQ93THJPbunfJi7mPghk8cEPCWjoghmIx3VDr/yYcrDr4
-         arqk3v8SS9MnMy9o8Y8e17NFGp6nEPo5ozKfka5WZdk1pBMvpMfqezDKjB4h0V632i1q
-         Y7+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825226; x=1797430026;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qaVAYR9FdzhRpeQ1hQHuGVJshxYfC+RyGffmbdnEfGk=;
-        b=eRR3TSXsVy0Y9hbfwr/ER+VqZi0A3RcnMfgZBKxqwdLg+X4vKcYh8mvdxp+opcEE8b
-         YVBgYhMsE2vs9MhHqaSkA1WngqnBqWkfHc89aRqMlOd75PLTlHESnat98xJzOKRs8tr5
-         nChxqRDK3hS9F84Ar2DPbxDO2CAnmE7sd4gk38uwlT+HS9O0GscyFz0NVWeZNnAwIhcl
-         P3Tb6EdKSforWNrNcRwhbQHLbWIeg8HlqJTn83Y/101GYKpjTQA6/wHfad7buRCyf5MB
-         IbH0N2FVoK1fP/tzgLIh1h5d2l3SEbpTPvH0CbtYYQZYjgs/QrMQ89GQBquZ31OwklGq
-         Rd8g==
-X-Forwarded-Encrypted: i=1; AL+hErGMpPDV3AwYn7803tdS3xCtGIMaFoPB3TtQbo20Y7D6bHwbWWKEzVRuU6S40KbR7XL9Mt8V0Y1KldDuoOw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLj2IIcv3nPSi5FE8JAVYr1yK1X/RLCcqC13bE2ceKNhbTX8Az
-	x+FPDi1N/jITSV7Z+dNwXJsDRcyMxurip3a9gkuZN6TSWQU68pkzCv/OrR39UGn+Kds=
-X-Gm-Gg: AZFdTZdUMqZ+8yZ1kCrApe0meFTH6pd08wJSusMc77O3Q/gLCSY0rRagJLjaCbWdxRW
-	l6lf+U0B6HzQG07WOypKrG0LxQwrBjrX93y90oF6cz1raAv7kPNvWgoXoACwMXBodMx04lnIBHZ
-	lRBkIQuCMN1qBq1b50sq8B0qkGmUX0T6flUFOUG8KJmQLWxxyFL8xn6viUD3cnBhqm2ox/bJQU9
-	14Vh3v3Oh7Rzz6drkc6oAjiYbHA/cQ9Uq50dnc+ELnxvV/YfqR4QfFbX87iXL9g/zZQu39yrlhO
-	h1X+zsalZorald+qzoErNAAUfc04XYEJlxhEG3Wp6R1sMyJrDF+eoFTWN6bSIWrmWriuvWljVWw
-	Ec4zVZrNMQTdl+uXhS/kYcqMSvU41DQ7gEC6s2HbXYLqWGJqG587lc6hgZ7m5yiBQH1IpJ713Ug
-	5ezD2onKOnxG38BhmSk4qODoQOyK+d9KLfNjsMboBr/dbWv873Ld4LYPa3/88ZuVR3Q6MdN453Z
-	COV+Qv80qh92b512fWZGA6tzG7xdApfyUaYLSA7Qi/T8kgaHvxtLSi6mevAooLtf8izB5I/LXv/
-	ESjpAqFunGrM+G9dGPYgmi5njgS3+wa/nhI=
-X-Received: by 2002:a2e:a9a4:0:b0:3b0:4980:a116 with SMTP id 38308e7fff4ca-3b04980a5c4mr4675041fa.22.1796825225922;
-        Wed, 09 Dec 2026 06:07:05 -0800 (PST)
-Received: from localhost ([165.85.84.250])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b045743980sm4740191fa.4.2026.12.09.06.07.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:07:05 -0800 (PST)
-Date: Wed, 9 Dec 2026 15:07:00 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 11/15] ctlv: Add operation dispatch
-Message-ID: <axlgcvMTqd0ozw0H@FV6GYCPJ69>
-References: <20261113155515.2510194-1-jiri@resnulli.us>
- <20261113155515.2510194-12-jiri@resnulli.us>
- <yq5azeul19kx.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A3mSefV9
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUgYU3495366;
+	Wed, 9 Dec 2026 14:06:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=b1xmXd
+	nh51p/tpV6yiXv4B8kcoKUxrHdOA6mc8OuPRE=; b=A3mSefV9Vx2I1Pd1mv1bxx
+	iH0Rxvnpsn5waiSQq/AdlfkcDeXte+IrtPWom7ts/fmLXs4JK1tllUoSmH3Tio18
+	kgScCSi0Wouspaf+lNBpTfFiuQ2P/xa0nxKfJbUVzOxzUkVypTmRZpbPOKnJJkGK
+	1zB1dOUitmsIop++dWQfGg4BY6fB8qEoeRmHqNKxxU9wQh7/2/WDd78/3S6bZyBj
+	fGeDo8RqblnbPR7VjosWXRv9AtTG58poUPcZenO+YBKGAkIyhOgAIa+kNeZgyJV+
+	zBIeDl9HD99/fKUDsWmNiv0sveKjsNvDQPVajvnx0dXdqbckwOT4f4ACMRLBqh0g
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qgd7j-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:06:52 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYG8x1413534;
+	Wed, 9 Dec 2026 14:06:51 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6n353-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:06:51 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9E6pvW50528736
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 14:06:51 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 043985805D;
+	Wed,  9 Dec 2026 14:06:51 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 04C5958058;
+	Wed,  9 Dec 2026 14:06:50 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.101.221])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 14:06:49 +0000 (GMT)
+Message-ID: <830b31b851e114fa5728c3b6549f461c3cce31ca.camel@linux.ibm.com>
+Subject: Re: [PATCH 1/3] certs: blacklist: define skid: entries and add
+ is_key_blacklisted()
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, David Howells
+ <dhowells@redhat.com>,
+        Roberto Sassu <roberto.sassu@huawei.com>,
+        =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+        keyrings@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Eric Biggers	
+ <ebiggers@kernel.org>
+In-Reply-To: <DNB78EX2XOF9.1243PL8WAPS0R@redhat.com>
+References: <20261106173149.707244-1-zohar@linux.ibm.com>
+	 <20261106173149.707244-2-zohar@linux.ibm.com>
+	 <DN66LCLCYBP5.O2KSAOOS8SYO@redhat.com>
+	 <130326f3dc0cdccadb8577d411b0cd5645c70115.camel@linux.ibm.com>
+	 <DNB78EX2XOF9.1243PL8WAPS0R@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 09:06:49 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,104 +104,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5azeul19kx.fsf@kernel.org>
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: 42JP21JA7lBZVqfQfU9coY4LReDjsIBb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX+/BCabylCIPp
+ xut5mgRPVhuCpgqv1FkWtkrBTiMjen0vLBG5LLAaKPVf2wT9OFbyGcIRs90xxqWZmlo5qPG/6lA
+ P48jpc+pLmBrjAUJ9rtTIE6pp/pmKIVHmMm7MvbhIdVrKPQOhlTY6s2wF/3uuQ22IBQtW0GEdqt
+ kjuwUDJ+pQ2+JzPsCgiiaGBZDHO82MUrse0d32mlYGHdFnUqNzIRURw4I89WDj2/4HfxiD7NoLS
+ +KgDUcri6vEk0UJ9aaq4nAC9ACnjvPI48MTXOp/e/BqdlCNYXh5F1qZWNjR14ooTTlzcUqJlnqh
+ cDjM3PeRQ/KFVzIGJ5d0mGlPRQf0Lib1WzGKdDZ/6yYqDoorsAk1Qr4+efoat4AzOpya1B5l2n9
+ TY444Ebu88qGE7WeDYXezWm2LWVsFP0hB2xSg9mNorKwvhs28qau2DQBb/K3z06iobaNSelsHBm
+ qUWIc89/Yv9D7ZUhxbQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfXxTY86V7IoMag
+ hf5WyMcEyZ9pZMZ/eLo/QDa/tulubOBphyqAFAdVe543GJXuZkOLMAG4nT5gscuWbSGmakEb82e
+ U/NB/DBvu5qU1tLfQecNrjYB91rLl8Q=
+X-Proofpoint-GUID: 42JP21JA7lBZVqfQfU9coY4LReDjsIBb
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b19607c cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=lNRcjYdqbt8SM5lyhd0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090052
 
-Fri, Dec 04, 2026 at 02:03:58PM +0100, aneesh.kumar@kernel.org wrote:
->Jiri Pirko <jiri@resnulli.us> writes:
->
->> From: Jiri Pirko <jiri@nvidia.com>
->
-> [ ... 1027 lines skipped ... ] 
->
->> +/**
->> + * ctlv_ext_fill - Delegate an extension-point output record.
->> + * @ctx: operation context
->> + * @request: validated request root
->> + * @record: output record selected by the generated helper
->> + *
->> + * Return: filling callback result, or 0 for an unfilled point.
->> + */
->> +int ctlv_ext_fill(struct ctlv_op_ctx *ctx, const struct ctlv_cursor *request,
->> +		  struct ctlv_cursor *record)
->> +{
->> +	const struct ctlv_schema_tree *tree;
->> +	u32 index;
->> +
->> +	if (WARN_ON_ONCE(!record->tree))
->> +		return -EINVAL;
->> +	tree = record->tree;
->> +
->> +	for (index = 0; index < tree->ext_schemas_count; index++) {
->> +		const struct ctlv_ext_schema *ext_schema = &tree->ext_schemas[index];
->> +		const struct ctlv_cursor *filled_request = request;
->> +		const struct ctlv_ext_fill_schema *fill_schema;
->> +		const struct ctlv_ext_ops *ext_ops;
->> +		struct ctlv_cursor filled;
->> +		int ret;
->> +
->> +		if (ext_schema->node != record->node)
->> +			continue;
->> +		ext_ops = ctlv_ext_ops_find(ctx->ctlv, ext_schema);
->> +		if (!ext_ops || !ext_ops->fill)
->> +			continue;
->> +
->> +		if (request) {
->> +			fill_schema = ctlv_schema_fill(ctx->family, ext_schema->family_id,
->> +						       ext_schema->ext_id);
->> +			if (WARN_ON_ONCE(!fill_schema))
->> +				return -EINVAL;
->> +			filled = *request;
->> +			if (ctlv_message_input_rebind(&filled, &fill_schema->members, 0))
->> +				filled_request = &filled;
->> +			else
->> +				filled_request = NULL;
->> +		}
->> +
->> +		ret = ext_ops->fill(ctx->ctlv, ctx, filled_request, record);
->> +		if (ret)
->> +			return ret;
->> +	}
->> +	return 0;
->> +}
->> +EXPORT_SYMBOL_NS_GPL(ctlv_ext_fill, "CTLV");
->> +
->
->Could we also add a helper here to select the child family's schema when
->decoding a request extension record?
->
->I am using this for the SPDM changes, which extend the common
->evidence-get request with device-session-id fields.
->
->  evidence-get:
->    type: action
->    request:
->    .....
->      # Optional family-specific collection parameters.
->      parameters?: extension evidence-parameters
->    reply:
->      # Optional family-specific evidence result metadata.
->      details?: extension evidence-details
->
->and in ctlv-attestation-spdm.yaml
->
->  evidence-parameters:
->    # Connection or lock device session ID this collection belongs to.
->    device-session-id: uint
->    # Identity slot; captured host evidence requires the selected identity.
->    slot?: uint(..7)
->
->  # Fills the common evidence-details reply extension after bundle delivery.
->  evidence-details:
->    # Connection or lock device session ID of the delivered bundle.
->    device-session-id: uint
->
->When evidence-get selects the parameters record, its cursor still uses
->the common attestation schema. That schema does not define the SPDM
->fields inside the record.
->
->Reading those fields therefore triggers WARN_ON_ONCE() in
->ctlv_message_input_slot()
+On Thu, 2026-12-03 at 12:22 -0300, Bruno Meneguele wrote:
+> On Wed Dec 2, 2026 at 7:18 PM -03, Mimi Zohar wrote:
+> > On Fri, 2026-11-27 at 14:49 -0300, Bruno Meneguele wrote:
+> > > On Fri Nov 6, 2026 at 2:31 PM -03, Mimi Zohar wrote:
+> > > > A "tbs:" blacklist entry is only compared against certificates bein=
+g
+> > > > added to a keyring or presented in a signature chain, so it does no=
+t
+> > > > stop a key that is already loaded from being used as a trust anchor=
+.
+> > > >=20
+> > > > Define a new "skid:<hex>" blacklist entry, holding a Subject Key
+> > > > Identifier, and add is_key_blacklisted(), which looks up the SKID o=
+f an
+> > > > asymmetric key in the system blacklist.  Entries are added like "tb=
+s:"
+> > > > and "bin:" entries and are subject to CONFIG_SYSTEM_BLACKLIST_AUTH_=
+UPDATE.
+> > > >=20
+> > > > blacklist_vet_description() now uses a prefix table, since the pref=
+ixes
+> > > > no longer all have the same length.  "tbs:" and "bin:" entries beha=
+ve
+> > > > as before.
+> > > >=20
+> > > > For example, to add an entry for a certificate (the signed string m=
+ust
+> > > > not include a trailing newline):
+> > > >=20
+> > > >   skid=3D$(openssl x509 -in cert.pem -noout -ext subjectKeyIdentifi=
+er |
+> > > >          sed -n '2s/[ :]//gp' | tr A-F a-f)
+> > > >   printf 'skid:%s' "$skid" > skid.txt
+> > > >   openssl smime -sign -binary -noattr -in skid.txt -signer signer.c=
+rt \
+> > > >           -inkey signer.key -outform DER -out skid.p7s
+> > > >   keyctl padd blacklist "skid:$skid" %:.blacklist < skid.p7s
+> > > >=20
+> > > > The SKID is also the hex string in the description of the key on a
+> > > > keyring, and its last four bytes are the key ID in the security.ima
+> > > > xattr, so an entry is easy to correlate with the key it revokes:
+> > > >=20
+> > > >   # keyctl show %:.ima | grep 073d
+> > > >   927946571 --als--v  0  0   \_ asymmetric: test signing key: b7809=
+c3372a07fe87248dcec7ff047a40fb3073d
+> > > >   # keyctl show %:.blacklist | grep skid
+> > > >   1014808518 ----s--v 0  0   \_ blacklist: skid:b7809c3372a07fe8724=
+8dcec7ff047a40fb3073d
+> > > >=20
+> > > > Signed-off-by: Mimi Zohar <zohar@linux.ibm.com>
+> > > > ---
+> > > > Changelog v1:
+> > > > - Addressed Sashiko issues: drop Kconfig change, linking issues whe=
+n
+> > > > blacklist support configured, but without CONFIG_ASYMMETRIC_KEY_TYP=
+E
+> > > > configured.
+> > > >=20
+> > > >  certs/blacklist.c             | 83 ++++++++++++++++++++++++-------=
+----
+> > > >  include/keys/system_keyring.h | 12 +++++
+> > > >  2 files changed, 70 insertions(+), 25 deletions(-)
+> > > >=20
+> > > > diff --git a/certs/blacklist.c b/certs/blacklist.c
+> > > > index fa561c12eabf..9158bd9f9fc9 100644
+> > > > --- a/certs/blacklist.c
+> > > > +++ b/certs/blacklist.c
+> > > > @@ -32,6 +32,7 @@
+> > > >=20
+> > > >  static const char tbs_prefix[] =3D "tbs";
+> > > >  static const char bin_prefix[] =3D "bin";
+> > > > +static const char skid_prefix[] =3D "skid";
+> > > >=20
+> > > >  static struct key *blacklist_keyring;
+> > > >=20
+> > >=20
+> > > Hi Mimi,
+> > >=20
+> > > the script certs/check-blacklist-hashes.awk needs to be updated to al=
+low "skid:"
+> > > hash type too, otherwise build fails with "unknown prefix":
+> > >=20
+> > > $ echo '"skid:3afbecd5ee1d3d787c61270797e5c85065d030cc"' > certs/blac=
+klist.txt
+> > > $ scripts/config --set-str SYSTEM_BLACKLIST_HASH_LIST certs/blacklist=
+.txt
+> > > $ make certs/
+> > >   DESCEND objtool
+> > >   GEN     certs/blacklist_hash_list
+> > > Unknown prefix (item 1): skid:3afbecd5ee1d3d787c61270797e5c85065d030c=
+c
+> > > make[3]: *** [certs/Makefile:21: certs/blacklist_hash_list] Error 1
+> > > make[2]: *** [scripts/Makefile.build:572: certs] Error 2
+> > > make[1]: *** [/home/brdeoliv/git/linux/Makefile:2244: .] Error 2
+> > > make: *** [Makefile:248: __sub-make] Error 2
+> > >=20
+> > > It seems to be just a single line of code and the file documentation:
+> > >=20
+> > > -       if (!match(part1[1], "^(tbs|bin):(.*)$", part2)) {
+> > > +       if (!match(part1[1], "^(tbs|bin|skid):(.*)$", part2)) {
+> > >=20
+> > > At the same time, I noticed you also dropped the Kconfig documentatio=
+n change
+> > > for CONFIG_SYSTEM_BLACKLIST_HASH_LIST when you fixed Sashiko's report=
+.
+> >=20
+> > Based on Sashiko's comment, either drop the documentation change making=
+ the code
+> > self consistent or, as you suggested, update the script to fully suppor=
+t "skid:"
+> > rules like "tbs:" and "bin:".
+> >=20
+> > Either way is acceptable, at least to me.
+> >=20
+>=20
+> Ok, I see your point: SKID it not really a hash to be added through
+> BLACKLIST_HASH_LIST like full X.509 is also not supported here. So I'm fi=
+ne
+> ack'ing it as-is.
+>=20
+> However, to maintain the ability to add entries to blacklist at build tim=
+e like
+> we have for binaries, TBS and X.509 (with CONFIG_SYSTEM_REVOCATION_KEYS) =
+it
+> would be good to have a config option for adding SKID in the same format =
+we have
+> for hash, not requiring the actual certificate in, e.g., the revocation k=
+eys PEM
+> file.
 
-Ugh, will fix. Thanks!
+Thanks for the review and Acked-by, Bruno. I'll keep this series focused on
+runtime "skid:" entries and leave build-time SKID configuration for a futur=
+e
+follow-up if needed.
+
+thanks,
+
+Mimi
