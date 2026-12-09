@@ -1,86 +1,184 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1796798354;
-	b=KO8s7eaLtw4F0NxoLovRjAiOXDoUQW/Bp4KQqOQR1RO6QJP87HoooZmaWHYdYH4+ZNiz
-	 kJKSFMaplsYjsUXIkhFTgtgmxkyb9Aw7PqxGACX4rOEsHjUuK74Emv+45PbafB1QDm92+
-	 PVtws48O4/qiEZBqNPjSGamMKI4kWOk3x48yzggbLPS2X/IGN60YOmaajQYNTZAMqZMnf
-	 CDn6/mKfyXsS4TALfNRnkBPYJPSvRQVXGN7ZEsS05P/1KK7Ncdl8nWjCO4ywfQ67HIGcU
-	 QHQrl6gXBGo8Xh4xuCTP5vtcE+zDzXZb2Az53i8zZBtkomtkKF7b0yoa7tqC8zY41SA==
+	b=vIYJVjWl7PTQOpaVKsryJOoJYfXCmtP3Slp52O2N5ejeSIL34+DRbVrZVC/sSmjmog+O
+	 Kl+x5905dylJ0m5DcVsH0emCxF65FaawEP5xLAG2p5Ho4ZY57ChjjAtkIdMO5tW3l8PHd
+	 mgdId88xsgljLxHuDUEot4stule2gqbvINTnhlooZ1Sd4rAFGoQjVBoWD+F6bLchXwYVr
+	 +M76NTh4Wa9JDDcxxx/2lKtwg/fOVoErHm0qBP8FLTYYh3wru9D1y0rSQJ4U7ZE1/s/C/
+	 XXR9bxDLolQGi9QzvVe0jHosDm2GquUMv49YYa9veZusSF08+Z/SRqh4SZuejD318dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796798354;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=TP5mXrp7DASq/8/cN7P0me8DAz//9jQGoEM5civu1eg=;
-	b=jDmLpEhuNGdvFDJAI5cFeShk2cKRLHVS3oXa4V54S8Ic1qKfdKCjM+RarzSvd9kNfspI
-	 fWApskLEUFuj72ZlRot2fiAlOAGYRJ/IBiKXzQHdXz03j4ugTdh1Tr/G97S7Yl60JuF05
-	 PGRvYxdRujBlzJLhmh0UJPcMNBhCjbcPQ+8cWPHUJb3LPEbyxCkfAt0xy/JKiml0Fpk3m
-	 xqQPYOWnytLZ38gtj2X4bCAZyAWdxMTMZq81HCfCIOufha80rPODumnD83N29yMSkZbz9
-	 9rPEiOfDed90WNTVqSCvXF2C9pp6pJWKZG9dG/xZnUQTXYJoDQwCbScVaWRj+gSlpKQ==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=nKD+4IIlqV9hexLmZpReaRpAIwEs9yRHAPzEqJJoWPY=;
+	b=awOwxxQYZhRNFPuRMjY/3HE+sdCHLAK/5+ZBVj6vr/VETUC4TaO6pqcXoiS13PANXYb2
+	 /q3GMxF7EhNEXL82CSTy9G9Rw1DvqJieN1V84hW23qdPME9zi7WRd7ixoSTatP+53uNdB
+	 RmZ4sdOIHMLOLdsBQRneMmMDNAf5QbHwmGoWa6EHHf5Q0dxxVBuUgnAovb1DMKTOcIk5X
+	 w/sCQlVqM+myDud/6bhWLQoyYwu513CStKsha+nWFUVR4m9twEOitmhhSssMWzey7pbb+
+	 yseMufbLaMixcZ5GkpzXOOUTYGd4NxdEOUYatiT6iPQ2FbQdDasOG3R+mpLfwwVxaAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcdxZsXq;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nO+37oQe;
+	arc=fail smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 994E5606A32F;
-	Wed,  9 Dec 2026 06:39:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D72606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:39:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2D72606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcdxZsXq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796798354;
-	b=iW/VpglSq6qm7y8yNWRE9fwIjaH/KUOQOcj7BeVfM0XYzfMrknuYJB7QFDsR/xBy0FtF
-	 3f+hK1zNs1gpjB6ANNoNljpg8PgAIkgFeKP3hwMIm8W6hn6YQEBpIfF3xqDuBD3pU5AZ9
-	 aNUwVginH0QPlhmghwWAkp8VNeCKM07c6fuAtKpTqT6i+PDQ9+TwdzSqkSSnSymqBTRV9
-	 POjFkPnACZlUkRjnjN9oor5GxFkFXSx6eKE35kxD5icnsAHnh/c1LswuMMqE+gKl8niMO
-	 tILal1lyjfiI/+SQtlfnnCG8XcKA2KaX9haR1Qm47Np/zQJ3IlZy7Yvq+h312Xi3x1g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796798354;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=TP5mXrp7DASq/8/cN7P0me8DAz//9jQGoEM5civu1eg=;
-	b=QjHAM7ENbtdGf0+JIfsQ8OSFuxqxa14ebydPInu+etHQXM7o5VPrYd0dRoSi6qlIyfRV
-	 R75wP8zhHQAlxf7NcCACqaO9uBEY/d73RHZNhtX8e2QO2PP5EIGgqfRDAWtzusoG67+ZW
-	 pNKGek62bSXSyK05pPNMnQg0cUnivr8yWH8MghnKks86YwJTxV2qxedBdAT1r+CQJzkCp
-	 Roo/FG8EvNxa7DE2FcYFDGAe+ecxPABB6X1b0/O15QhGx0Dxhp+1MLJUOHPwnnEPES4CO
-	 Lkn0n97K+u3YJ0XWBVzbV2eistG34nFgcU2va/yoo000Nvi9A2zYjDkyGIMIwZ52xHA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 026551F0092B;
-	Wed,  9 Dec 2026 06:39:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798354;
-	bh=TP5mXrp7DASq/8/cN7P0me8DAz//9jQGoEM5civu1eg=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=WcdxZsXqtXixIF4Tn8YIuwAycS6HNxYH0OHvmeWmgMLuLdlTVms51vDX2U7fjwPlF
-	 ahAg1BzxAZX33MzICC4rvCbgzKdwSwEZ4PfP36BzZ+TssrcYnPUV7VPYgwiTtdS7F2
-	 4IQIjy/LIRLCVwT+vqvkE2MTN4HsMjQRrAT1J6Zh+L6SeIqIHjKVFPGSiOaNC+kgL3
-	 IFg+B2vB6l0QEXDxe/G73DDtJKaKNaSe8ZYjsX/rIZ6CgLdZF2dJVDJWS/RcwRZrRi
-	 roir3g/u+bF6/W00RocXKxEZTEOFBQXkCHsAZwClUHW1NPpJc6bHrw0EH3tIdaWvMd
-	 /6t2arQNxQp5w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 768AE51760;
-	Wed,  9 Dec 2026 06:39:13 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
- Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ksmbd: fix deadlock between startup_lock and
- ipc_timer_work
-Date: Wed, 09 Dec 2026 14:39:12 +0800
-Message-ID: <20261209063912.372-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nO+37oQe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796798354; x=1828334354;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=nKD+4IIlqV9hexLmZpReaRpAIwEs9yRHAPzEqJJoWPY=;
+  b=nO+37oQeKHZy/1R4VdqhpYJBQL2Wf3kkr+j5tKX0T5nQnxQKV39Xvdb8
+   8WB9Dmuc+xDtXDeMqv73Lq7OfiUJLmgXDfOPDfpgrmXn53Gy2GMzwXtIx
+   qUsJnc5ZW3IsLMTFG94YTMPiz2acGPP4/kPYtA4L6R0Wbm2Nr6DGU+ad/
+   ZtZPbfsDdHMixg1YQbnJKFb6DG1X1bXfOuIB79cko7izxhKhP859Es6OE
+   N4PkntO5jV6+I8hGlrQ7AckYscRAZrRknoHD1m5l9ZqShxJesPdPhcY5b
+   R9M2GDWvYQV4fGokIP5CsQiqUVJAsK4AOpZnn3BGsPjoL4fjVeyZaEgQi
+   A==;
+X-CSE-ConnectionGUID: zErjm6plSo2DG5upvtwKNw==
+X-CSE-MsgGUID: 8MLnVmfTSguVIoWnRkdQRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5741021"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5741021"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:37:22 -0800
+X-CSE-ConnectionGUID: BeUKb2BERhO6e9KiyUDRTA==
+X-CSE-MsgGUID: S7KP0M+UQ7SG8hpWxSoH7A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="16930644"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:37:21 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 22:37:21 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 22:37:21 -0800
+Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.3) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 22:37:22 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ia2AFeUoUW7AE/wE7JQ0kBkFv3ViALCwYlQObnEIcBYvgVntA9PRhrypDzq66FDZSF/a5Ci5jAVToebMrBfrNVo4SZ1kbbHW/uhTBt78W7BaTxsQHXEWnb1BI+bJa+C+cJH9owMHRdH21Kejndvee7t1iL84cNHodEH4fIN7QLf8vwOepmREO8alKyvsU/ZPnwyiHb9O65FNXCP/onk0gsfhUYP4QfaLudW7c2NgfPhu2SHDIyiIl8pl1r1jNJ7z3eX0eAuAYyGmF0VYQB5v+gxIwkBYXBKbXdGaewcNYEZf8RddBesNbZwcYxnB7zMoalZUXvci4EQsj68B/WccTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nKD+4IIlqV9hexLmZpReaRpAIwEs9yRHAPzEqJJoWPY=;
+ b=Vx6Px10RTn3hjrsugX/O0N/uQBGbazAcRcqGimjcNXeDdqENnT7NTqyVQ6kDwfALQ2rxIp7QPqrhTPqdbde0ERmM3NkX1QAw2Y+C+CjxLcEZFCudDJ5uCfWsEsuhu655x/KWf5FmaGp2VWLEDJfkWXXWkdxJ08Kkui4xCFsFy6lqpS9NbhfpoHFqi364UTHScRzODGgRWfPWG1UdWq7dLl521m6pWn4KkQ1l31CsTGBGBo4EV31t+/IzZADrdc0ylaf/KCtx30kGq3DrdcQLsevjwRCKt3Q15OjQLEqT2eWRu1VEyiIzj0Q/6t82AHsFrROT+ffbvjDCKQO3CIOThw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
+ by SA1PR11MB6616.namprd11.prod.outlook.com (2603:10b6:806:257::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
+ 2026 06:37:18 +0000
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Wed, 9 Dec 2026
+ 06:37:18 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: Nicolin Chen <nicolinc@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>,
+	"joro@8bytes.org" <joro@8bytes.org>, Will Deacon <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "rafael@kernel.org"
+	<rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+	<johan@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>
+CC: Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava
+	<praan@google.com>, Mostafa Saleh <smostafa@google.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
+Subject: RE: [PATCH v4 3/6] dma-mapping: Keep DMA memory private for capable
+ devices
+Thread-Topic: [PATCH v4 3/6] dma-mapping: Keep DMA memory private for capable
+ devices
+Thread-Index: AQHdgWZ7bLgDXnIjIkusn3nnZMiq+rdUS46g
+Date: Wed, 9 Dec 2026 06:37:18 +0000
+Message-ID: <CO1PR11MB483569F52FA5BF2896719B028C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <050d74a00fe87c1c7654479de43a3ef89f1ee20a.1796069375.git.nicolinc@nvidia.com>
+In-Reply-To: <050d74a00fe87c1c7654479de43a3ef89f1ee20a.1796069375.git.nicolinc@nvidia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|SA1PR11MB6616:EE_
+x-ms-office365-filtering-correlation-id: 10d04ab0-f17f-4bb0-480b-08df55bedf19
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|56012099006|11063799006|4143699003|18002099003|921020|22082099003|10067099003|261026140227099003|261028144727099003|261021121427099003|261021135927099003|261022105027099003|261102123227099003|38070700021;
+x-microsoft-antispam-message-info: QIlDwn9JsSEstaeqUgmtB5nGlXM7d5Pip9EdhHbfRT5FxF7TPVRkUUKSzsxEW93/IgeSB65GYgR3otol9Ks2nM7uig7lOp9KMjVceW5kkB8e5gwqWH2KdsvJ6KJlM0Zk722QzKwOTNBupNnlWyvmdZwnAxdl16/lP3xUjiIb/25k0Slo0o8gZbBPkJqYXqqagVWq7UXD1e6/tjiiLvqmi65bbosCEI9HIIDj7MluBdhLaj2C3NfxthTOSucskbvaCWGidH29hKdr9nelAkxJksnFpoEBXpvi6sjWguS9qje0f7fiLfqz4Lb5YUsFK89mn7SV3TGMH8YW2XH331L4tgWpQLvz5fh9xjuPJsrukIaAdiDPv1zePVq3Od0ufhipDJVtgXZnHDLMNvBtTlw9IfbGVPOP2yrlCMbyKchzdEVQdjXxCrCAy++K1qIQ4g60TOpc0boSW8OltElTr+LMt0kxnav5iEZRB9Oc++MtqirUOlrusOJuhBw+kEb2rXZ811VEBQMM2S+/wUtK5+fo9O3g7h+jtJv6M8Jxc79V0GPsZzPRqfevoFSvp72yEQyNLoe24JEjBjRdPRJbMh/twnNGUkFnhmIuhjTwhwFDuHPR5wKc9ZNgRuC3nbm8mWEH5OchOg2gfZER/3Xn1g/koIxjCZXunJrq59fTVss98rEzyKfKZRouplloBcka+6ygCRaR8yRmNiW014fWlnS5YipxuZ+w0vFbYnsBh+qOA86zLpHMEd7oElX/EFrksClI
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(56012099006)(11063799006)(4143699003)(18002099003)(921020)(22082099003)(10067099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021135927099003)(261022105027099003)(261102123227099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?MliWoTCBFeobNLa+zadR90v9qlGNQr2+1B2KgvdEi6XI8LQQ9fXkvgzvrBQ6?=
+ =?us-ascii?Q?vryeqVpIxvS0bjOB2pIXOX40y6r8sSzeM9hfBtHM9DWdBqzJPdtHqCZlup+C?=
+ =?us-ascii?Q?gv21fKQ1U4hF8dNMF5Hx1CHR14Rhu0DP4vWG72qtNovOx3GYM1LS1hFI1gn+?=
+ =?us-ascii?Q?nalJfbeArRPMQ2vPYo3TnuIGH1AwYsESD2/5R+beFY9Q2Hsph4dCd6aUfJWL?=
+ =?us-ascii?Q?jzKiB+HCH9OOA7MvjbvYeRWJ2dZ2AemCuQGobtXthsCMN1TKZI09hqXzzmZ+?=
+ =?us-ascii?Q?jEpM3FWwPc5LA0i8JJttIFaScDnbhMfZN88TJxG6/mXCEufWZcZZLM/bybOr?=
+ =?us-ascii?Q?ko6cdzaBPJ85aTRHA5Jf8x20ewEUPXUO+bjSPQlE78z7mt7LzR7Ie0zfnqic?=
+ =?us-ascii?Q?VFmWQDVZYZl2k/EkIg/V77wovghVXMhKNCAsZiTrX1R0CkE+kknHdO5mou3o?=
+ =?us-ascii?Q?LCBbeknBsTtyp8fokdwWGy03maz47VwUz+kqtQeS8aAuLL330nt8CvF5Ufkw?=
+ =?us-ascii?Q?Du01f5Xmm0HwcBnLN09NJz3wP0WFboavvTu0n5ETztZ23RE0KRby4yB1hkRD?=
+ =?us-ascii?Q?UGKJW0NkbnkW2HKPYY2oHx8Fit+xUGF7940zRbGbcafOt7kxrFZgG6jEUbQz?=
+ =?us-ascii?Q?eSm/R/VMDH6XnDUS3uPwHy0ZEVXZKw90jgNqjpBNohgIU49kDhaGo+80a7AM?=
+ =?us-ascii?Q?EB25WuQVlb9CQFG77WToLDNJflfl/n1cEpAJds/y4OL/eubY2eICR9TIYAsu?=
+ =?us-ascii?Q?TodzyTyhcjH1IKQ8U/lzX8LDSyTQ7I31KBKx28p0NXOFrk5DtGhf1FyWJ8Gl?=
+ =?us-ascii?Q?1TLzEsujKgaVenzLmXcjvs7zc44Q2h2E2ceSdXmLq5N0so83WVUozwAR7viS?=
+ =?us-ascii?Q?YzS6zxIxVvsfki7GShNEK4ej7ew5/k/8cOBItcQIymWnvlLo5moQFJaDJwAv?=
+ =?us-ascii?Q?ft0gU2AR4kJ8gm/X1/7T6la1uHKCIsW0LdyyjLfl8vaVGgahsLDrEePF4nEf?=
+ =?us-ascii?Q?8O1BcMw91f4enNq/aWUeXtCay761jdSJ/RWUGEt8MF02UgDP98R8byW8G7R9?=
+ =?us-ascii?Q?9Nw+6RtWG0qV+PSUIJ9Z5HxqUxzPNYLvkENWETPhhgGjOmXrLTHLKZcE0bcv?=
+ =?us-ascii?Q?pUqOZrBHiq98CtPL1ekWGmD2lxC4Ma9iJab3aFZcm4CkBkvYv4lmLzTzx/JQ?=
+ =?us-ascii?Q?qV9aqUSpsbz4geDH/Mr7OXh0PbjJzVkx8atCNN4BZvAIC5h+AC/UcgU7sjSt?=
+ =?us-ascii?Q?NON0yHMUEa9nJbFi7x+3PmecAEldbVPeCrJHIFUL8EE66JqBNzspzGoRgSPl?=
+ =?us-ascii?Q?/Q10fSAsMSvu2+tpQElJ+QLwRfdsrjQjgKdG5U2XU75BDNQwjLs5HB6k8UGq?=
+ =?us-ascii?Q?huPwUOKvAimM18yug/RVY2OxPtD8lqURGIHOPVX+Xb2XSBU4vjAj4EcMt/JB?=
+ =?us-ascii?Q?DPsmbWKySkItWRwCsx/CNgwuzlm2vqdwNYxMVDXPPp2qqchM8BAvH5hbqDRp?=
+ =?us-ascii?Q?e0ekE6vy5EJ2HZ85X8vj6xy70Pbs4aCs3rK7FFH+ICWnSVxYxAIrMU/GwQrG?=
+ =?us-ascii?Q?B337GOIyDq8LauqTgiPkgbypMcEO/SweFNiQqlvJutOjqDZysb1ib+USTVct?=
+ =?us-ascii?Q?t3JcZMD+Yxtnn0IU+coRunXDMhrNq/s5M30hwiMRtCsP5FktKGLFQThqpPC2?=
+ =?us-ascii?Q?5zaQImpSZemM3geO1uVaU3CeSM7Ruxi7dMwqm8wKX1tsCDb8?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,84 +188,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796798352; l=2669;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=UZTz9H8HQshO1f/HAF1eh3fMtjbD9m2cI0k1V1wFjUY=;
- b=ZaFiBbEs8qouQyIS+TS6o1qPcWV6zxnH7us0XovBoim6t6dJ6dg25EjUmT8KZyJ5QQNNBt8WS
- WIkeKhloxtSBoBLc92VeYzyRthPmRiYlI4D8Jr2I/+88NL/TTTNBBm5
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+X-Exchange-RoutingPolicyChecked: EXwQB4Wp4gkZLqA0xl2KcN//iV2g0nuedx3K2i8ww3x0mTggH9rvJFwYthKrJsG0NACLZNpt/yJPpk8uaK/pMEPm+piYi6Ks0TACOGj1JFYi95nyiBezCbDDIOnXMg1ISy0BMix9rCDxSdh+jRGCHwd6Oo1luqk8Z6PHt9mh/gEf+84q6asD4A0PjodvSnjGfN8bHgfmnFOrp32As4V4IFWyVHckXSnEN9HqKScaWeccalHqv2UmfOmldkqVN5usVxeKmoYAvV6ib1ahC9FprARm/oSBYwE+/GYw+xMLGzciFEmJxszdzfJaevicfxchgP2Z3kyRqK/oA6ZaGsAQUA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 10d04ab0-f17f-4bb0-480b-08df55bedf19
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 06:37:18.4413
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: fEEb2CRoD6bGVVjeXFp4tB0lK6QedYz3OotjvJ9ZQEEsX19v8wbhailFi1pnSRmNnxAr/aqxh788kbYtYU/HGA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB6616
+X-OriginatorOrg: intel.com
 
-From: Bin Luo <luob87709@gmail.com>
+> From: Nicolin Chen <nicolinc@nvidia.com>
+> Sent: Tuesday, December 1, 2026 3:34 PM
+>=20
+> Architecture code can require devices to use unencrypted memory. This
+> makes
+> the DMA API use shared memory for coherent allocations and bounce
+> streaming
+> mappings through SWIOTLB.
+>=20
+> A device marked with DEV_FLAG_DMA_CC_PRIVATE is able to reach the
+> private
+> memory directly. Add dma_require_unencrypted() that combines the new
+> flag
+> with force_dma_unencrypted(), and use it in the generic DMA code. Also us=
+e
+> "unencrypted" in the local variables that hold its result, to avoid mixin=
+g
+> the "unencrypted" and "decrypted" terms.
+>=20
 
-ksmbd_ipc_soft_reset() acquires startup_lock and then calls
-cancel_delayed_work_sync(&ipc_timer_work) while holding it. However,
-ipc_timer_heartbeat() calls __ipc_heartbeat(), which acquires
-startup_lock when a heartbeat request fails. This creates an AB-BA
-deadlock between startup_lock and ipc_timer_work:
+this and patch2 seems not specific to VSMMU. It's also required for
+basic T=3D1 transition w/o VSMMU when dma is accepted in the guest.=20
 
-  CPU0                                CPU1
-  ----                                ----
-  ksmbd_ipc_soft_reset()              ipc_timer_heartbeat()
-    mutex_lock(&startup_lock)           __ipc_heartbeat()
-                                          mutex_lock(&startup_lock)
-    cancel_delayed_work_sync(&ipc_timer_work)
-
-This is reproducible via Generic Netlink startup followed by a hard
-reset through /sys/class/ksmbd-control/kill_server while the heartbeat
-worker is executing, triggering lockdep's circular locking warning:
-
-  WARNING: possible circular locking dependency detected
-  init/1 is trying to acquire lock:
-  ((work_completion)(&(&ipc_timer_work)->work)) at: __flush_work+0x52a/0xc40
-  but task is already holding lock:
-  (startup_lock) at: ksmbd_ipc_soft_reset+0x17/0x40
-  which lock already depends on the new lock.
-  -> #1 (startup_lock):
-         ipc_timer_heartbeat+0x301/0x440
-  -> #0 ((work_completion)(&(&ipc_timer_work)->work)):
-         cancel_delayed_work_sync+0x85/0xb0
-         ksmbd_ipc_soft_reset+0x2d/0x40
-         kill_server_store+0x62/0x230
-
-Fix this by ensuring server_conf.state is set to SERVER_STATE_RESETTING
-(when still configurable) and clearing ksmbd_tools_pid under
-startup_lock, then dropping startup_lock before calling
-cancel_delayed_work_sync(&ipc_timer_work). Because handle_startup_event()
-checks ksmbd_server_configurable() under startup_lock, no concurrent
-startup event can reschedule ipc_timer_work while the reset is in
-progress.
-
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- fs/smb/server/transport_ipc.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index e8dfc42a1d08..adb29fbd9a0b 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -1028,9 +1028,11 @@ void ksmbd_ipc_release(void)
- void ksmbd_ipc_soft_reset(void)
- {
- 	mutex_lock(&startup_lock);
-+	if (ksmbd_server_configurable())
-+		WRITE_ONCE(server_conf.state, SERVER_STATE_RESETTING);
- 	ksmbd_tools_pid = 0;
--	cancel_delayed_work_sync(&ipc_timer_work);
- 	mutex_unlock(&startup_lock);
-+	cancel_delayed_work_sync(&ipc_timer_work);
- }
- 
- int ksmbd_ipc_init(void)
--- 
-2.43.0
-
-
-
+means they should go with the guest series implementing dma accept,
+which is a dependency to this series?
