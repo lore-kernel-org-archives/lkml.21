@@ -1,88 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824000;
-	b=bqq+amvkxJxnPrubKEOyBXOuq3G8GOJIokTDLs/eKXI/qkhe3hZT0lt2iugMf8epipnP
-	 IgBy99KusqnisiT6jVZK2GEqsHciZBsSLKAai0qU8+x8Mx5Ll3Dak/wg2YjBrZ2PKX9Ke
-	 MY9KNt/tFTEnDUEkQcozwYW33WBPfmbmnUCwe7xzH6m9jdFZW8ypDobSuaTuRdLTy54Ci
-	 /Fxb5/oAimjn4ESm4KIj7XXbq2IO9D15TbCjfUzgUtxIKiUDoa8oq7qjh7x1gaeJfGHuP
-	 TniYQpwkuHGXxEnBn/Bv2NmHLzMkf+7usdigJdZ3+OjxqG9n8ltBlbWkIli1j7T5JhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824000;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IY0xviXMuO+XhyG0wDHdxmsJrxym2rVmPgCZiUPMqEk=;
-	b=w4ov2SI9Q9yHPXiZJzPY40ILhTnE5wCXMy89BtTXaBLDMXQLSTpTLVfntTKb3jrVXoE4
-	 rYwayXA5cMRnb0Bk0xpZLBWfYLoJ6SDZahiiFaEQMiWk26Qif6yB3WKmrUXmX+aivuluJ
-	 3yeOUghz8KCjZj2vULaWaCGhPuMMCZrIZ4gHpmzHuiiNg1cqYxPG7+GSoy6Yuaiazymz6
-	 QvZpZ5TbAYHxNaV7kzAF7xjlVBaGgk8Re9f8JrCqII6qpHACCMCWj7Z232I+azU23dPzH
-	 CdzYbX8DrzhhJjVoviJ0anywyabg85cZS7+uOeRZWaFUosIWbSaS3yS8nWSUzZe2oQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=HkmEJR2e;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=ydaRmhK3;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796824018;
+	b=R1Dwv/gJTIvsRreU6LfGehxHWfkGskFMrzcfrpsRF3lNRt6oAyGpMrt4iBUGhFtta6u0
+	 0pq6WmbHlPFtQOiNOMZlPnkArbSifH1bnutuWcN3qjQW25CaOqrDSWisoye19eyqr1I3/
+	 WalfMGSNzFB1sUwj2MIKMV20JHFT+YclhBTM+hiLadnWlA1bOxZtB5wHl+hi3olYNXv1m
+	 5UiXgCNSxuYL7menQdr/DBX84S1VE2F1teIWMIjnoEfTU39ZG6wkY37uy5VtyL/XF8E6F
+	 RoyAJ6gARxp8dakE7CdnMl+kBQcql+12brzfP7n9n6Mx8m7e7WB79WjXSlSF4TAaeyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824018;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bORt4AMYTHEQfA7ieUjSlE1pUzmPjGp+4psmLioTA8o=;
+	b=HtcKHmKiBEB/+EhnX9q0xwMwh+n5wOf3yDNlHRKxjff5g9Zdd6UmJ8iYGOIaYHJA53Bt
+	 c5uvDyAGV+Zka6wO/GKPajlDH0FZUgZKXVKn4kUwtuETFHJ9sEBmDRjYCY1GWg01IC2t9
+	 5hQb1zFijyhwLtHkqB9vcF6/SxyxapOuti2SOk5nSvV+L2ZoL1sMvR7zWuDCmlnor+zn0
+	 cXzWUEiZbgaAqsdLryj08fyV347DqccERaYNIyXbB9IwCQ429AOMpwJW3N6Lr3jgHDEbO
+	 lsfuNPzPuLBgatCNSe+7+vR/K5N475L3AEqH1VyCCpNsKPhQxmyN+uGvudQTMwcua5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=dYVr0afw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.27
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011027.outbound.protection.outlook.com [40.107.130.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DDB606A31D;
-	Wed,  9 Dec 2026 13:46:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DDB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AC4606A31D;
+	Wed,  9 Dec 2026 13:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3AC4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=HkmEJR2e;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=ydaRmhK3
-Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ATxKb2112172;
-	Wed, 9 Dec 2026 08:46:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=DKIM; bh=IY0xviXMuO+XhyG0
-	wDHdxmsJrxym2rVmPgCZiUPMqEk=; b=HkmEJR2eZt0gj2P5rkivE05W7umZwIY7
-	TDkyY4TIi/b8YMAQ3oJClDL4BMuLT4ibX6TiCJ8X5jxRjhLDmu66hAxDXRucuHar
-	iE0NjhBeFkNxZtqeZABO2IjciGF50/uKVrsgXxMXEhFQtu/FjtLdCSZ0iz9sA8C9
-	7QGBCWtAc0QdWz445yRwgoc3Q9zHBKJghLY0cfzPeZRVOlwyTdvikqgDxg6Nzn/Z
-	+RWeCO2CxMsDOuQtezmss1F7Hp3ymrAgtn9gDBqJa6T7lbpfP3DMyHGmjR1FPEZa
-	AMu4MPpytVO5vyLxt0UsZRSHCvd8ONro0xKRMUsTR+CjO7ZCfEZZig==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=DKIM; bh=IY0xviXMuO+XhyG0wDHdxmsJrxy
-	m2rVmPgCZiUPMqEk=; b=ydaRmhK3b62djF4T+nuLjqXvqcpGxRiR46Z87/smuBq
-	nVxRBCWMDnzqj3xrhVPkpsb+GoPMCBuOI/ywC6IuE6HgUjricSaUzUGPT3ZMPoki
-	U4JJdc49TRucXCQ5SmZq5+jX/KBfQvCPTglDdRU5MWPwvUO3XQaRMkouzSfKMHrK
-	muvr5vghvohOyMljIXaav2zX0ekX3o1RFqZjOxcLrJuORummdTQ7Xafh69EHEU4j
-	6wuU2jobvkaEwuZdjUCoAb1OBNfmLamM73lY0QeeO7jF8QW5qyS6yIBrGDeA6kOr
-	hyRcIzYVLP+v06Bo8x7O1+zNr3YrJSk8iwXobWk2F7Q==
-Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jeqn6cypw-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:46:24 -0500 (EST)
-Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B9DkNNF035969
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 9 Dec 2026 08:46:23 -0500
-Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 08:46:23 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Wed, 9 Dec 2026 08:46:23 -0500
-Received: from HYB-e1y2fvUQ3cx ([10.66.6.190])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B9Dk8eg028138;
-	Wed, 9 Dec 2026 08:46:10 -0500
-From: Janani Sunil <janani.sunil@analog.com>
-Subject: [PATCH 0/3] iio: adc: ad7768: Add modulator frequency control
-Date: Wed, 9 Dec 2026 14:45:48 +0100
-Message-ID: <20261209-ad7768-power-mode-v1-0-0489ab11896d@analog.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=dYVr0afw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k1eNbXAyR46f/fBylfG92eEjse+nOTznWezpH9sUgGS8lEYXHmU9RUoULazsHVjRcHmdnbnEgzKYLGFbb0WjB4VIG6PusXHDP/O6XRmn4OiRHMzg/29okJdswFBKpN8XtjFd+c+f88i/ud68DqI2RjNhPX8IP11hr2DKODSpqh1lx223NRmBdxDbzGKGsZtYkumzqfKKj0SgR+03zzH8CdZeEsQI+yp6+NLOy8Qzl5fyBPcnb5RogK+H6JMg3FKsQLadJ9m7cnL2yqJDe7XM/O0g1E3nXLkqvESrhn0/9ZEgqk889MqDMxjiKTztnqpki6D5LmC+QEOEJbcj5tCAPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bORt4AMYTHEQfA7ieUjSlE1pUzmPjGp+4psmLioTA8o=;
+ b=wywVz4IuDokLMnQ3kXgozkiR6Q/H0CjkqHOPaxCc5KRHntpLB27PC2BpIWaOME/6rofD5N/foAUDvAh3JeetlUCLo5VEd9mUE6CYwzQ6rF8tlSVSkhYD9vVDoVypdPYBXKaAyvVfhmszz8lX6UwUxqdbKoQLQ9nBHZzQoo/1isXgXpUoVvvsmW5JiLpj6lkAkHWFaMM2Tc8W4VyRqNCEIryorW/+CFjj+fQw07BljxTyYPFcrVtVyicSsn2LTnUJAHb4oL7MAEaS/y9bJCELTu4yfnYDPoXzQf+vGBDGgO+EwRRiaeH4/opJAEkWFP+kIGW4Q7/FR5igxi4EDXFRmg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bORt4AMYTHEQfA7ieUjSlE1pUzmPjGp+4psmLioTA8o=;
+ b=dYVr0afwPapN3Czo2S0iYaaT8L0OcKqQxGf7llwC+NpppxDexuqhFKn8NIcCGNy+hgXc+RlwQRiZGpJ1Fzjo10BRVzVEBvgJ8JMZbBUngcf5hTbtuAkXZU87uPPUd44HzQ+KWyTgYiUMAO1ezXXlJ9KIcUV+n2qZpCiBsZAvdYH0KX153j5CDJ7eqDMutixSqOhszxAmHYfd/VhIdUDCnuU4ONdZuu5Wulsn010QsDmrV/B2x1e7bIACA6UX0hGLXO/nRchBukTI2K99tOUiOfWzWmnwn8xdO4s8ZowUS8dYNNyyQIdbvkemVhoZdvOQcH5PWqf7m3EJtT2115EVgQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AS8PR04MB8369.eurprd04.prod.outlook.com (2603:10a6:20b:3b0::8)
+ by VI0PR04MB10095.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 13:46:52 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::8720:889b:f4d9:e5c2]) by AS8PR04MB8369.eurprd04.prod.outlook.com
+ ([fe80::8720:889b:f4d9:e5c2%3]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 13:46:49 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Borislav Petkov <bp@alien8.de>,
+	Tony Luck <tony.luck@intel.com>,
+	linux-edac@vger.kernel.org
+Cc: Sherry Sun <sherry.sun@nxp.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Ye Li <ye.li@nxp.com>,
+	LnxRevLi@nxp.com,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH] EDAC/layerscape: Allow building the driver for i.MX9
+Date: Wed,  9 Dec 2026 15:45:35 +0200
+Message-ID: <20261209134536.296821-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AS4P190CA0018.EURP190.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5d0::11) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,104 +99,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIxbGWsC/x3MMQqAMAxA0atIZgNtkFa9ijgUEzWDVlpQQby7x
- fEN/z+QJalk6KsHkpyaNe4Ftq5gWsO+CCoXAxlylkyDgb13LR7xkoRbZEEmT447nq0RKN2RZNb
- 7fw7j+37TbjZvYwAAAA==
-X-Change-ID: 20261204-ad7768-power-mode-d2726d9df10e
-To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
-        Michael Hennerich
-	<Michael.Hennerich@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David
- Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Jonathan
- Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap
-	<rdunlap@infradead.org>
-CC: <linux@analog.com>, <linux-iio@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        Janani Sunil
-	<jananisunil.dev@gmail.com>,
-        Janani Sunil <janani.sunil@analog.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823962; l=1981;
- i=janani.sunil@analog.com; s=20261204; h=from:subject:message-id;
- bh=mZ+ebf70ZfebpzSdSgq7dV0xMWb3Hb6h5ZsneeeWA8A=;
- b=9rTgRoE6IA4hqPDpfqOM2e130mgMPKfGLi45TJNFpynO0hUF+y9VBpiz67tpkeZTEnHvpjGxU
- AmL89vWERJUCiqMbvFOnmz7q1jP9+RElOLKWfEBgToOJZOi8x8yWjp9
-X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
- pk=3xjKf3X67DXqV0IvObqiCJeB3fgDQyNgb85YYg50Zec=
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfX1SLqa7rR/IK3
- S8qRtCJEdll0LzGRHqow/2qlFf5pdzhubK/Xorkpis5OOdemt/5PUMu/mHDWhwu82/R6P5wRwhD
- dCBUWPv9pWIw6/gTxHZ+OQPyFfzNn3/mgCG+qhARwnHUc9eQD19Sz8+VD/iVaPMJJQATubqtJT9
- IbBR8GAXnAGwkPhW+9uvFRMHxNXT5R6sldpLSVqFg3jT0oHByjim/QGRUZ6yU6oyFEIiEBMYd/D
- 14qj+5dBBbNQHeb0GZ1hW4hvVwrKB+dnAtu7le8ayoyqGxAGzcFsUDHaItdpjPyYLwNu2EGfWpt
- P3DQk/91jtC27SbhKkTQybH05cDS5OeFJbSlLxKk7dtzCumOowqWETKASRgc58AASrlVqO3lIdC
- l78GQBPJK6u7WJ4Wx9kfMN+AvUgiVjuQTGWsgXUmrZ87STv9M9k196KZPFXPTl6DB4zbOF3vy81
- Nku2JVBZ5jH/w9lNyIQ==
-X-Proofpoint-ORIG-GUID: f8voC5zlLS80mQfuIakPZVXbvg1QhhB5
-X-Authority-Analysis: v=2.4 cv=aoQnmiZV c=1 sm=1 tr=0 ts=6b195bb0 cx=c_pps
- a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=VwQbUJbxAAAA:8
- a=gAnH3GRIAAAA:8 a=2nZaNcDnqKQSjxiMF-EA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfXw46m4urGPrd+
- BlH5lkkGvvepDg9oAwiARcJmUFRthxPiATFo4jK8TJXFqrekMz7S9+9O/psmZOcyBaHgTl9Y3xp
- Pw6CLLa5q+VlPGqGs1BA4NIK0uAY1immYxiM/b6XD4wfnYar8+WL
-X-Proofpoint-GUID: f8voC5zlLS80mQfuIakPZVXbvg1QhhB5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0
- malwarescore=0 bulkscore=0 clxscore=1011 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090051
+X-MS-TrafficTypeDiagnostic: AS8PR04MB8369:EE_|VI0PR04MB10095:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 57f190a6-1dd2-4811-8af4-c25ca552b331
+request-id: ecdf27f7-e547-42a8-b4c5-08df55fabb97
+X-MS-Office365-Filtering-Correlation-Id: ecdf27f7-e547-42a8-b4c5-08df55fabb97
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|18002099003|10067099003|261102123227099003|56012099006|261021121427099003|261021123027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	TaRZGiHfJs4rJOUeCgi3TXjzCq5OBpy2XEs78//k4O3HkywpmOCOYX/OQ94J8Y6t9fhedZzKIfpv0mN4QEkv2WTR5qwLq9XySF+XUsNhLeUQ6U9CLNhtUdVb76xIoRFkOGhglG5ZEPhOhnzwxuiYlGhF/ySlzl0zZuKLDY8TbLLF3uKzqjdw9W2crv4n3locl5XowgmWMv+Xs3Whm1lKZ9kBTxta864Zn5B6rLj2ar3pZMictClF9tgK9FXQ4QhUAKRE2NSFvTjXfxtj6JxMMB04gwfR4gHWqmQdKQkSe+Y5e7WXkGDGwO3cYvrbeQj28R1H1ElgB+dpuhvw2VOf2MJbXwjanWKIl1JzJ3MjMgL4O1fYAfj2KHQ0PnEMSDncfwgyz+ee5p2HRHjxAnMOFh/uzWGnTSsX4jl20gkna97t1Gpk6GobnD96edMa/DwrlVV40V9IHHPxQ2w6RN64VbIWpZU+xDySHqW0nET+QzFbRBUohk3ajdUq/OXKVzmpYMyDvy/JIhR+hnPQ+NfK/rpzRq0AQMs+Y/ra7cjcgJQUvSqWBZ0L3CNbpoHRvNI41v18H2Yt8GWFMNYCHlgVaRW0Oy6KwlT9zFNwRt52Lx6dfTBx6eR386P9WgvSRyAsxAQM5MWPzELdH15xj4+sE/oC11CkriHJSUk0qbzHzFY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(18002099003)(10067099003)(261102123227099003)(56012099006)(261021121427099003)(261021123027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?cypGdyCt3DUir5H9MjjNkkliZUnNtVeGooFXQAdgj/hYbzRnhcXq/afr+DKG?=
+ =?us-ascii?Q?KvfmQtUwG1HKQRuFr/8F4lpTj2OTvlmpiKt2JRp4wkgEzvtEFbqyy7NWgx5/?=
+ =?us-ascii?Q?idF2/j+W7JbZOw4jVmgD9jVxEsjDjsrHm8NKX+u/oWZtOCRuSOpzTS7rfOKM?=
+ =?us-ascii?Q?h/nI6+jsi0OlZTEpNlhO9GKy2MNz7WhK3u1TF5hVi0hRjxIjF/OZjOb0GiFj?=
+ =?us-ascii?Q?DD4RPCrfmk0tupmdFZQmvd8j6FCSXV7oubAWXb3FPB8zkfpz3ma44fyQ80gm?=
+ =?us-ascii?Q?+W9YLtUEL13sUKckX+elQaMci+wfv6sZ5eohmqhz8qGf23cmp2v+tNJr56IS?=
+ =?us-ascii?Q?5Aq+ACf6IdVpbXU2BnOV1om1cZs1dJs+meEXZ/hmjxPKkOeAB2FM+OglkYeq?=
+ =?us-ascii?Q?ViBRllLVSkS5G3MaAkiEFuSOaU1t3P7awc0cIBydmW0SnlJcjBqeHYCJkVIn?=
+ =?us-ascii?Q?x4B8o8xsTKF9MlhZo6rL9krYrJUZn0tutscBjuD157vMp4oZXw3sJDc0rcrn?=
+ =?us-ascii?Q?2TJ2zS9GL7yYgqdj6x9FqrzSEkOJP6Zlf9cuCOj9kQzTA/SJQsfroClTZXsM?=
+ =?us-ascii?Q?mOwwAGQ6oSru55iacACTfk6QMw2K8WkNmayBt2oWsP/9KLsl8uuiDAQtoAYA?=
+ =?us-ascii?Q?Jr1xWo75F2S06D6iuTGg8KBJJ/py09whF8AdTUDCgoZhP4Ks+USTsPSeTmj0?=
+ =?us-ascii?Q?If/ssR9lJNdKtTfIgTHQkBZ+DH/ImwD3lP5dk6ChGUKnaUjU1QSGpLdIHg5u?=
+ =?us-ascii?Q?NhgqrNGA1REMgHVvrfKz8qZJg6nvDDwILy+m1WJf0kvlvpJ7br946OYocnSb?=
+ =?us-ascii?Q?9j63l0O0TUiYveAI4J2TykrTrr6ZknWkOsLScP3wemAsvI79E/uG5lOR035i?=
+ =?us-ascii?Q?OUfxC7MYPirC9iV+x5P9RpAD5jKVNvTQZi/8YuiBdySbeaowLsvPiHJixMsY?=
+ =?us-ascii?Q?JGrnPquelvnos3x0QKO4O90B5yc4DCKgjnNEHg+QPR5QRfQWphAxndAqdlSV?=
+ =?us-ascii?Q?UKlfc0Cnpue1mMkbs0epz+l7IzFwDTqX1Mectg0t5hIJX+cXtFc0bwXDIur4?=
+ =?us-ascii?Q?KDt5n1Dxrth6djR2Fr5zO0NVBhA9TXZAcqzSZ7bfsmrgXq2zpl86q29dAAWk?=
+ =?us-ascii?Q?2NK2+s2efF510k1o2Q2G9BbVuTH7tVRDXNOZPrNfS10597OxHKHcg6DzUtdh?=
+ =?us-ascii?Q?jjm8z3+poljPCPeFQ6lQh2CGnQjcJwpeH6ADLIOxo7Iac9z/eUHmtp9Hh3XV?=
+ =?us-ascii?Q?wJGmM5P6Vnq2DZXalQ5QjbpQy67m8A63iV5M37puubbAvCPAvZL5J1qhptKt?=
+ =?us-ascii?Q?pxuMTOIUoQixhyPL4SaP9pUcpyTW3jSxhuCDdfqPFbjF1uc1w6PEzSsUFqxQ?=
+ =?us-ascii?Q?Eq8s6D+wXW2uOhf6SH0z0GYQbBN/PULfHABcwgL8uiMZ38TEw64dbtWty+rN?=
+ =?us-ascii?Q?MRCdQD0oITH/tnekSukcv9cSu3A11NxK1cbtF6dwxkwjSraqRxKRMgh3psbt?=
+ =?us-ascii?Q?Nt7ETJB1eXa70c7BvJXNHKuRZoV2DQIHhE9SzUtKuoKfLkdKBxd+e6TtDHNk?=
+ =?us-ascii?Q?dYOvkKlRgs5C0RcjTwqNR1O1OlfIAbjGbll24OijPJMduaI4QX3mef4HDPMH?=
+ =?us-ascii?Q?ZbQZJUC/WH3dQ1wZRwthW3zxhFJJvR10YKKJHbQ9zQ8Gl/XEiqCi0VnrXuvW?=
+ =?us-ascii?Q?z9hObd47VaJTt2GJkrjHHwHb2CODnKg/jHbXiWdITLbXjvxFWbLc3SI6Y5is?=
+ =?us-ascii?Q?IZmt25XTYA=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ecdf27f7-e547-42a8-b4c5-08df55fabb97
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 13:45:48.9091
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: oduxD+E6W+duIWaG6Dz9r8KPKaPYhMZliWBxb+axfskM2KVpI34T+p3ROceZ7aLvwLM7jCzF+KzIqf1vTvwVZw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10095
 
-This series follows up on a suggestion from the original AD7768 driver
-review [1]. It exposes the modulator frequency as a userspace control
-for the AD7768 and AD7768-4 and derives the power mode from the ranges
-recommended in the datasheet.
+From: Sherry Sun <sherry.sun@nxp.com>
 
-The current driver selects the lowest-noise configuration that supports
-the requested channel sampling rates. Some rates are achievable at
-lower power. For example, with a 32.768 MHz master clock, both fast
-mode at 8.192 MHz with x256 decimation and low power mode at 1.024 MHz
-with x32 decimation give 32 kSPS per channel.
+Commit ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR
+controller") added the "nxp,imx9-memory-controller" compatible to the
+layerscape EDAC driver, but EDAC_LAYERSCAPE still depends only on
+ARCH_LAYERSCAPE || SOC_LS1021A. On i.MX9 kernels the driver therefore
+cannot be selected and the i.MX9 support is unreachable.
 
-This series adds modulator_frequency and modulator_frequency_available.
-With the buffer disabled, userspace selects the device-wide modulator
-frequency in Hz. When buffered capture starts, the driver programs the
-corresponding MCLK divider and power mode.
+Add SOC_IMX9 to the dependency list.
 
-Changing the modulator frequency preserves each channel's decimation
-and updates its sampling rate. The per-channel sampling_frequency_available
-list now covers the selected divider. To request a rate outside that
-list, userspace must first select a suitable modulator frequency.
-
-[1] https://lore.kernel.org/linux-iio/20260722025853.6ca3961d@jic23-huawei/
-
-Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 ---
-Janani Sunil (3):
-      iio: adc: ad7768: Derive power mode from modulator frequency
-      iio: adc: ad7768: Allow selecting the modulator frequency
-      Documentation: ABI: Document AD7768 modulator frequency
+ drivers/edac/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 |  22 ++
- Documentation/iio/ad7768.rst                       |  59 ++--
- MAINTAINERS                                        |   1 +
- drivers/iio/adc/ad7768.c                           | 347 ++++++++++++++-------
- 4 files changed, 304 insertions(+), 125 deletions(-)
----
-base-commit: 04434a1d0f311d76b1f15fa987918b471a0b8c6a
-change-id: 20261204-ad7768-power-mode-d2726d9df10e
-
-Best regards,
---  
-Janani Sunil <janani.sunil@analog.com>
+diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
+index 4c70729..619e983 100644
+--- a/drivers/edac/Kconfig
++++ b/drivers/edac/Kconfig
+@@ -322,7 +322,7 @@ config EDAC_MPC85XX
+ 
+ config EDAC_LAYERSCAPE
+ 	tristate "Freescale Layerscape DDR"
+-	depends on ARCH_LAYERSCAPE || SOC_LS1021A
++	depends on ARCH_LAYERSCAPE || SOC_LS1021A || SOC_IMX9
+ 	help
+ 	  Support for error detection and correction on Freescale memory
+ 	  controllers on Layerscape SoCs.
+-- 
+2.53.0
 
