@@ -1,120 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826151;
-	b=t//Qp217/dyP43ONgDqfWyy2wCgIEc+bRZiVzd0i/VqcYtCMFVtcJVxHaN73Cf7tT7PF
-	 loZzg0hIsauxghvmJL5KwC+zbm7CgetMlD2q64E3R7biUPxa8y/ntLq3B7eb4zU912nkG
-	 ap1SSFLzBF/h6u+LtEoneL444yksoKhqwhsH5ns7/iSBRmKpotpY893sQp7qtKEkxOJWY
-	 UWhXHkiCMXe54OvlM0wk0SPxsPmLbKQS56O8IWmqmPWR6+nZ+xrs8FMF3sdiEmVSPOOc8
-	 3cFGL/THeSeen/WiRwB+zWPP0dqs3rOu1Uvu3OJ5sEDpZrFqIrgHN6ypngLutlL99QQ==
+	t=1796826154;
+	b=fF5JHXhJ5W5ZpE7IU/W88QZ55/43w0IfQhjrDFjRmVVltgRj/omrNo/VXHLIpMd9SPfR
+	 1GqS13bx9MtxvGOPsaA5gWR5Dqvx2+65vdYw9ZFgGr5vvvHY1aOxYdZmy4ZtyyM0Vl1nU
+	 loi9I1PCqbgxxXd9bCR/l2Hz19LaQ+9QJFo8yq+F+yqXREJYqHqaoTndOGxnchpzFxp20
+	 57kySe05R+OPWPo8JdbSAE0dWigDR62ki5TlD45pDm946MbScSz3N31tCJ11XZEs7oxof
+	 NmZL14itTPQgpExBqnrwCtKFaKNMl/Bk9VqxjkKrNGQ7nyXT71IABGYh8rtSmBDv4Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826151;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=eziAntuN32Mz7hJwpsoAI/06peGNtjcsbaJVeb+k04w=;
-	b=xRU/axJ6vk1k/jiE1rek2QzGZwMHUbK8WLyHZkxVjn2Cd4HnB/pKyNmK++jltqXhOLXi
-	 U3fUiY4iLNRVjGdw8aRIdXp0fZo9TzieaeuQv18wptPfKR69SIcK6X6QR5ZY0HCWQxyvm
-	 3qkC4OALKg9d5UCwqS2+/rRFUMdCDDfCclFito8gYfSCoOI9FfYP768+xOHqAixBqx91d
-	 gdWAWDt5z/VTLhNuwabUA6FC2kTESuj69pMwx0jxgYRGWBWUG1quW2aCbCtTg9N/DwAej
-	 FVuUhaHPvhVMFcLiYCXpdJubExv0yo0e9TCxHlSshTR1oitA5vQSs2Oho+xeAXaK6xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826154;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=y77LfcdfgBJNfQrNgmRdt1LDvV0hHikr3HV6xnTREHI=;
+	b=vPSh5vGHnf+HN66KlBwmPUrAQDI726RmDkkC4sYzjRrhVrOJJlPPmaotcYdBp8qjpcCB
+	 iryc06gQygDqARk7hyg2TcKGYiW9z5InUz/b/hCHtKeWW2PfLqcdRL9lI5U4BGoiiY5Hc
+	 XAkLesENyUA2/ILMmSaoky5kDyEBcVSMUnGxuupL2dPN1KUaRLjFv4AG8thHHmposB+Gw
+	 yM7s3cG1cbztfJJoauW+Reb68F2YYVp8zY7VCOJaFNjgs2ZHcMM/o5qE44/v3DC6HEDJP
+	 X98sgZH0PSCq5I9UkxivPy8Xft7WjEkqhRHdZD855vMZXd7U2T0T9inbp9dyIvMoZ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="BjQ9h/oK";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CmRsPkpP;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jmMGCDyy;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB834606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:22:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB834606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1B9606A69F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D1B9606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BjQ9h/oK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CmRsPkpP
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASREs3665745
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 14:22:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=eziAntuN32M
-	z7hJwpsoAI/06peGNtjcsbaJVeb+k04w=; b=BjQ9h/oKtTc3v9HvQ/geZx1s0C5
-	XqujUa7mivG2UTgZffk7wLrLXPDbK4CWeiRiOwkHYAKKwN81lWsBjTSGb/b2HiKp
-	Eo/qCpgnA9paQ/fImiLCQ/+i3ZuH41ZdoVEJw3Bpzd3FQNnXcsyhsf8CJPJgtIj4
-	JycRSKKIz/3b2tkowL/TSYuhjDJ6k7cOrXZMvwCdm7U5aocc7Pc8uHb9tIwWW8EP
-	welwzLtFI430IarsT4bQvhp3Jhhxwo3JrCgfYHofjolLgVOE6Ft8OYp8yZJOnaFq
-	KdUoVzTAl+dWHMC40AXNQL9mB7FzcQ3u4O34wyOTNSbOVw/ZNuWSR05LWaQ==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9ab0pr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:22:29 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f040c6e0ceso8603975ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:22:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jmMGCDyy
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b542ebfbf1so217448a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:22:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796826148; x=1797430948; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eziAntuN32Mz7hJwpsoAI/06peGNtjcsbaJVeb+k04w=;
-        b=CmRsPkpPIARmKQfzYY0viC81FO5+CQ7x2mUjEu0jXaC4d5wuRdtKqd0g1jEGDT27tr
-         KkVPQVjCZFcOAM+0P3rSclt/RxcmBQAsOTUpYMwHLVarsPt+Al13QGG+GOfp0Xj25Ja4
-         7w0eq4CaELhC1nIm0yowZYB7O45sfTo2gyvRzf25m1hBu8SKODx4oKoAFeFeUSiPt7yf
-         KmIIkxeYZ0eJqGpkTsZzAJtrQcH8U4KNCgkuA0ZU4ZPrIrF0MjwCvkkqofFcJrezgZLz
-         62brmeo/hedagJ7wu7+VYKiiFx4OSouoDEztqzjAw1Kqnc10ojQGc/wku9hRPuUzfzsp
-         XGew==
+        d=gmail.com; s=20260707; t=1796826153; x=1797430953; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y77LfcdfgBJNfQrNgmRdt1LDvV0hHikr3HV6xnTREHI=;
+        b=jmMGCDyyMfz+uXachCt/aKsP3u6RLQ0wBdo5tGL9NsPKCb1EQS48LgOgnDXMytY5lD
+         jNIMYfgaB9zJurpg1BJZ9grDzdnXzTi+B4JzlheurgNiwhSwjwqK/hAOVy+3FirlNTRT
+         v5RqaaTAnkoDq32MUIyRDEkCDLGW2Hq4WWzj7ckP0uuGCoKc13aKADwVKkI0qeYzSFjd
+         9ujA56i6up2XXakRk/7Ol696J5Iot4Sur2cOZzvgZYAIgZTk/fS51Fz1ZPEsi0FbDhya
+         j8fjjLTVRqRXMxqJNfNQvFohZARBNT1eEtN7c+3cqv4RwJczLJFPDEMXOKbthrKhd3Uz
+         HerQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826148; x=1797430948;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eziAntuN32Mz7hJwpsoAI/06peGNtjcsbaJVeb+k04w=;
-        b=OQsQv2KzRgEmHuYZGsRUUcKzTPzZLULsfwjHvAwldXTPv83JL/ee2k6R6VzXwd6Wi3
-         t9Cyhpwn3rWdhkZ+Wj78jkKbV8Hq1KxwwClI7EFs+2ds8OME+utqgycGIen/H0vdRYvi
-         iqKhw4vLdhPAYBXXy7+PRBcGrd31qRdaJ3n1yOM/e9Hf+JsjViA/yQUGJ8NDUQZG3QVX
-         gbeVGHZ4viVFHhMEqtRdKjYMxE9ad2a4Y8G4RojbxYYiDaN0KLjyHOlx4mtLVoxbJ3iW
-         aJx6ruxfmYt+QYrWgPk9OqDwz712CRxXZUhWE1GIyUhGKIudghZhdpZBpaV505QESkfg
-         54dA==
-X-Forwarded-Encrypted: i=1; AL+hErFunlnhv62fjwVqlgqTwowSpO39VR4PX818oUEpHPX6ZXGA0PRYbUrdyllIDT068Jol9TEy4bmVf4K2PM4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEySxpqmTFupKOfG+TFiTEq+BTO3mN+HrFq+QP0smw1nWDJtde0
-	eQTIvPK+DOIC8Hd8mlVMRfZ4AfPTt9nDKO4S0vhrR29mvuN6AAazwaHM6NxPg6Fqw8fXB24hxln
-	kDVuAGmBL0BzDKsf8gV+sCvK8tZZQRoILAuD4ziAezIm2oFRZdkIj2BbloPrGcQ3qZT0=
-X-Gm-Gg: AZFdTZdZqK91oDHZnyz+k5nJJIKlCM/rllS8G5fgQE5sLOOR1/xNsIwxGCuvJtMQKzt
-	F1QbQM6J3kjGaYj77MbC6fMF+S+Oj6ppwlh+HTA611juNQuvQ+FMcbC6XVRhJENIefyCCJuKLy5
-	g1zDJqrdPx1ROOFd0I9Il/BpiEZyr1/KRb0lUMXYKS/yvgVQ/0WLtjBvcmo4ifVxdq3Ac1f2TYq
-	cVjvzfoN80SrnnAHF8LQAn3HRIR2Qf+4phisJJOmtbwatjPCgH5DiVDXs13unfhvtZ5nV/kKcXl
-	CU+kOqXVQOJTeeIMjDZgXgRieUlmgF2dXIFJdrAtFP/dcaYOYXfmnc6qX3/FsonTs7SL6pwRvlw
-	BhS+Al0Bg+F/5u9lV7K1chN/uhGfyty1v7P/jjejoIPfsgKmJPzoBgpictjOZg0cxMhd0mZJJJG
-	HBzX/H1A==
-X-Received: by 2002:a17:903:324d:b0:2e8:3d48:4d80 with SMTP id d9443c01a7336-2f42c436158mr28562415ad.45.1796826148113;
-        Wed, 09 Dec 2026 06:22:28 -0800 (PST)
-X-Received: by 2002:a17:903:324d:b0:2e8:3d48:4d80 with SMTP id d9443c01a7336-2f42c436158mr28561965ad.45.1796826147486;
-        Wed, 09 Dec 2026 06:22:27 -0800 (PST)
-Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm17421915ad.26.2026.12.09.06.22.23
+        d=1e100.net; s=20260707; t=1796826153; x=1797430953;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y77LfcdfgBJNfQrNgmRdt1LDvV0hHikr3HV6xnTREHI=;
+        b=BLvBrVKH/uY/Fl73oEeZFko8QVY1ra5ePqXdUWYHEqfcTf/NYm/GGkju8b4wKU5/UG
+         ad9Y2egx2CWHMRDsvAJBtgoM3DujXKTVEBkyu+oPIeifqgDZgUvIF4U2iBvl6czY/Ke+
+         kIMJJ5GZhGFaCR0TLQIF7oQtFlH5tmXaH7fdlu0R2EZ/Eal60CTwUVo9Bkems9lAFn/h
+         yRqFHk2LD1n3FOciZruhiGnTexBj2yDdPHMvfuH3n9ts25c7ZMoJrlTlDlV7j7WZJljT
+         zB+8+1yob9SUKrYNGkRVwfNainnWpewxWUVloT2wipujSfFLHCT4bJNBM/T6eDsOwQv0
+         EPvA==
+X-Forwarded-Encrypted: i=1; AL+hErElI2DPOtYun1c0yPEz6UzmX0T6w/Wu+2EZZbJcyC4AH37FJIVzqiq7hI4/Qu8OtudOjJvzVUO8qSRI/ew=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGb4IufHym+F+qaq2GvWDLVb9zZnFY9PbqXfpR/4scH5EQDwcC4
+	zV1UZrbgFpZ28QL0Qb9qGzqHny0rp+VSvkjY926u2Asf7VldeccrRF+q
+X-Gm-Gg: AZFdTZd2eVNuI1wRkufmUBty4e2vDrAEqSlVtym+PM7D2N+AAzrkthDeDrX3HFLXhgt
+	ozcMVuajWO/LU5Gwvz88LWCAK96ddAqloC7xO2uBotfYpfzuiUVqpKzMldBGUIJUZq36oWSW9vu
+	aGZ5H8RdX/lhv9oS5ccL9062CrotVVFQLaKplbnvk6FZo81J3E4ZrX6OxqGKrpkF0rfEKsWEYIq
+	lT1gb6eGtRlWctHflm7ujvDbZNVqAQCWU4GeKdf6SlgrfyX3SHu0CA3r3w6KsgkuO4E4Fg0K9Uc
+	LAelF2Nfs1JVQLL2tyhribIYpNA9+uK7WGcC8t8Rp7R2kM1LgjbtDwynG6dHvlv6VnzMB4IxalP
+	n9OxM9skbPffFFJtNa1km/oq4SweA9/GVG0e6uNIRfZ5Dgc11gGIZvqSs+H1lJ1wlksypaUnWT/
+	2Jlnid/QvgVjJLmyFqvRR7wPRblL429w158dGXaDW/Kwu6eCyLoLkJgRZud7t3F0rKPnycrgjpy
+	XJ/4fokyBmkuYi6atpt+UBHohRZBvcsE1JkPoNOhqsVdV6Vr/TakqXS+TNZv+0ZKCUhhBdyPnQX
+	2cj8lsPJFvRA+nL24ofxgUF2U8wbYIN5xzfgiU+n
+X-Received: by 2002:a17:90b:5410:b0:3b3:b636:763c with SMTP id 98e67ed59e1d1-3b86f6b8849mr3245769a91.22.1796826153381;
+        Wed, 09 Dec 2026 06:22:33 -0800 (PST)
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3fdf46sm17606325ad.69.2026.12.09.06.22.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:22:27 -0800 (PST)
-From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-To: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-        krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
-        krzysztof.kozlowski@oss.qualcomm.com, robh@kernel.org,
-        conor+dt@kernel.org, krzk+dt@kernel.org, p.zabel@pengutronix.de,
-        wesley.cheng@oss.qualcomm.com
-Subject: [PATCH v6 6/7] usb: dwc3: qcom: Support firmware-managed resource states for power management
-Date: Wed,  9 Dec 2026 19:51:51 +0530
-Message-Id: <20261209142152.3389756-7-faisal.hassan@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
-References: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
+        Wed, 09 Dec 2026 06:22:32 -0800 (PST)
+From: Yingjie Wang <flashhhhha@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Song Liu <song@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Xianying Wang <wangxianying546@gmail.com>,
+	linux-perf-users@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf/core: Lower the perf_event_max_stack limit
+Date: Wed,  9 Dec 2026 22:22:21 +0800
+Message-ID: <20261209142221.174832-1-flashhhhha@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,465 +108,101 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b196425 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=E4PWLy23ICGMF0Juu78A:9 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-ORIG-GUID: CXQ9i2EHdcXbviFamsjafpWeytmWpZo9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX3t8PmtFYmHta
- AXBcwI7hLkWbPvfNljNY2mvjBVk6x1RwQirIRTOZGzxuuwvWADIRR8SYaI8thoRJ7zX17N+9nIl
- 6TdpyREdOYmZMeyun2IzTPWnhU6e+dnj/grOIXprliE+6gazTyb2Mp8fmYcoy3P6mWkS1q/8K04
- gSedc05OyP8WEDQzJ3NAbtEH1NGAJ5gSshFk7cbH4Oj6tf633wn11VbULaem3aZx/PCbd+lZXDW
- nriRy/crPN/K6Ahxx0WXvz60ZjsHhod0l1uhmWW9Sf4zyui1c/dycz9ZKOMfCk0EIohV4/uE8x0
- BFUW9bjiaPPyWu8gBDF8vg0f5bevskRyoWlcnTUrxkTKmNOoRavOYV0lGJj6xgmp82jPYRUGyku
- xmA0ADmkzmgaTQUhlxKYSIbTh3ln88mL+jnujoWb31QFF054mkcN2kgkUby7xDOk0+miwXR1e+N
- pn9jF3Wz2G6Ho6l5u6Q==
-X-Proofpoint-GUID: CXQ9i2EHdcXbviFamsjafpWeytmWpZo9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX1ygHFQ55T++G
- Y6BdXmUx0H/ejxfY0RkEjCAuCYX9usM/w+QPaqJ+7YII76tQx7cDHneB70mXrzCGoM6lwhy3t6q
- x8oXLXNkCN7hWuj0/xStN6uT98hvY90=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
 
-Add support for firmware-managed resource handling in the Qualcomm
-DWC3 USB controller driver. On platforms such as SA8255P, controller
-resources are abstracted and managed collectively by firmware, and are
-exposed to Linux through SCMI-backed power domains.
+kernel.perf_event_max_stack accepts values up to 640 * 1024, but values
+that large cannot work.
 
-On SA8255P, resources such as clocks, regulators, resets, TLMM and
-interconnects are controlled by firmware. The driver communicates with
-firmware through two power domains:
+The per-CPU callchain buffers are sized from the sysctl and allocated
+with kmalloc_node(): PERF_NR_CONTEXTS entries of
+(1 + max_stack + max_contexts_per_stack) u64 each.  With 4K pages and
+the default MAX_PAGE_ORDER and perf_event_max_contexts_per_stack, any
+value above 131063 makes this larger than KMALLOC_MAX_SIZE.  The first
+callchain event or BPF stack map then triggers a warning and fails with
+-ENOMEM:
 
-  - "power": controls power supply (GDSC) to the USB controller
-  - "bus": controls clocks and interconnects used for data transfer.
-    Register accesses through the controller require the "power"
-    domain to be enabled.
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x134/0x180
+  Call Trace:
+   __kmalloc_large_node_noprof+0x20/0x120
+   __kmalloc_node_noprof+0x586/0x750
+   get_callchain_buffers+0x244/0x4e0
+   perf_event_alloc+0x2db0/0x5830
+   __do_sys_perf_event_open+0x6e9/0x2de0
+   do_syscall_64+0x116/0x630
 
-The clock and interconnect handling in the suspend, resume, probe and
-remove paths is moved behind dwc3_qcom_resources_enable() and
-dwc3_qcom_resources_disable(). They enable or disable the clocks and
-interconnect paths on existing platforms, and vote the two domains on
-or off when the resources are firmware-managed. The interconnect paths
-are not requested for firmware-managed platforms.
+Values above U16_MAX are broken even when the allocation succeeds.
+perf_event_attr::sample_max_stack is a __u16, and the sysctl value it
+takes as a default is truncated: 65541, for example, makes callchains
+stop after 5 frames.  Below that, perf_event_header::size is a u16 as
+well, so a sample cannot carry much more than 8k callchain entries.
+With a deeper user stack the size wraps, only a few bytes are reserved
+in the ring buffer, and the rest of the callchain is written past them.
 
-The domains are voted on and off directly through runtime PM, whose
-usage counting keeps each domain enabled for as long as it is required;
-the driver does not attempt to track or infer any aggregate device power
-state, nor does it assume what state firmware or the bootloader left the
-domains in before probe.
+Limit the sysctl to the largest number of frames that fits in a sample
+holding only the callchain and PERF_MAX_CONTEXTS_PER_STACK context
+entries, which is 8181.  That is still well above the 1024+ frame stacks
+that motivated the sysctl, and keeps the per-CPU buffers below 300 KiB
+even with perf_event_max_contexts_per_stack at its maximum of 1000.
+Larger values are now rejected with -EINVAL.  BPF stack maps and
+bpf_get_stack() are bounded by the same sysctl and get the same limit.
 
-Runtime suspend/resume vote only the "bus" domain, since the "power"
-domain must remain enabled for hardware accesses that can occur while
-runtime suspended. System suspend/resume vote both domains.
-
-If system suspend is entered while the device is already runtime
-suspended, only the "power" vote is still held, so system suspend
-drops just that one. System resume then votes both domains back on,
-which keeps the votes balanced across the cycle.
-
-The domains are attached with devm_pm_domain_attach_list() and
-PD_FLAG_NO_DEV_LINK, because runtime suspend and system suspend require
-different supplier states. Runtime suspend releases only the "bus"
-domain while retaining the "power" domain, whereas system suspend
-releases both domains. Ordinary device-links would couple both
-suppliers to the same consumer runtime PM state and therefore cannot
-express the required policy. The driver consequently manages the
-runtime PM references for the attached domains explicitly.
-
-pm_runtime_put_sync() drops the domain usage count even when it
-returns an error, so failures to vote a domain off are only reported.
-Failing suspend on them would leave the driver thinking the votes are
-still held and unbalance the next resume/suspend pair.
-
-Enable firmware-managed resource handling for the "qcom,sa8255p-dwc3"
-compatible while maintaining backward compatibility with existing
-platforms that use direct resource control.
-
-The probe error path now disables the resources through the common
-helper, which also disables the interconnect paths. Clear the path
-handles when dwc3_qcom_interconnect_init() fails, so the unwind does not
-touch handles that were already released or never obtained.
-
-Co-developed-by: Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-Signed-off-by: Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-Co-developed-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
-Signed-off-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
-Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
+Fixes: c5dfd78eb798 ("perf core: Allow setting up max frame stack depth via sysctl")
+Reported-by: Xianying Wang <wangxianying546@gmail.com>
+Closes: https://lore.kernel.org/all/CAOU40uAHO9-59HB2VmCBfC5OiNg3BZBd-32jphtRd-nkvhD6Dg@mail.gmail.com/
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
 ---
- drivers/usb/dwc3/dwc3-qcom.c | 244 +++++++++++++++++++++++++++++++----
- 1 file changed, 222 insertions(+), 22 deletions(-)
+Peter suggested a limit near 8k in the report thread [1].  The exact
+value comes from the sample size, so that a callchain-only sample at the
+limit still fits; a round 8192 would not.
 
-diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index 7ce007085e68..fa4a410ab7e7 100644
---- a/drivers/usb/dwc3/dwc3-qcom.c
-+++ b/drivers/usb/dwc3/dwc3-qcom.c
-@@ -13,6 +13,7 @@
- #include <linux/kernel.h>
- #include <linux/interconnect.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_domain.h>
- #include <linux/phy/phy.h>
- #include <linux/usb/of.h>
- #include <linux/reset.h>
-@@ -72,6 +73,7 @@ struct dwc3_qcom_port {
+Tested on tip perf/core 9ab83cacdf4c in QEMU (x86_64, KASAN, lockdep).
+Before the patch, 131064 triggers the warning above, 65541 truncates
+callchains to 5 frames, and 8191 with a 9000-frame user stack produces
+samples whose header.size is 16.  With the patch these writes fail with
+-EINVAL, and 8181 with the same stack gives correctly sized samples.
+The default value, 8181 with perf_event_max_contexts_per_stack at 1000,
+and a BPF stack trace map with 8181-frame values work in both kernels.
+
+Ian's BUILD_ID_OFFSET series [2] sizes more per-CPU buffers from the
+same sysctl, so the lower limit applies to those as well.
+
+[1] https://lore.kernel.org/all/20251126111921.GU4067720@noisy.programming.kicks-ass.net/
+[2] https://lore.kernel.org/all/20261125005108.1020003-6-irogers@google.com/
+
+ kernel/events/callchain.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/events/callchain.c b/kernel/events/callchain.c
+index 9d24b6e0c91f..b952494e9680 100644
+--- a/kernel/events/callchain.c
++++ b/kernel/events/callchain.c
+@@ -22,7 +22,14 @@ struct callchain_cpus_entries {
  
- struct dwc3_qcom_priv_data {
- 	bool power_lost_in_suspend;
-+	bool fw_managed;
- };
- 
- struct dwc3_qcom {
-@@ -95,10 +97,26 @@ struct dwc3_qcom {
- 	bool			has_eusb2_phy;
- 
- 	bool			power_lost_in_suspend;
-+
-+	bool			fw_managed;
-+	struct dev_pm_domain_list *pd_list;
-+};
-+
-+/* Firmware-managed power domains, indexed in pd_list->pd_devs[] */
-+enum dwc3_qcom_pd {
-+	DWC3_QCOM_PD_POWER,
-+	DWC3_QCOM_PD_BUS,
-+	DWC3_QCOM_NUM_PD,
-+};
-+
-+static const char * const dwc3_qcom_pd_names[] = {
-+	[DWC3_QCOM_PD_POWER]	= "power",
-+	[DWC3_QCOM_PD_BUS]	= "bus",
- };
- 
- static const struct dwc3_qcom_priv_data sa8255p_dwc3_qcom_priv_data = {
- 	.power_lost_in_suspend	= true,
-+	.fw_managed		= true,
- };
- 
- #define to_dwc3_qcom(d) container_of((d), struct dwc3_qcom, dwc)
-@@ -172,6 +190,164 @@ static int dwc3_qcom_interconnect_disable(struct dwc3_qcom *qcom)
- 	return ret;
- }
- 
+ int sysctl_perf_event_max_stack __read_mostly = PERF_MAX_STACK_DEPTH;
+ int sysctl_perf_event_max_contexts_per_stack __read_mostly = PERF_MAX_CONTEXTS_PER_STACK;
+-static const int six_hundred_forty_kb = 640 * 1024;
 +/*
-+ * Firmware-managed resources
-+ *
-+ * Firmware owns the clocks, interconnects and GDSC and exposes them as two
-+ * power domains:
-+ * - DWC3_QCOM_PD_POWER ("power"): the GDSC supplying the controller
-+ * - DWC3_QCOM_PD_BUS ("bus"): clocks and interconnects, which also need
-+ *   "power" to be on for register accesses to succeed
-+ *
-+ * The domains are voted directly from the PM callbacks. The driver does not
-+ * mirror the aggregate state, as the real state lives in firmware.
++ * The size of a sample is limited by the u16 perf_event_header::size.  Allow
++ * at most as many frames as fit in a sample that holds only the callchain
++ * and PERF_MAX_CONTEXTS_PER_STACK context entries.
 + */
-+
-+/**
-+ * dwc3_qcom_domain_attach() - Attach power domains
-+ * @qcom: Pointer to the dwc3_qcom structure
-+ *
-+ * Attaches power domains for firmware managed resource handling. The
-+ * domains are detached automatically when the driver is unbound.
-+ * Returns 0 on success, negative error code on failure.
-+ */
-+static int dwc3_qcom_domain_attach(struct dwc3_qcom *qcom)
-+{
-+	struct dev_pm_domain_attach_data pd_data = {
-+		/* Runtime and system suspend need different supplier states */
-+		.pd_flags	= PD_FLAG_NO_DEV_LINK,
-+		.pd_names	= dwc3_qcom_pd_names,
-+		.num_pd_names	= DWC3_QCOM_NUM_PD,
-+	};
-+	struct device *dev = qcom->dev;
-+	int ret;
-+
-+	ret = devm_pm_domain_attach_list(dev, &pd_data, &qcom->pd_list);
-+	if (ret != pd_data.num_pd_names) {
-+		dev_err(dev, "domain attach failed (%d)\n", ret);
-+		return ret < 0 ? ret : -ENODEV;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * dwc3_qcom_power_domain_put() - Vote the power domain off
-+ * @qcom: Pointer to the dwc3_qcom structure
-+ *
-+ * pm_runtime_put_sync() drops the usage count even on error, so only warn.
-+ * Failing the caller would make it think the vote is still held and
-+ * unbalance the next get/put pair.
-+ */
-+static void dwc3_qcom_power_domain_put(struct dwc3_qcom *qcom)
-+{
-+	int ret;
-+
-+	ret = pm_runtime_put_sync(qcom->pd_list->pd_devs[DWC3_QCOM_PD_POWER]);
-+	if (ret < 0)
-+		dev_warn(qcom->dev, "failed to disable power domain: %d\n", ret);
-+}
-+
-+/**
-+ * dwc3_qcom_domains_get() - Vote the firmware-managed domains on
-+ * @qcom: Pointer to the dwc3_qcom structure
-+ * @bus_only: If true, leave the power domain untouched and only vote bus
-+ *
-+ * Each call must be paired with dwc3_qcom_domains_put() using the same
-+ * @bus_only. Runtime PM usage counting keeps a domain on for as long as it
-+ * is needed, regardless of the state firmware left it in.
-+ * Returns 0 on success, negative error code on failure.
-+ */
-+static int dwc3_qcom_domains_get(struct dwc3_qcom *qcom, bool bus_only)
-+{
-+	struct device *power_dev = qcom->pd_list->pd_devs[DWC3_QCOM_PD_POWER];
-+	struct device *bus_dev = qcom->pd_list->pd_devs[DWC3_QCOM_PD_BUS];
-+	int ret;
-+
-+	if (!bus_only) {
-+		ret = pm_runtime_resume_and_get(power_dev);
-+		if (ret) {
-+			dev_err(qcom->dev, "failed to enable power domain: %d\n", ret);
-+			return ret;
-+		}
-+	}
-+
-+	ret = pm_runtime_resume_and_get(bus_dev);
-+	if (ret) {
-+		dev_err(qcom->dev, "failed to enable bus domain: %d\n", ret);
-+		if (!bus_only)
-+			pm_runtime_put_sync(power_dev);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * dwc3_qcom_domains_put() - Vote the firmware-managed domains off
-+ * @qcom: Pointer to the dwc3_qcom structure
-+ * @bus_only: If true, leave the power domain untouched and only vote bus
-+ *
-+ * Bus is released before power, as bus accesses need power to be on.
-+ */
-+static void dwc3_qcom_domains_put(struct dwc3_qcom *qcom, bool bus_only)
-+{
-+	int ret;
-+
-+	ret = pm_runtime_put_sync(qcom->pd_list->pd_devs[DWC3_QCOM_PD_BUS]);
-+	if (ret < 0)
-+		dev_warn(qcom->dev, "failed to disable bus domain: %d\n", ret);
-+
-+	if (!bus_only)
-+		dwc3_qcom_power_domain_put(qcom);
-+}
-+
-+/**
-+ * dwc3_qcom_resources_enable() - Enable clocks and interconnect, or vote domains on
-+ * @qcom: Pointer to the dwc3_qcom structure
-+ * @bus_only: Firmware-managed only: leave the power domain untouched
-+ *
-+ * Returns 0 on success, negative error code on failure.
-+ */
-+static int dwc3_qcom_resources_enable(struct dwc3_qcom *qcom, bool bus_only)
-+{
-+	int ret;
-+
-+	if (qcom->fw_managed)
-+		return dwc3_qcom_domains_get(qcom, bus_only);
-+
-+	ret = clk_bulk_prepare_enable(qcom->num_clocks, qcom->clks);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = dwc3_qcom_interconnect_enable(qcom);
-+	if (ret)
-+		dev_warn(qcom->dev, "failed to enable interconnect: %d\n", ret);
-+
-+	return 0;
-+}
-+
-+/**
-+ * dwc3_qcom_resources_disable() - Undo dwc3_qcom_resources_enable()
-+ * @qcom: Pointer to the dwc3_qcom structure
-+ * @bus_only: Firmware-managed only: leave the power domain untouched
-+ */
-+static void dwc3_qcom_resources_disable(struct dwc3_qcom *qcom, bool bus_only)
-+{
-+	int ret;
-+
-+	if (qcom->fw_managed) {
-+		dwc3_qcom_domains_put(qcom, bus_only);
-+		return;
-+	}
-+
-+	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
-+
-+	ret = dwc3_qcom_interconnect_disable(qcom);
-+	if (ret)
-+		dev_warn(qcom->dev, "failed to disable interconnect: %d\n", ret);
-+}
-+
- /**
-  * dwc3_qcom_interconnect_init() - Get interconnect path handles
-  * and set bandwidth.
-@@ -184,10 +360,16 @@ static int dwc3_qcom_interconnect_init(struct dwc3_qcom *qcom)
- 	struct device *dev = qcom->dev;
- 	int ret;
++static const int max_stack_limit =
++	(U16_MAX - sizeof(struct perf_event_header) - sizeof(u64)) /
++	sizeof(u64) - PERF_MAX_CONTEXTS_PER_STACK;
  
-+	/* Interconnects are managed by firmware */
-+	if (qcom->fw_managed)
-+		return 0;
-+
- 	qcom->icc_path_ddr = of_icc_get(dev, "usb-ddr");
- 	if (IS_ERR(qcom->icc_path_ddr)) {
--		return dev_err_probe(dev, PTR_ERR(qcom->icc_path_ddr),
--				     "failed to get usb-ddr path\n");
-+		ret = dev_err_probe(dev, PTR_ERR(qcom->icc_path_ddr),
-+				    "failed to get usb-ddr path\n");
-+		qcom->icc_path_ddr = NULL;
-+		return ret;
- 	}
- 
- 	qcom->icc_path_apps = of_icc_get(dev, "apps-usb");
-@@ -222,6 +404,9 @@ static int dwc3_qcom_interconnect_init(struct dwc3_qcom *qcom)
- 	icc_put(qcom->icc_path_apps);
- put_path_ddr:
- 	icc_put(qcom->icc_path_ddr);
-+	/* Leave no stale handles for the error unwind to disable */
-+	qcom->icc_path_ddr = NULL;
-+	qcom->icc_path_apps = NULL;
- 	return ret;
- }
- 
-@@ -391,7 +576,7 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, pm_message_t msg)
+ static inline size_t perf_callchain_entry__sizeof(void)
  {
- 	bool wakeup = dwc3_qcom_wakeup_enabled(qcom, msg);
- 	u32 val;
--	int i, ret;
-+	int i;
- 
- 	if (qcom->is_suspended) {
- 		/*
-@@ -401,6 +586,15 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, pm_message_t msg)
- 		 */
- 		if (dwc3_qcom_is_host(qcom) && !wakeup)
- 			dwc3_qcom_disable_interrupts(qcom);
-+
-+		/*
-+		 * Runtime suspend dropped only the bus domain. System suspend
-+		 * must drop the power domain too, so that system resume, which
-+		 * votes both domains back on, stays balanced.
-+		 */
-+		if (qcom->fw_managed && !PMSG_IS_AUTO(msg))
-+			dwc3_qcom_power_domain_put(qcom);
-+
- 		return 0;
- 	}
- 
-@@ -417,11 +611,9 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, pm_message_t msg)
- 					i + 1);
- 		}
- 	}
--	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
- 
--	ret = dwc3_qcom_interconnect_disable(qcom);
--	if (ret)
--		dev_warn(qcom->dev, "failed to disable interconnect: %d\n", ret);
-+	/* Runtime suspend keeps power voted on; system suspend drops both. */
-+	dwc3_qcom_resources_disable(qcom, PMSG_IS_AUTO(msg));
- 
- 	/*
- 	 * The role is stable during suspend as role switching is done from a
-@@ -472,13 +664,10 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, pm_message_t msg)
- 	if (dwc3_qcom_is_host(qcom) && wakeup)
- 		dwc3_qcom_disable_interrupts(qcom);
- 
--	ret = clk_bulk_prepare_enable(qcom->num_clocks, qcom->clks);
--	if (ret < 0)
--		return ret;
--
--	ret = dwc3_qcom_interconnect_enable(qcom);
-+	/* Runtime resume re-votes bus only; system resume votes both. */
-+	ret = dwc3_qcom_resources_enable(qcom, PMSG_IS_AUTO(msg));
- 	if (ret)
--		dev_warn(qcom->dev, "failed to enable interconnect: %d\n", ret);
-+		return ret;
- 
- 	/* Clear existing events from PHY related to L2 in/out */
- 	for (i = 0; i < qcom->num_ports; i++) {
-@@ -758,8 +947,10 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
- 	qcom->dev = &pdev->dev;
- 
- 	priv_data = of_device_get_match_data(dev);
--	if (priv_data)
-+	if (priv_data) {
- 		qcom->power_lost_in_suspend = priv_data->power_lost_in_suspend;
-+		qcom->fw_managed = priv_data->fw_managed;
-+	}
- 
- 	qcom->resets = devm_reset_control_array_get_optional_exclusive(dev);
- 	if (IS_ERR(qcom->resets)) {
-@@ -767,10 +958,16 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
- 				     "failed to get resets\n");
- 	}
- 
--	ret = devm_clk_bulk_get_all(&pdev->dev, &qcom->clks);
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "failed to get clocks\n");
--	qcom->num_clocks = ret;
-+	if (!qcom->fw_managed) {
-+		ret = devm_clk_bulk_get_all(&pdev->dev, &qcom->clks);
-+		if (ret < 0)
-+			return dev_err_probe(dev, ret, "failed to get clocks\n");
-+		qcom->num_clocks = ret;
-+	} else {
-+		ret = dwc3_qcom_domain_attach(qcom);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	ret = reset_control_assert(qcom->resets);
- 	if (ret) {
-@@ -786,9 +983,12 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
--	ret = clk_bulk_prepare_enable(qcom->num_clocks, qcom->clks);
--	if (ret < 0)
-+	/* Takes the votes whatever state firmware or the bootloader left */
-+	ret = dwc3_qcom_resources_enable(qcom, false);
-+	if (ret) {
-+		reset_control_assert(qcom->resets);
- 		return ret;
-+	}
- 
- 	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
- 	if (!r) {
-@@ -877,7 +1077,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
- 	dwc3_core_remove(&qcom->dwc);
- clk_disable:
- 	reset_control_assert(qcom->resets);
--	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
-+	dwc3_qcom_resources_disable(qcom, false);
- 
- 	return ret;
- }
-@@ -892,7 +1092,7 @@ static void dwc3_qcom_remove(struct platform_device *pdev)
- 
- 	dwc3_core_remove(&qcom->dwc);
- 	reset_control_assert(qcom->resets);
--	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
-+	dwc3_qcom_resources_disable(qcom, false);
- 	dwc3_qcom_interconnect_exit(qcom);
- 
- 	pm_runtime_put_noidle(qcom->dev);
+@@ -308,7 +315,7 @@ static const struct ctl_table callchain_sysctl_table[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= perf_event_max_stack_handler,
+ 		.extra1		= SYSCTL_ZERO,
+-		.extra2		= (void *)&six_hundred_forty_kb,
++		.extra2		= (void *)&max_stack_limit,
+ 	},
+ 	{
+ 		.procname	= "perf_event_max_contexts_per_stack",
+
+base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
 -- 
-2.34.1
+2.43.0
 
