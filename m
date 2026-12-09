@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821892;
-	b=vbi8/KmA4Fx/wcV8Y/i44alFZc5elq88NRyCjtXlkc7gHBManydo95VynMv9/Q/jk3ZL
-	 pvH1+QMukGYtpqeK+C5RIEQk+alCCKedgKQOOoGY3dQIlakb4gxbAM/mGYsqsnfBcvwVC
-	 lHDiIkEl3KN7LsKsyNXs3v0oh7Q8I3+jA41G/Q7tjxhFXDgDK2MB6AnDI1iuTIBCTfI73
-	 TQg0fSUKscXMYd4rih077eAVdtC9gsrPuDN6BIyU/9W/JIdiR15TSi6UNXDAo+4utkhuA
-	 DbD2e4CXQAnB+yffArw9MsAYZG2K6oSpbTWHLJw3j25MxAQRUjxOR/ZHJPwmiGYGDDw==
+	t=1796821921;
+	b=OoHClLEO70ef6HjpMv6s0jywd2uFdsipSxhEWu/4db431ZCHkCkN/03w1LYmAe+GDr/E
+	 +jVxgoEVyDouvxx2WA/bKMHa7zdNt9ZAO15Pcc+Bjj5pWZ2fsPHdDQLCQaVyvjCZ+wChx
+	 rXs01FSosUBgn0lBiyBDwkBYQOCpdZ4jncTjvfuFVC5euhcTylU6abJQUXyRWI42uzTjM
+	 wyu7imvMVn2cottdMKaY44AitRPH0twfIY3QsnFoFeInjuKqy8tBYe7QqJTpfG6D+yvnO
+	 EITWWolBpePL/GyB48afHjBXevKTaqHcJXAgCDCdSxF90O4eTREjLBhIHAMxX7qf3sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821892;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yzUTQlTKcOp1KxMOyO/Jx9U3vWRxZY6lROFlw4cvb4A=;
-	b=blR5CNXLjv8bynxVnxUpTAgvTHSFNGC54f1HapchZ11KGjerRTbg+AtEg1k4lUXrrsJr
-	 zCOnoqueq2nP0T60qRzNsr0099StcLPjsGnf7zrCjMzjTKsIRDQBH01G+dupFZh1d151m
-	 zoN6pqnN2/xTnm9/amqGP6tiTDp/2gO6Tk0j+vSKNOQycDyja5wWexQEoEWRcbu2ApAFE
-	 1btHTwnOy51rNtGUBwxaOkEyBjA/8KxFHYipl5HISJTyaXDnIxT3TZJKqa0GlHV1TlGQY
-	 bTuuK/BRbZVxC69CYZ1dQsPpva0ujKiUT7Zg7rCT3Nno+uVN6yqZwRWqbDamL+Km05A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821921;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Reply-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=57Zu9zkZPiJHS3lV+TyFiWj51Op+0TmbcivYJa59mJY=;
+	b=AUDV6+tVl4oae5F+3nbLgH1SkQ5HLP35tF5d69Cd4o9rD1pCh/xZxj34MfcRr2CrXd/M
+	 4J2L/g2Tie8n9ONlysmjnzXH7ZvndLWOcynHqavyFrecj+/8n2Wkh2UBpPkqnMLbsRjBy
+	 8dqrTmLAD2zPFFgfpTp1frRkt8pAyIIh32U9w4DmrFITGx59pLXpm7srPyo30fi5EfFCX
+	 MOCFTjGy7kC+Gui+Soh9MfWX2amW1LnHO09F2sUu48wwf56R9HGMeDCgEfuHNCMqwNmrI
+	 yaH4SvtUL485UiDTHvQdGOzsMhWbwsKUID1Y4xqzr2My/pXZKPgrINsfimqXUARAmsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5DVH3Lb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=minyard.net;
+	spf=pass smtp.mailfrom=minyard.net;
+	dkim=pass header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=kqgMR50U;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D6E606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:11:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D64EC606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:12:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D64EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=minyard.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=minyard.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5DVH3Lb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF9E11F0092B;
-	Wed,  9 Dec 2026 13:11:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796821891;
-	bh=yzUTQlTKcOp1KxMOyO/Jx9U3vWRxZY6lROFlw4cvb4A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J5DVH3LbqCWVrlzx4lvkZGVoKDDMwhKKOwS28TJ6JqYRwPMdJxLgePZ1rqP9pyG4V
-	 gHTbYlSZRPiVmaexh1cXBv4MODBNi4wKWi+bYlt/2uL7GWahlNbCJClE8rUGl64VbK
-	 CdKDSQ+AdwsArsgkjtsKIE3pTWdfnwQxerWdtRhyPRYSkj0HP8+qD1gCEeLTJ3nTLu
-	 fM+PCrW28BPHjGNd0+BNF0puWtJRXFUR+4dF/9e6u66VJ1fz5ljHKh59JROb48ziaX
-	 55CjHHwAeTprM4dzxwCJmGOzaK4Vv8NZhtXHJHN60Ka/fvra9zlRuFO67WVgava7fH
-	 dJF5R+E9FeHzg==
-Date: Wed, 9 Dec 2026 08:11:27 -0500
-From: Hamza Mahfooz <hamza@kernel.org>
-To: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Rong Xu <xur@google.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8] x86/mm/64: free the gap between BSS_MAIN and
- BSS_DECRYPTED
-Message-ID: <fe424850-8535-4bf2-a03d-cad6a803bb23-hamza@kernel.org>
-References: <20261124010635.1299890-1-hamzamahfooz@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=kqgMR50U
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-70b875f6f1fso801380eaf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:12:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=minyard.net; s=google; t=1796821920; x=1797426720; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=57Zu9zkZPiJHS3lV+TyFiWj51Op+0TmbcivYJa59mJY=;
+        b=kqgMR50UYAXrfuLr68OdH5wC+bO07p6ixAo30ZjFH6feI1EZEVKWkatIiaLvlSkD7J
+         B/nHFy+CDIbk+drLbh+bNP9LSZmvPzMO26mJ33iLfBwfx5HMBwZEw7l00orsoXaXIJTJ
+         LMIHT2gZFI6Vy/ARtzbUUoL8kaBDMx0INeFYwMjuoKdLfKLqOJyWse7J4RQNHpOOgbeY
+         kbfM8eZu2nNIv3BfPGNu1+Y+IQr4I5F4AjtaFsqvLgYtUbSw7/saJPu5Wgevg0tI4tcb
+         5fUHHHFK2KIp0LYQiSkNEa3YhD0Q9K2mR6k5Pb1A56tPxXTbI5Mj1KTfsTkX5CHnO75T
+         eatA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796821920; x=1797426720;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=57Zu9zkZPiJHS3lV+TyFiWj51Op+0TmbcivYJa59mJY=;
+        b=I1vtno6QqlcuVoU/RHZzvKoL17zxRl9nRXN170ivhQaFJWlenXpMa77eVy1xkI/BAX
+         3Xw1lvemBu+/k3Qh5r94YH7C6vW2ousO1lrWnlTcY13FL9wB5CwFSZzM9Q57NzEh5vGc
+         qEUuH6zdxCOLojT+FLYHgvfKhhb0qVBabItAdV/RWQgehitz8zMXGoS8MjfBWl5EVOn6
+         vFFdRVv8O0GZ0iWc3y9N8x7zXS7QZhPfB8Y2PN7APglCNAM2my2BAiMO8b9R0A/ePOx7
+         kaidhf9hx1n88nXPW3u/scgWtp/1014vG2gH+VC1nv/1s/aczRQSMpKf6rJG1dTjelZd
+         YgAA==
+X-Forwarded-Encrypted: i=1; AL+hErE51en9oFFLoXsQN2xs8r5ShEWHk3Lnpyi5WkWintAMNANupcPu46kzhWC3agKGGBmC0I0Yur3HBkHqnak=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++IJX/G7ZVpIR763QU2GAKhjSUYXwuZYc/z4eZnY0LIgtq30/4
+	IG3shmD6N8hKv0OK7jdKP/XS2m5Ko1hEMrAM9XoO+/9vbZxSDf1OmJalmcfno4Omx9w=
+X-Gm-Gg: AZFdTZfzvQArxbfkjXdhW1577kVV2YJzW+1PKLz34d+Bqb/ne/1BmD7zYgrpyebTedl
+	H0whvYefAUrpLuw4JZYBMvtpJMpJW8TDXvLYxUEbOi1Z6Ac07eAXRScov/g0FM2NOUQNJndpLVo
+	79XED4NHN+XgKlILlz4Zcp1O6qzh4dv8bHdqbv4yJr6IqI4MaB++S4ql0B8ySFRHnBZ1/8s0dhr
+	r46BMp0Ffkla7AOIURF+iYeP1KaIrcJjSNVDvXrszkWWKX77QQzGoCcfSfbhRh5os1aWq9hW8/M
+	A7hmiJao4/u428jCQITPIYnOcpuGpH30ds6F5mifQu/PbUR7APYmEOlJE4ARbKRRl7ULhXvXTAF
+	Swte3CrhJsyECAlfOsTRVJ5pG+W7iAjyIBZbQiYz+i2x8ON675EA7NUwjRdP+/AIZV76g9Yaqvm
+	3wlKbuO8CHyUUIxAVFLW6lSF1T7y9MGVtJoabTiDcy/dSMNd86MKbFX3OveMeKMp6dvNefdg+is
+	QWln5ru6BuQB0K32D2tw3jmCpSIjwgYORJV09ENeJprgYC77dRj3MllRAHTbyuLT6S5RWNke8XU
+	8g2tLFrsjS0IC/YIeZaY1HI73FVZvJ315PJwmM3mLAaCNzlEkeINZH6+I/nh8+K5U05zcVu2ZaX
+	75DKUsxEZFzqxkFUv8Sd/7D+c778OvGRLJ0omjOcMf8kRgAbhOXNnR+WBSvi7SslKX1baFg==
+X-Received: by 2002:a05:6820:619:b0:71a:fb0f:8148 with SMTP id 006d021491bc7-71c29b7f39amr1977502eaf.51.1796821919696;
+        Wed, 09 Dec 2026 05:11:59 -0800 (PST)
+Received: from mail.minyard.net ([2001:470:b8f6:1b:57d3:3838:9e09:fdde])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ace1038sm2509765eaf.14.2026.12.09.05.11.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:11:58 -0800 (PST)
+Date: Wed, 9 Dec 2026 07:11:53 -0600
+From: Corey Minyard <corey@minyard.net>
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openipmi-developer@lists.sourceforge.net,
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+	openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] ipmi: kcs_bmc: Fix probe, remove, and unbind handling
+Message-ID: <axlTmV9bRZ2UBqN2@mail.minyard.net>
+Reply-To: corey@minyard.net
+References: <cover.1796754196.git.william@wkennington.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,116 +110,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124010635.1299890-1-hamzamahfooz@linux.microsoft.com>
+In-Reply-To: <cover.1796754196.git.william@wkennington.com>
 
-On Mon, Nov 23, 2026 at 08:06:35PM -0500, Hamza Mahfooz wrote:
-> With CONFIG_AMD_MEM_ENCRYPT=y, BSS_DECRYPTED puts .bss..decrypted on its
-> own 2M-aligned range at the end of .bss. When SME or SEV is active,
-> sme_postprocess_startup() clears the encryption mask for the whole range
-> in the early page tables, one 2M page at a time.
-> mem_encrypt_free_decrypted_mem() later frees the part of the range that
-> isn't used, re-encrypting it first if needed.
+On Tue, Dec 08, 2026 at 06:23:59PM +0000, William A. Kennington III wrote:
+> This series fixes probe, remove, and unbind handling in the BMC-side KCS
+> drivers. The problems were found while making it possible to unbind the
+> NPCM KCS device at runtime and have the hardware stay quiet afterwards.
 > 
-> However, nothing frees the padding that the 2M alignment inserts
-> between the end of BSS_MAIN and __start_bss_decrypted. Kernels that
-> support AMD memory encryption, e.g. distribution kernels or paravisor
-> kernels running inside confidential VMs, still waste anywhere between 0
-> and 2M - 4K on every boot, on any CPU, depending on where BSS_MAIN
-> happens to end. e.g., built with GCC 16.2:
+> Patches 1 and 2 fix the kcs_bmc core. Both device drivers request their
+> shared IRQ before kcs_bmc_add_device() initializes kcs_bmc->lock, and a
+> failed client add_device() leaves the device on kcs_bmc_devices with
+> earlier clients still registered against memory that devres then frees.
 > 
->   .config                             _end - _text  padding
->   x86_64_defconfig + AMD_MEM_ENCRYPT         44.2M     616K
->   Arch Linux 7.3.5-arch1-1                   60.2M    1160K
->   OpenHCL paravisor, x64 CVM                 12.1M     196K
+> Patch 3 fixes the Aspeed probe ordering and adds the missing unwind when
+> kcs_bmc_add_device() fails, including the OBE polling timer.
 > 
-> Mark the start of the padding with a new __start_bss_decrypted_gap
-> symbol, it ends at __start_bss_decrypted. The start can't be derived
-> from the existing symbols, as nothing marks the end of BSS_MAIN.
+> Patch 4 makes the NPCM driver quiesce the whole channel (KCSnCTL, KCSnIE,
+> KCSnIC, KCSnST, and a pending KCSnDI byte) before requesting the IRQ and
+> on teardown, and frees the shared IRQ in remove() instead of leaving it
+> to devres.
 > 
-> Free the padding at the beginning of mem_encrypt_free_decrypted_mem(),
-> which runs on every CONFIG_AMD_MEM_ENCRYPT=y kernel, whether memory
-> encryption is active or not. The padding lies outside of the range that
-> sme_postprocess_startup() maps decrypted, so unlike the unused part of
-> .bss..decrypted, it doesn't need to be re-encrypted.
-> 
-> Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+> Patch 5 fixes a use-after-free in kcs_bmc_cdev_ipmi. remove_device()
+> frees the client state right after misc_deregister(), which does not
+> wait for open file descriptors, so a process holding /dev/ipmi-kcsN open
+> across an unbind keeps operating on freed memory. The state is now
+> refcounted, and file operations return -ENODEV once the device is gone.
 
-Ping?
+These all look ok to me.  I'm not sure about patch 5.  But I want the
+users of this code to comment before I go forward with it.
 
-> ---
-> v8:
->  - Go back to freeing the gap from mem_encrypt_free_decrypted_mem(),
->    like v5 did. It is called on every CONFIG_AMD_MEM_ENCRYPT=y kernel,
->    so there is no need for an #ifdef or for a !CONFIG_AMD_MEM_ENCRYPT
->    variant of BSS_DECRYPTED, and only one new symbol is needed. (Boris)
->  - Free the gap before re-encrypting the unused part of
->    .bss..decrypted, so that a set_memory_encrypted() failure can't leak
->    it. (Sashiko)
->  - Explain the problem in the changelog, add measurements and move the
->    testing notes to the appropriate location. (Boris)
+-corey
+
 > 
-> Testing: x86_64_defconfig + AMD_MEM_ENCRYPT + kmemleak +
-> debug_pagealloc, booted in QEMU/KVM with pti=on, pti=off and pti=on
-> debug_pagealloc=on, and in QEMU/TCG emulating an Intel Skylake CPU, where
-> PTI is enabled by default. Each boot ran two kmemleak scans without splats,
-> and the W+X check passed:
+> Testing: the series builds with W=1 on arm64 with both device drivers
+> and both client drivers enabled, and was booted on an arm32 NPCM730G BMC
+> (v7.4-rc6, base 36727e33dc6a) where KCS channel 1 shares its IRQ with
+> npcm7xx-lpc-bpc. On that board we verified:
+> - Normal host-to-BMC IPMI traffic over /dev/ipmi-kcs1 before and after
+>   unbind/rebind.
+> - Sysfs unbind of npcm-kcs-bmc clears KCS1CTL IBF/OBE IRQ enables and
+>   KCS1IE (to 0x00), preserves SMIPOL with inactive output levels in
+>   KCS1IC, sets KCS1ST to ERROR_STATE with SMS_ATN cleared (tested with
+>   SMS_ATN set before unbind), detaches the shared IRQ handler cleanly
+>   while npcm7xx-lpc-bpc remains registered, and causes zero BMC IRQ
+>   activity when the host attempts KCS transfers while unbound.
+> - kcs_bmc_cdev_ipmi (patch 5): -EBUSY on second open, -EINTR on a
+>   signal-interrupted blocking read(), ioctls and close/reopen, unbind
+>   while /dev/ipmi-kcs1 is held open (blocked read() wakes with -ENODEV,
+>   blocked poll() wakes with POLLHUP|POLLERR, post-unbind read/write/ioctl
+>   return -ENODEV, close() frees cleanly, rebind restores /dev/ipmi-kcs1),
+>   and 20 concurrent close()/unbind + rebind race cycles (run both under
+>   live host KCS traffic and while quiescent) with zero kernel warnings.
 > 
->   Freeing unused kernel image (bss_decrypted gap) memory: 1948K
->   Freeing unused decrypted memory: 2036K
+> An earlier 5.15 prototype of patch 4 was also tested on an NPCM845
+> board. Patch 3 (kcs_bmc_aspeed) is build-tested only, so testing on
+> Aspeed hardware would be appreciated.
 > 
-> Also, tested on a CoCo VM running on an AMD EPYC 7763v which generated
-> the following print:
+> Not addressed here: nuvoton-common-npcm7xx.dtsi maps lpc_kcs with a
+> 0x40 byte region, which puts KCS3IE at offset 0x40 one byte past the
+> syscon regmap range. That predates this series and needs a separate
+> devicetree fix.
 > 
->   Freeing unused kernel image (bss_decrypted gap) memory: 184K
-> ---
->  arch/x86/include/asm/mem_encrypt.h | 3 ++-
->  arch/x86/kernel/vmlinux.lds.S      | 2 ++
->  arch/x86/mm/mem_encrypt_amd.c      | 6 ++++++
->  3 files changed, 10 insertions(+), 1 deletion(-)
+> William A. Kennington III (5):
+>   ipmi: kcs_bmc: Initialize device state before requesting shared IRQ
+>   ipmi: kcs_bmc: Roll back registration on kcs_bmc_add_device() failure
+>   ipmi: kcs_bmc_aspeed: Mask IRQs before request and unwind probe
+>     failure
+>   ipmi: kcs_bmc_npcm7xx: Quiesce hardware fully on probe and remove
+>   ipmi: kcs_bmc_cdev_ipmi: Refcount state across open files on remove
 > 
-> diff --git a/arch/x86/include/asm/mem_encrypt.h b/arch/x86/include/asm/mem_encrypt.h
-> index ea6494628cb0..c9722be2808f 100644
-> --- a/arch/x86/include/asm/mem_encrypt.h
-> +++ b/arch/x86/include/asm/mem_encrypt.h
-> @@ -112,7 +112,8 @@ void add_encrypt_protection_map(void);
->  #define __sme_pa(x)		(__pa(x) | sme_me_mask)
->  #define __sme_pa_nodebug(x)	(__pa_nodebug(x) | sme_me_mask)
->  
-> -extern char __start_bss_decrypted[], __end_bss_decrypted[], __start_bss_decrypted_unused[];
-> +extern char __start_bss_decrypted_gap[], __start_bss_decrypted[],
-> +	__end_bss_decrypted[], __start_bss_decrypted_unused[];
->  
->  #endif	/* __ASSEMBLER__ */
->  
-> diff --git a/arch/x86/kernel/vmlinux.lds.S b/arch/x86/kernel/vmlinux.lds.S
-> index 2438b89a4620..fae895638d06 100644
-> --- a/arch/x86/kernel/vmlinux.lds.S
-> +++ b/arch/x86/kernel/vmlinux.lds.S
-> @@ -94,6 +94,8 @@ const_cpu_current_top_of_stack = cpu_current_top_of_stack;
->   * decrypted to avoid exposing more than we wish.
->   */
->  #define BSS_DECRYPTED						\
-> +	. = ALIGN(PAGE_SIZE);					\
-> +	__start_bss_decrypted_gap = .;				\
->  	. = ALIGN(PMD_SIZE);					\
->  	__start_bss_decrypted = .;				\
->  	__pi___start_bss_decrypted = .;				\
-> diff --git a/arch/x86/mm/mem_encrypt_amd.c b/arch/x86/mm/mem_encrypt_amd.c
-> index 2f8c32173972..357e4389a5e4 100644
-> --- a/arch/x86/mm/mem_encrypt_amd.c
-> +++ b/arch/x86/mm/mem_encrypt_amd.c
-> @@ -545,6 +545,12 @@ void __init mem_encrypt_free_decrypted_mem(void)
->  	unsigned long vaddr, vaddr_end, npages;
->  	int r;
->  
-> +	vaddr = (unsigned long)__start_bss_decrypted_gap;
-> +	vaddr_end = (unsigned long)__start_bss_decrypted;
-> +
-> +	free_init_pages("unused kernel image (bss_decrypted gap)",
-> +			vaddr, vaddr_end);
-> +
->  	vaddr = (unsigned long)__start_bss_decrypted_unused;
->  	vaddr_end = (unsigned long)__end_bss_decrypted;
->  	npages = (vaddr_end - vaddr) >> PAGE_SHIFT;
+>  drivers/char/ipmi/kcs_bmc.c           |  14 ++-
+>  drivers/char/ipmi/kcs_bmc_aspeed.c    |  43 ++++---
+>  drivers/char/ipmi/kcs_bmc_cdev_ipmi.c | 157 +++++++++++++++++++++-----
+>  drivers/char/ipmi/kcs_bmc_device.h    |   1 +
+>  drivers/char/ipmi/kcs_bmc_npcm7xx.c   |  73 ++++++++++--
+>  5 files changed, 234 insertions(+), 54 deletions(-)
+> 
+> 
+> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 > -- 
-> 2.56.1
+> 2.56.1.987.g2ec0ab4260-goog
+> 
