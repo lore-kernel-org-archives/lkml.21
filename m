@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834330;
-	b=GbcBg/EGRAaz4XU42dFnDm/4pxP7WTkGTVi5V6W3kh+fCtWYuHgCdmpFFBwjpWtpdJPS
-	 lWQDwGOE3wbfcjyxDBETYiOIqEgdm6PxJbZALqrNonU+dc4/5fYAhwaqig5cD7EoOvjIF
-	 QXes6uqsR39rXVe3NT6RwXJc5VmyZzTBtagFs4cw4Y7N91uuyQ6HWhS9yMPLv6ATc6PnL
-	 hbn0YQghMnZkQ+zWCk6VdmkYiVxPAXqKBv6sfvXviBZs6JHD8zWVsdNOLdVF949G7LYHT
-	 FS62g6Eb4hVibiCbpRm+L6oV2ntNI4QRuIJYsNECj7vGgku0AtKhUoP5EB1fMbka6Gw==
+	t=1796834327;
+	b=CizaF/4Ts6fw8LaM/GVzy16HnF/gkbQthixHbfkCk/XYa+VHN7DeTnmKtwao/htRTSMn
+	 P42CpElO3gxD8wRpAL3bsi0vb6blENIsE4AXfdZ8rg3rKimPxMPpYXGOssQmkdeJvA5tf
+	 ULp/LCGfFki2BforNYYPcHsMVPXG1cnvFRB45GwfBC+R0F8Tutclxq8NBrJwVjPJsIkp6
+	 7lvHw6R4H2zeV586VAP4PVve4coRinX5aAcRxLove7cjP1tuCEBU2aIuSG1AVosa/v4oY
+	 mQokzAbfgyApI0gh1JLp1G4CF+Dud9ulZmYMtKXXm+6h4FEaH5nTR+VP0zDuivHYP0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834327;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-	b=SXxeQNUrV9AgSqeevUizK6voWaBtcYspaWsFqS3q1sxbZFaa9thvnffELV4FKgYVxnKG
-	 yjV5bx0qeWhsJY02DSIYJouUbEgHobiC9ciiz+JJ3bqAhWd8ox3ExWBXxicfczL9u+T2h
-	 WuKldRsF3y0uw9LqfQsDPJutcmhM6Rz+XOcZsm1z9c9ju/Bcdkt650xRZC3KfezUINOVw
-	 J7lPKdPGIRbxxiJgsDBHlOJjSTMa7cHHLboT5bugaEsDRz4gddgVeteuzJOOQ15Tyhbqk
-	 gl4CtW4cTDfIS8pJN7hQbzAR3aaCQVQrJMgI315M8NPs7WHYD4g3Jez3t7/1/i9QJfA==
+	bh=ng0qu6Bagiy5jMZMzDXvwAZ0oGECCj9jWm+KuL9mgDY=;
+	b=jLPJBoStPSmUTbmS078M1MqhYT67qU05wZCvKFdm46KiZtCT1KiDTn++aSVXc7xMVkcD
+	 CycZs8GrfbJUaajo99UOFQoeuyVKt2lWe06whajGIWn9WK7qnd7wn/bIyHVKl7GHBey/t
+	 O8xe8bRcxV04hHvY8fOgC9g4Oc+b9Qf2y8CapOD3v5D873aFWGVfRZINx3FTjFaudW5MX
+	 jYqlU+EGGemgcn3LxtL4J1LoGlhwmryiHk8+z3xoQDsOvN/c+dgfYkHvgXq5Spf6uwQEk
+	 jhJ4b/ewMyIyODN+FwnUMx9Z5VIyCW9Ot1VaCzXMim4v5J5OYMexWgNeqsY5+0k1cPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NEIMAqIa;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cLjkNr6h;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD81060A263C
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD81060A263C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FA260A6F5B
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52FA260A6F5B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NEIMAqIa
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdea3a64d1bso797710a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:38:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cLjkNr6h
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f053f95aadso12491995ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:38:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796834329; x=1797439129; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796834326; x=1797439126; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-        b=NEIMAqIayhicW3YiPVbCXmdKOc0zkAJ+NnDDW1pduD5dR/Ti7p3mkEPDDQ2kjgFkYg
-         2mBtqIA2Clc0w5c1w0W04suqqHs09QAFcUWmcQR+mQeSKWmNy+LH6rUfRBb8rMycpysW
-         MZrvFBdNXApdzaPwnUl+ZzTibEB3OEjT42W4Y7N/Bv+laWWY+s2GT/8qQ/lNm8Zf6Gp4
-         HbESvIkAAogjiwu2D0b9Pk/4VUNABqUJp8dICdojfxs7zxdWG3rouwwR0Q1E2noNXVNs
-         qwUbv7tuGvhnBruR28C+in5P6cTiwIkqdSThhbBuiXDN9LI2cMTtfMRya4DOduMllg0G
-         fQtg==
+        bh=ng0qu6Bagiy5jMZMzDXvwAZ0oGECCj9jWm+KuL9mgDY=;
+        b=cLjkNr6hfHzEAQU/qjSlyFv4VkXM/LVD7Yr07CIYjxMPwk9xnXgAvDIHHiZ9POFwDx
+         85Gf8IanzvAMUCrGo1Vaqik/V1mhBZYBPmU+MnQr/eq5c/5jtToiCzSq1TY/0NG8bC7S
+         c0Tn/5WDG/4stiH2oTc/V2oclb+b47HiagsSF1ad6BxzulBBtLyV3+D4q1GTzHif1rDC
+         20ZUF+8sj5VCLuuX0uBpU7Gfm00tAxkSx5iUiOZXylA+4zKEvQF3w1Rm+6AodOc1dDKi
+         P3CfvNZ7KoApiX1/Z0ZBdXl5sCdx9D+MC0zPz0CiYDuIOVFHDj3zbMrR7gF1VSj2NrJu
+         wjCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834329; x=1797439129;
+        d=1e100.net; s=20260707; t=1796834326; x=1797439126;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-        b=0ssszjybOLJJltt57KtD+YpNvQirc6NZyKYDYDcKJvPrRRzyzUyt64TfcwHhCwbymz
-         wb3tNRycZtNofsS/sGlYnsWGJozwOGa834JnxWhD8mSJzUIoKkpDweqbAILABndG7nZd
-         IRuDjSx7uSzd/Zha2KLd7kIny2CSSmduk0fAgHR3zj0uZefnfdNG7bOWWYiXhJ2e2dX+
-         Ol3ILBhCSGhuIXaA/DZVdOrSn10KyJxBrb0ziSxk/AupjK1894IS5DLAE0NhYEo0c9Hf
-         aldFhg3tZm8pu5/QSWfslf5L4aHBJvpAxBgr7ZF5BrM8JKUCi+pNvsIGtndmr8g1NZ2N
-         zNmw==
-X-Forwarded-Encrypted: i=1; AL+hErGOBkTmfgrOl4sgF3zm/rTVdnuN347mInxUFZgVlSXxWujGIcHO4FiYz+3RMFB47uDypseOKcDJIoosGhI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+OXa2VIoSJtHH5A4LmrcSI4GPudYCLXxagKnXL3CNn6maMrWyR
-	BehQzwBMPlDMI40IQ7gIDKfDQFry6BRn5l+vMD6nH41JDSNc0hnmw9A5LpuZtvtQSkqG4xBhMHv
-	HOke7yT2dqqwLCrg6R87GaA==
-X-Received: from pgaa15-n1.prod.google.com ([2002:a05:6a02:648f:10b0:cde:7fbd:d614])
+        bh=ng0qu6Bagiy5jMZMzDXvwAZ0oGECCj9jWm+KuL9mgDY=;
+        b=dRIkCR97GTk4QrZq+cXrnuggBT5NDAxWLRzbzAeqQ10jwCmR1iEinm4oIFXLc3N5lb
+         +0E8OC+ZRxCGUTxSoIIPZEkV9wuFbri2u5EhJDfbckCdFGSc3SwQuzJcpXL0LhtVGMaq
+         tNDXSIK28ghC++699+UcfmNgF4sXIg18ur2+9aJro0xhs5nkNDevlCaHqE5c/yROaLHk
+         NmFloHaNKHYhJV+N7v/1P6kSHU7PTBqo1w0WgAtjks6FOPIYjDUd3wcNR7v3od/tgv8P
+         RHZuD18ZkBWue/EPrEjr3gLoFEsss3Tclyku2Y3lQ038Fl4nbIKLe/OvUP+ZxOpjeLw7
+         Kmvw==
+X-Forwarded-Encrypted: i=1; AL+hErHVlex/zyXJtVI8FSSulOPP5z15uZDWMKp26nGaktEj6GZNLGiYVV1JdQ50dDLW28nGdxayemc/hBXmvUI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUHlNQm7wPHfpI/onZrkzbRTgWg2isapmg3iqY+a6+VchsF4pP
+	xxqo4feojp7M+OWZVBcJ5i7LgqB65b/35ztBaKxkk2LH2ROmQCiQNsczxHTy/+I4XljCchT65xa
+	zi40cATazeJ8dRMkvMBYkbw==
+X-Received: from plnw8.prod.google.com ([2002:a17:902:da48:b0:2e9:84f0:65ba])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:468a:b0:3e2:8f64:e4ff with SMTP id adf61e73a8af0-41c5aff5d82mr3461573637.31.1796834328899;
- Wed, 09 Dec 2026 08:38:48 -0800 (PST)
-Date: Wed,  9 Dec 2026 16:38:29 +0000
+ 2002:a17:902:ce10:b0:2f1:8fcd:80eb with SMTP id d9443c01a7336-2f42c34fce1mr34660905ad.8.1796834325430;
+ Wed, 09 Dec 2026 08:38:45 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:38:27 +0000
 In-Reply-To: <20261209163830.476066-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209163830.476066-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209163830.476066-10-jthoughton@google.com>
-Subject: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
+Message-ID: <20261209163830.476066-8-jthoughton@google.com>
+Subject: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -104,77 +105,186 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-uaccess_without_mm() is inlined into every user copy, including every
-copy_{to,from}_user() call site on architectures that inline user copies
-(such as arm, arm64, s390 and loongarch). Each inlined WARN_ON_ONCE()
-adds either a __bug_table entry or an inline slowpath call.
+Accessing user memory from a task that has no mm is always a bug. This
+can happen from a kernel thread that is not using kthread_use_mm(), or
+from a task that has already gone through exit_mm() (e.g. when the last
+reference to a file is dropped from task_work at exit). KVM has had
+bugs of exactly this kind, and other drivers may have them too.
 
-Keep the NULL current->mm check inline, but move the warning into a
-single out-of-line, __cold function, uaccess_warn_without_mm().
+Such an access does not reliably fail. The user portion of the address
+space belongs to whatever mm happens to be lazily loaded, if any. If
+the access faults, the fault handler refuses to handle it and the copy
+fails, but if the page is already mapped, the copy silently reads or
+writes another task's memory.
 
-The trade-off is that only the first offending access in the system
-warns, rather than the first one from each call site. The stack trace
-still identifies the caller, and the access is refused either way.
+Add uaccess_without_mm(), which warns and returns true when current->mm
+is NULL, and uaccess_should_fail(), which combines it with the existing
+should_fail_usercopy() fault injection check. Use uaccess_should_fail()
+in place of every should_fail_usercopy() call in the user copy helpers.
+The copy is then refused as if it had failed, so no access to user
+memory takes place.
 
-Compared to the base of this series (vmlinux total size):
+This covers copy_{to,from}_user() on all architectures, including with
+masked user access, the user-backed iov_iter copies and
+strncpy_from_user(). It also covers the unchecked
+__copy_{to,from}_user() and __copy_to_user_inatomic(), which rely on an
+access_ok() done beforehand, possibly from a different context: e.g.
+KVM checks a guest's memory slots when they are set up, and then
+accesses them from whichever task happens to run the vCPU, or to tear
+down the VM.
 
-                      inline WARN_ON_ONCE()    out-of-line warning
-  x86_64 (def+KVM)       +894 B (+0.002%)         +919 B (+0.002%)
-  arm64  (defconfig)  +40,948 B (+0.095%)      +24,601 B (+0.057%)
-  riscv  (defconfig)     +888 B (+0.004%)         +881 B (+0.004%)
-  ppc64  (defconfig)   +2,836 B (+0.007%)       +2,413 B (+0.006%)
-  arm    (multi_v7)   +62,832 B (+0.195%)      +18,521 B (+0.057%)
-  s390   (defconfig)  +67,899 B (+0.222%)      +48,896 B (+0.160%)
-  loongarch (defcfg)  +58,496 B (+0.122%)      +51,381 B (+0.107%)
+__copy_from_user_inatomic() never called should_fail_usercopy(), so only
+add the NULL mm check there, rather than start injecting failures that
+some of its callers don't expect, e.g. __wp_page_copy_user() warns if
+the copy fails twice.
 
-This saves 44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on
-loongarch, while costing essentially nothing on x86_64 (+25 B), riscv
-(-7 B) and ppc64 (-423 B).
+These checks are only added where a whole copy is done anyway, so they
+don't affect the cost of access_ok(), get_user()/put_user() or masked
+user accesses.
+
+The user nofault helpers fail quietly without an mm (see the previous
+patch), before getting to these checks, and the generic user stack
+unwinding entry points (perf_callchain(), get_perf_callchain() and
+stack_trace_save_user()) only unwind the user stack of a user task with
+an mm, so neither is affected. copy_to_user_iter_nofault() keeps calling
+should_fail_usercopy() for the same reason.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- include/linux/uaccess.h | 8 +++++++-
- lib/usercopy.c          | 6 ++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ include/linux/uaccess.h | 41 ++++++++++++++++++++++++++++++++++++-----
+ lib/iov_iter.c          |  4 ++--
+ lib/strncpy_from_user.c |  2 +-
+ 3 files changed, 39 insertions(+), 8 deletions(-)
 
 diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index 067f919e4732..bb8f5a111b3f 100644
+index 67cdb0a4f583..067f919e4732 100644
 --- a/include/linux/uaccess.h
 +++ b/include/linux/uaccess.h
-@@ -25,9 +25,15 @@
-  * that keeps user addresses belonging to a specific mm must check
-  * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
-  */
-+void __cold uaccess_warn_without_mm(void);
-+
- static __always_inline bool uaccess_without_mm(void)
- {
--	return WARN_ON_ONCE(!current->mm);
-+	if (likely(current->mm))
-+		return false;
-+	/* Warn out of line to keep inlined user copies small. */
-+	uaccess_warn_without_mm();
-+	return true;
- }
- 
- /*
-diff --git a/lib/usercopy.c b/lib/usercopy.c
-index 9146c729c47a..3d547ecb74df 100644
---- a/lib/usercopy.c
-+++ b/lib/usercopy.c
-@@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const void *from, unsigned long n)
- EXPORT_SYMBOL(_copy_to_user);
- #endif
- 
-+void __cold uaccess_warn_without_mm(void)
+@@ -9,6 +9,35 @@
+ #include <linux/nospec.h>
+ #include <linux/sched.h>
+ #include <linux/ucopysize.h>
++/*
++ * Return true, and warn, if the current task has no mm, in which case user
++ * memory must not be accessed.
++ *
++ * Accessing user memory without an mm (e.g. from a kernel thread that is not
++ * using kthread_use_mm(), or from a task that has already gone through
++ * exit_mm()) is always a bug: the user portion of the address space belongs to
++ * whatever mm happens to be lazily loaded, if any, so the access could
++ * silently hit another task's memory.
++ *
++ * Note that this only catches a missing mm. It cannot catch a valid mm that
++ * isn't the one the caller expects, e.g. when a file's release or ioctl
++ * handlers run in a different process than the one that created it. Code
++ * that keeps user addresses belonging to a specific mm must check
++ * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
++ */
++static __always_inline bool uaccess_without_mm(void)
 +{
-+	WARN_ON_ONCE(1);
++	return WARN_ON_ONCE(!current->mm);
 +}
-+EXPORT_SYMBOL(uaccess_warn_without_mm);
 +
- /**
-  * check_zeroed_user: check if a userspace buffer only contains zero bytes
-  * @from: Source address, in userspace.
++/*
++ * Return true if a user copy must not be attempted, either because the
++ * current task has no mm, or because a failure is being injected.
++ */
++static __always_inline bool uaccess_should_fail(void)
++{
++	return uaccess_without_mm() || should_fail_usercopy();
++}
+ 
+ #include <asm/uaccess.h>
+ 
+@@ -100,6 +129,8 @@ __copy_from_user_inatomic(void *to, const void __user *from, unsigned long n)
+ {
+ 	unsigned long res;
+ 
++	if (uaccess_without_mm())
++		return n;
+ 	instrument_copy_from_user_before(to, from, n);
+ 	check_object_size(to, n, false);
+ 	res = raw_copy_from_user(to, from, n);
+@@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
+ 
+ 	might_fault();
+ 	instrument_copy_from_user_before(to, from, n);
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return n;
+ 	check_object_size(to, n, false);
+ 	res = raw_copy_from_user(to, from, n);
+@@ -138,7 +169,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
+ static __always_inline __must_check unsigned long
+ __copy_to_user_inatomic(void __user *to, const void *from, unsigned long n)
+ {
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return n;
+ 	instrument_copy_to_user(to, from, n);
+ 	check_object_size(from, n, true);
+@@ -149,7 +180,7 @@ static __always_inline __must_check unsigned long
+ __copy_to_user(void __user *to, const void *from, unsigned long n)
+ {
+ 	might_fault();
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return n;
+ 	instrument_copy_to_user(to, from, n);
+ 	check_object_size(from, n, true);
+@@ -167,7 +198,7 @@ _inline_copy_from_user(void *to, const void __user *from, unsigned long n)
+ {
+ 	unsigned long res = n;
+ 	might_fault();
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		goto fail;
+ 	if (can_do_masked_user_access())
+ 		from = mask_user_address(from);
+@@ -195,7 +226,7 @@ static inline __must_check unsigned long
+ _inline_copy_to_user(void __user *to, const void *from, unsigned long n)
+ {
+ 	might_fault();
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return n;
+ 	if (access_ok(to, n)) {
+ 		instrument_copy_to_user(to, from, n);
+diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+index af005ef5cb82..61055cce3f42 100644
+--- a/lib/iov_iter.c
++++ b/lib/iov_iter.c
+@@ -17,7 +17,7 @@ static __always_inline
+ size_t copy_to_user_iter(void __user *iter_to, size_t progress,
+ 			 size_t len, void *from, void *priv2)
+ {
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return len;
+ 	if (access_ok(iter_to, len)) {
+ 		from += progress;
+@@ -47,7 +47,7 @@ size_t copy_from_user_iter(void __user *iter_from, size_t progress,
+ {
+ 	size_t res = len;
+ 
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return len;
+ 	if (can_do_masked_user_access()) {
+ 		iter_from = mask_user_address(iter_from);
+diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
+index 5bb752ff7c61..565b3125e752 100644
+--- a/lib/strncpy_from_user.c
++++ b/lib/strncpy_from_user.c
+@@ -115,7 +115,7 @@ long strncpy_from_user(char *dst, const char __user *src, long count)
+ 	unsigned long max_addr, src_addr;
+ 
+ 	might_fault();
+-	if (should_fail_usercopy())
++	if (uaccess_should_fail())
+ 		return -EFAULT;
+ 	if (unlikely(count <= 0))
+ 		return 0;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
