@@ -1,93 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826051;
-	b=ZM/+O5gre+kPeHPZ6pgs7g5AJSjj9iNMDAevDHZPlGNC2b/grlZ6ONBn8k5ayUwkjPWV
-	 XWsm7bt+tGFo9ppt4OyMpv3ZqNJZCM6r/d3ULbQVtw/1fomFaSHhUWvfIO4DTkmGtMrQ/
-	 n342KEmyqhmvLbVwSb0f/wnsKV2mRsov+mOjugjPz6AtXdd/xxlxBjjvUobgS8GY8mNoC
-	 JWHGUurVghKFfTcwOL+viQ7os2n0A2XPP2ojTEpDuUavSLCG/0/QAHGNXsBff8kDT4PIC
-	 bZASFa1bxMUR2M/EwM/8jf1+lK+J5Qtc0x3Ewzjv4nDDjRd8FvCNYchIKxvLeu7qqzQ==
+	t=1796826123;
+	b=4VD0TAyLjfBuzjM7R2UWo5Jp2wZH6n66GjtD/FxSZ0DnskaM45p4zwUG5z8WL+jqQt//
+	 lUZV+jJv0ZmPvZ8xe/bEDStxIIK1hEI7K/FD+6YZSgnlN1WPZcai105uNeysDmZaUvW+V
+	 l6BIcenD3fFRDKrEdd2NpAFlJU3hljiQW41SNi//CjfbMXMeJveR5P9Tnd4h9/9/WEO5s
+	 QTewSgc5I/hGCcZdipUyEI9Vy5y+nqyjOkmRdeReaJ55NQKCcwr395JmnlHq44FyAnD6L
+	 XHcn7SVg7OfaaONA4gNgCn6aQ33slMlnGK5b9aTlAwuZkjIlO1DTcc8uBFyiZVYS2Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826051;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=W4nA5tLvCUcgrMPUagCypqsx5Rza9uiUI7vV1v+Ol20=;
-	b=kZ8YKW4moqVztLKy414uWsy2utCTQMkHwSL3+d4bK53AVXvIQqAt75CTOAL21bFbgaBD
-	 wTkRW/RQx90lhEhORuGxf09ySQI9/plTcCvO4k58++xs2NS5r0Vxh3k/iLM/35tgGqt4R
-	 wL/BmT2jTYjQ+RuVsh6nbuA3P9PGggeIRAm359WKUVP77F0SlRX6JCquxwVe3FvPttGPe
-	 abgtTeTiO9D+NW6FBliN2HOdSyd45OlOQFAztISZVR4VlcJ/cTUqb9wH3vcFM5VHD4wua
-	 JY9VHQHx6SBd0kyaSj1teKkcGfuaSw+IrCh1FnCVY41H9uVdomVzrPHP0pxcJUqScRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826123;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=z5c4i2v3s9lhhltc1sdd+ZIihWwt0ERJm8ZvXghk/7w=;
+	b=WVRYHDufa+oatB6tjn7pJmlNWDRAPXTzhAX0Aat365rH6ea5nkSc7Fkl8kMb0Ivun45r
+	 jHHsqBfSTJacdDxkXywPzhGWl87iPYSXcT3g/hqk1N4MT3DXk+9dR8ZOAZVNf6+pL5B0n
+	 Qk0PZcxp4NkZmRvtnd6g5REVN45VoSDzgwYuFiPhkCt2GHmdlRKXNU8vlYWXLFzD/PUT4
+	 l3X/Wjsjx5Lu+JeN0pJUOwne5I5Tl2lfzv/kBrCRFyXsiF+MT5+By/QYP24fqP6Hj1vpK
+	 Bs6VSdVDLTXueilFp3wbMm9DusD78BwMFyyG/qqp1Gps12J94ktsdW68c8EVctnx8TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=J2LOM8jz;
-	arc=none smtp.remote-ip=54.206.16.166
-Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d7vsvVhB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LiDRKrmm;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A40606A32F;
-	Wed,  9 Dec 2026 14:20:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A40606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96068606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96068606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=J2LOM8jz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796825965;
-	bh=W4nA5tLvCUcgrMPUagCypqsx5Rza9uiUI7vV1v+Ol20=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=J2LOM8jzXI1ICubP+UZdR7yuj97Hz5WeGqiX3uBmjLXl1m6/PcRujkpke20K9s3tw
-	 FHhU+fPzNYQu5QIBQ7ylAfa1WrzdheP9hM7pbBx3TSKfjyZImLxV6/4txUkYDs5Use
-	 CPbSbN54D+2qubDEP7qpJOesuzo18VgtU0QYmLrk=
-X-QQ-mid: zesmtpgz3t1796825963t542bcf41
-X-QQ-Originating-IP: 0VK9kuBCwRDVNOVNR8W5hB12m9V2sAri2TkA1sa6Et8=
-Received: from work.tailfc8e48.ts.net ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 22:19:20 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 16740004421753303775
-EX-QQ-RecipientCnt: 31
-From: Gou Min <goumin@linux.spacemit.com>
-To: Krishnamoorthi M <krishnamoorthi.m@amd.com>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	Mark Brown <broonie@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>
-Cc: linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	chrome-platform@lists.linux.dev,
-	linux-acpi@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org,
-	openbmc@lists.ozlabs.org,
-	spacemit@lists.linux.dev,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor@kernel.org>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	YH Chung <yh_chung@aspeedtech.com>,
-	YC Hsieh <yc_hsieh@aspeedtech.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Akshata MukundShetty <akshata.mukundshetty@amd.com>,
-	Maciej Lawniczak <maciej.lawniczak@intel.com>,
-	Wang Yang <yang.wang@deepcomputing.io>,
-	Yixun Lan <dlan@kernel.org>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: Re: [RFC PATCH 0/4] espi: introduce eSPI bus framework
-Date: Wed,  9 Dec 2026 22:19:20 +0800
-Message-ID: <9FBAA501C911673B+20261209141920.770591-1-goumin@linux.spacemit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260804115259.4065638-1-krishnamoorthi.m@amd.com>
-References: <20260804115259.4065638-1-krishnamoorthi.m@amd.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d7vsvVhB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LiDRKrmm
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASlvE1101056
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 14:22:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=z5c4i2v3s9lhhltc1sdd+ZIihWwt0ERJm8Z
+	vXghk/7w=; b=d7vsvVhBGFCAJikcMFUbXc+N6ypRfcxxFtZ/s53kdC1Gc6rqmCG
+	2I6CkNa45eEXtVITSh1OV4eWuMjDJu0tKrAK9AjvP4vEsFVX07JNsKVL+62ZxauB
+	Mh+thGC1xLZiTZ6ROhwG1qmOC2dPZFBZWqTErg0U65m7hgrRY5AB8nd3p9N4G02E
+	7NCf803VdCSc0LvLFZXiGxcKiit6XE1xf2VYGu9bq2qSouSKhaEkYkh7bzn7jZ34
+	XgA1Y6t5zoiEUX33wDT0C33eGM++JQxYkxrbKMqJR5SH5Q+UfCaPj0UPNUg+XsfU
+	wSn5RSfyv8sWcOUV7eVLFLf5u2nD1ICAV8w==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerh93u1k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:22:01 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce13fef9edcso536377a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:22:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796826120; x=1797430920; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z5c4i2v3s9lhhltc1sdd+ZIihWwt0ERJm8ZvXghk/7w=;
+        b=LiDRKrmmK5lPy8eqf+s23eAR9YhxkOQlWplqoaHc7rKrvPgaqoWtlO3B4K7Y/3OYEd
+         MO0G3V80esZSNhy0rTQwY8q0Q6zJloYtsIWReLPSiutDStwtuAXGq6C5hEwSWJsk3D1d
+         XNM8XeOmGU+hUl7mCyET7e1wxJ1fK4Vaq//tCcgCD9KZVxWW7NiP8B2ik4g4iZJgnlSg
+         XsF/VSVJcH5CX3JDAFWjkGBTc4kRhT2hJSWLtmEy3DDYj09Rw9reifhXM+El7+x8uoF5
+         Mn0lS65tJPR/88cJseMzenOqkus+6IF/MVK9q+jP7mdvuqpos+WyWjvszlRfyD0VszVp
+         y19w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796826120; x=1797430920;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z5c4i2v3s9lhhltc1sdd+ZIihWwt0ERJm8ZvXghk/7w=;
+        b=bdn3J999iWstQaADb5uCq+axZbcjnVPbIAxn04l3DatqWU1FpgECvVBUH59dhfUt1c
+         dmiTbEXgZGM2yVfQaJvoIp0nmHQkud4c+X/27cAzwgpiUecpUTtjV/nGjA/EfMmvTBmF
+         hpuAnoxuuyDgONPAC/O99+HYyWdTI31fRyKGuk/BUjonZXAjeDn1mskl69S5DO5y32jx
+         AbxU9P7+Zp76ytOkaq1IapWc0ZUSaOKVscl+dwv1RfrIn/aunEim/iytmSmZJp43NOol
+         I4ZdSWPR6X+GOFr/TheVCv940h5H0FJiRPjkwr+ed6nLzPpKrC2qgqyoxC/MdUVLSdEw
+         gGSA==
+X-Forwarded-Encrypted: i=1; AL+hErFA9qChgStbq8rKJQHesLSq1WAzU4e0ptiYJocvaQ/L3Po6eJ6C6ag4Y26DhHeVX4ICfFGw1AhuR7VJzNA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtuu1RjImfArNAoGh1nw6ssUJbJyw/axs3G2AkYBbVO0vpqZsQ
+	qgEdK+i36cO52PWEpphDmKWqL4YtsmCjE2Ndbq+h50FD/qgw4mR8o5XG/3+ulqdNkzqU6BSyeoX
+	sy9qfqbayw81+0WDVjONwAmva3CEXro8rbMdTJfu0ZQxb9KEfH/X6W9XKxTKVKYKAisA=
+X-Gm-Gg: AZFdTZfPPvRTYN3T/EWtdCRIge5ccuHgrESdXC2u/mJ1U7WqIywwS5u49FRxXPG6YI6
+	a5/dPjvnHIUCVBhcCzprnkY0GOBltR+m7G/tpybWUCyzTF29PP6J7aV6G8QT7j7Ubb2NaSEXYSQ
+	IB0MOzyvYqBsTWxu0WjqNlzE1Xrjsd5CHxuF5O5g4W/k9ToDMEw92sLldr3qxzthcdipTqQoUMX
+	D30qbW/p6qSAprLMHSXECm1jh4mQ0Yf0qRjknn1H1guzCsXPGJOxDELNnMalJzuoSCqxPkhiEzG
+	vjDpDcU5YQ6bRunMnVauEiTuX6SqgmmWJkLVenkYTOany3tToMsld5HS33AI8YQttFj21Z5WfLZ
+	7Nb+ZRSpUDsyUYOUVr1aKWgnuAV4wUlL4l5DLcVt5EraD01UTRr3d5d1zXma/nTGpnhEllDjyNQ
+	5LY9t4mw==
+X-Received: by 2002:a17:902:e54c:b0:2f1:2d37:6e93 with SMTP id d9443c01a7336-2f42c587082mr33977955ad.45.1796826119743;
+        Wed, 09 Dec 2026 06:21:59 -0800 (PST)
+X-Received: by 2002:a17:902:e54c:b0:2f1:2d37:6e93 with SMTP id d9443c01a7336-2f42c587082mr33977535ad.45.1796826119136;
+        Wed, 09 Dec 2026 06:21:59 -0800 (PST)
+Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm17421915ad.26.2026.12.09.06.21.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:21:58 -0800 (PST)
+From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+To: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+        krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
+        krzysztof.kozlowski@oss.qualcomm.com, robh@kernel.org,
+        conor+dt@kernel.org, krzk+dt@kernel.org, p.zabel@pengutronix.de,
+        wesley.cheng@oss.qualcomm.com
+Subject: [PATCH v6 0/7] usb: dwc3: qcom: Add firmware-managed resource support for SA8255P
+Date: Wed,  9 Dec 2026 19:51:45 +0530
+Message-Id: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,191 +122,278 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: M97/F4U2QmVQHypbC1i8pIWGC+VeaAIE+FixYxncir5xaf+nXpcVrJeS
-	m9dGAJefczPL2k14eHiFSSNafo0ayrwUh7QRkX0mTsk3kAHplkoSdvSqvynkSnw0sT/y1Ut
-	hXx2sEwoGv8km+VI6r5KQyFouqkPDGeieMFVUVVwaSaqqW2gFWufVLQs7XNx50Or0u+nUG5
-	RckjeG4kuxBocDvwluLXQzjjmsInWEhTm3pyhFDM0xmuSSV7SA+KRfgXiJS9gf4x82hbL0X
-	kbjYNIib+xRr6TdOTrIUyUwF0OuQIaoiknd2XlTZScGRRfQwrgxgubPM4M5rFxcYnoCypmS
-	mDnEMXarSOR/gj/qsHzsd4ypB1IeS/7H1fW/0xguU0Gx9UKDt17OjHqCnWebzpNq8Lwm1RI
-	uOjWpw9IA1Hfszq0ADLjzdjpQIy4oXGx0RYAPsokN/4U1vHUtepRr44DhPDTRnEJD4aIo+f
-	71rUXQwe9Gtq6VjdE27DLMF9Vj6dP0DBYqJcOgTizYid2QwCZuq4+sls0sfh6F/Yf+iI1Nd
-	nghQRlehHvqMMm/fo2lxdZFDJu2QP9NbEa3oeqs46ohhnS44rooYeC5VTY20jBTtrp1HR2J
-	vCMPWJGXmgpsoB+JWdgHa2QCZH1bMuVtym+932K9JLnuGPJjKTjVzZ++G7Wn9H1z8vv3AHG
-	CxGYuNIk8QCnk5lMNRtPPNBIern/0pY0IOIdJFDmpbsiytR3XZJ+hsHJ8t58GM+q5s4Kkpi
-	jgUSmXlfab3st/tbaqddfkPcZA/8AAFSYlN3Vp/OJBCbYcwmjWBgfHSI08rIZn/j7EwJLWt
-	LgAr4NqTLxIVfrvZo/vMtmuSjU/MA2XWfpaeMr9A1y0LZ/b31D5PW4nfZO7TPZ0Wi78HHeW
-	1ph1NTcrO2+uAm4laXlsV94rMwhbyBR1NXXIecmmGSfwZhwkZUjbK3o+eF+R0KFbs8KY8jH
-	vRhtphscIkFfaMfeYLDvwDNsYekW9L2if3tHnXPvJJOFOPew+rFdqb8DJ0fCrDvHH98qGwv
-	AOk1cobavYkX0r/NVGgGVCxPXPUH8VEYXX3FoPxb+r9TcUVPlPICBeYuxHoQ3ZzacNy4wws
-	k84lDJ5a4LiXi4cJQKQyWizCkhQEgbVi3jK0QPapSQO
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+X-Authority-Analysis: v=2.4 cv=U5sHnuru c=1 sm=1 tr=0 ts=6b196409 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=KySitE5FWxHOadyUSu4A:9
+ a=3WC7DwWrALyhR5TkjVHa:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX2/9sdDdppyrY
+ L95eejSYUfUjHS/6lBWNrnC32a2AQyO1AEP5nHtwWjOe5dxpP2z+R6vT4KTjCxEtlksWYZTWBq5
+ PsoWC6A0WbOTt9ru00BxUBrbx43BdIiHfKX+4G/6GMftjTqulHM+6hwkCW/gJPgFQoWSkkrQo46
+ 0gY/O7ikfR6zOrAqIH2KuJswgeATtkfD2eb7g1v9Bt73ewNQrm5Bl5oe2ByNIVYlZNb0znZcD/k
+ QAMjsoc2wTIrHMHlVZjqq+8h/CCErMZKYTap+fDXVMXMTz5DCtmlxoeUnGPvuim80DUrSGw8qwM
+ pW+n0Fb9Gsp4Z9L6AFW031d+Z8UC+TkAryMTUp1/gO6s1bLMNA4yajHKsljQ9sD9J543XOMrKeq
+ /cQUFazga+HtfGGUzZWmUD5QGvqb0Du+ksLNX5sCeAufles7VGywq1s5bGtDOAxO7WCPlAP8aNy
+ hMSPjVkGUzHhKUtzwPw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX+8LtLQ8JTULs
+ MA9xWDiLlZAHhuofmOna963pYpRA9UuzxyCN7WIRZP8Hwu3ksfp1mPhP9ReCLraWHEwVWt73WlD
+ bQafgtj/GDJHd0eqFcB+snx1d3lRQGk=
+X-Proofpoint-ORIG-GUID: zK9OIyKBdPSQGdf9zNuXtz02kZXY3C_F
+X-Proofpoint-GUID: zK9OIyKBdPSQGdf9zNuXtz02kZXY3C_F
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 malwarescore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090054
 
-On Tue, Aug 04, 2026 at 05:22:55PM +0530, Krishnamoorthi M wrote:
-> Feedback Requested
-> ==================
->
->   1. We chose a dedicated bus_type for the reasons described above
->      (capability negotiation, four independent channels, asynchronous
->      ALERT#). Does the community agree this is the right direction, or
->      is there a strong preference to extend the SPI subsystem instead?
->   2. Is the blocking notifier chain the right mechanism for event
->      delivery to slave drivers?
->   3. Any concerns with the ops table design or the -EOPNOTSUPP fallback?
->   4. Naming and structure of the public API in include/linux/espi/espi.h.
+On Qualcomm automotive SoCs such as SA8255P, the USB controller runs in
+a Linux VM while the platform resources that the controller depends on
+(clocks, interconnects, resets, regulators and the GDSC) are owned and
+sequenced by firmware running in a separate VM:
 
-Hi Krishnamoorthi, and maintainers,
+    +----------------+          SCMI          +------------------+
+    |    Linux VM    |  <------------------>  |    Firmware VM   |
+    |                |                        |                  |
+    | dwc3-qcom.c    |                        | clocks           |
+    |  "power" PD    |----------------------->| interconnects    |
+    |  "bus"   PD    |----------------------->| resets           |
+    |                |                        | regulators/GDSC  |
+    +----------------+                        +------------------+
 
-Thank you very much for posting this drivers/espi/ bus framework RFC.
+Linux has no direct access to these resources; it can only vote for
+two abstracted power domains exposed over the SCMI power-domain
+protocol:
 
-I work on the eSPI support at SpacemiT. During recent community review of
-the EC keyboard series for a laptop built on our RISC-V K3 SoC ([1]),
-Conor and Aurelien kindly pointed us to your Host-side RFC as well as the
-ASPEED BMC Target-side eSPI series ([2]).
+  - "power": gates the power supply (GDSC) to the USB controller
+  - "bus":   gates the clocks and interconnects used for data transfer
 
-After reading through the threads, we would very much like to align
-SpacemiT's upstream support with a shared community framework rather than
-maintaining a vendor-specific driver under drivers/bus/. Because an eSPI
-link typically connects to a multi-function system companion (such as an
-EC, BMC, or Super I/O) spanning several existing kernel subsystems, I
-wanted to share two real hardware cases we encounter on RISC-V, note a
-few practical differences we saw when trying to map K3 onto this RFC, and
-ask for your guidance on three questions.
+Register accesses through the controller require "power" to be voted
+on; "bus" additionally requires "power". The vote policy implemented
+in this series is:
 
-1. Two practical use cases on our RISC-V platforms
---------------------------------------------------
-(a) Client case (SpacemiT K3 + Chipsea CSCE2010 EC, Host Linux owns eSPI):
-    Alongside its configuration and command registers, the K3 eSPI Host
-    controller decodes Peripheral memory and I/O spaces in hardware into
-    local CPU-accessible MMIO apertures (with hardware rules such as not
-    crossing 64-byte boundaries in a single transfer and strict access
-    alignment).
-    Above the controller, we have explored two upper-layer paths:
-    - Device Tree path (on the public K3 Pico-ITX board and the partner
-      FML13V05 laptop): running the ChromeOS EC protocol and feeding
-      existing mainline drivers including pwm-cros-ec (cooling fan),
-      i2c-cros-ec-tunnel (smart battery, etc.), cros_ec_keyb (keyboard),
-      and cros_ec_dev MFD cells.
-    - ACPI path: exposing the same EC as a legacy PNP0C09 ACPI EC (ports
-      0x62/0x66) and PNP0303 i8042 keyboard (ports 0x60/0x64), handled by
-      drivers/acpi/ec.c and the input/serio stack.
+  - Enable order: power, then bus
+  - Disable order: bus, then power
+  - Runtime suspend/resume vote only "bus" -- "power" stays on so that
+    accesses that can legitimately happen while runtime suspended
+    keep working.
+  - System suspend/resume vote both domains.
 
-(b) Server case (SpacemiT V100 server BMC model, firmware owns the link):
-    On our server platform, low-level platform firmware completes early
-    link initialization and hardware decode window setup during boot, and
-    UEFI exposes standard IPI0001 (IPMI KCS) and 16550-compatible virtual
-    UART devices directly as pure MMIO (QWordMemory) resources in ACPI
-    tables, while display runs over independent PCIe. Under this setup,
-    Host Linux does not load any eSPI controller driver and simply uses
-    mainline ipmi_si, acpi_ipmi, and 8250 over MMIO, while the peer BMC
-    chip runs its own independent OpenBMC Linux stack on the Target side.
-    We mention this mainly to note that a generic framework would ideally
-    allow such "firmware-managed link, no Host OS eSPI driver" server
-    platforms to coexist naturally.
+The two domains are attached with PD_FLAG_NO_DEV_LINK because runtime
+suspend and system suspend require different supplier states for the
+same consumer, which a plain device-link cannot express; the driver
+manages the runtime PM references for each attached domain explicitly
+instead.
 
-2. Practical differences seen when mapping K3 onto the current RFC
-------------------------------------------------------------------
-Comparing our K3 controller and upper EC drivers against the structures
-and espi_controller_ops in [RFC PATCH 1/4], we noticed three areas where
-we were unsure how best to fit them into the current interface:
+SA8255P also needs platform-specific handling on top of this. Automotive
+platform requirements call for powering down the controller's GDSC and
+entering VDDmin on the APPS side during system suspend, so the
+controller loses all of its state, including the Qscratch programming,
+regardless of whether wakeup is enabled. Runtime suspend does not remove
+power. System resume therefore has to:
 
-  [ACPI EC / i8042 / SIO]   [Generic CrOS EC]   [IRQ / GPIO / MCTP / MTD]
-     | (atomic inb/outb)      | (sleepable)                |
-     v                        v                            v
-  +------------------+   +------------------+   +-----------------------+
-  | logic_pio ports  |   | Window / IO API  |   | Shared alert / status |
-  +------------------+   +------------------+   +-----------------------+
-              \                   |                       /
-               v                  v                      v
-            +-----------------------------------------------+
-            | drivers/espi/ Host core (controller / device) |
-            +-----------------------------------------------+
-                          /                   \
-                         v                     v
-          [Command Host: regs + FIFO]   [Window Host: MMIO aperture]
+  - reset the controller and have dwc3 core reinitialize it
+    (needs_full_reinit),
+  - reset the xHC, which dwc3 now requests from xhci-plat whenever it
+    powers the core off for system suspend, and
+  - restore the VBUS override when the controller is not in host mode.
 
-- Hardware MMIO decode windows vs. command-register interfaces:
-  periph_mem_read/write in the current RFC primarily targets controllers
-  that issue each transaction via command/FIFO registers. Window-based
-  controllers like K3 translate CPU accesses to a local MMIO aperture
-  into Peripheral cycles directly, subject to 64-byte boundary limits and
-  becoming inaccessible while clocks are gated or a link reset is active.
-  Handing a raw MMIO pointer to upper drivers would neither work on
-  command-based controllers nor enforce boundary and reset safety, so a
-  lightweight controlled-access wrapper in the core (that does not block
-  background link reset recovery while an upper driver sleeps awaiting an
-  EC interrupt response) may be helpful.
+This series applies on top of usb-testing. It relies on "usb: dwc3: tell
+xHCI that it lost its state when the core is powered off" and "usb: dwc3:
+qcom: Add support to skip phy management by USB core", both of which are
+already applied there.
 
-- Coexistence with existing drivers on other buses behind one Target:
-  On Device Tree builds, once a generic drivers/espi/ exists, ChromeOS EC
-  fits naturally as a SoC-agnostic transport reusing the shared
-  cros_ec_lpc protocol helpers extracted in recent patches. On ACPI
-  builds, however, PNP0C09 (ACPI EC) and PNP0303 (i8042) are already
-  enumerated directly in the ACPI namespace and issue atomic inb()/outb()
-  calls with interrupts disabled. Beyond binding dedicated espi_driver
-  modules, espi_device may therefore also need to act as a background
-  resource provider (supplying logic_pio port mapping, irq_domain, and
-  optional gpio_chip resources) without duplicating devices already
-  enumerated via ACPI.
+The PIPE_UTMI_CLK_SEL restore that earlier versions carried is dropped
+in favour of "usb: dwc3: qcom: Restore UTMI PIPE clock on resume" [2]
+from Filippo Falezza, which is still under review. That restore has to
+run after the controller reset added in patch 3, as the reset returns
+Qscratch to its defaults.
 
-- Shared alert handling and post-reset re-negotiation across channels:
-  When Virtual Wire interrupts, EC events, and future OOB/Flash traffic
-  share one Target chip, status registers often carry read-to-clear side
-  effects, and IN_BAND_RESET or system suspend/resume resets negotiated
-  target parameters back to defaults. Coordinating single-point status
-  reads and post-reset re-configuration in the core would make multi-
-  driver operation much safer.
+Patch overview:
 
-3. Three questions where we would appreciate community guidance
----------------------------------------------------------------
-Since our familiarity with other architectures is limited, we would really
-value thoughts from maintainers and patch authors on three points:
+  Patch 1: Track whether the wakeup interrupts are armed so enable and
+           disable stay balanced across runtime and system PM, and
+           stay disarmed if resume fails.
+  Patch 2: New devicetree binding, qcom,sa8255p-dwc3.yaml, requiring
+           "power"/"bus" power-domains and the USB PHYs for
+           firmware-managed platforms.
+  Patch 3: Recover the controller after power loss in system suspend:
+           reset it on system resume, set needs_full_reinit so dwc3
+           core powers the core off and reinitializes it, and skip
+           direct_complete so the resume callback always runs. Replaces
+           broken_suspend with power_lost_in_suspend.
+  Patch 4: Restore the VBUS override after system resume.
+  Patch 5: Assert the controller reset on remove and probe failure.
+  Patch 6: Firmware-managed "power"/"bus" domain voting for SA8255P,
+           wired into probe/remove/suspend/resume, with the probe
+           error paths and the system-suspend-after-runtime-suspend
+           case keeping the votes balanced.
+  Patch 7: Enable the VBUS override at probe when the default role is
+           peripheral.
 
-(1) Follow-up collaboration around drivers/espi/:
-    From our use cases, converging on a shared drivers/espi/ subsystem
-    makes upper-layer reuse much cleaner than keeping vendor controllers
-    scattered under drivers/bus/, and we would be happy to test and
-    validate the core on RISC-V K3 (window-based Host + EC) as a second
-    architecture. How do maintainers view continuing in the drivers/espi/
-    direction? Also, Krishnamoorthi, do you currently have plans for an
-    RFC v2, and would it be convenient for us to collaborate on top of
-    your series?
+Testing:
 
-(2) Coexistence between espi_device Targets and existing bus drivers:
-    Earlier discussion in this thread explored creating four per-channel
-    child devices under each chip-select Target. Given ACPI platforms
-    where PNP0C09, PNP0303, or IPI0001 are already declared on existing
-    buses rather than bound as espi_driver instances, does allowing
-    espi_device to act either as a parent for sub-drivers or purely as a
-    background resource provider (while keeping Host and BMC Target driver
-    models separate, sharing only wire-protocol definitions similar to PCI
-    controller/endpoint) seem reasonable, or is another model preferred?
+  Tested on SA8255P Ride with usb_0 (a600000) in peripheral mode and
+  usb_1 (a800000) in host mode, using a linux-next based tree that
+  carries the SA8255P board support, with the patches of this series
+  and their dependencies applied. System suspend was run with
+  pm_test=platform, so the SoC did not lose power; the firmware-managed
+  domains were cycled through SCMI as usual.
+  - Wakeup enabled on usb_1 (host), power_lost_in_suspend = true as
+    posted: 5 suspend/resume cycles; "HC state lost" was reported on
+    every resume (5 of 5, none intact), with no xHC errors, SMMU faults
+    or device disconnects, and the wakeup interrupt fired.
 
-(3) Supporting legacy I/O ports on non-x86 ACPI platforms:
-    On ACPI platforms without native port I/O instructions such as RISC-V
-    (where mainline CONFIG_INDIRECT_PIO is currently ARM64-only, RISC-V
-    ins*/outs* helpers bypass logic_pio, borrowing a real PCI0 I/O window
-    risks low-port BAR overlap, and an ECAM-less virtual PCI root bridge
-    fails with -ENODEV in pci_acpi_scan_root()), getting legacy 0x62/0x66
-    and 0x60/0x64 working cleanly seems to point toward enabling
-    CONFIG_INDIRECT_PIO on RISC-V and extending the indirect-I/O host
-    matching in drivers/acpi/scan.c (currently used for HiSilicon LPC
-    HISI0191) to cover eSPI hosts. Do architecture, logic_pio, and ACPI
-    maintainers view this direction favorably, or would exploring MMIO
-    resource support on the driver side be preferred?
+  Not tested: recovery after a real power loss (VDDmin), a real wakeup
+  event from system suspend, and the failed-resume path of patch 1.
 
-These are just preliminary observations from our hardware bring-up, and
-any corrections or suggestions are very welcome. Thank you for your time!
+Changes in v6:
+  - Rebased on usb-testing. v5 patches 1 and 2 are already applied
+    there, as are Krishna's skip-phy patch and Joonhoe Kim's "usb: dwc3:
+    tell xHCI that it lost its state when the core is powered off", so
+    none of them are part of this series any more.
+  - Dropped "usb: host: xhci-plat: Support XHCI_RESET_ON_RESUME via
+    device property" and "usb: dwc3: Support resetting the xHCI host on
+    system resume". dwc3 now tells xhci-plat that power was lost
+    whenever it powers the core off for system suspend, which is what
+    needs_full_reinit causes here, so xhci_resume() resets the
+    controller without the static quirk. The quirk also blocked runtime
+    suspend while a device was attached, which is not needed as runtime
+    suspend keeps power on this platform. [Peter]
+  - Patch 3: no longer sets xhci_reset_on_resume; commit message
+    updated accordingly.
+  - Added Reviewed-by from Peter to patches 1, 4, 5, 6 and 7, and from
+    Krishna to patches 1, 4 and 7. Patch 3 changed and carries no tags.
+  - Link to v5: https://lore.kernel.org/all/20261123104727.1539149-1-faisal.hassan@oss.qualcomm.com/
 
-(Note: For anyone interested in more detailed cross-subsystem background
-and diagrams, we also put together an illustrated companion note at [3];
-all key points for discussion are included above.)
+Changes in v5:
+  - Patch 1: moved to the start of the series; carries Acked-by from
+    Thinh and Reviewed-by from Krishna.
+  - Patch 2: new; disarm the wakeup interrupts in system suspend when
+    the device is not wakeup capable. [Peter]
+  - Patch 3: now follows patches 1 and 2. [Peter]
+  - Patch 4: no change; added Reviewed-by from Krzysztof.
+  - Patch 5: no change; added Reviewed-by from Peter.
+  - Patches 6-8: the v4 broken-suspend patch is split into the dwc3
+    xHCI-reset plumbing, the power-loss recovery (broken_suspend is
+    renamed power_lost_in_suspend, and the PIPE_UTMI_CLK_SEL restore is
+    dropped, see above) and the VBUS override restore. [Peter]
+  - Patch 9: new. The controller reset on remove and probe failure was
+    part of the firmware-managed patch and now applies to all
+    platforms. [Peter]
+  - Patch 10: attach the domains with devm_pm_domain_attach_list(), hide
+    the firmware-managed handling behind the resource enable/disable
+    helpers, return early from dwc3_qcom_interconnect_init(), and index
+    the domains with an enum. [Peter]
+  - Patch 11: program the VBUS override once, after the initial role
+    has been determined, instead of from the role-specific branches.
+    [Peter]
+  - Link to v4: https://lore.kernel.org/all/cover.1793212717.git.faisal.hassan@oss.qualcomm.com/
 
-Best regards,
-Gou Min
+Changes in v4:
+  - Patch 3: addressed Krzysztof's review of the binding. [Krzysztof]
+    - Fixed the interrupts to exactly six, with the names listed in the
+      schema, instead of a variable count.
+    - Fixed phys to two entries, named usb2-phy and usb3-phy, and made
+      phys and phy-names required.
+    - Dropped the redundant minItems from power-domains and the
+      explicit "clocks/interconnects: false" properties.
+    - Kept "bus" as the second power domain name. Unlike the "perf"
+      domains used by other sa8255 bindings, which are SCMI performance
+      protocol domains with OPP levels, it is a plain SCMI power domain
+      that is only switched on and off. Noted this in the description.
+  - Updated the patch 3 commit message to match the binding. Rebased on
+    the latest usb-next; no other changes.
+  - Link to v3: https://lore.kernel.org/all/20261010053246.2991984-1-faisal.hassan@oss.qualcomm.com/
 
-[1] https://lore.kernel.org/all/20261204042112.2985112-1-yang.wang@deepcomputing.io/
-[2] https://lore.kernel.org/all/20260313-upstream_espi-v1-0-9504428e1f43@aspeedtech.com/
-[3] https://github.com/gou-min/linux-espi-architecture-notes/blob/main/linux-espi-ecosystem-and-subsystem-notes.md
+Changes in v3:
+  - Dropped the software node used to pass xhci-reset-on-resume from
+    dwc3-qcom to the dwc3 core, together with its probe/remove
+    handling. The flag is now a field in struct dwc3_properties
+    (xhci_reset_on_resume), set through the glue driver's probe data
+    and forwarded to xhci-plat by dwc3 host.c. This avoids the software
+    node lifetime problems that led to the revert of the earlier
+    approach. The old patch 5 is merged into the broken-suspend patch.
+    [Thinh]
+  - Renamed the flag to xhci_reset_on_resume and placed it with the
+    other quirk bits in struct dwc3. [Thinh]
+  - Depend on Krishna's skip-phy patch [1]; the property array in dwc3
+    host.c now has 9 slots (8 properties plus the terminator) to cover
+    all quirks that can be set together.
+  - Patch 1: changed approach. Instead of re-enabling the wakeup
+    interrupts when resume fails, track whether they are armed
+    (wakeup_irqs_armed) so enable/disable are idempotent, and always
+    disarm them on resume, not only for host mode with wakeup enabled.
+    On a failed resume they stay disarmed, since a level-triggered
+    wakeup line could otherwise keep firing.
+  - Patch 2: dropped the wakeup value derived from the PM message in
+    the resume path, as patch 1 now disarms the interrupts
+    unconditionally.
+  - Patch 3: interrupts were minItems 1/maxItems 6 and are now
+    minItems 5 with the names listed in the schema; added dma-coherent;
+    dropped the free-form descriptions of power-domains,
+    power-domain-names and resets.
+  - Patch 5: also set needs_full_reinit so dwc3 core re-initializes the
+    controller on system resume even in host mode with wakeup enabled;
+    restore Qscratch (PIPE_UTMI_CLK_SEL, VBUS_VALID) on every system
+    resume rather than depending on wakeup, only forcing VBUS_VALID
+    outside host mode, and never on runtime resume; skip
+    dwc3_pm_prepare() so the resume callback always runs.
+  - Patch 6: dwc3_qcom_domains_put() no longer returns an error: the
+    runtime PM usage count is dropped even when put_sync() fails, so
+    failures are only warned about and cannot unbalance the next vote.
+    System suspend of a runtime-suspended device now also drops the
+    "power" vote that runtime suspend keeps, so system resume stays
+    balanced. Probe error paths now assert the reset again. The
+    remove path is simplified accordingly.
+  - Patch 7: new.
+  - Link to v2: https://lore.kernel.org/all/20260903153827.3463313-1-faisal.hassan@oss.qualcomm.com/
+
+Changes in v2:
+  - Reworked the resource model from OPP-based performance-state
+    voting to plain power-domain ON/OFF voting via "power" and "bus"
+    domains, addressing Bjorn's objection that OPP levels conflate
+    performance-state selection with power-state signaling. [Bjorn]
+  - Documented the PD_FLAG_NO_DEV_LINK rationale (asymmetric runtime
+    suspend vs system suspend supplier state) in the firmware-managed
+    patch.
+  - Validate the number of attached domains against what was
+    requested instead of assuming attach always returns exactly two.
+  - Fixed an unwind bug where a "bus" domain enable failure during
+    probe would return without dropping the "power" domain vote.
+  - Added the new qcom,sa8255p-dwc3.yaml binding.
+  - Terminated the broken-suspend software node's property array and
+    fixed a bug where the software-property walk in dwc3 core did not
+    continue past the first match.
+  - Fixed dwc3_qcom_resume()'s broken-suspend reset to only fire on
+    system resume, not runtime resume.
+  - Link to v1: https://lore.kernel.org/r/20251127-controller_scmi_upstream-v1-0-38bcca513c28@oss.qualcomm.com
+
+[1] https://lore.kernel.org/all/20260914-xhci-skip-phy-init-v1-1-9c46b31a5a39@oss.qualcomm.com/
+[2] https://lore.kernel.org/all/20261027-dwc3-utmi-resume-v1-1-ca9f0aa65783@gmail.com/
+
+Faisal Hassan (7):
+  usb: dwc3: qcom: Keep wakeup IRQ enable/disable balanced on failed
+    resume
+  dt-bindings: usb: Add qcom,sa8255p-dwc3 for firmware-managed resources
+  usb: dwc3: qcom: Recover controller state after power loss in system
+    suspend
+  usb: dwc3: qcom: Restore VBUS override after system resume
+  usb: dwc3: qcom: Assert controller reset on remove and probe failure
+  usb: dwc3: qcom: Support firmware-managed resource states for power
+    management
+  usb: dwc3: qcom: Enable VBUS override at probe for default peripheral
+    role
+
+ .../bindings/usb/qcom,sa8255p-dwc3.yaml       | 114 +++++++
+ drivers/usb/dwc3/dwc3-qcom.c                  | 319 ++++++++++++++++--
+ 2 files changed, 411 insertions(+), 22 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
+
+-- 
+2.34.1
+
