@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776455;
-	b=a5OwaCWqPdDm3dVDFs+ydOgmMI9bIWZSa17Wzdq2S7n1hGJkkOl85izt125aOQshKZCg
-	 xb6Qlx4w0ZH7uIazR6wjQatw8mp0Y/3fjSK4gzncdhBsJSOW/AhhKsJB2lXDwiyqWrI0I
-	 AZocIFBSpeoKpvbmwhGrBRWd4q58qHbMJgBBIjY+rFqieLkEOfpfDzjc2QEHqPvFiAFDP
-	 bnq2FqkmH3XRHyS4M/s4b8CW9eVdV8dwxfFStyfE6y4pWN/s2m1axgTePMTBDM2Fmhawc
-	 e94SDFU7qnyYf65/kvtIX4uLTBepyDg5wd9zxKkB0R94j6SLirFXNwTDyHGdrSpXvWQ==
+	t=1796776757;
+	b=lYvDf7MCiNbPbZSjQZ1GfP420rB7WdAtjls2U2dzusnoCJ75MwFOkaIpiH1iSVsyauKm
+	 1c2W4YKnyuMlrEEo2zc4VJfc5uBZU85K5ultOUGOiZ6by4KBLNQ9uLLEXZ782FDMk1ADK
+	 2bWEA/tKjZB6Ig7CQ4y9ICWuCSPVnI0Qov+p09XoS67Nxdmos/dWeBWPWT5o9gfGHqk8n
+	 34yK93MATFsXWgThm2Am8Go5Hpwj16Gxt17y+S5pbTysug2GjZHJlDewDjZh7jgpSEfum
+	 8J/e7lptriLf364Zj+DlwEndphvbfAMcTkK0Hzm9V+Toe04QAyLuU62CSrAJY3n5R/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776455;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zaZrM8ol8/WxgYjeAnHMYZSCfZTHcwHUkpSwdwDE4xs=;
-	b=F6KF9Mj6whQurglQqOCKWdyIyKTDc950BnIUp5kFP4oUQsF9My7yPaAg3nJWMii3Np9T
-	 JPqdBafFq6bs1zqW4PkBWKSauzrW6ic1cBVZmSFl1elVfYPGyc1rmH+yzDrgtm1MeltuQ
-	 nra6GZKA1LQCk1eUrQQNNNu7dAUlIK0wrTYfeSpUvokmB6McD2Z1HVNBcpdnWqaPELsKK
-	 Yc5WoEvyHdkrh1mPdYmR2RADQ7eBANsL5ieWlJydSYfHxMiKYhndkjZHkucT3XCLjemI0
-	 8VCXttn4cLjIu7SjrDQ3WT2yfjy6TEk/Xy9i/ed++S44xfJimOu/pYvtMRzSjR/N8pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796776757;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
+	b=RK/4j6V9FqR12sCNxjHafLAstgbvB74DrFUoxBAar5m+JaQPwdLvO0bb3T6l8qrDgxgv
+	 uQ2IEO3pEyKkQ8GoeRegPRbPOY3VUzQ6aqcSqp9fVBiEbmiN3dwUusbRZ71PtTLm3oxG3
+	 MUSwDuJ8slxgf+eBPvdU7eD9CWgIn0zK94z1lGILKGKXo7EojKie/pI7H9fohFFGmB3y1
+	 +0qWGbgMDKbCwqbyFLXQVKdWRPsdcmBxI77PveVn6T7UD2WYXvZ+W6+M9TVxqsI4LZxJR
+	 XHWL7YgB9IcsPpHcoVboSr9CTzD0Hfpu8NM+kZK2aW+en8YM6LM3H89Nvinwf+uRfvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rtb9Ki0n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unhiQd9T;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7238E606A31D;
-	Wed,  9 Dec 2026 00:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43A2606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:39:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C43A2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rtb9Ki0n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 574121F0092B;
-	Wed,  9 Dec 2026 00:34:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796776455;
-	bh=zaZrM8ol8/WxgYjeAnHMYZSCfZTHcwHUkpSwdwDE4xs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Rtb9Ki0nDx1xiKj/H2UXvzoebLY6URU6XvAWRVw+XDYW6x/i2rpWD4bQD91OeQfnI
-	 gabIct0NvDBYxOK8Bx6tmBGCoQhjafoN6B1WmIeI+Fr1w9Yuh96DhCXUWj68qxeVPH
-	 0JIQ8G5aK0eVgq8O7DzW9Hl2/BF4xAZmhscBSStOpzYwdOBYtaMG2rK0/E4mYfXJWa
-	 /bdvNmfXTSO1BgQ9RWVZcQnYlDNLjYrhJRWIxzxcK860G7IJS0ufk8pPsogoxTiYIh
-	 7qmU/QNbeXkoTGUOn89Bu0/sTxTn4IbIvX8HsGSj0WlGUPdzsRsE6Vd8+3rnwR9RJk
-	 nWpZwj0F3FKmQ==
-Subject: Re: [PATCH net v2 1/2] net: dsa: tag_8021q: undo a partial VLAN add
- on the ports of a switch
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: andrew@lunn.ch, olteanv@gmail.com, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, paweldembicki@gmail.com,
- joey@tinyisr.com, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 00:34:13 +0000
-Message-ID: <179677645387.3148.4792709934304731919@kernel.org>
-In-Reply-To: <20261206083139.1730290-2-julius@bairaktaris.de>
-References: <20261206083139.1730290-2-julius@bairaktaris.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unhiQd9T
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso854207b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 16:39:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796776756; x=1797381556; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
+        b=unhiQd9TapeApjyp9NC2X9UPi1/KTwPTyRumMT29HD3/iZgkFSzyox4LE6o776JaVZ
+         k+RSt6ulW1IYnvvc/NeEFjJwxpL0TJkoZmInHbyMv5CTK+85QYZdE6ZUOUwHwae5kAdV
+         JVACYBLYQkehF/w27LP6SrhTKLaznJyoHe5a06eFPeC4N7IZCddRK83+u6nJZeJmFTaZ
+         brFfzUExrMoN8ZXp9L+ChJ4LJkN+1sXApjlzpVSShRIQfIaPFlmU7OC1r3gVChqr11/N
+         D2bl/Dv1xbbqFeSU8eCgARppInam5IEmSf51CzQC/ww4DvZwEauoVOoGwomMARtRQMFw
+         LvVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796776756; x=1797381556;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
+        b=MA7SN2tbTdcmMMJVKqgHrj4PZY6tHake5JcT/IRblzTOQWStNzr4pqBe0pBvuXNLa8
+         Fx4OLm5mr+Vnr4mP9xzJ1ZXceU+uFQNyphSbtA3Axw3o4aHXbrycfLyPwMXaOM262l0Z
+         A/seM6DtGfo7Td0nHo8rWcg+dixS50vNb16pxo/FmRjAzT2no26GDW3Xh097iTjAO8IW
+         Vg4IiueJ4Asc+CfOgvd7X8MzKu0ET6S9Tm8L6TI4ep1xR2HIciz+rP7UrO4WlxggMXJG
+         cIzdwBgyI+z2oHGC0migDTMCXAAb5e8LW6zwswjRjsEWsH774ptQ6OWMR3bX2G4VQR3x
+         wZvw==
+X-Forwarded-Encrypted: i=1; AL+hErEDMK8Ab2ulY8mlJ+dHMfWgfCRxhTOPdgyDx0iE+dnW1jAWJ4hHTHyNjeTaL814/WsGJnyDqae9GnClfvI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeLWesmAGMK5m1wB7KGRjtpZjEHTrBnkv8veJsmRK7je+zTPkn
+	GXcQIARoN7VEdV5Sn7c8EKnro99Kmi79zm8hJeigNT3Sn4JAYLbkj2P6
+X-Gm-Gg: AZFdTZfBG1FZOTePVwknUpjaNQMDOBlOxY99tY1eALCfh7+uihTzS3/z7uawbFyBM5b
+	pNsf+W0ZrBGdF2m0ENuXY+RUrZaee6zLPR4mS6ykXXxOTyP5/ZX9dIvY8Ua4ugqKkhpFc6Kvf82
+	C1u4d6Br+OzjDilnPT9N8zx5GTZPyTBlmo/ZFP/i9MhDH1r5JjzaV5VNJJutY41YYzQoPEythQr
+	5JqXs+rSkyYk7VE8q5pHv94TLQTxv9ReXHy0bxyfkLfhSe3YqYKan/KpSRCo6I9hMmGlZBC34GA
+	0s7H1z6YijPQQkdQw9nXuQCsOb9VEpZTru02fnHNX5qBmx99ZxRu3rEsY6glfh3XEA0EJxVdBeu
+	9TLDiHmxqawhyZArFPU/qrhF0vL4zfyD/zzfUTJQFkHJ4QEmnfyfJ1Blze/MftRu01kxIdikgo5
+	bSXbNtWJywhPtrKLfW6tb+X2qQOcbtqHFXFs9vi/lV1gJZv94ItcjK2x3BXFOAZYwv3qU1BXUqK
+	YBg1hGb4bbaJinRMyli8ECe5x4XIG84c660ZRssvWEWTDNgKCfloclSbr1bk+yRjakDZ2CqL110
+	JXCdl+0oPHlIlD09icPNUslwSFFAFgETIU/w3UKc6MFjs043qEBfHjw0ENMlncuBxxVay04=
+X-Received: by 2002:a17:90b:39a3:b0:3a4:b509:88bd with SMTP id 98e67ed59e1d1-3b86f1173fdmr1024579a91.2.1796776755918;
+        Tue, 08 Dec 2026 16:39:15 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b870add77asm1173448a91.11.2026.12.08.16.39.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 16:39:15 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: Jeremy Kerr <jk@codeconstruct.com.au>,
+	Matt Johnston <matt@codeconstruct.com.au>
+Cc: Wolfram Sang <wsa@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] mctp i2c: initialise read bytes when no netdev is selected
+Date: Wed,  9 Dec 2026 08:38:36 +0800
+Message-ID: <20261209003836.1284176-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
+References: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,171 +104,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Adding Wolfram, whom I missed on Cc for the commit in Fixes: (the
+netdev cc_maintainers check flagged it).
 
-Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0
+Wolfram, this is a backend fix of the kind you asked for in [1]:
+mctp_i2c_slave_cb() returns before its switch when no netdev is
+selected, so I2C_SLAVE_READ_REQUESTED and I2C_SLAVE_READ_PROCESSED
+leave *val unset on that path. The patch sets 0xff there, as the
+callback already does when a netdev is selected.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+[1] https://lore.kernel.org/r/axhZiQKpYJ-tlo3q@shikoro
 
-- [Medium] [Resolved later in the series, not reportable] At this commit,
-  a failed dsa_tag_8021q_register() still leaves state behind.
-- [Medium] The new rollback in dsa_switch_tag_8021q_vlan_add()
-  (net/dsa/tag_8021q.c, lines 248-253) also deletes the VLAN from the…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the new
-  rollback in dsa_switch_tag_8021q_vlan_add() (net/dsa/tag_8021q.c,…
-
---
-
-net: dsa: tag_8021q: undo a partial VLAN add on the ports of a switch
-
-When adding a VLAN to a port fails in dsa_switch_tag_8021q_vlan_add(),
-the function now walks back over the ports of the switch that were
-already done and deletes the VLAN from them. The VLAN add notification
-then ends up on all matching ports of the switch or on none of them.
-
-> diff --git a/net/dsa/tag_8021q.c b/net/dsa/tag_8021q.c
-> index f91646e602465..78c9fe735e80c 100644
-> --- a/net/dsa/tag_8021q.c
-> +++ b/net/dsa/tag_8021q.c
-> @@ -239,11 +239,18 @@ int dsa_switch_tag_8021q_vlan_add(struct dsa_switch *ds,
->  			err = dsa_port_do_tag_8021q_vlan_add(dp, info->vid,
->  							     flags);
->  			if (err)
-> -				return err;
-> +				goto rollback;
->  		}
->  	}
->  
->  	return 0;
-> +
-> +rollback:
-> +	dsa_switch_for_each_port_continue_reverse(dp, ds)
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but the rollback only walks
-the ports of the switch that failed.
-
-dsa_port_tag_8021q_vlan_add() sends DSA_NOTIFIER_TAG_8021Q_VLAN_ADD
-through one of two paths. dsa_port_notify() reaches every switch in the
-tree. dsa_broadcast() stops at the first tree that fails:
-
-net/dsa/switch.c:dsa_broadcast() {
-    ...
-		err = dsa_tree_notify(dst, e, v);
-		if (err)
-			break;
-    ...
-}
-
-If a later switch fails, do the switches notified before it keep their
-hardware VLAN on the CPU and DSA ports, and their refcounted
-dsa_tag_8021q_vlan entries? dsa_tag_8021q_bridge_join() and
-dsa_tag_8021q_port_setup() just return the error. Nothing sends a
-matching VLAN_DEL to those switches.
-
-These entries are freed at the next dsa_tag_8021q_unregister(). Other
-DSA notifiers behave the same way: dsa_port_bridge_join() does not
-broadcast BRIDGE_LEAVE after a failed DSA_NOTIFIER_BRIDGE_JOIN. The
-follow-up patch in this series also mentions entries left behind
-because the notification stopped at an earlier switch.
-
-> +		if (dsa_port_tag_8021q_vlan_match(dp, info))
-> +			dsa_port_do_tag_8021q_vlan_del(dp, info->vid);
-
-[Severity: Medium]
-The VLAN on info->dp was added with BRIDGE_VLAN_INFO_UNTAGGED |
-BRIDGE_VLAN_INFO_PVID. On sja1105 and vsc73xx, that add has already
-replaced the tag_8021q PVID of the port. Does deleting the VLAN here put
-the previous PVID back?
-
-On sja1105, sja1105_dsa_8021q_vlan_add() does:
-
-	if (flags & BRIDGE_VLAN_INFO_PVID)
-		priv->tag_8021q_pvid[port] = vid;
-
-	return sja1105_commit_pvid(ds, port);
-
-But sja1105_dsa_8021q_vlan_del() only calls sja1105_vlan_del() and does
-not touch tag_8021q_pvid[port]. Then sja1105_bridge_join() handles a
-failed dsa_tag_8021q_bridge_join() like this:
-
-	rc = dsa_tag_8021q_bridge_join(ds, port, bridge, tx_fwd_offload,
-				       extack);
-	if (rc) {
-		sja1105_bridge_member(ds, port, bridge, false);
-		return rc;
-	}
-
-sja1105_bridge_member() calls sja1105_commit_pvid(). Wouldn't that apply
-the stale bridge_vid as the PVID of the port, which is standalone again?
-
-On vsc73xx, vsc73xx_tag_8021q_vlan_del() clears
-pvid_tag_8021q_configured. That leaves the port with no tag_8021q PVID,
-even though its standalone VID is still a member.
-
-In both cases, would untagged ingress on that port stop being
-classified into the standalone VID? RX to the CPU from that port would
-then stay broken until something commits the PVID again.
-
-dsa_tag_8021q_bridge_leave() seems to hit the same problem the other way
-round. The rolled-back standalone_vid was the PVID, and bridge_vid is
-deleted right after.
-
-The end state before this patch was broken in a similar way, so this
-looks like an incomplete fix rather than a new regression. The commit
-message says it addresses the case where:
-
-    a user port can keep a tag_8021q VLAN without its CPU and DSA port
-    entries
-
-On sja1105, though, the PVID still names a tag_8021q VLAN that has no
-CPU entry.
-
-> +
-> +	return err;
->  }
-
-[Severity: Medium]
-With this commit, a failed dsa_tag_8021q_register() can still leave
-state behind. dsa_tag_8021q_setup() returns on the first failing port
-and does not tear down the ports already set up:
-
-net/dsa/tag_8021q.c:dsa_tag_8021q_setup() {
-    ...
-		err = dsa_tag_8021q_port_setup(ds, port);
-		if (err < 0) {
-			dev_err(ds->dev, ...);
-			return err;
-		}
-    ...
-}
-
-Those earlier ports keep their standalone VID on the user port (VCAP
-rules on felix), on the CPU and DSA ports, and in the conduit RX filter
-through vlan_vid_add().
-
-The error path in dsa_tag_8021q_register() then only frees ctx:
-
-err_free:
-	kfree(ctx);
-	return err;
-
-Are the ctx->vlans entries leaked here? This path also leaves
-ds->tag_8021q_ctx pointing at the freed ctx.
-
-The next patch in the series, "net: dsa: tag_8021q: clear the context
-when dsa_tag_8021q_register() fails", seems to fix this. It adds a
-reverse dsa_tag_8021q_port_teardown() loop to dsa_tag_8021q_setup(). It
-also frees the remaining ctx->vlans entries and sets ds->tag_8021q_ctx
-to NULL before kfree(ctx).
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206083139.1730290-1-julius%40bairaktaris.de
+Eric Yun Lin Chiang
