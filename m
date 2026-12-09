@@ -1,106 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796832361;
-	b=LsK5gnKzbfwAT4F8ayrGGPJmGBz8hIgFgpPvUhd/z3j4mEfiOUs3lV2zZsfCVs/xcUYV
-	 MaXl8d2urpyH4txmD0RL/nl9Gv+/GTrtPWQjOs49jl3evPosJ5lMGXHyNgZ3szaIr+xpB
-	 RcCUhEng0MSIHMi+gslLOyCDvRjM8EsKD8N4LJI3zw44KnluAjziPXvlDovJc6cSmKch0
-	 Ha97JjzevUUYRC7irJj0LYFcEsttabduQf4qOA81OosOjpRCD8VZ6XN1TTZHqM028WlMI
-	 DZYv2hao3384VMDTE4EkH8nl+mzlQRQEgnnIgUOWdRos4jJu+XuW24DdA6209gV+3xA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832361;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=oyCzwQ93eXmOput1XZZE6+E0MdfDYqtclf6IXUl2wp0=;
-	b=DowS+fHu34COFxvGV4Y/I8TgTdrwc7FrDNxOwvccUvHjEjgSBfnRmQfC/Dmso8QIvVTJ
-	 LXdPvZQngNqB9/anQ/RS1qzX1VI310xv85lqNpRWf8Gi/h6vAYcMhRRsf5bWMf1J982xD
-	 IQjPInOqmUjpwxs4wqAkvREvEKsU5/Y6+MQFOxs9CIBvNDF7bpdP+HfM0+NSgo5C1VbLm
-	 H/2ihg1RONR0q02gN56W53nx6JEHMu8NNUzn1PElKF9dJ4Y+5gv0+85k7YKEg3OLqlQl7
-	 KLOlgrl+lfowj5Cg6pghUcmSzMLRKkF6qXRazd/KsiNp4qPk/ev6SHGUZo4omVm2lxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aDwzGJgD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.31
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013031.outbound.protection.outlook.com [40.107.159.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796832371;
+	b=MVCf27d0tg5uB08MBcTxMK12FsUzojv/U+46AT6Ff0kY/4QIeF/nN4XoGpdbGMMhILeV
+	 lgSpwX8r/COAA5tdeTwWxTEdBEhH29nTlNBzErTcJUNfo14VRd9mJ00jdTL0zUEPy4aAB
+	 XQJ55ztFvovyjVENSj5qhDrwCF6o3T9hEDotPGFkuTZtDgicmoAoTLDGi/JWe7frp1afo
+	 dEmiZ9YqQ8A1A7eOpOan4BN1+eWkauk4J+dHfx7ddkaBQHkF4CJS2ltLwBOUG5bhVmP3F
+	 yyb0hYoRKU28GF0qey9Qfev5W+B6Ce6rj8Y3napfXkzNmBePCj9SnzfdXyzkTqGlNZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832371;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZJsJF5v5vIM3uodMPNJp843rix0pMPBqDtK/zO+E1m0=;
+	b=4t2SczjHabsWtn5dLevDkcP6lo6/PLYa5LA8lZbrXykCg67YbhtZzIBm8ObnazTd758k
+	 L7ypcaUjANXxUXES1nH9xa8qZEx44rHotTkRBZcKNn9U7hQTo/0xSy2fgLPQ2CezM3k+L
+	 CrmFZjHMCjGkyPijIQEaXTDr7zDdp/NTDkoSdSZBD1ZZE9KY9ilwafSepTYxptmFd1xKt
+	 N/stR/O8X33ARy6HuYEVg28xxux1sJbOD7G+w5bE8LK0LEPHbeRvNN+ASR3KT2ATGsix2
+	 izJOKuPO4Mybc/qCBAQeKTwRPq182pQFnhhu6NSOlQjGRb+6BwUYPkZdUxaxsmbtURg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=7T+B8ENr;
+	arc=none smtp.remote-ip=209.85.160.53
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAB5606A6A1;
-	Wed,  9 Dec 2026 16:06:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FAB5606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 093B4606A6A9
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:06:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 093B4606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aDwzGJgD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aJS++7a1ZpME29nhEoCnxb2ODo0bs+aarRxQWDhnX884KsmszRYsv2t2UmT8/+xCzq+cLll0/oEsOPksXdDE6ae7dn9HLpmaqGVjZrr06dmd8WN6TYfiuD8LYG4Wp1tgWqd7n8t+ZVkRvbkbpEfKG2ASmlt3qK5eBldp86Jkix82yxktwTsXgcCIi7MCBC50RlMjlDaaJpFoiCbhFhKNVVbMekqMXEwdCOhyl1NPxzl3vZkG/fn1nuNxg1PLdclkwkzlajRzj3q+RlF6CRcqQCacY14LMMONTUIMjSrCZJUrB1B4oiCcRa5lZ8f2MfQ2ZwBzTyLNZRHu+BnOfGmfsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oyCzwQ93eXmOput1XZZE6+E0MdfDYqtclf6IXUl2wp0=;
- b=fo12Vaqz1fMwsEJpIwfxP/pZk3q0UeR1LpZAzTXJ26+BAeTsPMsCguwnvKmunooAurqZ2YGQNC5C1iLcAMvgAJ/8rUoA01k5ttjoWi6hOARrSmQ14C0jiWPmvBpgPN80aPqdJmHbdVs0SVEJ+aWeqqgjyDI5dB/MjfepnN/lVDy5VkGnmpPMwlML16Kin/zK714nr8NYuzAkyBfGrufqwxu3CPyIPnvSRVo1T7ssepo1pN+lb8M5WWWIbIG85nr+lY70hwjtI6s7mJl7PyVtzWhteNOw2tkR3UeSODPtTDNetr/rv/wkm76h4sS5iwubovhrFlaEbYMmSeO8+wzzHQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=oyCzwQ93eXmOput1XZZE6+E0MdfDYqtclf6IXUl2wp0=;
- b=aDwzGJgDWLLtvlJXo4Bxfh29LmXOGYkT3u7oJIP+IuV8kBDR28vVOvLK2zHwd2cKNYKxirZa43mLbI2VVBuzf+dbVvp/tf4M8uWbFyFgvDOfLOwS7Fr7EW57Krkc3xYbOcKugpvjvzxCX8Iq7NqXZhcUJQSVhP3Cj5C1ELwvXG/MC4ii40t9tKbEBSF7ZqmxczKmMA6rMTv3MAxA/rK/Y8mDtBZtOVBlhY/CzGLOhL3noRPCyiQ7C0im8t5dstESWWwP+bZCDIaojsiZ3tnWm3XQH0H8bQl3ieXmq5LOppB2EBmeXkHDpfeOElJ/K000c1ZB72D8jgy2BBP3IMbrmw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS8PR04MB8325.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 16:05:57 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 16:05:57 +0000
-Date: Wed, 9 Dec 2026 10:05:45 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
-	"Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Leonardo Costa <leonardo.costa@toradex.com>,
-	Frieder Schrempf <frieder.schrempf@kontron.de>,
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-Subject: Re: [PATCH v4 8/8] of: unittest: Test fw_devlink with clock nexus
- maps
-Message-ID: <axl8WQAkoTzFpvCN@SMW015318>
-References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
- <20261209-fw-devlink-nexus-ready-v4-8-f3b591e01f1e@toradex.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-8-f3b591e01f1e@toradex.com>
-X-ClientProxiedBy: CPH2EPF0000012F.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::609) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=7T+B8ENr
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4d37b7b345cso731726fac.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:06:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796832370; x=1797437170; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZJsJF5v5vIM3uodMPNJp843rix0pMPBqDtK/zO+E1m0=;
+        b=7T+B8ENraY8NaAnTafoweEPQDKRYlBPScuBRJ0F5v9i+EoqQTZ1E+9vsn3om7ijgNl
+         FdONhEdebIZ3sILsn00DfsEEeWFx/D6BO/ZEAoPQ1WACjo5QzVZtVMEntiChHFEz3Atn
+         2/OpslMa+K+0P7No0kSNkiWmEhD+qeJ19LOm6tBABfkKqZtDDUZzNxdKTkdBBDjbN1qx
+         xtTCUEx325FpKdaau7vTKfsffLG2XfTTrAq2t966/05B3P63v4MC+78Y0TASwS0iPu2e
+         +Fw/4OXwgspMJ3o2VGNJEFEJrvsTl2G6qD1A2S1WMg7Xq6Fsgd97xVbRPj4YGYlzDN7W
+         KJ7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832370; x=1797437170;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZJsJF5v5vIM3uodMPNJp843rix0pMPBqDtK/zO+E1m0=;
+        b=teIhkW1Q/dI+9lplfYsqK1Zm84Yr6XifPxYyLJ9LI4TUP0ePR3cIsTxeU9x3oX+Und
+         +wgbRmWQWf4BuQ8di42px4tDVW2qLb8KGpuqKiM+rN3qr0yrkxker/3lnkd/5X9xWZs6
+         NGc96AaevW0wJ2hTu8yqlGRhG14aa44vCEv6wmirt0LBe1qouI5rsMU42vEquorITbQx
+         00hamH/eMPsk4pnSZtXYraRyvtIEJQvE0YchJA0UbbYZiPjDjNU2TgJGgiOuidhZ5JRy
+         zNfRGKtCzDJlq9ZCiIaZYXjLIXCWa6VLv4K5cUy+IsQbyuRVe+UJdZ/kY+++MYSR/W1c
+         24iA==
+X-Forwarded-Encrypted: i=1; AL+hErEEAUZmyg0rmzs8+Vkqxf/GrRJaXUShAtNr9Sa1QIpOMXFZ5s28IxWepEdgyFEwoIcN5RqnkUfax+m57/s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgtTiViW4JjQ/zrrpOEhc6D0MoLY9jf21tkTc6kGDXnCFndkQP
+	Uj/wgYVyGFIt1wEi0FqhfIUC+hQe1oCB2HZ15EDMC8MYqQQPZXNO7OYFemO5VH7auBg=
+X-Gm-Gg: AZFdTZeqCUukNdE15QgTyDClfch3Uv+4LcJMsfwdZdD3qtQgDXUL5Acg897YuaCQ7I6
+	WrFRHbSjahpRzMARIT3PB6XpiTdRHtPFc0209WcjJd8JsJhcUj7TGOK2VDUjlduHm4950ygcW2D
+	+EoKmiFe1bHmLUKShQcJZwBeZK39bBLe1KGEypbkukSEiKMKVqsgGfc8QqRS3LwewRCPMGRnRGY
+	CUX+bTccwkbajQzTz0ovBkuXIGSo/7fUh+oU2TMvp5Y7VYiuYiWemBX8S3mF6fWztUNlbpfEO8G
+	GEwCFO1/7EyWDP7Zu9KehqcIz4iVW+ML8uf+fXxAWYiazTqvySNcGHURRjXKqUQwF62w4woIwfn
+	g0Kx06trgq4WyGLbv1dNok69p3rkHu42D+SEqiS9HpMmiywDf4DkcO4xxdKHfWuDh2RhQRPxkTS
+	U929Uwx1mjrD6zGmnzC+hcuXHSLzR9yD2RSBYmAKzprem5CGhdbpej/XUp5N9bfvxHVuUthghIh
+	66ANXYQelf1rVW/cmTvhKDbB0NIFAZQlbGxJgtmkE4pRGjRgnkAoZhi2hulg70s4SAhk8SvweKv
+	4bt4oU/XYFBnnvCxGPigkxMZo/087Ec=
+X-Received: by 2002:a05:6870:c6a4:b0:4a9:5d97:bd9f with SMTP id 586e51a60fabf-4f514a6ec9amr2079305fac.43.1796832369734;
+        Wed, 09 Dec 2026 08:06:09 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4bfa7a01esm2308023fac.5.2026.12.09.08.06.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 08:06:09 -0800 (PST)
+Message-ID: <73a5a2e7-d772-4401-a2cf-479d8624c6b8@riscstar.com>
+Date: Wed, 9 Dec 2026 10:06:08 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,149 +92,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB8325:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b7f67fca-80e7-46c6-963d-e91c1b0961af
-request-id: f7980845-3210-48d8-5118-08df560e4f65
-X-MS-Office365-Filtering-Correlation-Id: f7980845-3210-48d8-5118-08df560e4f65
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|7416014|1800799024|376014|366016|23010399003|11063799006|4143699003|18002099003|22082099003|10067099003|261021121427099003|56012099006|261009223027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	JGkjezPb1DK5QU9HU9i1tQA/6+V0+AZHSvn9gS/q4QoPbP3lOYle8GCMd1pzbsjxeQZCjsbHRWmub51GokTX1ulzwno+xP4IA2MonCiOYLjD6w51tL6duy2BmmDfEIHIaT9+tP5TcLhZgfce8yA/GRnWsz2Qq9S5u6IcKkXm7VIxjXxccaaZXgqcxqKUr/ClTgZh/GIVLEmQtF/0INyqJpZ+zNm3ucGDls57lrzwcQHuqAo3nBrvDVjzMjNRFqAjXlPjALghBYEGxg/X5nvP6naQTiEDEMdH/bnn48VFWLoZP00QWGV1Rtb1znyEwB/FbDgyGrdcqgktECgrJvEI+i/PVC43j1hglV1y/17gPAuNESnjXbG6IeLvmUwx3gnRERcYqa+osBG/O/ffAfXp0ijaHeKeftG4MZKTMSbOwmLJVsgRG1WZSLj3zO29k1MCrN3mdGZyN+qu/qYQvfds9O3YC1cHlijJL6L4wQYKCj4E0tJ2h8aV0E4VGagkz9df5wuQUvyfVL+1SXm6FeF1XKnJoS2cZIQbF11sN/3Hv5elfHwcdadeX8yvL/U/rmVw0U0VNirz6ovVYcZvp2u2AvxgkakJ+UpU9vZaGhZfzpU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(1800799024)(376014)(366016)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(261021121427099003)(56012099006)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tmwBlBo4zT2ev0jLMp1wU2azXv5ZNySIf+K5V5BDludxLAKvcH9I1ByZiCFh?=
- =?us-ascii?Q?4wc5jqpuvRtyxvpvx07Q0RNzfS6Q7u3as8gU0JaYdmNP84trtyDTOr/vCJa5?=
- =?us-ascii?Q?7s+ok+yXw2ic868KsVm0IOCuYHb9e//T94cGqt/J2hvpW4+rbdGdhnGkPAtr?=
- =?us-ascii?Q?UWQj2q8rJBrgoBUA8z42WN1JDvg9TMLRKG20tNQiIGCtb0UdhOeeqPWxURCO?=
- =?us-ascii?Q?r9dC/JD1VanW+r6xESIpUGjF/p3w3gR9LH88ocs9IA5gL2QNgxssNIOKJ+ug?=
- =?us-ascii?Q?+hZWx93GOfpr7He5jb4ML3opGROW9CLZMBdORjWVLfH/E5QZyYEz61rf98cF?=
- =?us-ascii?Q?JkdJ0/LeKAf7LeCu3JvNb80o2F6+Bypq5f5fKpumocRcRw9UH8EGHt7hOjzS?=
- =?us-ascii?Q?d0TuHDsIRS+teuq5kYu0YIR7jyi30bMWO9fF+AzeVV+vrc4cRxBsbO3sYaBz?=
- =?us-ascii?Q?//FdbQIac/lUXfa/PHpU/jJWe2MlcJoWYA7SphaTcuVzoM9bzeGkHLtLj/cB?=
- =?us-ascii?Q?/CtKzPwRfojVkIBiY4EmjJAFecEroikqDhUafznWGETtnNlSZ4tgKvGLqn9+?=
- =?us-ascii?Q?z+l+2p6P2reihTKkLnw4qhB6A3NXHaLtsPEsStRNHek5Dmp09BiImh7ZFNxU?=
- =?us-ascii?Q?qoW6vUmvReA6xIwpzQxopzaqhjO700OEezmPCgfwQwW3OaqCETxbq5NfV6YD?=
- =?us-ascii?Q?4nPTqaKgA8O1Qn4npiOulN6mXYFgBNoTSiPlhBXW0rofyqCoB3NLWtZli3Sc?=
- =?us-ascii?Q?rN1HsTrN4vm1KkJ0ueCQRW5JDftHaoB96Quh1bh6mnHNcmseKuGSiorPMm6+?=
- =?us-ascii?Q?NlnwIc2x2PQaPuD+nHL4+6deN/LB200x1pM54oQNRYAUJuvUI2w8hvS9WIkr?=
- =?us-ascii?Q?qNQa1/h9r3V8iAYFVDAGcHRUN+Orrw6poHLr7Lm4neuab+6SdsnC/qw8EPr/?=
- =?us-ascii?Q?tl1vILnvMQ9a6KGk+l+h9sd0CsUpCZyZQR0m5zyEPznh6CUrUtQF+flV96Wn?=
- =?us-ascii?Q?9IifpJmngA2/qaVLXMrZGKZASVDubERRm9yYJHcPaKOHUgzIRsC9kiTRLdYc?=
- =?us-ascii?Q?oEzBdpVyvql/1KT0TIibj4xZQrZgtm0IJpxVYLrhPF8yFqG4Xs7QeODct8Dh?=
- =?us-ascii?Q?PDrxtx6iLh4SudthIC2w2cQolFMwCNktvS88Vhwl3V0z9FU7Ao086yjwex9g?=
- =?us-ascii?Q?gvHgcstUtd0Z5HVKTuonngtOEGNbtAz4Lgyjdv8iy5TtvQv0upb8XhM5ucgj?=
- =?us-ascii?Q?/nYG7NAP/8mef/BfIjdXiYKaNsDKQLhfWOUIXl8rfNFGQ2qF/cYBTkzFY9iO?=
- =?us-ascii?Q?07mgF0c9SkAvg26TfYS07kxG/D3/lDPsH2wA5qOS5FPK9P9Ch8c/YtRNPw0J?=
- =?us-ascii?Q?1KZtzfJPY0RQdDW0S32L0t12SJFVmUwTLQp3XQRJFtr3lzKjmIgZ1MrZ01qZ?=
- =?us-ascii?Q?CVwhYp5X0LM8tuh/JWfVJ0o1Z5J+MO12cDo4Hz7Jh2GRaJJjAzwvnC/tN8CN?=
- =?us-ascii?Q?Md8HRYXDax1pW9YX5FbQpywbg3fAON9ENBB+QPWMFMmbw8Jngdgs2nVryN+r?=
- =?us-ascii?Q?oRYWAxBRfJEW31n6UtzunkFuYrJ/bjIO4MvUfKVhq0G1FKr1Mg+yVFWwaKus?=
- =?us-ascii?Q?Zifcm74+eK7xRoEIMQQkQwewx2G5AozbKrrDlg4rugxQu/v2E5e6EYQTeGpv?=
- =?us-ascii?Q?2pFEYEFqksNLqfFZysWFWPxyz5ejvy9utRLu+wQDFdX1P0k3bej7sggFxilk?=
- =?us-ascii?Q?1vvHWoD7Wi2/fMUNDuMa0JGMJczNHXopUV/eyrPApegzgaqPBSYv?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7980845-3210-48d8-5118-08df560e4f65
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:05:57.4282
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SMuRx63do9uNKvcvUnVZiw5Au21ZLt2AXuV0uhuiP6z2xvrRUHSv6W5l+oOFurD/gg/BfjTIjhFwO0jlj8iyng/NpNWt0hvXeqsNIfxk6x1CBfhyAvd6ggYFsy2WZvqf
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8325
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
+To: Rob Herring <robh@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>
+Cc: bhelgaas@google.com, krzk+dt@kernel.org, conor+dt@kernel.org,
+ daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Andrea della Porta <andrea.porta@suse.com>
+References: <20261105212412.591931-1-elder@riscstar.com>
+ <20261105212412.591931-2-elder@riscstar.com>
+ <179665171109.82809.12982423677725704055.b4-reply@b4>
+ <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
+ <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
+ <axeNsj2UpTgSCjji@debian>
+ <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 11:24:23AM +0100, Ernest Van Hoecke wrote:
-> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
->
-> Extend the fw_devlink OF unit tests with clock references routed through
-> a nexus map. Verify that the mapped consumer has exactly one link to the
-> final clock provider rather than to the nexus.
->
-> Also cover a direct clock reference to ensure that it continues to
-> resolve to the original provider when no map is present.
->
-> Reviewed-by: Herve Codina <herve.codina@bootlin.com>
-> Reviewed-by: Saravana Kannan <saravanak@kernel.org>
-> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-> ---
+On 12/8/26 9:40 AM, Rob Herring wrote:
+> On Mon, Dec 7, 2026 at 11:04 PM Manivannan Sadhasivam <mani@kernel.org> wrote:
+>>
+>> On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
+>>> On Mon, Dec 7, 2026 at 2:57 PM Alex Elder <elder@riscstar.com> wrote:
+>>>>
+>>>> On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
+>>>>> On 2026-11-05 15:24 -0600, Alex Elder wrote:
+>>>>>> Move the bulk of what happens inside of_pci_prop_ranges() into
+>>>>>> a helper function that builds up the value to be passed to
+>>>>>> of_changeset_add_prop_u32_array().
+>>>>>>
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+. . .
 
-> v3: Route clock-map entries to two providers, use a middle entry (Herve)
->     No clock-map-mask: only clock-map applies to clocks (aacc54c67869)
-> v2: https://lore.kernel.org/r/20260910-fw-devlink-nexus-ready-v2-7-17ac82dbe226@toradex.com
-> ---
->  drivers/of/unittest-data/tests-phandle.dtsi | 20 ++++++++++++++++++++
->  drivers/of/unittest.c                       |  2 ++
->  2 files changed, 22 insertions(+)
->
-> diff --git a/drivers/of/unittest-data/tests-phandle.dtsi b/drivers/of/unittest-data/tests-phandle.dtsi
-> index 1fd465bb8f79..8f86fcee4093 100644
-> --- a/drivers/of/unittest-data/tests-phandle.dtsi
-> +++ b/drivers/of/unittest-data/tests-phandle.dtsi
-> @@ -81,6 +81,14 @@ consumer-b {
->  			};
->
->  			fw-devlink-tests {
-> +				clock_provider_a: clock-controller-a {
-> +					#clock-cells = <1>;
-> +				};
-> +
-> +				clock_provider_b: clock-controller-b {
-> +					#clock-cells = <1>;
-> +				};
-> +
->  				gpio_provider_a: gpio-controller-a {
->  					#gpio-cells = <2>;
->  				};
-> @@ -98,8 +106,12 @@ pwm_provider_b: pwm-controller-b {
->  				};
->
->  				fwdevlink_nexus: nexus {
-> +					#clock-cells = <1>;
->  					#gpio-cells = <2>;
->  					#pwm-cells = <2>;
-> +					clock-map = <1 &clock_provider_a 3>,
-> +						    <2 &clock_provider_b 5>,
-> +						    <3 &clock_provider_a 7>;
->  					gpio-map = <1 0 &gpio_provider_a 3 0>,
->  						   <2 0 &gpio_provider_b 5 0>,
->  						   <3 0 &gpio_provider_a 7 0>;
-> @@ -112,6 +124,14 @@ fwdevlink_nexus: nexus {
->  					pwm-map-pass-thru = <0 0xffffffff>;
->  				};
->
-> +				clock-consumer {
-> +					clocks = <&fwdevlink_nexus 2>;
-> +				};
-> +
-> +				clock-direct-consumer {
-> +					clocks = <&clock_provider_a 1>;
-> +				};
-> +
->  				gpio-compat-consumer {
->  					gpios = <&fwdevlink_nexus 2 1>;
->  				};
-> diff --git a/drivers/of/unittest.c b/drivers/of/unittest.c
-> index dd41205e2981..e99a57638ef1 100644
-> --- a/drivers/of/unittest.c
-> +++ b/drivers/of/unittest.c
-> @@ -764,6 +764,8 @@ static void __init of_unittest_fw_devlink(void)
->  		const char *consumer;
->  		const char *supplier;
->  	} cases[] = {
-> +		{ "clock-consumer", "clock-controller-b" },
-> +		{ "clock-direct-consumer", "clock-controller-a" },
->  		{ "gpio-compat-consumer", "gpio-controller-b" },
->  		{ "gpio-compat-singular-consumer", "gpio-controller-b" },
->  		{ "gpio-consumer", "gpio-controller-b" },
->
-> --
-> 2.43.0
->
+>>>>> The encoding of the 'ranges' property for an Endpoint node is not properly
+>>>>> documented anywhere. Even in the pci-ep-bus.yaml binding, only the constraints
+>>>>> of the property is documented, but not the actual encoding. So the driver is the
+>>>>> only place where this property gets a proper definition, which is wrong. This is
+>>>>> present even before this series, but since this series touches the same code and
+>>>>> tries to extend it, it is the high time the property gets a proper
+>>>>> documentation.
+>>>>
+>>>> I agree with you.  The 3-cell "BAR addresses" are clearly different
+>>>> from 3-cell PCI addresses, and I think it might have been helpful
+>>>> to have had that better documented before I began.
+>>>>
+>>>> So I will take a shot at documenting this address type (and
+>>>> the use of a PCI function's BAR number in its first cell) in
+>>>> "pci-ep-bus.yaml".
+>>>>
+>>>> Is there anywhere else you think it should go?  I haven't really
+>>>> reviewed this code for a month or so, but if it seems like the
+>>>> code is lacking a good description of the format I'll try to
+>>>> improve that as well.
+>>>>
+>>>>> Please update the 'ranges' property definition in pci-ep-bus.yaml to properly
+>>>>> define the encoding. Especially, how cell 0 should be defined and cells 1/2
+>>>>> should be zero.
+>>>>
+>>>> I'm not sure the last two of three cells is required to be 0x0.
+>>>> It makes sense to do that, but it seems to me *someone* might
+>>>> have a reason to use a different BAR-relative offset.
+>>>>
+>>>> (Maybe I'm missing something though--please correct me if that's
+>>>> wrong.)
+>>>
+>>> I suppose we could also have more than 1 region defined within 1 BAR.
+>>> I would tend to define that it is 0s though and we can relax it if
+>>> someone needs that.
+>>>
+>>> But wait! We do document that the cells are 0 already:
+>>>
+>>>    ranges:
+>>>      minItems: 1
+>>>      maxItems: 6
+>>>      items:
+>>>        maxItems: 8
+>>>        additionalItems: true
+>>>        items:
+>>>          - maximum: 5  # The BAR number
+>>>          - const: 0
+>>>          - const: 0
+>>>
+>>> The schema defines the encoding constraints which is better than any
+>>> freeform text. So what is the ask here?
+
+Quick summary:
+- I think Mani is right, there is room for improvement in how
+   pci-ep-bus and devicetree "BAR addresses" are described
+- But for now I'd like to deal with that in a future patch
+
+
+What "pci-ep-bus.yaml" documents is properties within
+a PCI *endpoint* node that are added to support a
+pci-ep-bus sub-node.  Despite the YAML code describing
+the constraints (and a comment that says "The BAR number"),
+a sentence in the description that mentions that the
+first cell in one of these addresses is a BAR number
+might help.  Just giving this type of address a proper
+name would make it easier to talk about them.
+
+
+There are two ranges properties that matter, and maybe
+that could be explained better too (somehow--but I'm
+not sure where).
+
+The first ranges property is in the PCI function node
+itself.  That needs to be updated dynamically (which is
+what this series does).  Once it's dynamically updated,
+it will contain one ranges value for each of the PCI
+endpoint's BARs.
+
+In the TC9564 case:
+
+     #address-cells = <3>;
+     #size-cells = <2>;
+     ranges = <0x0 0x0 0x0  0x83050000 0x0 0x0      0x0 0x4000>,
+              <0x2 0x0 0x0  0x83050000 0x0 0x4000   0x0 0x80000>,
+              <0x4 0x0 0x0  0x83050000 0x0 0x84000  0x0 0x200000>;
+
+In each ranges value, the first cell of the initial 3-cell
+group is the BAR number, as defined in "pci-ep-bus.yaml".
+(I agree the address portion is fine being 0x0.  I see no
+reason to define multiple ranges for a single BAR.)
+
+
+The second ranges property is within the pci-ep-bus sub-node.
+It works together with the PCI function's ranges property to
+define the pci-ep-bus address space.  It might not be strictly
+necessary, but an example could demonstrate how the two work
+together.
+
+A single pci-ep-bus can represent just one BAR.  But it can
+also represent more than one, and in that case the BAR spaces
+should be mapped into distinct local bus ranges.  I *think*
+the ranges property defined within a pci-ep-bus node that
+supports all three PCI function BARs on the TC9564 might
+look something like this:
+
+     #address-cells = <1>;
+     #size-cells = <1>;
+     ranges = <0x0      0x0 0x0 0x0  0x4000>,
+              <0x4000   0x2 0x0 0x0  0x80000>,
+              <0x84000  0x4 0x0 0x0  0x200000>;
+
+That is, each BAR's space gets mapped to a distinct region
+within the pci-ep-bus (child) address range.
+
+
+The easiest thing to do right now is to just ignore Mani's
+suggestion.  In the interest of getting this series accepted,
+that's what I'd like to do.
+
+I can be responsible for updating "pci-ep-bus.yaml", or
+(possibly better) creating a different document somewhere
+to help explain how this stuff works.  This would include
+mentioning the dynamic PCI endpoint ranges property, as
+well as providing an example of how the pieces fit together.
+
+					-Alex
+
+PS  As an aside, I think the @[0-5] should be dropped
+     in the pci-ep-bus node name for a bus that supports
+     multiple BARs.)
+
+>> Maybe it is just me. Before reviewing this series, I went through the PCI Bus
+>> Binding spec and found the comprehensive documentation for the 'ranges'
+>> property for bridges and then I looked into the pci-ep-bus.yaml and saw only
+>> constraints. So I went with the assumption that each property should have the
+>> freeform wording documentation apart from the constraints for human
+>> interpretation.
+>>
+>> But if you feel it is not necessary, then my above comment can be ignored.
+> 
+> Well, PCI bus is a bit more complicated with all the fields in the 1st
+> cell. It's fine if you want to add some descriptions, just don't
+> repeat everything that's a constraint already.
+> 
+> Rob
+
