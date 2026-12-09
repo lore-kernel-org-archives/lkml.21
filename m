@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796798190;
-	b=yV2/7OBTpnU8kMT4G2ECJDk7Z7afJDmVkmI5y9+RDt8dsoFuZGDm2XMYdMc6F9RZVQJe
-	 xrHNXuIkGTTflBDRc9PZZYuz9QY+Sr9ENxmCxyWL5qrNwdkto786J3d0pUGML6+/PWIA6
-	 vbg77P9oBfj9ETq19+peZ6Q+NO290PP/VQKU7iLBs8X+KfJkSMneFKDCP/D/AmcC1Am10
-	 W5mMeWnPEyHjSSwWc0IskOCe3SvnAt6gz3vKaYS0c4Uplv357FjKjZ9Xh2kq4CFrh5Uvt
-	 cBNkgVrP59IvhXjxOx3oTB8EKJJJ40Ayv9aPhQCmDKK3qHlNkDUZX6qhKLQdvCaCqKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798190;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=PQsg8LC1eTWNCqTgvqhxvD2csQBKporL5lx7xktxoog=;
-	b=sJSeIyUK4/mX5flo+MAHLO1u2v53qkDvYsrnf9bbrUJHjylQHSf5dQgV0iwLc2S3ZLX7
-	 U65bdl7q2JnKlliwpWzA6ulG784uFqYqQVOZ3fA5M2PXmulwg37gareJw0BeSE2W381zp
-	 zsTI71yLmqX/jojXok/BrzjFItliM87Mpgl8r7r0YYo/m6zrxXn65ZnboKfVWJIHgU/Ve
-	 0ZhJGMoTmIedLqMQu7tzVyuZEV9Br6whkLeP+l3KIpcrudwzodrFhb/5KvfKB+P94kteN
-	 9rKvNpyzJsmoTEGizNe9DT4Ik9GBATAw5Wt8UUFik4CxFo2MtPdFqG85BMmi3nHo91Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzQwDjr4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68398606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:36:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzQwDjr4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796798190;
-	b=vbwIBl5L0e3buN+fbrUWCHXKNbO4djoM8a+HDyC63MAhsq8MYcxaLviik5aPh/FG5iFj
-	 1aIDbmJ3cawXcaXW+m5ReAtjBiYK2MLtGJO8I5vAtD7ixq3KW2WWU4ZaD3DeTZsJafLf5
-	 TeIjzB5rrzixPeQo1X2wMWNvpstl9ICXCFlo8qUUNIzjLP9bCLSJ7tVJibIPJ18KPKoVJ
-	 1h5YF1r2DSVDhT8DTLKjzljzkKZnZubSx9lZPo3kiX9wfydBRKcKHZ9VJar/ABtCA51Fy
-	 ZIENM657O66EtsI3l4BD8YXAeYcb12/eUNrQwZzl+VOBr96Rt4EK9ZoZ/+FQC9lkf4Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796798190;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=PQsg8LC1eTWNCqTgvqhxvD2csQBKporL5lx7xktxoog=;
-	b=ySRzzWuv6Kl84wdtybVG6zBt+c4tR5lQvpfaPe5ecURuHvEOW6OdwH+JX4k23NLZpIfw
-	 /xhwCkFByD3+e1D0rGnl+FbI95DhjXfzAinJTKAN4cxM94LY+VNbs0F0h6/VCkcNvbL8V
-	 VPX21LX+1gE9/9YNhw9n2ZYdQs25iK9L9MVSFoRa2C5zS695qTg3fab2ovYM63Koo+dK7
-	 0F+8PcJtMyPfj2mwuH969TiFDTHcHbWsZUX6OjCMPCo5/JEhLpM9aq9TlKPVw6P2wS3M5
-	 Fm884naOD1aoHEKox+4zHEuNDFOQkG4cH62NK1qIxPUO9RpmR7CKN2c2BHA04C6aLTA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796798208;
+	b=r5nn6S/wRPiNJy2GHyqmF87pkySwNziGoQzDVYyNhemgz3B5YgYUEsUKqpPpVlz9mPiC
+	 muUPsN/V8PyT6SNG7CoBGeQoU2+ATcFC9bfeE/ROrVEyMp2YdqYTMI+M2AqFi2hEIlL5F
+	 z/WpNFCL9zlzZeTQi+cS2dqiDpn8CEfD6wFp2D0rnPmMujWb04kXHhTvh3CvjFhe76XUl
+	 OefyjSjrCCuyMjShFRCRi8gH6g60lzC1PKU2ct6QlmCd4wXDYNg0qgHzjfMTRUSPLpU8b
+	 vhP9gbSpqxEYIeNArKvba1TOZ5m6Z57DB1NyxLDij29zm82iqT3JcNdlNbyDXrmdChw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798208;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:X-Mailer;
+	bh=yvY3QvBXJsZ9hoCaufQo3QNHIHdgOY0WEhNtTriI3j0=;
+	b=Izryh752XkGTEMpx4AhzFWoFrS2fLyAC9PpKvrpl8y+DC3JXO8zYEk38HYXKDqNqLs/X
+	 Oyl6wG2GtIcF1gjbQcdldi9oGnWo/77kUBiAOVXDTfm14DSUGvcNXpvKSNJHOTkdgsVsR
+	 8SZ+gnfZI8ogQw7OsgDj2XEO7T/TAhuJfPvZWr3iIJFNjB2MQ+xS4hcoyyjImDWJGAeSt
+	 r2QciZxLSeZGkaJUIHKDzfh+E+EFoJh+RnTcVQzkVCIv7JsmmLOg7rZYO1zB5CsnoDE78
+	 4mX1Q7LxBZe0tb3tSQZ9uAfIgx2LRwdrWEqspqlKHy7SxobANA7rRBKFCdsmSFDqY7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lg3HUaIm;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E984F1F00936;
-	Wed,  9 Dec 2026 06:36:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798190;
-	bh=PQsg8LC1eTWNCqTgvqhxvD2csQBKporL5lx7xktxoog=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YzQwDjr4v/yYmQHx2vyxjrVS2akGotEn6aik2TnVr8XUUAIneNrAvsQKuh/j0AdxN
-	 Yi2ghxFDgdKPiH38+LmMpKyat+5MpCoByL/gdzj3gTPtbifGshjFP3v1ZusdYwrDXE
-	 o0bAVWGafvQ81K9SVEzj41bCKFBZvFzZ3lVnBCpxta8WX4wQrJK0sUCiozePrwodvw
-	 U5oKxs6pGbxfN6WNyjRI8y/stoVTJ7Lhn8NX/mugPvhCa2/ondllVYT/knWLpNazZ9
-	 n8hoRYeOkkL1yAKF0afttwxpo8HyrG8avV3z4G4pHTCe/zzWDkE5XL0mKVDUGIDURj
-	 NJRq2oBn5ieGw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 78FE951772;
-	Wed,  9 Dec 2026 06:36:28 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 06:36:27 +0000
-Subject: [PATCH RFC 1/2] accel/amdxdna: Only show other processes' hardware
- contexts with CAP_PERFMON
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54B3606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:36:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C54B3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lg3HUaIm
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c84abcb549so470069f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 22:36:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796798206; x=1797403006; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yvY3QvBXJsZ9hoCaufQo3QNHIHdgOY0WEhNtTriI3j0=;
+        b=lg3HUaImKJPIoMbtk6a/3lWDPDIdHCbql1/7//END623VUvvdjowQbhqI2BzCYN3Iu
+         1Q9tHdnA8Zuk/r8CJPV4KEATZxTqliwrmAzrq6lypHb10AnqJ59PADxKenjCEMZiBu99
+         msFwcay5Da0tWE+g15JNOLjYJAXO4Uj4tc+HZikjFwxXhJ5Jyec6sSGoHlDQvq3ZNshH
+         /0SgCd68XTeSvScdbXLRpflhJA2ub7XUYfqxEkI1UMDB/Rz5Uj2y8WuzsHjs+dTetLQa
+         yPZs64jvWSO+j9+s6mF5EMB7g23g7Zgo/6fzg20v3ACz1nAORTPnyxx9PSg6LtjDTFQh
+         PfwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796798206; x=1797403006;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yvY3QvBXJsZ9hoCaufQo3QNHIHdgOY0WEhNtTriI3j0=;
+        b=VXzlgqrdMQU0AxPj+tAcrqgi5BVSwxheXQIfYphQzwo4UOnFzlYVhJ8SFJFZjR2ScR
+         ZyqE79izGh6RgfAuc1CUgxuQKvpn74zkLXc6D1eweAvhMmUeyp3ueib+6WL8PKOEmQ9Z
+         ahff8MrxLtEDLtiHHEYJqxlvbN7rov6wYu1m9rr06PP2F6lapldfR3ZUF5u7XGAH4rUk
+         VuG8Bkcw87iSwZzixBa9vc+h9hrGm3gJ+uDtfQOoMcNOoV7hHxIsYepUe1m1hGfCIW9O
+         p1kVq2lo8elz2QPxq4DbmARTTyEjKAEcT0118yzQEz0/KEZZC58VlrYvPWZPlPwFV8mN
+         2GHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIE0BM//OFbb3OFpAxuDO4i1lj+FTe0NeVCNngoxJ5rRfmET64533a5FN3HjM6MooIeRmRyMSgHcBcHYU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XcpTbRsLDDLJgvfavgENAbNI6cT3FLDd5EHT8PBMOfJAC3IBV
+	UtNoiIcLzPuezqZwgoayPRkXM1C03c3XEekJaEQiH0EDnFjdmkgAQv/K
+X-Gm-Gg: AZFdTZfPAkXR/3eezMUPQsM/Cn6NHBwnFqlx/qxB5KEz1N0yC9qwsK5hv4GSMNZVfv5
+	qvAnXF0W4RUwvyIlhDbj+kt9JinGL4m0dmKK8fpPAl37g3xGRZolVzM1k2Fqhr1tVkUIGCX6kv4
+	GldqiNheZ3nfXsLTjkY5uNxbLaNa19dfidPvECOQVYKNqfRTAbOrW+XtsQS/KhZwd6vJt+EGsn9
+	4f1Jd+89DxtBHh/Zyc+yazVKZhVC80ilXeiYHtetnHolTGsYCt6Vfk9LP0qhkXjtBoDROwJ6R3X
+	FaZCRqJAvtuh5NAMspGTzVRkgQvq0FmDbxNHyttWmT2nfV0wD99uNO1lCScTqXSIILgd/ILMOzA
+	+3ffrXLt3knHKQ71a0ZO0S/ep1elylXeU+8UgzvOIs5/29qy4UKnwkQSCwheue0t+nC4G2tAtEB
+	f0iKAzg87ZzsZpJlVdFLw42QJ6rV5Ks97iHyfXDHQWa8BQ9fLt0sDvzY7sBgqzMDV9CtUhHL/bd
+	B0gchToLZuS4R7Orm2B+KahG88FFZ5abZBpAa23BFlN8IHo+4+k6WRPVPXIjXdDNSfHLZMDrT/C
+	WTPS0lsv79108TfLgzsM+xSvXtpbV0N4Z7vwrw==
+X-Received: by 2002:a05:600c:8285:b0:4a1:e672:5721 with SMTP id 5b1f17b1804b1-4bc0ed2277cmr31815015e9.13.1796798205793;
+        Tue, 08 Dec 2026 22:36:45 -0800 (PST)
+Received: from [192.168.66.14] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c81365sm4133837f8f.52.2026.12.08.22.36.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 22:36:45 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Subject: [PATCH RESEND v4 0/2] drm/vkms: give every composer user its own
+ switch
+Date: Wed, 09 Dec 2026 07:36:36 +0100
+Message-Id: <20261209-composer-v4-0-ca5df3773e80@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,196 +94,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-amdxdna-query-perm-v1-1-1eef72bd1564@gmail.com>
-References: <20261209-amdxdna-query-perm-v1-0-1eef72bd1564@gmail.com>
-In-Reply-To: <20261209-amdxdna-query-perm-v1-0-1eef72bd1564@gmail.com>
-To: ogabbay@kernel.org, lizhi.hou@amd.com, mamin506@gmail.com
-Cc: superm1@kernel.org, linux-kernel@vger.kernel.org, max.zhen@amd.com, 
- dri-devel@lists.freedesktop.org
+To: Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>
+Cc: dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796798186; l=6860;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=oDaAukA45ip+DDrd7r0jr5fE42paS1a9HifiiOZ4RmA=;
- b=x22kPXnXSWgkHefSF2JB6X6iIg2Sx41ZeRRqC3vF6UgnHED9E7Z6s1zD4gmDnlmFd9KdhImhb
- 0XZxfJGlleCBv8XCV/qGKC79V3Yp4444x04zM8RE77gV6rBDdbfF+qD
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+The composer has one switch, shared by the CRC reader and the writeback
+jobs, so either of them turns it off for the other.
 
-DRM_AMDXDNA_QUERY_HW_CONTEXTS (DRM_IOCTL_AMDXDNA_GET_INFO) and
-DRM_AMDXDNA_HW_CONTEXT_ALL (DRM_IOCTL_AMDXDNA_GET_ARRAY) walk every
-client of the device:
+Split it: vkms_output keeps a count of holders, and a get() raises it while a
+put() lowers it, so the vblank reference is taken by the first holder and
+dropped by the last.  The CRC source takes and drops one per open()/release(),
+which the core always pairs; each writeback job keeps its own record.
 
-	list_for_each_entry(tmp_client, &xdna->client_list, node) {
-		ret = amdxdna_hwctx_walk(tmp_client, &array_args,
-					 aie2_hwctx_status_cb);
+Patch 2 keeps the lock over the frame accounting and the queue, so the state
+the timer read is still the state it queues.
 
-Both queries return the context IDs, PIDs and command counters of the
-contexts of all processes. The GET_ARRAY query also returns their
-PASIDs, heap usage, QoS settings and, when available, the firmware
-health report with the context and exception program counters. Neither
-needs any privilege, so any user who can open the accel node can watch
-the NPU work of all other users.
-
-Only return the contexts of other processes to callers with CAP_PERFMON
-or CAP_SYS_ADMIN, and update the uAPI comment. Other callers get the
-contexts of their own process.
-
-client->pid is the PID number of the process that opened the file, and
-it stays the same when the file is inherited or passed on, and when the
-number is reused. Compare drm_file->pid, which drm_ioctl() keeps at the
-last process that used the file, with the TGID of the caller instead.
-Set client->filp before the client is added to client_list, so that the
-queries can use it.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 850d71f6bf4c ("accel/amdxdna: Add query functions")
-Fixes: 2f509fe6a42c ("accel/amdxdna: Add ioctl DRM_IOCTL_AMDXDNA_GET_ARRAY")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
-Found by code inspection; compile tested only (W=1, sparse), not tested
-on hardware.
+Changes in v4:
+- vkms_composer_get() returns the error from drm_crtc_vblank_get() instead of
+  a bool, and vkms_set_crc_source() returns it, so a failed take no longer
+  looks like a successful open followed by a put() with no matching get().
+- vkms_crc_parse_source() failing now returns before the composer reference is
+  touched, instead of falling through to vkms_composer_put().
+- the kerneldoc of @composer_users no longer claims a READ_ONCE() that patch 2
+  removes.
+
+Link to v3: https://patch.msgid.link/20261119-composer-v3-0-dd470a820303@gmail.com
+Link to v2: https://patch.msgid.link/20261119-composer-v2-0-a935e9bae6be@gmail.com
+Link to v1: https://patch.msgid.link/20261111-composer-v1-1-9d5fa94656f8@gmail.com
+
 ---
- drivers/accel/amdxdna/aie2_pci.c        | 11 +++++++++++
- drivers/accel/amdxdna/amdxdna_pci_drv.c |  4 +++-
- drivers/accel/amdxdna/amdxdna_pci_drv.h | 14 ++++++++++++++
- include/uapi/drm/amdxdna_accel.h        |  4 +++-
- 4 files changed, 31 insertions(+), 2 deletions(-)
+Oarora Etimis (2):
+      drm/vkms: count the composer users
+      drm/vkms: queue the composer work under the output lock
 
-diff --git a/drivers/accel/amdxdna/aie2_pci.c b/drivers/accel/amdxdna/aie2_pci.c
-index 6c1bed08f34a..277234f073eb 100644
---- a/drivers/accel/amdxdna/aie2_pci.c
-+++ b/drivers/accel/amdxdna/aie2_pci.c
-@@ -11,6 +11,7 @@
- #include <drm/drm_print.h>
- #include <drm/gpu_scheduler.h>
- #include <linux/amd-pmf-io.h>
-+#include <linux/capability.h>
- #include <linux/cleanup.h>
- #include <linux/errno.h>
- #include <linux/firmware.h>
-@@ -846,6 +847,7 @@ static int aie2_hwctx_status_cb(struct amdxdna_hwctx *hwctx, void *arg)
- static int aie2_get_hwctx_status(struct amdxdna_client *client,
- 				 struct amdxdna_drm_get_info *args)
- {
-+	bool all = perfmon_capable();
- 	struct amdxdna_drm_get_array array_args;
- 	struct amdxdna_dev *xdna = client->xdna;
- 	struct amdxdna_client *tmp_client;
-@@ -857,6 +859,10 @@ static int aie2_get_hwctx_status(struct amdxdna_client *client,
- 	array_args.buffer = args->buffer;
- 	array_args.num_element = args->buffer_size / array_args.element_size;
- 	list_for_each_entry(tmp_client, &xdna->client_list, node) {
-+		/* Contexts of other processes need CAP_PERFMON */
-+		if (!all && !amdxdna_client_is_current(tmp_client))
-+			continue;
-+
- 		ret = amdxdna_hwctx_walk(tmp_client, &array_args,
- 					 aie2_hwctx_status_cb);
- 		if (ret)
-@@ -1044,6 +1050,7 @@ static int aie2_get_info(struct amdxdna_client *client, struct amdxdna_drm_get_i
- static int aie2_query_ctx_status_array(struct amdxdna_client *client,
- 				       struct amdxdna_drm_get_array *args)
- {
-+	bool all = perfmon_capable();
- 	struct amdxdna_drm_get_array array_args;
- 	struct amdxdna_dev *xdna = client->xdna;
- 	struct amdxdna_client *tmp_client;
-@@ -1063,6 +1070,10 @@ static int aie2_query_ctx_status_array(struct amdxdna_client *client,
- 	array_args.num_element = args->num_element * args->element_size /
- 				array_args.element_size;
- 	list_for_each_entry(tmp_client, &xdna->client_list, node) {
-+		/* Contexts of other processes need CAP_PERFMON */
-+		if (!all && !amdxdna_client_is_current(tmp_client))
-+			continue;
-+
- 		ret = amdxdna_hwctx_walk(tmp_client, &array_args,
- 					 aie2_hwctx_status_cb);
- 		if (ret)
-diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.c b/drivers/accel/amdxdna/amdxdna_pci_drv.c
-index e4688d7c77e1..5f5c4af19127 100644
---- a/drivers/accel/amdxdna/amdxdna_pci_drv.c
-+++ b/drivers/accel/amdxdna/amdxdna_pci_drv.c
-@@ -184,6 +184,9 @@ static int amdxdna_drm_open(struct drm_device *ddev, struct drm_file *filp)
- 			    xdna->dev_info->dev_heap_max_size);
- 	mutex_init(&client->mm_lock);
- 
-+	/* Queries walking client_list use client->filp */
-+	client->filp = filp;
-+
- 	mutex_lock(&xdna->client_lock);
- 	mutex_lock(&xdna->dev_lock);
- 	list_add_tail(&client->node, &xdna->client_list);
-@@ -191,7 +194,6 @@ static int amdxdna_drm_open(struct drm_device *ddev, struct drm_file *filp)
- 	mutex_unlock(&xdna->client_lock);
- 
- 	filp->driver_priv = client;
--	client->filp = filp;
- 
- 	spin_lock_init(&client->io_stats.lock);
- 
-diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.h b/drivers/accel/amdxdna/amdxdna_pci_drv.h
-index 8a19ac7812fa..7250027baaff 100644
---- a/drivers/accel/amdxdna/amdxdna_pci_drv.h
-+++ b/drivers/accel/amdxdna/amdxdna_pci_drv.h
-@@ -7,11 +7,14 @@
- #define _AMDXDNA_PCI_DRV_H_
- 
- #include <drm/amdxdna_accel.h>
-+#include <drm/drm_file.h>
- #include <drm/drm_gpusvm.h>
- #include <drm/drm_mm.h>
- #include <drm/drm_print.h>
- #include <linux/iommu.h>
- #include <linux/iova.h>
-+#include <linux/pid.h>
-+#include <linux/sched.h>
- #include <linux/workqueue.h>
- #include <linux/xarray.h>
- 
-@@ -177,6 +180,17 @@ struct amdxdna_client {
- 	struct amdxdna_io_stats		io_stats;
- };
- 
-+/*
-+ * True if the client's file was last used by the calling process.
-+ * drm_ioctl() keeps drm_file->pid at the TGID of the last process that
-+ * issued an ioctl on the file, and holds a reference to it, so this
-+ * does not match a later process that reuses the PID number.
-+ */
-+static inline bool amdxdna_client_is_current(struct amdxdna_client *client)
-+{
-+	return rcu_access_pointer(client->filp->pid) == task_tgid(current);
-+}
-+
- #define amdxdna_for_each_hwctx(client, hwctx_id, entry)		\
- 	xa_for_each(&(client)->hwctx_xa, hwctx_id, entry)
- 
-diff --git a/include/uapi/drm/amdxdna_accel.h b/include/uapi/drm/amdxdna_accel.h
-index 6369d82e5067..9e0b44e65004 100644
---- a/include/uapi/drm/amdxdna_accel.h
-+++ b/include/uapi/drm/amdxdna_accel.h
-@@ -703,7 +703,9 @@ struct amdxdna_drm_get_array {
- 	 * Supported params:
- 	 *
- 	 * %DRM_AMDXDNA_HW_CONTEXT_ALL:
--	 * Returns all created hardware contexts.
-+	 * Returns the hardware contexts of the calling process, or the
-+	 * hardware contexts of all processes if the caller has CAP_PERFMON
-+	 * or CAP_SYS_ADMIN.
- 	 *
- 	 * %DRM_AMDXDNA_HW_LAST_ASYNC_ERR:
- 	 * Returns last async error.
+ Documentation/gpu/vkms.rst            |  5 -----
+ drivers/gpu/drm/vkms/vkms_composer.c  | 39 +++++++++++++++++++++++++++--------
+ drivers/gpu/drm/vkms/vkms_crtc.c      |  5 ++---
+ drivers/gpu/drm/vkms/vkms_drv.h       | 29 ++++++++++++++++++++++----
+ drivers/gpu/drm/vkms/vkms_writeback.c |  7 ++++---
+ 5 files changed, 61 insertions(+), 24 deletions(-)
+---
+base-commit: 97429bac371273886238bfcf63d78e7405cacb46
+change-id: 20261111-composer-cc9620515bcd
 
+Best regards,
+--
+Oarora Etimis <oaroraetimis@gmail.com>
 -- 
-2.34.1
-
+Oarora Etimis <oaroraetimis@gmail.com>
 
