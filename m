@@ -1,93 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820230;
-	b=Ps4UmG4qITTLn0K3uruGEAtJRFNR6O7ZzVXsug4RhNZef3fr+mcf5vmx6/XnhD/mF/9f
-	 Z9cHTCZm8RSTrpFOaw+EAcy9mI5FaWZVzSHQhTYtoZ9lg4E8Q9WuCgEzyaChYpymkVsdz
-	 aoh7J774UBxRtRkcDmjZXmzXUNXvtqoFAq3/0DYHt1PC/qPtPU4UPg+WCS8b+LM/PIYG0
-	 dqlink0rmLReq7LqgmzYgGORePtomIfyf4ibCg8VdyxHsLGDf+qDfE9wH15wtGcs6IQVD
-	 ih9PUN8BTISBJS9PrUs+S5gevJd5qr3q+GC6Em7z1X5J98aXTD06A4BvxMJp6w1npEQ==
+	t=1796820241;
+	b=O+EJSdYzFGhkW4HA/wew/2ISt/FqfGEcDxKPotsLZvTyhNMPb/ZkLxR8gPsZBTxKjFbs
+	 jlm5bYh1ApiFpxRfWaboW0rDwZ29GtEJVbEyVYpmeuQ1JKI1Yjn/A7Y6qZfj4H6TKZgJ0
+	 4IsW6rdbPv1auzLOA7em55dBZPNwV3qJ41RozbmRAsjRvcTyoqfHHf5EeAgcC5b8D9rcK
+	 ZHqPERbDyNgensFpl5HNaK2bq4nspkjtOlXJ/DiRU6FSMANsRFOw31mQxhZzxumqIcPK5
+	 aKBIe2pzXH7wjfFHLBSyPvfs6rnKzCpXqTtbV/rRJm2CgOh/Avk7TZG1ck/0XmubkvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820230;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MPltq+8iMv9ObWvN036ttRyROhbKMC3sPFiCrv6/gKI=;
-	b=dm6JTBdpqcfdHapRk1Z3y36zGcoG4t5x+k1V8Nw/1n3yC+CAK3AnZ06fFOdsTN2IfZxa
-	 16njElnY0CZHZRh9g+X+X8mBqBsX1Ew9tVMcZe+BWd4tOhO9zb+lY9kw4xdX8lz93wkX2
-	 dsVa4eBGw/rs08SUxaCslEvzjU0kNvGzGdV7P8Il7R/mmVgcLGsHuWLszPm/UzGi0NQS7
-	 N5Byf+bSZSTTRpTlNWcWC6V1Yek8cm0v9Juk8zxsk1S4kHmZetWty3qmCyzsmJ87LNyLb
-	 cJSAbaMb2GzVSpNF3nZGaYpsFbB6OGqZ2zKJcdIfCiXluxUTi6CE2ZCTLzJqQjUbmqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820241;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=kt7FZ1k5KVodlMlLsaO2oGvnDL7M+T2H1TZ3D5eq6Sk=;
+	b=c5O3JTFhB83QiX0iZn+JnN+kKwE3On3Ug5AZtiM+UhtASamadKQuEz6qcQXuxsgnAnxq
+	 2cRtv8NsJipkc4OcLpEubslTRDEY2MjWySEHF1F2ApikZhyz/0eJKhfJsxfjT39kyXGc7
+	 f5s7rsmNLGRcrPbKgCU+w95NRztkJllpVfO50/1fxzR/1jY4D0N97XD8uA4z6jPCcVaCI
+	 QGTRy6woEZsf9OcBKqQ0z+fyYdqmdMJCLDdM934NXdnkmcztwP9kK5F0E07aSFJKJ5YN4
+	 NMQegFUCgOIA1KZDePwHfGJlJpEEZWpslN4Fp/dgczC5RLN8p07JX9uzkdoTKyIWL6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV5sgv6r;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JvXSoCbO;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B811606A335
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:43:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B811606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66FF606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:43:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D66FF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV5sgv6r
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38190551625so1316093eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:43:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820228; x=1797425028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MPltq+8iMv9ObWvN036ttRyROhbKMC3sPFiCrv6/gKI=;
-        b=UV5sgv6rTlzfneMNbQkN8AZrrSLmlj9AEcqlFF7ljJLQiANOVKYw1EJhwvPwFWYXEs
-         2Mz1Wiryp/uXjw/3E4HFQ3lX+5LM4u9LGP8FV5qsBL/OqUJ1nWeOO6UbNIzMM2VIi0y2
-         d4YjuiSHGMIXsIQk/+NfPfi197Ks1Hty02mEz80XQrnIf18yNM0evEdWr2+lpuoniZCl
-         3GM+yYHKKOoxUUQ3xISsx59+dX1DfRoqHpPX1VPckWaHug/NFNk9a/skR5jBMQZDqvnj
-         YxCV+1OCsJvCjdypjPSrqeWU4VOZyufopC7zKIA3XBPKxKnZw7YE1eJLlbPCpilpJ/cV
-         4sGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820228; x=1797425028;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MPltq+8iMv9ObWvN036ttRyROhbKMC3sPFiCrv6/gKI=;
-        b=QzwKlkbSE74Xzjr7ZtAlFgEz8GyhgHf74xz2KSYv/rUr7S57ZqWgIhiFWYwr8xXvXf
-         L0EFdOps//oNJyhktG8lWMcb1dnz5kmOX1hSd3SKvcly+lQEfWF1aZsaIMG7JhzL04+t
-         euD5I67rjfjbE+y5EvxdqzzWFQiH/8x2NJMxeezfg0kjpoNJWMU7hlsEmubKTQ49yEzq
-         zJSUVFkwnSJXHyoCebl1YGkn2kbb6gs8gBzwmEhiF9jkmB61UnD53G7HcVOZGFr+MBEn
-         2JTf8QlaT9g7s048N8e3vcObOeWOUf7c5IE3eHYwoI3M0k+WgIm/E72ZVXf/HtUUn+aU
-         hDDQ==
-X-Forwarded-Encrypted: i=1; AL+hErGj/EMFCfytxMjvvvJFcT93P7eJ37OuDru2Utg/jx1KMa9jx8m0qD4q/utMq6RWrmJspeK+NJrPih4QnSU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF25gK6ZqjNLkSet2RDSKz+X3z62SxBAPA0u1Klz2PPmdFUn61k
-	YMDyYhKVrXgqfnu7CJWpvjruCkricgilvl7nRHdyMkq5h/9/AR+47tg=
-X-Gm-Gg: AZFdTZfrB6owh0zQNDXJruohPNxho3SQ1lAtVEgnLtFkesxLSQ9xkzuTSC1W/FfIVHx
-	8XgwwOx2X+99DZFSVOl+H2WEMvf181WGbsWiRT9pY/0xedW78Ar8ZV+sk0h2NEZ+IIt21PJBbJu
-	fKMi5bfJuLlzIXpTry5h87QuNVTzgEPxKdSq8+4G5fC0XlhoIrHOiaAb/nFIjZoIFGHRjjbv8bS
-	aLi8pKyaD2xBkofN79svvteTxJ9c7JBPj24KBeXnIcc3Fn4IKahK7cm4u1i3BI1Utc/VRdxn8xt
-	hPT66v8iAzw7yK3/wEC0mim+XCZak4Z5d3J+KCN2gGO0N8ka8sCPQPC4DwPBZmS/HwgeDV+ARi0
-	fWhic/UM7pQLaZENNx1CN6UkRc9Bu7yPauvLxaRXXo6umdgh8Q14cDD8R+tJ30v6sRwzEUSFCVO
-	rlbCErl1ez6oaSpmOCAoGOU/1lQ4lpOqoC90vlbI87qtKgoajRfOwiv+xTVXKGwO3Rq2y2yFjZe
-	60+3Ne3vMRiac4IuoaCE7zreXi3ZrIbKlvzYlZcD4+AWaruoTfMw+yvFQAyjfTNb4enJvnta1Gn
-	Sn9Il4TJXE84YfncSW/T0PfO4tv24LoaADd50ONtCkxL9rwaFWnXLFqfbyXasSBjwgzn
-X-Received: by 2002:a05:7300:8cac:b0:386:aff0:6109 with SMTP id 5a478bee46e88-389bc42a672mr3575487eec.2.1796820228180;
-        Wed, 09 Dec 2026 04:43:48 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:349b:8648:5d3a:33e0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm8596959eec.11.2026.12.09.04.43.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 04:43:47 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: radio-timb: fix I2C adapter reference leak in probe
-Date: Wed,  9 Dec 2026 20:43:42 +0800
-Message-ID: <rc-900-20261201-vc-355-3b35855dca92@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JvXSoCbO
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796820236; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=kt7FZ1k5KVodlMlLsaO2oGvnDL7M+T2H1TZ3D5eq6Sk=;
+	b=JvXSoCbOlthphteDZg1XYLRcnyNzMwC5tNJ12tcpl6vo/3KevKd+sBF4G1645tj9V+wi/bEcsS4XgQrxOdUk2/x7Qy5GDmSQWuXAJv5aJ90MI9GoTI940N0tASTomA5F7BYYZGeIEstasbsojiEWjCBFujWG8+nmlnCXE8MN9Aw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R791e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtlVZI_1796820235;
+Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGtlVZI_1796820235 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 20:43:55 +0800
+Message-ID: <3063deef-be66-420f-b1d7-116a3263577a@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 20:43:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,67 +53,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 06/12] ocfs2: validate the extent list in external
+ xattr value roots
+To: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>, Heming Zhao <heming.zhao@suse.com>,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <cover.1796639284.git.siddh.raman.pant@oracle.com>
+ <8bc5529b9c381f6d19c154acbe2a52925579e5bf.1796639284.git.siddh.raman.pant@oracle.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <8bc5529b9c381f6d19c154acbe2a52925579e5bf.1796639284.git.siddh.raman.pant@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-timbradio_probe() passes i2c_get_adapter() inline to both
-v4l2_i2c_new_subdev_board() calls, and i2c_put_adapter() is called
-neither on its error paths nor in timbradio_remove(). Each probe that
-gets this far, successful or not, leaves two references on the adapter
-device and two on its owner module; this happens on every boot with
-Timberdale hardware. The I2C bus driver module can then no longer be
-unloaded, and if the adapter is removed, e.g. by unbinding timberdale,
-i2c_del_adapter() would wait forever for the device to be released.
 
-Get the adapter once, fail the probe with -ENODEV if it is missing
-instead of passing NULL on, and put it once both subdevices have been
-created. The I2C clients keep their own reference on the adapter
-device until v4l2_device_unregister() unregisters them.
 
-Fixes: 5bd8d2abe1ed ("[media] radio-timb: actually load the requested subdevs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_VIDEO_DEV=m, CONFIG_MFD_TIMBERDALE=m, CONFIG_RADIO_TIMBERDALE=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: every timb-radio probe on Timberdale hardware at boot; repeating it (unbind/bind) and removing the adapter (e.g. unbinding timberdale) need root.
-Found by our LLM-integrated static analysis tool under development.
+On 12/7/26 6:28 PM, Siddh Raman Pant wrote:
+> OCFS2 stores a large extended attribute's value in data clusters.
+> After the attribute name it stores the root of an extent tree that
+> locates those clusters. The root has room for one extent record. That
+> record describes a contiguous run of clusters in a leaf root or points
+> to a child block in a deeper tree.
+> 
+> The root can fit in its block even when its on-disk counts are wrong.
+> l_count gives the root's capacity and l_next_free_rec gives the number
+> of records in use. If the latter exceeds one, getxattr() can scan past
+> the root looking for a cluster. If one record is in use and l_count
+> is two, the allocator sees a free slot. Growing the value into a
+> second, noncontiguous run can then write an extent record past the
+> root. If the root ends at a block boundary, the write goes beyond the
+> buffer.
+> 
+> Validate both counts before passing the root to the extent code. The
+> single slot is in use when the value owns clusters. Check the depth
+> against the extent path capacity and require an interior root to have
+> a child record and a pointer to the last leaf block. Inode deletion can
+> journal a zero-length external value after freeing its clusters, so
+> accept its empty root with one unused slot.
+> 
+> Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
+> Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+> Link: https://sashiko.dev/#/patchset/cover.1796465362.git.siddh.raman.pant@oracle.com?part=3
+> Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+> ---
+>  fs/ocfs2/xattr.c | 64 ++++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 64 insertions(+)
+> 
+> diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+> index 249202f1f315..999586166fb6 100644
+> --- a/fs/ocfs2/xattr.c
+> +++ b/fs/ocfs2/xattr.c
+> @@ -265,6 +265,58 @@ static int ocfs2_validate_xattr_entry(struct super_block *sb, u64 blkno,
+>  	return 0;
+>  }
+>  
+> +static int ocfs2_validate_xattr_value_root(struct super_block *sb, u64 blkno,
+> +					   struct ocfs2_xattr_entry *xe,
+> +					   const void *value)
+> +{
+> +	struct ocfs2_xattr_value_root xv;
+> +	u16 count, next_free, depth;
+> +
+> +	if (ocfs2_xattr_is_local(xe))
+> +		return 0;
+> +
+> +	/* Name/value pairs need not be aligned for 64-bit accesses. */
+> +	memcpy(&xv, value, sizeof(xv));
+> +	count = le16_to_cpu(xv.xr_list.l_count);
+> +	next_free = le16_to_cpu(xv.xr_list.l_next_free_rec);
+> +	depth = le16_to_cpu(xv.xr_list.l_tree_depth);
+> +
+> +	/**
 
- drivers/media/radio/radio-timb.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+Mix kernel-doc and plain explanatory comments.
 
-diff --git a/drivers/media/radio/radio-timb.c b/drivers/media/radio/radio-timb.c
-index 534bb40bbe41..a90e6d41e4fb 100644
---- a/drivers/media/radio/radio-timb.c
-+++ b/drivers/media/radio/radio-timb.c
-@@ -88,6 +88,7 @@ static int timbradio_probe(struct platform_device *pdev)
- {
- 	struct timb_radio_platform_data *pdata = pdev->dev.platform_data;
- 	struct timbradio *tr;
-+	struct i2c_adapter *adap;
- 	int err;
- 
- 	if (!pdata) {
-@@ -121,10 +122,17 @@ static int timbradio_probe(struct platform_device *pdev)
- 
- 	tr->video_dev.v4l2_dev = &tr->v4l2_dev;
- 
--	tr->sd_tuner = v4l2_i2c_new_subdev_board(&tr->v4l2_dev,
--		i2c_get_adapter(pdata->i2c_adapter), pdata->tuner, NULL);
--	tr->sd_dsp = v4l2_i2c_new_subdev_board(&tr->v4l2_dev,
--		i2c_get_adapter(pdata->i2c_adapter), pdata->dsp, NULL);
-+	adap = i2c_get_adapter(pdata->i2c_adapter);
-+	if (!adap) {
-+		err = -ENODEV;
-+		goto err_video_req;
-+	}
-+
-+	tr->sd_tuner = v4l2_i2c_new_subdev_board(&tr->v4l2_dev, adap,
-+						 pdata->tuner, NULL);
-+	tr->sd_dsp = v4l2_i2c_new_subdev_board(&tr->v4l2_dev, adap,
-+					       pdata->dsp, NULL);
-+	i2c_put_adapter(adap);
- 	if (tr->sd_tuner == NULL || tr->sd_dsp == NULL) {
- 		err = -ENODEV;
- 		goto err_video_req;
+> +	 * OCFS2_XATTR_ROOT_SIZE leaves room for one extent record after
+> +	 * the header. An empty root keeps that slot available for growth.
+> +	 * Once clusters are allocated, lookup needs the record to find them.
+> +	 */
+> +	if (count != 1 || next_free != !!xv.xr_clusters)
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+xv.xr_clusters is type of __le32, so le32_to_cpu() would be cleaner here.
+
+> +		return ocfs2_error(sb,
+> +				   "Invalid xattr value root in block %llu: count %u, next free %u, clusters %u\n",
+> +				   (unsigned long long)blkno, count, next_free,
+> +				   le32_to_cpu(xv.xr_clusters));
+> +
+> +	/**
+
+Should be "/*". 
+
+> +	 * A leaf root maps the data directly. An interior root uses its
+> +	 * record to point to a child and tracks the rightmost leaf in
+> +	 * xr_last_eb_blk. The root itself takes one slot in an ocfs2_path.
+> +	 */
+> +	if (depth >= OCFS2_MAX_PATH_DEPTH || (depth && !next_free) ||
+> +	    !!depth != !!xv.xr_last_eb_blk)
+
+Use le64_to_cpu() instead.
+
+Thanks,
+Joseph
+
+> +		return ocfs2_error(sb,
+> +				   "Invalid xattr value root in block %llu: depth %u, last extent block %llu\n",
+> +				   (unsigned long long)blkno, depth,
+> +				   (unsigned long long)le64_to_cpu(xv.xr_last_eb_blk));
+> +
+> +	/**
+> +	 * Inode deletion can journal a bucket after truncating an external
+> +	 * value to zero. The entry still has a root at that point, and
+> +	 * truncation has already removed all its data extents.
+> +	 */
+> +	if (!xe->xe_value_size && xv.xr_clusters)
+> +		return ocfs2_error(sb,
+> +				   "Empty external xattr in block %llu has %u clusters\n",
+> +				   (unsigned long long)blkno,
+> +				   le32_to_cpu(xv.xr_clusters));
+> +
+> +	return 0;
+> +}
+>  
+>  static int ocfs2_xattr_bucket_get_name_value(struct super_block *sb,
+>  					     struct ocfs2_xattr_header *xh,
+> @@ -1178,6 +1230,11 @@ static int ocfs2_validate_xattr_entries_flat(struct super_block *sb, u64 blkno,
+>  			return ocfs2_error(sb,
+>  					   "Invalid xattr in block %llu: entry %d value is out of bounds\n",
+>  					   (unsigned long long)blkno, i);
+> +
+> +		ret = ocfs2_validate_xattr_value_root(sb, blkno, xe,
+> +						      (void *)xh + value_offset);
+> +		if (ret)
+> +			return ret;
+>  	}
+>  
+>  	return 0;
+> @@ -1299,6 +1356,7 @@ static int ocfs2_validate_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
+>  		size_t block_off = name_offset >> sb->s_blocksize_bits;
+>  		size_t block_offset = name_offset % nv_limit;
+>  		size_t value_offset;
+> +		const void *value;
+>  
+>  		ret = ocfs2_validate_xattr_entry(sb, blkno, xe);
+>  		if (ret)
+> @@ -1325,6 +1383,12 @@ static int ocfs2_validate_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
+>  			return ocfs2_error(sb,
+>  					   "Invalid xattr bucket %llu: entry %d value is out of bounds\n",
+>  					   (unsigned long long)blkno, i);
+> +
+> +		value = bucket_block(bucket, block_off) + value_offset;
+> +		ret = ocfs2_validate_xattr_value_root(sb, blkno + block_off,
+> +						      xe, value);
+> +		if (ret)
+> +			return ret;
+>  	}
+>  
+>  	return 0;
+
