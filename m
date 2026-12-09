@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844254;
-	b=AcIZED1Xlc4zbPfb9IINe3SbzlSwv8TaO+ivY+ug7h/CFF6/poWascnT/s6BBk6Fm+d8
-	 prM7YEIGyI8Ic5JRvtlDRoVyJpqm+25Hc9dcts33hdMRSWNeUNR88DsH/Ji+aZUKJ5PzR
-	 h3h+U4sj6Mllr07DgICKOUtT9RikIox+akoiBRwcNnftVL/vAVrNd76ZbbphLNvnnyoNm
-	 8fuaca/OIEtOYdj3jLcgyd5xG8hV9Wod0iSwG/7R5wBg9NZ6XTcXjR3/Cp3lN/5RKvvuO
-	 Nr0p+O9kHx8BnBBu6JnAzClX3US6ryMCpyMtLzBP0J24A8qiASVHZvvSMj+JQ3celzw==
+	t=1796844290;
+	b=MHmy2qvzw8CeF+Qnj/3LcuOkqwj8sSZsX9E+ri0i20qG/a+rJB9NQRkeCJ84hA21IcU3
+	 zk7ksbUyP1crkC599QDvhUKcTmkg4FGpVpHAxNpSe9l8Mdi4vMji1WoBL42NTApEcQnOC
+	 QcAPrDxlXJshgxVVBKAFML1zVOVtij5nFVSp771q3nm2eKEuMCklFYKGvO8qRTzjQMhRL
+	 Tn9GUzS4f9LzzIkLRi1kzfIBAtH8rSYb54d7e43zZaHr+6DighNitZqLTuaEZVZL53UF9
+	 2uiGpXX6Y/Ql3PV5iHgN0jpUE84M6DqZ02bKkJoW5J4E3pahLcXPxMkhNKdBnI4PEdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844254;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uywOs3nUdZ3TpCWbRc8P/rNF6/92qblvkaAudXCfZ1I=;
-	b=lusf/IQOH8p5qiILsAPjtCfZAPXQ28NlyOq9gT5//9R6neaI/XmvFrP7FLdn+3SqMXAN
-	 B3UX4pvNEPwu/ZJ1DufAN9hIA9dxKEVJ15PMmDUd98FKAc8NQLEl/mHnd9FmcdTiJoVbv
-	 XgDrwmVA1O428W6vLcJxz/PaOCdtehOErHOLfIBgtNy+BWocCCtHPe+8ssbIQ4GNq2TOr
-	 B5LfslatW5K1tKoNLKogQdc7KR097saoOPHqQr2C9siJWhl0wQaQf5xNcM8mafdF2h/IT
-	 4VRwJyHsCmq72VAVJ4ACDqrUYg9Tu+Ln6Gkfj5Z9MIZQHSRfctexLK/EOcm9ogm1pzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844290;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EIfMKZycAkwU+7jaP+yb1DcvkzXj7IaRHwgAHoaNlKM=;
+	b=m192/7irKCtzUZbkxgjAcd8pmDdBH40kNfi5A749Du6N3XBhnBX/vvTp1+WHpg26/Wfy
+	 zGKbhzQqLuR09aJ/SJYHOQt7uVOAWGhoWdG/PNUUziIWKnKtkMGotcazpRm+nckgiPkKd
+	 cy9uaE3aMSN2p3RdeLNmAp0R5bRPTjbxzTRSZfdZN/FkCJdo2FFacU5cLkGPSvabSDzZd
+	 mPB/ZUmr4EAG4gQf+ky18jpFhWcr1Emafn9gxWSB8EL9tcoYvJSm8Cx2WMy5UvAw9MDSq
+	 8WEoUiy67D3MwUrqlEuczQXAcaFPBMBB9AuZJp+BQgZLjcoHTWZwpIl2nELjlJ6cxpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAvy6zq+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQpCWUbD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80820606A32D;
-	Wed,  9 Dec 2026 19:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABCB606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAvy6zq+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37191F0092B;
-	Wed,  9 Dec 2026 19:24:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQpCWUbD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F193E1F00A2C
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:24:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844254;
-	bh=uywOs3nUdZ3TpCWbRc8P/rNF6/92qblvkaAudXCfZ1I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AAvy6zq+Htlz9wvfIQ8wUjDaOVrR6rH0K3EZqe8qRyN9/H0qIjbuBRzlvWjkuoiV2
-	 0jImJ6aNtim1alfKuqaZIw5WrdZEXLnDjE3zXxI7GdSPlhcLVHwxmOR/uanLWPHk6W
-	 4fzPjK0IXhKZBi+S61KnsknwyltVk2WBm9ba/5UAxv5g/Q7QFXAeC23eMvrZ+MLInt
-	 aykpDoX1HMKoROZFcx4NW2MsYoPLhD0eZE5tkJL6TNjifdZIx9USxcYyY28t8JCqo0
-	 K4vwyQJa39W63PL2/y6OhQu7vzCTCTNpN0vyj1FvoaGEe+4//kvyeUr86KWBsyEtYf
-	 +aKsAXGzP7wrw==
-Date: Wed, 9 Dec 2026 13:24:11 -0600
-From: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
-Cc: sashiko-bot@kernel.org, stable@vger.kernel.org,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: dts: nxp/imx6: Fix imx6qdl pico dwarf and nymph
- includes
-Message-ID: <20261209192411.GD3758839-robh@kernel.org>
-References: <20261109161812.3629546-1-robh@kernel.org>
+	s=k20260515; t=1796844290;
+	bh=EIfMKZycAkwU+7jaP+yb1DcvkzXj7IaRHwgAHoaNlKM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LQpCWUbDUiOmKUs1WrlUPvQTSeKww4eGk/csMqtuwg3McPLr1qGA1d07B6OnkSh1g
+	 DcileNZmbDKZmf27Anz6PLZJTgJNPZhsDMAuaJxztjymhq8QK78JpzJx3SHskrSU49
+	 wr6+xZfqYIGBLnqxClpCZ17acOXCETqqmV/gh8S5SdK10kGxe4xnFM3R3EWuIwfTic
+	 Y/539R4dmiBlj62oAQPJqrCkmCPmVe3BWwesNmvfuf0QTNjKh01RVeDB2Qnpoz8KAb
+	 XX27nm/42GVrxCGfZPNve+0YB9S6Q/gL0wXj5F4u6noZFHwgYo6Mdenu2/PUxIq7vD
+	 8JgCBQNcfI5FA==
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-949657a20d7so105600885a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:24:49 -0800 (PST)
+X-Gm-Message-State: APuU4Z9L6CBFVX1zVvmGRZgR/hY5HjSnv/d281gtX5Nk3obycY5f05FS
+	/wA46DeKYzYZ/gFVlw3DL6ugMMXBGMjGy6/RxDLudHSucvOyXdOfj3kb4eDnyiZoXyE/akOGZCb
+	wS8wN+X1NBJYHXUoS3CkAdnHLK06Sq1I=
+X-Received: by 2002:a05:620a:7008:b0:93e:90e0:d2f2 with SMTP id
+ af79cd13be357-94ac2e74561mr678290085a.41.1796844288148; Wed, 09 Dec 2026
+ 11:24:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,120 +58,313 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261109161812.3629546-1-robh@kernel.org>
+References: <20261208212023.2149318-1-song@kernel.org>
+In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
+From: Song Liu <song@kernel.org>
+Date: Wed, 9 Dec 2026 11:24:36 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+X-Gm-Features: Aa3M54q4cXno9lV6NRFgzmT99Ciu_fRP4DicL3iEyyWhoNZtQzEaGS1eGNx0wBM
+Message-ID: <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, rostedt@goodmis.org
+Cc: mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, 
+	david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 09, 2026 at 10:18:09AM -0600, Rob Herring (Arm) wrote:
-> The imx6q/dl pico dwarf and nymph boards appear to have a copy-n-paste
-> error including the imx6qdl-pico-pi.dtsi by mistake. The
-> imx6qdl-pico-dwarf.dtsi and imx6qdl-pico-nymph.dtsi were otherwise unused.
-> 
-> Fixing the typos introduces some DT schema warnings, so fix them. The
-> supplies for MPL3115 are a guess based on other dwarf variants.
-> 
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://lore.kernel.org/all/sashiko-outbox-199279@kernel.org
-> Fixes: 98670a0bb0ef ("ARM: dts: imx6qdl: Add imx6qdl-pico support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
-> ---
->  arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts   | 2 +-
->  arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts   | 2 +-
->  arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts    | 2 +-
->  arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts    | 2 +-
->  arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi | 3 +++
->  arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi | 1 +
->  6 files changed, 8 insertions(+), 4 deletions(-)
+Hi Masami,
 
-Ping!
+Could you please review this version?
 
-> 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts b/arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts
-> index d85b15a8c127..dd8ce2df876c 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6dl-pico-dwarf.dts
-> @@ -9,7 +9,7 @@
->  /dts-v1/;
->  
->  #include "imx6dl.dtsi"
-> -#include "imx6qdl-pico-pi.dtsi"
-> +#include "imx6qdl-pico-dwarf.dtsi"
->  
->  / {
->  	model = "TechNexion PICO-IMX6 DualLite/Solo Board and Dwarf baseboard";
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts b/arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts
-> index 32ccfc5d41ce..4ce0d0d0756c 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6dl-pico-nymph.dts
-> @@ -9,7 +9,7 @@
->  /dts-v1/;
->  
->  #include "imx6dl.dtsi"
-> -#include "imx6qdl-pico-pi.dtsi"
-> +#include "imx6qdl-pico-nymph.dtsi"
->  
->  / {
->  	model = "TechNexion PICO-IMX6 DualLite/Solo Board and Nymph baseboard";
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts b/arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts
-> index 479a63ed42af..5e1f8b79593d 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6q-pico-dwarf.dts
-> @@ -9,7 +9,7 @@
->  /dts-v1/;
->  
->  #include "imx6q.dtsi"
-> -#include "imx6qdl-pico-pi.dtsi"
-> +#include "imx6qdl-pico-dwarf.dtsi"
->  
->  / {
->  	model = "TechNexion PICO-IMX6 Quad Board and Dwarf baseboard";
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts b/arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts
-> index e8ad4c12b263..d688b5bb6c6a 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6q-pico-nymph.dts
-> @@ -9,7 +9,7 @@
->  /dts-v1/;
->  
->  #include "imx6q.dtsi"
-> -#include "imx6qdl-pico-pi.dtsi"
-> +#include "imx6qdl-pico-nymph.dtsi"
->  
->  / {
->  	model = "TechNexion PICO-IMX6 Quad Board and Nymph baseboard";
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi
-> index 3a968782e854..feaadacfe7ff 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-dwarf.dtsi
-> @@ -22,6 +22,8 @@ &i2c1 {
->  	mpl3115@60 {
->  		compatible = "fsl,mpl3115";
->  		reg = <0x60>;
-> +		vdd-supply = <&reg_3p3v>;
-> +		vddio-supply = <&reg_3p3v>;
->  	};
->  };
->  
-> @@ -31,6 +33,7 @@ io-expander@25 {
->  		reg = <0x25>;
->  		gpio-controller;
->  		#gpio-cells = <2>;
-> +		interrupt-controller;
->  		#interrupt-cells = <2>;
->  	};
->  
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi
-> index 3d56a4216448..a13f4d49c05d 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-pico-nymph.dtsi
-> @@ -30,6 +30,7 @@ io-expander@25 {
->  		reg = <0x25>;
->  		gpio-controller;
->  		#gpio-cells = <2>;
-> +		interrupt-controller;
->  		#interrupt-cells = <2>;
->  	};
->  };
-> -- 
-> 2.53.0
-> 
+Hi Steven,
+
+How should we proceed from here? We are already at 7.4-rc6. Shall
+we add this to linux-next soon?
+
+Thanks,
+Song
+
+On Tue, Dec 8, 2026 at 1:20=E2=80=AFPM Song Liu <song@kernel.org> wrote:
+>
+> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
+> functions"), every function marked inline is also notrace. When the
+> compiler does not inline such a function, the out-of-line copy cannot
+> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
+> be livepatched. This series moves notrace from inline to
+> __always_inline, so these copies become traceable. __always_inline
+> functions, which are mostly low-level helpers, stay untraced.
+>
+> In v3, patches 1-21 added notrace to the inline helpers that must stay
+> untraced. Peter pointed out that nothing checks these annotations, and
+> Steven suggested making the helpers __always_inline instead, since they
+> are on hot paths anyway. v4 does that: patches 1-30 make the helpers
+> __always_inline, which implies notrace, so they are inlined into their
+> callers and no traceable copy can appear when the compiler changes its
+> inlining decisions. An out-of-line copy of an __always_inline function
+> exists only when its address is taken (for example by pv_ops) or when
+> it has external linkage, and it stays untraced because notrace stays on
+> __always_inline, as Masami and Steven agreed. Only __do_trace_##name(),
+> the slow path of a tracepoint, gets notrace instead, because always
+> inlining it would copy the SRCU read-side section and the probe call
+> into every tracepoint call site.
+>
+>  - 1-2: x86 paravirt native helpers, and the helpers used by resume and
+>    kexec.
+>  - 3-6: helpers used by bpf_spin_lock, the BPF trampoline and
+>    bpf_mem_alloc, where an fentry program on one of them could
+>    deadlock, recurse without bound or corrupt the free lists.
+>  - 7-10 (new): the per-CPU, atomic and local_t helpers that these BPF
+>    paths and the NMI-safe SRCU readers use on arm64, powerpc,
+>    loongarch, arm, mips and sh.
+>  - 11-12: tracepoint and SRCU helpers used by tracing.
+>  - 13-17: helpers used by ftrace recursion protection: the accessors
+>    behind preempt_count() and current on arm64, powerpc, csky, mips, sh
+>    and microblaze, the Tiny RCU rcu_is_watching(), and the
+>    tracing_gen_ctx helpers.
+>  - 18-21 (new): the arch irqflags helpers, function_graph_enter() and
+>    related helpers, the powerpc NMI ftrace state helpers, and the
+>    livepatch instruction pointer setters on powerpc and loongarch.
+>  - 22-24: helpers called by notrace code in the trace clocks,
+>    core_kernel_text() and the nofault accessors.
+>  - 25-30: helpers that noinstr code calls while RCU is not watching or
+>    before NMI entry: exception_enter(), the thread flag helpers, and
+>    helpers on arm64, powerpc and riscv, including the arm64 stack
+>    unwinder helpers.
+>  - 31: move notrace from inline to __always_inline.
+>
+> To find these helpers, I compared builds with and without patch 31, and
+> listed the functions that become traceable and are called from code
+> without an fentry call (notrace, noinstr, cpuidle, or built without
+> -pg). I did this on x86_64 (gcc), and arm64, powerpc, riscv and s390
+> (clang), both with normal builds and with -fno-inline, so the list also
+> covers helpers that the compiler happens to inline today. For
+> architectures I cannot build here (loongarch, arm, mips, sh, csky,
+> microblaze, parisc, xtensa), I followed the calls from the generic
+> ftrace recursion paths and the arch notrace functions in the source.
+> The remaining untraced callers are noinstr code that calls the helpers
+> while RCU is watching or inside instrumentation_begin()/end(),
+> __schedule(), the TRACE_EVENT() output functions, and code built
+> without -pg.
+>
+> Making the helpers __always_inline changes code generation. vmlinux
+> function bytes change by -2027 (x86_64 gcc, CONFIG_PARAVIRT_XXL), -1176
+> (x86_64 gcc defconfig), -697 (x86_64 clang), +464 (arm64), -714
+> (riscv), +5108 (ppc64le) and -312 (s390). With the whole series, 740,
+> 1467, 1432, 1156 and 1669 more functions are traceable on x86_64
+> (CONFIG_PARAVIRT_XXL, gcc 11.5), arm64, powerpc, riscv and s390
+> defconfigs (clang 22). The compiler now fully inlines a few static
+> functions that it did not inline before, e.g. get_cpuid_mode() on
+> x86_64, so they are no longer traceable, and patch 28 makes the arm64
+> unwind_find_stack() __always_inline.
+>
+> In QEMU, on x86_64 with CONFIG_PARAVIRT_XXL (gcc 11.5) and the whole
+> series, S3 suspend/resume, CPU hotplug and the hibernation snapshot
+> path (there is no swap, so the image is not written) pass with ftrace
+> on all native_* functions; kexec repeated 144 times in 200 seconds
+> passes with ftrace on all functions; and the function and
+> function_graph tracers on the newly traceable functions and on all
+> functions show no warnings. The series builds without warnings for
+> x86_64 (gcc and clang), i386, arm64, riscv, powerpc and s390, and
+> ppc32 compiles. I could not build loongarch, arm, mips, sh, csky,
+> microblaze, parisc or xtensa.
+>
+> Changes v3 =3D> v4:
+>  - Make the helpers __always_inline instead of adding notrace (Peter
+>    Zijlstra, Steven Rostedt). Only __do_trace_##name() is marked
+>    notrace.
+>  - Cover inline helpers in non-tracing headers that ftrace callbacks
+>    call before recursion protection (Masami Hiramatsu): the arch
+>    irqflags helpers, microblaze current_thread_info(), and
+>    in_gate_area_no_mm(). Also function_graph_enter(),
+>    ftrace_graph_is_dead() and arch_ftrace_get_regs() in
+>    <linux/ftrace.h> (Steven Rostedt).
+>  - Add the per-CPU, atomic and local_t helpers used by the BPF paths
+>    and the NMI-safe SRCU readers on arm64, powerpc, loongarch, arm,
+>    mips and sh, the seqcount write helpers used by u64_stats, Tiny
+>    SRCU, the powerpc NMI ftrace state helpers, and the livepatch
+>    instruction pointer setters on powerpc and loongarch.
+>  - Keep <linux/compiler_attributes.h> standalone: define
+>    __always_inline in <linux/compiler_types.h> after notrace, and
+>    define it again for the powerpc boot wrapper (Miguel Ojeda, kernel
+>    test robot).
+>  - Update Documentation/trace/ftrace.rst in patch 31.
+>  - Replace __inline__ on the changed lines (Christophe Leroy).
+>  - Add Reviewed-by from Paul E. McKenney to patch 16. The patch now
+>    uses __always_inline instead of notrace, with the same effect on
+>    this one-line stub.
+>
+> v3: https://lore.kernel.org/all/20261201042201.3199928-1-song@kernel.org/
+> v2: https://lore.kernel.org/all/20261023011049.1164625-1-song@kernel.org/
+> v1: https://lore.kernel.org/all/20261021222255.3124940-1-song@kernel.org/
+>
+> Song Liu (31):
+>   x86/paravirt: Make the native pv_ops helpers __always_inline
+>   x86: Make the CPU state helpers used by resume and kexec
+>     __always_inline
+>   bpf: Make bpf_spin_lock helpers __always_inline
+>   bpf: Make the BPF trampoline helpers __always_inline
+>   bpf: Make the bpf_mem_alloc fast path helpers __always_inline
+>   u64_stats: Make the update helpers used by BPF __always_inline
+>   arm64: Make the percpu and cmpxchg helpers __always_inline
+>   powerpc: Make the atomic and local_t helpers __always_inline
+>   loongarch: Make the atomic and local_t helpers __always_inline
+>   arm, mips, sh: Make the atomic helpers __always_inline
+>   tracepoint: Mark __do_trace_##name() notrace
+>   srcu: Make the fast notrace read-side helpers __always_inline
+>   arm64: Make the preempt count helpers __always_inline
+>   powerpc, csky, mips, sh: Make the current accessors __always_inline
+>   microblaze: Make current_thread_info() __always_inline
+>   rcu: Make the Tiny RCU rcu_is_watching() __always_inline
+>   tracing: Make the tracing_gen_ctx helpers __always_inline
+>   irqflags: Make the arch irqflags helpers __always_inline
+>   ftrace: Make function_graph_enter() and related helpers
+>     __always_inline
+>   powerpc: Make the NMI ftrace state helpers __always_inline
+>   powerpc, loongarch: Make the livepatch IP setters __always_inline
+>   ktime: Make ktime_to_ns() __always_inline
+>   kallsyms: Make the kernel text address checks __always_inline
+>   uaccess: Make pagefault_disable() and pagefault_enable()
+>     __always_inline
+>   context_tracking: Make exception_enter() and exception_exit()
+>     __always_inline
+>   thread_info: Make the thread flag helpers __always_inline
+>   arm64: Make helpers called from noinstr code __always_inline
+>   arm64: Make the stack unwinder helpers __always_inline
+>   powerpc: Make helpers called from noinstr code __always_inline
+>   riscv: Make helpers called from noinstr code __always_inline
+>   compiler_types: Move notrace from inline to __always_inline
+>
+>  Documentation/trace/ftrace.rst             |  6 +-
+>  arch/arm/include/asm/atomic.h              | 43 +++++++-------
+>  arch/arm/include/asm/irqflags.h            | 18 +++---
+>  arch/arm/include/asm/processor.h           |  2 +-
+>  arch/arm64/include/asm/arch_gicv3.h        |  2 +-
+>  arch/arm64/include/asm/cmpxchg.h           | 18 +++---
+>  arch/arm64/include/asm/cpufeature.h        |  6 +-
+>  arch/arm64/include/asm/memory.h            |  2 +-
+>  arch/arm64/include/asm/mmu.h               |  2 +-
+>  arch/arm64/include/asm/percpu.h            | 17 +++---
+>  arch/arm64/include/asm/preempt.h           | 12 ++--
+>  arch/arm64/include/asm/ptrace.h            |  2 +-
+>  arch/arm64/include/asm/stacktrace.h        | 18 +++---
+>  arch/arm64/include/asm/stacktrace/common.h | 24 ++++----
+>  arch/arm64/include/asm/vdso/processor.h    |  2 +-
+>  arch/arm64/include/asm/virt.h              |  4 +-
+>  arch/csky/include/asm/irqflags.h           | 12 ++--
+>  arch/csky/include/asm/thread_info.h        |  2 +-
+>  arch/loongarch/include/asm/atomic-amo.h    | 16 +++--
+>  arch/loongarch/include/asm/atomic-llsc.h   |  8 ++-
+>  arch/loongarch/include/asm/atomic.h        |  8 +--
+>  arch/loongarch/include/asm/irqflags.h      | 14 ++---
+>  arch/loongarch/include/asm/local.h         | 14 ++---
+>  arch/loongarch/include/asm/ptrace.h        |  2 +-
+>  arch/microblaze/include/asm/thread_info.h  |  2 +-
+>  arch/mips/include/asm/atomic.h             |  8 +--
+>  arch/mips/include/asm/irqflags.h           | 14 ++---
+>  arch/mips/include/asm/smp.h                |  2 +-
+>  arch/mips/include/asm/thread_info.h        |  2 +-
+>  arch/parisc/include/asm/irqflags.h         | 14 ++---
+>  arch/powerpc/boot/decompress.c             |  1 +
+>  arch/powerpc/include/asm/atomic.h          | 40 +++++++------
+>  arch/powerpc/include/asm/bitops.h          | 39 +++++++------
+>  arch/powerpc/include/asm/cmpxchg.h         |  5 +-
+>  arch/powerpc/include/asm/current.h         |  2 +-
+>  arch/powerpc/include/asm/entry-common.h    | 38 ++++++------
+>  arch/powerpc/include/asm/ftrace.h          |  8 +--
+>  arch/powerpc/include/asm/hw_irq.h          | 68 +++++++++++-----------
+>  arch/powerpc/include/asm/interrupt.h       |  2 +-
+>  arch/powerpc/include/asm/io.h              | 32 ++++++----
+>  arch/powerpc/include/asm/local.h           | 16 ++---
+>  arch/powerpc/include/asm/plpar_wrappers.h  |  2 +-
+>  arch/powerpc/include/asm/ptrace.h          | 22 +++----
+>  arch/powerpc/include/asm/reg.h             |  4 +-
+>  arch/powerpc/include/asm/rtas.h            | 10 ++--
+>  arch/powerpc/include/asm/synch.h           |  6 +-
+>  arch/powerpc/include/asm/thread_info.h     |  4 +-
+>  arch/riscv/include/asm/cpuidle.h           |  2 +-
+>  arch/riscv/include/asm/irqflags.h          | 14 ++---
+>  arch/riscv/include/asm/processor.h         |  2 +-
+>  arch/riscv/include/asm/vdso/processor.h    |  2 +-
+>  arch/riscv/include/asm/vector.h            |  8 +--
+>  arch/sh/include/asm/atomic-grb.h           |  7 ++-
+>  arch/sh/include/asm/atomic-irq.h           |  7 ++-
+>  arch/sh/include/asm/atomic-llsc.h          |  7 ++-
+>  arch/sh/include/asm/cmpxchg-cas.h          |  2 +-
+>  arch/sh/include/asm/cmpxchg.h              |  2 +-
+>  arch/sh/include/asm/thread_info.h          |  2 +-
+>  arch/x86/include/asm/cpuid/api.h           |  4 +-
+>  arch/x86/include/asm/desc.h                | 21 +++----
+>  arch/x86/include/asm/gsseg.h               |  4 +-
+>  arch/x86/include/asm/io.h                  |  2 +-
+>  arch/x86/include/asm/io_bitmap.h           |  2 +-
+>  arch/x86/include/asm/local.h               |  8 +--
+>  arch/x86/include/asm/msr.h                 |  8 +--
+>  arch/x86/include/asm/paravirt-spinlock.h   |  2 +-
+>  arch/x86/include/asm/paravirt.h            | 20 +++----
+>  arch/x86/include/asm/pgalloc.h             |  2 +-
+>  arch/x86/include/asm/pgtable_64.h          | 10 ++--
+>  arch/x86/include/asm/processor.h           |  2 +-
+>  arch/x86/include/asm/segment.h             |  4 +-
+>  arch/x86/include/asm/special_insns.h       |  8 +--
+>  arch/xtensa/include/asm/irqflags.h         | 14 ++---
+>  drivers/cpuidle/cpuidle-riscv-sbi.c        |  4 +-
+>  include/asm-generic/atomic.h               | 16 +++--
+>  include/asm-generic/irqflags.h             | 10 ++--
+>  include/asm-generic/mmiowb.h               |  2 +-
+>  include/asm-generic/sections.h             |  4 +-
+>  include/linux/bpf.h                        |  8 +--
+>  include/linux/compiler_attributes.h        | 11 ----
+>  include/linux/compiler_types.h             | 18 +++++-
+>  include/linux/context_tracking.h           |  8 +--
+>  include/linux/ftrace.h                     |  8 +--
+>  include/linux/kallsyms.h                   |  2 +-
+>  include/linux/ktime.h                      |  2 +-
+>  include/linux/llist.h                      | 16 ++---
+>  include/linux/mm.h                         |  2 +-
+>  include/linux/percpu-refcount.h            | 12 ++--
+>  include/linux/rcupdate.h                   | 14 ++---
+>  include/linux/rcupdate_trace.h             |  4 +-
+>  include/linux/rcutiny.h                    |  2 +-
+>  include/linux/sched.h                      |  8 +--
+>  include/linux/seqlock.h                    | 16 ++---
+>  include/linux/srcu.h                       | 10 ++--
+>  include/linux/srcutiny.h                   | 12 ++--
+>  include/linux/srcutree.h                   |  2 +-
+>  include/linux/thread_info.h                | 14 ++---
+>  include/linux/trace_events.h               |  6 +-
+>  include/linux/tracepoint.h                 |  4 +-
+>  include/linux/u64_stats_sync.h             | 30 +++++-----
+>  include/linux/uaccess.h                    |  4 +-
+>  kernel/bpf/helpers.c                       | 12 ++--
+>  102 files changed, 532 insertions(+), 490 deletions(-)
+>
+>
+> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+> --
+> 2.53.1-Meta
+>
