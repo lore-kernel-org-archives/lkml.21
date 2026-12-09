@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821101;
-	b=nN/hkO44QHyeRPxtmASrbp+EwMcHY4SNAOjA9OuOdggJgGfdusp92AR8VCaZWmPF/CKS
-	 1qLdRXonQ5J9IrBrLhAKWT3Uousu0APFScXe56b/mn0LWb5fhkIKuCN5Fn90bvEeO0SlH
-	 P63f03FEFrveLUTkf2O336SEgeYVIMLOMTZxNkesZ7LIso+k/svmFX5syZnd7qW2htAqA
-	 +sS6ZIfOo8uHGXzBxRymScbdO7K1jvYcWs+qYJecziCM7uCGm8v0mqjQvmfTZSUSoi/pZ
-	 Md5TCHZAgVWFKj5yKzgJQin0W8MznXuCESWTxL9Qiufz4ckdRAE3MzABSsXFsLNbgEg==
+	t=1796821159;
+	b=BNe97jjVVrCtvk9w9d2AsSXKL+d+oi6nHNjUWga2Lv4LuT2hpo0hQqjIYllVRBrTyiaB
+	 MP90VPcNgXSU3INKh5AbhxT9OfqS7FzpB5nQTj3/k5dOKD5BCRMy+/CTyCtFXnPee3sad
+	 TEtJomT1ijIQBrcXqzwMUtXe6mudm3SQ95dhxm0Jb2yM0EG19k5IHZh1np2NQvASPh2f/
+	 aL8tZtGkFZjwqlBabOoiOAT02BEXDxMX6TSh/CTh0mqg3GGJ2hi6DB/PwbKsfSCupO9g3
+	 ijuGOtpsGbtg3Nb01LYeiPaMYpmxyIxD1zQ5KALTiyU3ACw2XEwpaGzfarVAsSXwKvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821101;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=fTWTU3f+WPIDHkrk0LDJxcgTsa4p6kN8NfGPDQdFd9A=;
-	b=hNQrPMszmqOpQ8rH06Q+S8oR3vWbpXXFYsP05yQ6yQ1T3vfGcuQEml3Pl0iPL0dmB48d
-	 cAeiI0lw2Rnk/BekfEEFuAwElkqpHGEmCipmeD9iPJggigORdUMN+eJXtIc0CLasFVDzx
-	 mTJHPlk83VLZRCPfPHb2dhC46a/OLJgPZgMAg9SPJqz3ZbYlCdLIMDGtdIX9l43oRepVa
-	 A4eyH57kO1/V+z2cF8aPrszizjcu3MhCMIEoKDVXEy2BbfEJe4DzTEV2X/m4d87JLc2RB
-	 KypE7B+2Zcb5eq6RoCMTyGBa+8SfQnFKxrKMg0nLisXdhA/ZInW0AHpb9HwcSJ+VzZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821159;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
+	b=RYROEXYl0MZiDXfPPdz2CtBVxXLKyjGo17Q85Dkd1+9rxWoflUzsmC39vid9zekF2TBV
+	 YWh6fzPn1gpzMrYEjQtAHGeE/6EbuHtftJdXHu5gG3liHVkcWw8p0z11iaARNVBXkOmCy
+	 AtGbz5J3DL6mSYssKqmIUJnQHYIir5xq9DW5NFCntnJuaTbL3Jej5HWunQTgOpDYp3mRx
+	 IPX5kpgP6JIsSx7CCSBMS9wLKm2ac+tw7zG8+6uPUJtv2l/4eM5VzTymJZVELQFiX+16Q
+	 Tx9k9oJbAcgPqHurAttoADEA5C87XhMAGsu5UHE0Zw0S70w2DZh+2SldaoBRL9xkRoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XvDP736f;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pLwKNZGi;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22E1606A338;
-	Wed,  9 Dec 2026 12:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22E1606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBA8606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CBA8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XvDP736f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796821101; x=1828357101;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uj0GCfRmDoQA7IDNXTGvA3ISbZ2TMS1ZDnjVLc8yTpo=;
-  b=XvDP736frk4y5uttwVjJWtcimWTXKnVvt4eRNNUfHkMP9UpArD5B6o+L
-   QwsTgNY0///rG9IRal56FfKe5n4QvvWIVkUT+PB5slrJFqWP8BOP5qSDW
-   CliPTXYmez7TgVT+5wyNn+6hAcESkNUV1B3W67hppDZLNY2IJhAib9h7K
-   MvJsidtVHoaXe/yD6Ett0UrTfuBKr6tATPTlK8JkSGaDfgQIkt1jvuQT+
-   5gvT3rX74UAKL0fvOFNz4dwWFuXZcbl28YMLWWrs2vqJ2+b8m+md/m/xG
-   0RxKQtSMpkFsVbgf337/YTd3QHIdyqi3mVd84dgQsGC30f95ssqPCRhsi
-   A==;
-X-CSE-ConnectionGUID: Do/dBM+bQ5i9DXu0zGA6sg==
-X-CSE-MsgGUID: dWzXVZI0RFWxeTzgpKYR+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="546308"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="546308"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:58:20 -0800
-X-CSE-ConnectionGUID: qJfMmmTjRBab8dwSzucomw==
-X-CSE-MsgGUID: ebCOZLQxTM+gSQ8EPx3PcQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15363637"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa003.fm.intel.com with ESMTP; 09 Dec 2026 04:58:16 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbHFM-000000002pb-0Chh;
-	Wed, 09 Dec 2026 12:58:12 +0000
-Date: Wed, 9 Dec 2026 20:57:22 +0800
-From: kernel test robot <lkp@intel.com>
-To: Damon Ding <damon.ding@rock-chips.com>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v6 3/5] pwm: rockchip: Add support for PWMv4
-Message-ID: <20261209204812.UTEX10EL-lkp@intel.com>
-References: <20261207123026.2491912-4-damon.ding@rock-chips.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pLwKNZGi
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bbe929886dso5819455e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:59:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796821158; x=1797425958; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
+        b=pLwKNZGiUS+vpjAnBJPtC1FuSr/sSuV7HIo83YOyhItW6HRzF8yY2G9+6aPZQ67ISQ
+         DNie02UOk8ukp8WXdzqa0f0K9CYRhOtiQParwWFfR5g+t9tnzQNT6jziFBNJtMTzMx6l
+         tqFR2e/z32T5l/VX+abcf7Yi2mzodQHHVZVchhjvvpnLVWILn3Fy7g+VSeoY9Av+Y20o
+         ZHFrq7t6dcMfjLaqe+KGRVxJQaa7qe86uGlt48ESxFu4f9Q7Be/wI18CstXS1ZoiHVqn
+         z75UkgthbXLw+UslC4CQaOjodxxDjhh54xMzD7aCEZ62yY9E7aErTs6z15nevh/WTEv8
+         azvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796821158; x=1797425958;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
+        b=G3S3FJQ8zdOPlTzo2lkZNOFtdMU8H2wHwSrotFBkNiOhtSs6dvMde+T1Oz10CxN5yW
+         I/YDPToomjiuKV5rjvyk/MHi5V0GvVC/bca0lJWDyaXbL792Y9I+iJnfBzpBHm1lQ2ii
+         2FmLCdQ3sNFYB3z2HZhtjjIvCMKNOSeYvUC8feaPiySoYZn/dQRyfYzXlgRG60ni9hxp
+         5/kJlMUVh+HDcqjw29MQag0BaJ7KCAbuDz2yQziixOaiP2LLac84l0AYgFGGD+D3ZimQ
+         0dc+S2j5kcGLpFPKoeR5GRZAFmZwZsqs4Ytc6yLw299HWJblBk7Zl3OUn4XyEmYjE2vS
+         u2Fg==
+X-Gm-Message-State: APuU4Z8VshTx/fpJgrlfNyzjlOt7MgoJRmigooJUEXrQZmgiMI8GBXMK
+	MyKNBmflDh78j5lJBKO+65Y3p+Cw+c7JbEADFopkaOVswL81JWrTOMsxPKtGsVByPHVCY6k05hm
+	MLgStzXsrRA2NRg2r0io+ZKABHsQx1Da/1urRFhvpI+MVQPyT+VfHlzwyMxYeYX5m6vItowcqmY
+	G2eIYDXYRs/MBhz0eeoqMbRt0ArZPXlPxXdHcyJiV9JckEEycNpLdPhYo=
+X-Received: from wmql22.prod.google.com ([2002:a05:600c:4f16:b0:4b2:3c81:ca])
+ (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:871a:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bc0ed5b4edmr45424105e9.30.1796821157491;
+ Wed, 09 Dec 2026 04:59:17 -0800 (PST)
+Date: Wed,  9 Dec 2026 12:58:37 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,44 +75,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207123026.2491912-4-damon.ding@rock-chips.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209125839.203681-1-smostafa@google.com>
+Subject: [PATCH RESEND v3 0/2] dmaengine: qcom: bam_dma: Fixes for unbind
+From: Mostafa Saleh <smostafa@google.com>
+To: linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, 
+	bartosz.golaszewski@oss.qualcomm.com, Mostafa Saleh <smostafa@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Damon,
+On Lenovo Mini-x Gen 10 (X1P42100 based) I am using VFIO-platform [1]
+to assign the QCE/BAM to VMs.
 
-kernel test robot noticed the following build errors:
+During unbind:
+echo 1dc4000.dma-controller > /sys/bus/platform/drivers/bam-dma-engine/unbind
+echo 1dfa000.crypto > /sys/bus/platform/drivers/qcrypto/unbind
 
-[auto build test ERROR on rockchip/for-next]
-[also build test ERROR on lee-mfd/for-mfd-next robh/for-next linus/master v7.4-rc6 next-20261208]
-[cannot apply to lee-mfd/for-mfd-fixes]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+I see a system reset quite often, looking more into this,
+that seems to be related to runtime PM, with those fixes I don't
+see that anymore.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/dt-bindings-pwm-Add-a-new-binding-for-rockchip-rk3576-pwm/20261207-203022
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git for-next
-patch link:    https://lore.kernel.org/r/20261207123026.2491912-4-damon.ding%40rock-chips.com
-patch subject: [PATCH v6 3/5] pwm: rockchip: Add support for PWMv4
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261209/20261209204812.UTEX10EL-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209204812.UTEX10EL-lkp@intel.com/reproduce)
+[1] https://lore.kernel.org/all/20261024161902.2093581-1-smostafa@google.com/
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209204812.UTEX10EL-lkp@intel.com/
+Changes in v3:
+v2: https://lore.kernel.org/all/20261023101536.3965344-1-smostafa@google.com/
+- Rebase on 7.4-rc1
+- Collect Bartosz Rb
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+Changes in v2:
+v1: https://lore.kernel.org/all/20261020180804.140766-1-smostafa@google.com/
+- Collect Frank Rb
+- Drop call to pm_runtime_dont_use_autosuspend()
 
-ERROR: modpost: drivers/pwm/pwm-rockchip.ko: symbol '__udivdi3' undefined!
->> ERROR: modpost: drivers/pwm/pwm-rockchip.ko: symbol 'clk_set_rate_exclusive' undefined!
-ERROR: modpost: drivers/net/mdio/mdio-cavium.ko: symbol '__delay' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_of_clk_add_hw_provider' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_clk_hw_register' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'of_clk_hw_simple_get' undefined!
+Mostafa Saleh (2):
+  dmaengine: qcom: bam_dma: Take a PM ref at remove()
+  dmaengine: qcom: bam_dma: Do not touch remote BAM in remove()
+
+ drivers/dma/qcom/bam_dma.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1.987.g2ec0ab4260-goog
+
