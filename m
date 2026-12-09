@@ -1,88 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839940;
-	b=x1Km/D5tskK62wqO3uUEXmBfFw9Pda/xgKdcYZX/TyxOaaeHddqZocOq0oTm4dlfKmBp
-	 fi49IWXDfBis8wsO8Q/xDAOjvTpE+VMLVdJ1tbf10UQhiDEcfqeLw30PkI5L1g4z4YmtD
-	 XpyoTz2X63me+J1VNtgHFWX+KCk7aserCBVM1lEbLKQEBFVUao/6+WG+WDw8HuCx1jf54
-	 lAcapQ7Qb3kShK+gkP2F2F4IDZbowsuVU8KNNYuqZsZHnnd+PufMSFAKVu70/WZOKVHdf
-	 fF7mIYUddXeG1Jb9QkcfIZGkz995osiTlPLEp0nsdi87iUFopToB92iKrVsOSA/4VlA==
+	t=1796839966;
+	b=FL6W2g6b8kU+/TyVOUm9EYNb9a73Gm8ucbK9VcEjc40QtAtxKdUVp+JFlPFgtQKi6fNr
+	 wWrTapEKf6k9w1iXc17bbkWy25UJO3TxpnZbROgqonrknnaZk5mjPTLzXYRKtX2na28XP
+	 8LZWY+N9W0Y5lysBAYUJsxzzxKYPG0DcSAwxjLbbCHkeB/6ek9Puz5SjPQBEI0+nTU9OX
+	 k6ZJWcunt/+7O2ZQAFpH/XNj5GrxCRis4HXzmSd4Y8z9JIuDkJqU9CrRx31pWlmK5G6Oz
+	 vP2DS93uFu6KXQwkWohCVJ3aZlbG/4ZdybQxIIUM/e5O+GmIHFmkdIVj6mbE7lM7n4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839940;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=RoMt8NA02y3fdYf4YM3U6/pcJEs6xzFp3SdLP7a57v4=;
-	b=ym6NvenEjfZDrCbMFNHqi8jZSqXJX4lvZ7Hl2FGIkR6ewDSWBaZuFMkuQvr1J5KieDn1
-	 0K7SGE/v030efiJeK1bq5JmC7Jb6XhMBR0HqJk15iQdMsDe9IZQIWgKySwYknI115wTV8
-	 4+d2asrpc5VlX2e2VE9QxOwghjg9NwLtzNmIrkecS9IJLPHzilpbPidm4r3PhfTS68vXU
-	 8rN0Gy29WApzqp+XEtxP85X0R80CbYJKGFjAj8eyZ2/X15UpvUmdN3wk6abJdgv8gC5cs
-	 5mowfUc7d0srtn1ruxSod9bqBdMq6VxH6ybcnGEZaKUYbkZXS3UbV1xI232Wl6B5Enw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839966;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=5qK5nlRtUFXDb8Xjr0iV53E0U9In5q/me2vHMs2o2T8=;
+	b=xAtRc3H2aEAOEHzq0JJR93sWiDbqsuqxBCApkSQyarBO3hUDigb8jMqLvOpy+t6ZZbNu
+	 D8nYgF11UkkwdA4E+ms2/PNBgTM2Do/0yED4ZeEaLaiAErsTan9279oDEUutqRqjq4T6b
+	 P9BJeCKnTanAuPhbUcOoHAEGrT3qEdhhxzNdpqtugcxTwOtEfDxewdosoQxROH8J9+99O
+	 WOA4/tWSp2H66f13REY2BhC8FHISLx96aHb0SxgBRgJJ6KuF0wqPylPUCZwTpPlYtYkFf
+	 HcCpqxetBpkBR8oCrTGS2fNWE7I/XxC+if5p+dNr+gX4UcNLnx45oOP793MzNTb9ahQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z23QmQK/";
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSKA3z30;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D155B606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:12:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D155B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7403F606A31D;
+	Wed,  9 Dec 2026 18:12:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z23QmQK/
-Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f0c72f9a1fso8703185ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:12:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796839939; x=1797444739; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RoMt8NA02y3fdYf4YM3U6/pcJEs6xzFp3SdLP7a57v4=;
-        b=z23QmQK/NF1kI1+kYkDIy7N9pGlWNR+DKL6iistXDfHhUdVuPt7DfYr96spJSoU8Sy
-         94mihQxO04vDTSRsQNhsDiJvT9iC6l/1lmr5na5jFllZNEATCp5RreHSnCLpd8Btu7kv
-         1a4hIie35wHCIq/nBwEYGOqGeebPSzPoHW9gaJMOOGvnJFEmTWscjKNrV0M27uoU9rik
-         wCSLO+osx6rmCfcEDabyp1X6B87EVcGWqqaLEsbWXIJ1/u7J76c4yfwAVU8a38KyJxCZ
-         kxcssgujulnyz6p/861ZQYJCVd7zXQ25ATq8GK2YT3EAw2BxKfoKU5ob0UBsidvOFquQ
-         +cRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796839939; x=1797444739;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=RoMt8NA02y3fdYf4YM3U6/pcJEs6xzFp3SdLP7a57v4=;
-        b=C6Piar/Q9S2sfeCU3Mg/OXsykjWGfIPlxjXdWBeznW0pP+ODZSaKM4wp+ssiaJa1Tn
-         eU2/AyZPgIVP3jbN6z4UTFju+yN+W8Vh07I4GbT++/P42VwJRx0NjimKAsB59e8glYhQ
-         KFrRbCnsbmKQkmeK6iYUnBdptZDfvhrQCkSHn8KBXoTOXoL8k5TqQyXNUhtxzukidZ9+
-         Q50pozX/gopf8Lij7dTtV8ge/Ma7jH5Dp2WOG1qzd7n3PkVSW6zWwqjnKaMRBR/m5Q1W
-         gun+cu9qsTsb72VbxJzOXXQKEoKeql95QuLX5BMqcpBvSEzwec0LFLs3U+oshg5oGWHH
-         xErA==
-X-Forwarded-Encrypted: i=1; AL+hErHH/FSs58cIDVXDPoMTxM3xsyC4I7m8SYHLGwJ0ngJvp+SPGrvzf39+RBqCgRHe/8x1dzaYtiYXJlvDEIw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAqTgCtIWNsYDSsuXmzm3DLelHKER6ekJSoCANB6bvzffKWR+c
-	Z8rFRJjfoEMqFWjxI+vJ16Ol6xhguxCPfHQFBvS7PlNw828pkTFrorIH
-X-Gm-Gg: AZFdTZele7WwX/WhCMA5yl3qpxBbmI3VZi5drpTyaEwoDsK38O+QtRELc26NtJAo0/4
-	Lzk6w4XIXTCuMpdnPmEhNMHht9ZVVFy/aJRGBV8V3B9LPOKPKUTQ6u61WScBzyhTkc2XNsYCJ/k
-	Me7Yz9P+/YMN/gxETbXaHbqC7BqStd61OD2E9JxWoT5ozGB5wmEfjApwEtH6AnJkWxGMKXB0xVZ
-	lMpqWy6Sf1uBfqev42iNNwLwCBJVfDCZCCmobZQr6cZcz4ExRoZccURSwED/qJ95Gzw2kLbKE06
-	DcWVMeB7b5XyeAzNsc8Lx5HGTGMwBdaUC2Itg1UCJ0FfAGptmGYRvkPDe5xOaWqx9ufQk6i8Kmn
-	ZwyKu2DbjgBFPnqm+FuwHOV/qGYGUIjGLAOVzirXi0+R6D78xXrQyhCufQknDYkc7c7Ly4ZlQOS
-	fC1Iqzy4plMidJZVJ049MQw0o04BIA+MIykI5LVWyU1LfVcrSn7prujMwHFKFm2GYNqCfNMTAA/
-	JMDmpDLGaW3mVR3OQ+hon5ZIVJnCa72a7e0SH5kVpqaynBXYqx/7LW7F9e9ZckSuUIot3ibFOFO
-	kmqJ7TpcLdTii3fW/njh/tbqvE69H+LZXWqWNAPWm0vq5MRAI3HIcLIvDfa5D3yl0oS0vImYOys
-	tgPGdXElEvio16IxXgl/OyFhwcBL/6fq8sq7CY2WKc4qmzzNTGKYjMzM0PUBedyc=
-X-Received: by 2002:a17:903:15c7:b0:2ef:e25e:e13c with SMTP id d9443c01a7336-2f42c34a4ccmr38929285ad.5.1796839938939;
-        Wed, 09 Dec 2026 10:12:18 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c58fdsm22260785ad.27.2026.12.09.10.12.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:12:18 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Thu, 10 Dec 2026 05:05:44 +1100
-Subject: [PATCH] mm/damon/ops-common: make active filters follow MGLRU
- accounting
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSKA3z30
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0CE1F0092B;
+	Wed,  9 Dec 2026 18:12:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796839966;
+	bh=5qK5nlRtUFXDb8Xjr0iV53E0U9In5q/me2vHMs2o2T8=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=KSKA3z30tfpbEpmZQCBR051PAbS7YvX68cc9SKbMZ6SqC5rr/X+G9P4JSKTj756+P
+	 +4w9JYuICmBbK5htLnnPevcLnVfVYK9LSH3zhwiZ2BBRYE0RgnuAOIGJsaQUlCFq9Q
+	 YYgIIqEmJr11Z1G6SuDDGc0lPjwuPFmgZzjUGd5sSfDXgQS63xI+dHngx5UwKVWRE3
+	 mCgfBLFE9rY1Xt0Zf68j9KQuvIz3iUBBsEzGZSAAc3XdHvzJx8/mF2xEitl/twcUFU
+	 vPsWjwHfeAygt80jQlOVwy8q9TMIci+c02lcpvTEIVsDXUoRDUPzYI4loqGjtnTIO+
+	 xkJsnwxWry7TQ==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 0E598CE054B; Wed,  9 Dec 2026 10:12:46 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:12:46 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Tejun Heo <tj@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org
+Subject: Re: [PATCH 1/3] rculist: introduce list_next_entry_circular_rcu()
+Message-ID: <8a6a6b63-33a2-48d7-8180-ad8e5fb8a216@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <axlw_LXTGRZynZLK@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,98 +63,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-mm-damon-active-filter-mglru-v1-1-b58d16ab3f76@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6DIBCF4Vcxs+6kXlJa+ypNF4ADTiNoQEkT4
- 7sX6vI/Ofl2iBSYIjyrHQIljjz7HM2lAj1Kbwl5yA1t3YqmbWp0DgfpZo9Sr5wIDU8rBXR2Chv
- 2qhN1d+u1uD8gE0sgw98//3qfHTf1Ib0WszyUjIQqSK/HMjl3PSVjMfVwHD9ZmztqoQAAAA==
-X-Change-ID: 20261210-mm-damon-active-filter-mglru-9b360359c678
-To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Enze Li <lienze@kylinos.cn>, sashiko-reviews@lists.linux.dev, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Kairui Song <kasong@tencent.com>, sashiko-bot@kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Randy Dunlap <rdunlap@infradead.org>, Yu Zhao <yuzhao@google.com>, 
- damon@lists.linux.dev, linux-doc@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axlw_LXTGRZynZLK@redhat.com>
 
-Both the active probe filter and the DAMOS active filter test PG_active.
-MGLRU clears that bit when it adds a folio to a generation, so both
-filters miss folios that MGLRU counts as active.
+On Wed, Dec 09, 2026 at 04:17:16PM +0100, Oleg Nesterov wrote:
+> Add list_next_entry_circular_rcu(), an RCU-safe version of
+> list_next_entry_circular(). The next patch will add a user.
+> 
+> Signed-off-by: Oleg Nesterov <oleg@redhat.com>
 
-Use the same reference count test as MGLRU's active page accounting for
-folios on a generation list and use PG_active for folios on the classic
-LRU. Test list membership, generation and references in one flags
-snapshot so a runtime LRU switch cannot mix the two representations.
-Skip isolated folios, which can retain PG_active for putback.
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
-Reported for the active probe series:
-Link: https://lore.kernel.org/r/179649087812.104716.470941636811035781.b4-reply@b4
+My guess is that you would like this one to go with the other two rather
+than via the RCU path.
 
-Depends on MGLRU-FG v9 in mm-unstable.
----
- mm/damon/ops-common.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+							Thanx, Paul
 
-diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-index adbdba6dc6da..da63f23ad1e1 100644
---- a/mm/damon/ops-common.c
-+++ b/mm/damon/ops-common.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/hugetlb.h>
- #include <linux/migrate.h>
-+#include <linux/mm_inline.h>
- #include <linux/mmu_notifier.h>
- #include <linux/page_idle.h>
- #include <linux/pagemap.h>
-@@ -373,6 +374,20 @@ bool damon_folio_young(struct folio *folio)
- 	return accessed;
- }
- 
-+static bool damon_folio_active(const struct folio *folio)
-+{
-+	unsigned long flags = READ_ONCE(*const_folio_flags(folio, 0));
-+
-+	/* An isolated folio can retain PG_active for putback. */
-+	if (!(flags & BIT(PG_lru)))
-+		return false;
-+#ifdef CONFIG_LRU_GEN
-+	if (lru_get_gen_flags(flags) >= 0)
-+		return lru_refs_is_active(lru_get_refs_flags(flags));
-+#endif
-+	return flags & BIT(PG_active);
-+}
-+
- bool damos_folio_filter_match(struct damos_filter *filter, struct folio *folio)
- {
- 	bool matched = false;
-@@ -384,7 +399,7 @@ bool damos_folio_filter_match(struct damos_filter *filter, struct folio *folio)
- 		matched = folio_test_anon(folio);
- 		break;
- 	case DAMOS_FILTER_TYPE_ACTIVE:
--		matched = folio_test_active(folio);
-+		matched = damon_folio_active(folio);
- 		break;
- 	case DAMOS_FILTER_TYPE_MEMCG:
- 		rcu_read_lock();
-@@ -596,7 +611,7 @@ bool damon_ops_filter_match(struct damon_filter *filter, struct folio *folio)
- 			matched = false;
- 			break;
- 		}
--		matched = folio_test_active(folio);
-+		matched = damon_folio_active(folio);
- 		break;
- 	default:
- 		break;
-
----
-base-commit: adde64498788d76116b75a020aa7c0f8a58327f6
-change-id: 20261210-mm-damon-active-filter-mglru-9b360359c678
-
--- 
-Aveline Noir <jm5905938@gmail.com>
-
+> ---
+>  include/linux/rculist.h | 22 ++++++++++++++++++++++
+>  1 file changed, 22 insertions(+)
+> 
+> diff --git a/include/linux/rculist.h b/include/linux/rculist.h
+> index e3bc44225692..b50175d07709 100644
+> --- a/include/linux/rculist.h
+> +++ b/include/linux/rculist.h
+> @@ -422,6 +422,28 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
+>   * See list_first_or_null_rcu for an alternative.
+>   */
+>  
+> +/**
+> + * list_next_entry_circular_rcu - get the next element in list
+> + * @pos:	the type * to cursor.
+> + * @head:	the list head to take the element from.
+> + * @member:	the name of the list_head within the struct.
+> + *
+> + * Wraparound if pos is the last element (return the first element).
+> + *
+> + * This primitive may safely run concurrently with the _rcu list-mutation
+> + * primitives such as list_add_rcu() as long as it's guarded by rcu_read_lock(),
+> + * @head cannot become empty, and @pos is on @head or removed only via
+> + * list_del/replace_rcu() within the same RCU critical section.
+> + */
+> +#define list_next_entry_circular_rcu(pos, head, member)			\
+> +({									\
+> +	const struct list_head *__head = (head);			\
+> +	struct list_head *__next = READ_ONCE((pos)->member.next);	\
+> +	if (__next == __head)						\
+> +		__next = READ_ONCE(__head->next);			\
+> +	list_entry(__next, typeof(*(pos)), member);			\
+> +})
+> +
+>  /**
+>   * list_first_or_null_rcu - get the first element from a list
+>   * @ptr:        the list head to take the element from.
+> -- 
+> 2.55.0
+> 
+> 
