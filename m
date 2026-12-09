@@ -1,109 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796852183;
-	b=UF7X2m2bGNNNijEMiG3/jEjPFMecXjbmqARk3RlHCMKhIWx0oJaPbi84FCKwxGokwMd6
-	 3QtBW66hZijGDuSkZXNBRYra/XM/AQzmHF1mLP0JMUNdTFHVr9YadvVUV4X0F3vERBWv6
-	 uC2n2UFzXFzB/pKvUhQCQlNhjQ7AfR61M2EhqZEdSUgt5Ied5lTRTtSSA0HTYOJprVReF
-	 EKKSCImZB+sZzac/VIKVIGcDejSNrlGx6GTUzlPq9hHrOfwmcKVNUbflQ44M1HtoD/Y4E
-	 iqbx96fhqW5c3WHmbCboNtaM0N8cE3MVGD6uj64xMQ0tnUimxhUtGMKSgddXqvv93Xg==
+	t=1796852248;
+	b=yY/TbSVlmTf1tPFVvHe4AjWhRFu9DLQUPLr3Lyu400OsWX6+nvDVwp0E2hB0wZZLh6Dp
+	 orHSz5bkxWuxYZo/KKEksOXRUpvXzfD9/OvmUZVR6vY8fjR9v0pJNFABxGFDi6TaUsIWR
+	 yhxI5C2jVg6f7EOyAZyjYpBrYomojj8Ffo+4Ut0mRGEiv3NaY2DmhmZ4pJ3wI7fUP/B/w
+	 tGcB9EKPqJ5PsWe8GKszMY6tTlEctrTVYMODBikXS0vWW7OZUw99cTInj5VXSUp/FaQkV
+	 wd08NFpyw577A9mk3YaJRLqO2jpk48RN3uEvgruBhMeAbRnKmnpwrju8HGBJtAKLJng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852183;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=udczMICCdVf9PDnQJUs9R7d2whM1qe5SXu1mQdyQa7g=;
-	b=2fZbcnQs3zEr3Wou3Wimcc06lwXrI0A3cL9RN24hclCy57bboK4XhASLqARSwYpVZxFK
-	 LnDujyCK5F142fa2Drdk8djXKfrW0mX+JnpIWqVcIrUiiKzooUb7tlgmbYONUrk0UgdUk
-	 46QfhuYxU6K9bvCNd0kaOqZeRpMZtI1by/m/SxWqeva6pzwJmt2UTWV3rK2UgCRexpCC/
-	 XmtQLV/Nenl7pGOwGGy/gy8m3LygYf1C7ummXYx8LynuWojOd9OI5AJ+Iw70BkI+seG79
-	 uOOFu/hmnJcSXkf/MkBrDOynYpf98gzn5LhSYtoE5fsEEBoBD4fGArGNsc+nI4hLkwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852248;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=gXwU08ysulykI2tpHQVSwqRheuMXPLObpw7VYXBaDgU=;
+	b=ag/WIJoFjDq2cpdveXjQFismuzflfnn8qBCZ2/2alSQgkzarDE1S1lEIgVuZyuWFcBB0
+	 deM5kmr5zpRrm0f7cQm/2jBv/TCrz+ePGrLA0tW6uYNOOybYn973xRCBGEsbNu2td2260
+	 bDecV+Jx+sZ6OW2VtBf28AyYyK+Iuq9z3qlzTFgz79Uz7UZpq3VQvZj90iqw1nsiJoMM9
+	 RSY9edGENeNc086J9+1Cq+w2HgsqkoDjJuMJrJirf3sns38f6YptTJYkJmq5s3lwiRAaq
+	 ddIdAzAw/giCUM2n/zWjr5cuCdBCCewUbjg3TdGs9DCSIzdw4PsusrsO09B7jN34UGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RHQgy7L;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=V4xrzM7k;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="tePVX/fH";
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B17606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:36:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B17606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77464606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:37:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77464606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RHQgy7L
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55b2b09e44so32405266b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 13:36:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796852180; x=1797456980; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=udczMICCdVf9PDnQJUs9R7d2whM1qe5SXu1mQdyQa7g=;
-        b=0RHQgy7LptlP+i1mDLQQBJdbCcDoSsThV10J6ts0OyxBa+EaOUS1voV79HwTmkz7Nz
-         sq7N0Qa9is/8q8Wsi/VxhkCIiWX6c8Va0qxtkbabSwT9UAOtTOi5i3K5AeeATNdmJC0W
-         nY5DFLIGzKiDuu2z0sI+UWV86fpZU2nAQzsckBOdoyW3XNhMHVIqfxYvTI9PCGdycgwZ
-         V2tPDPzkRpHzRkr6drqaWV1n0ix0Lq9dUsvD6S2kHDzS2HhkvPsILRmSNH6/X1JpGYYN
-         +0kCPry7HJR/Kmmuh1U7iBJaV7EQ/B84upXeYFj2brhDEBnikJapjcyRhcFDCZtKov3Z
-         NItQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796852180; x=1797456980;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=udczMICCdVf9PDnQJUs9R7d2whM1qe5SXu1mQdyQa7g=;
-        b=zL0PCUpfGxqsLn0bVqFRz46nT3Pbf8m7Z9mtLF5eNY3APMEFThg4eNpOV+BiEacCa/
-         Qtz4hSSAaIZOU9hVLaMIk2x1jVQVtlf9OKQ92F00r/kCOluZWlY5L66qwOesbfoFczF1
-         ExShEz2nn1P19KYw5VFQHhDT0N63zc0lqLyMXodt6YzOn/xR/fGawU8zXVVKeQiEGA4m
-         LcJdneSuc8R/qvVZJZlk3kWjmaVi8na+UWJP9Q11sHeMuDCVWnkGfseZhtZlEPPnphIR
-         SXePkVZSYAvevi+wtIphbxsZ4Arkoi8tUDOqoHWpyoBXt3OymyMBRgEfXOKNCB4Yh+y4
-         VIWA==
-X-Forwarded-Encrypted: i=1; AL+hErG7g1gUXOAjYAU9El/riXAf58aTcRINnz+LDIcNKWqhIZg96BnZmUPpxpA+LESurXA7Klvyg7rgaOa2rKQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8Ua3IauIKOPIGuxQM30yygwiyNFi9+LEiLAYKl6jPBdH1/myY
-	1HfZiXg0fmzJUZqeQNNauAbWA2SEbdiMzAPWK8bNEMtIZEYOvOnZPujs
-X-Gm-Gg: AZFdTZePf2o5ClORbT5Uoze+b+7T9fCFlimFYUn7II/v898CiIWuTN9pMFUo8y/mU26
-	wLKtp3F9m6ld9svczt5kHVJFQYZGb0ZBnO56Vd+BejCZy0KpeWzxQ1bVEGKbFnUza0ZrWnm4mBy
-	CqRJRG4MsKP5luwo3TA+xgPsnp13a+vVZydJytX6f6XJGtDhoOY8BX/yokOxdCNEGM0J8QVbEqM
-	+k91mx+PimtDWDOm8mYkSvigLJQOt27vVR67DjvucB4+CxvlLAUKY48NC1712jOibZdzdV7VrhX
-	rV8KsCliF7gKum6NXRJiw+DM8E70GSbvViHICDghNhEEFiX/cbNJ4blPfRXEA/wygSw/5d9yJg+
-	Nh/UkEbMYB4BHaCugciszhHEHj8z+iZqBS4l6vcsapEda+OT4oImlbH9DbHf8yeM3+yydlAnGFP
-	c1rCqnC44t3h1MTUBMmbSrkQKscxvAOefgWK9Cjm/DKLsZbmSSeETomMo4oFA3pnQsw6VetnjVl
-	oB0ZywH+3s2rV2mzn9V1Ss4/Ff4htP5XXq3P+vanDuYYUcn0eD1mVZrU3g1uytBh0rfvvb30o4B
-	BBedbncK3YznTQihz4V/5QryshKnFl7325G+bOmML3V7/rIwDaXkyvNca0imFwAylP8zvAb4IXQ
-	g3Ctch3NBRKQ55BamJUA=
-X-Received: by 2002:a17:907:7ba4:b0:c42:e6c8:e494 with SMTP id a640c23a62f3a-c559610a8bcmr309579766b.37.1796852180369;
-        Wed, 09 Dec 2026 13:36:20 -0800 (PST)
-Received: from localhost (ip-084-119-181-099.um24.pools.vodafone-ip.de. [84.119.181.99])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c10919sm112973266b.47.2026.12.09.13.36.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:36:20 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: netdev@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH net-next v2 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-Date: Wed,  9 Dec 2026 22:35:40 +0100
-Message-ID: <20261209213540.409737-5-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209213540.409737-1-wafgo01@gmail.com>
-References: <20261209213540.409737-1-wafgo01@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=V4xrzM7k;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tePVX/fH
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.stl.internal (Postfix) with ESMTP id EBCC31D000F8
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:37:26 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Wed, 09 Dec 2026 16:37:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796852246;
+	 x=1796938646; bh=gXwU08ysulykI2tpHQVSwqRheuMXPLObpw7VYXBaDgU=; b=
+	V4xrzM7kBZZWACzgIx01KwYdWTZhKkSinAXOpOKUHZnLwW5kBQWHpHzr6rp4ws4F
+	1m4F4LBdhyKi7L3A4QC9XAZ4sowcZLvD78GGSbzcK5j3ODc/tLn24o3f8ZqsfmpQ
+	JtItCcbxRRDStTGUP7fZ09yA1NxE9jD9Cv86vxfjLCgitZhLjI8N1wN//ZjIdYup
+	Nrq78jXKzrgczBvntQt4RC0b8hB2t5cOwVxs2o+obCTv8v7FEq/uCnuKPXe968oV
+	KSutQJ5DPTxqGz1gbNohhRoj87Ih08hO4oYipHeSdSFNBuNiIYqBP0F98uhPn0Y1
+	SYnM65UkW9Fki6ArfJ2Y8Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796852246; x=
+	1796938646; bh=gXwU08ysulykI2tpHQVSwqRheuMXPLObpw7VYXBaDgU=; b=t
+	ePVX/fHIP6qzOrom9gwcdjr4KTNuuX4hjSWk6iGHNvvXiCDwZkbiVn63CxD4mGkS
+	+uGn9PJ5lauagKMkD9qrtmPGOIoRxY1WrhvyDuOs7+z8tZ2CDKvDcl/Fy1582lm5
+	NkHutUY4kwj7fC5XeX1ED+vZtAh5O7HHNybvDN7c8lObZqThRa9hnQ2IHwCaLg+W
+	oFOMYAP4VBmTSokb4ENFXzGNcGKsNYpOKn1AOkI+eaTL2zrjBJuFAn+lcwcZvvUY
+	2lyAtvI6J3mFWL/RPzEzmG+HnMraCy0MaCLQ4mPbkCtQkX6hcIHFDeecKmxABsu6
+	r5+b2XsBVx+CSiKqJJmfg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796852246; d=fastmail.com;
+	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:RW4ejMtl8Vz1cULHRoIqRNjfzY2yImjzr2D3Zl5vO5YZAWk
+	k6MmuJr6c7QqWYPbtJxVCo510MAJHLtrI4VTNhYlW3BMiGo9/yWVnDO1cOgsKpuO
+	1jC5hP+viBqVHgaXfyR2oeqL3s+YLiAQhwAysouH8v7HbyUx+4GglcdJVf2KXWlj
+	UqDshufk79wc0P+r41XaxilizdSYO/x3LRO/ZmlZJdzLnS2KgznVwj5wsXZwdW+4
+	Q2cM2g0J3OubAF729vBCpCSzRRoK0PyKEW0DaAEyUsAXuW4goSMp+vTRad70hQoh
+	htTpzFpEeyrCshT/TrWVHvKQQu9zIapx8w6vQuQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:N8ivQh5JW3hfY4gLgUcbnVbw+7tTMGPXZBcp5Zc0fP4=:yyBErDZznOdtGjYGwTOEMxlNm6OIZjHHSEbXUsVPesg=;
+X-ME-Sender: <xms:FcoZa4D9WLT_2VMD0XIM4nJL5oHQywOeFSU3Uc-bONjWxf6xPVUgaA>
+    <xme:FcoZa4X9xEjLDE2-TK9KtMdrpGRw1T7R4lYHOjj8fQsdyVKn7N_cZgt5mjLBNsRkm
+    0_7LmYnjLSe7-ii6UNJUPmpOJGtp7Mp7pantzdPOGX0sNMfTmePEl7U>
+X-ME-Received: <xmr:FcoZa2ClgrHgsTpidNQ_TyeZAl2Iv2v8pokJgAR_XkUgkMerFhdboCcKFAsQkycuPv33RFl4_iqtUSyUaLI>
+X-ME-Proxy-Cause: dmFkZTFLqOv9Q+N/BhXG5DPIZcnHHbZnOMQGBu1bVA4E9kuTi6bvkJdXMOQBhwkcA36QOm
+    kGnHIUVbizxgfRhxgI1dmFRK2GAEyFxh/Hncw/H1C4b/ZA6C8g0Ti+V6011J5B9HUwl5bb
+    MvkLgzhqGHp/yz9gSd4Z+zAo4tBoKcRrndf3esXNdXM/ec9B67poiaqpXh66vJu96RY8t1
+    rlOl56DhSg9i+D4/gr14LcORQhcCPmgMuj8vwYdYSrlHyDjilDl3vBwcELNfkW5y9ukZfa
+    +l2M405J9fHE4GQh74V8QzXAasrTEqG+xiAgLTLGGXah5T8pbZtF2Zz2FFJOctJBi8MjQH
+    m7/eNKFtalMW/KxLVbsTZZaWu7WAEs/SOdL3VLfHTvqeYLVuzI+fGH1gdKxUHY088anWhP
+    BRjalnpMeXzwxOfkhDY0WHQg8De53Awpk82l3kiV6aJeP01saR45aWAhBBIWYJMpYHos8m
+    ZLHhQxxE22GT4MQCCOmAeKmpZzT6hDGqF2j+lY6JFGTeqNyS9Js7w5yOGxSYuyeMtmT2gF
+    uG0CFOnEPVbihuNOc+r9lFfCy5EO13sJKCj9jETUJhAmBYDHEgWBgW6ogj+JMVQUAgvcJJ
+    YGHIqt77M8rmtL6OPWoXn+sp8HMKkhEuPftpBAf+xl3C55ars8oD/KRTcXdg
+X-ME-Proxy: <xmx:FcoZa7_3SvhmvsNgCXc7Y9eFT0tRhX0sPHzUJjGZoG9wOGO4V_YZ2w>
+    <xmx:FcoZa9EpgKCoD6lHFc8T20kUgipJgxz8724NctqITqdJWw9oNLEDSg>
+    <xmx:FcoZa5N6_GGrQ52wo9U5YqjNSW3ijtDTb_WaNrWRzZQjfn4dt0MGUw>
+    <xmx:FcoZa3fVNqto-pAQxfAYiw0_SZDEbV1xdeiQPhl0DD-EEKSW_Usf2Q>
+    <xmx:FsoZa4Ebo00DcM5ODY73l5HjQsX58_FeWwI3BtYGHvv_bksAoZsp2GAe>
+Feedback-ID: i80b64ba7:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 16:37:25 -0500 (EST)
+Date: Wed, 9 Dec 2026 13:37:25 -0800
+From: Juanlu Herrero <juanlu@fastmail.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
+ syncs
+Message-ID: <axnJ4HOc_uKPQ21V@devvm8761.dkl0.facebook.com>
+References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
+ <CGME20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59@eucas1p2.samsung.com>
+ <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
+ <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
+ <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,279 +130,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
 
-The IMP port of BCM53134 is a SerDes. Until now it worked only
-because CFE did set it up. After a switch reset it is in default
-mode and no traffic passes.
+On Wed, Dec 09, 2026 at 02:38:09PM +0000, Robin Murphy wrote:
+> On 09/12/2026 8:11 am, Marek Szyprowski wrote:
+> > On 05.12.2026 00:07, Juanlu Herrero wrote:
+> > > Partial syncs may search many hash buckets. Track a conservative size
+> > > bound per bucket and skip those unable to contain the requested range.
+> > > 
+> > > The bound grows on insertion and resets when the bucket empties; ordered
+> > > map/sync/unmap lifetimes keep it conservative. Bucket locking orders
+> > > updates even when later insertions do not change the bound.
+> > > 
+> > > Use the full lookup for overflowing ranges and retry failed searches
+> > > that skipped buckets to preserve diagnostic selection.
+> > > 
+> > > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+> > > ---
+> > >   kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
+> > >   1 file changed, 47 insertions(+), 9 deletions(-)
+> > > 
+> > > diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
+> > > index f5605ac800fbe..e9d72e7dc5e82 100644
+> > > --- a/kernel/dma/debug.c
+> > > +++ b/kernel/dma/debug.c
+> > > @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
+> > >   struct hash_bucket {
+> > >   	struct list_head list;
+> > >   	spinlock_t lock;
+> > > +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
+> > > +	unsigned long max_entry_size;
+> > 
+> > This should be u64 probably to match the type of entry->size.
+> > 
+> > 
+> > >   };
+> > >   /* Hash list to save the allocated dma addresses */
+> > > @@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
+> > >   						   struct dma_debug_entry *ref,
+> > >   						   unsigned long *flags)
+> > >   {
+> > > -
+> > >   	struct dma_debug_entry *entry, index = *ref;
+> > > +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
+> > >   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
+> > > +	/*
+> > > +	 * Wrapped ranges and misses after skipping buckets need the full
+> > > +	 * lookup to preserve diagnostic selection.
+> > > +	 */
+> > > +	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
+> > > +	bool skipped = false;
+> > > +
+> > > +retry:
+> > > +	entry = __hash_bucket_find(*bucket, ref, containing_match);
+> > > +	if (entry)
+> > > +		return entry;
+> > > +	put_hash_bucket(*bucket, *flags);
+> > > -	for (int i = 0; i < limit; i++) {
+> > > +	for (int i = 1; i < limit; i++) {
+> > > +		unsigned long max_entry_size;
+> > > +
+> > > +		index.dev_addr -= (1 << HASH_FN_SHIFT);
+> > > +		*bucket = &dma_entry_hash[hash_fn(&index)];
+> > > +		if (use_bound) {
+> > > +			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
+> > > +			if (max_entry_size < ref->size ||
+> > > +			    max_entry_size - ref->size < min_offset) {
+> > > +				skipped = true;
+> > > +				goto next;
+> > > +			}
+> > > +		}
+> > > +
+> > > +		*bucket = get_hash_bucket(&index, flags);
+> > >   		entry = __hash_bucket_find(*bucket, ref, containing_match);
+> > >   		if (entry)
+> > >   			return entry;
+> > > -		/*
+> > > -		 * Nothing found, go back a hash bucket
+> > > -		 */
+> > >   		put_hash_bucket(*bucket, *flags);
+> > > -		index.dev_addr -= (1 << HASH_FN_SHIFT);
+> > > -		*bucket = get_hash_bucket(&index, flags);
+> > > +next:
+> > > +		min_offset += 1ULL << HASH_FN_SHIFT;
+> > >   	}
+> > > +	*bucket = get_hash_bucket(ref, flags);
+> > > +	if (skipped) {
+> > > +		index = *ref;
+> > Nit: Can we avoid starting the retry from the same bucket that has been
+> > already checked during the first, failed scan here?
+> 
+> Hmm, in fact maybe it's simpler not to view it as a conditional "retry" at
+> all, just an effective reordering of the search - we do one pass scanning
+> just the buckets for which size <= max_entry_size, then a second pass
+> scanning just the buckets for which size > max_entry_size, and in the normal
+> case we simply expect to have found something and returned early before even
+> getting to that second pass.
+> 
+> Thanks,
+> Robin.
+> 
+> > > +		min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
+> > > +		use_bound = false;
+> > > +		skipped = false;
+> > > +		goto retry;
+> > > +	}
+> > >   	return NULL;
+> > >   }
+> > > @@ -382,14 +415,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
+> > >   			    struct dma_debug_entry *entry)
+> > >   {
+> > >   	list_add_tail(&entry->list, &bucket->list);
+> > > +	if (entry->size > bucket->max_entry_size)
+> > > +		WRITE_ONCE(bucket->max_entry_size, entry->size);
+> > >   }
+> > >   /*
+> > >    * Remove entry from a hash bucket list
+> > >    */
+> > > -static void hash_bucket_del(struct dma_debug_entry *entry)
+> > > +static void hash_bucket_del(struct hash_bucket *bucket,
+> > > +			    struct dma_debug_entry *entry)
+> > >   {
+> > >   	list_del(&entry->list);
+> > > +	if (list_empty(&bucket->list))
+> > > +		WRITE_ONCE(bucket->max_entry_size, 0);
+> > >   }
+> > >   /*
+> > > @@ -1072,7 +1110,7 @@ static void check_unmap(struct dma_debug_entry *ref)
+> > >   	}
+> > >   #undef DMA_ATTR_UNMAP_VALID
+> > > -	hash_bucket_del(entry);
+> > > +	hash_bucket_del(bucket, entry);
+> > >   	put_hash_bucket(bucket, flags);
+> > >   	/*
+> > > 
+> > Best regards
+> 
 
-The SerDes is the same block as on Northstar Plus, but it is reached
-through the port 4 MII page and has only one lane. Use the existing
-b53_serdes PCS for it in the MDIO driver and add the 53134 specific
-setup from the vendor driver: set DETECT2P5_CTRL, put the SerDes in
-fiber mode, force 2.5G and restart the PLL sequencer. Check that the
-PLL locks.
+Thanks to both of you for the feedback and I will incorporate it in v3!
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
----
- drivers/net/dsa/b53/Kconfig      |  4 +-
- drivers/net/dsa/b53/b53_mdio.c   | 24 +++++++++
- drivers/net/dsa/b53/b53_serdes.c | 88 +++++++++++++++++++++++++++++---
- drivers/net/dsa/b53/b53_serdes.h | 24 +++++++++
- 4 files changed, 133 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
-index 915008e8eff5..2008aeabade0 100644
---- a/drivers/net/dsa/b53/Kconfig
-+++ b/drivers/net/dsa/b53/Kconfig
-@@ -21,6 +21,7 @@ config B53_SPI_DRIVER
- config B53_MDIO_DRIVER
- 	tristate "B53 MDIO connected switch driver"
- 	depends on B53
-+	depends on B53_SERDES || !B53_SERDES
- 	help
- 	  Select to enable support for registering switches configured through MDIO.
- 
-@@ -46,4 +47,5 @@ config B53_SERDES
- 	depends on B53
- 	default ARCH_BCM_NSP
- 	help
--	  Select to enable support for SerDes on e.g: Northstar Plus SoCs.
-+	  Select to enable support for SerDes on e.g: Northstar Plus SoCs
-+	  and the BCM53134 IMP port.
-diff --git a/drivers/net/dsa/b53/b53_mdio.c b/drivers/net/dsa/b53/b53_mdio.c
-index fc1ce57a80a3..3fd1abc5985f 100644
---- a/drivers/net/dsa/b53/b53_mdio.c
-+++ b/drivers/net/dsa/b53/b53_mdio.c
-@@ -26,6 +26,7 @@
- #include <net/dsa.h>
- 
- #include "b53_priv.h"
-+#include "b53_serdes.h"
- 
- /* MII registers */
- #define REG_MII_PAGE    0x10    /* MII Page register */
-@@ -268,6 +269,16 @@ static int b53_mdio_phy_write16(struct b53_device *dev, int addr, int reg,
- 	return mdiobus_write_nested(bus, addr, reg, value);
- }
- 
-+#if IS_ENABLED(CONFIG_B53_SERDES)
-+static u8 b53_mdio_serdes_map_lane(struct b53_device *dev, int port)
-+{
-+	if (dev->chip_id == BCM53134_DEVICE_ID && port == B53_CPU_PORT)
-+		return 0;
-+
-+	return B53_INVALID_LANE;
-+}
-+#endif
-+
- static const struct b53_io_ops b53_mdio_ops = {
- 	.read8 = b53_mdio_read8,
- 	.read16 = b53_mdio_read16,
-@@ -281,6 +292,11 @@ static const struct b53_io_ops b53_mdio_ops = {
- 	.write64 = b53_mdio_write64,
- 	.phy_read16 = b53_mdio_phy_read16,
- 	.phy_write16 = b53_mdio_phy_write16,
-+#if IS_ENABLED(CONFIG_B53_SERDES)
-+	.phylink_mac_select_pcs = b53_serdes_phylink_mac_select_pcs,
-+	.serdes_map_lane = b53_mdio_serdes_map_lane,
-+	.serdes_link_set = b53_serdes_link_set,
-+#endif
- };
- 
- #define B53_BRCM_OUI_1	0x0143bc00
-@@ -342,6 +358,14 @@ static int b53_mdio_probe(struct mdio_device *mdiodev)
- 
- 	dev_set_drvdata(&mdiodev->dev, dev);
- 
-+	/* The SerDes setup needs to know the chip */
-+	if (b53_switch_detect(dev))
-+		return dev_err_probe(&mdiodev->dev, -EINVAL,
-+				     "failed to detect switch\n");
-+
-+	if (dev->chip_id == BCM53134_DEVICE_ID)
-+		b53_serdes_init(dev, B53_CPU_PORT);
-+
- 	ret = b53_switch_register(dev);
- 	if (ret)
- 		return dev_err_probe(&mdiodev->dev, ret,
-diff --git a/drivers/net/dsa/b53/b53_serdes.c b/drivers/net/dsa/b53/b53_serdes.c
-index 7460122f6abc..8fd00f90bb7c 100644
---- a/drivers/net/dsa/b53/b53_serdes.c
-+++ b/drivers/net/dsa/b53/b53_serdes.c
-@@ -7,6 +7,7 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/bitfield.h>
- #include <linux/delay.h>
- #include <linux/kernel.h>
- #include <linux/phy.h>
-@@ -22,19 +23,31 @@ static inline struct b53_pcs *pcs_to_b53_pcs(struct phylink_pcs *pcs)
- 	return container_of(pcs, struct b53_pcs, pcs);
- }
- 
-+static u8 b53_serdes_page(struct b53_device *dev)
-+{
-+	/* The BCM53134 IMP SerDes is reached through the port 4 MII page */
-+	if (dev->chip_id == BCM53134_DEVICE_ID)
-+		return B53_PORT_MII_PAGE(4);
-+
-+	return B53_SERDES_PAGE;
-+}
-+
- static void b53_serdes_write_blk(struct b53_device *dev, u8 offset, u16 block,
- 				 u16 value)
- {
--	b53_write16(dev, B53_SERDES_PAGE, B53_SERDES_BLKADDR, block);
--	b53_write16(dev, B53_SERDES_PAGE, offset, value);
-+	u8 page = b53_serdes_page(dev);
-+
-+	b53_write16(dev, page, B53_SERDES_BLKADDR, block);
-+	b53_write16(dev, page, offset, value);
- }
- 
- static u16 b53_serdes_read_blk(struct b53_device *dev, u8 offset, u16 block)
- {
-+	u8 page = b53_serdes_page(dev);
- 	u16 value;
- 
--	b53_write16(dev, B53_SERDES_PAGE, B53_SERDES_BLKADDR, block);
--	b53_read16(dev, B53_SERDES_PAGE, offset, &value);
-+	b53_write16(dev, page, B53_SERDES_BLKADDR, block);
-+	b53_read16(dev, page, offset, &value);
- 
- 	return value;
- }
-@@ -46,8 +59,10 @@ static void b53_serdes_set_lane(struct b53_device *dev, u8 lane)
- 
- 	WARN_ON(lane > 1);
- 
--	b53_serdes_write_blk(dev, B53_SERDES_LANE,
--			     SERDES_XGXSBLK0_BLOCKADDRESS, lane);
-+	/* The BCM53134 SerDes has only one lane */
-+	if (dev->chip_id != BCM53134_DEVICE_ID)
-+		b53_serdes_write_blk(dev, B53_SERDES_LANE,
-+				     SERDES_XGXSBLK0_BLOCKADDRESS, lane);
- 	dev->serdes_lane = lane;
- }
- 
-@@ -65,6 +80,64 @@ static u16 b53_serdes_read(struct b53_device *dev, u8 lane,
- 	return b53_serdes_read_blk(dev, offset, block);
- }
- 
-+/* Force the BCM53134 IMP SerDes to 2.5G fiber mode, sequence from the
-+ * vendor driver.
-+ */
-+static int b53_serdes_53134_config(struct b53_device *dev, u8 lane,
-+				   phy_interface_t interface)
-+{
-+	unsigned int timeout = 10;
-+	u16 ctrl, sts;
-+	u32 reg;
-+
-+	if (interface != PHY_INTERFACE_MODE_2500BASEX)
-+		return -EINVAL;
-+
-+	b53_read32(dev, B53_53134_SGMII_PAGE, B53_53134_DETECT2P5_CTRL, &reg);
-+	reg &= ~DETECT2P5_CTRL_VALUE_MASK;
-+	reg |= FIELD_PREP(DETECT2P5_CTRL_VALUE_MASK, 1);
-+	b53_write32(dev, B53_53134_SGMII_PAGE, B53_53134_DETECT2P5_CTRL, reg);
-+
-+	ctrl = b53_serdes_read(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			       SERDES_XGXSBLK0_BLK);
-+	ctrl &= ~XGXS_CONTROL_START_SEQ;
-+	b53_serdes_write(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			 SERDES_XGXSBLK0_BLK, ctrl);
-+
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL_CONTROL(1),
-+			 SERDES_DIGITAL_BLK,
-+			 FIBER_MODE_1000X | SIGNAL_DETECT_EN |
-+			 INVERT_SIGNAL_DETECT | COMMA_DET_EN);
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL_MISC1,
-+			 SERDES_DIGITAL_BLK,
-+			 MISC1_REFCLK_SEL_50MHZ | MISC1_FORCE_2P5G);
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL5_MISC6,
-+			 SERDES_DIGITAL5_BLK, MISC6_OS2_MODE);
-+	b53_serdes_write(dev, lane, B53_SERDES_MII_REG(MII_BMCR),
-+			 SERDES_MII_BLK, BMCR_FULLDPLX | BMCR_SPEED1000);
-+
-+	ctrl |= XGXS_CONTROL_START_SEQ;
-+	b53_serdes_write(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			 SERDES_XGXSBLK0_BLK, ctrl);
-+
-+	do {
-+		b53_read16(dev, B53_53134_SGMII_PAGE, B53_53134_SGMII_STATUS,
-+			   &sts);
-+		if (sts & SGMII_STATUS_PLL_LOCK)
-+			break;
-+		usleep_range(1000, 2000);
-+	} while (--timeout);
-+
-+	if (!timeout) {
-+		dev_err(dev->dev, "IMP SerDes PLL did not lock\n");
-+		return -ETIMEDOUT;
-+	}
-+
-+	dev_dbg(dev->dev, "IMP SerDes status 0x%04x\n", sts);
-+
-+	return 0;
-+}
-+
- static int b53_serdes_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 			     phy_interface_t interface,
- 			     const unsigned long *advertising,
-@@ -74,6 +147,9 @@ static int b53_serdes_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	u8 lane = pcs_to_b53_pcs(pcs)->lane;
- 	u16 reg;
- 
-+	if (dev->chip_id == BCM53134_DEVICE_ID)
-+		return b53_serdes_53134_config(dev, lane, interface);
-+
- 	reg = b53_serdes_read(dev, lane, B53_SERDES_DIGITAL_CONTROL(1),
- 			      SERDES_DIGITAL_BLK);
- 	if (interface == PHY_INTERFACE_MODE_1000BASEX)
-diff --git a/drivers/net/dsa/b53/b53_serdes.h b/drivers/net/dsa/b53/b53_serdes.h
-index 3d367c4df4d9..04e856c37b57 100644
---- a/drivers/net/dsa/b53/b53_serdes.h
-+++ b/drivers/net/dsa/b53/b53_serdes.h
-@@ -91,12 +91,36 @@
- #define  RXFIFO_ERR_DET			BIT(14)
- #define  TXFIFO_ERR_DET			BIT(15)
- 
-+/* SERDES_XGXSBLK0_XGXSCONTROL */
-+#define B53_SERDES_XGXS_CONTROL		B53_SERDES_MII_REG(0)
-+#define  XGXS_CONTROL_START_SEQ		BIT(13)
-+
-+/* SERDES_DIGITAL_MISC1 */
-+#define B53_SERDES_DIGITAL_MISC1	B53_SERDES_MII_REG(8)
-+#define  MISC1_FORCE_2P5G		BIT(4)
-+#define  MISC1_REFCLK_SEL_50MHZ		(0x3 << 14)
-+
-+/* SERDES_DIGITAL5_MISC6 */
-+#define B53_SERDES_DIGITAL5_MISC6	B53_SERDES_MII_REG(0xa)
-+#define  MISC6_OS2_MODE			1
-+
- /* Block offsets */
-+#define SERDES_XGXSBLK0_BLK		0x8000
- #define SERDES_DIGITAL_BLK		0x8300
- #define SERDES_ID0			0x8310
-+#define SERDES_DIGITAL5_BLK		0x8340
- #define SERDES_MII_BLK			0xffe0
- #define SERDES_XGXSBLK0_BLOCKADDRESS	0xffd0
- 
-+/* BCM53134 IMP SGMII registers */
-+#define B53_53134_SGMII_PAGE		0xe6
-+#define B53_53134_DETECT2P5_CTRL	0x00
-+#define  DETECT2P5_CTRL_VALUE_MASK	GENMASK(7, 0)
-+#define B53_53134_SGMII_STATUS		0x40
-+#define  SGMII_STATUS_LNK_STAT		BIT(0)
-+#define  SGMII_STATUS_SPD_2P5G		BIT(9)
-+#define  SGMII_STATUS_PLL_LOCK		BIT(11)
-+
- struct phylink_link_state;
- 
- static inline u8 b53_serdes_map_lane(struct b53_device *dev, int port)
 -- 
-2.56.1
-
+Juanlu Herrero
