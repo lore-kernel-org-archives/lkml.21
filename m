@@ -1,63 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825614;
-	b=Gi/UsgXUEUlFF7WphYb/5A39Ou35oGRjuMOygbBtSZz/BD8u1TCEHCjUCnx4lcx9rJtz
-	 j42yI/BB5tgR6Pt+3WlhYdOAX15oQpr3J9CdaadhUYZrzE8cLMpphBLKeBXJzVipN0ABJ
-	 oGHlJK0psfe5omf/5H4yJzZPj15BSHdkAKFtbZINOnydsttvqogeBbIO+7rhQgwbu4Apj
-	 ODe6YDIyI2VJvuuJ+nmCZRvIx+Cyyf/1O1Xr61YrMmPfMYJFRllSNNrAYFjBUgjv4W5US
-	 Q+iofGtMPJur1GKSH+oz7+iK0yFz0wYgP5d+WVtt2oOV0m9f2MazbEBKL2J2jxfDrEA==
+	t=1796825632;
+	b=PxwHzbaTNZIzMSYLLx9EYI4P7132Y1PatREKaC9pxrHAK+kmY5O/+QTqLjjhlTOnZClO
+	 rIMn0foJMljQI/xtBSKn9mZU5ts2TXmryGUJPRQCpW+gt6Lb96/vvumqboWD0ZID/fO2K
+	 b+bYo2rhEvyJInIfA8J3XpzVJOShuDClB/GRLzmeTv+kEkr2FgbBWOmaWOEyN4DowAiLH
+	 wQzBzNhTrs8upSJ5IJ49Pfn6dlKzUqsr8KeMxny/T7SWVCwmY5zbnOGXbSU0fruubeIqV
+	 3n4e9PnUgJSs6Cb4GmVodsnqVjDpZttpMJGhBKaBq0ZWoMCRlHQfQQpDlQYamUbopzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825614;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=h/VtuyUzR3S92DKZAnWmYYtkzEkEWiVLYb/z+/JeIAmS6hKp72Bi7EKAjfPPiepq0uC5
-	 WEhKX5f4+u+h26pTyDK/XijgraYfbekZmAvetq69TXHVfNLd5AmOadJhQVE4UY9SkzMRN
-	 95qj7XmglD9BDfOOjfBoW1c/6pMs0pX50LFjk2Sp+Qol1Nhk3c0C6v9vRgmiWVTTKwYOi
-	 ZCYSQDrKbgj3QY2sCgNTgWSDv6iUea6q0w86Na5G2h8XAPZT+esnJG6hXzxTQ4Fmj1e3c
-	 ruY86bzLS1ESB+vd/IPKlZdtB6jL5wNm+FBmsJx2dOUoTXgrf1N12rAnQFLT9gijcyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825632;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=S9PDjO7UTcFB+7g3JwPBGwLGEzsuDtK01+OLOg6xy14=;
+	b=Y1bazEOuf/rKxAm7oDhcpvM17SGw9qwN7G0Mkwe/c6w7u+33RB1pfmg1U9EmyrJ8I0RW
+	 eeKzeEFoRDxaOAq5/KOVp1U5dtA6WTPuqtL3KL4ltGmH4/5nHVyGvmqV9FsCyRkRnAJav
+	 3lnTxa74JdKX6oo8O4/CxabVsofb/xPR8imhqesbmS4POuakchmi6rTXhs4KaGHCkpWtF
+	 7K1+sVSGdolGXLjj74WZ3Wb0aBzaA7/YlQUqf0xhJXHG7rsHlg1du7hy/TqSxtEPa5B0e
+	 rIbR7FB3oDKZ/IXMaNQ5a3LPZmlUoo9IwNK4W68BTbIaMuTcB3LDsMgLAIzSfxDQtqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ju3wxdD+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GT8qJMKa;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F79F606A32D;
-	Wed,  9 Dec 2026 14:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22EC8606A32D;
+	Wed,  9 Dec 2026 14:13:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22EC8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ju3wxdD+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6170A1F00A10;
-	Wed,  9 Dec 2026 14:13:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796825614;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ju3wxdD+Z0ulH/PGJHK9opRG/ZsT8eO54CebHzv9Nvq7eVh2Vvsl57bwKtX9aMkDV
-	 ePFp4HDm/wWFyPwm7uBEtvRDV+0PesP2hRc5By4Oc1uCjlb8lDbEpw4Iumw0TgBkDC
-	 RHWOeXSFSHVxNA4Tbok+6U1NBBDNCX+68B0lyRPs68IQdhpzYhVRwp4fWxLP/dZGVd
-	 LU762YpECugUrPJThG/ElsdOMf0I/rMI7m32cCJe1lHk8UBOx2qH4mT2f91wKHS0X6
-	 pwrzg0Hbvbq+BA1c0ZU3nI4FPLaBrTkU+CFNf1lLlX0JbDeCweY6SegygxG+x94KV/
-	 xDCx+GAhmzqug==
-From: netdev-bot+sinfo@kernel.org
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Don Skidmore <donald.c.skidmore@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH iwl-net] ixgbe: report active DA cables as direct attach
- in ethtool
-Date: Wed, 09 Dec 2026 14:13:32 +0000
-Message-ID: <179682561290.3307.18334123472131415324@kernel.org>
-In-Reply-To: <179682523132.1752600.56310336593378823@gmail.com>
-References: <179682523132.1752600.56310336593378823@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GT8qJMKa
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUA2Z3502854;
+	Wed, 9 Dec 2026 14:13:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=S9PDjO
+	7UTcFB+7g3JwPBGwLGEzsuDtK01+OLOg6xy14=; b=GT8qJMKavqwDy5Dt4IIvrs
+	0b3C27Vs9s3343agMwIWb3yyFbhmkzV2KpEwadqnkne7D1Mr5pXHDgwq43+o4o1a
+	TGt2n53Ndpg8OXrNFgXRh1gtW1BlfSqRjFIjx9YQNtD9jWTzG94hUCoOtdPqLIBQ
+	813uvfXLEEJjp1BCV0GDqg9YBLooGORXS77AOq1GAFzxLLGM3j3HepvbBKjZ8+8h
+	LG0s19sx1MTJ3L4/liGtZcjPwFxFoR+NXMIFcjfNEsJKy756IDm5rmJQ/glwxon7
+	U1KeCrEgi9arw4nkV3FlCMfr3nBGQlpBZZfyos3b+loJ4B+y/xSAtk1p7ejPAqng
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4401n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:13:44 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYEe21413493;
+	Wed, 9 Dec 2026 14:13:43 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6n40v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:13:43 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EDgp731785586
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 14:13:42 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4AF2B5805C;
+	Wed,  9 Dec 2026 14:13:42 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D5A6058060;
+	Wed,  9 Dec 2026 14:13:36 +0000 (GMT)
+Received: from [9.43.46.123] (unknown [9.43.46.123])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 14:13:36 +0000 (GMT)
+Message-ID: <859f6817-c7a5-414c-a394-62829c6666bc@linux.ibm.com>
+Date: Wed, 9 Dec 2026 19:43:34 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,30 +86,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Willem de Bruijn <willemb@google.com>,
+        Alexandra Winter <wintera@linux.ibm.com>,
+        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
+        Simon Horman <horms@kernel.org>,
+        Thorsten Winkler <twinkler@linux.ibm.com>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+Content-Language: en-GB
+From: Hidayath Khan <hidayath@linux.ibm.com>
+In-Reply-To: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX8YVFoTOzuDZd
+ Jey5Zdn5tSJIKWuviJ2Wje2gKu2eOyY+dDuQwTo4bVeV7NzCa1qn3w9FYJYns0u97FUGgMfU2ev
+ fUk8d0oBzqpPpMlOuQCS5rkmOKSWG+eYa01CAbwtM4rbRk4mJV/w71AvhMpXqLdUYCGXX0JTHqO
+ 1vPzsx0vkOxYz1vBtFG467oKSvb/iA5qNTCVWb5sFd2Nmpesl5k+LTtzKM2I3+OpDNrqBS1CXVb
+ XLg/Fa+lDNTj6kTBCOtt5YgGxjwUZAGlededdvlMldpy27gb/fDHOpEByYbAZXtIFZDDv279JOU
+ Xmj0p44QQd6I4ut7OwQQijdxxOwBtgURcB5LXrtrVy72BIIx3anXv7KG9Q9kCFdrQQrToAXxhDU
+ QyNWWAYDdue/WTq7j4oOZD7Bp1YkgOMI4nlqnMC9A0ysnIWfbx2iXB9i80Y+tTH45bzfxeo8+uA
+ ClyezuIkDd0haF50vog==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX7+rv1JQNCNmt
+ NpTKPaDDYfIMMBevzFJ9KtNDQ0Rx8cwT9x2iid4N3ufrL8P4CfHBD2YVEE1RfWzffgEn6H3VJVg
+ ajbUrJZsnA1qlt4Ep+ZA+eedzugeQAM=
+X-Proofpoint-GUID: XrZ6d-9IlZw8aHTwZGAbQID0b55vmDZm
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b196218 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=1gQo0FaZ0Gw1GTdVv2MA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: D7Q8whabmJOryjhF5xi-M2pT6WMGZT-9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090052
 
-Hi!
+Hi Bryam,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Here are the v5 results. I ran them on two setups: one z/VM guest with
+two HiperSockets devices, and two LPARs with one HiperSockets device
+on each. On both setups I built two kernels from the same tree, one with
+the series and one without. The z/VM numbers first, net-next on the
+left (7.4.0-rc6+ base, KCSAN build, 300 s per scenario):
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+   scenario          net-next                v5
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+   sk_shutdown       3123 misses / 34194     0 / 68045
+   shut_rd           62 / 354                0 / 243
+   recvrecv          10563 backwards         0, 4 Mi words
+                     in 4 Mi words
+   rxclose           36 wrong EOF / 1111     0 / 1424
+   fin_wake          ENOTCONN in             EOF in all 56443,
+                     56909 of 56909          worst wakeup 23 ms
+                                             (limit 200 ms)
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+1/10, both directions. This agrees with what Alexandra tested in her
+reply. On v5 the setsockopt() is refused while the SYN is still out,
+and that is the fix working - my reproducer counts those cycles
+separately from the ones where the SYN|ACK came first:
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+   msglimit_rcvbuf   472 -EFAULT / 535       0, option refused in
+                     with the option         128 of 130 cycles
+                     accepted
+   msglimit_raise    85 of 134 left the      0, refused in 240 of 246
+                     peer without credit
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+3/10:
+
+   sendpipe          125 of 125 parked       prompt -EPIPE,
+                     sends waited out the    595 of 595 cycles
+                     full send timeout
+
+On the LPARs the picture is the same: sk_shutdown 0 in 44592, shut_rd
+0 in 59779, recvrecv 0 backwards in 4 Mi words, rxclose 317 cycles
+with 0 lost tails and 0 wrong terminations, fin_wake 37298 cycles all
+EOF, msglimit_rcvbuf refused in 123 of 130, msglimit_raise refused in
+1322, sendpipe 580 cycles with 0 misses.
+
+KASAN, on both kernels: no report from any scenario.
+
+KCSAN: on net-next the run leaves 85 reports under sk_shutdown alone.
+With the series, the pairs the series touches are all gone. The only
+af_iucv pair left is __iucv_sock_close against afiucv_hs_rcv on
+hs_dev, which 1/2 of the two fixes posted on 28 Oct covers, as your
+cover letter says.
+
+On your ask, the connect() to a user ID that does not exist: the
+device does report it. In 12 of 12 cycles, across two builds, the
+option was accepted again just after the connect() timed out. With
+1/10 in the tree that can only mean 10/10 forgot the SYN. The same
+socket then connected again within 2 ms once the peer was back, with
+one child at the listener and one byte each way. The first connect()
+takes its whole timeout, as your notes say. So 10/10 does fire on
+real hardware, and the retry it gives back works.
+
+For the series:
+
+Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
+
+Thanks,
+Hidayath
