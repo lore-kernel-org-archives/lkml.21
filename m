@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783743;
-	b=yJO6yPx+3h6D9hRUAMdLwl17vV2RA1WipY91wIddgNiVLM/CGXqKEfek2hcc/mXxgbZ6
-	 UU65AR5NScILcfSY3Aa3l7qZjEPZiIKmX9qTqWNIll5gxflZKeBYLLwaYrw1ZhyuzbcWN
-	 8zwFydtvffYY/Ws3Q4jaV9qBWWjOagc1G6lPoN2QvgeJ1fayOyeiCVMEdV8SPlIbVC7j0
-	 IbAq+ga/cgXx7uWpRlLDbQoNtx9ihRZdFw0/RD6rLdwmDJHf1zMgapNSMjWXNMr0icPdI
-	 vdxmYwaXos8LCrr/Z99WD9k7ugT0dACe2WGj72DVI7bMApjDii8is0cZBt28ZioV+EQ==
+	t=1796783756;
+	b=bRNLPK16ppoPRykOaN0ddSitg1lmkvJka7PvKqtch3wNjn7cP4uFayv36M66tB8yDvuH
+	 24CS9Mw27bfefEMqPTbRhrigoj1wurIi4ujuErAXfLfBw/5ykLE/9YcrxPq2HxeMmqwB7
+	 8KZyqsEfTMwYsLucHoRHZK5bzWIrSnZ1rShiIOnuDcCKPujQni1SiO9TGPNvkSf9tOxic
+	 XP5kTmujyop+urYfLq10EtcsMm8yGsdNasFe7ZU7n/SZSja4AQxVWymsLdOxPOxv244sl
+	 LCg1v4OH5+WcFJDfeMU8qH+8+M/UjubTe6/5DJxpNA2Kwag64NSGmQG/K6C6LsBSLYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783743;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=8kTy+ba59/2vxB6pLTZJkCG6HSJgFhBxUM6/fdnv42g=;
-	b=E2bxhTxarUrF9KWXNdtni+CwvwFZbB/TiPv4x5yUNQyhAHNIFcJa5mlkTtqSZctX6mEn
-	 dbwuifEdVIQgYmRPTMpY8vhtsdR68jswGajT1RGJ6tyMJFNrlaGZGm+oT92vTICwBH4Pr
-	 89vZBzgVfT+Wc3UDua9IV7603pJvWK1mbzjcYO4ya3BnJcgBXdxwfkh37cbFxpun2ikL1
-	 tAkoNjoDKybVTrSY9vzyqpgwkYfBou5FTWNcYUtSw4S24Ew+SUO6NW6Una1Z0VNqcJQWG
-	 eeq5r2jMVtna5pKPkrsi7x9AALNt8yMCcGXFNVbqSlsT+q5DOnd/Ci5xvMb25GJNVmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783756;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=zUA1tLDxNILPD48a9Bk+fIJ6tpJVLKEz7Od4MdQKFns=;
+	b=DyAfnERUfeItdRs5iD6T96HROXEPGZmZfX3hs6G3hnKKJqjXrhmNC+T5ANuToZuXtKGh
+	 ltNJvB3+JeWrYNtgQYshO4g005zehMsZyN4ixpNQ9sECTQGZ2ld+RSc0xBqhF1WTu4jrt
+	 AHxhe/g0L5pT1JeKNMYH5CRbyj/2x1xTq9BovNl/qQ3J2BIk+8DwJg8/ufCa5HvW5l1c4
+	 UAwt5WY0b2SUxKhAIQcLv/4lNJjKisxHkHb1EY89TR1i/ol0xX7oLbzgZC2JZvKE5U+qc
+	 U1dWgceXDOf3h0vCVquFJ0CP7rLaeRUcqO0WuukmAiiYmyVQfgz2ltJSOH4te3OkPIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LTXYD1aB;
-	arc=none smtp.remote-ip=91.218.175.76
-Received: from mta0.migadu.com (out-76.mta0.migadu.com [91.218.175.76])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCDF606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:35:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCDF606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LTXYD1aB
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Wymelf4Q7YH9OHUB/4jUKXCeS78sL6P8Gyp9OAOwoXc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796783740; v=1; x=1797388540;
- b=LTXYD1aBElBse7D1qpCZ1SsyfDOaet+/w/NUT4hHk1J7eqRR0rvxNNvvdgznERP3k5xSImoC
- F++aDCpR/Xhj9eL08/cABSW8S6x0WF2WCwslXszroAFyQehNnm525YaFQilPqCKkpz4xXZ9Ydkc
- I8Ni7QacC0lrnobOHEptTyZ8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 99f660a5ba86d253;
-	Wed, 09 Dec 2026 02:35:40 +0000
-X-Mizu-Trace-ID: 99f660a5ba86d253
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	yangtiezhu@loongson.cn
-Cc: hengqi.chen@gmail.com,
-	guodongtai@kylinos.cn,
-	bpf@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] LoongArch: BPF: Support unwind_goto and unwind_exit
-Date: Tue,  8 Dec 2026 18:35:19 -0800
-Message-ID: <20261209023520.17347-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3236B606A31D;
+	Wed,  9 Dec 2026 02:35:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3236B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jkg106zJTz1rrbf;
+	Wed,  9 Dec 2026 10:35:16 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id C22B94056D;
+	Wed,  9 Dec 2026 10:35:44 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZh_vhhrqFVrAQ--.64940S3;
+	Wed, 09 Dec 2026 10:35:44 +0800 (CST)
+Message-ID: <3d8c380d-20a7-402d-91f2-2becdcadf375@huaweicloud.com>
+Date: Wed, 9 Dec 2026 10:35:43 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,184 +51,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
+To: Zizhi Wo <wozizhi@huaweicloud.com>
+Cc: brauner@kernel.org, cem@kernel.org, dgc@kernel.org, jack@suse.com,
+ djwong@kernel.org, hch@lst.de, linux-xfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ yangerkun@huawei.com, chengzhihao1@huawei.com, houtao1@huawei.com,
+ wozizhi@huawei.com
+References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgBnUZh_vhhrqFVrAQ--.64940S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxWw47Wr4rJFWUJrWUZr15XFb_yoW5Wryfpr
+	n8ta4fKrnYgry7Wr1xZF4rAa4S9w48ZF17XryrWry5uFn8Ar17KryFkF9093yrKrs7CF4Y
+	qFsYg34xGw1UX3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
+	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
+	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUrs
+	qXDUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-From: George Guo <guodongtai@kylinos.cn>
+On 12/5/2026 9:11 AM, Zizhi Wo wrote:
+> From: Zizhi Wo <wozizhi@huawei.com>
+> 
+> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
+> that crosses EOF keeps its full length, so the bytes past i_size are
+> still processed, and a hole among them is zero-filled into the caller's
+> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
+> never returned.
+> 
+> The extra work also costs performance for every iterator. For a
+> user-backed iterator it can also fail: if the pages past i_size are not
+> writable, the read returns -EFAULT instead of the bytes it did read.
+> 
+> Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
+> iomap_length() bounds every extent operation by iomi.len, so nothing
+> past the last block is read or zero-filled.
+> 
+> i_size = 8K, block size = 4K, read at offset 4K with length 8K:
+> 
+>              0           4K           8K          12K
+>              |            |            |            |
+>   file:      [============|============]
+>   request:                [============|============]
+>   returned:               [============]
+>   old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
+>   new:                    [= 4K data ==]
+> 
+> Use i_blocksize() and not the device logical block size. With
+> IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
+> Without it the unit is the bdev logical block size, which is only
+> known inside iomap_begin and can differ between mappings (xfs rtdev,
+> btrfs multi-device). Rounding up to i_blocksize() is still correct:
+> those filesystems reject a block size smaller than the device logical
+> block size, and both are powers of two, so the rounded length is a
+> multiple of it.
+> 
+> Truncating the caller's iterator would give the same bound but is not
+> safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
+> between attempts, so the part beyond i_size must stay in it. Capping
+> iomi.len leaves the iterator untouched.
+> 
+> Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
 
-In order to implement JIT support for the instructions unwind_goto
-(BPF_JMP | BPF_JCOND, src_reg BPF_UNWIND_GOTO) and unwind_exit
-(BPF_JMP | BPF_EXIT, src_reg BPF_UNWIND_EXIT), add them as below.
+Looks good to me.
 
-unwind_goto follows the call of a subprog. It emits no code, only an
-extable entry with the key at ret_addr - 1, where ret_addr is the
-return address of the call, and the fixup that is the offset of the
-pad from ret_addr. No instruction starts at the key, so a fault never
-hits the entry.
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
 
-unwind_exit of a subprog loads the return address from the ra slot of
-the frame at fp - 8, calls bpf_unwind_target() to look up the pad from
-it, writes the pad back into the slot and goes to the epilogue, which
-returns to the pad. r0 and r2 are returned, so a5 and a1 are saved
-around the call. When the kernel called the frame, there is no entry,
-and the frame returns like exit.
-
-This is similar to commit fc85015a5e86 ("bpf, arm64: Support
-unwind_goto and unwind_exit") and commit cff94a3d78d8 ("bpf, x86:
-Support unwind_goto and unwind_exit").
-
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
-Not tested yet, just RFC.
-
-This is based on loongarch-next, which has the first version of
-unwind_goto and unwind_exit. bpf-next has extended them since then
-(cancel_goto and cancel_exit, landings after helper calls, faults in
-arena going to a landing pad), and bpf_throw() is built on them after
-commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()").
-I will post the LoongArch support for those on top of this once the
-trees converge.
-
-The patch also applies on top of the v4 series "LoongArch: BPF: Add
-private stack, exceptions, large stack and arena support":
-https://lore.kernel.org/loongarch/20261201095106.468000-1-dongtai.guo@linux.dev/
-
- arch/loongarch/net/bpf_jit.c | 98 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
-
-diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index 906f34f420f1..331c24cf050f 100644
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -4,6 +4,7 @@
-  *
-  * Copyright (C) 2022 Loongson Technology Corporation Limited
-  */
-+#include <linux/extable.h>
- #include <linux/memory.h>
- #include <asm/asm-offsets.h>
- #include "bpf_jit.h"
-@@ -270,6 +271,11 @@ bool bpf_jit_supports_far_kfunc_call(void)
- 	return true;
- }
- 
-+bool bpf_jit_supports_unwind(void)
-+{
-+	return true;
-+}
-+
- static int emit_bpf_tail_call(struct jit_ctx *ctx, int insn)
- {
- 	int off, jmp_offset;
-@@ -683,6 +689,85 @@ static int add_exception_handler(const struct bpf_insn *insn,
- 	return 0;
- }
- 
-+/*
-+ * There is no branch for unwind_goto, only an extable entry
-+ *   { .insn = ret_addr - 1, .fixup = pad - ret_addr }
-+ * where ret_addr is the return address of the call in front of it, and
-+ * unwind_exit returns to ret_addr + fixup.
-+ * ret_addr - 1, because what follows the call can have an entry of its own.
-+ * No instruction starts there, so a fault cannot hit the entry.
-+ * The call of a subprog is in front of unwind_goto, and nothing follows its
-+ * jirl: r0 is a5 in the subprog too, and its epilogue leaves a5 as it is.
-+ */
-+static int add_unwind_exentry(struct jit_ctx *ctx, int pad)
-+{
-+	int ret_addr = ctx->idx;
-+	struct exception_table_entry *ex;
-+	off_t ins_offset;
-+
-+	if (!ctx->image || !ctx->ro_image)
-+		return 0;
-+
-+	if (!ctx->prog->aux->extable ||
-+	    WARN_ON_ONCE(ctx->num_exentries >= ctx->prog->aux->num_exentries))
-+		return -EINVAL;
-+
-+	ex = &ctx->prog->aux->extable[ctx->num_exentries];
-+	ins_offset = (long)&ctx->ro_image[ret_addr] - 1 - (long)&ex->insn;
-+	if (WARN_ON_ONCE(ins_offset >= 0 || ins_offset < INT_MIN))
-+		return -ERANGE;
-+
-+	/* Switch ex to rw buffer for writing */
-+	ex = (void *)ctx->image + ((void *)ex - (void *)ctx->ro_image);
-+	ex->insn = ins_offset;
-+	ex->fixup = (ctx->offset[pad] - ret_addr) * LOONGARCH_INSN_SIZE;
-+	ex->type = EX_TYPE_BPF;
-+
-+	ctx->num_exentries++;
-+
-+	return 0;
-+}
-+
-+static u64 bpf_unwind_target(u64 ret_addr)
-+{
-+	const struct exception_table_entry *e = search_bpf_extables(ret_addr - 1);
-+
-+	/*
-+	 * The verifier made sure that unwind_goto follows a call in a prog. When
-+	 * the kernel called an async callback, it's exit.
-+	 */
-+	return e ? ret_addr + e->fixup : ret_addr;
-+}
-+
-+/*
-+ * unwind_exit: return to the pad. The return address is in the ra slot of
-+ * the frame at fp - 8. Replace it with what bpf_unwind_target() returns, and
-+ * the epilogue returns to the pad. r0 and r2 are returned, so a5 and a1 are
-+ * saved around the call.
-+ */
-+static int emit_unwind_exit(struct jit_ctx *ctx, bool is_last)
-+{
-+	const u8 r0 = regmap[BPF_REG_0];
-+	const u8 r2 = regmap[BPF_REG_2];
-+
-+	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, -16);
-+	emit_insn(ctx, std, r0, LOONGARCH_GPR_SP, 0);
-+	emit_insn(ctx, std, r2, LOONGARCH_GPR_SP, 8);
-+	emit_insn(ctx, ldd, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -8);
-+	move_addr(ctx, LOONGARCH_GPR_T1, (u64)bpf_unwind_target);
-+	emit_insn(ctx, jirl, LOONGARCH_GPR_RA, LOONGARCH_GPR_T1, 0);
-+	emit_insn(ctx, std, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -8);
-+	emit_insn(ctx, ldd, r0, LOONGARCH_GPR_SP, 0);
-+	emit_insn(ctx, ldd, r2, LOONGARCH_GPR_SP, 8);
-+	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, 16);
-+
-+	/* The epilogue follows the last insn */
-+	if (is_last)
-+		return 0;
-+
-+	return emit_uncond_jmp(ctx, epilogue_offset(ctx));
-+}
-+
- static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool extra_pass)
- {
- 	u8 tm = -1;
-@@ -1257,8 +1342,21 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 			return -EINVAL;
- 		break;
- 
-+	/* unwind_goto, the verifier expanded may_goto */
-+	case BPF_JMP | BPF_JCOND:
-+		ret = add_unwind_exentry(ctx, i + 1 + off);
-+		if (ret)
-+			return ret;
-+		break;
-+
- 	/* function return */
- 	case BPF_JMP | BPF_EXIT:
-+		if (bpf_is_unwind_exit(insn) && bpf_prog_can_unwind(ctx->prog)) {
-+			if (emit_unwind_exit(ctx, i == ctx->prog->len - 1) < 0)
-+				goto toofar;
-+			break;
-+		}
-+
- 		if (i == ctx->prog->len - 1)
- 			break;
- 
-
-base-commit: 79ec987b8ef1316970d9d9938b35beaf6f4e1cd8
--- 
-2.53.0
+> ---
+>  fs/iomap/direct-io.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> index f00b0841fdd0..b1a6583b57fb 100644
+> --- a/fs/iomap/direct-io.c
+> +++ b/fs/iomap/direct-io.c
+> @@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+>  
+>  	if (iov_iter_rw(iter) == READ) {
+>  		if (iomi.pos >= dio->i_size)
+>  			goto out_free_dio;
+>  
+> +		/*
+> +		 * Reading or zero-filling past the last block of the file is
+> +		 * pointless, and the zero-fill can fail with -EFAULT on an
+> +		 * otherwise valid short read. Cap this call at the end of
+> +		 * that block.
+> +		 */
+> +		iomi.len = min_t(u64, iomi.len,
+> +				 round_up(dio->i_size, i_blocksize(inode)) -
+> +				 iomi.pos);
+> +
+>  		if (user_backed_iter(iter))
+>  			dio->flags |= IOMAP_DIO_USER_BACKED;
+>  
+>  		ret = kiocb_write_and_wait(iocb, iomi.len);
+>  		if (ret)
 
