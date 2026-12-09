@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822127;
-	b=NF/NVAESeZCoW4Eg/5fHixgOupupAxgK5Y8fumnPq05SLh3j0k5A3mTtgRGrUlqDJSbn
-	 HzhmsmuJyTdqdbkGhwL2jGjYPk+GvMpBTwuc86hF+7xD0XqENsoRDisVxQru7qA4xRh7V
-	 lajv630AzrTtFSe8DPvH1FqRsSEx4BN3ips5yfID31HRWNanOGDh0etREWmgMEk5OUctV
-	 loia8xEO0kiloI4CpFYqVeatBjOn+PsrN57FH+3U1mfwmvORNJAXVWnoR1rlgaLONiQTM
-	 BSE7xLAF62+gIlrfjitphgASUUqU4ysye1RayYivx69EdZyCj2sxs3d08hMURWgmPFA==
+	t=1796822132;
+	b=P4jccTGAF1NbBU5j+X6WiWQXGzwuIc/qHEm0Nb4gysVdep2N9QAiRQTjZlrbkZpFp902
+	 ymrRIZhK7qDvV9ZeiMMwDpsjQA20DWf/B60c0l/uR1Iq8ELqjeo0y3BT2+au/jL8QXcVz
+	 j9KEYg4Brun5ZBxmb62YxtSynV8V/7tarrAIkhczSdCLCYN3qX8OOs578OngKljo+wG5p
+	 Kfldf5SdeFVpwsTElNsurxdids+0lcRpci4hJdcZ/1yZOnwYuI6ctZrUqFPIlozwtr6oX
+	 IlunUFgFvoR7gic+nABL5iiUWPeb1NDkiX7gTG6eFC9kb744KGhp0yDD2fFYhwlY7Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822127;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
-	 Content-Type;
-	bh=n733DdT3DmrP1suL1z0yv2BQCtCj3QftDvnfOoRjbhM=;
-	b=A4QSz0mSaLnbQeud6snHWokAjP8XFw1s3sMFkY3azJDmGGsZgOe4qToOQqEZFrXA+oHT
-	 MnB1KPy58fu+nDez3RYYNL778MtGIIezUW47nxuap+MeQIQGgLUK8C7/gVO4fXKYqjpPS
-	 neQJhwRXO+LWTsbNTXbUm32BxCPolrFhYDEv9RSfqH+xcEJMYwsKWmjM57dTEZNsqtx4l
-	 9Fnx33OAcudEExIaXrQEUF9bBAyKeXgtWIiU/CwX7cyTnMmF0yeZHRjEFOyL+w7oquGxZ
-	 XxwDCySl5yjKVw7z/EAzdibxyqBsgOQ81iqg6ul9jKlWQlAE8+0NmTk7idZ5RF+Jz1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822132;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=w1BBLhm4hJzx0BvFamqdY3vTPxQCgQqi5FTeqMt/sqU=;
+	b=RR7Yzi4u9fzrnb7mMvW/wfdXpEzt46gkDOpUILm9tvVyUxVtZrDEdm9BOaiFWBvtTBFZ
+	 M3R7HGTyFhVg4atIDXRE0/dD8MkOte4HcKyNuD4T8PjiIlTxdfwgR/c88ibIS2vN8TcZu
+	 juI/iIeILgd2x2anTRxtx+gHOW3CJWC3VBacSVIBkynSL8piGPRV4zHnaQYDwPrIQRqJm
+	 xtXA92MqELg2k3DYoWaqDYKzg1OR4uwS76m5s297yKC0Vm5+17atKiGXLIvRr3H4jy2kc
+	 a/A3UL7dv//P0tUGhfeUbiRq7Lis7yRJWB9DJscN0D3v+NRBJtuUDF7HICWjanitZ+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ci6Irn+4;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bh7QMv/5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA92F606A31D;
-	Wed,  9 Dec 2026 13:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA92F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B91A606A31D;
+	Wed,  9 Dec 2026 13:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ci6Irn+4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796822126; x=1828358126;
-  h=from:to:cc:subject:in-reply-to:references:date:
-   message-id:mime-version;
-  bh=n733DdT3DmrP1suL1z0yv2BQCtCj3QftDvnfOoRjbhM=;
-  b=Ci6Irn+4NJkH0BDfy9RRwQJLZoRs5sfrYmM8qW8ptkWBxSs6yUDIMNhc
-   tsLtWP+dGigX4I8qUco5s8AkU7GrJaoumjQp1fkUtmyeSdeYbaMT8pjoq
-   lpfrG/anhPpK29s3muEtAaPQ+tnbJjOONQc5Z7qE922gIg+uXDkKY1zqx
-   RuJ2QDey1u1kgZTEFaHG1HozDy6s7DUrHPd69TokNdLhKlg/CYXgnWlMI
-   TJayZwbintvacIcIR6uxi6E5zN4AxmX8cJF3p+OoBi2zOhSE2lxR57Qp7
-   eLL0RuwLNC0FKkfB+GpPTjbXPFIKH4PVOAdrJGyf0tCnupf/NPapqbund
-   g==;
-X-CSE-ConnectionGUID: CN5UegxxSD6sSP7skU3sug==
-X-CSE-MsgGUID: rPCPF0NFRSe1CqzBgz43kA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5697174"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5697174"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 05:15:25 -0800
-X-CSE-ConnectionGUID: y10T2VAFQTWR+zz1MX/cBg==
-X-CSE-MsgGUID: e2E7XcG4T+eXI7owwUbaFA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15285575"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.42])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 05:15:21 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Julian Braha <julianbraha@gmail.com>, Nathan Chancellor <nathan@kernel.org>
-Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
- linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org
-Subject: Re: kconfig transitional symbol woes
-In-Reply-To: <b5b55c7c-198c-4e8d-a3d7-c8c0151d26e7@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
- <20261208215920.GA858219@ax162>
- <b5b55c7c-198c-4e8d-a3d7-c8c0151d26e7@gmail.com>
-Date: Wed, 09 Dec 2026 15:15:18 +0200
-Message-ID: <913560899fd47b2a7b3021d512d2b27edfe56688@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bh7QMv/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89F0D1F00A06;
+	Wed,  9 Dec 2026 13:15:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796822131;
+	bh=w1BBLhm4hJzx0BvFamqdY3vTPxQCgQqi5FTeqMt/sqU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bh7QMv/5WI0hqi11xk7h7jmYukLB7ZDtUSrDXXDcfOvxWNPP+ZfoLbApSGOndXW0z
+	 WhWrR8578+LnDxIDrP6kBjyJu7ZxmemfkM7iSwqq+MzEalKvZirYJe3bgu/luyVdTo
+	 3UhHT8MHUNbCngVfCA9XOkziYVBh9nsh5Xkx4eaMxN5AeF8jPgp1LGH8CAoFKdqKek
+	 mSMY6iIOAh9glUZj7SzgFcsWfxpTGgwUu7QlQ5dhy35Ip+HNkbFVTy+h5/FFxQ08MT
+	 rY5I1F2muwHnsWwxq8/sm8gnHZVb9msQttcR8jaIJSqm6QCWCPMhDuNDNBmjMiTl7X
+	 3fTI6YWJnmXrQ==
+Message-ID: <sashiko-outbox-258787@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] irqchip: ingenic-tcu: use direct MMIO access in IRQ
+ path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261209125743.328465-1-shanshanzhang711@gmail.com>
+References: <ec5c23f864f975feb85b65a7f074c14ec9d17fd9.camel@crapouillou.net>
+ <20261209125743.328465-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,88 +61,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Wed, 09 Dec 2026 13:15:31 +0000
 
-On Wed, 09 Dec 2026, Julian Braha <julianbraha@gmail.com> wrote:
-> On 12/8/26 21:59, Nathan Chancellor wrote:
->> Hi Jani,
->> 
->> + Julian, in case he has some thoughts
->
-> Thanks for the CC -- I have many thoughts, as usual:
->
->> 
->> On Mon, Dec 07, 2026 at 04:48:12PM +0200, Jani Nikula wrote:
->>> I'm trying to use the "transitional" kconfig symbols, seems like a
->>> useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfig
->>> and drivers/gpu/drm/xe/Kconfig.
->>>
->>> Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
->>> block, and that is in turn included from drivers/video/Kconfig inside an
->>> "if HAS_IOMEM" block.
->>>
->>> It took me a while to realize those if clauses were the cause for the
->>> "error: transitional symbols can only have help sections"
->>> messages. Apparently they effectively turn into dependencies for the
->>> transitional symbols which you can't have. The error messages weren't
->>> really helpful at all, but I figured it out.
->> Thanks for trying to use this and reporting the poor experience. It
->> definitely seems like we should do better here. I am not sure how
->> quickly I will be able to look into this though.
->
-> I've got this one, will send something soon
->
->> 
->>> The bigger problem is that I'd have to move the relevant kconfig symbols
->>> somewhere pretty detached from the driver Kconfig files to not have the
->>> dependency. It's ugly, and I fear they'll also be forgotten there.
->
-> Yeah... it doesn't make sense that 'transitional' simply can't be used
-> in drm
->
->>>
->>> Is there a way to ignore the dependencies for transitional symbols that
->>> are not immediately in the kconfig description itself? I think we'd want
->
-> Kconfig is already full of hidden complications so I'd be afraid to add
-> a caveat to 'if..endif' being syntactic sugar for repeated 'depends on'.
->
-> But, I think we could effectively reach the same UX result by making
-> 'transitional' simply *ignore dependencies*.
->
-> And then add a (more helpful) warning message if the user adds an
-> explicit 'depends on' to a 'transitional' option.
->
->>> to use the feature all over the place in the drm subsystem, but as it
->>> is, this requires a separate "Kconfig.transitional" dumping ground
->>> Kconfig files included somewhere high up or similar.
->> It is possible that we may want a Kconfig.transitional file anyways if
->> we want to clean these symbols up periodically. We had briefly talked
->> about  letting them proliferate to a certain number of LTS releases so
->> that configs could get updated then removing them at some point upstream
->> but it has not been long enough to actually consider doing that yet.
->
-> Another workaround: the drm subsystem currently has 100+ duplicate
-> dependencies on DRM. I sent a cleanup patch earlier this year, but the
-> maintainer would prefer to get rid of the 'if..endif' rather than the
-> explicit 'depends on' lines. [1]
->
-> The maintainer's approach would also resolve Jani's issue.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] irqchip: ingenic-tcu: duplicate irq_gc_mask_disable_reg()
+  callback
+- [Low] irqchip: ingenic-tcu: obsolete select MFD_SYSCON in Kconfig
+- [Low] irqchip: ingenic-tcu: inaccurate lock claim in commit message
+--
 
-That still leaves drivers/video/Kconfig sourcing drivers/gpu/drm/Kconfig
-inside "if HAS_IOMEM".
+commit af6e69ad294f5850581cdd78f7fa0c14dfc770ef
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-BR,
-Jani.
+irqchip: ingenic-tcu: use direct MMIO access in IRQ path
 
->
-> [1]
-> https://lore.kernel.org/all/9937cd6d-7724-47bf-8bf6-a5d0580bdd60@suse.de/
->
-> - Julian Braha
->
->
->
+This commit maps the Ingenic TCU registers directly with of_iomap() and
+switches the IRQ cascade handler and generic irq_chip callbacks from
+syscon regmap accessors to generic-chip MMIO accessors.
 
--- 
-Jani Nikula, Intel
+Link: https://lore.kernel.org/all/20261209120316.301331-1-shanshanzhang711@=
+gmail.com/
+
+> The TCU IRQ cascade handler runs under the parent IRQ descriptor lock,
+> and the generic irq_chip callbacks run under the generic chip raw
+> spinlock.
+
+[Severity: Low]
+Does ingenic_tcu_intc_cascade() actually run under the parent IRQ
+descriptor lock?
+
+It is installed as the parent flow handler via
+irq_set_chained_handler_and_data(), which generic_handle_irq_desc()
+calls directly without taking desc->lock.  Sleeping locks are still
+invalid under PREEMPT_RT because it runs in hardirq context.
+
+> diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-inge=
+nic-tcu.c
+> index eebfdf107bd92..e9ab234486de2 100644
+> --- a/drivers/irqchip/irq-ingenic-tcu.c
+> +++ b/drivers/irqchip/irq-ingenic-tcu.c
+> @@ -9,12 +9,10 @@
+>  #include <linux/irqchip.h>
+>  #include <linux/irqchip/chained_irq.h>
+>  #include <linux/mfd/ingenic-tcu.h>
+> -#include <linux/mfd/syscon.h>
+> +#include <linux/of_address.h>
+>  #include <linux/of_irq.h>
+> -#include <linux/regmap.h>
+
+[Severity: Low]
+Can select MFD_SYSCON be dropped from config INGENIC_TCU_IRQ in
+drivers/irqchip/Kconfig now that this driver no longer uses syscon or
+regmap?
+
+MFD_SYSCON is defined inside if HAS_IOMEM, while INGENIC_TCU_IRQ depends
+on MIPS || COMPILE_TEST without HAS_IOMEM, so keeping the unused select
+triggers a Kconfig unmet direct dependency warning on NO_IOMEM
+COMPILE_TEST builds.  Other Ingenic TCU drivers select it independently.
+
+[ ... ]
+
+> @@ -62,11 +58,10 @@ static void ingenic_tcu_gc_mask_disable_reg(struct ir=
+q_data *d)
+>  {
+>  	struct irq_chip_generic *gc =3D irq_data_get_irq_chip_data(d);
+>  	struct irq_chip_type *ct =3D irq_data_get_chip_type(d);
+> -	struct regmap *map =3D gc->private;
+>  	u32 mask =3D d->mask;
+> =20
+>  	guard(raw_spinlock)(&gc->lock);
+> -	regmap_write(map, ct->regs.disable, mask);
+> +	irq_reg_writel(gc, mask, ct->regs.disable);
+>  	*ct->mask_cache &=3D ~mask;
+>  }
+
+[Severity: Low]
+Can ingenic_tcu_gc_mask_disable_reg() be dropped in favor of the core
+irq_gc_mask_disable_reg() helper?
+
+After switching to irq_reg_writel(), this callback is identical to
+irq_gc_mask_disable_reg() in kernel/irq/generic-chip.c, and
+INGENIC_TCU_IRQ already selects GENERIC_IRQ_CHIP.  Assigning
+ct->chip.irq_mask =3D irq_gc_mask_disable_reg avoids duplicating it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209125743.3284=
+65-1-shanshanzhang711@gmail.com?part=3D1
