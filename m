@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798764;
-	b=t3j7+6SRE02zuFhgutPmcu8ZblQAqHtxXpnEstxSPixuOYGIn17pKTcTbkkDWNFH4Ns8
-	 HS2iWB80iwabgev2FbbsyIondw49gas0RRckMerPMFntPCY2C+uSC1r2Kt0VVTYMAmDAv
-	 mqVUCZR9cUAowZOrnsGJcq1fGA4CMAu0I3FynwPSMxlcrybGXWYv94V9Yb13sWeOq3ieK
-	 6F34Cd3v150QUhm2d7p3qoT+SFYHG+Knb1/1NC0hBkU2tmVUlpbgIJDX10pR9AgKeVN5y
-	 /SKUqdzyxCTaU9b/UOwcqWufw3eKcV/ZQvgjOFiCKxAne9bUaNM6IJ7cT0MMHS5pW8Q==
+	t=1796798772;
+	b=Z/61hcriFIHzwUubcJiskk9UNl8sAQlZcCcV1TbiP/YNFSHbIHgQwgjOcWxmJij4xSmT
+	 zmaVEbi3hfLqywfXnaq0C0X86sP0B0vbKjgDHpaMcVVUdW6YtHSmC/XHRLWROKmzRgP6I
+	 LcPKTHAgI0mdQD4PAWDZAS4vdreyintM4rgkymQwYWhzfKBTKFzdGAyuMVzAlQPEUiayJ
+	 z8m8Pj1M1kBbEtOOCw1F+4HQkuiJDPZlLuOXZHOV0JWMo5VTD6KMmS3WQpLiTHX/DFE9M
+	 H+0LJyXtTrPlee3wZn64R2c41LgPDIXT6/YpGjGjOEMnPSsctvqlOUmvclk4xCMKWmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798772;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CrhuP4jA6ck0h2PCTYUOwMSNRUc8QP4ej107mtEndxU=;
-	b=ALgVW9IdpbVr50AhByihMaMiU20RqmzzsrW5fkEEk1xdftosgOXrVzR0G72GMvLXlo/8
-	 EgzzWb7xvV6Z3cb1Bt/LI6pzrCn9iQxDzU6bpznhvQnBYEHMknzjnwrKrb0250S60IHmL
-	 3+3FSKyFDaa889+lrbRJFg+/xtTQOQzv2ftAug1+sPltMurEZ0+zEAknATHpelHojNU4B
-	 iQhejVEgEsMkELsiL3BlRgXVhCxcPEyczeg6yIs3n0OUBquz+3EWh9/0mN1cmcSEc4z7g
-	 xx4/xGSMdQACT1WwQTe+8I1eYO9YHQxNhbzqZIunAi/raOASl7Wg0Ax8SY/RP9iw7IQ==
+	bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
+	b=DsacycCu6Smvz7uIlzdg7y/sADKZ3RYZGdSB85asi5ZbaZaGKBGyPwthMEh6vlCbR+JY
+	 H+bYNkeLmj1PZrSdBz562qhZZfRyCzFCLhmGKrus94FDa7DsRoYcCyCzQBzOyjer+dIXz
+	 vUgjidDtEbsEZsdZ4eA3yHw4L/cMxvp/DsfwADkGN/xca0OVnv1122GGt8fvIA5wUnqzf
+	 RuQcm9Klxl+cpyXeB7ocjWFy7NyZstTQBA8ut4sQO33G6OCu4gvodo7+tPsEaImAYcB3Z
+	 FjBJ6lNV/znMeJk/VG3loPtpT4CT5araryI5TqfyGC8tjUQBc00Ul9OXZt+9Ct3pvcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BGEN96OF;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TUD+DeB8;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF3D606A338
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:46:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF3D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1138E606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1138E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BGEN96OF
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f04bea9a93so6110685ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 22:46:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TUD+DeB8
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso922289b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 22:46:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796798763; x=1797403563; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CrhuP4jA6ck0h2PCTYUOwMSNRUc8QP4ej107mtEndxU=;
-        b=BGEN96OFQHL5PCyL2dafE+Uo9pqtJm4QdZh2816G7w5bPH0Z+bj5SzwclAG22E43HK
-         XZ6Prw/e8DcVFjipwV/KSsA/j1pRlgXCinJljIOOJSvv9gAIHsniPAZoKSYjmCJREn0b
-         5Vk9WIsSIYTXbwWXhTEho0vSEGnpXDtcrCqmdCvxCztPViH8CApAOMzVtM9iWGEx6Wb2
-         QI6drR4clh5WGzP4E3brn40qCoLiJT+6tBwEIrxlrYkXs6MEWGILRYJ/Amck3JDQzewg
-         xHvBHXi/vf4RILQ1s/kBpGTQP+BWp7WACaV5hGwLm+yvX1Vab+q9nJK222ZmXLYY3XMZ
-         4GtQ==
+        d=chromium.org; s=google; t=1796798770; x=1797403570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
+        b=TUD+DeB8t51sKb8R2UpDiJPrDP54XI80B+Gsa7FpHptZH8bqxj93fq7FROO6qIRgbl
+         UyNH57gy1+EMsZnQIWPQYj8tvCrTSESd5y8PqzGCmJW8Zeg9/7/EAY9uPtUBh4B6JsP5
+         AYnfkyhtAMzWxc/Pb54Pc87/gXW7z8Q3ZawDY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796798763; x=1797403563;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CrhuP4jA6ck0h2PCTYUOwMSNRUc8QP4ej107mtEndxU=;
-        b=tGLEXDc/RQY8PokMrFzmJlKXetIfiuZlXPi4b1LsXfm11w3uLLKF4Wtbo0hWxSHUp4
-         gZItX9SrRrD1jUWPoBnaOTIX8g0fxW4F3FF/8/Lm4ECe3/m62aS+AmO+ZYqGz/4293vx
-         kIwsbSQTWZlmiu/tKDdVx3ITUVzbFs8xkUUOBLsTczdBEgnzVlX7emcPlcP0hcXMeS2z
-         CqOGuAeQzgKYfQmgYNIWmV1wlnAXUD23PiBwyjX1hTEeJ3WMAC0F70/IPTSidMOyA1s6
-         DDRxQbnPjwqZHOtu86i3kSVApEywS7FrNHh7mLKItduhsJoJs5hN0x/Ekx1vcRraOvIV
-         KTQQ==
-X-Forwarded-Encrypted: i=1; AL+hErGeYWtU2DY4BWAUv+sIZA1qWn39NSvM5QvBEPB1rIzLnoKfez3yE9hvKerr5x5LXBCaztxXkE+ZH0QgFXA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEp/AL1f222AH2dnCh6EB9d6YRrkMzkdUA+FJD3/hQRLTTdVA/2
-	kSAiEcBZcHj6imltvq0u2wWwFkp3L3+oOv+TEPO33ICJQJjiXZoe+Yst
-X-Gm-Gg: AZFdTZcACv6+eBrvUcGcJkFwwdDQhFMscWVLVDHLClyy8kLSHSiLO3T1GtKlofZcXkB
-	XbfjpeDp9T/kU9k6EL26kWAlvcZeGe9vR2Q7YlQWb6ifftTI/cUqcACQcDB6f+tB3++mJWBYDcz
-	aVS9wYR4ZpL1CSF/JJw9U13m3g/6qPJAEL9xIXp/L5qNHvyaXpGvFi2rhsa4p9qlnVQ3RxZXMZQ
-	D7Z55FCnZyCC5sJx4BDaTs6PMgI5R6ogWUW/fXtZHJw8JT3iNpCSHO3KJzT+N/CcrYSnuNqvRfa
-	hEyEcWFGmAAU45aveEFpBHVnncVJXtzb2R0TqFTETSjcFvY2s7aFYCjSgMt1tZ/WaKz6+X1MfZv
-	pAJl+/3CdcQurSA14kULEFgx9KD/XCKrXHgXVx+Ygmx0lJnvTbjMPvMpWgkSqmzgkX9SHvGqP/W
-	HyFj7k4SBPauseTj76uYq5LMVWIg5JvZoigehzvFw+I5SRWclKAtJ+jeHzmBfhfYFhdPxrojpHA
-	JFZfAPi9531ikaFkA9QI28XieXJS1cjjMfz6cvoLLkp4okA2kB/EyafBa/Y8sIeJsMlUJmllAAt
-	VgYN3RC4wFsMpNqIVcH4EjBZSG+x0+/Slh7eLLPwOKHGlV16FYKqrZxXpKsbXoS45ZA=
-X-Received: by 2002:a17:903:985:b0:2e2:d77b:e587 with SMTP id d9443c01a7336-2f42c3f9a66mr20121755ad.18.1796798762906;
-        Tue, 08 Dec 2026 22:46:02 -0800 (PST)
-Received: from spi_pic32_v4_final.eml ([177.2.22.201])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f6b08sm9218615ad.64.2026.12.08.22.46.00
+        d=1e100.net; s=20260707; t=1796798770; x=1797403570;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
+        b=KGUuSziRcIhFmpeo4cmxD3R6GRbn229zlXQwJ+Ewo+4PkKECdMa2BFfolJ6/0wmeVY
+         FiRcF1EInBLQbAuzwq3HRnRsTrST+7B6vLAEJ9AO7brTrnQBZBjA8ohwGkeWx6sMaSe/
+         D66WYdpw53PZmGObbziLxEcRLi219/DmDO4Ii+heAynuo9G1Inp7hPryIfmNYJpaKWJV
+         gsnoPlZSJFRvUPnR4HwrFWFKW7HabJEBjEEj2RzVbhCHic6Lf+DxqYIsKT7/xAKiI3i/
+         tbqO2W265P1NSOUlZU6UNb7xzYsHd1AMrsqJwZDf2siFsBosvg1AywgFvLP5UvO66Y2g
+         UCdw==
+X-Forwarded-Encrypted: i=1; AL+hErHEC/kcyZdX6PtOEFSrkCiqfSVp4RI/8ETiUzmXxzxuqss9QWe9Rd4xrGgHenTWe/UUKMIOFelL+O5O55M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkepphVC7LA+Z4NqDy/WGjlYCI0va1JYBBko3Gn0nXuHL2Q2tk
+	mdgZIw3XJE4ACH1HqZC7cj+qjWMJFxgz9KajtBD2IESdjGivFmpOktdMJlTvime6Nw==
+X-Gm-Gg: AZFdTZeha3AJWhIqSWdP93dn6osoGe7fMTe867KflU9gEZXQKcpd+RDLLpNwbsdXGW6
+	6PiVYwNSAuwQ5zCb0048ym1txEcGcehPJ6MRTwW8+L+/NytS9I31fMyJTWxEw1ADXRDnaYfxqOs
+	LlpSCuoiNAZqF6+KwXK2KUeYmzeF8Y5bK2Gi7dRi05PYJ0+Fo/6xQ5Q3Sou6SI39Sai3A3Esdni
+	NyO0fo4T7PJFAdHF4EFTVx+dfOL/SfXESWiaVC78c4lig3vzp4QYCySEJs9BDFWss200MCBT00W
+	w+lgvKB+TY6s8Rch29Snt0iRC4RfeSjL9Hi4157JewA72VHLtJ/TVjEeIbyI4XFw5eLF7+FMI/u
+	AKlo9N1HXXCFHhYhDTtQPUu7nLCs1owmS8s/RADSo6GW2iCXPRqPQt6MZ4rqHtqSAL2LJ1kBFrh
+	J7HRsfUYlgqLfrSPwhUHfnMl/IDUbmBMKhk7NThhuzA1gUICK+7EXEr8RjemBARSTZEjj/Npxm5
+	iPXsVIga+/7J6Qmaz37YS8jc3vE/ykT4YAnEzzGYxMPb/dOIlK4RkdkpRjOgUrUuFSg+UtZT/pW
+	pgl/oBFbHA6AJ9BI7qOtmgOicXYk5cGHSRW3S08NZXIv4uiXckxqhZNwskhKtHtKj5G74nJy+z7
+	eGkMHyTKczwxo0wgO
+X-Received: by 2002:a17:90b:2cc6:b0:3a6:e159:a229 with SMTP id 98e67ed59e1d1-3b84c0c97f7mr4207515a91.49.1796798770428;
+        Tue, 08 Dec 2026 22:46:10 -0800 (PST)
+Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:12cc:5172:e86:7603])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5cc0sm9035575ad.38.2026.12.08.22.46.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:46:02 -0800 (PST)
-From: Wang Haoran <haoranwangsec@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4] spi: pic32-sqi: guard against empty BD list in pic32_sqi_one_message()
-Date: Wed, 09 Dec 2026 14:45:33 +0800
-Message-ID: <179679873339.12260.8134949414161423878@gmail.com>
+        Tue, 08 Dec 2026 22:46:10 -0800 (PST)
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Barry Song <baohua@kernel.org>
+Cc: Brian Geffon <bgeffon@google.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Richard Chang <richardycc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Xueyuan Chen <xueyuan.chen21@gmail.com>,
+	Xueyuan Chen <xueyuan.chen@vivo.com>,
+	Nanzhe Zhao <nzzhao@126.com>,
+	Chris Wiseman <chriswiseman@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: [RFC PATCH v4 0/5] zsmalloc: replace shrinker with deferred compaction
+Date: Wed,  9 Dec 2026 15:45:37 +0900
+Message-ID: <20261209064551.1637354-1-senozhatsky@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,59 +106,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-From: Li Ximo <lixicaicai@gmail.com>
+This is a follow-up to Chris's shrinker removal patch [1] and Barry's
+Pixel 6 fragmentation numbers [2].
 
-pic32_sqi_one_message() calls list_last_entry() and list_first_entry()
-on sqi->bd_list_used. These return a wild pointer instead of NULL when
-the list is empty.
+Removing the shrinker avoids mid-swap compaction stalls, but without
+any automatic compaction we risk regressing memory footprint on systems
+that do not run a userspace compaction daemon, and on systems that do
+proactive swap-out without hitting memory pressure (no shrinker
+triggers).
 
-The SPI core accepts a transfer that has neither tx_buf nor rx_buf.
-Such transfers queue no buffer descriptor, leaving the BD list empty,
-so the wild pointer is dereferenced. Bail out with -EINVAL when the
-list is empty, setting msg->status like the timeout path below does.
+Replace shrinker callbacks (now removed) with deferred threshold-based
+compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
+configure or disable it).
 
-This issue was found by static analysis. It has not been triggered at
-runtime.
+Link: https://lore.kernel.org/linux-kernel/18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com [1]
+Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com [2]
 
-Fixes: 3270ac230f66 ("spi: pic32-sqi: add SPI driver for PIC32 SQI controller.")
-Signed-off-by: Li Ximo <lixicaicai@gmail.com>
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
----
-v1: https://lore.kernel.org/r/20261026115219.3528114-1-lixicaicai@gmail.com
-v2: set msg->status on the error path as the timeout path does, and
-correct the description of how the empty list is reached (the core
-rejects transfer-less messages but accepts buffer-less transfers), per
-Mark Brown's review.
-v3: add the submitter's Signed-off-by, as Mark Brown requested.
-v4: add the From: line crediting the author, reorder the Signed-off-by
-lines so the submitter's is last, and use a 12-char Fixes hash, per
-Mark Brown's review.
+v3 -> v4:
+-- addressed Sashiko's review comments
+-- what's still under consideration is zsmalloc threshold sysfs knob,
+   routing it through zram sysfs knob for the time being
 
- drivers/spi/spi-pic32-sqi.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Chris Wiseman (1):
+  mm/zsmalloc: remove shrinker
 
-diff --git a/drivers/spi/spi-pic32-sqi.c b/drivers/spi/spi-pic32-sqi.c
-index 35f0c60a31d6..33cd0ab63181 100644
---- a/drivers/spi/spi-pic32-sqi.c
-+++ b/drivers/spi/spi-pic32-sqi.c
-@@ -392,6 +392,17 @@ static int pic32_sqi_one_message(struct spi_controller *host,
- 		}
- 	}
- 
-+	/*
-+	 * A message whose transfers all have neither tx_buf nor rx_buf
-+	 * leaves the BD list empty. Fail the message like the timeout
-+	 * path does, before chaining the BDs.
-+	 */
-+	if (list_empty(&sqi->bd_list_used)) {
-+		ret = -EINVAL;
-+		msg->status = ret;
-+		goto xfer_out;
-+	}
-+
- 	/* BDs are prepared and chained. Now mark LAST_BD, CS_DEASSERT at last
- 	 * element of the list.
- 	 */
+Sergey Senozhatsky (4):
+  zsmalloc: introduce lockless zs_class_can_compact()
+  zsmalloc: add deferred threshold compaction
+  zram: add compact_threshold sysfs attribute
+  zsmalloc: back off deferred compaction on no-op runs
+
+ Documentation/ABI/testing/sysfs-block-zram  |   9 +
+ Documentation/admin-guide/blockdev/zram.rst |   2 +
+ drivers/block/zram/zram_drv.c               |  39 +++++
+ drivers/block/zram/zram_drv.h               |   1 +
+ include/linux/zsmalloc.h                    |   3 +
+ mm/zsmalloc.c                               | 173 +++++++++++++-------
+ 6 files changed, 172 insertions(+), 55 deletions(-)
+
+--
+2.56.1.987.g2ec0ab4260-goog
+
