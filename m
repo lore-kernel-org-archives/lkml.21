@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821698;
-	b=UEQXuuAM8dMTwJhFWdzRVV+auQHQkgwOhnxOS1zkU0AjO6XyXW6NxLFt1voHzFVJkwIK
-	 0E/x/yzsletQXSdU27hziKIyzoS/A9UFm8yFdf9J9wjTigDalMX3/bUD07T+P8AEW/Iqh
-	 i+Bbz/eWYJjxeH5o4VFZyvx9pzI7Vw+PiCN7k50yjm5JwjpELnb6KNZQ00Uhd2lS23JWP
-	 YvwmTWjlVJVHxGg5jQuI8WjIDioiUVlmr/t9kNuNhAeaUwFfo1NQcrsgBYPCCamEyBkTJ
-	 Ly1YYWV8T/kLGexKHf6dlYio1PrdutW+AB/gz5jpXlNMlH18Hb6cvyGeqiaOFikXFNA==
+	t=1796821708;
+	b=fvw9bsPFFPLCW3B41ib3AGsIj9VsgdCltTLe8E7Ot89W797nA/2a81rFC5oAFltoH9RD
+	 FoP1c25nfeliwA1d0E7GLrpuGhUGG68nilY/2FH2AbF1glooXDPFQ8bHHymJAV23vwgsr
+	 qW7Ae/JGVwncb4BEZ+0mBK7cl2mVs+zRvtmz9M4+Sm0KLmy+8D9zgGxDigUWDnNAO6dBh
+	 VKJ2E16hbUuweVZjrupK3dBgQjIJlPnUkOMg9UUQdnMB+I2bW71U9iBFlSRjdG2pwjs2n
+	 1XX28Th3Ylaj3JAgnleGlr67lgVNSAqVEnq5raVadnY1eO6RBIrfle3EQqsIiQwGzpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821698;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=hcR/2UxjlR4LTYtZAmp1OCR9Oqs2CT6QedsNAY9/hGM=;
-	b=ne6SohF8/kAAFxPxSynPKKsXf3TlV5xBpqVbJhsfoho4AiIOmnZ/DouxA2rUI1/BwP8J
-	 Fb2KFEZr7KvQzlN5FiWhUJGY4gVBw140MuwLb1FZIhpG1qE+Bn6//Fy2SWDDxO4m29vOK
-	 jOZ59Udc/6iFa7NrG4mlhl62mcs8fIqjZi+T4Su/2iTGaptCTVc9J9bYV4daYXEkX1w4C
-	 e/hM03UMELBBb74hRsS+rvHEwFUF6fP7FxxNeyvC+GIb0IBhwU6ocOzrz7r8ff1C+U8Yy
-	 0K0PfHxOvIB5ovPW7MJqvJMRw5BmIxWRBRbUyH00WgnbZzIpq2Abvoovi8nRrpH4cnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821708;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SSzltfc2YBptiQP2jeSIYWqkAU2V19D+sQ7FMmABJgM=;
+	b=vYkX9UegXsubEvP4QGreIRrdpW+yO/6ySYgOPHCHQZNwrU7Q0l0YonjxDDbwCtsoEKXs
+	 KUzFWOKF975uakpgTMzqQzk4pLa50WbKwDD6Thx1hIpKifyeqfC2SmDQoFbmbuILrl5u3
+	 ru2OteppXJklnRyDG/5b4qqKNKPiW+k/+0KA6pybEgoMW1WHkmsqXqu+XRj5OXG8CyLPM
+	 BkLmCdcyrIhS7IBvtG+vfsSMzPRUgyg4dJBPKZPkTmHKOYOsLVszjYJxL1NUoynRfAa67
+	 3fI+LSws2yYDjIB9NECMG7QyNMldBfC92OU5uB9gKR3bI9PZbLP3f7QLvxMp6xr9keQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FA62606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FA62606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8DxjdJBUhlrzBMnAA--.2448S3;
-	Wed, 09 Dec 2026 21:06:09 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxBc09UhlrhjU7AA--.21947S9;
-	Wed, 09 Dec 2026 21:06:09 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RFC 7/7] LoongArch: Select ARCH_SUPPORTS_CFI to allow CFI support
-Date: Wed,  9 Dec 2026 21:06:05 +0800
-Message-ID: <20261209130605.22237-8-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
-In-Reply-To: <20261209130605.22237-1-yangtiezhu@loongson.cn>
-References: <20261209130605.22237-1-yangtiezhu@loongson.cn>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O//EgAJp";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69322606A32D;
+	Wed,  9 Dec 2026 13:08:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O//EgAJp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C68A1F0092B;
+	Wed,  9 Dec 2026 13:08:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796821708;
+	bh=SSzltfc2YBptiQP2jeSIYWqkAU2V19D+sQ7FMmABJgM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=O//EgAJpWb0ZsDHxuBO0T3iKmO/DZ4qbGl0wFcB6Cise+VmMEZKe3d++w+Des3Mg3
+	 ljkmOF7Z+6zMjFItzwe9XqbnOfgBrK+2ex9t1krmRSpcGC/Et8oSVU/zpxavRJeHHK
+	 Nm2u+YSjdfUNuAE1WSovAVUSGmBgn0mFZ2V2tHmTi8SbXWMHCNjIH3HrOOs+Bhvb+M
+	 t2t3EhoqBQ6QIozEH2oAVd0HQU/6xxp7RqkwMYRWINCRSw4zC+Iue49CBDUK7WGho9
+	 5sNJVhIq6mvbHpCpWNTDdTNhGLqweMz5L/hxQ8ac5bfrixRRyUkFn7f6MVWO791n4k
+	 2li/pGj/KZlaQ==
+Date: Wed, 9 Dec 2026 21:08:25 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Wang Yang <yang.wang@deepcomputing.io>
+Cc: linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev
+Subject: Re: [PATCH v2 03/13] platform/chrome: Allow transport-specific LPC
+ response timeouts
+Message-ID: <axlSyeNccn2V3R6j@tzungbi-laptop>
+References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+ <20261204042112.2985112-4-yang.wang@deepcomputing.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,47 +59,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxBc09UhlrhjU7AA--.21947S9
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj9xXoWrtw4kXF17CF43tFWktr43urX_yoW3ZrX_Ja
-	y3J3W8Wrn3Jayxu39agFZ5ur15Aa1UWFy3GFyIvr4fZa13X3W3J3yDJ3Z8ZF1ag34UuFZ3
-	Z3yIyr90kw1FgosvyTuYvTs0mTUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUb28YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_JF0_JFyl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
-	14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
-	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j5l1kUUUUU=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204042112.2985112-4-yang.wang@deepcomputing.io>
 
-Now that objtool, indirectly called assembly functions, CFI trap
-handling, and the BPF JIT compiler all support kCFI on LoongArch,
-select ARCH_SUPPORTS_CFI to allow CONFIG_CFI to be enabled.
+On Fri, Dec 04, 2026 at 12:21:01PM +0800, Wang Yang wrote:
+> Preserve the LPC default of one second and -EIO. Let a transport
+> supply a deadline and timeout error without copying the polling loop.
 
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
- arch/loongarch/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-index ed25f74fd136..e84f37dc9f32 100644
---- a/arch/loongarch/Kconfig
-+++ b/arch/loongarch/Kconfig
-@@ -64,6 +64,7 @@ config LOONGARCH
- 	select ARCH_STACKWALK
- 	select ARCH_SUPPORTS_ACPI
- 	select ARCH_SUPPORTS_ATOMIC_RMW
-+	select ARCH_SUPPORTS_CFI
- 	select ARCH_SUPPORTS_HUGETLBFS if 64BIT
- 	select ARCH_SUPPORTS_INT128 if CC_HAS_INT128
- 	select ARCH_SUPPORTS_LTO_CLANG
--- 
-2.42.0
-
+LGTM.  Will apply once [PATCH v2 02/13] is respun.
