@@ -1,99 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796848264;
-	b=HewUoZ7mi+JpTTCkzl/5MI/mSW2URdechZFKhJD0gArFTlRfntC2AduX/0TOyOBZFX7U
-	 imc2ubTi7uDNVgm2dMCSxEZarl90g3O5V8mU3Fr1rsj+PYdFsSAwQe+aHOmjah+6p7spk
-	 ByCvB1VsiODpB/8635ir+EpOi2+ckZovx3CpoUmQAUL1FVJHxhfRAiJjNT9bWSLSCyPUf
-	 d2Sv/7JUytT8ByGhNnZx13mnM1QaU6oeEv5+zFkom48uG4eWUNdb1pZYqbh/xD4VuiXie
-	 XxMZr9Qn+1YrQT9+SB8cP/MD7RDtSxKoMZblzFpQH3UQa9oOBacUQyftrTTjTNadYbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848264;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aV2Bsvb1LHGAMk5ZdHQBQGzkzKWfZU63B5cUe8N08oM=;
-	b=Y8OzS1JN/16qaihyyKvGlul3c7U6+pvo5gpgwV5OKR4csAo7o10cPITNhrb/R2Es0F93
-	 kkye6FcEJ2yJKYIJ8Zz/9NXLJ2S0WbG7nQSF3W8ramSm0njioCnZhn3YsElxXeHehqH8c
-	 KVbWu22z77Tb6DrU1aoZd3ONQOKHxueERmJKNiUEceFxuon97N2Xjyf5wpYWp/kOwaq6z
-	 IinRGs1YG1FUz+mpU9QHhj8Pt7a+d3yl3KApCAPwUadbd2kBbwgh/4cAmj0ZEuBv8SfvN
-	 rWEYg1KQESqYKzoTwkWLa0NqV6xGO1G4jGQmV8NLk2aQzWb2s8LukBS63BFNfcfOLbw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=etsalapatis.com;
-	spf=pass smtp.mailfrom=etsalapatis.com;
-	dkim=pass header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=yuC5mquf;
-	arc=fail smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796848445;
+	b=l1kmm/9mdAYuxUv4mH0drKNooDmBorGCj6GB/vNkOuc/2AcTefHEIymkvwa9k7igp8B0
+	 rwdKvG3PygANWAJcWLxyYVnXtXhCZyEb1zYQZJ3Bh2PHZ+qopUxweWjurXdZz5PofKX0G
+	 fHwpPje8ek7+sGcLx00xUZu+BQK7M0F69fz116FHUXEBMQQ3+WrrbPXJ2Ut4wPYldiCTZ
+	 SV6z8heEvjT0du5QzrSvxWlkBgCsh0ZUEEpYaJShUEbk5RgtsqNouB3a79ka8DaTVUQfI
+	 dAd4dAN7L8zyllaLaFDE/isFhPZkQqTMfWM3r3u6EqLIMEibPhKYAfrYzK+q+Yelrig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848445;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=oqZghjwSvScKCgRTWKNlmtpO48PXaKIwg8woHZkBzj0=;
+	b=nr0e1Yw+ScM7HOH+5yVjp9BfxTmKkniOwG+Le3IYjRoqbIp36UIrnUs2KRUPe3HdIRr0
+	 rvbg5+3Sxjk2uhuPmdY8Qya7oBSBwnqrs6sZqOONGFNfcRbiF7wf2iZaCwTVwj+3ChZyh
+	 g/NIGt+XUAofzxJrj8gWO0M2xu4HZsuWDCv4twTQwOsNwZLLbL+C66Z0kcOU5I46z4WKE
+	 SS7iBt+iBkpFw9AqXBiGhTKedZAPqa+yyullkZ0Mk46+yYqfkmVPgN+hTJKzu1ryX6gOm
+	 rOVt/3YBFh1YEomSp9PeLZByFtccULVFEB2kj3TLYL1uxxgp6FB/y+QZ+oHCjiO9RXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wKFmB9QE;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="q/WDLeCB";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A115C606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:31:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A115C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=etsalapatis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=etsalapatis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6277F606A31A;
+	Wed,  9 Dec 2026 20:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6277F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=yuC5mquf
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b360828905so13525027b3.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:31:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796848262; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kh+GHYEx7UQwKrOuK2nzZ6KM03RBg18tPGIivsQBLChk4mSJxv3bMcNOQnE6ibBzz6
-         X3AVD2EkL1v8byxjoodZxc1e5FgkHm47z7di0Tnt0sW1ZadSdQtw5EVLAd8HBabqMd0p
-         Ew4T0AR6eunp7pCHByIjMiRLQu6RU8UKb13PaVyK/r5BkQqeQhQuSa6/lie105QNoqhk
-         RQ5DKh+3uOOxiSai0pXTsgxJezNpzIYMmBWG2A7PqDZF9I6BgUpuEfxT6HInwXFrTX6h
-         Wh//D5rqrT7+z8x75ovgE5iE6Gep3qd6+4KlKurWYPXu7Lzi1I/JX4dNV/7OyA92RLg8
-         BBUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aV2Bsvb1LHGAMk5ZdHQBQGzkzKWfZU63B5cUe8N08oM=;
-        fh=H2jXskgACyjAn225l4YUtQ1B1V5FPYjcT6PpKvgP3K8=;
-        b=T5lGyB2a0f74dejTcSEgNgjjkyLfzmh5YYycbtDdpopJsbY6kvcEHfkDa/Aun2q9be
-         AB/fm3h2xu3fvtX+cSgP8B9+BO4P6htDVNXQrNFkN9UzWZhNVPnpktBr1XgpDxhfngAb
-         vRa+MlmJpSoe5WaMKnBWyigNOe1Ax3gcofAL/LtxSc9iPTo/B3ahySoO0lJeJCCqAxy+
-         Y8KHaEpMOSs3GkG3v8tvqy9MCaTC6vOZ8NwcsKqvmcKpiUZwbk6DqDSwP83dvfJG6ceb
-         OcunA0yjMAPK6Pe/CiFBNyYZ3pyuvEPJavQLTC1V0aUnlqGecPGli9kewIXJcoTnTxPF
-         4aUQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=etsalapatis.com; s=google; t=1796848262; x=1797453062; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aV2Bsvb1LHGAMk5ZdHQBQGzkzKWfZU63B5cUe8N08oM=;
-        b=yuC5mqufNfcZGJ2BN3E94Kl2xzt6u+CRe99/+fTGsW2aAvDLV616rGF38gIQ5K6gRC
-         pWTDO08IQN6Tpa+IKQa096w+UDN0xYq+oU0Wz/jFOXdUaPAPsS/iso3XrP+KUT8fmres
-         MV9NP6kNX4masE7FE/PIdEFHKxJ1QGXBTcFWOhKb4RiSSKwtVXiQXfEIKa7hdpmBmB+N
-         3YP7yIZjUH5JP8SwQrr8te/5QfLID8GfMxnGEASKZ96kNPuyXMW8u1V6zH6wbUuhHb0I
-         pQDZjrQkPV7SS2YnxUioF3jkMxR7MmDCekdBZ38ovfCI5L+f3vpyZBtALgLXsxTRM00/
-         cwnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796848262; x=1797453062;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aV2Bsvb1LHGAMk5ZdHQBQGzkzKWfZU63B5cUe8N08oM=;
-        b=uBLoj9tjVcWTvMgVtpYFwQ8SlY2iuUFKedsdN3nOMyfgHt9oZ2ZVxP3Xo+4hCrbEJk
-         8G1sDog9vjetDce+uy1Go9/INNCZkXU8ivUvR1DdstXxlNBCDGBYTwokjAxGJMAWkfDG
-         TnWrGkz32qFS08DPjUcK2nWAZswbtwv756NZTAmkpSacgsnQaZ0fWhe5tF5HZUTfwqnf
-         6974sISiI6Zbj291NMm8Zr4G1S57lpAg1pwACvNGdKc9AwvxP++fbnTLfRdStiFZbTqK
-         I7DCiqZIrlwDp71j7Wo2xFMLHIMX6J9lD18GTD2dM0wkBXOyEJUR8zXdouNj4ifPfJVM
-         lVgw==
-X-Forwarded-Encrypted: i=1; AL+hErHBaxL6Q6NNDqbfUBiBjN3xW1TfhBGzuH4S7hlZXVk/6VtSlVA4h4WR33RJJeNm2icZ3nH9RW4wGES09q8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8U8nC963ix4h+AxWTAfbtB8Xn/1TN6esjQzl0bcSKSMvLs+7gh
-	G7sYcGqtOVObE5zCm4kJBT4je1B8nN2k6etA2xTMS9sAmtZxoHo87J8ZfkCxUOR4A23sp1YtyHk
-	5GxnueZ0rl02w68Y6Fy3QoIVAHgHQBLAi8cAB2YNs+g==
-X-Gm-Gg: AZFdTZdVY1499rFitBn9ead0UVlrMqMWKMB+7824/v6PyNCICNm+MzJC8Sv7WuUFmF1
-	P4uHx4cy6mVsCxO0INmFWbUnayknnSidt1EundS0ZQKEhEUpXCscArVJrEq8QZWJbIltdcEXTdG
-	Yn80fUmelmBC9wJY+9v0FG2RpHzfxXYRuneAr8XnN2JWwupPP5SGFXfSxxiKPPgoP1kd6CuB5ZP
-	k28WJaErqCszCOGt3ESruRlDwEWQWc86avAaynaOiNN9Jyd+MYC8ZlsUoIUuVrkxOTrXup0RMtN
-	DygBY4t6pOTfD+elPpbfDQFwbNpOJ9wAcVCI3GHQJbeVSjtTv9lwnJz51pfO6Y407Z8lGw775Ml
-	avv8yjPv8D6fYhnf8sJR3BS2jk+8N5I3XBoQkoS9q3n163kQ+wpoHk2Bae5zJuJPzF4eW1VAh
-X-Received: by 2002:a05:690c:dc8:b0:8b3:a12:2 with SMTP id 00721157ae682-8b735a974e2mr15972197b3.32.1796848262625;
- Wed, 09 Dec 2026 12:31:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wKFmB9QE;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=q/WDLeCB
+Date: Wed, 09 Dec 2026 20:34:01 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796848443;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oqZghjwSvScKCgRTWKNlmtpO48PXaKIwg8woHZkBzj0=;
+	b=wKFmB9QEEIfpIeGgaDtDcZxNiWUXGFX60e6SfOJJLn5cAG8J9yGNF2YXJn5hwvqdCzk061
+	oGfYCUiJ+gqZq3Azi6q19vWL15pNRf7lIjkHfdXY7pYyPBMFzgu+5CMwuVGC9ud8KRfuHq
+	k3jmy1S71p5TxSuSLh9xPR6wEGN/ln+OwJMS3EJUNv24NaRVrpdVzYz6W/KOntrSf6DKGU
+	1D06JmdX4mHXR05Wk++A/lVaqdqF7SFvD4nxmQ/CWt0kDEyQ1v7gdwkyqMLKf9TIj1llRT
+	dvI7Z90QltfurKi6mKcTxOvzoI3kNP00ekdgzkAwwYXTzUZMPzeIU01jz2sLtQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796848443;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oqZghjwSvScKCgRTWKNlmtpO48PXaKIwg8woHZkBzj0=;
+	b=q/WDLeCBfBy0WF5MpSB0FYKP8nQoDUm4j7M8fYV4dbyd4cbI9bSt3+OC2k+tooIOEnfvxL
+	nJijSz00N2pBxLAA==
+From: "tip-bot2 for Yiyang Chen" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: irq/core] softirq: Limit the BH count warning to RT BH lock users
+Cc: Yiyang Chen <cyyzero16@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, x86@kernel.org,
+ linux-kernel@vger.kernel.org, maz@kernel.org
+In-Reply-To:
+ <4103eb7e6caea1afad16e5523ded3f2a30c40ee8.1795455101.git.cyyzero16@gmail.com>
+References:
+ <4103eb7e6caea1afad16e5523ded3f2a30c40ee8.1795455101.git.cyyzero16@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,61 +81,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124060357.11700-1-emil@etsalapatis.com> <20261124060357.11700-2-emil@etsalapatis.com>
- <DN38HGVL8JHQ.2ZVZQCKFXVA9T@gmail.com> <awWRZ9xCzWLnj_R6@thinkstation>
- <20261125140902.GE2668804@noisy.programming.kicks-ass.net>
- <DN4QLI2XAGO1.2DDIFJ49PNRPS@gmail.com> <20261126094403.GA49833@noisy.programming.kicks-ass.net>
- <aecebb39-47c9-4b0f-a076-ac0ddc7724d9@kernel.org> <DN5FM9P3X2P0.2IFD5DFBRELP1@gmail.com>
- <3a44dbfb-265f-4749-b411-9491a0bcf8c0@kernel.org> <DN5G409Y1VV6.FWWRMP1I8IB1@gmail.com>
-In-Reply-To: <DN5G409Y1VV6.FWWRMP1I8IB1@gmail.com>
-From: Emil Tsalapatis <emil@etsalapatis.com>
-Date: Wed, 9 Dec 2026 20:30:51 +0000
-X-Gm-Features: Aa3M54pjOjiUjJe4BJAAUTKsvof9GQIkrEMJuaxndH72o9o8uVPZTw7G2mYRd4A
-Message-ID: <CABFh=a5qr40EZaUrkdAVohffRebTEJfzTX-1PB=OBSv9csJDUg@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v1 1/4] bpf: Add call for selecting kmalloc or
- kmalloc_nolock at call time
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Harry Yoo <harry@kernel.org>, 
-	bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
-	daniel@iogearbox.net, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-rt-devel@lists.linux.dev, Vlastimil Babka <vbabka@kernel.org>, 
-	Hao Li <hao.li@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
-	linux-mm@kvack.org, Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Message-ID: <179684844167.2286038.10386105005229360540.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 9:04=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Thu, Nov 26, 2026 at 12:45 PM David Hildenbrand (Arm) <david@kernel.or=
-g> wrote:
-> >> Which part?
-> >
-> > kmalloc_nolock :)
->
-> lol. Agree. I guess it is in some ways :)
->
-> >> I don't see any new concepts of failure modes vs existing code.
-> >
-> > I hope we can sort out the rough edges.
->
-> 100%
-> That's the goal of this diff. It removes one of this rough edges
-> for user's of kmalloc_nolock().
-> Today it can return NULL when another CPU holds zone->lock
-> or n->list_lock. It took long time to debug in production,
-> since it didn't look like lock contention at all.
-> With this short diff that rouge edge/corner case goes away
-> and spurious NULL returns disappear.
+The following commit has been merged into the irq/core branch of tip:
 
-Following up on this, should we take in the initial BPF-side
-adjustments and look into modifying
-kmalloc_nolock later? Avoiding kmalloc_nolock calls whenever possible
-and making kmalloc_nolock
-more robust are orthogonal. It makes sense to use the least demanding
-alloc call possible for a
-given BPF call site imo.
+Commit-ID:     db1f5947682a9766305c56ba32f74c4b21b3d3aa
+Gitweb:        https://git.kernel.org/tip/db1f5947682a9766305c56ba32f74c4b21b=
+3d3aa
+Author:        Yiyang Chen <cyyzero16@gmail.com>
+AuthorDate:    Tue, 24 Nov 2026 01:42:11 +08:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Wed, 09 Dec 2026 21:27:02 +01:00
+
+softirq: Limit the BH count warning to RT BH lock users
+
+__local_bh_disable_ip() warns if a non-preemptible task first disables
+BHs while the per-CPU BH count is nonzero. Without the RT BH lock,
+this check can turn off lock debugging on a valid call sequence.
+
+With CONFIG_PREEMPT_RT_NEEDS_BH_LOCK=3Dn, task A calls local_bh_disable()
+from preemptible context. Task B preempts A on the same CPU, disables
+preemption, and then calls local_bh_disable(). B therefore reaches the
+warning while the per-CPU count still includes A's BH-disabled section.
+
+  Task A          Task B
+  ------          ------
+  local_bh_disable()
+    softirq_ctrl.cnt +=3D SOFTIRQ_DISABLE_OFFSET
+    current->softirq_disable_cnt +=3D SOFTIRQ_DISABLE_OFFSET
+  <preempted by B>
+                  preempt_disable()
+                  local_bh_disable()
+                    B's softirq_disable_cnt is zero
+                    preemptible() is false
+                    WARN on nonzero softirq_ctrl.cnt
+                    softirq_ctrl.cnt +=3D SOFTIRQ_DISABLE_OFFSET
+                    current->softirq_disable_cnt +=3D SOFTIRQ_DISABLE_OFFSET
+                  local_bh_enable()
+                  preempt_enable()
+  <resumes>
+  local_bh_enable()
+
+The warning relies on the per-CPU BH lock serializing BH-disabled
+sections on the same CPU. With CONFIG_PREEMPT_RT_NEEDS_BH_LOCK=3Dy, A
+still holds that lock when B runs. Since B is non-preemptible, it skips
+the lock acquisition. The nonzero count then exposes B entering the
+section while A holds the lock.
+
+With CONFIG_PREEMPT_RT_NEEDS_BH_LOCK=3Dn, there is no BH lock for B to
+bypass. The same nonzero count simply records A's active BH-disabled
+section, which may legitimately overlap B's.
+
+Guard the warning with CONFIG_PREEMPT_RT_NEEDS_BH_LOCK for as long as
+the lock is optional. If the lock is removed, as discussed earlier,
+the check can go away with it.
+
+Fixes: 3253cb49cbad ("softirq: Allow to drop the softirq-BKL lock on PREEMPT_=
+RT")
+Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Link: https://lore.kernel.org/lkml/20260310115534.3477871-1-jackzxcui1989@163=
+.com
+Link: https://patch.msgid.link/4103eb7e6caea1afad16e5523ded3f2a30c40ee8.17954=
+55101.git.cyyzero16@gmail.com
+---
+ kernel/softirq.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index 7fc2200..f64f6b5 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
+@@ -195,7 +195,7 @@ void __local_bh_disable_ip(unsigned long ip, unsigned int=
+ cnt)
+=20
+ 			/* Required to meet the RCU bottomhalf requirements. */
+ 			rcu_read_lock();
+-		} else {
++		} else if (IS_ENABLED(CONFIG_PREEMPT_RT_NEEDS_BH_LOCK)) {
+ 			DEBUG_LOCKS_WARN_ON(this_cpu_read(softirq_ctrl.cnt));
+ 		}
+ 	}
