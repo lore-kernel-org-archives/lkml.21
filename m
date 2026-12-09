@@ -1,70 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813401;
-	b=kDEz0l8vPQzV/QlgThLssgM0fYpyZIVQX/QPZ/e3IbEtHos9wNFsgl1EGU0GX1X6JjhG
-	 l6dU4ocsCmbzx3tHVevl8AGjbrtdPyLP0VxkWnqQY7qgvWpCupEr+MaJlF8gb4/p1KwBk
-	 PIWT9EmkIvM6k+R3QJqBU5dkQvoUjbOTdpfP4SimA1RGbiEMN/YQNWLTkjxpRh226H72F
-	 wiVaBCbruDoIMad/Q9lLyLuPLDTIiWjY9xuGf+FY89n5w/LwPr9+0vQz5h/QCAna83wEt
-	 v9x9ERQfEhiyPScY+7S4rpquZuUlKsudwS+tmk7dxnp9TN3AXBjs3QbomnEcOR86Cdw==
+	t=1796813413;
+	b=2Al05e7brEbmLf7VUJ+6Fyw0wUVntBUX5MB1ObWGO2dUoFV296kn191AeJaawdXV3A32
+	 5xctfgeFW5eBran1nGzVs75uS1kpCxhGLAt3+hUF0ZB87E0wp50UKdRvRzOyNf3VQNfuS
+	 a9kdyQOzMbjOaLaS0ai1ynomunoLRgCyCGeR25KLy1ixPEepOLJKKwjpDjQnOoJPHqLFk
+	 tq7Pul0biw2U+DkO2RHiv4j9y3ddn1SGO6Y8iHpArI0hZ96gC7x1BbBLMebVgHBeKqelD
+	 5u874eICJhykKnYJm1Zv2/Et1STtnBSCdzj2PTRiGNt8ILlaawKoAVHRjSYex1CwKNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813401;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=VIqrehXfKw7I04jqO76T6rbpPqpTtSjomk+jFR9bFo0=;
-	b=Uuh9WYtsRkEOslPEStql7zn9zr37tyksbTmSpxDzMCeKlgbrhNK/hkmWl/ItbVyYRR6g
-	 +My8TTrja9DhJardjuZdZobk+iHuvO+XYTEE0//FCXsLfUxMR3tTIigpzpNEUadVTe0LU
-	 KZPGBRSHvT1D64oa3QWUHnyYmcQs2dKg0qo8sJMV3S/M2wYE5b8GS+TGcrrxMWHY3I54q
-	 n8Ar87J5mmoDUepBV0shPeyff/XiT3LPxvbw3EDf5CYc7UXPB2+RXwKES3OjEbKhpZPXI
-	 UEVJ8TmCwsnztEzNw/kVQums2mxu3YPFrQhSkcuMdXTKHecW2y2ulMW26ldCpwPNLug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813413;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=48Lks4Pa+dXHmwpAEPzLo70+pvnozqqHhjJvw+VEm4M=;
+	b=kfds0XuxyYRofx+AaPN8Ztnbr8tBOwEkg9QVcGdxPL6mQM6f5eHNuRtA9ERm0PJ+joqO
+	 fsVhtb3rx6HJxKEXJkH2zuZLI7i9UIra9wV1yUMwVLGJTIBwoUiCvS2a175PNLM65G4YY
+	 RunYt/khu1Qgs4lhtE4ouPefJvDtzG1M8VRo7eyhD4qGB7HyPRH/rYUK9yhFE9E5hyViA
+	 xSbNpCBA8RENRLrmiYPqce3I/S0rXaO5r4uxiKapbrEoPgygmOBxP98P4+Gux+SiAatOO
+	 w7s3Geztj7/V2U48M5UxZR4dlmR64K+XzE9WwkZZaYJ9l6jiai6v3z32J71rPlcDdLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vOMvI5T3;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6bdyVCN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7C6606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA7C6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53014606A31D;
+	Wed,  9 Dec 2026 10:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vOMvI5T3
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 59200C08CA0;
-	Wed,  9 Dec 2026 10:50:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 48C8060439;
-	Wed,  9 Dec 2026 10:49:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CE0D911ED0A2B;
-	Wed, 09 Dec 2026 11:49:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796813398; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=VIqrehXfKw7I04jqO76T6rbpPqpTtSjomk+jFR9bFo0=;
-	b=vOMvI5T31Ci0LuotsTJ+gJFfLh1Zd5J9DsZLy7C2yERep0vh+u3DaVOPCVQqSeZpAwLUka
-	khCCqi4QPvJdD+gvASiXMHTpeTddy//y3Wf8dnrdXU6XtEyJftC0zTfFO15JlkoLFc3mTg
-	XMQPHry60F5r2+VZVxIz7vY8qOQKSwasdShw7YsF/L3QZz5Ce2/iH5GVW0J8JMSi/P9kjv
-	XumrrCz0PvgllylQNzpO3JoGNnRh9v6p9QDXvEq4O521khCXZ56zRARq3fqhg/AkbY1/kO
-	kOTdLElviJ4O/4kdRcPp7NFiiArNbFZ66nNkL4ki3VRPugkn36sRXsuzBZawiw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- James Hilliard <james.hilliard1@gmail.com>
-Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Yuqiang Sun <izaiahsun@gmail.com>, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
-References: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
-Subject: Re: [PATCH v4 0/3] mtd: serialize dynamic partition registration
- with removal
-Message-Id: <179681339671.2394714.1078721147539016329.b4-ty@bootlin.com>
-Date: Wed, 09 Dec 2026 11:49:56 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6bdyVCN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFC61F0092B;
+	Wed,  9 Dec 2026 10:50:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796813412;
+	bh=48Lks4Pa+dXHmwpAEPzLo70+pvnozqqHhjJvw+VEm4M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f6bdyVCNDMX+xBJ7AiFsXQbBXstZw4KHBljMRmfcIk+X3tf1whhScOGa87puL0GvN
+	 J5fBtCqViomkLp/chSx/jmm3u149kvzYzcSiv8vAcr98WN/5S65c+kxg6gyw/3aoli
+	 mXpQXjBnkS0nde+pryy6+EQ4u8yDhbe63a4jDyI5Mo9yC3ZQE/7FmOVWQiSeZ50v9C
+	 7dtyzAhtk/u/F4lCmaQzhOUiNIDNbdGFP2YzenV3KlpuzBaMBC98Z+2+S3DLeWVInZ
+	 7qllKJ/rVL1EHyzOiMIrt9QrFqOcNJiR4m4+yy9j6tX62+qZLVV93eCUkqx8S2s6xi
+	 lgZghaRo+nhxA==
+Date: Wed, 9 Dec 2026 10:50:05 +0000
+From: Lee Jones <lee@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Aneesh V <aneesh@ti.com>, Benoit Cousson <b-cousson@ti.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	Christophe Kerello <christophe.kerello@foss.st.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Grant Likely <grant.likely@secretlab.ca>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jean-Jacques Hiblot <jjhiblot@traphandler.com>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Joseph Lo <josephl@nvidia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-tegra@vger.kernel.org,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>
+Subject: Re: [PATCH 0/8] memory: Fix Critical and High issues reported by
+ Sashiko
+Message-ID: <20261209105005.GJ12361@kernel.org>
+References: <cover.1796203994.git.lee@kernel.org>
+ <179681097284.84286.5119020817249720926.b4-ty@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,34 +76,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179681097284.84286.5119020817249720926.b4-ty@b4>
 
-On Tue, 08 Dec 2026 21:40:58 -0700, James Hilliard wrote:
-> A BLKPG partition update that runs while the flash driver is being
-> removed can leave a new partition registered after the driver frees the
-> master, or removal can free the partition while the ioctl is still
-> adding its sysfs files. Patch 1 accepts BLKPG updates only after
-> mtd_device_parse_register() has succeeded and until
-> mtd_device_unregister() starts. It does not depend on the other two
-> patches.
+On Wed, 09 Dec 2026, Krzysztof Kozlowski wrote:
+
 > 
-> [...]
+> On Wed, 02 Dec 2026 09:33:47 +0000, Lee Jones wrote:
+> > memory: Fix Critical and High issues reported by Sashiko
+> > 
+> > These issues were reported by Sashiko.
+> > 
+> > This series addresses all open Critical and High severity reports in
+> > the memory controller subsystem, rebased onto mem-ctrl/for-next.  It
+> > fixes a devm lifetime use-after-free in of_update_property(), timer
+> > teardown and re-arm races during suspend/resume, child depopulation
+> > ordering, REQ2ACK bitfield and divide-by-zero bugs, AMCR bitfield
+> > shifting/masking, __fls(0) undefined behaviour, and stale invalid
+> > custom_configs pointers.
+> > 
+> > [...]
+> 
+> Applied, thanks!
+> 
+> [1/8] memory: atmel-ebi: Use non-devm allocations for of_update_property()
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/4ac6fc45a6295ef639fb4271f13b6b6418c156f4
+> [2/8] memory: tegra210-emc: Stop timers on suspend and prevent training re-arm
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/f9b16112e9b1eba14f7572c61a4035c2a67fda77
+> [3/8] memory: stm32_omm: Depopulate child devices before disabling clocks
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/830695c2f589b6bd56a32ae32c4dae3145099d7f
+> [4/8] memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/6ce17de330cb9de9818ef0922c45b1c176f71596
+> [5/8] memory: stm32_omm: Avoid division by zero in req2ack calculation
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/36d97e4777f672d9882f6b09141e6f301b23b490
+> [6/8] memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/5f0dfd303c9f0c5d6e6efcf9681272f6e063c15c
+> [7/8] memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/f438dda7268b822caae9f1b2824082d8d663cbb1
+> [8/8] memory: emif: Clear invalid custom_configs in get_device_details()
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/9e21906a85bdc79ede434a30ed77f5c42613065f
 
-Applied to mtd/next, thanks!
+Superstar.  Thanks Krzysztof.
 
-[1/3] mtd: serialize dynamic partition registration with removal
-      commit: c2c81a456de54d8f3bcd0ca9ca951b48acc8f378
-[2/3] mtd: core: initialize master partition state in a helper
-      commit: 75a46a28073627528ed3ba4251f6aab8f8f071b8
-[3/3] mtd: virt_concat: initialize the master state of the concatenated device
-      commit: 921ae7b784ed3ffc2960c6d84c6f06e88f068780
-
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
-
-Kind regards,
-Miquèl
-
+-- 
+Lee Jones
