@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793634;
-	b=xIJ+UJ7wGRQhx6gLesKpH/p3lJG51dFxbvNkADJVs/Ustj6ctRI6gY3impG/4XuLSt8X
-	 UkZdfkuqc1eZd4zUi6BL5EZwWfaBl+2CJY5oxE0Kk9uNqO0wxB9z18lKcA0eZOPZrsM7q
-	 8cBzF3GSEozuOy+tVNXLuaUwaSotUqkV08iHnNe1QYMCbUYC1Ox+ySwUog1y7lk1siYx8
-	 hwJ7d7MqM75UmR+T0WeKamgzK0eGckwXgXmp9HsWFKq47lzDs+PyX6dz4XvJgLopbbc4u
-	 BUBXowO4mBJOih/43hnt4obTjsHL+Cu7n+CHlpi0aMZofweZIUXj+fQZETesd+tZmtw==
+	t=1796793642;
+	b=1U0TFXZDXKqsRaB9oMiZYI11xVpULJbiHI6J7uhFYPTF+03d+gT+DWjmJk2b2ISVgww4
+	 hI2oEFlA3GpKpEV/2j20Z91ze8bJV/eU1RrQkp2JWzh+sQlnBINM7WkMtrk6VShG5LfYF
+	 6nfssm9GUobP7xz2SI3DLbTJ+XY6mOVuPWhMxI5Gkyda0RU8wLq88mty7WRxczdemq9xa
+	 4ALGNIZOvAoNyI8vdmUNAWQkYATGFiUBJiPu3IfavO9TGgsHp0rbYlo7ju9HyAgMDJHO9
+	 x6EtWm5XTBSitIgc2YnIE6QC5yICFc16IsM7LS/UHhbusW5NTEOob8PuKA/H+7PR36g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793642;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Rl/BMewsvLk9r0+JOy+a0po+BnYetfU3MqmAYQBToSc=;
-	b=nxzH0LkFU6cjyFuZHfrP8x1uVXbpKuCHlyMKXfeUyog8Ku48zPCiDs1ZRCJBwKqEhO6k
-	 3A8y4CMQKqeet9kTzgwcEbck7ZK/qo1S7XdxTnyKD0BSfcEONNffBL19piTDktbqrdTKs
-	 MbM8KFGR38vlKv2XSw41ogTI7YkRdjWSqXAq6j8Lek0k5BleqqcwuHNVTb9J5OjyVdpao
-	 gQ9ash+HjaUineom2uQDdMqtUdijkdPxVuvIAuSLART8aj9mxVtwRUEwrddrSsFxRVFJ9
-	 bVEENCn0YDR93uYUjuaOxt3SuWrwFvNWKhsNpTZMd6aSJlP7gaqZWCJQTefvMWefo7g==
+	bh=6uLW1zKjh2mGt2YKZ5rnn8xC+/r3vDdIbNYtyZXoHxs=;
+	b=DyEn8ynIIY4pN3PZ6lXpAV5nSMQB2Qu1DPQHqeaqgzJpFczxhzwi9l9O7dsDfqAIBtEM
+	 WAdoCdRJdjN6rFsOQr1xl4/0EL99OC7CJwelYjwJ61i6tOJNB25tZGVq8KRfvVvTdpGK5
+	 0UobtRXz5HzVk2JBGsNFpoGgQPVj5l9Uh/2EMNYJdCI7DCSA1zjsxMKvXEUYTtDu+oMip
+	 roZFFBeWPxdxqPv+6VIY1/ND9tNjtE9DaePTes2kUqeYqONWe+W6XHU6pqBWLHNqz0p0j
+	 n7KXghV/Fj3pEAEO3LjgxG/yORfHvCLbSOXJL42O0sHFQZbz0gdh1ApLnRp+J7ZkYpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZE3Ilh5D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT0mqLSR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97914606A32F;
-	Wed,  9 Dec 2026 05:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10492606A69C;
+	Wed,  9 Dec 2026 05:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZE3Ilh5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D941F00A04;
-	Wed,  9 Dec 2026 05:20:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT0mqLSR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02451F00A11;
+	Wed,  9 Dec 2026 05:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793634;
-	bh=Rl/BMewsvLk9r0+JOy+a0po+BnYetfU3MqmAYQBToSc=;
+	s=k20260515; t=1796793641;
+	bh=6uLW1zKjh2mGt2YKZ5rnn8xC+/r3vDdIbNYtyZXoHxs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ZE3Ilh5DTDTjKk3LQzyIEe6UFUbCSlbsj8v/XPQgPsaq0AOOIbmAtTEQv2tM+5cVM
-	 Q0CRYI5YiY+nCUNnn5wC5hp3Mmil4TzqA3gbXMmYW+f03U35i2uPYCC49154z+hs5G
-	 Ac1r4noSjuriAlS8U/oKOTBK8gXEz9BYxxLbQ4bHHYm8ckRR6xJHy2Bbydft2mE2sN
-	 hX8KPeThobAODtijo/csQrIi1y7VPgWXQsxFi2rCaZ9K+5ouwuDB9xOWOk2xTN+04F
-	 5zTzlwXm5ywdEwfvCVHDsKqGdmXC0MG4oN7nDcKkYWKjrL1sw+Q9U6xPX0R5YtZA3j
-	 jQeBi4sVxTKhQ==
+	b=QT0mqLSRrZ4ZYEp2nVQPP0EoE1jAQ5sMrnfxhkHeCnrV4PAFCVo0c2ExtfH22a3qP
+	 Do/Thm0htsJj/LUXKLD9G4Ybo8FP3ItvrL3m8qrCm04aHgjixB4E4Pg0Oe8F9r1kZ7
+	 Dsq0ApEEROCnpuA2NcQjdWVoFh5lZkL167oarvCot1jrC5opfhjp6l2jXtyZbjSSmd
+	 EnsN1iJNWZMzUVdlBPbpZd5AWdziobtPhEKLCecfzJIaIIICr2BwGsYhoirkf9tbs7
+	 hF2nqBMC0I2vocm2uU5HjA0BzPUpOXcx9YRYcqffqQoF2mIGHScccSVGlqrz2O6Rcd
+	 2AHlIXoiZGc8A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B1C3808236;
-	Wed,  9 Dec 2026 05:20:34 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D1F3808236;
+	Wed,  9 Dec 2026 05:20:41 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,40 +54,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] tipc: validate peer address attributes in
- tipc_nl_peer_rm()
+Subject: Re: [PATCH net-next] xen-netback: size the queue name for multi-digit
+ ids
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679363289.1636849.14789303062007634776.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:32 +0000
-References: <20261203165930.404266-1-irogers@google.com>
-In-Reply-To: <20261203165930.404266-1-irogers@google.com>
-To: Ian Rogers <irogers@google.com>
-Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, elkin@google.com
+ <179679364039.1636849.15906840180474779768.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:40 +0000
+References: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
+In-Reply-To: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: wei.liu@kernel.org, paul@xen.org, xen-devel@lists.xenproject.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu,  3 Dec 2026 08:59:30 -0800 you wrote:
-> tipc_nl_peer_rm() documents TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID as
-> mutually exclusive ways to identify the peer to remove, but checks them
-> in two independent if-blocks with no fallback. If a TIPC_NL_PEER_REMOVE
-> netlink request contains an empty nested TIPC_NLA_NET attribute (or only
-> unrelated TIPC_NLA_NET_* attributes), 'addr' stays uninitialized on the
-> stack and is passed to in_own_node() and tipc_node_find(). If both
-> attributes are present, TIPC_NLA_NET_NODEID silently overwrites the
-> address parsed from TIPC_NLA_NET_ADDR.
+On Wed,  2 Dec 2026 12:42:03 +0800 you wrote:
+> xenvif_connect() names each queue with
+> 
+> 	snprintf(queue->name, sizeof(queue->name), "%s-q%u",
+> 		 be->vif->dev->name, queue->id);
+> 
+> QUEUE_NAME_SIZE is IFNAMSIZ + 5, which has room for a three digit queue
+> id.  The interface name can be 15 characters and %u can print ten
+> digits, so the format can produce 28 bytes including the terminator into
+> a 21 byte buffer.  gcc notices this in a W=1 build, and CONFIG_WERROR
+> turns it into a build failure:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] tipc: validate peer address attributes in tipc_nl_peer_rm()
-    https://git.kernel.org/netdev/net-next/c/456df3a6853e
+  - [net-next] xen-netback: size the queue name for multi-digit ids
+    https://git.kernel.org/netdev/net-next/c/e0684dc62b4e
 
 You are awesome, thank you!
 -- 
