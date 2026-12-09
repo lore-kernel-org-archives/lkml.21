@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834482;
-	b=FRNdiLrsDo4zqifBMbHnl8BjxoMg7JG1QXx7yIaP36gqnC9PhngSaKYkdAU/z32T7Im0
-	 2LW/EzB4vqHAF+uVySGvrbHq+/lmfQq4gTFTnQwG/lS5qKhVlzOgNuh7Xb6l3E3X+GbBp
-	 pZget2NCvuabIhlLyh7JIQLZC/D5xJhxgxwRI58B9jH9eCviCjUCzxZtRQRQF022C3Pcl
-	 0ymHS2XpJ9QZP5ve1BQgs0NxfHSm4VL9RSY1O8N/ByKBMQrdSNcXd8x1jYlZqQn3JADoL
-	 kFTqE2irVR0yb5Zo/RsHopJtMTlFkGogomSP8SFmExJ5EgRI0owadGRVqGCLwSYMzeg==
+	t=1796834484;
+	b=hcCySP9LnsEJ/6GrW+2EuvjXTu6F+HpsO5GMHaVWRfD8N8uM5Qvx9jC3hcQcq5DyZJu4
+	 hN/InXwk2GCR6yZZ8QMnI1P8UoDvT2LcfHNOk/p0ySqD03NsqmKSdZcbG9UStrqZr30QW
+	 fSCJFJpxp3gS7XEaLsuVLSabcvm2tgGy2Gie31FMvKSaBBgOlg2uizyytjT+UpQkPj5jV
+	 6C5wKYdSkU2QcflmnaTYjtl+wwSAdLHGS3tVOwSKSNfpzASVzMJGN3fdnU6kXdL5YRCc4
+	 sQxO0JPUlUZA/ebZRrlj+SxXEX7coU4H0sofOsfVB5ZJDV7wyFRMG2S7I5te5ZOGuGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834484;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=nu1VueI99HRRsC4Jga/Ejs4CfGlHu4GeOHejZczlp1Q=;
-	b=SgWVzHt7X0zjo4eJx9MEC53Z7S2a2669+Ji+arjlP7PHmxukXR8oQY2M3ZmnHopQA9ON
-	 Ed8ASiZBskhXOWfai0/KXWpPet0XSXOprh9TSGE/vSypz29PF55UvLl5BDbyGEUGEiROq
-	 K7MC4LaFWSK0bFO4kZxoCFtb7XbWWRK+MrQAaPzteMhc0Q5o09BcxcBah5DP0jG60kyK0
-	 jbqTomjZF5jMLROlBOILwrzESAXBWPBHmpk/XGZLx/j078rdsI9Hl1cXkTSkCjSK+loeh
-	 hzaHDE5X682mHu7FQFbM3KezJu/5LptxbE2cb7ducMREG+yXwxCa0VOJinAv2BPgblg==
+	bh=SuweJENxh25BQSqAiC6IY3n1EzltFvPkgRwz7gbH5yE=;
+	b=xYgcyuULpfLd12boow0yRYvJ6si/WqP5ASueB1SS4r4HcM4ArcVETUhIgxI1eetWVL73
+	 heYXMtu3MULNSEEPshgM6QGOrauDW7fCmgEK4rUgvo8rtNT41An7piYzVIoRx4vk1b/aD
+	 H8W9bAXUCJhwfepkyfNSc8eSXAProMBaiQYbXGQRNs/k0B+Rxig2Tawj8OnvfjujFkWIE
+	 laPs5nY6FLkd7VGlbAs0l1yiUGhslkvsEbRAqL93w7WKeAjZH7DCH+R2QAa9sGmmY9SIC
+	 J23WxdjvV0PM07PzklcQ0p0bRgV5vQxAM/Y9+LRe56UO95XMZzlVjzdcUgIGV3PaGqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b2ihGthm;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QyCr8GVy;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C93BD606A6BB
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C93BD606A6BB
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3E0060A260E
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E0060A260E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b2ihGthm
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QyCr8GVy
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 84A2A1476;
-	Wed,  9 Dec 2026 08:41:18 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AC14D1476;
+	Wed,  9 Dec 2026 08:41:20 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8DF193F7B4;
-	Wed,  9 Dec 2026 08:41:19 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 94C3E3F7B4;
+	Wed,  9 Dec 2026 08:41:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796834481; bh=uicKNQC0lTVTdd8/rShGU7Y4RmptIQPRal35fCKLgtc=;
+	t=1796834483; bh=mp7OifDr7YWYajv0aqEdkYMArRJt/YK/mIdmUJUU7DY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=b2ihGthmW65Aop7HNiSK2KHpiTlHUDQ5T/EDbLW/OjdwzRMgnHRh4uBNT5TUk8sWB
-	 vZVMDm+x94DmZrfJGkxyhubkf+ykDB1OtzPjGTkTH5cfHN1T1FnxRp32W7TLnO7teZ
-	 +Iy0DZib5B3Dw/bUxMZx7FjtEIIOgyFz2eTG1kUk=
+	b=QyCr8GVyFFGx23GadNMobzU8zUvi2dXYSYNiRiDgq9QeLa/WeGrdlS1h0JWOkYuAS
+	 Gp3o66htzYyy08bMfuTi+OJSHFm4hKfh1pHiVZ+Cs1XvPxCyYKHRJbJbFogNQEDSrs
+	 RKHlsvskdRwTfhUrG3mVkewQStQJmAH314LloR0A=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Wed, 09 Dec 2026 16:40:55 +0000
-Subject: [PATCH v5 02/13] irqchip/gic-v5: Only set IRS DPS when 1ofN
- routing is supported
+Date: Wed, 09 Dec 2026 16:40:56 +0000
+Subject: [PATCH v5 03/13] irqchip/gic-v5: Serialise ITS invalidation
+ commands
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-host_gicv5_fixes-v5-2-1adf97b363aa@arm.com>
+Message-Id: <20261209-host_gicv5_fixes-v5-3-1adf97b363aa@arm.com>
 References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
 In-Reply-To: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
 To: Marc Zyngier <maz@kernel.org>, 
@@ -69,68 +69,80 @@ To: Marc Zyngier <maz@kernel.org>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Fuad Tabba <fuad.tabba@linux.dev>, 
- Sascha Bischoff <sascha.bischoff@arm.com>
+ Sascha Bischoff <sascha.bischoff@arm.com>, 
+ Sashiko AI <sashiko-bot@kernel.org>
 X-Mailer: b4 0.15.2
 
-IRS_PE_CR0.DPS is RES0 when the IRS does not support 1ofN routing.
-Read the capability from IRS_IDR0 and skip programming DPS on systems
-without support for 1ofN routing, rather than blindly writing it.
+The ITS uses the shared DIDR and EIDR registers to select the DeviceID
+and EventID to invalidate. Event invalidations for different IRQs can
+overlap, as can an event invalidation and a device invalidation. The
+per-IRQ descriptor lock does not serialise these commands, so
+concurrent writes can cause an invalidation to use the DeviceID or
+EventID set by another concurrent invalidation.
 
-Fixes: 5cb1b6dab2def ("irqchip/gic-v5: Add GICv5 IRS/SPI support")
+Serialise the command register writes and STATUSR.IDLE polls for both
+invalidation paths with a per-ITS raw spinlock. Use atomic polling
+while holding the lock.
+
+Fixes: 57d72196dfc8 ("irqchip/gic-v5: Add GICv5 ITS support")
+Reported-by: Sashiko AI <sashiko-bot@kernel.org>
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 Cc: stable@vger.kernel.org
+Link: https://sashiko.dev/#/patchset/20261016155741.979985-1-sascha.bischoff@arm.com?part=11
 ---
- drivers/irqchip/irq-gic-v5-irs.c   | 14 +++++++++-----
- include/linux/irqchip/arm-gic-v5.h |  1 +
- 2 files changed, 10 insertions(+), 5 deletions(-)
+ drivers/irqchip/irq-gic-v5-its.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
-index 9d60f474aa4f6..4edf787f3f97f 100644
---- a/drivers/irqchip/irq-gic-v5-irs.c
-+++ b/drivers/irqchip/irq-gic-v5-irs.c
-@@ -541,12 +541,15 @@ int gicv5_irs_register_cpu(int cpuid)
- 		return -ENXIO;
- 	}
+diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
+index f876dc0de1b96..88d18822a1ff4 100644
+--- a/drivers/irqchip/irq-gic-v5-its.c
++++ b/drivers/irqchip/irq-gic-v5-its.c
+@@ -16,6 +16,7 @@
+ #include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/slab.h>
++#include <linux/spinlock.h>
  
--	cr0 = FIELD_PREP(GICV5_IRS_PE_CR0_DPS, 0x1);
--	irs_writel_relaxed(irs_data, cr0, GICV5_IRS_PE_CR0);
-+	/* IRS_PE_CR0.DPS is RES0 when 1ofN routing is unsupported. */
-+	if (gicv5_global_data.one_of_n) {
-+		cr0 = FIELD_PREP(GICV5_IRS_PE_CR0_DPS, 0x1);
-+		irs_writel_relaxed(irs_data, cr0, GICV5_IRS_PE_CR0);
+ #include <linux/irqchip.h>
+ #include <linux/irqchip/arm-gic-v5.h>
+@@ -28,6 +29,8 @@
+ struct gicv5_its_chip_data {
+ 	struct	xarray			its_devices;
+ 	struct	mutex			dev_alloc_lock;
++	/* Event and device invalidation commands share DIDR. */
++	raw_spinlock_t			inv_lock;
+ 	struct	fwnode_handle		*fwnode;
+ 	struct gicv5_its_devtab_cfg	devtab_cfgr;
+ 	void	__iomem			*its_base;
+@@ -129,6 +132,8 @@ static int gicv5_its_itt_cache_inv(struct gicv5_its_chip_data *its, u32 device_i
+ 	eidr = FIELD_PREP(GICV5_ITS_EIDR_EVENTID, event_id);
+ 	eventr = FIELD_PREP(GICV5_ITS_INV_EVENTR_I, 0x1);
  
--	ret = gicv5_irs_wait_for_pe_cr0(irs_data);
--	if (ret)
--		return ret;
-+		ret = gicv5_irs_wait_for_pe_cr0(irs_data);
-+		if (ret)
-+			return ret;
-+	}
++	guard(raw_spinlock_irqsave)(&its->inv_lock);
++
+ 	its_writeq_relaxed(its, didr, GICV5_ITS_DIDR);
+ 	its_writel_relaxed(its, eidr, GICV5_ITS_EIDR);
+ 	its_writel_relaxed(its, eventr, GICV5_ITS_INV_EVENTR);
+@@ -371,6 +376,9 @@ static int gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
+ 		  FIELD_PREP(GICV5_ITS_INV_DEVICER_EVENTID_BITS,
+ 			     its_dev->itt_cfg.event_id_bits)	|
+ 		  FIELD_PREP(GICV5_ITS_INV_DEVICER_L1, 0x0);
++
++	guard(raw_spinlock_irqsave)(&its->inv_lock);
++
+ 	its_writeq_relaxed(its, didr, GICV5_ITS_DIDR);
+ 	its_writel_relaxed(its, devicer, GICV5_ITS_INV_DEVICER);
  
- 	pr_debug("CPU %d enabled PE IAFFID 0x%x\n", cpuid, iaffid);
+@@ -1112,6 +1120,7 @@ static int __init gicv5_its_init_bases(void __iomem *its_base, struct fwnode_han
+ 		return -ENOMEM;
  
-@@ -725,6 +728,7 @@ static int __init gicv5_irs_init(struct gicv5_irs_chip_data *irs_data)
- 	if (list_empty(&irs_nodes)) {
- 		idr = irs_readl_relaxed(irs_data, GICV5_IRS_IDR0);
- 		gicv5_global_data.virt_capable = !!FIELD_GET(GICV5_IRS_IDR0_VIRT, idr);
-+		gicv5_global_data.one_of_n = !!FIELD_GET(GICV5_IRS_IDR0_ONE_N, idr);
- 
- 		idr = irs_readl_relaxed(irs_data, GICV5_IRS_IDR1);
- 		irs_setup_pri_bits(idr);
-diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
-index 299e75bc95255..34e22e7d4a4c7 100644
---- a/include/linux/irqchip/arm-gic-v5.h
-+++ b/include/linux/irqchip/arm-gic-v5.h
-@@ -532,6 +532,7 @@ struct gicv5_chip_data {
- 	u8			cpuif_id_bits;
- 	u8			irs_pri_bits;
- 	bool			virt_capable;
-+	bool			one_of_n;
- 	struct {
- 		__le64 *l1ist_addr;
- 		u32 l2_size;
+ 	mutex_init(&its_node->dev_alloc_lock);
++	raw_spin_lock_init(&its_node->inv_lock);
+ 	xa_init(&its_node->its_devices);
+ 	its_node->fwnode = handle;
+ 	its_node->its_base = its_base;
 
 -- 
 2.34.1
