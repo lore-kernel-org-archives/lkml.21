@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838989;
-	b=ZWYS6wm+9ibfzms6brz5jq6PU3w/0tWPzifj1LlgjOGsshnhQF1N5tr7fDMTs4iNeJxj
-	 e2EtHCCRZ0O7Js9Bs10FnPjKhcf3dTa+wPgLWzIsyF/gNAjwD4uqtZj+eejm19iFqwJfL
-	 CFStclnqTqzlMgNsEigujwvtb7rIvvwcyFxQ65tmDaTzcnWfrZIXpnUqikUpunSngFuNO
-	 ebLxUKx348TMhiEbYZa8At8x4qmxYFo8ypiRjNr3+3uxmFlE9pLgVjd8x02FumPC55a5p
-	 q5xumRxu/de1e/jAXz0JTdvIiYva328ZAs5hQwI2oDaTKvQqvwJuQzAx1m6CcKPPswg==
+	t=1796839024;
+	b=JE/DgszmIUgH+CEYK1Gc8codKzxP/lOlpvkckArfiooGisxtTQjz6mRZmFSJyDlV1gRF
+	 finO1Hn8rSwJPHYE1EiFaglV0BQKa+PEdsVEfDJPTTrwYUZ9v1d6QZje2aT2zEOELUPfr
+	 RGBf4D/S94J4P4yW8fyxTQJnqek1KjzFFmzRWzOPhFDrM7rWZBJUUglC+satVR8BZY3wg
+	 EfhIseLK5VeYy1dGuMb43UY26dSe3MZ4LdJ76Ra/Ugtq2uT3XURo20EqCT7Fg+k+CSFPx
+	 /wcjQQPhKB4Om8rLmfXVvWnNObTzNPuDlxE/3WVfac4+gjhfKYRl/kYlT8LnvwVWEoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838989;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AqVhV7CG9VdnvAsWdul2EYmIEkOwmo2B75rVsRgBiQ0=;
-	b=jnM5ifJzPC6vIaIPEbBajf5e7euTPLyMoTwkG57KlOYFSEeuK6V+3SP5Spp8E1Wb+UkS
-	 DTBvN+NuXGA6OQ2UdaGbigN3pZcsVYyUKVEZUtD5vp2Sl3ooE9DNirbOZDhSME0xUb5zX
-	 fi05wqGL/YGiKOHq8H9MFqTZpdDw+LEclSCwTGloTilk9xg1kw+abeqKyQAQa2EjkcVWe
-	 6zwPUbvfbOUTIIOgpZ3LFF8DTirwZ3Oix/tK7JA2UflSQ2FT0aJmU3ykREGh41Y+bjpoF
-	 O5Fpg5bNlCxevP6kAkCI9jLUpOgjPnuQO/NKLZN4Tzu87zUJdQ7Uk+R67APVIf14NXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839024;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/fZACueW+xnu74OhVtYYECqkApDplScEviKSTw8INPY=;
+	b=n/bV8av7z7HwWmp9Mc1rPZRsBk06c++g1EjV/vTN2s7rk1WVa4RGoWKdl51QNETlwYxk
+	 VLRrpHWp8qP8dEJkeJS6bHPrHghgTpf/00+t/QdmHYrbbbr/yyIBEq5AUExM9kQjRr8u+
+	 FpMLtf9XDTcDBkYmWgYbTUNlEsbWQx4Y8vOQHuPAc4Nho+waTUFrJUPjAnXFxDmZIi1kF
+	 tk0AIpWY/pzBwQnp81t6OvBdlNsL+4g3vtzLABFHFkJHGTuL/7XaHPRjqod45HNZ1OCca
+	 Gd3YBEq8ymjKiwbJaYjrZtH9PlqDUTrO79JFUdd3+Lrgi8PZVWMHEpzGXQPhsPle+SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCGlmJf3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiZpxT5B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62309606A31D;
-	Wed,  9 Dec 2026 17:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5242C606A31A;
+	Wed,  9 Dec 2026 17:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCGlmJf3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3689C1F0092B;
-	Wed,  9 Dec 2026 17:56:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiZpxT5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3471F0092B;
+	Wed,  9 Dec 2026 17:57:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796838989;
-	bh=AqVhV7CG9VdnvAsWdul2EYmIEkOwmo2B75rVsRgBiQ0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kCGlmJf3aZKXhCPM8fh1t6eQ9EJmSyP4q6FxojawoNsWDaGMqB8At/DNNx9sZeBT9
-	 3omKrsZmgfnjTgiFP9IgJAnQKkH5ivbImw6I/hDDHk9n2OVlP+5oWpa44g84fHQEYX
-	 tJSy4JdwQ+HepRGfsWxGDvPx7gfqCr0EHx584QFliVs4SA4ev84Ixgyhy7fk+BdRzH
-	 HsOaUQop34k8jI+M9WMhhy7niJNp3Gs+Ie2NcQ56cbjwwS/KXMTM7rVLB1BelNA4WI
-	 Lsa5r4Q7JMi1vT25KOwyS/YkTs2voeJzMSexD69O5Wpd2bUndInCP4l3A5JUQ7gTdw
-	 Y8HWkkZUqRWUA==
-Date: Wed, 9 Dec 2026 17:56:24 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Christophe Kerello <christophe.kerello@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v2 2/6] dt-bindings: mmc: mmci: Add STM32MP21 compatible
-Message-ID: <20261209-parrot-crazy-9e1875f81295@spud>
-References: <20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com>
- <20261209-stm32mp21-sdmmc-remap-v2-2-590a8679074c@foss.st.com>
+	s=k20260515; t=1796839023;
+	bh=/fZACueW+xnu74OhVtYYECqkApDplScEviKSTw8INPY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PiZpxT5BAHg6sa1F/nNPQuheyU2RtU8Fmx5Ku4syjCs9YWdkFv9JqwXuiUvR/mAAN
+	 Jm11cBYOAyOONSr1xRFoQoZzTE22FcXy7q0AiBo7EwcF+6fPNR4mJOodK/WQqECnw8
+	 ZHcM0SQjEPBJADRCQqIR1WRC7hdpMbalya1eV99pmgelL5n9/hvN122Oq7Q/FSmJdO
+	 uk43mGlar9qUD9AVSxoa1l8WMHqxqIUUZtkHbClIE69b0Ij09HxD/QyKiyzviFQ8Dt
+	 b1iAHU7kntGVCvhPBaB4FhB7ITvEPJUFWdKsubLpnFCM2dIBmKxillKNOdqNm6009y
+	 x9UNXJdwG5VBg==
+Message-ID: <sashiko-outbox-259319@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 7/8] selftests/futex: Wait for the waiter to block in
+ futex_wait and futex_waitv
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261209165638.570115-8-mathieu.desnoyers@efficios.com>
+References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
+ <20261209165638.570115-8-mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,144 +61,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="XjB/wXu2L7ElSVz4"
-Content-Disposition: inline
-In-Reply-To: <20261209-stm32mp21-sdmmc-remap-v2-2-590a8679074c@foss.st.com>
+Date: Wed, 09 Dec 2026 17:57:03 +0000
 
---XjB/wXu2L7ElSVz4
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] selftests/futex: missing Fixes trailers for wait and waitv race
+  fixes
+- [Low] selftests/futex: futex_wake_blocked() counts sleeps instead of
+  monotonic time
+--
 
-On Wed, Dec 09, 2026 at 05:36:28PM +0100, Christophe Kerello wrote:
-> The SDMMC block found on STM32MP21 is the same as the STM32MP25 one, but
-> its SYSCFG area additionally embeds an address remapping register (ARCR).
->=20
-> On STM32MP21, the DDR starts at 0x80000000 while the SDMMC only issues
-> 32-bit addresses. With ARCR enabled, the SDMMC addresses are relative to
-> the beginning of the DDR, so that the whole 4 GB of the DDR can be
-> reached. That offset is described by the dma-ranges of the STM32MP21 SoC
-> bus.
->=20
-> Add a dedicated st,stm32mp21-sdmmc2 compatible to identify the presence
-> of ARCR, falling back on st,stm32mp25-sdmmc2 as the rest of the IP is
-> the same.
->=20
-> ARCR is part of the second "reg" range, along with the delay block
-> registers, at offset 0xc. As ARCR is always present on STM32MP21, that
-> range is required there, whether or not the remapping is used, and must
-> be at least 0x10 bytes long to cover ARCR.
->=20
-> Also describe the two "reg" entries.
->=20
-> Require arm,primecell-periphid for STM32MP1 and STM32MP2 variants,
-> which need an explicit peripheral ID for AMBA discovery. STM32MP21
-> inherits this requirement through its STM32MP25 fallback compatible.
->=20
-> Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
-> ---
->  .../devicetree/bindings/mmc/arm,pl18x.yaml         | 37 ++++++++++++++++=
-++++--
->  1 file changed, 34 insertions(+), 3 deletions(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml b/Docum=
-entation/devicetree/bindings/mmc/arm,pl18x.yaml
-> index f3188b9feee3..fe4686cf8f5a 100644
-> --- a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
-> +++ b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
-> @@ -19,6 +19,25 @@ description:
->  allOf:
->    - $ref: /schemas/arm/primecell.yaml#
->    - $ref: mmc-controller.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - st,stm32-sdmmc2
-> +              - st,stm32mp25-sdmmc2
-> +    then:
-> +      required:
-> +        - arm,primecell-periphid
+commit 823acd4bab38e5e6e7a771fc4310e229ac6973c8
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-This should be a standalone patch, since it would be valid without the
-addition of stm32mp21.
+> selftests/futex: Wait for the waiter to block in futex_wait and futex_wai=
+tv
+>
+> The futex_wait and futex_waitv tests start a waiter thread, sleep 10ms,
+> and call futex_wake() once. They expect it to wake one task.
+>
+> But nothing tells the waker that the waiter is blocked. If the thread
+> takes more than 10ms to start and to block, futex_wake() finds no task
+> and returns 0, and the case fails. In futex_wait the waiter also gives
+> up after 30ms. So a waker that sleeps longer than that finds no task
+> either.
+>
+> In testing, three cases failed now and then: private_futex, anon_page
+> and private_waitv. This was on PREEMPT_RT QEMU guests of 8 vCPUs with
+> locktorture running, on v7.4-rc1 with and without the rtmutex fixes. A
+> probe measured both delays there. A new thread took more than 10ms to
+> start in 0.5% of the tries. usleep(10ms) slept more than 30ms in 2% of
+> them. Run as SCHED_IDLE tasks on a CPU shared with four busy loops,
+> futex_waitv failed in 5 runs of 15.
+>
+> Fix this by calling futex_wake() every millisecond until it wakes a
+> task, for up to 5 seconds. Add futex_wake_blocked() for that. Give the
+> waiter a timeout of 10 seconds, so that it outlasts the waker. A waiter
+> that never blocks still fails the case, after 5 seconds.
+>
+> Also join the waiter thread in the two futex_waitv cases. They returned
+> while it could still run. The harness then ends the test process, and
+> the check which the waiter makes could be lost.
+>
+> With this patch, futex_waitv passed 15 runs of 15 in the SCHED_IDLE
+> setup.
+>
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
+[Severity: Low]
+This fixes concrete test races in futex_wait and futex_waitv.  Should
+this include:
 
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: st,stm32mp21-sdmmc2
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
+  Fixes: c3d128581f64 ("selftests: futex: Add futex wait test")
+  Fixes: 5e59c1d1c78c ("selftests: futex: Add sys_futex_waitv() test")
 
-else:
-=2E...
-  maxItems: 1
+[ ... ]
 
-
-Cheers,
-Conor.
-pw-bot: changes-requested
-
+> diff --git a/tools/testing/selftests/futex/include/futextest.h b/tools/te=
+sting/selftests/futex/include/futextest.h
+> index df33f31d69940..25a8d591c5b9b 100644
+> --- a/tools/testing/selftests/futex/include/futextest.h
+> +++ b/tools/testing/selftests/futex/include/futextest.h
+> @@ -118,6 +118,27 @@ futex_wake(futex_t *uaddr, int nr_wake, int opflags)
+>  	return futex(uaddr, FUTEX_WAKE, nr_wake, NULL, NULL, 0, opflags);
+>  }
 > =20
->  # We need a select here so we don't match all nodes with 'arm,primecell'
->  select:
-> @@ -60,6 +79,12 @@ properties:
->                - st,stm32mp25-sdmmc2
->            - const: arm,pl18x
->            - const: arm,primecell
-> +      - description: Entries for STMicroelectronics STM32MP21 variant of=
- PL18x.
-> +        items:
-> +          - const: st,stm32mp21-sdmmc2
-> +          - const: st,stm32mp25-sdmmc2
-> +          - const: arm,pl18x
-> +          - const: arm,primecell
-> =20
->    clocks:
->      description: One or two clocks, the "apb_pclk" and the "MCLK"
-> @@ -89,9 +114,15 @@ properties:
->      maxItems: 1
-> =20
->    reg:
-> -    description:
-> -      The MMCI controller registers. On ST Micro variants, a second regi=
-ster
-> -      window may be defined if a delay block is present and used for tun=
-ing.
-> +    items:
-> +      - description:
-> +          The MMCI controller registers.
-> +      - description:
-> +          Delay block registers, or SYSCFG area dedicated to the instance
-> +          embedding them and, on STM32MP21, the address remapping regist=
-er.
-> +          On STM32MP21, it must be at least 0x10 bytes long to cover the
-> +          address remapping register. ST Micro variants only.
-> +    minItems: 1
-> =20
->    interrupts:
->      description: The first interrupt is the command interrupt and corres=
-ponds
->=20
-> --=20
-> 2.43.0
->=20
+> +/**
+> + * futex_wake_blocked() - wake one task once it is blocked on uaddr
+> + * @timeout_ms:	how long to wait for a task to block, in milliseconds
+> + *
+> + * A thread that was just started may not be blocked on uaddr yet. Call
+> + * futex_wake() every millisecond until it wakes a task, or until
+> + * @timeout_ms have passed. Return what the last futex_wake() returned.
+> + */
+> +static inline int
+> +futex_wake_blocked(futex_t *uaddr, int opflags, int timeout_ms)
+> +{
+> +	int res;
+> +
+> +	for (;;) {
+> +		res =3D futex_wake(uaddr, 1, opflags);
+> +		if (res || timeout_ms-- <=3D 0)
+> +			return res;
+> +		usleep(1000);
+> +	}
+> +}
 
---XjB/wXu2L7ElSVz4
-Content-Type: application/pgp-signature; name=signature.asc
+[Severity: Low]
+Can counting usleep(1000) iterations here overshoot the 5-second timeout
+and exceed both WAIT_TIMEOUT_S and the harness timeout?
 
------BEGIN PGP SIGNATURE-----
+Under scheduling contention or coarse HZ ticks, each usleep(1000) can
+sleep well over 1 ms, and multiplying that across 5000 iterations breaks
+the invariant that WAIT_TIMEOUT_S (10 s) outlasts WAKE_TIMEOUT_MS.  If
+each sleep averages more than 6 ms, the loop exceeds
+TEST_TIMEOUT_DEFAULT (30 s) in kselftest_harness.h and __wait_for_test()
+kills the test with SIGKILL before EXPECT_EQ diagnostics or cleanup run.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmWSAAKCRB4tDGHoIJi
-0tnSAQD91/k6FBTZPZdhG8WXkf+rNuu7bNp9BoOjYWoH3TcQ8QD+IerZq0XWcfU5
-mri70FsADNGNJWJUmk3tbXFOd5ishA8=
-=LgML
------END PGP SIGNATURE-----
+Conversely, because usleep(1000) does not handle EINTR, signals can burn
+through iterations early.  Checking a CLOCK_MONOTONIC deadline with
+clock_gettime() would enforce the intended wall-clock timeout.
 
---XjB/wXu2L7ElSVz4--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165638.5701=
+15-1-mathieu.desnoyers@efficios.com?part=3D7
