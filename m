@@ -1,111 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803598;
-	b=zchZJDNreBDTZVRupywo9alreO+i32vYHxGPrR15vTWQbDDbzGWxiuDvgf8sYtZ0tezE
-	 v8disN5ddUtsK6NV5v3haQCWsxiDR3YFgZorWoMo+L3D8zDp2n2K0MY5pOOilSCTw/76h
-	 xF1G+HDly2AGko3Tm1i+UMNAnoeJ6yJOALP927VLKUDzXJw8hmfi5AgtaoesXl/bv+MMg
-	 GMqa0fccgcoPVuXAOCQS20giuEmdwclF+RWEb5D5NjOIbNoKqGo3lFdPfFcpoDS6GQTXu
-	 gAj97cfqE3f/psl+0xymTfT57eEsIIXsqKqxtKCZnaPuEaysvBW5laMksSHKmzkjNvw==
+	t=1796803607;
+	b=FvR6clM5OMu/xRU1WEMN24l1UL6KHU4qZoSFFgbjebldNxO25Cm1HcY+5SIl7s8NAueb
+	 imcz1EbSmdPdHhtL4Xyuxl+7JHKg9VV3W3I8tu2aJ5mDrNSUvUMxsHW+Lp6GgF4n9dwZ8
+	 /jGtLq1hMBNbR8vOs599mX6Qnn0ZM3D8smMiDwNxYb200YpCXeTuIICsNwbTheaKbqD+M
+	 byx3wDllmqcnm2aqN+nHbCrln92xG+zOhzsYb+n3OHiMjQGI7Lsmzf08b/Nslr5b82m58
+	 cQvLCf6UBoAROqgjR+OAOv/p9L2JeknUOwhFEOmtEw+PF6KH1mHuz1q/RENtrQMM2Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803607;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ydHnN+rFPsjrkr9x3hUSKj6RCM7Fh2N8PSMDiGftrnw=;
-	b=Fr/Ecu58D4SDwFUKaNFUZO53Je5byrV1r05bfXXFnFylSCejBKPeAgUpheiRtwkJRHGP
-	 B2ONQkZof3OZMiISvanyyeyC99404BZzAraWUqEzMiKXOJWR7wR91wkgpHQn7+sD1J15P
-	 KfSFNAEGlCoVb+Vvcc+K2/BXB3xngMwaa4KczxJjeME6zAn72Lh/WJJVi1IZcyzTaVJhU
-	 +o4fNqzKs4jW9ggIGlVSfk7+1Q6sJkiw98G8TXUNrrigElFLjHp1NbCj1GQCXjC7irib/
-	 hUEJbmmiiRMIcJUMHE0rttNHFL3IlVvT8tw/hAQ9HMP24K4z8NVuG8axvLc/JZ5lffw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7NvURvLgqXYTXB9ag9nBjbXJfL4OGT95b6a9FoSpTCU=;
+	b=KGeeylgAP83ZpPC7om4BWdP2sdvCEgterSQPm0+jhCLf3i+boeSGxmNaIcRCHk2DG4/U
+	 ku7iV6p/+mA5VuQt53LgywDNkWXmVBh+YpGLjx922SfMkt+g8h5wMls2H9r/64WNofTKf
+	 z64uanofoHBUrPUsCYTNZVFtqRa9Z+D1Os60KiAt5Oww5hQzff+DXwQkLD1RBs9cvUb/R
+	 nQQATKdWapPnN6M0Xc9mrdugEhxHr8AfOhFnkTfF0I2BVR7fBnFxppjWLygPyIJh7tLN+
+	 Wk5AK7KBuTRzCEXjLxnb9G1NWRWAfFVrf9ONrdOgfzDXsLYPixcUNeDeCkxs26xxKnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8iShv24;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hNSIz2TO;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D12606A6BA
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D12606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B46606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B46606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8iShv24
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so628932a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 00:06:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hNSIz2TO
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5587af3de8so98991166b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 00:06:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796803596; x=1797408396; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ydHnN+rFPsjrkr9x3hUSKj6RCM7Fh2N8PSMDiGftrnw=;
-        b=b8iShv24oxohkxupvZJ4bHEj6pK0hQX7sXLzliuJk6MFK8Idw92/WRIflvthlPSiBR
-         2M+GZ6nRGIVZ5AyIpDfzxHyksBpYY9sYZwqmaZ+zhupLX7jLxpMKROBBq1viTx+4iEwR
-         U8acS5ndk+ZtoLm7CLSjmUz2UIiMXJrYQGqfWnnC8S0q/Twg5W7zYdeMiG7g3frx+Ve9
-         0CyoCeiB1/xpdub3q9qZSl+IZXlZVY3FownnGsfcyi/FT6qFRYuK4DhQ41XrPJmNWZei
-         XTdgSmO8IcYzmJFVFA+zR5aYw3gEd82dRr6AcRuyOc6e59zgLBQWc/z5nR9JzAQfWZ2l
-         kQEA==
+        d=gmail.com; s=20260707; t=1796803605; x=1797408405; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7NvURvLgqXYTXB9ag9nBjbXJfL4OGT95b6a9FoSpTCU=;
+        b=hNSIz2TOfjWCszHj7upWjtegwn+iI8jkogOQudvgkXs0TVcqUc2E9g3dWL+o4MAoa/
+         aP+DmOo1E31JgQWiUCewwXQ6EytTfiiozzxTPaQTivWW2ZsBJdAiQwIu7QLZrIyrC1q8
+         r3+YeFjZyWZMv1oiZg0O7fOEChoqxrB90RboKPNoE4OXDbzILfS0iHG8FDQ98EBk+u6z
+         08iWhacpxOzVePFtrlreUtsg7vH+h1sRT20pfer7WgDNMVE2NkGqwt4FRUs6woxlznT7
+         vop0UOfbhTEb/N+5kjXKTI9NrH8HJu4VsLvGwUnE4dlztHQqX/aiGajKLTXxdufR758A
+         v72w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796803596; x=1797408396;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ydHnN+rFPsjrkr9x3hUSKj6RCM7Fh2N8PSMDiGftrnw=;
-        b=OhjuDzKL1QJpVUINZHel/7QSPfHzWG8+SU1ojeJCFSKXMqyCduqYZ9fhLbwlewwr9e
-         /cnfShNer/5VxBl7CpYkwjKXAT+hl8Uo3MA6Vdfbd/GjoKQQZmuKAFjqYYVx8vuwDGfz
-         73X3WCnajWhTowD+wtIE4K0pxp01mypjoEDHpVudf9d1NraZ6B1l9gV6Ww+SDUCsXjbq
-         6c43xXJLYDt3WSZfUsAO5dlepqipviYqIZyu3kxx2bpWDryAjg9eBzizFOTm4trQTReY
-         nBQdFw09Au4Uimc/h4uEGv6fIu2ONwbnZmHGCxLw5kwdD92xONMbdPNjniRFRH2Ts3Lo
-         i0IQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFGkZm9hiKEkrMk6H2rgBg4ZKIcRrBwramM/nS9w/hkqOHybXAzAODxJeQVhtDkWsiuCrv9zmHrIAkPoY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLciLmv62tLLZKD7HqNLSiDAgn3Eork6GydzpjOSJxjVp6TzSf
-	9vu+pi2lwbDvvAJvCiR9V1sYJNoqTFqyo3AstujBnwxK+XtY0hdBf4kv
-X-Gm-Gg: AZFdTZdGSnt0PdA0JASrTynXlAJ9utb6yNCuzlwzbkQ2dF1/5/ji438d3XZtfW+oTzd
-	lLDzST47kIJZSGrn6Srpi829xAGnrQn/NQkTz5tmIzLuFU2GGuWXaQq6MGPqB4G3e6sYrFEpaCk
-	KtBEsVbCU3qAM0W1MF0gjL1fd7QOkWHn6ojjTql8ue+0zqWnmkoIA9VF5DqH/Q4CKzHK+/6RV85
-	inD4M2zt5I2sCZEzYCUijNBtYe/dnt3vFUeTDAftKc/gKo6KJ2TAsu3TmL3HfxY2JOhzUEvosXa
-	tLgIipmNPzY0gk4pKWuD1uSbqEkFKneIvABCY0Kzdwwugt9htM/EXj5Os5jZdS6NnBUOrGE+0XP
-	BwdjQiWOUNqUkom8lmrkHa92+wkPm2iQiHqcJLPno/DDPvavvcgtv/1v++ukiXYnQxRno4UCEaN
-	lqx6cuWHaF86BzVHIjcl9xlDHiLUrpnBVqoF3x4aNwHK0qsA8hZmqgL8ghQfrHKqU4zuyZcIGyS
-	Qm2oz4K3uYQoiGo1BadihO9/ZNtpVo/SuzNC3bfm/sSXZ6veR6IT9h1LoTysqa2uglS5iTagFv9
-	gKUAc7Y06WiZvaplBrAXzXFvoOW4sjumm1kmpADuJ50kyfKB
-X-Received: by 2002:a05:6402:2108:b0:6b6:4dcd:967e with SMTP id 4fb4d7f45d1cf-6be65e57e7cmr891247a12.20.1796803595926;
-        Wed, 09 Dec 2026 00:06:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796803605; x=1797408405;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7NvURvLgqXYTXB9ag9nBjbXJfL4OGT95b6a9FoSpTCU=;
+        b=t8w8aCIk+1ocf+LMXlNsVd+cAjhTaw1DWTv8J8KlB9RFR1dr5BbtxSjxRkkCb5H0fq
+         5Zvh82eEL+Zox2GE2sL1nAKtHN1FrwVB/tYzwbcjXlEtF7PjEncRXtdkQqpr/BMTVFHg
+         MHWu42k4p6rbM1sB9RAtbOcEflEg9jXgP08LFOs2MFnOUuZEurw8rZSepJPay842g3FB
+         i9xQ/eePa30M6s0CDdPqab9g6MaNvsGUyn24vdDQDd23VjLu9fRNHSvcbYN6AKco+zN9
+         +mIwSkmBUxH9a7NCMfwdxM44svbP5krXjn0SKcgzxm48Fs0yFIrLRDvgysMqQ3Dbx8bY
+         RTBA==
+X-Forwarded-Encrypted: i=1; AL+hErFPPnwQg/rPOjLSAXgfNp/OzqC23bACGpCph/WXxFQVZfRGN3N/NT+TOlbd+uTkUk8LfVzvEboAdQk0+tI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwn0mQwCf884nZdhqdkUza3nLFOlR+gwxSROenhRO1B5+YI6Nh
+	lRkdWfW+ShGEc6CUHF3PJqw0Oz0m33LikH74hExCOygLxeT9OZu9A+U0
+X-Gm-Gg: AZFdTZch28CX9oTjRsLxKu97mjpiBnIGQM0MFyROaDRzhCqu1J/tlxvu+Dv6aPIOrEN
+	RnB+Jzo8Xyw1sPaiDseAXoalEvXhznS3srNk09z2Y/09Zf7TCfClZ2nh2En7gGYjzKHGejQ3fJZ
+	uPxRWK9559ZLIHHc2l5VrtKE9mdj5R45wwpDzDiWd8Lt1yy8OcVSuCbDywBiG54QOfUj/nEJqc4
+	iw4FTG1T/qUifjhMXNLe+qu6qPRlNVhBtNjf7VP06i3H8NBSHNc9x5hbGZ5mfoIoPxH6z9t30Y4
+	WtKk7wDY+pX4iruUymwCNdAkfihJcXKkAFeVYnnOLZoVp5iv3YzmVjO9NWWFxTnUOqzud5X6TQ3
+	qNg6xPsDJ9B5/0LR1MI9ZZxA0pEzUsB3lvx631u6cPb9+IX/Q7EfyFR/V/vVenHAbYPleV1ijk1
+	SgZA5sW+imChYs+1NCbbMVC5UHumwQuZAXsjmTNDLhh7Qvx7KBYtkO65uEjOWxrJ8EZNviC1VAI
+	YPyjKRwCqbeaMAhJxSLwIU3TX8VfTZgA6CLiOi6YCGavPy9xmHI/uYcHOlnr1LelI6B8hzIiDtl
+	LJDwKi44RWfn2Zp4Hj5hEPgp6Sw=
+X-Received: by 2002:a17:906:4348:b0:c55:8c17:3798 with SMTP id a640c23a62f3a-c55965dd926mr106378966b.33.1796803605319;
+        Wed, 09 Dec 2026 00:06:45 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e250cdsm483755a12.4.2026.12.09.00.06.35
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf8543sm58164366b.45.2026.12.09.00.06.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:06:35 -0800 (PST)
+        Wed, 09 Dec 2026 00:06:44 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
+To: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jie Feng <hjf3108@gmail.com>,
 	William Zhang <william.zhang@broadcom.com>,
 	Anand Gore <anand.gore@broadcom.com>,
 	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Jie Feng <hjf3108@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
 	Russell King <linux@armlinux.org.uk>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	bcm-kernel-feedback-list@broadcom.com,
 	devicetree@vger.kernel.org,
-	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH v3 4/4] ARM: dts: broadcom: Add ASUS RT-AX56U
-Date: Wed,  9 Dec 2026 09:06:29 +0100
-Message-ID: <20261209080629.24676-5-wafgo01@gmail.com>
+Subject: [PATCH net-next v3 0/2] Add Broadcom BCMBCA SYSTEMPORT driver
+Date: Wed,  9 Dec 2026 09:06:40 +0100
+Message-ID: <20261209080642.24787-1-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209080629.24676-1-wafgo01@gmail.com>
-References: <20261209080629.24676-1-wafgo01@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,181 +114,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BCM6755, 512 MiB RAM, 256 MiB NAND, CFE bootloader.
+This is a driver for the SYSTEMPORT Ethernet controller in BCM47622
+(BCM6755 on ASUS RT-AX56U). UniMAC is like in bcmsysport, but the DMA
+engine is different, so it is a new driver.
 
-Working: serial, 4 CPUs, watchdog, reboot and NAND (read-only, stock
-layout). The base MAC address in the CFE NVRAM is described as an NVMEM
-cell for the Ethernet controller, which will be added together with its
-binding.
+Tested on RT-AX56U WAN port: iperf3 TCP 940 Mbit/s both directions,
+ping up to 1500 bytes, MTU change, link down/up. With my local LAN
+patches I also tested routing and NAT between WAN and LAN at about 1G
+line rate.
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
----
- arch/arm/boot/dts/broadcom/Makefile           |   1 +
- .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    | 143 ++++++++++++++++++
- 2 files changed, 144 insertions(+)
- create mode 100644 arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+Changes since v2:
+- RX: do not drop frames with RSB byte 0x0e bit 0 set. It is not an
+  error bit, v2 dropped all TCP frames (ping still worked)
+- probe: stop the DMA left running by CFE after a network boot
+- RX/TX NAPI: ack the interrupt before the last ring check (Sashiko)
+- TX: fix tx_cons ordering with smp_store_release/load_acquire, drop
+  too long skbs, try_stop on a full ring (Sashiko)
+- lock UMAC_CMD read-modify-write (Sashiko)
+- set max_mtu, RSB and frame must fit into one RX buffer
+- name the IRQs <ifname>-rx/-tx
+- binding: describe the interrupt router, drop the mdio node from the
+  example, BCM6755 uses the BCM47622 compatible (Conor Dooley)
 
-diff --git a/arch/arm/boot/dts/broadcom/Makefile b/arch/arm/boot/dts/broadcom/Makefile
-index 2552e11b5e31..84e5d0d049cb 100644
---- a/arch/arm/boot/dts/broadcom/Makefile
-+++ b/arch/arm/boot/dts/broadcom/Makefile
-@@ -38,6 +38,7 @@ dtb-$(CONFIG_ARCH_BCM2835) += \
- 	bcm2835-rpi-zero.dtb \
- 	bcm2835-rpi-zero-w.dtb
- dtb-$(CONFIG_ARCH_BCMBCA) += \
-+	bcm6755-asus-rt-ax56u.dtb \
- 	bcm6846-genexis-xg6846b.dtb \
- 	bcm947622.dtb \
- 	bcm963138.dtb \
-diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-new file mode 100644
-index 000000000000..23e2788be939
---- /dev/null
-+++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-@@ -0,0 +1,143 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * ASUS RT-AX56U (BCM6755, BCM47622 family)
-+ *
-+ * Stock CFE has no PSCI, so the SoC uses brcm,bca-smp for the secondary CPUs.
-+ */
-+
-+/dts-v1/;
-+
-+#include "bcm47622.dtsi"
-+
-+/ {
-+	model = "ASUS RT-AX56U";
-+	compatible = "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcm47622",
-+		     "brcm,bcmbca";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x0 0x20000000>;
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		ranges;
-+
-+		/* CFE holding pen for the secondary CPUs */
-+		secondary-boot@0 {
-+			reg = <0x00000000 0x00008000>;
-+		};
-+	};
-+};
-+
-+&{/psci} {
-+	status = "disabled";
-+};
-+
-+&CA7_0 {
-+	enable-method = "brcm,bca-smp";
-+};
-+
-+&CA7_1 {
-+	enable-method = "brcm,bca-smp";
-+	cpu-release-addr = <0xff800568>;
-+};
-+
-+&CA7_2 {
-+	enable-method = "brcm,bca-smp";
-+	cpu-release-addr = <0xff800568>;
-+};
-+
-+&CA7_3 {
-+	enable-method = "brcm,bca-smp";
-+	cpu-release-addr = <0xff800568>;
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
-+
-+&mdio {
-+	status = "okay";
-+
-+	wan_phy: ethernet-phy@8 {
-+		reg = <8>;
-+	};
-+};
-+
-+&nand_controller {
-+	brcm,wp-not-connected;
-+	status = "okay";
-+};
-+
-+&nandcs {
-+	brcm,nand-ecc-use-strap;
-+
-+	/* stock layout */
-+	partitions {
-+		compatible = "fixed-partitions";
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		partition@0 {
-+			label = "cferom";
-+			reg = <0x0 0x100000>;
-+			read-only;
-+
-+			nvmem-layout {
-+				compatible = "fixed-layout";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				base_mac_addr: mac@106a0 {
-+					reg = <0x106a0 0x6>;
-+				};
-+			};
-+		};
-+
-+		partition@100000 {
-+			label = "image";
-+			reg = <0x100000 0x5f00000>;
-+			read-only;
-+		};
-+
-+		partition@6000000 {
-+			label = "image_update";
-+			reg = <0x6000000 0x5f00000>;
-+			read-only;
-+		};
-+
-+		partition@bf00000 {
-+			label = "misc1";
-+			reg = <0xbf00000 0x800000>;
-+			read-only;
-+		};
-+
-+		partition@c700000 {
-+			label = "misc2";
-+			reg = <0xc700000 0x2f00000>;
-+			read-only;
-+		};
-+
-+		partition@f600000 {
-+			label = "misc3";
-+			reg = <0xf600000 0x100000>;
-+			read-only;
-+		};
-+
-+		partition@f700000 {
-+			label = "data";
-+			reg = <0xf700000 0x800000>;
-+			read-only;
-+		};
-+	};
-+};
+v2: https://lore.kernel.org/all/20261206193516.136771-1-wafgo01@gmail.com/
+
+Wadim Mueller (2):
+  dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+  net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
+
+ .../net/brcm,bcm47622-systemport.yaml         |   75 ++
+ MAINTAINERS                                   |    7 +
+ drivers/net/ethernet/broadcom/Kconfig         |   13 +
+ drivers/net/ethernet/broadcom/Makefile        |    1 +
+ .../net/ethernet/broadcom/bcmbca_sysport.c    | 1185 +++++++++++++++++
+ 5 files changed, 1281 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+ create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
+
+
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
 -- 
 2.56.1
 
