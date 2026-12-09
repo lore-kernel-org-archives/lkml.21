@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796831685;
-	b=krZIYI0LxrmhZ81x/d4XvG4YQ9x8I+3ZDs3LKqTjPOTwTN5a6fDXYD0JUmVtLWyjJmyC
-	 z6yM/vHSUaEK9FDocWG+PxQkraklCatX/soPtLKFJc8EAv1zjHGU870Lg2Jw8tuLhWUlL
-	 bkjDrh4bNruqb271+QL0ZsQtQj23MuOg8TI6DZ9Dy7hCjeerOkWcCJdXaQTao/+qr1hhL
-	 wC/5kKqhiDtD14uVI4jpbda2BQXJN6Zwdsjw1xFmxj32ZMD18WYDbK/mRV7fnOWxK8llV
-	 tS1bN6n8mQdtB5n0gc1meWtMSRmGCo5CnB0T70ZbB/CIdXYA498NUsodqCukagVBpnQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796831686;
+	b=V83rs03YZ2L31y/WiSYjZEobRWA+6prgskmORFbrFMkKShGpJufDeTf1+fA38X0tqsV3
+	 +vcc1cDbaz+9+Wt0us6bl3iZglF3JiEwvy1OHDuhEiwnIrFyCxSUkwKri8WCnpSyUqT72
+	 ybANzUrr1cl5ga6i/ogwRV92JaG+z+1DdriqXciqyT+ml4dKP6eILLtnj3N6HXyi93Zus
+	 VamiZtJCnXPlZ0lcpYuOFsawVnWp7/fIVyHKUtN0uKXXZZdNBfmCT6i4NMtetQhAZppNa
+	 QHKKEvz/Yg5JDFMxU8K91A5W9H30ZQuuvQ7C+tD16FMK31FqZq8igmCH4WJ3O6R82Jw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831685;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=9GmZeiIMmWZsEc50QOyUlv5L/+QP21J72uj9aFTZ5Qg=;
-	b=pCbH973OGLpADmUdBo0a2TnKDF5VmdqhBoU1ISUD/rKok6A5G8pYXuX/UZFMU6L3mfLV
-	 o7HdwTMscPBeZKsQoML9CJ7DsRtBNIWklI/n5hU0hcPOzywSLqVeDdZbUBUtKPzxk2FyY
-	 JVveKk3DOIRQ+bqTpLRKT44QbQYHHlvMEWLD6Vrx7eF08yJPxfvocoLSK6HjYo4pQfltS
-	 sTRiQngAKswafkNV+lqP2GThw9CmvjTRB755H588G8UlIL9KTFCXXMmSHYiAUhGECyIfX
-	 UxWX1ojB8Efr6prE3EMvuJq0LFD+qgY7vMpGE3M3nlNXMFGtv7ZFW2+GdEAWfQoQLcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831686;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=L/4RcetWEDkmqLhaBvLAMKwTgVN9Kw0wax6M2BR2ang=;
+	b=dZzgkK5Lfw8dbt0nDPclFv6nhPWHcnVIV+EY8INrodt2d4kktpYkSw7iEPrtIg+pP8pk
+	 bDDwDrQwpPz4orlEVwDzcFg173SlcKgrNW8nCXj01i5sUQlV+1n6Lekq8w87doYLwRXMh
+	 G557C2SjU+VDJVJB64Hn+rA1oLbYXpQwKl/edVVokl5I/PqUg6Hj+s34LVtpBvFk8+KIr
+	 pEUuYPpY/XMmpWbvUrrFAtTuS3h4nE1YItkX8H7kmxZ8PjBW2UM7XWsM1P0F05Eeg6WVx
+	 ebTKI+Njo5CxMygVD20xJrvv8277VbFyTpfuivjixf5+dzAEmx43yAZ6cjsnSOY2pGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr1J5cXA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZ1zTmAU;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5657F606A335;
-	Wed,  9 Dec 2026 15:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147E9606A330;
+	Wed,  9 Dec 2026 15:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr1J5cXA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZ1zTmAU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796831685;
-	b=tFP4byNdpSeZxT6vJUc4PTEubjnqSF8IpF0bz+b+P50Ma37W9bTkGQzFq3YB/aKJwarN
-	 GWmlBjZOZWcpBLH1v/KrOsheJecglbxBW2exmVehhgP8H41dekmq41rjc+sSX8YdDf+NU
-	 pH5pHahNQX5JTFcdTMOb1NaghHpTcDcZXR/6u+UBw4uPzzcT2S6UU9aITQ/3vGZdSNHpB
-	 DehmqMs7t5bab6fcRHai3t8gf3ctTT7fQDpAesSx7TWak+9jdj75TJsPQkSwoXqfrcORg
-	 mnphGgSoZxWbXvKwOz5GpiHQM7wDghKilf8XqlI1tu7/T9dICfG/S5u3/TfwYQZvTIQ==
+	b=THVcFba0500m4Nyp/sGwKMm2bYknG1IomeeH1LxnUCV7Wk3njaYBZdmABy8CubDB4ycC
+	 +JhSlEWfE+ZmulgcFdDO9wrMOMXZbPkQ39U8L/uRAo7u2TdXQlZU2sZtyqjajwM+UB8fx
+	 NTaNCKIDXWJkpJhrOVow0KAerUo10Mym19t2yZsP3MnygwKV1dXz9XW5Px4HfuA4mzISa
+	 S7von3L3Gn274UZrNiNbXdaRAActtTgFTIAZW0H7aSWsbEMwEY6MXUZo53evWuOIGa59A
+	 TgGWTpZuN3jgmDD4L1UbKITUc0MVEJ2FB3EbWJEizCcvEAEqPMfrJqIWy4dOGCfhRgA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796831685;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=9GmZeiIMmWZsEc50QOyUlv5L/+QP21J72uj9aFTZ5Qg=;
-	b=t+6dl/h8BPp0oeV7/AAYiAxVd9P9EGeItpjb/DxSOCqQdsijQa4GjD0N52b4W50Tt3Hh
-	 SckqwB+U0ScpbDxtWg3N79QCuLJortwjPwxM5zjp+m9VvA9RAwvPocviJN1edHRWZwC8F
-	 ShDw096GESsBFzX0kbYiXAAQne/6Y9C3QbrcjUl4YE83Fgp9+Zgze8nzm0zoU2EuZXjXw
-	 C4sBOogA7GCPpEQ72iLaXb5JiJgq/7Du0R60+J1S/kReNNARIb2ma1GayaBnrf00SdAri
-	 cdKifawuoaQWy1bjL2fBuRwBkGPvEh0P0cF+g3hwGWTn1sKfWYKJPuhQHqgkThQcwkA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=L/4RcetWEDkmqLhaBvLAMKwTgVN9Kw0wax6M2BR2ang=;
+	b=vuOQU5JamdhzGQxDeOBWPMjGm1amzv8hMzh4dynW9nq0v1LUZIbh32KGWp3pF36gbCHA
+	 mlpJTplx4E842YGt0wwtxHP9RZ5iYP9fUSW78I0tqDYk3EzuNA5OvX1ziqi+4bYJfTVx7
+	 h6dhnUD3NhaZRCmsdFw6aprF1Zc/SP/XGhUFrQYIgs7N06kYTvpczDF7TOdmV9ESDsYng
+	 RKA8Xh94s2qa18p2EHck4Ict/C2VT93FqZ81vRc8sv+td8F005VO34brRX83fEFKfhPoH
+	 g71FQZt8/QfcE+ZMGoQgCiXcCBAAGg6dQm96N78RzMNbSooUGH+wS4pSvZLMAKpZ61w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D5C51F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id A9EFB1F00A04;
 	Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831684;
-	bh=9GmZeiIMmWZsEc50QOyUlv5L/+QP21J72uj9aFTZ5Qg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Vr1J5cXA7HIOaE2krko6C7dTS9Ufr/GKUWbhhoNZmiww17SdefX71lhyw4hAhrhUn
-	 k7cXaEtpvumnQuKPzXZemtjpcx0MbjhF76xeHi7XandQ9lVd0kKfJtj6nvZqcxqxpo
-	 NLI0onhy7hGLipPvmJ/FghdxHFtZRGBYrsznBP8HGRx1r/h8wwYR+DOi+b9cDSEuhv
-	 mzl0G45RZ7tsJMBgeHjLSZCtFY2TYx6DcdPg3hfqFZ7MS1FVp3VZslg4xnTJFkVhOk
-	 PNDMj8Ywh9GPaUgdO5ApDV7qKTNMZ+1NtZmUeMRXzUvBtL686GH7oBujJQTAkIsQqU
-	 efvgA2VLOuxGQ==
+	s=k20260515; t=1796831685;
+	bh=L/4RcetWEDkmqLhaBvLAMKwTgVN9Kw0wax6M2BR2ang=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FZ1zTmAU83H/96hfBL0v3ZRf+afm3H/2wQ1s6H7MGA4eXsTuwvuU1gTltQDZK7fru
+	 PMXmyW0GkuW9a/NeDHqoY3IzcfKVteB2Fbbm00F7zXWaICdO2SgqBVcXQUrvG3VIVv
+	 GDvQZVRJUh6CVjLPJhPbK2fxrT3EY0s9UCamUvzPnUiYQTgi0bqhqnAsW32o3xhPD9
+	 aMwBSRmO7BkfR9Me6+cTdbS+0TEGulYkH5K2sa+ozLqORRfpv+zvdZ5T4jNTeTIPV6
+	 ph8ViqxWscZdUqZCHjpz6Ij5Yp5v7DnJm6x8/V4+yjaQazLdxpibODtSpIpK6YljSN
+	 7M/ub+UF5ziGw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 00CF651A0E;
+	by lkml.kernel.org (Postfix) with ESMTP id 3DD8C51A23;
 	Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Subject: [PATCH 0/2] drm/panel: Add Renesas R63350 MIPI-DSI panel driver
-Date: Wed, 09 Dec 2026 16:54:39 +0100
-Message-Id: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
+Date: Wed, 09 Dec 2026 16:54:40 +0100
+Subject: [PATCH 1/2] dt-bindings: display: panel: Add Renesas R63350-based
+ panels
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm1SOgGDVzEuhqFgCRlJq8aEc
- HdGXb7F/xu4mIrDpdrA5K2uj1xQnypI95gnQR2KgYnbmqlDkyweHa0NoSFcY5YFibpA6Tz0HBh
- KupqM+vltr7e//dXPkp7fF+z7AUb3YrR4AAAA
-X-Change-ID: 20261209-renesas-r63350-panel-00930c7db232
+Message-Id: <20261209-renesas-r63350-panel-v1-1-7b15fc57c50d@proton.me>
+References: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
+In-Reply-To: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, 
@@ -100,48 +98,129 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831680; l=1324;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831680; l=3109;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=iKjnSKxs/snN56SuVtlhp+cKpOsXVTk00W35ReBj07k=;
- b=MVqbbWuouE0H/4ELryerud/04ex1OapjFjNHbymIGX0jXN78QHZioejmd4iDCTRQbSNo2fOgL
- Snbugq5trLGBADgszkg4eFDVueM0M/J7rigELXSVAtCDMVzjLM7Ru0v
+ bh=qlRbfg5C5cK73rcGguX9NOW4O1RvtJN/mhGwY+z/c2E=;
+ b=Y4TgDeThbgvn6DZs9WVR3SSGqVge0zsQ8bug3lCcBXF7Xri4torKDhjhWzLCtgRLD9Lu9QLTJ
+ tCfHZlb17wPCHj2TDjpEZBi27n6z31DZBCFBacNc3Ow582WAwh7CVKc
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
  auth_id=1792
 X-Original-From: Devon Openheim <devopenm@proton.me>
 Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-This series adds support for panels based on the Renesas R63350
-MIPI-DSI LCD DDIC, starting with the 1080x1920 Tianma panel found
-in the Motorola Moto G5S (motorola,montana-r63350-tianma).
+From: Devon Openheim <devopenm@proton.me>
 
-- dt-bindings: display: panel: Add Renesas R63350-based panels
-- drm/panel: Add Renesas R63350 MIPI-DSI panel driver
-
-The panel initialization sequence is based on vendor device tree
-data for this panel. The initialization sequence, timings, and DSI
-configuration were hardware-tested on a Motorola Moto G5S
-(XT1793, MSM8937) and validated with dt_binding_check and W=1.
+Add a binding for panels based on the Renesas R63350 MIPI-DSI LCD
+DDIC used in 1080p video-mode panels, including the 5.2-inch Tianma
+panel in the Motorola Moto G5S (whose exact Tianma module model
+number is undocumented).
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
-Devon Openheim (2):
-      dt-bindings: display: panel: Add Renesas R63350-based panels
-      drm/panel: Add Renesas R63350 MIPI-DSI panel driver
+ .../bindings/display/panel/renesas,r63350.yaml     | 73 ++++++++++++++++++++++
+ MAINTAINERS                                        |  5 ++
+ 2 files changed, 78 insertions(+)
 
- .../bindings/display/panel/renesas,r63350.yaml     |  73 ++++++
- MAINTAINERS                                        |   6 +
- drivers/gpu/drm/panel/Kconfig                      |  13 ++
- drivers/gpu/drm/panel/Makefile                     |   1 +
- drivers/gpu/drm/panel/panel-renesas-r63350.c       | 255 +++++++++++++++++++++
- 5 files changed, 348 insertions(+)
----
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-change-id: 20261209-renesas-r63350-panel-00930c7db232
+diff --git a/Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml b/Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
+new file mode 100644
+index 000000000..aedcf3620
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
+@@ -0,0 +1,73 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/renesas,r63350.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Renesas R63350 based MIPI-DSI panels
++
++maintainers:
++  - Devon Openheim <devopenm@proton.me>
++
++description:
++  The Renesas R63350 is a MIPI-DSI LCD DDIC used in 1080p video-mode
++  panels, including the 5.2-inch Tianma panel in the Motorola Moto G5S
++  (whose exact Tianma module model number is undocumented).
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    enum:
++      - motorola,montana-r63350-tianma
++
++  reg:
++    maxItems: 1
++
++  vddio-supply:
++    description: Regulator for the 1.8V I/O logic supply.
++
++  vsp-supply:
++    description: Regulator for the positive analog supply (AVDD).
++
++  vsn-supply:
++    description: Regulator for the negative analog supply (AVEE).
++
++required:
++  - compatible
++  - reg
++  - vddio-supply
++  - vsp-supply
++  - vsn-supply
++  - reset-gpios
++  - backlight
++  - port
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "motorola,montana-r63350-tianma";
++            reg = <0>;
++
++            vddio-supply = <&vddio_1v8>;
++            vsp-supply = <&lab>;
++            vsn-supply = <&ibb>;
++            reset-gpios = <&tlmm 60 GPIO_ACTIVE_LOW>;
++            backlight = <&pmi8950_wled>;
++
++            port {
++                panel_in: endpoint {
++                    remote-endpoint = <&mdss_dsi0_out>;
++                };
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82..2c38ad8dc 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8656,6 +8656,11 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/display/panel/raydium,rm69220.yaml
+ F:	drivers/gpu/drm/panel/panel-raydium-rm69220.c
+ 
++DRM DRIVER FOR RENESAS R63350 PANELS
++M:	Devon Openheim <devopenm@proton.me>
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
++
+ DRM DRIVER FOR SAMSUNG DB7430 PANELS
+ M:	Linus Walleij <linusw@kernel.org>
+ S:	Maintained
 
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
+-- 
+2.56.1
 
 
