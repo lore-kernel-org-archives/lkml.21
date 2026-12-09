@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796820125;
-	b=Y9fRunxMctcZVkdsYC1YZ71d6JW5QeYJp6hud8HAZ7L4/9uPiln+50ATbnxJl1whxw/a
-	 zGS4brKrmftqwK/jgUVHUBy+mWI/cNJUECd7o++8rGkvFQz1b7wuZlqFwXb7CHA69euEP
-	 sweoJvPzE23wQuvHVXrl6vBhYhR57VkRqUkFwc725Hu2zV60TsGtMDqJ7iA1Ds9SEFdSE
-	 vdGdhksVs5Lp4/y96dG0Uqaab/4bWcrcqzLuzxE7Fp39m8zXfCfCJHvoAIirlNkqaRL5T
-	 zXi9lveLhwOSlC0LmxF8HMBG4RK854OCffyhqC6mjUUwQxPbgAiBueCYfMyJG/hUPbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820125;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uaAy2vxy+nWa3PuVcyeSjfB23vwt4Amd2PalPp1WyzY=;
-	b=MRkn1qhaUUXWEmgaXs7uWLeFeQsNZzocRNeugXQQhJz+nJ209kYXSoGOiUZhtu6bosYH
-	 10JKKfY7Dm+yjcGH1Wkykf/0q7A2ydxgF/2I4nLZV9nJ64a6Q/UAuFeJ/f53rMCTTvnMD
-	 wPPfiqbpe7VrtVP92gcd6DSUwpVpezaOM+8dkcOZXyGxxFsWweb4YKRIQiHyBBFexlCDH
-	 zvkFZmcBUQLDdi5hysWGAeOIDmHisW05Ug8g0rIEftXPN2DoNiyWeWaASxRHiHtwoxTLf
-	 0vSz8Bf0Y1bkxvucEo+gaV5UqT/Qt9jMHF8tT7YDC5D08V46Y5Ki5lwGQ2rjvusuMQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WaZf5cTy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796820158;
+	b=q5pM+Ny8mNvR2Ckd8X0bAM4+pFdbYjMsUCmbcUbGc+iazpyyWsAbeKSBeMOhx0dxpPJE
+	 nyJfz4k3m19CQs7eDmeDqo+/phlM94jGs0HwvPOArjPpw0JHxyAkP94SCM1F3FhQcB6uM
+	 X8ZkrVS9AP7j3uSynvXeOwUgcVvwVOOylcMa37Fbg0Rpe1e8jfiBvDq9A9rvId3x0Aks9
+	 zsFw4hk8BC+WsNEHTwZAEGIuTrsg3B0gnRjFG14iCfY5U4YFOOnd1v5O6+N+w+AV/moJa
+	 lZeXrl62hwmVNF4f1ZL9alFbefFpPY2j01sbv26q6L7haInURK/4PboYrJD2+VjegSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820158;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=SudM1BIss8maAP8gmWJmbJAk/tGcHtpmA/8Mz9IOVtc=;
+	b=QjjLuyTOYtqEnH7zuLl/zDEk3dQcZNDZgkGhekCwvj2+/XpAp68ufHV3t9lwWPcwFWvM
+	 dZF0va13tTDwYIwKOBxUVnUAoD+3YNZ2rb0U7iYaQVr5oxvS1zDDvwEoMmks/uPmTf8cR
+	 wv3hscQEpLHpbjOyt0li708xfvndDOAMyzQNoPAvPv4hx2l1oYxiDxPsMGLieoDbL052m
+	 NmAr2wdn5L4R1o59OOMNDJkWd1OEvmiwAAsjaQWtxMEPLk0CFkKLCR8S0lYwUNB11mNhn
+	 vYaogtG+fVeNrxgUkXt0785xRRcXi+h5KB9FMPkHq7bucpGaDKyNmQo99oeKdwOaAtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dO5nsucM;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA70F606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:42:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA70F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD37606A31D;
+	Wed,  9 Dec 2026 12:42:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD37606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WaZf5cTy
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cd69954c755so529833a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:42:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796820124; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gWGDu1P5RpRJEcuK5bFzWuiNLbw3U4Tprj9v2R6yePshOulSba4PXNEEQje6kWl/iY
-         s5d12MdeMxQNO3Nb/4ew9oXXgsd3VWP0ztZkVBKvNWQkqIaC08uQmoaeOh6rA/SRlE9p
-         KSeN+E+XrYciK8Kf/TgedbzXBoDIKdF0N5kRIjSg60sFRuqvBiCypZcQqBqaovGW5OFH
-         Ec4Bhb4r2VU8Shfe+CuhhqdwWSiioapelPDkpP9V4TzWu67Bb3yv2Ew+scU2Eb3TR3hB
-         YlWAQxuB5BNHb+uzcbZWE5+4ik78s1xADq94iCOSO+exCK2eUsb8s2z4Qn0tUTwJRhX1
-         ezaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uaAy2vxy+nWa3PuVcyeSjfB23vwt4Amd2PalPp1WyzY=;
-        fh=pobY+ghpLPAW4HVmEQObHbUGIAz+ThVdp/VDFVk6j4k=;
-        b=dDoO6j51AR+7DGTiOtPzGug1jFFffUJgDjbVwD14MixZTFwGvVkJqQH93ty8CixVad
-         jY2dA2+lbOuM5rCW2v4BGJmgA1GyBTphZUvbCviP40p9j/4iobKE+2n6H4C8qFzFvRun
-         OV3VDk2bvglvnpnBXGDezAcWh5Va60S/Uc0RC3tEoABPZxCThYtibDuIvNO3bdTHmgJZ
-         ZXFBxKGenynNXg8r2YbmldCJMboYHpl2UdWGgjJYMhKpply0kCWwIP2MRxkuBNdSbzji
-         ruz3ZWGgz4SGcuP+FS2cXoo6JZv4TBnChv8gEXK2OmPm5d1/aWWtksM/gSGk0e1dkGD6
-         ZolA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820124; x=1797424924; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uaAy2vxy+nWa3PuVcyeSjfB23vwt4Amd2PalPp1WyzY=;
-        b=WaZf5cTyL72MsvEOEJKQW6r9pKIMC6V0BuzscnFGMRrKxYHjdZ0mcHXk5Hq0fCZA6t
-         +YvOD+bT0IkJ9V9eyPHlN6I4p+dlhv+V9YlegjaLS2D1nL9Gb7SPkEDtMgX2t9ArEu1c
-         E4TDSzNsAV3tPLJhyjObwnryZbnn4IKAckayMVZPWOhG4A+/0uPNretamwDGlWAy9NoH
-         0/DvOXj1l0AwaxwVit9YFk+W0PmvnCmw85607/TqcN1/QNqMBtXUUM1ZCSxMoLbFPr+X
-         tSsCqPYdiylbJuClQjA4YMI4cCgBFitg+TyZc5dfZttCDip0shWVcsmHm/1gGj/sbHsx
-         wYTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820124; x=1797424924;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uaAy2vxy+nWa3PuVcyeSjfB23vwt4Amd2PalPp1WyzY=;
-        b=TTC4XKTCChq/wmKVqKARrqBoKfYLcGiT/PyWT6UsHTwQyFaDHXBckeGU6ikaaHETxd
-         nF2b5/yVk1atJL9Uq36HqGDT47DXi5CBjjoZAdB2pe6i8BTl+QotEXuK2quNjRcnwTXV
-         M06wiKoq2iu0dsz60Zgv8vgECLfWstMZtdX7jmecDAtL8SeEmpjHpB70YMuihzy2KNKG
-         8skVaHhSQPxaURVuTKCD8aM/Md2IEI12i+8JfyGu6DZ8WkivFe0ID7JRmDgSE9Y6lfqV
-         WY+LJ72ECZyTtDX20H3gHLEfHAdrikiGZeTN1ClbzechYOsLxrAJmVtNkhiX3qrzZ1Ug
-         hEfA==
-X-Forwarded-Encrypted: i=1; AL+hErHIqLVTEjW70u4IKADNWGiS6TxFYCSI24fk+dMP3T1FBWDjOOfVQJv/v5WUI3cq6Wli68eHX3Vl0rsb6m8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ztbSRE7NVuRLWK+/k/DCG5Pn3PxZxJcWkR9NfVcmiFEREm1zU
-	ijSDd1kHPWHYhAsWnS9jQZ3PXBDcWz6yLIew/KHbYjyxNxzR5OnP9ha+DjFiDbdVBr83cN2fkhB
-	nHRUNoN6KHP7gfTg2xD6D7tzXjtA+P3s=
-X-Gm-Gg: AZFdTZcPmEVIJMdT3hPItClzQ543EFxNFoYFXk6FPG13Un+GyXp961I+Qkk+zYsahoH
-	gtpcBEGqQS+8Q7ozokab8SL5yDI6Lm6HKSTbvx0ttCTxe+gYLTPY2R86qpOa35blNal3LQ8EUyQ
-	TB7mR3P1BSZJiJknoKNUH0VKA/SKmr0glTkHknfrHIog3M4kvsYdV2SPaTpD4ZGRQS0ZTODb5n6
-	zBlpQUVKuJtNiaDmstOadL8bIccJNtJ1lt5bCJHLfiNs3gyv41sD1KwmZQooLK2ov7TILrx5+yv
-	T9gk3QiaF/8g3c1H/RraqANAnFY8DNrRv7o7UPtreoG/lzAogqyYQ3czClr0BKhQRjbwAestkPh
-	WjVJdaz0mEOHWZiKMZABLK4eScO+tyKk8SuWcvyZzKbUMrfF+jLEA0L0mGSWXd8Obm0xSj2U0h+
-	QT63qkbhlA4Y6eRMN/13+vBBY1oCL9DGh+S0gTd3Ko8lxaIUzeBRc=
-X-Received: by 2002:a05:6a21:400f:b0:40a:55ca:ab39 with SMTP id
- adf61e73a8af0-41c56ea0709mr3160575637.4.1796820123937; Wed, 09 Dec 2026
- 04:42:03 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dO5nsucM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Su
+	dM1BIss8maAP8gmWJmbJAk/tGcHtpmA/8Mz9IOVtc=; b=dO5nsucMC+Epii32rx
+	cXTtjAwCq4+AhAqigcLSIcMGBc+Taz91r6/4cb6MZyOpCri82/2ZlM+lWyHg6SpS
+	RxZgRn/tw/AYTVkg2jXnDkLasZzHUym9wfl0b0Lv6fqL4Zxi9p1U44Ly2+Xh3dHU
+	01TiwZ4wG09KtZniiGGTKI504=
+Received: from Precision-7960.. (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnD_WdTBlrrJ3_Ng--.5771S4;
+	Wed, 09 Dec 2026 20:42:08 +0800 (CST)
+From: Hans Zhang <18255117159@163.com>
+To: bhelgaas@google.com,
+	mani@kernel.org,
+	lpieralisi@kernel.org,
+	kwilczynski@kernel.org
+Cc: a-garg7@ti.com,
+	robh@kernel.org,
+	mpillai@cadence.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hans Zhang <18255117159@163.com>
+Subject: [PATCH 2/2] PCI: sky1: Split root port and downstream config access
+Date: Wed,  9 Dec 2026 20:41:40 +0800
+Message-ID: <20261209124140.1766075-3-18255117159@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209124140.1766075-1-18255117159@163.com>
+References: <20261209124140.1766075-1-18255117159@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,48 +69,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208111315.58981-1-phucduc.bui@gmail.com> <20261208111315.58981-4-phucduc.bui@gmail.com>
- <179673440060.6344.15255639697635349480.b4-review@b4> <CAABR9nFgx8_pAj=wfsuDh7ZuSUn8_6Kzw2wuZ+g3LfHJfCS0=A@mail.gmail.com>
- <f29f1c76-4e35-4915-a4cf-bd5a86fe7f86@sirena.org.uk>
-In-Reply-To: <f29f1c76-4e35-4915-a4cf-bd5a86fe7f86@sirena.org.uk>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Wed, 9 Dec 2026 19:41:52 +0700
-X-Gm-Features: Aa3M54pM1E7jIrN-w0GIdayuojcumA2ryDIJQPZOLSg2XJ5KFvZHBp8hvF6S4po
-Message-ID: <CAABR9nEGco+d2do84-T_a-WHKFSUZPUH-cNdFysonDnapH7zng@mail.gmail.com>
-Subject: Re: [PATCH v2 3/4] ASoC: codecs: da7213: Use devm_pm_runtime_enable()
-To: Mark Brown <broonie@kernel.org>
-Cc: Oder Chiou <oder_chiou@realtek.com>, Shengjiu Wang <shengjiu.wang@nxp.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Support Opensource <support.opensource@diasemi.com>, Linus Walleij <linusw@kernel.org>, 
-	Cezary Rojewski <cezary.rojewski@intel.com>, Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
-	u.kleine-koenig@baylibre.com, Arnd Bergmann <arnd@arndb.de>, 
-	Charles Keepax <ckeepax@opensource.cirrus.com>, 
-	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, amade@asmblr.net, 
-	Hemanth Selam <hemanth.selam@gmail.com>, Chancel Liu <chancel.liu@nxp.com>, 
-	Kees Cook <kees+treewide@kernel.org>, 
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, Myeonghun Pak <mhun512@gmail.com>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
-	Wentao Liang <vulab@iscas.ac.cn>, Tristan Madani <tristan@talencesecurity.com>, 
-	patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnD_WdTBlrrJ3_Ng--.5771S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CrWkuFWUur43Gr1rAF18Krg_yoW8KF1kpa
+	1qqryakF48XFW3uanay3W5GF1av3Z3A3yDA397Cw1qvFya9a4UtF9a9FyYyFn3GrWxXry3
+	XF4DtFyxGrs5AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pN1v-UUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7ABcAGsZTKCx+wAA3k
 
-On Wed, Dec 9, 2026 at 6:49=E2=80=AFPM Mark Brown <broonie@kernel.org> wrot=
-e:
->
-> On Wed, Dec 09, 2026 at 12:06:15PM +0700, Bui Duc Phuc wrote:
->
-> > Unlike wm8962, there's no IRQ path here, so checking the return value
-> > of pm_runtime_set_active() and disabling the supplies on failure looks
-> > sufficient to avoid leaking the regulators.
->
-> > Does that sound reasonable to you for v3?
->
-> Probably, yes.
+The sky1 root port's Bridge Control and PCIe Link Control registers are
+controller-internal and are not exposed through the ECAM window.  Use a
+dedicated set of pci_ops for the root bus that redirects those registers
+to the controller's register space, and keep the generic ECAM ops for
+downstream buses via child_ops.
 
-Thanks for confirming.
-I'll send v3 shortly with this change included.
+Signed-off-by: Hans Zhang <18255117159@163.com>
+---
+ drivers/pci/controller/cadence/pci-sky1.c | 33 ++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
-Best regards,
-Phuc
+diff --git a/drivers/pci/controller/cadence/pci-sky1.c b/drivers/pci/controller/cadence/pci-sky1.c
+index 82f4ae5c04a8..42e545827699 100644
+--- a/drivers/pci/controller/cadence/pci-sky1.c
++++ b/drivers/pci/controller/cadence/pci-sky1.c
+@@ -130,6 +130,36 @@ static const struct cdns_pcie_ops sky1_pcie_ops = {
+ 	.link_up = sky1_pcie_link_up,
+ };
+ 
++static void __iomem *sky1_pcie_own_conf_map_bus(struct pci_bus *bus,
++						unsigned int devfn, int where)
++{
++	struct pci_host_bridge *bridge = pci_find_host_bridge(bus);
++	struct cdns_pcie_rc *rc = pci_host_bridge_priv(bridge);
++	struct sky1_pcie *pcie = dev_get_drvdata(rc->pcie.dev);
++	void __iomem *addr;
++
++	if (PCI_SLOT(devfn) > 0)
++		return NULL;
++
++	/*
++	 * The root port's Bridge Control and PCIe Link Control registers are
++	 * controller-internal and are not exposed through the ECAM window.
++	 */
++	if (where == PCI_BRIDGE_CONTROL ||
++	    where == CDNS_PCIE_HPA_RP_CAP_OFFSET + PCI_EXP_LNKCTL)
++		addr = pcie->reg_base + where;
++	else
++		addr = pci_generic_ecam_ops.pci_ops.map_bus(bus, devfn, where);
++
++	return addr;
++}
++
++static struct pci_ops sky1_pcie_own_ops = {
++	.map_bus = sky1_pcie_own_conf_map_bus,
++	.read = pci_generic_config_read,
++	.write = pci_generic_config_write,
++};
++
+ static int sky1_pcie_probe(struct platform_device *pdev)
+ {
+ 	struct cdns_plat_pcie_of_data *reg_off;
+@@ -162,7 +192,8 @@ static int sky1_pcie_probe(struct platform_device *pdev)
+ 	if (IS_ERR(pcie->cfg))
+ 		return PTR_ERR(pcie->cfg);
+ 
+-	bridge->ops = (struct pci_ops *)&pci_generic_ecam_ops.pci_ops;
++	bridge->ops = &sky1_pcie_own_ops;
++	bridge->child_ops = (struct pci_ops *)&pci_generic_ecam_ops.pci_ops;
+ 	rc = pci_host_bridge_priv(bridge);
+ 	rc->ecam_supported = 1;
+ 	rc->cfg_base = pcie->cfg->win;
+-- 
+2.43.0
+
