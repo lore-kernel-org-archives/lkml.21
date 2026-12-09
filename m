@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778831;
-	b=zoIPQV2OssmBSOZrOHGtB07Zo7NtuAHFLin9izx++A9I+eQEIOojmwGYc/NNFVy/GMld
-	 Fa4PSy/2Wai1NKOtgDZE9j0rx10R79BMnspoyXljUPQkfo5YvadB1DdZJBGEGuwIpfpo7
-	 GOI+o+Mvi9ivoVNuCjSxUmFqvWhKxjsKFGFZd9wB3m+Bshh87O4UU8bqjl84S3xFCbVqa
-	 q/FTW8ZlhtMqMnnMS3Jtv1XYXhmdF2dzCRKlC45PjY1meuBUKcNvk+6/1FqM4gBiYE4AM
-	 EAL5tyk+/RmTIIY7qNdaPdxLXULfGZOx0y1O+rDORxYzZOvYEgy9CbTyl0m3hsFYe0Q==
+	t=1796778855;
+	b=KKny7vUHci9AoANFwJm5LL+GXR8cMc6ghvK/mvtcKiSsoHK4u0iFpAdty0QDgUqeWLHv
+	 8sEa50lrG17PjfNw5umpEzEl4xEePSKPq7SBLn38V1JT21FIpFFVFYZZ4uN6Zxf93n+1L
+	 Ylt/Awwjs9BW9UqKs6DRrwoqLXzpIFwJq+ydaf76vSdxQ68rvutk4cP4U2TB0qZQygBoG
+	 W6nN4DvHbEh6jwSeyrmI0KUggSy2N1M8qM7YShMtkhvwzz/3+e5itOlQM49iqCqirR1n5
+	 3cuPTPYVJ+6frob8Re5syzNJPr+db3I/xiEroyOYz6S2wLEyx+pBzUJKvZUcZfu3QMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778831;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Sqk29tf7ttwcLdyfJfC+eQf9iXswP7tLRO0EBoeWWwM=;
-	b=YrvrixemWcEaXV2bU9LEQp4JZMGOj2WykrYLtr2Dizc2UX42aqWdwzUZNvDKgfk22zuX
-	 czbwQkNppVe/rrh58denLchZfRQFibgSbI3MrAmCHeFLc6Cdop0F8DciRJbgpK3rV+6zc
-	 FZofzSmIauiSSkzkWkqZL9mepeM4WHIq4eoNRm7gDFZXwFavTKB9kBuGfNOjDX6W6CAxP
-	 ZYhN7A1pXrLeQ72F+rDP0kZuqGgqg7/cBszsjnz7R3Sm6Gh4f+Thar6K4p7aoXs5GJbzl
-	 KJS7Baz2gjYujXr3GGI7Hj3U4TFo+/luPVKgvOlRnQkS+y6nh2F4w43RixlN9UpcfPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778855;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OoXxi81IYfd+voOBU9bB4rDWKvB1FKZkBV9OJ2rbjWY=;
+	b=tmCsSHYFh2GhVuaRnu1wAUmotHMCW5ThFxBTpSeR4H/BwaJuFIA6QH80mLm0P4/JMKuC
+	 Voxoow7CaXLG9p8OxtRWIbFvO54aOQdDf/Y8gX+BRC2CHOMHmb1D/I/MnbQDPZQ74e1sZ
+	 YMkA31Kekqx0ttZYwZ7fsqyF+pLxgWX1+2ccWlTFnz9m57hrL1hdrXkhAcpe8WCOZzCkz
+	 /JinoniijK5f6vWpfgkoSWhqgnAqq7kq434+L/enRDVpaEFVlvcruOUIZSjOmLB2KmNcV
+	 U4WKzpDLN/wwuvzQMFjGrZZamv3v7hXsbFdv7aWQqLxmCjjUfaR18+lIetnrTR+szeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsALUgF9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEAxukbo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5D1606A31D;
-	Wed,  9 Dec 2026 01:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BD7606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 01:14:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsALUgF9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D11F01F00936;
-	Wed,  9 Dec 2026 01:13:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEAxukbo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B9E1F00A12
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 01:14:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778831;
-	bh=Sqk29tf7ttwcLdyfJfC+eQf9iXswP7tLRO0EBoeWWwM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nsALUgF9fh3hIySbHb9gU1duEs2N0MNkcSy5xpKshRfw8aSQkdBRqPW15kqYDIXH6
-	 0FB8h93gr353gZHn4I7tfU7r5Ykp+w8emPPYt1wJfLwJ3oikzDLYxAP1ZMdShk5DpK
-	 qc4qhnorjruI//MEAq37l1OkOFqsTlevt0Uq4BKslqfVvxIoow4aqhLT26jkb3sJG7
-	 h6HHZIjtihKMQPvlsRM8LhcdL3sKzGcVpnPeHbuac7yBQ56b4PIzmh2VZvwo8H7MFv
-	 rKkqYykXX+thedrPsWjYPMF0z9dwR2wjx0WeaV3r7S8IpmSHucGYe1iPq7FIFcc4wb
-	 v5jAFHGHueghw==
-Date: Tue, 08 Dec 2026 15:13:50 -1000
-Message-ID: <22a2913dc33a3b77a2e917d248fc4ace@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
-In-Reply-To: <axikwmKE7NPXTaYl@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-12-shakeel.butt@linux.dev> <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org> <axikwmKE7NPXTaYl@linux.dev>
+	s=k20260515; t=1796778855;
+	bh=OoXxi81IYfd+voOBU9bB4rDWKvB1FKZkBV9OJ2rbjWY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=DEAxukboIPI6UNyQZdoy19Dm7oBkFf4FMsCaCJNdn9clrPwWCWkN+27ZGz7bNJj38
+	 aU6SB1ZlUISKvJXFwYnoj1SipN5cinY3MXOl+jAYT6u7nNF3jnAH/6iRjGhW7mBcE9
+	 s6RazAHPmOMIscNuUAHU4QNC1bJ6Z/70/A/1p6/GdA920aolg+3kZ/t5Fs+r9MyvyB
+	 ywtM/zOPjDJiRUjBeBluVsYWgDsaclXxnxZsAkltQSzLU6b+pV83DYyQeVNqw8qXVU
+	 +WvjtpOX4wdvk5b0OiwsvtJqUsMdbmyhwNt3nWPq/kUxzAWIxzApBqh8lyNq4MADHU
+	 e7xs9lNXiOK+Q==
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so439420a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 17:14:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFNb4I+eGLzm1jn/oUxK+zuyDElLReOWWuQe1nQ49Z1vC8YdmU7AwpB5W08nVPEP6R7p5H6v+GRWVAwN1k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z897QfLTCFQCgmxaZsSveFOD9yxLn4+V5b3PI+8dd1UsvlJjF0X
+	q9cQD1U8wvk1utMxiOQ0Ykq/666JKcDCaJpsrsNL9cCxbArx9ZNCBlEZcin1UzsTgDn13n2WcOR
+	moA1fLOgvFVuFEaiZu9WMs/ui4RSHYzA=
+X-Received: by 2002:a17:907:8521:b0:c51:8c15:7eba with SMTP id
+ a640c23a62f3a-c5596236b1bmr85966966b.16.1796778854054; Tue, 08 Dec 2026
+ 17:14:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,27 +59,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+References: <20261208222554.1468689-2-yosry@kernel.org> <20261209011312.101191-1-sj@kernel.org>
+In-Reply-To: <20261209011312.101191-1-sj@kernel.org>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 8 Dec 2026 17:14:00 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zMrJtYBUqETHexegfWPub+QWGFdCCvDxA4K5Ro4JpHO4A@mail.gmail.com>
+X-Gm-Features: Aa3M54ouMSgz_68yrY3bNYq8XCxRErKcdZZBk2d_gdjSgIUsd4v5N_up28xoj3M
+Message-ID: <CAO9r8zMrJtYBUqETHexegfWPub+QWGFdCCvDxA4K5Ro4JpHO4A@mail.gmail.com>
+Subject: Re: [PATCH 2/2] mm: zswap: Add folio_memcg_zswap_writeback_enabled()
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Harry Yoo <harry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello, Shakeel.
+On Tue, Dec 8, 2026 at 5:13=E2=80=AFPM SJ Park <sj@kernel.org> wrote:
+>
+> On Tue,  8 Dec 2026 22:25:54 +0000 Yosry Ahmed <yosry@kernel.org> wrote:
+>
+> > A couple of callers of memcg_zswap_writeback_enabled() hold the RCU rea=
+d
+> > lock only across the call just to pass in folio_memcg() safely, which
+> > leads to annoying to read error paths.
+> >
+> > Add a folio_*() helper that takes in a folio and takes care of holding
+> > the RCU read lock.
+> >
+> > No functional change intended.
+>
+> I'm not yet a big fan of guard()
 
-On Tue, Dec 08, 2026 at 04:59:38PM -0800, Shakeel Butt wrote:
-> After thinking some more, the above loop has no limit. Is that ok? Any move
-> inside the subtree during a walk causes another walk. A killed task stuck in D
-> state can still be moved, so someone can keep moving such a task and cause the
-> cgroup.kill caller to never return.
+I am curious why that is?
 
-I don't think that's a real problem. AFAICS, the re-walks are bounded
-anyway. A killed task can't be moved once it starts exiting as
-cgroup_migrate_add_task() skips PF_EXITING tasks. That leaves tasks which
-are stuck in D state, and that shouldn't happen much.
-
-> Which one do you prefer? Keep re-walking or the kill at the move?
-
-Let's keep re-walking.
-
-Thanks.
-
---
-tejun
+(Thanks for taking a look!)
