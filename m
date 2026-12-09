@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855264;
-	b=2UKnRL9Yctc5sApYyURUageH6Su7yMO4+FJ4iUhgM/mtpJ0h8VnYJkdGhkn6mfbTZsrX
-	 FGD5cA0EWvau/tExwNzj2hSqMFkvsnYAiPSuM9VERbyCqs2WB+bWGedh+nj7bU3ia6HGE
-	 EVfgkwMdd2SYhJPMyHYoC1qJAwlyY6uGVPd7I112KvvJuMXSsGdmebwDvA5DzZnsr9nMY
-	 Ne1nOXSRYplMjVm+9UXFltqrhpc8YANPd8cUw14lELCYae6QOmH5QJOQ4dvKn02mY1teg
-	 cS9qvUPWlDFozICY8LKYA4I+Q9LawV+vJ0glDytBIDbgy3eQNVGSY0qFgdnQ/Om9cXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855264;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=J9Mj5hbDCY/Zb9XBoEVnzKtw9zTaXxKPtQHOE4Dnh/E=;
-	b=P4nZiOtOcw4Ly0HHFz2u2EOb+bEaXQM8cA6MbUYRkGGVK/8uIWCSHiOd8Aa97ESRZgI+
-	 ePiDC5vN6HbTMnnDrG8DREopb7MoMjllPJqjhS3VA0L4yagvIT+f75ZXQwSOU9G7FN4UT
-	 947BcWdL+WiN79qeu2sj3D/T8K5EMVFcqMVhZ2NP16RnWaEBsJF94psIlNh7K6BO6MbbH
-	 TmrDvaA0bSJ99zkRBnNthaMUGe1Fp46kvEMLsmtr14AgCD1FjqFcZslN3r+H9TkFRiQh7
-	 AqbmR9V2unSClW7nqOHUZUVYQXqk7b9fJAasn6NRWS/P2isjRuIShvOhxSVPkCbalaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JG5PH+j3;
-	arc=none smtp.remote-ip=95.215.58.182
-Received: from mta1.migadu.com (out-182.mta1.migadu.com [95.215.58.182])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796855286;
+	b=rK/Qn9xc7dlHNCRJLVbtXiQ6/fEVaiVgDp18fcYdKvr9PyDsP9xnj6VgJFNIxChZh6tP
+	 Pjj16xcGpio8ZGOZls/xXWD7vy+HnqpeBIz/dwI8UjRyRYzxLyzo8lw5ukHmmqTtaZLsy
+	 b5a68oDrI95/KBKEELi9QGmUH90/xiL5lq7IxTa78zH2JZNxHSSK3FUj7ZZ9lNHrCbMUM
+	 lJht2VKIUeklY6dMM4sg7SBzm32sljYzF1llwyWzrM8Sgcz285NGwxXPooCqCwJx0a7Bb
+	 r7dlVd22YMmCpBbTp0+m/qQ3og7hSUDl0ZPMK8Sd120EXZwWZxnVC2Q2YKGIB2/LXfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xTURENN6bBo7BqCByyE2lrASvmBmZESZgklQhherTjY=;
+	b=vsKCuuta1UxZ1LPL5Kp5SqdzJYhM/yZZu7WZiPLFIm3OSxL3ICinyKGM+Fax5eleLeE3
+	 gLy1eGOlo7F9OPm/r+4GVm4JpFJ4CYa1VU7Fz7Zt6j81ufdidStwyizqCgPqW5s9jZo+/
+	 TD2Ux2lHW02holBBPEiHgWwJYppmTk/IyY+jDC7AJj/HNk+iFMO3yyxW7E/CfC4BXtFCy
+	 oNZMvcZ5Aw14/rsoHoS/7KZ08Iz3k4RL23qho+RX+IVtAz/oBPLQu6HVlg4rjljDXt5wr
+	 CbgtWh8YQrSVpzptUOjZ2UQnRiSVgNbYsfXSGI4eVigPyVKgbw6kngDm/WcEwZc2X1A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4yGdHT+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.180
+Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E8E606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:27:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72E8E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAC7606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AAC7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JG5PH+j3
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rrWV8uGE8d7E+vDkO63on8Lu56db/0Nevm1SACW21eY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796855261; v=1; x=1797460061;
- b=JG5PH+j31XnV8C0L/+eWimEkJNxb/IkmM14dMdaBk22v2wSPjphD+Eht6lQFrwsVQJ+U/jIU
- 51zgkhNr5pKPRO3Qnoxt841OuUudNfeRbpJmhSfR6DtF6/fPjkQHhl58RlLobKG9X+AfDxyPRJD
- 380znjktY7x1eIe+0NusS7Z0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 912e3c08ae6d872d;
-	Wed, 09 Dec 2026 22:27:40 +0000
-X-Mizu-Trace-ID: 912e3c08ae6d872d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <45d72384-94e4-426d-ad68-0a1428b55ae6@linux.dev>
-Date: Wed, 9 Dec 2026 23:27:38 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4yGdHT+
+Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-571eb508e5bso148725b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:28:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796855284; cv=none;
+        d=google.com; s=arc-20260327;
+        b=caRpVJ6sNugiX9E+p72PTOdelAbwPMAd5EV+Pcq0YzBUJag1LI29y2hY8Rk6ijZBII
+         tHM8CIryrsqto6Y8OScC/mXmWApXpUMv5lAYPibO9I5i5oPCeaKa5uNCBtlIebH4nj+r
+         5umMFtYQRv14uyxGJKyMoPjrOAy68FAVJsED/IP3nRxW65aY+H6nwiixN7aA9bWPI2Zg
+         ihdLYGW9yzvlpFIuFpuag4twUWZ7zypWxwaPN44YOkMWf/Dd8jbkDg4vTFomT58RtP4j
+         HHmWtdwU1evaEDoLDMumXJdkZS63vCZvFuVuugznHRWmPDVo05tJClPw6HIj+/Zta4hd
+         LT6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xTURENN6bBo7BqCByyE2lrASvmBmZESZgklQhherTjY=;
+        fh=CfaLb45S0b/RqbCO3qHPJGr4WH1EHNNy/Q++eQpQykk=;
+        b=RAXISdbTp0bsm9qMPCmFW0smCV0OY+v3TpvDlsNT5sxPcFdKBVmAPwbNw6dXYD4Rde
+         Ysl5B5mUV9D0eh9lxNt3qQ7mMGeP2HugdDbK0I5ohEE6rePufGgPTEklgInbqR1vpzUo
+         Y392Q/Ou7dAoeB6OuNkhpVCmb3DjmAdNsAKX65pNQfl+6VF5fY3mQ/zZJdfgNNPY7g0z
+         nV6CjPjw/su/0AjBjyeiBNuT9eNb5qW6nIP0W56tKXk29nYZzqDt8Y81TEmjf6wufShc
+         OmzoKwSUwunX/NvIOn//MTMvqMSGS7qMlqnuh/ODmsNXD6AEIXUX7Kk36dd4xGtjjr1g
+         v3mQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796855284; x=1797460084; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xTURENN6bBo7BqCByyE2lrASvmBmZESZgklQhherTjY=;
+        b=Z4yGdHT+SgQU0/Npa1ODPkZoc0R07rtsBcyuYDZRC+PAdXAeAjGw0CdfDfFW1t5lkC
+         uNiir6qeYKfsmsavDXUjyqJm8Ym0AcZSZNiCpdIlHrM/VOXNBnwshmviWa7eWaoh9e3S
+         oydFZw0LrpUP8jw5OEOKcvYDY0ZYZ4/etWmtYSwmGkpE4ejXrWNi88MHYCbwsYsIX77v
+         80O7TNY4akxrymY8V22qHGRJcUR7edwzA4D42mzpzwqosjt8LGD/57VWoRFiCPKlVNpB
+         Hv2yoOX1OaskRtC3eiYE+Arg/we2XzHPlNoQqProiCg7yGD/CMrj8teKlvFa6o2mZ1OK
+         /eDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796855284; x=1797460084;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xTURENN6bBo7BqCByyE2lrASvmBmZESZgklQhherTjY=;
+        b=VtDIcxx9xLCB40P2uy7uDVdzCTZTLLDA/1YrFqzyE2y2ATEJd2KPgspi7W5SFNA0JX
+         GT7IVeI4fwWUp1RVOI/VysTiSe5LSBkNP/pATreib6z7RdwQDn+GItqXl2K2MB6QuVIN
+         mL83B4jtNAGTTxpTcAOQxtGNSrjoNjPSPqRXtYdrujSoEX7a+Pp4ps9YVW8qu4XbxxuJ
+         r/KfL81Nk9g+We8DG49ExaYjZ2fd3eCCOZAjFXXaeeYS3PHQiCtZAoPotMZjzfS0xXiM
+         JIn+5NGQTV2t7b3yaYK8Ve3nru9KacpgPrpjoussF2lH+n+L8j4ue9GK15CcefqQPQTA
+         ZCXA==
+X-Forwarded-Encrypted: i=1; AL+hErFqx/ZIHKoDQYz+cM5+VOCKRZF4xEIPv7HyevrlkDeqxPxrCifGnroE4YpgeAROXdKmMYA5HYgJsB29aOM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DYY1vpFQlsehO8/BWnW+v57Atzhge/zMrrq+ZoFct1X1Nexeh
+	QH5wPyzfhC7m1g7HIjL0vLcyAkrps7UofvBBxVD1TD197/wRDembnmFm8GTq4MUc3KTp+I5SRxH
+	TjoBwz8yjJHD5VMqtxO8DeM626IUgL9U=
+X-Gm-Gg: AZFdTZfJPLPD5/lCnnWQCLAl9Gs2h0DdnNkzEtC8pvB7f6b408Jkf1Tcv06Ebqeypc6
+	eD84iv7dpuHqf8RDX8enBBrXgWog1uVnnrU43I3AdZQdM8mkayZFnmAsEmsV4vw7wPrXTSc2eCu
+	oxsIMpIV1GdiZKEhvNpjkj4dSXgRCAOZYbYD/i77BBD8NzQUHDQ+XKFKcPVWdsEbBygCdLUPhd5
+	4QXtBq9DsrboR7f50O262boy3UP8u1GlbvaBUcN6xpLr9A4fuQJdXEYChg79eIVibj+mkyj3HR3
+	JNZJp+ge/3eTDhgPQlBfs0pQf39p9cbb5Avof7kzFcRTt7Qj7mZxglHfJzu/me2L7ZPewXXNjlX
+	A0ehHsk57x9M+y9rI+wZfEeQRSWz4MVsIQdypHy99LxY5QI3eHO6dFl43e/rFoHYstLdS+7gei+
+	xiNASSM0U26OprqbOiR2PJyaSSUyFsyR9NUBohhX6QdCx5lbk+0fxbfL/lRnU=
+X-Received: by 2002:a05:6820:858a:20b0:71a:ee8a:5d26 with SMTP id
+ 006d021491bc7-71c2a7cee3fmr3692906eaf.0.1796855284462; Wed, 09 Dec 2026
+ 14:28:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,139 +105,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] platform/asus: asus-wmi: Fix rfkill hotplug workqueue
- lifetime
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>, corentin.chary@gmail.com,
- luke@ljones.dev
-Cc: ilpo.jarvinen@linux.intel.com, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261206015613.3417733-1-202300460064@mail.sdu.edu.cn>
- <20261206015613.3417733-3-202300460064@mail.sdu.edu.cn>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261206015613.3417733-3-202300460064@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com> <ea8cdb14-21f7-4379-9ca1-620e4b946b18@damsy.net>
+In-Reply-To: <ea8cdb14-21f7-4379-9ca1-620e4b946b18@damsy.net>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Wed, 9 Dec 2026 17:27:52 -0500
+X-Gm-Features: Aa3M54qbdW_p3JMc3daJZ4_890W_QtrXtxL6DXgsbL7H-jJtPV6CYpfVA7kReIQ
+Message-ID: <CADnq5_NKY7jqVKQCPJgFbko-pguV0yfPqHWH9JJ10Ss9EZHaPA@mail.gmail.com>
+Subject: Re: [PATCH 0/3] drm/amdgpu: devcoredump and reset fixes
+To: Pierre-Eric Pelloux-Prayer <pierre-eric@damsy.net>
+Cc: Matt Turner <mattst88@gmail.com>, Alex Deucher <alexander.deucher@amd.com>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, Le Ma <le.ma@amd.com>, 
+	Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Thanks!  I've applied patch 2, but please double check the sashiko
+comments on patches 1 and 3.
 
-On 12/6/26 02:56, Tian Xuechen wrote:
-> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
->
-> If PCI hotplug slot registration fails, asus_setup_pci_hotplug()
-> destroys the workqueue while its pointer is still published. The caller
-> then registers ACPI notifiers that can use it, and error cleanup can
-> destroy it again.
->
-> Publish the queue only when setup succeeds or another driver owns
-> the PCI slot. In the latter case, retain ACPI notifications to refresh
-> the WLAN rfkill state without managing the PCI slot. Skip notifier
-> registration on other setup errors.
->
-> On teardown, remove the ACPI notify handlers and drain the workqueue
-> before releasing the WLAN rfkill device and the PCI slot.
+Alex
 
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
-
-> Fixes: 279f8f95493c ("eeepc-wmi: serialize access to wmi method")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> ---
->  drivers/platform/asus/asus-wmi.c | 47 ++++++++++++++++----------------
->  1 file changed, 24 insertions(+), 23 deletions(-)
+On Wed, Dec 9, 2026 at 6:32=E2=80=AFAM Pierre-Eric Pelloux-Prayer
+<pierre-eric@damsy.net> wrote:
 >
-> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-> index 552080ff5..b509a91fc 100644
-> --- a/drivers/platform/asus/asus-wmi.c
-> +++ b/drivers/platform/asus/asus-wmi.c
-> @@ -2459,18 +2459,18 @@ static void asus_hotplug_work(struct work_struct *work)
->  
->  static int asus_setup_pci_hotplug(struct asus_wmi *asus)
->  {
-> -	int ret = -ENOMEM;
->  	struct pci_bus *bus = pci_find_bus(0, 1);
-> +	struct workqueue_struct *workqueue;
-> +	int ret;
->  
->  	if (!bus) {
->  		pr_err("Unable to find wifi PCI bus\n");
->  		return -ENODEV;
->  	}
->  
-> -	asus->hotplug_workqueue =
-> -	    create_singlethread_workqueue("hotplug_workqueue");
-> -	if (!asus->hotplug_workqueue)
-> -		goto error_workqueue;
-> +	workqueue = create_singlethread_workqueue("hotplug_workqueue");
-> +	if (!workqueue)
-> +		return -ENOMEM;
->  
->  	INIT_WORK(&asus->hotplug_work, asus_hotplug_work);
->  
-> @@ -2479,16 +2479,19 @@ static int asus_setup_pci_hotplug(struct asus_wmi *asus)
->  	ret = pci_hp_register(&asus->hotplug_slot, bus, 0, "asus-wifi");
->  	if (ret) {
->  		pr_err("Unable to register hotplug slot - %d\n", ret);
-> -		goto error_register;
-> +		asus->hotplug_slot.ops = NULL;
-> +		/*
-> +		 * If another driver owns PCI hotplug, the notifier can
-> +		 * still update the WLAN rfkill state.
-> +		 */
-> +		if (ret != -EBUSY) {
-> +			destroy_workqueue(workqueue);
-> +			return ret;
-> +		}
->  	}
->  
-> +	asus->hotplug_workqueue = workqueue;
->  	return 0;
-> -
-> -error_register:
-> -	asus->hotplug_slot.ops = NULL;
-> -	destroy_workqueue(asus->hotplug_workqueue);
-> -error_workqueue:
-> -	return ret;
->  }
->  
->  /*
-> @@ -2571,9 +2574,13 @@ static void asus_wmi_rfkill_exit(struct asus_wmi *asus)
->  	if (asus->driver->wlan_ctrl_by_user && ashs_present())
->  		return;
->  
-> -	asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P5");
-> -	asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P6");
-> -	asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P7");
-> +	if (asus->hotplug_workqueue) {
-> +		asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P5");
-> +		asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P6");
-> +		asus_unregister_rfkill_notifier(asus, "\\_SB.PCI0.P0P7");
-> +		destroy_workqueue(asus->hotplug_workqueue);
-> +		asus->hotplug_workqueue = NULL;
-> +	}
->  	if (asus->wlan.rfkill) {
->  		rfkill_unregister(asus->wlan.rfkill);
->  		rfkill_destroy(asus->wlan.rfkill);
-> @@ -2586,8 +2593,6 @@ static void asus_wmi_rfkill_exit(struct asus_wmi *asus)
->  	asus_rfkill_hotplug(asus);
->  	if (asus->hotplug_slot.ops)
->  		pci_hp_deregister(&asus->hotplug_slot);
-> -	if (asus->hotplug_workqueue)
-> -		destroy_workqueue(asus->hotplug_workqueue);
->  
->  	if (asus->bluetooth.rfkill) {
->  		rfkill_unregister(asus->bluetooth.rfkill);
-> @@ -2663,12 +2668,8 @@ static int asus_wmi_rfkill_init(struct asus_wmi *asus)
->  		goto exit;
->  
->  	result = asus_setup_pci_hotplug(asus);
-> -	/*
-> -	 * If we get -EBUSY then something else is handling the PCI hotplug -
-> -	 * don't fail in this case
-> -	 */
-> -	if (result == -EBUSY)
-> -		result = 0;
-> +	if (result)
-> +		goto exit;
->  
->  	asus_register_rfkill_notifier(asus, "\\_SB.PCI0.P0P5");
->  	asus_register_rfkill_notifier(asus, "\\_SB.PCI0.P0P6");
+> Hi,
+>
+> Le 02/12/2026 =C3=A0 23:34, Matt Turner a =C3=A9crit :
+> > Three small fixes found while working on the amdgpu devcoredump.
+> >
+> > Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+> > dereference for PRT mappings and purged BOs, a wrong offset for
+> > mappings that don't start at the beginning of their BO, no bounds
+> > check of the IB against its mapping, and clobbering abo->kmap.
+> >
+> > Patch 2 clears the JPEG and VCN1 IP dump pointers after freeing them,
+> > as the other VCN versions already do.
+> >
+> > Patch 3 skips the MES legacy queue unmap during a GPU reset, as the
+> > KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+> > queue to recovery.
+>
+> The series is 'Acked-by: Pierre-Eric Pelloux-Prayer
+> <pierre-eric.pelloux-prayer@amd.com'.
+>
+> Thanks!
+>
+> Pierre-Eric
+>
+>
+> >
+> > Signed-off-by: Matt Turner <mattst88@gmail.com>
+> > ---
+> > Matt Turner (3):
+> >        drm/amdgpu: fix IB content read in the devcoredump
+> >        drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
+> >        drm/amdgpu: don't unmap legacy queues through MES during reset
+> >
+> >   drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 67 +++++++++++++++=
++--------
+> >   drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |  8 +++
+> >   drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c         |  1 +
+> >   drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  1 +
+> >   4 files changed, 56 insertions(+), 21 deletions(-)
+> > ---
+> > base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+> > change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+> >
+> > Best regards,
+> > --
+> > Matt Turner <mattst88@gmail.com>
+>
