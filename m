@@ -1,72 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835020;
-	b=mMxEOyo0Q9eAARx74Pia3sGh17cEz4VMneBs0kO08zAfI5gDtuACzlFkXGxXu+ejQ8sd
-	 hE+dJLN/d04KwcrplkStoFHrhf76KSE9DUu3TvAGA6sOsBcgmQMO7F6kJkjclINC4z4vr
-	 9P6o5PKNMos8c05GZiNBw8wvYqV8KOTdbr+4yQqrYilCOLj84ZgsiE188z5+V/0e4EpDg
-	 nu34nkVMvRDBSNHY9WCrho7dHQmoFSUPnd8Dem8UIVV1mUuWygHfTtnYVLVeY/EhQqJqd
-	 o5dgr/Ra9IEUJVHnIbnRH7drn48RcU4MRxGuU8ZUh7e7NMYzHCYVKpzu232C2KnVryA==
+	t=1796835024;
+	b=0s2Kzfv3aLj/1azahpYgkQj0KlzX2f1pbypslfMSz1mUrqRNZ6X+m7pWAYhVliZisKyh
+	 yZIYwueUwWFNJ++l+6B2+NrN+BOZt+qXl5quPEISpGIUTUNh+0UHLOSN4NQmptRTGlyi8
+	 3x7oVJ0Fa3f4Tg5+3IGDnzpdfQOht1pI+sCTd5BIJftX8bzDzUlwW0rDWkoXlN3jXeeJC
+	 EpyEi+cWYAEvnyCJxFJ+M9azDtQCZ5CvD4JazFObgKdjwe/QF3odi2cMXzqbes6BzhEVg
+	 mdQ9UQTfWhuIJb53HRLhT1ppKmlK87CX4saQTQIjfeDNmX3hPkeUc3cmP4l3He4RSag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835020;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=bk0lPRbDS3mrGOpxZMQnnrVHuBjiFKRVCYvKKq6yVoA=;
-	b=MNSbiiOluiaTvHJx3a4taDjNv9IvZDNdBHvBef8YAKqCOwsQTfpspJMBYaDJ4fj18K5s
-	 Y156CJS8l13Ti/INqz5ZP+kYWEj4Zw13eNLlbuhtvky8uInLxQ/oGzsKdSpQr4DSYsJFZ
-	 feomBVbu34eUDZANu3VVozDk+vFnufaWA+LObBOc2jd/VuRr2TerUZ2aEVfus/xpqNrB7
-	 Z0zg2bTI9tPAeL9FpFDR1vHfvegZXYCbg0H2gtvca62Q+CrLtjRPTLyFKA1fXLkQrI96I
-	 P3vsf9mMHyrrPIdl8tq/7QK20bpGMiAfCHTLv+tglBAxS2t44PAOxTIGVqTqm2+27mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835024;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=vlQRWghqma0oN4eELSkk5aeNISXEL2BhCVMs3E1b3mY=;
+	b=osle7dmYmXBvxwjLHGKRiq2wLx8RrOb23MD0SkQa68czMm4KLucvZhk+wpoDx910mCup
+	 D7lorI9NIZH8XyuCxThOvFnKQAsoodwfX9HBoReWIzyxHqTts6bmkWOeHu9eP7nka2How
+	 q0WfzCXb2uU9E0/PY00IYwf97R9gCHX/j0bRpO32MvHoR9CrNuDPD3HWrILpwrqtjIw1n
+	 dq4zrzz3xLjFCNUSVSZgQbIe6dIGYzpcHgPgz4vb3XXdPSWPtyztB+3Netv6a97+kLTE3
+	 pXIUyVl3XHROaic6udxSqS39iHAUDm6ZLzXXUS7QJlVazMYqoC1JgsOuw0c8gnSn6mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--brianvv.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fv7FFNdH;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=d2UBJdGW;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32114606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32114606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--brianvv.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DA8606A330;
+	Wed,  9 Dec 2026 16:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DA8606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fv7FFNdH
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5384e381fbbso998856b6e.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:50:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796835019; x=1797439819; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bk0lPRbDS3mrGOpxZMQnnrVHuBjiFKRVCYvKKq6yVoA=;
-        b=Fv7FFNdHAVxVZfgDR/dx3kUc8yFdksyRCYmbEvQ7hyqWzdGyQaBSe1qJgiqgIa4OXH
-         xecPkAYbeEIZsYdC6O7F4fOMMwNdvhbKbkWA27FcofOc5znk0vqyw7D7uRZ2PwEqvkih
-         JLLXdRjZUnZGAQn5HGMPmsD1HQmLXJI4BWL8XRCsNpN2HIfqVvjrwcW7LFpEl/Zdc2iT
-         LQJOGGF4QfJct2Q9E0k/NVAPCbTy0382x0ZwtXF42KJ2WlZxh7L3Y3Xg7VK22qhsgbu9
-         mMZQCms4h6ScWMRjqi3tkV1UwgnwpuZMUKg7L+1zFxrNN0R870//icXW6/CF6p51Jg9a
-         2nVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835019; x=1797439819;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bk0lPRbDS3mrGOpxZMQnnrVHuBjiFKRVCYvKKq6yVoA=;
-        b=OyNOGkrpxYnwKBCTi/LikQtBmMIG0CzdD9td+cvhp4NI8See9S+LXKYxB2OXVQjlBM
-         AfN+NDPFhCtKWqXE/3oX5yXvkuaweyRyXIC9QlITYAtW54vCkmMEx9Qd1dWs10M/+WMp
-         5dVX4LJOJHsjTbdYRudBHmsGdWqe2aXKk8zY95sjRfLZiUV67QPE8qq/kgx5NNAjusDp
-         1XviYM2pySqtxiuTNM1YO8kBDs5TcknMuWWowQoSm5IjhVIBtc5CZoxPMQ5mlaZtSBLP
-         2FSCnoAGiyh3T4x7H6dQ34DR60S6ai02LBkVDjvBcel8EElm+ZmOdtbknyWokbmJuZO1
-         mYJA==
-X-Forwarded-Encrypted: i=1; AL+hErEiFbye+CTBpAfimFRF1sJD+00WP+Gnu8zaLJyjaMqOmwNegyd2n2NBZ3J0Y0wbN++WcVr4Ol0pq25vBlw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCaHM2nB5uBl4qNvUmK+GA4BakkQj88vEmNuZDI9fYE9aQDkdM
-	6BZ7sOw+B24r1OJjbxAPhBEKOSWQzKUKPTT2qfEXVevgyvacaZmriJvi/KaW3gsVr/WKk+uBBGq
-	zUQHmBUlkjA==
-X-Received: from ilsj13.prod.google.com ([2002:a92:ca0d:0:b0:51f:7667:1233])
- (user=brianvv job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:10d2:b0:574:93c0:5aea
- with SMTP id 5614622812f47-57f93e9520cmr2647234b6e.63.1796835018927; Wed, 09
- Dec 2026 08:50:18 -0800 (PST)
-Date: Wed,  9 Dec 2026 16:49:55 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=d2UBJdGW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796835015;
+	bh=hOSwkHCuskOQwtmu2OcCe6sFhKHlaTUML45yGrfeVy0=;
+	h=From:Subject:Date:To:Cc:From;
+	b=d2UBJdGW2yQmrFeKa9HfTcqwOBF8GBcUi9yj8QsHO+Yj1HtCcV3Q6fxYJHxi5V+3m
+	 0zyiF9apKEOO27PTDIwjr++9LsGh/WlXfFIQK84R64DpZ1Sj0gxJwwhRlkhUTNrKGC
+	 S4y+L/D5NDReJ2J9O8JZhj6Un8g8mn10TsIwtIP6889oElz2ZW3nXv9WPNr/u9hlYg
+	 jK4gKyunlnAChgQ9DvcgIoXOHF8G2wpN/CaGC11OQL1VwiHJX4CuMkIbVcYB25fk0z
+	 evlCF/zDY+p0jTNOXuzs/DzLDkk+Rui5UdjdOPRrE7fZBSi7QJo6QdqddNMommQdDh
+	 dy79/cAuAjg9A==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 52DC317E0035;
+	Wed, 09 Dec 2026 17:50:14 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Subject: [PATCH v7 0/6] media: Add fdinfo support for v4l2 drivers
+Date: Wed, 09 Dec 2026 11:50:11 -0500
+Message-Id: <20261209-v4l2-add-fdinfo-v7-0-ae4a290985b7@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,55 +62,202 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209164955.540174-1-brianvv@google.com>
-Subject: [PATCH iwl-net] idpf: add read memory barrier when checking Tx
- completion descriptor
-From: Brian Vazquez <brianvv@google.com>
-To: Brian Vazquez <brianvv.kernel@gmail.com>, Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Pavan Kumar Linga <pavan.kumar.linga@intel.com>, 
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-Cc: Madhu Chittim <madhu.chittim@intel.com>, Joshua Hay <joshua.a.hay@intel.com>, 
-	linux-kernel@vger.kernel.org, David Decotigny <decot@google.com>, Li Li <boolli@google.com>, 
-	Emil Tantilov <emil.s.tantilov@intel.com>, Brian Vazquez <brianvv@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23Qy07DMBAF0F+pvMbIHsevrvgPxMKPMTUKMXJKB
+ Kry7zhF0ErO8koz52rmQmasGWdyPFxIxSXPuUwt6IcDCSc3vSLNsWUCDBRTnNFlGIG6GGmKeUq
+ FOm1ZCui8AEva1kfFlL+u4vPLb54//RuG88ZsE6c8n0v9vlYufJv706HTF04Z1SCAc+eDUfwpl
+ HF0vlT3GMo72RoWuDd0b0AzIliD1gRkyu0Z4mZopnpDbIaUSioTkjC4Zwz/Bucge2NoBsSgRXL
+ RWgF7hrwZwHZukc1QQsb278hQ+j1D3RumN1QzkhaoQ9RS+e4f67r+AEnt6rUYAgAA
+X-Change-ID: 20260610-v4l2-add-fdinfo-a790fceab329
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, kernel@collabora.com, 
+ Detlev Casanova <detlev.casanova@collabora.com>, 
+ linux-arm-kernel@lists.infradead.org, 
+ Christopher Healy <healych@amazon.com>
+X-Mailer: b4 0.15.2
 
-In idpf_tx_clean_complq(), the driver checks the generation (GEN) bit in
-qid_comptype_gen to determine whether hardware has written back the Tx
-completion descriptor, and then reads the remaining fields (qid,
-compl_type, and q_head_compl_tag).
+fdinfo is useful to poll information from the driver.
+Unlike the ftrace interface, it lets userspace tools get a snapshot of
+the state of the driver at their own pace, instead of getting events for
+each driver status change.
 
-Without a read memory barrier between the GEN bit check and the
-subsequent descriptor reads, weakly-ordered architectures can reorder
-loads such as q_head or compl_tag ahead of the GEN bit check and observe
-stale values from a previous ring wrap.
+This works better to get information like HW usage time or clock
+frequencies, as well as memory usage.
+This patch set focuses on mem2mem drivers that are per-frame based and
+an implementation is proposed for the Verisilicon Hantro and Rockchip
+rkvdec drivers, limited to main clock frequency and HW usage time, as
+well as HW cycles counting in Hantro.
 
-Add dma_rmb() after the GEN bit check, matching the Rx completion paths.
+Even though it is not used yet, per core fields are appended with
+`-<core_id>` to support multi-core drivers.
 
-Fixes: c2d548cad150 ("idpf: add TX splitq napi poll support")
-Signed-off-by: Brian Vazquez <brianvv@google.com>
+The V4L2 core reports the mandatory keys ("v4l2-driver",
+"v4l2-driver-type" and "v4l2-client-id") for every V4L2 driver.
+
+To ease support in drivers, a v4l2_metrics struct is added to v4l2_fh.
+Drivers enable it with v4l2_fh_metrics_init() and it provides helper
+functions to write per-core metrics in the fdinfo file in a standard
+way.
+
+A client-id is introduced in v4l2-core, attached to each new v4l2_fh.
+This allows userspace to identify streams and avoid accounting metrics
+multiple times after the streaming program forks or uses dup().
+It makes pid+fd not right to identify a stream, so this field will also
+be used in the ftrace and memory tracking patch sets.
+
+An example of usage of this from userspace is implemented in v4l2top:
+
+https://github.com/cazou/v4l2top (Check the upstream branch)
+
+checkpatch.pl warning: The 2 arguments in the show_fdinfo callback
+definition are kept unnamed to match with the rest of the struct
+definition.
+
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_txrx.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v7:
+- v4l2-metrics: Shrink struct v4l2_metrics in struct v4l2_fh by
+  allocating the per-core counters only for drivers that enable metrics
+- v4l2-metrics: Replace v4l2_metrics_set_driver_type() and
+  v4l2_metrics_set_core_count() with v4l2_fh_metrics_init(), which
+  returns an error, and drop V4L2_METRICS_MAX_CORES
+- v4l2-metrics: Free the per-core counters in v4l2_fh_exit()
+- v4l2-core: Print "v4l2-driver-type" and the per-core usage keys for
+  every file handle, defaulting to "unknown" with no cores, and stop
+  exporting v4l2_metrics_show()
+- hantro, rkvdec: Enable metrics with v4l2_fh_metrics_init() and drop
+  the v4l2_metrics_show() calls
+- rkvdec: Call v4l2_fh_exit() on open() error paths
+- docs: Document "v4l2-driver-type" as always provided by the core,
+  with an "unknown" value
+- docs: Move the cumulative and monotonic guarantee to the usage-time
+  and usage-cycles keys (Nas Chung)
+- docs: Treat a missing usage-cycles key as 0 when it appears in a
+  later sample
+- docs: Make frequency key optionality consistent, require maxfreq when
+  usage-cycles is reported, and state which driver types the per-core
+  keys apply to
+- docs: Define the <uint> and <valstr> value types
+- docs: Reference drm-usage-stats.rst by path to avoid an undefined
+  label warning in media-only doc builds
+- docs: Use tabs in the example output, matching the fdinfo format
+- Link to v6: https://patch.msgid.link/20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-index e3a68b4e97d5..113d18f182a2 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-@@ -2247,6 +2247,9 @@ static bool idpf_tx_clean_complq(struct idpf_compl_queue *complq, int budget,
- 		if (idpf_queue_has(GEN_CHK, complq) != gen)
- 			break;
- 
-+		/* Ensure no other fields are read until GEN bit is checked */
-+		dma_rmb();
-+
- 		/* Find necessary info of TX queue to clean buffers */
- 		rel_tx_qid = le16_get_bits(tx_desc->common.qid_comptype_gen,
- 					   IDPF_TXD_COMPLQ_QID_M);
--- 
-2.56.1.987.g2ec0ab4260-goog
+Changes in v6:
+- Fix show_fdinfo kernel-doc: it is a procfs callback, not a syscall, and
+  document its locking constraints
+- Print "v4l2-driver" from the v4l2 core using the parent device driver
+  name, falling back to v4l2_dev->name
+- Hold videodev_lock while calling the driver show_fdinfo callback to
+  avoid racing with device removal
+- docs: Fix rendering of "\t" and "\n" in the ABI file
+- docs: Document the "<key>:\t<value>\n" line format, drop "strictly"
+  monotonic, mark usage-time and maxfreq keys optional in the ABI
+- v4l2-metrics: Use a fixed array of up to 32 cores instead of an
+  allocation, drop v4l2_metrics_exit()
+- v4l2-metrics: v4l2_metrics_set_core_count() returns -EINVAL above
+  V4L2_METRICS_MAX_CORES
+- v4l2-metrics: Drop has_hw_usage_cycles, show cycles once the counter is
+  non-zero (fixes a data race)
+- v4l2-metrics: Rename v4l2_metrics_show_max_cur_freq() to
+  v4l2_metrics_show_cur_max_freq()
+- v4l2-metrics: Add kernel-doc for exported functions, drop unused
+  includes
+- hantro: Only account time while the hardware is running
+- hantro: Report the encoder clock for encoder contexts on rk3066
+- Link to v5: https://patch.msgid.link/20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com
+
+Changes in v5:
+- Rebase on v7.4-rc5
+- Added a client-id to unikely identify streams
+- Store 64 bit metrics in atomic64_t to avoid tearing in 32 bits kernels
+- Introduce a v4l2_core_metrics struct to store per-core information
+- Check video device registration before accessing fields in shw_fdinfo
+- Replace v4l2_metrics_show_clock() by v4l2_metrics_show_max_cur_freq()
+- Let drivers set core count
+- Update metrics per core
+- Don't use ctx after free in drivers
+- rkvdec: manage possibly missing clock
+- Fix a few style issues
+- Link to v4: https://patch.msgid.link/20261125-v4l2-add-fdinfo-v4-0-2dc73fad9932@collabora.com
+
+Changes in v4:
+- Rebase on master branch
+- Add missing documenation fields
+- Fix missing indentation spaces
+- Link to v3: https://patch.msgid.link/20260706-v4l2-add-fdinfo-v3-0-d556568cf38e@collabora.com
+
+Changes in v3:
+- Rename the fdinfo key prefix from "media-" to "v4l2-", and "stats" to
+  "metrics"
+- Restructure the documentation to have mandatory and optional keys
+- Add core ID to fields
+- Add HW cycles count support
+- Add ABI documentation
+- Link to v2: https://patch.msgid.link/20260617-v4l2-add-fdinfo-v2-0-d298e98ce06a@collabora.com
+
+Changes in v2:
+- Simplify key/value pairs by removing repeated <eng> suffix
+- Add media type support
+- Add v4l2_stats helpers
+- Add support in rkvdec too
+- Link to v1: https://patch.msgid.link/20260612-v4l2-add-fdinfo-v1-0-723211abc861@collabora.com
+
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Detlev Casanova <detlev.casanova@collabora.com>
+To: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: kernel@collabora.com
+Cc: linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+
+---
+Christopher Healy (2):
+      docs: media: add documentation for V4L2 driver usage metrics
+      media: hantro: Add per-context fdinfo usage metrics
+
+Detlev Casanova (4):
+      media: v4l2: Add callback for show_fdinfo
+      media: v4l2-core: Add a unique client ID to v4l2_fh
+      media: v4l2-core: Add v4l2-metrics interface
+      media: rkvdec: Add per-context fdinfo usage metrics
+
+ Documentation/ABI/testing/procfs-fdinfo-v4l2       | 205 ++++++++++++++++++++
+ .../userspace-api/media/drivers/index.rst          |   1 +
+ .../media/drivers/v4l2-usage-metrics.rst           | 214 +++++++++++++++++++++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c    |  31 ++-
+ drivers/media/platform/rockchip/rkvdec/rkvdec.h    |   1 +
+ drivers/media/platform/verisilicon/hantro.h        |   7 +
+ drivers/media/platform/verisilicon/hantro_drv.c    |  45 ++++-
+ drivers/media/platform/verisilicon/hantro_hw.h     |   2 +
+ .../platform/verisilicon/rockchip_vpu981_regs.h    |   1 +
+ .../media/platform/verisilicon/rockchip_vpu_hw.c   |   8 +-
+ drivers/media/v4l2-core/Makefile                   |   2 +-
+ drivers/media/v4l2-core/v4l2-dev.c                 |  32 +++
+ drivers/media/v4l2-core/v4l2-fh.c                  |   7 +
+ drivers/media/v4l2-core/v4l2-metrics.c             | 115 +++++++++++
+ include/media/v4l2-dev.h                           |   6 +
+ include/media/v4l2-fh.h                            |   6 +
+ include/media/v4l2-metrics.h                       | 128 ++++++++++++
+ 17 files changed, 804 insertions(+), 7 deletions(-)
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20260610-v4l2-add-fdinfo-a790fceab329
+
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
 
