@@ -1,109 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834339;
-	b=T/XAWwBGigRuBqO9W+Pz+f5n9Fi6zHWmOYU7xQa8osKuTBiyJKKkfhaUC/ElO6VjIL41
-	 yfCpO+mJJEtbJOeLERCmDO4S+cI1bRil5g9YO311TfQLvBJgnrLRW4tHUBXX1tTepwL63
-	 pIKM7CQQQCvNI2fGYsUhubM4n82LjUkxmcVDEDciqABtv/V6NM6UxzIhE5NXp+NyI6/CX
-	 MVTfXGjzja2SEkfuhxE/XCBs+RIsKTpZuPfDfxujORa2zIhGzduvCJMQewcxKYcYzAyou
-	 uWYiFRYyBtn+oNHFBclv9qL9wjLie3HNYYEFQYEhIh6LT3TvjIJYeleoBCYHIvjQPBg==
+	t=1796834344;
+	b=eR4hgo3YoPbdAteiaN7oGgFwJPcui8cnecCW7h29bQflm6oDjnUVj3A6N6df2m4cn7Dl
+	 4yfNfjwdHqy2TPOriZOZvPyX5F9gjs964ZUGx49EbG8BSDpIYOFNh/yBOREHVLch2Ew1E
+	 GirxCXh+02nM/vcsH42py9Y9Rf/82Tng4LQXhmAUtcgueyXZQ5FAGbQGtUi5DMme45jIR
+	 xsWPbvdN1uaDRczJV9pvB2Sys6x6HuWTH+jaI2uD4d6MqEtEd7gF6ZNRS3va+sqQ98TsB
+	 T5/BYMxH7ycwNllILPRkYdbwP3TvIY75O9hxypwfQbSqJwHXr/HIqAy/Ib4Xtbu7pVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=8bkR9SWuUyNVWWruHwLf0Rl1ncyS79qtFsk5MqR6xm4=;
-	b=h4YwQNlm8QYFbHDqPUjkgXZUf79JEjs0DAs5pmRcSpcPiCqQNnTm4ufRFQFXKe+IBui/
-	 lKCaWf/ng1BAZynxtgM/cQ2KTaqEWleYZqU5Ld0Heat83LN1nW8+JYFJo1mC+NPmynqJ5
-	 jCMEkJ7LsNIE/SSd6GqAqFuJA6IHMWzqkMDMgqPKP6qKYTIUEKUmG3kg+cdV5/cPHtL39
-	 BYwuWLgAwVG60mneta9bc0z0mnOBlrFuSza0hBisBtt5K2iscCa33IlxfnNT3FT9htMfQ
-	 6HJ92J/3gUv6q8ZU7bEYTZGa8V6KzOa4TwnnoLVQ91Db5C1MG3ZtV9n1a7pskxNhhPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834344;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iiSJKfrG1iqSBFDxIWsJ1xHzao3rGxen7V2t2ghKB8I=;
+	b=kl/RYyheB7v4ZExdiamYygWAhDVIuDyQIZdD/1wblvdVs7fNIaO5Fyy7rqIXPTfVh0qg
+	 4ZN0+t9SpIKKGSUldAWQZ8gdxw4oOASZAbv9GT2ZlBaBa4eQ2W3N3JQwIiuGIsAmd6duK
+	 n0wFNtszi6YLdmKJZk/Ak2IJsCcY33JnMFhMQi7tJoLLzKK+CbdAzvH429ibI5tqT49we
+	 m7c7r1wIqXGBYCunMWN9cgK3XIti/Fw3ySCDYNYMLlD4JQTQIFSd4IkjIaE3D6UdPd5hV
+	 KQfHrfQuX00cgg7XYU3CTgbnBxsJMrzFMArHGYm4WfjBF0Tk4gcOSulT749ocfXI8kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="aqg/UYB1";
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hID4i8Cd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A10DE606A693
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:38:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A10DE606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33E4606A69F;
+	Wed,  9 Dec 2026 16:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=aqg/UYB1
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1032627f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:38:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796834337; x=1797439137; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8bkR9SWuUyNVWWruHwLf0Rl1ncyS79qtFsk5MqR6xm4=;
-        b=aqg/UYB12pfd52S7xY/lv3j8/oLsW7fJ3p0bXHagJ8R+ivn4Vz1dlSdkbFZAZeG5xe
-         anmWLPID0n0aZpV6uFHyTXdYQVsYVn9EeO442QIc4bN9m3TjdolrvEN1ybP29BtHr3hA
-         n2qDJ2ZBNGsS9pN9ir6dQklsNtvIlCyLnBA79WdnfVFe/Lf3RgbcrdSB0Ra6kPOLZpl2
-         4bKDWPjVJSEvAPBK7gUS80i13RyJY/fFOs7vMAsiYRldoX2Oohl3LFZeqYCurkMeIkgT
-         wsWamE/MOzJ08FXKFLU3CM3QQ3SjGi8Hj5l6siRB8cCct8xfKTUSL1JhBmzs50QqhDwF
-         hjzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834337; x=1797439137;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8bkR9SWuUyNVWWruHwLf0Rl1ncyS79qtFsk5MqR6xm4=;
-        b=egkcqog0sFycupUVlnlybKCZJkXwQsGLATfyJfXjzVq9GYExkJ20hUksVWO1JSWzmW
-         QF2vhi2C/l96QlBws9XUV1RoyROqBr/z01HJAhQY1AyHJub6bd7QD8x73CkdqnN1GEwg
-         AZ4ho+gxc6CxLq30P3eyxp/3WWS2iuZDfT+hYy/Faf1nib/v4OFWPNOtx3456tfQ96Vd
-         KrBTihvrlIalVyXiUlR9Vx/C6G6GCIlo0AD5Y4q6oHeq7WMQVgJg9LdCXBHrwVUcbevc
-         zXRNhEN6Pql16jyLigIRNVsmfz+RBleTnDBW17+YEiZJihE8p3xGyZYAqjQl7O+AFWZm
-         5U0A==
-X-Forwarded-Encrypted: i=1; AL+hErHbuDI9q/qO9MAyzq0m5vhLDb257qsqGBgHNBOPyFpk9pseoJDq5UsQLosM3BoYzvWyftQIOKUsHvvcf9g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXTGWaub2H3SP04FdwqXa1kiAO7N392w/SmBiptPXmQ3It1y8j
-	kMj+K93clNQZrPVRrYNzbggFCEzGYKbLi5YAhd4QmohLm4wUZUcZQxq3t2WwaK/kON4=
-X-Gm-Gg: AZFdTZflSVm6dbEoMiHM7NwK/eLh4hPcn+gOT7QhxGPnlXz1m/9tMmRZVzOfJImMRWJ
-	KAKSvDgXu1noDim00T+g24f5Q/2/xMMcPaUkAwFBiyrDgfwRjluq+3u9BORhAzv8lVJ4/F/R8OF
-	DkOxqvhPsPCXA7hWsKR/GKRwFnQMLQwvwD+0CD8UyhQPL7ceYkumal+28sJw+hxy/vPCXXrF8AC
-	M/qsIdeVix57mOe0pjAdikgaOqoK5EFvNXgFO5CsLAkH7iNRld2CxsMEwu/baA7jEsRpCNOupSr
-	t4YdpdwsTbmkoh1evbmsJ3lSFoE+mao8IvUezxnKMehhnjLaqgAORn7kADpIWREf94w7tbNcpNa
-	3d6arwpiBfWD+Gc2QkpXyT1JdMLrnsZjzMF1xSrG+gZp23HZPfsltlF/UuHmAy3jwnUR3p00dEg
-	VTNnjmPjAomaXZaBGnvI1g5KbL8rPIHgGFlBw3L5fL1zz4Ft8U/Cr17k8FiydTg6GTfGHrPT7Ac
-	7KQi7fBtDywrvcc6uf44Eb0kInt1WvUFbXJIpZYhCByGpGQAO4gtHgeESWtxXABFoCC0jBYXkkR
-	SWAB/FYXSUuss88gdSuEyaBoz9cenyI9oKzj/SBwDp4VSS+gT7hVuvnUBF5SuHLMMmH20cHc5DL
-	UOnUJ2LLcASsD0Ga+1jEGwR/tFAe4DThjzWKfncw41e5wUiqRwLQkSHGYV8uCo7DnU7DIEC+zph
-	aAwSitNXwZOhxH
-X-Received: by 2002:a05:6000:2789:b0:48b:4a2:8175 with SMTP id ffacd0b85a97d-4e04c5dfb62mr4223958f8f.43.1796834336880;
-        Wed, 09 Dec 2026 08:38:56 -0800 (PST)
-Received: from aspen.lan (aztw-33-b2-v4wan-169864-cust3247.vm26.cable.virginm.net. [92.239.204.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e05c5fdeabsm6434270f8f.0.2026.12.09.08.38.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:38:56 -0800 (PST)
-Date: Wed, 9 Dec 2026 16:38:54 +0000
-From: Daniel Thompson <daniel@riscstar.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>,
-	Jakub Raczynski <j.raczynski@samsung.com>, netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Alex Elder <elder@kernel.org>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	mohd.anwar@oss.qualcomm.com
-Subject: Re: [PATCH net-next 0/8] net: stmmac: Add support for the dcbnl
- interface
-Message-ID: <axmEHndFqdMIrDTk@aspen.lan>
-References: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
- <1eab8ca2-d010-4312-bcf3-b5b674e669bf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hID4i8Cd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F2171F00A15;
+	Wed,  9 Dec 2026 16:39:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796834344;
+	bh=iiSJKfrG1iqSBFDxIWsJ1xHzao3rGxen7V2t2ghKB8I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hID4i8Cdzi1OoTLe6/Rgq6uNKQ2f2CAbXWu7ZgCZpIC+K+6mncVPD7SWCvfSaqa0s
+	 FvYhR0bu1FyfSptckhet8Px/+o+VzI3eDupoqqchPPbGlle8Mbz4PTCpeFclXCM7eX
+	 aAtLSIvT+rLybwLGwUPO6IXZ6CM6Np5hRd6kl4HnxYm1FmtbMGYMZvqXXAl5x3n4Sh
+	 4YYGNdzZtKm8sQ5hdO9FxJtQO4W4CP5urytJmmV+gwA07aVXz8QZYIHYm5iCP4/aat
+	 w0vG2Nk1vTUHzJdGCvSMujz7dUsI4vzft3qyEeeUl9uEujaU+JUHHhb37GDiaGbFrC
+	 /5t2Wh83DbiDA==
+Date: Wed, 9 Dec 2026 10:39:01 -0600
+From: Rob Herring <robh@kernel.org>
+To: Qiang Yu <qiang.yu@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 1/5] dt-bindings: phy: qcom,sc8280xp-qmp-pcie-phy: Add
+ vdda-refgen and refgen supply properties
+Message-ID: <20261209163901.GA3115511-robh@kernel.org>
+References: <20261209-8300_8775_refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com>
+ <20261209-8300_8775_refgen_1208-v3-1-5ec36ece6dc6@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,82 +72,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1eab8ca2-d010-4312-bcf3-b5b674e669bf@bootlin.com>
+In-Reply-To: <20261209-8300_8775_refgen_1208-v3-1-5ec36ece6dc6@oss.qualcomm.com>
 
-On Wed, Dec 09, 2026 at 02:20:48PM +0100, Maxime Chevallier wrote:
-> Hi Daniel,
->
-> + Sagar and Jakub R.
->
-> On 12/9/26 13:18, Daniel Thompson wrote:
-> > This series provides support for the dcbnl interface. It is motivated
-> > by PFC. However since the PFC interfaces are not standalone a lot of
-> > additional infrastructure had to be added.
-> >
-> > As a result this patchset is larger than I'd like but I've arrange
-> > it to introduce things gradually. In fact I think it could be partially
-> > applied anywhere in the patchset and still offer some improvements
-> > (especially patch #1 which is bug fix for something queued for the next
-> > kernel).
-> >
-> > The first three patches are foundational fixes, although admitedly
-> > these fixes also make it easier to add dcbnl support on top. For
-> > these patches I hope the individual commit messages are sufficient
-> > to justify each change even if it was not laying foundations for
-> > the dcbnl code.
->
-> Thanks for this work :)
->
-> It seems some of it conflicts a bit with Sagar's ongoing work on
-> multi-queue support :
->
-> https://lore.kernel.org/r/20261124000415.4067701-1-sagar.cheluvegowda@oss.qualcomm.com
->
-> Mainly it seems your series has assumptions on the 1:1 mapping between
-> the queues and TCs, but it also will likely conflict a lot.
->
-> Sagar, do you plan to send a new iteration soon so that Daniel can base
-> his work on ? Or maybe Daniel you can pick these up ?
+On Wed, Dec 09, 2026 at 03:28:34AM -0800, Qiang Yu wrote:
+> From: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
+> 
+> QCS8300 and SA8775p PCIe PHYs require dedicated vdda-refgen0p9,
+> vdda-refgen1p2 supplies for PHY and refgen supplies for QREF to provide a
+> stable reference clock. Without these supplies, the PCIe PHYs cannot work
+> properly. Mark them as required for the affected compatibles even though
+> it breaks ABI.
+> 
+> vdda-refgen*-supply is required for all three QCS8300 and SA8775p PHY
+> compatibles. refgen-supply is required for QCS8300 only, as a workaround
+> for a hardware issue where QREF actually depends on refgen3 rather than
+> refgen2 as documented, so the PHY driver votes for refgen3 directly via
+> this supply.
+> 
+> Signed-off-by: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
+> ---
+> This patch depends on
+> [PATCH v3 1/6] dt-bindings: phy: qcom,sc8280xp-qmp-pcie-phy: Add qcs8300 16 GT/s PHY
+> https://lore.kernel.org/all/20261114-monaco_ep-v3-1-7fe227cdfac0@oss.qualcomm.com/
 
-Thanks for the heads up. I'll take a look at this work and see if I can
-see how best to align with it.
+Also, please ensure this patch is either merged with the .dts changes or 
+after the .dts changes are in next. Otherwise, transcient warnings.
 
-Is that Sagar's patchset likely to move this kernel cycle or the next?
+Or just don't make the supplies required. Presumably things worked 
+to some extent without the supplies.
 
-
-> The rest looks quite good :)
-
-Thanks.
-
-Given this is a fairly involved patchset that I shared late this
-kernel cycle then I'm "winning" if noone hates patch 4 and sashiko
-doesn't tear the series to shreds! Anything else is a bonus...
-
-Regarding "not hating patch 4", I went through quite a lot of different
-and involved ways to handle layering up the settings before settling
-on the current dcbnl_settings+better-helper-functions approach I am using
-now.
-
-In general I've worked on the basis that having helper functions
-that read the cached state from priv and impose that state on the
-hardware is a useful refactoring and will hopefully offset the added
-complexity of handling another source of settings!
-
-
-> > The final five patches fill out the dcbnl interface:
-> >
-> > 4. Is a minimal implementation of dcbnl::ieee_set/get_ets that limits
-> >    support to strictly prioritized traffic only. Whilst not especially
-> >    useful on its own is a minimal way to show how dcbnl ops interact
-> >    with the rest of the system. On that basis #7 is the most important
-> >    patch to understand how I have integrated dcbnl ops.
-
-TL;DR - if you choose to look at any of my patches in detail, make it
-patch 4. That's where the design is!
-
-Naturally this makes the #7 typo above more annoying than usual (patch #7
-became patch #4 when I synced my work with net-next and I forgot to
-update this bit).
-
-
-Daniel.
+Rob
