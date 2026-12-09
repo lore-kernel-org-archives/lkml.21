@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.85
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860312;
-	b=TFOPHp8R+7786B05yWmoMZClbULP+EF7ySRzTpUd5Hzsk8ws77K+RQwKhrrzfn62DYwC
-	 SDqyrN7CAQ6ri5v5RCLs6GUWYk/OUh7GVLpPEsq/HxBxN/kily6oyu4rFU55p4DodDh/I
-	 8oBW3uTlCUdKEbKZLvg2CcVwrxD+BznHUloKMmb1sEH9RAmIxlWH1jkNdVgIZLITCg7uu
-	 g2KYXZCht6oSSnShhm5abq/YH7ZaPG/OBpswDKcxeQBTDg87qMnrIHNnEJoAL55CY+nFR
-	 n2so1Iq38/V+cEB2fMY9+LhuLxItlbmNhh2od6kQbdDr+27CPG3gd9ebOVMHP2mkw+g==
+	t=1796860314;
+	b=qk/5JjvUxCI1hWk3KtYaXf0clZ7DbevZ4N5MVsdBLnYN0EIhfUnirjiaNuvmAnc8m2xW
+	 b2oHtsiBs8vJOvYc4ZDfsm9uE6lkuNUQfSlOkh4uiwVZrpsr0/bysHOd7NSWBRJVwkPET
+	 f4quU0k7+jCdMnLMCi09VPRAphrECxOSvQxrg2avqCI54R6L6+1kkrsfGJT8KHrMTQcGU
+	 7/5ZoeaehvPHReyeky7kONSrxESnJDKN6au3hRJ3QIW3o3CRO5FE2KKuqE/fv2Lci8WyP
+	 YaPLQAvY6SGfrsusswZl+vOmeIX3qBeTyq7oIzJQ9o53lSdIXy56kDr4WJ/vDhSkp8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860314;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
 	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=c6fULFvP1XjoDBrrKykJB2/novybcTPuaXNlCMKfEog=;
-	b=syhds7NU/cSTO7AVgizCUSMJ48I44aAvObfVACH4XcwPgb3fGvrV2pQvzA8JMMxHIusK
-	 l4j7kJg8n7HKK588RY9n2808LPqr4NXa2kLpGUgBuUNdN3ZnwRhyeVp0tjRnKLPjx3XfC
-	 eewWvQ1UKylTXzDEdiSXOGHJf9torztrr919dXnXORv3iKI8hTpV+//x9kE1bkDhzSvBf
-	 t8QkkRYqzG2A7EvUJ2+l/JxF9MYWnSYDCNFdjIUi/Daq5SQ2EO4nr2pVUJ7lKhuIYflC7
-	 kr3uB11i0X1bO81tvgsDD6V78+XkUYBDyV41rPG79aeEKL1+xUhEgMLczCdbvkSjz1A==
+	bh=gcfNPC53jeZRqDIMYWCnynpA9Uj0NJNkVLDKwfZp3xo=;
+	b=v40Dt820b+3eTie9yrx1Y8nLjj0CVJ4kBtLV32ZSwtMVXgFLbZ9Td+pqDD1L+P3Y7LM1
+	 6Vv9gBITaLsisiCquVb3Snrd8O9xhWgGvHeE6KPgtZSjEDcP13ZKzNiMZIqu9YaDyxZll
+	 7yUArv7rpydkyvIz5orUGwMRG/TvP85pCbjs4MnTD/yr3VvyK7kLcCQrHGivRuYSQy45l
+	 +EbrtxSFtTSe+imespMPN7Hq1oWB1Ac2y9qRCrI5rreJwcYkJfgc4H5InFgr/nJscZipr
+	 GfA1G1s9W+qfkI1+QUQrBKo8ZHUd/tQs8Ab6m0JR7NS5Wuj5yaV+icWPq2O1LuorYWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=squashfs.org.uk;
 	spf=pass smtp.mailfrom=squashfs.org.uk;
-	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=IbmhwXxi;
-	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=HSVLHyv1;
-	arc=none smtp.remote-ip=188.121.53.83
-Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [188.121.53.83])
+	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=xEshUkYk;
+	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=Zcw6dv4q;
+	arc=none smtp.remote-ip=188.121.53.85
+Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [188.121.53.85])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7A7606A682
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7A7606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E97BB606A6BC
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E97BB606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=IbmhwXxi;
-	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=HSVLHyv1
+	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=xEshUkYk;
+	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=Zcw6dv4q
 Received: from avalon.fritz.box ([82.69.79.175])
 	by :SMTPAUTH: with ESMTPA
-	id bRQyxPP7vdr08bRRgxFYPq; Wed, 09 Dec 2026 23:51:37 +0000
+	id bRQyxPP7vdr08bRRoxFYQX; Wed, 09 Dec 2026 23:51:45 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
-	s=secureserver2; t=1796860298;
-	bh=c6fULFvP1XjoDBrrKykJB2/novybcTPuaXNlCMKfEog=;
+	s=secureserver2; t=1796860306;
+	bh=gcfNPC53jeZRqDIMYWCnynpA9Uj0NJNkVLDKwfZp3xo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IbmhwXxiCpD4KZauYZ7hV+kEc2LU3SY3vPMSUAmxaMR8rCepJL8lHU+l0eOvXf5CW
-	 P6euZTTNvWe2smEBGik1gB1hmaicG/TtmDcV02gdvNc4L0YDSJDIt8RGZKOVm9UKUS
-	 LOMNIjsycrxHNpVFKeLxNRSpsDjTlo2QjDX+zcLTq9h8mq0/G8F5zLBWVbaDSXkx3e
-	 B9n+XnqKLD/gPyl3XHdO9LzTguox1uoSmfg0Khu7h1rqbp43pLj85Ht2S7DcOD7OiC
-	 e5VwBPYH/mwfXX8HaE2d8t219HV4AVE/+ugJa1SsvHjsBmBtlAVtA8vT17N+5Oe5bD
-	 S1b9gKswtgpkQ==
+	b=xEshUkYkXpzm2fDerIEOApGqo+NwttcpbcqoCYygXp5RNaWQ03BnM+YDxJ5e4LWh4
+	 /eHlgNt3YfOmXeOnfdIw9+iZjSruDmbcwmA3b8sg4MQfviNI1hsOtEA+NVyoFENU5K
+	 XhcwU1etM5kuZLvORIT44aaeDfmaYE2Iz0VlOvaSnG8VcVIsrPR/dc0GUap8UcOsBx
+	 pjlU26+4laMtxwyipUofL3WAAY2iJHnrwekH39zuUnlHECZwk4fqPpgNlERbC+9wec
+	 UisDzCd18xkVx4xTSceAO9x+qN6mO2sP5hE6kOHicw68i75R2j49GCJCBUEwTOjhdt
+	 xg2FmrEkM0YrA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squashfs.org.uk;
-	s=secureserver1; t=1796860298;
-	bh=c6fULFvP1XjoDBrrKykJB2/novybcTPuaXNlCMKfEog=;
+	s=secureserver1; t=1796860306;
+	bh=gcfNPC53jeZRqDIMYWCnynpA9Uj0NJNkVLDKwfZp3xo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HSVLHyv1dE7nC3aCz2DzmutLlTcdB+G40vUDKfDVqKXWnfgiqB9CP4OC4VPeQfdiv
-	 265EWwy/nxCWhXKt6CiLEGuzA2ZE3j9MvGhB0ohhaaa8lMtFfroDj3pibBwKICjYqH
-	 Xt3zrB/XFZjtEx2HBV583+MiqA2MigQEoS73uMHaxiCafV4N1PEWR4baPVHhiHCHvz
-	 A7VGx9e5DKh+bpxWoSd9koRlbw0JtWpQ6eXF5nyawggixNxddZjTQXkLY2pbFcpJJU
-	 EaUZPSHfVqkXj/fIWCvpR9rqCwVtgEB7jwxOxSZSPG3JaiGD4b6fKfkyQ98E11zFUg
-	 hBS/kZuPYRzSA==
-X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e98a
+	b=Zcw6dv4qle13mvaQikd468NiQsyhQaoErua0kWqiGRtjoDwAA5Zxna791RYinM7Gj
+	 gKJGjKwj0m7WGqRJkVcvNnmDFIpZBTz3yCZF87sibcBeXy6OdxU7vkXnBFr28nfRaG
+	 NGSf8BZRjlu4hQTkKZ456RtHycFi3QVA4Oi6Wr5T/5VrMRxwWIbnPuAUvCpUWCy6+V
+	 DYvX8iZMEzzviUiCgHm2iC6tWurAtf6470mdkhmeuImxi5XDa8GokQNLCeJuaOQQHv
+	 80FfJgPFj9spqcyRTnMevq/e7P8qsnEJCq9UzZ7sNhOxAmpWm6kGbsygnBF6mRLodG
+	 OIDRSyMYzNsNA==
+X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e992
  a=84ok6UeoqCVsigPHarzEiQ==:117 a=84ok6UeoqCVsigPHarzEiQ==:17 a=FXvPX3liAAAA:8
- a=LfzjP0gfRlKVKHXjjMMA:9 a=UObqyxdv-6Yh2QiB9mM_:22
-Feedback-ID: bd658a1bd038b911c0f2591447859a7d:squashfs.org.uk:ssnet
+ a=XKlvQHOs0HkvywR-mlgA:9 a=UObqyxdv-6Yh2QiB9mM_:22
+Feedback-ID: b665bc730f9a2e6cae58853c256c082a:squashfs.org.uk:ssnet
 X-SECURESERVER-ACCT: phillip@squashfs.org.uk
 From: Phillip Lougher <phillip@squashfs.org.uk>
 To: linux-kernel@vger.kernel.org,
 	akpm@linux-foundation.org
 Cc: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: [PATCH v5 17/23] Squashfs: sanity check fragment block location and range
-Date: Wed,  9 Dec 2026 23:50:43 +0000
-Message-ID: <20261209235049.821595-18-phillip@squashfs.org.uk>
+Subject: [PATCH v5 21/23] Squashfs: don't store large xattr id table indexes in memory
+Date: Wed,  9 Dec 2026 23:50:47 +0000
+Message-ID: <20261209235049.821595-22-phillip@squashfs.org.uk>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209235049.821595-1-phillip@squashfs.org.uk>
 References: <20261209235049.821595-1-phillip@squashfs.org.uk>
@@ -84,58 +84,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfCghKskXUJtyVeZ9QFmmYBaf0MRSoDwVI1XU37L9Y0SiZKwcBecmDktUhYzWnaO9eiR2EAbH0gpRy5YLDKRBpDCFrs0Rp6lmKCyKgA1fFqa1QtDrhKp+
- SovceWCpHZRW7Y0Ny+Y24dG4fYC3p7x2T4U7+6vjYqgY9BsPnfPkyfTORqXkoffp8PkAktzHJi+s6ic3lUVIrNthxU0oUY0WaDjEkbk6udzBNSh/2bYOd9CD
- 9enpth7icFmYtXRIG6sTVIOERO91Ct0YuHXuWZgFPJ3VdeNZlvSkpuKqk6+VBo1z
+X-CMAE-Envelope: MS4xfIu/h//6mNkfjxavwJRjycpz+Yyu3vxLTedTkX1AN/DuqePWO6wHO0ZBXdK6J9F/QFts7Jus4FOCQR7zMQu+ya+31cgkT2YSLW4I8eb7YBCsUhcr5dgi
+ n/Yu3Fzw2MH0hl6inQwNcnUS7eBdiytyBCr10VSovVgZyxXGamfHlXYwHLfmkrTWZhXZl9iS1jON2p2T/SoBMFHVw4ftE2SxF76sKfVijP5SzUWcTaHkAmlM
+ Crypq5F6zuQsCB/5mhu/elk8labniyZJY/QelIjP/XZ+plKyKF3D9ZowOJxjcEYz
 
-When reading fragment blocks from disk the location and range of the
-fragment block is not sanity checked before it is passed down to
-squashfs_read_data().
+When mounting a Squashfs filesystem, the code reads the entire xattr id
+table indexes into memory.  Their size is determined by the number of
+xattr ids in the filesystem, where the maximum number of xattr ids is
+2^32, and this will allocate and read 64 MiB.
 
-In squashfs_read_data() the block location and range are sanity checked
-to the extent that the location plus block length does not go beyond the
-end of the filesystem.  But, a block location can be crafted to be close
-to 2^64, and so the addition of the location and the length can cause
-arthimetic overflow, and thereby evade the sanity check.
+This is an excessive and unnecessary amount of memory because the
+indexes do not need to be read into memory in their entirety.  In
+addition kmalloc() is used to allocate memory, and this can fail when
+large amounts of memory are requested.  Kmalloc() on modern kernels is
+usually limited to 4096 KiB.  If panic-on-warn is set, then failure to
+allocate memory will result in a kernel panic.
 
-This evasion, however, will be caught when the code after the sanity
-check tries to read the block from the filesystem.  This is because
-it is the block location that is passed to the I/O read, and not
-the result of the overflowed sanity check.  This will return error
-because it will be beyond the end of the device.
+This commit uses a 4 page cache if the size of the xattr id table
+indexes are 4 pages or larger.  A simple and fast lookup array is
+retained where the total index size is less than 4 pages in size, which
+is the vast majority of Squashfs filesystems.
 
-The real issue here is that leaving the sanity checking of the fragment
-block location and range to squashfs_read_data() is sub-optimal.  This
-is because a fragment cache buffer has to be obtained (with possible
-waits fop a free buffer, and then the eviction of the original cached
-contents) before squashfs_read_data() is called.
+When a 4 page cache is used, the index table is not fully scanned for
+correctness. This is because there are now sanity checks within the
+code which do the same thing, and the fact that memory is limited to a
+maximum of four pages make it unnecessary.  Previously, the scan of the
+index table was part of the mount time checks to ensure malicious
+alteration of the xattr id count within the super-block couldn't on its
+own force the code to make a large memory allocation, because the entire
+index on disk also had to match, which is much more difficult to
+achieve.
 
-This adds unnecessary overhead and contention, which could be exploited
-to reduce performance, and this is for incorrect values that should have
-been detected earlier.
-
-This commit adds extra sanity checking to ensure the fragment block
-location and range are within bounds before a free fragment block is
-obtained.
-
-Also because the fragment block value is unchecked, a false value of
-SQUASHFS_INVALID_BLK read off disk, will trick the code into believing
-the file doesn't have a fragment, because that value is later used to
-indicate if a file has a fragment.  To avoid this, this commit adds and
-uses an inode flag.
-  
 Reproducer
 ==========
 
-The reproducer generates a Squashfs filesytem with a fragment block, and
-then corrupts the location of the fragment block to 2^64 - 32 KiB.  If
-the exploit succeeds this corrupted value is paased to
-squaashfs_read_data() and it is not detected until the I/O read fails.
+The following reproducer will create a Squashfs filesystem with
+280 million xattr ids, which will cause the xattr id table indexes to
+exceed 4096 KiB, and the kmalloc() should fail when the filesystem is
+mounted.
 
 =====================================================================
 #!/bin/bash
 
-ARGS="-quiet -no-progress -noI -noD -noF -no-sparse -comp gzip"
+ARGS="-pf pseudo -mem 100m -no-hardlinks -no-sparse -no-duplicates "
+ARGS+="-no-exports -no-recovery -no-progress -no-xattr-dups"
 
 finish() {
 	popd 2>&1 > /dev/null
@@ -143,313 +135,572 @@ finish() {
 	exit 1
 }
 
+IMG=$PWD/reproducer.sqsh
 DIR=$(mktemp -d)
+
+if [ -e $IMG ]; then
+	rm $IMG
+fi
 
 pushd $DIR 2>&1 > /dev/null
 
-echo Create Squashfs filesystem with one file
+# create 20 million pseudo file links to empty file
+touch a
+a=0
+while [ $a -le 19 ]; do
+	b=0
+	while [ $b -le 999 ]; do
+		c=0
+		while [ $c -le 999 ]; do
+			echo "X/$a/$b/$c l a" >> file
+			echo "X/$a/$b/$c x user.x=1" >> file
+			(( c ++ ))
+		done
+		(( b ++ ))
+	done
+	(( a ++ ))
+done
 
-echo "/ d 0777 0 0" > pseudo
-echo "zero f 0777 0 0 dd if=/dev/zero bs=1024 count=32 2>/dev/null" >> pseudo
+for i in $(seq 1 14); do
+	sed "s/X/$i/g" file > pseudo
+	echo
+	echo Iteration $i - appending 20 million files to Squashfs filesystem
+	echo
+	if ! mksquashfs - $IMG -pd "d 0777 0 0" $ARGS; then
+		echo Appending to Squashfs filesystem failed
+		finish
+	fi
+done
 
-if ! mksquashfs - img.sqsh -pf pseudo $ARGS; then
-	echo Failed to create Squashfs filesystem
-	finish
-
-fi
-
-echo "Corrupt the location of fragment block 0"
-echo "Alter it to the value 0xFFFFFFFFFFFF8000 (2^64 - 32 KiB)"
-echo "The block location is stored at byte offset 32958"
-
-/usr/bin/echo -en "\x00\x80\xff\xff\xff\xff\xff\xff" > file
-dd if=file of=img.sqsh seek=32958 bs=1 count=8 conv=notrunc status=none
-
-echo Mount the filesystem to /mnt
-
-if ! mount -t squashfs img.sqsh /mnt; then
-	echo Mount of Squashfs filesystem failed
-	finish
-fi
-
-echo Read the file zero.
-echo If the exploit succeeds, dmesg should show the following:
-echo "dd: attempt to access beyond end of device"
-echo "	loop20: rw=2048, sector=36028797018963904, nr_sectors = 64 limit=72"
-echo "SQUASHFS error: Failed to read block 0xffffffffffff8000: -5"
-echo "SQUASHFS error: Unable to read fragment cache entry [ffffffffffff8000]"
-echo "SQUASHFS error: Unable to read fragment cache entry [ffffffffffff8000]"
-echo "SQUASHFS error: Unable to read page, block ffffffffffff8000, size 1008000"
-
-dd if=/mnt/zero
-
-popd 2>&1> /dev/null
-
+popd 2>&1 > /dev/null
 rm -rf $DIR
-=========================================================================
+
+echo Generated Squashfs filesystem $IMG
+=====================================================================
 
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 ---
-v4:
-  - Don't treat squashfs_i(inode)->frament_block == SQUASHFS_INVALID_BLK
-    as indicating a file doesn't have a fragment, as this value is
-    read off disk, and could hold SQUASHFS_INVALID_BLK. Instead add an
-    inode flag.
+v5:
+  - Add commit message comment describing why the index table scan has
+    been dropped when a cache is used.
+  - Don't use variable name xattr_id_table_start for two different
+    values, and rename function squashfs_xattr_lookup_start().
+  - Update comment to read xattr id indexes into memory, rather than
+    fragment indexes.
+v3:
+  - Widen return value of squashfs_xattr_blocks_offset() to s32.
 v2:
-  - Don't return frag_size as the return value of squashfs_frag_lookup()
-    This ensures the frag_size cannot be treated as a negative error
-    result.
+  - Widen offset in squashfs_xattr_lookup_start() to s32, to prevent
+    overflow when PAGE_SIZE is 64 KiB or larger.
 ---
- fs/squashfs/cache.c            |  7 +++++--
- fs/squashfs/file.c             | 16 +++++++++-------
- fs/squashfs/fragment.c         |  5 +++--
- fs/squashfs/inode.c            | 20 ++++++++++++--------
- fs/squashfs/squashfs.h         |  3 ++-
- fs/squashfs/squashfs_fs_i.h    |  1 +
- fs/squashfs/squashfs_helpers.h | 24 ++++++++++++++++++++++--
- 7 files changed, 54 insertions(+), 22 deletions(-)
+ fs/squashfs/inode.c            |   2 +-
+ fs/squashfs/squashfs_fs_sb.h   |   8 +-
+ fs/squashfs/squashfs_helpers.h |  29 +++++-
+ fs/squashfs/super.c            |  26 +++--
+ fs/squashfs/xattr.c            |  22 +++--
+ fs/squashfs/xattr.h            |  15 ++-
+ fs/squashfs/xattr_id.c         | 169 +++++++++++++++++++++++----------
+ 7 files changed, 198 insertions(+), 73 deletions(-)
 
-diff --git a/fs/squashfs/cache.c b/fs/squashfs/cache.c
-index 7cb16414cd23..4b6ef8838bc6 100644
---- a/fs/squashfs/cache.c
-+++ b/fs/squashfs/cache.c
-@@ -490,9 +490,12 @@ struct squashfs_cache_entry *squashfs_get_fragment(struct super_block *sb,
- 				u64 start_block, int length)
- {
- 	struct squashfs_sb_info *msblk = sb->s_fs_info;
-+	int res = squashfs_check_range(start_block, length, msblk);
- 
--	return squashfs_cache_get(sb, msblk->fragment_cache, start_block,
--		length);
-+	if (res < 0)
-+		return ERR_PTR(res);
-+
-+	return squashfs_cache_get(sb, msblk->fragment_cache, start_block, res);
- }
- 
- 
-diff --git a/fs/squashfs/file.c b/fs/squashfs/file.c
-index f7a8782bf5a5..4164dff4f43a 100644
---- a/fs/squashfs/file.c
-+++ b/fs/squashfs/file.c
-@@ -445,7 +445,7 @@ static int squashfs_readpage_fragment(struct folio *folio, int expected)
- 	struct squashfs_cache_entry *buffer = squashfs_get_fragment(inode->i_sb,
- 		squashfs_i(inode)->fragment_block,
- 		squashfs_i(inode)->fragment_size);
--	int res = buffer->error;
-+	int res = IS_ERR(buffer) ? PTR_ERR(buffer) : buffer->error;
- 
- 	if (res)
- 		ERROR("Unable to read page, block %llx, size %x\n",
-@@ -455,7 +455,8 @@ static int squashfs_readpage_fragment(struct folio *folio, int expected)
- 		squashfs_copy_cache(folio, buffer, expected,
- 			squashfs_i(inode)->fragment_offset);
- 
--	squashfs_cache_put(buffer);
-+	if (!IS_ERR(buffer))
-+		squashfs_cache_put(buffer);
- 	return res;
- }
- 
-@@ -483,8 +484,7 @@ static int squashfs_read_folio(struct file *file, struct folio *folio)
- 					PAGE_SHIFT))
- 		goto out;
- 
--	if (index < file_end || squashfs_i(inode)->fragment_block ==
--					SQUASHFS_INVALID_BLK) {
-+	if (index < file_end || !squashfs_i(inode)->has_fragment) {
- 		u64 block = 0;
- 
- 		res = read_blocklist(inode, index, &block);
-@@ -521,6 +521,9 @@ static int squashfs_readahead_fragment(struct inode *inode, struct page **page,
- 	void *addr;
- 	struct page *last_page;
- 
-+	if (IS_ERR(buffer))
-+		return 1;
-+
- 	if (buffer->error)
- 		goto out;
- 
-@@ -618,7 +621,7 @@ static void squashfs_readahead(struct readahead_control *ractl)
- 			goto skip_pages;
- 
- 		if (start >> msblk->block_log == file_end &&
--				squashfs_i(inode)->fragment_block != SQUASHFS_INVALID_BLK) {
-+				squashfs_i(inode)->has_fragment) {
- 			res = squashfs_readahead_fragment(inode, pages,
- 					nr_pages, expected, start);
- 			if (res)
-@@ -688,8 +691,7 @@ static loff_t seek_hole_data(struct file *file, loff_t offset, int whence)
- 		return -ENXIO;
- 
- 	/* is offset within tailend and is tailend packed into a fragment? */
--	if (index + 1 == file_end &&
--			squashfs_i(inode)->fragment_block != SQUASHFS_INVALID_BLK) {
-+	if (index + 1 == file_end && squashfs_i(inode)->has_fragment) {
- 		if (whence == SEEK_DATA)
- 			return offset;
- 
-diff --git a/fs/squashfs/fragment.c b/fs/squashfs/fragment.c
-index 7c0772fe5a8a..f3827abd98d9 100644
---- a/fs/squashfs/fragment.c
-+++ b/fs/squashfs/fragment.c
-@@ -34,7 +34,7 @@
-  * location of the fragment and its compressed size
-  */
- int squashfs_frag_lookup(struct super_block *sb, unsigned int fragment,
--				u64 *fragment_block)
-+				u64 *fragment_block, int *fragment_size)
- {
- 	struct squashfs_sb_info *msblk = sb->s_fs_info;
- 	int block, offset, size;
-@@ -54,7 +54,8 @@ int squashfs_frag_lookup(struct super_block *sb, unsigned int fragment,
- 		return size;
- 
- 	*fragment_block = le64_to_cpu(fragment_entry.start_block);
--	return squashfs_frag_size(fragment_entry.size, msblk->block_size);
-+	*fragment_size = le32_to_cpu(fragment_entry.size);
-+	return 0;
- }
- 
- 
 diff --git a/fs/squashfs/inode.c b/fs/squashfs/inode.c
-index ab5114cb5f12..30187e2b293d 100644
+index 30187e2b293d..bb42883c0f98 100644
 --- a/fs/squashfs/inode.c
 +++ b/fs/squashfs/inode.c
-@@ -136,6 +136,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
- 	type = le16_to_cpu(sqshb_ino->inode_type);
- 	switch (type) {
- 	case SQUASHFS_REG_TYPE: {
-+		char has_fragment;
- 		unsigned int frag_offset, frag;
- 		int frag_size;
- 		u64 frag_blk;
-@@ -158,12 +159,12 @@ int squashfs_read_inode(struct inode *inode, long long ino)
- 				goto failed_read;
- 			}
- 			frag_offset = le32_to_cpu(sqsh_ino->offset);
--			frag_size = squashfs_frag_lookup(sb, frag, &frag_blk);
--			if (frag_size < 0) {
--				err = frag_size;
-+			err = squashfs_frag_lookup(sb, frag, &frag_blk, &frag_size);
-+			if (err < 0)
- 				goto failed_read;
--			}
-+			has_fragment = true;
- 		} else {
-+			has_fragment = false;
- 			frag_blk = SQUASHFS_INVALID_BLK;
- 			frag_size = 0;
- 			frag_offset = 0;
-@@ -173,6 +174,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
- 		inode->i_fop = &squashfs_file_operations;
- 		inode->i_mode |= S_IFREG;
- 		inode->i_blocks = ((inode->i_size - 1) >> 9) + 1;
-+		squashfs_i(inode)->has_fragment = has_fragment;
- 		squashfs_i(inode)->fragment_block = frag_blk;
- 		squashfs_i(inode)->fragment_size = frag_size;
- 		squashfs_i(inode)->fragment_offset = frag_offset;
-@@ -189,6 +191,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
- 		break;
+@@ -454,7 +454,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 		return -EINVAL;
  	}
- 	case SQUASHFS_LREG_TYPE: {
-+		char has_fragment;
- 		unsigned int frag_offset, frag;
- 		int frag_size;
- 		u64 frag_blk;
-@@ -215,12 +218,12 @@ int squashfs_read_inode(struct inode *inode, long long ino)
- 				goto failed_read;
- 			}
- 			frag_offset = le32_to_cpu(sqsh_ino->offset);
--			frag_size = squashfs_frag_lookup(sb, frag, &frag_blk);
--			if (frag_size < 0) {
--				err = frag_size;
-+			err = squashfs_frag_lookup(sb, frag, &frag_blk, &frag_size);
-+			if (err < 0)
- 				goto failed_read;
--			}
-+			has_fragment = true;
- 		} else {
-+			has_fragment = false;
- 			frag_blk = SQUASHFS_INVALID_BLK;
- 			frag_size = 0;
- 			frag_offset = 0;
-@@ -234,6 +237,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
- 		inode->i_blocks = (inode->i_size -
- 				le64_to_cpu(sqsh_ino->sparse) + 511) >> 9;
  
-+		squashfs_i(inode)->has_fragment = has_fragment;
- 		squashfs_i(inode)->fragment_block = frag_blk;
- 		squashfs_i(inode)->fragment_size = frag_size;
- 		squashfs_i(inode)->fragment_offset = frag_offset;
-diff --git a/fs/squashfs/squashfs.h b/fs/squashfs/squashfs.h
-index 4851bd964502..1947a469a0b4 100644
---- a/fs/squashfs/squashfs.h
-+++ b/fs/squashfs/squashfs.h
-@@ -68,7 +68,8 @@ extern __le64 *squashfs_read_inode_lookup_table(struct super_block *, u64, u64,
- 				unsigned int);
- 
- /* fragment.c */
--extern int squashfs_frag_lookup(struct super_block *, unsigned int, u64 *);
-+extern int squashfs_frag_lookup(struct super_block *sb, unsigned int fragment,
-+				u64 *fragment_block, int *fragment_size);
- extern __le64 *squashfs_read_fragment_index_table(struct super_block *,
- 				u64, u64, unsigned int);
- 
-diff --git a/fs/squashfs/squashfs_fs_i.h b/fs/squashfs/squashfs_fs_i.h
-index 580eb50962ff..93a008964a1f 100644
---- a/fs/squashfs/squashfs_fs_i.h
-+++ b/fs/squashfs/squashfs_fs_i.h
-@@ -18,6 +18,7 @@ struct squashfs_inode_info {
- 	unsigned int	xattr_count;
- 	int		parent;
- 	bool		has_xattr;
-+	bool		has_fragment;
- 	union {
- 		struct {
- 			u64		fragment_block;
+-	if (xattr_id != SQUASHFS_INVALID_XATTR && msblk->xattr_id_table) {
++	if (xattr_id != SQUASHFS_INVALID_XATTR && msblk->xattr_id_array) {
+ 		err = squashfs_xattr_lookup(sb, xattr_id,
+ 					&squashfs_i(inode)->xattr_count,
+ 					&squashfs_i(inode)->xattr_size,
+diff --git a/fs/squashfs/squashfs_fs_sb.h b/fs/squashfs/squashfs_fs_sb.h
+index 9445a5a4d4a4..508392d3698d 100644
+--- a/fs/squashfs/squashfs_fs_sb.h
++++ b/fs/squashfs/squashfs_fs_sb.h
+@@ -63,7 +63,10 @@ struct squashfs_sb_info {
+ 		__le64				*fragment_index_array;
+ 		struct squashfs_cache		*fragment_index_cache;
+ 	};
+-	__le64					*xattr_id_table;
++	union {
++		__le64				*xattr_id_array;
++		struct squashfs_cache		*xattr_id_cache;
++	};
+ 	struct mutex				meta_index_mutex;
+ 	struct meta_index			*meta_index;
+ 	void					*stream;
+@@ -79,6 +82,8 @@ struct squashfs_sb_info {
+ 	u64					xattr_table;
+ 	u64					lookup_table;
+ 	u64					lookup_blocks_start;
++	u64					xattr_id_table;
++	u64					xattr_id_blocks_start;
+ 	unsigned int				block_size;
+ 	unsigned short				block_log;
+ 	long long				bytes_used;
+@@ -91,5 +96,6 @@ struct squashfs_sb_info {
+ 	int					max_thread_num;
+ 	bool					lookup_table_is_cache;
+ 	bool					fragment_index_is_cache;
++	bool					xattr_id_is_cache;
+ };
+ #endif
 diff --git a/fs/squashfs/squashfs_helpers.h b/fs/squashfs/squashfs_helpers.h
-index ef4ef8d80d62..852c8ccf8113 100644
+index 34f39ba7e9d5..ae48564420fa 100644
 --- a/fs/squashfs/squashfs_helpers.h
 +++ b/fs/squashfs/squashfs_helpers.h
-@@ -222,9 +222,9 @@ static inline int squashfs_data_size(__le32 raw, s32 block_size)
- 	return squashfs_block_size(le32_to_cpu(raw), block_size);
+@@ -241,11 +241,38 @@ static inline s32 squashfs_xattr_blocks(u32 xattrs)
+ 		SQUASHFS_METADATA_SIZE;
  }
  
--static inline int squashfs_frag_size(__le32 raw, s32 block_size)
-+static inline int squashfs_frag_size(u32 disk_size, s32 block_size)
+-static inline s32 squashfs_xattr_block_bytes(u32 xattrs)
++static inline s32 squashfs_xattr_blocks_bytes(u32 xattrs)
  {
--	int size = squashfs_block_size(le32_to_cpu(raw), block_size);
-+	int size = squashfs_block_size(disk_size, block_size);
+ 	return squashfs_xattr_blocks(xattrs) * sizeof(long long);
+ }
  
- 	if (size < 0)
- 		return size;
-@@ -235,4 +235,24 @@ static inline int squashfs_frag_size(__le32 raw, s32 block_size)
++static inline s32 squashfs_xattr_blocks_base(u32 xattrs)
++{
++	return (squashfs_xattr_block(xattrs) * sizeof(long long)) & ~(PAGE_SIZE - 1);
++}
++
++static inline s64 squashfs_xattr_blocks_start(u32 xattrs, struct squashfs_sb_info *msblk)
++{
++	s32 base = squashfs_xattr_blocks_base(xattrs);
++	s64 table_start = msblk->xattr_id_table + sizeof(struct squashfs_xattr_id_table);
++	s64 start;
++
++	if (S64_MAX - table_start < base)
++		return -EINVAL;
++
++	start = table_start + base;
++
++	if (start > msblk->bytes_used)
++		return -EINVAL;
++
++	return start;
++}
++
++static inline s32 squashfs_xattr_blocks_offset(u32 xattrs)
++{
++	return (squashfs_xattr_block(xattrs) * sizeof(long long)) & (PAGE_SIZE - 1);
++}
++
+ static inline u32 squashfs_xattr_blk(s64 xattr)
+ {
+ 	return xattr >> 16;
+diff --git a/fs/squashfs/super.c b/fs/squashfs/super.c
+index 5f695174bf7e..d6983449b7fc 100644
+--- a/fs/squashfs/super.c
++++ b/fs/squashfs/super.c
+@@ -193,6 +193,14 @@ static void squashfs_free_fragment_indexes(struct squashfs_sb_info *msblk)
+ 		kfree(msblk->fragment_index_array);
+ }
  
- 	return size;
++static void squashfs_free_xattr_indexes(struct squashfs_sb_info *msblk)
++{
++	if (msblk->xattr_id_is_cache)
++		squashfs_cache_delete(msblk->xattr_id_cache);
++	else
++		kfree(msblk->xattr_id_array);
++}
++
+ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ {
+ 	struct squashfs_mount_opts *opts = fc->fs_private;
+@@ -202,7 +210,7 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	long long root_inode;
+ 	unsigned short flags;
+ 	unsigned int fragments;
+-	u64 xattr_id_table_start, next_table;
++	u64 next_table;
+ 	s64 err;
+ 	int devblksize = sb_min_blocksize(sb, SQUASHFS_DEVBLK_SIZE);
+ 
+@@ -376,19 +384,17 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 
+ 	/* Handle xattrs */
+ 	sb->s_xattr = squashfs_xattr_handlers;
+-	xattr_id_table_start = le64_to_cpu(sblk->xattr_id_table_start);
+-	if (xattr_id_table_start == SQUASHFS_INVALID_BLK) {
++	msblk->xattr_id_table = le64_to_cpu(sblk->xattr_id_table_start);
++	if (msblk->xattr_id_table == SQUASHFS_INVALID_BLK) {
+ 		next_table = msblk->bytes_used;
+ 		goto allocate_id_index_table;
+ 	}
+ 
+ 	/* Allocate and read xattr id lookup table */
+-	msblk->xattr_id_table = squashfs_read_xattr_id_table(sb,
+-		xattr_id_table_start, &msblk->xattr_table, &msblk->xattr_ids);
+-	if (IS_ERR(msblk->xattr_id_table)) {
++	err = squashfs_read_xattr_id_table(sb, msblk->xattr_id_table,
++				&msblk->xattr_table, &msblk->xattr_ids);
++	if (err < 0) {
+ 		errorf(fc, "unable to read xattr id index table");
+-		err = PTR_ERR(msblk->xattr_id_table);
+-		msblk->xattr_id_table = NULL;
+ 		if (err != -ENOTSUPP)
+ 			goto failed_mount;
+ 	}
+@@ -507,7 +513,7 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	squashfs_free_inode_table(msblk);
+ 	squashfs_free_fragment_indexes(msblk);
+ 	kfree(msblk->id_table);
+-	kfree(msblk->xattr_id_table);
++	squashfs_free_xattr_indexes(msblk);
+ 	kfree(sb->s_fs_info);
+ 	sb->s_fs_info = NULL;
+ 	kfree(sblk);
+@@ -628,7 +634,7 @@ static void squashfs_put_super(struct super_block *sb)
+ 		squashfs_free_fragment_indexes(sbi);
+ 		kfree(sbi->meta_index);
+ 		squashfs_free_inode_table(sbi);
+-		kfree(sbi->xattr_id_table);
++		squashfs_free_xattr_indexes(sbi);
+ 		kfree(sb->s_fs_info);
+ 		sb->s_fs_info = NULL;
+ 	}
+diff --git a/fs/squashfs/xattr.c b/fs/squashfs/xattr.c
+index ced017f33d04..f1f6e3240a32 100644
+--- a/fs/squashfs/xattr.c
++++ b/fs/squashfs/xattr.c
+@@ -30,10 +30,9 @@ ssize_t squashfs_listxattr(struct dentry *d, char *buffer,
+ 	struct inode *inode = d_inode(d);
+ 	struct super_block *sb = inode->i_sb;
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+-	u64 start = squashfs_xattr_blk(squashfs_i(inode)->xattr)
+-						+ msblk->xattr_table;
+-	int offset = squashfs_xattr_offset(squashfs_i(inode)->xattr);
+-	unsigned int count = squashfs_i(inode)->xattr_count;
++	u64 start;
++	int offset;
++	unsigned int count;
+ 	size_t rest = buffer_size;
+ 	int err;
+ 
+@@ -41,9 +40,13 @@ ssize_t squashfs_listxattr(struct dentry *d, char *buffer,
+ 	if (!squashfs_i(inode)->has_xattr)
+ 		return 0;
+ 
++	count = squashfs_i(inode)->xattr_count;
+ 	if (count == 0 || count > squashfs_i(inode)->xattr_size)
+ 		return -EIO;
+ 
++	start = squashfs_xattr_blk(squashfs_i(inode)->xattr) + msblk->xattr_table;
++	offset = squashfs_xattr_offset(squashfs_i(inode)->xattr);
++
+ 	/* loop reading each xattr name */
+ 	while (count--) {
+ 		struct squashfs_xattr_entry entry;
+@@ -111,10 +114,9 @@ static int squashfs_xattr_get(struct inode *inode, int name_index,
+ {
+ 	struct super_block *sb = inode->i_sb;
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+-	u64 start = squashfs_xattr_blk(squashfs_i(inode)->xattr)
+-						+ msblk->xattr_table;
+-	int offset = squashfs_xattr_offset(squashfs_i(inode)->xattr);
+-	unsigned int count = squashfs_i(inode)->xattr_count;
++	u64 start;
++	int offset;
++	unsigned int count;
+ 	int name_len = strlen(name);
+ 	int err, vsize;
+ 	char *target;
+@@ -123,6 +125,7 @@ static int squashfs_xattr_get(struct inode *inode, int name_index,
+ 	if (!squashfs_i(inode)->has_xattr)
+ 		return -ENODATA;
+ 
++	count = squashfs_i(inode)->xattr_count;
+ 	if (count == 0 || count > squashfs_i(inode)->xattr_size)
+ 		return -EIO;
+ 
+@@ -130,6 +133,9 @@ static int squashfs_xattr_get(struct inode *inode, int name_index,
+ 	if (target == NULL)
+ 		return -ENOMEM;
+ 
++	start = squashfs_xattr_blk(squashfs_i(inode)->xattr) + msblk->xattr_table;
++	offset = squashfs_xattr_offset(squashfs_i(inode)->xattr);
++
+ 	/* loop reading each xattr name */
+ 	for (; count; count--) {
+ 		struct squashfs_xattr_entry entry;
+diff --git a/fs/squashfs/xattr.h b/fs/squashfs/xattr.h
+index b33e9ad4057f..9f8a565682fc 100644
+--- a/fs/squashfs/xattr.h
++++ b/fs/squashfs/xattr.h
+@@ -9,25 +9,26 @@
+  */
+ 
+ #ifdef CONFIG_SQUASHFS_XATTR
+-extern __le64 *squashfs_read_xattr_id_table(struct super_block *, u64,
++extern int squashfs_read_xattr_id_table(struct super_block *, u64,
+ 		u64 *, unsigned int *);
+ extern int squashfs_xattr_lookup(struct super_block *, unsigned int,
+ 		unsigned int *, unsigned int *, unsigned long long *);
++extern s64 squashfs_get_xattr_id_block(struct super_block *sb, u32 index);
+ #else
+-static inline __le64 *squashfs_read_xattr_id_table(struct super_block *sb,
++static inline int squashfs_read_xattr_id_table(struct super_block *sb,
+ 		u64 start, u64 *xattr_table_start, unsigned int *xattr_ids)
+ {
+ 	struct squashfs_xattr_id_table *id_table;
+ 
+ 	id_table = squashfs_read_table(sb, start, sizeof(*id_table));
+ 	if (IS_ERR(id_table))
+-		return (__le64 *) id_table;
++		return PTR_ERR(id_table);
+ 
+ 	*xattr_table_start = le64_to_cpu(id_table->xattr_table_start);
+ 	kfree(id_table);
+ 
+ 	ERROR("Xattrs in filesystem, these will be ignored\n");
+-	return ERR_PTR(-ENOTSUPP);
++	return -ENOTSUPP;
+ }
+ 
+ static inline int squashfs_xattr_lookup(struct super_block *sb,
+@@ -36,6 +37,12 @@ static inline int squashfs_xattr_lookup(struct super_block *sb,
+ {
+ 	return 0;
  }
 +
-+static inline int squashfs_check_range(u64 start_block, s32 disk_size, struct squashfs_sb_info *msblk)
++static inline s64 squashfs_get_xattr_id_block(struct super_block *sb, u32 index)
 +{
-+	int size = squashfs_frag_size(disk_size, msblk->block_size);
-+
-+	if (size < 0)
-+		return size;
-+
-+	if (start_block >= msblk->inode_table)
-+		return -EIO;
-+
-+	/*
-+	 * the above check ensured start_block is not 2^63 or larger, and so
-+	 * this addition will not overflow
-+	 */
-+	if (start_block + squashfs_compressed_size_block(size) > msblk->inode_table)
-+		return -EIO;
-+
-+	return size;
++	return 0;
 +}
++
+ #define squashfs_listxattr NULL
+ #define squashfs_xattr_handlers NULL
  #endif
+diff --git a/fs/squashfs/xattr_id.c b/fs/squashfs/xattr_id.c
+index 621777e0a3b4..d926f50ed5c5 100644
+--- a/fs/squashfs/xattr_id.c
++++ b/fs/squashfs/xattr_id.c
+@@ -23,6 +23,45 @@
+ #include "squashfs.h"
+ #include "xattr.h"
+ 
++s64 squashfs_get_xattr_id_block(struct super_block *sb, u32 index)
++{
++	struct squashfs_sb_info *msblk = sb->s_fs_info;
++	s64 start;
++
++	if (msblk->xattr_id_is_cache) {
++		s32 length = squashfs_xattr_blocks_bytes(msblk->xattr_ids);
++		s32 base = squashfs_xattr_blocks_base(index);
++		s32 offset = squashfs_xattr_blocks_offset(index);
++		s32 avail = min_t(int, length - base, PAGE_SIZE);
++		struct squashfs_cache_entry *entry;
++
++		start = squashfs_xattr_blocks_start(index, msblk);
++		if (start < 0)
++			return start;
++
++		entry = squashfs_cache_get(sb, msblk->xattr_id_cache, start,
++				avail | SQUASHFS_COMPRESSED_BIT_BLOCK);
++		if (entry->error < 0) {
++			int err = entry->error;
++
++			squashfs_cache_put(entry);
++			return err;
++		}
++
++		start = le64_to_cpu(((__le64 *)entry->data[0])[offset >> 3]);
++		squashfs_cache_put(entry);
++	} else {
++		s32 block = squashfs_xattr_block(index);
++
++		start = le64_to_cpu(msblk->xattr_id_array[block]);
++	}
++
++	if (start < msblk->xattr_id_blocks_start || start >= msblk->xattr_id_table)
++		return -EIO;
++
++	return start;
++}
++
+ /*
+  * Map xattr id using the xattr id look up table
+  */
+@@ -31,19 +70,19 @@ int squashfs_xattr_lookup(struct super_block *sb, unsigned int index,
+ 		unsigned long long *xattr)
+ {
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+-	int block = squashfs_xattr_block(index);
+-	int offset = squashfs_xattr_block_offset(index);
+-	u64 start_block;
++	s32 offset = squashfs_xattr_block_offset(index);
++	s64 start;
+ 	struct squashfs_xattr_id id;
+ 	int err;
+ 
+ 	if (index >= msblk->xattr_ids)
+ 		return -EINVAL;
+ 
+-	start_block = le64_to_cpu(msblk->xattr_id_table[block]);
++	start = squashfs_get_xattr_id_block(sb, index);
++	if (start < 0)
++		return start;
+ 
+-	err = squashfs_read_metadata(sb, &id, &start_block, &offset,
+-							sizeof(id));
++	err = squashfs_read_metadata(sb, &id, &start, &offset, sizeof(id));
+ 	if (err < 0)
+ 		return err;
+ 
+@@ -57,19 +96,19 @@ int squashfs_xattr_lookup(struct super_block *sb, unsigned int index,
+ /*
+  * Read uncompressed xattr id lookup table indexes from disk into memory
+  */
+-__le64 *squashfs_read_xattr_id_table(struct super_block *sb, u64 table_start,
++int squashfs_read_xattr_id_table(struct super_block *sb, u64 table_start,
+ 		u64 *xattr_table_start, unsigned int *xattr_ids)
+ {
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+-	unsigned int len, indexes;
++	s32 len;
+ 	struct squashfs_xattr_id_table *id_table;
+-	__le64 *table;
+ 	u64 start, end;
+-	int n;
++	s64 res;
+ 
++	/* Untrusted table_start will be validated by squashfs_read_data() */
+ 	id_table = squashfs_read_table(sb, table_start, sizeof(*id_table));
+ 	if (IS_ERR(id_table))
+-		return (__le64 *) id_table;
++		return PTR_ERR(id_table);
+ 
+ 	*xattr_table_start = le64_to_cpu(id_table->xattr_table_start);
+ 	*xattr_ids = le32_to_cpu(id_table->xattr_ids);
+@@ -79,10 +118,9 @@ __le64 *squashfs_read_xattr_id_table(struct super_block *sb, u64 table_start,
+ 
+ 	/* there is always at least one xattr id */
+ 	if (*xattr_ids == 0)
+-		return ERR_PTR(-EINVAL);
++		return -EINVAL;
+ 
+-	len = squashfs_xattr_block_bytes(*xattr_ids);
+-	indexes = squashfs_xattr_blocks(*xattr_ids);
++	len = squashfs_xattr_blocks_bytes(*xattr_ids);
+ 
+ 	/*
+ 	 * The computed size of the index table (len bytes) should exactly
+@@ -92,43 +130,78 @@ __le64 *squashfs_read_xattr_id_table(struct super_block *sb, u64 table_start,
+ 	end = msblk->bytes_used;
+ 
+ 	if (len != (end - start))
+-		return ERR_PTR(-EINVAL);
+-
+-	table = squashfs_read_table(sb, start, len);
+-	if (IS_ERR(table))
+-		return table;
+-
+-	/* table[0], table[1], ... table[indexes - 1] store the locations
+-	 * of the compressed xattr id blocks.  Each entry should be less than
+-	 * the next (i.e. table[0] < table[1]), and the difference between them
+-	 * should be SQUASHFS_METADATA_SIZE or less.  table[indexes - 1]
+-	 * should be less than table_start, and again the difference
+-	 * shouls be SQUASHFS_METADATA_SIZE or less.
+-	 *
+-	 * Finally xattr_table_start should be less than table[0].
+-	 */
+-	for (n = 0; n < (indexes - 1); n++) {
+-		start = le64_to_cpu(table[n]);
+-		end = le64_to_cpu(table[n + 1]);
+-
+-		if (start >= end || (end - start) >
+-				(SQUASHFS_METADATA_SIZE + SQUASHFS_BLOCK_OFFSET)) {
+-			kfree(table);
+-			return ERR_PTR(-EINVAL);
++		return -EINVAL;
++
++	if (len <= (PAGE_SIZE * 4)) {
++		/* Read xattr id indexes into memory */
++		s32 n, indexes = squashfs_xattr_blocks(*xattr_ids);
++		__le64 *array = squashfs_read_table(sb, start, len);
++
++		if (IS_ERR(array))
++			return PTR_ERR(array);
++
++		/* array[0], array[1], ... array[indexes - 1] store the locations
++		 * of the compressed xattr id blocks.  Each entry should be less than
++		 * the next (i.e. array[0] < array[1]), and the difference between them
++		 * should be SQUASHFS_METADATA_SIZE or less.  array[indexes - 1]
++		 * should be less than array_start, and again the difference
++		 * shouls be SQUASHFS_METADATA_SIZE or less.
++		 *
++		 * Finally xattr_array_start should be less than array[0].
++		 */
++		for (n = 0; n < (indexes - 1); n++) {
++			start = le64_to_cpu(array[n]);
++			end = le64_to_cpu(array[n + 1]);
++
++			if (start >= end || (end - start) >
++					(SQUASHFS_METADATA_SIZE + SQUASHFS_BLOCK_OFFSET)) {
++				kfree(array);
++				return -EINVAL;
++			}
+ 		}
+-	}
+ 
+-	start = le64_to_cpu(table[indexes - 1]);
+-	if (start >= table_start || (table_start - start) >
+-				(SQUASHFS_METADATA_SIZE + SQUASHFS_BLOCK_OFFSET)) {
+-		kfree(table);
+-		return ERR_PTR(-EINVAL);
+-	}
++		start = le64_to_cpu(array[indexes - 1]);
++		if (start >= table_start || (table_start - start) >
++					(SQUASHFS_METADATA_SIZE + SQUASHFS_BLOCK_OFFSET)) {
++			kfree(array);
++			return -EINVAL;
++		}
++
++		msblk->xattr_id_blocks_start = le64_to_cpu(array[0]);
++		if (*xattr_table_start >= msblk->xattr_id_blocks_start) {
++			kfree(array);
++			return -EINVAL;
++		}
++
++		msblk->xattr_id_array = array;
++		msblk->xattr_id_is_cache = false;
++	} else {
++		/* Use a cache to store the last 16Kbytes of indexes read */
++		struct squashfs_cache *cache = squashfs_cache_init("xattr index", 4, PAGE_SIZE);
++
++		if (IS_ERR(cache))
++			return PTR_ERR(cache);
+ 
+-	if (*xattr_table_start >= le64_to_cpu(table[0])) {
+-		kfree(table);
+-		return ERR_PTR(-EINVAL);
++		msblk->xattr_id_cache = cache;
++		msblk->xattr_id_is_cache = true;
++		msblk->xattr_id_blocks_start = 0;
++
++		res = squashfs_get_xattr_id_block(sb, 0);
++		if (res < 0)
++			goto corrupted;
++
++		if (*xattr_table_start >= res) {
++			res = -EINVAL;
++			goto corrupted;
++		}
++
++		msblk->xattr_id_blocks_start = res;
+ 	}
+ 
+-	return table;
++	return 0;
++
++corrupted:
++	squashfs_cache_delete(msblk->xattr_id_cache);
++	msblk->xattr_id_cache = NULL;
++	return res;
+ }
 -- 
 2.47.3
 
