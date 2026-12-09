@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841184;
-	b=SPazIbiL0Zw0msyC/CHUV7cDL6KEQf639V7EogjsYLRYAF2j6i881vocKLpPvWL3p/oU
-	 Mz7z04k6/JwQ+p9yHDqVZcwALzBqFBbDKSzalCc7tP8ZWk2j5QfQDf1T1NSAqPOGdayxc
-	 HIJrcVikouigpv+6p48AZp6sIVAf5Uaz2a/bq7LUwHSk+QDZXI79nvIagEN1tPWT7dMnp
-	 zAap3eqy2ZX9+jcPZkM1WZcXLBztkaPBeA02X6OO/H4I3I6eJAveltI7dm38MEaSuTE/u
-	 nOQe4sPi101K1qDQcqvgn9a7eStggFGBZ8eUt30wivZr0OIqoZI0tVJo2+9WAwHAJzA==
+	t=1796841185;
+	b=B9CxFcT6vBgkT1vOv4sOZ3RKBJoFBdaCVOZsFKQZidUAnTl34K1lgppHV7dj/NhKUtll
+	 Yl6LAGquDOku20Vzz+2rROw1CTfV3lQjKH1E97/U4kzktzYBCm0mEdoq84ITnywd34xLn
+	 5Iu0WaktTOlWWiryLhFEEIUUuukJJJzXYk9SQYkXdlZiatT9peRDWaiKcL/wflANX5lTJ
+	 0PrpU2Jlnusz/i4FMLFLXF3Vb15s6RNp04fQrGG1hml47VjesKraGIglUYeFx4SULu3YX
+	 a00pHRsRSZAh4ClTqaYIF0F0/AwNENd8LQIqMWD37VVYM8O985sh0iT9EBSL5xEu0pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841184;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LXUmz3FzUBiR/ChxiShPO0Lbj4Xw1y2rfX+0C84jwQs=;
-	b=c3d2YwIQ/f7BYF9Q7vD4su4wmB3SFSvWfT0ALWTyxs+K10QDy6qi+RLIJReJESziMAbI
-	 uzkDxgegaotcMhfgG2Tk0iWJKbG5U/MbwIz3F5eW7qxfQCwaQijmDQGyBUcfCjL0BPL0i
-	 Tfw51H5O1Dt6BsCJkWVE9X8FLrrwTdGp9fCo6LDzYoQrGhYBF9AUZMe1034Okco5MQQkA
-	 UOBSx8DXYleHufz7xwWsQBxo1MYYHlZcPuxELMOvGiIq8YaSXIDfFpahDg4x5z+2mU3A7
-	 U+ALlpz61SBp1fUMftuXI+/M+Dtdc90Q5y5OmoIT4f2BiLKKf6jshv4s9ylxUxaQEfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+	b=c5h/x5rJmd3ESuW+6q+m4jmpE/0Dkpf/0EjTudKCCyI/ef/mOH/Jt10RNg7sgDs2c03F
+	 g65xeQrl9BMVQH4Pbp6Rwikh/wlksX6FQtkNer58Jo0qbWC3DdDnlAn5VbtSnM/q4of5Z
+	 YtyAvPnuZ7aWmKqUJknplJan8LDCFx9nK0xbXzyM+vPbVrQdzIwx5fVCgTevbsJrDlwNT
+	 ypI0+ev+5xIWPed0F2ozAnsAxH00AyL5hFHvG93ZflW3ffyRv9eqv49qarZ78DqGVY0EA
+	 GMnJsJnsxfvReV4ytyaRQ+PA9zoV55+jePMca1gI0mEGaK4hsRhNKzybpGZajeffB2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kC9M1VxM;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=loVKrNq3;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB95606A681;
-	Wed,  9 Dec 2026 18:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB95606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6C0606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D6C0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kC9M1VxM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=LXUmz3FzUBiR/ChxiShPO0Lbj4Xw1y2rfX+0C84jwQs=; b=kC9M1VxM3xtkKKv6oMOxJNbd3h
-	5eMcv2bdhr4458WFbLPCCNxMmis6TvvZXLBn7DBCfKrRiXCKROaS1R7l5NdZ+5NiQfg+i+Kp0gJb6
-	njnOtXJUr1Qq26JRPxjuzioiLivEVcFLtao+IvZ8adX2/tNWZlEShazhLIKJf/duTvzSrCXyrHNyu
-	8drpkBXAz+XPhkzTNROmpmbqOTUV16K5Dg6tA04AIt9rZGT3iUAZjWxiLqI9vpzueV6rABlnuRuab
-	kSKmp5nIjggoPxEebYkrrC8uAVoztlT632VoNVhXGm/+jYP8663g5YcnSxR8JjbyxwVVB8GCuC5Cz
-	qdH0SjPg==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMTN-0000000CyKA-1Ohv;
-	Wed, 09 Dec 2026 18:33:01 +0000
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: Hirotaka Yamagata <hiro@pisnp.net>
-Cc: ljs@kernel.org,
-	david@kernel.org,
-	akpm@linux-foundation.org,
-	linux-api@vger.kernel.org,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	arnd@arndb.de,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeel.butt@linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	jstultz@google.com,
-	minchan@kernel.org,
-	raging@google.com,
-	ishitatsuyuki@google.com,
-	"Liam R. Howlett (Google)" <liam@infradead.org>
-Subject: [RFC PATCH 3/5] docs/proc: say what MADV_UNFREE does to LazyFree in smaps
-Date: Wed,  9 Dec 2026 13:32:26 -0500
-Message-ID: <20261209183228.1312235-4-liam@infradead.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=loVKrNq3
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4cc89e86e4dso1615781b6e.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:33:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796841183; x=1797445983; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+        b=loVKrNq3NJQJYgSJ7RPHGHdQqaXKk/E7UHV1RU7iFVaSKn1gP058HysYSSPrSTPN0C
+         fI7fOseWoXCYHgBQhsbak1iOFX2rzj2HpGdll/xQIjkRufhnu63BchEeraPZDn7JRlLd
+         4EPMqnXOdZg3HeYAQQapcBrK7EBeZ9FF9z0WhzWrqlbK8YoJx+6g56EvC3wJa1J0Mpl4
+         4xazleYsuk/enCjfPrDb+C8OJXS76wMn/HIYyRS5j2rosVG6KaNpjC9RvOS8Cy3ytQRc
+         XCwlxCbLcK8SEdbhAE4lAwOzR/KRd5Li9/JriOmJIuRiqPp3efvFL4tkUQsI/9ANsinf
+         pjbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796841183; x=1797445983;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+        b=qqXdSB1nW1Ofm76Jpf8grIbePfp8dAykgcAseAXuheYfBNny4VGhXIAnUVZGi98Xw2
+         pNlsWlvxUupdNiZjd1+ok2e3EDul4uLbKfBG5PM3OmrtoLxHh2/kE/eQoXI7WNLC+NGb
+         gtQoKe33N1MDlGcIGigOaYUsl6YpdaIxCFczXiZbMs1mwjxVUIVn7vKsibaSZPCmFPsR
+         vX790RFrPpeEYFqpP4fd9mCm5kGgGg2W5eHNFuV5aUO64xIOkOaigVQqsdoR80dtXZoo
+         yLEEiMYZGREgm/Buoja+FFN2bpMzcfCx2fX2KQQ0VWlSFQg/hTYQk+HM3jdwQjEgy3s+
+         KCKQ==
+X-Forwarded-Encrypted: i=1; AL+hErGORZcEThubd+vPDO4LGwBQU5W6VyUTJhD0YdzFyH+Dmxs5+pmO0z3k9ogzzhOWCtPSbW73/ds8ATZzwxk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFs7YkstwtFI7hmUSnkx9W0t3+nv7NFtM5Tg5OaxuB9xl6XfoKx
+	hk35aaNEDahkhVivQivGwYBUp2C3Aih8oB9DxdHtaJIWm13nn9jn4ZdYwQ63xJyVbqpszKkVhed
+	Zmg9taAmJeQ==
+X-Received: from ilbdx13-n2.prod.google.com ([2002:a05:6e02:420d:20b0:522:f1fe:e456])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:191e:b0:572:82c4:55b5
+ with SMTP id 5614622812f47-57f93e8ce86mr3021889b6e.33.1796841182875; Wed, 09
+ Dec 2026 10:33:02 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:22 -0800
+In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,32 +78,103 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261209183232.2129429-1-bgardon@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209183232.2129429-4-bgardon@google.com>
+Subject: [PATCH bpf-next v5 03/13] bpf: add is_kfunc_allowed() hook to struct bpf_verifier_ops
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Memory taken back with MADV_UNFREE is no longer counted in LazyFree, the
-same as memory that was written to again.
+Add an optional is_kfunc_allowed() callback to struct bpf_verifier_ops
+and invoke it from bpf_fetch_kfunc_arg_meta() after standard BTF kfunc
+checks pass.
 
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+For sleepable programs, mark dual-mode sleepable kfuncs
+(bpf_dynptr_from_file, bpf_arena_alloc_pages, bpf_arena_free_pages)
+with KF_SLEEPABLE in the flags passed to the callback so verifier ops
+implementations restricting sleepable kfuncs cannot be bypassed by
+dual-mode kfuncs.
+
+This lets struct_ops program types with restrictive locking contexts
+(such as bpf_oom_ops running under oom_lock with page faults disabled)
+enforce an explicit sleepable kfunc allowlist.
+
+Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
- Documentation/filesystems/proc.rst | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ include/linux/bpf.h   |  3 +++
+ kernel/bpf/verifier.c | 23 +++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index 8696359b06498..b2857f88a7e40 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -537,7 +537,9 @@ are not included, only actual KSM pages.
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index b0efd2d4b3ea..496cdf356c53 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1255,6 +1255,9 @@ struct bpf_verifier_ops {
+ 	int (*btf_struct_access)(struct bpf_verifier_log *log,
+ 				 const struct bpf_reg_state *reg,
+ 				 int off, int size);
++	bool (*is_kfunc_allowed)(const struct bpf_prog *prog,
++				 const struct btf *btf, u32 kfunc_id,
++				 u32 kfunc_flags);
+ };
  
- "LazyFree" shows the amount of memory which is marked by madvise(MADV_FREE).
- The memory isn't freed immediately with madvise(). It's freed in memory
--pressure if the memory is clean. Please note that the printed value might
-+pressure if the memory is clean. Memory that was written to again, or taken
-+back with madvise(MADV_UNFREE), is no longer counted: it will not be freed.
-+Please note that the printed value might
- be lower than the real value due to optimizations used in the current
- implementation. If this is not desirable please file a bug report.
+ struct bpf_prog_offload_ops {
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 6e7c5a7b2018..7632f017573f 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -15929,6 +15929,16 @@ static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
+ 	}
+ }
  
++static bool is_kfunc_dual_mode_sleepable(const struct btf *btf, u32 kfunc_id)
++{
++	if (btf_is_module(btf))
++		return false;
++
++	return kfunc_id == special_kfunc_list[KF_bpf_dynptr_from_file] ||
++	       kfunc_id == special_kfunc_list[KF_bpf_arena_alloc_pages] ||
++	       kfunc_id == special_kfunc_list[KF_bpf_arena_free_pages];
++}
++
+ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_env *env,
+ 			     s32 func_id,
+ 			     s16 offset,
+@@ -15951,6 +15961,19 @@ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_env *env,
+ 	if (!kfunc.flags || !btf_kfunc_is_allowed(kfunc.btf, kfunc.id, env->prog))
+ 		return -EACCES;
+ 
++	if (env->ops->is_kfunc_allowed) {
++		u32 flags = *kfunc.flags;
++
++		if ((env->prog->sleepable ||
++		     (env->cur_state && in_sleepable(env))) &&
++		    is_kfunc_dual_mode_sleepable(kfunc.btf, kfunc.id))
++			flags |= KF_SLEEPABLE;
++
++		if (!env->ops->is_kfunc_allowed(env->prog, kfunc.btf, kfunc.id,
++						flags))
++			return -EACCES;
++	}
++
+ 	meta->kfunc_flags = *kfunc.flags;
+ 
+ 	/* Only support release referenced argument passed by register */
 -- 
-2.47.3
+2.56.1.987.g2ec0ab4260-goog
 
