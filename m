@@ -1,66 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803369;
-	b=JAnc8DAs6Ixc3/HdLOTp3GpG+K7eWWgjqVsYPkdwUYo6z0rDeyAUgNPegv8KFpH7mwNb
-	 Y5vMT0nCPPX0DQZ5PYbTgqtVP9KCbptMzWmKNRZC/WYCR90+87iC9AbVB07esv/CTT0BI
-	 z2zoccfnPrPsdPpGLYnsM1u7AmzdiAt2ex+q3BSnwinrS+ovHgzJN4nEBlqZjsm+iEgzb
-	 t7rCH3inf8xgYTAWWWhYfnfjUQjhgPWGmFe+2MprnvJaJWQ0iEo5hN+6BDMwNHG/rSV48
-	 owUOapH1sGyoju+JCpV7USam27WywE9KS1fIyK8Wn2VDtsvpzMcswTW8xryrJY0yACw==
+	t=1796803377;
+	b=joI2Dh982Re134wIFX/S3kkPdYVXJq7VknrBoN9Taw6DpJI453kBZ4TuEQP+vm6bqWcN
+	 G9JwSa1xZQYIFI8JCqdObIsZzPeU03Y3cup+gHYs3UpEt827lSUu8VrnAX20ZE6sC29Kn
+	 MWu0Pzo9rdSfx+Q7+9WAjy9ImR99Yb+Rpy0uvgKvDCss5n8mZ/Cayzgq9egN5ojrZ70fF
+	 Kc7yN9NBonM+1fFeXUgj2pKj5MqsF4loU5LnSWbOXkyMELpTmHi1CrLmZnD7lCmfGHAJe
+	 G18aB5WfNqLZMPS0Io+9iXRVa++wr75v5btTfJMS85DrNIPKquOGvpvG9yc3oNJirdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803377;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RwpoAN20e23WaPLRXY8OLb3NBoPU5nVKmD2Jr1zUfhk=;
-	b=3V2wC2pWF/NhjjERtu55InlTzYxTHvii9CNkANTolAL2ErXfc4twcElOXxZUWbbqgpfN
-	 yx47Lx3cA8CJ6ogPvRE7xZL+GCZeTNAoqa0yx7JgyyVIRqYcW8kTzdQicuyp+T8kMO+p+
-	 t8b1zByyX0nSs/0WXvOwn3XcxpUCQgnaVcffUEA2sZ+OPk40QmQhg5T5yFMoFOuUAO190
-	 YifOK9yHtIJ5+orxiKJ7D51wbx+P8B4LyzvGBKRRviTWQoSricDWwp5ZBIObR6/Wt+IkT
-	 JI8raMLqndicrI7fG4TivTFg72OT6Fw08uXQeOX4Ln12KVbsREKMghqgXQBpdGYHs1w==
+	bh=XG3SrYrmGJuEmrdNPbZ/Y7gUJEIMCYaear0HL2h4jIQ=;
+	b=Y1Zi24DfJTtjDvOVlDsPXeYm8v7o4gnde6xhrictU9UHadKOj8S+hO5/k1PlsM+rJMos
+	 +8DRXbmTnxuG1Ca/AOiIXRtmaJqbOyXf0cREdBc3vzSelLWsX94TyxIlK8TFcblsl0BPY
+	 8orefng7T2p3twvJMf1gdOsYKi2ipTERuhaTqWw/cuG8ad8zbqn8NlEFjsX45vDFzu9y9
+	 hSgA2g0UxFVE1zG3w+Ix/izqqw2NyZ0ef7xjKnXz6w9tvHlxXT8Nb0O6YhoapASj2Btxy
+	 PqztYtmxxiOht0b3CD1PjdaHCopDJrSY69Ok77WwZRMmMTI8hquLGwYfJqjn2SljmQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Hftdsv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Mr6TWt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B7F606A334;
-	Wed,  9 Dec 2026 08:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5BF606A31D;
+	Wed,  9 Dec 2026 08:02:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Hftdsv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE321F0092B;
-	Wed,  9 Dec 2026 08:02:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Mr6TWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33DCB1F00936;
+	Wed,  9 Dec 2026 08:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803368;
-	bh=RwpoAN20e23WaPLRXY8OLb3NBoPU5nVKmD2Jr1zUfhk=;
+	s=k20260515; t=1796803377;
+	bh=XG3SrYrmGJuEmrdNPbZ/Y7gUJEIMCYaear0HL2h4jIQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i2Hftdsv93nqEfwTlm7EoFityfM8CQnGxcJ7O1Pa59VhBQ8bfSqmsBHpY+SpKe14S
-	 uhhs0kuPfaJtCq7JfGU+uIxkGholUPOJt96XDCrLNwY80JQDkbfQuoiHhPsxyQUtRD
-	 dzCbB/x6AAUL0jBAAaLId2mDMt/uSygS1zmiBoNF3x/uOzMoyPDySNRXxlmp27k71E
-	 GZRio8V+wv4ovG2zvagXWg44OODN9H/EYjjmsiDR+e8p9ykH5wh8o/dq+5gssRdFRm
-	 fF8lbpUmIcybkSRkExVpdF73IT4RKGh5MXxbGqB4rUZRtu1eaONUdwgjFyc+3LoJWH
-	 2/j1Cv8JQNmkw==
-Date: Wed, 9 Dec 2026 09:02:45 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
-	Andrzej Pietrasiewicz <andrzej.p@collabora.com>, Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
-	Hans Verkuil <hverkuil@kernel.org>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	Ulf Hansson <ulfh@kernel.org>, linux-media@vger.kernel.org, iommu@lists.linux.dev, 
-	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Sergei Khomenkov <shomenkow@gmail.com>, Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>
-Subject: Re: [PATCH v4 16/18] dt-bindings: media: rockchip-vpu: Add
- reset-names
-Message-ID: <20261209-bulky-woodpecker-of-blizzard-e3bd66@quoll>
-References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
- <20261206-hantro-robust-v4-16-b99d33a5ec6d@gmail.com>
+	b=a6Mr6TWt8yoxTaK2gYiMyT5rPUXoY9ql3CPhCW6U7SkBUbKEdKi65DPWuCa0R5l2Z
+	 IC0u6ngShdEOjEnBgEDmeCmOad2csOQd4ChhP6+oJRcYFd2SDpi0Rz9Nk8iWdGNE4q
+	 uAbDl8bmCuxMhkC1LmYDEYPhtvKwljRioPKtsrmhKLsUsjNaFJUy/k37fAA937MIUl
+	 nOUsPTw71ipZwdGYF8VmWOZ6RDUnncdnljyhAkFeG61o5cZolxlvVEmADI/3L+XkA1
+	 kEB440cgw2jxLzvnffHhClT2d1ErpQN/klTaqGKdJU/m5zpowwlvletbscj3RH3lR5
+	 hiYZe47VFWSqw==
+Date: Wed, 9 Dec 2026 08:02:55 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Alexander Lobakin <alobakin@pm.me>, 
+	Mel Gorman <mgorman@techsingularity.net>, "David Hildenbrand (Red Hat)" <david@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>, 
+	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Usama Arif <usamaarif642@gmail.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 3/4] mm, page_alloc: honour PF_MEMALLOC_PIN in
+ alloc_contig_frozen_pages()
+Message-ID: <axkKol7_i9faeAlj@thinkstation>
+References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+ <20261208-page_alloc-sashiko-fixes-v1-3-ee7f3bb197d4@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,15 +65,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206-hantro-robust-v4-16-b99d33a5ec6d@gmail.com>
+In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-3-ee7f3bb197d4@kernel.org>
 
-On Sun, Dec 06, 2026 at 05:57:51AM +0000, Arun Iyengar wrote:
-> The AV1 decoder driver resets only the AXI and APB lines of the core,
+On Tue, Dec 08, 2026 at 07:12:03PM +0100, Vlastimil Babka (SUSE) wrote:
+> With ZONE_MOVABLE, gigantic HugeTLB overcommit, and the
+> vm.movable_gigantic_pages sysctl enabled,
+> alloc_contig_frozen_pages_noprof() in mm/page_alloc.c ignores
+> PF_MEMALLOC_PIN during zone selection when faulting in a gigantic HugeTLB
+> mapping under FOLL_LONGTERM.
+> 
+> This can lead to allocation from ZONE_MOVABLE and later fail
+> folio_is_longterm_pinnable(). GUP would then try to migrate the folio,
+> but alloc_migrate_hugetlb_folio() does not support gigantic hstates, so
+> the pin can fail with -ENOMEM, even if contiguous pinnable memory is
+> available in ZONE_NORMAL.
+> 
+> Fix this by applying current_gfp_context() before gfp_zone().
+> 
+> Fixes: 9e80e66ddaf7 ("mm, hugetlb: implement movable_gigantic_pages sysctl")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-f06466c2-0ceb-47c6-8d67-87e94eb01b8b
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> ---
 
-Does it? Then how can it pick the resets onw, without this patchset?
+Looks good to me,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
-Best regards,
-Krzysztof
-
+-- 
+Cheers,
+Harry / Hyeonggon
