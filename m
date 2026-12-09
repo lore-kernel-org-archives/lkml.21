@@ -1,102 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796848681;
-	b=Lh+jxsDH35Bw3Ui1rve3gJmWZj7Z0HuzzALAuZvTpa/leBqWmFOwsIS9l9NNMRjNS5hR
-	 hXK3oGoiSVCgzXoW+hP8cRX9iwCd5gITogev04heYlYuRmiMY5g8Jm36s59WZt0yvYqG3
-	 FMOmU8Qe7zrYi20wxQZsRENabdZfpNUy0NcsU9noY8rjTcc1dwtHjW6oqn4ODgRbldVSF
-	 Esy6CwylSK8SebHJOLIv8mPseO/Hed2ywy4+p+KKJUqOAUnIuJGX2KZ33rYFsdaDFhuth
-	 mJN7xGF9EwHDDNWeNOBnBBGBbZYjmUDVHK2lXbtLvDzwFr/Y1h58z6pWwkLXJHkMa6g==
+	b=sQ9YdpEzkvwMMseThXsSb0cbiRD9DhDV9wgQx47adl7vk5/DnAycPzfHON7ZJ6VBan4G
+	 evXJbl5J5L6wsQuMO6/NwmfP73gPp8UZ0bQldmkeqpWzHFGR6gS+87/ZuyXG9DZtlNsNA
+	 A1QFXQWKJI/0z7qaMSmRQC1IDnmTTnDFT9Zs/USjYAwfg6fM+9k8cBEGVUbY0t9jOZl8f
+	 1LDFYqqCZejvlJF046T+FFYt7IRVMzPn9Wcew1l728L+HUTN8T6hWIs+4RjlQ+E8nlvR4
+	 gyC/brCQsozl8vWn5VoIxxJkd53cF6TpRRerdf++k+8IRbKs1WVedxQnOb9FOK5kpqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796848681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rgfSFDFNgOX/azkXy/NmCSpiJmM5kHW1zaee3u/c6/E=;
-	b=myoIpXYwe90k4VCZnXAjro1xHC9Nqgh8A/yhRwgDqh3EWpYTDTti5KH82XU3PRhRZsEv
-	 UqSQfj+N8CWq8XtEdS7+w+XtqlU5+fAudNYdWzk7mU0c3v8emit9pNuaPAXWnrznXePQz
-	 C+4lL3XfMhzFLHyLZkF42VvSS5veSK3Sb/Qc1mQ2oGsC2a25ND+EE3We192TlWN4tJuly
-	 6NwDNFjh6uHI+7oawK5B/Ar9GpL9IcopuL/P+r4KY6zxc1lHFXEndu+6yKmOzQAVFwRnF
-	 fM9k5xc9KhNVz9exjQSt1IBcfBD0HN8P5idEFai7/iC52rSqlSAJuqx+6+P2RqtBvdA==
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=3zeGK2WfQsqHNUmZAwBoOlRsNXKPyJCPvkTRKTu7cEc=;
+	b=WpHSidlFExnvy4YaXfF4E1ikO8AeyTbWH50LJHdhruQcFhgpAXuGdeBe7jU57dq2oj6R
+	 1oItjc068K3CRBMg+2i6vIK8U48GHuL+oPySn1EqgvvAOj+89mNIhvDNawfKpjs5JyooM
+	 Ec0F8BXUfAkyIlkEkM+gCY+/vAwTgGYLgEt6uk5uu7NDrMeBy6QayQ+L7arpfhRgQn6/A
+	 RuYKkQwjkqGwyZpW0symgSvUErSocLVSxdT4xo2OLnMFlSxHGvOI6q7fOwGfepcREPsEb
+	 K3Tv53mt4TzgVumxa9PXaIvR6yuyweQ+WVULCdKt4yIfqP+EQkl9D/nWhAjVmXXONfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCXhaFZ2;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NXDZ0tyJ;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A442606A685
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A442606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CC1606A339;
+	Wed,  9 Dec 2026 20:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CC1606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCXhaFZ2
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a7a3b29c11so893935e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:38:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796848680; x=1797453480; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rgfSFDFNgOX/azkXy/NmCSpiJmM5kHW1zaee3u/c6/E=;
-        b=RCXhaFZ2I7jCsJgzZIT/7p2Ph24n63MnMpJPbD5xGOXu5+hQVVyaXUlzxoWovDwhSV
-         IaIsYP55wsifUyF4KYki+i8rDmfxRUElQCn/940m9Skph/SS//VeVS/qWr87d8eB+oGh
-         TKEB2XBVx6zQxk7fYjq4vulWbXvpUBBEyZl1UJSoe5PlALcH1Up3pooF+sLQuba3OcgH
-         qMeCJtyr+3FyM8WQUK6hSpo0I8UHOzttbOxYBzBXdO6gG8nN3s6y6qgJ+wvQilGC4ynp
-         pk/QRtCG4LDt5Lev4IHc/TMfeUtkoNScUCO7Fss+89+YvxHKuPneTIoMth4JbY5plpSb
-         rpsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796848680; x=1797453480;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rgfSFDFNgOX/azkXy/NmCSpiJmM5kHW1zaee3u/c6/E=;
-        b=lfNrTLxjTP6MErH9CsORK1GuM68UTo/U1cDv2w5WI0zY7bM3S0Pk3Ejd7FQ9YN2L/K
-         fjK8BEQ6ENwpm4wNVdg8IRgFf8wRoye0HV9IwjuXdq52mQzYEuDYovduAsM4xA/4Dz0Q
-         +RvKy3+qHQT4Hezc/KRlUfxuNHUiBKV517SvsaEhlJI/cr0HPqiyHxSXzSyb3xMaUqLu
-         lS1onT5CDf8aKLN9Jb0d2WyvD2WrEm5gS+95qKM2bXmMjXQ2avnG6ocpw2yarxB03RuS
-         xXYzD/ykoHBICawgB23PZwFAuiVTZ4zxbZZrgUWEPoAM+mE7k449y0pqWV838+0KkSkZ
-         Ck8A==
-X-Forwarded-Encrypted: i=1; AL+hErGbSdms7pJGyRr12JsihTzdBc4PJeeSuv28ffpesNe94oZCuRUo/pZxr6B138PBZYcFfD8PFpTFMsKwtcM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8LErADlLvkW7uic3k1LNdplC870J/BFYdsCT6+TUhdlV5LDpgx
-	IZ8eF9lqEwlL0Z0bkqHbxlL4urNTcLvCnTEKKjzi7W9p6FNI+C7PxmW9
-X-Gm-Gg: AZFdTZe3g1fvjJkCFoEa5UZvmGRdyh1oq7z8G2P/lT/94ByOQwqDSi8KZCgqgismjWi
-	jkpWV0m02pj3oz74K0iSGZe/WAvUq6RenJUG7nvb52rKR05Qsvd1Sl85HvnwxdLXoCC5sCQ3J4L
-	CILLrkuBT6zZ5W5aZLDC8rtWl0Z3Fc8UTqRL8BaexAUckRXYfVnopqLoLXIr/ROT4qxDZ+dx29p
-	Rw59l3x+VT80SNpfAStbNNpOzfnitOyUaKhgxSz5tZBupRhW+pLLcIscbFDVVPrOIydRPsyoLBn
-	inYEoao79QMymnr5OsgaCmBzMQajmP9R4OuJzQFUxJNTw3QQjeC6ryr4AO7ag1MHpuXmtaOU1ii
-	UW3rO0uhNo3/UwgzTYxgrq4wlCITYp/EQKnpnSOq8r+5+q49Hh3ggdoXAz/weu3A9Qphr8OSs/Z
-	AUJIBx10QKoZQUVdi88Jfb+Gcqhp1UBzjfzivIjGJKAWKSGf5Hq/Tt8HCEhavP2wfVEPLnNewqq
-	fD8KS0w/Oc/7QsMXAKj+qYezaW6MVH3hZk9SwtHowgYPNZvO2CbSSIUR2XTDjKraIFZ5kaVVc+r
-	CdPnuzya/LHPL9L1ocG+0hs6qFJavCrFXtSKLSPscPhKXrsovHLIgtVt3yRBDxcQut0ZHSOTMyq
-	cHfGYdXttoZ5k0l8LB0grboKj
-X-Received: by 2002:a05:600c:6a9a:b0:4bb:7ad9:301f with SMTP id 5b1f17b1804b1-4bc0ef1e240mr49999625e9.2.1796848679701;
-        Wed, 09 Dec 2026 12:37:59 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:68f2:6f42:948e:cabc])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9bccsm1943875e9.4.2026.12.09.12.37.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 12:37:59 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev,
-	Simon Horman <horms@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Kyle Pepper <cochcoder@proton.me>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] nfc: nfcmrvl: free skb of deferred TX URBs
-Date: Wed,  9 Dec 2026 23:37:56 +0300
-Message-ID: <20261209203757.29128-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261207082901.75050-1-ahmetbilalyazicioglu@gmail.com>
-References: <20261207082901.75050-1-ahmetbilalyazicioglu@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NXDZ0tyJ
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7058abda6;
+	Thu, 10 Dec 2026 04:37:54 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,27 +48,166 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] SUNRPC: set sysfs back-pointers before publishing the
+ kobjects
+Message-Id: <17858404-B0C8-4FF0-B3D0-9320DB4DB8E4@stu.pku.edu.cn>
+Date: Thu, 10 Dec 2026 04:37:44 +0800
+Cc: NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>,
+ Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Trond Myklebust <trondmy@kernel.org>,
+ Anna Schumaker <anna@kernel.org>,
+ Chuck Lever <cel@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>,
+ linux-nfs@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25c86e74403a1kunmd52f31495d171
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR0aVk1DGkodTUhLSU9MHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=NXDZ0tyJqrK+IbOkckPTDBbjVae9JCEnDRJ2xAj3wtpPZcnmm+Asg1dm8zO/v+FBjT+kz2wx99MRIcch92LIScanjGEDsqn5EHMxX6sMCDzzyF1Ii/4KUrHfXE5tKBcTYhD3YDx+oUYdsRLQUZXMgc+F0Y+npLkn3VhIQjSlO2A=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=3zeGK2WfQsqHNUmZAwBoOlRsNXKPyJCPvkTRKTu7cEc=;
+	h=date:mime-version:subject:message-id:from;
 
-On Mon, Dec 07, 2026 at 11:29:01AM +0300, Bilal Yazıcıoğlu wrote:
-> nfcmrvl: free skb of deferred TX URBs
+rpc_sysfs_client_alloc() creates the clnt-<n> kobject together with its
+attribute files (rpc_version, rpc_program, rpc_max_connect) by way of
+kobject_init_and_add(), but rpc_client->clnt is only assigned afterwards
+in rpc_sysfs_client_setup().  rpc_sysfs_client_kobj_get_clnt(), the
+helper behind the three attribute show callbacks, dereferences the
+client in refcount_inc_not_zero(&ret->cl_count); the "<closed>" checks
+in the show callbacks only run after it returns, so they cannot catch a
+client that has not been assigned yet.
 
-The Sashiko review [1] reports three issues. All three are pre-existing
-and not changed by this patch:
+The attributes are already visible and world-readable when
+kobject_init_and_add() returns, so reading one of them, say
+/sys/kernel/sunrpc/rpc-clients/clnt-<n>/rpc_version, concurrent with
+client creation faults on address 0 while c->clnt is still NULL, and the
+kernel kills the reader with an oops:
 
-- nfcmrvl_usb_nci_send() leaks the skb, and leaves tx_in_flight raised,
-  when usb_submit_urb() fails.
-- nfcmrvl_resume() and nfcmrvl_bulk_complete() test NFCMRVL_NCI_RUNNING,
-  a priv->flags bit, against drv_data->flags.
-- A TX URB can be anchored on drv_data->deferred after resume has
-  already replayed the anchor.
+ BUG: KASAN: null-ptr-deref in rpc_sysfs_clnt_version_show+0x7d/0x1a0
+ Read of size 4 at addr 0000000000000000 by task cat/1670
+ Call Trace:
+  <TASK>
+  rpc_sysfs_clnt_version_show+0x7d/0x1a0
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  copy_splice_read+0x2e5/0x590
+  do_splice_direct+0xe8/0x160
+  do_sendfile+0x5a2/0x670
+  __x64_sys_sendfile64+0x142/0x160
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+ RIP: 0010:rpc_sysfs_clnt_version_show+0x85/0x1a0
 
-The first two match the code. I will look at all three in separate
-patches, so this fix stays small.
+(from a v7.3 KASAN test kernel running the unmodified sunrpc code, with
+a test module holding kobject_init_and_add() for 3 s per hit with a
+kretprobe while a reader loop reads the client attributes in parallel)
 
-[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207082901.75050-1-ahmetbilalyazicioglu%40gmail.com
+rpc_sysfs_xprt_alloc()/rpc_sysfs_xprt_setup() publish the xprt-* kobject
+before rpc_xprt->xprt is set, too.  The xprt attribute callbacks happen
+to go through xprt_get(), which tolerates a NULL xprt and reports
+"<closed>", so only the client attributes crash, but the back-pointer is
+just as dangling during the window.
 
-Thanks,
-Bilal
+Pass the owning rpc_clnt into rpc_sysfs_client_alloc() and assign both
+back-pointers inside the alloc functions, before kobject_init_and_add()
+publishes the kobjects, so that a reader which catches the window sees a
+consistent object.
+
+Fixes: 88efd79c3f1d ("sunrpc: Add a sysfs files for rpc_clnt =
+information")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ net/sunrpc/sysfs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+Tested on a v7.3 KASAN + lockdep kernel built from the unmodified
+source: with the test package churning RPC clients and a reader loop
+reading the client attributes while a kretprobe module holds each
+kobject_init_and_add() for 3 s, the null-pointer fault above came out in
+4/4 runs (42, 151, 113 and 124 reader crashes, in
+rpc_sysfs_clnt_version_show() and rpc_sysfs_clnt_program_show()).
+With this patch applied and the
+kernel rebuilt, the same package and script read the expected values in
+all 8 held windows and produced no fault in 1/1 run; the only kernel
+output besides normal values were two unrelated refcount_t WARNs from
+readers racing the package's client teardown, which this patch does not
+address.  On master b83b037f934ea2bc the patch applies with git am and
+is checkpatch --strict clean; nothing else has touched
+net/sunrpc/sysfs.c in between.
+
+A reproducer is available privately on request.
+
+diff --git a/net/sunrpc/sysfs.c b/net/sunrpc/sysfs.c
+index e638b92b7ad1..abcb9328e39a 100644
+--- a/net/sunrpc/sysfs.c
++++ b/net/sunrpc/sysfs.c
+@@ -662,6 +662,7 @@ void rpc_sysfs_exit(void)
+=20
+ static struct rpc_sysfs_client *rpc_sysfs_client_alloc(struct kobject =
+*parent,
+ 						       struct net *net,
++						       struct rpc_clnt =
+*clnt,
+ 						       int clid)
+ {
+ 	struct rpc_sysfs_client *p;
+@@ -669,6 +670,7 @@ static struct rpc_sysfs_client =
+*rpc_sysfs_client_alloc(struct kobject *parent,
+ 	p =3D kzalloc_obj(*p);
+ 	if (p) {
+ 		p->net =3D net;
++		p->clnt =3D clnt;
+ 		p->kobject.kset =3D rpc_sunrpc_kset;
+ 		if (kobject_init_and_add(&p->kobject, =
+&rpc_sysfs_client_type,
+ 					 parent, "clnt-%d", clid) =3D=3D =
+0)
+@@ -709,6 +711,7 @@ static struct rpc_sysfs_xprt =
+*rpc_sysfs_xprt_alloc(struct kobject *parent,
+ 	p =3D kzalloc_obj(*p, gfp_flags);
+ 	if (!p)
+ 		goto out;
++	p->xprt =3D xprt;
+ 	p->kobject.kset =3D rpc_sunrpc_kset;
+ 	if (kobject_init_and_add(&p->kobject, &rpc_sysfs_xprt_type,
+ 				 parent, "xprt-%d-%s", xprt->id,
+@@ -731,13 +734,12 @@ void rpc_sysfs_client_setup(struct rpc_clnt *clnt,
+ 		return;
+=20
+ 	rpc_client =3D rpc_sysfs_client_alloc(rpc_sunrpc_client_kobj,
+-					    net, clnt->cl_clid);
++					    net, clnt, clnt->cl_clid);
+ 	if (rpc_client) {
+ 		char name[] =3D "switch";
+ 		int ret;
+=20
+ 		clnt->cl_sysfs =3D rpc_client;
+-		rpc_client->clnt =3D clnt;
+ 		rpc_client->xprt_switch =3D xprt_switch;
+ 		kobject_uevent(&rpc_client->kobject, KOBJ_ADD);
+ 		ret =3D sysfs_create_link_nowarn(&rpc_client->kobject,
+@@ -786,7 +788,6 @@ void rpc_sysfs_xprt_setup(struct rpc_xprt_switch =
+*xprt_switch,
+ 	rpc_xprt =3D rpc_sysfs_xprt_alloc(&switch_obj->kobject, xprt, =
+gfp_flags);
+ 	if (rpc_xprt) {
+ 		xprt->xprt_sysfs =3D rpc_xprt;
+-		rpc_xprt->xprt =3D xprt;
+ 		rpc_xprt->xprt_switch =3D xprt_switch;
+ 		kobject_uevent(&rpc_xprt->kobject, KOBJ_ADD);
+ 	}
+--=20
+2.43.0
+
