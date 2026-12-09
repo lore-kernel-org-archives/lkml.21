@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.91
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799400;
-	b=O24NRSmP3sVD4xO9uwn5Vc+hUq3PUfWAD7ap7YoykIrcnBbj6ONlxEpabTv6kUEyShQt
-	 7O1KlOdB0O4oXBMvV3MRDNw1fBoOCjvCGoPanjAu2XYHZlcTdSRN89rsJuW41fHc9kpX+
-	 E3lY0nEQy/VKFziuwkpDnYk2Mp4gAnLHR5Bk2PyKncBN5QVCu2kOIYM+CgLY5OhAJIP8U
-	 rMSnFlcyY5vTiVA/qUlH5W1pLtwDpVRFB/0gwsQs5NhTQLckPX33eQxIW0iAz/xq3oURT
-	 pu6Ck7caRamK3ShJbSdfOt1cfsS2jNui6XyRh5tr3f5qkjZyCdLxlVYwbETb24qFlzA==
+	t=1796799407;
+	b=UbuQ7zlF75p7CAcVW2OKhi/AMaiFd/EGxtvofkaofrjnsyDt/VVuNwYTNw6YHJNnZ5HO
+	 bMe7azyaXpjEMHrMlgAwQ41df3w70ybN/5pzjE1jZDmHP+6wd62+yCujfr6PjM/F2swoL
+	 KdXMUi57GSEF/b5I+ZPKB9oQseyeSCkoIDIr0JdtGI5If1UgJ4DesDWEvKKXuiT5ERQiO
+	 Uinkq2E5UcXVO56Uan//Wt5dOPLU7nyUzE2W1AKMtNMbcx8qlUgj+j6nYnvs/OgcLxRKw
+	 Wz521AmLAsDVd+PjVrNOHU91+C4MS6mVNi1G3bb/fpVWPg6gAcxjI6ABYGUquKRyHAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799400;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Envelope-From;
-	bh=ws02ioiaJ4ADY+JWy5NUnVSxHYNqfBzDNc3ectoFT4Y=;
-	b=oNZcDDit0ofpxJAanZMHN58arrPPSZT2+s62aHWgiMEwTutzJYkppZ1UX+WptR8r16hr
-	 ztnYo8IOOiQYygbYj35cnwoDSDQBMJ146RY5MsqxWofznGe5bfEyvGVmRvDh8YpZVx2tC
-	 N7RaQ/5Q8jt4kSExAShQTh91U7dUp3Hl+wMPsGiDeyIbMyLYZpfMRCLUeXJ5ckBazWSn9
-	 IfxzeZg79JOO6hNbM42WU3QrqwnNUeoGI6/z9u+QhbFxqhCeKCcYWuFYD+WqsnW8B/lIG
-	 BYgwbUVkM3gmwEwPsZ0Xb2JKsEpt/xPbXkPGWFicyGwrGy63ZE5vtbDn67PMY0s0oow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799407;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A9MOKrOirb9nx/VkJ5AXkQzW5yyOcjPcGvkzeFNs80c=;
+	b=QU6GsaSUK5aeo1/7ixTQu03cn7L9Nz+SCAr4EodD0J2V/FSw1+NLHy+tUaPOzDuf6s91
+	 0y5x7XXiC9+Gk+L+3wzwj7GEJNlHKFGMevx3meNxBh3yUWdmbLO0z3EwlC+IgGxqKOAQU
+	 CnRomy5aQzfSWmU5xCchsixgE8OfXHzN05GhIhj1fOkgexw6nQ7U79rJamcO6VzEQUc99
+	 BAM+sd7cVKrOy3iZWDZeg6+bGx98zgSukv56gnnEyK2apWtT0FLE2Br8tbHKAtMLmwVMQ
+	 R7fCLpxwOVeE9wRxPOs2+JQLZBaR6nGZlaOLJ2kqOhm9Ay+M/SD9zRGYQjduT9VXwcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrispinetinega.com;
-	spf=pass smtp.mailfrom=chrispinetinega.com;
-	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=TR5p0Id5;
-	arc=none smtp.remote-ip=198.54.127.91
-Received: from out-zbxj-a91.jellyfish.systems (out-zbxj-a91.jellyfish.systems [198.54.127.91])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxW6aQSn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9486606A680
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:56:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9486606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E677F606A330;
+	Wed,  9 Dec 2026 06:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=TR5p0Id5
-Received: from mail.privateemail.com (unknown [62.8.90.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.privateemail.com (Postfix) with ESMTPSA id 4jkmpG1gtrz8sWQ;
-	Wed, 09 Dec 2026 06:56:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
-	s=default; t=1796799384;
-	bh=ws02ioiaJ4ADY+JWy5NUnVSxHYNqfBzDNc3ectoFT4Y=;
-	h=From:To:Cc:Subject:Date:From;
-	b=TR5p0Id5nDeVkXfFzGpwsj3A1u58DkK6Hqc3+I7pp7U2jVRRgvZtB9fZxQj+w456r
-	 fCorZMgYIXm8gnGoohtufZj4ay6Ux7C5NrNMIKYkgSq1Rq1JXworUR6NTP3JLIAJ0E
-	 cta5YCZykMYGLS8H4vy9wwdg1EBJdzkQMUsZeXe9RfgR0buWEfh0JpwEkyPZAiKBuL
-	 H4NJrbZpf/4TgHtMLEKbWUfS4iTUhZATrJ26uXY0VCu/3k2eQ2ivPURujTyojGiPPQ
-	 CL2Ccb2Iowz9CfGFuyoxTKTdqY2CDnfM40x5QRbe3aUELwLM1j+F0kZZ86RjJaVNxR
-	 Oe3cLPg9XECpw==
-From: Chrispine Tinega <dev@chrispinetinega.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chrispine Tinega <dev@chrispinetinega.com>
-Subject: [PATCH v3] rpmsg: char: Drop messages that arrive while the device is closed
-Date: Wed,  9 Dec 2026 09:55:51 +0300
-Message-ID: <20261209065551.1292545-1-dev@chrispinetinega.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxW6aQSn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3321C1F0092B;
+	Wed,  9 Dec 2026 06:56:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796799406;
+	bh=A9MOKrOirb9nx/VkJ5AXkQzW5yyOcjPcGvkzeFNs80c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JxW6aQSnXjOV6nayx7L+aOBUpd/6/hXSy66BZCKyOSINMKnVTiYLGZUHN7V8zrpCt
+	 jO1OzIUeAiIJtOm5n2xx+JPP2++iErhmgt4CMVRNRzsAa+DxeWFO3ZuFgPe0MRYaS9
+	 cfpGtVLBMGhUMd+1p43imGJLRDzmjqCjuvNE2RwNjxK3M/l/vmPHQuIk+c6tHOgkXk
+	 nWZOgoLJ5ppU3jst6mkzczczIjJfA7kqRw1xb3nBcVcauFOMQPxJXOK8q5IzSgI/XA
+	 1BlScs4ZJYnW5VyFhTc+YJmbe0E+HQPGt9Bb9q2qPmCb3iME8yyF5mmojpgCGV8EHG
+	 iRW0Pz0GU0wbQ==
+Date: Tue, 8 Dec 2026 22:56:44 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Lalit Maganti <lalitmaganti@gmail.com>
+Cc: arnaldo.melo@gmail.com, acme@kernel.org, irogers@google.com,
+	wusamuel@google.com, james.clark@linaro.org,
+	adrian.hunter@intel.com, linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf python: Accept events larger than union perf_event
+Message-ID: <axj7rCbPtqy-lafh@google.com>
+References: <20261018074528.974953-1-lalitmaganti@gmail.com>
+ <CAG2KctqPvou3A_EGiov9yZJrCWMmoEX-k4-Or-RGj_Cxdtc7Fg@mail.gmail.com>
+ <CAP-5=fX6aqHuaV5c+Kfk5iY7SWgXKu+kWX+ReQ4agqkHg89tUA@mail.gmail.com>
+ <BCA0C66E-7AF5-4368-AAE3-FB96B09712A6@gmail.com>
+ <20261207160600.1481471-1-lalitmaganti@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,158 +62,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: dev@chrispinetinega.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207160600.1481471-1-lalitmaganti@gmail.com>
 
-A char device bound to an rpmsg channel reuses the channel's default
-endpoint, and that endpoint stays bound when the last file is closed.
-rpmsg_ept_cb() keeps running and appends an skb to eptdev->queue for
-every message, with no limit. The queue is purged only on release, so
-nothing frees it while the device stays closed.
+Hello,
 
-An endpoint created through RPMSG_CREATE_EPT_IOCTL does not have this
-problem: it is destroyed on release, and messages sent to it while the
-device is closed are dropped by the bus.
+On Mon, Dec 07, 2026 at 04:06:00PM +0000, Lalit Maganti wrote:
+> On Mon, Nov 9, 2026 at 8:02 PM Arnaldo Melo <arnaldo.melo@gmail.com> wrote:
+> > I'll pick it for v7.4,
+> 
+> Hi Arnaldo,
+> 
+> Gentle ping on this one: I don't see it in perf-tools or perf-tools-next
+> yet.
 
-On a TI AM62x whose M4F core sends about four 64-byte messages a
-second, kernel memory that cannot be reclaimed grew by 2.2 MB in the
-10 minutes the reading process was stopped, about 850 bytes a message.
-At that rate a reader that is down for a day holds about 320 MB.
+I can pick it up to perf-tools-next then.
 
-Drop messages while eptdev->ept is NULL, as the bus already does for an
-endpoint that does not exist. This also drops a message that a
-transport delivers from inside rpmsg_create_ept(), before
-rpmsg_eptdev_open() sets eptdev->ept, which was queued until now. The
-device is not open yet at that point.
-
-Hold eptdev->queue_lock (irqsave) around the check and enqueue in
-rpmsg_ept_cb() and around updates to eptdev->ept, and purge the queue
-in rpmsg_eptdev_release() before releasing eptdev->ept_lock. This
-prevents an in-flight callback from enqueuing an skb after release has
-purged the queue, and prevents a concurrent open from racing with the
-purge. Release already discards whatever the last reader left unread,
-so delivery across a close is not something a reader can depend on
-today.
-
-Fixes: bc69d1066569 ("rpmsg: char: Introduce the "rpmsg-raw" channel")
-Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
----
-Changes in v3:
-- Drop the eptdev->default_ept condition, as Mathieu asked: check
-  eptdev->ept alone. A message that a transport delivers from inside
-  rpmsg_create_ept(), before rpmsg_eptdev_open() sets eptdev->ept, is
-  now dropped on a non-default endpoint too, where v2 still queued it.
-- Reword the comment in rpmsg_ept_cb() and the commit message to match.
-
-v2: https://lore.kernel.org/all/20261123191453.1172967-1-dev@chrispinetinega.com/
-v1: https://lore.kernel.org/all/20261115110040.363306-1-dev@chrispinetinega.com/
-
- drivers/rpmsg/rpmsg_char.c | 32 +++++++++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/rpmsg/rpmsg_char.c b/drivers/rpmsg/rpmsg_char.c
-index d8868faacdc3..fb03adac5fd8 100644
---- a/drivers/rpmsg/rpmsg_char.c
-+++ b/drivers/rpmsg/rpmsg_char.c
-@@ -77,6 +77,7 @@ struct rpmsg_eptdev {
- int rpmsg_chrdev_eptdev_destroy(struct device *dev, void *data)
- {
- 	struct rpmsg_eptdev *eptdev = dev_to_eptdev(dev);
-+	unsigned long flags;
- 
- 	mutex_lock(&eptdev->ept_lock);
- 	if (!eptdev->rpdev) {
-@@ -89,7 +90,9 @@ int rpmsg_chrdev_eptdev_destroy(struct device *dev, void *data)
- 		/* The default endpoint is released by the rpmsg core */
- 		if (!eptdev->default_ept)
- 			rpmsg_destroy_ept(eptdev->ept);
-+		spin_lock_irqsave(&eptdev->queue_lock, flags);
- 		eptdev->ept = NULL;
-+		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
- 	}
- 	mutex_unlock(&eptdev->ept_lock);
- 
-@@ -108,19 +111,32 @@ static int rpmsg_ept_cb(struct rpmsg_device *rpdev, void *buf, int len,
- {
- 	struct rpmsg_eptdev *eptdev = priv;
- 	struct sk_buff *skb;
-+	unsigned long flags;
- 
- 	if (!eptdev)
- 		return 0;
- 
-+	spin_lock_irqsave(&eptdev->queue_lock, flags);
-+	/*
-+	 * No file has the endpoint open. A channel's default endpoint stays
-+	 * bound while the device is closed, so this callback keeps running,
-+	 * and queuing now would grow the queue without limit until the device
-+	 * is opened again. Drop the message.
-+	 */
-+	if (!eptdev->ept) {
-+		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
-+		return 0;
-+	}
-+
- 	skb = alloc_skb(len, GFP_ATOMIC);
--	if (!skb)
-+	if (!skb) {
-+		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
- 		return -ENOMEM;
-+	}
- 
- 	skb_put_data(skb, buf, len);
--
--	spin_lock(&eptdev->queue_lock);
- 	skb_queue_tail(&eptdev->queue, skb);
--	spin_unlock(&eptdev->queue_lock);
-+	spin_unlock_irqrestore(&eptdev->queue_lock, flags);
- 
- 	/* wake up any blocking processes, waiting for new data */
- 	wake_up_interruptible(&eptdev->readq);
-@@ -149,6 +165,7 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
- 	struct rpmsg_endpoint *ept;
- 	struct rpmsg_device *rpdev = eptdev->rpdev;
- 	struct device *dev = &eptdev->dev;
-+	unsigned long flags;
- 
- 	mutex_lock(&eptdev->ept_lock);
- 	if (eptdev->ept) {
-@@ -180,7 +197,9 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
- 	}
- 
- 	ept->flow_cb = rpmsg_ept_flow_cb;
-+	spin_lock_irqsave(&eptdev->queue_lock, flags);
- 	eptdev->ept = ept;
-+	spin_unlock_irqrestore(&eptdev->queue_lock, flags);
- 	filp->private_data = eptdev;
- 	mutex_unlock(&eptdev->ept_lock);
- 
-@@ -191,19 +210,22 @@ static int rpmsg_eptdev_release(struct inode *inode, struct file *filp)
- {
- 	struct rpmsg_eptdev *eptdev = cdev_to_eptdev(inode->i_cdev);
- 	struct device *dev = &eptdev->dev;
-+	unsigned long flags;
- 
- 	/* Close the endpoint, if it's not already destroyed by the parent */
- 	mutex_lock(&eptdev->ept_lock);
- 	if (eptdev->ept) {
- 		if (!eptdev->default_ept)
- 			rpmsg_destroy_ept(eptdev->ept);
-+		spin_lock_irqsave(&eptdev->queue_lock, flags);
- 		eptdev->ept = NULL;
-+		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
- 	}
--	mutex_unlock(&eptdev->ept_lock);
- 	eptdev->remote_flow_updated = false;
- 
- 	/* Discard all SKBs */
- 	skb_queue_purge(&eptdev->queue);
-+	mutex_unlock(&eptdev->ept_lock);
- 
- 	put_device(dev);
- 
-
-base-commit: 965089d20d55154ccb9949dc6a8dc0e40ced067e
--- 
-2.53.0
+Thanks,
+Namhyung
 
