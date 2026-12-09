@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808247;
-	b=uQPkk1jTMKJv/1fqeCR/V23NUx/r8cXXbheeZG9ND9yjliU+EVz+UOjR2do5fIe/xZwR
-	 5sFUTX/OGLT5ECZXvEVvNeKrV5zWMTQ02ovvSr2npqbH0/XiKRKo6V10/l3H38Vc/ou2B
-	 vR5yndYMXyuxNaIMyPLMeMGN6ctt2qc71csP/3h/s0WTG78UmjkYqyxe366Aji0dGbgX8
-	 HGLpKnV2ek4ZqIgvfCTRp5EVxe6xjmKrZRMa57yW1ajCmhhlK5Wml6YkPp1OdimN06vk6
-	 7JRwpL4ilSFogfVSyH7d/KA2zB054u0JOOqbD4ee9Xy4cdtC2kQyy1HkJD02KbWj63Q==
+	t=1796808290;
+	b=vnN+3ZO+IgsyySWHT8LmvBwXFb9uMhURL4uAvPSRiNLu/F0LbgjbL5zyF11p6JKAT0AA
+	 fdAMzf4L5BAJjj7ioe+4Kko4ZZmKYbLZy0Orwdiby5nBIxrscknMuynAn2CUXG2mFM0Hr
+	 AF4wwFQ6IvN0qcYcEMZPrrT0BEuIukODBzRurReKZIgLAWZvmwFRXqoHc6hG5e745ZLe+
+	 JVb2CgKs+XbjmroItsSDRaEz7xUIk35SxtENu3lOcdUsyS0+o7vwaaub/xl05r41afEt/
+	 SKje0zvgUBcCwRWMveOn5UDnx57WEHCbVUk/K4c88I7BAnG7hjftx4PGTVhJdBrL2/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=475GpAh8Vf/GzPh8q/tpkd5RgH8GSo0mDbOW9O+6uwk=;
-	b=S+AIBNr/0wWKSFLefqvUB2ntPvtn5MbaNmvPMZ9qn1HU6+sfFM7j07M1h064AZdC+KPG
-	 8IbHUm7XAsSEC8XK+Yz+dzt6I81WrZSLsWGCZF9DXqekKfVYTk+de7UG6ltTIJDTj6zVs
-	 SAQf/kzHbaImo+ezM2RR9FnlmWGDobiV/Bcap34u6yeo3HqAFxcuQf8Y6/Lo0NcPU5gn+
-	 eJ75b20FXnOMGAxqjbjD+NgJcgcDZ0FDqqJiEBy0lOmJv7aupKH/Jn+yJFOu0kGNIwra9
-	 FCA7waFFKT+3SJQGqCVl2yfvnRgieULmQIxFYL9oi47IXKe5b5V1H08x3EPdDoCVfXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808290;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9wneIn9P8UttJyZmIPBVFfhGkKGz/4wb2WeAUzDBoB8=;
+	b=2BFLySdu2CTHPpipUTTYpZSFNQocgtDEYrcAUuG7U+LiuFhtfeG5s1l2DcfYTCyIQx3c
+	 BF+c9mKJ2bouSFtxNegdo3pyJkcQGzCMxJgEr7StPMa6Jb0ZRnM937ZAVcnpvtwjqqYTu
+	 dhJr3EmobGuZow7ZQVrD+OLxcZm5IhJ5iI2E28O9pq2fec3Stb+p1DP4Vn/K7kFuHxupi
+	 ANgW5GPYsYNGzqPDhlK7vpGxbJcvDHHfWMQLQJN+62xq+evdy3DbjwMl1xt49qZw/ZZCH
+	 7H578UHJPPzjG2PT+oFHjr958KNgWYjcAz4d5PXHtcCKi/w10OBOtXn635oSEbIDhjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hkseM6Ed;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aewbzkba;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0338606A338
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0338606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB206606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:24:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hkseM6Ed
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso15851485e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:24:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796808245; x=1797413045; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=475GpAh8Vf/GzPh8q/tpkd5RgH8GSo0mDbOW9O+6uwk=;
-        b=hkseM6Ed96IGScKgGEwspqww3CeBJGH5BZjfmBRb5mGJsUF3SPer1wFAVLQkZdYAqh
-         0Y91uiDMn1eGK0S05rEC5MgJuU+M3lLWChKNysuSYsFSD5piirzao6SD7nt+a6ex7gVS
-         Liy3rIGgN5wsX9U/DwoTooYK63s9s2ROq6EpvX2HFF5tNa3k4wpEmk0kQMW285B1hQpR
-         QGkBvUWVdvs4cHqsn02ck+mgvJ30A1G5qd5hQ4TN/bJz0pjpmt5C1WV7zYYHsvBtznah
-         JoOA1j3WS4z9bKheuAOU0YVxyoomAUv9BrKDH1yKr/2wJk6KdgqbebwaePL75tYVVTQI
-         E+rA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808245; x=1797413045;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=475GpAh8Vf/GzPh8q/tpkd5RgH8GSo0mDbOW9O+6uwk=;
-        b=u+IZLo9oPQWddtCPqLgqinssDdwo7ug9yebbpB/sDhtWKXfjQIVrjSgqEb6Wz6KQQK
-         0d1GioNUB2pye6YZzCLTAV1wLKVJ79L7IwLYi1G31Jy68ggFA4CrFyfUHGfMEvL7p5cb
-         /7wau95oAUNCzz8dIdlO1fO/Z4uZpzBN6i9Cfidb7ag03S7vERubnIai98R0cnmb2+VI
-         yOKkaotacQFFE7N7Do45N69pKUy/SJ3yoiU4SxdUsePvsSOkNDRIGAZHrqyKm54WbKFb
-         Ob23xVDdHQfDloJRZKgE8h0wHipcQJ4mXsZMQZhXfcsd2aDG1gS79Kpt2VguFjoKF3J2
-         zQow==
-X-Forwarded-Encrypted: i=1; AL+hErGNh+qfLPC+bE1arfaeO8Q+gEr+dovVWj26+NNs2012AZPNYdaDfQFa4tGlJrAWb8D+OpxbczLmqLn5gtI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zNxG4/21M/tenStxPQj3zgCOcW2I2e445G3e9N4ACQxigBXEY
-	Na/4r1G/OF2veR+Y3fg18nWjZ+IAvdb0SAY5iNALs4Q6ZJepUdf0IkPu
-X-Gm-Gg: AZFdTZfbuMFc66JW5LryZA2rymS8GTKmTpoqSwijO9nOsJHwiyxfL6HavIj12M6q3Zm
-	vYRcDYA/k0ApWNoVJICvCKT482ajMiI1pyVT4yOSQ9J4fm0sEeZOlubPSjDLPdrj3+V+3ykRXMY
-	uoG7ygZvGezqQfnmWs1PygRrw501ToUBIbck33DlfwVmgPq+SqwNpzNiay/JZyqLkMfT9k5D0M9
-	bCWq5Vo1nF69Eq9BmasB4X6pr5Zq3vMLjHxgC38b9iRVc2JViq7dv4Tq8ERLGCC5UEDJsANq0Qf
-	EoPy39TeXV0K2/E5WZEt6KKtB9QEywSEyTxjr06Jl8a6U5NjBA+05nn3i+MMLjCsmYEtCkkxW84
-	zt3fDdXtCMa8Z0usxklndT7sbi7/WzqjkVEEcyv6sSTE7zNyJQpCn+fvcH4fQmekVc1OL0PiYjR
-	KKjwqZLwd7QzbYXNJydYkkJAxhCEbV3VDVJXcsUm5X8VEiLaSJCdpJbScXucLGHu4jT6bqNtvc0
-	8A0l+N/dAtXQb0k+cBWL1iTZRJZFGR4oT5Do0lhSc3btx9dTRtVHH3whJxqNCfP4/NPbsn4DWQL
-	e7e1tXPpfOiejQaKbvIlpSNq34jK0VM/P9Azou3Gu12i3y2s0QoDt8wJGzl9wiNDZw3aHogAuTY
-	B
-X-Received: by 2002:a05:600c:198a:b0:4bc:78e:3a81 with SMTP id 5b1f17b1804b1-4bc0ed0dd74mr34720085e9.3.1796808245012;
-        Wed, 09 Dec 2026 01:24:05 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0edc66a1sm32988415e9.2.2026.12.09.01.24.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 01:24:04 -0800 (PST)
-Message-ID: <6c69d72c-9dd5-48a9-8b68-09f37c95eaaa@gmail.com>
-Date: Wed, 9 Dec 2026 10:24:01 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aewbzkba
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7BC1F00936;
+	Wed,  9 Dec 2026 09:24:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796808289;
+	bh=9wneIn9P8UttJyZmIPBVFfhGkKGz/4wb2WeAUzDBoB8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Aewbzkba2a2cMTwr9Cchms4FFoJTot4bn8YIDGOlYpBz5VlFDsiyEHht6IMeXmgB5
+	 M3qQcXbpU1CjYgpp9OO5efrc2yVYoO31Hlt25UikFFhiUR+40EJ1Kgx5dWIiL3y1RM
+	 iBrNdI4P5kKcbS6CPHsUSz4konoj8EoPOn1zFcgI5ZU9IMaUf8hEmjmYKlMxh0Zec1
+	 csWNtD8sLVZqIO083kActUYUvRu8UCrnbSga5UR9lCEmSdsI0G3Y5EmBm/gcW+j0w3
+	 9WnbI0BrqMnwWIE+B47SAvHDcKUqz+ESPdG4YEKfAmKtMGmQWhaMEizr3wK4EvWjY3
+	 vykSCE6AIssAA==
+Message-ID: <167fcbcb-6e88-4aff-9b10-02f25417de7e@kernel.org>
+Date: Wed, 9 Dec 2026 10:24:44 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,91 +52,72 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 27/33] mm/hugetlb: don't unshare PMDs without PMD table
- sharing
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
+Subject: Re: [PATCH 2/2] mm: Don't over-/underflow lazy mmu mode counters
+To: Juergen Gross <jgross@suse.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org
+Cc: m.v.b@runbox.com, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>
+References: <20261208090342.2546852-1-jgross@suse.com>
+ <20261208090342.2546852-3-jgross@suse.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261208090342.2546852-3-jgross@suse.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/8/26 3:50 PM, David Hildenbrand (Arm) wrote:
-> When we split a hugetlb VMA, __split_vma() calls hugetlb_split()
-> between vma_prepare() and vma_complete(), and hugetlb_split() unshares
-> PMD tables in the PUD_SIZE interval surrounding the split address. When
-> we register a hugetlb VMA with userfaultfd, hugetlb_unshare_all_pmds()
-> unshares PMD tables in all PUD_SIZE intervals that the VMA fully covers.
-> 
-> However, on ARM and PA-RISC, vma_prepare() takes flush_dcache_mmap_lock(),
-> which is xa_lock_irq(), and hugetlb_unshare_pmds() calls
-> mmu_notifier_invalidate_range_start(), which might sleep. On s390, user
-> space can make ALIGN(vma->vm_start, PUD_SIZE) in hugetlb_unshare_all_pmds()
-> overflow to 0.
-> 
-> None of these architectures supports PMD table sharing, so there is
-> nothing to unshare in the first place.
-> 
-> Consequently, splitting a large shared hugetlb VMA on ARM or PA-RISC
-> might sleep in atomic context, and registering a hugetlb VMA in the
-> topmost PUD_SIZE interval with userfaultfd on s390x stalls for a long
-> time with locks held. It doesn't make any sense to try unsharing.
-> 
-> Let's fix it by returning early from hugetlb_unshare_pmds() if PMD table
-> sharing is not supported.
-> 
-> This has medium urgency, as unprivileged user space can stall the system
-> for a long time on s390x.
-> 
-> Fixes: 081056dc00a2 ("mm/hugetlb: unshare page tables during VMA split, not before")
-> Fixes: 809cbe72ace8 ("mm/hugetlb: disable PMD sharing for UFFD missing mode")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On 12/8/26 10:03, Juergen Gross wrote:
+> Avoid an over- or underflow of a lazy mmu mode counter (enable_count
+> or pause_count).
 
-LGTM:
-
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Something is already fundamentally flawed once we reach that scenario. Why
+should we bother about clamping and then only doing a VM_WARN?
 
 -- 
-cheers,
-jose a. p-a
+Cheers,
+
+David
