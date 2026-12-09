@@ -1,105 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796795840;
-	b=cRAfZ557abj7i5sX+MZUuaV5vhv6/bQ5frI3r41LdgjLsqINDz7atFDqpBpzvrqWWc5/
-	 MCe5E0r2QsZ/foA9dq3M3NBwa98gvfare0Tg3pg57rNpavM6ShxSiW9fXSEFxifgZyFKD
-	 0fSzuNGcV/CmfIG7HayzFvEaTmy8ujgeUEsa78aQ/8d4s2wr+2TpPyoKqHNaLYPWmee/N
-	 xojaMTfifKZrB9sompz0s5zob8s3S3hWc/BQhmjawhvhz/GMGuvD12RnTPpEd/tW+UuZ1
-	 vwGsfbViTcjqU1OzNs1zL7xaPhyBVkUw+A+3Qk+55gImvF7RuyA/zXry7EMH24PIW4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795840;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cMJvskqcsXXjA907ScETsQO3DSfYHjPDPopku+smUNs=;
-	b=BWf7rwDkGR84tar5CcLv0FkA7OtU3G8oE0sb+vexNXceQHbwNXqh4q9Wz1d1z12vbg5r
-	 /oJYZsGJMwvLog/zWmZLDehFxmhiPV5s4sBxVKloLdAOem1uno6+kkk8QPzORKIWIsSDt
-	 dS0UlatD0TTs5H9rqIL58hFev389ZR5txG2NkB+eoJj3L9C7KUMbCvmG5M0+Cfim4tJTN
-	 I0xy7tNZowsec/h5ou7gnenSzbRLTBnO9peamgK8zwOyJsKmOHnMRFjXGWnYugvziI1vF
-	 R3jW08ZQGr1vwqXi9Uc5Uqhu2R4fLwUoK+95ApPaY8rfCRc7BeezFv77HecliN1GhMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gw2yuO8Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.17
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013017.outbound.protection.outlook.com [40.107.201.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796795864;
+	b=pmzFhf+8H49cS9GdzSzh2QfgjwQnWIPIy1LQS6g2NEKnXgp0dG3Fhpm78evY8u99HLCi
+	 HFHZjfUoqSlQWPr8/xqP02t2190jmsJOAffIKE/LiCYzrlVFs1P4shwOP50T0dU9auYgp
+	 gXa4Tyfxha16kFK5lSWZd+VE3biZsK6RUAUG3Ra2CczYhNRpBBK2AXe4OxrdOMUjMR8Hh
+	 pcbDAnupq0HP5yMa5JBMPU44gtKLbRiUbjclSwDLIhGOpXyd1da1eAhrmbQN3bDc1kQDo
+	 DGrQWHLz6aGAMZN0ieGWvN4uO9Mb3uxAMoyL+0+1Paq+nPfca8COSLS3ThV22B09EqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795864;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
+	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Mw829ranpnbIgnfpz03/LtUcPqoZa2HsMvgmAYXnJkI=;
+	b=YwnT6EFyJOFk6u1reFY7IUlsfnNZ0h4p0HPVGGXjCWPH7wZB3f1cu5hBrzm98+/esg3I
+	 XzMv0x2woR32S2Mfpguv9JYdaD3UuDTxHNMY5KHMIr5gtFjA2CiE87cph/Zg3RuyPshRv
+	 uxQNGZFXzLJO5aEP10oTw65bpWgASlHErIduBUORL6XsbHwVRsgh1VHqPb/TiCfHaOuvR
+	 W7d5enOVSL0FXE2JeAitYI8GFFhTQHHTFohfTKHqmmimY4N+w3FP46BEfv2o3uUR04E7z
+	 ttTvlmKX43cDm9NTMllf4mhmO+9MtFDoqA3ESN1xKULUIQAv8zCyfU80d8HxoB/IQmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550BC606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 05:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 550BC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gw2yuO8Y
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IijnusXkb4/u6LlD1GquQOAbIQDS8HNT+mGHiPJtU6QbDadgO4NCrFj66gavp2PaPUt0DygLRturW5lnaS1XLwOz+1zqInGQWGYgzoY4DveYbuepg1P2HM2JiyEqAFrWcnonxqHTI+1Iw4iG/J1pL5VQO3Y/yZ1S4DDrGHDUL15u01cLToGsfJMF7qjLrJ6agu4yQ8k92zdMNYUjh/NEYS9RKHWzKQV+F//HKi0U9RM+QFCRe74EQYbXUBqTT+tqLfxOA7U8lNBKISPID4c5kAUUAhxJQ31e9D66Skt1JxHdpBzt+R1qrAGfLmKAbDjS6r6x/vyIAOqVrVCUDA+hfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cMJvskqcsXXjA907ScETsQO3DSfYHjPDPopku+smUNs=;
- b=cGBWB2/yFi8FabxyJTXfiG8f7WWEE3EKnXb92SHj2ewJDsqNCRjoG0kiGUQgXYhTORJXXUorWxcsb9NAqGPHVIGyNwiH7nQRbp4YpeZNDPFeVw0Yp1prDx8ftxzLBY3m8kC0Pm8zg5f6mjNPi2NSOaIOwaQoi8ZiPYZpmhURGcYHZ+dzk3LYnJAG6otGQT71i4b60m5EyTe6qnshFIj4KrqWf3ubGX8QOjEcuaOlRrfqDsizUhkC5Vpmff3Ed1CoyrAhDuagu+WP1qZ8Oqvh2s0u4CV+GJzMxn0xDlyCIHmmqEmsasYkUzkcbI0eFyx6awDfFlLcyYtEQJ3lsjL8Dw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=alien8.de smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cMJvskqcsXXjA907ScETsQO3DSfYHjPDPopku+smUNs=;
- b=gw2yuO8YoyxRFTqVfKKUfRTkuCXJ/aBpXnjMnUNKKdXbKKXonPJ8VBh/de282WowWexYciT4l3/d2YnTcCxDw/5PaY4PYfL6Qv5hNbeb006CEWXmBACqcnKCjGIs4AcDVKzdXPWrrWbWbJcrKczm1KxLLw+05AhB0FZ96jhC7ho=
-Received: from BYAPR05CA0016.namprd05.prod.outlook.com (2603:10b6:a03:74::26)
- by MN2PR12MB4093.namprd12.prod.outlook.com (2603:10b6:208:198::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 05:57:16 +0000
-Received: from CO1PEPF00018866.namprd03.prod.outlook.com
- (2603:10b6:a03:74:cafe::61) by BYAPR05CA0016.outlook.office365.com
- (2603:10b6:a03:74::26) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 05:57:15 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CO1PEPF00018866.mail.protection.outlook.com (10.167.249.150) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:57:15 +0000
-Received: from gomati.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 23:57:09 -0600
-From: Nikunj A Dadhania <nikunj@amd.com>
-To: <bp@alien8.de>
-CC: <ashish.kalra@amd.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<joro@8bytes.org>, <kh05ifr4nd98@gmail.com>, <linux-coco@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <mingo@redhat.com>, <nikunj@amd.com>,
-	<tglx@kernel.org>, <thomas.lendacky@amd.com>, <x86@kernel.org>
-Subject: [PATCH 2/3] x86/sev: Fix the #VC I/O permission check for iopl(3)
-Date: Wed, 9 Dec 2026 05:56:15 +0000
-Message-ID: <20261209055616.84011-3-nikunj@amd.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209055616.84011-1-nikunj@amd.com>
-References: <20261209043248.GGaxjZ8EjX_Z2wtNyw@fat_crate.local>
- <20261209055616.84011-1-nikunj@amd.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77F6606A320;
+	Wed,  9 Dec 2026 05:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B77F6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.259298-0.0259674-0.714735;FP=12426293407859246267|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=16;RT=16;SR=0;TI=SMTPD_---.kJoq4kH_1796795855;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJoq4kH_1796795855 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 13:57:37 +0800
+Subject: Re: [PATCH v4 06/31] u64_stats: Make the update helpers used by BPF
+ __always_inline
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+ peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
+ kernel-team@meta.com, Ingo Molnar <mingo@redhat.com>,
+ Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ bpf@vger.kernel.org
+References: <20261208212023.2149318-1-song@kernel.org>
+ <20261208212023.2149318-7-song@kernel.org>
+From: Li kunyu <likunyu@open-hieco.net>
+Message-ID: <3cb39f2b-ee52-01a4-5b1d-ec9b6806f662@open-hieco.net>
+Date: Wed, 9 Dec 2026 13:57:43 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.14.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,79 +60,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018866:EE_|MN2PR12MB4093:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9436c696-f54d-49c4-7ea3-08df55b9470c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|36860700016|82310400026|18002099003|22082099003|10067099003|56012099006|261026140227099003|261028144727099003|261021121427099003|261026121527099003|261022105027099003|261102123227099003|261009223027099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	Z/odv611DBxGJmIExuwtLIYiNAdQNgFlPqMYgRduGQvEbUTGy5rMwssC9DbPCLSBPNjF0UHQq8McP/G5bXxj1SMzS6suT7SNn4ILLoonSKdyNOOxFPrmpupcNa7A6ZKGZxUFnWHSEwK3eNuDYqaFxsmTqpvIfGyJFaUClAvnEV6ajKWGuxp8phPsDh+eAFOrhNBKxTdr4U73nrKSJAgsVvD5RNzzjbrzR0KfLOX9vsUufFQhKfwPxhbMygH5evJAeY1BoJhvBY0De01Y57QACNECUVEnHXV5ofPfO+Af8Jnydmg3lmE27SCX4Sn+L3hwJ57G442FAfZXEMMvL4BKOkd8oYESaFiorv8GYOUhedvwR41iONQl4DWGgJUiVMMzBkCCTtdfeG/P6KYwDICMYu+QYWBxTWHPGk1KtJHEBzMy2zvjQ8ZnTh6EU9F/FyUqj3ff+5VqGbkI7dyf/4kHmQ+Bpceq8yfJEXXUFYum1ZT7WuXDoFpXS5PZeowR7PiCTtv9oG2ybJEmzi7Wc4qKGJuMUdjvh3Z3+1RiU+S5jgRLktTwiOKZiN/hX35pQebpxn1b9V5m4Gs9L+r2AQRApqwmSP6JwUTFKrTrx5OBp6CeBfXtOIoCYObZicXK7D3QM4lOk4mG2Nh3M78rC9CMD+MfyQf/ZgFOG3Iy96BPnJI67pacIMG14bC4kc2uVQVa
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(36860700016)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	H+yV6+oUHCXYv83jGy5rkqFn4L6d9qn2EnA4F1F0oJuvGDH833BgD0bI/j8mIcTYd/vUdqrYrV4ztS5H1vwu7WZZDri6PXuJm+kziloJQpjsSgYtgZQyNxdDBInRpSm9MflEcCM694VIZbemQRIZvj2DgF3zcMfnyTHRmrsT9cOfyRcJUxiFmudA59YuMyIQzmiN5r7ffWCOydK/pHscbZpnbXRWLXVMesp+7ggWHLDVrNr7GZ7OqQdyaBJhc+DQvtJwMRVDF3g3fT7Sel+gfnl5h/Q5iyhxv10wI9gap6gGtr4OL2UwCgWfmFRfxUPuSu2oEgBsAYE66qCQnrKtsVEVdMXSCVNYl3wPDztSwsfakv5K80dRNKfWjCq2f5O6mRsW70ociZpLrL/vTgHubvLXTRznOKPxRUN3W7BGJ5TWMl6ZIAfFWdv12JcngOyy
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:57:15.7817
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9436c696-f54d-49c4-7ea3-08df55b9470c
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00018866.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4093
+In-Reply-To: <20261208212023.2149318-7-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-The #VC handler examines the I/O bitmap of the task before it emulates
-a port access from user space. If the task has no I/O bitmap, the
-handler sends a #GP to the task.
 
-iopl(3) does not allocate an I/O bitmap. It sets thread.iopl_emul to 3,
-and the TSS then permits access to all ports. Only ioperm() allocates
-the I/O bitmap.
 
-Thus, after iopl(3), the CPU permits the port access, but the #VC
-handler finds no I/O bitmap and stops the task with SIGSEGV. The same
-program operates correctly in a guest without SEV-ES and on bare metal.
+On 2026/12/9 5:19, Song Liu wrote:
+> bpf_prog_inc_misses_counter() is notrace because it runs when a BPF
+> program was not run due to recursion. If it could call traced code, an
+> fentry program attached to that code would recurse forever. It calls
+> u64_stats_update_begin_irqsave(), u64_stats_inc() and
+> u64_stats_update_end_irqrestore(). The BPF trampoline calls
+> u64_stats_add() and u64_stats_inc() from __update_prog_stats() in the
+> same way. These are plain inline helpers, so an out-of-line copy is
+> untraced only because inline implies notrace.
+> 
+> Make these helpers, and the __u64_stats_*() helpers they call,
+> __always_inline, which implies notrace. On 32-bit, the update helpers
+> take a seqcount, so do the same for the seqcount write helpers and the
+> seqcount_t property helpers they use. On 64-bit, they use local64_t;
+> the local_t helpers that this ends up in are handled in separate
+> patches. No functional change.
 
-iopl() is deprecated, but x86-64 continues to support it when
-CONFIG_X86_IOPL_IOPERM is set.
+Reviewed-by: Li kunyu <likunyu@open-hieco.net>
 
-Permit the port access when thread.iopl_emul is 3.
+> 
+> Cc: Ingo Molnar <mingo@redhat.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Boqun Feng <boqun@kernel.org>
+> Cc: bpf@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
+> ---
+>  include/linux/seqlock.h        | 16 ++++++++--------
+>  include/linux/u64_stats_sync.h | 30 +++++++++++++++---------------
+>  2 files changed, 23 insertions(+), 23 deletions(-)
+> 
+> diff --git a/include/linux/seqlock.h b/include/linux/seqlock.h
+> index f865491c4f2c..b220a3002ea6 100644
+> --- a/include/linux/seqlock.h
+> +++ b/include/linux/seqlock.h
+> @@ -197,7 +197,7 @@ __seqprop_##lockname##_assert(const seqcount_##lockname##_t *s)		\
+>   * __seqprop() for seqcount_t
+>   */
+>  
+> -static inline seqcount_t *__seqprop_ptr(seqcount_t *s)
+> +static __always_inline seqcount_t *__seqprop_ptr(seqcount_t *s)
+>  {
+>  	return s;
+>  }
+> @@ -212,12 +212,12 @@ static inline unsigned __seqprop_sequence(const seqcount_t *s)
+>  	return smp_load_acquire(&s->sequence);
+>  }
+>  
+> -static inline bool __seqprop_preemptible(const seqcount_t *s)
+> +static __always_inline bool __seqprop_preemptible(const seqcount_t *s)
+>  {
+>  	return false;
+>  }
+>  
+> -static inline void __seqprop_assert(const seqcount_t *s)
+> +static __always_inline void __seqprop_assert(const seqcount_t *s)
+>  {
+>  	lockdep_assert_preemption_disabled();
+>  }
+> @@ -426,7 +426,7 @@ do {									\
+>  	do_raw_write_seqcount_begin(seqprop_ptr(s));			\
+>  } while (0)
+>  
+> -static inline void do_raw_write_seqcount_begin(seqcount_t *s)
+> +static __always_inline void do_raw_write_seqcount_begin(seqcount_t *s)
+>  {
+>  	kcsan_nestable_atomic_begin();
+>  	s->sequence++;
+> @@ -447,7 +447,7 @@ do {									\
+>  		preempt_enable();					\
+>  } while (0)
+>  
+> -static inline void do_raw_write_seqcount_end(seqcount_t *s)
+> +static __always_inline void do_raw_write_seqcount_end(seqcount_t *s)
+>  {
+>  	smp_wmb();
+>  	s->sequence++;
+> @@ -473,7 +473,7 @@ do {									\
+>  	do_write_seqcount_begin_nested(seqprop_ptr(s), subclass);	\
+>  } while (0)
+>  
+> -static inline void do_write_seqcount_begin_nested(seqcount_t *s, int subclass)
+> +static __always_inline void do_write_seqcount_begin_nested(seqcount_t *s, int subclass)
+>  {
+>  	seqcount_acquire(&s->dep_map, subclass, 0, _RET_IP_);
+>  	do_raw_write_seqcount_begin(s);
+> @@ -499,7 +499,7 @@ do {									\
+>  	do_write_seqcount_begin(seqprop_ptr(s));			\
+>  } while (0)
+>  
+> -static inline void do_write_seqcount_begin(seqcount_t *s)
+> +static __always_inline void do_write_seqcount_begin(seqcount_t *s)
+>  {
+>  	do_write_seqcount_begin_nested(s, 0);
+>  }
+> @@ -519,7 +519,7 @@ do {									\
+>  		preempt_enable();					\
+>  } while (0)
+>  
+> -static inline void do_write_seqcount_end(seqcount_t *s)
+> +static __always_inline void do_write_seqcount_end(seqcount_t *s)
+>  {
+>  	seqcount_release(&s->dep_map, _RET_IP_);
+>  	do_raw_write_seqcount_end(s);
+> diff --git a/include/linux/u64_stats_sync.h b/include/linux/u64_stats_sync.h
+> index f47cf4d78ad7..61d39dc0efc0 100644
+> --- a/include/linux/u64_stats_sync.h
+> +++ b/include/linux/u64_stats_sync.h
+> @@ -92,7 +92,7 @@ static inline void u64_stats_set(u64_stats_t *p, u64 val)
+>  	local64_set(&p->v, val);
+>  }
+>  
+> -static inline void u64_stats_add(u64_stats_t *p, unsigned long val)
+> +static __always_inline void u64_stats_add(u64_stats_t *p, unsigned long val)
+>  {
+>  	local64_add(val, &p->v);
+>  }
+> @@ -102,16 +102,16 @@ static inline void u64_stats_sub(u64_stats_t *p, s64 val)
+>  	local64_sub(val, &p->v);
+>  }
+>  
+> -static inline void u64_stats_inc(u64_stats_t *p)
+> +static __always_inline void u64_stats_inc(u64_stats_t *p)
+>  {
+>  	local64_inc(&p->v);
+>  }
+>  
+>  static inline void u64_stats_init(struct u64_stats_sync *syncp) { }
+> -static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp) { }
+> -static inline void __u64_stats_update_end(struct u64_stats_sync *syncp) { }
+> -static inline unsigned long __u64_stats_irqsave(void) { return 0; }
+> -static inline void __u64_stats_irqrestore(unsigned long flags) { }
+> +static __always_inline void __u64_stats_update_begin(struct u64_stats_sync *syncp) { }
+> +static __always_inline void __u64_stats_update_end(struct u64_stats_sync *syncp) { }
+> +static __always_inline unsigned long __u64_stats_irqsave(void) { return 0; }
+> +static __always_inline void __u64_stats_irqrestore(unsigned long flags) { }
+>  static inline unsigned int __u64_stats_fetch_begin(const struct u64_stats_sync *syncp)
+>  {
+>  	return 0;
+> @@ -145,7 +145,7 @@ static inline void u64_stats_set(u64_stats_t *p, u64 val)
+>  	p->v = val;
+>  }
+>  
+> -static inline void u64_stats_add(u64_stats_t *p, unsigned long val)
+> +static __always_inline void u64_stats_add(u64_stats_t *p, unsigned long val)
+>  {
+>  	p->v += val;
+>  }
+> @@ -155,7 +155,7 @@ static inline void u64_stats_sub(u64_stats_t *p, s64 val)
+>  	p->v -= val;
+>  }
+>  
+> -static inline void u64_stats_inc(u64_stats_t *p)
+> +static __always_inline void u64_stats_inc(u64_stats_t *p)
+>  {
+>  	p->v++;
+>  }
+> @@ -166,19 +166,19 @@ static inline void u64_stats_inc(u64_stats_t *p)
+>  		seqcount_init(&__s->seq);		\
+>  	} while (0)
+>  
+> -static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
+> +static __always_inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
+>  {
+>  	preempt_disable_nested();
+>  	write_seqcount_begin(&syncp->seq);
+>  }
+>  
+> -static inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
+> +static __always_inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
+>  {
+>  	write_seqcount_end(&syncp->seq);
+>  	preempt_enable_nested();
+>  }
+>  
+> -static inline unsigned long __u64_stats_irqsave(void)
+> +static __always_inline unsigned long __u64_stats_irqsave(void)
+>  {
+>  	unsigned long flags;
+>  
+> @@ -186,7 +186,7 @@ static inline unsigned long __u64_stats_irqsave(void)
+>  	return flags;
+>  }
+>  
+> -static inline void __u64_stats_irqrestore(unsigned long flags)
+> +static __always_inline void __u64_stats_irqrestore(unsigned long flags)
+>  {
+>  	local_irq_restore(flags);
+>  }
+> @@ -213,7 +213,7 @@ static inline void u64_stats_update_end(struct u64_stats_sync *syncp)
+>  	__u64_stats_update_end(syncp);
+>  }
+>  
+> -static inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync *syncp)
+> +static __always_inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync *syncp)
+>  {
+>  	unsigned long flags = __u64_stats_irqsave();
+>  
+> @@ -221,8 +221,8 @@ static inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync
+>  	return flags;
+>  }
+>  
+> -static inline void u64_stats_update_end_irqrestore(struct u64_stats_sync *syncp,
+> -						   unsigned long flags)
+> +static __always_inline void u64_stats_update_end_irqrestore(struct u64_stats_sync *syncp,
+> +							    unsigned long flags)
+>  {
+>  	__u64_stats_update_end(syncp);
+>  	__u64_stats_irqrestore(flags);
+> 
 
-The iopl selftest (tools/testing/selftests/x86/iopl.c) fails in an
-SEV-SNP guest without this change ("outb to 0x80 failed") and passes
-with it.
-
-Fixes: b9cb9c45583b ("x86/sev: Check IOBM for IOIO exceptions from user-space")
-Signed-off-by: Nikunj A Dadhania <nikunj@amd.com>
----
- arch/x86/coco/sev/vc-handle.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/x86/coco/sev/vc-handle.c b/arch/x86/coco/sev/vc-handle.c
-index 0daba067ebbd6..1b38c5f77db6d 100644
---- a/arch/x86/coco/sev/vc-handle.c
-+++ b/arch/x86/coco/sev/vc-handle.c
-@@ -80,6 +80,10 @@ static enum es_result vc_ioio_check(struct es_em_ctxt *ctxt, u16 port, size_t si
- 		struct io_bitmap *iobm = t->io_bitmap;
- 		size_t idx;
- 
-+		/* iopl(3) grants access to all ports without allocating a bitmap */
-+		if (t->iopl_emul == 3)
-+			return ES_OK;
-+
- 		if (!iobm)
- 			goto fault;
- 
 -- 
-2.53.0
-
+thanks,
+kunyu
