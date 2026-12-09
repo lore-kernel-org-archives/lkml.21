@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808290;
-	b=vnN+3ZO+IgsyySWHT8LmvBwXFb9uMhURL4uAvPSRiNLu/F0LbgjbL5zyF11p6JKAT0AA
-	 fdAMzf4L5BAJjj7ioe+4Kko4ZZmKYbLZy0Orwdiby5nBIxrscknMuynAn2CUXG2mFM0Hr
-	 AF4wwFQ6IvN0qcYcEMZPrrT0BEuIukODBzRurReKZIgLAWZvmwFRXqoHc6hG5e745ZLe+
-	 JVb2CgKs+XbjmroItsSDRaEz7xUIk35SxtENu3lOcdUsyS0+o7vwaaub/xl05r41afEt/
-	 SKje0zvgUBcCwRWMveOn5UDnx57WEHCbVUk/K4c88I7BAnG7hjftx4PGTVhJdBrL2/w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808290;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9wneIn9P8UttJyZmIPBVFfhGkKGz/4wb2WeAUzDBoB8=;
-	b=2BFLySdu2CTHPpipUTTYpZSFNQocgtDEYrcAUuG7U+LiuFhtfeG5s1l2DcfYTCyIQx3c
-	 BF+c9mKJ2bouSFtxNegdo3pyJkcQGzCMxJgEr7StPMa6Jb0ZRnM937ZAVcnpvtwjqqYTu
-	 dhJr3EmobGuZow7ZQVrD+OLxcZm5IhJ5iI2E28O9pq2fec3Stb+p1DP4Vn/K7kFuHxupi
-	 ANgW5GPYsYNGzqPDhlK7vpGxbJcvDHHfWMQLQJN+62xq+evdy3DbjwMl1xt49qZw/ZZCH
-	 7H578UHJPPzjG2PT+oFHjr958KNgWYjcAz4d5PXHtcCKi/w10OBOtXn635oSEbIDhjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aewbzkba;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796808295;
+	b=FhASCFGmbztalj/R/LtUxpm3VcmAb4gTHlJbJjL7SfONnFZ7G47kqRy64rvlHO6aCEb9
+	 Ixiye0hlRW50EKK0B0ZXBdq1d514Mh8ccTFRHekZEE2a5zebp2BYAxHFh9HhQ9LUMnjwo
+	 R23s5GogiCWL6yvAStZVj9PpK6QgkSAOhiFNw+IsIer55t8+og+JSOc8jNdlm3ERDnK1h
+	 h27MWBWCqbmMWAuGoWEduRCuouTmOv8nFhCRAqHehXNHYzmM5p70ceSfXd8VsRYyHVGhC
+	 7ou4G8/cJJNXWrOfYSpnsOeb7BS2/dNwaSECIB2dBbqXw9wbBH3dHh+xUVv8+tBzMag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808295;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=zGSy6v8uT2TYc4kfpt2XDoOq3xAEWSBjLppBfU1N7Zs=;
+	b=hRlQ2u3oambXojIMUaFjhPNvkG947ClNeLtwC4zm9hb8oZ9cvuo+cZMbCa2RaCWsUoCv
+	 wrJCvVNfVXK3JUWlt39Sj2oyQC4t6AksrEqeJijTt0ivExhbfAVuJ7ogDeRXE2do2ljBR
+	 O78GImoLxgFXf68aAvcod1tgtRchDOFYvJscvFsqFPbDE5nz3WPZ0E1xuOBQxADU0LrMn
+	 bHiWASooapShhuRbMI7Xs/vUeD9HLUuLEPUu+aRVi9v8npK6QvIhNIz8XtdnK/6cZHU6Y
+	 IaCOs/DOaOFHFFPMmL7dtyLZQjJq7Y4aXnv5OTQQ/YhnIS2/1Anal9AUKPSELrKAYpw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AKn97ue1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB206606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B59606A334;
+	Wed,  9 Dec 2026 09:24:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B59606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aewbzkba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7BC1F00936;
-	Wed,  9 Dec 2026 09:24:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808289;
-	bh=9wneIn9P8UttJyZmIPBVFfhGkKGz/4wb2WeAUzDBoB8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Aewbzkba2a2cMTwr9Cchms4FFoJTot4bn8YIDGOlYpBz5VlFDsiyEHht6IMeXmgB5
-	 M3qQcXbpU1CjYgpp9OO5efrc2yVYoO31Hlt25UikFFhiUR+40EJ1Kgx5dWIiL3y1RM
-	 iBrNdI4P5kKcbS6CPHsUSz4konoj8EoPOn1zFcgI5ZU9IMaUf8hEmjmYKlMxh0Zec1
-	 csWNtD8sLVZqIO083kActUYUvRu8UCrnbSga5UR9lCEmSdsI0G3Y5EmBm/gcW+j0w3
-	 9WnbI0BrqMnwWIE+B47SAvHDcKUqz+ESPdG4YEKfAmKtMGmQWhaMEizr3wK4EvWjY3
-	 vykSCE6AIssAA==
-Message-ID: <167fcbcb-6e88-4aff-9b10-02f25417de7e@kernel.org>
-Date: Wed, 9 Dec 2026 10:24:44 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AKn97ue1
+ARC-Seal: i=1; a=rsa-sha256; t=1796808265; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=mQIBIxqOZsDZ6yMftYSVwmi81Rh6ZyleCDo6Ug15i8vgVV22o/BrGmDCEx4XglU36NoLFrdJmQ7gyzWwcA9YhaRWEoz9xbsu/4nCLB4ks44e7UMVx3K67eynarIlAwurq31RPT/4G2Td3yRCzRyys0D2XDuMRY4/MJnQx6bF7C8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796808265; h=Content-Type:Content-Transfer-Encoding:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc; 
+	bh=zGSy6v8uT2TYc4kfpt2XDoOq3xAEWSBjLppBfU1N7Zs=; 
+	b=WGiiW91sYpXm6CcF6d+il8+cdgFBa/oL9SWwA9DidND5YGSQRdcOMPEI+wy7/WpDyEm6RWgpqTewom5U8GA1UQ3nFIpFw+DEKrARKpi6gwYsU/R4KbQ5vD71XTvYjuzq3JLfmeyuAYkn9igMMGiAemdNB8tyQuAj0j1La0e3IOM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
+	dmarc=pass header.from=<michael.riesch@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=AKn97ue1igHLEZ4cOtrgdXoizwZ9/pm2Z5Kcjc4drqapG8qjLY4FXQhlGYunogAyg3/v3fXp8u5FmF13BBpdXUCvZQgPnol9IePZUai7kHUSY/aQSIJeOCMe4oxDrbD/5SxmG0b3yweFUuSgYgIjLeCbd3BUZS8qkuLx7f5e3aE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=zGSy6v8uT2TYc4kfpt2XDoOq3xAEWSBjLppBfU1N7Zs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179680826066036.095016691973115;
+	Wed, 9 Dec 2026 01:24:20 -0800 (PST)
+Message-ID: <e5dc7278-519f-4211-9969-bcae3bda4ea3@collabora.com>
+Date: Wed, 9 Dec 2026 10:24:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,72 +59,161 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm: Don't over-/underflow lazy mmu mode counters
-To: Juergen Gross <jgross@suse.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org
-Cc: m.v.b@runbox.com, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>
-References: <20261208090342.2546852-1-jgross@suse.com>
- <20261208090342.2546852-3-jgross@suse.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH 2/6] media: rockchip: rkcif: fix the MIPI stop path
+ locking
+To: Daniel Golle <daniel@makrotopia.org>,
+ Mehdi Djait <mehdi.djait@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
+ <heiko@sntech.de>, Hans Verkuil <hverkuil+cisco@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, linux-media@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <cover.1793702189.git.daniel@makrotopia.org>
+ <744eeec346f96d580a9215c657951f5a737e734e.1793702189.git.daniel@makrotopia.org>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261208090342.2546852-3-jgross@suse.com>
+From: Michael Riesch <michael.riesch@collabora.com>
+In-Reply-To: <744eeec346f96d580a9215c657951f5a737e734e.1793702189.git.daniel@makrotopia.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
-On 12/8/26 10:03, Juergen Gross wrote:
-> Avoid an over- or underflow of a lazy mmu mode counter (enable_count
-> or pause_count).
+Hi Daniel,
 
-Something is already fundamentally flawed once we reach that scenario. Why
-should we bother about clamping and then only doing a VM_WARN?
+Thanks for the patch!
 
--- 
-Cheers,
+On 11/3/26 11:45, Daniel Golle wrote:
+> rkcif_mipi_stop_streaming() takes the subdev state mutex, and the
+> interrupt handler calls it at the frame end that completes a stop. A
+> mutex taken in hard interrupt context sleeps when it is contended, and
+> CONFIG_DEBUG_ATOMIC_SLEEP reports the call on every stream stop. The
+> state itself is not read on either path; the lock serialises the
+> read-modify-write of the interrupt enable and status registers, which
+> the streams of a MIPI block share.
+> 
+> Guard those registers with a spinlock per interface, taken with
+> interrupts disabled, so that the handler and the process context paths
+> exclude each other, and leave the subdev state alone.
+> 
+> Fixes: 1f2353f5a1af ("media: rockchip: rkcif: add support for rk3568 vicap mipi capture")
+> Assisted-by: LLM
+> Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+> ---
+>  .../rockchip/rkcif/rkcif-capture-mipi.c       | 24 +++++++------------
+>  .../platform/rockchip/rkcif/rkcif-common.h    |  3 +++
+>  2 files changed, 12 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+> index 686b995525b9b..53cfd37bf02bd 100644
+> --- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+> +++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+> @@ -721,17 +721,14 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+>  	struct rkcif_interface *interface = stream->interface;
+>  	const struct rkcif_output_fmt *active_out_fmt;
+>  	const struct rkcif_mipi_match_data *match_data;
+> -	struct v4l2_subdev_state *state;
+>  	u32 ctrl0 = 0, ctrl1 = 0, int_temp = 0, int_mask = 0, vlw = 0;
+> +	unsigned long flags;
+>  	u16 height, width;
+> -	int ret = -EINVAL;
+> -
+> -	state = v4l2_subdev_lock_and_get_active_state(&interface->sd);
+>  
+>  	active_out_fmt = rkcif_stream_find_output_fmt(stream, false,
+>  						      stream->pix.pixelformat);
+>  	if (!active_out_fmt)
+> -		goto out;
+> +		return -EINVAL;
+>  
+>  	height = stream->pix.height;
+>  	width = stream->pix.width;
+> @@ -746,6 +743,7 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+>  	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
+>  	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
+>  
+> +	spin_lock_irqsave(&interface->irq_lock, flags);
 
-David
+Please use any of the modern guard helpers instead.
+
+>  	int_temp = rkcif_mipi_read(interface, RKCIF_MIPI_INTEN);
+>  	int_temp |= int_mask;
+>  	rkcif_mipi_write(interface, RKCIF_MIPI_INTEN, int_temp);
+> @@ -753,6 +751,7 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+>  	int_temp = rkcif_mipi_read(interface, RKCIF_MIPI_INTSTAT);
+>  	int_temp &= ~int_mask;
+>  	rkcif_mipi_write(interface, RKCIF_MIPI_INTSTAT, int_temp);
+> +	spin_unlock_irqrestore(&interface->irq_lock, flags);
+>  
+>  	rkcif_mipi_stream_write(stream, RKCIF_MIPI_FRAME0_VLW_Y, vlw);
+>  	rkcif_mipi_stream_write(stream, RKCIF_MIPI_FRAME1_VLW_Y, vlw);
+> @@ -769,26 +768,21 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+>  	 */
+>  	rkcif_mipi_write(interface, RKCIF_MIPI_CTRL, RK3588_MIPI_CTRL_CAP_EN);
+>  
+> -	ret = 0;
+> -
+> -out:
+> -	v4l2_subdev_unlock_state(state);
+> -	return ret;
+> +	return 0;
+>  }
+>  
+>  static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
+>  {
+>  	struct rkcif_interface *interface = stream->interface;
+> -	struct v4l2_subdev_state *state;
+>  	u32 int_temp = 0, int_mask = 0;
+> -
+> -	state = v4l2_subdev_lock_and_get_active_state(&interface->sd);
+> +	unsigned long flags;
+>  
+>  	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CTRL0, 0);
+>  
+>  	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
+>  	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
+>  
+> +	spin_lock_irqsave(&interface->irq_lock, flags);
+>  	int_temp = rkcif_mipi_read(interface, RKCIF_MIPI_INTEN);
+>  	int_temp &= ~int_mask;
+>  	rkcif_mipi_write(interface, RKCIF_MIPI_INTEN, int_temp);
+> @@ -796,10 +790,9 @@ static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
+>  	int_temp = rkcif_mipi_read(interface, RKCIF_MIPI_INTSTAT);
+>  	int_temp &= ~int_mask;
+>  	rkcif_mipi_write(interface, RKCIF_MIPI_INTSTAT, int_temp);
+> +	spin_unlock_irqrestore(&interface->irq_lock, flags);
+>  
+>  	stream->stopping = false;
+> -
+> -	v4l2_subdev_unlock_state(state);
+>  }
+>  
+>  static void rkcif_mipi_set_crop(struct rkcif_stream *stream, u16 left, u16 top)
+> @@ -881,6 +874,7 @@ int rkcif_mipi_register(struct rkcif_device *rkcif)
+>  		interface->in_fmts_num = ARRAY_SIZE(mipi_in_fmts);
+>  		interface->set_crop = rkcif_mipi_set_crop;
+>  		interface->streams_num = 0;
+> +		spin_lock_init(&interface->irq_lock);
+>  		ret = rkcif_interface_register(rkcif, interface);
+>  		if (ret)
+>  			continue;
+> diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-common.h b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+> index 4d9211ba9bda8..16a5ecb25c2fb 100644
+> --- a/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+> +++ b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+> @@ -198,6 +198,9 @@ struct rkcif_interface {
+>  		struct rkcif_dvp dvp;
+>  	};
+>  
+> +	/* interrupt enable and status are shared by the streams of a block */
+> +	spinlock_t irq_lock;
+
+Please weave in some notion of register into the name.
+
+Best regards,
+Michael
+
+> +
+>  	void (*set_crop)(struct rkcif_stream *stream, u16 left, u16 top);
+>  };
+>  
+
