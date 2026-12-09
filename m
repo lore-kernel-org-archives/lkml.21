@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821995;
-	b=NvBsJRTeAT8MpTx+WeewC3S45U1nItOSWMnPcgAfBeoTg02366yNyiAHkRZKVav2Y3e+
-	 h++Xc/Yash1AadywBLFyEy7/6tAfgZgnL/o3uYG6LJZtOEd9ZaVLMyXcB7gCx7Y5eFX/T
-	 x/isDR7IMVKOJTRpT4EtJXZC++vj0ylHFuv2IP60RkyVAJeTLsErkCBPCJoho6HiRGXGm
-	 opeY6J0NSBitUQf1THdc8VsmCzx/yapxseDPIEzIRGcUdhVDtOfHuDhAH70Z67coATSsk
-	 5Pwkd3vlG6Wx/g2QPUGa0QEYpl4uhu6wUzlkCgGT6Pi4t6ouuKFy56wrIU4FZmgWV7g==
+	t=1796822016;
+	b=MuGR0EvKRYjrQjtw70zKNPIoQb5nYcmR/OtrTIvQobQ6cSvhrSp1rqZDSWnLILL7doGN
+	 dEwD6N+9eotqsfy+WDuFhGeyMSulkpcSnknuCb0nUqZHBW+JRCSzhVJyiZrAzhtXA7WMg
+	 iyOLUzYLblZm1YlumtzDY8x67a0mX9hTtaXP5W/SsccNk0MZIBW/+j7DWwuG2sQPUK7oX
+	 pO3RLQXJaT9Q8tXG95PifPwh4skuLGzNg03WoLhnEjMtg9N0c+kM3wMjVj4IsXvl4Sap5
+	 sKU80Q0ZIsyZcDCVgsMlkpgol3r0lg/WaJohM18XIirVilmlPenJJ9HC0NgbklD6LjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821995;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZTNmzEvE02iEGW5im9MHFiK1UJUXN5Faj581CIhnMyM=;
-	b=WeDcbaVfFi+YXHRJNBc/F/ZzSaE6dXZiLcexW+ZZ/7+z+BF9etG3XfqqAUgXb7Ow08gF
-	 3w+wuQa79ps5Sdv+8GLu6CZX9a0CgmUCeM6Y+G+pgS+CbSWvziK11vbmEnra8i6i8S1+n
-	 pyZsg47+5jg66kjuWFkfd5K/yJpBN0Dkm6UjvenggV9bN6F/gmX7C7BqZkYXFItHAR492
-	 PTaZFS7hJuKokQd5Fp/IpWHwT5cF5PanMuswl1+urxVS6eNIYXcAAdxKRu9CzuS2jcjJ3
-	 ueL1ypcln5GSV+q3KCSnSEsTJOBtmCAel5Iud3mYtWflPHwnHqmhNjvXne0cw3QwUBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822016;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 From:Subject:To:Cc:References:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qn1SLgaLQoCNUx0S7eIFPn7/stgyys/UU+uEKqfVnZY=;
+	b=YfwkBfAWT43McfGRhcF+xq0oDZdY6UdK7ajQqi7HyjNVEhyOq35nffftDJSiAagzqExq
+	 HK+XdgoXPW/tTIk1beQD8zC1ID62UUfojYHrB8HSR3Gzmud9HdpWfxSm7u1VAjiw1w3ff
+	 vg7OebPbYf3xWYKuj6tjYjMb/O503GPg7ZqDEf1IViyM1KbqQVkLZENIu/mlk9gG2Wcum
+	 FDpK2NMJ4o8VEneQcI8LGXp/dvx/DSCHDXc9fRd7IH511tFcpvb6zyLjsq5EVoeItaEGD
+	 /AC905XwQqHxmlT2XjUwdZXldB8nj0h9lKcp5OPdOZR0Y5Pc24E7xCLJupD3LQJ0Sqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=WAF0+Xox;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Iocnnv9p;
+	arc=none smtp.remote-ip=91.218.175.158
+Received: from mta0.migadu.com (out-158.mta0.migadu.com [91.218.175.158])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF79606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF79606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF497606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF497606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=WAF0+Xox
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ZTNmzEvE02iEGW5im9MHFiK1UJUXN5Faj581CIhnMyM=; b=WAF0+Xox4JOBc2RmeUg7fFPQac
-	TexUxkOMZ21BMLBVbQOVmbcV/9S6D3Cj+oAzcUhwdQZOXt+emEZ/E8JqZOT2a1PvtbU5Cq1bigaDD
-	CsGSjp8fEai+m7ioe9yemJ7x138MwYHKPHrus3LyPtCa6/JtD9wlkqqtc835rLeWAhrcUqfgiGFeL
-	2wcZlrS8FOJWOCZ1Ru+Xcs3ZGqvLjTBRBX873XOeW2pSNjt00Y4FtgxqY9eaKyLzJK6lc5EdegYlq
-	XQETgpks/hOu5egG9GPI1LEB+Evf5xkKTwibzW80uICxswXHncAuDv0oYzFN3SQMZ67GfEbC/6dKP
-	e9ODda1w==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHTb-00000006oJA-1Ipp;
-	Wed, 09 Dec 2026 13:12:55 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id E01F1300607; Wed, 09 Dec 2026 14:12:53 +0100 (CET)
-Date: Wed, 9 Dec 2026 14:12:53 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: John Stultz <jstultz@google.com>
-Cc: LKML <linux-kernel@vger.kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Suleiman Souhlal <suleiman@google.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Metin Kaya <Metin.Kaya@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Zimuzo Ezeozue <zezeozue@google.com>,
-	Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	Xuewen Yan <xuewen.yan94@gmail.com>,
-	kuyo chang <kuyo.chang@mediatek.com>, hupu <hupu.gm@gmail.com>,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	"zhidao su (Xiaomi)" <soolaugust@gmail.com>,
-	Hui Su <sh_def@163.com>,
-	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>,
-	kernel-team@android.com
-Subject: Re: [PATCH v34 05/14] sched/proxy: Clear blocked_donor when the
- donor stops donating
-Message-ID: <20261209131253.GA2668804@noisy.programming.kicks-ass.net>
-References: <20261202035248.1210026-1-jstultz@google.com>
- <20261202035248.1210026-6-jstultz@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Iocnnv9p
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DY7pPSWg8DMRXVMqeH+TijeD6Ul2QNHd/FzyNRaMhn4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796822014; v=1; x=1797426814;
+ b=Iocnnv9pcYC9+fVrcdIDvzwWm7sTrEAZpj04GLPeFIMOvYBWlB/orpSvSHKJSf3aTawbuN+c
+ PYHcqhnAlG+W9s0HCIw3gdAWMeBirMOXKwoy9HX2wSvjsslzMiAqM+giaezKY5miiTuN7FyFmDh
+ y8DCQzDlXZiSOIVEqh7NgIkc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f96c20b9da1916b2;
+	Wed, 09 Dec 2026 13:13:33 +0000
+X-Mizu-Trace-ID: f96c20b9da1916b2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1933175c-dfe7-4bab-a867-4fb864842fca@linux.dev>
+Date: Wed, 9 Dec 2026 22:13:23 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,50 +58,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202035248.1210026-6-jstultz@google.com>
+User-Agent: Mozilla Thunderbird
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
+ /proc/sys/kernel/printk writes
+To: Petr Mladek <pmladek@suse.com>
+Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, linux-kernel@vger.kernel.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
+References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
+ <axhNCyVB6UzOxJe9@pathway.suse.cz>
+ <12c516ca-d2a3-4ad5-9f55-addd7b5de5cd@linux.dev> <axlJaOx63VQDAkeM@pathway>
+In-Reply-To: <axlJaOx63VQDAkeM@pathway>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 03:52:33AM +0000, John Stultz wrote:
-> From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Right, these paths would need to clear force_minimum_loglevel as well.
 > 
-> find_proxy_task() sets owner->blocked_donor to the task that donates to
-> the owner. __mutex_unlock_slowpath() reads current->blocked_donor to
-> hand the mutex to that task. The comment of the field says that it is
-> set in schedule() and only stable under preempt_disable(). So the
-> pointer is valid until the owner schedules again.
+> In fact, these paths were buggy even before because they did not
+> reset saved_console_loglevel. They suffered by the same bug
+> which we try to fix by this patch.
 > 
-> But the donor can stop donating while the owner keeps running. It is
-> woken, 
-
-I are is confused; owner->blocked_donor is per necessity a blocked task.
-
-Per patch #3, any such task waking will cause a reschedule. And thus we
-re-evaluate the whole thing.
-
-> or a change of its scheduling class
-
-This one is fun. But I'm not immediately seeing how its a problem. That
-is, we should reschedule if the priority of a blocked task changes,
-simply to re-evaluate the proxy chain, but without a wakeup, the task
-cannot go away.
-
-> or of its affinity takes it off the runqueue. 
-
-Changing the affinity of a blocked task like this should not affect
-anything as long as it is on the blocked chain. Such changes should only
-take effect once it wakes up again.
-
-> The owner keeps its blocked_donor until it schedules.
-> Meanwhile the donor can run on another CPU and exit.
+>> One more thing I noticed is a user-visible difference on reads: today,
+>> after dmesg -D, reading /proc/sys/kernel/printk shows
+>> minimum_console_loglevel as the first value (which also matches
+>> man 2 syslog). If we leave console_loglevel untouched, reads will keep
+>> showing the original value unless we also override the first field on
+>> reads in printk_sysctl_set_loglvl().
+>>
+>> I'm honestly a bit unsure which way is better. Would you rather go with
+>> force_minimum_loglevel and handle those cases too, or stick with
+>> saved_console_loglevel and a spinlock?
 > 
-> This would be a use after free: __mutex_unlock_slowpath() would take
-> the blocked_lock of a freed task. It was found by reading the code,
-> and has not been reproduced. The owner must stay in the kernel without
-> scheduling for as long as the donor needs to exit and be freed.
+> I think about introducing a helper function:
+> 
+> /**
+>   * set_console_loglevel_force - update console_loglevel and prevent
+>   *	other limitations
+>   * @level: new console_loglevel value
+>   *
+>   * Use this function when the user clearly wants to set another
+>   * console_loglevel and remove existing limitations, e.g.
+>   * a temporary minimal loglevel.
+>   *
+>   * Note that ignore_loglevel always have a precedence.
+>   */
+> void set_console_loglevel_force(int level)
+> {
+> 	console_logevel = level;
+> 	force_minimum_loglevel = false;
+> }
+> 
+> We could use it in the sysctl, sysrq, and console_verbose() interface.
 
-I'm not entirely sure I see this working; per #3 any wakeup, which is
-required to exit, will cause a reschedule.
+Yeah, introducing set_console_loglevel_force() sounds good to me. And
+you're right, fixing those paths together is much cleaner.
 
+Just to make sure I have this right: in printk_sysctl_set_loglvl(),
+since proc_dointvec() already updates console_printk[] directly, I can
+just clear force_minimum_loglevel = false on a successful write, and
+call set_console_loglevel_force() from SYSLOG_ACTION_CONSOLE_LEVEL,
+sysrq, and console_verbose().
 
-What am I missing?
+> In addition, console_loglevel is updated in:
+> 
+>    + kdb_show_stack(), kdb_dumpregs(): I would replace the
+> 	console_loglevel manipulation with
+> 	printk_force_console_enter()/exit(), like we already
+> 	do in __handle_sysrq(). I think that it actually better
+> 	handles the purpose.
+
+I checked kdb_bt.c, kdb_main.c, and kdb_io.c, and replacing that with
+printk_force_console_enter() might break kdb logging. Both functions
+run with kdb_trap_printk++, so printk() already gets diverted in
+vprintk() into vkdb_printf() and printed via kdb_msg_write(). When kdb
+logging is enabled, vkdb_printf() intentionally sets console_loglevel
+to CONSOLE_LOGLEVEL_SILENT before calling printk() so it only records
+to the log buffer without printing to consoles again. If
+printk_force_console_enter() is active around it, vprintk_store() tags
+the record with LOG_FORCE_CON and bypasses CONSOLE_LOGLEVEL_SILENT. So
+I'm inclined to leave those two kdb paths as is.
+
+>    + debug_kernel(), quiet_kernel(), loglevel(): I would keep it
+> 	as is because they just set some default during early boot.
+> 
+>    + vkdb_printf: I would keep it as is as well. The code just wants
+> 	to silent the console which is similar to
+> 	force_minimul_loglevel.
+> 
+>    + uv_nmi_dump_state(): Here we might need to clear/restore
+> 	force_minimul_loglevel. But honestly, I believe that
+> 	the console_loglevel manipulation does not have any
+> 	effect here because this code is called in NMI context
+> 	and the console handling is always deferred there,
+> 	see is_printk_legacy_deferred().
+> 
+> How does this sound, please?
+
+Also, about reading /proc/sys/kernel/printk while dmesg -D
+(force_minimum_loglevel) is active: I'm leaning toward overriding the
+first field to minimum_console_loglevel on reads in
+printk_sysctl_set_loglvl() (passing a local copy to proc_dointvec()
+when force_minimum_loglevel is true). It's simple, keeps the existing
+userspace and man 2 syslog behavior, and avoids showing the old level
+when console logging is actually muted.
+
+If those two points sound reasonable to you, I'll prepare v2 once the
+proc_dointvec() discussion with Joel settles.
+
+Thanks,
+Xuanqiang
