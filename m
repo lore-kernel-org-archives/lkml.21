@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802344;
-	b=yH0eHep3wg+vpQUo5TofJ3XXRAN0buPz8bBEWXNggt+j2MFfj9vbeZbQP/LwZ7Zt6tK/
-	 xMC5R5B/QPn1JEQMTuxJ72W+elDOlgwqgZ9PH1uVJfiR6xshnTICjVbILUpW6QBTgGisr
-	 ZYKha+E81WCckNt2UEG65dnc4Za4O1jrmVFkgYGjTex1DimjXeQsVFEwIWI4OnYG/iHWK
-	 xoYe0lvt/s6Io/YZp4pMeAlITOZCxCOdKvKdCCPfIh+XbjJ5227mENfDgoIkEpJvs7wad
-	 Qm3cj+7qUycAMsqOJ73BdnWzeYXry4smVMCM6rxZDzG4XBWjlnHb0gCxkJC+vtallDw==
+	t=1796802345;
+	b=T1PdHlS5Y+Xe0HXjwpS6moyrAYAC0QnFOdFRaV4fY783RWDhMpt88dBJud3p1x0rgcGH
+	 B+XzIZiKz4VYLmvEHGy11GvsrXBU3dOlCtJEjUUCU/Zk2ECnsMyllFA4TNM/um/EIxbLg
+	 oERrTG6Ld+gzSs+w4UXJwty9Anwy5SIbTI7FwwPbM6OokIyfMfBEluiLYDtmtQYGLpLxt
+	 fXAxIAtmXKs9tU5Yok4THD1t9bjNV/Ey8/7yMjrQaVNe+AxJTiWj7h9nBLR0tcJCX+hmi
+	 zeJqTjfO5dMZXG0Q7tMRjk7HRYtMlJrhI+tupmrVWJDYeyPQf5PZL69Mlw+ICStQgDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802344;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QBQyMVGu4gUVIXZbteYpQwtzCMcTBgytHIfHDiHZ8iU=;
-	b=I01RCIOT06gUNphUPoOmYshrI/sUN86nW0npvccZvcQe+p0+TJxPlj2J1Z+ArBZKoL6L
-	 Pq485ZzCS2fQ3n33qtI405S8hfXnEdWXkY64Tc+3atRq8SrgY4rFJFL9fWEqwcrLt03nl
-	 MM15f1zmSqLT780wiW71aYrfcVlfnaHWE2YxMrogOx8GVDFJA0uvzgE4XgYqTqb7wjaNk
-	 o8hTBgmQbp3ZMi3adid8PEx32nNhH8DhxPTW72c+a++ZXAslEVfLz/nvlNGrKkxMeIo4l
-	 xmvAxcPcdeG9BGSpFABa/pylMrzPQFvXdhJUKNy+uaPMkAVWalhXrJCy/0pfJPgd4IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802345;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=pWcEgdX/X+H3bRJa1Fv66pbw+GxVLLQIOdds8VRWEUY=;
+	b=GMrkUF6qaez+DezwN8ZpXdJwekJGQS8eGF/4dPce388OeD9+gLehn1W+KvqujyjKaSTq
+	 HUP12I0rc9dysJ3yG03BYHouDl0ShwAWE9fv+mD2kvx8Bu1IeOy7Ny/tdr3uF4eXW2J0e
+	 u6mqpU0LDbktaSiGQ6jNgwqaQTFCJOb1I3tcJhYPcVGqiZOJnsFT1p95ZBJLx6rMRvBGw
+	 heJmlhYZg64flAS2rTbkhCpEp1w9OhoNfipg3gCeYQ+/tnk4E8qNRUCMG0JbCoW4K4HUh
+	 gpRVQ0RCuqo+REV41bmTwiVQobh5d0ipkbugtRV0r2xHIVWe7ac2LASwdy7BDMn/vHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9AkC7LX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=chromium.org;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AQYgcRP9;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C0D606A334;
-	Wed,  9 Dec 2026 07:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 654AB606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:45:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 654AB606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9AkC7LX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157B31F0092B;
-	Wed,  9 Dec 2026 07:45:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796802344;
-	bh=QBQyMVGu4gUVIXZbteYpQwtzCMcTBgytHIfHDiHZ8iU=;
-	h=From:Date:Subject:To:Cc;
-	b=J9AkC7LX9j21Dh9kEKRp47aUqdk2QchFkAPLXxI8Fu/b37AdVPbkrvSHEx9nlJrOl
-	 SU9R9Yd+orRvr3iHpOnf0XYkICyR/SFNp6gIqsiiJ/qWYzAq8hAC8aKV4/YyjY7A49
-	 8aemNOQ4Zx3ToTEiIhqiXuaeoutU/7mY11kGY3YYd2CYheq43YXke2qTMu/NU+ErOH
-	 lp0nK8DTyIYHzON5mGlAAY8Ohrd5VJZ9kKXT2TQjuDBy+ZUDXtoMODol1LJ7HPdAK2
-	 7fXYqx5MZ4mOk8T0Mix1TSy94H1a07WPWaT9JlaYbTHii2ZNmSMiYdGGe0rU438Udy
-	 Z3/Lb47Apl2Kg==
-From: Yixun Lan <dlan@kernel.org>
-Date: Wed, 09 Dec 2026 07:44:36 +0000
-Subject: [PATCH v2] pmdomain: core: connect consumer with supplier via
- device link
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AQYgcRP9
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8dfe501002eso441771b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:45:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796802344; x=1797407144; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pWcEgdX/X+H3bRJa1Fv66pbw+GxVLLQIOdds8VRWEUY=;
+        b=AQYgcRP9MQQKAh4NwQBK/3meJjagqoXPi8fdMARicdKEqxTEO5eWNaIo2rEgeWIoHv
+         qFVNzQdrDePQNCTQGa/Yw4YV1rxix+hAFUb1JCcb5Dg9fip8KSJg/nsev/x4s8l0e/UZ
+         faFlS+rDmII3QJdRxZI8/V9aUwmDm2yQbVZaB5QiMaID6GU6h0XI0Uq3n7RTCy5KKlI2
+         ydj3flgDDtrd3fv+zD+InsFyaLcrHDGm99iOLQOqHjSQfZqk2CQKf2nIyb/E9SRu/mim
+         k9uUOdc/I7BddE2/S+fMwGLWvnUdO1VFxs2CgWB7bMypct+QR+XFFFOTa/9ZdTuXCN4D
+         kMYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802344; x=1797407144;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pWcEgdX/X+H3bRJa1Fv66pbw+GxVLLQIOdds8VRWEUY=;
+        b=LwABbqN981WE17Z68vEAWP3Ziw5nOnl87bm5mk3HNd1nXG/alssiqNfMAzue/1HJji
+         63MZkiLn0bcBxKgi7qm1OXIhPvS9uGIjOWR+8ssTi9dGBs26Q/S7/JqW3ez+7fl5AFiz
+         vQxRnRMZruAoo+n5RXpRxcvM3DIG1sxV94GnF6fzmGARB7RmGZ2ExkOJlFYcZYe/SAGj
+         1QTFoxCJw6DARRKjYJGstZXgrkbuO7+dvdAsaYzjan3WkuhrtRL0W9zrlcmyhUNUph5U
+         tlo1RBn/VKiaWtcpziAZfVD1YocE+mOYAlz+8v+8/joky7R4RhbxHWKgLLjvzAVIMZoX
+         nbUw==
+X-Forwarded-Encrypted: i=1; AL+hErHeKF2Y7WjXOhc0a0KOLg/77IGkcbT7g+xSyOI1DEDXA+HC9+Bh8Mwru1ohw6xe93hk+N0bJhw6+uQzXbA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLZAuX9nZvOsNBMqGDmRi4gIgBxpT68JK1BPrpOEa3qMkvzam6
+	jebMBzwKnxZEXlJ5t7+gj/I89c0sJvxtXb4ggK9n33TVbV7RXdX8lAcRgZwP/j9lgQ==
+X-Gm-Gg: AZFdTZfIMXx8H9iaK9RC1MgCIJmuPI3WLDpbRSPSsjK9M3ewUyTBIm8APNFXIWCwI4e
+	me0ehCkwu51RKEfhDFUFLzsc/jXpjkWgrlvv82m+bUeu1EGu+QVPcGDnmF6PWpttT+F8tuRUKqv
+	fagzLi4KaWq7lw8HnXTsAgJ5GlYiO/JezUi2/G417nSXFY6nO01L3WaWKpHyem2I5WnJpXSftwu
+	HMQJEafcJpKtzw1N9cFW+UIMCoaBNJ2IOJVVXj4DpQFUsr3/GZihODQRjWTaR46iiOamVlX0FxI
+	io6aaILE+M7quWlSpkNR0QepewOwwKOUi0H60qvom0Mx2NnQmsH1GPG55MOMJ+TGtldNQN+t+Wj
+	byTvCM+xQe/ysK760BUVchLjnwYmIRkCVIdG7cmEd9os1lUhUsIkFHGqNuAnhYjAT8X/W9AdVeF
+	AKzMix39A/7ANQqIZcExKuhYj/ACeoRflx/KwDHCdGSyEyPMAGhWqwR/Pt6QOC2pw0rYANypUac
+	oiEAzAnlkU1fB0yAW4Aq5IYhuNJw+eDlD1w/w0ANvHkQRDBMAAKCYwj3KSNzS3PAaUC07YY2QWM
+	Q/NF7eFHLAaLTCCqNqArj4bs7h7mGFeVyQ6jpzK+suMqtfRln1gBt7bHQvsCT7heI/mCdvDui41
+	NkSZMFMOSfhIeRUWNDH3fCENroX2Fs8eptnK8sXNdZcBZe8LUh4SfjNL89/OWdgSwqgonv6QlGj
+	zvMB+S27ZZsxeCLcKTK9X/C4As2DAAqggH
+X-Received: by 2002:a05:6a00:8017:b0:8e1:21a1:75be with SMTP id d2e1a72fcca58-8e4fe13c79cmr2181395b3a.46.1796802342823;
+        Tue, 08 Dec 2026 23:45:42 -0800 (PST)
+Received: from google.com (196.126.197.35.bc.googleusercontent.com. [35.197.126.196])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcd79224sm1159163b3a.56.2026.12.08.23.45.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:45:41 -0800 (PST)
+Sender: Benson Leung <bleung@google.com>
+Date: Tue, 8 Dec 2026 23:45:38 -0800
+From: Benson Leung <bleung@chromium.org>
+To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Andrei Kuchynski <akuchynski@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, shivakumarmar@google.com
+Subject: Re: [PATCH v2] platform/chrome: cros_ec_typec: Re-register cable on
+ late SOP' discovery
+Message-ID: <axkGfaoLRS2avq39@google.com>
+References: <20261204093848.3212079-1-shivakumarmar@chromium.org>
+ <20261207074915.918809-1-shivakumarmar@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,148 +106,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-01-pm-device-link-v2-1-283d01c154b0@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr2Jm7ZhOUaSuvIdhgXSAESykRaIh3
- N2Ce5cvef/9GQJ74QCX3QyeJwnSuwh6v4OyKVzNKDYyaKVTItKoCIcn2qiWjJ24Fk1lrar4ZIq
- jgbgbPFfy3pq3/MfhdX9wOa6h1WgkjL3/bKcTrd6//kRImJlEs8pSnZyza8vecXfofQ35sixfR
- QblF8UAAAA=
-X-Change-ID: 20261112-01-pm-device-link-9fdd0fe59a49
-To: Ulf Hansson <ulfh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Icenowy Zheng <uwu@icenowy.me>, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, Yixun Lan <dlan@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5390; i=dlan@kernel.org;
- h=from:subject:message-id; bh=xHIvle5WDnfeBfXNLWGHvi1JZsxFFuWnzH7w5XmhfeU=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrGQcDQ+26s/mH1bOZBDKvv6joOJF2sEyddWzLn
- dR5oQVoqESJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaxkHAxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+0qWhAAiCKBzjp6lZXPWelP5qE9p8HTINzQpwFgBOnASo+QNC+tudFM9WlMY
- mIn7YzhvykjUByxqhhNGEl2YiuU7IfbIewn7rNofQUhGPxup0Unxo1250LbHxHzo59OGToTI9Mv
- oYMMw/sywmN76eM+9lRiGVgSYX2Jl1RlaIA/Ls1ZZdtitxJ1pxbM8Rr+LUDXeS/gTjijpkM9X8v
- BQIrXvjgUqutxWdGUTJl+HDUhwcXbnaahR7XFi+pWvrRN5r6HnuqKHOISEGMWKu5MDrX4JegpPK
- FWyywKyabAlBrWJz/3TdiDwGvMgMSkCf0blFVk53OzZ0/xK4MEOas4ru80j2N5RiTxoW1FdLCjW
- PGk/VZz20uQPRjZ2fNSzzf1gD1qGV9p8CabbuZAoSuNdq7zzeLK+FnL4UeHhTg5Cg07qYadr5lW
- yI50yB+6Se+VLf+fkSdnbnAiBCCXZcabqcSkpeIb0SsUKbLNQx99ZErk7SAW0wkq7ltGvo/319m
- Q0Bu6gYNto3OhkzkFbcEzkLj/ZlIJA0/GDcTWC8nUmmWNM6uqEph4Lg+JLePL2QbyUoxKXrtPGe
- +7IhBZcv6RI9kxx/YJ/9hvkMgeOOIi4HlCY3pC3+orQodkNbqV/51f+4Jl47ZKMaw7/+c57qzJN
- RmzwzRX8UAHncBca9wPmhstVrXqzi4=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4qSGDFIHvT9Otk8F"
+Content-Disposition: inline
+In-Reply-To: <20261207074915.918809-1-shivakumarmar@chromium.org>
 
-Connect downstream Power Domain consumer with the supplier through
-the device link API, So when the pmdomain driver is unloaded or unbinded,
-the consumer can be automatically notified and purged gracefully.
+--4qSGDFIHvT9Otk8F
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Yixun Lan <dlan@kernel.org>
----
-The power domain drivers under pmdomain subystem suffer fom
-the problem that unable to notify the downstream consumer with
-module unload or unlink event, left with stale sysfs interface.
- Curently, the solution is a) use builtin_platform_driver() API
-to disable the module unloading b) adding suppress_bind_attrs flag
-to disable the unlink interface, which prevent it from being 
-triggered from user space.
+Hi Shiva kumar Martalu Gachanti,
 
-Take spacemit K3 platform [1] for example, without this patch,
-Removing spacemit_pm_domains module will trigger a failure to
-remove power domain, access pm_genpd_summary will result an
-kernel oops, See detail log below
+On Mon, Dec 07, 2026 at 07:49:15AM +0000, Shiva kumar Martalu Gachanti wrot=
+e:
+> When the EC negotiates with docks that trigger repeated VCONN swaps
+> (such as in DRP Try.SRC mode), SOP' cable discovery can be delayed.
+> Currently, cros_ec_typec registers the cable sysfs object early with
+> blank (0x0) identity VDOs and marks sop_prime_disc_done =3D true.
+> Subsequent SOP' discovery notifications are then ignored, leaving the
+> cable identity VDOs blank and core cable descriptor properties (active,
+> pd_revision, and plug type) stale.
+>=20
+> On systems such as Brya/Redrix connected to a Thunderbolt 4 dock with an
+> e-marked cable, this blank cable identity causes userspace (typecd) to
+> reject USB4 mode entry and fall back to DP Alt Mode. Simply calling
+> typec_cable_set_identity() is insufficient because the cable's active
+> state, pd_revision, plug_type, and plug alternate modes are all set
+> during registration and must be updated cleanly as well.
+>=20
+> Update cros_typec_handle_status() and cros_typec_handle_sop_prime_disc()
+> to re-evaluate SOP' discovery when a placeholder cable with zero
+> id_header is present:
+> 1. Allow cros_typec_handle_status() to re-invoke SOP' discovery if the
+>    registered cable still has a zero id_header.
+> 2. Keep the existing placeholder cable if valid identity VDOs are still
+>    unavailable on a subsequent check.
+> 3. Once valid SOP' identity VDOs arrive, tear down the placeholder cable
+>    (along with its plug and altmodes) via cros_typec_remove_cable()
+>    before parsing the new identity and re-registering the cable cleanly.
+>=20
+> Fixes: 8b46a212ad11 ("platform/chrome: cros_ec_typec: Register cable")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+> ---
+> Changes in v2:
+> - Return ret directly if EC_CMD_TYPEC_DISCOVERY fails so an existing
+>   placeholder cable is not removed on transient errors.
+> - Expand commit message with hardware impact (Brya/Redrix with TB4 dock)
+>   and explain why full re-registration is needed over
+>   typec_cable_set_identity().
+> - Add Fixes and Cc: stable tags, and rebase onto chrome-platform/for-next.
+> - Link to v1: https://lore.kernel.org/chrome-platform/20261204093848.3212=
+079-1-shivakumarmar@chromium.org/
+>=20
+>  drivers/platform/chrome/cros_ec_typec.c | 22 ++++++++++++++++++++--
+>  1 file changed, 20 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/platform/chrome/cros_ec_typec.c b/drivers/platform/c=
+hrome/cros_ec_typec.c
+> index b13b0914a2cea..5378cc1707ec8 100644
+> --- a/drivers/platform/chrome/cros_ec_typec.c
+> +++ b/drivers/platform/chrome/cros_ec_typec.c
+> @@ -1078,7 +1078,23 @@ static int cros_typec_handle_sop_prime_disc(struct=
+ cros_typec_data *typec, int p
+>  			  disc, EC_PROTO2_MAX_RESPONSE_SIZE);
+>  	if (ret < 0) {
+>  		dev_err(typec->dev, "Failed to get SOP' discovery data for port: %d\n"=
+, port_num);
+> -		goto sop_prime_disc_exit;
+> +		return rey;
 
-domain                          status          children        performance
-    /device                         runtime status                  managed by
-------------------------------------------------------------------------------
-lcd1                            on                              0
-    cac88000.dp                     unsupported                 0           SW
-lcd0                            off-0                           0
-audio                           on                              0
-gpu                             on                              0
-    cac00000.gpu                    active                      0           SW
-vpu                             off-0                           0
+Looks like you introduced a typo. You meant return ret; here.
 
-gpu  lcd1  pm_genpd_summary
+> +	}
+> +
+> +	/*
+> +	 * If a placeholder cable was registered earlier with zero identity
+> +	 * (e.g. when SOP' discovery was delayed by VCONN swaps), keep it if
+> +	 * valid VDOs are still unavailable; otherwise tear it down before
+> +	 * parsing the new identity so it can be re-registered cleanly.
+> +	 */
+> +	if (port->cable) {
+> +		if (disc->identity_count =3D=3D 0 || disc->discovery_vdo[0] =3D=3D 0)
+> +			return 0;
+> +
+> +		dev_dbg(typec->dev,
+> +			"Port %d: Re-registering cable with valid identity (0x%08x)\n",
+> +			port_num, disc->discovery_vdo[0]);
+> +		cros_typec_remove_cable(typec, port_num);
+>  	}
+> =20
+>  	/* Parse the PD identity data, even if only 0s were returned. */
+> @@ -1292,7 +1308,9 @@ static void cros_typec_handle_status(struct cros_ty=
+pec_data *typec, int port_num
+>  	}
+> =20
+>  	if (resp.events & PD_STATUS_EVENT_SOP_PRIME_DISC_DONE &&
+> -	    !typec->ports[port_num]->sop_prime_disc_done) {
+> +	    (!typec->ports[port_num]->sop_prime_disc_done ||
+> +	     (typec->ports[port_num]->cable &&
+> +	      typec->ports[port_num]->c_identity.id_header =3D=3D 0))) {
+>  		u16 sop_prime_revision;
+> =20
+>  		/* Convert BCD to the format preferred by the TypeC framework */
+> --=20
+> 2.56.1.915.g69d5ec7298-goog
+>=20
 
-(gpu and lcd1 isn't clean up)
+--4qSGDFIHvT9Otk8F
+Content-Type: application/pgp-signature; name=signature.asc
 
-[  181.353671] spacemit_pm_domains spacemit_ccu.k3-apmu-pmdomain.3: failed to remove domain gpu: -16 - state may be inconsistent
-[  181.353889] PM: genpd_remove: unable to remove lcd1
-[  181.353896] spacemit_pm_domains spacemit_ccu.k3-apmu-pmdomain.3: failed to remove domain lcd1: -16 - state may be inconsistent
+-----BEGIN PGP SIGNATURE-----
 
-[  206.228045] CPU: 5 UID: 0 PID: 2560 Comm: cat Not tainted 7.3.0-rc12 #81 PREEMPTLAZY
-[  206.238002] Hardware name: SpacemiT K3 Pico-ITX (DT)
-[  206.243027] epc : summary_show+0xaa/0x308
-[  206.247081]  ra : summary_show+0x264/0x308
-[  206.251224] epc : ffffffff809f50fa ra : ffffffff809f52b4 sp : ffffffc601273a80
-[  206.258542]  gp : ffffffff82333b98 tp : ffffffd601d5ec80 t0 : ffffffff80026b38
-[  206.265859]  t1 : ffffffd6092d3cb0 t2 : ffffffff81601810 s0 : ffffffc601273b10
-[  206.273177]  s1 : ffffffd601b92470 a0 : ffffffd601b92588 a1 : 000000000000000a
-[  206.280494]  a2 : ffffffd609ae8000 a3 : 0000000000000000 a4 : ffffffd601d5ec80
-[  206.287811]  a5 : 0000000000000000 a6 : ffffffffffffe000 a7 : 0000000000000000
-[  206.295128]  s2 : ffffffd6092d3cb0 s3 : ffffffd601b92470 s4 : ffffffd601b94040
-[  206.302447]  s5 : 0000000000000000 s6 : 0000000000000003 s7 : ffffffff8221e3a8
-[  206.309764]  s8 : 0000000000000001 s9 : ffffffff8172b8c8 s10: 0000000000000004
-[  206.317082]  s11: 0000000000000000 t3 : 000000000000017a t4 : 0000000000000002
-[  206.324399]  t5 : 0000000000000000 t6 : ffffffd609ae7178 ssp : 0000000000000000
-[  206.331804] status: 0000000200000120 badaddr: 0000000000000010 cause: 000000000000000d
-[  206.339829] [<ffffffff809f50fa>] summary_show+0xaa/0x308
-[  206.345206] [<ffffffff804b67f8>] seq_read_iter+0xe0/0x390
-[  206.350671] [<ffffffff804b6b86>] seq_read+0xde/0x158
-[  206.355697] [<ffffffff8063dee4>] full_proxy_read+0x54/0x88
-[  206.361250] [<ffffffff8047a03e>] vfs_read+0xae/0x380
-[  206.366275] [<ffffffff8047adc2>] ksys_read+0x6a/0xf0
-[  206.371301] [<ffffffff8047ae68>] __riscv_sys_read+0x20/0x30
-[  206.376944] [<ffffffff8101fa6a>] do_trap_ecall_u+0x19a/0x518
-[  206.382674] [<ffffffff81033acc>] handle_exception+0x16c/0x178
-[  206.388503] Code: 0a13 c00a 4c05 4b0d 3783 540a 3823 f804 3423 f804 (6b9c) 8552
-[  206.396050] ---[ end trace 0000000000000000 ]---
-Segmentation fault         cat /sys/kernel/debug/pm_genpd/pm_genpd_summary
+iHUEABYKAB0WIQQCtZK6p/AktxXfkOlzbaomhzOwwgUCaxkHIgAKCRBzbaomhzOw
+wkL6AP9RwfnlsKlubWqDCrcwQOwUkihBgXRjf7oErBPpz+qaCgD9HtxN8pEW+FKS
+7tEFCXnuqVP1OWwUKpRD8FGJxPiWugs=
+=66C0
+-----END PGP SIGNATURE-----
 
-====================================================================================
-
-With this patch applied, either unload the module or trigger an
-unbind operation, the downstream gpu, lcd1 will exit gracefully
-
-or
-
-domain                          status          children        performance
-    /device                         runtime status                  managed by
-------------------------------------------------------------------------------
-
-Link: https://patch.msgid.link/20261108-04-k3-pm-support-v3-0-b9dc0857039b@kernel.org [1]
----
-Changes in v2:
-- use base_dev, as dev may be the virtual device
-- Link to v1: https://patch.msgid.link/20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org
----
- drivers/pmdomain/core.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
-index 964e44c2f78f..cca82ad7a154 100644
---- a/drivers/pmdomain/core.c
-+++ b/drivers/pmdomain/core.c
-@@ -3543,6 +3543,8 @@ static int __genpd_dev_pm_attach(struct device *dev, struct device *base_dev,
- 		return -EPROBE_DEFER;
- 	}
- 
-+	device_link_add(base_dev, &pd->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
-+
- 	return 1;
- 
- err:
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261112-01-pm-device-link-9fdd0fe59a49
-
-Best regards,
---  
-Yixun Lan <dlan@kernel.org>
-
+--4qSGDFIHvT9Otk8F--
