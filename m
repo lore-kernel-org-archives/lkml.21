@@ -1,59 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796877;
-	b=N4fBKGHzn9LrstYaTqz24lUSNA+9mq5aMjZwRFl46EZwRO5e9ukv89tOTCU4EM92TeIS
-	 Z+yvKZpkrkhuZpQMydtyvLM8E/Woy3jREZlRwYJNaTWXvJ/263WfsBQpB8n7yZv+GEHdf
-	 bGnU1rXFgLRH76I1w1rooPnXIjt+Anskn0IAKo2PvL0gm0Bafa6zmg2+KO0VeZcyDvsXK
-	 frmqh3RnrsU+vxTGslMzzDY39V/A+GuNxY7V9mCrVbIgng0DTEv1uGFkdVISdk1y7LZ+9
-	 nLTfxsC4u32/CvMdIIM94HZ6xnyOX6hcoIII0am08sHenH0usAIeQwGjUdAGB4c1Eyg==
+	t=1796796893;
+	b=Pt28znaklOLdFI0RUMCmq8v+nf+12SozZnbP2s2237W3srw932ppndUkZTQJvt2+W1Cv
+	 kbDSJl0e5kWSBHKS0Eec5/fsDfRsGKMHkV2UNcoTKdEQrHSpU9+JAD2zrl6amPIlXmUhe
+	 HiMRZNgjOYlVaH7mt0bM4ip0pwol/tTB38RrN+epYn9cqeETfczIFIhjawerQQ6XhDrmM
+	 MGrdFDgafmT2tQg52E8PJWfVsiUNxJY9Ug1mCS3F4akucRPoCoDZCTbyNfoxOdQVqlMPI
+	 my0/Fmt/zmmN6loIo+Z6MNNIsXYVlzzAFaUPrVQkWlyQiXPdPBOAw3XYK875oIA/pVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796877;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=O19BGbyVwnB3L9MUh0z33pksNDe7PoH55xIFD/TAlMQ=;
-	b=EwgnWhenLhenr/AjW1JCLO9cyDvt3haVm5iGs6VuxuYFGo/tfGR+/rrKsqycBCZmxsBY
-	 gSi6B8ZHyinyMohKN7Jdr77BmKuvLuXEH19y6AXQER6yjzWbhpcAqpS+7K2wZ3TeqVc4g
-	 gMdNqgJHO3Ce+yrPCr3sfsxlEPG9wKSF0vWNY6wlN5UCqf/h+M5iWCwTiRCaE50dFV4YT
-	 9DU5pEX4lI1a4Mum6aHRX+StVNL50VsdIGYPYNJsdfPmYsmLPpBMUT2NSjadzZj9yq5um
-	 JCjZv/ge8LzlGGFfEa5wpobgwwW2CIFPTm1OUFvGFpv6KAmY5pnn0ffB1J9qYX8XWJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796893;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1lCOguxswMThdpild23o6hBh2Z9BWiRVXHiL+PpZU/0=;
+	b=3v1oRhvrpnOqo22Z6AOQTBeY2dAmWpHytuI/X3ixYWlN65fCkTHuDgI6o+Qo6gTkAkw6
+	 pp3pfx7v/Fjd5FMP2j4V1BmU4qAAV2hQ7ORfHFFv4x43VGY5Bp/hGgZpMraIOIWwcf48a
+	 hFIM0vNGr7qcePKd3FETnPFuvCyPw1F/hCnPDCHsGCO5qayMf7VGNkmMGtDaL19p/Tupo
+	 drLDChHY+jhlcA9ja6LXsIl4ynA3pyQf3Tokd53uKrF6g0jGNaQrpRA4BEZpGmwlGSCAU
+	 YUXmzEZg1a6k7OPLDms/fAayOneS2xDQSOTpyUH6Cvqn1AJ7WzkaHl4RJKkNHOXBOvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=JnyDWgNh;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VgVILWEc;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4328606A693;
-	Wed,  9 Dec 2026 06:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4328606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFD0606A31D;
+	Wed,  9 Dec 2026 06:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFD0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=JnyDWgNh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796796790;
-	bh=O19BGbyVwnB3L9MUh0z33pksNDe7PoH55xIFD/TAlMQ=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=JnyDWgNh2z+aWHuGeCKw2zeLM69tCBSMucKDHfoauSL8hkhfkQQzRZNtX39/wsf6p
-	 d8Rv1JfNTKEZvbw0hyHhS7jbU3NV10lIGELELaEigafe2aZpciqQN7Cu9sK7FpXRF6
-	 2tH+OdIcRZwTySPaX/ewyqHs7E3x6sIykMtoPZpw=
-X-QQ-mid: zesmtpgz1t1796796788t889463c7
-X-QQ-Originating-IP: j2jaXvIP+00hzmR1e7o7QO4B3xhP0xDp+vY9nhba1D0=
-Received: from = ( [183.48.245.196])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 14:13:05 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4178874071767953873
-EX-QQ-RecipientCnt: 18
-From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Date: Wed, 09 Dec 2026 06:12:48 +0000
-Subject: [PATCH v6 4/5] riscv: dts: spacemit: Add the K3 APB timer
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VgVILWEc
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L06FD2046678;
+	Wed, 9 Dec 2026 06:14:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=1lCOgu
+	xswMThdpild23o6hBh2Z9BWiRVXHiL+PpZU/0=; b=VgVILWEcF9qKNIrcbMu4vu
+	uTx6f9su08UMPYcGSEC3O5w5/idyCKvk3sf31XyIhxaTQF0MO4LGD5OYNzDeQe9t
+	8CP5vMV6ttygBgjCR47AiOOPwJ0N4a/ZfO48UwxlEu4fmTZUOERDd/ix9nLtn4UL
+	2Jl4bB7j5Vto4IQnGf244HxBGuszrCNoj2/hlvMh8dRfzq8JMdCcWu2lBZJGVI6Y
+	XXDi+lInjymrfaG+CIJKisCrb0iara05udZ+pDl5Sz0Wn9aqZZ2RlTIvaIHd+02B
+	ZVtATbIeV44LBBiVMJ/hxVbK6XYlU4D6fwP8iIo2BXSUhYCzBIceCnBc8IzEWf2w
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43a8ea-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 06:14:31 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B92Thpq523722;
+	Wed, 9 Dec 2026 06:14:31 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6kksx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 06:14:31 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B96DZMq29229816
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 06:13:35 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 50A4458061;
+	Wed,  9 Dec 2026 06:14:28 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 066F95803F;
+	Wed,  9 Dec 2026 06:14:20 +0000 (GMT)
+Received: from [9.39.25.42] (unknown [9.39.25.42])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 06:14:19 +0000 (GMT)
+Message-ID: <489a91b3-c6b1-45b0-917f-7b6a78a102d1@linux.ibm.com>
+Date: Wed, 9 Dec 2026 11:44:18 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,94 +85,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v4 3/8] net/smc: store each cursor once in
+ smc_switch_cursor()
+To: hexlabsecurity@proton.me, "D. Wythe" <alibuda@linux.alibaba.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>,
+        Willem de Bruijn <willemb@google.com>,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
+        netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>,
+        Wen Gu <guwen@linux.alibaba.com>,
+        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+        Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org,
+        Wenjia Zhang <wenjia@linux.ibm.com>,
+        Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
+ <20261206-b4-disp-7aa83bc6-v4-3-90de285008a0@proton.me>
+Content-Language: en-US
+From: Sidraya Jayagond <sidraya@linux.ibm.com>
+In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-3-90de285008a0@proton.me>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-spacemit-soc-timer-v6-4-88c540359468@linux.spacemit.com>
-References: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
-In-Reply-To: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1546;
- i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=eQMxzwcGT63jJp9/lADCdUWTiw98Ed6NzEV5vLrvKZw=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNkSH+MCAlY8d3+ouNJpiVr8w0TBmPB76xSeX+jxWHteT
- mfel9CVHaUsDGJcDLJiiizdD3i2FfhE2RYIFPrCzGFlAhnCwMUpABNpz2Zk2PebyS6YZd13l/4b
- 0Q7sJqvmJk5Jq1ASy+s9kLbU8P6KYEaGk408y19ee9T1X/OP0dwnMa9y70Vtuf9oR0RWh9P7Jl0
- zJgA=
-X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
- fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MA1Hj+LbltxIQjZIhXeywy9FmS+Rx3OYLT9MKXfPd+ELgblzH0Z7deWB
-	FPBBs7juvhbyHnHwbBLNV/m0KK0t3lz4kMOjLnPyD+hugl9MdIBDRnTtd7qZKuv9yr/Ey/j
-	fn+S5zE7DGr76yMqSnfLyxel3omy/QXA6n8gifzLjyPIXzMLCiGIC9dnWKQvaHsOkBUCaeG
-	jjwsVUrHr7zj+TH6SW/ErIM0aeA+8TdQNNBF8lh5a2VEQBr1a/dxyf3FpLkpfJUwfZDpz/5
-	BKmIQuxGH8cwA3YE83wSZK8EONVY6LliZfCG0QczxXpX0+ijfefAGBF+cu6tCNTg24w1OHP
-	nhUw/0Lut64jbuR7g45sG2SV61J0xwuc323NefGWv/4lRfwhsfQQ93I9JtlkvPe06ZPSgym
-	tvco36WRMf+/w0VhltBA0dOAHSEy3PUT0qsx2q08WGTe345DZGxjz0fZbGO+cQ9MXwyDC8e
-	bSDTpMLKsqjnXHgS0ARafjMLff1wj2q8yjacoaF4CDTidfK7a35SDeMVWpUXEfe5kukMzTp
-	BPg7h0p6fVe1Dx0Ig1hq1KWoq1oyR0781AaJNOyw2wH3iovb/i6VCqpcoU6TljoOpA2XeEE
-	YR+TULlGJ2cYAL1r5yBsNQuThCx3r9QsiXSsAkzfZgJ60MozLLc/dZruOR093MRdY9CXMMt
-	f+itE/kXId+gVa8zndgQIQnt1YWtnjDyNMvu9DmAP3eIqn+nbxY/S70B6Td9izS76RHrXvC
-	8pRMlDwGqXJns1KK+xVlsAEC1+IDj/pebGUH20rFy8/SE/6YEk2GjiZSS8uXB/yr3AkxWEt
-	J2vqjMwkXxOOhEewW9FfAlWJEyDPsGUBZuH5LscLWf5GdOo3/ykBjDzQJNTcupNagC5nJbD
-	9HJhd6F2dARs39G0eF5nhJcyaXdRk6lHMtwRVIW7XURTAQkve3K7l5ZHzfXnzEmADwUYKEB
-	Zisn9CRKS/FHjHKSeDnP6fzuo4tnN/TLc//NiFMQH3NzGx6Khc7XWPrzcUVkm6Z4gFVGUC4
-	OCq4+2rTCAdVUYPT4zGHZsuldSTMCabDlEJ7mXrHQay7tbs24lM0sy9ZomC2jaYCijg/NRJ
-	INEDNMFbv6KghQrON17F2gbJYQUUPA72rpwKWYtFjSHijDHg53eB36bnKardwvN2Q==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX9RWCFati7Igp
+ qF8Qopd2GOvYyxO5xgccnDsbBYTvAfvmeoBxBHQcgHvwRvYCWjDCk16cuL2ePN/coPdRJy+db3h
+ fixPQx0vlCUcOtg5P/kKHPj3OwQZ6l1cXmUzY0mJWfbpgag4wl4kPgIav+AsZL1T5fAYzBwRhKZ
+ soPMGKFAzbeFWohFk18Wn7yW59hKHxI2CpYXKlqGHW/WLvVr9AKuHX7Gd+QBxhNv5mde8SLQ+3M
+ bjB8iMlDask9HK7yAWD6e57HSx+hriWPbhbjUCo3q70FKtu6yDCLvmhgwmUmisX0kkjANQm/S6c
+ 07cMOm55DB3h+n566wOFtgRhLbhoM/sBNjAFqWoB9y9BY/bfTGnaZyPygFleAOmLYqCXLmLe0hz
+ +PLqXbXFAciOiNNuOPwmoJ0Yyh8Piq5dqgbZLY8WaTScA+TRAz6n6WjeZg5WtJRkMP/wCAD4rcJ
+ UgL8zpL3EoO+7xRFzhA==
+X-Proofpoint-GUID: xE0iTpulvHuPQubFaclSoEy6t9b9J1vH
+X-Proofpoint-ORIG-GUID: RAms4spYDSicn736WQ5ORW1pkaKoSG0u
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b18f1c8 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=Gbe8TRwyPYOFa5_HTVYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfXw2DKCc30xO3e
+ wn3FPueFqOggNKzz+S4rVbo7Yrx06bCrTFDX3GnbQEWKCf7EFUb2uyWQfOnA1oTcQt5wPIvAOnY
+ a95B1ENxr2Ywh0HmesMOFGofgRB/IMY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090020
 
-Describe the APB timer at 0xd4016000, select counter 0 and wire that
-counter's interrupt so the block can provide a shared clockevent.
-Select the oscillator-derived 1 MHz input and connect the functional
-clock, bus clock and reset.
 
-The register interface is compatible with K1, so use the K1 fallback
-following the K3 compatible.
 
-Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+On 06/12/26 12:51 pm, Bryam Vargas via B4 Relay wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
+> 
+> smc_switch_cursor() rewinds tx_curs_sent and local_tx_ctrl.prod, then
+> advances them and the two fin cursors in place with smc_curs_add(),
+> which updates count and wrap in separate steps. smc_tx_prepared_sends()
+> reads tx_curs_sent without send_lock or the socket spinlock, e.g. from
+> smc_close_stream_wait(): a cursor caught between the wrap increment and
+> the reduction of the count reads as nothing left to send, and close()
+> stops waiting while data is still queued.
+> 
+> Compute the cursors on local copies and store each of them once with
+> smc_curs_copy(), as smc_tx_rdma_writes() does.
+> 
+> Keep the store of tx_curs_sent before the credit to sndbuf_space, as it
+> is now: smc_tx_sendmsg() can take that space while the switch runs, and
+> smc_tx_prepared_sends() needs tx_curs_prep within one send buffer of
+> tx_curs_sent.
+> 
+> Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
+> Closes: https://lore.kernel.org/all/sashiko-outbox-215218@kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+> ---
+>  net/smc/smc_core.c | 46 ++++++++++++++++++++++++++--------------------
+>  1 file changed, 26 insertions(+), 20 deletions(-)
+> 
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index fb9f6a4eb683..303c31db3529 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1054,35 +1054,41 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+>  			     struct smc_wr_buf *wr_buf)
+>  {
+>  	struct smc_connection *conn = &smc->conn;
+> -	union smc_host_cursor cons, fin;
+> +	union smc_host_cursor cons, prod, sent;
+>  	int rc = 0;
+> -	int diff;
+> +	int diff = 0;
+>  
+>  	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
+> -	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
+> -	smc_curs_copy(&fin, &conn->local_tx_ctrl_fin, conn);
+> -	/* set prod cursor to old state, enforce tx_rdma_writes() */
+> -	smc_curs_copy(&conn->local_tx_ctrl.prod, &fin, conn);
+> +	/* The cursors of the connection have readers outside send_lock and
+> +	 * the socket spinlock: work on copies and store each cursor once.
+> +	 */
+> +	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
+> +	smc_curs_copy(&prod, &conn->local_tx_ctrl_fin, conn);
+>  	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
+>  
+> -	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
+> -		/* cons cursor advanced more than fin, and prod was set
+> -		 * fin above, so now prod is smaller than cons. Fix that.
+> +	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &prod) < 0) {
+> +		/* cons cursor advanced more than fin: the peer has read
+> +		 * that far, so resend from there and count it as confirmed.
+> +		 */
+> +		diff = smc_curs_diff(conn->peer_rmbe_size, &prod, &cons);
+> +		smc_curs_add(conn->sndbuf_desc->len, &sent, diff);
+> +		smc_curs_add(conn->peer_rmbe_size, &prod, diff);
+> +		smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
+> +		smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
+> +	}
+> +	/* set the sent and prod cursors to the resend's start, enforce
+> +	 * tx_rdma_writes()
+> +	 */
+> +	smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
+> +	smc_curs_copy(&conn->local_tx_ctrl.prod, &prod, conn);
+> +	if (diff > 0) {
+> +		/* after tx_curs_sent is stored: a sender that takes this
+> +		 * space moves tx_curs_prep, which has to stay within one
+> +		 * send buffer of tx_curs_sent
+>  		 */
+> -		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
+> -		smc_curs_add(conn->sndbuf_desc->len,
+> -			     &conn->tx_curs_sent, diff);
+> -		smc_curs_add(conn->sndbuf_desc->len,
+> -			     &conn->tx_curs_fin, diff);
+> -
+>  		smp_mb__before_atomic();
+>  		atomic_add(diff, &conn->sndbuf_space);
+>  		smp_mb__after_atomic();
+> -
+> -		smc_curs_add(conn->peer_rmbe_size,
+> -			     &conn->local_tx_ctrl.prod, diff);
+> -		smc_curs_add(conn->peer_rmbe_size,
+> -			     &conn->local_tx_ctrl_fin, diff);
+>  	}
+>  	/* recalculate, value is used by tx_rdma_writes() */
+>  	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
+> 
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8c..9584bb93bf33 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -777,6 +777,19 @@ syscon_apbc: system-controller@d4015000 {
- 			#reset-cells = <1>;
- 		};
- 
-+		timer1: timer@d4016000 {
-+			compatible = "spacemit,k3-timer", "spacemit,k1-timer";
-+			reg = <0x0 0xd4016000 0x0 0x100>;
-+			clocks = <&syscon_apbc CLK_APBC_TIMERS1>,
-+				 <&syscon_apbc CLK_APBC_TIMERS1_BUS>;
-+			clock-names = "func", "bus";
-+			spacemit,counter = <0>;
-+			assigned-clocks = <&syscon_apbc CLK_APBC_TIMERS1>;
-+			assigned-clock-rates = <1000000>;
-+			interrupts = <26 IRQ_TYPE_LEVEL_HIGH>;
-+			resets = <&syscon_apbc RESET_APBC_TIMERS1>;
-+		};
-+
- 		uart0: serial@d4017000 {
- 			compatible = "spacemit,k3-uart", "intel,xscale-uart";
- 			reg = <0x0 0xd4017000 0x0 0x100>;
-
--- 
-2.56.0
-
+Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
