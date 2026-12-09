@@ -1,113 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796809782;
-	b=uuNbFZuBi1FS0oTOyuDJM5oFiq6Wq17nc20N//s+kU7Fc4rRBHS+3j/N0tv8ooa5A1BH
-	 IGF+ImCaNE13ZWDkaoR01ctgv/6bFFbpUuR89lAPjMFINWHVDpYo0lSMg5igdeCVzhzv+
-	 8CYao7n2IrGKf9ugQMHfoJKP0V7+ic1OMFk6gCvbEpVR/m0jWnLVGjwXDNNJ73H5ITE8h
-	 o+tOJl4wd0i1QzMK+c6wI8XX1CXfQnuXPLttkT+CU0c3gsKKB3KclHZA28RvS4rfhp1gp
-	 lS6/LXeS70B8eRcvvmvAYkNoLva5uvSKuD2gxvN3BZFkViyzEVyBAkUmyfdGIk/pstQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809782;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Disclaimer:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9KFGj/N55TEPASKApFWx+UZYkWhJxA521T7y1ASV3OI=;
-	b=SqfEMdA8fIGRiP7bg4lwyobRwRvOVXOwuAN72lHatkAhZHeg/oIGBctAonQlCHroGpyR
-	 T8eNZd0ROqP+un5GzWTpiU/41MRr7VZpbF7HVUuy0pvjD2xPT94Fihge00u0WvBCXkqSN
-	 JOiApZEWVa4r0a2XHelJcKgAuU1OzKiauSB/8r1eyw0isou06C0pMOFaSRqIHIxaU0Oah
-	 Zh8ni46/frmFQaCKoczYGyagKSprdX1LYescW8H0La84kcQN5nN/ozgBs7jVpiXuNH9Yw
-	 VEXXAfGU9HB6iPAelxdPiMl5z9l/7DAcJtNv9aTLk3M8V6AHdOoA/OdYygB4nD8Bf8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=hT0YQYIU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013009.outbound.protection.outlook.com [52.101.72.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796809841;
+	b=wLrcwpipAYFmCiZp63zLjggt8HTsMBsyoQ5n/tbZkW72rmx9qhe/7f7bfS6JosF0V/Gr
+	 ldzGbGRw/oSnXWXIaJFUuppP61+49H52tqoN+pMnDaVsTze75oTRwAy4OpAAmVvtiFQHl
+	 audaD8dCfMK1anr7hcxdjppuly8KhslFQLjqPQE1T3q/34ckYEQFXdS5j9pim9zW136oa
+	 JBBUbZVf5jknKY3d5Ns4oWKSwEymJDrICCXezRQ0XErxBn8X9wIvtMjIJfpiOHXAXiw/y
+	 Rhp0XFd7kKZwjawkTQCugyIc2KgACObUwaVIu0ZJDSX4M22nI+IID2q8toIUWe4zHtw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809841;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+G0ItIuTvzdWruVD+CrnSme0uEWI74J8HXJuPKTbCDQ=;
+	b=X4gekAwVJuCfmr6sdMp+g+8kmNvJu0LC/uu+lNITJ5Jt8zAe/uAB0GaRsx2yM9zbTitc
+	 GxW0Qp7F/55e/Wnge3KF95IE+3ZE5o3wRqRt1kpAuLFX4pWsaSaZJkLsZnJp8Y/VReCvr
+	 cadm60G740i8X0MoAMVQBkTeiju4VlKVm4VfKoejvq+cYOE4k4toIeEDyRhwa1WiFoMlf
+	 nYVfAsDucJD6sb+2i3brA/J3doVbMSEa/OpHWgB8uy9vx/sHlCFEZ/CcyxZtp8Ja0JHu0
+	 yjW0JEwNv9yV9h4geXdNt0IrnshiLWWeYWWUgEqFfWRSua6YhvcFfxJUCGVX8I/OKQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hSrgXrF9;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C776E606A31D;
-	Wed,  9 Dec 2026 09:49:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C776E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 020F2606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 020F2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=hT0YQYIU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HIfVkZ37jUbczkttAWdJMZIrOPeJyUybKPTwXYnaIPvBTKPYXrGEY0cgiyodPEYwBvKEN+NobQ8UtlMt0BahuTO8aoT8R7rpPg6OA0t9zS0sZ0sF3TW7J7tVpQqzQT5/kBYj+RrLFT6lTuqVTfrX6uTJrSkxuKbRPWxYl80FI+0uRQ2dmPKNuSD/6zm/429IAN2pTs7Ypr/68vjE+TzgiIdlukoX4hfiHuQb3ftU1TcFpo34E3J/y2+DzVvFtvsFc652HF+Sx9j9w6E5y/EGUUimeRSLypG77AVYKMMRv3/usYAo8zg6YBRjUVdoArOc2g2RV0GYw1LkaSyTWBKMwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9KFGj/N55TEPASKApFWx+UZYkWhJxA521T7y1ASV3OI=;
- b=ngkciSzgOocUggw44l3znXr2HhhWqRYY2PyOUadbMVvod+xJg/sVwE90z+34vjXCYiVeLc2TyQfL2VXgK/5xq5hoEF5oIHjh5nn8AoIk3O9UoZw2UM26gfPQ2vnzW9dsyoy7f+cVKve28zf1lUgOI5xNOopKGoZvhsIC7uFax7FGmxJyb0AU2ymJC+VsNIqHUWYmKBoZYsPUH5IdTnyfpkIjr1e/04s1UYsv/sdIIQu5hzXrXb9Ox81a+Bz9euij9gm2h82tICU0Jsfsogvi+JyDUCFj3SfetsDZ3Y0B5ZKYxkcC3HOoN7xrWUItl7EV2sW5qp+gHcQXW/Qxo2Nx6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9KFGj/N55TEPASKApFWx+UZYkWhJxA521T7y1ASV3OI=;
- b=hT0YQYIUSzDMxnSutYK0d1GZfJ+uy4Cy4sXfB+LWMkPp0cLkUHBqZE5SMY0clfv0k2Z/gVO9jq6Ih0Dhhx7G2h4YP+Ywo7ZtjtOUKtuLPtyUF6vJ3mGnXKRBO0jWfyT6kFztlBYvqRFWkHs2W7dgEdyr3oI6zL/l/zKujXBp9phoI0wI8NIt5NZyZ6ToBaS/KUKjvNGxACfwzqicg6uVLbjm3/EoWOEVlRH/PLvU9yCWzjsHgJOYnGuNDHLnbECb7avHFmuARI5YbiN5eAcftNI6nKrN5sosAR1a5sxdgo10MFNhwlAXmgXB22kjWAhhIM1vHDKTMwhKhKD+XL2BRA==
-Received: from DUZPR01CA0238.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b5::9) by DU4PR10MB9046.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:10:563::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 09:49:25 +0000
-Received: from DB1PEPF000509ED.eurprd03.prod.outlook.com
- (2603:10a6:10:4b5:cafe::99) by DUZPR01CA0238.outlook.office365.com
- (2603:10a6:10:4b5::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 09:49:25 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- DB1PEPF000509ED.mail.protection.outlook.com (10.167.242.71) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 09:49:24 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 10:50:44 +0100
-Received: from gnbcxd0016.gnb.st.com.gnb.st.com (10.130.77.119) by
- STKDAG1NODE2.st.com (10.75.128.133) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 10:49:20 +0100
-Date: Wed, 9 Dec 2026 10:49:13 +0100
-From: Alain Volmat <alain.volmat@foss.st.com>
-To: Lee Jones <lee@kernel.org>
-CC: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Andi Shyti
-	<andi.shyti@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Enrico Zanda
-	<e.zanda1@gmail.com>, Cedric Madianga <cedric.madianga@gmail.com>,
-	=?iso-8859-1?Q?Cl=E9ment?= Le Goffic <clement.legoffic@foss.st.com>,
-	<linux-i2c@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH v2 4/9] i2c: stm32f7: Prevent duplicate execution of
- stm32f7_i2c_dma_callback()
-Message-ID: <axkkC4EAPnZCUzq0@gnbcxd0016.gnb.st.com.gnb.st.com>
-References: <20261208163248.1658285-1-lee@kernel.org>
- <20261208163248.1658285-5-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hSrgXrF9
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso4570785e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:50:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796809839; x=1797414639; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+G0ItIuTvzdWruVD+CrnSme0uEWI74J8HXJuPKTbCDQ=;
+        b=hSrgXrF9OajuQjMV/4Qir5PBT9PzxeHrnlGnIKdsCWyTh5OfX9FOKtUM9aERkNnIsk
+         L4eClg1P0XqKoiVyas00BiQ0NJ12mUtbk30dvmWWoWY7LpeI5EOdr7CiSO/1rY69GJTs
+         4+awGhltGvX6WC8asZn2bx3D4bdh00BsrYSrACymc4DUMMpP6we+cTrJcfoM8dYVBQYY
+         yoz593l/WFUU3kNIBbqlIyD18Hbzhe7BNmVePmPO1WiBmr0GH4ZQfQVVhCVUQK8BHZnC
+         6hIUvvMl+AUe700Ts0jvKfBUfahr87c/8OEGrRvXhLv1QytcdrkEh6n4E4ajvYGgOaTu
+         WDqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796809839; x=1797414639;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+G0ItIuTvzdWruVD+CrnSme0uEWI74J8HXJuPKTbCDQ=;
+        b=KK9taLd5r55RrU7H1mAsKJjBNXhMTnlZZakSuNhi03JJObJobQgX4I1MSyeHlh/fys
+         A4htScfwONrGXdiDvf6j5RC5LGpM3jP+T6aqaVBx945zWZjtJoWayD7nGp2EoWhZV4kY
+         sHbpwVWheTorZg58/kbkJP+9mdKncGjV6OsUD7Wby6EAj0TDTqqzi8LQH4thEcQgB7Ew
+         FU0+ZfL2v6d62PWr+ATC2TKOhr0c4tjiKhb0OnJeuPZ092v6hC7LEEV4r3Es9OUpoQw+
+         5+dePTMs0U2uFIf+gcuwHAyDs5SC3rTrukpq3mJlaVvJtRjB2mMQt/rqYi0YmoPWXDzE
+         hTjg==
+X-Forwarded-Encrypted: i=1; AL+hErHoxVhAIbSDfA5OeTyE7N/APGvb60F3DFctS7ukJdyxIkHy/BKwggWfr5Rd4sOC3F9+fHn9cA1Mry3vCEc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WSTJy8TgIf2NvTNeNhTnQltsdCgRLl2fEvqxOBbqwgH/TD3hZ
+	aagaWAweYdzwfh0fZBesED9uooSI5x9VTDq4e0ys+q2UizcrSvypTRl3P4jBwjMvgUM=
+X-Gm-Gg: AZFdTZeAsxVh/r2TSNJgt2P7PcZ/kwoyrt5ENzh/wnioVrCQAhEbwCPdKAIKV44HQGd
+	X+Hw5rG9/WD8O5KhGME5EH5Q7//uSaxFmUMGSdST7Atwr7ogNizPrkf6/34GC1aFIZlBDXln/Fa
+	p18bcWYrnB1LZdF9WNEVPEQO9jCx8zIOMyTEGhE8cG7C4ZbVV8JGm0xtQwVEJ2tcs5PER8QYiey
+	CloUEsnkWWbWT+ZE+KAMjaalH5i+70+cz4aNJZM3IRLiI21/Umx2AH4dsk5XNjIBdB6n/AP0W5J
+	OeoS+yk8SLCyc+iUVngY9S0eLPLU1dYkeXTzNg1HwRbqqHE5doQOIBlINE2pN/SxUkZUBsg1UI5
+	eWXUQEHABwCETgTGxhiCNF/saZCTKYDAeq3OslforkjJrJihh1GKF8RPLAXuocx1xKX/A5/skCk
+	lnmLzMzQPyjyPhEaRtUfp8loQo6jXmkRrDd9Exc2zwCj/bdnYIYlWrsiHGCtIdt+E8tHn3aCDeh
+	B1tJnncHhUZA6Iy1VHa+Jik/ZGnPVTVwWXXH11xYFKoF5NC+crcXZUOr9LfbsNf1trUIqL5Gt9h
+	wRwgXmL4wcoNP8UY+42rB+k3jRpB9FBtx0k4fPc=
+X-Received: by 2002:a05:600c:4fd4:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bc0ed3a664mr45252495e9.11.1796809838773;
+        Wed, 09 Dec 2026 01:50:38 -0800 (PST)
+Received: from localhost ([140.209.217.211])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11c83ca8sm22849465e9.1.2026.12.09.01.50.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 01:50:38 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:50:34 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <axkkAlhECrhp6HBX@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261208201716.GA1125654@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,76 +108,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208163248.1658285-5-lee@kernel.org>
-X-Disclaimer: ce message est personnel / this message is private
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509ED:EE_|DU4PR10MB9046:EE_
-X-MS-Office365-Filtering-Correlation-Id: e34f82e8-23c6-4d15-9da9-08df55d9b571
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|376014|1800799024|7416014|36860700016|5023799004|4143699003|11063799006|6133799003|18002099003|22082099003|10067099003|261026121527099003|56012099006|261021121427099003|261028144727099003|261009223027099003|261021123027099003|261022105027099003|261026140227099003|261022075727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	/fqYW7sFzjQuEkIsg66bKfdkqUGZ5TFBqYtHrIrqq/M7KnPgebHab8nY5Rb3RzSWaOxquQnzshVt7C2vPLfjVN8WOsOb/pC/JmK1Puu98Zd3OmDQKc4h9T7MjEW9M5TKdESNzfUMYXOGGOUPKKzSw8jaiyegjX7tbMEojUAYrF6PEM9xsYyrSwJjwjKHLn2l4S9CnfI8k5pyj7GXOdKuFUmQgvSbYHJNwFXbybcwMN9SQqkw11AdUDPfueVCQ+CRn32yiDmvRb5SukzIQojOiOUpU2jWnrfHSt3fcdZV9Wy1hj4+6nATnt7RiOtYJexZqnWH2x5uBu1oYvZ9YJmrsvJk0pHYFC28YftepgvcJg223S4IenvzbC3F0AV3hbRwx9Pf+aIncFTwxlzPUYDSQm1H4OA2VRVG5h5Ue8EgXYc7EXsZ2om/jEtMofCVC6Ajbmo5jWxc8hHQupS1uvUIgcVTsMOUuDJ1hWef05Q534OnKQ/Px/UkDvp3b5BnCqrmWgatOP48EpBj0DG2bWxXZu3fMOKvo6hIhP6oflbJj6d5qT5Z7ELWmRNVAVLsCrnexrCKgOG0ztXHEOfTadz/xSnWt0bPfI59yCFf74wuUz215Hhn1dNb0KM1eVpvpzXWFyksyuwekEKXEUmeDsAxdA==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(7416014)(36860700016)(5023799004)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(261026121527099003)(56012099006)(261021121427099003)(261028144727099003)(261009223027099003)(261021123027099003)(261022105027099003)(261026140227099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	yXhPghJjGUy8/eaca9MLgPoHqR3q5OK85JP8fdM0ceaVvrjTUbFLu5WR7Eybpjf3ItlGs+31cDf6Z1hY1/p25icrTeeSCELTpYMYA3JfcukNNPlezHidxzYNt6fheHTSGJdvNo6guxL3yZK3gNuNJAwIIEaWcfpTAKHRB6eQucRkwN8w5EL0/kD2XbqGI5G6knLXiUaTpMQnng3Dql/dtahjWBBUSs9qwjYGrsUayHYVmGZJL1wfptA076wUWTAKlHxvL2d+8DG5cHBOPkEdRv5ee/WTDVgtWg75feJWR2Ox0cTXL7HeqyZXYFq+dYuJ45iJGSoWoODLXhlmBN3NuU5QBy9W5L3Wasfn1fb1b+qmk4ttzOjJEveTHk2TH6mowp0z1Tjed1WYQT9VyaQGjnHZixbpp/qU3Ims8Yyp7tdXyv/nrTDkTFsNzLMoVOo0
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:49:24.9050
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e34f82e8-23c6-4d15-9da9-08df55d9b571
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509ED.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR10MB9046
+In-Reply-To: <20261208201716.GA1125654@nvidia.com>
 
-Hi,
+Tue, Dec 08, 2026 at 09:17:16PM +0100, jgg@nvidia.com wrote:
+>On Fri, Nov 13, 2026 at 05:08:37PM +0100, Jiri Pirko wrote:
+>> From: Jiri Pirko <jiri@nvidia.com>
+>> 
+>> Define the TDX attestation family and reserve family ID 2. Add its ABI
+>> snapshot, registry entry and generated kernel and UAPI files.
+>> 
+>> The ABI is intentionally specification-first. The generated descriptor
+>> is linked with the provider implementation in the following patch.
+>> 
+>> Assisted-by: Cursor: GPT-5.6 Sol
+>> Assisted-by: Cursor: Claude Opus 5.5
+>> Signed-off-by: Jiri Pirko <jiri@nvidia.com>
+>> ---
+>> RFC->RFCv2:
+>> - generated the kernel files into drivers/virt/coco/tdx-guest/
+>> - dropped the family's priv lifecycle hook
+>> - generated an extension fill in place of a stub fill
+>> - wrote the spec as op trees and records
+>> - numbered every enum member
+>> - moved the generated UAPI headers to include/uapi/ctlv/
+>> - documented every item of the spec
+>> - put each field's doc above its generated helpers
+>> - gave the legacy and DICE Quote formats as evidence-vendor-format
+>>   values
+>> - said message instead of wire
+>> ---
+>>  .../ctlv/abi/ctlv-attestation-tdx.yaml        | 21 ++++++
+>>  Documentation/ctlv/abi/families.registry.yaml |  1 +
+>>  Documentation/ctlv/families.yaml              |  1 +
+>>  Documentation/ctlv/generated-files.yaml       |  7 ++
+>>  .../ctlv/specs/ctlv-attestation-tdx.yaml      | 25 +++++++
+>>  MAINTAINERS                                   |  1 +
+>>  .../coco/tdx-guest/ctlv_attestation_tdx_gen.c | 65 +++++++++++++++++++
+>>  .../coco/tdx-guest/ctlv_attestation_tdx_gen.h | 44 +++++++++++++
+>>  include/uapi/ctlv/ctlv_attestation_tdx_gen.h  | 42 ++++++++++++
+>>  include/uapi/ctlv/ctlv_families_gen.h         |  1 +
+>>  10 files changed, 208 insertions(+)
+>>  create mode 100644 Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
+>>  create mode 100644 Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
+>>  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.c
+>>  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.h
+>>  create mode 100644 include/uapi/ctlv/ctlv_attestation_tdx_gen.h
+>> 
+>> diff --git a/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml b/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
+>> new file mode 100644
+>> index 000000000000..f8dc3c085c71
+>> --- /dev/null
+>> +++ b/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
+>> @@ -0,0 +1,21 @@
+>> +# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+>> +%YAML 1.2
+>> +---
+>> +# Checked-in ABI snapshot of the ctlv-attestation-tdx family, from
+>> +# Documentation/ctlv/specs/ctlv-attestation-tdx.yaml, written by
+>> +# "make -C tools/ctlv regen".
+>> +#
+>> +# Updating the file is how a UAPI change gets reviewed; an update that
+>> +# removes or renumbers anything, narrows a bound, or makes a member required
+>> +# is an ABI break, whatever the file says afterwards.
+>> +family: {name: ctlv-attestation-tdx, id: 2, inherits: ctlv-attestation}
+>> +enums:
+>> +  evidence-vendor-format: {quote: 1, quote-dice: 2}
+>> +records:
+>> +  device-info:
+>> +    id: 0x00010000
+>> +    fields:
+>> +      mrconfigid: {number: 1, type: binary, length: 48}
+>> +      mrowner: {number: 2, type: binary, length: 48}
+>> +      mrownerconfig: {number: 3, type: binary, length: 48}
+>> +fills: {device-info: device-info}
+>> diff --git a/Documentation/ctlv/abi/families.registry.yaml b/Documentation/ctlv/abi/families.registry.yaml
+>> index 7a5c6af29565..0f55cc4f2e35 100644
+>> --- a/Documentation/ctlv/abi/families.registry.yaml
+>> +++ b/Documentation/ctlv/abi/families.registry.yaml
+>> @@ -6,3 +6,4 @@
+>>  families:
+>>    - ctlv
+>>    - ctlv-attestation
+>> +  - ctlv-attestation-tdx
+>> diff --git a/Documentation/ctlv/families.yaml b/Documentation/ctlv/families.yaml
+>> index dbb0243b873d..27bafae3ca66 100644
+>> --- a/Documentation/ctlv/families.yaml
+>> +++ b/Documentation/ctlv/families.yaml
+>> @@ -16,3 +16,4 @@
+>>  families:
+>>    - ctlv
+>>    - ctlv-attestation
+>> +  - ctlv-attestation-tdx
+>> diff --git a/Documentation/ctlv/generated-files.yaml b/Documentation/ctlv/generated-files.yaml
+>> index 00a56634805d..e78997f13334 100644
+>> --- a/Documentation/ctlv/generated-files.yaml
+>> +++ b/Documentation/ctlv/generated-files.yaml
+>> @@ -23,3 +23,10 @@ families:
+>>        uapi-header: include/uapi/ctlv/ctlv_attestation_gen.h
+>>        kernel-header: drivers/attestation/generated/ctlv_attestation_gen.h
+>>        kernel-source: drivers/attestation/generated/ctlv_attestation_gen.c
+>> +
+>> +  - name: ctlv-attestation-tdx
+>> +    source: Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
+>> +    outputs:
+>> +      uapi-header: include/uapi/ctlv/ctlv_attestation_tdx_gen.h
+>> +      kernel-header: drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.h
+>> +      kernel-source: drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.c
+>> diff --git a/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml b/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
+>> new file mode 100644
+>> index 000000000000..0093015b4991
+>> --- /dev/null
+>> +++ b/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
+>> @@ -0,0 +1,25 @@
+>> +# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+>> +%YAML 1.2
+>> +---
+>> +# The attestation device of an Intel TDX guest: Quotes of its TDREPORT, the
+>> +# CCEL event log, MRTD and RTMR0 to RTMR3.
+>> +family: ctlv-attestation-tdx
+>> +inherits: ctlv-attestation
+>> +
+>> +enums:
+>> +  # Fills ctlv-attestation's evidence-vendor-format.
+>> +  evidence-vendor-format:
+>> +    # An Intel TDX DCAP Quote, from the host's quoting enclave.
+>> +    - quote
+>> +    # A DICE-based TDX Quote, an EAT in a CBOR Web Token.
+>> +    - quote-dice
+>> +
+>> +records:
+>> +  # Fills ctlv-attestation's device-info.
+>> +  device-info:
+>> +    # MRCONFIGID of the TD, the ID of its non-owner configuration.
+>> +    mrconfigid: binary(48)
+>> +    # MROWNER of the TD, the ID of its owner.
+>> +    mrowner: binary(48)
+>> +    # MROWNERCONFIG of the TD, the ID of its owner's configuration.
+>> +    mrownerconfig: binary(48)
+>
+>I think we should do something more standardized for this.
+>
+>In ARM land I think these three are combined into the Realm
+>Personalization Value (RPV).
+>
+>AI tells me that AMD has the same thing, it is called HOST_DATA.
+>
+>The general concept is the "personalization value" which is
+>information the VMM can set at startup and remains immutable, and
+>reported by the signed evidence.
+>
+>I strongly guess all of this should be made trivially visible to
+>userspace via sysfs or something so that scripts can see the value and
+>change what the boot does. But I really don't know what people imagine
+>using them for in Linux. We can defer deciding on sysfs till later
+>
+>But for the yaml, I guess these should be their own evidence kind
+>"personalization" ?
+>
+>Intel, why did you make three values? ARM provides 64 bytes, AMD
+>provided 32 bytes and TDX provides 48 bytes, but weirdly split.
+>
+>Would it be reasonable to concatenate yours into a 48 byte
+>personalization value so we have a fairly consistent uAPI?
+>
+>There is a similar generalization, in the next patch you added the
+>non-extendable MR "mrtd" but that is the same thing as ARM's RIM
+>and AMD's "LD"
+>
+>In all three cases the values are reported in the signed evidence, not
+>sure the use case of exposing them separately to userspace..
 
-thanks for the update.
+Exactly. What's the reason for exposing them in parallel? If userspace
+is interestested in them, it can collect the evidence and parse it out,
+no? Why kernel does need to do this job?
 
-On Tue, Dec 08, 2026 at 04:31:47PM +0000, Lee Jones wrote:
-> stm32f7_i2c_dma_callback() can be invoked both by the DMA engine upon
-> transfer completion and directly by the threaded event or error IRQ
-> handlers on NACK, error, or timeout conditions.  When these race,
-> dma_unmap_single() and i2c_put_dma_safe_msg_buf() execute twice on the
-> same buffer, causing double DMA unmap and double free.
-> 
-> Guard stm32f7_i2c_dma_callback() with an atomic dma_cleanup_pending
-> flag so cleanup runs at most once per prepared DMA transfer, signal
-> completion with complete_all(), and route threaded IRQ error/timeout
-> paths through stm32f7_i2c_dma_abort(), which terminates the DMA
-> channel, runs cleanup if still pending, and waits on dma->dma_complete
-> so a sibling IRQ thread cannot complete the transfer while another
-> thread is still unmapping or freeing the buffer.  On a DMA completion
-> timeout in stm32f7_i2c_isr_event_thread(), also set f7_msg->stop = true
-> so multi-message transfers terminate cleanly rather than continuing to
-> the next message and overwriting f7_msg->result.
-> 
-> Fixes: 6aae87fe7f18 ("i2c: stm32f7: unmap DMA mapped buffer")
-> Closes: https://sashiko.dev/#/bug/linux-ec58601d-83aa-4888-8bad-aa0356a7ae85
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
-> 
-> v1 => v2:
->  - Signal completion with complete_all() and wait with bounded wait_for_completion_timeout(..., HZ) in stm32f7_i2c_dma_abort() to close the dual-IRQ thread race
->  - Document setting f7_msg->stop = true on DMA completion timeout in stm32f7_i2c_isr_event_thread()
->  - Drop Alain Volmat's v1 Reviewed-by tag following the synchronisation change
-> 
->  drivers/i2c/busses/i2c-stm32f7.c | 38 +++++++++++++++++++++++++-------
->  1 file changed, 30 insertions(+), 8 deletions(-)
+I'm inclining into just don't expose this "personalization" evidence
+part.
 
-Reviewed-by: Alain Volmat <alain.volmat@foss.st.com>
 
-Regards,
-Alain
+>
+>But if we do then they should all be exposed and I think we should
+>mark them in a similar way so a userspace can uniformly discover the
+>launch digest. Maybe they are evidence not MRs..
+>
+>Jason
