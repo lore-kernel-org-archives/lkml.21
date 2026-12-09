@@ -1,113 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784633;
-	b=zNSTSkGh6lPKs3bneKWc/+4HpOr5Qbn+tPQP/o5Qirb+kggXXHdWPAWB4pRfAtZ/qaWM
-	 g0+zpRo4vv1xYbwPCT2VhjPkyI9gr3alUUmNWkGW/QzDwi7ih3ZBF2gzzZNLQeWphzve/
-	 6HesAj8KYybXBIP9nndolr1JF5bJqJkd0M+TOme70SBghfbHcOnJ9cx1FvwyxNuUhCxdc
-	 Z5rOEXeVy/gOfgHQ5YvGZ4kec1HbOJBvuWVRCZzmjtYQuCvweK+Plzgv7TTEhnkXrr9qq
-	 gmeuMTW2PSwwgCp5CD+K3i+iJf9I0nRTLCpPugjEyhNBSpWVEf+vktRNz2lNC+3MD9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784633;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VDtR7vIBAQxDA0jP86YRIzEbrhEDHBc+g5zd3F95ODo=;
-	b=w+4QX/IeEwzXsFqa2OGA6K8G5ZQbJpUcj2wjpGZwfxsm+dOGcKT+OrdbMog8hUgtCKLY
-	 koNw4V7e6MULNfPTj4QSo+0ffudE8y7DkSwShBe1+2NCGXXjqnOhF7MBnLFis7ik/ggXv
-	 0qU0XQUnGh88XoDSvfZEMXGC8qC2askQyzLKSzhFS9dCnvZlfsU4nRUZjaKEIhS9L87ho
-	 H3L9BU2N2MEzwkfjNOfVOPAzbouNjqP64BsPy5Dqi//itcKisxkgccLmAZJkxlAWb9R5/
-	 oERvY2jDWBbBMFKM3n9Id82UWLfX+CE7L8q4XQ2mLi8ywMbJFk6T/tGewOL+v7KnpzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IGqCOyBb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z6awcg68;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.23
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796784682;
+	b=dG806DE3i2AgjQZKELtT79hKZARe/uKmrWNyKy72v8aTFjf9yYdL4GAMltZ/fs+Kapph
+	 L6ChVep9LpIgWpLlG2YJNbdx9KSVH+Fhc4/H187oMfTlTla34qXcTAAIhCAbrXk/xtkOI
+	 jwGfg5tNTMoYRcf1GdSdfL1o/KqcHuATN5Hlq6MuQbHpgwxvXXRhroQPccRWRCQHO+RMs
+	 oDuInY932Ptjihp6Po17yIJDn6RCVgfmi9ltctbTCtiv+mIV5UYdwi3BeJve8O7o3/k6O
+	 pun/Eh0En1h+EJeKMmv8zuQLk0v5Ru+bTOKhXwblKtqgSckjw13uSka0NNmbXrYmulw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784682;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mSJLJ2NVykakZEbo88G3ecxsMLGnHaVRyNVVhGBcc8c=;
+	b=EGNZyFDyEpwc77ygc8oAdSopgK+/xBp8IVfhJj+HeQV6ms+Vy701jrMDUnkJ5Hlou/8h
+	 +UKHhGRbFtcRRJBlVTTDeXlRh+ShPIVbxsN5yMmNkG7KI2ULdwaMp5o6HCFxvqkIkBpvl
+	 MyhydWarK0HzEj1j1wiSfhidH/AdtYyDdq2c3SsmcR+xToMyZ0nNuPRm5uyX4QO7/eCRp
+	 /0nuQk3c03Pk9wLl/MD2f52ZykQAkJ0wfyR/WJyqiNRH30tiPzO61bruzFu5640fhB8Kt
+	 cJgQ0zd6yROPDgT6JBtqgUpM8iunY92RiNLgJGEC11JJ6gAVCVbJ3kbajwEc8tPAWiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NNCNEgNc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.23
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012023.outbound.protection.outlook.com [40.107.209.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D17D606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D17D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06CBC606A31D;
+	Wed,  9 Dec 2026 02:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06CBC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IGqCOyBb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z6awcg68
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Kk70U3325477
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 02:50:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VDtR7vIBAQxDA0jP86YRIzEbrhEDHBc+g5zd3F95ODo=; b=IGqCOyBb7RhyHePu
-	NaG1k39dmBfOQxAgATmevRR8iJOsvv4YvdQbqChin21Vw5FC+YZqJj1Z9mSQjBHK
-	/OAUl9lBtk5+E+AB/JxFFyggT5j/I0BCpD7ldcpPGT1n5ihQhFvobgC/92fQWNkG
-	Opc1JWgG9wteMkKgxE4ctgufo89Y4ehiLgX7yriwVr323KUsP5+BzBvnLsdaeHn1
-	UvaDIFBfBlvA3dswsHK3OXJMUbdfafEJ8j44Rqwr/1MHGISGUwX6+QW1fGz7mBi8
-	U8Xx5GSWD352Khe55gHXcE4losj3buo6LIJeZYHVf9+GMJovQBg94dD9XQiFhMQk
-	GxD91g==
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh1b53-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:50:31 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5f81059so735974c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:50:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796784630; x=1797389430; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VDtR7vIBAQxDA0jP86YRIzEbrhEDHBc+g5zd3F95ODo=;
-        b=Z6awcg68V5TLFBdm/NbJEj+kn3y0ErzyDwOVy3wXGy5v244KDhqs2nCZzQKIfzKuBh
-         j7g/4fBwBXdoR6B7UDyipXlF0dB+r41dY5z8P0RpetxCQMVJVZCDSnKouY2V7FTjyIun
-         xyViZAnP3nX7dzP1GszWb8Z33gvQsYRhtdEHWHF9E8ENExAk/tqNbEPOJ6OVmz0gJ54A
-         cxOOUbeSha/QVX3hNt38FmeVCNaCuo+mxqhnxT0A/Sw19rYylCKrgm/TJXEnkOT9vtmX
-         8yjLLB+G7c15smBu8cr4TUtFgbCtwYyn20Z46IG9fdC4c2MJtVupfV5d3U4JxsyT/nPn
-         73LQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796784630; x=1797389430;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VDtR7vIBAQxDA0jP86YRIzEbrhEDHBc+g5zd3F95ODo=;
-        b=1XJh9gz73wBmOc6wGFvwK+emanQiWEMbkJAr7crlvKilD0Ew37r9yypPwNN1WF825x
-         prJouWrnOA9Qe6n9y6g/rYr/pKJVE/zWj+R4xjhLC/JJTMtLMxRIa1/0RDhRcOAHObMO
-         qt9JP3N3JhoUfleHiFUFyYMXlekrbSx9My6ssxFxyYaBAaGY94YTrFs6zHsm0PCWmJGr
-         VzMicu1nSDe9U3FkWvWjBLLg9y0rAQMYunMshu2FME7hkf8MYa7GVpnmIweFUPChw0Lu
-         huP7FuHX/9zflVMhk2LaB7LM7JAptrz5qWgryHYzGsnnd43SUEkVZpya8e0nIxnOt8MX
-         advw==
-X-Forwarded-Encrypted: i=1; AL+hErHMM1KWLvVOzhgnx4sy/TnNXLj2Y8E+pa2pEMZhC6jOorXPNpYkPHDA7L0J3eVAzAPd9LDT5pxoamoW8vQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZFWI+EvOrA8+fV7a/XTh6zslKPNFcWqyeXDMQBlcdfvQZjjdW
-	rYEKN6BbRYWztXn46j63hUe0biN1FLbORKGNHqnhYk7lKOZPXedn13sMh/5r3CM/qtke5Ry6b8r
-	wdSbFBuXXE8Km1cygx7WJQgYYFXCIY7nduadHrItgMwyyPpIpsa16Z3jL7CbKjM7TKFET8B27WA
-	M=
-X-Gm-Gg: AZFdTZeJxvxq0Fsv0M9R528L+DiJNuhHvXkBeYssZVit2gMmVwyKUSswovhI7pJ4ZD/
-	7yJGSY8MM/vSvrr3JovpKOtdcdrt+1UIXNahgVfbwYQG07LXfEGM8JOHD2yVsLxKHHrW0Aao/dB
-	sNiVmgWqN6pf0/9KhBkT/IBpI3c5fPkq13V18F39yMrkQi2ypBdVL/S2/m5BufMrBYKrmyrypri
-	OygXfq8BhkVO6UcrNpIWsHHodAoC7EXP4WGC7fpOYqusHzwJAn4wQgEm/khaeNboolQY3B/X3vd
-	h4ogdTM53ZCYBmUNLSiyeXRxy+/1TsbGu2XnEaaBPHMdHYwKwv3lvFgLMuU/Ikzyq7lnkI3BKNd
-	6Mf7KcdnWa8f3Ba+C+/9N7i2Km15aonu5UohgPioibAa0p2JTuazrvIswOFSNN4ICUJfdCTY0zO
-	E=
-X-Received: by 2002:a05:701b:4188:20b0:185:fd0c:4585 with SMTP id a92af1059eb24-1b5fe883318mr962682c88.33.1796784630195;
-        Tue, 08 Dec 2026 18:50:30 -0800 (PST)
-X-Received: by 2002:a05:701b:4188:20b0:185:fd0c:4585 with SMTP id a92af1059eb24-1b5fe883318mr962649c88.33.1796784629617;
-        Tue, 08 Dec 2026 18:50:29 -0800 (PST)
-Received: from [192.168.1.57] ([76.86.21.108])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe4b3f9csm3096035c88.0.2026.12.08.18.50.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 18:50:29 -0800 (PST)
-Message-ID: <c3909780-4c24-47fc-922f-a542e3b1d151@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 18:50:27 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NNCNEgNc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OQ3gz1TxSGx9zIcen37AeVS0Ok+u+bLg3RgroUp8bFfc7h4yNgxMRRYBEa7aOcDlGolm7dukvl09yBSkfHteyKNw6SbsHbSIIzzTIeaqJbkTIxXAcXjFbywY6DfTRw0h1OWR7EYdLgjSDbOnvqPdiE6mahEmVJvTQt1/rZ+QQgQLCEjyzs81LYkES2gpb5w4e42gZRNy8bXme7Jl2MKK7M7Wt/gBu2tC3YQV4kNfEDAfztvEkABj7Zkc0N+l18VQJNxE/H2FJSC6Pvua4s+t4fuMkOwcK+parkfrhd7fyhiIUq7DuaY8qZVUk1+YEka7OneslLo1+Kcy4LtAkVYu0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mSJLJ2NVykakZEbo88G3ecxsMLGnHaVRyNVVhGBcc8c=;
+ b=C+nrzQN+C0hIGUMG7k5PXFuLl+KA1QmU2rTSxPjuQ1rtEygSmkTppRlLmsjoUlxsz6Lcl9smAX4LmxsJC8ew1CMDNBmjbEmqaUFlGM2yWZtt3uS6QCcRf19/0MTut0PasQvA7JjyLS6igGbbqC7YhuQInJphBjVXSLyOSCGv63bkIW9toC6r105e6wC23famYnNXCbO/esvtFXXJVpZDV92Q2u7XrBgF4HsyHaZfF4n/FpMXaHKvqfw07D6rwlvjmUYLFkoFeUoktRBdecmQo3aEULqPy6bkjGk1leWvI/XVbStZElNc6aEvu559pBO4ObEjUTiMp+gD3PfLKQw67A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=shazbot.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mSJLJ2NVykakZEbo88G3ecxsMLGnHaVRyNVVhGBcc8c=;
+ b=NNCNEgNcN6JG+yz/xYylKLlVsPGhl0n779VxzdNcnYDg7ETb51Kr3aOYpTZKQp4v+GhMq6rpaj3MVCFdWea2mBbTbE14OG1rRKceu+iv8L8un1+Cmyrsl0/dlyowuLT7ikRlChWL12qZR5osRiWcJJMGzxAtsq8AOFyaVBIATEe4f+nrk2m0DVOc5w2eSRrHm4+GXvYIEJc+OglY3oqwNvQbTXtR3Ee/K80tr5984xz2aBZYUNBX9P587RbPKAXuFQL3KcaW6GO234w6DvLv0Cq8x4nvJN0DPKY/kmsf0HWSuFNRvxDnFmQgafaykcR4MhihIEHP5dMdJjBiddKvBQ==
+Received: from BN9PR03CA0213.namprd03.prod.outlook.com (2603:10b6:408:f8::8)
+ by LV1PR12MB365848.namprd12.prod.outlook.com (2603:10b6:408:50d::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 02:51:17 +0000
+Received: from BN7PEPF00000095.namprd03.prod.outlook.com
+ (2603:10b6:408:f8:cafe::17) by BN9PR03CA0213.outlook.office365.com
+ (2603:10b6:408:f8::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Wed, 9
+ Dec 2026 02:51:17 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BN7PEPF00000095.mail.protection.outlook.com (10.167.245.73) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 02:51:17 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 18:50:56 -0800
+Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 18:50:55 -0800
+From: Simon Song <xinmengs@nvidia.com>
+To: Alex Williamson <alex@shazbot.org>
+CC: Simon Song <xinmengs@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>, "Kevin
+ Tian" <kevin.tian@intel.com>, <kvm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Longfang Liu <liulongfang@huawei.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>, Yishai Hadas
+	<yishaih@nvidia.com>, Danilo Krummrich <dakr@kernel.org>, Zhi Wang
+	<zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>, Manish Honap
+	<mhonap@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>, Aniket Agashe
+	<aniketa@nvidia.com>, Neo Jia <cjia@nvidia.com>, Kirti Wankhede
+	<kwankhede@nvidia.com>, Surath Mitra <smitra@nvidia.com>, Krishnakant Jaju
+	<kjaju@nvidia.com>, Alexandre Courbot <acourbot@nvidia.com>, John Hubbard
+	<jhubbard@nvidia.com>
+Subject: [PATCH 0/2] vfio/pci: let a variant driver report the size of a BAR
+Date: Tue, 8 Dec 2026 18:50:11 -0800
+Message-ID: <20261209025018.1786193-1-xinmengs@nvidia.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,234 +118,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: add CCI nodes
-To: robertijtsma@gmail.com, Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-        Wolfram Sang <wsa+renesas@sang-engineering.com>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
- <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com>
-Content-Language: en-US
-From: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
-In-Reply-To: <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwNyBTYWx0ZWRfX+OUcuq6JR1rx
- AgHFCf4wb2lJzezwmOvCVsB+zMZ/B5dxWNFNb9XBqGZkU+lgi3oER0nNXYs8RbZNPWHqeli4fyH
- 1VoAlje4vwRxRIQTPvb7Fh4RXmt/9rV0lwNKHfaCuD/7vR+uor76cPA5mtknBYnp0vTQnieXjuz
- jRA8OMqbOBDZMKa4AFKLylD3G72qHM9mz0gSHt9gvOrtfKj4sVKWPnDQDvlE7/1ITlX2gjTCaPl
- ieyLqqrU+UfiKujLrBta6pEwAZ548D0uNlXiPUnQREo4nD4/e1GZXeVxLCHnBaek/LZhytn5CCG
- vP/CDZnUriko97uusc23r+y5cVYB6aH6gcP0vtDtsEjKtJ9rOmt7QAENfVjZGIe14VTXqsGp3FS
- x1w56LguHD7Uiio8Nhb4Ad9W/mvpjl/NKKXF3nF8uk/tkDJjpjmeG3xdidZKUJ46wrmLDrGzMJr
- 3ccv2+Yhq97Cx037THQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwNyBTYWx0ZWRfX2m03VaCIgDEL
- h8tblgult6nQSGBexhBfDlyq5RKT7liFihXrShE23ImOu5E5lJl9Ci3E5FEjxaXP0HQkp+trnov
- 5sOJ3GdXqiwQfPI0A0f+PH9NE8iHeNg=
-X-Proofpoint-GUID: YEt4lMXG1J0ewZ-UsPW9JJaSjsIcJfdc
-X-Proofpoint-ORIG-GUID: YEt4lMXG1J0ewZ-UsPW9JJaSjsIcJfdc
-X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b18c1f7 cx=c_pps
- a=JYo30EpNSr/tUYqK9jHPoA==:117 a=0jxUCcn++d1AQalQnBt6jA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=pGLkceISAAAA:8 a=3gc-YcnScGgI72BVak4A:9 a=QEXdDO2ut3YA:10
- a=Fk4IpSoW4aLDllm1B1p-:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 spamscore=0 clxscore=1015 impostorscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 priorityscore=1501
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090007
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PEPF00000095:EE_|LV1PR12MB365848:EE_
+X-MS-Office365-Filtering-Correlation-Id: c12a203c-24fd-40b8-60ba-08df559f4c4a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|82310400026|1800799024|36860700016|5023799004|11063799006|6133799003|261021121427099003|261021123027099003|261009223027099003|13003099007|261102123227099003|18002099003|261102130727099003|56012099006|261026121527099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	9d8qLvoJii5x3QrlUKJg8W+XpQTbqWQBU2Va2Ze8FINu5WVBTkhOQatfJVf66eeSX2MeMBs+49BFNfRv6YkbGLpZNvMYZsK9dje1Ctgr+5YgA+2SnNhkE2bUXaQWNdsdwZZSWl4Yr/aPGr+WqKBXDtQRPbmLZA2LqgO1z2G4tZSpW0phZ0LX4StBehXHMnsIBG/2VgGDA1ey5nekpFnBX6PassCTd8mfes4+KENlEmv9vO1kxA1BTP0pig5mm3XYSBAaihu4y15+dHteiOSq63VrqGN1aRo5yCjzzu/7Trtu1FxhJDkKGHAIN0a87Rhar0JyLB65/t46zBn+90PZAI+pv2ZLkRdKWoTzbMh+4fYd+Jo2uOKMZhdYtEorV3qwX179Y153BeZQ1tiUhJQoZon7t5V6wlF4sRgTIo1bZI89l0OCu7j5jed2o1kIuTiGRu+/0cxtYrzV1ncU3qaNpf6m9GZg/dCZG2+gNe4cxuCQqB5BrlrEBGssT8W0fLpUFkW4Mdu7mXJYhEcoP1SWK9/8TGRg0TtYjfKL71fc1z6NMYt6MKj6d3NbGUawPAIrPv5QOyVKB89HThwId/ZmoeSzq7m+/2sQRe0BzBTy0fWY+tT8nXtMLPPQdS3jBx6QFfq3sOWlDe62s+Jwpq1PlPbA/bcHBySsMlS38AYEvOKAgILejRPn0c0eqTBMm9C4UaNDjmrin9HBu3Nv3MqawQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(23010399003)(82310400026)(1800799024)(36860700016)(5023799004)(11063799006)(6133799003)(261021121427099003)(261021123027099003)(261009223027099003)(13003099007)(261102123227099003)(18002099003)(261102130727099003)(56012099006)(261026121527099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Z+guxJuEMXjwyAwrdQQ97qKF24Tb7mqwLLhgoQx8CfjObpzULBHpsMfEUO2b57krKkt/sqcVNGV/1wGhgxtvaaMxVK+ljJ4prfCmw4nCFtT9DGj3TQwJFWi6TTPyFXa3sp+RJARksMVlCzNTsVaVv6NUUAb+4UCD/ov3GDRS9lCjORFbm0SI6AkDyxoqk2uTDEKNblw4ohrjsAaLbfbFq1ejciornqXy2+fYXTgH6rYnMG/fz+SG5AzWPHbACC3LjUYnalfcwLlM9gjUkEHqDxKmJfQ+gHn/pjz1qbB34zKiZRY3ZJ0wx1txCCYPry/IGUlQ6U4GMsSf7+aWh4ynWsrqM51NH4N4IWwAvTeWZFYwPbGxQPFDnFtX5Vg7ELKfSQMNydkXhlQ+5iaB95BaxaqKFBj83u/KxIHzejS0R0iMBakAH56Dn7oRXx/lkSp9
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 02:51:17.6165
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c12a203c-24fd-40b8-60ba-08df559f4c4a
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN7PEPF00000095.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB365848
+
+A variant driver may present a device whose BAR is smaller than the BAR
+of the hardware. This series lets such a driver report the size of a BAR
+through a callback, as Alex suggested off-list, and makes the VFIO PCI
+core use that size wherever it handles the BAR.
+
+The need comes from the nova-vgpu variant driver [1]. In its review Alex
+asked why the driver limits BAR1 itself instead of exposing the BAR of
+the VF and excluding the part the vGPU does not implement with the
+per-BAR excluded ranges [2]. For a vGPU the size of the framebuffer BAR
+is a property of the vGPU type. The driver learns it when it creates the
+vGPU instance in open_device(), and it can be a different one at the
+next open, while an excluded range has to be set before the device is
+registered. It would also show the guest a BAR of the VF's size, 4 GiB
+on our test system, of which the vGPU implements 256 MiB.
+
+Patch 1 adds get_bar_len() to struct vfio_pci_device_ops and
+vfio_pci_bar_len(), which the core now uses for the region info, the BAR
+sizing in the configuration space, read, write, mmap, ioeventfd and the
+default dma-buf export. The callback is asked about the six standard
+BARs only; the ROM, which vfio_pci_bar_rw() also serves, keeps its size.
+
+Patch 2 converts hisi_acc_vfio_pci to the callback, which Alex suggested
+as a second user of the new interface next to nova-vgpu. That driver
+hides the upper half of BAR2 in one mode with its own access check and
+read, write, mmap and region info handlers, and its
+hisi_acc_get_resource_len() is practically the callback already. The
+conversion removes those handlers. The size of the BAR2 region and the
+bounds of read, write and mmap do not change. It also closes two gaps:
+the BAR sizing through VFIO's configuration space now shows the same
+half, and an ioeventfd in the hidden half is refused. The mmap flag and
+capabilities of BAR2 now come from the core.
+
+An integration branch with the nova-vgpu driver on top of these two
+patches is at [3].
+
+[1] https://lore.kernel.org/r/20261204144900.286240-1-xinmengs@nvidia.com
+[2] https://lore.kernel.org/r/20261206123843.1727988-1-mhonap@nvidia.com
+[3] https://github.com/xinmengsong/linux/commits/nova-vgpu-vfio-v5-bar1-per-open-size
+
+Simon Song (2):
+  vfio/pci: let a variant driver report the size of a BAR
+  hisi_acc_vfio_pci: report the size of BAR2 through get_bar_len()
+
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 124 +++---------------
+ drivers/vfio/pci/vfio_pci_config.c            |   7 +-
+ drivers/vfio/pci/vfio_pci_core.c              |   9 +-
+ drivers/vfio/pci/vfio_pci_dmabuf.c            |   2 +-
+ drivers/vfio/pci/vfio_pci_rdwr.c              |   5 +-
+ include/linux/vfio_pci_core.h                 |  20 +++
+ 6 files changed, 52 insertions(+), 115 deletions(-)
 
 
+base-commit: fc7e17f25a5c45af2d5b2e377d7766d5cec16e1c
+-- 
+2.43.7
 
-On 12/7/2026 5:18 AM, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
-> 
-> Add the first two Camera Control Interface (CCI0 and CCI1) I2C
-> controllers and their TLMM pin states to sc8180x.dtsi, left disabled by
-> default for boards to enable. CCI2 and CCI3 are omitted until their
-> register and interrupt assignments can be verified on hardware.
-> 
-> Verified on a Microsoft Surface Pro X SQ2 (SC8180X), where CCI0 bus 0
-> and bus 1 connect the rear OV13858, front IR OV7251, and front RGB
-> OV5693 camera sensors.
-> 
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
-> ---
->   arch/arm64/boot/dts/qcom/sc8180x.dtsi | 140 ++++++++++++++++++++++++++++++++++
->   1 file changed, 140 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> index a85e3211958d..56011c3429d6 100644
-> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> @@ -2417,6 +2417,70 @@ tlmm: pinctrl@3100000 {
->   			#interrupt-cells = <2>;
->   			gpio-ranges = <&tlmm 0 0 191>;
->   			wakeup-parent = <&pdc>;
-> +
-> +			cci0_0_default: cci0-0-default-state {
-> +				/* SDA, SCL */
-> +				pins = "gpio17", "gpio18";
-> +				function = "cci_i2c";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
-> +			cci0_0_sleep: cci0-0-sleep-state {
-> +				/* SDA, SCL */
-> +				pins = "gpio17", "gpio18";
-> +				function = "cci_i2c";
-> +				drive-strength = <2>;
-> +				bias-pull-down;
-> +			};
-> +
-> +			cci0_1_default: cci0-1-default-state {
-> +				/* SDA, SCL */
-> +				pins = "gpio19", "gpio20";
-> +				function = "cci_i2c";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
-> +			cci0_1_sleep: cci0-1-sleep-state {
-> +				/* SDA, SCL */
-> +				pins = "gpio19", "gpio20";
-> +				function = "cci_i2c";
-> +				drive-strength = <2>;
-> +				bias-pull-down;
-> +			};
-> +
-> +			cci1_0_default: cci1-0-default-state {
-> +				/* SDA, SCL */
-> +				pins = "gpio31", "gpio32";
-> +				function = "cci_i2c";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
-> +			cci1_0_sleep: cci1-0-sleep-state {
-> +				/* SDA, SCL */
-> +				pins = "gpio31", "gpio32";
-> +				function = "cci_i2c";
-> +				drive-strength = <2>;
-> +				bias-pull-down;
-> +			};
-> +
-> +			cci1_1_default: cci1-1-default-state {
-> +				/* SDA, SCL */
-> +				pins = "gpio33", "gpio34";
-> +				function = "cci_i2c";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
-> +			cci1_1_sleep: cci1-1-sleep-state {
-> +				/* SDA, SCL */
-> +				pins = "gpio33", "gpio34";
-> +				function = "cci_i2c";
-> +				drive-strength = <2>;
-> +				bias-pull-down;
-> +			};
->   		};
->   
->   		remoteproc_mpss: remoteproc@4080000 {
-> @@ -2957,6 +3021,82 @@ videocc: clock-controller@ab00000 {
->   			#power-domain-cells = <1>;
->   		};
->   
-> +		cci0: cci@ac4a000 {
-> +			compatible = "qcom,sc8180x-cci", "qcom,msm8996-cci";
-> +			reg = <0 0x0ac4a000 0 0x1000>;
-> +
-> +			interrupts = <GIC_SPI 460 IRQ_TYPE_EDGE_RISING>;
-> +			power-domains = <&camcc TITAN_TOP_GDSC>;
-> +
-> +			clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
-Does CCI require CAMNOC AXI clock on this target for any specific reason?
-> +				 <&camcc CAM_CC_CPAS_AHB_CLK>,
-> +				 <&camcc CAM_CC_CCI_0_CLK>;
-> +			clock-names = "camnoc_axi",
-> +				      "cpas_ahb",
-> +				      "cci";
-> +
-> +			pinctrl-0 = <&cci0_0_default &cci0_1_default>;
-> +			pinctrl-1 = <&cci0_0_sleep &cci0_1_sleep>;
-> +			pinctrl-names = "default", "sleep";
-> +
-> +			#address-cells = <1>;
-> +			#size-cells = <0>;
-> +
-> +			status = "disabled";
-> +
-> +			cci0_i2c0: i2c-bus@0 {
-> +				reg = <0>;
-> +				clock-frequency = <1000000>;
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +			};
-> +
-> +			cci0_i2c1: i2c-bus@1 {
-> +				reg = <1>;
-> +				clock-frequency = <1000000>;
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +			};
-> +		};
-> +
-> +		cci1: cci@ac4b000 {
-> +			compatible = "qcom,sc8180x-cci", "qcom,msm8996-cci";
-> +			reg = <0 0x0ac4b000 0 0x1000>;
-> +
-> +			interrupts = <GIC_SPI 271 IRQ_TYPE_EDGE_RISING>;
-> +			power-domains = <&camcc TITAN_TOP_GDSC>;
-> +
-> +			clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
-> +				 <&camcc CAM_CC_CPAS_AHB_CLK>,
-> +				 <&camcc CAM_CC_CCI_1_CLK>;
-> +			clock-names = "camnoc_axi",
-> +				      "cpas_ahb",
-> +				      "cci";
-> +
-> +			pinctrl-0 = <&cci1_0_default &cci1_1_default>;
-> +			pinctrl-1 = <&cci1_0_sleep &cci1_1_sleep>;
-> +			pinctrl-names = "default", "sleep";
-> +
-> +			#address-cells = <1>;
-> +			#size-cells = <0>;
-> +
-> +			status = "disabled";
-> +
-> +			cci1_i2c0: i2c-bus@0 {
-> +				reg = <0>;
-> +				clock-frequency = <1000000>;
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +			};
-> +
-> +			cci1_i2c1: i2c-bus@1 {
-> +				reg = <1>;
-> +				clock-frequency = <1000000>;
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +			};
-> +		};
-> +
->   		camcc: clock-controller@ad00000 {
->   			compatible = "qcom,sc8180x-camcc";
->   			reg = <0 0x0ad00000 0 0x20000>;
-> 
-Thanks,
-Vijay.
