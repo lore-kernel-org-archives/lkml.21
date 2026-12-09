@@ -1,90 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790973;
-	b=S4kZQlunApSyZp4oRLv2zEuA+VfW+/qTxVQM0ASuBjKbyiZfCD0cdnIu6qu8e5n6NU+T
-	 qeIcWcd0nreom1yhLOQPDe//pDLv7ZFEydKonmg3D1nQPF/4suOfhDlgXMq8ltH138Eq3
-	 rhHGtXnVWgx9q8/7cUv2dypMU4fguXCLgAlQZ9auMfMvqdMaw509in0BnJyGAz+/OMj8o
-	 MhrpxLdrtFcHBrgGyVlIiH8hvhpxlG0fBnMLhIN/VmUSbuRWLMI9hg9NdkxuLmfoEgWi7
-	 Nv0owRITf08Mr5OZUpT/heq1xh6EHssziVEMeDLggXurMz7W4ffxtU3eJTYt0p4vAKQ==
+	t=1796791007;
+	b=NuBYOMIapa5v3gXYxP/O7O8mTTRBCt5plxs6Z6rTuS2CII3GNG1UcmpIPc2NT/N20N4V
+	 +V5nd53aJ/CJO5UQCvMhIHlIgC4q9T28xjpwp3lvkLb502qP0HJ2twNuzrAKZQUsMtYxX
+	 pd7vL5oqD5S096JzmoYhDAR/edtV+oM99RDaKmbx7Mb2QthlryJ+Hf0BR9rul/SqKYJd4
+	 SFEQpDJKMd2nF90RVrJvgyW9581eC4B6buBf6yJFtTM5XtrrBxajPKy5DcuLnsLL9w4yi
+	 GvgprymEceHhEjUHrLGf5wRlnqCmppnZPQz6Gyk5iEtoQBIR94in8eh4JYHiIuJ0m6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Omj9TBfbun4k7fQOS/SxfItCMJmKYcAKY+ObO5jMNrk=;
-	b=mo6jQwJ361Xdu6m8iaK/68T2A3YM86n6S6NLMbNlhRBdFVR4hVy4AvK6Mf+2B1gN88Tg
-	 +ujx/QUu/fYOTg2rgHYAvi95lGnvNNY3wSrpVw1mAJ5+KlgC3wfDg19kr5ZWR22nTHTCo
-	 3X3+XzCbcaubAhLKBVeyOYgBAm4YlwPjUCymDu3O9sknNsGz20W/oRXueHI8EwWIxvoFq
-	 /e1TAu+E6WgNhmugRupp8QCyXC2Kjobx7b8R1Llku5ztu0y3LkLtkE0kUTr2KtIzy7dmw
-	 1ssGxETHIhRRk67IQlxZJI5Ut3Bxa8FraPxCv7s78IH3ThdHbQ/Ubm1s1JRCO40dmpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791007;
+	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:Subject;
+	bh=Hxhsv0p3HbAjHFPuCassRFTj3gDOgUlZvN6niDqqmZ4=;
+	b=ND/SYKynDU1EF6hcpmjVeGzmbNY8e6N1BSYxTdh/EdyE6QY7wT7e5Ze13b1IZy31dqiY
+	 +ogxOD0HjahtMPTa7xhuOZiy+I5E5G2qrzMN7qKUynWJZwP/RmWPiFGVEjFwrfefiY7OK
+	 9NS9rsei6HZBuLD6qPzYccykn0miWvstk48MBkVt5qiE8EYVg9nL9jflUDCDXzSfqDmI0
+	 PXQ5ELB+GY3PxDLcZVoHYiJ65Y3+mpj6QGTDqxRWovS8ldVWMQhskOuT8uZnpSeB/VJEF
+	 v07xyrJy+vYuxwiSx446jhll/OoafaMsUqAfxRSB5ec8TqxC1uldHu0YrMW/lGPnjCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMW76Bfx;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JPm5tLr2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C09606A320
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C09606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046DC606A31D;
+	Wed,  9 Dec 2026 04:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMW76Bfx
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-35adc681e1aso529448eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:36:12 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JPm5tLr2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F29E1F00936;
+	Wed,  9 Dec 2026 04:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796790972; x=1797395772; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Omj9TBfbun4k7fQOS/SxfItCMJmKYcAKY+ObO5jMNrk=;
-        b=AMW76BfxBR2S+JPfDrE4ohoqtbKucV/sTmyDMM4hsrnu3quIkWSigfZGGgQMB7Gqxk
-         MycW3dCA9LMO78H1NF0RsHjcNDKef4d/J2kn1O5skxKdqURnEBWgP1noFYegmqw+Pw2k
-         bCod05wRnbIM512mtIFIdhR+PJHPSndoSDhm1vpBzQghDQzrAnnr4gJ9XsEpAr0u9HJi
-         OtKCaU3fd36I+k7OuZPWyduHuUHSjzf8yKtEXdk+ADUQk8ciGYpHOkktYWuKinPMm0Om
-         nOwagfs44ClV9fzV5f40c4biO/OYhZJAago5kM1y2Uggra6KEFFB9cG5zpnQzvRcnqm/
-         ZMTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796790972; x=1797395772;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Omj9TBfbun4k7fQOS/SxfItCMJmKYcAKY+ObO5jMNrk=;
-        b=U1POwTGQCLevDvrwkbKbBZkOM+y7NCvXSlO6BiYS2CwLET/FuM51Ruo5OAAc+vcaBT
-         FObvpJHhSwInFRlG2NVXMVRxF8qLmfHgFQ0cT4+HwRsmxJIXTSr2sYjEmypWGdXjvydg
-         Wd4OQPBBci6pur1x4h4bE5tQ0k4vqAzGGReEXqCBVWZczWtxXFR+I/CJz1lxyITj2x1P
-         hw89ae+eKwBEqrqafYTCXUhG4w6xJ4K6Q0vd3YrjMLwVM29WZbMtUqGsLGU50Fst5Uty
-         FOkEYlXb6qHC1pLAtdutMu7ki6xUGtDEAh3ymHdxgoHPuZzX/B8nz55/ZmhOE2hslXFD
-         8mGw==
-X-Forwarded-Encrypted: i=1; AL+hErHwmOPW9I+muNJmkEp8ssSg6NFxCVeTZ0s1h8tnzeMnifyBWvdXCC90Yb/MNUq0l97c7xloyuyKbJJQ9c8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKv5SoazAQOXtSNJ/BKFC9L7NZNC369QHPFNcjM2aS5rvsjfOx
-	WRZ4xgH6whSVOvwbC5uVce+xgONP/+gg6izDI5uZlFs0j2nupPJBlFR3
-X-Gm-Gg: AZFdTZfug8ukwmlKgfkFC4L1i+RsxWZEwnk0/srSd8iVGiwl/qnWt7poTo3H4QcHRkh
-	qCVh0wsnD17OwMP5sxTCN2y8J0z7Alg58aQWZEQhpannnAXrSNIcN7G0I1KPMAQMMyiilmKrJTI
-	1L1lObPANK9fvkotuCAENd23g6UW8iPG2X6ZxqCTlR0//DArHANLKUYcRBQ80AyNnN8FkxWY3Fi
-	cpfegi8cK+nzEk83MznSR+w/7VghSincW06yiDlDsl+XSdHZ2uBgNaGWZbGNPdUmk88ysgzFhuq
-	obktZyU7OQGNRhpNJGIgYEdugHSucZCNdpnGQw9cymT+nZ1xJr0ocuLH0W+3CoTpCbLwnbxtswB
-	1EoqVo+8N7PIU94VPemN0og2axx1XfcA+cxajtO9LDjzbU36CJwbGw2W+JWnbqBob/2HpTAp65x
-	VktlK4AikaHTIeUuoP/KmOCkGRM9AGLncxJlWlmn6vjCPe4S9dGlTU9VlK7SJ6fB6vYc8G5ZCWD
-	A7ZCtQokzZsUYpDRzS1I2Xr/sYnp9pTK4qlZCLTBN3Fjh2nVxG1bVtS48I0bhN/qydQ9gQKEeHV
-	NOGSshW8maEJXW88DV+2cZDExCzSFqOWhSf/ccwqGQG1pTm5JbfTJpAtqNFVX7gtnRRRd6O3w+x
-	IXra30P3DJ0z3kPIl2jaLZAWtGsA+JSLGdfHC/+QvmixcDKDARyJB+YJEiN2WQpC7/vk5epkRlz
-	JBwxzggkH7qw==
-X-Received: by 2002:a05:7301:6185:20b0:386:ad3b:a48a with SMTP id 5a478bee46e88-389bc208719mr1597767eec.5.1796790972157;
-        Tue, 08 Dec 2026 20:36:12 -0800 (PST)
-Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befdf9b1sm4201080eec.27.2026.12.08.20.36.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 20:36:11 -0800 (PST)
-Message-ID: <62aa534e-718f-49fc-a9ec-ebe7dd22cd5f@gmail.com>
-Date: Tue, 8 Dec 2026 20:36:11 -0800
+	d=linux-foundation.org; s=korg; t=1796791006;
+	bh=Hxhsv0p3HbAjHFPuCassRFTj3gDOgUlZvN6niDqqmZ4=;
+	h=Date:To:Cc:From:Subject;
+	b=JPm5tLr2w9iPQ+ZIl4FkOf8tUhhYInEcsVGNBNJ09U9s9+VBIZ1a6H0VCQnJaow12
+	 QNULu/l1bWPn3zAPsa8T0iP0NMY4Ai44xyyo4f2ZoQZqZ6dFPr6LWoE2LumfzkA8MU
+	 Tm06bAywY0JUsTr2qCa89KtbI6+d0BrY6h22L3tk=
+Date: Tue, 08 Dec 2026 20:36:45 -0800
+To:
+ Masami Hiramatsu <mhiramat@kernel.org>, Matt Wu <wuqiang.matt@bytedance.com>
+Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Shashank Mohan Jain <jain.sm@gmail.com>, stable@vger.kernel.org
+From: Andrew Morton <akpm@linux-foundation.org>
+Message-Id: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org>
+Subject: [PATCH 0/2] objpool: fix nested pushes from NMI context
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,58 +52,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Missing from stable Re: [PATCH net-next v3] net: starfire: fix ioaddr
- sign-extension causing ioremap() failure
-To: Simon Horman <horms@kernel.org>, Ivy Lopez <skunkolee@gmail.com>
-Cc: ionut@badula.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernek.org
-References: <20260908124119.GW40544@horms.kernel.org>
- <20260909002829.224639-1-skunkolee@gmail.com>
- <20260910094328.GR40544@horms.kernel.org>
-Content-Language: en-US
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-In-Reply-To: <20260910094328.GR40544@horms.kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 9/10/26 02:43, Simon Horman wrote:
-> On Tue, Sep 08, 2026 at 06:28:29PM -0600, Ivy Lopez wrote:
->> ioaddr is declared as a signed long, but is assigned the result of
->> pci_resource_start(), which returns an unsigned resource_size_t.
->> On configurations where the BAR address has its high bit set, the
->> value sign-extends when passed to ioremap(), producing a bogus
->> 64-bit address and causing device probe to fail:
->>
->>    ioremap: invalid physical address fffffffffe480000
->>    starfire 0000:08:04.0: cannot Remap 0x80000 @ 0xfe480000, aborting
->>
->> Change ioaddr to resource_size_t, matching both the return type of
->> pci_resource_start() and the type ioremap() expects for its physical
->> address argument, rather than unsigned long, which is not guaranteed
->> to be wide enough on all configurations. Switch the associated error
->> print to %pa accordingly.
-> 
-> Sorry for not noticing this earlier, but probably this should
-> have a Fixes tag. No need to repost just for this but I think
-> it should be:
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+objpool_push() runs with interrupts disabled, but a kretprobe that
+returns in NMI context can push to the same per-CPU slot in the middle
+of it. With rethook-based kretprobes (and, before v6.14, fprobe) this is
+reachable since kretprobes moved to objpool in v6.7. The nested push
+publishes slot->last past the unwritten entry of the interrupted push,
+so a pop on another CPU can take a NULL or stale pointer, which hands
+an object out twice and loses another, and slot->last can move
+backwards, after which a pop on the owning CPU spins with interrupts
+disabled.
 
-Hi, Simon (and Ivy),
+Patch 1 publishes the entries in order with a cmpxchg() on slot->last.
+Patch 2 adds a KUnit test in which a pinned hard hrtimer stands in for
+the NMI. It fails without patch 1 and passes with it.
 
-This patch didn't make it into stable because the version committed 
-didn't have a Fixes tag.
+The race was found with a TLA+ model of __objpool_try_add_slot() and
+__objpool_try_get_slot() on one slot: a task push that an NMI push can
+interrupt at every step, pops on another CPU, and recycled objects.
+Memory is sequentially consistent, with one level of nesting. TLC finds
+the bug in current code, no violation with patch 1 (up to five objects,
+four task pushes, three nested pushes, five remote pops), and shows that
+a plain-store version of the fix lets last fall behind head. The model
+(Objpool.tla and its .cfg files) can be posted if that is useful.
 
-It fixes the driver failing to work at all, and was tested on real 
-hardware, so it should absolutely go to stable.
+No earlier report of this was found: searches of patchwork (objpool,
+rethook, kretprobe, objpool_push) and of the linux-kernel archive on
+marc.info (objpool NMI, objpool_push, rethook NMI, kretprobe NMI) turned
+up nothing related. lore was not searched.
 
-It's commit f5f0fcfcb30c ("net: starfire: fix ioaddr sign-extension 
-causing ioremap() failure") in mainline.
+Testing is described under "---" in each patch. In short: KUnit on UML
+x86_64 (4 CPUs, 3 runs before and after, plus 1 CPU and CONFIG_SMP=n),
+W=1 builds for x86_64 and i386, checkpatch --strict. Not tested: real
+NMIs through a kretprobe on hardware, weakly ordered architectures, and
+performance in the kernel.
 
-Is there a process for forwarding someone else's commit to stable 
-without destroying the attribution?
+This series was prepared with Claude Code (Anthropic), model Claude
+Opus 5.5 (claude-opus-5-5). The code, the test, the changelogs and this
+cover letter were written with the assistant; the TLA+ model checker
+TLC found the race.
 
-Ethan
+Shashank Mohan Jain (2):
+  objpool: keep objpool_push() correct when a push from NMI nests in it
+  lib/tests: add KUnit test for nested objpool pushes
+
+ MAINTAINERS               |   1 +
+ include/linux/objpool.h   |  37 ++++-
+ lib/Kconfig.debug         |  13 ++
+ lib/tests/Makefile        |   1 +
+ lib/tests/objpool_kunit.c | 338 +++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 382 insertions(+), 8 deletions(-)
