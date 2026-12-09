@@ -1,61 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783763;
-	b=TvzkYfGsn09LffkYxtBlvil0haH9VW6kRHlBKWa2qTc/EuGKMaXjbzxlWk4cEh+GH6uy
-	 t290GJLIJ36wGpef0mYlC3jDD0szF2QxgtSPfiLKN0DR18Ao90tumqZsoc7sQlksTP2UU
-	 CvY1g5BbAKDzpRmODPPI0t5NiyP63KcWEMrW5rPI6/CWT9D/Cc58stCWS+Mb5aiKyUeTh
-	 6t5oA5iDb7PlVOkOIQLm3NisphmY9z414BBFTKxxMZBMiHQKEYhQMx3hp/OIiYY0s8daI
-	 Tz4MAOj41cwxxWi4V9f6xFbu7N3Isbnd5C+Ia2/zcfar1AQ1eNFdBQUQAX3NpZJKZsA==
+	t=1796783868;
+	b=nVacpPu6FQFBvDlSaKURXv4SSPjPosId/FLyKKgx0CRH+0CHSZEK9/EutbyvO8xozzHu
+	 oboobdJGV4WHC9v9TNkr0HBaL0JhKltW7H1iAHc1m1IZN1Xaf8nX2xWlOJbpPJfqKlwcP
+	 h2Tj4Xhjh1yM3tsIvL2omTyKA9UElC0PR6bRwWkuApr2h1U7T2RJi28zKZF2L1vY+LUhV
+	 CI38U2G0cNUc8o+YJA81bpG6v9WFz04lNRSktAxHwgRIEqt81l7ySGhG9RjwuNR8T6gl/
+	 PxWlTMx5AN7toAcHd+/UBoj1Pd1pB45y1H3PwZQULAEtMWIYZB67KcQ3esGenEQg0oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783763;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=0MVettzIcGy5+9mdo1yfV1/xDOf1YHhJQQXYNmNL7xo=;
-	b=EZAv4s4ioYFHbgPab4NI3BBFJiUnB42BGcZzc7QDTivjOpLmcYGvvswROBpQF91vdh3+
-	 j9YiHBHlLTkisznlTTX1v44hxG9gwKaQmxHUqQJWZVWudFKAKi5lMKIKQdVHbmUH6Bs1m
-	 jxcgcUMzgjdIy5xm1w98tGkqPTtTkD5Og4AyZrNRjcfHHxZuijmNUuAIogHTE8SgpzEXU
-	 O1qHGHt/MN0Zr38Nj0TgWR3HwVfcWZSUKj43mIEwra2BbcROvPiedV8CURhYE293RDsjh
-	 iK9KcNR+WxfISAoJF9FXr8hci2Yh5pP5RaMWIDa3T9/g9FALZ6THHr+uan0HcXGl76A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783868;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=VBebR7awtCGULYPLthwspcV46wy+YuhZaA4sOJg/5XA=;
+	b=Wr+jJvj9cRuB+tArCr7SrihCHZDJtdWfxZmIKU3F4opPyvnbuGVdpbY6C5w7OjmSAWD4
+	 Hd3/SaTajm1pgIdGdu6/eEd2MtUGdFxMWrgnHliKnitUmNc8SfaEU8Yii+cmLouRpSokw
+	 tiR61zZc+mV8ZuNdUUryj/Zw9WKZJEM56acWZZj3v94AhXGNbCrNpZcJY5g5r5e+putCV
+	 bEA7G6qBvHWJi/ZZBGxJGZAGb8OUigUqix5wOUmdwiM1/uvs8XKGTck4/WJFoV30vQVKN
+	 oDhlUQ6sXBe8gcQwsCWYZSCgBMU95CYUOWhZh4tuUkLhd/zHh4R5RLXnzLwScUiUIOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eswincomputing.com;
-	spf=pass smtp.mailfrom=eswincomputing.com;
-	dkim=pass header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=oS6bDssH;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43235606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43235606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eswincomputing.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eswincomputing.com
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=SB+hJakJ;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49AE3606A31D;
+	Wed,  9 Dec 2026 02:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49AE3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=oS6bDssH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=eswincomputing.com; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=0MVettzIcGy5+9mdo1yfV1/xDOf1YHhJQQ
-	XYNmNL7xo=; b=oS6bDssHfTPvrtNtCTWuI0XoYO9iiWxkv7SxkfgYmGvKVv901W
-	+2DYD+nLaBHz76PEhVoZk4OZU8291Zq+t1SqNLQbdlkGiSAuZFePW05lVBgjIySX
-	+EYcknZyvAXIUtnNB4/Dr1iaByy/UNVa7lx098n5pQ+M5jDRF3osP7wRQ=
-Received: from E0002472LT.eswin.cn (unknown [10.12.96.78])
-	by app2 (Coremail) with SMTP id TQJkCgCnYRt4vhhreAgEAA--.18107S2;
-	Wed, 09 Dec 2026 10:35:37 +0800 (CST)
-From: Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Nam Cao <namcao@linutronix.de>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/2] riscv: kprobes: simulate nop and c.nop instructions
-Date: Wed,  9 Dec 2026 10:35:36 +0800
-Message-Id: <20261209023536.1129-1-yuanxiaofeng@eswincomputing.com>
-X-Mailer: git-send-email 2.31.1.windows.1
-In-Reply-To: <20261020064136.665-1-yuanxiaofeng@eswincomputing.com>
-References: <20261020064136.665-1-yuanxiaofeng@eswincomputing.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=SB+hJakJ
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0C5EB40E0268;
+	Wed,  9 Dec 2026 02:37:45 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 4PhJ6Gnlk9fc; Wed,  9 Dec 2026 02:37:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796783860; bh=VBebR7awtCGULYPLthwspcV46wy+YuhZaA4sOJg/5XA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=SB+hJakJX4PMe6/JkU3NOU7E76rbxpNe4+mUqypvri8iyNXsjrSUl1cobCNiHDhyj
+	 J6joDuT1w35D6FdqajAucIedxwADLGGgHNqrIpUBBoirH2c+62unw7SzJ5snaEUday
+	 rV5VI3GxE0Nug6crrLb+E4VSN/SPG2Tub2eJpguWKGb56NOoyjuvYv7kaNym7JjNL0
+	 qahgV9tc9oHyVKUQan5s49ATuClmYtiQmrJ0iljQEG3UXW4oN/qORgt1RlT8wo3ZdQ
+	 j2i9MPcF8SP0mvl+uj+0LetSed0TiZnt7j/QUUFVh0nDtiopozLzSq3iOlHPcdT0GI
+	 jsdSmywMdHVPKk+t56eIveygCypkzo7sO3P1f3ju8fmSk7rSn3H9rYT9+1zXlRg4VX
+	 92UkYXd3KmGmSXGc1aaRGKtyAF0wkEljsVZKJOfyjOwbuDoFTMHF4qaS2kYBLmlLpN
+	 Cz1uEUPG62F+AKVvL8pKx3U74o2nxYptlN3w9kutG0CdahnGCLBgHJG+r2x7iszaKm
+	 V2x/aop9l/rcaFua0r/oEKrewk9yD7mWaMM6KEmQXpU5ivhQRBX3mhI451/VIvhwuk
+	 W2AhSPKJ7/XS4QyR89I8+ZX4Hiyt84+dxCw4HdxcogOsJyCEzCHxkgR6uDGdk99wJ3
+	 c2KWNpG1HLJqxX/a4s59kaFo=
+Received: from stx.tnic (108-77-136-24.lightspeed.sntcca.sbcglobal.net [108.77.136.24])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 2C30040E0244;
+	Wed,  9 Dec 2026 02:37:25 +0000 (UTC)
+Date: Tue, 8 Dec 2026 18:37:22 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Tony Luck <tony.luck@intel.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>
+Subject: Re: [PATCH v8 06/10] EDAC/aspeed: Allow reporting an error without
+ an address
+Message-ID: <20261209023722.GCaxi-4slqb3HUxb3A@fat_crate.local>
+References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
+ <20261205-edac-v8-6-8a27981a6053@aspeedtech.com>
+ <20261206200701.GCaxXAZcRS625bMHbj@fat_crate.local>
+ <TYZPR06MB792039B2F6A3AED7493B6E90F2552@TYZPR06MB7920.apcprd06.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,28 +92,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:TQJkCgCnYRt4vhhreAgEAA--.18107S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYV7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
-	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxV
-	W0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAa
-	Y2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4
-	A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY02Av
-	z4vE-syl42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_JF0_Jw1l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
-	BIdaVFxhVjvjDU0xZFpf9x07j189NUUUUU=
-X-CM-SenderInfo: h1xd05xldrwv1qj6v25zlqu0xpsx3x1qjou0bp/1tbiAQEQE2sYMTwNPgAAsO
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <TYZPR06MB792039B2F6A3AED7493B6E90F2552@TYZPR06MB7920.apcprd06.prod.outlook.com>
 
-Gentle ping. Adding Masami Hiramatsu (kprobes/uprobes maintainer) in case a
-kprobes-side ack is needed; He was not on the original submission. Both
-patches carry Reviewed-by from Nam Cao and still apply cleanly on current
-linux-next.
+On Wed, Dec 09, 2026 at 02:21:38AM +0000, Ryan Chen wrote:
+> That would drop the address on the AST2700 every time, but
+> the address is only ambiguous when a corrected and an uncorrected
+> error are pending in the same interrupt. When only one kind is
+> pending, which is the usual case, the address belongs to it and can
+> be reported. Only the interrupt handler knows which case it is, so a
+> per-chip flag can't decide it.
 
-https://lore.kernel.org/linux-riscv/20261020064136.665-1-yuanxiaofeng@eswincomputing.com/
+Huh?
 
+	If (mc->single_addr_reg && rec_cnt > 1)
+
+gives you exactly that.
+
+Sure, you would need to fix my version to do it this way but the bottom line
+is, the single-address-reg thing is a chip attribute.
+
+> How about dropping this patch instead, and letting the AST2700 handler
+> report the corrected errors without an address itself in that one case:
+> 
+> 	if (un_rec_cnt) {
+> 		count_un_rec(mci, un_rec_cnt, addr);
+> 		if (rec_cnt)
+> 			edac_mc_handle_error(HW_EVENT_ERR_CORRECTED, mci,
+> 					     rec_cnt, 0, 0, 0, 0, 0, -1,
+> 					     "address(es) not available", "");
+> 	} else if (rec_cnt) {
+
+This is an unnecessary mess with all the rec_cnt/un_rec_cnt conditionals. When
+the situation is perfectly clear: 
+
+	if an AST2700 *and* multiple errors
+
+no error address reported.
+
+Hmmm?
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
