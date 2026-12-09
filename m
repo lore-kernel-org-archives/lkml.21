@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796821714;
-	b=N3X5V3UWAwG2fnZYFHYhInLtMv6gnYsf9CxG2IIAsi/ZTInjRigx/P0i1JsNZAUoLCsU
-	 5CKuLKLRN18a1Aqh8vOwr0lj/UjXHPW6spQZnjFpibIilFO0b0fyjWjyYYareVt1+UOIU
-	 q1qPulvg1QlObW+yhnEtreajkBl5jHtBDmpa5W5IzkzFeXE/hiYb9OSeaQcqRoxGay8ZD
-	 D+VC0tnLiZeVu6FmeaxhVJaICk9vSbGSftlPF4HwSox/kUppKavIPy99/TXM4USLnQpei
-	 hkxEv4ba4vckSETu/17Gz2ShzPWsNjRVPAjbrGN0swC89120uboVlEGeVfp7iwp3/FA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821714;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
-	b=U9uWkHJksuTpImREZvSxwWrwuwcK1POcwZQ31ixOpKjshRglFt67KGyqblY2Ss/hB0wN
-	 vCEMKBTrRDl+AHIceK1rshNGDbFWnmY42LaJLpdbhVFMg1SxIyLeSgKnBu6K7S0gzRisZ
-	 FEd6rAvUMXMf7Goll7zYPhY4MPHdlKCjgWbdKBjjULtRHWa3URZIyLfPrCT6tz9LvnqSY
-	 ixA45Fk5O5Az6A9Ut9YdOVjhSYQeY6DPaZiMSC/owubr8bGOAxY91EZXjZiSkv0cwR74R
-	 u7EWMOm4LdTDsqF8EOIlb8Hlky1EiTOU7bcaHR8ToaCV6DZQb+5NXSaGOhbHPB90Kzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UHRXRPyI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796821742;
+	b=pzegAfW75HWXtjdo+/2vgf+h91O4I6J/ripq7LM6+h5MzZU3w9EgWWBHMjrqUZ10YA3u
+	 TNUKOhZFh0Q2KYEAOdkcPiYZ2tUyYbaZlfBcEOGyKkgU3uhzNS9svqQ0zrTbWG0AmN7X+
+	 vCbRQGVq8z6z9BXA/CGhHGUzaUlZN79YpmQvxshKvjwioH+dHDvXY+3/5ZX+7sOGuVhin
+	 3NGcpVd+ioHzogXOg4eAqOBXy3pBeJ4QKKjf4xdkf6qyWoP8MBZJhnSoisRN8FhEzoXyl
+	 e6pFiYRFpPC2rZ3Kv0AmudyP8pKWnXFSKwAABkkoW4zc1q+R9/H+xrUoxmeNwubglew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821742;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4HeMU759qBNUzsgAG1aIrbVrEMALLYZ2webFm9M5oXE=;
+	b=u6tl3Ky3PJfYrGPbd/ddY3ugAzgIMkHs7jrqE3JvRBRVqgMcFsUZq9v+KBWJ+DhtyImU
+	 Cjfdt1wnbkp2X6mcEwmBiZb8dKqmHvnIN63S/tHb2pmUCGyqrAwVmfRp7kMeTyQZ34Xj5
+	 VJggC/mrDofioO7oWbPgSCTlKmrlKGCBf8oNQlS3ktwfOdLCN6dscfndExQpiZqyRkmH6
+	 jFflquRTGh0+giRweMqKZr5f3UPWuAxGxksMlZose0V1JTAOoerQjHuTxkD84qnhBC66d
+	 lwPOkZK29IT2cT+lS8XT7gpfMi8/ui2Nh1cpIDL5Q0LKTK+0H6+ZvpY45h5/eBWT4fg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmaqQLWP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E9B606A32D;
-	Wed,  9 Dec 2026 13:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E9B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6F4606A31D;
+	Wed,  9 Dec 2026 13:09:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UHRXRPyI
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CFE7220013F;
-	Wed, 09 Dec 2026 14:08:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796821710;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
-	b=UHRXRPyIiP3dfWgbaukT/doXZIzKb9A7LtQmE3YPbmrTomKh5Yz6VX1nImovHWvcnUzFw/
-	XiXQbkFuyXAXC0Hy9QSXNEXf6GZ6Htwy2DbU+1FnCNaiZ5YZfAxvrJGHj5Fm7bOndCWent
-	aFMndJzCuDE2WXeB/DJ+8Sy8ylRZCC8ZLAr/E+srFNhEyYrtxxkrgaODETWUmpdjxAOdwl
-	G1mabKfWUjONFQRv3kBCQj3oNiURYYoef/ARXdgn/qmVyyyZslcAt+ZnrdkfsZ/yT7dr7j
-	f1RFe9oJEPbIfalPkVK1hpmGPjKRJrwnqEVeY9Rw6DblmG39+G3LQ2dypQcD/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796821710;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
-	b=CIxWYVhLmrWraHdfqRCYwVOnEFcVqbrQnUyTXf+2MOsv8b1Sa3ahsQTdG+FSBJznjli+Gr
-	SJ1TwjC7UIX6VHgjDAFvzk9qF8SWOI06x4XSsjBrxS2oKP49MziMloUQdi4ZtluLv6Z69N
-	MCKTc68NPwWjsEDi8rMrSUqXVtQc3cj0EZoEb9zF9NTKuousavUcQvNgjHdNXrW9hxtWrg
-	tjoELWpbMFgk9ARwvymGzxgk7/h92g5P2/2k0Un9VHVifqDyOWIomZUI3DtM4ap++0nGVq
-	CQJnNgBMiSpmWEkMnYIJS4JLDoRPhwGzldO3cjO1riXECzHuOulvzltt+Wh8/A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796821710; a=rsa-sha256;
-	cv=none;
-	b=aTZI0fHqDbuA4XiwHbKfsSwmho5rzBa+bQHXf/tchpCxjzdhPs5jBiYLkasXQx12+v/eba
-	n4eiMPIh7WBezx7M5e7Vv9fzPn1xDhs/qbC2Fm+4HTgA+oL9jTqOYFsqtIKUTvL/Hq5hcm
-	QWBxId1vaGOwJMlSYObqnXwakg6vqbG6gtYKBFoYE1O6KX30vN2WyBjmzxaNUmwP4Jt83M
-	jljKK4jA+h09ScemwH+4jsw278gxgXL2yLSVmIjg2WjKRMPM9lG3AR8YAkIMBwkFmMT8Cp
-	8EP1t3hN1+dggRT1cdqIXeFX/Vnr/60keVSGHMykmEPA3dwPutgAq/Klzod6+w==
-Message-ID: <9aae27518dced240b9bc4264c7fff88856043300.camel@pengutronix.de>
-Subject: Re: [PATCH v7 4/6] reset: Add Cortina Systems CS7542 global reset
- controller
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: filipp.dunsky@gmail.com, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Stephen Boyd	 <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>, Jerome
- Brunet	 <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:08:30 +0100
-In-Reply-To: <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
-References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
-	 <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmaqQLWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 114091F0092B;
+	Wed,  9 Dec 2026 13:09:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796821742;
+	bh=4HeMU759qBNUzsgAG1aIrbVrEMALLYZ2webFm9M5oXE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jmaqQLWPNakFMtGjmkYPkalsfDVTtCMPvNZMez5Yyv/UELxVn3vFW2JzX89rNrIjo
+	 d/3vCHPSxom2F6kWRLAXMFufib6BfdQs0t4V5znvaqgcsA0ySO1LSLy86J89nI47Hz
+	 /x4TrSQ7ro8r3szl2sOKDBYJmGhw1fnyH7z1+P9g/UXlDLThuLlyn9RD7gVKwZKusr
+	 tqneEaBCYTK/x/GaqLTk5gwmc2+KvYjepncpKWMEWtjBZ6FbtEQkL1KsGAsxdSV1I3
+	 g/3tx4+TrrNIb9bkoCDVwEEkDP6Ly/zHNGAAoVLt1AjAiw3rkmzjLZRS9bJ0uT8Vqg
+	 2pMxORbGzMWyg==
+Date: Wed, 9 Dec 2026 21:08:58 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Wang Yang <yang.wang@deepcomputing.io>
+Cc: linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev
+Subject: Re: [PATCH v2 04/13] platform/chrome: Allow transports to select EC
+ IRQ flags
+Message-ID: <axlS6rObZqlmSCLe@tzungbi-laptop>
+References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+ <20261204042112.2985112-5-yang.wang@deepcomputing.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,41 +59,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204042112.2985112-5-yang.wang@deepcomputing.io>
 
-On Di, 2026-12-08 at 21:33 +0300, Fil Dunsky via B4 Relay wrote:
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
->=20
-> Use the shared syscon regmap to control three PCIe and seven network
-> engine reset signals. PCIe consumers supply their own assert and
-> recovery timing. Verify level transitions of the network resets before
-> the consumer releases DMA buffers. Expose the flash reset on its
-> own line and use the reset core translation for contiguous IDs.
->=20
-> The clock provider registers early for timers. Match the platform
-> device for the same syscon when reset consumers can probe.
->=20
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  drivers/reset/Kconfig        |  10 ++++
->  drivers/reset/Makefile       |   1 +
->  drivers/reset/reset-cs7542.c | 118 +++++++++++++++++++++++++++++++++++++=
-++++++
->  3 files changed, 129 insertions(+)
->=20
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index eda9c698a95f..544cb79fac33 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -73,6 +73,16 @@ config RESET_BRCMSTB_RESCAL
->  	  This enables the RESCAL reset controller for SATA, PCIe0, or PCIe1 on
->  	  BCM7216 or the BCM2712.
-> =20
-> +config RESET_CS7542
-> +	tristate "Cortina Systems CS7542 reset controller"
+On Fri, Dec 04, 2026 at 12:21:02PM +0800, Wang Yang wrote:
+> Initialize IRQ flags to IRQF_TRIGGER_LOW | IRQF_ONESHOT when the EC
+> device is allocated. Use these flags when registering the interrupt so
+> a transport can rely on the trigger type configured by its firmware.
 
-	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
+A possible improvement on the commit message:
 
-same as the clock driver?
+Allow transport drivers to set their own irqflags.
+Use IRQF_TRIGGER_LOW | IRQF_ONESHOT as default.
 
-regards
-Philipp
+Will apply once [PATCH v2 02/13] is respun.
