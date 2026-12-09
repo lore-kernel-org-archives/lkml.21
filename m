@@ -1,72 +1,192 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.201
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804066;
-	b=lE57pQRPAEiKmuYrRGQVH0q/hG4Vz9RjVIGv0XKzBj/f04yMmKKdqDVrOiOnY1M7rDuA
-	 7k71R92+2nIyBe22GKLGKpEB2LhMMqqPfM0Ke8jZKkSh3c35W7lh/UQCNpNIuFrJyTE+m
-	 EhnkhLKxs5+50/+HtCE5tHKEQKJZJP0wBRMjhx/kaFKcaRU1usJRzemVHmJtb/1roPLN4
-	 1p8Cz25elOq9q44i+VPitwrFb3CiRVCdjjmFL94tu5ti8szeT4P4qB+o3Plm+0LYRCu7e
-	 zJMFuugPc+XGtgkdy8pKcrhzDPPoxc+zE91YfYiy0OOafaqR+Sx3/dlOHGb1PZOrJsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804066;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
-	 X-GND-Cause:X-GND-State;
-	bh=nppD0pVGIBC5VyhVAybnECoGy7INTRifxHTFCcfuVjc=;
-	b=2siZI+egwEl5h82ZqBNgCTdbP6a7WffaYIr18PMym6V6Et/rq/WlkC3i6zze+ulOR2W4
-	 75NNLMZqO30x6UkR7+yFtaSSGO+nrZXi5uRwwOEaAajE7z4kfBWakZ7vwb6whfnjZjmaG
-	 OM4kFpN43N5cWtRrzd/NWVdEEKYvIk0Jq9r+h0VmJtxH7oblIUNha9gcSaSxqsPMNBrR4
-	 jLNrsWiuLy1gKKw/WAIYD13qcTRm7OWMIXFPeycirYtm/q/F7hggKvv2EVeWaYJp2vXlO
-	 hxfvhDa6lNkvtKC/6Tz9PQMLPAEkOw0n7nq9UrUoL3f/i1BXE5tRHcSF/FX9l2nzcYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ghiti.fr;
-	spf=pass smtp.mailfrom=ghiti.fr;
-	arc=none smtp.remote-ip=217.70.183.201
-Received: from relay8-d.mail.gandi.net (relay8-d.mail.gandi.net [217.70.183.201])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796804074;
+	b=aM7jd3RiQcjSdErm3HzVjoiZO+3+1bDSMDLHyQ4iKWDIphpTlbrVipFcEG/M5X7M5//G
+	 yHgYRok1jLapH7enOSy9Vrr+YWCwqUiDncCfCHagDdHR1vhzDsBuCSzNINSaUi8w1u5QB
+	 Q8M9F+jRlzmwnLThOJrfBFDh+HzbQI3uV3EukLkwayOHfNRi8LIBH2MQjptqcib4Bbws8
+	 AidUbuGgyI0ag3eCzBwltZhQzDUXRV1VnFjIt2z1vrUU4Y0ozKjsUSYH7ZP+MzBM1LJsu
+	 1PJF9dofyxHPVZB3em9aye6db3YoHdE8A4SU/z+C1+GG60YNvd0K3A/igUIQH6Fqr1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804074;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-CACHE:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:DKIM-Signature:Received:Received:
+	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-traffictypediagnostic:
+	 x-ms-publictraffictype:client-request-id:request-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
+	bh=bOS0I4JAdxlrVk4MAPWRh/RPEzUdkrdPDQ5Y6n8GW3k=;
+	b=lph/gkzetxAWOX3mpaDv5cgopycoHGz+XcMFZUlkQlWwszPnU0NjPJvF7u1kaEpgKHQL
+	 iDmAC6bKTwVs38a7NZq3j3dv+Qsqw88edA6lpOFEc3xpSdRAwC9NJ3gvu0QsU3b6kZtr+
+	 8/TxdxxFsoCP//HTRVmLoJGxElso5RjcJbCGTmrXJc6IMHpMnxRFr3ts92zJsCUWiahUe
+	 lLstpSYHE5uCIS2pcQEJzM8RYmu1yop0nlHvpOwQUI6xm5s6/TWUEL4v4yzHlj3lA5y5C
+	 CvXz3hzbnTm4CAxzTYY8En0uirC1kwX9/cTBhCbM589hREUCvXyHrVhM6LWHflL1vMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=pQyC0CqY;
+	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=VP0kGbRz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A44606A681;
-	Wed,  9 Dec 2026 08:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A44606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ghiti.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghiti.fr
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 5BAE73E80D;
-	Wed,  9 Dec 2026 08:14:18 +0000 (UTC)
-From: Alexandre Ghiti <alex@ghiti.fr>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>
-Cc: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	stable@vger.kernel.org
-Subject: [PATCH v6] mm: zswap: don't evaluate a refault for the writeback folio
-Date: Wed,  9 Dec 2026 09:14:10 +0100
-Message-ID: <20261209081416.1152860-1-alex@ghiti.fr>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D390606A31D;
+	Wed,  9 Dec 2026 08:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D390606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=pQyC0CqY;
+	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=VP0kGbRz
+X-UUID: 8bf18d06f3a811f1a7aecdb2598be72c-20261209
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=bOS0I4JAdxlrVk4MAPWRh/RPEzUdkrdPDQ5Y6n8GW3k=;
+	b=pQyC0CqYq8ZUbrxBRqAhIIH8960rT8kOEQkTaFK0wxP82ppLaq5DvehR6j687QzxbT8h+Kv+O74S0Wl3ktIzztIVpnccOH5TaO5rSWZgpJlOSdXiH0VEgrbxpAHHDPsv15cmRH0Cs2ojVjdg0qVkx9kWoC3y/LGjXgtBOoMWFsA=;
+X-CID-CACHE: Type:Local,Time:202612091614+08,HitQuantity:1
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:38abf5ac-2e5a-4c12-a664-95091b60547a,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:26b11ad4-0044-43bb-a2c6-bc47c0fbb17f,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|51|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:n
+	il,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 8bf18d06f3a811f1a7aecdb2598be72c-20261209
+Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
+	(envelope-from <chunfeng.yun@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 427053762; Wed, 09 Dec 2026 16:14:25 +0800
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 16:14:24 +0800
+Received: from SG2PR04CU010.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 9 Dec 2026 16:14:23 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MpkgNmuvotRNa8udiTd+4//nQKj0sq1FZZx1q2Lmxh+2VmDCRa969mQIbNVanBG+mbZuteuRjCALfAI+nIeixSg/msuyOVdqhTrq1I7f7v9iayykwT9BNWg6d/rmUFZRe9G0n5jHQJ0RLdXDilvk14aJSvsm7H1Pvi2bZdLFQdAmNpLnz6AiejPocFa8b2n6Q/SlXMFPqaYfkdlVmBZYdFi3noxGr2pr2NG0U7lBkLone4TDl6jjV/TsGKmR/9PugLoBf+pCn7/udiS82kbNSDfK/X9Ks+jpxUoOlgVN2knjMbeYyIOi18c2Pm40R4GjQ6W27XLxQJedbJr1yP3g0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bOS0I4JAdxlrVk4MAPWRh/RPEzUdkrdPDQ5Y6n8GW3k=;
+ b=XbGHdzm+6nhI9mbahOJY4CL0njvz2Ioe+WiZXFVF8OUzM5YKflSQP1q6JZ2et5s4GHGWpymWJDS0lZmA7hZJmXeXsR+qH4UUoKbVm1j4o0D21cOtnDC6sSIfkDgsELtM1FVmZ1CQiccJKk9v7BiLMP8gUfUC1SQGkoOymoctGLhkfeqVG0PLU8MWoAFr06bBjuk3h5iw5UKer7M2EyC6Dtghj5f/amFemTc7y2hobC5uvc6zixQohxjyGwNGtcNY+hnGsaOvO/J2qU2Kdh0D6NFpYklV8Wdli2+9BCRrU1L8ftyu5e/CzRn5FYSjtp+CajNYyGGjSwzf+Rz3Bf553w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bOS0I4JAdxlrVk4MAPWRh/RPEzUdkrdPDQ5Y6n8GW3k=;
+ b=VP0kGbRzq3xqF3t2A2JfvMEG9T1469fdLLQ5fC2JnGgIcb3WM/1sZSqzu9NUAxUMUAFwCiAPnp6QbbOLFYG5kqpyPW11oC/wO2orHPewsr3ZJymQDjvl4TjuQsaEXP9T9mlF6NycMpIMwHKjoelHmBusOLGkNZJj6paNwrTH+tM=
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com (2603:1096:604:471::11)
+ by TYZPR03MB8090.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 08:14:20 +0000
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02]) by OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 08:14:20 +0000
+From: =?utf-8?B?Q2h1bmZlbmcgWXVuICjkupHmmKXls7Ap?= <Chunfeng.Yun@mediatek.com>
+To: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>
+CC: "konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, "westeri@kernel.org"
+	<westeri@kernel.org>, "gregkh@linuxfoundation.org"
+	<gregkh@linuxfoundation.org>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, "YehezkelShB@gmail.com"
+	<YehezkelShB@gmail.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "sven@kernel.org" <sven@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "andreas.noever@gmail.com"
+	<andreas.noever@gmail.com>, "matthias.bgg@gmail.com"
+	<matthias.bgg@gmail.com>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v4 05/14] thunderbolt: Move rpm_complete bus walk to
+ domain.c
+Thread-Topic: [PATCH v4 05/14] thunderbolt: Move rpm_complete bus walk to
+ domain.c
+Thread-Index: AQHdhJNmjK2+OQvisUmCZz9LjgkCTLdUPgoAgAAjY4A=
+Date: Wed, 9 Dec 2026 08:14:20 +0000
+Message-ID: <63e63ab27093d0b0407bf49d80651c5f739d7d75.camel@mediatek.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+	 <20261205083342.4009278-6-chunfeng.yun@mediatek.com>
+	 <20261209060740.GB210128@black.igk.intel.com>
+In-Reply-To: <20261209060740.GB210128@black.igk.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: OSNPR03MB9677:EE_|TYZPR03MB8090:EE_
+x-ms-publictraffictype: Email
+client-request-id: 41a18f0f-8eca-420b-8117-ad64cecf5e56
+request-id: d501eefb-c002-4be4-21fe-08df55cc6d66
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102130727099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261009223027099003|11063799006|4143699003;
+x-microsoft-antispam-message-info: mlcS5CaKO2azm7KHvlwqPkJNAD0IVjPsNlxhygnxKK4Wm8dVCAWdLvze7M/NboK9T/DzCQvJW0OcRe7aSvrFiHDdvW83cjMm9MSt73qLsnFneU0aLBhGRH/ABJx5glBBdy1YK4rcdDkPN/8WkP+A+lj8zQotCAkGicPat2/8UzN2RSoheRtYAbvROPexE9hhOETAXimIzauZRtsAsRW+LjphLL8RHy+is+zZxHRoAWyprq+2E5RDiQy+59KjSlJdovTnFADvLeKDybs/pe0pTT2k8G6aO231WYtzotzbeGdDZrxFDOnFechUSyYiwp+vk2zexkq3CdZoG87MqHlCpFjFPR3mPPT+CjNpdXB1i2Wp/mgjC1jF0H0M82q6v/u0V0Ey3a89pVXIPHVAIMiXqLx8zXitVPpaHnWjfI1O9ZxQ871zajEUqxHXE+6Ppq+WzkPg/Hu8+nWmSJ3GxW7IkpcLb3d+mwu6HRREeugcfUmsX80Wdyuzskxjdb0W1WvSOmz8iQQrxd1XDTWWAUYKVRpeNR5yNIAh2PMRIuR4mL5Doj4i4bPvdRA7PHK0ysbyKK9bwQo/LmZb9to4QuEp6rrytWG0g6SMispaVONGVCh7kHpgzPntFfpMFKbu7R1s4gsSJPtqg/ZCSfvXrNgFSLksBCoIY8FzVgn5Jkk5Rwc=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102130727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NlZLSVpnRU8rZDduaGVSaVA0RGFST2dvTk91MEJTQ21kWmNKaW84UWV3c2xx?=
+ =?utf-8?B?WG5pa21kUDY1RzRIays3RERSM1M2dTA5aTN6dFg2WDZvbi9qb2xEVFZjQ2Jz?=
+ =?utf-8?B?N1JiOURoMjNCWEZrYTU4WUhyQTlHRUlFUCt6a1Rmd3pobkFtTFZzR2xCVnhK?=
+ =?utf-8?B?UmNmU1VKSDBkVDlFUmkyTHZYZkRTakpDUVNhZGVYQWthREl4cGRNWGM0aFJ2?=
+ =?utf-8?B?Tmp2T0FlVUh4SXJPVzZkVHlsL2lMUEI0cVhOa3p4MTI4N0FIYUhWSy91c0wz?=
+ =?utf-8?B?NVorYzBpYlc4SE9kYndMTEZHNW43dVNmY0pZb1lUTlRuOWZ0bVhMaGkxY2V2?=
+ =?utf-8?B?SGJSOUtKYU4reWpEMXVmTUQ5eCszc01teHQ3alJyY280WHQ5Z1dOVWM3ZHp0?=
+ =?utf-8?B?L0tsWjQ1bVpYSWM5K1p4RXJteVZrQXJWWEhEVG82Uk1qd0oxZ0xEaEQvbEpx?=
+ =?utf-8?B?ZE1DMnh6bUtNcXVMbW1FMWx3YlBQQVVLVzRwRWdrYko4azJlaXR2blJLWkNx?=
+ =?utf-8?B?NnQ4c1RLM2JKZDNwOW8yVkpuUkZ0blRTajJ1dWtNNTE3b3gxYlZnRFFxOXNH?=
+ =?utf-8?B?d1FYQStzSkJCS2l0TjJacGQ5VGQ3Vi9hNk1sWmJZZHhrWDZjMzZaT0RRcnlt?=
+ =?utf-8?B?MkZ5SkVNYW5SVTdDWEQ2R0pMK1hQUitYQlk5MjNUclN3MjY3Q1V2a1dRK1Ax?=
+ =?utf-8?B?N3BQcEFXaUx5T0RKVVZaMDhWeVZ5STAxMnRtZURReXdkZjdZZGRGdDZVRGNT?=
+ =?utf-8?B?d1R3a1BBVURPV0taVlNPYzBheUZYazdvQWpQWWVYeVVkMmY3Y3hWaHo4VUR6?=
+ =?utf-8?B?aG9BWjJmeXo3R0MwVk1rd2hDdmlTOWhZdlZEWFBSTHNWYVd5c3huc1VvZlVV?=
+ =?utf-8?B?MTFid0EvVlFWZjFpNGxlTkJRSm92WVVnQ3N6algzdVRHdU1wVEpwTlhZOUI4?=
+ =?utf-8?B?d2NzWEF4QjFpeW1JK3VFN0E0WDRYT2M0ZUdzWUhwZFcySGFNbWhyYU9ubXdC?=
+ =?utf-8?B?cGNlUUwwWlgyWmNvMFFVaFVRSmtJM3NEZCsyK2k4aG1STjQvd2ErcWl6bWV3?=
+ =?utf-8?B?NHNnaXh2TXNKaTNUZzlKTFM3anNhNlBTd0g5S0tGWktMZEZ6M1ptVGxQRHdH?=
+ =?utf-8?B?a3dQcjNHVVJRZ3BBVVJFZTRmZ1A5eFgvUVdtRmV2MWRGeUR3eGRxTGhNdE01?=
+ =?utf-8?B?QUhISnF5YVdiNSt0aTFhK1NRdFFrc3hReElyRWJ6a2hCUHl4OEdFMVMrbllM?=
+ =?utf-8?B?NUkydFdTcnliRlorT2p4R3ZlSjUyRTJkbktQNVFZZm01cHRvV0VQNDFBSThp?=
+ =?utf-8?B?UGYyS0pWODJhc2k2NStDdHVKdFlJYnhYOXNFQmJYM2VRTzJVSWh0Vlh4U09r?=
+ =?utf-8?B?S0hZKyt3RnAyQ3RiSGgyQzBoQXhYd21jNXZORVhselhoUTZQNS8raDNYWXFz?=
+ =?utf-8?B?K3VNNFQzTGt6aWYrUFdFTVJuRWtaZ2xsRUlsSjZJTFJIKzVjMjlOcmVKYkJl?=
+ =?utf-8?B?U3QrL2Vua2RUY3I1Ni8vNmRPOXp4UkcxOWYxNEV0VDRCM0I5d2NCd1BXUzda?=
+ =?utf-8?B?MW5GU204ZFMyaDZXcWYzMGZpTzdJa0pQQUpYV3ZTVERYQjR6RytMbjlMbGVZ?=
+ =?utf-8?B?M1hTTHArakg5RzJuSlNvRm9mYzB4ZS9QNEgrZUxQYThaUlJxdTFmMjZVbmMz?=
+ =?utf-8?B?QndIWDBTdlJnMWhLWEcwVE00VUVSMGxhTVNCOGo2QTNuaUZPZzlwNWtCSUFu?=
+ =?utf-8?B?RXREQUtKMjZLbGxueTUzN0NHYVpkT0Uxc2hpYzFCRVdaVldFT3lEYnNoWEZW?=
+ =?utf-8?B?NERRSmN2bW42QXJrYy9TcEZNRUhteWwydHhnVWtiMmlZV0I1d1NjczJLdEMy?=
+ =?utf-8?B?NUU4ZnVBQTQweFYxK09TRUc1VGUwSVRDSUEyOXNkMExINzE3bWRFU0k1LzA0?=
+ =?utf-8?B?NDRvUWVrSzJvV2p3a1ZUcThFazBVRDJ5MFFTYlpkOEsvd0NyKy9jTWFRTGt6?=
+ =?utf-8?B?QkhoTGh5WnFCSXZzS3NIT1R1NmlNc1V0Y041bzR2cjc5VEhBZ1Q3Z0lQWFBG?=
+ =?utf-8?B?alV4WldERzJkaWlPTUpYQ3cwbUIydGxkblJEWnI5dktudXg2UDg1bng0R25G?=
+ =?utf-8?B?YlVtV2RmUDVLempjN0ExV1JWRXYwc0cwMUEwQWFnTUZQeVlyYXpIaTN1K2ho?=
+ =?utf-8?B?SEpxeHBLNENYN1ZsU0xZOXBHZVpsUVRuYWZuOVkvaXBscEczdXc4RzduSVV1?=
+ =?utf-8?B?UWZEQTkyTmpMTCsvQVlPd2VVbEJWQnFlSWsxME85eXRXSzBSZERTOXhKMTBJ?=
+ =?utf-8?B?R1JPT0Jxa1ZScWNLVEF1WkdlVXhNcVJrNDRZTVhvcThqN0hwZHJBTnlFaGpJ?=
+ =?utf-8?Q?OK9IKX5BYsfmmiY0=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <159453296FD69241BA4EFCFF50BCD57E@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,210 +196,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-GND-Sasl: alex@ghiti.fr
-X-GND-Score: -100
-X-GND-Cause: dmFkZTFHlZ36bq1Cz0cuQfWVZkpH+ZGi4As2kArGlbmZTprJgqpvSFPk3J6gTKQHrZQizCb5hKXXudpLlW8LK3FtcBHTri+WY4ohbTdFdmgmu4X6aJ8TD4RajwHPjNOwt9TAcvm+eTGC9KyaGHUwWi1/H0cwCz4VIg/izHnaN0vxEKznwCey4XnNkrfYfpEsJRr6lQjHZ8qZRREYKWcqthpLMaFiI1mtoIS4Tng38ZA7ELSgFK2iJk6Iv7a8Mxf4yOYBDEXi/QFYHvEZOF6Rq4qCDyQsoZKfLa7yRFQDunX6pjNLSbIFnTYex4w9pmHZbd6T6Vn7Y36G4vEOmrVy7AgAPLS+OIB4ZKCzTz7Xm4oyKlLm3dlJBMP5lP2n2jhkKKAjZAHcQkhqWO5Su/qbbzyNpnu6A8u5ctES+lOgRblAXDTB5EHec7mlGp/MgJf0YNni0i2y8GMVPAsoucto3BMaUQ9+u/JMXVUuJZogt+Nh49jrW2cGgOiJof76GG7wEZ9r16iAuM4Efhi3vzgbJFQ9b7b2bsd7PFtMlSUv432O4b2UH03EnCk8kPeZS+qenZ+8aQO0kYE3WmE/OvbVF5RNZNjBkYUvh4LxIljk+UV7G+d2UIoyRS8ZQvCgBX+v6+SQ2nVMY501xxL8c9nsPAsWS6LgxGNiJ2G8G5V/laKF/cVf9Q
-X-GND-State: clean
+X-Exchange-RoutingPolicyChecked: QdPhhlnethHLDaC/t/OomfdYi1RDQVm64y41sJlIBXo13oxNPWUSNgvVI+q/YLhUIxOi6XvQv4Tq8qq7QTw/CA12oHZoMs6x5OaIRS7o1Xh73HX0lG7TSp8dUg2+9vGQ7ha4fLFMym+OrCMMsYmiSbW61+OR38yv1yWVIRhUGz4EReW7Ln2iwH0Eof4lQUUT+YxZcYW/X0d4HE/F13Cw96ojpGQa92OGGG1TPRG4HqpeKEA4ylU+j4Va2DddpNlLggf7ctCmPlqzL+Dm+PAzoM6OsbHZ44+uE7CPjkAhoAlfWG+r3rs5Rk8pD3LfC/HunFHc00wyN+c8nRnQG9BFhQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: OSNPR03MB9677.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d501eefb-c002-4be4-21fe-08df55cc6d66
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 08:14:20.6796
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: SHwA2FWfpjAHao3DaQkVkc3qGYi5hEHOZELatGlMfT6cfDcbz37zEf7PvPrZE1aE3osR/Y/ylF4iNxkav/T11FlNsly8yEntisG5Ey8CvDA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB8090
+X-MTK: N
 
-The swap cache allocator evaluates the refault of every folio it
-allocates. zswap writeback also allocates through it: the shrinker puts
-a buffer folio in the swap cache to write the compressed data out, and
-that allocation is then counted as an anon refault (and, if the eviction
-looks recent, as an activation) even though nothing faulted the page
-back in. On a workload that writes back continuously this inflates
-workingset_refault_anon and workingset_activate_anon substantially.
-
-Add __swap_cache_alloc_folio_norefault() for zswap writeback, which
-allocates the folio without evaluating its refault, and keep the
-evaluation in __swap_cache_alloc_folio() for swap-ins.
-
-zswap writeback has cleared PG_active on its folio since commit
-4fce3f3c696d ("mm: zswap: drop cold writeback folios via swap dropbehind").
-The refault evaluation could set it, and since the folio never reaches
-the LRU, which would otherwise consume the flag, it was then freed with
-PG_active still set, which bad_page() catches. Without the refault
-evaluation nothing sets it anymore, so drop the clear.
-
-MariaDB sysbench oltp_read_write (10 tables of 1M rows, 8 threads, 512M
-buffer pool) in a 256M memcg, zswap with writeback to an NVMe swap
-partition, classic LRU, 6 runs per kernel:
-
-                            base               patched
-workingset_refault_anon     19.51M +- 0.19M    13.12M +- 0.08M   -32.8%
-workingset_activate_anon     4.06M +- 0.11M     1.17M +- 0.02M   -71.1%
-workingset_restore_anon      0.88M +- 0.06M     0.09M +- 0.01M   -89.8%
-zswpwb                       6.41M +- 0.05M     6.42M +- 0.05M    +0.1%
-transactions/s              868 +- 33          878 +- 18          +1.2%
-
-Without the refault evaluation, the buffer no longer picks up the
-workingset state of the slot's shadow, so the shadow minted when the
-buffer is freed does not carry it anymore. Patch 3 of the previous
-version [1] keeps the slot's original shadow across writeback, which
-restores that state, so it is not fixed here.
-
-Link: https://lore.kernel.org/linux-mm/20261201175729.790028-4-alex@ghiti.fr/ [1]
-Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymous LRU")
-Cc: stable@vger.kernel.org
-Suggested-by: Yosry Ahmed <yosry@kernel.org>
-Co-developed-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
----
-v5 -> v6:
-- Send this fix alone. Instead of moving the refault evaluation out of
-  the swap cache allocator into every swap-in caller, add a separate
-  allocation function for zswap writeback and leave the swap-in paths
-  untouched.
-- Drop the folio_clear_active() this makes unnecessary (see changelog).
-- Rebase on mm-new.
-
-v5 also kept the slot's original shadow across writeback. That part is
-postponed: today the shadow is replaced by a new one when the writeback
-folio is freed, so the slot looks recently evicted and loses the
-workingset bit of the original eviction.
-
-v5: https://lore.kernel.org/linux-mm/20261201175729.790028-1-alex@ghiti.fr/
-
- mm/swap.h       |  3 +++
- mm/swap_state.c | 43 ++++++++++++++++++++++++++++++++++++-------
- mm/zswap.c      |  6 ++----
- 3 files changed, 41 insertions(+), 11 deletions(-)
-
-diff --git a/mm/swap.h b/mm/swap.h
-index d488a69c2809..778c0b2c10bf 100644
---- a/mm/swap.h
-+++ b/mm/swap.h
-@@ -316,6 +316,9 @@ void swap_cache_del_folio(struct folio *folio);
- struct folio *__swap_cache_alloc_folio(swp_entry_t target_entry, gfp_t gfp_mask,
- 				       unsigned long orders, struct vm_fault *vmf,
- 				       struct mempolicy *mpol, pgoff_t ilx);
-+struct folio *__swap_cache_alloc_folio_norefault(swp_entry_t entry, gfp_t gfp,
-+						 struct mempolicy *mpol,
-+						 pgoff_t ilx);
- /* Below helpers require the caller to lock and pass in the swap cluster. */
- void __swap_cache_add_folio(struct swap_cluster_info *ci,
- 			    struct folio *folio, swp_entry_t entry);
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index da65d75ceead..5ccd93946132 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -432,7 +432,8 @@ void __swap_cache_replace_folio(struct swap_cluster_info *ci,
- static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 					swp_entry_t targ_entry, gfp_t gfp,
- 					unsigned int order, struct vm_fault *vmf,
--					struct mempolicy *mpol, pgoff_t ilx)
-+					struct mempolicy *mpol, pgoff_t ilx,
-+					void **shadowp)
- {
- 	int err;
- 	swp_entry_t entry;
-@@ -506,12 +507,12 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 
- 	/* memsw uncharges swap when folio is added to swap cache */
- 	memcg1_swapin(folio);
--	if (shadow)
--		workingset_refault(folio, shadow);
- 
- 	node_stat_mod_folio(folio, NR_FILE_PAGES, nr_pages);
- 	lruvec_stat_mod_folio(folio, NR_SWAPCACHE, nr_pages);
- 
-+	if (shadowp)
-+		*shadowp = shadow;
- 	return folio;
- }
- 
-@@ -524,9 +525,9 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
-  * @mpol: NUMA memory allocation policy to be applied
-  * @ilx: NUMA interleave index, for use only when MPOL_INTERLEAVE
-  *
-- * Allocate a folio in the swap cache for one swap slot, typically before
-- * doing IO (e.g. swap in or zswap writeback). The swap slot indicated by
-- * @targ_entry must have a non-zero swap count (swapped out).
-+ * Allocate a folio in the swap cache to swap in one swap slot, and evaluate
-+ * its refault. The swap slot indicated by @targ_entry must have a non-zero
-+ * swap count (swapped out).
-  *
-  * The returned folio is locked and is NOT on the LRU. The caller must either
-  * add it to the LRU with folio_add_lru() so page reclaim can find it, or free
-@@ -543,6 +544,7 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
- 	int order, err;
- 	struct folio *ret;
- 	struct swap_cluster_info *ci;
-+	void *shadow;
- 
- 	ci = __swap_entry_to_cluster(targ_entry);
- 	order = highest_order(orders);
-@@ -553,7 +555,7 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
- 
- 	do {
- 		ret = __swap_cache_alloc(ci, targ_entry, gfp, order,
--					 vmf, mpol, ilx);
-+					 vmf, mpol, ilx, &shadow);
- 		if (!IS_ERR(ret))
- 			break;
- 		err = PTR_ERR(ret);
-@@ -563,9 +565,36 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
- 		order = next_order(&orders, order);
- 	} while (orders);
- 
-+	if (!IS_ERR(ret) && shadow)
-+		workingset_refault(ret, shadow);
-+
- 	return ret;
- }
- 
-+/**
-+ * __swap_cache_alloc_folio_norefault - Allocate a folio in the swap cache
-+ * without evaluating its refault.
-+ * @entry: swap entry of the slot
-+ * @gfp: memory allocation flags
-+ * @mpol: NUMA memory allocation policy to be applied
-+ * @ilx: NUMA interleave index, for use only when MPOL_INTERLEAVE
-+ *
-+ * Like __swap_cache_alloc_folio() for an order-0 folio, but for a folio that
-+ * is not a swap-in, such as the buffer zswap writeback writes the slot's data
-+ * out from: its refault is not evaluated.
-+ *
-+ * Context: Caller must protect the swap device with reference count or locks.
-+ * Return: Returns the folio if allocation succeeded and folio is in the swap
-+ * cache. Returns error code if failed due to race, OOM or invalid arguments.
-+ */
-+struct folio *__swap_cache_alloc_folio_norefault(swp_entry_t entry, gfp_t gfp,
-+						 struct mempolicy *mpol,
-+						 pgoff_t ilx)
-+{
-+	return __swap_cache_alloc(__swap_entry_to_cluster(entry), entry, gfp, 0,
-+				  NULL, mpol, ilx, NULL);
-+}
-+
- /**
-  * swap_writeback_dropbehind_folio - drop a dropbehind swap cache folio
-  * @folio: the off-LRU folio whose writeback has completed
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 6a66b898ab47..fc3f189ed8d4 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1094,8 +1094,8 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 		return -ENOENT;
- 
- 	mpol = get_task_policy(current);
--	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
--					 NO_INTERLEAVE_INDEX);
-+	folio = __swap_cache_alloc_folio_norefault(swpentry, GFP_KERNEL, mpol,
-+						   NO_INTERLEAVE_INDEX);
- 	put_swap_device(si);
- 
- 	/*
-@@ -1108,8 +1108,6 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 	if (IS_ERR(folio))
- 		return PTR_ERR(folio);
- 
--	folio_clear_active(folio);
--
- 	/*
- 	 * folio is locked, and the swapcache is now secured against
- 	 * concurrent swapping to and from the slot, and concurrent
--- 
-2.53.1-Meta
-
+SGksDQoNCk9uIOS4iSwgMjAyNi0xMi0wOSBhdCAwNzowNyArMDEwMCwgTWlrYSBXZXN0ZXJiZXJn
+IHdyb3RlOg0KPiBIaSwNCj4gDQo+IE9uIFNhdCwgRGVjIDA1LCAyMDI2IGF0IDA0OjMzOjMwUE0g
+KzA4MDAsIENodW5mZW5nIFl1biB3cm90ZToNCj4gPiANCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVy
+cy90aHVuZGVyYm9sdC9kb21haW4uYw0KPiA+IGIvZHJpdmVycy90aHVuZGVyYm9sdC9kb21haW4u
+Yw0KPiA+IGluZGV4IDI0NjExZjA1YjNjZC4uMDc1ZTBmOGFmMWU4IDEwMDY0NA0KPiA+IC0tLSBh
+L2RyaXZlcnMvdGh1bmRlcmJvbHQvZG9tYWluLmMNCj4gPiArKysgYi9kcml2ZXJzL3RodW5kZXJi
+b2x0L2RvbWFpbi5jDQo+ID4gQEAgLTg4MSw2ICs4ODEsMzAgQEAgaW50DQo+ID4gdGJfZG9tYWlu
+X3VucmVnaXN0ZXJfdW5wbHVnZ2VkX3hkb21haW5zKHN0cnVjdCB0YiAqdGIpDQo+ID4gwqAJcmV0
+dXJuIGN0eC5uOw0KPiA+IMKgfQ0KPiA+IMKgDQo+ID4gK3N0YXRpYyBpbnQgY29tcGxldGVfcnBt
+KHN0cnVjdCBkZXZpY2UgKmRldiwgdm9pZCAqZGF0YSkNCj4gPiArew0KPiA+ICsJc3RydWN0IHRi
+X3N3aXRjaCAqc3cgPSB0Yl90b19zd2l0Y2goZGV2KTsNCj4gPiArDQo+ID4gKwlpZiAoc3cgJiYg
+c3ctPnRiID09IGRhdGEpDQo+ID4gKwkJY29tcGxldGUoJnN3LT5ycG1fY29tcGxldGUpOw0KPiA+
+ICsNCj4gPiArCXJldHVybiAwOw0KPiA+ICt9DQo+ID4gKw0KPiA+ICsvKioNCj4gPiArICogdGJf
+ZG9tYWluX2NvbXBsZXRlX3JwbSgpIC0gU2lnbmFsIHJ1bnRpbWUgcmVzdW1lIGNvbXBsZXRpb24g
+Zm9yDQo+ID4gcm91dGVyIGFuZCBiZWxvdw0KPiANCj4gU2luY2UgaXQgaXMgbm93IGV4cG9ydGVk
+IHdlIHNob3VsZCBuYW1lIGl0IGJldHRlci4gUGVyaGFwcw0KPiB0Yl9kb21haW5fcG1fcnVudGlt
+ZV9jb21wbGV0ZV9zd2l0Y2goKSAob3IgaWYgeW91IGNhbiBmaWd1cmUgc2hvcnRlcg0KPiBuYW1l
+DQo+IHRoYXQncyBldmVuIGJldHRlcikuIFNvbWV0aGluZyB0aGF0IGZvbGxvd3MgdGhlIG5hbWlu
+ZyBmb3IgUE0gY29yZSBhcw0KPiB3ZWxsLg0KSSB3aWxsIHJlYnVpbGQgaXQgYXMgc2FzaGlrby1i
+b3Qgc3VnZ2VzdGVkLg0KDQpUaGFua3MNCj4gDQo+ID4gKyAqIEB0YjogRG9tYWluIHRoZSByb3V0
+ZXIgYmVsb25ncyB0bw0KPiA+ICsgKiBAc3c6IFJvdXRlciB0byBjb21wbGV0ZSBydW50aW1lIHJl
+c3VtZQ0KPiA+ICsgKg0KPiA+ICsgKiBTaWduYWwgQHN3IGFuZCByb3V0ZXJzIGJlbG93IGZvciBy
+cG1fY29tcGxldGUgYmVjYXVzZQ0KPiA+ICsgKiB0Yl9zd2l0Y2hfcmVtb3ZlKCkgY2FsbHMgcG1f
+cnVudGltZV9nZXRfc3luYygpIHRoYXQgdGhlbiB3YWl0cw0KPiA+IGZvciBpdC4NCj4gPiArICov
+DQo+ID4gK3ZvaWQgdGJfZG9tYWluX2NvbXBsZXRlX3JwbShzdHJ1Y3QgdGIgKnRiLCBzdHJ1Y3Qg
+dGJfc3dpdGNoICpzdykNCj4gPiArew0KPiA+ICsJY29tcGxldGVfcnBtKCZzdy0+ZGV2LCB0Yik7
+DQo+ID4gKwlidXNfZm9yX2VhY2hfZGV2KCZ0Yl9idXNfdHlwZSwgJnN3LT5kZXYsIHRiLA0KPiA+
+IGNvbXBsZXRlX3JwbSk7DQo+ID4gK30NCj4gPiArDQo+ID4gDQoNCg==
