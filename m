@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799364;
-	b=02tYBcQi9JSXDPwpoh7dxBVMoPLM7RXoaEM2nnur6mDDXObSj3lFrhTR3yxeFNskGO/N
-	 gLaNS3jeErvg6OtXkBkdBTzwihJYHqET9XA64VWQF4YMIawuBHjTjXz/rL8itNHGr4NpX
-	 588gtn1tkOP3OCuHia/A5hZaSpuC4txXNSpcwTFkYDsd+KU5nKp4swkYPPvjrS989KHG3
-	 cujx5YNij1DHBd7EHMvL4VQE48ydZsMRp480+7WvDURAkXbOX5O4vJWh7jGFZbnz6hOq6
-	 0hVWDXyA6Hw+x60zPhdfvYGw5yS1O/6HZeMitArH61w590gkNvyU0yqSUJgbWPwmpzA==
+	t=1796799398;
+	b=BS/TCaFIs3Bkq6WqnQ+y3+7Yka2lRPtJXiXHJCxgSp/ygqECtVXPTFdX3nz88vhkrWps
+	 FixlEVpbE+l3PhKqrEP4VdDd/ZxCozju/E/5PxjTtOs0k5jtHaTUKM2IbANMmbrLnXO71
+	 6QWK3RjWOixCDTXloy+gqjdnz+STtTPzBnc7swe81kjcbhZ6ooLo9Q3QNX0EqfR8K8vD7
+	 CDmXA32r7WQvVMe48XsXKjE5uuA2mv9GcPJtQ52ERU7y27n6W1pZwmAixB+4YrRm6MLYK
+	 1Jr4rttYMZYnTFgvB3o2tTKSRoP2bQpiaoOKsSnhfLjUe8OF+ho+rlP8NC4Gcx0l+Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799398;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9BbY7DSmTBix55qVUDvJi/Mhtm53Ek+ZUQ5Nux4PTYQ=;
-	b=UHI1bOu59Lu14ISO1mw5q9TdhFAMuOyza2t/yJMUUoxzLrrdTUu4Ate3PdLpJqU1nvGR
-	 oySeu2FrfXN5MVC1w2wemO5jYJYJAuKCzWg1epVu3Jn6FD0fP34f0g+J78Q2l7p3ejPMB
-	 GUO5q8EFPBNSpjpZ5bmSsNkMT0NX/WNkoAchS6AqCExQqv52g1dZyRzgMK2ejpYnhe6R0
-	 9Rgu618Ho2BLiYlV+xhiq/oW0uJX9yj9PkFJpRivXPECknREGKkAIgpEskS8KOdv/dkaC
-	 UpcEgSVX8GTTtJ9TfkBDq6xiv80yel7baed0YGDO0hpQrQRxhatNg6dnFGkICTb+Dnw==
+	bh=HXlcznH6lMwKcXSAti+7uG5wiFRd042GQb42BK2uxrM=;
+	b=evi8RbB0zk8KbIK/0xPvUir9/5ddeTqpwA1RuN+JO8Ns1pk3n9Zoi7zdSC/UtOjitTjB
+	 nbOckzEEXS9TKe3KVpPbsJXF4OMFou6fbY5Pjv46m3nCuXodaCucYHt8DwvB9OwZULKVJ
+	 6+fnQjVbb4Cyd+oynadBsskKXrRSIHXy5bltqHxUbXQGURQvZzEsyki24McIfKSrH13mr
+	 npmA4a5DReneIopopVofwM6AJFMZzje7Q32Bw67dCcmnhnTl8ggADYZn5dxadoDX3ZlNb
+	 u8WZfSqqSstoKR3p9oXhjTDaq7VMAbyDs/WVETsY5o7vEveJX5CkNF/l744CULErWwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsEdaIjJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEDSdZep;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A44606A31D;
-	Wed,  9 Dec 2026 06:56:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AEC606A31D;
+	Wed,  9 Dec 2026 06:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsEdaIjJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14631F0092B;
-	Wed,  9 Dec 2026 06:56:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEDSdZep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6FD1F0092B;
+	Wed,  9 Dec 2026 06:56:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799364;
-	bh=9BbY7DSmTBix55qVUDvJi/Mhtm53Ek+ZUQ5Nux4PTYQ=;
+	s=k20260515; t=1796799398;
+	bh=HXlcznH6lMwKcXSAti+7uG5wiFRd042GQb42BK2uxrM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FsEdaIjJIFyl+G4vbc2c/TqY5JMgdSKXllYaGKGju/wbXryb16QuqdSOSRrT1fRth
-	 aSNLexptX3uvG4G4HeHCY38i+4mi/QxjFjmia+ApP8gbykCE5F0qmG2YvDf+ttyuk8
-	 MtS0ZXz+QRXI+l3u15+U+TE7/9hZn3T2UuG4H9pJkCZIe7o4R/qXoyKOF/4PWrfAH4
-	 1LjdsCLYsXmIoVRiJscagnBZgYdWnBAaPF9uKHUcNYWFVntPDLQV9x4twyY1vhJZsS
-	 BTiXirg76bX256um6ftgSp8sGc3LY8wady35erApNswY5UDlapr0vv4sNNVXoqS2n4
-	 Sj4L3c2zL1D6w==
-Message-ID: <921eb4d5-d625-4fb2-815b-b50f0d63a8a5@kernel.org>
-Date: Wed, 9 Dec 2026 07:55:58 +0100
+	b=VEDSdZepKShClOJLiSymUd2XvnrTq5RAR0ox/iVCrhIYJU3zIPhUFO8gIOX+mKQ7I
+	 hNmrSHw3IdXiRp9h0bGAzgY254D0NC7dSVLf+OfseFdBd0EUjNjufxczkluVwcYNu5
+	 PjenHJKQMO046vevQz/um08qZ38CHUsZqZPIrqJhQHfFEwXRT4dGN7PlBLui8S6lC9
+	 5873YHT2xr2VHD88xm4wEekZA+sl8rcTi8ydpq2Nl/CXXKNDzXTLF8SLDrB6IGEsra
+	 5meAzEoypK2HQqgUYbuYhsUrHkpiXgcM0hFnHKSjpg6nfqfLMLcoV2H4YWhl2/73r3
+	 QGQvmoWhb8wRA==
+Message-ID: <1a4a36df-034e-4212-8d51-fdfc71a55383@kernel.org>
+Date: Wed, 9 Dec 2026 07:56:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,19 +52,14 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/4] dt-bindings: soc: rockchip: grf: Add RV1106
- compatibles
-To: Weihong Guan <weihong.guan@gmail.com>, Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Simon Glass <sjg@chromium.org>,
- Jonas Karlman <jonas@kwiboo.se>, Vladislav Leonov <vlad@zlab.su>,
- Angelo Compagnucci <angelo.compagnucci@gmail.com>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261208165948.1280063-1-weihong.guan@gmail.com>
- <20261208165948.1280063-2-weihong.guan@gmail.com>
- <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org>
+Subject: Re: [PATCH] arm64: defconfig: Enable PCM1681 and ADAU1977-I2C drivers
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+References: <20261209025642.233148-1-shengchao.guo@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -110,30 +105,22 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org>
+In-Reply-To: <20261209025642.233148-1-shengchao.guo@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 09/12/2026 07:54, Krzysztof Kozlowski wrote:
-> On 08/12/2026 17:59, Weihong Guan wrote:
->> From: Simon Glass <sjg@chromium.org>
->>
->> Add the compatibles for the general register files of the Rockchip
->> RV1106: the main GRF, and the per-bank GPIO IOC blocks used by the pin
->> controller.
->>
->> Signed-off-by: Simon Glass <sjg@chromium.org>
->> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
->> Tested-by: Vladislav Leonov <vlad@zlab.su>
+On 09/12/2026 03:56, Shawn Guo wrote:
+> From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 > 
-> Please drop the tag, this did not happen. In the future, please add only
-> applicable tags. Otherwise share how this code was executed and tested
-> on the actual hardware (make process, like building code, is obviously
-> not testing).
+> Qualcomm Nord RIDE and RRD boards use the PCM1681 audio codec for
+> playback and the ADAU1977 codec for Capture. Enable both drivers
+> as modules in arm64_defconfig.
 > 
+> Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> ---
 
-And to clarify - this was completely fake stuff:
-https://lore.kernel.org/all/20260804083856.11447-1-vlad@zlab.su/
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
