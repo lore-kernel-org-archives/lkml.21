@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805007;
-	b=qZ+4gfEG9U8Rgx26kQz52ajhpHjt92sUCZ0/puIgLio2eYXD0OvHWL5totyYB0ZmPDCw
-	 Rs5rO7lUb1UxcFTCqhqORJ7JGpPN/OgV5Cii/PUiyDOARwzMRVUNe1g3C+GiggTKXjX7K
-	 kriVGkVIrAfv3vnG13SdXJ+7vvszxWXx2KfYgt0QV51/d4poegyfX7L5C/BhROV3BfBG1
-	 g25bCsylHpbnrpR3OIS6EiKft+nx9ed01iwmPg1r/66/7cz3dSP1Q01pR9ff7AaKniKMm
-	 mAIEhBxbfz20uGhDodlRPQCJaKHVcDW1l6eNTs7I+dg5p2ONSAbeC5V69zqUZlXbGZw==
+	t=1796805063;
+	b=EhdTG7/fVJ+uuOyMOaG4nfc7yjW4xSIlQU2VN9bYx5wwhpTsvDJDb0CxNfqlfY5hMhHV
+	 35Ic1LZFXjShwQnd3fyVMlerKYggqqQNM7tFp+lFFnbrUcUYhBK9xcsiW5P0eKciqU4K1
+	 2PSIlZCqvYZ9cEisMwMrDV7PYbU70h1RML+RB+1iVxUOMwr2j2q8zuJV9fqtnILdSP4lo
+	 RLFcg3LQpMlABClmySenvvtbtNCN7M+zPNmKPTIUgp2sk87BmTF1cJvqx5AwwLebgcSyn
+	 KU7vOwoy4XSUR7FcR3qhFFM/WXvKOct08wDgFcr5eBzqB5qYF3g/6jDprtTkqQONNXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805007;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=P0Uxr8CViKEb8T7FpEpHZv5VUBQyJGT9V20S+8XQbfY=;
-	b=tfVbqS/IBkbMDuqJq4G38xyVcvlsztn8BYfbzrUujvv52QcDsLfw6ZCjhrkBKiedm1V7
-	 aGVicaeOJMfkuOXaIZWB8PRUAulgTkvFUkQWkzxB18AcSC69hSTdZ0HwH4zSa319+MD15
-	 2aVjP16Yk0Z24JIqEg/+SjRkux7EIcx46514KsD12GWfJGRItKnpclEAA47t7npu7Ay83
-	 6I2JyMDzFdmYlfO+mE+elMGfa4ZhkQ+qLjp2LyigNTI3ugvi0GzrmpaRIHklx7P04InmR
-	 emkC1D8uMF1YgsPQQTCzaiUEMXcjfa5IedDLcmuEIx2fthb7IOxBLiXJqJhkZr9NVnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805063;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=5+WWEkdcMHxwu3fQmgETwwnZWhDn7mpc1W2rwlei5gE=;
+	b=t6IE+/GhnnrJRewXRTQT/IqczZi6oOlJWv0eNnTdPyGxey+GFtL2Jc0jZSNhkpcyX1cU
+	 +Mbn7ZIa+cIH17hFzIfzkGLl+w+2Fn2RCqCefUVmBgYx+J3xiTAOp2BSQj3FSUwt/eHi9
+	 lZ3GRJlKP7WTawWXSEKlU14clLMKkbAhc0OZ8hjhbZKaX3IqEbhM295dDyWSxgTv/A1ep
+	 vwckSi/RGEXpdTIUFb8SmhheEewNLr8e05a2UCf9VbFpGB9KXjsYVxNgcG4wsT43SVkWI
+	 n2TDkD1pyHeWnPkOrL/4cH7A5jD/SCGu/9IHtxa0u+tC3bIkdAGY51TOceDEBHh8/Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cR0LGTa7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=mYXAtG5Y;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AC3606A33C;
-	Wed,  9 Dec 2026 08:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B19606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:31:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B19606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cR0LGTa7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27C3F1F00936;
-	Wed,  9 Dec 2026 08:30:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796805007;
-	bh=P0Uxr8CViKEb8T7FpEpHZv5VUBQyJGT9V20S+8XQbfY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cR0LGTa7/6mE6vsXP7KWaAgzKBaML3avJti+tgAU8OAJeZGV+ikbI9aSJi6yXDbYK
-	 YZb3+Tj6s/Yc9F8faswAYchxQsTWkyuEN26sUBUfpvG1YJH/OYVSMrWHMdPCIFhwiF
-	 XJ931KmjYIVWDremL+TXB3x9yr5g94NL2rgaTwctazpXhLK5Bk0TOmiP69kDNfaWSL
-	 kG+4KqaPKMipq9E2hoqi+5ZiDpJGbAjY+Nk+HDcOrdGD8ICubj5QREPAM5Hm5zhsbv
-	 Hhsj8uhlva8v3CTltOdWcA3DnvRMYU880JoRb07I7vQi5s33KhIZfsMjKuRl0a/IEg
-	 4BuM/9ul7KqPg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB313808236;
-	Wed,  9 Dec 2026 08:30:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=mYXAtG5Y
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B96nLjT916628;
+	Wed, 9 Dec 2026 08:30:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=5+WWEkdcMHxwu3fQmgETwwn
+	ZWhDn7mpc1W2rwlei5gE=; b=mYXAtG5YB7Wxx48TOpMCcZB7NAIqsVTQBmeolGp
+	WiiutPWoGwABR7IfiFRHcsdMxkgUc9x31KkJzfqhIsMr5aHVuUbaWwMyjt/k4K+O
+	3WSZVW5lXEMikerkcisbi71NIxiRdjJw+1wYflbKuJDLOn20kTtl075XhgMbp78I
+	+odv+rFpDOlAlOPeTHySw8Dyz7SJWqLsksr+ZYyNlb1HlqBsUQ/MQjJvNgPSE32w
+	w2CuuGj0iRCcDiA4qBEXf5nveep6P4L6/IrnAgAZ3XWi40ARXyzm85ryXcaCMNks
+	lexJR1lz0Tqk/aKXwZbKY6ugOOlVBwnbh1JhhOvqGNOy2hA==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ff188j-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Wed, 09 Dec 2026 08:30:45 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 08:30:43 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Subject: [PATCH 0/5] drm/imagination: Use arch-independent names for shared
+ firmware defs
+Date: Wed, 9 Dec 2026 10:30:24 +0200
+Message-ID: <20261209-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v1-0-29dcdbe2042b@imgtec.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,88 +70,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v9 00/20] Add Counter delegation ISA extension support
-From: patchwork-bot+linux-riscv@kernel.org
-Message-Id: 
- <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 08:30:05 +0000
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
-In-Reply-To: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
-To: Atish Patra <atish.patra@linux.dev>
-Cc: linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org,
- anup@brainfault.org, irogers@google.com, robh@kernel.org, pjw@kernel.org,
- mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
- james.clark@linaro.org, namhyung@kernel.org,
- linux-arm-kernel@lists.infradead.org, conor@kernel.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- devicetree@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKERGWsC/zWNQQqDMBBFryKz7oBGrdirFBcmmdhpaRJmaimId
+ 2+kdPl4n/c3UBImhUu1gdCblVMs0JwqcLc5LoTsC4Opzbkx9YhZKKP3j5RVHJp+6NBLyij0nDl
+ yXFDSstKxC/whxTZY042DtX0boGT/olSv0491tXdyr+MH9v0L4RBU+pQAAAA=
+X-Change-ID: 20261209-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-3fb2497bb53f
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>,
+        Alexandru Dadu <alexandru.dadu@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796805043; l=1700;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=Zj8fPn6EHYPnakVqFWinEGfdgm1IDjQ3cmrcn/a5Mks=;
+ b=m9v69ScQDjQVY/5bS/yn3/cgxijE9TdXPztyMI1WPwJ2L+W/PdWKclfzdhl+yhp5+mcjne2ls
+ IPRyDSCZr1kBLRbze4sZesBJXmOdjas/+ZkyqzwcaDx+MDH8t9Gb9bV
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=dtZOmFg4 c=1 sm=1 tr=0 ts=6b1911b5 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=ogRZ1vzrMJQaLtODzGcA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX8YpKn8/a6X45
+ Qgf+KtE626pgPTRGsQQAJTjmuRmBvKBzIHsClFQWdOIuROHJ2ZJGaVjeDicQfStyCBQw7KyXZW4
+ TvWEwGGL0ABagDlK/9zkydd9zXmtx9QexCYdmPUefyLkmmAnosiBWBvMQximKiJ5XV4LPb7MIZE
+ jvC+mbXvX4wMrm5x2MrltKab3wAxbnsY9zcnMRl+Nv3+9aNs6AqPxoJbu8Zjhfi3jo0TcpKWffP
+ ouLuV1ukRL0V7KiamAen3Ic+Reua4SisiokaNz1lSNK+NZT+/qB4DwfsEHTb1QRzTg/wCxlN9sF
+ 2Applij07knvpUFXdG143jUXeFvjJ70lOsWZVbI7C447NEpewSqvVKDpaOHHAGrMC9ol8M6mYWW
+ yVAR0TRNbBIrdg+xmQJ52Mz8rDYih9DbC21Hi3X2UcmKGGKC3Uf6l8nVnu+Ive8D7fM09HL3zUo
+ GyLfnKG4UEcLqcBOHGQ==
+X-Proofpoint-GUID: elcs0KS1mfQEvpkiNP4TlMoWWHeVDwjy
+X-Proofpoint-ORIG-GUID: elcs0KS1mfQEvpkiNP4TlMoWWHeVDwjy
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfXzS7EefTvV0XS
+ gbCSsYBUGdFt7UPCbMTjuiP6cUZfTY31RKzIhjFj89xO1ztqNjIHc3Qchzu9qcBk7uiO7S//h1t
+ LCi9wRIxCyTq1oUbwpVSVhPajEfazTw=
 
-Hello:
+This series renames the definitions shared across architectures to an
+architecture-independent format. 
 
-This series was applied to riscv/linux.git (for-next)
-by Paul Walmsley <pjw@kernel.org>:
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+Alessio Belle (4):
+      drm/imagination: Make common firmware interface header arch-independent
+      drm/imagination: Make reset framework header arch-independent
+      drm/imagination: Make firmware logging interface header arch-independent
+      drm/imagination: Drop remaining Rogue prefixes from firmware defines
 
-On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
-> This series adds the counter delegation extension support. It is based on
-> very early PoC work done by Kevin Xue and mostly rewritten after that.
-> The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
-> on multiple ISA extensions.
-> 
-> 1. S[m|s]csrind : The indirect CSR extension[1] which defines additional
->    5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation of
->    RISC-V CSR address space.
-> 2. Smstateen: The stateen bit[60] controls the access to the registers
->    indirectly via the above indirect registers.
-> 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
-> 
-> [...]
+Alexandru Dadu (1):
+      drm/imagination: pvr_rogue_fwif_dev_info.h rename to be more generic
 
-Here is the summary with links:
-  - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
-    (no matching commit)
-  - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions
-    (no matching commit)
-  - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing
-    (no matching commit)
-  - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions
-    (no matching commit)
-  - [v9,05/20] RISC-V: Define indirect CSR access helpers
-    (no matching commit)
-  - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
-    (no matching commit)
-  - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension description
-    (no matching commit)
-  - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
-    (no matching commit)
-  - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
-    (no matching commit)
-  - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions description
-    (no matching commit)
-  - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
-    https://git.kernel.org/riscv/c/2d54bac9e935
-  - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
-    https://git.kernel.org/riscv/c/d03059d2681d
-  - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event encoding
-    https://git.kernel.org/riscv/c/e0cbd78868fe
-  - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation support
-    https://git.kernel.org/riscv/c/14e7a76e9638
-  - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
-    https://git.kernel.org/riscv/c/0a44572cfe1f
-  - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counter mapping
-    https://git.kernel.org/riscv/c/9ef0496c5dfe
-  - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
-    https://git.kernel.org/riscv/c/b2fb86c9da47
-  - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
-    https://git.kernel.org/riscv/c/8aed2e9fc76e
-  - [v9,19/20] tools/perf: Support event code for arch standard events
-    https://git.kernel.org/riscv/c/13c07cf38645
-  - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
-    https://git.kernel.org/riscv/c/b06114f8e746
+ drivers/gpu/drm/imagination/pvr_ccb.c              |    4 +-
+ drivers/gpu/drm/imagination/pvr_context.c          |    4 +-
+ drivers/gpu/drm/imagination/pvr_device_info.c      |    2 +-
+ drivers/gpu/drm/imagination/pvr_fw.c               |   42 +-
+ drivers/gpu/drm/imagination/pvr_fw.h               |    7 +-
+ drivers/gpu/drm/imagination/pvr_fw_trace.c         |   28 +-
+ .../{pvr_rogue_fwif_common.h => pvr_fwif_common.h} |    6 +-
+ ...r_rogue_fwif_dev_info.h => pvr_fwif_dev_info.h} |    6 +-
+ ..._resetframework.h => pvr_fwif_resetframework.h} |   16 +-
+ .../{pvr_rogue_fwif_sf.h => pvr_fwif_sf.h}         | 1618 ++++++++++----------
+ drivers/gpu/drm/imagination/pvr_rogue_fwif.h       |    2 +-
+ .../gpu/drm/imagination/pvr_rogue_heap_config.h    |    2 +-
+ drivers/gpu/drm/imagination/pvr_vm_mips.c          |    8 +-
+ 13 files changed, 873 insertions(+), 872 deletions(-)
+---
+base-commit: c88084027d0e922dd925b96e5a0d184ba04a8f43
+change-id: 20261209-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-3fb2497bb53f
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
 
