@@ -1,96 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826730;
-	b=jLa4Z+7FidAcforb4GRoWfSokM3pGcZ5XkkYAEp7ByT8laoEFp7Hr7PcS7aPZ1Q5R5wn
-	 KHyVryejKBCBGOmhqRSEhUB++WQh90+OZKrWdi0cqEshvhS8EJA6dtBDY3h9mdNmssGtN
-	 8P19DuqIfMgnDYZUs7txQw27YsIHBukAp0AcjKPe77TkljhY+LVSuiaVnSFpdMJc9BUgO
-	 Pnba1F3+lFwz3QNrq3gbSySRmbD6r1FuhYFeDA68jZDLUvYHDjU2gR0EJXIUy7Tl5DNJP
-	 zIRfEgJBmpBtEQr7aEihIoPoEbZ31UrSVrQWgwrML7ThbcgwYGCcxezoq8kTRSJn6OQ==
+	t=1796826741;
+	b=ujw2j0CjLovOX0Om5LXQqzmsZ4AbYi7bOLuYWjcxdOKKLth5YVlQvxDpfda/i0s8tSri
+	 MhzlVNO4cDNeVtE2goEhgV4ctHg5eztHxg8CfzsqvMrp1wOfsRmn/oeNi2hich84NicI8
+	 gK+T9McfaE7gc+XnAhE0dD82DK/kgTagPlzUYlt7UsFQNmhpkUaFXeTGs+R6ipqBPnE1+
+	 9CHvb/AZ+ec++0u2/yZl4QZjQXhnecS3znRzPrwcgXuiXm1vyDG0OUGIh0S8tulW6W/us
+	 SWAKXOadB0EDL1/YRu8DFuHPFwm4+MxxZjzeYzkiiJjRALHLKNhE1efsGLKSkyKthrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826730;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=uXYkTGcFN1w8bDghad0aMYGWeXdFd43PVcIoTDHccZ8=;
-	b=h1R18QOsrREQ94mHC4W9ymy7H32KW1cQ9ozQAwervBaCOncz8/yI0TkTvJEl8q59jGju
-	 qMSR1BGviN9AakAkPtygN9arEFTzegVMJ44lMYRgFittqussWlxL58tW6+oRN9WRD40jQ
-	 W0pd4XCs08+2InzeYrAUaWpBCF0e7vVUu5937ztKplXBUI8reisb/kR3BhN6QtpzLQnM4
-	 YxQx7L9PsgnZ6yhHDYFcic7wxj2xmFYep7b9Wtxk7FHefK3t7JvDJWnwPImXHbf/1gSdz
-	 ULfYGUc/TEBShiMTNBVZVvElH+0d0sMppKHW3kzgvPfcz/jF1oyr+NRmQ5EbeMoSX3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826741;
+	h=DMARC-Filter:DKIM-Signature:Subject:X-Original-From:
+	 Content-Transfer-Encoding:References:From:Mime-Version:X-Mailer:
+	 In-Reply-To:X-Lms-Return-Path:Content-Type:To:Cc:Date:Message-Id;
+	bh=8GYpfiPSXAfzW0gOig7PY3RreonWC2ZfdJvk8MP+6Vw=;
+	b=SCqumv6eVpTHZKsbGm4DRy9moazWIHN1xYQ0clWqrmq1wOCWvrC5nEtK/8WdW9lr5ypJ
+	 4WOfJQo0zkgRq+yT39xX4xdchxKualKVliQqhSzkEQAzSSW6QbOVb3wcCfjtsFqqun8nQ
+	 hQGXKvk1R0xKNhAQ0soZJXdxmmQnCszfkp/nR51VdJyiPZAiO+9XPc2UMRIRFLRgrQfl+
+	 lgvSbGKVBPYz63mmV06nirB+lB10AgWzwQO+8MMnwMp/rFgygTktPVRD6CCzoZon6Y25J
+	 ailaAFBpPt1j5nYhWxb8kdsmRmV7/HZbieJf4tSBK2Vy4PRWRCgQbnHC6wsVv3bG98Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Jm5Ct/Lm";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=b4NCpSfM;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0512F606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0512F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382B8606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jm5Ct/Lm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796826730;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=uXYkTGcFN1w8bDghad0aMYGWeXdFd43PVcIoTDHccZ8=;
-	b=Jm5Ct/Lmg6+mzAm5bVHUGhyZBU1e3d9BY8Z5sRkiugX/+5nogcckzvD+WhKkyCwt1K9Zdb
-	+4vOAWlEvBVqPiW0sE/XeAFNncBwiU4nbvydMbaVhmEOMlHyU82/JPYgXRTB0s4O0X37qQ
-	Jyo+kDt71fMjjwMOoCUdF1VeCnStNlE=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-210-jYs_PZJgMAOmqAw06X5ugg-1; Wed,
- 9 Dec 2026 14:32:06 +0000
-X-MC-Unique: jYs_PZJgMAOmqAw06X5ugg-1
-X-Mimecast-MFC-AGG-ID: jYs_PZJgMAOmqAw06X5ugg_1796826723
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 94B761851071;
-	Wed,  9 Dec 2026 14:32:02 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0548B1956068;
-	Wed,  9 Dec 2026 14:31:54 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev@vger.kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Henry Tieman <henry.w.tieman@intel.com>,
-	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Jesse Brandeburg <jbrandeb@kernel.org>,
-	Preethi Banala <preethi.banala@intel.com>,
-	Kiran Patil <kiran.patil@intel.com>,
-	Dan Nowlin <dan.nowlin@intel.com>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Ivan Vecera <ivecera@redhat.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v3 00/10] ice: port missing i40e fixes
-Date: Wed,  9 Dec 2026 15:31:40 +0100
-Message-ID: <20261209143152.1367868-1-poros@redhat.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=b4NCpSfM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796826729; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=8GYpfiPSXAfzW0gOig7PY3RreonWC2ZfdJvk8MP+6Vw=;
+ b=b4NCpSfMb8JAF5WjNAIGGhbABgKvCxyXCj98CalV0EJ1gt1dNoUEN7JV1rGMeXHkVI8o2u
+ SfJ0SBkQHgvDxD1rkHYcROmbM35mlN+BSUfsgdHYivhA53Uq8/056FFzt0ir+D1pwwqgZv
+ 7gGJhyEFgOIbNv7bY4TbS53985ygxBH81INQQAvsQTHCb4Tgy/cbv8rqkOhdPx/6pWBxtB
+ Lz5nojh3+kFhprKEfjE1yVMiCBam9rjMtd61cAwtuiybiatSmuTyNFz/IK+vXsIubf/7lJ
+ flC0CAb6bhVhdXEoPt0GZihxK2XxB4Aw0CHjeCessEb+eRkv608SrwP4duUzxw==
+Subject: [PATCH 1/3] mm/mglru: skip lru_gen_age_node() during boosted reclaim
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+Content-Transfer-Encoding: 7bit
+References: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,97 +56,96 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
+X-Lms-Return-Path: <lba+26b196667+1e3508+vger.kernel.org+liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>
+Date: Wed,  9 Dec 2026 22:31:31 +0800
+Message-Id: <20261209143133.4163015-2-liuxiang.277@bytedance.com>
 
-This series fixes bugs in ice that have been fixed in i40e, some of them
-years ago, but are still present in ice. They were found by going
-through the i40e history and checking each fix against the current ice
-code.
+Before commit 30d77b7eef01 ("mm/mglru: fix ineffective protection
+calculation"), lru_gen_age_node() returned early when
+sc->priority == DEF_PRIORITY.  Because boosted reclaim exits after the
+first pass (at DEF_PRIORITY) when no pages are reclaimed,
+lru_gen_age_node() never ran its min_ttl OOM check during boosted
+reclaim.  That commit removed the early return so that protection is
+always calculated on the first pass, inadvertently exposing boosted
+reclaim to the min_ttl OOM check.
 
-Patches 3, 6 and 8 have no i40e counterpart. They showed up while
-verifying the ports and are kept in the series. Patch 3 was found while
-testing patch 2. With the IRQ unwind fixed the netdev still could not be
-opened again after the failed ndo_open, so patch 2 alone does not make
-that error path recoverable. Patch 6 was found while building a
-reproducer for the i40e MAC filter overflow fixes. Those are not part of
-this series, because a full switch table on E810 leaves no room for the
-promiscuous rule either. Patch 8 was found while checking the i40e PF
-reset fixes. It is an ice regression of the poll loop timeout check,
-which i40e does correctly.
+In balance_pgdat(), boosted reclaim (nr_boost_reclaim > 0) stays active
+only when pgdat_balanced() is already true (if the node is actually
+imbalanced, balance_pgdat() clears nr_boost_reclaim and restarts normal
+reclaim).  For boosted reclaim, balance_pgdat() clears both
+sc->may_writepage and sc->may_swap before calling kswapd_age_node().
+Immediately afterward, lru_gen_shrink_node() bails out via:
 
-Every patch was checked on E810 before and after the change. Patches 1,
-4, 5 and 6 have plain reproducers, which show UDP tunnel offload lost
-after CORER, an always empty default XPS map, VF tx_dropped stuck at
-zero and multicast filters silently not programmed. Patches 2, 3, 8, 9
-and 10 need conditions the test box does not hit on its own (a failing
-request_irq, a hung PFR, a WoL capable port, counters past 2^32) and
-were verified with fault injection. Patch 7 was verified by filling the
-switch table, with debug prints for the failure analysis.
+	if (!sc->may_writepage || !sc->may_unmap)
+		goto done;
 
-An LLM was used to go through the i40e history, to write the
-reproducers and fault injection hooks and to draft the patches and
-changelogs. All of it was reviewed, and every fix was tested on E810 as
-described above.
+without scanning any memcg, and balance_pgdat() breaks out of the loop
+because no pages were reclaimed for the boost.
 
-Resending directly to netdev. The series went through review on
-intel-wired-lan and collected tags, but was never picked up.
+However, because lru_gen_age_node() still runs with sc->may_swap == 0,
+get_swappiness() returns 0 and all anonymous folios are ignored.  When
+min_ttl_ms is enabled on an anon-heavy workload with very few evictable
+file folios, kswapd can trigger a false OOM even though the node is
+already above WMARK_HIGH, swap space is available, and no shrinking will
+take place.  Note that decoupling the min_ttl size check to
+MIN_LRU_BATCH alone does not prevent this when evictable file folios are
+below MIN_LRU_BATCH.
 
-Changes since v2:
-- patch 1 takes rtnl_lock around udp_tunnel_nic_reset_ntf() and skips
-  the replay in Safe Mode, both came out of the Sashiko reviews of v2.
-  It looks the netdev up only once RTNL is held, since the netdev can
-  go away while the rebuild waits for the lock. Its commit message no
-  longer says that rtnl_lock is not needed
-- patch 1 changed code, so it does not carry the Reviewed-by and
-  Tested-by tags it had in v2
-- patch 3 uses a different name for the new error label, as Przemek
-  asked, and carries his Acked-by
-- patch 7 says in its commit message that a full send queue returns
-  -ENOSPC as well, no code change
-- rebased on net, the other patches did not change
+In a 512 MiB QEMU VM with 512 MiB swap, ~270 MiB of expired anon pages,
+< 64 file pages, ~174 MiB free (well above the ~10 MiB high watermark),
+and a ~6 MiB watermark boost, kswapd invoked the OOM killer during
+boosted reclaim even with the MIN_LRU_BATCH change applied.  With this
+patch, 14 boosted rounds returned early without walking memcgs or
+invoking OOM.
 
-The reviews of v2 also point at problems that are there without this
-series. They are not addressed here, see my replies in the v2 thread.
+Mirror lru_gen_shrink_node() by returning early from lru_gen_age_node()
+when !sc->may_writepage || !sc->may_unmap.  This prevents the false OOM
+and avoids a wasted cgroup traversal.  Skipping
+mem_cgroup_calculate_protection() here is safe because
+lru_gen_age_node() is kswapd-only, lru_gen_shrink_node() will not call
+shrink_one() under these flags, and non-kswapd reclaimers calculate
+protection themselves in shrink_one().
 
-Changes since v1:
-- repost to netdev, rebased on net, no code change
-- patch 7 has a second Fixes tag, for the ice_vsi_sync_fltr() part
-- Reviewed-by and Tested-by tags collected in the patches
-- Assisted-by tags dropped, the process documentation no longer asks
-  for them
+Fixes: 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+---
+ mm/vmscan.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Link to v2:
-https://lore.kernel.org/all/20261207102028.1027184-1-poros@redhat.com/
-Link to v1:
-https://lore.kernel.org/all/20261002130752.2597259-1-poros@redhat.com/
-
-
-
-
-Petr Oros (10):
-  ice: replay UDP tunnel ports after a core or global reset
-  ice: fix IRQ freeing in ice_vsi_req_irq_msix() error path
-  ice: stop the LAN Tx queues when ice_vsi_open() fails
-  ice: restore the default XPS map after a netdev TC change
-  ice: report VF tx_dropped with tx_errors instead of tx_discards
-  ice: keep adding MAC filters after one that already exists
-  ice: take the switch rule AQ error from the response descriptor
-  ice: detect a PF reset that does not complete
-  ice: program multicast magic wake before tearing down the main VSI
-  ice: fix unsigned stat widths
-
- drivers/net/ethernet/intel/ice/ice.h        |  8 ++--
- drivers/net/ethernet/intel/ice/ice_common.c |  2 +-
- drivers/net/ethernet/intel/ice/ice_lib.c    |  6 +++
- drivers/net/ethernet/intel/ice/ice_main.c   | 44 +++++++++++++++------
- drivers/net/ethernet/intel/ice/ice_sriov.c  |  2 +-
- drivers/net/ethernet/intel/ice/ice_switch.c | 17 ++++++--
- 6 files changed, 58 insertions(+), 21 deletions(-)
-
-
-base-commit: 8a1263432522e04e3e56b2af6925cae8ab271566
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 3db55735b862..fc8153cadeec 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4557,6 +4557,13 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+ 
+ 	VM_WARN_ON_ONCE(!current_is_kswapd());
+ 
++	/*
++	 * lru_gen_shrink_node() bails out immediately in this case, so skip
++	 * both the cgroup walk and the min_ttl OOM check.
++	 */
++	if (!sc->may_writepage || !sc->may_unmap)
++		return;
++
+ 	set_initial_priority(pgdat, sc);
+ 
+ 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
 -- 
-2.56.1
-
+2.20.1
