@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834250;
-	b=pVBAlTi24OUPTIDCBdtZDHHFHADScdSkE1hSlkFc5wHqFjJTQyCt5GLPnEEIqmxmn6pw
-	 hDYvF87etb/dVxphF49aYcoUG3OQjnTYR3GnmN90am2lgDw7DWeI3dVUkdLgfAP1Rwwdc
-	 5GdwEequ1ix9Odbd0sHHI7Iq2Ej/670ih61Gp0MmJ22AiczeSNWINckSgqNFTdoElmln/
-	 aHyKVMhbw6zXGDt5O0Es9OYub9ovl62BycRr+fGcMr8JHBNBQ/og2EJQWmKZTIS68DdZL
-	 FXfmkKn/BdteRFZuMNvcAOfoMsQM2WCtnhheaBDMxpkKGnMOZxvD1t9xJEboVYwZd4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834250;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
-	b=3s13hO9glTcbmzgRtJlAYR2FVR5iucn8e8x+REPtwp9FecR44TraBq200QZa7mjlc9O4
-	 ylbD87+BAcXQpLrWMKmGa6aWgfHJYb1TuPPDUJ8uesAatv3QxD69JRIKhECXYcS/kQqC0
-	 TpURkpa6/TmsLHzkRrnd4ZTtvvHTuqmamd9eyxE8e2sVWNy4MZl3fjDJmpq6vWW8zuzMJ
-	 aOpG3+WSY6WHMmW1TsqkcT6SuN5YvviV9teZO+LgPoJgfE6b5lVKY7wQF1FKmzYbqRSQo
-	 2Hjqx33/Z4IwJgSoTZKD/+X6daLFzXF1p7ztydocyPizbE2GXUrmHhQQF3orllBMJwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DW6d4+qE;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796834271;
+	b=P8R/TEGiu11/zBv9U439m2mrcCplvhOl4qKHGD3dLZN/qI0XNDbciUsaFnwj4Sil7Znq
+	 K/cqs+d7Ij0pgzwAU/R2ve2pNhNnmDv/SKWBhyBYr6aFDv1lo7VwI5U5WtDcQm6mYeDMw
+	 kOiT27wJe9vP+D1swecm9l17khAnl58txcyZQ1UctI2Hrs5+kZGPfzXXbbKL2wNzr0CZp
+	 2NEOH6pGmaEyF3LEWvUGGriZTf00LPzvkjIN7TVOJXZS7AUjHoaoEMyXFYWn0RW6btd/v
+	 csWhbqR/xzeH3LybLcKP259h8WtutwjdwRbKp6gi2SnaPkiaZZMEs93yEG72si30BAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834271;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7cz5ENvjjR66THR/oA6RE+gBD4+mKuPqHO40VXurrq8=;
+	b=YuwWzQf3S5KxWzl1tHdPSpXOH2DPwpkinqXFfjNWMz1A89+9VJjXiApxf5Oel9YORjga
+	 5U/hkHvD4yalfElIbB5umCFMvTANVytaTn8YBDvelDKNSDBN3/d2MtRIvpUHRqiNkPMIR
+	 0wX39DDHRdETQ6SQc7FyUDAQpxqsk3UbtTRAWVmkg/fUJCiT4ogm2rDiDzZ+6j1mMfoOx
+	 IPc2Fo5GG9Pk8BsSEPS19BLYA66v7VvFxcdcngibBrM6DPod8yKQPTHIElkOWPuzmcNfu
+	 pxek1bhtobPh07W3SOKPDuJKYDhElKdckhYIVncPCaNBm3FxB8q7fHkFkOdVZ8w4Lsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgmqQ9Gj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270B2606A335;
+	Wed,  9 Dec 2026 16:37:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgmqQ9Gj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796834271;
+	b=Rg1Ql8dDqJLZ+iiVKHivKyN3hgCF+hIwYXc6s2/9XDFr8n4sPJP2IhDMg/e6Qca90Jya
+	 /NmPFZ+UHss6gCz6YgE54ijYMKIhrAy/lyYT2+Vz8zhSiHAxCKX/x7IEQlTDDyj7dGSNG
+	 2wzG/nN8o7uNWvOqNsIwnE+2ZYYbTmSGCSUaMT92ETBUVHAQVeoTA0RFcn044THO+iAwp
+	 goPJrggCeQpKrNlkHpSMuat5+v8Y6jnjz9DbFwsooldQVGAaQhTIm6DrHu7fSUJ+J9R7/
+	 mJw9V2GYErGpYCFo5nyIts+dyWTO23H6FbZv+d2mCu7TfbCVPWCKJWG8ryax6NFOzCQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796834271;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7cz5ENvjjR66THR/oA6RE+gBD4+mKuPqHO40VXurrq8=;
+	b=Do4O6/AiGNcd37qyq5wAcThQFQZ7t6jI0yHpomfnD0HP7C6EFPp5q+aUYnJxiXwibute
+	 Rf3Lj/GT+u5tfwa9Qw5sJ71+h/e5MT6dkRhvnxy/G+VQC3BoXE5m7Ew30WvycYOT7Kcak
+	 LwY+gK+nrvT0WJsShYH76NgrphNtgrRETQvYp1VG+xOVfsAU4/pw8cfiaPUaWYzmcKDpD
+	 hLJkcEwFu8LZQUBh/7j+vYdXuUvIymmuUquilEoswlsC3fKh+Tk/WkRhBIEfk97M+AKnP
+	 C48Jt50+7HXw3kUX28yWup4COoZc6jMA065Vw22GYUO1FPdm/NZY9LAifH1TLdiMTtA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02466606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02466606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DW6d4+qE
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so797088f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:37:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796834248; x=1797439048; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
-        b=DW6d4+qEQdzVnFNwETsBdN/vwSIYQ9jsTWmqSu3q5GMr11+ryOkKpMNLwQiJ6WRBBa
-         H2sy/ZC4ER4EaU+zKAIbLAbOSQ7Ih2DCORf2MUSpvJwocCp+7TdB3aEh0wa6rMbWdMLr
-         IVwgUJ/fmoDRLKZzj2AkOCDSV6xsO+D2TOHtmxRe19aAwpm/yAdBnpBwAvuqUtebamcj
-         sAmz6Lw6gqYExMyEzqw/Uo2f/yngDVyZZcLjWZzQMEU+NekTHMvG6qdpA+VXt8fX3eCJ
-         YpY6ULA/aXT3M64G96OcZxZFzMjjyq8LTzMAcn+Ju04meft4Ch8qFjUOZyVBMrjK2l3Z
-         6y/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834248; x=1797439048;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HwuB9bH8NQqCcGIXJO59G4mK4MpkuZ9pSdckln4cEl8=;
-        b=JLNKa6w9S2t1OVAjpyvPxRVG5tNpGRa6nQGFWBmPyfFWUt5+ibxd4ZoMkUtFXNHYDb
-         ik00YAD8PBmOWcU6K6zbtyJLo9FuiaS5Uc5px0QWEYVnc78P1vUO0ahhHLI2SXIRAMKm
-         PZdqq4HN7CEnqvU/dsSOz9nlCv21VYyswuRNWQL3SFqDCpELBdU0ZY2+Q/DHSG7O89uu
-         OV9X7b+llkR47YHhe5vWEgan5OCv0HoIbVPgKVyZdTa2Y14bBQ9P5+Xl/3V2H1OWCYgo
-         sgEMJ1++MhrO98M9aSzb5C2dgQsDEM1wi60s0xMSpbmA7IGRjFbe++mjMiN7zTk5vkE7
-         iJJw==
-X-Forwarded-Encrypted: i=1; AL+hErGtnBHj5XtAdBZP3eW5zvov1AqukSgQvEK+xxcReAuKFjJ3+UyiaDYe5ctDZzD+zS7QTjOpr04zLevRYUU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMRECRq4NVkvZX3lDdIIDNFRvoYGShuY6vcMKEwcU1xptJAZsO
-	KtZv4Uq3aRZlKn9GLxtiUSD2hhXvH7/MDXOxDqnZYdH9P1SsecwVh+DczbJBro5dSkE=
-X-Gm-Gg: AZFdTZc2THZAuiD7gSZ/1cs0Ff86pM/gLFdqDpU6vN5fdMZpFUaKouI0n32KgmTlUAq
-	yOG1KZvgP/hQ72144mRKKAYbjhTyrrTvVfhKLPXqT9pc5wISqB9JccSp1HcyrilQxkbqQA4D6cn
-	VNM+Y48wc+Gn1DvHjMcog0b1CmOHYUsWH92+xD0L2dTqZBBG4W1w+LcdmtVF07/ziAy/G71MW+a
-	45M3UrFPYmL5ByqbbTBuSEmEywKElarjrdyLkYHhyAU9egUTV6cstNX+MobITxAIHwS/idccBA1
-	9CR6oA1ksOMTFzhFtxe+JFAs/9FqGa8wDme1tzmWIKqXLQl/yd/b59qx1Bk81cYYWdCwKcReKkD
-	CXoc16pQWg8uw6Hu4IY/B0OFLvn1ar+rCMKAL/kVaVqsg85QkOM9EEeXdS4/BS8Nv6IsEjY9hlf
-	ZJObYpS8jAhg98YwoKI20n/vSSK53wIuuFAFYuSaeyJXfbxhuaoi9jK50TLrDF0qD+lIEt9URMa
-	T1igS5H+bezoPMi2TpEssnblE/w19d+5zUpcTk6JzXnlhFvpckvW/9Pz65fIW74yE4FVnnleVg3
-	3plnB83+F7P+Nv80yX9y
-X-Received: by 2002:a05:6000:2902:b0:492:7efe:3fc4 with SMTP id ffacd0b85a97d-4e0495f61edmr5350242f8f.21.1796834248073;
-        Wed, 09 Dec 2026 08:37:28 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm7357827f8f.43.2026.12.09.08.37.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:37:27 -0800 (PST)
-Date: Wed, 9 Dec 2026 17:37:17 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
- /proc/sys/kernel/printk writes
-Message-ID: <axmDvff6zyh0d4Bj@pathway>
-References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
- <axhNCyVB6UzOxJe9@pathway.suse.cz>
- <12c516ca-d2a3-4ad5-9f55-addd7b5de5cd@linux.dev>
- <axlJaOx63VQDAkeM@pathway>
- <1933175c-dfe7-4bab-a867-4fb864842fca@linux.dev>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5A50C1F00936;
+	Wed,  9 Dec 2026 16:37:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796834271;
+	bh=7cz5ENvjjR66THR/oA6RE+gBD4+mKuPqHO40VXurrq8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FgmqQ9GjKPcJULKbiLv/43L1Jg9Zb+VDtgKofl+Bkw9ciBGBW8M/m2vaZaixDKfvK
+	 aZmetFK2VO3mIkW4Pv004cQ1XjvLokrJTQs+R4h4xq8BbqfiLg/aCYeqODNd8GgBAs
+	 XvxjWs/paFfSxO3bS3NN9anvEAOMylP8c8eD1r59WvsY2Kjc26+GpGRgRTQ6n8HOUX
+	 gBBwsxk8nlnO7VmjfwXnWakWb+z7pPvTqe44UniIM0+5LzuClJ9UKEls/5/ioj9uzw
+	 erLUePVSagNO9MM4jR7jZ/pAYEvdZz0qe+PFWEBLotO/jpnKcJxB2KZgDtQp3UrZxd
+	 HCJmRoAu8j4WQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DDD2251A31;
+	Wed,  9 Dec 2026 16:37:49 +0000 (UTC)
+From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 17:36:32 +0100
+Subject: [PATCH v2 1/3] regulator: dt-bindings: Add Maxim MAX17135
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,113 +82,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1933175c-dfe7-4bab-a867-4fb864842fca@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-max17135-v2-1-83c7d4e04dba@gmail.com>
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+In-Reply-To: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+To: Michiel van Beers <michielvanbeers@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834268; l=5531;
+ i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
+ bh=oFJII7RLGGF2YhpAyQDu9/gXgxWarivocIFYD+IChgo=;
+ b=wIajE+qZUxxU11ISQnQjGpPPf0K3zFP1Yhz0bcZAcEkFUHpnkJpWLBSBycOJE8CpG+ZNQApLn
+ eJe0QBa+gsyCBI8CH2Ij9SHBOuH0FRNGy61i6JqiAJBEMWAgofIxEV+
+X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
+ pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
+X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
+ with auth_id=1444
+X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
+Reply-To: michielvanbeers@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed 2026-12-09 22:13:23, Xuanqiang Luo wrote:
-> > Right, these paths would need to clear force_minimum_loglevel as well.
-> > 
-> > In fact, these paths were buggy even before because they did not
-> > reset saved_console_loglevel. They suffered by the same bug
-> > which we try to fix by this patch.
-> > 
-> > > One more thing I noticed is a user-visible difference on reads: today,
-> > > after dmesg -D, reading /proc/sys/kernel/printk shows
-> > > minimum_console_loglevel as the first value (which also matches
-> > > man 2 syslog). If we leave console_loglevel untouched, reads will keep
-> > > showing the original value unless we also override the first field on
-> > > reads in printk_sysctl_set_loglvl().
-> > > 
-> > > I'm honestly a bit unsure which way is better. Would you rather go with
-> > > force_minimum_loglevel and handle those cases too, or stick with
-> > > saved_console_loglevel and a spinlock?
-> > 
-> > I think about introducing a helper function:
-> > 
-> > /**
-> >   * set_console_loglevel_force - update console_loglevel and prevent
-> >   *	other limitations
-> >   * @level: new console_loglevel value
-> >   *
-> >   * Use this function when the user clearly wants to set another
-> >   * console_loglevel and remove existing limitations, e.g.
-> >   * a temporary minimal loglevel.
-> >   *
-> >   * Note that ignore_loglevel always have a precedence.
-> >   */
-> > void set_console_loglevel_force(int level)
-> > {
-> > 	console_logevel = level;
-> > 	force_minimum_loglevel = false;
-> > }
-> > 
-> > We could use it in the sysctl, sysrq, and console_verbose() interface.
-> 
-> Yeah, introducing set_console_loglevel_force() sounds good to me. And
-> you're right, fixing those paths together is much cleaner.
-> 
-> Just to make sure I have this right: in printk_sysctl_set_loglvl(),
-> since proc_dointvec() already updates console_printk[] directly, I can
-> just clear force_minimum_loglevel = false on a successful write, and
-> call set_console_loglevel_force() from SYSLOG_ACTION_CONSOLE_LEVEL,
-> sysrq, and console_verbose().
+From: Michiel van Beers <michielvanbeers@gmail.com>
 
-Sounds good.
+The MAX17135 is a power management IC for E-paper displays. It provides
+the source and gate driver rails, a VCOM amplifier with a non-volatile
+preset and a temperature sensor.
 
-> > In addition, console_loglevel is updated in:
-> > 
-> >    + kdb_show_stack(), kdb_dumpregs(): I would replace the
-> > 	console_loglevel manipulation with
-> > 	printk_force_console_enter()/exit(), like we already
-> > 	do in __handle_sysrq(). I think that it actually better
-> > 	handles the purpose.
-> 
-> I checked kdb_bt.c, kdb_main.c, and kdb_io.c, and replacing that with
-> printk_force_console_enter() might break kdb logging. Both functions
-> run with kdb_trap_printk++, so printk() already gets diverted in
-> vprintk() into vkdb_printf() and printed via kdb_msg_write(). When kdb
-> logging is enabled, vkdb_printf() intentionally sets console_loglevel
-> to CONSOLE_LOGLEVEL_SILENT before calling printk() so it only records
-> to the log buffer without printing to consoles again. If
-> printk_force_console_enter() is active around it, vprintk_store() tags
-> the record with LOG_FORCE_CON and bypasses CONSOLE_LOGLEVEL_SILENT. So
-> I'm inclined to leave those two kdb paths as is.
+Describe the whole chip, including the pins and settings that a first
+driver does not use yet.
 
-Me too.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
+---
+ .../bindings/regulator/maxim,max17135.yaml         | 155 +++++++++++++++++++++
+ 1 file changed, 155 insertions(+)
 
-> >    + debug_kernel(), quiet_kernel(), loglevel(): I would keep it
-> > 	as is because they just set some default during early boot.
-> > 
-> >    + vkdb_printf: I would keep it as is as well. The code just wants
-> > 	to silent the console which is similar to
-> > 	force_minimul_loglevel.
-> > 
-> >    + uv_nmi_dump_state(): Here we might need to clear/restore
-> > 	force_minimul_loglevel. But honestly, I believe that
-> > 	the console_loglevel manipulation does not have any
-> > 	effect here because this code is called in NMI context
-> > 	and the console handling is always deferred there,
-> > 	see is_printk_legacy_deferred().
-> > 
-> > How does this sound, please?
-> 
-> Also, about reading /proc/sys/kernel/printk while dmesg -D
-> (force_minimum_loglevel) is active: I'm leaning toward overriding the
-> first field to minimum_console_loglevel on reads in
-> printk_sysctl_set_loglvl() (passing a local copy to proc_dointvec()
-> when force_minimum_loglevel is true). It's simple, keeps the existing
-> userspace and man 2 syslog behavior, and avoids showing the old level
-> when console logging is actually muted.
+diff --git a/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
+new file mode 100644
+index 000000000000..a4883827e58f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
+@@ -0,0 +1,155 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/regulator/maxim,max17135.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim MAX17135 Power Management IC for E-Paper Displays
++
++maintainers:
++  - Michiel van Beers <michielvanbeers@gmail.com>
++
++description: |
++  The MAX17135 powers an electrophoretic (E-paper) display. It provides the
++  source driver rails POS and NEG (+15 V and -15 V), the gate driver rails
++  GVDD and GVEE, a VCOM amplifier with a non-volatile preset, and a
++  temperature sensor with an internal and an external diode channel.
++
++  POS, NEG, GVDD and GVEE are sequenced together and are described as one
++  regulator, vposneg. VCOM is a second regulator supplied by the first.
++
++  Datasheet:
++  https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
++
++properties:
++  compatible:
++    const: maxim,max17135
++
++  reg:
++    maxItems: 1
++
++  enable-gpios:
++    description:
++      EN pin. Starts the power-up sequence of the display rails. If absent,
++      the rails are switched through the Enable register and the pin must be
++      low or unconnected.
++    maxItems: 1
++
++  vcom-ctrl-gpios:
++    description:
++      CEN pin. Enables the VCOM output. If absent, VCOM is switched through
++      the Enable register and the pin must be low or unconnected.
++    maxItems: 1
++
++  pwr-good-gpios:
++    description:
++      POK pin. High when all display rails are in regulation.
++    maxItems: 1
++
++  interrupts:
++    description:
++      FLT pin. Open drain, low while a fault is latched.
++    maxItems: 1
++
++  vin-supply:
++    description:
++      Supply of the IN and INN pins (2.7 V to 5.5 V).
++
++  vdd-supply:
++    description:
++      Supply of the VDD pin, the logic and I2C supply (1.6 V to 5.5 V).
++
++  maxim,power-up-delays-ms:
++    description:
++      Delays t1 to t4 of the power-up sequence, for GVEE, NEG, POS and GVDD
++      in that order. If absent, the values preset in the non-volatile memory
++      are used.
++    minItems: 4
++    maxItems: 4
++    items:
++      maximum: 255
++
++  maxim,power-down-delays-ms:
++    description:
++      Delays t5 to t8 of the power-down sequence, for GVDD, POS, NEG and
++      GVEE in that order. If absent, the values preset in the non-volatile
++      memory are used.
++    minItems: 4
++    maxItems: 4
++    items:
++      maximum: 255
++
++  regulators:
++    type: object
++    additionalProperties: false
++
++    properties:
++      vposneg:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          The display rails POS, NEG, GVDD and GVEE.
++
++      vcom:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          The VCOM output. The voltage is negative; it is given as a
++          positive magnitude from 500000 to 3050000 microvolts. If no
++          voltage is given, the value preset in the non-volatile memory is
++          used.
++
++        properties:
++          vposneg-supply:
++            description:
++              The vposneg regulator of this chip.
++
++        required:
++          - vposneg-supply
++
++required:
++  - compatible
++  - reg
++  - pwr-good-gpios
++  - vin-supply
++  - regulators
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@48 {
++            compatible = "maxim,max17135";
++            reg = <0x48>;
++            pwr-good-gpios = <&gpio2 7 GPIO_ACTIVE_HIGH>;
++            enable-gpios = <&gpio2 8 GPIO_ACTIVE_HIGH>;
++            vcom-ctrl-gpios = <&gpio2 9 GPIO_ACTIVE_HIGH>;
++            interrupts-extended = <&gpio2 0 IRQ_TYPE_LEVEL_LOW>;
++            vin-supply = <&reg_epd_3v3>;
++            vdd-supply = <&reg_1v8>;
++            maxim,power-up-delays-ms = <30 60 90 120>;
++            maxim,power-down-delays-ms = <30 60 90 120>;
++
++            regulators {
++                epd_vposneg: vposneg {
++                    regulator-name = "epd-vposneg";
++                };
++
++                vcom {
++                    regulator-name = "epd-vcom";
++                    regulator-min-microvolt = <1250000>;
++                    regulator-max-microvolt = <1250000>;
++                    vposneg-supply = <&epd_vposneg>;
++                };
++            };
++        };
++    };
 
-Sounds good to me.
+-- 
+2.43.0
 
-> If those two points sound reasonable to you, I'll prepare v2 once the
-> proc_dointvec() discussion with Joel settles.
 
-Yes, please. And give Joel time to respond. All upstream maintainers
-and reviewers are overloaded these because it is much easier to
-generate new code using AI.
-
-Best Regards,
-Petr
