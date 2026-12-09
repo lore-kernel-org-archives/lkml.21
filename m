@@ -1,90 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841712;
-	b=Lw+YXezNucJn5XmoUzPrgAxAzTEfAe5YFuXsCBmnG64nGPqwz3gPWssij7ArZIS29Mvg
-	 Q4jDDcjFOI6sDx9CWIHu4gVVTrw3kwRxN2dpUKDVtPEFDBxVXOBxr0P8g4AeeV192o2uI
-	 p1Q3XeZjLLI/ZNohL/ChsddbHNkqJGKUiPgT6BPGu89g4JkTePKdN2XsWZkwIBsB/+erE
-	 F2YoOSh14wSZimCva0IpUMrL/x5BlOiuIYwQyufzz/L13jPtxqi6rfX/B+6zTZlznULv8
-	 13GAWNII+I2nbpZGi+lEnjxgqI0x1AXvlIps93qyhcgPFS/WgzBGGzUmb2CeKT+h3vw==
+	t=1796841725;
+	b=YJSsGpLySYJlfK7bsE5o/XGvnmxOVpugkG97cht4Dz/VsBaBVCEPDqdyoC5/it6aJCN2
+	 7VWc3abybzzEJgyI5uTCWNTHU9uB3G78iOP5Ff5zcJ/t876zcadEJy8Ev6qRpb6/Wd7rz
+	 7rlERRj7ltomUXmDp9xnTBCqTuy8pHJel3Oy/YPOrt3Cu20aQyB2H8Nv/waGqjRo9Wk0r
+	 aDwfo4GX/PkfjARjHytjmuQDfdmZC2GK6zfkQb8ycpaUYO6yGrvk2+iV8awdRbVL4G/Bw
+	 iu2uJGmqV1DL5XWYLqcnzxPGzsuH+2JkKK3G4Q35P6x1teq/8w94x/9cjRyADRMFFNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841712;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=+j1KI02i4P2LgYahQ0hA9a31LWoXR11idmWz1Te5dlM=;
-	b=xJUr4Z+rl5MsQSoy6OMw6gfNYwca5A9gOazM6InyIMLwdS6FcwPswNvqJPQTInEe4C1b
-	 fiDoNfAqx/7KHCEToWRp0pqX3+Bn2z4AWaB9tLziEy717J4U9yotpeck9zoufYEEgmxw6
-	 tNWS0sOEgEAfHRjlu0Ld2m1xcCxb3G6W6Ik7vKqUFDuQ9qVxaWfnxnI5WFeS7qGqieWa3
-	 hMvF14TYF5ND59ljG47UwJkhg2+3zZ5ZM89gsTt7F9jnVLPsGCKAwyeGkaGODoNVPAOfp
-	 Hr5mij6d38tBgBmNyng0cffB9Qul86nAU9I/s68zSDBXCCFt9xlT6tKA0tSGI26njlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841725;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WWjLx+v2wzG1fGscYofJ/iv5IQsdUJIXnpdQ5WJ8N88=;
+	b=gwtaY+Crn0vPYwIDSRMJbW8DekBHPO9+KDK0FiV4InPjASEnsWBlf5FD9mD0jH6c1NFN
+	 MYwNf4WNI8cGQqu9R3wJgxiPx3yNrWG/Jj/PYVNg1O6HfoasSyUvLh2ZMBbzQoz5DSfc5
+	 sQDxg4QLGWtXGEA2pTsWDSxOcxjylsrrC2e7TD7ycbC8WcgKZcl+3ydLL0ZrKS1oouG4R
+	 WIZD4IZxQ6yI+XaEy+BpARUh8tmZldW4ZShsnDzNfOi2WKiLZ5Xx910eQCWL3a92Nv1l+
+	 RfoTuP1t+1mOHpfhBvQJwJpDLoDLUyhZGIWs7eNUy2X0+RKWKRenQ2fC4Y8vxz7ihGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=guUEycJZ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaeST6el;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBDB606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EBDB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355D6606A31A;
+	Wed,  9 Dec 2026 18:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=guUEycJZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796841711;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+j1KI02i4P2LgYahQ0hA9a31LWoXR11idmWz1Te5dlM=;
-	b=guUEycJZdKq8ExpmUwTxTM6wiVYhk0x1jn51JS03//9qe5i8riIHa/M+XBWZJX2eHdwkYx
-	ye7Qn1cP/ycOE8r+9GrXNTjNrAHYrxonJx1+nfzSc/87bvzN+X78s7KkXI3NHduGZ2fB92
-	WhStnvjXdlUPpBYd4XVVXlYxUT4x0Aw=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-655-oTmt3kkgOaWTUeAnRbhNaw-1; Wed,
- 9 Dec 2026 18:41:44 +0000
-X-MC-Unique: oTmt3kkgOaWTUeAnRbhNaw-1
-X-Mimecast-MFC-AGG-ID: oTmt3kkgOaWTUeAnRbhNaw_1796841702
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 43BCE1965632;
-	Wed,  9 Dec 2026 18:41:41 +0000 (UTC)
-Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id CB898BAD;
-	Wed,  9 Dec 2026 18:41:36 +0000 (UTC)
-From: Derek Parker <deparker@redhat.com>
-To: bpf@vger.kernel.org
-Cc: dave.hansen@intel.com,
-	peterz@infradead.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	mhiramat@kernel.org,
-	oleg@redhat.com,
-	rostedt@goodmis.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [RFC PATCH bpf-next 0/5] bpf: Read user floating-point registers from uprobes
-Date: Wed,  9 Dec 2026 10:41:35 -0800
-Message-ID: <20261209184135.2495101-1-deparker@redhat.com>
-In-Reply-To: <20261208213000.2441599-1-deparker@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaeST6el
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F87F1F0092B;
+	Wed,  9 Dec 2026 18:42:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796841725;
+	bh=WWjLx+v2wzG1fGscYofJ/iv5IQsdUJIXnpdQ5WJ8N88=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QaeST6eljGkebhWGBNBIrgIH5gn5sG5FQvc2aaOtBcrmYIe7VbCGkiv7Dhnz+Yhru
+	 fQFRVR8S/u3WEzStfVcbhpqtwhLR4KaSU68kuOnoBKZtet//44SIxaetTvazas9Tc3
+	 THUsy2YntULpmkw1WBS6Q9INWuORuUL8NfWfPAfxsS8uOk0rhkL6IaYh+NdI5HMTu2
+	 vWW218eDJb0GaLpNtvN01gucxGKr1COH/7UIKBG9qTS23DCUiTa4MKH+nQ7dd+TYtF
+	 oPqkZFfV3CW2+3X5oEaz6yvP1Svo32RYDHssbN1+q9LL72AVsP5UVRrR2hdKLZNoad
+	 sVRN8vt0Dn+ww==
+Date: Wed, 9 Dec 2026 10:42:02 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+	Jakub Brnak <jbrnak@redhat.com>,
+	Veronika Molnarova <vmolnaro@redhat.com>,
+	Michael Petlan <mpetlan@redhat.com>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 00/16] perf test: Structure shell test suites and
+ remove perftool-testsuite drivers
+Message-ID: <axmg-iEn1tPc3q--@google.com>
+References: <20261207025812.925633-1-irogers@google.com>
+ <axj-w89xvqxgqaXB@google.com>
+ <CAP-5=fV1+8kD3tDdxA8pK4MAXn9+Mw3-CAk5ciy_PE8qa3wVjw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,21 +67,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+In-Reply-To: <CAP-5=fV1+8kD3tDdxA8pK4MAXn9+Mw3-CAk5ciy_PE8qa3wVjw@mail.gmail.com>
 
-Hey all,
+On Wed, Dec 09, 2026 at 10:35:51AM -0800, Ian Rogers wrote:
+> On Tue, Dec 8, 2026 at 11:09 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> > Nice, now I can see it has subtests.
+> >
+> >   $ sudo perf test -S base_probe
+> >   202: base_probe                                                           :
+> >   202.1: perf_probe :: Reject denylisted probes                             : Ok
+> >   202.2: perf_probe :: Add probes, list and remove them                     : Ok
+> >   202.3: perf_probe :: Basic perf probe functionality                       : Ok
+> >   202.4: perf_probe :: Reject invalid options                               : Ok
+> >   202.5: perf_probe :: Check patterns for line semantics                    : Ok
+> >
+> >   === Test Summary ===
+> >   Passed main tests : 0
+> >   Passed subtests   : 5
+> >   Skipped tests     : 0
+> >   Timed out tests   : 0
+> >   Failed tests      : 0
+> 
+> Thanks! There is also parallel execution of some parts of the test,
+> bringing down overall testing time. There were 2 follow on patches
+> from this series if you could take a look:
+> https://lore.kernel.org/linux-perf-users/20261207215132.1626163-1-irogers@google.com/
 
-Apologies again for sending this patch series through, it was a much
-earlier draft that should not have been sent out and isn't
-representative of what the final series was meant to look like. To
-close out this thread, I have sent the final series I meant to ship:
+Sure, I'll take a look.
 
-  https://lore.kernel.org/bpf/20261209182601.2492487-1-deparker@redhat.com/
-
-This series should be considered abandoned and superseded by the
-linked series. Sorry again for the noise here.
+Also I found the base_report test failed when it got sample drops.  But
+we can fix it later.
 
 Thanks,
-Derek
+Namhyung
+
+
+  198: base_report                                                                                               :
+  198.1: perf_report :: Basic perf report options                                                                : Ok
+  198.2: perf_report :: Show CPU utilization                                                                     : Ok
+  198.3: perf_report :: Header options                                                                           : Ok
+  198.4: perf_report :: Latency profiling                                                                        : Ok
+  198.5: perf_report :: Parallelism histogram                                                                    : Ok
+  198.6: perf_report :: Filter by PID                                                                            : Ok
+  ---- start ----                                                                 
+  ...                                                                             
+  -- [ FAIL ] -- perf_report :: test_symbols :: non-existing symbol (output regexp parsing)
+  Line did not match any pattern: "Processed 82157 events and lost 1 chunks!"     
+  ...                                                                             
+  Line did not match any pattern: "Check IO/CPU overload!"                        
+  Line did not match any pattern: ""                                              
+  Line did not match any pattern: "Processed 13096 samples and lost 5.30%!"       
+  Line did not match any pattern: ""                                              
+  -- [ FAIL ] -- perf_report :: test_symbols :: symbol filter (output regexp parsing)
+  ## [ FAIL ] ## perf_report :: test_symbols SUMMARY :: 2 failures found          
+  ---- end(-1) ----                                                               
+  198.7: perf_report :: Symbol filtering                                                                         : FAILED!
 
