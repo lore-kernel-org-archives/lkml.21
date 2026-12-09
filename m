@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796834583;
-	b=4lSYf9YC5nKBUBz0IZUwgqkODmTjBaZJS+/WR+raC21qrIy+fwUqHD4v6F+yf2zZ9GDw
-	 cgoQZiLMfFX+TuE2LgMlv5pkc31zbn3rka6j0nGVUoRD8unIEtU7czzsnfEKW6r190/XZ
-	 EzOVov1xq1DcF3+7yweJuAYNOsMS9vbSBxVqCV3bvgpYiZMJ3Zr1E7+ZJ0EDHNWTifjOx
-	 fBj2V+oBpWODa1Ri6kRwRVCnvpu06XoGzPxQNLfTotHhrSIQT31Q60VT3dpAiSKo63nSw
-	 +74WkKwwjbgH1rSt8kz0OabxGHT0Rg6Rxwiv2gtz3W5ahw1NLxB/twVRvaHikZamCVg==
+	b=E2cNehCFMReBiK+5eqIkht8Rymcwd1rN42tyla6zWninMBIebm35Kd/rrtdtQHl+3Oib
+	 DbPBJKJCZOxJ7pN175WPZeMUlic+YplHN9g3kYaxyZ+wa9LnyzzLOVVcEFYT9blA0wjWm
+	 BiIxE3FF75sxdi8NXewMTtv0J40CTJA12vIXbMUi/2sG3/d6w3j+FGbuGlauMA8YjMpxr
+	 8H6jmyazz0zoo5o6fHWiEBi4xHoS31mCRazCYoaczjMH2/QgqxlQnQk6XUxDyeoeu6hiC
+	 Wv0W1AtViGz7FtsbzCgN2gPFnLs7NYGRJ/l39PhBsKeLqXNZQVXwS1SkRJG1lOAC+Cg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796834583;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PhSSGoLQ9L1ZSfdOE1HyLp5ZN36Kom0ZzHsty+MiDDk=;
-	b=l6aOjk2fid9P1YOdmyO7chPo8vDAi3WA2bF50Oft4LW8DcQ+SmiaKVvwZ6BfFu+hVodl
-	 +GJMTH8DsC4CKnxyPvK+WniSLWu9TRBdlJiyUxspkj949WkDdTdqiLO3tTUUBDJC/KEEw
-	 Q9IsPoYlzcxASQcbGhIpjPp8o7gR8s7KHK6nJXiUyRDXT0Bc7xoquKOtyhPZs/+ZmdDVe
-	 y0ZkkfwEu4urKI1L7Dtac8ki8yq9djbm3Zivl9btBurMZl3KyBPF8flBLRxxUtnF4UkXC
-	 QY5oJJSX/UEtwAjHd1i9KSSdokgOFaItyU++75DbMDcqeMk5F2vn2UwfllCKWN7dCsA==
+	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
+	b=YpF1qIOhuqc0KCRx1MHkLiPRVL9B2miDw83RrJ7uuldprL+94/JDPg5p5eb2GCLnjJ1Q
+	 VSQFSW3E+WGTpYr5SFLuMEN6tX49Fu160j7UBSlNozXjEDgTGvT0PDKHR6re+kPkfr7a2
+	 L5FcCYn2FgG+NRd6H7DNY3Bn2u5PoRgZv59GMGSEOcquDdwe9MngxQEwcZMs2bJBXdPYY
+	 nkDWewj4RKcHhd7fPZQGL/NHU81UN0mUddwyy1EQIdK9Y1O7tN/OTPdYRkG+04rrUUu9k
+	 YU9Wpr1H121nJ+KRIrmX+RWY1i/vH/u/mwgOMDIkTKIqQRuUU/XS/y+Ls/hDoSMgHLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJPQ8Qut;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8ZJwou+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB29460A261A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B996606A6A6;
 	Wed,  9 Dec 2026 16:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJPQ8Qut
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8ZJwou+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796834583;
-	b=s1qhXGdGRN1FY5kB9gMFYPhMDpxAMcwVM8DdaCqJpRJGJwPFjJLhO/VVuX7Q8NwEBkCU
-	 LKJxwlaR4zqDPP3NFqkLMp3CCBceZwdKCyUC/AiOFM+5P5e4O3jMVPtbI0ucrAb7LnaXE
-	 HSv0ny+FW0060I+SMXEnAbEnC75r+46XM54xAwZOfGRm1kleDUtj2bFhsgQ/KhVE/Wlr2
-	 4MbN+sXDaB+v66J+jGbKhbfK77E2BkTpdpNS4QHBWdOlGI0AR4+vJmleP3WXkWjMaSKh4
-	 l0p/tlf4M4WXvwzllNXQG02/VwGT28xi5xVuP2yPZxs7Y3gZtteFfvpRhYvM5LHV2vg==
+	b=n6VIPi0vdUwGSn+SvCUfVu9IW0m0Mn10JeZerU68ZwvRg9cDrTS2uloIIbNVj0ygZYZk
+	 lftgDsO+R4Bf0D7xunWvFvTikRquoEpfgZem45S+T/5Xjx+Z8G7/TgXUR0/J/huuDfqIh
+	 AjpQyB5iE/DajDRdcNyRWtHucPw4TTAVabADCaI3R2VD+uRQ/RSo89A1EIAiqhl4XlcVB
+	 4ArFGw5N0XJ8XVIHVltcmVGlY3Ygs5SNLgcGlIOYmaRq3rcHjE3ob/FgQWW21clh9OFy/
+	 toqpVgHTzsbLQHWAS+8hhKPbYPIhxEtR53Fo0pTohA32dwvubScPmMCIi5pLXFiJSfw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796834583;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PhSSGoLQ9L1ZSfdOE1HyLp5ZN36Kom0ZzHsty+MiDDk=;
-	b=jjqgPznNRKn7U6ajknoj25qfZtbj7MK+XBm+lEhgUyZbN7dmrEb5Bs0bWw/JmYeL/yVk
-	 1lz9XFSQMe7EXSFcfL50rfXZIZKuaqSjvWFxdbAKGGr7xYMluOoq7kr96kEBeKchw0nyV
-	 a12o2fRODr/UHxn8qiUTxhHE5d9XioYPRjENqx1wO4Zv2IgF/+00e2+plf+gpWsA75o6Q
-	 mWaf0NrxeAb3Msp/84bBEmNpllsWaJHI6awFGAYoWEg2VKtHBxFFQbP1fFXwAAY87WQyQ
-	 vKl0U0b1TRePxb1c0K4a5WCJ2kkb749IvHSim+65HnZOD4Zfu62ZwvSwbmG6A/mcLAw==
+	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
+	b=y53HTWSlqH70dzfOpLHrcCSEpoUmjAUZMEroQwR2F4MJWq4sUrR3AvvQpU2o8If5+K3z
+	 FVpiUS5aPiGDbxEyXhAepuC2EiCtoIIUcC+99XWIxF3HLVJEMRno6oREWM5pXFi8ZuCCJ
+	 f+g9S6qIqRJTSNYx1qKEF3gAWhO/SEuBNNVy71mZk4b5bXG2ZWJVsnEFMCAJ4hifMJ9JU
+	 exNfVXhqy+VulHhxmX30N6WAwrN1n/1GVOwqxWxdR59JdHwNRUB9/b6HZUc9i3oZPvrwG
+	 u4bNpZAV4Vvk8C2/OyIDZlTN/r0TxZdNnDSlFB6kn54j6+fXbRx5tNRGhXYH4Ab5yrA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 805031F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 532311F0092B;
 	Wed,  9 Dec 2026 16:43:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796834583;
-	bh=PhSSGoLQ9L1ZSfdOE1HyLp5ZN36Kom0ZzHsty+MiDDk=;
+	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VJPQ8Qutu9KLFHniisXHrMef5dNBEGE9/4THd4ni9gIR8CcdCfrLeswe8YhzPegAU
-	 xQBS+pNYHjT63HZiH1reil17ESaAg5MZKj/nU2ob1+zcSQ5jximEHFhVNALC0zqEAe
-	 SBdejcw9jp+WOTykftJ3MTzpKadhhHxfLzv7TnykDCSihyB4RwYglVe+nSUB3pUtFA
-	 4u12vlmnxhfT4mND89MmY3ayEbHeOX/vJfd4Wtlz2f/bxXHE2oGPgKA/dv2wmOGxQO
-	 MIXe7tQ0BtHXD275ppDr7diWMfYgzkiYAU/hBsgZMnv9KMA3F6Vkx4bs1OX4JSVKdl
-	 4RpPagMwoDbOA==
+	b=i8ZJwou+985uGS1H6G4O3fXPmioMNl/qTTrmoQRVoeUbdVYDSr76hbGEcgyr+U0s3
+	 9DpyowAAbXwWzZw3eBCXEV/u0K4Ox1R+J6cYYcOYCeVMlPZEkizZxih4hNN49CxxlJ
+	 xY0u96ZNpyG3bCCbV+7ol74y0zKRyCC0efs28N71BDP/PM2NlqdtFR+nGzsmosyrBp
+	 dM2mWV8lRDyrCdux2MQeLbKvkS2VLyu1+DL70P5M8tp7r3d4JAJ2Cgrq7ciTTHqQlo
+	 mzU/E5IoH/0uCQzrIVlLvYk8MDzFxfIacP18LnlOAxyteMa28fHDbWUUQv6pN2gxXS
+	 avO14xUeAiN1g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F237F51A75;
+	by lkml.kernel.org (Postfix) with ESMTP id 90F6651A6D;
 	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Wed, 09 Dec 2026 08:38:47 -0800
-Subject: [PATCH v2 7/9] selftests: vfio: Run harness teardown on assertion
- failure
+Date: Wed, 09 Dec 2026 08:38:45 -0800
+Subject: [PATCH v2 5/9] selftests: kselftest: Run harness teardown on
+ ksft_exit_*()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-selftest-teardown-from-anywhere-v2-7-fa01689bdf1a@google.com>
+Message-Id: <20261209-selftest-teardown-from-anywhere-v2-5-fa01689bdf1a@google.com>
 References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -109,11 +109,11 @@ Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
  Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=1281;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=2213;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=Uls9YpztBtU+0GjY4o0Tr76DZPR0vBEFcCVStQbSHhM=;
- b=hrPMzCHcD5/NYy8O7gRaW7xqpMkl0HMr/6+cH5JsmMkWpVOHaYJwwwcygbAOQf7AWQ4acKyKr
- JzYdZzC9eujC4DrOoOIVoSZGl2qPpplm2nRqR6M4rDhpcwXkOHj8QGI
+ bh=2fNsBNPcdJUCaJ1nrZzLqC/2AD9x3Dk3TUPV7/+0h7M=;
+ b=/G+Mq6lG0hpYqvw7Z2XY7A113H7M4FbIiyFNWNWbLJvDvwVd7TOgzSxC/eCSlenPLCV75ADat
+ /USqfOpuojbAFvuySTLDGkbv08NioBw4Idgy1rFaU4wYpFo+mRGV5UX
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
@@ -124,35 +124,73 @@ Content-Transfer-Encoding: 7bit
 
 From: Ackerley Tng <ackerleytng@google.com>
 
-VFIO selftests use the kselftest harness with fixture teardown callbacks
-that clean up VFIO devices, drivers, and IOMMU state. When a VFIO
-assertion macro fails, it currently calls exit() directly and skips
-fixture teardown. As an example, an assertion failure in
-vfio_pci_driver_test.c skips removing the PCI driver and tearing down
-regions.
+Some harness tests call the low-level kselftest exit helpers inside
+fixture test bodies or requirement checks. Calling exit() directly from
+those helpers bypasses in-child fixture teardown.
 
-Use the harness exit helper so that active fixture teardown runs on
-assertion failure, while any non-harness callers continue to exit
-directly.
+Route the low-level exit helpers through the harness exit helper so
+that active fixture teardown runs when a test is executing under the
+selftest harness, while non-harness tests continue to exit directly.
 
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
 ---
- tools/testing/selftests/vfio/lib/include/libvfio/assert.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/kselftest.h | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/assert.h b/tools/testing/selftests/vfio/lib/include/libvfio/assert.h
-index 9fff88f6e4e18..9aa94feed4223 100644
---- a/tools/testing/selftests/vfio/lib/include/libvfio/assert.h
-+++ b/tools/testing/selftests/vfio/lib/include/libvfio/assert.h
-@@ -12,7 +12,7 @@
- #define VFIO_LOG_AND_EXIT(...) do {		\
- 	fprintf(stderr, "  " __VA_ARGS__);	\
- 	fprintf(stderr, "\n");			\
--	exit(KSFT_FAIL);			\
-+	test_harness_exit(KSFT_FAIL);		\
- } while (0)
+diff --git a/tools/testing/selftests/kselftest.h b/tools/testing/selftests/kselftest.h
+index 093f6c2648f4e..3428c2543f127 100644
+--- a/tools/testing/selftests/kselftest.h
++++ b/tools/testing/selftests/kselftest.h
+@@ -397,13 +397,13 @@ static inline __noreturn void test_harness_exit(int exit_code)
+ static inline __noreturn void ksft_exit_pass(void)
+ {
+ 	ksft_print_cnts();
+-	exit(KSFT_PASS);
++	test_harness_exit(KSFT_PASS);
+ }
  
- #define VFIO_ASSERT_OP(_lhs, _rhs, _op, ...) do {				\
+ static inline __noreturn void ksft_exit_fail(void)
+ {
+ 	ksft_print_cnts();
+-	exit(KSFT_FAIL);
++	test_harness_exit(KSFT_FAIL);
+ }
+ 
+ /**
+@@ -440,7 +440,7 @@ static inline __noreturn __printf(1, 2) void ksft_exit_fail_msg(const char *msg,
+ 	va_end(args);
+ 
+ 	ksft_print_cnts();
+-	exit(KSFT_FAIL);
++	test_harness_exit(KSFT_FAIL);
+ }
+ 
+ static inline __noreturn void ksft_exit_fail_perror(const char *msg)
+@@ -451,13 +451,13 @@ static inline __noreturn void ksft_exit_fail_perror(const char *msg)
+ static inline __noreturn void ksft_exit_xfail(void)
+ {
+ 	ksft_print_cnts();
+-	exit(KSFT_XFAIL);
++	test_harness_exit(KSFT_XFAIL);
+ }
+ 
+ static inline __noreturn void ksft_exit_xpass(void)
+ {
+ 	ksft_print_cnts();
+-	exit(KSFT_XPASS);
++	test_harness_exit(KSFT_XPASS);
+ }
+ 
+ static inline __noreturn __printf(1, 2) void ksft_exit_skip(const char *msg, ...)
+@@ -486,7 +486,7 @@ static inline __noreturn __printf(1, 2) void ksft_exit_skip(const char *msg, ...
+ 	}
+ 	if (ksft_test_num())
+ 		ksft_print_cnts();
+-	exit(KSFT_SKIP);
++	test_harness_exit(KSFT_SKIP);
+ }
+ 
+ static inline int ksft_min_kernel_version(unsigned int min_major,
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
