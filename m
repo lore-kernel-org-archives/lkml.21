@@ -1,111 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810767;
-	b=WYXNH5Aa+VcQuZFegwpgMOo6VR+I8Uw5KSlr76drrKIwt8/uJ7sAMJuu0R2fTy9auGN7
-	 g9OpzXRHMW4HF2ecdYisoIlEY01EjWCOjZbcIUxvxB2SDB8QZlzknmrDZMsBCDfcTyeBa
-	 PZqekJPUUMIcbDmHTHiNKcXiq9WdNu7Mutz9tL0GURMi3vZbRY4Nt9NjO18R+M8fymlgf
-	 mCjTDUljiiHZ0diHEvQybkgDdHP29EILwtAWR1/UNJ6FWlMFxvZ8MouotUs61y9pYWVgW
-	 XKcI8llgAzhvbeGsDfT4RIJ3d7d4BE4LehyPvtlMaouxdN+LUMSLAQIwJ5rZWyEV7Cg==
+	t=1796810835;
+	b=EPogPUNRY+iNed2CnH6OffvCiTRYwVBu1k8qL8xTOKT4nzuGjV07A8rj7zkq+xClWJYW
+	 ZvExJTcb/mYHPWbg0u2prPAPF2nrk8NAK/weoiDhfBl0XvaWjjdBhCrXoeylJjqBONhkA
+	 gRpY5vhbNKxChYPTYk5I7rmFajU3PfaMYHfGWa9uypBJzMDKQN6IoolntdIeORDe9xyzr
+	 8ca3H4lZWM6QyXP7ZsFGWKUJUdtLTB8vpb0KWpVhmHVb42EYLfEtYh7Ok2wGBCLeA0Uy4
+	 UMueLWhUPqvMI4vte6ihBmM580PAb78pMZso41k0cg+zv3tfpqwFL2G7IwrbWnCYZLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810767;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=a8A7JF/YQQhX6FOx6doletRAG3CqwKoHw1S1tWJXDW4=;
-	b=nZhdknajxTYEdXkwK9vXBBq5hDnzTGJg4P9g6HtSTYjDRZ+FChVphk9yzTx3abi5/p/a
-	 2H/ZYi3nKalTb6bjZkQIX1FwPRGFZhJeUJBiej+EMyjFBWYfsHtJKXH/1/lbypMgKvSeW
-	 AZqN3pW99Lajfg++hpv0dTxlZerqmcGgYnl5Rjknumj5hFD2rwP2fBN3Qa4dN9NhqI3aE
-	 KAM4tH2FxyBSwiVQ2Oj/BfvTCmGa3Nag6nrUfv6CePmIoAq6T9vGocU6w43UwdgHVHtQN
-	 VlvKsYHtMx/Yvmfbc72LXJX900W3pLFrvuBue80YIwuu9pvmniVM8QA4VbPYG9M4gew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810835;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=yFnmhLwnPncQHSOXz5RHENvgr8mn7Wq7NPhAiUixrck=;
+	b=mA5wX+wDSFhcvbEFRdWWtRwKkFRYC0l7nX70VkyDsE2NgCg1Hpax6p5vAbdxI39hxEIu
+	 VBOlmNBYa90pAsdz7eIQxp1vkDb16hUfogGTuAuGtZ+qRjzTZ+CorPbR+PCH5tPYKOrL9
+	 9qDF30PbhKuqOgbNqlUKBdqQBG/t2nchrvCmeb0ec5TYfnewmeFulSBgeKQ9D8IYGDmPR
+	 gKmijMk9yVmSdfLXmdN0vF2ohX3h00CRowyQhoujYJOX5Bvhgr8SBEl5f6ycD+dJhgSPN
+	 UswyV0UsSTsaK9m7dP9+B43tni600kMJrrtW+KDVRVJ/N4ab2K8XjASsHatHH0BUsVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FHPzVMog;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="M/5zHDqm";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F3E1606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:06:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F3E1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FHPzVMog;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M/5zHDqm
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aKwY568919
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 10:06:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	a8A7JF/YQQhX6FOx6doletRAG3CqwKoHw1S1tWJXDW4=; b=FHPzVMogq+mkWBKl
-	7yjVmYDideIQYGQf+nEu9FsgQHNstKJeFbnAKQACVHp7ZaD5oBsjd8P+2hHlXdst
-	+X0d52Jnnue8x2kpiNEbjZ1ic1bjrcznSYtSUrrvsMwe2gkWobby4g2PnU0yhvfE
-	id64GtTYQ4MzF1wuuHD9JRXEJu53LYz5X/JNwsXQrPQ1dpZZOKI7mv6J2VO3+Mz3
-	ULEY/A7NfYUJPiG/3VWUUcJsSlBDKhnRPyCqn6eSH9JilT/YS+JySwnJKoRDzkyw
-	c9r+lJOmtWsMk1X5fL2Cn+Z1pP2mhY6UGY3aWq20lL7JRdI1X+GATV81rFHOF3n2
-	KDX7bw==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh2tmm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:06:06 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b539474efdso198071a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:06:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796810765; x=1797415565; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a8A7JF/YQQhX6FOx6doletRAG3CqwKoHw1S1tWJXDW4=;
-        b=M/5zHDqmv+uydemzGFl6zlU0HnyIudYmIMBBHkv1uqjMxVuabR3e2DGk4Ltp/+u+MH
-         PtsD3Ckl+hFB2Zib770LkaOtHw1APAlhQ8BPS3+RNAYneuF3yFwX/CuHtfDfFiD20f4K
-         4btPW51T1JuXtKUgx0nfpDdYCPlMINmHfKCqFHb/2v8LDOHrKVpKOaC4HH7PXT1K6H3V
-         vZI3LTDlL1h+Wbcr73NKhjxITUY9VNZ1NKHyI40sK9qbN/JtpUbajYkTRalFJxEHx/aJ
-         7YGJA+LKOWZf0gfIUaDh8rsfKnNWwRKFpdt4dQt1GbPNF86UV1X3Yb+8DCD2y8RRR9oU
-         rvIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810765; x=1797415565;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a8A7JF/YQQhX6FOx6doletRAG3CqwKoHw1S1tWJXDW4=;
-        b=r28xmkME6lUxVLA+aSjcL0O0GiGBMsZ8wQqP7Q0/e5BjL6u+E2d22Bl3cOUvQ0WuF2
-         g4xqCvtrYUBBZ92ODo3e30yTDEqP3gO5V0MIAjCnx9gs4ohaLNnasFZconJnotpEg2rw
-         /vEdOTPJwz4roJbqASFPdiN3dpKP/UG7iUJV7s+JzpbOvpLyBSUxAn1Fa19FhltArZRF
-         6bZDISLNUqC45YS5AXahbooNFINg6VzcAMP5fEjUX5GOCnulOwfnSqqK1eRDAVauslob
-         9VLoOuvZEfgayH1ykK96AHlFIgGMDrZbo6t5KruaI3PLHECuRaDQ+fWbgcnOynusgkjA
-         9Pog==
-X-Forwarded-Encrypted: i=1; AL+hErFQXRdRnBTcrzF1vb0vs4f5KT9bFBFGynKS+7evpEr02eub/1yIuU+HpVUG/vPXjDlkVedqQTxfgHrGSjg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1XkfxcW4+aJfm/vEwXo3tZeQEuGU9o6p8dwbuY9NYMivifEXs
-	Yd+l8dVy+TfsEKPqc9x5aaRYHvwgVK5okrIXpTe0KN8+3u4nFTdud490CZCdzqfWtWroYBiCnzZ
-	yXSyYKQdu/pkZVSTr4ecNbxXLl+3YQdOITCsMblyJ14ayoxeRXISPygBBQy0gDT+AZ5A=
-X-Gm-Gg: AZFdTZfJC58A4uCvxJUUs8ERjIainuh4b1pxkNUrq0q1Ph/VsH5elhpDivFUkcm0hH9
-	ICkVhETG8i8IbShcjHaua+MutkRTS5a8a9tPrT3EHu6QvOsyLTFOidvubYHcvZRBQuoQ3qWRdR3
-	fEC8VR9pspd3aWZPr6Fv3MaChrdJNa8Oy3Bh4R7JhiQpIdjn1EICz2DZQZT0z4ONfRK/Hci/Ota
-	Ud3jUulwCSvSOQboIy7hXQ2+ykWHqd6YdK1uApF7Ng8P5u/L2nmNxmOBLy+niHKdwWhSRmRJrrI
-	eYzQ8meBJmW85Qr8IlL1tem5hdRVQ78REGj9slyuJsz62FSloOrippFfdL29T+0tDcjZzXCpuVv
-	ZHlwE1qjBSjYB7BcRhz6QdjGI2OzCWB+f/cOMBYD5G1WhoRDxmLyPXofOmDEyfZWxgqwGPWpV
-X-Received: by 2002:a17:90b:1dcf:b0:3b3:bcc2:490 with SMTP id 98e67ed59e1d1-3b87f8e4a55mr1649434a91.1.1796810765064;
-        Wed, 09 Dec 2026 02:06:05 -0800 (PST)
-X-Received: by 2002:a17:90b:1dcf:b0:3b3:bcc2:490 with SMTP id 98e67ed59e1d1-3b87f8e4a55mr1649394a91.1.1796810764578;
-        Wed, 09 Dec 2026 02:06:04 -0800 (PST)
-Received: from [10.231.195.100] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8845fa47csm1526705a91.9.2026.12.09.02.06.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 02:06:04 -0800 (PST)
-Message-ID: <8b84590f-037f-4320-bbb5-1570064d2530@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 18:05:59 +0800
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D99C9606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D99C9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jks2965fTzTGxM;
+	Wed,  9 Dec 2026 18:06:57 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jks2924mqzTGxM;
+	Wed,  9 Dec 2026 18:06:57 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id A2B2B3008F44;
+	Wed,  9 Dec 2026 18:05:19 +0800 (CST)
+Received: from qiuzhiteng-2U-Workstation.hygon.cn (172.25.64.90) by
+ cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1544.36; Wed, 9 Dec 2026 18:06:56 +0800
+From: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>
+CC: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
+	<joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
+	<gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>, Xin Hao
+	<xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, Yuan
+ Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>, Jianyong Wu
+	<wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>, Yibin Liu
+	<liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, <linux-mm@kvack.org>,
+	<linux-kernel@vger.kernel.org>, Zhiteng Qiu <qiuzhiteng@hygon.cn>
+Subject: [PATCH v9] mm/migrate: don't batch the TLB flush when there is nothing to batch
+Date: Wed, 9 Dec 2026 18:06:47 +0800
+Message-ID: <20261209100651.3001415-1-qiuzhiteng@hygon.cn>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,74 +65,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: glymur-crd: Use pcie-m2-e-connector for
- Wi-Fi/BT
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-        Zijun Hu <zijun_hu@icloud.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208-gly_cnss_dt-v1-1-c14a52af0a81@oss.qualcomm.com>
- <8a8944b0-c651-45dd-a63c-f171970edcf5@oss.qualcomm.com>
-Content-Language: en-US
-From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-In-Reply-To: <8a8944b0-c651-45dd-a63c-f171970edcf5@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNyBTYWx0ZWRfX/GKTy5rozXE2
- 62ZrKsdLCWrOPNlAneheJlPNWMAYrMNBqhCiGfwqrClQEmTmIRPfeDWkdlr0VIKhIWFdWx+I1mB
- 1x3nj2d3VlBTD+nmYcFrFgE64C2k5y0aU/B8w9YWEqSnukgeM4ShE1ua7TxWRXBvh+YIP4I+ygo
- kdX6k5X4Kpogwzkb2Qgi5PbwoE84h6XbYEGRXNOpt1Tp3lfwT+KUWeZM3EeWXPZNzELA4RJg5Rp
- 4v3WFqhMVm4VPZyx/YbJkhd5wu7z55Jnu3NABP+jj+59CA+jRKPwKwam+w+ugIMdWugJakNuJ8R
- mN8J4XkPMtUpiWxnTlGEgRICouRSnUiuhIk0azoMDNNBjc54yu8zsLGQtrvVcW/KKNpvahZKR2f
- oINBvsVB9RRncqN+zouvvpvEdJe07bgxMKx2psN3dyUtymaCeAnaw3784uWck6qUyphCR1LP+o6
- uf4011MflyhRZ5Q1GLA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNyBTYWx0ZWRfX6tJNK1bOQq71
- 4YhhZ6TtB1TlTk/wUJ26lyASEFcUVRicc0arsR70jeGvLJtO2QCEFdxSHVm73Z8YSo3hCdf7exk
- 7/g9z1UGQgiNX3NPIdUSpoz8F+GDGCs=
-X-Proofpoint-GUID: GmOb7bOgDLg0yJaPbHIDR_C8M9pQoJB3
-X-Proofpoint-ORIG-GUID: GmOb7bOgDLg0yJaPbHIDR_C8M9pQoJB3
-X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b19280e cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=qkkIkbpcUO1qd_x5zF8A:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 spamscore=0 clxscore=1015 impostorscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 priorityscore=1501
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090037
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
-On 12/9/2026 6:00 PM, Konrad Dybcio wrote:
->> diff --git a/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi b/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi
->> new file mode 100644
->> index 000000000000..f1a689761993
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi
->> @@ -0,0 +1,75 @@
->> +// SPDX-License-Identifier: BSD-3-Clause
->> +/*
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + */
->> +
->> +/*
->> + * Glymur CRD and most of its derived boards attach Wi-Fi/BT through an M.2
->> + * Key E slot. Switch the DT configuration from the fixed "qcom,wcn*-pmu" to
->> + * the dedicated "pcie-m2-e-connector". Include this file if more types of
->> + * M.2 cards may be attached.
-> I see why you'd want to do this, but let's just contain this to the
-> CRD DTSI, as deleting and rewriting nodes like this is very fragile
-> and the savings aren't great
+NUMA balancing migrates one folio at a time. Since commit 7e12beb8ca2a
+("migrate_pages: batch flushing TLB"), asynchronous migration has used
+TTU_BATCH_FLUSH even for these single-folio migrations. Deferring the
+flush can leave the mm with a pending batched unmap. The next
+change_pte_range() call in the NUMA scanner can then flush the whole mm
+through flush_tlb_batched_pending(). Concurrent migrations can set the
+pending state again as the scanner walks the page tables.
 
-will do it in v2.
-thank you for code review.
+Repeated full-mm flushes can prolong the scan, leaving
+mm->tlb_flush_pending raised for longer. On x86, pte_accessible() then
+treats PROT_NONE PTEs as accessible, so migration must flush those PTEs
+too. On the test system, which lacks INVLPGB, arch_tlbbatch_flush() does
+a full TLB flush.
+
+Choose the unmap flags in migrate_pages_batch(). On the first async
+unmap pass, omit TTU_BATCH_FLUSH when new_folios has a single entry,
+the source folio is small, folio_maybe_mapped_shared() is false, and
+the current task has no pending flush. This lets try_to_migrate_one()
+flush a present PTE directly. Keep batching if
+try_to_unmap_flush_pending() reports a pending flush, even if it
+covers another mm.
+
+Keep TTU_BATCH_FLUSH on subsequent async passes. Unmapping a GUP-pinned
+anonymous folio can clear the PTE and then restore it when the pin
+prevents migration. Batching the retries avoids repeating the
+synchronous flush under the page table lock.
+
+The bare-metal results below compare the baseline with v5 on a two-socket
+Hygon 7447V (384 logical CPUs, 12 NUMA nodes).  Both kernels used the
+same v7.4-rc4-based mm-unstable tree and the same two Hygon die and LLC
+topology fixes.  The benchmark combined pointer chasing and allocations
+across 384 threads on a 120 GiB anonymous working set backed by 4 KiB
+pages.  For each seed, both kernels ran for 180 seconds with NUMA
+balancing on and 180 seconds with it off.
+
+             Throughput (million operations/s)       TLB IRQs/migrated page
+             balancing on       balancing off           balancing on
+  seed       base        v5      base        v5          base        v5
+  1013      17.41     27.88     26.85     26.98         207.5      29.8
+  1019      18.46     29.12     26.60     27.08         199.7      26.1
+  1021      25.57     28.33     27.08     26.85         181.0      29.1
+
+With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
+across the three seeds.  With balancing off, the changes were +0.5%,
++1.8% and -0.8%.  The last two columns divide the system-wide increase
+in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
+in numa_pages_migrated in /proc/vmstat over the same run.
+
+Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
+Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+---
+Changes in v9:
+David, please use v9 in place of v8 when you pick this up.
+
+- Keep TTU_BATCH_FLUSH on retry passes of the same async batch. With a
+  GUP-pinned page, move_pages() made three async attempts. v8 flushed
+  directly on all three. v9 flushed directly on the first attempt and
+  once at batch end for both retries. The unpatched kernel flushed only
+  at batch end, so v9 still incurred one extra direct flush.
+- Rechecked both tail cases in KVM. In the writeback case, the first
+  folio returned -EBUSY and the second page's PTE was flushed directly.
+  In the eight-page batch, the last PTE flush was deferred to batch end.
+- Injected -ENOMEM on the third target folio allocation. With the first
+  two pages pinned, neither kernel flushed during the call, and both
+  returned with the task's flush_required flag set. When the second
+  page could migrate, both flushed once at batch end and returned with
+  the flag clear.
+
+I have not rerun the bare-metal benchmark with v9.
+In a separate 192-vCPU KVM benchmark with a 60 GiB working set, v5
+throughput with NUMA balancing enabled changed by -6.6%, -0.1% and
++5.5% across the same three seeds.
+
+The only change to the code Zi reviewed in v8 is that async retries now
+keep TTU_BATCH_FLUSH.
+Retry report: https://lore.kernel.org/r/sashiko-outbox-257997@kernel.org
+v8: https://lore.kernel.org/r/20261208034810.2845727-1-qiuzhiteng@hygon.cn
+
+ mm/migrate.c | 48 +++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 45 insertions(+), 3 deletions(-)
+
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 7841968dd1f528e519d6eeeb4cc45229b06f2777..23646e9fe88b1d6d33476d79be0b4052b8426f45 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1229,9 +1229,47 @@ static void migrate_folio_done(struct folio *src,
+ 		folio_put(src);
+ }
+ 
++static enum ttu_flags folio_migrate_ttu_flags(struct folio *folio,
++		enum migrate_mode mode,
++		struct list_head *new_folios, int pass)
++{
++	if (mode != MIGRATE_ASYNC)
++		return 0;
++
++	/*
++	 * A folio that is retried in a later pass of the same batch can defer
++	 * its flush to the batch end; only the first pass needs the direct
++	 * flush that keeps the single-page path churn-free.
++	 */
++	if (pass > 0)
++		return TTU_BATCH_FLUSH;
++
++	/*
++	 * Keep batching the tail if the current task already has a batched
++	 * unmap flush to complete, possibly for another mm.
++	 */
++	if (try_to_unmap_flush_pending())
++		return TTU_BATCH_FLUSH;
++
++	/* A batch with multiple folios can benefit from a batched flush. */
++	if (!list_is_singular(new_folios))
++		return TTU_BATCH_FLUSH;
++
++	/* Keep the existing flush behavior for large folios. */
++	if (folio_test_large(folio))
++		return TTU_BATCH_FLUSH;
++
++	/* A shared mapping can have more than one PTE to flush. */
++	if (folio_maybe_mapped_shared(folio))
++		return TTU_BATCH_FLUSH;
++
++	return 0;
++}
++
+ /* Obtain the lock on page, remove all ptes. */
+ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+-		enum migrate_mode mode, struct list_head *ret)
++		enum migrate_mode mode, enum ttu_flags ttu,
++		struct list_head *ret)
+ {
+ 	int rc = -EAGAIN;
+ 	int old_folio_state = 0;
+@@ -1345,7 +1383,7 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
+ 		/* Establish migration ptes */
+ 		VM_BUG_ON_FOLIO(folio_test_anon(src) &&
+ 			       !folio_test_ksm(src) && !anon_vma, src);
+-		try_to_migrate(src, mode == MIGRATE_ASYNC ? TTU_BATCH_FLUSH : 0);
++		try_to_migrate(src, ttu);
+ 		old_folio_state |= FOLIO_WAS_MAPPED;
+ 	}
+ 
+@@ -1858,6 +1896,7 @@ static int migrate_pages_batch(struct list_head *from,
+ 	LIST_HEAD(unmap_folios);
+ 	LIST_HEAD(dst_folios);
+ 	bool nosplit = (reason == MR_NUMA_MISPLACED);
++	enum ttu_flags ttu;
+ 
+ 	VM_WARN_ON_ONCE(mode != MIGRATE_ASYNC &&
+ 			!list_empty(from) && !list_is_singular(from));
+@@ -2020,7 +2059,10 @@ static int migrate_pages_batch(struct list_head *from,
+ 
+ 			cond_resched_tasks_rcu_qs();
+ 
+-			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
++			ttu = folio_migrate_ttu_flags(folio, mode,
++						      &new_folios, pass);
++			rc = migrate_folio_unmap(folio, dst, mode, ttu,
++						 ret_folios);
+ 			/*
+ 			 * The rules are:
+ 			 *	0: folio will be put on unmap_folios list,
+
+base-commit: 23762a6174f7c187362a51e959693a73970c43b3
+
