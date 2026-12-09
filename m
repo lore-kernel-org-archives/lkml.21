@@ -1,82 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822409;
-	b=GeYLf4esR7tABBOb+EjS1QQXng5hOgwqjw7s9OsijsM5n7Fhn1LO6N1W9d/V4aJ8Mn1R
-	 7dSrcl3htxW3dw3ZKGYEFXN/ajTYjF5VI8xcCSzCkycJZ3AnGZQUUiTyTR2vsETFHrNNs
-	 Ao+OrUwIVZ7B2f9opbCXMg3BlRjZU3aoFUqzkKE10Ea7GmH9WpKuB1iOn5vU/2BCxMIo9
-	 qrCRjmO/CN124qYrETbOXxnvTpB64nKEjdNrkRU03t18OROG5PCoZpI9N5wlVylHtWpXo
-	 L61ToAmM+SwZCrbvxA2XwZdlTzhwhADDnWAu1BDGQVHJ+jDGiLUSs3nBRNt9BRB5e7Q==
+	t=1796822410;
+	b=0XbmFrT78qf4VcpfWmj2HomxhMqjSpf301z+57k+GHxp0pWbVjv7jw/oUKrXtqweA5QU
+	 /tuYG7dDsOp9d4JUuhaEYwz+lTbCxnUylxkoQRhvWATcaQ0EngcZILzzYuTxcQ4IYeBYZ
+	 TbdkCb8yfCUnrNdE7vYLWFZmzwl0I6MfXCaKcVhjOPu/W+FKWpku/F3LSbeQILV5VoHZE
+	 YLygMqkaOGti2P5Zbhy8TcNjGApgvLzgBc85DEk4q7oes7QC5ykG1JTDxdaKpQDBxMAft
+	 /OxsyIjc8jH/ZC4B0qrhHOG3Fgg5fTsKzhH8imkn3Gmqa4KrN+Bkcdff/iLJfIfiQhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822410;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DmRSzMHLwN7L2oFI1nO/g3avcxHa/zK42SbsfuQewkA=;
-	b=3C/dYCt5DAnaCf6znWSjh44+2I9/R6JPo8pW7JTlTcA/IZrJriUhqtnnJh8sLLXAH7JM
-	 AN7SE9BdQSEw1Y/joFFAc3ZHFsDa1uwUPWNvn/rvPx3aUFITVfMpXO9Zs/WMWEKC/uH4A
-	 oC7KglkSdXbuZ22y3fPg8GxwISUwXEqW+LaFdj/3qVT/OO/WM18ZoMrv+io3mFpwgf/zY
-	 YvuZafvLQj60NoQr3ZD6v6Zk7DZ9f6M6GsDfQdQBl4s3IOKZDpH291PJH+ehml+DakyVD
-	 5tJ6f+F8+sxGhjmNM505m1/xKBfDvC5h5ufLKsvLD/jwbCkTHXjjYXrSlhcsqD9XtUQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=m+vj3jeZZ111AY+rqX5+JDVLCJwaiEJTRntHqb+j+Ds=;
+	b=Uq3WBiR9mp2u4hMujaTO58AO1cfqefjczdUV99/G69v6IFLLiqXzXJf6uYi/wo0K9cw1
+	 UiHdhS56XHr8lpbsBcZE2c6E8bBt0BeZzQ2sEJPWJ5VZ3he+kJuCQNvygATgxO05ljkMX
+	 98RyekZs+gVyS7eH0YLCUu+Xl84UVLYbQz8LI1wZ6HZqX26dC7ZofG7/VhHa3D9OgOKny
+	 1doqLXK0XlUqK/ccXsqsOx40n8QpEsCBt2vZ2wRZZ7jwx0SKlhWtbOSRqmkNUoVGGweSo
+	 DFuFNixInn2HMMvNoQIkj8bC9BF7FAuzNFFE3PDhtOyhH+YjtlxvNzGj/PcJvRfN0Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=h9DoFytE;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=PCqsvT2c;
 	arc=none smtp.remote-ip=209.85.161.54
 Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8A0606A33E
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:20:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B8A0606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F4F606A338
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F4F606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=h9DoFytE
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-702dedeb70dso498224eaf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:20:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=PCqsvT2c
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71ad047710aso546508eaf.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:20:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796822406; x=1797427206; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DmRSzMHLwN7L2oFI1nO/g3avcxHa/zK42SbsfuQewkA=;
-        b=h9DoFytEhsFiBaHM31p3qRmk0at+uvYrxCnkpttEtTynv/LF/QLoAueEUc/DTkomWv
-         qV5FhQz02RrzvmX9j782eaaPACBDZRrW6AptVGko3z4R0FTGgI07D+L4zYTtugCsd9XX
-         0oJA5AYpj3DgkGEX11c6xZaITzmGNUOjy2pKDlMbCUjxW3lOs5vMzEflLMONuGvFLU2x
-         C5MZV8PqciPcW9jEFeIEw9BEm2p+3/sDD4M0tRuBmmLmWRLSc68bT/EXsSfaeRpMRlsr
-         1W+L1Me08BzJJhLRpWipE9rnw2FBS6/uR9aIOmd1gAmARp2bz0zznYBegTS3LffZ/DYB
-         A97Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822406; x=1797427206;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=riscstar.com; s=google; t=1796822407; x=1797427207; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DmRSzMHLwN7L2oFI1nO/g3avcxHa/zK42SbsfuQewkA=;
-        b=hFZTm2OKb7Qyf4QtL1lsP5lE1+C3+60jrEQFU9LHYDJoYCZxM7BRsY5ZE+wzaiOkA4
-         Rn+U2cOYNZYLJNulspwUVYbw2EcXLsVFYb1Y8exNPvjoY/lMJM/vu5fia+uVmiCzfEPC
-         l51TvWecLi/8U6ASDVM1Zsr/xcNyH2+IMins1jftyXlhQgSC9I85CHgYjHK7htyKiXk1
-         eD9mHa+zUnUHvBfX/PD5FqXAsIK48TWXau4cpf6bxvVNTiQ7aogv60LkVemRIm25yTvm
-         piUgjPNNJZPnyGaeUo+Uaud/tU/DVXoaVNV6oHaNIIvvfb79LBV1HjMwNIP7sqhxWmWq
-         pz6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFUAoukNUS5aR7gRXAEy3Sygle0kZdpyC/q5xwWKIhtJzfV8wOZKlD36qKJKIwycdatN1sK/V+qWlcppV0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nKlJximzwwgFZdQbZ3KKdtzNBCcRh6LrT+Wg5RoaBhNVpWZTp
-	SRf77CSzbjGIcIaImDLfPBIL0vaPYWtrmnfBn1rY/an1AMuxHnXV9Hxtp8bCTsReUXw=
-X-Gm-Gg: AZFdTZf8G3y0mqLOcr0HdBtUdLi52pnEOV9f169bKe9SOCIm5KU6hkKlR2iX6irnjc9
-	igEygwOEYlydSZgyoSEjNyVjMmqekaG+iqIIHy2YAW+rPOM9r+vbIb8dbp+6rtcdzNMrq+bZ2Ad
-	7aJSEGiLTAFalFppNBkXHuWmGgtkd3HT6IsMs9ExCWCxP1E6X9Z2/3lz+xO1Iq+oAZUi0gIpuMa
-	qLKBYIsHSmmv6lsnHR02WCuzv9IPtDZOYX6W0Hwe9ZDkyfpWHMNxcT2EMJOaPRBUqxkcUDNuRlO
-	O55VFIX23Rh7HdrZhqtLT9k94bJRqGQOtKLwTPuyWozMpM0W/vjR24eXPUYxhxr7aGcbAcCyr7P
-	pR2Zb/zY5B+hgirbqhaU8TJ0MK5fcteooonHTiAcLp454dS/N3ybmFytpJ1n9Yx1X1uvPZUuOXq
-	nsnQ0SHyeQUxA/lGP/gnFlZYXM+sWmE6a3w2qZc6rM/4WCFMxIOzdqO8ZyFn4KdyQz75sNIac+w
-	FcyGnern7Ngzxq1MG+fXsox6uB8XvcVhs5Ad9iOOr4RYHqBjwmhjt4VdjyIWHr49zEutsKdjezQ
-	H8KrfuvMIznd3vUq4MwS6xL7ko4WdYpOJyKa
-X-Received: by 2002:a05:6820:16a4:b0:71a:e74b:f98a with SMTP id 006d021491bc7-71c29b89540mr1974596eaf.14.1796822406092;
-        Wed, 09 Dec 2026 05:20:06 -0800 (PST)
+        bh=m+vj3jeZZ111AY+rqX5+JDVLCJwaiEJTRntHqb+j+Ds=;
+        b=PCqsvT2ceRAU+vpdPofMaOFxi7g54ks6RM8yG0sdp3kzkctR5Xd82oPJL2S/tcbOgk
+         Odk1T0/mcWPkWW7j8NZzQsnzHkH9ZgVO9sMh7GHRukKCK2sxDEPxlqTEPNlMyv6uNRnf
+         O0EsZBOUXMfm+PkDLdCINix6pCKKrXnpzsVVhKY3+KyjKQotPxlQExypE9O4Ly4HdO7U
+         OgfIPk4wK2CuIsKxUCAfdUmkF6QrzARE+KNcQKA+qboiMqSlg4SnUxdTKaIv+J3aXu6I
+         PauRwzAFKobKCgLUealOGw45yO6uAOtmo/8w6Cq0upE1NIhInlfJvzugbPkbXVeWZX+r
+         HHFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796822408; x=1797427208;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m+vj3jeZZ111AY+rqX5+JDVLCJwaiEJTRntHqb+j+Ds=;
+        b=R3lmjZa+0qP+oi1wsypbqHz9ZVQrgzr0AXx03Wi4DKjbb1eZFZkthqzKlLK+qyU+i/
+         PBgc09THGI0yULu7g3/AKdyqezHaEBuGQh4MpaHeCxjEsr+MXZEAF01sHfRtwl0kuBld
+         ebVgi9dfcYobZBMkcZtnrHNoJrqlSYP4eF7ZxKBLVVK7ZxpxHoa+kBjKdw/1yu21icP2
+         vjLzQmZ1JXcklRAxaRTXUx/J0bW6A9p/0TvGFxKqI2VFyVTBcUtLe7VfrW36rWVTwJ4J
+         UVw5wq8dg2enswCVGfrVtVLr188OzCaOZCU3gVTqLL02uath9TZqHLyQB26Mbu5JitsU
+         zJtA==
+X-Forwarded-Encrypted: i=1; AL+hErEbaqpwVE6Y41KeGta34vwphLkVxhJJszgZo8WeNd54+yYdX8SKcfF45cuLkwU4A+YghsVdA+gKb5pfmuE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9dzuWdLOTzHuv5SbrZgJJZ9lBP6W9Y1wSIBIp+0h77A8q2zXK1
+	gkMi56SQg3CmpOqWVBByg7R9RLs3iRkDI5IuX55bT0ly4gxJnL6sAc2i2kuLCtIxtPA=
+X-Gm-Gg: AZFdTZcrdgNSEVgFHeVORMcLwftu8qI/gdRxSvogwpY5zsNiseJSaejk2gIjKsMz/Td
+	esH/sjIeIAt51mfjVt2HgAGM24z+E+65PZ/oYEYbKRVWy7J5PUH4lIlTon9tISEpIZV+D5KPkqA
+	dDtZAOEt8OS1IRTGS3sxplQmOQuTio3DpmDWKK/0JSsx6IiwuEoIyBjdubF1hjFv661Y/V/xz9/
+	45lEGFBw5o9cVgtKioJ/kzRKDkmr29j5hGB+fpZxFvykxBVNErOrPylnF/da+b3DNNRxkTWlTYs
+	+ggjxsKBAlSnEg8jacTJMyB9VXbVJOPgKUq39BGsexgdGTbgNO3uEfvF1Vh2cSuouPyaMbsKWKc
+	+GBHCfkmV7Lo27cZ5oAcKHFr1tLuiMWCV3FMNAOuJg3mvS+oUVSG0s6zC37DeA4ScdWYW/87DX2
+	s/ctt1f+R4C6OefyRWj73HIWP5/nHADNOtPKTBbQ+C4TW1Ke/Yb/RSjVRZ6b46ILjq3F+28yIHj
+	/P4sCSyBeLRY5S6knBFrXp8TEoD5nwSaok1+RBh2VyW37qgi7ve6m+gVoysROdCI/5BHvQK3UrQ
+	G0FiQcJ/vaUB1qIY+dLkpp+zRm1/P21LX+bS
+X-Received: by 2002:a05:6820:3510:10b0:71a:fb85:d06b with SMTP id 006d021491bc7-71c29bd9b58mr1298255eaf.60.1796822407574;
+        Wed, 09 Dec 2026 05:20:07 -0800 (PST)
 Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac90275sm2246345eaf.8.2026.12.09.05.20.04
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac90275sm2246345eaf.8.2026.12.09.05.20.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:20:05 -0800 (PST)
+        Wed, 09 Dec 2026 05:20:07 -0800 (PST)
 From: Alex Elder <elder@riscstar.com>
 To: sboyd@kernel.org,
 	bmasney+clk@redhat.com,
@@ -101,10 +102,12 @@ Cc: daniel@riscstar.com,
 	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 0/4] clk: tc9564: introduce clock and reset drivers
-Date: Wed,  9 Dec 2026 07:19:57 -0600
-Message-ID: <20261209132001.1163105-1-elder@riscstar.com>
+Subject: [PATCH v6 1/4] dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
+Date: Wed,  9 Dec 2026 07:19:58 -0600
+Message-ID: <20261209132001.1163105-2-elder@riscstar.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209132001.1163105-1-elder@riscstar.com>
+References: <20261209132001.1163105-1-elder@riscstar.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,156 +119,201 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series introduces a devicetree binding for a clock and reset
-controller, along with a clock driver and an auxiliary reset driver,
-to support the clock and reset components present within the Toshiba
-TC9564 chip.
+Define the binding for the clock and reset controller present in the
+Toshiba TC9564 SoC.
 
-The Toshiba TC9564 is an SoC that attaches to a host system via PCIe.
-It includes a PCIe switch with three downstream ports.  To one of
-these ports an embedded PCIe endpoint is attached, and that implements
-two PCI functions.  BAR 4 for both PCI functions provides access to
-registers controlling blocks within the SoC, including the clock and
-reset controllers supported by this series.
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+Signed-off-by: Alex Elder <elder@riscstar.com>
+---
+v6: - Dropped a sentence binding that talked about two clocks being
+      critical.
+    - Added ">" to the description line in the binding so that lines
+      are folded as desired.
+    - Added Rob's Reviewed-by tag.
 
-This version of the series addresses feedback received on version 5.
-
-					-Alex
-
-Version 5 is available here:
-  https://lore.kernel.org/all/20261203200948.1595470-1-elder@riscstar.com/
-
-Between version 5 and version 6:
-  Devicetree binding
-  - Dropped a sentence in the devicetree binding that talked about
-    two clocks being critical
-  - Added ">" to the description line in the binding so that lines
-    are folded as desired.
-  - Added Rob's Reviewed-by tag to the binding.
-  
-  Reset driver
-  - The function that updates reset registers now reads back the value
-    it writes, to ensure the write has arrived at its destination before
-    the function returns.
-  - The reset driver no longer provides a name in the driver structure,
-    avoiding duplication in the name that's eventually assigned.
-  
-  Clock driver
-  - Comments have been added in the clock driver to explain more about
-    the fixed and gate clocks, and how their parents are determined.
-  - We now call of_clk_get() on the devicetree-specified parent clock
-    for the PLL, to be sure it's registered by the time we use it.
-  - We now verify that the input clock runs at the assumed 25 MHz rate.
-  - Only the gate clocks are included in the array of clk_hw pointers
-    in the registered clk_onecell_data structure.  As a result, we can
-    register the clock hardware provider using of_clk_hw_onecell_get()
-    rather than a custom function.
-  - The clk_hw pointers for PLL and the fixed clocks are now held in
-    temporary (stack-based) variables.
-  - Initialization loops now assign loop-local variables based on
-    array indexing, rather than advancing pointers.
-  - A memory leak if ida_alloc() fails has been fixed.
-  - A function has been renamed tc9564_reset_auxdev_create(); its old
-    name was too generic-sounding.
-  - The shared data structure allocated when creating the reset
-    auxiliary device is now allocated with devm_kzalloc_obj(), to
-    avoid any possible use-after-free.
-  - Arrangements to call the function that frees the unique ID allocated
-    for the reset auxiliary device are now done earlier, to ensure the
-    ID is not freed prematurely.
-  
-  DTS
-  - No change here, but Sashiko noted that the fixed ranges property
-    on the PCI function devicetree node, which will result in an
-    invalid address translation.  This is addressed by a separate
-    patch series currently out for review:
-      https://lore.kernel.org/lkml/20261105212412.591931-1-elder@riscstar.com/
-
-Version 4 is available here:
-  https://lore.kernel.org/all/20261201160810.2422466-1-elder@riscstar.com/
-
-Between version 4 and version 5:
-  General
-  - The reset driver is included before the clock driver in the series.
-  - A few things have been reworded or renamed.
-
-  Binding
-  - Comments in the header file about the I2C and PCIE clocks being
-    critical have been removed.  (These clocks are still registered
-    with CLK_IS_CRITICAL flag.)
-  - The I2C and PCIE resets no longer have publicly-defined reset IDs.
-
-  Reset driver
-  - Without public reset IDs, the I2C and PCIE resets will never be
-    asserted, and the code that previously warned on any attempt to
-    "get" them has been removed.
-  - The reset driver Kconfig now selects AUXILIARY_BUS.
-  - Philipp's Reviewed-by tag has been added.
-
-  Clock driver
-  - In the previous version, the clock controller driver erroneously
-    added three separate clock hardware providers using a single
-    device.  Instead, a single clock hardware provider is added
-    using a clk_hw_onecell_data structure which now represents the
-    PLL, fixed clocks, and gate clocks.
-  - There is no longer any need to track the clk_hw_onecell_data
-    structure that contains the clk_hw pointers for clocks after
-    initialization.
-  - The mapped memory address used for clock and reset control
-    registers is used during initialization in the clock probe, but
-    is not needed thereafter.
-  - Because various pointers are only needed at initialization time,
-    there is no longer any need for a per-instance structure to be
-    allocated for a probed clock device.
-  - Gate clocks no longer specify their fixed rate parent clock with
-    an ID; they instead indicate the rate they need.  When a gate
-    clock is initialized, the clk_hw pointer for the fixed clock
-    having the desired rate (which will already have been registered)
-    is looked up and used as the parent.
-  - Each fixed rate clock is defined with a name and a divider value.
-    IDs are no longer used for fixed clocks.
-  - The probe function now iterates over fixed rate and gate clocks,
-    calling functions that initialize individual clocks and return a
-    clk_hw pointer.
-  - The clock driver now uses __devm_auxiliary_device_create() to
-    create the reset device, rather than duplicating code.
-  - The clock driver Kconfig now selects AUXILIARY_BUS.
-  - An unneeded include of <linux/reset-controller.h> has been removed
-    from the clock controller driver.
-  - A spinlock that was associated with resets in an earlier version of
-    the code has been removed.
-
-Please refer to version 4 for more information about prior versions
-of this code.
-
-Alex Elder (4):
-  dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
-  reset: toshiba: introduce a TC9564 reset driver
-  clk: toshiba: introduce a TC9564 clock driver
-  arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
-
- .../bindings/clock/toshiba,tc9564-clock.yaml  |  72 ++++
- MAINTAINERS                                   |  17 +
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts  |  15 +
- drivers/clk/Kconfig                           |  10 +
- drivers/clk/Makefile                          |   1 +
- drivers/clk/clk-tc9564.c                      | 341 ++++++++++++++++++
- drivers/misc/Kconfig                          |   1 +
- drivers/reset/Kconfig                         |   8 +
- drivers/reset/Makefile                        |   1 +
- drivers/reset/reset-tc9564.c                  | 165 +++++++++
- include/dt-bindings/clock/toshiba,tc9564.h    |  26 ++
- include/dt-bindings/reset/toshiba,tc9564.h    |  22 ++
- include/linux/soc/qcom/tc9563.h               |   9 +
- 13 files changed, 688 insertions(+)
+ .../bindings/clock/toshiba,tc9564-clock.yaml  | 72 +++++++++++++++++++
+ MAINTAINERS                                   | 15 ++++
+ include/dt-bindings/clock/toshiba,tc9564.h    | 26 +++++++
+ include/dt-bindings/reset/toshiba,tc9564.h    | 22 ++++++
+ 4 files changed, 135 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
- create mode 100644 drivers/clk/clk-tc9564.c
- create mode 100644 drivers/reset/reset-tc9564.c
  create mode 100644 include/dt-bindings/clock/toshiba,tc9564.h
  create mode 100644 include/dt-bindings/reset/toshiba,tc9564.h
 
-
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+new file mode 100644
+index 0000000000000..4bb3eadd7ffc2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+@@ -0,0 +1,72 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/toshiba,tc9564-clock.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Toshiba TC9564 Clock and Reset Controllers
++
++maintainers:
++  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++  - Alex Elder <elder@kernel.org>
++  - Daniel Thompson <danielt@kernel.org>
++
++description: >
++  The Toshiba TC9564 is an SoC accessed by a host system through the
++  upstream PCIe port on the PCIe switch it implements.  The chip includes
++  an embedded PCIe endpoint that provides access to various peripherals
++  within the SoC via its BARs.  These peripherals include a simple
++  controller to gate internal clocks, and a reset controller.
++
++  The TC9564 chip has a single input clock.  Internally a PLL multiplies
++  that clock, and the PLL signal is divided internally into a set of
++  fixed rate, always-on clocks.
++
++  The clock controller exposes a set of simple gated clocks, which are
++  controlled by two registers.  Each is derived from one of the internal
++  fixed-rate clocks.  A total of 21 gated clocks are implemented within
++  the chip, but support for enabling and disabling only a subset of them
++  is provided at this time.
++
++  The reset controller uses two other registers to control a set of 13
++  resets that can be asserted or deasserted.  Here too, only a subset
++  of the resets can currently be managed.
++
++  Clock IDs are defined <dt-bindings/clock/toshiba,tc9564.h>, and reset
++  IDs are defined <dt-bindings/reset/toshiba,tc9564.h>.
++
++properties:
++  compatible:
++    items:
++      - const: toshiba,tc9564-clock
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  "#clock-cells":
++    const: 1
++
++  "#reset-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - "#clock-cells"
++  - "#reset-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    clock-controller@1004 {
++        compatible = "toshiba,tc9564-clock";
++        reg = <0x1004 0x10>;
++        clocks = <&tc9564_xo_board>;
++        #clock-cells = <1>;
++        #reset-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4ce4a9725d01b..7fbe970eb8bff 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -28877,6 +28877,14 @@ F:	Documentation/devicetree/bindings/media/i2c/toshiba,tc358743.yaml
+ F:	drivers/media/i2c/tc358743*
+ F:	include/media/i2c/tc358743.h
+ 
++TOSHIBA TC9564 CLOCK CONTROLLER DRIVER
++M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++M:	Alex Elder <elder@kernel.org>
++M:	Daniel Thompson <danielt@kernel.org>
++S:	Maintained
++F:	Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
++F:	include/dt-bindings/clock/toshiba,tc9564.h
++
+ TOSHIBA TC9564 PCI DRIVER
+ M:	Alex Elder <elder@kernel.org>
+ M:	Daniel Thompson <danielt@kernel.org>
+@@ -28884,6 +28892,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/misc/pci1179,0220.yaml
+ F:	drivers/misc/tc9564-pci.c
+ 
++TOSHIBA TC9564 RESET CONTROLLER DRIVER
++M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
++M:	Alex Elder <elder@kernel.org>
++M:	Daniel Thompson <danielt@kernel.org>
++S:	Maintained
++F:	include/dt-bindings/reset/toshiba,tc9564.h
++
+ TOSHIBA WMI HOTKEYS DRIVER
+ M:	Azael Avalos <coproscefalo@gmail.com>
+ L:	platform-driver-x86@vger.kernel.org
+diff --git a/include/dt-bindings/clock/toshiba,tc9564.h b/include/dt-bindings/clock/toshiba,tc9564.h
+new file mode 100644
+index 0000000000000..39353a8832fde
+--- /dev/null
++++ b/include/dt-bindings/clock/toshiba,tc9564.h
+@@ -0,0 +1,26 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++
++/*
++ * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
++ */
++
++#ifndef __CLOCK_TOSHIBA_TC9564_H__
++#define __CLOCK_TOSHIBA_TC9564_H__
++
++/* Clock IDs */
++
++#define TC9564_CLK_I2C		0
++#define TC9564_CLK_PCIE		1
++#define TC9564_CLK_MSIGEN	2
++
++#define TC9564_CLK_MAC0_TX	3
++#define TC9564_CLK_MAC0_RX	4
++#define TC9564_CLK_MAC0_125M	5
++#define TC9564_CLK_MAC0_ALL	6
++
++#define TC9564_CLK_MAC1_TX	7
++#define TC9564_CLK_MAC1_RX	8
++#define TC9564_CLK_MAC1_125M	9
++#define TC9564_CLK_MAC1_ALL	10
++
++#endif /* __CLOCK_TOSHIBA_TC9564_H__ */
+diff --git a/include/dt-bindings/reset/toshiba,tc9564.h b/include/dt-bindings/reset/toshiba,tc9564.h
+new file mode 100644
+index 0000000000000..73af49a0a3bc8
+--- /dev/null
++++ b/include/dt-bindings/reset/toshiba,tc9564.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++
++/*
++ * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
++ */
++
++#ifndef __RESET_TOSHIBA_TC9564_H__
++#define __RESET_TOSHIBA_TC9564_H__
++
++/* Reset IDs */
++
++#define TC9564_RST_MSIGEN	0
++
++#define TC9564_RST_MAC0_MAC	1
++#define TC9564_RST_MAC0_PMA	2
++#define TC9564_RST_MAC0_XPCS	3
++
++#define TC9564_RST_MAC1_MAC	4
++#define TC9564_RST_MAC1_PMA	5
++#define TC9564_RST_MAC1_XPCS	6
++
++#endif /* __RESET_TOSHIBA_TC9564_H__ */
 -- 
 2.53.0
 
