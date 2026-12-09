@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784357;
-	b=kwGZsgmooSIfaEdpqcEQLEcPNqKtGXRujfXO0j/smqJeup4kfllDNnBS5J9l2AvZJIvR
-	 GkvToEdwY7ysFqtx0XGYEsVIcOhW1IEyh5SKZgpbn7tX9+eZCnM0x3PDELqRldkPanP3E
-	 T30/z67zAx/wGgOz4kgtVn9KNTWn3JhqupE7Vr4pDvkzKC2DoD7DH2H8FNcCfY6XLiEvY
-	 XhMgEbDSwX23JAxkhB3TarsClMTS7pSgZFCCdpq1PNVIkVuguFJ1z8LauemHXXpjBSZ9o
-	 2q8eZw4DmBZZi8yKe9El5sxqumeBfcmjxFZS9hUdxuEpNmK0+7nl793YtE0icbUjtgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784357;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OOq9JB+w+5WRzqB0eAK5CMkmPNKRaFIa9AR8m+38UVU=;
-	b=yNkvbLsVWK075HtF3IUtJJAl/4IutHfbx2t+M2m4m8NHAhkXKwbRb4KhxSOsZUN/dxqk
-	 H611jbvEXzCyx/ecnV5L5tWBDyphjVd07FHIi51DcxE4QCuZcp7nwhkv2t0Cd1B/uA2Y8
-	 We+x3XCg1f6Y/qOFgMs5IZPYOIulCwRYXpY+lRXPCK+JtrGVgFZW0ZZ6iiFkglaGiGA1q
-	 pnxSYKJnORhDzfwucbA0KvxurDrpo5e+1EWcoDCvczasvPxgfNElSGTThSOuMdaI39rU0
-	 QBKPIJS8EJVYZT07IvZM146/sQBMcM+jZV/rbGwT25WFIBMOmfYz7M+HO3mq3i3sr2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BqQqpu47;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796784401;
+	b=qy6d4YLgCgtZkTc7/0iZBc9tiFUscdSFyjN99OkFeg9KgJ8sCrzPk9ZP4TNU2D0xGVKU
+	 Eo1ZeTPWdhXGD2EmFRUD8t2ubylfVPy6UAykzSNDL5ANwoxtDVGIaAikID6JbgyUlwKLF
+	 DcLw0zKoS8wUWmXiwEft7rIiFdIEQiZ0MvDuNy43L+4nfWdpjDg/xqnG2Ayw4sl+hl463
+	 ax2bqBnCLwPC/ppi/y8NPjK0gK1CIsV/i8Az8YhuhtSvfJqMA/N4d/Hd65irHLLitHwjf
+	 bBXRXj+L3zDxO2mWbrnJWcSjwgqPefHYMavLFs99lM5Iv4DgF0LL+GRM6T4wN5ibfkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784401;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
+	b=pE4akEc2lUBywuAA28f8sOlcXAcLc+VZXDmMeGffLRBhlakU7ySfq10TnWRkGZ5vfesC
+	 Ixcd9pSj+Z/MPg1F/YeeLJjCu/m5FerFpOZCZ88PnR9T8/6S7e3uaAH4MYIqaFJ/5r3FG
+	 hVRtnSdbK3i+BOiFRbPY1vEBEUCydpSQxftDYntKudVShvUaojgXEQyv3/6+EyHpcWGE+
+	 y9FdmcD0K9A3f1SLSkxEoxGQVwEktOI+y5T2ZmXlwPxmmawTjb/s0PpUVoIY1mPmjATSB
+	 MWpYA5FUQznIU17pyydq+ATUB/bjObEU7PYZa4TUPxRCQmeSZp7IPd4LggziRCW253Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+7hh7GI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038D1606A320;
+	Wed,  9 Dec 2026 02:46:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+7hh7GI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796784400;
+	b=ky3jvPHLIdsPSxr7aH4a1JfNA/UCovBTRG5E9GqrVKxFC2z1etMhgBiKcFj0IYB0EdSu
+	 Kf44e8FTJcIIH+nYBvMDjWf5K3S526AULXjPwA1V44Ah/V6QdXA248Vq1IXa61ioQZWa/
+	 CoI//uqercTj7nA6EUHMnsM0rY5W8ePsfX5By7hfp4cDk37RRgplE1Gpx/kqDBrUnRjsh
+	 ZEusPzsqxR3/+4+mWE05LQs+IAksyBapKKGMKqs7/wV7+JADOootGKSc0+YozzGg10QQW
+	 2ZlZWkoovtw7RoirlGJ6RdHALtvxglhqZRSnv8fO7FTl/eSxfmOlEF6C22Uk9UhAexA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796784400;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
+	b=oEJ2lZ16pH6Jek/sSmOwm96dwCN91TFnXK2TOMT7oX1eLc9LfD9lkmEivAdoFYGZ2SK5
+	 ORD2TbTW09WbpOBSZiThfr+BahQfWx/Rt9h70UiX5RK7xjw+3Jkg6Yd93GnOHH+hWLctK
+	 EStMSrPdhkC1NhwCCh2dDskunQPqpj9DQd9HmSbwf8ueB+wkgTl+Zv70tqnfwtcc+zgys
+	 MDlOp10KkYmt8Sdw2E880/Uo8NyFI3ibA1ArEz2pVpEAhF6Sq4d7m0BIr/ez73ml6jRfy
+	 0dWc0wW4keFO/s/HJKCvC+H+aGYXunLMY9lKCsfyVoyOXDO2tZusShiS37RkBnEQ7oQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E93606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:45:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E93606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BqQqpu47
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f046b0adc0so3415035ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:45:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796784356; x=1797389156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OOq9JB+w+5WRzqB0eAK5CMkmPNKRaFIa9AR8m+38UVU=;
-        b=BqQqpu47yamljwSD7GWEu5WUwMASY6nl3wlPbOKAC8JP7W89bejjUfPU6YTDVe1Bhx
-         +WCdwMagf7EYLNemgrz37aFf+nqvgHpo4pg/+9YHITy+Rd1RYp2iw0jCg6UYrRNQ2anx
-         7aVfrUe32czJZZSkMhSCzRobeOyBgJmq7zzr91eRgoRYgWgponFI9cKLwYhi+34KNz7F
-         38VnpRdGtjj3jqbb12M3ooSBLlynTdFFrd5DxkCyHDd8Wp425mAJQhachJ897keVqVln
-         tGJLogeZDf6la/ndeMkwAEiaFxk4epppG4uGw3UD5WwSSyw+/aresSAh91VMzx3A+LjJ
-         d/UQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796784356; x=1797389156;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OOq9JB+w+5WRzqB0eAK5CMkmPNKRaFIa9AR8m+38UVU=;
-        b=uPWMFUehO+6TetFEBpGtVsz7whBWYZivBun/Bp03WurVQrejGnvDRmccStcF9rlriq
-         BgymXvhiRRKenV95EU6I8LFU6ZgOrVX/nBy76aQQenl01mpxm16z0QWlzH8VwRl3A2eo
-         +kPVPSuT5OqSKa0txKuGQuuaC92N3ynSTaGoXg9yB14HupR4wVAM4fLJLYfx3/ScZYDC
-         MNAUgY2Mv7zG161KvY5Gqv9155RTzPrCifhDVoHafQcXidOsIFO0rYyscMDEY8sTUHVi
-         zsjkZW808ry6PfBFwn/Wxg1lfDd222xCiwWSU6R2CA7nRnMoiDufqU3+HUMfCqoR2P4M
-         q9qg==
-X-Forwarded-Encrypted: i=1; AL+hErGCN+FNXKq64F9kkFLNN5ZTsqvm0ZON7m7lCw99FY3VqQ0gVfuPWTaH6bk8SI+nvwV6eP54emqZnt+XS2Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmv1xiOPJrRWSzbVbHOVWKZkr3HgTs3jjH7dvRfmUcEFtC/TmD
-	U0IGLBCRVhDyby93iOpZOxcSVlsuNxbmSPAxrzVOXj8WbeQRqfOerrcx
-X-Gm-Gg: AZFdTZeD1zpfy70HThMxOQvnA1CLxjW4wzs17hQb0bKrK5VcXFRHc/FVekk+LqgTUqK
-	stakjBgtYqrZ3KYtaPUN2jhAJyHtcQukUC1MEmAkMYdqPoGqMENmDYdpBSA9UZx9q3kwvAMhHWd
-	ZvEhVXL2iKJNtYavOI+gp0LvI1VPqyo5dBhEcnnbhXCM3noDgi60J+1tEHtKvQA0VrLXs6KsFTx
-	17xxelKoY9w4fztac8Wr6XjBz9O3caLhqnLp4zqjBzK0HrrvETpI5W/7yiuy5LCxnV6A9Td1j6M
-	XwmwKAHbeOeZOWsmu4ERASZ2fpp2AmYqgkV6enqXSE0DJXDoU2fsn46Sl4fFOvuJcUnoPi/pw7H
-	+dzt1Zy4XetUL6/w302x1eOZ42F3MCV3niiFV1S4U00hT4mWDsbC5B7+p9eaqKIHSMwd58aY4LP
-	ziWicCvvTy4Y9w1r1i03qUeOfcJxTRhbQukFFkpRutPFqHYNp7Sqa9yi1qNn7G33H9ki2Morimq
-	Da6gS5SZOT+Sel2t+9qCXe/a3MgBjot7YFh4eZVcFDcAmH+NyHXoowTaI9t6ETBwgkklErXM9pN
-	uCQIvKWkpqY6UYCZ7aWWIHv1UBJZDDCb1gwe68k6LqjNP40mpVmIVEvB/M4=
-X-Received: by 2002:a17:903:324d:b0:2e8:3d48:4d80 with SMTP id d9443c01a7336-2f42c436158mr12878105ad.45.1796784356056;
-        Tue, 08 Dec 2026 18:45:56 -0800 (PST)
-Received: from drobotics-thinkpad-t14p-gen-1.. ([183.243.208.134])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5c64sm5508345ad.29.2026.12.08.18.45.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 18:45:55 -0800 (PST)
-From: Baineng Shou <shoubaineng@gmail.com>
-To: vkoul@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: Eugeniy.Paltsev@synopsys.com,
-	Frank.Li@kernel.org,
-	dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baineng Shou <shoubaineng@gmail.com>
-Subject: [PATCH v2 2/2] dmaengine: dw-axi-dmac: configure memcpy outstanding requests via DT
-Date: Wed,  9 Dec 2026 10:45:35 +0800
-Message-Id: <20261209024535.1817372-3-shoubaineng@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209024535.1817372-1-shoubaineng@gmail.com>
-References: <20261209024535.1817372-1-shoubaineng@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 07A751F0092B;
+	Wed,  9 Dec 2026 02:46:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796784400;
+	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=B+7hh7GIFvT2KPdGOrFGfVWSZsefGEzoGZ/4KeeIsULWrpK4h5ZqnPN9ogH4kU+Ru
+	 d+2L4/kb5mDL+4ReTvaVu1bWLMyfVU4qxaVl8dyu/9bPYeXxj5JVsO/uujWkrby5YV
+	 qihxuxODq8jplSNhC8KpKz5Ot7z91T3c3W0waUK0Ejbdgy0j9GRxFpvr/Qm8YdRWxY
+	 7zhcdjtbsw99xvc1QQ8jgNFcnehmDZbHLl4q+mIO4vz96kD12HEnYB7pS5Bvk3aY9U
+	 XljnYq2lHpetMQDS8WI5hHpBBI1QgXhT3P0+qxBKhDpniL64y8u772fJ40zEnxdy+R
+	 CDEk4uMhrLGxA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 53E08516C0;
+	Wed,  9 Dec 2026 02:46:39 +0000 (UTC)
+From: Anubhav Gupta via B4 Relay <devnull+anubhav.gupta.rubrik.com@kernel.org>
+Date: Wed, 09 Dec 2026 02:46:39 +0000
+Subject: [PATCH] serial: 8250: always disable IRQ during UART_BUG_TXEN
+ startup test
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,79 +83,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-fix-uart-bug-txen-race-v1-1-4a900343d70a@rubrik.com>
+X-B4-Tracking: v=1; b=H4sIAA7BGGsC/yXMQQqDMBCF4avIrDtgpiKtV5EukjjR6SKVSVIE8
+ e5NdfnBe/8OiVU4wdDsoPyVJJ9YYW4N+MXGmVGmaqCWekPtHYNsWKxmdGXGvHFEtZ7RuGeYQvc
+ g8g7qeVWuyzM8vi6n4t7s878Gx/EDG/PXlHoAAAA=
+X-Change-ID: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Peng Zhang <zhangpeng.00@bytedance.com>, stable@vger.kernel.org, 
+ Anubhav Gupta <anubhav.gupta@rubrik.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796784399; l=4274;
+ i=anubhav.gupta@rubrik.com; s=20261203; h=from:subject:message-id;
+ bh=35ap8SwDvYKwhE0h34xa7pKHZjGIqGVmZ1th4hekwgk=;
+ b=DXEev/XwTqMmHa23c6wAC7wjhoI9qZ6kiyOU/ofSmAtScjFxpgpDJWyua3pXM7C+VZlMpdXx4
+ 2pos0YJa/D/B9Sd72oWx+U7jTAjN4w2SVWpjiJI/tMXIZ1I6unfPlRg
+X-Developer-Key: i=anubhav.gupta@rubrik.com; a=ed25519;
+ pk=SrvaJv28vz+1w046msUeF6SgDLZ6dshk9u9HNx0hy6g=
+X-Endpoint-Received: by B4 Relay for anubhav.gupta@rubrik.com/20261203 with
+ auth_id=1730
+X-Original-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
+Reply-To: anubhav.gupta@rubrik.com
+Content-Transfer-Encoding: 7bit
 
-Read the snps,axi-max-outstanding-requests property and program the
-CHx_CFG SRC/DST_OSR_LMT fields for memory-to-memory transfers.
-Peripheral transfers keep the reset limit of one.
+From: Anubhav Gupta <anubhav.gupta@rubrik.com>
 
-X5 DSP DMA (405 MHz, 128-bit), 4,096,000-byte copies on channel 1:
-  outstanding=1: 1175.693 MB/s
-  outstanding=8: 2960.436 MB/s (+151.8%)
+Commit 039d4926379b ("serial: 8250: Toggle IER bits on only after irq
+has been set up") ensured port->irq is registered and enabled before
+serial8250_do_startup() runs its hardware self-tests. Commit
+24b98e8664e1 ("serial: 8250: always disable IRQ during THRE test")
+subsequently added unconditional disable_irq(port->irq) / enable_irq()
+around serial8250_THRE_test() because the live interrupt handler races
+with the test's UART_IIR reads on SMP systems.
 
-Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
+However, the second startup self-test immediately below it --
+serial8250_iir_txen_test(), called from serial8250_initialize() --
+toggles UART_IER_THRI and reads UART_IIR in the exact same way without
+disabling port->irq:
+
+	serial_port_out(port, UART_IER, UART_IER_THRI);
+	lsr_temt = serial_port_in(port, UART_LSR) & UART_LSR_TEMT;
+	iir_noint = serial_port_in(port, UART_IIR) & UART_IIR_NO_INT;
+	serial_port_out(port, UART_IER, 0);
+
+guard(uart_port_lock_irqsave)(port) only disables interrupts on the CPU
+calling open(), while serial8250_default_handle_irq() on the IRQ-owning
+CPU reads UART_IIR before acquiring port->lock:
+
+	iir = serial_port_in(port, UART_IIR);
+	return serial8250_handle_irq(port, iir);
+
+When open() runs on a CPU other than the IRQ owner, enabling
+UART_IER_THRI legitimately asserts THRE and fires port->irq. If the
+IRQ-owning CPU executes its lockless serial_port_in(port, UART_IIR)
+before the startup CPU reads UART_IIR, that read clears the pending
+THRE interrupt in hardware (0xc2 -> 0xc1). The startup CPU then reads
+UART_IIR_NO_INT (0xc1) with UART_LSR_TEMT (0x60) and falsely sets
+up->bugs |= UART_BUG_TXEN for the remainder of the boot.
+
+While spurious UART_BUG_THRE merely arms a backup timer, spurious
+UART_BUG_TXEN is fatal on Supermicro X11DPT-B servers with an Aspeed
+AST2500 eSPI virtual UART (ttyS1, 0x2f8, IRQ 3): writing THR before
+UART_IIR is read (~1.04% of write-first bursts: 1,872 stalls across
+300,000 Workaround-Mode bursts, 100% with internal IIR=0xc2 pending, vs.
+0 / 150,000 stalls in normal read-first mode) leaves the edge-triggered
+eSPI Virtual Wire stuck HIGH, permanently silencing IRQ 3 and blocking
+PID 1 once the 4 KB console xmit buffer fills.
+
+Empirical hardware verification on Supermicro X11DPT-B / AST2500:
+  - Startup probe (different CPU, IRQ 3 enabled): 146 / 10,000 (1.46%)
+  - Startup probe (same CPU as IRQ 3):              0 / 10,000 (0.000%)
+  - Startup probe (with IRQ 3 disabled):            0 / 30,000 (0.000%)
+  - Full OS reboots (unpatched, bugs=0x0):          0 /  6,026 hangs
+  - Full OS reboots (bugs=0x2, natural + forced):  79 /    136 hangs
+  - Full OS reboots (patched, warm + cold soak):    0 / 10,118 hangs
+    and 0 / 10,118 false UART_BUG_TXEN flags (7,107 warm + 3,011 cold).
+
+Disable port->irq around the scoped_guard(uart_port_lock_irqsave, port)
+block in serial8250_initialize(), matching serial8250_THRE_test() in
+sleepable open() context.
+
+Fixes: 039d4926379b ("serial: 8250: Toggle IER bits on only after irq has been set up")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anubhav Gupta <anubhav.gupta@rubrik.com>
 ---
- drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 16 ++++++++++++++++
- drivers/dma/dw-axi-dmac/dw-axi-dmac.h          |  5 +++++
- 2 files changed, 21 insertions(+)
+ drivers/tty/serial/8250/8250_port.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-index 940b196b69d1..04d50ebf2203 100644
---- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-+++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-@@ -122,6 +122,12 @@ static inline void axi_chan_config_write(struct axi_dma_chan *chan,
- 			 FIELD_PREP(CH_CFG2_H_HS_SEL_DST, config->hs_sel_dst) |
- 			 FIELD_PREP(CH_CFG2_H_PRIORITY, config->prior);
- 	}
-+	if (chan->direction == DMA_MEM_TO_MEM) {
-+		u32 osr = chan->chip->dw->hdata->axi_rw_osr_lmt;
-+
-+		cfg_hi |= FIELD_PREP(CH_CFG_H_SRC_OSR_LMT, osr) |
-+			  FIELD_PREP(CH_CFG_H_DST_OSR_LMT, osr);
-+	}
- 	axi_chan_iowrite32(chan, CH_CFG_L, cfg_lo);
- 	axi_chan_iowrite32(chan, CH_CFG_H, cfg_hi);
- }
-@@ -1446,6 +1452,16 @@ static int parse_device_properties(struct axi_dma_chip *chip)
- 		chip->dw->hdata->axi_rw_burst_len = tmp;
- 	}
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 36b2b0a2c0..7a5b5fd92a 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2319,11 +2319,18 @@ static void serial8250_iir_txen_test(struct uart_port *port)
  
-+	if (device_property_present(dev, "snps,axi-max-outstanding-requests")) {
-+		ret = device_property_read_u32(dev, "snps,axi-max-outstanding-requests", &tmp);
-+		if (ret)
-+			return ret;
-+		if (!tmp || tmp > FIELD_MAX(CH_CFG_H_SRC_OSR_LMT) + 1)
-+			return -EINVAL;
+ static void serial8250_initialize(struct uart_port *port)
+ {
+-	guard(uart_port_lock_irqsave)(port);
+-	serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
++	if (port->irq)
++		disable_irq(port->irq);
 +
-+		chip->dw->hdata->axi_rw_osr_lmt = tmp - 1;
++	scoped_guard(uart_port_lock_irqsave, port) {
++		serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
++
++		serial8250_init_mctrl(port);
++		serial8250_iir_txen_test(port);
 +	}
-+
- 	return 0;
+ 
+-	serial8250_init_mctrl(port);
+-	serial8250_iir_txen_test(port);
++	if (port->irq)
++		enable_irq(port->irq);
  }
  
-diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-index d8dd07efe60f..518016f96e86 100644
---- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-+++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-@@ -30,6 +30,8 @@ struct dw_axi_dma_hcfg {
- 	u32	priority[DMAC_MAX_CHANNELS];
- 	/* maximum supported axi burst length */
- 	u32	axi_rw_burst_len;
-+	/* Memcpy outstanding request limit, encoded as count minus one. */
-+	u32	axi_rw_osr_lmt;
- 	/* Register map for DMAX_NUM_CHANNELS <= 8 */
- 	bool	reg_map_8_channels;
- 	bool	restrict_axi_burst_len;
-@@ -287,6 +289,9 @@ enum {
- 	DWAXIDMAC_HS_SEL_SW
- };
- 
-+/* Outstanding limit fields are shared by CH_CFG and CH_CFG2. */
-+#define CH_CFG_H_SRC_OSR_LMT		GENMASK(26, 23)
-+#define CH_CFG_H_DST_OSR_LMT		GENMASK(30, 27)
- #define CH_CFG_H_TT_FC			GENMASK(2, 0)
- enum {
- 	DWAXIDMAC_TT_FC_MEM_TO_MEM_DMAC	= 0,
--- 
-2.34.1
+ int serial8250_do_startup(struct uart_port *port)
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
+
+Best regards,
+--  
+Anubhav Gupta <anubhav.gupta@rubrik.com>
+
 
