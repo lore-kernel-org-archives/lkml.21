@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796831673;
-	b=LZuk/K5hoLlp1ZY48rhnHqCy89SCmXhSZiNCmoUnKJfggWbgOUBpQkFlTHxucsJWLTCB
-	 ihUND/EbZaeoKUwyadvf7/FyX4sJqO4JS/Zdflyuvd4f9u0KvU5n0IQYyHlUr1h+6fjj0
-	 wc7eoNIKdN14LLz2Yu41wMXoAoBJeDxdnuKwpSnC+cjJGdtL34kiNPmqXbuO1T8tBaYaR
-	 +I1OhUdn3wm1Ev4uL9b064yrVlavdoyAFpELHtl9QGDKUYIBqbluwdubEPHw/uYoagCkM
-	 VQ1Q52VYnVkTnwYIAzUecb6oMiLq0JG1POwpy8g8uMYCk7noXekIqEz3NOL24yRO18A==
+	t=1796831686;
+	b=TtoCRG+QHToxcJBPTXNVVia+8WeJfWCaFPqCp6btutPnw8YZhj+/D1zPBW+QMBw47XMi
+	 34epZO9BY4hHhyyldD8DrOsHkS33TPeFeVdcCVHPJJdevC4Ge9Nlzt3nFpkxRLmRrcmcv
+	 P6eQR054SMVB6xiaTqxpMfd1e//JY4O3TbC0llOXbVOXRvpDEMTDpfVPiCBHyYZI5D6Yr
+	 oyKcJJ5K12cLknXwj+JrYWr6QWYloRyAEbpa4HcB7eq3DtJuVYrefJVHsWIqW3ZijiHMa
+	 aD0ifWYgUycHMnKOMjSdgr0IYW3bx368VrNb9E0PQdH37mRXLjaWWesY0LeM2rnfgFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831686;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Dh8HJJVBoBi2iUQOOD1nbtbNSBmQdQJaiYrn/pQkTNE=;
-	b=XYn10lCAv+QtUaJ/KIJ13W5FyGIpYb9/wmcYlcmrG9FvEzuBLnoDxWt5J45POAxf3de6
-	 Ub/ITJoR5/VGX7ZaeMIzpOgGEwcH6/c7PYqkg7uijy0reuQeQmOPazGUkR+a4ArZvV5ch
-	 tTHyBrGDMbGFpjFvyXQ0DoySBUVfKwVsJsoRdc88vytZ362eyz22HJNc9HEvYTQdaTImT
-	 Sy9A2D/cHKlfAdynJnJZBXR10m1DRx2Va10DuoEAxpkqPfvRbOMBm6Wu6Aa6ynqVaoZzv
-	 /GnHUENX9o6+6GocYYg3VGUFAdLgd5Ikxt/NdHHNVLjqcwYP9T6KsONOouRP1Vn3U2Q==
+	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
+	b=ZtE92HkNj0fxX/KhfIgAYBvtsI3rVH3HAAEbssyacC6t4Gptb6ndRHwohbqqARYBhMLq
+	 P3ffIlcB60DZHSKyNAyqOtJquofN6ToxJrlwv5UrbMFXOQP6ECzec+HVKxonaNgWL8uUk
+	 3jaFCs4kWBfWHBDAaThieX22+94XEELpBJ8eBKXOX0znTwY3Xd7JRxsx9tHMKAFb2mrHi
+	 u01bXf6elL3CTFgNwZqxoadPBtYFtzt/V/Cc2a+L1BkS0mYGZKxolsYqGAQxObo4bbwPo
+	 3VehnilJgou2/DblpmtK6/trSU3/URtXil75/x324xTFRpAcAikDOeM4Qn6M7l+PQ6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keAVmCp1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTt+wNL3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AB2606A33E;
-	Wed,  9 Dec 2026 15:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4C1606A336;
+	Wed,  9 Dec 2026 15:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keAVmCp1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTt+wNL3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796831672;
-	b=Sbh4iWu7n/xctsg30x9LbBirwHvR172P181kruhb5o52cAuVxwd1fv9VJTnttBZQaxGC
-	 zmHUK7KTGmER7UBDXtqDiMLNsVTnznqM7wFtmxWwr3SpyfNZtdlqrJMf4058xNvmFHYvs
-	 jIdPUSk41lQFuxdXTxIzewt4YZyrbhNqufZyCt7ILiFghXp5FqUroUALMP+TkLyqM4heQ
-	 h8INK6aS8PeHHniUH4CzSB1FUmEYSxWtSi6rhx6qgfjQdItlSGPN8ExhguHSI90FJ1ZHg
-	 VZC7YLS3weFbCgO6qz3ZA/Cm3RofvPPaOQm7MkIDIy24GWs+/V+jnybVXlB6LH7Tx/w==
+	t=1796831686;
+	b=lZrzB3m/K6tR61JCfbPzYazrgutFPDcDJ5lnIR7d+wW8c4dD34d8Xuluk7/2DqkF2I/N
+	 2LuYtiiFAVbmYpOD28UieS/mA+Wqr2HyWqlNqJ/8bvJbl3viuntMCK/D8y80OoXvnuT86
+	 DbDZ0D/xUBmECNguNVaOGUzuylE9ZE/ES0yhCTcLF0Yram/RkRTdSYmjUiam8zIUb61O/
+	 9vKiEiyOI3KrQwbA5P+EMD+G0pi42o0Mrh+K5KKhW1FNIIxqTeLYXeFUWjb0c1SziMT7x
+	 RoRkegHyU8l1tMEIaJyxBdN24rwXkMbXQFHFNhJWg31RrGj0DNuvYmGfkXfAs2ucRCA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796831672;
+	c=relaxed/relaxed; t=1796831686;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Dh8HJJVBoBi2iUQOOD1nbtbNSBmQdQJaiYrn/pQkTNE=;
-	b=iBUWekzFB6IvJ+juT+RfSA0qDpDrEA2Fmg07YXXL6tB0LXcTznlLFkFeFXfVGN3s4chK
-	 kZYfpcrwwoPoST7RbJpMWzKgGNmkvE7/1f9yntqhmfSdRLUF68xyy4kFnyxNlA4lgqnR8
-	 2uY8MrF4sCvaK8AclO1ZXE+1BpIF28bNTMBQV7fC/ZM77/ZUn3cbcKHlKs+dtj+XVCK9C
-	 iNO+4JT06+pc4SVaLTNnSXKS96ycL5RIljAhOEcI4wEhqWWTAIznWqFh6Yq0rZQIV+M7M
-	 ssF32phGmywFlZlZIWxI8Ci3XFDnU6KbmTybpEB1M/Mt24Lre9+Cm3DJZT0i7ir09FA==
+	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
+	b=QD3lgNJcpkJr7hjYuzmZv8wmfK5ttsjIUN0Zz5n+AZfdnZSVEoqecmlEd7GLmpXAWHcy
+	 axdGHRWeI+GsNowjKSG0cCNy/Uof1215ivn804bUlW2nsePFEo4TMTz3UrcwYgnF2ItOM
+	 YaSXGBh4U5LSsPIsVkus7K3rTV1ldOFQ31MMfKnO8ios91kuSgJHXwJ0NthvVj9j47AG3
+	 T7cdHwnHMqjpnGnmDNw9DO4THXtbD5IaiG0e8s7sm73bnB4nJK6VOrjY+AlwnTCN3JCoM
+	 DcsYBNFcUzH6+X4KL0egRVxMYSxt1xpx64iq6U2a9YBWi0j6PDg3T4uyHQLPt1LsqCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 54C411F00A11;
-	Wed,  9 Dec 2026 15:54:30 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D7BFF1F00A07;
+	Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831672;
-	bh=Dh8HJJVBoBi2iUQOOD1nbtbNSBmQdQJaiYrn/pQkTNE=;
+	s=k20260515; t=1796831686;
+	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=keAVmCp1jf1c4Ard+Dc0F+vr+gw8Y76XCoA8vC5Mx02ZUrIfGcy5rQLVfEVVTBKUo
-	 1oKJ5E65OdoSXGfMRbgoXyFHhY2jtZhPIlQ44x4VquZFDDp0HGqv7GJhO0XKtbUQtJ
-	 +I1fwsPBtuDNr1er5/oAXqmP2iwrxHrFVRW2kbPmitwDX+G34dgSYnBZcxxuRwMaLU
-	 /M5MWegx1nmAyvauZeSLEe5Q0RRnARlHsJXb1OeyX/9PPbspXwe3HyHzYeHagqv5Ma
-	 2xqMp7qnghdx6WH6V8txM6nd1E9qRBt3+I0CJsTnxG4A+iVY0MwRsW1bb8N7s/9mzF
-	 h5I1u9yyyeUKw==
+	b=XTt+wNL3yVy31QaEG8fZGsNrsrplRKYNuXohsxMihD1d3GeTaVh7Iv+gGpYhZoH20
+	 a+hDrj2PZVxwEHYnH4eRXwYGljjGXVtjz4nX/1A8r1kghdqoDDkD3pCdDKmPgt/Fc5
+	 AEfucjd2We1VKt9EaoyhXRam9sc4ziX3IrGWTsNUGZh6L97u11EQ4KAdEftI8QwMdx
+	 TZWI1BiJB9eOa/7G2sQtnyPYSjZwsKgbBBwhX/iMqOjaSFST8Z8nRSTQOF+LAbIMel
+	 zlu/z20EBHfdxbPDwLxsjD8Iv8HnujkCpt/9FuolyOLeRidkXCvlevpg/OsiLSc/6E
+	 0vAPqo7N+xv3g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D5CC351A1B;
-	Wed,  9 Dec 2026 15:54:29 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:54:27 +0000
-Subject: [PATCH RFC net-next v2 3/3] net: ethernet: mtk_eth_soc: expose the
- MT7620 CPU GDM1 counters
+	by lkml.kernel.org (Postfix) with ESMTP id 6C4A551A1F;
+	Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Wed, 09 Dec 2026 16:54:41 +0100
+Subject: [PATCH 2/2] drm/panel: Add Renesas R63350 MIPI-DSI panel driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,267 +83,363 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mt7620-ethernet-rfc-20261208-v2-3-e714c1853dd7@gmail.com>
-References: <20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com>
-In-Reply-To: <20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com>
-To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+Message-Id: <20261209-renesas-r63350-panel-v1-2-7b15fc57c50d@proton.me>
+References: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
+In-Reply-To: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Russell King <linux@armlinux.org.uk>
-Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+ Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831668; l=8487;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=Z6LAW3GTQ7PW1L0ruE9IyfZU9uF/phvbHM+3HDZwLPs=;
- b=HU1Y0C3ngBrqF1302ZTWuxBrRpX53QKXt8mPFEN7KjgML8mGsF5u3RinhIwZT0za62jaItyg8
- VbZZBYaOg3XCMmORrgWXFc8UHSbelesvrkuoJiCM+sOBnh7IFODZstG
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831680; l=10696;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=9RcUo43gzROv6f3ZtQAjFhrikS3Dx3DrVBnRmJEyhqA=;
+ b=8dwhAUO5ShgM8Ay7pqsj9hp/eoGMIpJ0i1KVivF4hkiC6VXXpYZpJ60+vgbx5L57qlRgClJlH
+ 5njKTiAhg7nCHXZ80PjZ0aemR2/NdRh6hwQ+o4dIrLd1t8SUsaIM2+t
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 Content-Transfer-Encoding: 7bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+From: Devon Openheim <devopenm@proton.me>
 
-The MT7620 conduit only reports software interface counters. Its CPU
-GDM1 MIB uses different offsets from NETSYS, so the generic hardware
-statistics path would read unrelated registers, and the switch port MIB
-does not account for frames the frame engine drops for checksum or
-length errors.
+Add a driver for Renesas R63350-based MIPI-DSI panels, starting
+with the 1080x1920 Tianma panel found in the Motorola Moto G5S
+(motorola,montana-r63350-tianma).
 
-Add the twelve CPU GDM1 counters to ethtool: bytes, packets, TX skips
-and collisions, RX overflow, FCS, length and checksum errors, and flow
-control frames. The rtnetlink counters stay in software.
+The initialization sequence is based on vendor device tree data
+for this panel. The panel uses four DSI lanes in video burst mode
+with a 1.8V I/O supply (vddio) and positive/negative analog
+supplies (vsp/vsn).
 
-The registers are 32 bits wide and clear on read. Accumulate them in
-the existing 64-bit statistics under the statistics lock, poll them
-once per second while the conduit is open, and serialise ethtool reads
-with that worker. Cancel the worker before DMA is shut down, drain the
-counters on close and before a forced frame engine reset, and return
-the cached totals while the interface is down or resetting.
-
-Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_20121101.pdf
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 99 +++++++++++++++++++++++++----
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  1 +
- 2 files changed, 86 insertions(+), 14 deletions(-)
+ MAINTAINERS                                  |   1 +
+ drivers/gpu/drm/panel/Kconfig                |  13 ++
+ drivers/gpu/drm/panel/Makefile               |   1 +
+ drivers/gpu/drm/panel/panel-renesas-r63350.c | 255 +++++++++++++++++++++++++++
+ 4 files changed, 270 insertions(+)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 742a63101b58..eb3119efa109 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -267,6 +267,28 @@ static const struct mtk_ethtool_stats {
- 	MTK_ETHTOOL_XDP_STAT(tx_xdp_xmit_errors),
- };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2c38ad8dc..fb16e80e7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8660,6 +8660,7 @@ DRM DRIVER FOR RENESAS R63350 PANELS
+ M:	Devon Openheim <devopenm@proton.me>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
++F:	drivers/gpu/drm/panel/panel-renesas-r63350.c
  
-+#define MT7620_MIB_STAT(x, reg) \
-+	{ #x, offsetof(struct mtk_hw_stats, x) / sizeof(u64), reg }
+ DRM DRIVER FOR SAMSUNG DB7430 PANELS
+ M:	Linus Walleij <linusw@kernel.org>
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 7a520b4d6..78aa9919d 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -903,6 +903,19 @@ config DRM_PANEL_RENESAS_R61307
+ 	  This panel controller can be found in LG Optimus Vu P895 smartphone
+ 	  in combination with LCD panel.
+ 
++config DRM_PANEL_RENESAS_R63350
++	tristate "Renesas R63350 DSI video mode panel"
++	depends on OF
++	depends on DRM_MIPI_DSI
++	depends on BACKLIGHT_CLASS_DEVICE
++	help
++	  Say Y here if you want to enable support for Renesas R63350-based
++	  MIPI-DSI panels, such as the Tianma panel found in the Motorola
++	  Moto G5S (Montana).
++	  The panel has a 1080x1920 resolution and uses 24 bit RGB per
++	  pixel. It uses four DSI lanes in video burst mode with a 1.8V
++	  I/O supply and positive/negative analog supplies.
 +
-+static const struct {
-+	char str[ETH_GSTRING_LEN];
-+	u16 offset;
-+	u16 reg;
-+} mt7620_mib[] = {
-+	MT7620_MIB_STAT(tx_bytes, 0x00),
-+	MT7620_MIB_STAT(tx_packets, 0x04),
-+	MT7620_MIB_STAT(tx_skip, 0x08),
-+	MT7620_MIB_STAT(tx_collisions, 0x0c),
-+	MT7620_MIB_STAT(rx_bytes, 0x20),
-+	MT7620_MIB_STAT(rx_packets, 0x24),
-+	MT7620_MIB_STAT(rx_overflow, 0x28),
-+	MT7620_MIB_STAT(rx_fcs_errors, 0x2c),
-+	MT7620_MIB_STAT(rx_short_errors, 0x30),
-+	MT7620_MIB_STAT(rx_long_errors, 0x34),
-+	MT7620_MIB_STAT(rx_checksum_errors, 0x38),
-+	MT7620_MIB_STAT(rx_flow_control_packets, 0x3c),
+ config DRM_PANEL_RENESAS_R63419
+ 	tristate "Renesas R63419 dual-DSI video mode panels"
+ 	depends on OF && GPIOLIB
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index da5175909..8679dfa3a 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -87,6 +87,7 @@ obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM692E5) += panel-raydium-rm692e5.o
+ obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM69220) += panel-raydium-rm69220.o
+ obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM69380) += panel-raydium-rm69380.o
+ obj-$(CONFIG_DRM_PANEL_RENESAS_R61307) += panel-renesas-r61307.o
++obj-$(CONFIG_DRM_PANEL_RENESAS_R63350) += panel-renesas-r63350.o
+ obj-$(CONFIG_DRM_PANEL_RENESAS_R63419) += panel-renesas-r63419.o
+ obj-$(CONFIG_DRM_PANEL_RENESAS_R69328) += panel-renesas-r69328.o
+ obj-$(CONFIG_DRM_PANEL_RONBO_RB070D30) += panel-ronbo-rb070d30.o
+diff --git a/drivers/gpu/drm/panel/panel-renesas-r63350.c b/drivers/gpu/drm/panel/panel-renesas-r63350.c
+new file mode 100644
+index 000000000..9e7295730
+--- /dev/null
++++ b/drivers/gpu/drm/panel/panel-renesas-r63350.c
+@@ -0,0 +1,255 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * DRM driver for Renesas R63350 based MIPI-DSI panels
++ *
++ * Copyright (c) 2026 Devon Openheim <devopenm@proton.me>
++ *
++ * Based on vendor device tree data.
++ */
++
++#include <linux/delay.h>
++#include <linux/device-id/of.h>
++#include <linux/gpio/consumer.h>
++#include <linux/module.h>
++#include <linux/property.h>
++#include <linux/regulator/consumer.h>
++
++#include <video/mipi_display.h>
++
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_panel.h>
++#include <drm/drm_probe_helper.h>
++
++struct r63350_panel_desc {
++	const struct drm_display_mode *mode;
++	unsigned int lanes;
++	enum mipi_dsi_pixel_format format;
++	unsigned long mode_flags;
++	void (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx);
 +};
 +
- static const char * const mtk_clks_source_name[] = {
- 	"ethif",
- 	"sgmiitop",
-@@ -1187,15 +1209,18 @@ void mtk_stats_update_mac(struct mtk_mac *mac)
- 	struct mtk_hw_stats *hw_stats = mac->hw_stats;
- 	struct mtk_eth *eth = mac->hw;
- 
--	/* MT7620 uses a different MIB layout. The conduit keeps software
--	 * netdev counters.
--	 */
--	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
--		return;
--
- 	u64_stats_update_begin(&hw_stats->syncp);
- 
--	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		u64 *data = (u64 *)hw_stats;
-+		int i;
++struct r63350_panel {
++	struct drm_panel panel;
++	struct mipi_dsi_device *dsi;
++	const struct r63350_panel_desc *desc;
++	struct regulator_bulk_data *supplies;
++	struct gpio_desc *reset_gpio;
++};
 +
-+		/* Read the CPU GDM1 clear-on-read counters. */
-+		for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
-+			data[mt7620_mib[i].offset] +=
-+				mtk_r32(eth, eth->soc->reg_map->gdm1_cnt +
-+					mt7620_mib[i].reg);
-+	} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
- 		hw_stats->tx_packets += mtk_r32(mac->hw, MT7628_SDM_TPCNT);
- 		hw_stats->tx_bytes += mtk_r32(mac->hw, MT7628_SDM_TBCNT);
- 		hw_stats->rx_packets += mtk_r32(mac->hw, MT7628_SDM_RPCNT);
-@@ -1270,6 +1295,24 @@ static void mtk_stats_update(struct mtk_eth *eth)
- 	}
- }
- 
-+static void mt7620_stats_read(struct mtk_eth *eth)
++static const struct regulator_bulk_data r63350_supplies[] = {
++	{ .supply = "vddio" },
++	{ .supply = "vsp" },
++	{ .supply = "vsn" },
++};
++
++static inline struct r63350_panel *to_r63350_panel(struct drm_panel *panel)
 +{
-+	struct mtk_hw_stats *stats = eth->mac[0]->hw_stats;
-+
-+	spin_lock_bh(&stats->stats_lock);
-+	mtk_stats_update_mac(eth->mac[0]);
-+	spin_unlock_bh(&stats->stats_lock);
++	return container_of_const(panel, struct r63350_panel, panel);
 +}
 +
-+static void mt7620_stats_poll(struct work_struct *work)
++static void r63350_reset(struct r63350_panel *ctx)
 +{
-+	struct mtk_eth *eth = container_of(work, struct mtk_eth,
-+					 mt7620_stats_work.work);
-+
-+	mt7620_stats_read(eth);
-+	schedule_delayed_work(&eth->mt7620_stats_work, HZ);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++	msleep(20);
 +}
 +
- static void mtk_get_stats64(struct net_device *dev,
- 			    struct rtnl_link_stats64 *storage)
- {
-@@ -3812,8 +3855,12 @@ static int mtk_open(struct net_device *dev)
- 	phylink_start(mac->phylink);
- 	netif_tx_start_all_queues(dev);
- 
--	if (mtk_is_netsys_v2_or_greater(eth) ||
--	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		schedule_delayed_work(&eth->mt7620_stats_work, HZ);
-+		return 0;
++static void motorola_montana_tianma_init_sequence(struct mipi_dsi_multi_context *dsi_ctx)
++{
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xb0, 0x00);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xd6, 0x01);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xc2,
++					 0x31, 0xf7, 0x80, 0x0a, 0x06, 0x00,
++					 0x00, 0x08);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xd3,
++					 0x1b, 0x33, 0xbb, 0xbb);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xce,
++					 0x24, 0x40, 0x49, 0x53, 0x59, 0x5e,
++					 0x63, 0x68, 0x6e, 0x74, 0x7e, 0x8a,
++					 0x98, 0xa8, 0xbb, 0xd0, 0xff, 0x04,
++					 0x00, 0x02, 0x02);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xb0, 0x03);
++	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
++	mipi_dsi_msleep(dsi_ctx, 20);
++	mipi_dsi_dcs_set_display_brightness_multi(dsi_ctx, 0x00cc);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY,
++				     0x2c);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x01);
++	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
++	mipi_dsi_msleep(dsi_ctx, 80);
++}
++
++static int r63350_on(struct r63350_panel *ctx)
++{
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++
++	ctx->desc->init_sequence(&dsi_ctx);
++
++	return dsi_ctx.accum_err;
++}
++
++static int r63350_off(struct r63350_panel *ctx)
++{
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++
++	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 20);
++	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 80);
++
++	return dsi_ctx.accum_err;
++}
++
++static int r63350_prepare(struct drm_panel *panel)
++{
++	struct r63350_panel *ctx = to_r63350_panel(panel);
++	struct device *dev = &ctx->dsi->dev;
++	int ret;
++
++	ret = regulator_bulk_enable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
++	if (ret < 0) {
++		dev_err(dev, "Failed to enable regulators: %d\n", ret);
++		return ret;
 +	}
 +
-+	if (mtk_is_netsys_v2_or_greater(eth))
- 		return 0;
- 
- 	if (mtk_uses_dsa(dev) && !eth->prog) {
-@@ -3868,6 +3915,7 @@ static void mtk_stop_dma(struct mtk_eth *eth, u32 glo_cfg)
- 		break;
- 	}
- 	if (i == 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		mt7620_stats_read(eth);
- 		reset_control_assert(eth->rst_fe);
- 		usleep_range(60, 120);
- 		reset_control_deassert(eth->rst_fe);
-@@ -3892,6 +3940,9 @@ static int mtk_stop(struct net_device *dev)
- 	if (!refcount_dec_and_test(&eth->dma_refcnt))
- 		return 0;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		cancel_delayed_work_sync(&eth->mt7620_stats_work);
++	r63350_reset(ctx);
 +
- 	for (i = 0; i < MTK_MAX_DEVS; i++)
- 		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
- 
-@@ -3907,6 +3958,9 @@ static int mtk_stop(struct net_device *dev)
- 		mtk_stop_dma(eth, eth->soc->reg_map->qdma.glo_cfg);
- 	mtk_stop_dma(eth, eth->soc->reg_map->pdma.glo_cfg);
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		mt7620_stats_read(eth);
-+
- 	mtk_dma_free(eth);
- 
- 	for (i = 0; i < ARRAY_SIZE(eth->ppe); i++)
-@@ -4754,7 +4808,7 @@ static void mtk_get_drvinfo(struct net_device *dev,
- 	strscpy(info->driver, mac->hw->dev->driver->name, sizeof(info->driver));
- 	strscpy(info->bus_info, dev_name(mac->hw->dev), sizeof(info->bus_info));
- 	info->n_stats = MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ?
--			0 : ARRAY_SIZE(mtk_ethtool_stats);
-+			ARRAY_SIZE(mt7620_mib) : ARRAY_SIZE(mtk_ethtool_stats);
- }
- 
- static u32 mtk_get_msglevel(struct net_device *dev)
-@@ -4789,8 +4843,12 @@ static void mtk_get_strings(struct net_device *dev, u32 stringset, u8 *data)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	int i;
- 
--	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		if (stringset == ETH_SS_STATS)
-+			for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
-+				ethtool_puts(&data, mt7620_mib[i].str);
- 		return;
++	ret = r63350_on(ctx);
++	if (ret < 0) {
++		dev_err(dev, "Failed to initialize panel: %d\n", ret);
++		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++		regulator_bulk_disable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
++		return ret;
 +	}
- 
- 	switch (stringset) {
- 	case ETH_SS_STATS: {
-@@ -4810,7 +4868,8 @@ static int mtk_get_sset_count(struct net_device *dev, int sset)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 
- 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
--		return sset == ETH_SS_STATS ? 0 : -EOPNOTSUPP;
-+		return sset == ETH_SS_STATS ? ARRAY_SIZE(mt7620_mib) :
-+					     -EOPNOTSUPP;
- 
- 	switch (sset) {
- 	case ETH_SS_STATS: {
-@@ -4850,9 +4909,20 @@ static void mtk_get_ethtool_stats(struct net_device *dev,
- 	unsigned int start;
- 	int i;
- 
--	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
--	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		if (netif_running(dev) && netif_device_present(dev) &&
-+		    !test_bit(MTK_RESETTING, &mac->hw->state))
-+			mt7620_stats_read(mac->hw);
 +
-+		data_src = (u64 *)hwstats;
-+		do {
-+			start = u64_stats_fetch_begin(&hwstats->syncp);
-+			for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
-+				data[i] = data_src[mt7620_mib[i].offset];
-+		} while (u64_stats_fetch_retry(&hwstats->syncp, start));
++	return 0;
++}
 +
- 		return;
-+	}
- 
- 	if (unlikely(test_bit(MTK_RESETTING, &mac->hw->state)))
- 		return;
-@@ -5371,6 +5441,7 @@ static int mtk_probe(struct platform_device *pdev)
- 	eth->rx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
- 	INIT_WORK(&eth->rx_dim.work, mtk_dim_rx);
- 	INIT_DELAYED_WORK(&eth->reset.monitor_work, mtk_hw_reset_monitor_work);
-+	INIT_DELAYED_WORK(&eth->mt7620_stats_work, mt7620_stats_poll);
- 
- 	eth->tx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
- 	INIT_WORK(&eth->tx_dim.work, mtk_dim_tx);
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 45f4b4ed877e..d33fd82cb704 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1355,6 +1355,7 @@ struct mtk_eth {
- 	struct rhashtable		flow_table;
- 
- 	struct bpf_prog			__rcu *prog;
-+	struct delayed_work		mt7620_stats_work;
- 
- 	struct {
- 		struct delayed_work monitor_work;
++static int r63350_unprepare(struct drm_panel *panel)
++{
++	struct r63350_panel *ctx = to_r63350_panel(panel);
++	struct device *dev = &ctx->dsi->dev;
++	int ret;
++
++	ret = r63350_off(ctx);
++	if (ret < 0)
++		dev_err(dev, "Failed to un-initialize panel: %d\n", ret);
++
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	regulator_bulk_disable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
++
++	return 0;
++}
++
++static const struct drm_display_mode motorola_montana_tianma_mode = {
++	.clock = (1080 + 120 + 20 + 120) * (1920 + 14 + 2 + 8) * 60 / 1000,
++	.hdisplay = 1080,
++	.hsync_start = 1080 + 120,
++	.hsync_end = 1080 + 120 + 20,
++	.htotal = 1080 + 120 + 20 + 120,
++	.vdisplay = 1920,
++	.vsync_start = 1920 + 14,
++	.vsync_end = 1920 + 14 + 2,
++	.vtotal = 1920 + 14 + 2 + 8,
++	.width_mm = 65,
++	.height_mm = 115,
++	.type = DRM_MODE_TYPE_DRIVER,
++};
++
++static int r63350_get_modes(struct drm_panel *panel,
++			    struct drm_connector *connector)
++{
++	struct r63350_panel *ctx = to_r63350_panel(panel);
++
++	return drm_connector_helper_get_modes_fixed(connector, ctx->desc->mode);
++}
++
++static const struct drm_panel_funcs r63350_panel_funcs = {
++	.prepare = r63350_prepare,
++	.unprepare = r63350_unprepare,
++	.get_modes = r63350_get_modes,
++};
++
++static int r63350_probe(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	struct r63350_panel *ctx;
++	int ret;
++
++	ctx = devm_drm_panel_alloc(dev, struct r63350_panel, panel,
++				   &r63350_panel_funcs,
++				   DRM_MODE_CONNECTOR_DSI);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	ctx->desc = device_get_match_data(dev);
++	if (!ctx->desc)
++		return -ENODEV;
++
++	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(r63350_supplies),
++					    r63350_supplies, &ctx->supplies);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to get regulators\n");
++
++	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(ctx->reset_gpio))
++		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
++				     "Failed to get reset-gpios\n");
++
++	ctx->dsi = dsi;
++
++	dsi->lanes = ctx->desc->lanes;
++	dsi->format = ctx->desc->format;
++	dsi->mode_flags = ctx->desc->mode_flags;
++
++	ctx->panel.prepare_prev_first = true;
++
++	ret = drm_panel_of_backlight(&ctx->panel);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to get backlight\n");
++
++	ret = devm_drm_panel_add(dev, &ctx->panel);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to add panel\n");
++
++	return devm_mipi_dsi_attach(dev, dsi);
++}
++
++static const struct r63350_panel_desc motorola_montana_tianma_desc = {
++	.mode = &motorola_montana_tianma_mode,
++	.lanes = 4,
++	.format = MIPI_DSI_FMT_RGB888,
++	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
++		      MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM,
++	.init_sequence = motorola_montana_tianma_init_sequence,
++};
++
++static const struct of_device_id r63350_of_match[] = {
++	{
++		.compatible = "motorola,montana-r63350-tianma",
++		.data = &motorola_montana_tianma_desc,
++	},
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, r63350_of_match);
++
++static struct mipi_dsi_driver r63350_driver = {
++	.probe = r63350_probe,
++	.driver = {
++		.name = "panel-renesas-r63350",
++		.of_match_table = r63350_of_match,
++	},
++};
++module_mipi_dsi_driver(r63350_driver);
++
++MODULE_AUTHOR("Devon Openheim <devopenm@proton.me>");
++MODULE_DESCRIPTION("Renesas R63350 MIPI-DSI panel driver");
++MODULE_LICENSE("GPL");
 
 -- 
-2.53.0
+2.56.1
 
 
