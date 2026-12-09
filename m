@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808575;
-	b=LT95/oCGnsL+b7NV4j3PA55RDNMP67ZNNytIu4Peci1JZ0L+33wcTnmEne+7qWDaSpGq
-	 Oe5DlSqL1tfbOBuw5IBQl65xxshmYtrb0jUkoBALxuKIUZ/pyaVLEigNTgCPOwziX5zUz
-	 8of1XlapooX4inKoO0I7zLpB8szx1FsJpMIoWQnX1nUB0hjrLfzF4kTApPPK0IJNKWxk2
-	 i34tvfnXuhcHW+43IYLlJSVKOUULQk2ZhZo+UHO1ir7S9JvLJfZvGitSAU6fArUt9HBP1
-	 dXVawX61LdxTO1i22oln3UB98xjdDy6XwNGOaVq0dlGVJjAfbgKLWnxk7wHKWsr68Iw==
+	t=1796808582;
+	b=uCyVE/SYemRUB+IqvnW9kPh6hAHt/Jtwer2ro3qVjm0LTIyLybMR7XmJ4RKBNlg6fa3x
+	 TG0h1Fbr1xyf7RBWTmMh5Un2EsHV4y013PzUAYadECWP5WsPKIFu8A8+n6UhsUfthd5Rn
+	 duEg1QLBNix7CeJb/a3H9XvTyWwTKspESSq3iMXIh1RsNYjiHpCn2wHSliFRxSHxJylH7
+	 5IhSEEN4f3qeyv+IyQrNXzMLIWVIQtQ5aDuNUEz54XfTlVUYLsnt7gWFnMtUGsfUh/Xf2
+	 siXKZgfmlcLU8IKjFVWfIeSf4ivZzPd+Hf7PZuj6Msmu18Kl81OnCHKMp1NZ33efn9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808582;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=HDbhb6nHxbcEtsEMGltJjm0lFxNnzfRulSjLHtOXJVc=;
-	b=uWXFjvtBr5ZqXa4BaaRVgN27yGFfUHmmztmiiUD3z8xtp178bmG/nQqayA7CYZUA8QBk
-	 A14HCvSqXEwC1iNrnlkldm98B51XqsJOXIGhnniJYKxiXroxxSwaG343E2bmj8RWDZNLh
-	 c63d66AV1mHL51tfqk+azj22f/raDgsNVMqqMnW05wz9UVidQ4etO+Wyc66veqiBcNDCV
-	 ISQPxU+ydsfU682pPC4rLo9lvuad1hxpjrhXw9DzTLsNGbKP2uxTWxlnvn90n5pltyNj0
-	 4NdjZ1CtRvthyZWczRk7VK4g0ZMe04NuBr9FADhSdU18zIrMYc/jZDtM6FQsf9V8FFg==
+	bh=BIrMTfyIonOmY1GNvBcsxJZZMZU4zQSdH0XcMZTdSWQ=;
+	b=LanBP9rsV6JIjsycNpfl4KCxyErrET2kbT6+3e4WxD82gz8jvfKe/UKx4uFwBKUqbgpr
+	 weSIVdF+ZOWJVy+HGk/QrplcdGGqC8Z0I2LKw1CVnwFc9T1bdSU9yrLjG3BcXHOVnfMK/
+	 JLWZoAVaKza+4TkdjYnUOHnUTnkePEM52Hhd46kk1APN1S3ezAls/EU4e06FEd1shvTBu
+	 8RsgcOVaRQyEYBhOVsw+76tt0GuDDpo5rnHJKos9QYVgWJw3L2HFlgoXzo2HtrHBs7CFU
+	 SbtSJ8RB7huDsg59rStt/IVsrvAlcv0d8Y3FWz2HAR3AQ0SBtTyXWe2Zru9yRdD6bJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="fm/xnpYw";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5oMEvWf;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kzmz8+Wr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gfSD3fUB;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E460D606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E460D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D25606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:29:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D25606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fm/xnpYw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5oMEvWf
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97a9xM502607
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 09:29:34 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kzmz8+Wr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gfSD3fUB
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aYQT709073
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 09:29:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	HDbhb6nHxbcEtsEMGltJjm0lFxNnzfRulSjLHtOXJVc=; b=fm/xnpYwKJM7CCSh
-	im1uZD6AA3p63v/8VE3ZvAtn1CLiN/r1RiQ89zbxroUTmv4gLJ6weKQ6cCBYveBd
-	PxZg2RNFKR8qqbWxUNLzgqk8zONKue7AyQgryfnc6e8wCAM34HkyQS5zcW1hmkyD
-	YGlSXQ6dVZfJGPXEmkvJiSAXYFJCVvfb5H1hcS/Gs5hOS8KT4WBKjL6Z0g49aCZf
-	fcEi9ThJRr61rqPFT/G30jP5YgBlD8NTZp+YzX83A4JnV+OxFDgCPKICtD+4zgPO
-	zjH1GugjgFKwqz2+jB76k2YeukuVEkvtFtDi0ldRtkzF3Yq58aNnlZEuA1Wi87VS
-	eq7YPQ==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtmsgqu-1
+	BIrMTfyIonOmY1GNvBcsxJZZMZU4zQSdH0XcMZTdSWQ=; b=kzmz8+WrCFwtHrbj
+	Y4YtO/+god6i0boVK104HG+4DQRA3SfOIIt1FgAIO1ZrnEnDsh6q7PpgAkw8eq4b
+	F5ZT7oD7WVSlhA5/nKY1ZOm2muC9iJ4lkDvgBlzbJ/NS2w42hsM1eER+Jyed1Wkf
+	5tTityE+pweUcL/e4/HQonhpc0VRNKNo+aEeHT7hU9lYGgrdyCKXq1AUftB/2Lr5
+	kxcF0DwZzvH+pq0RbdDhb9kqMkcMI1adQVCKV8x+SLLOiHq0g/CVvrxr62Mn8A7X
+	sBfcVIR5U6fx7dQrKJSlnle/Bx5SPCFzpJxLF/CVyBfQi5O5eF/o90puXnulWC3e
+	s5Dm9w==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerh92mvp-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:29:33 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so10815405ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:29:33 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:29:40 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f20fbb4420so7999305ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:29:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796808573; x=1797413373; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796808579; x=1797413379; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HDbhb6nHxbcEtsEMGltJjm0lFxNnzfRulSjLHtOXJVc=;
-        b=g5oMEvWfm8C5aE7LMNfzSSQkotG6Uxa7spYY+q5tM0xnf1T03qg7MavrGIRt0a7h5F
-         ldLyrTvhz4fSXaoL7+T7cicIeUlPlsP/g95LuSmR1eEker17gIzYwsof5w6Hx4n4h2dM
-         OASvTO5PcnTj2ZLgnSII+cODRtOWyp2v5sspoUtfEhbXd56TdXi59YA1ehqXnap6cyoy
-         vawdFWDCs5q9ZvIsuGwqFoDlS2fEP+8Dy/3Hige9oDMRQe4a81xP9H7zSRZRWA1U7MJu
-         na+/VHTFM1SwVcXxAJkt4VZ6V55QIPxtorDLrlNu84VeMm3EgDVdHoyrj8TDFYk5TN/B
-         qiNQ==
+        bh=BIrMTfyIonOmY1GNvBcsxJZZMZU4zQSdH0XcMZTdSWQ=;
+        b=gfSD3fUBmoqTGEMtjzW+JRwVR/UGBNBPATAWgOX2VMz2BvLD3M2ax193r2eGjEq2eo
+         NO40dcAAQv0eeazv7v1lSVx0R3Cs/uqQ4SIOr+iXDJ6kAEoWGgxORfeeL3cbinbVam7G
+         1JtFv8TtCdx2Bpcs/QOoy17E3/UZoB2bOI8l4zdGu/iLnjFYjjLtrefx1DTIB97ZCTdO
+         juPS9W6aN8rvN00cUkkH+V/zvTWhlCxYs5ydS6MKc9mg/z0djX3plAhun4CrCBDDi/Jp
+         hl0xfxhCSXu6pKJz6etYXldSdwWuvnCemPDIaXJCew8GyvxqDgGBlpHBflFbwq6BiArq
+         v4sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808573; x=1797413373;
+        d=1e100.net; s=20260707; t=1796808579; x=1797413379;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HDbhb6nHxbcEtsEMGltJjm0lFxNnzfRulSjLHtOXJVc=;
-        b=IhEgwL7w7JRakWul1tORpnPXj9IBidEoUVFbDwUj8hgxjN0og3y27rXz8LbTuBCHTd
-         Frns/Rtbq1TKpItpVNYnFuj4+YurItoR7HC5FTvMA07R2fHrVuARvu/y2WF6ybwFI7UZ
-         1pSWoqyMyJCwcQ2cpXTqv0+vgLKK3NtiviqpSAfo3JSgNlKgw8wFpYe5Iuf1idaZi/nL
-         AtHW+XOigek2WdIBdOyHP0C9wEtEPcl2ZIckCcD9lIcHJ+lMLmcdhCtoztZhPg5z5/wU
-         X0s75S2uDGTxgHikFUufyY3pA406vYuV5dODHbQCW/GYqYDOoJQNtEbbhAXdaeDWG+rR
-         tK1Q==
-X-Forwarded-Encrypted: i=1; AL+hErGt1X0n0mz1avXyzT7Ib9mhMKTN2XQn+3h3IJPVjoNn2Oc/Jhhlh2CurrTEBdPunXbghi6TSfIout5/Dcs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQcXMNIiCaVVJ18+vK4Qus3VG8MgYV1uUMS9PIEkCuUxLF7lTq
-	T9u62ZzjvkvU7W7knx3TIrkzBVNN99ROKUkWpXXHDGNQNxeEV8ABxm0ZMhqmonEo2sw7WnXy1ej
-	NRiNWBjw4+dE4s/yr2K9OdtUkWwMsgfJcBgy1bRN6NySIQI4LpTi0GHC5+bSPV/hn+J0=
-X-Gm-Gg: AZFdTZfz3mMqTdvlrlg7HWuKou7FdLqJPHx/DjeGe/YXfxD0BPn/4EXIYHiEIJZkxd/
-	AqMm7ACp3gaeDDiYV+5aBShw9/G7fboWMYET2hd8wwmWDj80YTQ3ufBPnmS04t7xXr7U22MGGRs
-	K8fVAHZ965N1tJXv9hqK/7J3kWFQta9Sa0sk2x/hcYTUQDHTysBJsNxu0JVhHKSe2ColjmmbcZo
-	Rv1SK9cwotWY7NYRiu+MR4KMiHUE88XqmSEpNpn3eLhDM/neczBP0k8+mCneB0ctjtK4prNgLg9
-	TXNnuz6C866TRSgVRqsFF71vr73ro2wFmZwZCJo7woUZU28BBeO/BL+ih0JAFPx1GSqDR2dq3Aq
-	2m3p6uhYNRwmu8B/MNEbOf+QtnGe7Ji5Gav0jlhtVN+qZPIQ7cpxFtpqXE73uSNLHMEhH5nRZQk
-	YmV94=
-X-Received: by 2002:a17:903:38cd:b0:2f0:ea79:1278 with SMTP id d9443c01a7336-2f42c53eb32mr24195275ad.24.1796808572929;
-        Wed, 09 Dec 2026 01:29:32 -0800 (PST)
-X-Received: by 2002:a17:903:38cd:b0:2f0:ea79:1278 with SMTP id d9443c01a7336-2f42c53eb32mr24194855ad.24.1796808572346;
-        Wed, 09 Dec 2026 01:29:32 -0800 (PST)
+        bh=BIrMTfyIonOmY1GNvBcsxJZZMZU4zQSdH0XcMZTdSWQ=;
+        b=pM31Z50wBTbNofvCLI7Wng+lK2zkHTo3yOLNppQepHnuC+WWX1V0nyUJ/9wLwoI5Ms
+         DgReHKQhEVdmyG9fgjCOxVXvrTJHdDiqMw0MGnRJ+wMKH5GsyKI0sEbaYUrdDffl9aIw
+         OUWfMv6p3uNbBrEeTXDVHEVxFRzhy3EcTe8OVbYacjI9VfULNYRK5II7J6H6E+DWd29H
+         +Bemkrk/Em8klmfMkcBfSxI8laOFsRXMP3cYB6PSxRuMlNhaVflJe8qrs2FGpbxkwsmO
+         nrrtYamNedtTlPdWBEjZX0xipn/tOEJLqb90m4Ex9OhZ3Dg5LjKYu5e9mOHMdx3Acqf/
+         aJjQ==
+X-Forwarded-Encrypted: i=1; AL+hErESZ9ex5EohOhRSqh763nZxJrZRoptM9BaWbLkKzD9mJw0w19ro+IwPwwi3oBL/YXIoXT0g+DsnK7D6yX0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmZocVbY+n0KwiyAPu5Unq/J56anT7gO9rnlObRQOQCaiJy2v/
+	j1HoaPATldNihMjsbqjt2068IDtAMfyGV9NmQds4ZIQXoXRSXYcLSteDXdUu9v/sPx7sPvqVXEY
+	gdljh1Nq2GCdGsVWLutfSLnhDN+rY0FzRFH1AFRLy4jwPL2K812ZciAFk2dlLHT8FtEE=
+X-Gm-Gg: AZFdTZfOC1o0RDCT5rde3ZJsXj8ivFyJ866n3+RrGO5JVprxF2xc8xL8G8ZnUGfFtE+
+	mes7w7/S7IuVVYSbCVoVYRwgT7nhWwESeh7E0QH6bucsBxfe/eVmFJkJtE309vRp2uIgXx7PVQv
+	vlyB88MWWg6qIz95rygvmytzXIC5CZErRbs2ZkxBQVelshyk7J5dTaZty0Nql23GKTM2Gkjqr3Y
+	TwYyryPyIWp0GjaGtypzj46ckOw55NocWw/XoQn8WBVqW64XpQaRbkN0evi9jzrUULoeWAEKHhL
+	7ncP5Lv6qFrOAxTAVvrBGZWCu58CudOHdIkDDRMMgF0Ginrp4vasjnVYD3QvVXBg2Kn84+VCC8Q
+	yy70UvmM47SrvOY5jnpwW+kOmw6yQucvmgKejVYye9NLRBZs5SHaC2eC0GhnXAsbIpCKMQG8Db3
+	61SeA=
+X-Received: by 2002:a17:903:3bc8:b0:2ed:662:e485 with SMTP id d9443c01a7336-2f42c34e718mr17047095ad.2.1796808579343;
+        Wed, 09 Dec 2026 01:29:39 -0800 (PST)
+X-Received: by 2002:a17:903:3bc8:b0:2ed:662:e485 with SMTP id d9443c01a7336-2f42c34e718mr17046825ad.2.1796808578850;
+        Wed, 09 Dec 2026 01:29:38 -0800 (PST)
 Received: from hu-gkohli-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f6d84sm12161715ad.58.2026.12.09.01.29.26
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f6d84sm12161715ad.58.2026.12.09.01.29.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:29:32 -0800 (PST)
+        Wed, 09 Dec 2026 01:29:38 -0800 (PST)
 From: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 14:57:31 +0530
-Subject: [PATCH v4 2/6] thermal: add hardware-binning trip-point filtering
- support
+Date: Wed, 09 Dec 2026 14:57:32 +0530
+Subject: [PATCH v4 3/6] dt-bindings: thermal: qcom-tsens: document qcm6490
+ tsens
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-thermal_bin-v4-2-5edbbcddbca1@oss.qualcomm.com>
+Message-Id: <20261209-thermal_bin-v4-3-5edbbcddbca1@oss.qualcomm.com>
 References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
 In-Reply-To: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>,
@@ -138,616 +138,89 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
         linux-arm-msm@vger.kernel.org,
         Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>,
-        Amit Kucheria <amit.kucheria@oss.qualcomm.com>
+        Amit Kucheria <amit.kucheria@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796808552; l=22390;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796808552; l=1843;
  i=gaurav.kohli@oss.qualcomm.com; s=20260302; h=from:subject:message-id;
- bh=r+C6Xt0x37q4H8Y1XZjDOn92R6DJ3OkWvZaT2UPwPLo=;
- b=uiv/vJalRaPj5MYDwVnj6Lb+/5xc9hewIzRXF+ZBIT/hJm43LejPz/04qyv5vgJaXt22WFViE
- 0+tjFAAgrN9CyvrB+Ijv8NB3Vf9ywBAfmFkyLbtbfQQkWG1krpoC2Cj
+ bh=vwYmeuoZ5lHmVqk80h0qWG19XZnP39VU8XyF/LOm3ZI=;
+ b=4oGNPBMKrcQyxRH7lFOqFHy+1yQfwmXYVWphNfmSjP5KsrdbqXsGINHiIuw7fUvt0iRqaVJ3F
+ 6ghXh1Y3BslB39Irtfg1lDtZL5YuNcnfmM+KQx4xPDAJ/Dh8FdBMutD
 X-Developer-Key: i=gaurav.kohli@oss.qualcomm.com; a=ed25519;
  pk=IdNsqe8rWsF6dbpGHfwPEH9zM0nbOdRH72HxUT9qPak=
-X-Authority-Analysis: v=2.4 cv=EvZHPicA c=1 sm=1 tr=0 ts=6b191f7d cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=U5sHnuru c=1 sm=1 tr=0 ts=6b191f84 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=6dYCTGl2nT3O1QEmteoA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-ORIG-GUID: gUwnKkk7jnSvQwEcZKkHRTOCIU0vjtL6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX8tinCRyVhPcf
- pqiA5fikr+xFCi4+qj+ikknt7ZeWjS3WRA9U3/9Qho+qWcIq7LkDswgJOMU5ZLwthloAtXe8uAE
- vM3reK9cORbCDTffTSDJ9ijqqZD6/ac=
-X-Proofpoint-GUID: gUwnKkk7jnSvQwEcZKkHRTOCIU0vjtL6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX8lDFULcL58Xd
- rzfAKA5dLx0jK00G5CvDGDw37y+M0ICXcmLbm92mKASEzPtDkxOhHck2/lh5Xt3WuWwI6tH/s6W
- Lqufzvp2Y3TPzPQlc3qglZUj4VjwyMBfq4KWUqbfKONOOhEAPCdB03s1/cuIYik1mWSIqrqfVMv
- GgHwKmV25Ktm+3BeU76wcjImCuSLNs5y8LH71HgatmePHJHd1UOHKbno5lHskjqQezViHkH+FL5
- L3zUkblGF3XVFbGXEH6tpP986nfBJ5LhgGTcErUwNOghhpzNJ92HdeQEzIWwKvxhCVpVZQpfvpJ
- imnUkefhGWPc/FtaChxlk24StkIn11v64STKCQMMVR7ECYpTKVWCmOTdblt3rlmArXEnt3WJ5Ms
- uAChxoAWwf0bkchVZiPzc3WoYpDCgsXrcmsLyHQUfFYgp+3LSyXOhSblyibZuxL/iW3kCDesqPe
- uJCfUpWfOwcBxIlOvCQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=VzBDfsQTI6wPN1YFWBEA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX9M6qFHI6SXTl
+ PvIeniLyDX31N2zKwuucfyXxTCUswZH8kOl5RXUcorEWNrYdg+gx1ryOYG05b3L6kU0L+OSVZbJ
+ SJ6aSCYdkw0R+ejoFNyXfW72hQ/TsksdLwp4HJtMiJU14CkdVTPr7vn5hZSf29sgRMJJBIBxHr6
+ w2bfe2Ay8ZGiVDLgYmWIxQ2+TmdEZ42BF4BeDRiuGZHCv8g3ioVACQScvWTYVi6Z58Yh8xp5NWH
+ haf2BBg+yOf1T1tKiFvsHDpYmW3r3CAYg8GpAI3jyg5x9gSoPKj9umpIpZaJKRyZvrMHpzOewYu
+ XNJFDyS6xnsb96CjsFjDF0vR7C6U+3bV7R4r6mZq0FK3XxSHNVF4ToQ97EQskSDBxpJRMnNEdWE
+ W5THFtbPvjZS9IAAYNPMmAH6zK2MAzdMP2bXzjj/aVvBvJvNRjV8F8dy0L4pNYR+UpqPFumIFG0
+ 3LgX6ZwZhmlL0iRfPWg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfXwItyaMzDN+7V
+ J8wVRR1s6pRR76ir2FqngaYvC1p/8IxI6k1GXY8rZOMIJvG+M/5ciIeaV4sCrQEKa4Czc0W+GfC
+ gkcSrwplcz+rxCpYuDKpsT5I1LQxtP4=
+X-Proofpoint-ORIG-GUID: 5lbWt6ERlfiSp5niA7jMD6NsE6genGG9
+X-Proofpoint-GUID: 5lbWt6ERlfiSp5niA7jMD6NsE6genGG9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 bulkscore=0 priorityscore=1501 clxscore=1015
- lowpriorityscore=0 adultscore=0 malwarescore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090034
+ clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 malwarescore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090034
 
 From: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
 
-Differences in SoC packaging can be used to provide multiple SoC SKUs at
-different thermal and performance characteristics. The underlying SoC
-remains the same except for how much heat the packaging can dissipate,
-thereby influencing what is the critical trip point at which the SoC SKU
-needs to be throttled. This is the basis for thermal-binning.
+QCM6490 uses a tsens-v2 IP block and supports hardware-binned critical
+trip points. Add its compatible to the tsens-v2 enum.
 
-This SKU-specific data is typically burned into EFUSEs during
-manufacturing. We can read back this information at runtime to populate
-the appropriate trip points applicable to an SKU.
-
-Linux support for this has been modeled along the lines of the
-opp-supported-hw property in the OPP framework that already allows
-similar mechanisms to allow/disallow certain operating frequencies for
-the processor. The thermal-hw-bin property allows multiple SKUs of an
-SoC to be configured for different critical trip points based on a fuse
-mask.
-
-Add thermal OF support to parse the thermal-hw-bin and
-temperature-bin-millicelsius DT properties. Platform sensor drivers pass
-decoded hardware-version
-information to devm_thermal_of_zone_register_with_bin() before trip
-points are parsed, allowing the OF parser to filter trips and select
-per-bin temperatures during zone registration.
+SoCs that support hardware-bin critical trips read their manufacturing
+bin from qfprom fuse cells rather than the usual calibration cells: a
+single "i-temp" bit on hamoa/purwa-class parts, and a "jtag-id"/
+"feat-id" pair on sc7280/qcm6490. Extend nvmem-cell-names with two
+oneOf branches so these fuse-cell names validate.
 
 Signed-off-by: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-Co-developed-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
 ---
- .../driver-api/thermal/hardware-binning.rst        | 116 ++++++++++
- Documentation/driver-api/thermal/index.rst         |   1 +
- MAINTAINERS                                        |   1 +
- drivers/thermal/thermal_of.c                       | 240 ++++++++++++++++++---
- include/linux/thermal.h                            |  32 +++
- 5 files changed, 364 insertions(+), 26 deletions(-)
+ Documentation/devicetree/bindings/thermal/qcom-tsens.yaml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/Documentation/driver-api/thermal/hardware-binning.rst b/Documentation/driver-api/thermal/hardware-binning.rst
-new file mode 100644
-index 000000000000..2387f852a544
---- /dev/null
-+++ b/Documentation/driver-api/thermal/hardware-binning.rst
-@@ -0,0 +1,116 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=====================
-+Thermal hardware bins
-+=====================
-+
-+:Author: Amit Kucheria
-+
-+Overview
-+========
-+
-+Differences in SoC packaging let a vendor ship several SKUs built from the
-+same silicon but with different thermal characteristics.  Better packaging
-+dissipates more heat, so the temperature at which a SKU must be throttled (or
-+shut down) differs between SKUs.  This SKU-specific information is typically
-+burned into eFUSEs during manufacturing and can be read back at runtime.
-+
-+Thermal "hardware binning" lets a single device tree describe the trip points
-+for every SKU of an SoC and have the kernel pick the values that match the
-+silicon it is actually running on.  The mechanism is modelled on the
-+``opp-supported-hw`` property used by the OPP framework: the platform supplies
-+one or more 32-bit hardware-version words decoded from fuses, and each trip
-+point declares the hardware bitmasks for which it is valid.
-+
-+Hardware-bin trip parsing is part of the thermal OF helpers.
-+
-+Device tree properties
-+=======================
-+
-+Two properties are added to a trip-point node (see
-+``Documentation/devicetree/bindings/thermal/thermal-zones.yaml`` for the
-+authoritative schema):
-+
-+``temperature-bin-millicelsius``
-+  An array of trip temperatures in millicelsius, one entry per
-+  ``thermal-hw-bin`` sub-group.  It is used *instead of* the plain
-+  ``temperature`` property when the trip temperature depends on the hardware
-+  bin.  Exactly one of ``temperature`` or
-+  ``temperature-bin-millicelsius`` must be present in a trip node.
-+
-+``thermal-hw-bin``
-+  One or more groups of N 32-bit masks describing the hardware revisions for
-+  which the trip point is valid, where N is the number of hardware-version
-+  words supplied by the platform (``supported_hw_bin_count``, see below).  The
-+  format and semantics match ``opp-supported-hw``: a sub-group matches when,
-+  for every word ``i`` in ``[0 .. N-1]``, the bitwise AND of the ``i``-th mask
-+  and the ``i``-th platform hardware value is non-zero.  The trip is enabled if
-+  any sub-group matches.  When paired with
-+  ``temperature-bin-millicelsius`` the number of sub-groups must equal the
-+  number of ``temperature-bin-millicelsius`` entries, and the matching
-+  sub-group selects which ``temperature-bin-millicelsius`` entry is used.
-+  When ``temperature-bin-millicelsius`` is present, ``thermal-hw-bin`` is
-+  required.
-+
-+Example::
-+
-+    trips {
-+        cpu-critical {
-+            /* bin 0 throttles at 95C, bin 1 at 105C */
-+            temperature-bin-millicelsius = <95000 105000>;
-+            thermal-hw-bin = <0x1>, <0x2>;
-+            hysteresis = <1000>;
-+            type = "critical";
-+        };
-+    };
-+
-+Here the platform registers a single hardware-version word (N = 1).  If that
-+word ANDed with ``0x1`` is non-zero, the first sub-group matches and the trip
-+uses 95000 mC; if it ANDed with ``0x2`` is non-zero, the second sub-group
-+matches and the trip uses 105000 mC.  If neither matches the trip is skipped.
-+
-+Platform driver API
-+===================
-+
-+A platform driver decodes the SoC fuses into hardware-version words and hands
-+them to the thermal core, which makes them available to the OF trip parser.
-+The words are carried in ``struct thermal_hw_bin_info``::
-+
-+    struct thermal_hw_bin_info {
-+            const u32       *supported_hw_bin;
-+            unsigned int     supported_hw_bin_count;
-+    };
-+
-+``supported_hw_bin``
-+  Array of N bitfields identifying the running hardware version.
-+
-+``supported_hw_bin_count``
-+  Number of valid entries in ``supported_hw_bin`` (the N above).  Must be in
-+  the range ``1 .. THERMAL_HW_BIN_MAX_LEVELS``.
-+
-+Pass a filled ``struct thermal_hw_bin_info`` to
-+``devm_thermal_of_zone_register_with_bin()`` when registering the thermal zone.
-+The hardware-version information must be available at registration time because
-+the OF trip points are parsed synchronously during zone registration::
-+
-+    struct thermal_zone_device *
-+    devm_thermal_of_zone_register_with_bin(struct device *dev, int id,
-+                                           void *data,
-+                                           const struct thermal_zone_device_ops *ops,
-+                                           const struct thermal_hw_bin_info *hw_bin_info);
-+
-+The caller owns the storage referenced by ``hw_bin_info``.  It only needs to
-+remain valid for the duration of ``devm_thermal_of_zone_register_with_bin()``,
-+because the OF parser consumes the values before the function returns.
-+
-+If a trip uses ``thermal-hw-bin`` but no bin info has been provided for the
-+zone, the core warns once and ignores the hardware filter.  If the trip also
-+uses ``temperature-bin-millicelsius``, the core cannot select a bin-specific
-+entry and falls back to the first ``temperature-bin-millicelsius`` value.
-+Platform drivers should therefore provide the bin info before the zone's trips
-+are parsed.
-+
-+The Qualcomm tsens driver is the reference user: it reads the named nvmem
-+cells described by a per-SoC ``struct tsens_hw_bin_desc``, converts the raw
-+fuse values into hardware-version words, and passes the result to
-+``devm_thermal_of_zone_register_with_bin()``.
-diff --git a/Documentation/driver-api/thermal/index.rst b/Documentation/driver-api/thermal/index.rst
-index a886028014ab..5f858fabc865 100644
---- a/Documentation/driver-api/thermal/index.rst
-+++ b/Documentation/driver-api/thermal/index.rst
-@@ -11,6 +11,7 @@ Thermal
-    cpu-idle-cooling
-    sysfs-api
-    power_allocator
-+   hardware-binning
+diff --git a/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml b/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
+index c78074fbcecf..e72d6b8b657b 100644
+--- a/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
++++ b/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
+@@ -66,6 +66,7 @@ properties:
+               - qcom,msm8996-tsens
+               - qcom,msm8998-tsens
+               - qcom,qcm2290-tsens
++              - qcom,qcm6490-tsens
+               - qcom,qcs8300-tsens
+               - qcom,qcs615-tsens
+               - qcom,sa8255p-tsens
+@@ -245,6 +246,13 @@ properties:
+           - pattern: '^tsens_sens[0-9]+_off$'
+           - pattern: '^tsens_sens[0-9]+_off$'
+           - pattern: '^tsens_sens[0-9]+_off$'
++        # hardware-binning fuse cells: a single i-temp bit
++      - items:
++          - const: i-temp
++        # hardware-binning fuse cells: jtag-id and feature-id
++      - items:
++          - const: jtag-id
++          - const: feat-id
  
-    exynos_thermal
-    exynos_thermal_emulation
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0b3804f6b3a5..ac5bf985b75f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -28288,6 +28288,7 @@ F:	Documentation/ABI/testing/sysfs-class-thermal
- F:	Documentation/admin-guide/thermal/
- F:	Documentation/devicetree/bindings/thermal/
- F:	Documentation/driver-api/thermal/
-+F:	Documentation/driver-api/thermal/hardware-binning.rst
- F:	drivers/thermal/
- F:	include/dt-bindings/thermal/
- F:	include/linux/cpu_cooling.h
-diff --git a/drivers/thermal/thermal_of.c b/drivers/thermal/thermal_of.c
-index 9e96fb1b033e..626172b54382 100644
---- a/drivers/thermal/thermal_of.c
-+++ b/drivers/thermal/thermal_of.c
-@@ -57,21 +57,176 @@ static int thermal_of_get_trip_type(struct device_node *np,
- 			return 0;
- 		}
- 
-+	return -EINVAL;
-+}
-+
-+/*
-+ * thermal_of_match_hw_bin_group - test one thermal-hw-bin sub-group
-+ * @np:     device node containing the property
-+ * @hw:     hardware binning info (must be non-NULL)
-+ * @levels: number of words per sub-group, equal to hw->supported_hw_bin_count
-+ * @group:  sub-group index to test
-+ *
-+ * Returns true if every word in sub-group @group has a non-zero bitwise
-+ * AND with the corresponding hw->supported_hw_bin[] entry.  The caller is
-+ * responsible for ensuring @group < total-cells / @levels.
-+ */
-+static bool thermal_of_match_hw_bin_group(struct device_node *np,
-+					  const struct thermal_hw_bin_info *hw,
-+					  unsigned int levels, unsigned int group)
-+{
-+	unsigned int j;
-+	u32 val;
-+
-+	for (j = 0; j < levels; j++) {
-+		if (of_property_read_u32_index(np, "thermal-hw-bin",
-+					       group * levels + j, &val))
-+			return false;
-+		if (!(val & hw->supported_hw_bin[j]))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+/**
-+ * thermal_of_get_hw_bin_index - find the matching thermal-hw-bin group
-+ * @np:      device node for the trip point
-+ * @hw:      hardware binning info (may be NULL)
-+ * @index:   matched group index, or -1 when no group was checked
-+ * @ngroups: number of groups in thermal-hw-bin
-+ *
-+ * Return: 0 on match or no filtering, -ENODEV when no group matches the
-+ * running hardware, or another negative errno for malformed properties.
-+ */
-+static int thermal_of_get_hw_bin_index(struct device_node *np,
-+				       const struct thermal_hw_bin_info *hw,
-+				       int *index, unsigned int *ngroups)
-+{
-+	unsigned int levels, count_groups, i;
-+	int count;
-+
-+	*index = -1;
-+	*ngroups = 0;
-+
-+	if (!of_property_present(np, "thermal-hw-bin"))
-+		return 0;
-+	if (!hw) {
-+		pr_warn_once("%pOF: thermal-hw-bin ignored without platform hw binning info\n",
-+			     np);
-+		return 0;
-+	}
-+
-+	levels = hw->supported_hw_bin_count;
-+	if (!levels)
-+		return -EINVAL;
-+
-+	count = of_property_count_u32_elems(np, "thermal-hw-bin");
-+	if (count <= 0) {
-+		pr_err("%pOF: invalid thermal-hw-bin property\n", np);
-+		return -EINVAL;
-+	}
-+	if (count % levels) {
-+		pr_err("%pOF: thermal-hw-bin length %d is not a multiple of supported_hw_bin_count %u\n",
-+		       np, count, levels);
-+		return -EINVAL;
-+	}
-+
-+	count_groups = count / levels;
-+	*ngroups = count_groups;
-+
-+	for (i = 0; i < count_groups; i++) {
-+		if (thermal_of_match_hw_bin_group(np, hw, levels, i)) {
-+			*index = i;
-+			return 0;
-+		}
-+	}
-+
- 	return -ENODEV;
- }
- 
-+/**
-+ * thermal_of_trip_read_temperature - read trip temperature, with bin support
-+ * @np:       device node for the trip point
-+ * @hw:       hardware binning info (may be NULL)
-+ * @hw_index: matched thermal-hw-bin group index, or -1
-+ * @ngroups:  number of thermal-hw-bin groups
-+ * @temp:     output temperature in millicelsius
-+ *
-+ * Tries the scalar 'temperature' property first.  If absent, falls back to
-+ * 'temperature-bin-millicelsius', selecting the entry at @hw_index.
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int thermal_of_trip_read_temperature(struct device_node *np,
-+					    const struct thermal_hw_bin_info *hw,
-+					    int hw_index, unsigned int ngroups,
-+					    s32 *temp)
-+{
-+	int count_temp;
-+	u32 utmp;
-+	s32 t;
-+
-+	if (!of_property_read_s32(np, "temperature", &t)) {
-+		*temp = t;
-+		return 0;
-+	}
-+
-+	count_temp = of_property_count_elems_of_size(np,
-+						     "temperature-bin-millicelsius",
-+						     sizeof(u32));
-+	if (count_temp < 0) {
-+		pr_err("%pOF: missing or invalid temperature property\n", np);
-+		return -EINVAL;
-+	}
-+
-+	if (!hw) {
-+		pr_warn_once("%pOF: temperature-bin-millicelsius requires platform hw binning info; using first entry\n",
-+			     np);
-+		if (of_property_read_u32_index(np,
-+					       "temperature-bin-millicelsius",
-+					       0, &utmp))
-+			return -EINVAL;
-+		*temp = (s32)utmp;
-+		return 0;
-+	}
-+
-+	if (hw_index < 0 || count_temp != (int)ngroups) {
-+		pr_err("%pOF: temperature-bin-millicelsius count %d does not match thermal-hw-bin group count %u\n",
-+		       np, count_temp, ngroups);
-+		return -EINVAL;
-+	}
-+
-+	if (of_property_read_u32_index(np, "temperature-bin-millicelsius",
-+				       hw_index, &utmp))
-+		return -EINVAL;
-+	*temp = (s32)utmp;
-+
-+	return 0;
-+}
-+
- static int thermal_of_populate_trip(struct device_node *np,
--				    struct thermal_trip *trip)
-+				    struct thermal_trip *trip,
-+				    const struct thermal_hw_bin_info *hw)
- {
-+	unsigned int ngroups;
-+	int hw_index;
- 	u32 hysteresis;
- 	s32 temperature;
- 	int ret;
- 
--	ret = of_property_read_s32(np, "temperature", &temperature);
--	if (ret < 0) {
--		pr_err("missing temperature property\n");
--		return ret;
-+	ret = thermal_of_get_hw_bin_index(np, hw, &hw_index, &ngroups);
-+	if (ret == -ENODEV) {
-+		pr_debug("%pOF: trip skipped: no thermal-hw-bin match\n", np);
-+		return -ENODEV;
- 	}
-+	if (ret)
-+		return ret;
-+
-+	ret = thermal_of_trip_read_temperature(np, hw, hw_index, ngroups,
-+					       &temperature);
-+	if (ret)
-+		return ret;
- 	trip->temperature = temperature;
- 
- 	ret = of_property_read_u32(np, "hysteresis", &hysteresis);
-@@ -94,7 +249,9 @@ static int thermal_of_populate_trip(struct device_node *np,
- 	return 0;
- }
- 
--static struct thermal_trip *thermal_of_trips_init(struct device_node *np, int *ntrips)
-+static struct thermal_trip *thermal_of_trips_init(struct device_node *np,
-+						  int *ntrips,
-+						  const struct thermal_hw_bin_info *hw)
- {
- 	int ret, count;
- 
-@@ -114,9 +271,12 @@ static struct thermal_trip *thermal_of_trips_init(struct device_node *np, int *n
- 
- 	count = 0;
- 	for_each_child_of_node_scoped(trips, trip) {
--		ret = thermal_of_populate_trip(trip, &tt[count++]);
-+		ret = thermal_of_populate_trip(trip, &tt[count], hw);
-+		if (ret == -ENODEV)
-+			continue;
- 		if (ret)
- 			return ERR_PTR(ret);
-+		count++;
- 	}
- 
- 	*ntrips = count;
-@@ -364,27 +524,24 @@ static void thermal_of_zone_unregister(struct thermal_zone_device *tz)
- }
- 
- /**
-- * thermal_of_zone_register - Register a thermal zone with device node
-- * sensor
-+ * thermal_of_zone_register_with_bin - Register a thermal zone with device node
-+ * sensor and optional hardware binning info
-  *
-- * The thermal_of_zone_register() parses a device tree given a device
-- * node sensor and identifier. It searches for the thermal zone
-- * associated to the couple sensor/id and retrieves all the thermal
-- * zone properties and registers new thermal zone with those
-- * properties.
-- *
-- * @sensor: A device node pointer corresponding to the sensor in the device tree
-- * @id: An integer as sensor identifier
-- * @data: A private data to be stored in the thermal zone dedicated private area
-- * @ops: A set of thermal sensor ops
-+ * @sensor:   A device node pointer corresponding to the sensor in the device tree
-+ * @id:       An integer as sensor identifier
-+ * @data:     A private data to be stored in the thermal zone dedicated private area
-+ * @ops:      A set of thermal sensor ops
-+ * @hw_bin_info: Optional hardware binning info for trip filtering (may be NULL)
-  *
-  * Return: a valid thermal zone structure pointer on success.
-  *	- EINVAL: if the device tree thermal description is malformed
-  *	- ENOMEM: if one structure can not be allocated
-  *	- Other negative errors are returned by the underlying called functions
-  */
--static struct thermal_zone_device *thermal_of_zone_register(struct device_node *sensor, int id, void *data,
--							    const struct thermal_zone_device_ops *ops)
-+static struct thermal_zone_device *
-+thermal_of_zone_register_with_bin(struct device_node *sensor, int id, void *data,
-+				  const struct thermal_zone_device_ops *ops,
-+				  const struct thermal_hw_bin_info *hw_bin_info)
- {
- 	struct thermal_zone_device_ops of_ops = *ops;
- 	struct thermal_zone_device *tz;
-@@ -403,14 +560,14 @@ static struct thermal_zone_device *thermal_of_zone_register(struct device_node *
- 		return ERR_CAST(np);
- 	}
- 
--	trips = thermal_of_trips_init(np, &ntrips);
-+	trips = thermal_of_trips_init(np, &ntrips, hw_bin_info);
- 	if (IS_ERR(trips)) {
- 		pr_err("Failed to parse trip points for %pOFP id=%d\n", sensor, id);
- 		ret = PTR_ERR(trips);
- 		goto out_of_node_put;
- 	}
- 
--	if (!trips)
-+	if (!trips || !ntrips)
- 		pr_info("No trip points found for %pOFP id=%d\n", sensor, id);
- 
- 	ret = thermal_of_monitor_init(np, &delay, &pdelay);
-@@ -480,15 +637,45 @@ static int devm_thermal_of_zone_match(struct device *dev, void *res,
- /**
-  * devm_thermal_of_zone_register - register a thermal tied with the sensor life cycle
-  *
-- * This function is the device version of the thermal_of_zone_register() function.
-+ * This function is the device-managed wrapper around
-+ * devm_thermal_of_zone_register_with_bin(), without hardware binning info.
-  *
-  * @dev: a device structure pointer to sensor to be tied with the thermal zone OF life cycle
-  * @sensor_id: the sensor identifier
-  * @data: a pointer to a private data to be stored in the thermal zone 'devdata' field
-  * @ops: a pointer to the ops structure associated with the sensor
-+ *
-+ * Return: a valid thermal zone structure pointer on success, or a negative
-+ * errno pointer on failure.
-  */
- struct thermal_zone_device *devm_thermal_of_zone_register(struct device *dev, int sensor_id, void *data,
- 							  const struct thermal_zone_device_ops *ops)
-+{
-+	return devm_thermal_of_zone_register_with_bin(dev, sensor_id, data,
-+						      ops, NULL);
-+}
-+EXPORT_SYMBOL_GPL(devm_thermal_of_zone_register);
-+
-+/**
-+ * devm_thermal_of_zone_register_with_bin - register a thermal zone with hardware binning info
-+ * @dev:         device structure pointer to sensor
-+ * @id:          the sensor identifier
-+ * @data:        private data stored in the thermal zone 'devdata' field
-+ * @ops:         ops structure associated with the sensor
-+ * @hw_bin_info: hardware binning info for trip filtering (may be NULL)
-+ *
-+ * Like devm_thermal_of_zone_register(), but passes @hw_bin_info to the
-+ * trip-point parser so that trips can be filtered and per-bin temperatures
-+ * selected at zone registration time.  Use this when fuse values are read
-+ * before zone registration (e.g. in a platform driver's probe function).
-+ *
-+ * Return: a valid thermal zone structure pointer on success, or a negative
-+ * errno pointer on failure.
-+ */
-+struct thermal_zone_device *
-+devm_thermal_of_zone_register_with_bin(struct device *dev, int id, void *data,
-+				       const struct thermal_zone_device_ops *ops,
-+				       const struct thermal_hw_bin_info *hw_bin_info)
- {
- 	struct thermal_zone_device **ptr, *tzd;
- 
-@@ -497,7 +684,8 @@ struct thermal_zone_device *devm_thermal_of_zone_register(struct device *dev, in
- 	if (!ptr)
- 		return ERR_PTR(-ENOMEM);
- 
--	tzd = thermal_of_zone_register(dev->of_node, sensor_id, data, ops);
-+	tzd = thermal_of_zone_register_with_bin(dev->of_node, id, data,
-+						ops, hw_bin_info);
- 	if (IS_ERR(tzd)) {
- 		devres_free(ptr);
- 		return tzd;
-@@ -508,7 +696,7 @@ struct thermal_zone_device *devm_thermal_of_zone_register(struct device *dev, in
- 
- 	return tzd;
- }
--EXPORT_SYMBOL_GPL(devm_thermal_of_zone_register);
-+EXPORT_SYMBOL_GPL(devm_thermal_of_zone_register_with_bin);
- 
- /**
-  * devm_thermal_of_zone_unregister - Resource managed version of
-diff --git a/include/linux/thermal.h b/include/linux/thermal.h
-index 306ad17aed89..5862e179aa63 100644
---- a/include/linux/thermal.h
-+++ b/include/linux/thermal.h
-@@ -86,6 +86,23 @@ struct thermal_trip {
- #define THERMAL_TRIP_PRIV_TO_INT(_val_)	(uintptr_t)(_val_)
- #define THERMAL_INT_TO_TRIP_PRIV(_val_)	(void *)(uintptr_t)(_val_)
- 
-+/* Matches the maxItems: 4 constraint on the thermal-hw-bin binding. */
-+#define THERMAL_HW_BIN_MAX_LEVELS	4
-+
-+/**
-+ * struct thermal_hw_bin_info - platform-specific hardware binning description
-+ * @supported_hw_bin: array of bitfields identifying the running hardware version
-+ * @supported_hw_bin_count: number of valid entries in @supported_hw_bin
-+ *
-+ * Filled by platform code that decodes SoC revision / fuse information.
-+ * Shared with the thermal OF parser to filter trip points and select
-+ * per-bin temperatures via the thermal-hw-bin / temperature-bin-millicelsius DT properties.
-+ */
-+struct thermal_hw_bin_info {
-+	const u32	*supported_hw_bin;
-+	unsigned int	 supported_hw_bin_count;
-+};
-+
- struct cooling_spec {
- 	unsigned long upper;	/* Highest cooling state  */
- 	unsigned long lower;	/* Lowest cooling state  */
-@@ -216,6 +233,12 @@ devm_thermal_of_child_cooling_device_register(struct device *dev,
- 					      struct device_node *np,
- 					      const char *type, void *devdata,
- 					      const struct thermal_cooling_device_ops *ops);
-+
-+struct thermal_zone_device *
-+devm_thermal_of_zone_register_with_bin(struct device *dev, int id, void *data,
-+				       const struct thermal_zone_device_ops *ops,
-+				       const struct thermal_hw_bin_info *hw_bin_info);
-+
- #else
- 
- static inline
-@@ -254,6 +277,15 @@ devm_thermal_of_child_cooling_device_register(struct device *dev,
- {
- 	return ERR_PTR(-ENODEV);
- }
-+
-+static inline struct thermal_zone_device *
-+devm_thermal_of_zone_register_with_bin(struct device *dev, int id, void *data,
-+				       const struct thermal_zone_device_ops *ops,
-+				       const struct thermal_hw_bin_info *hw_bin_info)
-+{
-+	return devm_thermal_of_zone_register(dev, id, data, ops);
-+}
-+
- #endif
- 
- int for_each_thermal_trip(struct thermal_zone_device *tz,
+   "#qcom,sensors":
+     description:
 
 -- 
 2.34.1
