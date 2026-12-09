@@ -1,81 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781954;
-	b=f+U4JFCqkJl5dHmFSbk7BaErBNPoPy4zC4A2fU9MpTG2U+dN90XaezRpvibPlEyej0H6
-	 DuaDHVxmQZ98Uhi/DoNwCf1FS4NT6jQv0+WdbOIm3f8O26lLl5XqkNnH5aA1rf8RSWRtr
-	 77g4t69hEmPqj9jCeQlO3FsEydm3tN7agjLaTR5ymSIU2yZ2Pu+EUNn94C1cXg2uzRIPp
-	 3rLiRi1LNyTVlaRKcGVDr73Kn52nbK9DFihxWrXaJdcZIoeZKxFb8Lyi9G9HwIK/E5R8I
-	 me0YLFPd10tvSOWI9cgVVB7ftEn9yy22BvCBxid+4CkYtPQnfWXXE+EyFyh33ahEs3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781954;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=bDpUudFIXwjVbhAJ/oDuhlzn0Gk4hyH7sPXCiGWgpv8=;
-	b=B6WWxI90zmHvaG5NpljIYwYrBK0E7ieySM9ocHRoWJpkmV9yr27ERsmuFwA0dLbGrtIy
-	 VPCy0cLbm4gtJOY9o2/HFiZLE4/ozRr4SgkX2BmprnOJsntTGw5nxTJuSfuPauKkwj8gW
-	 1P1GXhvGdGuaMO8up5gAPyyUfyQl2fmsN1nmYYL64WK7xDVZGDP2ykDWGsoguFM+Tmu0v
-	 i3oHKv1wnuWbjzmBK8XsYKGAKbjkCuXqDIjdnHprP1HlfX8PXoPWRYkyLhQmpedqyWqmq
-	 0CJ8AgORGRZAqqDb4fmwtP/vMIuZAT3vz9RiKYI9uD67ZKnEIObP503I8j+iU0WSOcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796782011;
+	b=FdIintK9DW0ik67xKHANM/kBYcnwXEZbsz+Xbh9/PwYp+VR+0tXRv7Q5MjjShYztKDcB
+	 c1dvGR0rijhqqLV8K9TrUCbVYj7KXNyC6oN1SMUoi2uKLyLcsWDLuU9PZRykswmvS7bVw
+	 RdpzkW2Mrr9mbkmjtrfDAzyhXeF9tfTuFnCwBcukeJzydoAjS0Sn66PsbMJvnguKkAfTK
+	 R5UglK8OhnMFYD10awwMOIxcWAY1u8bFNM2twGisFQ5L3s2nQ122v1vsN3idv5TdOMPI1
+	 H4PDW/bBSoS8O+hOsrxZMrfo1NZiOWLWZrj2/okJTib6YcVAbd+ZUqMP1NLbuWanXXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4ACjfcX4MlbZvnm4j7Q7hx1RZO2IgV8vZX1bgk9cE1o=;
+	b=VgdwcuzmfFqy+QHCCxI6XcVhDDENv8d8HdrwGUE43ccr4cTFQS0Id+CA63v0S6o9a6ns
+	 tuVgrPFC02TzmZTcF5lZbmrSIFAtLp2Q/L4hrI3OT6iGedjIF0jl+8UJC+C9di9SHuWrZ
+	 1JhFA4v8kG2z72DOS+ENzEXxnmKIqr6Hm4pxxJp9JhlBTR1XflCI+roTovsrcbDZNXCZM
+	 hioohYPbJC6Ry9xIUrGuYi3EHPKYttZhr3RptQonhl7HbeUmPF/TiY8Dno8Qzjei5Dzfj
+	 Aaua2L2vV0bAh3sL80q9ln32jltNJMbiJdWEf938oNEhKXVw3xhhiT5eSefTZDPdYkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PJVPgSY/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D45F606A330;
-	Wed,  9 Dec 2026 02:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D45F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 090baec2f37511f19a56ed5b684f684d-20261209
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NAME, IP_UNTRUSTED, SRC_UNTRUSTED, IP_LOWREP, SRC_LOWREP
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:7723ea55-b570-4da1-906a-eddd1e075bf2,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:7723ea55-b570-4da1-906a-eddd1e075bf2,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:815d53eb202233fe7b560aa6dbf90b06,BulkI
-	D:261208172418UK1F5KSW,BulkQuantity:1,SF:17|19|64|66|78|80|81|82|83|102|12
-	7|153|841|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:ni
-	l,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,
-	DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 090baec2f37511f19a56ed5b684f684d-20261209
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(106.47.122.176)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1473150087; Wed, 09 Dec 2026 10:05:41 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	linux-kernel@vger.kernel.org,
-	Guicai Ma <maguicai@kylinos.cn>
-Subject: Re: [PATCH nf] netfilter: nft_set_rbtree: do not cross interval start during GC
-Date: Wed,  9 Dec 2026 10:05:38 +0800
-Message-ID: <20261209020538.1706260-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <axfMrrevKq-65Cou@chamomile>
-References: <20261208031232.1638568-1-maguicai@kylinos.cn> <axfMrrevKq-65Cou@chamomile>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E37606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:06:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E37606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJVPgSY/
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so281052f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:06:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796782009; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ROlJJu2tNACT3mjcRIAB2EsaWb8CqZYTJCCq7emrwgviQ/aEK+G3ozHBeQ/M/HGvLy
+         HRwJjmJfQCn8VUU4EspNIXURAaVM/c+Uv+tdCbcMDdgLT+1/Mr3+c+Qh9WQ/G/PI9SjF
+         9+VpqpywXOLnwvm1ePHrdp4lKwS44mWb67Qe4cjwzBtTi+SjR6Yh8Lk5NUJpCk0S9TYu
+         AXHb9sGAkMMv7rXLFssnyZZ+xEMak4U3NBMdAyaqbGWO5PYnudNPP1QFthlMjwAvvDrO
+         Fj/08BS68fyCr00065cn6TyJ8Y/yyHSarcyD3A+CR9vv5LMYkVfDBmEYoUv3EBP8ZCS4
+         Qmmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4ACjfcX4MlbZvnm4j7Q7hx1RZO2IgV8vZX1bgk9cE1o=;
+        fh=LfFtR8DqFo8n937qTBubVWIaAY5oY5R2QxvUU0tfZBY=;
+        b=T9eUo69rfETCrgOmJdzhlIXsoyt1vdPGB2ucdJgDo2EN1kvAk7ndIYiL/yLjwWmx7Q
+         W0417MHm0drocPF7Z0PdQi32NzWwmDSZ5GW0g50WeK3ZCcE8NhdvdnrPx//1UEJa4IbQ
+         B3W34F2It9oDhalbLi8NW7P8tFtji15U5kZiu+aieHcUvaoNFIU5RQeUiVfpnxdFXv7s
+         YEAh31lY8WoU/7HjfpzS19CRAd1Nk2ndeU9uOypNZlERT23Fsglth9yhdY2I6sOVF1af
+         n84VkWCHfT3ZOqFn6o41W3krfMLnCini70lq1SfBde6SUA48XRlrWvYWzZh4yCUF2B2y
+         Ib1w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796782009; x=1797386809; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4ACjfcX4MlbZvnm4j7Q7hx1RZO2IgV8vZX1bgk9cE1o=;
+        b=PJVPgSY/nVxftOjIClnbc34tOEPv7g7iu23Ce6rd5E7z4CexXCfsseWcLxS2CNpnQE
+         P3rB66bKpVp0Dw96hPIitxfITfw2dKYPMohRZnNJPsMPiYNS7rkF+TyCS8BTvyi2PQHC
+         eLwD7RlFH0i463grs5fGf4tcg7Uwf/PVUAhZaIJw/Xy1QK2rYwgbA0e4pY3XUi73JyJX
+         xRC9OUfotpOEIuIs2oO9iM53oxTkY6DthKxV18gAeRxqF7uj46G9z3D92Qz7tksaxyCD
+         vpLs8b42bb+z5W8srZtKnoTJ9BZsOGQGBcBpGFy4vGSiMFdplGh/zAHqzmbJSMYHoJD/
+         TluA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796782009; x=1797386809;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4ACjfcX4MlbZvnm4j7Q7hx1RZO2IgV8vZX1bgk9cE1o=;
+        b=ypCQAhk+mYhrXIGPnysrC0A+i8gElxo8HTxuE/m7NESai5NkZHGpRUxwXfDx1hcd41
+         2jHXF+WN9G6lKg8UJIybgJuk+lQZJM+u5hzB8ul0AWjGs9Hqw85Be//sruDvutiVfBkF
+         3Z5AzCFT9YwLR3Bq6HYt3ZOqFpX72f3HuKilkK/HMNhgDBvU0MPlgDPiAT1uvQwj02rs
+         WmU0/6Ie5QoaewTh8Zx1edMR7iCrGN+BxjTPOwdg0HCevTUMZfbNol0qH0f7xXxNusL9
+         ie07FZeBx1tlkJvAteCQf3TrBhS5VTWSI9lf7TRXin6BUmsRRQ2etO5Y/4Z8lGPYSi8d
+         i+OQ==
+X-Forwarded-Encrypted: i=1; AL+hErFRdG8zEinlpL50A9tgNyfahk1XheuaMW3ZEktJhgFu5KNQKNS5OOwEHwsbWAXAA7tjajgGJr01/0PX5SQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLSkNBVNf+bWvaoMWLcYFIrmVvjRpPqAZHtmXuM5kUOAKDwKKU
+	/0vr6//40O5KUPszUxRiwKFHwCwJazb80nCPVwpwePBE1SMN1hqPq1YX+hKKIT6dBVgKurScZEr
+	e63lZGmDM7xkzn8CkuxYsY3BmdHEEnf4=
+X-Gm-Gg: AZFdTZcckYlpnFXcrhzq7YQnvq64XO2BbNqZbTNvp/imeRzJZlgrvQ8BQLvZysWR7IZ
+	lxrszYeicTNlwJX3l2zO6HLF+k2onAh8+wxNCNAKBa23eINmyQtpj8BoEo74nP2/c+Q9jIGin01
+	SWvoBnL9fNEvLEDbvSgSFHFfRI1iUM+pzlq0tzbWyvxG8xewv9sDFg0XMnUddVTCQ8DNJRi1iWz
+	6OS+Z75GE5HN7CqcOd9/lKvmbNpaPqRxBSTiFVdq4Go4fWo/yajXUe+oBQA9X0ffV6narVtGuIi
+	71f0Fp2bMYk5OnFWPjDD1JEhKCc18/pKeeI+meLPlR+0KGrPpDAOkQt7qU0tTTPpzizDQyG56wS
+	rzzm6AavlzjxqQpgaNp9lSrk9iW+i8hdu/43QQ7i/5y4UiL8qcloXNEK7FIBzvP/9A8y7ltLHhE
+	LRITpyTjIgaDafy8Ys+ma29iGKw80trUeUJl9IZUX+ViPygd0Ffta0
+X-Received: by 2002:a5d:5e08:0:b0:4a7:ed95:7c95 with SMTP id
+ ffacd0b85a97d-4e04b2b844fmr2311020f8f.51.1796782009023; Tue, 08 Dec 2026
+ 18:06:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,19 +105,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261208222554.1468689-1-yosry@kernel.org>
+In-Reply-To: <20261208222554.1468689-1-yosry@kernel.org>
+From: Nhat Pham <nphamcs@gmail.com>
+Date: Wed, 9 Dec 2026 09:06:37 +0700
+X-Gm-Features: Aa3M54rd0LKn_JVa48Q6LW_UTeX4ZjJdofzAphPCU5qGFe8WJy7-7nFFRuVfx9A
+Message-ID: <CAKEwX=OORHiwB8RNXFYxPfbXVb_fqDYsW8cgt0ZOtmvh=LYcHQ@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm: zswap: Rename mem_cgroup_zswap_writeback_enabled()
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Harry Yoo <harry@kernel.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Pablo,
-
-On Tue, Dec 08, 2026 at 10:23:58AM +0100, Pablo Neira Ayuso wrote:
-> We keep receiving patches like this. We already mentioned this is not
-> fixing anything real.
+On Wed, Dec 9, 2026 at 5:26=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrote=
+:
 >
-> Maybe post it for nf-next.
+> In preparation for adding a folio_*() variant, shorten the already long
+> name by replacing the mem_cgroup_*() prefix with memcg_*().
+>
+> No functional change intended.
+>
+> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 
-Understood, thanks for clarifying. Since this only triggers with
-unpaired interval elements outside normal nftables usage, I will drop
-this patch.
-
-Thanks,
-Guicai
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
