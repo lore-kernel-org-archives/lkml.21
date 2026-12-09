@@ -1,124 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844672;
-	b=BEIsxyPqyErw6JlMGZ4qTTmBQgd9rfjh0/3/J5IjKYalzd0oZaIywUmnDxm8IqaweLG/
-	 XAykzw7RolSOEuRGPS6YYo4tDpOXDVElTYsShCf8C4jeKIwfyb4MzGfXJwwsjRyy9+X6I
-	 WndoE3DT5K1Qx3f25jfq+h4haHCD4Zk7H9XjvEJLZgAWotJeoj4h7UU8NYjjtBJ5TLaTw
-	 7QGBW6YmUqfAH+9XERozYMTEGhbiu0MwLOdmQPe/jixZJv16v0V+j80mQzDZl4b7Q4ly7
-	 MTHMSdTUCDsTTSAeWw4K3OtlHoCdVRqnIJKvtVadqIcdsXe+xv35Zzw3ccAi+c1C5pw==
+	t=1796844686;
+	b=XPCrWWfy7hxJyYE527wrCBXasOvJaSQLKY9wXKgpnjrvFTQI2zCM1mV5miG293JC4tm0
+	 tO6EeM65RfIAaQmGcG7KXF5Sd2fYJskpfc/6x8iykDrYmIAWj5FHM2AEvqyF4dSh2SkQQ
+	 kSe0fWmT2DPffkudO+gGnv4F7x0MrgzHr80iUMctw4o72X2Ch6xJ7O6lUcJtii+PMYhYZ
+	 DfJucOQ9NkrdZz6oSYlHV0XTco74qFFJ5e9ek2ibZ7ujkDBteroIgJL6PcEVVmEKouVbx
+	 mWORNKPWEVXE9s2dfOHf0DFEAnftcsA23Nh1jUT9LpHOndIsKKfaZHIaG0+vl5agxnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844672;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vejoO1Z6JDEAYVgst1LCAniz8ucVnFiQEL7T0zWikEE=;
-	b=J/7zAMefv19zFeft+wcwaKJvExNZOv5uzjh+9JqTGlkOf2brA0C4Tjw+Zpkk7nueizF0
-	 bdxqUd0w2A6pwE3+DwmYvqzGHvZJNFeJ62/1UaJnOYHg6RHQD8jMSWUe1kZ0NibzZNQYt
-	 n6GyV0zuH0PgEzmOYgCtbhwwffy32C9dLYzaeaZc/v77ajaEZJIy6mOaofV5NrJFkEsdS
-	 FXuzxyH9PFdVaWcw2glLpPCw0YSz7TfmpY538upIq97kHVpFZgF8x+tgLIVERH/YAgqsG
-	 TefqDNsuMImiw5ItnLyMtp4ugZcXbYZbVQcSVnvjoLjB8H+ho55HykqO9utiuco2x7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844686;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=yBPTsO57/M0zVUbWF7rsN09EVmzXHC21YSjvgtj4vOw=;
+	b=QVdhb3vQysm/rlg9nym5JVf5R+/pxXoAwF5V60Ao56TX4VVMqAk2jVKhwlXcax30Zj/1
+	 uh8L747bmdMy66A2q882HufM1Ne88FDqs17Z5qhvZeX2wtRMaQ5Z8sU+orMhpv+6t1TjH
+	 gsRgdYL849fqHAUR9bfOSxeS8HWvxLJJS7lKdZeOGlCj76dNA0c001WyvhL4iA74yhCv3
+	 kJjloZQdy84e8zwOghmy8OGVQVXvGl9/ZYk6THTE99Z4aLL5IZqKtO8JX9r3veUEjSnv5
+	 bMFSIV88hj5WH8RF53evCfG7E69qQAX+f9hPwhdyM1VyMkHkumv6svwpm65hevIsU5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rostedt.org;
-	spf=pass smtp.mailfrom=rostedt.org;
-	dkim=pass header.d=rostedt.org header.i=@rostedt.org header.a=rsa-sha256 header.s=fm2 header.b="RdJ/ukyk";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FqjPgVeO;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ik5OC0hA;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qm4WFMEj;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=yDxfz5ka;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VhD3UZOg;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F082606A32E
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F082606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rostedt.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rostedt.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2636606A31A;
+	Wed,  9 Dec 2026 19:31:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2636606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rostedt.org header.i=@rostedt.org header.a=rsa-sha256 header.s=fm2 header.b=RdJ/ukyk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FqjPgVeO
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id C988EEC0343
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:31:10 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Wed, 09 Dec 2026 14:31:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rostedt.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796844670;
-	 x=1796931070; bh=vejoO1Z6JDEAYVgst1LCAniz8ucVnFiQEL7T0zWikEE=; b=
-	RdJ/ukykZ4qolOOXYbSxv+WaWV+cIe1NYGeCAL0R0sFeGUatm17O7jy2+r7ql2fC
-	IrAhMC3ofMQ8ALSvD0dUDlxXd48oCX0/2HDxl3JvpsMsw9q+qzCEHRGiBmxsCSa3
-	j3IVOaM4YryhPBic0wrr0mSlKZJyTDyxuVs/rn4OcGFbivTp7sF51LKLPNsMrthw
-	mj7td111vNaZaieO2j7+q9o/1eXa2qdtRUYrAqoNZf2OyQ0QWSCl5JUFtAFaCoZx
-	Fpufdsdau0Sqx8h7y3Sx5wlvTxuWugoId9kqxVC7LK1wMGU5bAjWwiuqtaVNQ0Ok
-	yJEPSEPCe78Dq/xoy2EaBA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796844670; x=
-	1796931070; bh=vejoO1Z6JDEAYVgst1LCAniz8ucVnFiQEL7T0zWikEE=; b=F
-	qjPgVeOSSN446RiideQHIh31lyfuH56NQnjyNIdmRwpAHPj1o7y+UHbtn8Q4a3Xj
-	Ia+QI51EFtt9Z8E3y6I9HAjZiaIEO70NvFzkFeQgs8zpbJdqKshMGjTuDwOvaMD9
-	uVZPPDRx3FSHytdqK5qCGIoqiRZ6i4JK1jG4ug6VyscV/IR+Y+kuZP9Qrmp6Asn7
-	ScHYOZgwsIWwZgtXNIfEGU5ga0uo0GRrERzQEUnLk6ltotlo8/Nu/9sWlS/+x79I
-	vCiy33x/lYrMUIiROTjbOdkVyR2JUN5YFm+swWHsNwpKvGmLmB6TL+e8xZ356yrU
-	g/G+YAIgoM7ioteBDO/5w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=rostedt.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796844670; d=rostedt.org;
-	mf=PHN0ZXZlbkByb3N0ZWR0Lm9yZz4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:KJzxhi2SQpIzmbj/YycV6+OYWC0Z40ncNlyEA3b9yta6Z/O
-	H7GRYWysd1fU+UpIEoYP2Pp+o3nSNKoKJC297RvUZitG6xUE2by696MIyhkXw2+t
-	Ot7kKIO6R07HEwGeti60HoEUgAU5/gSrK+JmFJUxPDTAqRyenuJSy56g0aiDkk2c
-	dVjavaLaDvHf8E3OBlck6rOkHDWU1CwRksjgCrsPnFSP53DJ2rXqfyp1w1OBqEHS
-	7z4hFuCvOakrHuKZPX606mMRqt1Ru0qMMnDCSMl6sGeItXA5/XWlMqMZVSmUwkdz
-	XqDUK34B4lLmQ/9as55q5RL3Uw/5M7nBcD9OkZg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:YdKCTrQOfvDU7/39WqguXYMNaBk4LCrmhYoN7MVGbqk=:ZMeozl+UqFgNVP06tBKlrCvRG3XQdzoCh8EOaHFgF18=;
-X-ME-Sender: <xms:fqwZaxtNgi8yOxyOlATMEdrADRvJa0S6HC-nyGSTQlLZ7z6UbHTfKw>
-    <xme:fqwZa79ARlD4tpEUglQX3Xnub7NgeDeXvAq29ajSEgqipjhUKjfEga-pCNT2fSuy7
-    vlpxmB0HWC511WA_B_BbivRx2SxzEaJ5EUf_mAPTDCrEuglyd-_Ucx6>
-X-ME-Received: <xmr:fqwZa03oPtMhf7m9XwG8s65Ye2_ykp-HMMDSrWGq6E0uE67sIsGITBGLUesSbM_dIXXZ_7qr>
-X-ME-Proxy-Cause: dmFkZTGPNsaCA8OKlmvy1xHAOxfLHib+CfUU9Q9TfTcJTLeeLKMgmlfhCGRNHCHE7tIeh4
-    gG/14qLflmPOT8grKEK4p//D3zHN4uIiSPxdWxB+wpsW1E27wwdAjQ736Ef5iQ5NI3VYdx
-    KdSnPcGc8qZYDtoVErD0an58clxe0uEAt0HnZuowHrOxBggdCcohFHir9zNTtdM3TZ8P1v
-    oQRo3jkKDZ812sLFXGVJUe+SUl/CJStIIL3JGLHF9X+QvTMI+Vjs8YhbBPliz9F2sO+pA8
-    ELvyOk4mLBzLzidOnYoTQAb0SKJ/F7TsbYTTOkIJeIEuum5HCLvp9tC8PKgj122vliZLBQ
-    M3//CROPaGo1o5/pmVopSwfTA0YYZnk2l4Zum0z/gOl8UxYflMa2326JwD1rvq0QIvDEP3
-    88SudDJGvo5G+SHBoY2fYguXabwNNbZ2lCQCuWfGO4M4CWu+i5AenaQzJqZgyWzbJ8N60k
-    A30LFKNe+NaFx+xQPnl6A+h5DeXt/o19VEz0ivNmJB6vzKChU0UrK4fHVQnIMOEUBVDOCm
-    vBNzZxR+CumuL+yZi4oHpKtUiN0Q0cnGHuk2b0YMfH80BLUumKhF45iHQM+2/iP/XvGnbw
-    Tdm3AQg7+So+/HyiH88gYxJXy+SpPki9q9JGeGCdlw4NZSWU6yC7IN1EkVUQ
-X-ME-Proxy: <xmx:fqwZa4BwdmdEi-rkmygdernLXIkpazh8tlNR4dRuiOjvBMrXdrmshQ>
-    <xmx:fqwZa4cuuoK6hLIR6_oXZj32VGGj6TbBxymTLxtZV51_SD_JuKgZ5Q>
-    <xmx:fqwZa95a-NxCShj-M_roIZ37t7yaSBTU8p-lRyh_-YJljyKEZipwsQ>
-    <xmx:fqwZazV_zcjZZW0QG1tBqYPS1BTXfzG7mb2V2N_aykiXCyXZwpg75Q>
-    <xmx:fqwZa84hzzssUPVj9KoqApqIwLxV2wr031qapLlHb5v9-5HTc1R7PkMl>
-Feedback-ID: id06e481b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 14:31:09 -0500 (EST)
-Date: Wed, 9 Dec 2026 14:31:08 -0500
-From: Steven Rostedt <steven@rostedt.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Antoine Tenart
- <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/probes: Guard kprobe and fprobe dispatchers
- with tracepoint_srcu
-Message-ID: <20261209143108.6bb9688c@gandalf.local.home>
-In-Reply-To: <undine-1796462574527977604-0da2a90da49a73cd@undined.local>
-References: <20261204161150.21170-1-mhiramat@kernel.org>
- <undine-1796462574527977604-0da2a90da49a73cd@undined.local>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ik5OC0hA;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qm4WFMEj;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=yDxfz5ka;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VhD3UZOg
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id F192A1FB16;
+	Wed,  9 Dec 2026 19:31:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796844684; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yBPTsO57/M0zVUbWF7rsN09EVmzXHC21YSjvgtj4vOw=;
+	b=ik5OC0hAKYyjXH2IR9ymXBbR8NQ5+8rRmGhBJRDmK2Ri1CkO7YF372wUyct5y2wmMTmXvQ
+	2PHwijN4iHR3VGxFp9hc0DV2c8sPf5YSDQHu6hv+aOI0fk94rviDxnhKXj97k8oDODBLMk
+	BE89ofbt8x0k3hyOeR0kvzAnQAfbY4k=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796844684;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yBPTsO57/M0zVUbWF7rsN09EVmzXHC21YSjvgtj4vOw=;
+	b=qm4WFMEjncmf0qa1H69DiYZg0dPrMxqEfHzq+eCl5IbFhPuGsk3VPRBPbW+HAi5nqLlUVN
+	OoOGWehiwJI2ylDA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796844683; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yBPTsO57/M0zVUbWF7rsN09EVmzXHC21YSjvgtj4vOw=;
+	b=yDxfz5kaXiaGvLmV2ag59hSgiXPOV0cuC5HWu+7kf/A/Wf9vWlpPgrR9kLYtymjAkKXpH4
+	RNaKIvK6clBVzg7Mp4le5adxKvzqzPPP+ZtZH3bzQaNKdULdOXad4rjiSp4uL5BkasAMdZ
+	MKlE8+2vXEwaJm0sk1/beKxLz88n8eQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796844683;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yBPTsO57/M0zVUbWF7rsN09EVmzXHC21YSjvgtj4vOw=;
+	b=VhD3UZOgHkKrBjuaGZCH8U2H/9eWX9B4tFcNe0jJoolOpaynbmmAqqhHssrDBs+l5EysSD
+	Fv49LAIFU6pyiTAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A56D6134C6;
+	Wed,  9 Dec 2026 19:31:23 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id XAILH4usGWvmeAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 09 Dec 2026 19:31:23 +0000
+Date: Wed, 09 Dec 2026 20:31:23 +0100
+Message-ID: <875wx29rp0.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: jasmeet.bhatia.us@gmail.com
+Cc: tiwai@suse.com,
+	perex@perex.cz,
+	g@b4.vu,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] ALSA: usb-audio: Reset Blue Yeti firmware 0.20 after system resume
+In-Reply-To: <13f862e10e6bdf53642cededd6d9dd81@gmail.com>
+References: <20261118013948.73155-1-jasmeet.bhatia.us@gmail.com>
+	<13f862e10e6bdf53642cededd6d9dd81@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,23 +112,316 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	TAGGED_RCPT(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	RCVD_TLS_ALL(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -10.80
 
-On Sat, 05 Dec 2026 18:22:54 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-
-> Hi Steve,
+On Wed, 09 Dec 2026 18:46:39 +0100,
+jasmeet.bhatia.us@gmail.com wrote:
 > 
-> Since this patch depends on the fixes in tracing/fixes branch: 
+> Hi Takashi,
 > 
-> >    https://lore.kernel.org/all/20261201155010.3f9d268d@gandalf.local.home/
-> >    https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org  
+> Just following up on the patch since it's been about three weeks since
+> the v2 submission.
 > 
-> I think this should also be picked with those in the same branch.
+> I would appreciate any feedback on the revised implementation, and
+> whether this deferred reset approach is acceptable in the USB audio
+> driver.
 
-Hmm, this patch doesn't apply cleanly to the fixes branch (which has also
-been pulled into Linus's tree). Can you rebase off of v7.4-rc6?
+I overlooked v2 due to the recent flood of patches, sorry.
+Let me take a quick look...
 
--- Steve
+> Thanks for your time and review.
+> 
+> Jazz
+> 
+> On Tue Nov 17, 2026 at 5:39 PM -08:00, jasmeet.bhatia.us@gmail.com wrote:
+> > From: "Jasmeet (Jazz) Bhatia" <jasmeet.bhatia.us@gmail.com>
+> > 
+> > Blue Yeti Classic microphones (046d:0ab7, bcdDevice 0x0020) may
+> > remain enumerated after system suspend/resume while capture fails with
+> > -EIO.  USB resets, unbind/rebind and USB_QUIRK_RESET_RESUME do not
+> > recover capture on this firmware.
+> > 
+> > Send the device-specific AudioControl SET_CUR command to restart the
+> > Yeti's MCU and USB logic, allowing it to disconnect and re-enumerate.
+> > Since the command disconnects the device, defer it to a freezable work
+> > item after the last ALSA interface completes its system-resume
+> > bookkeeping instead of sending it inline from the resume callback.
+> > 
+> > Keep a single work item in the card, avoid overlapping reset requests,
+> > and serialize scheduling against the disconnect shutdown transition.
+> > Drain the work item before ALSA resources are released.  On a failed
+> > control transfer, allow a later system resume to retry while the device
+> > remains connected, without immediately requeuing the running work.
+> > Disable runtime autosuspend for the affected firmware so that a
+> > runtime-suspended interface does not bypass this system-resume path.
+> > 
+> > On the affected device, five consecutive system suspend/resume cycles
+> > caused automatic disconnect and re-enumeration, with capture working
+> > without a manual replug.  Unplug/replug and suspend while unplugged
+> > followed by reconnect were also tested. ftrace confirmed that the
+> > firmware-reset worker completed in about 2 ms.
+> > 
+> > Signed-off-by: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
+> > ---
+> > v2:
+> >   - Rebase onto ALSA commit 01f46c3244c9.
+> >   - Use one embedded work item per card instead of dynamically
+> >     allocating work and managing module references.
+> >   - Queue after ALSA system-resume bookkeeping completes.
+> >   - Synchronize reset scheduling with shutdown and drain work
+> >     during disconnect.
+> >   - Retry failed transfers on a later system resume.
+> >   - Disable autosuspend only for the affected firmware.
+> > 
+> > v1: https://lore.kernel.org/lkml/20261021231754.16928-1-jasmeet.bhatia.us@gmail.com/
+> >  sound/usb/card.c     | 17 +++++++++++++-
+> >  sound/usb/quirks.c   | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+> >  sound/usb/quirks.h   |  4 ++++
+> >  sound/usb/usbaudio.h |  6 ++++++
+> >  4 files changed, 87 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/sound/usb/card.c b/sound/usb/card.c
+> > index 59979b7..e681cb8 100644
+> > --- a/sound/usb/card.c
+> > +++ b/sound/usb/card.c
+> > @@ -756,6 +756,7 @@ static int snd_usb_audio_create(struct usb_interface *intf,
+> >  	atomic_set(&chip->active, 1); /* avoid autopm during probing */
+> >  	snd_refcount_init(&chip->usage_count);
+> >  	atomic_set(&chip->shutdown, 0);
+> > +	snd_usb_init_resume_quirk(chip);
+> >  
+> >  	chip->usb_id = usb_id;
+> >  	INIT_LIST_HEAD(&chip->pcm_list);
+> > @@ -767,6 +768,8 @@ static int snd_usb_audio_create(struct usb_interface *intf,
+> >  	INIT_LIST_HEAD(&chip->mixer_list);
+> >  
+> >  	snd_usb_init_quirk_flags(idx, chip);
+> > +	if (snd_usb_yeti_fw_020(dev))
+> > +		chip->quirk_flags |= QUIRK_FLAG_DISABLE_AUTOSUSPEND;
+
+So far, simple one-line additions that depend on the device.
+They are ugly, but they can be cleaned up once when we introduce more
+generic ways of quirk handling (e.g. via quirk_ops callbacks).
+
+But...
+
+> >  	card->private_free = snd_usb_audio_free;
+> >  
+> > @@ -1104,12 +1107,20 @@ static bool __usb_audio_disconnect(struct usb_interface *intf,
+> >  				   struct snd_usb_audio *chip,
+> >  				   struct snd_card *card)
+> >  {
+> > +	unsigned long flags;
+> > +	bool first_disconnect;
+> > +
+> >  	guard(mutex)(&register_mutex);
+> >  
+> >  	if (platform_ops && platform_ops->disconnect_cb)
+> >  		platform_ops->disconnect_cb(chip);
+> >  
+> > -	if (atomic_inc_return(&chip->shutdown) == 1) {
+> > +	/* Exclude new reset work before waiting for pending work to exit. */
+> > +	spin_lock_irqsave(&chip->resume_reset_lock, flags);
+> > +	first_disconnect = atomic_inc_return(&chip->shutdown) == 1;
+> > +	spin_unlock_irqrestore(&chip->resume_reset_lock, flags);
+> > +	if (first_disconnect) {
+> > +		cancel_work_sync(&chip->resume_reset_work);
+> >  		/* wait until all pending tasks done;
+> >  		 * they are protected by snd_usb_lock_shutdown()
+> >  		 */
+
+... here look too ugly.  The very device-specific code sneaked into
+the generic core code.  This must be done somehow in a cleaner way.
+
+
+
+> > @@ -1248,6 +1259,7 @@ static int usb_audio_resume(struct usb_interface *intf)
+> >  	struct snd_usb_stream *as;
+> >  	struct usb_mixer_interface *mixer;
+> >  	struct list_head *p;
+> > +	bool system_resume = false;
+> >  	int err = 0;
+> >  
+> >  	if (chip == USB_AUDIO_IFACE_UNUSED)
+> > @@ -1291,12 +1303,15 @@ static int usb_audio_resume(struct usb_interface *intf)
+> >   out:
+> >  	if (chip->num_suspended_intf == chip->system_suspend) {
+> >  		snd_power_change_state(chip->card, SNDRV_CTL_POWER_D0);
+> > +		system_resume = chip->system_suspend != 0;
+> >  		chip->system_suspend = 0;
+> >  	}
+> >  	chip->num_suspended_intf--;
+> >  
+> >  err_out:
+> >  	atomic_dec(&chip->active); /* allow autopm after this point */
+> > +	if (system_resume)
+> > +		snd_usb_apply_resume_quirk(chip);
+
+Here also.  The quirk doesn't need to be applied only at that moment.
+It's just a matter of your device.  Such a condition check should be
+rather put inside the quirk handling itself.
+
+So, the quirk could be applied before the above chip->system_suspend
+handling, too.
+
+> >  	return err;
+> >  }
+> >  
+> > diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+> > --- a/sound/usb/quirks.c
+> > +++ b/sound/usb/quirks.c
+> > @@ -11,6 +11,7 @@
+> >  #include <linux/usb.h>
+> >  #include <linux/usb/audio.h>
+> >  #include <linux/usb/midi.h>
+> > +#include <linux/workqueue.h>
+> >  #include <linux/bits.h>
+> >  
+> >  #include <sound/control.h>
+> > @@ -1708,6 +1709,66 @@ int snd_usb_apply_interface_quirk(struct snd_usb_audio *chip,
+> >  	return 0;
+> >  }
+> >  
+> > +/* Blue Yeti Classic firmware 0.20 stops capturing after system resume. */
+> > +bool snd_usb_yeti_fw_020(struct usb_device *dev)
+> > +{
+> > +	return le16_to_cpu(dev->descriptor.idVendor) == 0x046d &&
+> > +	       le16_to_cpu(dev->descriptor.idProduct) == 0x0ab7 &&
+> > +	       le16_to_cpu(dev->descriptor.bcdDevice) == 0x0020;
+> > +}
+> > +
+> > +/* The device-specific SET_CUR command reboots the MCU and USB device. */
+> > +static void snd_usb_yeti_reset_work(struct work_struct *work)
+> > +{
+> > +	struct snd_usb_audio *chip =
+> > +		container_of(work, struct snd_usb_audio, resume_reset_work);
+> > +	static const u8 reset_cmd[] = { 0x00, 0x09, 0, 0, 0, 0, 0, 0 };
+> > +	int err;
+> > +	unsigned long flags;
+> > +
+> > +	if (atomic_read(&chip->shutdown))
+> > +		return;
+> > +
+> > +	err = usb_control_msg_send(chip->dev, 0, UAC_SET_CUR,
+> > +				   USB_DIR_OUT | USB_TYPE_CLASS |
+> > +				   USB_RECIP_INTERFACE,
+> > +				   0x0a00, 0x1900, reset_cmd,
+> > +				   sizeof(reset_cmd), USB_CTRL_SET_TIMEOUT,
+> > +				   GFP_KERNEL);
+> > +	if (err && err != -ENODEV)
+> > +		usb_audio_warn(chip, "Blue Yeti resume reset failed: %d\n", err);
+> > +	if (err) {
+> > +		/* Retry only on a later system resume if still connected. */
+> > +		spin_lock_irqsave(&chip->resume_reset_lock, flags);
+> > +		if (!atomic_read(&chip->shutdown))
+> > +			chip->resume_reset_queued = false;
+> > +		spin_unlock_irqrestore(&chip->resume_reset_lock, flags);
+> > +	}
+> > +}
+> > +
+> > +void snd_usb_init_resume_quirk(struct snd_usb_audio *chip)
+> > +{
+> > +	spin_lock_init(&chip->resume_reset_lock);
+> > +	INIT_WORK(&chip->resume_reset_work, snd_usb_yeti_reset_work);
+> > +	chip->resume_reset_queued = false;
+> > +}
+> > +
+> > +void snd_usb_apply_resume_quirk(struct snd_usb_audio *chip)
+> > +{
+> > +	unsigned long flags;
+> > +
+> > +	if (!snd_usb_yeti_fw_020(chip->dev))
+> > +		return;
+> > +
+> > +	/* Keep queueing atomic with disconnect's shutdown transition. */
+> > +	spin_lock_irqsave(&chip->resume_reset_lock, flags);
+> > +	if (!atomic_read(&chip->shutdown) && !chip->resume_reset_queued) {
+> > +		chip->resume_reset_queued = true;
+> > +		queue_work(system_freezable_wq, &chip->resume_reset_work);
+> > +	}
+> > +	spin_unlock_irqrestore(&chip->resume_reset_lock, flags);
+> > +}
+
+Better not to put things in quirks.c any longer.
+I'm thinking of splitting the whole stuff and factoring out to each
+quirk in a separate file.
+
+> >  int snd_usb_apply_boot_quirk(struct usb_device *dev,
+> >  			     struct usb_interface *intf,
+> >  			     const struct snd_usb_audio_quirk *quirk,
+> > diff --git a/sound/usb/quirks.h b/sound/usb/quirks.h
+> > index 0a723c2..2b0ce93 100644
+> > --- a/sound/usb/quirks.h
+> > +++ b/sound/usb/quirks.h
+> > @@ -15,6 +15,10 @@ int snd_usb_apply_interface_quirk(struct snd_usb_audio *chip,
+> >  				  int iface,
+> >  				  int altno);
+> >  
+> > +bool snd_usb_yeti_fw_020(struct usb_device *dev);
+> > +void snd_usb_init_resume_quirk(struct snd_usb_audio *chip);
+> > +void snd_usb_apply_resume_quirk(struct snd_usb_audio *chip);
+> > +
+> >  int snd_usb_apply_boot_quirk(struct usb_device *dev,
+> >  			     struct usb_interface *intf,
+> >  			     const struct snd_usb_audio_quirk *quirk,
+> > diff --git a/sound/usb/usbaudio.h b/sound/usb/usbaudio.h
+> > index c6d5921..1ef0f33 100644
+> > --- a/sound/usb/usbaudio.h
+> > +++ b/sound/usb/usbaudio.h
+> > @@ -7,6 +7,8 @@
+> >   *   Copyright (c) 2002 by Takashi Iwai <tiwai@suse.de>
+> >   */
+> >  
+> > +#include <linux/spinlock.h>
+> > +#include <linux/workqueue.h>
+> >  #include <sound/core.h>
+> >  
+> >  /* handling of USB vendor/product ID pairs as 32-bit numbers */
+> > @@ -43,6 +45,10 @@ struct snd_usb_audio {
+> >  	unsigned int system_suspend;
+> >  	atomic_t active;
+> >  	atomic_t shutdown;
+> > +	/* Protects reset queueing against concurrent device shutdown. */
+> > +	spinlock_t resume_reset_lock;
+> > +	struct work_struct resume_reset_work;
+> > +	bool resume_reset_queued;
+> >  	struct snd_refcount usage_count;
+> >  	u64 quirk_flags;
+> >  	unsigned int need_delayed_register:1; /* warn for delayed registration */
+
+Here also you shouldn't add too much in this core structure.
+If device-specific resources are needed, keep it in another object,
+and put the pointer here (something in a generic form like
+void *quirk_private_data), to be dynamically allocated / freed.
+
+
+thanks,
+
+Takashi
