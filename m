@@ -1,65 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835150;
-	b=sJSxzcCJRhjCMMu6sUcXG5EGxuDB07KS96tdbKD+Oa31WmHqXf4ZmsOZEPAtcewykSm7
-	 tOyG31U9MtThFyInXStBmXhPP/o3lLRIj4POZY/aGlQOjiapKQS54LJiJOlASE54HRDdl
-	 +A9p1uDPaKoL6suwVfCY8Imkh9zDxfE9Yn/UQ3rSJ9AolBrQmDTVFYRAH7SSp+PxvQugC
-	 z6HEPB0R8mhq+8gvGyI1vKclnKPBArLbRGs9HN+pQsTa2UVP/7qKTmbxC4SI5TvyCXRQ7
-	 4apkrzMInhCwhZNg60kISUEUwbc2xuA94xyi9N4NNOfClZ9FBpQioVYyi9V/TS7luqA==
+	t=1796835216;
+	b=KScf/+6NEDnIPaL+qwOtObxGmMSWASRPhkX0rAIjovw94Z7iOfzbOiTJOwSX0NY/mUre
+	 61BkmSPf3UIPwUxZYUNpHKxHPZgr6TxwaJI6u/cLfvZa52TFkA7wIF44vmTAq325QE4fi
+	 DqdlEDzQs99XDLYlJ4ZhqfbPpduN8lVjGbDCdPJCjU0S25b+Qdp0Ojm5xBjXts6p7flqP
+	 wkCdO/JQJszmPeMCuGRPQXt46/j9WYTw3NcPDHIamqnCwCVlqkbZje9GeW9Vu8OeuIznc
+	 IvlO9WjvrJEUo2YPYrbn6+sZJ4Pk8LcTAlcqepnwZlmlwUOHTL7GzNbqMfjKRIGeT0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835150;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xJg3hwe5sloIacOQY3jsWWHoXDTouwjJM0WDNVu16NI=;
-	b=iTrdjlO+Oc3d5fec6+ytkkRG/enLCI4QJAJ4E2JfPDiNOuK/WrDc6DBxMMMzQU2Q5PPd
-	 3/RSKse9Sy0Dwqlf5d7ZRe7a7YbC73+LYic9+dokgoRzGeBQKNu3WLP18zu7qlp2LA2zH
-	 w3fa4KRnK3rcg5B85iLpoXuijaaQbpOlN41aNAVS/Un0VEx4xfIdWrb5v/xAo64CPkNzk
-	 xi48Osk5O8UDzG4boPoF5Y7VKQ7Ntapk9KoUFsZtq0zQ+7fHDkx3QZe/jKJF/DCAq1zsV
-	 ubR7er9wuP0W2SMjLQ/X4yfD71hhneLYwAR5AdwLNspQBeu/H4JQU2aoPdJ+wpdz1Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835216;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=U962Cyt7jkC7JCdXCFCaMLmPTsuaJQXqVr68vm4aiMc=;
+	b=jlLIa4XmKWj5nm0mGvD1FfEfXfkqgTg+JuizM+pCxcYT/9wBV74zDdXOI+ytVbmAW9ni
+	 FgZvDdb4Zv3jrGRk4AsbE4zOxeLLAivoL6el5EwOQnQx+XdHfAtwOP+o2nogTp42Pt9dN
+	 srroLAiJGTm6OuE5OBXoesSo+m2edp14zFe/nPy8MNesrmjyQptqI3kcI3Gh81MROZH5G
+	 1jcPWXtAIz+Q/50Dgp3ZGsg7KwkA5mkmayq/B193gw/A24yZ7M5grLgsJWKkGafDOgXhF
+	 LkfGypncCXBuQwmoibEz82ifwkP6VE13ebgSQgYypMRxVeYZrkaCVMm9Pd1H6OX58Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="G/6F32vX";
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6s7oQ2K;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8196260A2623
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:52:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8196260A2623
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2EB606A686
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD2EB606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=G/6F32vX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=xJg3
-	hwe5sloIacOQY3jsWWHoXDTouwjJM0WDNVu16NI=; b=G/6F32vXflegjNUuHuuk
-	DzD+yDjK4DphC9S0YSWw/0YjJdK4x7HmCBNmXCoz6RpGUiXlJgTJmhoPcH/zgteT
-	OKyFa81buWCwu7lBenIfyvkBojtzhotI5xQMDC/C9XGLDQYFQt7Cp6xoGEx2cLjt
-	T0AfNg7fHRvlxXeod4itcR/zQ2P06o0EhN1SMNHSGmbHTUjYyYTnnwDJaaJbjvAb
-	8QKfOoao4kvFsjYR4yDK+5+BDwo5zTHO6oCy2GezYeYLaAJZsZENqfqC+mSZcHWy
-	VVorddNZtg59jj6D/hRcixNLiHpnv1ar3t88k6RNjuCBVkCvNJnscK7HM6ajrf7S
-	7w==
-Received: (qmail 367880 invoked from network); 9 Dec 2026 17:52:27 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 17:52:27 +0100
-X-UD-Smtp-Session: l3s3148p1@q9ejSDZiCuUujnuP
-Date: Wed, 9 Dec 2026 17:52:25 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Yige Jiang <yigejiang86@gmail.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] i2c: rcar: release DMA channels when host notify setup
- fails
-Message-ID: <axmHSV7B4otWSc47@shikoro>
-References: <rc-b1-20261110-vc-182-eee62ef398fd@gmail.com>
- <ec57d879-3b89-43d0-855d-723086e0a9fd@app.fastmail.com>
- <8EEA85C0-CEAB-4E68-AC57-4979DCB7369F@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6s7oQ2K
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1358760c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:53:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796835215; x=1797440015; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=U962Cyt7jkC7JCdXCFCaMLmPTsuaJQXqVr68vm4aiMc=;
+        b=t6s7oQ2Ku0zk9JnVh3jSNFzEfM3sNtAz9W0Yeg2rf41bfopJfIk0s+o/fcfAl3zrlE
+         +vj9rGp1XWlxfJ9AH3JMc5MQHuei4rC3ibnSFxroq8zkW4bbRLQOUA1Em/jDYX45YRgq
+         rGUZ2I3wqTFHSrOA6ofmv0yo/dX2wAxBhphP7PnzuJ/DLvgBUWOfoTqb6L8zhs9MsraE
+         4gPsr6h/eB5wm+ggVANdV3Ml8V6daI1lG62PPYlcnesISHXCi6qkVkTap0+Jvidx4AN2
+         VggbWMLolxJ3D5vEzOgNMjA6wTi30K/AeGCZlJDIZPdNJiF3b5q4/Tq4z3a9l+Ka12/4
+         2SGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796835215; x=1797440015;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U962Cyt7jkC7JCdXCFCaMLmPTsuaJQXqVr68vm4aiMc=;
+        b=DjgB9jIFHMAhdjv3LdClQ8cvcZo4K4rjVQUy9CkdH0366AFxmV/fmpPMl1VStpU+pT
+         cIi0SIKa49lZpuVV1zVbvkjN1uadFgbbl0ZpV9scHsovgIsfp0wbx9cCSkbavhmjA66+
+         5TgfpP6rCzvUVw+BTDuTMpLv0C+PoxbtZBciV9K/JEhy+h7l3NQdCh0DPuT+UXNzsz4z
+         XcLrS39TLX/XqrE0xjVnfAIVwoLGbRzb/zf7kWF1YmqsmjoF7+1rCpDWLMQutmDUtf2G
+         Sc1Fwvg8U6Zq0i55sWSdJyPkFJsIb5OKgYVbnfmXhWa86TKndmzOpAgA2wZGr8MEm88W
+         3LZA==
+X-Forwarded-Encrypted: i=1; AL+hErGOPiNafPCTrRAlK0k9hZEzLnnxvJ28GektMBSOVvcgLPLvhvKsVOVxEaP09RXld8vXQpJKGrDseHHi/wA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nxJ8GLFUOaxZ3fkW6HlbhX20+RbwXtiUphZLybanK6ff8BSek
+	jemfEzAEAMi01ZwjxWL2ocpWRho9iYG+1SQ53E9Z21FTdxsyxkKqWJsb
+X-Gm-Gg: AZFdTZe8bfNoME6qSNVKAIrDtXYlaXy5MFWkE2JKW6s0zs11MOkCVLVOD/jFwjgYSmg
+	1PhDsDgPO1ezNs8BahVZz/D3XUv7ckk7e7oDEm0rIQdq6mCGYuhRsSYn/OZAcRvS7aAKsyYwTyf
+	AcsqKU8zTOrhstMyVowAIaZXOtaPzJfMiUI0XXpwIJXSL6YLZjh1QjNEtJyDmSGhgMMZXASjV24
+	NTYU0FUwP3vs8nvP5wui/TMPlx8GomdV5/jKKfo2JAgWZgGREv2rcsmBXNDIx9Bm95mblE66FIe
+	ZyHP/odAjwjb/8qHljrTFU8MrdwXWGkXU2Yp3C1tl9QmOeiE2FPoYdNT1RtDzVW+nuXkPjR4Nki
+	flG12c/IOQZ5ESFonKHOq24OPPHsD3chDO+goUoL0z7quz2/OXhg1n/jzFuJpdE13UWLcBUX/MK
+	P/JRmcz6M6FBVVbydFjxjgdyd5M/bCcEj/kDYeCfPEnjC3Z8szi9HMBv3VZSjt8D5i+vDBHlbB9
+	W7s+uwHx849DezAhtKPy7vbgVznXpCukmlo/kkkwKzZMwfqH9/AP5JQokbxtDvjC4Z5gh3nbscH
+	vugFS6/hS5eTCb+pxdaJ0gfPU4f4M//RM+kuzcyDJMa7zW5rZlrYdUttj7E33MtE0K5+X0P3Rv+
+	fc4e12XzXaWxm/iIjBPuvp6exSe6qFa3w
+X-Received: by 2002:a05:701a:8148:20b0:151:2e62:fe6d with SMTP id a92af1059eb24-1b5fe844150mr2441659c88.22.1796835214729;
+        Wed, 09 Dec 2026 08:53:34 -0800 (PST)
+Received: from ?IPv6:2a03:83e0:115c:1:1711:43ff:7032:1957? ([2620:10d:c090:500::4:f067])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6581e9sm8871226c88.4.2026.12.09.08.53.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:53:34 -0800 (PST)
+Message-ID: <040361ba259c6910bcb6c5d598e88bfd7433d874.camel@gmail.com>
+Subject: Re: [PATCH bpf-next v3 3/6] libbpf: Resolve kfunc variants by
+ prototype
+From: Eduard Zingerman <eddyz87@gmail.com>
+To: Ihor Solodrai <ihor.solodrai@linux.dev>, Alexei Starovoitov
+ <ast@kernel.org>,  Andrii Nakryiko <andrii@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Kumar Kartikeya Dwivedi	 <memxor@gmail.com>
+Cc: Alan Maguire <alan.maguire@oracle.com>, Emil Tsalapatis	
+ <emil@etsalapatis.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu
+ <song@kernel.org>,  Tejun Heo <tj@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev
+Date: Wed, 09 Dec 2026 09:53:32 -0700
+In-Reply-To: <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
+References: <20261124224811.16134-1-ihor.solodrai@linux.dev>
+	 <20261124224811.16134-4-ihor.solodrai@linux.dev>
+	 <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
+	 <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,55 +110,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xT4rmbxqX3AOs0LP"
-Content-Disposition: inline
-In-Reply-To: <8EEA85C0-CEAB-4E68-AC57-4979DCB7369F@gmail.com>
 
---xT4rmbxqX3AOs0LP
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Thu, 2026-12-03 at 21:51 -0700, Ihor Solodrai wrote:
 
-Hi all,
+...
 
-> You're right. I said pre-Gen3 because the driver disables Host Notify
-> on Gen3 and later. I overlooked that the pre-Gen3 controllers don't
-> support DMA, so there's no DMA channel to leak on that error path.
->=20
-> Please disregard this patch. Sorry for the noise, and thanks for
-> catching this.
+>                                           kfuncs  objects  kernels
+>    kernel types before v6.11                  15       43  v6.1-v6.10
+>      BPF selftests                            15       39
+>      bpfjailer, libbpf-rs, bpf-tutorial        5        4
+>    stacked ___v2___compat names                3       46  v7.2, bpf-next
+>      tools/ and selftests/sched_ext            2       28
+>      scx repo                                  3       18
+>    bpf_cpumask_populate()                      1        3  v6.18, v7.2
+>      BPF selftests                             1        3
 
-Yes and no. The described situation cannot happen and thus the patch
-description is wrong.
+Selftests are irrelevant in this context, the question is about
+programs in a wild. With selftests filtered out:
 
-I think the patch itself is useful, though, because we might later add
-some code which also bails out to 'out_del_device' and then releasing
-DMA is needed.
+                                           kfuncs  objects  kernels
+    kernel types before v6.11                   5        4  v6.1-v6.10
+      bpfjailer, libbpf-rs, bpf-tutorial        5        4
+    stacked ___v2___compat names                3       46  v7.2, bpf-next
+      tools/ and selftests/sched_ext            2       28
+      scx repo                                  3       18
 
-In order to not overlook this tiny detail in the future, I'd vote to
-apply this code with an updated commit message. It won't hurt now but
-might save us a leak in the future.
+6.11 was released two years ago. We can follow-up with bpfjailer
+internally, I don't think there are many external users.
+The scx breakage was agreed upon with scx folks.
 
+My preference would be to avoid accumulating name resolution rules if
+that can be avoided.
 
---xT4rmbxqX3AOs0LP
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZh0kACgkQFA3kzBSg
-KbYwyg//eKOMEQjZo+UGHjPl9Hw6oOipSWhV6Lf/Z9Yk4+rtbdPwAt7jJUOyY4N+
-ROho9G6tZlFuNMLHSMa8QosVon0HvkjSQj/JX4++Z3U38PCfgYEhRNJ3XrIaZjg8
-ID6ZATUrtEbrufQoKbB3yi3zSzatRtvcJ1qbQggm/oYhC86TtqERGQddJIvJsphX
-RtM+9EMVM62SjoD3rsJDClFPJ6x0ODqvXaxcftD9bZcAjiG8ewZn5mxq6uKCtmkF
-uWZlR6NdS9LOy5CqCS/xxFgGWOubMpnnfX9TacUVpdhtShx3un9YbRXcJ89S1klJ
-Nen6lrWC2msA1YvvX23o2h+k4OwQaJEn67px6Tibg33zcmabXBJoV+OQLwKRyf9K
-PgoEzrlFwfPmfoDgqWitWsk8yGWrncFMFhIXjnyK3YCGeJIIx5QVGRtC7ublFBCB
-KqpqIxjzD4q9hW1g4jm6UTB7SreSST4yUHxdHtX7r9qlrvMRx1AJdqRK8+re13zh
-SlshIyH6KZf4TG1OFDU7YPmT0aQKAyhitZ+xIp7Frql4aDYuhaGvdWqwlHPmiKKe
-ggCuFE2BUPluKAC+5rRvhqzvzUhWI8BS8uBr0Pf4bs0CqE4iDizqWYNODpr4dL5O
-bW2D3rRydebWy8IetvN9ECrUhpm0SoHhbQHKuI9pN+LC10oj97A=
-=IP39
------END PGP SIGNATURE-----
-
---xT4rmbxqX3AOs0LP--
+Alexei, Andrii, what do you think about statistics above?
