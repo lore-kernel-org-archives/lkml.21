@@ -1,70 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829684;
-	b=Qn4+D/VRPnu880i2xcmJ/XJH4XPuAQGiq+RbH4EfQa6ke8p/T+kPOHTew0P2Ctn9mROs
-	 7bbOM2roSfPkbIVvvcTugvlVAVJZgsDPQ/MbVLFzZgC6g5pZTvQQnVL3smiA3dXsF7Yf1
-	 Mxks6Nxmo3Deh64F1BmYZjHb1+fzHCwYi+vUDV0PSgrPN4dUKKfJ3nPOjx6ahzAPP/WII
-	 kAjd8pkBkOEERusDxpII0YvKo8wSSlPrxLmC+q1IT2AR0FqtP+Rc2kwxSDwoM7mFI3tcG
-	 q2VEeT1QcXOD5LFlgw/De7B5N0DWssPuKyDF/ffDzFR9Yy+EKr7jk4CHo9N+txueuLw==
+	t=1796829685;
+	b=XMNd7Fs+hUhe/uVtPL0AUNd0qAekyy1Bv1RaVaeBN73FWqZw5dPiwQrOpBd09tu872sy
+	 nej5rtmo8giCVDlqicCdw/0si2gDZKMKLyiVswNrFdTllxEfy+b4ad1LKRprlM4T0wkG7
+	 PFOaAppoucG4KiOAikUuUTnRbcnaq9P6aQzhiBxyqvCLoHPV9gWDL1z0tinO3oECk5XRV
+	 NyuHQeDtCHYKUy0h2QcOWQIi/f4QQQEvJ9OjZtIrVztFi92ZEbfLbRwzdaaPf/jmzVmB7
+	 1x+C9jv3Ke9u+XnPdGjro3v9B76HO2YtoPK6EEFhGXp5FU49sC03YiEdY+VLJ/Uo2yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829684;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=cIla6+jMBgkC/NiS3cm+6cn/HmvK8B90By1ZADM03Qg=;
-	b=0FI6BZqMtZkapKbzSsMEQ4m9wsDN1bf2alo8gH8Rcav5wOSvExy3xSlv9GN7+QTGlMgK
-	 oCVp6O+N+sfKdbwo2yqfIuEJWClExQerZMmeHQB9Jh/rVOlIbsiNZqv07aNI+/6hKlkaC
-	 lxx3C/Z7KR/ylkW/by9FuOg7M/EMxnm6rQgeri/48T4mwr7xSDpXh18wlTnEjETfRuumh
-	 +i5s8BHzswmCOruH4r1HeXE+x7B5Ed3nRpleY9E28oYawdE010uvXs+Dkf1Db0utDuUSL
-	 HX8SBYGDwiQP+6d5sc8HqDcbMmtrj6uit8dX7LPckexCMr9dCTohgGCI050utTyMsbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829685;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wlgL2YEy1cEPhnb/vX8qniQy00PIREZhCZmW3FgJYw8=;
+	b=f04khefJvx5S80yIn09JSIVM1hc3oW+5UYhTJsfhYcbq1PZPgdp8i66peUsIV5RQCiYz
+	 Aq1CM1IwjHNoq8jL5rMLNlR6zSN3xglDyYdhnOboqy0vjOmnEKqAmOwww1Yhc0EVpYctz
+	 FhSgCtUNJt6fmOz1vPsFQTqMAkk5kVfz1/fsB9BX2kLZGp1/VcMR3unbYjK38AVXVeROa
+	 R5xJY4/JeYmqrGCb7fq1bC5QNtX0Zx3z+ZRfYc43OttK5l9KvoE1zhXPmAE+ZGChSY/S6
+	 zQXi95WUIeb2HkVdcfAa6Rw0kQ54wVHVios06fJAGFIK28QLO85VVqNMNBKMmiRnRAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=d6nipS9R;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=4LTAIzSX;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0956606A338;
-	Wed,  9 Dec 2026 15:21:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0956606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95ABD606A33B;
+	Wed,  9 Dec 2026 15:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95ABD606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=d6nipS9R
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=cIla6+jMBgkC/NiS3cm+6cn/HmvK8B90By1ZADM03Qg=; b=d6nipS9R+a3/LE0Wp3HuTSqNqS
-	MTj1GvfPStUP/r4ygclY7EMU3RR4yPii7HmAQxmDMDkNLoJWR1a2yv3Fh/ev2hcWvxF1/Ian9u+jH
-	ULBEHTWot0LfCROWG4IdjiVkTVVWSTLdRCBRdn5XmKBs2qPTEawKsNbWgIHKQ8VF9pih4nbtlHEHp
-	GPyn4UAFvOJkM4c9cxCs4MslJbtFaGHSzARQTNK6nk3jn7Mdro4FLCzLfPY/72pomRWd2orJGEnJc
-	hrhsMNkNk5HkLF4kwRly/V7AgrP4cBsA05G64iVVXzV5S4VISKohNNTukUvMkRNRsmk5IBGyjzAxR
-	4KMIymxg==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xbJTp-00793r-0q;
-	Wed, 09 Dec 2026 15:21:17 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: daniel@thingy.jp
-Cc: arnd@arndb.de,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	robh@kernel.org,
-	romain.perier@gmail.com
-Subject: Re: [PATCH 0/4] arm64: mstar: add the M7642 SoC and the FFALCON 65S535D Pro
-Date: Wed,  9 Dec 2026 23:21:05 +0800
-Message-ID: <20261209152105.8-1-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CAFr9PXng9w7uwU7ZA6Aff+2mGsfU=WmSn_sZOVLrRpWzctvfgw@mail.gmail.com>
-References: <CAFr9PXng9w7uwU7ZA6Aff+2mGsfU=WmSn_sZOVLrRpWzctvfgw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=4LTAIzSX
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jl00t2lHWz1XMG49;
+	Wed,  9 Dec 2026 15:21:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796829675; x=1799421676; bh=wlgL2YEy1cEPhnb/vX8qniQy
+	00PIREZhCZmW3FgJYw8=; b=4LTAIzSXtd1Y8OGyAhAldwDc2DFZBMw2WQfMfXlt
+	V8Kh90PQ6865rR6HPet2jCWBTJOiVZoaKg4R2aQFpmx/U4LPRi3csyVXOBEKQEMI
+	amNs5CTX6NW6D0ykSBeMh9m3pOAT5yG6pAWrwgSwz/q3/fd8KUdrbDHkYAdghUZK
+	TLv3aiIyaPr00gznokgUIhK/I6DomDHH+PXzCcDvd6kqTcCkpJ/jasTvvt18YHW0
+	bxC3gnl49kr6P/zGZi62ca0Am2yXErXLW+a7QLnP8gzVI2lXsRfN0l11pdtxt5wZ
+	Uk1X5qlb1mqlbzxeqN6uWvEiU0bQXEp37yk2MC5W250X1A==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id ScS2JkPmJOoo; Wed,  9 Dec 2026 15:21:15 +0000 (UTC)
+Received: from [192.168.0.215] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jl00p5vpjz1XMFwj;
+	Wed,  9 Dec 2026 15:21:14 +0000 (UTC)
+Message-ID: <ebed8090-0d80-472c-a848-dd09e2ef1727@acm.org>
+Date: Wed, 9 Dec 2026 07:21:12 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,22 +70,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] scsi: ufs: core: Support multi-run FOM averaging
+ during TX EQTR
+To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>,
+ Randall Huang <huangrandall@google.com>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
+ Bean Huo <beanhuo@iokpp.de>, Stanley Jhu <stanleyjhu@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>,
+ Peter Wang <peter.wang@mediatek.com>, Kees Cook <kees+treewide@kernel.org>,
+ linux-kernel@vger.kernel.org
+References: <20261209062318.3749399-1-powenkao@google.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261209062318.3749399-1-powenkao@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Daniel,
+On 12/8/26 10:22 PM, Po-Wen Kao wrote:
+> Single-shot RX FOM measurements during UFS TX EQTR can exhibit
+> run-to-run jitter, causing suboptimal TX EQ setting selection when
+> nearby settings have similar eye margins. This series adds configurable
+> multi-run FOM averaging and full-precision FOM sum ranking to TX EQTR.
+For the series:
 
-On the IP question: they are not the same block nor a variant of it -- I do
-not think a driver could be made to match with small changes -- but they are
-clearly the same series, and a lot of the behaviour carries over, so your
-drivers are a very useful reference for the M7642 side.  I would be glad to
-help with the cleanup and maintenance of that pile of commits, but I have no
-hardware to actually verify anything on, so for now I am of limited use
-there.
-
-On ethernet: I had a first look and did not find anything flushing the DMA
-path, so that may well be exactly what is missing.  I will dig into it
-slowly.  Thanks for the pointer.
-
-Best regards,
-Emfox
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
